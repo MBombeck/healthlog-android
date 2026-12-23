@@ -2,6 +2,7 @@ package dev.healthlog.android.designsystem
 
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.SizeTransform
+import androidx.compose.animation.core.FiniteAnimationSpec
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
@@ -13,6 +14,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.unit.IntOffset
 
 /** Where a value stands decides how large it is set. */
 enum class HLValueSize {
@@ -111,23 +113,29 @@ private fun Stacked(parts: HLValueParts, size: HLValueSize) {
 private fun UnitText(text: String, size: HLValueSize, modifier: Modifier = Modifier) = Text(text, modifier, size.unitFont, HLText.secondary, lineLimit = 1)
 
 /**
- * `.hlNumericChange(_:)`: a shown number rolls to its new value in one beat.
- * With animations turned off the new value only fades in. iOS rolls digit by
- * digit; here the number rolls as a whole.
+ * `.hlNumericChange(_:)`: a shown number rolls to its new value in one beat,
+ * downwards when it [countsDown]. With animations turned off the new value
+ * stands there at once; iOS names a fade for that case but gives it no
+ * animation to run in. iOS rolls digit by digit; here the number rolls as a whole.
  */
 @Composable
-internal fun HlNumericChange(text: String, modifier: Modifier = Modifier, content: @Composable (String) -> Unit) {
-    val reduceMotion = LocalAccessibilityReduceMotion.current
+internal fun HlNumericChange(
+    text: String,
+    modifier: Modifier = Modifier,
+    countsDown: Boolean = false,
+    fade: FiniteAnimationSpec<Float> = swiftUISnappy(0.3),
+    slide: FiniteAnimationSpec<IntOffset> = swiftUISnappy(0.3, visibilityThreshold = IntOffset(1, 1)),
+    content: @Composable (String) -> Unit,
+) {
+    val fading = hlAnimation(fade)
+    val sliding = hlAnimation(slide)
+    val from = if (countsDown) -1 else 1
     AnimatedContent(
         targetState = text,
         modifier = modifier,
         transitionSpec = {
-            if (reduceMotion) {
-                fadeIn(swiftUISnappy(0.3)) togetherWith fadeOut(swiftUISnappy(0.3)) using SizeTransform(clip = false)
-            } else {
-                (slideInVertically(swiftUISnappy(0.3)) { it / 2 } + fadeIn(swiftUISnappy(0.3))) togetherWith
-                    (slideOutVertically(swiftUISnappy(0.3)) { -it / 2 } + fadeOut(swiftUISnappy(0.3))) using SizeTransform(clip = false)
-            }
+            (slideInVertically(sliding) { from * it / 2 } + fadeIn(fading)) togetherWith
+                (slideOutVertically(sliding) { -from * it / 2 } + fadeOut(fading)) using SizeTransform(clip = false)
         },
         label = "number",
     ) { content(it) }

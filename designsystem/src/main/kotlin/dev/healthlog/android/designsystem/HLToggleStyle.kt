@@ -73,8 +73,8 @@ private fun Modifier.toggle(isOn: Boolean, isEnabled: Boolean, onChange: (Boolea
 
 @Composable
 private fun ToggleTrack(isOn: Boolean, isEnabled: Boolean, modifier: Modifier = Modifier) {
-    val track by animateColorAsState(if (isOn) HLToggleStyle.onTint else SystemColor.tertiarySystemFill, hlAnimation(swiftUISmooth(0.25)), label = "track")
-    val knob by animateDpAsState(if (isOn) 22.dp else 2.dp, hlAnimation(swiftUISpring(response = 0.3, dampingFraction = 0.85)), label = "knob")
+    val track by animateColorAsState(if (isOn) HLToggleStyle.onTint else SystemColor.tertiarySystemFill, hlAnimation(UnmeasuredMotion.track()), label = "track")
+    val knob by animateDpAsState(if (isOn) 22.dp else 2.dp, hlAnimation(UnmeasuredMotion.knob()), label = "knob")
     Box(
         modifier.alpha(if (isEnabled) 1f else 0.5f).size(61.dp, 28.dp).background(track, Capsule),
         contentAlignment = Alignment.CenterStart,

@@ -28,7 +28,7 @@ sealed interface HLSheetSize {
     /** A form that is full height on the phone and as tall as its content in a form sheet. */
     data class FormMeasured(val height: Dp?) : HLSheetSize
 
-    /** A `fullScreenCover`: the whole window, not dragged. */
+    /** A `fullScreenCover`: the whole window without corners and grabber, not dragged. It goes by its cross, by back or by its content. */
     data object Cover : HLSheetSize
 
     /** Full height on the phone, a wide page in a large window. */

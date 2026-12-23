@@ -48,3 +48,5 @@ fun HLConfirmGlyph(
         foregroundStyle,
     )
 }
+
+// omitted: symbolEffect: the shape is uncovered in the direction it is written, see above

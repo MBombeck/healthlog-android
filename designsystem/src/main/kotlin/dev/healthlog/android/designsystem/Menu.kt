@@ -162,7 +162,7 @@ internal fun MenuPopup(isPresented: Boolean, onDismiss: () -> Unit, content: Men
     val position = remember(gap, margin) { MenuPosition(gap, margin) }
     Popup(position, onDismissRequest = onDismiss, properties = PopupProperties(focusable = true, clippingEnabled = false)) {
         val shown = remember { Animatable(0f) }
-        val spec = hlAnimation<Float>(swiftUISpring(response = 0.3, dampingFraction = 0.82))
+        val spec = hlAnimation(UnmeasuredMotion.menu())
         LaunchedEffect(Unit) { shown.animateTo(1f, spec) }
         val shape = RoundedRectangle(HLRadius.xxl)
         Column(

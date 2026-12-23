@@ -14,15 +14,15 @@ fun url(string: String): URL? = try {
     null
 }
 
-private val authority = Regex("(?:[^@]*@)?(\\[[^]]*]|[^:]*)(?::(\\d*))?")
+private val authorityPattern = Regex("(?:[^@]*@)?(\\[[^]]*]|[^:]*)(?::(\\d*))?")
 
 /** `host`. Also for names with an underscore, for which `java.net.URI` has none, and without the brackets of an IPv6 address. */
 val URL.hostName: String?
-    get() = rawAuthority?.let { authority.matchEntire(it)?.groupValues?.get(1) }?.removeSurrounding("[", "]")?.takeIf { it.isNotEmpty() }
+    get() = rawAuthority?.let { authorityPattern.matchEntire(it)?.groupValues?.get(1) }?.removeSurrounding("[", "]")?.takeIf { it.isNotEmpty() }
 
 /** `port`: null when the address names none. */
 val URL.portNumber: Int?
-    get() = rawAuthority?.let { authority.matchEntire(it)?.groupValues?.get(2) }?.toIntOrNull()
+    get() = rawAuthority?.let { authorityPattern.matchEntire(it)?.groupValues?.get(2) }?.toIntOrNull()
 
 /** `absoluteString` */
 val URL.absoluteString: String

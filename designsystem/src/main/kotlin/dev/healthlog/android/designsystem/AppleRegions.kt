@@ -132,6 +132,30 @@ internal object AppleRegions {
         }
     }
 
+    /**
+     * The clock behind a date. Behind a date with its year iOS does not pad the
+     * hour ("1.3.2026, 8:00", but "1. März, 08:00"), unless a language with
+     * twelve hours was asked for twenty-four.
+     */
+    fun clockAfterDate(hour: Int, minute: Int, withYear: Boolean, locale: Locale): String? {
+        val region = region(locale) ?: return null
+        val clock = clock(hour, minute, null, locale) ?: return null
+        return if (withYear && !hasTwelveHours(locale.language, region) && clock.startsWith("0")) clock.drop(1) else clock
+    }
+
+    /** What stands between a date of [skeleton] and its clock. */
+    fun joint(skeleton: String, locale: Locale): String {
+        val inWords = "MMMM" in skeleton
+        return when (locale.language) {
+            "de" -> if (inWords) " um " else ", "
+            "en" -> if ("MMM" in skeleton) " at " else ", "
+            "es" -> if (inWords) " a las " else ", "
+            "nl" -> if (inWords) " om " else ", "
+            "ko" -> " "
+            else -> ", "
+        }
+    }
+
     private fun hasTwelveHours(language: String, region: String): Boolean = when (language) {
         "en" -> region in englishTwelveHours
         "es" -> region in spanishTwelveHours

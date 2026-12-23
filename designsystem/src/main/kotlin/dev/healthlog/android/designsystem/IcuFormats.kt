@@ -58,9 +58,21 @@ object IcuFormats : LocaleFormats {
     override fun onePercent(locale: Locale): String = NumberFormat.getPercentInstance(AppleRegions.percent(locale)).format(0.01)
 
     override fun date(instant: Instant, skeleton: String, locale: Locale, zone: ZoneId): String {
+        val local = instant.atZone(zone)
+        val timed = skeleton.length > 2 && skeleton.takeLast(2) in setOf("jm", "hm", "Hm")
+        if (timed) {
+            val clock = AppleRegions.clockAfterDate(local.hour, local.minute, withYear = 'y' in skeleton, locale = locale)
+            if (clock != null) return date(instant, skeleton.dropLast(2), locale, zone) + AppleRegions.joint(skeleton, locale) + clock
+        }
         val format = DateFormat.getInstanceForSkeleton(skeleton, locale)
         format.timeZone = TimeZone.getTimeZone(zone.id)
-        return AppleSpelling.date(format.format(Date.from(instant)), skeleton, hour = instant.atZone(zone).hour, locale = locale)
+        val text = format.format(Date.from(instant))
+        return when {
+            timed || skeleton.endsWith("jm") -> AppleSpelling.time(text, hour = local.hour, locale = locale)
+            // The short year without an apostrophe.
+            locale.language == "en" && "yy" in skeleton && "yyyy" !in skeleton -> text.replace("\u2019", "")
+            else -> text
+        }
     }
 
     override fun time(instant: Instant, withSeconds: Boolean, locale: Locale, zone: ZoneId): String {
@@ -105,14 +117,6 @@ private object AppleSpelling {
             "zh" -> narrow.replace("上午", partOfDay(hour)).replace("下午", partOfDay(hour))
             else -> narrow
         }
-    }
-
-    /** English says "Nov 30 at 11:00" where ICU puts a comma, and writes the short year without an apostrophe. */
-    fun date(text: String, skeleton: String, hour: Int, locale: Locale): String {
-        val timed = if ('j' in skeleton) time(text.replace(Regex("[ \\u00a0](AM|PM|am|pm)\\b"), "\u202f$1"), hour, locale) else text
-        if (locale.language != "en") return timed
-        val joined = if ("MMM" in skeleton) timed.replace(Regex(", (?=\\d{1,2}:\\d{2})"), " at ") else timed
-        return if ("yy" in skeleton && "yyyy" !in skeleton) joined.replace("\u2019", "") else joined
     }
 
     private fun partOfDay(hour: Int): String = when (hour) {

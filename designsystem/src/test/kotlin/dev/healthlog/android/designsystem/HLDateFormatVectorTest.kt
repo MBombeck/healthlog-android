@@ -25,7 +25,8 @@ class HLDateFormatVectorTest {
         val differences = rows.mapNotNull { row ->
             fun text(key: String) = row.getValue(key).jsonPrimitive.content
             val (language, country) = text("locale").split('_')
-            val locale = Locale.Builder().setLanguage(language).setRegion(country).build()
+            val hours = mapOf("hm" to "h12", "Hm" to "h23")[text("skeleton").takeLast(2)]
+            val locale = Locale.Builder().setLanguage(language).setRegion(country).apply { if (hours != null) setUnicodeLocaleKeyword("hc", hours) }.build()
             val actual = IcuFormats.date(Instant.ofEpochSecond(text("at").toLong()), text("skeleton"), locale, ZoneId.of(text("zone")))
             "${text("locale")} ${text("skeleton")}: iOS ${text("text")}, here $actual".takeIf { actual != text("text") }
         }

@@ -16,11 +16,24 @@ let forms: [(String, Date.FormatStyle)] = [
 ]
 var rows: [Row] = []
 for identifier in ["de_DE", "en_US", "en_GB", "es_ES", "ko_KR", "nl_NL"] {
-    for at in [1_796_032_800, 1_772_348_400] as [Int64] {
+    for at in [1_796_032_800, 1_772_348_400, 1_772_320_200, 1_772_373_600] as [Int64] {
         for (skeleton, form) in forms {
             var form = form.locale(Locale(identifier: identifier))
             form.timeZone = TimeZone(identifier: zone)!
             rows.append(Row(locale: identifier, skeleton: skeleton, text: Date(timeIntervalSince1970: Double(at)).formatted(form), at: at, zone: zone))
+        }
+        // The clock the account asks for, against the one of the language (HLDateFormat.dateTimeLocale).
+        for (suffix, cycle) in [("hm", .oneToTwelve), ("Hm", .zeroToTwentyThree)] as [(String, Locale.HourCycle)] {
+            for (skeleton, form) in forms where skeleton.hasPrefix("y") && skeleton.hasSuffix("jm") {
+                var components = Locale.Components(locale: Locale(identifier: identifier))
+                components.hourCycle = cycle
+                var form = form.locale(Locale(components: components))
+                form.timeZone = TimeZone(identifier: zone)!
+                rows.append(Row(
+                    locale: identifier, skeleton: skeleton.dropLast(2) + suffix,
+                    text: Date(timeIntervalSince1970: Double(at)).formatted(form), at: at, zone: zone
+                ))
+            }
         }
     }
 }

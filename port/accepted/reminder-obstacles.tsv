@@ -1,0 +1,126 @@
+# englishDark
+16 12 370 126	id=medications.reminders.obstacle role=other
+32 28 338 38	role=staticText label=Notifications are off. No reminder will appear.
+32 74 338 48	id=medications.reminders.fix role=button label=Allow actionable=True
+16 154 370 126	id=medications.reminders.obstacle role=other
+32 170 338 38	role=staticText label=Medication reminders are switched off in the system settings.
+32 216 338 48	id=medications.reminders.fix role=button label=Open Settings actionable=True
+16 296 370 126	id=medications.reminders.obstacle role=other
+32 312 338 38	role=staticText label=The battery use of HealthLog is restricted. Reminders may not come.
+32 358 338 48	id=medications.reminders.fix role=button label=Open Settings actionable=True
+16 438 370 106	id=medications.reminders.obstacle role=other
+32 454 338 18	role=staticText label=Reminders may come late or not at all.
+32 480 338 48	id=medications.reminders.fix role=button label=Allow actionable=True
+64 28 306 38	text=Notifications are off. No reminder will appear. lines=2
+179 88 44 20	text=Allow lines=1
+179 88 0 0	text=Allow
+179 88 0 0	text=Allow
+64 170 306 38	text=Medication reminders are switched off in the system settings. lines=2
+145 230 112 20	text=Open Settings lines=1
+145 230 0 0	text=Open Settings
+145 230 0 0	text=Open Settings
+64 312 306 38	text=The battery use of HealthLog is restricted. Reminders may not come. lines=2
+145 372 112 20	text=Open Settings lines=1
+145 372 0 0	text=Open Settings
+145 372 0 0	text=Open Settings
+64 454 259 18	text=Reminders may come late or not at all. lines=1
+179 494 44 20	text=Allow lines=1
+179 494 0 0	text=Allow
+179 494 0 0	text=Allow
+# germanLargestFont
+16 12 370 192	id=medications.reminders.obstacle role=other
+32 28 338 104	role=staticText label=Mitteilungen sind aus. Es erscheint keine Erinnerung.
+32 140 338 48	id=medications.reminders.fix role=button label=Erlauben actionable=True
+16 220 370 264	id=medications.reminders.obstacle role=other
+32 236 338 176	role=staticText label=Die Medikamenten-Erinnerung ist in den Systemeinstellungen ausgeschaltet.
+32 421 338 48	id=medications.reminders.fix role=button label=Einstellungen öffnen actionable=True
+16 501 370 264	id=medications.reminders.obstacle role=other
+32 517 338 176	role=staticText label=Der Akkuverbrauch von HealthLog ist eingeschränkt. Erinnerungen können ausbleiben.
+32 701 338 48	id=medications.reminders.fix role=button label=Einstellungen öffnen actionable=True
+16 781 370 192	id=medications.reminders.obstacle role=other
+32 797 338 104	role=staticText label=Erinnerungen können zu spät kommen oder ausfallen.
+32 909 338 48	id=medications.reminders.fix role=button label=Erlauben actionable=True
+64 28 306 104	text=Mitteilungen sind aus. Es erscheint keine Erinnerung. lines=3
+143 147 116 35	text=Erlauben lines=1
+143 147 0 0	text=Erlauben
+143 147 0 0	text=a a
+143 147 0 0	text=aa
+143 147 0 0	text=Erlauben
+64 236 306 176	text=Die Medikamenten-Erinnerung ist in den Systemeinstellungen ausgeschaltet. lines=5
+67 427 269 35	text=Einstellungen öffnen lines=1
+67 427 0 0	text=Einstellungen öffnen
+67 427 0 0	text=a a
+67 427 0 0	text=aa
+67 427 0 0	text=Einstellungen
+67 427 0 0	text=öffnen
+64 517 306 176	text=Der Akkuverbrauch von HealthLog ist eingeschränkt. Erinnerungen können ausbleiben. lines=5
+67 708 269 35	text=Einstellungen öffnen lines=1
+67 708 0 0	text=Einstellungen öffnen
+67 708 0 0	text=a a
+67 708 0 0	text=aa
+67 708 0 0	text=Einstellungen
+67 708 0 0	text=öffnen
+64 797 306 104	text=Erinnerungen können zu spät kommen oder ausfallen. lines=3
+143 916 116 35	text=Erlauben lines=1
+143 916 0 0	text=Erlauben
+143 916 0 0	text=a a
+143 916 0 0	text=aa
+143 916 0 0	text=Erlauben
+# germanLight
+16 12 370 126	id=medications.reminders.obstacle role=other
+32 28 338 38	role=staticText label=Mitteilungen sind aus. Es erscheint keine Erinnerung.
+32 74 338 48	id=medications.reminders.fix role=button label=Erlauben actionable=True
+16 154 370 126	id=medications.reminders.obstacle role=other
+32 170 338 38	role=staticText label=Die Medikamenten-Erinnerung ist in den Systemeinstellungen ausgeschaltet.
+32 216 338 48	id=medications.reminders.fix role=button label=Einstellungen öffnen actionable=True
+16 296 370 146	id=medications.reminders.obstacle role=other
+32 312 338 58	role=staticText label=Der Akkuverbrauch von HealthLog ist eingeschränkt. Erinnerungen können ausbleiben.
+32 378 338 48	id=medications.reminders.fix role=button label=Einstellungen öffnen actionable=True
+16 458 370 126	id=medications.reminders.obstacle role=other
+32 474 338 38	role=staticText label=Erinnerungen können zu spät kommen oder ausfallen.
+32 520 338 48	id=medications.reminders.fix role=button label=Erlauben actionable=True
+64 28 306 38	text=Mitteilungen sind aus. Es erscheint keine Erinnerung. lines=2
+166 88 71 20	text=Erlauben lines=1
+166 88 0 0	text=Erlauben
+166 88 0 0	text=Erlauben
+64 170 306 38	text=Die Medikamenten-Erinnerung ist in den Systemeinstellungen ausgeschaltet. lines=2
+120 230 163 20	text=Einstellungen öffnen lines=1
+120 230 0 0	text=Einstellungen öffnen
+120 230 0 0	text=Einstellungen öffnen
+64 312 306 58	text=Der Akkuverbrauch von HealthLog ist eingeschränkt. Erinnerungen können ausbleiben. lines=3
+120 392 163 20	text=Einstellungen öffnen lines=1
+120 392 0 0	text=Einstellungen öffnen
+120 392 0 0	text=Einstellungen öffnen
+64 474 306 38	text=Erinnerungen können zu spät kommen oder ausfallen. lines=2
+166 534 71 20	text=Erlauben lines=1
+166 534 0 0	text=Erlauben
+166 534 0 0	text=Erlauben
+# koreanLight
+16 12 370 110	id=medications.reminders.obstacle role=other
+32 28 338 22	role=staticText label=알림이 꺼져 있어요. 복용 알림이 표시되지 않아요.
+32 58 338 48	id=medications.reminders.fix role=button label=허용 actionable=True
+16 138 370 110	id=medications.reminders.obstacle role=other
+32 154 338 22	role=staticText label=시스템 설정에서 복용 알림이 꺼져 있어요.
+32 184 338 48	id=medications.reminders.fix role=button label=설정 열기 actionable=True
+16 264 370 130	id=medications.reminders.obstacle role=other
+32 280 338 42	role=staticText label=HealthLog의 배터리 사용이 제한되어 있어요. 알림이 오지 않을 수 있어요.
+32 330 338 48	id=medications.reminders.fix role=button label=설정 열기 actionable=True
+16 410 370 110	id=medications.reminders.obstacle role=other
+32 426 338 22	role=staticText label=알림이 늦거나 오지 않을 수 있어요.
+32 456 338 48	id=medications.reminders.fix role=button label=허용 actionable=True
+64 28 305 22	text=알림이 꺼져 있어요. 복용 알림이 표시되지 않아요. lines=1
+185 70 32 25	text=허용 lines=1
+185 70 0 0	text=허용
+185 70 0 0	text=허용
+64 154 256 22	text=시스템 설정에서 복용 알림이 꺼져 있어요. lines=1
+168 196 67 25	text=설정 열기 lines=1
+168 196 0 0	text=설정 열기
+168 196 0 0	text=설정 열기
+64 280 306 42	text=HealthLog의 배터리 사용이 제한되어 있어요. 알림이 오지 않을 수 있어요. lines=2
+168 342 67 25	text=설정 열기 lines=1
+168 342 0 0	text=설정 열기
+168 342 0 0	text=설정 열기
+64 426 215 22	text=알림이 늦거나 오지 않을 수 있어요. lines=1
+185 468 32 25	text=허용 lines=1
+185 468 0 0	text=허용
+185 468 0 0	text=허용

@@ -43,5 +43,6 @@ tools/vectors/values/doses.json	1.7.0	1cdb382785e3684c	9b837e0338c3e837
 tools/vectors/values/form.json	1.7.0	1cdb382785e3684c	4e75a988f78a3836
 tools/vectors/values/formats.json	1.7.0	1cdb382785e3684c	969d97eef49c391e
 tools/vectors/values/ledger.json	1.7.0	1cdb382785e3684c	0095674f9ccd583b
+tools/vectors/values/reminders.json	1.7.0	1cdb382785e3684c	74ea6a551afefa64
 tools/vectors/values/slots.json	1.7.0	1cdb382785e3684c	5033b605cc83c96d
 tools/vectors/values/windows.json	1.7.0	1cdb382785e3684c	67c672b1069616b0

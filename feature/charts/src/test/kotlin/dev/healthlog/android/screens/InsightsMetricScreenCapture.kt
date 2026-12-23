@@ -55,7 +55,8 @@ class InsightsMetricScreenCapture(private val variant: CaptureVariant) : ScreenC
             name,
             before = {
                 waitFor(settled)
-                settle { !store.isLoading }
+                // The averages by time of day come with a request of their own.
+                settle { !store.isLoading && onAllNodes(hasTestTag("insights.bpTimeOfDay.loading"), useUnmergedTree = true).fetchSemanticsNodes().isEmpty() }
                 before()
             },
         ) {

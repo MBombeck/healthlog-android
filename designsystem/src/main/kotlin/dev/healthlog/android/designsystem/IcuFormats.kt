@@ -64,7 +64,7 @@ object IcuFormats : LocaleFormats {
     override fun time(instant: Instant, withSeconds: Boolean, locale: Locale, zone: ZoneId): String {
         val format = DateFormat.getTimeInstance(if (withSeconds) DateFormat.MEDIUM else DateFormat.SHORT, locale)
         format.timeZone = TimeZone.getTimeZone(zone.id)
-        return AppleSpelling.time(format.format(Date.from(instant)), locale)
+        return AppleSpelling.time(format.format(Date.from(instant)), hour = instant.atZone(zone).hour, locale = locale)
     }
 
     override fun duration(amount: Int, unit: LocaleFormats.DurationUnit, locale: Locale): String {
@@ -86,13 +86,29 @@ private object AppleSpelling {
     /** Switzerland: 1'234 with the typewriter's sign. */
     fun number(text: String, locale: Locale): String = if (locale.country == "CH") text.replace('\u2019', '\'') else text
 
-    fun time(text: String, locale: Locale): String {
+    fun time(text: String, hour: Int, locale: Locale): String {
         // One kind of gap in a time, the narrow one.
         val narrow = text.replace('\u00a0', '\u202f')
-        if (locale.language != "es") return narrow
-        // Spanish never pads the hour, and Mexico writes "am" without dots.
-        val unpadded = if (narrow.length > 1 && narrow[0] == '0' && narrow[1].isDigit()) narrow.drop(1) else narrow
-        return if (locale.country == "MX") unpadded.replace("a.m.", "am").replace("p.m.", "pm") else unpadded
+        return when (locale.language) {
+            "es" -> {
+                // Spanish never pads the hour, and Mexico writes "am" without dots.
+                val unpadded = if (narrow.length > 1 && narrow[0] == '0' && narrow[1].isDigit()) narrow.drop(1) else narrow
+                if (locale.country == "MX") unpadded.replace("a.m.", "am").replace("p.m.", "pm") else unpadded
+            }
+            "nl" -> narrow.replace(" a.m.", "\u202fAM").replace(" p.m.", "\u202fPM")
+            // Six parts of the day instead of two.
+            "zh" -> narrow.replace("上午", partOfDay(hour)).replace("下午", partOfDay(hour))
+            else -> narrow
+        }
+    }
+
+    private fun partOfDay(hour: Int): String = when (hour) {
+        in 0..4 -> "凌晨"
+        in 5..7 -> "早上"
+        in 8..11 -> "上午"
+        12 -> "中午"
+        in 13..18 -> "下午"
+        else -> "晚上"
     }
 
     /** British minutes stay "min" whatever their number, hours do not. */

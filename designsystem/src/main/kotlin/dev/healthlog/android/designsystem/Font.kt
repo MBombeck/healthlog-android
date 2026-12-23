@@ -131,12 +131,14 @@ private object Tracking {
         Font.Weight.semibold to listOf(20 to 0.0134f, 22 to 0.0079f, 28 to 0.0070f, 34 to 0.0046f, 44 to 0.0017f),
         Font.Weight.bold to listOf(20 to 0.0175f, 22 to 0.0127f, 28 to 0.0128f, 34 to 0.0104f, 44 to 0.0075f),
     )
-    private val rounded = listOf(11 to 0.0441f, 13 to 0.0305f, 15 to 0.0187f, 17 to 0.0075f, 19 to -0.0027f)
-    private val roundedDisplay = listOf(20 to 0.0055f, 22 to 0.0031f, 28 to 0.0002f, 34 to -0.0013f, 44 to -0.0042f)
+    private val rounded = listOf(11 to 0.1156f, 13 to 0.1020f, 15 to 0.0903f, 17 to 0.0790f, 19 to 0.0688f)
+    private val roundedDisplay = listOf(20 to 0.0587f, 22 to 0.0562f, 28 to 0.0533f, 34 to 0.0519f, 44 to 0.0489f)
+    private val roundedFixed = listOf(11 to 0.0229f, 13 to 0.0112f, 15 to 0.0014f, 17 to -0.0059f, 19 to -0.0088f)
+    private val roundedFixedDisplay = listOf(20 to 0.0026f, 22 to 0.0002f, 28 to -0.0027f, 34 to -0.0042f, 44 to -0.0071f)
 
-    fun of(design: Font.Design, weight: Font.Weight, size: Float): Float = when (design) {
+    fun of(design: Font.Design, weight: Font.Weight, size: Float, fixedDigits: Boolean): Float = when (design) {
         Font.Design.standard -> at(size, (if (size < DISPLAY_SIZE) text else display).getValue(weight))
-        Font.Design.rounded -> at(size, if (size < DISPLAY_SIZE) rounded else roundedDisplay)
+        Font.Design.rounded -> at(size, if (fixedDigits) (if (size < DISPLAY_SIZE) roundedFixed else roundedFixedDisplay) else if (size < DISPLAY_SIZE) rounded else roundedDisplay)
         Font.Design.monospaced -> 0f
     }
 
@@ -177,7 +179,7 @@ internal fun Font.textStyle(textAlign: TextAlign = TextAlign.Unspecified): andro
         },
         fontWeight = weight.font,
         fontSize = fontSize,
-        letterSpacing = Tracking.of(design, weight, shown).em,
+        letterSpacing = Tracking.of(design, weight, shown, fixedDigits).em,
         fontFeatureSettings = if (fixedDigits) "tnum" else null,
         textAlign = textAlign,
         lineHeight = lineHeight,

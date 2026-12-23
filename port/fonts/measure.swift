@@ -31,15 +31,21 @@ func width(_ texts: [String], _ font: CTFont) -> Double {
     }
 }
 
-func row(_ file: String, _ sizes: [CGFloat], _ texts: [String], _ apple: (CGFloat) -> UIFont) {
+/// Figures of equal width, in either font.
+func fixed(_ font: CTFont, _ size: CGFloat) -> CTFont {
+    let feature = [kCTFontOpenTypeFeatureTag: "tnum", kCTFontOpenTypeFeatureValue: 1] as [CFString: Any]
+    return CTFontCreateCopyWithAttributes(font, size, nil, CTFontDescriptorCreateWithAttributes([kCTFontFeatureSettingsAttribute: [feature]] as CFDictionary))
+}
+
+func row(_ file: String, _ sizes: [CGFloat], _ texts: [String], fixedDigits: Bool = false, _ apple: (CGFloat) -> UIFont) {
     let data = CGFont(CGDataProvider(url: URL(fileURLWithPath: "\(folder)/\(file).ttf") as CFURL)!)!
     let letters = Double(texts.reduce(0) { $0 + $1.count })
     let spacing = sizes.map { size in
-        let ours = CTFontCreateWithGraphicsFont(data, size, nil, nil)
-        let missing = width(texts, apple(size) as CTFont) - width(texts, ours)
+        let fonts = [apple(size) as CTFont, CTFontCreateWithGraphicsFont(data, size, nil, nil)].map { fixedDigits ? fixed($0, size) : $0 }
+        let missing = width(texts, fonts[0]) - width(texts, fonts[1])
         return String(format: "%d to %.4ff", Int(size), missing / letters / Double(size))
     }
-    print("\(file): \(spacing.joined(separator: ", "))")
+    print("\(file)\(fixedDigits ? " tnum" : ""): \(spacing.joined(separator: ", "))")
 }
 
 for (name, weight) in [("regular", UIFont.Weight.regular), ("medium", .medium), ("semibold", .semibold), ("bold", .bold)] {
@@ -49,8 +55,10 @@ for (name, weight) in [("regular", UIFont.Weight.regular), ("medium", .medium), 
 let rounded: (CGFloat) -> UIFont = { size in
     UIFont(descriptor: UIFont.systemFont(ofSize: size, weight: .bold).fontDescriptor.withDesign(.rounded)!, size: size)
 }
-row("rounded_bold", [11, 13, 15, 17, 19], figures, rounded)
-row("rounded_display_bold", [20, 22, 28, 34, 44], figures, rounded)
+for fixedDigits in [false, true] {
+    row("rounded_bold", [11, 13, 15, 17, 19], figures, fixedDigits: fixedDigits, rounded)
+    row("rounded_display_bold", [20, 22, 28, 34, 44], figures, fixedDigits: fixedDigits, rounded)
+}
 for style in [UIFont.TextStyle.largeTitle, .title1, .title2, .title3, .headline, .body, .callout, .subheadline, .footnote, .caption1, .caption2] {
     let font = UIFont.preferredFont(forTextStyle: style)
     print(style.rawValue, font.pointSize, "line", font.lineHeight + font.leading)

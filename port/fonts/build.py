@@ -92,8 +92,8 @@ def main():
             font = instance(source / "inter.ttf", {"opsz": size, "wght": value}, TEXT)
             adjust(font, "HealthLog Text", weight, optical, inter)
             font.save(out / f"text_{optical + '_' if optical else ''}{weight}.ttf")
-    # San Francisco Rounded is only set in bold. Its figures are wider than Google Sans Flex draws them.
-    for optical, size, width in (("", 17, 115), ("display", 30, 110)):
+    # San Francisco Rounded is only set in bold. At these widths figures of equal width take the room they take there.
+    for optical, size, width in (("", 17, 102), ("display", 30, 101)):
         font = instance(source / "gsf.ttf", {"opsz": size, "wght": 700, "ROND": 100, "wdth": width, "slnt": 0}, FIGURES)
         adjust(font, "HealthLog Rounded", "bold", optical, flex)
         font.save(out / f"rounded_{optical + '_' if optical else ''}bold.ttf")

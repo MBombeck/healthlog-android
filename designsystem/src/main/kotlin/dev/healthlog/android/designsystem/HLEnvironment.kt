@@ -15,6 +15,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.sp
 
 /**
  * The values SwiftUI hands down on its own. iOS reads
@@ -43,7 +44,7 @@ fun HLEnvironment(content: @Composable () -> Unit) {
         onDispose { resolver.unregisterContentObserver(observer) }
     }
     CompositionLocalProvider(
-        LocalDynamicTypeSize provides DynamicTypeSize.of(LocalDensity.current.fontScale),
+        LocalDynamicTypeSize provides DynamicTypeSize.of(bodySize = with(LocalDensity.current) { BODY_SIZE.sp.toDp().value }),
         LocalAccessibilityReduceMotion provides reduceMotion,
         content = content,
     )

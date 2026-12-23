@@ -1,33 +1,39 @@
 package dev.healthlog.android.designsystem
 
+import kotlin.math.abs
+
 /**
  * SwiftUI's text sizes, in its order, so `>=` works as in Swift. Each carries
- * how much larger iOS sets its body text than at [large].
+ * the points of its body text.
  *
- * Android gives a scale, not a step. The nearest step stands for it, which puts
- * 1.5 and more on the accessibility side: the layouts turn at the same point.
- * Android ends at 2.0, so the two largest steps never occur.
+ * Android gives a scale, not a step, and the scale is no straight line: at
+ * 200 % body text grows from 17 to 29, headings by less. So the step is the one
+ * whose body text comes closest to what is on the screen. The layouts then turn
+ * at the same text size as on iOS, and the largest steps do not occur.
  */
-enum class DynamicTypeSize(private val scale: Float) {
-    xSmall(14f / 17),
-    small(15f / 17),
-    medium(16f / 17),
-    large(1f),
-    xLarge(19f / 17),
-    xxLarge(21f / 17),
-    xxxLarge(23f / 17),
-    accessibility1(28f / 17),
-    accessibility2(33f / 17),
-    accessibility3(40f / 17),
-    accessibility4(47f / 17),
-    accessibility5(53f / 17),
+enum class DynamicTypeSize(private val bodySize: Float) {
+    xSmall(14f),
+    small(15f),
+    medium(16f),
+    large(BODY_SIZE),
+    xLarge(19f),
+    xxLarge(21f),
+    xxxLarge(23f),
+    accessibility1(28f),
+    accessibility2(33f),
+    accessibility3(40f),
+    accessibility4(47f),
+    accessibility5(53f),
     ;
 
     val isAccessibilitySize: Boolean
         get() = this >= accessibility1
 
     companion object {
-        /** 1.5 lies exactly between two steps and goes to the larger one. */
-        fun of(fontScale: Float): DynamicTypeSize = entries.reversed().minBy { (kotlin.math.abs(it.scale - fontScale) * 100).toInt() }
+        /** @param bodySize the height in dp that text of [BODY_SIZE] sp has on this device */
+        fun of(bodySize: Float): DynamicTypeSize = entries.minBy { abs(it.bodySize - bodySize) }
     }
 }
+
+/** Points of `.body` at the default size. */
+internal const val BODY_SIZE = 17f

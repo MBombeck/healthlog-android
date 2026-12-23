@@ -26,6 +26,7 @@ books.vertical | newsstand
 calendar | calendar_month
 camera.viewfinder | center_focus_weak
 chart.bar.xaxis | bar_chart
+chart.line.flattrend.xyaxis | show_chart
 checklist | checklist
 checkmark | check
 checkmark.circle | check_circle
@@ -140,6 +141,7 @@ thermometer.medium | thermometer
 trash | delete
 trash.fill | delete | fill
 tray | inbox
+tray.and.arrow.down | move_to_inbox
 tray.full.fill | inbox | fill
 waterbottle | water_bottle
 waveform.path | airwave

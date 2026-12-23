@@ -74,7 +74,7 @@ fun HLChip(
 }
 
 /** How a control that is chosen is drawn: the tint as its surface, the ground of the page as its ink. "On" is one picture. */
-internal object HLSelectedSurface {
+object HLSelectedSurface {
     val fill: Color get() = HLText.primary
     val ink: Color get() = HLSurface.primary
 }

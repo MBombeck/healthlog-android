@@ -13,8 +13,10 @@
         android:networkSecurityConfig="@xml/network_security_config"
         android:supportsRtl="true"
         android:theme="@style/Theme.HealthLog">
+        <!-- As on iOS a turn or another window size lays the page out again and keeps what is open, such as the chart on the whole screen. -->
         <activity
             android:name=".app.MainActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|navigation"
             android:exported="true"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>

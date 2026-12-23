@@ -13,7 +13,9 @@ data class AIInsightResponse(val digest: ComprehensiveDigest?) {
         override fun init(c: KeyedDecodingContainer) =
             AIInsightResponse(tryOrNull { c.json.decodeFromJsonElement(ComprehensiveDigest.serializer(), c.values) })
 
-        override fun encode(value: AIInsightResponse, c: KeyedEncodingContainer) = c.encodeIfPresent(value.digest?.summaries, "summaries")
+        override fun encode(value: AIInsightResponse, c: KeyedEncodingContainer) {
+            value.digest?.encodeFields(c)
+        }
     }
 }
 

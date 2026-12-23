@@ -849,6 +849,8 @@ fun FactRow(label: String, value: String) {
 
 Swift Charts has no counterpart. The scale, the reference lines and the rules around them (`MetricChartScale`, `MetricChartMath`) are plain Kotlin and are checked against Swift values. The marks are drawn on one `Canvas`: `LineMark` with `.monotone` is a monotone cubic path, `.linear` a polyline. Axis labels are texts, so they appear in the tree.
 
+What Swift Charts does on its own is measured, not guessed: `port/vectors/charts.sh` runs the chart of the iOS source on a Mac, writes the ticks and domains it chooses to `values/chart-ticks.json` (`ChartTicksVectorTest`), and with a folder as second argument draws the chart to lay beside a capture. Known from there: a grid line without a style is dashed 3 on 3, `.symbol(_:)` on a line is a ring as thick as the line with the line cut away under it, an annotation with `.fit(to: .chart)` may use the room above the plot, and a number axis without a domain begins at zero.
+
 ## Tests
 
 - **Transfer the Swift test** with the file, same name, same cases. Tests that read source code stay behind.

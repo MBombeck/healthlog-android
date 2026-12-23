@@ -58,6 +58,7 @@ object IcuFormats : LocaleFormats {
     override fun onePercent(locale: Locale): String = NumberFormat.getPercentInstance(AppleRegions.percent(locale)).format(0.01)
 
     override fun date(instant: Instant, skeleton: String, locale: Locale, zone: ZoneId): String {
+        if (skeleton == "jm") return time(instant, withSeconds = false, locale = locale, zone = zone)
         val local = instant.atZone(zone)
         val timed = skeleton.length > 2 && skeleton.takeLast(2) in setOf("jm", "hm", "Hm")
         if (timed) {
@@ -68,7 +69,7 @@ object IcuFormats : LocaleFormats {
         format.timeZone = TimeZone.getTimeZone(zone.id)
         val text = format.format(Date.from(instant))
         return when {
-            timed || skeleton.endsWith("jm") -> AppleSpelling.time(text, hour = local.hour, locale = locale)
+            timed -> AppleSpelling.time(text, hour = local.hour, locale = locale)
             // The short year without an apostrophe.
             locale.language == "en" && "yy" in skeleton && "yyyy" !in skeleton -> text.replace("\u2019", "")
             else -> text

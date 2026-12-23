@@ -50,7 +50,8 @@ fun TextField(
         visualTransformation = visualTransformation,
         cursorBrush = SolidColor(HLText.primary),
         decorationBox = { field ->
-            Box(contentAlignment = Alignment.CenterStart) {
+            // As wide as the field: a text at the trailing edge would otherwise end where a short field ends.
+            Box(Modifier.fillMaxWidth(), Alignment.CenterStart, propagateMinConstraints = true) {
                 if (text.isEmpty() && prompt.isNotEmpty()) {
                     Text(prompt, Modifier.fillMaxWidth(), font, SystemColor.placeholderText, lineLimit = if (growsVertically) null else 1, multilineTextAlignment = multilineTextAlignment)
                 }

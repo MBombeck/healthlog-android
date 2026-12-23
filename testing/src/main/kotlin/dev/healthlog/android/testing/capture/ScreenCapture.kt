@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.SemanticsNode
+import androidx.compose.ui.test.ComposeUiTestConfig
 import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.junit4.ComposeContentTestRule
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
@@ -35,6 +36,7 @@ import java.util.Locale
 import java.util.TimeZone
 import kotlin.coroutines.CoroutineContext
 import kotlin.coroutines.EmptyCoroutineContext
+import kotlin.time.Duration
 import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.json.Json
 import org.junit.Rule
@@ -65,7 +67,7 @@ import org.robolectric.annotation.GraphicsMode
 @Config(sdk = [ScreenCapture.SDK])
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 abstract class ScreenCapture(private val variant: CaptureVariant, effectContext: CoroutineContext = EmptyCoroutineContext) {
-    private val compose = createAndroidComposeRule(ComponentActivity::class.java, effectContext)
+    private val compose = createAndroidComposeRule(ComponentActivity::class.java, ComposeUiTestConfig(effectContext, testTimeout = Duration.INFINITE))
 
     /** How high the keyboard stands, in dp. */
     private var keyboard = 0

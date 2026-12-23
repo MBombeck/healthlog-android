@@ -21,6 +21,7 @@ import androidx.compose.ui.text.style.TextAlign
  * `TextField(_:text:)`: the text alone, without a frame. The [prompt] stands in
  * the empty field and is also what the field is called.
  */
+@Suppress("DEPRECATION") // The successor keeps the text itself; a SwiftUI field and every form here own it as a value.
 @Composable
 fun TextField(
     prompt: String,
@@ -60,6 +61,7 @@ fun TextField(
 }
 
 /** `SecureField(_:text:)`: dots instead of letters, and nothing for the keyboard to learn from. */
+@Suppress("DEPRECATION")
 @Composable
 fun SecureField(
     prompt: String,

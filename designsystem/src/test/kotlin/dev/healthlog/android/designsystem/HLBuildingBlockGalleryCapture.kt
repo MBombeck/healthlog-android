@@ -34,6 +34,8 @@ class HLBuildingBlockGalleryCapture(variant: CaptureVariant) : ScreenCapture(var
 
     @Test fun buttons() = page(HLBuildingBlockGallery.Page.buttons)
 
+    @Test fun buttonsEnd() = end(HLBuildingBlockGallery.Page.buttons)
+
     @Test fun deleting() = page(HLBuildingBlockGallery.Page.deleting)
 
     @Test fun rows() = page(HLBuildingBlockGallery.Page.rows)

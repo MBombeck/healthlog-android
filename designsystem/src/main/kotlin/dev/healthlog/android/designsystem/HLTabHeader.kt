@@ -190,7 +190,7 @@ internal data class HLTabHeaderLayout(private val alwaysStacked: Boolean, privat
         val subtitle = part(HeaderPart.subtitle)?.measure(Constraints(maxWidth = column))
         val subtitleGap = HLTabHeaderMetrics.subtitleGap.roundToPx()
         val actionsTop = if (beside) 0 else max(title.height, lineHeight) + HLTabHeaderMetrics.stackedGap.roundToPx()
-        val subtitleTop = if (beside || actions == null) title.height + subtitleGap else actionsTop + actions.height + subtitleGap
+        val subtitleTop = if (beside) title.height + subtitleGap else actionsTop + actions.height + subtitleGap
         val height = maxOf(title.height, actions?.let { actionsTop + it.height } ?: 0, subtitle?.let { subtitleTop + it.height } ?: 0, lineHeight)
         return layout(width, height) {
             title.placeRelative(0, 0)

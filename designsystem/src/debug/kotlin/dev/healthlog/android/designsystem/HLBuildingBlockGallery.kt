@@ -159,10 +159,14 @@ private fun buttonRows() {
     )
     HLCard {
         HLFlowLayout(spacing = HLSpace.sm) {
-            for (amount in listOf(250, 500, 750)) HLButton("+$amount ml", variant = HLButton.Variant.secondary, size = HLButton.Size.small) {}
+            for (amount in listOf(250, 500, 750)) HLButton("+$amount ml", variant = HLButton.Variant.secondary, size = HLButton.Size.compact) {}
         }
     }
     HlOnboardingSize { HLButton("Los geht’s") {} }
+    HLSectionHeader("Ältere Formen und Größen")
+    HLButton("Zurückhaltend", variant = HLButton.Variant.restrained) {}
+    HLButton("Ohne Rahmen", variant = HLButton.Variant.ghost) {}
+    HLButton("Groß", size = HLButton.Size.large) {}
 }
 
 @Composable

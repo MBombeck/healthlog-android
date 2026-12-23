@@ -307,7 +307,7 @@ fun AddMedicationSheet(
 
 // MARK: - Sections
 
-// omitted: photoOfMedSection, showPhotoOfMedSheet, prefillFields: the photo of a package is read on the iPhone by Apple's text recognition and never leaves it; the first version has no counterpart, and a row that leads nowhere would be worse than none
+// omitted: sheet, photoOfMedSection, showPhotoOfMedSheet, prefillFields: the photo of a package is read on the iPhone by Apple's text recognition and never leaves it; the first version has no counterpart, and a row that leads nowhere would be worse than none
 
 @Composable
 private fun AddMedicationSheetState.requiredSection(focusManager: FocusManager) = Section {

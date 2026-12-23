@@ -509,7 +509,8 @@ private fun AddMedicationSheetState.scheduleSection() = HLCard {
 | `.font`, `.foregroundStyle` on a container | `TextEnvironment(font, foregroundStyle) { … }` |
 | `Image(systemName: "bell")`, `Label` | `Image("bell")`, `Label(…)`; a new name needs a line in `port/symbols/map.txt` |
 | `Button(action:label:)`, `.buttonStyle` | `Button(action, style = …) { … }` |
-| `TextField`, `SecureField`, `Toggle`, `Stepper`, `Picker`, `DatePicker` | the same names; `Picker` is `MenuPicker` or `SegmentedPicker` |
+| `TextField`, `SecureField`, `Toggle`, `Stepper`, `Picker`, `DatePicker`, `LabeledContent` | the same names; outside a form `Picker` is `MenuPicker` or `SegmentedPicker` |
+| `.simultaneousGesture(TapGesture().onEnded { })`, `.scrollDismissesKeyboard(.interactively)` | `Modifier.simultaneousTap { }`, `Modifier.scrollDismissesKeyboard()` |
 | `Menu`, `.contextMenu` | `Menu({ Button(…) {}; Divider() }) { label }`, `ContextMenu` |
 | `.alert`, `.hlConfirmDestructive` | `Alert`, `HlConfirmDestructive` |
 | `ProgressView`, `Divider`, `ViewThatFits`, `@ScaledMetric` | `ProgressView`, `Divider`, `ViewThatFits`, `scaledMetric(…)` |

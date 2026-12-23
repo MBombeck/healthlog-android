@@ -14,143 +14,143 @@ HealthLog/Cache/SWRSignpost.swift	9f33cd23503127eb	1.7.0	core/src/main/kotlin/de
 HealthLog/DesignSystem/AIProvider+Iconography.swift	77557e0244ab82c9	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/AIProvider+Iconography.kt	deferred	designsystem		no page of the proof and no gallery section uses it
 HealthLog/DesignSystem/AISourceChoicePicker.swift	2bd7657256a8ca27	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/AISourceChoicePicker.kt	deferred	designsystem		no page of the proof and no gallery section uses it
 HealthLog/DesignSystem/AISourceOption.swift	b14c73c0525ba3d7	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/AISourceOption.kt	deferred	designsystem		no page of the proof and no gallery section uses it
-HealthLog/DesignSystem/AXChartHelpers.swift	15651b6d22241b0e	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/AXChartHelpers.kt	open	designsystem		adapter: Android has no audio graph; the summary text is spoken
-HealthLog/DesignSystem/AccessibilityModifiers.swift	f33623453cb1d6d7	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/AccessibilityModifiers.kt	open	designsystem		
+HealthLog/DesignSystem/AXChartHelpers.swift	15651b6d22241b0e	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/AXChartHelpers.kt	ported	designsystem		adapter: Android has no audio graph; the summary text is spoken
+HealthLog/DesignSystem/AccessibilityModifiers.swift	f33623453cb1d6d7	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/AccessibilityModifiers.kt	ported	designsystem		
 HealthLog/DesignSystem/AvatarBadge.swift	7c2a0f176583a275	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/AvatarBadge.kt	deferred	designsystem		no page of the proof and no gallery section uses it
-HealthLog/DesignSystem/ComplianceBand.swift	33edec85140f1682	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/ComplianceBand.kt	open	designsystem		
-HealthLog/DesignSystem/CriticalAlarmFailureBanner.swift	5e1ee7dd1d2ad05b	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/CriticalAlarmFailureBanner.kt	open	designsystem		
-HealthLog/DesignSystem/CyclePhasePalette.swift	0a1199ec6241f5a6	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/CyclePhasePalette.kt	open	designsystem		
+HealthLog/DesignSystem/ComplianceBand.swift	33edec85140f1682	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/ComplianceBand.kt	ported	designsystem		
+HealthLog/DesignSystem/CriticalAlarmFailureBanner.swift	5e1ee7dd1d2ad05b	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/CriticalAlarmFailureBanner.kt	ported	designsystem		
+HealthLog/DesignSystem/CyclePhasePalette.swift	0a1199ec6241f5a6	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/CyclePhasePalette.kt	ported	designsystem		
 HealthLog/DesignSystem/DashboardHeader.swift	5ee3dd88656e5f40	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/DashboardHeader.kt	deferred	designsystem		no page of the proof and no gallery section uses it
-HealthLog/DesignSystem/FeatureDisabledCard.swift	993d24ff635ac646	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/FeatureDisabledCard.kt	open	designsystem		
+HealthLog/DesignSystem/FeatureDisabledCard.swift	993d24ff635ac646	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/FeatureDisabledCard.kt	ported	designsystem		
 HealthLog/DesignSystem/HLAcknowledgeAlert.swift	1946cc7b1f40a7cc	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLAcknowledgeAlert.kt	deferred	designsystem		no page of the proof and no gallery section uses it
 HealthLog/DesignSystem/HLAdaptiveDatePickerStyle.swift	99c60ee16c0e369b	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLAdaptiveDatePickerStyle.kt	deferred	designsystem		no page of the proof and no gallery section uses it
-HealthLog/DesignSystem/HLAdaptiveGrid.swift	81a76bf442cf2554	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLAdaptiveGrid.kt	open	designsystem		
+HealthLog/DesignSystem/HLAdaptiveGrid.swift	81a76bf442cf2554	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLAdaptiveGrid.kt	ported	designsystem		
 HealthLog/DesignSystem/HLAdaptiveSegmentedPicker.swift	4524e09b8b9aca60	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLAdaptiveSegmentedPicker.kt	deferred	designsystem		only the building block gallery uses it
 HealthLog/DesignSystem/HLAdaptiveStack.swift	4a352d3c852a9930	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLAdaptiveStack.kt	deferred	designsystem		no page of the proof and no gallery section uses it
-HealthLog/DesignSystem/HLAsyncListScreen.swift	08d48d078151197c	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLAsyncListScreen.kt	open	designsystem		
-HealthLog/DesignSystem/HLBadge.swift	9e49f7f56629791c	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLBadge.kt	open	designsystem		
-HealthLog/DesignSystem/HLBorderBeam.swift	a5229ca1c112f385	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLBorderBeam.kt	open	designsystem		
-HealthLog/DesignSystem/HLBuildingBlockGallery+Actions.swift	6765a1cd53ca75f2	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLBuildingBlockGallery+Actions.kt	open	designsystem		
-HealthLog/DesignSystem/HLBuildingBlockGallery+Charts.swift	e594786fe639c546	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLBuildingBlockGallery+Charts.kt	open	designsystem		
-HealthLog/DesignSystem/HLBuildingBlockGallery+Forms.swift	6bc71c070b05979a	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLBuildingBlockGallery+Forms.kt	open	designsystem		
-HealthLog/DesignSystem/HLBuildingBlockGallery+Rows.swift	1b62d83cbf2ac152	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLBuildingBlockGallery+Rows.kt	open	designsystem		
-HealthLog/DesignSystem/HLBuildingBlockGallery.swift	2238c30e66be50e8	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLBuildingBlockGallery.kt	open	designsystem		
-HealthLog/DesignSystem/HLButton.swift	2abacfd7cf2cecf3	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLButton.kt	open	designsystem		
-HealthLog/DesignSystem/HLButtonLabel.swift	8de03a811144085b	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLButtonLabel.kt	open	designsystem		
-HealthLog/DesignSystem/HLButtonPair.swift	4da4d27d36ca7244	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLButtonPair.kt	open	designsystem		
+HealthLog/DesignSystem/HLAsyncListScreen.swift	08d48d078151197c	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLAsyncListScreen.kt	ported	designsystem		
+HealthLog/DesignSystem/HLBadge.swift	9e49f7f56629791c	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLBadge.kt	ported	designsystem		
+HealthLog/DesignSystem/HLBorderBeam.swift	a5229ca1c112f385	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLBorderBeam.kt	ported	designsystem		
+HealthLog/DesignSystem/HLBuildingBlockGallery+Actions.swift	6765a1cd53ca75f2	1.7.0	designsystem/src/debug/kotlin/dev/healthlog/android/designsystem/HLBuildingBlockGallery+Actions.kt	ported	designsystem		
+HealthLog/DesignSystem/HLBuildingBlockGallery+Charts.swift	e594786fe639c546	1.7.0	designsystem/src/debug/kotlin/dev/healthlog/android/designsystem/HLBuildingBlockGallery+Charts.kt	ported	designsystem		
+HealthLog/DesignSystem/HLBuildingBlockGallery+Forms.swift	6bc71c070b05979a	1.7.0	designsystem/src/debug/kotlin/dev/healthlog/android/designsystem/HLBuildingBlockGallery+Forms.kt	ported	designsystem		
+HealthLog/DesignSystem/HLBuildingBlockGallery+Rows.swift	1b62d83cbf2ac152	1.7.0	designsystem/src/debug/kotlin/dev/healthlog/android/designsystem/HLBuildingBlockGallery+Rows.kt	ported	designsystem		
+HealthLog/DesignSystem/HLBuildingBlockGallery.swift	2238c30e66be50e8	1.7.0	designsystem/src/debug/kotlin/dev/healthlog/android/designsystem/HLBuildingBlockGallery.kt	ported	designsystem		
+HealthLog/DesignSystem/HLButton.swift	2abacfd7cf2cecf3	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLButton.kt	ported	designsystem		
+HealthLog/DesignSystem/HLButtonLabel.swift	8de03a811144085b	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLButtonLabel.kt	ported	designsystem		
+HealthLog/DesignSystem/HLButtonPair.swift	4da4d27d36ca7244	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLButtonPair.kt	ported	designsystem		
 HealthLog/DesignSystem/HLButtonRow.swift	6f06494f743080e6	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLButtonRow.kt	deferred	designsystem		only the building block gallery uses it
-HealthLog/DesignSystem/HLCard.swift	a6b0e61571f23c1e	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLCard.kt	open	designsystem		
-HealthLog/DesignSystem/HLCardLabel.swift	cea4773c2803e257	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLCardLabel.kt	open	designsystem		
-HealthLog/DesignSystem/HLCardMark.swift	1622d1d7fb69bd65	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLCardMark.kt	open	designsystem		
-HealthLog/DesignSystem/HLChartAxis.swift	48d45ec3b3e83192	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLChartAxis.kt	open	designsystem		
-HealthLog/DesignSystem/HLChartDateAxis.swift	457236462a391282	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLChartDateAxis.kt	open	designsystem		
-HealthLog/DesignSystem/HLChartReferenceLines.swift	60ee5075e3bf66e1	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLChartReferenceLines.kt	open	designsystem		
-HealthLog/DesignSystem/HLChartScrubber.swift	f84ecefec8791718	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLChartScrubber.kt	open	designsystem		
-HealthLog/DesignSystem/HLChip.swift	3308648912533eff	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLChip.kt	open	designsystem		
+HealthLog/DesignSystem/HLCard.swift	a6b0e61571f23c1e	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLCard.kt	ported	designsystem		
+HealthLog/DesignSystem/HLCardLabel.swift	cea4773c2803e257	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLCardLabel.kt	ported	designsystem		
+HealthLog/DesignSystem/HLCardMark.swift	1622d1d7fb69bd65	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLCardMark.kt	ported	designsystem		
+HealthLog/DesignSystem/HLChartAxis.swift	48d45ec3b3e83192	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLChartAxis.kt	ported	designsystem		
+HealthLog/DesignSystem/HLChartDateAxis.swift	457236462a391282	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLChartDateAxis.kt	ported	designsystem		
+HealthLog/DesignSystem/HLChartReferenceLines.swift	60ee5075e3bf66e1	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLChartReferenceLines.kt	ported	designsystem		
+HealthLog/DesignSystem/HLChartScrubber.swift	f84ecefec8791718	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLChartScrubber.kt	ported	designsystem		
+HealthLog/DesignSystem/HLChip.swift	3308648912533eff	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLChip.kt	ported	designsystem		
 HealthLog/DesignSystem/HLChoiceRow.swift	2b1811dd417649b2	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLChoiceRow.kt	deferred	designsystem		only the building block gallery uses it
 HealthLog/DesignSystem/HLCompactActionPair.swift	674b47be78224815	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLCompactActionPair.kt	deferred	designsystem		no page of the proof and no gallery section uses it
-HealthLog/DesignSystem/HLComplianceBar.swift	ee8ff3146e819547	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLComplianceBar.kt	open	designsystem		
+HealthLog/DesignSystem/HLComplianceBar.swift	ee8ff3146e819547	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLComplianceBar.kt	ported	designsystem		
 HealthLog/DesignSystem/HLComposerBar.swift	4761f9d0a52b85f0	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLComposerBar.kt	deferred	designsystem		only the building block gallery uses it
-HealthLog/DesignSystem/HLConfirmDestructive.swift	28572d532e55289d	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLConfirmDestructive.kt	open	designsystem		
-HealthLog/DesignSystem/HLConfirmGlyph.swift	5b7b63b4a6e4134b	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLConfirmGlyph.kt	open	designsystem		
-HealthLog/DesignSystem/HLContrastClamp.swift	75ab470697fb5462	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLContrastClamp.kt	open	designsystem		
-HealthLog/DesignSystem/HLControlWord.swift	a5e743fba74da92f	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLControlWord.kt	open	designsystem		
+HealthLog/DesignSystem/HLConfirmDestructive.swift	28572d532e55289d	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLConfirmDestructive.kt	ported	designsystem		
+HealthLog/DesignSystem/HLConfirmGlyph.swift	5b7b63b4a6e4134b	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLConfirmGlyph.kt	ported	designsystem		
+HealthLog/DesignSystem/HLContrastClamp.swift	75ab470697fb5462	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLContrastClamp.kt	ported	designsystem		
+HealthLog/DesignSystem/HLControlWord.swift	a5e743fba74da92f	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLControlWord.kt	ported	designsystem		
 HealthLog/DesignSystem/HLCycleRing+Previews.swift	19613f58f06b469d	1.7.0		dropped	designsystem		Xcode previews only
 HealthLog/DesignSystem/HLCycleRing.swift	295bc2b7dbc7e6bc	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLCycleRing.kt	deferred	designsystem		no page of the proof and no gallery section uses it
 HealthLog/DesignSystem/HLCycleRingGlow.swift	a8327f0ed021ab6f	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLCycleRingGlow.kt	deferred	designsystem		no page of the proof and no gallery section uses it
 HealthLog/DesignSystem/HLDateFormat+CalendarDate.swift	a8f12ff3c08c6c4c	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLDateFormat+CalendarDate.kt	deferred	designsystem		no page of the proof and no gallery section uses it
-HealthLog/DesignSystem/HLDateFormat+Spans.swift	2400d0ec9963f8b9	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLDateFormat+Spans.kt	deferred	designsystem		no page of the proof and no gallery section uses it
-HealthLog/DesignSystem/HLDateFormat.swift	4a363acae4a3bc20	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLDateFormat.kt	open	designsystem		
-HealthLog/DesignSystem/HLDeleteAction.swift	acae0cd894a16a7b	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLDeleteAction.kt	open	designsystem		
-HealthLog/DesignSystem/HLDiscardGuard.swift	295cef84eec439ff	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLDiscardGuard.kt	open	designsystem		
-HealthLog/DesignSystem/HLDisclosureChevron.swift	3c03e527206aa871	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLDisclosureChevron.kt	open	designsystem		
+HealthLog/DesignSystem/HLDateFormat+Spans.swift	2400d0ec9963f8b9	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLDateFormat+Spans.kt	ported	designsystem		
+HealthLog/DesignSystem/HLDateFormat.swift	4a363acae4a3bc20	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLDateFormat.kt	ported	designsystem		
+HealthLog/DesignSystem/HLDeleteAction.swift	acae0cd894a16a7b	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLDeleteAction.kt	ported	designsystem		
+HealthLog/DesignSystem/HLDiscardGuard.swift	295cef84eec439ff	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLDiscardGuard.kt	ported	designsystem		
+HealthLog/DesignSystem/HLDisclosureChevron.swift	3c03e527206aa871	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLDisclosureChevron.kt	ported	designsystem		
 HealthLog/DesignSystem/HLEdgeFade.swift	730abe74ed47ed26	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLEdgeFade.kt	deferred	designsystem		only the building block gallery uses it
-HealthLog/DesignSystem/HLEmptyNote.swift	47e9083dc3addfe3	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLEmptyNote.kt	open	designsystem		
-HealthLog/DesignSystem/HLEmptyState.swift	8109fad6f46c586d	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLEmptyState.kt	open	designsystem		
-HealthLog/DesignSystem/HLErrorBanner.swift	cfd77761537025d8	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLErrorBanner.kt	open	designsystem		
-HealthLog/DesignSystem/HLFactRow.swift	652ce09421de30d0	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLFactRow.kt	open	designsystem		
-HealthLog/DesignSystem/HLFloatingPeriodControl.swift	c5d66f5419371402	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLFloatingPeriodControl.kt	open	designsystem		
-HealthLog/DesignSystem/HLFlowLayout.swift	e194b9c9a3de9678	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLFlowLayout.kt	open	designsystem		
-HealthLog/DesignSystem/HLFormErrorText.swift	0519c39d70117bbf	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLFormErrorText.kt	open	designsystem		
-HealthLog/DesignSystem/HLFormField.swift	178e0b7a054f37fd	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLFormField.kt	open	designsystem		
-HealthLog/DesignSystem/HLFormPicker.swift	cff9af65c2df957a	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLFormPicker.kt	open	designsystem		
-HealthLog/DesignSystem/HLHeadingLine.swift	98baaf172e6ab3c0	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLHeadingLine.kt	open	designsystem		
+HealthLog/DesignSystem/HLEmptyNote.swift	47e9083dc3addfe3	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLEmptyNote.kt	ported	designsystem		
+HealthLog/DesignSystem/HLEmptyState.swift	8109fad6f46c586d	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLEmptyState.kt	ported	designsystem		
+HealthLog/DesignSystem/HLErrorBanner.swift	cfd77761537025d8	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLErrorBanner.kt	ported	designsystem		
+HealthLog/DesignSystem/HLFactRow.swift	652ce09421de30d0	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLFactRow.kt	ported	designsystem		
+HealthLog/DesignSystem/HLFloatingPeriodControl.swift	c5d66f5419371402	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLFloatingPeriodControl.kt	ported	designsystem		
+HealthLog/DesignSystem/HLFlowLayout.swift	e194b9c9a3de9678	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLFlowLayout.kt	ported	designsystem		
+HealthLog/DesignSystem/HLFormErrorText.swift	0519c39d70117bbf	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLFormErrorText.kt	ported	designsystem		
+HealthLog/DesignSystem/HLFormField.swift	178e0b7a054f37fd	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLFormField.kt	ported	designsystem		
+HealthLog/DesignSystem/HLFormPicker.swift	cff9af65c2df957a	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLFormPicker.kt	ported	designsystem		
+HealthLog/DesignSystem/HLHeadingLine.swift	98baaf172e6ab3c0	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLHeadingLine.kt	ported	designsystem		
 HealthLog/DesignSystem/HLHomeCard.swift	55bc06851528dd60	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLHomeCard.kt	deferred	designsystem		no page of the proof and no gallery section uses it
-HealthLog/DesignSystem/HLIconButton.swift	7d7ad2f09ed5a5ad	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLIconButton.kt	open	designsystem		
-HealthLog/DesignSystem/HLIconTextRow.swift	d9768316bedeaa66	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLIconTextRow.kt	open	designsystem		
+HealthLog/DesignSystem/HLIconButton.swift	7d7ad2f09ed5a5ad	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLIconButton.kt	ported	designsystem		
+HealthLog/DesignSystem/HLIconTextRow.swift	d9768316bedeaa66	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLIconTextRow.kt	ported	designsystem		
 HealthLog/DesignSystem/HLIdentifierText.swift	3d4db39e65c8bf3a	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLIdentifierText.kt	deferred	designsystem		only the building block gallery uses it
-HealthLog/DesignSystem/HLInlineProgress.swift	e1ee29ecc80ad6f5	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLInlineProgress.kt	open	designsystem		
+HealthLog/DesignSystem/HLInlineProgress.swift	e1ee29ecc80ad6f5	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLInlineProgress.kt	ported	designsystem		
 HealthLog/DesignSystem/HLInsightProse.swift	729946f08eeca281	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLInsightProse.kt	deferred	designsystem		no page of the proof and no gallery section uses it
-HealthLog/DesignSystem/HLLayout.swift	998cbd266815de26	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLLayout.kt	open	designsystem		
-HealthLog/DesignSystem/HLLearnLinks.swift	13c3941f6ca4da15	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLLearnLinks.kt	open	designsystem		
-HealthLog/DesignSystem/HLLinkButton.swift	f8204b87f79f983c	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLLinkButton.kt	open	designsystem		
+HealthLog/DesignSystem/HLLayout.swift	998cbd266815de26	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLLayout.kt	ported	designsystem		
+HealthLog/DesignSystem/HLLearnLinks.swift	13c3941f6ca4da15	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLLearnLinks.kt	ported	designsystem		
+HealthLog/DesignSystem/HLLinkButton.swift	f8204b87f79f983c	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLLinkButton.kt	ported	designsystem		
 HealthLog/DesignSystem/HLListDetail.swift	c0359b57b55f5533	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLListDetail.kt	deferred	designsystem		no page of the proof and no gallery section uses it
 HealthLog/DesignSystem/HLListRow.swift	580ce2f7deb39564	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLListRow.kt	deferred	designsystem		only the building block gallery uses it
-HealthLog/DesignSystem/HLLoadMoreRow.swift	0fc547a93870bfdf	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLLoadMoreRow.kt	open	designsystem		
-HealthLog/DesignSystem/HLLocalizedKey.swift	4d5f23bb8bf9d22d	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLLocalizedKey.kt	open	designsystem		
+HealthLog/DesignSystem/HLLoadMoreRow.swift	0fc547a93870bfdf	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLLoadMoreRow.kt	ported	designsystem		
+HealthLog/DesignSystem/HLLocalizedKey.swift	4d5f23bb8bf9d22d	1.7.0		dropped	designsystem		reads the words out of a LocalizedStringKey; a text is a String here and needs no way back
 HealthLog/DesignSystem/HLMetricTileChrome.swift	f7fc6b614a9a3f00	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLMetricTileChrome.kt	deferred	designsystem		only the building block gallery uses it
 HealthLog/DesignSystem/HLNumberField.swift	00b8bdeeeba7c8b6	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLNumberField.kt	deferred	designsystem		no page of the proof and no gallery section uses it
-HealthLog/DesignSystem/HLPage.swift	426c8ff23bcc411f	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLPage.kt	open	designsystem		
+HealthLog/DesignSystem/HLPage.swift	426c8ff23bcc411f	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLPage.kt	ported	designsystem		
 HealthLog/DesignSystem/HLPerfSignpost.swift	d8407f7548a60b8b	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLPerfSignpost.kt	deferred	designsystem		diagnostics or another area, no flow of the proof needs it
-HealthLog/DesignSystem/HLPeriodCommand.swift	6647cc813699bdc9	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLPeriodCommand.kt	open	designsystem		
+HealthLog/DesignSystem/HLPeriodCommand.swift	6647cc813699bdc9	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLPeriodCommand.kt	deferred	designsystem		the Period menu in the menu bar of a wide iPad window; the first version is the phone
 HealthLog/DesignSystem/HLPeriodPicker.swift	5894676751c028fe	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLPeriodPicker.kt	deferred	designsystem		only the building block gallery uses it
-HealthLog/DesignSystem/HLPressableButtonStyle.swift	eef0b4ebff0cf51f	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLPressableButtonStyle.kt	open	designsystem		
+HealthLog/DesignSystem/HLPressableButtonStyle.swift	eef0b4ebff0cf51f	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLPressableButtonStyle.kt	ported	designsystem		
 HealthLog/DesignSystem/HLPrivacyCoverWindow.swift	d1f2d8de12030312	1.7.0		dropped	designsystem		a UIWindow above the scene; Android hides the preview with FLAG_SECURE
 HealthLog/DesignSystem/HLProfileAvatar.swift	6eed1b442e88d511	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLProfileAvatar.kt	deferred	designsystem		no page of the proof and no gallery section uses it
 HealthLog/DesignSystem/HLProseBlock.swift	563f16636c4b1b00	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLProseBlock.kt	deferred	designsystem		no page of the proof and no gallery section uses it
-HealthLog/DesignSystem/HLPullToRefresh.swift	a784bc20a408e949	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLPullToRefresh.kt	open	designsystem		
+HealthLog/DesignSystem/HLPullToRefresh.swift	a784bc20a408e949	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLPullToRefresh.kt	ported	designsystem		
 HealthLog/DesignSystem/HLRangeBand.swift	028a6bd9cae7128e	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLRangeBand.kt	deferred	designsystem		only the building block gallery uses it
-HealthLog/DesignSystem/HLRangePicker.swift	13c92ae57f2d8b52	1.7.0	core/src/main/kotlin/dev/healthlog/android/designsystem/HLTimeRange.kt,designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLRangePicker.kt	open	designsystem		HLTimeRange in core, the control is a view
+HealthLog/DesignSystem/HLRangePicker.swift	13c92ae57f2d8b52	1.7.0	core/src/main/kotlin/dev/healthlog/android/designsystem/HLTimeRange.kt,designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLRangePicker.kt	ported	designsystem		HLTimeRange in core, the control is a view
 HealthLog/DesignSystem/HLRing.swift	5f1b438edf7dcd54	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLRing.kt	deferred	designsystem		only the building block gallery uses it
-HealthLog/DesignSystem/HLRow+Kinds.swift	cf6e03cbd86c5aa8	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLRow+Kinds.kt	open	designsystem		
-HealthLog/DesignSystem/HLRow.swift	e9f7bd2ba049cab8	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLRow.kt	open	designsystem		
-HealthLog/DesignSystem/HLRowGlyph.swift	3ed9e9fad82aff90	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLRowGlyph.kt	open	designsystem		
-HealthLog/DesignSystem/HLRowLayout.swift	8c1fa126a2ebcd6d	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLRowLayout.kt	open	designsystem		
-HealthLog/DesignSystem/HLRowValue.swift	3c9ae193d42f6cf5	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLRowValue.kt	open	designsystem		
+HealthLog/DesignSystem/HLRow+Kinds.swift	cf6e03cbd86c5aa8	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLRow+Kinds.kt	ported	designsystem		
+HealthLog/DesignSystem/HLRow.swift	e9f7bd2ba049cab8	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLRow.kt	ported	designsystem		
+HealthLog/DesignSystem/HLRowGlyph.swift	3ed9e9fad82aff90	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLRowGlyph.kt	ported	designsystem		
+HealthLog/DesignSystem/HLRowLayout.swift	8c1fa126a2ebcd6d	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLRowLayout.kt	ported	designsystem		
+HealthLog/DesignSystem/HLRowValue.swift	3c9ae193d42f6cf5	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLRowValue.kt	ported	designsystem		
 HealthLog/DesignSystem/HLScoreBand.swift	3552bc614f9646d1	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLScoreBand.kt	deferred	designsystem		only the building block gallery uses it
 HealthLog/DesignSystem/HLScoreRing.swift	61982ee92147b7b4	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLScoreRing.kt	deferred	designsystem		only the building block gallery uses it
 HealthLog/DesignSystem/HLScoreRingLockup.swift	233fad96719bc319	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLScoreRingLockup.kt	deferred	designsystem		no page of the proof and no gallery section uses it
-HealthLog/DesignSystem/HLScreenBackground.swift	1856df8216323173	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLScreenBackground.kt	open	designsystem		
-HealthLog/DesignSystem/HLSecretEntry.swift	01d26963096858f5	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLSecretEntry.kt	open	designsystem		
-HealthLog/DesignSystem/HLSectionHeader.swift	c7a9658cba15db69	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLSectionHeader.kt	open	designsystem		
-HealthLog/DesignSystem/HLSeriesPointCallout.swift	a4d222c9648f1ce6	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLSeriesPointCallout.kt	open	designsystem		
+HealthLog/DesignSystem/HLScreenBackground.swift	1856df8216323173	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLScreenBackground.kt	ported	designsystem		
+HealthLog/DesignSystem/HLSecretEntry.swift	01d26963096858f5	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLSecretEntry.kt	ported	designsystem		
+HealthLog/DesignSystem/HLSectionHeader.swift	c7a9658cba15db69	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLSectionHeader.kt	ported	designsystem		
+HealthLog/DesignSystem/HLSeriesPointCallout.swift	a4d222c9648f1ce6	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLSeriesPointCallout.kt	ported	designsystem		
 HealthLog/DesignSystem/HLSettingsActionRow+Convenience.swift	cc7d7951eac02a75	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLSettingsActionRow+Convenience.kt	deferred	designsystem		no page of the proof and no gallery section uses it
-HealthLog/DesignSystem/HLSettingsIconChip.swift	5fd7c932796ffaca	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLSettingsIconChip.kt	open	designsystem		
+HealthLog/DesignSystem/HLSettingsIconChip.swift	5fd7c932796ffaca	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLSettingsIconChip.kt	ported	designsystem		
 HealthLog/DesignSystem/HLSettingsPage.swift	f943334b3b755cab	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLSettingsPage.kt	deferred	designsystem		no page of the proof and no gallery section uses it
-HealthLog/DesignSystem/HLSettingsRow.swift	fc24734733359e71	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLSettingsRow.kt	open	designsystem		
+HealthLog/DesignSystem/HLSettingsRow.swift	fc24734733359e71	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLSettingsRow.kt	ported	designsystem		
 HealthLog/DesignSystem/HLSettingsStatRow.swift	fa0bb6645719f722	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLSettingsStatRow.kt	deferred	designsystem		only the building block gallery uses it
-HealthLog/DesignSystem/HLSettingsToggleRow.swift	cbb25bc8a947b0e4	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLSettingsToggleRow.kt	open	designsystem		
-HealthLog/DesignSystem/HLSheet.swift	cf5d9dc512bc864d	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLSheet.kt	open	designsystem		
+HealthLog/DesignSystem/HLSettingsToggleRow.swift	cbb25bc8a947b0e4	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLSettingsToggleRow.kt	ported	designsystem		
+HealthLog/DesignSystem/HLSheet.swift	cf5d9dc512bc864d	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLSheet.kt	ported	designsystem		
 HealthLog/DesignSystem/HLSheetPresence.swift	3d58beedf898121d	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLSheetPresence.kt	deferred	designsystem		no page of the proof and no gallery section uses it
-HealthLog/DesignSystem/HLSheetScaffold.swift	7e529fb0de8afcd2	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLSheetScaffold.kt	open	designsystem		
-HealthLog/DesignSystem/HLSkeleton.swift	537973e97cee6e28	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLSkeleton.kt	open	designsystem		
+HealthLog/DesignSystem/HLSheetScaffold.swift	7e529fb0de8afcd2	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLSheetScaffold.kt,designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLForm.kt	ported	designsystem		
+HealthLog/DesignSystem/HLSkeleton.swift	537973e97cee6e28	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLSkeleton.kt	ported	designsystem		
 HealthLog/DesignSystem/HLSparkline.swift	42ae363dc615a70d	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLSparkline.kt	deferred	designsystem		only the building block gallery uses it
-HealthLog/DesignSystem/HLStatGrid.swift	c53633b6796460ce	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLStatGrid.kt	open	designsystem		
-HealthLog/DesignSystem/HLStateContainer.swift	5433a79a3fe00957	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLStateContainer.kt	open	designsystem		
-HealthLog/DesignSystem/HLStatusPill.swift	502a656a68795ba8	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLStatusPill.kt	open	designsystem		
+HealthLog/DesignSystem/HLStatGrid.swift	c53633b6796460ce	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLStatGrid.kt	ported	designsystem		
+HealthLog/DesignSystem/HLStateContainer.swift	5433a79a3fe00957	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLStateContainer.kt	ported	designsystem		
+HealthLog/DesignSystem/HLStatusPill.swift	502a656a68795ba8	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLStatusPill.kt	ported	designsystem		
 HealthLog/DesignSystem/HLStepperHeader.swift	3c5508091920e6c7	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLStepperHeader.kt	deferred	designsystem		only the building block gallery uses it
 HealthLog/DesignSystem/HLSwipeToDismiss.swift	c790422ad154f9e0	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLSwipeToDismiss.kt	deferred	designsystem		no page of the proof and no gallery section uses it
 HealthLog/DesignSystem/HLSyncActivityGlyph.swift	3e39772645ad31b8	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLSyncActivityGlyph.kt	deferred	designsystem		no page of the proof and no gallery section uses it
 HealthLog/DesignSystem/HLSyncBanner.swift	b3c4d7f18ea3bbb9	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLSyncBanner.kt	deferred	designsystem		no page of the proof and no gallery section uses it
-HealthLog/DesignSystem/HLSyncStatusFooter.swift	9c0da5951d569b03	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLSyncStatusFooter.kt	open	designsystem		
-HealthLog/DesignSystem/HLTabHeader.swift	f4a12e890b4473b7	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLTabHeader.kt	open	designsystem		
-HealthLog/DesignSystem/HLTabHeaderActions.swift	a37e82b2ae0ca19c	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLTabHeaderActions.kt	open	designsystem		
-HealthLog/DesignSystem/HLTextField.swift	ef191a02e0fcb572	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLTextField.kt	open	designsystem		
-HealthLog/DesignSystem/HLTextLink.swift	1433ff9faea3fcc9	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLTextLink.kt	open	designsystem		
-HealthLog/DesignSystem/HLTextRole.swift	129a3a0fd2f72aa4	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLTextRole.kt	open	designsystem		
-HealthLog/DesignSystem/HLTileActionButton.swift	fea2cc0a8bd268d5	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLTileActionButton.kt	open	designsystem		
-HealthLog/DesignSystem/HLTileActionRow.swift	81c9f4e6c13e23b0	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLTileActionRow.kt	open	designsystem		
+HealthLog/DesignSystem/HLSyncStatusFooter.swift	9c0da5951d569b03	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLSyncStatusFooter.kt	ported	designsystem		
+HealthLog/DesignSystem/HLTabHeader.swift	f4a12e890b4473b7	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLTabHeader.kt	ported	designsystem		
+HealthLog/DesignSystem/HLTabHeaderActions.swift	a37e82b2ae0ca19c	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLTabHeaderActions.kt	ported	designsystem		
+HealthLog/DesignSystem/HLTextField.swift	ef191a02e0fcb572	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLTextField.kt	ported	designsystem		
+HealthLog/DesignSystem/HLTextLink.swift	1433ff9faea3fcc9	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLTextLink.kt	ported	designsystem		
+HealthLog/DesignSystem/HLTextRole.swift	129a3a0fd2f72aa4	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLTextRole.kt,designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLTextRole+Spec.kt	ported	designsystem		
+HealthLog/DesignSystem/HLTileActionButton.swift	fea2cc0a8bd268d5	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLTileActionButton.kt	ported	designsystem		
+HealthLog/DesignSystem/HLTileActionRow.swift	81c9f4e6c13e23b0	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLTileActionRow.kt	ported	designsystem		
 HealthLog/DesignSystem/HLTimeFormat.swift	0d22ddb872abd0ab	1.7.0	core/src/main/kotlin/dev/healthlog/android/designsystem/HLTimeFormat.kt	ported	core		
-HealthLog/DesignSystem/HLToggleStyle.swift	a97f92cd012c3c5a	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLToggleStyle.kt	deferred	designsystem		no page of the proof and no gallery section uses it
-HealthLog/DesignSystem/HLToolbarPriority.swift	ef62621fc35b6a0e	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLToolbarPriority.kt	open	designsystem		
+HealthLog/DesignSystem/HLToggleStyle.swift	a97f92cd012c3c5a	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLToggleStyle.kt	ported	designsystem		
+HealthLog/DesignSystem/HLToolbarPriority.swift	ef62621fc35b6a0e	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLToolbarPriority.kt	deferred	designsystem		no page of the proof uses it
 HealthLog/DesignSystem/HLUndoToast.swift	2b5b2842cdc2476d	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLUndoToast.kt	deferred	designsystem		no page of the proof and no gallery section uses it
 HealthLog/DesignSystem/HLValueFormat.swift	1c52b004520cce69	1.7.0	core/src/main/kotlin/dev/healthlog/android/designsystem/HLValueFormat.kt	ported	core		
-HealthLog/DesignSystem/HLValueText.swift	6d25c1c52bf98666	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLValueText.kt	open	designsystem		
-HealthLog/DesignSystem/HLWholeWordText.swift	b3f8ea5ed658d79b	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLWholeWordText.kt	open	designsystem		
-HealthLog/DesignSystem/HLZoomTransition.swift	c728edb12f9dce1a	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLZoomTransition.kt	open	designsystem		
+HealthLog/DesignSystem/HLValueText.swift	6d25c1c52bf98666	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLValueText.kt	ported	designsystem		
+HealthLog/DesignSystem/HLWholeWordText.swift	b3f8ea5ed658d79b	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLWholeWordText.kt	ported	designsystem		
+HealthLog/DesignSystem/HLZoomTransition.swift	c728edb12f9dce1a	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLZoomTransition.kt	ported	designsystem		
 HealthLog/DesignSystem/IconMapping.swift	a7c7fb79932fdd2f	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/IconMapping.kt	deferred	designsystem		no page of the proof and no gallery section uses it
 HealthLog/DesignSystem/InsightsTileSurface.swift	95d13ec74f7890ac	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/InsightsTileSurface.kt	deferred	designsystem		no page of the proof and no gallery section uses it
-HealthLog/DesignSystem/LiquidGlass.swift	e325f3babbee83a4	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/LiquidGlass.kt	open	designsystem		adapter: Haze behind hlGlassEffect
+HealthLog/DesignSystem/LiquidGlass.swift	e325f3babbee83a4	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/LiquidGlass.kt	ported	designsystem		adapter: Haze behind hlGlassEffect
 HealthLog/DesignSystem/LiveActivityTokens.swift	e7f0f7bbb5cea398	1.7.0		dropped	designsystem		iOS Live Activity; Android gets an ongoing notification of its own
 HealthLog/DesignSystem/LogoutConfirmationModifier.swift	0cb145334f1989b0	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/LogoutConfirmationModifier.kt	deferred	designsystem		no page of the proof and no gallery section uses it
 HealthLog/DesignSystem/PinToHomeContextMenu.swift	19793f4f9a4a6a90	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/PinToHomeContextMenu.kt	deferred	designsystem		no page of the proof and no gallery section uses it
@@ -159,19 +159,22 @@ HealthLog/DesignSystem/ReachabilityBanner.swift	8c6976318bec9a75	1.7.0	designsys
 HealthLog/DesignSystem/Reorder/TileGridEmptyState.swift	d8a34c507df42d43	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/reorder/TileGridEmptyState.kt	deferred	designsystem		no page of the proof and no gallery section uses it
 HealthLog/DesignSystem/Reorder/TileReorderMath.swift	9e00952567da79a9	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/reorder/TileReorderMath.kt	deferred	designsystem		no page of the proof and no gallery section uses it
 HealthLog/DesignSystem/RestModeAnnotation+View.swift	24db779062bbb5d4	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/RestModeAnnotation+View.kt	deferred	designsystem		no page of the proof and no gallery section uses it
-HealthLog/DesignSystem/Sources/HLInfoButton.swift	8bdf3c27f0b78b96	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/sources/HLInfoButton.kt	open	designsystem		
-HealthLog/DesignSystem/Sources/HLInfoSheet.swift	6609c6344787b3c1	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/sources/HLInfoSheet.kt	open	designsystem		
+HealthLog/DesignSystem/Sources/HLInfoButton.swift	8bdf3c27f0b78b96	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLInfoButton.kt	ported	designsystem		
+HealthLog/DesignSystem/Sources/HLInfoSheet.swift	6609c6344787b3c1	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLInfoSheet.kt	ported	designsystem		
 HealthLog/DesignSystem/Sources/HLSourcesGuidelineCaption.swift	fae85a495a8fe1e1	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/sources/HLSourcesGuidelineCaption.kt	deferred	designsystem		no page of the proof and no gallery section uses it
-HealthLog/DesignSystem/Sources/HLSourcesLink.swift	5d915e1f6f5d768a	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/sources/HLSourcesLink.kt	open	designsystem		
+HealthLog/DesignSystem/Sources/HLSourcesLink.swift	5d915e1f6f5d768a	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLSourcesLink.kt	ported	designsystem		
 HealthLog/DesignSystem/SourcesChipStrip.swift	b20718d35ffc8e92	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/SourcesChipStrip.kt	deferred	designsystem		no page of the proof and no gallery section uses it
-HealthLog/DesignSystem/SyncActivityCopy.swift	1ea8b0e5d97e4ef1	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/SyncActivityCopy.kt	open	designsystem		
-HealthLog/DesignSystem/SyncStatusCaption.swift	555460ce951bba3e	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/SyncStatusCaption.kt	open	designsystem		
-HealthLog/DesignSystem/Tokens+Charts.swift	c55734d56a1471ea	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/Tokens+Charts.kt	open	designsystem		
-HealthLog/DesignSystem/Tokens+Layout.swift	c30c6c0e2b3fa997	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/Tokens+Layout.kt	open	designsystem		
+HealthLog/DesignSystem/SyncActivityCopy.swift	1ea8b0e5d97e4ef1	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/SyncActivityCopy.kt	ported	designsystem		
+HealthLog/DesignSystem/SyncStatusCaption.swift	555460ce951bba3e	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/SyncStatusCaption.kt	ported	designsystem		
+HealthLog/DesignSystem/Tokens+Charts.swift	c55734d56a1471ea	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/Tokens+Charts.kt	ported	designsystem		
+HealthLog/DesignSystem/Tokens+Layout.swift	c30c6c0e2b3fa997	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/Tokens+Layout.kt	ported	designsystem		
 HealthLog/DesignSystem/Tokens+Motion.swift	261eacc9371b376e	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/Tokens+Motion.kt	ported	designsystem		
-HealthLog/DesignSystem/Tokens+Shadow.swift	c467ee7a2452176c	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/Tokens+Shadow.kt	open	designsystem		
-HealthLog/DesignSystem/Tokens+Surfaces.swift	efc3d98607fcb175	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/Tokens+Surfaces.kt	open	designsystem		
-HealthLog/DesignSystem/Tokens.swift	426f69faeaafa68d	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/Tokens.kt	open	designsystem		
+HealthLog/DesignSystem/Tokens+Shadow.swift	c467ee7a2452176c	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/Tokens+Shadow.kt	ported	designsystem		
+HealthLog/DesignSystem/Tokens+Surfaces.swift	efc3d98607fcb175	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/Tokens+Surfaces.kt	ported	designsystem		
+HealthLog/DesignSystem/Tokens.swift	426f69faeaafa68d	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/Tokens.kt,designsystem/src/main/kotlin/dev/healthlog/android/designsystem/Tokens+Gradients.kt,designsystem/src/main/kotlin/dev/healthlog/android/designsystem/Font.kt	ported	designsystem		
+HealthLog/MedicalSources/MedicalSource.swift	1bcbb9b2df6cc209	1.7.0	core/src/main/kotlin/dev/healthlog/android/medicalsources/MedicalSource.kt	ported	designsystem		
+HealthLog/MedicalSources/MedicalSourceCatalog+Topics.swift	eb87acd6d3500a52	1.7.0	core/src/main/kotlin/dev/healthlog/android/medicalsources/MedicalSourceCatalog+Topics.kt	ported	designsystem		
+HealthLog/MedicalSources/MedicalSourceCatalog.swift	bab9efbac27466a0	1.7.0	core/src/main/kotlin/dev/healthlog/android/medicalsources/MedicalSourceCatalog.kt	ported	designsystem		
 HealthLog/Models/AICapabilities.swift	f9a9515cb9bf163c	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/AICapabilities.kt	ported	core		only what the proof needs, the rest as omitted lines
 HealthLog/Models/AIInsightResponse.swift	11afcff5b78070cb	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/AIInsightResponse.kt	ported	core		only what the proof needs, the rest as omitted lines
 HealthLog/Models/AIRefusal.swift	7428a04b736669ae	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/AIRefusal.kt	ported	core		
@@ -246,16 +249,16 @@ HealthLog/Models/MetricDataState.swift	11306e7957d19523	1.7.0	core/src/main/kotl
 HealthLog/Models/MetricKind+ModelFence.swift	abebe928bd4447b6	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/MetricKind+ModelFence.kt	deferred	core		metrics other than blood pressure
 HealthLog/Models/MetricKindDescriptor+AuditB4.swift	0a4b682e46aa1096	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/models/MetricKindDescriptor+AuditB4.kt	deferred	designsystem		metrics other than blood pressure
 HealthLog/Models/MetricKindDescriptor+B3Decoder.swift	843f29cc6584d41a	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/models/MetricKindDescriptor+B3Decoder.kt	deferred	designsystem		metrics other than blood pressure
-HealthLog/Models/MetricKindDescriptor+Catalog.swift	7524fab69d9e52c4	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/models/MetricKindDescriptor+Catalog.kt	open	designsystem		
+HealthLog/Models/MetricKindDescriptor+Catalog.swift	7524fab69d9e52c4	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/models/MetricKindDescriptor+Catalog.kt	ported	designsystem		
 HealthLog/Models/MetricKindDescriptor+Garmin.swift	0551d2169117d727	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/models/MetricKindDescriptor+Garmin.kt	deferred	designsystem		metrics other than blood pressure
 HealthLog/Models/MetricKindDescriptor+IC.swift	8467071ae19015ad	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/models/MetricKindDescriptor+IC.kt	deferred	designsystem		metrics other than blood pressure
 HealthLog/Models/MetricKindDescriptor+ReadOnlyTypes.swift	4f62204ef437bc19	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/models/MetricKindDescriptor+ReadOnlyTypes.kt	deferred	designsystem		metrics other than blood pressure
 HealthLog/Models/MetricKindDescriptor+Server144.swift	22d414d67a0ec96a	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/models/MetricKindDescriptor+Server144.kt	deferred	designsystem		metrics other than blood pressure
 HealthLog/Models/MetricKindDescriptor+ServerHealthTypes.swift	225468c14c56d456	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/models/MetricKindDescriptor+ServerHealthTypes.kt	deferred	designsystem		metrics other than blood pressure
-HealthLog/Models/MetricKindDescriptor+ShortTitle.swift	50e60bbce7c80720	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/models/MetricKindDescriptor+ShortTitle.kt	open	designsystem		
-HealthLog/Models/MetricKindDescriptor+Sugar.swift	23cc17751ed801e1	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/MetricKind+UnitFamily.kt,designsystem/src/main/kotlin/dev/healthlog/android/models/MetricKindDescriptor+Sugar.kt	open	designsystem		unit families in core, the rest needs the descriptor
+HealthLog/Models/MetricKindDescriptor+ShortTitle.swift	50e60bbce7c80720	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/models/MetricKindDescriptor+ShortTitle.kt	ported	designsystem		
+HealthLog/Models/MetricKindDescriptor+Sugar.swift	23cc17751ed801e1	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/MetricKind+UnitFamily.kt,designsystem/src/main/kotlin/dev/healthlog/android/models/MetricKindDescriptor+Sugar.kt	ported	designsystem		unit families in core, the rest needs the descriptor
 HealthLog/Models/MetricKindDescriptor+V125.swift	048b59b5676e5366	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/models/MetricKindDescriptor+V125.kt	deferred	designsystem		metrics other than blood pressure
-HealthLog/Models/MetricKindDescriptor.swift	77f0e76c7646cbc6	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/models/MetricKindDescriptor.kt	open	designsystem		
+HealthLog/Models/MetricKindDescriptor.swift	77f0e76c7646cbc6	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/models/MetricKindDescriptor.kt	ported	designsystem		
 HealthLog/Models/MetricValueFormatter.swift	03154e4621f0942f	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/MetricValueFormatter.kt	ported	core		in core; styled is an extension in designsystem, beside the descriptor
 HealthLog/Models/ModuleKey.swift	36b70701bc930c94	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/ModuleKey.kt	ported	core		
 HealthLog/Models/ReadingTimeZone.swift	5f5201adcce963d8	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/ReadingTimeZone.kt	ported	core		
@@ -600,6 +603,7 @@ HealthLog/Stores/MedicationsStore.swift	c9d6e0f83566deca	1.7.0	data/src/main/kot
 HealthLog/Stores/OnboardingDraftStore.swift	65a3803c4e721836	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/OnboardingDraftStore.kt	ported	data		
 HealthLog/Stores/PostAuthenticationRouteResolver.swift	1259d32fea70a808	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/PostAuthenticationRouteResolver.kt	ported	data		
 HealthLog/Stores/SettingsStore.swift	e0f17381ee92b484	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/SettingsStore.kt	ported	data		only what the proof needs, the rest as omitted lines
+HealthLog/Stores/SyncActivity.swift	5687833772654d17	1.7.0	core/src/main/kotlin/dev/healthlog/android/stores/SyncActivity.kt	ported	designsystem		
 HealthLog/Stores/UndoCoordinator.swift	3f3e61ec35305273	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/UndoCoordinator.kt	ported	data		
 HealthLog/Util/AchievementPoints.swift	ac22cbd8742bb4df	1.7.0	core/src/main/kotlin/dev/healthlog/android/util/AchievementPoints.kt	deferred	core		not used by a flow of the proof
 HealthLog/Util/AppEnvironment.swift	299de4f0b08295ce	1.7.0	core/src/main/kotlin/dev/healthlog/android/util/AppEnvironment.kt	ported	core		

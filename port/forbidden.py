@@ -17,7 +17,8 @@ import sys
 import source
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-FONT_FAMILIES = {"Inter", "Inter Variable", "Google Sans Flex"}
+# "HealthLog ..." are Inter and Google Sans Flex under names of their own, see port/fonts.
+FONT_FAMILIES = {"Inter", "Inter Variable", "Google Sans Flex", "HealthLog Text", "HealthLog Rounded"}
 ALLOWED = re.compile(r"//\s*allowed:\s*\S")
 
 MAIN = r"^(?!testing/).*/src/main/"

@@ -499,6 +499,27 @@ private fun AddMedicationSheetState.scheduleSection() = HLCard {
 | `AnyLayout` | `if` between `Row` and `Column` |
 | `#Preview` | nothing |
 
+### What is there already
+
+`:designsystem` has the parts of SwiftUI the screens call, under their own names, so a line keeps its shape. Import these, not the ones of Compose.
+
+| SwiftUI | `:designsystem` |
+|---|---|
+| `Text(x).font(…).foregroundStyle(…).lineLimit(…)` | `Text(x, font = …, foregroundStyle = …, lineLimit = …)`, with a role `Text(x, HLTextRole.rowTitle)` |
+| `.font`, `.foregroundStyle` on a container | `TextEnvironment(font, foregroundStyle) { … }` |
+| `Image(systemName: "bell")`, `Label` | `Image("bell")`, `Label(…)`; a new name needs a line in `port/symbols/map.txt` |
+| `Button(action:label:)`, `.buttonStyle` | `Button(action, style = …) { … }` |
+| `TextField`, `SecureField`, `Toggle`, `Stepper`, `Picker`, `DatePicker` | the same names; `Picker` is `MenuPicker` or `SegmentedPicker` |
+| `Menu`, `.contextMenu` | `Menu({ Button(…) {}; Divider() }) { label }`, `ContextMenu` |
+| `.alert`, `.hlConfirmDestructive` | `Alert`, `HlConfirmDestructive` |
+| `ProgressView`, `Divider`, `ViewThatFits`, `@ScaledMetric` | `ProgressView`, `Divider`, `ViewThatFits`, `scaledMetric(…)` |
+| `RoundedRectangle(cornerRadius:style: .continuous)`, `Capsule`, `.strokeBorder` | `RoundedRectangle`, `Capsule`, `Modifier.strokeBorder` |
+| `NavigationStack` page with a bar | `HLNavigationPage(onBack, title = …, trailing = …) { … }` |
+| `.refreshable`, `.hlPullToRefresh` | `HlPullToRefresh(…) { … }` |
+| `Chart` with `.hlChartAxes` | `HLChart(…) { proxy -> … }`, see Charts |
+
+A view modifier that wraps its content (`.hlPeriodBar`, `.hlConfirmBar`, `.hlBottomBar`) is a composable with an upper case first letter: `HlPeriodBar(…) { … }`.
+
 ## Environment
 
 `@Entry var hlContainerGap` is a `compositionLocalOf` called `LocalHlContainerGap`. `dynamicTypeSize`, `accessibilityReduceMotion` and `accessibilityReduceTransparency` come from `HLEnvironment` in `:designsystem`. Stores are not looked up by type: the page passes them down, `@Environment(MedicationsStore.self)` becomes a parameter of the screen.
@@ -663,7 +684,9 @@ fun <Item : Any> HLSheet(
 }
 ```
 
-`fullScreenCover` is a sheet of size `cover` without a drag. `alert` and `confirmationDialog` go through `hlConfirmDestructive` and its relatives, as on iOS.
+In a screen use what `:designsystem` has: `Sheet(item, onDismiss) { … }` with an `HLSheetScaffold` inside, `HLForm { Section { … } }` for a form in it. `LocalDismiss.current()` is `dismiss()`.
+
+`fullScreenCover` is a sheet of size `Cover` without a drag. `alert` and `confirmationDialog` go through `hlConfirmDestructive` and its relatives, as on iOS.
 
 ## Motion
 
@@ -809,6 +832,7 @@ Swift Charts has no counterpart. The scale, the reference lines and the rules ar
 
 - **Transfer the Swift test** with the file, same name, same cases. Tests that read source code stay behind.
 - **Do not trust the pair.** Code and test can share a misreading. For rules that calculate (doses, scales, formats, decoding) the expected values come from the running Swift code: add rows in `tools/vectors/Sources`, run `tools/vectors/generate.sh`, compare in Kotlin (`CoreVectors.compare`). `port/vectors` does the same for the helpers of `util`. At least one case per rule at an edge: a change of the clock, the last day of a month, zero, nothing.
+- **The size of a block** is compared with SwiftUI: `port/vectors/blocks.sh` compiles the Swift blocks alone on a Mac and writes how large each one is, `HLBlockSizesTest` lays out the same here. With a folder as second argument it also draws them, to look at beside a capture. Those pictures hold Apple's font and symbols and never go into the repository.
 - **Every flow asks the server for the same things.** `RequestReplayTest` in `:data` runs the flows of `tools/requests` in Kotlin against the answers iOS got and compares method, path, query, headers and body, and what each side read from the answers. A new flow is added on both sides: in `tools/requests/Sources/requests/main.swift`, then `tools/requests/generate.sh`, then in the test. The other tests of `:data` use `TestServer`, a real server on this machine.
 - **Capture every screen and state:** a class derived from `ScreenCapture`, one line per capture, the name of the iOS capture. It renders German light, English dark, Korean light and German at 200 % on a screen of 402 x 874 dp (beside the last belongs iOS at accessibility1, not at its largest size), and writes the tree with identifiers, texts, roles, frames and line counts next to each picture.
 - **Every store** gets `assertClearsEverything`.

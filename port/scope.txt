@@ -11,6 +11,7 @@ HealthLog/Screens/Insights/InsightsPageHead.swift
 
 # Everything the screens are built from
 HealthLog/DesignSystem/*.swift
+HealthLog/MedicalSources/*.swift
 
 # Models and pure logic
 HealthLog/Models/Medication*.swift
@@ -119,5 +120,6 @@ HealthLog/Stores/LogoutClearable.swift
 HealthLog/Stores/Medication*.swift
 HealthLog/Stores/OnboardingDraftStore.swift
 HealthLog/Stores/PostAuthenticationRouteResolver.swift
+HealthLog/Stores/SyncActivity.swift
 HealthLog/Stores/SettingsStore.swift
 HealthLog/Stores/Undo*.swift

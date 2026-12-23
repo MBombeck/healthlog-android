@@ -1,0 +1,33 @@
+// Written by port/tokens.py from Assets.xcassets. Do not edit.
+package dev.healthlog.android.designsystem
+
+internal object HLColorAssets {
+    val AccentColor = HLColorAsset(light = Color(hex = 0x42403C), dark = Color(hex = 0xEBEBF5))
+    val Background = HLColorAsset(light = Color(hex = 0xF2F0EB), dark = Color(hex = 0x16171C))
+    val BackgroundElevated = HLColorAsset(light = Color(hex = 0xFAF8F5), dark = Color(hex = 0x22232E))
+    val InkGraphite = HLColorAsset(light = Color(hex = 0x454138), dark = Color(hex = 0xEBEBF5))
+    val InkScrim = HLColorAsset(light = Color(hex = 0x26231F), dark = Color(hex = 0x2C2C2E))
+    val Separator = HLColorAsset(light = Color(hex = 0x787880, alpha = 0.24), dark = Color(hex = 0x787880, alpha = 0.32))
+    val ShadowCard = HLColorAsset(light = Color(hex = 0x000000, alpha = 0.1), dark = Color(hex = 0x000000, alpha = 0.18))
+    val ShadowCardLight = HLColorAsset(light = Color(hex = 0x000000, alpha = 0.05), dark = Color(hex = 0x000000, alpha = 0.08))
+    val SleepStageAsleep = HLColorAsset(light = Color(hex = 0x7FC0B8), dark = Color(hex = 0x84C8C0))
+    val SleepStageAwake = HLColorAsset(light = Color(hex = 0xE8A86B), dark = Color(hex = 0xE0B07A))
+    val SleepStageCore = HLColorAsset(light = Color(hex = 0x8FB8DE), dark = Color(hex = 0x8FBEE6))
+    val SleepStageDeep = HLColorAsset(light = Color(hex = 0x5C73B0), dark = Color(hex = 0x6E86C8))
+    val SleepStageInBed = HLColorAsset(light = Color(hex = 0xCFCFDA), dark = Color(hex = 0x525562))
+    val SleepStageREM = HLColorAsset(light = Color(hex = 0xB09ADC), dark = Color(hex = 0xBEACE6))
+    val StatusBad = HLColorAsset(light = Color(hex = 0xB23E3B), dark = Color(hex = 0xFF5555))
+    val StatusOK = HLColorAsset(light = Color(hex = 0x14720A), dark = Color(hex = 0x50FA7B))
+    val StatusWarn = HLColorAsset(light = Color(hex = 0x96460F), dark = Color(hex = 0xFFB86C))
+    val Surface = HLColorAsset(light = Color(hex = 0xFAF8F5), dark = Color(hex = 0x2E3140))
+    val SurfaceElevated = HLColorAsset(light = Color(hex = 0xFFFFFF), dark = Color(hex = 0x383B4C))
+    val SurfacePrimary = HLColorAsset(light = Color(hex = 0xF2F0EB), dark = Color(hex = 0x101113))
+    val SurfaceSecondary = HLColorAsset(light = Color(hex = 0xFAF8F5), dark = Color(hex = 0x1A1B1F))
+    val SurfaceTertiary = HLColorAsset(light = Color(hex = 0xE9E6E0), dark = Color(hex = 0x25262B))
+    val TextPrimary = HLColorAsset(light = Color(hex = 0x42403C), dark = Color(hex = 0xF8F8F2))
+    val TextPrimaryMono = HLColorAsset(light = Color(hex = 0x2E2B27, alpha = 0.9), dark = Color(hex = 0xEBEBF5))
+    val TextSecondary = HLColorAsset(light = Color(hex = 0x2E2B27, alpha = 0.72), dark = Color(hex = 0xEBEBF5, alpha = 0.7))
+    val TextSecondaryMono = HLColorAsset(light = Color(hex = 0x2E2B27, alpha = 0.72), dark = Color(hex = 0xEBEBF5, alpha = 0.7))
+    val TextTertiary = HLColorAsset(light = Color(hex = 0x2E2B27, alpha = 0.4), dark = Color(hex = 0xEBEBF5, alpha = 0.4))
+    val TextTertiaryMono = HLColorAsset(light = Color(hex = 0x2E2B27, alpha = 0.6), dark = Color(hex = 0xEBEBF5, alpha = 0.4))
+}

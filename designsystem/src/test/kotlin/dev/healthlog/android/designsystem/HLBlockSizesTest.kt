@@ -1,0 +1,164 @@
+package dev.healthlog.android.designsystem
+
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+import dev.healthlog.android.testing.capture.CaptureVariant
+import dev.healthlog.android.testing.capture.ScreenCapture
+import java.io.File
+import kotlin.math.abs
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.double
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
+import org.junit.Assert.assertEquals
+import org.junit.Assume.assumeTrue
+import org.junit.Test
+
+/**
+ * Every block takes the room SwiftUI gives it: the same specimens, laid out by
+ * the Swift code (port/vectors/blocks.swift) and here.
+ */
+class HLBlockSizesTest(private val variant: CaptureVariant) : ScreenCapture(variant) {
+    private val page = 402.dp - HLLayout.pageMargin * 2
+    private val row = page - HLLayout.cardInset * 2
+
+    private class Block(val name: String, val width: Dp?, val content: @Composable () -> Unit)
+
+    private fun at(width: Dp?, name: String, content: @Composable () -> Unit) = Block(name, width, content)
+
+    private val overRange = HLRowStatus("Über Bereich", icon = "arrow.up", tone = HLBadge.Tone.warning)
+
+    private val blocks = listOf(
+        at(page, "button.primary") { HLButton("Verbinden") {} },
+        at(page, "button.secondary") { HLButton("Jetzt synchronisieren", systemImage = "arrow.triangle.2.circlepath", variant = HLButton.Variant.secondary) {} },
+        at(page, "button.long") { HLButton("Verbindung trennen und alle Daten auf diesem Gerät löschen", variant = HLButton.Variant.destructive) {} },
+        at(page, "button.pair") { HLButtonPair({ HLButton("Sichern") {} }, { HLButton("Abbrechen", variant = HLButton.Variant.secondary) {} }) },
+        at(page, "button.pair.stacked") {
+            HLButtonPair({ HLButton("Verbindung trennen und Daten löschen") {} }, { HLButton("Abbrechen", variant = HLButton.Variant.secondary) {} })
+        },
+        at(row, "row.title") { HLRow("Magnesium") },
+        at(row, "row.detail") { HLRow("Magnesium", detail = "Heute, Ziel 350 mg", value = "212 mg") },
+        at(row, "row.long") {
+            HLRow(
+                "Befund Hausarztpraxis Dr. Mustermann, Blutbild und Urin",
+                detail = "12.11.2026, PDF, 240 KB, Hausarzt, verknüpft mit dem Besuch vom 3. November",
+            )
+        },
+        at(row, "row.status") { HLRow("INR", detail = "2 Werte", value = "1,3", status = overRange) },
+        at(row, "row.chevron") {
+            HLRow(
+                "Benachrichtigungen",
+                detail = "Medikamente",
+                accessory = HLRowAccessory.Chevron,
+                leading = { HLSettingsIconChip("bell.badge.fill", HLAccent.userBrandTint) },
+            )
+        },
+        at(row, "row.history") { HLHistoryRow("Heute, 08:15", "128/82 mmHg", detail = "Apple Health") },
+        at(row, "row.drill") { HLDrillRow("Alle Messungen anzeigen", count = 248) },
+        at(row, "row.fact") { HLFactRow("Letzte Einnahme", "heute, 08:05") },
+        at(row, "row.facts") {
+            HLFactGroup {
+                HLFactRow("Vorrat", "24 Stück")
+                HLFactRow("Nächste", "08:00")
+            }
+        },
+        at(row, "row.settings") { HLSettingsRow("server.rack", "Server", subtitle = "Version", trailing = { HLSettingsRowValueText("1.50.2") }) },
+        at(row, "row.action") { HLSettingsActionRow(localizedString("Privacy policy"), HLSettingsActionRow.Presents.`external`, icon = "hand.raised") {} },
+        at(row, "row.iconText") { HLIconTextRow("bell", "Die Erinnerung kommt zur geplanten Zeit und bleibt, bis du sie beantwortest.") },
+        at(null, "value.row") { HLValueText(64.0, HLUnit.BeatsPerMinute) },
+        at(null, "value.compact") { HLValueText(72.4, HLUnit.Kilograms, size = HLValueSize.compact) },
+        at(null, "value.tile") { HLValueText(72.4, HLUnit.Kilograms, size = HLValueSize.tile) },
+        at(null, "value.hero") { HLValueText(72.4, HLUnit.Kilograms, size = HLValueSize.hero) },
+        at(null, "value.pair.hero") { HLValueText(128.0, 82.0, HLUnit.MillimetersOfMercury, size = HLValueSize.hero) },
+        at(null, "rowValue") { HLRowValue("1,3 mg/L") },
+        at(null, "rowValue.status") { HLRowValue("1,3", status = overRange) },
+        at(null, "badge.capsule") { HLBadge("Im Bereich", icon = "checkmark", tone = HLBadge.Tone.success) },
+        at(null, "badge.capsule.plain") { HLBadge("Im Bereich", tone = HLBadge.Tone.success) },
+        at(null, "badge.text") { HLBadge("Im Bereich", icon = "checkmark", tone = HLBadge.Tone.success, form = HLBadge.Form.text) },
+        at(null, "chip") { HLChip("Blutdruck", isSelected = false) {} },
+        at(null, "chip.selected") { HLChip("Blutdruck", isSelected = true) {} },
+        at(null, "glyph") { HLRowGlyph("figure.walk") },
+        at(null, "iconChip") { HLSettingsIconChip("bell.badge.fill", HLAccent.userBrandTint) },
+        at(page, "card.plain") { HLCard { Text("Ein Satz.", font = Font.hlBody) } },
+        at(page, "card.rows") {
+            HLCard(layout = HLCardLayout.rows) {
+                HLRow("Magnesium", value = "212 mg")
+                HLRow("Zink", detail = "Heute")
+            }
+        },
+        at(page, "sectionHeader") { HLSectionHeader("Verlauf") },
+        at(page, "sectionHeader.area") { HLSectionHeader("Verlauf", rank = HLSectionRank.area) },
+        at(row, "compliance") { HLComplianceBar("30-Tage-Therapietreue", 92) },
+        at(row, "statGrid") {
+            HLStatGrid(listOf(HLStatCell("Min", "52", "bpm"), HLStatCell("Ø", "58,4", "bpm"), HLStatCell("Max", "66", "bpm"), HLStatCell("Median", "58", "bpm")))
+        },
+        at(row, "statGrid.long") {
+            HLStatGrid(
+                listOf(
+                    HLStatCell("Ø Länge", "28", "Tage"), HLStatCell("Schwankung", "1", "Tage"),
+                    HLStatCell("Ø Periode", "5", "Tage"), HLStatCell("Längster Zyklus im Jahr", "31", "Tage"),
+                ),
+            )
+        },
+        at(row, "tileActions") {
+            HLTileActions(
+                listOf(
+                    HLTileActionItem(localizedString("med.card.action.taken"), icon = "checkmark") {},
+                    HLTileActionItem(localizedString("med.card.action.skipped"), icon = "forward.end") {},
+                ),
+            )
+        },
+        at(page, "linkButton") { HLLinkButton("Den Coach fragen", systemImage = "sparkles", alignment = HLLinkButton.Alignment.leading) {} },
+        at(page, "emptyState") {
+            HLEmptyState("figure.run", "Noch keine Workouts", message = "Workouts erscheinen hier, sobald Apple Watch oder Withings sie liefern.")
+        },
+        at(row, "emptyNote") { HLEmptyNote("Noch keine Einnahmen erfasst.") },
+        at(page, "featureDisabled") { FeatureDisabledCard(reason = "Die KI-Auswertung ist auf diesem Server ausgeschaltet.") },
+        at(page, "alarmBanner") { CriticalAlarmFailureBanner(listOf("Lisinopril", "Metformin")) {} },
+        at(row, "cardLabel") { HLCardLabel("Verlauf") },
+        at(null, "deleteIcon") { HLDeleteButton(HLDeleteButton.Form.icon, HLDeleteAction.undoable {}) },
+        at(row, "deleteRow") { HLDeleteButton(HLDeleteButton.Form.row, HLDeleteAction.undoable {}) },
+    )
+
+    @Test
+    fun `blocks take the room they take on iOS`() {
+        assumeTrue(variant == CaptureVariant.germanLight)
+        val expected = Json.parseToJsonElement(File(System.getProperty("healthlog.vectors"), "blocks.json").readText()).jsonObject
+        assertEquals(expected.keys, blocks.mapTo(mutableSetOf()) { it.name })
+        val screen = capture("blocks-sizes") {
+            Column(Modifier.verticalScroll(rememberScrollState())) {
+                for (block in blocks) {
+                    Box(Modifier.testTag("size.${block.name}").then(if (block.width == null) Modifier else Modifier.width(block.width))) { block.content() }
+                }
+            }
+        }
+        val differences = blocks.mapNotNull { block ->
+            val size = expected.getValue(block.name).jsonObject.mapValues { it.value.jsonPrimitive.double }
+            val width = size.getValue("width")
+            val height = size.getValue("height")
+            val frame = screen.elements.first { it.id == "size.${block.name}" }.frame
+            "${block.name}: iOS $width x $height, here ${frame.width} x ${frame.height}"
+                .takeIf { abs(frame.height - height) > height(block.name) || abs(frame.width - width) > maxOf(1.5, width * 0.04) }
+        }
+        assertEquals(differences.joinToString("\n"), emptyList<String>(), differences)
+    }
+
+    /**
+     * The Mac that lays out the Swift code gives a line of San Francisco up to
+     * a point and a third more than the iPhone (port/fonts), so a block may
+     * miss that much for every line of text it stacks.
+     */
+    private fun height(name: String): Double = 1.34 * when (name) {
+        "alarmBanner", "emptyState", "featureDisabled", "statGrid", "statGrid.long" -> 3
+        "card.rows", "row.facts", "row.long", "rowValue.status", "button.long", "row.iconText" -> 2
+        else -> 1
+    }
+}

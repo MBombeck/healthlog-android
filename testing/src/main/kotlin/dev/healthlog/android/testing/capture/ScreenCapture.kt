@@ -22,9 +22,12 @@ import androidx.test.core.app.ApplicationProvider
 import com.github.takahirom.roborazzi.ExperimentalRoborazziApi
 import com.github.takahirom.roborazzi.captureScreenRoboImage
 import dev.healthlog.android.designsystem.HLEnvironment
+import dev.healthlog.android.designsystem.HLMissingSymbols
 import dev.healthlog.android.designsystem.IcuFormats
+import dev.healthlog.android.designsystem.ResourceCatalogue
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.LocaleFormats
+import dev.healthlog.android.util.Localized
 import java.io.File
 import java.time.Instant
 import java.time.ZoneId
@@ -103,6 +106,7 @@ abstract class ScreenCapture(private val variant: CaptureVariant) {
         target.parentFile?.mkdirs()
         captureScreenRoboImage(target)
         if (screen.texts.isNotEmpty() && isBlank(target)) throw AssertionError("$target is blank, but the tree has ${screen.texts.size} texts")
+        if (HLMissingSymbols.isNotEmpty()) throw AssertionError("not in port/symbols/map.txt: $HLMissingSymbols")
         File(target.path.removeSuffix("png") + "json").writeText(json.encodeToString(CapturedScreen.serializer(), screen) + "\n")
         return screen
     }
@@ -149,6 +153,7 @@ private fun phoneInsets(density: Float): WindowInsetsCompat {
 private class Phone(private val variant: CaptureVariant) : ExternalResource() {
     private val zone = TimeZone.getDefault()
     private val formats = LocaleFormats.current
+    private val catalogue = Localized.catalogue
 
     override fun before() {
         RuntimeEnvironment.setQualifiers(variant.qualifiers)
@@ -157,6 +162,7 @@ private class Phone(private val variant: CaptureVariant) : ExternalResource() {
         LocaleFormats.current = IcuFormats
         // An empty activity to draw in, so no module needs a test manifest.
         val application = ApplicationProvider.getApplicationContext<Application>()
+        Localized.catalogue = ResourceCatalogue { application.resources }
         shadowOf(application.packageManager).addOrUpdateActivity(
             ActivityInfo().apply {
                 packageName = application.packageName
@@ -168,6 +174,7 @@ private class Phone(private val variant: CaptureVariant) : ExternalResource() {
 
     override fun after() {
         LocaleFormats.current = formats
+        Localized.catalogue = catalogue
         TimeZone.setDefault(zone)
         HLClock.release()
     }

@@ -42,6 +42,9 @@ jobs:
           python3 port/examples.py --check
           python3 port/forbidden.py
           python3 port/portmap.py --ios .ios check
+          python3 port/tokens.py --ios .ios --check
+          python3 port/strings.py --ios .ios --check
+          python3 port/symbols/build.py --check
 
       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
@@ -62,10 +65,12 @@ jobs:
           restore-keys: robolectric-
 
       # --continue: one push reports everything that is wrong.
+      # The shrunk release build takes four minutes and is made after a merge.
       - name: Build, test, lint
         run: |
           ./gradlew --continue \
-            :core:test testDebugUnitTest :app:lintDebug :app:assembleDebug :app:assembleRelease
+            :core:test testDebugUnitTest :app:lintDebug :app:assembleDebug \
+            ${{ github.event_name != 'pull_request' && ':app:assembleRelease' || '' }}
 
       - name: Summary
         if: always()

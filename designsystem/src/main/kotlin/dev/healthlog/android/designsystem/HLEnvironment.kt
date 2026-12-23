@@ -5,6 +5,8 @@ import android.database.ContentObserver
 import android.os.Handler
 import android.os.Looper
 import android.provider.Settings
+import androidx.compose.foundation.LocalOverscrollFactory
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
@@ -16,6 +18,14 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.sp
+
+/** `\.isEnabled`: `.disabled(true)` on a container reaches every control in it. */
+val LocalIsEnabled = compositionLocalOf { true }
+
+/** `.disabled(_:)` around several controls. Inside a disabled part nothing can be enabled again, as in SwiftUI. */
+@Composable
+fun Disabled(disabled: Boolean, content: @Composable () -> Unit) =
+    CompositionLocalProvider(LocalIsEnabled provides (LocalIsEnabled.current && !disabled), content = content)
 
 /**
  * The values SwiftUI hands down on its own. iOS reads
@@ -43,7 +53,11 @@ fun HLEnvironment(content: @Composable () -> Unit) {
         resolver.registerContentObserver(Settings.Global.getUriFor(Settings.Global.ANIMATOR_DURATION_SCALE), false, observer)
         onDispose { resolver.unregisterContentObserver(observer) }
     }
+    // Before the content below is composed, so it never sees the other scheme's colours.
+    val colorScheme = if (isSystemInDarkTheme()) ColorScheme.dark else ColorScheme.light
+    if (HLAppearance.colorScheme != colorScheme) HLAppearance.colorScheme = colorScheme
     CompositionLocalProvider(
+        LocalOverscrollFactory provides rememberRubberBandOverscrollFactory(),
         LocalDynamicTypeSize provides DynamicTypeSize.of(bodySize = with(LocalDensity.current) { BODY_SIZE.sp.toDp().value }),
         LocalAccessibilityReduceMotion provides reduceMotion,
         content = content,

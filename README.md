@@ -36,10 +36,13 @@ Every pull request builds the app, runs the tests on the JVM and keeps the captu
 | forbidden, `port/forbidden.py` | Material components, Apple fonts, SF Symbols or a call that differs from Swift turn up |
 | tolerant, `GuardsTest` in `:app` | an unknown value from the server would throw away a list |
 | account-wipe, `GuardsTest` in `:app` | a store does not take part in signing out |
+| `port/tokens.py`, `port/strings.py`, `port/symbols/build.py` with `--check` | a colour, a measure, a text or a symbol is not what the iOS source or its table says |
 | `port/examples.py --check` | the rulebook shows code that is not the compiled code |
 
-The first two compare against the iOS source. Locally: `git clone https://github.com/MBombeck/healthlog-iOS`, check out the commit in `port/ios-ref`, then `python3 port/portmap.py --ios <folder> check`.
+The checks against the iOS source need a copy of it. Locally: `git clone https://github.com/MBombeck/healthlog-iOS`, check out the commit in `port/ios-ref`, then `python3 port/portmap.py --ios <folder> check`.
 
 ## Licence
 
 [PolyForm Noncommercial 1.0.0](LICENSE), like the iOS app.
+
+The texts are set in fonts built from [Inter](https://github.com/rsms/inter) and [Google Sans Flex](https://github.com/googlefonts/googlesans-flex) (SIL Open Font License 1.1), the symbols are [Material Symbols](https://github.com/google/material-design-icons) (Apache License 2.0). Their licences ship with the app in `designsystem/src/main/assets/licenses`; what was changed stands in [port/fonts](port/fonts/README.md).

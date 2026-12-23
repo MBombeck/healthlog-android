@@ -1,0 +1,26 @@
+{
+  "about": "Texts that differ on Android, and texts that name Apple and stay. Every other text comes from the iOS catalogue unchanged. strings.py --apple lists what is still undecided.",
+  "texts": {
+    "onboarding.passkey.providers": {
+      "en": "Works with Google Password Manager, Bitwarden, 1Password, and Proton Pass.",
+      "de": "Funktioniert mit Google Passwortmanager, Bitwarden, 1Password und Proton Pass.",
+      "es": "Funciona con el Gestor de contraseñas de Google, Bitwarden, 1Password y Proton Pass.",
+      "ko": "Google 비밀번호 관리자, Bitwarden, 1Password, Proton Pass에서 작동합니다.",
+      "nl": "Werkt met Google Wachtwoordmanager, Bitwarden, 1Password en Proton Pass."
+    },
+    "onboarding.progress.healthKit": {
+      "en": "Health Connect",
+      "de": "Health Connect",
+      "es": "Health Connect",
+      "ko": "Health Connect",
+      "nl": "Health Connect"
+    }
+  },
+  "kept": {
+    "med.ledger.provenance.apple_health": "names where a dose came from; the account may also be used on an iPhone",
+    "medications.appleHealth.provenance": "names where a medication came from",
+    "med.already_taken.source.apple_health": "names where a dose was recorded",
+    "med.already_taken.source.iphone": "names the device a dose was recorded on",
+    "Apple Health": "names a source of data"
+  }
+}

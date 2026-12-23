@@ -1,0 +1,132 @@
+package dev.healthlog.android.designsystem
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.key
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+import kotlin.math.max
+import kotlin.math.min
+
+/** One key figure of a statistic: a label over a value, the unit under it. An empty unit draws no line. */
+data class HLStatCell(val label: String, val value: String, val unit: String? = null) {
+    val id: String get() = label
+}
+
+object HLStatGrid {
+    /** One row of cells under an optional heading. */
+    data class Section(val cells: List<HLStatCell>, val title: String? = null) {
+        val id: String get() = title.orEmpty() + cells.joinToString("|") { it.label }
+    }
+
+    /** From the accessibility sizes on the cells stand two by two. */
+    fun stacks(size: DynamicTypeSize): Boolean = size.isAccessibilitySize
+
+    /** Cells per row at a measured [width]; unmeasured all of them, two from the accessibility sizes on. */
+    fun columns(count: Int, at: DynamicTypeSize, width: Dp? = null): Int {
+        val maximum = max(1, if (stacks(at)) min(2, count) else count)
+        if (width == null) return maximum
+        return HLAdaptiveGrid.columns(width, minimum = HLLayout.statCellMinWidth, maximum = maximum, spacing = HLLayout.statCellGap)
+    }
+
+    /** The cells cut into rows of [columns]. */
+    fun rows(cells: List<HLStatCell>, columns: Int): List<List<HLStatCell>> = if (columns > 0) cells.chunked(columns) else emptyList()
+
+    /** The first heading hears the page's gap above it, a later one follows a row of cells directly. */
+    fun headingGap(isFirst: Boolean, page: HLContainerGap): HLContainerGap = HLContainerGap(before = if (isFirst) page.before else 0.dp, after = 0.dp)
+}
+
+/**
+ * The statistic raster of every detail page: Min, Ø, Max, Median, each in a
+ * recessed cell, side by side. A page with two series stacks one row per
+ * series, each under a small heading. The cells of a row share one height.
+ */
+@Composable
+fun HLStatGrid(sections: List<HLStatGrid.Section>, modifier: Modifier = Modifier) {
+    val containerGap = LocalHlContainerGap.current
+    val typeSize = LocalDynamicTypeSize.current
+    BoxWithConstraints(modifier.fillMaxWidth()) {
+        val width = maxWidth
+        Column {
+            sections.filter { it.cells.isNotEmpty() }.forEachIndexed { index, section ->
+                key(section.id) {
+                    if (!section.title.isNullOrEmpty()) {
+                        CompositionLocalProvider(LocalHlContainerGap provides HLStatGrid.headingGap(index == 0, containerGap)) {
+                            HLSectionHeader(section.title, rank = HLSectionRank.group)
+                        }
+                    } else if (index > 0) {
+                        Box(Modifier.height(HLLayout.statCellGap))
+                    }
+                    StatRows(HLStatGrid.rows(section.cells, HLStatGrid.columns(section.cells.size, typeSize, width)), HLStatGrid.columns(section.cells.size, typeSize, width))
+                }
+            }
+        }
+    }
+}
+
+/** One row, optionally under a heading. */
+@Composable
+fun HLStatGrid(cells: List<HLStatCell>, modifier: Modifier = Modifier, title: String? = null) =
+    HLStatGrid(listOf(HLStatGrid.Section(cells, title)), modifier)
+
+/** Every cell of a row takes the height of the tallest. */
+@Composable
+private fun StatRows(rows: List<List<HLStatCell>>, columns: Int) {
+    Column(verticalArrangement = Arrangement.spacedBy(HLLayout.statCellGap)) {
+        for (row in rows) {
+            HLEqualWidthRow(HLLayout.statCellGap) {
+                for (cell in row) key(cell.id) { HLStatTile(cell) }
+                // A short last row keeps the width of the full ones.
+                repeat(columns - row.size) { Box(Modifier) }
+            }
+        }
+    }
+}
+
+object HLStatTile {
+    /** Most lines a label takes; a word that does not fit moves down whole. */
+    const val labelLineLimit = 2
+
+    /** Lines a value takes: one, or one per part of a length of time written over two lines. */
+    fun valueLineLimit(value: String): Int = value.split("\n").size
+
+    /** What is read aloud: label, value, unit. */
+    fun spokenText(cell: HLStatCell): String = listOfNotNull(cell.label, cell.value, cell.unit).filter { it.isNotEmpty() }.joinToString(" ")
+}
+
+/** One cell of [HLStatGrid] on the recessed surface. Up to the accessibility sizes a value shrinks rather than wraps, from there on it wraps. */
+@Composable
+fun HLStatTile(cell: HLStatCell, modifier: Modifier = Modifier) {
+    val wraps = LocalDynamicTypeSize.current.isAccessibilitySize
+    val scale = if (wraps) 1f else 0.7f
+    Column(
+        modifier
+            .fillMaxWidth()
+            .background(HLSurface.tertiary, RoundedRectangle(HLRadius.sm))
+            .padding(vertical = HLSpace.sm)
+            .clearAndSetSemantics { contentDescription = HLStatTile.spokenText(cell) },
+        verticalArrangement = Arrangement.spacedBy(HLSpace.xxs),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Text(cell.label, HLTextRole.tileLabel, lineLimit = if (wraps) null else HLStatTile.labelLineLimit, minimumScaleFactor = scale, multilineTextAlignment = TextAlign.Center)
+        HlNumericChange(cell.value) {
+            Text(it, HLTextRole.compactValue, lineLimit = if (wraps) null else HLStatTile.valueLineLimit(it), minimumScaleFactor = scale, multilineTextAlignment = TextAlign.Center)
+        }
+        if (!cell.unit.isNullOrEmpty()) {
+            Text(cell.unit, HLTextRole.compactUnit, lineLimit = if (wraps) null else 1, minimumScaleFactor = scale, multilineTextAlignment = TextAlign.Center)
+        }
+    }
+}

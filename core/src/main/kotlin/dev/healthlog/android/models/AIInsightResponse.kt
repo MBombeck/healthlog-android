@@ -18,3 +18,10 @@ data class AIInsightResponse(val digest: ComprehensiveDigest?) {
 }
 
 // omitted: insights, trends, correlations and the rest of the body: the Insights overview, with its own package
+// omitted: Citation, DailyBriefing, DailyBriefingSignal, InsightWarning, KeyFinding, KeyFindingTone, MetricSource: the briefing and the recommendations of the Insights overview, with its package
+// omitted: Rationale, Recommendation, RecommendationSeverity, WarningSeverity, citations, comparedTo: the briefing and the recommendations of the Insights overview, with its package
+// omitted: dailyBriefing, dataWindow, delta, detail, deviation, good, headline, id, important, info, keyFindings: the briefing and the recommendations of the Insights overview, with its package
+// omitted: message, metricSource, n, normalizedWireValue, nudge, paragraph, promptVersion, provider: the briefing and the recommendations of the Insights overview, with its package
+// omitted: providerLabel, rationale, recommendations, severity, signalsOfDay, sortRank, sourceMetric: the briefing and the recommendations of the Insights overview, with its package
+// omitted: sourceWindow, suggestion, summary, text, timeRange, tone, topic, type, unknown, unknownFallback: the briefing and the recommendations of the Insights overview, with its package
+// omitted: urgent, warning, warnings, watch, wireVocabulary: the briefing and the recommendations of the Insights overview, with its package

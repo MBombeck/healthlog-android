@@ -22,3 +22,7 @@ enum class TrendIndicator(override val rawValue: String) : RawRepresentable {
 data class ComplianceSnapshot(val scheduledToday: Int, val takenToday: Int)
 
 // omitted: DashboardSummary, DashboardMetric, HealthScore: the home page, with its own package
+// omitted: Greeting, SkipUnknown, compliance, date, deliversTrendWindow, direction, displayValue, greeting: fields and helpers of the home page, with its package
+// omitted: hasDisplayableBloodPressureSnapshot, hasSchedule, highlightInsight, id, kind, lastUpdated, latestValue: fields and helpers of the home page, with its package
+// omitted: metric, metrics, ratio, resolve, ringAccessibilityLabel, salutation, secondaryValue, sparkline, title: fields and helpers of the home page, with its package
+// omitted: titleKey, trendSentiment, trendWindowDays, unit, unitKey, updatedAt: fields and helpers of the home page, with its package

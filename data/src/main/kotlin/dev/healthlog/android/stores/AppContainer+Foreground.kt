@@ -4,14 +4,26 @@ import dev.healthlog.android.repositories.ResolvedSlotsRoute
 import dev.healthlog.android.models.ServerFeatureKeys
 import dev.healthlog.android.services.ServerVersionInfo
 import dev.healthlog.android.services.fetchServerVersion
+import dev.healthlog.android.util.HLLog
 import dev.healthlog.android.util.KnownServerVersion
 import dev.healthlog.android.util.MedicationFreshnessDeadline
 import dev.healthlog.android.util.tryOrNull
 import dev.healthlog.android.widgetshared.MedicationCapabilities
 import dev.healthlog.android.widgetshared.MedicationCapability
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.launch
+
+/** The app opens or comes back: which areas are on, and what the server can do. */
+suspend fun AppContainer.foregroundNetworkRevalidate(authenticated: Boolean, force: Boolean = false) {
+    if (!authenticated || !foregroundNetworkThrottle.shouldRun(force)) return
+    coroutineScope {
+        launch { moduleGate.load() }
+        launch { refreshServerCapabilitiesIfStale() }
+    }
+}
 
 /** What the server can do, all from one answer. A failure leaves what is known. */
-suspend fun AppContainer.refreshServerCapabilities(): List<String>? {
+suspend fun AppContainer.refreshMedicationSlotGate(): List<String>? {
     val info: ServerVersionInfo = tryOrNull { api.fetchServerVersion() } ?: return null
     medicationSlotGate.apply(info)
     MedicationCapabilities.record(MedicationCapabilities.flags(inFeatures = info.features), defaults = defaults)
@@ -19,6 +31,20 @@ suspend fun AppContainer.refreshServerCapabilities(): List<String>? {
     ServerFeatureKeys.record(info.features, defaults = defaults)
     KnownServerVersion.record(info, defaults = defaults)
     return info.features
+}
+
+/** The writes that waited go out, if the server answers. */
+suspend fun AppContainer.foregroundDrainOutboxIfReachable() {
+    if (reachability.confirmedReachable()) outboxReplay.runOnce()
+}
+
+/** Keeps the cache small, once an hour, and lets nobody wait for it. */
+fun AppContainer.sweepSWRCacheOnForeground(force: Boolean = false) {
+    if (!swrCacheSweepThrottle.shouldRun(force)) return
+    background.launch {
+        val dropped = swr.foregroundMaintenanceSweep()
+        if (dropped > 0) HLLog.cache.info("Foreground SWR cache sweep, dropped=$dropped")
+    }
 }
 
 /** Asks whether anything changed, where the server can say so. */
@@ -38,3 +64,6 @@ suspend fun AppContainer.revalidateDoseStateOnOpen() {
     startMedicationFreshnessCheck()
     medicationsStore.startForegroundRevalidation()
 }
+
+// omitted: shouldRunForegroundCheapMembers, beginForegroundCheapMembers, restoreForegroundCheapThrottle: the pass over every area of the app, with the shell
+// omitted: wireCacheSweepHook, wireMedicationReconcileHook, wireMoodReminderBackgroundRearm: what a wake in the background does, with the sync and the reminder packages

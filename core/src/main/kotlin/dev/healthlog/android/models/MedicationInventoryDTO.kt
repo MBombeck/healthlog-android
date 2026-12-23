@@ -176,3 +176,4 @@ data class MedicationInventoryListDTO(
 }
 
 // omitted: MedicationInventoryCreate, MedicationInventoryPatch: the supply editor comes with its own package
+// omitted: markAsFirstUseAt, markAsUsedUp: fields of MedicationInventoryPatch

@@ -31,7 +31,7 @@ enum class LogoutReason {
 
 /** Everything that holds something of the account. A store that is missing here is a leak. */
 val AppContainer.logoutClearables: List<LogoutClearable>
-    get() = listOf(medicationsStore, medicationVisibilityStore, insightsTargetsStore, settingsStore, undoCoordinator)
+    get() = listOf(medicationsStore, medicationVisibilityStore, insightsTargetsStore, settingsStore, moduleGate, undoCoordinator)
 
 /** The one wipe, whatever the reason. */
 suspend fun AppContainer.performFullLocalLogout(reason: LogoutReason) {
@@ -52,8 +52,8 @@ suspend fun AppContainer.performFullLocalLogout(reason: LogoutReason) {
     unauthorizedRef.reset()
     if (reason == LogoutReason.accountDeleted) medicationVisibilityStore.wipeSelection()
     logoutClearables.forEach { it.clearOnLogout() }
-    // Doses noted here. One that waits in the outbox stays with its write.
-    if (reason.clearsOutbox) resolvedDoseLedger.clear() else resolvedDoseLedger.prune(recordedBefore = HLClock.now())
+    // The doses noted on this device.
+    resolvedDoseLedger.clear()
     SharedAccountPrefs.live.clear()
     appRouter.resetNavigationForSignOut()
 }
@@ -102,6 +102,12 @@ suspend fun AppContainer.reloadEnvironment() {
     MedicationCapabilities.forget(defaults)
     ResolvedSlotsRoute.forget(defaults)
     ServerFeatureKeys.forget(defaults)
+    capabilityFreshness.forget()
     KnownServerVersion.forget(defaults)
     api.setEnvironment(resolved)
 }
+
+// omitted: clearsLocalRepos, clearsLegacyStandaloneStore: iOS kept data without a server once; this app never did
+// omitted: drainAuthenticatedSessionWork: work of the steps page, which comes with it; every other task carries a lease
+// omitted: announcesSessionEnd, sessionEndedNoticeHook: the notice on the lock screen, with the notifications
+// omitted: wipeCoachChatOnLogout, clearSkipRegister: the chat of the coach and the skipped rows of Apple Health, with those packages

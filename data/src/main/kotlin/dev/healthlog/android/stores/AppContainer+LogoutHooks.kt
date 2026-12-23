@@ -21,7 +21,11 @@ internal fun AppContainer.wireLogoutHooks() {
     authStore.onSignedInHook = {
         coroutineScope {
             launch { outboxReplay.runAfterSignIn() }
-            launch { refreshServerCapabilities() }
+            launch { refreshServerCapabilitiesAfterSignIn() }
         }
     }
 }
+
+// omitted: authenticatedSessionBoundaryHooks: AuthStore opens and closes the session itself
+// omitted: OwnerPartitionCleanup, Work, install, run: `setOnLogoutCleanup`, for the anchors of the health data
+// omitted: wireReplayAfterSignIn: stands in `onSignedInHook` above

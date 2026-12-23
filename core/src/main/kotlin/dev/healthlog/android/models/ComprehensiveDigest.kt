@@ -67,3 +67,12 @@ enum class TrendDirection(override val rawValue: String) : RawRepresentable {
 // omitted: BMIClassification, BPClassification, BPTargets, CorrelationStat, CorrelationStrength, BPMedicationCorrelation: the Insights overview
 // omitted: WeightBPPoint, BPCompliancePoint, MoodBPPoint, MoodWeightPoint, MoodPulsePoint: the Insights overview
 // omitted: MedicationComplianceSummary, HealthAlert, AlertLevel, nonEmpty: the Insights overview
+// omitted: alerts, bmi, bmiClassification, bpClassification, bpMedicationCorrelation, bpMedicationScatterData: fields of the types named above
+// omitted: bpPctInTarget, bpTargets, category, compliance30, compliance7, continuityPct, danger, dataSpanDays: fields of the types named above
+// omitted: diaHigh, diaLow, dose, hasProvider, highNormal, hypertensionGrade1, hypertensionGrade2: fields of the types named above
+// omitted: hypertensionGrade3, id, info, keine, level, medicationCount, medications, message, missed7, moderat: fields of the types named above
+// omitted: mood, moodBpCorrelation, moodBpScatterData, moodPulseCorrelation, moodPulseScatterData, moodSummary: fields of the types named above
+// omitted: moodWeightCorrelation, moodWeightScatterData, n, name, normal, obeseGradeI, obeseGradeII: fields of the types named above
+// omitted: obeseGradeIII, optimal, overweight, pulse, r, scatterData, schwach, skipped7, stark, streak, strength: fields of the types named above
+// omitted: success, sysBP, sysHigh, sysLow, taken7, title, totalMeasurements, underweight, warning, weight: fields of the types named above
+// omitted: weightBpCorrelation: fields of the types named above

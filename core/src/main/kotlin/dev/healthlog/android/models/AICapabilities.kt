@@ -104,3 +104,4 @@ data class AICapabilityState(
 
 // omitted: AIProviderManagedBy, AIProviderState, AIAccountBlock, AICapabilityReading, LegacyAICapabilities, AICapabilityCell: no page of the proof offers an AI action; they come with the coach package
 // omitted: user, local, server, configured, managedBy, canConfigure, capabilities, provider, usage, consent, replacingUsage, state, reportsCapabilities, store, resolved, accountReported: members of the types above
+// omitted: intValue, stringValue: keys of a map, which are strings here

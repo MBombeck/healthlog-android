@@ -86,3 +86,5 @@ data class ChartContextCyclePhase(val phase: Phase, val start: String, val end: 
         luteal("LUTEAL"),
     }
 }
+
+// omitted: value: `decodeLossyArray` does it

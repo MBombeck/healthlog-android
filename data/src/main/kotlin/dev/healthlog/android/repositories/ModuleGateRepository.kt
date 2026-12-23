@@ -1,0 +1,57 @@
+package dev.healthlog.android.repositories
+
+import dev.healthlog.android.models.ModuleAccessState
+import dev.healthlog.android.models.ServerFeatures
+import dev.healthlog.android.services.APIClientProtocol
+import dev.healthlog.android.services.APIRequest
+import dev.healthlog.android.util.HandWrittenCodable
+import dev.healthlog.android.util.KeyedDecodingContainer
+import dev.healthlog.android.util.tryOrNull
+import kotlinx.serialization.Serializable
+
+/** What `GET /api/auth/me` says about the modules and the server. */
+@Serializable(with = AuthMeModules.Serializer::class)
+data class AuthMeModules(
+    /** Null on a server without modules: then everything is on. */
+    val modules: Map<String, Boolean>?,
+    val moduleAccess: Map<String, ModuleAccessState>? = null,
+    /** From the route of the modules alone. */
+    val updatedAt: String? = null,
+    val features: ServerFeatures? = null,
+    /** The account's span for "remind me later". */
+    val medicationSnoozeMinutes: Int? = null,
+) {
+    internal object Serializer : HandWrittenCodable<AuthMeModules>("AuthMeModules") {
+        override fun init(c: KeyedDecodingContainer) = AuthMeModules(
+            modules = c.decodeIfPresent<Map<String, Boolean>>("modules"),
+            moduleAccess = c.decodeIfPresent<Map<String, ModuleAccessState>>("moduleAccess"),
+            updatedAt = c.decodeIfPresent<String>("updatedAt"),
+            features = tryOrNull { c.decodeIfPresent<ServerFeatures>("features") },
+            medicationSnoozeMinutes = tryOrNull { c.decodeIfPresent<SnoozePrefs>("notificationPrefs") }?.medication?.minutes,
+        )
+    }
+
+    @Serializable(with = SnoozePrefsSerializer::class)
+    internal class SnoozePrefs(val medication: Medication?) {
+        @Serializable(with = SnoozeMedicationSerializer::class)
+        internal class Medication(val minutes: Int?)
+    }
+
+    internal object SnoozePrefsSerializer : HandWrittenCodable<SnoozePrefs>("AuthMeModules.SnoozePrefs") {
+        override fun init(c: KeyedDecodingContainer) = SnoozePrefs(tryOrNull { c.decodeIfPresent<SnoozePrefs.Medication>("medication") })
+    }
+
+    internal object SnoozeMedicationSerializer : HandWrittenCodable<SnoozePrefs.Medication>("AuthMeModules.SnoozePrefs.Medication") {
+        override fun init(c: KeyedDecodingContainer) = SnoozePrefs.Medication(tryOrNull { c.decodeIfPresent<Int>("snoozeMinutes") })
+    }
+}
+
+class ModuleGateRepository(private val api: APIClientProtocol) {
+    suspend fun fetchModules(): Map<String, Boolean>? = fetchModuleGateState().modules
+
+    suspend fun fetchModuleGateState(): AuthMeModules = api.send(APIRequest.get<AuthMeModules>("/api/auth/me"))
+}
+
+// omitted: ai: the AI block of the account, with the coach package
+// omitted: ModulesPatchDTO, changes, updateModules, fetchModulesToken, currentModulesToken, baseUpdatedAt, intValue, stringValue: switching a module, with the settings package
+// omitted: prefs: `notificationPrefs`, read in one line

@@ -11,3 +11,4 @@ object OwnedReloadWait {
 }
 
 // omitted: Gate, park, open: they make a wait end with its caller, which `join()` does by itself
+// omitted: opened, parked: fields of Gate

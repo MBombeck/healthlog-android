@@ -53,3 +53,5 @@ data class ServerSyncStateDTO(
         )
     }
 }
+
+// omitted: clockSkewSeconds: shown by the page about the sync

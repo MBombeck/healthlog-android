@@ -11,6 +11,7 @@ import dev.healthlog.android.repositories.MeasurementsRepository
 import dev.healthlog.android.repositories.MedicationTherapyLogRepository
 import dev.healthlog.android.repositories.MedicationsRepository
 import dev.healthlog.android.repositories.MetricInsightsRepository
+import dev.healthlog.android.repositories.ModuleGateRepository
 import dev.healthlog.android.repositories.OutboxQueue
 import dev.healthlog.android.repositories.OutboxReplayService
 import dev.healthlog.android.repositories.OutboxReplaySessionGate
@@ -91,6 +92,9 @@ class AppContainer(
     internal val ownerIDProvider: () -> String? = { keychain.getString(KeychainKey.userID) }
     val profileTimeZoneBox: ProfileTimeZoneBox = ProfileTimeZoneBox.shared
     internal val medicationSlotGate = MedicationSlotMaterializationGate(defaults)
+    internal val capabilityFreshness = ServerCapabilityFreshness(defaults)
+    internal val foregroundNetworkThrottle = ForegroundRefreshThrottle(window = 8.0)
+    internal val swrCacheSweepThrottle = ForegroundRefreshThrottle(window = 60.0 * 60)
     val onboardingDraft = OnboardingDraftStore()
 
     /** The doses resolved on this device. The repository writes it, the store reads it. */
@@ -108,6 +112,7 @@ class AppContainer(
     val chartContextRepo = ChartContextRepository(api)
     internal val insightsTargetsRepo = InsightsTargetsRepository(api = api, swr = swr)
     internal val settingsRepo = SettingsRepository(api)
+    internal val moduleGateRepo = ModuleGateRepository(api)
     internal val syncStateRepo = SyncStateRepository(api)
     val outboxReplay = OutboxReplayService(
         outbox = outbox,
@@ -128,6 +133,7 @@ class AppContainer(
     val backendAvailability = BackendAvailability(authStore = authStore, hasServerAddress = environment.isServerConfigured)
     val appRouter = AppRouter()
     val undoCoordinator = UndoCoordinator()
+    val moduleGate = ModuleGate(moduleGateRepo)
     val medicationsStore = MedicationsStore(
         repo = medicationsRepo,
         swr = swr,
@@ -155,6 +161,8 @@ class AppContainer(
         medicationsStore.derivedIntakeSynthesisEnabledProvider = { medicationSlotGate.synthesisEnabled }
         medicationsStore.profileTimeZoneProvider = { profileTimeZoneBox.current }
         settingsStore.onProfileTimeZoneChange = profileTimeZoneBox::update
+        // A module the server calls off goes in the same moment.
+        background.launch { api.setModuleDisabledHandler { module -> moduleGate.applyDisabled(wireKey = module) } }
         wireLogoutHooks()
     }
 
@@ -189,3 +197,31 @@ class AppContainer(
         heightCmProvider = { settingsStore.profile?.heightCm },
     )
 }
+
+// omitted: accountDataResetRepo, accountSecurityRepo, accountSecurityStore, achievementsRepo, achievementsStore: each comes with its area
+// omitted: aiCapabilityGate, aiConsentStore, aiProviderRepo, aiProviderStore, allergiesRepo, allergiesStore: each comes with its area
+// omitted: analyticsRepo, avatarRepo, avatarStore, backgroundSync, badgeRefreshCoalescer, celebrationCoordinator: each comes with its area
+// omitted: chartsStore, clinicalLabRecordsStore, coachAboutMeRepo, coachCadenceSuggestionsStore, coachNudgeStore: each comes with its area
+// omitted: customMetricsRepo, customMetricsStore, cycleGate, cycleRepo, cycleStore, dailyBriefingStore: each comes with its area
+// omitted: dailyStatsForegroundThrottle, dashboardLayoutStore, dashboardRepo, dashboardStore, deepLinks: each comes with its area
+// omitted: deliveryPreferencesStore, diabetesStore, disclaimerAckRepo, disclaimerAckStore, dismissedHintsStore: each comes with its area
+// omitted: doctorReport, doctorReportStore, documentsRepo, documentsStore, ecgHealthSyncStore, ecgSync: each comes with its area
+// omitted: emergencyWalletStore, environmentRepo, environmentStore, familyHistoryRepo, familyHistoryStore: each comes with its area
+// omitted: fitbitIntegrationStore, fitbitRepo, foregroundCheapThrottle, glp1LocalRepo: each comes with its area
+// omitted: healthKit, healthKitDailyStatsSync, healthKitHRBucketSync, healthKitUploader, healthScoreStore: each comes with its area
+// omitted: hkReadinessStore, illnessRepo, illnessStore, imagingStore, injectionSitePrefsRepo: each comes with its area
+// omitted: injectionSitePrefsStore, insightsLayoutRepo, insightsLayoutStore, insightsPrefetch, insightsStore: each comes with its area
+// omitted: labsRepo, labsStore, legacyStandaloneDefaults, legacyStandaloneStoreBase, liveHealthKitTodayStore: each comes with its area
+// omitted: localDoctorReportStore, measurementCategoriesRepo, measurementReminderRepo, measurementRemindersStore: each comes with its area
+// omitted: measurementsStore, medicationHealthSyncStore, medicationLiveActivityController: each comes with its area
+// omitted: medicationReminderDelivery, mentalHealthRepo, mentalHealthStore, mfaEnrollmentGateStore: each comes with its area
+// omitted: mfaEnrollmentRepo, moodHealthSyncStore, moodRepo, moodStore: each comes with its area
+// omitted: moodTagCatalogRepo, moodTagCatalogStore, moodTagManagementStore, nightscoutIntegrationStore: each comes with its area
+// omitted: nightscoutRepo, notificationClearOnLogoutHook, notifications, nutrientDailySync, nutrientReadRepo: each comes with its area
+// omitted: nutrientStore, onDeviceBriefingService, onboardingTourRepo, onboardingTourStore, ouraIntegrationStore: each comes with its area
+// omitted: ouraRepo, ownerPartitionCleanup, passkeyManagementStore, passkeyRepo, polarIntegrationStore, polarRepo: each comes with its area
+// omitted: pushRelay, reminderPlanning, seizuresStore, serverStatsRepos, serverStatsStores: each comes with its area
+// omitted: sessionEndedNoticeHook, sessionsRepo, sessionsStore, setupStore, sleepInsightsRepo, sleepNightRepo: each comes with its area
+// omitted: smartReminderPhraseService, spotlightCoordinator, stravaIntegrationStore, stravaRepo: each comes with its area
+// omitted: trendObservationsService, watchSession, wellnessCardVisibilityStore, whoopIntegrationStore, whoopRepo: each comes with its area
+// omitted: widgetSnapshotWriter, withingsIntegrationStore, withingsRepo: each comes with its area

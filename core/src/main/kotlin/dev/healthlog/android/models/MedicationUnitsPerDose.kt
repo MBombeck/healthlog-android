@@ -1,6 +1,8 @@
 package dev.healthlog.android.models
 
 import dev.healthlog.android.util.HLNumberFormat
+import dev.healthlog.android.util.KnownServerVersion
+import dev.healthlog.android.util.UserDefaults
 import dev.healthlog.android.util.rounded
 import dev.healthlog.android.util.safeServerInt
 import java.util.Locale
@@ -83,4 +85,6 @@ sealed interface MedicationUnitsPerDose {
         }
     }
 }
-// omitted: serverTakesHalves: needs KnownServerVersion of the network layer; the row stays open for it
+/** The last `GET /api/version` decides. Unknown means no. */
+fun MedicationUnitsPerDose.Companion.serverTakesHalves(defaults: UserDefaults = UserDefaults.standard): Boolean =
+    KnownServerVersion.isAtLeast(MedicationUnitsPerDose.combinedMinimumServerVersion, defaults = defaults)

@@ -37,6 +37,10 @@ BY_HAND = {
     "aiHeroGradient": "a list of colours in Tokens+Gradients.kt",
     "pageInsets": "PaddingValues in HLLayout+Insets.kt",
 }
+# Lines a generated file ends with.
+NOTES = {
+    "Tokens+Surfaces.swift": "// omitted: hlBackground, hlBackgroundElevated, hlSurface, hlSurfaceElevated: second names of values in HLColor",
+}
 MEMBER = re.compile(
     r"public static (let|var) (\w+)(?:: (\w+|\[\w+\]))?\s*(?:= *(.+?)|\{\s*(.+?)\s*\})\s*(?=\n\s*(?:public|static|///|//|$|\}))", re.S)
 
@@ -108,7 +112,7 @@ def token_file(ios, file):
         (r"\bDp\b", "import androidx.compose.ui.unit.Dp"),
         (r"\.dp\b", "import androidx.compose.ui.unit.dp"),
     ) if re.search(word, body)]
-    return HEAD.format(file) + "\n".join(imports) + "\n\n" + body
+    return HEAD.format(file) + "\n".join(imports) + "\n\n" + body + ("\n" + NOTES[file] + "\n" if file in NOTES else "")
 
 
 def channel(value):

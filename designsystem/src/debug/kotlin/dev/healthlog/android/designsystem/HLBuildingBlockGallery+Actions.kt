@@ -17,7 +17,7 @@ import dev.healthlog.android.stores.SyncAttention
 import dev.healthlog.android.util.HLClock
 
 // Swift: HLActionBlockGallery, a page of its own. Here its sections are pages of HLBuildingBlockGallery.
-// omitted: HLActionBlockGallery, single, multiple, filterOn, sourceURL: the choices and the composer are not transferred yet
+// omitted: launchArgument, HLActionBlockGallery, single, multiple, filterOn, sourceURL: the choices and the composer are not transferred yet
 
 @Composable
 internal fun actionBlocks() {

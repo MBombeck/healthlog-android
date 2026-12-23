@@ -85,3 +85,5 @@ private class Comet(private val tint: Color, private val angle: Float) : ShaderB
         shader.setLocalMatrix(android.graphics.Matrix().apply { setRotate(angle, size.width / 2, size.height / 2) })
     }
 }
+
+// omitted: HLBorderBeam: the modifier hlBorderBeam holds its state itself

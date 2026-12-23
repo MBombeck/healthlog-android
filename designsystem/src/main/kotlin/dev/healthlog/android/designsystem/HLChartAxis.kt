@@ -92,7 +92,7 @@ fun HLChart(
     val format = HLChartDateAxis.step(dates.endInclusive.timeIntervalSince(dates.start)).format
     val grid = HLChartTints.series.opacity(HLChartGrid.lineOpacity)
     val tick = HLText.tertiary
-    var measured by remember { mutableStateOf<HLChartProxy?>(null) }
+    var plotSize by remember { mutableStateOf<Size?>(null) }
     fun proxy(size: Size) = HLChartProxy(size, dates.start, dates.endInclusive, domain.start, domain.endInclusive)
 
     Layout(
@@ -113,7 +113,7 @@ fun HLChart(
                     }
                     plot(proxy)
                 },
-            ) { measured?.let { overlay?.invoke(it) } }
+            ) { plotSize?.let { overlay?.invoke(proxy(it)) } }
             for (value in ticks) Text(HLChartAxis.valueLabel(value, label), HLTextRole.chartAxis)
             dateTicks.forEachIndexed { index, date ->
                 Box { if (HLChartDateAxis.showsLabel(index, typeSize)) Text(LocaleFormats.current.date(date, format, locale, calendar.timeZone), HLTextRole.chartAxis) }
@@ -132,7 +132,7 @@ fun HLChart(
         val width = max(0, constraints.maxWidth - left)
         val plotHeight = max(0, constraints.maxHeight - top - below)
         val placed = proxy(Size(width.toFloat(), plotHeight.toFloat()))
-        if (measured?.size != placed.size) measured = placed
+        if (plotSize != placed.size) plotSize = placed.size
         val area = parts[1].measure(Constraints.fixed(width, plotHeight))
         layout(constraints.maxWidth, constraints.maxHeight) {
             unitLabel.place(0, 0)
@@ -145,3 +145,5 @@ fun HLChart(
         }
     }
 }
+
+// omitted: hlChartAxes, hlChartValueAxis, hlChartUnit: HLChart draws both axes and the unit

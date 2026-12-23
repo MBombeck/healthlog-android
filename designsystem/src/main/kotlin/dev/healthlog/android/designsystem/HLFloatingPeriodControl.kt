@@ -160,7 +160,7 @@ fun <Option : HLRangeOption> HLGlassPeriodSegments(options: List<Option>, select
  * its end no card stays under it.
  */
 @Composable
-fun <Option : HLRangeOption> HLPeriodBar(
+fun <Option : HLRangeOption> HlPeriodBar(
     options: List<Option>,
     selection: Option,
     onSelect: (Option) -> Unit,

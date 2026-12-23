@@ -116,10 +116,10 @@ private fun Modifier.hlGlassRim(shape: Shape, light: Color, outline: Color): Mod
 
 // omitted: hlScrollEdgeSoft: changes nothing on iOS either
 // omitted: hlGlassButtonStyle: no page of the proof uses it
-// omitted: apply, buttonStyled, Variant, regular, interactive: hlGlassEffect decides in place, with interactionSource for the interactive one
+// omitted: HLGlassEffect, apply, buttonStyled, Variant, regular, interactive: hlGlassEffect decides in place, with interactionSource for the interactive one
 // omitted: HLGlassEffectContainer, spacing, content: the one group that uses it is a single surface here (HLHeaderActionGroup)
 
-/** The measures of [HLBottomBar]. */
+/** The measures of [HlBottomBar]. */
 object HLBottomBarMetrics {
     /** The page margin, so the bar's buttons line up with the cards. */
     val horizontalInset: Dp = HLLayout.pageMargin
@@ -133,7 +133,7 @@ object HLBottomBarMetrics {
  * takes, to leave it free below its last element.
  */
 @Composable
-fun HLBottomBar(bar: @Composable ColumnScope.() -> Unit, modifier: Modifier = Modifier, content: @Composable (barHeight: Dp) -> Unit) {
+fun HlBottomBar(bar: @Composable ColumnScope.() -> Unit, modifier: Modifier = Modifier, content: @Composable (barHeight: Dp) -> Unit) {
     val density = LocalDensity.current
     var height by remember { mutableStateOf(0.dp) }
     Box(modifier, contentAlignment = Alignment.BottomCenter) {

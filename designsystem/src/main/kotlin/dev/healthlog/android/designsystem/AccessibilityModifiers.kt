@@ -9,6 +9,7 @@ import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 
+// omitted: HLMaterialBackground, resolved: a view behind the content there, the modifier hlMaterialBackground here
 // omitted: withHLAnimation: Compose animates the value that moves, not a block that changes it; the spec comes from hlAnimation
 
 /** `.hlAnimation(_:value:)`: [animation], or none where the person has turned animations off. */

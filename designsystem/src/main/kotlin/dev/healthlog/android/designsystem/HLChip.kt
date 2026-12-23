@@ -97,4 +97,4 @@ fun HLChipRow(modifier: Modifier = Modifier, content: @Composable () -> Unit) = 
     ),
 )
 
-// omitted: HLChipHitShape, outset: the platform widens a small tap area by itself
+// omitted: HLChipHitShape, outset, path: the platform widens a small tap area by itself

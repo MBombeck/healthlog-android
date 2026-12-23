@@ -93,16 +93,19 @@ DECLARATION = re.compile(
     r"(?:(?P<type>struct|class|enum|actor|protocol|typealias)|func|let|var|(?P<case>case))\s+(?P<rest>.+)$"
 )
 # Swift plumbing without a counterpart of the same name in Kotlin.
-IMPLICIT = {"body", "CodingKeys", "hash", "encode", "makeBody", "previews", "defaultValue", "reduce"}
+IMPLICIT = {"body", "CodingKeys", "hash", "encode", "makeBody", "previews", "defaultValue", "reduce", "sizeThatFits", "placeSubviews"}
 
 
 def declared_names(source):
-    """Names a Swift file declares: types, members, enum cases. No locals, no parameters."""
-    names, scopes, statement = [], [], ""
+    """Names a Swift file declares: types, members, enum cases. No locals, no parameters, nothing private to the file."""
+    names, scopes, hidden, statement = [], [], [], ""
+
+    def is_private(text):
+        return bool({"private", "fileprivate"} & set(text.split()))
 
     def note(text):
         match = DECLARATION.match(text.strip())
-        if not match or "private" in text.split(match["rest"])[0].split():
+        if any(hidden) or not match or is_private(text.strip()[: match.start("rest")]):
             return
         rest = match["rest"]
         if match["case"]:
@@ -120,12 +123,14 @@ def declared_names(source):
             if in_type:
                 note(head)
             scopes.append(is_type)
+            hidden.append(is_type and is_private(head))
             statement = ""
         elif char == "}":
             if in_type:
                 note(statement)
             if scopes:
                 scopes.pop()
+                hidden.pop()
             statement = ""
         elif char == "\n":
             if in_type and statement.count("(") <= statement.count(")"):

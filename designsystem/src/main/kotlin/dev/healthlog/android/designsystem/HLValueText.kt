@@ -132,3 +132,5 @@ internal fun HlNumericChange(text: String, modifier: Modifier = Modifier, conten
         label = "number",
     ) { content(it) }
 }
+
+// omitted: HLNumericChange: HlNumericChange

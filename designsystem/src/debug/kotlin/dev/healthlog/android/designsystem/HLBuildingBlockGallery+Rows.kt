@@ -65,3 +65,5 @@ internal fun emptyPage() {
         )
     }
 }
+
+// omitted: identifiers: its block, HLIdentifierText, is not transferred yet

@@ -20,3 +20,5 @@ object HLText {
     val secondary: Color get() = HLColorAssets.TextSecondaryMono.color
     val tertiary: Color get() = HLColorAssets.TextTertiaryMono.color
 }
+
+// omitted: hlBackground, hlBackgroundElevated, hlSurface, hlSurfaceElevated: second names of values in HLColor

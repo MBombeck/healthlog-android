@@ -47,7 +47,7 @@ object HLAdaptiveGrid {
     }
 }
 
-// omitted: Cache, makeCache, updateCache, sizeThatFits, placeSubviews: Compose measures once and keeps the result itself
+// omitted: Cache, rowHeights, makeCache, updateCache, sizeThatFits, placeSubviews: Compose measures once and keeps the result itself
 
 /**
  * A grid of tiles whose column count comes from the width it is given. A tile

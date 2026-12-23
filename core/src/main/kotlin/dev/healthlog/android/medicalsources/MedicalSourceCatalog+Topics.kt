@@ -36,7 +36,7 @@ internal fun MedicalSourceCatalog.ids(topic: MedicalSourceTopic): List<MedicalSo
         MedicalSourceTopic.Seizures -> listOf(MedicalSourceID.trinka2015StatusEpilepticus, MedicalSourceID.niceNg217Epilepsies, MedicalSourceID.beniczky2025IlaeSeizures, MedicalSourceID.cdcSeizureFirstAid)
     }
 
-// omitted: DynamicSource, dynamicSources: the assessment report of a GLP-1 drug, comes with the GLP-1 catalogue
+// omitted: DynamicSource, id, url, dynamicSources: the assessment report of a GLP-1 drug, comes with the GLP-1 catalogue
 
 fun MedicalSourceCatalog.sourcesForMetric(kind: MetricKind): List<MedicalSourceID> =
     when (kind) {

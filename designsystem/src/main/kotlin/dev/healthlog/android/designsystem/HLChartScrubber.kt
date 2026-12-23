@@ -64,6 +64,7 @@ object HLChartScrubber {
         layout(constraints.maxWidth, callout.height) { callout.place(left, 0) }
     }
 
+    // omitted: marks: drawSelection draws the line and the points, overSelection places the callout
     // omitted: hoverDate: a pointer over the chart is not followed, a mouse drags like a finger
 }
 

@@ -395,7 +395,7 @@ private val IntrinsicMeasurable.slotId: Any? get() = (parentData as? LayoutIdPar
 
 /** Where the trailing indicator of a row lines up with the text beside it. */
 internal object HLRowLayoutAlignment {
-    // omitted: indicator: stacked() chooses between the middle of the row and hlRowFirstLine where it places the glyph
+    // omitted: indicator, hlRowFirstLine: stacked() chooses between the middle of the row and hlRowFirstLine where it places the glyph
 
     /** Half of it above the first baseline is the optical middle of the title's first line. */
     val titleCapHeight: Dp

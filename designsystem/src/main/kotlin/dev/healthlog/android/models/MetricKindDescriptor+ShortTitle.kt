@@ -65,3 +65,6 @@ private val shortKeys: Map<MetricKind, String> = mapOf(
     MetricKind.sciScore to "measurements.shortTypeSciScore",
     MetricKind.afibBurden to "measurements.shortTypeAfibBurden",
 )
+
+/** The localized short form for a one-line slot ([shortTitle]). */
+val MetricKind.shortDisplayName: String get() = descriptor.shortTitle

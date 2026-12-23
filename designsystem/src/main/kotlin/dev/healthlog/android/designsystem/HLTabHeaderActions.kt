@@ -215,4 +215,6 @@ internal fun HLPageActions(actions: HLTabHeaderActions) {
     if (primary != null) HLTabHeaderGlassGroup { HeaderSymbol(primary) }
 }
 
+// omitted: control: Kind.Share, the only control anyone passes
+// omitted: hlPageActions: HLPageActions, for the trailing place of HLNavigationPage
 // omitted: HLPageActionItem, item, actions: the bar and the header draw the same symbol

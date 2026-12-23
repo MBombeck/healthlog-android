@@ -282,7 +282,7 @@ object HLConfirmBarModifier {
  * returns `true`; the back button stays at the leading edge.
  */
 @Composable
-fun HLConfirmBar(action: HLSheetAction, identifier: String = HLSheetBar.confirmIdentifier, hidesUntilChanged: Boolean = false) {
+fun HlConfirmBar(action: HLSheetAction, identifier: String = HLSheetBar.confirmIdentifier, hidesUntilChanged: Boolean = false) {
     val dismiss = LocalDismiss.current
     val runner = remember { HLSheetActionRunner() }
     val spoken = action.confirmLabel ?: return

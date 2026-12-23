@@ -5,7 +5,7 @@
     accepted.py accept [DIR]    the captures below DIR are the new state. Look at the pictures first
 
 DIR holds the `build/outputs/captures` of the modules: this checkout after a
-test run, or the unpacked artifact "captures" of a CI run. port/accepted has one
+test run, or the unpacked "captures-..." artifacts of a CI run. port/accepted has one
 file per capture with what its tree says: place and size in dp, then identifier,
 role, texts and states, for each of the four variants. A picture is not compared,
 the tree says what moved, and it reads in a pull request.

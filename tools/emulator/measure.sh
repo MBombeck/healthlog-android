@@ -29,6 +29,9 @@ python3 "$here/drive.py" tap pills || failed=1
 rest medications
 python3 "$here/drive.py" tap sparkles insights.bloodPressure || failed=1
 rest blood-pressure
+adb shell input swipe 540 1600 540 900 400
+sleep 3
+adb exec-out screencap -p > "$out/release-blood-pressure-scrolled.png"
 adb shell input keyevent KEYCODE_BACK
 python3 "$here/drive.py" tap ellipsis || failed=1
 rest more

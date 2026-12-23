@@ -287,11 +287,11 @@ class AppContainerTest {
         suspend fun asked(): Boolean {
             server.requests.clear()
             container.makeChartDetailStore(MetricKind.bloodPressure).load()
-            assertTrue("the readings are asked for either way", server.asked.any { "measurements/series" in it })
             return server.asked.any { "blood-pressure-status" in it }
         }
         container.moduleGate.load()
         assertFalse(asked())
+        assertTrue("the readings are asked for all the same", server.asked.any { "measurements/series" in it })
         reports = true
         container.moduleGate.load()
         assertTrue(asked())

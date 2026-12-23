@@ -88,6 +88,7 @@ jobs:
       - name: Run the test
         run: |
           mkdir -p pictures
+          adb shell settings put global hide_error_dialogs 1
           adb install -r app/build/outputs/apk/debug/app-debug.apk
           adb install -r app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
           ID=$(sed -n 's/^healthlog.applicationId=//p' gradle.properties).debug
@@ -97,7 +98,8 @@ jobs:
             adb shell cmd uimode night $night
             adb shell am force-stop "$ID"
             adb shell am start -W -n "$ID/dev.healthlog.android.app.MainActivity" | tee -a start.txt
-            sleep 6
+            # Without a graphics chip the glass of the bar takes seconds a frame.
+            sleep 40
             adb exec-out screencap -p > "pictures/night-$night.png"
           done
           grep -q '^OK (' result.txt

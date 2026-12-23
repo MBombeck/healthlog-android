@@ -73,9 +73,9 @@ jobs:
           IMAGE="system-images;android-34;default;x86_64"
           yes | sdkmanager --install emulator platform-tools "$IMAGE" > /dev/null
           echo no | avdmanager create avd -n phone -k "$IMAGE" -d pixel_7
-          # The runner has 3 GB left, a phone asks for 7.
-          sed -i '/^disk.dataPartition.size/d' "$ANDROID_AVD_HOME/phone.avd/config.ini"
-          echo disk.dataPartition.size=2048M >> "$ANDROID_AVD_HOME/phone.avd/config.ini"
+          # A phone asks for 7 GB and the machine has less: it goes without .NET and Haskell.
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/.ghcup
+          df -h "$HOME"
           nohup emulator -avd phone -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect > emulator.log 2>&1 &
           for _ in $(seq 150); do
             [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && break

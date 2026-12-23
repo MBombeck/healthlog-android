@@ -34,8 +34,9 @@ SOURCES = {
     "inter.ttf": "ofl/inter/Inter[opsz,wght].ttf",
     "gsf.ttf": "ofl/googlesansflex/GoogleSansFlex[ROND,opsz,slnt,wdth,wght].ttf",
 }
-# San Francisco, as parts of the font size (measure.swift).
-CAP_HEIGHT, ASCENT, DESCENT = 0.7046, 0.9668, 0.2109
+# San Francisco on the iPhone, as parts of the font size: UIFont says 11.978, 16.186 and 4.100 at 17 points.
+# The Mac's version has other lines (0.9668 and 0.2109), so these do not come from measure.swift.
+CAP_HEIGHT, ASCENT, DESCENT = 0.7046, 0.9521, 0.2412
 # Latin, Greek, Cyrillic, punctuation, currency, arrows, mathematical signs.
 TEXT = [
     (0x20, 0x7E), (0xA0, 0x17F), (0x18F, 0x18F), (0x192, 0x192), (0x1E9E, 0x1E9E), (0x218, 0x21B), (0x2B0, 0x2DD), (0x300, 0x30C),

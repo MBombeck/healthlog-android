@@ -35,10 +35,11 @@ object IcuFormats : LocaleFormats {
         value: Double,
         minimumFractionDigits: Int,
         maximumFractionDigits: Int,
-        locale: Locale,
+        language: Locale,
         grouping: Boolean = true,
         signed: Boolean = false,
     ): String {
+        val locale = AppleRegions.numbers(language)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
             var formatter = NumberFormatter.withLocale(locale)
                 .precision(Precision.minMaxFraction(minimumFractionDigits, maximumFractionDigits))
@@ -54,57 +55,72 @@ object IcuFormats : LocaleFormats {
         return AppleSpelling.number(if (signed && value > 0 && text.any { it in '1'..'9' }) "+$text" else text, locale)
     }
 
-    override fun onePercent(locale: Locale): String = NumberFormat.getPercentInstance(locale).format(0.01)
+    override fun onePercent(locale: Locale): String = NumberFormat.getPercentInstance(AppleRegions.percent(locale)).format(0.01)
 
     override fun date(instant: Instant, skeleton: String, locale: Locale, zone: ZoneId): String {
         val format = DateFormat.getInstanceForSkeleton(skeleton, locale)
         format.timeZone = TimeZone.getTimeZone(zone.id)
-        return AppleSpelling.date(format.format(Date.from(instant)), skeleton, locale)
+        return AppleSpelling.date(format.format(Date.from(instant)), skeleton, hour = instant.atZone(zone).hour, locale = locale)
     }
 
     override fun time(instant: Instant, withSeconds: Boolean, locale: Locale, zone: ZoneId): String {
+        val local = instant.atZone(zone)
+        AppleRegions.clock(local.hour, local.minute, local.second.takeIf { withSeconds }, locale)?.let { return it }
         val format = DateFormat.getTimeInstance(if (withSeconds) DateFormat.MEDIUM else DateFormat.SHORT, locale)
         format.timeZone = TimeZone.getTimeZone(zone.id)
-        return AppleSpelling.time(format.format(Date.from(instant)), locale)
+        return AppleSpelling.time(format.format(Date.from(instant)), hour = local.hour, locale = locale)
     }
 
     override fun duration(amount: Int, unit: LocaleFormats.DurationUnit, locale: Locale): String {
+        AppleRegions.duration(amount, isHours = unit == LocaleFormats.DurationUnit.hours, locale)?.let { return it }
         val measure = when (unit) {
             LocaleFormats.DurationUnit.hours -> MeasureUnit.HOUR
             LocaleFormats.DurationUnit.minutes -> MeasureUnit.MINUTE
         }
-        val text = MeasureFormat.getInstance(locale, MeasureFormat.FormatWidth.SHORT).format(Measure(amount, measure))
-        return AppleSpelling.duration(text, locale)
+        return MeasureFormat.getInstance(locale, MeasureFormat.FormatWidth.SHORT).format(Measure(amount, measure))
     }
 }
 
 /**
  * Both systems format with ICU, but Apple ships a few words and signs of its
  * own. The app writes them as the iPhone does. What differs was measured, not
- * guessed: `CoreFormatVectorTest` compares fourteen languages and regions.
+ * guessed. This is for what `AppleRegions` does not list: the languages the
+ * interface has no texts in.
  */
 private object AppleSpelling {
     /** Switzerland: 1'234 with the typewriter's sign. */
     fun number(text: String, locale: Locale): String = if (locale.country == "CH") text.replace('\u2019', '\'') else text
 
-    fun time(text: String, locale: Locale): String {
+    fun time(text: String, hour: Int, locale: Locale): String {
         // One kind of gap in a time, the narrow one.
         val narrow = text.replace('\u00a0', '\u202f')
-        if (locale.language != "es") return narrow
-        // Spanish never pads the hour, and Mexico writes "am" without dots.
-        val unpadded = if (narrow.length > 1 && narrow[0] == '0' && narrow[1].isDigit()) narrow.drop(1) else narrow
-        return if (locale.country == "MX") unpadded.replace("a.m.", "am").replace("p.m.", "pm") else unpadded
+        return when (locale.language) {
+            "es" -> {
+                // Spanish never pads the hour, and Mexico writes "am" without dots.
+                val unpadded = if (narrow.length > 1 && narrow[0] == '0' && narrow[1].isDigit()) narrow.drop(1) else narrow
+                if (locale.country == "MX") unpadded.replace("a.m.", "am").replace("p.m.", "pm") else unpadded
+            }
+            "nl" -> narrow.replace(" a.m.", "\u202fAM").replace(" p.m.", "\u202fPM")
+            // Six parts of the day instead of two.
+            "zh" -> narrow.replace("上午", partOfDay(hour)).replace("下午", partOfDay(hour))
+            else -> narrow
+        }
     }
 
     /** English says "Nov 30 at 11:00" where ICU puts a comma, and writes the short year without an apostrophe. */
-    fun date(text: String, skeleton: String, locale: Locale): String {
-        val timed = if ('j' in skeleton) time(text.replace(Regex("[ \\u00a0](AM|PM|am|pm)\\b"), "\u202f$1"), locale) else text
+    fun date(text: String, skeleton: String, hour: Int, locale: Locale): String {
+        val timed = if ('j' in skeleton) time(text.replace(Regex("[ \\u00a0](AM|PM|am|pm)\\b"), "\u202f$1"), hour, locale) else text
         if (locale.language != "en") return timed
         val joined = if ("MMM" in skeleton) timed.replace(Regex(", (?=\\d{1,2}:\\d{2})"), " at ") else timed
         return if ("yy" in skeleton && "yyyy" !in skeleton) joined.replace("\u2019", "") else joined
     }
 
-    /** British minutes stay "min" whatever their number, hours do not. */
-    fun duration(text: String, locale: Locale): String =
-        if (locale.language == "en" && locale.country == "GB") text.replace("mins", "min") else text
+    private fun partOfDay(hour: Int): String = when (hour) {
+        in 0..4 -> "凌晨"
+        in 5..7 -> "早上"
+        in 8..11 -> "上午"
+        12 -> "中午"
+        in 13..18 -> "下午"
+        else -> "晚上"
+    }
 }

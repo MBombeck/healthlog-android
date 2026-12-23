@@ -37,7 +37,7 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
-/** Values, units, clocks and durations in fourteen languages and regions, against the iOS code (tools/vectors). */
+/** Values, units, clocks and durations in every language and region that writes them its own way, against the iOS code (tools/vectors). */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [36])
 class CoreFormatVectorTest {
@@ -60,8 +60,8 @@ class CoreFormatVectorTest {
     private fun JsonObject.number(key: String) = getValue(key).jsonPrimitive.double
 
     private fun JsonObject.locale(hours: String = ""): Locale {
-        val (language, country) = text("language").split('_')
-        val builder = Locale.Builder().setLanguage(language).setRegion(country)
+        val name = text("language")
+        val builder = Locale.Builder().setLanguage(name.substringBefore('_')).setRegion(name.substringAfter('_', ""))
         if (hours.isNotEmpty()) builder.setUnicodeLocaleKeyword("hc", hours)
         return builder.build()
     }
@@ -120,6 +120,24 @@ class CoreFormatVectorTest {
         mapOf(
             "text" to HLTimeFormat.duration(row.number("seconds"), locale = row.locale()),
             "cell" to MetricDurationFormat.cell(hours = row.number("seconds") / 3600, locale = row.locale()),
+        )
+    }
+
+    /** The five languages of the interface with each region they pair with. */
+    @Test
+    fun `every region`() = compare("regions") { row ->
+        val locale = row.locale()
+        fun clocks(minutes: List<Int>, locale: Locale) =
+            minutes.joinToString(" | ") { HLTimeFormat.clock(minutesAfterMidnight = it, locale = locale) }
+        mapOf(
+            "number" to HLValueFormat.string(1234.5, unit = HLUnit.Kilograms, locale = locale),
+            "large" to HLValueFormat.string(-1_234_567.8, unit = HLUnit.Plain, locale = locale),
+            "percent" to HLValueFormat.string(40.5, unit = HLUnit.Percent, locale = locale),
+            "clocks" to clocks(listOf(5, 485, 725, 1205), locale),
+            "seconds" to HLTimeFormat.timeWithSeconds(Instant.parse("2026-06-01T20:05:09Z"), locale = locale, timeZone = ZoneId.of("UTC")),
+            "twelve" to clocks(listOf(5, 485, 1205), row.locale(hours = "h12")),
+            "twentyFour" to clocks(listOf(5, 485, 1205), row.locale(hours = "h23")),
+            "durations" to listOf(0.0, 60.0, 3660.0, 7320.0).joinToString(" | ") { HLTimeFormat.duration(it, locale = locale) },
         )
     }
 

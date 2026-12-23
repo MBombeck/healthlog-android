@@ -115,7 +115,7 @@ class DoseLedgerVectorTest {
                             listAsOf = ledger.listAsOf,
                         ),
                     ),
-                )
+                ) + step.unused.map { "$it is compared with nothing in $step" }
             }
         }
         assertEquals("", differences.take(8).joinToString("\n"))
@@ -135,6 +135,7 @@ class DoseLedgerVectorTest {
         )
     }
 
+    /** Without a catalogue Swift answers with its English default and Kotlin with the key, whose end says the same. */
     @Test
     fun `glyph and tone`() = compare("windows", "looks") { row ->
         val late = row.flag("late")
@@ -143,6 +144,7 @@ class DoseLedgerVectorTest {
             "phase" to look?.phase?.rawValue,
             "glyph" to look?.glyph?.systemName,
             "tone" to look?.tone?.rawValue,
+            "title" to look?.title?.removePrefix("med.dose.state.")?.replace('_', ' ')?.replaceFirstChar { it.uppercase() },
             "open" to look?.phase?.isOpen,
         )
     }

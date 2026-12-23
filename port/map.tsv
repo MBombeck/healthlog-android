@@ -87,12 +87,12 @@ HealthLog/DesignSystem/HLLinkButton.swift	f8204b87f79f983c	1.7.0	designsystem/sr
 HealthLog/DesignSystem/HLListDetail.swift	c0359b57b55f5533	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLListDetail.kt	deferred	designsystem		no page of the proof and no gallery section uses it
 HealthLog/DesignSystem/HLListRow.swift	580ce2f7deb39564	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLListRow.kt	deferred	designsystem		only the building block gallery uses it
 HealthLog/DesignSystem/HLLoadMoreRow.swift	0fc547a93870bfdf	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLLoadMoreRow.kt	open	designsystem		
-HealthLog/DesignSystem/HLLocalizedKey.swift	4d5f23bb8bf9d22d	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLLocalizedKey.kt	open	designsystem		
+HealthLog/DesignSystem/HLLocalizedKey.swift	4d5f23bb8bf9d22d	1.7.0		dropped	designsystem		reads the words out of a LocalizedStringKey; a text is a String here and needs no way back
 HealthLog/DesignSystem/HLMetricTileChrome.swift	f7fc6b614a9a3f00	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLMetricTileChrome.kt	deferred	designsystem		only the building block gallery uses it
 HealthLog/DesignSystem/HLNumberField.swift	00b8bdeeeba7c8b6	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLNumberField.kt	deferred	designsystem		no page of the proof and no gallery section uses it
 HealthLog/DesignSystem/HLPage.swift	426c8ff23bcc411f	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLPage.kt	open	designsystem		
 HealthLog/DesignSystem/HLPerfSignpost.swift	d8407f7548a60b8b	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLPerfSignpost.kt	deferred	designsystem		diagnostics or another area, no flow of the proof needs it
-HealthLog/DesignSystem/HLPeriodCommand.swift	6647cc813699bdc9	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLPeriodCommand.kt	open	designsystem		
+HealthLog/DesignSystem/HLPeriodCommand.swift	6647cc813699bdc9	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLPeriodCommand.kt	deferred	designsystem		the Period menu in the menu bar of a wide iPad window; the first version is the phone
 HealthLog/DesignSystem/HLPeriodPicker.swift	5894676751c028fe	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLPeriodPicker.kt	deferred	designsystem		only the building block gallery uses it
 HealthLog/DesignSystem/HLPressableButtonStyle.swift	eef0b4ebff0cf51f	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLPressableButtonStyle.kt	open	designsystem		
 HealthLog/DesignSystem/HLPrivacyCoverWindow.swift	d1f2d8de12030312	1.7.0		dropped	designsystem		a UIWindow above the scene; Android hides the preview with FLAG_SECURE
@@ -142,7 +142,7 @@ HealthLog/DesignSystem/HLTileActionButton.swift	fea2cc0a8bd268d5	1.7.0	designsys
 HealthLog/DesignSystem/HLTileActionRow.swift	81c9f4e6c13e23b0	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLTileActionRow.kt	open	designsystem		
 HealthLog/DesignSystem/HLTimeFormat.swift	0d22ddb872abd0ab	1.7.0	core/src/main/kotlin/dev/healthlog/android/designsystem/HLTimeFormat.kt	ported	core		
 HealthLog/DesignSystem/HLToggleStyle.swift	a97f92cd012c3c5a	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLToggleStyle.kt	deferred	designsystem		no page of the proof and no gallery section uses it
-HealthLog/DesignSystem/HLToolbarPriority.swift	ef62621fc35b6a0e	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLToolbarPriority.kt	open	designsystem		
+HealthLog/DesignSystem/HLToolbarPriority.swift	ef62621fc35b6a0e	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLToolbarPriority.kt	deferred	designsystem		no page of the proof uses it
 HealthLog/DesignSystem/HLUndoToast.swift	2b5b2842cdc2476d	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLUndoToast.kt	deferred	designsystem		no page of the proof and no gallery section uses it
 HealthLog/DesignSystem/HLValueFormat.swift	1c52b004520cce69	1.7.0	core/src/main/kotlin/dev/healthlog/android/designsystem/HLValueFormat.kt	ported	core		
 HealthLog/DesignSystem/HLValueText.swift	6d25c1c52bf98666	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLValueText.kt	open	designsystem		

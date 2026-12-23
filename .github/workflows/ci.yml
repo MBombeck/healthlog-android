@@ -65,10 +65,12 @@ jobs:
           restore-keys: robolectric-
 
       # --continue: one push reports everything that is wrong.
+      # The shrunk release build takes four minutes and is made after a merge.
       - name: Build, test, lint
         run: |
           ./gradlew --continue \
-            :core:test testDebugUnitTest :app:lintDebug :app:assembleDebug :app:assembleRelease
+            :core:test testDebugUnitTest :app:lintDebug :app:assembleDebug \
+            ${{ github.event_name != 'pull_request' && ':app:assembleRelease' || '' }}
 
       - name: Summary
         if: always()

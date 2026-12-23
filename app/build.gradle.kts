@@ -44,6 +44,8 @@ android {
         checkDependencies = true
         // The debug run has seen the same code already.
         checkReleaseBuilds = false
+        // Tests are compiled with every warning as an error; lint looks at what ships.
+        ignoreTestSources = true
         abortOnError = true
         warningsAsErrors = true
         // Dependabot reports new versions.

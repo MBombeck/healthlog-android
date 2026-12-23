@@ -3,6 +3,7 @@ package dev.healthlog.android.models
 import dev.healthlog.android.util.HandWrittenCodable
 import dev.healthlog.android.util.KeyedDecodingContainer
 import dev.healthlog.android.util.tryOrNull
+import kotlinx.serialization.Required
 import kotlinx.serialization.Serializable
 
 /** The order the person gave their medications. */
@@ -35,5 +36,8 @@ data class MedicationListLayout(
     }
 }
 
+/** What a change of the order sends. A field that is left out stays as it is on the server. */
+@Serializable
+data class MedicationListLayoutPatch(val order: List<String>? = null, @Required val version: Int = 1)
+
 // omitted: MedicationListView: it has one case, the cards
-// omitted: MedicationListLayoutPatch: changing the order comes with the page that does

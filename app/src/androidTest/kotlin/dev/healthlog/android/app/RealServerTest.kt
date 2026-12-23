@@ -68,6 +68,8 @@ class RealServerTest {
         tap("disclaimer.ack.confirm")
         waitFor("house")
         assertTrue(app.container.keychain.getString(KeychainKey.authToken) != null)
+        tap("pills")
+        waitFor("medications.empty")
 
         tap("ellipsis")
         tap("more.toolbar.gear")

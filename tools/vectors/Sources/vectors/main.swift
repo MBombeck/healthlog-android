@@ -13,6 +13,7 @@ let target = URL(fileURLWithPath: arguments.count > 1 ? arguments[1] : "values",
 write("doses", doseRows())
 write("windows", windowRows())
 write("slots", slotRows())
+write("cards", cardRows())
 write("ledger", ledgerRows())
 write("charts", chartRows())
 write("decoders", decoderRows())

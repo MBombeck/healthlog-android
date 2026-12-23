@@ -54,6 +54,11 @@ class ShellCapture(variant: CaptureVariant) : ScreenCapture(variant) {
     }
 
     @Test
+    fun medications() {
+        capture("shell-medications") { AuthenticatedShell(remember { container(tab = AppRouter.TabIdentifier.meds) }) }
+    }
+
+    @Test
     fun insights() {
         capture("shell-insights") { AuthenticatedShell(remember { container(tab = AppRouter.TabIdentifier.insights) }) }
     }

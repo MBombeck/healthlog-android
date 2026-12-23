@@ -1,18 +1,23 @@
 package dev.healthlog.android.stores
 
+import dev.healthlog.android.models.Cadence
 import dev.healthlog.android.models.InjectionSite
 import dev.healthlog.android.models.IntakeSlotAttribution
+import dev.healthlog.android.models.Medication
 import dev.healthlog.android.repositories.IntakeAnsweredSlot
 import dev.healthlog.android.repositories.IntakeWriteRefusal
 import dev.healthlog.android.repositories.MedicationAlreadyTaken
 import dev.healthlog.android.repositories.logIntakeReturningSlot
 import dev.healthlog.android.stores.MedicationsStore.WriteOutcome
 import dev.healthlog.android.util.Calendar
+import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.HLError
 import dev.healthlog.android.util.addingTimeInterval
 import dev.healthlog.android.util.tryOrNull
 import java.time.Instant
+import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.withTimeoutOrNull
 
 /** A dose at any time, planned or not. */
 suspend fun MedicationsStore.logIntakeFree(
@@ -56,6 +61,15 @@ suspend fun MedicationsStore.daySlots(medicationId: String, day: Instant): List<
     val end = calendar.dateByAddingDays(1, to = start)
     val ledger = tryOrNull { repo.doseHistory(medicationID = medicationId, from = start, to = end.addingTimeInterval(-1.0)) } ?: return null
     return IntakeSlotAttribution.openDaySlots(ledger.rows)
+}
+
+/**
+ * Today's open slots for a tap on Taken without an open row. Null for one taken
+ * as needed, and when the read fails or takes longer than two seconds.
+ */
+suspend fun MedicationsStore.adHocDaySlots(`for`: Medication, now: Instant = HLClock.now()): List<IntakeSlotAttribution.DaySlot>? {
+    if (`for`.asNeeded || `for`.schedule.entries.none { it.cadence != Cadence.AsNeeded }) return null
+    return withTimeoutOrNull(2.seconds) { daySlots(medicationId = `for`.id, day = now) }
 }
 
 fun MedicationsStore.Companion.resolvedSlot(answered: IntakeAnsweredSlot, namedSlot: Boolean, rowScheduledAt: Instant): Instant? =

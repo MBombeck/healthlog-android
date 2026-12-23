@@ -5,6 +5,8 @@ import dev.healthlog.android.models.InjectionSite
 import dev.healthlog.android.models.IntakeStatus
 import dev.healthlog.android.models.Medication
 import dev.healthlog.android.models.MedicationIntake
+import dev.healthlog.android.models.MedicationListLayout
+import dev.healthlog.android.models.MedicationListLayoutPatch
 import dev.healthlog.android.models.carryingCategoryLabel
 import dev.healthlog.android.models.endingCourse
 import dev.healthlog.android.models.offersCourseStart
@@ -15,6 +17,7 @@ import dev.healthlog.android.repositories.endCourse
 import dev.healthlog.android.repositories.listLayout
 import dev.healthlog.android.repositories.recordFromReminderReturningReceipt
 import dev.healthlog.android.repositories.startCourse
+import dev.healthlog.android.repositories.updateListLayout
 import dev.healthlog.android.services.AuthenticatedSessionLease
 import dev.healthlog.android.services.IdempotencyKey
 import dev.healthlog.android.stores.MedicationsStore.SynthesizedMarkReceipt
@@ -305,4 +308,26 @@ internal suspend fun MedicationsStore.invalidateAfterSynthMark(sessionLease: Aut
     swr.invalidate(listOf(todayIntakesKey) + intakeSiblingKeys)
 }
 
-// omitted: setListOrder: changing the order comes with the page that does
+/** Saves the order of the list. It shows at once and goes back when the server refuses it. */
+suspend fun MedicationsStore.setListOrder(order: List<String>): WriteOutcome {
+    val sessionLease = captureAuthenticatedSessionLease() ?: return canceled
+    val capped = order.take(MedicationListLayout.orderMaxEntries)
+    val previous = listLayout
+    if (capped == previous.order) return WriteOutcome.Success
+    listLayout = previous.copy(order = capped)
+    return try {
+        val resolved = repo.updateListLayout(MedicationListLayoutPatch(order = capped))
+        sessionLease.requireCurrent()
+        listLayout = resolved
+        WriteOutcome.Success
+    } catch (cancellation: CancellationException) {
+        throw cancellation
+    } catch (failure: Exception) {
+        if (!authenticatedEffectIsCurrent(sessionLease)) return canceled
+        val err = failure.asHLError()
+        error = err
+        if (failure is HLError && err.shouldPersistToOutbox) return WriteOutcome.Queued
+        listLayout = previous
+        WriteOutcome.Failed(err)
+    }
+}

@@ -9,6 +9,8 @@ HealthLog/Screens/Charts/*.swift
 HealthLog/Screens/Onboarding/*.swift
 HealthLog/Screens/Insights/InsightsMetric*.swift
 HealthLog/Screens/Insights/InsightsPageHead.swift
+HealthLog/Screens/Shared/ClockTimeText.swift
+HealthLog/Screens/Shared/RelatedRecordsSection.swift
 
 # The shell around them
 HealthLog/App/*.swift
@@ -97,6 +99,7 @@ HealthLog/Repositories/ChartContextRepository.swift
 HealthLog/Repositories/InsightsTargetsRepository.swift
 HealthLog/Repositories/MeasurementCategoriesRepository.swift
 HealthLog/Repositories/MeasurementSeriesBatcher.swift
+HealthLog/Repositories/OptimisticWriteToken.swift
 HealthLog/Repositories/MeasurementsRepository.swift
 HealthLog/Repositories/MeasurementsRepository+*.swift
 HealthLog/Repositories/Medication*.swift

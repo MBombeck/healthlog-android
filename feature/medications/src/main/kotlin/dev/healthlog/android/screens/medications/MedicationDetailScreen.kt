@@ -1,0 +1,253 @@
+package dev.healthlog.android.screens.medications
+
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.EaseInOut
+import androidx.compose.animation.core.snap
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
+import dev.healthlog.android.designsystem.HLNavigationPage
+import dev.healthlog.android.designsystem.HLPage
+import dev.healthlog.android.designsystem.HLSpace
+import dev.healthlog.android.designsystem.HlConfirmDestructive
+import dev.healthlog.android.designsystem.HlDeleteConfirmation
+import dev.healthlog.android.designsystem.HlErrorBannerOverlay
+import dev.healthlog.android.designsystem.HlPullToRefresh
+import dev.healthlog.android.designsystem.LocalAccessibilityReduceMotion
+import dev.healthlog.android.designsystem.LocalSafeAreaInsets
+import dev.healthlog.android.designsystem.ScrollViewProxy
+import dev.healthlog.android.designsystem.hlAnimation
+import dev.healthlog.android.designsystem.rememberPageStore
+import dev.healthlog.android.designsystem.scrollAnchor
+import dev.healthlog.android.designsystem.swiftUISmooth
+import dev.healthlog.android.models.Glp1DetailsDTO
+import dev.healthlog.android.models.IntakeStatus
+import dev.healthlog.android.models.Medication
+import dev.healthlog.android.models.RelatedLink
+import dev.healthlog.android.screens.shared.RelatedRecordsLoadedSection
+import dev.healthlog.android.screens.shared.RelatedRecordsModel
+import dev.healthlog.android.stores.AppContainer
+import dev.healthlog.android.stores.MedicationDetailRoute
+import dev.healthlog.android.stores.MedicationDetailStore
+import dev.healthlog.android.stores.MedicationsStore
+import dev.healthlog.android.stores.complianceKPIState
+import dev.healthlog.android.stores.verlaufGlyphs
+import dev.healthlog.android.util.HLError
+import dev.healthlog.android.util.Task
+import java.time.Instant
+
+/** The `@State` and the stores of the page. Its actions are the extensions in the files beside this one. */
+class MedicationDetailScreenState(medication: Medication, internal val container: AppContainer) {
+    val store = MedicationDetailStore(
+        medication = medication,
+        repo = container.medicationsRepo,
+        therapyRepo = container.medicationTherapyLogRepo,
+        profileTimeZoneProvider = { container.medicationsStore.profileTimeZone },
+    )
+    internal val medicationsStore: MedicationsStore get() = container.medicationsStore
+    internal val related = RelatedRecordsModel()
+    internal var showEndConfirm by mutableStateOf(false)
+    internal var lifecycleError: HLError? by mutableStateOf(null)
+    internal var isRunningLifecycle by mutableStateOf(false)
+    internal var queuedBannerShownAt: Instant? by mutableStateOf(null)
+}
+
+/**
+ * The page of one medication: what it is and its plan, the doses of today with
+ * their buttons, when it reminds, the adherence with its history, the entries,
+ * the supply, the treatments and what is related.
+ *
+ * Nothing here advises: no effect is judged, no dose is suggested.
+ */
+@Composable
+fun MedicationDetailScreen(
+    container: AppContainer,
+    medication: Medication,
+    /** Where a link opens the page: at its history, at the top with the history unfolded, or as it is. */
+    focus: MedicationDetailRoute.Focus = MedicationDetailRoute.Focus.overview,
+    onBack: () -> Unit,
+) {
+    val state = rememberPageStore("detail") { MedicationDetailScreenState(medication, container) }
+    val store = state.store
+    var isComplianceHistoryExpanded by rememberSaveable { mutableStateOf(focus != MedicationDetailRoute.Focus.overview) }
+    var didApplyFocus by rememberSaveable { mutableStateOf(false) }
+    val scrollState = rememberScrollState()
+    val scroll = remember(scrollState) { ScrollViewProxy(scrollState) }
+    val retry: () -> Unit = { Task { store.load() } }
+
+    LaunchedEffect(Unit) { store.load() }
+    LaunchedEffect(store.medication.id) { state.loadRelated() }
+    // omitted: loadGLP1Journals, GLP1DetailStack, InjectionSitePicker, MDRGatedDrugLevelSection: the journals, the body map and the drug level of a GLP-1 medication have their own package
+    // omitted: reconcileLowSupplyAlert: the alert on this device comes with the reminders
+
+    HLNavigationPage(onBack, title = store.medication.name, actions = state.lifecycleMenu()) {
+        val bannerError = state.lifecycleError ?: store.error
+        HlErrorBannerOverlay(bannerError, retry = retry) {
+            // The delete in the menu of an entry asks here.
+            HlDeleteConfirmation {
+                HlPullToRefresh({
+                    store.load()
+                    state.related.reload()
+                }) {
+                    HLPage(scrollState = scrollState) {
+                        Sections(
+                            state,
+                            isComplianceHistoryExpanded,
+                            onToggleHistory = { isComplianceHistoryExpanded = !isComplianceHistoryExpanded },
+                            verlaufAnchor = Modifier.scrollAnchor(scroll, "verlauf"),
+                        )
+                    }
+                }
+            }
+        }
+        QueuedBannerOverlay(isShown = state.queuedBannerShownAt != null)
+        DeepLinkFocus(focus, didApplyFocus, scroll) { didApplyFocus = true }
+    }
+
+    val question = MedicationEndQuestion(store.medication)
+    HlConfirmDestructive(
+        question.title,
+        isPresented = state.showEndConfirm,
+        onDismiss = { state.showEndConfirm = false },
+        confirm = question.confirm,
+        message = question.message,
+        cancel = question.cancel,
+        action = { state.runLifecycle(MedicationLifecycleAction.end) },
+    )
+}
+
+/** In the order of every page with a value: the thing itself, how it goes, the history, then supply, notes and links. */
+@Composable
+private fun Sections(state: MedicationDetailScreenState, isHistoryExpanded: Boolean, onToggleHistory: () -> Unit, verlaufAnchor: Modifier) {
+    val store = state.store
+    val display = store.compliance?.complianceDisplay
+    MedicationHeroSection(
+        store.medication,
+        profileTimeZone = state.medicationsStore.profileTimeZone,
+        latestHistoryTake = MedicationHeroSection.latestTake(store.doseHistory?.rows, store.intakes),
+        currentDose = display?.currentDose,
+    )
+    MedicationDetailDoseActions(store.medication, state.medicationsStore, display)
+    MedicationReminderSettingsSection(store.medication, display?.currentDose, state.medicationsStore.profileTimeZone)
+    ComplianceKPISection(store.complianceKPIState(), verlaufAnchor, isHistoryExpanded, onToggleHistory)
+    // Reached by a tap on the number, so it does not show before.
+    UnfoldingHistory(isHistoryExpanded) { VerlaufGlyphTrack(store.verlaufGlyphs(days = 90), store.medication.schedule.isWeeklyCadence) }
+    // omitted: MedicationEfficacySection: the effect of a medication has its own package
+
+    val ledger = store.doseHistory
+    // Nothing logged and nothing due yet is no card.
+    if (store.intakes.isNotEmpty() || !ledger?.rows.isNullOrEmpty()) {
+        if (ledger != null) {
+            LedgerHistorySection(
+                rows = { store.doseHistory?.rows.orEmpty() },
+                siteFor = { id -> store.intakes.firstOrNull { it.id == id }?.injectionSite },
+                actions = LedgerActions(
+                    onMarkTaken = { state.ledgerRetroMark(it, IntakeStatus.taken) },
+                    onMarkSkipped = { state.ledgerRetroMark(it, IntakeStatus.skipped) },
+                    onDelete = { row -> state.deleteCandidate(row)?.let(state::deleteIntake) },
+                    onPin = state::ledgerPin,
+                    onUnpin = state::ledgerUnpin,
+                ),
+                scheduledDose = store.medication.dose,
+            )
+        } else {
+            IntakeHistorySection(
+                IntakeHistorySource(
+                    intakes = { store.intakes },
+                    hasMore = { store.hasMoreIntakes },
+                    totalCount = { store.intakesMeta?.total },
+                    isLoading = { store.isLoading },
+                    onLoadMore = { Task { store.loadMoreIntakes() } },
+                    onMarkTaken = { state.retroMark(it, IntakeStatus.taken) },
+                    onMarkSkipped = { state.retroMark(it, IntakeStatus.skipped) },
+                    onDelete = state::deleteIntake,
+                    onEditTime = state::editIntakeTime,
+                ),
+                dose = store.medication.dose,
+            )
+        }
+    }
+    store.inventoryItems?.let { items ->
+        MedicationInventorySection(
+            store.medication,
+            items,
+            store.inventorySummary,
+            // The person's own threshold is mirrored with the alert that uses it. Without it only a server that sends its trigger shows the days.
+            runwayDays = MedicationInventorySection.runwayWithinThreshold(
+                store.medication.runwayDays,
+                threshold = MedicationLowStockTrigger.triggerDays(store.medication, floor = null, accountLeadDays = null),
+            ),
+        )
+    }
+    store.details?.inventory?.let { InventorySection(it) }
+    doseChangeNote(store.details)?.let { NotesSection(it) }
+    MedicationCoursesSection(store.medication, state.container)
+    // omitted: MedicationCompositionSection: what a supplement contains is edited and shown in its own package
+    RelatedRecordsLoadedSection(state.related) { link ->
+        // Of the kinds with a page only the medication is here.
+        if (link.kind == RelatedLink.Kind.medication) {
+            { state.container.appRouter.medsPath += MedicationDetailRoute(link.recordID) }
+        } else {
+            null
+        }
+    }
+}
+
+/** `.transition(.opacity.combined(with: .move(edge: .top)))` under `withAnimation(.smooth(duration: 0.25))`, and the rest of the page makes room. */
+@Composable
+private fun UnfoldingHistory(isShown: Boolean, content: @Composable () -> Unit) = AnimatedVisibility(
+    isShown,
+    enter = fadeIn(hlAnimation(swiftUISmooth(0.25))) + slideInVertically(hlAnimation(swiftUISmooth(0.25))) { -it } + expandVertically(hlAnimation(swiftUISmooth(0.25))),
+    exit = fadeOut(hlAnimation(swiftUISmooth(0.25))) + slideOutVertically(hlAnimation(swiftUISmooth(0.25))) { -it } + shrinkVertically(hlAnimation(swiftUISmooth(0.25))),
+) {
+    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(HLPage.spacing)) { content() }
+}
+
+/** "Saved, waiting to sync" at the top of the page, over what is there. */
+@Composable
+private fun QueuedBannerOverlay(isShown: Boolean) = Box(Modifier.fillMaxWidth().padding(top = LocalSafeAreaInsets.current.calculateTopPadding() + HLSpace.sm)) {
+    AnimatedVisibility(
+        isShown,
+        enter = fadeIn(hlAnimation(swiftUISmooth())) + slideInVertically(hlAnimation(swiftUISmooth())) { -it },
+        exit = fadeOut(hlAnimation(swiftUISmooth())) + slideOutVertically(hlAnimation(swiftUISmooth())) { -it },
+    ) { QuickMarkQueuedBanner() }
+}
+
+/** A reminder's link goes to the history, once; coming back from a page above does not scroll again. */
+@Composable
+private fun DeepLinkFocus(focus: MedicationDetailRoute.Focus, didApply: Boolean, scroll: ScrollViewProxy, onApply: () -> Unit) {
+    val topInset = with(LocalDensity.current) { LocalSafeAreaInsets.current.calculateTopPadding().toPx() }
+    val reduceMotion = LocalAccessibilityReduceMotion.current
+    LaunchedEffect(Unit) {
+        if (focus != MedicationDetailRoute.Focus.history || didApply) return@LaunchedEffect
+        onApply()
+        scroll.scrollTo("verlauf", ScrollViewProxy.Anchor.top, topInset, if (reduceMotion) snap() else tween(250, easing = EaseInOut))
+    }
+}
+
+/** The note of the last change of the dose that has one. */
+private fun doseChangeNote(details: Glp1DetailsDTO?): String? = details?.doseChanges?.asReversed()?.firstNotNullOfOrNull { it.note?.ifEmpty { null } }
+
+// omitted: SupplyEditorTarget, editing: the editors of the supply and of the medication have their own packages
+// omitted: composition: what a supplement contains, with its own package
+// omitted: sheet: the two sheets of the page are those editors
+// omitted: ErrorBanner: HlErrorBannerOverlay draws it and keeps its room free

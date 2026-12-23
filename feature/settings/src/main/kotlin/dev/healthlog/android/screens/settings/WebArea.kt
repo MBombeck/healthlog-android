@@ -38,7 +38,6 @@ enum class WebArea(internal val path: String) {
     home("/"),
     insights("/insights"),
     measurements("/measurements"),
-    medications("/medications"),
     mood("/mood"),
     illness("/illness"),
     labs("/labs"),

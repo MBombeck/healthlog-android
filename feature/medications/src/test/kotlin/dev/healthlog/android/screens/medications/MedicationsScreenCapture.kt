@@ -1,0 +1,138 @@
+package dev.healthlog.android.screens.medications
+
+import androidx.compose.ui.test.hasAnyAncestor
+import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.junit4.ComposeContentTestRule
+import androidx.compose.ui.test.longClick
+import androidx.compose.ui.test.onAllNodesWithTag
+import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTouchInput
+import dev.healthlog.android.stores.MedicationDetailRoute
+import dev.healthlog.android.testing.capture.CaptureVariant
+import dev.healthlog.android.testing.capture.ScreenCapture
+import dev.healthlog.android.util.localized
+import org.junit.After
+import org.junit.Test
+
+/** The tab and the page of a medication, each state once. */
+class MedicationsScreenCapture(variant: CaptureVariant) : ScreenCapture(variant) {
+    private var world: MedicationsWorld? = null
+
+    @After
+    fun letGo() {
+        world?.close()
+    }
+
+    private fun screen(name: String, mode: MedicationsWorld.Mode, before: ComposeContentTestRule.(MedicationsWorld) -> Unit) {
+        val world = MedicationsWorld(mode).also { world = it }
+        world.container.medicationVisibilityStore.hide("hid")
+        capture(name, before = { before(world) }) { MedicationsTab(world.container) }
+    }
+
+    private fun list(name: String, before: ComposeContentTestRule.(MedicationsWorld) -> Unit = {}) = screen(name, MedicationsWorld.Mode.filled) { world ->
+        waitForTag("medications.card.compliance.lis")
+        waitFor { !world.container.medicationsStore.isLoading }
+        before(world)
+    }
+
+    private fun page(
+        name: String,
+        id: String = "lis",
+        focus: MedicationDetailRoute.Focus = MedicationDetailRoute.Focus.overview,
+        mode: MedicationsWorld.Mode = MedicationsWorld.Mode.filled,
+        before: ComposeContentTestRule.(MedicationsWorld) -> Unit = {},
+    ) = screen(name, mode) { world ->
+        waitFor { world.container.medicationsStore.hasLoadedMedications && !world.container.medicationsStore.isLoading }
+        runOnIdle { world.container.appRouter.openMedicationDetail(MedicationDetailRoute(id, focus)) }
+        waitForTag("med.history.showAll")
+        waitForTag("medications.detail.inventory")
+        before(world)
+    }
+
+    @Test
+    fun list() = list("25a-meds-top")
+
+    @Test
+    fun listEnd() = list("25a-meds-end") {
+        repeat(2) {
+            onAllNodes(hasText(localized("medications.section.list.expand"))).onFirst().performScrollTo().performClick()
+            waitForIdle()
+        }
+        onNodeWithTag("medications.archived.restore.old").performScrollTo()
+    }
+
+    @Test
+    fun listMenu() = list("25a-meds-menu") {
+        onNodeWithTag("medications.card.lis").performTouchInput { longClick(topCenter) }
+    }
+
+    @Test
+    fun listLoading() = screen("25a-meds-loading", MedicationsWorld.Mode.silent) { world -> waitFor { world.container.medicationsStore.isLoading } }
+
+    @Test
+    fun listEmpty() = screen("25a-meds-empty", MedicationsWorld.Mode.empty) { waitForTag("medications.empty") }
+
+    @Test
+    fun listError() = screen("25a-meds-error", MedicationsWorld.Mode.broken) { world ->
+        waitFor { world.container.medicationsStore.error != null }
+    }
+
+    @Test
+    fun customize() = list("16-meds-customize") {
+        onNodeWithTag("medications.header.customizeButton").performClick()
+        waitForTag("medications.layout.handle.lis")
+    }
+
+    @Test
+    fun intakeForm() = list("16-meds-quick-form") {
+        onNode(hasContentDescription(localized("med.dose.action.take")).and(hasAnyAncestor(hasTestTag("medications.card.nap"))))
+            .performScrollTo().performTouchInput { longClick() }
+        onNode(hasText(localized("med.card.action.deviating_dose"))).performClick()
+        waitForTag("med.intake_form.dose")
+        waitForTag("med.intake_form.outcome")
+    }
+
+    @Test
+    fun detail() = page("25a-med-detail-top")
+
+    @Test
+    fun detailDue() = page("25a-med-detail-due", "nap")
+
+    @Test
+    fun detailHistory() = page("25a-med-detail-history", focus = MedicationDetailRoute.Focus.compliance) {
+        onNodeWithTag("med.history.showAll").performScrollTo()
+    }
+
+    @Test
+    fun detailEnd() = page("25a-med-detail-end") {
+        onNodeWithTag("med.courses.advanced").performScrollTo().performClick()
+        waitForTag("med.courses.start")
+        onNodeWithTag("related.row.medication").performScrollTo()
+    }
+
+    @Test
+    fun course() = page("25a-med-course") {
+        onNodeWithTag("med.courses.advanced").performScrollTo().performClick()
+        waitForTag("med.courses.row.c1")
+        onNodeWithTag("med.courses.row.c1").performScrollTo().performClick()
+        waitForTag("med.courses.edit.delete")
+    }
+
+    @Test
+    fun fullHistory() = page("25a-med-history") { onNodeWithTag("med.history.showAll").performScrollTo().performClick() }
+}
+
+internal const val TIMEOUT = 10_000L
+
+/** The stores answer on the main thread, which only runs while the test lets it. */
+internal fun ComposeContentTestRule.waitFor(condition: () -> Boolean) = waitUntil(TIMEOUT) {
+    waitForIdle()
+    condition()
+}
+
+internal fun ComposeContentTestRule.waitForTag(tag: String) = waitFor { onAllNodesWithTag(tag).fetchSemanticsNodes().isNotEmpty() }

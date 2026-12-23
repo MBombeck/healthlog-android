@@ -428,6 +428,8 @@ private fun HLCardTitle(title: String, modifier: Modifier = Modifier) =
     BasicText(title, modifier.semantics { heading() }, TextStyle(fontWeight = FontWeight.SemiBold, fontSize = 15.sp))
 ```
 
+**A view whose rules are `static func`** keeps them in an `object` of its name, in `:core` where they need no Android: `object MedicationCard { fun computeNextDose(…) }` there, `fun MedicationCard(…)` in the feature module, both in the package of the screen. The file in `:core` has no function outside of an object, or both modules would define one class. So the rules can be held against the Swift values.
+
 **A view with `@State` and private subviews** becomes a state class plus extensions. The class holds the `@State`, the extensions are the subviews. That keeps their order, and `MedicationDetailScreen+Sections.swift` has a file to go to.
 
 <!-- example: testing/src/test/kotlin/dev/healthlog/android/porting/ViewExample.kt#state-class -->
@@ -519,8 +521,11 @@ private fun AddMedicationSheetState.scheduleSection() = HLCard {
 | `.alert`, `.hlConfirmDestructive` | `Alert`, `HlConfirmDestructive` |
 | `ProgressView`, `Divider`, `ViewThatFits`, `@ScaledMetric` | `ProgressView`, `Divider`, `ViewThatFits`, `scaledMetric(…)` |
 | `RoundedRectangle(cornerRadius:style: .continuous)`, `Capsule`, `.strokeBorder` | `RoundedRectangle`, `Capsule`, `Modifier.strokeBorder` |
-| `NavigationStack(path:)` | `NavigationStack(path, root = { … }) { route -> … }`; `dismiss()` of a page is `LocalDismiss.current()`, a store it owns `rememberPageStore(key) { … }` |
-| `NavigationStack` page with a bar | `HLNavigationPage(onBack, title = …, trailing = …) { … }` |
+| `NavigationStack(path:)` | `NavigationStack(path, root = { … }) { route -> … }`; the page is `HLNavigationPage(onBack, title = …, actions = …) { … }`, its `dismiss()` is `LocalDismiss.current()` |
+| `NavigationLink { page }`, `.hlRowLink { page }` | `LocalNavigationPath.current?.add(PushedPage { … })`; read the store inside the page, not before, or it shows what was there when it was pushed |
+| `@State var store` of a page | `rememberPageStore("name") { … }` |
+| `ScrollViewReader`, `.id(…)`, `scrollTo` | `ScrollViewProxy(scrollState)`, `Modifier.scrollAnchor(proxy, id)`, `proxy.scrollTo(id, …)` |
+| the undo slot of the shell | `HLUndoToastSlot(action, …)` |
 | `ScrollView { VStack { … } }` that is no `HLPage` | `ScrollView { … }`: keeps the bars free inside and the keyboard outside |
 | `.interactiveDismissDisabled()` | `InteractiveDismissDisabled()` in the content of the sheet |
 | `.refreshable`, `.hlPullToRefresh` | `HlPullToRefresh(…) { … }` |
@@ -583,7 +588,7 @@ private fun AddMedicationSheetState.scheduleSection() = HLCard {
 
 A `NavigationPath` is a list of routes for Navigation 3. The value of `navigationDestination(for:)` is the route, `navigationDestination(item:)` becomes one too: push instead of setting the item, pop instead of clearing it.
 
-A covered page leaves the composition. `@State` survives that on iOS, `remember` does not here. Plain values go into `rememberSaveable`, stores a page owns (`@State var store: MedicationDetailStore`) into `rememberPageStore`. Two equal routes would share one page, so a route that can be pushed twice carries its own id.
+A covered page leaves the composition. `@State` survives that on iOS, `remember` does not here. Plain values go into `rememberSaveable`, stores a page owns (`@State var store: MedicationDetailStore`) into `rememberPageStore`. Two equal routes would share one page, so a route that can be pushed twice carries its own id. `NavigationStack` in `:designsystem` does all of this and counts the height of a page as part of its identity; the example shows how it works.
 
 <!-- example: testing/src/test/kotlin/dev/healthlog/android/porting/NavigationExample.kt#navigation -->
 ```kotlin

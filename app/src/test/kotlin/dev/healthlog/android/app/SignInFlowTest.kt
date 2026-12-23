@@ -220,7 +220,17 @@ class SignInFlowTest {
         // The entry in the middle is no place: the picker opens, the tab stays.
         tap("plus.circle")
         tap("capture.picker.row.medication")
-        compose.waitUntil(5_000) { container.appRouter.selectedTab == AppRouter.TabIdentifier.meds }
+        waitFor("meds.empty.addMedication")
+        tap("hl.sheet.close")
+        assertEquals(AppRouter.TabIdentifier.more, container.appRouter.selectedTab)
+
+        // The medications with their form, from the server's empty list.
+        tap("pills")
+        waitFor("medications.empty")
+        tap("medications.header.addButton")
+        waitFor("hl.sheet.confirm")
+        tap("hl.sheet.close")
+        waitFor("medications.empty")
 
         tap("ellipsis")
         tap("more.toolbar.gear")

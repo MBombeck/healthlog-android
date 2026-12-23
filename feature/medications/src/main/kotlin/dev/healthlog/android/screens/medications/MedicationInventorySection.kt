@@ -1,0 +1,91 @@
+package dev.healthlog.android.screens.medications
+
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.key
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
+import dev.healthlog.android.designsystem.HLBadge
+import dev.healthlog.android.designsystem.HLCard
+import dev.healthlog.android.designsystem.HLCardLayout
+import dev.healthlog.android.designsystem.HLDateFormat
+import dev.healthlog.android.designsystem.HLEmptyNote
+import dev.healthlog.android.designsystem.HLRowGlyph
+import dev.healthlog.android.designsystem.HLRowLayout
+import dev.healthlog.android.designsystem.HLSectionHeader
+import dev.healthlog.android.designsystem.HLSectionRank
+import dev.healthlog.android.designsystem.localizedString
+import dev.healthlog.android.models.InventorySanity
+import dev.healthlog.android.models.Medication
+import dev.healthlog.android.models.MedicationInventoryItemDTO
+import dev.healthlog.android.models.MedicationSupplySummary
+
+/**
+ * The supply of a medication, whatever it comes in: what is left in all, then
+ * one row per container. The total and the days it lasts are the server's.
+ */
+@Composable
+fun MedicationInventorySection(
+    medication: Medication,
+    items: List<MedicationInventoryItemDTO>,
+    summary: MedicationSupplySummary? = null,
+    /** Already held against the threshold: null shows no days, 0 means used up. */
+    runwayDays: Int? = null,
+) {
+    // omitted: onEdit, onRegister, med_inventory_register_cta, medications.detail.inventory.register: the link in the header and the tap on a container open the supply editor, which has its own package
+    HLSectionHeader(localizedString("med.inventory.section.header"), rank = HLSectionRank.area)
+    if (MedicationInventorySection.isEmpty(medication.stockDosesRemaining, summary, items.size)) {
+        HLCard(modifier = Modifier.testTag("medications.detail.inventory")) { HLEmptyNote(localizedString("med.inventory.summary.none")) }
+        return
+    }
+    HLCard(modifier = Modifier.testTag("medications.detail.inventory"), layout = HLCardLayout.rows) {
+        when (val line = MedicationInventorySection.summaryLine(medication.stockDosesRemaining, summary)) {
+            // The containers below carry the supply; a headline without a number would only say that nothing is known.
+            MedicationInventorySection.SummaryLine.Unknown -> Unit
+            is MedicationInventorySection.SummaryLine.Remaining ->
+                SummaryRow(localizedString("med.inventory.summary.remainingOnly", line.doses), summary, runwayDays)
+            is MedicationInventorySection.SummaryLine.RemainingOfTotal ->
+                SummaryRow(localizedString("med.inventory.summary", line.doses, line.total), summary, runwayDays)
+        }
+        for (item in items) key(item.id) { ItemRow(item, medication.effectiveUnitsPerDose) }
+    }
+}
+
+/** What sits in expired containers is said on the line below, never counted in. */
+@Composable
+private fun SummaryRow(title: String, summary: MedicationSupplySummary?, runwayDays: Int?) = HLRowLayout(
+    title,
+    subtitle = MedicationInventorySection.expiredUnitsString(summary)?.let { localizedString("med.inventory.expiredUnits", it) },
+    leading = { HLRowGlyph("shippingbox") },
+    trailing = if (runwayDays == null) {
+        null
+    } else {
+        {
+            HLBadge(
+                localizedString("med.inventory.runway", runwayDays),
+                Modifier.testTag("medications.detail.inventory.runway"),
+                icon = "exclamationmark.triangle",
+                tone = HLBadge.Tone.warning,
+                form = HLBadge.Form.text,
+            )
+        }
+    },
+)
+
+@Composable
+private fun ItemRow(item: MedicationInventoryItemDTO, unitsPerDose: Double) = HLRowLayout(
+    localizedString(
+        "med.inventory.item.doses",
+        MedicationInventorySection.doseString(item.unitsRemaining, unitsPerDose),
+        MedicationInventorySection.doseString(item.unitsTotal, unitsPerDose),
+    ),
+    // A date that cannot be is left out, never shown as 1970.
+    subtitle = InventorySanity.validDate(item.expiresAt ?: item.printedExpiry)?.let { HLDateFormat.date(it, HLDateFormat.Style.abbreviated) },
+    leading = { HLRowGlyph(item.containerType?.glyph) },
+    trailing = {
+        HLBadge(
+            MedicationInventorySection.stateLabel(item.state),
+            tone = if (item.state == "EXPIRED") HLBadge.Tone.critical else HLBadge.Tone.neutral,
+            form = HLBadge.Form.text,
+        )
+    },
+)

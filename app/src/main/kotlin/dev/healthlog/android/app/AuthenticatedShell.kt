@@ -33,6 +33,9 @@ import dev.healthlog.android.screens.insights.InsightsMetricRoutes
 import dev.healthlog.android.screens.insights.InsightsMetricScreen
 import dev.healthlog.android.screens.insights.InsightsMetricScreenState
 import dev.healthlog.android.screens.insights.InsightsMetricServices
+import dev.healthlog.android.screens.medications.MedicationIntakeForm
+import dev.healthlog.android.screens.medications.MedicationsDestinations
+import dev.healthlog.android.screens.medications.MedicationsScreen
 import dev.healthlog.android.screens.settings.HlMoreDestinations
 import dev.healthlog.android.screens.settings.MoreScreen
 import dev.healthlog.android.screens.settings.WebArea
@@ -74,6 +77,7 @@ object AuthenticatedShell {
 private class AuthenticatedShellState(private val container: AppContainer) {
     val router: AppRouter get() = container.appRouter
     var showCapturePicker by mutableStateOf(false)
+    var showIntakeForm by mutableStateOf(false)
 
     /** Chosen in the picker, done once the picker is on its way out. */
     var pendingCaptureAction: CapturePickerSheet.CaptureAction? = null
@@ -137,7 +141,7 @@ private fun TabContent(tab: TabIdentifier, container: AppContainer) {
         TabIdentifier.home, TabIdentifier.measure ->
             NavigationStack(router.homePath, root = { WebAreaScreen(localizedString("Home"), "house", WebArea.home, server) }, destination = none)
         TabIdentifier.meds ->
-            NavigationStack(router.medsPath, root = { WebAreaScreen(localizedString("Medications"), "pills", WebArea.medications, server) }, destination = none)
+            NavigationStack(router.medsPath, root = { MedicationsScreen(container) }, destination = { MedicationsDestinations(it, container) })
         TabIdentifier.insights ->
             NavigationStack(
                 router.insightsPath,
@@ -182,7 +186,7 @@ private fun CapturePicker(shell: AuthenticatedShellState, container: AppContaine
         val action = shell.pendingCaptureAction ?: return@OnChange
         shell.pendingCaptureAction = null
         when (val area = webArea(action)) {
-            null -> shell.router.selectedTab = TabIdentifier.meds
+            null -> shell.showIntakeForm = true
             else -> openURL.open(area, container.configuredServer)
         }
     }
@@ -198,12 +202,15 @@ private fun CapturePicker(shell: AuthenticatedShellState, container: AppContaine
             },
         )
     }
+    // iOS first lists the doses that are due and has this form behind it. They stand on the first page of the medications too.
+    Sheet(shell.showIntakeForm, onDismiss = { shell.showIntakeForm = false }) {
+        MedicationIntakeForm(container.medicationsStore, onDone = { shell.showIntakeForm = false })
+    }
 }
 
 /** Null: the app does it itself. */
 private fun webArea(of: CapturePickerSheet.CaptureAction): WebArea? = when (of) {
     CapturePickerSheet.CaptureAction.measurement -> WebArea.measurements
-    // The doses of today stand on the first page of the medications.
     CapturePickerSheet.CaptureAction.medication -> null
     CapturePickerSheet.CaptureAction.mood -> WebArea.mood
     CapturePickerSheet.CaptureAction.symptom -> WebArea.illness

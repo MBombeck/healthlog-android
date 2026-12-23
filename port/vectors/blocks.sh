@@ -4,6 +4,7 @@
 # Needs a Mac with Xcode, no simulator.
 set -eu
 cd "$(dirname "$0")"
+source="$1"
 ios="$1/HealthLog"
 pictures="${2:-}"
 build="$(mktemp -d)"
@@ -38,3 +39,4 @@ plutil -create xml1 "$app/Info.plist"
 plutil -insert CFBundleIdentifier -string blocks "$app/Info.plist"
 plutil -insert CFBundleExecutable -string blocks "$app/Info.plist"
 "$app/MacOS/blocks" values/blocks.json "${pictures:--}" -AppleLanguages '(de)'
+python3 ../portmap.py --ios "$source" stamp values/blocks.json

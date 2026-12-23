@@ -1,8 +1,8 @@
 // Letter spacing that makes the app's texts as wide as San Francisco sets them,
 // in parts of the text size: prints the table in Font.kt.
 // Arguments: the folder with the built fonts, Localizable.xcstrings.
-// Needs a Mac with Xcode, no simulator; see README.md for the call.
-import UIKit
+// Needs a Mac with Swift, no simulator; see README.md for the call.
+import AppKit
 
 struct Catalogue: Decodable {
     struct Entry: Decodable { let localizations: [String: Localization]? }
@@ -37,7 +37,7 @@ func fixed(_ font: CTFont, _ size: CGFloat) -> CTFont {
     return CTFontCreateCopyWithAttributes(font, size, nil, CTFontDescriptorCreateWithAttributes([kCTFontFeatureSettingsAttribute: [feature]] as CFDictionary))
 }
 
-func row(_ file: String, _ sizes: [CGFloat], _ texts: [String], fixedDigits: Bool = false, _ apple: (CGFloat) -> UIFont) {
+func row(_ file: String, _ sizes: [CGFloat], _ texts: [String], fixedDigits: Bool = false, _ apple: (CGFloat) -> NSFont) {
     let data = CGFont(CGDataProvider(url: URL(fileURLWithPath: "\(folder)/\(file).ttf") as CFURL)!)!
     let letters = Double(texts.reduce(0) { $0 + $1.count })
     let spacing = sizes.map { size in
@@ -48,18 +48,14 @@ func row(_ file: String, _ sizes: [CGFloat], _ texts: [String], fixedDigits: Boo
     print("\(file)\(fixedDigits ? " tnum" : ""): \(spacing.joined(separator: ", "))")
 }
 
-for (name, weight) in [("regular", UIFont.Weight.regular), ("medium", .medium), ("semibold", .semibold), ("bold", .bold)] {
+for (name, weight) in [("regular", NSFont.Weight.regular), ("medium", .medium), ("semibold", .semibold), ("bold", .bold)] {
     row("text_\(name)", [9, 11, 12, 13, 14, 15, 16, 17, 19], texts) { .systemFont(ofSize: $0, weight: weight) }
     row("text_display_\(name)", [20, 22, 28, 34, 44], texts) { .systemFont(ofSize: $0, weight: weight) }
 }
-let rounded: (CGFloat) -> UIFont = { size in
-    UIFont(descriptor: UIFont.systemFont(ofSize: size, weight: .bold).fontDescriptor.withDesign(.rounded)!, size: size)
+let rounded: (CGFloat) -> NSFont = { size in
+    NSFont(descriptor: NSFont.systemFont(ofSize: size, weight: .bold).fontDescriptor.withDesign(.rounded)!, size: size)!
 }
 for fixedDigits in [false, true] {
     row("rounded_bold", [11, 13, 15, 17, 19], figures, fixedDigits: fixedDigits, rounded)
     row("rounded_display_bold", [20, 22, 28, 34, 44], figures, fixedDigits: fixedDigits, rounded)
-}
-for style in [UIFont.TextStyle.largeTitle, .title1, .title2, .title3, .headline, .body, .callout, .subheadline, .footnote, .caption1, .caption2] {
-    let font = UIFont.preferredFont(forTextStyle: style)
-    print(style.rawValue, font.pointSize, "line", font.lineHeight + font.leading)
 }

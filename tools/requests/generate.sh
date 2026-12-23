@@ -13,7 +13,8 @@ build="$(mktemp -d)"
 trap 'rm -rf "$build"' EXIT
 
 cp -R "$here/Package.swift" "$here/Sources" "$build/"
-ln -s "$(cd "$1" && pwd)" "$build/ios"
+ios="$(cd "$1" && pwd)"
+ln -s "$ios" "$build/ios"
 for file in "$1"/HealthLog/App/Hermetic*.swift; do
     sed 's/^\( *\)import Foundation$/\1import Foundation\
 \1@testable import HealthLogCore/' "$file" > "$build/Sources/requests/$(basename "$file")"
@@ -45,3 +46,4 @@ run=".build/debug/requests"
 "$run" "$values" -uitest-hermetic -uitest-marketing -uitest-sweep -uitest-area-meds -uitest-bp-tod
 "$run" "$values" -uitest-auth-journey -uitest-weblogin
 "$run" "$values" -uitest-auth-journey -uitest-mfa-challenge
+python3 "$here/../../port/portmap.py" --ios "$ios" stamp "$values"/*.json

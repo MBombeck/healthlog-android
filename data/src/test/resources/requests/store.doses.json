@@ -242,6 +242,45 @@
         "X-Device-Id" : "device-1"
       },
       "method" : "GET",
+      "path" : "/api/medications/med-3/compliance",
+      "query" : [
+
+      ],
+      "response" : {
+        "applicable" : false,
+        "compliance7" : {
+          "missed" : 0,
+          "rate" : 0,
+          "skipped" : 0,
+          "streak" : 0,
+          "taken" : 0,
+          "totalExpected" : 0
+        },
+        "compliance30" : {
+          "missed" : 0,
+          "rate" : 0,
+          "skipped" : 0,
+          "streak" : 0,
+          "taken" : 0,
+          "totalExpected" : 0
+        },
+        "dailyCompliance" : {
+
+        },
+        "notApplicableReason" : "INTAKE_NOT_TRACKED"
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
       "path" : "/api/medications/med-1/compliance",
       "query" : [
 
@@ -282,45 +321,6 @@
       },
       "method" : "GET",
       "path" : "/api/medications/med-2/compliance",
-      "query" : [
-
-      ],
-      "response" : {
-        "applicable" : false,
-        "compliance7" : {
-          "missed" : 0,
-          "rate" : 0,
-          "skipped" : 0,
-          "streak" : 0,
-          "taken" : 0,
-          "totalExpected" : 0
-        },
-        "compliance30" : {
-          "missed" : 0,
-          "rate" : 0,
-          "skipped" : 0,
-          "streak" : 0,
-          "taken" : 0,
-          "totalExpected" : 0
-        },
-        "dailyCompliance" : {
-
-        },
-        "notApplicableReason" : "INTAKE_NOT_TRACKED"
-      },
-      "status" : 200
-    },
-    {
-      "body" : null,
-      "headers" : {
-        "Accept" : "application/json",
-        "Accept-Language" : "en",
-        "Authorization" : "Bearer bearer-1",
-        "X-Client-Type" : "native",
-        "X-Device-Id" : "device-1"
-      },
-      "method" : "GET",
-      "path" : "/api/medications/med-3/compliance",
       "query" : [
 
       ],
@@ -425,7 +425,7 @@
       "body" : {
         "intakeId" : "intake-3",
         "status" : "pending",
-        "takenAt" : "2026-12-23T12:07:29Z"
+        "takenAt" : "2026-12-23T18:00:02Z"
       },
       "headers" : {
         "Accept" : "application/json",
@@ -515,55 +515,6 @@
           ],
           "version" : 1
         },
-        "error" : null
-      },
-      "status" : 200
-    },
-    {
-      "body" : null,
-      "headers" : {
-        "Accept" : "application/json",
-        "Accept-Language" : "en",
-        "Authorization" : "Bearer bearer-1",
-        "X-Client-Type" : "native",
-        "X-Device-Id" : "device-1"
-      },
-      "method" : "GET",
-      "path" : "/api/medications/intake",
-      "query" : [
-        [
-          "scope",
-          "compliance"
-        ],
-        [
-          "days",
-          "182"
-        ]
-      ],
-      "response" : {
-        "data" : [
-          {
-            "id" : "intake-1",
-            "medicationId" : "med-1",
-            "scheduledAt" : "2026-12-23T07:00:00.000Z",
-            "status" : "taken",
-            "takenAt" : "2026-12-23T07:00:00.000Z"
-          },
-          {
-            "id" : "intake-2",
-            "medicationId" : "med-1",
-            "scheduledAt" : "2026-12-23T19:00:00.000Z",
-            "status" : "pending",
-            "takenAt" : null
-          },
-          {
-            "id" : "intake-3",
-            "medicationId" : "med-2",
-            "scheduledAt" : "2026-12-23T11:00:00.000Z",
-            "status" : "pending",
-            "takenAt" : null
-          }
-        ],
         "error" : null
       },
       "status" : 200
@@ -670,6 +621,55 @@
       "query" : [
         [
           "scope",
+          "compliance"
+        ],
+        [
+          "days",
+          "182"
+        ]
+      ],
+      "response" : {
+        "data" : [
+          {
+            "id" : "intake-1",
+            "medicationId" : "med-1",
+            "scheduledAt" : "2026-12-23T07:00:00.000Z",
+            "status" : "taken",
+            "takenAt" : "2026-12-23T07:00:00.000Z"
+          },
+          {
+            "id" : "intake-2",
+            "medicationId" : "med-1",
+            "scheduledAt" : "2026-12-23T19:00:00.000Z",
+            "status" : "pending",
+            "takenAt" : null
+          },
+          {
+            "id" : "intake-3",
+            "medicationId" : "med-2",
+            "scheduledAt" : "2026-12-23T11:00:00.000Z",
+            "status" : "pending",
+            "takenAt" : null
+          }
+        ],
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/medications/intake",
+      "query" : [
+        [
+          "scope",
           "today"
         ]
       ],
@@ -705,7 +705,7 @@
       "body" : {
         "intakeId" : "intake-3",
         "status" : "skipped",
-        "takenAt" : "2026-12-23T12:07:27Z"
+        "takenAt" : "2026-12-23T18:00:00Z"
       },
       "headers" : {
         "Accept" : "application/json",
@@ -777,12 +777,11 @@
       "body" : {
         "entries" : [
           {
-            "forceSlotInstant" : "2026-12-23T17:00:00Z",
-            "idempotencyKey" : "4cacefc7-33d3-4c8f-8f51-2e1c6974b82f",
+            "idempotencyKey" : "8c2d371d-2aaf-4ee3-8619-fa906290fb13",
             "medicationId" : "med-3",
             "scheduledFor" : "2026-12-23T17:00:00Z",
             "skipped" : false,
-            "takenAt" : "2026-12-23T12:07:27Z"
+            "takenAt" : "2026-12-23T17:00:00Z"
           }
         ]
       },
@@ -928,81 +927,6 @@
         "X-Device-Id" : "device-1"
       },
       "method" : "GET",
-      "path" : "/api/medications/layout",
-      "query" : [
-
-      ],
-      "response" : {
-        "data" : {
-          "order" : [
-            "med-2",
-            "med-1"
-          ],
-          "version" : 1
-        },
-        "error" : null
-      },
-      "status" : 200
-    },
-    {
-      "body" : null,
-      "headers" : {
-        "Accept" : "application/json",
-        "Accept-Language" : "en",
-        "Authorization" : "Bearer bearer-1",
-        "X-Client-Type" : "native",
-        "X-Device-Id" : "device-1"
-      },
-      "method" : "GET",
-      "path" : "/api/medications/intake",
-      "query" : [
-        [
-          "scope",
-          "compliance"
-        ],
-        [
-          "days",
-          "182"
-        ]
-      ],
-      "response" : {
-        "data" : [
-          {
-            "id" : "intake-1",
-            "medicationId" : "med-1",
-            "scheduledAt" : "2026-12-23T07:00:00.000Z",
-            "status" : "taken",
-            "takenAt" : "2026-12-23T07:00:00.000Z"
-          },
-          {
-            "id" : "intake-2",
-            "medicationId" : "med-1",
-            "scheduledAt" : "2026-12-23T19:00:00.000Z",
-            "status" : "pending",
-            "takenAt" : null
-          },
-          {
-            "id" : "intake-3",
-            "medicationId" : "med-2",
-            "scheduledAt" : "2026-12-23T11:00:00.000Z",
-            "status" : "pending",
-            "takenAt" : null
-          }
-        ],
-        "error" : null
-      },
-      "status" : 200
-    },
-    {
-      "body" : null,
-      "headers" : {
-        "Accept" : "application/json",
-        "Accept-Language" : "en",
-        "Authorization" : "Bearer bearer-1",
-        "X-Client-Type" : "native",
-        "X-Device-Id" : "device-1"
-      },
-      "method" : "GET",
       "path" : "/api/medications",
       "query" : [
 
@@ -1077,6 +1001,81 @@
             "trackIntake" : false
           }
         ],
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/medications/intake",
+      "query" : [
+        [
+          "scope",
+          "compliance"
+        ],
+        [
+          "days",
+          "182"
+        ]
+      ],
+      "response" : {
+        "data" : [
+          {
+            "id" : "intake-1",
+            "medicationId" : "med-1",
+            "scheduledAt" : "2026-12-23T07:00:00.000Z",
+            "status" : "taken",
+            "takenAt" : "2026-12-23T07:00:00.000Z"
+          },
+          {
+            "id" : "intake-2",
+            "medicationId" : "med-1",
+            "scheduledAt" : "2026-12-23T19:00:00.000Z",
+            "status" : "pending",
+            "takenAt" : null
+          },
+          {
+            "id" : "intake-3",
+            "medicationId" : "med-2",
+            "scheduledAt" : "2026-12-23T11:00:00.000Z",
+            "status" : "pending",
+            "takenAt" : null
+          }
+        ],
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/medications/layout",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "order" : [
+            "med-2",
+            "med-1"
+          ],
+          "version" : 1
+        },
         "error" : null
       },
       "status" : 200
@@ -1162,6 +1161,55 @@
         "X-Device-Id" : "device-1"
       },
       "method" : "GET",
+      "path" : "/api/medications/intake",
+      "query" : [
+        [
+          "scope",
+          "compliance"
+        ],
+        [
+          "days",
+          "182"
+        ]
+      ],
+      "response" : {
+        "data" : [
+          {
+            "id" : "intake-1",
+            "medicationId" : "med-1",
+            "scheduledAt" : "2026-12-23T07:00:00.000Z",
+            "status" : "taken",
+            "takenAt" : "2026-12-23T07:00:00.000Z"
+          },
+          {
+            "id" : "intake-2",
+            "medicationId" : "med-1",
+            "scheduledAt" : "2026-12-23T19:00:00.000Z",
+            "status" : "pending",
+            "takenAt" : null
+          },
+          {
+            "id" : "intake-3",
+            "medicationId" : "med-2",
+            "scheduledAt" : "2026-12-23T11:00:00.000Z",
+            "status" : "pending",
+            "takenAt" : null
+          }
+        ],
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
       "path" : "/api/medications",
       "query" : [
 
@@ -1234,55 +1282,6 @@
 
             ],
             "trackIntake" : false
-          }
-        ],
-        "error" : null
-      },
-      "status" : 200
-    },
-    {
-      "body" : null,
-      "headers" : {
-        "Accept" : "application/json",
-        "Accept-Language" : "en",
-        "Authorization" : "Bearer bearer-1",
-        "X-Client-Type" : "native",
-        "X-Device-Id" : "device-1"
-      },
-      "method" : "GET",
-      "path" : "/api/medications/intake",
-      "query" : [
-        [
-          "scope",
-          "compliance"
-        ],
-        [
-          "days",
-          "182"
-        ]
-      ],
-      "response" : {
-        "data" : [
-          {
-            "id" : "intake-1",
-            "medicationId" : "med-1",
-            "scheduledAt" : "2026-12-23T07:00:00.000Z",
-            "status" : "taken",
-            "takenAt" : "2026-12-23T07:00:00.000Z"
-          },
-          {
-            "id" : "intake-2",
-            "medicationId" : "med-1",
-            "scheduledAt" : "2026-12-23T19:00:00.000Z",
-            "status" : "pending",
-            "takenAt" : null
-          },
-          {
-            "id" : "intake-3",
-            "medicationId" : "med-2",
-            "scheduledAt" : "2026-12-23T11:00:00.000Z",
-            "status" : "pending",
-            "takenAt" : null
           }
         ],
         "error" : null
@@ -1336,7 +1335,7 @@
     }
   ],
   "flow" : "store.doses",
-  "moment" : "2026-12-23T12:07:27Z",
+  "moment" : "2026-12-23T18:00:00Z",
   "said" : [
     "after|load|-",
     "  active|Naproxen 250 mg, Lisinopril 10 mg, Vitamin D 1000 IU, Insulin 8 IU",
@@ -1371,7 +1370,7 @@
     "after|taken without a row|-",
     "  dose|intake-1|med-1|taken|2026-12-23T07:00:00Z|2026-12-23T07:00:00Z",
     "  dose|intake-3|med-2|taken|2026-12-23T11:00:00Z|2026-12-23T11:00:00Z",
-    "  dose|synth:med-3|2026-12-23T17:00:00Z|med-3|taken|2026-12-23T17:00:00Z|2026-12-23T12:07:27Z",
+    "  dose|synth:med-3|2026-12-23T17:00:00Z|med-3|taken|2026-12-23T17:00:00Z|2026-12-23T17:00:00Z",
     "  dose|intake-2|med-1|pending|2026-12-23T19:00:00Z|-",
     "  today|4|3|1|med-1",
     "after|undone without a row|-",

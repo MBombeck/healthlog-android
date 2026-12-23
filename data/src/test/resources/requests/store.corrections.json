@@ -10,32 +10,6 @@
         "X-Device-Id" : "device-1"
       },
       "method" : "GET",
-      "path" : "/api/medications/layout",
-      "query" : [
-
-      ],
-      "response" : {
-        "data" : {
-          "order" : [
-            "med-2",
-            "med-1"
-          ],
-          "version" : 1
-        },
-        "error" : null
-      },
-      "status" : 200
-    },
-    {
-      "body" : null,
-      "headers" : {
-        "Accept" : "application/json",
-        "Accept-Language" : "en",
-        "Authorization" : "Bearer bearer-1",
-        "X-Client-Type" : "native",
-        "X-Device-Id" : "device-1"
-      },
-      "method" : "GET",
       "path" : "/api/medications",
       "query" : [
 
@@ -110,6 +84,32 @@
             "trackIntake" : false
           }
         ],
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/medications/layout",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "order" : [
+            "med-2",
+            "med-1"
+          ],
+          "version" : 1
+        },
         "error" : null
       },
       "status" : 200
@@ -712,7 +712,7 @@
     {
       "body" : {
         "doseTaken" : "500 mg",
-        "idempotencyKey" : "c4ad9449-d686-4f22-8b87-7006cf9acd66",
+        "idempotencyKey" : "34d4071c-87ad-4919-a750-439e780a5731",
         "skipped" : false,
         "takenAt" : "2026-12-23T09:00:00Z"
       },
@@ -912,7 +912,7 @@
     }
   ],
   "flow" : "store.corrections",
-  "moment" : "2026-12-23T12:07:27Z",
+  "moment" : "2026-12-23T18:00:00Z",
   "said" : [
     "after|load|-",
     "  dose|intake-1|med-1|taken|2026-12-23T07:00:00Z|2026-12-23T07:00:00Z",

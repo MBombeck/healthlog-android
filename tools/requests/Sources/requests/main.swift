@@ -213,6 +213,8 @@ func bloodPressureFlow() async {
         }
         say(targets.bpDiastolic?.average30 ?? 0, targets.pageSummary.totalTargets, targets.profile?.heightCm ?? 0)
         say(await (try? measurements.availableKinds())?.map(\.rawValue).sorted().joined(separator: ",") ?? "")
+        let line = try? await CoachReadRepository(api: w.api).fetch(metric: CoachReadRepository.metric(for: .bloodPressure)!)
+        say("usual range", line != nil)
     }
 }
 

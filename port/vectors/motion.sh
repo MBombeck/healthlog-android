@@ -7,3 +7,4 @@ trap 'rm -rf "$build"' EXIT
 cp motion.swift "$build/main.swift"
 swiftc -swift-version 5 -o "$build/motion" "$build/main.swift" "$1/HealthLog/DesignSystem/Tokens+Motion.swift"
 "$build/motion" > values/motion.json
+python3 ../portmap.py --ios "$1" stamp values/motion.json

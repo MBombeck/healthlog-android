@@ -1,14 +1,19 @@
 package dev.healthlog.android.screens.medications
 
+import androidx.compose.foundation.layout.Box
+import androidx.compose.runtime.Composable
 import androidx.test.core.app.ApplicationProvider
 import dev.healthlog.android.cache.SWRCache
+import dev.healthlog.android.designsystem.HLUndoToastSlot
+import dev.healthlog.android.designsystem.NavigationStack
 import dev.healthlog.android.repositories.OutboxStore
 import dev.healthlog.android.repositories.PlainOutboxPayloads
-import dev.healthlog.android.util.AppEnvironment
 import dev.healthlog.android.services.InMemoryKeychain
 import dev.healthlog.android.services.KeychainKey
 import dev.healthlog.android.stores.AppContainer
+import dev.healthlog.android.util.AppEnvironment
 import dev.healthlog.android.util.InMemoryUserDefaults
+import dev.healthlog.android.util.Task
 import dev.healthlog.android.util.UserDefaults
 import dev.healthlog.android.util.url
 import dev.healthlog.android.widgetshared.MedicationCapabilities
@@ -23,6 +28,18 @@ import okhttp3.Protocol
 import okhttp3.Response
 import okhttp3.ResponseBody.Companion.toResponseBody
 import okio.Buffer
+
+/** The tab as the shell puts it together: the stack, the pages on it, the undo at the foot. */
+@Composable
+fun MedicationsTab(container: AppContainer) = Box {
+    NavigationStack(
+        container.appRouter.medsPath,
+        root = { MedicationsScreen(container, addMedicationSheet = {}) },
+        destination = { MedicationsDestinations(it, container) },
+    )
+    val undo = container.undoCoordinator
+    HLUndoToastSlot(undo.current, { it.message }, { it.ttl.toInt() }, onUndo = { Task { undo.performUndo() } }, onDismiss = { undo.dismiss() })
+}
 
 /** One request the app sent. */
 data class Asked(val method: String, val path: String, val body: String)

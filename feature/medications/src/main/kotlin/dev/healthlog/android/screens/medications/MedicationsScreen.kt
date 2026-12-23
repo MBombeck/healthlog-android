@@ -1,6 +1,5 @@
 package dev.healthlog.android.screens.medications
 
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -21,11 +20,9 @@ import dev.healthlog.android.designsystem.HLStateContainer
 import dev.healthlog.android.designsystem.HLTabHeader
 import dev.healthlog.android.designsystem.HLTabHeaderAction
 import dev.healthlog.android.designsystem.HLTabHeaderActions
-import dev.healthlog.android.designsystem.HLUndoToastSlot
 import dev.healthlog.android.designsystem.HlConfirmDestructive
 import dev.healthlog.android.designsystem.HlErrorBannerOverlay
 import dev.healthlog.android.designsystem.HlPullToRefresh
-import dev.healthlog.android.designsystem.NavigationStack
 import dev.healthlog.android.designsystem.ScrollViewProxy
 import dev.healthlog.android.designsystem.Sheet
 import dev.healthlog.android.designsystem.localizedString
@@ -49,38 +46,14 @@ import dev.healthlog.android.stores.unarchive
 import dev.healthlog.android.stores.visibleActiveMedications
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.Task
-import dev.healthlog.android.util.rounded
 
 
 /** A page of the stack: the medication as the list had it, and where its page opens. */
 private data class MedicationPage(val medication: Medication, val focus: MedicationDetailRoute.Focus)
 
-/**
- * The medications tab: one card each, then the hidden and the archived ones
- * folded, and the pages that open from here.
- *
- * [addMedicationSheet] is the form for a new one. Without it there is no plus.
- */
+/** Every page of the medications stack. The shell hands it to the `NavigationStack` that has [MedicationsScreen] at its root. */
 @Composable
-fun MedicationsScreen(container: AppContainer, addMedicationSheet: (@Composable (onSaved: () -> Unit) -> Unit)? = null) = Box {
-    NavigationStack(
-        container.appRouter.medsPath,
-        root = { MedicationsList(container, addMedicationSheet) },
-        destination = { route -> MedicationsDestination(container, route) },
-    )
-    // Swift: the slot of `AuthenticatedShell`, for every tab.
-    val undo = container.undoCoordinator
-    HLUndoToastSlot(
-        undo.current,
-        message = { it.message },
-        ttlSeconds = { it.ttl.rounded().toInt() },
-        onUndo = { Task { undo.performUndo() } },
-        onDismiss = { undo.dismiss() },
-    )
-}
-
-@Composable
-private fun MedicationsDestination(container: AppContainer, route: Any) {
+fun MedicationsDestinations(route: Any, container: AppContainer) {
     val store = container.medicationsStore
     val back = { container.appRouter.medsPath.pop() }
     when (route) {
@@ -100,8 +73,14 @@ private fun MedicationsDestination(container: AppContainer, route: Any) {
     }
 }
 
+/**
+ * The medications tab: one card each, then the hidden and the archived ones
+ * folded. The stack around it and the undo at the foot are the shell's.
+ *
+ * [addMedicationSheet] is the form for a new one. Without it there is no plus.
+ */
 @Composable
-private fun MedicationsList(container: AppContainer, addMedicationSheet: (@Composable (onSaved: () -> Unit) -> Unit)?) {
+fun MedicationsScreen(container: AppContainer, addMedicationSheet: (@Composable (onSaved: () -> Unit) -> Unit)? = null) {
     val store = container.medicationsStore
     val visibility = container.medicationVisibilityStore
     val path = container.appRouter.medsPath

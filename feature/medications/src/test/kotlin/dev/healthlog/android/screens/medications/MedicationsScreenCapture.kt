@@ -13,7 +13,6 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTouchInput
 import dev.healthlog.android.stores.MedicationDetailRoute
-import dev.healthlog.android.stores.openMedicationDetail
 import dev.healthlog.android.testing.capture.CaptureVariant
 import dev.healthlog.android.testing.capture.ScreenCapture
 import dev.healthlog.android.util.localized
@@ -32,7 +31,7 @@ class MedicationsScreenCapture(variant: CaptureVariant) : ScreenCapture(variant)
     private fun screen(name: String, mode: MedicationsWorld.Mode, before: ComposeContentTestRule.(MedicationsWorld) -> Unit) {
         val world = MedicationsWorld(mode).also { world = it }
         world.container.medicationVisibilityStore.hide("hid")
-        capture(name, before = { before(world) }) { MedicationsScreen(world.container, addMedicationSheet = {}) }
+        capture(name, before = { before(world) }) { MedicationsTab(world.container) }
     }
 
     private fun list(name: String, before: ComposeContentTestRule.(MedicationsWorld) -> Unit = {}) = screen(name, MedicationsWorld.Mode.filled) { world ->

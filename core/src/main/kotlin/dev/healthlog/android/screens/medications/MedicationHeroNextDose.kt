@@ -5,6 +5,7 @@ import dev.healthlog.android.models.Medication
 import dev.healthlog.android.models.MedicationDoseHistoryRow
 import dev.healthlog.android.models.MedicationDoseHistoryStatus
 import dev.healthlog.android.models.PaginatedIntakeEvent
+import dev.healthlog.android.models.saysNoReminders
 import dev.healthlog.android.util.UserDefaults
 import dev.healthlog.android.util.localized
 import dev.healthlog.android.util.timeIntervalSince

@@ -24,7 +24,6 @@ import dev.healthlog.android.designsystem.IcuFormats
 import dev.healthlog.android.designsystem.ResourceCatalogue
 import dev.healthlog.android.models.IntakeStatus
 import dev.healthlog.android.stores.MedicationDetailRoute
-import dev.healthlog.android.stores.openMedicationDetail
 import dev.healthlog.android.stores.openMedicationsList
 import dev.healthlog.android.testing.capture.ScreenCapture
 import dev.healthlog.android.util.HLClock
@@ -72,7 +71,7 @@ class MedicationsFlowTest {
     fun release() = HLClock.release()
 
     private fun open() {
-        compose.setContent { HLEnvironment { MedicationsScreen(world.container) } }
+        compose.setContent { HLEnvironment { MedicationsTab(world.container) } }
         compose.waitForTag("medications.card.compliance.lis")
         settle()
     }

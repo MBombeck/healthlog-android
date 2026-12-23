@@ -1,18 +1,28 @@
 package dev.healthlog.android.designsystem
 
 import androidx.compose.animation.ContentTransform
-import androidx.compose.animation.core.FiniteAnimationSpec
-import androidx.compose.animation.core.snap
+import androidx.compose.animation.core.Easing
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.PathEasing
+import androidx.compose.animation.core.tween
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
-import androidx.compose.animation.togetherWith
+import androidx.compose.animation.unveilIn
+import androidx.compose.animation.veilOut
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.compositionLocalOf
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.snapshots.SnapshotStateList
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewmodel.ViewModelStoreProvider
+import androidx.lifecycle.viewmodel.compose.rememberViewModelStoreProvider
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
 import androidx.navigation3.runtime.NavEntry
@@ -32,39 +42,53 @@ class PushedPage(val content: @Composable () -> Unit) {
 /** The path of the stack around a page. Adding pushes, removing the last one goes back. Null outside of a stack. */
 val LocalNavigationPath = compositionLocalOf<SnapshotStateList<Any>?> { null }
 
-/** `dismiss()` of a page on a stack. */
+/** One page back. Does nothing at the root. */
 fun SnapshotStateList<Any>.pop() {
-    removeLastOrNull()
+    if (isNotEmpty()) removeAt(lastIndex)
 }
 
 /** One place on the stack. Two equal routes at two heights are two pages. */
 private data class StackEntry(val height: Int, val route: Any)
 
+private object Root {
+    override fun toString() = "root"
+}
+
 /**
  * `NavigationStack(path:)`: [root] with the pages of [path] on it.
  *
- * iOS draws the change itself: the new page comes from the right, the one below
- * moves along by a third, and on the way back both follow the finger. How long
- * it takes stands in no source; the spring is close to it, not measured.
+ * A new page comes in from the right over the old one, which moves a third of
+ * the way with it and darkens. The system's back gesture leads the same motion
+ * by the finger. A page keeps what it remembers with `rememberSaveable` and
+ * [rememberPageStore] while another one covers it.
  */
 @Composable
 fun NavigationStack(path: SnapshotStateList<Any>, modifier: Modifier = Modifier, root: @Composable () -> Unit, destination: @Composable (Any) -> Unit) {
-    val spec = if (LocalAccessibilityReduceMotion.current) snap<IntOffset>() else pageAnimation
+    // The entries outlive a recomposition, what they draw must not grow old.
+    val currentRoot by rememberUpdatedState(root)
+    val currentDestination by rememberUpdatedState(destination)
+    val kept = LocalPageStores.current
     CompositionLocalProvider(LocalNavigationPath provides path) {
         NavDisplay(
-            backStack = listOf(StackEntry(0, Unit)) + path.mapIndexed { index, route -> StackEntry(index + 1, route) },
+            backStack = listOf(StackEntry(0, Root)) + path.mapIndexed { index, route -> StackEntry(index + 1, route) },
             modifier = modifier,
             onBack = { path.pop() },
-            entryDecorators = listOf(rememberSaveableStateHolderNavEntryDecorator(), rememberViewModelStoreNavEntryDecorator()),
-            transitionSpec = { push(spec) },
-            popTransitionSpec = { pop(spec) },
-            predictivePopTransitionSpec = { pop(spec) },
+            entryDecorators = listOf(
+                rememberSaveableStateHolderNavEntryDecorator<StackEntry>(),
+                if (kept != null) rememberViewModelStoreNavEntryDecorator<StackEntry>(kept) else rememberViewModelStoreNavEntryDecorator<StackEntry>(),
+            ),
+            transitionSpec = { NavigationMotion.push() },
+            popTransitionSpec = { NavigationMotion.pop(NavigationMotion.easing) },
+            predictivePopTransitionSpec = { NavigationMotion.pop(LinearEasing) },
             entryProvider = { entry ->
                 NavEntry(entry, contentKey = "${entry.height} ${entry.route}") {
-                    when (val route = entry.route) {
-                        Unit -> root()
-                        is PushedPage -> route.content()
-                        else -> destination(route)
+                    // `dismiss()` of a page. A second tap during its way out must not take the page below along.
+                    CompositionLocalProvider(LocalDismiss provides { if (path.size == entry.height) path.pop() }) {
+                        when (val route = entry.route) {
+                            Root -> currentRoot()
+                            is PushedPage -> route.content()
+                            else -> currentDestination(route)
+                        }
                     }
                 }
             },
@@ -72,14 +96,61 @@ fun NavigationStack(path: SnapshotStateList<Any>, modifier: Modifier = Modifier,
     }
 }
 
-private val pageAnimation: FiniteAnimationSpec<IntOffset> = swiftUISpring(response = 0.4, dampingFraction = 1.0, visibilityThreshold = IntOffset(1, 1))
+/** Where a stack keeps the stores of its pages while its tab is not in front. Null: they go with the stack. */
+internal val LocalPageStores = compositionLocalOf<ViewModelStoreProvider?> { null }
 
-private fun push(spec: FiniteAnimationSpec<IntOffset>): ContentTransform =
-    slideInHorizontally(spec) { it } togetherWith slideOutHorizontally(spec) { -it / 3 }
+/**
+ * The page of the chosen tab. The others leave the composition, as `onDisappear`
+ * says on iOS, but keep their stack, what was typed and how far it was scrolled.
+ */
+@Composable
+fun <Value : Any> TabPages(tabs: List<Value>, selection: Value, content: @Composable (Value) -> Unit) {
+    val states = rememberSaveableStateHolder()
+    val stores = tabs.associateWith { tab -> key(tab) { rememberViewModelStoreProvider(key = "tab $tab") } }
+    CompositionLocalProvider(LocalPageStores provides stores[selection]) {
+        states.SaveableStateProvider("$selection") { content(selection) }
+    }
+}
 
-/** The page that leaves lies on top of the one that comes back. */
-private fun pop(spec: FiniteAnimationSpec<IntOffset>): ContentTransform =
-    ContentTransform(slideInHorizontally(spec) { -it / 3 }, slideOutHorizontally(spec) { it }, targetContentZIndex = -1f)
+/** The page change of iOS. UIKit draws it, so no number stands in the Swift source. */
+internal object NavigationMotion {
+    /** Milliseconds. */
+    const val duration = 500
+
+    /** The page below moves this part of the width. */
+    const val parallax = 1f / 3
+
+    /** Estimated, not measured on a device. */
+    private val shade = Color.Black.copy(alpha = 0.1f)
+
+    /**
+     * Fast off the mark with a long run out: two cubic curves that meet at
+     * (0.198, 0.541). The numbers are those of Flutter's
+     * `Curves.fastEaseInToSlowEaseOut`, which its authors fitted to the page
+     * change of UIKit.
+     */
+    val easing: Easing by lazy {
+        PathEasing(
+            Path().apply {
+                moveTo(0f, 0f)
+                cubicTo(0.056f, 0.024f, 0.108f, 0.3085f, 0.198f, 0.541f)
+                cubicTo(0.3655f, 1f, 0.5465f, 0.989f, 1f, 1f)
+            },
+        )
+    }
+
+    fun push() = ContentTransform(
+        targetContentEnter = slideInHorizontally(tween(duration, easing = easing)) { it },
+        initialContentExit = slideOutHorizontally(tween(duration, easing = easing)) { -(it * parallax).toInt() } + veilOut(tween(duration, easing = easing), shade),
+        sizeTransform = null,
+    )
+
+    fun pop(easing: Easing) = ContentTransform(
+        targetContentEnter = slideInHorizontally(tween(duration, easing = easing)) { -(it * parallax).toInt() } + unveilIn(tween(duration, easing = easing), shade),
+        initialContentExit = slideOutHorizontally(tween(duration, easing = easing)) { it },
+        sizeTransform = null,
+    )
+}
 
 private class PageModel(val store: Any) : ViewModel()
 

@@ -17,11 +17,11 @@ dependencies {
     api(libs.compose.foundation)
     api(libs.compose.animation)
     api(libs.compose.ui)
-    implementation(libs.navigation3.ui)
-    implementation(libs.lifecycle.viewmodel.compose)
-    implementation(libs.lifecycle.viewmodel.navigation3)
     implementation(libs.haze)
     implementation(libs.haze.glass)
+    api(libs.navigation3.ui)
+    api(libs.lifecycle.viewmodel.compose)
+    implementation(libs.lifecycle.viewmodel.navigation3)
 
     testImplementation(project(":testing"))
 }

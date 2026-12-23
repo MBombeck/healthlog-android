@@ -91,7 +91,8 @@ class ReducedMotionTest(private val variant: CaptureVariant) : ScreenCapture(var
                 assertEquals((CaptureVariant.TOP_INSET + 8) * 3f, y("sheet"), 1f)
             }
         }) {
-            Text("Seite")
+            // A page that has asked for the status bar before, as every page of the app has.
+            HLNavigationPage(null, title = "Seite") {}
             Sheet(isShown, { isShown = false }) { HLSheetScaffold("Titel", Modifier.testTag("sheet")) { Text("Inhalt") } }
         }
     }

@@ -1,0 +1,219 @@
+package dev.healthlog.android.stores
+
+import android.content.Intent
+import dev.healthlog.android.cache.ReminderLog
+import dev.healthlog.android.models.Cadence
+import dev.healthlog.android.models.Medication
+import dev.healthlog.android.models.MedicationReminderDeliveryPolicy
+import dev.healthlog.android.models.ModuleKey
+import dev.healthlog.android.models.ReminderAccess
+import dev.healthlog.android.repositories.OwnDoseWrite
+import dev.healthlog.android.repositories.ResolvedSlotsRoute
+import dev.healthlog.android.repositories.resolvedSlots
+import dev.healthlog.android.repositories.runOnce
+import dev.healthlog.android.services.MedicationReminderCompletion
+import dev.healthlog.android.services.MedicationReminderCompletion.ResolvedSlot
+import dev.healthlog.android.util.HLClock
+import dev.healthlog.android.util.Task
+import dev.healthlog.android.util.timeIntervalSince
+import dev.healthlog.android.util.tryOrNull
+import java.time.Instant
+import java.time.ZoneId
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withContext
+
+/** What the reminders of this phone are planned from. */
+data class ReminderSnapshot(
+    val ownerID: String,
+    val accountTimeZone: ZoneId,
+    /** Empty when the area is switched off. */
+    val medications: List<Medication>,
+    /** Taken or skipped today. Null: nobody has said yet, and what is known stays. */
+    val resolved: List<ResolvedSlot>?,
+    val resolvedAt: Instant?,
+    /** The same for the days around. Null until this process has asked, and what the last one knew stays. */
+    val resolvedBeyondToday: List<ResolvedSlot>? = null,
+)
+
+/** What rings on this phone. `:platform` has the alarms and the notifications. */
+interface LocalReminders {
+    suspend fun update(snapshot: ReminderSnapshot)
+
+    /** A dose was settled on this phone: what is planned for it goes. */
+    suspend fun replan()
+
+    /** The account leaves, and everything of it. */
+    suspend fun clear()
+
+    /** The server ended the session. From now on nothing rings, and somebody relies on it. */
+    suspend fun sayThatTheSessionEnded()
+
+    /** Somebody opened the app. After a forced stop that is the first moment at which anything can be set again. */
+    suspend fun appOpened()
+
+    // For the pages.
+
+    fun access(): ReminderAccess
+
+    /** Whether the system still asks for notifications in a window of its own. */
+    val asksForNotifications: Boolean
+
+    /** The page or question of the system that settles [obstacle]. */
+    fun fix(obstacle: ReminderAccess.Obstacle): Intent
+    fun notificationSettings(): Intent
+
+    /** The right to notifications or alarms may have changed: everything is set anew. */
+    suspend fun accessChanged()
+
+    /** When the phone rings next. */
+    suspend fun next(): Instant?
+    suspend fun logEntries(): List<ReminderLog.Entry>
+
+    /** The log with the phone and its rights in front. No medication and no account in it. */
+    suspend fun logText(): String
+
+    /** One notification as a dose has it. */
+    fun showTest()
+}
+
+/**
+ * Hands the reminders what the stores know, one state after the other. Every
+ * load, every mark, undo and rollback reaches it, so a dose recorded in the
+ * browser or by a pill box takes its reminder along with the next answer.
+ */
+class LocalReminderFeed internal constructor(private val container: AppContainer, val reminders: LocalReminders) {
+    private val offered = MutableStateFlow<ReminderSnapshot?>(null)
+    private val applied = MutableStateFlow<ReminderSnapshot?>(null)
+
+    /** Between an update and the end of the account: an update that comes late must not bring the account back. */
+    private val order = Mutex()
+
+    /** Slots of other days that are settled, by the server's own window. */
+    private var beyondToday: List<ResolvedSlot>? = null
+    @Volatile
+    private var beyondTodayReadAt: Instant? = null
+
+    internal fun start() {
+        val store = container.medicationsStore
+        store.onMedicationsDidChange = {
+            offer()
+            Task { refreshBeyondToday() }
+        }
+        store.onIntakesDidChange = ::offer
+        // An area that is switched off reminds of nothing.
+        container.moduleGate.observeModules { _, _ -> offer() }
+        OwnDoseWrite.onRecorded = {
+            order.withLock { reminders.replan() }
+            // The dose may count for another day, so the window is read anew with the next answer.
+            beyondTodayReadAt = null
+        }
+        val zoneChanged = container.settingsStore.onProfileTimeZoneChange
+        container.settingsStore.onProfileTimeZoneChange = {
+            zoneChanged?.invoke(it)
+            offer()
+        }
+        container.background.launch {
+            offered.filterNotNull().collect {
+                order.withLock {
+                    val newest = offered.value ?: return@withLock
+                    reminders.update(newest)
+                    applied.value = newest
+                }
+            }
+        }
+    }
+
+    /** On the main thread, where the stores live. */
+    private fun offer() {
+        val store = container.medicationsStore
+        // A store that was just emptied says nothing about the reminders; `clear` does.
+        val owner = container.ownerIDProvider()
+        if (!store.hasLoadedMedications || owner.isNullOrEmpty()) return
+        val knowsToday = store.lastFreshTodayIntakesAt != null || store.todayIntakes.isNotEmpty()
+        offered.value = ReminderSnapshot(
+            ownerID = owner,
+            accountTimeZone = store.profileTimeZone,
+            medications = if (container.moduleGate.isEnabled(ModuleKey.medications)) store.medications else emptyList(),
+            resolved = if (knowsToday) MedicationReminderCompletion.resolvedSlots(store.todayIntakes) else null,
+            resolvedAt = store.doseConfirmation.asOf,
+            resolvedBeyondToday = beyondToday,
+        )
+    }
+
+    /**
+     * A weekly dose taken on Saturday that the server counts for Sunday stands
+     * in no list of today. Its reminder would ring for a dose already taken.
+     */
+    internal suspend fun refreshBeyondToday(now: Instant = HLClock.now()) {
+        val store = container.medicationsStore
+        val readAt = beyondTodayReadAt
+        if (readAt != null && now.timeIntervalSince(readAt) < windowThrottle) return
+        val due = store.medications.filter(::needsResolvedWindow)
+        if (due.isEmpty() || !ResolvedSlotsRoute.isOpen(container.defaults)) return
+        val lease = store.captureAuthenticatedSessionLease() ?: return
+        val window = tryOrNull { container.medicationsRepo.resolvedSlots() } ?: return
+        if (!lease.isCurrent()) return
+        beyondTodayReadAt = now
+        val slots = due.flatMap { medication -> window.resolvedSlots(of = medication.id).map { ResolvedSlot(medication.id, it) } }
+        if (slots == beyondToday) return
+        beyondToday = slots
+        offer()
+    }
+
+    /** Until the reminders have what the stores know now. */
+    suspend fun settle() {
+        combine(offered, applied) { newest, done -> newest == null || newest === done }.first { it }
+    }
+
+    internal suspend fun clear() {
+        offered.value = null
+        beyondToday = null
+        beyondTodayReadAt = null
+        order.withLock { reminders.clear() }
+    }
+
+    internal suspend fun sayThatTheSessionEnded() = reminders.sayThatTheSessionEnded()
+
+    internal companion object {
+        /** Seconds. Loads within it use the last reading. */
+        const val windowThrottle = 5.0 * 60
+
+        /** A daily dose lands in today's list, every other one may count for another day. */
+        fun needsResolvedWindow(medication: Medication): Boolean =
+            MedicationReminderDeliveryPolicy.plansLocalReminder(medication) && medication.schedule.entries.any { entry ->
+                when (val cadence = entry.cadence) {
+                    is Cadence.Daily, is Cadence.AsNeeded -> false
+                    is Cadence.Legacy -> cadence.intervalWeeks > 1 || !cadence.days.isNullOrEmpty()
+                    else -> true
+                }
+            }
+    }
+}
+
+/** `:platform` hands in the reminders before anything is loaded. */
+fun AppContainer.connectLocalReminders(reminders: LocalReminders) {
+    localReminders = LocalReminderFeed(this, reminders).also { it.start() }
+}
+
+/**
+ * What a wake in the background does for the reminders: send what waits, read
+ * the plan and today's doses, plan again. Without a session or a connection
+ * the plan still stands on what is known. True when nothing waits any more.
+ */
+suspend fun AppContainer.refreshForReminders(): Boolean = withContext(Dispatchers.Main) {
+    if (authStore.phase !is AuthStore.Phase.Authenticated) return@withContext true
+    if (reachability.confirmedReachable()) {
+        outboxReplay.runOnce()
+        medicationsStore.load(force = true)
+        localReminders?.refreshBeyondToday()
+        localReminders?.settle()
+    }
+    outbox.pendingCount() == 0
+}

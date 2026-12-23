@@ -46,6 +46,8 @@ suspend fun MedicationsRepository.recordFromReminderReturningReceipt(
     /** The caller may hold it: an undo names the row by it. */
     idempotencyKey: IdempotencyKey = IdempotencyKey(),
     aheadSlotPolicy: BulkAheadSlotPolicy = BulkAheadSlotPolicy.current,
+    /** Runs once the dose is stored on this device, before it is sent. */
+    onPersisted: suspend () -> Unit = {},
 ): ReminderIntakeReceipt? {
     if (status != IntakeStatus.taken && status != IntakeStatus.skipped) {
         throw HLError.Server(422, "medications.intake.status_not_writable", "Only taken or skipped reminder dispositions can be recorded.")
@@ -78,7 +80,7 @@ suspend fun MedicationsRepository.recordFromReminderReturningReceipt(
     )
     // Landed or waiting, the dose counts as resolved everywhere. Refused, it does not.
     try {
-        val receipt = outbox.writeAhead(op) { postBulkIntakeInternal(listOf(entry), idempotencyKey) }
+        val receipt = outbox.writeAhead(op, onPersisted = onPersisted) { postBulkIntakeInternal(listOf(entry), idempotencyKey) }
         val slot = receipt?.slot ?: IntakeAnsweredSlot.Unstated
         noteOwnDose(entry, answered = slot, writeKey = idempotencyKey.raw, awaitsUpload = false)
         OwnDoseWrite.announce(ownDose(entry, answered = slot))

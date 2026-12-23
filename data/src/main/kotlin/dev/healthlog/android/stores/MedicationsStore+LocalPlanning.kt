@@ -4,4 +4,4 @@ package dev.healthlog.android.stores
 internal val MedicationsStore.Companion.foregroundRevalidateThrottle: Double
     get() = 3.0
 
-// omitted: plannedMedications: what the reminder planner reads, with the reminder package
+// omitted: plannedMedications: what the reminder planner reads; DoseAlarmPlan reads the whole list and the settled doses

@@ -75,5 +75,5 @@ suspend fun MedicationsStore.adHocDaySlots(`for`: Medication, now: Instant = HLC
 fun MedicationsStore.Companion.resolvedSlot(answered: IntakeAnsweredSlot, namedSlot: Boolean, rowScheduledAt: Instant): Instant? =
     answered.resolved(sent = if (namedSlot) rowScheduledAt else null)
 
-// omitted: noteResolvedSlot, noteAnsweredSlot, refreshResolvedSlotsAfterWrite, refreshResolvedBeyondToday: silence reminders of other days, with the reminder package
-// omitted: refreshResolvedSlotsBeyondToday: silences the reminders of other days, with the reminder package; port/request-differences.tsv names its request
+// omitted: noteResolvedSlot, noteAnsweredSlot, refreshResolvedSlotsAfterWrite, refreshResolvedBeyondToday: silence reminders of other days, which LocalReminderFeed does
+// omitted: refreshResolvedSlotsBeyondToday: silences the reminders of other days, in LocalReminderFeed; port/request-differences.tsv names its request

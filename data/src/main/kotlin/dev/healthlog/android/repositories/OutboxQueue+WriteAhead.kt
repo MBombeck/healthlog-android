@@ -33,10 +33,14 @@ internal val takeKinds: Set<OutboxKind> = setOf(OutboxKind.takeMedication, Outbo
  *
  * Done: the row goes. No answer or no connection: it stays, and the caller gets
  * the error it can tell apart by `shouldPersistToOutbox`. Refused: it goes.
+ *
+ * [onPersisted] runs between the two, once the row is safe. A notification may
+ * go from then on and not before.
  */
 suspend fun <Result> OutboxQueue.writeAhead(
     op: OutboxQueue.Operation,
     now: Instant = HLClock.now(),
+    onPersisted: suspend () -> Unit = {},
     send: suspend () -> Result,
 ): Result = withContext(isolation) {
     liveSendIDs.add(op.id)
@@ -55,6 +59,7 @@ suspend fun <Result> OutboxQueue.writeAhead(
             false
         }
         try {
+            if (persisted) onPersisted()
             val result = send()
             if (persisted) withContext(NonCancellable) { settleLanded(op.id, seenAtStart) }
             result

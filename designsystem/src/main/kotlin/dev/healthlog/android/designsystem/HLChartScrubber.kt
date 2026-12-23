@@ -57,11 +57,12 @@ object HLChartScrubber {
         if (secondary != null) drawCircle(HLChartTints.seriesLow, radius, Offset(x, proxy.y(secondary)))
     }
 
-    /** Puts a callout over the chosen date, at the top of the plot and never past its edges. */
+    /** Puts a callout over the chosen date, at the top of the chart and never past its edges (`overflowResolution: .fit(to: .chart)`). */
     fun Modifier.overSelection(proxy: HLChartProxy, date: Instant): Modifier = layout { measurable, constraints ->
         val callout = measurable.measure(constraints.copy(minWidth = 0, minHeight = 0))
-        val left = (proxy.x(date) - callout.width / 2).roundToInt().coerceIn(0, maxOf(0, constraints.maxWidth - callout.width))
-        layout(constraints.maxWidth, callout.height) { callout.place(left, 0) }
+        val edge = -proxy.origin.x.roundToInt()
+        val left = (proxy.x(date) - callout.width / 2).roundToInt().coerceIn(edge, maxOf(edge, constraints.maxWidth - callout.width))
+        layout(constraints.maxWidth, callout.height) { callout.place(left, -proxy.origin.y.roundToInt()) }
     }
 
     // omitted: marks: drawSelection draws the line and the points, overSelection places the callout

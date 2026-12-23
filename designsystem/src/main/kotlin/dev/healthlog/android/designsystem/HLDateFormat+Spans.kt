@@ -8,6 +8,7 @@ import dev.healthlog.android.util.Calendar
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.HLNumberFormat
 import dev.healthlog.android.util.LocaleFormats
+import dev.healthlog.android.util.timeIntervalSince
 import java.time.Instant
 import java.util.Locale
 import kotlin.math.abs
@@ -19,6 +20,20 @@ fun HLDateFormat.Companion.relative(date: Instant, now: Instant = HLClock.now(),
     return RelativeDateTimeFormatter.getInstance(
         ULocale.forLocale(locale), NumberFormat.getInstance(locale), RelativeDateTimeFormatter.Style.LONG, DisplayContext.CAPITALIZATION_NONE,
     ).format(amount.toDouble(), unit)
+}
+
+/** `.relative(presentation: .named)`: "3 hours ago" within a day, beyond it the day by its distance. */
+fun HLDateFormat.Companion.relativeTime(date: Instant, now: Instant = HLClock.now(), locale: Locale = Locale.getDefault()): String {
+    val seconds = date.timeIntervalSince(now)
+    val (amount, unit) = when {
+        seconds > -60 -> seconds to RelativeDateTimeFormatter.RelativeDateTimeUnit.SECOND
+        seconds > -3600 -> seconds / 60 to RelativeDateTimeFormatter.RelativeDateTimeUnit.MINUTE
+        seconds > -86400 -> seconds / 3600 to RelativeDateTimeFormatter.RelativeDateTimeUnit.HOUR
+        else -> return relative(date, now, locale)
+    }
+    return RelativeDateTimeFormatter.getInstance(
+        ULocale.forLocale(locale), NumberFormat.getInstance(locale), RelativeDateTimeFormatter.Style.LONG, DisplayContext.CAPITALIZATION_NONE,
+    ).format(amount.toInt().toDouble(), unit)
 }
 
 /** Days up to a week, weeks up to five, months up to a year, then years. */

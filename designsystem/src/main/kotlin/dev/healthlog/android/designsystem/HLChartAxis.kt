@@ -12,6 +12,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.layout.Layout
@@ -23,8 +24,15 @@ import dev.healthlog.android.util.LocaleFormats
 import dev.healthlog.android.util.timeIntervalSince
 import java.time.Instant
 import java.time.ZoneId
+import kotlin.math.PI
+import kotlin.math.abs
+import kotlin.math.ceil
+import kotlin.math.floor
+import kotlin.math.log10
 import kotlin.math.max
+import kotlin.math.pow
 import kotlin.math.roundToInt
+import kotlin.math.sqrt
 
 /** The one value axis of every chart: labels at the leading edge, three ticks at the accessibility sizes, the unit above. */
 internal object HLChartAxis {
@@ -55,6 +63,9 @@ private val tickLength: Dp = 4.dp
  */
 private val dateLabelGap: Dp = 4.dp
 
+/** The dashes of a grid line Swift Charts draws on its own terms, measured on its picture. */
+private val gridDash: Dp = 3.dp
+
 /** The unit at the top of the value axis. */
 @Composable
 internal fun HLChartUnitLabel(unit: String, modifier: Modifier = Modifier) = Text(unit, modifier, Font.hlCaption.weight(Font.Weight.semibold), HLText.secondary)
@@ -66,6 +77,8 @@ class HLChartProxy internal constructor(
     private val last: Instant,
     private val low: Double,
     private val high: Double,
+    /** Where the plot begins inside the chart. What floats over the plot may use the room of the labels up to the chart's edge. */
+    val origin: Offset = Offset.Zero,
 ) {
     fun x(date: Instant): Float {
         val span = last.timeIntervalSince(first)
@@ -94,6 +107,11 @@ fun HLChart(
     height: Dp = HLChartStyle.heightRegular,
     label: ((Double) -> String)? = null,
     timeZone: ZoneId? = null,
+    /** What the plot shows while it glides to [dates] and [domain]. The labels are those of the end. */
+    shownDates: ClosedRange<Instant> = dates,
+    shownDomain: ClosedFloatingPointRange<Double> = domain,
+    /** `proxy.plotFrame`: where the plot begins and how wide it is, for what stands under it. */
+    onPlotSpan: (leading: Dp, width: Dp) -> Unit = { _, _ -> },
     overlay: (@Composable (HLChartProxy) -> Unit)? = null,
     plot: DrawScope.(HLChartProxy) -> Unit,
 ) {
@@ -105,7 +123,8 @@ fun HLChart(
     val grid = HLChartTints.series.opacity(HLChartGrid.lineOpacity)
     val tick = HLText.tertiary
     var plotSize by remember { mutableStateOf<Size?>(null) }
-    fun proxy(size: Size) = HLChartProxy(size, dates.start, dates.endInclusive, domain.start, domain.endInclusive)
+    var origin by remember { mutableStateOf(Offset.Zero) }
+    fun proxy(size: Size) = HLChartProxy(size, shownDates.start, shownDates.endInclusive, shownDomain.start, shownDomain.endInclusive, origin)
 
     Layout(
         content = {
@@ -120,7 +139,7 @@ fun HLChart(
                         drawLine(tick, Offset(-tickLength.toPx(), y), Offset(0f, y), line)
                     }
                     // A line Swift Charts draws on its own terms is dashed.
-                    val dashes = PathEffect.dashPathEffect(floatArrayOf(2.dp.toPx(), 2.dp.toPx()))
+                    val dashes = PathEffect.dashPathEffect(floatArrayOf(gridDash.toPx(), gridDash.toPx()))
                     for (date in dateTicks) {
                         val x = proxy.x(date)
                         drawLine(grid, Offset(x, 0f), Offset(x, size.height), line, pathEffect = dashes)
@@ -146,7 +165,11 @@ fun HLChart(
         val width = max(0, constraints.maxWidth - left)
         val plotHeight = max(0, constraints.maxHeight - top - below)
         val placed = proxy(Size(width.toFloat(), plotHeight.toFloat()))
-        if (plotSize != placed.size) plotSize = placed.size
+        if (plotSize != placed.size) {
+            plotSize = placed.size
+            origin = Offset(left.toFloat(), top.toFloat())
+            onPlotSpan(left.toDp(), width.toDp())
+        }
         val area = parts[1].measure(Constraints.fixed(width, plotHeight))
         layout(constraints.maxWidth, constraints.maxHeight) {
             unitLabel.place(0, 0)
@@ -160,4 +183,133 @@ fun HLChart(
     }
 }
 
-// omitted: hlChartAxes, hlChartValueAxis, hlChartUnit: HLChart draws both axes and the unit
+/** The ticks a chart asks for: every [step], or where it names none as many as the system would choose. */
+fun chartTicks(domain: ClosedFloatingPointRange<Double>, step: Double?, typeSize: DynamicTypeSize): List<Double> =
+    if (step != null) {
+        multiples(domain, step)
+    } else {
+        automaticTicks(domain, desiredCount = if (typeSize.isAccessibilitySize) HLChartAxis.accessibilityTickCount else automaticTickCount)
+    }
+
+/**
+ * `AxisMarkValues.automatic(desiredCount:)`. Apple does not say how it chooses;
+ * this rule gives the same ticks as the running framework on every domain of
+ * `port/vectors/values/chart-ticks.json`: of the steps 1, 2, 2.5 and 5 times a
+ * power of ten the one whose number of ticks comes closest, the finer of two.
+ */
+internal fun automaticTicks(domain: ClosedFloatingPointRange<Double>, desiredCount: Int): List<Double> {
+    val span = domain.endInclusive - domain.start
+    if (span <= 0 || !span.isFinite()) return emptyList()
+    return niceSteps(span).map { multiples(domain, it) }.minBy { abs(it.size - desiredCount) }
+}
+
+/** What `.automatic` without a number aims at. */
+private const val automaticTickCount = 4
+
+/** From fine to coarse. */
+private fun niceSteps(span: Double): List<Double> {
+    val power = floor(log10(span))
+    return (power.toInt() - 2..power.toInt()).flatMap { exponent -> listOf(1.0, 2.0, 2.5, 5.0).map { it * 10.0.pow(exponent) } }
+}
+
+private fun multiples(domain: ClosedFloatingPointRange<Double>, step: Double): List<Double> {
+    val first = ceil(domain.start / step - 1e-9).toLong()
+    val last = floor(domain.endInclusive / step + 1e-9).toLong()
+    return (first..last).map { it * step }
+}
+
+/** The domain Swift Charts gives numbers it is told nothing about: from zero, up to the next tick. */
+internal fun automaticDomain(values: List<Double>): ClosedFloatingPointRange<Double> {
+    val high = values.filter { it.isFinite() }.maxOrNull()?.takeIf { it > 0 } ?: return 0.0..1.0
+    val step = niceSteps(high).minBy { abs(ceil(high / it - 1e-9).toInt() + 1 - automaticTickCount) }
+    return 0.0..ceil(high / step - 1e-9) * step
+}
+
+/** From the plot to the label of a number under it. */
+private val numberLabelGap: Dp = 4.dp
+
+/** From the numbers under the plot to the title of their axis. */
+private val axisTitleGap: Dp = 8.dp
+
+/**
+ * A cloud of points with a number on either axis (`Chart { PointMark }` with
+ * `.hlChartValueAxis()`, `.chartXAxisLabel(_:)` and `.hlChartUnit(_:)`). Nobody
+ * names a domain, so both axes begin at zero, as Swift Charts does it. The
+ * horizontal axis keeps the system's own look: darker dashes that reach down
+ * beside the numbers.
+ */
+@Composable
+fun HLScatterChart(
+    points: List<Pair<Double, Double>>,
+    xAxisTitle: String,
+    unit: String,
+    modifier: Modifier = Modifier,
+    height: Dp = HLChartStyle.heightRegular,
+    symbolSize: Float = 40f,
+    foregroundStyle: Color = HLText.secondary,
+) {
+    val typeSize = LocalDynamicTypeSize.current
+    val across = automaticDomain(points.map { it.first })
+    val up = automaticDomain(points.map { it.second })
+    val columns = automaticTicks(across, desiredCount = 4)
+    val rows = chartTicks(up, null, typeSize)
+    val grid = HLChartTints.series.opacity(HLChartGrid.lineOpacity)
+    val tick = HLText.tertiary
+    val dashed = SystemColor.separator
+    val quiet = SystemColor.secondaryLabel
+    Layout(
+        content = {
+            Box { HLChartUnitLabel(unit) }
+            Box(
+                Modifier.drawBehind {
+                    fun x(value: Double) = ((value - across.start) / (across.endInclusive - across.start) * size.width).toFloat()
+                    fun y(value: Double) = (size.height * (1 - (value - up.start) / (up.endInclusive - up.start))).toFloat()
+                    val line = HLChartGrid.lineWidth.toPx()
+                    for (value in rows) {
+                        drawLine(grid, Offset(0f, y(value)), Offset(size.width, y(value)), line)
+                        drawLine(tick, Offset(-tickLength.toPx(), y(value)), Offset(0f, y(value)), line)
+                    }
+                    val dashes = PathEffect.dashPathEffect(floatArrayOf(gridDash.toPx(), gridDash.toPx()))
+                    val below = size.height + (numberLabelGap * 2 + 10.dp).toPx()
+                    for (value in columns) drawLine(dashed, Offset(x(value), 0f), Offset(x(value), below), line, pathEffect = dashes)
+                    val radius = sqrt(symbolSize / PI).toFloat().dp.toPx()
+                    for ((first, second) in points) drawCircle(foregroundStyle, radius, Offset(x(first), y(second)))
+                },
+            )
+            Text(xAxisTitle, font = Font.hlCaption2, foregroundStyle = quiet)
+            for (value in rows) Text(HLChartAxis.valueLabel(value, null), HLTextRole.chartAxis)
+            for (value in columns) Text(HLValueFormat.number(value, fractionDigits = 0..1), font = Font.hlCaption2, foregroundStyle = quiet)
+        },
+        modifier = modifier.fillMaxWidth().height(height),
+    ) { parts, constraints ->
+        val loose = Constraints()
+        val unitLabel = parts[0].measure(loose)
+        val title = parts[2].measure(loose)
+        val values = parts.subList(3, 3 + rows.size).map { it.measure(loose) }
+        val numbers = parts.subList(3 + rows.size, parts.size).map { it.measure(loose) }
+        val gap = tickLength.roundToPx()
+        val left = gap + (values.maxOfOrNull { it.width } ?: 0) + gap
+        val top = unitLabel.height + HLChartAxis.unitGap.roundToPx()
+        val numberTop = numberLabelGap.roundToPx()
+        val below = numberTop + (numbers.maxOfOrNull { it.height } ?: 0) + axisTitleGap.roundToPx() + title.height
+        val width = max(0, constraints.maxWidth - left)
+        val plotHeight = max(0, constraints.maxHeight - top - below)
+        val area = parts[1].measure(Constraints.fixed(width, plotHeight))
+        layout(constraints.maxWidth, constraints.maxHeight) {
+            unitLabel.place(0, 0)
+            area.place(left, top)
+            values.forEachIndexed { index, text ->
+                val y = top + plotHeight * (1 - (rows[index] - up.start) / (up.endInclusive - up.start))
+                text.place(left - gap - text.width, (y - text.height / 2).toInt())
+            }
+            numbers.forEachIndexed { index, text ->
+                val x = left + ((columns[index] - across.start) / (across.endInclusive - across.start) * width).roundToInt() + numberLabelGap.roundToPx()
+                // Without the room for it a number is left out, not cut.
+                if (x + text.width <= constraints.maxWidth) text.place(x, top + plotHeight + numberTop)
+            }
+            title.place(left, constraints.maxHeight - title.height)
+        }
+    }
+}
+
+// omitted: hlChartAxes, hlChartValueAxis, hlChartUnit: HLChart and HLScatterChart draw both axes and the unit

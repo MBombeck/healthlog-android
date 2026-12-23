@@ -562,7 +562,7 @@ HealthLog/Util/CalendarDate.swift	d1557eb8abea8cae	1.7.0	core/src/main/kotlin/de
 HealthLog/Util/DateOnlyInput.swift	0fbeee0748fc1732	1.7.0	core/src/main/kotlin/dev/healthlog/android/util/DateOnlyInput.kt	open	core		
 HealthLog/Util/EndpointFailureDiagnostics.swift	8cc0d7f553e9e987	1.7.0	core/src/main/kotlin/dev/healthlog/android/util/EndpointFailureDiagnostics.kt	deferred	core		diagnostics or another area, no flow of the proof needs it
 HealthLog/Util/HLError.swift	33bcfbfec395ef5d	1.7.0	core/src/main/kotlin/dev/healthlog/android/util/HLError.kt	open	core		
-HealthLog/Util/HLNumberFormat.swift	d6c71b58bad3a6e0	1.7.0	core/src/main/kotlin/dev/healthlog/android/util/HLNumberFormat.kt	ported	core		formats through LocaleFormats, IcuFormats in designsystem
+HealthLog/Util/HLNumberFormat.swift	d6c71b58bad3a6e0	1.7.0	core/src/main/kotlin/dev/healthlog/android/util/HLNumberFormat.kt	ported	core		formats through LocaleFormats, IcuFormats in designsystem; Android 9 and 10 group four digits in es, it and pl, their ICU has no rule for it
 HealthLog/Util/Int+SafeServer.swift	5584591c898fbdad	1.7.0	core/src/main/kotlin/dev/healthlog/android/util/Int+SafeServer.kt	open	core		
 HealthLog/Util/JSONDecoder+HLDefault.swift	62a6ba440241ef21	1.7.0	core/src/main/kotlin/dev/healthlog/android/util/JSONDecoder+HLDefault.kt	ported	core		
 HealthLog/Util/LTTB.swift	7fc86151ef033ab2	1.7.0	core/src/main/kotlin/dev/healthlog/android/util/LTTB.kt	deferred	core		not used by a flow of the proof

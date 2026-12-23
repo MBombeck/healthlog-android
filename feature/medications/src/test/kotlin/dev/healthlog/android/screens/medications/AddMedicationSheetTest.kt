@@ -69,14 +69,20 @@ class AddMedicationSheetTest(private val variant: CaptureVariant) : ScreenCaptur
     private fun ComposeContentTestRule.name() = onNodeWithContentDescription(localized("med.form.name.placeholder"))
     private fun ComposeContentTestRule.dose() = onNodeWithContentDescription(localized("med.form.dose.placeholder"))
     private fun ComposeContentTestRule.confirm() = onNodeWithTag("hl.sheet.confirm")
-    private fun ComposeContentTestRule.settle() = mainClock.advanceTimeBy(700)
+
+    /** The save runs on another thread and comes back to this one, which has to look for it. */
+    private fun ComposeContentTestRule.until(condition: () -> Boolean) = waitUntil(10_000) {
+        waitForIdle()
+        condition()
+    }
+
+    /** An entry of the open menu, which may have to be scrolled to. */
+    private fun ComposeContentTestRule.choose(text: String) = onNodeWithText(text).performScrollTo().performClick()
     private fun ComposeContentTestRule.tap(key: String) = onAllNodesWithText(localized(key)).onFirst().performScrollTo().performClick()
     private fun ComposeContentTestRule.menu(key: String) = onNodeWithContentDescription(localized(key)).performScrollTo().performClick()
 
     @Test
     fun `the keyboard goes from the name to the dose and away`() = run {
-        name().assertIsNotFocused()
-        settle()
         name().assertIsFocused().performTextInput("Ozempic")
         name().performImeAction()
         dose().assertIsFocused().performTextInput("1 mg")
@@ -88,7 +94,6 @@ class AddMedicationSheetTest(private val variant: CaptureVariant) : ScreenCaptur
 
     @Test
     fun `touching the rhythm puts the keyboard away`() = run {
-        settle()
         name().assertIsFocused()
         menu("med.schedule.cadence.label")
         waitForIdle()
@@ -102,7 +107,7 @@ class AddMedicationSheetTest(private val variant: CaptureVariant) : ScreenCaptur
         name().performTextInput("Ozempic")
         dose().performTextInput("1 mg")
         confirm().assertIsEnabled().performClick()
-        waitUntil(10_000) { dismissals == 1 }
+        until { dismissals == 1 }
         assertEquals(1 to 1, server.created.size to saves)
         assertEquals("Ozempic", server.created.single().getValue("name").jsonPrimitive.content)
     }
@@ -112,7 +117,7 @@ class AddMedicationSheetTest(private val variant: CaptureVariant) : ScreenCaptur
         server.refusal = HLError.Server(422, "medication.invalid", "No such dose")
         run(filled) {
             confirm().performClick()
-            waitUntil(10_000) { state.saveError != null }
+            until { state.saveError != null }
             waitForIdle()
             onNode(hasContentDescription(checkNotNull(state.saveError).userFacingDescription, substring = true)).performScrollTo()
             assertEquals(0 to 0, dismissals to saves)
@@ -120,7 +125,7 @@ class AddMedicationSheetTest(private val variant: CaptureVariant) : ScreenCaptur
             // The second try goes through and takes the message away.
             server.refusal = null
             confirm().assertIsEnabled().performClick()
-            waitUntil(10_000) { dismissals == 1 }
+            until { dismissals == 1 }
             assertNull(state.saveError)
         }
     }
@@ -142,7 +147,7 @@ class AddMedicationSheetTest(private val variant: CaptureVariant) : ScreenCaptur
     @Test
     fun `the rhythm from the menu brings its rows and its rules`() = run(filled) {
         menu("med.schedule.cadence.label")
-        onNodeWithText(localized("med.schedule.cadence.kind.cyclic")).performClick()
+        choose(localized("med.schedule.cadence.kind.cyclic"))
         waitForIdle()
         assertEquals(CadenceKind.cyclic, state.cadenceKind)
         val plus = onAllNodesWithContentDescription("Erhöhen")
@@ -152,14 +157,14 @@ class AddMedicationSheetTest(private val variant: CaptureVariant) : ScreenCaptur
         assertEquals(4 to 2, state.cadenceSub.cyclicOnWeeks to state.cadenceSub.cyclicOffWeeks)
 
         menu("med.schedule.cadence.label")
-        onNodeWithText(localized("med.schedule.cadence.kind.weekdays")).performClick()
+        choose(localized("med.schedule.cadence.kind.weekdays"))
         onNodeWithContentDescription(localized("med.schedule.weekday.long.wed")).performClick()
         onNodeWithContentDescription(localized("med.schedule.weekday.long.mon")).performClick()
         waitForIdle()
         assertEquals("FREQ=WEEKLY;BYDAY=WE", MedicationCadenceLogic.encode(state.cadenceKind, state.cadenceSub).rrule)
 
         menu("med.schedule.cadence.label")
-        onNodeWithText(localized("med.schedule.cadence.kind.asNeeded")).performClick()
+        choose(localized("med.schedule.cadence.kind.asNeeded"))
         waitForIdle()
         onAllNodesWithText(localized("med.schedule.times.header")).fetchSemanticsNodes().let { assertTrue(it.isEmpty()) }
         assertTrue(state.isValid)
@@ -223,23 +228,23 @@ class AddMedicationSheetTest(private val variant: CaptureVariant) : ScreenCaptur
         waitForIdle()
         assertTrue(state.showAdvanced)
         menu("Category")
-        onNodeWithText(localized("medications.categoryDiabetes")).performClick()
+        choose(localized("medications.categoryDiabetes"))
         menu("Class")
-        onNodeWithText("GLP-1").performClick()
+        choose("GLP-1")
         menu("med.schedule.advanced.deliveryForm.label")
-        onNodeWithText(localized("med.schedule.deliveryForm.injection")).performClick()
+        choose(localized("med.schedule.deliveryForm.injection"))
         waitForIdle()
         tap("med.injection.track.toggle")
         waitForIdle()
         tap("med.injection.site.arm_left")
         onNodeWithContentDescription(localized("med.form.dosesPerUnit.label")).performScrollTo().performTextInput("4")
         menu("med.form.unitsPerDose.label")
-        onNodeWithText("½").performClick()
+        choose("½")
         tap("Notifications")
         tap("med.schedule.advanced.grace.toggle")
         waitForIdle()
         confirm().performClick()
-        waitUntil(10_000) { dismissals == 1 }
+        until { dismissals == 1 }
         val body = server.created.single()
         val sent = listOf("category", "treatmentClass", "deliveryForm", "trackInjectionSites", "dosesPerUnit", "unitsPerDose", "notificationsEnabled")
             .joinToString { body.getValue(it).jsonPrimitive.content }

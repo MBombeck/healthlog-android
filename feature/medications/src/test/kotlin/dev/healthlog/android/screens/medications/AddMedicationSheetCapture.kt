@@ -5,6 +5,7 @@ import androidx.compose.ui.test.junit4.ComposeContentTestRule
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import dev.healthlog.android.designsystem.Sheet
@@ -54,7 +55,7 @@ class AddMedicationSheetCapture(variant: CaptureVariant) : ScreenCapture(variant
 
     @Test fun addEnd() = form("16-meds-add-end", before = { onNodeWithTag("med.add.advanced").performScrollTo() })
 
-    @Test fun advanced() = form("16-meds-add-advanced", before = { onNodeWithTag("med.form.unitsPerDose").performScrollTo() }) {
+    @Test fun advanced() = form("16-meds-add-advanced", before = { onNodeWithText(localized("med.schedule.advanced.grace.label")).performScrollTo() }) {
         showAdvanced = true
         graceEnabled = true
         graceMinutes = 1440

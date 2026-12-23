@@ -21,6 +21,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 
 // omitted: hl: the style of every switch; there is no other one to choose from
@@ -80,7 +81,7 @@ private fun ToggleTrack(isOn: Boolean, isEnabled: Boolean, modifier: Modifier = 
     ) {
         Box(
             Modifier
-                .offset(x = knob)
+                .offset { IntOffset(knob.roundToPx(), 0) }
                 .hlShadow(ShadowToken(Color.Black.opacity(0.12), radius = 2.dp, x = 0.dp, y = 1.dp), Capsule)
                 .size(37.dp, 24.dp)
                 .background(Color.White, Capsule),

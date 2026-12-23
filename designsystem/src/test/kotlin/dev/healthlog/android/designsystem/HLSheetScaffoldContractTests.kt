@@ -3,6 +3,7 @@ package dev.healthlog.android.designsystem
 import androidx.compose.ui.unit.dp
 import dev.healthlog.android.testing.MainDispatcherRule
 import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.async
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
@@ -12,6 +13,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 
+@OptIn(ExperimentalCoroutinesApi::class)
 class HLSheetScaffoldContractTests {
     @get:Rule
     val main = MainDispatcherRule()

@@ -28,8 +28,8 @@ class TokensVectorTest {
         val (owner, name) = path.split('.')
         val type = Class.forName("dev.healthlog.android.designsystem.$owner")
         val getter = type.methods.firstOrNull { it.name.substringBefore('-') == "get" + name.replaceFirstChar(Char::uppercase) }
-        if (getter != null) return getter.invoke(if (Modifier.isStatic(getter.modifiers)) null else type.getField("INSTANCE").get(null))
-        return type.getField(name).get(null)
+        if (getter != null) return getter.invoke(if (Modifier.isStatic(getter.modifiers)) null else type.getField("INSTANCE").get(null))!!
+        return type.getField(name).get(null)!!
     }
 
     @Test

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Written by port/strings.py from Localizable.xcstrings. Do not edit. -->
 <resources>
-    <string name="t_bbf3">%</string>
+    <string name="t_bbf3" formatted="false">%</string>
     <string name="t_entries_d15f">%1$s, %2$s registros</string>
     <string name="t_ee17">%1$s</string>
     <string name="t_024e">%1$s %%</string>
@@ -749,7 +749,7 @@
     <string name="t_insulin_delivery_c81c">Administración de insulina</string>
     <string name="t_insurance_number_ea2e">Número de asegurado</string>
     <string name="t_insurer_id_ik_a909">ID de aseguradora (IK)</string>
-    <string name="t_intake_rate_805b">Tasa de tomas (%)</string>
+    <string name="t_intake_rate_805b" formatted="false">Tasa de tomas (%)</string>
     <string name="t_integrations_0905">Integraciones</string>
     <string name="t_irregular_rhythm_1d15">Ritmo irregular</string>
     <string name="t_irregular_rhythm_notification_7bb9">Aviso de ritmo irregular</string>
@@ -1931,7 +1931,7 @@
     <string name="t_biomarker_explainer_hs_crp_3c90">La PCR-us es un marcador sensible de inflamación en el cuerpo. Los valores elevados pueden indicar una actividad inflamatoria en curso.</string>
     <string name="biomarker_explainer_ldl">El colesterol LDL transporta el colesterol a los tejidos. Los valores más altos suelen asociarse a un mayor riesgo cardiovascular.</string>
     <string name="t_biomarker_explainer_lp_a_4365">La lipoproteína(a), Lp(a), es un factor de riesgo en gran parte hereditario y de por vida, y normalmente se mide una sola vez. Suele expresarse en unidades molares (nmol/L).</string>
-    <string name="t_biomarker_explainer_omega_3_index_1311">El índice omega-3 es la proporción de EPA+DHA en tus glóbulos rojos. Un rango del 8 al 12% implica, según se cita a menudo, un efecto cardioprotector.</string>
+    <string name="t_biomarker_explainer_omega_3_index_1311" formatted="false">El índice omega-3 es la proporción de EPA+DHA en tus glóbulos rojos. Un rango del 8 al 12% implica, según se cita a menudo, un efecto cardioprotector.</string>
     <string name="biomarker_explainer_platelets">Las plaquetas ayudan a que tu sangre coagule. Los valores fuera del rango pueden afectar al sangrado y la coagulación.</string>
     <string name="biomarker_explainer_potassium">El potasio es un electrolito importante para la función nerviosa y muscular. Los valores fuera del rango pueden afectar al corazón y los músculos.</string>
     <string name="biomarker_explainer_sodium">El sodio es un electrolito que ayuda a regular el equilibrio de líquidos. Los valores fuera del rango pueden reflejar factores de hidratación o renales.</string>
@@ -2189,7 +2189,7 @@
     <string name="cycle_bbt_ovulation_estimated">Ovulación estimada</string>
     <string name="cycle_bbt_series">Temperatura basal</string>
     <string name="cycle_bbt_title">Temperatura basal</string>
-    <string name="cycle_bbt_value">%1$.2f °C</string>
+    <string name="cycle_bbt_value" formatted="false">%1$.2f °C</string>
     <string name="cycle_calendar_a11y_fertile">ventana fértil</string>
     <string name="cycle_calendar_a11y_intercourse">relaciones registradas</string>
     <string name="cycle_calendar_a11y_ovulation">ovulación prevista</string>
@@ -2202,7 +2202,7 @@
     <string name="cycle_capture_bbt_excluded_hint">Excluir esta medición de la evaluación de la temperatura (p. ej., fiebre o medición tardía).</string>
     <string name="cycle_capture_bbt_excluded_label">Medición alterada</string>
     <string name="cycle_capture_bbt_label">Temperatura basal</string>
-    <string name="cycle_capture_bbt_value">%1$.2f °C</string>
+    <string name="cycle_capture_bbt_value" formatted="false">%1$.2f °C</string>
     <string name="cycle_capture_cervix_firmness_label">Firmeza</string>
     <string name="cycle_capture_cervix_header">Cuello uterino</string>
     <string name="cycle_capture_cervix_opening_label">Apertura</string>
@@ -2501,12 +2501,12 @@
     <string name="dashboard_metric_title_weight">Peso</string>
     <string name="dashboard_metric_unit_bloodpressure">mmHg</string>
     <string name="dashboard_metric_unit_bmi">kg/m²</string>
-    <string name="dashboard_metric_unit_bodyfat">%</string>
+    <string name="dashboard_metric_unit_bodyfat" formatted="false">%</string>
     <string name="dashboard_metric_unit_bonemass">kg</string>
     <string name="dashboard_metric_unit_floors">pisos</string>
     <string name="dashboard_metric_unit_glucose">mg/dL</string>
     <string name="dashboard_metric_unit_mood">/5</string>
-    <string name="dashboard_metric_unit_oxygensaturation">%</string>
+    <string name="dashboard_metric_unit_oxygensaturation" formatted="false">%</string>
     <string name="dashboard_metric_unit_pulse">bpm</string>
     <string name="dashboard_metric_unit_sleep">h</string>
     <string name="dashboard_metric_unit_steps">pasos</string>
@@ -3515,10 +3515,10 @@
     <string name="insights_metric_heartratevariability_description">La VFC es la pequeña variación en el tiempo entre latidos consecutivos. Una mayor variabilidad suele reflejar un sistema nervioso bien recuperado y adaptable, mientras que una caída sostenida puede señalar fatiga, estrés o recuperación insuficiente.</string>
     <string name="insights_metric_leanbodymass_description">La masa corporal magra es tu peso total menos la grasa corporal, es decir, músculo, hueso, órganos y agua en conjunto. Seguirla junto al peso muestra si los cambios vienen del músculo o de la grasa.</string>
     <string name="insights_metric_musclemass_description">La masa muscular es el peso estimado del músculo de tu cuerpo. Más músculo favorece la fuerza, el metabolismo y la movilidad, y suele requerir esfuerzo activo para conservarse con la edad.</string>
-    <string name="insights_metric_oxygensaturation_description">La SpO₂ es el porcentaje de glóbulos rojos que transportan oxígeno. Los valores de 95 a 100% al estar en reposo son normales; los que se mantienen por debajo del 90% merecen atención, aunque las bajadas breves durante la noche son habituales.</string>
+    <string name="insights_metric_oxygensaturation_description" formatted="false">La SpO₂ es el porcentaje de glóbulos rojos que transportan oxígeno. Los valores de 95 a 100% al estar en reposo son normales; los que se mantienen por debajo del 90% merecen atención, aunque las bajadas breves durante la noche son habituales.</string>
     <string name="insights_metric_pulse_description">Tu pulso es el número de veces que late tu corazón por minuto. Una medición puntual refleja lo que estabas haciendo en ese momento. En reposo suele estar entre 60 y 100 latidos por minuto, y sube de forma natural con el movimiento, el estrés o la cafeína.</string>
     <string name="insights_metric_pulsewavevelocity_description">La velocidad de la onda de pulso mide lo rápido que viaja por tus arterias la onda de presión de cada latido. Una onda más rápida indica arterias más rígidas, lo que se asocia a un mayor riesgo cardiovascular.</string>
-    <string name="insights_metric_rangedelta_flat">±0%</string>
+    <string name="insights_metric_rangedelta_flat" formatted="false">±0%</string>
     <string name="insights_metric_rangedelta_prior_all">frente a datos anteriores</string>
     <string name="insights_metric_rangedelta_prior_day">frente al día anterior</string>
     <string name="insights_metric_rangedelta_prior_month">frente al mes anterior</string>
@@ -3684,7 +3684,7 @@
     <string name="insights_subpage_explainer_moodtitle">Estado de ánimo</string>
     <string name="insights_subpage_explainer_musclemassbody">La masa muscular es el peso estimado del músculo de tu cuerpo. Más músculo favorece la fuerza, el metabolismo y la movilidad, y suele requerir esfuerzo activo para conservarse con la edad.</string>
     <string name="insights_subpage_explainer_musclemasstitle">Masa muscular</string>
-    <string name="insights_subpage_explainer_oxygensaturationbody">La SpO₂ es el porcentaje de glóbulos rojos que transportan oxígeno. Los valores de 95 a 100% al estar en reposo son normales; los que se mantienen por debajo del 90% merecen atención, aunque las bajadas breves durante la noche son habituales.</string>
+    <string name="insights_subpage_explainer_oxygensaturationbody" formatted="false">La SpO₂ es el porcentaje de glóbulos rojos que transportan oxígeno. Los valores de 95 a 100% al estar en reposo son normales; los que se mantienen por debajo del 90% merecen atención, aunque las bajadas breves durante la noche son habituales.</string>
     <string name="insights_subpage_explainer_oxygensaturationtitle">Saturación de oxígeno (SpO₂)</string>
     <string name="insights_subpage_explainer_pulsebody">Tu pulso es el número de veces que late tu corazón por minuto. Una medición puntual refleja lo que estabas haciendo en ese momento. En reposo suele estar entre 60 y 100 latidos por minuto, y sube de forma natural con el movimiento, el estrés o la cafeína.</string>
     <string name="insights_subpage_explainer_pulsetitle">Pulso</string>
@@ -4594,7 +4594,7 @@
     <string name="med_phases_missed_hint">Pasado este tiempo tras la ventana, la dosis cuenta como perdida.</string>
     <string name="med_phases_mode">Medido en</string>
     <string name="med_phases_mode_minutes">Minutos</string>
-    <string name="med_phases_mode_percent">% ocupado de la ventana</string>
+    <string name="med_phases_mode_percent" formatted="false">% ocupado de la ventana</string>
     <string name="med_phases_overdue">Atrasada</string>
     <string name="med_phases_overdue_hint">Un recordatorio de que la dosis está atrasada, este tiempo después de que terminó la ventana.</string>
     <string name="med_phases_reset">Restablecer valores por defecto</string>
@@ -6818,7 +6818,7 @@
     <string name="t_sources_caveat_espie_2014_sci_2235">Validado en una muestra en línea; ≤ 16 se asoció con un probable trastorno de insomnio.</string>
     <string name="t_sources_caveat_fda_2024_pulse_ox_fe94">Documenta sobrestimaciones en pieles más oscuras; una única lectura casi normal no descarta nada.</string>
     <string name="t_sources_caveat_frid_2016_injection_techn_e020">Recomendaciones centradas en la insulina; la rotación del lugar se aplica a todas las inyecciones subcutáneas.</string>
-    <string name="t_sources_caveat_harris_2004_omega3_index_718a">Zonas de riesgo propuestas (&lt; 4 %, de 4 a 8 %, &gt; 8 %) a partir de datos de cohortes; no es un objetivo de tratamiento.</string>
+    <string name="t_sources_caveat_harris_2004_omega3_index_718a" formatted="false">Zonas de riesgo propuestas (&lt; 4 %, de 4 a 8 %, &gt; 8 %) a partir de datos de cohortes; no es un objetivo de tratamiento.</string>
     <string name="t_sources_caveat_hirshkowitz_2015_nsf_slee_62f5">Consenso de expertos: se recomiendan de 7 a 9 h para adultos de 18 a 64 años y de 7 a 8 h a partir de 65.</string>
     <string name="t_sources_caveat_holick_2011_vitamin_d_b502">Define la suficiencia en ≥ 30 ng/mL; otros organismos fijan 20 ng/mL. Los rangos difieren de verdad.</string>
     <string name="t_sources_caveat_icrp_89_reference_man_697a">Valores de referencia para un adulto idealizado; la variación individual es amplia.</string>
@@ -6838,7 +6838,7 @@
     <string name="t_sources_caveat_roenneberg_2003_mctq_bc3d">Cronotipo derivado de un cuestionario; HealthLog aplica la misma fórmula del punto medio del sueño al sueño registrado.</string>
     <string name="t_sources_caveat_spitzer_2006_gad7_9d5e">Instrumento de cribado; las bandas 5/10/15 indican síntomas leves, moderados o graves, no un diagnóstico.</string>
     <string name="t_sources_caveat_statpearls_map_9b69">El umbral de ~60 mmHg es un concepto de perfusión en cuidados agudos, no una alarma para uso personal.</string>
-    <string name="t_sources_caveat_statpearls_pulse_ox_ef64">Banda saludable respirando aire ambiente; la SpO₂ óptica de consumo tiene una precisión de ±2 a 4 %, y una única lectura baja suele ser un artefacto.</string>
+    <string name="t_sources_caveat_statpearls_pulse_ox_ef64" formatted="false">Banda saludable respirando aire ambiente; la SpO₂ óptica de consumo tiene una precisión de ±2 a 4 %, y una única lectura baja suele ser un artefacto.</string>
     <string name="t_sources_caveat_statpearls_pulse_pressure_4638">Referencia educativa de fisiología; la presión de pulso es un tema para comentar, nunca un diagnóstico.</string>
     <string name="t_sources_caveat_steps_saint_maurice_2020_e033">Cohorte de adultos de EE. UU., observacional; el beneficio sigue aumentando hasta unos 12.000 pasos al día.</string>
     <string name="t_sources_caveat_studenski_2011_gait_speed_bf4d">Análisis agrupado de cohortes en personas mayores; la velocidad de la marcha es un marcador poblacional, no un veredicto individual.</string>
@@ -6883,8 +6883,8 @@
     <string name="sources_method_illnessrecovery">Durante un episodio, tus constantes vitales se comparan con tu propia línea base de las semanas anteriores; el intervalo de recuperación es el número de días hasta que vuelven a ella. “Merece una mirada más atenta” señala un patrón en tus datos, no un hallazgo clínico. Los síntomas recurrentes deben consultarse con un profesional sanitario.</string>
     <string name="sources_method_injectionrotation">El lugar sugerido es el que usaste hace más tiempo dentro del periodo de rotación. Rotar los lugares de inyección subcutánea es una recomendación estándar de técnica de inyección para evitar la lipohipertrofia; la información del producto también lo pide.</string>
     <string name="sources_method_labbiomarker">Cada explicación describe qué mide el marcador y qué dirección suele merecer una conversación, según las referencias de abajo. Si tu valor está en rango lo decide el intervalo de referencia impreso en tu propio informe de laboratorio, que HealthLog usa tal cual.</string>
-    <string name="sources_method_labreferenceranges">Cuando defines un marcador, HealthLog rellena un rango de referencia habitual para adultos como punto de partida (por ejemplo, LDL ≤ 116 mg/dL según ESC/EAS 2019, HbA1c &lt; 5,7 % fijado por la ADA, FGe ≥ 90 según KDIGO, bioquímica general según la hoja de referencia del ABIM). Los rangos varían según el laboratorio, el método, el sexo y la edad. Sustitúyelos por los de tu informe.</string>
-    <string name="sources_method_medicationcompliance">El cumplimiento es la proporción de dosis programadas que marcaste como tomadas, según el registro de dosis de tu servidor. Los colores del anillo (en el 70 % así como en el 40 %) son una ayuda de lectura propia de HealthLog, no un umbral clínico de adherencia.</string>
+    <string name="sources_method_labreferenceranges" formatted="false">Cuando defines un marcador, HealthLog rellena un rango de referencia habitual para adultos como punto de partida (por ejemplo, LDL ≤ 116 mg/dL según ESC/EAS 2019, HbA1c &lt; 5,7 % fijado por la ADA, FGe ≥ 90 según KDIGO, bioquímica general según la hoja de referencia del ABIM). Los rangos varían según el laboratorio, el método, el sexo y la edad. Sustitúyelos por los de tu informe.</string>
+    <string name="sources_method_medicationcompliance" formatted="false">El cumplimiento es la proporción de dosis programadas que marcaste como tomadas, según el registro de dosis de tu servidor. Los colores del anillo (en el 70 % así como en el 40 %) son una ayuda de lectura propia de HealthLog, no un umbral clínico de adherencia.</string>
     <string name="sources_method_mentalhealth">PHQ-9, GAD-7, WHO-5 y el Sleep Condition Indicator son instrumentos de cribado publicados; HealthLog usa sus ítems originales y los puntos de corte de los artículos de validación indicados abajo (bandas PHQ-9/GAD-7 5/10/15/20, WHO-5 ≤ 50, SCI ≤ 16). Una puntuación de cribado no es un diagnóstico. Solo un profesional cualificado puede hacerlo.</string>
     <string name="sources_method_metricexplainer">La breve explicación de cada página de valor describe qué es el valor y cómo es un rango típico en adultos. Los rangos típicos proceden de las referencias de abajo; la variación individual es amplia y tu propia línea base importa más que una cifra poblacional.</string>
     <string name="sources_method_mood">Las tarjetas de estado de ánimo comparan tu estado de ánimo medio en días con y sin una etiqueta o factor, a partir de tus propios registros. Son asociaciones, no causas, y no usan ninguna escala clínica.</string>

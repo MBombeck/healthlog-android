@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Written by port/strings.py from Localizable.xcstrings. Do not edit. -->
 <resources>
-    <string name="t_bbf3">%</string>
+    <string name="t_bbf3" formatted="false">%</string>
     <string name="t_entries_d15f">%1$s, 기록 %2$s개</string>
     <string name="t_ee17">%1$s</string>
     <string name="t_024e">%1$s%%</string>
@@ -749,7 +749,7 @@
     <string name="t_insulin_delivery_c81c">인슐린 투여</string>
     <string name="t_insurance_number_ea2e">보험 번호</string>
     <string name="t_insurer_id_ik_a909">보험사 ID (IK)</string>
-    <string name="t_intake_rate_805b">복용률 (%)</string>
+    <string name="t_intake_rate_805b" formatted="false">복용률 (%)</string>
     <string name="t_integrations_0905">연동</string>
     <string name="t_irregular_rhythm_1d15">불규칙 리듬</string>
     <string name="t_irregular_rhythm_notification_7bb9">불규칙 심장 리듬 알림</string>
@@ -2189,7 +2189,7 @@
     <string name="cycle_bbt_ovulation_estimated">배란 추정</string>
     <string name="cycle_bbt_series">기초 체온</string>
     <string name="cycle_bbt_title">기초 체온</string>
-    <string name="cycle_bbt_value">%1$.2f °C</string>
+    <string name="cycle_bbt_value" formatted="false">%1$.2f °C</string>
     <string name="cycle_calendar_a11y_fertile">가임기</string>
     <string name="cycle_calendar_a11y_intercourse">성관계 기록됨</string>
     <string name="cycle_calendar_a11y_ovulation">예상 배란일</string>
@@ -2202,7 +2202,7 @@
     <string name="cycle_capture_bbt_excluded_hint">이 측정값을 체온 평가에서 제외해요(예: 발열이 있거나 늦게 측정한 경우).</string>
     <string name="cycle_capture_bbt_excluded_label">측정 방해됨</string>
     <string name="cycle_capture_bbt_label">기초 체온</string>
-    <string name="cycle_capture_bbt_value">%1$.2f °C</string>
+    <string name="cycle_capture_bbt_value" formatted="false">%1$.2f °C</string>
     <string name="cycle_capture_cervix_firmness_label">굳기</string>
     <string name="cycle_capture_cervix_header">자궁경부</string>
     <string name="cycle_capture_cervix_opening_label">열림 정도</string>
@@ -2501,12 +2501,12 @@
     <string name="dashboard_metric_title_weight">체중</string>
     <string name="dashboard_metric_unit_bloodpressure">mmHg</string>
     <string name="dashboard_metric_unit_bmi">kg/m²</string>
-    <string name="dashboard_metric_unit_bodyfat">%</string>
+    <string name="dashboard_metric_unit_bodyfat" formatted="false">%</string>
     <string name="dashboard_metric_unit_bonemass">kg</string>
     <string name="dashboard_metric_unit_floors">층</string>
     <string name="dashboard_metric_unit_glucose">mg/dL</string>
     <string name="dashboard_metric_unit_mood">/5</string>
-    <string name="dashboard_metric_unit_oxygensaturation">%</string>
+    <string name="dashboard_metric_unit_oxygensaturation" formatted="false">%</string>
     <string name="dashboard_metric_unit_pulse">bpm</string>
     <string name="dashboard_metric_unit_sleep">h</string>
     <string name="dashboard_metric_unit_steps">걸음</string>
@@ -3515,10 +3515,10 @@
     <string name="insights_metric_heartratevariability_description">HRV는 연속된 심장 박동 사이 간격의 미세한 변화예요. 변이도가 높으면 대개 잘 회복되고 적응력 있는 신경계를 반영하고, 계속 떨어지면 피로, 스트레스, 회복 부족의 신호일 수 있어요.</string>
     <string name="insights_metric_leanbodymass_description">제지방 체중은 전체 체중에서 체지방을 뺀 값으로, 근육, 뼈, 장기, 수분을 합친 무게예요. 체중과 함께 기록하면 변화가 근육에서 왔는지 지방에서 왔는지 알 수 있어요.</string>
     <string name="insights_metric_musclemass_description">근육량은 몸에 있는 근육의 추정 무게예요. 근육이 많을수록 근력, 대사, 이동 능력에 도움이 되고, 나이가 들수록 유지하려면 꾸준한 노력이 필요한 편이에요.</string>
-    <string name="insights_metric_oxygensaturation_description">SpO₂는 산소를 운반하는 적혈구의 비율이에요. 안정 시 95~100%면 정상이고, 계속 90% 미만이면 주의가 필요해요. 다만 밤사이 잠깐 떨어지는 것은 흔해요.</string>
+    <string name="insights_metric_oxygensaturation_description" formatted="false">SpO₂는 산소를 운반하는 적혈구의 비율이에요. 안정 시 95~100%면 정상이고, 계속 90% 미만이면 주의가 필요해요. 다만 밤사이 잠깐 떨어지는 것은 흔해요.</string>
     <string name="insights_metric_pulse_description">맥박은 심장이 1분에 뛰는 횟수예요. 한 번 측정한 값은 그 순간 무엇을 하고 있었는지를 반영해요. 안정 시에는 보통 분당 60~100회이고, 움직임, 스트레스, 카페인에 따라 자연스럽게 올라가요.</string>
     <string name="insights_metric_pulsewavevelocity_description">맥파 속도는 심장이 뛸 때마다 생기는 압력파가 동맥을 따라 얼마나 빠르게 전달되는지 측정해요. 압력파가 빠를수록 동맥이 더 딱딱하다는 뜻이고, 이는 심혈관 위험 증가와 관련이 있어요.</string>
-    <string name="insights_metric_rangedelta_flat">±0%</string>
+    <string name="insights_metric_rangedelta_flat" formatted="false">±0%</string>
     <string name="insights_metric_rangedelta_prior_all">이전 데이터 대비</string>
     <string name="insights_metric_rangedelta_prior_day">전일 대비</string>
     <string name="insights_metric_rangedelta_prior_month">전월 대비</string>
@@ -3684,7 +3684,7 @@
     <string name="insights_subpage_explainer_moodtitle">기분</string>
     <string name="insights_subpage_explainer_musclemassbody">근육량은 몸에 있는 근육의 추정 무게예요. 근육이 많을수록 근력, 대사, 이동 능력에 도움이 되고, 나이가 들수록 유지하려면 꾸준한 노력이 필요한 편이에요.</string>
     <string name="insights_subpage_explainer_musclemasstitle">근육량</string>
-    <string name="insights_subpage_explainer_oxygensaturationbody">SpO₂는 산소를 운반하는 적혈구의 비율이에요. 안정 시 95~100%면 정상이고, 계속 90% 미만이면 주의가 필요해요. 다만 밤사이 잠깐 떨어지는 것은 흔해요.</string>
+    <string name="insights_subpage_explainer_oxygensaturationbody" formatted="false">SpO₂는 산소를 운반하는 적혈구의 비율이에요. 안정 시 95~100%면 정상이고, 계속 90% 미만이면 주의가 필요해요. 다만 밤사이 잠깐 떨어지는 것은 흔해요.</string>
     <string name="insights_subpage_explainer_oxygensaturationtitle">산소포화도(SpO₂)</string>
     <string name="insights_subpage_explainer_pulsebody">맥박은 심장이 1분에 뛰는 횟수예요. 한 번 측정한 값은 그 순간 무엇을 하고 있었는지를 반영해요. 안정 시에는 보통 분당 60~100회이고, 움직임, 스트레스, 카페인에 따라 자연스럽게 올라가요.</string>
     <string name="insights_subpage_explainer_pulsetitle">맥박</string>
@@ -4594,7 +4594,7 @@
     <string name="med_phases_missed_hint">알림 시간이 끝나고 이만큼 지나면 놓친 것으로 기록해요.</string>
     <string name="med_phases_mode">단위</string>
     <string name="med_phases_mode_minutes">분</string>
-    <string name="med_phases_mode_percent">알림 시간의 %</string>
+    <string name="med_phases_mode_percent" formatted="false">알림 시간의 %</string>
     <string name="med_phases_overdue">시간 지남</string>
     <string name="med_phases_overdue_hint">알림 시간이 끝난 뒤 이만큼 지나면 복용이 늦었다고 알려요.</string>
     <string name="med_phases_reset">기본값으로 되돌리기</string>
@@ -6818,7 +6818,7 @@
     <string name="t_sources_caveat_espie_2014_sci_2235">온라인 표본에서 검증됐어요. ≤ 16점은 불면장애 가능성과 관련이 있었어요.</string>
     <string name="t_sources_caveat_fda_2024_pulse_ox_fe94">어두운 피부에서 과대 측정되는 현상을 기록하고 있어요. 정상에 가까운 값이 한 번 나왔다고 문제없다는 뜻은 아니에요.</string>
     <string name="t_sources_caveat_frid_2016_injection_techn_e020">인슐린 중심의 권고예요. 부위 순환은 모든 피하 주사에 해당해요.</string>
-    <string name="t_sources_caveat_harris_2004_omega3_index_718a">코호트 데이터에서 제안된 위험 구간(&lt; 4 %, 4~8 %, &gt; 8 %)이에요. 치료 목표가 아니에요.</string>
+    <string name="t_sources_caveat_harris_2004_omega3_index_718a" formatted="false">코호트 데이터에서 제안된 위험 구간(&lt; 4 %, 4~8 %, &gt; 8 %)이에요. 치료 목표가 아니에요.</string>
     <string name="t_sources_caveat_hirshkowitz_2015_nsf_slee_62f5">전문가 합의: 18~64세 성인은 7~9 h, 65세 이상은 7~8 h를 권장해요.</string>
     <string name="t_sources_caveat_holick_2011_vitamin_d_b502">충분 기준을 ≥ 30 ng/mL로 정해요. 다른 기관은 20 ng/mL로 정해요. 범위가 실제로 서로 달라요.</string>
     <string name="t_sources_caveat_icrp_89_reference_man_697a">이상화된 성인의 참고값이에요. 개인차가 커요.</string>
@@ -6838,7 +6838,7 @@
     <string name="t_sources_caveat_roenneberg_2003_mctq_bc3d">설문 기반 크로노타입이에요. HealthLog는 같은 수면 중간 시각 공식을 기록된 수면에 적용해요.</string>
     <string name="t_sources_caveat_spitzer_2006_gad7_9d5e">선별 도구예요. 구간 5/10/15는 경도/중등도/중증 증상을 나타내며 진단이 아니에요.</string>
     <string name="t_sources_caveat_statpearls_map_9b69">~60 mmHg 하한선은 급성기 치료의 관류 개념이며, 일반 소비자용 경보가 아니에요.</string>
-    <string name="t_sources_caveat_statpearls_pulse_ox_ef64">실내 공기 기준 건강한 구간이에요. 일반 소비자용 광학 SpO₂의 정확도는 ±2~4 %이며, 낮은 값이 한 번 나온 것은 측정 오류인 경우가 많아요.</string>
+    <string name="t_sources_caveat_statpearls_pulse_ox_ef64" formatted="false">실내 공기 기준 건강한 구간이에요. 일반 소비자용 광학 SpO₂의 정확도는 ±2~4 %이며, 낮은 값이 한 번 나온 것은 측정 오류인 경우가 많아요.</string>
     <string name="t_sources_caveat_statpearls_pulse_pressure_4638">교육용 생리학 참고 자료예요. 맥압은 상담 계기일 뿐 진단이 아니에요.</string>
     <string name="t_sources_caveat_steps_saint_maurice_2020_e033">미국 성인 코호트, 관찰 연구예요. 하루 약 12,000보까지 이점이 계속 늘어나요.</string>
     <string name="t_sources_caveat_studenski_2011_gait_speed_bf4d">고령자 대상 통합 코호트 분석이에요. 보행 속도는 인구 집단 지표이며 개인에 대한 판정이 아니에요.</string>
@@ -6883,8 +6883,8 @@
     <string name="sources_method_illnessrecovery">아픈 기간에는 활력 징후를 그 전 몇 주간의 내 기준선과 비교해요. 회복 시차는 기준선으로 돌아오기까지 걸린 일수예요. “살펴볼 만해요”는 내 데이터의 패턴을 표시할 뿐 임상적 소견이 아니에요. 증상이 반복되면 의료진과 상담하세요.</string>
     <string name="sources_method_injectionrotation">추천 부위는 순환 기간 안에서 가장 오래전에 사용한 부위예요. 피하 주사 부위를 돌아가며 쓰는 것은 지방 비대를 막기 위한 표준 주사 기법 지침이며, 제품 정보에서도 권장해요.</string>
     <string name="sources_method_labbiomarker">각 설명은 아래 참고 문헌에 따라 해당 마커가 무엇을 측정하는지, 보통 어느 방향일 때 상담해 볼 만한지 알려 줘요. 내 값이 범위 안에 있는지는 내 검사 결과지에 인쇄된 참고 구간으로 판단하며, HealthLog는 그 구간을 그대로 사용해요.</string>
-    <string name="sources_method_labreferenceranges">마커를 정의하면 HealthLog가 일반적인 성인 참고 범위를 출발점으로 미리 채워요(예: ESC/EAS 2019의 LDL ≤ 116 mg/dL, ADA의 HbA1c &lt; 5.7 %, KDIGO의 eGFR ≥ 90, ABIM 참고표의 일반 화학 검사). 범위는 검사 기관, 검사 방법, 성별, 나이에 따라 달라요. 내 검사 결과지에 나온 범위로 바꿔 주세요.</string>
-    <string name="sources_method_medicationcompliance">복약 순응도는 서버의 복용 기록에서 예정된 복용 중 복용함으로 표시한 비율이에요. 링 색상(70 %, 40 %)은 HealthLog가 읽기 쉽게 정한 기준이며, 임상적인 복약 순응 기준이 아니에요.</string>
+    <string name="sources_method_labreferenceranges" formatted="false">마커를 정의하면 HealthLog가 일반적인 성인 참고 범위를 출발점으로 미리 채워요(예: ESC/EAS 2019의 LDL ≤ 116 mg/dL, ADA의 HbA1c &lt; 5.7 %, KDIGO의 eGFR ≥ 90, ABIM 참고표의 일반 화학 검사). 범위는 검사 기관, 검사 방법, 성별, 나이에 따라 달라요. 내 검사 결과지에 나온 범위로 바꿔 주세요.</string>
+    <string name="sources_method_medicationcompliance" formatted="false">복약 순응도는 서버의 복용 기록에서 예정된 복용 중 복용함으로 표시한 비율이에요. 링 색상(70 %, 40 %)은 HealthLog가 읽기 쉽게 정한 기준이며, 임상적인 복약 순응 기준이 아니에요.</string>
     <string name="sources_method_mentalhealth">PHQ-9, GAD-7, WHO-5, Sleep Condition Indicator는 발표된 선별 도구예요. HealthLog는 원래 문항과 아래 검증 논문의 기준값(PHQ-9/GAD-7 구간 5/10/15/20, WHO-5 ≤ 50, SCI ≤ 16)을 사용해요. 선별 점수는 진단이 아니에요. 진단은 자격을 갖춘 전문가만 할 수 있어요.</string>
     <string name="sources_method_metricexplainer">각 지표 페이지의 짧은 설명은 그 값이 무엇인지, 일반적인 성인 범위가 어떤지 알려 줘요. 일반 범위는 아래 참고 문헌에서 가져왔어요. 개인차가 크며, 인구 수치보다 내 기준선이 더 중요해요.</string>
     <string name="sources_method_mood">기분 카드는 내 기록을 바탕으로 태그나 요인이 있는 날과 없는 날의 평균 기분을 비교해요. 원인이 아니라 연관성이며, 임상 척도를 사용하지 않아요.</string>

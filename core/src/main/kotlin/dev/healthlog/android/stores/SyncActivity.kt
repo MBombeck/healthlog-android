@@ -1,10 +1,8 @@
 package dev.healthlog.android.stores
 
 import dev.healthlog.android.util.RawRepresentable
-import dev.healthlog.android.util.WireDate
 import dev.healthlog.android.util.timeIntervalSince
 import java.time.Instant
-import kotlinx.serialization.Serializable
 
 // The words of the one source that knows when this device last spoke to the server.
 
@@ -17,9 +15,8 @@ enum class SyncChannel(override val rawValue: String) : RawRepresentable {
     // omitted: current: whether the app is in front is known to :app, which passes it
 }
 
-/** One exchange with the server that went through. */
-@Serializable
-data class SyncActivity(val at: WireDate, val channel: SyncChannel) {
+/** One exchange with the server that went through. `Codable` on iOS for the store that keeps it, which brings its serializer. */
+data class SyncActivity(val at: Instant, val channel: SyncChannel) {
     companion object {
         internal fun latest(candidates: List<SyncActivity?>): SyncActivity? = candidates.filterNotNull().maxByOrNull { it.at }
     }

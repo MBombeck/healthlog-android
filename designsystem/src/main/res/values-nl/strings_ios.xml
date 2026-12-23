@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Written by port/strings.py from Localizable.xcstrings. Do not edit. -->
 <resources>
-    <string name="t_bbf3">%</string>
+    <string name="t_bbf3" formatted="false">%</string>
     <string name="t_entries_d15f">%1$s, %2$s registraties</string>
     <string name="t_ee17">%1$s</string>
     <string name="t_024e">%1$s%%</string>
@@ -749,7 +749,7 @@
     <string name="t_insulin_delivery_c81c">Insulinetoediening</string>
     <string name="t_insurance_number_ea2e">Verzekeringsnummer</string>
     <string name="t_insurer_id_ik_a909">Verzekeraar-ID (IK)</string>
-    <string name="t_intake_rate_805b">Innamepercentage (%)</string>
+    <string name="t_intake_rate_805b" formatted="false">Innamepercentage (%)</string>
     <string name="t_integrations_0905">Koppelingen</string>
     <string name="t_irregular_rhythm_1d15">Onregelmatig ritme</string>
     <string name="t_irregular_rhythm_notification_7bb9">Melding onregelmatig ritme</string>
@@ -1931,7 +1931,7 @@
     <string name="t_biomarker_explainer_hs_crp_3c90">hs-CRP is een gevoelige marker voor ontsteking in het lichaam. Verhoogde waarden kunnen wijzen op lopende ontstekingsactiviteit.</string>
     <string name="biomarker_explainer_ldl">LDL-cholesterol vervoert cholesterol naar de weefsels. Hogere waarden worden vaak in verband gebracht met een verhoogd risico op hart- en vaatziekten.</string>
     <string name="t_biomarker_explainer_lp_a_4365">Lipoproteïne(a), Lp(a), is een grotendeels erfelijke, levenslange risicofactor en wordt meestal één keer gemeten. Het wordt doorgaans in molaire eenheden (nmol/L) gerapporteerd.</string>
-    <string name="t_biomarker_explainer_omega_3_index_1311">De omega-3-index is het aandeel EPA+DHA in je rode bloedcellen. Een bereik van 8 tot 12% wordt vaak genoemd als beschermend voor hart en vaten.</string>
+    <string name="t_biomarker_explainer_omega_3_index_1311" formatted="false">De omega-3-index is het aandeel EPA+DHA in je rode bloedcellen. Een bereik van 8 tot 12% wordt vaak genoemd als beschermend voor hart en vaten.</string>
     <string name="biomarker_explainer_platelets">Bloedplaatjes helpen je bloed te stollen. Waarden buiten het bereik kunnen bloeding en stolling beïnvloeden.</string>
     <string name="biomarker_explainer_potassium">Kalium is een elektrolyt dat belangrijk is voor de werking van zenuwen en spieren. Waarden buiten het bereik kunnen het hart en de spieren beïnvloeden.</string>
     <string name="biomarker_explainer_sodium">Natrium is een elektrolyt dat helpt de vochtbalans te regelen. Waarden buiten het bereik kunnen samenhangen met je vochtbalans of met je nieren.</string>
@@ -2189,7 +2189,7 @@
     <string name="cycle_bbt_ovulation_estimated">Ovulatie geschat</string>
     <string name="cycle_bbt_series">Basale lichaamstemperatuur</string>
     <string name="cycle_bbt_title">Basale lichaamstemperatuur</string>
-    <string name="cycle_bbt_value">%1$.2f °C</string>
+    <string name="cycle_bbt_value" formatted="false">%1$.2f °C</string>
     <string name="cycle_calendar_a11y_fertile">vruchtbare periode</string>
     <string name="cycle_calendar_a11y_intercourse">geslachtsgemeenschap vastgelegd</string>
     <string name="cycle_calendar_a11y_ovulation">voorspelde ovulatie</string>
@@ -2202,7 +2202,7 @@
     <string name="cycle_capture_bbt_excluded_hint">Sluit deze meting uit van de temperatuuranalyse (bijv. bij koorts of als je laat hebt gemeten).</string>
     <string name="cycle_capture_bbt_excluded_label">Meting verstoord</string>
     <string name="cycle_capture_bbt_label">Basale lichaamstemperatuur</string>
-    <string name="cycle_capture_bbt_value">%1$.2f °C</string>
+    <string name="cycle_capture_bbt_value" formatted="false">%1$.2f °C</string>
     <string name="cycle_capture_cervix_firmness_label">Stevigheid</string>
     <string name="cycle_capture_cervix_header">Baarmoederhals</string>
     <string name="cycle_capture_cervix_opening_label">Opening</string>
@@ -2501,12 +2501,12 @@
     <string name="dashboard_metric_title_weight">Gewicht</string>
     <string name="dashboard_metric_unit_bloodpressure">mmHg</string>
     <string name="dashboard_metric_unit_bmi">kg/m²</string>
-    <string name="dashboard_metric_unit_bodyfat">%</string>
+    <string name="dashboard_metric_unit_bodyfat" formatted="false">%</string>
     <string name="dashboard_metric_unit_bonemass">kg</string>
     <string name="dashboard_metric_unit_floors">trappen</string>
     <string name="dashboard_metric_unit_glucose">mg/dL</string>
     <string name="dashboard_metric_unit_mood">/5</string>
-    <string name="dashboard_metric_unit_oxygensaturation">%</string>
+    <string name="dashboard_metric_unit_oxygensaturation" formatted="false">%</string>
     <string name="dashboard_metric_unit_pulse">bpm</string>
     <string name="dashboard_metric_unit_sleep">u</string>
     <string name="dashboard_metric_unit_steps">stappen</string>
@@ -3515,10 +3515,10 @@
     <string name="insights_metric_heartratevariability_description">HRV is de kleine variatie in tijd tussen opeenvolgende hartslagen. Een hogere variabiliteit wijst meestal op een goed hersteld, flexibel zenuwstelsel, terwijl een aanhoudende daling kan wijzen op vermoeidheid, stress of onvoldoende herstel.</string>
     <string name="insights_metric_leanbodymass_description">Vetvrije lichaamsmassa is je totale gewicht min lichaamsvet, dus spieren, botten, organen en water samen. Als je die naast je gewicht volgt, zie je of veranderingen uit spieren of uit vet komen.</string>
     <string name="insights_metric_musclemass_description">Spiermassa is het geschatte gewicht van de spieren in je lichaam. Meer spieren ondersteunen kracht, stofwisseling en mobiliteit, en naarmate je ouder wordt, kost het actieve inspanning om ze te behouden.</string>
-    <string name="insights_metric_oxygensaturation_description">SpO₂ is het percentage rode bloedcellen dat zuurstof vervoert. Waarden van 95 tot 100% zijn normaal in rust; waarden die onder 90% blijven verdienen aandacht, al komen korte dalingen \'s nachts vaak voor.</string>
+    <string name="insights_metric_oxygensaturation_description" formatted="false">SpO₂ is het percentage rode bloedcellen dat zuurstof vervoert. Waarden van 95 tot 100% zijn normaal in rust; waarden die onder 90% blijven verdienen aandacht, al komen korte dalingen \'s nachts vaak voor.</string>
     <string name="insights_metric_pulse_description">Je hartslag is hoe vaak je hart per minuut slaat. Een losse meting laat zien wat je op dat moment deed. In rust ligt die meestal tussen 60 en 100 slagen per minuut, en hij stijgt vanzelf bij beweging, stress of cafeïne.</string>
     <string name="insights_metric_pulsewavevelocity_description">Polsgolfsnelheid meet hoe snel de drukgolf van elke hartslag door je slagaders gaat. Een snellere golf wijst op stijvere slagaders, wat samenhangt met een hoger risico op hart- en vaatziekten.</string>
-    <string name="insights_metric_rangedelta_flat">±0%</string>
+    <string name="insights_metric_rangedelta_flat" formatted="false">±0%</string>
     <string name="insights_metric_rangedelta_prior_all">t.o.v. eerdere gegevens</string>
     <string name="insights_metric_rangedelta_prior_day">t.o.v. vorige dag</string>
     <string name="insights_metric_rangedelta_prior_month">t.o.v. vorige maand</string>
@@ -3684,7 +3684,7 @@
     <string name="insights_subpage_explainer_moodtitle">Stemming</string>
     <string name="insights_subpage_explainer_musclemassbody">Spiermassa is het geschatte gewicht van de spieren in je lichaam. Meer spieren ondersteunen kracht, stofwechsel en mobiliteit, en naarmate je ouder wordt, kost het meestal actieve inspanning om ze te behouden.</string>
     <string name="insights_subpage_explainer_musclemasstitle">Spiermassa</string>
-    <string name="insights_subpage_explainer_oxygensaturationbody">SpO₂ is het percentage van je rode bloedcellen dat zuurstof vervoert. Waarden van 95 tot 100% zijn normaal in rust. Waarden die onder 90% blijven verdienen aandacht, al zijn korte dalingen \'s nachts gebruikelijk.</string>
+    <string name="insights_subpage_explainer_oxygensaturationbody" formatted="false">SpO₂ is het percentage van je rode bloedcellen dat zuurstof vervoert. Waarden van 95 tot 100% zijn normaal in rust. Waarden die onder 90% blijven verdienen aandacht, al zijn korte dalingen \'s nachts gebruikelijk.</string>
     <string name="insights_subpage_explainer_oxygensaturationtitle">Zuurstofsaturatie (SpO₂)</string>
     <string name="insights_subpage_explainer_pulsebody">Je hartslag is hoe vaak je hart per minuut slaat. Een losse meting laat zien wat je op dat moment deed. In rust ligt die meestal tussen 60 en 100 slagen per minuut, en hij stijgt vanzelf bij beweging, stress of cafeïne.</string>
     <string name="insights_subpage_explainer_pulsetitle">Hartslag</string>
@@ -4594,7 +4594,7 @@
     <string name="med_phases_missed_hint">Zo lang na het venster telt de dosis als gemist.</string>
     <string name="med_phases_mode">Opgegeven in</string>
     <string name="med_phases_mode_minutes">Minuten</string>
-    <string name="med_phases_mode_percent">% van venster</string>
+    <string name="med_phases_mode_percent" formatted="false">% van venster</string>
     <string name="med_phases_overdue">Te laat</string>
     <string name="med_phases_overdue_hint">Een herinnering dat de dosis te laat is, zo lang na het einde van het venster.</string>
     <string name="med_phases_reset">Standaardwaarden herstellen</string>
@@ -6818,7 +6818,7 @@
     <string name="t_sources_caveat_espie_2014_sci_2235">Gevalideerd in een online steekproef; ≤ 16 hing samen met een waarschijnlijke slapeloosheidsstoornis.</string>
     <string name="t_sources_caveat_fda_2024_pulse_ox_fe94">Toont overschatting bij een donkerdere huid aan; een enkele bijna normale meting is geen geruststelling.</string>
     <string name="t_sources_caveat_frid_2016_injection_techn_e020">Aanbevelingen gericht op insuline; het afwisselen van injectieplaatsen geldt voor alle onderhuidse injecties.</string>
-    <string name="t_sources_caveat_harris_2004_omega3_index_718a">Voorgestelde risicozones (&lt; 4 %, 4 tot 8 %, &gt; 8 %) uit cohortgegevens; geen behandeldoel.</string>
+    <string name="t_sources_caveat_harris_2004_omega3_index_718a" formatted="false">Voorgestelde risicozones (&lt; 4 %, 4 tot 8 %, &gt; 8 %) uit cohortgegevens; geen behandeldoel.</string>
     <string name="t_sources_caveat_hirshkowitz_2015_nsf_slee_62f5">Consensus van experts: 7 tot 9 u aanbevolen voor volwassenen van 18 tot 64, 7 tot 8 u vanaf 65.</string>
     <string name="t_sources_caveat_holick_2011_vitamin_d_b502">Definieert een toereikende waarde vanaf ≥ 30 ng/mL; andere instanties hanteren 20 ng/mL. De bereiken verschillen echt.</string>
     <string name="t_sources_caveat_icrp_89_reference_man_697a">Referentiewaarden voor een geïdealiseerde volwassene; de individuele spreiding is groot.</string>
@@ -6838,7 +6838,7 @@
     <string name="t_sources_caveat_roenneberg_2003_mctq_bc3d">Chronotype afgeleid uit een vragenlijst; HealthLog past dezelfde formule voor het midden van de slaap toe op gemeten slaap.</string>
     <string name="t_sources_caveat_spitzer_2006_gad7_9d5e">Screeningsinstrument; de grenzen 5/10/15 wijzen op lichte/matige/ernstige klachten, niet op een diagnose.</string>
     <string name="t_sources_caveat_statpearls_map_9b69">De ondergrens van ongeveer 60 mmHg is een perfusieconcept uit de acute zorg, geen alarm voor consumenten.</string>
-    <string name="t_sources_caveat_statpearls_pulse_ox_ef64">Gezonde bandbreedte bij gewone lucht; optische SpO₂ van consumentenapparaten is nauwkeurig tot ±2 tot 4 %, een enkele lage meting is vaak een artefact.</string>
+    <string name="t_sources_caveat_statpearls_pulse_ox_ef64" formatted="false">Gezonde bandbreedte bij gewone lucht; optische SpO₂ van consumentenapparaten is nauwkeurig tot ±2 tot 4 %, een enkele lage meting is vaak een artefact.</string>
     <string name="t_sources_caveat_statpearls_pulse_pressure_4638">Educatieve fysiologische bron; de polsdruk is een aanleiding voor een gesprek, nooit een diagnose.</string>
     <string name="t_sources_caveat_steps_saint_maurice_2020_e033">Amerikaans cohort van volwassenen, observationeel; het voordeel blijft toenemen tot ongeveer 12.000 stappen per dag.</string>
     <string name="t_sources_caveat_studenski_2011_gait_speed_bf4d">Gepoolde cohortanalyse bij ouderen; loopsnelheid is een marker op bevolkingsniveau, geen persoonlijk oordeel.</string>
@@ -6883,8 +6883,8 @@
     <string name="sources_method_illnessrecovery">Tijdens een episode worden je vitale waarden vergeleken met je eigen basiswaarde uit de weken daarvoor; de hersteltijd is het aantal dagen tot ze daarnaar terugkeren. “Het bekijken waard” markeert een patroon in je gegevens, geen klinische bevinding. Terugkerende klachten horen bij een arts.</string>
     <string name="sources_method_injectionrotation">De voorgestelde plaats is de plaats die je binnen de wisselperiode het langst niet hebt gebruikt. Het afwisselen van subcutane injectieplaatsen is een standaardadvies voor injectietechniek om lipohypertrofie te voorkomen; ook de productinformatie vraagt erom.</string>
     <string name="sources_method_labbiomarker">Elke uitleg beschrijft wat de marker meet en welke richting meestal het bespreken waard is, volgens de referenties hieronder. Of je waarde binnen het bereik valt, bepaalt het referentie-interval op je eigen labrapport, dat HealthLog ongewijzigd overneemt.</string>
-    <string name="sources_method_labreferenceranges">Als je een marker aanmaakt, vult HealthLog een gangbaar referentiebereik voor volwassenen in als beginpunt (bijvoorbeeld LDL ≤ 116 mg/dL volgens ESC/EAS 2019, HbA1c &lt; 5,7 % volgens ADA, eGFR ≥ 90 volgens KDIGO, algemene chemie volgens het ABIM-referentieoverzicht). Bereiken verschillen per lab, methode, geslacht en leeftijd. Vervang ze door de bereiken op je eigen rapport.</string>
-    <string name="sources_method_medicationcompliance">Therapietrouw is het aandeel geplande doses dat je als ingenomen hebt gemarkeerd, volgens het dosisoverzicht op je server. De ringkleuren (70 % en 40 %) zijn een eigen leeshulp van HealthLog, geen klinische drempel voor therapietrouw.</string>
+    <string name="sources_method_labreferenceranges" formatted="false">Als je een marker aanmaakt, vult HealthLog een gangbaar referentiebereik voor volwassenen in als beginpunt (bijvoorbeeld LDL ≤ 116 mg/dL volgens ESC/EAS 2019, HbA1c &lt; 5,7 % volgens ADA, eGFR ≥ 90 volgens KDIGO, algemene chemie volgens het ABIM-referentieoverzicht). Bereiken verschillen per lab, methode, geslacht en leeftijd. Vervang ze door de bereiken op je eigen rapport.</string>
+    <string name="sources_method_medicationcompliance" formatted="false">Therapietrouw is het aandeel geplande doses dat je als ingenomen hebt gemarkeerd, volgens het dosisoverzicht op je server. De ringkleuren (70 % en 40 %) zijn een eigen leeshulp van HealthLog, geen klinische drempel voor therapietrouw.</string>
     <string name="sources_method_mentalhealth">PHQ-9, GAD-7, WHO-5 en de Sleep Condition Indicator zijn gepubliceerde screeningsinstrumenten; HealthLog gebruikt de oorspronkelijke vragen en de grenswaarden uit de validatiestudies hieronder (PHQ-9/GAD-7-banden 5/10/15/20, WHO-5 ≤ 50, SCI ≤ 16). Een screeningsscore is geen diagnose. Die kan alleen een gekwalificeerde zorgverlener stellen.</string>
     <string name="sources_method_metricexplainer">De korte uitleg op elke metingpagina beschrijft wat de waarde is en hoe een typisch bereik voor volwassenen eruitziet. De typische bereiken komen uit de referenties hieronder; de spreiding tussen mensen is groot en je eigen basiswaarde telt meer dan een getal voor de bevolking.</string>
     <string name="sources_method_mood">Stemmingskaarten vergelijken je gemiddelde stemming op dagen met en zonder een tag of factor, op basis van je eigen registraties. Het gaat om verbanden, niet om oorzaken, en er wordt geen klinische schaal gebruikt.</string>

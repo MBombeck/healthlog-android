@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Written by port/strings.py from Localizable.xcstrings. Do not edit. -->
 <resources>
-    <string name="t_bbf3">%</string>
+    <string name="t_bbf3" formatted="false">%</string>
     <string name="t_entries_d15f">%1$s, %2$s entries</string>
     <string name="t_ee17">%1$s</string>
     <string name="t_024e">%1$s%%</string>
@@ -749,7 +749,7 @@
     <string name="t_insulin_delivery_c81c">Insulin delivery</string>
     <string name="t_insurance_number_ea2e">Insurance number</string>
     <string name="t_insurer_id_ik_a909">Insurer ID (IK)</string>
-    <string name="t_intake_rate_805b">Intake rate (%)</string>
+    <string name="t_intake_rate_805b" formatted="false">Intake rate (%)</string>
     <string name="t_integrations_0905">Integrations</string>
     <string name="t_irregular_rhythm_1d15">Irregular rhythm</string>
     <string name="t_irregular_rhythm_notification_7bb9">Irregular rhythm notification</string>
@@ -1931,7 +1931,7 @@
     <string name="t_biomarker_explainer_hs_crp_3c90">hs-CRP is a sensitive marker of inflammation in the body. Elevated values can indicate ongoing inflammatory activity.</string>
     <string name="biomarker_explainer_ldl">LDL cholesterol transports cholesterol to the tissues. Higher values are commonly associated with increased cardiovascular risk.</string>
     <string name="t_biomarker_explainer_lp_a_4365">Lipoprotein(a), Lp(a), is a largely inherited, lifelong risk factor and is usually measured once. It is typically reported in molar units (nmol/L).</string>
-    <string name="t_biomarker_explainer_omega_3_index_1311">The omega-3 index is the share of EPA+DHA in your red blood cells. A range of 8 to 12% is commonly cited as cardioprotective.</string>
+    <string name="t_biomarker_explainer_omega_3_index_1311" formatted="false">The omega-3 index is the share of EPA+DHA in your red blood cells. A range of 8 to 12% is commonly cited as cardioprotective.</string>
     <string name="biomarker_explainer_platelets">Platelets help your blood clot. Values outside the range can affect bleeding and clotting.</string>
     <string name="biomarker_explainer_potassium">Potassium is an electrolyte important for nerve and muscle function. Values outside the range can affect the heart and muscles.</string>
     <string name="biomarker_explainer_sodium">Sodium is an electrolyte that helps regulate fluid balance. Values outside the range can reflect hydration or kidney-related factors.</string>
@@ -2189,7 +2189,7 @@
     <string name="cycle_bbt_ovulation_estimated">Ovulation estimated</string>
     <string name="cycle_bbt_series">Basal body temperature</string>
     <string name="cycle_bbt_title">Basal body temperature</string>
-    <string name="cycle_bbt_value">%1$.2f °C</string>
+    <string name="cycle_bbt_value" formatted="false">%1$.2f °C</string>
     <string name="cycle_calendar_a11y_fertile">fertile window</string>
     <string name="cycle_calendar_a11y_intercourse">intercourse logged</string>
     <string name="cycle_calendar_a11y_ovulation">predicted ovulation</string>
@@ -2202,7 +2202,7 @@
     <string name="cycle_capture_bbt_excluded_hint">Exclude this reading from the temperature evaluation (e.g. fever or measured late).</string>
     <string name="cycle_capture_bbt_excluded_label">Reading disturbed</string>
     <string name="cycle_capture_bbt_label">Basal body temperature</string>
-    <string name="cycle_capture_bbt_value">%1$.2f °C</string>
+    <string name="cycle_capture_bbt_value" formatted="false">%1$.2f °C</string>
     <string name="cycle_capture_cervix_firmness_label">Firmness</string>
     <string name="cycle_capture_cervix_header">Cervix</string>
     <string name="cycle_capture_cervix_opening_label">Opening</string>
@@ -2501,12 +2501,12 @@
     <string name="dashboard_metric_title_weight">Weight</string>
     <string name="dashboard_metric_unit_bloodpressure">mmHg</string>
     <string name="dashboard_metric_unit_bmi">kg/m²</string>
-    <string name="dashboard_metric_unit_bodyfat">%</string>
+    <string name="dashboard_metric_unit_bodyfat" formatted="false">%</string>
     <string name="dashboard_metric_unit_bonemass">kg</string>
     <string name="dashboard_metric_unit_floors">floors</string>
     <string name="dashboard_metric_unit_glucose">mg/dL</string>
     <string name="dashboard_metric_unit_mood">/5</string>
-    <string name="dashboard_metric_unit_oxygensaturation">%</string>
+    <string name="dashboard_metric_unit_oxygensaturation" formatted="false">%</string>
     <string name="dashboard_metric_unit_pulse">bpm</string>
     <string name="dashboard_metric_unit_sleep">h</string>
     <string name="dashboard_metric_unit_steps">steps</string>
@@ -3515,10 +3515,10 @@
     <string name="insights_metric_heartratevariability_description">HRV is the tiny variation in time between consecutive heartbeats. Higher variability usually reflects a well-recovered, adaptable nervous system, while a sustained drop can signal fatigue, stress, or insufficient recovery.</string>
     <string name="insights_metric_leanbodymass_description">Lean body mass is your total weight minus body fat, meaning muscle, bone, organs, and water combined. Tracking it alongside weight shows whether changes come from muscle or from fat.</string>
     <string name="insights_metric_musclemass_description">Muscle mass is the estimated weight of the muscle in your body. More muscle supports strength, metabolism, and mobility, and it tends to need active effort to preserve as you age.</string>
-    <string name="insights_metric_oxygensaturation_description">SpO₂ is the percentage of your red blood cells carrying oxygen. Readings of 95 to 100% are normal at rest; values that stay below 90% warrant attention, though brief nightly dips are common.</string>
+    <string name="insights_metric_oxygensaturation_description" formatted="false">SpO₂ is the percentage of your red blood cells carrying oxygen. Readings of 95 to 100% are normal at rest; values that stay below 90% warrant attention, though brief nightly dips are common.</string>
     <string name="insights_metric_pulse_description">Your pulse is how many times your heart beats per minute. A spot reading reflects what you were doing in the moment. At rest it is typically 60 to 100 beats per minute, and it rises naturally with movement, stress, or caffeine.</string>
     <string name="insights_metric_pulsewavevelocity_description">Pulse wave velocity measures how fast the pressure wave from each heartbeat travels along your arteries. A faster wave indicates stiffer arteries, which is linked to higher cardiovascular risk.</string>
-    <string name="insights_metric_rangedelta_flat">±0%</string>
+    <string name="insights_metric_rangedelta_flat" formatted="false">±0%</string>
     <string name="insights_metric_rangedelta_prior_all">vs. earlier data</string>
     <string name="insights_metric_rangedelta_prior_day">vs. prior day</string>
     <string name="insights_metric_rangedelta_prior_month">vs. prior month</string>
@@ -3684,7 +3684,7 @@
     <string name="insights_subpage_explainer_moodtitle">Mood</string>
     <string name="insights_subpage_explainer_musclemassbody">Muscle mass is the estimated weight of the muscle in your body. More muscle supports strength, metabolism, and mobility, and it tends to need active effort to preserve as you age.</string>
     <string name="insights_subpage_explainer_musclemasstitle">Muscle mass</string>
-    <string name="insights_subpage_explainer_oxygensaturationbody">SpO₂ is the percentage of your red blood cells carrying oxygen. Readings of 95 to 100% are normal at rest; values that stay below 90% warrant attention, though brief nightly dips are common.</string>
+    <string name="insights_subpage_explainer_oxygensaturationbody" formatted="false">SpO₂ is the percentage of your red blood cells carrying oxygen. Readings of 95 to 100% are normal at rest; values that stay below 90% warrant attention, though brief nightly dips are common.</string>
     <string name="insights_subpage_explainer_oxygensaturationtitle">Oxygen saturation (SpO₂)</string>
     <string name="insights_subpage_explainer_pulsebody">Your pulse is how many times your heart beats per minute. A spot reading reflects what you were doing in the moment. At rest it is typically 60 to 100 beats per minute, and it rises naturally with movement, stress, or caffeine.</string>
     <string name="insights_subpage_explainer_pulsetitle">Pulse</string>
@@ -4594,7 +4594,7 @@
     <string name="med_phases_missed_hint">After this long past the window, the dose counts as missed.</string>
     <string name="med_phases_mode">Measured in</string>
     <string name="med_phases_mode_minutes">Minutes</string>
-    <string name="med_phases_mode_percent">% of window</string>
+    <string name="med_phases_mode_percent" formatted="false">% of window</string>
     <string name="med_phases_overdue">Overdue</string>
     <string name="med_phases_overdue_hint">A reminder that the dose is overdue, this long after the window ended.</string>
     <string name="med_phases_reset">Reset to defaults</string>
@@ -6818,7 +6818,7 @@
     <string name="t_sources_caveat_espie_2014_sci_2235">Validated in an online sample; ≤ 16 was associated with probable insomnia disorder.</string>
     <string name="t_sources_caveat_fda_2024_pulse_ox_fe94">Documents over-reading on darker skin; a single near-normal reading is not a clearance.</string>
     <string name="t_sources_caveat_frid_2016_injection_techn_e020">Insulin-focused recommendations; site rotation applies to all subcutaneous injections.</string>
-    <string name="t_sources_caveat_harris_2004_omega3_index_718a">Proposed risk zones (&lt; 4 %, 4 to 8 %, &gt; 8 %) from cohort data; not a treatment target.</string>
+    <string name="t_sources_caveat_harris_2004_omega3_index_718a" formatted="false">Proposed risk zones (&lt; 4 %, 4 to 8 %, &gt; 8 %) from cohort data; not a treatment target.</string>
     <string name="t_sources_caveat_hirshkowitz_2015_nsf_slee_62f5">Expert consensus: 7 to 9 h recommended for adults aged 18 to 64, 7 to 8 h for 65+.</string>
     <string name="t_sources_caveat_holick_2011_vitamin_d_b502">Defines sufficiency at ≥ 30 ng/mL; other bodies set 20 ng/mL. The ranges genuinely differ.</string>
     <string name="t_sources_caveat_icrp_89_reference_man_697a">Reference values for an idealised adult; individual variation is broad.</string>
@@ -6838,7 +6838,7 @@
     <string name="t_sources_caveat_roenneberg_2003_mctq_bc3d">Questionnaire-derived chronotype; HealthLog applies the same mid-sleep formula to tracked sleep.</string>
     <string name="t_sources_caveat_spitzer_2006_gad7_9d5e">Screening instrument; bands 5/10/15 indicate mild/moderate/severe symptoms, not a diagnosis.</string>
     <string name="t_sources_caveat_statpearls_map_9b69">The ~60 mmHg floor is an acute-care perfusion concept, not a consumer alarm.</string>
-    <string name="t_sources_caveat_statpearls_pulse_ox_ef64">Healthy room-air band; consumer optical SpO₂ is accurate to ±2 to 4 %, a single low reading is often artefact.</string>
+    <string name="t_sources_caveat_statpearls_pulse_ox_ef64" formatted="false">Healthy room-air band; consumer optical SpO₂ is accurate to ±2 to 4 %, a single low reading is often artefact.</string>
     <string name="t_sources_caveat_statpearls_pulse_pressure_4638">Educational physiology reference; pulse pressure is a discussion prompt, never a diagnosis.</string>
     <string name="t_sources_caveat_steps_saint_maurice_2020_e033">US adult cohort, observational; benefit keeps accumulating through ~12,000 steps/day.</string>
     <string name="t_sources_caveat_studenski_2011_gait_speed_bf4d">Pooled cohort analysis in older adults; gait speed is a population marker, not an individual verdict.</string>
@@ -6883,8 +6883,8 @@
     <string name="sources_method_illnessrecovery">During an episode your vitals are compared with your own baseline from the weeks before; the recovery gap is the number of days until they return to it. “Worth a closer look” flags a pattern in your data, not a clinical finding. Recurring symptoms belong with a clinician.</string>
     <string name="sources_method_injectionrotation">The suggested site is the one you used least recently within the rotation window. Rotating subcutaneous injection sites is standard injection-technique guidance to avoid lipohypertrophy; the product information asks for it as well.</string>
     <string name="sources_method_labbiomarker">Each explanation describes what the marker measures and which direction is usually worth discussing, following the references below. Whether your value is in range is decided by the reference interval printed on your own lab report, which HealthLog uses as given.</string>
-    <string name="sources_method_labreferenceranges">When you define a marker, HealthLog pre-fills a common adult reference range as a starting point (for example LDL ≤ 116 mg/dL from ESC/EAS 2019, HbA1c &lt; 5.7 % from ADA, eGFR ≥ 90 from KDIGO, general chemistry from the ABIM reference sheet). Ranges differ by laboratory, method, sex and age. Replace them with the ones on your report.</string>
-    <string name="sources_method_medicationcompliance">Compliance is the share of scheduled doses you marked as taken, from your server\'s dose ledger. The ring colors (70 % and 40 %) are HealthLog\'s own reading aid, not a clinical adherence threshold.</string>
+    <string name="sources_method_labreferenceranges" formatted="false">When you define a marker, HealthLog pre-fills a common adult reference range as a starting point (for example LDL ≤ 116 mg/dL from ESC/EAS 2019, HbA1c &lt; 5.7 % from ADA, eGFR ≥ 90 from KDIGO, general chemistry from the ABIM reference sheet). Ranges differ by laboratory, method, sex and age. Replace them with the ones on your report.</string>
+    <string name="sources_method_medicationcompliance" formatted="false">Compliance is the share of scheduled doses you marked as taken, from your server\'s dose ledger. The ring colors (70 % and 40 %) are HealthLog\'s own reading aid, not a clinical adherence threshold.</string>
     <string name="sources_method_mentalhealth">PHQ-9, GAD-7, WHO-5 and the Sleep Condition Indicator are published screening instruments; HealthLog uses their original items and the cut-offs from the validation papers below (PHQ-9/GAD-7 bands 5/10/15/20, WHO-5 ≤ 50, SCI ≤ 16). A screening score is not a diagnosis. Only a qualified professional can make one.</string>
     <string name="sources_method_metricexplainer">The short explanation on each metric page describes what the value is and what a typical adult range looks like. The typical ranges come from the references below; individual variation is wide and your own baseline matters more than a population number.</string>
     <string name="sources_method_mood">Mood cards compare your average mood on days with and without a tag or factor, from your own entries. They are associations, not causes, and use no clinical scale.</string>

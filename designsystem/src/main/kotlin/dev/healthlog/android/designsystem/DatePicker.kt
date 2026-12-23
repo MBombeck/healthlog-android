@@ -17,6 +17,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -282,6 +283,7 @@ private fun Wheel(values: List<String>, selected: Int, onSelect: (Int) -> Unit) 
     LaunchedEffect(state) {
         snapshotFlow { state.isScrollInProgress }.filter { !it }.collect { if (state.firstVisibleItemIndex != shown) select(state.firstVisibleItemIndex.coerceIn(values.indices)) }
     }
+    val middle by remember(state) { derivedStateOf { state.firstVisibleItemIndex } }
     Box(Modifier.width(72.dp).height(ROW * 5), contentAlignment = Alignment.Center) {
         Box(Modifier.fillMaxWidth().height(ROW).background(SystemColor.tertiarySystemFill, RoundedRectangle(HLRadius.sm)))
         LazyColumn(
@@ -300,7 +302,7 @@ private fun Wheel(values: List<String>, selected: Int, onSelect: (Int) -> Unit) 
         ) {
             items(values.size) { index ->
                 Box(Modifier.height(ROW), contentAlignment = Alignment.Center) {
-                    val distance = abs(index - state.firstVisibleItemIndex)
+                    val distance = abs(index - middle)
                     Text(values[index], font = Font.system(23.dp).monospacedDigit(), foregroundStyle = SystemColor.label.opacity(1f - 0.3f * distance.coerceAtMost(2)))
                 }
             }

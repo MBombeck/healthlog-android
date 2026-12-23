@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Written by port/strings.py from Localizable.xcstrings. Do not edit. -->
 <resources>
-    <string name="t_bbf3">%</string>
+    <string name="t_bbf3" formatted="false">%</string>
     <string name="t_entries_d15f">%1$s, %2$s Einträge</string>
     <string name="t_ee17">%1$s</string>
     <string name="t_024e">%1$s %%</string>
@@ -749,7 +749,7 @@
     <string name="t_insulin_delivery_c81c">Insulinabgabe</string>
     <string name="t_insurance_number_ea2e">Versicherungsnummer</string>
     <string name="t_insurer_id_ik_a909">IK-Nummer</string>
-    <string name="t_intake_rate_805b">Einnahme-Quote (%)</string>
+    <string name="t_intake_rate_805b" formatted="false">Einnahme-Quote (%)</string>
     <string name="t_integrations_0905">Integrationen</string>
     <string name="t_irregular_rhythm_1d15">Unregelmäßiger Rhythmus</string>
     <string name="t_irregular_rhythm_notification_7bb9">Hinweis auf unregelmäßigen Rhythmus</string>
@@ -1931,7 +1931,7 @@
     <string name="t_biomarker_explainer_hs_crp_3c90">hs-CRP ist ein empfindlicher Marker für Entzündungen im Körper. Erhöhte Werte können auf eine bestehende Entzündungsaktivität hinweisen.</string>
     <string name="biomarker_explainer_ldl">LDL-Cholesterin transportiert Cholesterin zu den Geweben. Höhere Werte gehen häufig mit einem erhöhten Herz-Kreislauf-Risiko einher.</string>
     <string name="t_biomarker_explainer_lp_a_4365">Lipoprotein(a), Lp(a), ist ein weitgehend vererbter, lebenslanger Risikofaktor und wird meist nur einmal gemessen. Üblicherweise in molaren Einheiten (nmol/L) angegeben.</string>
-    <string name="t_biomarker_explainer_omega_3_index_1311">Der Omega-3-Index ist der Anteil von EPA+DHA in den roten Blutkörperchen. Ein Bereich von 8 bis 12 % wird häufig als kardioprotektiv genannt.</string>
+    <string name="t_biomarker_explainer_omega_3_index_1311" formatted="false">Der Omega-3-Index ist der Anteil von EPA+DHA in den roten Blutkörperchen. Ein Bereich von 8 bis 12 % wird häufig als kardioprotektiv genannt.</string>
     <string name="biomarker_explainer_platelets">Thrombozyten sind für die Blutgerinnung wichtig. Werte außerhalb des Bereichs können Blutung und Gerinnung beeinflussen.</string>
     <string name="biomarker_explainer_potassium">Kalium ist ein Elektrolyt, der für Nerven- und Muskelfunktion wichtig ist. Werte außerhalb des Bereichs können Herz und Muskeln beeinflussen.</string>
     <string name="biomarker_explainer_sodium">Natrium ist ein Elektrolyt, der den Flüssigkeitshaushalt mitreguliert. Werte außerhalb des Bereichs können mit dem Flüssigkeitshaushalt oder den Nieren zusammenhängen.</string>
@@ -2189,7 +2189,7 @@
     <string name="cycle_bbt_ovulation_estimated">Eisprung geschätzt</string>
     <string name="cycle_bbt_series">Basaltemperatur</string>
     <string name="cycle_bbt_title">Basaltemperatur</string>
-    <string name="cycle_bbt_value">%1$.2f °C</string>
+    <string name="cycle_bbt_value" formatted="false">%1$.2f °C</string>
     <string name="cycle_calendar_a11y_fertile">fruchtbares Fenster</string>
     <string name="cycle_calendar_a11y_intercourse">Geschlechtsverkehr erfasst</string>
     <string name="cycle_calendar_a11y_ovulation">vorhergesagter Eisprung</string>
@@ -2202,7 +2202,7 @@
     <string name="cycle_capture_bbt_excluded_hint">Diese Messung von der Temperaturauswertung ausschließen (z. B. Fieber oder spät gemessen).</string>
     <string name="cycle_capture_bbt_excluded_label">Messung gestört</string>
     <string name="cycle_capture_bbt_label">Basaltemperatur</string>
-    <string name="cycle_capture_bbt_value">%1$.2f °C</string>
+    <string name="cycle_capture_bbt_value" formatted="false">%1$.2f °C</string>
     <string name="cycle_capture_cervix_firmness_label">Festigkeit</string>
     <string name="cycle_capture_cervix_header">Gebärmutterhals</string>
     <string name="cycle_capture_cervix_opening_label">Öffnung</string>
@@ -2501,12 +2501,12 @@
     <string name="dashboard_metric_title_weight">Gewicht</string>
     <string name="dashboard_metric_unit_bloodpressure">mmHg</string>
     <string name="dashboard_metric_unit_bmi">kg/m²</string>
-    <string name="dashboard_metric_unit_bodyfat">%</string>
+    <string name="dashboard_metric_unit_bodyfat" formatted="false">%</string>
     <string name="dashboard_metric_unit_bonemass">kg</string>
     <string name="dashboard_metric_unit_floors">Stockwerke</string>
     <string name="dashboard_metric_unit_glucose">mg/dL</string>
     <string name="dashboard_metric_unit_mood">/5</string>
-    <string name="dashboard_metric_unit_oxygensaturation">%</string>
+    <string name="dashboard_metric_unit_oxygensaturation" formatted="false">%</string>
     <string name="dashboard_metric_unit_pulse">bpm</string>
     <string name="dashboard_metric_unit_sleep">h</string>
     <string name="dashboard_metric_unit_steps">Schritte</string>
@@ -3515,10 +3515,10 @@
     <string name="insights_metric_heartratevariability_description">Die HRV ist die kleine Schwankung der Zeit zwischen aufeinanderfolgenden Herzschlägen. Eine höhere Variabilität spiegelt meist ein gut erholtes, anpassungsfähiges Nervensystem wider, ein anhaltender Rückgang kann auf Erschöpfung, Stress oder mangelnde Erholung hinweisen.</string>
     <string name="insights_metric_leanbodymass_description">Die Magermasse ist dein Gesamtgewicht abzüglich des Körperfetts, also Muskeln, Knochen, Organe und Wasser zusammen. Sie neben dem Gewicht zu verfolgen zeigt, ob Veränderungen aus Muskeln oder aus Fett stammen.</string>
     <string name="insights_metric_musclemass_description">Die Muskelmasse ist das geschätzte Gewicht der Muskeln in deinem Körper. Mehr Muskeln unterstützen Kraft, Stoffwechsel und Beweglichkeit und müssen mit zunehmendem Alter aktiv erhalten werden.</string>
-    <string name="insights_metric_oxygensaturation_description">Die SpO₂ ist der Prozentsatz der roten Blutkörperchen, die Sauerstoff transportieren. Werte von 95 bis 100 % sind in Ruhe normal; Werte, die dauerhaft unter 90 % liegen, verdienen Aufmerksamkeit, kurze nächtliche Abfälle sind jedoch häufig.</string>
+    <string name="insights_metric_oxygensaturation_description" formatted="false">Die SpO₂ ist der Prozentsatz der roten Blutkörperchen, die Sauerstoff transportieren. Werte von 95 bis 100 % sind in Ruhe normal; Werte, die dauerhaft unter 90 % liegen, verdienen Aufmerksamkeit, kurze nächtliche Abfälle sind jedoch häufig.</string>
     <string name="insights_metric_pulse_description">Der Puls gibt an, wie oft das Herz pro Minute schlägt. Eine Einzelmessung spiegelt den Moment wider. In Ruhe liegt er meist bei 60 bis 100 Schlägen pro Minute und steigt natürlicherweise bei Bewegung, Stress oder Koffein.</string>
     <string name="insights_metric_pulsewavevelocity_description">Die Pulswellengeschwindigkeit misst, wie schnell die Druckwelle jedes Herzschlags durch deine Arterien läuft. Eine schnellere Welle weist auf steifere Arterien hin, was mit einem höheren Herz-Kreislauf-Risiko verbunden ist.</string>
-    <string name="insights_metric_rangedelta_flat">±0 %</string>
+    <string name="insights_metric_rangedelta_flat" formatted="false">±0 %</string>
     <string name="insights_metric_rangedelta_prior_all">ggü. früheren Daten</string>
     <string name="insights_metric_rangedelta_prior_day">ggü. Vortag</string>
     <string name="insights_metric_rangedelta_prior_month">ggü. Vormonat</string>
@@ -3684,7 +3684,7 @@
     <string name="insights_subpage_explainer_moodtitle">Stimmung</string>
     <string name="insights_subpage_explainer_musclemassbody">Die Muskelmasse ist das geschätzte Gewicht der Muskeln in deinem Körper. Mehr Muskeln unterstützen Kraft, Stoffwechsel und Beweglichkeit und müssen mit zunehmendem Alter aktiv erhalten werden.</string>
     <string name="insights_subpage_explainer_musclemasstitle">Muskelmasse</string>
-    <string name="insights_subpage_explainer_oxygensaturationbody">Die SpO₂ ist der Prozentsatz der roten Blutkörperchen, die Sauerstoff transportieren. Werte von 95 bis 100 % sind in Ruhe normal; Werte, die dauerhaft unter 90 % liegen, verdienen Aufmerksamkeit, kurze nächtliche Abfälle sind jedoch häufig.</string>
+    <string name="insights_subpage_explainer_oxygensaturationbody" formatted="false">Die SpO₂ ist der Prozentsatz der roten Blutkörperchen, die Sauerstoff transportieren. Werte von 95 bis 100 % sind in Ruhe normal; Werte, die dauerhaft unter 90 % liegen, verdienen Aufmerksamkeit, kurze nächtliche Abfälle sind jedoch häufig.</string>
     <string name="insights_subpage_explainer_oxygensaturationtitle">Sauerstoffsättigung (SpO₂)</string>
     <string name="insights_subpage_explainer_pulsebody">Der Puls gibt an, wie oft das Herz pro Minute schlägt. Eine Einzelmessung spiegelt den Moment wider. In Ruhe liegt er meist bei 60 bis 100 Schlägen pro Minute und steigt natürlicherweise bei Bewegung, Stress oder Koffein.</string>
     <string name="insights_subpage_explainer_pulsetitle">Puls</string>
@@ -4594,7 +4594,7 @@
     <string name="med_phases_missed_hint">So lange nach dem Fenster zählt die Dosis als verpasst.</string>
     <string name="med_phases_mode">Angabe in</string>
     <string name="med_phases_mode_minutes">Minuten</string>
-    <string name="med_phases_mode_percent">% des Fensters</string>
+    <string name="med_phases_mode_percent" formatted="false">% des Fensters</string>
     <string name="med_phases_overdue">Überfällig</string>
     <string name="med_phases_overdue_hint">Erinnerung, dass die Dosis überfällig ist, so lange nach dem Ende des Fensters.</string>
     <string name="med_phases_reset">Auf Standard zurücksetzen</string>
@@ -6818,7 +6818,7 @@
     <string name="t_sources_caveat_espie_2014_sci_2235">In einer Online-Stichprobe validiert; ≤ 16 war mit wahrscheinlicher Insomnie assoziiert.</string>
     <string name="t_sources_caveat_fda_2024_pulse_ox_fe94">Belegt Überschätzung bei dunklerer Haut; ein einzelner fast-normaler Wert ist keine Entwarnung.</string>
     <string name="t_sources_caveat_frid_2016_injection_techn_e020">Insulin-bezogene Empfehlungen; die Stellenrotation gilt für alle subkutanen Injektionen.</string>
-    <string name="t_sources_caveat_harris_2004_omega3_index_718a">Vorgeschlagene Risikozonen (&lt; 4 %, 4 bis 8 %, &gt; 8 %) aus Kohortendaten; kein Behandlungsziel.</string>
+    <string name="t_sources_caveat_harris_2004_omega3_index_718a" formatted="false">Vorgeschlagene Risikozonen (&lt; 4 %, 4 bis 8 %, &gt; 8 %) aus Kohortendaten; kein Behandlungsziel.</string>
     <string name="t_sources_caveat_hirshkowitz_2015_nsf_slee_62f5">Expertenkonsens: 7 bis 9 h empfohlen für Erwachsene von 18 bis 64, 7 bis 8 h ab 65.</string>
     <string name="t_sources_caveat_holick_2011_vitamin_d_b502">Definiert ausreichende Versorgung ab ≥ 30 ng/mL; andere Gremien setzen 20 ng/mL. Die Bereiche unterscheiden sich tatsächlich.</string>
     <string name="t_sources_caveat_icrp_89_reference_man_697a">Referenzwerte für einen idealisierten Erwachsenen; große individuelle Streuung.</string>
@@ -6838,7 +6838,7 @@
     <string name="t_sources_caveat_roenneberg_2003_mctq_bc3d">Fragebogen-basierter Chronotyp; HealthLog wendet dieselbe Schlafmitte-Formel auf erfassten Schlaf an.</string>
     <string name="t_sources_caveat_spitzer_2006_gad7_9d5e">Screening-Instrument; die Bänder 5/10/15 zeigen leichte/mittlere/schwere Symptome an, keine Diagnose.</string>
     <string name="t_sources_caveat_statpearls_map_9b69">Die Untergrenze von etwa 60 mmHg ist ein Perfusionskonzept der Akutmedizin, kein Verbraucheralarm.</string>
-    <string name="t_sources_caveat_statpearls_pulse_ox_ef64">Gesundes Raumluft-Band; optische Verbraucher-SpO₂ ist auf ±2 bis 4 % genau, ein einzelner Tiefwert ist oft ein Artefakt.</string>
+    <string name="t_sources_caveat_statpearls_pulse_ox_ef64" formatted="false">Gesundes Raumluft-Band; optische Verbraucher-SpO₂ ist auf ±2 bis 4 % genau, ein einzelner Tiefwert ist oft ein Artefakt.</string>
     <string name="t_sources_caveat_statpearls_pulse_pressure_4638">Physiologische Lehrreferenz; der Pulsdruck ist ein Gesprächsanlass, nie eine Diagnose.</string>
     <string name="t_sources_caveat_steps_saint_maurice_2020_e033">US-Erwachsenenkohorte, beobachtend; der Nutzen steigt bis etwa 12.000 Schritte/Tag weiter.</string>
     <string name="t_sources_caveat_studenski_2011_gait_speed_bf4d">Gepoolte Kohortenanalyse bei älteren Erwachsenen; Gehgeschwindigkeit ist ein Bevölkerungsmarker, kein individuelles Urteil.</string>
@@ -6883,8 +6883,8 @@
     <string name="sources_method_illnessrecovery">Während einer Episode werden deine Vitalwerte mit deinem eigenen Ausgangswert aus den Wochen davor verglichen; die Erholungslücke ist die Zahl der Tage, bis sie dorthin zurückkehren. „Genauer hinsehen“ markiert ein Muster in deinen Daten, keinen klinischen Befund. Wiederkehrende Beschwerden gehören zu Ärztin oder Arzt.</string>
     <string name="sources_method_injectionrotation">Die vorgeschlagene Stelle ist die, die du im Rotationsfenster am längsten nicht genutzt hast. Der Wechsel subkutaner Injektionsstellen ist Standard der Injektionstechnik zur Vermeidung von Lipohypertrophie; auch die Produktinformation verlangt ihn.</string>
     <string name="sources_method_labbiomarker">Jede Erklärung beschreibt, was der Marker misst und welche Richtung üblicherweise besprechenswert ist, nach den Referenzen unten. Ob dein Wert im Bereich liegt, entscheidet das Referenzintervall auf deinem eigenen Laborbefund, das HealthLog unverändert übernimmt.</string>
-    <string name="sources_method_labreferenceranges">Wenn du einen Marker anlegst, füllt HealthLog einen gängigen Erwachsenen-Referenzbereich als Startwert vor (zum Beispiel LDL ≤ 116 mg/dL nach ESC/EAS 2019, HbA1c &lt; 5,7 % nach ADA, eGFR ≥ 90 nach KDIGO, allgemeine Chemie nach dem ABIM-Referenzblatt). Bereiche unterscheiden sich nach Labor, Methode, Geschlecht und Alter. Ersetze sie durch die auf deinem Befund.</string>
-    <string name="sources_method_medicationcompliance">Die Therapietreue ist der Anteil geplanter Dosen, die du als genommen markiert hast, aus dem Dosis-Ledger deines Servers. Die Ringfarben (70 % und 40 %) sind HealthLogs eigene Lesehilfe, keine klinische Adhärenz-Schwelle.</string>
+    <string name="sources_method_labreferenceranges" formatted="false">Wenn du einen Marker anlegst, füllt HealthLog einen gängigen Erwachsenen-Referenzbereich als Startwert vor (zum Beispiel LDL ≤ 116 mg/dL nach ESC/EAS 2019, HbA1c &lt; 5,7 % nach ADA, eGFR ≥ 90 nach KDIGO, allgemeine Chemie nach dem ABIM-Referenzblatt). Bereiche unterscheiden sich nach Labor, Methode, Geschlecht und Alter. Ersetze sie durch die auf deinem Befund.</string>
+    <string name="sources_method_medicationcompliance" formatted="false">Die Therapietreue ist der Anteil geplanter Dosen, die du als genommen markiert hast, aus dem Dosis-Ledger deines Servers. Die Ringfarben (70 % und 40 %) sind HealthLogs eigene Lesehilfe, keine klinische Adhärenz-Schwelle.</string>
     <string name="sources_method_mentalhealth">PHQ-9, GAD-7, WHO-5 und der Sleep Condition Indicator sind veröffentlichte Screening-Instrumente; HealthLog nutzt ihre Originalfragen und die Grenzwerte aus den unten genannten Validierungsstudien (PHQ-9/GAD-7-Bänder 5/10/15/20, WHO-5 ≤ 50, SCI ≤ 16). Ein Screening-Wert ist keine Diagnose. Die kann nur qualifiziertes Fachpersonal stellen.</string>
     <string name="sources_method_metricexplainer">Die kurze Erklärung auf jeder Metrik-Seite beschreibt, was der Wert ist und wie ein typischer Erwachsenen-Bereich aussieht. Die typischen Bereiche stammen aus den Referenzen unten; die individuelle Streuung ist groß, und dein eigener Ausgangswert zählt mehr als eine Bevölkerungszahl.</string>
     <string name="sources_method_mood">Stimmungskarten vergleichen deine durchschnittliche Stimmung an Tagen mit und ohne einen Tag oder Faktor, aus deinen eigenen Einträgen. Das sind Zusammenhänge, keine Ursachen, und es kommt keine klinische Skala zum Einsatz.</string>

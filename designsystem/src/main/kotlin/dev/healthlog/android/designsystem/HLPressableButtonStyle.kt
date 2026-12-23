@@ -31,6 +31,7 @@ class HLPressableButtonStyle(val hover: Hover = Hover.highlight) : ButtonStyle {
 
     // omitted: effect: a pointer over a tablet screen gets Android's own hover
 
+    @Suppress("ModifierFactoryExtensionFunction")
     @Composable
     override fun modifier(interactionSource: InteractionSource): Modifier {
         val isPressed by interactionSource.collectIsPressedAsState()

@@ -50,6 +50,10 @@ android {
         disable += setOf("GradleDependency", "NewerVersionAvailable", "AndroidGradlePluginVersion", "OldTargetApi")
         // Subviews keep the lower case names they have in Swift.
         disable += "ComposableNaming"
+        // The first parameter of a Swift initialiser stays the first here, also when it has a default.
+        disable += "ModifierParameter"
+        // The texts are those of the iOS catalogue, letter by letter.
+        disable += setOf("Typos", "TypographyDashes", "TypographyEllipsis", "TypographyFractions", "TypographyQuotes", "TypographyOther")
     }
 
     testOptions {

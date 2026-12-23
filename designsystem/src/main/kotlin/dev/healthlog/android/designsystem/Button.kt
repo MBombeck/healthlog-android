@@ -16,6 +16,7 @@ import androidx.compose.ui.semantics.Role
 
 /** `ButtonStyle`: what the label does while a finger is on it. The tap area stays where it is. */
 fun interface ButtonStyle {
+    @Suppress("ModifierFactoryExtensionFunction") // A style is a value that is passed on, it has no chain to extend.
     @Composable
     fun modifier(interactionSource: InteractionSource): Modifier
 }

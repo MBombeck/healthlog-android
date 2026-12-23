@@ -124,7 +124,9 @@ def build(ios):
                     resources += [(f"_{argument}", {"other": f"%{argument}$s"}) for argument in plurals[name]]
             for suffix, value in resources:
                 if isinstance(value, str):
-                    lines[language].append(f'    <string name="{name}{suffix}">{quote(value)}</string>')
+                    # A text without values is shown as it is; its percent sign is a percent sign.
+                    plain = ' formatted="false"' if "%" in value and not re.search(r"%\d+\$s", value) else ""
+                    lines[language].append(f'    <string name="{name}{suffix}"{plain}>{quote(value)}</string>')
                 else:
                     items = "".join(f'<item quantity="{q}">{quote(t)}</item>' for q, t in value.items())
                     lines[language].append(f'    <plurals name="{name}{suffix}">{items}</plurals>')

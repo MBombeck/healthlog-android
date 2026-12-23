@@ -32,6 +32,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 
 /**
@@ -59,7 +60,7 @@ fun <T> SegmentedPicker(
         if (selection in options) {
             Box(
                 Modifier
-                    .offset(x = lens)
+                    .offset { IntOffset(lens.roundToPx(), 0) }
                     .size(segment, 32.dp)
                     .padding(2.dp)
                     .hlShadow(ShadowToken(Color.Black.opacity(0.08), radius = 3.dp, x = 0.dp, y = 1.dp), Capsule)

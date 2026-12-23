@@ -1,0 +1,22 @@
+plugins {
+    alias(libs.plugins.android.library)
+    alias(libs.plugins.kotlin.serialization)
+    alias(libs.plugins.ksp)
+}
+
+android {
+    namespace = "dev.healthlog.android.data"
+}
+
+// Network, cache, outbox, repositories and stores.
+dependencies {
+    api(project(":core"))
+    implementation(libs.coroutines.android)
+    implementation(libs.okhttp)
+    implementation(libs.room.runtime)
+    implementation(libs.room.ktx)
+    ksp(libs.room.compiler)
+
+    testImplementation(project(":testing"))
+    kspTest(libs.room.compiler)
+}

@@ -8,6 +8,8 @@ HealthLog/Screens/Charts/*.swift
 HealthLog/Screens/Onboarding/*.swift
 HealthLog/Screens/Insights/InsightsMetric*.swift
 HealthLog/Screens/Insights/InsightsPageHead.swift
+HealthLog/Screens/Shared/ClockTimeText.swift
+HealthLog/Screens/Shared/RelatedRecordsSection.swift
 
 # Everything the screens are built from
 HealthLog/DesignSystem/*.swift

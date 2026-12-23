@@ -62,21 +62,28 @@ def type_into(field, text):
     time.sleep(1)
 
 
+def hide_keyboard():
+    """Back closes a keyboard, but without one it would leave the page."""
+    if "mInputShown=true" in adb("shell", "dumpsys", "input_method"):
+        adb("shell", "input", "keyevent", "KEYCODE_BACK")
+        time.sleep(1.5)
+
+
 def sign_in(address, email, password):
     tap(wait("onboarding.welcome.cta"))
     wait("onboarding.serverCustom")
     type_into(find("onboarding.serverCustom"), address)
-    # The keyboard may stand over the button.
-    adb("shell", "input", "keyevent", "KEYCODE_BACK")
+    # It may stand over the button.
+    hide_keyboard()
     tap(wait("onboarding.serverURLContinue"))
     tap(wait("onboarding.trustboundary.confirm"))
     if wait("onboarding.webLoginFallback", "onboarding.passwordLoginCTA").get("resource-id", "").endswith("webLoginFallback"):
         tap(find("onboarding.webLoginFallback"))
+        hide_keyboard()
     wait("onboarding.passwordLoginCTA")
     for index, text in enumerate((email, password)):
         type_into(fields()[index], text)
-        adb("shell", "input", "keyevent", "KEYCODE_BACK")
-        time.sleep(1)
+        hide_keyboard()
     tap(wait("onboarding.passwordLoginCTA"))
     wait("house")
 

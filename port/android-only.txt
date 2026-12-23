@@ -55,3 +55,4 @@ designsystem/src/main/**/Stepper.kt: Stepper
 designsystem/src/main/**/Text.kt: Text
 designsystem/src/main/**/TextField.kt: TextField and SecureField
 designsystem/src/main/**/ViewThatFits.kt: ViewThatFits
+designsystem/src/main/**/designsystem/SteadyDialog.kt: the window of a sheet, an alert and a menu, which outlives a change of the text size

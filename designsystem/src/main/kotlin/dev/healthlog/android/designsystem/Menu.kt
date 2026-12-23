@@ -65,7 +65,6 @@ import androidx.compose.ui.unit.IntRect
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.compose.ui.window.DialogWindowProvider
 import androidx.compose.ui.window.Popup
@@ -214,7 +213,7 @@ private fun LiftedMenu(place: Place, onDismiss: () -> Unit, menu: MenuContent.()
     val density = LocalDensity.current
     val above = with(density) { WindowInsets.statusBars.getTop(this) }
     val below = with(density) { WindowInsets.navigationBars.getBottom(this) }
-    Dialog(onDismiss, DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
+    SteadyDialog(onDismiss, DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
         val window = (LocalView.current.parent as? DialogWindowProvider)?.window
         SideEffect {
             window?.clearFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND)

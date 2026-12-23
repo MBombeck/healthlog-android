@@ -56,7 +56,6 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.Velocity
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.compose.ui.window.DialogWindowProvider
 import kotlin.math.abs
@@ -146,7 +145,7 @@ private fun SheetWindow(isClosing: Boolean, onClosed: () -> Unit, content: @Comp
     val isCover = host.size == HLSheetSize.Cover
     val canBePulled = !isCover && !isClosing && !travel.isLeaving
     SideEffect { host.topInset = if (isCover) statusBar else 0.dp }
-    Dialog(
+    SteadyDialog(
         onDismissRequest = { host.requestClose?.invoke() ?: if (host.interactiveDismissDisabled) Unit else host.dismiss() },
         properties = DialogProperties(dismissOnClickOutside = false, usePlatformDefaultWidth = false, decorFitsSystemWindows = false),
     ) {

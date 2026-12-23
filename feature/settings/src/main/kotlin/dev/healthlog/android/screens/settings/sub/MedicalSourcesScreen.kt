@@ -134,4 +134,6 @@ enum class MedicalSourcesGroup(override val rawValue: String) : RawRepresentable
 
 // omitted: isTabRoot: a tab of the side bar on a wide window, there is none here
 // omitted: icon: no card shows it, on iOS either
-// omitted: Group, learnSection, expandedMethods, toggle: MedicalSourcesGroup and the parts above
+// omitted: expandedMethods, toggle: MedicalSourcesGroup and the parts above
+// inlined: Group, learnSection: MedicalSourcesGroup and the parts above
+// omitted: HLTabHeader: the title of the page in a side bar; on a phone it is always pushed and the bar names it

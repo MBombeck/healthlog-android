@@ -41,4 +41,5 @@ fun ChartDetailStore.referenceLineMarks(units: UnitPreferences): HLChartReferenc
 /** "In range", so faint that the readings stay in front. */
 val MetricTargetBand.fill: Color
     get() = HLColor.statusOK.opacity(0.10)
-// omitted: marks: drawMarks above
+// inlined: marks: drawMarks above
+// omitted: t_lower_4e8b, t_upper_ada6: names of the values for Audio Graphs of iOS

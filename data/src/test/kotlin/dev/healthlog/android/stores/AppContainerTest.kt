@@ -7,14 +7,17 @@ import dev.healthlog.android.context
 import dev.healthlog.android.environment
 import dev.healthlog.android.keychain
 import dev.healthlog.android.models.IntakeStatus
+import dev.healthlog.android.models.MetricKind
 import dev.healthlog.android.repositories.OutboxStore
 import dev.healthlog.android.repositories.PlainOutboxPayloads
+import dev.healthlog.android.repositories.runOnce
 import dev.healthlog.android.services.InMemoryKeychain
 import dev.healthlog.android.services.KeychainKey
 import dev.healthlog.android.services.MfaMethod
 import dev.healthlog.android.services.OidcAuthOutcome
 import dev.healthlog.android.services.OidcAuthenticating
 import dev.healthlog.android.services.OidcPKCE
+import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.HLError
 import dev.healthlog.android.util.InMemoryUserDefaults
 import dev.healthlog.android.util.ProfileTimeZoneBox
@@ -67,6 +70,9 @@ class AppContainerTest {
     /** Set: the server takes no writes. */
     private var isDown = false
 
+    /** Set: the server refuses every write for good. */
+    private var refuses = false
+
     @Before
     fun useMain() {
         Dispatchers.setMain(main)
@@ -93,6 +99,8 @@ class AppContainerTest {
             path == "/api/medications/intake" && request.method == "GET" ->
                 Answer.data("""[{"id":"intake-$who","medicationId":"med-$who","scheduledAt":"2026-12-23T06:00:00.000Z","status":"pending"}]""")
             request.method == "POST" && isDown -> Answer(503)
+            request.method == "POST" && refuses && path.startsWith("/api/medications") -> Answer.refusal(422, "medications.intake.invalid")
+            path == "/api/auth/me/locale" -> Answer.data(request.body?.utf8().orEmpty())
             path == "/api/medications/intake" -> Answer.data(
                 """{"id":"intake-$who","medicationId":"med-$who","scheduledFor":"2026-12-23T06:00:00.000Z","takenAt":"2026-12-23T06:00:00.000Z","status":"taken"}""",
             )
@@ -192,6 +200,103 @@ class AppContainerTest {
         val late = server.requests.single { it.method == "POST" && it.url.encodedPath == "/api/medications/intake" }
         assertEquals("Bearer bearer-a", late.headers["Authorization"])
         assertTrue("intake-a" in late.body?.utf8().orEmpty())
+    }
+
+    /** As `LogoutCompletenessTests.swift`: whatever the container holds of an account is on the list. */
+    @Test
+    fun `every store of the container is on the list of the sign-out`() {
+        val container = container(keychain(server))
+        val held = AppContainer::class.java.declaredFields.filter { LogoutClearable::class.java.isAssignableFrom(it.type) }
+            .map { it.isAccessible = true; it.get(container) as LogoutClearable }
+        assertTrue("$held", held.size >= 12)
+        assertEquals(held.map { it.javaClass.simpleName }.sorted(), container.logoutClearables.map { it.javaClass.simpleName }.sorted())
+    }
+
+    @Test
+    fun `a dose the server refuses later is not gone without a word`() = onMain {
+        val container = container(keychain(server, signedIn = false))
+        container.start()
+        container.signIn("a")
+        container.loadEverything()
+        isDown = true
+        container.medicationsStore.mark("intake-a", IntakeStatus.taken)
+        waitUntil("it waits") { container.syncStateStore.pendingOutboxCount == 1 }
+        isDown = false
+        refuses = true
+        container.outboxReplay.runOnce()
+        waitUntil("the loss is told") { container.syncStateStore.showsFailedDrop }
+        assertEquals(SyncAttention.FailedWrites(1), container.syncStateStore.attention(HLClock.now()))
+        assertFalse(container.syncStateStore.showsDrainConfirmation)
+        assertTrue("told by the shell", container.outboxReplay.alreadyTakenNotifier != null)
+    }
+
+    @Test
+    fun `an account without a language gets the one of this device, once`() = onMain {
+        val container = container(keychain(server, signedIn = false))
+        container.signIn("a")
+        container.settingsStore.load()
+        assertEquals("en", container.settingsStore.profile?.locale)
+        container.settingsStore.load()
+        assertEquals(1, server.asked.count { it == "PUT /api/auth/me/locale" })
+        container.authStore.logout()
+        assertFalse(defaults.bool(SettingsStore.accountLanguageBackfillSettledKey))
+    }
+
+    @Test
+    fun `the formats of the account are there for every page, and go with it`() = onMain {
+        val answers = server.answer
+        server.answer = {
+            if (it.url.encodedPath == "/api/user/profile") {
+                Answer.data("""{"username":"user-a","locale":"de","timeFormat":"H12","dateFormat":"YMD"}""")
+            } else {
+                answers(it)
+            }
+        }
+        val container = container(keychain(server, signedIn = false))
+        container.signIn("a")
+        container.settingsStore.load()
+        assertEquals("H12", defaults.string("hl.settings.timeFormat"))
+        assertEquals("YMD", defaults.string("hl.settings.dateFormat"))
+        assertEquals("a language that is set stays", 0, server.asked.count { it == "PUT /api/auth/me/locale" })
+        container.authStore.logout()
+        assertEquals(null to null, defaults.string("hl.settings.timeFormat") to defaults.string("hl.settings.dateFormat"))
+    }
+
+    @Test
+    fun `a new install is dark, whatever the phone says`() {
+        assertEquals(AppearanceMode.dark, container(keychain(server)).settingsStore.appearance)
+        defaults.set("system", "hl.settings.appearance")
+        assertEquals(AppearanceMode.system, container(keychain(server)).settingsStore.appearance)
+    }
+
+    /** Only a server that resolves the consent itself is asked for an assessment: opening a page must not start work nobody agreed to. */
+    @Test
+    fun `an older server is not asked for an assessment`() = onMain {
+        val answers = server.answer
+        var reports = false
+        server.answer = {
+            when (it.url.encodedPath) {
+                "/api/auth/me" -> Answer.data(if (reports) """{"id":"user-a","ai":{"capabilities":{}}}""" else """{"id":"user-a"}""")
+                "/api/measurements/series" -> Answer.data("""{"kind":"bloodPressure","points":[],"stats":{"mean":0,"min":0,"max":0,"stdDev":0,"count":0}}""")
+                "/api/measurements" -> Answer.data("""{"measurements":[],"meta":{"total":0,"limit":400,"offset":0}}""")
+                else -> answers(it)
+            }
+        }
+        // One app for each: within one, the answer about the account is shared for a while.
+        suspend fun asked(): Boolean {
+            val container = container(keychain(server, signedIn = false))
+            container.signIn("a")
+            container.moduleGate.load()
+            server.requests.clear()
+            val store = container.makeChartDetailStore(MetricKind.bloodPressure)
+            store.load()
+            assertNull(store.error)
+            return server.asked.any { "blood-pressure-status" in it }
+        }
+        assertFalse(asked())
+        assertTrue("the readings are asked for all the same", server.asked.any { "measurements/series" in it })
+        reports = true
+        assertTrue(asked())
     }
 
     @Test

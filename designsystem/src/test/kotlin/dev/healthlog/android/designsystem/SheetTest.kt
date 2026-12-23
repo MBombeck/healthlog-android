@@ -1,16 +1,19 @@
 package dev.healthlog.android.designsystem
 
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.junit4.ComposeContentTestRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import dev.healthlog.android.testing.capture.CaptureVariant
 import dev.healthlog.android.testing.capture.CapturedScreen
@@ -22,6 +25,26 @@ import org.junit.Test
 /** A sheet under the finger: where it stands, when it goes, and that its caller hears of it. */
 class SheetTest(private val variant: CaptureVariant) : ScreenCapture(variant) {
     private var dismissals = 0
+
+    /** Somebody turns the text size up from the quick settings while a form is half filled. */
+    @Test
+    fun `a larger text does not empty the form in a sheet`() {
+        assumeTrue(variant == CaptureVariant.germanLight)
+        var density by mutableStateOf(Density(3f, 1f))
+        var opened = 0
+        val screen = capture("sheet-test-density", before = {
+            runOnIdle { density = Density(3f, 1.3f) }
+            waitForIdle()
+        }) {
+            CompositionLocalProvider(LocalDensity provides density) {
+                Sheet(true, {}) {
+                    val number = remember { ++opened }
+                    HLSheetScaffold("Titel") { Text("Formular $number") }
+                }
+            }
+        }
+        assertEquals(listOf("Formular 1"), screen.texts.map { it.text }.filter { "Formular" in it })
+    }
 
     /** The top of the sheet's title bar after [gesture], and how often the sheet was dismissed. */
     private fun run(size: HLSheetSize, isDirty: Boolean = false, gesture: ComposeContentTestRule.() -> Unit): Pair<Double?, Int> =
@@ -54,8 +77,8 @@ class SheetTest(private val variant: CaptureVariant) : ScreenCapture(variant) {
     }
 
     @Test
-    fun `a form stands eight points under the status bar, a picker at half height`() {
-        assertEquals(CaptureVariant.TOP_INSET + 8.0 to 0, run(HLSheetSize.Form) {})
+    fun `a form stands right under the status bar, a picker at half height`() {
+        assertEquals(CaptureVariant.TOP_INSET.toDouble() to 0, run(HLSheetSize.Form) {})
     }
 
     @Test
@@ -65,7 +88,7 @@ class SheetTest(private val variant: CaptureVariant) : ScreenCapture(variant) {
 
     @Test
     fun `a pull up raises a sheet with two heights`() {
-        assertEquals(CaptureVariant.TOP_INSET + 8.0 to 0, run(HLSheetSize.Standard) { drag(-300f) })
+        assertEquals(CaptureVariant.TOP_INSET.toDouble() to 0, run(HLSheetSize.Standard) { drag(-300f) })
     }
 
     @Test
@@ -85,7 +108,7 @@ class SheetTest(private val variant: CaptureVariant) : ScreenCapture(variant) {
 
     @Test
     fun `unsaved input holds the sheet against a pull`() {
-        assertEquals(CaptureVariant.TOP_INSET + 8.0 to 0, run(HLSheetSize.Form, isDirty = true) { drag(700f) })
+        assertEquals(CaptureVariant.TOP_INSET.toDouble() to 0, run(HLSheetSize.Form, isDirty = true) { drag(700f) })
     }
 
     @Test

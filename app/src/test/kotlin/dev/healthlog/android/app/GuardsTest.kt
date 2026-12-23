@@ -23,8 +23,15 @@ class GuardsTest {
 
     /** Enums that may throw on a new value, each with its reason. */
     private val mayThrow = mapOf(
-        "Kind" to "ChartContextMedicationMark: a mark of a kind nobody can draw drops alone, as on iOS",
-        "Phase" to "ChartContextCyclePhase: the same",
+        "dev.healthlog.android.models.ChartContextMedicationMark.Kind" to "a mark of a kind nobody can draw drops alone, as on iOS",
+        "dev.healthlog.android.models.ChartContextCyclePhase.Phase" to "the same",
+        "dev.healthlog.android.models.RelatedLink.Kind" to "RelatedLinks leaves out a link of a kind it does not know",
+        "dev.healthlog.android.models.GlucoseContext" to "MeasurementDTO reads it by hand and keeps the row without it",
+        "dev.healthlog.android.models.MetricKind" to "names a request and a row of the app's own cache, the server never fills it",
+        "dev.healthlog.android.models.MeasurementSource" to "the same",
+        "dev.healthlog.android.models.InjectionSite" to "the wire carries it as text; this is the form of the app's own cache",
+        "dev.healthlog.android.models.Weekday" to "the wire carries the days as text and skips a number that is no day; this is the form of the app's own cache",
+        "dev.healthlog.android.widgetshared.MedicationIntakeOutcome" to "stands in the app's own ledger only",
     )
 
     @Test
@@ -32,8 +39,11 @@ class GuardsTest {
         assertEquals(emptyList<String>(), storesWithoutLogout(classes, LogoutClearable::class.java, survivesLogout))
 
     @Test
-    fun `tolerant, no enum from the server throws on a new value`() =
-        assertEquals(emptyList<String>(), intolerantEnums(classes).filter { it.substringAfterLast(' ') !in mayThrow })
+    fun `tolerant, no enum from the server throws on a new value`() {
+        val found = intolerantEnums(classes)
+        assertEquals(emptyList<String>(), found.filter { it.substringAfterLast(' ') !in mayThrow })
+        assertEquals("exempt, but tolerant or gone", emptySet<String>(), mayThrow.keys - found.map { it.substringAfterLast(' ') }.toSet())
+    }
 
     @Test
     fun `the guards see the classes of all modules`() {
@@ -42,10 +52,26 @@ class GuardsTest {
         assertTrue("$names", LogoutClearable::class.java.name in names)
     }
 
-    /** The chart on the whole screen lets the phone turn. A new activity would close it in that moment. */
+    /**
+     * The chart on the whole screen lets the phone turn, and the phone goes dark
+     * at sunset. A new activity would close what is open in that moment and
+     * forget what was typed.
+     */
     @Test
-    fun `turning the phone keeps the open page`() {
+    fun `nothing the phone changes on its own closes the open page`() {
         val handled = Regex("configChanges=\"([^\"]+)\"").find(File("src/main/AndroidManifest.xml").readText())?.groupValues?.get(1).orEmpty().split("|")
-        assertTrue("$handled", handled.containsAll(listOf("orientation", "screenSize", "smallestScreenSize", "screenLayout")))
+        val changes = listOf(
+            "orientation", "screenSize", "smallestScreenSize", "screenLayout", "keyboard", "keyboardHidden", "navigation",
+            "uiMode", "fontScale", "density", "locale", "layoutDirection", "fontWeightAdjustment",
+        )
+        assertEquals("missing in configChanges", emptyList<String>(), changes - handled.toSet())
+    }
+
+    /** `PrivacyCoverPolicy`: the phone always covers the app in the overview. */
+    @Test
+    fun `the overview of the running apps shows nothing`() {
+        val activity = File("src/main/kotlin/dev/healthlog/android/app/MainActivity.kt").readText()
+        assertTrue("from Android 13 on", "setRecentsScreenshotEnabled(false)" in activity)
+        assertTrue("before that", "addFlags(WindowManager.LayoutParams.FLAG_SECURE)" in activity)
     }
 }

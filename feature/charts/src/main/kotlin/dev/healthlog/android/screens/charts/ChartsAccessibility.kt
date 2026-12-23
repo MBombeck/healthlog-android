@@ -64,6 +64,7 @@ object ChartsAccessibility {
     fun chartSummary(stats: SeriesStats, unit: String): String =
         localized("chart.a11y.summary", spoken(stats.mean), unit, spoken(stats.min), spoken(stats.max))
 
-    // omitted: chartTitle, makeYAxis: one line each, above
+    // omitted: makeYAxis: one line each, above
+    // inlined: chartTitle: one line each, above
     // omitted: selectedPointAnnouncement: no view of iOS 1.7.0 calls it, the scrub speaks HLScrubCallout.spokenText
 }

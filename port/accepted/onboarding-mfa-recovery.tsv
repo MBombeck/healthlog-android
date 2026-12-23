@@ -1,0 +1,74 @@
+# englishDark
+20 144 236 26	role=staticText label=Two-factor verification
+20 178 362 42	role=staticText label=Enter one of the recovery codes you saved when you set up two-factor authentication.
+32 253 85 14	role=staticText label=Recovery code
+44 283 314 24	id=mfa.codeField role=textField label=Recovery code actionable=True
+20 351 362 44	id=mfa.recoveryToggle role=button label=Use an authenticator code instead actionable=True
+16 411 370 56	id=mfa.verifyCTA role=button label=Verify actionable=True
+146 90 109 20	role=staticText label=Verify it's you heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Close actionable=True
+20 144 236 26	text=Two-factor verification lines=1
+20 178 362 42	text=Enter one of the recovery codes you saved when you set up two-factor authentication. lines=2
+32 253 85 14	text=Recovery code lines=1
+44 283 314 24	lines=1
+20 364 244 18	text=Use an authenticator code instead lines=1
+174 427 54 24	text=Verify lines=1
+174 427 0 0	text=Verify
+174 427 0 0	text=Verify
+146 90 109 20	text=Verify it's you lines=1
+# germanLargestFont
+20 144 362 86	role=staticText label=Bestätigung in zwei Schritten
+20 238 362 223	role=staticText label=Gib einen der Wiederherstellungscodes ein, die du beim Einrichten der Zwei-Faktor-Authentifizierung gespeichert hast.
+32 493 251 29	role=staticText label=Wiederherstellungscode
+44 538 314 41	id=mfa.codeField role=textField label=Wiederherstellungscode actionable=True
+20 623 362 104	id=mfa.recoveryToggle role=button label=Stattdessen einen Authenticator-Code verwenden actionable=True
+16 743 370 56	id=mfa.verifyCTA role=button label=Bestätigen actionable=True
+124 90 153 20	role=staticText label=Identität bestätigen heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Schließen actionable=True
+20 144 362 86	text=Bestätigung in zwei Schritten lines=2
+20 238 362 223	text=Gib einen der Wiederherstellungscodes ein, die du beim Einrichten der Zwei-Faktor-Authentifizierung gespeichert hast. lines=6
+32 493 251 29	text=Wiederherstellungscode lines=1
+44 538 314 41	lines=1
+20 623 362 104	text=Stattdessen einen Authenticator-Code verwenden lines=3
+118 751 165 41	text=Bestätigen lines=1
+118 751 0 0	text=Bestätigen
+118 751 0 0	text=a a
+118 751 0 0	text=aa
+118 751 0 0	text=Bestätigen
+124 90 153 20	text=Identität bestätigen lines=1
+# germanLight
+20 144 300 26	role=staticText label=Bestätigung in zwei Schritten
+20 178 362 86	role=staticText label=Gib einen der Wiederherstellungscodes ein, die du beim Einrichten der Zwei-Faktor-Authentifizierung gespeichert hast.
+32 297 137 14	role=staticText label=Wiederherstellungscode
+44 327 314 24	id=mfa.codeField role=textField label=Wiederherstellungscode actionable=True
+20 395 362 44	id=mfa.recoveryToggle role=button label=Stattdessen einen Authenticator-Code verwenden actionable=True
+16 455 370 56	id=mfa.verifyCTA role=button label=Bestätigen actionable=True
+124 90 153 20	role=staticText label=Identität bestätigen heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Schließen actionable=True
+20 144 300 26	text=Bestätigung in zwei Schritten lines=1
+20 178 362 86	text=Gib einen der Wiederherstellungscodes ein, die du beim Einrichten der Zwei-Faktor-Authentifizierung gespeichert hast. lines=4
+32 297 137 14	text=Wiederherstellungscode lines=1
+44 327 314 24	lines=1
+20 408 359 18	text=Stattdessen einen Authenticator-Code verwenden lines=1
+151 471 100 24	text=Bestätigen lines=1
+151 471 0 0	text=Bestätigen
+151 471 0 0	text=Bestätigen
+124 90 153 20	text=Identität bestätigen lines=1
+# koreanLight
+20 144 101 33	role=staticText label=2단계 인증
+20 185 362 47	role=staticText label=2단계 인증을 설정할 때 저장한 복구 코드 중 하나를 입력하세요.
+32 264 48 18	role=staticText label=복구 코드
+44 298 314 24	id=mfa.codeField role=textField label=복구 코드 actionable=True
+20 365 362 44	id=mfa.recoveryToggle role=button label=인증 앱 코드 사용 actionable=True
+16 425 370 56	id=mfa.verifyCTA role=button label=확인 actionable=True
+168 88 67 25	role=staticText label=본인 확인 heading=True
+16 78 44 44	id=hl.sheet.close role=button label=닫기 actionable=True
+20 144 101 33	text=2단계 인증 lines=1
+20 185 362 47	text=2단계 인증을 설정할 때 저장한 복구 코드 중 하나를 입력하세요. lines=2
+32 264 48 18	text=복구 코드 lines=1
+44 298 314 24	lines=1
+20 376 108 22	text=인증 앱 코드 사용 lines=1
+182 439 37 30	text=확인 lines=1
+182 439 0 0	text=확인
+182 439 0 0	text=확인
+168 88 67 25	text=본인 확인 lines=1

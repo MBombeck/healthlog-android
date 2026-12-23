@@ -15,9 +15,11 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.sp
+import dev.healthlog.android.stores.SyncStateReading
 
 /** `\.isEnabled`: `.disabled(true)` on a container reaches every control in it. */
 val LocalIsEnabled = compositionLocalOf { true }
@@ -37,11 +39,15 @@ val LocalDynamicTypeSize = compositionLocalOf { DynamicTypeSize.large }
 /** `\.accessibilityReduceMotion`: "Remove animations" in the Android settings. */
 val LocalAccessibilityReduceMotion = compositionLocalOf { false }
 
+/** `@Environment(SyncStateStore.self)`. Null where no app stands behind the page: then nothing is synced and nothing is said about it. */
+val LocalSyncState = staticCompositionLocalOf<SyncStateReading?> { null }
+
 /** `\.accessibilityReduceTransparency`. Android has no such setting; devices without blur get the same opaque surface. */
 val LocalAccessibilityReduceTransparency = compositionLocalOf { false }
 
+/** [preferredColorScheme] is `.preferredColorScheme(_:)`: null follows the phone. */
 @Composable
-fun HLEnvironment(content: @Composable () -> Unit) {
+fun HLEnvironment(preferredColorScheme: ColorScheme? = null, content: @Composable () -> Unit) {
     val resolver = LocalContext.current.contentResolver
     var reduceMotion by remember { mutableStateOf(resolver.removesAnimations()) }
     DisposableEffect(resolver) {
@@ -54,7 +60,7 @@ fun HLEnvironment(content: @Composable () -> Unit) {
         onDispose { resolver.unregisterContentObserver(observer) }
     }
     // Before the content below is composed, so it never sees the other scheme's colours.
-    val colorScheme = if (isSystemInDarkTheme()) ColorScheme.dark else ColorScheme.light
+    val colorScheme = preferredColorScheme ?: if (isSystemInDarkTheme()) ColorScheme.dark else ColorScheme.light
     if (HLAppearance.colorScheme != colorScheme) HLAppearance.colorScheme = colorScheme
     CompositionLocalProvider(
         LocalOverscrollFactory provides rememberRubberBandOverscrollFactory(),

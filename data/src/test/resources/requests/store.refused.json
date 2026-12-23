@@ -242,45 +242,6 @@
         "X-Device-Id" : "device-1"
       },
       "method" : "GET",
-      "path" : "/api/medications/med-1/compliance",
-      "query" : [
-
-      ],
-      "response" : {
-        "applicable" : false,
-        "compliance7" : {
-          "missed" : 0,
-          "rate" : 0,
-          "skipped" : 0,
-          "streak" : 0,
-          "taken" : 0,
-          "totalExpected" : 0
-        },
-        "compliance30" : {
-          "missed" : 0,
-          "rate" : 0,
-          "skipped" : 0,
-          "streak" : 0,
-          "taken" : 0,
-          "totalExpected" : 0
-        },
-        "dailyCompliance" : {
-
-        },
-        "notApplicableReason" : "INTAKE_NOT_TRACKED"
-      },
-      "status" : 200
-    },
-    {
-      "body" : null,
-      "headers" : {
-        "Accept" : "application/json",
-        "Accept-Language" : "en",
-        "Authorization" : "Bearer bearer-1",
-        "X-Client-Type" : "native",
-        "X-Device-Id" : "device-1"
-      },
-      "method" : "GET",
       "path" : "/api/medications/med-2/compliance",
       "query" : [
 
@@ -321,6 +282,45 @@
       },
       "method" : "GET",
       "path" : "/api/medications/med-3/compliance",
+      "query" : [
+
+      ],
+      "response" : {
+        "applicable" : false,
+        "compliance7" : {
+          "missed" : 0,
+          "rate" : 0,
+          "skipped" : 0,
+          "streak" : 0,
+          "taken" : 0,
+          "totalExpected" : 0
+        },
+        "compliance30" : {
+          "missed" : 0,
+          "rate" : 0,
+          "skipped" : 0,
+          "streak" : 0,
+          "taken" : 0,
+          "totalExpected" : 0
+        },
+        "dailyCompliance" : {
+
+        },
+        "notApplicableReason" : "INTAKE_NOT_TRACKED"
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/medications/med-1/compliance",
       "query" : [
 
       ],
@@ -430,7 +430,7 @@
     }
   ],
   "flow" : "store.refused",
-  "moment" : "2026-12-23T12:07:27Z",
+  "moment" : "2026-12-23T18:00:00Z",
   "said" : [
     "failed, server 422 medications.intake.invalid",
     "after|taken|server 422 medications.intake.invalid",

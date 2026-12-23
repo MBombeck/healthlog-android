@@ -1,0 +1,52 @@
+# englishDark
+32 136 338 44	id=settings.hub.account role=button actionable=True
+32 136 338 44	role=staticText label=Account, Profile, passkeys
+32 196 338 44	id=settings.hub.notifications role=button actionable=True
+32 196 338 44	role=staticText label=Notifications, Reminders, channels, delivery
+32 256 338 44	id=settings.hub.dashboard role=button actionable=True
+32 256 338 44	role=staticText label=Appearance, Tiles, rings, Insights layout
+32 316 338 44	id=settings.hub.integrations role=button actionable=True
+32 316 338 44	role=staticText label=Integrations, Health Connect, Withings, WHOOP, Oura
+32 376 338 44	id=settings.hub.mcp role=button actionable=True
+32 376 338 44	role=staticText label=MCP connector, Connected assistants, tokens
+32 436 338 44	id=settings.hub.apiTokens role=button actionable=True
+32 436 338 44	role=staticText label=API tokens, See and revoke API access
+32 496 338 44	id=settings.hub.sources role=button actionable=True
+32 496 338 44	role=staticText label=Source priority, Which source wins per metric
+32 556 338 44	id=settings.hub.ai role=button actionable=True
+32 556 338 44	role=staticText label=Assistant, Coach, trend hints, AI provider
+32 616 338 44	id=settings.hub.export role=button actionable=True
+32 616 338 44	role=staticText label=Export, Full backup, CSV per area
+32 676 338 44	id=settings.hub.healthScore role=button actionable=True
+32 676 338 44	role=staticText label=Health score, Which pillars count
+32 736 338 44	id=settings.hub.modules role=button actionable=True
+32 736 338 44	role=staticText label=Modules, Which features are on
+32 796 338 44	id=settings.hub.about role=button actionable=True
+32 796 338 44	role=staticText label=About this app, Version, privacy policy, docs
+168 74 65 20	role=staticText label=Settings heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+70 141 59 18	text=Account lines=1
+70 161 95 14	text=Profile, passkeys lines=1
+70 201 89 18	text=Notifications lines=1
+70 221 169 14	text=Reminders, channels, delivery lines=1
+70 261 86 18	text=Appearance lines=1
+70 281 150 14	text=Tiles, rings, Insights layout lines=1
+70 321 84 18	text=Integrations lines=1
+70 341 231 14	text=Health Connect, Withings, WHOOP, Oura lines=1
+70 381 109 18	text=MCP connector lines=1
+70 401 165 14	text=Connected assistants, tokens lines=1
+70 441 75 18	text=API tokens lines=1
+70 461 153 14	text=See and revoke API access lines=1
+70 501 105 18	text=Source priority lines=1
+70 521 168 14	text=Which source wins per metric lines=1
+70 561 65 18	text=Assistant lines=1
+70 581 172 14	text=Coach, trend hints, AI provider lines=1
+70 621 46 18	text=Export lines=1
+70 641 147 14	text=Full backup, CSV per area lines=1
+70 681 89 18	text=Health score lines=1
+70 701 108 14	text=Which pillars count lines=1
+70 741 61 18	text=Modules lines=1
+70 761 125 14	text=Which features are on lines=1
+70 801 102 18	text=About this app lines=1
+70 821 162 14	text=Version, privacy policy, docs lines=1
+168 74 65 20	text=Settings lines=1

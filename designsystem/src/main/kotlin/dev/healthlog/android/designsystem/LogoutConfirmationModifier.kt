@@ -87,4 +87,5 @@ fun HlLogoutConfirmation(state: LogoutConfirmationState, perform: suspend () -> 
     action = { LogoutConfirmation.confirm(state, perform) },
 )
 
-// omitted: LogoutConfirmationModifier, logout: the composable above, it wraps nothing
+// omitted: logout: the composable above, it wraps nothing
+// inlined: LogoutConfirmationModifier: the composable above, it wraps nothing

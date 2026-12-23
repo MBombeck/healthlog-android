@@ -14,7 +14,8 @@ import androidx.compose.ui.unit.dp
 /** The name the lists use for [HLLoadPhase]. */
 typealias HLAsyncListPhase = HLLoadPhase
 
-// omitted: HLAsyncListStyle, insetGrouped, plain, listStyle, styledList, rootList: a list is drawn by HLForm, in its one style
+// omitted: HLAsyncListStyle, insetGrouped, plain, listStyle, styledList: a list is drawn by HLForm, in its one style
+// inlined: rootList: a list is drawn by HLForm, in its one style
 // omitted: rootContainerKind: guards a test of the iOS list
 // omitted: refresh, loading, phase, content, empty: parameters below
 

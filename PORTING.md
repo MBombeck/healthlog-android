@@ -9,7 +9,7 @@ The Kotlin below is not typed into this page. It is cut out of `testing/src/test
 1. **One Swift file becomes one Kotlin file** with the same name in the matching folder. `MedicationsStore+CRUD.swift` becomes `MedicationsStore+CRUD.kt`. Types, functions, properties and enum cases keep their names, spelling and order, enum cases also keep their lower case.
 2. **Transfer, do not improve.** No renaming, no merging, no shortcut, no "while I am here". Later iOS changes are applied to this code by position. That works only while both sides look alike.
 3. **Read the Swift comments.** They hold the reasons. Carry over the ones that explain behaviour, short, in English.
-4. **Nothing disappears silently.** What a Kotlin file leaves out gets a line `// omitted: name: reason`. `port-drift` compares the declared names and the facts of the file, also the private ones: identifiers, texts, paths, curves with their numbers, feedback, sheets, menus and states. It fails otherwise and prints the name to write.
+4. **Nothing disappears silently.** What a Kotlin file leaves out gets a line `// omitted: name: reason`. What is here under another name or in another place gets `// inlined: name: where`. The two are not the same: `omitted` takes the body of that name out of the comparison, `inlined` only excuses the name, and every fact in the body still has to be found. `port-drift` compares the declared names and the facts of the file, also the private ones: identifiers, texts, paths, curves with their numbers, sizes, the building blocks a view is made of, and feedback, sheets, menus and states by their number. It fails otherwise and prints the name to write.
 5. **Where Android has to differ,** write the reason next to the code and in the note column of `port/map.tsv`.
 6. **No Material components, no Apple fonts, no SF Symbols,** no library that contains them. `port/forbidden.py` checks it. Foundation draws everything.
 
@@ -21,6 +21,10 @@ python3 port/portmap.py --ios <checkout> check
 ```
 
 `port/scope.txt` names every Swift file of the app: with a row now, or later with a package. A file it does not know is an error.
+
+`done` on a file whose Swift changed needs a change in its Kotlin files, counted against `main`. If the change means nothing here, say so: `done --unchanged "reason" <file>`, and the reason goes into the note. `check --base <ref>` finds a row that was settled without either.
+
+A Kotlin file without a row is an error too: it has no counterpart in Swift only if `port/android-only.txt` says why.
 
 A row is `open`, `ported`, `adapter` (same interface, written for Android), `deferred` (a later package) or `dropped` (no counterpart). The last three need a reason. `<checkout>` is the iOS repository at the commit in `port/ios-ref`.
 
@@ -531,6 +535,8 @@ private fun AddMedicationSheetState.scheduleSection() = HLCard {
 | `.refreshable`, `.hlPullToRefresh` | `HlPullToRefresh(…) { … }` |
 | `Chart` with `.hlChartAxes` | `HLChart(…) { proxy -> … }`, see Charts |
 
+Glass needs something behind it: a page, a sheet and the shell are an `HLGlassScope`, and what scrolls under the bars is inside its `HLGlassContent`. `HLNavigationPage`, `HLSheetScaffold` and the shell do that. Glass without it would be plain grey, and a capture fails. `HLSyncStatusFooter` and `HlPullToRefresh` read `LocalSyncState`, as iOS reads the environment.
+
 A view modifier that wraps its content (`.hlPeriodBar`, `.hlConfirmBar`, `.hlBottomBar`) is a composable with an upper case first letter: `HlPeriodBar(…) { … }`.
 
 ## Environment
@@ -795,12 +801,14 @@ fun HLValueText(value: Double, unit: String, modifier: Modifier = Modifier) {
 
 Everything a person reads goes through `LocaleFormats`: `HLNumberFormat` for numbers, a skeleton for dates (`dMMM`, `jm`), never a pattern such as `dd.MM.`. The language decides more than the separator: Spanish, Italian and Polish write "1234" but "12.345", Mexican Spanish writes "1,234". `java.text` and Android's older `NumberFormat` get that wrong. `IcuFormats` uses ICU's `NumberFormatter`, as iOS does, and is active in the app and in every capture. `port/vectors` holds more than a thousand numbers in eleven languages, computed by the Swift code; `IcuFormatsTest` compares.
 
+The language of a clock is `DeviceLocale.current`, not `Locale.getDefault()`: the phone has its own switch for 24 hours, and iOS puts it into the locale.
+
 A date for the server is `iso8601(instant)`: whole seconds, as `JSONEncoder` writes them. `Instant.toString()` adds the milliseconds.
 
 ## Texts, symbols, fonts
 
 - **Texts** come from the iOS string catalogue as Android resources in `:designsystem`. The name of a key: `python3 port/portmap.py string-name "Archive medication?"` prints `t_archive_medication_f9ec`; dotted keys only change the dots, `med.add.title` is `med_add_title`. Screens write `stringResource(R.string.med_add_title)`, `:core` and `:data` write `localized("med.add.title")`. Never type a translation.
-- **Symbols** keep their Apple name in the code, as a key: `systemImage` returns `"bell"`. A table maps the names to Material Symbols Rounded. No shape is drawn after an SF Symbol.
+- **Symbols** keep their Apple name in the code, as a key: `systemImage` returns `"bell"`. A table maps the names to Material Symbols Rounded. No shape is traced from an SF Symbol. Where Material Symbols has nothing near, or a symbol carries the recognition of a page, `port/symbols/build.py` draws a plain shape of its own from the idea.
 - **Fonts** are Inter for text and Google Sans Flex for rounded figures. Text styles come from `HLTextRole`, sizes in `sp`.
 
 ## Identifiers and what is read aloud
@@ -859,16 +867,20 @@ What Swift Charts does on its own is measured, not guessed: `port/vectors/charts
 
 ## Tests
 
-- **Transfer the Swift test** with the file, same name, same cases. Tests that read source code stay behind.
+- **Transfer the Swift test** with the file, same name, same cases, unless values from the running Swift code cover it (next point). Tests that read source code stay behind. `port/swift-tests.tsv` counts what is open, `port/swift_tests.py --write` renews it.
 - **Do not trust the pair.** Code and test can share a misreading. For rules that calculate (doses, scales, formats, decoding) the expected values come from the running Swift code: add rows in `tools/vectors/Sources`, run `tools/vectors/generate.sh`, compare in Kotlin (`CoreVectors.compare`). `port/vectors` does the same for the helpers of `util`. At least one case per rule at an edge: a change of the clock, the last day of a month, zero, nothing.
 - **The size of a block** is compared with SwiftUI: `port/vectors/blocks.sh` compiles the Swift blocks alone on a Mac and writes how large each one is, `HLBlockSizesTest` lays out the same here. With a folder as second argument it also draws them, to look at beside a capture. Those pictures hold Apple's font and symbols and never go into the repository.
-- **Every flow asks the server for the same things.** `RequestReplayTest` in `:data` runs the flows of `tools/requests` in Kotlin against the answers iOS got and compares method, path, query, headers and body, and what each side read from the answers. A new flow is added on both sides: in `tools/requests/Sources/requests/main.swift`, then `tools/requests/generate.sh`, then in the test. The other tests of `:data` use `TestServer`, a real server on this machine.
+- **Every flow asks the server for the same things.** `RequestReplayTest` in `:data` runs the flows of `tools/requests` in Kotlin against the answers iOS got and compares method, path, query, headers and body, and what each side read from the answers. A request left out on purpose stands in `port/request-differences.tsv` with its reason and the package that brings it, and nowhere else. A new flow is added on both sides: in `tools/requests/Sources/requests/main.swift`, then `tools/requests/generate.sh`, then in the test. The other tests of `:data` use `TestServer`, a real server on this machine.
 - **Capture every screen and state:** a class derived from `ScreenCapture`, one line per capture, the name of the iOS capture. It renders German light, English dark, Korean light and German at 200 % on a screen of 402 x 874 dp (beside the last belongs iOS at accessibility1, not at its largest size), and writes the tree with identifiers, texts, roles, frames and line counts next to each picture.
+- **A capture is accepted once somebody has looked at it.** `port/accepted` holds the trees: `python3 port/accepted.py check` names every text that changed and every element that moved by more than a point and a half, `accept` takes the new state over. Do not accept what you have not seen beside iOS.
+- **A page the iOS repository has a picture of** is laid beside it: `PictureCapture` draws it with the same data on a screen of the same width, `port/picture.py` measures every line and bar in both.
+- **The width of texts** is compared with San Francisco: `port/vectors/texts.sh`, `TextWidthVectorTest`. A picture in docs/screenshots of the iOS repository is 440 points wide, 2.741 pixels to a point.
+- **Values from Swift belong to a release.** Every script that writes them calls `portmap.py stamp`. When the reference moves, `check` names the values that were computed from the old source.
 - **Every store** gets `assertClearsEverything`.
 
 ## Before a file is done
 
-1. Every declaration of the Swift file is there or has an `omitted` line.
+1. Every declaration of the Swift file is there or has an `omitted` or `inlined` line.
 2. The two tables at the top were checked against it.
 3. Its tests are transferred, and its rules have values from Swift.
 4. Every `accessibilityIdentifier` is a `testTag`.

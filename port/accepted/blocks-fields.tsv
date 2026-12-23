@@ -1,0 +1,160 @@
+# englishDark
+0 0 402 874	id=blocks.ready role=other
+16 136 370 15	role=staticText label=Texte und Felder heading=True
+32 175 338 41	role=staticText label=Niedrigdosis-CT der Lunge zur Früherkennung
+32 228 24 14	role=staticText label=Titel
+44 258 314 20	role=textField label=Titel value=Kontrolle beim Hausarzt actionable=True
+32 303 55 14	role=staticText label=Noch leer
+44 333 314 20	role=textField label=Noch leer actionable=True
+32 377 169 32	role=button label=Diese Woche actionable=True selected=True
+201 377 169 32	role=button label=Letzte Woche actionable=True
+32 421 71 15	role=other label=Loading
+32 449 338 18	role=staticText label=Die Erinnerung kommt zur geplanten Zeit.
+16 507 370 15	role=staticText label=Quellen und Hinweis heading=True
+16 530 60 22	id=sources.metric.bloodPressure role=button label=Sources and method actionable=True
+16 568 370 42	role=other label=Error: Dieser Wert liegt außerhalb des möglichen Bereichs.
+16 627 129 14	id=blocks.end role=staticText label=Ende der Bausteinseite
+135 74 132 20	role=staticText label=Texte und Felder heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+16 136 370 15	text=Texte und Felder lines=1
+32 175 338 41	text=Niedrigdosis-CT der Lunge zur Früherkennung
+32 175 132 20	text=Niedrigdosis-CT lines=1
+168 175 27 20	text=der lines=1
+199 175 50 20	text=Lunge lines=1
+252 175 26 20	text=zur lines=1
+32 196 122 20	text=Früherkennung lines=1
+32 175 0 0	text=a a
+32 175 0 0	text=aa
+32 228 24 14	text=Titel lines=1
+44 258 314 20	text=Kontrolle beim Hausarzt lines=1
+32 303 55 14	text=Noch leer lines=1
+44 333 314 20	lines=1
+76 386 81 15	text=Diese Woche lines=1
+244 386 84 15	text=Letzte Woche lines=1
+54 421 49 15	text=Loading lines=1
+64 449 283 18	text=Die Erinnerung kommt zur geplanten Zeit. lines=1
+16 507 370 15	text=Quellen und Hinweis lines=1
+30 534 46 14	text=Sources lines=1
+45 568 341 42	text=Dieser Wert liegt außerhalb des möglichen Bereichs. lines=2
+16 627 129 14	text=Ende der Bausteinseite lines=1
+135 74 132 20	text=Texte und Felder lines=1
+# germanLargestFont
+0 0 402 874	id=blocks.ready role=other
+16 136 370 30	role=staticText label=Texte und Felder heading=True
+32 190 338 104	role=staticText label=Niedrigdosis-CT der Lunge zur Früherkennung
+32 306 45 29	role=staticText label=Titel
+44 350 314 35	role=textField label=Titel value=Kontrolle beim Hausarzt actionable=True
+32 409 100 29	role=staticText label=Noch leer
+44 454 314 35	role=textField label=Noch leer actionable=True
+32 512 169 32	role=button label=Diese Woche actionable=True selected=True
+201 512 169 32	role=button label=Letzte Woche actionable=True
+32 556 109 30	role=other label=Loading
+32 598 338 68	role=staticText label=Die Erinnerung kommt zur geplanten Zeit.
+16 706 370 30	role=staticText label=Quellen und Hinweis heading=True
+16 744 105 37	id=sources.metric.bloodPressure role=button label=Quellen und Methode actionable=True
+16 797 370 110	role=other label=Fehler: Dieser Wert liegt außerhalb des möglichen Bereichs.
+16 923 238 29	id=blocks.end role=staticText label=Ende der Bausteinseite
+135 74 132 20	role=staticText label=Texte und Felder heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+16 136 370 30	text=Texte und Felder lines=1
+32 190 338 104	text=Niedrigdosis-CT der Lunge zur Früherkennung
+32 190 215 35	text=Niedrigdosis-CT lines=1
+254 190 44 35	text=der lines=1
+32 224 82 35	text=Lunge lines=1
+121 224 42 35	text=zur lines=1
+32 259 200 35	text=Früherkennung lines=1
+32 190 0 0	text=a a
+32 190 0 0	text=aa
+32 306 45 29	text=Titel lines=1
+44 350 314 35	text=Kontrolle beim Hausarzt lines=1
+32 409 100 29	text=Noch leer lines=1
+44 454 314 35	lines=1
+77 521 78 15	text=Diese Woche lines=1
+245 521 81 15	text=Letzte Woche lines=1
+54 556 87 30	text=Loading lines=1
+64 598 306 68	text=Die Erinnerung kommt zur geplanten Zeit. lines=2
+16 706 370 30	text=Quellen und Hinweis lines=1
+42 748 79 29	text=Quellen lines=1
+60 797 326 110	text=Dieser Wert liegt außerhalb des möglichen Bereichs. lines=3
+16 923 238 29	text=Ende der Bausteinseite lines=1
+135 74 132 20	text=Texte und Felder lines=1
+# germanLight
+0 0 402 874	id=blocks.ready role=other
+16 136 370 15	role=staticText label=Texte und Felder heading=True
+32 175 338 41	role=staticText label=Niedrigdosis-CT der Lunge zur Früherkennung
+32 228 24 14	role=staticText label=Titel
+44 258 314 20	role=textField label=Titel value=Kontrolle beim Hausarzt actionable=True
+32 303 55 14	role=staticText label=Noch leer
+44 333 314 20	role=textField label=Noch leer actionable=True
+32 377 169 32	role=button label=Diese Woche actionable=True selected=True
+201 377 169 32	role=button label=Letzte Woche actionable=True
+32 421 71 15	role=other label=Loading
+32 449 338 18	role=staticText label=Die Erinnerung kommt zur geplanten Zeit.
+16 507 370 15	role=staticText label=Quellen und Hinweis heading=True
+16 530 57 22	id=sources.metric.bloodPressure role=button label=Quellen und Methode actionable=True
+16 568 370 42	role=other label=Fehler: Dieser Wert liegt außerhalb des möglichen Bereichs.
+16 627 129 14	id=blocks.end role=staticText label=Ende der Bausteinseite
+135 74 132 20	role=staticText label=Texte und Felder heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+16 136 370 15	text=Texte und Felder lines=1
+32 175 338 41	text=Niedrigdosis-CT der Lunge zur Früherkennung
+32 175 132 20	text=Niedrigdosis-CT lines=1
+168 175 27 20	text=der lines=1
+199 175 50 20	text=Lunge lines=1
+252 175 26 20	text=zur lines=1
+32 196 122 20	text=Früherkennung lines=1
+32 175 0 0	text=a a
+32 175 0 0	text=aa
+32 228 24 14	text=Titel lines=1
+44 258 314 20	text=Kontrolle beim Hausarzt lines=1
+32 303 55 14	text=Noch leer lines=1
+44 333 314 20	lines=1
+76 386 81 15	text=Diese Woche lines=1
+244 386 84 15	text=Letzte Woche lines=1
+54 421 49 15	text=Loading lines=1
+64 449 283 18	text=Die Erinnerung kommt zur geplanten Zeit. lines=1
+16 507 370 15	text=Quellen und Hinweis lines=1
+30 534 43 14	text=Quellen lines=1
+45 568 341 42	text=Dieser Wert liegt außerhalb des möglichen Bereichs. lines=2
+16 627 129 14	text=Ende der Bausteinseite lines=1
+135 74 132 20	text=Texte und Felder lines=1
+# koreanLight
+0 0 402 874	id=blocks.ready role=other
+16 136 370 15	role=staticText label=Texte und Felder heading=True
+32 175 338 41	role=staticText label=Niedrigdosis-CT der Lunge zur Früherkennung
+32 228 24 14	role=staticText label=Titel
+44 258 314 20	role=textField label=Titel value=Kontrolle beim Hausarzt actionable=True
+32 303 55 14	role=staticText label=Noch leer
+44 333 314 20	role=textField label=Noch leer actionable=True
+32 377 169 32	role=button label=Diese Woche actionable=True selected=True
+201 377 169 32	role=button label=Letzte Woche actionable=True
+32 421 71 15	role=other label=Loading
+32 449 338 18	role=staticText label=Die Erinnerung kommt zur geplanten Zeit.
+16 507 370 15	role=staticText label=Quellen und Hinweis heading=True
+16 530 36 26	id=sources.metric.bloodPressure role=button label=출처 및 방법 actionable=True
+16 572 370 42	role=other label=오류: Dieser Wert liegt außerhalb des möglichen Bereichs.
+16 630 129 14	id=blocks.end role=staticText label=Ende der Bausteinseite
+135 74 132 20	role=staticText label=Texte und Felder heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+16 136 370 15	text=Texte und Felder lines=1
+32 175 338 41	text=Niedrigdosis-CT der Lunge zur Früherkennung
+32 175 132 20	text=Niedrigdosis-CT lines=1
+168 175 27 20	text=der lines=1
+199 175 50 20	text=Lunge lines=1
+252 175 26 20	text=zur lines=1
+32 196 122 20	text=Früherkennung lines=1
+32 175 0 0	text=a a
+32 175 0 0	text=aa
+32 228 24 14	text=Titel lines=1
+44 258 314 20	text=Kontrolle beim Hausarzt lines=1
+32 303 55 14	text=Noch leer lines=1
+44 333 314 20	lines=1
+76 386 81 15	text=Diese Woche lines=1
+244 386 84 15	text=Letzte Woche lines=1
+54 421 49 15	text=Loading lines=1
+64 449 283 18	text=Die Erinnerung kommt zur geplanten Zeit. lines=1
+16 507 370 15	text=Quellen und Hinweis lines=1
+30 534 23 18	text=출처 lines=1
+45 572 341 42	text=Dieser Wert liegt außerhalb des möglichen Bereichs. lines=2
+16 630 129 14	text=Ende der Bausteinseite lines=1
+135 74 132 20	text=Texte und Felder lines=1

@@ -1,0 +1,246 @@
+# englishDark
+0 0 402 874	id=blocks.ready role=other
+16 136 370 15	role=staticText label=Schnellaktionen einer Objektkarte heading=True
+32 175 116 20	role=staticText label=Lisinopril 5 mg
+32 208 165 44	role=button label=Taken actionable=True
+205 208 165 44	role=button label=Skipped actionable=True
+16 292 370 15	role=staticText label=F4 Textlink: unter der Karte, in der Karte, im Fließtext heading=True
+16 315 370 44	role=button label=Erweitert value=Collapsed actionable=True
+32 391 310 20	role=staticText label=Schlaf und Ruhepuls hängen zusammen.
+32 415 338 44	role=button label=Den Coach fragen actionable=True
+32 463 99 15	role=staticText label=Wetterdaten von
+135 463 123 15	role=button label=Open-Meteo.com actionable=True
+16 519 370 15	role=staticText label=Mehr laden: Link und Laden heading=True
+16 542 370 44	id=hl.loadMore role=button label=Load more actionable=True
+194 617 14 14	id=hl.loadMore role=other label=Loading
+16 670 370 15	role=staticText label=F5 Symbolknopf heading=True
+32 709 44 44	role=button label=Ask the coach actionable=True
+88 709 44 44	role=button label=Ask the coach actionable=True
+144 709 44 44	role=button label=Ask the coach actionable=True selected=True
+200 721 114 20	role=staticText label=Kopfschmerz
+326 709 44 44	role=button label=Remove actionable=True
+16 793 370 15	role=staticText label=Chipleiste mit Randblende heading=True
+16 817 91 32	role=button label=Übersicht actionable=True
+115 817 54 32	role=button label=Puls actionable=True selected=True
+176 817 90 32	role=button label=Blutdruck actionable=True
+274 817 81 32	role=button label=Gewicht actionable=True
+16 857 68 32	role=button label=Schlaf actionable=True
+92 857 77 32	role=button label=Schritte actionable=True
+16 905 129 14	id=blocks.end role=staticText label=Ende der Bausteinseite
+165 74 71 20	role=staticText label=Aktionen heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+16 136 370 15	text=Schnellaktionen einer Objektkarte lines=1
+32 175 116 20	text=Lisinopril 5 mg lines=1
+107 221 41 18	text=Taken lines=1
+272 221 57 18	text=Skipped lines=1
+16 292 370 15	text=F4 Textlink: unter der Karte, in der Karte, im Fließtext lines=1
+159 328 65 18	text=Erweitert lines=1
+32 391 310 20	text=Schlaf und Ruhepuls hängen zusammen. lines=1
+51 428 129 18	text=Den Coach fragen lines=1
+32 463 99 15	text=Wetterdaten von lines=1
+135 463 111 15	text=Open-Meteo.com lines=1
+16 519 370 15	text=Mehr laden: Link und Laden lines=1
+163 555 76 18	text=Load more lines=1
+16 670 370 15	text=F5 Symbolknopf lines=1
+200 721 114 20	text=Kopfschmerz lines=1
+16 793 370 15	text=Chipleiste mit Randblende lines=1
+28 824 67 18	text=Übersicht lines=1
+127 824 30 18	text=Puls lines=1
+188 824 66 18	text=Blutdruck lines=1
+286 824 57 18	text=Gewicht lines=1
+28 864 44 18	text=Schlaf lines=1
+104 864 53 18	text=Schritte lines=1
+16 817 0 0	text=Übersicht
+16 817 0 0	text=Puls
+16 817 0 0	text=Blutdruck
+16 817 0 0	text=Gewicht
+16 817 0 0	text=Schlaf
+16 817 0 0	text=Schritte
+16 905 129 14	text=Ende der Bausteinseite lines=1
+165 74 71 20	text=Aktionen lines=1
+# germanLargestFont
+0 0 402 874	id=blocks.ready role=other
+16 136 370 64	role=staticText label=Schnellaktionen einer Objektkarte heading=True
+32 224 191 35	role=staticText label=Lisinopril 5 mg
+32 271 338 44	role=button label=Genommen actionable=True
+32 323 338 44	role=button label=Übersprungen actionable=True
+16 407 370 64	role=staticText label=F4 Textlink: unter der Karte, in der Karte, im Fließtext heading=True
+16 479 370 44	role=button label=Erweitert value=Eingeklappt actionable=True
+32 555 338 72	role=staticText label=Schlaf und Ruhepuls hängen zusammen.
+32 632 338 44	role=button label=Den Coach fragen actionable=True
+32 680 178 30	role=staticText label=Wetterdaten von
+214 680 156 64	role=button label=Open-Meteo.com actionable=True
+16 784 370 30	role=staticText label=Mehr laden: Link und Laden heading=True
+16 822 370 44	id=hl.loadMore role=button label=Mehr laden actionable=True
+194 897 14 14	id=hl.loadMore role=other label=Wird geladen
+16 950 370 30	role=staticText label=F5 Symbolknopf heading=True
+32 1045 64 64	role=button label=Ask the coach actionable=True
+108 1045 64 64	role=button label=Ask the coach actionable=True
+184 1045 64 64	role=button label=Ask the coach actionable=True selected=True
+260 1003 54 148	role=staticText label=Kopfschmerz
+326 1055 44 44	role=button label=Remove actionable=True
+16 1191 370 30	role=staticText label=Chipleiste mit Randblende heading=True
+16 1229 136 40	role=button label=Übersicht actionable=True
+160 1229 73 40	role=button label=Puls actionable=True selected=True
+242 1229 136 40	role=button label=Blutdruck actionable=True
+16 1277 120 40	role=button label=Gewicht actionable=True
+144 1277 97 40	role=button label=Schlaf actionable=True
+249 1277 114 40	role=button label=Schritte actionable=True
+16 1333 238 29	id=blocks.end role=staticText label=Ende der Bausteinseite
+165 74 71 20	role=staticText label=Aktionen heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+16 136 370 64	text=Schnellaktionen einer Objektkarte lines=2
+32 224 191 35	text=Lisinopril 5 mg lines=1
+153 277 136 32	text=Genommen
+153 277 136 32	text=Genommen lines=1
+153 277 0 0	text=a a
+153 277 0 0	text=aa
+136 329 167 32	text=Übersprungen
+136 329 167 32	text=Übersprungen lines=1
+136 329 0 0	text=a a
+136 329 0 0	text=aa
+16 407 370 64	text=F4 Textlink: unter der Karte, in der Karte, im Fließtext lines=2
+129 485 112 32	text=Erweitert lines=1
+32 555 338 72	text=Schlaf und Ruhepuls hängen zusammen. lines=2
+64 638 221 32	text=Den Coach fragen lines=1
+32 680 178 30	text=Wetterdaten von lines=1
+214 680 134 64	text=Open-Meteo.com lines=2
+16 784 370 30	text=Mehr laden: Link und Laden lines=1
+132 828 138 32	text=Mehr laden lines=1
+16 950 370 30	text=F5 Symbolknopf lines=1
+260 1003 54 148	text=Kopfschmerz lines=4
+16 1191 370 30	text=Chipleiste mit Randblende lines=1
+28 1233 112 32	text=Übersicht lines=1
+172 1233 49 32	text=Puls lines=1
+254 1233 112 32	text=Blutdruck lines=1
+28 1281 96 32	text=Gewicht lines=1
+156 1281 73 32	text=Schlaf lines=1
+261 1281 90 32	text=Schritte lines=1
+16 1229 0 0	text=Übersicht
+16 1229 0 0	text=Puls
+16 1229 0 0	text=Blutdruck
+16 1229 0 0	text=Gewicht
+16 1229 0 0	text=Schlaf
+16 1229 0 0	text=Schritte
+16 1333 238 29	text=Ende der Bausteinseite lines=1
+165 74 71 20	text=Aktionen lines=1
+# germanLight
+0 0 402 874	id=blocks.ready role=other
+16 136 370 15	role=staticText label=Schnellaktionen einer Objektkarte heading=True
+32 175 116 20	role=staticText label=Lisinopril 5 mg
+32 208 165 44	role=button label=Genommen actionable=True
+205 208 165 44	role=button label=Übersprungen actionable=True
+16 292 370 15	role=staticText label=F4 Textlink: unter der Karte, in der Karte, im Fließtext heading=True
+16 315 370 44	role=button label=Erweitert value=Eingeklappt actionable=True
+32 391 310 20	role=staticText label=Schlaf und Ruhepuls hängen zusammen.
+32 415 338 44	role=button label=Den Coach fragen actionable=True
+32 463 99 15	role=staticText label=Wetterdaten von
+135 463 123 15	role=button label=Open-Meteo.com actionable=True
+16 519 370 15	role=staticText label=Mehr laden: Link und Laden heading=True
+16 542 370 44	id=hl.loadMore role=button label=Mehr laden actionable=True
+194 617 14 14	id=hl.loadMore role=other label=Wird geladen
+16 670 370 15	role=staticText label=F5 Symbolknopf heading=True
+32 709 44 44	role=button label=Ask the coach actionable=True
+88 709 44 44	role=button label=Ask the coach actionable=True
+144 709 44 44	role=button label=Ask the coach actionable=True selected=True
+200 721 114 20	role=staticText label=Kopfschmerz
+326 709 44 44	role=button label=Remove actionable=True
+16 793 370 15	role=staticText label=Chipleiste mit Randblende heading=True
+16 817 91 32	role=button label=Übersicht actionable=True
+115 817 54 32	role=button label=Puls actionable=True selected=True
+176 817 90 32	role=button label=Blutdruck actionable=True
+274 817 81 32	role=button label=Gewicht actionable=True
+16 857 68 32	role=button label=Schlaf actionable=True
+92 857 77 32	role=button label=Schritte actionable=True
+16 905 129 14	id=blocks.end role=staticText label=Ende der Bausteinseite
+165 74 71 20	role=staticText label=Aktionen heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+16 136 370 15	text=Schnellaktionen einer Objektkarte lines=1
+32 175 116 20	text=Lisinopril 5 mg lines=1
+88 221 79 18	text=Genommen lines=1
+251 221 99 18	text=Übersprungen lines=1
+16 292 370 15	text=F4 Textlink: unter der Karte, in der Karte, im Fließtext lines=1
+159 328 65 18	text=Erweitert lines=1
+32 391 310 20	text=Schlaf und Ruhepuls hängen zusammen. lines=1
+51 428 129 18	text=Den Coach fragen lines=1
+32 463 99 15	text=Wetterdaten von lines=1
+135 463 111 15	text=Open-Meteo.com lines=1
+16 519 370 15	text=Mehr laden: Link und Laden lines=1
+161 555 81 18	text=Mehr laden lines=1
+16 670 370 15	text=F5 Symbolknopf lines=1
+200 721 114 20	text=Kopfschmerz lines=1
+16 793 370 15	text=Chipleiste mit Randblende lines=1
+28 824 67 18	text=Übersicht lines=1
+127 824 30 18	text=Puls lines=1
+188 824 66 18	text=Blutdruck lines=1
+286 824 57 18	text=Gewicht lines=1
+28 864 44 18	text=Schlaf lines=1
+104 864 53 18	text=Schritte lines=1
+16 817 0 0	text=Übersicht
+16 817 0 0	text=Puls
+16 817 0 0	text=Blutdruck
+16 817 0 0	text=Gewicht
+16 817 0 0	text=Schlaf
+16 817 0 0	text=Schritte
+16 905 129 14	text=Ende der Bausteinseite lines=1
+165 74 71 20	text=Aktionen lines=1
+# koreanLight
+0 0 402 874	id=blocks.ready role=other
+16 136 370 15	role=staticText label=Schnellaktionen einer Objektkarte heading=True
+32 175 116 20	role=staticText label=Lisinopril 5 mg
+32 208 165 44	role=button label=복용함 actionable=True
+205 208 165 44	role=button label=건너뜀 actionable=True
+16 292 370 15	role=staticText label=F4 Textlink: unter der Karte, in der Karte, im Fließtext heading=True
+16 315 370 44	role=button label=Erweitert value=접힘 actionable=True
+32 391 310 20	role=staticText label=Schlaf und Ruhepuls hängen zusammen.
+32 415 338 44	role=button label=Den Coach fragen actionable=True
+32 463 99 15	role=staticText label=Wetterdaten von
+135 463 123 15	role=button label=Open-Meteo.com actionable=True
+16 519 370 15	role=staticText label=Mehr laden: Link und Laden heading=True
+16 542 370 44	id=hl.loadMore role=button label=더 불러오기 actionable=True
+194 617 14 14	id=hl.loadMore role=other label=불러오는 중
+16 670 370 15	role=staticText label=F5 Symbolknopf heading=True
+32 709 44 44	role=button label=Ask the coach actionable=True
+88 709 44 44	role=button label=Ask the coach actionable=True
+144 709 44 44	role=button label=Ask the coach actionable=True selected=True
+200 721 114 20	role=staticText label=Kopfschmerz
+326 709 44 44	role=button label=Remove actionable=True
+16 793 370 15	role=staticText label=Chipleiste mit Randblende heading=True
+16 817 91 32	role=button label=Übersicht actionable=True
+115 817 54 32	role=button label=Puls actionable=True selected=True
+176 817 90 32	role=button label=Blutdruck actionable=True
+274 817 81 32	role=button label=Gewicht actionable=True
+16 857 68 32	role=button label=Schlaf actionable=True
+92 857 77 32	role=button label=Schritte actionable=True
+16 905 129 14	id=blocks.end role=staticText label=Ende der Bausteinseite
+165 74 71 20	role=staticText label=Aktionen heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+16 136 370 15	text=Schnellaktionen einer Objektkarte lines=1
+32 175 116 20	text=Lisinopril 5 mg lines=1
+107 219 41 22	text=복용함 lines=1
+279 219 41 22	text=건너뜀 lines=1
+16 292 370 15	text=F4 Textlink: unter der Karte, in der Karte, im Fließtext lines=1
+159 328 65 18	text=Erweitert lines=1
+32 391 310 20	text=Schlaf und Ruhepuls hängen zusammen. lines=1
+51 428 129 18	text=Den Coach fragen lines=1
+32 463 99 15	text=Wetterdaten von lines=1
+135 463 111 15	text=Open-Meteo.com lines=1
+16 519 370 15	text=Mehr laden: Link und Laden lines=1
+165 553 73 22	text=더 불러오기 lines=1
+16 670 370 15	text=F5 Symbolknopf lines=1
+200 721 114 20	text=Kopfschmerz lines=1
+16 793 370 15	text=Chipleiste mit Randblende lines=1
+28 824 67 18	text=Übersicht lines=1
+127 824 30 18	text=Puls lines=1
+188 824 66 18	text=Blutdruck lines=1
+286 824 57 18	text=Gewicht lines=1
+28 864 44 18	text=Schlaf lines=1
+104 864 53 18	text=Schritte lines=1
+16 817 0 0	text=Übersicht
+16 817 0 0	text=Puls
+16 817 0 0	text=Blutdruck
+16 817 0 0	text=Gewicht
+16 817 0 0	text=Schlaf
+16 817 0 0	text=Schritte
+16 905 129 14	text=Ende der Bausteinseite lines=1
+165 74 71 20	text=Aktionen lines=1

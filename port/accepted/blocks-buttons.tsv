@@ -1,0 +1,350 @@
+# englishDark
+0 0 402 874	id=blocks.ready role=other
+16 136 370 15	role=staticText label=F1 Hauptaktion, F2 Sekundäraktion heading=True
+16 159 370 48	role=button label=Verbinden actionable=True
+16 223 370 48	role=button label=Jetzt synchronisieren actionable=True
+16 287 370 48	role=button label=Weiter actionable=True
+16 351 370 48	role=button label=Sichern actionable=True
+16 415 370 48	role=button label=Weiter actionable=True
+16 479 370 48	role=button label=Sichern actionable=True
+16 551 370 15	role=staticText label=Knopfpaar und kleine Knöpfe heading=True
+16 575 181 48	role=button label=Auswahl leeren actionable=True
+205 575 181 48	role=button label=Alles auswählen actionable=True
+32 655 338 44	role=button label=+250 ml actionable=True
+32 707 338 44	role=button label=+500 ml actionable=True
+32 759 338 44	role=button label=+750 ml actionable=True
+16 835 370 56	role=button label=Los geht’s actionable=True
+16 915 370 15	role=staticText label=Ältere Formen und Größen heading=True
+16 938 370 44	role=button label=Zurückhaltend actionable=True
+16 998 370 48	role=button label=Ohne Rahmen actionable=True
+16 1062 370 56	role=button label=Groß actionable=True
+16 1134 129 14	id=blocks.end role=staticText label=Ende der Bausteinseite
+172 74 58 20	role=staticText label=Knöpfe heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+16 136 370 15	text=F1 Hauptaktion, F2 Sekundäraktion lines=1
+160 173 83 20	text=Verbinden lines=1
+160 173 0 0	text=Verbinden
+160 173 0 0	text=Verbinden
+130 237 172 20	text=Jetzt synchronisieren lines=1
+101 237 0 0	text=Jetzt synchronisieren
+101 237 0 0	text=Jetzt synchronisieren
+101 237 0 0	text=Jetzt synchronisieren
+165 301 52 20	text=Weiter lines=1
+165 301 0 0	text=Weiter
+165 301 0 0	text=Weiter
+165 301 0 0	text=Weiter
+170 365 61 20	text=Sichern lines=1
+170 365 0 0	text=Sichern
+170 365 0 0	text=Sichern
+165 429 52 20	text=Weiter lines=1
+165 429 0 0	text=Weiter
+165 429 0 0	text=Weiter
+165 429 0 0	text=Weiter
+181 493 61 20	text=Sichern lines=1
+16 551 370 15	text=Knopfpaar und kleine Knöpfe lines=1
+46 589 122 20	text=Auswahl leeren lines=1
+46 589 0 0	text=Auswahl leeren
+46 589 0 0	text=Auswahl leeren
+231 589 129 20	text=Alles auswählen lines=1
+231 589 0 0	text=Alles auswählen
+231 589 0 0	text=Alles auswählen
+16 575 0 0	text=Auswahl leeren
+16 575 0 0	text=Auswahl leeren
+16 575 0 0	text=Auswahl leeren
+16 575 0 0	text=Alles auswählen
+16 575 0 0	text=Alles auswählen
+16 575 0 0	text=Alles auswählen
+173 668 56 18	text=+250 ml lines=1
+173 668 0 0	text=+250 ml
+173 668 0 0	text=+250 ml
+173 720 57 18	text=+500 ml lines=1
+173 720 0 0	text=+500 ml
+173 720 0 0	text=+500 ml
+173 772 56 18	text=+750 ml lines=1
+173 772 0 0	text=+750 ml
+173 772 0 0	text=+750 ml
+154 851 93 24	text=Los geht’s lines=1
+154 851 0 0	text=Los geht’s
+154 851 0 0	text=Los geht’s
+16 915 370 15	text=Ältere Formen und Größen lines=1
+152 951 99 18	text=Zurückhaltend lines=1
+152 951 0 0	text=Zurückhaltend
+152 951 0 0	text=Zurückhaltend
+146 1012 111 20	text=Ohne Rahmen lines=1
+146 1012 0 0	text=Ohne Rahmen
+146 1012 0 0	text=Ohne Rahmen
+178 1078 46 24	text=Groß lines=1
+178 1078 0 0	text=Groß
+178 1078 0 0	text=Groß
+16 1134 129 14	text=Ende der Bausteinseite lines=1
+172 74 58 20	text=Knöpfe lines=1
+# germanLargestFont
+0 0 402 874	id=blocks.ready role=other
+16 136 370 64	role=staticText label=F1 Hauptaktion, F2 Sekundäraktion heading=True
+16 208 370 48	role=button label=Verbinden actionable=True
+16 272 370 48	role=button label=Jetzt synchronisieren actionable=True
+16 336 370 48	role=button label=Weiter actionable=True
+16 400 370 48	role=button label=Sichern actionable=True
+16 464 370 48	role=button label=Weiter actionable=True
+16 528 370 48	role=button label=Sichern actionable=True
+16 600 370 30	role=staticText label=Knopfpaar und kleine Knöpfe heading=True
+16 638 370 48	role=button label=Auswahl leeren actionable=True
+16 694 370 48	role=button label=Alles auswählen actionable=True
+32 774 338 44	role=button label=+250 ml actionable=True
+32 826 338 44	role=button label=+500 ml actionable=True
+32 878 338 44	role=button label=+750 ml actionable=True
+16 954 370 56	role=button label=Los geht’s actionable=True
+16 1034 370 30	role=staticText label=Ältere Formen und Größen heading=True
+16 1072 370 44	role=button label=Zurückhaltend actionable=True
+16 1132 370 48	role=button label=Ohne Rahmen actionable=True
+16 1196 370 56	role=button label=Groß actionable=True
+16 1268 238 29	id=blocks.end role=staticText label=Ende der Bausteinseite
+172 74 58 20	role=staticText label=Knöpfe heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+16 136 370 64	text=F1 Hauptaktion, F2 Sekundäraktion lines=2
+134 215 134 35	text=Verbinden lines=1
+134 215 0 0	text=Verbinden
+134 215 0 0	text=a a
+134 215 0 0	text=aa
+134 215 0 0	text=Verbinden
+82 279 283 35	text=Jetzt synchronisieren lines=1
+38 279 0 0	text=Jetzt synchronisieren
+38 279 0 0	text=Jetzt synchronisieren
+38 279 0 0	text=a a
+38 279 0 0	text=aa
+38 279 0 0	text=Jetzt
+38 279 0 0	text=synchronisieren
+143 343 86 35	text=Weiter lines=1
+143 343 0 0	text=Weiter
+143 343 0 0	text=Weiter
+143 343 0 0	text=a a
+143 343 0 0	text=aa
+143 343 0 0	text=Weiter
+151 407 101 35	text=Sichern lines=1
+151 407 0 0	text=Sichern
+151 407 0 0	text=a a
+151 407 0 0	text=aa
+151 407 0 0	text=Sichern
+143 471 86 35	text=Weiter lines=1
+143 471 0 0	text=Weiter
+143 471 0 0	text=Weiter
+143 471 0 0	text=a a
+143 471 0 0	text=aa
+143 471 0 0	text=Weiter
+162 535 101 35	text=Sichern lines=1
+16 600 370 30	text=Knopfpaar und kleine Knöpfe lines=1
+101 645 201 35	text=Auswahl leeren lines=1
+101 645 0 0	text=Auswahl leeren
+101 645 0 0	text=a a
+101 645 0 0	text=aa
+101 645 0 0	text=Auswahl
+101 645 0 0	text=leeren
+95 701 212 35	text=Alles auswählen lines=1
+95 701 0 0	text=Alles auswählen
+95 701 0 0	text=a a
+95 701 0 0	text=aa
+95 701 0 0	text=Alles
+95 701 0 0	text=auswählen
+153 780 97 32	text=+250 ml lines=1
+153 780 0 0	text=+250 ml
+153 780 0 0	text=a a
+153 780 0 0	text=aa
+153 780 0 0	text=+250
+153 780 0 0	text=ml
+152 832 99 32	text=+500 ml lines=1
+152 832 0 0	text=+500 ml
+152 832 0 0	text=a a
+152 832 0 0	text=aa
+152 832 0 0	text=+500
+152 832 0 0	text=ml
+153 884 96 32	text=+750 ml lines=1
+153 884 0 0	text=+750 ml
+153 884 0 0	text=a a
+153 884 0 0	text=aa
+153 884 0 0	text=+750
+153 884 0 0	text=ml
+123 962 156 41	text=Los geht’s lines=1
+123 962 0 0	text=Los geht’s
+123 962 0 0	text=a a
+123 962 0 0	text=aa
+123 962 0 0	text=Los
+123 962 0 0	text=geht’s
+16 1034 370 30	text=Ältere Formen und Größen lines=1
+117 1078 168 32	text=Zurückhaltend lines=1
+117 1078 0 0	text=Zurückhaltend
+117 1078 0 0	text=a a
+117 1078 0 0	text=aa
+117 1078 0 0	text=Zurückhaltend
+109 1138 184 35	text=Ohne Rahmen lines=1
+109 1138 0 0	text=Ohne Rahmen
+109 1138 0 0	text=a a
+109 1138 0 0	text=aa
+109 1138 0 0	text=Ohne
+109 1138 0 0	text=Rahmen
+163 1203 76 41	text=Groß lines=1
+163 1203 0 0	text=Groß
+163 1203 0 0	text=a a
+163 1203 0 0	text=aa
+163 1203 0 0	text=Groß
+16 1268 238 29	text=Ende der Bausteinseite lines=1
+172 74 58 20	text=Knöpfe lines=1
+# germanLight
+0 0 402 874	id=blocks.ready role=other
+16 136 370 15	role=staticText label=F1 Hauptaktion, F2 Sekundäraktion heading=True
+16 159 370 48	role=button label=Verbinden actionable=True
+16 223 370 48	role=button label=Jetzt synchronisieren actionable=True
+16 287 370 48	role=button label=Weiter actionable=True
+16 351 370 48	role=button label=Sichern actionable=True
+16 415 370 48	role=button label=Weiter actionable=True
+16 479 370 48	role=button label=Sichern actionable=True
+16 551 370 15	role=staticText label=Knopfpaar und kleine Knöpfe heading=True
+16 575 181 48	role=button label=Auswahl leeren actionable=True
+205 575 181 48	role=button label=Alles auswählen actionable=True
+32 655 338 44	role=button label=+250 ml actionable=True
+32 707 338 44	role=button label=+500 ml actionable=True
+32 759 338 44	role=button label=+750 ml actionable=True
+16 835 370 56	role=button label=Los geht’s actionable=True
+16 915 370 15	role=staticText label=Ältere Formen und Größen heading=True
+16 938 370 44	role=button label=Zurückhaltend actionable=True
+16 998 370 48	role=button label=Ohne Rahmen actionable=True
+16 1062 370 56	role=button label=Groß actionable=True
+16 1134 129 14	id=blocks.end role=staticText label=Ende der Bausteinseite
+172 74 58 20	role=staticText label=Knöpfe heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+16 136 370 15	text=F1 Hauptaktion, F2 Sekundäraktion lines=1
+160 173 83 20	text=Verbinden lines=1
+160 173 0 0	text=Verbinden
+160 173 0 0	text=Verbinden
+130 237 172 20	text=Jetzt synchronisieren lines=1
+101 237 0 0	text=Jetzt synchronisieren
+101 237 0 0	text=Jetzt synchronisieren
+101 237 0 0	text=Jetzt synchronisieren
+165 301 52 20	text=Weiter lines=1
+165 301 0 0	text=Weiter
+165 301 0 0	text=Weiter
+165 301 0 0	text=Weiter
+170 365 61 20	text=Sichern lines=1
+170 365 0 0	text=Sichern
+170 365 0 0	text=Sichern
+165 429 52 20	text=Weiter lines=1
+165 429 0 0	text=Weiter
+165 429 0 0	text=Weiter
+165 429 0 0	text=Weiter
+181 493 61 20	text=Sichern lines=1
+16 551 370 15	text=Knopfpaar und kleine Knöpfe lines=1
+46 589 122 20	text=Auswahl leeren lines=1
+46 589 0 0	text=Auswahl leeren
+46 589 0 0	text=Auswahl leeren
+231 589 129 20	text=Alles auswählen lines=1
+231 589 0 0	text=Alles auswählen
+231 589 0 0	text=Alles auswählen
+16 575 0 0	text=Auswahl leeren
+16 575 0 0	text=Auswahl leeren
+16 575 0 0	text=Auswahl leeren
+16 575 0 0	text=Alles auswählen
+16 575 0 0	text=Alles auswählen
+16 575 0 0	text=Alles auswählen
+173 668 56 18	text=+250 ml lines=1
+173 668 0 0	text=+250 ml
+173 668 0 0	text=+250 ml
+173 720 57 18	text=+500 ml lines=1
+173 720 0 0	text=+500 ml
+173 720 0 0	text=+500 ml
+173 772 56 18	text=+750 ml lines=1
+173 772 0 0	text=+750 ml
+173 772 0 0	text=+750 ml
+154 851 93 24	text=Los geht’s lines=1
+154 851 0 0	text=Los geht’s
+154 851 0 0	text=Los geht’s
+16 915 370 15	text=Ältere Formen und Größen lines=1
+152 951 99 18	text=Zurückhaltend lines=1
+152 951 0 0	text=Zurückhaltend
+152 951 0 0	text=Zurückhaltend
+146 1012 111 20	text=Ohne Rahmen lines=1
+146 1012 0 0	text=Ohne Rahmen
+146 1012 0 0	text=Ohne Rahmen
+178 1078 46 24	text=Groß lines=1
+178 1078 0 0	text=Groß
+178 1078 0 0	text=Groß
+16 1134 129 14	text=Ende der Bausteinseite lines=1
+172 74 58 20	text=Knöpfe lines=1
+# koreanLight
+0 0 402 874	id=blocks.ready role=other
+16 136 370 15	role=staticText label=F1 Hauptaktion, F2 Sekundäraktion heading=True
+16 159 370 48	role=button label=Verbinden actionable=True
+16 223 370 48	role=button label=Jetzt synchronisieren actionable=True
+16 287 370 48	role=button label=Weiter actionable=True
+16 351 370 48	role=button label=Sichern actionable=True
+16 415 370 48	role=button label=Weiter actionable=True
+16 479 370 48	role=button label=Sichern actionable=True
+16 551 370 15	role=staticText label=Knopfpaar und kleine Knöpfe heading=True
+16 575 181 48	role=button label=Auswahl leeren actionable=True
+205 575 181 48	role=button label=Alles auswählen actionable=True
+32 655 338 44	role=button label=+250 ml actionable=True
+32 707 338 44	role=button label=+500 ml actionable=True
+32 759 338 44	role=button label=+750 ml actionable=True
+16 835 370 56	role=button label=Los geht’s actionable=True
+16 915 370 15	role=staticText label=Ältere Formen und Größen heading=True
+16 938 370 44	role=button label=Zurückhaltend actionable=True
+16 998 370 48	role=button label=Ohne Rahmen actionable=True
+16 1062 370 56	role=button label=Groß actionable=True
+16 1134 129 14	id=blocks.end role=staticText label=Ende der Bausteinseite
+172 74 58 20	role=staticText label=Knöpfe heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+16 136 370 15	text=F1 Hauptaktion, F2 Sekundäraktion lines=1
+160 173 83 20	text=Verbinden lines=1
+160 173 0 0	text=Verbinden
+160 173 0 0	text=Verbinden
+130 237 172 20	text=Jetzt synchronisieren lines=1
+101 237 0 0	text=Jetzt synchronisieren
+101 237 0 0	text=Jetzt synchronisieren
+101 237 0 0	text=Jetzt synchronisieren
+165 301 52 20	text=Weiter lines=1
+165 301 0 0	text=Weiter
+165 301 0 0	text=Weiter
+165 301 0 0	text=Weiter
+170 365 61 20	text=Sichern lines=1
+170 365 0 0	text=Sichern
+170 365 0 0	text=Sichern
+165 429 52 20	text=Weiter lines=1
+165 429 0 0	text=Weiter
+165 429 0 0	text=Weiter
+165 429 0 0	text=Weiter
+181 493 61 20	text=Sichern lines=1
+16 551 370 15	text=Knopfpaar und kleine Knöpfe lines=1
+46 589 122 20	text=Auswahl leeren lines=1
+46 589 0 0	text=Auswahl leeren
+46 589 0 0	text=Auswahl leeren
+231 589 129 20	text=Alles auswählen lines=1
+231 589 0 0	text=Alles auswählen
+231 589 0 0	text=Alles auswählen
+16 575 0 0	text=Auswahl leeren
+16 575 0 0	text=Auswahl leeren
+16 575 0 0	text=Auswahl leeren
+16 575 0 0	text=Alles auswählen
+16 575 0 0	text=Alles auswählen
+16 575 0 0	text=Alles auswählen
+173 668 56 18	text=+250 ml lines=1
+173 668 0 0	text=+250 ml
+173 668 0 0	text=+250 ml
+173 720 57 18	text=+500 ml lines=1
+173 720 0 0	text=+500 ml
+173 720 0 0	text=+500 ml
+173 772 56 18	text=+750 ml lines=1
+173 772 0 0	text=+750 ml
+173 772 0 0	text=+750 ml
+154 851 93 24	text=Los geht’s lines=1
+154 851 0 0	text=Los geht’s
+154 851 0 0	text=Los geht’s
+16 915 370 15	text=Ältere Formen und Größen lines=1
+152 951 99 18	text=Zurückhaltend lines=1
+152 951 0 0	text=Zurückhaltend
+152 951 0 0	text=Zurückhaltend
+146 1012 111 20	text=Ohne Rahmen lines=1
+146 1012 0 0	text=Ohne Rahmen
+146 1012 0 0	text=Ohne Rahmen
+178 1078 46 24	text=Groß lines=1
+178 1078 0 0	text=Groß
+178 1078 0 0	text=Groß
+16 1134 129 14	text=Ende der Bausteinseite lines=1
+172 74 58 20	text=Knöpfe lines=1

@@ -1,0 +1,90 @@
+# englishDark
+16 78 44 44	id=onboarding.backButton role=button label=Back actionable=True
+20 130 362 4	id=onboarding.progress role=other label=Server address value=Step 2 of 3
+20 158 149 33	role=staticText label=Your server
+20 199 362 42	role=staticText label=Enter the address of your self-hosted HealthLog instance.
+32 274 46 14	role=staticText label=Address
+44 308 314 20	id=onboarding.serverCustom role=textField label=e.g. myserver.example.com value=https:// actionable=True
+32 348 338 30	role=staticText label=https:// is added automatically. Self-signed certificates are currently not supported.
+16 407 370 44	id=onboarding.serverURLAccessHeaders role=button label=Advanced value=Collapsed actionable=True
+49 467 213 18	role=staticText label=The address could not be read.
+20 533 362 56	id=onboarding.serverURLContinue role=button label=Continue actionable=True
+20 158 149 33	text=Your server lines=1
+20 199 362 42	text=Enter the address of your self-hosted HealthLog instance. lines=2
+32 274 46 14	text=Address lines=1
+44 308 314 20	text=https:// lines=1
+32 348 338 30	text=https:// is added automatically. Self-signed certificates are currently not supported. lines=2
+155 420 73 18	text=Advanced lines=1
+49 467 213 18	text=The address could not be read. lines=1
+143 550 84 24	text=Continue lines=1
+143 550 0 0	text=Continue
+143 550 0 0	text=Continue
+143 550 0 0	text=Continue
+# germanLargestFont
+16 78 64 44	id=onboarding.backButton role=button label=Zurück actionable=True
+20 130 362 4	id=onboarding.progress role=other label=Server-Adresse value=Schritt 2 von 3
+20 158 201 45	role=staticText label=Dein Server
+20 211 362 110	role=staticText label=Gib die Adresse deiner selbstgehosteten HealthLog-Instanz ein.
+32 353 84 29	role=staticText label=Adresse
+44 401 314 35	id=onboarding.serverCustom role=textField label=z.B. meinserver.example.com value=https:// actionable=True
+32 456 338 93	role=staticText label=https:// wird automatisch ergänzt. Self-Signed-Zertifikate aktuell nicht unterstützt.
+16 577 370 44	id=onboarding.serverURLAccessHeaders role=button label=Erweitert value=Eingeklappt actionable=True
+64 637 318 68	role=staticText label=Die Adresse konnte nicht gelesen werden.
+20 753 362 56	id=onboarding.serverURLContinue role=button label=Weiter actionable=True
+20 158 201 45	text=Dein Server lines=1
+20 211 362 110	text=Gib die Adresse deiner selbstgehosteten HealthLog-Instanz ein. lines=3
+32 353 84 29	text=Adresse lines=1
+44 401 314 35	text=https:// lines=1
+32 456 338 93	text=https:// wird automatisch ergänzt. Self-Signed-Zertifikate aktuell nicht unterstützt. lines=3
+129 583 112 32	text=Erweitert lines=1
+64 637 318 68	text=Die Adresse konnte nicht gelesen werden. lines=2
+127 761 100 41	text=Weiter lines=1
+127 761 0 0	text=Weiter
+127 761 0 0	text=Weiter
+127 761 0 0	text=a a
+127 761 0 0	text=aa
+127 761 0 0	text=Weiter
+# germanLight
+16 78 44 44	id=onboarding.backButton role=button label=Zurück actionable=True
+20 130 362 4	id=onboarding.progress role=other label=Server-Adresse value=Schritt 2 von 3
+20 158 151 33	role=staticText label=Dein Server
+20 199 362 42	role=staticText label=Gib die Adresse deiner selbstgehosteten HealthLog-Instanz ein.
+32 274 46 14	role=staticText label=Adresse
+44 308 314 20	id=onboarding.serverCustom role=textField label=z.B. meinserver.example.com value=https:// actionable=True
+32 348 338 30	role=staticText label=https:// wird automatisch ergänzt. Self-Signed-Zertifikate aktuell nicht unterstützt.
+16 407 370 44	id=onboarding.serverURLAccessHeaders role=button label=Erweitert value=Eingeklappt actionable=True
+49 467 287 18	role=staticText label=Die Adresse konnte nicht gelesen werden.
+20 533 362 56	id=onboarding.serverURLContinue role=button label=Weiter actionable=True
+20 158 151 33	text=Dein Server lines=1
+20 199 362 42	text=Gib die Adresse deiner selbstgehosteten HealthLog-Instanz ein. lines=2
+32 274 46 14	text=Adresse lines=1
+44 308 314 20	text=https:// lines=1
+32 348 338 30	text=https:// wird automatisch ergänzt. Self-Signed-Zertifikate aktuell nicht unterstützt. lines=2
+159 420 65 18	text=Erweitert lines=1
+49 467 287 18	text=Die Adresse konnte nicht gelesen werden. lines=1
+155 550 60 24	text=Weiter lines=1
+155 550 0 0	text=Weiter
+155 550 0 0	text=Weiter
+155 550 0 0	text=Weiter
+# koreanLight
+16 78 44 44	id=onboarding.backButton role=button label=뒤로 actionable=True
+20 130 362 4	id=onboarding.progress role=other label=서버 주소 value=3단계 중 2단계
+20 158 85 41	role=staticText label=내 서버
+20 207 362 47	role=staticText label=직접 호스팅하는 HealthLog 인스턴스의 주소를 입력하세요.
+32 286 23 18	role=staticText label=주소
+44 324 314 20	id=onboarding.serverCustom role=textField label=예: myserver.example.com value=https:// actionable=True
+32 365 338 34	role=staticText label=https://는 자동으로 붙어요. 자체 서명 인증서는 현재 지원하지 않아요.
+16 427 370 44	id=onboarding.serverURLAccessHeaders role=button label=고급 value=접힘 actionable=True
+49 487 139 22	role=staticText label=주소를 읽을 수 없어요.
+20 557 362 56	id=onboarding.serverURLContinue role=button label=계속 actionable=True
+20 158 85 41	text=내 서버 lines=1
+20 207 362 47	text=직접 호스팅하는 HealthLog 인스턴스의 주소를 입력하세요. lines=2
+32 286 23 18	text=주소 lines=1
+44 324 314 20	text=https:// lines=1
+32 365 338 34	text=https://는 자동으로 붙어요. 자체 서명 인증서는 현재 지원하지 않아요. lines=2
+178 438 28 22	text=고급 lines=1
+49 487 139 22	text=주소를 읽을 수 없어요. lines=1
+167 570 37 30	text=계속 lines=1
+167 570 0 0	text=계속
+167 570 0 0	text=계속
+167 570 0 0	text=계속

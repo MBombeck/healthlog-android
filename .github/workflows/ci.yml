@@ -14,13 +14,15 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  build:
+  # The cheap checks first: they answer in seconds.
+  guards:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: 2
 
       - name: Read the iOS reference
         id: ios
@@ -32,19 +34,46 @@ jobs:
           repository: ${{ steps.ios.outputs.repository }}
           ref: ${{ steps.ios.outputs.commit }}
           path: .ios
-          sparse-checkout: HealthLog
+          sparse-checkout: |
+            HealthLog
+            HealthLogTests
           persist-credentials: false
 
-      # The cheap checks first: they answer in seconds.
       - name: Guards
+        env:
+          # A pull request is checked as its merge, whose first parent is main.
+          BASE: ${{ github.event_name == 'pull_request' && '--base HEAD^1' || '' }}
         run: |
           python3 -m unittest discover -s port/tests
           python3 port/examples.py --check
           python3 port/forbidden.py
-          python3 port/portmap.py --ios .ios check
+          python3 port/portmap.py --ios .ios check $BASE
           python3 port/tokens.py --ios .ios --check
           python3 port/strings.py --ios .ios --check
+          python3 port/swift_tests.py --ios .ios --check
           python3 port/symbols/build.py --check
+
+  # In two halves, each on its own machine: nobody waits longer than twelve minutes.
+  build:
+    name: build (${{ matrix.part }})
+    needs: guards
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - part: pages
+            tasks: :designsystem:testDebugUnitTest :feature:medications:testDebugUnitTest :feature:charts:testDebugUnitTest
+          # Everything else, so a new module is tested without a line here.
+          - part: rest
+            tasks: >-
+              :core:test testDebugUnitTest :app:lintDebug :app:assembleDebug
+              -x :designsystem:testDebugUnitTest -x :feature:medications:testDebugUnitTest -x :feature:charts:testDebugUnitTest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
@@ -68,21 +97,17 @@ jobs:
       # The shrunk release build takes four minutes and is made after a merge.
       - name: Build, test, lint
         run: |
-          ./gradlew --continue \
-            :core:test testDebugUnitTest :app:lintDebug :app:assembleDebug \
-            ${{ github.event_name != 'pull_request' && ':app:assembleRelease' || '' }}
-
-      - name: Summary
-        if: always()
-        run: python3 port/summary.py >> "$GITHUB_STEP_SUMMARY"
+          ./gradlew --continue ${{ matrix.tasks }} \
+            ${{ github.event_name != 'pull_request' && matrix.part == 'rest' && ':app:assembleRelease' || '' }}
 
       - name: Upload captures
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: captures
+          name: captures-${{ matrix.part }}
           path: |
             **/build/outputs/captures/
+            **/build/test-results/
           if-no-files-found: warn
           retention-days: 14
 
@@ -90,6 +115,28 @@ jobs:
         if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: reports
+          name: reports-${{ matrix.part }}
           path: "**/build/reports/"
           retention-days: 7
+
+  captures:
+    needs: build
+    if: always() && needs.build.result != 'skipped' && needs.build.result != 'cancelled'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: captures-*
+          merge-multiple: true
+
+      - name: Captures against the accepted ones
+        run: python3 port/accepted.py check
+
+      - name: Summary
+        if: always()
+        run: python3 port/summary.py >> "$GITHUB_STEP_SUMMARY"

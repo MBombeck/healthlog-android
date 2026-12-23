@@ -18,6 +18,7 @@ dependencies {
     api(libs.compose.animation)
     api(libs.compose.ui)
     implementation(libs.haze)
+    implementation(libs.haze.blur)
     implementation(libs.haze.glass)
     api(libs.navigation3.ui)
     api(libs.lifecycle.viewmodel.compose)

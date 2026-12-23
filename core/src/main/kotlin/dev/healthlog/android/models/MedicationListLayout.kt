@@ -41,3 +41,4 @@ data class MedicationListLayout(
 data class MedicationListLayoutPatch(val order: List<String>? = null, @Required val version: Int = 1)
 
 // omitted: MedicationListView: it has one case, the cards
+// omitted: cards, view: how the medications stand on the wide start page of the web

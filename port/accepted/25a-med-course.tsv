@@ -1,0 +1,76 @@
+# englishDark
+32 141 338 34	id=med.courses.edit.startsOn role=other
+32 149 64 18	role=staticText label=Starts on
+249 141 121 34	role=button label=Jan 10, 2025 actionable=True
+32 201 338 34	id=med.courses.edit.endsOn role=other
+32 209 56 18	role=staticText label=Ends on
+243 201 127 34	role=button label=Dec 20, 2025 actionable=True
+32 256 272 14	role=staticText label=Doses you logged in this time stay in the history.
+32 294 338 44	id=med.courses.edit.delete role=button label=Delete course actionable=True
+141 74 119 20	role=staticText label=Correct course heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+342 62 44 44	id=med.courses.edit.save role=button label=Save actionable=True
+32 149 64 18	text=Starts on lines=1
+261 148 97 20	text=Jan 10, 2025 lines=1
+32 209 56 18	text=Ends on lines=1
+255 208 103 20	text=Dec 20, 2025 lines=1
+32 256 272 14	text=Doses you logged in this time stay in the history. lines=1
+32 307 98 18	text=Delete course lines=1
+141 74 119 20	text=Correct course lines=1
+# germanLargestFont
+32 136 338 79	id=med.courses.edit.startsOn role=other
+32 136 136 32	role=staticText label=Beginnt am
+32 172 190 43	role=button label=10. Jan. 2025 actionable=True
+32 231 338 79	id=med.courses.edit.endsOn role=other
+32 231 113 32	role=staticText label=Endet am
+32 267 199 43	role=button label=20. Dez. 2025 actionable=True
+32 326 338 61	role=staticText label=Was du in dieser Zeit erfasst hast, bleibt im Verlauf.
+32 411 338 44	id=med.courses.edit.delete role=button label=Behandlung löschen actionable=True
+124 74 155 20	role=staticText label=Behandlung ändern heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+342 62 44 44	id=med.courses.edit.save role=button label=Speichern actionable=True
+32 136 136 32	text=Beginnt am lines=1
+44 176 166 35	text=10. Jan. 2025 lines=1
+32 231 113 32	text=Endet am lines=1
+44 271 175 35	text=20. Dez. 2025 lines=1
+32 326 338 61	text=Was du in dieser Zeit erfasst hast, bleibt im Verlauf. lines=2
+32 417 244 32	text=Behandlung löschen lines=1
+124 74 155 20	text=Behandlung ändern lines=1
+# germanLight
+32 141 338 34	id=med.courses.edit.startsOn role=other
+32 149 80 18	role=staticText label=Beginnt am
+244 141 126 34	role=button label=10. Jan. 2025 actionable=True
+32 201 338 34	id=med.courses.edit.endsOn role=other
+32 209 66 18	role=staticText label=Endet am
+239 201 131 34	role=button label=20. Dez. 2025 actionable=True
+32 256 289 14	role=staticText label=Was du in dieser Zeit erfasst hast, bleibt im Verlauf.
+32 294 338 44	id=med.courses.edit.delete role=button label=Behandlung löschen actionable=True
+124 74 155 20	role=staticText label=Behandlung ändern heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+342 62 44 44	id=med.courses.edit.save role=button label=Speichern actionable=True
+32 149 80 18	text=Beginnt am lines=1
+256 148 102 20	text=10. Jan. 2025 lines=1
+32 209 66 18	text=Endet am lines=1
+251 208 107 20	text=20. Dez. 2025 lines=1
+32 256 289 14	text=Was du in dieser Zeit erfasst hast, bleibt im Verlauf. lines=1
+32 307 143 18	text=Behandlung löschen lines=1
+124 74 155 20	text=Behandlung ändern lines=1
+# koreanLight
+32 141 338 34	id=med.courses.edit.startsOn role=other
+32 147 42 22	role=staticText label=시작일
+228 141 142 34	role=button label=2025년 1월 10일 actionable=True
+32 201 338 34	id=med.courses.edit.endsOn role=other
+32 207 42 22	role=staticText label=종료일
+215 201 155 34	role=button label=2025년 12월 20일 actionable=True
+32 256 200 18	role=staticText label=이 기간에 기록한 복용은 기록에 남아요.
+32 298 338 44	id=med.courses.edit.delete role=button label=복용 기간 삭제 actionable=True
+150 72 102 25	role=staticText label=복용 기간 수정 heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+342 62 44 44	id=med.courses.edit.save role=button label=저장 actionable=True
+32 147 42 22	text=시작일 lines=1
+240 146 118 25	text=2025년 1월 10일 lines=1
+32 207 42 22	text=종료일 lines=1
+227 206 131 25	text=2025년 12월 20일 lines=1
+32 256 200 18	text=이 기간에 기록한 복용은 기록에 남아요. lines=1
+32 309 91 22	text=복용 기간 삭제 lines=1
+150 72 102 25	text=복용 기간 수정 lines=1

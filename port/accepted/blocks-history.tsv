@@ -1,0 +1,182 @@
+# englishDark
+0 0 402 874	id=blocks.ready role=other
+16 136 370 15	role=staticText label=Verlauf, Drill-Zeile und Zubehör heading=True
+32 167 338 44	role=staticText label=Heute, 08:15, Apple Health, 128/82 mmHg
+32 227 338 44	role=staticText label=Erhöht
+32 287 338 44	role=staticText label=Alle Messungen anzeigen, 248 entries in the period
+32 363 338 44	role=staticText label=Datenschutzerklärung
+32 423 338 44	role=staticText label=Weitere Werte, 3 ausgeblendet
+32 483 338 44	role=staticText label=Weniger Werte
+16 559 370 15	role=staticText label=Zeile mit Wert und Status heading=True
+32 591 338 44	role=staticText label=Über Bereich
+32 651 338 44	role=staticText label=Im Bereich
+32 711 338 44	role=staticText label=128/82 mmHg
+16 779 129 14	id=blocks.end role=staticText label=Ende der Bausteinseite
+129 74 144 20	role=staticText label=Verlauf und Werte heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+16 136 370 15	text=Verlauf, Drill-Zeile und Zubehör lines=1
+32 172 88 18	text=Heute, 08:15 lines=1
+32 192 73 14	text=Apple Health lines=1
+243 180 104 18	text=128/82 mmHg lines=1
+32 232 103 18	text=Gestern, 21:40 lines=1
+32 252 141 14	text=Manuell, nach dem Sport lines=1
+243 232 104 18	text=141/90 mmHg lines=1
+309 252 38 14	text=Erhöht lines=1
+32 292 181 18	text=Alle Messungen anzeigen lines=1
+32 312 138 14	text=248 entries in the period lines=1
+70 376 155 18	text=Datenschutzerklärung lines=1
+32 428 101 18	text=Weitere Werte lines=1
+32 448 87 14	text=3 ausgeblendet lines=1
+32 496 106 18	text=Weniger Werte lines=1
+16 559 370 15	text=Zeile mit Wert und Status lines=1
+32 596 25 18	text=INR lines=1
+32 616 44 14	text=2 Werte lines=1
+347 596 23 18	text=1,3 lines=1
+295 616 75 14	text=Über Bereich lines=1
+32 656 136 18	text=C-reaktives Protein lines=1
+32 676 44 14	text=5 Werte lines=1
+306 656 64 18	text=2,1 mg/L lines=1
+309 676 61 14	text=Im Bereich lines=1
+32 716 68 18	text=Blutdruck lines=1
+32 736 71 14	text=Heute, 08:15 lines=1
+269 724 53 18	text=128/82 lines=1
+322 724 48 18	text= mmHg lines=1
+16 779 129 14	text=Ende der Bausteinseite lines=1
+129 74 144 20	text=Verlauf und Werte lines=1
+# germanLargestFont
+0 0 402 874	id=blocks.ready role=other
+16 136 370 30	role=staticText label=Verlauf, Drill-Zeile und Zubehör heading=True
+32 182 338 99	role=staticText label=Heute, 08:15, Apple Health, 128/82 mmHg
+32 297 338 130	role=staticText label=Erhöht
+32 443 338 63	role=staticText label=Alle Messungen anzeigen, 248 Einträge im Zeitraum
+32 538 338 71	role=staticText label=Datenschutzerklärung
+32 625 338 63	role=staticText label=Weitere Werte, 3 ausgeblendet
+32 704 338 44	role=staticText label=Weniger Werte
+16 780 370 30	role=staticText label=Zeile mit Wert und Status heading=True
+32 826 338 130	role=staticText label=Über Bereich
+32 972 338 130	role=staticText label=Im Bereich
+32 1118 338 99	role=staticText label=128/82 mmHg
+16 1241 238 29	id=blocks.end role=staticText label=Ende der Bausteinseite
+129 74 144 20	role=staticText label=Verlauf und Werte heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+16 136 370 30	text=Verlauf, Drill-Zeile und Zubehör lines=1
+32 182 149 32	text=Heute, 08:15 lines=1
+32 216 134 29	text=Apple Health lines=1
+32 249 184 32	text=128/82 mmHg lines=1
+32 297 174 32	text=Gestern, 21:40 lines=1
+32 331 258 29	text=Manuell, nach dem Sport lines=1
+32 364 184 32	text=141/90 mmHg lines=1
+58 398 71 29	text=Erhöht lines=1
+32 443 305 32	text=Alle Messungen anzeigen lines=1
+32 477 262 29	text=248 Einträge im Zeitraum lines=1
+32 577 264 32	text=Datenschutzerklärung lines=1
+32 625 169 32	text=Weitere Werte lines=1
+32 659 161 29	text=3 ausgeblendet lines=1
+32 710 177 32	text=Weniger Werte lines=1
+16 780 370 30	text=Zeile mit Wert und Status lines=1
+32 826 43 32	text=INR lines=1
+32 860 82 29	text=2 Werte lines=1
+32 893 42 32	text=1,3 lines=1
+58 927 139 29	text=Über Bereich lines=1
+32 972 231 32	text=C-reaktives Protein lines=1
+32 1006 82 29	text=5 Werte lines=1
+32 1039 112 32	text=2,1 mg/L lines=1
+61 1073 113 29	text=Im Bereich lines=1
+32 1118 116 32	text=Blutdruck lines=1
+32 1152 130 29	text=Heute, 08:15 lines=1
+32 1185 96 32	text=128/82 lines=1
+128 1185 82 32	text= mmHg lines=1
+32 1185 0 0	text=128/82
+32 1185 0 0	text=mmHg
+16 1241 238 29	text=Ende der Bausteinseite lines=1
+129 74 144 20	text=Verlauf und Werte lines=1
+# germanLight
+0 0 402 874	id=blocks.ready role=other
+16 136 370 15	role=staticText label=Verlauf, Drill-Zeile und Zubehör heading=True
+32 167 338 44	role=staticText label=Heute, 08:15, Apple Health, 128/82 mmHg
+32 227 338 44	role=staticText label=Erhöht
+32 287 338 44	role=staticText label=Alle Messungen anzeigen, 248 Einträge im Zeitraum
+32 363 338 44	role=staticText label=Datenschutzerklärung
+32 423 338 44	role=staticText label=Weitere Werte, 3 ausgeblendet
+32 483 338 44	role=staticText label=Weniger Werte
+16 559 370 15	role=staticText label=Zeile mit Wert und Status heading=True
+32 591 338 44	role=staticText label=Über Bereich
+32 651 338 44	role=staticText label=Im Bereich
+32 711 338 44	role=staticText label=128/82 mmHg
+16 779 129 14	id=blocks.end role=staticText label=Ende der Bausteinseite
+129 74 144 20	role=staticText label=Verlauf und Werte heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+16 136 370 15	text=Verlauf, Drill-Zeile und Zubehör lines=1
+32 172 88 18	text=Heute, 08:15 lines=1
+32 192 73 14	text=Apple Health lines=1
+243 180 104 18	text=128/82 mmHg lines=1
+32 232 103 18	text=Gestern, 21:40 lines=1
+32 252 141 14	text=Manuell, nach dem Sport lines=1
+243 232 104 18	text=141/90 mmHg lines=1
+309 252 38 14	text=Erhöht lines=1
+32 292 181 18	text=Alle Messungen anzeigen lines=1
+32 312 143 14	text=248 Einträge im Zeitraum lines=1
+70 376 155 18	text=Datenschutzerklärung lines=1
+32 428 101 18	text=Weitere Werte lines=1
+32 448 87 14	text=3 ausgeblendet lines=1
+32 496 106 18	text=Weniger Werte lines=1
+16 559 370 15	text=Zeile mit Wert und Status lines=1
+32 596 25 18	text=INR lines=1
+32 616 44 14	text=2 Werte lines=1
+347 596 23 18	text=1,3 lines=1
+295 616 75 14	text=Über Bereich lines=1
+32 656 136 18	text=C-reaktives Protein lines=1
+32 676 44 14	text=5 Werte lines=1
+306 656 64 18	text=2,1 mg/L lines=1
+309 676 61 14	text=Im Bereich lines=1
+32 716 68 18	text=Blutdruck lines=1
+32 736 71 14	text=Heute, 08:15 lines=1
+269 724 53 18	text=128/82 lines=1
+322 724 48 18	text= mmHg lines=1
+16 779 129 14	text=Ende der Bausteinseite lines=1
+129 74 144 20	text=Verlauf und Werte lines=1
+# koreanLight
+0 0 402 874	id=blocks.ready role=other
+16 136 370 15	role=staticText label=Verlauf, Drill-Zeile und Zubehör heading=True
+32 167 338 44	role=staticText label=Heute, 08:15, Apple Health, 128/82 mmHg
+32 227 338 44	role=staticText label=Erhöht
+32 287 338 44	role=staticText label=Alle Messungen anzeigen, 기간 내 기록 248개
+32 363 338 44	role=staticText label=Datenschutzerklärung
+32 423 338 44	role=staticText label=Weitere Werte, 3 ausgeblendet
+32 483 338 44	role=staticText label=Weniger Werte
+16 559 370 15	role=staticText label=Zeile mit Wert und Status heading=True
+32 591 338 44	role=staticText label=Über Bereich
+32 651 338 44	role=staticText label=Im Bereich
+32 711 338 44	role=staticText label=128/82 mmHg
+16 779 129 14	id=blocks.end role=staticText label=Ende der Bausteinseite
+129 74 144 20	role=staticText label=Verlauf und Werte heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+16 136 370 15	text=Verlauf, Drill-Zeile und Zubehör lines=1
+32 172 88 18	text=Heute, 08:15 lines=1
+32 192 73 14	text=Apple Health lines=1
+243 180 104 18	text=128/82 mmHg lines=1
+32 232 103 18	text=Gestern, 21:40 lines=1
+32 252 141 14	text=Manuell, nach dem Sport lines=1
+243 232 104 18	text=141/90 mmHg lines=1
+309 252 38 14	text=Erhöht lines=1
+32 290 181 18	text=Alle Messungen anzeigen lines=1
+32 310 100 18	text=기간 내 기록 248개 lines=1
+70 376 155 18	text=Datenschutzerklärung lines=1
+32 428 101 18	text=Weitere Werte lines=1
+32 448 87 14	text=3 ausgeblendet lines=1
+32 496 106 18	text=Weniger Werte lines=1
+16 559 370 15	text=Zeile mit Wert und Status lines=1
+32 596 25 18	text=INR lines=1
+32 616 44 14	text=2 Werte lines=1
+347 596 23 18	text=1,3 lines=1
+295 616 75 14	text=Über Bereich lines=1
+32 656 136 18	text=C-reaktives Protein lines=1
+32 676 44 14	text=5 Werte lines=1
+306 656 64 18	text=2,1 mg/L lines=1
+309 676 61 14	text=Im Bereich lines=1
+32 716 68 18	text=Blutdruck lines=1
+32 736 71 14	text=Heute, 08:15 lines=1
+269 724 53 18	text=128/82 lines=1
+322 724 48 18	text= mmHg lines=1
+16 779 129 14	text=Ende der Bausteinseite lines=1
+129 74 144 20	text=Verlauf und Werte lines=1

@@ -2,10 +2,12 @@ package dev.healthlog.android.designsystem
 
 import dev.healthlog.android.util.AppLanguage
 import dev.healthlog.android.util.Calendar
+import dev.healthlog.android.util.DeviceLocale
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.LocaleFormats
 import dev.healthlog.android.util.RawRepresentable
 import dev.healthlog.android.util.UserDefaults
+import dev.healthlog.android.util.countingHours
 import dev.healthlog.android.util.fromRawValue
 import dev.healthlog.android.util.localized
 import java.time.Instant
@@ -44,7 +46,7 @@ enum class HLDateFormat(override val rawValue: String) : RawRepresentable {
     /** A locale that writes the date in this order. */
     val formattingLocale: Locale
         get() = when (this) {
-            auto -> Locale.getDefault()
+            auto -> DeviceLocale.current
             dayMonthYear -> AppLanguage.current.dayMonthYearLocale
             monthDayYear -> Locale.US
             yearMonthDay -> Locale.CANADA
@@ -68,8 +70,8 @@ enum class HLDateFormat(override val rawValue: String) : RawRepresentable {
 
         private fun dateTimeLocale(dateOrder: Locale, timeFormat: HLTimeFormat): Locale = when (timeFormat) {
             HLTimeFormat.auto -> dateOrder
-            HLTimeFormat.twelveHour -> Locale.Builder().setLocale(dateOrder).setUnicodeLocaleKeyword("hc", "h12").build()
-            HLTimeFormat.twentyFourHour -> Locale.Builder().setLocale(dateOrder).setUnicodeLocaleKeyword("hc", "h23").build()
+            HLTimeFormat.twelveHour -> dateOrder.countingHours("h12")
+            HLTimeFormat.twentyFourHour -> dateOrder.countingHours("h23")
         }
 
         private val HLTimeFormat.skeleton: String get() = when (this) {

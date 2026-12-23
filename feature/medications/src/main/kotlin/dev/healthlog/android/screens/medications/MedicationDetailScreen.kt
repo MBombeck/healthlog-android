@@ -28,11 +28,13 @@ import androidx.compose.ui.platform.LocalDensity
 import dev.healthlog.android.designsystem.HLNavigationPage
 import dev.healthlog.android.designsystem.HLPage
 import dev.healthlog.android.designsystem.HLSpace
+import dev.healthlog.android.designsystem.HLSyncStatusFooter
 import dev.healthlog.android.designsystem.HlConfirmDestructive
 import dev.healthlog.android.designsystem.HlDeleteConfirmation
 import dev.healthlog.android.designsystem.HlErrorBannerOverlay
 import dev.healthlog.android.designsystem.HlPullToRefresh
 import dev.healthlog.android.designsystem.LocalAccessibilityReduceMotion
+import dev.healthlog.android.designsystem.LocalNavigationPath
 import dev.healthlog.android.designsystem.LocalSafeAreaInsets
 import dev.healthlog.android.designsystem.ScrollViewProxy
 import dev.healthlog.android.designsystem.hlAnimation
@@ -139,6 +141,8 @@ fun MedicationDetailScreen(
 @Composable
 private fun Sections(state: MedicationDetailScreenState, isHistoryExpanded: Boolean, onToggleHistory: () -> Unit, verlaufAnchor: Modifier) {
     val store = state.store
+    // The stack this page stands in: the one of the medications, or the one of the metric whose chart led here.
+    val path = LocalNavigationPath.current
     val display = store.compliance?.complianceDisplay
     MedicationHeroSection(
         store.medication,
@@ -205,11 +209,12 @@ private fun Sections(state: MedicationDetailScreenState, isHistoryExpanded: Bool
     RelatedRecordsLoadedSection(state.related) { link ->
         // Of the kinds with a page only the medication is here.
         if (link.kind == RelatedLink.Kind.medication) {
-            { state.container.appRouter.medsPath += MedicationDetailRoute(link.recordID) }
+            { path?.add(MedicationDetailRoute(link.recordID)) }
         } else {
             null
         }
     }
+    HLSyncStatusFooter(screenLoading = store.isLoading)
 }
 
 /** `.transition(.opacity.combined(with: .move(edge: .top)))` under `withAnimation(.smooth(duration: 0.25))`, and the rest of the page makes room. */
@@ -247,6 +252,7 @@ private fun DeepLinkFocus(focus: MedicationDetailRoute.Focus, didApply: Boolean,
 /** The note of the last change of the dose that has one. */
 private fun doseChangeNote(details: Glp1DetailsDTO?): String? = details?.doseChanges?.asReversed()?.firstNotNullOfOrNull { it.note?.ifEmpty { null } }
 
+// omitted: EditMedicationSheet, MedicationSupplyEditorSheet: opened in the browser until their packages come
 // omitted: SupplyEditorTarget, editing: the editors of the supply and of the medication have their own packages
 // omitted: composition: what a supplement contains, with its own package
 // omitted: sheet: the two sheets of the page are those editors

@@ -13,7 +13,15 @@ class SettingsRepository(private val api: APIClientProtocol) {
     suspend fun profile(): UserProfile = api.send(APIRequest.get<UserProfile>("/api/user/profile"))
 
     suspend fun authMeServerPrefs(): AuthMeServerPrefs = api.send(APIRequest.get<AuthMeServerPrefs>("/api/auth/me"))
+
+    /** The language the server words its own texts in. It answers with the one in force; one it does not have is a 422. */
+    suspend fun setAccountLanguage(code: String): String =
+        api.send(APIRequest.put<AccountLanguageDTO, _>("/api/auth/me/locale", AccountLanguageDTO(locale = code))).locale
 }
+
+/** Request and answer of `PUT /api/auth/me/locale`. */
+@Serializable
+data class AccountLanguageDTO(val locale: String)
 
 /** What `/api/auth/me` says about units and days. Every field on its own. */
 @Serializable(with = AuthMeServerPrefs.Serializer::class)

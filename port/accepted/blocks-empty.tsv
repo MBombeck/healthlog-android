@@ -1,0 +1,62 @@
+# englishDark
+0 0 402 874	id=blocks.ready role=other
+117 360 169 20	role=staticText label=Noch keine Workouts heading=True
+32 388 338 38	role=staticText label=Workouts erscheinen hier, sobald Apple Watch oder Withings sie liefern.
+41 438 320 48	role=button label=Verbinden actionable=True
+16 687 129 14	id=blocks.end role=staticText label=Ende der Bausteinseite
+157 74 89 20	role=staticText label=Leere Seite heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+117 360 169 20	text=Noch keine Workouts lines=1
+32 388 338 38	text=Workouts erscheinen hier, sobald Apple Watch oder Withings sie liefern. lines=2
+160 452 83 20	text=Verbinden lines=1
+160 452 0 0	text=Verbinden
+160 452 0 0	text=Verbinden
+16 687 129 14	text=Ende der Bausteinseite lines=1
+157 74 89 20	text=Leere Seite lines=1
+# germanLargestFont
+0 0 402 874	id=blocks.ready role=other
+61 320 279 35	role=staticText label=Noch keine Workouts heading=True
+32 362 338 104	role=staticText label=Workouts erscheinen hier, sobald Apple Watch oder Withings sie liefern.
+41 479 320 48	role=button label=Verbinden actionable=True
+16 687 238 29	id=blocks.end role=staticText label=Ende der Bausteinseite
+157 74 89 20	role=staticText label=Leere Seite heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+61 320 279 35	text=Noch keine Workouts lines=1
+32 362 338 104	text=Workouts erscheinen hier, sobald Apple Watch oder Withings sie liefern. lines=3
+134 485 134 35	text=Verbinden lines=1
+134 485 0 0	text=Verbinden
+134 485 0 0	text=a a
+134 485 0 0	text=aa
+134 485 0 0	text=Verbinden
+16 687 238 29	text=Ende der Bausteinseite lines=1
+157 74 89 20	text=Leere Seite lines=1
+# germanLight
+0 0 402 874	id=blocks.ready role=other
+117 360 169 20	role=staticText label=Noch keine Workouts heading=True
+32 388 338 38	role=staticText label=Workouts erscheinen hier, sobald Apple Watch oder Withings sie liefern.
+41 438 320 48	role=button label=Verbinden actionable=True
+16 687 129 14	id=blocks.end role=staticText label=Ende der Bausteinseite
+157 74 89 20	role=staticText label=Leere Seite heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+117 360 169 20	text=Noch keine Workouts lines=1
+32 388 338 38	text=Workouts erscheinen hier, sobald Apple Watch oder Withings sie liefern. lines=2
+160 452 83 20	text=Verbinden lines=1
+160 452 0 0	text=Verbinden
+160 452 0 0	text=Verbinden
+16 687 129 14	text=Ende der Bausteinseite lines=1
+157 74 89 20	text=Leere Seite lines=1
+# koreanLight
+0 0 402 874	id=blocks.ready role=other
+117 360 169 20	role=staticText label=Noch keine Workouts heading=True
+32 388 338 38	role=staticText label=Workouts erscheinen hier, sobald Apple Watch oder Withings sie liefern.
+41 438 320 48	role=button label=Verbinden actionable=True
+16 687 129 14	id=blocks.end role=staticText label=Ende der Bausteinseite
+157 74 89 20	role=staticText label=Leere Seite heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+117 360 169 20	text=Noch keine Workouts lines=1
+32 388 338 38	text=Workouts erscheinen hier, sobald Apple Watch oder Withings sie liefern. lines=2
+160 452 83 20	text=Verbinden lines=1
+160 452 0 0	text=Verbinden
+160 452 0 0	text=Verbinden
+16 687 129 14	text=Ende der Bausteinseite lines=1
+157 74 89 20	text=Leere Seite lines=1

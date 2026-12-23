@@ -1,9 +1,11 @@
 package dev.healthlog.android.designsystem
 
+import dev.healthlog.android.util.DeviceLocale
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.LocaleFormats
 import dev.healthlog.android.util.RawRepresentable
 import dev.healthlog.android.util.UserDefaults
+import dev.healthlog.android.util.countingHours
 import dev.healthlog.android.util.fromRawValue
 import dev.healthlog.android.util.localized
 import dev.healthlog.android.util.rounded
@@ -27,10 +29,10 @@ enum class HLTimeFormat(override val rawValue: String) : RawRepresentable {
             twentyFourHour -> localized("settings.time_format.h24")
         }
 
-    /** The device's language with only the hours pinned. `h23` calls midnight 00:00, never 24:00. */
+    /** The device's language, and only the hours pinned by the account. */
     val formattingLocale: Locale
         get() = when (this) {
-            auto -> Locale.getDefault()
+            auto -> DeviceLocale.current
             twelveHour -> localeForcing("h12")
             twentyFourHour -> localeForcing("h23")
         }
@@ -43,8 +45,7 @@ enum class HLTimeFormat(override val rawValue: String) : RawRepresentable {
         /** What the server said last. */
         fun current(defaults: UserDefaults): HLTimeFormat = entries.fromRawValue(defaults.string(forKey = defaultsKey)) ?: auto
 
-        private fun localeForcing(cycle: String): Locale =
-            Locale.Builder().setLocale(Locale.getDefault()).setUnicodeLocaleKeyword("hc", cycle).build()
+        private fun localeForcing(cycle: String): Locale = Locale.getDefault().countingHours(cycle)
 
         /** 08:00, 8:00 AM: the form of the status bar. */
         fun shortTime(date: Instant, locale: Locale, timeZone: ZoneId): String =

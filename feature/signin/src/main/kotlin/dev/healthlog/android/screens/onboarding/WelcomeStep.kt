@@ -28,6 +28,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import dev.healthlog.android.designsystem.Font
 import dev.healthlog.android.designsystem.HLButton
+import dev.healthlog.android.designsystem.HLColor
 import dev.healthlog.android.designsystem.HLRadius
 import dev.healthlog.android.designsystem.HLRowGlyph
 import dev.healthlog.android.designsystem.HLRowMetrics
@@ -37,12 +38,12 @@ import dev.healthlog.android.designsystem.HLText
 import dev.healthlog.android.designsystem.HlBottomBar
 import dev.healthlog.android.designsystem.LocalAccessibilityReduceMotion
 import dev.healthlog.android.designsystem.LocalSafeAreaInsets
+import dev.healthlog.android.designsystem.R
 import dev.healthlog.android.designsystem.RoundedRectangle
 import dev.healthlog.android.designsystem.ScrollView
 import dev.healthlog.android.designsystem.Text
 import dev.healthlog.android.designsystem.localizedString
 import dev.healthlog.android.designsystem.swiftUISpring
-import dev.healthlog.android.designsystem.R
 
 /** What the app is, on one screen. The button stands under the scrolling part, so it is always in reach. */
 @Composable
@@ -54,6 +55,7 @@ fun WelcomeStep(onNext: () -> Unit) = HlBottomBar(
         )
     },
     modifier = Modifier.fillMaxSize(),
+    page = HLColor.background,
 ) { barHeight ->
     CompositionLocalProvider(LocalSafeAreaInsets provides PaddingValues(bottom = barHeight)) {
         ScrollView {

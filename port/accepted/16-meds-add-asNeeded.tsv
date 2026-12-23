@@ -1,0 +1,128 @@
+# englishDark
+32 172 338 20	role=textField label=e.g. Ozempic value=Ozempic actionable=True
+32 232 338 20	role=textField label=e.g. 1.0 mg value=1.0 mg actionable=True
+16 288 370 15	role=staticText label=Intake tracking heading=True
+32 319 338 44	role=staticText label=Track intake
+309 327 61 28	id=med.edit.trackIntake role=switch value=1 actionable=True
+16 395 370 15	role=staticText label=Schedule heading=True
+32 440 72 18	role=staticText label=How often
+195 438 175 20	role=button label=How often value=As needed (log only) actionable=True
+32 493 338 30	role=staticText label=No reminders or schedule. Just log each dose when you take it.
+16 563 370 15	role=staticText label=Course window heading=True
+32 607 64 18	role=staticText label=Starts on
+242 599 128 34	role=button label=Nov 30, 2026 actionable=True
+32 662 338 28	role=switch label=No end date value=1 actionable=True
+16 722 370 44	id=med.add.advanced role=button label=Advanced value=Collapsed actionable=True
+139 90 125 20	role=staticText label=Add medication heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Cancel actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=Add actionable=True
+32 172 338 20	text=Ozempic lines=1
+32 232 338 20	text=1.0 mg lines=1
+16 288 370 15	text=Intake tracking lines=1
+32 332 86 18	text=Track intake lines=1
+16 395 370 15	text=Schedule lines=1
+32 440 72 18	text=How often lines=1
+195 438 158 20	text=As needed (log only) lines=1
+32 493 338 30	text=No reminders or schedule. Just log each dose when you take it. lines=2
+16 563 370 15	text=Course window lines=1
+32 607 64 18	text=Starts on lines=1
+254 606 104 20	text=Nov 30, 2026 lines=1
+32 667 86 18	text=No end date lines=1
+155 735 73 18	text=Advanced lines=1
+139 90 125 20	text=Add medication lines=1
+# germanLargestFont
+32 183 338 35	role=textField label=z. B. Ozempic value=Ozempic actionable=True
+32 264 338 35	role=textField label=z. B. 1,0 mg value=1.0 mg actionable=True
+16 331 370 30	role=staticText label=Einnahme-Erfassung heading=True
+32 376 338 44	role=staticText label=Einnahmen erfassen
+309 384 61 28	id=med.edit.trackIntake role=switch value=1 actionable=True
+16 452 370 30	role=staticText label=Zeitplan heading=True
+32 504 85 32	role=staticText label=Wie oft
+133 503 237 35	role=button label=Wie oft value=Bei Bedarf (nur protokollieren) actionable=True
+32 558 338 93	role=staticText label=Keine Erinnerungen oder Zeitplan. Protokolliere einfach jede Dosis bei der Einnahme.
+16 683 370 30	role=staticText label=Behandlungszeitraum heading=True
+32 728 136 32	role=staticText label=Beginnt am
+32 765 200 43	role=button label=30. Nov. 2026 actionable=True
+32 829 338 32	role=switch label=Kein Enddatum value=1 actionable=True
+16 891 370 44	id=med.add.advanced role=button label=Erweitert value=Eingeklappt actionable=True
+152 90 99 20	role=staticText label=Medikament heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=Hinzufügen actionable=True
+32 183 338 35	text=Ozempic lines=1
+32 264 338 35	text=1.0 mg lines=1
+16 331 370 30	text=Einnahme-Erfassung lines=1
+32 382 243 32	text=Einnahmen erfassen lines=1
+16 452 370 30	text=Zeitplan lines=1
+32 504 85 32	text=Wie oft lines=1
+133 503 209 35	text=Bei Bedarf (nur protokollieren) lines=1
+32 558 338 93	text=Keine Erinnerungen oder Zeitplan. Protokolliere einfach jede Dosis bei der Einnahme. lines=3
+16 683 370 30	text=Behandlungszeitraum lines=1
+32 728 136 32	text=Beginnt am lines=1
+44 769 176 35	text=30. Nov. 2026 lines=1
+32 829 182 32	text=Kein Enddatum lines=1
+129 897 112 32	text=Erweitert lines=1
+152 90 99 20	text=Medikament lines=1
+# germanLight
+32 172 338 20	role=textField label=z. B. Ozempic value=Ozempic actionable=True
+32 232 338 20	role=textField label=z. B. 1,0 mg value=1.0 mg actionable=True
+16 288 370 15	role=staticText label=Einnahme-Erfassung heading=True
+32 319 338 44	role=staticText label=Einnahmen erfassen
+309 327 61 28	id=med.edit.trackIntake role=switch value=1 actionable=True
+16 395 370 15	role=staticText label=Zeitplan heading=True
+32 440 51 18	role=staticText label=Wie oft
+124 438 246 20	role=button label=Wie oft value=Bei Bedarf (nur protokollieren) actionable=True
+32 493 338 30	role=staticText label=Keine Erinnerungen oder Zeitplan. Protokolliere einfach jede Dosis bei der Einnahme.
+16 563 370 15	role=staticText label=Behandlungszeitraum heading=True
+32 607 80 18	role=staticText label=Beginnt am
+238 599 132 34	role=button label=30. Nov. 2026 actionable=True
+32 662 338 28	role=switch label=Kein Enddatum value=1 actionable=True
+16 722 370 44	id=med.add.advanced role=button label=Erweitert value=Eingeklappt actionable=True
+152 90 99 20	role=staticText label=Medikament heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=Hinzufügen actionable=True
+32 172 338 20	text=Ozempic lines=1
+32 232 338 20	text=1.0 mg lines=1
+16 288 370 15	text=Einnahme-Erfassung lines=1
+32 332 144 18	text=Einnahmen erfassen lines=1
+16 395 370 15	text=Zeitplan lines=1
+32 440 51 18	text=Wie oft lines=1
+124 438 229 20	text=Bei Bedarf (nur protokollieren) lines=1
+32 493 338 30	text=Keine Erinnerungen oder Zeitplan. Protokolliere einfach jede Dosis bei der Einnahme. lines=2
+16 563 370 15	text=Behandlungszeitraum lines=1
+32 607 80 18	text=Beginnt am lines=1
+250 606 108 20	text=30. Nov. 2026 lines=1
+32 667 106 18	text=Kein Enddatum lines=1
+159 735 65 18	text=Erweitert lines=1
+152 90 99 20	text=Medikament lines=1
+# koreanLight
+32 174 338 20	role=textField label=예: Ozempic value=Ozempic actionable=True
+32 234 338 20	role=textField label=예: 1.0 mg value=1.0 mg actionable=True
+16 288 370 19	role=staticText label=복용 추적 heading=True
+32 323 338 44	role=staticText label=복용 추적
+309 331 61 28	id=med.edit.trackIntake role=switch value=1 actionable=True
+16 399 370 19	role=staticText label=일정 heading=True
+32 444 28 22	role=staticText label=빈도
+244 443 126 25	role=button label=빈도 value=필요시 (기록만) actionable=True
+32 506 288 18	role=staticText label=알림이나 일정이 없어요. 복용할 때마다 기록만 하면 돼요.
+16 569 370 19	role=staticText label=복용 기간 heading=True
+32 615 42 22	role=staticText label=시작일
+217 609 153 34	role=button label=2026년 11월 30일 actionable=True
+32 672 338 28	role=switch label=종료일 없음 value=1 actionable=True
+16 732 370 44	id=med.add.advanced role=button label=고급 value=접힘 actionable=True
+175 88 51 25	role=staticText label=약 추가 heading=True
+16 78 44 44	id=hl.sheet.close role=button label=취소 actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=추가 actionable=True
+32 174 338 20	text=Ozempic lines=1
+32 234 338 20	text=1.0 mg lines=1
+16 288 370 19	text=복용 추적 lines=1
+32 334 59 22	text=복용 추적 lines=1
+16 399 370 19	text=일정 lines=1
+32 444 28 22	text=빈도 lines=1
+244 443 110 25	text=필요시 (기록만) lines=1
+32 506 288 18	text=알림이나 일정이 없어요. 복용할 때마다 기록만 하면 돼요. lines=1
+16 569 370 19	text=복용 기간 lines=1
+32 615 42 22	text=시작일 lines=1
+229 614 129 25	text=2026년 11월 30일 lines=1
+32 675 73 22	text=종료일 없음 lines=1
+178 743 28 22	text=고급 lines=1
+175 88 51 25	text=약 추가 lines=1

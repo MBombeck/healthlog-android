@@ -11,6 +11,8 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.produceState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
@@ -22,10 +24,12 @@ import androidx.compose.ui.text.style.TextAlign
 import dev.healthlog.android.stores.SyncAttention
 import dev.healthlog.android.stores.SyncPhase
 import dev.healthlog.android.util.Calendar
+import dev.healthlog.android.util.DeviceLocale
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.LocaleFormats
 import java.time.Instant
-import java.util.Locale
+import kotlin.time.Duration.Companion.seconds
+import kotlinx.coroutines.delay
 
 object SyncStatusCaption {
     /** What the line says. */
@@ -69,10 +73,36 @@ object SyncStatusCaption {
     }
 
     internal fun syncTimeText(at: Instant): String =
-        if (Calendar.current.isDate(at, inSameDayAs = HLClock.now())) HLDateFormat.time(at) else LocaleFormats.current.date(at, "MMMdjm", Locale.getDefault(), HLClock.zone())
+        if (Calendar.current.isDate(at, inSameDayAs = HLClock.now())) HLDateFormat.time(at) else LocaleFormats.current.date(at, "MMMdjm", DeviceLocale.current, HLClock.zone())
 }
 
-// omitted: screenLoading, firstLoginPreparing, realStateOnly: the page resolves the state from the sync store, which :designsystem does not know
+/** The line with the state of the app. */
+@Composable
+fun SyncStatusCaption(screenLoading: Boolean = false, firstLoginPreparing: Boolean = false, realStateOnly: Boolean = false, modifier: Modifier = Modifier) {
+    val syncState = LocalSyncState.current ?: return
+    val state = if (realStateOnly) {
+        // "Old" and "waiting" depend on the clock, so the state is read again once a minute.
+        val now by produceState(HLClock.now(), syncState.pendingOutboxCount) {
+            while (true) {
+                value = HLClock.now()
+                // A write that waits is worth a word after ten seconds, not only at the next minute.
+                delay(if (syncState.pendingOutboxCount > 0) 10.seconds else 60.seconds)
+            }
+        }
+        SyncStatusCaption.resolveRealStateOnly(firstLoginPreparing, syncState.attention(now), syncState.lastSync?.at)
+    } else {
+        SyncStatusCaption.resolve(
+            firstLoginPreparing = firstLoginPreparing,
+            isInFlight = screenLoading || syncState.isLoading,
+            lastSyncAt = syncState.lastSync?.at,
+            phase = syncState.phase,
+            activeSyncCount = syncState.pendingSyncCount,
+            queuedWriteCount = syncState.pendingOutboxCount,
+            showsDrainConfirmation = syncState.showsDrainConfirmation,
+        )
+    }
+    SyncStatusCaption(state, modifier)
+}
 
 /**
  * The quiet line at the foot of a page that says how current it is. States fade

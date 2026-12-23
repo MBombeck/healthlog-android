@@ -64,5 +64,5 @@ object HLDrillRow {
 
 /** The menu row at the end of a detail page's history that opens the full list. The caller makes it a link with [HlRowLink]. */
 @Composable
-fun HLDrillRow(title: String, count: Int?, modifier: Modifier = Modifier, hasEntriesOutsidePeriod: Boolean = false) =
-    HLRow(title, modifier, detail = HLDrillRow.Detail.of(count, hasEntriesOutsidePeriod).text, accessory = HLRowAccessory.Chevron)
+fun HLDrillRow(title: String, count: Int?, modifier: Modifier = Modifier, hasEntriesOutsidePeriod: Boolean = false, leavesApp: Boolean = false) =
+    HLRow(title, modifier, detail = HLDrillRow.Detail.of(count, hasEntriesOutsidePeriod).text, accessory = if (leavesApp) HLRowAccessory.External else HLRowAccessory.Chevron)

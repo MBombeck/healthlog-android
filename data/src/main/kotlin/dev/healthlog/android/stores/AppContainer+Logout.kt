@@ -33,7 +33,7 @@ enum class LogoutReason {
 val AppContainer.logoutClearables: List<LogoutClearable>
     get() = listOf(
         medicationsStore, medicationVisibilityStore, insightsTargetsStore, insightsStore, settingsStore, moduleGate, undoCoordinator,
-        disclaimerAckStore, onboardingTourStore, mfaEnrollmentGateStore,
+        disclaimerAckStore, onboardingTourStore, mfaEnrollmentGateStore, syncStateStore, alreadyTakenNotice,
     )
 
 /** The one wipe, whatever the reason. */

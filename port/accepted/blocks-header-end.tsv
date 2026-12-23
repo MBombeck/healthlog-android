@@ -1,0 +1,184 @@
+# englishDark
+0 0 402 874	id=blocks.ready role=other
+16 128 146 41	id=chartBlocks.ready role=staticText label=Ruhepuls heading=True
+254 128 44 44	id=chartBlocks.info role=button label=About Ruhepuls actionable=True
+298 128 44 44	role=button label=Zielbereich anpassen actionable=True
+342 128 44 44	role=button label=Ask the coach actionable=True
+16 171 102 18	role=staticText label=Letzte 30 Tage
+16 213 370 15	role=staticText label=Vier Aktionen: Mehr fasst die inneren heading=True
+16 236 214 41	role=staticText label=Medikamente heading=True
+254 236 44 44	id=hl.tabHeader.more role=button label=More actionable=True
+298 236 44 44	role=button label=Ask the coach actionable=True
+342 236 44 44	role=button label=Medikament hinzufügen actionable=True
+16 304 370 15	role=staticText label=Gepushte Seite: keine Aktionen heading=True
+16 327 113 41	role=staticText label=Ferritin heading=True
+16 395 370 15	role=staticText label=Statistik heading=True
+16 427 86 53	role=other label=Min 52 bpm
+110 427 86 53	role=other label=Ø 58,4 bpm
+205 427 86 53	role=other label=Max 66 bpm
+299 427 86 53	role=other label=Median 58 bpm
+16 504 129 14	id=blocks.end role=staticText label=Ende der Bausteinseite
+131 74 140 20	role=staticText label=Kopf und Statistik heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+16 128 146 41	text=Ruhepuls
+16 128 146 41	text=Ruhepuls lines=1
+16 171 102 18	text=Letzte 30 Tage lines=1
+16 213 370 15	text=Vier Aktionen: Mehr fasst die inneren lines=1
+16 236 214 41	text=Medikamente
+16 236 214 41	text=Medikamente lines=1
+16 304 370 15	text=Gepushte Seite: keine Aktionen lines=1
+16 327 113 41	text=Ferritin
+16 327 113 41	text=Ferritin lines=1
+16 395 370 15	text=Statistik lines=1
+49 427 21 14	text=Min lines=1
+48 443 23 20	text=52 lines=1
+47 465 25 14	text=bpm lines=1
+149 427 9 14	text=Ø lines=1
+134 443 40 20	text=58,4 lines=1
+141 465 25 14	text=bpm lines=1
+236 427 24 14	text=Max lines=1
+236 443 23 20	text=66 lines=1
+236 465 25 14	text=bpm lines=1
+321 427 42 14	text=Median lines=1
+331 443 23 20	text=58 lines=1
+330 465 25 14	text=bpm lines=1
+16 504 129 14	text=Ende der Bausteinseite lines=1
+131 74 140 20	text=Kopf und Statistik lines=1
+# germanLargestFont
+0 0 402 874	id=blocks.ready role=other
+16 52 178 49	id=chartBlocks.ready role=staticText label=Ruhepuls heading=True
+194 109 64 64	id=chartBlocks.info role=button label=Info zu Ruhepuls actionable=True
+258 109 64 64	role=button label=Zielbereich anpassen actionable=True
+322 109 64 64	role=button label=Frag den Coach actionable=True
+16 175 174 32	role=staticText label=Letzte 30 Tage
+16 232 370 64	role=staticText label=Vier Aktionen: Mehr fasst die inneren heading=True
+16 304 259 49	role=staticText label=Medikamente heading=True
+194 361 64 64	id=hl.tabHeader.more role=button label=Mehr actionable=True
+258 361 64 64	role=button label=Frag den Coach actionable=True
+322 361 64 64	role=button label=Medikament hinzufügen actionable=True
+16 449 370 30	role=staticText label=Gepushte Seite: keine Aktionen heading=True
+16 487 137 49	role=staticText label=Ferritin heading=True
+16 560 370 30	role=staticText label=Statistik heading=True
+16 605 181 96	role=other label=Min 52 bpm
+205 605 181 96	role=other label=Ø 58,4 bpm
+16 725 181 96	role=other label=Max 66 bpm
+205 725 181 96	role=other label=Median 58 bpm
+16 845 238 29	id=blocks.end role=staticText label=Ende der Bausteinseite
+131 74 140 20	role=staticText label=Kopf und Statistik heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+16 52 178 49	text=Ruhepuls
+16 52 178 49	text=Ruhepuls lines=1
+16 175 174 32	text=Letzte 30 Tage lines=1
+16 232 370 64	text=Vier Aktionen: Mehr fasst die inneren lines=2
+16 304 259 49	text=Medikamente
+16 304 259 49	text=Medikamente lines=1
+16 449 370 30	text=Gepushte Seite: keine Aktionen lines=1
+16 487 137 49	text=Ferritin
+16 487 137 49	text=Ferritin lines=1
+16 560 370 30	text=Statistik lines=1
+86 605 41 29	text=Min lines=1
+87 636 38 35	text=52 lines=1
+83 673 47 29	text=bpm lines=1
+287 605 18 29	text=Ø lines=1
+262 636 67 35	text=58,4 lines=1
+272 673 47 29	text=bpm lines=1
+83 725 47 29	text=Max lines=1
+87 756 38 35	text=66 lines=1
+83 793 47 29	text=bpm lines=1
+255 725 81 29	text=Median lines=1
+276 756 38 35	text=58 lines=1
+272 793 47 29	text=bpm lines=1
+16 845 238 29	text=Ende der Bausteinseite lines=1
+131 74 140 20	text=Kopf und Statistik lines=1
+# germanLight
+0 0 402 874	id=blocks.ready role=other
+16 128 146 41	id=chartBlocks.ready role=staticText label=Ruhepuls heading=True
+254 128 44 44	id=chartBlocks.info role=button label=Info zu Ruhepuls actionable=True
+298 128 44 44	role=button label=Zielbereich anpassen actionable=True
+342 128 44 44	role=button label=Frag den Coach actionable=True
+16 171 102 18	role=staticText label=Letzte 30 Tage
+16 213 370 15	role=staticText label=Vier Aktionen: Mehr fasst die inneren heading=True
+16 236 214 41	role=staticText label=Medikamente heading=True
+254 236 44 44	id=hl.tabHeader.more role=button label=Mehr actionable=True
+298 236 44 44	role=button label=Frag den Coach actionable=True
+342 236 44 44	role=button label=Medikament hinzufügen actionable=True
+16 304 370 15	role=staticText label=Gepushte Seite: keine Aktionen heading=True
+16 327 113 41	role=staticText label=Ferritin heading=True
+16 395 370 15	role=staticText label=Statistik heading=True
+16 427 86 53	role=other label=Min 52 bpm
+110 427 86 53	role=other label=Ø 58,4 bpm
+205 427 86 53	role=other label=Max 66 bpm
+299 427 86 53	role=other label=Median 58 bpm
+16 504 129 14	id=blocks.end role=staticText label=Ende der Bausteinseite
+131 74 140 20	role=staticText label=Kopf und Statistik heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+16 128 146 41	text=Ruhepuls
+16 128 146 41	text=Ruhepuls lines=1
+16 171 102 18	text=Letzte 30 Tage lines=1
+16 213 370 15	text=Vier Aktionen: Mehr fasst die inneren lines=1
+16 236 214 41	text=Medikamente
+16 236 214 41	text=Medikamente lines=1
+16 304 370 15	text=Gepushte Seite: keine Aktionen lines=1
+16 327 113 41	text=Ferritin
+16 327 113 41	text=Ferritin lines=1
+16 395 370 15	text=Statistik lines=1
+49 427 21 14	text=Min lines=1
+48 443 23 20	text=52 lines=1
+47 465 25 14	text=bpm lines=1
+149 427 9 14	text=Ø lines=1
+134 443 40 20	text=58,4 lines=1
+141 465 25 14	text=bpm lines=1
+236 427 24 14	text=Max lines=1
+236 443 23 20	text=66 lines=1
+236 465 25 14	text=bpm lines=1
+321 427 42 14	text=Median lines=1
+331 443 23 20	text=58 lines=1
+330 465 25 14	text=bpm lines=1
+16 504 129 14	text=Ende der Bausteinseite lines=1
+131 74 140 20	text=Kopf und Statistik lines=1
+# koreanLight
+0 0 402 874	id=blocks.ready role=other
+16 128 146 41	id=chartBlocks.ready role=staticText label=Ruhepuls heading=True
+254 128 44 44	id=chartBlocks.info role=button label=Ruhepuls 정보 actionable=True
+298 128 44 44	role=button label=Zielbereich anpassen actionable=True
+342 128 44 44	role=button label=코치에게 묻기 actionable=True
+16 171 102 18	role=staticText label=Letzte 30 Tage
+16 213 370 15	role=staticText label=Vier Aktionen: Mehr fasst die inneren heading=True
+16 236 214 41	role=staticText label=Medikamente heading=True
+254 236 44 44	id=hl.tabHeader.more role=button label=더 보기 actionable=True
+298 236 44 44	role=button label=코치에게 묻기 actionable=True
+342 236 44 44	role=button label=Medikament hinzufügen actionable=True
+16 304 370 15	role=staticText label=Gepushte Seite: keine Aktionen heading=True
+16 327 113 41	role=staticText label=Ferritin heading=True
+16 395 370 15	role=staticText label=Statistik heading=True
+16 427 86 53	role=other label=Min 52 bpm
+110 427 86 53	role=other label=Ø 58,4 bpm
+205 427 86 53	role=other label=Max 66 bpm
+299 427 86 53	role=other label=Median 58 bpm
+16 504 129 14	id=blocks.end role=staticText label=Ende der Bausteinseite
+131 74 140 20	role=staticText label=Kopf und Statistik heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+16 128 146 41	text=Ruhepuls
+16 128 146 41	text=Ruhepuls lines=1
+16 171 102 18	text=Letzte 30 Tage lines=1
+16 213 370 15	text=Vier Aktionen: Mehr fasst die inneren lines=1
+16 236 214 41	text=Medikamente
+16 236 214 41	text=Medikamente lines=1
+16 304 370 15	text=Gepushte Seite: keine Aktionen lines=1
+16 327 113 41	text=Ferritin
+16 327 113 41	text=Ferritin lines=1
+16 395 370 15	text=Statistik lines=1
+49 427 21 14	text=Min lines=1
+48 443 23 20	text=52 lines=1
+47 465 25 14	text=bpm lines=1
+149 427 9 14	text=Ø lines=1
+134 443 40 20	text=58,4 lines=1
+141 465 25 14	text=bpm lines=1
+236 427 24 14	text=Max lines=1
+236 443 23 20	text=66 lines=1
+236 465 25 14	text=bpm lines=1
+321 427 42 14	text=Median lines=1
+331 443 23 20	text=58 lines=1
+330 465 25 14	text=bpm lines=1
+16 504 129 14	text=Ende der Bausteinseite lines=1
+131 74 140 20	text=Kopf und Statistik lines=1

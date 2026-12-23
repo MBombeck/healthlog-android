@@ -1,0 +1,58 @@
+# Kotlin files that no Swift file stands behind, as glob patterns below this
+# repository, each with its reason. Every other file under src/main has to be named
+# by a row of map.tsv, or a change of its Swift file would go unnoticed.
+
+testing/src/main/**/*.kt: test support
+core/src/main/**/util/Bundle.kt: what stands in the Info.plist
+core/src/main/**/util/Calendar.kt: Foundation's Calendar as far as the app uses it
+core/src/main/**/util/DeviceLocale.kt: Locale.current with the 24-hour switch, which Android keeps apart
+core/src/main/**/util/HLClock.kt: a clock that captures and tests can hold
+core/src/main/**/util/JSONObject.kt: JSONSerialization
+core/src/main/**/util/LocaleFormats.kt: the formats of Foundation, behind an interface
+core/src/main/**/util/Localized.kt: String(localized:)
+core/src/main/**/util/RawRepresentable.kt: RawRepresentable
+core/src/main/**/util/SHA256.kt: CryptoKit
+core/src/main/**/util/SwiftNumbers.kt: rounding and descriptions of numbers as in Swift
+core/src/main/**/util/SwiftText.kt: the text functions of Swift that differ
+core/src/main/**/util/Task.kt: Task
+core/src/main/**/util/TaskValue.kt: TaskLocal
+core/src/main/**/util/URL.kt: URL and URLComponents
+core/src/main/**/util/URLRequest.kt: URLRequest
+core/src/main/**/util/UserDefaults.kt: UserDefaults
+platform/src/main/**/util/SharedPreferencesUserDefaults.kt: UserDefaults on the phone
+data/src/main/**/stores/AlreadyTakenNoticeStore.kt: says in the app what iOS says with a notification, until there are notifications
+designsystem/src/main/**/Alert.kt: .alert
+designsystem/src/main/**/AppleRegions.kt: how iOS writes clocks and numbers per region
+designsystem/src/main/**/Button.kt: Button
+designsystem/src/main/**/ChartPath.kt: the line of LineMark
+designsystem/src/main/**/DatePicker.kt: DatePicker
+designsystem/src/main/**/DeviceClock.kt: the 24-hour switch of the phone
+designsystem/src/main/**/Divider.kt: Divider
+designsystem/src/main/**/DynamicTypeSize.kt: DynamicTypeSize
+designsystem/src/main/**/Gestures.kt: gestures a control of SwiftUI has on its own
+designsystem/src/main/**/HLAppearance.kt: ColorScheme and the system colours
+designsystem/src/main/**/HLColorAssets.kt: the colour sets of the asset catalogue, written by port/tokens.py
+designsystem/src/main/**/HLEnvironment.kt: the values SwiftUI hands down
+designsystem/src/main/**/HLLayout+Insets.kt: EdgeInsets of the tokens
+designsystem/src/main/**/IcuFormats.kt: the formats of Foundation with ICU
+designsystem/src/main/**/Image.kt: Image(systemName:)
+designsystem/src/main/**/InteractiveDismissDisabled.kt: .interactiveDismissDisabled
+designsystem/src/main/**/LabeledContent.kt: LabeledContent
+designsystem/src/main/**/LocalizedPlurals.kt: written by port/strings.py
+designsystem/src/main/**/LocalizedStrings.kt: Text of a catalogue key
+designsystem/src/main/**/Menu.kt: Menu and .contextMenu
+designsystem/src/main/**/Modifiers.kt: view modifiers without a file of their own
+designsystem/src/main/**/NavigationBar.kt: the bar of NavigationStack
+designsystem/src/main/**/OnChange.kt: .onChange(of:)
+designsystem/src/main/**/Overscroll.kt: the rubber band
+designsystem/src/main/**/Picker.kt: Picker
+designsystem/src/main/**/ProgressView.kt: ProgressView
+designsystem/src/main/**/ScaledMetric.kt: @ScaledMetric
+designsystem/src/main/**/ScrollView.kt: ScrollView
+designsystem/src/main/**/Shapes.kt: RoundedRectangle, Capsule and Circle
+designsystem/src/main/**/Sheet.kt: .sheet and .fullScreenCover
+designsystem/src/main/**/Stepper.kt: Stepper
+designsystem/src/main/**/Text.kt: Text
+designsystem/src/main/**/TextField.kt: TextField and SecureField
+designsystem/src/main/**/ViewThatFits.kt: ViewThatFits
+designsystem/src/main/**/designsystem/SteadyDialog.kt: the window of a sheet, an alert and a menu, which outlives a change of the text size

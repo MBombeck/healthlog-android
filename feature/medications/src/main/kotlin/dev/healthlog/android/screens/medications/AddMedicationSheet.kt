@@ -460,3 +460,4 @@ enum class MedicationCategoryOption(override val rawValue: String) : RawRepresen
             },
         )
 }
+// omitted: PhotoOfMedSheet: reading a photo of the box comes with the package of the documents

@@ -100,7 +100,9 @@ internal object HLChartDateAxis {
     /** From XXL on every other label. */
     fun showsLabel(index: Int, dynamicTypeSize: DynamicTypeSize): Boolean = dynamicTypeSize < DynamicTypeSize.xxLarge || index % 2 == 0
 
-    // omitted: marks: HLChart draws them
+    // inlined: marks: HLChart draws them
+    // inlined: HLChartDateAxisLabel: HLChart writes the label
     /** The calendar of [timeZone], or of the device. */
     fun zoned(timeZone: ZoneId?): Calendar = Calendar(timeZone ?: HLClock.zone())
 }
+// inlined: hlText: HLChart writes the labels in HLTextRole.chartAxis

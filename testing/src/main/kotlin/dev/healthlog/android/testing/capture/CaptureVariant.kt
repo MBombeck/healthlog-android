@@ -1,5 +1,6 @@
 package dev.healthlog.android.testing.capture
 
+import androidx.compose.ui.unit.IntSize
 import java.util.Locale
 
 /**
@@ -22,8 +23,8 @@ enum class CaptureVariant(val language: String, val region: String, val dark: Bo
 
     val locale: Locale get() = Locale.Builder().setLanguage(language).setRegion(region).build()
 
-    internal val qualifiers: String
-        get() = "$language-r$region-w${WIDTH}dp-h${HEIGHT}dp-${if (dark) "night" else "notnight"}-xxhdpi"
+    internal fun qualifiers(size: IntSize): String =
+        "$language-r$region-w${size.width}dp-h${size.height}dp-${if (dark) "night" else "notnight"}-xxhdpi"
 
     companion object {
         const val WIDTH = 402

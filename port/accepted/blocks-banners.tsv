@@ -1,0 +1,195 @@
+# englishDark
+0 0 402 874	id=blocks.ready role=other
+16 136 370 15	role=staticText label=Fehler über einer Seite heading=True
+32 175 338 76	id=hl.errorBanner role=other label=Error value=Server error. We're looking into it., Error ID 7f3a91c4 actions=['Try again', 'Copy error ID']
+32 284 338 35	id=hl.errorBanner role=other label=Error value=Offline. Showing cached values.
+16 342 370 15	role=staticText label=Laute Erinnerungen heading=True
+16 366 370 97	id=medications.criticalAlarmFailureBanner role=other label=Critical alarm not set value=The critical alarm for Lisinopril and Metformin couldn’t be set. This reminder isn’t guaranteed. Try again or check Settings. actions=['Try again']
+16 486 370 15	role=staticText label=Abgeschalteter Bereich heading=True
+16 510 370 92	role=staticText label=This feature is disabled, Die KI-Auswertung ist auf diesem Server ausgeschaltet.
+16 626 370 15	role=staticText label=Abgleich heading=True
+140 657 121 14	id=sync.status.preparing role=staticText label=Preparing your data…
+173 696 56 14	id=sync.status.syncing role=staticText label=Syncing…
+143 734 116 14	id=sync.status.syncingCount role=staticText label=Syncing… 3 pending
+173 772 57 14	id=sync.status.queued role=staticText label=2 pending
+148 811 106 14	id=sync.status.transmitted role=staticText label=Data transmitted ✓
+138 849 126 14	id=sync.status.lastSynced role=staticText label=Last synced 10:36 AM
+55 887 291 14	id=sync.status.attention role=staticText label=Sync failed, last successful sync Nov 29 at 6:54 AM
+114 926 174 14	id=sync.status.attention role=staticText label=2 entries couldn't be uploaded.
+16 956 129 14	id=blocks.end role=staticText label=Ende der Bausteinseite
+110 74 182 20	role=staticText label=Hinweise und Abgleich heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+16 136 370 15	text=Fehler über einer Seite lines=1
+73 183 189 14	text=Server error. We're looking into it. lines=1
+73 215 40 13	text=Error ID lines=1
+117 215 53 13	text=7f3a91c4 lines=1
+295 187 55 14	text=Try again lines=1
+73 292 182 14	text=Offline. Showing cached values. lines=1
+16 342 370 15	text=Laute Erinnerungen lines=1
+57 374 122 14	text=Critical alarm not set lines=1
+57 392 238 62	text=The critical alarm for Lisinopril and Metformin couldn’t be set. This reminder isn’t guaranteed. Try again or check Settings. lines=4
+311 378 55 14	text=Try again lines=1
+16 486 370 15	text=Abgeschalteter Bereich lines=1
+69 526 184 20	text=This feature is disabled lines=1
+69 548 301 38	text=Die KI-Auswertung ist auf diesem Server ausgeschaltet. lines=2
+16 626 370 15	text=Abgleich lines=1
+140 657 121 14	text=Preparing your data… lines=1
+173 696 56 14	text=Syncing… lines=1
+143 734 116 14	text=Syncing… 3 pending
+143 734 59 14	text=Syncing…  lines=1
+202 734 8 14	text=3 lines=1
+210 734 49 14	text= pending lines=1
+173 772 57 14	text=2 pending
+173 772 8 14	text=2 lines=1
+181 772 49 14	text= pending lines=1
+148 811 106 14	text=Data transmitted ✓ lines=1
+138 849 126 14	text=Last synced 10:36 AM lines=1
+55 887 291 14	text=Sync failed, last successful sync Nov 29 at 6:54 AM lines=1
+114 926 174 14	text=2 entries couldn't be uploaded. lines=1
+16 956 129 14	text=Ende der Bausteinseite lines=1
+110 74 182 20	text=Hinweise und Abgleich lines=1
+# germanLargestFont
+0 0 402 874	id=blocks.ready role=other
+16 136 370 30	role=staticText label=Fehler über einer Seite heading=True
+32 190 338 175	id=hl.errorBanner role=other label=Fehler value=Server-Fehler. Wir prüfen das., Fehler-ID 7f3a91c4 actions=['Erneut versuchen', 'Fehler-ID kopieren']
+32 396 338 77	id=hl.errorBanner role=other label=Fehler value=Offline. Wir zeigen den letzten Stand.
+16 497 370 30	role=staticText label=Laute Erinnerungen heading=True
+16 535 370 685	id=medications.criticalAlarmFailureBanner role=other label=Kritischer Alarm nicht gestellt value=Für Lisinopril und Metformin konnte der kritische Alarm nicht aktiviert werden. Diese Erinnerung ist nicht garantiert. Bitte versuche es erneut oder prüfe die Einstellungen. actions=['Erneut versuchen']
+16 1244 370 30	role=staticText label=Abgeschalteter Bereich heading=True
+16 1282 370 211	role=staticText label=Diese Funktion ist deaktiviert, Die KI-Auswertung ist auf diesem Server ausgeschaltet.
+16 1516 370 30	role=staticText label=Abgleich heading=True
+29 1562 345 29	id=sync.status.preparing role=staticText label=Deine Daten werden vorbereitet…
+93 1615 216 29	id=sync.status.syncing role=staticText label=Wird synchronisiert…
+19 1667 364 29	id=sync.status.syncingCount role=staticText label=Wird synchronisiert… 3 ausstehend
+130 1720 142 29	id=sync.status.queued role=staticText label=2 ausstehend
+98 1773 206 29	id=sync.status.transmitted role=staticText label=Daten übermittelt ✓
+53 1825 296 29	id=sync.status.lastSynced role=staticText label=Zuletzt synchronisiert 10:36
+16 1878 370 61	id=sync.status.attention role=staticText label=Synchronisierung fehlgeschlagen, zuletzt erfolgreich 29. Nov., 06:54
+16 1963 370 61	id=sync.status.attention role=staticText label=2 Einträge konnten nicht übertragen werden.
+16 2039 238 29	id=blocks.end role=staticText label=Ende der Bausteinseite
+110 74 182 20	role=staticText label=Hinweise und Abgleich heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+16 136 370 30	text=Fehler über einer Seite lines=1
+88 198 270 61	text=Server-Fehler. Wir prüfen das. lines=2
+88 269 88 26	text=Fehler-ID lines=1
+180 270 107 26	text=7f3a91c4 lines=1
+105 320 192 29	text=Erneut versuchen lines=1
+88 404 270 61	text=Offline. Wir zeigen den letzten Stand. lines=2
+16 497 370 30	text=Laute Erinnerungen lines=1
+72 543 143 93	text=Kritischer Alarm nicht gestellt lines=3
+72 639 143 573	text=Für Lisinopril und Metformin konnte der kritische Alarm nicht aktiviert werden. Diese Erinnerung ist nicht garantiert. Bitte versuche es erneut oder prüfe die Einstellungen. lines=18
+231 547 135 61	text=Erneut versuchen lines=2
+16 1244 370 30	text=Abgeschalteter Bereich lines=1
+83 1298 287 72	text=Diese Funktion ist deaktiviert lines=2
+83 1372 287 104	text=Die KI-Auswertung ist auf diesem Server ausgeschaltet. lines=3
+16 1516 370 30	text=Abgleich lines=1
+29 1562 345 29	text=Deine Daten werden vorbereitet… lines=1
+93 1615 216 29	text=Wird synchronisiert… lines=1
+19 1667 364 29	text=Wird synchronisiert… 3 ausstehend lines=1
+130 1720 142 29	text=2 ausstehend lines=1
+98 1773 206 29	text=Daten übermittelt ✓ lines=1
+53 1825 296 29	text=Zuletzt synchronisiert 10:36 lines=1
+16 1878 370 61	text=Synchronisierung fehlgeschlagen, zuletzt erfolgreich 29. Nov., 06:54 lines=2
+16 1963 370 61	text=2 Einträge konnten nicht übertragen werden. lines=2
+16 2039 238 29	text=Ende der Bausteinseite lines=1
+110 74 182 20	text=Hinweise und Abgleich lines=1
+# germanLight
+0 0 402 874	id=blocks.ready role=other
+16 136 370 15	role=staticText label=Fehler über einer Seite heading=True
+32 175 338 92	id=hl.errorBanner role=other label=Fehler value=Server-Fehler. Wir prüfen das., Fehler-ID 7f3a91c4 actions=['Erneut versuchen', 'Fehler-ID kopieren']
+32 300 338 35	id=hl.errorBanner role=other label=Fehler value=Offline. Wir zeigen den letzten Stand.
+16 358 370 15	role=staticText label=Laute Erinnerungen heading=True
+16 382 370 129	id=medications.criticalAlarmFailureBanner role=other label=Kritischer Alarm nicht gestellt value=Für Lisinopril und Metformin konnte der kritische Alarm nicht aktiviert werden. Diese Erinnerung ist nicht garantiert. Bitte versuche es erneut oder prüfe die Einstellungen. actions=['Erneut versuchen']
+16 534 370 15	role=staticText label=Abgeschalteter Bereich heading=True
+16 558 370 92	role=staticText label=Diese Funktion ist deaktiviert, Die KI-Auswertung ist auf diesem Server ausgeschaltet.
+16 674 370 15	role=staticText label=Abgleich heading=True
+107 705 188 14	id=sync.status.preparing role=staticText label=Deine Daten werden vorbereitet…
+141 744 119 14	id=sync.status.syncing role=staticText label=Wird synchronisiert…
+102 782 199 14	id=sync.status.syncingCount role=staticText label=Wird synchronisiert… 3 ausstehend
+163 820 77 14	id=sync.status.queued role=staticText label=2 ausstehend
+146 859 110 14	id=sync.status.transmitted role=staticText label=Daten übermittelt ✓
+121 897 159 14	id=sync.status.lastSynced role=staticText label=Zuletzt synchronisiert 10:36
+16 935 370 30	id=sync.status.attention role=staticText label=Synchronisierung fehlgeschlagen, zuletzt erfolgreich 29. Nov., 06:54
+76 990 251 14	id=sync.status.attention role=staticText label=2 Einträge konnten nicht übertragen werden.
+16 1020 129 14	id=blocks.end role=staticText label=Ende der Bausteinseite
+110 74 182 20	role=staticText label=Hinweise und Abgleich heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+16 136 370 15	text=Fehler über einer Seite lines=1
+73 183 158 30	text=Server-Fehler. Wir prüfen das. lines=2
+73 231 49 13	text=Fehler-ID lines=1
+126 231 53 13	text=7f3a91c4 lines=1
+246 187 104 14	text=Erneut versuchen lines=1
+73 308 209 14	text=Offline. Wir zeigen den letzten Stand. lines=1
+16 358 370 15	text=Laute Erinnerungen lines=1
+57 390 175 14	text=Kritischer Alarm nicht gestellt lines=1
+57 408 190 94	text=Für Lisinopril und Metformin konnte der kritische Alarm nicht aktiviert werden. Diese Erinnerung ist nicht garantiert. Bitte versuche es erneut oder prüfe die Einstellungen. lines=6
+262 394 104 14	text=Erneut versuchen lines=1
+16 534 370 15	text=Abgeschalteter Bereich lines=1
+69 574 229 20	text=Diese Funktion ist deaktiviert lines=1
+69 596 301 38	text=Die KI-Auswertung ist auf diesem Server ausgeschaltet. lines=2
+16 674 370 15	text=Abgleich lines=1
+107 705 188 14	text=Deine Daten werden vorbereitet… lines=1
+141 744 119 14	text=Wird synchronisiert… lines=1
+102 782 199 14	text=Wird synchronisiert… 3 ausstehend
+102 782 122 14	text=Wird synchronisiert…  lines=1
+224 782 8 14	text=3 lines=1
+232 782 69 14	text= ausstehend lines=1
+163 820 77 14	text=2 ausstehend
+163 820 8 14	text=2 lines=1
+171 820 69 14	text= ausstehend lines=1
+146 859 110 14	text=Daten übermittelt ✓ lines=1
+121 897 159 14	text=Zuletzt synchronisiert 10:36 lines=1
+16 935 370 30	text=Synchronisierung fehlgeschlagen, zuletzt erfolgreich 29. Nov., 06:54 lines=2
+76 990 251 14	text=2 Einträge konnten nicht übertragen werden. lines=1
+16 1020 129 14	text=Ende der Bausteinseite lines=1
+110 74 182 20	text=Hinweise und Abgleich lines=1
+# koreanLight
+0 0 402 874	id=blocks.ready role=other
+16 136 370 15	role=staticText label=Fehler über einer Seite heading=True
+32 175 338 80	id=hl.errorBanner role=other label=오류 value=서버 오류가 발생했어요. 확인하고 있어요., 오류 ID 7f3a91c4 actions=['다시 시도', '오류 ID 복사']
+32 287 338 35	id=hl.errorBanner role=other label=오류 value=오프라인이에요. 저장된 값을 표시하고 있어요.
+16 346 370 15	role=staticText label=Laute Erinnerungen heading=True
+16 369 370 88	id=medications.criticalAlarmFailureBanner role=other label=중요 알람이 설정되지 않음 value=Lisinopril 및 Metformin의 중요 알람을 설정하지 못했어요. 이 알림은 울린다는 보장이 없어요. 다시 시도하거나 설정을 확인해 주세요. actions=['다시 시도']
+16 481 370 15	role=staticText label=Abgeschalteter Bereich heading=True
+16 505 370 97	role=staticText label=이 기능은 꺼져 있어요, Die KI-Auswertung ist auf diesem Server ausgeschaltet.
+16 626 370 15	role=staticText label=Abgleich heading=True
+142 657 117 18	id=sync.status.preparing role=staticText label=데이터를 준비하는 중…
+172 699 58 18	id=sync.status.syncing role=staticText label=동기화 중…
+140 741 122 18	id=sync.status.syncingCount role=staticText label=동기화 중… 3개 대기 중
+171 783 60 18	id=sync.status.queued role=staticText label=2개 대기 중
+152 825 98 18	id=sync.status.transmitted role=staticText label=데이터 전송 완료 ✓
+134 867 134 18	id=sync.status.lastSynced role=staticText label=마지막 동기화 오전 10:36
+63 909 277 18	id=sync.status.attention role=staticText label=동기화 실패, 마지막 동기화 성공 11월 29일 오전 6:54
+118 951 166 18	id=sync.status.attention role=staticText label=항목 2개를 업로드하지 못했어요.
+16 985 129 14	id=blocks.end role=staticText label=Ende der Bausteinseite
+110 74 182 20	role=staticText label=Hinweise und Abgleich heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+16 136 370 15	text=Fehler über einer Seite lines=1
+73 183 211 18	text=서버 오류가 발생했어요. 확인하고 있어요. lines=1
+73 217 35 16	text=오류 ID lines=1
+112 219 53 13	text=7f3a91c4 lines=1
+301 187 49 18	text=다시 시도 lines=1
+73 295 233 18	text=오프라인이에요. 저장된 값을 표시하고 있어요. lines=1
+16 346 370 15	text=Laute Erinnerungen lines=1
+57 377 134 18	text=중요 알람이 설정되지 않음 lines=1
+57 399 245 50	text=Lisinopril 및 Metformin의 중요 알람을 설정하지 못했어요. 이 알림은 울린다는 보장이 없어요. 다시 시도하거나 설정을 확인해 주세요. lines=3
+317 381 49 18	text=다시 시도 lines=1
+16 481 370 15	text=Abgeschalteter Bereich lines=1
+69 521 153 25	text=이 기능은 꺼져 있어요 lines=1
+69 548 301 38	text=Die KI-Auswertung ist auf diesem Server ausgeschaltet. lines=2
+16 626 370 15	text=Abgleich lines=1
+142 657 117 18	text=데이터를 준비하는 중… lines=1
+172 699 58 18	text=동기화 중… lines=1
+140 741 122 18	text=동기화 중… 3개 대기 중
+140 741 62 18	text=동기화 중…  lines=1
+202 741 8 14	text=3 lines=1
+210 741 52 18	text=개 대기 중 lines=1
+171 783 60 18	text=2개 대기 중
+171 783 8 14	text=2 lines=1
+179 783 52 18	text=개 대기 중 lines=1
+152 825 98 18	text=데이터 전송 완료 ✓ lines=1
+134 867 134 18	text=마지막 동기화 오전 10:36 lines=1
+63 909 277 18	text=동기화 실패, 마지막 동기화 성공 11월 29일 오전 6:54 lines=1
+118 951 166 18	text=항목 2개를 업로드하지 못했어요. lines=1
+16 985 129 14	text=Ende der Bausteinseite lines=1
+110 74 182 20	text=Hinweise und Abgleich lines=1

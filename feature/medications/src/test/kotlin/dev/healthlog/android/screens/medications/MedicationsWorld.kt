@@ -185,13 +185,13 @@ class MedicationsWorld(mode: Mode = Mode.filled) {
     private fun display(rate: Int, missed: Int, dose: String) =
         """{"shortDays":7,"longDays":30,"short":{"rate":$rate,"taken":7,"expected":7,"missed":0},"long":{"rate":$rate,"taken":28,"expected":30,"missed":$missed},"currentDose":$dose}"""
 
-    private val complianceSummary = """{"medications":[
+    private val complianceSummary = """[
         {"medicationId":"lis","applicable":true,"compliance7":${window(100, 7, 0)},"compliance30":${window(93, 28, 2)},"complianceDisplay":${display(93, 2, "null")}},
         {"medicationId":"nap","applicable":true,"compliance7":${window(64, 9, 5)},"compliance30":${window(58, 35, 25)},"complianceDisplay":${display(58, 25, "null")}},
         {"medicationId":"tru","applicable":true,"compliance7":${window(100, 1, 0)},"compliance30":${window(100, 4, 0)},"complianceDisplay":${display(100, 0, "null")}},
         {"medicationId":"ibu","applicable":false,"notApplicableReason":"NO_LOCAL_SCHEDULE","compliance7":${window(0, 0, 0)},"compliance30":${window(0, 0, 0)}},
         {"medicationId":"vit","applicable":false,"notApplicableReason":"INTAKE_NOT_TRACKED","compliance7":${window(0, 0, 0)},"compliance30":${window(0, 0, 0)}}
-    ]}"""
+    ]"""
 
     private fun compliance(rate: Int, missed: Int, day: String = "2026-12-01", state: String = "upcoming") = buildString {
         val first = Instant.parse("2026-09-02T00:00:00Z")

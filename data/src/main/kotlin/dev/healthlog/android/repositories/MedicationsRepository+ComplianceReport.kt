@@ -12,4 +12,5 @@ suspend fun MedicationsRepository.compliance(medicationID: String): MedicationCo
 suspend fun MedicationsRepository.complianceSummary(): List<MedicationComplianceSummaryEntry> =
     api.send(APIRequest.get<List<MedicationComplianceSummaryEntry>>("/api/medications/compliance"))
 
-// omitted: complianceReport, MedicationComplianceAggregateMirror, record, aggregate, clear: the figure of the account, for the widget and the report
+// omitted: MedicationComplianceAggregateMirror, shared, record, aggregate, clear: a copy of the figure for the widget, with the widget
+// inlined: complianceReport: complianceSummary above, without that copy

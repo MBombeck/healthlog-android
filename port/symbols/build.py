@@ -53,12 +53,171 @@ def dots(count, radius):
     return "".join(path), (120 - radius, 120 - radius, 840 + radius, 840 + radius)
 
 
-# Plain shapes Material Symbols lacks.
+def circle(x, y, radius, hole=False):
+    """Clockwise, or the other way round: then it cuts a hole into what lies around it."""
+    side = 0 if hole else 1
+    return f"M{x - radius:.0f} {y:.0f}A{radius:.0f} {radius:.0f} 0 1 {side} {x + radius:.0f} {y:.0f}A{radius:.0f} {radius:.0f} 0 1 {side} {x - radius:.0f} {y:.0f}Z"
+
+
+def turned(points, angle, x, y):
+    """Points around (0, 0), turned by `angle` degrees and moved to (x, y)."""
+    a = math.radians(angle)
+    return [(x + px * math.cos(a) - py * math.sin(a), y + px * math.sin(a) + py * math.cos(a)) for px, py in points]
+
+
+def half(length, radius, angle, x, y, hole=False):
+    """Half a capsule: straight at the end that points to (x, y), round at the other one."""
+    corners = turned([(0, -radius), (length - radius, -radius), (length - radius, radius), (0, radius)], angle, x, y)
+    if hole:
+        corners = [corners[3], corners[2], corners[1], corners[0]]
+    (ax, ay), (bx, by), (cx, cy), (dx, dy) = corners
+    return f"M{ax:.0f} {ay:.0f}L{bx:.0f} {by:.0f}A{radius:.0f} {radius:.0f} 0 0 {0 if hole else 1} {cx:.0f} {cy:.0f}L{dx:.0f} {dy:.0f}Z"
+
+
+def pills(weight, fill):
+    """A capsule that leans to the left, and a round tablet with its groove."""
+    gap, stroke = 16 + weight // 25, 34 + weight // 12
+    path = []
+    for angle in (135, -45):
+        step = turned([(gap, 0)], angle, 330, 330)[0]
+        path.append(half(298, 142, angle, *step))
+        if not fill:
+            inner = turned([(gap + stroke, 0)], angle, 330, 330)[0]
+            path.append(half(298 - stroke * 2, 142 - stroke, angle, *inner, hole=True))
+    tablet, middle = 218, (782, 638)
+    if fill:
+        # Two halves of a circle, the groove between them.
+        for side in (-1, 1):
+            edge = side * gap
+            reach = math.sqrt(tablet ** 2 - edge ** 2)
+            left, right = middle[0] - reach, middle[0] + reach
+            start, end = (left, right) if side < 0 else (right, left)
+            path.append(f"M{start:.0f} {middle[1] + edge:.0f}A{tablet} {tablet} 0 0 1 {end:.0f} {middle[1] + edge:.0f}Z")
+    else:
+        path += [circle(*middle, tablet), circle(*middle, tablet - stroke, hole=True)]
+        across = tablet - stroke // 2
+        path.append(f"M{middle[0] - across} {middle[1] - stroke // 2}H{middle[0] + across}V{middle[1] + stroke // 2}H{middle[0] - across}Z")
+    return "".join(path), (18, 18, 1000, 856)
+
+
+def house(weight):
+    """A roof that reaches past the walls, a chimney and an open door."""
+    roof = 64 + weight // 12
+    path = (
+        # The roof: one band with round ends.
+        f"M47 {425 - roof // 3}L455 36Q500 -8 545 36L953 {425 - roof // 3}Q985 {458 - roof // 3} 953 {492 - roof // 3}Q920 520 886 {492 - roof // 3}"
+        f"L500 {36 + roof}L114 {492 - roof // 3}Q80 520 47 {492 - roof // 3}Q15 {458 - roof // 3} 47 {425 - roof // 3}Z"
+        # The chimney stands in the band.
+        "M742 85Q742 62 765 62H843Q866 62 866 85V330L742 212Z"
+    )
+    # The walls keep their distance from the roof; the door is open to the ground.
+    wall = 74 + roof
+    path += (
+        f"M500 {wall + 48}L842 {wall + 374}V790Q842 875 757 875H612V640Q612 612 584 612H416Q388 612 388 640V875H243Q158 875 158 790V{wall + 374}Z"
+    )
+    return path, (0, 0, 1000, 875)
+
+
+def spark(x, y, width, height):
+    """A star with four points, thin where they meet."""
+    waist = 0.16
+    points = [(x, y - height), (x + width, y), (x, y + height), (x - width, y)]
+    path = f"M{x} {y - height}"
+    for (ax, ay), (bx, by) in zip(points, points[1:] + points[:1]):
+        first = (ax + (x - ax) * (1 - waist * 0.7), ay + (y - ay) * (1 - waist * 0.7))
+        second = (bx + (x - bx) * (1 - waist * 0.7), by + (y - by) * (1 - waist * 0.7))
+        # The two arms come close to the middle and do not touch it.
+        near = lambda p, c, far: p if abs(p - c) > 1 else c + (far - c) * waist
+        first = (near(first[0], x, bx), near(first[1], y, by))
+        second = (near(second[0], x, ax), near(second[1], y, ay))
+        path += f"C{first[0]:.0f} {first[1]:.0f} {second[0]:.0f} {second[1]:.0f} {bx} {by}"
+    return path + "Z"
+
+
+def sparkles(weight):
+    grow = weight // 100
+    return spark(600, 800, 384 + grow, 412 + grow) + spark(196, 412, 178 + grow, 188 + grow) + spark(468, 128, 112 + grow, 122 + grow), (0, 0, 1000, 1228)
+
+
+def sliders(weight):
+    """Three lines, each with a ring to push along it."""
+    line, radius = 34 + weight // 25, 128 + weight // 40
+    path = []
+    for y, x in ((170, 680), (490, 320), (810, 680)):
+        for start, end, round_left in ((line, x - radius + 20, True), (x + radius - 20, 1000 - line, False)):
+            if round_left:
+                path.append(f"M{end:.0f} {y - line}V{y + line}H{start:.0f}A{line} {line} 0 0 1 {start:.0f} {y - line}Z")
+            else:
+                path.append(f"M{start:.0f} {y + line}V{y - line}H{end:.0f}A{line} {line} 0 0 1 {end:.0f} {y + line}Z")
+        path += [circle(x, y, radius), circle(x, y, radius - line - 8, hole=True)]
+    return "".join(path), (0, 170 - radius, 1000, 810 + radius)
+
+
+def rounded(points, radius):
+    """A shape with straight sides and round corners, in the order of its points."""
+    path = []
+    for i, (x, y) in enumerate(points):
+        ends = []
+        for ox, oy in (points[i - 1], points[(i + 1) % len(points)]):
+            share = radius / math.dist((x, y), (ox, oy))
+            ends.append((x + (ox - x) * share, y + (oy - y) * share))
+        (ax, ay), (bx, by) = ends
+        path.append(f"{'L' if i else 'M'}{ax:.0f} {ay:.0f}Q{x:.0f} {y:.0f} {bx:.0f} {by:.0f}")
+    return "".join(path) + "Z"
+
+
+def bar(ax, ay, bx, by, radius):
+    """A line with round ends."""
+    length = math.dist((ax, ay), (bx, by))
+    nx, ny = (by - ay) / length * radius, -(bx - ax) / length * radius
+    return (
+        f"M{ax + nx:.0f} {ay + ny:.0f}L{bx + nx:.0f} {by + ny:.0f}A{radius:.0f} {radius:.0f} 0 0 1 {bx - nx:.0f} {by - ny:.0f}"
+        f"L{ax - nx:.0f} {ay - ny:.0f}A{radius:.0f} {radius:.0f} 0 0 1 {ax + nx:.0f} {ay + ny:.0f}Z"
+    )
+
+
+def check(weight):
+    """A short line down and a long one up, steeper than the one of Material Symbols."""
+    r = 24 + weight / 16
+    return bar(r, 600, 330, 1000 - r, r) + bar(330, 1000 - r, 900 - r, r, r), (0, 0, 900, 1000)
+
+
+def forward_to_end(weight):
+    """A triangle that points at a bar."""
+    stroke = 62 + weight // 12
+    tip = 880
+    outside = [(0, 10), (tip, 500), (0, 990)]
+    inside = [(stroke, 990 - stroke * 1.75), (tip - stroke * 2.05, 500), (stroke, 10 + stroke * 1.75)]
+    bar = [(1000 - stroke, 0), (1000, 0), (1000, 1000), (1000 - stroke, 1000)]
+    return rounded(outside, 90) + rounded(inside, 20) + rounded(bar, stroke / 2), (0, 0, 1000, 1000)
+
+
+# Plain shapes: what Material Symbols lacks, and the few that carry the
+# recognition of the tab bar and the medication card and look different there. Drawn from their idea (a
+# house with a chimney, a capsule beside a tablet, three stars), not from any outline.
 OWN = {
-    "own:dashed_circle": lambda weight: ring(12, 0.62, weight // 6),
-    "own:dotted_circle": lambda weight: dots(16, weight // 12),
-    "own:rhombus": lambda weight: ("M480 80L880 480L480 880L80 480Z", (80, 80, 880, 880)),
+    "own:dashed_circle": lambda weight, fill: ring(12, 0.62, weight // 6),
+    "own:dotted_circle": lambda weight, fill: dots(16, weight // 12),
+    "own:rhombus": lambda weight, fill: ("M480 80L880 480L480 880L80 480Z", (80, 80, 880, 880)),
+    "own:house": lambda weight, fill: house(weight),
+    "own:pills": pills,
+    "own:sparkles": lambda weight, fill: sparkles(weight),
+    "own:check": lambda weight, fill: check(weight),
+    "own:sliders": lambda weight, fill: sliders(weight),
+    "own:forward_to_end": lambda weight, fill: forward_to_end(weight),
+    "own:ellipsis": lambda weight, fill: ("".join(circle(x, 110, 80 + weight // 20) for x in (110, 500, 890)), (30 - weight // 20, 30 - weight // 20, 970 + weight // 20, 190 + weight // 20)),
 }
+
+
+def spelled_out(contour):
+    """Every line with its letter: behind an M or an L the pen writes further points without one."""
+    for letter, numbers in re.findall(r"([A-Z])([^A-Z]*)", contour):
+        values = numbers.replace(",", " ").split()
+        if letter in "ML" and len(values) > 2:
+            for i in range(0, len(values), 2):
+                yield letter if i == 0 else "L", values[i : i + 2]
+        else:
+            yield letter, values
 
 
 def tidy(path):
@@ -66,8 +225,7 @@ def tidy(path):
     contours = []
     for contour in filter(None, path.split("M")):
         commands, at = [], None
-        for letter, numbers in re.findall(r"([A-Z])([^A-Z]*)", "M" + contour):
-            values = numbers.replace(",", " ").split()
+        for letter, values in spelled_out("M" + contour):
             if letter in "HV":
                 end = [values[0], at[1]] if letter == "H" else [at[0], values[0]]
             else:
@@ -126,6 +284,20 @@ def used():
         yield from ((name, path.relative_to(root)) for name in USED.findall(path.read_text()))
 
 
+# Material Symbols draws these the same with and without a fill: there is no area to fill.
+NO_AREA = {"square.and.arrow.down"}
+
+
+def same_as_filled(rows, lines):
+    """Names without "fill" whose drawing is that of the same symbol with it. An outline that lost its inner contour looks like this."""
+    drawing = {tuple(cells[:2]): cells[4] for cells in (line.split("\t") for line in lines)}
+    solid = {rows[name][0]: name for name in rows if rows[name][1]}
+    return sorted({
+        name for name, (symbol, fill) in rows.items()
+        if not fill and name not in NO_AREA and symbol in solid and f"{name}.fill" in rows and drawing[name, "medium"] == drawing[solid[symbol], "medium"]
+    })
+
+
 def main():
     rows, metrics = read_map(), json.loads((HERE / "metrics.json").read_text())
     if missing := sorted(set(rows) ^ set(metrics)):
@@ -136,13 +308,15 @@ def main():
             sys.exit("hl_symbols.txt is out of date: " + ", ".join(stale))
         if unknown := sorted(f"{name} ({path})" for name, path in used() if name not in rows):
             sys.exit("not in map.txt: " + ", ".join(unknown))
+        if solid := same_as_filled(rows, TARGET.read_text().splitlines()):
+            sys.exit("drawn like its filled version: " + ", ".join(solid))
         print(f"{len(rows)} symbols")
         return
     drawn = outlines(pathlib.Path(sys.argv[1]), {row for row in rows.values() if not row[0].startswith("own:")})
     lines = []
     for name, (symbol, fill) in sorted(rows.items()):
         for label, weight in WEIGHTS.items():
-            path, box = OWN[symbol](weight) if symbol in OWN else drawn[symbol, fill, weight]
+            path, box = OWN[symbol](weight, fill) if symbol in OWN else drawn[symbol, fill, weight]
             m = metrics[name][label]
             frame = [m["width"], m["height"], m["baseline"], *m["ink"]]
             lines.append("\t".join([name, label, " ".join(f"{v / 100:g}" for v in frame), " ".join(f"{v:g}" for v in box), path]))

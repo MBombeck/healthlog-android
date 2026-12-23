@@ -1,0 +1,167 @@
+# englishDark
+32 172 338 20	role=textField label=e.g. Ozempic actionable=True
+32 232 338 20	role=textField label=e.g. 1.0 mg actionable=True
+16 288 370 15	role=staticText label=Intake tracking heading=True
+32 319 338 76	role=staticText label=Kept as a record: nothing falls due, no reminders, no adherence.
+32 319 338 44	role=staticText label=Track intake
+309 327 61 28	id=med.edit.trackIntake role=switch value=0 actionable=True
+16 428 370 15	role=staticText label=Schedule heading=True
+32 472 72 18	role=staticText label=How often
+277 471 93 20	role=button label=How often value=Every day actionable=True
+16 535 370 15	role=staticText label=Reminder times heading=True
+32 571 88 34	role=button label=Time 1 value=8:00 AM actionable=True
+32 626 338 44	role=button actionable=True
+32 626 338 44	role=staticText label=Add time
+16 702 370 15	role=staticText label=Course window heading=True
+32 747 64 18	role=staticText label=Starts on
+242 739 128 34	role=button label=Nov 30, 2026 actionable=True
+32 802 338 28	role=switch label=No end date value=1 actionable=True
+16 862 370 44	id=med.add.advanced role=button label=Advanced value=Collapsed actionable=True
+139 90 125 20	role=staticText label=Add medication heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Cancel actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=Add actionable=True
+32 172 338 20	lines=1
+32 172 338 20	text=e.g. Ozempic lines=1
+32 232 338 20	lines=1
+32 232 338 20	text=e.g. 1.0 mg lines=1
+16 288 370 15	text=Intake tracking lines=1
+32 332 86 18	text=Track intake lines=1
+32 365 338 30	text=Kept as a record: nothing falls due, no reminders, no adherence. lines=2
+16 428 370 15	text=Schedule lines=1
+32 472 72 18	text=How often lines=1
+277 471 77 20	text=Every day lines=1
+16 535 370 15	text=Reminder times lines=1
+44 578 64 20	text=8:00 AM lines=1
+70 639 63 18	text=Add time lines=1
+32 635 0 0	text=Add time
+16 702 370 15	text=Course window lines=1
+32 747 64 18	text=Starts on lines=1
+254 746 104 20	text=Nov 30, 2026 lines=1
+32 807 86 18	text=No end date lines=1
+155 875 73 18	text=Advanced lines=1
+139 90 125 20	text=Add medication lines=1
+# germanLargestFont
+32 183 338 35	role=textField label=z. B. Ozempic actionable=True
+32 264 338 35	role=textField label=z. B. 1,0 mg actionable=True
+16 331 370 30	role=staticText label=Einnahme-Erfassung heading=True
+32 376 338 139	role=staticText label=Nur dokumentiert: nichts wird fällig, keine Erinnerungen, keine Therapietreue.
+32 376 338 44	role=staticText label=Einnahmen erfassen
+309 384 61 28	id=med.edit.trackIntake role=switch value=0 actionable=True
+16 547 370 30	role=staticText label=Zeitplan heading=True
+32 599 85 32	role=staticText label=Wie oft
+252 597 118 35	role=button label=Wie oft value=Täglich actionable=True
+16 669 370 30	role=staticText label=Erinnerungszeiten heading=True
+32 715 100 43	role=button label=Zeit 1 value=08:00 actionable=True
+32 774 338 83	role=button actionable=True
+32 774 338 83	role=staticText label=Zeit hinzufügen
+16 889 370 30	role=staticText label=Behandlungszeitraum heading=True
+32 935 136 32	role=staticText label=Beginnt am
+32 971 200 43	role=button label=30. Nov. 2026 actionable=True
+32 1036 338 32	role=switch label=Kein Enddatum value=1 actionable=True
+16 1098 370 44	id=med.add.advanced role=button label=Erweitert value=Eingeklappt actionable=True
+152 90 99 20	role=staticText label=Medikament heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=Hinzufügen actionable=True
+32 183 338 35	lines=1
+32 183 338 35	text=z. B. Ozempic lines=1
+32 264 338 35	lines=1
+32 264 338 35	text=z. B. 1,0 mg lines=1
+16 331 370 30	text=Einnahme-Erfassung lines=1
+32 382 243 32	text=Einnahmen erfassen lines=1
+32 422 338 93	text=Nur dokumentiert: nichts wird fällig, keine Erinnerungen, keine Therapietreue. lines=3
+16 547 370 30	text=Zeitplan lines=1
+32 599 85 32	text=Wie oft lines=1
+252 597 90 35	text=Täglich lines=1
+16 669 370 30	text=Erinnerungszeiten lines=1
+44 719 76 35	text=08:00 lines=1
+32 825 187 32	text=Zeit hinzufügen lines=1
+16 889 370 30	text=Behandlungszeitraum lines=1
+32 935 136 32	text=Beginnt am lines=1
+44 975 176 35	text=30. Nov. 2026 lines=1
+32 1036 182 32	text=Kein Enddatum lines=1
+129 1104 112 32	text=Erweitert lines=1
+152 90 99 20	text=Medikament lines=1
+# germanLight
+32 172 338 20	role=textField label=z. B. Ozempic actionable=True
+32 232 338 20	role=textField label=z. B. 1,0 mg actionable=True
+16 288 370 15	role=staticText label=Einnahme-Erfassung heading=True
+32 319 338 76	role=staticText label=Nur dokumentiert: nichts wird fällig, keine Erinnerungen, keine Therapietreue.
+32 319 338 44	role=staticText label=Einnahmen erfassen
+309 327 61 28	id=med.edit.trackIntake role=switch value=0 actionable=True
+16 428 370 15	role=staticText label=Zeitplan heading=True
+32 472 51 18	role=staticText label=Wie oft
+298 471 72 20	role=button label=Wie oft value=Täglich actionable=True
+16 535 370 15	role=staticText label=Erinnerungszeiten heading=True
+32 571 70 34	role=button label=Zeit 1 value=08:00 actionable=True
+32 626 338 44	role=button actionable=True
+32 626 338 44	role=staticText label=Zeit hinzufügen
+16 702 370 15	role=staticText label=Behandlungszeitraum heading=True
+32 747 80 18	role=staticText label=Beginnt am
+238 739 132 34	role=button label=30. Nov. 2026 actionable=True
+32 802 338 28	role=switch label=Kein Enddatum value=1 actionable=True
+16 862 370 44	id=med.add.advanced role=button label=Erweitert value=Eingeklappt actionable=True
+152 90 99 20	role=staticText label=Medikament heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=Hinzufügen actionable=True
+32 172 338 20	lines=1
+32 172 338 20	text=z. B. Ozempic lines=1
+32 232 338 20	lines=1
+32 232 338 20	text=z. B. 1,0 mg lines=1
+16 288 370 15	text=Einnahme-Erfassung lines=1
+32 332 144 18	text=Einnahmen erfassen lines=1
+32 365 338 30	text=Nur dokumentiert: nichts wird fällig, keine Erinnerungen, keine Therapietreue. lines=2
+16 428 370 15	text=Zeitplan lines=1
+32 472 51 18	text=Wie oft lines=1
+298 471 56 20	text=Täglich lines=1
+16 535 370 15	text=Erinnerungszeiten lines=1
+44 578 46 20	text=08:00 lines=1
+70 639 110 18	text=Zeit hinzufügen lines=1
+32 635 0 0	text=Zeit hinzufügen
+16 702 370 15	text=Behandlungszeitraum lines=1
+32 747 80 18	text=Beginnt am lines=1
+250 746 108 20	text=30. Nov. 2026 lines=1
+32 807 106 18	text=Kein Enddatum lines=1
+159 875 65 18	text=Erweitert lines=1
+152 90 99 20	text=Medikament lines=1
+# koreanLight
+32 172 338 25	role=textField label=예: Ozempic actionable=True
+32 233 338 25	role=textField label=예: 1.0 mg actionable=True
+16 290 370 19	role=staticText label=복용 추적 heading=True
+32 325 338 64	role=staticText label=기록용으로만 보관해요: 복용 예정, 알림, 복약 순응도가 없어요.
+32 325 338 44	role=staticText label=복용 추적
+309 333 61 28	id=med.edit.trackIntake role=switch value=0 actionable=True
+16 421 370 19	role=staticText label=일정 heading=True
+32 466 28 22	role=staticText label=빈도
+322 465 48 25	role=button label=빈도 value=매일 actionable=True
+16 531 370 19	role=staticText label=알림 시각 heading=True
+32 571 95 34	role=button label=시각 1 value=오전 8:00 actionable=True
+32 626 338 44	role=button actionable=True
+32 626 338 44	role=staticText label=시각 추가
+16 702 370 19	role=staticText label=복용 기간 heading=True
+32 748 42 22	role=staticText label=시작일
+217 742 153 34	role=button label=2026년 11월 30일 actionable=True
+32 805 338 28	role=switch label=종료일 없음 value=1 actionable=True
+16 865 370 44	id=med.add.advanced role=button label=고급 value=접힘 actionable=True
+175 88 51 25	role=staticText label=약 추가 heading=True
+16 78 44 44	id=hl.sheet.close role=button label=취소 actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=추가 actionable=True
+32 172 338 25	lines=1
+32 172 338 25	text=예: Ozempic lines=1
+32 233 338 25	lines=1
+32 233 338 25	text=예: 1.0 mg lines=1
+16 290 370 19	text=복용 추적 lines=1
+32 336 59 22	text=복용 추적 lines=1
+32 371 338 18	text=기록용으로만 보관해요: 복용 예정, 알림, 복약 순응도가 없어요. lines=1
+16 421 370 19	text=일정 lines=1
+32 466 28 22	text=빈도 lines=1
+322 465 32 25	text=매일 lines=1
+16 531 370 19	text=알림 시각 lines=1
+44 576 71 25	text=오전 8:00 lines=1
+70 637 59 22	text=시각 추가 lines=1
+32 635 0 0	text=시각 추가
+16 702 370 19	text=복용 기간 lines=1
+32 748 42 22	text=시작일 lines=1
+229 746 129 25	text=2026년 11월 30일 lines=1
+32 808 73 22	text=종료일 없음 lines=1
+178 876 28 22	text=고급 lines=1
+175 88 51 25	text=약 추가 lines=1

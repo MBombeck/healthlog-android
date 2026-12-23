@@ -1,7 +1,14 @@
 package dev.healthlog.android.app
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -13,7 +20,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.testTag
+import dev.healthlog.android.designsystem.HLCard
+import dev.healthlog.android.designsystem.HLGlassScope
+import dev.healthlog.android.designsystem.HLLayout
 import dev.healthlog.android.designsystem.HLSettingsActionRow
+import dev.healthlog.android.designsystem.HLSpace
+import dev.healthlog.android.designsystem.HLTextRole
 import dev.healthlog.android.designsystem.HLUndoToastSlot
 import dev.healthlog.android.designsystem.LocalScrollsToTop
 import dev.healthlog.android.designsystem.NavigationStack
@@ -23,11 +35,17 @@ import dev.healthlog.android.designsystem.Sheet
 import dev.healthlog.android.designsystem.Tab
 import dev.healthlog.android.designsystem.TabPages
 import dev.healthlog.android.designsystem.TabView
+import dev.healthlog.android.designsystem.Text
+import dev.healthlog.android.designsystem.hlAnimation
+import dev.healthlog.android.designsystem.hlGlassSource
 import dev.healthlog.android.designsystem.localizedString
 import dev.healthlog.android.designsystem.pop
 import dev.healthlog.android.designsystem.rememberPageStore
+import dev.healthlog.android.designsystem.swiftUISmooth
 import dev.healthlog.android.models.MetricKind
 import dev.healthlog.android.models.ModuleKey
+import dev.healthlog.android.models.RelatedLink
+import dev.healthlog.android.repositories.MedicationAlreadyTaken
 import dev.healthlog.android.screens.capture.CapturePickerSheet
 import dev.healthlog.android.screens.insights.InsightsMetricRoutes
 import dev.healthlog.android.screens.insights.InsightsMetricScreen
@@ -36,6 +54,7 @@ import dev.healthlog.android.screens.insights.InsightsMetricServices
 import dev.healthlog.android.screens.medications.MedicationIntakeForm
 import dev.healthlog.android.screens.medications.MedicationsDestinations
 import dev.healthlog.android.screens.medications.MedicationsScreen
+import dev.healthlog.android.screens.medications.QuickMarkQueuedBanner
 import dev.healthlog.android.screens.settings.HlMoreDestinations
 import dev.healthlog.android.screens.settings.MoreScreen
 import dev.healthlog.android.screens.settings.WebArea
@@ -46,11 +65,18 @@ import dev.healthlog.android.services.isAtLeast
 import dev.healthlog.android.stores.AppContainer
 import dev.healthlog.android.stores.AppRouter
 import dev.healthlog.android.stores.AppRouter.TabIdentifier
+import dev.healthlog.android.stores.MedicationDetailRoute
+import dev.healthlog.android.stores.MedicationsStore
 import dev.healthlog.android.stores.UndoCoordinator
+import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.KnownServerVersion
 import dev.healthlog.android.util.Task
 import dev.healthlog.android.util.observed
+import java.time.Instant
 import kotlin.math.roundToInt
+import kotlin.time.Duration.Companion.seconds
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableSharedFlow
 
 object AuthenticatedShell {
@@ -78,6 +104,19 @@ private class AuthenticatedShellState(private val container: AppContainer) {
     val router: AppRouter get() = container.appRouter
     var showCapturePicker by mutableStateOf(false)
     var showIntakeForm by mutableStateOf(false)
+
+    /** A dose from the capture sheet waits for the network. */
+    var quickIntakeQueuedAt: Instant? by mutableStateOf(null)
+    private var quickIntakeQueuedTask: Job? = null
+
+    fun surfaceQuickIntakeQueuedBanner() {
+        quickIntakeQueuedAt = HLClock.now()
+        quickIntakeQueuedTask?.cancel()
+        quickIntakeQueuedTask = Task {
+            delay(3.seconds)
+            quickIntakeQueuedAt = null
+        }
+    }
 
     /** Chosen in the picker, done once the picker is on its way out. */
     var pendingCaptureAction: CapturePickerSheet.CaptureAction? = null
@@ -112,24 +151,62 @@ fun AuthenticatedShell(container: AppContainer) {
     val medicationsTab = container.moduleGate.isEnabled(ModuleKey.medications)
     val tabs = AuthenticatedShell.tabs(medicationsTab)
     val selection = AuthenticatedShell.displayedTab(shell.router.selectedTab, medicationsTab)
-    Box(Modifier.fillMaxSize()) {
-        TabView(
-            tabs.map { tab ->
-                val title = localizedString(tab.titleKey)
-                // "Log" says what it does.
-                Tab(title, tab.systemImage, tab.id, if (tab.isAction) localizedString("Add measurement") else title)
-            },
-            selection,
-            onSelect = { shell.select(it, displayed = selection) },
-        ) {
-            CompositionLocalProvider(LocalScrollsToTop provides shell.scrollsToTop) {
-                TabPages(TabIdentifier.entries, selection) { tab -> TabContent(tab, container) }
-            }
-            UndoSlot(container.undoCoordinator)
+    HLGlassScope {
+        Box(Modifier.fillMaxSize()) {
+            Box(Modifier.fillMaxSize().hlGlassSource()) { Tabs(shell, container, tabs, selection) }
+            // Over the pages, and what they show is blurred behind it.
+            ReachabilityBanner(container.backendAvailability.isOnline, Modifier.align(Alignment.TopCenter).statusBarsPadding())
+            QueuedNotice(shell.quickIntakeQueuedAt != null, Modifier.align(Alignment.TopCenter))
+            AlreadyTakenNotice(container.alreadyTakenNotice.current, Modifier.align(Alignment.TopCenter))
         }
-        ReachabilityBanner(container.backendAvailability.isOnline, Modifier.align(Alignment.TopCenter).statusBarsPadding())
     }
     CapturePicker(shell, container)
+}
+
+@Composable
+private fun Tabs(shell: AuthenticatedShellState, container: AppContainer, tabs: List<AuthenticatedShell.TabDescriptor>, selection: TabIdentifier) = TabView(
+
+    tabs.map { tab ->
+        val title = localizedString(tab.titleKey)
+        // "Log" says what it does.
+        Tab(title, tab.systemImage, tab.id, if (tab.isAction) localizedString("Add measurement") else title)
+    },
+    selection,
+    onSelect = { shell.select(it, displayed = selection) },
+) {
+    CompositionLocalProvider(LocalScrollsToTop provides shell.scrollsToTop) {
+        TabPages(TabIdentifier.entries, selection) { tab -> TabContent(tab, container) }
+    }
+    UndoSlot(container.undoCoordinator)
+}
+
+/** `.transition(.move(edge: .top).combined(with: .opacity))` */
+@Composable
+private fun TopNotice(isShown: Boolean, modifier: Modifier, content: @Composable () -> Unit) = AnimatedVisibility(
+    isShown,
+    modifier.statusBarsPadding(),
+    enter = slideInVertically(hlAnimation(swiftUISmooth())) { -it } + fadeIn(hlAnimation(swiftUISmooth())),
+    exit = slideOutVertically(hlAnimation(swiftUISmooth())) { -it } + fadeOut(hlAnimation(swiftUISmooth())),
+) { content() }
+
+/** The page the dose was entered over does not show it: without this nobody learns that it only waits. */
+@Composable
+private fun QueuedNotice(isShown: Boolean, modifier: Modifier) = TopNotice(isShown, modifier) { QuickMarkQueuedBanner() }
+
+/** The words of the quiet notification of iOS, until this app has notifications. */
+@Composable
+private fun AlreadyTakenNotice(already: MedicationAlreadyTaken?, modifier: Modifier) {
+    // What was said stays while it slides away.
+    var last by remember { mutableStateOf(already) }
+    if (already != null) last = already
+    TopNotice(already != null, modifier) {
+        Column(Modifier.padding(horizontal = HLLayout.pageMargin, vertical = HLSpace.sm).testTag("med.alreadyTaken.notice")) {
+            HLCard {
+                Text(localizedString("med.already_taken.title"), HLTextRole.rowTitle)
+                Text(last?.message.orEmpty(), HLTextRole.rowSubtitle)
+            }
+        }
+    }
 }
 
 @Composable
@@ -153,7 +230,7 @@ private fun TabContent(tab: TabIdentifier, container: AppContainer) {
                         }
                     }
                 },
-                destination = { MetricPage(it as MetricKind, container) },
+                destination = { if (it is MetricKind) MetricPage(it, container) else MedicationsDestinations(it, container, router.insightsPath) },
             )
         TabIdentifier.more -> NavigationStack(router.morePath, root = { MoreScreen(container) }, destination = { HlMoreDestinations(it, container) })
     }
@@ -162,8 +239,25 @@ private fun TabContent(tab: TabIdentifier, container: AppContainer) {
 @Composable
 private fun MetricPage(kind: MetricKind, container: AppContainer) {
     val path = container.appRouter.insightsPath
+    val openURL = LocalUriHandler.current
+    val server = container.configuredServer
     val state = rememberPageStore("metric") { InsightsMetricScreenState(kind, container.makeChartDetailStore(kind), InsightsMetricServices(container)) }
-    InsightsMetricScreen(state, InsightsMetricRoutes(onBack = { path.pop() }))
+    InsightsMetricScreen(
+        state,
+        InsightsMetricRoutes(
+            onBack = { path.pop() },
+            openMeasurements = { openURL.open(WebArea.measurements, server) },
+            openRecord = { link ->
+                when (link.kind) {
+                    RelatedLink.Kind.medication -> { { path += MedicationDetailRoute(link.recordID) } }
+                    RelatedLink.Kind.conditionEpisode -> { { openURL.open(WebArea.illness, server) } }
+                    // The chart marks nothing else.
+                    else -> null
+                }
+            },
+            measurementsOpenOutside = true,
+        ),
+    )
 }
 
 /** Over the pages and under the sheets, above the bar. */
@@ -204,7 +298,10 @@ private fun CapturePicker(shell: AuthenticatedShellState, container: AppContaine
     }
     // iOS first lists the doses that are due and has this form behind it. They stand on the first page of the medications too.
     Sheet(shell.showIntakeForm, onDismiss = { shell.showIntakeForm = false }) {
-        MedicationIntakeForm(container.medicationsStore, onDone = { shell.showIntakeForm = false })
+        MedicationIntakeForm(container.medicationsStore, onDone = { outcome ->
+            if (outcome is MedicationsStore.WriteOutcome.Queued) shell.surfaceQuickIntakeQueuedBanner()
+            shell.showIntakeForm = false
+        })
     }
 }
 

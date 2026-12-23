@@ -1,0 +1,166 @@
+# englishDark
+0 0 402 874	id=blocks.ready role=other
+16 136 370 15	role=staticText label=Löschen: Zeile, Zeichen, Seite heading=True
+32 167 338 44	id=blocks.delete.row role=button label=Delete actionable=True
+32 227 338 44	role=staticText label=Blutdruck, Montag, 08:15
+326 227 44 44	role=button label=Delete actionable=True
+16 295 370 48	role=button label=Delete actionable=True
+16 367 370 15	role=staticText label=F3 Zeile entfernen heading=True
+32 399 44 44	role=button label=Remove actionable=True
+84 399 286 44	role=staticText label=08:00
+32 459 44 44	role=button label=Remove actionable=True
+84 459 286 44	role=staticText label=20:00
+16 535 370 15	role=staticText label=Menü mit Löschen heading=True
+16 558 41 20	id=blocks.menu role=button label=Mehr actionable=True
+16 594 129 14	id=blocks.end role=staticText label=Ende der Bausteinseite
+167 74 68 20	role=staticText label=Löschen heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+310 73 76 21	role=button label=Delete actionable=True
+65 44 132 20	role=staticText label=Eintrag löschen? heading=True
+65 68 171 18	role=staticText label=Der Eintrag wird entfernt.
+57 102 140 48	id=hlConfirmDestructive.cancel role=button label=Cancel actionable=True
+205 102 140 48	id=hlConfirmDestructive.confirm role=button label=Delete actionable=True
+16 136 370 15	text=Löschen: Zeile, Zeichen, Seite lines=1
+32 180 46 18	text=Delete lines=1
+32 232 68 18	text=Blutdruck lines=1
+32 252 80 14	text=Montag, 08:15 lines=1
+176 309 51 20	text=Delete lines=1
+176 309 0 0	text=Delete
+176 309 0 0	text=Delete
+16 367 370 15	text=F3 Zeile entfernen lines=1
+84 412 42 18	text=08:00 lines=1
+84 472 42 18	text=20:00 lines=1
+16 535 370 15	text=Menü mit Löschen lines=1
+16 558 41 20	text=Mehr lines=1
+16 594 129 14	text=Ende der Bausteinseite lines=1
+167 74 68 20	text=Löschen lines=1
+336 74 50 20	text=Delete lines=1
+65 44 132 20	text=Eintrag löschen? lines=1
+65 68 171 18	text=Der Eintrag wird entfernt. lines=1
+100 116 53 20	text=Cancel lines=1
+250 116 51 20	text=Delete lines=1
+# germanLargestFont
+0 0 402 874	id=blocks.ready role=other
+16 136 370 30	role=staticText label=Löschen: Zeile, Zeichen, Seite heading=True
+32 182 338 44	id=blocks.delete.row role=button label=Löschen actionable=True
+32 242 338 111	role=staticText label=Blutdruck, Montag, 08:15
+32 309 44 44	role=button label=Löschen actionable=True
+16 377 370 48	role=button label=Löschen actionable=True
+16 449 370 30	role=staticText label=F3 Zeile entfernen heading=True
+32 494 44 44	role=button label=Entfernen actionable=True
+84 494 286 44	role=staticText label=08:00
+32 554 44 44	role=button label=Entfernen actionable=True
+84 554 286 44	role=staticText label=20:00
+16 630 370 30	role=staticText label=Menü mit Löschen heading=True
+16 668 65 35	id=blocks.menu role=button label=Mehr actionable=True
+16 719 238 29	id=blocks.end role=staticText label=Ende der Bausteinseite
+167 74 68 20	role=staticText label=Löschen heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+240 66 146 37	role=button label=Löschen actionable=True
+65 44 219 35	role=staticText label=Eintrag löschen? heading=True
+65 83 272 68	role=staticText label=Der Eintrag wird entfernt.
+57 167 288 51	id=hlConfirmDestructive.cancel role=button label=Abbrechen actionable=True
+57 226 288 51	id=hlConfirmDestructive.confirm role=button label=Löschen actionable=True
+16 136 370 30	text=Löschen: Zeile, Zeichen, Seite lines=1
+32 188 102 32	text=Löschen lines=1
+32 242 116 32	text=Blutdruck lines=1
+32 276 147 29	text=Montag, 08:15 lines=1
+145 383 112 35	text=Löschen lines=1
+145 383 0 0	text=Löschen
+145 383 0 0	text=a a
+145 383 0 0	text=aa
+145 383 0 0	text=Löschen
+16 449 370 30	text=F3 Zeile entfernen lines=1
+84 500 72 32	text=08:00 lines=1
+84 560 72 32	text=20:00 lines=1
+16 630 370 30	text=Menü mit Löschen lines=1
+16 668 65 35	text=Mehr lines=1
+16 719 238 29	text=Ende der Bausteinseite lines=1
+167 74 68 20	text=Löschen lines=1
+279 68 107 35	text=Löschen lines=1
+65 44 219 35	text=Eintrag löschen? lines=1
+65 83 272 68	text=Der Eintrag wird entfernt. lines=2
+132 175 138 35	text=Abbrechen lines=1
+145 234 112 35	text=Löschen lines=1
+# germanLight
+0 0 402 874	id=blocks.ready role=other
+16 136 370 15	role=staticText label=Löschen: Zeile, Zeichen, Seite heading=True
+32 167 338 44	id=blocks.delete.row role=button label=Löschen actionable=True
+32 227 338 44	role=staticText label=Blutdruck, Montag, 08:15
+326 227 44 44	role=button label=Löschen actionable=True
+16 295 370 48	role=button label=Löschen actionable=True
+16 367 370 15	role=staticText label=F3 Zeile entfernen heading=True
+32 399 44 44	role=button label=Entfernen actionable=True
+84 399 286 44	role=staticText label=08:00
+32 459 44 44	role=button label=Entfernen actionable=True
+84 459 286 44	role=staticText label=20:00
+16 535 370 15	role=staticText label=Menü mit Löschen heading=True
+16 558 41 20	id=blocks.menu role=button label=Mehr actionable=True
+16 594 129 14	id=blocks.end role=staticText label=Ende der Bausteinseite
+167 74 68 20	role=staticText label=Löschen heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+294 73 92 21	role=button label=Löschen actionable=True
+65 44 132 20	role=staticText label=Eintrag löschen? heading=True
+65 68 171 18	role=staticText label=Der Eintrag wird entfernt.
+57 102 140 48	id=hlConfirmDestructive.cancel role=button label=Abbrechen actionable=True
+205 102 140 48	id=hlConfirmDestructive.confirm role=button label=Löschen actionable=True
+16 136 370 15	text=Löschen: Zeile, Zeichen, Seite lines=1
+32 180 60 18	text=Löschen lines=1
+32 232 68 18	text=Blutdruck lines=1
+32 252 80 14	text=Montag, 08:15 lines=1
+167 309 68 20	text=Löschen lines=1
+167 309 0 0	text=Löschen
+167 309 0 0	text=Löschen
+16 367 370 15	text=F3 Zeile entfernen lines=1
+84 412 42 18	text=08:00 lines=1
+84 472 42 18	text=20:00 lines=1
+16 535 370 15	text=Menü mit Löschen lines=1
+16 558 41 20	text=Mehr lines=1
+16 594 129 14	text=Ende der Bausteinseite lines=1
+167 74 68 20	text=Löschen lines=1
+320 74 66 20	text=Löschen lines=1
+65 44 132 20	text=Eintrag löschen? lines=1
+65 68 171 18	text=Der Eintrag wird entfernt. lines=1
+85 116 84 20	text=Abbrechen lines=1
+241 116 68 20	text=Löschen lines=1
+# koreanLight
+0 0 402 874	id=blocks.ready role=other
+16 136 370 15	role=staticText label=Löschen: Zeile, Zeichen, Seite heading=True
+32 167 338 44	id=blocks.delete.row role=button label=삭제 actionable=True
+32 227 338 44	role=staticText label=Blutdruck, Montag, 08:15
+326 227 44 44	role=button label=삭제 actionable=True
+16 295 370 48	role=button label=삭제 actionable=True
+16 367 370 15	role=staticText label=F3 Zeile entfernen heading=True
+32 399 44 44	role=button label=삭제 actionable=True
+84 399 286 44	role=staticText label=08:00
+32 459 44 44	role=button label=삭제 actionable=True
+84 459 286 44	role=staticText label=20:00
+16 535 370 15	role=staticText label=Menü mit Löschen heading=True
+16 558 41 20	id=blocks.menu role=button label=Mehr actionable=True
+16 594 129 14	id=blocks.end role=staticText label=Ende der Bausteinseite
+167 74 68 20	role=staticText label=Löschen heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+328 72 58 25	role=button label=삭제 actionable=True
+65 44 132 20	role=staticText label=Eintrag löschen? heading=True
+65 68 171 18	role=staticText label=Der Eintrag wird entfernt.
+57 102 140 48	id=hlConfirmDestructive.cancel role=button label=취소 actionable=True
+205 102 140 48	id=hlConfirmDestructive.confirm role=button label=삭제 actionable=True
+16 136 370 15	text=Löschen: Zeile, Zeichen, Seite lines=1
+32 178 28 22	text=삭제 lines=1
+32 232 68 18	text=Blutdruck lines=1
+32 252 80 14	text=Montag, 08:15 lines=1
+185 307 32 25	text=삭제 lines=1
+185 307 0 0	text=삭제
+185 307 0 0	text=삭제
+16 367 370 15	text=F3 Zeile entfernen lines=1
+84 412 42 18	text=08:00 lines=1
+84 472 42 18	text=20:00 lines=1
+16 535 370 15	text=Menü mit Löschen lines=1
+16 558 41 20	text=Mehr lines=1
+16 594 129 14	text=Ende der Bausteinseite lines=1
+167 74 68 20	text=Löschen lines=1
+354 72 32 25	text=삭제 lines=1
+65 44 132 20	text=Eintrag löschen? lines=1
+65 68 171 18	text=Der Eintrag wird entfernt. lines=1
+111 114 32 25	text=취소 lines=1
+259 114 32 25	text=삭제 lines=1

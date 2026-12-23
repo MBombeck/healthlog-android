@@ -221,4 +221,5 @@ internal fun HLPageActions(actions: HLTabHeaderActions) {
 
 // omitted: control: Kind.Share, the only control anyone passes
 // omitted: hlPageActions: HLPageActions, for the trailing place of HLNavigationPage
-// omitted: HLPageActionItem, item, actions: the bar and the header draw the same symbol
+// omitted: item, actions: the bar and the header draw the same symbol
+// inlined: HLPageActionItem: the bar and the header draw the same symbol

@@ -2,6 +2,5 @@
 version=1.7.0
 commit=faa810f9949781744855f0c56b01f4d761709775
 repository=MBombeck/healthlog-iOS
-# false while rows may still be "open". Set to true once the first pass is
-# complete; from then on an open row fails the build.
-first_pass_complete=false
+# The first pass is complete: from now on a row that is still "open" fails the build.
+first_pass_complete=true

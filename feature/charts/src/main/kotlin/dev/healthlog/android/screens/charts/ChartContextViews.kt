@@ -290,3 +290,4 @@ private fun ChartContextPhaseLegendItem(phase: ChartContextCyclePhase.Phase) {
         Text(localizedString(ChartContextCyclePalette.name(phase)), HLTextRole.rowSubtitle)
     }
 }
+// inlined: RelatedRecordDestination: the caller opens the page of the record, openRecord

@@ -8,6 +8,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshots.SnapshotStateList
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.lifecycle.compose.LifecycleResumeEffect
@@ -17,6 +18,7 @@ import dev.healthlog.android.designsystem.HLLoadPhase
 import dev.healthlog.android.designsystem.HLNavigationPage
 import dev.healthlog.android.designsystem.HLPage
 import dev.healthlog.android.designsystem.HLStateContainer
+import dev.healthlog.android.designsystem.HLSyncStatusFooter
 import dev.healthlog.android.designsystem.HLTabHeader
 import dev.healthlog.android.designsystem.HLTabHeaderAction
 import dev.healthlog.android.designsystem.HLTabHeaderActions
@@ -51,11 +53,15 @@ import dev.healthlog.android.util.Task
 /** A page of the stack: the medication as the list had it, and where its page opens. */
 private data class MedicationPage(val medication: Medication, val focus: MedicationDetailRoute.Focus)
 
-/** Every page of the medications stack. The shell hands it to the `NavigationStack` that has [MedicationsScreen] at its root. */
+/**
+ * Every page of the medications stack. The shell hands it to the
+ * `NavigationStack` that has [MedicationsScreen] at its root, and to the ones
+ * whose pages lead to a medication.
+ */
 @Composable
-fun MedicationsDestinations(route: Any, container: AppContainer) {
+fun MedicationsDestinations(route: Any, container: AppContainer, path: SnapshotStateList<Any> = container.appRouter.medsPath) {
     val store = container.medicationsStore
-    val back = { container.appRouter.medsPath.pop() }
+    val back = { path.pop() }
     when (route) {
         is MedicationPage -> MedicationDetailScreen(container, route.medication, focus = route.focus, onBack = back)
         // From a link: the id has to be found in the list first.
@@ -152,6 +158,7 @@ fun MedicationsScreen(container: AppContainer) {
                             })
                         }
                     }
+                    HLSyncStatusFooter(screenLoading = store.isLoading)
                 }
             }
         }
@@ -220,4 +227,8 @@ private fun markAdHoc(store: MedicationsStore, medication: Medication, status: I
     }
 }
 
-// omitted: MedicationQuickInterstitial, QuickSiteCapture, injectionSite: the choice of the injection site comes with its sheet
+// omitted: MedicationQuickInterstitial, QuickSiteCapture, injectionSite, IntakeSiteCaptureSheet: the choice of the injection site comes with its sheet
+// omitted: EditMedicationSheet: a plan is changed in the browser until the form can be opened with one
+// omitted: CriticalAlarmFailureBanner: says that an alarm could not be set; this app sets none before the reminder package
+// omitted: PushRelayDegradedLine: there is no relay on Android
+// omitted: sheet 3 of 4: the two that are missing are those of the editor and of the injection site; the third one here is the dose that differs

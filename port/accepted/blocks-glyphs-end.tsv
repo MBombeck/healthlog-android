@@ -1,0 +1,204 @@
+# englishDark
+0 0 402 874	id=blocks.ready role=other
+16 136 370 15	role=staticText label=Symbolspalte heading=True
+32 167 338 44	role=staticText label=Blutdruck messen, Seit drei Tagen kein Wert
+32 227 338 44	role=staticText label=Mehr bewegen, Schritte unter deinem Mittel
+32 287 338 44	role=staticText label=Ohne Symbol, Der Text beginnt trotzdem hier
+32 347 338 44	role=staticText label=Mit Symbolkachel
+16 423 370 15	role=staticText label=Status als Text und als Kapsel heading=True
+32 463 77 14	role=other label=Im Bereich
+32 485 94 14	role=other label=Unter Bereich
+32 507 62 14	role=other label=Kritisch
+32 530 113 15	role=other label=Nicht verbunden
+32 552 98 22	role=other label=Verbunden
+138 552 94 22	role=other label=Verzögert
+32 583 139 22	role=other label=Token abgelaufen
+179 583 97 22	role=other label=Unbekannt
+284 583 60 22	role=other label=Weekly
+16 645 370 15	role=staticText label=Fakten heading=True
+32 684 338 18	role=staticText label=Letzte Einnahme, heute, 08:05
+32 706 338 18	role=staticText label=Nächste Einnahme, morgen, 08:00
+32 728 338 18	role=staticText label=Vorrat, 24 Stück, reicht 12 Tage
+16 778 129 14	id=blocks.end role=staticText label=Ende der Bausteinseite
+103 74 197 20	role=staticText label=Symbolspalte und Status heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+16 136 370 15	text=Symbolspalte lines=1
+70 172 126 18	text=Blutdruck messen lines=1
+70 192 141 14	text=Seit drei Tagen kein Wert lines=1
+70 232 106 18	text=Mehr bewegen lines=1
+70 252 155 14	text=Schritte unter deinem Mittel lines=1
+70 292 94 18	text=Ohne Symbol lines=1
+70 312 171 14	text=Der Text beginnt trotzdem hier lines=1
+70 360 125 18	text=Mit Symbolkachel lines=1
+16 423 370 15	text=Status als Text und als Kapsel lines=1
+48 463 61 14	text=Im Bereich lines=1
+47 485 79 14	text=Unter Bereich lines=1
+50 507 45 14	text=Kritisch lines=1
+49 530 96 14	text=Nicht verbunden lines=1
+57 556 65 14	text=Verbunden lines=1
+165 556 59 14	text=Verzögert lines=1
+58 587 105 14	text=Token abgelaufen lines=1
+204 587 64 14	text=Unbekannt lines=1
+292 587 44 14	text=Weekly lines=1
+16 645 370 15	text=Fakten lines=1
+32 684 117 18	text=Letzte Einnahme lines=1
+279 684 91 18	text=heute, 08:05 lines=1
+32 706 131 18	text=Nächste Einnahme lines=1
+265 706 105 18	text=morgen, 08:00 lines=1
+32 728 44 18	text=Vorrat lines=1
+195 728 175 18	text=24 Stück, reicht 12 Tage lines=1
+16 778 129 14	text=Ende der Bausteinseite lines=1
+103 74 197 20	text=Symbolspalte und Status lines=1
+# germanLargestFont
+0 0 402 874	id=blocks.ready role=other
+16 -338 370 30	role=staticText label=Symbolspalte heading=True
+32 -293 338 97	role=staticText label=Blutdruck messen, Seit drei Tagen kein Wert
+32 -180 338 104	role=staticText label=Mehr bewegen, Schritte unter deinem Mittel
+32 -60 338 114	role=staticText label=Ohne Symbol, Der Text beginnt trotzdem hier
+32 69 338 83	role=staticText label=Mit Symbolkachel
+16 184 370 30	role=staticText label=Status als Text und als Kapsel heading=True
+32 238 142 29	role=other label=Im Bereich
+32 275 173 29	role=other label=Unter Bereich
+32 311 112 29	role=other label=Kritisch
+32 348 207 30	role=other label=Nicht verbunden
+32 386 166 37	role=other label=Verbunden
+206 386 156 37	role=other label=Verzögert
+32 430 240 37	role=other label=Token abgelaufen
+32 475 166 37	role=other label=Unbekannt
+206 475 153 37	role=other label=Wöchentlich
+16 552 370 30	role=staticText label=Fakten heading=True
+32 605 338 67	role=staticText label=Letzte Einnahme, heute, 08:05
+32 676 338 67	role=staticText label=Nächste Einnahme, morgen, 08:00
+32 747 338 67	role=staticText label=Vorrat, 24 Stück, reicht 12 Tage
+16 845 238 29	id=blocks.end role=staticText label=Ende der Bausteinseite
+103 74 197 20	role=staticText label=Symbolspalte und Status heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+16 -338 370 30	text=Symbolspalte lines=1
+32 -259 215 32	text=Blutdruck messen lines=1
+32 -225 258 29	text=Seit drei Tagen kein Wert lines=1
+32 -139 178 32	text=Mehr bewegen lines=1
+32 -105 285 29	text=Schritte unter deinem Mittel lines=1
+32 -10 162 32	text=Ohne Symbol lines=1
+32 25 314 29	text=Der Text beginnt trotzdem hier lines=1
+32 120 214 32	text=Mit Symbolkachel lines=1
+16 184 370 30	text=Status als Text und als Kapsel lines=1
+61 238 113 29	text=Im Bereich lines=1
+58 275 147 29	text=Unter Bereich lines=1
+63 311 81 29	text=Kritisch lines=1
+62 348 177 29	text=Nicht verbunden lines=1
+70 390 120 29	text=Verbunden lines=1
+248 390 107 29	text=Verzögert lines=1
+71 434 193 29	text=Token abgelaufen lines=1
+70 479 120 29	text=Unbekannt lines=1
+214 479 137 29	text=Wöchentlich lines=1
+16 552 370 30	text=Fakten lines=1
+32 605 200 32	text=Letzte Einnahme lines=1
+32 640 160 32	text=heute, 08:05 lines=1
+32 676 225 32	text=Nächste Einnahme lines=1
+32 710 185 32	text=morgen, 08:00 lines=1
+32 747 73 32	text=Vorrat lines=1
+32 781 305 32	text=24 Stück, reicht 12 Tage lines=1
+16 845 238 29	text=Ende der Bausteinseite lines=1
+103 74 197 20	text=Symbolspalte und Status lines=1
+# germanLight
+0 0 402 874	id=blocks.ready role=other
+16 136 370 15	role=staticText label=Symbolspalte heading=True
+32 167 338 44	role=staticText label=Blutdruck messen, Seit drei Tagen kein Wert
+32 227 338 44	role=staticText label=Mehr bewegen, Schritte unter deinem Mittel
+32 287 338 44	role=staticText label=Ohne Symbol, Der Text beginnt trotzdem hier
+32 347 338 44	role=staticText label=Mit Symbolkachel
+16 423 370 15	role=staticText label=Status als Text und als Kapsel heading=True
+32 463 77 14	role=other label=Im Bereich
+32 485 94 14	role=other label=Unter Bereich
+32 507 62 14	role=other label=Kritisch
+32 530 113 15	role=other label=Nicht verbunden
+32 552 98 22	role=other label=Verbunden
+138 552 94 22	role=other label=Verzögert
+32 583 139 22	role=other label=Token abgelaufen
+179 583 97 22	role=other label=Unbekannt
+32 613 89 22	role=other label=Wöchentlich
+16 675 370 15	role=staticText label=Fakten heading=True
+32 715 338 18	role=staticText label=Letzte Einnahme, heute, 08:05
+32 737 338 18	role=staticText label=Nächste Einnahme, morgen, 08:00
+32 759 338 18	role=staticText label=Vorrat, 24 Stück, reicht 12 Tage
+16 809 129 14	id=blocks.end role=staticText label=Ende der Bausteinseite
+103 74 197 20	role=staticText label=Symbolspalte und Status heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+16 136 370 15	text=Symbolspalte lines=1
+70 172 126 18	text=Blutdruck messen lines=1
+70 192 141 14	text=Seit drei Tagen kein Wert lines=1
+70 232 106 18	text=Mehr bewegen lines=1
+70 252 155 14	text=Schritte unter deinem Mittel lines=1
+70 292 94 18	text=Ohne Symbol lines=1
+70 312 171 14	text=Der Text beginnt trotzdem hier lines=1
+70 360 125 18	text=Mit Symbolkachel lines=1
+16 423 370 15	text=Status als Text und als Kapsel lines=1
+48 463 61 14	text=Im Bereich lines=1
+47 485 79 14	text=Unter Bereich lines=1
+50 507 45 14	text=Kritisch lines=1
+49 530 96 14	text=Nicht verbunden lines=1
+57 556 65 14	text=Verbunden lines=1
+165 556 59 14	text=Verzögert lines=1
+58 587 105 14	text=Token abgelaufen lines=1
+204 587 64 14	text=Unbekannt lines=1
+40 617 73 14	text=Wöchentlich lines=1
+16 675 370 15	text=Fakten lines=1
+32 715 117 18	text=Letzte Einnahme lines=1
+279 715 91 18	text=heute, 08:05 lines=1
+32 737 131 18	text=Nächste Einnahme lines=1
+265 737 105 18	text=morgen, 08:00 lines=1
+32 759 44 18	text=Vorrat lines=1
+195 759 175 18	text=24 Stück, reicht 12 Tage lines=1
+16 809 129 14	text=Ende der Bausteinseite lines=1
+103 74 197 20	text=Symbolspalte und Status lines=1
+# koreanLight
+0 0 402 874	id=blocks.ready role=other
+16 136 370 15	role=staticText label=Symbolspalte heading=True
+32 167 338 44	role=staticText label=Blutdruck messen, Seit drei Tagen kein Wert
+32 227 338 44	role=staticText label=Mehr bewegen, Schritte unter deinem Mittel
+32 287 338 44	role=staticText label=Ohne Symbol, Der Text beginnt trotzdem hier
+32 347 338 44	role=staticText label=Mit Symbolkachel
+16 423 370 15	role=staticText label=Status als Text und als Kapsel heading=True
+32 463 77 14	role=other label=Im Bereich
+32 485 94 14	role=other label=Unter Bereich
+32 507 62 14	role=other label=Kritisch
+32 530 113 15	role=other label=Nicht verbunden
+32 552 98 22	role=other label=Verbunden
+138 552 94 22	role=other label=Verzögert
+32 584 139 22	role=other label=Token abgelaufen
+179 584 97 22	role=other label=Unbekannt
+284 583 39 26	role=other label=매주
+16 649 370 15	role=staticText label=Fakten heading=True
+32 688 338 18	role=staticText label=Letzte Einnahme, heute, 08:05
+32 710 338 18	role=staticText label=Nächste Einnahme, morgen, 08:00
+32 732 338 18	role=staticText label=Vorrat, 24 Stück, reicht 12 Tage
+16 782 129 14	id=blocks.end role=staticText label=Ende der Bausteinseite
+103 74 197 20	role=staticText label=Symbolspalte und Status heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+16 136 370 15	text=Symbolspalte lines=1
+70 172 126 18	text=Blutdruck messen lines=1
+70 192 141 14	text=Seit drei Tagen kein Wert lines=1
+70 232 106 18	text=Mehr bewegen lines=1
+70 252 155 14	text=Schritte unter deinem Mittel lines=1
+70 292 94 18	text=Ohne Symbol lines=1
+70 312 171 14	text=Der Text beginnt trotzdem hier lines=1
+70 360 125 18	text=Mit Symbolkachel lines=1
+16 423 370 15	text=Status als Text und als Kapsel lines=1
+48 463 61 14	text=Im Bereich lines=1
+47 485 79 14	text=Unter Bereich lines=1
+50 507 45 14	text=Kritisch lines=1
+49 530 96 14	text=Nicht verbunden lines=1
+57 556 65 14	text=Verbunden lines=1
+165 556 59 14	text=Verzögert lines=1
+58 588 105 14	text=Token abgelaufen lines=1
+204 588 64 14	text=Unbekannt lines=1
+292 587 23 18	text=매주 lines=1
+16 649 370 15	text=Fakten lines=1
+32 688 117 18	text=Letzte Einnahme lines=1
+279 688 91 18	text=heute, 08:05 lines=1
+32 710 131 18	text=Nächste Einnahme lines=1
+265 710 105 18	text=morgen, 08:00 lines=1
+32 732 44 18	text=Vorrat lines=1
+195 732 175 18	text=24 Stück, reicht 12 Tage lines=1
+16 782 129 14	text=Ende der Bausteinseite lines=1
+103 74 197 20	text=Symbolspalte und Status lines=1

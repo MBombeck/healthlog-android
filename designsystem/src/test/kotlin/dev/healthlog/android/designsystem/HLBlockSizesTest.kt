@@ -146,9 +146,31 @@ class HLBlockSizesTest(private val variant: CaptureVariant) : ScreenCapture(vari
             val height = size.getValue("height")
             val frame = screen.elements.first { it.id == "size.${block.name}" }.frame
             "${block.name}: iOS $width x $height, here ${frame.width} x ${frame.height}"
-                .takeIf { abs(frame.height - height) > height(block.name) || abs(frame.width - width) > maxOf(1.5, width * 0.04) }
+                .takeIf { abs(frame.height - height) > height(block.name) || abs(frame.width - (width - excess(block.name))) > maxOf(figures(block.name), width * 0.01) }
         }
         assertEquals(differences.joinToString("\n"), emptyList<String>(), differences)
+    }
+
+    /** The digits of the rounded face are as wide as on iOS. Its comma and its slash are other shapes, a point or two wider at the largest size. */
+    private fun figures(name: String): Double = if (name.startsWith("value.")) 2.3 else 1.0
+
+    /**
+     * The Swift code runs with UIKit on the Mac, which spaces a text for the
+     * smaller size it shows it at (port/fonts/README.md). A block that is as
+     * wide as its words is wider there by this much for every letter; figures
+     * in the rounded face with equal digits are not.
+     */
+    private fun excess(name: String): Double = when (name) {
+        // Letters times size times the spacing the Mac adds at that size.
+        "badge.capsule", "badge.capsule.plain", "badge.text" -> "Im Bereich".length * 12 * 0.0215
+        "chip", "chip.selected" -> "Blutdruck".length * 15 * 0.0186
+        "rowValue" -> "1,3 mg/L".length * 15 * 0.0186
+        "rowValue.status" -> "Über Bereich".length * 12 * 0.0215
+        "value.row" -> "64bpm".length * 15 * 0.0186
+        "value.compact" -> "kg".length * 12 * 0.0215
+        "value.tile", "value.hero" -> "kg".length * 15 * 0.0186
+        "value.pair.hero" -> "mmHg".length * 15 * 0.0186
+        else -> 0.0
     }
 
     /**

@@ -1,0 +1,67 @@
+# germanLight
+80 80 119 34	role=button label=7. Nov. 2023 actionable=True
+24 138 151 44	role=button label=November 2023 actionable=True
+224 138 44 44	role=button label=Vorheriger Monat actionable=True
+268 138 44 44	role=button label=Nächster Monat actionable=True
+106 213 41 40	role=button label=Mittwoch, 1. November actionable=True
+147 213 41 40	role=button label=Donnerstag, 2. November actionable=True
+188 213 41 40	role=button label=Freitag, 3. November actionable=True
+229 213 41 40	role=button label=Samstag, 4. November actionable=True
+270 213 41 40	role=button label=Sonntag, 5. November actionable=True
+24 261 41 40	role=button label=Montag, 6. November actionable=True
+65 261 41 40	role=button label=Dienstag, 7. November actionable=True selected=True
+106 261 41 40	role=button label=Mittwoch, 8. November actionable=True
+147 261 41 40	role=button label=Donnerstag, 9. November actionable=True
+188 261 41 40	role=button label=Freitag, 10. November actionable=True
+229 261 41 40	role=button label=Samstag, 11. November actionable=True
+270 261 41 40	role=button label=Sonntag, 12. November actionable=True
+24 309 41 40	role=button label=Montag, 13. November actionable=True
+65 309 41 40	role=button label=Dienstag, 14. November actionable=True
+106 309 41 40	role=button label=Mittwoch, 15. November actionable=True
+147 309 41 40	role=button label=Donnerstag, 16. November actionable=True
+188 309 41 40	role=button label=Freitag, 17. November actionable=True
+229 309 41 40	role=button label=Samstag, 18. November actionable=True
+270 309 41 40	role=button label=Sonntag, 19. November actionable=True
+24 357 41 40	role=button label=Montag, 20. November actionable=True
+65 357 41 40	role=button label=Dienstag, 21. November actionable=True
+106 357 41 40	role=button label=Mittwoch, 22. November actionable=True
+147 357 41 40	role=button label=Donnerstag, 23. November actionable=True
+188 357 41 40	role=button label=Freitag, 24. November actionable=True
+229 357 41 40	role=button label=Samstag, 25. November actionable=True
+270 357 41 40	role=button label=Sonntag, 26. November actionable=True
+24 405 41 40	role=button label=Montag, 27. November actionable=True
+65 405 41 40	role=button label=Dienstag, 28. November actionable=True
+106 405 41 40	role=button label=Mittwoch, 29. November actionable=True
+147 405 41 40	role=button label=Donnerstag, 30. November actionable=True
+92 87 95 20	text=7. Nov. 2023 lines=1
+32 150 129 20	text=November 2023 lines=1
+123 222 8 23	text=1 lines=1
+162 222 12 23	text=2 lines=1
+203 222 12 23	text=3 lines=1
+244 222 12 23	text=4 lines=1
+285 222 11 23	text=5 lines=1
+39 270 12 23	text=6 lines=1
+80 270 11 23	text=7 lines=1
+121 270 12 23	text=8 lines=1
+162 270 12 23	text=9 lines=1
+199 270 19 23	text=10 lines=1
+242 270 15 23	text=11 lines=1
+281 270 19 23	text=12 lines=1
+35 318 19 23	text=13 lines=1
+76 318 20 23	text=14 lines=1
+117 318 19 23	text=15 lines=1
+158 318 19 23	text=16 lines=1
+200 318 18 23	text=17 lines=1
+240 318 19 23	text=18 lines=1
+281 318 19 23	text=19 lines=1
+33 366 23 23	text=20 lines=1
+76 366 19 23	text=21 lines=1
+115 366 23 23	text=22 lines=1
+156 366 23 23	text=23 lines=1
+197 366 23 23	text=24 lines=1
+238 366 23 23	text=25 lines=1
+279 366 23 23	text=26 lines=1
+34 414 22 23	text=27 lines=1
+74 414 23 23	text=28 lines=1
+115 414 23 23	text=29 lines=1
+156 414 23 23	text=30 lines=1

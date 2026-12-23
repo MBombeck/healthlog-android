@@ -1,0 +1,137 @@
+# englishDark
+20 86 149 33	role=staticText label=Your server
+20 127 362 42	role=staticText label=Enter the address of your self-hosted HealthLog instance.
+32 202 46 14	role=staticText label=Address
+44 236 314 20	id=onboarding.serverCustom role=textField label=e.g. myserver.example.com value=https://health.example.org actionable=True
+32 276 338 30	role=staticText label=https:// is added automatically. Self-signed certificates are currently not supported.
+16 335 370 44	id=onboarding.serverURLAccessHeaders role=button label=Advanced value=Collapsed actionable=True
+20 427 362 56	id=onboarding.serverURLContinue role=button label=Continue actionable=True
+70 460 191 26	role=staticText label=Self-hosted server
+28 505 346 86	role=staticText label=You are connecting to your own HealthLog server. Your health data will be sent to and stored on this host. Make sure you trust whoever runs this server.
+44 624 85 14	role=staticText label=Server address
+44 642 186 20	id=onboarding.trustboundary.host role=staticText label=health.example.org
+28 738 346 56	id=onboarding.trustboundary.confirm role=button label=Understood, continue actionable=True
+28 802 346 44	id=onboarding.trustboundary.cancel role=button label=Cancel actionable=True
+20 86 149 33	text=Your server lines=1
+20 127 362 42	text=Enter the address of your self-hosted HealthLog instance. lines=2
+32 202 46 14	text=Address lines=1
+44 236 314 20	text=https://health.example.org lines=1
+32 276 338 30	text=https:// is added automatically. Self-signed certificates are currently not supported. lines=2
+155 348 73 18	text=Advanced lines=1
+143 443 84 24	text=Continue lines=1
+143 443 0 0	text=Continue
+143 443 0 0	text=Continue
+143 443 0 0	text=Continue
+70 460 191 26	text=Self-hosted server lines=1
+28 505 346 86	text=You are connecting to your own HealthLog server. Your health data will be sent to and stored on this host. Make sure you trust whoever runs this server. lines=4
+44 624 85 14	text=Server address lines=1
+44 642 186 20	text=health.example.org lines=1
+116 754 199 24	text=Understood, continue lines=1
+87 754 0 0	text=Understood, continue
+87 754 0 0	text=Understood, continue
+87 754 0 0	text=Understood, continue
+176 815 50 18	text=Cancel lines=1
+# germanLargestFont
+20 86 201 45	role=staticText label=Dein Server
+20 139 362 110	role=staticText label=Gib die Adresse deiner selbstgehosteten HealthLog-Instanz ein.
+32 281 84 29	role=staticText label=Adresse
+44 329 314 35	id=onboarding.serverCustom role=textField label=z.B. meinserver.example.com value=https://health.example.org actionable=True
+32 384 338 93	role=staticText label=https:// wird automatisch ergänzt. Self-Signed-Zertifikate aktuell nicht unterstützt.
+16 505 370 44	id=onboarding.serverURLAccessHeaders role=button label=Erweitert value=Eingeklappt actionable=True
+20 597 362 56	id=onboarding.serverURLContinue role=button label=Weiter actionable=True
+70 457 304 86	role=staticText label=Selbstgehosteter Server
+28 559 346 336	role=staticText label=Du verbindest dich mit deinem eigenen HealthLog-Server. Deine Gesundheitsdaten werden an diesen Host gesendet und dort gespeichert. Stelle sicher, dass du dem Betreiber dieses Servers vertraust.
+44 927 160 29	role=staticText label=Server-Adresse
+44 960 312 34	id=onboarding.trustboundary.host role=staticText label=health.example.org
+28 738 346 56	id=onboarding.trustboundary.confirm role=button label=Verstanden, weiter actionable=True
+28 802 346 44	id=onboarding.trustboundary.cancel role=button label=Abbrechen actionable=True
+20 86 201 45	text=Dein Server lines=1
+20 139 362 110	text=Gib die Adresse deiner selbstgehosteten HealthLog-Instanz ein. lines=3
+32 281 84 29	text=Adresse lines=1
+44 329 314 35	text=https://health.example.org lines=1
+32 384 338 93	text=https:// wird automatisch ergänzt. Self-Signed-Zertifikate aktuell nicht unterstützt. lines=3
+129 511 112 32	text=Erweitert lines=1
+127 604 100 41	text=Weiter lines=1
+127 604 0 0	text=Weiter
+127 604 0 0	text=Weiter
+127 604 0 0	text=a a
+127 604 0 0	text=aa
+127 604 0 0	text=Weiter
+70 457 304 86	text=Selbstgehosteter Server lines=2
+28 559 346 336	text=Du verbindest dich mit deinem eigenen HealthLog-Server. Deine Gesundheitsdaten werden an diesen Host gesendet und dort gespeichert. Stelle sicher, dass du dem Betreiber dieses Servers vertraust. lines=9
+44 927 160 29	text=Server-Adresse lines=1
+44 960 312 34	text=health.example.org lines=1
+57 746 288 41	text=Verstanden, weiter lines=1
+57 746 0 0	text=Verstanden, weiter
+57 746 0 0	text=Verstanden, weiter
+57 746 0 0	text=a a
+57 746 0 0	text=aa
+57 746 0 0	text=Verstanden,
+57 746 0 0	text=weiter
+133 808 135 32	text=Abbrechen lines=1
+# germanLight
+20 86 151 33	role=staticText label=Dein Server
+20 127 362 42	role=staticText label=Gib die Adresse deiner selbstgehosteten HealthLog-Instanz ein.
+32 202 46 14	role=staticText label=Adresse
+44 236 314 20	id=onboarding.serverCustom role=textField label=z.B. meinserver.example.com value=https://health.example.org actionable=True
+32 276 338 30	role=staticText label=https:// wird automatisch ergänzt. Self-Signed-Zertifikate aktuell nicht unterstützt.
+16 335 370 44	id=onboarding.serverURLAccessHeaders role=button label=Erweitert value=Eingeklappt actionable=True
+20 427 362 56	id=onboarding.serverURLContinue role=button label=Weiter actionable=True
+70 460 250 26	role=staticText label=Selbstgehosteter Server
+28 505 346 108	role=staticText label=Du verbindest dich mit deinem eigenen HealthLog-Server. Deine Gesundheitsdaten werden an diesen Host gesendet und dort gespeichert. Stelle sicher, dass du dem Betreiber dieses Servers vertraust.
+44 646 87 14	role=staticText label=Server-Adresse
+44 664 186 20	id=onboarding.trustboundary.host role=staticText label=health.example.org
+28 738 346 56	id=onboarding.trustboundary.confirm role=button label=Verstanden, weiter actionable=True
+28 802 346 44	id=onboarding.trustboundary.cancel role=button label=Abbrechen actionable=True
+20 86 151 33	text=Dein Server lines=1
+20 127 362 42	text=Gib die Adresse deiner selbstgehosteten HealthLog-Instanz ein. lines=2
+32 202 46 14	text=Adresse lines=1
+44 236 314 20	text=https://health.example.org lines=1
+32 276 338 30	text=https:// wird automatisch ergänzt. Self-Signed-Zertifikate aktuell nicht unterstützt. lines=2
+159 348 65 18	text=Erweitert lines=1
+155 443 60 24	text=Weiter lines=1
+155 443 0 0	text=Weiter
+155 443 0 0	text=Weiter
+155 443 0 0	text=Weiter
+70 460 250 26	text=Selbstgehosteter Server lines=1
+28 505 346 108	text=Du verbindest dich mit deinem eigenen HealthLog-Server. Deine Gesundheitsdaten werden an diesen Host gesendet und dort gespeichert. Stelle sicher, dass du dem Betreiber dieses Servers vertraust. lines=5
+44 646 87 14	text=Server-Adresse lines=1
+44 664 186 20	text=health.example.org lines=1
+129 754 173 24	text=Verstanden, weiter lines=1
+100 754 0 0	text=Verstanden, weiter
+100 754 0 0	text=Verstanden, weiter
+100 754 0 0	text=Verstanden, weiter
+162 815 79 18	text=Abbrechen lines=1
+# koreanLight
+20 86 85 41	role=staticText label=내 서버
+20 135 362 47	role=staticText label=직접 호스팅하는 HealthLog 인스턴스의 주소를 입력하세요.
+32 214 23 18	role=staticText label=주소
+44 252 314 20	id=onboarding.serverCustom role=textField label=예: myserver.example.com value=https://health.example.org actionable=True
+32 293 338 34	role=staticText label=https://는 자동으로 붙어요. 자체 서명 인증서는 현재 지원하지 않아요.
+16 355 370 44	id=onboarding.serverURLAccessHeaders role=button label=고급 value=접힘 actionable=True
+20 447 362 56	id=onboarding.serverURLContinue role=button label=계속 actionable=True
+70 457 154 33	role=staticText label=자체 호스팅 서버
+28 506 346 69	role=staticText label=내 HealthLog 서버에 연결하고 있어요. 건강 데이터가 이 호스트로 전송되어 저장돼요. 이 서버를 운영하는 사람을 신뢰할 수 있는지 확인하세요.
+44 607 48 18	role=staticText label=서버 주소
+44 629 186 20	id=onboarding.trustboundary.host role=staticText label=health.example.org
+28 738 346 56	id=onboarding.trustboundary.confirm role=button label=이해했어요, 계속 actionable=True
+28 802 346 44	id=onboarding.trustboundary.cancel role=button label=취소 actionable=True
+20 86 85 41	text=내 서버 lines=1
+20 135 362 47	text=직접 호스팅하는 HealthLog 인스턴스의 주소를 입력하세요. lines=2
+32 214 23 18	text=주소 lines=1
+44 252 314 20	text=https://health.example.org lines=1
+32 293 338 34	text=https://는 자동으로 붙어요. 자체 서명 인증서는 현재 지원하지 않아요. lines=2
+178 366 28 22	text=고급 lines=1
+167 460 37 30	text=계속 lines=1
+167 460 0 0	text=계속
+167 460 0 0	text=계속
+167 460 0 0	text=계속
+70 457 154 33	text=자체 호스팅 서버 lines=1
+28 506 346 69	text=내 HealthLog 서버에 연결하고 있어요. 건강 데이터가 이 호스트로 전송되어 저장돼요. 이 서버를 운영하는 사람을 신뢰할 수 있는지 확인하세요. lines=3
+44 607 48 18	text=서버 주소 lines=1
+44 629 186 20	text=health.example.org lines=1
+145 751 141 30	text=이해했어요, 계속 lines=1
+116 751 0 0	text=이해했어요, 계속
+116 751 0 0	text=이해했어요, 계속
+116 751 0 0	text=이해했어요, 계속
+187 813 28 22	text=취소 lines=1

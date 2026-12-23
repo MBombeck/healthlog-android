@@ -5,6 +5,7 @@ import dev.healthlog.android.util.iso8601
 import dev.healthlog.android.util.iso8601WithFractional
 import dev.healthlog.android.util.swiftDescription
 import dev.healthlog.android.util.timeIntervalSince
+import java.io.File
 import java.time.Instant
 import java.time.ZoneId
 import java.util.Locale
@@ -65,7 +66,12 @@ abstract class ReplayTest {
         main.close()
     }
 
-    /** @param without paths that are left out on purpose, each with its reason */
+    /** The one list of requests this app leaves out on purpose, by the page: the end of the path and the reason. */
+    protected fun leftOut(page: String): Map<String, String> = File("../port/request-differences.tsv").readLines().drop(1).map { it.split('\t') }
+        .filter { it[1] == page }.associate { (request, _, until, reason) -> request.substringAfterLast('}') to "$reason; until $until" }
+        .also { check(it.isNotEmpty()) { "port/request-differences.tsv names nothing for $page" } }
+
+    /** @param without paths that are left out on purpose, see [leftOut] */
     protected fun flow(
         name: String,
         signedIn: Boolean = true,

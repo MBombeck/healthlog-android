@@ -1,0 +1,235 @@
+# englishDark
+0 0 402 874	id=blocks.ready role=other
+16 136 370 15	role=staticText label=Zeitraum, abgetastet, mit Zielbereich heading=True
+16 159 370 32	role=other label=Select time range
+16 159 62 32	role=button label=Day actionable=True
+78 159 62 32	role=button label=Week actionable=True
+139 159 62 32	role=button label=Month actionable=True selected=True
+201 159 62 32	role=button label=6 months actionable=True
+263 159 62 32	role=button label=Year actionable=True
+324 159 62 32	role=button label=All data actionable=True
+32 223 26 14	role=staticText label=bpm
+366 370 4 13	role=other label=Lower reference line value=50 bpm
+307 302 63 13	role=other label=Upper reference line value=60 bpm, Zielbereich
+226 223 72 56	role=other label=Nov 14, 58 bpm
+36 377 15 14	role=staticText label=50
+36 310 15 14	role=staticText label=60
+37 243 14 14	role=staticText label=70
+121 429 31 14	role=staticText label=Nov 1
+197 429 34 14	role=staticText label=Nov 8
+272 429 38 14	role=staticText label=Nov 15
+32 506 270 18	role=staticText label=Hinweis zum Wegklicken heading=True
+326 491 44 44	role=button label=Close actionable=True
+32 560 210 20	role=staticText label=Eine Karte mit einem Kreuz.
+16 620 370 15	role=staticText label=Auf Glas heading=True
+36 643 312 44	id=hl.periodBar role=other label=Select time range
+36 643 52 44	role=button label=Day actionable=True
+88 643 52 44	role=button label=Week actionable=True
+140 643 52 44	role=button label=Month actionable=True selected=True
+192 643 52 44	role=button label=6 months actionable=True
+244 643 52 44	role=button label=Year actionable=True
+296 643 52 44	role=button label=All data actionable=True
+16 711 129 14	id=blocks.end role=staticText label=Ende der Bausteinseite
+160 74 81 20	role=staticText label=Diagramm heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+16 136 370 15	text=Zeitraum, abgetastet, mit Zielbereich lines=1
+42 168 9 15	text=D lines=1
+102 168 13 15	text=W lines=1
+164 168 12 15	text=M lines=1
+222 168 20 15	text=6M lines=1
+289 168 9 15	text=Y lines=1
+347 168 16 15	text=All lines=1
+32 223 26 14	text=bpm lines=1
+234 231 39 14	text=Nov 14 lines=1
+234 248 27 24	text=58 lines=1
+264 255 25 14	text=bpm lines=1
+36 377 15 14	text=50 lines=1
+36 310 15 14	text=60 lines=1
+37 243 14 14	text=70 lines=1
+121 429 31 14	text=Nov 1 lines=1
+197 429 34 14	text=Nov 8 lines=1
+272 429 38 14	text=Nov 15 lines=1
+32 506 270 18	text=Hinweis zum Wegklicken lines=1
+32 560 210 20	text=Eine Karte mit einem Kreuz. lines=1
+16 620 370 15	text=Auf Glas lines=1
+57 656 11 18	text=D lines=1
+107 656 15 18	text=W lines=1
+159 656 14 18	text=M lines=1
+206 656 23 18	text=6M lines=1
+265 656 10 18	text=Y lines=1
+313 656 18 18	text=All lines=1
+16 711 129 14	text=Ende der Bausteinseite lines=1
+160 74 81 20	text=Diagramm lines=1
+# germanLargestFont
+0 0 402 874	id=blocks.ready role=other
+16 86 370 64	role=staticText label=Zeitraum, abgetastet, mit Zielbereich heading=True
+16 159 370 32	role=other label=Zeitraum auswählen
+16 159 62 32	role=button label=Tag actionable=True
+78 159 62 32	role=button label=Woche actionable=True
+139 159 62 32	role=button label=Monat actionable=True selected=True
+201 159 62 32	role=button label=6 Monate actionable=True
+263 159 62 32	role=button label=Jahr actionable=True
+324 159 62 32	role=button label=Alle Daten actionable=True
+32 223 49 29	role=staticText label=bpm
+366 348 4 26	role=other label=Untere Referenzlinie value=50 bpm
+261 291 109 26	role=other label=Obere Referenzlinie value=60 bpm, Zielbereich
+210 223 112 87	role=other label=14. Nov., 58 bpm
+36 362 28 29	role=staticText label=50
+36 305 29 29	role=staticText label=60
+38 249 27 29	role=staticText label=70
+142 414 71 29	role=staticText label=2. Nov.
+287 414 79 29	role=staticText label=16. Nov.
+32 491 304 32	role=staticText label=Hinweis zum Wegklicken heading=True
+32 531 64 64	role=button label=Schließen actionable=True
+32 619 338 72	role=staticText label=Eine Karte mit einem Kreuz.
+16 732 370 30	role=staticText label=Auf Glas heading=True
+44 778 107 35	role=button label=Zeitraum value=Monat actionable=True
+16 845 238 29	id=blocks.end role=staticText label=Ende der Bausteinseite
+160 74 81 20	role=staticText label=Diagramm heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+16 86 370 64	text=Zeitraum, abgetastet, mit Zielbereich lines=2
+43 167 8 15	text=T lines=1
+102 167 12 15	text=W lines=1
+165 167 11 15	text=M lines=1
+222 167 19 15	text=6M lines=1
+290 167 7 15	text=J lines=1
+344 167 22 15	text=Alle lines=1
+32 223 49 29	text=bpm lines=1
+218 231 80 29	text=14. Nov. lines=1
+218 261 45 41	text=58 lines=1
+267 271 47 29	text=bpm lines=1
+36 362 28 29	text=50 lines=1
+36 305 29 29	text=60 lines=1
+38 249 27 29	text=70 lines=1
+142 414 71 29	text=2. Nov. lines=1
+287 414 79 29	text=16. Nov. lines=1
+32 491 304 32	text=Hinweis zum Wegklicken lines=1
+32 619 338 72	text=Eine Karte mit einem Kreuz. lines=2
+16 732 370 30	text=Auf Glas lines=1
+44 778 79 35	text=Monat lines=1
+16 845 238 29	text=Ende der Bausteinseite lines=1
+160 74 81 20	text=Diagramm lines=1
+# germanLight
+0 0 402 874	id=blocks.ready role=other
+16 136 370 15	role=staticText label=Zeitraum, abgetastet, mit Zielbereich heading=True
+16 159 370 32	role=other label=Zeitraum auswählen
+16 159 62 32	role=button label=Tag actionable=True
+78 159 62 32	role=button label=Woche actionable=True
+139 159 62 32	role=button label=Monat actionable=True selected=True
+201 159 62 32	role=button label=6 Monate actionable=True
+263 159 62 32	role=button label=Jahr actionable=True
+324 159 62 32	role=button label=Alle Daten actionable=True
+32 223 26 14	role=staticText label=bpm
+366 370 4 13	role=other label=Untere Referenzlinie value=50 bpm
+307 302 63 13	role=other label=Obere Referenzlinie value=60 bpm, Zielbereich
+226 223 72 56	role=other label=14. Nov., 58 bpm
+36 377 15 14	role=staticText label=50
+36 310 15 14	role=staticText label=60
+37 243 14 14	role=staticText label=70
+131 429 40 14	role=staticText label=2. Nov.
+207 429 40 14	role=staticText label=9. Nov.
+283 429 45 14	role=staticText label=16. Nov.
+32 506 270 18	role=staticText label=Hinweis zum Wegklicken heading=True
+326 491 44 44	role=button label=Schließen actionable=True
+32 560 210 20	role=staticText label=Eine Karte mit einem Kreuz.
+16 620 370 15	role=staticText label=Auf Glas heading=True
+36 643 312 44	id=hl.periodBar role=other label=Zeitraum auswählen
+36 643 52 44	role=button label=Tag actionable=True
+88 643 52 44	role=button label=Woche actionable=True
+140 643 52 44	role=button label=Monat actionable=True selected=True
+192 643 52 44	role=button label=6 Monate actionable=True
+244 643 52 44	role=button label=Jahr actionable=True
+296 643 52 44	role=button label=Alle Daten actionable=True
+16 711 129 14	id=blocks.end role=staticText label=Ende der Bausteinseite
+160 74 81 20	role=staticText label=Diagramm heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+16 136 370 15	text=Zeitraum, abgetastet, mit Zielbereich lines=1
+43 168 8 15	text=T lines=1
+102 168 13 15	text=W lines=1
+164 168 12 15	text=M lines=1
+222 168 20 15	text=6M lines=1
+290 168 7 15	text=J lines=1
+344 168 23 15	text=Alle lines=1
+32 223 26 14	text=bpm lines=1
+234 231 45 14	text=14. Nov. lines=1
+234 248 27 24	text=58 lines=1
+264 255 25 14	text=bpm lines=1
+36 377 15 14	text=50 lines=1
+36 310 15 14	text=60 lines=1
+37 243 14 14	text=70 lines=1
+131 429 40 14	text=2. Nov. lines=1
+207 429 40 14	text=9. Nov. lines=1
+283 429 45 14	text=16. Nov. lines=1
+32 506 270 18	text=Hinweis zum Wegklicken lines=1
+32 560 210 20	text=Eine Karte mit einem Kreuz. lines=1
+16 620 370 15	text=Auf Glas lines=1
+57 656 10 18	text=T lines=1
+107 656 15 18	text=W lines=1
+159 656 14 18	text=M lines=1
+206 656 23 18	text=6M lines=1
+266 656 9 18	text=J lines=1
+309 656 27 18	text=Alle lines=1
+16 711 129 14	text=Ende der Bausteinseite lines=1
+160 74 81 20	text=Diagramm lines=1
+# koreanLight
+0 0 402 874	id=blocks.ready role=other
+16 136 370 15	role=staticText label=Zeitraum, abgetastet, mit Zielbereich heading=True
+16 159 370 32	role=other label=기간 선택
+16 159 62 32	role=button label=일 actionable=True
+78 159 62 32	role=button label=주 actionable=True
+139 159 62 32	role=button label=월 actionable=True selected=True
+201 159 62 32	role=button label=6개월 actionable=True
+263 159 62 32	role=button label=연도 actionable=True
+324 159 62 32	role=button label=전체 데이터 actionable=True
+32 223 26 14	role=staticText label=bpm
+366 367 4 13	role=other label=하한 기준선 value=50 bpm
+307 301 63 13	role=other label=상한 기준선 value=60 bpm, Zielbereich
+226 223 72 60	role=other label=11월 14일, 58 bpm
+36 375 15 14	role=staticText label=50
+36 309 15 14	role=staticText label=60
+37 243 14 14	role=staticText label=70
+121 425 41 18	role=staticText label=11월 1일
+197 425 43 18	role=staticText label=11월 8일
+272 425 48 18	role=staticText label=11월 15일
+32 506 270 18	role=staticText label=Hinweis zum Wegklicken heading=True
+326 491 44 44	role=button label=닫기 actionable=True
+32 560 210 20	role=staticText label=Eine Karte mit einem Kreuz.
+16 620 370 15	role=staticText label=Auf Glas heading=True
+36 643 312 44	id=hl.periodBar role=other label=기간 선택
+36 643 52 44	role=button label=일 actionable=True
+88 643 52 44	role=button label=주 actionable=True
+140 643 52 44	role=button label=월 actionable=True selected=True
+192 643 52 44	role=button label=6개월 actionable=True
+244 643 52 44	role=button label=연도 actionable=True
+296 643 52 44	role=button label=전체 데이터 actionable=True
+16 711 129 14	id=blocks.end role=staticText label=Ende der Bausteinseite
+160 74 81 20	role=staticText label=Diagramm heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+16 136 370 15	text=Zeitraum, abgetastet, mit Zielbereich lines=1
+41 166 12 19	text=일 lines=1
+102 168 13 15	text=W lines=1
+164 168 12 15	text=M lines=1
+222 168 20 15	text=6M lines=1
+288 166 12 19	text=년 lines=1
+343 166 24 19	text=전체 lines=1
+32 223 26 14	text=bpm lines=1
+234 231 48 18	text=11월 14일 lines=1
+234 251 27 24	text=58 lines=1
+264 259 25 14	text=bpm lines=1
+36 375 15 14	text=50 lines=1
+36 309 15 14	text=60 lines=1
+37 243 14 14	text=70 lines=1
+121 425 41 18	text=11월 1일 lines=1
+197 425 43 18	text=11월 8일 lines=1
+272 425 48 18	text=11월 15일 lines=1
+32 506 270 18	text=Hinweis zum Wegklicken lines=1
+32 560 210 20	text=Eine Karte mit einem Kreuz. lines=1
+16 620 370 15	text=Auf Glas lines=1
+55 654 14 22	text=일 lines=1
+107 656 15 18	text=W lines=1
+159 656 14 18	text=M lines=1
+206 656 23 18	text=6M lines=1
+263 654 14 22	text=년 lines=1
+308 654 28 22	text=전체 lines=1
+16 711 129 14	text=Ende der Bausteinseite lines=1
+160 74 81 20	text=Diagramm lines=1

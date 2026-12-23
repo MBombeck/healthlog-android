@@ -69,4 +69,9 @@ enum class HubRow(override val rawValue: String, val icon: String, val title: St
 // omitted: devices, siri, t_devices_4ba5, t_siri_shortcuts_dc3a, t_paired_devices_add_new_feaa, t_voice_logging_phrases_automations_728d: Bluetooth devices and Siri are not part of the first version
 // omitted: serverSync, advanced, t_server_sync_06ec, t_privacy_security_5ae2, t_connection_region_server_version_6aa6, t_biometric_app_lock_008a: the server and the lock of the app are settings of this device, the browser has no page for them; they come with their screens
 // omitted: hkReadiness, aiProviderStore, notificationAuthorizationStatus, notificationsCalloutSection, notificationsCalloutTitle, notificationsCalloutAction, notificationsCalloutSubtitle, runNotificationsCalloutAction, refreshNotificationStatus: the call to turn on notifications comes with the reminders
-// omitted: refreshTick, refreshError, refresh, hubSection, haptic, hlErrorBannerOverlay: nothing on this page is loaded
+// inlined: hubSection, HLSettingsRow: one function draws each row, HLSettingsActionRow
+// omitted: refreshTick, refreshError, haptic, hlErrorBannerOverlay: nothing on this page is loaded
+// inlined: refresh: nothing on this page is loaded
+// inlined: SettingsAccountScreen, SettingsAboutScreen: pushed as routes, HlMoreDestinations opens them
+// omitted: SettingsIntegrationsScreen, SettingsDevicesScreen, SettingsSiriShortcutsScreen, SettingsMcpScreen, SettingsApiTokensScreen, SettingsNotificationsScreen: open in the browser or are not part of the first version
+// omitted: SettingsDashboardScreen, SettingsSourcesScreen, SettingsAIScreen, SettingsServerScreen, SettingsExportScreen, SettingsHealthScoreScreen, SettingsModulesScreen, SettingsAdvancedScreen: the same

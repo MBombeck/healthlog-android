@@ -65,7 +65,8 @@ object HLChartScrubber {
         layout(constraints.maxWidth, callout.height) { callout.place(left, -proxy.origin.y.roundToInt()) }
     }
 
-    // omitted: marks: drawSelection draws the line and the points, overSelection places the callout
+    // inlined: marks: drawSelection draws the line and the points, overSelection places the callout
+    // omitted: chart_scrubber_selection, t_value_8e37: names of the marks for Audio Graphs of iOS; the chart speaks its own description
     // omitted: hoverDate: a pointer over the chart is not followed, a mouse drags like a finger
 }
 

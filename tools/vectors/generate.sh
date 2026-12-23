@@ -139,3 +139,4 @@ form=Screens/Medications/AddMedicationSheet.swift
 mkdir -p values
 # TZ and the language are fixed: a default of the device must not reach the values.
 TZ=UTC LC_ALL=en_US.UTF-8 ${HEAVY:-} swift run -c debug vectors values
+python3 ../../port/portmap.py --ios "$1" stamp values/*.json

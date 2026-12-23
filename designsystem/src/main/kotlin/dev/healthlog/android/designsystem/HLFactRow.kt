@@ -52,7 +52,8 @@ internal fun HLLabelAndValue(modifier: Modifier = Modifier, content: @Composable
     // Asked how wide it would like to be, it gets no limit.
     val width = if (constraints.hasBoundedWidth) constraints.maxWidth else label.maxIntrinsicWidth(constraints.maxHeight) + between + value.maxIntrinsicWidth(constraints.maxHeight)
     val loose = constraints.copy(minWidth = 0, minHeight = 0)
-    // SwiftUI keeps the room the other child cannot do without.
+    // iOS leaves the label as little as one letter and breaks its word there. Whether a value needs that
+    // room is a matter of two or three points, and Inter is not San Francisco: here a word stays whole.
     val least = label.minIntrinsicWidth(constraints.maxHeight)
     val second = value.measure(loose.copy(maxWidth = max(0, width - between - least)))
     val first = label.measure(loose.copy(maxWidth = max(0, width - between - second.width)))

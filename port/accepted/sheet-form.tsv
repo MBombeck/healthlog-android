@@ -1,0 +1,280 @@
+# englishDark
+0 0 402 874	id=blocks.ready role=other
+16 136 370 15	role=staticText label=Zeile mit Symbol und langem Titel heading=True
+32 167 338 44	role=staticText label=Benachrichtigungen und Erinnerungen, Medikamente, Messungen, Wochenbericht
+32 227 338 44	role=staticText label=Gesundheitsdaten exportieren
+16 303 370 15	role=staticText label=Einstellungszeilen heading=True
+32 335 338 44	role=staticText label=Server, uitest.hermetic.local, 1.50.2
+32 395 338 60	role=staticText label=Zur geplanten Zeit
+32 395 338 44	role=staticText label=Erinnern
+309 403 61 28	role=switch value=1 actionable=True
+32 471 338 44	role=staticText label=Laut erinnern
+309 479 61 28	role=switch value=0 actionable=True
+32 531 338 60	role=staticText label=Vom System nicht erlaubt
+32 531 338 44	role=staticText label=Kritische Hinweise
+309 539 61 28	role=switch value=0 actionable=True
+16 615 129 14	id=blocks.end role=staticText label=Ende der Bausteinseite
+177 74 49 20	role=staticText label=Zeilen heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+16 152 370 15	role=staticText label=Angaben heading=True
+32 203 338 20	id=blocks.form.name role=textField label=Name value=Lisinopril actionable=True
+32 263 338 20	role=textField label=Optional actionable=True
+32 323 338 20	role=secureTextField label=Kennwort value=•••••• actionable=True
+32 363 338 44	id=blocks.form.unit role=other
+32 376 48 18	role=staticText label=Einheit
+329 375 41 20	role=button label=Einheit value=mg actionable=True
+32 423 174 15	role=staticText label=So steht es auf der Packung.
+16 463 370 15	role=staticText label=Einnahme heading=True
+32 502 338 28	role=switch label=Erinnern value=1 actionable=True
+32 566 97 20	role=staticText label=2 mal täglich
+276 560 47 32	role=button label=Decrement actionable=True
+323 560 47 32	role=button label=Increment actionable=True
+32 619 338 34	id=blocks.form.date role=other
+32 626 53 20	role=staticText label=Beginn
+147 619 128 34	role=button label=Nov 30, 2026 actionable=True
+279 619 91 34	role=button label=10:41 AM actionable=True
+32 674 338 44	role=button label=Delete actionable=True
+165 90 71 20	role=staticText label=Formular heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Cancel actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=Add actionable=True
+16 136 370 15	text=Zeile mit Symbol und langem Titel lines=1
+70 172 271 18	text=Benachrichtigungen und Erinnerungen lines=1
+70 192 240 14	text=Medikamente, Messungen, Wochenbericht lines=1
+70 240 213 18	text=Gesundheitsdaten exportieren lines=1
+16 303 370 15	text=Einstellungszeilen lines=1
+70 340 47 18	text=Server lines=1
+70 360 114 14	text=uitest.hermetic.local lines=1
+326 348 44 18	text=1.50.2 lines=1
+32 408 60 18	text=Erinnern lines=1
+32 441 338 14	text=Zur geplanten Zeit lines=1
+32 484 94 18	text=Laut erinnern lines=1
+32 544 130 18	text=Kritische Hinweise lines=1
+32 577 338 14	text=Vom System nicht erlaubt lines=1
+16 615 129 14	text=Ende der Bausteinseite lines=1
+177 74 49 20	text=Zeilen lines=1
+16 152 370 15	text=Angaben lines=1
+32 203 338 20	text=Lisinopril lines=1
+32 263 338 20	lines=1
+32 263 338 20	text=Optional lines=1
+32 323 338 20	text=•••••• lines=1
+32 376 48 18	text=Einheit lines=1
+329 375 25 20	text=mg lines=1
+32 423 174 15	text=So steht es auf der Packung. lines=1
+16 463 370 15	text=Einnahme lines=1
+32 506 65 20	text=Erinnern lines=1
+32 566 97 20	text=2 mal täglich lines=1
+32 626 53 20	text=Beginn lines=1
+159 626 104 20	text=Nov 30, 2026 lines=1
+291 626 67 20	text=10:41 AM lines=1
+32 687 46 18	text=Delete lines=1
+165 90 71 20	text=Formular lines=1
+# germanLargestFont
+0 0 402 874	id=blocks.ready role=other
+16 136 370 64	role=staticText label=Zeile mit Symbol und langem Titel heading=True
+32 216 338 182	role=staticText label=Benachrichtigungen und Erinnerungen, Medikamente, Messungen, Wochenbericht
+32 414 338 119	role=staticText label=Gesundheitsdaten exportieren
+16 565 370 30	role=staticText label=Einstellungszeilen heading=True
+32 611 338 150	role=staticText label=Server, uitest.hermetic.local, 1.50.2
+32 777 338 75	role=staticText label=Zur geplanten Zeit
+32 777 338 44	role=staticText label=Erinnern
+309 785 61 28	role=switch value=1 actionable=True
+32 867 338 44	role=staticText label=Laut erinnern
+309 875 61 28	role=switch value=0 actionable=True
+32 927 338 75	role=staticText label=Vom System nicht erlaubt
+32 927 338 44	role=staticText label=Kritische Hinweise
+309 935 61 28	role=switch value=0 actionable=True
+16 1026 238 29	id=blocks.end role=staticText label=Ende der Bausteinseite
+177 74 49 20	role=staticText label=Zeilen heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+16 152 370 30	role=staticText label=Angaben heading=True
+32 228 338 35	id=blocks.form.name role=textField label=Name value=Lisinopril actionable=True
+32 310 338 35	role=textField label=Optional actionable=True
+32 391 338 35	role=secureTextField label=Kennwort value=•••••• actionable=True
+32 442 338 69	id=blocks.form.unit role=other
+32 442 82 32	role=staticText label=Einheit
+32 478 67 32	role=button label=Einheit value=mg actionable=True
+32 526 308 30	role=staticText label=So steht es auf der Packung.
+16 580 370 30	role=staticText label=Einnahme heading=True
+32 630 338 35	role=switch label=Erinnern value=1 actionable=True
+32 690 158 35	role=staticText label=2 mal täglich
+276 692 47 32	role=button label=Verringern actionable=True
+323 692 47 32	role=button label=Erhöhen actionable=True
+32 746 338 81	id=blocks.form.date role=other
+32 746 87 35	role=staticText label=Beginn
+32 784 200 43	role=button label=30. Nov. 2026 actionable=True
+236 784 86 43	role=button label=10:41 actionable=True
+32 843 338 44	role=button label=Löschen actionable=True
+165 90 71 20	role=staticText label=Formular heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=Hinzufügen actionable=True
+16 136 370 64	text=Zeile mit Symbol und langem Titel lines=2
+32 267 307 68	text=Benachrichtigungen und Erinnerungen lines=2
+32 337 307 61	text=Medikamente, Messungen, Wochenbericht lines=2
+32 465 297 68	text=Gesundheitsdaten exportieren lines=2
+16 565 370 30	text=Einstellungszeilen lines=1
+32 661 78 32	text=Server lines=1
+32 696 207 29	text=uitest.hermetic.local lines=1
+32 728 72 32	text=1.50.2 lines=1
+32 783 100 32	text=Erinnern lines=1
+32 823 338 29	text=Zur geplanten Zeit lines=1
+32 873 158 32	text=Laut erinnern lines=1
+32 933 221 32	text=Kritische Hinweise lines=1
+32 973 338 29	text=Vom System nicht erlaubt lines=1
+16 1026 238 29	text=Ende der Bausteinseite lines=1
+177 74 49 20	text=Zeilen lines=1
+16 152 370 30	text=Angaben lines=1
+32 228 338 35	text=Lisinopril lines=1
+32 310 338 35	lines=1
+32 310 338 35	text=Optional lines=1
+32 391 338 35	text=•••••• lines=1
+32 442 82 32	text=Einheit lines=1
+32 478 39 32	text=mg lines=1
+32 526 308 30	text=So steht es auf der Packung. lines=1
+16 580 370 30	text=Einnahme lines=1
+32 630 104 35	text=Erinnern lines=1
+32 690 158 35	text=2 mal täglich lines=1
+32 746 87 35	text=Beginn lines=1
+44 788 176 35	text=30. Nov. 2026 lines=1
+248 788 62 35	text=10:41 lines=1
+32 849 102 32	text=Löschen lines=1
+165 90 71 20	text=Formular lines=1
+# germanLight
+0 0 402 874	id=blocks.ready role=other
+16 136 370 15	role=staticText label=Zeile mit Symbol und langem Titel heading=True
+32 167 338 44	role=staticText label=Benachrichtigungen und Erinnerungen, Medikamente, Messungen, Wochenbericht
+32 227 338 44	role=staticText label=Gesundheitsdaten exportieren
+16 303 370 15	role=staticText label=Einstellungszeilen heading=True
+32 335 338 44	role=staticText label=Server, uitest.hermetic.local, 1.50.2
+32 395 338 60	role=staticText label=Zur geplanten Zeit
+32 395 338 44	role=staticText label=Erinnern
+309 403 61 28	role=switch value=1 actionable=True
+32 471 338 44	role=staticText label=Laut erinnern
+309 479 61 28	role=switch value=0 actionable=True
+32 531 338 60	role=staticText label=Vom System nicht erlaubt
+32 531 338 44	role=staticText label=Kritische Hinweise
+309 539 61 28	role=switch value=0 actionable=True
+16 615 129 14	id=blocks.end role=staticText label=Ende der Bausteinseite
+177 74 49 20	role=staticText label=Zeilen heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+16 152 370 15	role=staticText label=Angaben heading=True
+32 203 338 20	id=blocks.form.name role=textField label=Name value=Lisinopril actionable=True
+32 263 338 20	role=textField label=Optional actionable=True
+32 323 338 20	role=secureTextField label=Kennwort value=•••••• actionable=True
+32 363 338 44	id=blocks.form.unit role=other
+32 376 48 18	role=staticText label=Einheit
+329 375 41 20	role=button label=Einheit value=mg actionable=True
+32 423 174 15	role=staticText label=So steht es auf der Packung.
+16 463 370 15	role=staticText label=Einnahme heading=True
+32 502 338 28	role=switch label=Erinnern value=1 actionable=True
+32 566 97 20	role=staticText label=2 mal täglich
+276 560 47 32	role=button label=Verringern actionable=True
+323 560 47 32	role=button label=Erhöhen actionable=True
+32 619 338 34	id=blocks.form.date role=other
+32 626 53 20	role=staticText label=Beginn
+171 619 132 34	role=button label=30. Nov. 2026 actionable=True
+308 619 62 34	role=button label=10:41 actionable=True
+32 674 338 44	role=button label=Löschen actionable=True
+165 90 71 20	role=staticText label=Formular heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=Hinzufügen actionable=True
+16 136 370 15	text=Zeile mit Symbol und langem Titel lines=1
+70 172 271 18	text=Benachrichtigungen und Erinnerungen lines=1
+70 192 240 14	text=Medikamente, Messungen, Wochenbericht lines=1
+70 240 213 18	text=Gesundheitsdaten exportieren lines=1
+16 303 370 15	text=Einstellungszeilen lines=1
+70 340 47 18	text=Server lines=1
+70 360 114 14	text=uitest.hermetic.local lines=1
+326 348 44 18	text=1.50.2 lines=1
+32 408 60 18	text=Erinnern lines=1
+32 441 338 14	text=Zur geplanten Zeit lines=1
+32 484 94 18	text=Laut erinnern lines=1
+32 544 130 18	text=Kritische Hinweise lines=1
+32 577 338 14	text=Vom System nicht erlaubt lines=1
+16 615 129 14	text=Ende der Bausteinseite lines=1
+177 74 49 20	text=Zeilen lines=1
+16 152 370 15	text=Angaben lines=1
+32 203 338 20	text=Lisinopril lines=1
+32 263 338 20	lines=1
+32 263 338 20	text=Optional lines=1
+32 323 338 20	text=•••••• lines=1
+32 376 48 18	text=Einheit lines=1
+329 375 25 20	text=mg lines=1
+32 423 174 15	text=So steht es auf der Packung. lines=1
+16 463 370 15	text=Einnahme lines=1
+32 506 65 20	text=Erinnern lines=1
+32 566 97 20	text=2 mal täglich lines=1
+32 626 53 20	text=Beginn lines=1
+183 626 108 20	text=30. Nov. 2026 lines=1
+320 626 38 20	text=10:41 lines=1
+32 687 60 18	text=Löschen lines=1
+165 90 71 20	text=Formular lines=1
+# koreanLight
+0 0 402 874	id=blocks.ready role=other
+16 136 370 15	role=staticText label=Zeile mit Symbol und langem Titel heading=True
+32 167 338 44	role=staticText label=Benachrichtigungen und Erinnerungen, Medikamente, Messungen, Wochenbericht
+32 227 338 44	role=staticText label=Gesundheitsdaten exportieren
+16 303 370 15	role=staticText label=Einstellungszeilen heading=True
+32 335 338 44	role=staticText label=Server, uitest.hermetic.local, 1.50.2
+32 395 338 60	role=staticText label=Zur geplanten Zeit
+32 395 338 44	role=staticText label=Erinnern
+309 403 61 28	role=switch value=1 actionable=True
+32 471 338 44	role=staticText label=Laut erinnern
+309 479 61 28	role=switch value=0 actionable=True
+32 531 338 60	role=staticText label=Vom System nicht erlaubt
+32 531 338 44	role=staticText label=Kritische Hinweise
+309 539 61 28	role=switch value=0 actionable=True
+16 615 129 14	id=blocks.end role=staticText label=Ende der Bausteinseite
+177 74 49 20	role=staticText label=Zeilen heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+16 152 370 15	role=staticText label=Angaben heading=True
+32 203 338 20	id=blocks.form.name role=textField label=Name value=Lisinopril actionable=True
+32 263 338 20	role=textField label=Optional actionable=True
+32 323 338 20	role=secureTextField label=Kennwort value=•••••• actionable=True
+32 363 338 44	id=blocks.form.unit role=other
+32 376 48 18	role=staticText label=Einheit
+329 375 41 20	role=button label=Einheit value=mg actionable=True
+32 423 174 15	role=staticText label=So steht es auf der Packung.
+16 463 370 15	role=staticText label=Einnahme heading=True
+32 502 338 28	role=switch label=Erinnern value=1 actionable=True
+32 566 97 20	role=staticText label=2 mal täglich
+276 560 47 32	role=button label=감소 actionable=True
+323 560 47 32	role=button label=증가 actionable=True
+32 619 338 34	id=blocks.form.date role=other
+32 626 53 20	role=staticText label=Beginn
+115 619 153 34	role=button label=2026년 11월 30일 actionable=True
+272 619 98 34	role=button label=오전 10:41 actionable=True
+32 674 338 44	role=button label=삭제 actionable=True
+165 90 71 20	role=staticText label=Formular heading=True
+16 78 44 44	id=hl.sheet.close role=button label=취소 actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=추가 actionable=True
+16 136 370 15	text=Zeile mit Symbol und langem Titel lines=1
+70 172 271 18	text=Benachrichtigungen und Erinnerungen lines=1
+70 192 240 14	text=Medikamente, Messungen, Wochenbericht lines=1
+70 240 213 18	text=Gesundheitsdaten exportieren lines=1
+16 303 370 15	text=Einstellungszeilen lines=1
+70 340 47 18	text=Server lines=1
+70 360 114 14	text=uitest.hermetic.local lines=1
+326 348 44 18	text=1.50.2 lines=1
+32 408 60 18	text=Erinnern lines=1
+32 441 338 14	text=Zur geplanten Zeit lines=1
+32 484 94 18	text=Laut erinnern lines=1
+32 544 130 18	text=Kritische Hinweise lines=1
+32 577 338 14	text=Vom System nicht erlaubt lines=1
+16 615 129 14	text=Ende der Bausteinseite lines=1
+177 74 49 20	text=Zeilen lines=1
+16 152 370 15	text=Angaben lines=1
+32 203 338 20	text=Lisinopril lines=1
+32 263 338 20	lines=1
+32 263 338 20	text=Optional lines=1
+32 323 338 20	text=•••••• lines=1
+32 376 48 18	text=Einheit lines=1
+329 375 25 20	text=mg lines=1
+32 423 174 15	text=So steht es auf der Packung. lines=1
+16 463 370 15	text=Einnahme lines=1
+32 506 65 20	text=Erinnern lines=1
+32 566 97 20	text=2 mal täglich lines=1
+32 626 53 20	text=Beginn lines=1
+127 624 129 25	text=2026년 11월 30일 lines=1
+284 624 74 25	text=오전 10:41 lines=1
+32 685 28 22	text=삭제 lines=1
+165 90 71 20	text=Formular lines=1

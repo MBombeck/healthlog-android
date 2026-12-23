@@ -59,5 +59,5 @@ object ModuleAccessDisagreementLog {
     }
 }
 
-// omitted: offReasonKey: the key stands in `offReason`
+// inlined: offReasonKey: the key stands in `offReason`
 // omitted: UnknownModuleAccessStateLog, noteFirstSighting: TolerantServerEnum notes an unknown word

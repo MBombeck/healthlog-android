@@ -302,3 +302,5 @@ private fun IntakeFormState.CountNearSection(near: IntakeSlotAttribution.Slot) =
 private fun AttributionLine(line: String) = Text(line, HLTextRole.note, Modifier.testTag("med.intake_form.counts_for"))
 
 private fun attributionFooter(line: String?): (@Composable () -> Unit)? = if (line == null) null else { { AttributionLine(line) } }
+// inlined: HLAdaptiveSegmentedPicker: two short words always fit, so it is the segmented picker
+// omitted: hlConfirmBar: the bar of the capture sheet this form is pushed onto, with that sheet

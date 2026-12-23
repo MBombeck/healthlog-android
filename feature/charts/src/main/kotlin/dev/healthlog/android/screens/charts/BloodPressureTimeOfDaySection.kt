@@ -219,4 +219,5 @@ private fun pairText(pair: String, modifier: Modifier = Modifier) = Text(pair, H
 @Composable
 private fun unitText(units: UnitPreferences, modifier: Modifier = Modifier) = Text(units.bloodPressure.unitSuffix, HLTextRole.compactUnit, modifier)
 
-// omitted: resolvedModel, LoadKey, section, content, body: the page keeps the model, so a covered page does not read again; the rest is one function
+// omitted: resolvedModel, LoadKey, body: the page keeps the model, so a covered page does not read again; the rest is one function
+// inlined: section, content: the page keeps the model, so a covered page does not read again; the rest is one function

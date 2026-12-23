@@ -39,6 +39,7 @@ import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.Dp
+import dev.healthlog.android.designsystem.DynamicTypeSize
 import dev.healthlog.android.designsystem.Font
 import dev.healthlog.android.designsystem.HLCard
 import dev.healthlog.android.designsystem.HLChart
@@ -55,7 +56,6 @@ import dev.healthlog.android.designsystem.HLTextRole
 import dev.healthlog.android.designsystem.Image
 import dev.healthlog.android.designsystem.LocalAccessibilityReduceMotion
 import dev.healthlog.android.designsystem.LocalDynamicTypeSize
-import dev.healthlog.android.designsystem.DynamicTypeSize
 import dev.healthlog.android.designsystem.ProgressView
 import dev.healthlog.android.designsystem.Text
 import dev.healthlog.android.designsystem.chartTicks
@@ -73,6 +73,7 @@ import dev.healthlog.android.models.MetricValueFormatter
 import dev.healthlog.android.models.RelatedLink
 import dev.healthlog.android.models.SeriesPoint
 import dev.healthlog.android.models.UnitPreferences
+import dev.healthlog.android.screens.insights.MetricRangeDelta
 import dev.healthlog.android.stores.ChartDetailStore
 import dev.healthlog.android.stores.avg30LastYear
 import dev.healthlog.android.stores.chartCardAccessibilitySeries
@@ -85,13 +86,12 @@ import dev.healthlog.android.stores.loadPartOfDay
 import dev.healthlog.android.stores.plotReferenceLines
 import dev.healthlog.android.stores.rangeChange
 import dev.healthlog.android.stores.rawChartCapLimit
-import dev.healthlog.android.screens.insights.MetricRangeDelta
+import dev.healthlog.android.util.DeviceLocale
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.LocaleFormats
 import dev.healthlog.android.util.addingTimeInterval
 import dev.healthlog.android.util.timeIntervalSince
 import java.time.Instant
-import java.util.Locale
 
 // MARK: - Hero strip
 
@@ -102,7 +102,7 @@ object HeroStrip {
     // omitted: dateFormat: date(at) writes it
 
     /** The weekday as inside a sentence: "zondag", never "Zondag". */
-    fun date(at: Instant): String = LocaleFormats.current.date(at, "EEEEMMMdjm", Locale.getDefault(), HLClock.zone())
+    fun date(at: Instant): String = LocaleFormats.current.date(at, "EEEEMMMdjm", DeviceLocale.current, HLClock.zone())
 
     /** From the accessibility sizes on the chip stands below the value. */
     fun stacksDeltaChip(size: DynamicTypeSize): Boolean = size.isAccessibilitySize
@@ -458,3 +458,4 @@ private fun entry(symbol: String, tint: Color, title: String) {
 
 // omitted: ChartDescriptor, makeChartDescriptor, updateChartDescriptor: a wrapper UIKit asks for; the chart speaks the descriptor itself
 // omitted: zoomNamespace, zoomSourceID: the whole screen is a window of its own here, nothing can grow from the card into it
+// inlined: hlMeasurePlotSpan: HLChart hands its proxy to what lies over it

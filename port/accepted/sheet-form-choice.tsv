@@ -1,0 +1,176 @@
+# englishDark
+16 152 370 15	role=staticText label=Angaben heading=True
+32 203 338 20	id=blocks.form.name role=textField label=Name value=Lisinopril actionable=True
+32 263 338 20	role=textField label=Optional actionable=True
+32 323 338 20	role=secureTextField label=Kennwort value=•••••• actionable=True
+32 363 338 44	id=blocks.form.unit role=other
+32 376 48 18	role=staticText label=Einheit
+329 375 41 20	role=button label=Einheit value=mg actionable=True
+32 423 174 15	role=staticText label=So steht es auf der Packung.
+16 463 370 15	role=staticText label=Einnahme heading=True
+32 502 338 28	role=switch label=Erinnern value=1 actionable=True
+32 566 97 20	role=staticText label=2 mal täglich
+276 560 47 32	role=button label=Decrement actionable=True
+323 560 47 32	role=button label=Increment actionable=True
+32 619 338 34	id=blocks.form.date role=other
+32 626 53 20	role=staticText label=Beginn
+147 619 128 34	role=button label=Nov 30, 2026 actionable=True
+279 619 91 34	role=button label=10:41 AM actionable=True
+32 674 338 44	role=button label=Delete actionable=True
+165 90 71 20	role=staticText label=Formular heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Cancel actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=Add actionable=True
+146 410 250 44	role=button label=mg actionable=True selected=True
+146 454 250 44	role=button label=µg actionable=True
+146 498 250 44	role=button label=ml actionable=True
+16 152 370 15	text=Angaben lines=1
+32 203 338 20	text=Lisinopril lines=1
+32 263 338 20	lines=1
+32 263 338 20	text=Optional lines=1
+32 323 338 20	text=•••••• lines=1
+32 376 48 18	text=Einheit lines=1
+329 375 25 20	text=mg lines=1
+32 423 174 15	text=So steht es auf der Packung. lines=1
+16 463 370 15	text=Einnahme lines=1
+32 506 65 20	text=Erinnern lines=1
+32 566 97 20	text=2 mal täglich lines=1
+32 626 53 20	text=Beginn lines=1
+159 626 104 20	text=Nov 30, 2026 lines=1
+291 626 67 20	text=10:41 AM lines=1
+32 687 46 18	text=Delete lines=1
+165 90 71 20	text=Formular lines=1
+198 422 182 20	text=mg lines=1
+198 466 182 20	text=µg lines=1
+198 510 182 20	text=ml lines=1
+# germanLargestFont
+16 152 370 30	role=staticText label=Angaben heading=True
+32 228 338 35	id=blocks.form.name role=textField label=Name value=Lisinopril actionable=True
+32 310 338 35	role=textField label=Optional actionable=True
+32 391 338 35	role=secureTextField label=Kennwort value=•••••• actionable=True
+32 442 338 69	id=blocks.form.unit role=other
+32 442 82 32	role=staticText label=Einheit
+32 478 67 32	role=button label=Einheit value=mg actionable=True
+32 526 308 30	role=staticText label=So steht es auf der Packung.
+16 580 370 30	role=staticText label=Einnahme heading=True
+32 630 338 35	role=switch label=Erinnern value=1 actionable=True
+32 690 158 35	role=staticText label=2 mal täglich
+276 692 47 32	role=button label=Verringern actionable=True
+323 692 47 32	role=button label=Erhöhen actionable=True
+32 746 338 81	id=blocks.form.date role=other
+32 746 87 35	role=staticText label=Beginn
+32 784 200 43	role=button label=30. Nov. 2026 actionable=True
+236 784 86 43	role=button label=10:41 actionable=True
+32 843 338 44	role=button label=Löschen actionable=True
+165 90 71 20	role=staticText label=Formular heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=Hinzufügen actionable=True
+6 524 250 51	role=button label=mg actionable=True selected=True
+6 575 250 51	role=button label=µg actionable=True
+6 626 250 51	role=button label=ml actionable=True
+16 152 370 30	text=Angaben lines=1
+32 228 338 35	text=Lisinopril lines=1
+32 310 338 35	lines=1
+32 310 338 35	text=Optional lines=1
+32 391 338 35	text=•••••• lines=1
+32 442 82 32	text=Einheit lines=1
+32 478 39 32	text=mg lines=1
+32 526 308 30	text=So steht es auf der Packung. lines=1
+16 580 370 30	text=Einnahme lines=1
+32 630 104 35	text=Erinnern lines=1
+32 690 158 35	text=2 mal täglich lines=1
+32 746 87 35	text=Beginn lines=1
+44 788 176 35	text=30. Nov. 2026 lines=1
+248 788 62 35	text=10:41 lines=1
+32 849 102 32	text=Löschen lines=1
+165 90 71 20	text=Formular lines=1
+58 532 182 35	text=mg lines=1
+58 583 182 35	text=µg lines=1
+58 634 182 35	text=ml lines=1
+# germanLight
+16 152 370 15	role=staticText label=Angaben heading=True
+32 203 338 20	id=blocks.form.name role=textField label=Name value=Lisinopril actionable=True
+32 263 338 20	role=textField label=Optional actionable=True
+32 323 338 20	role=secureTextField label=Kennwort value=•••••• actionable=True
+32 363 338 44	id=blocks.form.unit role=other
+32 376 48 18	role=staticText label=Einheit
+329 375 41 20	role=button label=Einheit value=mg actionable=True
+32 423 174 15	role=staticText label=So steht es auf der Packung.
+16 463 370 15	role=staticText label=Einnahme heading=True
+32 502 338 28	role=switch label=Erinnern value=1 actionable=True
+32 566 97 20	role=staticText label=2 mal täglich
+276 560 47 32	role=button label=Verringern actionable=True
+323 560 47 32	role=button label=Erhöhen actionable=True
+32 619 338 34	id=blocks.form.date role=other
+32 626 53 20	role=staticText label=Beginn
+171 619 132 34	role=button label=30. Nov. 2026 actionable=True
+308 619 62 34	role=button label=10:41 actionable=True
+32 674 338 44	role=button label=Löschen actionable=True
+165 90 71 20	role=staticText label=Formular heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=Hinzufügen actionable=True
+146 410 250 44	role=button label=mg actionable=True selected=True
+146 454 250 44	role=button label=µg actionable=True
+146 498 250 44	role=button label=ml actionable=True
+16 152 370 15	text=Angaben lines=1
+32 203 338 20	text=Lisinopril lines=1
+32 263 338 20	lines=1
+32 263 338 20	text=Optional lines=1
+32 323 338 20	text=•••••• lines=1
+32 376 48 18	text=Einheit lines=1
+329 375 25 20	text=mg lines=1
+32 423 174 15	text=So steht es auf der Packung. lines=1
+16 463 370 15	text=Einnahme lines=1
+32 506 65 20	text=Erinnern lines=1
+32 566 97 20	text=2 mal täglich lines=1
+32 626 53 20	text=Beginn lines=1
+183 626 108 20	text=30. Nov. 2026 lines=1
+320 626 38 20	text=10:41 lines=1
+32 687 60 18	text=Löschen lines=1
+165 90 71 20	text=Formular lines=1
+198 422 182 20	text=mg lines=1
+198 466 182 20	text=µg lines=1
+198 510 182 20	text=ml lines=1
+# koreanLight
+16 152 370 15	role=staticText label=Angaben heading=True
+32 203 338 20	id=blocks.form.name role=textField label=Name value=Lisinopril actionable=True
+32 263 338 20	role=textField label=Optional actionable=True
+32 323 338 20	role=secureTextField label=Kennwort value=•••••• actionable=True
+32 363 338 44	id=blocks.form.unit role=other
+32 376 48 18	role=staticText label=Einheit
+329 375 41 20	role=button label=Einheit value=mg actionable=True
+32 423 174 15	role=staticText label=So steht es auf der Packung.
+16 463 370 15	role=staticText label=Einnahme heading=True
+32 502 338 28	role=switch label=Erinnern value=1 actionable=True
+32 566 97 20	role=staticText label=2 mal täglich
+276 560 47 32	role=button label=감소 actionable=True
+323 560 47 32	role=button label=증가 actionable=True
+32 619 338 34	id=blocks.form.date role=other
+32 626 53 20	role=staticText label=Beginn
+115 619 153 34	role=button label=2026년 11월 30일 actionable=True
+272 619 98 34	role=button label=오전 10:41 actionable=True
+32 674 338 44	role=button label=삭제 actionable=True
+165 90 71 20	role=staticText label=Formular heading=True
+16 78 44 44	id=hl.sheet.close role=button label=취소 actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=추가 actionable=True
+146 410 250 44	role=button label=mg actionable=True selected=True
+146 454 250 44	role=button label=µg actionable=True
+146 498 250 44	role=button label=ml actionable=True
+16 152 370 15	text=Angaben lines=1
+32 203 338 20	text=Lisinopril lines=1
+32 263 338 20	lines=1
+32 263 338 20	text=Optional lines=1
+32 323 338 20	text=•••••• lines=1
+32 376 48 18	text=Einheit lines=1
+329 375 25 20	text=mg lines=1
+32 423 174 15	text=So steht es auf der Packung. lines=1
+16 463 370 15	text=Einnahme lines=1
+32 506 65 20	text=Erinnern lines=1
+32 566 97 20	text=2 mal täglich lines=1
+32 626 53 20	text=Beginn lines=1
+127 624 129 25	text=2026년 11월 30일 lines=1
+284 624 74 25	text=오전 10:41 lines=1
+32 685 28 22	text=삭제 lines=1
+165 90 71 20	text=Formular lines=1
+198 422 182 20	text=mg lines=1
+198 466 182 20	text=µg lines=1
+198 510 182 20	text=ml lines=1

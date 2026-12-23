@@ -1,0 +1,1496 @@
+# englishDark
+0 0 402 874	id=sources.hub role=other
+32 144 338 18	role=staticText label=How HealthLog computes things heading=True
+32 182 338 44	id=sources.hub.method.sources.method.correlations role=button actionable=True
+32 182 338 44	role=staticText label=Relationships in your data
+32 242 338 44	id=sources.hub.method.sources.method.healthScore role=button actionable=True
+32 242 338 44	role=staticText label=Health score
+32 290 338 159	role=staticText label=The health score is HealthLog's own composite from 0 to 100, built from up to eight pillars: blood pressure, blood sugar, activity, sleep, waist, wellbeing, fitness and blood lipids. Each pillar compares your recent values with the reference bands listed below; pillars without enough data are left out and the remaining weights are rescaled. It is a summary for orientation, not a clinical risk score and not validated against outcomes.
+32 466 338 44	id=sources.hub.method.sources.method.derivedScores role=button actionable=True
+32 466 338 44	role=staticText label=Readiness, recovery, fitness age
+32 526 338 44	id=sources.hub.method.sources.method.rangeBands role=button actionable=True
+32 526 338 44	role=staticText label=“In range” and target bands
+32 586 338 44	id=sources.hub.method.sources.method.metricExplainer role=button actionable=True
+32 586 338 44	role=staticText label=Metric explanations
+32 646 338 44	id=sources.hub.method.sources.method.bpClassification role=button actionable=True
+32 646 338 44	role=staticText label=Blood-pressure classification
+32 706 338 44	id=sources.hub.method.sources.method.pulsePressureMAP role=button actionable=True
+32 706 338 44	role=staticText label=Pulse pressure and mean arterial pressure
+32 766 338 44	id=sources.hub.method.sources.method.bmi role=button actionable=True
+32 766 338 44	role=staticText label=BMI and waist
+32 826 338 44	id=sources.hub.method.sources.method.healthStatus role=button actionable=True
+32 826 338 44	role=staticText label=Deviations and sustained shifts
+32 886 338 44	id=sources.hub.method.sources.method.sleepRhythm role=button actionable=True
+32 886 338 44	role=staticText label=Sleep debt, chronotype, jetlag
+32 946 338 44	id=sources.hub.method.sources.method.breathing role=button actionable=True
+32 946 338 44	role=staticText label=Breathing disturbances
+32 1006 338 44	id=sources.hub.method.sources.method.ecgRhythm role=button actionable=True
+32 1006 338 44	role=staticText label=ECG and rhythm notifications
+32 1066 338 44	id=sources.hub.method.sources.method.medicationCompliance role=button actionable=True
+32 1066 338 44	role=staticText label=Medication compliance
+32 1126 338 44	id=sources.hub.method.sources.method.glp1PK role=button actionable=True
+32 1126 338 44	role=staticText label=Estimated drug level
+32 1186 338 44	id=sources.hub.method.sources.method.titration role=button actionable=True
+32 1186 338 44	role=staticText label=Titration schedule
+32 1246 338 44	id=sources.hub.method.sources.method.injectionRotation role=button actionable=True
+32 1246 338 44	role=staticText label=Injection-site rotation
+32 1306 338 44	id=sources.hub.method.sources.method.glucoseTargets role=button actionable=True
+32 1306 338 44	role=staticText label=Glucose targets
+32 1366 338 44	id=sources.hub.method.sources.method.labBiomarker role=button actionable=True
+32 1366 338 44	role=staticText label=Lab-value explanations
+32 1426 338 44	id=sources.hub.method.sources.method.labReferenceRanges role=button actionable=True
+32 1426 338 44	role=staticText label=Pre-filled reference ranges
+32 1486 338 44	id=sources.hub.method.sources.method.mentalHealth role=button actionable=True
+32 1486 338 44	role=staticText label=Wellbeing questionnaires
+32 1546 338 44	id=sources.hub.method.sources.method.personalRecords role=button actionable=True
+32 1546 338 44	role=staticText label=Comparison ranges on personal records
+32 1606 338 44	id=sources.hub.method.sources.method.nutrition role=button actionable=True
+32 1606 338 44	role=staticText label=Nutrient reference values
+32 1666 338 44	id=sources.hub.method.sources.method.cycle role=button actionable=True
+32 1666 338 44	role=staticText label=Cycle phases and predictions
+32 1726 338 44	id=sources.hub.method.sources.method.mood role=button actionable=True
+32 1726 338 44	role=staticText label=Mood and factors
+32 1786 338 44	id=sources.hub.method.sources.method.illnessRecovery role=button actionable=True
+32 1786 338 44	role=staticText label=Illness episodes and recovery
+32 1846 338 44	id=sources.hub.method.sources.method.aiAssistant role=button actionable=True
+32 1846 338 44	role=staticText label=Assistant, briefing and assessments
+32 1906 338 44	id=sources.hub.method.sources.method.vorsorge role=button actionable=True
+32 1906 338 44	role=staticText label=Care
+32 1966 338 44	id=sources.hub.method.sources.method.seizures role=button actionable=True
+32 1966 338 44	role=staticText label=Seizure diary
+16 2034 370 2153	id=sources.hub.group.guidelines role=other
+32 2050 338 18	role=staticText label=Clinical guidelines heading=True
+32 2092 338 50	id=sources.ref.esh-2023 role=button label=Open source value=ESH 2023 actionable=True
+32 2158 338 44	id=sources.ref.who-2020-physical-activity role=button label=Open source value=WHO 2020 Physical Activity actionable=True
+32 2218 338 44	id=sources.ref.bts-2017-emergency-oxygen role=button label=Open source value=BTS 2017 Emergency Oxygen actionable=True
+32 2278 338 50	id=sources.ref.nice-ng115 role=button label=Open source value=NICE NG115 actionable=True
+32 2345 338 50	id=sources.ref.ada-2024-standards-of-care role=button label=Open source value=ADA 2024 Standards of Care actionable=True
+32 2411 338 44	id=sources.ref.ispad-2022 role=button label=Open source value=ISPAD 2022 actionable=True
+32 2471 338 50	id=sources.ref.aasm-2015-adult-sleep-duration role=button label=Open source value=AASM 2015 Adult Sleep Duration actionable=True
+32 2537 338 66	id=sources.ref.acc/aha-2017 role=button label=Open source value=ACC/AHA 2017 actionable=True
+32 2620 338 66	id=sources.ref.esc-2024 role=button label=Open source value=ESC 2024 actionable=True
+32 2702 338 50	id=sources.ref.esc/esh-2018 role=button label=Open source value=ESC/ESH 2018 actionable=True
+32 2768 338 50	id=sources.ref.rcp-news2-2017 role=button label=Open source value=RCP NEWS2 2017 actionable=True
+32 2835 338 50	id=sources.ref.acog-co-651-2015 role=button label=Open source value=ACOG CO 651 2015 actionable=True
+32 2901 338 44	id=sources.ref.cdc-2024-sleep role=button label=Open source value=CDC 2024 Sleep actionable=True
+32 2961 338 66	id=sources.ref.who-2000-bmi role=button label=Open source value=WHO 2000 BMI actionable=True
+32 3043 338 50	id=sources.ref.who/idf-2006 role=button label=Open source value=WHO/IDF 2006 actionable=True
+32 3110 338 66	id=sources.ref.esc/naspe-hrv-standards-1996 role=button label=Open source value=ESC/NASPE HRV Standards 1996 actionable=True
+32 3192 338 50	id=sources.ref.esc/eas-2019-dyslipidaemias role=button label=Open source value=ESC/EAS 2019 Dyslipidaemias actionable=True
+32 3258 338 50	id=sources.ref.eas-2022-lipoprotein(a)-consensus role=button label=Open source value=EAS 2022 Lipoprotein(a) Consensus actionable=True
+32 3325 338 50	id=sources.ref.kdigo-2012-ckd role=button label=Open source value=KDIGO 2012 CKD actionable=True
+32 3391 338 50	id=sources.ref.hirshkowitz-2015-(nsf-sleep-duration) role=button label=Open source value=Hirshkowitz 2015 (NSF Sleep Duration) actionable=True
+32 3457 338 50	id=sources.ref.who-2020-ferritin-guideline role=button label=Open source value=WHO 2020 Ferritin Guideline actionable=True
+32 3524 338 50	id=sources.ref.endocrine-society-2011-(vitamin-d) role=button label=Open source value=Endocrine Society 2011 (Vitamin D) actionable=True
+32 3590 338 50	id=sources.ref.ata-2014-hypothyroidism role=button label=Open source value=ATA 2014 Hypothyroidism actionable=True
+32 3656 338 50	id=sources.ref.aha/cdc-2003-(hs-crp) role=button label=Open source value=AHA/CDC 2003 (hs-CRP) actionable=True
+32 3723 338 50	id=sources.ref.who-2024-haemoglobin-cut-offs role=button label=Open source value=WHO 2024 Haemoglobin Cut-offs actionable=True
+32 3789 338 50	id=sources.ref.who-2011-waist-circumference role=button label=Open source value=WHO 2011 Waist Circumference actionable=True
+32 3855 338 50	id=sources.ref.who-2018-environmental-noise-guidelines role=button label=Open source value=WHO 2018 Environmental Noise Guidelines actionable=True
+32 3922 338 50	id=sources.ref.trinka-2015-(ilae-status-epilepticus) role=button label=Open source value=Trinka 2015 (ILAE Status Epilepticus) actionable=True
+32 3988 338 50	id=sources.ref.nice-ng217 role=button label=Open source value=NICE NG217 actionable=True
+32 4054 338 50	id=sources.ref.beniczky-2025-(ilae-seizure-classification) role=button label=Open source value=Beniczky 2025 (ILAE Seizure Classification) actionable=True
+32 4121 338 50	id=sources.ref.cdc-seizure-first-aid role=button label=Open source value=CDC Seizure First Aid actionable=True
+16 4203 370 496	id=sources.hub.group.ranges role=other
+32 4219 338 18	role=staticText label=Reference ranges & labs heading=True
+32 4261 338 50	id=sources.ref.ace-body-fat-standards role=button label=Open source value=ACE Body-Fat Standards actionable=True
+32 4328 338 50	id=sources.ref.vat-imaging-literature role=button label=Open source value=VAT imaging literature actionable=True
+32 4394 338 50	id=sources.ref.matthews-1985-(homa) role=button label=Open source value=Matthews 1985 (HOMA) actionable=True
+32 4460 338 70	id=sources.ref.harris-&-von-schacky-2004-(omega-3-index) role=button label=Open source value=Harris & von Schacky 2004 (Omega-3 Index) actionable=True
+32 4547 338 50	id=sources.ref.efsa-dietary-reference-values role=button label=Open source value=EFSA Dietary Reference Values actionable=True
+32 4613 338 70	id=sources.ref.abim-laboratory-test-reference-ranges role=button label=Open source value=ABIM Laboratory Test Reference Ranges actionable=True
+16 4715 370 324	id=sources.hub.group.questionnaires role=other
+32 4731 338 18	role=staticText label=Questionnaires heading=True
+32 4774 338 50	id=sources.ref.kroenke-2001-(phq-9) role=button label=Open source value=Kroenke 2001 (PHQ-9) actionable=True
+32 4840 338 50	id=sources.ref.spitzer-2006-(gad-7) role=button label=Open source value=Spitzer 2006 (GAD-7) actionable=True
+32 4906 338 50	id=sources.ref.topp-2015-(who-5) role=button label=Open source value=Topp 2015 (WHO-5) actionable=True
+32 4973 338 50	id=sources.ref.espie-2014-(sleep-condition-indicator) role=button label=Open source value=Espie 2014 (Sleep Condition Indicator) actionable=True
+16 5055 370 125	id=sources.hub.group.pharmacology role=other
+32 5071 338 18	role=staticText label=Pharmacology heading=True
+32 5113 338 50	id=sources.ref.frid-2016-(injection-technique,-fitter) role=button label=Open source value=Frid 2016 (Injection Technique, FITTER) actionable=True
+16 5196 370 340	id=sources.hub.group.methods role=other
+32 5212 338 18	role=staticText label=Statistical methods heading=True
+32 5254 338 50	id=sources.ref.phillips-sci-rep-2017 role=button label=Open source value=Phillips Sci Rep 2017 actionable=True
+32 5320 338 66	id=sources.ref.benjamini-&-hochberg-1995 role=button label=Open source value=Benjamini & Hochberg 1995 actionable=True
+32 5403 338 50	id=sources.ref.roenneberg-2003-(mctq) role=button label=Open source value=Roenneberg 2003 (MCTQ) actionable=True
+32 5469 338 50	id=sources.ref.wittmann-2006-(social-jetlag) role=button label=Open source value=Wittmann 2006 (Social Jetlag) actionable=True
+16 5551 370 430	id=sources.hub.group.devices role=other
+32 5567 338 18	role=staticText label=Device documentation heading=True
+32 5610 338 50	id=sources.ref.fda-2024-pulse-oximeter-review role=button label=Open source value=FDA 2024 Pulse Oximeter Review actionable=True
+32 5676 338 50	id=sources.ref.apple-support:-ecg-app role=button label=Open source value=Apple Support: ECG app actionable=True
+32 5742 338 70	id=sources.ref.apple-support:-irregular-rhythm-notification role=button label=Open source value=Apple Support: Irregular rhythm notification actionable=True
+32 5829 338 50	id=sources.ref.apple-support:-walking-steadiness role=button label=Open source value=Apple Support: Walking Steadiness actionable=True
+32 5895 338 70	id=sources.ref.apple-support:-sleep-apnea-notifications role=button label=Open source value=Apple Support: Sleep apnea notifications actionable=True
+16 5997 370 1168	id=sources.hub.group.other role=other
+32 6013 338 18	role=staticText label=Population data & physiology heading=True
+32 6056 338 50	id=sources.ref.saint-maurice-jama-2020 role=button label=Open source value=Saint-Maurice JAMA 2020 actionable=True
+32 6122 338 50	id=sources.ref.watson-1980-tbw-formula role=button label=Open source value=Watson 1980 TBW formula actionable=True
+32 6188 338 50	id=sources.ref.icrp-89-reference-man role=button label=Open source value=ICRP 89 Reference Man actionable=True
+32 6255 338 66	id=sources.ref.aha-2024-heart-rate role=button label=Open source value=AHA 2024 Heart Rate actionable=True
+32 6337 338 66	id=sources.ref.statpearls-pulse-oximetry role=button label=Open source value=StatPearls Pulse Oximetry actionable=True
+32 6419 338 50	id=sources.ref.statpearls-pulse-pressure role=button label=Open source value=StatPearls Pulse Pressure actionable=True
+32 6486 338 50	id=sources.ref.statpearls-mean-arterial-pressure role=button label=Open source value=StatPearls Mean Arterial Pressure actionable=True
+32 6552 338 50	id=sources.ref.j-gen-intern-med-2019 role=button label=Open source value=J Gen Intern Med 2019 actionable=True
+32 6618 338 50	id=sources.ref.american-lung-association role=button label=Open source value=American Lung Association actionable=True
+32 6685 338 50	id=sources.ref.wilcox-bmj-2000 role=button label=Open source value=Wilcox BMJ 2000 actionable=True
+32 6751 338 50	id=sources.ref.tudor-locke-2011-(steps) role=button label=Open source value=Tudor-Locke 2011 (Steps) actionable=True
+32 6817 338 50	id=sources.ref.cdc-nhanes role=button label=Open source value=CDC NHANES actionable=True
+32 6884 338 66	id=sources.ref.nes-2011-(hunt-fitness-age) role=button label=Open source value=Nes 2011 (HUNT Fitness Age) actionable=True
+32 6966 338 50	id=sources.ref.leong-2015-(grip-strength,-pure) role=button label=Open source value=Leong 2015 (Grip Strength, PURE) actionable=True
+32 7032 338 50	id=sources.ref.ats-2002-(six-minute-walk-test) role=button label=Open source value=ATS 2002 (Six-Minute Walk Test) actionable=True
+32 7099 338 50	id=sources.ref.studenski-2011-(gait-speed) role=button label=Open source value=Studenski 2011 (Gait Speed) actionable=True
+32 7197 338 18	role=staticText label=Further reading heading=True
+32 7239 338 44	id=sources.ref.your-health-metrics,-connected role=button label=Open source value=Your health metrics, connected actionable=True
+32 7299 338 44	id=sources.ref.what-your-resting-heart-rate-is-telling-you role=button label=Open source value=What your resting heart rate is telling you actionable=True
+32 7359 338 44	id=sources.ref.heart-rate-variability,-without-the-hype role=button label=Open source value=Heart rate variability, without the hype actionable=True
+32 7419 338 44	id=sources.ref.reading-your-blood-pressure-numbers role=button label=Open source value=Reading your blood pressure numbers actionable=True
+32 7479 338 44	id=sources.ref.why-sleep-consistency-beats-sleep-duration role=button label=Open source value=Why sleep consistency beats sleep duration actionable=True
+32 7539 338 44	id=sources.ref.respiratory-rate:-the-quietest-vital-sign role=button label=Open source value=Respiratory rate: the quietest vital sign actionable=True
+32 7599 338 44	id=sources.ref.what-blood-oxygen-tells-you-(and-what-it-doesn't) role=button label=Open source value=What blood oxygen tells you (and what it doesn't) actionable=True
+32 7659 338 44	id=sources.ref.your-baseline-temperature-as-a-signal role=button label=Open source value=Your baseline temperature as a signal actionable=True
+32 7719 338 44	id=sources.ref.blood-sugar,-beyond-diabetes role=button label=Open source value=Blood sugar, beyond diabetes actionable=True
+32 7779 338 44	id=sources.ref.vo₂max:-the-fitness-number-linked-to-a-longer-life role=button label=Open source value=VO₂max: the fitness number linked to a longer life actionable=True
+32 7839 338 44	id=sources.ref.beyond-the-scale:-weight,-bmi-and-body-composition role=button label=Open source value=Beyond the scale: weight, BMI and body composition actionable=True
+32 7899 338 44	id=sources.ref.tracking-mood-as-a-health-signal role=button label=Open source value=Tracking mood as a health signal actionable=True
+32 7959 338 44	id=sources.ref.the-menstrual-cycle-as-a-vital-sign role=button label=Open source value=The menstrual cycle as a vital sign actionable=True
+32 8019 338 44	id=sources.ref.how-wearables-actually-measure-you role=button label=Open source value=How wearables actually measure you actionable=True
+32 8079 338 44	id=sources.ref.read-trends,-not-numbers role=button label=Open source value=Read trends, not numbers actionable=True
+32 8139 338 44	id=sources.ref.steps-and-everyday-movement role=button label=Open source value=Steps and everyday movement actionable=True
+32 8199 338 44	id=sources.ref.caffeine,-alcohol-and-your-readings role=button label=Open source value=Caffeine, alcohol and your readings actionable=True
+32 8259 338 44	id=sources.ref.hydration-and-your-body role=button label=Open source value=Hydration and your body actionable=True
+32 8319 338 44	id=sources.ref.stress-and-recovery role=button label=Open source value=Stress and recovery actionable=True
+16 8395 370 46	role=staticText label=General information from published guidelines and studies, not a medical assessment of you. Reference ranges are orientation values; your lab, doctor and personal history come first.
+136 74 131 20	role=staticText label=Medical sources heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+32 144 338 18	text=How HealthLog computes things lines=1
+32 195 181 18	text=Relationships in your data lines=1
+32 255 89 18	text=Health score lines=1
+32 290 338 159	text=The health score is HealthLog's own composite from 0 to 100, built from up to eight pillars: blood pressure, blood sugar, activity, sleep, waist, wellbeing, fitness and blood lipids. Each pillar compares your recent values with the reference bands listed below; pillars without enough data are left out and the remaining weights are rescaled. It is a summary for orientation, not a clinical risk score and not validated against outcomes. lines=9
+32 479 229 18	text=Readiness, recovery, fitness age lines=1
+32 539 195 18	text=“In range” and target bands lines=1
+32 599 138 18	text=Metric explanations lines=1
+32 659 205 18	text=Blood-pressure classification lines=1
+32 719 297 18	text=Pulse pressure and mean arterial pressure lines=1
+32 779 99 18	text=BMI and waist lines=1
+32 839 218 18	text=Deviations and sustained shifts lines=1
+32 899 212 18	text=Sleep debt, chronotype, jetlag lines=1
+32 959 164 18	text=Breathing disturbances lines=1
+32 1019 206 18	text=ECG and rhythm notifications lines=1
+32 1079 164 18	text=Medication compliance lines=1
+32 1139 143 18	text=Estimated drug level lines=1
+32 1199 127 18	text=Titration schedule lines=1
+32 1259 150 18	text=Injection-site rotation lines=1
+32 1319 111 18	text=Glucose targets lines=1
+32 1379 164 18	text=Lab-value explanations lines=1
+32 1439 190 18	text=Pre-filled reference ranges lines=1
+32 1499 177 18	text=Wellbeing questionnaires lines=1
+32 1559 282 18	text=Comparison ranges on personal records lines=1
+32 1619 179 18	text=Nutrient reference values lines=1
+32 1679 207 18	text=Cycle phases and predictions lines=1
+32 1739 124 18	text=Mood and factors lines=1
+32 1799 209 18	text=Illness episodes and recovery lines=1
+32 1859 254 18	text=Assistant, briefing and assessments lines=1
+32 1919 34 18	text=Care lines=1
+32 1979 93 18	text=Seizure diary lines=1
+32 2050 338 18	text=Clinical guidelines lines=1
+32 2092 70 18	text=ESH 2023 lines=1
+32 2112 313 30	text=Pure hypertension guideline; not a joint ESC document since 2023. lines=2
+32 2158 198 18	text=WHO 2020 Physical Activity lines=1
+32 2178 259 14	text=Publishes minutes per week, not a step quota. lines=1
+32 2218 206 18	text=BTS 2017 Emergency Oxygen lines=1
+32 2238 310 14	text=Hospital emergency context, not consumer monitoring. lines=1
+32 2278 82 18	text=NICE NG115 lines=1
+118 2281 32 14	text=2018 lines=1
+32 2298 313 30	text=COPD-focused; useful only as the “call your provider” floor. lines=2
+32 2345 204 18	text=ADA 2024 Standards of Care lines=1
+32 2365 313 30	text=Fasting 80 to 130, post-meal < 180 mg/dL; no published adult bedtime target. lines=2
+32 2411 84 18	text=ISPAD 2022 lines=1
+32 2431 274 14	text=Pediatric type-1 context; not validated for adults. lines=1
+32 2471 230 18	text=AASM 2015 Adult Sleep Duration lines=1
+32 2491 313 30	text=Target ≥ 7 h for adults; older adults may need slightly less. lines=2
+32 2537 105 18	text=ACC/AHA 2017 lines=1
+32 2557 313 46	text=US guideline; labels 130 to 139/80 to 89 as stage 1. That is stricter than the ESH default and shown for comparison. lines=3
+32 2620 70 18	text=ESC 2024 lines=1
+32 2640 313 46	text=European; adds an “elevated” band of 120 to 139/70 to 89 and a treated target of 120 to 129. Context, not the shipped classification. lines=3
+32 2702 101 18	text=ESC/ESH 2018 lines=1
+32 2722 313 30	text=cf-PWV > 10 m/s is the clinical reference; consumer vascular-age estimates are proxies. lines=2
+32 2768 124 18	text=RCP NEWS2 2017 lines=1
+32 2788 313 30	text=Hospital deterioration score; the ≥ 25/min cut-off is clinical context, not a self-monitoring alarm. lines=2
+32 2835 134 18	text=ACOG CO 651 2015 lines=1
+32 2855 313 30	text=Cycle as a vital sign; exact consultation thresholds should be confirmed against the live ACOG guidance. lines=2
+32 2901 117 18	text=CDC 2024 Sleep lines=1
+32 2921 313 14	text=General sleep-hygiene guidance; individual needs vary. lines=1
+32 2961 110 18	text=WHO 2000 BMI lines=1
+32 2981 313 46	text=Population screen, not a diagnosis; Asian-population risk rises at lower cut-offs and BMI does not distinguish muscle from fat. lines=3
+32 3043 106 18	text=WHO/IDF 2006 lines=1
+32 3063 313 30	text=Sets the impaired-fasting-glucose floor at 110 mg/dL; the diabetes threshold (≥ 126) is shared with ADA. lines=2
+32 3110 231 18	text=ESC/NASPE HRV Standards 1996 lines=1
+32 3130 313 46	text=Clinical 24-hour SDNN norms are not interchangeable with an overnight wearable RMSSD; only the personal trend is meaningful. lines=3
+32 3192 211 18	text=ESC/EAS 2019 Dyslipidaemias lines=1
+32 3212 313 30	text=LDL goals depend on individual cardiovascular risk; the pre-filled ≤ 116 mg/dL is the low-risk goal. lines=2
+32 3258 254 18	text=EAS 2022 Lipoprotein(a) Consensus lines=1
+32 3278 313 30	text=Lp(a) is largely genetic; the 125 nmol/L line marks increased risk, not a treatment threshold. lines=2
+32 3325 120 18	text=KDIGO 2012 CKD lines=1
+32 3345 313 30	text=eGFR categories need persistence over three months and context; a single value is not a diagnosis. lines=2
+32 3391 271 18	text=Hirshkowitz 2015 (NSF Sleep Duration) lines=1
+32 3411 313 30	text=Expert consensus: 7 to 9 h recommended for adults aged 18 to 64, 7 to 8 h for 65+. lines=2
+32 3457 202 18	text=WHO 2020 Ferritin Guideline lines=1
+32 3477 313 30	text=Ferritin thresholds shift with inflammation; interpret with CRP and transferrin saturation. lines=2
+32 3524 245 18	text=Endocrine Society 2011 (Vitamin D) lines=1
+32 3544 313 30	text=Defines sufficiency at ≥ 30 ng/mL; other bodies set 20 ng/mL. The ranges genuinely differ. lines=2
+32 3590 181 18	text=ATA 2014 Hypothyroidism lines=1
+32 3610 313 30	text=TSH reference intervals are lab- and age-dependent; 0.4 to 4 mIU/L is a common adult window. lines=2
+32 3656 178 18	text=AHA/CDC 2003 (hs-CRP) lines=1
+32 3676 313 30	text=hs-CRP < 1 low, 1 to 3 average, > 3 mg/L higher cardiovascular risk (only outside acute infection). lines=2
+32 3723 237 18	text=WHO 2024 Haemoglobin Cut-offs lines=1
+32 3743 313 30	text=Anemia cut-offs by sex, age and pregnancy; altitude and smoking adjustments apply. lines=2
+32 3789 223 18	text=WHO 2011 Waist Circumference lines=1
+32 3809 313 30	text=Waist cut-offs differ by sex and population; a tape measure needs consistent placement. lines=2
+32 3855 301 18	text=WHO 2018 Environmental Noise Guidelines lines=1
+32 3875 313 30	text=Environmental-noise health guidance; a phone's exposure estimate is indicative only. lines=2
+32 3922 257 18	text=Trinka 2015 (ILAE Status Epilepticus) lines=1
+32 3942 313 30	text=Defines when a seizure is treated as status epilepticus (t1); not a substitute for your own emergency plan. lines=2
+32 3988 85 18	text=NICE NG217 lines=1
+121 3991 32 14	text=2022 lines=1
+32 4008 313 30	text=UK guideline; the usual duration plus 2 minutes applies to convulsive seizures. lines=2
+32 4054 307 18	text=Beniczky 2025 (ILAE Seizure Classification) lines=1
+32 4074 313 30	text=Classification of seizure types; the care team classifies, not HealthLog. lines=2
+32 4121 152 18	text=CDC Seizure First Aid lines=1
+188 4124 32 14	text=2024 lines=1
+32 4141 313 30	text=General first-aid guidance; the 5 minutes apply when there is no plan of your own. lines=2
+32 4219 338 18	text=Reference ranges & labs lines=1
+32 4261 173 18	text=ACE Body-Fat Standards lines=1
+209 4264 32 14	text=2009 lines=1
+32 4281 313 30	text=Reference categories; clinical decisions use DEXA or hydrostatic weighing. lines=2
+32 4328 155 18	text=VAT imaging literature lines=1
+191 4331 32 14	text=2025 lines=1
+32 4348 313 30	text=Imaging cm² thresholds; a scale's “visceral fat rating” is a separate unit-less scale. lines=2
+32 4394 167 18	text=Matthews 1985 (HOMA) lines=1
+32 4414 313 30	text=A model estimate from fasting glucose and insulin; assay-dependent, no universal cut-off. lines=2
+32 4460 313 38	text=Harris & von Schacky 2004 (Omega-3 Index) lines=2
+32 4500 313 30	text=Proposed risk zones (< 4 %, 4 to 8 %, > 8 %) from cohort data; not a treatment target. lines=2
+32 4547 220 18	text=EFSA Dietary Reference Values lines=1
+256 4550 32 14	text=2019 lines=1
+32 4567 313 30	text=Reference values for healthy European adults; needs differ in pregnancy, illness and with medication. lines=2
+32 4613 277 38	text=ABIM Laboratory Test Reference Ranges lines=2
+313 4616 32 14	text=2026 lines=1
+32 4653 313 30	text=Reference sheet for physicians (adult intervals); your laboratory's printed interval always wins. lines=2
+32 4731 338 18	text=Questionnaires lines=1
+32 4774 159 18	text=Kroenke 2001 (PHQ-9) lines=1
+32 4794 313 30	text=Screening instrument; severity bands 5/10/15/20 support, but do not replace, a clinical interview. lines=2
+32 4840 152 18	text=Spitzer 2006 (GAD-7) lines=1
+32 4860 313 30	text=Screening instrument; bands 5/10/15 indicate mild/moderate/severe symptoms, not a diagnosis. lines=2
+32 4906 140 18	text=Topp 2015 (WHO-5) lines=1
+32 4926 313 30	text=A score ≤ 50 suggests low wellbeing worth a closer look; it is not a depression diagnosis. lines=2
+32 4973 268 18	text=Espie 2014 (Sleep Condition Indicator) lines=1
+32 4993 313 30	text=Validated in an online sample; ≤ 16 was associated with probable insomnia disorder. lines=2
+32 5071 338 18	text=Pharmacology lines=1
+32 5113 275 18	text=Frid 2016 (Injection Technique, FITTER) lines=1
+32 5133 313 30	text=Insulin-focused recommendations; site rotation applies to all subcutaneous injections. lines=2
+32 5212 338 18	text=Statistical methods lines=1
+32 5254 144 18	text=Phillips Sci Rep 2017 lines=1
+32 5274 313 30	text=Sleep-regularity construct; no universal good/bad threshold. Read it as a personal trend. lines=2
+32 5320 192 18	text=Benjamini & Hochberg 1995 lines=1
+32 5340 313 46	text=Controls the expected share of false discoveries among the shown pairs; it does not make any single pair certain. lines=3
+32 5403 186 18	text=Roenneberg 2003 (MCTQ) lines=1
+32 5423 313 30	text=Questionnaire-derived chronotype; HealthLog applies the same mid-sleep formula to tracked sleep. lines=2
+32 5469 214 18	text=Wittmann 2006 (Social Jetlag) lines=1
+32 5489 313 30	text=Defines social jetlag as the workday/free-day mid-sleep difference; associations, not causes. lines=2
+32 5567 338 18	text=Device documentation lines=1
+32 5610 235 18	text=FDA 2024 Pulse Oximeter Review lines=1
+32 5630 313 30	text=Documents over-reading on darker skin; a single near-normal reading is not a clearance. lines=2
+32 5676 171 18	text=Apple Support: ECG app lines=1
+207 5679 32 14	text=2024 lines=1
+32 5696 313 30	text=The ECG app classifies rhythm only; it cannot detect a heart attack or clots. lines=2
+32 5742 277 38	text=Apple Support: Irregular rhythm notification lines=2
+313 5745 32 14	text=2024 lines=1
+32 5782 313 30	text=Notifications are occasional background checks, not continuous monitoring. lines=2
+32 5829 247 18	text=Apple Support: Walking Steadiness lines=1
+283 5832 32 14	text=2024 lines=1
+32 5849 313 30	text=Estimated from iPhone motion data while carried; not a clinical gait analysis. lines=2
+32 5895 277 38	text=Apple Support: Sleep apnea notifications lines=2
+313 5898 32 14	text=2024 lines=1
+32 5935 313 30	text=Flags signs of moderate-to-severe sleep apnea over 30 nights; it does not rule apnea out. lines=2
+32 6013 338 18	text=Population data & physiology lines=1
+32 6056 187 18	text=Saint-Maurice JAMA 2020 lines=1
+32 6076 313 30	text=US adult cohort, observational; benefit keeps accumulating through ~12,000 steps/day. lines=2
+32 6122 186 18	text=Watson 1980 TBW formula lines=1
+32 6142 313 30	text=Anthropometric estimate of total body water; predictive, not a measurement. lines=2
+32 6188 167 18	text=ICRP 89 Reference Man lines=1
+203 6191 32 14	text=2002 lines=1
+32 6208 313 30	text=Reference values for an idealised adult; individual variation is broad. lines=2
+32 6255 152 18	text=AHA 2024 Heart Rate lines=1
+32 6275 313 46	text=General adult band 60 to 100; a trained heart can sit at 40 to 60. A new low with dizziness is the concern, not the number. lines=3
+32 6337 183 18	text=StatPearls Pulse Oximetry lines=1
+219 6340 32 14	text=2023 lines=1
+32 6357 313 46	text=Healthy room-air band; consumer optical SpO₂ is accurate to ±2 to 4 %, a single low reading is often artefact. lines=3
+32 6419 181 18	text=StatPearls Pulse Pressure lines=1
+217 6422 32 14	text=2023 lines=1
+32 6439 313 30	text=Educational physiology reference; pulse pressure is a discussion prompt, never a diagnosis. lines=2
+32 6486 238 18	text=StatPearls Mean Arterial Pressure lines=1
+274 6489 32 14	text=2023 lines=1
+32 6506 313 30	text=The ~60 mmHg floor is an acute-care perfusion concept, not a consumer alarm. lines=2
+32 6552 159 18	text=J Gen Intern Med 2019 lines=1
+32 6572 313 30	text=Oral-equivalent mean; sites differ by up to ~1 °C, so note the measurement site before comparing. lines=2
+32 6618 192 18	text=American Lung Association lines=1
+228 6621 32 14	text=2024 lines=1
+32 6638 313 30	text=General adult resting band; rates run higher in children and shift with activity, fever and emotion. lines=2
+32 6685 124 18	text=Wilcox BMJ 2000 lines=1
+32 6705 313 30	text=Fertile-window timing is highly variable; calendar estimates are not a contraceptive method. lines=2
+32 6751 179 18	text=Tudor-Locke 2011 (Steps) lines=1
+32 6771 313 30	text=Adult step-count categories from pedometer studies; orientation only. lines=2
+32 6817 98 18	text=CDC NHANES lines=1
+134 6820 32 14	text=2020 lines=1
+32 6837 313 30	text=US population survey data; means and spreads are not personal targets. lines=2
+32 6884 206 18	text=Nes 2011 (HUNT Fitness Age) lines=1
+32 6904 313 46	text=Non-exercise VO₂peak model from a Norwegian cohort; a wearable VO₂max estimate adds its own error. lines=3
+32 6966 237 18	text=Leong 2015 (Grip Strength, PURE) lines=1
+32 6986 313 30	text=Grip strength predicts outcomes at population level; device and posture change the number. lines=2
+32 7032 232 18	text=ATS 2002 (Six-Minute Walk Test) lines=1
+32 7052 313 30	text=Clinic protocol on a flat 30 m course; a phone estimate is not the standardised test. lines=2
+32 7099 197 18	text=Studenski 2011 (Gait Speed) lines=1
+32 7119 313 30	text=Pooled cohort analysis in older adults; gait speed is a population marker, not an individual verdict. lines=2
+32 7197 338 18	text=Further reading lines=1
+32 7239 220 18	text=Your health metrics, connected lines=1
+32 7299 290 18	text=What your resting heart rate is telling you lines=1
+32 7359 269 18	text=Heart rate variability, without the hype lines=1
+32 7419 268 18	text=Reading your blood pressure numbers lines=1
+32 7479 309 18	text=Why sleep consistency beats sleep duration lines=1
+32 7539 271 18	text=Respiratory rate: the quietest vital sign lines=1
+32 7599 313 38	text=What blood oxygen tells you (and what it doesn't) lines=2
+32 7659 264 18	text=Your baseline temperature as a signal lines=1
+32 7719 208 18	text=Blood sugar, beyond diabetes lines=1
+32 7779 313 38	text=VO₂max: the fitness number linked to a longer life lines=2
+32 7839 313 38	text=Beyond the scale: weight, BMI and body composition lines=2
+32 7899 231 18	text=Tracking mood as a health signal lines=1
+32 7959 242 18	text=The menstrual cycle as a vital sign lines=1
+32 8019 262 18	text=How wearables actually measure you lines=1
+32 8079 182 18	text=Read trends, not numbers lines=1
+32 8139 218 18	text=Steps and everyday movement lines=1
+32 8199 250 18	text=Caffeine, alcohol and your readings lines=1
+32 8259 174 18	text=Hydration and your body lines=1
+32 8319 141 18	text=Stress and recovery lines=1
+16 8395 370 46	text=General information from published guidelines and studies, not a medical assessment of you. Reference ranges are orientation values; your lab, doctor and personal history come first. lines=3
+136 74 131 20	text=Medical sources lines=1
+# germanLargestFont
+0 0 402 874	id=sources.hub role=other
+32 144 265 32	role=staticText label=So rechnet HealthLog heading=True
+32 197 338 68	id=sources.hub.method.sources.method.correlations role=button actionable=True
+32 197 338 68	role=staticText label=Zusammenhänge in deinen Daten
+32 281 338 44	id=sources.hub.method.sources.method.healthScore role=button actionable=True
+32 281 338 44	role=staticText label=Gesundheitsscore
+32 329 338 550	role=staticText label=Der Gesundheitsscore ist HealthLogs eigener Wert von 0 bis 100 aus bis zu acht Säulen: Blutdruck, Blutzucker, Aktivität, Schlaf, Taille, Wohlbefinden, Fitness und Blutfette. Jede Säule vergleicht deine jüngsten Werte mit den unten genannten Referenzbändern; Säulen ohne ausreichende Daten entfallen, die übrigen Gewichte werden neu skaliert. Er ist eine Zusammenfassung zur Orientierung, kein klinischer Risiko-Score und nicht an Krankheitsverläufen validiert.
+32 895 338 68	id=sources.hub.method.sources.method.derivedScores role=button actionable=True
+32 895 338 68	role=staticText label=Bereitschaft, Erholung, Fitnessalter
+32 979 338 68	id=sources.hub.method.sources.method.rangeBands role=button actionable=True
+32 979 338 68	role=staticText label=„Im Bereich“ und Zielbänder
+32 1063 338 44	id=sources.hub.method.sources.method.metricExplainer role=button actionable=True
+32 1063 338 44	role=staticText label=Metrik-Erklärungen
+32 1123 338 44	id=sources.hub.method.sources.method.bpClassification role=button actionable=True
+32 1123 338 44	role=staticText label=Blutdruck-Einordnung
+32 1183 338 68	id=sources.hub.method.sources.method.pulsePressureMAP role=button actionable=True
+32 1183 338 68	role=staticText label=Pulsdruck und mittlerer arterieller Druck
+32 1268 338 44	id=sources.hub.method.sources.method.bmi role=button actionable=True
+32 1268 338 44	role=staticText label=BMI und Taille
+32 1328 338 68	id=sources.hub.method.sources.method.healthStatus role=button actionable=True
+32 1328 338 68	role=staticText label=Abweichungen und Verschiebungen
+32 1412 338 68	id=sources.hub.method.sources.method.sleepRhythm role=button actionable=True
+32 1412 338 68	role=staticText label=Schlafdefizit, Chronotyp, Jetlag
+32 1496 338 44	id=sources.hub.method.sources.method.breathing role=button actionable=True
+32 1496 338 44	role=staticText label=Atmungsstörungen
+32 1556 338 68	id=sources.hub.method.sources.method.ecgRhythm role=button actionable=True
+32 1556 338 68	role=staticText label=EKG und Rhythmus-Hinweise
+32 1641 338 68	id=sources.hub.method.sources.method.medicationCompliance role=button actionable=True
+32 1641 338 68	role=staticText label=Medikamenten-Therapietreue
+32 1725 338 68	id=sources.hub.method.sources.method.glp1PK role=button actionable=True
+32 1725 338 68	role=staticText label=Geschätzter Wirkstoffspiegel
+32 1809 338 44	id=sources.hub.method.sources.method.titration role=button actionable=True
+32 1809 338 44	role=staticText label=Titrationsschema
+32 1869 338 68	id=sources.hub.method.sources.method.injectionRotation role=button actionable=True
+32 1869 338 68	role=staticText label=Rotation der Injektionsstellen
+32 1954 338 44	id=sources.hub.method.sources.method.glucoseTargets role=button actionable=True
+32 1954 338 44	role=staticText label=Glukose-Ziele
+32 2014 338 44	id=sources.hub.method.sources.method.labBiomarker role=button actionable=True
+32 2014 338 44	role=staticText label=Laborwert-Erklärungen
+32 2074 338 68	id=sources.hub.method.sources.method.labReferenceRanges role=button actionable=True
+32 2074 338 68	role=staticText label=Vorausgefüllte Referenzbereiche
+32 2158 338 68	id=sources.hub.method.sources.method.mentalHealth role=button actionable=True
+32 2158 338 68	role=staticText label=Wohlbefindens-Fragebögen
+32 2242 338 68	id=sources.hub.method.sources.method.personalRecords role=button actionable=True
+32 2242 338 68	role=staticText label=Vergleichsbereiche bei Bestwerten
+32 2327 338 44	id=sources.hub.method.sources.method.nutrition role=button actionable=True
+32 2327 338 44	role=staticText label=Nährstoff-Referenzwerte
+32 2387 338 68	id=sources.hub.method.sources.method.cycle role=button actionable=True
+32 2387 338 68	role=staticText label=Zyklusphasen und Vorhersagen
+32 2471 338 44	id=sources.hub.method.sources.method.mood role=button actionable=True
+32 2471 338 44	role=staticText label=Stimmung und Faktoren
+32 2531 338 68	id=sources.hub.method.sources.method.illnessRecovery role=button actionable=True
+32 2531 338 68	role=staticText label=Krankheitsepisoden und Erholung
+32 2615 338 68	id=sources.hub.method.sources.method.aiAssistant role=button actionable=True
+32 2615 338 68	role=staticText label=Assistent, Briefing und Einschätzungen
+32 2700 338 44	id=sources.hub.method.sources.method.vorsorge role=button actionable=True
+32 2700 338 44	role=staticText label=Vorsorge
+32 2760 338 44	id=sources.hub.method.sources.method.seizures role=button actionable=True
+32 2760 338 44	role=staticText label=Anfallskalender
+16 2828 370 6330	id=sources.hub.group.guidelines role=other
+32 2844 229 32	role=staticText label=Klinische Leitlinien heading=True
+32 2900 338 127	id=sources.ref.esh-2023 role=button label=Quelle öffnen value=ESH 2023 actionable=True
+32 3043 338 131	id=sources.ref.who-2020-physical-activity role=button label=Quelle öffnen value=WHO 2020 Physical Activity actionable=True
+32 3190 338 131	id=sources.ref.bts-2017-emergency-oxygen role=button label=Quelle öffnen value=BTS 2017 Emergency Oxygen actionable=True
+32 3337 338 159	id=sources.ref.nice-ng115 role=button label=Quelle öffnen value=NICE NG115 actionable=True
+32 3512 338 195	id=sources.ref.ada-2024-standards-of-care role=button label=Quelle öffnen value=ADA 2024 Standards of Care actionable=True
+32 3723 338 95	id=sources.ref.ispad-2022 role=button label=Quelle öffnen value=ISPAD 2022 actionable=True
+32 3834 338 163	id=sources.ref.aasm-2015-adult-sleep-duration role=button label=Quelle öffnen value=AASM 2015 Adult Sleep Duration actionable=True
+32 4013 338 191	id=sources.ref.acc/aha-2017 role=button label=Quelle öffnen value=ACC/AHA 2017 actionable=True
+32 4220 338 223	id=sources.ref.esc-2024 role=button label=Quelle öffnen value=ESC 2024 actionable=True
+32 4459 338 191	id=sources.ref.esc/esh-2018 role=button label=Quelle öffnen value=ESC/ESH 2018 actionable=True
+32 4666 338 191	id=sources.ref.rcp-news2-2017 role=button label=Quelle öffnen value=RCP NEWS2 2017 actionable=True
+32 4873 338 159	id=sources.ref.acog-co-651-2015 role=button label=Quelle öffnen value=ACOG CO 651 2015 actionable=True
+32 5048 338 127	id=sources.ref.cdc-2024-sleep role=button label=Quelle öffnen value=CDC 2024 Sleep actionable=True
+32 5191 338 255	id=sources.ref.who-2000-bmi role=button label=Quelle öffnen value=WHO 2000 BMI actionable=True
+32 5462 338 159	id=sources.ref.who/idf-2006 role=button label=Quelle öffnen value=WHO/IDF 2006 actionable=True
+32 5637 338 291	id=sources.ref.esc/naspe-hrv-standards-1996 role=button label=Quelle öffnen value=ESC/NASPE HRV Standards 1996 actionable=True
+32 5944 338 227	id=sources.ref.esc/eas-2019-dyslipidaemias role=button label=Quelle öffnen value=ESC/EAS 2019 Dyslipidaemias actionable=True
+32 6187 338 227	id=sources.ref.eas-2022-lipoprotein(a)-consensus role=button label=Quelle öffnen value=EAS 2022 Lipoprotein(a) Consensus actionable=True
+32 6430 338 159	id=sources.ref.kdigo-2012-ckd role=button label=Quelle öffnen value=KDIGO 2012 CKD actionable=True
+32 6605 338 163	id=sources.ref.hirshkowitz-2015-(nsf-sleep-duration) role=button label=Quelle öffnen value=Hirshkowitz 2015 (NSF Sleep Duration) actionable=True
+32 6784 338 195	id=sources.ref.who-2020-ferritin-guideline role=button label=Quelle öffnen value=WHO 2020 Ferritin Guideline actionable=True
+32 6995 338 259	id=sources.ref.endocrine-society-2011-(vitamin-d) role=button label=Quelle öffnen value=Endocrine Society 2011 (Vitamin D) actionable=True
+32 7270 338 159	id=sources.ref.ata-2014-hypothyroidism role=button label=Quelle öffnen value=ATA 2014 Hypothyroidism actionable=True
+32 7445 338 159	id=sources.ref.aha/cdc-2003-(hs-crp) role=button label=Quelle öffnen value=AHA/CDC 2003 (hs-CRP) actionable=True
+32 7620 338 227	id=sources.ref.who-2024-haemoglobin-cut-offs role=button label=Quelle öffnen value=WHO 2024 Haemoglobin Cut-offs actionable=True
+32 7863 338 227	id=sources.ref.who-2011-waist-circumference role=button label=Quelle öffnen value=WHO 2011 Waist Circumference actionable=True
+32 8106 338 227	id=sources.ref.who-2018-environmental-noise-guidelines role=button label=Quelle öffnen value=WHO 2018 Environmental Noise Guidelines actionable=True
+32 8349 338 227	id=sources.ref.trinka-2015-(ilae-status-epilepticus) role=button label=Quelle öffnen value=Trinka 2015 (ILAE Status Epilepticus) actionable=True
+32 8592 338 127	id=sources.ref.nice-ng217 role=button label=Quelle öffnen value=NICE NG217 actionable=True
+32 8735 338 195	id=sources.ref.beniczky-2025-(ilae-seizure-classification) role=button label=Quelle öffnen value=Beniczky 2025 (ILAE Seizure Classification) actionable=True
+32 8946 338 195	id=sources.ref.cdc-seizure-first-aid role=button label=Quelle öffnen value=CDC Seizure First Aid actionable=True
+16 9173 370 1371	id=sources.hub.group.ranges role=other
+32 9189 316 32	role=staticText label=Referenzbereiche & Labor heading=True
+32 9246 338 163	id=sources.ref.ace-body-fat-standards role=button label=Quelle öffnen value=ACE Body-Fat Standards actionable=True
+32 9425 338 195	id=sources.ref.vat-imaging-literature role=button label=Quelle öffnen value=VAT imaging literature actionable=True
+32 9636 338 159	id=sources.ref.matthews-1985-(homa) role=button label=Quelle öffnen value=Matthews 1985 (HOMA) actionable=True
+32 9811 338 195	id=sources.ref.harris-&-von-schacky-2004-(omega-3-index) role=button label=Quelle öffnen value=Harris & von Schacky 2004 (Omega-3 Index) actionable=True
+32 10022 338 227	id=sources.ref.efsa-dietary-reference-values role=button label=Quelle öffnen value=EFSA Dietary Reference Values actionable=True
+32 10265 338 263	id=sources.ref.abim-laboratory-test-reference-ranges role=button label=Quelle öffnen value=ABIM Laboratory Test Reference Ranges actionable=True
+16 10560 370 841	id=sources.hub.group.questionnaires role=other
+32 10576 147 32	role=staticText label=Fragebögen heading=True
+32 10633 338 159	id=sources.ref.kroenke-2001-(phq-9) role=button label=Quelle öffnen value=Kroenke 2001 (PHQ-9) actionable=True
+32 10808 338 159	id=sources.ref.spitzer-2006-(gad-7) role=button label=Quelle öffnen value=Spitzer 2006 (GAD-7) actionable=True
+32 10983 338 191	id=sources.ref.topp-2015-(who-5) role=button label=Quelle öffnen value=Topp 2015 (WHO-5) actionable=True
+32 11190 338 195	id=sources.ref.espie-2014-(sleep-condition-indicator) role=button label=Quelle öffnen value=Espie 2014 (Sleep Condition Indicator) actionable=True
+16 11417 370 284	id=sources.hub.group.pharmacology role=other
+32 11433 183 32	role=staticText label=Pharmakologie heading=True
+32 11489 338 195	id=sources.ref.frid-2016-(injection-technique,-fitter) role=button label=Quelle öffnen value=Frid 2016 (Injection Technique, FITTER) actionable=True
+16 11716 370 977	id=sources.hub.group.methods role=other
+32 11732 276 32	role=staticText label=Statistische Methoden heading=True
+32 11789 338 191	id=sources.ref.phillips-sci-rep-2017 role=button label=Quelle öffnen value=Phillips Sci Rep 2017 actionable=True
+32 11996 338 227	id=sources.ref.benjamini-&-hochberg-1995 role=button label=Quelle öffnen value=Benjamini & Hochberg 1995 actionable=True
+32 12239 338 195	id=sources.ref.roenneberg-2003-(mctq) role=button label=Quelle öffnen value=Roenneberg 2003 (MCTQ) actionable=True
+32 12450 338 227	id=sources.ref.wittmann-2006-(social-jetlag) role=button label=Quelle öffnen value=Wittmann 2006 (Social Jetlag) actionable=True
+16 12709 370 1136	id=sources.hub.group.devices role=other
+32 12725 268 32	role=staticText label=Gerätedokumentation heading=True
+32 12782 338 195	id=sources.ref.fda-2024-pulse-oximeter-review role=button label=Quelle öffnen value=FDA 2024 Pulse Oximeter Review actionable=True
+32 12993 338 195	id=sources.ref.apple-support:-ecg-app role=button label=Quelle öffnen value=Apple Support: ECG app actionable=True
+32 13204 338 199	id=sources.ref.apple-support:-irregular-rhythm-notification role=button label=Quelle öffnen value=Apple Support: Irregular rhythm notification actionable=True
+32 13419 338 163	id=sources.ref.apple-support:-walking-steadiness role=button label=Quelle öffnen value=Apple Support: Walking Steadiness actionable=True
+32 13598 338 231	id=sources.ref.apple-support:-sleep-apnea-notifications role=button label=Quelle öffnen value=Apple Support: Sleep apnea notifications actionable=True
+16 13861 370 3401	id=sources.hub.group.other role=other
+32 13877 338 68	role=staticText label=Bevölkerungsdaten & Physiologie heading=True
+32 13969 338 195	id=sources.ref.saint-maurice-jama-2020 role=button label=Quelle öffnen value=Saint-Maurice JAMA 2020 actionable=True
+32 14180 338 195	id=sources.ref.watson-1980-tbw-formula role=button label=Quelle öffnen value=Watson 1980 TBW formula actionable=True
+32 14391 338 163	id=sources.ref.icrp-89-reference-man role=button label=Quelle öffnen value=ICRP 89 Reference Man actionable=True
+32 14570 338 223	id=sources.ref.aha-2024-heart-rate role=button label=Quelle öffnen value=AHA 2024 Heart Rate actionable=True
+32 14809 338 227	id=sources.ref.statpearls-pulse-oximetry role=button label=Quelle öffnen value=StatPearls Pulse Oximetry actionable=True
+32 15052 338 195	id=sources.ref.statpearls-pulse-pressure role=button label=Quelle öffnen value=StatPearls Pulse Pressure actionable=True
+32 15263 338 227	id=sources.ref.statpearls-mean-arterial-pressure role=button label=Quelle öffnen value=StatPearls Mean Arterial Pressure actionable=True
+32 15506 338 159	id=sources.ref.j-gen-intern-med-2019 role=button label=Quelle öffnen value=J Gen Intern Med 2019 actionable=True
+32 15681 338 195	id=sources.ref.american-lung-association role=button label=Quelle öffnen value=American Lung Association actionable=True
+32 15892 338 159	id=sources.ref.wilcox-bmj-2000 role=button label=Quelle öffnen value=Wilcox BMJ 2000 actionable=True
+32 16067 338 127	id=sources.ref.tudor-locke-2011-(steps) role=button label=Quelle öffnen value=Tudor-Locke 2011 (Steps) actionable=True
+32 16210 338 127	id=sources.ref.cdc-nhanes role=button label=Quelle öffnen value=CDC NHANES actionable=True
+32 16353 338 227	id=sources.ref.nes-2011-(hunt-fitness-age) role=button label=Quelle öffnen value=Nes 2011 (HUNT Fitness Age) actionable=True
+32 16596 338 195	id=sources.ref.leong-2015-(grip-strength,-pure) role=button label=Quelle öffnen value=Leong 2015 (Grip Strength, PURE) actionable=True
+32 16807 338 195	id=sources.ref.ats-2002-(six-minute-walk-test) role=button label=Quelle öffnen value=ATS 2002 (Six-Minute Walk Test) actionable=True
+32 17018 338 227	id=sources.ref.studenski-2011-(gait-speed) role=button label=Quelle öffnen value=Studenski 2011 (Gait Speed) actionable=True
+32 17293 146 32	role=staticText label=Weiterlesen heading=True
+32 17350 338 68	id=sources.ref.deine-gesundheitswerte-im-zusammenspiel role=button label=Quelle öffnen value=Deine Gesundheitswerte im Zusammenspiel actionable=True
+32 17434 338 68	id=sources.ref.was-dir-dein-ruhepuls-verrät role=button label=Quelle öffnen value=Was dir dein Ruhepuls verrät actionable=True
+32 17519 338 68	id=sources.ref.herzfrequenzvariabilität,-ohne-den-hype role=button label=Quelle öffnen value=Herzfrequenzvariabilität, ohne den Hype actionable=True
+32 17603 338 68	id=sources.ref.deine-blutdruckwerte-richtig-lesen role=button label=Quelle öffnen value=Deine Blutdruckwerte richtig lesen actionable=True
+32 17687 338 104	id=sources.ref.warum-regelmäßigkeit-beim-schlaf-mehr-zählt-als-die-dauer role=button label=Quelle öffnen value=Warum Regelmäßigkeit beim Schlaf mehr zählt als die Dauer actionable=True
+32 17808 338 68	id=sources.ref.atemfrequenz:-das-leiseste-vitalzeichen role=button label=Quelle öffnen value=Atemfrequenz: das leiseste Vitalzeichen actionable=True
+32 17892 338 104	id=sources.ref.was-die-blutsauerstoffsättigung-verrät-(und-was-nicht) role=button label=Quelle öffnen value=Was die Blutsauerstoffsättigung verrät (und was nicht) actionable=True
+32 18012 338 104	id=sources.ref.deine-ausgangstemperatur-als-signal role=button label=Quelle öffnen value=Deine Ausgangstemperatur als Signal actionable=True
+32 18133 338 68	id=sources.ref.blutzucker,-über-diabetes-hinaus role=button label=Quelle öffnen value=Blutzucker, über Diabetes hinaus actionable=True
+32 18217 338 104	id=sources.ref.vo₂max:-der-fitnesswert,-der-mit-einem-längeren-leben-verknüpft-ist role=button label=Quelle öffnen value=VO₂max: der Fitnesswert, der mit einem längeren Leben verknüpft ist actionable=True
+32 18337 338 104	id=sources.ref.mehr-als-die-waage:-gewicht,-bmi-und-körperzusammensetzung role=button label=Quelle öffnen value=Mehr als die Waage: Gewicht, BMI und Körperzusammensetzung actionable=True
+32 18458 338 104	id=sources.ref.die-stimmung-als-gesundheitssignal-erfassen role=button label=Quelle öffnen value=Die Stimmung als Gesundheitssignal erfassen actionable=True
+32 18578 338 68	id=sources.ref.der-menstruationszyklus-als-vitalzeichen role=button label=Quelle öffnen value=Der Menstruationszyklus als Vitalzeichen actionable=True
+32 18662 338 68	id=sources.ref.wie-wearables-dich-wirklich-messen role=button label=Quelle öffnen value=Wie Wearables dich wirklich messen actionable=True
+32 18747 338 44	id=sources.ref.lies-trends,-nicht-zahlen role=button label=Quelle öffnen value=Lies Trends, nicht Zahlen actionable=True
+32 18807 338 68	id=sources.ref.schritte-und-alltägliche-bewegung role=button label=Quelle öffnen value=Schritte und alltägliche Bewegung actionable=True
+32 18891 338 68	id=sources.ref.koffein,-alkohol-und-deine-werte role=button label=Quelle öffnen value=Koffein, Alkohol und deine Werte actionable=True
+32 18975 338 44	id=sources.ref.hydration-und-dein-körper role=button label=Quelle öffnen value=Hydration und dein Körper actionable=True
+32 19035 338 44	id=sources.ref.stress-und-erholung role=button label=Quelle öffnen value=Stress und Erholung actionable=True
+16 19111 370 221	role=staticText label=Allgemeine Informationen aus veröffentlichten Leitlinien und Studien, keine ärztliche Beurteilung deiner Person. Referenzbereiche sind Richtwerte; dein Labor, deine Ärztin oder dein Arzt und deine Vorgeschichte gehen vor.
+116 74 170 20	role=staticText label=Medizinische Quellen heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+32 144 265 32	text=So rechnet HealthLog lines=1
+32 197 307 68	text=Zusammenhänge in deinen Daten lines=2
+32 287 217 32	text=Gesundheitsscore lines=1
+32 329 338 550	text=Der Gesundheitsscore ist HealthLogs eigener Wert von 0 bis 100 aus bis zu acht Säulen: Blutdruck, Blutzucker, Aktivität, Schlaf, Taille, Wohlbefinden, Fitness und Blutfette. Jede Säule vergleicht deine jüngsten Werte mit den unten genannten Referenzbändern; Säulen ohne ausreichende Daten entfallen, die übrigen Gewichte werden neu skaliert. Er ist eine Zusammenfassung zur Orientierung, kein klinischer Risiko-Score und nicht an Krankheitsverläufen validiert. lines=16
+32 895 307 68	text=Bereitschaft, Erholung, Fitnessalter lines=2
+32 979 307 68	text=„Im Bereich“ und Zielbänder lines=2
+32 1069 230 32	text=Metrik-Erklärungen lines=1
+32 1129 263 32	text=Blutdruck-Einordnung lines=1
+32 1183 307 68	text=Pulsdruck und mittlerer arterieller Druck lines=2
+32 1274 167 32	text=BMI und Taille lines=1
+32 1328 307 68	text=Abweichungen und Verschiebungen lines=2
+32 1412 307 68	text=Schlafdefizit, Chronotyp, Jetlag lines=2
+32 1502 229 32	text=Atmungsstörungen lines=1
+32 1556 307 68	text=EKG und Rhythmus-Hinweise lines=2
+32 1641 307 68	text=Medikamenten-Therapietreue lines=2
+32 1725 307 68	text=Geschätzter Wirkstoffspiegel lines=2
+32 1815 208 32	text=Titrationsschema lines=1
+32 1869 307 68	text=Rotation der Injektionsstellen lines=2
+32 1960 167 32	text=Glukose-Ziele lines=1
+32 2020 277 32	text=Laborwert-Erklärungen lines=1
+32 2074 307 68	text=Vorausgefüllte Referenzbereiche lines=2
+32 2158 307 68	text=Wohlbefindens-Fragebögen lines=2
+32 2242 307 68	text=Vergleichsbereiche bei Bestwerten lines=2
+32 2333 297 32	text=Nährstoff-Referenzwerte lines=1
+32 2387 307 68	text=Zyklusphasen und Vorhersagen lines=2
+32 2477 287 32	text=Stimmung und Faktoren lines=1
+32 2531 307 68	text=Krankheitsepisoden und Erholung lines=2
+32 2615 307 68	text=Assistent, Briefing und Einschätzungen lines=2
+32 2706 108 32	text=Vorsorge lines=1
+32 2766 185 32	text=Anfallskalender lines=1
+32 2844 229 32	text=Klinische Leitlinien lines=1
+32 2900 122 32	text=ESH 2023 lines=1
+32 2935 313 93	text=Reine Hypertonie-Leitlinie; seit 2023 kein gemeinsames ESC-Dokument. lines=3
+32 3043 313 68	text=WHO 2020 Physical Activity lines=2
+32 3114 313 61	text=Nennt Minuten pro Woche, kein Schrittziel. lines=2
+32 3190 313 68	text=BTS 2017 Emergency Oxygen lines=2
+32 3261 313 61	text=Klinischer Notfallkontext, kein Verbraucher-Monitoring. lines=2
+32 3337 141 32	text=NICE NG115 lines=1
+177 3340 61 29	text=2018 lines=1
+32 3372 313 125	text=COPD-bezogen; nur als „ärztlich abklären“-Untergrenze brauchbar. lines=4
+32 3512 313 68	text=ADA 2024 Standards of Care lines=2
+32 3583 313 125	text=Nüchtern 80 bis 130, nach Mahlzeiten < 180 mg/dL; kein publiziertes Erwachsenen-Ziel zur Schlafenszeit. lines=4
+32 3723 144 32	text=ISPAD 2022 lines=1
+32 3758 313 61	text=Pädiatrischer Typ-1-Kontext; nicht für Erwachsene validiert. lines=2
+32 3834 313 68	text=AASM 2015 Adult Sleep Duration lines=2
+32 3905 313 93	text=Ziel ≥ 7 h für Erwachsene; ältere Menschen brauchen ggf. etwas weniger. lines=3
+32 4013 181 32	text=ACC/AHA 2017 lines=1
+32 4048 313 157	text=US-Leitlinie; stuft 130 bis 139/80 bis 89 als Stadium 1 ein. Das ist strenger als die ESH-Vorgabe und wird zum Vergleich gezeigt. lines=5
+32 4220 122 32	text=ESC 2024 lines=1
+32 4255 313 189	text=Europäisch; ergänzt ein „erhöht“-Band 120 bis 139/70 bis 89 und ein Behandlungsziel von 120 bis 129. Kontext, nicht die verwendete Einteilung. lines=6
+32 4459 176 32	text=ESC/ESH 2018 lines=1
+32 4494 313 157	text=cf-PWV > 10 m/s ist die klinische Referenz; Gefäßalter-Schätzungen von Verbrauchergeräten sind Näherungen. lines=5
+32 4666 214 32	text=RCP NEWS2 2017 lines=1
+32 4701 313 157	text=Klinischer Verschlechterungs-Score; die Grenze ≥ 25/min ist klinischer Kontext, kein Selbstmonitoring-Alarm. lines=5
+32 4873 233 32	text=ACOG CO 651 2015 lines=1
+32 4908 313 125	text=Zyklus als Vitalzeichen; genaue Abklärungsgrenzen bitte an der aktuellen ACOG-Guidance prüfen. lines=4
+32 5048 201 32	text=CDC 2024 Sleep lines=1
+32 5083 313 93	text=Allgemeine Schlafhygiene-Empfehlungen; der Bedarf ist individuell. lines=3
+32 5191 189 32	text=WHO 2000 BMI lines=1
+32 5226 313 221	text=Bevölkerungs-Screening, keine Diagnose; in asiatischen Bevölkerungen steigt das Risiko bei niedrigeren Grenzen, und der BMI unterscheidet nicht Muskel von Fett. lines=7
+32 5462 183 32	text=WHO/IDF 2006 lines=1
+32 5497 313 125	text=Setzt die Grenze für gestörte Nüchternglukose bei 110 mg/dL; die Diabetes-Grenze (≥ 126) ist mit der ADA identisch. lines=4
+32 5637 313 68	text=ESC/NASPE HRV Standards 1996 lines=2
+32 5708 313 221	text=Klinische 24-Stunden-SDNN-Normen sind nicht mit nächtlichem Wearable-RMSSD austauschbar; nur der persönliche Trend ist aussagekräftig. lines=7
+32 5944 313 68	text=ESC/EAS 2019 Dyslipidaemias lines=2
+32 6015 313 157	text=LDL-Ziele hängen vom individuellen Herz-Kreislauf-Risiko ab; das vorausgefüllte ≤ 116 mg/dL ist das Ziel bei niedrigem Risiko. lines=5
+32 6187 313 68	text=EAS 2022 Lipoprotein(a) Consensus lines=2
+32 6258 313 157	text=Lp(a) ist weitgehend genetisch; die Linie bei 125 nmol/L markiert erhöhtes Risiko, keine Behandlungsschwelle. lines=5
+32 6430 208 32	text=KDIGO 2012 CKD lines=1
+32 6465 313 125	text=eGFR-Kategorien brauchen Persistenz über drei Monate und Kontext; ein Einzelwert ist keine Diagnose. lines=4
+32 6605 313 68	text=Hirshkowitz 2015 (NSF Sleep Duration) lines=2
+32 6676 313 93	text=Expertenkonsens: 7 bis 9 h empfohlen für Erwachsene von 18 bis 64, 7 bis 8 h ab 65. lines=3
+32 6784 313 68	text=WHO 2020 Ferritin Guideline lines=2
+32 6855 313 125	text=Ferritin-Grenzen verschieben sich bei Entzündung; zusammen mit CRP und Transferrinsättigung deuten. lines=4
+32 6995 313 68	text=Endocrine Society 2011 (Vitamin D) lines=2
+32 7066 313 189	text=Definiert ausreichende Versorgung ab ≥ 30 ng/mL; andere Gremien setzen 20 ng/mL. Die Bereiche unterscheiden sich tatsächlich. lines=6
+32 7270 308 32	text=ATA 2014 Hypothyroidism lines=1
+32 7305 313 125	text=TSH-Referenzintervalle sind labor- und altersabhängig; 0,4 bis 4 mIU/L ist ein gängiges Erwachsenenfenster. lines=4
+32 7445 308 32	text=AHA/CDC 2003 (hs-CRP) lines=1
+32 7480 313 125	text=hs-CRP < 1 niedrig, 1 bis 3 durchschnittlich, > 3 mg/L höheres Herz-Kreislauf-Risiko (nur außerhalb akuter Infekte). lines=4
+32 7620 313 68	text=WHO 2024 Haemoglobin Cut-offs lines=2
+32 7691 313 157	text=Anämie-Grenzen nach Geschlecht, Alter und Schwangerschaft; Anpassungen für Höhe und Rauchen. lines=5
+32 7863 313 68	text=WHO 2011 Waist Circumference lines=2
+32 7934 313 157	text=Taillengrenzen unterscheiden sich nach Geschlecht und Bevölkerung; das Maßband braucht eine konstante Position. lines=5
+32 8106 313 68	text=WHO 2018 Environmental Noise Guidelines lines=2
+32 8177 313 157	text=Gesundheitsleitlinie zu Umgebungslärm; die Expositionsschätzung des Telefons ist nur ein Anhaltspunkt. lines=5
+32 8349 313 68	text=Trinka 2015 (ILAE Status Epilepticus) lines=2
+32 8420 313 157	text=Definiert, ab wann ein Anfall als Status epilepticus behandelt wird (t1); kein Ersatz für den eigenen Notfallplan. lines=5
+32 8592 145 32	text=NICE NG217 lines=1
+181 8595 61 29	text=2022 lines=1
+32 8627 313 93	text=Britische Leitlinie; die übliche Dauer plus 2 Minuten gilt für Anfälle mit Zuckungen. lines=3
+32 8735 313 68	text=Beniczky 2025 (ILAE Seizure Classification) lines=2
+32 8806 313 125	text=Klassifikation der Anfallsarten; die Einordnung trifft das Behandlungsteam, nicht HealthLog. lines=4
+32 8946 248 68	text=CDC Seizure First Aid lines=2
+284 8949 61 29	text=2024 lines=1
+32 9017 313 125	text=Allgemeine Erste-Hilfe-Hinweise; die 5 Minuten gelten, wenn kein eigener Plan vorliegt. lines=4
+32 9189 316 32	text=Referenzbereiche & Labor lines=1
+32 9246 248 68	text=ACE Body-Fat Standards lines=2
+284 9249 61 29	text=2009 lines=1
+32 9316 313 93	text=Referenzkategorien; klinische Entscheidungen nutzen DEXA oder Hydrodensitometrie. lines=3
+32 9425 248 68	text=VAT imaging literature lines=2
+284 9428 61 29	text=2025 lines=1
+32 9495 313 125	text=Bildgebungs-Grenzwerte in cm²; die „Viszeralfett-Stufe“ einer Waage ist eine eigene, einheitenlose Skala. lines=4
+32 9636 284 32	text=Matthews 1985 (HOMA) lines=1
+32 9670 313 125	text=Modellschätzung aus Nüchternglukose und -insulin; assayabhängig, keine universelle Grenze. lines=4
+32 9811 313 68	text=Harris & von Schacky 2004 (Omega-3 Index) lines=2
+32 9881 313 125	text=Vorgeschlagene Risikozonen (< 4 %, 4 bis 8 %, > 8 %) aus Kohortendaten; kein Behandlungsziel. lines=4
+32 10022 248 68	text=EFSA Dietary Reference Values lines=2
+284 10025 61 29	text=2019 lines=1
+32 10092 313 157	text=Referenzwerte für gesunde europäische Erwachsene; der Bedarf weicht in Schwangerschaft, Krankheit und unter Medikation ab. lines=5
+32 10265 248 104	text=ABIM Laboratory Test Reference Ranges lines=3
+284 10268 61 29	text=2026 lines=1
+32 10371 313 157	text=Referenzblatt für Ärztinnen und Ärzte (Erwachsenen-Intervalle); das gedruckte Intervall deines Labors gilt immer. lines=5
+32 10576 147 32	text=Fragebögen lines=1
+32 10633 271 32	text=Kroenke 2001 (PHQ-9) lines=1
+32 10667 313 125	text=Screening-Instrument; die Schwerebänder 5/10/15/20 unterstützen ein klinisches Gespräch, ersetzen es nicht. lines=4
+32 10808 259 32	text=Spitzer 2006 (GAD-7) lines=1
+32 10842 313 125	text=Screening-Instrument; die Bänder 5/10/15 zeigen leichte/mittlere/schwere Symptome an, keine Diagnose. lines=4
+32 10983 239 32	text=Topp 2015 (WHO-5) lines=1
+32 11017 313 157	text=Ein Wert ≤ 50 deutet auf niedriges Wohlbefinden hin, das einen genaueren Blick lohnt; keine Depressionsdiagnose. lines=5
+32 11190 313 68	text=Espie 2014 (Sleep Condition Indicator) lines=2
+32 11260 313 125	text=In einer Online-Stichprobe validiert; ≤ 16 war mit wahrscheinlicher Insomnie assoziiert. lines=4
+32 11433 183 32	text=Pharmakologie lines=1
+32 11489 313 68	text=Frid 2016 (Injection Technique, FITTER) lines=2
+32 11560 313 125	text=Insulin-bezogene Empfehlungen; die Stellenrotation gilt für alle subkutanen Injektionen. lines=4
+32 11732 276 32	text=Statistische Methoden lines=1
+32 11789 245 32	text=Phillips Sci Rep 2017 lines=1
+32 11823 313 157	text=Konstrukt der Schlafregelmäßigkeit; keine universelle Gut/Schlecht-Grenze. Als persönlichen Trend lesen. lines=5
+32 11996 313 68	text=Benjamini & Hochberg 1995 lines=2
+32 12066 313 157	text=Kontrolliert den erwarteten Anteil falscher Entdeckungen unter den gezeigten Paaren; macht kein einzelnes Paar sicher. lines=5
+32 12239 313 68	text=Roenneberg 2003 (MCTQ) lines=2
+32 12309 313 125	text=Fragebogen-basierter Chronotyp; HealthLog wendet dieselbe Schlafmitte-Formel auf erfassten Schlaf an. lines=4
+32 12450 313 68	text=Wittmann 2006 (Social Jetlag) lines=2
+32 12520 313 157	text=Definiert sozialen Jetlag als Differenz der Schlafmitte zwischen Arbeits- und freien Tagen; Zusammenhänge, keine Ursachen. lines=5
+32 12725 268 32	text=Gerätedokumentation lines=1
+32 12782 313 68	text=FDA 2024 Pulse Oximeter Review lines=2
+32 12852 313 125	text=Belegt Überschätzung bei dunklerer Haut; ein einzelner fast-normaler Wert ist keine Entwarnung. lines=4
+32 12993 248 68	text=Apple Support: ECG app lines=2
+284 12995 61 29	text=2024 lines=1
+32 13063 313 125	text=Die EKG-App ordnet nur den Rhythmus ein; sie erkennt keinen Herzinfarkt und keine Gerinnsel. lines=4
+32 13204 248 104	text=Apple Support: Irregular rhythm notification lines=3
+284 13206 61 29	text=2024 lines=1
+32 13310 313 93	text=Hinweise sind gelegentliche Hintergrundprüfungen, kein Dauermonitoring. lines=3
+32 13419 248 68	text=Apple Support: Walking Steadiness lines=2
+284 13421 61 29	text=2024 lines=1
+32 13489 313 93	text=Aus iPhone-Bewegungsdaten beim Tragen geschätzt; keine klinische Ganganalyse. lines=3
+32 13598 248 104	text=Apple Support: Sleep apnea notifications lines=3
+284 13600 61 29	text=2024 lines=1
+32 13704 313 125	text=Erkennt Anzeichen mittlerer bis schwerer Schlafapnoe über 30 Nächte; schließt Apnoe nicht aus. lines=4
+32 13877 338 68	text=Bevölkerungsdaten & Physiologie lines=2
+32 13969 313 68	text=Saint-Maurice JAMA 2020 lines=2
+32 14040 313 125	text=US-Erwachsenenkohorte, beobachtend; der Nutzen steigt bis etwa 12.000 Schritte/Tag weiter. lines=4
+32 14180 313 68	text=Watson 1980 TBW formula lines=2
+32 14251 313 125	text=Anthropometrische Schätzung des Gesamtkörperwassers; Vorhersage, keine Messung. lines=4
+32 14391 248 68	text=ICRP 89 Reference Man lines=2
+284 14394 61 29	text=2002 lines=1
+32 14462 313 93	text=Referenzwerte für einen idealisierten Erwachsenen; große individuelle Streuung. lines=3
+32 14570 258 32	text=AHA 2024 Heart Rate lines=1
+32 14605 313 189	text=Allgemeines Erwachsenenband 60 bis 100; ein trainiertes Herz liegt oft bei 40 bis 60. Ein neuer Tiefwert mit Schwindel ist das Warnzeichen, nicht die Zahl. lines=6
+32 14809 248 68	text=StatPearls Pulse Oximetry lines=2
+284 14812 61 29	text=2023 lines=1
+32 14880 313 157	text=Gesundes Raumluft-Band; optische Verbraucher-SpO₂ ist auf ±2 bis 4 % genau, ein einzelner Tiefwert ist oft ein Artefakt. lines=5
+32 15052 248 68	text=StatPearls Pulse Pressure lines=2
+284 15055 61 29	text=2023 lines=1
+32 15123 313 125	text=Physiologische Lehrreferenz; der Pulsdruck ist ein Gesprächsanlass, nie eine Diagnose. lines=4
+32 15263 248 68	text=StatPearls Mean Arterial Pressure lines=2
+284 15266 61 29	text=2023 lines=1
+32 15334 313 157	text=Die Untergrenze von etwa 60 mmHg ist ein Perfusionskonzept der Akutmedizin, kein Verbraucheralarm. lines=5
+32 15506 270 32	text=J Gen Intern Med 2019 lines=1
+32 15541 313 125	text=Oral-äquivalenter Mittelwert; Messorte weichen bis ~1 °C ab, also vor dem Vergleich den Messort beachten. lines=4
+32 15681 248 68	text=American Lung Association lines=2
+284 15684 61 29	text=2024 lines=1
+32 15752 313 125	text=Allgemeines Ruheband für Erwachsene; bei Kindern höher, verändert sich mit Aktivität, Fieber und Emotion. lines=4
+32 15892 214 32	text=Wilcox BMJ 2000 lines=1
+32 15927 313 125	text=Der Zeitpunkt des fruchtbaren Fensters schwankt stark; Kalenderschätzungen sind keine Verhütungsmethode. lines=4
+32 16067 303 32	text=Tudor-Locke 2011 (Steps) lines=1
+32 16102 313 93	text=Erwachsenen-Schrittkategorien aus Pedometer-Studien; nur Orientierung. lines=3
+32 16210 171 32	text=CDC NHANES lines=1
+207 16213 61 29	text=2020 lines=1
+32 16245 313 93	text=US-Bevölkerungserhebung; Mittelwerte und Streuungen sind keine persönlichen Ziele. lines=3
+32 16353 313 68	text=Nes 2011 (HUNT Fitness Age) lines=2
+32 16424 313 157	text=VO₂peak-Modell ohne Belastungstest aus einer norwegischen Kohorte; eine Wearable-VO₂max-Schätzung addiert eigenen Fehler. lines=5
+32 16596 313 68	text=Leong 2015 (Grip Strength, PURE) lines=2
+32 16667 313 125	text=Griffkraft sagt auf Bevölkerungsebene Verläufe voraus; Gerät und Haltung verändern die Zahl. lines=4
+32 16807 313 68	text=ATS 2002 (Six-Minute Walk Test) lines=2
+32 16878 313 125	text=Klinikprotokoll auf ebener 30-m-Strecke; eine Telefon-Schätzung ist nicht der standardisierte Test. lines=4
+32 17018 313 68	text=Studenski 2011 (Gait Speed) lines=2
+32 17089 313 157	text=Gepoolte Kohortenanalyse bei älteren Erwachsenen; Gehgeschwindigkeit ist ein Bevölkerungsmarker, kein individuelles Urteil. lines=5
+32 17293 146 32	text=Weiterlesen lines=1
+32 17350 313 68	text=Deine Gesundheitswerte im Zusammenspiel lines=2
+32 17434 313 68	text=Was dir dein Ruhepuls verrät lines=2
+32 17519 313 68	text=Herzfrequenzvariabilität, ohne den Hype lines=2
+32 17603 313 68	text=Deine Blutdruckwerte richtig lesen lines=2
+32 17687 313 104	text=Warum Regelmäßigkeit beim Schlaf mehr zählt als die Dauer lines=3
+32 17808 313 68	text=Atemfrequenz: das leiseste Vitalzeichen lines=2
+32 17892 313 104	text=Was die Blutsauerstoffsättigung verrät (und was nicht) lines=3
+32 18012 313 104	text=Deine Ausgangstemperatur als Signal lines=3
+32 18133 313 68	text=Blutzucker, über Diabetes hinaus lines=2
+32 18217 313 104	text=VO₂max: der Fitnesswert, der mit einem längeren Leben verknüpft ist lines=3
+32 18337 313 104	text=Mehr als die Waage: Gewicht, BMI und Körperzusammensetzung lines=3
+32 18458 313 104	text=Die Stimmung als Gesundheitssignal erfassen lines=3
+32 18578 313 68	text=Der Menstruationszyklus als Vitalzeichen lines=2
+32 18662 313 68	text=Wie Wearables dich wirklich messen lines=2
+32 18747 297 32	text=Lies Trends, nicht Zahlen lines=1
+32 18807 313 68	text=Schritte und alltägliche Bewegung lines=2
+32 18891 313 68	text=Koffein, Alkohol und deine Werte lines=2
+32 18975 313 32	text=Hydration und dein Körper lines=1
+32 19035 241 32	text=Stress und Erholung lines=1
+16 19111 370 221	text=Allgemeine Informationen aus veröffentlichten Leitlinien und Studien, keine ärztliche Beurteilung deiner Person. Referenzbereiche sind Richtwerte; dein Labor, deine Ärztin oder dein Arzt und deine Vorgeschichte gehen vor. lines=7
+116 74 170 20	text=Medizinische Quellen lines=1
+# germanLight
+0 0 402 874	id=sources.hub role=other
+32 144 338 18	role=staticText label=So rechnet HealthLog heading=True
+32 182 338 44	id=sources.hub.method.sources.method.correlations role=button actionable=True
+32 182 338 44	role=staticText label=Zusammenhänge in deinen Daten
+32 242 338 44	id=sources.hub.method.sources.method.healthScore role=button actionable=True
+32 242 338 44	role=staticText label=Gesundheitsscore
+32 290 338 159	role=staticText label=Der Gesundheitsscore ist HealthLogs eigener Wert von 0 bis 100 aus bis zu acht Säulen: Blutdruck, Blutzucker, Aktivität, Schlaf, Taille, Wohlbefinden, Fitness und Blutfette. Jede Säule vergleicht deine jüngsten Werte mit den unten genannten Referenzbändern; Säulen ohne ausreichende Daten entfallen, die übrigen Gewichte werden neu skaliert. Er ist eine Zusammenfassung zur Orientierung, kein klinischer Risiko-Score und nicht an Krankheitsverläufen validiert.
+32 466 338 44	id=sources.hub.method.sources.method.derivedScores role=button actionable=True
+32 466 338 44	role=staticText label=Bereitschaft, Erholung, Fitnessalter
+32 526 338 44	id=sources.hub.method.sources.method.rangeBands role=button actionable=True
+32 526 338 44	role=staticText label=„Im Bereich“ und Zielbänder
+32 586 338 44	id=sources.hub.method.sources.method.metricExplainer role=button actionable=True
+32 586 338 44	role=staticText label=Metrik-Erklärungen
+32 646 338 44	id=sources.hub.method.sources.method.bpClassification role=button actionable=True
+32 646 338 44	role=staticText label=Blutdruck-Einordnung
+32 706 338 44	id=sources.hub.method.sources.method.pulsePressureMAP role=button actionable=True
+32 706 338 44	role=staticText label=Pulsdruck und mittlerer arterieller Druck
+32 766 338 44	id=sources.hub.method.sources.method.bmi role=button actionable=True
+32 766 338 44	role=staticText label=BMI und Taille
+32 826 338 44	id=sources.hub.method.sources.method.healthStatus role=button actionable=True
+32 826 338 44	role=staticText label=Abweichungen und Verschiebungen
+32 886 338 44	id=sources.hub.method.sources.method.sleepRhythm role=button actionable=True
+32 886 338 44	role=staticText label=Schlafdefizit, Chronotyp, Jetlag
+32 946 338 44	id=sources.hub.method.sources.method.breathing role=button actionable=True
+32 946 338 44	role=staticText label=Atmungsstörungen
+32 1006 338 44	id=sources.hub.method.sources.method.ecgRhythm role=button actionable=True
+32 1006 338 44	role=staticText label=EKG und Rhythmus-Hinweise
+32 1066 338 44	id=sources.hub.method.sources.method.medicationCompliance role=button actionable=True
+32 1066 338 44	role=staticText label=Medikamenten-Therapietreue
+32 1126 338 44	id=sources.hub.method.sources.method.glp1PK role=button actionable=True
+32 1126 338 44	role=staticText label=Geschätzter Wirkstoffspiegel
+32 1186 338 44	id=sources.hub.method.sources.method.titration role=button actionable=True
+32 1186 338 44	role=staticText label=Titrationsschema
+32 1246 338 44	id=sources.hub.method.sources.method.injectionRotation role=button actionable=True
+32 1246 338 44	role=staticText label=Rotation der Injektionsstellen
+32 1306 338 44	id=sources.hub.method.sources.method.glucoseTargets role=button actionable=True
+32 1306 338 44	role=staticText label=Glukose-Ziele
+32 1366 338 44	id=sources.hub.method.sources.method.labBiomarker role=button actionable=True
+32 1366 338 44	role=staticText label=Laborwert-Erklärungen
+32 1426 338 44	id=sources.hub.method.sources.method.labReferenceRanges role=button actionable=True
+32 1426 338 44	role=staticText label=Vorausgefüllte Referenzbereiche
+32 1486 338 44	id=sources.hub.method.sources.method.mentalHealth role=button actionable=True
+32 1486 338 44	role=staticText label=Wohlbefindens-Fragebögen
+32 1546 338 44	id=sources.hub.method.sources.method.personalRecords role=button actionable=True
+32 1546 338 44	role=staticText label=Vergleichsbereiche bei Bestwerten
+32 1606 338 44	id=sources.hub.method.sources.method.nutrition role=button actionable=True
+32 1606 338 44	role=staticText label=Nährstoff-Referenzwerte
+32 1666 338 44	id=sources.hub.method.sources.method.cycle role=button actionable=True
+32 1666 338 44	role=staticText label=Zyklusphasen und Vorhersagen
+32 1726 338 44	id=sources.hub.method.sources.method.mood role=button actionable=True
+32 1726 338 44	role=staticText label=Stimmung und Faktoren
+32 1786 338 44	id=sources.hub.method.sources.method.illnessRecovery role=button actionable=True
+32 1786 338 44	role=staticText label=Krankheitsepisoden und Erholung
+32 1846 338 44	id=sources.hub.method.sources.method.aiAssistant role=button actionable=True
+32 1846 338 44	role=staticText label=Assistent, Briefing und Einschätzungen
+32 1906 338 44	id=sources.hub.method.sources.method.vorsorge role=button actionable=True
+32 1906 338 44	role=staticText label=Vorsorge
+32 1966 338 44	id=sources.hub.method.sources.method.seizures role=button actionable=True
+32 1966 338 44	role=staticText label=Anfallskalender
+16 2034 370 2326	id=sources.hub.group.guidelines role=other
+32 2050 338 18	role=staticText label=Klinische Leitlinien heading=True
+32 2092 338 50	id=sources.ref.esh-2023 role=button label=Quelle öffnen value=ESH 2023 actionable=True
+32 2158 338 44	id=sources.ref.who-2020-physical-activity role=button label=Quelle öffnen value=WHO 2020 Physical Activity actionable=True
+32 2218 338 44	id=sources.ref.bts-2017-emergency-oxygen role=button label=Quelle öffnen value=BTS 2017 Emergency Oxygen actionable=True
+32 2278 338 50	id=sources.ref.nice-ng115 role=button label=Quelle öffnen value=NICE NG115 actionable=True
+32 2345 338 50	id=sources.ref.ada-2024-standards-of-care role=button label=Quelle öffnen value=ADA 2024 Standards of Care actionable=True
+32 2411 338 50	id=sources.ref.ispad-2022 role=button label=Quelle öffnen value=ISPAD 2022 actionable=True
+32 2477 338 50	id=sources.ref.aasm-2015-adult-sleep-duration role=button label=Quelle öffnen value=AASM 2015 Adult Sleep Duration actionable=True
+32 2544 338 66	id=sources.ref.acc/aha-2017 role=button label=Quelle öffnen value=ACC/AHA 2017 actionable=True
+32 2626 338 66	id=sources.ref.esc-2024 role=button label=Quelle öffnen value=ESC 2024 actionable=True
+32 2708 338 66	id=sources.ref.esc/esh-2018 role=button label=Quelle öffnen value=ESC/ESH 2018 actionable=True
+32 2791 338 50	id=sources.ref.rcp-news2-2017 role=button label=Quelle öffnen value=RCP NEWS2 2017 actionable=True
+32 2857 338 50	id=sources.ref.acog-co-651-2015 role=button label=Quelle öffnen value=ACOG CO 651 2015 actionable=True
+32 2923 338 50	id=sources.ref.cdc-2024-sleep role=button label=Quelle öffnen value=CDC 2024 Sleep actionable=True
+32 2990 338 82	id=sources.ref.who-2000-bmi role=button label=Quelle öffnen value=WHO 2000 BMI actionable=True
+32 3088 338 66	id=sources.ref.who/idf-2006 role=button label=Quelle öffnen value=WHO/IDF 2006 actionable=True
+32 3170 338 66	id=sources.ref.esc/naspe-hrv-standards-1996 role=button label=Quelle öffnen value=ESC/NASPE HRV Standards 1996 actionable=True
+32 3253 338 66	id=sources.ref.esc/eas-2019-dyslipidaemias role=button label=Quelle öffnen value=ESC/EAS 2019 Dyslipidaemias actionable=True
+32 3335 338 50	id=sources.ref.eas-2022-lipoprotein(a)-consensus role=button label=Quelle öffnen value=EAS 2022 Lipoprotein(a) Consensus actionable=True
+32 3401 338 50	id=sources.ref.kdigo-2012-ckd role=button label=Quelle öffnen value=KDIGO 2012 CKD actionable=True
+32 3468 338 50	id=sources.ref.hirshkowitz-2015-(nsf-sleep-duration) role=button label=Quelle öffnen value=Hirshkowitz 2015 (NSF Sleep Duration) actionable=True
+32 3534 338 50	id=sources.ref.who-2020-ferritin-guideline role=button label=Quelle öffnen value=WHO 2020 Ferritin Guideline actionable=True
+32 3600 338 66	id=sources.ref.endocrine-society-2011-(vitamin-d) role=button label=Quelle öffnen value=Endocrine Society 2011 (Vitamin D) actionable=True
+32 3683 338 50	id=sources.ref.ata-2014-hypothyroidism role=button label=Quelle öffnen value=ATA 2014 Hypothyroidism actionable=True
+32 3749 338 66	id=sources.ref.aha/cdc-2003-(hs-crp) role=button label=Quelle öffnen value=AHA/CDC 2003 (hs-CRP) actionable=True
+32 3831 338 66	id=sources.ref.who-2024-haemoglobin-cut-offs role=button label=Quelle öffnen value=WHO 2024 Haemoglobin Cut-offs actionable=True
+32 3914 338 66	id=sources.ref.who-2011-waist-circumference role=button label=Quelle öffnen value=WHO 2011 Waist Circumference actionable=True
+32 3996 338 66	id=sources.ref.who-2018-environmental-noise-guidelines role=button label=Quelle öffnen value=WHO 2018 Environmental Noise Guidelines actionable=True
+32 4078 338 66	id=sources.ref.trinka-2015-(ilae-status-epilepticus) role=button label=Quelle öffnen value=Trinka 2015 (ILAE Status Epilepticus) actionable=True
+32 4161 338 50	id=sources.ref.nice-ng217 role=button label=Quelle öffnen value=NICE NG217 actionable=True
+32 4227 338 50	id=sources.ref.beniczky-2025-(ilae-seizure-classification) role=button label=Quelle öffnen value=Beniczky 2025 (ILAE Seizure Classification) actionable=True
+32 4293 338 50	id=sources.ref.cdc-seizure-first-aid role=button label=Quelle öffnen value=CDC Seizure First Aid actionable=True
+16 4376 370 544	id=sources.hub.group.ranges role=other
+32 4392 338 18	role=staticText label=Referenzbereiche & Labor heading=True
+32 4434 338 50	id=sources.ref.ace-body-fat-standards role=button label=Quelle öffnen value=ACE Body-Fat Standards actionable=True
+32 4500 338 66	id=sources.ref.vat-imaging-literature role=button label=Quelle öffnen value=VAT imaging literature actionable=True
+32 4583 338 50	id=sources.ref.matthews-1985-(homa) role=button label=Quelle öffnen value=Matthews 1985 (HOMA) actionable=True
+32 4649 338 70	id=sources.ref.harris-&-von-schacky-2004-(omega-3-index) role=button label=Quelle öffnen value=Harris & von Schacky 2004 (Omega-3 Index) actionable=True
+32 4735 338 66	id=sources.ref.efsa-dietary-reference-values role=button label=Quelle öffnen value=EFSA Dietary Reference Values actionable=True
+32 4818 338 86	id=sources.ref.abim-laboratory-test-reference-ranges role=button label=Quelle öffnen value=ABIM Laboratory Test Reference Ranges actionable=True
+16 4936 370 356	id=sources.hub.group.questionnaires role=other
+32 4952 338 18	role=staticText label=Fragebögen heading=True
+32 4994 338 66	id=sources.ref.kroenke-2001-(phq-9) role=button label=Quelle öffnen value=Kroenke 2001 (PHQ-9) actionable=True
+32 5077 338 50	id=sources.ref.spitzer-2006-(gad-7) role=button label=Quelle öffnen value=Spitzer 2006 (GAD-7) actionable=True
+32 5143 338 66	id=sources.ref.topp-2015-(who-5) role=button label=Quelle öffnen value=Topp 2015 (WHO-5) actionable=True
+32 5225 338 50	id=sources.ref.espie-2014-(sleep-condition-indicator) role=button label=Quelle öffnen value=Espie 2014 (Sleep Condition Indicator) actionable=True
+16 5308 370 125	id=sources.hub.group.pharmacology role=other
+32 5324 338 18	role=staticText label=Pharmakologie heading=True
+32 5366 338 50	id=sources.ref.frid-2016-(injection-technique,-fitter) role=button label=Quelle öffnen value=Frid 2016 (Injection Technique, FITTER) actionable=True
+16 5448 370 356	id=sources.hub.group.methods role=other
+32 5464 338 18	role=staticText label=Statistische Methoden heading=True
+32 5507 338 50	id=sources.ref.phillips-sci-rep-2017 role=button label=Quelle öffnen value=Phillips Sci Rep 2017 actionable=True
+32 5573 338 66	id=sources.ref.benjamini-&-hochberg-1995 role=button label=Quelle öffnen value=Benjamini & Hochberg 1995 actionable=True
+32 5655 338 50	id=sources.ref.roenneberg-2003-(mctq) role=button label=Quelle öffnen value=Roenneberg 2003 (MCTQ) actionable=True
+32 5722 338 66	id=sources.ref.wittmann-2006-(social-jetlag) role=button label=Quelle öffnen value=Wittmann 2006 (Social Jetlag) actionable=True
+16 5820 370 430	id=sources.hub.group.devices role=other
+32 5836 338 18	role=staticText label=Gerätedokumentation heading=True
+32 5878 338 50	id=sources.ref.fda-2024-pulse-oximeter-review role=button label=Quelle öffnen value=FDA 2024 Pulse Oximeter Review actionable=True
+32 5945 338 50	id=sources.ref.apple-support:-ecg-app role=button label=Quelle öffnen value=Apple Support: ECG app actionable=True
+32 6011 338 70	id=sources.ref.apple-support:-irregular-rhythm-notification role=button label=Quelle öffnen value=Apple Support: Irregular rhythm notification actionable=True
+32 6097 338 50	id=sources.ref.apple-support:-walking-steadiness role=button label=Quelle öffnen value=Apple Support: Walking Steadiness actionable=True
+32 6164 338 70	id=sources.ref.apple-support:-sleep-apnea-notifications role=button label=Quelle öffnen value=Apple Support: Sleep apnea notifications actionable=True
+16 6266 370 1232	id=sources.hub.group.other role=other
+32 6282 338 18	role=staticText label=Bevölkerungsdaten & Physiologie heading=True
+32 6324 338 50	id=sources.ref.saint-maurice-jama-2020 role=button label=Quelle öffnen value=Saint-Maurice JAMA 2020 actionable=True
+32 6391 338 50	id=sources.ref.watson-1980-tbw-formula role=button label=Quelle öffnen value=Watson 1980 TBW formula actionable=True
+32 6457 338 50	id=sources.ref.icrp-89-reference-man role=button label=Quelle öffnen value=ICRP 89 Reference Man actionable=True
+32 6523 338 82	id=sources.ref.aha-2024-heart-rate role=button label=Quelle öffnen value=AHA 2024 Heart Rate actionable=True
+32 6622 338 66	id=sources.ref.statpearls-pulse-oximetry role=button label=Quelle öffnen value=StatPearls Pulse Oximetry actionable=True
+32 6704 338 50	id=sources.ref.statpearls-pulse-pressure role=button label=Quelle öffnen value=StatPearls Pulse Pressure actionable=True
+32 6770 338 66	id=sources.ref.statpearls-mean-arterial-pressure role=button label=Quelle öffnen value=StatPearls Mean Arterial Pressure actionable=True
+32 6853 338 50	id=sources.ref.j-gen-intern-med-2019 role=button label=Quelle öffnen value=J Gen Intern Med 2019 actionable=True
+32 6919 338 50	id=sources.ref.american-lung-association role=button label=Quelle öffnen value=American Lung Association actionable=True
+32 6985 338 66	id=sources.ref.wilcox-bmj-2000 role=button label=Quelle öffnen value=Wilcox BMJ 2000 actionable=True
+32 7068 338 50	id=sources.ref.tudor-locke-2011-(steps) role=button label=Quelle öffnen value=Tudor-Locke 2011 (Steps) actionable=True
+32 7134 338 50	id=sources.ref.cdc-nhanes role=button label=Quelle öffnen value=CDC NHANES actionable=True
+32 7200 338 66	id=sources.ref.nes-2011-(hunt-fitness-age) role=button label=Quelle öffnen value=Nes 2011 (HUNT Fitness Age) actionable=True
+32 7283 338 50	id=sources.ref.leong-2015-(grip-strength,-pure) role=button label=Quelle öffnen value=Leong 2015 (Grip Strength, PURE) actionable=True
+32 7349 338 50	id=sources.ref.ats-2002-(six-minute-walk-test) role=button label=Quelle öffnen value=ATS 2002 (Six-Minute Walk Test) actionable=True
+32 7415 338 66	id=sources.ref.studenski-2011-(gait-speed) role=button label=Quelle öffnen value=Studenski 2011 (Gait Speed) actionable=True
+32 7530 338 18	role=staticText label=Weiterlesen heading=True
+32 7572 338 44	id=sources.ref.deine-gesundheitswerte-im-zusammenspiel role=button label=Quelle öffnen value=Deine Gesundheitswerte im Zusammenspiel actionable=True
+32 7632 338 44	id=sources.ref.was-dir-dein-ruhepuls-verrät role=button label=Quelle öffnen value=Was dir dein Ruhepuls verrät actionable=True
+32 7692 338 44	id=sources.ref.herzfrequenzvariabilität,-ohne-den-hype role=button label=Quelle öffnen value=Herzfrequenzvariabilität, ohne den Hype actionable=True
+32 7752 338 44	id=sources.ref.deine-blutdruckwerte-richtig-lesen role=button label=Quelle öffnen value=Deine Blutdruckwerte richtig lesen actionable=True
+32 7812 338 44	id=sources.ref.warum-regelmäßigkeit-beim-schlaf-mehr-zählt-als-die-dauer role=button label=Quelle öffnen value=Warum Regelmäßigkeit beim Schlaf mehr zählt als die Dauer actionable=True
+32 7872 338 44	id=sources.ref.atemfrequenz:-das-leiseste-vitalzeichen role=button label=Quelle öffnen value=Atemfrequenz: das leiseste Vitalzeichen actionable=True
+32 7932 338 44	id=sources.ref.was-die-blutsauerstoffsättigung-verrät-(und-was-nicht) role=button label=Quelle öffnen value=Was die Blutsauerstoffsättigung verrät (und was nicht) actionable=True
+32 7992 338 44	id=sources.ref.deine-ausgangstemperatur-als-signal role=button label=Quelle öffnen value=Deine Ausgangstemperatur als Signal actionable=True
+32 8052 338 44	id=sources.ref.blutzucker,-über-diabetes-hinaus role=button label=Quelle öffnen value=Blutzucker, über Diabetes hinaus actionable=True
+32 8112 338 44	id=sources.ref.vo₂max:-der-fitnesswert,-der-mit-einem-längeren-leben-verknüpft-ist role=button label=Quelle öffnen value=VO₂max: der Fitnesswert, der mit einem längeren Leben verknüpft ist actionable=True
+32 8172 338 44	id=sources.ref.mehr-als-die-waage:-gewicht,-bmi-und-körperzusammensetzung role=button label=Quelle öffnen value=Mehr als die Waage: Gewicht, BMI und Körperzusammensetzung actionable=True
+32 8232 338 44	id=sources.ref.die-stimmung-als-gesundheitssignal-erfassen role=button label=Quelle öffnen value=Die Stimmung als Gesundheitssignal erfassen actionable=True
+32 8292 338 44	id=sources.ref.der-menstruationszyklus-als-vitalzeichen role=button label=Quelle öffnen value=Der Menstruationszyklus als Vitalzeichen actionable=True
+32 8352 338 44	id=sources.ref.wie-wearables-dich-wirklich-messen role=button label=Quelle öffnen value=Wie Wearables dich wirklich messen actionable=True
+32 8412 338 44	id=sources.ref.lies-trends,-nicht-zahlen role=button label=Quelle öffnen value=Lies Trends, nicht Zahlen actionable=True
+32 8472 338 44	id=sources.ref.schritte-und-alltägliche-bewegung role=button label=Quelle öffnen value=Schritte und alltägliche Bewegung actionable=True
+32 8532 338 44	id=sources.ref.koffein,-alkohol-und-deine-werte role=button label=Quelle öffnen value=Koffein, Alkohol und deine Werte actionable=True
+32 8592 338 44	id=sources.ref.hydration-und-dein-körper role=button label=Quelle öffnen value=Hydration und dein Körper actionable=True
+32 8652 338 44	id=sources.ref.stress-und-erholung role=button label=Quelle öffnen value=Stress und Erholung actionable=True
+16 8728 370 62	role=staticText label=Allgemeine Informationen aus veröffentlichten Leitlinien und Studien, keine ärztliche Beurteilung deiner Person. Referenzbereiche sind Richtwerte; dein Labor, deine Ärztin oder dein Arzt und deine Vorgeschichte gehen vor.
+116 74 170 20	role=staticText label=Medizinische Quellen heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+32 144 338 18	text=So rechnet HealthLog lines=1
+32 195 235 18	text=Zusammenhänge in deinen Daten lines=1
+32 255 127 18	text=Gesundheitsscore lines=1
+32 290 338 159	text=Der Gesundheitsscore ist HealthLogs eigener Wert von 0 bis 100 aus bis zu acht Säulen: Blutdruck, Blutzucker, Aktivität, Schlaf, Taille, Wohlbefinden, Fitness und Blutfette. Jede Säule vergleicht deine jüngsten Werte mit den unten genannten Referenzbändern; Säulen ohne ausreichende Daten entfallen, die übrigen Gewichte werden neu skaliert. Er ist eine Zusammenfassung zur Orientierung, kein klinischer Risiko-Score und nicht an Krankheitsverläufen validiert. lines=9
+32 479 247 18	text=Bereitschaft, Erholung, Fitnessalter lines=1
+32 539 198 18	text=„Im Bereich“ und Zielbänder lines=1
+32 599 136 18	text=Metrik-Erklärungen lines=1
+32 659 153 18	text=Blutdruck-Einordnung lines=1
+32 719 282 18	text=Pulsdruck und mittlerer arterieller Druck lines=1
+32 779 99 18	text=BMI und Taille lines=1
+32 839 254 18	text=Abweichungen und Verschiebungen lines=1
+32 899 223 18	text=Schlafdefizit, Chronotyp, Jetlag lines=1
+32 959 134 18	text=Atmungsstörungen lines=1
+32 1019 205 18	text=EKG und Rhythmus-Hinweise lines=1
+32 1079 210 18	text=Medikamenten-Therapietreue lines=1
+32 1139 205 18	text=Geschätzter Wirkstoffspiegel lines=1
+32 1199 122 18	text=Titrationsschema lines=1
+32 1259 203 18	text=Rotation der Injektionsstellen lines=1
+32 1319 98 18	text=Glukose-Ziele lines=1
+32 1379 164 18	text=Laborwert-Erklärungen lines=1
+32 1439 231 18	text=Vorausgefüllte Referenzbereiche lines=1
+32 1499 197 18	text=Wohlbefindens-Fragebögen lines=1
+32 1559 246 18	text=Vergleichsbereiche bei Bestwerten lines=1
+32 1619 176 18	text=Nährstoff-Referenzwerte lines=1
+32 1679 223 18	text=Zyklusphasen und Vorhersagen lines=1
+32 1739 167 18	text=Stimmung und Faktoren lines=1
+32 1799 237 18	text=Krankheitsepisoden und Erholung lines=1
+32 1859 275 18	text=Assistent, Briefing und Einschätzungen lines=1
+32 1919 64 18	text=Vorsorge lines=1
+32 1979 110 18	text=Anfallskalender lines=1
+32 2050 338 18	text=Klinische Leitlinien lines=1
+32 2092 70 18	text=ESH 2023 lines=1
+32 2112 313 30	text=Reine Hypertonie-Leitlinie; seit 2023 kein gemeinsames ESC-Dokument. lines=2
+32 2158 198 18	text=WHO 2020 Physical Activity lines=1
+32 2178 240 14	text=Nennt Minuten pro Woche, kein Schrittziel. lines=1
+32 2218 206 18	text=BTS 2017 Emergency Oxygen lines=1
+32 2238 309 14	text=Klinischer Notfallkontext, kein Verbraucher-Monitoring. lines=1
+32 2278 82 18	text=NICE NG115 lines=1
+118 2281 32 14	text=2018 lines=1
+32 2298 313 30	text=COPD-bezogen; nur als „ärztlich abklären“-Untergrenze brauchbar. lines=2
+32 2345 204 18	text=ADA 2024 Standards of Care lines=1
+32 2365 313 30	text=Nüchtern 80 bis 130, nach Mahlzeiten < 180 mg/dL; kein publiziertes Erwachsenen-Ziel zur Schlafenszeit. lines=2
+32 2411 84 18	text=ISPAD 2022 lines=1
+32 2431 313 30	text=Pädiatrischer Typ-1-Kontext; nicht für Erwachsene validiert. lines=2
+32 2477 230 18	text=AASM 2015 Adult Sleep Duration lines=1
+32 2497 313 30	text=Ziel ≥ 7 h für Erwachsene; ältere Menschen brauchen ggf. etwas weniger. lines=2
+32 2544 105 18	text=ACC/AHA 2017 lines=1
+32 2564 313 46	text=US-Leitlinie; stuft 130 bis 139/80 bis 89 als Stadium 1 ein. Das ist strenger als die ESH-Vorgabe und wird zum Vergleich gezeigt. lines=3
+32 2626 70 18	text=ESC 2024 lines=1
+32 2646 313 46	text=Europäisch; ergänzt ein „erhöht“-Band 120 bis 139/70 bis 89 und ein Behandlungsziel von 120 bis 129. Kontext, nicht die verwendete Einteilung. lines=3
+32 2708 101 18	text=ESC/ESH 2018 lines=1
+32 2728 313 46	text=cf-PWV > 10 m/s ist die klinische Referenz; Gefäßalter-Schätzungen von Verbrauchergeräten sind Näherungen. lines=3
+32 2791 124 18	text=RCP NEWS2 2017 lines=1
+32 2811 313 30	text=Klinischer Verschlechterungs-Score; die Grenze ≥ 25/min ist klinischer Kontext, kein Selbstmonitoring-Alarm. lines=2
+32 2857 134 18	text=ACOG CO 651 2015 lines=1
+32 2877 313 30	text=Zyklus als Vitalzeichen; genaue Abklärungsgrenzen bitte an der aktuellen ACOG-Guidance prüfen. lines=2
+32 2923 117 18	text=CDC 2024 Sleep lines=1
+32 2943 313 30	text=Allgemeine Schlafhygiene-Empfehlungen; der Bedarf ist individuell. lines=2
+32 2990 110 18	text=WHO 2000 BMI lines=1
+32 3010 313 62	text=Bevölkerungs-Screening, keine Diagnose; in asiatischen Bevölkerungen steigt das Risiko bei niedrigeren Grenzen, und der BMI unterscheidet nicht Muskel von Fett. lines=4
+32 3088 106 18	text=WHO/IDF 2006 lines=1
+32 3108 313 46	text=Setzt die Grenze für gestörte Nüchternglukose bei 110 mg/dL; die Diabetes-Grenze (≥ 126) ist mit der ADA identisch. lines=3
+32 3170 231 18	text=ESC/NASPE HRV Standards 1996 lines=1
+32 3190 313 46	text=Klinische 24-Stunden-SDNN-Normen sind nicht mit nächtlichem Wearable-RMSSD austauschbar; nur der persönliche Trend ist aussagekräftig. lines=3
+32 3253 211 18	text=ESC/EAS 2019 Dyslipidaemias lines=1
+32 3273 313 46	text=LDL-Ziele hängen vom individuellen Herz-Kreislauf-Risiko ab; das vorausgefüllte ≤ 116 mg/dL ist das Ziel bei niedrigem Risiko. lines=3
+32 3335 254 18	text=EAS 2022 Lipoprotein(a) Consensus lines=1
+32 3355 313 30	text=Lp(a) ist weitgehend genetisch; die Linie bei 125 nmol/L markiert erhöhtes Risiko, keine Behandlungsschwelle. lines=2
+32 3401 120 18	text=KDIGO 2012 CKD lines=1
+32 3421 313 30	text=eGFR-Kategorien brauchen Persistenz über drei Monate und Kontext; ein Einzelwert ist keine Diagnose. lines=2
+32 3468 271 18	text=Hirshkowitz 2015 (NSF Sleep Duration) lines=1
+32 3488 313 30	text=Expertenkonsens: 7 bis 9 h empfohlen für Erwachsene von 18 bis 64, 7 bis 8 h ab 65. lines=2
+32 3534 202 18	text=WHO 2020 Ferritin Guideline lines=1
+32 3554 313 30	text=Ferritin-Grenzen verschieben sich bei Entzündung; zusammen mit CRP und Transferrinsättigung deuten. lines=2
+32 3600 245 18	text=Endocrine Society 2011 (Vitamin D) lines=1
+32 3620 313 46	text=Definiert ausreichende Versorgung ab ≥ 30 ng/mL; andere Gremien setzen 20 ng/mL. Die Bereiche unterscheiden sich tatsächlich. lines=3
+32 3683 181 18	text=ATA 2014 Hypothyroidism lines=1
+32 3703 313 30	text=TSH-Referenzintervalle sind labor- und altersabhängig; 0,4 bis 4 mIU/L ist ein gängiges Erwachsenenfenster. lines=2
+32 3749 178 18	text=AHA/CDC 2003 (hs-CRP) lines=1
+32 3769 313 46	text=hs-CRP < 1 niedrig, 1 bis 3 durchschnittlich, > 3 mg/L höheres Herz-Kreislauf-Risiko (nur außerhalb akuter Infekte). lines=3
+32 3831 237 18	text=WHO 2024 Haemoglobin Cut-offs lines=1
+32 3851 313 46	text=Anämie-Grenzen nach Geschlecht, Alter und Schwangerschaft; Anpassungen für Höhe und Rauchen. lines=3
+32 3914 223 18	text=WHO 2011 Waist Circumference lines=1
+32 3934 313 46	text=Taillengrenzen unterscheiden sich nach Geschlecht und Bevölkerung; das Maßband braucht eine konstante Position. lines=3
+32 3996 301 18	text=WHO 2018 Environmental Noise Guidelines lines=1
+32 4016 313 46	text=Gesundheitsleitlinie zu Umgebungslärm; die Expositionsschätzung des Telefons ist nur ein Anhaltspunkt. lines=3
+32 4078 257 18	text=Trinka 2015 (ILAE Status Epilepticus) lines=1
+32 4098 313 46	text=Definiert, ab wann ein Anfall als Status epilepticus behandelt wird (t1); kein Ersatz für den eigenen Notfallplan. lines=3
+32 4161 85 18	text=NICE NG217 lines=1
+121 4164 32 14	text=2022 lines=1
+32 4181 313 30	text=Britische Leitlinie; die übliche Dauer plus 2 Minuten gilt für Anfälle mit Zuckungen. lines=2
+32 4227 307 18	text=Beniczky 2025 (ILAE Seizure Classification) lines=1
+32 4247 313 30	text=Klassifikation der Anfallsarten; die Einordnung trifft das Behandlungsteam, nicht HealthLog. lines=2
+32 4293 152 18	text=CDC Seizure First Aid lines=1
+188 4296 32 14	text=2024 lines=1
+32 4313 313 30	text=Allgemeine Erste-Hilfe-Hinweise; die 5 Minuten gelten, wenn kein eigener Plan vorliegt. lines=2
+32 4392 338 18	text=Referenzbereiche & Labor lines=1
+32 4434 173 18	text=ACE Body-Fat Standards lines=1
+209 4437 32 14	text=2009 lines=1
+32 4454 313 30	text=Referenzkategorien; klinische Entscheidungen nutzen DEXA oder Hydrodensitometrie. lines=2
+32 4500 155 18	text=VAT imaging literature lines=1
+191 4503 32 14	text=2025 lines=1
+32 4520 313 46	text=Bildgebungs-Grenzwerte in cm²; die „Viszeralfett-Stufe“ einer Waage ist eine eigene, einheitenlose Skala. lines=3
+32 4583 167 18	text=Matthews 1985 (HOMA) lines=1
+32 4603 313 30	text=Modellschätzung aus Nüchternglukose und -insulin; assayabhängig, keine universelle Grenze. lines=2
+32 4649 313 38	text=Harris & von Schacky 2004 (Omega-3 Index) lines=2
+32 4689 313 30	text=Vorgeschlagene Risikozonen (< 4 %, 4 bis 8 %, > 8 %) aus Kohortendaten; kein Behandlungsziel. lines=2
+32 4735 220 18	text=EFSA Dietary Reference Values lines=1
+256 4738 32 14	text=2019 lines=1
+32 4755 313 46	text=Referenzwerte für gesunde europäische Erwachsene; der Bedarf weicht in Schwangerschaft, Krankheit und unter Medikation ab. lines=3
+32 4818 277 38	text=ABIM Laboratory Test Reference Ranges lines=2
+313 4821 32 14	text=2026 lines=1
+32 4858 313 46	text=Referenzblatt für Ärztinnen und Ärzte (Erwachsenen-Intervalle); das gedruckte Intervall deines Labors gilt immer. lines=3
+32 4952 338 18	text=Fragebögen lines=1
+32 4994 159 18	text=Kroenke 2001 (PHQ-9) lines=1
+32 5014 313 46	text=Screening-Instrument; die Schwerebänder 5/10/15/20 unterstützen ein klinisches Gespräch, ersetzen es nicht. lines=3
+32 5077 152 18	text=Spitzer 2006 (GAD-7) lines=1
+32 5097 313 30	text=Screening-Instrument; die Bänder 5/10/15 zeigen leichte/mittlere/schwere Symptome an, keine Diagnose. lines=2
+32 5143 140 18	text=Topp 2015 (WHO-5) lines=1
+32 5163 313 46	text=Ein Wert ≤ 50 deutet auf niedriges Wohlbefinden hin, das einen genaueren Blick lohnt; keine Depressionsdiagnose. lines=3
+32 5225 268 18	text=Espie 2014 (Sleep Condition Indicator) lines=1
+32 5245 313 30	text=In einer Online-Stichprobe validiert; ≤ 16 war mit wahrscheinlicher Insomnie assoziiert. lines=2
+32 5324 338 18	text=Pharmakologie lines=1
+32 5366 275 18	text=Frid 2016 (Injection Technique, FITTER) lines=1
+32 5386 313 30	text=Insulin-bezogene Empfehlungen; die Stellenrotation gilt für alle subkutanen Injektionen. lines=2
+32 5464 338 18	text=Statistische Methoden lines=1
+32 5507 144 18	text=Phillips Sci Rep 2017 lines=1
+32 5527 313 30	text=Konstrukt der Schlafregelmäßigkeit; keine universelle Gut/Schlecht-Grenze. Als persönlichen Trend lesen. lines=2
+32 5573 192 18	text=Benjamini & Hochberg 1995 lines=1
+32 5593 313 46	text=Kontrolliert den erwarteten Anteil falscher Entdeckungen unter den gezeigten Paaren; macht kein einzelnes Paar sicher. lines=3
+32 5655 186 18	text=Roenneberg 2003 (MCTQ) lines=1
+32 5675 313 30	text=Fragebogen-basierter Chronotyp; HealthLog wendet dieselbe Schlafmitte-Formel auf erfassten Schlaf an. lines=2
+32 5722 214 18	text=Wittmann 2006 (Social Jetlag) lines=1
+32 5742 313 46	text=Definiert sozialen Jetlag als Differenz der Schlafmitte zwischen Arbeits- und freien Tagen; Zusammenhänge, keine Ursachen. lines=3
+32 5836 338 18	text=Gerätedokumentation lines=1
+32 5878 235 18	text=FDA 2024 Pulse Oximeter Review lines=1
+32 5898 313 30	text=Belegt Überschätzung bei dunklerer Haut; ein einzelner fast-normaler Wert ist keine Entwarnung. lines=2
+32 5945 171 18	text=Apple Support: ECG app lines=1
+207 5948 32 14	text=2024 lines=1
+32 5965 313 30	text=Die EKG-App ordnet nur den Rhythmus ein; sie erkennt keinen Herzinfarkt und keine Gerinnsel. lines=2
+32 6011 277 38	text=Apple Support: Irregular rhythm notification lines=2
+313 6014 32 14	text=2024 lines=1
+32 6051 313 30	text=Hinweise sind gelegentliche Hintergrundprüfungen, kein Dauermonitoring. lines=2
+32 6097 247 18	text=Apple Support: Walking Steadiness lines=1
+283 6100 32 14	text=2024 lines=1
+32 6117 313 30	text=Aus iPhone-Bewegungsdaten beim Tragen geschätzt; keine klinische Ganganalyse. lines=2
+32 6164 277 38	text=Apple Support: Sleep apnea notifications lines=2
+313 6167 32 14	text=2024 lines=1
+32 6204 313 30	text=Erkennt Anzeichen mittlerer bis schwerer Schlafapnoe über 30 Nächte; schließt Apnoe nicht aus. lines=2
+32 6282 338 18	text=Bevölkerungsdaten & Physiologie lines=1
+32 6324 187 18	text=Saint-Maurice JAMA 2020 lines=1
+32 6344 313 30	text=US-Erwachsenenkohorte, beobachtend; der Nutzen steigt bis etwa 12.000 Schritte/Tag weiter. lines=2
+32 6391 186 18	text=Watson 1980 TBW formula lines=1
+32 6411 313 30	text=Anthropometrische Schätzung des Gesamtkörperwassers; Vorhersage, keine Messung. lines=2
+32 6457 167 18	text=ICRP 89 Reference Man lines=1
+203 6460 32 14	text=2002 lines=1
+32 6477 313 30	text=Referenzwerte für einen idealisierten Erwachsenen; große individuelle Streuung. lines=2
+32 6523 152 18	text=AHA 2024 Heart Rate lines=1
+32 6543 313 62	text=Allgemeines Erwachsenenband 60 bis 100; ein trainiertes Herz liegt oft bei 40 bis 60. Ein neuer Tiefwert mit Schwindel ist das Warnzeichen, nicht die Zahl. lines=4
+32 6622 183 18	text=StatPearls Pulse Oximetry lines=1
+219 6625 32 14	text=2023 lines=1
+32 6642 313 46	text=Gesundes Raumluft-Band; optische Verbraucher-SpO₂ ist auf ±2 bis 4 % genau, ein einzelner Tiefwert ist oft ein Artefakt. lines=3
+32 6704 181 18	text=StatPearls Pulse Pressure lines=1
+217 6707 32 14	text=2023 lines=1
+32 6724 313 30	text=Physiologische Lehrreferenz; der Pulsdruck ist ein Gesprächsanlass, nie eine Diagnose. lines=2
+32 6770 238 18	text=StatPearls Mean Arterial Pressure lines=1
+274 6773 32 14	text=2023 lines=1
+32 6790 313 46	text=Die Untergrenze von etwa 60 mmHg ist ein Perfusionskonzept der Akutmedizin, kein Verbraucheralarm. lines=3
+32 6853 159 18	text=J Gen Intern Med 2019 lines=1
+32 6873 313 30	text=Oral-äquivalenter Mittelwert; Messorte weichen bis ~1 °C ab, also vor dem Vergleich den Messort beachten. lines=2
+32 6919 192 18	text=American Lung Association lines=1
+228 6922 32 14	text=2024 lines=1
+32 6939 313 30	text=Allgemeines Ruheband für Erwachsene; bei Kindern höher, verändert sich mit Aktivität, Fieber und Emotion. lines=2
+32 6985 124 18	text=Wilcox BMJ 2000 lines=1
+32 7005 313 46	text=Der Zeitpunkt des fruchtbaren Fensters schwankt stark; Kalenderschätzungen sind keine Verhütungsmethode. lines=3
+32 7068 179 18	text=Tudor-Locke 2011 (Steps) lines=1
+32 7088 313 30	text=Erwachsenen-Schrittkategorien aus Pedometer-Studien; nur Orientierung. lines=2
+32 7134 98 18	text=CDC NHANES lines=1
+134 7137 32 14	text=2020 lines=1
+32 7154 313 30	text=US-Bevölkerungserhebung; Mittelwerte und Streuungen sind keine persönlichen Ziele. lines=2
+32 7200 206 18	text=Nes 2011 (HUNT Fitness Age) lines=1
+32 7220 313 46	text=VO₂peak-Modell ohne Belastungstest aus einer norwegischen Kohorte; eine Wearable-VO₂max-Schätzung addiert eigenen Fehler. lines=3
+32 7283 237 18	text=Leong 2015 (Grip Strength, PURE) lines=1
+32 7303 313 30	text=Griffkraft sagt auf Bevölkerungsebene Verläufe voraus; Gerät und Haltung verändern die Zahl. lines=2
+32 7349 232 18	text=ATS 2002 (Six-Minute Walk Test) lines=1
+32 7369 313 30	text=Klinikprotokoll auf ebener 30-m-Strecke; eine Telefon-Schätzung ist nicht der standardisierte Test. lines=2
+32 7415 197 18	text=Studenski 2011 (Gait Speed) lines=1
+32 7435 313 46	text=Gepoolte Kohortenanalyse bei älteren Erwachsenen; Gehgeschwindigkeit ist ein Bevölkerungsmarker, kein individuelles Urteil. lines=3
+32 7530 338 18	text=Weiterlesen lines=1
+32 7572 309 18	text=Deine Gesundheitswerte im Zusammenspiel lines=1
+32 7632 202 18	text=Was dir dein Ruhepuls verrät lines=1
+32 7692 285 18	text=Herzfrequenzvariabilität, ohne den Hype lines=1
+32 7752 242 18	text=Deine Blutdruckwerte richtig lesen lines=1
+32 7812 313 38	text=Warum Regelmäßigkeit beim Schlaf mehr zählt als die Dauer lines=2
+32 7872 283 18	text=Atemfrequenz: das leiseste Vitalzeichen lines=1
+32 7932 313 38	text=Was die Blutsauerstoffsättigung verrät (und was nicht) lines=2
+32 7992 264 18	text=Deine Ausgangstemperatur als Signal lines=1
+32 8052 231 18	text=Blutzucker, über Diabetes hinaus lines=1
+32 8112 313 38	text=VO₂max: der Fitnesswert, der mit einem längeren Leben verknüpft ist lines=2
+32 8172 313 38	text=Mehr als die Waage: Gewicht, BMI und Körperzusammensetzung lines=2
+32 8232 313 38	text=Die Stimmung als Gesundheitssignal erfassen lines=2
+32 8292 289 18	text=Der Menstruationszyklus als Vitalzeichen lines=1
+32 8352 257 18	text=Wie Wearables dich wirklich messen lines=1
+32 8412 176 18	text=Lies Trends, nicht Zahlen lines=1
+32 8472 240 18	text=Schritte und alltägliche Bewegung lines=1
+32 8532 231 18	text=Koffein, Alkohol und deine Werte lines=1
+32 8592 185 18	text=Hydration und dein Körper lines=1
+32 8652 142 18	text=Stress und Erholung lines=1
+16 8728 370 62	text=Allgemeine Informationen aus veröffentlichten Leitlinien und Studien, keine ärztliche Beurteilung deiner Person. Referenzbereiche sind Richtwerte; dein Labor, deine Ärztin oder dein Arzt und deine Vorgeschichte gehen vor. lines=4
+116 74 170 20	text=Medizinische Quellen lines=1
+# koreanLight
+0 0 402 874	id=sources.hub role=other
+32 144 338 22	role=staticText label=HealthLog의 계산 방법 heading=True
+32 186 338 44	id=sources.hub.method.sources.method.correlations role=button actionable=True
+32 186 338 44	role=staticText label=내 데이터 속 관계
+32 246 338 44	id=sources.hub.method.sources.method.healthScore role=button actionable=True
+32 246 338 44	role=staticText label=건강 점수
+32 294 338 109	role=staticText label=건강 점수는 HealthLog가 자체적으로 만든 0~100 사이의 종합 점수로, 혈압, 혈당, 활동, 수면, 허리둘레, 마음 건강, 체력, 혈중 지질 등 최대 8개 항목으로 구성돼요. 각 항목은 최근 값을 아래에 나온 참고 구간과 비교해요. 데이터가 부족한 항목은 빼고 나머지 가중치를 다시 조정해요. 참고용 요약이며, 임상 위험 점수가 아니고 건강 결과로 검증된 것도 아니에요.
+32 419 338 44	id=sources.hub.method.sources.method.derivedScores role=button actionable=True
+32 419 338 44	role=staticText label=준비도, 회복, 체력 나이
+32 479 338 44	id=sources.hub.method.sources.method.rangeBands role=button actionable=True
+32 479 338 44	role=staticText label=“범위 내”와 목표 구간
+32 539 338 44	id=sources.hub.method.sources.method.metricExplainer role=button actionable=True
+32 539 338 44	role=staticText label=지표 설명
+32 599 338 44	id=sources.hub.method.sources.method.bpClassification role=button actionable=True
+32 599 338 44	role=staticText label=혈압 분류
+32 659 338 44	id=sources.hub.method.sources.method.pulsePressureMAP role=button actionable=True
+32 659 338 44	role=staticText label=맥압과 평균 동맥압
+32 719 338 44	id=sources.hub.method.sources.method.bmi role=button actionable=True
+32 719 338 44	role=staticText label=BMI와 허리둘레
+32 779 338 44	id=sources.hub.method.sources.method.healthStatus role=button actionable=True
+32 779 338 44	role=staticText label=이탈과 지속적 변화
+32 839 338 44	id=sources.hub.method.sources.method.sleepRhythm role=button actionable=True
+32 839 338 44	role=staticText label=수면 부채, 크로노타입, 사회적 시차
+32 899 338 44	id=sources.hub.method.sources.method.breathing role=button actionable=True
+32 899 338 44	role=staticText label=호흡 장애
+32 959 338 44	id=sources.hub.method.sources.method.ecgRhythm role=button actionable=True
+32 959 338 44	role=staticText label=ECG와 리듬 알림
+32 1019 338 44	id=sources.hub.method.sources.method.medicationCompliance role=button actionable=True
+32 1019 338 44	role=staticText label=복약 순응도
+32 1079 338 44	id=sources.hub.method.sources.method.glp1PK role=button actionable=True
+32 1079 338 44	role=staticText label=추정 약물 농도
+32 1139 338 44	id=sources.hub.method.sources.method.titration role=button actionable=True
+32 1139 338 44	role=staticText label=용량 조절 일정
+32 1199 338 44	id=sources.hub.method.sources.method.injectionRotation role=button actionable=True
+32 1199 338 44	role=staticText label=주사 부위 순환
+32 1259 338 44	id=sources.hub.method.sources.method.glucoseTargets role=button actionable=True
+32 1259 338 44	role=staticText label=혈당 목표
+32 1319 338 44	id=sources.hub.method.sources.method.labBiomarker role=button actionable=True
+32 1319 338 44	role=staticText label=검사 결과 설명
+32 1379 338 44	id=sources.hub.method.sources.method.labReferenceRanges role=button actionable=True
+32 1379 338 44	role=staticText label=미리 채워진 참고 범위
+32 1439 338 44	id=sources.hub.method.sources.method.mentalHealth role=button actionable=True
+32 1439 338 44	role=staticText label=마음 건강 설문
+32 1499 338 44	id=sources.hub.method.sources.method.personalRecords role=button actionable=True
+32 1499 338 44	role=staticText label=개인 기록의 비교 범위
+32 1559 338 44	id=sources.hub.method.sources.method.nutrition role=button actionable=True
+32 1559 338 44	role=staticText label=영양소 참고값
+32 1619 338 44	id=sources.hub.method.sources.method.cycle role=button actionable=True
+32 1619 338 44	role=staticText label=생리 주기 단계와 예측
+32 1679 338 44	id=sources.hub.method.sources.method.mood role=button actionable=True
+32 1679 338 44	role=staticText label=기분과 요인
+32 1739 338 44	id=sources.hub.method.sources.method.illnessRecovery role=button actionable=True
+32 1739 338 44	role=staticText label=아픈 날 기록과 회복
+32 1799 338 44	id=sources.hub.method.sources.method.aiAssistant role=button actionable=True
+32 1799 338 44	role=staticText label=어시스턴트, 브리핑, 평가
+32 1859 338 44	id=sources.hub.method.sources.method.vorsorge role=button actionable=True
+32 1859 338 44	role=staticText label=건강검진
+32 1919 338 44	id=sources.hub.method.sources.method.seizures role=button actionable=True
+32 1919 338 44	role=staticText label=발작 일지
+16 1987 370 2214	id=sources.hub.group.guidelines role=other
+32 2003 338 22	role=staticText label=임상 가이드라인 heading=True
+32 2050 338 54	id=sources.ref.esh-2023 role=button label=출처 열기 value=ESH 2023 actionable=True
+32 2120 338 44	id=sources.ref.who-2020-physical-activity role=button label=출처 열기 value=WHO 2020 Physical Activity actionable=True
+32 2180 338 44	id=sources.ref.bts-2017-emergency-oxygen role=button label=출처 열기 value=BTS 2017 Emergency Oxygen actionable=True
+32 2240 338 54	id=sources.ref.nice-ng115 role=button label=출처 열기 value=NICE NG115 actionable=True
+32 2310 338 54	id=sources.ref.ada-2024-standards-of-care role=button label=출처 열기 value=ADA 2024 Standards of Care actionable=True
+32 2380 338 44	id=sources.ref.ispad-2022 role=button label=출처 열기 value=ISPAD 2022 actionable=True
+32 2440 338 44	id=sources.ref.aasm-2015-adult-sleep-duration role=button label=출처 열기 value=AASM 2015 Adult Sleep Duration actionable=True
+32 2500 338 54	id=sources.ref.acc/aha-2017 role=button label=출처 열기 value=ACC/AHA 2017 actionable=True
+32 2570 338 70	id=sources.ref.esc-2024 role=button label=출처 열기 value=ESC 2024 actionable=True
+32 2656 338 54	id=sources.ref.esc/esh-2018 role=button label=출처 열기 value=ESC/ESH 2018 actionable=True
+32 2726 338 54	id=sources.ref.rcp-news2-2017 role=button label=출처 열기 value=RCP NEWS2 2017 actionable=True
+32 2796 338 54	id=sources.ref.acog-co-651-2015 role=button label=출처 열기 value=ACOG CO 651 2015 actionable=True
+32 2866 338 44	id=sources.ref.cdc-2024-sleep role=button label=출처 열기 value=CDC 2024 Sleep actionable=True
+32 2926 338 70	id=sources.ref.who-2000-bmi role=button label=출처 열기 value=WHO 2000 BMI actionable=True
+32 3012 338 54	id=sources.ref.who/idf-2006 role=button label=출처 열기 value=WHO/IDF 2006 actionable=True
+32 3082 338 54	id=sources.ref.esc/naspe-hrv-standards-1996 role=button label=출처 열기 value=ESC/NASPE HRV Standards 1996 actionable=True
+32 3152 338 54	id=sources.ref.esc/eas-2019-dyslipidaemias role=button label=출처 열기 value=ESC/EAS 2019 Dyslipidaemias actionable=True
+32 3222 338 54	id=sources.ref.eas-2022-lipoprotein(a)-consensus role=button label=출처 열기 value=EAS 2022 Lipoprotein(a) Consensus actionable=True
+32 3292 338 54	id=sources.ref.kdigo-2012-ckd role=button label=출처 열기 value=KDIGO 2012 CKD actionable=True
+32 3362 338 54	id=sources.ref.hirshkowitz-2015-(nsf-sleep-duration) role=button label=출처 열기 value=Hirshkowitz 2015 (NSF Sleep Duration) actionable=True
+32 3432 338 54	id=sources.ref.who-2020-ferritin-guideline role=button label=출처 열기 value=WHO 2020 Ferritin Guideline actionable=True
+32 3502 338 54	id=sources.ref.endocrine-society-2011-(vitamin-d) role=button label=출처 열기 value=Endocrine Society 2011 (Vitamin D) actionable=True
+32 3572 338 54	id=sources.ref.ata-2014-hypothyroidism role=button label=출처 열기 value=ATA 2014 Hypothyroidism actionable=True
+32 3642 338 54	id=sources.ref.aha/cdc-2003-(hs-crp) role=button label=출처 열기 value=AHA/CDC 2003 (hs-CRP) actionable=True
+32 3712 338 54	id=sources.ref.who-2024-haemoglobin-cut-offs role=button label=출처 열기 value=WHO 2024 Haemoglobin Cut-offs actionable=True
+32 3782 338 54	id=sources.ref.who-2011-waist-circumference role=button label=출처 열기 value=WHO 2011 Waist Circumference actionable=True
+32 3852 338 54	id=sources.ref.who-2018-environmental-noise-guidelines role=button label=출처 열기 value=WHO 2018 Environmental Noise Guidelines actionable=True
+32 3922 338 54	id=sources.ref.trinka-2015-(ilae-status-epilepticus) role=button label=출처 열기 value=Trinka 2015 (ILAE Status Epilepticus) actionable=True
+32 3992 338 54	id=sources.ref.nice-ng217 role=button label=출처 열기 value=NICE NG217 actionable=True
+32 4062 338 54	id=sources.ref.beniczky-2025-(ilae-seizure-classification) role=button label=출처 열기 value=Beniczky 2025 (ILAE Seizure Classification) actionable=True
+32 4132 338 54	id=sources.ref.cdc-seizure-first-aid role=button label=출처 열기 value=CDC Seizure First Aid actionable=True
+16 4218 370 522	id=sources.hub.group.ranges role=other
+32 4234 338 22	role=staticText label=참고 범위 및 검사 heading=True
+32 4280 338 54	id=sources.ref.ace-body-fat-standards role=button label=출처 열기 value=ACE Body-Fat Standards actionable=True
+32 4350 338 54	id=sources.ref.vat-imaging-literature role=button label=출처 열기 value=VAT imaging literature actionable=True
+32 4420 338 54	id=sources.ref.matthews-1985-(homa) role=button label=출처 열기 value=Matthews 1985 (HOMA) actionable=True
+32 4490 338 74	id=sources.ref.harris-&-von-schacky-2004-(omega-3-index) role=button label=출처 열기 value=Harris & von Schacky 2004 (Omega-3 Index) actionable=True
+32 4580 338 54	id=sources.ref.efsa-dietary-reference-values role=button label=출처 열기 value=EFSA Dietary Reference Values actionable=True
+32 4650 338 74	id=sources.ref.abim-laboratory-test-reference-ranges role=button label=출처 열기 value=ABIM Laboratory Test Reference Ranges actionable=True
+16 4756 370 342	id=sources.hub.group.questionnaires role=other
+32 4772 338 22	role=staticText label=설문지 heading=True
+32 4818 338 54	id=sources.ref.kroenke-2001-(phq-9) role=button label=출처 열기 value=Kroenke 2001 (PHQ-9) actionable=True
+32 4888 338 54	id=sources.ref.spitzer-2006-(gad-7) role=button label=출처 열기 value=Spitzer 2006 (GAD-7) actionable=True
+32 4958 338 54	id=sources.ref.topp-2015-(who-5) role=button label=출처 열기 value=Topp 2015 (WHO-5) actionable=True
+32 5028 338 54	id=sources.ref.espie-2014-(sleep-condition-indicator) role=button label=출처 열기 value=Espie 2014 (Sleep Condition Indicator) actionable=True
+16 5114 370 132	id=sources.hub.group.pharmacology role=other
+32 5130 338 22	role=staticText label=약리학 heading=True
+32 5177 338 54	id=sources.ref.frid-2016-(injection-technique,-fitter) role=button label=출처 열기 value=Frid 2016 (Injection Technique, FITTER) actionable=True
+16 5263 370 342	id=sources.hub.group.methods role=other
+32 5279 338 22	role=staticText label=통계 방법 heading=True
+32 5325 338 54	id=sources.ref.phillips-sci-rep-2017 role=button label=출처 열기 value=Phillips Sci Rep 2017 actionable=True
+32 5395 338 54	id=sources.ref.benjamini-&-hochberg-1995 role=button label=출처 열기 value=Benjamini & Hochberg 1995 actionable=True
+32 5465 338 54	id=sources.ref.roenneberg-2003-(mctq) role=button label=출처 열기 value=Roenneberg 2003 (MCTQ) actionable=True
+32 5535 338 54	id=sources.ref.wittmann-2006-(social-jetlag) role=button label=출처 열기 value=Wittmann 2006 (Social Jetlag) actionable=True
+16 5621 370 452	id=sources.hub.group.devices role=other
+32 5637 338 22	role=staticText label=기기 문서 heading=True
+32 5683 338 54	id=sources.ref.fda-2024-pulse-oximeter-review role=button label=출처 열기 value=FDA 2024 Pulse Oximeter Review actionable=True
+32 5753 338 54	id=sources.ref.apple-support:-ecg-app role=button label=출처 열기 value=Apple Support: ECG app actionable=True
+32 5823 338 74	id=sources.ref.apple-support:-irregular-rhythm-notification role=button label=출처 열기 value=Apple Support: Irregular rhythm notification actionable=True
+32 5913 338 54	id=sources.ref.apple-support:-walking-steadiness role=button label=출처 열기 value=Apple Support: Walking Steadiness actionable=True
+32 5983 338 74	id=sources.ref.apple-support:-sleep-apnea-notifications role=button label=출처 열기 value=Apple Support: Sleep apnea notifications actionable=True
+16 6089 370 1194	id=sources.hub.group.other role=other
+32 6105 338 22	role=staticText label=인구 데이터 및 생리학 heading=True
+32 6152 338 54	id=sources.ref.saint-maurice-jama-2020 role=button label=출처 열기 value=Saint-Maurice JAMA 2020 actionable=True
+32 6222 338 54	id=sources.ref.watson-1980-tbw-formula role=button label=출처 열기 value=Watson 1980 TBW formula actionable=True
+32 6292 338 44	id=sources.ref.icrp-89-reference-man role=button label=출처 열기 value=ICRP 89 Reference Man actionable=True
+32 6352 338 70	id=sources.ref.aha-2024-heart-rate role=button label=출처 열기 value=AHA 2024 Heart Rate actionable=True
+32 6438 338 70	id=sources.ref.statpearls-pulse-oximetry role=button label=출처 열기 value=StatPearls Pulse Oximetry actionable=True
+32 6524 338 54	id=sources.ref.statpearls-pulse-pressure role=button label=출처 열기 value=StatPearls Pulse Pressure actionable=True
+32 6594 338 54	id=sources.ref.statpearls-mean-arterial-pressure role=button label=출처 열기 value=StatPearls Mean Arterial Pressure actionable=True
+32 6664 338 54	id=sources.ref.j-gen-intern-med-2019 role=button label=출처 열기 value=J Gen Intern Med 2019 actionable=True
+32 6734 338 54	id=sources.ref.american-lung-association role=button label=출처 열기 value=American Lung Association actionable=True
+32 6804 338 54	id=sources.ref.wilcox-bmj-2000 role=button label=출처 열기 value=Wilcox BMJ 2000 actionable=True
+32 6874 338 44	id=sources.ref.tudor-locke-2011-(steps) role=button label=출처 열기 value=Tudor-Locke 2011 (Steps) actionable=True
+32 6934 338 54	id=sources.ref.cdc-nhanes role=button label=출처 열기 value=CDC NHANES actionable=True
+32 7004 338 54	id=sources.ref.nes-2011-(hunt-fitness-age) role=button label=출처 열기 value=Nes 2011 (HUNT Fitness Age) actionable=True
+32 7074 338 54	id=sources.ref.leong-2015-(grip-strength,-pure) role=button label=출처 열기 value=Leong 2015 (Grip Strength, PURE) actionable=True
+32 7144 338 54	id=sources.ref.ats-2002-(six-minute-walk-test) role=button label=출처 열기 value=ATS 2002 (Six-Minute Walk Test) actionable=True
+32 7214 338 54	id=sources.ref.studenski-2011-(gait-speed) role=button label=출처 열기 value=Studenski 2011 (Gait Speed) actionable=True
+32 7316 338 22	role=staticText label=더 읽을거리 heading=True
+32 7362 338 44	id=sources.ref.서로-연결된-내-건강-지표 role=button label=출처 열기 value=서로 연결된 내 건강 지표 actionable=True
+32 7422 338 44	id=sources.ref.안정-시-심박수가-알려-주는-것 role=button label=출처 열기 value=안정 시 심박수가 알려 주는 것 actionable=True
+32 7482 338 44	id=sources.ref.과장-없이-보는-심박변이도 role=button label=출처 열기 value=과장 없이 보는 심박변이도 actionable=True
+32 7542 338 44	id=sources.ref.혈압-수치-읽는-법 role=button label=출처 열기 value=혈압 수치 읽는 법 actionable=True
+32 7602 338 44	id=sources.ref.수면-시간보다-수면-규칙성이-중요한-이유 role=button label=출처 열기 value=수면 시간보다 수면 규칙성이 중요한 이유 actionable=True
+32 7662 338 44	id=sources.ref.호흡수:-가장-조용한-활력-징후 role=button label=출처 열기 value=호흡수: 가장 조용한 활력 징후 actionable=True
+32 7722 338 44	id=sources.ref.혈중-산소가-알려-주는-것-(그리고-알려-주지-않는-것) role=button label=출처 열기 value=혈중 산소가 알려 주는 것 (그리고 알려 주지 않는 것) actionable=True
+32 7782 338 44	id=sources.ref.신호로서의-기초-체온 role=button label=출처 열기 value=신호로서의 기초 체온 actionable=True
+32 7842 338 44	id=sources.ref.당뇨병-너머의-혈당 role=button label=출처 열기 value=당뇨병 너머의 혈당 actionable=True
+32 7902 338 44	id=sources.ref.vo₂max:-더-긴-수명과-연관된-체력-지표 role=button label=출처 열기 value=VO₂max: 더 긴 수명과 연관된 체력 지표 actionable=True
+32 7962 338 44	id=sources.ref.체중계-너머:-체중,-bmi,-체성분 role=button label=출처 열기 value=체중계 너머: 체중, BMI, 체성분 actionable=True
+32 8022 338 44	id=sources.ref.건강-신호로서-기분-기록하기 role=button label=출처 열기 value=건강 신호로서 기분 기록하기 actionable=True
+32 8082 338 44	id=sources.ref.활력-징후로서의-생리-주기 role=button label=출처 열기 value=활력 징후로서의 생리 주기 actionable=True
+32 8142 338 44	id=sources.ref.웨어러블은-실제로-어떻게-측정할까 role=button label=출처 열기 value=웨어러블은 실제로 어떻게 측정할까 actionable=True
+32 8202 338 44	id=sources.ref.숫자가-아니라-추세를-읽으세요 role=button label=출처 열기 value=숫자가 아니라 추세를 읽으세요 actionable=True
+32 8262 338 44	id=sources.ref.걸음-수와-일상-움직임 role=button label=출처 열기 value=걸음 수와 일상 움직임 actionable=True
+32 8322 338 44	id=sources.ref.카페인,-알코올과-내-측정값 role=button label=출처 열기 value=카페인, 알코올과 내 측정값 actionable=True
+32 8382 338 44	id=sources.ref.수분-섭취와-우리-몸 role=button label=출처 열기 value=수분 섭취와 우리 몸 actionable=True
+32 8442 338 44	id=sources.ref.스트레스와-회복 role=button label=출처 열기 value=스트레스와 회복 actionable=True
+16 8518 370 50	role=staticText label=발표된 가이드라인과 연구에 기반한 일반 정보이며, 나에 대한 의학적 평가가 아니에요. 참고 범위는 참고용 값이에요. 검사 기관, 의사, 개인 병력이 우선이에요.
+168 72 67 25	role=staticText label=의학 출처 heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+32 144 338 22	text=HealthLog의 계산 방법 lines=1
+32 197 109 22	text=내 데이터 속 관계 lines=1
+32 257 59 22	text=건강 점수 lines=1
+32 294 338 109	text=건강 점수는 HealthLog가 자체적으로 만든 0~100 사이의 종합 점수로, 혈압, 혈당, 활동, 수면, 허리둘레, 마음 건강, 체력, 혈중 지질 등 최대 8개 항목으로 구성돼요. 각 항목은 최근 값을 아래에 나온 참고 구간과 비교해요. 데이터가 부족한 항목은 빼고 나머지 가중치를 다시 조정해요. 참고용 요약이며, 임상 위험 점수가 아니고 건강 결과로 검증된 것도 아니에요. lines=6
+32 430 145 22	text=준비도, 회복, 체력 나이 lines=1
+32 490 137 22	text=“범위 내”와 목표 구간 lines=1
+32 550 59 22	text=지표 설명 lines=1
+32 610 59 22	text=혈압 분류 lines=1
+32 670 118 22	text=맥압과 평균 동맥압 lines=1
+32 730 100 22	text=BMI와 허리둘레 lines=1
+32 790 118 22	text=이탈과 지속적 변화 lines=1
+32 850 218 22	text=수면 부채, 크로노타입, 사회적 시차 lines=1
+32 910 59 22	text=호흡 장애 lines=1
+32 970 108 22	text=ECG와 리듬 알림 lines=1
+32 1030 73 22	text=복약 순응도 lines=1
+32 1090 91 22	text=추정 약물 농도 lines=1
+32 1150 91 22	text=용량 조절 일정 lines=1
+32 1210 91 22	text=주사 부위 순환 lines=1
+32 1270 59 22	text=혈당 목표 lines=1
+32 1330 91 22	text=검사 결과 설명 lines=1
+32 1390 136 22	text=미리 채워진 참고 범위 lines=1
+32 1450 91 22	text=마음 건강 설문 lines=1
+32 1510 136 22	text=개인 기록의 비교 범위 lines=1
+32 1570 87 22	text=영양소 참고값 lines=1
+32 1630 136 22	text=생리 주기 단계와 예측 lines=1
+32 1690 73 22	text=기분과 요인 lines=1
+32 1750 122 22	text=아픈 날 기록과 회복 lines=1
+32 1810 155 22	text=어시스턴트, 브리핑, 평가 lines=1
+32 1870 55 22	text=건강검진 lines=1
+32 1930 59 22	text=발작 일지 lines=1
+32 2003 338 22	text=임상 가이드라인 lines=1
+32 2050 70 18	text=ESH 2023 lines=1
+32 2070 313 34	text=고혈압 전용 가이드라인이에요. 2023년부터는 ESC 공동 문서가 아니에요. lines=2
+32 2120 198 18	text=WHO 2020 Physical Activity lines=1
+32 2140 283 18	text=걸음 수 할당량이 아니라 주당 활동 시간(분)을 제시해요. lines=1
+32 2180 206 18	text=BTS 2017 Emergency Oxygen lines=1
+32 2200 311 18	text=병원 응급 상황 기준이며, 일반 소비자 모니터링용이 아니에요. lines=1
+32 2240 82 18	text=NICE NG115 lines=1
+118 2243 32 14	text=2018 lines=1
+32 2260 313 34	text=COPD 중심이에요. “의료진에게 연락” 하한선으로만 유용해요. lines=2
+32 2310 204 18	text=ADA 2024 Standards of Care lines=1
+32 2330 313 34	text=공복 80~130, 식후 < 180 mg/dL이에요. 성인 취침 전 목표는 발표된 것이 없어요. lines=2
+32 2380 84 18	text=ISPAD 2022 lines=1
+32 2400 279 18	text=소아 1형 당뇨 기준이며, 성인에서는 검증되지 않았어요. lines=1
+32 2440 230 18	text=AASM 2015 Adult Sleep Duration lines=1
+32 2460 298 18	text=성인 목표는 ≥ 7 h예요. 고령자는 조금 덜 필요할 수 있어요. lines=1
+32 2500 105 18	text=ACC/AHA 2017 lines=1
+32 2520 313 34	text=미국 가이드라인으로, 130~139/80~89를 1단계로 분류해요. ESH 기본 분류보다 엄격하며 비교용으로 표시돼요. lines=2
+32 2570 70 18	text=ESC 2024 lines=1
+32 2590 313 50	text=유럽 가이드라인으로, 120~139/70~89의 “상승” 구간과 치료 목표 120~129를 추가해요. 맥락 정보이며 앱에 적용된 분류가 아니에요. lines=3
+32 2656 101 18	text=ESC/ESH 2018 lines=1
+32 2676 313 34	text=cf-PWV > 10 m/s가 임상 기준이에요. 일반 소비자용 혈관 나이 추정치는 대리 지표예요. lines=2
+32 2726 124 18	text=RCP NEWS2 2017 lines=1
+32 2746 313 34	text=병원 악화 점수예요. ≥ 25/min 기준은 임상 맥락이며, 자가 모니터링 경보가 아니에요. lines=2
+32 2796 134 18	text=ACOG CO 651 2015 lines=1
+32 2816 313 34	text=생리 주기를 활력 징후로 봐요. 정확한 진료 기준은 최신 ACOG 지침으로 확인해야 해요. lines=2
+32 2866 117 18	text=CDC 2024 Sleep lines=1
+32 2886 300 18	text=일반 수면 위생 지침이에요. 필요한 수면은 사람마다 달라요. lines=1
+32 2926 110 18	text=WHO 2000 BMI lines=1
+32 2946 313 50	text=인구 집단 선별 지표이며 진단이 아니에요. 아시아인은 더 낮은 기준값에서 위험이 높아지고, BMI는 근육과 지방을 구분하지 못해요. lines=3
+32 3012 106 18	text=WHO/IDF 2006 lines=1
+32 3032 313 34	text=공복혈당장애 하한을 110 mg/dL로 정해요. 당뇨 기준(≥ 126)은 ADA와 같아요. lines=2
+32 3082 231 18	text=ESC/NASPE HRV Standards 1996 lines=1
+32 3102 313 34	text=임상 24시간 SDNN 기준값은 웨어러블 기기의 야간 RMSSD와 바꿔 쓸 수 없어요. 의미 있는 것은 개인 추세뿐이에요. lines=2
+32 3152 211 18	text=ESC/EAS 2019 Dyslipidaemias lines=1
+32 3172 313 34	text=LDL 목표는 개인의 심혈관 위험에 따라 달라요. 미리 채워진 ≤ 116 mg/dL은 저위험군 목표예요. lines=2
+32 3222 254 18	text=EAS 2022 Lipoprotein(a) Consensus lines=1
+32 3242 313 34	text=Lp(a)는 대부분 유전적으로 결정돼요. 125 nmol/L 선은 위험 증가를 뜻하며 치료 기준이 아니에요. lines=2
+32 3292 120 18	text=KDIGO 2012 CKD lines=1
+32 3312 313 34	text=eGFR 분류는 3개월 이상 지속되는지와 맥락을 함께 봐야 해요. 한 번의 값은 진단이 아니에요. lines=2
+32 3362 271 18	text=Hirshkowitz 2015 (NSF Sleep Duration) lines=1
+32 3382 313 34	text=전문가 합의: 18~64세 성인은 7~9 h, 65세 이상은 7~8 h를 권장해요. lines=2
+32 3432 202 18	text=WHO 2020 Ferritin Guideline lines=1
+32 3452 313 34	text=페리틴 기준은 염증에 따라 달라져요. CRP, 트랜스페린 포화도와 함께 해석하세요. lines=2
+32 3502 245 18	text=Endocrine Society 2011 (Vitamin D) lines=1
+32 3522 313 34	text=충분 기준을 ≥ 30 ng/mL로 정해요. 다른 기관은 20 ng/mL로 정해요. 범위가 실제로 서로 달라요. lines=2
+32 3572 181 18	text=ATA 2014 Hypothyroidism lines=1
+32 3592 313 34	text=TSH 참고 구간은 검사 기관과 나이에 따라 달라요. 0.4~4 mIU/L가 흔한 성인 범위예요. lines=2
+32 3642 178 18	text=AHA/CDC 2003 (hs-CRP) lines=1
+32 3662 313 34	text=hs-CRP < 1은 낮음, 1~3은 보통, > 3 mg/L는 심혈관 위험 높음이에요(급성 감염이 아닐 때만). lines=2
+32 3712 237 18	text=WHO 2024 Haemoglobin Cut-offs lines=1
+32 3732 313 34	text=빈혈 기준은 성별, 나이, 임신 여부에 따라 달라요. 고도와 흡연에 따른 보정이 적용돼요. lines=2
+32 3782 223 18	text=WHO 2011 Waist Circumference lines=1
+32 3802 313 34	text=허리둘레 기준은 성별과 인구 집단에 따라 달라요. 줄자는 항상 같은 위치에 대야 해요. lines=2
+32 3852 301 18	text=WHO 2018 Environmental Noise Guidelines lines=1
+32 3872 313 34	text=환경 소음 건강 지침이에요. 휴대폰의 노출 추정치는 참고용일 뿐이에요. lines=2
+32 3922 257 18	text=Trinka 2015 (ILAE Status Epilepticus) lines=1
+32 3942 313 34	text=발작을 언제 뇌전증지속상태로 치료하는지(t1)를 정의해요. 내 응급 계획을 대신하지는 않아요. lines=2
+32 3992 85 18	text=NICE NG217 lines=1
+121 3995 32 14	text=2022 lines=1
+32 4012 313 34	text=영국 지침이에요. 평소 지속 시간에 2분을 더하는 기준은 경련성 발작에 적용돼요. lines=2
+32 4062 307 18	text=Beniczky 2025 (ILAE Seizure Classification) lines=1
+32 4082 313 34	text=발작 유형 분류예요. 분류는 HealthLog가 아니라 의료진이 해요. lines=2
+32 4132 152 18	text=CDC Seizure First Aid lines=1
+188 4135 32 14	text=2024 lines=1
+32 4152 313 34	text=일반 응급처치 안내예요. 5분 기준은 따로 정한 계획이 없을 때 적용돼요. lines=2
+32 4234 338 22	text=참고 범위 및 검사 lines=1
+32 4280 173 18	text=ACE Body-Fat Standards lines=1
+209 4283 32 14	text=2009 lines=1
+32 4300 313 34	text=참고 분류예요. 임상 판단에는 DEXA나 수중 체중 측정을 사용해요. lines=2
+32 4350 155 18	text=VAT imaging literature lines=1
+191 4353 32 14	text=2025 lines=1
+32 4370 313 34	text=영상 검사의 cm² 기준이에요. 체중계의 “내장 지방 지수”는 단위가 없는 별개의 척도예요. lines=2
+32 4420 167 18	text=Matthews 1985 (HOMA) lines=1
+32 4440 313 34	text=공복 혈당과 인슐린으로 구한 모델 추정치예요. 검사 방법에 따라 다르며 보편적인 기준값이 없어요. lines=2
+32 4490 313 38	text=Harris & von Schacky 2004 (Omega-3 Index) lines=2
+32 4530 313 34	text=코호트 데이터에서 제안된 위험 구간(< 4 %, 4~8 %, > 8 %)이에요. 치료 목표가 아니에요. lines=2
+32 4580 220 18	text=EFSA Dietary Reference Values lines=1
+256 4583 32 14	text=2019 lines=1
+32 4600 313 34	text=건강한 유럽 성인의 참고값이에요. 임신, 질병, 약 복용 시에는 필요량이 달라요. lines=2
+32 4650 277 38	text=ABIM Laboratory Test Reference Ranges lines=2
+313 4653 32 14	text=2026 lines=1
+32 4690 313 34	text=의사용 참고표(성인 구간)예요. 내 검사 기관이 인쇄한 구간이 항상 우선이에요. lines=2
+32 4772 338 22	text=설문지 lines=1
+32 4818 159 18	text=Kroenke 2001 (PHQ-9) lines=1
+32 4838 313 34	text=선별 도구예요. 중증도 구간 5/10/15/20은 임상 면담을 보조할 뿐 대신하지 않아요. lines=2
+32 4888 152 18	text=Spitzer 2006 (GAD-7) lines=1
+32 4908 313 34	text=선별 도구예요. 구간 5/10/15는 경도/중등도/중증 증상을 나타내며 진단이 아니에요. lines=2
+32 4958 140 18	text=Topp 2015 (WHO-5) lines=1
+32 4978 313 34	text=≤ 50점이면 웰빙이 낮아 살펴볼 만하다는 뜻이에요. 우울증 진단이 아니에요. lines=2
+32 5028 268 18	text=Espie 2014 (Sleep Condition Indicator) lines=1
+32 5048 313 34	text=온라인 표본에서 검증됐어요. ≤ 16점은 불면장애 가능성과 관련이 있었어요. lines=2
+32 5130 338 22	text=약리학 lines=1
+32 5177 275 18	text=Frid 2016 (Injection Technique, FITTER) lines=1
+32 5197 313 34	text=인슐린 중심의 권고예요. 부위 순환은 모든 피하 주사에 해당해요. lines=2
+32 5279 338 22	text=통계 방법 lines=1
+32 5325 144 18	text=Phillips Sci Rep 2017 lines=1
+32 5345 313 34	text=수면 규칙성 개념이에요. 보편적인 좋음/나쁨 기준이 없으니 개인 추세로 보세요. lines=2
+32 5395 192 18	text=Benjamini & Hochberg 1995 lines=1
+32 5415 313 34	text=표시된 쌍 가운데 거짓 발견의 기대 비율을 통제해요. 어떤 한 쌍이 확실하다는 뜻은 아니에요. lines=2
+32 5465 186 18	text=Roenneberg 2003 (MCTQ) lines=1
+32 5485 313 34	text=설문 기반 크로노타입이에요. HealthLog는 같은 수면 중간 시각 공식을 기록된 수면에 적용해요. lines=2
+32 5535 214 18	text=Wittmann 2006 (Social Jetlag) lines=1
+32 5555 313 34	text=사회적 시차를 근무일과 쉬는 날의 수면 중간 시각 차이로 정의해요. 원인이 아니라 연관성이에요. lines=2
+32 5637 338 22	text=기기 문서 lines=1
+32 5683 235 18	text=FDA 2024 Pulse Oximeter Review lines=1
+32 5703 313 34	text=어두운 피부에서 과대 측정되는 현상을 기록하고 있어요. 정상에 가까운 값이 한 번 나왔다고 문제없다는 뜻은 아니에요. lines=2
+32 5753 171 18	text=Apple Support: ECG app lines=1
+207 5756 32 14	text=2024 lines=1
+32 5773 313 34	text=ECG 앱은 리듬만 분류해요. 심장마비나 혈전은 감지할 수 없어요. lines=2
+32 5823 277 38	text=Apple Support: Irregular rhythm notification lines=2
+313 5826 32 14	text=2024 lines=1
+32 5863 313 34	text=알림은 백그라운드에서 가끔 하는 확인이며, 지속적인 모니터링이 아니에요. lines=2
+32 5913 247 18	text=Apple Support: Walking Steadiness lines=1
+283 5916 32 14	text=2024 lines=1
+32 5933 313 34	text=iPhone을 지니고 다닐 때의 움직임 데이터로 추정해요. 임상 보행 분석이 아니에요. lines=2
+32 5983 277 38	text=Apple Support: Sleep apnea notifications lines=2
+313 5986 32 14	text=2024 lines=1
+32 6023 313 34	text=30일 밤 동안 중등도에서 중증 수면 무호흡의 징후를 표시해요. 수면 무호흡이 없다고 판단해 주지는 않아요. lines=2
+32 6105 338 22	text=인구 데이터 및 생리학 lines=1
+32 6152 187 18	text=Saint-Maurice JAMA 2020 lines=1
+32 6172 313 34	text=미국 성인 코호트, 관찰 연구예요. 하루 약 12,000보까지 이점이 계속 늘어나요. lines=2
+32 6222 186 18	text=Watson 1980 TBW formula lines=1
+32 6242 313 34	text=신체 계측으로 추정한 체수분량이에요. 예측값이며 측정값이 아니에요. lines=2
+32 6292 167 18	text=ICRP 89 Reference Man lines=1
+203 6295 32 14	text=2002 lines=1
+32 6312 233 18	text=이상화된 성인의 참고값이에요. 개인차가 커요. lines=1
+32 6352 152 18	text=AHA 2024 Heart Rate lines=1
+32 6372 313 50	text=일반 성인 구간은 60~100이에요. 훈련된 심장은 40~60일 수 있어요. 우려할 점은 숫자가 아니라 어지러움을 동반한 새로운 낮은 값이에요. lines=3
+32 6438 183 18	text=StatPearls Pulse Oximetry lines=1
+219 6441 32 14	text=2023 lines=1
+32 6458 313 50	text=실내 공기 기준 건강한 구간이에요. 일반 소비자용 광학 SpO₂의 정확도는 ±2~4 %이며, 낮은 값이 한 번 나온 것은 측정 오류인 경우가 많아요. lines=3
+32 6524 181 18	text=StatPearls Pulse Pressure lines=1
+217 6527 32 14	text=2023 lines=1
+32 6544 313 34	text=교육용 생리학 참고 자료예요. 맥압은 상담 계기일 뿐 진단이 아니에요. lines=2
+32 6594 238 18	text=StatPearls Mean Arterial Pressure lines=1
+274 6597 32 14	text=2023 lines=1
+32 6614 313 34	text=~60 mmHg 하한선은 급성기 치료의 관류 개념이며, 일반 소비자용 경보가 아니에요. lines=2
+32 6664 159 18	text=J Gen Intern Med 2019 lines=1
+32 6684 313 34	text=구강 기준 평균이에요. 측정 부위에 따라 최대 ~1 °C 차이가 나므로 비교하기 전에 측정 부위를 확인하세요. lines=2
+32 6734 192 18	text=American Lung Association lines=1
+228 6737 32 14	text=2024 lines=1
+32 6754 313 34	text=일반 성인 안정 시 구간이에요. 어린이는 더 높고, 활동, 발열, 감정에 따라 달라져요. lines=2
+32 6804 124 18	text=Wilcox BMJ 2000 lines=1
+32 6824 313 34	text=가임기 시기는 변동이 매우 커요. 달력 추정은 피임법이 아니에요. lines=2
+32 6874 179 18	text=Tudor-Locke 2011 (Steps) lines=1
+32 6894 300 18	text=만보계 연구에서 나온 성인 걸음 수 분류예요. 참고용이에요. lines=1
+32 6934 98 18	text=CDC NHANES lines=1
+134 6937 32 14	text=2020 lines=1
+32 6954 313 34	text=미국 인구 조사 데이터예요. 평균과 분포는 개인 목표가 아니에요. lines=2
+32 7004 206 18	text=Nes 2011 (HUNT Fitness Age) lines=1
+32 7024 313 34	text=노르웨이 코호트의 비운동 VO₂peak 모델이에요. 웨어러블 VO₂max 추정치에는 자체 오차가 더해져요. lines=2
+32 7074 237 18	text=Leong 2015 (Grip Strength, PURE) lines=1
+32 7094 313 34	text=악력은 인구 집단 수준에서 건강 결과를 예측해요. 측정 기기와 자세에 따라 수치가 달라져요. lines=2
+32 7144 232 18	text=ATS 2002 (Six-Minute Walk Test) lines=1
+32 7164 313 34	text=평평한 30 m 코스에서 하는 진료 프로토콜이에요. 휴대폰 추정치는 표준화된 검사가 아니에요. lines=2
+32 7214 197 18	text=Studenski 2011 (Gait Speed) lines=1
+32 7234 313 34	text=고령자 대상 통합 코호트 분석이에요. 보행 속도는 인구 집단 지표이며 개인에 대한 판정이 아니에요. lines=2
+32 7316 338 22	text=더 읽을거리 lines=1
+32 7362 154 22	text=서로 연결된 내 건강 지표 lines=1
+32 7422 186 22	text=안정 시 심박수가 알려 주는 것 lines=1
+32 7482 164 22	text=과장 없이 보는 심박변이도 lines=1
+32 7542 109 22	text=혈압 수치 읽는 법 lines=1
+32 7602 254 22	text=수면 시간보다 수면 규칙성이 중요한 이유 lines=1
+32 7662 186 22	text=호흡수: 가장 조용한 활력 징후 lines=1
+32 7722 313 42	text=혈중 산소가 알려 주는 것 (그리고 알려 주지 않는 것) lines=2
+32 7782 132 22	text=신호로서의 기초 체온 lines=1
+32 7842 118 22	text=당뇨병 너머의 혈당 lines=1
+32 7902 251 22	text=VO₂max: 더 긴 수명과 연관된 체력 지표 lines=1
+32 7962 194 22	text=체중계 너머: 체중, BMI, 체성분 lines=1
+32 8022 177 22	text=건강 신호로서 기분 기록하기 lines=1
+32 8082 164 22	text=활력 징후로서의 생리 주기 lines=1
+32 8142 219 22	text=웨어러블은 실제로 어떻게 측정할까 lines=1
+32 8202 191 22	text=숫자가 아니라 추세를 읽으세요 lines=1
+32 8262 136 22	text=걸음 수와 일상 움직임 lines=1
+32 8322 168 22	text=카페인, 알코올과 내 측정값 lines=1
+32 8382 122 22	text=수분 섭취와 우리 몸 lines=1
+32 8442 101 22	text=스트레스와 회복 lines=1
+16 8518 370 50	text=발표된 가이드라인과 연구에 기반한 일반 정보이며, 나에 대한 의학적 평가가 아니에요. 참고 범위는 참고용 값이에요. 검사 기관, 의사, 개인 병력이 우선이에요. lines=3
+168 72 67 25	text=의학 출처 lines=1

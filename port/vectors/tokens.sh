@@ -13,3 +13,4 @@ swiftc -swift-version 5 -o "$build/tokens" "$build/main.swift" "$build/heading.s
     "$ios/Tokens.swift" "$ios/Tokens+Charts.swift" "$ios/Tokens+Layout.swift" "$ios/Tokens+Surfaces.swift" \
     "$ios/HLLayout.swift" "$ios/HLTextRole.swift"
 "$build/tokens" > values/tokens.json
+python3 ../portmap.py --ios "$1" stamp values/tokens.json

@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -108,14 +109,14 @@ internal fun banners() {
     FeatureDisabledCard(reason = "Die KI-Auswertung ist auf diesem Server ausgeschaltet.")
     HLSectionHeader("Abgleich")
     val now = HLClock.now()
-    HLSyncStatusFooter(SyncStatusCaption.CaptionState.Preparing)
-    HLSyncStatusFooter(SyncStatusCaption.CaptionState.Syncing(pending = 0))
-    HLSyncStatusFooter(SyncStatusCaption.CaptionState.Syncing(pending = 3))
-    HLSyncStatusFooter(SyncStatusCaption.CaptionState.Queued(count = 2))
-    HLSyncStatusFooter(SyncStatusCaption.CaptionState.Transmitted)
-    HLSyncStatusFooter(SyncStatusCaption.CaptionState.LastSynced(now.minusSeconds(300)))
-    HLSyncStatusFooter(SyncStatusCaption.CaptionState.FailedSince(now.minusSeconds(100_000)))
-    HLSyncStatusFooter(SyncStatusCaption.CaptionState.Attention(SyncAttention.FailedWrites(2)))
+    SyncStatusCaption(SyncStatusCaption.CaptionState.Preparing, Modifier.padding(top = HLSpace.sm))
+    SyncStatusCaption(SyncStatusCaption.CaptionState.Syncing(pending = 0), Modifier.padding(top = HLSpace.sm))
+    SyncStatusCaption(SyncStatusCaption.CaptionState.Syncing(pending = 3), Modifier.padding(top = HLSpace.sm))
+    SyncStatusCaption(SyncStatusCaption.CaptionState.Queued(count = 2), Modifier.padding(top = HLSpace.sm))
+    SyncStatusCaption(SyncStatusCaption.CaptionState.Transmitted, Modifier.padding(top = HLSpace.sm))
+    SyncStatusCaption(SyncStatusCaption.CaptionState.LastSynced(now.minusSeconds(300)), Modifier.padding(top = HLSpace.sm))
+    SyncStatusCaption(SyncStatusCaption.CaptionState.FailedSince(now.minusSeconds(100_000)), Modifier.padding(top = HLSpace.sm))
+    SyncStatusCaption(SyncStatusCaption.CaptionState.Attention(SyncAttention.FailedWrites(2)), Modifier.padding(top = HLSpace.sm))
 }
 
 @Composable

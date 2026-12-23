@@ -1,6 +1,7 @@
 import json
 import pathlib
 import struct
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -8,6 +9,7 @@ import unittest
 PORT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(PORT))
 
+import accepted  # noqa: E402
 import examples  # noqa: E402
 import forbidden  # noqa: E402
 import portmap  # noqa: E402
@@ -52,8 +54,25 @@ class Source(unittest.TestCase):
         self.assertEqual(source.strip("val a = '\"' // c", kotlin=True), "val a = '\"' ")
         self.assertEqual(source.strip('val a = "${b["//"]}" // c', kotlin=True), 'val a = "${b["//"]}" ')
 
-    def lost(self, swift, kotlin, keys=("Take now", "learn.guide.sleep", "%lld left", "mood"), omitted=()):
-        return source.lost_facts(swift, kotlin, source.catalogue(keys), portmap.string_name, omitted)
+    def lost(self, swift, kotlin, keys=("Take now", "learn.guide.sleep", "%lld left", "mood"), omitted=(), views=()):
+        return source.lost_facts(swift, kotlin, source.catalogue(keys), portmap.string_name, omitted, views)
+
+    def test_two_of_three_is_a_loss(self):
+        swift = "A().sensoryFeedback(.success, trigger: a).sensoryFeedback(.selection, trigger: b)"
+        self.assertEqual(self.lost(swift, "performHapticFeedback(x)"), ["haptic 1 of 2"])
+        self.assertEqual(self.lost(swift, "performHapticFeedback(x); performHapticFeedback(y)"), [])
+
+    def test_sizes_count(self):
+        swift = 'VStack(spacing: 12) { }.frame(minHeight: 180).padding(.top, 4)'
+        self.assertEqual(self.lost(swift, "spacedBy(12.dp); heightIn(min = 180.dp); padding(top = 4.dp)"), [])
+        self.assertEqual(self.lost(swift, "spacedBy(12.dp); heightIn(min = 60.dp); padding(top = 4.dp)"), ["size 180"])
+
+    def test_every_block_of_the_app_counts(self):
+        views = source.view_names(["struct Footer: View { }", "struct Box<Content: View>: View { }", "extension View { func hlGlow() -> some View { self } }", "struct Row: Codable { }"])
+        self.assertEqual(views, {"Footer", "Box", "hlGlow"})
+        swift = "struct Page: View { var body: some View { Box { Footer(loading: true) }.hlGlow() } }\nextension Footer { }"
+        self.assertEqual(self.lost(swift, "", views=views), ["Box", "Footer", "hlGlow"])
+        self.assertEqual(self.lost(swift, "Box { Footer(true) }; Modifier.hlGlow()", views=views), [])
 
     def test_a_curve_needs_its_numbers(self):
         for swift, right, wrong in (
@@ -92,6 +111,8 @@ class PortMap(unittest.TestCase):
         self.addCleanup(folder.cleanup)
         self.root = pathlib.Path(folder.name)
         self.port, self.ios = self.root / "port", self.root / "ios"
+        self.main = self.root / "core/src/main/kotlin"
+        self.main.mkdir(parents=True)
         (self.ios / "HealthLog/Models").mkdir(parents=True)
         self.port.mkdir()
         self.swift = self.ios / "HealthLog/Models/Row.swift"
@@ -140,6 +161,10 @@ class PortMap(unittest.TestCase):
         self.swift.write_text(SWIFT.replace('"ad_hoc"', '"adhoc"'))
         portmap.acknowledge(self.ios, self.port)
         self.assertEqual(self.problems(), ["HealthLog/Models/Row.swift: changed since iOS 1.7.0, reference is iOS 1.7.2 (ported)"])
+        self.edit(status="deferred", note="later")
+        portmap.acknowledge(self.ios, self.port)
+        self.assertIn("deferred, but Row.kt exists", self.problems()[0])
+        self.edit(status="ported", note="")
         portmap.settle(self.ios, ["HealthLog/Models/Row.swift"], self.port, status="ported")
         self.assertEqual(self.problems(), [])
 
@@ -155,6 +180,70 @@ class PortMap(unittest.TestCase):
         kotlin.write_text(kotlin.read_text() + "// omitted: load: the server does it\n")
         self.assertEqual(self.problems(), [])
 
+    def test_a_file_that_exists_is_not_deferred(self):
+        self.edit(status="deferred", kotlin="Row.kt", note="comes later")
+        self.assertEqual(self.problems(), ["HealthLog/Models/Row.swift: deferred, but Row.kt exists; it is ported or adapter"])
+        self.edit(kotlin="Planned.kt")
+        self.assertEqual(self.problems(), [])
+
+    def test_a_kotlin_file_nobody_names(self):
+        self.edit(status="ported", kotlin="Row.kt")
+        (self.main / "Row.kt").write_text("")
+        (self.main / "Own.kt").write_text("")
+        first, second = self.problems()
+        self.assertIn("core/src/main/kotlin/Own.kt: no row names it; add it", first)
+        self.assertIn("core/src/main/kotlin/Row.kt: no row names it, but HealthLog/Models/Row.swift carries its name", second)
+        (self.port / "android-only.txt").write_text("core/src/main/**/Own.kt: only here\ncore/src/main/**/Gone.kt: gone\n")
+        self.assertIn("android-only.txt: core/src/main/**/Gone.kt matches no file", self.problems())
+        self.assertFalse([p for p in self.problems() if "Own.kt: no row" in p])
+
+    def test_inlined_excuses_the_name_and_nothing_else(self):
+        self.swift.write_text('struct Row { func load() { ask("/api/rows") } }')
+        self.edit(status="ported", kotlin="Row.kt", checksum="")
+        portmap.fill(self.ios, self.port)
+        kotlin = self.root / "Row.kt"
+        kotlin.write_text("class Row // omitted: load: later\n")
+        self.assertEqual(self.problems(), [])
+        kotlin.write_text("class Row // inlined: load: in the caller\n")
+        self.assertIn("ported without /api/rows", self.problems()[0])
+        kotlin.write_text('class Row { val path = "/api/rows" } // inlined: load: in the caller\n')
+        self.assertEqual(self.problems(), [])
+
+    def test_done_needs_a_change_or_a_reason(self):
+        def git(*command):
+            subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", "-c", "commit.gpgsign=false", "-C", str(self.root), *command], check=True, capture_output=True)
+
+        self.edit(status="ported", kotlin="Row.kt")
+        git("init", "-b", "main")
+        git("add", "-A")
+        git("commit", "-m", "before")
+        self.reference("1.7.2")
+        self.swift.write_text(SWIFT.replace('"ad_hoc"', '"adhoc"'))
+        path = "HealthLog/Models/Row.swift"
+        with self.assertRaises(SystemExit):
+            portmap.settle(self.ios, [path], self.port, status="ported", base="main")
+        # Written into the map by hand, the check against the base finds it.
+        portmap.settle(self.ios, [path], self.port, status="ported")
+        self.assertIn("settled for iOS 1.7.2, but its Kotlin files did not change", portmap.check(self.ios, self.port, base="main")[0])
+        self.edit(checksum="0" * 16)
+        portmap.settle(self.ios, [path], self.port, status="ported", base="main", unchanged="the raw value is not used")
+        self.assertEqual(portmap.check(self.ios, self.port, base="main"), [])
+        self.assertIn("iOS 1.7.2 needs no change here: the raw value is not used", portmap.read_rows(self.port)[path]["note"])
+
+    def test_values_of_another_release_are_stale(self):
+        values = self.port / "vectors/values"
+        values.mkdir(parents=True)
+        (values / "a.json").write_text("{}")
+        self.assertIn("computed from the source of iOS an unknown release", self.problems()[0])
+        portmap.stamp(self.ios, [str(values / "a.json")], self.port)
+        self.assertEqual(self.problems(), [])
+        (values / "a.json").write_text("[]")
+        self.assertIn("changed by hand", self.problems()[0])
+        portmap.stamp(self.ios, [str(values / "a.json")], self.port)
+        (self.ios / "HealthLog/Models/Other.swift").write_text("struct Other {}")
+        portmap.fill(self.ios, self.port)
+        self.assertIn("port/vectors/values/a.json: computed from the source of iOS 1.7.0", self.problems()[0])
+
     def test_a_reason_is_required(self):
         self.edit(status="dropped")
         self.assertIn("dropped without a reason", self.problems()[0])
@@ -167,6 +256,30 @@ class PortMap(unittest.TestCase):
     def test_string_names(self):
         names = json.loads((PORT / "vectors/values/string-names.json").read_text())
         self.assertEqual({key: portmap.string_name(key) for key in names}, names)
+
+
+class Accepted(unittest.TestCase):
+    def test_a_change_is_named_and_a_rounding_is_not(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = pathlib.Path(folder)
+            tree = root / "app/build/outputs/captures/list/germanLight.json"
+            tree.parent.mkdir(parents=True)
+
+            def capture(label, x):
+                frame = {"x": x, "y": 0, "width": 10, "height": 10}
+                tree.write_text(json.dumps({"elements": [{"id": "a", "label": label, "frame": frame}], "texts": []}))
+
+            capture("Take", 5)
+            self.assertEqual(accepted.check(root, root / "accepted"), ["list: nobody has accepted it"])
+            accepted.accept(root, root / "accepted")
+            capture("Take", 6.4)
+            self.assertEqual(accepted.check(root, root / "accepted"), [])
+            capture("Take", 9)
+            self.assertIn("~ id=a label=Take  5 0 10 10 -> 9 0 10 10", accepted.check(root, root / "accepted")[0])
+            capture("Skip", 5)
+            self.assertIn("+ id=a label=Skip", accepted.check(root, root / "accepted")[0])
+            tree.unlink()
+            self.assertEqual(accepted.check(root, root / "accepted"), ["list: accepted, but no longer captured"])
 
 
 class Forbidden(unittest.TestCase):

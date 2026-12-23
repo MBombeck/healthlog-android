@@ -16,10 +16,10 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.HealthLog"
         tools:targetApi="33">
-        <!-- As on iOS a turn or another window size lays the page out again and keeps what is open, such as the chart on the whole screen. -->
+        <!-- As on iOS a turn, another window size, dark at sunset, a larger text or another language draws the page again and keeps what is open and what was typed. -->
         <activity
             android:name=".app.MainActivity"
-            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|navigation"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|navigation|uiMode|fontScale|density|locale|layoutDirection|fontWeightAdjustment"
             android:exported="true"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>

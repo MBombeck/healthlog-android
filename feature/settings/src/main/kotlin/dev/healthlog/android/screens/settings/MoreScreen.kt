@@ -105,3 +105,4 @@ internal fun MoreScreen.isImagingAvailable(modules: Map<String, Boolean>?, featu
 
 // omitted: listsRow: a wide window moves rows into its side bar, there is none here
 // omitted: serverVersion: read in place
+// inlined: HLSettingsRow, hlMoreDestinations, hlTabHeaderListRow: MoreRow draws the rows, the shell hands the destinations to the stack, and the header stands in the page

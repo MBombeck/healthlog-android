@@ -116,14 +116,16 @@ private const val DISPLAY_SIZE = 20f
 
 /**
  * Letter spacing that makes a text as wide as San Francisco sets it, in parts
- * of the size. Measured over 1,800 texts of the app by port/fonts/measure.swift.
+ * of the size. Measured over 1,800 texts of the app by port/fonts/measure.swift,
+ * with AppKit: UIKit on the Mac spaces its texts for the smaller size it shows
+ * them at, which made every text here three to five percent too wide.
  */
 private object Tracking {
     private val text = mapOf(
-        Font.Weight.regular to listOf(9 to 0.0561f, 11 to 0.0415f, 12 to 0.0346f, 13 to 0.0273f, 14 to 0.0219f, 15 to 0.0161f, 16 to 0.0117f, 17 to 0.0058f, 19 to -0.0098f),
-        Font.Weight.medium to listOf(9 to 0.0628f, 11 to 0.0482f, 12 to 0.0413f, 13 to 0.0340f, 14 to 0.0286f, 15 to 0.0228f, 16 to 0.0184f, 17 to 0.0125f, 19 to -0.0030f),
-        Font.Weight.semibold to listOf(9 to 0.0663f, 11 to 0.0516f, 12 to 0.0448f, 13 to 0.0374f, 14 to 0.0321f, 15 to 0.0262f, 16 to 0.0218f, 17 to 0.0160f, 19 to 0.0007f),
-        Font.Weight.bold to listOf(9 to 0.0730f, 11 to 0.0584f, 12 to 0.0515f, 13 to 0.0442f, 14 to 0.0388f, 15 to 0.0330f, 16 to 0.0286f, 17 to 0.0227f, 19 to 0.0076f),
+        Font.Weight.regular to listOf(9 to 0.0317f, 11 to 0.0190f, 12 to 0.0131f, 13 to 0.0073f, 14 to 0.0024f, 15 to -0.0025f, 16 to -0.0064f, 17 to -0.0122f, 19 to -0.0157f),
+        Font.Weight.medium to listOf(9 to 0.0384f, 11 to 0.0257f, 12 to 0.0198f, 13 to 0.0140f, 14 to 0.0091f, 15 to 0.0042f, 16 to 0.0003f, 17 to -0.0056f, 19 to -0.0088f),
+        Font.Weight.semibold to listOf(9 to 0.0418f, 11 to 0.0291f, 12 to 0.0233f, 13 to 0.0174f, 14 to 0.0125f, 15 to 0.0077f, 16 to 0.0038f, 17 to -0.0021f, 19 to -0.0052f),
+        Font.Weight.bold to listOf(9 to 0.0486f, 11 to 0.0359f, 12 to 0.0300f, 13 to 0.0242f, 14 to 0.0193f, 15 to 0.0144f, 16 to 0.0105f, 17 to 0.0046f, 19 to 0.0017f),
     )
     private val display = mapOf(
         Font.Weight.regular to listOf(20 to 0.0087f, 22 to 0.0021f, 28 to -0.0006f, 34 to -0.0030f, 44 to -0.0059f),
@@ -131,7 +133,7 @@ private object Tracking {
         Font.Weight.semibold to listOf(20 to 0.0134f, 22 to 0.0079f, 28 to 0.0070f, 34 to 0.0046f, 44 to 0.0017f),
         Font.Weight.bold to listOf(20 to 0.0175f, 22 to 0.0127f, 28 to 0.0128f, 34 to 0.0104f, 44 to 0.0075f),
     )
-    private val rounded = listOf(11 to 0.1156f, 13 to 0.1020f, 15 to 0.0903f, 17 to 0.0790f, 19 to 0.0688f)
+    private val rounded = listOf(11 to 0.0800f, 13 to 0.0683f, 15 to 0.0585f, 17 to 0.0512f, 19 to 0.0483f)
     private val roundedDisplay = listOf(20 to 0.0587f, 22 to 0.0562f, 28 to 0.0533f, 34 to 0.0519f, 44 to 0.0489f)
     private val roundedFixed = listOf(11 to 0.0229f, 13 to 0.0112f, 15 to 0.0014f, 17 to -0.0059f, 19 to -0.0088f)
     private val roundedFixedDisplay = listOf(20 to 0.0026f, 22 to 0.0002f, 28 to -0.0027f, 34 to -0.0042f, 44 to -0.0071f)

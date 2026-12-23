@@ -39,34 +39,40 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.em
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.emptyFlow
 
 /** `Tab(_:systemImage:value:)`. [accessibilityLabel] is read instead of the title. */
 data class Tab<Value>(val title: String, val systemImage: String, val value: Value, val accessibilityLabel: String = title)
 
-/** The measures of the tab bar the system draws on iOS, read off docs/screenshots of the iOS repository. */
+/**
+ * The measures of the tab bar the system draws on iOS, read off docs/screenshots
+ * of the iOS repository. Those pictures show a phone of 440 points on 1206
+ * pixels: a point is 2.741 pixels there, see PORTING.md.
+ */
 object TabBarMetrics {
-    val height: Dp = 57.dp
+    val height: Dp = 62.dp
 
     /** From the bar to the sides and the lower edge of the screen. */
-    val margin: Dp = 19.dp
+    val margin: Dp = 21.dp
 
     /** From the edge of the bar to the capsule under the chosen tab. */
-    val inset: Dp = 4.dp
+    val inset: Dp = 4.4.dp
 
     /** How much of its width a capsule shares with the next one. */
-    val overlap: Dp = 7.25.dp
+    val overlap: Dp = 7.9.dp
+
+    internal val iconTop: Dp = 6.6.dp
+    internal val iconWidth: Dp = 30.6.dp
+    internal val iconHeight: Dp = 26.3.dp
+    internal val iconSize: Dp = 23.dp
+    internal val titleTop: Dp = 33.9.dp
 
     /** What a page leaves free above the lower edge of the screen. */
-    val safeArea: Dp = 83.dp
-
-    /** What stands under the glass, so a text below the bar no longer reads: the colour the bar has on the pictures. */
-    internal val backing: Color get() = if (HLAppearance.colorScheme == ColorScheme.dark) Color(hex = 0x35363A) else Color(hex = 0xF9F7F3)
+    val safeArea: Dp = height + margin
 
     /** The bar of a phone; it does not grow over a wide window. */
-    val maxWidth: Dp = 402.dp
+    val maxWidth: Dp = 440.dp
 }
 
 /** `TabView` as the phone shows it: the pages, and floating over them one bar of glass. */
@@ -98,7 +104,8 @@ private fun <Value> TabBar(tabs: List<Tab<Value>>, selection: Value, onSelect: (
             .fillMaxWidth()
             .height(TabBarMetrics.height)
             .hlGlassEffect(fallback = HLSurface.secondary)
-            .background(TabBarMetrics.backing.opacity(HLFloatingPeriodControl.backingOpacity), Capsule)
+            // What stands under the glass, so a text below the bar no longer reads.
+            .background(hlGlassSolid.opacity(HLFloatingPeriodControl.backingOpacity), Capsule)
             .padding(TabBarMetrics.inset),
     ) {
         val capsule = (maxWidth + TabBarMetrics.overlap * (tabs.size - 1)) / tabs.size
@@ -135,13 +142,12 @@ private fun <Value> TabBar(tabs: List<Tab<Value>>, selection: Value, onSelect: (
                     contentAlignment = Alignment.TopCenter,
                 ) {
                     // Neither grows with the text size, as on iOS.
-                    Box(Modifier.offset(y = 6.dp).size(28.dp, 24.dp), Alignment.Center) {
-                        Image(tab.systemImage, font = Font.system(21.dp, Font.Weight.medium), foregroundStyle = ink, filled = true)
+                    Box(Modifier.offset(y = TabBarMetrics.iconTop).size(TabBarMetrics.iconWidth, TabBarMetrics.iconHeight), Alignment.Center) {
+                        Image(tab.systemImage, font = Font.system(TabBarMetrics.iconSize, Font.Weight.medium), foregroundStyle = ink, filled = true)
                     }
-                    // Set without the letter spacing that small text has elsewhere.
                     BasicText(
-                        tab.title, Modifier.offset(y = 31.dp).clearAndSetSemantics {},
-                        Font.system(10.dp, Font.Weight.medium).textStyle().copy(color = ink, letterSpacing = 0.em), maxLines = 1,
+                        tab.title, Modifier.offset(y = TabBarMetrics.titleTop).clearAndSetSemantics {},
+                        Font.system(10.dp, Font.Weight.medium).textStyle().copy(color = ink), maxLines = 1,
                     )
                 }
             }

@@ -23,6 +23,7 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import dev.healthlog.android.util.DeviceLocale
 import dev.healthlog.android.util.LocaleFormats
 import dev.healthlog.android.util.timeIntervalSince
 import java.time.Instant
@@ -123,7 +124,7 @@ fun HLChart(
     plot: DrawScope.(HLChartProxy) -> Unit,
 ) {
     val typeSize = LocalDynamicTypeSize.current
-    val locale = LocalConfiguration.current.locales[0]
+    val locale = DeviceLocale.clock(LocalConfiguration.current.locales[0])
     val calendar = HLChartDateAxis.zoned(timeZone)
     val dateTicks = HLChartDateAxis.ticks(dates.start, dates.endInclusive, calendar)
     val format = HLChartDateAxis.step(dates.endInclusive.timeIntervalSince(dates.start)).format
@@ -329,4 +330,5 @@ fun HLScatterChart(
     }
 }
 
-// omitted: hlChartAxes, hlChartValueAxis, hlChartUnit: HLChart and HLScatterChart draw both axes and the unit
+// omitted: hlChartAxes, hlChartValueAxis: HLChart and HLScatterChart draw both axes and the unit
+// inlined: hlChartUnit: HLChart and HLScatterChart draw both axes and the unit

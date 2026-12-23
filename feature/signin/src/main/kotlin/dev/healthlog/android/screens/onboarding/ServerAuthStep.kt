@@ -266,7 +266,9 @@ private const val keyboardRises = 300L
 
 // omitted: prefilledInviteToken, inviteBanner, inviteAppliedChip, onboarding_registration_invite_invalid: an invite arrives over a link of the web, and Android opens an app only for addresses that stand in its manifest; every server is somebody's own
 // omitted: passkeyPrimaryCTA, passkeySupportedForHost: passkeys are used in the browser, on the server's own page
-// omitted: showsWebHandoff, formVisibility, scrollContent, webHandoffSection, emailSection, privacyLink, mfaSheetBinding, login: parts of the composables above
+// inlined: showsWebHandoff, formVisibility, scrollContent, mfaSheetBinding, login: parts of the composables above
+// omitted: onboarding_passkey_divideror, size 1: the line between the passkey and the password, with the passkey
+// inlined: webHandoffSection, emailSection, privacyLink: parts of the composables above
 // omitted: signInAnchor: `BringIntoViewRequester` in EmailSection
 
 /** The `@State` of `RegistrationSheet`. */

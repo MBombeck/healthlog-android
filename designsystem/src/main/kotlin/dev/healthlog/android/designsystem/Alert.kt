@@ -20,7 +20,6 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.compose.ui.window.DialogWindowProvider
 
@@ -41,7 +40,7 @@ fun Alert(title: String, isPresented: Boolean, onDismiss: () -> Unit, buttons: L
         buttons.firstOrNull { it.role == ButtonRole.cancel }?.action?.invoke()
         Unit
     }
-    Dialog(onDismissRequest = cancel, properties = DialogProperties(dismissOnClickOutside = false, usePlatformDefaultWidth = false)) {
+    SteadyDialog(onDismissRequest = cancel, properties = DialogProperties(dismissOnClickOutside = false, usePlatformDefaultWidth = false)) {
         val window = (LocalView.current.parent as? DialogWindowProvider)?.window
         SideEffect {
             window?.addFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND)

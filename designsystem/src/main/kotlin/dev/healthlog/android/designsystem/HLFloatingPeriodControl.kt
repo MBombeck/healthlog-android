@@ -65,6 +65,7 @@ fun <Option : HLRangeOption> HLFloatingPeriodControl(
     accessibilityLabelText: String = localizedString("Period"),
 ) {
     val compact = HLFloatingPeriodControl.isCompact(LocalDynamicTypeSize.current)
+    val haptics = LocalHapticFeedback.current
     val interactionSource = remember { MutableInteractionSource() }
     val surface = if (LocalAccessibilityReduceTransparency.current) {
         Modifier.background(HLSurface.secondary, Capsule)
@@ -83,7 +84,14 @@ fun <Option : HLRangeOption> HLFloatingPeriodControl(
     ) {
         if (compact) {
             Box(Modifier.heightIn(min = HLHitTarget.minimum), contentAlignment = Alignment.Center) {
-                MenuPicker(accessibilityLabelText, options, selection, onSelect, { it.rangeAccessibilityLabel })
+                MenuPicker(
+                    accessibilityLabelText, options, selection,
+                    {
+                        if (it != selection) haptics.performHapticFeedback(HapticFeedbackType.SegmentTick)
+                        onSelect(it)
+                    },
+                    { it.rangeAccessibilityLabel },
+                )
             }
         } else {
             HLGlassPeriodSegments(options, selection, onSelect)
@@ -171,7 +179,8 @@ fun <Option : HLRangeOption> HlPeriodBar(
     content: @Composable () -> Unit,
 ) {
     val density = LocalDensity.current
-    val navigation = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
+    // On a page of a tab it stands above the bar of the tabs, else above the handle of the system.
+    val below = maxOf(WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding(), LocalSafeAreaInsets.current.calculateBottomPadding())
     var barHeight by remember { mutableStateOf(0.dp) }
     HLSharedGlassScope {
         Box(modifier.fillMaxSize(), contentAlignment = Alignment.BottomCenter) {
@@ -181,7 +190,7 @@ fun <Option : HLRangeOption> HlPeriodBar(
                     options,
                     selection,
                     onSelect,
-                    Modifier.onSizeChanged { barHeight = with(density) { it.height.toDp() } - navigation }.padding(top = HLSpace.sm, bottom = navigation),
+                    Modifier.onSizeChanged { barHeight = with(density) { it.height.toDp() } - below }.padding(top = HLSpace.sm, bottom = below),
                     label,
                 )
             }

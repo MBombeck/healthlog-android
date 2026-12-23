@@ -54,3 +54,4 @@ fun HlHeaderCircle(modifier: Modifier = Modifier, content: @Composable () -> Uni
     val surface = if (LocalHlInHeaderActionGroup.current) modifier else modifier.hlGlassEffect(fallback = HLColor.backgroundEleva)
     Box(surface.size(side), contentAlignment = Alignment.Center) { content() }
 }
+// omitted: hlZoomSource, hlZoomTransition: a sheet rises from below, it does not grow out of the button

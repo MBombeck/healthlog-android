@@ -89,4 +89,4 @@ private class Comet(private val tint: Color, private val angle: Float) : ShaderB
     }
 }
 
-// omitted: HLBorderBeam: the modifier hlBorderBeam holds its state itself
+// inlined: HLBorderBeam: the modifier hlBorderBeam holds its state itself

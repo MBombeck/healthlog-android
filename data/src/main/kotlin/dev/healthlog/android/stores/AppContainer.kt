@@ -25,7 +25,10 @@ import dev.healthlog.android.repositories.OutboxReplaySessionGate
 import dev.healthlog.android.repositories.OutboxStore
 import dev.healthlog.android.repositories.SettingsRepository
 import dev.healthlog.android.repositories.SyncStateRepository
+import dev.healthlog.android.repositories.attachDeadLetterSink
+import dev.healthlog.android.repositories.attachDiscardSink
 import dev.healthlog.android.repositories.runOnce
+import dev.healthlog.android.repositories.setAlreadyTakenNotifier
 import dev.healthlog.android.services.APIClient
 import dev.healthlog.android.services.AuthService
 import dev.healthlog.android.services.AuthenticatedSessionLeaseRegistry
@@ -119,7 +122,12 @@ class AppContainer(
         api = api, outbox = outbox, swr = swr, ownDoseLedger = resolvedDoseLedger, capabilityDefaults = defaults,
     )
     val medicationTherapyLogRepo = MedicationTherapyLogRepository(api)
-    val metricInsightsRepo = MetricInsightsRepository(api = api, swr = swr)
+    val metricInsightsRepo = MetricInsightsRepository(
+        api = api,
+        consentGate = { statusFamilyConsent() },
+        swr = swr,
+        serverResolvesConsent = { statusFamilyConsent() },
+    )
     val bloodPressureTimeOfDayRepo = BloodPressureTimeOfDayRepository(api)
     val chartContextRepo = ChartContextRepository(api)
     val coachReadRepo = CoachReadRepository(api)
@@ -149,6 +157,8 @@ class AppContainer(
     val backendAvailability = BackendAvailability(authStore = authStore, hasServerAddress = environment.isServerConfigured)
     val appRouter = AppRouter()
     val undoCoordinator = UndoCoordinator()
+    val syncStateStore = SyncStateStore(syncStateRepo)
+    val alreadyTakenNotice = AlreadyTakenNoticeStore()
     val moduleGate = ModuleGate(moduleGateRepo)
     val medicationsStore = MedicationsStore(
         repo = medicationsRepo,
@@ -204,7 +214,13 @@ class AppContainer(
     fun start() {
         if (replayLoopTask != null) return
         backendAvailability.start(reachability)
+        syncStateStore.bindOutbox(outbox)
+        syncStateStore.bindRevalidations(swr)
         replayLoopTask = background.launch {
+            // The sinks before anything can be sent: a write that is given up is never gone without a word.
+            outboxReplay.attachDeadLetterSink { count -> withContext(Dispatchers.Main) { syncStateStore.noteDeadLettered(count) } }
+            outboxReplay.attachDiscardSink { notices -> withContext(Dispatchers.Main) { syncStateStore.noteDiscarded(notices) } }
+            outboxReplay.setAlreadyTakenNotifier { already -> withContext(Dispatchers.Main) { alreadyTakenNotice.show(already) } }
             reachability.setProbe {
                 val outcome = api.probeHealth()
                 serverHealth.record(outcome)
@@ -220,11 +236,20 @@ class AppContainer(
     /** One at a time, however many requests met the dead token. */
     private suspend fun attemptRefresh(): RefreshOutcome = refreshCoordinator.attemptRefresh()
 
+    /**
+     * `statusFamilyConsentGate`, from `AppContainer+ChartDetail.swift`: a server
+     * that reports what the account may do with AI resolves the consent itself.
+     * An older one leaves it to the app, and the app has no page yet where
+     * someone could agree. So it asks for nothing there.
+     */
+    private fun statusFamilyConsent(): Boolean = moduleGate.reportsAICapabilities
+
     /** The page of one kind. Every way to it goes through here. */
     fun makeChartDetailStore(kind: MetricKind): ChartDetailStore = ChartDetailStore(
         kind = kind,
         measurementsRepo = measurementsRepo,
         insightsRepo = metricInsightsRepo,
+        consentGate = ::statusFamilyConsent,
         heightCmProvider = { settingsStore.profile?.heightCm },
     )
 }

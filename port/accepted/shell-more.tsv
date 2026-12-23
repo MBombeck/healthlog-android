@@ -1,0 +1,268 @@
+# englishDark
+16 74 81 41	role=staticText label=More heading=True
+298 74 44 44	id=more.toolbar.share role=button label=Share with your doctor actionable=True
+342 74 44 44	id=more.toolbar.gear role=button label=Open Settings actionable=True
+16 142 370 15	role=staticText label=Health & care heading=True
+32 173 338 44	id=more.row.about_me role=button actionable=True
+32 173 338 44	role=staticText label=About me, Profile, conditions, allergies, family
+32 233 338 44	id=more.row.labs role=button actionable=True
+32 233 338 44	role=staticText label=Lab results, Blood panels, biomarkers
+32 293 338 44	id=more.row.illness role=button actionable=True
+32 293 338 44	role=staticText label=Illness, Illnesses, injuries, symptoms
+32 353 338 44	id=more.row.documents role=button actionable=True
+32 353 338 44	role=staticText label=Documents, Doctor's letters, reports, scans
+32 413 338 44	id=more.row.nutrition role=button actionable=True
+32 413 338 44	role=staticText label=Nutrition, Vitamins, minerals, water
+32 473 338 44	id=more.row.environment role=button actionable=True
+32 473 338 44	role=staticText label=Environment, Weather, location context
+32 533 338 44	id=more.row.mental_wellbeing role=button actionable=True
+32 533 338 44	role=staticText label=Mental wellbeing, PHQ-9, GAD-7, WHO-5, SCI
+32 593 338 44	id=more.row.vorsorge role=button actionable=True
+32 593 338 44	role=staticText label=Care, Check-up reminders, visits
+32 653 338 44	id=more.row.medical_sources role=button actionable=True
+32 653 338 44	role=staticText label=Medical sources, Guidelines, reference ranges, methods
+16 729 370 15	role=staticText label=Records & achievements heading=True
+32 761 338 44	id=more.row.timeline role=button actionable=True
+32 761 338 44	role=staticText label=Timeline, Conditions, medications and values over time
+32 821 338 44	id=more.row.achievements role=button actionable=True
+32 821 338 44	role=staticText label=Achievements, Badges, milestones
+32 881 338 44	id=more.row.workouts role=button actionable=True
+32 881 338 44	role=staticText label=Workouts, Workouts from Health Connect
+32 941 338 44	id=more.row.measurements role=button actionable=True
+32 941 338 44	role=staticText label=Measurements, Every reading, newest first
+25 795 77 53	id=house role=button label=Home actionable=True
+94 795 77 53	id=pills role=button label=Meds actionable=True
+163 795 77 53	id=plus.circle role=button label=Add measurement actionable=True
+231 795 77 53	id=sparkles role=button label=Insights actionable=True
+300 795 77 53	id=ellipsis role=button label=More actionable=True selected=True
+16 74 81 41	text=More
+16 74 81 41	text=More lines=1
+16 142 370 15	text=Health & care lines=1
+70 178 68 18	text=About me lines=1
+70 198 196 14	text=Profile, conditions, allergies, family lines=1
+70 238 78 18	text=Lab results lines=1
+70 258 143 14	text=Blood panels, biomarkers lines=1
+70 298 45 18	text=Illness lines=1
+70 318 161 14	text=Illnesses, injuries, symptoms lines=1
+70 358 80 18	text=Documents lines=1
+70 378 173 14	text=Doctor's letters, reports, scans lines=1
+70 418 61 18	text=Nutrition lines=1
+70 438 142 14	text=Vitamins, minerals, water lines=1
+70 478 88 18	text=Environment lines=1
+70 498 144 14	text=Weather, location context lines=1
+70 538 120 18	text=Mental wellbeing lines=1
+70 558 156 14	text=PHQ-9, GAD-7, WHO-5, SCI lines=1
+70 598 34 18	text=Care lines=1
+70 618 151 14	text=Check-up reminders, visits lines=1
+70 658 116 18	text=Medical sources lines=1
+70 678 218 14	text=Guidelines, reference ranges, methods lines=1
+16 729 370 15	text=Records & achievements lines=1
+70 766 60 18	text=Timeline lines=1
+70 786 256 14	text=Conditions, medications and values over time lines=1
+70 826 100 18	text=Achievements lines=1
+70 846 109 14	text=Badges, milestones lines=1
+70 886 67 18	text=Workouts lines=1
+70 906 174 14	text=Workouts from Health Connect lines=1
+70 946 105 18	text=Measurements lines=1
+70 966 151 14	text=Every reading, newest first lines=1
+# germanLargestFont
+16 74 99 49	role=staticText label=Mehr heading=True
+258 131 64 64	id=more.toolbar.share role=button label=Mit dem Arzt teilen actionable=True
+322 131 64 64	id=more.toolbar.gear role=button label=Einstellungen öffnen actionable=True
+16 219 370 30	role=staticText label=Gesundheit & Vorsorge heading=True
+32 265 338 146	id=more.row.about_me role=button actionable=True
+32 265 338 146	role=staticText label=Über mich, Profil, Vorerkrankungen, Allergien, Familie
+32 426 338 114	id=more.row.labs role=button actionable=True
+32 426 338 114	role=staticText label=Laborwerte, Blutbilder, Biomarker
+32 556 338 146	id=more.row.illness role=button actionable=True
+32 556 338 146	role=staticText label=Krankheit, Erkrankungen, Verletzungen, Symptome
+32 718 338 114	id=more.row.documents role=button actionable=True
+32 718 338 114	role=staticText label=Dokumente, Arztbriefe, Befunde, Scans
+32 847 338 146	id=more.row.nutrition role=button actionable=True
+32 847 338 146	role=staticText label=Ernährung, Vitamine, Mineralstoffe, Wasser
+32 1009 338 114	id=more.row.environment role=button actionable=True
+32 1009 338 114	role=staticText label=Umwelt, Wetter, Standortkontext
+32 1139 338 114	id=more.row.mental_wellbeing role=button actionable=True
+32 1139 338 114	role=staticText label=Seelisches Wohlbefinden, PHQ-9, GAD-7, WHO-5, SCI
+32 1268 338 146	id=more.row.vorsorge role=button actionable=True
+32 1268 338 146	role=staticText label=Vorsorge, Vorsorge-Erinnerungen, Termine
+32 1430 338 146	id=more.row.medical_sources role=button actionable=True
+32 1430 338 146	role=staticText label=Medizinische Quellen, Leitlinien, Referenzbereiche, Methoden
+16 1608 370 30	role=staticText label=Rekorde & Erfolge heading=True
+32 1653 338 146	id=more.row.timeline role=button actionable=True
+32 1653 338 146	role=staticText label=Zeitleiste, Erkrankungen, Medikamente und Werte im Verlauf
+32 1815 338 114	id=more.row.achievements role=button actionable=True
+32 1815 338 114	role=staticText label=Erfolge, Abzeichen, Meilensteine
+32 1945 338 146	id=more.row.workouts role=button actionable=True
+32 1945 338 146	role=staticText label=Trainings, Trainings aus Health Connect
+32 2106 338 146	id=more.row.measurements role=button actionable=True
+32 2106 338 146	role=staticText label=Messungen, Alle Messwerte, neueste zuerst
+25 795 77 53	id=house role=button label=Dashboard actionable=True
+94 795 77 53	id=pills role=button label=Medikamente actionable=True
+163 795 77 53	id=plus.circle role=button label=Messwert erfassen actionable=True
+231 795 77 53	id=sparkles role=button label=Insights actionable=True
+300 795 77 53	id=ellipsis role=button label=Mehr actionable=True selected=True
+16 74 99 49	text=Mehr
+16 74 99 49	text=Mehr lines=1
+16 219 370 30	text=Gesundheit & Vorsorge lines=1
+32 315 123 32	text=Über mich lines=1
+32 350 301 61	text=Profil, Vorerkrankungen, Allergien, Familie lines=2
+32 477 137 32	text=Laborwerte lines=1
+32 511 213 29	text=Blutbilder, Biomarker lines=1
+32 607 115 32	text=Krankheit lines=1
+32 641 301 61	text=Erkrankungen, Verletzungen, Symptome lines=2
+32 768 139 32	text=Dokumente lines=1
+32 803 275 29	text=Arztbriefe, Befunde, Scans lines=1
+32 898 124 32	text=Ernährung lines=1
+32 932 301 61	text=Vitamine, Mineralstoffe, Wasser lines=2
+32 1060 92 32	text=Umwelt lines=1
+32 1094 244 29	text=Wetter, Standortkontext lines=1
+32 1189 301 32	text=Seelisches Wohlbefinden lines=1
+32 1224 289 29	text=PHQ-9, GAD-7, WHO-5, SCI lines=1
+32 1319 108 32	text=Vorsorge lines=1
+32 1353 301 61	text=Vorsorge-Erinnerungen, Termine lines=2
+32 1481 256 32	text=Medizinische Quellen lines=1
+32 1515 307 61	text=Leitlinien, Referenzbereiche, Methoden lines=2
+16 1608 370 30	text=Rekorde & Erfolge lines=1
+32 1704 110 32	text=Zeitleiste lines=1
+32 1738 301 61	text=Erkrankungen, Medikamente und Werte im Verlauf lines=2
+32 1866 85 32	text=Erfolge lines=1
+32 1900 251 29	text=Abzeichen, Meilensteine lines=1
+32 1995 109 32	text=Trainings lines=1
+32 2030 301 61	text=Trainings aus Health Connect lines=2
+32 2157 140 32	text=Messungen lines=1
+32 2191 301 61	text=Alle Messwerte, neueste zuerst lines=2
+# germanLight
+16 74 81 41	role=staticText label=Mehr heading=True
+298 74 44 44	id=more.toolbar.share role=button label=Mit dem Arzt teilen actionable=True
+342 74 44 44	id=more.toolbar.gear role=button label=Einstellungen öffnen actionable=True
+16 142 370 15	role=staticText label=Gesundheit & Vorsorge heading=True
+32 173 338 44	id=more.row.about_me role=button actionable=True
+32 173 338 44	role=staticText label=Über mich, Profil, Vorerkrankungen, Allergien, Familie
+32 233 338 44	id=more.row.labs role=button actionable=True
+32 233 338 44	role=staticText label=Laborwerte, Blutbilder, Biomarker
+32 293 338 44	id=more.row.illness role=button actionable=True
+32 293 338 44	role=staticText label=Krankheit, Erkrankungen, Verletzungen, Symptome
+32 353 338 44	id=more.row.documents role=button actionable=True
+32 353 338 44	role=staticText label=Dokumente, Arztbriefe, Befunde, Scans
+32 413 338 44	id=more.row.nutrition role=button actionable=True
+32 413 338 44	role=staticText label=Ernährung, Vitamine, Mineralstoffe, Wasser
+32 473 338 44	id=more.row.environment role=button actionable=True
+32 473 338 44	role=staticText label=Umwelt, Wetter, Standortkontext
+32 533 338 44	id=more.row.mental_wellbeing role=button actionable=True
+32 533 338 44	role=staticText label=Seelisches Wohlbefinden, PHQ-9, GAD-7, WHO-5, SCI
+32 593 338 44	id=more.row.vorsorge role=button actionable=True
+32 593 338 44	role=staticText label=Vorsorge, Vorsorge-Erinnerungen, Termine
+32 653 338 44	id=more.row.medical_sources role=button actionable=True
+32 653 338 44	role=staticText label=Medizinische Quellen, Leitlinien, Referenzbereiche, Methoden
+16 729 370 15	role=staticText label=Rekorde & Erfolge heading=True
+32 761 338 50	id=more.row.timeline role=button actionable=True
+32 761 338 50	role=staticText label=Zeitleiste, Erkrankungen, Medikamente und Werte im Verlauf
+32 827 338 44	id=more.row.achievements role=button actionable=True
+32 827 338 44	role=staticText label=Erfolge, Abzeichen, Meilensteine
+32 887 338 44	id=more.row.workouts role=button actionable=True
+32 887 338 44	role=staticText label=Trainings, Trainings aus Health Connect
+32 947 338 44	id=more.row.measurements role=button actionable=True
+32 947 338 44	role=staticText label=Messungen, Alle Messwerte, neueste zuerst
+25 795 77 53	id=house role=button label=Dashboard actionable=True
+94 795 77 53	id=pills role=button label=Medikamente actionable=True
+163 795 77 53	id=plus.circle role=button label=Messwert erfassen actionable=True
+231 795 77 53	id=sparkles role=button label=Insights actionable=True
+300 795 77 53	id=ellipsis role=button label=Mehr actionable=True selected=True
+16 74 81 41	text=Mehr
+16 74 81 41	text=Mehr lines=1
+16 142 370 15	text=Gesundheit & Vorsorge lines=1
+70 178 73 18	text=Über mich lines=1
+70 198 236 14	text=Profil, Vorerkrankungen, Allergien, Familie lines=1
+70 238 81 18	text=Laborwerte lines=1
+70 258 117 14	text=Blutbilder, Biomarker lines=1
+70 298 68 18	text=Krankheit lines=1
+70 318 228 14	text=Erkrankungen, Verletzungen, Symptome lines=1
+70 358 81 18	text=Dokumente lines=1
+70 378 152 14	text=Arztbriefe, Befunde, Scans lines=1
+70 418 73 18	text=Ernährung lines=1
+70 438 178 14	text=Vitamine, Mineralstoffe, Wasser lines=1
+70 478 54 18	text=Umwelt lines=1
+70 498 133 14	text=Wetter, Standortkontext lines=1
+70 538 178 18	text=Seelisches Wohlbefinden lines=1
+70 558 156 14	text=PHQ-9, GAD-7, WHO-5, SCI lines=1
+70 598 64 18	text=Vorsorge lines=1
+70 618 185 14	text=Vorsorge-Erinnerungen, Termine lines=1
+70 658 151 18	text=Medizinische Quellen lines=1
+70 678 219 14	text=Leitlinien, Referenzbereiche, Methoden lines=1
+16 729 370 15	text=Rekorde & Erfolge lines=1
+70 761 65 18	text=Zeitleiste lines=1
+70 781 277 30	text=Erkrankungen, Medikamente und Werte im Verlauf lines=2
+70 832 51 18	text=Erfolge lines=1
+70 852 137 14	text=Abzeichen, Meilensteine lines=1
+70 892 65 18	text=Trainings lines=1
+70 912 167 14	text=Trainings aus Health Connect lines=1
+70 952 82 18	text=Messungen lines=1
+70 972 176 14	text=Alle Messwerte, neueste zuerst lines=1
+# koreanLight
+16 74 102 50	role=staticText label=더 보기 heading=True
+298 74 44 44	id=more.toolbar.share role=button label=의사와 공유 actionable=True
+342 74 44 44	id=more.toolbar.gear role=button label=설정 열기 actionable=True
+16 148 370 19	role=staticText label=건강 및 관리 heading=True
+32 182 338 44	id=more.row.about_me role=button actionable=True
+32 182 338 44	role=staticText label=나에 대해, 프로필, 질환, 알레르기, 가족력
+32 242 338 44	id=more.row.labs role=button actionable=True
+32 242 338 44	role=staticText label=검사 결과, 혈액 검사, 바이오마커
+32 302 338 44	id=more.row.illness role=button actionable=True
+32 302 338 44	role=staticText label=아픈 날, 질병, 부상, 증상
+32 362 338 44	id=more.row.documents role=button actionable=True
+32 362 338 44	role=staticText label=문서, 진료 소견서, 보고서, 영상 자료
+32 422 338 44	id=more.row.nutrition role=button actionable=True
+32 422 338 44	role=staticText label=영양, 비타민, 미네랄, 수분
+32 482 338 44	id=more.row.environment role=button actionable=True
+32 482 338 44	role=staticText label=환경, 날씨, 위치 정보
+32 542 338 44	id=more.row.mental_wellbeing role=button actionable=True
+32 542 338 44	role=staticText label=정신 건강, PHQ-9, GAD-7, WHO-5, SCI
+32 602 338 44	id=more.row.vorsorge role=button actionable=True
+32 602 338 44	role=staticText label=건강검진, 건강검진 알림, 진료
+32 662 338 44	id=more.row.medical_sources role=button actionable=True
+32 662 338 44	role=staticText label=의학 출처, 가이드라인, 참고 범위, 방법
+16 738 370 19	role=staticText label=기록 및 업적 heading=True
+32 773 338 44	id=more.row.timeline role=button actionable=True
+32 773 338 44	role=staticText label=타임라인, 질환, 약, 수치의 흐름
+32 833 338 44	id=more.row.achievements role=button actionable=True
+32 833 338 44	role=staticText label=업적, 배지, 마일스톤
+32 893 338 44	id=more.row.workouts role=button actionable=True
+32 893 338 44	role=staticText label=운동, Health Connect의 운동
+32 953 338 44	id=more.row.measurements role=button actionable=True
+32 953 338 44	role=staticText label=측정, 모든 측정값, 최신순
+25 795 77 53	id=house role=button label=홈 actionable=True
+94 795 77 53	id=pills role=button label=약 actionable=True
+163 795 77 53	id=plus.circle role=button label=측정값 추가 actionable=True
+231 795 77 53	id=sparkles role=button label=인사이트 actionable=True
+300 795 77 53	id=ellipsis role=button label=더 보기 actionable=True selected=True
+16 74 102 50	text=더 보기
+16 74 102 50	text=더 보기 lines=1
+16 148 370 19	text=건강 및 관리 lines=1
+70 183 59 22	text=나에 대해 lines=1
+70 207 155 18	text=프로필, 질환, 알레르기, 가족력 lines=1
+70 243 59 22	text=검사 결과 lines=1
+70 267 111 18	text=혈액 검사, 바이오마커 lines=1
+70 303 46 22	text=아픈 날 lines=1
+70 327 81 18	text=질병, 부상, 증상 lines=1
+70 363 28 22	text=문서 lines=1
+70 387 155 18	text=진료 소견서, 보고서, 영상 자료 lines=1
+70 423 28 22	text=영양 lines=1
+70 447 104 18	text=비타민, 미네랄, 수분 lines=1
+70 483 28 22	text=환경 lines=1
+70 507 78 18	text=날씨, 위치 정보 lines=1
+70 545 59 22	text=정신 건강 lines=1
+70 569 156 14	text=PHQ-9, GAD-7, WHO-5, SCI lines=1
+70 603 55 22	text=건강검진 lines=1
+70 627 100 18	text=건강검진 알림, 진료 lines=1
+70 663 59 22	text=의학 출처 lines=1
+70 687 141 18	text=가이드라인, 참고 범위, 방법 lines=1
+16 738 370 19	text=기록 및 업적 lines=1
+70 774 55 22	text=타임라인 lines=1
+70 798 107 18	text=질환, 약, 수치의 흐름 lines=1
+70 834 28 22	text=업적 lines=1
+70 858 74 18	text=배지, 마일스톤 lines=1
+70 894 28 22	text=운동 lines=1
+70 918 125 18	text=Health Connect의 운동 lines=1
+70 954 28 22	text=측정 lines=1
+70 978 100 18	text=모든 측정값, 최신순 lines=1

@@ -89,3 +89,4 @@ private fun ItemRow(item: MedicationInventoryItemDTO, unitsPerDose: Double) = HL
         )
     },
 )
+// omitted: HLLinkButton, HLRowButton: they open the editor of the supply, which comes with its package

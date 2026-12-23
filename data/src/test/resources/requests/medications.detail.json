@@ -643,7 +643,7 @@
     }
   ],
   "flow" : "medications.detail",
-  "moment" : "2026-12-23T12:07:27Z",
+  "moment" : "2026-12-23T18:00:00Z",
   "said" : [
     "1.5|mg|2026-12-01T00:00:00Z|2|2",
     "area-intake-mkshot-med-lisinopril-0|false|2026-12-23T07:00:00Z|2026-12-23T07:05:00Z",

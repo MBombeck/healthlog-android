@@ -1,0 +1,117 @@
+# englishDark
+16 128 235 41	id=insights.page.header.title.bloodPressure role=staticText label=Blood pressure heading=True
+342 128 44 44	id=insights.metric.info.bloodPressure role=button label=About Blood pressure actionable=True
+16 188 370 50	role=staticText label=No data yet
+16 254 370 44	id=insights.metric.advanced role=button label=Advanced value=Collapsed actionable=True
+16 314 370 86	id=insights.bpTimeOfDay role=other
+16 322 370 20	role=staticText label=By time of day heading=True
+32 366 338 18	id=insights.bpTimeOfDay.empty role=staticText label=No complete readings in this range.
+32 424 338 44	role=button actionable=True
+32 424 338 44	role=staticText label=Show all measurements, No entries
+45 788 312 44	id=hl.periodBar role=other label=Select time range
+45 788 52 44	role=button label=Day actionable=True
+97 788 52 44	role=button label=Week actionable=True
+149 788 52 44	role=button label=Month actionable=True selected=True
+201 788 52 44	role=button label=6 months actionable=True
+253 788 52 44	role=button label=Year actionable=True
+305 788 52 44	role=button label=All data actionable=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+16 128 235 41	text=Blood pressure
+16 128 235 41	text=Blood pressure lines=1
+32 204 338 18	text=No data yet lines=1
+155 267 73 18	text=Advanced lines=1
+16 322 370 20	text=By time of day lines=1
+32 366 338 18	text=No complete readings in this range. lines=1
+32 429 167 18	text=Show all measurements lines=1
+32 449 58 14	text=No entries lines=1
+66 801 11 18	text=D lines=1
+116 801 15 18	text=W lines=1
+168 801 14 18	text=M lines=1
+215 801 23 18	text=6M lines=1
+274 801 10 18	text=Y lines=1
+322 801 18 18	text=All lines=1
+# germanLargestFont
+16 128 184 49	id=insights.page.header.title.bloodPressure role=staticText label=Blutdruck heading=True
+322 185 64 64	id=insights.metric.info.bloodPressure role=button label=Info zu Blutdruck actionable=True
+16 265 370 64	role=staticText label=Noch keine Daten
+16 345 370 44	id=insights.metric.advanced role=button label=Erweitert value=Eingeklappt actionable=True
+16 405 370 187	id=insights.bpTimeOfDay role=other
+16 413 370 35	role=staticText label=Nach Tageszeit heading=True
+32 472 338 104	id=insights.bpTimeOfDay.empty role=staticText label=Keine vollständigen Messungen in diesem Zeitraum.
+32 616 338 99	role=button actionable=True
+32 616 338 99	role=staticText label=Alle Messungen anzeigen, Keine Einträge
+147 789 107 35	role=button label=Zeitraum value=Monat actionable=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+16 128 184 49	text=Blutdruck
+16 128 184 49	text=Blutdruck lines=1
+32 281 338 32	text=Noch keine Daten lines=1
+129 351 112 32	text=Erweitert lines=1
+16 413 370 35	text=Nach Tageszeit lines=1
+32 472 338 104	text=Keine vollständigen Messungen in diesem Zeitraum. lines=3
+32 616 301 68	text=Alle Messungen anzeigen lines=2
+32 687 149 29	text=Keine Einträge lines=1
+147 789 79 35	text=Monat lines=1
+# germanLight
+16 128 151 41	id=insights.page.header.title.bloodPressure role=staticText label=Blutdruck heading=True
+342 128 44 44	id=insights.metric.info.bloodPressure role=button label=Info zu Blutdruck actionable=True
+16 188 370 50	role=staticText label=Noch keine Daten
+16 254 370 44	id=insights.metric.advanced role=button label=Erweitert value=Eingeklappt actionable=True
+16 314 370 106	id=insights.bpTimeOfDay role=other
+16 322 370 20	role=staticText label=Nach Tageszeit heading=True
+32 366 338 38	id=insights.bpTimeOfDay.empty role=staticText label=Keine vollständigen Messungen in diesem Zeitraum.
+32 444 338 44	role=button actionable=True
+32 444 338 44	role=staticText label=Alle Messungen anzeigen, Keine Einträge
+45 788 312 44	id=hl.periodBar role=other label=Zeitraum auswählen
+45 788 52 44	role=button label=Tag actionable=True
+97 788 52 44	role=button label=Woche actionable=True
+149 788 52 44	role=button label=Monat actionable=True selected=True
+201 788 52 44	role=button label=6 Monate actionable=True
+253 788 52 44	role=button label=Jahr actionable=True
+305 788 52 44	role=button label=Alle Daten actionable=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+16 128 151 41	text=Blutdruck
+16 128 151 41	text=Blutdruck lines=1
+32 204 338 18	text=Noch keine Daten lines=1
+159 267 65 18	text=Erweitert lines=1
+16 322 370 20	text=Nach Tageszeit lines=1
+32 366 338 38	text=Keine vollständigen Messungen in diesem Zeitraum. lines=2
+32 449 181 18	text=Alle Messungen anzeigen lines=1
+32 469 81 14	text=Keine Einträge lines=1
+66 801 10 18	text=T lines=1
+116 801 15 18	text=W lines=1
+168 801 14 18	text=M lines=1
+215 801 23 18	text=6M lines=1
+275 801 9 18	text=J lines=1
+318 801 27 18	text=Alle lines=1
+# koreanLight
+16 128 63 50	id=insights.page.header.title.bloodPressure role=staticText label=혈압 heading=True
+342 128 44 44	id=insights.metric.info.bloodPressure role=button label=혈압 정보 actionable=True
+16 194 370 54	role=staticText label=아직 데이터가 없어요
+16 264 370 44	id=insights.metric.advanced role=button label=고급 value=접힘 actionable=True
+16 324 370 95	id=insights.bpTimeOfDay role=other
+16 332 370 25	role=staticText label=시간대별 heading=True
+32 380 338 22	id=insights.bpTimeOfDay.empty role=staticText label=이 기간에 완전한 측정값이 없어요.
+32 442 338 44	role=button actionable=True
+32 442 338 44	role=staticText label=모든 측정값 보기, 기록 없음
+45 788 312 44	id=hl.periodBar role=other label=기간 선택
+45 788 52 44	role=button label=일 actionable=True
+97 788 52 44	role=button label=주 actionable=True
+149 788 52 44	role=button label=월 actionable=True selected=True
+201 788 52 44	role=button label=6개월 actionable=True
+253 788 52 44	role=button label=연도 actionable=True
+305 788 52 44	role=button label=전체 데이터 actionable=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+16 128 63 50	text=혈압
+16 128 63 50	text=혈압 lines=1
+32 210 338 22	text=아직 데이터가 없어요 lines=1
+178 275 28 22	text=고급 lines=1
+16 332 370 25	text=시간대별 lines=1
+32 380 338 22	text=이 기간에 완전한 측정값이 없어요. lines=1
+32 443 105 22	text=모든 측정값 보기 lines=1
+32 467 48 18	text=기록 없음 lines=1
+64 799 14 22	text=일 lines=1
+116 801 15 18	text=W lines=1
+168 801 14 18	text=M lines=1
+215 801 23 18	text=6M lines=1
+272 799 14 22	text=년 lines=1
+317 799 28 22	text=전체 lines=1

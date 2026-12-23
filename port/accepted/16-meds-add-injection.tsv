@@ -1,0 +1,339 @@
+# englishDark
+32 -735 338 20	role=textField label=e.g. Ozempic actionable=True
+32 -675 338 20	role=textField label=e.g. 1.0 mg actionable=True
+16 -619 370 15	role=staticText label=Intake tracking heading=True
+32 -588 338 44	role=staticText label=Track intake
+309 -580 61 28	id=med.edit.trackIntake role=switch value=1 actionable=True
+16 -512 370 15	role=staticText label=Schedule heading=True
+32 -468 72 18	role=staticText label=How often
+277 -469 93 20	role=button label=How often value=Every day actionable=True
+16 -405 370 15	role=staticText label=Reminder times heading=True
+32 -368 88 34	role=button label=Time 1 value=8:00 AM actionable=True
+32 -313 338 44	role=button actionable=True
+32 -313 338 44	role=staticText label=Add time
+16 -237 370 15	role=staticText label=Course window heading=True
+32 -193 64 18	role=staticText label=Starts on
+242 -201 128 34	role=button label=Nov 30, 2026 actionable=True
+32 -138 338 28	role=switch label=No end date value=1 actionable=True
+16 -78 370 44	id=med.add.advanced role=button label=Advanced value=Expanded actionable=True
+32 3 65 18	role=staticText label=Category
+310 2 60 20	role=button label=Category value=Other actionable=True
+32 63 39 18	role=staticText label=Class
+293 62 77 20	role=button label=Class value=General actionable=True
+32 123 95 18	role=staticText label=Delivery form
+289 122 81 20	role=button label=Delivery form value=Injection actionable=True
+32 178 338 28	role=switch label=Track injection sites value=1 actionable=True
+32 238 338 28	role=switch label=Abdomen upper left value=1 actionable=True
+32 298 338 28	role=switch label=Abdomen upper right value=1 actionable=True
+32 358 338 28	role=switch label=Abdomen lower left value=1 actionable=True
+32 418 338 28	role=switch label=Abdomen lower right value=1 actionable=True
+32 478 338 28	role=switch label=Left thigh value=1 actionable=True
+32 538 338 28	role=switch label=Right thigh value=1 actionable=True
+32 598 338 28	role=switch label=Left upper arm value=1 actionable=True
+32 658 338 28	role=switch label=Right upper arm value=1 actionable=True
+32 723 102 18	role=staticText label=Doses per unit
+142 722 228 20	role=textField label=Doses per unit value=1001 actionable=True
+32 782 308 20	role=other label=Error: 1 to 1000 units per pack or container.
+32 830 338 44	id=med.form.unitsPerDose role=other
+32 843 102 18	role=staticText label=Units per dose
+347 842 23 20	role=button label=Units per dose value=1 actionable=True
+32 898 338 28	role=switch label=Notifications value=1 actionable=True
+32 958 338 28	role=switch label=Custom reminder grace value=0 actionable=True
+139 90 125 20	role=staticText label=Add medication heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Cancel actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=Add actionable=True
+32 -735 338 20	lines=1
+32 -735 338 20	text=e.g. Ozempic lines=1
+32 -675 338 20	lines=1
+32 -675 338 20	text=e.g. 1.0 mg lines=1
+16 -619 370 15	text=Intake tracking lines=1
+32 -575 86 18	text=Track intake lines=1
+16 -512 370 15	text=Schedule lines=1
+32 -468 72 18	text=How often lines=1
+277 -469 77 20	text=Every day lines=1
+16 -405 370 15	text=Reminder times lines=1
+44 -361 64 20	text=8:00 AM lines=1
+70 -300 63 18	text=Add time lines=1
+32 -304 0 0	text=Add time
+16 -237 370 15	text=Course window lines=1
+32 -193 64 18	text=Starts on lines=1
+254 -194 104 20	text=Nov 30, 2026 lines=1
+32 -133 86 18	text=No end date lines=1
+155 -65 73 18	text=Advanced lines=1
+32 3 65 18	text=Category lines=1
+310 2 43 20	text=Other lines=1
+32 63 39 18	text=Class lines=1
+293 62 60 20	text=General lines=1
+32 123 95 18	text=Delivery form lines=1
+289 122 65 20	text=Injection lines=1
+32 183 140 18	text=Track injection sites lines=1
+32 243 140 18	text=Abdomen upper left lines=1
+32 303 150 18	text=Abdomen upper right lines=1
+32 363 138 18	text=Abdomen lower left lines=1
+32 423 147 18	text=Abdomen lower right lines=1
+32 483 67 18	text=Left thigh lines=1
+32 543 76 18	text=Right thigh lines=1
+32 603 105 18	text=Left upper arm lines=1
+32 663 113 18	text=Right upper arm lines=1
+32 723 102 18	text=Doses per unit lines=1
+142 722 228 20	text=1001 lines=1
+61 782 279 20	text=1 to 1000 units per pack or container. lines=1
+32 843 102 18	text=Units per dose lines=1
+347 842 7 20	text=1 lines=1
+32 903 89 18	text=Notifications lines=1
+32 963 166 18	text=Custom reminder grace lines=1
+139 90 125 20	text=Add medication lines=1
+# germanLargestFont
+32 -1077 338 35	role=textField label=z. B. Ozempic actionable=True
+32 -996 338 35	role=textField label=z. B. 1,0 mg actionable=True
+16 -929 370 30	role=staticText label=Einnahme-Erfassung heading=True
+32 -883 338 44	role=staticText label=Einnahmen erfassen
+309 -875 61 28	id=med.edit.trackIntake role=switch value=1 actionable=True
+16 -807 370 30	role=staticText label=Zeitplan heading=True
+32 -756 85 32	role=staticText label=Wie oft
+252 -757 118 35	role=button label=Wie oft value=Täglich actionable=True
+16 -686 370 30	role=staticText label=Erinnerungszeiten heading=True
+32 -639 100 43	role=button label=Zeit 1 value=08:00 actionable=True
+32 -580 338 83	role=button actionable=True
+32 -580 338 83	role=staticText label=Zeit hinzufügen
+16 -465 370 30	role=staticText label=Behandlungszeitraum heading=True
+32 -419 136 32	role=staticText label=Beginnt am
+32 -383 200 43	role=button label=30. Nov. 2026 actionable=True
+32 -319 338 32	role=switch label=Kein Enddatum value=1 actionable=True
+16 -256 370 44	id=med.add.advanced role=button label=Erweitert value=Ausgeklappt actionable=True
+32 -188 116 32	role=staticText label=Kategorie
+32 -152 150 32	role=button label=Kategorie value=Sonstiges actionable=True
+32 -104 79 32	role=staticText label=Klasse
+32 -67 151 32	role=button label=Klasse value=Allgemein actionable=True
+32 -19 216 32	role=staticText label=Darreichungsform
+32 17 133 32	role=button label=Darreichungsform value=Injektion actionable=True
+32 66 338 68	role=switch label=Injektionsstellen erfassen value=1 actionable=True
+32 156 338 32	role=switch label=Bauch links oben value=1 actionable=True
+32 216 338 32	role=switch label=Bauch rechts oben value=1 actionable=True
+32 276 338 32	role=switch label=Bauch links unten value=1 actionable=True
+32 336 338 32	role=switch label=Bauch rechts unten value=1 actionable=True
+32 396 338 32	role=switch label=Oberschenkel links value=1 actionable=True
+32 456 338 32	role=switch label=Oberschenkel rechts value=1 actionable=True
+32 516 338 32	role=switch label=Oberarm links value=1 actionable=True
+32 576 338 32	role=switch label=Oberarm rechts value=1 actionable=True
+32 630 211 32	role=staticText label=Dosen pro Einheit
+32 666 338 35	role=textField label=Dosen pro Einheit value=1001 actionable=True
+32 717 338 72	role=other label=Fehler: 1 bis 1000 Einheiten pro Packung oder Behälter.
+32 805 338 69	id=med.form.unitsPerDose role=other
+32 805 230 32	role=staticText label=Einheiten pro Dosis
+32 842 39 32	role=button label=Einheiten pro Dosis value=1 actionable=True
+32 896 338 32	role=switch label=Mitteilungen value=1 actionable=True
+32 950 338 68	role=switch label=Eigene Erinnerungstoleranz value=0 actionable=True
+152 90 99 20	role=staticText label=Medikament heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=Hinzufügen actionable=True
+32 -1077 338 35	lines=1
+32 -1077 338 35	text=z. B. Ozempic lines=1
+32 -996 338 35	lines=1
+32 -996 338 35	text=z. B. 1,0 mg lines=1
+16 -929 370 30	text=Einnahme-Erfassung lines=1
+32 -877 243 32	text=Einnahmen erfassen lines=1
+16 -807 370 30	text=Zeitplan lines=1
+32 -756 85 32	text=Wie oft lines=1
+252 -757 90 35	text=Täglich lines=1
+16 -686 370 30	text=Erinnerungszeiten lines=1
+44 -635 76 35	text=08:00 lines=1
+32 -529 187 32	text=Zeit hinzufügen lines=1
+16 -465 370 30	text=Behandlungszeitraum lines=1
+32 -419 136 32	text=Beginnt am lines=1
+44 -379 176 35	text=30. Nov. 2026 lines=1
+32 -319 182 32	text=Kein Enddatum lines=1
+129 -250 112 32	text=Erweitert lines=1
+32 -188 116 32	text=Kategorie lines=1
+32 -152 122 32	text=Sonstiges lines=1
+32 -104 79 32	text=Klasse lines=1
+32 -67 123 32	text=Allgemein lines=1
+32 -19 216 32	text=Darreichungsform lines=1
+32 17 105 32	text=Injektion lines=1
+32 66 269 68	text=Injektionsstellen erfassen lines=2
+32 156 204 32	text=Bauch links oben lines=1
+32 216 224 32	text=Bauch rechts oben lines=1
+32 276 213 32	text=Bauch links unten lines=1
+32 336 233 32	text=Bauch rechts unten lines=1
+32 396 227 32	text=Oberschenkel links lines=1
+32 456 247 32	text=Oberschenkel rechts lines=1
+32 516 166 32	text=Oberarm links lines=1
+32 576 186 32	text=Oberarm rechts lines=1
+32 630 211 32	text=Dosen pro Einheit lines=1
+32 666 338 35	text=1001 lines=1
+76 717 294 72	text=1 bis 1000 Einheiten pro Packung oder Behälter. lines=2
+32 805 230 32	text=Einheiten pro Dosis lines=1
+32 842 11 32	text=1 lines=1
+32 896 149 32	text=Mitteilungen lines=1
+32 950 269 68	text=Eigene Erinnerungstoleranz lines=2
+152 90 99 20	text=Medikament lines=1
+# germanLight
+32 -735 338 20	role=textField label=z. B. Ozempic actionable=True
+32 -675 338 20	role=textField label=z. B. 1,0 mg actionable=True
+16 -619 370 15	role=staticText label=Einnahme-Erfassung heading=True
+32 -588 338 44	role=staticText label=Einnahmen erfassen
+309 -580 61 28	id=med.edit.trackIntake role=switch value=1 actionable=True
+16 -512 370 15	role=staticText label=Zeitplan heading=True
+32 -468 51 18	role=staticText label=Wie oft
+298 -469 72 20	role=button label=Wie oft value=Täglich actionable=True
+16 -405 370 15	role=staticText label=Erinnerungszeiten heading=True
+32 -368 70 34	role=button label=Zeit 1 value=08:00 actionable=True
+32 -313 338 44	role=button actionable=True
+32 -313 338 44	role=staticText label=Zeit hinzufügen
+16 -237 370 15	role=staticText label=Behandlungszeitraum heading=True
+32 -193 80 18	role=staticText label=Beginnt am
+238 -201 132 34	role=button label=30. Nov. 2026 actionable=True
+32 -138 338 28	role=switch label=Kein Enddatum value=1 actionable=True
+16 -78 370 44	id=med.add.advanced role=button label=Erweitert value=Ausgeklappt actionable=True
+32 3 69 18	role=staticText label=Kategorie
+278 2 92 20	role=button label=Kategorie value=Sonstiges actionable=True
+32 63 47 18	role=staticText label=Klasse
+278 62 92 20	role=button label=Klasse value=Allgemein actionable=True
+32 123 127 18	role=staticText label=Darreichungsform
+289 122 81 20	role=button label=Darreichungsform value=Injektion actionable=True
+32 178 338 28	role=switch label=Injektionsstellen erfassen value=1 actionable=True
+32 238 338 28	role=switch label=Bauch links oben value=1 actionable=True
+32 298 338 28	role=switch label=Bauch rechts oben value=1 actionable=True
+32 358 338 28	role=switch label=Bauch links unten value=1 actionable=True
+32 418 338 28	role=switch label=Bauch rechts unten value=1 actionable=True
+32 478 338 28	role=switch label=Oberschenkel links value=1 actionable=True
+32 538 338 28	role=switch label=Oberschenkel rechts value=1 actionable=True
+32 598 338 28	role=switch label=Oberarm links value=1 actionable=True
+32 658 338 28	role=switch label=Oberarm rechts value=1 actionable=True
+32 723 124 18	role=staticText label=Dosen pro Einheit
+164 722 206 20	role=textField label=Dosen pro Einheit value=1001 actionable=True
+32 771 338 42	role=other label=Fehler: 1 bis 1000 Einheiten pro Packung oder Behälter.
+32 830 338 44	id=med.form.unitsPerDose role=other
+32 843 135 18	role=staticText label=Einheiten pro Dosis
+347 842 23 20	role=button label=Einheiten pro Dosis value=1 actionable=True
+32 898 338 28	role=switch label=Mitteilungen value=1 actionable=True
+32 958 338 28	role=switch label=Eigene Erinnerungstoleranz value=0 actionable=True
+152 90 99 20	role=staticText label=Medikament heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=Hinzufügen actionable=True
+32 -735 338 20	lines=1
+32 -735 338 20	text=z. B. Ozempic lines=1
+32 -675 338 20	lines=1
+32 -675 338 20	text=z. B. 1,0 mg lines=1
+16 -619 370 15	text=Einnahme-Erfassung lines=1
+32 -575 144 18	text=Einnahmen erfassen lines=1
+16 -512 370 15	text=Zeitplan lines=1
+32 -468 51 18	text=Wie oft lines=1
+298 -469 56 20	text=Täglich lines=1
+16 -405 370 15	text=Erinnerungszeiten lines=1
+44 -361 46 20	text=08:00 lines=1
+70 -300 110 18	text=Zeit hinzufügen lines=1
+32 -304 0 0	text=Zeit hinzufügen
+16 -237 370 15	text=Behandlungszeitraum lines=1
+32 -193 80 18	text=Beginnt am lines=1
+250 -194 108 20	text=30. Nov. 2026 lines=1
+32 -133 106 18	text=Kein Enddatum lines=1
+159 -65 65 18	text=Erweitert lines=1
+32 3 69 18	text=Kategorie lines=1
+278 2 76 20	text=Sonstiges lines=1
+32 63 47 18	text=Klasse lines=1
+278 62 76 20	text=Allgemein lines=1
+32 123 127 18	text=Darreichungsform lines=1
+289 122 65 20	text=Injektion lines=1
+32 183 180 18	text=Injektionsstellen erfassen lines=1
+32 243 120 18	text=Bauch links oben lines=1
+32 303 132 18	text=Bauch rechts oben lines=1
+32 363 124 18	text=Bauch links unten lines=1
+32 423 136 18	text=Bauch rechts unten lines=1
+32 483 134 18	text=Oberschenkel links lines=1
+32 543 146 18	text=Oberschenkel rechts lines=1
+32 603 98 18	text=Oberarm links lines=1
+32 663 110 18	text=Oberarm rechts lines=1
+32 723 124 18	text=Dosen pro Einheit lines=1
+164 722 206 20	text=1001 lines=1
+61 771 309 42	text=1 bis 1000 Einheiten pro Packung oder Behälter. lines=2
+32 843 135 18	text=Einheiten pro Dosis lines=1
+347 842 7 20	text=1 lines=1
+32 903 88 18	text=Mitteilungen lines=1
+32 963 194 18	text=Eigene Erinnerungstoleranz lines=1
+152 90 99 20	text=Medikament lines=1
+# koreanLight
+32 -751 338 25	role=textField label=예: Ozempic actionable=True
+32 -690 338 25	role=textField label=예: 1.0 mg actionable=True
+16 -633 370 19	role=staticText label=복용 추적 heading=True
+32 -598 338 44	role=staticText label=복용 추적
+309 -590 61 28	id=med.edit.trackIntake role=switch value=1 actionable=True
+16 -522 370 19	role=staticText label=일정 heading=True
+32 -476 28 22	role=staticText label=빈도
+322 -478 48 25	role=button label=빈도 value=매일 actionable=True
+16 -411 370 19	role=staticText label=알림 시각 heading=True
+32 -372 95 34	role=button label=시각 1 value=오전 8:00 actionable=True
+32 -317 338 44	role=button actionable=True
+32 -317 338 44	role=staticText label=시각 추가
+16 -241 370 19	role=staticText label=복용 기간 heading=True
+32 -195 42 22	role=staticText label=시작일
+217 -201 153 34	role=button label=2026년 11월 30일 actionable=True
+32 -138 338 28	role=switch label=종료일 없음 value=1 actionable=True
+16 -78 370 44	id=med.add.advanced role=button label=고급 value=펼침 actionable=True
+32 1 28 22	role=staticText label=분류
+322 0 48 25	role=button label=분류 value=기타 actionable=True
+32 61 28 22	role=staticText label=등급
+322 60 48 25	role=button label=등급 value=일반 actionable=True
+32 121 59 22	role=staticText label=투여 형태
+322 120 48 25	role=button label=투여 형태 value=주사 actionable=True
+32 178 338 28	role=switch label=주사 부위 기록 value=1 actionable=True
+32 238 338 28	role=switch label=복부 왼쪽 위 value=1 actionable=True
+32 298 338 28	role=switch label=복부 오른쪽 위 value=1 actionable=True
+32 358 338 28	role=switch label=복부 왼쪽 아래 value=1 actionable=True
+32 418 338 28	role=switch label=복부 오른쪽 아래 value=1 actionable=True
+32 478 338 28	role=switch label=왼쪽 허벅지 value=1 actionable=True
+32 538 338 28	role=switch label=오른쪽 허벅지 value=1 actionable=True
+32 598 338 28	role=switch label=왼쪽 위팔 value=1 actionable=True
+32 658 338 28	role=switch label=오른쪽 위팔 value=1 actionable=True
+32 721 105 22	role=staticText label=단위당 투여 횟수
+145 722 225 20	role=textField label=단위당 투여 횟수 value=1001 actionable=True
+32 779 250 25	role=other label=오류: 포장 또는 용기당 1에서 1000개.
+32 830 338 44	id=med.form.unitsPerDose role=other
+32 841 101 22	role=staticText label=1회 복용 단위 수
+347 842 23 20	role=button label=1회 복용 단위 수 value=1 actionable=True
+32 898 338 28	role=switch label=알림 value=1 actionable=True
+32 958 338 28	role=switch label=알림 유예 시간 직접 설정 value=0 actionable=True
+175 88 51 25	role=staticText label=약 추가 heading=True
+16 78 44 44	id=hl.sheet.close role=button label=취소 actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=추가 actionable=True
+32 -751 338 25	lines=1
+32 -751 338 25	text=예: Ozempic lines=1
+32 -690 338 25	lines=1
+32 -690 338 25	text=예: 1.0 mg lines=1
+16 -633 370 19	text=복용 추적 lines=1
+32 -587 59 22	text=복용 추적 lines=1
+16 -522 370 19	text=일정 lines=1
+32 -476 28 22	text=빈도 lines=1
+322 -478 32 25	text=매일 lines=1
+16 -411 370 19	text=알림 시각 lines=1
+44 -367 71 25	text=오전 8:00 lines=1
+70 -306 59 22	text=시각 추가 lines=1
+32 -308 0 0	text=시각 추가
+16 -241 370 19	text=복용 기간 lines=1
+32 -195 42 22	text=시작일 lines=1
+229 -196 129 25	text=2026년 11월 30일 lines=1
+32 -135 73 22	text=종료일 없음 lines=1
+178 -67 28 22	text=고급 lines=1
+32 1 28 22	text=분류 lines=1
+322 0 32 25	text=기타 lines=1
+32 61 28 22	text=등급 lines=1
+322 60 32 25	text=일반 lines=1
+32 121 59 22	text=투여 형태 lines=1
+322 120 32 25	text=주사 lines=1
+32 181 91 22	text=주사 부위 기록 lines=1
+32 241 77 22	text=복부 왼쪽 위 lines=1
+32 301 91 22	text=복부 오른쪽 위 lines=1
+32 361 91 22	text=복부 왼쪽 아래 lines=1
+32 421 105 22	text=복부 오른쪽 아래 lines=1
+32 481 73 22	text=왼쪽 허벅지 lines=1
+32 541 87 22	text=오른쪽 허벅지 lines=1
+32 601 59 22	text=왼쪽 위팔 lines=1
+32 661 73 22	text=오른쪽 위팔 lines=1
+32 721 105 22	text=단위당 투여 횟수 lines=1
+145 722 225 20	text=1001 lines=1
+61 779 221 25	text=포장 또는 용기당 1에서 1000개. lines=1
+32 841 101 22	text=1회 복용 단위 수 lines=1
+347 842 7 20	text=1 lines=1
+32 901 28 22	text=알림 lines=1
+32 961 154 22	text=알림 유예 시간 직접 설정 lines=1
+175 88 51 25	text=약 추가 lines=1

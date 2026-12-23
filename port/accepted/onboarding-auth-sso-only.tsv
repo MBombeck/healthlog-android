@@ -1,0 +1,69 @@
+# englishDark
+20 86 88 33	role=staticText label=Sign in
+20 127 263 20	role=staticText label=Sign in to your HealthLog account.
+20 164 362 58	id=onboarding.sso.onlyNote role=staticText label=This server signs you in through your organisation's identity provider. Password and passkey sign-in are turned off here.
+20 238 362 48	id=onboarding.ssoCTA role=button label=Sign in with SSO actionable=True
+132 298 137 14	id=onboarding.changeServerCTA role=button label=Change server address actionable=True
+154 328 94 14	id=onboarding.privacyLink role=button label=Privacy policy actionable=True
+20 86 88 33	text=Sign in lines=1
+20 127 263 20	text=Sign in to your HealthLog account. lines=1
+20 164 362 58	text=This server signs you in through your organisation's identity provider. Password and passkey sign-in are turned off here. lines=3
+151 252 129 20	text=Sign in with SSO lines=1
+122 251 0 0	text=Sign in with SSO
+122 251 0 0	text=Sign in with SSO
+122 251 0 0	text=Sign in with SSO
+132 298 137 14	text=Change server address lines=1
+154 328 83 14	text=Privacy policy lines=1
+# germanLargestFont
+20 86 176 45	role=staticText label=Anmelden
+20 139 362 72	role=staticText label=Verbinde dich mit deinem HealthLog-Konto.
+20 227 362 176	id=onboarding.sso.onlyNote role=staticText label=Dieser Server meldet dich über den Identitätsanbieter deiner Organisation an. Anmeldung mit Passwort oder Passkey ist hier deaktiviert.
+20 419 362 77	id=onboarding.ssoCTA role=button label=Mit Single Sign-On anmelden actionable=True
+81 509 240 29	id=onboarding.changeServerCTA role=button label=Serveradresse ändern actionable=True
+70 553 263 29	id=onboarding.privacyLink role=button label=Datenschutzerklärung actionable=True
+20 86 176 45	text=Anmelden lines=1
+20 139 362 72	text=Verbinde dich mit deinem HealthLog-Konto. lines=2
+20 227 362 176	text=Dieser Server meldet dich über den Identitätsanbieter deiner Organisation an. Anmeldung mit Passwort oder Passkey ist hier deaktiviert. lines=5
+36 423 330 69	text=Mit Single Sign-On anmelden
+77 423 43 35	text=Mit lines=1
+127 423 81 35	text=Single lines=1
+215 423 109 35	text=Sign-On lines=1
+136 458 129 35	text=anmelden lines=1
+36 423 0 0	text=a a
+36 423 0 0	text=aa
+36 419 0 0	text=Mit Single Sign-On anmelden
+36 419 0 0	text=Mit Single Sign-On anmelden
+81 509 240 29	text=Serveradresse ändern lines=1
+70 553 241 29	text=Datenschutzerklärung lines=1
+# germanLight
+20 86 132 33	role=staticText label=Anmelden
+20 127 333 20	role=staticText label=Verbinde dich mit deinem HealthLog-Konto.
+20 164 362 78	id=onboarding.sso.onlyNote role=staticText label=Dieser Server meldet dich über den Identitätsanbieter deiner Organisation an. Anmeldung mit Passwort oder Passkey ist hier deaktiviert.
+20 258 362 48	id=onboarding.ssoCTA role=button label=Mit Single Sign-On anmelden actionable=True
+135 318 131 14	id=onboarding.changeServerCTA role=button label=Serveradresse ändern actionable=True
+130 348 142 14	id=onboarding.privacyLink role=button label=Datenschutzerklärung actionable=True
+20 86 132 33	text=Anmelden lines=1
+20 127 333 20	text=Verbinde dich mit deinem HealthLog-Konto. lines=1
+20 164 362 78	text=Dieser Server meldet dich über den Identitätsanbieter deiner Organisation an. Anmeldung mit Passwort oder Passkey ist hier deaktiviert. lines=4
+101 272 230 20	text=Mit Single Sign-On anmelden lines=1
+72 271 0 0	text=Mit Single Sign-On anmelden
+72 271 0 0	text=Mit Single Sign-On anmelden
+72 271 0 0	text=Mit Single Sign-On anmelden
+135 318 131 14	text=Serveradresse ändern lines=1
+130 348 130 14	text=Datenschutzerklärung lines=1
+# koreanLight
+20 86 78 41	role=staticText label=로그인
+20 135 247 25	role=staticText label=HealthLog 계정으로 로그인하세요.
+20 176 362 42	id=onboarding.sso.onlyNote role=staticText label=이 서버는 조직의 ID 공급자를 통해 로그인해요. 여기서는 비밀번호와 패스키 로그인이 꺼져 있어요.
+20 234 362 48	id=onboarding.ssoCTA role=button label=SSO로 로그인 actionable=True
+164 294 74 18	id=onboarding.changeServerCTA role=button label=서버 주소 변경 actionable=True
+148 328 105 18	id=onboarding.privacyLink role=button label=개인정보 처리방침 actionable=True
+20 86 78 41	text=로그인 lines=1
+20 135 247 25	text=HealthLog 계정으로 로그인하세요. lines=1
+20 176 362 42	text=이 서버는 조직의 ID 공급자를 통해 로그인해요. 여기서는 비밀번호와 패스키 로그인이 꺼져 있어요. lines=2
+165 246 101 25	text=SSO로 로그인 lines=1
+136 246 0 0	text=SSO로 로그인
+136 246 0 0	text=SSO로 로그인
+136 246 0 0	text=SSO로 로그인
+164 294 74 18	text=서버 주소 변경 lines=1
+148 328 94 18	text=개인정보 처리방침 lines=1

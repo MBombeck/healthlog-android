@@ -1,0 +1,68 @@
+# englishDark
+16 74 92 41	role=staticText label=Home heading=True
+98 453 206 20	role=staticText label=Not in the Android app yet heading=True
+41 486 320 48	id=webArea.open role=button label=Open in browser actionable=True
+25 795 77 53	id=house role=button label=Home actionable=True selected=True
+94 795 77 53	id=pills role=button label=Meds actionable=True
+163 795 77 53	id=plus.circle role=button label=Add measurement actionable=True
+231 795 77 53	id=sparkles role=button label=Insights actionable=True
+300 795 77 53	id=ellipsis role=button label=More actionable=True
+16 74 92 41	text=Home
+16 74 92 41	text=Home lines=1
+98 453 206 20	text=Not in the Android app yet lines=1
+148 500 130 20	text=Open in browser lines=1
+123 500 0 0	text=Open in browser
+123 500 0 0	text=Open in browser
+123 500 0 0	text=Open in browser
+# germanLargestFont
+16 74 207 49	role=staticText label=Dashboard heading=True
+16 430 370 72	role=staticText label=In der Android-App noch nicht dabei heading=True
+41 514 320 48	id=webArea.open role=button label=Im Browser öffnen actionable=True
+25 795 77 53	id=house role=button label=Dashboard actionable=True selected=True
+94 795 77 53	id=pills role=button label=Medikamente actionable=True
+163 795 77 53	id=plus.circle role=button label=Messwert erfassen actionable=True
+231 795 77 53	id=sparkles role=button label=Insights actionable=True
+300 795 77 53	id=ellipsis role=button label=Mehr actionable=True
+16 74 207 49	text=Dashboard
+16 74 207 49	text=Dashboard lines=1
+16 430 370 72	text=In der Android-App noch nicht dabei lines=2
+100 521 239 35	text=Im Browser öffnen lines=1
+63 521 0 0	text=Im Browser öffnen
+63 521 0 0	text=Im Browser öffnen
+63 521 0 0	text=a a
+63 521 0 0	text=aa
+63 521 0 0	text=Im
+63 521 0 0	text=Browser
+63 521 0 0	text=öffnen
+# germanLight
+16 74 171 41	role=staticText label=Dashboard heading=True
+58 453 287 20	role=staticText label=In der Android-App noch nicht dabei heading=True
+41 486 320 48	id=webArea.open role=button label=Im Browser öffnen actionable=True
+25 795 77 53	id=house role=button label=Dashboard actionable=True selected=True
+94 795 77 53	id=pills role=button label=Medikamente actionable=True
+163 795 77 53	id=plus.circle role=button label=Messwert erfassen actionable=True
+231 795 77 53	id=sparkles role=button label=Insights actionable=True
+300 795 77 53	id=ellipsis role=button label=Mehr actionable=True
+16 74 171 41	text=Dashboard
+16 74 171 41	text=Dashboard lines=1
+58 453 287 20	text=In der Android-App noch nicht dabei lines=1
+141 500 145 20	text=Im Browser öffnen lines=1
+116 500 0 0	text=Im Browser öffnen
+116 500 0 0	text=Im Browser öffnen
+116 500 0 0	text=Im Browser öffnen
+# koreanLight
+16 74 31 50	role=staticText label=홈 heading=True
+93 454 216 25	role=staticText label=Android 앱에는 아직 없습니다 heading=True
+41 491 320 48	id=webArea.open role=button label=브라우저에서 열기 actionable=True
+25 795 77 53	id=house role=button label=홈 actionable=True selected=True
+94 795 77 53	id=pills role=button label=약 actionable=True
+163 795 77 53	id=plus.circle role=button label=측정값 추가 actionable=True
+231 795 77 53	id=sparkles role=button label=인사이트 actionable=True
+300 795 77 53	id=ellipsis role=button label=더 보기 actionable=True
+16 74 31 50	text=홈
+16 74 31 50	text=홈 lines=1
+93 454 216 25	text=Android 앱에는 아직 없습니다 lines=1
+149 503 130 25	text=브라우저에서 열기 lines=1
+124 503 0 0	text=브라우저에서 열기
+124 503 0 0	text=브라우저에서 열기
+124 503 0 0	text=브라우저에서 열기

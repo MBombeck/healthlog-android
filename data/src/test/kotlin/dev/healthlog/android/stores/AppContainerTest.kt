@@ -286,7 +286,9 @@ class AppContainerTest {
         container.signIn("a")
         suspend fun asked(): Boolean {
             server.requests.clear()
-            container.makeChartDetailStore(MetricKind.bloodPressure).load()
+            val store = container.makeChartDetailStore(MetricKind.bloodPressure)
+            store.load()
+            assertNull(store.error)
             return server.asked.any { "blood-pressure-status" in it }
         }
         container.moduleGate.load()
@@ -294,7 +296,8 @@ class AppContainerTest {
         assertTrue("the readings are asked for all the same", server.asked.any { "measurements/series" in it })
         reports = true
         container.moduleGate.load()
-        assertTrue(asked())
+        assertTrue("the server says what the account may do", container.moduleGate.reportsAICapabilities)
+        assertTrue("${server.asked}", asked())
     }
 
     @Test

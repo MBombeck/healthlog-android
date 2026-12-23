@@ -1,0 +1,103 @@
+# englishDark
+32 152 338 44	role=staticText label=Systolisch, 128 mmHg
+32 212 338 44	role=staticText label=Diastolisch, 82 mmHg
+32 288 338 44	role=button actionable=True
+32 288 338 44	role=staticText label=Token anlegen
+32 348 44 44	role=button label=Remove actionable=True
+84 348 286 44	role=staticText label=08:00
+123 90 156 20	role=staticText label=Blutdruck eintragen heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Cancel actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=Save actionable=True
+65 44 142 20	role=staticText label=Discard changes? heading=True
+65 68 237 18	role=staticText label=Your unsaved changes will be lost.
+57 102 288 48	id=hlConfirmDestructive.cancel role=button label=Keep editing actionable=True
+57 158 288 48	id=hlConfirmDestructive.confirm role=button label=Discard changes actionable=True
+32 165 72 18	text=Systolisch lines=1
+288 164 82 20	text=128 mmHg lines=1
+32 225 77 18	text=Diastolisch lines=1
+295 224 75 20	text=82 mmHg lines=1
+70 301 103 18	text=Token anlegen lines=1
+32 297 0 0	text=Token anlegen
+84 361 42 18	text=08:00 lines=1
+123 90 156 20	text=Blutdruck eintragen lines=1
+65 44 142 20	text=Discard changes? lines=1
+65 68 237 18	text=Your unsaved changes will be lost. lines=1
+153 116 95 20	text=Keep editing lines=1
+135 172 133 20	text=Discard changes lines=1
+# germanLargestFont
+32 152 338 71	role=staticText label=Systolisch, 128 mmHg
+32 239 338 71	role=staticText label=Diastolisch, 82 mmHg
+32 342 338 83	role=button actionable=True
+32 342 338 83	role=staticText label=Token anlegen
+32 441 44 44	role=button label=Entfernen actionable=True
+84 441 286 44	role=staticText label=08:00
+123 90 156 20	role=staticText label=Blutdruck eintragen heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=Speichern actionable=True
+65 44 272 72	role=staticText label=Änderungen verwerfen? heading=True
+65 120 272 140	role=staticText label=Deine nicht gespeicherten Eingaben gehen verloren.
+57 277 288 51	id=hlConfirmDestructive.cancel role=button label=Weiter bearbeiten actionable=True
+57 335 288 88	id=hlConfirmDestructive.confirm role=button label=Änderungen verwerfen actionable=True
+32 152 123 32	text=Systolisch lines=1
+32 188 134 35	text=128 mmHg lines=1
+32 239 131 32	text=Diastolisch lines=1
+32 275 124 35	text=82 mmHg lines=1
+32 393 174 32	text=Token anlegen lines=1
+84 447 72 32	text=08:00 lines=1
+123 90 156 20	text=Blutdruck eintragen lines=1
+65 44 272 72	text=Änderungen verwerfen? lines=2
+65 120 272 140	text=Deine nicht gespeicherten Eingaben gehen verloren. lines=4
+91 285 221 35	text=Weiter bearbeiten lines=1
+73 343 256 72	text=Änderungen verwerfen lines=2
+# germanLight
+32 152 338 44	role=staticText label=Systolisch, 128 mmHg
+32 212 338 44	role=staticText label=Diastolisch, 82 mmHg
+32 288 338 44	role=button actionable=True
+32 288 338 44	role=staticText label=Token anlegen
+32 348 44 44	role=button label=Entfernen actionable=True
+84 348 286 44	role=staticText label=08:00
+123 90 156 20	role=staticText label=Blutdruck eintragen heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=Speichern actionable=True
+65 44 193 20	role=staticText label=Änderungen verwerfen? heading=True
+65 68 272 38	role=staticText label=Deine nicht gespeicherten Eingaben gehen verloren.
+57 122 288 48	id=hlConfirmDestructive.cancel role=button label=Weiter bearbeiten actionable=True
+57 178 288 48	id=hlConfirmDestructive.confirm role=button label=Änderungen verwerfen actionable=True
+32 165 72 18	text=Systolisch lines=1
+288 164 82 20	text=128 mmHg lines=1
+32 225 77 18	text=Diastolisch lines=1
+295 224 75 20	text=82 mmHg lines=1
+70 301 103 18	text=Token anlegen lines=1
+32 297 0 0	text=Token anlegen
+84 361 42 18	text=08:00 lines=1
+123 90 156 20	text=Blutdruck eintragen lines=1
+65 44 193 20	text=Änderungen verwerfen? lines=1
+65 68 272 38	text=Deine nicht gespeicherten Eingaben gehen verloren. lines=2
+133 136 136 20	text=Weiter bearbeiten lines=1
+109 192 184 20	text=Änderungen verwerfen lines=1
+# koreanLight
+32 152 338 44	role=staticText label=Systolisch, 128 mmHg
+32 212 338 44	role=staticText label=Diastolisch, 82 mmHg
+32 288 338 44	role=button actionable=True
+32 288 338 44	role=staticText label=Token anlegen
+32 348 44 44	role=button label=삭제 actionable=True
+84 348 286 44	role=staticText label=08:00
+123 90 156 20	role=staticText label=Blutdruck eintragen heading=True
+16 78 44 44	id=hl.sheet.close role=button label=취소 actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=저장 actionable=True
+65 44 157 25	role=staticText label=변경 사항을 버릴까요? heading=True
+65 73 225 22	role=staticText label=저장하지 않은 변경 사항이 사라져요.
+57 111 288 48	id=hlConfirmDestructive.cancel role=button label=계속 작성 actionable=True
+57 167 288 48	id=hlConfirmDestructive.confirm role=button label=변경 사항 버리기 actionable=True
+32 165 72 18	text=Systolisch lines=1
+288 164 82 20	text=128 mmHg lines=1
+32 225 77 18	text=Diastolisch lines=1
+295 224 75 20	text=82 mmHg lines=1
+70 301 103 18	text=Token anlegen lines=1
+32 297 0 0	text=Token anlegen
+84 361 42 18	text=08:00 lines=1
+123 90 156 20	text=Blutdruck eintragen lines=1
+65 44 157 25	text=변경 사항을 버릴까요? lines=1
+65 73 225 22	text=저장하지 않은 변경 사항이 사라져요. lines=1
+168 123 67 25	text=계속 작성 lines=1
+142 179 118 25	text=변경 사항 버리기 lines=1

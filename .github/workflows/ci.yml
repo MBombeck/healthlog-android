@@ -55,6 +55,7 @@ jobs:
 
   # In two halves, each on its own machine: nobody waits longer than twelve minutes.
   build:
+    name: build (${{ matrix.part }})
     needs: guards
     runs-on: ubuntu-latest
     timeout-minutes: 25

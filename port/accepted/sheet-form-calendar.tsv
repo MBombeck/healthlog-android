@@ -1,0 +1,408 @@
+# englishDark
+16 152 370 15	role=staticText label=Angaben heading=True
+32 203 338 20	id=blocks.form.name role=textField label=Name value=Lisinopril actionable=True
+32 263 338 20	role=textField label=Optional actionable=True
+32 323 338 20	role=secureTextField label=Kennwort value=•••••• actionable=True
+32 363 338 44	id=blocks.form.unit role=other
+32 376 48 18	role=staticText label=Einheit
+329 375 41 20	role=button label=Einheit value=mg actionable=True
+32 423 174 15	role=staticText label=So steht es auf der Packung.
+16 463 370 15	role=staticText label=Einnahme heading=True
+32 502 338 28	role=switch label=Erinnern value=1 actionable=True
+32 566 97 20	role=staticText label=2 mal täglich
+276 560 47 32	role=button label=Decrement actionable=True
+323 560 47 32	role=button label=Increment actionable=True
+32 619 338 34	id=blocks.form.date role=other
+32 626 53 20	role=staticText label=Beginn
+147 619 128 34	role=button label=Nov 30, 2026 actionable=True
+279 619 91 34	role=button label=10:41 AM actionable=True
+32 674 338 44	role=button label=Delete actionable=True
+165 90 71 20	role=staticText label=Formular heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Cancel actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=Add actionable=True
+24 240 151 44	role=button label=November 2026 actionable=True
+224 240 44 44	role=button label=Previous month actionable=True
+268 240 44 44	role=button label=Next month actionable=True
+24 315 41 40	role=button label=Sunday, November 1 actionable=True
+65 315 41 40	role=button label=Monday, November 2 actionable=True
+106 315 41 40	role=button label=Tuesday, November 3 actionable=True
+147 315 41 40	role=button label=Wednesday, November 4 actionable=True
+188 315 41 40	role=button label=Thursday, November 5 actionable=True
+229 315 41 40	role=button label=Friday, November 6 actionable=True
+270 315 41 40	role=button label=Saturday, November 7 actionable=True
+24 363 41 40	role=button label=Sunday, November 8 actionable=True
+65 363 41 40	role=button label=Monday, November 9 actionable=True
+106 363 41 40	role=button label=Tuesday, November 10 actionable=True
+147 363 41 40	role=button label=Wednesday, November 11 actionable=True
+188 363 41 40	role=button label=Thursday, November 12 actionable=True
+229 363 41 40	role=button label=Friday, November 13 actionable=True
+270 363 41 40	role=button label=Saturday, November 14 actionable=True
+24 411 41 40	role=button label=Sunday, November 15 actionable=True
+65 411 41 40	role=button label=Monday, November 16 actionable=True
+106 411 41 40	role=button label=Tuesday, November 17 actionable=True
+147 411 41 40	role=button label=Wednesday, November 18 actionable=True
+188 411 41 40	role=button label=Thursday, November 19 actionable=True
+229 411 41 40	role=button label=Friday, November 20 actionable=True
+270 411 41 40	role=button label=Saturday, November 21 actionable=True
+24 459 41 40	role=button label=Sunday, November 22 actionable=True
+65 459 41 40	role=button label=Monday, November 23 actionable=True
+106 459 41 40	role=button label=Tuesday, November 24 actionable=True
+147 459 41 40	role=button label=Wednesday, November 25 actionable=True
+188 459 41 40	role=button label=Thursday, November 26 actionable=True
+229 459 41 40	role=button label=Friday, November 27 actionable=True
+270 459 41 40	role=button label=Saturday, November 28 actionable=True
+24 507 41 40	role=button label=Sunday, November 29 actionable=True
+65 507 41 40	role=button label=Monday, November 30 actionable=True selected=True
+16 152 370 15	text=Angaben lines=1
+32 203 338 20	text=Lisinopril lines=1
+32 263 338 20	lines=1
+32 263 338 20	text=Optional lines=1
+32 323 338 20	text=•••••• lines=1
+32 376 48 18	text=Einheit lines=1
+329 375 25 20	text=mg lines=1
+32 423 174 15	text=So steht es auf der Packung. lines=1
+16 463 370 15	text=Einnahme lines=1
+32 506 65 20	text=Erinnern lines=1
+32 566 97 20	text=2 mal täglich lines=1
+32 626 53 20	text=Beginn lines=1
+159 626 104 20	text=Nov 30, 2026 lines=1
+291 626 67 20	text=10:41 AM lines=1
+32 687 46 18	text=Delete lines=1
+165 90 71 20	text=Formular lines=1
+32 252 129 20	text=November 2026 lines=1
+41 324 8 23	text=1 lines=1
+80 324 12 23	text=2 lines=1
+121 324 12 23	text=3 lines=1
+162 324 12 23	text=4 lines=1
+203 324 11 23	text=5 lines=1
+244 324 12 23	text=6 lines=1
+285 324 11 23	text=7 lines=1
+39 372 12 23	text=8 lines=1
+80 372 12 23	text=9 lines=1
+117 372 19 23	text=10 lines=1
+160 372 15 23	text=11 lines=1
+199 372 19 23	text=12 lines=1
+240 372 19 23	text=13 lines=1
+281 372 20 23	text=14 lines=1
+35 420 19 23	text=15 lines=1
+76 420 19 23	text=16 lines=1
+118 420 18 23	text=17 lines=1
+158 420 19 23	text=18 lines=1
+199 420 19 23	text=19 lines=1
+238 420 23 23	text=20 lines=1
+281 420 19 23	text=21 lines=1
+33 468 23 23	text=22 lines=1
+74 468 23 23	text=23 lines=1
+115 468 23 23	text=24 lines=1
+156 468 23 23	text=25 lines=1
+197 468 23 23	text=26 lines=1
+239 468 22 23	text=27 lines=1
+279 468 23 23	text=28 lines=1
+33 516 23 23	text=29 lines=1
+74 516 24 23	text=30 lines=1
+# germanLargestFont
+16 152 370 30	role=staticText label=Angaben heading=True
+32 228 338 35	id=blocks.form.name role=textField label=Name value=Lisinopril actionable=True
+32 310 338 35	role=textField label=Optional actionable=True
+32 391 338 35	role=secureTextField label=Kennwort value=•••••• actionable=True
+32 442 338 69	id=blocks.form.unit role=other
+32 442 82 32	role=staticText label=Einheit
+32 478 67 32	role=button label=Einheit value=mg actionable=True
+32 526 308 30	role=staticText label=So steht es auf der Packung.
+16 580 370 30	role=staticText label=Einnahme heading=True
+32 630 338 35	role=switch label=Erinnern value=1 actionable=True
+32 690 158 35	role=staticText label=2 mal täglich
+276 692 47 32	role=button label=Verringern actionable=True
+323 692 47 32	role=button label=Erhöhen actionable=True
+32 746 338 81	id=blocks.form.date role=other
+32 746 87 35	role=staticText label=Beginn
+32 784 200 43	role=button label=30. Nov. 2026 actionable=True
+236 784 86 43	role=button label=10:41 actionable=True
+32 843 338 44	role=button label=Löschen actionable=True
+165 90 71 20	role=staticText label=Formular heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=Hinzufügen actionable=True
+24 391 243 44	role=button label=November 2026 actionable=True
+267 391 44 44	role=button label=Vorheriger Monat actionable=True
+311 391 1 44	role=button label=Nächster Monat actionable=True
+270 480 41 40	role=button label=Sonntag, 1. November actionable=True
+24 528 41 40	role=button label=Montag, 2. November actionable=True
+65 528 41 40	role=button label=Dienstag, 3. November actionable=True
+106 528 41 40	role=button label=Mittwoch, 4. November actionable=True
+147 528 41 40	role=button label=Donnerstag, 5. November actionable=True
+188 528 41 40	role=button label=Freitag, 6. November actionable=True
+229 528 41 40	role=button label=Samstag, 7. November actionable=True
+270 528 41 40	role=button label=Sonntag, 8. November actionable=True
+24 576 41 40	role=button label=Montag, 9. November actionable=True
+65 576 41 40	role=button label=Dienstag, 10. November actionable=True
+106 576 41 40	role=button label=Mittwoch, 11. November actionable=True
+147 576 41 40	role=button label=Donnerstag, 12. November actionable=True
+188 576 41 40	role=button label=Freitag, 13. November actionable=True
+229 576 41 40	role=button label=Samstag, 14. November actionable=True
+270 576 41 40	role=button label=Sonntag, 15. November actionable=True
+24 624 41 40	role=button label=Montag, 16. November actionable=True
+65 624 41 40	role=button label=Dienstag, 17. November actionable=True
+106 624 41 40	role=button label=Mittwoch, 18. November actionable=True
+147 624 41 40	role=button label=Donnerstag, 19. November actionable=True
+188 624 41 40	role=button label=Freitag, 20. November actionable=True
+229 624 41 40	role=button label=Samstag, 21. November actionable=True
+270 624 41 40	role=button label=Sonntag, 22. November actionable=True
+24 672 41 40	role=button label=Montag, 23. November actionable=True
+65 672 41 40	role=button label=Dienstag, 24. November actionable=True
+106 672 41 40	role=button label=Mittwoch, 25. November actionable=True
+147 672 41 40	role=button label=Donnerstag, 26. November actionable=True
+188 672 41 40	role=button label=Freitag, 27. November actionable=True
+229 672 41 40	role=button label=Samstag, 28. November actionable=True
+270 672 41 40	role=button label=Sonntag, 29. November actionable=True
+24 720 41 40	role=button label=Montag, 30. November actionable=True selected=True
+16 152 370 30	text=Angaben lines=1
+32 228 338 35	text=Lisinopril lines=1
+32 310 338 35	lines=1
+32 310 338 35	text=Optional lines=1
+32 391 338 35	text=•••••• lines=1
+32 442 82 32	text=Einheit lines=1
+32 478 39 32	text=mg lines=1
+32 526 308 30	text=So steht es auf der Packung. lines=1
+16 580 370 30	text=Einnahme lines=1
+32 630 104 35	text=Erinnern lines=1
+32 690 158 35	text=2 mal täglich lines=1
+32 746 87 35	text=Beginn lines=1
+44 788 176 35	text=30. Nov. 2026 lines=1
+248 788 62 35	text=10:41 lines=1
+32 849 102 32	text=Löschen lines=1
+165 90 71 20	text=Formular lines=1
+32 395 212 35	text=November 2026 lines=1
+287 489 8 23	text=1 lines=1
+39 537 12 23	text=2 lines=1
+80 537 12 23	text=3 lines=1
+121 537 12 23	text=4 lines=1
+162 537 11 23	text=5 lines=1
+203 537 12 23	text=6 lines=1
+244 537 11 23	text=7 lines=1
+285 537 12 23	text=8 lines=1
+39 585 12 23	text=9 lines=1
+76 585 19 23	text=10 lines=1
+119 585 15 23	text=11 lines=1
+158 585 19 23	text=12 lines=1
+199 585 19 23	text=13 lines=1
+240 585 20 23	text=14 lines=1
+281 585 19 23	text=15 lines=1
+35 633 19 23	text=16 lines=1
+77 633 18 23	text=17 lines=1
+117 633 19 23	text=18 lines=1
+158 633 19 23	text=19 lines=1
+197 633 23 23	text=20 lines=1
+240 633 19 23	text=21 lines=1
+279 633 23 23	text=22 lines=1
+33 681 23 23	text=23 lines=1
+74 681 23 23	text=24 lines=1
+115 681 23 23	text=25 lines=1
+156 681 23 23	text=26 lines=1
+198 681 22 23	text=27 lines=1
+238 681 23 23	text=28 lines=1
+279 681 23 23	text=29 lines=1
+33 729 24 23	text=30 lines=1
+# germanLight
+16 152 370 15	role=staticText label=Angaben heading=True
+32 203 338 20	id=blocks.form.name role=textField label=Name value=Lisinopril actionable=True
+32 263 338 20	role=textField label=Optional actionable=True
+32 323 338 20	role=secureTextField label=Kennwort value=•••••• actionable=True
+32 363 338 44	id=blocks.form.unit role=other
+32 376 48 18	role=staticText label=Einheit
+329 375 41 20	role=button label=Einheit value=mg actionable=True
+32 423 174 15	role=staticText label=So steht es auf der Packung.
+16 463 370 15	role=staticText label=Einnahme heading=True
+32 502 338 28	role=switch label=Erinnern value=1 actionable=True
+32 566 97 20	role=staticText label=2 mal täglich
+276 560 47 32	role=button label=Verringern actionable=True
+323 560 47 32	role=button label=Erhöhen actionable=True
+32 619 338 34	id=blocks.form.date role=other
+32 626 53 20	role=staticText label=Beginn
+171 619 132 34	role=button label=30. Nov. 2026 actionable=True
+308 619 62 34	role=button label=10:41 actionable=True
+32 674 338 44	role=button label=Löschen actionable=True
+165 90 71 20	role=staticText label=Formular heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=Hinzufügen actionable=True
+24 240 151 44	role=button label=November 2026 actionable=True
+224 240 44 44	role=button label=Vorheriger Monat actionable=True
+268 240 44 44	role=button label=Nächster Monat actionable=True
+270 315 41 40	role=button label=Sonntag, 1. November actionable=True
+24 363 41 40	role=button label=Montag, 2. November actionable=True
+65 363 41 40	role=button label=Dienstag, 3. November actionable=True
+106 363 41 40	role=button label=Mittwoch, 4. November actionable=True
+147 363 41 40	role=button label=Donnerstag, 5. November actionable=True
+188 363 41 40	role=button label=Freitag, 6. November actionable=True
+229 363 41 40	role=button label=Samstag, 7. November actionable=True
+270 363 41 40	role=button label=Sonntag, 8. November actionable=True
+24 411 41 40	role=button label=Montag, 9. November actionable=True
+65 411 41 40	role=button label=Dienstag, 10. November actionable=True
+106 411 41 40	role=button label=Mittwoch, 11. November actionable=True
+147 411 41 40	role=button label=Donnerstag, 12. November actionable=True
+188 411 41 40	role=button label=Freitag, 13. November actionable=True
+229 411 41 40	role=button label=Samstag, 14. November actionable=True
+270 411 41 40	role=button label=Sonntag, 15. November actionable=True
+24 459 41 40	role=button label=Montag, 16. November actionable=True
+65 459 41 40	role=button label=Dienstag, 17. November actionable=True
+106 459 41 40	role=button label=Mittwoch, 18. November actionable=True
+147 459 41 40	role=button label=Donnerstag, 19. November actionable=True
+188 459 41 40	role=button label=Freitag, 20. November actionable=True
+229 459 41 40	role=button label=Samstag, 21. November actionable=True
+270 459 41 40	role=button label=Sonntag, 22. November actionable=True
+24 507 41 40	role=button label=Montag, 23. November actionable=True
+65 507 41 40	role=button label=Dienstag, 24. November actionable=True
+106 507 41 40	role=button label=Mittwoch, 25. November actionable=True
+147 507 41 40	role=button label=Donnerstag, 26. November actionable=True
+188 507 41 40	role=button label=Freitag, 27. November actionable=True
+229 507 41 40	role=button label=Samstag, 28. November actionable=True
+270 507 41 40	role=button label=Sonntag, 29. November actionable=True
+24 555 41 40	role=button label=Montag, 30. November actionable=True selected=True
+16 152 370 15	text=Angaben lines=1
+32 203 338 20	text=Lisinopril lines=1
+32 263 338 20	lines=1
+32 263 338 20	text=Optional lines=1
+32 323 338 20	text=•••••• lines=1
+32 376 48 18	text=Einheit lines=1
+329 375 25 20	text=mg lines=1
+32 423 174 15	text=So steht es auf der Packung. lines=1
+16 463 370 15	text=Einnahme lines=1
+32 506 65 20	text=Erinnern lines=1
+32 566 97 20	text=2 mal täglich lines=1
+32 626 53 20	text=Beginn lines=1
+183 626 108 20	text=30. Nov. 2026 lines=1
+320 626 38 20	text=10:41 lines=1
+32 687 60 18	text=Löschen lines=1
+165 90 71 20	text=Formular lines=1
+32 252 129 20	text=November 2026 lines=1
+287 324 8 23	text=1 lines=1
+39 372 12 23	text=2 lines=1
+80 372 12 23	text=3 lines=1
+121 372 12 23	text=4 lines=1
+162 372 11 23	text=5 lines=1
+203 372 12 23	text=6 lines=1
+244 372 11 23	text=7 lines=1
+285 372 12 23	text=8 lines=1
+39 420 12 23	text=9 lines=1
+76 420 19 23	text=10 lines=1
+119 420 15 23	text=11 lines=1
+158 420 19 23	text=12 lines=1
+199 420 19 23	text=13 lines=1
+240 420 20 23	text=14 lines=1
+281 420 19 23	text=15 lines=1
+35 468 19 23	text=16 lines=1
+77 468 18 23	text=17 lines=1
+117 468 19 23	text=18 lines=1
+158 468 19 23	text=19 lines=1
+197 468 23 23	text=20 lines=1
+240 468 19 23	text=21 lines=1
+279 468 23 23	text=22 lines=1
+33 516 23 23	text=23 lines=1
+74 516 23 23	text=24 lines=1
+115 516 23 23	text=25 lines=1
+156 516 23 23	text=26 lines=1
+198 516 22 23	text=27 lines=1
+238 516 23 23	text=28 lines=1
+279 516 23 23	text=29 lines=1
+33 564 24 23	text=30 lines=1
+# koreanLight
+16 152 370 15	role=staticText label=Angaben heading=True
+32 203 338 20	id=blocks.form.name role=textField label=Name value=Lisinopril actionable=True
+32 263 338 20	role=textField label=Optional actionable=True
+32 323 338 20	role=secureTextField label=Kennwort value=•••••• actionable=True
+32 363 338 44	id=blocks.form.unit role=other
+32 376 48 18	role=staticText label=Einheit
+329 375 41 20	role=button label=Einheit value=mg actionable=True
+32 423 174 15	role=staticText label=So steht es auf der Packung.
+16 463 370 15	role=staticText label=Einnahme heading=True
+32 502 338 28	role=switch label=Erinnern value=1 actionable=True
+32 566 97 20	role=staticText label=2 mal täglich
+276 560 47 32	role=button label=감소 actionable=True
+323 560 47 32	role=button label=증가 actionable=True
+32 619 338 34	id=blocks.form.date role=other
+32 626 53 20	role=staticText label=Beginn
+115 619 153 34	role=button label=2026년 11월 30일 actionable=True
+272 619 98 34	role=button label=오전 10:41 actionable=True
+32 674 338 44	role=button label=삭제 actionable=True
+165 90 71 20	role=staticText label=Formular heading=True
+16 78 44 44	id=hl.sheet.close role=button label=취소 actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=추가 actionable=True
+24 236 114 44	role=button label=2026년 11월 actionable=True
+224 236 44 44	role=button label=이전 달 actionable=True
+268 236 44 44	role=button label=다음 달 actionable=True
+24 315 41 40	role=button label=11월 1일 일요일 actionable=True
+65 315 41 40	role=button label=11월 2일 월요일 actionable=True
+106 315 41 40	role=button label=11월 3일 화요일 actionable=True
+147 315 41 40	role=button label=11월 4일 수요일 actionable=True
+188 315 41 40	role=button label=11월 5일 목요일 actionable=True
+229 315 41 40	role=button label=11월 6일 금요일 actionable=True
+270 315 41 40	role=button label=11월 7일 토요일 actionable=True
+24 363 41 40	role=button label=11월 8일 일요일 actionable=True
+65 363 41 40	role=button label=11월 9일 월요일 actionable=True
+106 363 41 40	role=button label=11월 10일 화요일 actionable=True
+147 363 41 40	role=button label=11월 11일 수요일 actionable=True
+188 363 41 40	role=button label=11월 12일 목요일 actionable=True
+229 363 41 40	role=button label=11월 13일 금요일 actionable=True
+270 363 41 40	role=button label=11월 14일 토요일 actionable=True
+24 411 41 40	role=button label=11월 15일 일요일 actionable=True
+65 411 41 40	role=button label=11월 16일 월요일 actionable=True
+106 411 41 40	role=button label=11월 17일 화요일 actionable=True
+147 411 41 40	role=button label=11월 18일 수요일 actionable=True
+188 411 41 40	role=button label=11월 19일 목요일 actionable=True
+229 411 41 40	role=button label=11월 20일 금요일 actionable=True
+270 411 41 40	role=button label=11월 21일 토요일 actionable=True
+24 459 41 40	role=button label=11월 22일 일요일 actionable=True
+65 459 41 40	role=button label=11월 23일 월요일 actionable=True
+106 459 41 40	role=button label=11월 24일 화요일 actionable=True
+147 459 41 40	role=button label=11월 25일 수요일 actionable=True
+188 459 41 40	role=button label=11월 26일 목요일 actionable=True
+229 459 41 40	role=button label=11월 27일 금요일 actionable=True
+270 459 41 40	role=button label=11월 28일 토요일 actionable=True
+24 507 41 40	role=button label=11월 29일 일요일 actionable=True
+65 507 41 40	role=button label=11월 30일 월요일 actionable=True selected=True
+16 152 370 15	text=Angaben lines=1
+32 203 338 20	text=Lisinopril lines=1
+32 263 338 20	lines=1
+32 263 338 20	text=Optional lines=1
+32 323 338 20	text=•••••• lines=1
+32 376 48 18	text=Einheit lines=1
+329 375 25 20	text=mg lines=1
+32 423 174 15	text=So steht es auf der Packung. lines=1
+16 463 370 15	text=Einnahme lines=1
+32 506 65 20	text=Erinnern lines=1
+32 566 97 20	text=2 mal täglich lines=1
+32 626 53 20	text=Beginn lines=1
+127 624 129 25	text=2026년 11월 30일 lines=1
+284 624 74 25	text=오전 10:41 lines=1
+32 685 28 22	text=삭제 lines=1
+165 90 71 20	text=Formular lines=1
+32 246 92 25	text=2026년 11월 lines=1
+41 324 8 23	text=1 lines=1
+80 324 12 23	text=2 lines=1
+121 324 12 23	text=3 lines=1
+162 324 12 23	text=4 lines=1
+203 324 11 23	text=5 lines=1
+244 324 12 23	text=6 lines=1
+285 324 11 23	text=7 lines=1
+39 372 12 23	text=8 lines=1
+80 372 12 23	text=9 lines=1
+117 372 19 23	text=10 lines=1
+160 372 15 23	text=11 lines=1
+199 372 19 23	text=12 lines=1
+240 372 19 23	text=13 lines=1
+281 372 20 23	text=14 lines=1
+35 420 19 23	text=15 lines=1
+76 420 19 23	text=16 lines=1
+118 420 18 23	text=17 lines=1
+158 420 19 23	text=18 lines=1
+199 420 19 23	text=19 lines=1
+238 420 23 23	text=20 lines=1
+281 420 19 23	text=21 lines=1
+33 468 23 23	text=22 lines=1
+74 468 23 23	text=23 lines=1
+115 468 23 23	text=24 lines=1
+156 468 23 23	text=25 lines=1
+197 468 23 23	text=26 lines=1
+239 468 22 23	text=27 lines=1
+279 468 23 23	text=28 lines=1
+33 516 23 23	text=29 lines=1
+74 516 24 23	text=30 lines=1

@@ -1,0 +1,385 @@
+# englishDark
+16 -680 193 41	role=staticText label=Medications heading=True
+298 -680 44 44	id=medications.header.customizeButton role=button label=Customize actionable=True
+342 -680 44 44	id=medications.header.addButton role=button label=Add medication actionable=True
+16 -612 370 15	role=staticText label=Active medications heading=True
+16 -589 370 254	id=medications.card.lis role=button label=Lisinopril 10 mg. Blood pressure. 8:00 AM. 30-day compliance: 93 percent, Last intake: today, 8:05 AM, Next intake: tomorrow, 8:00 AM actionable=True heading=True actions=['Record with a different dose…']
+32 -439 338 28	id=medications.card.compliance.lis role=button label=30-day compliance: 93 percent actionable=True
+32 -395 165 44	role=button label=Take actionable=True
+205 -395 165 44	role=button label=Skip actionable=True
+16 -319 370 255	id=medications.card.nap role=button label=Naproxen 250 mg. Pain relief. Overdue. 8:00 AM, 8:00 PM. 30-day compliance: 58 percent, Last intake: yesterday, 8:10 PM, Next intake: today, 8:00 AM actionable=True heading=True actions=['Record with a different dose…']
+32 -168 338 28	id=medications.card.compliance.nap role=button label=30-day compliance: 58 percent actionable=True
+32 -124 165 44	role=button label=Take actionable=True
+205 -124 165 44	role=button label=Skip actionable=True
+16 -48 370 254	id=medications.card.tru role=button label=Trulicity 1,5 mg. Diabetes. 10:00 AM. 30-day compliance: 100 percent, Last intake: Mon, Nov 23, 9:05 AM, Next intake: Due actionable=True heading=True actions=['Record with a different dose…']
+32 102 338 28	id=medications.card.compliance.tru role=button label=30-day compliance: 100 percent actionable=True
+32 146 165 44	role=button label=Take actionable=True
+205 146 165 44	role=button label=Skip actionable=True
+16 222 370 170	id=medications.card.ibu role=button label=Ibuprofen 400 mg, Last intake: none recorded yet actionable=True heading=True actions=['Record with a different dose…']
+32 316 338 0	id=medications.card.compliance.ibu role=button actionable=True
+32 332 338 44	role=button label=Take actionable=True
+16 408 370 167	id=medications.card.vit role=button label=Vitamin D3 1000 IE. Vitamins. Record only, Record only, Last intake: — actionable=True heading=True
+16 599 354 15	role=staticText label=Hidden heading=True
+378 599 8 14	role=staticText label=1 hidden medications
+16 622 370 44	role=button label=Collapse list actionable=True
+16 666 370 44	role=staticText label=Magnesium, 300 mg
+342 666 44 44	id=medications.hidden.unhide.hid role=button label=Show Magnesium actionable=True
+16 724 354 14	role=staticText label=Hidden medications keep running, and their reminders stay on.
+16 763 354 15	role=staticText label=Archived heading=True
+378 763 8 14	role=staticText label=1 archived entries
+16 786 370 44	role=button label=Collapse list actionable=True
+16 830 370 44	role=staticText label=Amoxicillin, 500 mg
+342 830 44 44	id=medications.archived.restore.old role=button label=Restore Amoxicillin actionable=True
+16 -680 193 41	text=Medications
+16 -680 193 41	text=Medications lines=1
+16 -612 370 15	text=Active medications lines=1
+32 -570 290 20	text=Lisinopril 10 mg lines=1
+40 -521 89 14	text=Blood pressure lines=1
+32 -525 0 0	text=Blood pressure
+32 -491 77 18	text=Last intake lines=1
+262 -491 108 18	text=today, 8:05 AM lines=1
+32 -469 80 18	text=Next intake lines=1
+233 -469 137 18	text=tomorrow, 8:00 AM lines=1
+32 -439 136 18	text=30-day compliance lines=1
+336 -439 34 18	text=93% lines=1
+112 -382 33 18	text=Take lines=1
+285 -382 30 18	text=Skip lines=1
+32 -300 290 20	text=Naproxen 250 mg lines=1
+40 -251 59 14	text=Pain relief lines=1
+136 -250 50 14	text=Overdue lines=1
+32 -255 0 0	text=Pain relief
+32 -255 0 0	text=Overdue
+32 -220 77 18	text=Last intake lines=1
+233 -220 137 18	text=yesterday, 8:10 PM lines=1
+32 -198 80 18	text=Next intake lines=1
+262 -198 108 18	text=today, 8:00 AM lines=1
+32 -168 136 18	text=30-day compliance lines=1
+336 -168 34 18	text=58% lines=1
+112 -111 33 18	text=Take lines=1
+285 -111 30 18	text=Skip lines=1
+32 -29 290 20	text=Trulicity 1,5 mg lines=1
+40 20 52 14	text=Diabetes lines=1
+32 16 0 0	text=Diabetes
+32 50 77 18	text=Last intake lines=1
+211 50 159 18	text=Mon, Nov 23, 9:05 AM lines=1
+32 72 80 18	text=Next intake lines=1
+341 72 29 18	text=Due lines=1
+32 102 136 18	text=30-day compliance lines=1
+326 102 44 18	text=100% lines=1
+112 159 33 18	text=Take lines=1
+285 159 30 18	text=Skip lines=1
+32 241 290 20	text=Ibuprofen 400 mg lines=1
+32 286 77 18	text=Last intake lines=1
+239 286 131 18	text=none recorded yet lines=1
+198 345 33 18	text=Take lines=1
+32 427 290 20	text=Vitamin D3 1000 IE lines=1
+56 476 70 14	text=Record only lines=1
+40 511 51 14	text=Vitamins lines=1
+32 507 0 0	text=Vitamins
+32 541 77 18	text=Last intake lines=1
+355 541 15 18	text=— lines=1
+16 599 354 15	text=Hidden lines=1
+378 599 8 14	text=1 lines=1
+16 635 355 18	text=Collapse list lines=1
+16 671 82 18	text=Magnesium lines=1
+16 691 44 14	text=300 mg lines=1
+16 724 354 14	text=Hidden medications keep running, and their reminders stay on. lines=1
+16 763 354 15	text=Archived lines=1
+378 763 8 14	text=1 lines=1
+16 799 355 18	text=Collapse list lines=1
+16 835 76 18	text=Amoxicillin lines=1
+16 855 44 14	text=500 mg lines=1
+# germanLargestFont
+16 -2095 259 49	role=staticText label=Medikamente heading=True
+258 -2038 64 64	id=medications.header.customizeButton role=button label=Anpassen actionable=True
+322 -2038 64 64	id=medications.header.addButton role=button label=Medikament hinzufügen actionable=True
+16 -1950 370 30	role=staticText label=Aktive Medikamente heading=True
+16 -1912 370 509	id=medications.card.lis role=button label=Lisinopril 10 mg. Blutdrucksenker. 08:00. 30-Tage-Therapietreue: 93 Prozent, Letzte Einnahme: heute, 08:05, Nächste Einnahme: morgen, 08:00 actionable=True heading=True actions=['Mit abweichender Dosis erfassen…']
+32 -1607 338 77	id=medications.card.compliance.lis role=button label=30-Tage-Therapietreue: 93 Prozent actionable=True
+32 -1515 338 44	role=button label=Einnehmen actionable=True
+32 -1463 338 44	role=button label=Überspringen actionable=True
+16 -1387 370 510	id=medications.card.nap role=button label=Naproxen 250 mg. Schmerzmittel. Überfällig. 08:00, 20:00. 30-Tage-Therapietreue: 58 Prozent, Letzte Einnahme: gestern, 20:10, Nächste Einnahme: heute, 08:00 actionable=True heading=True actions=['Mit abweichender Dosis erfassen…']
+32 -1081 338 77	id=medications.card.compliance.nap role=button label=30-Tage-Therapietreue: 58 Prozent actionable=True
+32 -989 338 44	role=button label=Einnehmen actionable=True
+32 -937 338 44	role=button label=Überspringen actionable=True
+16 -861 370 509	id=medications.card.tru role=button label=Trulicity 1,5 mg. Diabetes. 10:00. 30-Tage-Therapietreue: 100 Prozent, Letzte Einnahme: Mo., 23. Nov., 09:05, Nächste Einnahme: Fällig actionable=True heading=True actions=['Mit abweichender Dosis erfassen…']
+32 -556 338 77	id=medications.card.compliance.tru role=button label=30-Tage-Therapietreue: 100 Prozent actionable=True
+32 -463 338 44	role=button label=Einnehmen actionable=True
+32 -411 338 44	role=button label=Überspringen actionable=True
+16 -335 370 261	id=medications.card.ibu role=button label=Ibuprofen 400 mg, Letzte Einnahme: noch keine erfasst actionable=True heading=True actions=['Mit abweichender Dosis erfassen…']
+32 -150 338 0	id=medications.card.compliance.ibu role=button actionable=True
+32 -134 338 44	role=button label=Einnehmen actionable=True
+16 -58 370 287	id=medications.card.vit role=button label=Vitamin D3 1000 IE. Vitamine. Nur dokumentiert, Nur dokumentiert, Letzte Einnahme: — actionable=True heading=True
+16 253 370 30	role=staticText label=Ausgeblendet heading=True
+16 286 15 29	role=staticText label=1 ausgeblendete Medikamente
+16 323 370 44	role=button label=Liste zuklappen actionable=True
+16 367 370 131	role=staticText label=Magnesium, 300 mg
+16 434 64 64	id=medications.hidden.unhide.hid role=button label=Magnesium einblenden actionable=True
+16 512 370 93	role=staticText label=Ausgeblendete Medikamente laufen weiter. Erinnerungen bleiben aktiv.
+16 629 370 30	role=staticText label=Archiviert heading=True
+16 662 15 29	role=staticText label=1 archivierte Einträge
+16 699 370 44	role=button label=Liste zuklappen actionable=True
+16 743 370 131	role=staticText label=Amoxicillin, 500 mg
+16 810 64 64	id=medications.archived.restore.old role=button label=Amoxicillin wiederherstellen actionable=True
+16 -2095 259 49	text=Medikamente
+16 -2095 259 49	text=Medikamente lines=1
+16 -1950 370 30	text=Aktive Medikamente lines=1
+32 -1896 203 35	text=Lisinopril 10 mg lines=1
+40 -1801 179 29	text=Blutdrucksenker lines=1
+32 -1805 0 0	text=Blutdrucksenker
+32 -1757 200 32	text=Letzte Einnahme lines=1
+32 -1722 160 32	text=heute, 08:05 lines=1
+32 -1686 225 32	text=Nächste Einnahme lines=1
+32 -1652 185 32	text=morgen, 08:00 lines=1
+32 -1607 278 32	text=30-Tage-Therapietreue lines=1
+32 -1573 63 32	text=93 % lines=1
+156 -1509 131 32	text=Einnehmen
+156 -1509 131 32	text=Einnehmen lines=1
+156 -1509 0 0	text=a a
+156 -1509 0 0	text=aa
+141 -1457 158 32	text=Überspringen
+141 -1457 158 32	text=Überspringen lines=1
+141 -1457 0 0	text=a a
+141 -1457 0 0	text=aa
+32 -1371 233 35	text=Naproxen 250 mg lines=1
+40 -1276 158 29	text=Schmerzmittel lines=1
+248 -1275 106 29	text=Überfällig lines=1
+32 -1280 0 0	text=Schmerzmittel
+32 -1280 0 0	text=Überfällig
+32 -1231 200 32	text=Letzte Einnahme lines=1
+32 -1196 184 32	text=gestern, 20:10 lines=1
+32 -1160 225 32	text=Nächste Einnahme lines=1
+32 -1126 160 32	text=heute, 08:00 lines=1
+32 -1081 278 32	text=30-Tage-Therapietreue lines=1
+32 -1047 63 32	text=58 % lines=1
+156 -983 131 32	text=Einnehmen
+156 -983 131 32	text=Einnehmen lines=1
+156 -983 0 0	text=a a
+156 -983 0 0	text=aa
+141 -931 158 32	text=Überspringen
+141 -931 158 32	text=Überspringen lines=1
+141 -931 0 0	text=a a
+141 -931 0 0	text=aa
+32 -845 197 35	text=Trulicity 1,5 mg lines=1
+40 -750 96 29	text=Diabetes lines=1
+32 -754 0 0	text=Diabetes
+32 -705 200 32	text=Letzte Einnahme lines=1
+32 -671 255 32	text=Mo., 23. Nov., 09:05 lines=1
+32 -635 225 32	text=Nächste Einnahme lines=1
+32 -600 65 32	text=Fällig lines=1
+32 -556 278 32	text=30-Tage-Therapietreue lines=1
+32 -522 80 32	text=100 % lines=1
+156 -457 131 32	text=Einnehmen
+156 -457 131 32	text=Einnehmen lines=1
+156 -457 0 0	text=a a
+156 -457 0 0	text=aa
+141 -405 158 32	text=Überspringen
+141 -405 158 32	text=Überspringen lines=1
+141 -405 0 0	text=a a
+141 -405 0 0	text=aa
+32 -319 237 35	text=Ibuprofen 400 mg lines=1
+32 -229 200 32	text=Letzte Einnahme lines=1
+32 -194 226 32	text=noch keine erfasst lines=1
+156 -128 131 32	text=Einnehmen
+156 -128 131 32	text=Einnehmen lines=1
+156 -128 0 0	text=a a
+156 -128 0 0	text=aa
+32 -42 250 35	text=Vitamin D3 1000 IE lines=1
+68 53 192 29	text=Nur dokumentiert lines=1
+40 101 97 29	text=Vitamine lines=1
+32 97 0 0	text=Vitamine
+32 146 200 32	text=Letzte Einnahme lines=1
+32 180 26 32	text=— lines=1
+16 253 370 30	text=Ausgeblendet lines=1
+16 286 15 29	text=1 lines=1
+16 329 342 32	text=Liste zuklappen lines=1
+16 367 140 32	text=Magnesium lines=1
+16 401 82 29	text=300 mg lines=1
+16 512 370 93	text=Ausgeblendete Medikamente laufen weiter. Erinnerungen bleiben aktiv. lines=3
+16 629 370 30	text=Archiviert lines=1
+16 662 15 29	text=1 lines=1
+16 705 342 32	text=Liste zuklappen lines=1
+16 743 130 32	text=Amoxicillin lines=1
+16 777 82 29	text=500 mg lines=1
+# germanLight
+16 -696 214 41	role=staticText label=Medikamente heading=True
+298 -696 44 44	id=medications.header.customizeButton role=button label=Anpassen actionable=True
+342 -696 44 44	id=medications.header.addButton role=button label=Medikament hinzufügen actionable=True
+16 -628 370 15	role=staticText label=Aktive Medikamente heading=True
+16 -605 370 254	id=medications.card.lis role=button label=Lisinopril 10 mg. Blutdrucksenker. 08:00. 30-Tage-Therapietreue: 93 Prozent, Letzte Einnahme: heute, 08:05, Nächste Einnahme: morgen, 08:00 actionable=True heading=True actions=['Mit abweichender Dosis erfassen…']
+32 -455 338 28	id=medications.card.compliance.lis role=button label=30-Tage-Therapietreue: 93 Prozent actionable=True
+32 -411 165 44	role=button label=Einnehmen actionable=True
+205 -411 165 44	role=button label=Überspringen actionable=True
+16 -335 370 255	id=medications.card.nap role=button label=Naproxen 250 mg. Schmerzmittel. Überfällig. 08:00, 20:00. 30-Tage-Therapietreue: 58 Prozent, Letzte Einnahme: gestern, 20:10, Nächste Einnahme: heute, 08:00 actionable=True heading=True actions=['Mit abweichender Dosis erfassen…']
+32 -184 338 28	id=medications.card.compliance.nap role=button label=30-Tage-Therapietreue: 58 Prozent actionable=True
+32 -140 165 44	role=button label=Einnehmen actionable=True
+205 -140 165 44	role=button label=Überspringen actionable=True
+16 -64 370 254	id=medications.card.tru role=button label=Trulicity 1,5 mg. Diabetes. 10:00. 30-Tage-Therapietreue: 100 Prozent, Letzte Einnahme: Mo., 23. Nov., 09:05, Nächste Einnahme: Fällig actionable=True heading=True actions=['Mit abweichender Dosis erfassen…']
+32 86 338 28	id=medications.card.compliance.tru role=button label=30-Tage-Therapietreue: 100 Prozent actionable=True
+32 130 165 44	role=button label=Einnehmen actionable=True
+205 130 165 44	role=button label=Überspringen actionable=True
+16 206 370 170	id=medications.card.ibu role=button label=Ibuprofen 400 mg, Letzte Einnahme: noch keine erfasst actionable=True heading=True actions=['Mit abweichender Dosis erfassen…']
+32 300 338 0	id=medications.card.compliance.ibu role=button actionable=True
+32 316 338 44	role=button label=Einnehmen actionable=True
+16 392 370 167	id=medications.card.vit role=button label=Vitamin D3 1000 IE. Vitamine. Nur dokumentiert, Nur dokumentiert, Letzte Einnahme: — actionable=True heading=True
+16 583 354 15	role=staticText label=Ausgeblendet heading=True
+378 583 8 14	role=staticText label=1 ausgeblendete Medikamente
+16 606 370 44	role=button label=Liste zuklappen actionable=True
+16 650 370 44	role=staticText label=Magnesium, 300 mg
+342 650 44 44	id=medications.hidden.unhide.hid role=button label=Magnesium einblenden actionable=True
+16 708 370 30	role=staticText label=Ausgeblendete Medikamente laufen weiter. Erinnerungen bleiben aktiv.
+16 763 354 15	role=staticText label=Archiviert heading=True
+378 763 8 14	role=staticText label=1 archivierte Einträge
+16 786 370 44	role=button label=Liste zuklappen actionable=True
+16 830 370 44	role=staticText label=Amoxicillin, 500 mg
+342 830 44 44	id=medications.archived.restore.old role=button label=Amoxicillin wiederherstellen actionable=True
+16 -696 214 41	text=Medikamente
+16 -696 214 41	text=Medikamente lines=1
+16 -628 370 15	text=Aktive Medikamente lines=1
+32 -586 290 20	text=Lisinopril 10 mg lines=1
+40 -537 97 14	text=Blutdrucksenker lines=1
+32 -541 0 0	text=Blutdrucksenker
+32 -507 117 18	text=Letzte Einnahme lines=1
+279 -507 91 18	text=heute, 08:05 lines=1
+32 -485 131 18	text=Nächste Einnahme lines=1
+265 -485 105 18	text=morgen, 08:00 lines=1
+32 -455 164 18	text=30-Tage-Therapietreue lines=1
+333 -455 37 18	text=93 % lines=1
+90 -398 77 18	text=Einnehmen lines=1
+253 -398 94 18	text=Überspringen lines=1
+32 -316 290 20	text=Naproxen 250 mg lines=1
+40 -267 85 14	text=Schmerzmittel lines=1
+162 -266 58 14	text=Überfällig lines=1
+32 -271 0 0	text=Schmerzmittel
+32 -271 0 0	text=Überfällig
+32 -236 117 18	text=Letzte Einnahme lines=1
+265 -236 105 18	text=gestern, 20:10 lines=1
+32 -214 131 18	text=Nächste Einnahme lines=1
+279 -214 91 18	text=heute, 08:00 lines=1
+32 -184 164 18	text=30-Tage-Therapietreue lines=1
+333 -184 37 18	text=58 % lines=1
+90 -127 77 18	text=Einnehmen lines=1
+253 -127 94 18	text=Überspringen lines=1
+32 -45 290 20	text=Trulicity 1,5 mg lines=1
+40 4 52 14	text=Diabetes lines=1
+32 0 0 0	text=Diabetes
+32 34 117 18	text=Letzte Einnahme lines=1
+225 34 145 18	text=Mo., 23. Nov., 09:05 lines=1
+32 56 131 18	text=Nächste Einnahme lines=1
+332 56 38 18	text=Fällig lines=1
+32 86 164 18	text=30-Tage-Therapietreue lines=1
+324 86 46 18	text=100 % lines=1
+90 143 77 18	text=Einnehmen lines=1
+253 143 94 18	text=Überspringen lines=1
+32 225 290 20	text=Ibuprofen 400 mg lines=1
+32 270 117 18	text=Letzte Einnahme lines=1
+237 270 133 18	text=noch keine erfasst lines=1
+176 329 77 18	text=Einnehmen lines=1
+32 411 290 20	text=Vitamin D3 1000 IE lines=1
+56 460 103 14	text=Nur dokumentiert lines=1
+40 495 52 14	text=Vitamine lines=1
+32 491 0 0	text=Vitamine
+32 525 117 18	text=Letzte Einnahme lines=1
+355 525 15 18	text=— lines=1
+16 583 354 15	text=Ausgeblendet lines=1
+378 583 8 14	text=1 lines=1
+16 619 355 18	text=Liste zuklappen lines=1
+16 655 82 18	text=Magnesium lines=1
+16 675 44 14	text=300 mg lines=1
+16 708 370 30	text=Ausgeblendete Medikamente laufen weiter. Erinnerungen bleiben aktiv. lines=2
+16 763 354 15	text=Archiviert lines=1
+378 763 8 14	text=1 lines=1
+16 799 355 18	text=Liste zuklappen lines=1
+16 835 76 18	text=Amoxicillin lines=1
+16 855 44 14	text=500 mg lines=1
+# koreanLight
+16 -763 63 50	role=staticText label=복약 heading=True
+298 -763 44 44	id=medications.header.customizeButton role=button label=사용자화 actionable=True
+342 -763 44 44	id=medications.header.addButton role=button label=약 추가 actionable=True
+16 -689 370 19	role=staticText label=복용 중인 약 heading=True
+16 -662 370 270	id=medications.card.lis role=button label=Lisinopril 10 mg. 혈압. 오전 8:00. 30일 복약 순응도: 93퍼센트, 마지막 복용: 오늘, 오전 8:05, 다음 복용: 내일, 오전 8:00 actionable=True heading=True actions=['다른 용량으로 기록…']
+32 -500 338 32	id=medications.card.compliance.lis role=button label=30일 복약 순응도: 93퍼센트 actionable=True
+32 -452 165 44	role=button label=복용 actionable=True
+205 -452 165 44	role=button label=건너뛰기 actionable=True
+16 -376 370 271	id=medications.card.nap role=button label=Naproxen 250 mg. 진통. 시간 지남. 오전 8:00, 오후 8:00. 30일 복약 순응도: 58퍼센트, 마지막 복용: 어제, 오후 8:10, 다음 복용: 오늘, 오전 8:00 actionable=True heading=True actions=['다른 용량으로 기록…']
+32 -213 338 32	id=medications.card.compliance.nap role=button label=30일 복약 순응도: 58퍼센트 actionable=True
+32 -165 165 44	role=button label=복용 actionable=True
+205 -165 165 44	role=button label=건너뛰기 actionable=True
+16 -89 370 270	id=medications.card.tru role=button label=Trulicity 1,5 mg. 당뇨. 오전 10:00. 30일 복약 순응도: 100퍼센트, 마지막 복용: 11월 23일 (월), 오전 9:05, 다음 복용: 복용 시간 actionable=True heading=True actions=['다른 용량으로 기록…']
+32 73 338 32	id=medications.card.compliance.tru role=button label=30일 복약 순응도: 100퍼센트 actionable=True
+32 121 165 44	role=button label=복용 actionable=True
+205 121 165 44	role=button label=건너뛰기 actionable=True
+16 197 370 174	id=medications.card.ibu role=button label=Ibuprofen 400 mg, 마지막 복용: 아직 기록 없음 actionable=True heading=True actions=['다른 용량으로 기록…']
+32 295 338 0	id=medications.card.compliance.ibu role=button actionable=True
+32 311 338 44	role=button label=복용 actionable=True
+16 387 370 178	id=medications.card.vit role=button label=Vitamin D3 1000 IE. 비타민. 기록용, 기록용, 마지막 복용: — actionable=True heading=True
+16 589 354 19	role=staticText label=숨김 heading=True
+378 591 8 14	role=staticText label=숨긴 약 1개
+16 615 370 44	role=button label=목록 접기 actionable=True
+16 659 370 44	role=staticText label=Magnesium, 300 mg
+342 659 44 44	id=medications.hidden.unhide.hid role=button label=Magnesium 다시 보이기 actionable=True
+16 717 281 18	role=staticText label=숨긴 약도 계속 복용 중으로 남고, 알림도 그대로 울려요.
+16 759 354 19	role=staticText label=보관됨 heading=True
+378 761 8 14	role=staticText label=보관한 항목 1개
+16 786 370 44	role=button label=목록 접기 actionable=True
+16 830 370 44	role=staticText label=Amoxicillin, 500 mg
+342 830 44 44	id=medications.archived.restore.old role=button label=Amoxicillin 복원 actionable=True
+16 -763 63 50	text=복약
+16 -763 63 50	text=복약 lines=1
+16 -689 370 19	text=복용 중인 약 lines=1
+32 -644 290 20	text=Lisinopril 10 mg lines=1
+40 -594 23 18	text=혈압 lines=1
+32 -598 0 0	text=혈압
+32 -560 73 22	text=마지막 복용 lines=1
+269 -560 101 22	text=오늘, 오전 8:05 lines=1
+32 -534 59 22	text=다음 복용 lines=1
+269 -534 101 22	text=내일, 오전 8:00 lines=1
+32 -500 109 22	text=30일 복약 순응도 lines=1
+336 -497 34 18	text=93% lines=1
+114 -441 28 22	text=복용 lines=1
+273 -441 55 22	text=건너뛰기 lines=1
+32 -358 290 20	text=Naproxen 250 mg lines=1
+40 -308 23 18	text=진통 lines=1
+100 -307 49 18	text=시간 지남 lines=1
+32 -312 0 0	text=진통
+32 -312 0 0	text=시간 지남
+32 -273 73 22	text=마지막 복용 lines=1
+269 -273 101 22	text=어제, 오후 8:10 lines=1
+32 -247 59 22	text=다음 복용 lines=1
+269 -247 101 22	text=오늘, 오전 8:00 lines=1
+32 -213 109 22	text=30일 복약 순응도 lines=1
+336 -210 34 18	text=58% lines=1
+114 -154 28 22	text=복용 lines=1
+273 -154 55 22	text=건너뛰기 lines=1
+32 -71 290 20	text=Trulicity 1,5 mg lines=1
+40 -21 23 18	text=당뇨 lines=1
+32 -25 0 0	text=당뇨
+32 13 73 22	text=마지막 복용 lines=1
+198 13 172 22	text=11월 23일 (월), 오전 9:05 lines=1
+32 39 59 22	text=다음 복용 lines=1
+310 39 60 22	text=복용 시간 lines=1
+32 73 109 22	text=30일 복약 순응도 lines=1
+326 76 44 18	text=100% lines=1
+114 132 28 22	text=복용 lines=1
+273 132 55 22	text=건너뛰기 lines=1
+32 215 290 20	text=Ibuprofen 400 mg lines=1
+32 261 73 22	text=마지막 복용 lines=1
+279 261 91 22	text=아직 기록 없음 lines=1
+201 322 28 22	text=복용 lines=1
+32 405 290 20	text=Vitamin D3 1000 IE lines=1
+56 455 34 18	text=기록용 lines=1
+40 493 34 18	text=비타민 lines=1
+32 489 0 0	text=비타민
+32 527 73 22	text=마지막 복용 lines=1
+355 530 15 18	text=— lines=1
+16 589 354 19	text=숨김 lines=1
+378 591 8 14	text=1 lines=1
+16 626 355 22	text=목록 접기 lines=1
+16 664 82 18	text=Magnesium lines=1
+16 684 44 14	text=300 mg lines=1
+16 717 281 18	text=숨긴 약도 계속 복용 중으로 남고, 알림도 그대로 울려요. lines=1
+16 759 354 19	text=보관됨 lines=1
+378 761 8 14	text=1 lines=1
+16 797 355 22	text=목록 접기 lines=1
+16 835 76 18	text=Amoxicillin lines=1
+16 855 44 14	text=500 mg lines=1

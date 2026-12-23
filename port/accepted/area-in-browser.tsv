@@ -1,0 +1,48 @@
+# englishDark
+16 74 125 41	role=staticText label=Insights heading=True
+98 479 206 20	role=staticText label=Not in the Android app yet heading=True
+41 511 320 48	id=webArea.open role=button label=Open in browser actionable=True
+16 74 125 41	text=Insights
+16 74 125 41	text=Insights lines=1
+98 479 206 20	text=Not in the Android app yet lines=1
+148 525 130 20	text=Open in browser lines=1
+123 525 0 0	text=Open in browser
+123 525 0 0	text=Open in browser
+123 525 0 0	text=Open in browser
+# germanLargestFont
+16 74 151 49	role=staticText label=Insights heading=True
+16 456 370 72	role=staticText label=In der Android-App noch nicht dabei heading=True
+41 540 320 48	id=webArea.open role=button label=Im Browser öffnen actionable=True
+16 74 151 49	text=Insights
+16 74 151 49	text=Insights lines=1
+16 456 370 72	text=In der Android-App noch nicht dabei lines=2
+100 547 239 35	text=Im Browser öffnen lines=1
+63 547 0 0	text=Im Browser öffnen
+63 547 0 0	text=Im Browser öffnen
+63 547 0 0	text=a a
+63 547 0 0	text=aa
+63 547 0 0	text=Im
+63 547 0 0	text=Browser
+63 547 0 0	text=öffnen
+# germanLight
+16 74 125 41	role=staticText label=Insights heading=True
+58 479 287 20	role=staticText label=In der Android-App noch nicht dabei heading=True
+41 511 320 48	id=webArea.open role=button label=Im Browser öffnen actionable=True
+16 74 125 41	text=Insights
+16 74 125 41	text=Insights lines=1
+58 479 287 20	text=In der Android-App noch nicht dabei lines=1
+141 525 145 20	text=Im Browser öffnen lines=1
+116 525 0 0	text=Im Browser öffnen
+116 525 0 0	text=Im Browser öffnen
+116 525 0 0	text=Im Browser öffnen
+# koreanLight
+16 74 126 50	role=staticText label=인사이트 heading=True
+93 480 216 25	role=staticText label=Android 앱에는 아직 없습니다 heading=True
+41 517 320 48	id=webArea.open role=button label=브라우저에서 열기 actionable=True
+16 74 126 50	text=인사이트
+16 74 126 50	text=인사이트 lines=1
+93 480 216 25	text=Android 앱에는 아직 없습니다 lines=1
+149 528 130 25	text=브라우저에서 열기 lines=1
+124 528 0 0	text=브라우저에서 열기
+124 528 0 0	text=브라우저에서 열기
+124 528 0 0	text=브라우저에서 열기

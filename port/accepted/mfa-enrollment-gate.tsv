@@ -1,0 +1,120 @@
+# englishDark
+16 128 294 26	role=staticText label=Set up two-factor protection
+16 170 370 42	role=staticText label=This account requires a second factor. Set one up to continue using HealthLog.
+16 224 370 64	role=staticText label=The deadline passed on November 1, 2026. You stay signed in and nothing is lost: the app carries on as soon as a second factor is set up.
+16 301 370 30	role=staticText label=This requirement comes from your server's administrator, not from the app.
+16 347 370 48	id=mfaEnroll.enrollButton role=button label=Set up now actionable=True
+16 403 370 30	role=staticText label=After setting it up in the browser, come back here. The app checks on its own and carries on without a new sign-in.
+16 441 370 48	id=mfaEnroll.recheckButton role=button label=Check again actionable=True
+16 497 370 30	role=staticText label=No second factor yet. Set one up in the browser, then check again.
+16 536 370 48	id=mfaEnroll.signOutButton role=button label=Sign out actionable=True
+16 592 370 30	role=staticText label=Once you sign out, you can only sign in to the app again after a second factor is set up.
+16 128 294 26	text=Set up two-factor protection lines=1
+16 170 370 42	text=This account requires a second factor. Set one up to continue using HealthLog. lines=2
+16 224 370 64	text=The deadline passed on November 1, 2026. You stay signed in and nothing is lost: the app carries on as soon as a second factor is set up. lines=3
+16 301 370 30	text=This requirement comes from your server's administrator, not from the app. lines=2
+170 361 88 20	text=Set up now lines=1
+145 361 0 0	text=Set up now
+145 361 0 0	text=Set up now
+145 361 0 0	text=Set up now
+16 403 370 30	text=After setting it up in the browser, come back here. The app checks on its own and carries on without a new sign-in. lines=2
+152 455 98 20	text=Check again lines=1
+152 455 0 0	text=Check again
+152 455 0 0	text=Check again
+16 497 370 30	text=No second factor yet. Set one up in the browser, then check again. lines=2
+168 550 65 20	text=Sign out lines=1
+168 550 0 0	text=Sign out
+168 550 0 0	text=Sign out
+16 592 370 30	text=Once you sign out, you can only sign in to the app again after a second factor is set up. lines=2
+# germanLargestFont
+16 128 370 86	role=staticText label=Zwei-Faktor-Schutz einrichten
+16 230 370 148	role=staticText label=Für dieses Konto ist ein zweiter Faktor erforderlich. Richte ihn ein, um HealthLog weiter zu nutzen.
+16 390 370 223	role=staticText label=Die Frist ist am 1. November 2026 abgelaufen. Du bleibst angemeldet und nichts geht verloren: Die App macht weiter, sobald der zweite Faktor eingerichtet ist.
+16 625 370 93	role=staticText label=Diese Anforderung stammt von der Verwaltung deines Servers, nicht von der App.
+16 733 370 48	id=mfaEnroll.enrollButton role=button label=Jetzt einrichten actionable=True
+16 789 370 125	role=staticText label=Nach dem Einrichten im Browser kehrst du hierher zurück. Die App prüft dann selbst und macht ohne neue Anmeldung weiter.
+16 922 370 48	id=mfaEnroll.recheckButton role=button label=Erneut prüfen actionable=True
+16 978 370 93	role=staticText label=Noch kein zweiter Faktor gefunden. Richte ihn im Browser ein und prüfe dann erneut.
+16 1079 370 48	id=mfaEnroll.signOutButton role=button label=Abmelden actionable=True
+16 1135 370 125	role=staticText label=Nach dem Abmelden kannst du dich in der App erst wieder anmelden, wenn ein zweiter Faktor eingerichtet ist.
+16 128 370 86	text=Zwei-Faktor-Schutz einrichten lines=2
+16 230 370 148	text=Für dieses Konto ist ein zweiter Faktor erforderlich. Richte ihn ein, um HealthLog weiter zu nutzen. lines=4
+16 390 370 223	text=Die Frist ist am 1. November 2026 abgelaufen. Du bleibst angemeldet und nichts geht verloren: Die App macht weiter, sobald der zweite Faktor eingerichtet ist. lines=6
+16 625 370 93	text=Diese Anforderung stammt von der Verwaltung deines Servers, nicht von der App. lines=3
+117 740 206 35	text=Jetzt einrichten lines=1
+80 740 0 0	text=Jetzt einrichten
+80 740 0 0	text=Jetzt einrichten
+80 740 0 0	text=a a
+80 740 0 0	text=aa
+80 740 0 0	text=Jetzt
+80 740 0 0	text=einrichten
+16 789 370 125	text=Nach dem Einrichten im Browser kehrst du hierher zurück. Die App prüft dann selbst und macht ohne neue Anmeldung weiter. lines=4
+111 929 180 35	text=Erneut prüfen lines=1
+111 929 0 0	text=Erneut prüfen
+111 929 0 0	text=a a
+111 929 0 0	text=aa
+111 929 0 0	text=Erneut
+111 929 0 0	text=prüfen
+16 978 370 93	text=Noch kein zweiter Faktor gefunden. Richte ihn im Browser ein und prüfe dann erneut. lines=3
+134 1085 134 35	text=Abmelden lines=1
+134 1085 0 0	text=Abmelden
+134 1085 0 0	text=a a
+134 1085 0 0	text=aa
+134 1085 0 0	text=Abmelden
+16 1135 370 125	text=Nach dem Abmelden kannst du dich in der App erst wieder anmelden, wenn ein zweiter Faktor eingerichtet ist. lines=4
+# germanLight
+16 128 316 26	role=staticText label=Zwei-Faktor-Schutz einrichten
+16 170 370 64	role=staticText label=Für dieses Konto ist ein zweiter Faktor erforderlich. Richte ihn ein, um HealthLog weiter zu nutzen.
+16 246 370 86	role=staticText label=Die Frist ist am 1. November 2026 abgelaufen. Du bleibst angemeldet und nichts geht verloren: Die App macht weiter, sobald der zweite Faktor eingerichtet ist.
+16 345 370 30	role=staticText label=Diese Anforderung stammt von der Verwaltung deines Servers, nicht von der App.
+16 391 370 48	id=mfaEnroll.enrollButton role=button label=Jetzt einrichten actionable=True
+16 447 370 30	role=staticText label=Nach dem Einrichten im Browser kehrst du hierher zurück. Die App prüft dann selbst und macht ohne neue Anmeldung weiter.
+16 485 370 48	id=mfaEnroll.recheckButton role=button label=Erneut prüfen actionable=True
+16 541 370 30	role=staticText label=Noch kein zweiter Faktor gefunden. Richte ihn im Browser ein und prüfe dann erneut.
+16 580 370 48	id=mfaEnroll.signOutButton role=button label=Abmelden actionable=True
+16 636 370 30	role=staticText label=Nach dem Abmelden kannst du dich in der App erst wieder anmelden, wenn ein zweiter Faktor eingerichtet ist.
+16 128 316 26	text=Zwei-Faktor-Schutz einrichten lines=1
+16 170 370 64	text=Für dieses Konto ist ein zweiter Faktor erforderlich. Richte ihn ein, um HealthLog weiter zu nutzen. lines=3
+16 246 370 86	text=Die Frist ist am 1. November 2026 abgelaufen. Du bleibst angemeldet und nichts geht verloren: Die App macht weiter, sobald der zweite Faktor eingerichtet ist. lines=4
+16 345 370 30	text=Diese Anforderung stammt von der Verwaltung deines Servers, nicht von der App. lines=2
+152 405 124 20	text=Jetzt einrichten lines=1
+127 405 0 0	text=Jetzt einrichten
+127 405 0 0	text=Jetzt einrichten
+127 405 0 0	text=Jetzt einrichten
+16 447 370 30	text=Nach dem Einrichten im Browser kehrst du hierher zurück. Die App prüft dann selbst und macht ohne neue Anmeldung weiter. lines=2
+147 499 109 20	text=Erneut prüfen lines=1
+147 499 0 0	text=Erneut prüfen
+147 499 0 0	text=Erneut prüfen
+16 541 370 30	text=Noch kein zweiter Faktor gefunden. Richte ihn im Browser ein und prüfe dann erneut. lines=2
+160 594 81 20	text=Abmelden lines=1
+160 594 0 0	text=Abmelden
+160 594 0 0	text=Abmelden
+16 636 370 30	text=Nach dem Abmelden kannst du dich in der App erst wieder anmelden, wenn ein zweiter Faktor eingerichtet ist. lines=2
+# koreanLight
+16 128 147 33	role=staticText label=2단계 인증 설정
+16 176 370 47	role=staticText label=이 계정은 2단계 인증이 필요해요. HealthLog를 계속 사용하려면 설정해 주세요.
+16 235 370 69	role=staticText label=기한이 2026년 11월 1일에 지났습니다. 로그인은 유지되고 아무것도 사라지지 않습니다. 2단계 인증을 설정하면 앱이 바로 이어서 작동합니다.
+16 316 277 18	role=staticText label=이 요구 사항은 앱이 아니라 서버 관리자가 정한 거예요.
+16 350 370 48	id=mfaEnroll.enrollButton role=button label=지금 설정 actionable=True
+16 406 370 34	role=staticText label=브라우저에서 설정을 마친 뒤 여기로 돌아오세요. 앱이 직접 확인하고 다시 로그인하지 않아도 계속 작동합니다.
+16 448 370 48	id=mfaEnroll.recheckButton role=button label=다시 확인 actionable=True
+16 504 370 18	role=staticText label=아직 2단계 인증이 없습니다. 브라우저에서 설정한 뒤 다시 확인하세요.
+16 530 370 48	id=mfaEnroll.signOutButton role=button label=로그아웃 actionable=True
+16 586 370 34	role=staticText label=로그아웃하면 2단계 인증을 설정한 뒤에야 앱에 다시 로그인할 수 있습니다.
+16 128 147 33	text=2단계 인증 설정 lines=1
+16 176 370 47	text=이 계정은 2단계 인증이 필요해요. HealthLog를 계속 사용하려면 설정해 주세요. lines=2
+16 235 370 69	text=기한이 2026년 11월 1일에 지났습니다. 로그인은 유지되고 아무것도 사라지지 않습니다. 2단계 인증을 설정하면 앱이 바로 이어서 작동합니다. lines=3
+16 316 277 18	text=이 요구 사항은 앱이 아니라 서버 관리자가 정한 거예요. lines=1
+180 362 67 25	text=지금 설정 lines=1
+155 362 0 0	text=지금 설정
+155 362 0 0	text=지금 설정
+155 362 0 0	text=지금 설정
+16 406 370 34	text=브라우저에서 설정을 마친 뒤 여기로 돌아오세요. 앱이 직접 확인하고 다시 로그인하지 않아도 계속 작동합니다. lines=2
+168 460 67 25	text=다시 확인 lines=1
+168 460 0 0	text=다시 확인
+168 460 0 0	text=다시 확인
+16 504 370 18	text=아직 2단계 인증이 없습니다. 브라우저에서 설정한 뒤 다시 확인하세요. lines=1
+170 542 63 25	text=로그아웃 lines=1
+170 542 0 0	text=로그아웃
+170 542 0 0	text=로그아웃
+16 586 370 34	text=로그아웃하면 2단계 인증을 설정한 뒤에야 앱에 다시 로그인할 수 있습니다. lines=2

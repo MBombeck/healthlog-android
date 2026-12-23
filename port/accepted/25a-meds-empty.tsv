@@ -1,0 +1,36 @@
+# englishDark
+16 74 193 41	role=staticText label=Medications heading=True
+298 74 44 44	id=medications.header.customizeButton role=button label=Customize actionable=True
+342 74 44 44	id=medications.header.addButton role=button label=Add medication actionable=True
+16 376 370 99	id=medications.empty role=other
+125 439 152 20	role=staticText label=No medications yet heading=True
+16 74 193 41	text=Medications
+16 74 193 41	text=Medications lines=1
+125 439 152 20	text=No medications yet lines=1
+# germanLargestFont
+16 74 259 49	role=staticText label=Medikamente heading=True
+258 131 64 64	id=medications.header.customizeButton role=button label=Anpassen actionable=True
+322 131 64 64	id=medications.header.addButton role=button label=Medikament hinzufügen actionable=True
+16 446 370 113	id=medications.empty role=other
+35 509 332 35	role=staticText label=Noch keine Medikamente heading=True
+16 74 259 49	text=Medikamente
+16 74 259 49	text=Medikamente lines=1
+35 509 332 35	text=Noch keine Medikamente lines=1
+# germanLight
+16 74 214 41	role=staticText label=Medikamente heading=True
+298 74 44 44	id=medications.header.customizeButton role=button label=Anpassen actionable=True
+342 74 44 44	id=medications.header.addButton role=button label=Medikament hinzufügen actionable=True
+16 376 370 99	id=medications.empty role=other
+101 439 201 20	role=staticText label=Noch keine Medikamente heading=True
+16 74 214 41	text=Medikamente
+16 74 214 41	text=Medikamente lines=1
+101 439 201 20	text=Noch keine Medikamente lines=1
+# koreanLight
+16 74 63 50	role=staticText label=복약 heading=True
+298 74 44 44	id=medications.header.customizeButton role=button label=사용자화 actionable=True
+342 74 44 44	id=medications.header.addButton role=button label=약 추가 actionable=True
+16 380 370 104	id=medications.empty role=other
+142 442 118 25	role=staticText label=아직 약이 없어요 heading=True
+16 74 63 50	text=복약
+16 74 63 50	text=복약 lines=1
+142 442 118 25	text=아직 약이 없어요 lines=1

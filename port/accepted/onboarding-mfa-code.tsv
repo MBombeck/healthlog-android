@@ -1,0 +1,86 @@
+# englishDark
+20 144 236 26	role=staticText label=Two-factor verification
+20 178 362 42	role=staticText label=Enter the 6-digit code from your authenticator app.
+32 253 96 14	role=staticText label=Verification code
+44 283 314 24	id=mfa.codeField role=textField label=Verification code actionable=True
+20 351 362 50	id=mfa.rememberDeviceToggle role=switch label=Trust this device, For 30 days this device will not ask for a second factor. Only turn this on for devices you own. value=0 actionable=True
+20 417 362 44	id=mfa.recoveryToggle role=button label=Use a recovery code instead actionable=True
+16 477 370 56	id=mfa.verifyCTA role=button label=Verify actionable=True
+146 90 109 20	role=staticText label=Verify it's you heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Close actionable=True
+20 144 236 26	text=Two-factor verification lines=1
+20 178 362 42	text=Enter the 6-digit code from your authenticator app. lines=2
+32 253 96 14	text=Verification code lines=1
+44 283 314 24	lines=1
+20 351 116 18	text=Trust this device lines=1
+20 371 293 30	text=For 30 days this device will not ask for a second factor. Only turn this on for devices you own. lines=2
+20 430 203 18	text=Use a recovery code instead lines=1
+174 493 54 24	text=Verify lines=1
+174 493 0 0	text=Verify
+174 493 0 0	text=Verify
+146 90 109 20	text=Verify it's you lines=1
+# germanLargestFont
+20 144 362 86	role=staticText label=Bestätigung in zwei Schritten
+20 238 362 110	role=staticText label=Gib den 6-stelligen Code aus deiner Authenticator-App ein.
+32 380 188 29	role=staticText label=Bestätigungscode
+44 425 314 41	id=mfa.codeField role=textField label=Bestätigungscode actionable=True
+20 510 362 191	id=mfa.rememberDeviceToggle role=switch label=Diesem Gerät vertrauen, 30 Tage lang wird auf diesem Gerät kein zweiter Faktor mehr abgefragt. Nur auf Geräten aktivieren, die dir gehören. value=0 actionable=True
+20 717 362 104	id=mfa.recoveryToggle role=button label=Stattdessen einen Wiederherstellungscode verwenden actionable=True
+16 837 370 56	id=mfa.verifyCTA role=button label=Bestätigen actionable=True
+124 90 153 20	role=staticText label=Identität bestätigen heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Schließen actionable=True
+20 144 362 86	text=Bestätigung in zwei Schritten lines=2
+20 238 362 110	text=Gib den 6-stelligen Code aus deiner Authenticator-App ein. lines=3
+32 380 188 29	text=Bestätigungscode lines=1
+44 425 314 41	lines=1
+20 510 283 32	text=Diesem Gerät vertrauen lines=1
+20 544 293 157	text=30 Tage lang wird auf diesem Gerät kein zweiter Faktor mehr abgefragt. Nur auf Geräten aktivieren, die dir gehören. lines=5
+20 717 362 104	text=Stattdessen einen Wiederherstellungscode verwenden lines=3
+118 845 165 41	text=Bestätigen lines=1
+118 845 0 0	text=Bestätigen
+118 845 0 0	text=a a
+118 845 0 0	text=aa
+118 845 0 0	text=Bestätigen
+124 90 153 20	text=Identität bestätigen lines=1
+# germanLight
+20 144 300 26	role=staticText label=Bestätigung in zwei Schritten
+20 178 362 42	role=staticText label=Gib den 6-stelligen Code aus deiner Authenticator-App ein.
+32 253 101 14	role=staticText label=Bestätigungscode
+44 283 314 24	id=mfa.codeField role=textField label=Bestätigungscode actionable=True
+20 351 362 66	id=mfa.rememberDeviceToggle role=switch label=Diesem Gerät vertrauen, 30 Tage lang wird auf diesem Gerät kein zweiter Faktor mehr abgefragt. Nur auf Geräten aktivieren, die dir gehören. value=0 actionable=True
+20 433 362 44	id=mfa.recoveryToggle role=button label=Stattdessen einen Wiederherstellungscode verwenden actionable=True
+16 493 370 56	id=mfa.verifyCTA role=button label=Bestätigen actionable=True
+124 90 153 20	role=staticText label=Identität bestätigen heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Schließen actionable=True
+20 144 300 26	text=Bestätigung in zwei Schritten lines=1
+20 178 362 42	text=Gib den 6-stelligen Code aus deiner Authenticator-App ein. lines=2
+32 253 101 14	text=Bestätigungscode lines=1
+44 283 314 24	lines=1
+20 351 168 18	text=Diesem Gerät vertrauen lines=1
+20 371 293 46	text=30 Tage lang wird auf diesem Gerät kein zweiter Faktor mehr abgefragt. Nur auf Geräten aktivieren, die dir gehören. lines=3
+20 436 362 38	text=Stattdessen einen Wiederherstellungscode verwenden lines=2
+151 509 100 24	text=Bestätigen lines=1
+151 509 0 0	text=Bestätigen
+151 509 0 0	text=Bestätigen
+124 90 153 20	text=Identität bestätigen lines=1
+# koreanLight
+20 144 101 33	role=staticText label=2단계 인증
+20 185 300 25	role=staticText label=인증 앱에 표시된 6자리 코드를 입력하세요.
+32 242 48 18	role=staticText label=인증 코드
+44 276 314 24	id=mfa.codeField role=textField label=인증 코드 actionable=True
+20 343 362 58	id=mfa.rememberDeviceToggle role=switch label=이 기기 신뢰, 30일 동안 이 기기에서는 두 번째 인증 단계를 요청하지 않아요. 내가 소유한 기기에서만 켜세요. value=0 actionable=True
+20 417 362 44	id=mfa.recoveryToggle role=button label=복구 코드 사용 actionable=True
+16 477 370 56	id=mfa.verifyCTA role=button label=확인 actionable=True
+168 88 67 25	role=staticText label=본인 확인 heading=True
+16 78 44 44	id=hl.sheet.close role=button label=닫기 actionable=True
+20 144 101 33	text=2단계 인증 lines=1
+20 185 300 25	text=인증 앱에 표시된 6자리 코드를 입력하세요. lines=1
+32 242 48 18	text=인증 코드 lines=1
+44 276 314 24	lines=1
+20 343 77 22	text=이 기기 신뢰 lines=1
+20 367 293 34	text=30일 동안 이 기기에서는 두 번째 인증 단계를 요청하지 않아요. 내가 소유한 기기에서만 켜세요. lines=2
+20 428 91 22	text=복구 코드 사용 lines=1
+182 491 37 30	text=확인 lines=1
+182 491 0 0	text=확인
+182 491 0 0	text=확인
+168 88 67 25	text=본인 확인 lines=1

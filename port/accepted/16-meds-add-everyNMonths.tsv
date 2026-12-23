@@ -1,0 +1,199 @@
+# englishDark
+32 172 338 20	role=textField label=e.g. Ozempic value=Ozempic actionable=True
+32 232 338 20	role=textField label=e.g. 1.0 mg value=1.0 mg actionable=True
+16 288 370 15	role=staticText label=Intake tracking heading=True
+32 319 338 44	role=staticText label=Track intake
+309 327 61 28	id=med.edit.trackIntake role=switch value=1 actionable=True
+16 395 370 15	role=staticText label=Schedule heading=True
+32 440 72 18	role=staticText label=How often
+147 438 223 20	role=button label=How often value=Every few months on a day actionable=True
+32 500 163 18	role=staticText label=Interval
+203 500 65 18	role=staticText label=3 months
+276 493 47 32	role=button label=Decrement actionable=True
+323 493 47 32	role=button label=Increment actionable=True
+32 560 218 18	role=staticText label=Day of month
+258 560 10 18	role=staticText label=1
+276 553 47 32	role=button label=Decrement actionable=True
+323 553 47 32	role=button label=Increment actionable=True
+16 623 370 15	role=staticText label=Reminder times heading=True
+32 659 88 34	role=button label=Time 1 value=8:00 AM actionable=True
+32 714 338 44	role=button actionable=True
+32 714 338 44	role=staticText label=Add time
+16 790 370 15	role=staticText label=Course window heading=True
+32 834 64 18	role=staticText label=Starts on
+242 826 128 34	role=button label=Nov 30, 2026 actionable=True
+32 889 338 28	role=switch label=No end date value=1 actionable=True
+16 949 370 44	id=med.add.advanced role=button label=Advanced value=Collapsed actionable=True
+139 90 125 20	role=staticText label=Add medication heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Cancel actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=Add actionable=True
+32 172 338 20	text=Ozempic lines=1
+32 232 338 20	text=1.0 mg lines=1
+16 288 370 15	text=Intake tracking lines=1
+32 332 86 18	text=Track intake lines=1
+16 395 370 15	text=Schedule lines=1
+32 440 72 18	text=How often lines=1
+147 438 207 20	text=Every few months on a day lines=1
+32 500 163 18	text=Interval lines=1
+203 500 65 18	text=3 months lines=1
+32 560 218 18	text=Day of month lines=1
+258 560 10 18	text=1 lines=1
+16 623 370 15	text=Reminder times lines=1
+44 666 64 20	text=8:00 AM lines=1
+70 727 63 18	text=Add time lines=1
+32 723 0 0	text=Add time
+16 790 370 15	text=Course window lines=1
+32 834 64 18	text=Starts on lines=1
+254 833 104 20	text=Nov 30, 2026 lines=1
+32 894 86 18	text=No end date lines=1
+155 962 73 18	text=Advanced lines=1
+139 90 125 20	text=Add medication lines=1
+# germanLargestFont
+32 183 338 35	role=textField label=z. B. Ozempic value=Ozempic actionable=True
+32 264 338 35	role=textField label=z. B. 1,0 mg value=1.0 mg actionable=True
+16 331 370 30	role=staticText label=Einnahme-Erfassung heading=True
+32 376 338 44	role=staticText label=Einnahmen erfassen
+309 384 61 28	id=med.edit.trackIntake role=switch value=1 actionable=True
+16 452 370 30	role=staticText label=Zeitplan heading=True
+32 504 85 32	role=staticText label=Wie oft
+133 503 237 35	role=button label=Wie oft value=Alle paar Monate an einem Tag actionable=True
+32 564 115 32	role=staticText label=Intervall
+155 564 113 32	role=staticText label=3 Monate
+276 564 47 32	role=button label=Verringern actionable=True
+323 564 47 32	role=button label=Erhöhen actionable=True
+32 624 210 32	role=staticText label=Tag im Monat
+250 624 17 32	role=staticText label=1
+276 624 47 32	role=button label=Verringern actionable=True
+323 624 47 32	role=button label=Erhöhen actionable=True
+16 694 370 30	role=staticText label=Erinnerungszeiten heading=True
+32 740 100 43	role=button label=Zeit 1 value=08:00 actionable=True
+32 800 338 83	role=button actionable=True
+32 800 338 83	role=staticText label=Zeit hinzufügen
+16 915 370 30	role=staticText label=Behandlungszeitraum heading=True
+32 960 136 32	role=staticText label=Beginnt am
+32 997 200 43	role=button label=30. Nov. 2026 actionable=True
+32 1061 338 32	role=switch label=Kein Enddatum value=1 actionable=True
+16 1123 370 44	id=med.add.advanced role=button label=Erweitert value=Eingeklappt actionable=True
+152 90 99 20	role=staticText label=Medikament heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=Hinzufügen actionable=True
+32 183 338 35	text=Ozempic lines=1
+32 264 338 35	text=1.0 mg lines=1
+16 331 370 30	text=Einnahme-Erfassung lines=1
+32 382 243 32	text=Einnahmen erfassen lines=1
+16 452 370 30	text=Zeitplan lines=1
+32 504 85 32	text=Wie oft lines=1
+133 503 209 35	text=Alle paar Monate an einem Tag lines=1
+32 564 115 32	text=Intervall lines=1
+155 564 113 32	text=3 Monate lines=1
+32 624 210 32	text=Tag im Monat lines=1
+250 624 17 32	text=1 lines=1
+16 694 370 30	text=Erinnerungszeiten lines=1
+44 744 76 35	text=08:00 lines=1
+32 850 187 32	text=Zeit hinzufügen lines=1
+16 915 370 30	text=Behandlungszeitraum lines=1
+32 960 136 32	text=Beginnt am lines=1
+44 1001 176 35	text=30. Nov. 2026 lines=1
+32 1061 182 32	text=Kein Enddatum lines=1
+129 1129 112 32	text=Erweitert lines=1
+152 90 99 20	text=Medikament lines=1
+# germanLight
+32 172 338 20	role=textField label=z. B. Ozempic value=Ozempic actionable=True
+32 232 338 20	role=textField label=z. B. 1,0 mg value=1.0 mg actionable=True
+16 288 370 15	role=staticText label=Einnahme-Erfassung heading=True
+32 319 338 44	role=staticText label=Einnahmen erfassen
+309 327 61 28	id=med.edit.trackIntake role=switch value=1 actionable=True
+16 395 370 15	role=staticText label=Zeitplan heading=True
+32 440 51 18	role=staticText label=Wie oft
+118 438 252 20	role=button label=Wie oft value=Alle paar Monate an einem Tag actionable=True
+32 500 163 18	role=staticText label=Intervall
+203 500 65 18	role=staticText label=3 Monate
+276 493 47 32	role=button label=Verringern actionable=True
+323 493 47 32	role=button label=Erhöhen actionable=True
+32 560 218 18	role=staticText label=Tag im Monat
+258 560 10 18	role=staticText label=1
+276 553 47 32	role=button label=Verringern actionable=True
+323 553 47 32	role=button label=Erhöhen actionable=True
+16 623 370 15	role=staticText label=Erinnerungszeiten heading=True
+32 659 70 34	role=button label=Zeit 1 value=08:00 actionable=True
+32 714 338 44	role=button actionable=True
+32 714 338 44	role=staticText label=Zeit hinzufügen
+16 790 370 15	role=staticText label=Behandlungszeitraum heading=True
+32 834 80 18	role=staticText label=Beginnt am
+238 826 132 34	role=button label=30. Nov. 2026 actionable=True
+32 889 338 28	role=switch label=Kein Enddatum value=1 actionable=True
+16 949 370 44	id=med.add.advanced role=button label=Erweitert value=Eingeklappt actionable=True
+152 90 99 20	role=staticText label=Medikament heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=Hinzufügen actionable=True
+32 172 338 20	text=Ozempic lines=1
+32 232 338 20	text=1.0 mg lines=1
+16 288 370 15	text=Einnahme-Erfassung lines=1
+32 332 144 18	text=Einnahmen erfassen lines=1
+16 395 370 15	text=Zeitplan lines=1
+32 440 51 18	text=Wie oft lines=1
+118 438 236 20	text=Alle paar Monate an einem Tag lines=1
+32 500 163 18	text=Intervall lines=1
+203 500 65 18	text=3 Monate lines=1
+32 560 218 18	text=Tag im Monat lines=1
+258 560 10 18	text=1 lines=1
+16 623 370 15	text=Erinnerungszeiten lines=1
+44 666 46 20	text=08:00 lines=1
+70 727 110 18	text=Zeit hinzufügen lines=1
+32 723 0 0	text=Zeit hinzufügen
+16 790 370 15	text=Behandlungszeitraum lines=1
+32 834 80 18	text=Beginnt am lines=1
+250 833 108 20	text=30. Nov. 2026 lines=1
+32 894 106 18	text=Kein Enddatum lines=1
+159 962 65 18	text=Erweitert lines=1
+152 90 99 20	text=Medikament lines=1
+# koreanLight
+32 174 338 20	role=textField label=예: Ozempic value=Ozempic actionable=True
+32 234 338 20	role=textField label=예: 1.0 mg value=1.0 mg actionable=True
+16 288 370 19	role=staticText label=복용 추적 heading=True
+32 323 338 44	role=staticText label=복용 추적
+309 331 61 28	id=med.edit.trackIntake role=switch value=1 actionable=True
+16 399 370 19	role=staticText label=일정 heading=True
+32 444 28 22	role=staticText label=빈도
+200 443 170 25	role=button label=빈도 value=몇 개월마다 특정 날짜 actionable=True
+32 504 187 22	role=staticText label=간격
+227 504 41 22	role=staticText label=3 개월
+276 499 47 32	role=button label=감소 actionable=True
+323 499 47 32	role=button label=증가 actionable=True
+32 564 218 22	role=staticText label=매월 날짜
+258 566 10 18	role=staticText label=1
+276 559 47 32	role=button label=감소 actionable=True
+323 559 47 32	role=button label=증가 actionable=True
+16 629 370 19	role=staticText label=알림 시각 heading=True
+32 669 95 34	role=button label=시각 1 value=오전 8:00 actionable=True
+32 724 338 44	role=button actionable=True
+32 724 338 44	role=staticText label=시각 추가
+16 800 370 19	role=staticText label=복용 기간 heading=True
+32 846 42 22	role=staticText label=시작일
+217 840 153 34	role=button label=2026년 11월 30일 actionable=True
+32 903 338 28	role=switch label=종료일 없음 value=1 actionable=True
+16 963 370 44	id=med.add.advanced role=button label=고급 value=접힘 actionable=True
+175 88 51 25	role=staticText label=약 추가 heading=True
+16 78 44 44	id=hl.sheet.close role=button label=취소 actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=추가 actionable=True
+32 174 338 20	text=Ozempic lines=1
+32 234 338 20	text=1.0 mg lines=1
+16 288 370 19	text=복용 추적 lines=1
+32 334 59 22	text=복용 추적 lines=1
+16 399 370 19	text=일정 lines=1
+32 444 28 22	text=빈도 lines=1
+200 443 153 25	text=몇 개월마다 특정 날짜 lines=1
+32 504 187 22	text=간격 lines=1
+227 504 41 22	text=3 개월 lines=1
+32 564 218 22	text=매월 날짜 lines=1
+258 566 10 18	text=1 lines=1
+16 629 370 19	text=알림 시각 lines=1
+44 674 71 25	text=오전 8:00 lines=1
+70 735 59 22	text=시각 추가 lines=1
+32 733 0 0	text=시각 추가
+16 800 370 19	text=복용 기간 lines=1
+32 846 42 22	text=시작일 lines=1
+229 844 129 25	text=2026년 11월 30일 lines=1
+32 906 73 22	text=종료일 없음 lines=1
+178 974 28 22	text=고급 lines=1
+175 88 51 25	text=약 추가 lines=1

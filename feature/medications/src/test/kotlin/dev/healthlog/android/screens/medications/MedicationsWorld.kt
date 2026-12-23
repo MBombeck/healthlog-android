@@ -110,7 +110,8 @@ class MedicationsWorld(mode: Mode = Mode.filled) {
 
     private fun write(method: String, path: String, body: String): Pair<Int, String> {
         if ("t-nap-1" in body) if (""""status":"taken"""" in body) taken += "nap" else taken -= "nap"
-        val row = """{"id":"row-1","medicationId":"nap","scheduledFor":"2026-11-30T07:00:00Z","takenAt":"2026-11-30T09:41:00Z","skipped":false}"""
+        val id = if ("t-nap-1" in body) "t-nap-1" else "row-1"
+        val row = """{"id":"$id","medicationId":"nap","scheduledFor":"2026-11-30T07:00:00Z","takenAt":"2026-11-30T09:41:00Z","skipped":false}"""
         return when {
             path == "/api/medications/layout" -> 200 to """{"data":{"version":1,"order":["nap","lis"],"updatedAt":"2026-11-30T09:42:00Z"},"error":null}"""
             method == "DELETE" -> 200 to """{"data":{"deleted":true},"error":null}"""
@@ -128,7 +129,11 @@ class MedicationsWorld(mode: Mode = Mode.filled) {
             path == "/api/medications/compliance" -> complianceSummary
             path == "/api/medications/ibu/compliance" ->
                 """{"applicable":false,"notApplicableReason":"NO_LOCAL_SCHEDULE","compliance7":${window(0, 0, 0)},"compliance30":${window(0, 0, 0)},"dailyCompliance":{}}"""
-            path.endsWith("/compliance") -> compliance(if ("/nap/" in path) 58 else if ("/tru/" in path) 100 else 93, missed = if ("/tru/" in path) 0 else 2)
+            path.endsWith("/compliance") -> when {
+                "/nap/" in path -> compliance(58, missed = 25, "2026-11-30", "overdue")
+                "/tru/" in path -> compliance(100, missed = 0)
+                else -> compliance(93, missed = 2)
+            }
             path.endsWith("/intake") -> events
             path.endsWith("/dose-history") -> if (mode == Mode.olderServer) return 404 to """{"data":null,"error":"not found"}""" else history
             path.endsWith("/inventory") -> inventory
@@ -187,7 +192,7 @@ class MedicationsWorld(mode: Mode = Mode.filled) {
         {"medicationId":"vit","applicable":false,"notApplicableReason":"INTAKE_NOT_TRACKED","compliance7":${window(0, 0, 0)},"compliance30":${window(0, 0, 0)}}
     ]}"""
 
-    private fun compliance(rate: Int, missed: Int) = buildString {
+    private fun compliance(rate: Int, missed: Int, day: String = "2026-12-01", state: String = "upcoming") = buildString {
         val first = Instant.parse("2026-09-02T00:00:00Z")
         val days = (0 until 90).joinToString(",") { index ->
             val day = first.plusSeconds(index * 86_400L).toString().take(10)
@@ -195,7 +200,7 @@ class MedicationsWorld(mode: Mode = Mode.filled) {
             """"$day":{"expected":1,"taken":${onTime + late},"skipped":0,"onTime":$onTime,"late":$late,"veryLate":0,"due":true,"expectedCount":1}"""
         }
         append("""{"applicable":true,"compliance7":${window(100, 7, 0)},"compliance30":${window(rate, 28, missed)},""")
-        append(""""complianceDisplay":${display(rate, missed, """{"targetAt":"2026-12-01T07:00:00Z","state":"upcoming","dueAt":"2026-12-01T06:00:00Z","overdueSince":"2026-12-01T08:00:00Z","missedAfter":"2026-12-01T12:00:00Z"}""")},""")
+        append(""""complianceDisplay":${display(rate, missed, """{"targetAt":"${day}T07:00:00Z","state":"$state","dueAt":"${day}T06:00:00Z","overdueSince":"${day}T08:00:00Z","missedAfter":"${day}T14:00:00Z"}""")},""")
         append(""""dailyCompliance":{$days}}""")
     }
 

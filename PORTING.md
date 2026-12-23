@@ -753,7 +753,7 @@ A date for the server is `iso8601(instant)`: whole seconds, as `JSONEncoder` wri
 
 ## Identifiers and what is read aloud
 
-`accessibilityIdentifier` becomes `testTag` with the same text. The captures are compared by it, so none may be missing.
+`accessibilityIdentifier` becomes `testTag` with the same text. The captures are compared by it, so none may be missing. An element is as large as the point in the chain where the tag stands: before `padding` it includes the padding, after `offset` it has moved along.
 
 | SwiftUI | Compose |
 |---|---|

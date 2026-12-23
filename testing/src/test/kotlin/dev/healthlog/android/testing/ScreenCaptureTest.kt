@@ -67,7 +67,7 @@ class ScreenCaptureTest(private val variant: CaptureVariant) : ScreenCapture(var
                         .semantics { contentDescription = "Reminders on" },
                     style,
                 )
-                BasicText("Below", Modifier.testTag("below").offset(y = 2000.dp), style)
+                BasicText("Below", Modifier.offset(y = 2000.dp).testTag("below"), style)
             }
         }
         assertEquals(variant.language, language)
@@ -102,7 +102,7 @@ class ScreenCaptureTest(private val variant: CaptureVariant) : ScreenCapture(var
     @Test
     fun `files lie next to each other and match`() {
         val screen = capture("harness-files", moment = Instant.parse("2026-03-29T00:30:00Z"), zone = ZoneId.of("Europe/Berlin")) {
-            BasicText("A", Modifier.testTag("a").offset(x = 10.dp, y = 20.dp))
+            BasicText("A", Modifier.offset(x = 10.dp, y = 20.dp).testTag("a"))
         }
         val picture = BitmapFactory.decodeFile("build/outputs/captures/harness-files/${variant.name}.png")
         assertEquals(CaptureVariant.WIDTH * 3, picture.width)

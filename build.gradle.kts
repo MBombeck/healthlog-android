@@ -31,6 +31,8 @@ subprojects {
         val vectors = rootDir.resolve("port/vectors/values")
         inputs.dir(vectors).withPathSensitivity(PathSensitivity.RELATIVE)
         systemProperty("healthlog.vectors", vectors.path)
+        // Declared, so a result from the build cache brings its captures along.
+        outputs.dir(project.layout.buildDirectory.dir("outputs/captures")).withPropertyName("captures")
         testLogging { exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL }
     }
 

@@ -9,6 +9,7 @@ import dev.healthlog.android.util.HTTPURLResponse
 import dev.healthlog.android.util.HandWrittenCodable
 import dev.healthlog.android.util.KeyedDecodingContainer
 import dev.healthlog.android.util.decodeJSON
+import dev.healthlog.android.util.hlJson
 import dev.healthlog.android.util.tryOrNull
 import java.time.Instant
 import kotlinx.serialization.Serializable
@@ -122,7 +123,8 @@ class MfaEnrollmentRepository(private val api: APIClientProtocol) {
         const val enrollCookiePendingValue = "required"
 
         internal fun projection(from: ByteArray): AuthMeMfaEnrollment? =
-            tryOrNull { decodeJSON<APIEnvelope<AuthMeMfaEnrollment>>(from) }?.data ?: tryOrNull { decodeJSON<AuthMeMfaEnrollment>(from) }
+            tryOrNull { hlJson.decodeFromString(APIEnvelope.Serializer(AuthMeMfaEnrollment.serializer()), from.decodeToString()) }?.data
+                ?: tryOrNull { decodeJSON<AuthMeMfaEnrollment>(from) }
 
         internal fun enrollmentStatus(fromSetCookieOf: HTTPURLResponse): MfaEnrollmentStatus {
             val header = fromSetCookieOf.value(forHTTPHeaderField = "Set-Cookie") ?: return MfaEnrollmentStatus.None

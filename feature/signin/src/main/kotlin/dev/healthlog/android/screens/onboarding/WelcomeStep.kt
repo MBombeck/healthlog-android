@@ -1,6 +1,7 @@
 package dev.healthlog.android.screens.onboarding
 
 import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -42,7 +43,6 @@ import dev.healthlog.android.designsystem.Text
 import dev.healthlog.android.designsystem.localizedString
 import dev.healthlog.android.designsystem.swiftUISpring
 import dev.healthlog.android.designsystem.R
-import kotlinx.coroutines.delay
 
 /** What the app is, on one screen. The button stands under the scrolling part, so it is always in reach. */
 @Composable
@@ -108,7 +108,8 @@ private fun Modifier.entrance(index: Int): Modifier {
     val shown = remember { Animatable(if (reduceMotion) 1f else 0f) }
     LaunchedEffect(Unit) {
         if (shown.value == 1f) return@LaunchedEffect
-        delay(50L * (index + 1))
+        // A wait as part of the motion: a spring has no delay of its own.
+        shown.animateTo(0f, tween(50 * (index + 1)))
         shown.animateTo(1f, swiftUISpring(response = 0.3, dampingFraction = 0.85, visibilityThreshold = 0.005f))
     }
     return graphicsLayer {

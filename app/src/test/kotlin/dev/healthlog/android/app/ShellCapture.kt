@@ -1,11 +1,15 @@
 package dev.healthlog.android.app
 
 import android.content.Context
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.remember
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.test.core.app.ApplicationProvider
 import dev.healthlog.android.cache.SWRCache
+import dev.healthlog.android.designsystem.HLColor
 import dev.healthlog.android.repositories.OutboxStore
 import dev.healthlog.android.repositories.PlainOutboxPayloads
 import dev.healthlog.android.services.InMemoryKeychain
@@ -68,6 +72,6 @@ class ShellCapture(variant: CaptureVariant) : ScreenCapture(variant) {
 
     @Test
     fun loading() {
-        capture("root-loading") { LoadingScreen() }
+        capture("root-loading") { Box(Modifier.background(HLColor.background)) { LoadingScreen() } }
     }
 }

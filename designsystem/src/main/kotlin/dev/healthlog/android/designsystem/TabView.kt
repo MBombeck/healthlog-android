@@ -21,6 +21,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
@@ -38,6 +39,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.em
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.emptyFlow
 
@@ -59,6 +61,9 @@ object TabBarMetrics {
 
     /** What a page leaves free above the lower edge of the screen. */
     val safeArea: Dp = 83.dp
+
+    /** What stands under the glass, so a text below the bar no longer reads: the colour the bar has on the pictures. */
+    internal val backing: Color get() = if (HLAppearance.colorScheme == ColorScheme.dark) Color(hex = 0x35363A) else Color(hex = 0xF9F7F3)
 
     /** The bar of a phone; it does not grow over a wide window. */
     val maxWidth: Dp = 402.dp
@@ -93,6 +98,7 @@ private fun <Value> TabBar(tabs: List<Tab<Value>>, selection: Value, onSelect: (
             .fillMaxWidth()
             .height(TabBarMetrics.height)
             .hlGlassEffect(fallback = HLSurface.secondary)
+            .background(TabBarMetrics.backing.opacity(HLFloatingPeriodControl.backingOpacity), Capsule)
             .padding(TabBarMetrics.inset),
     ) {
         val capsule = (maxWidth + TabBarMetrics.overlap * (tabs.size - 1)) / tabs.size
@@ -132,7 +138,11 @@ private fun <Value> TabBar(tabs: List<Tab<Value>>, selection: Value, onSelect: (
                     Box(Modifier.offset(y = 6.dp).size(28.dp, 24.dp), Alignment.Center) {
                         Image(tab.systemImage, font = Font.system(21.dp, Font.Weight.medium), foregroundStyle = ink, filled = true)
                     }
-                    Text(tab.title, Modifier.offset(y = 31.dp).clearAndSetSemantics {}, Font.system(10.dp, Font.Weight.medium), ink, lineLimit = 1)
+                    // Set without the letter spacing that small text has elsewhere.
+                    BasicText(
+                        tab.title, Modifier.offset(y = 31.dp).clearAndSetSemantics {},
+                        Font.system(10.dp, Font.Weight.medium).textStyle().copy(color = ink, letterSpacing = 0.em), maxLines = 1,
+                    )
                 }
             }
         }

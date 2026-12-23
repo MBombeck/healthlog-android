@@ -5,6 +5,7 @@ import android.content.ComponentName
 import android.content.Context
 import android.content.pm.ActivityInfo
 import androidx.activity.ComponentActivity
+import androidx.compose.ui.test.ComposeTimeoutException
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasTestTag
@@ -15,6 +16,8 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipeUp
 import androidx.test.core.app.ApplicationProvider
 import dev.healthlog.android.cache.SWRCache
 import dev.healthlog.android.designsystem.HLEnvironment
@@ -95,10 +98,9 @@ class SignInFlowTest {
         Bundle.main = Bundle()
     }
 
-    private fun data(json: String) = MockResponse.Builder().code(200).setHeader("Content-Type", "application/json").body("""{"data":$json,"error":null}""").build()
-
-    private fun refusal(status: Int, message: String, meta: String = "{}") =
-        MockResponse.Builder().code(status).setHeader("Content-Type", "application/json").body("""{"data":null,"error":"$message","meta":$meta}""").build()
+    private fun json(status: Int, body: String) = MockResponse.Builder().code(status).setHeader("Content-Type", "application/json").body(body).build()
+    private fun data(json: String) = json(200, """{"data":$json,"error":null}""")
+    private fun refusal(status: Int, message: String) = json(status, """{"data":null,"error":"$message"}""")
 
     private val session = """{"token":"bearer-1","refreshToken":"refresh-1","user":{"id":"user-1","username":"anna","displayName":"Anna"}}"""
 
@@ -107,7 +109,7 @@ class SignInFlowTest {
         "/api/auth/oidc/status" -> data("""{"enabled":false}""")
         "/api/auth/login" -> when {
             "correct horse" !in request.body?.utf8().orEmpty() -> refusal(401, "Invalid credentials")
-            asksForCode -> refusal(401, "MFA required", """{"mfaRequired":true,"mfaTicket":"ticket-1","methods":["totp","recovery"]}""")
+            asksForCode -> json(200, """{"data":null,"error":null,"meta":{"mfaRequired":true,"mfaTicket":"ticket-1","methods":["totp","recovery"]}}""")
             else -> data(session)
         }
         "/api/auth/mfa/verify" -> if ("123456" in request.body?.utf8().orEmpty()) data(session) else refusal(401, "Invalid code")
@@ -146,7 +148,11 @@ class SignInFlowTest {
         return container
     }
 
-    private fun waitFor(tag: String) = compose.waitUntil("$tag; asked $asked", 20_000) { compose.onAllNodesWithTag(tag).fetchSemanticsNodes().isNotEmpty() }
+    private fun waitFor(tag: String) = try {
+        compose.waitUntil(tag, 20_000) { compose.onAllNodesWithTag(tag).fetchSemanticsNodes().isNotEmpty() }
+    } catch (error: ComposeTimeoutException) {
+        throw AssertionError("$tag never came; asked $asked", error)
+    }
 
     private fun tap(tag: String) {
         waitFor(tag)
@@ -183,7 +189,9 @@ class SignInFlowTest {
 
         // The medical notice stands before the app, with its sources behind it.
         waitFor("disclaimer.ack.confirm")
-        compose.onNodeWithTag("disclaimer.ack.sourcesLink").performScrollTo().performClick()
+        // Up past the button that lies over the foot of the page.
+        repeat(2) { compose.onNodeWithTag("disclaimer.ack.sourcesLink").performTouchInput { swipeUp(startY = centerY, endY = centerY - 1_000f) } }
+        compose.onNodeWithTag("disclaimer.ack.sourcesLink").performClick()
         waitFor("sources.hub")
         tap("BackButton")
         tap("disclaimer.ack.confirm")

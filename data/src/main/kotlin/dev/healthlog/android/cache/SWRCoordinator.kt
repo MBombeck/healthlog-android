@@ -1,0 +1,272 @@
+package dev.healthlog.android.cache
+
+import dev.healthlog.android.services.HLLog
+import dev.healthlog.android.services.ReachabilityProviding
+import dev.healthlog.android.util.DataChangeEpoch
+import dev.healthlog.android.util.HLClock
+import dev.healthlog.android.util.HLError
+import dev.healthlog.android.util.encodeJSON
+import dev.healthlog.android.util.hlJson
+import dev.healthlog.android.util.timeIntervalSince
+import dev.healthlog.android.util.tryOrNull
+import dev.healthlog.android.util.value
+import java.time.Instant
+import java.util.UUID
+import kotlin.coroutines.AbstractCoroutineContextElement
+import kotlin.coroutines.CoroutineContext
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Deferred
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.async
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.withContext
+import kotlinx.serialization.KSerializer
+import kotlinx.serialization.serializer
+
+/** What a page hears: first what is stored, then what the server says. */
+sealed interface SWRState<out T> {
+    data object Empty : SWRState<Nothing>
+
+    /** [age] in seconds. */
+    data class Cached<out T>(val value: T, val age: Double) : SWRState<T>
+    data class Fresh<out T>(val value: T) : SWRState<T>
+    data class Failed<out T>(val error: HLError, val lastKnown: T?) : SWRState<T>
+}
+
+/** Who asks. A person who pulls the page down does not wait forever for a request somebody else started. */
+enum class RefreshIntent { system, userInitiated }
+
+/** Stored answers first, one request per key at a time, and nothing of one account in the next. An actor in Swift. */
+class SWRCoordinator(
+    /** Opens the store. Asked once, by the first read. */
+    openCache: suspend () -> SWRCache,
+    private val reachability: ReachabilityProviding,
+    /** Throws the file away and opens a new one. */
+    private val rebuildCache: suspend () -> SWRCache = openCache,
+    dispatcher: CoroutineDispatcher = Dispatchers.Default,
+) {
+    constructor(cache: SWRCache, reachability: ReachabilityProviding, dispatcher: CoroutineDispatcher = Dispatchers.Default) :
+        this(openCache = { cache }, reachability = reachability, dispatcher = dispatcher)
+
+    internal val isolation = dispatcher.limitedParallelism(1)
+    internal val tasks = CoroutineScope(SupervisorJob() + isolation)
+    private var cacheState: Deferred<SWRCache> = tasks.async(start = kotlinx.coroutines.CoroutineStart.LAZY) { openCache() }
+
+    /** The request on its way, by key. */
+    private val inflight = mutableMapOf<String, Deferred<Any>>()
+    private val inflightCount = MutableStateFlow(0)
+
+    /** Counts the ends of sessions. What was fetched under an earlier one is not written. */
+    internal var sessionEpoch = 0
+        private set
+
+    internal val pendingWrites = mutableMapOf<UUID, Job>()
+    internal val pendingWriteHashes = mutableMapOf<UUID, String>()
+
+    /** For tests: runs between the check and the write of a row. */
+    internal var persistGate: (suspend () -> Unit)? = null
+
+    /** Counts the writes of a key. What was fetched before one is older than the shelf. */
+    internal val writeGenerations = mutableMapOf<String, Int>()
+
+    /** Fetched, handed on, but not written yet. */
+    internal val landed = mutableMapOf<String, LandedValue>()
+
+    /** The keys this very call is already fetching. To wait for one of them would be to wait for oneself. */
+    private class KeysOnStack(val keys: Set<String>) : AbstractCoroutineContextElement(Key) {
+        companion object Key : CoroutineContext.Key<KeysOnStack>
+    }
+
+    private suspend fun cache(): SWRCache = cacheState.value()
+
+    internal suspend fun write(key: CacheKey, payload: ByteArray) = cache().write(key, payload)
+
+    /** Seconds. */
+    suspend fun sweepOlderThan(maxAge: Double, now: Instant = HLClock.now()): Int = withContext(isolation) {
+        tryOrNull { cache().sweepOlderThan(maxAge, now) } ?: 0.also { HLLog.cache.error("SWR cache sweep failed") }
+    }
+
+    suspend fun sweepKeepingNewest(maxRows: Int = defaultMaxRows): Int = withContext(isolation) {
+        tryOrNull { cache().sweepKeepingNewest(maxRows) } ?: 0.also { HLLog.cache.error("SWR cache cap sweep failed") }
+    }
+
+    suspend fun foregroundMaintenanceSweep(
+        maxAge: Double = 30.0 * 24 * 60 * 60,
+        maxRows: Int = defaultMaxRows,
+        now: Instant = HLClock.now(),
+    ): Int = sweepOlderThan(maxAge, now) + sweepKeepingNewest(maxRows)
+
+    /** Stored, then fresh. Asks the server only when the stored one is old, missing, or [forceRevalidate] says so. */
+    fun <T : Any> observe(
+        key: CacheKey,
+        serializer: KSerializer<T>,
+        forceRevalidate: Boolean = false,
+        intent: RefreshIntent = RefreshIntent.system,
+        fetch: suspend () -> T,
+    ): Flow<SWRState<T>> = flow {
+        val cached = withContext(isolation) { landedRow<T>(key) } ?: storedRow(key, serializer)
+        emit(if (cached == null) SWRState.Empty else SWRState.Cached(cached.value, HLClock.now().timeIntervalSince(cached.updatedAt)))
+        if (cached != null && !reachability.isCurrentlyOnline()) return@flow
+        if (!forceRevalidate && cached != null && !cached.isStale(per = key)) {
+            emit(SWRState.Fresh(cached.value))
+            return@flow
+        }
+        val state = try {
+            SWRState.Fresh(withContext(isolation) { revalidateSingleFlight(key, serializer, intent, fetch) })
+        } catch (cancellation: CancellationException) {
+            throw cancellation
+        } catch (error: Exception) {
+            SWRState.Failed(error as? HLError ?: HLError.Unknown(error.toString()), lastKnown = cached?.value)
+        }
+        emit(state)
+    }
+
+    inline fun <reified T : Any> observe(
+        key: CacheKey,
+        forceRevalidate: Boolean = false,
+        intent: RefreshIntent = RefreshIntent.system,
+        noinline fetch: suspend () -> T,
+    ): Flow<SWRState<T>> = observe(key, serializer<T>(), forceRevalidate, intent, fetch)
+
+    /** Decoding a year of readings takes a while. It does not hold up the others. */
+    private suspend fun <T : Any> storedRow(key: CacheKey, serializer: KSerializer<T>): Cached<T>? {
+        val raw = withContext(isolation) { cache().readPayload(key) } ?: return null
+        val value = withContext(Dispatchers.Default) { SWRCache.decodePayload(raw.value, key, serializer) } ?: return null
+        return Cached(value, raw.updatedAt)
+    }
+
+    private suspend fun <T : Any> revalidateSingleFlight(
+        key: CacheKey,
+        serializer: KSerializer<T>,
+        intent: RefreshIntent = RefreshIntent.system,
+        fetch: suspend () -> T,
+    ): T {
+        val hash = key.persistentHash
+        // Before the fetch, so a sign-out during it is noticed.
+        val epoch = sessionEpoch
+        val onStack = currentCoroutineContext()[KeysOnStack]?.keys.orEmpty()
+        if (hash in onStack) return fetchAndWriteThrough(key, serializer, epoch, fetch)
+        val existing = inflight[hash]
+        if (existing != null) {
+            val value = when (intent) {
+                RefreshIntent.system -> existing.value()
+                // Too long: ask again. The first request goes on for the others.
+                RefreshIntent.userInitiated -> attach(existing, within = userInitiatedAttachBound) ?: run {
+                    logRefresh(mode = "issued", key)
+                    return fetchAndWriteThrough(key, serializer, epoch, fetch)
+                }
+            }
+            logRefresh(mode = "attached", key)
+            @Suppress("UNCHECKED_CAST")
+            return value as T
+        }
+        logRefresh(mode = "winner", key)
+        val task = tasks.async(KeysOnStack(onStack + hash)) { fetchAndWriteThrough(key, serializer, epoch, fetch) }
+        inflight[hash] = task
+        inflightCount.value = inflight.size
+        try {
+            return task.value()
+        } finally {
+            if (inflight[hash] === task) inflight.remove(hash)
+            inflightCount.value = inflight.size
+        }
+    }
+
+    /** How many requests are on their way, for the line that says so. */
+    val inflightCounts: StateFlow<Int>
+        get() = inflightCount
+
+    internal fun finishPendingWrite(id: UUID) {
+        pendingWrites.remove(id)
+        pendingWriteHashes.remove(id)
+        forgetLanded(writtenBy = id)
+    }
+
+    /** For tests: waits until every row is on the shelf. */
+    internal suspend fun drainPendingWrites() = withContext(isolation) {
+        while (pendingWrites.isNotEmpty()) pendingWrites.values.toList().forEach { it.join() }
+    }
+
+    /** Stores a value the app itself changed. */
+    suspend fun <T : Any> writeThrough(key: CacheKey, serializer: KSerializer<T>, value: T) = withContext(isolation) {
+        bumpWriteGeneration(key)
+        settlePendingWrites(listOf(key))
+        tryOrNull { cache().write(key, payload = hlJson.encodeToString(serializer, value).encodeToByteArray()) }
+            ?: HLLog.cache.warning("Cache writeThrough failed for ${key.canonicalString}")
+    }
+
+    suspend inline fun <reified T : Any> writeThrough(key: CacheKey, value: T) = writeThrough(key, serializer<T>(), value)
+
+    /** Only what is stored. Asks nobody. */
+    suspend fun <T : Any> peek(key: CacheKey, serializer: KSerializer<T>): Cached<T>? = withContext(isolation) { cache().read(key, serializer) }
+
+    suspend inline fun <reified T : Any> peek(key: CacheKey): Cached<T>? = peek(key, serializer<T>())
+
+    /** One value: the stored one while it is fresh or there is no network, else the server's. */
+    suspend fun <T : Any> fetchCachingFirst(
+        key: CacheKey,
+        serializer: KSerializer<T>,
+        forceRevalidate: Boolean = false,
+        fetch: suspend () -> T,
+    ): T = withContext(isolation) {
+        val cached = landedRow<T>(key) ?: cache().read(key, serializer)
+        if (!forceRevalidate && cached != null && !cached.isStale(per = key)) return@withContext cached.value
+        if (cached != null && !reachability.isCurrentlyOnline()) return@withContext cached.value
+        revalidateSingleFlight(key, serializer, fetch = fetch)
+    }
+
+    suspend inline fun <reified T : Any> fetchCachingFirst(
+        key: CacheKey,
+        forceRevalidate: Boolean = false,
+        noinline fetch: suspend () -> T,
+    ): T = fetchCachingFirst(key, serializer<T>(), forceRevalidate, fetch)
+
+    suspend fun invalidate(keys: List<CacheKey>) = withContext(isolation) {
+        // A view that just loaded loads again after a change.
+        DataChangeEpoch.bump()
+        keys.forEach(::bumpWriteGeneration)
+        settlePendingWrites(keys)
+        tryOrNull { cache().invalidate(keys) } ?: HLLog.cache.warning("Cache invalidate failed")
+    }
+
+    /**
+     * Every row goes: on sign-out, on another server. The next account must not
+     * see one of them, so what cannot be emptied is thrown away with its file.
+     */
+    suspend fun invalidateAll() = withContext(isolation) {
+        DataChangeEpoch.bump()
+        // The session ends before the rows go.
+        sessionEpoch += 1
+        landed.clear()
+        inflight.values.forEach { it.cancel() }
+        inflight.clear()
+        inflightCount.value = 0
+        // A row that is already being written would land after the emptying.
+        val drainingWrites = pendingWrites.values.toList()
+        pendingWrites.clear()
+        pendingWriteHashes.clear()
+        drainingWrites.forEach { it.cancel() }
+        drainingWrites.forEach { it.join() }
+        repeat(2) {
+            if (tryOrNull { cache().invalidateAll() } != null) return@withContext
+            HLLog.cache.warning("Cache invalidateAll failed")
+        }
+        val rebuilt = rebuildCache()
+        cacheState = tasks.async { rebuilt }
+    }
+
+    companion object {
+        /** Months of daily rows for every metric are far fewer. */
+        const val defaultMaxRows = 4000
+    }
+}
+
+// omitted: pending, resolved: the cache opens in one lazy coroutine

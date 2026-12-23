@@ -50,5 +50,6 @@ val Medication.compositionLines: List<MedicationIngredient>?
 /** Whether a composition is stored: tells a failed read from a medication without one. */
 val Medication.expectsComposition: Boolean
     get() = hasIngredients == true || compositionLines != null
-// omitted: displayName, amountText: need NutrientDisplay, which comes with the nutrition models; the row stays open for them
+// omitted: displayName, amountText: need the names of the nutrients, with the nutrition package
 // omitted: Lossy: a JSON tree has no read position to move past a broken element
+// omitted: line: `decodeLossyArray` does it

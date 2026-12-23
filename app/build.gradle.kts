@@ -54,6 +54,8 @@ android {
         disable += "ModifierParameter"
         // The texts are those of the iOS catalogue, letter by letter.
         disable += setOf("Typos", "TypographyDashes", "TypographyEllipsis", "TypographyFractions", "TypographyQuotes", "TypographyOther")
+        // `edit { }` does not say whether the commit worked, and the Keychain has to know.
+        disable += "UseKtx"
     }
 
     testOptions {

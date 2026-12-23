@@ -1,0 +1,200 @@
+{
+  "exchanges" : [
+    {
+      "body" : {
+        "skipped" : false,
+        "status" : "taken",
+        "takenAt" : "2026-12-23T06:00:00Z"
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "PUT",
+      "path" : "/api/medications/med-1/intake/intake-1",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "id" : "intake-1",
+          "medicationId" : "med-1",
+          "scheduledFor" : "2026-12-23T06:00:00.000Z",
+          "skipped" : false,
+          "slotInstant" : "2026-12-23T06:00:00.000Z",
+          "status" : "taken",
+          "syncVersion" : 3,
+          "takenAt" : "2026-12-23T06:00:00.000Z"
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "skipped" : true,
+        "status" : "skipped",
+        "takenAt" : null
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "PUT",
+      "path" : "/api/medications/med-1/intake/intake-1",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "id" : "intake-1",
+          "medicationId" : "med-1",
+          "scheduledFor" : "2026-12-23T06:00:00.000Z",
+          "skipped" : false,
+          "slotInstant" : "2026-12-23T06:00:00.000Z",
+          "status" : "taken",
+          "syncVersion" : 3,
+          "takenAt" : "2026-12-23T06:00:00.000Z"
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "takenAt" : "2026-12-23T08:00:00Z"
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "PUT",
+      "path" : "/api/medications/med-1/intake/intake-1",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "id" : "intake-1",
+          "medicationId" : "med-1",
+          "scheduledFor" : "2026-12-23T06:00:00.000Z",
+          "skipped" : false,
+          "slotInstant" : "2026-12-23T06:00:00.000Z",
+          "status" : "taken",
+          "syncVersion" : 3,
+          "takenAt" : "2026-12-23T06:00:00.000Z"
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "forceSlotInstant" : "2026-12-23T06:00:00Z"
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "PUT",
+      "path" : "/api/medications/med-1/intake/intake-1",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "id" : "intake-1",
+          "medicationId" : "med-1",
+          "scheduledFor" : "2026-12-23T06:00:00.000Z",
+          "skipped" : false,
+          "slotInstant" : "2026-12-23T06:00:00.000Z",
+          "status" : "taken",
+          "syncVersion" : 3,
+          "takenAt" : "2026-12-23T06:00:00.000Z"
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "forceSlotInstant" : null
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "PUT",
+      "path" : "/api/medications/med-1/intake/intake-1",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "id" : "intake-1",
+          "medicationId" : "med-1",
+          "scheduledFor" : "2026-12-23T06:00:00.000Z",
+          "skipped" : false,
+          "slotInstant" : "2026-12-23T06:00:00.000Z",
+          "status" : "taken",
+          "syncVersion" : 3,
+          "takenAt" : "2026-12-23T06:00:00.000Z"
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "DELETE",
+      "path" : "/api/medications/med-1/intake/intake-1",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "deleted" : true
+        },
+        "error" : null
+      },
+      "status" : 200
+    }
+  ],
+  "flow" : "intake.correct",
+  "moment" : "2026-12-23T12:07:27Z",
+  "said" : [
+
+  ]
+}

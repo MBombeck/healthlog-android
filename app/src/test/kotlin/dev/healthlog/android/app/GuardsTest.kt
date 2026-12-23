@@ -13,10 +13,18 @@ class GuardsTest {
     private val classes = compiledClasses("dev.healthlog.android").filterNot { ".testing." in it.name }
 
     /** Stores that keep their content when an account leaves, each with its reason. */
-    private val survivesLogout = mapOf<String, String>()
+    private val survivesLogout = mapOf(
+        "AuthStore" to "it is the one that signs out, and ends as nobody",
+        "OnboardingDraftStore" to "what was typed before the sign-in; the next setup begins with resetOnboarding",
+        "OutboxStore" to "unsent writes wait for their owner; OutboxQueue.clearAll empties it when nobody will come back",
+        "AndroidKeychainStore" to "AuthService takes the credentials out; the id of the device stays",
+    )
 
-    /** Enums that may throw because no server fills them, each with its reason. */
-    private val onlyWrittenByTheApp = mapOf<String, String>()
+    /** Enums that may throw on a new value, each with its reason. */
+    private val mayThrow = mapOf(
+        "Kind" to "ChartContextMedicationMark: a mark of a kind nobody can draw drops alone, as on iOS",
+        "Phase" to "ChartContextCyclePhase: the same",
+    )
 
     @Test
     fun `account-wipe, every store takes part in the logout`() =
@@ -24,7 +32,7 @@ class GuardsTest {
 
     @Test
     fun `tolerant, no enum from the server throws on a new value`() =
-        assertEquals(emptyList<String>(), intolerantEnums(classes).filter { it.substringAfterLast(' ') !in onlyWrittenByTheApp })
+        assertEquals(emptyList<String>(), intolerantEnums(classes).filter { it.substringAfterLast(' ') !in mayThrow })
 
     @Test
     fun `the guards see the classes of all modules`() {

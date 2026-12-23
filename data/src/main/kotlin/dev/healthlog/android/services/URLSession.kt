@@ -1,0 +1,157 @@
+package dev.healthlog.android.services
+
+import dev.healthlog.android.util.HTTPURLResponse
+import dev.healthlog.android.util.ServerAccessHeaders
+import dev.healthlog.android.util.URL
+import dev.healthlog.android.util.URLRequest
+import dev.healthlog.android.util.absoluteString
+import dev.healthlog.android.util.hostName
+import dev.healthlog.android.util.url
+import java.io.EOFException
+import java.io.IOException
+import java.io.InterruptedIOException
+import java.net.UnknownHostException
+import java.time.Duration
+import javax.net.ssl.SSLException
+import javax.net.ssl.SSLHandshakeException
+import javax.net.ssl.SSLPeerUnverifiedException
+import kotlin.coroutines.resume
+import kotlin.coroutines.resumeWithException
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.suspendCancellableCoroutine
+import kotlinx.coroutines.withTimeoutOrNull
+import okhttp3.Call
+import okhttp3.Callback
+import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
+import okhttp3.OkHttpClient
+import okhttp3.Request
+import okhttp3.RequestBody.Companion.toRequestBody
+import okhttp3.Response
+
+/** `URLError`: what went wrong below HTTP. */
+class URLError(val code: Code, message: String?, val failingURL: URL? = null) : IOException(message) {
+    enum class Code {
+        timedOut,
+        notConnectedToInternet,
+        networkConnectionLost,
+        cannotFindHost,
+        secureConnectionFailed,
+        cancelled,
+        other,
+    }
+}
+
+/** What one of the client's sessions differs in. Seconds. */
+class URLSessionConfiguration(
+    /** The longest pause of the connection. */
+    val timeoutIntervalForRequest: Double,
+    /** The longest time for all of it. */
+    val timeoutIntervalForResource: Double,
+    /** Without a network, wait for one instead of failing at once. */
+    val waitsForConnectivity: Boolean,
+)
+
+/** `URLSession` over OkHttp. No cookies and no stored answers: the bearer is the only credential, and no health data lies in a cache file. */
+class URLSession(
+    base: OkHttpClient,
+    private val configuration: URLSessionConfiguration,
+    private val isOnline: Flow<Boolean>?,
+) {
+    // Redirects are followed below, where the credentials are taken off.
+    private val client: OkHttpClient = base.newBuilder()
+        .followRedirects(false)
+        .followSslRedirects(false)
+        .connectTimeout(seconds(configuration.timeoutIntervalForRequest))
+        .readTimeout(seconds(configuration.timeoutIntervalForRequest))
+        .writeTimeout(seconds(configuration.timeoutIntervalForRequest))
+        .callTimeout(seconds(configuration.timeoutIntervalForResource))
+        .build()
+
+    /** The whole answer. Throws [URLError] when none came. */
+    suspend fun data(request: URLRequest): Pair<ByteArray, HTTPURLResponse> {
+        waitForConnectivity(request)
+        var current = request
+        repeat(maximumRedirects) {
+            val (body, response) = send(current)
+            val target = redirect(from = current, answer = response) ?: return body to response
+            current = ServerAccessHeaders.followedRedirect(original = request, proposed = target) ?: return body to response
+        }
+        throw URLError(URLError.Code.other, "too many redirects", current.url)
+    }
+
+    private suspend fun waitForConnectivity(request: URLRequest) {
+        if (!configuration.waitsForConnectivity || isOnline == null) return
+        withTimeoutOrNull(seconds(configuration.timeoutIntervalForResource).toMillis()) { isOnline.first { it } }
+            ?: throw URLError(URLError.Code.timedOut, "no network", request.url)
+    }
+
+    /** What a redirect asks for: everything but 307 and 308 turns into a GET without a body. */
+    private fun redirect(from: URLRequest, answer: HTTPURLResponse): URLRequest? {
+        if (answer.statusCode !in setOf(301, 302, 303, 307, 308)) return null
+        val location = answer.value(forHTTPHeaderField = "Location") ?: return null
+        val target = from.url.absoluteString.toHttpUrlOrNull()?.resolve(location)?.toString()?.let(::url) ?: return null
+        return from.copy().apply {
+            url = target
+            if (answer.statusCode < 307 && httpMethod != "GET") {
+                httpMethod = "GET"
+                httpBody = null
+                setValue(null, forHTTPHeaderField = "Content-Type")
+            }
+        }
+    }
+
+    private suspend fun send(request: URLRequest): Pair<ByteArray, HTTPURLResponse> {
+        val address = request.url.absoluteString.toHttpUrlOrNull()
+            ?: throw URLError(URLError.Code.other, "unsupported address", request.url)
+        val builder = Request.Builder().url(address)
+        for ((name, value) in request.allHTTPHeaderFields) builder.header(name, value)
+        val body = request.httpBody ?: if (request.httpMethod in setOf("POST", "PUT", "PATCH")) ByteArray(0) else null
+        builder.method(request.httpMethod, body?.toRequestBody())
+        val timeout = request.timeoutInterval
+        val http = if (timeout == null) client else client.newBuilder().readTimeout(seconds(timeout)).callTimeout(seconds(timeout)).build()
+        return http.newCall(builder.build()).await(request)
+    }
+
+    private suspend fun Call.await(request: URLRequest): Pair<ByteArray, HTTPURLResponse> = suspendCancellableCoroutine { continuation ->
+        continuation.invokeOnCancellation { cancel() }
+        enqueue(object : Callback {
+            override fun onFailure(call: Call, e: IOException) {
+                continuation.resumeWithException(urlError(e, request.url))
+            }
+
+            override fun onResponse(call: Call, response: Response) {
+                val answer = try {
+                    response.use { it.body.bytes() to HTTPURLResponse(request.url, it.code, it.headers.toList()) }
+                } catch (error: IOException) {
+                    continuation.resumeWithException(urlError(error, request.url, receiving = true))
+                    return
+                }
+                continuation.resume(answer)
+            }
+        })
+    }
+
+    companion object {
+        /** As many as URLSession follows. */
+        private const val maximumRedirects = 20
+
+        private val cutOff = Regex("reset|abort|closed|broken|unexpected end of stream", RegexOption.IGNORE_CASE)
+
+        private fun seconds(value: Double): Duration = Duration.ofMillis((value * 1000).toLong())
+
+        internal fun urlError(error: IOException, url: URL, receiving: Boolean = false): URLError {
+            val code = when {
+                error is InterruptedIOException -> URLError.Code.timedOut
+                error is UnknownHostException -> URLError.Code.cannotFindHost
+                error is SSLPeerUnverifiedException || error is SSLHandshakeException -> URLError.Code.secureConnectionFailed
+                error.message == "Canceled" -> URLError.Code.cancelled
+                receiving || error is EOFException || error is SSLException -> URLError.Code.networkConnectionLost
+                // A refused connection says "Failed to connect", a cut one says one of these.
+                error.message?.contains(cutOff) == true -> URLError.Code.networkConnectionLost
+                else -> URLError.Code.other
+            }
+            return URLError(code, error.message ?: "${error.javaClass.simpleName} ${url.hostName.orEmpty()}", url)
+        }
+    }
+}

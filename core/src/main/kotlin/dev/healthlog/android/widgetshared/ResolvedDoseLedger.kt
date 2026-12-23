@@ -133,6 +133,9 @@ class ResolvedDoseLedger(private val url: File?) {
         return dropped
     }
 
+    /** With the account that leaves. */
+    fun clear() = mutate { Stored() }
+
     /** Read, change and write as one step. iOS locks a file, because extensions write too; here all writers share the process. */
     private fun mutate(change: (Stored) -> Stored) {
         val url = url ?: return

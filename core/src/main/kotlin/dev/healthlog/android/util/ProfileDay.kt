@@ -12,10 +12,14 @@ import java.util.Locale
  * A date without a time (`YYYY-MM-DD`) arrives as midnight UTC. That is an
  * anchor for a day and no moment: compare it and name it in UTC only.
  *
- * Swift takes the account's zone as the default of [timeZone]; here every
- * caller names it, because the box that remembers it belongs to data.
+ * Swift takes [timeZone] as the default of the functions below; here every
+ * caller names a zone.
  */
 object ProfileDay {
+    /** The zone of the account. */
+    val timeZone: ZoneId
+        get() = ProfileTimeZoneBox.shared.current
+
     fun calendar(`in`: ZoneId): Calendar = Calendar(`in`)
 
     /** `YYYY-MM-DD` of the day [for] falls on. */

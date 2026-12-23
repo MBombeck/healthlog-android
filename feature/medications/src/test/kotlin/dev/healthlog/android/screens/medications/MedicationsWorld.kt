@@ -111,7 +111,8 @@ class MedicationsWorld(mode: Mode = Mode.filled) {
     private fun write(method: String, path: String, body: String): Pair<Int, String> {
         if ("t-nap-1" in body) if (""""status":"taken"""" in body) taken += "nap" else taken -= "nap"
         val id = if ("t-nap-1" in body) "t-nap-1" else "row-1"
-        val row = """{"id":"$id","medicationId":"nap","scheduledFor":"2026-11-30T07:00:00Z","takenAt":"2026-11-30T09:41:00Z","skipped":false}"""
+        val takenAt = if (""""status":"pending"""" in body) "null" else "\"2026-11-30T09:41:00Z\""
+        val row = """{"id":"$id","medicationId":"nap","scheduledFor":"2026-11-30T07:00:00Z","takenAt":$takenAt,"skipped":false}"""
         return when {
             path == "/api/medications/layout" -> 200 to """{"data":{"version":1,"order":["nap","lis"],"updatedAt":"2026-11-30T09:42:00Z"},"error":null}"""
             method == "DELETE" -> 200 to """{"data":{"deleted":true},"error":null}"""

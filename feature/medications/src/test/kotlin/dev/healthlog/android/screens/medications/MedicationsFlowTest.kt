@@ -105,8 +105,7 @@ class MedicationsFlowTest {
         assertEquals(IntakeStatus.taken, store.todayIntakes.first { it.id == "t-nap-1" }.status)
         compose.onNodeWithTag("hl.undoToast.undo", useUnmergedTree = true).performClick()
         compose.waitFor { writes().size == 2 }
-        settle()
-        assertEquals(IntakeStatus.pending, store.todayIntakes.first { it.id == "t-nap-1" }.status)
+        compose.waitFor { store.todayIntakes.first { it.id == "t-nap-1" }.status == IntakeStatus.pending }
     }
 
     @Test

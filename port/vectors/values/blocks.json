@@ -1,0 +1,237 @@
+{
+  "alarmBanner" : {
+    "height" : 130,
+    "room" : 370,
+    "width" : 370
+  },
+  "badge.capsule" : {
+    "height" : 23,
+    "room" : 0,
+    "width" : 98
+  },
+  "badge.capsule.plain" : {
+    "height" : 23,
+    "room" : 0,
+    "width" : 81.33333333333333
+  },
+  "badge.text" : {
+    "height" : 15,
+    "room" : 0,
+    "width" : 80.66666666666667
+  },
+  "button.long" : {
+    "height" : 50.333333333333336,
+    "room" : 370,
+    "width" : 370
+  },
+  "button.pair" : {
+    "height" : 48,
+    "room" : 370,
+    "width" : 370
+  },
+  "button.pair.stacked" : {
+    "height" : 104,
+    "room" : 370,
+    "width" : 370
+  },
+  "button.primary" : {
+    "height" : 48,
+    "room" : 370,
+    "width" : 370
+  },
+  "button.secondary" : {
+    "height" : 48,
+    "room" : 370,
+    "width" : 370
+  },
+  "card.plain" : {
+    "height" : 52.333333333333336,
+    "room" : 370,
+    "width" : 370
+  },
+  "card.rows" : {
+    "height" : 120,
+    "room" : 370,
+    "width" : 370
+  },
+  "cardLabel" : {
+    "height" : 16,
+    "room" : 338,
+    "width" : 338
+  },
+  "chip" : {
+    "height" : 32,
+    "room" : 0,
+    "width" : 92.66666666666667
+  },
+  "chip.selected" : {
+    "height" : 32,
+    "room" : 0,
+    "width" : 92.66666666666667
+  },
+  "compliance" : {
+    "height" : 29,
+    "room" : 338,
+    "width" : 338
+  },
+  "deleteIcon" : {
+    "height" : 44,
+    "room" : 0,
+    "width" : 44
+  },
+  "deleteRow" : {
+    "height" : 44,
+    "room" : 338,
+    "width" : 338
+  },
+  "emptyNote" : {
+    "height" : 19,
+    "room" : 338,
+    "width" : 338
+  },
+  "emptyState" : {
+    "height" : 147,
+    "room" : 370,
+    "width" : 370
+  },
+  "featureDisabled" : {
+    "height" : 93.33333333333333,
+    "room" : 370,
+    "width" : 370
+  },
+  "glyph" : {
+    "height" : 20.666666666666668,
+    "room" : 0,
+    "width" : 26
+  },
+  "iconChip" : {
+    "height" : 26,
+    "room" : 0,
+    "width" : 26
+  },
+  "linkButton" : {
+    "height" : 44,
+    "room" : 370,
+    "width" : 370
+  },
+  "row.action" : {
+    "height" : 44,
+    "room" : 338,
+    "width" : 338
+  },
+  "row.chevron" : {
+    "height" : 44,
+    "room" : 338,
+    "width" : 338
+  },
+  "row.detail" : {
+    "height" : 44,
+    "room" : 338,
+    "width" : 338
+  },
+  "row.drill" : {
+    "height" : 44,
+    "room" : 338,
+    "width" : 338
+  },
+  "row.fact" : {
+    "height" : 19,
+    "room" : 338,
+    "width" : 338
+  },
+  "row.facts" : {
+    "height" : 42,
+    "room" : 338,
+    "width" : 338
+  },
+  "row.history" : {
+    "height" : 44,
+    "room" : 338,
+    "width" : 338
+  },
+  "row.iconText" : {
+    "height" : 39,
+    "room" : 338,
+    "width" : 338
+  },
+  "row.long" : {
+    "height" : 52,
+    "room" : 338,
+    "width" : 338
+  },
+  "row.settings" : {
+    "height" : 44,
+    "room" : 338,
+    "width" : 338
+  },
+  "row.status" : {
+    "height" : 44,
+    "room" : 338,
+    "width" : 338
+  },
+  "row.title" : {
+    "height" : 44,
+    "room" : 338,
+    "width" : 338
+  },
+  "rowValue" : {
+    "height" : 19,
+    "room" : 0,
+    "width" : 66
+  },
+  "rowValue.status" : {
+    "height" : 36,
+    "room" : 0,
+    "width" : 94
+  },
+  "sectionHeader" : {
+    "height" : 48,
+    "room" : 370,
+    "width" : 370
+  },
+  "sectionHeader.area" : {
+    "height" : 52.333333333333336,
+    "room" : 370,
+    "width" : 370
+  },
+  "statGrid" : {
+    "height" : 70.33333333333333,
+    "room" : 338,
+    "width" : 338
+  },
+  "statGrid.long" : {
+    "height" : 82,
+    "room" : 338,
+    "width" : 338
+  },
+  "tileActions" : {
+    "height" : 44,
+    "room" : 338,
+    "width" : 338
+  },
+  "value.compact" : {
+    "height" : 20.333333333333332,
+    "room" : 0,
+    "width" : 57.333333333333336
+  },
+  "value.hero" : {
+    "height" : 40.333333333333336,
+    "room" : 0,
+    "width" : 96.33333333333333
+  },
+  "value.pair.hero" : {
+    "height" : 40.333333333333336,
+    "room" : 0,
+    "width" : 174.33333333333334
+  },
+  "value.row" : {
+    "height" : 19,
+    "room" : 0,
+    "width" : 54
+  },
+  "value.tile" : {
+    "height" : 33,
+    "room" : 0,
+    "width" : 83
+  }
+}

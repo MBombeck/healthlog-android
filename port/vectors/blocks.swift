@@ -1,0 +1,157 @@
+// The size of every building block as SwiftUI lays it out, for HLBlockSizesTest.
+// Compiled into one module with the iOS sources by blocks.sh. With a folder as
+// argument it also writes pictures of the gallery sections, to look at beside
+// the captures. The pictures hold Apple's font and symbols: they never go into
+// the repository.
+import SwiftUI
+import UIKit
+
+/// Width of a card's content on a phone of 402 points: page margin and card inset taken off.
+private let row: CGFloat = 402 - 2 * HLLayout.pageMargin - 2 * HLLayout.cardInset
+private let page: CGFloat = 402 - 2 * HLLayout.pageMargin
+
+@MainActor
+private func t(_ text: String) -> Text { Text(verbatim: text) }
+
+@MainActor
+private var blocks: [(name: String, width: CGFloat?, view: AnyView)] {
+    func at(_ width: CGFloat?, _ name: String, _ view: some View) -> (String, CGFloat?, AnyView) { (name, width, AnyView(view)) }
+    return [
+        at(page, "button.primary", HLButton(t("Verbinden")) {}),
+        at(page, "button.secondary", HLButton(t("Jetzt synchronisieren"), systemImage: "arrow.triangle.2.circlepath", variant: .secondary) {}),
+        at(page, "button.long", HLButton(t("Verbindung trennen und alle Daten auf diesem Gerät löschen"), variant: .destructive) {}),
+        at(page, "button.pair", HLButtonPair { HLButton(t("Sichern")) {} } secondary: { HLButton(t("Abbrechen"), variant: .secondary) {} }),
+        at(page, "button.pair.stacked", HLButtonPair { HLButton(t("Verbindung trennen und Daten löschen")) {} } secondary: { HLButton(t("Abbrechen"), variant: .secondary) {} }),
+        at(row, "row.title", HLRow(title: t("Magnesium"))),
+        at(row, "row.detail", HLRow(title: t("Magnesium"), detail: t("Heute, Ziel 350 mg"), value: t("212 mg"))),
+        at(row, "row.long", HLRow(title: t("Befund Hausarztpraxis Dr. Mustermann, Blutbild und Urin"), detail: t("12.11.2026, PDF, 240 KB, Hausarzt, verknüpft mit dem Besuch vom 3. November"))),
+        at(row, "row.status", HLRow(title: t("INR"), detail: t("2 Werte"), value: t("1,3"), status: HLRowStatus("Über Bereich", icon: "arrow.up", tone: .warning))),
+        at(row, "row.chevron", HLRow(title: t("Benachrichtigungen"), detail: t("Medikamente"), accessory: .chevron) { HLSettingsIconChip(symbol: "bell.badge.fill", tint: HLAccent.userBrandTint) }),
+        at(row, "row.history", HLHistoryRow(date: t("Heute, 08:15"), detail: t("Apple Health"), value: t("128/82 mmHg"))),
+        at(row, "row.drill", HLDrillRow(title: t("Alle Messungen anzeigen"), count: 248)),
+        at(row, "row.fact", HLFactRow(label: t("Letzte Einnahme"), value: t("heute, 08:05"))),
+        at(row, "row.facts", HLFactGroup { HLFactRow(label: t("Vorrat"), value: t("24 Stück")); HLFactRow(label: t("Nächste"), value: t("08:00")) }),
+        at(row, "row.settings", HLSettingsRow(icon: "server.rack", title: "Server", subtitle: "Version", value: "1.50.2")),
+        at(row, "row.action", HLSettingsActionRow(icon: "hand.raised", title: "Privacy policy", presents: .external) {}),
+        at(row, "row.iconText", HLIconTextRow(icon: "bell", verbatim: "Die Erinnerung kommt zur geplanten Zeit und bleibt, bis du sie beantwortest.")),
+        at(nil, "value.row", HLValueText(64, unit: .beatsPerMinute)),
+        at(nil, "value.compact", HLValueText(72.4, unit: .kilograms, size: .compact)),
+        at(nil, "value.tile", HLValueText(72.4, unit: .kilograms, size: .tile)),
+        at(nil, "value.hero", HLValueText(72.4, unit: .kilograms, size: .hero)),
+        at(nil, "value.pair.hero", HLValueText(128, 82, unit: .millimetersOfMercury, size: .hero)),
+        at(nil, "rowValue", HLRowValue("1,3 mg/L")),
+        at(nil, "rowValue.status", HLRowValue("1,3", status: HLRowStatus("Über Bereich", icon: "arrow.up", tone: .warning))),
+        at(nil, "badge.capsule", HLBadge("Im Bereich", icon: "checkmark", tone: .success)),
+        at(nil, "badge.capsule.plain", HLBadge("Im Bereich", tone: .success)),
+        at(nil, "badge.text", HLBadge("Im Bereich", icon: "checkmark", tone: .success, form: .text)),
+        at(nil, "chip", HLChip(verbatim: "Blutdruck", isSelected: false) {}),
+        at(nil, "chip.selected", HLChip(verbatim: "Blutdruck", isSelected: true) {}),
+        at(nil, "glyph", HLRowGlyph(symbol: "figure.walk")),
+        at(nil, "iconChip", HLSettingsIconChip(symbol: "bell.badge.fill", tint: HLAccent.userBrandTint)),
+        at(page, "card.plain", HLCard { t("Ein Satz.").font(.hlBody) }),
+        at(page, "card.rows", HLCard(layout: .rows) { HLRow(title: t("Magnesium"), value: t("212 mg")); HLRow(title: t("Zink"), detail: t("Heute")) }),
+        at(page, "sectionHeader", HLSectionHeader(verbatim: "Verlauf")),
+        at(page, "sectionHeader.area", HLSectionHeader(verbatim: "Verlauf", rank: .area)),
+        at(row, "compliance", HLComplianceBar(label: "30-Tage-Therapietreue", rate: 92)),
+        at(row, "statGrid", HLStatGrid(cells: [
+            HLStatCell(label: "Min", value: "52", unit: "bpm"), HLStatCell(label: "Ø", value: "58,4", unit: "bpm"),
+            HLStatCell(label: "Max", value: "66", unit: "bpm"), HLStatCell(label: "Median", value: "58", unit: "bpm"),
+        ])),
+        at(row, "statGrid.long", HLStatGrid(cells: [
+            HLStatCell(label: "Ø Länge", value: "28", unit: "Tage"), HLStatCell(label: "Schwankung", value: "1", unit: "Tage"),
+            HLStatCell(label: "Ø Periode", value: "5", unit: "Tage"), HLStatCell(label: "Längster Zyklus im Jahr", value: "31", unit: "Tage"),
+        ])),
+        at(row, "tileActions", HLTileActions([HLTileAction.Item("med.card.action.taken", icon: "checkmark") {}, HLTileAction.Item("med.card.action.skipped", icon: "forward.end") {}])),
+        at(page, "linkButton", HLLinkButton(t("Den Coach fragen"), systemImage: "sparkles", alignment: .leading) {}),
+        at(page, "emptyState", HLEmptyState(icon: "figure.run", title: t("Noch keine Workouts"), message: t("Workouts erscheinen hier, sobald Apple Watch oder Withings sie liefern."))),
+        at(row, "emptyNote", HLEmptyNote(verbatim: "Noch keine Einnahmen erfasst.")),
+        at(page, "featureDisabled", FeatureDisabledCard(reason: "Die KI-Auswertung ist auf diesem Server ausgeschaltet.")),
+        at(page, "alarmBanner", CriticalAlarmFailureBanner(medicationNames: ["Lisinopril", "Metformin"]) {}),
+        at(row, "cardLabel", HLCardLabel(verbatim: "Verlauf")),
+        at(nil, "deleteIcon", HLDeleteButton(form: .icon, action: .undoable {})),
+        at(row, "deleteRow", HLDeleteButton(form: .row, action: .undoable {})),
+    ]
+}
+
+@MainActor
+private var pictures: [(String, AnyView)] {
+    func section(_ name: String, @ViewBuilder _ content: () -> some View) -> (String, AnyView) {
+        (name, AnyView(VStack(spacing: HLLayout.cardGap) { content() }.hlContainerGap(HLLayout.cardGap).frame(width: page).padding(HLLayout.pageMargin).background(HLSurface.primary)))
+    }
+    return [
+        section("type") { HLCard { VStack(alignment: .leading, spacing: HLSpace.md) { ForEach(HLTextRole.allCases, id: \.self) { role in t(role.rawValue).hlText(role) } }.frame(maxWidth: .infinity, alignment: .leading) } },
+        section("buttons") {
+            HLSectionHeader(verbatim: "F1 Hauptaktion, F2 Sekundäraktion")
+            HLButton(t("Verbinden")) {}
+            HLButton(t("Jetzt synchronisieren"), systemImage: "arrow.triangle.2.circlepath", variant: .secondary) {}
+            HLButton(t("Weiter"), systemImage: "chevron.right", variant: .destructive) {}
+            HLButton(t("Sichern")) {}.disabled(true)
+            HLButtonPair(order: .reading) { HLButton(t("Alles auswählen"), variant: .secondary) {} } secondary: { HLButton(t("Auswahl leeren"), variant: .secondary) {} }
+        },
+        section("lists") {
+            HLCard(layout: .rows) {
+                HLRow(title: t("Befund Hausarztpraxis Dr. Mustermann, Blutbild und Urin"), detail: t("12.11.2026, PDF, 240 KB, Hausarzt, verknüpft mit Besuch")) { HLRowGlyph(symbol: "doc.text") }
+                HLRow(title: t("INR"), detail: t("2 Werte, zuletzt 03.11."), value: t("1,3"), status: HLRowStatus("Über Bereich", icon: "arrow.up", tone: .warning))
+                HLRow(title: t("Magnesium"), detail: t("Heute, Ziel 350 mg"), value: t("212 mg"))
+                HLRow(title: t("Benachrichtigungen"), detail: t("Medikamente, Messungen"), accessory: .chevron) { HLSettingsIconChip(symbol: "bell.badge.fill", tint: HLAccent.userBrandTint) }
+            }
+        },
+        section("glyphs") {
+            HLCard {
+                VStack(alignment: .leading, spacing: HLSpace.sm) {
+                    HLBadge("Im Bereich", icon: "checkmark", tone: .success, form: .text)
+                    HLBadge("Kritisch", icon: "exclamationmark.triangle.fill", tone: .critical, form: .text)
+                    HLFlowLayout(spacing: HLSpace.sm) {
+                        HLStatusPill(.connected(label: "Verbunden"))
+                        HLStatusPill(.error(label: "Token abgelaufen"))
+                    }
+                }.frame(maxWidth: .infinity, alignment: .leading)
+            }
+            HLCard { HLFactGroup { HLFactRow(label: t("Letzte Einnahme"), value: t("heute, 08:05")); HLFactRow(label: t("Vorrat"), value: t("24 Stück, reicht 12 Tage")) } }
+        },
+        section("values") {
+            HLCard {
+                VStack(alignment: .leading, spacing: HLSpace.md) {
+                    HLComplianceBar(label: "30-Tage-Therapietreue", rate: 92)
+                    HLStatGrid(cells: [HLStatCell(label: "Ø Länge", value: "28", unit: "Tage"), HLStatCell(label: "Schwankung", value: "1", unit: "Tage"), HLStatCell(label: "Ø Periode", value: "5", unit: "Tage"), HLStatCell(label: "Längster Zyklus im Jahr", value: "31", unit: "Tage")])
+                    HLValueText(72.4, unit: .kilograms, size: .hero)
+                    HLValueText(83, unit: .percent, size: .tile)
+                }.frame(maxWidth: .infinity, alignment: .leading)
+            }
+        },
+        section("banners") {
+            CriticalAlarmFailureBanner(medicationNames: ["Lisinopril", "Metformin"]) {}
+            FeatureDisabledCard(reason: "Die KI-Auswertung ist auf diesem Server ausgeschaltet.")
+        },
+    ]
+}
+
+@main
+@MainActor
+private enum Blocks {
+    static func size(_ view: AnyView, width: CGFloat?) -> CGSize {
+        let renderer = ImageRenderer(content: view.frame(width: width).fixedSize(horizontal: width == nil, vertical: true)
+            .dynamicTypeSize(.large).environment(\.locale, Locale(identifier: "de")).environment(\.displayScale, 3))
+        renderer.scale = 3
+        return renderer.uiImage?.size ?? .zero
+    }
+
+    static func main() throws {
+        var rows: [String: [String: Double]] = [:]
+        for (name, width, view) in blocks {
+            let size = size(view, width: width)
+            rows[name] = ["width": size.width, "height": size.height, "room": width ?? 0]
+        }
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = [.sortedKeys, .prettyPrinted]
+        try encoder.encode(rows).write(to: URL(fileURLWithPath: CommandLine.arguments[1]))
+        guard CommandLine.arguments.count > 2, !CommandLine.arguments[2].hasPrefix("-") else { return }
+        for (name, view) in pictures {
+            for scheme in [ColorScheme.light, .dark] {
+                let renderer = ImageRenderer(content: view.dynamicTypeSize(.large).environment(\.locale, Locale(identifier: "de")).environment(\.colorScheme, scheme).environment(\.displayScale, 3))
+                renderer.scale = 3
+                try renderer.uiImage?.pngData()?.write(to: URL(fileURLWithPath: "\(CommandLine.arguments[2])/\(name)-\(scheme == .light ? "light" : "dark").png"))
+            }
+        }
+    }
+}

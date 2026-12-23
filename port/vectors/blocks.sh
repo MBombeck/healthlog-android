@@ -1,0 +1,40 @@
+#!/bin/sh
+# Writes values/blocks.json: the size of every building block as the iOS source at $1 lays it out.
+# With a folder as $2 also pictures of them; those hold Apple's font and symbols and stay out of the repository.
+# Needs a Mac with Xcode, no simulator.
+set -eu
+cd "$(dirname "$0")"
+ios="$1/HealthLog"
+pictures="${2:-}"
+build="$(mktemp -d)"
+trap 'rm -rf "$build"' EXIT
+blocks="
+    AccessibilityModifiers ComplianceBand CriticalAlarmFailureBanner FeatureDisabledCard HLAdaptiveGrid HLBadge 
+    HLButton HLButtonLabel HLButtonPair HLButtonRow HLCard HLCardLabel HLCardMark HLChip HLComplianceBar 
+    HLConfirmDestructive HLConfirmGlyph HLContrastClamp HLControlWord HLDateFormat HLDeleteAction HLDiscardGuard 
+    HLDisclosureChevron HLEmptyNote HLEmptyState HLFactRow HLFlowLayout HLFormErrorText HLFormField HLFormPicker 
+    HLHeadingLine HLIconButton HLIconTextRow HLInlineProgress HLLayout HLLinkButton HLLocalizedKey HLPage 
+    HLPressableButtonStyle HLRow HLRow+Kinds HLRowGlyph HLRowLayout HLRowValue HLScreenBackground HLSectionHeader 
+    HLSettingsActionRow+Convenience HLSettingsIconChip HLSettingsRow HLSettingsToggleRow HLSheet HLSheetPresence 
+    HLSheetScaffold HLSkeleton HLStatGrid HLStatusPill HLTabHeader HLTabHeaderActions HLTextField HLTextLink 
+    HLTextRole HLTileActionButton HLTileActionRow HLTimeFormat HLToggleStyle HLToolbarPriority HLValueFormat 
+    HLValueText HLWholeWordText HLZoomTransition LiquidGlass Tokens Tokens+Charts Tokens+Layout Tokens+Motion 
+    Tokens+Shadow Tokens+Surfaces 
+"
+set -- "$ios/Util/HLNumberFormat.swift" "$ios/Util/AppLanguage.swift" "$ios/Services/Logger.swift" blocks-stubs.swift blocks.swift
+for name in $blocks; do set -- "$@" "$ios/DesignSystem/$name.swift"; done
+
+app="$build/Blocks.app/Contents"
+mkdir -p "$app/MacOS" "$app/Resources"
+sdk="$(xcrun --sdk macosx --show-sdk-path)"
+support="$sdk/System/iOSSupport"
+swiftc -swift-version 6 -D DEBUG -parse-as-library -module-name HealthLog -o "$app/MacOS/blocks" \
+    -target arm64-apple-ios26.0-macabi -sdk "$sdk" \
+    -Fsystem "$support/System/Library/Frameworks" -I "$support/usr/lib/swift" -L "$support/usr/lib/swift" "$@"
+xcrun actool "$ios/Resources/Assets.xcassets" --compile "$app/Resources" --platform macosx --target-device mac \
+    --minimum-deployment-target 26.0 --ui-framework-family uikit > "$build/actool.log"
+xcrun xcstringstool compile "$ios/Resources/Localizable.xcstrings" --output-directory "$app/Resources"
+plutil -create xml1 "$app/Info.plist"
+plutil -insert CFBundleIdentifier -string blocks "$app/Info.plist"
+plutil -insert CFBundleExecutable -string blocks "$app/Info.plist"
+"$app/MacOS/blocks" values/blocks.json "${pictures:--}" -AppleLanguages '(de)'

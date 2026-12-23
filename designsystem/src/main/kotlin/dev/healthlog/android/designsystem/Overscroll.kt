@@ -84,11 +84,18 @@ internal class RubberBandOverscroll(private val onPull: (Float) -> Unit) : Overs
 
     override suspend fun applyToFling(velocity: Velocity, performFling: suspend (Velocity) -> Velocity) {
         val speed = Offset(velocity.x, velocity.y)
-        val available = if (isInProgress && past.along(speed) <= 0f) comeBack(speed) else velocity
+        val isStretchedFurther = isInProgress && past.along(speed) > 0f
+        val available = when {
+            !isInProgress -> velocity
+            // The page has nothing left to scroll that way. Whoever stands around it still hears that the finger is gone.
+            isStretchedFurther -> Velocity.Zero
+            else -> comeBack(speed)
+        }
         unscrolled = Offset.Zero
         val left = available - performFling(available)
         if (!isInProgress && unscrolled == Offset.Zero) return
-        fly(past + unscrolled, Offset(left.x, left.y), spring(stiffness = 120f, visibilityThreshold = halfPixel))
+        val swing = if (isStretchedFurther) speed else Offset(left.x, left.y)
+        fly(past + unscrolled, swing, spring(stiffness = 120f, visibilityThreshold = halfPixel))
     }
 
     /** Lets the stretch go. Returns the speed the edge is crossed with, for the page to scroll on. */

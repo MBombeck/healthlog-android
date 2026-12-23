@@ -101,7 +101,7 @@ data class SeriesReferenceLine(
 
     @Serializable(with = AppliesTo.Serializer::class)
     enum class AppliesTo(override val rawValue: String) : RawRepresentable {
-        value("value"),
+        `value`("value"),
 
         /** The diastolic half of a blood pressure. */
         secondary("secondary"),

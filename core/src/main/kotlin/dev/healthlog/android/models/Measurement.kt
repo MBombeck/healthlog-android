@@ -318,7 +318,7 @@ enum class MeasurementSource(override val rawValue: String) : RawRepresentable {
     garmin("garmin"),
     telegram("telegram"),
     mcp("mcp"),
-    external("external"),
+    `external`("external"),
     import_("import"),
     unknown("unknown"),
     ;

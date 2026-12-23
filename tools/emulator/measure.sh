@@ -36,7 +36,9 @@ adb shell input keyevent KEYCODE_BACK
 python3 "$here/drive.py" tap ellipsis || failed=1
 rest more
 
-# What the overview of the running apps shows.
+# What the overview of the running apps shows of an app somebody has left.
+adb shell input keyevent KEYCODE_HOME
+sleep 3
 adb shell input keyevent KEYCODE_APP_SWITCH
 sleep 5
 adb exec-out screencap -p > "$out/release-recents.png"

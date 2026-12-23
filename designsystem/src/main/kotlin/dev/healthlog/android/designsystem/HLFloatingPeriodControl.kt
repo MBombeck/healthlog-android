@@ -179,7 +179,8 @@ fun <Option : HLRangeOption> HlPeriodBar(
     content: @Composable () -> Unit,
 ) {
     val density = LocalDensity.current
-    val navigation = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
+    // On a page of a tab it stands above the bar of the tabs, else above the handle of the system.
+    val below = maxOf(WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding(), LocalSafeAreaInsets.current.calculateBottomPadding())
     var barHeight by remember { mutableStateOf(0.dp) }
     HLSharedGlassScope {
         Box(modifier.fillMaxSize(), contentAlignment = Alignment.BottomCenter) {
@@ -189,7 +190,7 @@ fun <Option : HLRangeOption> HlPeriodBar(
                     options,
                     selection,
                     onSelect,
-                    Modifier.onSizeChanged { barHeight = with(density) { it.height.toDp() } - navigation }.padding(top = HLSpace.sm, bottom = navigation),
+                    Modifier.onSizeChanged { barHeight = with(density) { it.height.toDp() } - below }.padding(top = HLSpace.sm, bottom = below),
                     label,
                 )
             }

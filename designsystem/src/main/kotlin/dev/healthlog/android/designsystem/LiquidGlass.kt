@@ -266,6 +266,8 @@ fun HlBottomBar(
     content: @Composable (barHeight: Dp) -> Unit,
 ) = HLGlassScope {
     val density = LocalDensity.current
+    // On a page of a tab, the bar of the tabs.
+    val below = LocalSafeAreaInsets.current.calculateBottomPadding()
     var height by remember { mutableStateOf(0.dp) }
     Box(modifier, contentAlignment = Alignment.BottomCenter) {
         Box(Modifier.fillMaxSize().hlGlassSource().background(page)) {
@@ -276,7 +278,7 @@ fun HlBottomBar(
                 .fillMaxWidth()
                 .onSizeChanged { height = with(density) { it.height.toDp() } }
                 .hlScrollEdge(HLScrollEdge.bottom, solid = 0.75f, page = page)
-                .windowInsetsPadding(WindowInsets.navigationBars.union(WindowInsets.ime))
+                .windowInsetsPadding(WindowInsets.navigationBars.union(WindowInsets.ime).union(WindowInsets(bottom = below)))
                 .padding(horizontal = HLBottomBarMetrics.horizontalInset, vertical = HLBottomBarMetrics.verticalInset),
             horizontalAlignment = Alignment.CenterHorizontally,
             content = bar,

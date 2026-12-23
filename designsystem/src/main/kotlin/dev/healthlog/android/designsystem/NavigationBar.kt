@@ -187,9 +187,10 @@ fun HLNavigationPage(
 internal fun SafeArea(top: Dp? = null, bottom: Dp? = null, content: @Composable () -> Unit) {
     val outer = LocalSafeAreaInsets.current
     val system = WindowInsets.navigationBars.exclude(WindowInsets.ime).asPaddingValues().calculateBottomPadding()
+    // The bar of the page stands above the one of the tabs.
     val insets = PaddingValues(
         top = top ?: outer.calculateTopPadding(),
-        bottom = if (bottom == null) maxOf(system, outer.calculateBottomPadding()) else bottom + system,
+        bottom = maxOf(system, outer.calculateBottomPadding()) + (bottom ?: 0.dp),
     )
     CompositionLocalProvider(LocalSafeAreaInsets provides insets) {
         Box(Modifier.imePadding(), propagateMinConstraints = true) { content() }

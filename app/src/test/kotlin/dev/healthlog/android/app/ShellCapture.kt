@@ -10,6 +10,7 @@ import androidx.compose.ui.test.performClick
 import androidx.test.core.app.ApplicationProvider
 import dev.healthlog.android.cache.SWRCache
 import dev.healthlog.android.designsystem.HLColor
+import dev.healthlog.android.designsystem.TabBarMetrics
 import dev.healthlog.android.repositories.OutboxStore
 import dev.healthlog.android.repositories.PlainOutboxPayloads
 import dev.healthlog.android.services.InMemoryKeychain
@@ -61,6 +62,17 @@ class ShellCapture(variant: CaptureVariant) : ScreenCapture(variant) {
     @Test
     fun insights() {
         capture("shell-insights") { AuthenticatedShell(remember { container(tab = AppRouter.TabIdentifier.insights) }) }
+    }
+
+    /** The page of a metric inside its tab. Alone, its period bar has the whole lower edge; here it stands above the tabs, eight points as on the iPhone. */
+    @Test
+    fun bloodPressure() {
+        val screen = capture("shell-blood-pressure", before = {
+            onNodeWithTag("insights.bloodPressure").performClick()
+            waitForIdle()
+        }) { AuthenticatedShell(remember { container(tab = AppRouter.TabIdentifier.insights) }) }
+        val period = screen.elements.single { it.id == "hl.periodBar" }.frame
+        assertEquals(CaptureVariant.HEIGHT - TabBarMetrics.safeArea.value - 8.0, period.y + period.height, 0.5)
     }
 
     @Test

@@ -42,6 +42,8 @@ android {
     lint {
         // One run covers every module.
         checkDependencies = true
+        // The debug run has seen the same code already.
+        checkReleaseBuilds = false
         abortOnError = true
         warningsAsErrors = true
         // Dependabot reports new versions.

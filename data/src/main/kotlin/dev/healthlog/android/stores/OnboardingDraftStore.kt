@@ -17,7 +17,6 @@ enum class OnboardingStep {
     /** Signed in, and the server is asked whether the setup is done. */
     checkingCompletion,
     completionUnavailable,
-    notifications,
     done,
     ;
 
@@ -84,4 +83,5 @@ data class ServerAddressDraft(
 }
 
 // omitted: settingsAccessHeaderRows, changeServerAddress: drafts of the settings pages
+// omitted: healthKit, notifications, aiSource, anamnesis, baselineProfile, serverSetup: the steps of the setup behind the sign-in, with its own package
 // omitted: setupFlow: the setup behind the sign-in, with its own package

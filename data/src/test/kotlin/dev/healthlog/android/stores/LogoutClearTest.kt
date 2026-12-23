@@ -6,12 +6,16 @@ import dev.healthlog.android.World
 import dev.healthlog.android.cache.SWRCache
 import dev.healthlog.android.cache.SWRCoordinator
 import dev.healthlog.android.context
+import dev.healthlog.android.repositories.DisclaimerAckRepository
 import dev.healthlog.android.repositories.InsightsTargetsRepository
 import dev.healthlog.android.repositories.MedicationsRepository
+import dev.healthlog.android.repositories.MfaEnrollmentRepository
 import dev.healthlog.android.repositories.ModuleGateRepository
+import dev.healthlog.android.repositories.OnboardingTourRepository
 import dev.healthlog.android.repositories.SettingsRepository
 import dev.healthlog.android.services.AuthenticatedSessionLeaseRegistry
 import dev.healthlog.android.services.ReachabilityProviding
+import dev.healthlog.android.services.invalidateAuthMeSnapshot
 import dev.healthlog.android.testing.guards.assertClearsEverything
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.HLError
@@ -199,6 +203,63 @@ class LogoutClearTest {
                 "derivedIntakeSynthesisEnabledProvider" to wiring,
                 "onIntakesDidChange" to wiring,
                 "onMedicationsDidChange" to wiring,
+            ),
+        )
+    }
+
+    @Test
+    fun onboardingTourStore() {
+        server.answer = { Answer.data("""{"onboardingTourCompleted":true}""") }
+        assertClearsEverything(
+            create = { OnboardingTourStore(OnboardingTourRepository(World(server).api), InMemoryUserDefaults()) },
+            fill = { onMain { it.refresh(PostAuthenticationRouteInput.Owner(id = "hermetic-user", generation = 1)) } },
+            clear = { it.clearOnLogout() },
+        )
+    }
+
+    @Test
+    fun disclaimerAckStore() {
+        server.answer = { Answer.data("""{"disclaimerAcknowledgedAt":"2026-08-20T10:00:00.000Z"}""") }
+        assertClearsEverything(
+            create = { DisclaimerAckStore(DisclaimerAckRepository(World(server).api)) },
+            fill = {
+                onMain {
+                    it.refresh()
+                    server.answer = { Answer.refusal(422, "onboarding.disclaimer") }
+                    it.acknowledge()
+                }
+            },
+            clear = { it.clearOnLogout() },
+            kept = mapOf("isAcknowledging" to running),
+        )
+    }
+
+    @Test
+    fun mfaEnrollmentGateStore() {
+        assertClearsEverything(
+            create = {
+                val api = World(server).api
+                MfaEnrollmentGateStore(
+                    MfaEnrollmentRepository(api),
+                    MfaEnrollmentHoldControl(
+                        engage = {}, release = {}, isHeld = { true },
+                        forgetAccountRead = { withContext(api.isolation) { api.invalidateAuthMeSnapshot() } },
+                    ),
+                    InMemoryUserDefaults(),
+                )
+            },
+            fill = {
+                onMain {
+                    server.answer = { Answer.data("""{"mfaEnrollment":{"state":"required","dueAt":"2026-11-01T00:00:00.000Z"}}""") }
+                    it.recheck(userInitiated = true)
+                    server.answer = { Answer.refusal(422, "auth.me") }
+                    it.recheck(userInitiated = true)
+                }
+            },
+            clear = { onMain { it.clearOnLogout() } },
+            kept = mapOf(
+                "isRechecking" to running,
+                "graceDueAt" to "stands only while no factor is demanded, which the other fields say here; cleared by the same function",
             ),
         )
     }

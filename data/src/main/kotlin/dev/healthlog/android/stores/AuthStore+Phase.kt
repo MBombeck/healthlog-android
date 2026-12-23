@@ -9,7 +9,7 @@ import dev.healthlog.android.util.localized
 import kotlinx.coroutines.CancellationException
 
 /** Null while nobody is signed in. */
-internal val AuthStore.authenticatedRouteOwner: PostAuthenticationRouteInput.Owner?
+val AuthStore.authenticatedRouteOwner: PostAuthenticationRouteInput.Owner?
     get() = AuthStore.sessionOwner(`in` = phase)?.let { PostAuthenticationRouteInput.Owner(id = it, generation = authSessionGeneration) }
 
 // MARK: - One authentication transition

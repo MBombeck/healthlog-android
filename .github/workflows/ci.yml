@@ -33,7 +33,9 @@ jobs:
           repository: ${{ steps.ios.outputs.repository }}
           ref: ${{ steps.ios.outputs.commit }}
           path: .ios
-          sparse-checkout: HealthLog
+          sparse-checkout: |
+            HealthLog
+            HealthLogTests
           persist-credentials: false
 
       # The cheap checks first: they answer in seconds.

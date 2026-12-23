@@ -123,3 +123,15 @@ HealthLog/Stores/PostAuthenticationRouteResolver.swift
 HealthLog/Stores/SyncActivity.swift
 HealthLog/Stores/SettingsStore.swift
 HealthLog/Stores/Undo*.swift
+
+# What the blood pressure page shows beyond the folders above
+HealthLog/Models/CoachReadStrip.swift
+HealthLog/Repositories/CoachReadRepository.swift
+HealthLog/Stores/InsightsStore.swift
+HealthLog/Screens/Insights/Sub/MetricRangeDelta.swift
+HealthLog/Screens/Insights/Sub/AssessmentCard.swift
+HealthLog/Screens/Insights/Sub/InsightsMetricStatusCard.swift
+HealthLog/Screens/Insights/Sub/InsightsMetricStatusDescriptor.swift
+HealthLog/Screens/Insights/Sub/InsightsExplainer.swift
+HealthLog/Screens/Insights/CorrelationsPanel.swift
+HealthLog/DesignSystem/Sources/HLSourcesGuidelineCaption.swift

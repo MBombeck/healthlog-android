@@ -24,6 +24,7 @@ import dev.healthlog.android.util.timeIntervalSince
 import java.time.Instant
 import java.time.ZoneId
 import kotlin.math.max
+import kotlin.math.roundToInt
 
 /** The one value axis of every chart: labels at the leading edge, three ticks at the accessibility sizes, the unit above. */
 internal object HLChartAxis {
@@ -44,8 +45,15 @@ internal object HLChartAxis {
     }
 }
 
-/** From the plot to the label of a value. */
+/** From the plot to the label of a value; Swift Charts leaves as much before the widest label. */
 private val tickLength: Dp = 4.dp
+
+/**
+ * A date stands behind its line and below the plot. The Swift code asks for
+ * `anchor: .top`, which reads as centred; Swift Charts draws it like this all
+ * the same, measured on the picture of the iPhone and in a small program.
+ */
+private val dateLabelGap: Dp = 4.dp
 
 /** The unit at the top of the value axis. */
 @Composable
@@ -112,7 +120,7 @@ fun HLChart(
                         drawLine(tick, Offset(-tickLength.toPx(), y), Offset(0f, y), line)
                     }
                     // A line Swift Charts draws on its own terms is dashed.
-                    val dashes = PathEffect.dashPathEffect(floatArrayOf(2.dp.toPx(), 1.67.dp.toPx()))
+                    val dashes = PathEffect.dashPathEffect(floatArrayOf(2.dp.toPx(), 2.dp.toPx()))
                     for (date in dateTicks) {
                         val x = proxy.x(date)
                         drawLine(grid, Offset(x, 0f), Offset(x, size.height), line, pathEffect = dashes)
@@ -132,9 +140,9 @@ fun HLChart(
         val values = parts.subList(2, 2 + ticks.size).map { it.measure(loose) }
         val days = parts.subList(2 + ticks.size, parts.size).map { it.measure(loose) }
         val gap = tickLength.roundToPx()
-        val left = (values.maxOfOrNull { it.width } ?: 0) + gap
+        val left = gap + (values.maxOfOrNull { it.width } ?: 0) + gap
         val top = if (unitLabel.height > 0) unitLabel.height + HLChartAxis.unitGap.roundToPx() else 0
-        val below = (days.maxOfOrNull { it.height } ?: 0) + HLSpace.xs.roundToPx()
+        val below = (days.maxOfOrNull { it.height } ?: 0) + dateLabelGap.roundToPx()
         val width = max(0, constraints.maxWidth - left)
         val plotHeight = max(0, constraints.maxHeight - top - below)
         val placed = proxy(Size(width.toFloat(), plotHeight.toFloat()))
@@ -145,8 +153,8 @@ fun HLChart(
             area.place(left, top)
             values.forEachIndexed { index, text -> text.place(left - gap - text.width, (top + placed.y(ticks[index]) - text.height / 2).toInt()) }
             days.forEachIndexed { index, text ->
-                val centre = left + placed.x(dateTicks[index])
-                text.place((centre - text.width / 2).toInt().coerceIn(0, max(0, constraints.maxWidth - text.width)), top + plotHeight + HLSpace.xs.roundToPx())
+                val start = (left + placed.x(dateTicks[index])).roundToInt() + dateLabelGap.roundToPx()
+                text.place(start.coerceAtMost(max(0, constraints.maxWidth - text.width)), top + plotHeight + dateLabelGap.roundToPx())
             }
         }
     }

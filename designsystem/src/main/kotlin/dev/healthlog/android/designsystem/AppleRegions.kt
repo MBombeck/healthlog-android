@@ -140,7 +140,8 @@ internal object AppleRegions {
     fun clockAfterDate(hour: Int, minute: Int, withYear: Boolean, locale: Locale): String? {
         val region = region(locale) ?: return null
         val clock = clock(hour, minute, null, locale) ?: return null
-        return if (withYear && !hasTwelveHours(locale.language, region) && clock.startsWith("0")) clock.drop(1) else clock
+        val isPadded = clock[0] == '0' && clock[1].isDigit()
+        return if (withYear && isPadded && !hasTwelveHours(locale.language, region)) clock.drop(1) else clock
     }
 
     /** What stands between a date of [skeleton] and its clock. */
@@ -149,7 +150,8 @@ internal object AppleRegions {
         return when (locale.language) {
             "de" -> if (inWords) " um " else ", "
             "en" -> if ("MMM" in skeleton) " at " else ", "
-            "es" -> if (inWords) " a las " else ", "
+            // Not behind the day of the week.
+            "es" -> if (inWords && "EEEE" !in skeleton) " a las " else ", "
             "nl" -> if (inWords) " om " else ", "
             "ko" -> " "
             else -> ", "

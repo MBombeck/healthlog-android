@@ -23,7 +23,12 @@ import dev.healthlog.android.stores.choosePartOfDay
 import dev.healthlog.android.testing.capture.CaptureVariant
 import dev.healthlog.android.testing.capture.CapturedScreen
 import dev.healthlog.android.testing.capture.ScreenCapture
+import java.io.File
 import java.time.Instant
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.jsonArray
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
@@ -51,7 +56,7 @@ class InsightsMetricScreenCapture(private val variant: CaptureVariant) : ScreenC
             },
         ) {
             state = remember { InsightsMetricScreenState(MetricKind.bloodPressure, store, InsightsMetricServices(container)) }
-            InsightsMetricScreen(state, InsightsMetricRoutes(onBack = {}, openMeasurements = {}, openRecord = { {} }))
+            InsightsMetricScreen(state, InsightsMetricRoutes(onBack = {}, openMeasurements = {}, openRecord = { {} }, measurementsOpenOutside = true))
         }
     }
 
@@ -83,23 +88,16 @@ class InsightsMetricScreenCapture(private val variant: CaptureVariant) : ScreenC
         val world = BloodPressureWorld()
         val screen = page("insights-metric-bloodPressure", world)
         assertTrue(screen.texts.any { "120/75" in it.text })
-        // Each once. iOS also asks `/api/analytics?slice=summaries` for a mean this page never shows,
-        // and the text of the assessment only for those who chose the assistant.
-        assertEquals(
-            listOf(
-                "/api/analytics/range?range=30d&type=BLOOD_PRESSURE_SYS",
-                "/api/insights/blood-pressure-status?locale",
-                "/api/insights/coach-read?metric=BLOOD_PRESSURE_SYS",
-                "/api/insights/comprehensive",
-                "/api/insights/context",
-                "/api/insights/targets",
-                "/api/measurements/blood-pressure/time-of-day?days=30",
-                "/api/measurements/series?days=30&kind=bloodPressure",
-                "/api/measurements?limit=400&type=BLOOD_PRESSURE_DIA",
-                "/api/measurements?limit=400&type=BLOOD_PRESSURE_SYS",
-            ),
-            world.requests.map(::sortedQuery).sorted(),
-        )
+        assertEquals("each once, and what iOS asks", recorded(), world.requests.map(::sortedQuery).sorted())
+    }
+
+    /** What the iOS code asks for the same page, recorded by tools/requests. The mornings alone are asked for once somebody chooses them. */
+    private fun recorded(): List<String> {
+        val recording = Json.parseToJsonElement(File("../../data/src/test/resources/requests/bloodPressure.chart.json").readText()).jsonObject
+        return recording.getValue("exchanges").jsonArray.map { it.jsonObject }.map { exchange ->
+            val query = exchange.getValue("query").jsonArray.joinToString("&") { pair -> pair.jsonArray.joinToString("=") { it.jsonPrimitive.content } }
+            sortedQuery(exchange.getValue("path").jsonPrimitive.content + "?" + query)
+        }.filter { "partOfDay" !in it }.sorted()
     }
 
     @Test fun chart() {

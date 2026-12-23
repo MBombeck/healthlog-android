@@ -22,8 +22,10 @@ import dev.healthlog.android.models.ServerFeatureKeys
 import dev.healthlog.android.repositories.BloodPressureTimeOfDayRepository
 import dev.healthlog.android.repositories.ChartContextRepository
 import dev.healthlog.android.repositories.CoachReadRepository
+import dev.healthlog.android.repositories.MeasurementsRepository
 import dev.healthlog.android.repositories.MetricInsightsRepository
 import dev.healthlog.android.repositories.MetricStatusDTO
+import dev.healthlog.android.repositories.average30Read
 import dev.healthlog.android.screens.charts.BloodPressureTimeOfDayModel
 import dev.healthlog.android.screens.charts.BloodPressureTimeOfDaySection
 import dev.healthlog.android.screens.charts.ChartContextChoice
@@ -36,6 +38,7 @@ import dev.healthlog.android.stores.InsightsStore
 import dev.healthlog.android.stores.InsightsTargetsStore
 import dev.healthlog.android.stores.SettingsStore
 import dev.healthlog.android.stores.load
+import dev.healthlog.android.util.HLError
 import dev.healthlog.android.util.HlFreshTask
 import dev.healthlog.android.util.LoadFreshness
 import dev.healthlog.android.util.Task
@@ -51,6 +54,7 @@ class InsightsMetricServices(
     val chartContextRepo: ChartContextRepository,
     val coachReadRepo: CoachReadRepository,
     val bloodPressureTimeOfDayRepo: BloodPressureTimeOfDayRepository,
+    val measurementsRepo: MeasurementsRepository,
     /**
      * Whether the person chose the assistant on the server. The settings for it
      * are not there yet, and nobody has chosen until then: no assessment.
@@ -65,6 +69,7 @@ class InsightsMetricServices(
         chartContextRepo = container.chartContextRepo,
         coachReadRepo = container.coachReadRepo,
         bloodPressureTimeOfDayRepo = container.bloodPressureTimeOfDayRepo,
+        measurementsRepo = container.measurementsRepo,
     )
 }
 
@@ -75,6 +80,9 @@ class InsightsMetricScreenState(val kind: MetricKind, val store: ChartDetailStor
 
     /** The server never finished its text, or the read failed: then the page says how to try again. */
     var assessmentFailed by mutableStateOf(false)
+
+    /** The server's mean of the last 30 days, for a card whose digest has none. The one of the blood pressure never needs it. */
+    var serverAverage30: Double? by mutableStateOf(null)
     var coachRead: CoachReadStrip? by mutableStateOf(null)
     var chartContext: ChartContext? by mutableStateOf(null)
     var selectedDate: Instant? by mutableStateOf(null)
@@ -101,6 +109,8 @@ class InsightsMetricRoutes(
     val openMeasurements: (() -> Unit)? = null,
     /** The page behind a mark of the chart: a medication or an illness. */
     val openRecord: (RelatedLink) -> (() -> Unit)? = { null },
+    /** The readings are still a page of the server; the row says so with its sign. */
+    val measurementsOpenOutside: Boolean = false,
 )
 
 /**
@@ -192,6 +202,15 @@ private fun InsightsMetricScreenState.loads() {
         services.insightsStore.load()
         LoadFreshness.arrived(services.insightsStore.error)
     }
+    HlFreshTask(kind, freshness("average30")) {
+        try {
+            serverAverage30 = services.measurementsRepo.average30Read(kind)
+            true
+        } catch (failure: HLError) {
+            serverAverage30 = null
+            LoadFreshness.arrived(failure)
+        }
+    }
     HlFreshTask(kind, freshness("coachRead")) { loadCoachRead() }
     HlFreshTask(ChartContextLoadKey(kind, open = drawsChartContext(kind, ServerFeatureKeys.observed.value)), freshness("context")) { loadChartContext() }
 }
@@ -204,9 +223,11 @@ private data class AssessmentLoadKey(val kind: MetricKind, val remoteAIEnabled: 
 fun rememberInsightsMetricScreenState(kind: MetricKind, container: AppContainer): InsightsMetricScreenState =
     remember(kind, container) { InsightsMetricScreenState(kind, container.makeChartDetailStore(kind), InsightsMetricServices(container)) }
 
-// omitted: serverAverage30: the card of the blood pressure never reads it, so the page does not ask for it
 // omitted: ecgStore, router, inPager, scrollPosition, renderCounter: the pager and the tabs of the Insights package
 // omitted: presentAskCoach, coachSeedOverride, coachScopeOverride, coachZoom: the coach, with its package; the page has no button for it
-// omitted: presentTargetEditor: the editor of the target range, with the package of the readings; the page has no button for it
-// omitted: matchedNamespace, fullscreenZoomNamespace, zoomSourceID: the cover is a window of its own and rises from below
-// omitted: rangeBinding, scrollBody, serverFeatureKeys, appContainer: one line each, above
+// omitted: presentTargetEditor, InsightsTargetBandEditorSheet: the editor of the target range, with the package of the readings; the page has no button for it
+// omitted: matchedNamespace, fullscreenZoomNamespace, zoomSourceID, hlZoomTransition: the cover is a window of its own and rises from below
+// inlined: rangeBinding, scrollBody, serverFeatureKeys, appContainer: InsightsMetricScreen and loads() above
+// inlined: haptic: the period bar ticks with a new period and the scrub with each reading, see HLFloatingPeriodControl and HLChartScrubber; iOS says both here
+// inlined: fullScreenCover, sheet 1 of 2, ErrorBanner, hlReserveErrorBannerSpace: the cover is the Sheet above with the size Cover, the missing sheets are those of the coach and of the target editor, HlErrorBannerOverlay draws the banner
+// omitted: DeviceRecoveryCard: the card of a maker's score, with the page of that score

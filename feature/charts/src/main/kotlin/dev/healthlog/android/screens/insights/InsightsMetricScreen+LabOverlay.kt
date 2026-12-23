@@ -116,7 +116,8 @@ private fun partPicker(store: ChartDetailStore) {
         foregroundStyle = HLText.secondary,
     )
 }
-// omitted: advancedLink, options, PartLoadKey: parts of the view above
+// omitted: options, PartLoadKey: parts of the view above
+// inlined: advancedLink: parts of the view above
 
 // MARK: - The usual range over the chart
 

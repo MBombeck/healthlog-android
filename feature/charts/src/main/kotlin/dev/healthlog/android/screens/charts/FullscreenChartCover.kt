@@ -3,7 +3,6 @@ package dev.healthlog.android.screens.charts
 import android.app.Activity
 import android.content.Context
 import android.content.ContextWrapper
-import android.content.pm.ActivityInfo
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.fillMaxSize
@@ -22,6 +21,7 @@ import dev.healthlog.android.designsystem.HLSheetSize
 import dev.healthlog.android.designsystem.HLSpace
 import dev.healthlog.android.designsystem.HlPeriodBar
 import dev.healthlog.android.designsystem.LocalSafeAreaInsets
+import dev.healthlog.android.designsystem.OrientationPolicy
 import dev.healthlog.android.designsystem.hlGlassSource
 import dev.healthlog.android.designsystem.hlScreenBackground
 import dev.healthlog.android.designsystem.localizedString
@@ -37,8 +37,8 @@ import java.time.Instant
 object FullscreenChartCover {
     /** Lets the phone turn while the chart has the whole screen, and gives the direction back afterwards. */
     fun applyOrientationPolicy(activity: Activity?): (allowed: Boolean) -> Unit {
-        val before = activity?.requestedOrientation ?: ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
-        return { allowed -> activity?.requestedOrientation = if (allowed) ActivityInfo.SCREEN_ORIENTATION_FULL_USER else before }
+        if (activity == null) return {}
+        return { allowed -> activity.requestedOrientation = OrientationPolicy.mask(OrientationPolicy.isPad(activity.resources.configuration), allowsLandscape = allowed) }
     }
 
     internal fun activity(context: Context): Activity? = generateSequence(context) { (it as? ContextWrapper)?.baseContext }.filterIsInstance<Activity>().firstOrNull()
@@ -77,5 +77,6 @@ fun FullscreenChartCover(
     }
 }
 
-// omitted: chart, contextContent, yDomain, emptyState: the card and this page draw the same MetricChart
+// inlined: chart, contextContent, yDomain, snappy 0.35, hlAnimation, hlChartScrub, hlChartAxes: the card and this page draw the same MetricChart, which holds all of it
+// inlined: emptyState: the card and this page draw the same MetricChart
 // omitted: FullscreenChartDescriptor, makeChartDescriptor, updateChartDescriptor: a wrapper UIKit asks for

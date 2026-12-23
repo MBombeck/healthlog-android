@@ -24,7 +24,10 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.unit.IntOffset
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import dev.healthlog.android.designsystem.Font
@@ -34,6 +37,7 @@ import dev.healthlog.android.designsystem.HLSpace
 import dev.healthlog.android.designsystem.HLText
 import dev.healthlog.android.designsystem.Image
 import dev.healthlog.android.designsystem.LocalSafeAreaInsets
+import dev.healthlog.android.designsystem.LocalSyncState
 import dev.healthlog.android.designsystem.NavigationStack
 import dev.healthlog.android.designsystem.OnChange
 import dev.healthlog.android.designsystem.ProgressView
@@ -93,8 +97,9 @@ object RootView {
 }
 
 /** The one place that decides between the setup, a page that has to be answered first, and the app. */
+@OptIn(ExperimentalComposeUiApi::class)
 @Composable
-fun RootView(container: AppContainer) {
+fun RootView(container: AppContainer) = CompositionLocalProvider(LocalSyncState provides container.syncStateStore) {
     val foreground = remember(container) { ForegroundCoordinator(container) }
     LaunchedEffect(container) { container.authStore.bootstrap() }
     // `.task(id: phaseKey)`
@@ -118,7 +123,8 @@ fun RootView(container: AppContainer) {
     val offset = hlAnimation(fade<IntOffset>())
     AnimatedContent(
         targetState = RootView.content(container),
-        modifier = Modifier.fillMaxSize().background(HLColor.background),
+        // An identifier of iOS is there for every tool that reads the screen, also in a released app.
+        modifier = Modifier.fillMaxSize().background(HLColor.background).semantics { testTagsAsResourceId = true },
         transitionSpec = {
             // The setup also moves in from the lower edge, and out again.
             val enter = if (targetState == RootView.Content.onboarding) fadeIn(alpha) + slideInVertically(offset) { it } else fadeIn(alpha)

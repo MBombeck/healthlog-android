@@ -77,5 +77,9 @@ private fun LinksCard(container: AppContainer) = HLCard(localizedString("Links")
 }
 
 // omitted: supportInfoState, supportCard: the report for the support, with the settings package
-// omitted: privacyPolicyURL, linkRow, buildMetadata, unknownValue, appVersionString, buildNumberString, bundleIdentifierString: read in place; somebody signed in always has a server
+// inlined: privacyPolicyURL, linkRow, buildMetadata, appVersionString, buildNumberString, bundleIdentifierString: read in place
+// omitted: HLRowLayout, hlText, t_not_available_67a9: the row of a link without a server; somebody signed in always has one
+// inlined: unknownValue: read in place; somebody signed in always has a server
 // omitted: settings_about_licenses, settings.about.licensesLink: the list of the libraries has to be made for Android first; it comes with the settings package and before anybody gets the app
+// inlined: MedicalSourcesScreen: pushed as a route
+// omitted: SettingsLicensesScreen: the list of the Android libraries has to be written before anybody gets the app

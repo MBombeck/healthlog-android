@@ -21,6 +21,7 @@ import dev.healthlog.android.designsystem.HLButton
 import dev.healthlog.android.designsystem.HLCard
 import dev.healthlog.android.designsystem.HLCardStyle
 import dev.healthlog.android.designsystem.HLColor
+import dev.healthlog.android.designsystem.HLHeadingLine
 import dev.healthlog.android.designsystem.HLNavigationPage
 import dev.healthlog.android.designsystem.HLOpacity
 import dev.healthlog.android.designsystem.HLRadius
@@ -32,6 +33,7 @@ import dev.healthlog.android.designsystem.HLText
 import dev.healthlog.android.designsystem.HlBottomBar
 import dev.healthlog.android.designsystem.HlRowLink
 import dev.healthlog.android.designsystem.Image
+import dev.healthlog.android.designsystem.LocalDynamicTypeSize
 import dev.healthlog.android.designsystem.LocalSafeAreaInsets
 import dev.healthlog.android.designsystem.RoundedRectangle
 import dev.healthlog.android.designsystem.ScrollView
@@ -99,7 +101,8 @@ private fun SourcesPointer(onOpenSources: () -> Unit) = HLCard(localizedString("
 
 @Composable
 private fun Section(title: String, body: String) = Column(verticalArrangement = Arrangement.spacedBy(HLSpace.sm)) {
-    Text(title, Modifier.semantics { heading() }, Font.hlHeadline, HLText.primary)
+    val size = LocalDynamicTypeSize.current
+    Text(title, Modifier.semantics { heading() }, Font.hlHeadline, HLText.primary, HLHeadingLine.lineLimit(size), HLHeadingLine.scale(at = size))
     Text(body, font = Font.hlBody, foregroundStyle = HLText.secondary)
 }
 
@@ -116,3 +119,5 @@ private fun ErrorBanner(message: String) = Row(
     Image("exclamationmark.triangle.fill", foregroundStyle = HLColor.statusBad)
     Text(message, font = Font.hlSubhead, foregroundStyle = HLColor.statusBad)
 }
+// inlined: MedicalSourcesScreen: the gate around the notice pushes it, onOpenSources
+// inlined: hlHeadingLine: lineLimit and scale of HLHeadingLine in Section

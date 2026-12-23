@@ -17,7 +17,7 @@ fun InsightsMetricLoadTask(store: ChartDetailStore, freshness: LoadFreshness) = 
     store.load()
     LoadFreshness.arrived(store.error)
 }
-// omitted: body: the signpost of the measuring tools of iOS
+// inlined: body: the signpost of the measuring tools of iOS
 
 /** The app comes back to the front with this page on screen. The first appearance is no return. From `InsightsStripVisibility.swift`. */
 @Composable

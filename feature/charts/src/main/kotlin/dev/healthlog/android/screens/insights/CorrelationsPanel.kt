@@ -108,7 +108,10 @@ private fun CorrelationCard(title: String, strength: String, n: Int, xAxisTitle:
         HLScatterChart(points, xAxisTitle, yAxisTitle, Modifier.accessibilityChartDescriptor(descriptor))
     }
 }
-// omitted: titleKey, tone, interpretation, chartDescriptor, weightAxisTitle: this pair has no sentence of its own; the rest is in the calls above
+// omitted: titleKey, tone, interpretation, chartDescriptor: rules for five pairs; this page shows one, which has no sentence of its own
+// inlined: weightAxisTitle: the call above names the axis
 // omitted: t_blood_pressure_medication_compliance_bb1c, t_intake_rate_805b, t_mood_blood_pressure_185d, t_mood_1_5_e953: the pairs of the other pages
 // omitted: t_mood_heart_rate_2666, t_pulse_bpm_43d6, t_mood_weight_3457: the pairs of the other pages
 // omitted: t_ask_the_coach_about_this_d0c7, insights.correlations.askCoach: the coach, with its package
+// omitted: HLLinkButton: the question to the coach, with its package
+// inlined: hlChartValueAxis, hlChartUnit: HLScatterChart draws both axes and their unit itself

@@ -1,7 +1,10 @@
 package dev.healthlog.android.app
 
+import android.database.sqlite.SQLiteDatabase
+import android.os.ParcelFileDescriptor
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
@@ -10,8 +13,13 @@ import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
+import dev.healthlog.android.designsystem.R
 import dev.healthlog.android.services.KeychainKey
 import dev.healthlog.android.stores.WebLoginAvailability
+import java.io.File
+import java.net.HttpURLConnection
+import java.net.URL
+import java.time.Instant
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -21,9 +29,11 @@ import org.junit.runner.RunWith
 
 /**
  * The installed app against a real HealthLog server without an account, on an
- * emulator: the first account with its setup token, the medical notice, signing
- * out, signing in with the password, and the session after a restart. With the
- * real Keystore, the real databases and a real network.
+ * emulator: the first account with its setup token, the medical notice, a
+ * medication through its form while the phone turns dark, a dose, a blood
+ * pressure, signing out and what is left then, signing in with the password,
+ * and the session after a restart. With the real Keystore, the real databases
+ * and a real network.
  *
  * `.github/workflows/server.yml` starts both and passes `server` and `setupToken`.
  */
@@ -46,8 +56,83 @@ class RealServerTest {
 
     private fun type(label: String, text: String) = compose.onNode(hasSetTextAction() and hasContentDescription(label)).performTextInput(text)
 
+    private fun shell(command: String) =
+        InstrumentationRegistry.getInstrumentation().uiAutomation.executeShellCommand(command).let { ParcelFileDescriptor.AutoCloseInputStream(it).use { out -> out.readBytes() } }
+
+    /** Past the app: what the server holds, and a reading this app cannot enter yet. */
+    private fun ask(method: String, path: String, body: String? = null): String {
+        val request = URL(checkNotNull(arguments.getString("server")) + path).openConnection() as HttpURLConnection
+        request.requestMethod = method
+        request.setRequestProperty("Authorization", "Bearer " + app.container.keychain.getString(KeychainKey.authToken))
+        if (body != null) {
+            request.doOutput = true
+            request.setRequestProperty("Content-Type", "application/json")
+            request.outputStream.use { it.write(body.toByteArray()) }
+        }
+        val answer = (if (request.responseCode < 400) request.inputStream else request.errorStream)?.use { it.readBytes().decodeToString() }.orEmpty()
+        assertTrue("$method $path: ${request.responseCode} $answer", request.responseCode < 300)
+        return answer
+    }
+
+    /** Dark at sunset and a larger text while a form is half filled: nothing typed is lost. */
+    private fun addMedication() {
+        tap("medications.header.addButton")
+        waitFor("hl.sheet.confirm")
+        val name = compose.activity.getString(R.string.med_form_name_label)
+        val dose = compose.activity.getString(R.string.med_form_dose_label)
+        type(name, MEDICATION)
+        shell("cmd uimode night yes")
+        shell("settings put system font_scale 1.15")
+        compose.waitForIdle()
+        compose.waitUntil("the name is still there", 20_000) { compose.onAllNodes(hasSetTextAction() and hasText(MEDICATION)).fetchSemanticsNodes().isNotEmpty() }
+        shell("settings put system font_scale 1.0")
+        type(dose, "10 mg")
+        tap("hl.sheet.confirm")
+        compose.waitUntil("the medication is in the list", 30_000) { app.container.medicationsStore.medications.any { it.name == MEDICATION } }
+        assertTrue(MEDICATION in ask("GET", "/api/medications"))
+    }
+
+    private fun logDose() {
+        val id = app.container.medicationsStore.medications.single { it.name == MEDICATION }.id
+        tap("plus.circle")
+        tap("capture.picker.row.medication")
+        waitFor("med.intake_form.time")
+        tap("med.intake_form.save")
+        compose.waitUntil("the server has the dose", 30_000) { "\"takenAt\":\"" in ask("GET", "/api/medications/$id/intake?limit=5") }
+    }
+
+    private fun readBloodPressure() {
+        val at = Instant.now().minusSeconds(3600)
+        ask("POST", "/api/measurements", """[{"type":"BLOOD_PRESSURE_SYS","value":128,"unit":"mmHg","measuredAt":"$at"},{"type":"BLOOD_PRESSURE_DIA","value":82,"unit":"mmHg","measuredAt":"$at"}]""")
+        tap("sparkles")
+        tap("insights.bloodPressure")
+        compose.waitUntil("the reading is on the page", 60_000) { compose.onAllNodes(hasText("128/82", substring = true), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty() }
+        tap("BackButton")
+    }
+
+    /** Rows of the two databases, and every file of the app that names something of the account. */
+    private fun left(traces: List<String>): List<String> {
+        val rows = listOf("HealthLogCache", "HealthLogOutbox").flatMap { name ->
+            SQLiteDatabase.openDatabase(app.getDatabasePath(name).path, null, SQLiteDatabase.OPEN_READWRITE).use { base ->
+                val tables = base.rawQuery("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' AND name NOT IN ('room_master_table','android_metadata')", null)
+                    .use { found -> buildList { while (found.moveToNext()) add(found.getString(0)) } }
+                assertTrue("$name has tables", tables.isNotEmpty())
+                tables.mapNotNull { table ->
+                    val count = base.rawQuery("SELECT count(*) FROM \"$table\"", null).use { it.moveToFirst(); it.getInt(0) }
+                    "$count rows in $name.$table".takeIf { count > 0 }
+                }
+            }
+        }
+        val folder = File(app.applicationInfo.dataDir)
+        val files = folder.walk().onEnter { it.name != "databases" && it.name != "code_cache" }.filter { it.isFile }.flatMap { file ->
+            val text = file.readText(Charsets.ISO_8859_1)
+            traces.filter { it in text }.map { "${file.relativeTo(folder)} names $it" }
+        }
+        return rows + files
+    }
+
     @Test
-    fun firstAccountSignOutAndSignIn() {
+    fun theWayThroughTheApp() {
         tap("onboarding.welcome.cta")
         waitFor("onboarding.serverCustom")
         compose.onNodeWithTag("onboarding.serverCustom").performTextInput(checkNotNull(arguments.getString("server")))
@@ -70,7 +155,12 @@ class RealServerTest {
         assertTrue(app.container.keychain.getString(KeychainKey.authToken) != null)
         tap("pills")
         waitFor("medications.empty")
+        addMedication()
+        logDose()
+        readBloodPressure()
 
+        val traces = listOf(MEDICATION, EMAIL, "tester", app.container.medicationsStore.medications.single().id, checkNotNull(app.container.keychain.getString(KeychainKey.authToken)))
+        compose.waitUntil("the answers are stored", 30_000) { left(traces).isNotEmpty() }
         tap("ellipsis")
         tap("more.toolbar.gear")
         tap("settings.hub.account")
@@ -79,6 +169,9 @@ class RealServerTest {
         waitFor("onboarding.welcome.cta")
         assertNull(app.container.keychain.getString(KeychainKey.authToken))
         assertNull(app.container.settingsStore.profile)
+        assertTrue(app.container.medicationsStore.medications.isEmpty() && app.container.medicationsStore.todayIntakes.isEmpty())
+        // The databases are emptied behind the page.
+        compose.waitUntil("nothing is left: ${left(traces)}", 15_000) { left(traces).isEmpty() }
 
         // The address is still known, so only the account is asked for.
         tap("onboarding.welcome.cta")
@@ -98,6 +191,7 @@ class RealServerTest {
         waitFor("house")
         compose.waitUntil("the profile is loaded", 30_000) { app.container.settingsStore.profile != null }
         assertEquals("tester", app.container.settingsStore.profile?.username)
+        compose.waitUntil("the server still has the medication", 30_000) { app.container.medicationsStore.medications.any { it.name == MEDICATION } }
 
         // A new window finds the session.
         compose.activityRule.scenario.recreate()
@@ -107,5 +201,6 @@ class RealServerTest {
     private companion object {
         const val EMAIL = "tester@example.org"
         const val PASSWORD = "correct horse battery"
+        const val MEDICATION = "Lisinopril"
     }
 }

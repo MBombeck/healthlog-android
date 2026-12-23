@@ -34,9 +34,10 @@ object MetricChartContent {
     internal const val symbolSize = 20f
 
     // omitted: hlTileSymbol, hlSeriesLineWidth: parameters of drawSeries
-    // omitted: marks: DrawScope.drawMarks below, Swift Charts has no counterpart
+    // inlined: marks: DrawScope.drawMarks below, Swift Charts has no counterpart
     // omitted: ChartThreshold, clinicalThresholds, ThresholdRule, includeThresholds, id, label: iOS 1.7.0 draws none for any metric, the lines come from the server
-    // omitted: BloodPressureMarks, WeightMarks, PulseMarks, GlucoseMarks, BodyTemperatureMarks, SPO2Marks, SingleSeriesMarks: branches of drawMarks
+    // inlined: BloodPressureMarks, WeightMarks, PulseMarks, GlucoseMarks, BodyTemperatureMarks, SPO2Marks, SingleSeriesMarks: branches of drawMarks
+    // omitted: t_time_33b9, t_value_8e37, t_weight_81d2, t_baseline_cc9e, t_systolic_818c, t_diastolic_5901, t_pulse_f7a4, t_blood_glucose_d0e8, t_body_temperature_8e33, t_spo2_fb0a: names of the values for Audio Graphs of iOS; ChartsAccessibility describes the chart
 }
 
 /**

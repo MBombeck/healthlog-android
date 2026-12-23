@@ -143,3 +143,4 @@ fun RelatedRecordsLoadedSection(model: RelatedRecordsModel, open: (RelatedLink) 
         }
     }
 }
+// inlined: RelatedRecordDestination: the page around it opens the record

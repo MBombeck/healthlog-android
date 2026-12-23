@@ -62,5 +62,5 @@ internal fun InsightsMetricScreenState.statsBlock() {
 @Composable
 internal fun InsightsMetricScreenState.linksColumn(routes: InsightsMetricRoutes) {
     val open = routes.openMeasurements ?: return
-    DrillDownRow(store.recentInRange.size, hasDataOutsideRange = store.dataState.isOutsideRange, action = open)
+    DrillDownRow(store.recentInRange.size, hasDataOutsideRange = store.dataState.isOutsideRange, leavesApp = routes.measurementsOpenOutside, action = open)
 }

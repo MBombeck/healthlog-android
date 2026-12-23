@@ -139,4 +139,5 @@ private fun AssessmentSkeleton() {
         }
     }
 }
-// omitted: section, state, State: one function each here, above
+// omitted: state, State: one function each here, above
+// inlined: section: one function each here, above

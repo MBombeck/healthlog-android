@@ -4,6 +4,7 @@ import dev.healthlog.android.stores.AppContainer
 import dev.healthlog.android.stores.AuthStore
 import dev.healthlog.android.stores.foregroundDrainOutboxIfReachable
 import dev.healthlog.android.stores.foregroundNetworkRevalidate
+import dev.healthlog.android.stores.revalidateDoseStateOnOpen
 import dev.healthlog.android.stores.startMedicationFreshnessCheck
 import dev.healthlog.android.stores.sweepSWRCacheOnForeground
 import dev.healthlog.android.util.Task
@@ -21,6 +22,8 @@ class ForegroundCoordinator(private val container: AppContainer) {
     private var pass: Job? = null
 
     fun begin() {
+        // Before the pass and outside of it: a dose state that is too old rests until the server has answered.
+        Task { container.revalidateDoseStateOnOpen() }
         val previous = pass
         pass = Task {
             previous?.cancelAndJoin()

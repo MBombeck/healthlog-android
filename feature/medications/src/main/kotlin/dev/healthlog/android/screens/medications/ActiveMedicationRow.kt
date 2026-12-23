@@ -513,3 +513,5 @@ private fun DeviatingDoseAffordance(
 
 // omitted: nextDoseDate: computed in the card, once per pass
 // omitted: med_card_action_edit_a11y: "Edit" comes with the form that edits
+// inlined: haptic 2 of 3: a skipped dose gives one tick, iOS plays two signals at once
+// inlined: HLCard: the card is the row itself here, with its context menu around it

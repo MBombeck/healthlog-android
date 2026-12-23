@@ -9,7 +9,12 @@ import dev.healthlog.android.testing.guards.compiledClasses
 import dev.healthlog.android.testing.guards.intolerantEnums
 import dev.healthlog.android.testing.guards.storesWithoutLogout
 import dev.healthlog.android.util.RawRepresentable
+import kotlinx.serialization.KSerializer
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.descriptors.PrimitiveKind
+import kotlinx.serialization.descriptors.PrimitiveSerialDescriptor
+import kotlinx.serialization.encoding.Decoder
+import kotlinx.serialization.encoding.Encoder
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
@@ -99,8 +104,27 @@ class GuardsTest {
     @Test
     fun `an enum that throws on a new value is found, also inside a list`() {
         val path = StrictRow::class.java.name.replace('$', '.')
-        assertEquals(listOf("$path.kind is StrictKind", "$path.optional is StrictKind"), intolerantEnums(listOf(StrictList::class.java)))
-        assertEquals(emptyList<String>(), intolerantEnums(listOf(TolerantRow::class.java)))
+        val kind = StrictKind::class.java.name.replace('$', '.')
+        assertEquals(listOf("$path.kind is $kind", "$path.optional is $kind"), intolerantEnums(listOf(StrictList::class.java)))
+        assertEquals(emptyList<String>(), intolerantEnums(listOf(TolerantRow::class.java, KnownKind::class.java)))
+    }
+
+    /** Its description says "a text", so only reading a new value shows it. */
+    @Serializable(with = OwnKind.Serializer::class)
+    enum class OwnKind {
+        slot,
+        ;
+
+        object Serializer : KSerializer<OwnKind> {
+            override val descriptor = PrimitiveSerialDescriptor("OwnKind", PrimitiveKind.STRING)
+            override fun deserialize(decoder: Decoder): OwnKind = OwnKind.valueOf(decoder.decodeString())
+            override fun serialize(encoder: Encoder, value: OwnKind) = encoder.encodeString(value.name)
+        }
+    }
+
+    @Test
+    fun `an enum with a serializer of its own that throws is found`() {
+        assertEquals(listOf("read alone is ${OwnKind::class.java.canonicalName}"), intolerantEnums(listOf(OwnKind::class.java)))
     }
 
     @Test

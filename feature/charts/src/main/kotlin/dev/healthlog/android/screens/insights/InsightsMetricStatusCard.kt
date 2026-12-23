@@ -101,5 +101,7 @@ private fun headerRow(descriptor: InsightsMetricStatusCard.Descriptor) {
         if (descriptor.chipLabel != null) HLBadge(descriptor.chipLabel, Modifier.alignByBaseline(), tone = descriptor.chipTone)
     }
 }
-// omitted: chipCaptionRow, headlineRow: one condition each, above
+// omitted: chipCaptionRow: one condition each, above
+// inlined: headlineRow: one condition each, above
 // omitted: t_trend_9e21: the name of the line of the metrics without a target
+// omitted: HLSparkline: the small curve belongs to the cards of other metrics

@@ -23,6 +23,7 @@ import androidx.test.core.app.ApplicationProvider
 import com.github.takahirom.roborazzi.ExperimentalRoborazziApi
 import com.github.takahirom.roborazzi.captureScreenRoboImage
 import dev.healthlog.android.designsystem.HLEnvironment
+import dev.healthlog.android.designsystem.HLGlassAudit
 import dev.healthlog.android.designsystem.HLMissingSymbols
 import dev.healthlog.android.designsystem.IcuFormats
 import dev.healthlog.android.designsystem.ResourceCatalogue
@@ -115,6 +116,7 @@ abstract class ScreenCapture(private val variant: CaptureVariant, effectContext:
         target.parentFile?.mkdirs()
         captureScreenRoboImage(target)
         if (screen.texts.isNotEmpty() && isBlank(target)) throw AssertionError("$target is blank, but the tree has ${screen.texts.size} texts")
+        if (compose.runOnIdle { HLGlassAudit.blind() } > 0) throw AssertionError("$name has glass that looks at nothing: mark the content behind it with hlGlassSource")
         if (HLMissingSymbols.isNotEmpty()) throw AssertionError("not in port/symbols/map.txt: $HLMissingSymbols")
         File(target.path.removeSuffix("png") + "json").writeText(json.encodeToString(CapturedScreen.serializer(), screen) + "\n")
         return screen

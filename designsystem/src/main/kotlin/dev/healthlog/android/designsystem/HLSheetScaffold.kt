@@ -1,7 +1,10 @@
 package dev.healthlog.android.designsystem
 
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
@@ -182,6 +185,7 @@ fun HLSheetScaffold(
     val dismiss = LocalDismiss.current
     val runner = remember { HLSheetActionRunner() }
     val exit = remember { HLSheetExit() }
+    val stack = remember { HLSheetStack() }
     var asksBeforeDiscard by remember { mutableStateOf(false) }
     val isWorking = isBusy || runner.isRunning
 
@@ -211,17 +215,16 @@ fun HLSheetScaffold(
     val host = LocalHLSheetHost.current
     val currentClose by rememberUpdatedState(close)
     DisposableEffect(host) {
-        host?.requestClose = { currentClose() }
+        host?.requestClose = { if (stack.pages.isEmpty()) currentClose() else stack.pop() }
         onDispose { host?.requestClose = null }
     }
     HlDiscardGuard(isDirty, asksBeforeDiscard, { asksBeforeDiscard = false }, isSaving = isWorking, onDiscard = leave)
 
-    Box(modifier.fillMaxSize().hlScreenBackground()) {
-        HlSheetStack {
-            SafeArea(top = NavigationBarMetrics.sheetHeight) { content() }
-        }
-        val spoken = action.confirmLabel
-        CompositionLocalProvider(LocalSafeAreaInsets provides PaddingValues()) {
+    val pushed = stack.pages.lastOrNull()
+    CompositionLocalProvider(LocalHlSheetStack provides stack) {
+        Box(modifier.fillMaxSize().hlScreenBackground()) {
+            SafeArea(top = NavigationBarMetrics.sheetHeight, content = content)
+            val spoken = action.confirmLabel
             NavigationBar(
                 title = title,
                 height = NavigationBarMetrics.sheetHeight,
@@ -233,6 +236,27 @@ fun HLSheetScaffold(
                 },
                 trailing = if (spoken == null) null else { { ConfirmItem(spoken, confirmIdentifier, action.isEnabled && !isBusy, runner.isRunning, confirm) } },
             )
+            // A page pushed inside the sheet slides over the form, which keeps its input below it.
+            AnimatedContent(
+                targetState = pushed,
+                transitionSpec = {
+                    val forward = targetState != null
+                    slideInHorizontally(swiftUISmooth(0.35)) { if (forward) it else 0 } togetherWith slideOutHorizontally(swiftUISmooth(0.35)) { if (forward) 0 else it }
+                },
+                label = "sheet stack",
+            ) { page ->
+                if (page != null) {
+                    Box(Modifier.fillMaxSize().hlScreenBackground()) {
+                        SafeArea(top = NavigationBarMetrics.sheetHeight, content = page.content)
+                        NavigationBar(
+                            title = page.title,
+                            height = NavigationBarMetrics.sheetHeight,
+                            topInset = 0.dp,
+                            leading = { BarButton("chevron.backward", localizedString("Back"), identifier = "BackButton", action = stack::pop) },
+                        )
+                    }
+                }
+            }
         }
     }
 }

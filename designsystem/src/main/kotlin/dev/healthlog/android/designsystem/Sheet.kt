@@ -31,6 +31,7 @@ import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -112,12 +113,13 @@ private fun SheetWindow(isClosing: Boolean, onClosed: () -> Unit, content: @Comp
     val statusBar = with(density) { WindowInsets.statusBars.getTop(this).toDp() }
     val scope = rememberCoroutineScope()
     val travel = remember { SheetTravel() }
+    val whenClosed by rememberUpdatedState(onClosed)
     val slide = hlAnimation(swiftUISpring<Float>(response = 0.42, dampingFraction = 0.92))
     val host = remember {
         HLSheetHost(dismiss = {
             scope.launch {
                 travel.moveTo(travel.closed, slide)
-                onClosed()
+                whenClosed()
             }
         })
     }

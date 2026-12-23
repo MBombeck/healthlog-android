@@ -46,7 +46,7 @@ object HLSettingsActionRow {
         share("share"),
 
         /** Leaves the app. */
-        external("external"),
+        `external`("external"),
 
         /** Acts at once or asks first. No sign, because the row leads nowhere. */
         confirm("confirm"),

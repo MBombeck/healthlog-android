@@ -23,8 +23,10 @@ import com.github.takahirom.roborazzi.ExperimentalRoborazziApi
 import com.github.takahirom.roborazzi.captureScreenRoboImage
 import dev.healthlog.android.designsystem.HLEnvironment
 import dev.healthlog.android.designsystem.IcuFormats
+import dev.healthlog.android.designsystem.ResourceCatalogue
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.LocaleFormats
+import dev.healthlog.android.util.Localized
 import java.io.File
 import java.time.Instant
 import java.time.ZoneId
@@ -149,6 +151,7 @@ private fun phoneInsets(density: Float): WindowInsetsCompat {
 private class Phone(private val variant: CaptureVariant) : ExternalResource() {
     private val zone = TimeZone.getDefault()
     private val formats = LocaleFormats.current
+    private val catalogue = Localized.catalogue
 
     override fun before() {
         RuntimeEnvironment.setQualifiers(variant.qualifiers)
@@ -157,6 +160,7 @@ private class Phone(private val variant: CaptureVariant) : ExternalResource() {
         LocaleFormats.current = IcuFormats
         // An empty activity to draw in, so no module needs a test manifest.
         val application = ApplicationProvider.getApplicationContext<Application>()
+        Localized.catalogue = ResourceCatalogue { application.resources }
         shadowOf(application.packageManager).addOrUpdateActivity(
             ActivityInfo().apply {
                 packageName = application.packageName
@@ -168,6 +172,7 @@ private class Phone(private val variant: CaptureVariant) : ExternalResource() {
 
     override fun after() {
         LocaleFormats.current = formats
+        Localized.catalogue = catalogue
         TimeZone.setDefault(zone)
         HLClock.release()
     }

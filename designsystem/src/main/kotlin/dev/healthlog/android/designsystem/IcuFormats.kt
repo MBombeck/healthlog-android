@@ -56,10 +56,11 @@ object IcuFormats : LocaleFormats {
 
     override fun onePercent(locale: Locale): String = NumberFormat.getPercentInstance(locale).format(0.01)
 
-    override fun date(instant: Instant, skeleton: String, locale: Locale, zone: ZoneId): String =
-        DateFormat.getInstanceForSkeleton(skeleton, locale).also {
-            it.timeZone = TimeZone.getTimeZone(zone.id)
-        }.format(Date.from(instant))
+    override fun date(instant: Instant, skeleton: String, locale: Locale, zone: ZoneId): String {
+        val format = DateFormat.getInstanceForSkeleton(skeleton, locale)
+        format.timeZone = TimeZone.getTimeZone(zone.id)
+        return AppleSpelling.date(format.format(Date.from(instant)), skeleton, locale)
+    }
 
     override fun time(instant: Instant, withSeconds: Boolean, locale: Locale, zone: ZoneId): String {
         val format = DateFormat.getTimeInstance(if (withSeconds) DateFormat.MEDIUM else DateFormat.SHORT, locale)
@@ -93,6 +94,14 @@ private object AppleSpelling {
         // Spanish never pads the hour, and Mexico writes "am" without dots.
         val unpadded = if (narrow.length > 1 && narrow[0] == '0' && narrow[1].isDigit()) narrow.drop(1) else narrow
         return if (locale.country == "MX") unpadded.replace("a.m.", "am").replace("p.m.", "pm") else unpadded
+    }
+
+    /** English says "Nov 30 at 11:00" where ICU puts a comma, and writes the short year without an apostrophe. */
+    fun date(text: String, skeleton: String, locale: Locale): String {
+        val timed = if ('j' in skeleton) time(text.replace(Regex("[ \\u00a0](AM|PM|am|pm)\\b"), "\u202f$1"), locale) else text
+        if (locale.language != "en") return timed
+        val joined = if ("MMM" in skeleton) timed.replace(Regex(", (?=\\d{1,2}:\\d{2})"), " at ") else timed
+        return if ("yy" in skeleton && "yyyy" !in skeleton) joined.replace("\u2019", "") else joined
     }
 
     /** British minutes stay "min" whatever their number, hours do not. */

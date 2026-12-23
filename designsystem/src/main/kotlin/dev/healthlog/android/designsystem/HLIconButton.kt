@@ -28,7 +28,7 @@ enum class HLIconButtonSize {
     standard,
 
     /** The symbol at the size of the text beside it. */
-    inline,
+    `inline`,
 }
 
 object HLIconButton {

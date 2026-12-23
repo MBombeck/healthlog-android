@@ -95,7 +95,7 @@ class MedicationsFlowTest {
     @Test
     fun `taken books the overdue dose, not the one of the evening, and undo gives it back`() {
         open()
-        onCard("nap", "Taken").performScrollTo().performClick()
+        onCard("nap", localized("med.dose.action.take")).performScrollTo().performClick()
         compose.waitUntil(TIMEOUT) { writes().isNotEmpty() }
         assertTrue(writes().single().toString(), "\"intakeId\":\"t-nap-1\"" in writes().single().body)
         compose.waitForTag("hl.undoToast")
@@ -109,8 +109,8 @@ class MedicationsFlowTest {
     @Test
     fun `one taken as needed has no skip and is booked for now`() {
         open()
-        compose.onAllNodes(hasContentDescription("Skip").and(hasAnyAncestor(hasTestTag("medications.card.ibu")))).fetchSemanticsNodes().let { assertEquals(0, it.size) }
-        onCard("ibu", "Taken").performScrollTo().performClick()
+        compose.onAllNodes(hasContentDescription(localized("med.dose.action.skip")).and(hasAnyAncestor(hasTestTag("medications.card.ibu")))).fetchSemanticsNodes().let { assertEquals(0, it.size) }
+        onCard("ibu", localized("med.dose.action.take")).performScrollTo().performClick()
         compose.waitUntil(TIMEOUT) { writes().isNotEmpty() }
         assertEquals("/api/medications/intake/bulk", writes().single().path)
         assertTrue(writes().single().body, "\"scheduledFor\":\"2026-11-30T09:41:00Z\"" in writes().single().body)
@@ -125,7 +125,7 @@ class MedicationsFlowTest {
         compose.waitUntil(TIMEOUT) { compose.onAllNodesWithTag("medications.card.lis").fetchSemanticsNodes().isEmpty() }
         assertTrue(world.container.medicationVisibilityStore.isHidden("lis"))
 
-        onCard("nap", "Taken").performScrollTo().performTouchInput { longClick() }
+        onCard("nap", localized("med.dose.action.take")).performScrollTo().performTouchInput { longClick() }
         assertEquals(0, compose.onAllNodesWithText(localized("medications.row.action.archive")).fetchSemanticsNodes().size)
         compose.onAllNodesWithText(localized("med.card.action.deviating_dose")).onFirst().performClick()
         compose.waitForTag("med.intake_form.outcome")

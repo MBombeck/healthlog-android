@@ -12,7 +12,11 @@ enum class CaptureVariant(val language: String, val region: String, val dark: Bo
     englishDark("en", "US", dark = true, fontScale = 1f),
     koreanLight("ko", "KR", dark = false, fontScale = 1f),
 
-    /** iOS is captured at its largest accessibility size, Android ends at 200 %. */
+    /**
+     * The largest size Android offers. Body text of 17 is 29 there, which is
+     * iOS at accessibility1 (28), not at its largest size (53): that is the iOS
+     * capture to lay beside it.
+     */
     germanLargestFont("de", "DE", dark = false, fontScale = 2f),
     ;
 

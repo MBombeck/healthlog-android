@@ -6,7 +6,10 @@ import android.content.pm.ActivityInfo
 import android.view.View
 import androidx.activity.ComponentActivity
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.SemanticsNode
 import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.junit4.ComposeContentTestRule
@@ -76,7 +79,8 @@ abstract class ScreenCapture(private val variant: CaptureVariant) {
         compose.activity.enableEdgeToEdge()
         val window = compose.activity.findViewById<View>(android.R.id.content)
         ViewCompat.setOnApplyWindowInsetsListener(window) { _, _ -> phoneInsets(window.resources.displayMetrics.density) }
-        compose.setContent { HLEnvironment(content) }
+        // The whole window: a view that is only as large as its content cuts off what lies beside it.
+        compose.setContent { HLEnvironment { Box(Modifier.fillMaxSize()) { content() } } }
         compose.runOnUiThread { ViewCompat.dispatchApplyWindowInsets(window, WindowInsetsCompat.CONSUMED) }
         compose.waitForIdle()
         compose.before()

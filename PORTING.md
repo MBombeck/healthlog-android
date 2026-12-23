@@ -806,7 +806,7 @@ Swift Charts has no counterpart. The scale, the reference lines and the rules ar
 
 - **Transfer the Swift test** with the file, same name, same cases. Tests that read source code stay behind.
 - **Do not trust the pair.** Code and test can share a misreading. For rules that calculate (doses, scales, formats, decoding) the expected values come from the running Swift code: add cases to `port/vectors/main.swift`, run `generate.sh`, compare in Kotlin. At least one case per rule at an edge: a change of the clock, the last day of a month, zero, nothing.
-- **Capture every screen and state:** a class derived from `ScreenCapture`, one line per capture, the name of the iOS capture. It renders German light, English dark, Korean light and German at 200 % on a screen of 402 x 874 dp, and writes the tree with identifiers, texts, roles, frames and line counts next to each picture.
+- **Capture every screen and state:** a class derived from `ScreenCapture`, one line per capture, the name of the iOS capture. It renders German light, English dark, Korean light and German at 200 % on a screen of 402 x 874 dp (beside the last belongs iOS at accessibility1, not at its largest size), and writes the tree with identifiers, texts, roles, frames and line counts next to each picture.
 - **Every store** gets `assertClearsEverything`.
 
 ## Before a file is done

@@ -1,6 +1,7 @@
 package dev.healthlog.android.testing
 
 import android.graphics.BitmapFactory
+import android.graphics.Paint
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.isSystemInDarkTheme
@@ -26,6 +27,8 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import dev.healthlog.android.designsystem.DynamicTypeSize
+import dev.healthlog.android.designsystem.LocalDynamicTypeSize
 import dev.healthlog.android.testing.capture.CaptureVariant
 import dev.healthlog.android.testing.capture.Frame
 import dev.healthlog.android.testing.capture.ScreenCapture
@@ -51,13 +54,16 @@ class ScreenCaptureTest(private val variant: CaptureVariant) : ScreenCapture(var
     fun `writes picture and tree`() {
         var language = ""
         var now: Instant? = null
+        var typeSize: DynamicTypeSize? = null
         val screen = capture("harness") {
             language = LocalConfiguration.current.locales[0].language
             now = HLClock.now()
+            typeSize = LocalDynamicTypeSize.current
             val dark = isSystemInDarkTheme()
             val style = TextStyle(fontSize = 17.sp, color = if (dark) Color.White else Color.Black)
             Column(
-                Modifier.fillMaxSize().background(if (dark) Color.Black else Color.White).windowInsetsPadding(WindowInsets.safeDrawing),
+                Modifier.fillMaxSize().background(if (dark) Color.Black else Color.White)
+                    .windowInsetsPadding(WindowInsets.safeDrawing).testTag("page"),
             ) {
                 BasicText(words.getValue(language), Modifier.padding(16.dp).semantics { heading() }, style)
                 BasicText("Save", Modifier.testTag("save").height(44.dp).fillMaxWidth().clickable(role = Role.Button) {}, style)
@@ -74,6 +80,17 @@ class ScreenCaptureTest(private val variant: CaptureVariant) : ScreenCapture(var
         assertEquals(Locale.getDefault(), variant.locale)
         assertEquals(MOMENT, now)
         assertEquals(variant.fontScale, screen.fontScale)
+        val largest = variant == CaptureVariant.germanLargestFont
+        assertEquals(if (largest) DynamicTypeSize.accessibility1 else DynamicTypeSize.large, typeSize)
+        val words = words.getValue(language)
+        assertTrue("a letter of \"$words\" is drawn as a box", words.all { it == ' ' || Paint().hasGlyph(it.toString()) })
+
+        val page = screen.elements.single { it.id == "page" }.frame
+        assertEquals("the page starts below the status bar", CaptureVariant.TOP_INSET.toDouble(), page.y, 0.4)
+        assertEquals(
+            "the page ends above the navigation bar",
+            CaptureVariant.HEIGHT - CaptureVariant.BOTTOM_INSET.toDouble(), page.y + page.height, 0.4,
+        )
 
         val save = screen.elements.single { it.id == "save" }
         assertEquals("button", save.role)
@@ -83,13 +100,13 @@ class ScreenCaptureTest(private val variant: CaptureVariant) : ScreenCapture(var
         assertEquals(CaptureVariant.WIDTH.toDouble(), save.frame.width, 0.0)
         assertEquals(44.0, save.frame.height, 0.0)
 
-        val heading = screen.elements.first()
-        assertEquals(words[variant.language], heading.label)
-        assertTrue(heading.heading)
-        assertEquals("the first line starts below the status bar", CaptureVariant.TOP_INSET + 16.0, heading.frame.y, 0.4)
+        val heading = screen.elements.single { it.heading }
+        assertEquals(words, heading.label)
+        assertEquals(CaptureVariant.TOP_INSET + 16.0, heading.frame.y, 0.4)
         val line = screen.texts.first()
         assertEquals(1, line.lines)
-        assertTrue("17 pt text, doubled at the largest size: $line", line.frame.height in 17.0 * variant.fontScale..26.0 * variant.fontScale)
+        val size = if (largest) 29.0 else 17.0
+        assertTrue("$line", line.frame.height in size..size * 1.5)
 
         val reminders = screen.elements.single { it.id == "reminders" }
         assertEquals("switch", reminders.role)
@@ -111,6 +128,17 @@ class ScreenCaptureTest(private val variant: CaptureVariant) : ScreenCapture(var
         assertEquals("2026-03-29T00:30:00Z", tree.getValue("moment").jsonPrimitive.content)
         val element = tree.getValue("elements").jsonArray.single().jsonObject
         assertEquals("a", element.getValue("id").jsonPrimitive.content)
-        assertEquals(Frame(10.0, 20.0, 0.0, 0.0), screen.elements.single().frame.copy(width = 0.0, height = 0.0))
+        val frame = screen.elements.single().frame
+        assertEquals(Frame(10.0, 20.0, 0.0, 0.0), frame.copy(width = 0.0, height = 0.0))
+
+        // The letter is in the picture, and it is where the tree says.
+        val pixels = IntArray(picture.width * picture.height)
+        picture.getPixels(pixels, 0, picture.width, 0, 0, picture.width, picture.height)
+        val ink = pixels.indices.filter { pixels[it] != pixels[0] }
+        assertTrue("nothing was drawn", ink.isNotEmpty())
+        val across = ink.map { it % picture.width / 3.0 }
+        val down = ink.map { it / picture.width / 3.0 }
+        assertTrue("$frame, drawn from ${across.min()} to ${across.max()}", across.all { it in frame.x - 1..frame.x + frame.width + 1 })
+        assertTrue("$frame, drawn from ${down.min()} to ${down.max()}", down.all { it in frame.y - 1..frame.y + frame.height + 1 })
     }
 }

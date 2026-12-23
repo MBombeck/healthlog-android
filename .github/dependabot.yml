@@ -1,0 +1,27 @@
+version: 2
+updates:
+  # One monthly pull request for patch and minor updates, so they pass CI
+  # once. Majors stay single and get their own look.
+  - package-ecosystem: "gradle"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    open-pull-requests-limit: 5
+    groups:
+      gradle-minor:
+        update-types:
+          - "patch"
+          - "minor"
+    ignore:
+      # CodeQL refuses Kotlin 2.4.30 and later. Lift this once it does not.
+      - dependency-name: "org.jetbrains.kotlin*"
+        versions: [">= 2.4.30"]
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    groups:
+      actions:
+        patterns:
+          - "*"

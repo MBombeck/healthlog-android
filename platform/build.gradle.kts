@@ -1,0 +1,20 @@
+plugins {
+    alias(libs.plugins.android.library)
+}
+
+android {
+    namespace = "dev.healthlog.android.platform"
+}
+
+// What only Android can do: Keystore, browser sign-in, background work, Health
+// Connect, widgets. Implements interfaces that :core and :data declare.
+dependencies {
+    api(project(":data"))
+    implementation(libs.coroutines.android)
+    implementation(libs.browser)
+    implementation(libs.work.runtime)
+    implementation(libs.health.connect)
+    implementation(libs.glance.appwidget)
+
+    testImplementation(project(":testing"))
+}

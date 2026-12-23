@@ -1,0 +1,97 @@
+package dev.healthlog.android.models
+
+import dev.healthlog.android.util.RawRepresentable
+import dev.healthlog.android.util.WireDate
+import dev.healthlog.android.util.fromRawValue
+import dev.healthlog.android.util.swiftDescription
+import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
+
+/** The answer of `GET /api/medications/{id}/dose-history`. */
+@Serializable
+data class MedicationDoseHistoryEnvelope(
+    val from: WireDate,
+    val to: WireDate,
+    val family: String? = null,
+    val hasExpectedSlots: Boolean? = null,
+    val rows: List<MedicationDoseHistoryRow>,
+)
+
+enum class MedicationDoseHistoryStatus(override val rawValue: String) : RawRepresentable {
+    takenOnTime("taken_on_time"),
+    takenLate("taken_late"),
+    skipped("skipped"),
+    missed("missed"),
+    upcoming("upcoming"),
+    adHoc("ad_hoc"),
+}
+
+@Serializable
+data class MedicationDoseHistoryRow(
+    val kind: String,
+    val at: WireDate,
+    val timeOfDay: String? = null,
+    @SerialName("status") val statusRaw: String,
+    val pinned: Boolean? = null,
+    val nearestSlot: NearestSlot? = null,
+    val intake: Intake? = null,
+    @SerialName("state") val stateRaw: String? = null,
+    val takenLate: Boolean? = null,
+) {
+    /** The intake's id when there is one, otherwise the slot. Two rows must never share it. */
+    val id: String
+        get() = intake?.id ?: "slot-${(at.toEpochMilli() / 1000.0).swiftDescription()}-${timeOfDay ?: ""}"
+
+    /** Null for a status this app does not know; the row stays. */
+    val status: MedicationDoseHistoryStatus?
+        get() = MedicationDoseHistoryStatus.entries.fromRawValue(statusRaw)
+
+    val isAdHoc: Boolean
+        get() = kind == "ad_hoc"
+
+    @Serializable
+    data class NearestSlot(val at: WireDate, val timeOfDay: String, val filled: Boolean)
+
+    @Serializable
+    data class Intake(
+        val id: String? = null,
+        val scheduledFor: WireDate,
+        val takenAt: WireDate? = null,
+        val skipped: Boolean,
+        val autoMissed: Boolean? = null,
+        val doseTaken: String? = null,
+        val source: String? = null,
+        val autoRecorded: Boolean? = null,
+    )
+
+    internal val provenance: DoseIntakeProvenance?
+        get() = DoseIntakeProvenance.entries.fromRawValue(intake?.source)
+}
+
+enum class DoseIntakeProvenance(override val rawValue: String) : RawRepresentable {
+    web("WEB"),
+    api("API"),
+    reminder("REMINDER"),
+    `import`("IMPORT"),
+    appleHealth("APPLE_HEALTH");
+
+    /** A key of the string catalogue. */
+    val labelResource: String
+        get() = when (this) {
+            web -> "med.ledger.provenance.web"
+            api -> "med.ledger.provenance.api"
+            reminder -> "med.ledger.provenance.reminder"
+            `import` -> "med.ledger.provenance.import"
+            appleHealth -> "med.ledger.provenance.apple_health"
+        }
+
+    /** A name of the symbol table. */
+    val systemImage: String
+        get() = when (this) {
+            web -> "globe"
+            api -> "chevron.left.forwardslash.chevron.right"
+            reminder -> "bell"
+            `import` -> "square.and.arrow.down"
+            appleHealth -> "heart"
+        }
+}

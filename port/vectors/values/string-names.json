@@ -1,0 +1,14 @@
+{
+  "med.add.title": "med_add_title",
+  "med.form.time.label %lld": "t_med_form_time_label_2304",
+  "Archive medication?": "t_archive_medication_f9ec",
+  "“%@” moves to the archive. History is kept and can be restored later.": "t_moves_to_the_archive_history_is_kept_and_f846",
+  "%lld percent": "t_percent_aa3a",
+  "%@ to %@": "t_to_1261",
+  "error.detail.refused %@ %@": "t_error_detail_refused_4da7",
+  "OK": "t_ok_5653",
+  "settings.time_format.h12": "settings_time_format_h12",
+  "%1$@ of %2$@": "t_of_c7e3",
+  "Größe": "t_gr_e_aedc",
+  "…": "t_b493"
+}

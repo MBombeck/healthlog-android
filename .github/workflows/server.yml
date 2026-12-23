@@ -71,7 +71,10 @@ jobs:
           cache-read-only: true
 
       - name: Build the app, its test and the release
-        run: ./gradlew :app:assembleDebug :app:assembleDebugAndroidTest :app:assembleRelease
+        run: |
+          ./gradlew :app:assembleDebug :app:assembleDebugAndroidTest :app:assembleRelease
+          # It keeps its memory for a next build, and the emulator needs it.
+          ./gradlew --stop
 
       # The released app only speaks to a server with a certificate. This one has
       # a certificate of its own, as many at home do, and its owner installs it.
@@ -151,6 +154,7 @@ jobs:
         if: always()
         timeout-minutes: 4
         run: |
+          tail -40 emulator.log; free -m; sudo dmesg | grep -i -E 'killed process|segfault|qemu' | tail || true
           # An emulator that is gone does not answer, it waits.
           timeout 30 adb exec-out screencap -p > pictures/last.png || true
           timeout 60 adb logcat -d -v brief '*:E' | grep -v NetlinkEvent | tail -100 || true

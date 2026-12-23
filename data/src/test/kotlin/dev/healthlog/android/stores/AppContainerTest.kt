@@ -277,6 +277,8 @@ class AppContainerTest {
         server.answer = {
             when (it.url.encodedPath) {
                 "/api/auth/me" -> Answer.data(if (reports) """{"id":"user-a","ai":{"capabilities":{}}}""" else """{"id":"user-a"}""")
+                "/api/measurements/series" -> Answer.data("""{"kind":"bloodPressure","points":[],"stats":{"count":0}}""")
+                "/api/measurements" -> Answer.data("""{"measurements":[],"meta":{"total":0,"limit":400,"offset":0}}""")
                 else -> answers(it)
             }
         }

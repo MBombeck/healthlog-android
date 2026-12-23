@@ -208,7 +208,7 @@ private fun InsightsMetricScreenState.loads() {
             true
         } catch (failure: HLError) {
             serverAverage30 = null
-            LoadFreshness.arrived(failure)
+            LoadFreshness.arrived(despite = failure)
         }
     }
     HlFreshTask(kind, freshness("coachRead")) { loadCoachRead() }

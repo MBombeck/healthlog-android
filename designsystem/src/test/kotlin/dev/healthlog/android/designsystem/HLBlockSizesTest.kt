@@ -146,10 +146,13 @@ class HLBlockSizesTest(private val variant: CaptureVariant) : ScreenCapture(vari
             val height = size.getValue("height")
             val frame = screen.elements.first { it.id == "size.${block.name}" }.frame
             "${block.name}: iOS $width x $height, here ${frame.width} x ${frame.height}"
-                .takeIf { abs(frame.height - height) > height(block.name) || abs(frame.width - (width - excess(block.name))) > maxOf(1.0, width * 0.01) }
+                .takeIf { abs(frame.height - height) > height(block.name) || abs(frame.width - (width - excess(block.name))) > maxOf(figures(block.name), width * 0.01) }
         }
         assertEquals(differences.joinToString("\n"), emptyList<String>(), differences)
     }
+
+    /** The digits of the rounded face are as wide as on iOS. Its comma and its slash are other shapes, a point or two wider at the largest size. */
+    private fun figures(name: String): Double = if (name.startsWith("value.")) 2.3 else 1.0
 
     /**
      * The Swift code runs with UIKit on the Mac, which spaces a text for the

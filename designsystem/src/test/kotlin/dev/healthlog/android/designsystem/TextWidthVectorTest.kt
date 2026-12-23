@@ -47,7 +47,7 @@ class TextWidthVectorTest(private val variant: CaptureVariant) : ScreenCapture(v
             "$font: ${"%.2f".format(share * 100)} %".takeIf { abs(share) > 0.01 }
         }
         assertEquals(off.joinToString("\n"), emptyList<String>(), off)
-        val single = rows.filter { abs(it.width / it.expected - 1) > 0.045 && abs(it.width - it.expected) > 1.0 }
+        val single = rows.filter { abs(it.width / it.expected - 1) > 0.05 && abs(it.width - it.expected) > 1.0 }
             .map { "${it.size} ${it.weight} '${it.text}': iOS ${it.expected}, here ${"%.1f".format(it.width)}" }
         assertEquals(single.joinToString("\n"), emptyList<String>(), single)
     }

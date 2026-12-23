@@ -34,11 +34,42 @@ jobs:
           at=$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq .commit.committer.date)
           [ $(( $(date +%s) - $(date -d "$at" +%s) )) -lt 90000 ] && echo moved=true >> "$GITHUB_OUTPUT" || echo moved=false >> "$GITHUB_OUTPUT"
 
-  emulator:
+  build:
     needs: moved
     if: needs.moved.outputs.moved == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+        with:
+          cache-read-only: true
+
+      - name: Build the app, its test and the release
+        run: ./gradlew :app:assembleDebug :app:assembleDebugAndroidTest :app:assembleRelease
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: apks
+          path: app/build/outputs/apk/
+          retention-days: 7
+
+  emulator:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        gpu: [swiftshader_indirect, swangle_indirect, lavapipe, guest]
     env:
       SERVER_IMAGE: ghcr.io/mbombeck/healthlog:${{ inputs.server || 'latest' }}
     steps:
@@ -61,20 +92,10 @@ jobs:
             -e APP_URL=http://10.0.2.2:3000 -e NEXT_PUBLIC_APP_URL=http://10.0.2.2:3000 -e SESSION_COOKIE_SECURE=false \
             -e SETUP_TOKEN="$SETUP_TOKEN" "$SERVER_IMAGE"
 
-      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          distribution: temurin
-          java-version: "21"
-
-      - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
-        with:
-          cache-read-only: true
-
-      - name: Build the app, its test and the release
-        run: |
-          ./gradlew :app:assembleDebug :app:assembleDebugAndroidTest :app:assembleRelease
-          # It keeps its memory for a next build, and the emulator needs it.
-          ./gradlew --stop
+          name: apks
+          path: app/build/outputs/apk
 
       # The released app only speaks to a server with a certificate. This one has
       # a certificate of its own, as many at home do, and its owner installs it.
@@ -115,7 +136,7 @@ jobs:
           # A phone asks for 7 GB and the machine has less: it goes without .NET and Haskell.
           sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/.ghcup
           df -h "$HOME"
-          nohup emulator -avd phone -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect > emulator.log 2>&1 &
+          nohup emulator -avd phone -no-window -no-audio -no-boot-anim -no-snapshot -gpu ${{ matrix.gpu }} > emulator.log 2>&1 &
           for _ in $(seq 150); do
             [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && break
             kill -0 $! || break
@@ -131,7 +152,10 @@ jobs:
           adb install -r app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
           ID=$(sed -n 's/^healthlog.applicationId=//p' gradle.properties).debug
           adb shell settings put global window_animation_scale 1
+          # What was on the screen before something went wrong.
+          (while sleep 4; do timeout 10 adb exec-out screencap -p > pictures/step.png && mv pictures/step.png "pictures/step-$(( SECONDS / 4 % 6 )).png"; done) & WATCH=$!
           timeout 600 adb shell am instrument -w -e server http://10.0.2.2:3000 -e setupToken "$SETUP_TOKEN" "$ID.test/androidx.test.runner.AndroidJUnitRunner" | tee result.txt
+          kill $WATCH
           adb exec-out screencap -p > pictures/debug-end.png
           adb shell am force-stop "$ID"
           grep -q '^OK (' result.txt
@@ -164,6 +188,6 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
-          name: pictures
+          name: pictures-${{ matrix.gpu }}
           path: pictures/
           retention-days: 7

@@ -1,0 +1,204 @@
+package dev.healthlog.android.screens.medications
+
+import androidx.test.core.app.ApplicationProvider
+import dev.healthlog.android.cache.SWRCache
+import dev.healthlog.android.repositories.OutboxStore
+import dev.healthlog.android.repositories.PlainOutboxPayloads
+import dev.healthlog.android.util.AppEnvironment
+import dev.healthlog.android.services.InMemoryKeychain
+import dev.healthlog.android.services.KeychainKey
+import dev.healthlog.android.stores.AppContainer
+import dev.healthlog.android.util.InMemoryUserDefaults
+import dev.healthlog.android.util.UserDefaults
+import dev.healthlog.android.util.url
+import dev.healthlog.android.widgetshared.MedicationCapabilities
+import dev.healthlog.android.widgetshared.MedicationCapability
+import java.time.Instant
+import java.util.concurrent.CopyOnWriteArrayList
+import java.util.concurrent.CountDownLatch
+import okhttp3.Interceptor
+import okhttp3.MediaType.Companion.toMediaType
+import okhttp3.OkHttpClient
+import okhttp3.Protocol
+import okhttp3.Response
+import okhttp3.ResponseBody.Companion.toResponseBody
+import okio.Buffer
+
+/** One request the app sent. */
+data class Asked(val method: String, val path: String, val body: String)
+
+/**
+ * A server of invented medications around Monday, 30 November 2026, 10:41 in
+ * Berlin: one taken, one overdue, one due by injection, one as needed, one kept
+ * as a record, one hidden, one archived. The real container talks to it; only
+ * the wire is cut.
+ */
+class MedicationsWorld(mode: Mode = Mode.filled) {
+    enum class Mode { filled, empty, broken, silent, olderServer }
+
+    @Volatile
+    var mode = mode
+    val asked = CopyOnWriteArrayList<Asked>()
+
+    private val never = CountDownLatch(1)
+    private val taken = CopyOnWriteArrayList<String>()
+    private val defaults = InMemoryUserDefaults()
+
+    val container: AppContainer = run {
+        UserDefaults.standard = defaults
+        MedicationCapabilities.record(setOf(MedicationCapability.doseState, MedicationCapability.currentDoseOpenSlot), defaults)
+        AppContainer(
+            environment = AppEnvironment(baseURL = checkNotNull(url("https://healthlog.test")), bundleID = "dev.healthlog.app", appVersion = "1.7.0", buildNumber = "1"),
+            keychain = InMemoryKeychain(
+                mapOf(
+                    KeychainKey.serverURL to "https://healthlog.test",
+                    KeychainKey.deviceID to "device-1",
+                    KeychainKey.authToken to "bearer-1",
+                    KeychainKey.refreshToken to "refresh-1",
+                    KeychainKey.userID to "user-1",
+                ),
+            ),
+            defaults = defaults,
+            networkPathMonitor = { it(true) },
+            openOutboxStore = { OutboxStore.makeInMemory(ApplicationProvider.getApplicationContext(), PlainOutboxPayloads()) },
+            openCache = { SWRCache.makeInMemory(ApplicationProvider.getApplicationContext()) },
+            webAuthenticationDriver = null,
+            httpClient = OkHttpClient.Builder().addInterceptor(::answer).build(),
+        )
+    }
+
+    /** Lets the requests of [Mode.silent] go. */
+    fun close() = never.countDown()
+
+    private fun answer(chain: Interceptor.Chain): Response {
+        val request = chain.request()
+        val body = Buffer().also { request.body?.writeTo(it) }.readUtf8()
+        val path = request.url.encodedPath
+        asked += Asked(request.method, path + (request.url.encodedQuery?.let { "?$it" } ?: ""), body)
+        if (mode == Mode.silent) never.await()
+        val (status, answer) = when {
+            mode == Mode.broken -> 500 to """{"data":null,"error":"down"}"""
+            request.method != "GET" -> write(request.method, path, body)
+            else -> read(path, request.url.queryParameter("scope"))
+        }
+        return Response.Builder().request(request).protocol(Protocol.HTTP_1_1).code(status).message("answer")
+            .body(answer.toResponseBody("application/json".toMediaType())).build()
+    }
+
+    private fun write(method: String, path: String, body: String): Pair<Int, String> {
+        if ("t-nap-1" in body) if (""""status":"taken"""" in body) taken += "nap" else taken -= "nap"
+        val row = """{"id":"row-1","medicationId":"nap","scheduledFor":"2026-11-30T07:00:00Z","takenAt":"2026-11-30T09:41:00Z","skipped":false}"""
+        return when {
+            method == "DELETE" -> 200 to """{"data":{"deleted":true},"error":null}"""
+            path.endsWith("/bulk") -> 200 to """{"data":{"entries":[{"index":0,"status":"inserted","intake":{"id":"row-1","syncVersion":2}}]},"error":null}"""
+            else -> 200 to """{"data":$row,"error":null}"""
+        }
+    }
+
+    private fun read(path: String, scope: String?): Pair<Int, String> {
+        val data = when {
+            mode == Mode.empty -> if (path == "/api/medications/layout") """{"version":1,"order":[]}""" else "[]"
+            path == "/api/medications" -> medications
+            path == "/api/medications/layout" -> """{"version":1,"order":["lis","nap","tru","ibu","vit"]}"""
+            path == "/api/medications/intake" -> if (scope == "today") today else "[]"
+            path == "/api/medications/compliance" -> complianceSummary
+            path.endsWith("/compliance") -> compliance
+            path.endsWith("/intake") -> events
+            path.endsWith("/dose-history") -> if (mode == Mode.olderServer) return 404 to """{"data":null,"error":"not found"}""" else history
+            path.endsWith("/inventory") -> inventory
+            path.endsWith("/courses") -> courses
+            path.endsWith("/glp1") -> """{"doseChanges":[],"recentIntakes":[],"inventory":null}"""
+            path == "/api/medications/lis" -> lisinopril.dropLast(1) + ""","related":[{"kind":"medication","id":"nap","label":"Naproxen","date":"2026-05-11T00:00:00Z"},{"kind":"encounter","id":"v1","label":"Hausarzt","date":"2026-11-03T09:00:00Z"}]}"""
+            path.startsWith("/api/medications/") -> naproxen
+            else -> return 404 to """{"data":null,"error":"not found"}"""
+        }
+        return 200 to """{"data":$data,"error":null}"""
+    }
+
+    private val lisinopril = medication(
+        "lis", "Lisinopril", "10 mg", """"category":"BLOOD_PRESSURE","lastTakenAt":"2026-11-30T07:05:00Z","nextDueAt":"2026-12-01T07:00:00Z",
+        "schedules":[{"scheduleType":"SCHEDULED","rrule":"FREQ=DAILY","timesOfDay":["08:00"],"windowStart":"08:00","doseWindows":[{"timeOfDay":"08:00","start":"07:00","end":"09:00"}]}],
+        "note":"Mit einem Glas Wasser","courseCount":2,"canEndCourse":true,"canStartCourse":true,"stockDosesRemaining":9,"runwayDays":9,"lowStockTriggerDays":11""",
+    )
+    private val naproxen = medication(
+        "nap", "Naproxen", "250 mg", """"category":"PAIN_RELIEF","lastTakenAt":"2026-11-29T19:10:00Z","nextDueAt":"2026-11-30T07:00:00Z","nextDueOverdue":true,
+        "schedules":[{"scheduleType":"SCHEDULED","rrule":"FREQ=DAILY","timesOfDay":["08:00","20:00"],"windowStart":"08:00"}],"stockDosesRemaining":42,"runwayDays":21""",
+    )
+    private val medications = listOf(
+        lisinopril,
+        naproxen,
+        medication(
+            "tru", "Trulicity", "1,5 mg", """"category":"DIABETES","deliveryForm":"INJECTION","treatmentClass":"GLP1","lastTakenAt":"2026-11-23T08:05:00Z","nextDueAt":"2026-11-30T09:00:00Z",
+            "schedules":[{"scheduleType":"SCHEDULED","rrule":"FREQ=WEEKLY;BYDAY=MO","timesOfDay":["10:00"],"windowStart":"10:00"}]""",
+        ),
+        medication("ibu", "Ibuprofen", "400 mg", """"asNeeded":true,"schedules":[]"""),
+        medication("vit", "Vitamin D3", "1000 IE", """"category":"VITAMIN","trackIntake":false,"schedules":[{"scheduleType":"SCHEDULED","rrule":"FREQ=DAILY","timesOfDay":["09:00"],"windowStart":"09:00"}]"""),
+        medication("hid", "Magnesium", "300 mg", """"category":"SUPPLEMENT","schedules":[{"scheduleType":"SCHEDULED","rrule":"FREQ=DAILY","timesOfDay":["21:00"],"windowStart":"21:00"}]"""),
+        medication("old", "Amoxicillin", "500 mg", """"schedules":[],"pausedAt":"2026-09-02T08:00:00Z"""", active = false),
+    ).joinToString(",", "[", "]")
+
+    private fun medication(id: String, name: String, dose: String, fields: String, active: Boolean = true) =
+        """{"id":"$id","name":"$name","dose":"$dose","active":$active,"createdAt":"2026-03-02T08:00:00Z","notificationsEnabled":true,$fields}"""
+
+    private val today
+        get() = """[
+        {"id":"t-lis","medicationId":"lis","scheduledAt":"2026-11-30T07:00:00Z","status":"taken","takenAt":"2026-11-30T07:05:00Z","state":"taken"},
+        ${if ("nap" in taken) napTaken else """{"id":"t-nap-1","medicationId":"nap","scheduledAt":"2026-11-30T07:00:00Z","status":"pending","takenAt":null,"state":"overdue","dueAt":"2026-11-30T06:00:00Z","overdueSince":"2026-11-30T08:00:00Z","missedAfter":"2026-11-30T14:00:00Z"}"""},
+        {"id":"t-nap-2","medicationId":"nap","scheduledAt":"2026-11-30T19:00:00Z","status":"pending","takenAt":null,"state":"upcoming","dueAt":"2026-11-30T18:00:00Z","overdueSince":"2026-11-30T20:00:00Z","missedAfter":"2026-12-01T01:00:00Z"},
+        {"id":"t-tru","medicationId":"tru","scheduledAt":"2026-11-30T09:00:00Z","status":"pending","takenAt":null,"state":"due","dueAt":"2026-11-30T08:00:00Z","overdueSince":"2026-11-30T11:00:00Z","missedAfter":"2026-12-02T09:00:00Z"}
+        ]"""
+    private val napTaken = """{"id":"t-nap-1","medicationId":"nap","scheduledAt":"2026-11-30T07:00:00Z","status":"taken","takenAt":"2026-11-30T09:41:00Z","state":"taken","takenLate":true}"""
+
+    private fun window(rate: Int, taken: Int, missed: Int) = """{"totalExpected":${taken + missed},"taken":$taken,"skipped":0,"missed":$missed,"rate":$rate,"streak":4}"""
+    private fun display(rate: Int, missed: Int, dose: String) =
+        """{"shortDays":7,"longDays":30,"short":{"rate":$rate,"taken":7,"expected":7,"missed":0},"long":{"rate":$rate,"taken":28,"expected":30,"missed":$missed},"currentDose":$dose}"""
+
+    private val complianceSummary = """{"medications":[
+        {"medicationId":"lis","applicable":true,"compliance7":${window(100, 7, 0)},"compliance30":${window(93, 28, 2)},"complianceDisplay":${display(93, 2, "null")}},
+        {"medicationId":"nap","applicable":true,"compliance7":${window(64, 9, 5)},"compliance30":${window(58, 35, 25)},"complianceDisplay":${display(58, 25, "null")}},
+        {"medicationId":"tru","applicable":true,"compliance7":${window(100, 1, 0)},"compliance30":${window(100, 4, 0)},"complianceDisplay":${display(100, 0, "null")}},
+        {"medicationId":"ibu","applicable":false,"notApplicableReason":"NO_LOCAL_SCHEDULE","compliance7":${window(0, 0, 0)},"compliance30":${window(0, 0, 0)}},
+        {"medicationId":"vit","applicable":false,"notApplicableReason":"INTAKE_NOT_TRACKED","compliance7":${window(0, 0, 0)},"compliance30":${window(0, 0, 0)}}
+    ]}"""
+
+    private val compliance = buildString {
+        val first = Instant.parse("2026-09-02T00:00:00Z")
+        val days = (0 until 90).joinToString(",") { index ->
+            val day = first.plusSeconds(index * 86_400L).toString().take(10)
+            val (onTime, late) = if (index % 23 == 7) 0 to 0 else if (index % 9 == 4) 0 to 1 else 1 to 0
+            """"$day":{"expected":1,"taken":${onTime + late},"skipped":0,"onTime":$onTime,"late":$late,"veryLate":0,"due":true,"expectedCount":1}"""
+        }
+        append("""{"applicable":true,"compliance7":${window(100, 7, 0)},"compliance30":${window(93, 28, 2)},""")
+        append(""""complianceDisplay":${display(93, 2, """{"targetAt":"2026-12-01T07:00:00Z","state":"upcoming","dueAt":"2026-12-01T06:00:00Z","overdueSince":"2026-12-01T08:00:00Z","missedAfter":"2026-12-01T12:00:00Z"}""")},""")
+        append(""""dailyCompliance":{$days}}""")
+    }
+
+    private fun slot(day: String, id: String, status: String, taken: String?, extra: String = "") =
+        """{"kind":"slot","at":"${day}T07:00:00Z","timeOfDay":"08:00","status":"$status","intake":{"id":"$id","scheduledFor":"${day}T07:00:00Z","takenAt":${taken?.let { "\"$it\"" }},"skipped":${status == "skipped"},"source":"WEB"}$extra}"""
+
+    private val history = """{"from":"2025-11-29T00:00:00Z","to":"2026-11-30T23:59:59Z","family":"daily","hasExpectedSlots":true,"rows":[
+        ${slot("2026-11-30", "h1", "taken_on_time", "2026-11-30T07:05:00Z")},
+        ${slot("2026-11-29", "h2", "taken_late", "2026-11-29T10:20:00Z")},
+        {"kind":"ad_hoc","at":"2026-11-28T16:00:00Z","status":"ad_hoc","nearestSlot":{"at":"2026-11-28T07:00:00Z","timeOfDay":"08:00","filled":false},"intake":{"id":"h3","scheduledFor":"2026-11-28T16:00:00Z","takenAt":"2026-11-28T16:00:00Z","skipped":false,"doseTaken":"5 mg","source":"REMINDER"}},
+        {"kind":"slot","at":"2026-11-28T07:00:00Z","timeOfDay":"08:00","status":"missed","intake":null},
+        ${slot("2026-11-27", "h4", "skipped", null)},
+        ${slot("2026-11-26", "h5", "taken_on_time", "2026-11-26T07:01:00Z", ""","pinned":true""")},
+        ${slot("2026-11-25", "h6", "taken_on_time", "2026-11-25T07:01:00Z")}
+    ]}"""
+
+    private val events = (0 until 9).joinToString(",", """{"events":[""", """],"meta":{"total":41,"limit":30,"offset":0}}""") { index ->
+        val day = Instant.parse("2026-11-30T07:00:00Z").minusSeconds(index * 86_400L)
+        val isTaken = index % 4 != 2
+        """{"id":"e$index","scheduledFor":"$day","takenAt":${if (isTaken) "\"${day.plusSeconds(300)}\"" else "null"},"skipped":${index == 2},"injectionSite":null}"""
+    }
+
+    private val inventory = """{"items":[
+        {"id":"box-1","userId":"user-1","medicationId":"lis","state":"IN_USE","containerType":"BLISTER","unitsTotal":30,"unitsRemaining":9,"printedExpiry":"2027-06-30T00:00:00Z"},
+        {"id":"box-2","userId":"user-1","medicationId":"lis","state":"EXPIRED","containerType":"BLISTER","unitsTotal":30,"unitsRemaining":4,"printedExpiry":"2026-10-31T00:00:00Z"}
+    ],"summary":{"unitsRemaining":9,"unitsTotal":30,"dosesRemaining":9,"dosesTotal":30,"expiredUnits":4},"meta":{"total":2}}"""
+
+    private val courses = """{"canStartCourse":true,"courses":[
+        {"id":"c2","startsOn":"2026-03-02","endsOn":null,"status":"CURRENT"},
+        {"id":"c1","startsOn":"2025-01-10","endsOn":"2025-12-20","endedAt":"2025-12-20T17:30:00Z","status":"ENDED"}
+    ]}"""
+}

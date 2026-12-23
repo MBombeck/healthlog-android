@@ -1,0 +1,152 @@
+package dev.healthlog.android.repositories
+
+import android.content.Context
+import androidx.room.Room
+import dev.healthlog.android.services.HLLog
+import dev.healthlog.android.util.HLClock
+import dev.healthlog.android.util.timeIntervalSince
+import dev.healthlog.android.util.tryOrNull
+import java.time.Instant
+import java.util.UUID
+import okio.ByteString
+import okio.ByteString.Companion.toByteString
+
+/** The rows of the outbox. Only [OutboxQueue] touches it. */
+class OutboxStore internal constructor(database: OutboxDatabase, private val cipher: OutboxPayloadCiphering) {
+    internal val operations = database.operations()
+
+    /** Rows that could not be opened and were deleted, until the replay has said so. */
+    internal val unreadableDiscards = mutableListOf<OutboxUnreadableDiscard>()
+
+    /**
+     * Every row that may still be sent, oldest first, its payload opened.
+     *
+     * A row that can never be opened again goes. When the Keystore merely gives
+     * no answer, nothing goes: the next read asks again.
+     */
+    suspend fun snapshot(): List<OutboxOperationSnapshot> {
+        val snapshots = mutableListOf<OutboxOperationSnapshot>()
+        for (row in operations.live()) {
+            try {
+                snapshots += OutboxOperationSnapshot(row, cipher.decrypt(row.payload.toByteString()))
+            } catch (error: OutboxPayloadCiphering.CipherError.KeyUnavailable) {
+                HLLog.outbox.error("Outbox key unavailable, rows left untouched")
+                throw error
+            } catch (_: Exception) {
+                discardUnreadable(row)
+            }
+        }
+        return snapshots
+    }
+
+    suspend fun enqueue(
+        id: UUID,
+        kindRaw: String,
+        payload: ByteString,
+        idempotencyKey: String,
+        createdAt: Instant,
+        attempts: Int = 0,
+        ownerUserID: String? = null,
+        clientEntityId: String? = null,
+        lastError: String? = null,
+    ) = operations.insert(
+        OutboxOperation(
+            id = id.toString(),
+            kindRaw = kindRaw,
+            payload = cipher.encrypt(payload).toByteArray(),
+            idempotencyKey = idempotencyKey,
+            createdAt = createdAt.toEpochMilli(),
+            attempts = attempts,
+            lastError = lastError,
+            ownerUserID = ownerUserID,
+            clientEntityId = clientEntityId,
+        ),
+    )
+
+    /** Id, key, age and attempts stay. False when no waiting row has this id. */
+    suspend fun replacePayload(id: UUID, payload: ByteString): Boolean =
+        operations.replacePayload(id.toString(), cipher.encrypt(payload).toByteArray()) > 0
+
+    suspend fun delete(id: UUID) = operations.delete(id.toString())
+
+    suspend fun incrementAttempts(id: UUID, lastError: String?) =
+        operations.incrementAttempts(id.toString(), lastError?.take(errorLength), HLClock.now().toEpochMilli())
+
+    /** Notes the attempt without counting it: the failure was not the write's. */
+    suspend fun touchAttempt(id: UUID, lastError: String?) =
+        operations.touchAttempt(id.toString(), lastError?.take(errorLength), HLClock.now().toEpochMilli())
+
+    /** The server gave the record its id. Everything waiting for it now names that one. */
+    suspend fun applyEntityRemap(from: String, to: String): Int = operations.remapEntity(from, to)
+
+    suspend fun deleteAll() = operations.deleteAll()
+
+    /** Only rows that used up their attempts and are older than [minAge] seconds. They are kept, not deleted. */
+    suspend fun markDeadLetters(maxAttempts: Int, minAge: Double, now: Instant): List<OutboxOperationSnapshot> {
+        val due = operations.live().filter {
+            it.attempts >= maxAttempts && now.timeIntervalSince(Instant.ofEpochMilli(it.createdAt)) >= minAge
+        }
+        return due.map { row ->
+            operations.markDeadLetter(row.id, lastError = null, now = now.toEpochMilli())
+            opened(row)
+        }
+    }
+
+    suspend fun deadLetterCount(): Int = operations.deadLetterCount()
+
+    suspend fun deadLetteredSnapshots(): List<OutboxOperationSnapshot> = operations.deadLettered().map(::opened)
+
+    private fun opened(row: OutboxOperation): OutboxOperationSnapshot {
+        val sealed = row.payload.toByteString()
+        return OutboxOperationSnapshot(row, tryOrNull { cipher.decrypt(sealed) } ?: sealed)
+    }
+
+    /** Back into the queue, with all attempts again. */
+    suspend fun resubmit(id: UUID): Boolean = operations.resubmit(id.toString()) > 0
+
+    companion object {
+        internal const val errorLength = 256
+        const val storeName = "HealthLogOutbox"
+
+        fun makePersistent(context: Context, cipher: OutboxPayloadCiphering): OutboxStore =
+            OutboxStore(Room.databaseBuilder(context.applicationContext, OutboxDatabase::class.java, storeName).build(), cipher)
+
+        /** For tests, and when the file cannot be opened. */
+        fun makeInMemory(context: Context, cipher: OutboxPayloadCiphering): OutboxStore =
+            OutboxStore(Room.inMemoryDatabaseBuilder(context.applicationContext, OutboxDatabase::class.java).build(), cipher)
+    }
+}
+
+/** A row as the rest of the app sees it, with the payload in clear. */
+data class OutboxOperationSnapshot(
+    val id: UUID,
+    val kindRaw: String,
+    val payload: ByteString,
+    val idempotencyKey: String,
+    val createdAt: Instant,
+    val attempts: Int,
+    val lastAttemptAt: Instant?,
+    val lastError: String?,
+    val ownerUserID: String?,
+    val deadLettered: Boolean,
+    val delivered: Boolean,
+    val clientEntityId: String?,
+) {
+    internal constructor(row: OutboxOperation, payload: ByteString) : this(
+        id = UUID.fromString(row.id),
+        kindRaw = row.kindRaw,
+        payload = payload,
+        idempotencyKey = row.idempotencyKey,
+        createdAt = Instant.ofEpochMilli(row.createdAt),
+        attempts = row.attempts,
+        lastAttemptAt = row.lastAttemptAt?.let(Instant::ofEpochMilli),
+        lastError = row.lastError,
+        ownerUserID = row.ownerUserID,
+        deadLettered = row.deadLettered,
+        delivered = row.delivered,
+        clientEntityId = row.clientEntityId,
+    )
+}
+
+// omitted: useCipher: the cipher comes with the constructor
+// omitted: appGroupIdentifier, persistentStoreURL, appGroupContainerURL, outboxDirectory, migrateLegacySandboxStoreIfNeeded, applyFileProtection: Room and Android decide where the file lies and when it is readable

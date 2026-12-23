@@ -1,0 +1,146 @@
+package dev.healthlog.android.repositories
+
+import dev.healthlog.android.services.APIClientProtocol
+import dev.healthlog.android.util.HLClock
+import dev.healthlog.android.util.HLError
+import dev.healthlog.android.util.tryOrNull
+import java.time.Instant
+import java.util.UUID
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+
+/**
+ * Sends the waiting writes, one after the other, oldest first. An actor in
+ * Swift. Here it knows the writes of the medication pages; the others come with
+ * their pages.
+ */
+class OutboxReplayService(
+    internal val outbox: OutboxQueue,
+    internal val medicationsRepo: MedicationsRepository,
+    /** The account that is signed in now. Rows of another one stay where they are. */
+    internal val currentUserProvider: () -> String?,
+    internal val maxAttempts: Int = defaultMaxAttempts,
+    /** Seconds. A write is given up only when it was stuck for a week. */
+    internal val deadLetterMinAge: Double = 7.0 * 24 * 60 * 60,
+    /** Seconds between two attempts of a row. */
+    internal val attemptBackoff: Double = 60.0,
+    internal val clock: () -> Instant = { HLClock.now() },
+    /** The server answers but is unwell. A failure then is not the write's. */
+    internal val serverHealthDegraded: (suspend () -> Boolean)? = null,
+    internal val runWatchdogTimeout: Double = defaultRunWatchdogTimeout,
+    /** How it waits before a pass of its own. Null: only others start one. */
+    internal val rerunSleep: (suspend (seconds: Double) -> Unit)? = null,
+    internal val sessionGate: OutboxReplaySessionGate? = null,
+    internal val pause: suspend (seconds: Double) -> Unit = { kotlinx.coroutines.delay((it * 1000).toLong()) },
+    dispatcher: CoroutineDispatcher = Dispatchers.Default,
+) {
+    internal val isolation = dispatcher.limitedParallelism(1)
+    internal val tasks = CoroutineScope(SupervisorJob() + isolation)
+
+    /** Told how many rows were given up in a pass. */
+    internal var onDeadLettered: (suspend (Int) -> Unit)? = null
+    internal var onDiscarded: (suspend (List<OutboxDiscardNotice>) -> Unit)? = null
+
+    /** What happened before someone listened. */
+    internal val discardedBeforeSink = mutableListOf<OutboxDiscardNotice>()
+    internal var deadLetteredBeforeSink = 0
+
+    @Volatile
+    internal var alreadyTakenNotifier: (suspend (MedicationAlreadyTaken) -> Unit)? = null
+
+    /** What the server took in this process, should the mark in the store have failed. */
+    internal val deliveredIDs = mutableSetOf<UUID>()
+    internal val rateLimit = OutboxRateLimitState()
+
+    /** Ids the server gave in this pass, by the ones the app had made up. */
+    internal val idRemap = mutableMapOf<String, String>()
+    internal var isRunning = false
+    internal var runGeneration = 0L
+    internal var runStartedAt: Instant? = null
+
+    /** Names the step in the lines of the watchdog. */
+    internal var runPhase = "idle"
+    internal val rerun = OutboxRerunState()
+
+    internal fun resolveEntityId(payloadId: String, op: OutboxQueue.Operation): String {
+        idRemap[payloadId]?.let { return it }
+        val clientEntityId = op.clientEntityId
+        if (clientEntityId != null && clientEntityId != payloadId && !OutboxQueue.isProvisionalEntityID(clientEntityId)) return clientEntityId
+        return payloadId
+    }
+
+    /** The id the server gave a created record, for the kinds others can wait for. None of them is here yet. */
+    internal suspend fun dispatch(op: OutboxQueue.Operation): String? {
+        when (op.kind) {
+            OutboxKind.takeMedication -> dispatchCreatePath(op)
+            OutboxKind.createMedication, OutboxKind.updateMedication, OutboxKind.deleteMedication, OutboxKind.updateIntake,
+            OutboxKind.deleteIntake, OutboxKind.logMedicationIntake,
+            -> dispatchMedications(op)
+            else -> throw HLError.Unknown("Op-Kind ${op.kind.rawValue} is not replayed by this version")
+        }
+        return null
+    }
+
+    /** The kind has two shapes: the single intake, and the bulk route. */
+    private suspend fun dispatchCreatePath(op: OutboxQueue.Operation) {
+        val body = tryOrNull { OutboxQueue.Payloads.decode<MedicationsRepository.IntakeUpdate>(op.payload) }
+        if (body != null) {
+            medicationsRepo.replay(body, idempotencyKey = op.idempotencyKey)
+            return
+        }
+        val envelope = decode<OutboxQueue.Payloads.ReminderIntake>(op)
+        medicationsRepo.replayReminderIntake(entry = envelope.entry, idempotencyKey = op.idempotencyKey)
+    }
+
+    private suspend fun dispatchMedications(op: OutboxQueue.Operation) {
+        when (op.kind) {
+            OutboxKind.createMedication -> {
+                val p = decode<OutboxQueue.Payloads.CreateMedication>(op)
+                medicationsRepo.replayCreate(p.body, idempotencyKey = op.idempotencyKey)
+            }
+            OutboxKind.updateMedication -> {
+                val p = decode<OutboxQueue.Payloads.UpdateMedication>(op)
+                medicationsRepo.replayUpdate(id = p.id, patch = p.patch, idempotencyKey = op.idempotencyKey)
+            }
+            OutboxKind.deleteMedication -> {
+                val p = decode<OutboxQueue.Payloads.DeleteMedication>(op)
+                medicationsRepo.replayDelete(id = p.id, idempotencyKey = op.idempotencyKey)
+            }
+            OutboxKind.updateIntake -> {
+                val p = decode<OutboxQueue.Payloads.UpdateIntake>(op)
+                medicationsRepo.replayUpdateIntake(p.medicationId, p.eventId, p.patch, idempotencyKey = op.idempotencyKey)
+            }
+            OutboxKind.deleteIntake -> {
+                val p = decode<OutboxQueue.Payloads.DeleteIntake>(op)
+                medicationsRepo.replayDeleteIntake(p.medicationId, p.eventId, p.expected, idempotencyKey = op.idempotencyKey)
+            }
+            OutboxKind.logMedicationIntake -> {
+                val p = decode<OutboxQueue.Payloads.LogMedicationIntake>(op)
+                medicationsRepo.replayLogIntake(p.medicationId, p.body, idempotencyKey = op.idempotencyKey)
+            }
+            else -> throw HLError.Unknown("dispatchMedications received unexpected kind ${op.kind.rawValue}")
+        }
+    }
+
+    private inline fun <reified T> decode(op: OutboxQueue.Operation): T = try {
+        OutboxQueue.Payloads.decode(op.payload)
+    } catch (error: IllegalArgumentException) {
+        // SerializationException is one. Tells our own payload from an answer of the server.
+        throw UndecodablePayload(error.toString())
+    }
+
+    /** `DecodingError` of a stored payload. */
+    internal class UndecodablePayload(message: String) : Exception(message)
+
+    companion object
+}
+
+/** For the pages whose repository has its own way out. */
+internal val MedicationsRepository.client: APIClientProtocol
+    get() = api
+
+// omitted: measurementsRepo, therapyLogRepo, cycleRepo, workoutsRepo, coachAboutMeRepo, labsRepo, illnessRepo, allergiesRepo, familyHistoryRepo, mentalHealthRepo, customMetricsRepo, nutrientReadRepo, MoodMirror, MoodMirrorDelete: each comes with its page
+// omitted: healthKitDeliverySlot, syncTriggerGate, updatePathDefaults: Apple Health, and the way up from iOS 1.2
+// omitted: decoder, alreadyTakenSlot: hlJson, and `alreadyTakenNotifier`

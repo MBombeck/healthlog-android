@@ -1,0 +1,819 @@
+# Porting from Swift to Kotlin
+
+HealthLog for Android is the iPhone app in another language: same structure, same names, same texts, same behaviour, taken file by file from the iOS source at the commit in `port/ios-ref`. This is the rulebook. When a mistake shows up twice, change the rule here and redo the files it touched, not each file by hand.
+
+The Kotlin below is not typed into this page. It is cut out of `testing/src/test/kotlin/dev/healthlog/android/porting`, where it compiles and has tests. Change it there, then run `python3 port/examples.py`.
+
+## Ground rules
+
+1. **One Swift file becomes one Kotlin file** with the same name in the matching folder. `MedicationsStore+CRUD.swift` becomes `MedicationsStore+CRUD.kt`. Types, functions, properties and enum cases keep their names, spelling and order, enum cases also keep their lower case.
+2. **Transfer, do not improve.** No renaming, no merging, no shortcut, no "while I am here". Later iOS changes are applied to this code by position. That works only while both sides look alike.
+3. **Read the Swift comments.** They hold the reasons. Carry over the ones that explain behaviour, short, in English.
+4. **Nothing disappears silently.** What a Kotlin file leaves out gets a line `// omitted: name: reason`. `port-drift` compares the declared names and fails otherwise.
+5. **Where Android has to differ,** write the reason next to the code and in the note column of `port/map.tsv`.
+6. **No Material components, no Apple fonts, no SF Symbols,** no library that contains them. `port/forbidden.py` checks it. Foundation draws everything.
+
+### Finishing a file
+
+```
+python3 port/portmap.py --ios <checkout> done HealthLog/Util/HLNumberFormat.swift
+python3 port/portmap.py --ios <checkout> check
+```
+
+A row is `open`, `ported`, `adapter` (same interface, written for Android), `deferred` (a later package) or `dropped` (no counterpart). The last three need a reason. `<checkout>` is the iOS repository at the commit in `port/ios-ref`.
+
+## Where a file goes
+
+| Swift folder | Module | Package below `dev.healthlog.android` |
+|---|---|---|
+| `Models`, `Util`, `Pharmacokinetics`, `WidgetShared` | `:core` | `models`, `util`, … |
+| `Repositories`, `Cache`, `Stores`, network and session in `Services` | `:data` | `repositories`, `cache`, `stores`, `services` |
+| `DesignSystem`, models that carry a `Color` | `:designsystem` | `designsystem`, `models` |
+| `Screens/Medications` | `:feature:medications` | `screens.medications` |
+| `Screens/Charts`, `Screens/Insights` | `:feature:charts` | `screens.charts`, `screens.insights` |
+| `Screens/Onboarding` | `:feature:signin` | `screens.onboarding` |
+| Keychain, browser sign-in, notifications, background, health data | `:platform` | `services` |
+
+`port/map.tsv` names the target of every file. Dependencies point one way: `:core`, then `:data` and `:designsystem`, then `:platform` and the features, then `:app`. `:core` has no Android import. If a protocol and its implementation sit in one Swift file, the protocol goes to `:core` and the implementation to `:platform`. `internal` in Swift spans the whole app; where that crosses a module here, it becomes `public`.
+
+## Same look, different effect
+
+These compile, run and are wrong. Go through the list for every file.
+
+| Swift | Looks the same in Kotlin | Do this |
+|---|---|---|
+| `struct`, `mutating`, `inout` | a `class` with `var` is shared, a change shows up in two places | `data class` with `val` only, change with `copy()`, lists as `List` |
+| `x.rounded()` | `roundToInt()` and `Math.round` send -2.5 to -2, `round()` sends 2.5 to 2 | `x.rounded()` from `util` |
+| `"\(double)"` in an id or a key | 1780000000 prints as `1.78E9` | `double.swiftDescription()` |
+| `Int` | 64 bits there, 32 here, and it wraps instead of stopping | `Long` for bytes, milliseconds, versions and server totals |
+| `Int(x)` | NaN becomes 0 and large values are cut off | transfer `Int(safeServer:)` where Swift uses it, else check first |
+| `.now`, `Date()` | `Instant.now()` cannot be replayed | `HLClock.now()`, as default of the same parameter |
+| `Calendar.current`, `.current` zone | | pass the zone the Swift code passes, `HLClock.zone()` for the device |
+| `date(byAdding: .day)` | `plus(24 hours)` is wrong twice a year | `ZonedDateTime.plusDays` |
+| `addingTimeInterval(86400)` | | `Instant.plusSeconds`, it really means seconds |
+| first day of the week | Monday or Sunday by language | `WeekFields.of(locale)` |
+| `String(format: "%.1f", x)` | `"%.1f".format(x)` writes a comma in German | `String.format(Locale.ROOT, …)` |
+| `text.count`, `prefix(n)` | UTF-16 units, an emoji counts double | `BreakIterator.getCharacterInstance()` where a limit counts |
+| `UUID().uuidString` | upper case there, lower case here | `.uppercase()` |
+| `Dictionary`, `Set` | keep the order of insertion here and hide a missing sort | sort where Swift sorts, never rely on the order |
+| `Data` in a type with `==` | `ByteArray` compares by identity | `okio.ByteString` |
+| `try?` around `await` | swallows the cancellation, the coroutine goes on | `tryOrNull { }` |
+| `Task { }` in a button | `rememberCoroutineScope().launch` ends with the page | `Task { }` from `util` |
+| `.onChange(of: x)` | `LaunchedEffect(x)` also runs for the first value | `OnChange(x) { old, new -> }` |
+| overloads told apart by label: `percent(fraction:)` and `percent(_:)` | the same types, so the wrong one is called | the label joins the name: `percentFraction(…)` |
+| `switch` over an enum | `else` hides a case added later | `when` without `else` |
+| `.padding().background()` | modifiers apply from the outside in, not from the inside out | reverse the chain: `Modifier.background(…).padding(…)` |
+| `.disabled(true)` on a container | reaches every control inside | pass `enabled` to each control |
+
+## Language
+
+| Swift | Kotlin |
+|---|---|
+| `guard let a else { return b }` | `val a = a ?: return b` |
+| `defer { … }` | `try { … } finally { … }` around the rest |
+| `enum` with values | `sealed interface`, cases with an upper case first letter, `data object` for the ones without values |
+| `enum X: String` | `enum class X(override val rawValue: String) : RawRepresentable`; `X(rawValue:)` is `X.entries.fromRawValue(…)` |
+| `extension X { func f() }` | an extension function in the file of the same name; members of `X` it needs become `internal` |
+| `static let`, `static func` | `companion object` |
+| `[weak self]` | not needed |
+| `a &+= 1` | `a += 1`, Kotlin always wraps |
+| `OSAllocatedUnfairLock`, `Mutex` | `synchronized`, or `@Volatile` for one value |
+| `UserDefaults` | the interface of the same name in `util` |
+| `HLLog.api.warning("… \(id, privacy: .private)")` | the same call without the private value |
+| `String(localized: "key \(x)")` in `:core` and `:data` | `localized("key %@", x)` |
+
+## Stores: Observation
+
+`@Observable` is Compose state, property by property, so a screen redraws for exactly what it read. `@ObservationIgnored` is a plain `var`. Stores belong to the main actor: call their `suspend` functions from `LaunchedEffect` or `Task`, never from another dispatcher.
+
+```swift
+@MainActor
+@Observable
+public final class HLSheetActionRunner {
+    public private(set) var isRunning = false
+    public func run(_ action: HLSheetAction) async -> Bool {
+        guard !isRunning, action.isEnabled else { return false }
+        isRunning = true
+        defer { isRunning = false }
+        return await action.perform()
+    }
+}
+```
+
+<!-- example: testing/src/test/kotlin/dev/healthlog/android/porting/ObservationExample.kt#observation -->
+```kotlin
+class HLSheetAction(val isEnabled: Boolean, val perform: suspend () -> Boolean)
+
+class HLSheetActionRunner {
+    var isRunning by mutableStateOf(false)
+        private set
+
+    suspend fun run(action: HLSheetAction): Boolean {
+        if (isRunning || !action.isEnabled) return false
+        isRunning = true
+        try {
+            return action.perform()
+        } finally {
+            isRunning = false
+        }
+    }
+}
+```
+
+### Tasks a store keeps
+
+A `Task` started on the main actor waits until its caller has returned. The code below depends on it: a task that ran at once would clear its handle before the handle is stored, and no reload would start again. That is why `Task` uses `Dispatchers.Main` and not `Main.immediate`.
+
+<!-- example: testing/src/test/kotlin/dev/healthlog/android/porting/ObservationExample.kt#task -->
+```kotlin
+class ForegroundReload(private val load: suspend () -> Unit) {
+    // @ObservationIgnored: a plain property, nothing redraws when it changes.
+    private var lastForegroundLoadAt: Instant? = null
+    internal var foregroundRevalidationTask: Job? = null
+        private set
+
+    fun startForegroundRevalidation(now: Instant = HLClock.now()): Job? {
+        foregroundRevalidationTask?.let { return it }
+        if (!shouldRunForegroundLoad(now)) return null
+        val task = Task {
+            load()
+            lastForegroundLoadAt = now
+            foregroundRevalidationTask = null
+        }
+        foregroundRevalidationTask = task
+        return task
+    }
+
+    private fun shouldRunForegroundLoad(now: Instant): Boolean {
+        val last = lastForegroundLoadAt ?: return true
+        return Duration.between(last, now) >= foregroundRevalidateThrottle
+    }
+
+    private companion object {
+        val foregroundRevalidateThrottle: Duration = Duration.ofSeconds(30)
+    }
+}
+```
+
+### Signing out
+
+A store that holds account data implements `LogoutClearable`. `clearOnLogout()` leaves it as a new instance would be, cancels its tasks and may run twice. Each store gets a test with `assertClearsEverything`, which also fails when a field added later is missing from the test. The account-wipe guard in `:app` finds stores without the interface.
+
+## Actors
+
+An actor is a class whose state is only touched on its own dispatcher with one lane. Like an actor, it lets other calls in at every suspension, so check again after each `await` what you checked before, wherever Swift does. Do not use a `Mutex`: it stays closed during the `await` and locks up on a call to itself.
+
+In Swift, waiting for `task.value` goes on when the waiting task is cancelled. `await()` ends at once. Where that matters, as here, it needs `NonCancellable`.
+
+```swift
+public actor SWRCoordinator {
+    private var inflight: [String: Task<any Sendable, Error>] = [:]
+    private func revalidateSingleFlight<T>(_ key: CacheKey, fetch: …) async throws -> T {
+        if let existing = inflight[hash] { return try await existing.value as! T }
+        let task = Task { try await fetch() }
+        inflight[hash] = task
+        defer { inflight[hash] = nil }
+        return try await task.value
+    }
+}
+```
+
+<!-- example: testing/src/test/kotlin/dev/healthlog/android/porting/ActorExample.kt#actor -->
+```kotlin
+class SWRCoordinator(dispatcher: CoroutineDispatcher = Dispatchers.Default) {
+    private val isolation = dispatcher.limitedParallelism(1)
+    private val tasks = CoroutineScope(SupervisorJob() + isolation)
+    private val inflight = mutableMapOf<String, Deferred<Any>>()
+
+    suspend fun <T : Any> revalidateSingleFlight(key: String, fetch: suspend () -> T): T = withContext(isolation) {
+        val existing = inflight[key]
+        if (existing != null) {
+            @Suppress("UNCHECKED_CAST")
+            return@withContext withContext(NonCancellable) { existing.await() } as T
+        }
+        val task = tasks.async { fetch() }
+        inflight[key] = task
+        try {
+            withContext(NonCancellable) { task.await() }
+        } finally {
+            inflight.remove(key)
+        }
+    }
+
+    // nonisolated: touches no state, so it needs no hop.
+    fun describe(key: String): String = "swr:$key"
+}
+```
+
+## Async sequences
+
+`AsyncStream` with a task inside and a cancel in `onTermination` is a cold `Flow`. A stream many places listen to (`inflightCounts`, `isOnlineStream`) is a `StateFlow`.
+
+<!-- example: testing/src/test/kotlin/dev/healthlog/android/porting/AsyncSequenceExample.kt#stream -->
+```kotlin
+sealed interface SWRState<out T> {
+    data object Empty : SWRState<Nothing>
+    data class Cached<out T>(val value: T) : SWRState<T>
+    data class Fresh<out T>(val value: T) : SWRState<T>
+    data class Failed<out T>(val error: String, val lastKnown: T?) : SWRState<T>
+}
+
+fun <T : Any> observe(cached: suspend () -> T?, fetch: suspend () -> T): Flow<SWRState<T>> = flow {
+    val known = cached()
+    emit(if (known != null) SWRState.Cached(known) else SWRState.Empty)
+    val state = try {
+        SWRState.Fresh(fetch())
+    } catch (cancellation: CancellationException) {
+        throw cancellation
+    } catch (error: Exception) {
+        SWRState.Failed(error.message.orEmpty(), lastKnown = known)
+    }
+    emit(state)
+}
+```
+
+`for await` often has a `continue` and a `return` in its body. `collect` can only do the first. `takeWhile` can do both: `true` goes on, `false` ends the loop.
+
+<!-- example: testing/src/test/kotlin/dev/healthlog/android/porting/AsyncSequenceExample.kt#for-await -->
+```kotlin
+class MedicationsLoader(private val sessionIsCurrent: () -> Boolean) {
+    var medications by mutableStateOf(emptyList<String>())
+        private set
+    var isLoading by mutableStateOf(false)
+        private set
+    var error by mutableStateOf<String?>(null)
+        private set
+    var mutationGeneration = 0L
+
+    suspend fun load(medications: Flow<SWRState<List<String>>>, compliance: suspend () -> Unit) {
+        val loadGeneration = mutationGeneration
+        // async let: both run at once, and both are finished when this returns.
+        coroutineScope {
+            val medsStream = async { consumeMeds(medications, loadGeneration) }
+            val complianceStream = async { compliance() }
+            medsStream.await()
+            complianceStream.await()
+        }
+    }
+
+    private suspend fun consumeMeds(stream: Flow<SWRState<List<String>>>, loadGeneration: Long) {
+        stream.takeWhile { state ->
+            if (!sessionIsCurrent()) return@takeWhile false // return
+            when (state) {
+                is SWRState.Empty -> isLoading = true
+                is SWRState.Cached -> {
+                    if (mutationGeneration != loadGeneration) return@takeWhile true // continue
+                    medications = state.value
+                }
+                is SWRState.Fresh -> {
+                    isLoading = false
+                    error = null
+                    if (mutationGeneration != loadGeneration) return@takeWhile true
+                    medications = state.value
+                }
+                is SWRState.Failed -> {
+                    isLoading = false
+                    error = state.error
+                }
+            }
+            true
+        }.collect()
+    }
+}
+```
+
+| Swift | Kotlin |
+|---|---|
+| `async let a = f()` | `coroutineScope { val a = async { f() } … }` |
+| `withTaskGroup` with a limit of 4 | `coroutineScope` with `launch` and `Semaphore(4).withPermit` |
+| `Task.isCancelled` | `currentCoroutineContext().isActive` |
+| `try? await Task.sleep(for:)`, then `guard !Task.isCancelled` | `delay(…)` alone, a cancellation ends the coroutine there |
+| `Task.detached`, `@concurrent` | `withContext(Dispatchers.Default)` |
+| `@TaskLocal` | an element of the `CoroutineContext` |
+
+## Codable
+
+Three cases, in this order:
+
+1. **No `init(from:)` in Swift:** `@Serializable data class`, optionals with `= null`, renamed keys with `@SerialName`, dates as `WireDate`. See `models/MedicationDoseHistory.kt`.
+2. **An enum the server fills:** never `@Serializable enum class`, one new value would take the whole list with it. Either the field stays a `String` with a computed property beside it, if iOS does that, or the enum names a tolerant serializer. The tolerant guard in `:app` finds the rest.
+
+<!-- example: testing/src/test/kotlin/dev/healthlog/android/porting/CodableExample.kt#tolerant-enum -->
+```kotlin
+@Serializable(with = LabRangeStatus.Serializer::class)
+enum class LabRangeStatus(override val rawValue: String) : RawRepresentable {
+    inRange("in-range"),
+    below("below"),
+    above("above"),
+    unknown("unknown"),
+    ;
+
+    object Serializer : TolerantServerEnum<LabRangeStatus>(LabRangeStatus.entries, unknownFallback = unknown)
+}
+```
+
+3. **A hand-written `init(from:)`:** transfer it line by line with `HandWrittenCodable`. Every `try?` in it is a decision someone made after a broken response, so every one comes along.
+
+| Swift | Kotlin |
+|---|---|
+| `try c.decode(Int.self, forKey: .a)` | `c.decode<Int>("a")` |
+| `try c.decodeIfPresent(Int.self, forKey: .a)` | `c.decodeIfPresent<Int>("a")` |
+| `try? c.decodeIfPresent(Int.self, forKey: .a)` | `tryOrNull { c.decodeIfPresent<Int>("a") }` |
+| `try c.decode(Date.self, forKey: .a)` | `c.decodeDate("a")` |
+| `c.contains(.a)`, `try c.decodeNil(forKey: .a)` | `c.contains("a")`, `c.decodeNil("a")` |
+| `try c.decodeLossyArray(Row.self, forKey: .a)` | `c.decodeLossyArray<Row>("a")` |
+
+<!-- example: testing/src/test/kotlin/dev/healthlog/android/porting/CodableExample.kt#hand-written -->
+```kotlin
+/** Missing key, explicit null and a date are three different answers. */
+sealed interface IntakeAnsweredSlot {
+    data object Unstated : IntakeAnsweredSlot
+    data object NoSlot : IntakeAnsweredSlot
+    data class Slot(val instant: Instant) : IntakeAnsweredSlot
+
+    companion object {
+        fun decode(c: KeyedDecodingContainer, forKey: String): IntakeAnsweredSlot {
+            if (!c.contains(forKey)) return Unstated
+            if (c.decodeNil(forKey)) return NoSlot
+            return tryOrNull { c.decodeDate(forKey) }?.let(::Slot) ?: Unstated
+        }
+    }
+}
+
+@Serializable(with = MedicationIntakeWireDTO.Serializer::class)
+data class MedicationIntakeWireDTO(
+    val id: String,
+    val scheduledFor: WireDate,
+    val takenAt: WireDate? = null,
+    val skipped: Boolean = false,
+    val syncVersion: Int? = null,
+    val alreadyTaken: Boolean = false,
+    val slot: IntakeAnsweredSlot = IntakeAnsweredSlot.Unstated,
+) {
+    internal object Serializer : HandWrittenCodable<MedicationIntakeWireDTO>("MedicationIntakeWireDTO") {
+        override fun init(c: KeyedDecodingContainer) = MedicationIntakeWireDTO(
+            id = c.decode<String>("id"),
+            scheduledFor = c.decodeDate("scheduledFor"),
+            takenAt = c.decodeDateIfPresent("takenAt"),
+            skipped = c.decodeIfPresent<Boolean>("skipped") ?: false,
+            syncVersion = tryOrNull { c.decodeIfPresent<Int>("syncVersion") },
+            alreadyTaken = tryOrNull { c.decodeIfPresent<Boolean>("alreadyTaken") } == true,
+            slot = IntakeAnsweredSlot.decode(c, "slotInstant"),
+        )
+
+        override fun encode(value: MedicationIntakeWireDTO, c: KeyedEncodingContainer) {
+            c.encode(value.id, "id")
+            c.encodeDate(value.scheduledFor, "scheduledFor")
+            value.takenAt?.let { c.encodeDate(it, "takenAt") }
+            c.encode(value.skipped, "skipped")
+            c.encodeIfPresent(value.syncVersion, "syncVersion")
+            if (value.alreadyTaken) c.encode(true, "alreadyTaken")
+            when (value.slot) {
+                is IntakeAnsweredSlot.Unstated -> Unit
+                is IntakeAnsweredSlot.NoSlot -> c.encodeNil("slotInstant")
+                is IntakeAnsweredSlot.Slot -> c.encodeDate(value.slot.instant, "slotInstant")
+            }
+        }
+    }
+}
+```
+
+## Views
+
+A small view is a `@Composable` function with the parameters of its `init`, in the same order. The `Modifier` comes after the first parameter that has a default. `@ViewBuilder` closures become `@Composable () -> Unit`, an empty slot (`EmptyView`) is `null`. `LocalizedStringKey` and `Text` parameters become `String`: the caller resolves the text with `stringResource`.
+
+<!-- example: testing/src/test/kotlin/dev/healthlog/android/porting/ViewExample.kt#view-builder -->
+```kotlin
+@Composable
+fun HLCard(
+    title: String? = null,
+    modifier: Modifier = Modifier,
+    trailing: (@Composable () -> Unit)? = null,
+    content: @Composable ColumnScope.() -> Unit,
+) {
+    Column(
+        modifier = modifier.fillMaxWidth().background(Color.White, RoundedCornerShape(20.dp)).padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        if (title != null) HLCardHeader(title, trailing)
+        content()
+    }
+}
+
+@Composable
+private fun HLCardHeader(title: String, trailing: (@Composable () -> Unit)?) {
+    if (LocalDynamicTypeSize.current.isAccessibilitySize) {
+        Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            HLCardTitle(title)
+            trailing?.invoke()
+        }
+    } else {
+        // HStack(alignment: .firstTextBaseline) with a Spacer: the title takes what the trailing part leaves.
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            HLCardTitle(title, Modifier.weight(1f).alignByBaseline())
+            if (trailing != null) Row(Modifier.alignByBaseline()) { trailing() }
+        }
+    }
+}
+
+@Composable
+private fun HLCardTitle(title: String, modifier: Modifier = Modifier) =
+    BasicText(title, modifier.semantics { heading() }, TextStyle(fontWeight = FontWeight.SemiBold, fontSize = 15.sp))
+```
+
+**A view with `@State` and private subviews** becomes a state class plus extensions. The class holds the `@State`, the extensions are the subviews. That keeps their order, and `MedicationDetailScreen+Sections.swift` has a file to go to.
+
+<!-- example: testing/src/test/kotlin/dev/healthlog/android/porting/ViewExample.kt#state-class -->
+```kotlin
+/** The `@State` of `AddMedicationSheet`. Its private subviews are the extensions below, in the Swift order. */
+class AddMedicationSheetState {
+    var name by mutableStateOf("")
+    val times = mutableStateListOf(ScheduleTimeRow(hour = 8))
+    private var baseline: List<Any?>? = null
+
+    val formFingerprint: List<Any?>
+        get() = listOf(name, times.map { it.hour })
+    val isDirty: Boolean
+        get() = baseline?.let { it != formFingerprint } ?: false
+
+    fun onAppear() {
+        if (baseline == null) baseline = formFingerprint
+    }
+}
+
+data class ScheduleTimeRow(val hour: Int, val id: UUID = UUID.randomUUID())
+
+@Composable
+fun AddMedicationSheet(state: AddMedicationSheetState = remember { AddMedicationSheetState().apply { onAppear() } }) {
+    Column {
+        state.scheduleSection()
+        if (state.isDirty) BasicText("•", Modifier.testTag("sheet.dirty"))
+    }
+}
+
+@Composable
+private fun AddMedicationSheetState.scheduleSection() = HLCard {
+    for ((index, row) in times.withIndex()) {
+        key(row.id) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                BasicText("Time ${index + 1}: ${row.hour}", Modifier.weight(1f))
+                if (times.size > 1) {
+                    BasicText(
+                        "Remove",
+                        Modifier.testTag("time.remove.$index").clickable(role = Role.Button) { times.removeAll { it.id == row.id } },
+                    )
+                }
+            }
+        }
+    }
+    if (times.size < 4) {
+        BasicText("Add", Modifier.testTag("time.add").clickable(role = Role.Button) { times += ScheduleTimeRow(hour = 12) })
+    }
+}
+```
+
+| SwiftUI | Compose Foundation |
+|---|---|
+| `VStack(alignment: .leading, spacing: 12)` | `Column(verticalArrangement = Arrangement.spacedBy(12.dp))` |
+| `VStack { }` without arguments | centred, 8 apart: write both down |
+| `HStack(alignment: .firstTextBaseline)` | `Row` with `alignByBaseline()` on each child; default is `Alignment.CenterVertically`, Compose starts at the top |
+| `Spacer()` | `weight(1f)` on the neighbour that may shrink. `Row` measures from left to right, so a long text without weight pushes the rest out |
+| `.layoutPriority(1)` | the others get the `weight` |
+| `.frame(minHeight: 44)` | `heightIn(min = 44.dp)` and centre the content, SwiftUI does |
+| `.frame(maxWidth: .infinity, alignment: .leading)` | `fillMaxWidth()` |
+| `.lineLimit(2)` | `maxLines = 2, overflow = TextOverflow.Ellipsis`, the default cuts letters |
+| `.fixedSize(horizontal: false, vertical: true)` | nothing, text always gets its height |
+| `.minimumScaleFactor(0.7)` | `autoSize = TextAutoSize.StepBased(…)` |
+| `.monospacedDigit()` | `fontFeatureSettings = "tnum"` |
+| `.contentShape(Rectangle())` | `clickable` before the padding |
+| `struct X: Layout` | `Layout(content) { measurables, constraints -> … }`, the arithmetic carries over |
+| `PreferenceKey` | a callback, or state in the parent that children set |
+| `.onAppear`, `.onDisappear` | `DisposableEffect(Unit)` with `onDispose`. Both run again when a page comes back |
+| `.task`, `.task(id: x)` | `LaunchedEffect(Unit)`, `LaunchedEffect(x)` |
+| `.onChange(of: x)` | `OnChange(x)` |
+| `.onChange(of: scenePhase)` | `LifecycleResumeEffect(Unit)` |
+| `.sensoryFeedback(.success, trigger: x)` | `OnChange(x) { _, _ -> haptics.performHapticFeedback(HapticFeedbackType.Confirm) }`; error is `Reject`, selection `SegmentTick` |
+| `AnyLayout` | `if` between `Row` and `Column` |
+| `#Preview` | nothing |
+
+## Environment
+
+`@Entry var hlContainerGap` is a `compositionLocalOf` called `LocalHlContainerGap`. `dynamicTypeSize`, `accessibilityReduceMotion` and `accessibilityReduceTransparency` come from `HLEnvironment` in `:designsystem`. Stores are not looked up by type: the page passes them down, `@Environment(MedicationsStore.self)` becomes a parameter of the screen.
+
+<!-- example: testing/src/test/kotlin/dev/healthlog/android/porting/ViewExample.kt#environment -->
+```kotlin
+data class HLContainerGap(val before: Dp, val after: Dp) {
+    companion object {
+        val none = HLContainerGap(before = 0.dp, after = 0.dp)
+    }
+}
+
+val LocalHlContainerGap = compositionLocalOf { HLContainerGap.none }
+
+/** `.hlContainerGap(_:)` */
+@Composable
+fun HlContainerGap(spacing: Dp, content: @Composable () -> Unit) =
+    CompositionLocalProvider(LocalHlContainerGap provides HLContainerGap(before = spacing, after = spacing), content = content)
+```
+
+## Lists and forms
+
+Rows need the identity `ForEach` gives them. In a `Column` that is `key(row.id)`, in a `LazyColumn` `items(rows, key = { it.id })`. A missing key moves typed text and running animations to the neighbour when a row goes. A key used twice, which SwiftUI only logs, stops a `LazyColumn`.
+
+`HLPage` is a scrolling `Column`, not a lazy list: its cards all exist, and a capture shows them all. Use `LazyColumn` only where Swift uses `List` or a lazy stack. A `Form` with its sections is drawn by the form blocks of `:designsystem`.
+
+<!-- example: testing/src/test/kotlin/dev/healthlog/android/porting/ViewExample.kt#for-each -->
+```kotlin
+@Composable
+private fun AddMedicationSheetState.scheduleSection() = HLCard {
+    for ((index, row) in times.withIndex()) {
+        key(row.id) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                BasicText("Time ${index + 1}: ${row.hour}", Modifier.weight(1f))
+                if (times.size > 1) {
+                    BasicText(
+                        "Remove",
+                        Modifier.testTag("time.remove.$index").clickable(role = Role.Button) { times.removeAll { it.id == row.id } },
+                    )
+                }
+            }
+        }
+    }
+    if (times.size < 4) {
+        BasicText("Add", Modifier.testTag("time.add").clickable(role = Role.Button) { times += ScheduleTimeRow(hour = 12) })
+    }
+}
+```
+
+## Navigation
+
+A `NavigationPath` is a list of routes for Navigation 3. The value of `navigationDestination(for:)` is the route, `navigationDestination(item:)` becomes one too: push instead of setting the item, pop instead of clearing it.
+
+A covered page leaves the composition. `@State` survives that on iOS, `remember` does not here. Plain values go into `rememberSaveable`, stores a page owns (`@State var store: MedicationDetailStore`) into `rememberPageStore`. Two equal routes would share one page, so a route that can be pushed twice carries its own id.
+
+<!-- example: testing/src/test/kotlin/dev/healthlog/android/porting/NavigationExample.kt#navigation -->
+```kotlin
+sealed interface MedicationsRoute {
+    data object Root : MedicationsRoute
+
+    /** Pushed twice it has to be two pages, as in a NavigationPath. */
+    data class Detail(val id: String, val focus: Focus = Focus.overview, val page: UUID = UUID.randomUUID()) : MedicationsRoute
+
+    enum class Focus { overview, history, compliance }
+}
+
+class AppRouter {
+    val medsPath = mutableStateListOf<MedicationsRoute>(MedicationsRoute.Root)
+}
+
+/** `@State var store: MedicationDetailStore`: lives as long as the page is on the stack. */
+class PageModel<Store : Any>(val store: Store) : ViewModel()
+
+@Composable
+inline fun <reified Store : Any> rememberPageStore(crossinline create: () -> Store): Store =
+    viewModel(key = Store::class.qualifiedName) { PageModel(create()) }.store
+
+@Composable
+fun MedicationsStack(router: AppRouter) {
+    NavDisplay(
+        backStack = router.medsPath,
+        onBack = { router.medsPath.removeAt(router.medsPath.lastIndex) },
+        entryDecorators = listOf(rememberSaveableStateHolderNavEntryDecorator(), rememberViewModelStoreNavEntryDecorator()),
+        entryProvider = entryProvider {
+            entry<MedicationsRoute.Root> {
+                BasicText("List", Modifier.testTag("list").clickable { router.medsPath += MedicationsRoute.Detail("a") })
+            }
+            entry<MedicationsRoute.Detail> { route -> MedicationDetail(route, router) }
+        },
+    )
+}
+
+class MedicationDetailStore(val id: String) {
+    val instance: UUID = UUID.randomUUID()
+}
+
+@Composable
+private fun MedicationDetail(route: MedicationsRoute.Detail, router: AppRouter) {
+    val store = rememberPageStore { MedicationDetailStore(route.id) }
+    var taps by rememberSaveable { mutableIntStateOf(0) }
+    Column {
+        BasicText("${store.instance} $taps", Modifier.testTag("detail").clickable { taps++ })
+        BasicText("Next", Modifier.testTag("next").clickable { router.medsPath += MedicationsRoute.Detail(route.id) })
+    }
+}
+```
+
+Back is the system's gesture. The round button at the top left calls the same `onBack`. A page with unsaved input uses `BackHandler` where iOS uses `hlDiscardGuard`.
+
+## Sheets
+
+`.sheet(item:)` keeps its shape: the caller owns the item and sets it to null when the sheet asks. `HLSheetSize` keeps its cases and names the heights. The sheet is ours, Material's is not used. This is the principle, the building block itself is transferred from `HLSheet.swift` and `HLSheetScaffold.swift`.
+
+<!-- example: testing/src/test/kotlin/dev/healthlog/android/porting/MotionExample.kt#sheet -->
+```kotlin
+/** [closed] is the position below the lower edge. No size lists it. */
+enum class PresentationDetent(val fraction: Float) { closed(0f), medium(0.5f), large(1f) }
+
+enum class HLSheetSize(val detents: List<PresentationDetent>) {
+    standard(listOf(PresentationDetent.medium, PresentationDetent.large)),
+    compact(listOf(PresentationDetent.medium)),
+    form(listOf(PresentationDetent.large)),
+}
+
+/**
+ * `.sheet(item: $item)` with `.presentationDetents`. The caller keeps the item
+ * and sets it to null in [onDismiss]; the sheet never closes on its own account.
+ */
+@Composable
+fun <Item : Any> HLSheet(
+    item: Item?,
+    size: HLSheetSize,
+    onDismiss: () -> Unit,
+    topInset: Dp = 0.dp,
+    content: @Composable (Item) -> Unit,
+) {
+    if (item == null) return
+    BoxWithConstraints(Modifier.fillMaxSize()) {
+        val full = with(LocalDensity.current) { (maxHeight - topInset).toPx() }
+        val state = remember(item, full) {
+            AnchoredDraggableState(
+                initialValue = PresentationDetent.closed,
+                anchors = DraggableAnchors {
+                    (listOf(PresentationDetent.closed) + size.detents).forEach { it at full * (1 - it.fraction) }
+                },
+            )
+        }
+        LaunchedEffect(state) {
+            state.animateTo(size.detents.first())
+            snapshotFlow { state.settledValue }.filter { it == PresentationDetent.closed }.collect { onDismiss() }
+        }
+        Column(
+            Modifier
+                .offset { IntOffset(0, (topInset.toPx() + state.requireOffset()).roundToInt()) }
+                .fillMaxWidth()
+                .height(maxHeight - topInset)
+                .background(Color.White, RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp))
+                .anchoredDraggable(state, reverseDirection = false, orientation = Orientation.Vertical)
+                .testTag("hl.sheet"),
+        ) { content(item) }
+    }
+}
+```
+
+`fullScreenCover` is a sheet of size `cover` without a drag. `alert` and `confirmationDialog` go through `hlConfirmDestructive` and its relatives, as on iOS.
+
+## Motion
+
+A SwiftUI spring carries over exactly: stiffness is (2π / response)², the damping ratio is the damping fraction. `Tokens+Motion.kt` has `swiftUISpring`, `swiftUISnappy` and `swiftUISmooth`; the last is a spring, not a curve. Compose names the value that moves instead of wrapping the change: `withAnimation { selection = x }` becomes an `animate…AsState` on what depends on `selection`. Every motion asks `LocalAccessibilityReduceMotion`, as in Swift.
+
+`matchedGeometryEffect` inside one container is one element with an animated offset. Between two pages it is `sharedBounds`.
+
+<!-- example: testing/src/test/kotlin/dev/healthlog/android/porting/MotionExample.kt#animation -->
+```kotlin
+@Composable
+fun HLGlassPeriodSegments(options: List<String>, selection: String, onSelection: (String) -> Unit) {
+    val reduceMotion = LocalAccessibilityReduceMotion.current
+    val haptics = LocalHapticFeedback.current
+    BoxWithConstraints(Modifier.testTag("hl.periodBar").selectableGroup().semantics { contentDescription = "Select time range" }) {
+        val segment = maxWidth / options.size
+        // matchedGeometryEffect(id: "lens"): one lens that moves, instead of two that swap.
+        val lens by animateDpAsState(
+            targetValue = segment * options.indexOf(selection),
+            animationSpec = if (reduceMotion) snap() else swiftUISpring(response = 0.32, dampingFraction = 0.72),
+            label = "lens",
+        )
+        Box(Modifier.offset(x = lens).width(segment).height(44.dp).background(Color.LightGray, CircleShape).testTag("lens"))
+        Row {
+            for (option in options) {
+                Box(
+                    Modifier.testTag("segment.$option").width(segment).height(44.dp).selectable(
+                        selected = option == selection,
+                        interactionSource = remember { MutableInteractionSource() },
+                        indication = null,
+                        role = Role.Tab,
+                        onClick = {
+                            if (option != selection) haptics.performHapticFeedback(HapticFeedbackType.SegmentTick)
+                            onSelection(option)
+                        },
+                    ),
+                    contentAlignment = Alignment.Center,
+                ) { BasicText(option) }
+            }
+        }
+    }
+}
+```
+
+<!-- example: testing/src/test/kotlin/dev/healthlog/android/porting/MotionExample.kt#transition -->
+```kotlin
+@Composable
+fun ComplianceHistory(isExpanded: Boolean, content: @Composable () -> Unit) {
+    val reduceMotion = LocalAccessibilityReduceMotion.current
+    AnimatedVisibility(
+        visible = isExpanded,
+        // .transition(.opacity.combined(with: .move(edge: .top))) under withAnimation(.smooth(duration: 0.25))
+        enter = fadeIn(motion(reduceMotion)) + expandVertically(motion(reduceMotion)),
+        exit = fadeOut(motion(reduceMotion)) + shrinkVertically(motion(reduceMotion)),
+    ) { content() }
+}
+
+private fun <T> motion(reduceMotion: Boolean): FiniteAnimationSpec<T> = if (reduceMotion) snap<T>() else swiftUISmooth(duration = 0.25)
+```
+
+## Text in several styles
+
+The transferred screens contain no `Text + Text`, they interpolate or place texts side by side. Where one text needs two styles, it is one `AnnotatedString`, so it wraps and is read as one.
+
+<!-- example: testing/src/test/kotlin/dev/healthlog/android/porting/ViewExample.kt#text -->
+```kotlin
+@Composable
+fun HLValueText(value: Double, unit: String, modifier: Modifier = Modifier) {
+    val text = buildAnnotatedString {
+        withStyle(SpanStyle(fontWeight = FontWeight.Bold, fontSize = 28.sp)) {
+            append(HLNumberFormat.decimalMaximumFractionDigits(value, 1))
+        }
+        append(HLNumberFormat.narrowNoBreakSpace)
+        withStyle(SpanStyle(fontSize = 15.sp, color = Color.Gray)) { append(unit) }
+    }
+    BasicText(text, modifier)
+}
+```
+
+## Numbers and dates
+
+Everything a person reads goes through `LocaleFormats`: `HLNumberFormat` for numbers, a skeleton for dates (`dMMM`, `jm`), never a pattern such as `dd.MM.`. The JDK has its own language data and writes "1.234" where iOS and Android write "1234" in Spanish. `IcuFormats` uses Android's ICU and is active in the app and in every capture. `port/vectors` holds more than a thousand numbers in eleven languages, computed by the Swift code; `IcuFormatsTest` compares.
+
+A date for the server is `iso8601(instant)`: whole seconds, as `JSONEncoder` writes them. `Instant.toString()` adds the milliseconds.
+
+## Texts, symbols, fonts
+
+- **Texts** come from the iOS string catalogue as Android resources in `:designsystem`. The name of a key: `python3 port/portmap.py string-name "Archive medication?"` prints `t_archive_medication_f9ec`; dotted keys only change the dots, `med.add.title` is `med_add_title`. Screens write `stringResource(R.string.med_add_title)`, `:core` and `:data` write `localized("med.add.title")`. Never type a translation.
+- **Symbols** keep their Apple name in the code, as a key: `systemImage` returns `"bell"`. A table maps the names to Material Symbols Rounded. No shape is drawn after an SF Symbol.
+- **Fonts** are Inter for text and Google Sans Flex for rounded figures. Text styles come from `HLTextRole`, sizes in `sp`.
+
+## Identifiers and what is read aloud
+
+`accessibilityIdentifier` becomes `testTag` with the same text. The captures are compared by it, so none may be missing.
+
+| SwiftUI | Compose |
+|---|---|
+| `.accessibilityElement(children: .combine)` | `semantics(mergeDescendants = true) { }` |
+| the same with its own label, or `children: .ignore` | `clearAndSetSemantics { … }` |
+| `.accessibilityElement(children: .contain)` | nothing |
+| `.accessibilityLabel`, `.accessibilityValue` | `contentDescription`, `stateDescription` |
+| `.accessibilityHidden(true)` | `clearAndSetSemantics { }` |
+| `.accessibilityAddTraits(.isHeader)` | `heading()` |
+| `.accessibilityAddTraits(.isSelected)` | `selected = true`, or `selectable` |
+| `.accessibilityActions` | `customActions` |
+| `Button`, `Toggle` | `clickable(role = Role.Button)`, `toggleable(role = Role.Switch)` |
+
+<!-- example: testing/src/test/kotlin/dev/healthlog/android/porting/ViewExample.kt#identifiers -->
+```kotlin
+@Composable
+fun ErrorBanner(message: String, errorID: String?, copy: (String) -> Unit) {
+    Row(
+        // .accessibilityElement(children: .combine) with its own label and value:
+        // one element, nothing below it is read.
+        Modifier.clearAndSetSemantics {
+            testTag = "hl.errorBanner"
+            contentDescription = "Error"
+            stateDescription = message
+            if (errorID != null) {
+                customActions = listOf(CustomAccessibilityAction("Copy ID") { copy(errorID); true })
+            }
+        },
+    ) {
+        BasicText(message)
+        if (errorID != null) BasicText(errorID)
+    }
+}
+
+@Composable
+fun FactRow(label: String, value: String) {
+    // .accessibilityElement(children: .combine) alone: the texts below are joined.
+    Row(Modifier.testTag("fact.row").semantics(mergeDescendants = true) {}) {
+        BasicText(label, Modifier.weight(1f))
+        BasicText(value)
+    }
+}
+```
+
+## Charts
+
+Swift Charts has no counterpart. The scale, the reference lines and the rules around them (`MetricChartScale`, `MetricChartMath`) are plain Kotlin and are checked against Swift values. The marks are drawn on one `Canvas`: `LineMark` with `.monotone` is a monotone cubic path, `.linear` a polyline. Axis labels are texts, so they appear in the tree.
+
+## Tests
+
+- **Transfer the Swift test** with the file, same name, same cases. Tests that read source code stay behind.
+- **Do not trust the pair.** Code and test can share a misreading. For rules that calculate (doses, scales, formats, decoding) the expected values come from the running Swift code: add cases to `port/vectors/main.swift`, run `generate.sh`, compare in Kotlin. At least one case per rule at an edge: a change of the clock, the last day of a month, zero, nothing.
+- **Capture every screen and state:** a class derived from `ScreenCapture`, one line per capture, the name of the iOS capture. It renders German light, English dark, Korean light and German at 200 % on a screen of 402 x 874 dp, and writes the tree with identifiers, texts, roles, frames and line counts next to each picture.
+- **Every store** gets `assertClearsEverything`.
+
+## Before a file is done
+
+1. Every declaration of the Swift file is there or has an `omitted` line.
+2. The two tables at the top were checked against it.
+3. Its tests are transferred, and its rules have values from Swift.
+4. Every `accessibilityIdentifier` is a `testTag`.
+5. All four captures were looked at, next to iOS.
+6. `portmap.py done`, then `check`.

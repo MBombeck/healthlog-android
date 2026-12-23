@@ -172,7 +172,7 @@
     <string name="t_apple_health_data_types_d0f7">Tipos de datos de Apple Health</string>
     <string name="t_apple_health_not_connected_ee1d">Apple Health no conectado</string>
     <string name="t_apple_health_not_connected_healthlog_can_e739">Apple Health no está conectado. HealthLog no puede leer tus datos de Apple Health. Toca para conectar.</string>
-    <string name="t_apple_health_withings_whoop_oura_805a">Apple Health, Withings, WHOOP, Oura</string>
+    <string name="t_apple_health_withings_whoop_oura_805a">Health Connect, Withings, WHOOP, Oura</string>
     <string name="t_apple_intelligence_is_off_75af">Apple Intelligence está desactivado</string>
     <string name="t_apple_is_downloading_the_on_device_model_dfb9">Apple está descargando el modelo en el dispositivo. En cuanto esté listo, el Coach podrá responder.</string>
     <string name="t_apple_is_preparing_the_on_device_model_i_aec0">Apple está preparando el modelo en el dispositivo. Estará disponible cuando termine la descarga.</string>
@@ -1655,7 +1655,7 @@
     <string name="t_workout_strain_9522">Esfuerzo del entrenamiento</string>
     <string name="t_workouts_f6de">Entrenamientos</string>
     <string name="t_workouts_appear_here_as_soon_as_apple_wa_7583">Los entrenamientos aparecen aquí en cuanto el Apple Watch o Withings registran uno.</string>
-    <string name="t_workouts_from_apple_health_75b0">Entrenamientos de Apple Health</string>
+    <string name="t_workouts_from_apple_health_75b0">Entrenamientos de Health Connect</string>
     <string name="t_wrist_temp_924c">Temp. muñeca</string>
     <string name="t_wrist_temperature_304e">Temperatura de muñeca</string>
     <string name="t_write_only_f55e">Solo escritura</string>
@@ -1842,13 +1842,14 @@
     <string name="anamnesis_value_smoking_status_former">Fumaba antes</string>
     <string name="anamnesis_value_smoking_status_never">Nunca ha fumado</string>
     <string name="anamnesis_value_unknown">Valor desconocido</string>
+    <string name="android_area_web_title">Aún no está en la app de Android</string>
     <string name="applock_prompt_fallback">Usar código</string>
     <string name="applock_prompt_reason">Desbloquear HealthLog</string>
     <string name="appstore_disclaimer_card_subtitle">Léelo antes de usar la app.</string>
     <string name="appstore_disclaimer_card_title">No es un producto sanitario</string>
     <string name="appstore_disclaimer_consult_doctor">No tomes decisiones de salud basándote solo en esta app. Si tienes síntomas o dudas sobre tus valores, consulta a un médico.</string>
     <string name="appstore_disclaimer_footer">En caso de emergencia, llama al número de emergencias local.</string>
-    <string name="appstore_disclaimer_methodology">Las tendencias, la información y las respuestas del Coach se basan en los valores que registras y que se leen de Apple Health. Son resúmenes descriptivos (no una evaluación médica) y pueden ser inexactos debido a errores de medición o de introducción.</string>
+    <string name="appstore_disclaimer_methodology">Las tendencias, la información y las respuestas del Coach se basan en los valores que registras y que se leen de Health Connect. Son resúmenes descriptivos (no una evaluación médica) y pueden ser inexactos debido a errores de medición o de introducción.</string>
     <string name="appstore_disclaimer_not_for_diagnosis">HealthLog no está pensada para diagnosticar, tratar ni prevenir ninguna enfermedad. La app no sustituye a un examen médico.</string>
     <string name="async_list_error_retry">Reintentar</string>
     <string name="async_list_error_subtitle">Algo ha fallado durante la carga. Comprueba tu conexión e inténtalo de nuevo.</string>
@@ -6034,7 +6035,7 @@
     <string name="series_status_planned">Sin empezar</string>
     <string name="series_untitled">Serie de tratamiento</string>
     <string name="t_series_validuntil_2582">Válida hasta %1$s</string>
-    <string name="server_accessheaders_footer">Solo se envían a tu servidor de HealthLog y se guardan en el llavero de este dispositivo. El inicio de sesión en el navegador (SSO, llaves de acceso) no puede usarlas, así que tu proxy tiene que dejar pasar al navegador por sí mismo.</string>
+    <string name="server_accessheaders_footer">Solo se envían a tu servidor de HealthLog y se guardan cifradas en este dispositivo. El inicio de sesión en el navegador (SSO, llaves de acceso) no puede usarlas, así que tu proxy tiene que dejar pasar al navegador por sí mismo.</string>
     <string name="session_ended_notification_body">Tu sesión ha caducado. No recibirás recordatorios hasta que vuelvas a iniciar sesión.</string>
     <string name="session_ended_notification_title">Se ha cerrado tu sesión</string>
     <string name="session_ending_action">Iniciar sesión de nuevo</string>
@@ -6888,7 +6889,7 @@
     <string name="sources_method_mentalhealth">PHQ-9, GAD-7, WHO-5 y el Sleep Condition Indicator son instrumentos de cribado publicados; HealthLog usa sus ítems originales y los puntos de corte de los artículos de validación indicados abajo (bandas PHQ-9/GAD-7 5/10/15/20, WHO-5 ≤ 50, SCI ≤ 16). Una puntuación de cribado no es un diagnóstico. Solo un profesional cualificado puede hacerlo.</string>
     <string name="sources_method_metricexplainer">La breve explicación de cada página de valor describe qué es el valor y cómo es un rango típico en adultos. Los rangos típicos proceden de las referencias de abajo; la variación individual es amplia y tu propia línea base importa más que una cifra poblacional.</string>
     <string name="sources_method_mood">Las tarjetas de estado de ánimo comparan tu estado de ánimo medio en días con y sin una etiqueta o factor, a partir de tus propios registros. Son asociaciones, no causas, y no usan ninguna escala clínica.</string>
-    <string name="sources_method_nutrition">Los objetivos diarios de nutrientes son los valores dietéticos de referencia de la EFSA para adultos (ingesta de referencia poblacional, ingesta adecuada o nivel máximo, según se indique). Los datos de ingesta proceden de Apple Health.</string>
+    <string name="sources_method_nutrition">Los objetivos diarios de nutrientes son los valores dietéticos de referencia de la EFSA para adultos (ingesta de referencia poblacional, ingesta adecuada o nivel máximo, según se indique). Los datos de ingesta proceden de Health Connect.</string>
     <string name="sources_method_personalrecords">La banda de comparación sitúa tu mejor valor frente a una media poblacional ± una desviación estándar de las encuestas y tablas de abajo. Responde a “¿es esto típico?”, no a “¿es esto saludable?”.</string>
     <string name="sources_method_pulsepressuremap">La presión de pulso es la diferencia entre el número superior y el inferior, normalmente unos 40 mmHg en reposo. La presión arterial media, o presión media para abreviar, es el número inferior más un tercio de la presión de pulso, la presión que reciben tus órganos de media, habitualmente entre 70 y 100 mmHg. Ambas se derivan de tu última lectura, no se miden. Las cifras típicas son valores de manual y un buen punto de partida para hablar con tu profesional sanitario.</string>
     <string name="sources_method_rangebands">La banda objetivo de un mosaico es un rango que estableces tú, un rango de tu propio resultado de laboratorio o una banda de referencia general para adultos de las guías indicadas en esta página. “Días en rango” cuenta tus lecturas dentro de esa banda. El color es solo una ayuda de lectura: un valor fuera de la banda es información, no una alarma.</string>

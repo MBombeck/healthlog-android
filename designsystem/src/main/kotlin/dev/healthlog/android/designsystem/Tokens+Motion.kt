@@ -46,8 +46,11 @@ internal object UnmeasuredMotion {
     /** A sheet that rises, settles or goes, and a full screen cover. In pixels. */
     fun sheet(): SpringSpec<Float> = swiftUISpring(response = 0.42, dampingFraction = 0.92, visibilityThreshold = 0.5f)
 
-    /** A page pushed onto a stack, from 1 (beside it) to 0 (in its place). */
+    /** A page pushed inside a sheet, from 1 (beside it) to 0 (in its place). */
     fun push(): SpringSpec<Float> = swiftUISmooth(duration = 0.35, visibilityThreshold = 0.0005f)
+
+    /** How dark the page below becomes while another one slides over it. The way itself is `NavigationMotion`. */
+    val pageShade: Color = Color.Black.copy(alpha = 0.1f)
 
     /** A menu that grows out of its button. */
     fun menu(): SpringSpec<Float> = swiftUISpring(response = 0.3, dampingFraction = 0.82)

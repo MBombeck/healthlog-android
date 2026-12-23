@@ -1,0 +1,313 @@
+package dev.healthlog.android.app
+
+import android.app.Application
+import android.content.ComponentName
+import android.content.Context
+import android.content.pm.ActivityInfo
+import androidx.activity.ComponentActivity
+import androidx.compose.ui.test.ComposeTimeoutException
+import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasScrollAction
+import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithTag
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipeUp
+import androidx.test.core.app.ApplicationProvider
+import dev.healthlog.android.cache.SWRCache
+import dev.healthlog.android.designsystem.HLEnvironment
+import dev.healthlog.android.designsystem.IcuFormats
+import dev.healthlog.android.repositories.OutboxStore
+import dev.healthlog.android.repositories.PlainOutboxPayloads
+import dev.healthlog.android.services.InMemoryKeychain
+import dev.healthlog.android.services.KeychainKey
+import dev.healthlog.android.stores.AppContainer
+import dev.healthlog.android.stores.AppRouter
+import dev.healthlog.android.stores.AuthStore
+import dev.healthlog.android.util.AppEnvironment
+import dev.healthlog.android.util.Bundle
+import dev.healthlog.android.util.InMemoryUserDefaults
+import dev.healthlog.android.util.LocaleFormats
+import java.util.concurrent.CopyOnWriteArrayList
+import mockwebserver3.Dispatcher
+import mockwebserver3.MockResponse
+import mockwebserver3.MockWebServer
+import mockwebserver3.RecordedRequest
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Before
+import org.junit.Rule
+import org.junit.Test
+import org.junit.rules.ExternalResource
+import org.junit.rules.RuleChain
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.Shadows.shadowOf
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+
+/**
+ * The whole way through the app with a finger, against a real HTTP server on
+ * this machine: welcome, address, trust, a wrong and a right password, the
+ * second factor, the medical notice, the tabs, signing out.
+ */
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [36], application = Application::class, qualifiers = "en-rUS-w402dp-h874dp-xxhdpi")
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+class SignInFlowTest {
+    private val compose = createAndroidComposeRule<ComponentActivity>()
+
+    @get:Rule
+    val rules: RuleChain = RuleChain.outerRule(EmptyActivity).around(compose)
+
+    private val server = MockWebServer()
+    private val asked = CopyOnWriteArrayList<String>()
+    private val keychain = InMemoryKeychain()
+    private val defaults = InMemoryUserDefaults()
+
+    @Volatile
+    private var acknowledged = false
+
+    @Volatile
+    private var asksForCode = false
+
+    @Volatile
+    private var lookupFails = false
+
+    @Before
+    fun start() {
+        LocaleFormats.current = IcuFormats
+        // As in a debug build: a server without a certificate is allowed.
+        Bundle.main = Bundle(bundleIdentifier = "dev.healthlog.android.debug", isDebug = true)
+        server.dispatcher = object : Dispatcher() {
+            override fun dispatch(request: RecordedRequest): MockResponse {
+                asked += "${request.method} ${request.url.encodedPath}"
+                return answer(request)
+            }
+        }
+        server.start()
+    }
+
+    @After
+    fun stop() {
+        server.close()
+        Bundle.main = Bundle()
+    }
+
+    private fun json(status: Int, body: String) = MockResponse.Builder().code(status).setHeader("Content-Type", "application/json").body(body).build()
+    private fun data(json: String) = json(200, """{"data":$json,"error":null}""")
+    private fun refusal(status: Int, message: String) = json(status, """{"data":null,"error":"$message"}""")
+
+    private val session = """{"token":"bearer-1","refreshToken":"refresh-1","user":{"id":"user-1","username":"anna","displayName":"Anna"}}"""
+
+    private fun answer(request: RecordedRequest): MockResponse = when (request.url.encodedPath) {
+        "/api/auth/registration-status" -> data("""{"registrationEnabled":false}""")
+        "/api/auth/oidc/status" -> data("""{"enabled":false}""")
+        "/api/auth/login" -> when {
+            "correct horse" !in request.body?.utf8().orEmpty() -> refusal(401, "Invalid credentials")
+            asksForCode -> json(200, """{"data":null,"error":null,"meta":{"mfaRequired":true,"mfaTicket":"ticket-1","methods":["totp","recovery"]}}""")
+            else -> data(session)
+        }
+        "/api/auth/mfa/verify" -> if ("123456" in request.body?.utf8().orEmpty()) data(session) else refusal(401, "Invalid code")
+        "/api/auth/me" -> if (lookupFails) {
+            refusal(422, "down")
+        } else {
+            data("""{"id":"user-1","onboardingTourCompleted":true,"disclaimerAcknowledgedAt":${if (acknowledged) "\"2026-08-20T10:00:00.000Z\"" else "null"}}""")
+        }
+        "/api/onboarding/disclaimer" -> {
+            acknowledged = true
+            data("""{"acknowledgedVersion":"2026-06-18"}""")
+        }
+        "/api/version" -> data("""{"version":"1.50.2","features":[]}""")
+        "/api/user/profile" -> data("""{"username":"anna","displayName":"Anna"}""")
+        "/api/medications", "/api/medications/intake" -> data("[]")
+        else -> MockResponse.Builder().code(404).build()
+    }
+
+    private fun container(): AppContainer {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        return AppContainer(
+            environment = AppEnvironment.resolve(keychain),
+            keychain = keychain,
+            defaults = defaults,
+            networkPathMonitor = { it(true) },
+            openOutboxStore = { OutboxStore.makeInMemory(context, PlainOutboxPayloads()) },
+            openCache = { SWRCache.makeInMemory(context) },
+            webAuthenticationDriver = null,
+        )
+    }
+
+    private fun open(): AppContainer {
+        val container = container()
+        container.activateStoredSession()
+        compose.setContent { HLEnvironment { RootView(container) } }
+        return container
+    }
+
+    private fun waitFor(tag: String) = try {
+        compose.waitUntil(tag, 20_000) { compose.onAllNodesWithTag(tag).fetchSemanticsNodes().isNotEmpty() }
+    } catch (error: ComposeTimeoutException) {
+        throw AssertionError("$tag never came; asked $asked", error)
+    }
+
+    private fun tap(tag: String) {
+        waitFor(tag)
+        compose.onNodeWithTag(tag).performClick()
+    }
+
+    private fun type(label: String, text: String) = compose.onNode(hasSetTextAction() and hasContentDescription(label)).performTextInput(text)
+
+    private fun enterAddress() {
+        tap("onboarding.welcome.cta")
+        waitFor("onboarding.serverCustom")
+        compose.onNodeWithTag("onboarding.serverCustom").performTextInput("http://${server.hostName}:${server.port}")
+        tap("onboarding.serverURLContinue")
+        waitFor("onboarding.trustboundary.confirm")
+        assertNull("nothing is stored before the host was confirmed", keychain.getString(KeychainKey.serverURL))
+        tap("onboarding.trustboundary.confirm")
+        waitFor("onboarding.passwordLoginCTA")
+    }
+
+    @Test
+    fun `from the welcome into the app and out again`() {
+        val container = open()
+        enterAddress()
+        type("Email", "anna@example.org")
+        type("Password", "wrong")
+        tap("onboarding.passwordLoginCTA")
+        waitFor("onboarding.auth.errorBanner")
+
+        // The next letter takes the refusal away.
+        type("Password", "correct horse")
+        compose.waitUntil(5_000) { compose.onAllNodesWithTag("onboarding.auth.errorBanner").fetchSemanticsNodes().isEmpty() }
+        compose.onNodeWithTag("onboarding.passwordLoginCTA").performScrollTo()
+        tap("onboarding.passwordLoginCTA")
+
+        // The medical notice stands before the app, with its sources behind it.
+        waitFor("disclaimer.ack.confirm")
+        // Up past the button that lies over the foot of the page.
+        repeat(5) { compose.onNode(hasScrollAction()).performTouchInput { swipeUp(startY = centerY, endY = top) } }
+        compose.onNodeWithTag("disclaimer.ack.sourcesLink").performClick()
+        waitFor("sources.hub")
+        tap("BackButton")
+        tap("disclaimer.ack.confirm")
+        waitFor("house")
+        assertTrue("$asked", "POST /api/onboarding/disclaimer" in asked)
+
+        // The medications come from the server without anybody asking for the page.
+        compose.waitUntil("$asked", 20_000) { "GET /api/medications" in asked }
+
+        // Each tab keeps its place; a second tap leads back to its root.
+        tap("ellipsis")
+        tap("more.toolbar.gear")
+        tap("settings.hub.account")
+        waitFor("more.row.sign_out")
+        tap("sparkles")
+        waitFor("webArea.open")
+        tap("insights.bloodPressure")
+        tap("BackButton")
+        waitFor("webArea.open")
+        tap("ellipsis")
+        waitFor("more.row.sign_out")
+        tap("ellipsis")
+        waitFor("more.toolbar.gear")
+
+        // The entry in the middle is no place: the picker opens, the tab stays.
+        tap("plus.circle")
+        tap("capture.picker.row.medication")
+        waitFor("meds.empty.addMedication")
+        tap("hl.sheet.close")
+        assertEquals(AppRouter.TabIdentifier.more, container.appRouter.selectedTab)
+
+        // The medications with their form, from the server's empty list.
+        tap("pills")
+        waitFor("medications.empty")
+        tap("medications.header.addButton")
+        waitFor("hl.sheet.confirm")
+        tap("hl.sheet.close")
+        waitFor("medications.empty")
+
+        tap("ellipsis")
+        tap("more.toolbar.gear")
+        tap("settings.hub.account")
+        tap("more.row.sign_out")
+        tap("logout.confirm.signOut")
+        waitFor("onboarding.welcome.cta")
+        assertEquals(AuthStore.Phase.Unauthenticated, container.authStore.phase)
+        assertNull(keychain.getString(KeychainKey.authToken))
+        assertNull(keychain.getString(KeychainKey.refreshToken))
+        assertEquals(AppRouter.TabIdentifier.home, container.appRouter.selectedTab)
+        assertTrue(container.appRouter.morePath.isEmpty())
+    }
+
+    @Test
+    fun `with a second factor, a wrong code first`() {
+        asksForCode = true
+        acknowledged = true
+        val container = open()
+        enterAddress()
+        type("Email", "anna@example.org")
+        type("Password", "correct horse")
+        tap("onboarding.passwordLoginCTA")
+        waitFor("mfa.codeField")
+        // Six digits go out on their own, and a wrong code leaves the field empty for the next.
+        compose.onNodeWithTag("mfa.codeField").performTextInput("000000")
+        waitFor("mfa.error")
+        compose.waitUntil("the field is empty again", 5_000) {
+            compose.onAllNodes(hasTestTag("mfa.codeField") and hasText("000000")).fetchSemanticsNodes().isEmpty()
+        }
+        compose.onNodeWithTag("mfa.codeField").performTextInput("123456")
+        waitFor("house")
+        assertTrue(container.authStore.phase is AuthStore.Phase.Authenticated)
+        assertEquals("bearer-1", keychain.getString(KeychainKey.authToken))
+    }
+
+    @Test
+    fun `a stored session opens the app without a sign-in`() {
+        acknowledged = true
+        for ((key, value) in listOf(
+            KeychainKey.serverURL to "http://${server.hostName}:${server.port}", KeychainKey.authToken to "bearer-1",
+            KeychainKey.refreshToken to "refresh-1", KeychainKey.userID to "user-1",
+        )) keychain.setString(value, key)
+        open()
+        waitFor("house")
+        assertTrue(compose.onAllNodesWithTag("onboarding.welcome.cta").fetchSemanticsNodes().isEmpty())
+    }
+
+    @Test
+    fun `when nobody says whether the setup is done, the app asks again`() {
+        lookupFails = true
+        acknowledged = true
+        open()
+        enterAddress()
+        type("Email", "anna@example.org")
+        type("Password", "correct horse")
+        tap("onboarding.passwordLoginCTA")
+        waitFor("onboarding.route.retry")
+        lookupFails = false
+        tap("onboarding.route.retry")
+        waitFor("house")
+    }
+
+    /** An empty activity to draw in, so the test needs no manifest of its own. */
+    private object EmptyActivity : ExternalResource() {
+        override fun before() {
+            val application = ApplicationProvider.getApplicationContext<Application>()
+            shadowOf(application.packageManager).addOrUpdateActivity(
+                ActivityInfo().apply {
+                    packageName = application.packageName
+                    name = ComponentName(application, ComponentActivity::class.java).className
+                    theme = android.R.style.Theme_Material_Light_NoActionBar
+                },
+            )
+        }
+    }
+}

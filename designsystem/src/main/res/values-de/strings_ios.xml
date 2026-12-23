@@ -172,7 +172,7 @@
     <string name="t_apple_health_data_types_d0f7">Apple-Health-Datentypen</string>
     <string name="t_apple_health_not_connected_ee1d">Apple Health nicht verbunden</string>
     <string name="t_apple_health_not_connected_healthlog_can_e739">Apple Health nicht verbunden. HealthLog kann deine Apple-Health-Daten nicht abrufen. Tippen zum Verbinden.</string>
-    <string name="t_apple_health_withings_whoop_oura_805a">Apple Health, Withings, WHOOP, Oura</string>
+    <string name="t_apple_health_withings_whoop_oura_805a">Health Connect, Withings, WHOOP, Oura</string>
     <string name="t_apple_intelligence_is_off_75af">Apple Intelligence ist aus</string>
     <string name="t_apple_is_downloading_the_on_device_model_dfb9">Apple lädt das On-Device-Modell gerade. Sobald es bereit ist, kann der Coach antworten.</string>
     <string name="t_apple_is_preparing_the_on_device_model_i_aec0">Apple bereitet das geräteinterne Modell vor. Es wird verfügbar, sobald der Download abgeschlossen ist.</string>
@@ -1655,7 +1655,7 @@
     <string name="t_workout_strain_9522">Trainingsbelastung</string>
     <string name="t_workouts_f6de">Trainings</string>
     <string name="t_workouts_appear_here_as_soon_as_apple_wa_7583">Sobald die Apple Watch oder Withings ein Training überträgt, taucht es hier auf.</string>
-    <string name="t_workouts_from_apple_health_75b0">Trainings aus Apple Health</string>
+    <string name="t_workouts_from_apple_health_75b0">Trainings aus Health Connect</string>
     <string name="t_wrist_temp_924c">HG-Temperatur</string>
     <string name="t_wrist_temperature_304e">Handgelenktemperatur</string>
     <string name="t_write_only_f55e">Nur schreiben</string>
@@ -1842,13 +1842,14 @@
     <string name="anamnesis_value_smoking_status_former">Früher geraucht</string>
     <string name="anamnesis_value_smoking_status_never">Nie geraucht</string>
     <string name="anamnesis_value_unknown">Unbekannter Wert</string>
+    <string name="android_area_web_title">In der Android-App noch nicht dabei</string>
     <string name="applock_prompt_fallback">Geräte-Code</string>
     <string name="applock_prompt_reason">HealthLog freischalten</string>
     <string name="appstore_disclaimer_card_subtitle">Bitte vor der Nutzung lesen.</string>
     <string name="appstore_disclaimer_card_title">Kein medizinisches Hilfsmittel</string>
     <string name="appstore_disclaimer_consult_doctor">Triff keine gesundheitlichen Entscheidungen allein auf Basis dieser App. Bei Beschwerden oder Fragen zu deinen Werten wende dich an eine Ärztin oder einen Arzt.</string>
     <string name="appstore_disclaimer_footer">Im Notfall wähle den lokalen Notruf.</string>
-    <string name="appstore_disclaimer_methodology">Trends, Insights und Coach-Antworten basieren auf deinen erfassten und aus Apple Health gelesenen Werten. Sie sind beschreibende Zusammenfassungen (keine ärztliche Beurteilung) und können durch Mess- oder Eingabefehler ungenau sein.</string>
+    <string name="appstore_disclaimer_methodology">Trends, Insights und Coach-Antworten basieren auf deinen erfassten und aus Health Connect gelesenen Werten. Sie sind beschreibende Zusammenfassungen (keine ärztliche Beurteilung) und können durch Mess- oder Eingabefehler ungenau sein.</string>
     <string name="appstore_disclaimer_not_for_diagnosis">HealthLog ist nicht für die Diagnose, Behandlung oder Vorbeugung von Krankheiten bestimmt. Die App ersetzt keine medizinische Untersuchung.</string>
     <string name="async_list_error_retry">Erneut versuchen</string>
     <string name="async_list_error_subtitle">Beim Laden ist etwas schiefgelaufen. Prüfe deine Verbindung und versuche es erneut.</string>
@@ -6034,7 +6035,7 @@
     <string name="series_status_planned">Nicht begonnen</string>
     <string name="series_untitled">Behandlungsserie</string>
     <string name="t_series_validuntil_2582">Gültig bis %1$s</string>
-    <string name="server_accessheaders_footer">Gehen nur an deinen HealthLog-Server und liegen im Schlüsselbund dieses Geräts. Die Anmeldung im Browser (SSO, Passkeys) kann sie nicht mitschicken, dafür muss dein Proxy den Browser selbst durchlassen.</string>
+    <string name="server_accessheaders_footer">Gehen nur an deinen HealthLog-Server und liegen verschlüsselt auf diesem Gerät. Die Anmeldung im Browser (SSO, Passkeys) kann sie nicht mitschicken, dafür muss dein Proxy den Browser selbst durchlassen.</string>
     <string name="session_ended_notification_body">Deine Sitzung ist abgelaufen. Bis du dich erneut anmeldest, kommen keine Erinnerungen.</string>
     <string name="session_ended_notification_title">Du wurdest abgemeldet</string>
     <string name="session_ending_action">Erneut anmelden</string>
@@ -6888,7 +6889,7 @@
     <string name="sources_method_mentalhealth">PHQ-9, GAD-7, WHO-5 und der Sleep Condition Indicator sind veröffentlichte Screening-Instrumente; HealthLog nutzt ihre Originalfragen und die Grenzwerte aus den unten genannten Validierungsstudien (PHQ-9/GAD-7-Bänder 5/10/15/20, WHO-5 ≤ 50, SCI ≤ 16). Ein Screening-Wert ist keine Diagnose. Die kann nur qualifiziertes Fachpersonal stellen.</string>
     <string name="sources_method_metricexplainer">Die kurze Erklärung auf jeder Metrik-Seite beschreibt, was der Wert ist und wie ein typischer Erwachsenen-Bereich aussieht. Die typischen Bereiche stammen aus den Referenzen unten; die individuelle Streuung ist groß, und dein eigener Ausgangswert zählt mehr als eine Bevölkerungszahl.</string>
     <string name="sources_method_mood">Stimmungskarten vergleichen deine durchschnittliche Stimmung an Tagen mit und ohne einen Tag oder Faktor, aus deinen eigenen Einträgen. Das sind Zusammenhänge, keine Ursachen, und es kommt keine klinische Skala zum Einsatz.</string>
-    <string name="sources_method_nutrition">Tägliche Nährstoffziele sind die EFSA-Referenzwerte für Erwachsene (Population Reference Intake, Adequate Intake oder Upper Level, wie beschriftet). Die Zufuhrdaten kommen aus Apple Health.</string>
+    <string name="sources_method_nutrition">Tägliche Nährstoffziele sind die EFSA-Referenzwerte für Erwachsene (Population Reference Intake, Adequate Intake oder Upper Level, wie beschriftet). Die Zufuhrdaten kommen aus Health Connect.</string>
     <string name="sources_method_personalrecords">Das Vergleichsband setzt deinen Bestwert gegen einen Bevölkerungsmittelwert ± eine Standardabweichung aus den unten genannten Erhebungen und Tabellen. Es beantwortet „ist das typisch?“, nicht „ist das gesund?“.</string>
     <string name="sources_method_pulsepressuremap">Der Pulsdruck ist der Abstand zwischen oberem und unterem Wert, in Ruhe typisch um 40 mmHg. Der mittlere arterielle Druck, kurz Mitteldruck, ist der untere Wert plus ein Drittel des Pulsdrucks, also der Druck, der im Mittel an deinen Organen ankommt, meist etwa 70 bis 100 mmHg. Beide Werte sind aus deiner letzten Messung abgeleitet, nicht gemessen. Die typischen Zahlen sind Lehrbuchwerte und eignen sich als Gesprächsanlass mit deiner Ärztin oder deinem Arzt.</string>
     <string name="sources_method_rangebands">Das Zielband einer Kachel ist entweder ein Bereich, den du selbst gesetzt hast, ein Bereich aus deinem eigenen Laborbefund oder ein allgemeines Erwachsenen-Referenzband aus den hier genannten Leitlinien. „Tage im Bereich“ zählt deine Messwerte innerhalb dieses Bandes. Farbe ist nur eine Lesehilfe: ein Wert außerhalb ist eine Information, kein Alarm.</string>

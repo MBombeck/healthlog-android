@@ -14,7 +14,7 @@ dependencies {
     implementation(project(":data"))
     implementation(project(":designsystem"))
     implementation(libs.lifecycle.runtime.compose)
-    implementation(libs.navigation3.runtime)
+    implementation(libs.activity.compose)
 
     testImplementation(project(":testing"))
 }

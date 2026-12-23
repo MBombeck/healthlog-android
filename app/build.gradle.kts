@@ -17,6 +17,7 @@ android {
         targetSdk = 36
         versionCode = 1
         versionName = "0.1.0"
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
     buildTypes {
@@ -83,9 +84,16 @@ dependencies {
     implementation(project(":feature:medications"))
     implementation(project(":feature:charts"))
     implementation(project(":feature:signin"))
+    implementation(project(":feature:settings"))
     implementation(libs.activity.compose)
-    implementation(libs.navigation3.ui)
-    implementation(libs.lifecycle.viewmodel.navigation3)
+    implementation(libs.lifecycle.runtime.compose)
 
     testImplementation(project(":testing"))
+    testImplementation(libs.okhttp.mockwebserver)
+
+    // Against a real server, see .github/workflows/server.yml.
+    androidTestImplementation(platform(libs.compose.bom))
+    androidTestImplementation(libs.compose.ui.test.junit4)
+    androidTestImplementation(libs.androidx.test.runner)
+    androidTestImplementation(libs.androidx.test.ext.junit)
 }

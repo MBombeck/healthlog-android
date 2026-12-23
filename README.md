@@ -14,7 +14,7 @@ The Swift files of the [iOS app](https://github.com/MBombeck/healthlog-iOS) are 
 | `:data` | network, cache, outbox, repositories, stores |
 | `:designsystem` | every building block, drawn on Compose Foundation |
 | `:platform` | Keystore, browser sign-in, background work, Health Connect, widgets |
-| `:feature:medications`, `:feature:charts`, `:feature:signin` | the screens |
+| `:feature:medications`, `:feature:charts`, `:feature:signin`, `:feature:settings` | the screens |
 | `:app` | puts them together |
 | `:testing` | captures, guards and the worked examples of the rulebook; not part of the app |
 
@@ -40,6 +40,8 @@ Every pull request builds the app, runs the tests on the JVM and keeps the captu
 | `port/examples.py --check` | the rulebook shows code that is not the compiled code |
 
 The checks against the iOS source need a copy of it. Locally: `git clone https://github.com/MBombeck/healthlog-iOS`, check out the commit in `port/ios-ref`, then `python3 port/portmap.py --ios <folder> check`.
+
+By hand, before a release and after a change to the sign-in or the network: the workflow "Real server" installs the app on an emulator and walks from the first account to the second sign-in against the published server image.
 
 ## Licence
 

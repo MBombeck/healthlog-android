@@ -1,0 +1,107 @@
+package dev.healthlog.android.screens.settings
+
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.platform.testTag
+import dev.healthlog.android.designsystem.HLForm
+import dev.healthlog.android.designsystem.HLNavigationPage
+import dev.healthlog.android.designsystem.HLSectionHeader
+import dev.healthlog.android.designsystem.HLSettingsActionRow
+import dev.healthlog.android.designsystem.HLTabHeader
+import dev.healthlog.android.designsystem.HLTabHeaderAction
+import dev.healthlog.android.designsystem.HLTabHeaderActions
+import dev.healthlog.android.designsystem.Section
+import dev.healthlog.android.designsystem.localizedString
+import dev.healthlog.android.models.ModuleKey
+import dev.healthlog.android.models.ServerFeatureKey
+import dev.healthlog.android.models.ServerFeatureKeys
+import dev.healthlog.android.services.ServerVersionInfo
+import dev.healthlog.android.services.isAtLeast
+import dev.healthlog.android.stores.AppContainer
+import dev.healthlog.android.stores.MoreRoute
+import dev.healthlog.android.stores.SettingsRoute
+import dev.healthlog.android.util.KnownServerVersion
+import dev.healthlog.android.util.observed
+
+/** The More tab: every area behind one row, the share sign and the settings beside the title. */
+@Composable
+fun MoreScreen(container: AppContainer) = HLNavigationPage(onBack = null) {
+    val openURL = LocalUriHandler.current
+    val server = container.configuredServer
+    HLForm {
+        HLTabHeader(localizedString(MoreScreen.Layout.navigationTitle), actions = barActions(container) { openURL.open(it, server) })
+        Section(header = { HLSectionHeader(localizedString(MoreScreen.Layout.clinicalSectionTitle)) }) { ClinicalSectionRows(container) }
+        Section(header = { HLSectionHeader(localizedString(MoreScreen.Layout.recordsSectionTitle)) }) {
+            if (MoreScreen.isTimelineAvailable(serverVersion = KnownServerVersion.observed.value)) {
+                MoreRow(MoreScreen.Layout.timelineRow) { openURL.open(WebArea.timeline, server) }
+            }
+            if (container.moduleGate.isEnabled(ModuleKey.achievements)) {
+                MoreRow(MoreScreen.Layout.achievementsRow) { openURL.open(WebArea.achievements, server) }
+            }
+            if (container.moduleGate.isEnabled(ModuleKey.workouts)) {
+                MoreRow(MoreScreen.Layout.workoutsRow) { openURL.open(WebArea.workouts, server) }
+            }
+            MoreRow(MoreScreen.Layout.measurementsRow) { openURL.open(WebArea.measurements, server) }
+        }
+    }
+}
+
+/** The share sign while the module of the doctor's report is on, and the gear. */
+@Composable
+private fun barActions(container: AppContainer, open: (WebArea) -> Unit): HLTabHeaderActions {
+    val items = mutableListOf<HLTabHeaderAction>()
+    if (container.moduleGate.isEnabled(ModuleKey.doctorReport)) {
+        items += HLTabHeaderAction.button(
+            HLTabHeaderAction.Role.share, HLTabHeaderAction.shareSymbol, localizedString(MoreScreen.Layout.shareToolbarAccessibilityLabel),
+            MoreScreen.Layout.shareToolbarAccessibilityIdentifier,
+        ) { open(WebArea.shareWithDoctor) }
+    }
+    items += HLTabHeaderAction.button(
+        HLTabHeaderAction.Role.more, "gearshape", localizedString(MoreScreen.Layout.gearToolbarAccessibilityLabel),
+        MoreScreen.Layout.gearToolbarAccessibilityIdentifier,
+    ) { container.appRouter.morePath += SettingsRoute.root }
+    return HLTabHeaderActions(items)
+}
+
+/** Swift: `clinicalSectionRows` in `MoreScreen+ClinicalSection.swift`, with the order and the gates of iOS. */
+@Composable
+private fun ClinicalSectionRows(container: AppContainer) {
+    val openURL = LocalUriHandler.current
+    val server = container.configuredServer
+    val gate = container.moduleGate
+    MoreRow(MoreScreen.Layout.aboutMeRow) { openURL.open(WebArea.profile, server) }
+    if (gate.isEnabled(ModuleKey.labs)) MoreRow(MoreScreen.Layout.labsRow) { openURL.open(WebArea.labs, server) }
+    if (MoreScreen.isImagingAvailable(gate.modules, featureKeys = ServerFeatureKeys.observed.value)) {
+        MoreRow(MoreScreen.Layout.imagingRow) { openURL.open(WebArea.imaging, server) }
+    }
+    if (gate.isEnabled(ModuleKey.illness)) MoreRow(MoreScreen.Layout.illnessRow) { openURL.open(WebArea.illness, server) }
+    // Off until the server says on.
+    if (gate.modules?.get(ModuleKey.seizures.wireKey) == true) MoreRow(MoreScreen.Layout.seizuresRow) { openURL.open(WebArea.seizures, server) }
+    if (gate.isEnabled(ModuleKey.inboundDocuments)) MoreRow(MoreScreen.Layout.documentsRow) { openURL.open(WebArea.documents, server) }
+    if (gate.isEnabled(ModuleKey.nutrients)) MoreRow(MoreScreen.Layout.nutritionRow) { openURL.open(WebArea.nutrients, server) }
+    if (gate.isEnabled(ModuleKey.environment)) MoreRow(MoreScreen.Layout.environmentRow) { openURL.open(WebArea.environment, server) }
+    if (gate.isEnabled(ModuleKey.mentalHealth)) MoreRow(MoreScreen.Layout.mentalWellbeingRow) { openURL.open(WebArea.mentalWellbeing, server) }
+    MoreRow(MoreScreen.Layout.vorsorgeRow) { openURL.open(WebArea.checkups, server) }
+    MoreRow(MoreScreen.Layout.medicalSourcesRow, HLSettingsActionRow.Presents.push) { container.appRouter.morePath += MoreRoute.medicalSources }
+}
+
+/** A row leaves the app while its area is not in it, and says so with its sign. */
+@Composable
+private fun MoreRow(row: MoreScreen.Layout.Row, presents: HLSettingsActionRow.Presents = HLSettingsActionRow.Presents.external, action: () -> Unit) =
+    HLSettingsActionRow(
+        localizedString(row.title), presents, Modifier.testTag(row.accessibilityIdentifier), icon = row.icon, subtitle = row.subtitle?.let { localizedString(it) },
+        action = action,
+    )
+
+/** From `TimelineRepository.swift`: an unknown version counts as new enough. */
+@Suppress("UnusedReceiverParameter")
+internal fun MoreScreen.isTimelineAvailable(serverVersion: String?): Boolean = serverVersion == null || ServerVersionInfo(serverVersion).isAtLeast("1.42.0")
+
+/** From `ImagingExam.swift`: the server names the area, and the module is not off. */
+@Suppress("UnusedReceiverParameter")
+internal fun MoreScreen.isImagingAvailable(modules: Map<String, Boolean>?, featureKeys: String?): Boolean =
+    ServerFeatureKeys.isOpen(ServerFeatureKey.recordsImaging, stored = featureKeys) && modules?.get(ModuleKey.imaging.wireKey) != false
+
+// omitted: listsRow: a wide window moves rows into its side bar, there is none here
+// omitted: serverVersion: read in place

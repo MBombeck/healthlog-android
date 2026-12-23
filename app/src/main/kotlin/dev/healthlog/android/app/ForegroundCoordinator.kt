@@ -1,0 +1,45 @@
+package dev.healthlog.android.app
+
+import dev.healthlog.android.stores.AppContainer
+import dev.healthlog.android.stores.AuthStore
+import dev.healthlog.android.stores.foregroundDrainOutboxIfReachable
+import dev.healthlog.android.stores.foregroundNetworkRevalidate
+import dev.healthlog.android.stores.startMedicationFreshnessCheck
+import dev.healthlog.android.stores.sweepSWRCacheOnForeground
+import dev.healthlog.android.util.Task
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.cancelAndJoin
+import kotlinx.coroutines.launch
+
+/**
+ * What happens each time the app comes back to the front, in one pass. A new
+ * pass ends the one before, and so does a change of the account. The members of
+ * iOS that belong to areas this app does not have yet are left out; each comes
+ * with its package.
+ */
+class ForegroundCoordinator(private val container: AppContainer) {
+    private var pass: Job? = null
+
+    fun begin() {
+        val previous = pass
+        pass = Task {
+            previous?.cancelAndJoin()
+            val authenticated = container.authStore.phase is AuthStore.Phase.Authenticated
+            if (authenticated) {
+                launch {
+                    container.startMedicationFreshnessCheck()
+                    container.medicationsStore.loadOnForeground()
+                }
+                launch { container.foregroundNetworkRevalidate(authenticated = true) }
+                launch { container.foregroundDrainOutboxIfReachable() }
+            }
+            container.sweepSWRCacheOnForeground()
+        }
+    }
+
+    /** The account changed: what a pass of the old one still brings is too late. */
+    fun retire() {
+        pass?.cancel()
+        pass = null
+    }
+}

@@ -110,6 +110,10 @@ class HLTabHeaderAction private constructor(
         fun edit(identifier: String? = null, action: () -> Unit) =
             HLTabHeaderAction(Role.more, "pencil", { HLControlWord.edit.text }, identifier, false, Kind.Button(action))
 
+        /** Any other button of a page, for example the way to the settings. */
+        fun button(role: Role, systemImage: String, label: String, identifier: String? = null, action: () -> Unit) =
+            HLTabHeaderAction(role, systemImage, { label }, identifier, false, Kind.Button(action))
+
         /** A new entry of one of several kinds. */
         fun addMenu(label: String, identifier: String? = null, menu: MenuContent.() -> Unit) =
             HLTabHeaderAction(Role.add, "plus", { label }, identifier, false, Kind.Menu(menu))

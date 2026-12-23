@@ -1,0 +1,220 @@
+package dev.healthlog.android.app
+
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.platform.testTag
+import dev.healthlog.android.designsystem.HLSettingsActionRow
+import dev.healthlog.android.designsystem.HLUndoToastSlot
+import dev.healthlog.android.designsystem.LocalScrollsToTop
+import dev.healthlog.android.designsystem.NavigationStack
+import dev.healthlog.android.designsystem.OnChange
+import dev.healthlog.android.designsystem.ReachabilityBanner
+import dev.healthlog.android.designsystem.Sheet
+import dev.healthlog.android.designsystem.Tab
+import dev.healthlog.android.designsystem.TabPages
+import dev.healthlog.android.designsystem.TabView
+import dev.healthlog.android.designsystem.localizedString
+import dev.healthlog.android.designsystem.pop
+import dev.healthlog.android.designsystem.rememberPageStore
+import dev.healthlog.android.models.MetricKind
+import dev.healthlog.android.models.ModuleKey
+import dev.healthlog.android.screens.capture.CapturePickerSheet
+import dev.healthlog.android.screens.insights.InsightsMetricRoutes
+import dev.healthlog.android.screens.insights.InsightsMetricScreen
+import dev.healthlog.android.screens.insights.InsightsMetricScreenState
+import dev.healthlog.android.screens.insights.InsightsMetricServices
+import dev.healthlog.android.screens.medications.MedicationIntakeForm
+import dev.healthlog.android.screens.medications.MedicationsDestinations
+import dev.healthlog.android.screens.medications.MedicationsScreen
+import dev.healthlog.android.screens.settings.HlMoreDestinations
+import dev.healthlog.android.screens.settings.MoreScreen
+import dev.healthlog.android.screens.settings.WebArea
+import dev.healthlog.android.screens.settings.WebAreaScreen
+import dev.healthlog.android.screens.settings.open
+import dev.healthlog.android.services.ServerVersionInfo
+import dev.healthlog.android.services.isAtLeast
+import dev.healthlog.android.stores.AppContainer
+import dev.healthlog.android.stores.AppRouter
+import dev.healthlog.android.stores.AppRouter.TabIdentifier
+import dev.healthlog.android.stores.UndoCoordinator
+import dev.healthlog.android.util.KnownServerVersion
+import dev.healthlog.android.util.Task
+import dev.healthlog.android.util.observed
+import kotlin.math.roundToInt
+import kotlinx.coroutines.flow.MutableSharedFlow
+
+object AuthenticatedShell {
+    /** The bar as values. [isAction] is no place to be: a tap opens the picker. */
+    data class TabDescriptor(val id: TabIdentifier, val titleKey: String, val systemImage: String, val isAction: Boolean)
+
+    /** The entry in the middle, where a thumb reaches it best. */
+    val tabDescriptors: List<TabDescriptor> = listOf(
+        TabDescriptor(TabIdentifier.home, "Home", "house", isAction = false),
+        TabDescriptor(TabIdentifier.meds, "Meds", "pills", isAction = false),
+        TabDescriptor(TabIdentifier.measure, "Log", "plus.circle", isAction = true),
+        TabDescriptor(TabIdentifier.insights, "Insights", "sparkles", isAction = false),
+        TabDescriptor(TabIdentifier.more, "More", "ellipsis", isAction = false),
+    )
+
+    /** The medications go with their module, and nobody stays on a tab that is gone. */
+    fun tabs(medicationsTab: Boolean): List<TabDescriptor> = tabDescriptors.filter { it.id != TabIdentifier.meds || medicationsTab }
+
+    fun displayedTab(selected: TabIdentifier, medicationsTab: Boolean): TabIdentifier =
+        if (selected == TabIdentifier.measure || selected == TabIdentifier.meds && !medicationsTab) TabIdentifier.home else selected
+}
+
+/** The `@State` of `AuthenticatedShell`. */
+private class AuthenticatedShellState(private val container: AppContainer) {
+    val router: AppRouter get() = container.appRouter
+    var showCapturePicker by mutableStateOf(false)
+    var showIntakeForm by mutableStateOf(false)
+
+    /** Chosen in the picker, done once the picker is on its way out. */
+    var pendingCaptureAction: CapturePickerSheet.CaptureAction? = null
+
+    /** A tap on the tab in front whose stack is at its root. */
+    val scrollsToTop = MutableSharedFlow<Unit>(extraBufferCapacity = 1)
+
+    fun select(tab: TabIdentifier, displayed: TabIdentifier) {
+        if (tab == TabIdentifier.measure) {
+            showCapturePicker = true
+            return
+        }
+        if (tab == displayed) {
+            val path = path(tab)
+            if (path.isEmpty()) scrollsToTop.tryEmit(Unit) else path.clear()
+        }
+        router.selectedTab = tab
+    }
+
+    private fun path(tab: TabIdentifier) = when (tab) {
+        TabIdentifier.home, TabIdentifier.measure -> router.homePath
+        TabIdentifier.meds -> router.medsPath
+        TabIdentifier.insights -> router.insightsPath
+        TabIdentifier.more -> router.morePath
+    }
+}
+
+/** The app behind the sign-in: five tabs, each with a stack of its own, and what lies over all of them. */
+@Composable
+fun AuthenticatedShell(container: AppContainer) {
+    val shell = remember(container) { AuthenticatedShellState(container) }
+    val medicationsTab = container.moduleGate.isEnabled(ModuleKey.medications)
+    val tabs = AuthenticatedShell.tabs(medicationsTab)
+    val selection = AuthenticatedShell.displayedTab(shell.router.selectedTab, medicationsTab)
+    Box(Modifier.fillMaxSize()) {
+        TabView(
+            tabs.map { tab ->
+                val title = localizedString(tab.titleKey)
+                // "Log" says what it does.
+                Tab(title, tab.systemImage, tab.id, if (tab.isAction) localizedString("Add measurement") else title)
+            },
+            selection,
+            onSelect = { shell.select(it, displayed = selection) },
+        ) {
+            CompositionLocalProvider(LocalScrollsToTop provides shell.scrollsToTop) {
+                TabPages(TabIdentifier.entries, selection) { tab -> TabContent(tab, container) }
+            }
+            UndoSlot(container.undoCoordinator)
+        }
+        ReachabilityBanner(container.backendAvailability.isOnline, Modifier.align(Alignment.TopCenter).statusBarsPadding())
+    }
+    CapturePicker(shell, container)
+}
+
+@Composable
+private fun TabContent(tab: TabIdentifier, container: AppContainer) {
+    val router = container.appRouter
+    val server = container.configuredServer
+    val none: @Composable (Any) -> Unit = { error("no page for $it") }
+    when (tab) {
+        TabIdentifier.home, TabIdentifier.measure ->
+            NavigationStack(router.homePath, root = { WebAreaScreen(localizedString("Home"), "house", WebArea.home, server) }, destination = none)
+        TabIdentifier.meds ->
+            NavigationStack(router.medsPath, root = { MedicationsScreen(container) }, destination = { MedicationsDestinations(it, container) })
+        TabIdentifier.insights ->
+            NavigationStack(
+                router.insightsPath,
+                root = {
+                    // On iOS the page of a metric stands in the pager of the tab; until that is here a row leads to the one that is.
+                    WebAreaScreen(localizedString("Insights"), "sparkles", WebArea.insights, server) {
+                        HLSettingsActionRow(localizedString("Blood pressure"), HLSettingsActionRow.Presents.push, Modifier.testTag("insights.bloodPressure")) {
+                            router.insightsPath += MetricKind.bloodPressure
+                        }
+                    }
+                },
+                destination = { MetricPage(it as MetricKind, container) },
+            )
+        TabIdentifier.more -> NavigationStack(router.morePath, root = { MoreScreen(container) }, destination = { HlMoreDestinations(it, container) })
+    }
+}
+
+@Composable
+private fun MetricPage(kind: MetricKind, container: AppContainer) {
+    val path = container.appRouter.insightsPath
+    val state = rememberPageStore("metric") { InsightsMetricScreenState(kind, container.makeChartDetailStore(kind), InsightsMetricServices(container)) }
+    InsightsMetricScreen(state, InsightsMetricRoutes(onBack = { path.pop() }))
+}
+
+/** Over the pages and under the sheets, above the bar. */
+@Composable
+private fun UndoSlot(undo: UndoCoordinator) = HLUndoToastSlot(
+    undo.current,
+    message = { it.message },
+    ttlSeconds = { it.ttl.roundToInt() },
+    onUndo = { Task { undo.performUndo() } },
+    onDismiss = { undo.dismiss(UndoCoordinator.DismissReason.userDismissed) },
+)
+
+/** From `AuthenticatedShell+Capture.swift`. What this app cannot take in yet opens in the browser. */
+@Composable
+private fun CapturePicker(shell: AuthenticatedShellState, container: AppContainer) {
+    val openURL = LocalUriHandler.current
+    val gate = container.moduleGate
+    OnChange(shell.showCapturePicker) { wasShown, isShown ->
+        if (!wasShown || isShown) return@OnChange
+        val action = shell.pendingCaptureAction ?: return@OnChange
+        shell.pendingCaptureAction = null
+        when (val area = webArea(action)) {
+            null -> shell.showIntakeForm = true
+            else -> openURL.open(area, container.configuredServer)
+        }
+    }
+    Sheet(shell.showCapturePicker, onDismiss = { shell.showCapturePicker = false }) {
+        CapturePickerSheet(
+            showsSymptomRow = gate.isEnabled(ModuleKey.illness) && takesSymptoms(KnownServerVersion.observed.value),
+            showsMedicationRow = gate.isEnabled(ModuleKey.medications),
+            showsMoodRow = gate.isEnabled(ModuleKey.mood),
+            leavesApp = { webArea(it) != null },
+            onSelect = {
+                shell.pendingCaptureAction = it
+                shell.showCapturePicker = false
+            },
+        )
+    }
+    // iOS first lists the doses that are due and has this form behind it. They stand on the first page of the medications too.
+    Sheet(shell.showIntakeForm, onDismiss = { shell.showIntakeForm = false }) {
+        MedicationIntakeForm(container.medicationsStore, onDone = { shell.showIntakeForm = false })
+    }
+}
+
+/** Null: the app does it itself. */
+private fun webArea(of: CapturePickerSheet.CaptureAction): WebArea? = when (of) {
+    CapturePickerSheet.CaptureAction.measurement -> WebArea.measurements
+    CapturePickerSheet.CaptureAction.medication -> null
+    CapturePickerSheet.CaptureAction.mood -> WebArea.mood
+    CapturePickerSheet.CaptureAction.symptom -> WebArea.illness
+}
+
+/** From `SymptomEventsRepository.swift`. */
+private fun takesSymptoms(serverVersion: String?): Boolean = serverVersion != null && ServerVersionInfo(serverVersion).isAtLeast("1.43.4")

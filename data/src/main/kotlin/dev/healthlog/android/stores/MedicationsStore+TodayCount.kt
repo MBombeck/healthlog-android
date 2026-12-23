@@ -50,3 +50,4 @@ val MedicationsStore.todayState: MedicationTodayState
     }
 
 // omitted: MedicationDigestFilter: the hints of the home page, with its package
+// omitted: visible, isMedicationFact, isDoseHint, factValue: members of MedicationDigestFilter

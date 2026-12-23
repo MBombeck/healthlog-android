@@ -278,3 +278,6 @@ class OutboxQueue(
 // omitted: UpdateMeasurement, DeleteMeasurement, BulkDeleteMeasurements, UpdateMood, DeleteMood, UpdateThresholds, UpdateInsightsLayout, CreateMedicationSideEffect, DeleteMedicationSideEffect, CreateMedicationInventory, UpdateMedicationInventory, DeleteMedicationInventory, LogCycleDayLog, UpdateCycleDayLog, DeleteCycleDayLog, CyclePeriod, UploadWorkoutBatch: each comes with the page that writes it
 // omitted: diastolicId, diastolicValue, glucoseContext, ids, layout, logId, itemId, write, request, workouts: fields of those payloads
 // omitted: maxDeltasBetweenFullReads, injectFault, clearFaults, useCipher: a test sets `injectedFaults`, the cipher comes with the store
+// omitted: bearerToken, authorizationHeader, validatesCredentialGeneration: fields of AuthLease
+// omitted: legacyWrite: a name older rows of iOS have; there are none here
+// omitted: container: the ModelContainer of SwiftData

@@ -244,3 +244,4 @@ class MedicationDetailStore(
 // omitted: efficacy, reloadEfficacy, setEfficacyTarget: the effect of a medication, with its own package
 // omitted: drugLevelSection, pkGeneration, onDrugLevelCurveComputed, drug, isGLP1Recognised, isUnknownGLP1Brand: the drug level, with its own package
 // omitted: registerContainer, updateContainer, deleteContainer: the supply editor, with its own package
+// omitted: _testInject: tests go through the server

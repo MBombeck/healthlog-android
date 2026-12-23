@@ -189,3 +189,5 @@ private suspend fun APIClient.authMeSnapshotKey(request: APIRequest<*>): String 
     val headers = built.allHTTPHeaderFields.entries.sortedBy { it.key.lowercase() }.joinToString("") { "\n${it.key.lowercase()}:${it.value}" }
     return sha256Hex(built.url.absoluteString + headers)
 }
+
+// omitted: data, response: the Pair `Answer`

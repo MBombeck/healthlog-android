@@ -140,3 +140,5 @@ class MeasurementSeriesBatcher(
         }
     }
 }
+
+// omitted: continuation: a CompletableDeferred

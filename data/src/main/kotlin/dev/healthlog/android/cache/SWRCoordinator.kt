@@ -266,3 +266,5 @@ class SWRCoordinator(
         const val defaultMaxRows = 4000
     }
 }
+
+// omitted: pending, resolved: the cache opens in one lazy coroutine

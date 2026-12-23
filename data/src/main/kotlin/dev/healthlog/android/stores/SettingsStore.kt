@@ -148,3 +148,11 @@ class SettingsStore(
         const val glucoseUnit = "hl.settings.glucoseUnit"
     }
 }
+
+// omitted: AppearanceMode, ComplianceHeatmapWeeks, DashboardLayout, appearance, authenticatedEffectIsCurrent: the settings pages, with their package
+// omitted: biometric, biometricLockEnabled, cards, coachHeroDismissed, colorScheme, complianceHeatmapWeeks: the settings pages, with their package
+// omitted: cycleRepo, cycleTrackingOptIn, cycleTrackingServerEnabled, dark, darkDefaultReasserted, dashLayout: the settings pages, with their package
+// omitted: dashboardLayout, dateFormat, eight, four, hkConfig, id, insuranceCountryOffered, label, light: the settings pages, with their package
+// omitted: onAccountUnitsChange, onGlucoseUnitChange, onMedicationReminderServerDelivery: the settings pages, with their package
+// omitted: onMoodReminderEnabledChanged, rejectedProfileFields, setDateFormat, setTimeFormat, toggle, twelve: the settings pages, with their package
+// omitted: twentySix, updateMoodReminderEnabled, updateProfile, weightUnitOverride: the settings pages, with their package

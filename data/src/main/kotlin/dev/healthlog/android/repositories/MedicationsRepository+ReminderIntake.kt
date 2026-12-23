@@ -262,3 +262,4 @@ data class ReminderIntakeReceipt(
 )
 
 // omitted: appleHealth: doses of Apple Health's own medication list; Health Connect has none
+// omitted: externalId: read by the sync of Apple Health's doses

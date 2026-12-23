@@ -58,3 +58,4 @@ internal val AuthStore.deletionOwnsAccountBoundary: Boolean
 
 // omitted: beginDeletedAccountTransition, finishDeletedAccountTransition: deleting the account, with the settings package
 // omitted: acquire, cancel: the continuation of a cancelled coroutine knows it by itself
+// omitted: id, cancellation, isCancelled: a cancelled coroutine knows it by itself

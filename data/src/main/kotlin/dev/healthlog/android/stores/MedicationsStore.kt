@@ -581,3 +581,5 @@ internal fun Exception.asHLError(): HLError = this as? HLError ?: HLError.Unknow
 // omitted: beyondToday, beyondTodayLedger, localPlanningGate: read by the reminder planners only, with the reminder package
 // omitted: externalTakeLog: doses taken from a notification or a widget, with those packages
 // omitted: onMedicationsListSettled: the search index of iOS
+// omitted: _testForceSet, _testSetCriticalAlarmFailureIDs: tests go through the server
+// omitted: wakeRemovesOnly: what a wake in the background may do to reminders, with that package

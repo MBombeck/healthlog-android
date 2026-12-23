@@ -78,3 +78,4 @@ suspend fun MedicationsRepository.resolvedSlots(): ResolvedSlotsWindow =
     api.send(APIRequest.get<ResolvedSlotsWindow>("/api/medications/resolved-slots"))
 
 // omitted: Tolerant: `decodeLossyArray` does it
+// omitted: value: `decodeLossyArray` does it

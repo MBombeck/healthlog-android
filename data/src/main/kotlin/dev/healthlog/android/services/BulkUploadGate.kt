@@ -41,3 +41,5 @@ class BulkUploadGate(limit: Int = 2) {
         fun covers(method: HTTPMethod, path: String): Boolean = method == HTTPMethod.post && path in paths
     }
 }
+
+// omitted: free, nextID, waiters: a Semaphore keeps them

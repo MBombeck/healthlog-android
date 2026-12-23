@@ -38,3 +38,17 @@ data class MedicationDetailRoute(val id: String, val focus: Focus = Focus.overvi
         compliance,
     }
 }
+
+// omitted: MeasurementListRoute, MentalWellbeingRoute, PersonalRecordRoute, apply, askCoachRequestCount: requests to pages outside the proof, with the shell
+// omitted: captureRequestCount, capturesThroughTab, consumeMeasurePrefillKind, consumePendingInsightsMetric: requests to pages outside the proof, with the shell
+// omitted: consumePendingInviteToken, consumePendingRoute, deepLinkArrivalCount, focusedVisitId: requests to pages outside the proof, with the shell
+// omitted: insightsMetricRequestCount, insightsRootRequestCount, inviteWhileSignedInNoticeCount: requests to pages outside the proof, with the shell
+// omitted: isHiddenFromMedicationsList, isModuleEnabled, isMovingPagesForLayout, kind, measurePrefillRequestCount: requests to pages outside the proof, with the shell
+// omitted: medicationQuickIntakeRequestCount, moduleOffNotice, moodQuickEntryRequestCount: requests to pages outside the proof, with the shell
+// omitted: pendingInsightsMetricSlug, pendingInviteToken, pendingMeasurePrefillKind, pendingMedicationLanding: requests to pages outside the proof, with the shell
+// omitted: pendingRoute, refreshRequestCount, requestAppleHealthImport, requestAppleHealthSettings: requests to pages outside the proof, with the shell
+// omitted: requestCapture, requestInsightsOverview, requestInsightsRoot, requestIntegration, requestMeasure: requests to pages outside the proof, with the shell
+// omitted: requestMedicationQuickIntake, requestMentalWellbeingCheckIn, requestMoodQuickEntry, requestRefresh: requests to pages outside the proof, with the shell
+// omitted: requestSettingsAssistant, requestSettingsIntegrations, sectionPaths, selectInsightsMetric: requests to pages outside the proof, with the shell
+// omitted: selectInsightsSpecial, shellLayout, shellRequestMarks, showMeasurementList: requests to pages outside the proof, with the shell
+// omitted: symptomQuickEntryRequestCount, timeline: requests to pages outside the proof, with the shell

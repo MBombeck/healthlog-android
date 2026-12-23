@@ -99,7 +99,7 @@ fun WelcomeStep(onNext: () -> Unit) = HlBottomBar(
     }
 }
 
-// omitted: showsLeftoverDataNotice: records of the retired offline mode of iOS, which this app never had
+// omitted: showsLeftoverDataNotice, onboarding_welcome_leftoverstandalonedata, onboarding.welcome.leftoverStandaloneData: records of the retired offline mode of iOS, which this app never had
 
 /** `entranceAnimation(index:)`: fades in and rises 14, each part 50 ms after the one before. */
 @Composable

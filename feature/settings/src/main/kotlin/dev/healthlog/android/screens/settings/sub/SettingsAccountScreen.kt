@@ -59,7 +59,7 @@ fun SettingsAccountScreen(container: AppContainer, onBack: () -> Unit) {
     HlLogoutConfirmation(logoutConfirmation) { container.authStore.logout() }
 }
 
-// omitted: showDeleteConfirmation, showResetDataConfirmation, showEditProfile: these pages open in the browser until they are transferred
+// omitted: sheet, t_delete_account_a2e2, resetdata_navtitle, showDeleteConfirmation, showResetDataConfirmation, showEditProfile: these pages open in the browser until they are transferred
 // omitted: routesByValue, showsIrreversibleActions: for the sheet of the start page, which is not there yet
 // omitted: showSetupCardRow: the setup card comes with the start page
 // omitted: accountCard, lifecycleCard, profileRow, securityRow, signOutRow, resetDataRow, deleteAccountRow: the parts above, in the same order

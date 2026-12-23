@@ -48,6 +48,6 @@ object MoreScreen {
     }
 }
 
-// omitted: cycleSectionTitle, cycleRow, cycleSettingsRow: who sees the cycle is decided by a gate that comes with its package
-// omitted: personalRecordsRow: the browser has no page for it, so the row comes with its screen
-// omitted: allergiesRow, familyHistoryRow: rows of the page "About me"
+// omitted: cycleSectionTitle, cycleRow, cycleSettingsRow, t_cycle_5186, t_calendar_predictions_phases_10c6, more_cyclesettings_title, t_turn_tracking_on_or_off_apple_health_syn_5306: who sees the cycle is decided by a gate that comes with its package
+// omitted: personalRecordsRow, t_personal_records_506e, t_best_values_streaks_milestones_bffa: the browser has no page for it, so the row comes with its screen
+// omitted: allergiesRow, familyHistoryRow, allergies_list_title, more_allergies_subtitle, familyhistory_list_title: rows of the page "About me"

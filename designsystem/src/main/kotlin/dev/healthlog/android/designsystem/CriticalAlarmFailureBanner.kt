@@ -57,3 +57,5 @@ internal fun BannerRetryLabel(title: String) = Text(
     Font.hlCaption.weight(Font.Weight.semibold),
     Color.White,
 )
+
+// omitted: med_criticalalarm_failed_retry_hint: Android reads the name of an action and has no hint beside it; the name says what it does

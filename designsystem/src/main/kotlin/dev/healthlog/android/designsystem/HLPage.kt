@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
@@ -89,7 +90,10 @@ object HLPage {
 /**
  * The room bars take over a page: the status bar or a bar at the top, the tab
  * bar or a floating control at the bottom. iOS hands it down as the safe area;
- * whoever draws the bar provides it here.
+ * whoever draws the bar provides it here. The keyboard is not in it: a view that
+ * scrolls stands above the keyboard (`imePadding()` outside its `verticalScroll`,
+ * which [HLPage] and [HLNavigationPage] bring along), or the field someone types
+ * into can lie behind it.
  */
 val LocalSafeAreaInsets = compositionLocalOf { PaddingValues(0.dp) }
 
@@ -101,10 +105,11 @@ val LocalSafeAreaInsets = compositionLocalOf { PaddingValues(0.dp) }
 @Composable
 fun HLPage(modifier: Modifier = Modifier, readable: Boolean = true, scrollState: ScrollState = rememberScrollState(), content: @Composable ColumnScope.() -> Unit) {
     val safeArea = LocalSafeAreaInsets.current
+    ScrollsToTop(scrollState)
     Box(modifier.fillMaxSize().hlGlassSource().hlScreenBackground()) {
         // Glass inside the page has only the page's colour behind it.
         CompositionLocalProvider(LocalHLGlassState provides null) {
-            Box(Modifier.fillMaxSize().verticalScroll(scrollState).alwaysBounces().padding(safeArea), contentAlignment = Alignment.TopCenter) {
+            Box(Modifier.imePadding().fillMaxSize().verticalScroll(scrollState).alwaysBounces().padding(safeArea), contentAlignment = Alignment.TopCenter) {
                 HlContainerGap(HLPage.spacing) {
                     Column(
                         Modifier

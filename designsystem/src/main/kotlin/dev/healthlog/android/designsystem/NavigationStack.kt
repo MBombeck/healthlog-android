@@ -18,7 +18,6 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.snapshots.SnapshotStateList
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewmodel.ViewModelStoreProvider
@@ -120,9 +119,6 @@ internal object NavigationMotion {
     /** The page below moves this part of the width. */
     const val parallax = 1f / 3
 
-    /** Estimated, not measured on a device. */
-    private val shade = Color.Black.copy(alpha = 0.1f)
-
     /**
      * Fast off the mark with a long run out: two cubic curves that meet at
      * (0.198, 0.541). The numbers are those of Flutter's
@@ -141,12 +137,12 @@ internal object NavigationMotion {
 
     fun push() = ContentTransform(
         targetContentEnter = slideInHorizontally(tween(duration, easing = easing)) { it },
-        initialContentExit = slideOutHorizontally(tween(duration, easing = easing)) { -(it * parallax).toInt() } + veilOut(tween(duration, easing = easing), shade),
+        initialContentExit = slideOutHorizontally(tween(duration, easing = easing)) { -(it * parallax).toInt() } + veilOut(tween(duration, easing = easing), UnmeasuredMotion.pageShade),
         sizeTransform = null,
     )
 
     fun pop(easing: Easing) = ContentTransform(
-        targetContentEnter = slideInHorizontally(tween(duration, easing = easing)) { -(it * parallax).toInt() } + unveilIn(tween(duration, easing = easing), shade),
+        targetContentEnter = slideInHorizontally(tween(duration, easing = easing)) { -(it * parallax).toInt() } + unveilIn(tween(duration, easing = easing), UnmeasuredMotion.pageShade),
         initialContentExit = slideOutHorizontally(tween(duration, easing = easing)) { it },
         sizeTransform = null,
     )

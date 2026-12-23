@@ -119,7 +119,7 @@ private fun CapturePickerRow(action: CapturePickerSheet.CaptureAction, leavesApp
     }
 }
 
-// omitted: cycle, showsCycleRow: who sees the cycle is decided by a gate that comes with its package
+// omitted: cycle, showsCycleRow, capture_picker_cycle_title, capture_picker_cycle_subtitle: who sees the cycle is decided by a gate that comes with its package
 // omitted: pulseTrigger, rowTapBeat, tappedAction, isTapped: each row runs its own hop
 // omitted: onCancel: nothing was chosen, so nothing happens
 // omitted: visibleActionsForTesting, measurementSymbol, id: read in place

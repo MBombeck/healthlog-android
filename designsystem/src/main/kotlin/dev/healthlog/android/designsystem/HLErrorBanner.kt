@@ -147,3 +147,5 @@ fun HlErrorBannerOverlay(error: HLError?, modifier: Modifier = Modifier, retry: 
 }
 
 // omitted: hlReserveErrorBannerSpace: HlErrorBannerOverlay keeps the room itself, so no page has to add it
+// omitted: t_reloads_the_data_from_the_server_fec9: Android reads the name of an action and has no hint beside it; the name says what it does
+// omitted: hl.errorBanner.errorID: the banner is one element for a screen reader, copying the id is an action of it

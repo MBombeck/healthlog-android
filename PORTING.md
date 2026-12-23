@@ -9,7 +9,7 @@ The Kotlin below is not typed into this page. It is cut out of `testing/src/test
 1. **One Swift file becomes one Kotlin file** with the same name in the matching folder. `MedicationsStore+CRUD.swift` becomes `MedicationsStore+CRUD.kt`. Types, functions, properties and enum cases keep their names, spelling and order, enum cases also keep their lower case.
 2. **Transfer, do not improve.** No renaming, no merging, no shortcut, no "while I am here". Later iOS changes are applied to this code by position. That works only while both sides look alike.
 3. **Read the Swift comments.** They hold the reasons. Carry over the ones that explain behaviour, short, in English.
-4. **Nothing disappears silently.** What a Kotlin file leaves out gets a line `// omitted: name: reason`. `port-drift` compares the declared names and fails otherwise.
+4. **Nothing disappears silently.** What a Kotlin file leaves out gets a line `// omitted: name: reason`. `port-drift` compares the declared names and the facts of the file, also the private ones: identifiers, texts, paths, curves with their numbers, feedback, sheets, menus and states. It fails otherwise and prints the name to write.
 5. **Where Android has to differ,** write the reason next to the code and in the note column of `port/map.tsv`.
 6. **No Material components, no Apple fonts, no SF Symbols,** no library that contains them. `port/forbidden.py` checks it. Foundation draws everything.
 
@@ -19,6 +19,8 @@ The Kotlin below is not typed into this page. It is cut out of `testing/src/test
 python3 port/portmap.py --ios <checkout> done HealthLog/Util/HLNumberFormat.swift
 python3 port/portmap.py --ios <checkout> check
 ```
+
+`port/scope.txt` names every Swift file of the app: with a row now, or later with a package. A file it does not know is an error.
 
 A row is `open`, `ported`, `adapter` (same interface, written for Android), `deferred` (a later package) or `dropped` (no counterpart). The last three need a reason. `<checkout>` is the iOS repository at the commit in `port/ios-ref`.
 
@@ -511,7 +513,8 @@ private fun AddMedicationSheetState.scheduleSection() = HLCard {
 | `.font`, `.foregroundStyle` on a container | `TextEnvironment(font, foregroundStyle) { … }` |
 | `Image(systemName: "bell")`, `Label` | `Image("bell")`, `Label(…)`; a new name needs a line in `port/symbols/map.txt` |
 | `Button(action:label:)`, `.buttonStyle` | `Button(action, style = …) { … }` |
-| `TextField`, `SecureField`, `Toggle`, `Stepper`, `Picker`, `DatePicker` | the same names; `Picker` is `MenuPicker` or `SegmentedPicker` |
+| `TextField`, `SecureField`, `Toggle`, `Stepper`, `Picker`, `DatePicker`, `LabeledContent` | the same names; outside a form `Picker` is `MenuPicker` or `SegmentedPicker` |
+| `.simultaneousGesture(TapGesture().onEnded { })`, `.scrollDismissesKeyboard(.interactively)` | `Modifier.simultaneousTap { }`, `Modifier.scrollDismissesKeyboard()` |
 | `Menu`, `.contextMenu` | `Menu({ Button(…) {}; Divider() }) { label }`, `ContextMenu` |
 | `.alert`, `.hlConfirmDestructive` | `Alert`, `HlConfirmDestructive` |
 | `ProgressView`, `Divider`, `ViewThatFits`, `@ScaledMetric` | `ProgressView`, `Divider`, `ViewThatFits`, `scaledMetric(…)` |
@@ -550,6 +553,8 @@ fun HlContainerGap(spacing: Dp, content: @Composable () -> Unit) =
 Rows need the identity `ForEach` gives them. In a `Column` that is `key(row.id)`, in a `LazyColumn` `items(rows, key = { it.id })`. A missing key moves typed text and running animations to the neighbour when a row goes. A key used twice, which SwiftUI only logs, stops a `LazyColumn`.
 
 `HLPage` is a scrolling `Column`, not a lazy list: its cards all exist, and a capture shows them all. Use `LazyColumn` only where Swift uses `List` or a lazy stack. A `Form` with its sections is drawn by the form blocks of `:designsystem`.
+
+The keyboard makes a page shorter, it is not padding in what scrolls: Compose scrolls the field someone types into only to where the page can be seen. `HLPage`, `HLNavigationPage` and `HLSheetScaffold` see to it. A list of your own outside them needs `imePadding()` in front of its scrolling.
 
 <!-- example: testing/src/test/kotlin/dev/healthlog/android/porting/ViewExample.kt#for-each -->
 ```kotlin
@@ -693,11 +698,20 @@ fun <Item : Any> HLSheet(
 
 In a screen use what `:designsystem` has: `Sheet(item, onDismiss) { … }` with an `HLSheetScaffold` inside, `HLForm { Section { … } }` for a form in it. `LocalDismiss.current()` is `dismiss()`.
 
-`fullScreenCover` is a sheet of size `Cover` without a drag. `alert` and `confirmationDialog` go through `hlConfirmDestructive` and its relatives, as on iOS.
+`fullScreenCover` is a sheet of size `Cover`: the whole window, no grabber, no drag. In a sheet a page is pushed with `LocalHlSheetStack.current`. `alert` and `confirmationDialog` go through `hlConfirmDestructive` and its relatives, as on iOS.
 
 ## Motion
 
 A SwiftUI spring carries over exactly: stiffness is (2π / response)², the damping ratio is the damping fraction. `Tokens+Motion.kt` has `swiftUISpring`, `swiftUISnappy` and `swiftUISmooth`; the last is a spring, not a curve. Compose names the value that moves instead of wrapping the change: `withAnimation { selection = x }` becomes an `animate…AsState` on what depends on `selection`. Every motion asks `LocalAccessibilityReduceMotion`, as in Swift.
+
+Four things Compose does on its own and iOS does not:
+
+- **A spring stops early and jumps the rest.** It ends once it is nearer than `visibilityThreshold`, 0.01 if nobody says otherwise. That is a third of the way of a card that shrinks to 0.97. Name a threshold of at most 2 % of the way: 0.0005 for a scale, half a pixel for a place, nothing for an opacity.
+- **`tween(250)` is no curve of SwiftUI.** Always name the easing: `EaseOut`, `EaseInOut`, `EaseIn`.
+- **`AnimatedContent` clips** and grows from the size of what was there. Add `using null` where the new content is larger. A pushed page is not a case for it: the page below has to stay.
+- **With animations turned off every animation ends in its first frame,** also the soft fade iOS shows instead, and a spinner. Those few run in `withContext(RunsWithoutMotion)`.
+
+A motion a finger can meet has to stop under it and go on from there with its speed. `MotionTraceTest` steps the clock and shows how to test that; the values it compares with come from SwiftUI, `port/vectors/motion.sh`. Add a curve there with the screen that brings it. What the system draws on iOS and nobody has measured stands in `UnmeasuredMotion` and nowhere else.
 
 `matchedGeometryEffect` inside one container is one element with an animated offset. Between two pages it is `sharedBounds`.
 
@@ -798,6 +812,7 @@ A date for the server is `iso8601(instant)`: whole seconds, as `JSONEncoder` wri
 | `.accessibilityAddTraits(.isHeader)` | `heading()` |
 | `.accessibilityAddTraits(.isSelected)` | `selected = true`, or `selectable` |
 | `.accessibilityActions` | `customActions` |
+| `.accessibilityHint` | nothing: TalkBack reads the name of the action, write an `omitted` line |
 | `Button`, `Toggle` | `clickable(role = Role.Button)`, `toggleable(role = Role.Switch)` |
 
 <!-- example: testing/src/test/kotlin/dev/healthlog/android/porting/ViewExample.kt#identifiers -->

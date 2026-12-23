@@ -54,13 +54,21 @@ class HLPressableButtonStyle(val hover: Hover = Hover.highlight) : ButtonStyle {
 
     /** Down at once, back with a soft spring. A card sinks in and comes up more slowly, it has weight. */
     private fun pressAnimation(isPressed: Boolean): FiniteAnimationSpec<Float> = when (hover) {
-        Hover.lift -> if (isPressed) tween(140, easing = EaseOut) else swiftUISpring(response = 0.45, dampingFraction = 0.78)
-        Hover.highlight -> if (isPressed) swiftUISnappy(duration = 0.016) else swiftUISpring(response = 0.3, dampingFraction = 0.7)
+        Hover.lift -> if (isPressed) tween(140, easing = EaseOut) else swiftUISpring(response = 0.45, dampingFraction = 0.78, visibilityThreshold = stopsWithin)
+        Hover.highlight ->
+            if (isPressed) {
+                swiftUISnappy(duration = 0.016, visibilityThreshold = stopsWithin)
+            } else {
+                swiftUISpring(response = 0.3, dampingFraction = 0.7, visibilityThreshold = stopsWithin)
+            }
     }
 
     companion object {
         /** How far a card gives: a touch more than a control. */
         const val cardPressedScale = 0.965f
+
+        /** The whole way is 0.03. The usual 0.01 cut the way back off after a third of its time and took the soft end with it. */
+        private const val stopsWithin = 0.0005f
 
         /** `.buttonStyle(.hlRow)`: a data row that is a button as a whole. */
         val hlRow: ButtonStyle = HLPressableButtonStyle(Hover.highlight)

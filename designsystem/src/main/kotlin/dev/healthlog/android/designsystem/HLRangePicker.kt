@@ -21,3 +21,6 @@ fun <Option : HLRangeOption> HLRangePicker(options: List<Option>, selection: Opt
         spokenLabel = { it.rangeAccessibilityLabel },
     )
 }
+
+// omitted: haptic: SegmentedPicker ticks
+// omitted: t_time_range_58ac: the hidden name of the picker; the segments are read as "Select time range"

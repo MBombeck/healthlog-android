@@ -78,3 +78,4 @@ private fun LinksCard(container: AppContainer) = HLCard(localizedString("Links")
 
 // omitted: supportInfoState, supportCard: the report for the support, with the settings package
 // omitted: privacyPolicyURL, linkRow, buildMetadata, unknownValue, appVersionString, buildNumberString, bundleIdentifierString: read in place; somebody signed in always has a server
+// omitted: settings_about_licenses, settings.about.licensesLink: the list of the libraries has to be made for Android first; it comes with the settings package and before anybody gets the app

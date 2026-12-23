@@ -397,3 +397,5 @@ data class IdentifiableURL(val url: URL) {
     val id: String
         get() = url.absoluteString
 }
+
+// omitted: onboarding_serverurl_probe_nonhttp: OkHttp has no answer that is not HTTP; it throws, and that reads as not reachable

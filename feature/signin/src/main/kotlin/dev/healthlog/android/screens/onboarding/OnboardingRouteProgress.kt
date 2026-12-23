@@ -35,3 +35,5 @@ class RouteProgress(step: OnboardingStep, route: List<OnboardingStep>) {
         }
     }
 }
+
+// omitted: onboarding_progress_healthkit, onboarding_progress_notifications, onboarding_progress_aisource, onboarding_progress_anamnesis, onboarding_progress_baselineprofile, setup_progress_label: the steps after the sign-in come with their package

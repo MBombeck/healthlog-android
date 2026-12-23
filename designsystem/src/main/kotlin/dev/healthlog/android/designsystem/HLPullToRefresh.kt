@@ -126,9 +126,10 @@ fun HlPullToRefresh(
                 .clearAndSetSemantics {},
             contentAlignment = Alignment.Center,
         ) {
+            val beat = hlAnimation(HLMotion.snap<Float>())
             AnimatedContent(shown, transitionSpec = {
-                val enter = if (targetState == Glyph.confirmation && !reduceMotion) scaleIn(HLMotion.snap()) + fadeIn(HLMotion.snap()) else fadeIn(HLMotion.snap())
-                enter togetherWith fadeOut(HLMotion.snap())
+                val enter = if (targetState == Glyph.confirmation && !reduceMotion) scaleIn(beat) + fadeIn(beat) else fadeIn(beat)
+                enter togetherWith fadeOut(beat)
             }, contentAlignment = Alignment.Center, label = "refresh") { glyph ->
                 when (glyph) {
                     Glyph.none -> Unit
@@ -176,3 +177,4 @@ enum class HLRefreshHost {
 }
 
 // omitted: hlRefresh: HlPullToRefresh for both hosts
+// omitted: symbolEffect: the check comes on without the bounce, whose size iOS decides and nobody has measured

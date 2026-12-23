@@ -1,0 +1,191 @@
+package dev.healthlog.android.stores
+
+import dev.healthlog.android.cache.CacheInvalidator
+import dev.healthlog.android.cache.SWRCache
+import dev.healthlog.android.cache.SWRCoordinator
+import dev.healthlog.android.models.MetricKind
+import dev.healthlog.android.repositories.BloodPressureTimeOfDayRepository
+import dev.healthlog.android.repositories.ChartContextRepository
+import dev.healthlog.android.repositories.InsightsTargetsRepository
+import dev.healthlog.android.repositories.MeasurementsRepository
+import dev.healthlog.android.repositories.MedicationTherapyLogRepository
+import dev.healthlog.android.repositories.MedicationsRepository
+import dev.healthlog.android.repositories.MetricInsightsRepository
+import dev.healthlog.android.repositories.OutboxQueue
+import dev.healthlog.android.repositories.OutboxReplayService
+import dev.healthlog.android.repositories.OutboxReplaySessionGate
+import dev.healthlog.android.repositories.OutboxStore
+import dev.healthlog.android.repositories.SettingsRepository
+import dev.healthlog.android.repositories.SyncStateRepository
+import dev.healthlog.android.repositories.runOnce
+import dev.healthlog.android.services.APIClient
+import dev.healthlog.android.services.AuthService
+import dev.healthlog.android.services.AuthenticatedSessionLeaseRegistry
+import dev.healthlog.android.services.CertificatePinner
+import dev.healthlog.android.services.DeviceProfile
+import dev.healthlog.android.services.KeychainKey
+import dev.healthlog.android.services.KeychainStoring
+import dev.healthlog.android.services.NetworkPathMonitor
+import dev.healthlog.android.services.OidcAuthenticating
+import dev.healthlog.android.services.Reachability
+import dev.healthlog.android.services.RefreshCoordinator
+import dev.healthlog.android.services.RefreshOutcome
+import dev.healthlog.android.services.ServerHealthSignal
+import dev.healthlog.android.services.isMfaEnrollmentHeld
+import dev.healthlog.android.services.probeHealth
+import dev.healthlog.android.util.AppEnvironment
+import dev.healthlog.android.util.Bundle
+import dev.healthlog.android.util.ProfileTimeZoneBox
+import dev.healthlog.android.util.UserDefaults
+import dev.healthlog.android.widgetshared.ResolvedDoseLedger
+import java.io.File
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import kotlin.time.Duration.Companion.seconds
+import okhttp3.OkHttpClient
+
+/** Builds every service and store of the app and joins them. `:platform` hands in what only Android can do. */
+class AppContainer(
+    environment: AppEnvironment,
+    val keychain: KeychainStoring,
+    val defaults: UserDefaults,
+    networkPathMonitor: NetworkPathMonitor,
+    openOutboxStore: suspend () -> OutboxStore,
+    openCache: suspend () -> SWRCache,
+    webAuthenticationDriver: OidcAuthenticating?,
+    /** The folder of the files that are not a database. Null: nothing is kept over a restart. */
+    filesDirectory: File? = null,
+    val deviceProfile: DeviceProfile = DeviceProfile.phone,
+    httpClient: OkHttpClient = OkHttpClient(),
+) {
+    var environment: AppEnvironment = environment
+        internal set
+
+    // MARK: Core infrastructure
+
+    internal val unauthorizedRef = UnauthorizedHandlerRef()
+    val reachability = Reachability(networkPathMonitor)
+    val api = APIClient(
+        environment = environment,
+        keychain = keychain,
+        pinner = CertificatePinner(fromBundle = Bundle.main),
+        httpClient = httpClient,
+        isOnline = reachability.isOnlineStream,
+        onUnauthorized = { unauthorizedRef.invoke() },
+        refreshHandler = { attemptRefresh() },
+    )
+    val outbox = OutboxQueue(
+        openStore = openOutboxStore,
+        currentOwnerProvider = { keychain.getString(KeychainKey.userID) ?: keychain.getString(KeychainKey.lastSessionUserID) },
+    )
+    val swr = SWRCoordinator(openCache = openCache, reachability = reachability)
+    val cacheInvalidator = CacheInvalidator(swr)
+    val auth = AuthService(api = api, keychain = keychain)
+    val refreshCoordinator = RefreshCoordinator(refresh = { auth.refresh() })
+    private val serverHealth = ServerHealthSignal()
+    internal val authenticatedSessionRegistry = AuthenticatedSessionLeaseRegistry()
+    internal val ownerIDProvider: () -> String? = { keychain.getString(KeychainKey.userID) }
+    val profileTimeZoneBox: ProfileTimeZoneBox = ProfileTimeZoneBox.shared
+    internal val medicationSlotGate = MedicationSlotMaterializationGate(defaults)
+    val onboardingDraft = OnboardingDraftStore()
+
+    /** The doses resolved on this device. The repository writes it, the store reads it. */
+    internal val resolvedDoseLedger = ResolvedDoseLedger(url = filesDirectory?.resolve(ResolvedDoseLedger.filename))
+
+    // MARK: Repositories
+
+    val measurementsRepo = MeasurementsRepository(api = api, swr = swr)
+    val medicationsRepo = MedicationsRepository(
+        api = api, outbox = outbox, swr = swr, ownDoseLedger = resolvedDoseLedger, capabilityDefaults = defaults,
+    )
+    val medicationTherapyLogRepo = MedicationTherapyLogRepository(api)
+    val metricInsightsRepo = MetricInsightsRepository(api = api, swr = swr)
+    val bloodPressureTimeOfDayRepo = BloodPressureTimeOfDayRepository(api)
+    val chartContextRepo = ChartContextRepository(api)
+    internal val insightsTargetsRepo = InsightsTargetsRepository(api = api, swr = swr)
+    internal val settingsRepo = SettingsRepository(api)
+    internal val syncStateRepo = SyncStateRepository(api)
+    val outboxReplay = OutboxReplayService(
+        outbox = outbox,
+        medicationsRepo = medicationsRepo,
+        currentUserProvider = ownerIDProvider,
+        serverHealthDegraded = { serverHealth.isKnownDegraded() },
+        rerunSleep = { delay(it.seconds) },
+        sessionGate = OutboxReplaySessionGate.live(
+            keychain = keychain,
+            isHeld = { api.isMfaEnrollmentHeld() },
+            refresh = { attemptRefresh() },
+        ),
+    )
+
+    // MARK: Stores
+
+    val authStore = AuthStore(auth = auth, keychain = keychain, authenticatedSessionRegistry = authenticatedSessionRegistry)
+    val backendAvailability = BackendAvailability(authStore = authStore, hasServerAddress = environment.isServerConfigured)
+    val appRouter = AppRouter()
+    val undoCoordinator = UndoCoordinator()
+    val medicationsStore = MedicationsStore(
+        repo = medicationsRepo,
+        swr = swr,
+        undoCoordinator = undoCoordinator,
+        resolvedDoseLedger = resolvedDoseLedger,
+        capabilityDefaults = defaults,
+    )
+    val medicationVisibilityStore = MedicationVisibilityStore(defaults = defaults, ownerIDProvider = ownerIDProvider)
+    val insightsTargetsStore = InsightsTargetsStore(insightsTargetsRepo)
+    val settingsStore = SettingsStore(
+        repo = settingsRepo,
+        defaults = defaults,
+        swr = swr,
+        authenticatedSessionRegistry = authenticatedSessionRegistry,
+        userIDProvider = ownerIDProvider,
+    )
+
+    /** For what runs as long as the app and draws nothing. */
+    internal val background = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+    private var replayLoopTask: Job? = null
+
+    init {
+        authStore.oidcAuthenticator = webAuthenticationDriver
+        medicationsStore.bindAuthenticatedSessionRegistry(authenticatedSessionRegistry, ownerIDProvider = ownerIDProvider)
+        medicationsStore.derivedIntakeSynthesisEnabledProvider = { medicationSlotGate.synthesisEnabled }
+        medicationsStore.profileTimeZoneProvider = { profileTimeZoneBox.current }
+        settingsStore.onProfileTimeZoneChange = profileTimeZoneBox::update
+        wireLogoutHooks()
+    }
+
+    /**
+     * Begins the work that never ends: the network and the outbox. Swift
+     * starts it in the initialiser; a test builds the container without.
+     */
+    fun start() {
+        if (replayLoopTask != null) return
+        backendAvailability.start(reachability)
+        replayLoopTask = background.launch {
+            reachability.setProbe {
+                val outcome = api.probeHealth()
+                serverHealth.record(outcome)
+                outcome.reachable
+            }
+            outbox.prepareStore()
+            reachability.isOnlineStream.collect { online ->
+                if (online && reachability.confirmedReachable()) outboxReplay.runOnce()
+            }
+        }
+    }
+
+    /** One at a time, however many requests met the dead token. */
+    private suspend fun attemptRefresh(): RefreshOutcome = refreshCoordinator.attemptRefresh()
+
+    /** The page of one kind. Every way to it goes through here. */
+    fun makeChartDetailStore(kind: MetricKind): ChartDetailStore = ChartDetailStore(
+        kind = kind,
+        measurementsRepo = measurementsRepo,
+        insightsRepo = metricInsightsRepo,
+        heightCmProvider = { settingsStore.profile?.heightCm },
+    )
+}

@@ -1,0 +1,27 @@
+package dev.healthlog.android.stores
+
+import dev.healthlog.android.repositories.runAfterSignIn
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+
+/** Joins every end of a session to the one wipe, and every beginning to the outbox. */
+internal fun AppContainer.wireLogoutHooks() {
+    unauthorizedRef.set {
+        // Called by a request, on whatever thread it runs. The stores live on the main one.
+        withContext(Dispatchers.Main) {
+            if (!authStore.shouldBeginUnauthorizedTeardown()) return@withContext
+            performFullLocalLogout(LogoutReason.tokenExpired)
+            // Last, so no sign-in page is there before the wipe is done.
+            authStore.handleUnauthorized()
+        }
+    }
+    authStore.onPostLogoutHook = { performFullLocalLogout(LogoutReason.userInitiated) }
+    authStore.onSignedInHook = {
+        coroutineScope {
+            launch { outboxReplay.runAfterSignIn() }
+            launch { refreshServerCapabilities() }
+        }
+    }
+}

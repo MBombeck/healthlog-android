@@ -1,0 +1,107 @@
+package dev.healthlog.android.stores
+
+import dev.healthlog.android.models.ServerFeatureKeys
+import dev.healthlog.android.repositories.ResolvedSlotsRoute
+import dev.healthlog.android.services.CredentialHostBinding
+import dev.healthlog.android.services.HLLog
+import dev.healthlog.android.services.KeychainKey
+import dev.healthlog.android.util.AppEnvironment
+import dev.healthlog.android.util.HLClock
+import dev.healthlog.android.util.HLError
+import dev.healthlog.android.util.KnownServerVersion
+import dev.healthlog.android.util.SharedAccountPrefs
+import dev.healthlog.android.util.URL
+import dev.healthlog.android.util.tryOrNull
+import dev.healthlog.android.widgetshared.MedicationCapabilities
+
+/** Why the device forgets the account. */
+enum class LogoutReason {
+    userInitiated,
+
+    /** The server ended the session. */
+    tokenExpired,
+    accountDeleted,
+    switchServer,
+    ;
+
+    /** Then the unsent writes have nobody to go to. Otherwise they wait for the same account. */
+    val clearsOutbox: Boolean
+        get() = this == accountDeleted || this == switchServer
+}
+
+/** Everything that holds something of the account. A store that is missing here is a leak. */
+val AppContainer.logoutClearables: List<LogoutClearable>
+    get() = listOf(medicationsStore, medicationVisibilityStore, insightsTargetsStore, settingsStore, undoCoordinator)
+
+/** The one wipe, whatever the reason. */
+suspend fun AppContainer.performFullLocalLogout(reason: LogoutReason) {
+    // Nothing under way may write any more.
+    authenticatedSessionRegistry.invalidate()
+    // Before the stores: a store that is asked again would paint the stored rows.
+    swr.invalidateAll()
+    insightsTargetsRepo.invalidateCache()
+    api.purgeCachedResponses()
+    if (reason.clearsOutbox) {
+        outbox.clearAll()
+        tryOrNull { keychain.remove(KeychainKey.lastSessionUserID) }
+        // With the rows goes the key: the next account must not be able to open one that was left.
+        if (tryOrNull { keychain.remove(KeychainKey.outboxPayloadKey) } == null) {
+            HLLog.security.error("logout outbox cipher-key wipe failed, key may survive for the next session")
+        }
+    }
+    unauthorizedRef.reset()
+    if (reason == LogoutReason.accountDeleted) medicationVisibilityStore.wipeSelection()
+    logoutClearables.forEach { it.clearOnLogout() }
+    // Doses noted here. One that waits in the outbox stays with its write.
+    if (reason.clearsOutbox) resolvedDoseLedger.clear() else resolvedDoseLedger.prune(recordedBefore = HLClock.now())
+    SharedAccountPrefs.live.clear()
+    appRouter.resetNavigationForSignOut()
+}
+
+suspend fun AppContainer.handleLocalLogout() = performFullLocalLogout(LogoutReason.switchServer)
+
+/** Another server. The old session is gone completely before the address changes. */
+suspend fun AppContainer.switchServer(to: URL) {
+    if (!authStore.beginAuthenticationTransition()) return
+    try {
+        performFullLocalLogout(LogoutReason.switchServer)
+        // No word to the server: it would go to the new one with the token of the old.
+        tryOrNull { auth.invalidateAndWipeSessionCredentials() }
+        for (key in listOf(KeychainKey.deviceID, KeychainKey.lastSessionUserID)) tryOrNull { keychain.remove(key) }
+        AppEnvironment.setCustomBaseURL(to, keychain = keychain)
+        reloadEnvironment()
+        authStore.returnToSignIn()
+    } finally {
+        authStore.finishAuthenticationTransition()
+    }
+}
+
+/** The address step of the sign-in. Another server than before means that nothing of the old one may stay. */
+suspend fun AppContainer.adoptServerAddressFromSignIn(url: URL) {
+    val changesOrigin = CredentialHostBinding.origin(of = environment.baseURL) != CredentialHostBinding.origin(of = url)
+    val holdsAccountState = environment.baseURL != null ||
+        listOf(KeychainKey.authToken, KeychainKey.refreshToken, KeychainKey.userID).any { keychain.getString(it) != null }
+    if (!changesOrigin || !holdsAccountState) {
+        AppEnvironment.setCustomBaseURL(url, keychain = keychain)
+        reloadEnvironment()
+        return
+    }
+    switchServer(to = url)
+    // Somebody else held the boundary: signing in now would go to the old address.
+    if (CredentialHostBinding.origin(of = environment.baseURL) != CredentialHostBinding.origin(of = url)) {
+        throw HLError.Unknown("server switch deferred")
+    }
+}
+
+/** From `AppContainer+HealthKitLifecycle.swift`: everything learned about the last server is forgotten. */
+suspend fun AppContainer.reloadEnvironment() {
+    val resolved = AppEnvironment.resolve(keychain = keychain)
+    environment = resolved
+    backendAvailability.hasServerAddress = resolved.isServerConfigured
+    medicationSlotGate.forget()
+    MedicationCapabilities.forget(defaults)
+    ResolvedSlotsRoute.forget(defaults)
+    ServerFeatureKeys.forget(defaults)
+    KnownServerVersion.forget(defaults)
+    api.setEnvironment(resolved)
+}

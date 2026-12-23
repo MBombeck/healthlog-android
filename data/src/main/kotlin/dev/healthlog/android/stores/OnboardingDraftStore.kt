@@ -1,0 +1,87 @@
+package dev.healthlog.android.stores
+
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import dev.healthlog.android.services.OidcStatus
+import dev.healthlog.android.util.ServerAccessHeader
+import java.util.UUID
+import kotlinx.coroutines.Job
+
+/** The steps from the welcome to the app. Swift: `OnboardingFlow.Step`. */
+enum class OnboardingStep {
+    welcome,
+    serverURL,
+    auth,
+
+    /** Signed in, and the server is asked whether the setup is done. */
+    checkingCompletion,
+    completionUnavailable,
+    notifications,
+    done,
+    ;
+
+    val isPreAuthentication: Boolean
+        get() = this == welcome || this == serverURL || this == auth
+}
+
+/** What was typed during the setup. In memory only: it holds an invite and the values of headers. */
+class OnboardingDraftStore {
+    var step by mutableStateOf(initialStep)
+    var hasStartedServerSetup by mutableStateOf(false)
+    var setupScope by mutableStateOf(PostAuthenticationSetupScope.full)
+
+    /** The answers of the last address, so a page that is built again shows the same doors. */
+    var registrationEnabled by mutableStateOf(true)
+
+    /** A server without an account: the first one needs the setup token. */
+    var setupRequired by mutableStateOf(false)
+    var oidcStatus: OidcStatus by mutableStateOf(OidcStatus.unknown)
+    var webLoginAvailability by mutableStateOf(WebLoginAvailability.probing)
+
+    /** Secret. */
+    var inviteToken: String? by mutableStateOf(null)
+    var routeResolution: Job? = null
+    var server by mutableStateOf(ServerAddressDraft())
+
+    /** Every setup page calls it when it comes up. */
+    fun prepareForAppearance(phase: AuthStore.Phase) {
+        val orphaned = phase !is AuthStore.Phase.Authenticating && !step.isPreAuthentication
+        if (step == OnboardingStep.done || orphaned) resetOnboarding()
+    }
+
+    fun resetOnboarding() {
+        routeResolution?.cancel()
+        routeResolution = null
+        step = initialStep
+        hasStartedServerSetup = false
+        setupScope = PostAuthenticationSetupScope.full
+        registrationEnabled = true
+        setupRequired = false
+        oidcStatus = OidcStatus.unknown
+        webLoginAvailability = WebLoginAvailability.probing
+        inviteToken = null
+        server = ServerAddressDraft()
+    }
+
+    companion object {
+        val initialStep = OnboardingStep.welcome
+    }
+}
+
+/** The address and what stands under "Advanced". */
+data class ServerAddressDraft(
+    val address: String = "",
+    val showsAdvanced: Boolean = false,
+    val headerRows: List<Row> = emptyList(),
+    /** Filled once from what is stored. After that the person's text counts. */
+    val isSeeded: Boolean = false,
+) {
+    /** Swift: `ServerAccessHeadersEditor.Row`. */
+    data class Row(val name: String, val value: String, val id: UUID = UUID.randomUUID()) {
+        constructor(header: ServerAccessHeader) : this(name = header.name, value = header.value)
+    }
+}
+
+// omitted: settingsAccessHeaderRows, changeServerAddress: drafts of the settings pages
+// omitted: setupFlow: the setup behind the sign-in, with its own package

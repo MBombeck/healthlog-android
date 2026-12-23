@@ -140,7 +140,7 @@ class MedicationEditorKeyboardTests {
     fun pickerOpenClearsFocus() {
         var field = MedicationEditorFocus.resolve(MedicationEditorFocus.Event.SheetSettled, from = null)
         field = MedicationEditorFocus.resolve(MedicationEditorFocus.Event.Submitted(checkNotNull(field)), from = field)
-        assertEquals(MedicationEditorFocus.Field.dose, field)
+        assertEquals(MedicationEditorFocus.Field.Dose, field)
         repeat(2) {
             field = MedicationEditorFocus.resolve(MedicationEditorFocus.Event.ScheduleEditorEngaged, from = field)
             assertNull(field)

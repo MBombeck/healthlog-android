@@ -154,12 +154,12 @@ class AddMedicationSheetVectorTest {
         for (row in rows("focus")) {
             val event = when (row.text("event")) {
                 "sheetSettled" -> MedicationEditorFocus.Event.SheetSettled
-                "submitted name" -> MedicationEditorFocus.Event.Submitted(MedicationEditorFocus.Field.name)
-                "submitted dose" -> MedicationEditorFocus.Event.Submitted(MedicationEditorFocus.Field.dose)
+                "submitted name" -> MedicationEditorFocus.Event.Submitted(MedicationEditorFocus.Field.Name)
+                "submitted dose" -> MedicationEditorFocus.Event.Submitted(MedicationEditorFocus.Field.Dose)
                 else -> MedicationEditorFocus.Event.ScheduleEditorEngaged
             }
-            val from = row.getValue("from").jsonPrimitive.contentOrNull?.let(MedicationEditorFocus.Field::valueOf)
-            assertEquals("$row", row.getValue("to").jsonPrimitive.contentOrNull, MedicationEditorFocus.resolve(event, from = from)?.name)
+            val from = row.getValue("from").jsonPrimitive.contentOrNull?.let { MedicationEditorFocus.Field.valueOf(it.replaceFirstChar(Char::uppercase)) }
+            assertEquals("$row", row.getValue("to").jsonPrimitive.contentOrNull, MedicationEditorFocus.resolve(event, from = from)?.name?.lowercase())
         }
     }
 

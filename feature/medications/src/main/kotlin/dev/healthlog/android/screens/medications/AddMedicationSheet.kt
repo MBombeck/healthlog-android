@@ -313,17 +313,17 @@ fun AddMedicationSheet(
 private fun AddMedicationSheetState.requiredSection(focusManager: FocusManager) = Section {
     HLFormField(stringResource(R.string.med_form_name_label)) {
         TextField(
-            stringResource(R.string.med_form_name_placeholder), name, { name = it }, Modifier.focused(MedicationEditorFocus.Field.name),
+            stringResource(R.string.med_form_name_placeholder), name, { name = it }, Modifier.focused(MedicationEditorFocus.Field.Name),
             keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Words, autoCorrectEnabled = false, imeAction = ImeAction.Next),
-            keyboardActions = KeyboardActions(onNext = { focus(MedicationEditorFocus.Event.Submitted(MedicationEditorFocus.Field.name), focusManager) }),
+            keyboardActions = KeyboardActions(onNext = { focus(MedicationEditorFocus.Event.Submitted(MedicationEditorFocus.Field.Name), focusManager) }),
         )
     }
     HLFormField(stringResource(R.string.med_form_dose_label)) {
         TextField(
-            stringResource(R.string.med_form_dose_placeholder), dose, { dose = it }, Modifier.focused(MedicationEditorFocus.Field.dose),
+            stringResource(R.string.med_form_dose_placeholder), dose, { dose = it }, Modifier.focused(MedicationEditorFocus.Field.Dose),
             keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.None, autoCorrectEnabled = false, imeAction = ImeAction.Done),
             // On iOS the key ends editing without being asked.
-            keyboardActions = KeyboardActions(onDone = { focus(MedicationEditorFocus.Event.Submitted(MedicationEditorFocus.Field.dose), focusManager) }),
+            keyboardActions = KeyboardActions(onDone = { focus(MedicationEditorFocus.Event.Submitted(MedicationEditorFocus.Field.Dose), focusManager) }),
         )
     }
 }

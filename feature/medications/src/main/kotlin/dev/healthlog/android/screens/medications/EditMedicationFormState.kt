@@ -24,7 +24,8 @@ object MedicationTrackIntakeWrite {
 
 /** Where the keyboard of the form belongs. Every decision that moves the focus is made here, the sheet keeps where it is. */
 object MedicationEditorFocus {
-    enum class Field { name, dose }
+    /** Upper case, because every Kotlin enum already has a `name`. */
+    enum class Field { Name, Dose }
 
     sealed interface Event {
         /** The sheet stands. */
@@ -39,8 +40,8 @@ object MedicationEditorFocus {
 
     @Suppress("UNUSED_PARAMETER") // As in Swift: no decision depends on where the focus is, and the callers say it.
     fun resolve(event: Event, from: Field?): Field? = when (event) {
-        is Event.SheetSettled -> Field.name
-        is Event.Submitted -> if (event.field == Field.name) Field.dose else null
+        is Event.SheetSettled -> Field.Name
+        is Event.Submitted -> if (event.field == Field.Name) Field.Dose else null
         is Event.ScheduleEditorEngaged -> null
     }
 }

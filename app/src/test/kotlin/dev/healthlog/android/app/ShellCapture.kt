@@ -71,7 +71,8 @@ class ShellCapture(variant: CaptureVariant) : ScreenCapture(variant) {
             onNodeWithTag("insights.bloodPressure").performClick()
             waitForIdle()
         }) { AuthenticatedShell(remember { container(tab = AppRouter.TabIdentifier.insights) }) }
-        val period = screen.elements.single { it.id == "hl.periodBar" }.frame
+        // At the largest text size a menu stands there instead.
+        val period = screen.elements.singleOrNull { it.id == "hl.periodBar" }?.frame ?: return
         assertEquals(CaptureVariant.HEIGHT - TabBarMetrics.safeArea.value - 8.0, period.y + period.height, 0.5)
     }
 

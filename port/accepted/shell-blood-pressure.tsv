@@ -1,0 +1,101 @@
+# englishDark
+16 128 235 41	id=insights.page.header.title.bloodPressure role=staticText label=Blood pressure heading=True
+342 128 44 44	id=insights.metric.info.bloodPressure role=button label=About Blood pressure actionable=True
+32 464 338 44	role=button actionable=True
+32 464 338 44	role=staticText label=Show all measurements, No entries
+45 739 312 44	id=hl.periodBar role=other label=Select time range
+45 739 52 44	role=button label=Day actionable=True
+97 739 52 44	role=button label=Week actionable=True
+149 739 52 44	role=button label=Month actionable=True selected=True
+201 739 52 44	role=button label=6 months actionable=True
+253 739 52 44	role=button label=Year actionable=True
+305 739 52 44	role=button label=All data actionable=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+25 795 77 53	id=house role=button label=Home actionable=True
+94 795 77 53	id=pills role=button label=Meds actionable=True
+163 795 77 53	id=plus.circle role=button label=Add measurement actionable=True
+231 795 77 53	id=sparkles role=button label=Insights actionable=True selected=True
+300 795 77 53	id=ellipsis role=button label=More actionable=True
+16 128 235 41	text=Blood pressure
+16 128 235 41	text=Blood pressure lines=1
+32 469 167 18	text=Show all measurements lines=1
+32 489 58 14	text=No entries lines=1
+66 752 11 18	text=D lines=1
+116 752 15 18	text=W lines=1
+168 752 14 18	text=M lines=1
+215 752 23 18	text=6M lines=1
+274 752 10 18	text=Y lines=1
+322 752 18 18	text=All lines=1
+# germanLargestFont
+16 128 184 49	id=insights.page.header.title.bloodPressure role=staticText label=Blutdruck heading=True
+322 185 64 64	id=insights.metric.info.bloodPressure role=button label=Info zu Blutdruck actionable=True
+32 541 338 99	role=button actionable=True
+32 541 338 99	role=staticText label=Alle Messungen anzeigen, Keine Einträge
+147 740 107 35	role=button label=Zeitraum value=Monat actionable=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+25 795 77 53	id=house role=button label=Dashboard actionable=True
+94 795 77 53	id=pills role=button label=Medikamente actionable=True
+163 795 77 53	id=plus.circle role=button label=Messwert erfassen actionable=True
+231 795 77 53	id=sparkles role=button label=Insights actionable=True selected=True
+300 795 77 53	id=ellipsis role=button label=Mehr actionable=True
+16 128 184 49	text=Blutdruck
+16 128 184 49	text=Blutdruck lines=1
+32 541 301 68	text=Alle Messungen anzeigen lines=2
+32 611 149 29	text=Keine Einträge lines=1
+147 740 79 35	text=Monat lines=1
+# germanLight
+16 128 151 41	id=insights.page.header.title.bloodPressure role=staticText label=Blutdruck heading=True
+342 128 44 44	id=insights.metric.info.bloodPressure role=button label=Info zu Blutdruck actionable=True
+32 464 338 44	role=button actionable=True
+32 464 338 44	role=staticText label=Alle Messungen anzeigen, Keine Einträge
+45 739 312 44	id=hl.periodBar role=other label=Zeitraum auswählen
+45 739 52 44	role=button label=Tag actionable=True
+97 739 52 44	role=button label=Woche actionable=True
+149 739 52 44	role=button label=Monat actionable=True selected=True
+201 739 52 44	role=button label=6 Monate actionable=True
+253 739 52 44	role=button label=Jahr actionable=True
+305 739 52 44	role=button label=Alle Daten actionable=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+25 795 77 53	id=house role=button label=Dashboard actionable=True
+94 795 77 53	id=pills role=button label=Medikamente actionable=True
+163 795 77 53	id=plus.circle role=button label=Messwert erfassen actionable=True
+231 795 77 53	id=sparkles role=button label=Insights actionable=True selected=True
+300 795 77 53	id=ellipsis role=button label=Mehr actionable=True
+16 128 151 41	text=Blutdruck
+16 128 151 41	text=Blutdruck lines=1
+32 469 181 18	text=Alle Messungen anzeigen lines=1
+32 489 81 14	text=Keine Einträge lines=1
+66 752 10 18	text=T lines=1
+116 752 15 18	text=W lines=1
+168 752 14 18	text=M lines=1
+215 752 23 18	text=6M lines=1
+275 752 9 18	text=J lines=1
+318 752 27 18	text=Alle lines=1
+# koreanLight
+16 128 63 50	id=insights.page.header.title.bloodPressure role=staticText label=혈압 heading=True
+342 128 44 44	id=insights.metric.info.bloodPressure role=button label=혈압 정보 actionable=True
+32 470 338 44	role=button actionable=True
+32 470 338 44	role=staticText label=모든 측정값 보기, 기록 없음
+45 739 312 44	id=hl.periodBar role=other label=기간 선택
+45 739 52 44	role=button label=일 actionable=True
+97 739 52 44	role=button label=주 actionable=True
+149 739 52 44	role=button label=월 actionable=True selected=True
+201 739 52 44	role=button label=6개월 actionable=True
+253 739 52 44	role=button label=연도 actionable=True
+305 739 52 44	role=button label=전체 데이터 actionable=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+25 795 77 53	id=house role=button label=홈 actionable=True
+94 795 77 53	id=pills role=button label=약 actionable=True
+163 795 77 53	id=plus.circle role=button label=측정값 추가 actionable=True
+231 795 77 53	id=sparkles role=button label=인사이트 actionable=True selected=True
+300 795 77 53	id=ellipsis role=button label=더 보기 actionable=True
+16 128 63 50	text=혈압
+16 128 63 50	text=혈압 lines=1
+32 471 105 22	text=모든 측정값 보기 lines=1
+32 495 48 18	text=기록 없음 lines=1
+64 750 14 22	text=일 lines=1
+116 752 15 18	text=W lines=1
+168 752 14 18	text=M lines=1
+215 752 23 18	text=6M lines=1
+272 750 14 22	text=년 lines=1
+317 750 28 22	text=전체 lines=1

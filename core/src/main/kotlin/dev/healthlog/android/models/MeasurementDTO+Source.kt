@@ -19,7 +19,7 @@ enum class ServerMeasurementSource(override val rawValue: String) : RawRepresent
     nightscout("NIGHTSCOUT"),
     telegram("TELEGRAM"),
     mcp("MCP"),
-    external("EXTERNAL"),
+    `external`("EXTERNAL"),
     healthConnect("HEALTH_CONNECT"),
     garmin("GARMIN"),
     import_("IMPORT"),

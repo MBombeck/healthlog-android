@@ -11,7 +11,7 @@ tools/vectors/generate.sh <iOS checkout at the commit in port/ios-ref>
 git diff --stat tools/vectors/values
 ```
 
-It needs a Mac with Swift 6 and about half a gigabyte for the build, no simulator. The run is repeatable: without a change in the Swift code the files stay the same. A new macOS can bring new language data; then only `formats.json` changes, and `CoreFormatVectorTest` says whether Android follows.
+It needs a Mac with Swift 6 and about half a gigabyte for the build, no simulator. The run is repeatable: without a change in the Swift code the files stay the same. A new macOS can bring new language data; then only `formats.json` changes, and `CoreFormatVectorTest` says whether Android follows. Where the two spell something differently (`1'234` in Switzerland, "am" in Mexico), `AppleSpelling` in `IcuFormats.kt` writes it as iOS does.
 
 - `generate.sh` copies the Swift files to `core/ios` and cuts what is pure out of a few view files (`core/cut`): the chart scale, the periods, the rules of the medication form. Both folders are ignored by git and never part of the app.
 - `Sources/vectors` holds the inputs. A new rule gets a row there, not a number in a Kotlin test.

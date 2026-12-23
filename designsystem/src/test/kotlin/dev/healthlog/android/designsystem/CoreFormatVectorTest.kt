@@ -79,7 +79,7 @@ class CoreFormatVectorTest {
                 "$row $key: iOS ${visible(expected)}, here ${visible(actual)}".takeIf { expected != actual }
             }
         }
-        assertEquals("${differences.size} of $group differ", "", differences.take(40).joinToString("\n"))
+        assertEquals("${differences.size} of $group differ", "", differences.joinToString("\n"))
     }
 
     @Test

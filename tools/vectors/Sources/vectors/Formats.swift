@@ -38,6 +38,12 @@ func formatRows() -> [(String, [Row])] {
             clocks.append(["language": name, "hours": forced, "minutes": 1450, "clock": HLTimeFormat.clock(minutesAfterMidnight: 1450, locale: locale)])
         }
     }
+    // Every hour, where the words for the parts of the day differ.
+    for name in ["zh_CN", "nl_NL", "ko_KR", "es_ES", "es_MX", "en_GB"] {
+        for hour in 0 ..< 24 {
+            clocks.append(["language": name, "hours": "h12", "minutes": hour * 60 + 5, "clock": HLTimeFormat.clock(minutesAfterMidnight: hour * 60 + 5, locale: Locale(identifier: "\(name)@hours=h12"))])
+        }
+    }
     let durations = languages.flatMap { name in [0, 29, 30, 3599, 3600, 25_920, 90_000].map { seconds -> Row in
         ["language": name, "seconds": seconds, "text": HLTimeFormat.duration(Double(seconds), locale: Locale(identifier: name)), "cell": MetricDurationFormat.cell(hours: Double(seconds) / 3600, locale: Locale(identifier: name))]
     } }

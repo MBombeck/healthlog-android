@@ -11,7 +11,9 @@ import java.time.temporal.IsoFields
 /**
  * The part of Foundation's gregorian `Calendar` the transferred code uses, so
  * its lines keep their shape. Everything here is about days on the clock of
- * [timeZone]; seconds are added with `Instant.plusSeconds`.
+ * [timeZone]; seconds are added with `Instant.plusSeconds`. Before 1582
+ * Foundation counts in the Julian calendar and this does not; no date of the
+ * app lies there.
  */
 data class Calendar(val timeZone: ZoneId) {
     /** The first moment of the day. Where the clocks skip midnight that is one o'clock. */

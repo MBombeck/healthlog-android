@@ -88,7 +88,7 @@
 {"anchor":null,"course":null,"later":"","localDay":null,"next":null,"startOfDay":null,"text":""},
 {"anchor":null,"course":null,"later":"June","localDay":null,"next":null,"startOfDay":null,"text":"June"},
 {"anchor":null,"course":1780272000000,"later":"2026-06-01x","localDay":null,"next":null,"startOfDay":null,"text":"2026-06-01x"},
-{"anchor":-59043168000000,"course":-59043168000000,"later":"0098-12-31","localDay":-59043166744000,"next":null,"startOfDay":-59043150238000,"text":"0099-01-01"}
+{"anchor":-2209075200000,"course":-2209075200000,"later":"1899-12-30","localDay":-2209073400000,"next":null,"startOfDay":-2209057200000,"text":"1899-12-31"}
 ],
 "dayKeys": [
 {"at":1774740600000,"born":1774765800000,"key":"2026-03-29","left":81000,"start":1774738800000,"zone":"Europe/Berlin"},

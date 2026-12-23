@@ -58,3 +58,5 @@ fun <Item : Any> HlConfirmDestructive(
         title, presenting != null, onDismiss, confirm, item?.let { value -> message?.invoke(value) }, confirmIdentifier, cancel, cancelIdentifier, onCancel,
     ) { item?.let(action) }
 }
+
+// omitted: t_cancel_1976: HLControlWord.cancel, the same word

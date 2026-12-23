@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 """Keeps port/map.tsv: which Swift file became which Kotlin file, and from which release.
 
+A file counts as ported when its Kotlin side has every name it declares and
+every fact in it (source.lost_facts): identifiers, texts, paths, curves with
+their numbers, feedback, sheets, menus and states, also private ones.
+
     portmap.py --ios DIR check            what CI runs; names every file that has drifted
     portmap.py --ios DIR fill             adds rows for new Swift files in scope, fills empty checksums
     portmap.py --ios DIR done SWIFT...    the Kotlin side now matches the reference
@@ -15,6 +19,7 @@ import argparse
 import collections
 import fnmatch
 import hashlib
+import json
 import pathlib
 import re
 import sys
@@ -32,6 +37,8 @@ STATUSES = {
 }
 NEEDS_KOTLIN = {"ported", "adapter"}
 NEEDS_NOTE = {"adapter", "deferred", "dropped"}
+# "later S6 100: HealthLog/Screens/Insights/*.swift", see port/scope.txt.
+LATER = re.compile(r"later (\S+) (\d+): (\S+)")
 OMITTED = re.compile(r"//\s*omitted:\s*([^:]+):\s*\S")
 
 
@@ -61,17 +68,41 @@ def write_rows(rows, port=PORT):
     (port / "map.tsv").write_text("\n".join(["\t".join(COLUMNS), *body]) + "\n")
 
 
-def in_scope(ios, port=PORT):
-    """Swift files that must have a row: everything port/scope.txt matches."""
-    patterns = [line for line in (port / "scope.txt").read_text().splitlines() if line and line[0] != "#"]
+def read_scope(ios, port=PORT):
+    """The Swift files that must have a row, the ones a later package takes with its name, and what is wrong with port/scope.txt."""
     files = sorted(str(p.relative_to(ios)) for p in (ios / "HealthLog").rglob("*.swift"))
-    unused = [p for p in patterns if not any(fnmatch.fnmatchcase(f, p) for f in files)]
-    return [f for f in files if any(fnmatch.fnmatchcase(f, p) for p in patterns)], unused
+    scope, later, problems = set(), {}, []
+    for line in (port / "scope.txt").read_text().splitlines():
+        if not line or line[0] == "#":
+            continue
+        postponed = LATER.fullmatch(line)
+        pattern = postponed[3] if postponed else line
+        matches = [f for f in files if fnmatch.fnmatchcase(f, pattern)]
+        if not postponed:
+            scope.update(matches)
+            if not matches:
+                problems.append(f"scope.txt: {pattern} matches no Swift file")
+            continue
+        for path in matches:
+            later.setdefault(path, postponed[1])
+        if len(matches) != int(postponed[2]):
+            problems.append(f"scope.txt: {pattern} matches {len(matches)} Swift files, not {postponed[2]}; look at what came or went, then correct the number")
+    problems += [f"{path}: scope.txt does not say what happens to it" for path in files if path not in scope and path not in later]
+    return sorted(scope), {path: package for path, package in later.items() if path not in scope}, problems
+
+
+def omitted_names(kotlin):
+    return {name.strip() for match in OMITTED.finditer(kotlin) for name in match[1].split(",")}
+
+
+def read_texts(ios):
+    path = ios / "HealthLog/Resources/Localizable.xcstrings"
+    return source.catalogue(json.loads(path.read_text())["strings"]) if path.is_file() else {}
 
 
 def missing_names(swift, kotlin):
     """Names the Swift file declares that appear nowhere in its Kotlin files."""
-    omitted = {name.strip() for match in OMITTED.finditer(kotlin) for name in match[1].split(",")}
+    omitted = omitted_names(kotlin)
     code = source.strip(kotlin, kotlin=True)
 
     def found(name):
@@ -84,8 +115,9 @@ def missing_names(swift, kotlin):
 def check(ios, port=PORT):
     """Returns the list of problems, empty when the map is right."""
     root, reference, rows, problems = port.parent, read_reference(port), read_rows(port), []
-    scope, unused = in_scope(ios, port)
-    problems += [f"scope.txt: {pattern} matches no Swift file" for pattern in unused]
+    scope, _, unclear = read_scope(ios, port)
+    problems += unclear
+    texts = read_texts(ios)
     problems += [f"{path}: no row in map.tsv" for path in scope if path not in rows]
     for path, row in rows.items():
         def report(text, path=path):
@@ -114,7 +146,8 @@ def check(ios, port=PORT):
         if absent or not kotlin:
             report(f"{row['status']}, but the Kotlin file is missing: {', '.join(absent) or 'none named'}")
         elif row["status"] == "ported":
-            names = missing_names(swift, "\n".join(k.read_text() for k in kotlin))
+            code = "\n".join(k.read_text() for k in kotlin)
+            names = missing_names(swift, code) + source.lost_facts(swift, code, texts, string_name, omitted_names(code))
             if names:
                 report(f"ported without {', '.join(names)}; transfer them or write '// omitted: name: reason'")
     return problems
@@ -122,7 +155,7 @@ def check(ios, port=PORT):
 
 def fill(ios, port=PORT):
     reference, rows = read_reference(port), read_rows(port)
-    for path in in_scope(ios, port)[0]:
+    for path in read_scope(ios, port)[0]:
         rows.setdefault(path, dict.fromkeys(COLUMNS, "") | {"swift": path, "status": "open"})
     for path, row in rows.items():
         if not row["checksum"]:
@@ -194,7 +227,8 @@ def main():
         problems = check(options.ios)
         totals = collections.Counter(row["status"] for row in read_rows().values())
         print("\n".join(problems))
-        print(f"{len(problems)} problem(s). " + ", ".join(f"{totals[s]} {s}" for s in STATUSES))
+        rows, later = read_rows(), read_scope(options.ios)[1]
+        print(f"{len(problems)} problem(s). " + ", ".join(f"{totals[s]} {s}" for s in STATUSES) + f", {sum(path not in rows for path in later)} in later packages")
         sys.exit(bool(problems))
 
 

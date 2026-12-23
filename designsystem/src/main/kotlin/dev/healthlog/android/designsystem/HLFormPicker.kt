@@ -42,3 +42,5 @@ fun <Value> HLFormPicker(
         }
     }
 }
+
+// omitted: haptic: MenuPicker ticks

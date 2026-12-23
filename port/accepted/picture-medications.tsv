@@ -1,0 +1,52 @@
+# englishDark
+16 74 193 41	role=staticText label=Medications heading=True
+336 74 44 44	id=medications.header.customizeButton role=button label=Customize actionable=True
+380 74 44 44	id=medications.header.addButton role=button label=Add medication actionable=True
+16 142 408 15	role=staticText label=Active medications heading=True
+16 165 408 220	id=medications.card.lis role=button label=Lisinopril 10 mg. 8:00 AM. 30-day compliance: 100 percent, Last intake: today, 8:05 AM, Next intake: tomorrow, 8:00 AM actionable=True heading=True actions=['Record with a different dose…']
+32 281 376 28	id=medications.card.compliance.lis role=button label=30-day compliance: 100 percent actionable=True
+32 325 184 44	role=button label=Take actionable=True
+224 325 184 44	role=button label=Skip actionable=True
+16 401 408 220	id=medications.card.nap role=button label=Naproxen 250 mg. 8:00 AM, 8:00 PM. 30-day compliance: 97 percent, Last intake: today, 8:05 AM, Next intake: today, 8:00 PM actionable=True heading=True actions=['Record with a different dose…']
+32 517 376 28	id=medications.card.compliance.nap role=button label=30-day compliance: 97 percent actionable=True
+32 561 184 44	role=button label=Take actionable=True
+224 561 184 44	role=button label=Skip actionable=True
+16 637 408 220	id=medications.card.tru role=button label=Trulicity 1.5 mg. 9:00 AM. 30-day compliance: 100 percent, Last intake: Mon, Nov 23, 9:05 AM, Next intake: tomorrow, 9:00 AM actionable=True heading=True actions=['Record with a different dose…']
+32 753 376 28	id=medications.card.compliance.tru role=button label=30-day compliance: 100 percent actionable=True
+32 797 184 44	role=button label=Take actionable=True
+224 797 184 44	role=button label=Skip actionable=True
+25 877 84 53	id=house role=button label=Home actionable=True
+102 877 84 53	id=pills role=button label=Meds actionable=True selected=True
+178 877 84 53	id=plus.circle role=button label=Add measurement actionable=True
+254 877 84 53	id=sparkles role=button label=Insights actionable=True
+330 877 84 53	id=ellipsis role=button label=More actionable=True
+16 74 193 41	text=Medications
+16 74 193 41	text=Medications lines=1
+16 142 408 15	text=Active medications lines=1
+32 184 328 20	text=Lisinopril 10 mg lines=1
+32 229 77 18	text=Last intake lines=1
+300 229 108 18	text=today, 8:05 AM lines=1
+32 251 80 18	text=Next intake lines=1
+271 251 137 18	text=tomorrow, 8:00 AM lines=1
+32 281 136 18	text=30-day compliance lines=1
+364 281 44 18	text=100% lines=1
+121 338 33 18	text=Take lines=1
+313 338 30 18	text=Skip lines=1
+32 420 328 20	text=Naproxen 250 mg lines=1
+32 465 77 18	text=Last intake lines=1
+300 465 108 18	text=today, 8:05 AM lines=1
+32 487 80 18	text=Next intake lines=1
+301 487 107 18	text=today, 8:00 PM lines=1
+32 517 136 18	text=30-day compliance lines=1
+374 517 34 18	text=97% lines=1
+121 574 33 18	text=Take lines=1
+313 574 30 18	text=Skip lines=1
+32 656 328 20	text=Trulicity 1.5 mg lines=1
+32 701 77 18	text=Last intake lines=1
+249 701 159 18	text=Mon, Nov 23, 9:05 AM lines=1
+32 723 80 18	text=Next intake lines=1
+271 723 137 18	text=tomorrow, 9:00 AM lines=1
+32 753 136 18	text=30-day compliance lines=1
+364 753 44 18	text=100% lines=1
+121 810 33 18	text=Take lines=1
+313 810 30 18	text=Skip lines=1

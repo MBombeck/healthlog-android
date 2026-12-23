@@ -41,7 +41,7 @@ interface SyncStateReading {
 /** One exchange with the server that went through. `Codable` on iOS for the store that keeps it, which brings its serializer. */
 data class SyncActivity(val at: Instant, val channel: SyncChannel) {
     companion object {
-        internal fun latest(candidates: List<SyncActivity?>): SyncActivity? = candidates.filterNotNull().maxByOrNull { it.at }
+        fun latest(candidates: List<SyncActivity?>): SyncActivity? = candidates.filterNotNull().maxByOrNull { it.at }
     }
 }
 

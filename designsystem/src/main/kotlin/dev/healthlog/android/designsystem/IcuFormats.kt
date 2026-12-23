@@ -60,7 +60,7 @@ object IcuFormats : LocaleFormats {
     override fun date(instant: Instant, skeleton: String, locale: Locale, zone: ZoneId): String {
         if (skeleton == "jm") return time(instant, withSeconds = false, locale = locale, zone = zone)
         // "j" is the hour as the region counts it. Hours pinned to the locale are named here: not every ICU looks for them.
-        val hour = when (locale.getUnicodeLocaleType("hc")) {
+        val hour = when (locale.getUnicodeLocaleType("hc").orEmpty()) {
             "h12" -> 'h'
             "h23" -> 'H'
             else -> 'j'

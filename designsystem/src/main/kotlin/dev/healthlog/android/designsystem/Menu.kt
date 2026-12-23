@@ -222,7 +222,7 @@ private fun LiftedMenu(place: Place, onDismiss: () -> Unit, menu: MenuContent.()
             window?.setLayout(WindowManager.LayoutParams.MATCH_PARENT, WindowManager.LayoutParams.MATCH_PARENT)
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
                 window?.addFlags(WindowManager.LayoutParams.FLAG_BLUR_BEHIND)
-                window?.attributes = window?.attributes?.apply { blurBehindRadius = with(density) { UnmeasuredMotion.contextBlur.roundToPx() } }
+                window?.attributes = window.attributes.apply { blurBehindRadius = with(density) { UnmeasuredMotion.contextBlur.roundToPx() } }
             }
         }
         val shown = remember { Animatable(0f) }

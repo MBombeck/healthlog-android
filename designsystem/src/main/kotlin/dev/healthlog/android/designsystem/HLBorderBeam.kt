@@ -23,6 +23,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 /**
  * `.hlBorderBeam(trigger:cornerRadius:lineWidth:tint:)`: a light that runs once
@@ -38,8 +39,10 @@ fun Modifier.hlBorderBeam(trigger: Int, cornerRadius: Dp, lineWidth: Dp = 2.dp, 
     OnChange(trigger) { _, _ ->
         opacity.snapTo(0f)
         if (reduceMotion) {
-            opacity.animateTo(1f, tween(180, easing = EaseOut))
-            opacity.animateTo(0f, tween(450, delayMillis = 170, easing = EaseIn))
+            withContext(RunsWithoutMotion) {
+                opacity.animateTo(1f, tween(180, easing = EaseOut))
+                opacity.animateTo(0f, tween(450, delayMillis = 170, easing = EaseIn))
+            }
             return@OnChange
         }
         sweep.snapTo(0f)

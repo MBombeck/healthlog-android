@@ -1,22 +1,24 @@
 package dev.healthlog.android.designsystem
 
-import androidx.compose.animation.AnimatedContent
-import androidx.compose.animation.slideInHorizontally
-import androidx.compose.animation.slideOutHorizontally
-import androidx.compose.animation.togetherWith
+import androidx.compose.animation.core.Animatable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import dev.healthlog.android.util.Task
 
@@ -220,15 +222,15 @@ fun HLSheetScaffold(
     }
     HlDiscardGuard(isDirty, asksBeforeDiscard, { asksBeforeDiscard = false }, isSaving = isWorking, onDiscard = leave)
 
-    val pushed = stack.pages.lastOrNull()
+    val topInset = host?.topInset ?: 0.dp
     CompositionLocalProvider(LocalHlSheetStack provides stack) {
         Box(modifier.fillMaxSize().hlScreenBackground()) {
-            SafeArea(top = NavigationBarMetrics.sheetHeight, content = content)
+            SafeArea(top = topInset + NavigationBarMetrics.sheetHeight, content = content)
             val spoken = action.confirmLabel
             NavigationBar(
                 title = title,
                 height = NavigationBarMetrics.sheetHeight,
-                topInset = 0.dp,
+                topInset = topInset,
                 leading = if (!showsCloseButton || !HLSheetBar.showsClose(action.kind)) {
                     null
                 } else {
@@ -236,26 +238,40 @@ fun HLSheetScaffold(
                 },
                 trailing = if (spoken == null) null else { { ConfirmItem(spoken, confirmIdentifier, action.isEnabled && !isBusy, runner.isRunning, confirm) } },
             )
-            // A page pushed inside the sheet slides over the form, which keeps its input below it.
-            AnimatedContent(
-                targetState = pushed,
-                transitionSpec = {
-                    val forward = targetState != null
-                    slideInHorizontally(swiftUISmooth(0.35)) { if (forward) it else 0 } togetherWith slideOutHorizontally(swiftUISmooth(0.35)) { if (forward) 0 else it }
-                },
-                label = "sheet stack",
-            ) { page ->
-                if (page != null) {
-                    Box(Modifier.fillMaxSize().hlScreenBackground()) {
-                        SafeArea(top = NavigationBarMetrics.sheetHeight, content = page.content)
-                        NavigationBar(
-                            title = page.title,
-                            height = NavigationBarMetrics.sheetHeight,
-                            topInset = 0.dp,
-                            leading = { BarButton("chevron.backward", localizedString("Back"), identifier = "BackButton", action = stack::pop) },
-                        )
-                    }
-                }
+            SheetPages(stack, topInset)
+        }
+    }
+}
+
+/**
+ * The pages pushed inside the sheet, over the form, which keeps its input below
+ * them. Each comes from the right and leaves there; the ones below keep their
+ * place and their state, so going back uncovers them.
+ */
+@Composable
+private fun SheetPages(stack: HLSheetStack, topInset: Dp) {
+    // Also the ones that are still sliding out.
+    val shown = remember { mutableStateListOf<HLSheetStack.Page>() }
+    for (page in stack.pages) if (page !in shown) shown += page
+    val slide = hlAnimation(UnmeasuredMotion.push())
+    val beside = if (LocalAccessibilityReduceMotion.current) 0f else 1f
+    for (page in shown.toList()) {
+        key(page) {
+            val isPushed = page in stack.pages
+            // 0 is in its place, 1 beside the sheet.
+            val place = remember { Animatable(beside) }
+            LaunchedEffect(isPushed) {
+                place.animateTo(if (isPushed) 0f else 1f, slide)
+                if (!isPushed) shown -= page
+            }
+            Box(Modifier.fillMaxSize().graphicsLayer { translationX = size.width * place.value }.hlScreenBackground()) {
+                SafeArea(top = topInset + NavigationBarMetrics.sheetHeight, content = page.content)
+                NavigationBar(
+                    title = page.title,
+                    height = NavigationBarMetrics.sheetHeight,
+                    topInset = topInset,
+                    leading = { BarButton("chevron.backward", localizedString("Back"), identifier = "BackButton", action = stack::pop) },
+                )
             }
         }
     }

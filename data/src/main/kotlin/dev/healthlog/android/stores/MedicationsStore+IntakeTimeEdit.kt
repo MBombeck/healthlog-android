@@ -72,3 +72,5 @@ internal fun MedicationsStore.Companion.locallyPatched(
         snoozedUntil = original.snoozedUntil,
     )
 }
+
+// omitted: med_intake_taken_at_out_of_range: in MedicationsStore+IntakeMutations, for both ways to change a time

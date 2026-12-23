@@ -162,7 +162,7 @@ internal fun MenuPopup(isPresented: Boolean, onDismiss: () -> Unit, content: Men
     val position = remember(gap, margin) { MenuPosition(gap, margin) }
     Popup(position, onDismissRequest = onDismiss, properties = PopupProperties(focusable = true, clippingEnabled = false)) {
         val shown = remember { Animatable(0f) }
-        val spec = hlAnimation<Float>(swiftUISpring(response = 0.3, dampingFraction = 0.82))
+        val spec = hlAnimation(UnmeasuredMotion.menu())
         LaunchedEffect(Unit) { shown.animateTo(1f, spec) }
         val shape = RoundedRectangle(HLRadius.xxl)
         Column(
@@ -239,7 +239,7 @@ internal val PopupShadowRoom: Dp = 40.dp
 /** A tap in that room is a tap beside the card; on the card itself it does nothing. */
 internal fun Modifier.closesBeside(onDismiss: () -> Unit): Modifier = pointerInput(Unit) { detectTapGestures { onDismiss() } }
 
-/** Under the control it belongs to, above it where there is no room below, always inside the window. */
+/** Under the control it belongs to, above it where there is no room below, over it where neither is enough. Always inside the window. */
 private class MenuPosition(private val gap: Int, private val margin: Int) : PopupPositionProvider {
     var originX = 0.5f
         private set
@@ -252,9 +252,14 @@ private class MenuPosition(private val gap: Int, private val margin: Int) : Popu
         val x = (anchorBounds.center.x - popupContentSize.width / 2).coerceIn(-reach, maxOf(-reach, windowSize.width - popupContentSize.width + reach))
         val below = anchorBounds.bottom + gap - margin
         val above = anchorBounds.top - gap + margin - popupContentSize.height
-        val fitsBelow = below + popupContentSize.height - reach <= windowSize.height || above + reach < 0
+        val lowest = windowSize.height + reach - popupContentSize.height
+        val y = when {
+            below <= lowest -> below
+            above + reach >= 0 -> above
+            else -> maxOf(-reach, lowest)
+        }
         originX = ((anchorBounds.center.x - x) / popupContentSize.width.toFloat().coerceAtLeast(1f)).coerceIn(0f, 1f)
-        originY = if (fitsBelow) 0f else 1f
-        return IntOffset(x, if (fitsBelow) below else above)
+        originY = ((anchorBounds.center.y - y) / popupContentSize.height.toFloat().coerceAtLeast(1f)).coerceIn(0f, 1f)
+        return IntOffset(x, y)
     }
 }

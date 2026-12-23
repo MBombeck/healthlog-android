@@ -32,6 +32,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 
@@ -56,7 +57,7 @@ fun <T> SegmentedPicker(
         modifier.fillMaxWidth().alpha(if (isEnabled) 1f else 0.5f).height(32.dp).background(SystemColor.tertiarySystemFill, Capsule).selectableGroup(),
     ) {
         val segment = maxWidth / options.size.coerceAtLeast(1)
-        val lens by animateDpAsState(segment * options.indexOf(selection).coerceAtLeast(0), hlAnimation(swiftUISnappy(0.3)), label = "segment")
+        val lens by animateDpAsState(segment * options.indexOf(selection).coerceAtLeast(0), hlAnimation(UnmeasuredMotion.segment()), label = "segment")
         if (selection in options) {
             Box(
                 Modifier
@@ -105,6 +106,21 @@ fun <T> SegmentedPicker(
     }
 }
 
+/** `Picker(selection:) { } label: { HLRowTitle(…) }` in a form: the title at the left, the chosen value in the room it leaves. */
+@Composable
+fun <T> Picker(
+    title: String,
+    options: List<T>,
+    selection: T,
+    onSelect: (T) -> Unit,
+    label: @Composable (T) -> String,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+) = Row(modifier.fillMaxWidth(), Arrangement.SpaceBetween, Alignment.CenterVertically) {
+    HLRowTitle(title)
+    Box(Modifier.weight(1f, fill = false).padding(start = HLSpace.lg)) { MenuPicker(title, options, selection, onSelect, label, enabled = enabled) }
+}
+
 /**
  * `Picker { }.pickerStyle(.menu)`: the chosen value with the menu sign; a tap
  * lists the choices with a check at the chosen one. Read as [title] with the
@@ -121,6 +137,8 @@ fun <T> MenuPicker(
     enabled: Boolean = true,
     font: Font = Font.hlBody,
     foregroundStyle: Color = HLText.primary,
+    /** The system's picker keeps its value on one line and cuts it in the middle. */
+    wraps: Boolean = false,
 ) {
     val haptics = LocalHapticFeedback.current
     val value = label(selection)
@@ -140,13 +158,13 @@ fun <T> MenuPicker(
         },
         enabled = enabled,
     ) {
-        Row(horizontalArrangement = Arrangement.spacedBy(HLSpace.xs), verticalAlignment = Alignment.CenterVertically) { MenuPickerLabel(value, font, foregroundStyle) }
+        Row(horizontalArrangement = Arrangement.spacedBy(HLSpace.xs), verticalAlignment = Alignment.CenterVertically) { MenuPickerLabel(value, font, foregroundStyle, wraps) }
     }
 }
 
 /** The words and the sign of a menu that chooses. */
 @Composable
-internal fun RowScope.MenuPickerLabel(value: String, font: Font, foregroundStyle: Color) {
-    Text(value, Modifier.weight(1f, fill = false).alignByBaseline(), font, foregroundStyle)
+private fun RowScope.MenuPickerLabel(value: String, font: Font, foregroundStyle: Color, wraps: Boolean) {
+    Text(value, Modifier.weight(1f, fill = false).alignByBaseline(), font, foregroundStyle, if (wraps) null else 1, truncationMode = TextOverflow.MiddleEllipsis)
     Image("chevron.up.chevron.down", Modifier.alignByBaseline().clearAndSetSemantics {}, Font.hlFootnote.weight(Font.Weight.semibold), foregroundStyle)
 }

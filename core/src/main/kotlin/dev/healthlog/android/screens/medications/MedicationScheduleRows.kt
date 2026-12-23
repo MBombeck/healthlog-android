@@ -34,5 +34,4 @@ object MedicationScheduleRows {
 
 internal fun MedicationScheduleDTO.echoing(echo: MedicationScheduleRows.SlotEcho?): MedicationScheduleDTO =
     if (echo == null) this else copy(label = echo.label, dose = echo.dose, resolvedUnitsPerDose = null)
-// omitted: readOnlyLines: needs MedicationPlanText, a text of the medications module
-// omitted: MedicationLockedScheduleSection: a view, belongs to the medications module
+// omitted: readOnlyLines, MedicationLockedScheduleSection, entries: what the editor of an existing medication shows of rows it cannot hold as one rhythm, comes with it

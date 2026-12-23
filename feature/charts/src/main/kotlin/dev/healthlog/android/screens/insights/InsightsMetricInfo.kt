@@ -35,3 +35,7 @@ object InsightsMetricInfo {
         HLInfoContent.Section.method(MedicalSourceTopic.Correlations).takeIf { showsCorrelation },
     )
 }
+
+// omitted: insights_intraday_title, insights_intraday_caption: the day curve of the pulse, with its page
+// omitted: sleep_debt_title, sleep_debt_computedinfo, sleep_chronotype_title, sleep_chronotype_info, sources_sheet_methodtitle: with the sleep page
+// omitted: insights_sametimebaseline_title, insights_sametimebaseline_info_dailytotal: with the pages of the daily sums

@@ -56,6 +56,53 @@ cut_block() { # <file> <first line, as a pattern> <indentation>
     cut_block Screens/Medications/MedicationScheduleRows.swift 'extension MedicationScheduleDTO'
 } > core/cut/Medications.swift
 
+# The closure that opens on a line, as the body of a function.
+cut_closure() { # <file> <opening line, as a pattern> <signature>
+    echo "    $3 {"
+    awk -v start="$2" '!on && $0 ~ start { on = 1; match($0, /^ */); depth = RLENGTH; next }
+        on { match($0, /^ */); if (RLENGTH == depth && $0 ~ /^ *}/) exit; print }' "$ios/$1" | grep . || { echo "$1 has no $2" >&2; exit 1; }
+    echo '    }'
+}
+# The form for a new medication without its view: the values it holds, its rules and its save, line by line.
+form=Screens/Medications/AddMedicationSheet.swift
+{
+    echo 'import SwiftUI'
+    cut_block Screens/Medications/EditMedicationFormState.swift 'enum MedicationTrackIntakeWrite'
+    cut_block Screens/Medications/EditMedicationFormState.swift 'enum MedicationEditorFocus'
+    cut_block Screens/Medications/MedicationTrackIntakeSection.swift 'struct MedicationTrackIntakeFormValue'
+    cut_block Screens/Medications/MedicationTreatmentClassOption.swift 'enum MedicationTreatmentClassOption'
+    cut_block Screens/Medications/MedicationDeliveryFormOption.swift 'enum MedicationDeliveryFormOption'
+    cut_block $form 'struct ScheduleTimeRow'
+    cut_block $form 'enum MedicationCategoryOption'
+    echo 'enum CadenceWeekdayChips {'
+    cut_block Screens/Medications/CadencePicker.swift 'static func toggled' '    '
+    echo '}'
+    echo 'nonisolated(unsafe) var heldNow = Date.now, heldZone = TimeZone.gmt'
+    echo 'enum CourseWindowRow {'
+    cut_block Screens/Medications/CourseWindowRow.swift 'nonisolated static func today' '    ' | sed 's/= \.now/= heldNow/; s/ProfileDay\.timeZone/heldZone/'
+    cut_block Screens/Medications/CourseWindowRow.swift 'nonisolated static func normalized' '    '
+    echo '}'
+    echo 'final class AddMedicationForm {'
+    echo '    final class Store {'
+    echo '        enum WriteOutcome { case success, queued, failed(HLError) }'
+    echo '        var medications: [Medication] = [], bodies: [MedicationsRepository.MedicationCreate] = []'
+    echo '        func create(_ body: MedicationsRepository.MedicationCreate) -> WriteOutcome { bodies.append(body); return .success }'
+    echo '    }'
+    echo '    let store = Store()'
+    echo '    let onSaved: () -> Void = {}'
+    sed -n 's/^    @State private var/    var/p' "$ios/$form"
+    for part in 'private var isOneShot' 'private var formFingerprint' 'private var isDirty' 'private func enforceTimeConstraints' \
+        'private var isValid' 'private func save' 'private var parsedDosesPerUnit'; do
+        cut_block $form "$part" '    '
+    done | sed 's/^    private /    /; s/ async//; s/await //'
+    cut_closure $form 'onChange.of: cadenceKind' 'func cadenceKindChanged(_ oldKind: CadenceKind, _ newKind: CadenceKind)'
+    cut_closure Screens/Medications/CourseWindowRow.swift 'onChange.of: startsOn' 'func startsOnChanged(_ newStart: Date?)'
+    cut_closure Screens/Medications/CourseWindowRow.swift 'set: . noEnd in' 'func setNoEnd(_ noEnd: Bool)' | sed 's/Self\./CourseWindowRow./'
+    cut_closure Screens/Medications/InjectionSiteTrackingSection.swift 'set: . isOn in' 'func setAllowed(_ isOn: Bool, site: InjectionSite)'
+    echo '}'
+} > core/cut/Form.swift
+
+
 mkdir -p values
 # TZ and the language are fixed: a default of the device must not reach the values.
 TZ=UTC LC_ALL=en_US.UTF-8 ${HEAVY:-} swift run -c debug vectors values

@@ -102,3 +102,4 @@ private fun headerRow(descriptor: InsightsMetricStatusCard.Descriptor) {
     }
 }
 // omitted: chipCaptionRow, headlineRow: one condition each, above
+// omitted: t_trend_9e21: the name of the line of the metrics without a target

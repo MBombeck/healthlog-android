@@ -110,11 +110,8 @@ private fun AssessmentBody(state: AssessmentCardState.Ready) {
 @Composable
 private fun provenance(state: AssessmentCardState.Ready) {
     val label = localizedString("insights.metric.assessment.aiLabel")
-    val words = if (state.updatedAt == null) {
-        label
-    } else {
-        "$label, ${localizedString("insights.briefingHero.generatedPrefix").lowercase(LocalConfiguration.current.locales[0])} ${HLDateFormat.relativeTime(state.updatedAt)}"
-    }
+    val created = localizedString("insights.briefingHero.generatedPrefix").lowercase(LocalConfiguration.current.locales[0])
+    val words = if (state.updatedAt == null) label else "$label, $created ${HLDateFormat.relativeTime(state.updatedAt)}"
     val cached = localizedString("Cached")
     Row(
         Modifier.testTag("insights.metric.assessment.generated").semantics(mergeDescendants = true) {},

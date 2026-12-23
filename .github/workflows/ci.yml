@@ -94,11 +94,8 @@ jobs:
           restore-keys: robolectric-
 
       # --continue: one push reports everything that is wrong.
-      # The shrunk release build takes four minutes and is made after a merge.
       - name: Build, test, lint
-        run: |
-          ./gradlew --continue ${{ matrix.tasks }} \
-            ${{ github.event_name != 'pull_request' && matrix.part == 'rest' && ':app:assembleRelease' || '' }}
+        run: ./gradlew --continue ${{ matrix.tasks }}
 
       - name: Upload captures
         if: always()
@@ -118,6 +115,29 @@ jobs:
           name: reports-${{ matrix.part }}
           path: "**/build/reports/"
           retention-days: 7
+
+  # The shrunk release build needs the memory of a machine for itself. It is made after a merge.
+  release:
+    needs: guards
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+        with:
+          cache-read-only: false
+
+      - name: Build the release
+        run: ./gradlew :app:assembleRelease
 
   captures:
     needs: build

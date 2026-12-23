@@ -440,6 +440,60 @@
         "X-Device-Id" : "device-1"
       },
       "method" : "GET",
+      "path" : "/api/medications/mkshot-med-lisinopril/inventory",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "items" : [
+
+          ],
+          "meta" : {
+            "total" : 0
+          },
+          "summary" : null
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/medications/mkshot-med-lisinopril/dose-history",
+      "query" : [
+        [
+          "from",
+          "2025-12-22T12:02:03Z"
+        ],
+        [
+          "to",
+          "2026-12-23T12:02:03Z"
+        ]
+      ],
+      "response" : [
+
+      ],
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
       "path" : "/api/medications/mkshot-med-lisinopril/efficacy",
       "query" : [
 
@@ -629,64 +683,10 @@
         "windowDays" : 90
       },
       "status" : 200
-    },
-    {
-      "body" : null,
-      "headers" : {
-        "Accept" : "application/json",
-        "Accept-Language" : "en",
-        "Authorization" : "Bearer bearer-1",
-        "X-Client-Type" : "native",
-        "X-Device-Id" : "device-1"
-      },
-      "method" : "GET",
-      "path" : "/api/medications/mkshot-med-lisinopril/dose-history",
-      "query" : [
-        [
-          "from",
-          "2025-12-22T11:53:24Z"
-        ],
-        [
-          "to",
-          "2026-12-23T11:53:24Z"
-        ]
-      ],
-      "response" : [
-
-      ],
-      "status" : 200
-    },
-    {
-      "body" : null,
-      "headers" : {
-        "Accept" : "application/json",
-        "Accept-Language" : "en",
-        "Authorization" : "Bearer bearer-1",
-        "X-Client-Type" : "native",
-        "X-Device-Id" : "device-1"
-      },
-      "method" : "GET",
-      "path" : "/api/medications/mkshot-med-lisinopril/inventory",
-      "query" : [
-
-      ],
-      "response" : {
-        "data" : {
-          "items" : [
-
-          ],
-          "meta" : {
-            "total" : 0
-          },
-          "summary" : null
-        },
-        "error" : null
-      },
-      "status" : 200
     }
   ],
   "flow" : "store.detailOlderServer",
-  "moment" : "2026-12-23T11:53:18Z",
+  "moment" : "2026-12-23T12:01:56Z",
   "said" : [
     "-|false|30|false|true",
     "server|100|29|29|30|0",

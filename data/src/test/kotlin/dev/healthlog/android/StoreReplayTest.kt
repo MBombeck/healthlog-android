@@ -2,6 +2,7 @@ package dev.healthlog.android
 
 import dev.healthlog.android.cache.SWRCache
 import dev.healthlog.android.cache.SWRCoordinator
+import dev.healthlog.android.designsystem.IcuFormats
 import dev.healthlog.android.models.BloodPressureTimeOfDay
 import dev.healthlog.android.models.EmptyReason
 import dev.healthlog.android.models.IntakeStatus
@@ -29,16 +30,25 @@ import dev.healthlog.android.stores.chartCardPoints
 import dev.healthlog.android.stores.choosePartOfDay
 import dev.healthlog.android.stores.complianceKPIState
 import dev.healthlog.android.stores.create
+import dev.healthlog.android.stores.daySlots
+import dev.healthlog.android.stores.deleteIntake
 import dev.healthlog.android.stores.derivedTodayIntakes
+import dev.healthlog.android.stores.editIntakeTakenAt
+import dev.healthlog.android.stores.endMedication
 import dev.healthlog.android.stores.load
 import dev.healthlog.android.stores.loadPartOfDay
+import dev.healthlog.android.stores.logIntakeFree
 import dev.healthlog.android.stores.markIntakeQuickUndoable
+import dev.healthlog.android.stores.markIntakeRetroactively
+import dev.healthlog.android.stores.pauseMedication
+import dev.healthlog.android.stores.pinIntakeToSlot
 import dev.healthlog.android.stores.rangeChange
+import dev.healthlog.android.stores.reactivateMedication
 import dev.healthlog.android.stores.rollbackOptimisticMark
 import dev.healthlog.android.stores.todayState
+import dev.healthlog.android.stores.unpinIntake
 import dev.healthlog.android.stores.update
 import dev.healthlog.android.stores.verlaufGlyphs
-import dev.healthlog.android.designsystem.IcuFormats
 import dev.healthlog.android.util.Calendar
 import dev.healthlog.android.util.HLError
 import dev.healthlog.android.util.InMemoryUserDefaults
@@ -46,6 +56,7 @@ import dev.healthlog.android.util.LocaleFormats
 import dev.healthlog.android.util.rounded
 import dev.healthlog.android.util.swiftDescription
 import dev.healthlog.android.widgetshared.ResolvedDoseLedger
+import java.time.Instant
 import java.time.ZoneId
 import kotlinx.coroutines.flow.MutableStateFlow
 import org.junit.Before
@@ -101,7 +112,9 @@ class StoreReplayTest : ReplayTest() {
         return store to undo
     }
 
-    private fun sayToday(store: MedicationsStore, after: String) {
+    /** Lets the requests a step has started end first, so no next step finds them under way. */
+    private suspend fun sayToday(store: MedicationsStore, after: String) {
+        store.awaitAuthenticatedSessionQuiescence()
         say("after", after, word(store.error))
         for (row in store.derivedTodayIntakes) {
             say("  dose", row.id, row.medicationId, row.status.rawValue, wire(row.scheduledAt), wire(row.takenAt))
@@ -181,6 +194,34 @@ class StoreReplayTest : ReplayTest() {
         sayToday(store, after = "signed out")
     }
 
+    /** A local time of the day of the recording. */
+    private fun at(hour: Int): Instant = moment.atZone(berlin).toLocalDate().atTime(hour, 0).atZone(berlin).toInstant()
+
+    @Test
+    fun `doses and medications corrected afterwards`() = flow("store.corrections") { w, _ ->
+        val (store, _) = makeStore(w)
+        store.load()
+        sayToday(store, after = "load")
+        say(word(store.editIntakeTakenAt("med-1", "intake-1", takenAt = at(9), now = moment)))
+        sayToday(store, after = "another time")
+        say(word(store.editIntakeTakenAt("med-1", "intake-1", takenAt = moment.plusSeconds(2 * 86_400), now = moment)))
+        sayToday(store, after = "a time to come")
+        say(word(store.markIntakeRetroactively("med-1", "intake-1", IntakeStatus.skipped, scheduledAt = at(8), now = moment)))
+        sayToday(store, after = "skipped after all")
+        say(word(store.pinIntakeToSlot("med-1", "intake-1", slotInstant = at(20))))
+        say(word(store.unpinIntake("med-1", "intake-1")))
+        sayToday(store, after = "pinned and unpinned")
+        say(word(store.deleteIntake("med-1", "intake-1")))
+        sayToday(store, after = "deleted")
+        say(word(store.logIntakeFree("med-2", takenAt = at(10), skipped = false, doseTaken = "500 mg")))
+        sayToday(store, after = "entered by hand")
+        say("slots", store.daySlots("med-2", day = moment)?.size ?: -1)
+        say(word(store.endMedication("med-2", on = moment)))
+        say(word(store.pauseMedication("med-1")))
+        say(word(store.reactivateMedication("med-1")))
+        sayList(store, after = "ended, paused and taken up")
+    }
+
     @Test
     fun `one medication with its history`() = detail("store.detail")
 
@@ -206,7 +247,7 @@ class StoreReplayTest : ReplayTest() {
             is MedicationDetailStore.ComplianceKPIState.Unavailable -> say("unavailable")
         }
         say(store.verlaufGlyphs(days = 14, now = moment).joinToString(",") { it.name })
-        say(store.inventoryItems?.size ?: -1, store.inventorySummary?.dosesRemaining ?: -1.0, store.details?.doseChanges?.size ?: -1)
+        say(store.inventoryItems?.size ?: -1, store.inventorySummary?.dosesRemaining ?: -1, store.details?.doseChanges?.size ?: -1)
         store.loadMoreIntakes()
         say(store.intakes.size, store.hasMoreIntakes)
         val id = store.intakes.first().id

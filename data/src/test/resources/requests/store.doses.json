@@ -425,7 +425,7 @@
       "body" : {
         "intakeId" : "intake-3",
         "status" : "pending",
-        "takenAt" : "2026-12-23T11:53:19Z"
+        "takenAt" : "2026-12-23T12:01:57Z"
       },
       "headers" : {
         "Accept" : "application/json",
@@ -660,7 +660,7 @@
       "body" : {
         "intakeId" : "intake-3",
         "status" : "skipped",
-        "takenAt" : "2026-12-23T11:53:18Z"
+        "takenAt" : "2026-12-23T12:01:56Z"
       },
       "headers" : {
         "Accept" : "application/json",
@@ -778,11 +778,11 @@
         "entries" : [
           {
             "forceSlotInstant" : "2026-12-23T17:00:00Z",
-            "idempotencyKey" : "81b0c7a1-c5b9-4f0a-b13d-16bdcd1a3294",
+            "idempotencyKey" : "d066140e-e028-4e4c-bbe2-00f3d222b1be",
             "medicationId" : "med-3",
             "scheduledFor" : "2026-12-23T17:00:00Z",
             "skipped" : false,
-            "takenAt" : "2026-12-23T11:53:18Z"
+            "takenAt" : "2026-12-23T12:01:56Z"
           }
         ]
       },
@@ -1336,7 +1336,7 @@
     }
   ],
   "flow" : "store.doses",
-  "moment" : "2026-12-23T11:53:18Z",
+  "moment" : "2026-12-23T12:01:56Z",
   "said" : [
     "after|load|-",
     "  active|Naproxen 250 mg, Lisinopril 10 mg, Vitamin D 1000 IU, Insulin 8 IU",
@@ -1371,7 +1371,7 @@
     "after|taken without a row|-",
     "  dose|intake-1|med-1|taken|2026-12-23T07:00:00Z|2026-12-23T07:00:00Z",
     "  dose|intake-3|med-2|taken|2026-12-23T11:00:00Z|2026-12-23T11:00:00Z",
-    "  dose|synth:med-3|2026-12-23T17:00:00Z|med-3|taken|2026-12-23T17:00:00Z|2026-12-23T11:53:18Z",
+    "  dose|synth:med-3|2026-12-23T17:00:00Z|med-3|taken|2026-12-23T17:00:00Z|2026-12-23T12:01:56Z",
     "  dose|intake-2|med-1|pending|2026-12-23T19:00:00Z|-",
     "  today|4|3|1|med-1",
     "after|undone without a row|-",

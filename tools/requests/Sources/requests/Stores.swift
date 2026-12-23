@@ -11,13 +11,18 @@ private struct Online: ReachabilityProviding {
     func isCurrentlyOnline() async -> Bool { true }
 }
 
-/// A local time of the day of this run, as the server writes it.
-private func today(_ hour: Int) -> String {
+/// A local time of the day of this run.
+private func at(_ hour: Int) -> Date {
     var calendar = Calendar(identifier: .gregorian)
     calendar.timeZone = berlin
+    return calendar.date(bySettingHour: hour, minute: 0, second: 0, of: moment)!
+}
+
+/// The same as the server writes it.
+private func today(_ hour: Int) -> String {
     let formatter = ISO8601DateFormatter()
     formatter.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
-    return formatter.string(from: calendar.date(bySettingHour: hour, minute: 0, second: 0, of: moment)!)
+    return formatter.string(from: at(hour))
 }
 
 private let medications = """
@@ -47,6 +52,12 @@ private func world(refusing: (Int, String)? = nil) -> (String, String) -> (Int, 
             sent(#"{"id":"intake-3","medicationId":"med-2","scheduledFor":"\#(today(12))","takenAt":"\#(today(12))","skipped":false,"syncVersion":4}"#)
         case ("POST", "/api/medications/intake/bulk"):
             sent(#"{"entries":[{"index":0,"status":"inserted","intake":{"id":"intake-9","syncVersion":2},"slotInstant":"\#(today(18))"}]}"#)
+        case ("PUT", "/api/medications/med-1/intake/intake-1"):
+            sent(#"{"id":"intake-1","medicationId":"med-1","scheduledFor":"\#(today(8))","takenAt":"\#(today(9))","skipped":false,"syncVersion":5,"slotInstant":"\#(today(8))"}"#)
+        case ("POST", "/api/medications/med-2/intake"):
+            sent(#"{"id":"intake-8","medicationId":"med-2","scheduledFor":"\#(today(12))","takenAt":"\#(today(10))","skipped":false,"syncVersion":1,"slotInstant":"\#(today(12))"}"#)
+        case ("GET", "/api/medications/med-2/dose-history"):
+            sent(#"{"from":"\#(today(0))","to":"\#(today(23))","family":"daily","hasExpectedSlots":true,"rows":[{"kind":"slot","at":"\#(today(12))","timeOfDay":"12:00","status":"upcoming"}]}"#)
         case ("DELETE", _): sent(#"{"deleted":true}"#)
         case ("POST", "/api/medications"): sent(#"{"id":"med-6","name":"Magnesium","dose":"300 mg","active":true,"schedules":[]}"#)
         case ("PUT", "/api/medications/med-1"): sent(#"{"id":"med-1","name":"Lisinopril","dose":"20 mg","active":true,"schedules":[]}"#)
@@ -83,7 +94,9 @@ private func word(_ outcome: MedicationsStore.WriteOutcome) -> String {
     return (store, undo)
 }
 
-@MainActor private func sayToday(_ store: MedicationsStore, after step: String) {
+/// Lets the requests a step has started end first, so no next step finds them under way.
+@MainActor private func sayToday(_ store: MedicationsStore, after step: String) async {
+    await store.awaitAuthenticatedSessionQuiescence()
     say("after", step, word(store.error))
     for row in store.derivedTodayIntakes { say("  dose", row.id, row.medicationId, row.status.rawValue, wire(row.scheduledAt), wire(row.takenAt)) }
     switch store.todayState {
@@ -105,20 +118,20 @@ private func word(_ outcome: MedicationsStore.WriteOutcome) -> String {
         await store.load()
         await store.awaitAuthenticatedSessionQuiescence()
         sayList(store, after: "load")
-        sayToday(store, after: "load")
+        await sayToday(store, after: "load")
         say(word(await store.markIntakeQuickUndoable(intakeId: "intake-3", status: .taken, now: moment)))
-        sayToday(store, after: "taken")
+        await sayToday(store, after: "taken")
         await undo.performUndo()
-        sayToday(store, after: "undone")
+        await sayToday(store, after: "undone")
         say(word(await store.markIntakeQuickUndoable(intakeId: "intake-3", status: .skipped, now: moment)))
-        sayToday(store, after: "skipped")
+        await sayToday(store, after: "skipped")
         let without = store.derivedTodayIntakes.first { $0.medicationId == "med-3" }!.id
         say(word(await store.markIntakeQuickUndoable(intakeId: without, status: .taken, now: moment)))
-        sayToday(store, after: "taken without a row")
+        await sayToday(store, after: "taken without a row")
         await undo.performUndo()
-        sayToday(store, after: "undone without a row")
+        await sayToday(store, after: "undone without a row")
         await store.load(force: true)
-        sayToday(store, after: "read again")
+        await sayToday(store, after: "read again")
     }
     for (name, answer) in [("store.refused", (422, #"{"data":null,"error":"No such dose","meta":{"errorCode":"medications.intake.invalid"}}"#)), ("store.unreachable", (503, ""))] {
         await flow(name, answers: world(refusing: answer)) { w in
@@ -126,7 +139,7 @@ private func word(_ outcome: MedicationsStore.WriteOutcome) -> String {
             await store.load()
             await store.awaitAuthenticatedSessionQuiescence()
             say(word(await store.markIntakeQuickUndoable(intakeId: "intake-3", status: .taken, now: moment)))
-            sayToday(store, after: "taken")
+            await sayToday(store, after: "taken")
             say("undo", undo.current != nil, "waiting", await w.outbox.snapshot.map(\.kind.rawValue).joined(separator: ","))
             say(word(await store.update(id: "med-1", patch: .init(dose: "20 mg"))))
             sayList(store, after: "changed")
@@ -147,7 +160,33 @@ private func word(_ outcome: MedicationsStore.WriteOutcome) -> String {
         sayList(store, after: "archived")
         store.clearOnLogout()
         sayList(store, after: "signed out")
-        sayToday(store, after: "signed out")
+        await sayToday(store, after: "signed out")
+    }
+}
+
+@MainActor private func corrections() async {
+    await flow("store.corrections", answers: world()) { w in
+        let (store, _) = try makeStore(w)
+        await store.load()
+        await sayToday(store, after: "load")
+        say(word(await store.editIntakeTakenAt(medicationId: "med-1", eventId: "intake-1", takenAt: at(9), now: moment)))
+        await sayToday(store, after: "another time")
+        say(word(await store.editIntakeTakenAt(medicationId: "med-1", eventId: "intake-1", takenAt: moment.addingTimeInterval(2 * 86400), now: moment)))
+        await sayToday(store, after: "a time to come")
+        say(word(await store.markIntakeRetroactively(medicationId: "med-1", eventId: "intake-1", status: .skipped, scheduledAt: at(8), now: moment)))
+        await sayToday(store, after: "skipped after all")
+        say(word(await store.pinIntakeToSlot(medicationId: "med-1", eventId: "intake-1", slotInstant: at(20))))
+        say(word(await store.unpinIntake(medicationId: "med-1", eventId: "intake-1")))
+        await sayToday(store, after: "pinned and unpinned")
+        say(word(await store.deleteIntake(medicationId: "med-1", eventId: "intake-1")))
+        await sayToday(store, after: "deleted")
+        say(word(await store.logIntakeFree(medicationId: "med-2", takenAt: at(10), skipped: false, doseTaken: "500 mg")))
+        await sayToday(store, after: "entered by hand")
+        say("slots", await store.daySlots(medicationId: "med-2", day: moment)?.count ?? -1)
+        say(word(await store.endMedication(id: "med-2", on: moment)))
+        say(word(await store.pauseMedication(id: "med-1")))
+        say(word(await store.reactivateMedication(id: "med-1")))
+        sayList(store, after: "ended, paused and taken up")
     }
 }
 
@@ -225,6 +264,7 @@ private func rounded(_ value: Double?) -> String { value.map { "\(($0 * 1000).ro
 
 @MainActor func storeFlows() async {
     await doses()
+    await corrections()
     await detail()
     await chart()
 }

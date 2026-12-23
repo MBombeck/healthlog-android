@@ -10,201 +10,6 @@
         "X-Device-Id" : "device-1"
       },
       "method" : "GET",
-      "path" : "/api/measurements",
-      "query" : [
-        [
-          "limit",
-          "400"
-        ],
-        [
-          "type",
-          "BLOOD_PRESSURE_SYS"
-        ]
-      ],
-      "response" : {
-        "measurements" : [
-          {
-            "createdAt" : "2026-12-23T06:30:00.000Z",
-            "externalId" : null,
-            "glucoseContext" : null,
-            "id" : "sweep-bloodPressure-0",
-            "measuredAt" : "2026-12-23T06:30:00.000Z",
-            "notes" : null,
-            "source" : "MANUAL",
-            "type" : "BLOOD_PRESSURE_SYS",
-            "unit" : "mmHg",
-            "updatedAt" : "2026-12-23T06:30:00.000Z",
-            "userId" : "hermetic-user",
-            "value" : 122
-          },
-          {
-            "createdAt" : "2026-12-22T06:30:00.000Z",
-            "externalId" : null,
-            "glucoseContext" : null,
-            "id" : "sweep-bloodPressure-1",
-            "measuredAt" : "2026-12-22T06:30:00.000Z",
-            "notes" : null,
-            "source" : "MANUAL",
-            "type" : "BLOOD_PRESSURE_SYS",
-            "unit" : "mmHg",
-            "updatedAt" : "2026-12-22T06:30:00.000Z",
-            "userId" : "hermetic-user",
-            "value" : 125
-          },
-          {
-            "createdAt" : "2026-12-21T06:30:00.000Z",
-            "externalId" : null,
-            "glucoseContext" : null,
-            "id" : "sweep-bloodPressure-2",
-            "measuredAt" : "2026-12-21T06:30:00.000Z",
-            "notes" : null,
-            "source" : "MANUAL",
-            "type" : "BLOOD_PRESSURE_SYS",
-            "unit" : "mmHg",
-            "updatedAt" : "2026-12-21T06:30:00.000Z",
-            "userId" : "hermetic-user",
-            "value" : 126
-          },
-          {
-            "createdAt" : "2026-12-20T06:30:00.000Z",
-            "externalId" : null,
-            "glucoseContext" : null,
-            "id" : "sweep-bloodPressure-3",
-            "measuredAt" : "2026-12-20T06:30:00.000Z",
-            "notes" : null,
-            "source" : "MANUAL",
-            "type" : "BLOOD_PRESSURE_SYS",
-            "unit" : "mmHg",
-            "updatedAt" : "2026-12-20T06:30:00.000Z",
-            "userId" : "hermetic-user",
-            "value" : 125
-          },
-          {
-            "createdAt" : "2026-12-19T06:30:00.000Z",
-            "externalId" : null,
-            "glucoseContext" : null,
-            "id" : "sweep-bloodPressure-4",
-            "measuredAt" : "2026-12-19T06:30:00.000Z",
-            "notes" : null,
-            "source" : "MANUAL",
-            "type" : "BLOOD_PRESSURE_SYS",
-            "unit" : "mmHg",
-            "updatedAt" : "2026-12-19T06:30:00.000Z",
-            "userId" : "hermetic-user",
-            "value" : 123
-          },
-          {
-            "createdAt" : "2026-12-18T06:30:00.000Z",
-            "externalId" : null,
-            "glucoseContext" : null,
-            "id" : "sweep-bloodPressure-5",
-            "measuredAt" : "2026-12-18T06:30:00.000Z",
-            "notes" : null,
-            "source" : "MANUAL",
-            "type" : "BLOOD_PRESSURE_SYS",
-            "unit" : "mmHg",
-            "updatedAt" : "2026-12-18T06:30:00.000Z",
-            "userId" : "hermetic-user",
-            "value" : 121
-          },
-          {
-            "createdAt" : "2026-12-17T06:30:00.000Z",
-            "externalId" : null,
-            "glucoseContext" : null,
-            "id" : "sweep-bloodPressure-6",
-            "measuredAt" : "2026-12-17T06:30:00.000Z",
-            "notes" : null,
-            "source" : "MANUAL",
-            "type" : "BLOOD_PRESSURE_SYS",
-            "unit" : "mmHg",
-            "updatedAt" : "2026-12-17T06:30:00.000Z",
-            "userId" : "hermetic-user",
-            "value" : 119
-          },
-          {
-            "createdAt" : "2026-12-16T06:30:00.000Z",
-            "externalId" : null,
-            "glucoseContext" : null,
-            "id" : "sweep-bloodPressure-7",
-            "measuredAt" : "2026-12-16T06:30:00.000Z",
-            "notes" : null,
-            "source" : "MANUAL",
-            "type" : "BLOOD_PRESSURE_SYS",
-            "unit" : "mmHg",
-            "updatedAt" : "2026-12-16T06:30:00.000Z",
-            "userId" : "hermetic-user",
-            "value" : 118
-          },
-          {
-            "createdAt" : "2026-12-15T06:30:00.000Z",
-            "externalId" : null,
-            "glucoseContext" : null,
-            "id" : "sweep-bloodPressure-8",
-            "measuredAt" : "2026-12-15T06:30:00.000Z",
-            "notes" : null,
-            "source" : "MANUAL",
-            "type" : "BLOOD_PRESSURE_SYS",
-            "unit" : "mmHg",
-            "updatedAt" : "2026-12-15T06:30:00.000Z",
-            "userId" : "hermetic-user",
-            "value" : 119
-          },
-          {
-            "createdAt" : "2026-12-14T06:30:00.000Z",
-            "externalId" : null,
-            "glucoseContext" : null,
-            "id" : "sweep-bloodPressure-9",
-            "measuredAt" : "2026-12-14T06:30:00.000Z",
-            "notes" : null,
-            "source" : "MANUAL",
-            "type" : "BLOOD_PRESSURE_SYS",
-            "unit" : "mmHg",
-            "updatedAt" : "2026-12-14T06:30:00.000Z",
-            "userId" : "hermetic-user",
-            "value" : 122
-          },
-          {
-            "createdAt" : "2026-12-13T06:30:00.000Z",
-            "externalId" : null,
-            "glucoseContext" : null,
-            "id" : "sweep-bloodPressure-10",
-            "measuredAt" : "2026-12-13T06:30:00.000Z",
-            "notes" : null,
-            "source" : "MANUAL",
-            "type" : "BLOOD_PRESSURE_SYS",
-            "unit" : "mmHg",
-            "updatedAt" : "2026-12-13T06:30:00.000Z",
-            "userId" : "hermetic-user",
-            "value" : 125
-          },
-          {
-            "createdAt" : "2026-12-12T06:30:00.000Z",
-            "externalId" : null,
-            "glucoseContext" : null,
-            "id" : "sweep-bloodPressure-11",
-            "measuredAt" : "2026-12-12T06:30:00.000Z",
-            "notes" : null,
-            "source" : "MANUAL",
-            "type" : "BLOOD_PRESSURE_SYS",
-            "unit" : "mmHg",
-            "updatedAt" : "2026-12-12T06:30:00.000Z",
-            "userId" : "hermetic-user",
-            "value" : 126
-          }
-        ]
-      },
-      "status" : 200
-    },
-    {
-      "body" : null,
-      "headers" : {
-        "Accept" : "application/json",
-        "Accept-Language" : "en",
-        "Authorization" : "Bearer bearer-1",
-        "X-Client-Type" : "native",
-        "X-Device-Id" : "device-1"
-      },
-      "method" : "GET",
       "path" : "/api/measurements/series",
       "query" : [
         [
@@ -408,6 +213,201 @@
           "stdDev" : 2.83313724811677
         },
         "unit" : "mmHg"
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/measurements",
+      "query" : [
+        [
+          "limit",
+          "400"
+        ],
+        [
+          "type",
+          "BLOOD_PRESSURE_SYS"
+        ]
+      ],
+      "response" : {
+        "measurements" : [
+          {
+            "createdAt" : "2026-12-23T06:30:00.000Z",
+            "externalId" : null,
+            "glucoseContext" : null,
+            "id" : "sweep-bloodPressure-0",
+            "measuredAt" : "2026-12-23T06:30:00.000Z",
+            "notes" : null,
+            "source" : "MANUAL",
+            "type" : "BLOOD_PRESSURE_SYS",
+            "unit" : "mmHg",
+            "updatedAt" : "2026-12-23T06:30:00.000Z",
+            "userId" : "hermetic-user",
+            "value" : 122
+          },
+          {
+            "createdAt" : "2026-12-22T06:30:00.000Z",
+            "externalId" : null,
+            "glucoseContext" : null,
+            "id" : "sweep-bloodPressure-1",
+            "measuredAt" : "2026-12-22T06:30:00.000Z",
+            "notes" : null,
+            "source" : "MANUAL",
+            "type" : "BLOOD_PRESSURE_SYS",
+            "unit" : "mmHg",
+            "updatedAt" : "2026-12-22T06:30:00.000Z",
+            "userId" : "hermetic-user",
+            "value" : 125
+          },
+          {
+            "createdAt" : "2026-12-21T06:30:00.000Z",
+            "externalId" : null,
+            "glucoseContext" : null,
+            "id" : "sweep-bloodPressure-2",
+            "measuredAt" : "2026-12-21T06:30:00.000Z",
+            "notes" : null,
+            "source" : "MANUAL",
+            "type" : "BLOOD_PRESSURE_SYS",
+            "unit" : "mmHg",
+            "updatedAt" : "2026-12-21T06:30:00.000Z",
+            "userId" : "hermetic-user",
+            "value" : 126
+          },
+          {
+            "createdAt" : "2026-12-20T06:30:00.000Z",
+            "externalId" : null,
+            "glucoseContext" : null,
+            "id" : "sweep-bloodPressure-3",
+            "measuredAt" : "2026-12-20T06:30:00.000Z",
+            "notes" : null,
+            "source" : "MANUAL",
+            "type" : "BLOOD_PRESSURE_SYS",
+            "unit" : "mmHg",
+            "updatedAt" : "2026-12-20T06:30:00.000Z",
+            "userId" : "hermetic-user",
+            "value" : 125
+          },
+          {
+            "createdAt" : "2026-12-19T06:30:00.000Z",
+            "externalId" : null,
+            "glucoseContext" : null,
+            "id" : "sweep-bloodPressure-4",
+            "measuredAt" : "2026-12-19T06:30:00.000Z",
+            "notes" : null,
+            "source" : "MANUAL",
+            "type" : "BLOOD_PRESSURE_SYS",
+            "unit" : "mmHg",
+            "updatedAt" : "2026-12-19T06:30:00.000Z",
+            "userId" : "hermetic-user",
+            "value" : 123
+          },
+          {
+            "createdAt" : "2026-12-18T06:30:00.000Z",
+            "externalId" : null,
+            "glucoseContext" : null,
+            "id" : "sweep-bloodPressure-5",
+            "measuredAt" : "2026-12-18T06:30:00.000Z",
+            "notes" : null,
+            "source" : "MANUAL",
+            "type" : "BLOOD_PRESSURE_SYS",
+            "unit" : "mmHg",
+            "updatedAt" : "2026-12-18T06:30:00.000Z",
+            "userId" : "hermetic-user",
+            "value" : 121
+          },
+          {
+            "createdAt" : "2026-12-17T06:30:00.000Z",
+            "externalId" : null,
+            "glucoseContext" : null,
+            "id" : "sweep-bloodPressure-6",
+            "measuredAt" : "2026-12-17T06:30:00.000Z",
+            "notes" : null,
+            "source" : "MANUAL",
+            "type" : "BLOOD_PRESSURE_SYS",
+            "unit" : "mmHg",
+            "updatedAt" : "2026-12-17T06:30:00.000Z",
+            "userId" : "hermetic-user",
+            "value" : 119
+          },
+          {
+            "createdAt" : "2026-12-16T06:30:00.000Z",
+            "externalId" : null,
+            "glucoseContext" : null,
+            "id" : "sweep-bloodPressure-7",
+            "measuredAt" : "2026-12-16T06:30:00.000Z",
+            "notes" : null,
+            "source" : "MANUAL",
+            "type" : "BLOOD_PRESSURE_SYS",
+            "unit" : "mmHg",
+            "updatedAt" : "2026-12-16T06:30:00.000Z",
+            "userId" : "hermetic-user",
+            "value" : 118
+          },
+          {
+            "createdAt" : "2026-12-15T06:30:00.000Z",
+            "externalId" : null,
+            "glucoseContext" : null,
+            "id" : "sweep-bloodPressure-8",
+            "measuredAt" : "2026-12-15T06:30:00.000Z",
+            "notes" : null,
+            "source" : "MANUAL",
+            "type" : "BLOOD_PRESSURE_SYS",
+            "unit" : "mmHg",
+            "updatedAt" : "2026-12-15T06:30:00.000Z",
+            "userId" : "hermetic-user",
+            "value" : 119
+          },
+          {
+            "createdAt" : "2026-12-14T06:30:00.000Z",
+            "externalId" : null,
+            "glucoseContext" : null,
+            "id" : "sweep-bloodPressure-9",
+            "measuredAt" : "2026-12-14T06:30:00.000Z",
+            "notes" : null,
+            "source" : "MANUAL",
+            "type" : "BLOOD_PRESSURE_SYS",
+            "unit" : "mmHg",
+            "updatedAt" : "2026-12-14T06:30:00.000Z",
+            "userId" : "hermetic-user",
+            "value" : 122
+          },
+          {
+            "createdAt" : "2026-12-13T06:30:00.000Z",
+            "externalId" : null,
+            "glucoseContext" : null,
+            "id" : "sweep-bloodPressure-10",
+            "measuredAt" : "2026-12-13T06:30:00.000Z",
+            "notes" : null,
+            "source" : "MANUAL",
+            "type" : "BLOOD_PRESSURE_SYS",
+            "unit" : "mmHg",
+            "updatedAt" : "2026-12-13T06:30:00.000Z",
+            "userId" : "hermetic-user",
+            "value" : 125
+          },
+          {
+            "createdAt" : "2026-12-12T06:30:00.000Z",
+            "externalId" : null,
+            "glucoseContext" : null,
+            "id" : "sweep-bloodPressure-11",
+            "measuredAt" : "2026-12-12T06:30:00.000Z",
+            "notes" : null,
+            "source" : "MANUAL",
+            "type" : "BLOOD_PRESSURE_SYS",
+            "unit" : "mmHg",
+            "updatedAt" : "2026-12-12T06:30:00.000Z",
+            "userId" : "hermetic-user",
+            "value" : 126
+          }
+        ]
       },
       "status" : 200
     },
@@ -715,84 +715,6 @@
         "X-Device-Id" : "device-1"
       },
       "method" : "GET",
-      "path" : "/api/measurements/series",
-      "query" : [
-        [
-          "kind",
-          "bloodPressure"
-        ],
-        [
-          "days",
-          "7"
-        ]
-      ],
-      "response" : {
-        "kind" : "bloodPressure",
-        "points" : [
-          {
-            "at" : "2026-12-17T06:30:00.000Z",
-            "id" : "sweep-pt-bloodPressure-6",
-            "secondary" : 77,
-            "value" : 119
-          },
-          {
-            "at" : "2026-12-18T06:30:00.000Z",
-            "id" : "sweep-pt-bloodPressure-5",
-            "secondary" : 75,
-            "value" : 121
-          },
-          {
-            "at" : "2026-12-19T06:30:00.000Z",
-            "id" : "sweep-pt-bloodPressure-4",
-            "secondary" : 76,
-            "value" : 123
-          },
-          {
-            "at" : "2026-12-20T06:30:00.000Z",
-            "id" : "sweep-pt-bloodPressure-3",
-            "secondary" : 78,
-            "value" : 125
-          },
-          {
-            "at" : "2026-12-21T06:30:00.000Z",
-            "id" : "sweep-pt-bloodPressure-2",
-            "secondary" : 81,
-            "value" : 126
-          },
-          {
-            "at" : "2026-12-22T06:30:00.000Z",
-            "id" : "sweep-pt-bloodPressure-1",
-            "secondary" : 81,
-            "value" : 125
-          },
-          {
-            "at" : "2026-12-23T06:30:00.000Z",
-            "id" : "sweep-pt-bloodPressure-0",
-            "secondary" : 78,
-            "value" : 122
-          }
-        ],
-        "stats" : {
-          "count" : 7,
-          "max" : 126,
-          "mean" : 123,
-          "min" : 119,
-          "stdDev" : 2.3299294900428702
-        },
-        "unit" : "mmHg"
-      },
-      "status" : 200
-    },
-    {
-      "body" : null,
-      "headers" : {
-        "Accept" : "application/json",
-        "Accept-Language" : "en",
-        "Authorization" : "Bearer bearer-1",
-        "X-Client-Type" : "native",
-        "X-Device-Id" : "device-1"
-      },
-      "method" : "GET",
       "path" : "/api/measurements",
       "query" : [
         [
@@ -975,6 +897,84 @@
             "value" : 126
           }
         ]
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/measurements/series",
+      "query" : [
+        [
+          "kind",
+          "bloodPressure"
+        ],
+        [
+          "days",
+          "7"
+        ]
+      ],
+      "response" : {
+        "kind" : "bloodPressure",
+        "points" : [
+          {
+            "at" : "2026-12-17T06:30:00.000Z",
+            "id" : "sweep-pt-bloodPressure-6",
+            "secondary" : 77,
+            "value" : 119
+          },
+          {
+            "at" : "2026-12-18T06:30:00.000Z",
+            "id" : "sweep-pt-bloodPressure-5",
+            "secondary" : 75,
+            "value" : 121
+          },
+          {
+            "at" : "2026-12-19T06:30:00.000Z",
+            "id" : "sweep-pt-bloodPressure-4",
+            "secondary" : 76,
+            "value" : 123
+          },
+          {
+            "at" : "2026-12-20T06:30:00.000Z",
+            "id" : "sweep-pt-bloodPressure-3",
+            "secondary" : 78,
+            "value" : 125
+          },
+          {
+            "at" : "2026-12-21T06:30:00.000Z",
+            "id" : "sweep-pt-bloodPressure-2",
+            "secondary" : 81,
+            "value" : 126
+          },
+          {
+            "at" : "2026-12-22T06:30:00.000Z",
+            "id" : "sweep-pt-bloodPressure-1",
+            "secondary" : 81,
+            "value" : 125
+          },
+          {
+            "at" : "2026-12-23T06:30:00.000Z",
+            "id" : "sweep-pt-bloodPressure-0",
+            "secondary" : 78,
+            "value" : 122
+          }
+        ],
+        "stats" : {
+          "count" : 7,
+          "max" : 126,
+          "mean" : 123,
+          "min" : 119,
+          "stdDev" : 2.3299294900428702
+        },
+        "unit" : "mmHg"
       },
       "status" : 200
     },
@@ -2574,7 +2574,7 @@
         ],
         [
           "to",
-          "2026-12-23T11:53:18Z"
+          "2026-12-23T12:01:56Z"
         ],
         [
           "partOfDay",
@@ -2635,7 +2635,7 @@
         ],
         [
           "to",
-          "2026-12-23T11:53:18Z"
+          "2026-12-23T12:01:56Z"
         ],
         [
           "partOfDay",
@@ -2668,7 +2668,7 @@
     }
   ],
   "flow" : "store.bloodPressure",
-  "moment" : "2026-12-23T11:53:18Z",
+  "moment" : "2026-12-23T12:01:56Z",
   "said" : [
     "after|a month|-|false|bloodPressure-30-all-v0",
     "  points|30|126.0|78.0|2026-12-23T06:30:00Z",

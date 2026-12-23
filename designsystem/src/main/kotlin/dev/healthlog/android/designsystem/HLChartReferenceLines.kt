@@ -48,7 +48,7 @@ data class HLChartReferenceLines(val lines: List<SeriesReferenceLine>, val unit:
                     .align(Alignment.TopEnd)
                     .layout { measurable, constraints ->
                         val text = measurable.measure(constraints)
-                        val top = (proxy.y(line.value) - text.height - HLSpace.xxs.toPx()).roundToInt().coerceAtLeast(0)
+                        val top = (proxy.y(line.value) - text.height - HLSpace.xxs.toPx()).roundToInt().coerceAtLeast(-proxy.origin.y.roundToInt())
                         layout(text.width, text.height) { text.place(0, top) }
                     }
                     .clearAndSetSemantics {

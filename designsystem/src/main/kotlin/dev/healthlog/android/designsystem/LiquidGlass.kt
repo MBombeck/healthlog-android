@@ -57,9 +57,13 @@ fun HLGlassScope(content: @Composable () -> Unit) {
     CompositionLocalProvider(LocalHLGlassState provides state, content = content)
 }
 
+/** The layer around it when there is one: a control and the bar of its page both look through at the same content. */
+@Composable
+internal fun HLSharedGlassScope(content: @Composable () -> Unit) = if (LocalHLGlassState.current == null) HLGlassScope(content) else content()
+
 /** Marks content that glass above it shows. Glass inside the same content cannot look at it. */
 @Composable
-internal fun Modifier.hlGlassSource(): Modifier = LocalHLGlassState.current?.let { hazeSource(it) } ?: this
+fun Modifier.hlGlassSource(): Modifier = LocalHLGlassState.current?.let { hazeSource(it) } ?: this
 
 /** Glass behind a surface of [cornerRadius], or [fallback] where transparency is reduced. */
 @Composable

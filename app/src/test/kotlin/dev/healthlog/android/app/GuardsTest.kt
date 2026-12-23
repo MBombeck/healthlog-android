@@ -16,8 +16,6 @@ class GuardsTest {
     private val survivesLogout = mapOf(
         "AuthStore" to "it is the one that signs out, and ends as nobody",
         "OnboardingDraftStore" to "what was typed before the sign-in; the next setup begins with resetOnboarding",
-        "ChartDetailStore" to "belongs to a page, which goes with the navigation",
-        "MedicationDetailStore" to "belongs to a page, which goes with the navigation",
         "OutboxStore" to "unsent writes wait for their owner; OutboxQueue.clearAll empties it when nobody will come back",
         "AndroidKeychainStore" to "AuthService takes the credentials out; the id of the device stays",
     )

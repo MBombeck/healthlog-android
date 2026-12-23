@@ -97,11 +97,17 @@ class LogoutClearTest {
                 Answer.data("""{"targets":[],"pageSummary":{"targetsMetThisWeek":0,"totalTargets":0}}""")
             }
         }
+        lateinit var repo: InsightsTargetsRepository
         assertClearsEverything(
-            create = { InsightsTargetsStore(InsightsTargetsRepository(World(server).api, cacheTTL = 0.0)) },
+            create = {
+                repo = InsightsTargetsRepository(World(server).api)
+                InsightsTargetsStore(repo)
+            },
             fill = {
                 onMain {
                     it.load()
+                    // Without the server and without an answer to fall back on.
+                    repo.invalidateCache()
                     down = true
                     it.load()
                 }
@@ -151,7 +157,7 @@ class LogoutClearTest {
                 "/api/medications" -> Answer.data("""[{"id":"med-1","name":"Lisinopril","dose":"10 mg","active":true,"schedules":[]}]""")
                 "/api/medications/intake" ->
                     if (it.url.queryParameter("scope") == "today") {
-                        Answer.data("""[{"id":"intake-1","medicationId":"med-1","scheduledFor":"2026-12-23T06:00:00.000Z"}]""")
+                        Answer.data("""[{"id":"intake-1","medicationId":"med-1","scheduledAt":"2026-12-23T06:00:00.000Z","status":"pending"}]""")
                     } else {
                         Answer.data("""[{"date":"2026-12-22T00:00:00.000Z","scheduled":1,"taken":1}]""")
                     }

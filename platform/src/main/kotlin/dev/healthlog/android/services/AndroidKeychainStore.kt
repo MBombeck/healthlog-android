@@ -8,6 +8,7 @@ import android.security.keystore.KeyProperties
 import android.util.Base64
 import java.security.GeneralSecurityException
 import java.security.KeyStore
+import java.security.ProviderException
 import java.security.UnrecoverableKeyException
 import javax.crypto.AEADBadTagException
 import javax.crypto.Cipher
@@ -42,6 +43,8 @@ class AndroidKeychainStore(
             cipher.iv + cipher.doFinal(data.toByteArray())
         } catch (error: GeneralSecurityException) {
             throw KeychainError.OsStatus(error.javaClass.simpleName)
+        } catch (error: ProviderException) {
+            throw KeychainError.OsStatus(error.javaClass.simpleName)
         }
         // On disk before anybody relies on it: a rotated token that is lost ends the session.
         if (!file.edit().putString(forKey, Base64.encodeToString(sealed, Base64.NO_WRAP)).commit()) {
@@ -71,6 +74,9 @@ class AndroidKeychainStore(
             KeychainRead.Missing
         } catch (error: GeneralSecurityException) {
             // The Keystore does not answer now. That says nothing about the value.
+            KeychainRead.Unavailable(error.javaClass.simpleName)
+        } catch (error: ProviderException) {
+            // What the Keystore throws when its own process has trouble.
             KeychainRead.Unavailable(error.javaClass.simpleName)
         } catch (error: IllegalStateException) {
             KeychainRead.Unavailable(error.javaClass.simpleName)

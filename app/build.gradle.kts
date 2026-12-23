@@ -50,6 +50,8 @@ android {
         disable += setOf("GradleDependency", "NewerVersionAvailable", "AndroidGradlePluginVersion", "OldTargetApi")
         // Subviews keep the lower case names they have in Swift.
         disable += "ComposableNaming"
+        // `edit { }` does not say whether the commit worked, and the Keychain has to know.
+        disable += "UseKtx"
     }
 
     testOptions {

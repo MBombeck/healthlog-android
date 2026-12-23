@@ -91,7 +91,7 @@ class AppContainerTest {
             path == "/api/medications" ->
                 Answer.data("""[{"id":"med-$who","name":"Medication of $who","dose":"10 mg","active":true,"schedules":[]}]""")
             path == "/api/medications/intake" && request.method == "GET" ->
-                Answer.data("""[{"id":"intake-$who","medicationId":"med-$who","scheduledFor":"2026-12-23T06:00:00.000Z","status":"pending"}]""")
+                Answer.data("""[{"id":"intake-$who","medicationId":"med-$who","scheduledAt":"2026-12-23T06:00:00.000Z","status":"pending"}]""")
             request.method == "POST" && isDown -> Answer(503)
             path == "/api/medications/intake" -> Answer.data(
                 """{"id":"intake-$who","medicationId":"med-$who","scheduledFor":"2026-12-23T06:00:00.000Z","takenAt":"2026-12-23T06:00:00.000Z","status":"taken"}""",

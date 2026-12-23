@@ -55,7 +55,7 @@ class MedicationsStoreTest {
                 request.method != "GET" -> write()
                 request.url.encodedPath == "/api/medications" ->
                     Answer.data("""[{"id":"med-1","name":"Lisinopril","dose":"10 mg","active":true,"schedules":[]}]""")
-                request.url.queryParameter("scope") == "today" -> Answer.data("[${intake(taken = false)}]")
+                request.url.queryParameter("scope") == "today" -> Answer.data("""[{"id":"intake-1","medicationId":"med-1","scheduledAt":"2026-12-23T07:00:00.000Z","status":"pending"}]""")
                 else -> Answer.data("[]")
             }
         }
@@ -68,10 +68,10 @@ class MedicationsStoreTest {
         main.close()
     }
 
-    private fun intake(taken: Boolean) =
-        """{"id":"intake-1","medicationId":"med-1","scheduledFor":"2026-12-23T07:00:00.000Z","takenAt":${if (taken) "\"2026-12-23T08:00:00.000Z\"" else "null"}}"""
-
-    private fun row(taken: Boolean) = Answer.data(intake(taken))
+    /** A row as a write answers it. The list of today names the slot and the state differently. */
+    private fun row(taken: Boolean) = Answer.data(
+        """{"id":"intake-1","medicationId":"med-1","scheduledFor":"2026-12-23T07:00:00.000Z","takenAt":${if (taken) "\"2026-12-23T08:00:00.000Z\"" else "null"}}""",
+    )
 
     private fun onMain(body: suspend CoroutineScope.() -> Unit) = runBlocking { withContext(Dispatchers.Main, body) }
 

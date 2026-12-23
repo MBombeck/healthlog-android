@@ -46,7 +46,9 @@ fun Text(
     minimumScaleFactor: Float = 1f,
     multilineTextAlignment: TextAlign = TextAlign.Start,
     onTextLayout: ((TextLayoutResult) -> Unit)? = null,
-) = Text(AnnotatedString(text), modifier, font, foregroundStyle, lineLimit, minimumScaleFactor, multilineTextAlignment, onTextLayout)
+    /** Where a line that does not fit is cut, `.truncationMode(_:)`. */
+    truncationMode: TextOverflow = TextOverflow.Ellipsis,
+) = Text(AnnotatedString(text), modifier, font, foregroundStyle, lineLimit, minimumScaleFactor, multilineTextAlignment, onTextLayout, truncationMode)
 
 @Composable
 fun Text(
@@ -58,6 +60,8 @@ fun Text(
     minimumScaleFactor: Float = 1f,
     multilineTextAlignment: TextAlign = TextAlign.Start,
     onTextLayout: ((TextLayoutResult) -> Unit)? = null,
+    /** Where a line that does not fit is cut, `.truncationMode(_:)`. */
+    truncationMode: TextOverflow = TextOverflow.Ellipsis,
 ) {
     val style = font.textStyle(multilineTextAlignment)
     BasicText(
@@ -65,7 +69,7 @@ fun Text(
         modifier = modifier,
         style = style.copy(color = foregroundStyle),
         onTextLayout = onTextLayout,
-        overflow = if (lineLimit == null) TextOverflow.Clip else TextOverflow.Ellipsis,
+        overflow = if (lineLimit == null) TextOverflow.Clip else truncationMode,
         maxLines = lineLimit ?: Int.MAX_VALUE,
         autoSize = if (lineLimit == null || minimumScaleFactor >= 1f) {
             null

@@ -51,3 +51,5 @@ internal suspend fun MedicationDetailScreenState.reloadAfterWrite() {
     medicationsStore.medications.firstOrNull { it.id == medicationID }?.let(store::updateMedication)
     store.load()
 }
+
+// omitted: MedicationDetail.menu.edit: "Edit" comes with the form that edits

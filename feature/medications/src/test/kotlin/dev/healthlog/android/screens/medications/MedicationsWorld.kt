@@ -21,6 +21,7 @@ import dev.healthlog.android.widgetshared.MedicationCapability
 import java.time.Instant
 import java.util.concurrent.CopyOnWriteArrayList
 import java.util.concurrent.CountDownLatch
+import kotlinx.coroutines.runBlocking
 import okhttp3.Interceptor
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
@@ -34,7 +35,7 @@ import okio.Buffer
 fun MedicationsTab(container: AppContainer) = Box {
     NavigationStack(
         container.appRouter.medsPath,
-        root = { MedicationsScreen(container, addMedicationSheet = {}) },
+        root = { MedicationsScreen(container) },
         destination = { MedicationsDestinations(it, container) },
     )
     val undo = container.undoCoordinator
@@ -82,6 +83,11 @@ class MedicationsWorld(mode: Mode = Mode.filled) {
             webAuthenticationDriver = null,
             httpClient = OkHttpClient.Builder().addInterceptor(::answer).build(),
         )
+    }
+
+    init {
+        // Without a session the stores ask for nothing.
+        runBlocking { container.authStore.bootstrap() }
     }
 
     /** Lets the requests of [Mode.silent] go. */

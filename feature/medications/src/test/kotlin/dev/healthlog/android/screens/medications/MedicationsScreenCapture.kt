@@ -55,10 +55,10 @@ class MedicationsScreenCapture(variant: CaptureVariant) : ScreenCapture(variant)
     }
 
     @Test
-    fun list() = list("medications-list")
+    fun list() = list("25a-meds-top")
 
     @Test
-    fun listEnd() = list("medications-list-end") {
+    fun listEnd() = list("25a-meds-end") {
         repeat(2) {
             onAllNodes(hasText(localized("medications.section.list.expand"))).onFirst().performScrollTo().performClick()
             waitForIdle()
@@ -67,23 +67,23 @@ class MedicationsScreenCapture(variant: CaptureVariant) : ScreenCapture(variant)
     }
 
     @Test
-    fun listMenu() = list("medications-list-menu") {
+    fun listMenu() = list("25a-meds-menu") {
         onNodeWithTag("medications.card.lis").performTouchInput { longClick(topCenter) }
     }
 
     @Test
-    fun listLoading() = screen("medications-list-loading", MedicationsWorld.Mode.silent) {}
+    fun listLoading() = screen("25a-meds-loading", MedicationsWorld.Mode.silent) {}
 
     @Test
-    fun listEmpty() = screen("medications-list-empty", MedicationsWorld.Mode.empty) { waitForTag("medications.empty") }
+    fun listEmpty() = screen("25a-meds-empty", MedicationsWorld.Mode.empty) { waitForTag("medications.empty") }
 
     @Test
-    fun listError() = screen("medications-list-error", MedicationsWorld.Mode.broken) { world ->
+    fun listError() = screen("25a-meds-error", MedicationsWorld.Mode.broken) { world ->
         waitUntil(TIMEOUT) { world.container.medicationsStore.error != null }
     }
 
     @Test
-    fun intakeForm() = list("medications-intake-form") {
+    fun intakeForm() = list("16-meds-quick-form") {
         onNode(hasContentDescription(localized("med.dose.action.take")).and(hasAnyAncestor(hasTestTag("medications.card.nap"))))
             .performScrollTo().performTouchInput { longClick() }
         onNode(hasText(localized("med.card.action.deviating_dose"))).performClick()
@@ -92,32 +92,35 @@ class MedicationsScreenCapture(variant: CaptureVariant) : ScreenCapture(variant)
     }
 
     @Test
-    fun detail() = page("medication-detail")
+    fun detail() = page("25a-med-detail-top")
 
     @Test
-    fun detailDue() = page("medication-detail-due", "nap")
+    fun detailDue() = page("25a-med-detail-due", "nap")
 
     @Test
-    fun detailHistory() = page("medication-detail-history", focus = MedicationDetailRoute.Focus.compliance) {
+    fun detailHistory() = page("25a-med-detail-history", focus = MedicationDetailRoute.Focus.compliance) {
         onNodeWithTag("med.history.showAll").performScrollTo()
     }
 
     @Test
-    fun detailEnd() = page("medication-detail-end") {
+    fun detailEnd() = page("25a-med-detail-end") {
         onNodeWithTag("med.courses.advanced").performScrollTo().performClick()
         waitForTag("med.courses.start")
         onNodeWithTag("related.row.medication").performScrollTo()
     }
 
     @Test
-    fun fullHistory() = page("medication-history") { onNodeWithTag("med.history.showAll").performScrollTo().performClick() }
+    fun course() = page("25a-med-course") {
+        onNodeWithTag("med.courses.advanced").performScrollTo().performClick()
+        waitForTag("med.courses.row.c1")
+        onNodeWithTag("med.courses.row.c1").performScrollTo().performClick()
+        waitForTag("med.courses.edit.delete")
+    }
 
     @Test
-    fun olderServer() = page("medication-detail-older-server", mode = MedicationsWorld.Mode.olderServer) {
-        onNodeWithTag("med.history.showAll").performScrollTo()
-    }
+    fun fullHistory() = page("25a-med-history") { onNodeWithTag("med.history.showAll").performScrollTo().performClick() }
 }
 
-internal const val TIMEOUT = 20_000L
+internal const val TIMEOUT = 10_000L
 
 internal fun ComposeContentTestRule.waitForTag(tag: String) = waitUntil(TIMEOUT) { onAllNodesWithTag(tag).fetchSemanticsNodes().isNotEmpty() }

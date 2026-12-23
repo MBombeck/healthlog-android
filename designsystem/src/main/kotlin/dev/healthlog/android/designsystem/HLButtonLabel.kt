@@ -1,5 +1,11 @@
 package dev.healthlog.android.designsystem
 
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.core.EaseOut
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -59,7 +65,13 @@ fun HLButtonLabel(
         contentAlignment = Alignment.Center,
     ) {
         TextEnvironment(font = font(variant, size, onboardingSize), foregroundStyle = ink) {
-            LabelContent(title, systemImage, isLoading, spinnerTint(variant))
+            val beat = hlAnimation(tween<Float>(120, easing = EaseOut))
+            AnimatedContent(
+                isLoading,
+                transitionSpec = { fadeIn(beat) togetherWith fadeOut(beat) using null },
+                contentAlignment = Alignment.Center,
+                label = "loading",
+            ) { LabelContent(title, systemImage, it, spinnerTint(variant)) }
         }
     }
 }

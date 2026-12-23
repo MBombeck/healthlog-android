@@ -363,3 +363,4 @@ fun NotesSection(text: String) {
 // omitted: RetroMutateQueuedBanner: another name for QuickMarkQueuedBanner
 // omitted: VerlaufFilter: the two histories share LedgerFilter
 // omitted: drug: the catalogue of the drug level, with its own package
+// omitted: t_filter_history_68a1, t_all_a52a, t_not_taken_4b55, t_no_intakes_logged_yet_c038, t_no_missed_intakes_in_your_history_4d0f: HistoryPage and historyEmptyLabel say them for both histories

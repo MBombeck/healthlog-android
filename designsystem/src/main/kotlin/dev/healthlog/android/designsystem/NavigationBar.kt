@@ -7,15 +7,16 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.foundation.layout.exclude
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.ime
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
-import androidx.compose.foundation.layout.union
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
@@ -139,7 +140,7 @@ fun HLNavigationPage(
 ) = HLGlassScope {
     val top = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
     val hasBar = onBack != null || title != null || actions.items.isNotEmpty() || trailing != null
-    Box(modifier.fillMaxSize()) {
+    Box(modifier.fillMaxSize().hlScreenBackground()) {
         SafeArea(top = top + if (hasBar) NavigationBarMetrics.pageHeight else 0.dp, content = content)
         if (hasBar) {
             NavigationBar(
@@ -156,14 +157,21 @@ fun HLNavigationPage(
     }
 }
 
-/** Hands down the room the bars take, the keyboard included, and lets a page add its own to it. */
+/**
+ * Hands down the room the bars take and lets a page add its own to it. The
+ * keyboard is not part of that room, it makes the page itself shorter: Compose
+ * scrolls the field someone types into to where the page can be seen, and
+ * behind the keyboard it cannot.
+ */
 @Composable
 internal fun SafeArea(top: Dp? = null, bottom: Dp? = null, content: @Composable () -> Unit) {
     val outer = LocalSafeAreaInsets.current
-    val system = WindowInsets.navigationBars.union(WindowInsets.ime).asPaddingValues().calculateBottomPadding()
+    val system = WindowInsets.navigationBars.exclude(WindowInsets.ime).asPaddingValues().calculateBottomPadding()
     val insets = PaddingValues(
         top = top ?: outer.calculateTopPadding(),
         bottom = if (bottom == null) maxOf(system, outer.calculateBottomPadding()) else bottom + system,
     )
-    CompositionLocalProvider(LocalSafeAreaInsets provides insets, content = content)
+    CompositionLocalProvider(LocalSafeAreaInsets provides insets) {
+        Box(Modifier.imePadding(), propagateMinConstraints = true) { content() }
+    }
 }

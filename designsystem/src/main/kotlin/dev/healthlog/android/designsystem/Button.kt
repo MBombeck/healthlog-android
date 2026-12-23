@@ -24,7 +24,7 @@ fun interface ButtonStyle {
 /** `.buttonStyle(.plain)`: the label dims a little under the finger. */
 val PlainButtonStyle = ButtonStyle { interactionSource ->
     val isPressed by interactionSource.collectIsPressedAsState()
-    Modifier.alpha(if (isPressed) 0.75f else 1f)
+    Modifier.alpha(if (isPressed) UnmeasuredMotion.plainButtonOpacity else 1f)
 }
 
 /**

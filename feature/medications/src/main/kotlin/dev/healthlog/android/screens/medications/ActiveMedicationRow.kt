@@ -512,3 +512,4 @@ private fun DeviatingDoseAffordance(
 }
 
 // omitted: nextDoseDate: computed in the card, once per pass
+// omitted: med_card_action_edit_a11y: "Edit" comes with the form that edits

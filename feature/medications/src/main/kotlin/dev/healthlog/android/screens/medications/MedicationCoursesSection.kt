@@ -41,6 +41,9 @@ import dev.healthlog.android.designsystem.HLRowLayout
 import dev.healthlog.android.designsystem.HLSpace
 import dev.healthlog.android.designsystem.HLTextRole
 import dev.healthlog.android.designsystem.HLTimeFormat
+import dev.healthlog.android.designsystem.HlRowLink
+import dev.healthlog.android.designsystem.LocalNavigationPath
+import dev.healthlog.android.designsystem.PushedPage
 import dev.healthlog.android.designsystem.Text
 import dev.healthlog.android.designsystem.hlAnimation
 import dev.healthlog.android.designsystem.localizedString
@@ -53,7 +56,9 @@ import dev.healthlog.android.models.offersCourseHistory
 import dev.healthlog.android.repositories.MedicationsRepository
 import dev.healthlog.android.repositories.courseErrorCode
 import dev.healthlog.android.repositories.courses
+import dev.healthlog.android.repositories.deleteCourse
 import dev.healthlog.android.repositories.startCourse
+import dev.healthlog.android.repositories.updateCourse
 import dev.healthlog.android.stores.AppContainer
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.HLError
@@ -131,7 +136,7 @@ fun MedicationCoursesCard(list: MedicationCourseList, medication: Medication, mo
             if (list.courses.isEmpty()) {
                 HLEmptyNote(localizedString("med.courses.none"))
             } else {
-                for (course in list.newestFirst) key(course.id) { MedicationCourseRowLabel(course, Modifier.testTag("med.courses.row.${course.id}")) }
+                for (course in list.newestFirst) key(course.id) { CourseRow(course, model) }
             }
             if (MedicationCoursesModel.offersStart(list, medication)) {
                 HLButton(
@@ -145,7 +150,19 @@ fun MedicationCoursesCard(list: MedicationCourseList, medication: Medication, mo
         }
     }
 
-/** One course: its days, and under them where it stands. Its page, which corrects and deletes, has its own package. */
+/** A past course opens its page as a whole row, without a chevron: it is an entry, not a menu. */
+@Composable
+private fun CourseRow(course: MedicationCourse, model: MedicationCoursesModel) {
+    val tag = Modifier.testTag("med.courses.row.${course.id}")
+    val path = LocalNavigationPath.current
+    if (course.isCorrectable) {
+        HlRowLink({ path?.add(PushedPage { MedicationCourseEditPage(course, model) }) }, tag) { MedicationCourseRowLabel(course) }
+    } else {
+        MedicationCourseRowLabel(course, tag)
+    }
+}
+
+/** One course: its days, and under them where it stands. */
 @Composable
 fun MedicationCourseRowLabel(course: MedicationCourse, modifier: Modifier = Modifier) = HLRowLayout(
     MedicationCourseFormat.range(course),
@@ -242,6 +259,26 @@ class MedicationCoursesModel {
         }
     }
 
+    /** Corrects the days of a past course. Throws what the server refuses, for the page to say. */
+    suspend fun update(course: MedicationCourse, startsOn: String, endsOn: String) {
+        val repo = repo ?: return
+        val medicationID = medicationID ?: return
+        repo.updateCourse(medicationID, course.id, startsOn, endsOn)
+        finishWrite()
+    }
+
+    /** One that is gone already counts as deleted: the list is what has to change. */
+    suspend fun delete(course: MedicationCourse) {
+        val repo = repo ?: return
+        val medicationID = medicationID ?: return
+        try {
+            repo.deleteCourse(medicationID, course.id)
+        } catch (error: HLError.Server) {
+            if (!isGone(error)) throw error
+        }
+        finishWrite()
+    }
+
     private suspend fun finishWrite() {
         afterWrite?.invoke()
         reload()
@@ -256,6 +293,8 @@ class MedicationCoursesModel {
             error is HLError.ModuleDisabled || error is HLError.Server && error.status == 403 -> State.Disabled(offReason)
             else -> State.Failed
         }
+
+        fun isGone(error: Exception): Boolean = error is HLError.Server && error.status == 404
 
         /** What a refused write says, by the code of the server. */
         fun message(`for`: Exception): String? {
@@ -275,7 +314,6 @@ class MedicationCoursesModel {
             )
         }
     }
-    // omitted: update, delete, isGone: a course is corrected and deleted on its own page, with its package
 }
 
-// omitted: opens, stacked: for the page of one course, with its package
+// omitted: opens, stacked: HlRowLink makes the row a button, and HLRowLayout knows the type size

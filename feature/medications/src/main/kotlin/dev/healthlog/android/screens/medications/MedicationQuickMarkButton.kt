@@ -60,6 +60,7 @@ fun QuickMarkQueuedBanner(modifier: Modifier = Modifier) {
     }
 }
 
+// omitted: symbolEffect: drawn by hand below
 /** `.symbolEffect(.pulse)`: the system fades the symbol to about a third and back, once a second or so. */
 @Composable
 private fun Modifier.symbolPulse(isActive: Boolean): Modifier {

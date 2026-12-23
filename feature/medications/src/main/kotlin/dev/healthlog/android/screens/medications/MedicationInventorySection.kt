@@ -31,7 +31,7 @@ fun MedicationInventorySection(
     /** Already held against the threshold: null shows no days, 0 means used up. */
     runwayDays: Int? = null,
 ) {
-    // omitted: onEdit, onRegister: the link in the header and the tap on a container open the supply editor, which has its own package
+    // omitted: onEdit, onRegister, med_inventory_register_cta, medications.detail.inventory.register: the link in the header and the tap on a container open the supply editor, which has its own package
     HLSectionHeader(localizedString("med.inventory.section.header"), rank = HLSectionRank.area)
     if (MedicationInventorySection.isEmpty(medication.stockDosesRemaining, summary, items.size)) {
         HLCard(modifier = Modifier.testTag("medications.detail.inventory")) { HLEmptyNote(localizedString("med.inventory.summary.none")) }

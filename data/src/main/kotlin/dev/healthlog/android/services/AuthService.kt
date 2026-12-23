@@ -347,3 +347,4 @@ class AuthService(
 // omitted: passkeyLogin, mfaWebauthnVerify: a passkey needs a build that the domain of the server names; the browser signs in with one
 // omitted: invalidateAndWipeDeletedAccountCredentials: deleting the account comes with the settings package
 // omitted: rotatedSessionAdopter: a method reference does it
+// omitted: withTimeout: the time limit of the passkey sign-in

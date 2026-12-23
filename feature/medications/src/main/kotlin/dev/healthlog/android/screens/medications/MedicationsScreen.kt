@@ -76,11 +76,9 @@ fun MedicationsDestinations(route: Any, container: AppContainer) {
 /**
  * The medications tab: one card each, then the hidden and the archived ones
  * folded. The stack around it and the undo at the foot are the shell's.
- *
- * [addMedicationSheet] is the form for a new one. Without it there is no plus.
  */
 @Composable
-fun MedicationsScreen(container: AppContainer, addMedicationSheet: (@Composable (onSaved: () -> Unit) -> Unit)? = null) {
+fun MedicationsScreen(container: AppContainer) {
     val store = container.medicationsStore
     val visibility = container.medicationVisibilityStore
     val path = container.appRouter.medsPath
@@ -109,13 +107,9 @@ fun MedicationsScreen(container: AppContainer, addMedicationSheet: (@Composable 
                 HLPage(scrollState = scrollState) {
                     HLTabHeader(
                         localizedString("Medications"),
-                        actions = if (addMedicationSheet == null) {
-                            HLTabHeaderActions.none
-                        } else {
-                            HLTabHeaderActions(
-                                HLTabHeaderAction.add(localizedString("Add medication"), "medications.header.addButton") { isPresentingAdd = true },
-                            )
-                        },
+                        actions = HLTabHeaderActions(
+                            HLTabHeaderAction.add(localizedString("Add medication"), "medications.header.addButton") { isPresentingAdd = true },
+                        ),
                     )
                     HLStateContainer(
                         loadPhase(store),
@@ -159,9 +153,7 @@ fun MedicationsScreen(container: AppContainer, addMedicationSheet: (@Composable 
         }
     }
 
-    if (addMedicationSheet != null) {
-        Sheet(isPresentingAdd, { isPresentingAdd = false }) { addMedicationSheet { isPresentingAdd = false } }
-    }
+    Sheet(isPresentingAdd, { isPresentingAdd = false }) { AddMedicationSheet({ isPresentingAdd = false }, store) }
     Sheet(deviatingDose, { deviatingDose = null }) { target ->
         MedicationIntakeForm(store, preselectedMedicationID = target.medicationID, presentation = MedicationIntakeForm.Presentation.sheet, onDone = {})
     }
@@ -224,3 +216,4 @@ private fun markAdHoc(store: MedicationsStore, medication: Medication, status: I
 }
 
 // omitted: MedicationQuickInterstitial, QuickSiteCapture, injectionSite: the choice of the injection site comes with its sheet
+// omitted: med_layout_customize_title: the sheet that orders the list has its own package

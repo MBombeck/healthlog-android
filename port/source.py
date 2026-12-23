@@ -147,3 +147,119 @@ def declared_names(source):
 
 def strip_strings(source):
     return "".join('""' if string else text for string, text in pieces(source))
+
+
+def without_blocks(text, heads):
+    """The source without every `{ … }` whose head matches."""
+    while match := re.search(rf"(?:{heads})\{{", text):
+        depth, at = 1, match.end()
+        while at < len(text) and depth:
+            depth += (text[at] == "{") - (text[at] == "}")
+            at += 1
+        text = text[: match.start()] + text[at:]
+    return text
+
+
+def shipped(swift, omitted=()):
+    """Swift without comments, previews, what only a debug build contains, and the bodies of declarations that were left out by name."""
+    out, skipping = [], 0
+    for line in strip(swift).split("\n"):
+        word = line.strip()
+        if skipping:
+            skipping += word.startswith("#if") - word.startswith("#endif")
+        elif re.match(r"#if DEBUG\b", word):
+            skipping = 1
+        else:
+            out.append(line)
+    text = without_blocks("\n".join(out), r"#Preview\b[^{]*|\bstruct \w+Preview\b[^{]*")
+    names = "|".join(re.escape(name) for name in omitted if re.fullmatch(r"\w+", name))
+    if names:
+        text = without_blocks(text, rf"\bfunc (?:{names})\b[^{{}}]*|\b(?:var|struct|class|enum) (?:{names})\b[^{{}}=\n]*")
+    return re.sub(r'defaultValue: "[^"\n]*"', "", text)
+
+
+NUMBER = r"(\d*\.?\d+)"
+CURVES = {
+    # label: (Swift, Kotlin). A number of Kotlin in milliseconds is divided below.
+    "spring": (rf"\.spring\(response: {NUMBER}, dampingFraction: {NUMBER}", rf"swiftUISpring(?:<\w+>)?\((?:response = )?{NUMBER}, (?:dampingFraction = )?{NUMBER}"),
+    "snappy": (rf"\.snappy\(duration: {NUMBER}(?:, extraBounce: {NUMBER})?", rf"swiftUISnappy(?:<\w+>)?\((?:duration = )?{NUMBER}(?:, (?:extraBounce = )?{NUMBER})?"),
+    "smooth": (rf"\.smooth\(duration: {NUMBER}", rf"swiftUISmooth(?:<\w+>)?\((?:duration = )?{NUMBER}"),
+    **{
+        name: (rf"\.{name}\(duration: {NUMBER}", rf"tween(?:<\w+>)?\((?:durationMillis = )?(\d+),[^()]*easing = {easing}\b")
+        for name, easing in (("easeIn", "EaseIn"), ("easeOut", "EaseOut"), ("easeInOut", "EaseInOut"), ("linear", "LinearEasing"))
+    },
+}
+# What a file does: (label, in Swift, one of these in Kotlin).
+DEEDS = [
+    ("haptic", r"\.sensoryFeedback\(|FeedbackGenerator\(", r"performHapticFeedback\("),
+    ("sheet", r"\.sheet\(", r"\bSheet\("),
+    ("fullScreenCover", r"\.fullScreenCover\(", r"HLSheetSize\.Cover"),
+    ("alert", r"\.alert\(", r"\bAlert\("),
+    ("confirmationDialog", r"\.confirmationDialog\(", r"\b(Alert|HlConfirmDestructive)\("),
+    ("popover", r"\.popover\(", r"\b(Popup|Sheet)\("),
+    ("menu", r"\bMenu(\(| \{)", r"\bMenu(Picker)?\("),
+    ("contextMenu", r"\.contextMenu\b", r"\bContextMenu\("),
+    ("refresh", r"\.(refreshable|hlPullToRefresh|hlRefresh)\b", r"\bHlPullToRefresh\("),
+    ("numericText", r"\.numericText\(|\.hlNumericChange\(", r"\bHlNumericChange\("),
+    ("symbolEffect", r"\.symbolEffect\(", r"\bsymbolEffect\b"),
+    *((name, rf"\b{name}\(", rf"(?i)\b{name}\(") for name in (
+        "ErrorBanner", "hlErrorBannerOverlay", "HLAsyncListErrorRow", "HLEmptyNote", "HLEmptyState", "HLErrorState", "HLSkeleton", "HLStateContainer")),
+]
+PLACEHOLDER = re.compile(r"%(?:\d+\$)?(?:l{0,2}[dfu]|@)")
+
+
+def curves(text, side):
+    found = {}
+    for name, sides in CURVES.items():
+        for match in re.finditer(sides[side], text):
+            values = [float(value) for value in match.groups() if value]
+            if side and "tween" in sides[1]:
+                values[0] /= 1000
+            if values[0]:
+                found[f"{name} {'/'.join(f'{value:g}' for value in values)}"] = True
+    return list(found)
+
+
+def template(key):
+    """A text with every placeholder and every interpolation as one sign, so both sides compare."""
+    text, out = PLACEHOLDER.sub("\0", key), ""
+    while (at := text.find("\\(")) >= 0:
+        depth, end = 1, at + 2
+        while end < len(text) and depth:
+            depth += (text[end] == "(") - (text[end] == ")")
+            end += 1
+        out, text = out + text[:at] + "\0", text[end:]
+    return out + text
+
+
+def catalogue(keys):
+    """The texts a literal can stand for. Signs without a word, and single small words, are also other things."""
+    return {template(key): key for key in keys if re.search(r"[^\W\d_]{2}", PLACEHOLDER.sub("", key)) and not re.fullmatch(r"[a-z]+", key)}
+
+
+def lost_facts(swift, kotlin, keys, string_name, omitted=()):
+    """What the Swift file does and says that its Kotlin files do not: identifiers, texts, paths, curves with their numbers, feedback, sheets, menus, states.
+
+    `keys` maps the template of every text of the catalogue to the text (`catalogue`). Also sees what is private to the file.
+    """
+    swift, code = shipped(swift, omitted), strip(kotlin, kotlin=True)
+    words = [text.strip('"') for string, text in pieces(kotlin, kotlin=True) if string]
+    said = {template(word) for word in words}
+    # "learn.guide.$slug" says every text that begins like it.
+    built = [re.compile(".*".join(map(re.escape, parts))) for word in words
+             if len(parts := re.split(r"\$\{[^}]*\}|\$\w+", word)) > 1 and max(map(len, parts)) > 5]
+    lost = [name for name in curves(swift, 0) if name not in curves(code, 1)]
+    lost += [label for label, there, here in DEEDS if re.search(there, swift) and not re.search(here, code)]
+    for literal in dict.fromkeys(text[1:-1] for string, text in pieces(swift) if string and not text.startswith(('"""', "#"))):
+        if literal.startswith("/api/"):
+            path = literal.split("\\(")[0]
+            if not any(path in word for word in words):
+                lost.append(path)
+        elif key := keys.get(template(literal)):
+            if template(literal) not in said and not re.search(rf"\b{string_name(key)}\b", code) and not any(b.fullmatch(key) for b in built):
+                lost.append(string_name(key))
+    for match in re.finditer(r'accessibilityIdentifier\(\s*"((?:[^"\\]|\\\()*)', swift):
+        identifier = match[1].split("\\(")[0]
+        if identifier and not any(identifier in word for word in words):
+            lost.append(identifier)
+    return [fact for fact in dict.fromkeys(lost) if fact not in omitted]

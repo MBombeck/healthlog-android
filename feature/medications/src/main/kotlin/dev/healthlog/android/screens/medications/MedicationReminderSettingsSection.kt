@@ -19,6 +19,6 @@ fun MedicationReminderSettingsSection(medication: Medication, currentDose: Compl
     val summary = MedicationReminderWords.summary(medication, currentDose) ?: return
     HLCard(localizedString("med.reminders.title"), Modifier.testTag("med.reminders.section")) {
         Text(MedicationReminderWords.text(summary, timeZone = timeZone), HLTextRole.prose, Modifier.fillMaxWidth().testTag("med.reminders.words"))
-        // omitted: loadPhases, canAdjust: "Adjust" and what it reads come with the sheet of the reminder phases
+        // omitted: loadPhases, canAdjust, sheet, med_reminders_adjust, med.reminders.adjust: "Adjust" and what it reads come with the sheet of the reminder phases
     }
 }

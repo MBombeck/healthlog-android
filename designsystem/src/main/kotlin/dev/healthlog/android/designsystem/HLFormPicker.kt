@@ -4,7 +4,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.Row
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -33,12 +32,11 @@ fun <Value> HLFormPicker(
     if (HLFormPicker.stacks(LocalDynamicTypeSize.current)) {
         Column(row, verticalArrangement = Arrangement.spacedBy(HLSpace.xs, Alignment.CenterVertically)) {
             HLRowTitle(title)
-            MenuPicker(title, options, selection, onSelect, label, enabled = enabled, font = HLRowValue.Emphasis.setting.font, foregroundStyle = HLRowValue.Emphasis.setting.tint)
+            MenuPicker(title, options, selection, onSelect, label, enabled = enabled, font = HLRowValue.Emphasis.setting.font, foregroundStyle = HLRowValue.Emphasis.setting.tint, wraps = true)
         }
     } else {
-        Row(row, horizontalArrangement = Arrangement.spacedBy(HLSpace.sm * 3), verticalAlignment = Alignment.CenterVertically) {
-            HLRowTitle(title, Modifier.weight(1f))
-            MenuPicker(title, options, selection, onSelect, label, enabled = enabled)
-        }
+        Picker(title, options, selection, onSelect, label, row, enabled)
     }
 }
+
+// omitted: haptic: MenuPicker ticks

@@ -2,7 +2,6 @@ package dev.healthlog.android.screens.medications
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.runtime.Composable
@@ -12,12 +11,10 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import dev.healthlog.android.designsystem.DatePicker
 import dev.healthlog.android.designsystem.HLForm
@@ -31,6 +28,7 @@ import dev.healthlog.android.designsystem.HLSheetScaffold
 import dev.healthlog.android.designsystem.HLSpace
 import dev.healthlog.android.designsystem.HLTextRole
 import dev.healthlog.android.designsystem.HLTimeFormat
+import dev.healthlog.android.designsystem.LabeledContent
 import dev.healthlog.android.designsystem.OnChange
 import dev.healthlog.android.designsystem.Section
 import dev.healthlog.android.designsystem.SegmentedPicker
@@ -223,14 +221,7 @@ private fun IntakeFormState.Content() {
 private fun IntakeFormState.MedicationSection() = Section {
     val locked = candidates.firstOrNull { it.id == preselectedMedicationID }
     if (locked != null) {
-        Row(
-            Modifier.fillMaxWidth().semantics(mergeDescendants = true) {},
-            horizontalArrangement = Arrangement.spacedBy(HLSpace.sm),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            HLRowTitle(localizedString("med.intake_form.medication"), Modifier.weight(1f))
-            Text(locked.name, HLTextRole.rowSubtitle)
-        }
+        LabeledContent({ HLRowTitle(localizedString("med.intake_form.medication")) }) { Text(locked.name, HLTextRole.rowSubtitle) }
     } else {
         HLFormPicker(
             localizedString("med.intake_form.medication"),

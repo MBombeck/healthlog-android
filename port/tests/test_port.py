@@ -52,6 +52,36 @@ class Source(unittest.TestCase):
         self.assertEqual(source.strip("val a = '\"' // c", kotlin=True), "val a = '\"' ")
         self.assertEqual(source.strip('val a = "${b["//"]}" // c', kotlin=True), 'val a = "${b["//"]}" ')
 
+    def lost(self, swift, kotlin, keys=("Take now", "learn.guide.sleep", "%lld left", "mood"), omitted=()):
+        return source.lost_facts(swift, kotlin, source.catalogue(keys), portmap.string_name, omitted)
+
+    def test_a_curve_needs_its_numbers(self):
+        for swift, right, wrong in (
+            (".spring(response: 0.3, dampingFraction: 0.7)", "swiftUISpring(response = 0.3, dampingFraction = 0.7, visibilityThreshold = 1f)", "swiftUISpring(0.3, 0.85)"),
+            (".snappy(duration: 0.22, extraBounce: 0.05)", "swiftUISnappy(0.22, 0.05)", "swiftUISnappy(0.22)"),
+            (".hlAnimation(.easeOut(duration: 0.12), value: a)", "tween<Float>(120, easing = EaseOut)", "tween(120)"),
+            (".easeIn(duration: 0.45).delay(0.35)", "tween(450, delayMillis = 170, easing = EaseIn)", "tween(450, easing = EaseOut)"),
+        ):
+            self.assertEqual(self.lost(swift, right), [], right)
+            self.assertEqual(len(self.lost(swift, wrong)), 1, wrong)
+
+    def test_what_a_file_says_and_does(self):
+        swift = '''struct A: View {
+            private var row: some View {
+                Text("Take now").sensoryFeedback(.success, trigger: x).accessibilityIdentifier("med.take.\\(id)")
+                Text("\\(count) left"); load("/api/medications/\\(id)/intake")
+            }
+        }'''
+        kotlin = 'Text(stringResource(R.string.NAME)); haptics.performHapticFeedback(x); testTag("med.take.$id"); localized("%lld left", n); "/api/medications/$id/intake"'
+        kotlin = kotlin.replace("NAME", portmap.string_name("Take now"))
+        self.assertEqual(self.lost(swift, kotlin), [])
+        self.assertEqual(self.lost(swift, ""), ["haptic", portmap.string_name("Take now"), portmap.string_name("%lld left"), "/api/medications/", "med.take."])
+        self.assertEqual(self.lost(swift, "", omitted={"row"}), [])
+
+    def test_only_what_ships_counts(self):
+        self.assertEqual(self.lost('#if DEBUG\nText("Take now")\n#endif\n#Preview { Text("Take now") }\nstruct APreview: View { let a = "Take now" }', ""), [])
+        self.assertEqual(self.lost('let raw = "mood"; let key = "learn.guide.sleep"', '"learn.guide.$slug"'), [])
+
     def test_declared_names(self):
         self.assertEqual(source.declared_names(SWIFT), ["Kind", "Row", "adHoc", "hlGap", "id", "load", "slot"])
 
@@ -92,6 +122,16 @@ class PortMap(unittest.TestCase):
         (self.ios / "HealthLog/Models/New.swift").write_text("struct New {}")
         self.assertEqual(self.problems(), ["HealthLog/Models/New.swift: no row in map.tsv"])
 
+    def test_no_swift_file_goes_unnoticed(self):
+        (self.ios / "HealthLog/Screens").mkdir()
+        (self.ios / "HealthLog/Screens/New.swift").write_text("struct New {}")
+        self.assertEqual(self.problems(), ["HealthLog/Screens/New.swift: scope.txt does not say what happens to it"])
+        scope = self.port / "scope.txt"
+        scope.write_text(scope.read_text() + "later S6 1: HealthLog/Screens/*.swift\n")
+        self.assertEqual(self.problems(), [])
+        (self.ios / "HealthLog/Screens/Newer.swift").write_text("struct Newer {}")
+        self.assertIn("matches 2 Swift files, not 1", self.problems()[0])
+
     def test_exactly_the_changed_file_is_named_until_it_is_done(self):
         (self.ios / "HealthLog/Models/Same.swift").write_text("struct Same {}")
         portmap.fill(self.ios, self.port)
@@ -111,6 +151,7 @@ class PortMap(unittest.TestCase):
         kotlin = self.root / "Row.kt"
         kotlin.write_text(KOTLIN.replace("fun load(from: Row) = true", "// fun load"))
         self.assertIn("ported without load;", self.problems()[0])
+        self.assertNotIn("ad_hoc", self.problems()[0])
         kotlin.write_text(kotlin.read_text() + "// omitted: load: the server does it\n")
         self.assertEqual(self.problems(), [])
 

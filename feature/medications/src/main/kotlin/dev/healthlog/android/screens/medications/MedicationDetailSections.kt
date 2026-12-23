@@ -1,5 +1,6 @@
 package dev.healthlog.android.screens.medications
 
+import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -38,9 +39,11 @@ import dev.healthlog.android.designsystem.Image
 import dev.healthlog.android.designsystem.Text
 import dev.healthlog.android.designsystem.color
 import dev.healthlog.android.designsystem.font
+import dev.healthlog.android.designsystem.hlAnimation
 import dev.healthlog.android.designsystem.hlPressable
 import dev.healthlog.android.designsystem.localizedString
 import dev.healthlog.android.designsystem.opacity
+import dev.healthlog.android.designsystem.swiftUISmooth
 import dev.healthlog.android.medicalsources.MedicalSourceTopic
 import dev.healthlog.android.stores.MedicationDetailStore
 import dev.healthlog.android.util.HLNumberFormat
@@ -194,7 +197,11 @@ fun VerlaufGlyphTrack(glyphs: List<MedicationDetailStore.VerlaufGlyph>, isWeekly
     val spoken = localizedString("med.verlauf.a11y", shown.size)
     HLSectionHeader(localizedString(VerlaufGlyphTrack.headerKey(isExpanded, canExpand, isWeeklyCadence)), rank = HLSectionRank.area)
     HLCard {
-        Column(Modifier.fillMaxWidth().semantics { contentDescription = spoken }, verticalArrangement = Arrangement.spacedBy(HLSpace.md)) {
+        // `withAnimation(.smooth(duration: 0.25))` around the change: the card grows, what is under it makes room.
+        Column(
+            Modifier.fillMaxWidth().animateContentSize(hlAnimation(swiftUISmooth(0.25))).semantics { contentDescription = spoken },
+            verticalArrangement = Arrangement.spacedBy(HLSpace.md),
+        ) {
             when {
                 isWeeklyCadence -> {
                     Text(localizedString("med.history.dueCount %lld", shown.size), HLTextRole.footnote)

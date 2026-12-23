@@ -3,6 +3,7 @@ package dev.healthlog.android.designsystem
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTouchInput
@@ -119,7 +120,7 @@ class HLBuildingBlockGalleryCapture(variant: CaptureVariant) : ScreenCapture(var
 
     @Test
     fun choice() {
-        capture("sheet-form-choice", before = { onNodeWithTag("blocks.form.unit").performClick() }) { HLSheetGallery(HLSheetGallery.Page.form) {} }
+        capture("sheet-form-choice", before = { onNodeWithText("mg").performClick() }) { HLSheetGallery(HLSheetGallery.Page.form) {} }
     }
 
     @Test

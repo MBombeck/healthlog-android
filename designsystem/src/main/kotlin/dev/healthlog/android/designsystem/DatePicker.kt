@@ -160,15 +160,18 @@ private fun DateCapsule(text: String, enabled: Boolean, spokenLabel: String?, pa
         }
         if (isOpen) {
             val gap = with(LocalDensity.current) { HLSpace.sm.roundToPx() }
-            Popup(remember(gap) { PanelPosition(gap) }, onDismissRequest = { isOpen = false }, properties = PopupProperties(focusable = true)) {
+            val room = with(LocalDensity.current) { PopupShadowRoom.roundToPx() }
+            Popup(remember(gap, room) { PanelPosition(gap, room) }, onDismissRequest = { isOpen = false }, properties = PopupProperties(focusable = true, clippingEnabled = false)) {
                 val shape = RoundedRectangle(HLRadius.xxl)
                 Box(
                     Modifier
-                        .padding(HLSpace.sm)
+                        .closesBeside { isOpen = false }
+                        .padding(PopupShadowRoom)
                         .hlShadow(ShadowToken(Color.Black.opacity(0.18), radius = 20.dp, x = 0.dp, y = 8.dp), shape)
                         .clip(shape)
                         .background(HLColor.surfaceElevated)
-                        .strokeBorder(HLColor.separator.opacity(0.6), 0.5.dp, shape),
+                        .strokeBorder(HLColor.separator.opacity(0.6), 0.5.dp, shape)
+                        .closesBeside {},
                 ) { panel() }
             }
         }
@@ -314,13 +317,14 @@ private fun Int?.orZero(): Int = this ?: 0
 
 private val ROW = 34.dp
 
-/** Beside the capsule, inside the window. */
-private class PanelPosition(private val gap: Int) : PopupPositionProvider {
+/** Beside the capsule and inside the window; [room] around the panel is for its shadow and may reach past the window. */
+private class PanelPosition(private val gap: Int, private val room: Int) : PopupPositionProvider {
     override fun calculatePosition(anchorBounds: IntRect, windowSize: IntSize, layoutDirection: LayoutDirection, popupContentSize: IntSize): IntOffset {
-        val x = (anchorBounds.right - popupContentSize.width + gap).coerceIn(0, maxOf(0, windowSize.width - popupContentSize.width))
-        val above = anchorBounds.top - popupContentSize.height
-        val below = anchorBounds.bottom
-        val y = if (below + popupContentSize.height <= windowSize.height) below else maxOf(0, above)
-        return IntOffset(x, y)
+        val width = popupContentSize.width - room * 2
+        val height = popupContentSize.height - room * 2
+        val x = (anchorBounds.right - width).coerceIn(gap, maxOf(gap, windowSize.width - width - gap))
+        val below = anchorBounds.bottom + gap
+        val y = if (below + height <= windowSize.height) below else maxOf(0, anchorBounds.top - gap - height)
+        return IntOffset(x - room, y - room)
     }
 }

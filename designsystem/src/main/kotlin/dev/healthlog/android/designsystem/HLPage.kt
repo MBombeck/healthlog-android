@@ -19,6 +19,7 @@ import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.semantics.isTraversalGroup
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.traversalIndex
@@ -103,7 +104,7 @@ fun HLPage(modifier: Modifier = Modifier, readable: Boolean = true, scrollState:
     Box(modifier.fillMaxSize().hlGlassSource().hlScreenBackground()) {
         // Glass inside the page has only the page's colour behind it.
         CompositionLocalProvider(LocalHLGlassState provides null) {
-            Box(Modifier.fillMaxSize().verticalScroll(scrollState).padding(safeArea), contentAlignment = Alignment.TopCenter) {
+            Box(Modifier.fillMaxSize().verticalScroll(scrollState).alwaysBounces().padding(safeArea), contentAlignment = Alignment.TopCenter) {
                 HlContainerGap(HLPage.spacing) {
                     Column(
                         Modifier
@@ -117,6 +118,16 @@ fun HLPage(modifier: Modifier = Modifier, readable: Boolean = true, scrollState:
             }
         }
     }
+}
+
+/**
+ * iOS pulls every page past its edge, also one that fits the screen. Compose
+ * only asks the overscroll where something scrolls, so the content is always
+ * one pixel longer than the view.
+ */
+private fun Modifier.alwaysBounces(): Modifier = layout { measurable, constraints ->
+    val content = measurable.measure(constraints.copy(minHeight = constraints.minHeight + 1))
+    layout(content.width, content.height) { content.place(0, 0) }
 }
 
 /** The two blocks of a two-column page. [secondary] is part of the page, never a second navigation stack. */

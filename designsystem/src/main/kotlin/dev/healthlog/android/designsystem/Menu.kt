@@ -4,6 +4,7 @@ import androidx.compose.animation.core.Animatable
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.gestures.waitForUpOrCancellation
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -41,6 +42,7 @@ import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntRect
 import androidx.compose.ui.unit.IntSize
@@ -156,15 +158,16 @@ fun ContextMenu(menu: MenuContent.() -> Unit, modifier: Modifier = Modifier, con
 internal fun MenuPopup(isPresented: Boolean, onDismiss: () -> Unit, content: MenuContent.() -> Unit) {
     if (!isPresented) return
     val gap = with(LocalDensity.current) { 6.dp.roundToPx() }
-    val margin = with(LocalDensity.current) { HLSpace.sm.roundToPx() }
+    val margin = with(LocalDensity.current) { PopupShadowRoom.roundToPx() }
     val position = remember(gap, margin) { MenuPosition(gap, margin) }
-    Popup(position, onDismissRequest = onDismiss, properties = PopupProperties(focusable = true)) {
+    Popup(position, onDismissRequest = onDismiss, properties = PopupProperties(focusable = true, clippingEnabled = false)) {
         val shown = remember { Animatable(0f) }
         val spec = hlAnimation<Float>(swiftUISpring(response = 0.3, dampingFraction = 0.82))
         LaunchedEffect(Unit) { shown.animateTo(1f, spec) }
         val shape = RoundedRectangle(HLRadius.xxl)
         Column(
             Modifier
+                .closesBeside(onDismiss)
                 .graphicsLayer {
                     alpha = shown.value.coerceIn(0f, 1f)
                     val scale = 0.7f + 0.3f * shown.value
@@ -172,11 +175,12 @@ internal fun MenuPopup(isPresented: Boolean, onDismiss: () -> Unit, content: Men
                     scaleY = scale
                     transformOrigin = TransformOrigin(position.originX, position.originY)
                 }
-                .padding(HLSpace.sm)
+                .padding(PopupShadowRoom)
                 .hlShadow(ShadowToken(Color.Black.opacity(0.18), radius = 20.dp, x = 0.dp, y = 8.dp), shape)
                 .clip(shape)
                 .background(HLColor.surfaceElevated)
                 .strokeBorder(HLColor.separator.opacity(0.6), 0.5.dp, shape)
+                .closesBeside {}
                 .width(250.dp)
                 .heightIn(max = 480.dp)
                 .verticalScroll(rememberScrollState())
@@ -229,6 +233,12 @@ private fun MenuRow(entry: MenuContent.Entry, hasLeading: Boolean, action: () ->
     }
 }
 
+/** Clear room around a card that opens over the page, so the window it stands in does not cut its shadow off. */
+internal val PopupShadowRoom: Dp = 40.dp
+
+/** A tap in that room is a tap beside the card; on the card itself it does nothing. */
+internal fun Modifier.closesBeside(onDismiss: () -> Unit): Modifier = pointerInput(Unit) { detectTapGestures { onDismiss() } }
+
 /** Under the control it belongs to, above it where there is no room below, always inside the window. */
 private class MenuPosition(private val gap: Int, private val margin: Int) : PopupPositionProvider {
     var originX = 0.5f
@@ -237,10 +247,12 @@ private class MenuPosition(private val gap: Int, private val margin: Int) : Popu
         private set
 
     override fun calculatePosition(anchorBounds: IntRect, windowSize: IntSize, layoutDirection: LayoutDirection, popupContentSize: IntSize): IntOffset {
-        val x = (anchorBounds.center.x - popupContentSize.width / 2).coerceIn(0, maxOf(0, windowSize.width - popupContentSize.width))
+        // The room for the shadow may reach past the window, the menu itself keeps a small distance from it.
+        val reach = margin - gap
+        val x = (anchorBounds.center.x - popupContentSize.width / 2).coerceIn(-reach, maxOf(-reach, windowSize.width - popupContentSize.width + reach))
         val below = anchorBounds.bottom + gap - margin
         val above = anchorBounds.top - gap + margin - popupContentSize.height
-        val fitsBelow = below + popupContentSize.height <= windowSize.height || above < 0
+        val fitsBelow = below + popupContentSize.height - reach <= windowSize.height || above + reach < 0
         originX = ((anchorBounds.center.x - x) / popupContentSize.width.toFloat().coerceAtLeast(1f)).coerceIn(0f, 1f)
         originY = if (fitsBelow) 0f else 1f
         return IntOffset(x, if (fitsBelow) below else above)

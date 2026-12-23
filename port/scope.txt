@@ -16,6 +16,8 @@ HealthLog/DesignSystem/*.swift
 HealthLog/Models/Medication*.swift
 HealthLog/Models/ChartContext*.swift
 HealthLog/Models/Measurement.swift
+HealthLog/Models/Measurement+SyntheticRow.swift
+HealthLog/Models/MeasurementDTO*.swift
 HealthLog/Models/MeasurementSeries.swift
 HealthLog/Models/MetricKind*.swift
 HealthLog/Models/MetricValueFormatter.swift
@@ -29,20 +31,24 @@ HealthLog/Models/AnalyticsRangeTrend.swift
 HealthLog/Models/BPDerivedReadout.swift
 HealthLog/Models/BloodPressureTimeOfDay.swift
 HealthLog/Models/Glp1Details.swift
+HealthLog/Models/GlucoseContext.swift
 HealthLog/Models/InjectionSite.swift
 HealthLog/Models/InsightsTargetsDTO.swift
 HealthLog/Models/IntakeSlotAttribution.swift
 HealthLog/Models/IntakeSource.swift
+HealthLog/Models/IntakeStatus+Unknown.swift
 HealthLog/Models/Labs/LabUnit.swift
 HealthLog/Models/ModuleKey.swift
+HealthLog/Models/ReadingTimeZone.swift
 HealthLog/Models/Records/RecordPatchField.swift
 HealthLog/Models/RelatedLink.swift
 HealthLog/Models/ServerFeatureKeys.swift
+HealthLog/Models/SleepNightSplit.swift
 HealthLog/Models/TimelineLab.swift
 HealthLog/Models/TolerantServerEnum.swift
 HealthLog/Models/TrendDirectionSentiment.swift
 HealthLog/Models/TrendVerdict.swift
-HealthLog/Models/UnitPreferences.swift
+HealthLog/Models/UnitPreferences*.swift
 HealthLog/Models/UnknownServerEnumLog.swift
 HealthLog/Models/User.swift
 HealthLog/Models/UserThresholdsDTO.swift
@@ -50,6 +56,7 @@ HealthLog/Models/WeightTrendJudgement.swift
 HealthLog/Util/*.swift
 HealthLog/WidgetShared/MedicationDoseVocabulary.swift
 HealthLog/WidgetShared/MedicationServerContract.swift
+HealthLog/WidgetShared/ResolvedDose.swift
 HealthLog/WidgetShared/ResolvedDoseLedger.swift
 
 # Cache, network, outbox, stores

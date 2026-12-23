@@ -1,0 +1,4 @@
+# Written by generate.sh from the iOS checkout.
+core/
+.build/
+Package.resolved

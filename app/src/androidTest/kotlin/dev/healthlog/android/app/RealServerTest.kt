@@ -78,8 +78,9 @@ class RealServerTest {
     private fun addMedication() {
         tap("medications.header.addButton")
         waitFor("hl.sheet.confirm")
-        val name = compose.activity.getString(R.string.med_form_name_label)
-        val dose = compose.activity.getString(R.string.med_form_dose_label)
+        // A field is called by its placeholder, as on iOS.
+        val name = compose.activity.getString(R.string.med_form_name_placeholder)
+        val dose = compose.activity.getString(R.string.med_form_dose_placeholder)
         type(name, MEDICATION)
         shell("cmd uimode night yes")
         shell("settings put system font_scale 1.15")

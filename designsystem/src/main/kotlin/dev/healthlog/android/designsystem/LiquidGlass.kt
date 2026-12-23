@@ -138,14 +138,21 @@ fun Modifier.hlGlassEffect(
     val state = LocalHLGlassState.current ?: return hlGlassOnPage(shape)
     HLGlassAudit.Marks(state, asSource = false)
     val dark = HLAppearance.colorScheme == ColorScheme.dark
-    val style = remember(cornerRadius, dark) {
+    val page = HLSurface.primary
+    val style = remember(cornerRadius, dark, page) {
         GlassStyle.regular.then {
             shape(if (isCapsule) ContinuousRoundedCornerShape(percent = 50) else ContinuousRoundedCornerShape(cornerRadius))
             // Haze lets a third of the sharp picture through a low control. The iPhone shows no letter through its bars.
             optics { copy(depth = OpticalSizeValue.Fixed(1f)) }
-            // Measured on pictures of the iPhone: in the dark the glass is lighter than the page, and its outline is fine.
-            if (dark) tint(Color.White.copy(alpha = 0.15f))
-            // No light spot in the middle: the surface of the iPhone's bar has one colour from end to end.
+            // Where nothing is drawn behind it, above the first card of a sheet, it shows the page and not a grey of its own.
+            backgroundColor(page)
+            // Measured on pictures of the iPhone: glass is the page behind it, a little lighter, with one colour from
+            // end to end. What Haze does to contrast and light on its own would be on top of that.
+            tint(Color.White.copy(alpha = if (dark) 0.13f else 0.5f))
+            contrast(0f)
+            whitePoint(0f)
+            chromaMultiplier(1f)
+            ambientResponse(0f)
             specularIntensity(0f)
             edgeOutline(Color.Black.copy(alpha = GlassEdge.side(dark)), GlassEdge.width, topAndBottomStrength = GlassEdge.top(dark) / GlassEdge.side(dark))
         }

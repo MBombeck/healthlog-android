@@ -231,27 +231,27 @@ private data class BulkIntakeResponse(val entries: List<Entry>) {
         val rowSyncVersion: Int?
             get() = intake?.syncVersion ?: syncVersion
     }
-}
 
-private object RowSerializer : HandWrittenCodable<BulkIntakeResponse.Row>("BulkIntakeResponse.Row") {
-    override fun init(c: KeyedDecodingContainer) = BulkIntakeResponse.Row(
-        id = tryOrNull { c.decodeIfPresent<String>("id") },
-        syncVersion = tryOrNull { c.decodeIfPresent<Int>("syncVersion") },
-    )
-}
+    object RowSerializer : HandWrittenCodable<Row>("BulkIntakeResponse.Row") {
+        override fun init(c: KeyedDecodingContainer) = Row(
+            id = tryOrNull { c.decodeIfPresent<String>("id") },
+            syncVersion = tryOrNull { c.decodeIfPresent<Int>("syncVersion") },
+        )
+    }
 
-private object EntrySerializer : HandWrittenCodable<BulkIntakeResponse.Entry>("BulkIntakeResponse.Entry") {
-    override fun init(c: KeyedDecodingContainer) = BulkIntakeResponse.Entry(
-        index = tryOrNull { c.decodeIfPresent<Int>("index") },
-        status = c.decode<String>("status"),
-        id = tryOrNull { c.decodeIfPresent<String>("id") },
-        reason = tryOrNull { c.decodeIfPresent<String>("reason") },
-        intake = tryOrNull { c.decodeIfPresent("intake", RowSerializer) },
-        takenAt = tryOrNull { c.decodeIfPresent<String>("takenAt") },
-        takenVia = tryOrNull { c.decodeIfPresent<String>("takenVia") },
-        syncVersion = tryOrNull { c.decodeIfPresent<Int>("syncVersion") },
-        slot = IntakeAnsweredSlot.decode(from = c, forKey = "slotInstant"),
-    )
+    object EntrySerializer : HandWrittenCodable<Entry>("BulkIntakeResponse.Entry") {
+        override fun init(c: KeyedDecodingContainer) = Entry(
+            index = tryOrNull { c.decodeIfPresent<Int>("index") },
+            status = c.decode<String>("status"),
+            id = tryOrNull { c.decodeIfPresent<String>("id") },
+            reason = tryOrNull { c.decodeIfPresent<String>("reason") },
+            intake = tryOrNull { c.decodeIfPresent("intake", RowSerializer) },
+            takenAt = tryOrNull { c.decodeIfPresent<String>("takenAt") },
+            takenVia = tryOrNull { c.decodeIfPresent<String>("takenVia") },
+            syncVersion = tryOrNull { c.decodeIfPresent<Int>("syncVersion") },
+            slot = IntakeAnsweredSlot.decode(from = c, forKey = "slotInstant"),
+        )
+    }
 }
 
 /** What a write from here left on the server. An undo sends it back. */

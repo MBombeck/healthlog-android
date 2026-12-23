@@ -148,8 +148,8 @@ private fun SheetWindow(isClosing: Boolean, onClosed: () -> Unit, content: @Comp
                     travel.moveTo(travel.first, slide)
                 }
             }
-            // A size that changes while the sheet stands (its content was measured) moves it there.
-            LaunchedEffect(detents, host.detent) {
+            // A size that changes while the sheet stands (its content was measured, the window turned) moves it there.
+            LaunchedEffect(detents, host.detent, total, top) {
                 if (travel.isOpen) travel.moveTo(host.detent?.let(travel::place) ?: travel.nearest(travel.offset), slide)
             }
 

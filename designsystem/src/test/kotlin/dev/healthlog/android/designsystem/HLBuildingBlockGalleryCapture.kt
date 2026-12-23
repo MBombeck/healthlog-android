@@ -1,7 +1,11 @@
 package dev.healthlog.android.designsystem
 
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTouchInput
 import dev.healthlog.android.testing.capture.CaptureVariant
 import dev.healthlog.android.testing.capture.ScreenCapture
 import org.junit.Assert.assertTrue
@@ -91,4 +95,52 @@ class HLBuildingBlockGalleryCapture(variant: CaptureVariant) : ScreenCapture(var
     @Test fun infoSheet() = sheet(HLSheetGallery.Page.info)
 
     @Test fun formSheet() = sheet(HLSheetGallery.Page.form)
+
+    // What opens over a page.
+
+    @Test
+    fun menu() {
+        capture("blocks-menu", before = { onNodeWithTag("blocks.menu").performClick() }) { HLBuildingBlockGallery(HLBuildingBlockGallery.Page.deleting) }
+    }
+
+    @Test
+    fun question() {
+        val screen = capture("blocks-question", before = { onNodeWithTag("blocks.delete.row").performClick() }) {
+            HLBuildingBlockGallery(HLBuildingBlockGallery.Page.deleting)
+        }
+        assertTrue(screen.elements.any { it.id == HLConfirmDestructive.cancelIdentifier })
+    }
+
+    @Test
+    fun unsavedSheetAsksFirst() {
+        val screen = capture("sheet-discard", before = { onNodeWithTag(HLSheetBar.closeIdentifier).performClick() }) { HLSheetGallery(HLSheetGallery.Page.action) {} }
+        assertTrue(screen.elements.any { it.id == HLConfirmDestructive.confirmIdentifier || it.actionable && it.role == "button" && it.id != HLSheetBar.closeIdentifier })
+    }
+
+    @Test
+    fun choice() {
+        capture("sheet-form-choice", before = { onNodeWithTag("blocks.form.unit").performClick() }) { HLSheetGallery(HLSheetGallery.Page.form) {} }
+    }
+
+    @Test
+    fun calendar() {
+        capture("sheet-form-calendar", before = { onAllNodesWithText("2026", substring = true)[0].performClick() }) { HLSheetGallery(HLSheetGallery.Page.form) {} }
+    }
+
+    @Test
+    fun wheels() {
+        capture("sheet-form-wheels", before = { onAllNodesWithText("10:41", substring = true)[0].performClick() }) { HLSheetGallery(HLSheetGallery.Page.form) {} }
+    }
+
+    /** The page hangs on the finger past its start. */
+    @Test
+    fun rubberBand() {
+        val screen = capture("blocks-overscroll", before = {
+            onNodeWithTag(HLBuildingBlockGallery.readyIdentifier).performTouchInput {
+                down(center)
+                repeat(10) { moveBy(Offset(0f, 60f)) }
+            }
+        }) { HLBuildingBlockGallery(HLBuildingBlockGallery.Page.lists) }
+        assertTrue(screen.elements.isNotEmpty())
+    }
 }

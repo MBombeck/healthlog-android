@@ -81,6 +81,17 @@ def tidy(path):
     return "".join(contours)
 
 
+def when_filled(font):
+    """{glyph: glyph} the font swaps once FILL reaches 1. A renderer does this on its own, a reader of outlines has to."""
+    table, swaps = font["GSUB"].table, {}
+    for record in table.FeatureVariations.FeatureVariationRecord:
+        for change in record.FeatureTableSubstitution.SubstitutionRecord:
+            for index in change.Feature.LookupListIndex:
+                for subtable in table.LookupList.Lookup[index].SubTable:
+                    swaps.update(getattr(subtable, "ExtSubTable", subtable).mapping)
+    return swaps
+
+
 def outlines(font_path, wanted):
     """{(symbol, fill, weight): (path, bounds)} with the y axis pointing down."""
     from fontTools.pens.boundsPen import BoundsPen
@@ -91,12 +102,13 @@ def outlines(font_path, wanted):
     font, found = TTFont(font_path), {}
     code = {name: int(value, 16) for name, value in (
         line.split() for line in font_path.with_suffix(".codepoints").read_text().splitlines())}
-    cmap = font.getBestCmap()
+    cmap, swaps = font.getBestCmap(), when_filled(font)
     for fill in (0, 1):
         for weight in WEIGHTS.values():
             glyphs = font.getGlyphSet(location={"FILL": fill, "wght": weight, "GRAD": 0, "opsz": 24})
             for symbol in sorted(name for name, filled in wanted if filled == bool(fill)):
-                glyph, down = glyphs[cmap[code[symbol]]], (1, 0, 0, -1, 0, 960)
+                name = cmap[code[symbol]]
+                glyph, down = glyphs[swaps.get(name, name) if fill else name], (1, 0, 0, -1, 0, 960)
                 pen, bounds = SVGPathPen(glyphs, ntos=lambda v: str(round(v))), BoundsPen(glyphs)
                 glyph.draw(TransformPen(pen, down))
                 glyph.draw(TransformPen(bounds, down))

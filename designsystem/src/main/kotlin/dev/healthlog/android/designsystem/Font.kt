@@ -170,7 +170,8 @@ internal val Font.shownSize: Dp
 @ReadOnlyComposable
 internal fun Font.textStyle(textAlign: TextAlign = TextAlign.Unspecified): androidx.compose.ui.text.TextStyle {
     val shown = shownSize.value
-    val lineHeight = style?.lineHeight?.sp ?: TextUnit.Unspecified
+    // A part of the size, so the lines of a text that shrinks to fit move together as on iOS.
+    val lineHeight = style?.let { (it.lineHeight / it.size).em } ?: TextUnit.Unspecified
     return androidx.compose.ui.text.TextStyle(
         fontFamily = when (design) {
             Font.Design.standard -> if (shown < DISPLAY_SIZE) HLFontFamily.text else HLFontFamily.display

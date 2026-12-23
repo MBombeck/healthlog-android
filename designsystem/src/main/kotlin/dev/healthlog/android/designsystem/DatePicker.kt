@@ -124,15 +124,15 @@ private fun DateCapsules(
     }
     Row(horizontalArrangement = Arrangement.spacedBy(HLSpace.xs)) {
         if (DatePickerComponent.date in components) {
-            DateCapsule(LocaleFormats.current.date(selection, "yMMMd", locale, zone), enabled, spokenLabel) { close ->
+            DateCapsule(LocaleFormats.current.date(selection, "yMMMd", locale, zone), enabled, spokenLabel) {
                 CalendarMonth(shown.toLocalDate(), earliest?.atZone(zone)?.toLocalDate(), latest?.atZone(zone)?.toLocalDate(), HLClock.now().atZone(zone).toLocalDate(), locale) {
+                    // The calendar stays until a tap beside it, as on iOS.
                     change(it, shown.toLocalTime())
-                    close()
                 }
             }
         }
         if (DatePickerComponent.hourAndMinute in components) {
-            DateCapsule(LocaleFormats.current.date(selection, "jm", locale, zone), enabled, spokenLabel) { _ ->
+            DateCapsule(LocaleFormats.current.date(selection, "jm", locale, zone), enabled, spokenLabel) {
                 TimeWheels(shown.toLocalTime(), locale) { change(shown.toLocalDate(), it) }
             }
         }
@@ -140,7 +140,7 @@ private fun DateCapsules(
 }
 
 @Composable
-private fun DateCapsule(text: String, enabled: Boolean, spokenLabel: String?, panel: @Composable (close: () -> Unit) -> Unit) {
+private fun DateCapsule(text: String, enabled: Boolean, spokenLabel: String?, panel: @Composable () -> Unit) {
     var isOpen by remember { mutableStateOf(false) }
     Box {
         Button(
@@ -169,7 +169,7 @@ private fun DateCapsule(text: String, enabled: Boolean, spokenLabel: String?, pa
                         .clip(shape)
                         .background(HLColor.surfaceElevated)
                         .strokeBorder(HLColor.separator.opacity(0.6), 0.5.dp, shape),
-                ) { panel { isOpen = false } }
+                ) { panel() }
             }
         }
     }

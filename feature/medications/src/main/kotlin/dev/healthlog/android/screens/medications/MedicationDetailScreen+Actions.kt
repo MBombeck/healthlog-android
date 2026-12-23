@@ -20,7 +20,7 @@ import dev.healthlog.android.util.Task
 import java.time.Instant
 import kotlinx.coroutines.delay
 
-// omitted: reconcileLowSupplyAlert: the alert on this device comes with the reminders
+// inlined: reconcileLowSupplyAlert: the reminders do it with every change of the list
 
 // MARK: - Retro-mutate wiring
 

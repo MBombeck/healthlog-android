@@ -13,6 +13,8 @@ android {
 dependencies {
     implementation(project(":data"))
     implementation(project(":designsystem"))
+    implementation(libs.activity.compose)
+    implementation(libs.lifecycle.runtime.compose)
 
     testImplementation(project(":testing"))
 }

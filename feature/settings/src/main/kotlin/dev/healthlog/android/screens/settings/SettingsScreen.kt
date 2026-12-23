@@ -41,7 +41,7 @@ fun SettingsScreen(container: AppContainer, onBack: () -> Unit) = HLNavigationPa
 /** The rows of the hub, in the order they are used. [title] and [subtitle] are keys of the catalogue. */
 enum class HubRow(override val rawValue: String, val icon: String, val title: String, val subtitle: String, internal val destination: Destination) : RawRepresentable {
     account("account", "person.crop.circle.fill", "Account", "Profile, passkeys", Destination.Page(SettingsRoute.account)),
-    notifications("notifications", "bell.fill", "Notifications", "Reminders, channels, delivery", Destination.Web(WebArea.settingsNotifications)),
+    notifications("notifications", "bell.fill", "Notifications", "Reminders, channels, delivery", Destination.Page(SettingsRoute.notifications)),
     dashboard("dashboard", "paintpalette.fill", "Appearance", "Tiles, rings, Insights layout", Destination.Web(WebArea.settingsLayout)),
     integrations("integrations", "link.circle.fill", "Integrations", "Apple Health, Withings, WHOOP, Oura", Destination.Web(WebArea.settingsIntegrations)),
     mcp("mcp", "powerplug.fill", "MCP connector", "Connected assistants, tokens", Destination.Web(WebArea.settingsMcp)),
@@ -68,10 +68,10 @@ enum class HubRow(override val rawValue: String, val icon: String, val title: St
 
 // omitted: devices, siri, t_devices_4ba5, t_siri_shortcuts_dc3a, t_paired_devices_add_new_feaa, t_voice_logging_phrases_automations_728d: Bluetooth devices and Siri are not part of the first version
 // omitted: serverSync, advanced, t_server_sync_06ec, t_privacy_security_5ae2, t_connection_region_server_version_6aa6, t_biometric_app_lock_008a: the server and the lock of the app are settings of this device, the browser has no page for them; they come with their screens
-// omitted: hkReadiness, aiProviderStore, notificationAuthorizationStatus, notificationsCalloutSection, notificationsCalloutTitle, notificationsCalloutAction, notificationsCalloutSubtitle, runNotificationsCalloutAction, refreshNotificationStatus: the call to turn on notifications comes with the reminders
+// omitted: hkReadiness, aiProviderStore, notificationAuthorizationStatus, notificationsCalloutSection, notificationsCalloutTitle, notificationsCalloutAction, notificationsCalloutSubtitle, runNotificationsCalloutAction, refreshNotificationStatus: the page of the medications says what keeps a reminder from coming, and the notifications page has the way out
 // inlined: hubSection, HLSettingsRow: one function draws each row, HLSettingsActionRow
 // omitted: refreshTick, refreshError, haptic, hlErrorBannerOverlay: nothing on this page is loaded
 // inlined: refresh: nothing on this page is loaded
-// inlined: SettingsAccountScreen, SettingsAboutScreen: pushed as routes, HlMoreDestinations opens them
-// omitted: SettingsIntegrationsScreen, SettingsDevicesScreen, SettingsSiriShortcutsScreen, SettingsMcpScreen, SettingsApiTokensScreen, SettingsNotificationsScreen: open in the browser or are not part of the first version
+// inlined: SettingsAccountScreen, SettingsAboutScreen, SettingsNotificationsScreen: pushed as routes, HlMoreDestinations opens them
+// omitted: SettingsIntegrationsScreen, SettingsDevicesScreen, SettingsSiriShortcutsScreen, SettingsMcpScreen, SettingsApiTokensScreen: open in the browser or are not part of the first version
 // omitted: SettingsDashboardScreen, SettingsSourcesScreen, SettingsAIScreen, SettingsServerScreen, SettingsExportScreen, SettingsHealthScoreScreen, SettingsModulesScreen, SettingsAdvancedScreen: the same

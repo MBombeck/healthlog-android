@@ -48,7 +48,10 @@ These compile, run and are wrong. Go through the list for every file.
 | `Int` | 64 bits there, 32 here, and it wraps instead of stopping | `Long` for bytes, milliseconds, versions and server totals |
 | `Int(x)` | NaN becomes 0 and large values are cut off | transfer `Int(safeServer:)` where Swift uses it, else check first |
 | `.now`, `Date()` | `Instant.now()` cannot be replayed | `HLClock.now()`, as default of the same parameter |
-| `Calendar.current`, `.current` zone | | pass the zone the Swift code passes, `HLClock.zone()` for the device |
+| `Calendar.current`, `.current` zone | | pass the zone the Swift code passes, `HLClock.zone()` for the device; `Calendar` from `util` keeps the lines alike |
+| `date(bySettingHour:)`, a time the clocks skip | `atZone` moves it an hour on | `calendar.dateBySettingTime(…)`, which ends at the gap like iOS |
+| `text.split(separator: ":")` | `split` keeps empty parts, "08::00" has three | `splitOmittingEmpty` |
+| `Int(text)` | `toInt()` also reads other digits and stops at 32 bits | `text.swiftInt()` |
 | `date(byAdding: .day)` | `plus(24 hours)` is wrong twice a year | `ZonedDateTime.plusDays` |
 | `addingTimeInterval(86400)` | | `Instant.plusSeconds`, it really means seconds |
 | first day of the week | Monday or Sunday by language | `WeekFields.of(locale)` |
@@ -805,7 +808,7 @@ Swift Charts has no counterpart. The scale, the reference lines and the rules ar
 ## Tests
 
 - **Transfer the Swift test** with the file, same name, same cases. Tests that read source code stay behind.
-- **Do not trust the pair.** Code and test can share a misreading. For rules that calculate (doses, scales, formats, decoding) the expected values come from the running Swift code: add cases to `port/vectors/main.swift`, run `generate.sh`, compare in Kotlin. At least one case per rule at an edge: a change of the clock, the last day of a month, zero, nothing.
+- **Do not trust the pair.** Code and test can share a misreading. For rules that calculate (doses, scales, formats, decoding) the expected values come from the running Swift code: add rows in `tools/vectors/Sources`, run `tools/vectors/generate.sh`, compare in Kotlin (`CoreVectors.compare`). `port/vectors` does the same for the helpers of `util`. At least one case per rule at an edge: a change of the clock, the last day of a month, zero, nothing.
 - **Capture every screen and state:** a class derived from `ScreenCapture`, one line per capture, the name of the iOS capture. It renders German light, English dark, Korean light and German at 200 % on a screen of 402 x 874 dp (beside the last belongs iOS at accessibility1, not at its largest size), and writes the tree with identifiers, texts, roles, frames and line counts next to each picture.
 - **Every store** gets `assertClearsEverything`.
 

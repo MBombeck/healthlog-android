@@ -16,11 +16,25 @@ import java.util.Locale
 interface LocaleFormats {
     fun number(value: Double, minimumFractionDigits: Int, maximumFractionDigits: Int, locale: Locale): String
 
+    /** The same without grouping, for a number that is typed or read back as typed. */
+    fun ungroupedNumber(value: Double, minimumFractionDigits: Int, maximumFractionDigits: Int, locale: Locale): String
+
+    /** The same with its sign in front, and none where nothing is left after rounding. */
+    fun signedNumber(value: Double, minimumFractionDigits: Int, maximumFractionDigits: Int, locale: Locale): String
+
     /** 0.01 as a percentage: shows where the language puts the sign. */
     fun onePercent(locale: Locale): String
 
     /** [skeleton] names the fields, as in `setLocalizedDateFormatFromTemplate`: "dMMM", "jm". The language orders them. */
     fun date(instant: Instant, skeleton: String, locale: Locale, zone: ZoneId): String
+
+    /** The clock in the language's own short form, or in the one with seconds. */
+    fun time(instant: Instant, withSeconds: Boolean, locale: Locale, zone: ZoneId): String
+
+    /** "7 Std.", "12 min": a whole number of hours or minutes in the short words of the language. */
+    fun duration(amount: Int, unit: DurationUnit, locale: Locale): String
+
+    enum class DurationUnit { hours, minutes }
 
     companion object {
         @Volatile
@@ -31,13 +45,29 @@ interface LocaleFormats {
 /** Good enough for tests in which a format is not the subject. */
 private object JdkFormats : LocaleFormats {
     override fun number(value: Double, minimumFractionDigits: Int, maximumFractionDigits: Int, locale: Locale): String =
+        format(minimumFractionDigits, maximumFractionDigits, locale).format(value)
+
+    override fun ungroupedNumber(value: Double, minimumFractionDigits: Int, maximumFractionDigits: Int, locale: Locale): String =
+        format(minimumFractionDigits, maximumFractionDigits, locale).also { it.isGroupingUsed = false }.format(value)
+
+    override fun signedNumber(value: Double, minimumFractionDigits: Int, maximumFractionDigits: Int, locale: Locale): String {
+        val text = number(value, minimumFractionDigits, maximumFractionDigits, locale)
+        return if (value > 0 && text.any { it in '1'..'9' }) "+$text" else text
+    }
+
+    private fun format(minimumFractionDigits: Int, maximumFractionDigits: Int, locale: Locale): NumberFormat =
         NumberFormat.getNumberInstance(locale).also {
             it.minimumFractionDigits = minimumFractionDigits
             it.maximumFractionDigits = maximumFractionDigits
-        }.format(value)
+        }
 
     override fun onePercent(locale: Locale): String = NumberFormat.getPercentInstance(locale).format(0.01)
 
-    override fun date(instant: Instant, skeleton: String, locale: Locale, zone: ZoneId): String =
-        error("Dates need ICU. Install IcuFormats, or run this test with Robolectric.")
+    override fun date(instant: Instant, skeleton: String, locale: Locale, zone: ZoneId): String = needsIcu()
+
+    override fun time(instant: Instant, withSeconds: Boolean, locale: Locale, zone: ZoneId): String = needsIcu()
+
+    override fun duration(amount: Int, unit: LocaleFormats.DurationUnit, locale: Locale): String = needsIcu()
+
+    private fun needsIcu(): Nothing = error("Dates need ICU. Install IcuFormats, or run this test with Robolectric.")
 }

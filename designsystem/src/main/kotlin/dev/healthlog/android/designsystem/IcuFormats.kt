@@ -3,7 +3,10 @@ package dev.healthlog.android.designsystem
 import android.icu.number.NumberFormatter
 import android.icu.number.Precision
 import android.icu.text.DateFormat
+import android.icu.text.MeasureFormat
 import android.icu.text.NumberFormat
+import android.icu.util.Measure
+import android.icu.util.MeasureUnit
 import android.icu.util.TimeZone
 import android.os.Build
 import dev.healthlog.android.util.LocaleFormats
@@ -19,22 +22,96 @@ object IcuFormats : LocaleFormats {
      * Spanish, Italian and Polish leave four digits together: "1234", but
      * "12.345". Android 9 and 10 only have the older one, which writes "1.234".
      */
-    override fun number(value: Double, minimumFractionDigits: Int, maximumFractionDigits: Int, locale: Locale): String {
+    override fun number(value: Double, minimumFractionDigits: Int, maximumFractionDigits: Int, locale: Locale): String =
+        format(value, minimumFractionDigits, maximumFractionDigits, locale)
+
+    override fun ungroupedNumber(value: Double, minimumFractionDigits: Int, maximumFractionDigits: Int, locale: Locale): String =
+        format(value, minimumFractionDigits, maximumFractionDigits, locale, grouping = false)
+
+    override fun signedNumber(value: Double, minimumFractionDigits: Int, maximumFractionDigits: Int, locale: Locale): String =
+        format(value, minimumFractionDigits, maximumFractionDigits, locale, signed = true)
+
+    private fun format(
+        value: Double,
+        minimumFractionDigits: Int,
+        maximumFractionDigits: Int,
+        language: Locale,
+        grouping: Boolean = true,
+        signed: Boolean = false,
+    ): String {
+        val locale = AppleRegions.numbers(language)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-            return NumberFormatter.withLocale(locale)
+            var formatter = NumberFormatter.withLocale(locale)
                 .precision(Precision.minMaxFraction(minimumFractionDigits, maximumFractionDigits))
-                .format(value).toString()
+            if (!grouping) formatter = formatter.grouping(NumberFormatter.GroupingStrategy.OFF)
+            if (signed) formatter = formatter.sign(NumberFormatter.SignDisplay.EXCEPT_ZERO)
+            return AppleSpelling.number(formatter.format(value).toString(), locale)
         }
-        return NumberFormat.getNumberInstance(locale).also {
+        val text = NumberFormat.getNumberInstance(locale).also {
             it.minimumFractionDigits = minimumFractionDigits
             it.maximumFractionDigits = maximumFractionDigits
+            it.isGroupingUsed = grouping
         }.format(value)
+        return AppleSpelling.number(if (signed && value > 0 && text.any { it in '1'..'9' }) "+$text" else text, locale)
     }
 
-    override fun onePercent(locale: Locale): String = NumberFormat.getPercentInstance(locale).format(0.01)
+    override fun onePercent(locale: Locale): String = NumberFormat.getPercentInstance(AppleRegions.percent(locale)).format(0.01)
 
     override fun date(instant: Instant, skeleton: String, locale: Locale, zone: ZoneId): String =
         DateFormat.getInstanceForSkeleton(skeleton, locale).also {
             it.timeZone = TimeZone.getTimeZone(zone.id)
         }.format(Date.from(instant))
+
+    override fun time(instant: Instant, withSeconds: Boolean, locale: Locale, zone: ZoneId): String {
+        val local = instant.atZone(zone)
+        AppleRegions.clock(local.hour, local.minute, local.second.takeIf { withSeconds }, locale)?.let { return it }
+        val format = DateFormat.getTimeInstance(if (withSeconds) DateFormat.MEDIUM else DateFormat.SHORT, locale)
+        format.timeZone = TimeZone.getTimeZone(zone.id)
+        return AppleSpelling.time(format.format(Date.from(instant)), hour = local.hour, locale = locale)
+    }
+
+    override fun duration(amount: Int, unit: LocaleFormats.DurationUnit, locale: Locale): String {
+        AppleRegions.duration(amount, isHours = unit == LocaleFormats.DurationUnit.hours, locale)?.let { return it }
+        val measure = when (unit) {
+            LocaleFormats.DurationUnit.hours -> MeasureUnit.HOUR
+            LocaleFormats.DurationUnit.minutes -> MeasureUnit.MINUTE
+        }
+        return MeasureFormat.getInstance(locale, MeasureFormat.FormatWidth.SHORT).format(Measure(amount, measure))
+    }
+}
+
+/**
+ * Both systems format with ICU, but Apple ships a few words and signs of its
+ * own. The app writes them as the iPhone does. What differs was measured, not
+ * guessed. This is for what `AppleRegions` does not list: the languages the
+ * interface has no texts in.
+ */
+private object AppleSpelling {
+    /** Switzerland: 1'234 with the typewriter's sign. */
+    fun number(text: String, locale: Locale): String = if (locale.country == "CH") text.replace('\u2019', '\'') else text
+
+    fun time(text: String, hour: Int, locale: Locale): String {
+        // One kind of gap in a time, the narrow one.
+        val narrow = text.replace('\u00a0', '\u202f')
+        return when (locale.language) {
+            "es" -> {
+                // Spanish never pads the hour, and Mexico writes "am" without dots.
+                val unpadded = if (narrow.length > 1 && narrow[0] == '0' && narrow[1].isDigit()) narrow.drop(1) else narrow
+                if (locale.country == "MX") unpadded.replace("a.m.", "am").replace("p.m.", "pm") else unpadded
+            }
+            "nl" -> narrow.replace(" a.m.", "\u202fAM").replace(" p.m.", "\u202fPM")
+            // Six parts of the day instead of two.
+            "zh" -> narrow.replace("上午", partOfDay(hour)).replace("下午", partOfDay(hour))
+            else -> narrow
+        }
+    }
+
+    private fun partOfDay(hour: Int): String = when (hour) {
+        in 0..4 -> "凌晨"
+        in 5..7 -> "早上"
+        in 8..11 -> "上午"
+        12 -> "中午"
+        in 13..18 -> "下午"
+        else -> "晚上"
+    }
 }

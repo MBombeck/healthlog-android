@@ -156,7 +156,7 @@ func cardRows() -> [(String, [Row])] {
     var supply: [Row] = []
     for units in [0, 1, 29.5, 30, 41.5, 100, -1, 1e9, .infinity, nil] as [Double?] {
         for perDose in [1, 0.5, 2, 3, 0, .nan] {
-            supply.append(["units": units.map { "\($0)" }, "perDose": "\(perDose)", "doses": MedicationInventorySection.doseString(units, unitsPerDose: perDose)])
+            supply.append(["units": units.map { "\($0)" }, "perDose": "\(perDose)", "doses": withPoint(MedicationInventorySection.doseString(units, unitsPerDose: perDose))])
         }
     }
     var headlines: [Row] = []
@@ -165,7 +165,7 @@ func cardRows() -> [(String, [Row])] {
             let summary = total.map { MedicationSupplySummary(unitsRemaining: 1, unitsTotal: 1, dosesRemaining: 1, dosesTotal: $0, expiredUnits: expired) }
             headlines.append([
                 "stock": stock, "total": total, "expired": expired,
-                "line": "\(MedicationInventorySection.summaryLine(stockDosesRemaining: stock, summary: summary))",
+                "line": withPoint("\(MedicationInventorySection.summaryLine(stockDosesRemaining: stock, summary: summary))", ", "),
                 "empty": MedicationInventorySection.isEmpty(stockDosesRemaining: stock, summary: summary, itemCount: 0),
                 "expiredText": MedicationInventorySection.expiredUnitsString(summary),
                 "runway": MedicationInventorySection.runwayWithinThreshold(stock, threshold: 7),
@@ -174,6 +174,14 @@ func cardRows() -> [(String, [Row])] {
         }
     }
     return [("next", next), ("booked", booked), ("due", due), ("today", today), ("offers", offers), ("supply", supply), ("headlines", headlines)]
+}
+
+/// How a language writes the number is the subject of `formats.json`; here the language of this Mac must not show.
+/// `keeps` is what stays although it holds a separator: the comma between two values.
+private func withPoint(_ text: String, _ keeps: String = "") -> String {
+    let separator = Locale.current.decimalSeparator ?? "."
+    let parts = keeps.isEmpty ? [text] : text.components(separatedBy: keeps)
+    return parts.map { $0.replacingOccurrences(of: separator, with: ".") }.joined(separator: keeps)
 }
 
 /// The dose the server names, with its window in minutes around `now`.

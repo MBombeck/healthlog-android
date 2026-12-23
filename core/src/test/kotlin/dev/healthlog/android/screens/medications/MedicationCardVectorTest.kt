@@ -65,7 +65,7 @@ class MedicationCardVectorTest {
             "settled" to MedicationDueRule.allDosesSettled("m1", intakes),
             "open" to MedicationDetailDoseActions.openDose("m1", intakes, now)?.id,
             "current" to MedicationDetailDoseActions.currentOpenDose("m1", intakes, display, now, serverNamesDose = true)?.id,
-            "looks" to intakes.flatMap { dose -> listOf(true, false).map { MedicationDetailDoseActions.look(dose, now, serverState = it).phase.rawValue } },
+            "looks" to intakes.map { dose -> listOf(true, false).map { MedicationDetailDoseActions.look(dose, now, serverState = it).phase.rawValue } },
         )
     }
 

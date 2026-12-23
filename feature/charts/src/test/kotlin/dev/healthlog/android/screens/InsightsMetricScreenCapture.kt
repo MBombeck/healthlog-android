@@ -30,7 +30,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /** The blood pressure page in its states and periods. */
-class InsightsMetricScreenCapture(variant: CaptureVariant) : ScreenCapture(variant) {
+class InsightsMetricScreenCapture(private val variant: CaptureVariant) : ScreenCapture(variant) {
     private lateinit var state: InsightsMetricScreenState
 
     private fun page(
@@ -125,9 +125,10 @@ class InsightsMetricScreenCapture(variant: CaptureVariant) : ScreenCapture(varia
             show("insights.metric.advanced")
         }
         assertTrue(screen.elements.none { it.id == "chart.context.rail" })
-        // The labels between the two edges of the week: 25, 27 and 29 November.
-        val days = listOf(25, 27, 29).map { day -> HLDateFormat.dayMonth(Instant.parse("2026-11-${day}T12:00:00Z")) }
-        assertTrue("$days in ${screen.texts.map { it.text }}", screen.texts.any { it.text in days })
+        // Every second day from the first of the week, none near an edge: HLChartDateAxis.swift gives the same two. The largest type keeps every other label.
+        fun label(day: Int) = HLDateFormat.dayMonth(Instant.parse("2026-11-${day}T12:00:00Z"))
+        val shown = (24..30).filter { day -> screen.texts.any { it.text == label(day) } }
+        assertEquals(if (variant == CaptureVariant.germanLargestFont) listOf(26) else listOf(26, 28), shown)
     }
 
     @Test fun sixMonths() {

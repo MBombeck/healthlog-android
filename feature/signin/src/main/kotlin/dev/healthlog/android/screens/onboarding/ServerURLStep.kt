@@ -286,7 +286,7 @@ private fun ServerURLStepState.customURLEditor(urlFocused: FocusRequester) = HLC
     Column(verticalArrangement = Arrangement.spacedBy(HLSpace.sm)) {
         Text(localizedString("Address"), font = Font.hlCaption, foregroundStyle = HLText.secondary)
         TextField(
-            localizedString("onboarding.serverurl.placeholder"), draft.server.address, this::type,
+            localizedString("onboarding.serverurl.placeholder"), draft.server.address, { type(it) },
             Modifier
                 .clip(RoundedRectangle(HLRadius.sm))
                 .background(HLColor.surfaceElevated)

@@ -30,6 +30,7 @@ import dev.healthlog.android.designsystem.HLSpace
 import dev.healthlog.android.designsystem.LocalAccessibilityReduceMotion
 import dev.healthlog.android.designsystem.ScrollView
 import dev.healthlog.android.designsystem.localizedString
+import dev.healthlog.android.designsystem.pageInsets
 import dev.healthlog.android.designsystem.swiftUISpring
 import dev.healthlog.android.util.RawRepresentable
 import kotlinx.coroutines.launch

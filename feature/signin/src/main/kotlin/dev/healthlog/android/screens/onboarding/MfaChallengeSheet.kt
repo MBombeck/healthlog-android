@@ -136,7 +136,7 @@ private fun MfaChallengeSheetState.codeField(codeFocused: FocusRequester) = Colu
     val label = if (useRecovery) localizedString("onboarding.mfa.field.recovery") else localizedString("onboarding.mfa.field.code")
     Text(label, font = Font.hlCaption, foregroundStyle = HLText.secondary)
     TextField(
-        "", code, this::type,
+        "", code, { type(it) },
         Modifier.hlFieldPlate().focusRequester(codeFocused).testTag("mfa.codeField").semantics {
             contentDescription = label
             contentType = ContentType.SmsOtpCode

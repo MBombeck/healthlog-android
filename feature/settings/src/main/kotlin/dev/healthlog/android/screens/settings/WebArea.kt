@@ -20,6 +20,7 @@ import dev.healthlog.android.designsystem.HLTabHeader
 import dev.healthlog.android.designsystem.LocalSafeAreaInsets
 import dev.healthlog.android.designsystem.hlScreenBackground
 import dev.healthlog.android.designsystem.localizedString
+import dev.healthlog.android.designsystem.pageInsets
 import dev.healthlog.android.services.ConfiguredServerSnapshot
 import dev.healthlog.android.util.absoluteString
 import dev.healthlog.android.util.appendingPathComponent

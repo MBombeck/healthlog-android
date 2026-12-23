@@ -77,7 +77,7 @@ data class AuthMeMfaEnrollment(
             if (state != null) {
                 return when (state) {
                     "none" -> MfaEnrollmentStatus.None
-                    "grace" -> MfaEnrollmentStatus.Grace(mfaEnrollment?.dueAt)
+                    "grace" -> MfaEnrollmentStatus.Grace(mfaEnrollment.dueAt)
                     "required" -> MfaEnrollmentStatus.Required
                     else -> null
                 }

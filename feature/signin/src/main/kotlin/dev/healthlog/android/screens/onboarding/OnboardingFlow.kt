@@ -213,7 +213,7 @@ internal fun CompletionUnavailableStep(onRetry: () -> Unit) = HLEmptyState(
 @Composable
 private fun OnboardingFlowModel.RouteChrome() = Column(Modifier.statusBarsPadding()) {
     Box(Modifier.padding(start = HLSpace.lg, top = HLSpace.lg, end = HLSpace.lg).fillMaxWidth().height(44.dp), Alignment.CenterStart) {
-        if (canGoBack) HLIconButton("chevron.left", localizedString("onboarding.back"), Modifier.testTag("onboarding.backButton"), action = this::goBack)
+        if (canGoBack) HLIconButton("chevron.left", localizedString("onboarding.back"), Modifier.testTag("onboarding.backButton"), action = { goBack() })
     }
     ProgressIndicator(routeProgress)
 }

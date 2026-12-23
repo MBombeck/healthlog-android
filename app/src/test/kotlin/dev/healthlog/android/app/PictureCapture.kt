@@ -1,6 +1,7 @@
 package dev.healthlog.android.app
 
 import android.content.Context
+import androidx.compose.ui.test.ComposeTimeoutException
 import androidx.compose.ui.unit.IntSize
 import androidx.test.core.app.ApplicationProvider
 import dev.healthlog.android.cache.SWRCache
@@ -17,6 +18,7 @@ import dev.healthlog.android.util.InMemoryUserDefaults
 import dev.healthlog.android.util.UserDefaults
 import dev.healthlog.android.util.url
 import java.time.Instant
+import java.util.concurrent.CopyOnWriteArrayList
 import kotlinx.coroutines.runBlocking
 import okhttp3.Interceptor
 import okhttp3.MediaType.Companion.toMediaType
@@ -46,7 +48,10 @@ class PictureCapture(private val variant: CaptureVariant) : ScreenCapture(varian
     private fun dose(id: String, medication: String, at: String, taken: String?) =
         """{"id":"$id","medicationId":"$medication","scheduledAt":"$at","status":"${if (taken == null) "pending" else "taken"}","takenAt":${taken?.let { "\"$it\"" }}}"""
 
+    private val asked = CopyOnWriteArrayList<String>()
+
     private fun answer(chain: Interceptor.Chain): Response {
+        asked += chain.request().url.encodedPath
         val data = when (chain.request().url.encodedPath) {
             "/api/medications" -> listOf(
                 medication("lis", "Lisinopril", "10 mg", "2026-11-29T07:05:00Z", "2026-11-30T07:00:00Z", "\"08:00\""),
@@ -99,9 +104,14 @@ class PictureCapture(private val variant: CaptureVariant) : ScreenCapture(varian
         val screen = capture(
             "picture-medications", moment = Instant.parse("2026-11-29T08:41:00Z"),
             before = {
-                waitUntil(20_000) {
-                    waitForIdle()
-                    container.medicationsStore.medications.size == 3 && container.medicationsStore.complianceCardSnapshots.size == 3
+                val store = container.medicationsStore
+                try {
+                    waitUntil(20_000) {
+                        waitForIdle()
+                        store.medications.size == 3 && store.complianceCardSnapshots.size == 3
+                    }
+                } catch (timeout: ComposeTimeoutException) {
+                    throw AssertionError("${container.authStore.phase}; ${store.medications.size} medications, ${store.complianceCardSnapshots.keys}, ${store.error}; asked $asked", timeout)
                 }
             },
         ) { AuthenticatedShell(container) }

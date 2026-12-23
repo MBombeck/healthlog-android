@@ -114,16 +114,7 @@ internal object AppleRegions {
         val region = region(locale) ?: return null
         val language = locale.language
         val forced = locale.getUnicodeLocaleType("hc")
-        val twelve = when (forced) {
-            "h12" -> true
-            "h23" -> false
-            else -> when (language) {
-                "en" -> region in englishTwelveHours
-                "es" -> region in spanishTwelveHours
-                "ko" -> region != "CN"
-                else -> false
-            }
-        }
+        val twelve = if (forced != null) forced == "h12" else hasTwelveHours(language, region)
         val dots = language == "en" && (region == "DK" || region == "FI" || region == "ID")
         val rest = listOfNotNull(minute, second).joinToString("") { (if (dots) "." else ":") + it.twoDigits() }
         if (!twelve) {
@@ -139,6 +130,13 @@ internal object AppleRegions {
             language == "es" && forced == null && (region == "CA" || region in caribbean) -> "$time $mark"
             else -> time + narrow + mark
         }
+    }
+
+    private fun hasTwelveHours(language: String, region: String): Boolean = when (language) {
+        "en" -> region in englishTwelveHours
+        "es" -> region in spanishTwelveHours
+        "ko" -> region != "CN"
+        else -> false
     }
 
     private fun half(isMorning: Boolean, language: String, region: String): String = when {

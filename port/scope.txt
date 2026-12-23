@@ -19,6 +19,7 @@ HealthLog/Models/Measurement.swift
 HealthLog/Models/Measurement+SyntheticRow.swift
 HealthLog/Models/Measurement+DisplayableLatest.swift
 HealthLog/Models/MeasurementAvailabilityDTO.swift
+HealthLog/Models/Measurement+KindRouting.swift
 HealthLog/Models/MeasurementDTO*.swift
 HealthLog/Models/MeasurementSeries.swift
 HealthLog/Models/MetricKind*.swift

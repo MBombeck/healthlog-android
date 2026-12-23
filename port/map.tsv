@@ -198,6 +198,7 @@ HealthLog/Models/IntakeStatus+Unknown.swift	51ac3aa9fdf1a5d7	1.7.0	core/src/main
 HealthLog/Models/Labs/LabUnit.swift	8d11fc0dba0f1f25	1.7.0		deferred	core		the lab marker under a chart: needs the timeline module, which is off until someone switches it on in the settings
 HealthLog/Models/Labs/LabsRefusal.swift	7e10de9fbc435b35	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/labs/LabsRefusal.kt	ported	core		
 HealthLog/Models/Measurement+DisplayableLatest.swift	e54a1d0a543a946c	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/Measurement+DisplayableLatest.kt	ported	core		
+HealthLog/Models/Measurement+KindRouting.swift	988e968f0574bb93	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/Measurement+KindRouting.kt	ported	core		
 HealthLog/Models/Measurement+SyntheticRow.swift	d1c147d3c74d7055	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/Measurement+SyntheticRow.kt	ported	core		
 HealthLog/Models/Measurement.swift	36687d8aae839d7a	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/Measurement.kt	ported	core		displayName is an extension in designsystem, beside the descriptor
 HealthLog/Models/MeasurementAvailabilityDTO.swift	74426c5f953547ef	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/MeasurementAvailabilityDTO.kt	ported	core		

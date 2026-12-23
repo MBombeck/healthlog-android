@@ -170,7 +170,7 @@ class AuthStore(
         if (!beginAuthenticationTransition()) return
         try {
             runAttempt { attempt ->
-                acceptSession(auth.register(email, username, password, inviteToken, setupToken), `for` = attempt)
+                acceptSession(auth.register(email, username, password, inviteToken = inviteToken, setupToken = setupToken), `for` = attempt)
             }
         } finally {
             finishAuthenticationTransition()

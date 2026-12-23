@@ -1,10 +1,11 @@
 package dev.healthlog.android.stores
 
-import dev.healthlog.android.repositories.ResolvedSlotsRoute
 import dev.healthlog.android.models.ServerFeatureKeys
+import dev.healthlog.android.repositories.ResolvedSlotsRoute
+import dev.healthlog.android.repositories.runOnce
+import dev.healthlog.android.services.HLLog
 import dev.healthlog.android.services.ServerVersionInfo
 import dev.healthlog.android.services.fetchServerVersion
-import dev.healthlog.android.util.HLLog
 import dev.healthlog.android.util.KnownServerVersion
 import dev.healthlog.android.util.MedicationFreshnessDeadline
 import dev.healthlog.android.util.tryOrNull

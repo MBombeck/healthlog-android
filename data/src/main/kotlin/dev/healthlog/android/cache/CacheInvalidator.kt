@@ -1,6 +1,7 @@
 package dev.healthlog.android.cache
 
 import dev.healthlog.android.models.MetricKind
+import dev.healthlog.android.models.availabilitySummaryKey
 import dev.healthlog.android.util.AppLanguage
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.ProfileDay

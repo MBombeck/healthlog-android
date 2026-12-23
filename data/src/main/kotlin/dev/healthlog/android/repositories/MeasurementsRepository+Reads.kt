@@ -9,6 +9,8 @@ import dev.healthlog.android.models.MeasurementListWireResponse
 import dev.healthlog.android.models.MeasurementSeries
 import dev.healthlog.android.models.MeasurementSource
 import dev.healthlog.android.models.MetricKind
+import dev.healthlog.android.models.availabilitySummaryKey
+import dev.healthlog.android.models.isCumulative
 import dev.healthlog.android.models.wire
 import dev.healthlog.android.services.APIRequest
 import dev.healthlog.android.util.tryOrNull

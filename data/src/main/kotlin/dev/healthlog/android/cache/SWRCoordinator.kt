@@ -87,6 +87,8 @@ class SWRCoordinator(
 
     private suspend fun cache(): SWRCache = cacheState.value()
 
+    internal suspend fun write(key: CacheKey, payload: ByteArray) = cache().write(key, payload)
+
     /** Seconds. */
     suspend fun sweepOlderThan(maxAge: Double, now: Instant = HLClock.now()): Int = withContext(isolation) {
         tryOrNull { cache().sweepOlderThan(maxAge, now) } ?: 0.also { HLLog.cache.error("SWR cache sweep failed") }

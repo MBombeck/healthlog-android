@@ -13,6 +13,7 @@ import dev.healthlog.android.models.MedicationIntakeWireDTO
 import dev.healthlog.android.models.MedicationScheduleDTO
 import dev.healthlog.android.models.MedicationWireDTO
 import dev.healthlog.android.models.PaginatedIntakeEnvelope
+import dev.healthlog.android.models.toDomain
 import dev.healthlog.android.services.APIClientProtocol
 import dev.healthlog.android.services.APIRequest
 import dev.healthlog.android.services.EmptyResponse

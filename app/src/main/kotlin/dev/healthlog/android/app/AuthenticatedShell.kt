@@ -12,6 +12,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.platform.testTag
+import dev.healthlog.android.designsystem.HLSettingsActionRow
 import dev.healthlog.android.designsystem.HLUndoToastSlot
 import dev.healthlog.android.designsystem.LocalScrollsToTop
 import dev.healthlog.android.designsystem.NavigationStack
@@ -22,8 +24,15 @@ import dev.healthlog.android.designsystem.Tab
 import dev.healthlog.android.designsystem.TabPages
 import dev.healthlog.android.designsystem.TabView
 import dev.healthlog.android.designsystem.localizedString
+import dev.healthlog.android.designsystem.pop
+import dev.healthlog.android.designsystem.rememberPageStore
+import dev.healthlog.android.models.MetricKind
 import dev.healthlog.android.models.ModuleKey
 import dev.healthlog.android.screens.capture.CapturePickerSheet
+import dev.healthlog.android.screens.insights.InsightsMetricRoutes
+import dev.healthlog.android.screens.insights.InsightsMetricScreen
+import dev.healthlog.android.screens.insights.InsightsMetricScreenState
+import dev.healthlog.android.screens.insights.InsightsMetricServices
 import dev.healthlog.android.screens.settings.HlMoreDestinations
 import dev.healthlog.android.screens.settings.MoreScreen
 import dev.healthlog.android.screens.settings.WebArea
@@ -130,9 +139,27 @@ private fun TabContent(tab: TabIdentifier, container: AppContainer) {
         TabIdentifier.meds ->
             NavigationStack(router.medsPath, root = { WebAreaScreen(localizedString("Medications"), "pills", WebArea.medications, server) }, destination = none)
         TabIdentifier.insights ->
-            NavigationStack(router.insightsPath, root = { WebAreaScreen(localizedString("Insights"), "sparkles", WebArea.insights, server) }, destination = none)
+            NavigationStack(
+                router.insightsPath,
+                root = {
+                    // On iOS the page of a metric stands in the pager of the tab; until that is here a row leads to the one that is.
+                    WebAreaScreen(localizedString("Insights"), "sparkles", WebArea.insights, server) {
+                        HLSettingsActionRow(localizedString("Blood pressure"), HLSettingsActionRow.Presents.push, Modifier.testTag("insights.bloodPressure")) {
+                            router.insightsPath += MetricKind.bloodPressure
+                        }
+                    }
+                },
+                destination = { MetricPage(it as MetricKind, container) },
+            )
         TabIdentifier.more -> NavigationStack(router.morePath, root = { MoreScreen(container) }, destination = { HlMoreDestinations(it, container) })
     }
+}
+
+@Composable
+private fun MetricPage(kind: MetricKind, container: AppContainer) {
+    val path = container.appRouter.insightsPath
+    val state = rememberPageStore("metric") { InsightsMetricScreenState(kind, container.makeChartDetailStore(kind), InsightsMetricServices(container)) }
+    InsightsMetricScreen(state, InsightsMetricRoutes(onBack = { path.pop() }))
 }
 
 /** Over the pages and under the sheets, above the bar. */

@@ -54,6 +54,11 @@ class ShellCapture(variant: CaptureVariant) : ScreenCapture(variant) {
     }
 
     @Test
+    fun insights() {
+        capture("shell-insights") { AuthenticatedShell(remember { container(tab = AppRouter.TabIdentifier.insights) }) }
+    }
+
+    @Test
     fun capturePicker() {
         capture("capture-picker", before = { onNodeWithTag("plus.circle").performClick() }) { AuthenticatedShell(remember { container() }) }
     }

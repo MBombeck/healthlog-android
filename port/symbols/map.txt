@@ -31,6 +31,7 @@ calendar | calendar_month
 calendar.day.timeline.left | view_timeline
 camera.viewfinder | center_focus_weak
 chart.bar.xaxis | bar_chart
+chart.line.flattrend.xyaxis | show_chart
 checklist | checklist
 checkmark | check
 checkmark.circle | check_circle
@@ -164,6 +165,7 @@ thermometer.medium | thermometer
 trash | delete
 trash.fill | delete | fill
 tray | inbox
+tray.and.arrow.down | move_to_inbox
 tray.full.fill | inbox | fill
 trophy.fill | trophy | fill
 viewfinder | crop_free

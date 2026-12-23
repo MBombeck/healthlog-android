@@ -8,6 +8,7 @@ import dev.healthlog.android.cache.SWRCoordinator
 import dev.healthlog.android.context
 import dev.healthlog.android.repositories.DisclaimerAckRepository
 import dev.healthlog.android.repositories.InsightsTargetsRepository
+import dev.healthlog.android.repositories.MetricInsightsRepository
 import dev.healthlog.android.repositories.MedicationsRepository
 import dev.healthlog.android.repositories.MfaEnrollmentRepository
 import dev.healthlog.android.repositories.ModuleGateRepository
@@ -88,6 +89,27 @@ class LogoutClearTest {
             fill = { onMain { it.load() } },
             clear = { it.clearOnLogout() },
             kept = mapOf("modulesObservers" to wiring),
+        )
+    }
+
+    @Test
+    fun insightsStore() {
+        var down = false
+        server.answer = {
+            if (down) Answer.refusal(422, "insights.comprehensive") else Answer.data("""{"bpPctInTarget":71.6,"bpClassification":{"category":"Hypertension grade 1"}}""")
+        }
+        assertClearsEverything(
+            // Without a cache every load asks the server.
+            create = { InsightsStore(MetricInsightsRepository(World(server).api)) },
+            fill = {
+                onMain {
+                    it.load()
+                    down = true
+                    it.load()
+                }
+            },
+            clear = { it.clearOnLogout() },
+            kept = mapOf("isLoading" to running, "generation" to "counts the sign-outs, the clear itself moves it"),
         )
     }
 

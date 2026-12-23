@@ -1,5 +1,6 @@
 package dev.healthlog.android.screens.settings
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -12,9 +13,12 @@ import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.UriHandler
 import androidx.compose.ui.platform.testTag
 import dev.healthlog.android.designsystem.HLButton
+import dev.healthlog.android.designsystem.HLCard
+import dev.healthlog.android.designsystem.HLCardLayout
 import dev.healthlog.android.designsystem.HLEmptyState
 import dev.healthlog.android.designsystem.HLLayout
 import dev.healthlog.android.designsystem.HLNavigationPage
+import dev.healthlog.android.designsystem.HLPage
 import dev.healthlog.android.designsystem.HLRowIndicator
 import dev.healthlog.android.designsystem.HLTabHeader
 import dev.healthlog.android.designsystem.LocalSafeAreaInsets
@@ -75,10 +79,13 @@ fun UriHandler.open(area: WebArea, server: ConfiguredServerSnapshot) {
 
 /** The root of a tab whose area is still missing: the title it will have, and the way into the browser. */
 @Composable
-fun WebAreaScreen(title: String, icon: String, area: WebArea, server: ConfiguredServerSnapshot) = HLNavigationPage(onBack = null) {
+fun WebAreaScreen(title: String, icon: String, area: WebArea, server: ConfiguredServerSnapshot, pages: (@Composable () -> Unit)? = null) = HLNavigationPage(onBack = null) {
     val openURL = LocalUriHandler.current
     Column(Modifier.fillMaxSize().hlScreenBackground().padding(LocalSafeAreaInsets.current), horizontalAlignment = Alignment.CenterHorizontally) {
-        Column(Modifier.padding(HLLayout.pageInsets).widthIn(max = HLLayout.readableWidth).fillMaxWidth()) { HLTabHeader(title) }
+        Column(Modifier.padding(HLLayout.pageInsets).widthIn(max = HLLayout.readableWidth).fillMaxWidth(), Arrangement.spacedBy(HLPage.spacing)) {
+            HLTabHeader(title)
+            if (pages != null) HLCard(layout = HLCardLayout.rows) { pages() }
+        }
         HLEmptyState(icon, localizedString("android.area.web.title"), Modifier.weight(1f)) {
             HLButton(
                 localizedString("settings.passkeys.web.link"), Modifier.testTag("webArea.open"), systemImage = HLRowIndicator.externalSymbol,

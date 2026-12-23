@@ -173,7 +173,7 @@ fun <Option : HLRangeOption> HlPeriodBar(
     val density = LocalDensity.current
     val navigation = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
     var barHeight by remember { mutableStateOf(0.dp) }
-    HLGlassScope {
+    HLSharedGlassScope {
         Box(modifier.fillMaxSize(), contentAlignment = Alignment.BottomCenter) {
             SafeArea(bottom = if (isShown) barHeight else null, content = content)
             if (isShown) {

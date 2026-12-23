@@ -117,3 +117,4 @@ val LocalHlButtonOnboardingSize = compositionLocalOf { false }
 /** `.hlOnboardingSize()`. Onboarding is the one place that uses it. */
 @Composable
 fun HlOnboardingSize(content: @Composable () -> Unit) = CompositionLocalProvider(LocalHlButtonOnboardingSize provides true, content = content)
+// inlined: haptic 1 of 2: a button with a page behind it and one with an action are the same button here

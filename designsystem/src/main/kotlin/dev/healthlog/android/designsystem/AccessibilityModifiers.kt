@@ -6,8 +6,15 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.ReadOnlyComposable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.dp
+import dev.chrisbanes.haze.HazeInput
+import dev.chrisbanes.haze.blur.HazeBlurDefaults
+import dev.chrisbanes.haze.blur.HazeBlurStyle
+import dev.chrisbanes.haze.blur.HazeColorEffect
+import dev.chrisbanes.haze.blur.hazeBlur
 
 // omitted: HLMaterialBackground, resolved: a view behind the content there, the modifier hlMaterialBackground here
 // omitted: withHLAnimation: Compose animates the value that moves, not a block that changes it; the spec comes from hlAnimation
@@ -32,12 +39,25 @@ object HLSurfaceOpacity {
     fun resolve(reduceTransparency: Boolean): Resolution = if (reduceTransparency) Resolution.opaque else Resolution.glass
 }
 
-/** A translucent bar surface with its solid stand-in. */
+/**
+ * A translucent bar surface with its solid stand-in. What lies behind it is
+ * blurred, so it never reads through the words on it; where that cannot be
+ * done the surface is solid.
+ */
 @Composable
-fun Modifier.hlMaterialBackground(solidFallback: Color = HLColor.backgroundEleva): Modifier = background(
-    when (HLSurfaceOpacity.resolve(LocalAccessibilityReduceTransparency.current)) {
-        HLSurfaceOpacity.Resolution.opaque -> solidFallback
-        // .ultraThinMaterial over the page: the page's own surface shows through most of it.
-        HLSurfaceOpacity.Resolution.glass -> solidFallback.opacity(0.85)
-    },
-)
+fun Modifier.hlMaterialBackground(solidFallback: Color = HLColor.backgroundEleva): Modifier {
+    val state = LocalHLGlassState.current
+    val isSolid = HLSurfaceOpacity.resolve(LocalAccessibilityReduceTransparency.current) == HLSurfaceOpacity.Resolution.opaque
+    if (state == null || isSolid || !HazeBlurDefaults.isBlurEnabledByDefault()) return background(solidFallback)
+    HLGlassAudit.Marks(state, asSource = false)
+    val style = remember(solidFallback) {
+        HazeBlurStyle {
+            blurRadius(24.dp)
+            noiseFactor(0f)
+            backgroundColor(solidFallback)
+            // `.regularMaterial`: most of it is its own colour.
+            colorEffects(listOf(HazeColorEffect.tint(solidFallback.copy(alpha = 0.7f))))
+        }
+    }
+    return hazeBlur(HazeInput.Sources(state), style)
+}

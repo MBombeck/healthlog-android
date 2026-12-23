@@ -54,8 +54,8 @@ class SheetTest(private val variant: CaptureVariant) : ScreenCapture(variant) {
     }
 
     @Test
-    fun `a form stands eight points under the status bar, a picker at half height`() {
-        assertEquals(CaptureVariant.TOP_INSET + 8.0 to 0, run(HLSheetSize.Form) {})
+    fun `a form stands right under the status bar, a picker at half height`() {
+        assertEquals(CaptureVariant.TOP_INSET.toDouble() to 0, run(HLSheetSize.Form) {})
     }
 
     @Test
@@ -65,7 +65,7 @@ class SheetTest(private val variant: CaptureVariant) : ScreenCapture(variant) {
 
     @Test
     fun `a pull up raises a sheet with two heights`() {
-        assertEquals(CaptureVariant.TOP_INSET + 8.0 to 0, run(HLSheetSize.Standard) { drag(-300f) })
+        assertEquals(CaptureVariant.TOP_INSET.toDouble() to 0, run(HLSheetSize.Standard) { drag(-300f) })
     }
 
     @Test
@@ -85,7 +85,7 @@ class SheetTest(private val variant: CaptureVariant) : ScreenCapture(variant) {
 
     @Test
     fun `unsaved input holds the sheet against a pull`() {
-        assertEquals(CaptureVariant.TOP_INSET + 8.0 to 0, run(HLSheetSize.Form, isDirty = true) { drag(700f) })
+        assertEquals(CaptureVariant.TOP_INSET.toDouble() to 0, run(HLSheetSize.Form, isDirty = true) { drag(700f) })
     }
 
     @Test

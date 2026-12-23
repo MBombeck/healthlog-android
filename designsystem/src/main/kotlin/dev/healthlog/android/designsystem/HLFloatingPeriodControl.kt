@@ -65,6 +65,7 @@ fun <Option : HLRangeOption> HLFloatingPeriodControl(
     accessibilityLabelText: String = localizedString("Period"),
 ) {
     val compact = HLFloatingPeriodControl.isCompact(LocalDynamicTypeSize.current)
+    val haptics = LocalHapticFeedback.current
     val interactionSource = remember { MutableInteractionSource() }
     val surface = if (LocalAccessibilityReduceTransparency.current) {
         Modifier.background(HLSurface.secondary, Capsule)
@@ -83,7 +84,14 @@ fun <Option : HLRangeOption> HLFloatingPeriodControl(
     ) {
         if (compact) {
             Box(Modifier.heightIn(min = HLHitTarget.minimum), contentAlignment = Alignment.Center) {
-                MenuPicker(accessibilityLabelText, options, selection, onSelect, { it.rangeAccessibilityLabel })
+                MenuPicker(
+                    accessibilityLabelText, options, selection,
+                    {
+                        if (it != selection) haptics.performHapticFeedback(HapticFeedbackType.SegmentTick)
+                        onSelect(it)
+                    },
+                    { it.rangeAccessibilityLabel },
+                )
             }
         } else {
             HLGlassPeriodSegments(options, selection, onSelect)

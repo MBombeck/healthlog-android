@@ -1,5 +1,7 @@
 package dev.healthlog.android.designsystem
 
+import android.os.Build
+import android.view.WindowManager
 import androidx.compose.animation.core.Animatable
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.awaitEachGesture
@@ -10,15 +12,20 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -28,6 +35,8 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.graphicsLayer
@@ -36,23 +45,33 @@ import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.PointerEventTimeoutCancellationException
 import androidx.compose.ui.input.pointer.changedToUp
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInWindow
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.CustomAccessibilityAction
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntRect
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
+import androidx.compose.ui.window.DialogWindowProvider
 import androidx.compose.ui.window.Popup
 import androidx.compose.ui.window.PopupPositionProvider
 import androidx.compose.ui.window.PopupProperties
+import kotlin.math.roundToInt
 
 /** `ButtonRole` */
 enum class ButtonRole { destructive, cancel }
@@ -117,8 +136,15 @@ private class ContextMenuGate {
 
 private val LocalContextMenuGate = staticCompositionLocalOf<ContextMenuGate?> { null }
 
+/** Where something stands in the window. No state: it is only read when the menu opens. */
+private class Place {
+    var position = Offset.Zero
+    var size = IntSize.Zero
+}
+
 /**
- * `.contextMenu { }`: a long press on [content] opens the menu. Its entries are
+ * `.contextMenu { }`: a long press on [content] lifts it out of the page and
+ * hangs the menu on it. Its entries are
  * also actions of the element for a screen reader, as iOS offers them. Of two
  * menus around the finger the inner one opens. Not [isEnabled], it is as if
  * there were none.
@@ -134,8 +160,13 @@ fun ContextMenu(menu: MenuContent.() -> Unit, modifier: Modifier = Modifier, isE
     val entries = MenuContent().apply(menu).items.filterIsInstance<MenuContent.Entry>()
     val outer = LocalContextMenuGate.current
     val gate = remember { ContextMenuGate() }
+    val place = remember { Place() }
     Box(
         modifier
+            .onGloballyPositioned {
+                place.position = it.positionInWindow()
+                place.size = it.size
+            }
             .semantics {
                 customActions = entries.filter { it.enabled }.map { entry ->
                     CustomAccessibilityAction(entry.title) {
@@ -168,7 +199,78 @@ fun ContextMenu(menu: MenuContent.() -> Unit, modifier: Modifier = Modifier, isE
         propagateMinConstraints = true,
     ) {
         CompositionLocalProvider(LocalContextMenuGate provides gate, content)
-        MenuPopup(isPresented, { isPresented = false }, menu)
+        if (isPresented) LiftedMenu(place, { isPresented = false }, menu, content)
+    }
+}
+
+/**
+ * What a long press shows on the phone: the page steps back behind a shade (and
+ * a blur, where the device has one between windows), what was pressed stays
+ * bright in its place, and the menu hangs on it. Without room below, it moves up
+ * first, so the two never lie on a neighbour that could be taken for the owner.
+ */
+@Composable
+private fun LiftedMenu(place: Place, onDismiss: () -> Unit, menu: MenuContent.() -> Unit, content: @Composable () -> Unit) {
+    val density = LocalDensity.current
+    val above = with(density) { WindowInsets.statusBars.getTop(this) }
+    val below = with(density) { WindowInsets.navigationBars.getBottom(this) }
+    Dialog(onDismiss, DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
+        val window = (LocalView.current.parent as? DialogWindowProvider)?.window
+        SideEffect {
+            window?.clearFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND)
+            window?.setWindowAnimations(0)
+            window?.setLayout(WindowManager.LayoutParams.MATCH_PARENT, WindowManager.LayoutParams.MATCH_PARENT)
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                window?.addFlags(WindowManager.LayoutParams.FLAG_BLUR_BEHIND)
+                window?.attributes = window?.attributes?.apply { blurBehindRadius = with(density) { UnmeasuredMotion.contextBlur.roundToPx() } }
+            }
+        }
+        val shown = remember { Animatable(0f) }
+        val spec = hlAnimation(UnmeasuredMotion.menu())
+        LaunchedEffect(Unit) { shown.animateTo(1f, spec) }
+        Layout(
+            content = {
+                Box(
+                    Modifier
+                        .drawBehind { drawRect(Color.Black, alpha = UnmeasuredMotion.contextShade * shown.value.coerceIn(0f, 1f)) }
+                        .clearAndSetSemantics {}
+                        .pointerInput(Unit) { detectTapGestures { onDismiss() } },
+                )
+                Box(
+                    Modifier
+                        .graphicsLayer {
+                            scaleX = 1f + (UnmeasuredMotion.contextLift - 1f) * shown.value
+                            scaleY = scaleX
+                        }
+                        .clearAndSetSemantics {},
+                    propagateMinConstraints = true,
+                ) { content() }
+                MenuCard(menu, onDismiss, shown) { TransformOrigin(0.15f, 0.1f) }
+            },
+            Modifier.fillMaxSize(),
+        ) { (shade, card, hanging), constraints ->
+            val gap = 8.dp.roundToPx()
+            val room = PopupShadowRoom.roundToPx()
+            val width = constraints.maxWidth
+            val height = constraints.maxHeight
+            val page = shade.measure(Constraints.fixed(width, height))
+            val lifted = card.measure(Constraints.fixed(place.size.width, place.size.height))
+            val list = hanging.measure(Constraints(maxWidth = width + room * 2, maxHeight = height - above - below + room * 2))
+            val listWidth = list.width - room * 2
+            val listHeight = list.height - room * 2
+            val from = place.position.y.roundToInt()
+            val lowest = height - below - gap - listHeight
+            val missing = (from + lifted.height + gap - lowest).coerceAtLeast(0)
+            val to = maxOf(minOf(from, above + gap), from - missing)
+            val listTop = minOf(to + lifted.height + gap, lowest).coerceAtLeast(above)
+            val left = place.position.x.roundToInt()
+            val listLeft = left.coerceIn(gap, maxOf(gap, width - gap - listWidth))
+            layout(width, height) {
+                page.place(0, 0)
+                lifted.place(left, from + ((to - from) * shown.value.coerceIn(0f, 1f)).roundToInt())
+                list.place(listLeft - room, listTop - room)
+            }
+        }
     }
 }
 
@@ -182,44 +284,50 @@ internal fun MenuPopup(isPresented: Boolean, onDismiss: () -> Unit, content: Men
         val shown = remember { Animatable(0f) }
         val spec = hlAnimation(UnmeasuredMotion.menu())
         LaunchedEffect(Unit) { shown.animateTo(1f, spec) }
-        val shape = RoundedRectangle(HLRadius.xxl)
-        Column(
-            Modifier
-                .closesBeside(onDismiss)
-                .graphicsLayer {
-                    alpha = shown.value.coerceIn(0f, 1f)
-                    val scale = 0.7f + 0.3f * shown.value
-                    scaleX = scale
-                    scaleY = scale
-                    transformOrigin = TransformOrigin(position.originX, position.originY)
+        MenuCard(content, onDismiss, shown) { TransformOrigin(position.originX, position.originY) }
+    }
+}
+
+/** The rows of a menu on the surface of glass. [origin] is where it grows from. */
+@Composable
+private fun MenuCard(content: MenuContent.() -> Unit, onDismiss: () -> Unit, shown: Animatable<Float, *>, origin: () -> TransformOrigin) {
+    val shape = RoundedRectangle(HLRadius.xxl)
+    Column(
+        Modifier
+            .closesBeside(onDismiss)
+            .graphicsLayer {
+                alpha = shown.value.coerceIn(0f, 1f)
+                val scale = 0.7f + 0.3f * shown.value
+                scaleX = scale
+                scaleY = scale
+                transformOrigin = origin()
+            }
+            .padding(PopupShadowRoom)
+            .hlShadow(ShadowToken(Color.Black.opacity(0.18), radius = 20.dp, x = 0.dp, y = 8.dp), shape)
+            .clip(shape)
+            .background(hlGlassSolid)
+            .strokeBorder(HLColor.separator.opacity(0.6), 0.5.dp, shape)
+            .closesBeside {}
+            .width(250.dp)
+            .heightIn(max = 480.dp)
+            .verticalScroll(rememberScrollState())
+            .padding(vertical = HLSpace.sm),
+    ) {
+        val items = MenuContent().apply(content).items
+        val hasLeading = items.any { it is MenuContent.Entry && (it.systemImage != null || it.isSelected != null) }
+        for (item in items) {
+            when (item) {
+                is MenuContent.Entry -> MenuRow(item, hasLeading) {
+                    onDismiss()
+                    item.action()
                 }
-                .padding(PopupShadowRoom)
-                .hlShadow(ShadowToken(Color.Black.opacity(0.18), radius = 20.dp, x = 0.dp, y = 8.dp), shape)
-                .clip(shape)
-                .background(HLColor.surfaceElevated)
-                .strokeBorder(HLColor.separator.opacity(0.6), 0.5.dp, shape)
-                .closesBeside {}
-                .width(250.dp)
-                .heightIn(max = 480.dp)
-                .verticalScroll(rememberScrollState())
-                .padding(vertical = HLSpace.sm),
-        ) {
-            val items = MenuContent().apply(content).items
-            val hasLeading = items.any { it is MenuContent.Entry && (it.systemImage != null || it.isSelected != null) }
-            for (item in items) {
-                when (item) {
-                    is MenuContent.Entry -> MenuRow(item, hasLeading) {
-                        onDismiss()
-                        item.action()
-                    }
-                    MenuContent.Separator -> Divider(Modifier.padding(horizontal = HLSpace.lg, vertical = HLSpace.xs))
-                    is MenuContent.Header -> Text(
-                        item.title,
-                        Modifier.padding(horizontal = HLSpace.lg, vertical = HLSpace.xs).semantics { heading() },
-                        Font.hlFootnote.weight(Font.Weight.semibold),
-                        SystemColor.secondaryLabel,
-                    )
-                }
+                MenuContent.Separator -> Divider(Modifier.padding(horizontal = HLSpace.lg, vertical = HLSpace.xs))
+                is MenuContent.Header -> Text(
+                    item.title,
+                    Modifier.padding(horizontal = HLSpace.lg, vertical = HLSpace.xs).semantics { heading() },
+                    Font.hlFootnote.weight(Font.Weight.semibold),
+                    SystemColor.secondaryLabel,
+                )
             }
         }
     }

@@ -22,8 +22,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
@@ -34,11 +33,22 @@ import androidx.compose.ui.unit.dp
 
 /** Measures of the bars the system draws on iOS. */
 internal object NavigationBarMetrics {
-    /** Under the status bar of a page. */
-    val pageHeight: Dp = 54.dp
+    /** The row of the buttons and the title. */
+    val row: Dp = HLLayout.iconButton
 
-    /** In a sheet the buttons stand 16 from its corner. */
-    val sheetHeight: Dp = 70.dp
+    /** What stays free under the row. */
+    val below: Dp = 10.dp
+
+    /** On a page the row begins right under the status bar. */
+    val pageTop: Dp = 0.dp
+    val pageHeight: Dp = pageTop + row + below
+
+    /** In a sheet the buttons stand as far from its upper edge as from its side. */
+    val sheetTop: Dp = HLLayout.pageMargin
+    val sheetHeight: Dp = sheetTop + row + below
+
+    /** The symbols of the bar, measured on the arrow (11 x 18.9) and the cross (16.8 x 16.8) in the pictures of the iPhone. */
+    val symbol: Font = Font.system(21.5.dp, Font.Weight.medium)
 }
 
 /** How a button in a bar is drawn. */
@@ -59,6 +69,8 @@ internal fun BarButton(
     style: BarButtonStyle = BarButtonStyle.glass,
     identifier: String? = null,
     enabled: Boolean = true,
+    /** The system draws its back arrow in its own label colour, the app its buttons in the colour of its texts. */
+    ink: Color = HLText.primary,
     action: () -> Unit,
 ) {
     val tagged = if (identifier != null) modifier.testTag(identifier) else modifier
@@ -73,34 +85,42 @@ internal fun BarButton(
             Image(
                 systemImage,
                 if (isEnabled) Modifier else Modifier.alpha(0.5f),
-                Font.system(17.dp, Font.Weight.semibold),
-                if (style == BarButtonStyle.confirm && isEnabled) HLSurface.primary else HLText.primary,
+                NavigationBarMetrics.symbol,
+                if (style == BarButtonStyle.confirm && isEnabled) HLSurface.primary else ink,
             )
         }
     }
 }
 
+/** The back button of the system, the same on a page and inside a sheet. */
+@Composable
+internal fun BackButton(action: () -> Unit) =
+    BarButton("chevron.backward", localizedString("Back"), identifier = "BackButton", ink = SystemColor.label, action = action)
+
 /**
  * The bar at the top of a page or a sheet: a button at the leading edge, the
- * title in the middle, actions at the trailing edge. The content scrolls under
- * it and fades into the page, the soft scroll edge.
+ * title in the middle, actions at the trailing edge. The row stands [rowTop]
+ * below [topInset]. The content scrolls under the bar and loses its outline
+ * there, the soft scroll edge.
  */
 @Composable
 internal fun NavigationBar(
     title: String?,
-    height: Dp,
+    rowTop: Dp,
     topInset: Dp,
     modifier: Modifier = Modifier,
     leading: (@Composable () -> Unit)? = null,
     trailing: (@Composable () -> Unit)? = null,
 ) {
-    val page = HLSurface.primary
+    val top = topInset + rowTop
+    val height = top + NavigationBarMetrics.row + NavigationBarMetrics.below
     Box(
         modifier
             .fillMaxWidth()
-            .height(topInset + height)
-            .drawBehind { drawRect(Brush.verticalGradient(0f to page, 0.6f to page.opacity(0.9), 1f to page.opacity(0.0))) }
-            .padding(start = HLLayout.pageMargin, top = topInset, end = HLLayout.pageMargin),
+            .height(height)
+            // Without a blur the page's colour stands down to the lower edge of the title.
+            .hlScrollEdge(HLScrollEdge.top, solid = (top + NavigationBarMetrics.row * 0.75f) / height)
+            .padding(start = HLLayout.pageMargin, top = top, end = HLLayout.pageMargin, bottom = NavigationBarMetrics.below),
     ) {
         if (title != null) {
             // The title keeps 17 pt at every text size and stands in the middle of the bar, clear of a button on each side.
@@ -111,7 +131,7 @@ internal fun NavigationBar(
                     .padding(horizontal = HLLayout.iconButton + HLSpace.sm)
                     .semantics { heading() },
                 Font.system(17.dp, Font.Weight.semibold),
-                HLText.primary,
+                SystemColor.label,
                 lineLimit = 1,
                 multilineTextAlignment = TextAlign.Center,
             )
@@ -141,13 +161,13 @@ fun HLNavigationPage(
     val top = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
     val hasBar = onBack != null || title != null || actions.items.isNotEmpty() || trailing != null
     Box(modifier.fillMaxSize().hlScreenBackground()) {
-        SafeArea(top = top + if (hasBar) NavigationBarMetrics.pageHeight else 0.dp, content = content)
+        HLGlassContent { SafeArea(top = top + if (hasBar) NavigationBarMetrics.pageHeight else 0.dp, content = content) }
         if (hasBar) {
             NavigationBar(
                 title = title,
-                height = NavigationBarMetrics.pageHeight,
+                rowTop = NavigationBarMetrics.pageTop,
                 topInset = top,
-                leading = if (onBack == null) null else { { BarButton("chevron.backward", localizedString("Back"), identifier = "BackButton", action = onBack) } },
+                leading = if (onBack == null) null else { { BackButton(onBack) } },
                 trailing = {
                     HLPageActions(actions)
                     trailing?.invoke()

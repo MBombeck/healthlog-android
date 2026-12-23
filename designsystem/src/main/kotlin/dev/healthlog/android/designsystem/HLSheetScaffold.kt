@@ -223,13 +223,17 @@ fun HLSheetScaffold(
     HlDiscardGuard(isDirty, asksBeforeDiscard, { asksBeforeDiscard = false }, isSaving = isWorking, onDiscard = leave)
 
     val topInset = host?.topInset ?: 0.dp
+    // A cover is a page: its bar begins right under the status bar.
+    val isCover = size == HLSheetSize.Cover
+    val rowTop = if (isCover) NavigationBarMetrics.pageTop else NavigationBarMetrics.sheetTop
+    val barHeight = if (isCover) NavigationBarMetrics.pageHeight else NavigationBarMetrics.sheetHeight
     CompositionLocalProvider(LocalHlSheetStack provides stack) {
         Box(modifier.fillMaxSize().hlScreenBackground()) {
-            SafeArea(top = topInset + NavigationBarMetrics.sheetHeight, content = content)
+            HLGlassContent { SafeArea(top = topInset + barHeight, content = content) }
             val spoken = action.confirmLabel
             NavigationBar(
                 title = title,
-                height = NavigationBarMetrics.sheetHeight,
+                rowTop = rowTop,
                 topInset = topInset,
                 leading = if (!showsCloseButton || !HLSheetBar.showsClose(action.kind)) {
                     null
@@ -238,7 +242,7 @@ fun HLSheetScaffold(
                 },
                 trailing = if (spoken == null) null else { { ConfirmItem(spoken, confirmIdentifier, action.isEnabled && !isBusy, runner.isRunning, confirm) } },
             )
-            SheetPages(stack, topInset)
+            SheetPages(stack, topInset, rowTop, barHeight)
         }
     }
 }
@@ -249,7 +253,7 @@ fun HLSheetScaffold(
  * place and their state, so going back uncovers them.
  */
 @Composable
-private fun SheetPages(stack: HLSheetStack, topInset: Dp) {
+private fun SheetPages(stack: HLSheetStack, topInset: Dp, rowTop: Dp, barHeight: Dp) {
     // Also the ones that are still sliding out.
     val shown = remember { mutableStateListOf<HLSheetStack.Page>() }
     for (page in stack.pages) if (page !in shown) shown += page
@@ -264,14 +268,11 @@ private fun SheetPages(stack: HLSheetStack, topInset: Dp) {
                 place.animateTo(if (isPushed) 0f else 1f, slide)
                 if (!isPushed) shown -= page
             }
-            Box(Modifier.fillMaxSize().graphicsLayer { translationX = size.width * place.value }.hlScreenBackground()) {
-                SafeArea(top = topInset + NavigationBarMetrics.sheetHeight, content = page.content)
-                NavigationBar(
-                    title = page.title,
-                    height = NavigationBarMetrics.sheetHeight,
-                    topInset = topInset,
-                    leading = { BarButton("chevron.backward", localizedString("Back"), identifier = "BackButton", action = stack::pop) },
-                )
+            HLGlassScope {
+                Box(Modifier.fillMaxSize().graphicsLayer { translationX = size.width * place.value }) {
+                    HLGlassContent { SafeArea(top = topInset + barHeight, content = page.content) }
+                    NavigationBar(title = page.title, rowTop = rowTop, topInset = topInset, leading = { BackButton(stack::pop) })
+                }
             }
         }
     }

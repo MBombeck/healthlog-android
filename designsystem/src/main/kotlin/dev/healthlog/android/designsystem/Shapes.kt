@@ -24,51 +24,63 @@ import kotlin.math.min
  * outer control points move up, per axis, as there.
  */
 data class RoundedRectangle(val cornerRadius: Dp) : Shape {
-    override fun createOutline(size: Size, layoutDirection: LayoutDirection, density: Density): Outline {
-        val r = min(with(density) { cornerRadius.toPx() }, min(size.width, size.height) / 2)
-        if (r <= 0f) return Outline.Rectangle(androidx.compose.ui.geometry.Rect(0f, 0f, size.width, size.height))
-        val x = RunIn(r, size.width / 2)
-        val y = RunIn(r, size.height / 2)
-        val w = size.width
-        val h = size.height
-        val path = Path().apply {
+    override fun createOutline(size: Size, layoutDirection: LayoutDirection, density: Density): Outline = continuous(size, density, cornerRadius, cornerRadius)
+}
+
+/** `UnevenRoundedRectangle` with one radius for the two upper corners and one for the two lower ones. */
+data class UnevenRoundedRectangle(val top: Dp, val bottom: Dp) : Shape {
+    override fun createOutline(size: Size, layoutDirection: LayoutDirection, density: Density): Outline = continuous(size, density, top, bottom)
+}
+
+private fun continuous(size: Size, density: Density, top: Dp, bottom: Dp): Outline {
+    val limit = min(size.width, size.height) / 2
+    val upper = min(with(density) { top.toPx() }, limit)
+    val lower = min(with(density) { bottom.toPx() }, limit)
+    if (upper <= 0f && lower <= 0f) return Outline.Rectangle(androidx.compose.ui.geometry.Rect(0f, 0f, size.width, size.height))
+    val w = size.width
+    val h = size.height
+    return Outline.Generic(
+        Path().apply {
+            val x = RunIn(upper, w / 2)
+            val y = RunIn(upper, h / 2)
+            val lowerX = RunIn(lower, w / 2)
+            val lowerY = RunIn(lower, h / 2)
             moveTo(w, y.start)
-            lineTo(w, h - y.start)
-            corner(r, x, y, { w - it }, { h - it }, fromSide = true)
-            lineTo(x.start, h)
-            corner(r, x, y, { it }, { h - it }, fromSide = false)
+            lineTo(w, h - lowerY.start)
+            corner(lower, lowerX, lowerY, { w - it }, { h - it }, fromSide = true)
+            lineTo(lowerX.start, h)
+            corner(lower, lowerX, lowerY, { it }, { h - it }, fromSide = false)
             lineTo(0f, y.start)
-            corner(r, x, y, { it }, { it }, fromSide = true)
+            corner(upper, x, y, { it }, { it }, fromSide = true)
             lineTo(w - x.start, 0f)
-            corner(r, x, y, { w - it }, { it }, fromSide = false)
+            corner(upper, x, y, { w - it }, { it }, fromSide = false)
             close()
-        }
-        return Outline.Generic(path)
-    }
+        },
+    )
+}
 
-    /** Where the curve leaves the straight side, and its two outer control points, from the corner. */
-    private class RunIn(r: Float, half: Float) {
-        private val room = ((half / r - 1) / 0.52866f).coerceIn(0f, 1f)
-        val start = r * (1 + 0.52866f * room)
-        val first = r * (0.96f + 0.12849f * room)
-        val second = r * (0.82f + 0.048407f * room)
-    }
+/** Where the curve leaves the straight side, and its two outer control points, from the corner. Without a radius all of it is the corner. */
+private class RunIn(r: Float, half: Float) {
+    private val room = if (r <= 0f) 0f else ((half / r - 1) / 0.52866f).coerceIn(0f, 1f)
+    val start = r * (1 + 0.52866f * room)
+    val first = r * (0.96f + 0.12849f * room)
+    val second = r * (0.82f + 0.048407f * room)
+}
 
-    /** One corner. [px] and [py] turn a distance from the corner into a place; [fromSide] starts on the vertical side. */
-    private fun Path.corner(r: Float, x: RunIn, y: RunIn, px: (Float) -> Float, py: (Float) -> Float, fromSide: Boolean) {
-        val near = r * 0.0749114f
-        val far = r * 0.631494f
-        val inner = r * 0.16906f
-        val outer = r * 0.372824f
-        if (fromSide) {
-            cubicTo(px(0f), py(y.first), px(0f), py(y.second), px(near), py(far))
-            cubicTo(px(inner), py(outer), px(outer), py(inner), px(far), py(near))
-            cubicTo(px(x.second), py(0f), px(x.first), py(0f), px(x.start), py(0f))
-        } else {
-            cubicTo(px(x.first), py(0f), px(x.second), py(0f), px(far), py(near))
-            cubicTo(px(outer), py(inner), px(inner), py(outer), px(near), py(far))
-            cubicTo(px(0f), py(y.second), px(0f), py(y.first), px(0f), py(y.start))
-        }
+/** One corner. [px] and [py] turn a distance from the corner into a place; [fromSide] starts on the vertical side. */
+private fun Path.corner(r: Float, x: RunIn, y: RunIn, px: (Float) -> Float, py: (Float) -> Float, fromSide: Boolean) {
+    val near = r * 0.0749114f
+    val far = r * 0.631494f
+    val inner = r * 0.16906f
+    val outer = r * 0.372824f
+    if (fromSide) {
+        cubicTo(px(0f), py(y.first), px(0f), py(y.second), px(near), py(far))
+        cubicTo(px(inner), py(outer), px(outer), py(inner), px(far), py(near))
+        cubicTo(px(x.second), py(0f), px(x.first), py(0f), px(x.start), py(0f))
+    } else {
+        cubicTo(px(x.first), py(0f), px(x.second), py(0f), px(far), py(near))
+        cubicTo(px(outer), py(inner), px(inner), py(outer), px(near), py(far))
+        cubicTo(px(0f), py(y.second), px(0f), py(y.first), px(0f), py(y.start))
     }
 }
 

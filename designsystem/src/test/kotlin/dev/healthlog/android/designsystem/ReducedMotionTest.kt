@@ -88,7 +88,7 @@ class ReducedMotionTest(private val variant: CaptureVariant) : ScreenCapture(var
             frameByFrame {
                 runOnUiThread { isShown = true }
                 record(3) {}
-                assertEquals((CaptureVariant.TOP_INSET + 8) * 3f, y("sheet"), 1f)
+                assertEquals(CaptureVariant.TOP_INSET * 3f, y("sheet"), 1f)
             }
         }) {
             // A page that has asked for the status bar before, as every page of the app has.

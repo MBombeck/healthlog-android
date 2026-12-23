@@ -65,3 +65,4 @@ fun HLSkeleton(shape: HLSkeleton.Shape = HLSkeleton.Shape.rect, modifier: Modifi
             .then(shimmer),
     )
 }
+// inlined: SkeletonShimmer: the view that draws it is the function HLSkeleton itself

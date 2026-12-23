@@ -34,12 +34,13 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.RectangleShape
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
 import androidx.compose.ui.input.nestedscroll.NestedScrollSource
 import androidx.compose.ui.input.nestedscroll.nestedScroll
@@ -48,6 +49,8 @@ import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
@@ -115,6 +118,7 @@ fun <Item : Any> Sheet(item: Item?, onDismiss: () -> Unit, content: @Composable 
     }) { content(current) }
 }
 
+@OptIn(ExperimentalComposeUiApi::class)
 @Composable
 private fun SheetWindow(isClosing: Boolean, onClosed: () -> Unit, content: @Composable () -> Unit) {
     val density = LocalDensity.current
@@ -154,9 +158,9 @@ private fun SheetWindow(isClosing: Boolean, onClosed: () -> Unit, content: @Comp
             window?.setLayout(WindowManager.LayoutParams.MATCH_PARENT, WindowManager.LayoutParams.MATCH_PARENT)
             if (isCover) window?.setBarIcons(isDark = HLAppearance.colorScheme == ColorScheme.light)
         }
-        BoxWithConstraints(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
+        BoxWithConstraints(Modifier.fillMaxSize().semantics { testTagsAsResourceId = true }, contentAlignment = Alignment.TopCenter) {
             val total = with(density) { maxHeight.toPx() }
-            val top = if (isCover) 0f else with(density) { (statusBar + SheetMetrics.topGap).toPx() }
+            val top = if (isCover) 0f else with(density) { statusBar.toPx() }
             val detents = host.size.detents
             travel.lay(detents.associateWith { with(density) { it.top(total.toDp(), top.toDp()).toPx() } }, total)
 
@@ -199,7 +203,11 @@ private fun SheetWindow(isClosing: Boolean, onClosed: () -> Unit, content: @Comp
                         val sheet = measurable.measure(Constraints.fixed((constraints.maxWidth - 2 * gap).coerceAtLeast(0), (height - gap).coerceAtLeast(0)))
                         layout(constraints.maxWidth, height) { sheet.place(gap, 0) }
                     }
-                    .clip(if (isCover) RectangleShape else RoundedRectangle(SheetMetrics.cornerRadius))
+                    // At its full height a sheet runs square into the lower edge of the screen. The lower corners are round only while it floats.
+                    .graphicsLayer {
+                        clip = true
+                        shape = if (isCover) RectangleShape else UnevenRoundedRectangle(SheetMetrics.cornerRadius, SheetMetrics.cornerRadius * travel.floating(top))
+                    }
                     .background(HLSurface.primary)
                     .draggable(
                         rememberDraggableState { travel.drag(it, mayClose = !host.interactiveDismissDisabled) },
@@ -225,8 +233,8 @@ private fun SheetWindow(isClosing: Boolean, onClosed: () -> Unit, content: @Comp
                     Box(
                         Modifier
                             .align(Alignment.TopCenter)
-                            .padding(top = 5.dp)
-                            .size(36.dp, 5.dp)
+                            .padding(top = SheetMetrics.grabberTop)
+                            .size(SheetMetrics.grabberWidth, SheetMetrics.grabberHeight)
                             .background(SystemColor.tertiaryLabel, Capsule)
                             .clearAndSetSemantics {},
                     )
@@ -243,10 +251,11 @@ private fun Window.setBarIcons(isDark: Boolean) {
     decorView.systemUiVisibility = if (isDark) decorView.systemUiVisibility or flags else decorView.systemUiVisibility and flags.inv()
 }
 
-/** Measures of the sheet the system draws on iOS. */
+/** Measures of the sheet the system draws on iOS. At its full height its upper edge is that of the status bar. */
 internal object SheetMetrics {
-    /** From the status bar to the upper edge of a sheet at full height. */
-    val topGap: Dp = 8.dp
+    val grabberTop: Dp = 6.dp
+    val grabberWidth: Dp = 60.dp
+    val grabberHeight: Dp = 4.dp
     val floatingGap: Dp = 8.dp
     val cornerRadius: Dp = 38.dp
 }

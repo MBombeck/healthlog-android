@@ -9,6 +9,7 @@ import androidx.compose.animation.core.tween
 import androidx.compose.ui.MotionDurationScale
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
 import kotlin.math.PI
 import kotlin.math.pow
 
@@ -54,6 +55,11 @@ internal object UnmeasuredMotion {
 
     /** A menu that grows out of its button. */
     fun menu(): SpringSpec<Float> = swiftUISpring(response = 0.3, dampingFraction = 0.82)
+
+    /** A long press: how dark and how blurred the page becomes behind what was pressed, and how much that grows. */
+    const val contextShade = 0.22f
+    val contextBlur: Dp = 20.dp
+    const val contextLift = 1.02f
 
     /** The knob of a switch and the colour of its track. */
     fun knob(): SpringSpec<Dp> = swiftUISpring(response = 0.3, dampingFraction = 0.85)

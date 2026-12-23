@@ -231,3 +231,4 @@ fun HLSourceRow(name: String, year: Int?, caveatKey: String?, url: String, modif
         }
     }
 }
+// inlined: hlSheetContentHeight: the page reports its height through onHeight

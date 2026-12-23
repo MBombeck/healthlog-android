@@ -141,4 +141,4 @@ internal fun HlNumericChange(
     ) { content(it) }
 }
 
-// omitted: HLNumericChange: HlNumericChange
+// inlined: HLNumericChange: HlNumericChange

@@ -72,7 +72,7 @@ class MotionTraceTest(private val variant: CaptureVariant) : ScreenCapture(varia
 
     private var isShown by mutableStateOf(false)
     private var dismissals = 0
-    private val standing = (CaptureVariant.TOP_INSET + 8) * pixelsPerDp
+    private val standing = CaptureVariant.TOP_INSET * pixelsPerDp
     private val closed = CaptureVariant.HEIGHT * pixelsPerDp
 
     /** Runs [gesture] on a page with a sheet that is not shown yet. */

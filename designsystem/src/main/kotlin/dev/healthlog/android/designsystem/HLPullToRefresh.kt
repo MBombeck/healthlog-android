@@ -17,7 +17,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -29,6 +28,9 @@ import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
+import dev.healthlog.android.stores.SyncPhase
+import dev.healthlog.android.stores.SyncStateReading
+import dev.healthlog.android.util.Task
 import kotlin.math.min
 import kotlin.math.roundToInt
 import kotlinx.coroutines.coroutineScope
@@ -43,9 +45,9 @@ object HLPullToRefreshModifier {
 }
 
 /**
- * `.hlPullToRefresh { }`: pull down, let go, and [action] runs beside
- * [handshake], the app's exchange with the server. A chevron turns while the
- * finger pulls, a spinner follows, and the green check stands when [isDone]
+ * `.hlPullToRefresh { }`: pull down, let go, and [action] runs beside the
+ * handshake of the app with its server. A chevron turns while the finger
+ * pulls, a spinner follows, and the green check stands when the shared phase
  * says that the sync has gone through; without that there is no false check.
  * Every scrolling view in [content] is part of it, so it belongs around one.
  */
@@ -53,16 +55,12 @@ object HLPullToRefreshModifier {
 fun HlPullToRefresh(
     action: suspend () -> Unit,
     modifier: Modifier = Modifier,
-    /** `syncState.phase == .done` */
-    isDone: Boolean = false,
-    /** `syncState.handshake()` */
-    handshake: suspend () -> Unit = {},
+    syncState: SyncStateReading? = LocalSyncState.current,
     content: @Composable () -> Unit,
 ) {
     val density = LocalDensity.current
     val threshold = with(density) { HLPullToRefreshModifier.triggerThreshold.toPx() }
     val band = with(density) { HLPullToRefreshModifier.indicatorHeight.toPx() }
-    val scope = rememberCoroutineScope()
     val haptics = LocalHapticFeedback.current
     val reduceMotion = LocalAccessibilityReduceMotion.current
     var pullDistance by remember { mutableFloatStateOf(0f) }
@@ -74,11 +72,12 @@ fun HlPullToRefresh(
         if (!isRefreshing) {
             isRefreshing = true
             showsConfirmation = false
-            scope.launch {
+            // Of the app, not of the page: who goes on to another page still gets what was asked for.
+            Task {
                 try {
                     coroutineScope {
                         launch { action() }
-                        launch { handshake() }
+                        launch { syncState?.handshake() }
                     }
                 } finally {
                     isRefreshing = false
@@ -87,7 +86,7 @@ fun HlPullToRefresh(
         }
     }
     // The shared phase reached "done" while this refresh was under way.
-    OnChange(isDone) { _, done ->
+    OnChange(syncState?.phase == SyncPhase.done) { _, done ->
         if (done && (isRefreshing || showsConfirmation)) {
             isRefreshing = false
             showsConfirmation = true

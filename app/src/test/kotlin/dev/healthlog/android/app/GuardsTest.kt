@@ -30,6 +30,7 @@ class GuardsTest {
         "dev.healthlog.android.models.MetricKind" to "names a request and a row of the app's own cache, the server never fills it",
         "dev.healthlog.android.models.MeasurementSource" to "the same",
         "dev.healthlog.android.models.InjectionSite" to "the wire carries it as text; this is the form of the app's own cache",
+        "dev.healthlog.android.models.Weekday" to "the wire carries the days as text and skips a number that is no day; this is the form of the app's own cache",
         "dev.healthlog.android.widgetshared.MedicationIntakeOutcome" to "stands in the app's own ledger only",
     )
 

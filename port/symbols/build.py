@@ -139,8 +139,45 @@ def sparkles(weight):
     return spark(600, 800, 384 + grow, 412 + grow) + spark(196, 412, 178 + grow, 188 + grow) + spark(468, 128, 112 + grow, 122 + grow), (0, 0, 1000, 1228)
 
 
+def sliders(weight):
+    """Three lines, each with a ring to push along it."""
+    line, radius = 34 + weight // 25, 128 + weight // 40
+    path = []
+    for y, x in ((170, 680), (490, 320), (810, 680)):
+        for start, end, round_left in ((line, x - radius + 20, True), (x + radius - 20, 1000 - line, False)):
+            if round_left:
+                path.append(f"M{end:.0f} {y - line}V{y + line}H{start:.0f}A{line} {line} 0 0 1 {start:.0f} {y - line}Z")
+            else:
+                path.append(f"M{start:.0f} {y + line}V{y - line}H{end:.0f}A{line} {line} 0 0 1 {end:.0f} {y + line}Z")
+        path += [circle(x, y, radius), circle(x, y, radius - line - 8, hole=True)]
+    return "".join(path), (0, 170 - radius, 1000, 810 + radius)
+
+
+def rounded(points, radius):
+    """A shape with straight sides and round corners, in the order of its points."""
+    path = []
+    for i, (x, y) in enumerate(points):
+        ends = []
+        for ox, oy in (points[i - 1], points[(i + 1) % len(points)]):
+            share = radius / math.dist((x, y), (ox, oy))
+            ends.append((x + (ox - x) * share, y + (oy - y) * share))
+        (ax, ay), (bx, by) = ends
+        path.append(f"{'L' if i else 'M'}{ax:.0f} {ay:.0f}Q{x:.0f} {y:.0f} {bx:.0f} {by:.0f}")
+    return "".join(path) + "Z"
+
+
+def forward_to_end(weight):
+    """A triangle that points at a bar."""
+    stroke = 62 + weight // 12
+    tip = 880
+    outside = [(0, 10), (tip, 500), (0, 990)]
+    inside = [(stroke, 990 - stroke * 1.75), (tip - stroke * 2.05, 500), (stroke, 10 + stroke * 1.75)]
+    bar = [(1000 - stroke, 0), (1000, 0), (1000, 1000), (1000 - stroke, 1000)]
+    return rounded(outside, 90) + rounded(inside, 20) + rounded(bar, stroke / 2), (0, 0, 1000, 1000)
+
+
 # Plain shapes: what Material Symbols lacks, and the few that carry the
-# recognition of the tab bar and look different there. Drawn from their idea (a
+# recognition of the tab bar and the medication card and look different there. Drawn from their idea (a
 # house with a chimney, a capsule beside a tablet, three stars), not from any outline.
 OWN = {
     "own:dashed_circle": lambda weight, fill: ring(12, 0.62, weight // 6),
@@ -149,6 +186,8 @@ OWN = {
     "own:house": lambda weight, fill: house(weight),
     "own:pills": pills,
     "own:sparkles": lambda weight, fill: sparkles(weight),
+    "own:sliders": lambda weight, fill: sliders(weight),
+    "own:forward_to_end": lambda weight, fill: forward_to_end(weight),
     "own:ellipsis": lambda weight, fill: ("".join(circle(x, 110, 80 + weight // 20) for x in (110, 500, 890)), (30 - weight // 20, 30 - weight // 20, 970 + weight // 20, 190 + weight // 20)),
 }
 

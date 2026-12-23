@@ -34,7 +34,11 @@ import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalConfiguration
@@ -288,7 +292,7 @@ private fun MonthWheels(month: YearMonth, first: YearMonth, last: YearMonth, loc
     val years = remember(locale, first, last) { (first.year..last.year).map { written(YearMonth.of(it, 1), "y") } }
     val monthWheel = @Composable { Wheel(months, month.monthValue - 1, 140.dp) { onChange(month.withMonth(it + 1).coerceIn(first, last)) } }
     val yearWheel = @Composable { Wheel(years, month.year - first.year, 100.dp) { onChange(month.withYear(first.year + it).coerceIn(first, last)) } }
-    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center) {
+    Wheels(Modifier.fillMaxWidth()) {
         if (locale.language == "ko") {
             yearWheel()
             monthWheel()
@@ -342,7 +346,7 @@ private fun TimeWheels(time: LocalTime, locale: Locale, onChange: (LocalTime) ->
     fun written(hour: Int, skeleton: String) = LocaleFormats.current.date(LocalDate.of(2026, 1, 4).atTime(hour, 0).atZone(utc).toInstant(), skeleton, locale, utc)
     // A clock of 24 hours writes 13 for one in the afternoon.
     val countsToTwelve = remember(locale) { "13" !in written(13, "j") }
-    Row(Modifier.padding(horizontal = HLSpace.lg, vertical = HLSpace.sm), horizontalArrangement = Arrangement.Center) {
+    Wheels(Modifier.padding(horizontal = HLSpace.lg, vertical = HLSpace.sm)) {
         val afternoon = time.hour >= 12
         if (countsToTwelve) {
             Wheel(listOf("12") + (1..11).map(Int::toString), time.hour % 12) { onChange(time.withHour(it + if (afternoon) 12 else 0)) }
@@ -356,8 +360,19 @@ private fun TimeWheels(time: LocalTime, locale: Locale, onChange: (LocalTime) ->
     }
 }
 
+/** Wheels side by side. One soft band runs behind the chosen row of all of them. */
+@Composable
+private fun Wheels(modifier: Modifier, wheels: @Composable () -> Unit) {
+    val band = SystemColor.tertiarySystemFill
+    val row = modifier.drawBehind {
+        val height = ROW.toPx()
+        drawRoundRect(band, Offset(0f, (size.height - height) / 2), Size(size.width, height), CornerRadius(HLRadius.sm.toPx()))
+    }
+    Row(row, horizontalArrangement = Arrangement.Center) { wheels() }
+}
+
 /**
- * One wheel: five rows, the chosen one in the middle on a soft band, one tick
+ * One wheel: five rows, the chosen one in the middle, one tick
  * for each row that passes. It always comes to rest on the value that counts:
  * a time the form does not take rolls back.
  */
@@ -386,7 +401,6 @@ private fun Wheel(values: List<String>, selected: Int, width: Dp = 72.dp, onSele
     LaunchedEffect(selected) { if (!state.isScrollInProgress && state.firstVisibleItemIndex != selected) state.animateScrollToItem(selected) }
     val middle by remember(state) { derivedStateOf { state.firstVisibleItemIndex } }
     Box(Modifier.width(width).height(ROW * 5), contentAlignment = Alignment.Center) {
-        Box(Modifier.fillMaxWidth().height(ROW).background(SystemColor.tertiarySystemFill, RoundedRectangle(HLRadius.sm)))
         LazyColumn(
             Modifier.fillMaxWidth().height(ROW * 5).clearAndSetSemantics {
                 stateDescription = values[selected]

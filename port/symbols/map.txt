@@ -83,7 +83,7 @@ figure.walk.diamond | directions_walk
 figure.walk.motion | directions_walk
 flag.checkered | sports_score
 flame.fill | local_fire_department | fill
-forward.end | skip_next
+forward.end | own:forward_to_end
 function | function
 gearshape | settings
 globe | language
@@ -144,7 +144,7 @@ scalemass | weight
 scalemass.fill | weight | fill
 server.rack | dns
 shippingbox | package_2
-slider.horizontal.3 | tune
+slider.horizontal.3 | own:sliders
 sparkles | own:sparkles
 speaker.wave.2.fill | volume_up | fill
 square.and.arrow.down | download

@@ -73,6 +73,7 @@ class BloodPressureWorld(private val readings: Readings = Readings.many, private
             path == "insights/comprehensive" -> digest()
             path == "insights/targets" -> """{"targets":[],"pageSummary":{"targetsMetThisWeek":0,"totalTargets":0}}"""
             path == "insights/coach-read" -> coachRead()
+            path == "auth/me" -> """{"id":"user","ai":{"capabilities":{}}}"""
             path == "insights/context" -> context()
             path == "analytics/range" -> """{"delta":-3.4,"deltaPct":-2.7,"range":"30d","trend":"down","unit":"mmHg","windowDays":${days(url.queryParameter("range"))}}"""
             path == "insights/blood-pressure-status" -> """{"hasProvider":false,"text":null,"cached":false}"""

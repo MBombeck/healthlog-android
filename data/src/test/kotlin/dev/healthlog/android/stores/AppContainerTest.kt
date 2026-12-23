@@ -282,10 +282,12 @@ class AppContainerTest {
                 else -> answers(it)
             }
         }
-        val container = container(keychain(server))
+        val container = container(keychain(server, signedIn = false))
+        container.signIn("a")
         suspend fun asked(): Boolean {
             server.requests.clear()
             container.makeChartDetailStore(MetricKind.bloodPressure).load()
+            assertTrue("the readings are asked for either way", server.asked.any { "measurements/series" in it })
             return server.asked.any { "blood-pressure-status" in it }
         }
         container.moduleGate.load()

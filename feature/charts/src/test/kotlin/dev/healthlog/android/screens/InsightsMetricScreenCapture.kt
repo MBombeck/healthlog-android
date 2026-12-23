@@ -25,6 +25,7 @@ import dev.healthlog.android.testing.capture.CapturedScreen
 import dev.healthlog.android.testing.capture.ScreenCapture
 import java.io.File
 import java.time.Instant
+import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
@@ -46,6 +47,9 @@ class InsightsMetricScreenCapture(private val variant: CaptureVariant) : ScreenC
         before: ComposeContentTestRule.() -> Unit = {},
     ): CapturedScreen {
         val container = world.container()
+        // The app has asked who is signed in long before this page opens.
+        runBlocking { container.moduleGate.load() }
+        world.requests.clear()
         val store = container.makeChartDetailStore(MetricKind.bloodPressure).apply { this.range = range }
         return capture(
             name,

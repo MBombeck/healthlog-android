@@ -47,6 +47,7 @@ import dev.chrisbanes.haze.blur.HazeColorEffect
 import dev.chrisbanes.haze.blur.hazeBlur
 import dev.chrisbanes.haze.glass.ContinuousRoundedCornerShape
 import dev.chrisbanes.haze.glass.GlassStyle
+import dev.chrisbanes.haze.glass.OpticalSizeValue
 import dev.chrisbanes.haze.glass.hazeGlass
 import dev.chrisbanes.haze.hazeSource
 import dev.chrisbanes.haze.rememberHazeState
@@ -140,6 +141,8 @@ fun Modifier.hlGlassEffect(
     val style = remember(cornerRadius, dark) {
         GlassStyle.regular.then {
             shape(if (isCapsule) ContinuousRoundedCornerShape(percent = 50) else ContinuousRoundedCornerShape(cornerRadius))
+            // Haze lets a third of the sharp picture through a low control. The iPhone shows no letter through its bars.
+            optics { copy(depth = OpticalSizeValue.Fixed(1f)) }
             // Measured on pictures of the iPhone: in the dark the glass is lighter than the page, and its outline is fine.
             if (dark) tint(Color.White.copy(alpha = 0.15f))
             // No light spot in the middle: the surface of the iPhone's bar has one colour from end to end.

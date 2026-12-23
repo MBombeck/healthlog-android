@@ -3,6 +3,7 @@ package dev.healthlog.android.testing.capture
 import android.app.Application
 import android.content.ComponentName
 import android.content.pm.ActivityInfo
+import android.graphics.BitmapFactory
 import android.view.View
 import androidx.activity.ComponentActivity
 import androidx.activity.enableEdgeToEdge
@@ -101,6 +102,7 @@ abstract class ScreenCapture(private val variant: CaptureVariant) {
         val target = File("build/outputs/captures/$name/${variant.name}.png")
         target.parentFile?.mkdirs()
         captureScreenRoboImage(target)
+        if (screen.texts.isNotEmpty() && isBlank(target)) throw AssertionError("$target is blank, but the tree has ${screen.texts.size} texts")
         File(target.path.removeSuffix("png") + "json").writeText(json.encodeToString(CapturedScreen.serializer(), screen) + "\n")
         return screen
     }
@@ -126,6 +128,13 @@ abstract class ScreenCapture(private val variant: CaptureVariant) {
         @ParameterizedRobolectricTestRunner.Parameters(name = "{0}")
         fun variants(): List<Array<Any>> = CaptureVariant.entries.map { arrayOf<Any>(it) }
     }
+}
+
+private fun isBlank(picture: File): Boolean {
+    val bitmap = BitmapFactory.decodeFile(picture.path)
+    val pixels = IntArray(bitmap.width * bitmap.height)
+    bitmap.getPixels(pixels, 0, bitmap.width, 0, 0, bitmap.width, bitmap.height)
+    return pixels.all { it == pixels[0] }
 }
 
 private fun phoneInsets(density: Float): WindowInsetsCompat {

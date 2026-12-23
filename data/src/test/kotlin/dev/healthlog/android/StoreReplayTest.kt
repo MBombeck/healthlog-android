@@ -58,6 +58,7 @@ import dev.healthlog.android.util.swiftDescription
 import dev.healthlog.android.widgetshared.ResolvedDoseLedger
 import java.time.Instant
 import java.time.ZoneId
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import org.junit.Before
 import org.junit.Rule
@@ -112,9 +113,17 @@ class StoreReplayTest : ReplayTest() {
         return store to undo
     }
 
-    /** Lets the requests a step has started end first, so no next step finds them under way. */
+    /**
+     * Lets the requests a step has started end first, so no next step finds
+     * them under way. Some of them nobody waits for in the app either: they
+     * have ended when nothing new was asked for a while.
+     */
     private suspend fun sayToday(store: MedicationsStore, after: String) {
-        store.awaitAuthenticatedSessionQuiescence()
+        do {
+            val asked = server.requests.size
+            delay(300)
+            store.awaitAuthenticatedSessionQuiescence()
+        } while (server.requests.size != asked || store.isLoading)
         say("after", after, word(store.error))
         for (row in store.derivedTodayIntakes) {
             say("  dose", row.id, row.medicationId, row.status.rawValue, wire(row.scheduledAt), wire(row.takenAt))

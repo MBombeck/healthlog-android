@@ -281,7 +281,7 @@
         "X-Device-Id" : "device-1"
       },
       "method" : "GET",
-      "path" : "/api/medications/med-2/compliance",
+      "path" : "/api/medications/med-3/compliance",
       "query" : [
 
       ],
@@ -320,7 +320,7 @@
         "X-Device-Id" : "device-1"
       },
       "method" : "GET",
-      "path" : "/api/medications/med-3/compliance",
+      "path" : "/api/medications/med-2/compliance",
       "query" : [
 
       ],
@@ -595,7 +595,7 @@
     }
   ],
   "flow" : "store.unreachable",
-  "moment" : "2026-12-23T12:01:56Z",
+  "moment" : "2026-12-23T12:07:27Z",
   "said" : [
     "queued",
     "after|taken|server 503 -",

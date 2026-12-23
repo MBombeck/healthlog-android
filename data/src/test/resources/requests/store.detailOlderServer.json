@@ -136,6 +136,34 @@
         "X-Device-Id" : "device-1"
       },
       "method" : "GET",
+      "path" : "/api/medications/mkshot-med-lisinopril/inventory",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "items" : [
+
+          ],
+          "meta" : {
+            "total" : 0
+          },
+          "summary" : null
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
       "path" : "/api/medications/mkshot-med-lisinopril/intake",
       "query" : [
         [
@@ -440,43 +468,15 @@
         "X-Device-Id" : "device-1"
       },
       "method" : "GET",
-      "path" : "/api/medications/mkshot-med-lisinopril/inventory",
-      "query" : [
-
-      ],
-      "response" : {
-        "data" : {
-          "items" : [
-
-          ],
-          "meta" : {
-            "total" : 0
-          },
-          "summary" : null
-        },
-        "error" : null
-      },
-      "status" : 200
-    },
-    {
-      "body" : null,
-      "headers" : {
-        "Accept" : "application/json",
-        "Accept-Language" : "en",
-        "Authorization" : "Bearer bearer-1",
-        "X-Client-Type" : "native",
-        "X-Device-Id" : "device-1"
-      },
-      "method" : "GET",
       "path" : "/api/medications/mkshot-med-lisinopril/dose-history",
       "query" : [
         [
           "from",
-          "2025-12-22T12:02:03Z"
+          "2025-12-22T12:07:39Z"
         ],
         [
           "to",
-          "2026-12-23T12:02:03Z"
+          "2026-12-23T12:07:39Z"
         ]
       ],
       "response" : [
@@ -686,7 +686,7 @@
     }
   ],
   "flow" : "store.detailOlderServer",
-  "moment" : "2026-12-23T12:01:56Z",
+  "moment" : "2026-12-23T12:07:27Z",
   "said" : [
     "-|false|30|false|true",
     "server|100|29|29|30|0",

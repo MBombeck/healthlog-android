@@ -430,7 +430,7 @@
     }
   ],
   "flow" : "store.refused",
-  "moment" : "2026-12-23T12:01:56Z",
+  "moment" : "2026-12-23T12:07:27Z",
   "said" : [
     "failed, server 422 medications.intake.invalid",
     "after|taken|server 422 medications.intake.invalid",

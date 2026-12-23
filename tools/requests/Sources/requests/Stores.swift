@@ -94,8 +94,9 @@ private func word(_ outcome: MedicationsStore.WriteOutcome) -> String {
     return (store, undo)
 }
 
-/// Lets the requests a step has started end first, so no next step finds them under way.
+/// Lets the requests a step has started end first, so no next step finds them under way. Some of them nobody waits for in the app either.
 @MainActor private func sayToday(_ store: MedicationsStore, after step: String) async {
+    try? await Task.sleep(for: .milliseconds(200))
     await store.awaitAuthenticatedSessionQuiescence()
     say("after", step, word(store.error))
     for row in store.derivedTodayIntakes { say("  dose", row.id, row.medicationId, row.status.rawValue, wire(row.scheduledAt), wire(row.takenAt)) }

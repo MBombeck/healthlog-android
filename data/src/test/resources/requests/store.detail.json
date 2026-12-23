@@ -466,63 +466,6 @@
         "X-Device-Id" : "device-1"
       },
       "method" : "GET",
-      "path" : "/api/medications/mkshot-med-lisinopril/dose-history",
-      "query" : [
-        [
-          "from",
-          "2025-12-22T12:02:03Z"
-        ],
-        [
-          "to",
-          "2026-12-23T12:02:03Z"
-        ]
-      ],
-      "response" : {
-        "data" : {
-          "family" : "daily",
-          "from" : "2025-12-22T08:00:00.000Z",
-          "hasExpectedSlots" : true,
-          "rows" : [
-            {
-              "at" : "2026-12-22T07:00:00.000Z",
-              "intake" : {
-                "id" : "intake-1",
-                "scheduledFor" : "2026-12-22T07:00:00.000Z",
-                "skipped" : false,
-                "source" : "WEB",
-                "takenAt" : "2026-12-22T09:30:00.000Z"
-              },
-              "kind" : "slot",
-              "status" : "taken_late",
-              "timeOfDay" : "08:00"
-            },
-            {
-              "at" : "2026-12-21T12:00:00.000Z",
-              "intake" : {
-                "scheduledFor" : "2026-12-21T12:00:00.000Z",
-                "skipped" : false,
-                "takenAt" : "2026-12-21T12:00:00.000Z"
-              },
-              "kind" : "ad_hoc",
-              "status" : "later_word"
-            }
-          ],
-          "to" : "2026-12-23T08:00:00.000Z"
-        },
-        "error" : null
-      },
-      "status" : 200
-    },
-    {
-      "body" : null,
-      "headers" : {
-        "Accept" : "application/json",
-        "Accept-Language" : "en",
-        "Authorization" : "Bearer bearer-1",
-        "X-Client-Type" : "native",
-        "X-Device-Id" : "device-1"
-      },
-      "method" : "GET",
       "path" : "/api/medications/mkshot-med-lisinopril/inventory",
       "query" : [
 
@@ -558,6 +501,63 @@
             "unitsRemaining" : 41.5,
             "unitsTotal" : 104
           }
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/medications/mkshot-med-lisinopril/dose-history",
+      "query" : [
+        [
+          "from",
+          "2025-12-22T12:07:39Z"
+        ],
+        [
+          "to",
+          "2026-12-23T12:07:39Z"
+        ]
+      ],
+      "response" : {
+        "data" : {
+          "family" : "daily",
+          "from" : "2025-12-22T08:00:00.000Z",
+          "hasExpectedSlots" : true,
+          "rows" : [
+            {
+              "at" : "2026-12-22T07:00:00.000Z",
+              "intake" : {
+                "id" : "intake-1",
+                "scheduledFor" : "2026-12-22T07:00:00.000Z",
+                "skipped" : false,
+                "source" : "WEB",
+                "takenAt" : "2026-12-22T09:30:00.000Z"
+              },
+              "kind" : "slot",
+              "status" : "taken_late",
+              "timeOfDay" : "08:00"
+            },
+            {
+              "at" : "2026-12-21T12:00:00.000Z",
+              "intake" : {
+                "scheduledFor" : "2026-12-21T12:00:00.000Z",
+                "skipped" : false,
+                "takenAt" : "2026-12-21T12:00:00.000Z"
+              },
+              "kind" : "ad_hoc",
+              "status" : "later_word"
+            }
+          ],
+          "to" : "2026-12-23T08:00:00.000Z"
         },
         "error" : null
       },
@@ -765,7 +765,7 @@
     }
   ],
   "flow" : "store.detail",
-  "moment" : "2026-12-23T12:01:56Z",
+  "moment" : "2026-12-23T12:07:27Z",
   "said" : [
     "-|false|30|false|true",
     "server|100|29|29|30|0",

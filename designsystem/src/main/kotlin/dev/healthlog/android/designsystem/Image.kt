@@ -100,6 +100,9 @@ internal class HLSymbol(
     val path: Path,
 )
 
+/** Names that were asked for and have no drawing. A capture fails when there is one. */
+val HLMissingSymbols: MutableSet<String> = ConcurrentHashMap.newKeySet()
+
 /** res/raw/hl_symbols.txt, written by port/symbols/build.py. Paths are read when they are first drawn. */
 internal object HLSymbols {
     @Volatile
@@ -111,7 +114,7 @@ internal object HLSymbols {
         read[key]?.let { return it }
         val line = lines(resources)[key]
         if (line == null) {
-            if (report) HLLog.ui.error("No symbol for $name in port/symbols/map.txt")
+            if (report && HLMissingSymbols.add(name)) HLLog.ui.error("No symbol for $name in port/symbols/map.txt")
             return null
         }
         return parse(line).also { read[key] = it }

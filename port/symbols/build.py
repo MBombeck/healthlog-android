@@ -3,7 +3,7 @@
 
     pip install fonttools==4.60.1
     build.py MaterialSymbolsRounded.ttf     writes res/raw/hl_symbols.txt
-    build.py --check                        what CI runs: every name has a line
+    build.py --check                        what CI runs: every name has a line, every name used in Kotlin is there
 
 The font is Material Symbols Rounded (Apache 2.0), google/material-design-icons
 at 10ecc14790612ca8fd164e3f4ffe9c16fc50d5b7, variablefont/. One line per symbol and
@@ -104,6 +104,16 @@ def outlines(font_path, wanted):
     return found
 
 
+USED = re.compile(r'(?:\b(?:Image|Label|HLRowGlyph|HLIconButton|HLIconMenuButton|HLSettingsIconChip|BarButton)\(|\b(?:systemImage|systemName|icon|symbol) = )"([a-z0-9.]+)"')
+
+
+def used():
+    """Symbol names written in Kotlin. A name that is computed is caught by the captures."""
+    root = HERE.parents[1]
+    for path in sorted(root.glob("**/src/*/kotlin/**/*.kt")):
+        yield from ((name, path.relative_to(root)) for name in USED.findall(path.read_text()))
+
+
 def main():
     rows, metrics = read_map(), json.loads((HERE / "metrics.json").read_text())
     if missing := sorted(set(rows) ^ set(metrics)):
@@ -112,6 +122,8 @@ def main():
         built = {line.split("\t")[0] for line in TARGET.read_text().splitlines()}
         if stale := sorted(set(rows) ^ built):
             sys.exit("hl_symbols.txt is out of date: " + ", ".join(stale))
+        if unknown := sorted(f"{name} ({path})" for name, path in used() if name not in rows):
+            sys.exit("not in map.txt: " + ", ".join(unknown))
         print(f"{len(rows)} symbols")
         return
     drawn = outlines(pathlib.Path(sys.argv[1]), {row for row in rows.values() if not row[0].startswith("own:")})

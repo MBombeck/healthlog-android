@@ -7,6 +7,7 @@ import android.content.pm.ActivityInfo
 import androidx.activity.ComponentActivity
 import androidx.compose.ui.test.ComposeTimeoutException
 import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasScrollAction
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
@@ -190,7 +191,7 @@ class SignInFlowTest {
         // The medical notice stands before the app, with its sources behind it.
         waitFor("disclaimer.ack.confirm")
         // Up past the button that lies over the foot of the page.
-        repeat(2) { compose.onNodeWithTag("disclaimer.ack.sourcesLink").performTouchInput { swipeUp(startY = centerY, endY = centerY - 1_000f) } }
+        repeat(5) { compose.onNode(hasScrollAction()).performTouchInput { swipeUp(startY = centerY, endY = top) } }
         compose.onNodeWithTag("disclaimer.ack.sourcesLink").performClick()
         waitFor("sources.hub")
         tap("BackButton")

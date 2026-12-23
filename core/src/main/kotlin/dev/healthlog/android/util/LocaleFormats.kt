@@ -8,9 +8,9 @@ import java.util.Locale
 /**
  * Numbers and dates in the reader's language, behind an interface.
  *
- * iOS formats with ICU. On a phone `java.text` does too, on the JVM of a test
- * it uses the JDK's own data and differs: "1.234" instead of "1234" in
- * Spanish, for one. So the app and every Robolectric test install
+ * iOS formats with ICU. `java.text` does not follow all of its rules, it
+ * writes "1.234" instead of "1234" in Spanish, for one, and on the JVM of a
+ * test it uses the JDK's own data. So the app and every capture install
  * `IcuFormats` (`:designsystem`), which reads the same ICU everywhere.
  */
 interface LocaleFormats {

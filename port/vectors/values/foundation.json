@@ -2908,6 +2908,678 @@
     {
       "digits" : 0,
       "function" : "decimal",
+      "locale" : "es_MX",
+      "text" : "0",
+      "value" : 0
+    },
+    {
+      "digits" : 1,
+      "function" : "decimal",
+      "locale" : "es_MX",
+      "text" : "0.0",
+      "value" : 0
+    },
+    {
+      "digits" : 2,
+      "function" : "decimal",
+      "locale" : "es_MX",
+      "text" : "0.00",
+      "value" : 0
+    },
+    {
+      "digits" : 1,
+      "function" : "decimalMaximumFractionDigits",
+      "locale" : "es_MX",
+      "text" : "0",
+      "value" : 0
+    },
+    {
+      "digits" : 1,
+      "function" : "percent",
+      "locale" : "es_MX",
+      "text" : "0.0%",
+      "value" : 0
+    },
+    {
+      "digits" : 0,
+      "function" : "percentFraction",
+      "locale" : "es_MX",
+      "text" : "0%",
+      "value" : 0
+    },
+    {
+      "digits" : 0,
+      "function" : "decimal",
+      "locale" : "es_MX",
+      "text" : "0",
+      "value" : 0.5
+    },
+    {
+      "digits" : 1,
+      "function" : "decimal",
+      "locale" : "es_MX",
+      "text" : "0.5",
+      "value" : 0.5
+    },
+    {
+      "digits" : 2,
+      "function" : "decimal",
+      "locale" : "es_MX",
+      "text" : "0.50",
+      "value" : 0.5
+    },
+    {
+      "digits" : 1,
+      "function" : "decimalMaximumFractionDigits",
+      "locale" : "es_MX",
+      "text" : "0.5",
+      "value" : 0.5
+    },
+    {
+      "digits" : 1,
+      "function" : "percent",
+      "locale" : "es_MX",
+      "text" : "0.5%",
+      "value" : 0.5
+    },
+    {
+      "digits" : 0,
+      "function" : "percentFraction",
+      "locale" : "es_MX",
+      "text" : "50%",
+      "value" : 0.5
+    },
+    {
+      "digits" : 0,
+      "function" : "decimal",
+      "locale" : "es_MX",
+      "text" : "1",
+      "value" : 1
+    },
+    {
+      "digits" : 1,
+      "function" : "decimal",
+      "locale" : "es_MX",
+      "text" : "1.0",
+      "value" : 1
+    },
+    {
+      "digits" : 2,
+      "function" : "decimal",
+      "locale" : "es_MX",
+      "text" : "1.00",
+      "value" : 1
+    },
+    {
+      "digits" : 1,
+      "function" : "decimalMaximumFractionDigits",
+      "locale" : "es_MX",
+      "text" : "1",
+      "value" : 1
+    },
+    {
+      "digits" : 1,
+      "function" : "percent",
+      "locale" : "es_MX",
+      "text" : "1.0%",
+      "value" : 1
+    },
+    {
+      "digits" : 0,
+      "function" : "percentFraction",
+      "locale" : "es_MX",
+      "text" : "100%",
+      "value" : 1
+    },
+    {
+      "digits" : 0,
+      "function" : "decimal",
+      "locale" : "es_MX",
+      "text" : "1",
+      "value" : 1.25
+    },
+    {
+      "digits" : 1,
+      "function" : "decimal",
+      "locale" : "es_MX",
+      "text" : "1.2",
+      "value" : 1.25
+    },
+    {
+      "digits" : 2,
+      "function" : "decimal",
+      "locale" : "es_MX",
+      "text" : "1.25",
+      "value" : 1.25
+    },
+    {
+      "digits" : 1,
+      "function" : "decimalMaximumFractionDigits",
+      "locale" : "es_MX",
+      "text" : "1.2",
+      "value" : 1.25
+    },
+    {
+      "digits" : 1,
+      "function" : "percent",
+      "locale" : "es_MX",
+      "text" : "1.2%",
+      "value" : 1.25
+    },
+    {
+      "digits" : 0,
+      "function" : "percentFraction",
+      "locale" : "es_MX",
+      "text" : "125%",
+      "value" : 1.25
+    },
+    {
+      "digits" : 0,
+      "function" : "decimal",
+      "locale" : "es_MX",
+      "text" : "1",
+      "value" : 1.35
+    },
+    {
+      "digits" : 1,
+      "function" : "decimal",
+      "locale" : "es_MX",
+      "text" : "1.4",
+      "value" : 1.35
+    },
+    {
+      "digits" : 2,
+      "function" : "decimal",
+      "locale" : "es_MX",
+      "text" : "1.35",
+      "value" : 1.35
+    },
+    {
+      "digits" : 1,
+      "function" : "decimalMaximumFractionDigits",
+      "locale" : "es_MX",
+      "text" : "1.4",
+      "value" : 1.35
+    },
+    {
+      "digits" : 1,
+      "function" : "percent",
+      "locale" : "es_MX",
+      "text" : "1.4%",
+      "value" : 1.35
+    },
+    {
+      "digits" : 0,
+      "function" : "percentFraction",
+      "locale" : "es_MX",
+      "text" : "135%",
+      "value" : 1.35
+    },
+    {
+      "digits" : 0,
+      "function" : "decimal",
+      "locale" : "es_MX",
+      "text" : "10",
+      "value" : 9.995
+    },
+    {
+      "digits" : 1,
+      "function" : "decimal",
+      "locale" : "es_MX",
+      "text" : "10.0",
+      "value" : 9.995
+    },
+    {
+      "digits" : 2,
+      "function" : "decimal",
+      "locale" : "es_MX",
+      "text" : "10.00",
+      "value" : 9.995
+    },
+    {
+      "digits" : 1,
+      "function" : "decimalMaximumFractionDigits",
+      "locale" : "es_MX",
+      "text" : "10",
+      "value" : 9.995
+    },
+    {
+      "digits" : 1,
+      "function" : "percent",
+      "locale" : "es_MX",
+      "text" : "10.0%",
+      "value" : 9.995
+    },
+    {
+      "digits" : 0,
+      "function" : "percentFraction",
+      "locale" : "es_MX",
+      "text" : "999%",
+      "value" : 9.995
+    },
+    {
+      "digits" : 0,
+      "function" : "decimal",
+      "locale" : "es_MX",
+      "text" : "12",
+      "value" : 12.5
+    },
+    {
+      "digits" : 1,
+      "function" : "decimal",
+      "locale" : "es_MX",
+      "text" : "12.5",
+      "value" : 12.5
+    },
+    {
+      "digits" : 2,
+      "function" : "decimal",
+      "locale" : "es_MX",
+      "text" : "12.50",
+      "value" : 12.5
+    },
+    {
+      "digits" : 1,
+      "function" : "decimalMaximumFractionDigits",
+      "locale" : "es_MX",
+      "text" : "12.5",
+      "value" : 12.5
+    },
+    {
+      "digits" : 1,
+      "function" : "percent",
+      "locale" : "es_MX",
+      "text" : "12.5%",
+      "value" : 12.5
+    },
+    {
+      "digits" : 0,
+      "function" : "percentFraction",
+      "locale" : "es_MX",
+      "text" : "1,250%",
+      "value" : 12.5
+    },
+    {
+      "digits" : 0,
+      "function" : "decimal",
+      "locale" : "es_MX",
+      "text" : "100",
+      "value" : 99.95
+    },
+    {
+      "digits" : 1,
+      "function" : "decimal",
+      "locale" : "es_MX",
+      "text" : "100.0",
+      "value" : 99.95
+    },
+    {
+      "digits" : 2,
+      "function" : "decimal",
+      "locale" : "es_MX",
+      "text" : "99.95",
+      "value" : 99.95
+    },
+    {
+      "digits" : 1,
+      "function" : "decimalMaximumFractionDigits",
+      "locale" : "es_MX",
+      "text" : "100",
+      "value" : 99.95
+    },
+    {
+      "digits" : 1,
+      "function" : "percent",
+      "locale" : "es_MX",
+      "text" : "100.0%",
+      "value" : 99.95
+    },
+    {
+      "digits" : 0,
+      "function" : "percentFraction",
+      "locale" : "es_MX",
+      "text" : "9,995%",
+      "value" : 99.95
+    },
+    {
+      "digits" : 0,
+      "function" : "decimal",
+      "locale" : "es_MX",
+      "text" : "120",
+      "value" : 120
+    },
+    {
+      "digits" : 1,
+      "function" : "decimal",
+      "locale" : "es_MX",
+      "text" : "120.0",
+      "value" : 120
+    },
+    {
+      "digits" : 2,
+      "function" : "decimal",
+      "locale" : "es_MX",
+      "text" : "120.00",
+      "value" : 120
+    },
+    {
+      "digits" : 1,
+      "function" : "decimalMaximumFractionDigits",
+      "locale" : "es_MX",
+      "text" : "120",
+      "value" : 120
+    },
+    {
+      "digits" : 1,
+      "function" : "percent",
+      "locale" : "es_MX",
+      "text" : "120.0%",
+      "value" : 120
+    },
+    {
+      "digits" : 0,
+      "function" : "percentFraction",
+      "locale" : "es_MX",
+      "text" : "12,000%",
+      "value" : 120
+    },
+    {
+      "digits" : 0,
+      "function" : "decimal",
+      "locale" : "es_MX",
+      "text" : "999",
+      "value" : 999
+    },
+    {
+      "digits" : 1,
+      "function" : "decimal",
+      "locale" : "es_MX",
+      "text" : "999.0",
+      "value" : 999
+    },
+    {
+      "digits" : 2,
+      "function" : "decimal",
+      "locale" : "es_MX",
+      "text" : "999.00",
+      "value" : 999
+    },
+    {
+      "digits" : 1,
+      "function" : "decimalMaximumFractionDigits",
+      "locale" : "es_MX",
+      "text" : "999",
+      "value" : 999
+    },
+    {
+      "digits" : 1,
+      "function" : "percent",
+      "locale" : "es_MX",
+      "text" : "999.0%",
+      "value" : 999
+    },
+    {
+      "digits" : 0,
+      "function" : "percentFraction",
+      "locale" : "es_MX",
+      "text" : "99,900%",
+      "value" : 999
+    },
+    {
+      "digits" : 0,
+      "function" : "decimal",
+      "locale" : "es_MX",
+      "text" : "1,234",
+      "value" : 1234
+    },
+    {
+      "digits" : 1,
+      "function" : "decimal",
+      "locale" : "es_MX",
+      "text" : "1,234.0",
+      "value" : 1234
+    },
+    {
+      "digits" : 2,
+      "function" : "decimal",
+      "locale" : "es_MX",
+      "text" : "1,234.00",
+      "value" : 1234
+    },
+    {
+      "digits" : 1,
+      "function" : "decimalMaximumFractionDigits",
+      "locale" : "es_MX",
+      "text" : "1,234",
+      "value" : 1234
+    },
+    {
+      "digits" : 1,
+      "function" : "percent",
+      "locale" : "es_MX",
+      "text" : "1,234.0%",
+      "value" : 1234
+    },
+    {
+      "digits" : 0,
+      "function" : "percentFraction",
+      "locale" : "es_MX",
+      "text" : "123,400%",
+      "value" : 1234
+    },
+    {
+      "digits" : 0,
+      "function" : "decimal",
+      "locale" : "es_MX",
+      "text" : "1,234",
+      "value" : 1234.5
+    },
+    {
+      "digits" : 1,
+      "function" : "decimal",
+      "locale" : "es_MX",
+      "text" : "1,234.5",
+      "value" : 1234.5
+    },
+    {
+      "digits" : 2,
+      "function" : "decimal",
+      "locale" : "es_MX",
+      "text" : "1,234.50",
+      "value" : 1234.5
+    },
+    {
+      "digits" : 1,
+      "function" : "decimalMaximumFractionDigits",
+      "locale" : "es_MX",
+      "text" : "1,234.5",
+      "value" : 1234.5
+    },
+    {
+      "digits" : 1,
+      "function" : "percent",
+      "locale" : "es_MX",
+      "text" : "1,234.5%",
+      "value" : 1234.5
+    },
+    {
+      "digits" : 0,
+      "function" : "percentFraction",
+      "locale" : "es_MX",
+      "text" : "123,450%",
+      "value" : 1234.5
+    },
+    {
+      "digits" : 0,
+      "function" : "decimal",
+      "locale" : "es_MX",
+      "text" : "12,346",
+      "value" : 12345.678
+    },
+    {
+      "digits" : 1,
+      "function" : "decimal",
+      "locale" : "es_MX",
+      "text" : "12,345.7",
+      "value" : 12345.678
+    },
+    {
+      "digits" : 2,
+      "function" : "decimal",
+      "locale" : "es_MX",
+      "text" : "12,345.68",
+      "value" : 12345.678
+    },
+    {
+      "digits" : 1,
+      "function" : "decimalMaximumFractionDigits",
+      "locale" : "es_MX",
+      "text" : "12,345.7",
+      "value" : 12345.678
+    },
+    {
+      "digits" : 1,
+      "function" : "percent",
+      "locale" : "es_MX",
+      "text" : "12,345.7%",
+      "value" : 12345.678
+    },
+    {
+      "digits" : 0,
+      "function" : "percentFraction",
+      "locale" : "es_MX",
+      "text" : "1,234,568%",
+      "value" : 12345.678
+    },
+    {
+      "digits" : 0,
+      "function" : "decimal",
+      "locale" : "es_MX",
+      "text" : "1,234,568",
+      "value" : 1234567.891
+    },
+    {
+      "digits" : 1,
+      "function" : "decimal",
+      "locale" : "es_MX",
+      "text" : "1,234,567.9",
+      "value" : 1234567.891
+    },
+    {
+      "digits" : 2,
+      "function" : "decimal",
+      "locale" : "es_MX",
+      "text" : "1,234,567.89",
+      "value" : 1234567.891
+    },
+    {
+      "digits" : 1,
+      "function" : "decimalMaximumFractionDigits",
+      "locale" : "es_MX",
+      "text" : "1,234,567.9",
+      "value" : 1234567.891
+    },
+    {
+      "digits" : 1,
+      "function" : "percent",
+      "locale" : "es_MX",
+      "text" : "1,234,567.9%",
+      "value" : 1234567.891
+    },
+    {
+      "digits" : 0,
+      "function" : "percentFraction",
+      "locale" : "es_MX",
+      "text" : "123,456,789%",
+      "value" : 1234567.891
+    },
+    {
+      "digits" : 0,
+      "function" : "decimal",
+      "locale" : "es_MX",
+      "text" : "-0",
+      "value" : -0.4
+    },
+    {
+      "digits" : 1,
+      "function" : "decimal",
+      "locale" : "es_MX",
+      "text" : "-0.4",
+      "value" : -0.4
+    },
+    {
+      "digits" : 2,
+      "function" : "decimal",
+      "locale" : "es_MX",
+      "text" : "-0.40",
+      "value" : -0.4
+    },
+    {
+      "digits" : 1,
+      "function" : "decimalMaximumFractionDigits",
+      "locale" : "es_MX",
+      "text" : "-0.4",
+      "value" : -0.4
+    },
+    {
+      "digits" : 1,
+      "function" : "percent",
+      "locale" : "es_MX",
+      "text" : "-0.4%",
+      "value" : -0.4
+    },
+    {
+      "digits" : 0,
+      "function" : "percentFraction",
+      "locale" : "es_MX",
+      "text" : "-40%",
+      "value" : -0.4
+    },
+    {
+      "digits" : 0,
+      "function" : "decimal",
+      "locale" : "es_MX",
+      "text" : "-7",
+      "value" : -7.25
+    },
+    {
+      "digits" : 1,
+      "function" : "decimal",
+      "locale" : "es_MX",
+      "text" : "-7.2",
+      "value" : -7.25
+    },
+    {
+      "digits" : 2,
+      "function" : "decimal",
+      "locale" : "es_MX",
+      "text" : "-7.25",
+      "value" : -7.25
+    },
+    {
+      "digits" : 1,
+      "function" : "decimalMaximumFractionDigits",
+      "locale" : "es_MX",
+      "text" : "-7.2",
+      "value" : -7.25
+    },
+    {
+      "digits" : 1,
+      "function" : "percent",
+      "locale" : "es_MX",
+      "text" : "-7.2%",
+      "value" : -7.25
+    },
+    {
+      "digits" : 0,
+      "function" : "percentFraction",
+      "locale" : "es_MX",
+      "text" : "-725%",
+      "value" : -7.25
+    },
+    {
+      "digits" : 0,
+      "function" : "decimal",
       "locale" : "fr_FR",
       "text" : "0",
       "value" : 0

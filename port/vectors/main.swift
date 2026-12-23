@@ -34,7 +34,7 @@ func write(_ milliseconds: Int64) -> String {
     return (try! JSONSerialization.jsonObject(with: data) as! [String: String])["date"]!
 }
 
-let locales = ["de_DE", "en_US", "en_GB", "es_ES", "fr_FR", "it_IT", "ko_KR", "nl_NL", "pl_PL", "ru_RU", "zh_CN"]
+let locales = ["de_DE", "en_US", "en_GB", "es_ES", "es_MX", "fr_FR", "it_IT", "ko_KR", "nl_NL", "pl_PL", "ru_RU", "zh_CN"]
 let values = [0, 0.5, 1, 1.25, 1.35, 9.995, 12.5, 99.95, 120, 999, 1234, 1234.5, 12345.678, 1_234_567.891, -0.4, -7.25]
 
 var numbers: [Number] = []

@@ -741,7 +741,7 @@ fun HLValueText(value: Double, unit: String, modifier: Modifier = Modifier) {
 
 ## Numbers and dates
 
-Everything a person reads goes through `LocaleFormats`: `HLNumberFormat` for numbers, a skeleton for dates (`dMMM`, `jm`), never a pattern such as `dd.MM.`. The JDK has its own language data and writes "1.234" where iOS and Android write "1234" in Spanish. `IcuFormats` uses Android's ICU and is active in the app and in every capture. `port/vectors` holds more than a thousand numbers in eleven languages, computed by the Swift code; `IcuFormatsTest` compares.
+Everything a person reads goes through `LocaleFormats`: `HLNumberFormat` for numbers, a skeleton for dates (`dMMM`, `jm`), never a pattern such as `dd.MM.`. The language decides more than the separator: Spanish, Italian and Polish write "1234" but "12.345", Mexican Spanish writes "1,234". `java.text` and Android's older `NumberFormat` get that wrong. `IcuFormats` uses ICU's `NumberFormatter`, as iOS does, and is active in the app and in every capture. `port/vectors` holds more than a thousand numbers in eleven languages, computed by the Swift code; `IcuFormatsTest` compares.
 
 A date for the server is `iso8601(instant)`: whole seconds, as `JSONEncoder` writes them. `Instant.toString()` adds the milliseconds.
 

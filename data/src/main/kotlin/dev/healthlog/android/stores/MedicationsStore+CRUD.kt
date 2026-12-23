@@ -1,0 +1,308 @@
+package dev.healthlog.android.stores
+
+import dev.healthlog.android.cache.CacheKey
+import dev.healthlog.android.models.InjectionSite
+import dev.healthlog.android.models.IntakeStatus
+import dev.healthlog.android.models.Medication
+import dev.healthlog.android.models.MedicationIntake
+import dev.healthlog.android.models.carryingCategoryLabel
+import dev.healthlog.android.models.endingCourse
+import dev.healthlog.android.models.offersCourseStart
+import dev.healthlog.android.models.serverEndsCourseNow
+import dev.healthlog.android.repositories.MedicationAlreadyTaken
+import dev.healthlog.android.repositories.MedicationsRepository
+import dev.healthlog.android.repositories.endCourse
+import dev.healthlog.android.repositories.listLayout
+import dev.healthlog.android.repositories.recordFromReminderReturningReceipt
+import dev.healthlog.android.repositories.startCourse
+import dev.healthlog.android.services.AuthenticatedSessionLease
+import dev.healthlog.android.services.IdempotencyKey
+import dev.healthlog.android.stores.MedicationsStore.SynthesizedMarkReceipt
+import dev.healthlog.android.stores.MedicationsStore.WriteOutcome
+import dev.healthlog.android.util.HLClock
+import dev.healthlog.android.util.HLError
+import dev.healthlog.android.util.ProfileDay
+import dev.healthlog.android.util.Task
+import dev.healthlog.android.util.localized
+import dev.healthlog.android.util.tryOrNull
+import java.time.Instant
+import java.util.UUID
+import kotlinx.coroutines.CancellationException
+
+private val canceled = WriteOutcome.Failed(HLError.Canceled)
+
+/** Everything that counts doses of a plan. */
+private val MedicationsStore.planSiblingKeys: List<CacheKey>
+    get() = listOf(dashboardSummaryKey, CacheKey.HealthScore, CacheKey.MedicationsCompliance(days = MedicationsStore.complianceDaysWindow))
+
+/** The new medication joins the list with the id the server gave it. */
+suspend fun MedicationsStore.create(body: MedicationsRepository.MedicationCreate): WriteOutcome {
+    val sessionLease = captureAuthenticatedSessionLease() ?: return canceled
+    return write(sessionLease) {
+        val created = repo.create(body)
+        sessionLease.requireCurrent()
+        bumpMutationGeneration()
+        medications = listOf(created) + medications
+    }
+}
+
+/** Until the server answered, the page keeps the old values. */
+suspend fun MedicationsStore.update(id: String, patch: MedicationsRepository.MedicationPatch): WriteOutcome {
+    val sessionLease = captureAuthenticatedSessionLease() ?: return canceled
+    return write(sessionLease) {
+        val updated = repo.update(id, patch)
+        sessionLease.requireCurrent()
+        bumpMutationGeneration()
+        medications = if (medications.any { it.id == id }) medications.map { if (it.id == id) updated else it } else medications + updated
+    }
+}
+
+private suspend fun MedicationsStore.write(sessionLease: AuthenticatedSessionLease, change: suspend () -> Unit): WriteOutcome = try {
+    change()
+    swr?.let {
+        it.writeThrough(CacheKey.MedicationsList, medications)
+        sessionLease.requireCurrent()
+        it.invalidate(planSiblingKeys)
+        sessionLease.requireCurrent()
+    }
+    reconcileSpeziSchedulerIfAvailable()
+    WriteOutcome.Success
+} catch (cancellation: CancellationException) {
+    throw cancellation
+} catch (failure: Exception) {
+    if (!authenticatedEffectIsCurrent(sessionLease)) {
+        canceled
+    } else {
+        val err = failure.asHLError()
+        error = err
+        if (err.shouldPersistToOutbox) WriteOutcome.Queued else WriteOutcome.Failed(err)
+    }
+}
+
+/** To the archive at once. A refusal brings it back, and until then it can be undone. */
+suspend fun MedicationsStore.archive(id: String, now: Instant = HLClock.now()): WriteOutcome {
+    val sessionLease = captureAuthenticatedSessionLease() ?: return canceled
+    val original = medications.firstOrNull { it.id == id } ?: return WriteOutcome.Failed(HLError.Unknown("Medication not found"))
+    bumpMutationGeneration()
+    medications = medications.map { if (it.id == id) archiving(original, at = now) else it }
+    swr?.let {
+        it.writeThrough(CacheKey.MedicationsList, medications)
+        if (!authenticatedEffectIsCurrent(sessionLease)) return canceled
+        it.invalidate(planSiblingKeys)
+        if (!authenticatedEffectIsCurrent(sessionLease)) return canceled
+    }
+    reconcileSpeziSchedulerIfAvailable()
+    undoCoordinator?.enqueue(message = localized("undo.medication.archived")) {
+        if (sessionLease.isCurrent()) unarchive(id)
+    }
+    return try {
+        repo.delete(id)
+        sessionLease.requireCurrent()
+        WriteOutcome.Success
+    } catch (cancellation: CancellationException) {
+        throw cancellation
+    } catch (failure: Exception) {
+        if (!authenticatedEffectIsCurrent(sessionLease)) return canceled
+        val err = failure.asHLError()
+        error = err
+        if (err.shouldPersistToOutbox) return WriteOutcome.Queued
+        medications = medications.map { if (it.id == id) original else it }
+        swr?.let {
+            it.writeThrough(CacheKey.MedicationsList, medications)
+            if (!authenticatedEffectIsCurrent(sessionLease)) return canceled
+        }
+        reconcileSpeziSchedulerIfAvailable()
+        undoCoordinator?.dismiss(reason = UndoCoordinator.DismissReason.cancelled)
+        WriteOutcome.Failed(err)
+    }
+}
+
+suspend fun MedicationsStore.unarchive(id: String): WriteOutcome = update(id, MedicationsRepository.MedicationPatch(active = true))
+
+/** Days in a pause count for nothing. */
+suspend fun MedicationsStore.pauseMedication(id: String): WriteOutcome = update(id, MedicationsRepository.MedicationPatch(active = false))
+
+suspend fun MedicationsStore.reactivateMedication(id: String): WriteOutcome =
+    update(id, MedicationsRepository.MedicationPatch(active = true))
+
+/** The course ends now where the server can do that, else with the day. */
+suspend fun MedicationsStore.endMedication(id: String, on: Instant = HLClock.now()): WriteOutcome {
+    if (medications.firstOrNull { it.id == id }?.serverEndsCourseNow != true) {
+        return update(id, MedicationsRepository.MedicationPatch(endsOn = ProfileDay.key(on, profileTimeZone)))
+    }
+    val sessionLease = captureAuthenticatedSessionLease() ?: return canceled
+    val result = try {
+        repo.endCourse(medicationID = id).also { sessionLease.requireCurrent() }
+    } catch (cancellation: CancellationException) {
+        throw cancellation
+    } catch (failure: Exception) {
+        if (!authenticatedEffectIsCurrent(sessionLease)) return canceled
+        if (failure is HLError.Server && failure.status == 409) {
+            // Ended elsewhere.
+            load(force = true)
+            return if (authenticatedEffectIsCurrent(sessionLease)) WriteOutcome.Success else canceled
+        }
+        // Never queued: sent later it would end at another moment.
+        val wrapped = failure.asHLError()
+        error = wrapped
+        return WriteOutcome.Failed(wrapped)
+    }
+    bumpMutationGeneration()
+    medications = medications.map { if (it.id == id) it.endingCourse(result, now = on) else it }
+    reconcileSpeziSchedulerIfAvailable()
+    val swr = swr ?: return WriteOutcome.Success
+    swr.writeThrough(CacheKey.MedicationsList, medications)
+    if (!authenticatedEffectIsCurrent(sessionLease)) return canceled
+    swr.invalidate(listOf(todayIntakesKey) + planSiblingKeys)
+    return if (authenticatedEffectIsCurrent(sessionLease)) WriteOutcome.Success else canceled
+}
+
+/** A new course from today, only where the server offers one. */
+suspend fun MedicationsStore.startCourse(id: String, on: Instant = HLClock.now()): WriteOutcome {
+    if (medications.firstOrNull { it.id == id }?.offersCourseStart != true) return canceled
+    val sessionLease = captureAuthenticatedSessionLease() ?: return canceled
+    try {
+        repo.startCourse(medicationID = id, startsOn = ProfileDay.key(on, profileTimeZone))
+        sessionLease.requireCurrent()
+    } catch (cancellation: CancellationException) {
+        throw cancellation
+    } catch (failure: Exception) {
+        if (!authenticatedEffectIsCurrent(sessionLease)) return canceled
+        val wrapped = failure.asHLError()
+        error = wrapped
+        return WriteOutcome.Failed(wrapped)
+    }
+    load(force = true)
+    return if (authenticatedEffectIsCurrent(sessionLease)) WriteOutcome.Success else canceled
+}
+
+/** The saved order. Without one the list stands as the server sent it. */
+internal suspend fun MedicationsStore.fetchListLayout(sessionLease: AuthenticatedSessionLease) {
+    val layout = tryOrNull { repo.listLayout() } ?: return
+    if (authenticatedEffectIsCurrent(sessionLease)) listLayout = layout
+}
+
+/** As Swift builds it: what is not named here is gone until the server answers. */
+private fun archiving(medication: Medication, at: Instant): Medication = Medication(
+    id = medication.id,
+    name = medication.name,
+    dose = medication.dose,
+    treatmentClass = medication.treatmentClass,
+    category = medication.category,
+    dosesPerUnit = medication.dosesPerUnit,
+    schedule = medication.schedule,
+    lastTakenAt = medication.lastTakenAt,
+    todayEventCount = medication.todayEventCount,
+    notificationsEnabled = medication.notificationsEnabled,
+    active = false,
+    archivedAt = at,
+    trackIntake = medication.trackIntake,
+    recordedSchedule = medication.recordedSchedule,
+).carryingCategoryLabel(medication.categoryLabel)
+
+suspend fun MedicationsStore.mark(intake: String, status: IntakeStatus) {
+    markIntakeQuick(intakeId = intake, status = status)
+}
+
+// MARK: - A dose without a row of the server
+
+internal suspend fun MedicationsStore.markSynthesizedPlaceholderWithOutcome(
+    intakeId: String,
+    status: IntakeStatus,
+    now: Instant,
+    injectionSite: InjectionSite? = null,
+): WriteOutcome = markSynthesizedPlaceholderReturningReceipt(intakeId, status, now, injectionSite).outcome
+
+/** With the id of the row the server made, or of the write that waits. */
+internal suspend fun MedicationsStore.markSynthesizedPlaceholderReturningReceipt(
+    intakeId: String,
+    status: IntakeStatus,
+    now: Instant,
+    injectionSite: InjectionSite? = null,
+): SynthesizedMarkReceipt {
+    val sessionLease = captureAuthenticatedSessionLease() ?: return SynthesizedMarkReceipt(canceled)
+    // A row a fresh answer has replaced between the drawing and the tap: nothing to do.
+    val parsed = MedicationsStore.parseSynthesizedPlaceholderID(intakeId) ?: return SynthesizedMarkReceipt(WriteOutcome.Success)
+    // The first tap does the work.
+    if (!beginMark(intakeId)) return SynthesizedMarkReceipt(WriteOutcome.Success)
+    val resolvedTakenAt = if (status == IntakeStatus.taken) minOf(parsed.scheduledAt, now) else null
+    val operationID = UUID.randomUUID()
+    val idempotencyKey = IdempotencyKey()
+    try {
+        appendOrReplaceOptimisticSynth(
+            MedicationIntake(
+                id = intakeId,
+                medicationId = parsed.medicationId,
+                scheduledAt = parsed.scheduledAt,
+                takenAt = resolvedTakenAt,
+                status = status,
+            ),
+        )
+        val written = repo.recordFromReminderReturningReceipt(
+            medicationId = parsed.medicationId,
+            scheduledFor = parsed.scheduledAt,
+            status = status,
+            takenAt = resolvedTakenAt ?: now,
+            injectionSite = injectionSite,
+            operationID = operationID,
+            idempotencyKey = idempotencyKey,
+        )
+        sessionLease.requireCurrent()
+        invalidateAfterSynthMark(sessionLease)
+        sessionLease.requireCurrent()
+        complianceRefreshTask?.cancel()
+        complianceRefreshTask = Task { refreshCardComplianceSnapshot(parsed.medicationId, sessionLease) }
+        return SynthesizedMarkReceipt(
+            outcome = WriteOutcome.Success,
+            serverEventID = written?.rowID,
+            idempotencyKey = idempotencyKey.raw,
+            syncVersion = written?.syncVersion,
+        )
+    } catch (already: MedicationAlreadyTaken) {
+        // Taken elsewhere. Nothing was written, so there is nothing to undo.
+        if (!authenticatedEffectIsCurrent(sessionLease)) return SynthesizedMarkReceipt(canceled)
+        removeOptimisticSynth(intakeId)
+        error = already.notice
+        invalidateAfterSynthMark(sessionLease)
+        return SynthesizedMarkReceipt(WriteOutcome.Failed(already.notice))
+    } catch (cancellation: CancellationException) {
+        throw cancellation
+    } catch (failure: Exception) {
+        if (!authenticatedEffectIsCurrent(sessionLease)) return SynthesizedMarkReceipt(canceled)
+        val err = failure.asHLError()
+        error = err
+        if (err.shouldPersistToOutbox) {
+            // The outbox sends it. The row it makes carries this key.
+            return SynthesizedMarkReceipt(WriteOutcome.Queued, queuedOperationID = operationID, idempotencyKey = idempotencyKey.raw)
+        }
+        removeOptimisticSynth(intakeId)
+        return SynthesizedMarkReceipt(WriteOutcome.Failed(err))
+    } finally {
+        endMark(intakeId)
+    }
+}
+
+private fun MedicationsStore.appendOrReplaceOptimisticSynth(intake: MedicationIntake) {
+    bumpMutationGeneration()
+    todayIntakes = if (todayIntakes.any { it.id == intake.id }) {
+        todayIntakes.map { if (it.id == intake.id) intake else it }
+    } else {
+        todayIntakes + intake
+    }
+    onIntakesDidChange?.invoke()
+}
+
+/** The open dose shows again. */
+internal fun MedicationsStore.removeOptimisticSynth(id: String) {
+    bumpMutationGeneration()
+    todayIntakes = todayIntakes.filter { it.id != id }
+    onIntakesDidChange?.invoke()
+}
+
+internal suspend fun MedicationsStore.invalidateAfterSynthMark(sessionLease: AuthenticatedSessionLease) {
+    val swr = swr ?: return
+    if (!authenticatedEffectIsCurrent(sessionLease)) return
+    swr.invalidate(listOf(todayIntakesKey) + intakeSiblingKeys)
+}
+
+// omitted: setListOrder: changing the order comes with the page that does

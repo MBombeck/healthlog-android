@@ -1,0 +1,452 @@
+package dev.healthlog.android.repositories
+
+import dev.healthlog.android.cache.MutationKind
+import dev.healthlog.android.cache.SWRCoordinator
+import dev.healthlog.android.models.ComplianceDay
+import dev.healthlog.android.models.Glp1DetailsDTO
+import dev.healthlog.android.models.InjectionSite
+import dev.healthlog.android.models.IntakeStatus
+import dev.healthlog.android.models.Medication
+import dev.healthlog.android.models.MedicationDoseHistoryEnvelope
+import dev.healthlog.android.models.MedicationIntake
+import dev.healthlog.android.models.MedicationIntakeWireDTO
+import dev.healthlog.android.models.MedicationScheduleDTO
+import dev.healthlog.android.models.MedicationWireDTO
+import dev.healthlog.android.models.PaginatedIntakeEnvelope
+import dev.healthlog.android.models.toDomain
+import dev.healthlog.android.services.APIClientProtocol
+import dev.healthlog.android.services.APIRequest
+import dev.healthlog.android.services.EmptyResponse
+import dev.healthlog.android.services.HTTPMethod
+import dev.healthlog.android.services.IdempotencyKey
+import dev.healthlog.android.util.HLClock
+import dev.healthlog.android.util.HandWrittenCodable
+import dev.healthlog.android.util.KeyedDecodingContainer
+import dev.healthlog.android.util.KeyedEncodingContainer
+import dev.healthlog.android.util.UserDefaults
+import dev.healthlog.android.util.WireDate
+import dev.healthlog.android.util.addingTimeInterval
+import dev.healthlog.android.util.iso8601
+import dev.healthlog.android.widgetshared.ResolvedDoseLedger
+import java.time.Instant
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import kotlinx.serialization.Serializable
+
+/** Everything about medications and doses on the server. Writes go through the outbox. An actor in Swift. */
+class MedicationsRepository(
+    internal val api: APIClientProtocol,
+    internal val outbox: OutboxQueue,
+    /** Told when a write that waited has landed. */
+    internal val swr: SWRCoordinator? = null,
+    /** Every dose recorded here is noted in it, so each surface sees it at once. */
+    internal val ownDoseLedger: ResolvedDoseLedger = ResolvedDoseLedger(url = null),
+    /** What the server said it can do. */
+    internal val capabilityDefaults: UserDefaults = UserDefaults.standard,
+    dispatcher: CoroutineDispatcher = Dispatchers.Default,
+) {
+    internal val isolation = dispatcher.limitedParallelism(1)
+
+    /** The last list of today with its `ETag`. */
+    internal var todayRead = TodayReadMemory()
+
+    private suspend fun invalidateAfterIntakeReplay() {
+        swr?.invalidate(MutationKind.MedicationIntakeChange.affectedKeys)
+    }
+
+    private suspend fun invalidateAfterMedicationReplay() {
+        swr?.invalidate(MutationKind.MedicationChange.affectedKeys)
+    }
+
+    suspend fun list(): List<Medication> =
+        api.send(APIRequest.get<List<MedicationWireDTO>>("/api/medications")).map { it.toDomain() }
+
+    suspend fun todayIntakes(): List<MedicationIntake> = readTodayIntakes()
+
+    suspend fun compliance(days: Int = 28): List<ComplianceDay> =
+        api.send(APIRequest.get<List<ComplianceDay>>("/api/medications/intake", query = listOf("scope" to "compliance", "days" to "$days")))
+
+    suspend fun glp1Details(medicationID: String): Glp1DetailsDTO =
+        api.send(APIRequest.get<Glp1DetailsDTO>("/api/medications/$medicationID/glp1"))
+
+    /** One page of the history, the newest first. */
+    suspend fun intakeHistory(medicationID: String, limit: Int = 20, offset: Int = 0): PaginatedIntakeEnvelope = api.send(
+        APIRequest.get<PaginatedIntakeEnvelope>(
+            "/api/medications/$medicationID/intake",
+            query = listOf("limit" to "$limit", "offset" to "$offset", "sortBy" to "scheduledFor", "sortDir" to "desc"),
+        ),
+    )
+
+    /** Every planned dose and what became of it. The percentage of the server is counted from the same rows. */
+    suspend fun doseHistory(
+        medicationID: String,
+        from: Instant? = null,
+        to: Instant? = null,
+        now: Instant = HLClock.now(),
+    ): MedicationDoseHistoryEnvelope {
+        val resolvedTo = to ?: now
+        val resolvedFrom = from ?: resolvedTo.addingTimeInterval(-doseHistoryMaxWindowDays.toDouble() * 24 * 60 * 60)
+        return api.send(
+            APIRequest.get<MedicationDoseHistoryEnvelope>(
+                "/api/medications/$medicationID/dose-history",
+                query = listOf("from" to iso8601(resolvedFrom), "to" to iso8601(resolvedTo)),
+            ),
+        )
+    }
+
+    /** One key for the write, whether it goes out now, again, or from the outbox. */
+    suspend fun record(
+        intake: String,
+        status: IntakeStatus,
+        takenAt: Instant = HLClock.now(),
+        injectionSite: InjectionSite? = null,
+        idempotencyKey: IdempotencyKey = IdempotencyKey(),
+    ): MedicationIntake {
+        val body = IntakeUpdate(
+            intakeId = intake,
+            status = status.writableRawValue,
+            takenAt = takenAt,
+            // A site belongs to a dose that was taken.
+            injectionSite = if (status == IntakeStatus.taken) injectionSite?.serverRawValue else null,
+            snoozedUntil = if (status == IntakeStatus.snoozed) takenAt.addingTimeInterval(MedicationSnooze.interval) else null,
+        )
+        val op = OutboxQueue.Operation(
+            kind = OutboxKind.takeMedication, payload = OutboxQueue.Payloads.encode(body), idempotencyKey = idempotencyKey.raw,
+        )
+        return outbox.writeAhead(op) { postIntake(body, idempotencyKey) }
+    }
+
+    suspend fun replay(body: IntakeUpdate, idempotencyKey: String): MedicationIntake =
+        postIntake(body, IdempotencyKey(idempotencyKey)).also { invalidateAfterIntakeReplay() }
+
+    private suspend fun postIntake(body: IntakeUpdate, idempotencyKey: IdempotencyKey): MedicationIntake {
+        val wire = api.send(
+            APIRequest.post<MedicationIntakeWireDTO, _>("/api/medications/intake", body, idempotencyKey = idempotencyKey),
+        )
+        wire.alreadyTakenError?.let { throw it }
+        return wire.toDomain()
+    }
+
+    // MARK: - Medication CRUD
+
+    suspend fun create(body: MedicationCreate): Medication {
+        val idempotencyKey = IdempotencyKey()
+        val payload = OutboxQueue.Payloads.encode(OutboxQueue.Payloads.CreateMedication(body))
+        val op = OutboxQueue.Operation(kind = OutboxKind.createMedication, payload = payload, idempotencyKey = idempotencyKey.raw)
+        return outbox.writeAhead(op) { postMedication(body, idempotencyKey) }
+    }
+
+    suspend fun replayCreate(body: MedicationCreate, idempotencyKey: String): Medication =
+        postMedication(body, IdempotencyKey(idempotencyKey)).also { invalidateAfterMedicationReplay() }
+
+    suspend fun update(id: String, patch: MedicationPatch): Medication {
+        val idempotencyKey = IdempotencyKey()
+        val payload = OutboxQueue.Payloads.encode(OutboxQueue.Payloads.UpdateMedication(id, patch))
+        val op = OutboxQueue.Operation(kind = OutboxKind.updateMedication, payload = payload, idempotencyKey = idempotencyKey.raw)
+        return outbox.writeAhead(op) { putMedication(id, patch, idempotencyKey) }
+    }
+
+    suspend fun replayUpdate(id: String, patch: MedicationPatch, idempotencyKey: String): Medication =
+        putMedication(id, patch, IdempotencyKey(idempotencyKey)).also { invalidateAfterMedicationReplay() }
+
+    suspend fun delete(id: String) {
+        val idempotencyKey = IdempotencyKey()
+        val payload = OutboxQueue.Payloads.encode(OutboxQueue.Payloads.DeleteMedication(id))
+        val op = OutboxQueue.Operation(kind = OutboxKind.deleteMedication, payload = payload, idempotencyKey = idempotencyKey.raw)
+        outbox.writeAhead(op) { deleteMedication(id, idempotencyKey) }
+    }
+
+    suspend fun replayDelete(id: String, idempotencyKey: String) {
+        deleteMedication(id, IdempotencyKey(idempotencyKey))
+        invalidateAfterMedicationReplay()
+    }
+
+    // MARK: - Intake retro-mutate
+
+    /** Puts a recorded dose right: its time, taken or skipped, its slot, its site. */
+    suspend fun updateIntake(medicationId: String, eventId: String, patch: IntakePatch): MedicationIntake {
+        val idempotencyKey = IdempotencyKey()
+        val payload = OutboxQueue.Payloads.encode(OutboxQueue.Payloads.UpdateIntake(medicationId, eventId, patch))
+        val op = OutboxQueue.Operation(kind = OutboxKind.updateIntake, payload = payload, idempotencyKey = idempotencyKey.raw)
+        return outbox.writeAhead(op) { putIntake(medicationId, eventId, patch, idempotencyKey) }
+    }
+
+    suspend fun replayUpdateIntake(medicationId: String, eventId: String, patch: IntakePatch, idempotencyKey: String): MedicationIntake =
+        putIntake(medicationId, eventId, patch, IdempotencyKey(idempotencyKey)).also { invalidateAfterIntakeReplay() }
+
+    /** [expected] is the row the person saw. The server deletes no other one. */
+    suspend fun deleteIntake(medicationId: String, eventId: String, expected: IntakeUndoPrecondition? = null) {
+        val idempotencyKey = IdempotencyKey()
+        val payload = OutboxQueue.Payloads.encode(
+            OutboxQueue.Payloads.DeleteIntake(medicationId, eventId, expected?.syncVersion, expected?.idempotencyKey),
+        )
+        val op = OutboxQueue.Operation(kind = OutboxKind.deleteIntake, payload = payload, idempotencyKey = idempotencyKey.raw)
+        outbox.writeAhead(op) { deleteIntakeRequest(medicationId, eventId, expected, idempotencyKey) }
+    }
+
+    suspend fun replayDeleteIntake(medicationId: String, eventId: String, expected: IntakeUndoPrecondition? = null, idempotencyKey: String) {
+        deleteIntakeRequest(medicationId, eventId, expected, IdempotencyKey(idempotencyKey))
+        invalidateAfterIntakeReplay()
+    }
+
+    // MARK: - Private network primitives
+
+    private suspend fun postMedication(body: MedicationCreate, idempotencyKey: IdempotencyKey): Medication =
+        api.send(APIRequest.post<MedicationWireDTO, _>("/api/medications", body, idempotencyKey = idempotencyKey)).toDomain()
+
+    private suspend fun putMedication(id: String, patch: MedicationPatch, idempotencyKey: IdempotencyKey): Medication =
+        api.send(APIRequest.put<MedicationWireDTO, _>("/api/medications/$id", patch, idempotencyKey = idempotencyKey)).toDomain()
+
+    private suspend fun deleteMedication(id: String, idempotencyKey: IdempotencyKey) {
+        api.send(APIRequest.delete<EmptyResponse>("/api/medications/$id", idempotencyKey = idempotencyKey))
+    }
+
+    private suspend fun putIntake(medicationId: String, eventId: String, patch: IntakePatch, idempotencyKey: IdempotencyKey): MedicationIntake =
+        api.send(
+            APIRequest.put<MedicationIntakeWireDTO, _>("/api/medications/$medicationId/intake/$eventId", patch, idempotencyKey = idempotencyKey),
+        ).toDomain()
+
+    private suspend fun deleteIntakeRequest(
+        medicationId: String,
+        eventId: String,
+        expected: IntakeUndoPrecondition?,
+        idempotencyKey: IdempotencyKey,
+    ) {
+        api.send(
+            APIRequest<EmptyResponse>(
+                method = HTTPMethod.delete,
+                path = "/api/medications/$medicationId/intake/$eventId",
+                query = expected?.queryItems(capabilities = capabilityDefaults).orEmpty(),
+                idempotencyKey = idempotencyKey,
+            ),
+        )
+    }
+
+    // MARK: - Wire bodies. Swift declares them in `MedicationsRepository+WireBodies.swift` and `+ReminderIntake.swift`.
+
+    /** `POST /api/medications/intake`. */
+    @Serializable
+    data class IntakeUpdate(
+        val intakeId: String,
+        val status: String,
+        val takenAt: WireDate,
+        val injectionSite: String? = null,
+        /** Only with `snoozed`. */
+        val snoozedUntil: WireDate? = null,
+    )
+
+    /** `POST /api/medications/{id}/intake`: a dose at any time, planned or not. */
+    @Serializable
+    data class MedicationIdIntakeBody(
+        val scheduledFor: WireDate? = null,
+        val takenAt: WireDate? = null,
+        val skipped: Boolean,
+        val idempotencyKey: String? = null,
+        val injectionSite: String? = null,
+        val doseTaken: String? = null,
+        /** Puts the dose on this slot. It has to be one of the medication. */
+        val forceSlotInstant: WireDate? = null,
+        /** On no slot. Never together with one. */
+        val extraDose: Boolean? = null,
+    )
+
+    /** `POST /api/medications`. */
+    @Serializable
+    data class MedicationCreate(
+        val name: String,
+        val dose: String,
+        val treatmentClass: String? = null,
+        val dosesPerUnit: Int? = null,
+        /** 1 to 100, or the part of a split pill. */
+        val unitsPerDose: Double? = null,
+        val category: String? = null,
+        val active: Boolean? = true,
+        val notificationsEnabled: Boolean? = null,
+        val schedules: List<MedicationScheduleDTO>? = null,
+        val oneShot: Boolean? = null,
+        /** `YYYY-MM-DD`. */
+        val startsOn: String? = null,
+        val endsOn: String? = null,
+        val deliveryForm: String? = null,
+        val liveActivityEnabled: Boolean? = null,
+        val criticalAlarmEnabled: Boolean? = null,
+        val trackInjectionSites: Boolean? = null,
+        /** An empty list allows all of them again. */
+        val allowedInjectionSites: List<String>? = null,
+        /** Together with [externalId], or neither. */
+        val externalSource: String? = null,
+        val externalId: String? = null,
+        val rxNormCode: String? = null,
+        val asNeeded: Boolean? = null,
+        /** Null is the default of the server: doses are tracked. */
+        val trackIntake: Boolean? = null,
+    )
+
+    /**
+     * `PUT /api/medications/{id}`. Only what is named changes. `schedules`
+     * replaces the whole plan, so it has to be complete.
+     */
+    @Serializable(with = MedicationPatch.Serializer::class)
+    data class MedicationPatch(
+        val name: String? = null,
+        val dose: String? = null,
+        val treatmentClass: String? = null,
+        val dosesPerUnit: Int? = null,
+        val unitsPerDose: Double? = null,
+        val category: String? = null,
+        val active: Boolean? = null,
+        val notificationsEnabled: Boolean? = null,
+        val schedules: List<MedicationScheduleDTO>? = null,
+        val oneShot: Boolean? = null,
+        val startsOn: String? = null,
+        val endsOn: String? = null,
+        val deliveryForm: String? = null,
+        val liveActivityEnabled: Boolean? = null,
+        val criticalAlarmEnabled: Boolean? = null,
+        val trackInjectionSites: Boolean? = null,
+        val allowedInjectionSites: List<String>? = null,
+        val asNeeded: Boolean? = null,
+        val trackIntake: Boolean? = null,
+        val autoMarkTaken: Boolean? = null,
+        /** An empty text removes it. */
+        val note: String? = null,
+        /** Null above keeps the stored value. These two send the null that clears it. */
+        val clearsEndsOn: Boolean = false,
+        val clearsDosesPerUnit: Boolean = false,
+    ) {
+        internal object Serializer : HandWrittenCodable<MedicationPatch>("MedicationPatch") {
+            override fun init(c: KeyedDecodingContainer) = MedicationPatch(
+                name = c.decodeIfPresent<String>("name"),
+                dose = c.decodeIfPresent<String>("dose"),
+                treatmentClass = c.decodeIfPresent<String>("treatmentClass"),
+                dosesPerUnit = c.decodeIfPresent<Int>("dosesPerUnit"),
+                unitsPerDose = c.decodeIfPresent<Double>("unitsPerDose"),
+                category = c.decodeIfPresent<String>("category"),
+                active = c.decodeIfPresent<Boolean>("active"),
+                notificationsEnabled = c.decodeIfPresent<Boolean>("notificationsEnabled"),
+                schedules = c.decodeIfPresent<List<MedicationScheduleDTO>>("schedules"),
+                oneShot = c.decodeIfPresent<Boolean>("oneShot"),
+                startsOn = c.decodeIfPresent<String>("startsOn"),
+                endsOn = c.decodeIfPresent<String>("endsOn"),
+                deliveryForm = c.decodeIfPresent<String>("deliveryForm"),
+                liveActivityEnabled = c.decodeIfPresent<Boolean>("liveActivityEnabled"),
+                criticalAlarmEnabled = c.decodeIfPresent<Boolean>("criticalAlarmEnabled"),
+                trackInjectionSites = c.decodeIfPresent<Boolean>("trackInjectionSites"),
+                allowedInjectionSites = c.decodeIfPresent<List<String>>("allowedInjectionSites"),
+                asNeeded = c.decodeIfPresent<Boolean>("asNeeded"),
+                trackIntake = c.decodeIfPresent<Boolean>("trackIntake"),
+                autoMarkTaken = c.decodeIfPresent<Boolean>("autoMarkTaken"),
+                note = c.decodeIfPresent<String>("note"),
+                clearsEndsOn = c.contains("endsOn") && c.decodeNil("endsOn"),
+                clearsDosesPerUnit = c.contains("dosesPerUnit") && c.decodeNil("dosesPerUnit"),
+            )
+
+            override fun encode(value: MedicationPatch, c: KeyedEncodingContainer) {
+                c.encodeIfPresent(value.name, "name")
+                c.encodeIfPresent(value.dose, "dose")
+                c.encodeIfPresent(value.treatmentClass, "treatmentClass")
+                if (value.clearsDosesPerUnit && value.dosesPerUnit == null) {
+                    c.encodeNil("dosesPerUnit")
+                } else {
+                    c.encodeIfPresent(value.dosesPerUnit, "dosesPerUnit")
+                }
+                c.encodeIfPresent(value.unitsPerDose, "unitsPerDose")
+                c.encodeIfPresent(value.category, "category")
+                c.encodeIfPresent(value.active, "active")
+                c.encodeIfPresent(value.notificationsEnabled, "notificationsEnabled")
+                c.encodeIfPresent(value.schedules, "schedules")
+                c.encodeIfPresent(value.oneShot, "oneShot")
+                c.encodeIfPresent(value.startsOn, "startsOn")
+                if (value.clearsEndsOn && value.endsOn == null) c.encodeNil("endsOn") else c.encodeIfPresent(value.endsOn, "endsOn")
+                c.encodeIfPresent(value.deliveryForm, "deliveryForm")
+                c.encodeIfPresent(value.liveActivityEnabled, "liveActivityEnabled")
+                c.encodeIfPresent(value.criticalAlarmEnabled, "criticalAlarmEnabled")
+                c.encodeIfPresent(value.trackInjectionSites, "trackInjectionSites")
+                c.encodeIfPresent(value.allowedInjectionSites, "allowedInjectionSites")
+                c.encodeIfPresent(value.asNeeded, "asNeeded")
+                c.encodeIfPresent(value.trackIntake, "trackIntake")
+                c.encodeIfPresent(value.autoMarkTaken, "autoMarkTaken")
+                c.encodeIfPresent(value.note, "note")
+            }
+        }
+    }
+
+    /** Leave it out, send null, send a value: three different wishes. */
+    sealed interface PatchField<out Value> {
+        data object Absent : PatchField<Nothing>
+        data object Null : PatchField<Nothing>
+        data class Value<out T>(val value: T) : PatchField<T>
+    }
+
+    /** `PUT /api/medications/{id}/intake/{eventId}`. */
+    @Serializable(with = IntakePatch.Serializer::class)
+    data class IntakePatch(
+        val status: String? = null,
+        val takenAt: PatchField<Instant> = PatchField.Absent,
+        val skipped: Boolean? = null,
+        /** A value pins the dose to this slot, null takes the pin away. */
+        val forceSlotInstant: PatchField<Instant> = PatchField.Absent,
+        val injectionSite: PatchField<String> = PatchField.Absent,
+    ) {
+        /** `init(takenAt:)` with a time or none. */
+        constructor(status: String? = null, takenAt: Instant?, skipped: Boolean? = null) :
+            this(status, if (takenAt == null) PatchField.Absent else PatchField.Value(takenAt), skipped)
+
+        internal object Serializer : HandWrittenCodable<IntakePatch>("IntakePatch") {
+            override fun init(c: KeyedDecodingContainer) = IntakePatch(
+                status = c.decodeIfPresent<String>("status"),
+                takenAt = decodeField(c, "takenAt") { c.decodeDate(it) },
+                skipped = c.decodeIfPresent<Boolean>("skipped"),
+                forceSlotInstant = decodeField(c, "forceSlotInstant") { c.decodeDate(it) },
+                injectionSite = decodeField(c, "injectionSite") { c.decode<String>(it) },
+            )
+
+            override fun encode(value: IntakePatch, c: KeyedEncodingContainer) {
+                c.encodeIfPresent(value.status, "status")
+                c.encodeIfPresent(value.skipped, "skipped")
+                encodeField(value.takenAt, c, "takenAt") { c.encodeDate(it, "takenAt") }
+                encodeField(value.forceSlotInstant, c, "forceSlotInstant") { c.encodeDate(it, "forceSlotInstant") }
+                encodeField(value.injectionSite, c, "injectionSite") { c.encode(it, "injectionSite") }
+            }
+
+            private fun <T> decodeField(c: KeyedDecodingContainer, key: String, decode: (String) -> T): PatchField<T> = when {
+                !c.contains(key) -> PatchField.Absent
+                c.decodeNil(key) -> PatchField.Null
+                else -> PatchField.Value(decode(key))
+            }
+
+            private fun <T> encodeField(field: PatchField<T>, c: KeyedEncodingContainer, key: String, encode: (T) -> Unit) = when (field) {
+                is PatchField.Absent -> Unit
+                is PatchField.Null -> c.encodeNil(key)
+                is PatchField.Value -> encode(field.value)
+            }
+        }
+    }
+
+    /** One entry of `POST /api/medications/intake/bulk`. */
+    @Serializable
+    data class BulkIntakeEntry(
+        val medicationId: String,
+        val scheduledFor: WireDate? = null,
+        val takenAt: WireDate? = null,
+        val skipped: Boolean,
+        /** The row itself is unique by it, so a second attempt finds the first. */
+        val idempotencyKey: String? = null,
+        val injectionSite: String? = null,
+        /** What was really taken, when it was not the planned dose. */
+        val doseTaken: String? = null,
+        val source: String? = null,
+        val externalId: String? = null,
+        val forceSlotInstant: WireDate? = null,
+    )
+
+    companion object {
+        /** The longest span the server answers. */
+        const val doseHistoryMaxWindowDays = 366
+    }
+}
+
+// omitted: encoder: is hlJson
+// omitted: listLayoutToken, listLayoutInFlight: the order of the list comes with its own package
+// omitted: useCapabilitySuite: a test hands in its own UserDefaults

@@ -1,0 +1,29 @@
+package dev.healthlog.android.repositories
+
+import dev.healthlog.android.models.UserProfile
+import dev.healthlog.android.services.APIClientProtocol
+import dev.healthlog.android.services.APIRequest
+import dev.healthlog.android.util.HandWrittenCodable
+import dev.healthlog.android.util.KeyedDecodingContainer
+import dev.healthlog.android.util.tryOrNull
+import kotlinx.serialization.Serializable
+
+/** The account as the pages need it. From `DashboardRepository.swift` and `SettingsRepository+ServerPrefs.swift`. */
+class SettingsRepository(private val api: APIClientProtocol) {
+    suspend fun profile(): UserProfile = api.send(APIRequest.get<UserProfile>("/api/user/profile"))
+
+    suspend fun authMeServerPrefs(): AuthMeServerPrefs = api.send(APIRequest.get<AuthMeServerPrefs>("/api/auth/me"))
+}
+
+/** What `/api/auth/me` says about units and days. Every field on its own. */
+@Serializable(with = AuthMeServerPrefs.Serializer::class)
+data class AuthMeServerPrefs(val unitPreference: String?, val glucoseUnit: String?, val glucoseUnitPresent: Boolean, val timezone: String?) {
+    internal object Serializer : HandWrittenCodable<AuthMeServerPrefs>("AuthMeServerPrefs") {
+        override fun init(c: KeyedDecodingContainer) = AuthMeServerPrefs(
+            unitPreference = tryOrNull { c.decodeIfPresent<String>("unitPreference") },
+            glucoseUnit = tryOrNull { c.decodeIfPresent<String>("glucoseUnit") },
+            glucoseUnitPresent = c.contains("glucoseUnit"),
+            timezone = tryOrNull { c.decodeIfPresent<String>("timezone") },
+        )
+    }
+}

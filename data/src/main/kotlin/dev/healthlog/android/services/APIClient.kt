@@ -1,0 +1,641 @@
+package dev.healthlog.android.services
+
+import dev.healthlog.android.models.AIRefusal
+import dev.healthlog.android.models.APIEnvelope
+import dev.healthlog.android.models.APIEnvelopeMeta
+import dev.healthlog.android.models.APIRefusal
+import dev.healthlog.android.models.APIRefusalDetail
+import dev.healthlog.android.models.APIValidationBounds
+import dev.healthlog.android.models.AccountAccessEntry
+import dev.healthlog.android.models.AccountAccessLevel
+import dev.healthlog.android.models.AccountAccessSection
+import dev.healthlog.android.models.AccountAccessSections
+import dev.healthlog.android.models.AccountRecordKind
+import dev.healthlog.android.models.EmptyPayload
+import dev.healthlog.android.models.User
+import dev.healthlog.android.models.documents.DocumentRouteAccess
+import dev.healthlog.android.models.documents.allowsGuardian
+import dev.healthlog.android.models.documents.isGuardianOfManagedProfile
+import dev.healthlog.android.repositories.IntakeWriteRefusal
+import dev.healthlog.android.repositories.APIConditionalReading
+import dev.healthlog.android.repositories.ConditionalAnswer
+import dev.healthlog.android.repositories.readConditionally
+import dev.healthlog.android.util.APIRetryClock
+import dev.healthlog.android.util.AppEnvironment
+import dev.healthlog.android.util.AppLanguage
+import dev.healthlog.android.util.EndpointFailureDiagnostics
+import dev.healthlog.android.util.HLError
+import dev.healthlog.android.util.HTTPURLResponse
+import dev.healthlog.android.util.RateLimitDelay
+import dev.healthlog.android.util.RecentFailureLog
+import dev.healthlog.android.util.ServerAccessHeader
+import dev.healthlog.android.util.Task
+import dev.healthlog.android.util.URLRequest
+import dev.healthlog.android.util.absoluteString
+import dev.healthlog.android.util.hlJson
+import dev.healthlog.android.util.splitOmittingEmpty
+import dev.healthlog.android.util.trimmingWhitespacesAndNewlines
+import dev.healthlog.android.util.tryOrNull
+import dev.healthlog.android.util.url
+import dev.healthlog.android.util.withQueryItems
+import kotlin.math.min
+import kotlin.math.pow
+import kotlin.random.Random
+import kotlin.time.TimeSource
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.isActive
+import kotlinx.coroutines.withContext
+import okhttp3.OkHttpClient
+
+/** The server withdrew the grant to a record, or the session of the record changed. */
+data class SharingRecoveryEvent(val reason: Reason, val reconciledUser: User?) {
+    enum class Reason { accessDenied, sessionChanged }
+}
+
+/**
+ * The one way to the server: headers, envelope, retries, the refresh after a
+ * 401, and what each refusal means. An actor in Swift.
+ */
+class APIClient(
+    environment: AppEnvironment,
+    val keychain: KeychainStoring,
+    val pinner: CertificatePinner = CertificatePinner(),
+    httpClient: OkHttpClient = OkHttpClient(),
+    /** Tells the patient session when there is a network. Null: it never waits. */
+    isOnline: Flow<Boolean>? = null,
+    internal val onUnauthorized: (suspend () -> Unit)? = null,
+    private var refreshHandler: (suspend () -> RefreshOutcome)? = null,
+    internal val failureLog: RecentFailureLog = RecentFailureLog.shared,
+    private val retryClock: APIRetryClock = APIRetryClock.live,
+    dispatcher: CoroutineDispatcher = Dispatchers.Default,
+) : APIClientProtocol,
+    APIConditionalReading {
+    internal val isolation = dispatcher.limitedParallelism(1)
+    internal val tasks = CoroutineScope(SupervisorJob() + isolation)
+
+    /** Shared by every request of this client. */
+    internal val bulkGate = BulkUploadGate()
+
+    @Volatile
+    var environment: AppEnvironment = environment
+        private set
+
+    private val base = httpClient.newBuilder().certificatePinner(pinner.okHttpPinner()).build()
+
+    /** For everything that may wait: up to a minute, also for a network. */
+    internal val session = URLSession(base, URLSessionConfiguration(20.0, 60.0, waitsForConnectivity = true), isOnline)
+
+    /** For a sign-in someone waits for. */
+    internal val authSession = URLSession(base, URLSessionConfiguration(15.0, 20.0, waitsForConnectivity = false), isOnline = null)
+
+    private var onAIRefusal: (suspend (AIRefusal) -> Unit)? = null
+    private var onModuleDisabled: (suspend (String) -> Unit)? = null
+    internal val mfaEnrollmentHold = MfaEnrollmentHoldState()
+    private var selectedAccount: AccountAccessEntry? = null
+    internal val authMeSnapshot = AuthMeSnapshot()
+    internal val sharedReadFlights = SharedReadFlights()
+
+    @Volatile
+    private var sharingRecoveryHandler: (suspend (SharingRecoveryEvent) -> Unit)? = null
+
+    // MARK: - Public API
+
+    override suspend fun <T : Any> send(request: APIRequest<T>): T = withContext(isolation) {
+        diagnosing(request) {
+            val (data, response) = executeSharingAuthMe(request)
+            recordingFailure(request.method, request.path, response, data) {
+                ensureSuccess(response, data)
+                decodePayload(request, data, status = response.statusCode)
+            }
+        }
+    }
+
+    internal suspend fun <R> diagnosing(request: APIRequest<*>, operation: suspend () -> R): R {
+        val started = TimeSource.Monotonic.markNow()
+        try {
+            return operation()
+        } catch (error: Exception) {
+            EndpointFailureDiagnostics.record(error, request.method, request.path, elapsedMs = started.elapsedNow().inWholeMilliseconds)
+            throw error
+        }
+    }
+
+    /** Notes a failure with the request id of exactly this answer. */
+    internal fun <R> recordingFailure(method: HTTPMethod, path: String, response: HTTPURLResponse, data: ByteArray, check: () -> R): R = try {
+        check()
+    } catch (error: Exception) {
+        failureLog.record(error, method, path, response, body = data)
+        throw error
+    }
+
+    internal fun <T : Any> decodePayload(request: APIRequest<T>, data: ByteArray, status: Int): T {
+        val text = data.decodeToString()
+        val envelope = tryOrNull { hlJson.decodeFromString(APIEnvelope.Serializer(request.response), text) }
+        if (envelope != null) {
+            val error = envelope.error
+            if (error != null) throw HLError.Server(status, envelope.meta?.errorCode ?: envelope.errorCode, error)
+            envelope.data?.let { return it }
+        }
+        return try {
+            hlJson.decodeFromString(request.response, text)
+        } catch (error: Exception) {
+            // A 2xx without a body is the confirmation.
+            if (data.isEmpty() && request.response == EmptyResponse.serializer()) {
+                @Suppress("UNCHECKED_CAST")
+                return EmptyResponse() as T
+            }
+            throw HLError.Decoding(error.toString())
+        }
+    }
+
+    override suspend fun sendVoid(request: APIRequest<EmptyPayload>): Unit = withContext(isolation) {
+        diagnosing(request) {
+            val (data, response) = executeSharingAuthMe(request)
+            recordingFailure(request.method, request.path, response, data) { ensureSuccess(response, data) }
+        }
+    }
+
+    override suspend fun download(request: APIRequest<ByteArray>): Pair<ByteArray, HTTPURLResponse> = withContext(isolation) {
+        diagnosing(request) {
+            val (data, response) = executeSharingAuthMe(request)
+            recordingFailure(request.method, request.path, response, data) { ensureSuccess(response, data) }
+            data to response
+        }
+    }
+
+    override suspend fun probeWebLoginRoute(codeChallenge: String): WebLoginRouteStatus = probeWebLogin(codeChallenge)
+
+    override suspend fun <T : Any> conditionalRead(request: APIRequest<T>): ConditionalAnswer<T> = readConditionally(request)
+
+    /** Part of the sign-out. The sessions store nothing; what is left are the answers held in memory. */
+    override suspend fun purgeCachedResponses() = withContext(isolation) {
+        invalidateAuthMeSnapshot()
+        // The request ids belong to the session that ends.
+        failureLog.clear()
+    }
+
+    // MARK: - Internals
+
+    suspend fun setRefreshHandler(handler: suspend () -> RefreshOutcome) = withContext(isolation) { refreshHandler = handler }
+
+    suspend fun setAIRefusalHandler(handler: suspend (AIRefusal) -> Unit) = withContext(isolation) { onAIRefusal = handler }
+
+    /** A module the server calls off goes in the same moment, without reading the account again. */
+    suspend fun setModuleDisabledHandler(handler: suspend (String) -> Unit) = withContext(isolation) { onModuleDisabled = handler }
+
+    /** Only an entry the server itself resolved. Anything unclear selects nothing. */
+    suspend fun selectAccount(account: AccountAccessEntry?) = withContext(isolation) {
+        selectedAccount = account?.takeIf {
+            it.accountId.isNotEmpty() && it.level != AccountAccessLevel.unknown && it.recordKind != AccountRecordKind.unknown &&
+                it.sections != AccountAccessSections.Unavailable
+        }
+    }
+
+    suspend fun selectedAccountID(): String? = withContext(isolation) { selectedAccount?.accountId }
+
+    fun setSharingRecoveryHandler(handler: suspend (SharingRecoveryEvent) -> Unit) {
+        sharingRecoveryHandler = handler
+    }
+
+    /**
+     * Another address, during the first setup. Refused while someone is signed
+     * in and the address is another one: the tokens belong to the old one.
+     */
+    suspend fun setEnvironment(newEnvironment: AppEnvironment) = withContext(isolation) {
+        val isInitialConfiguration = environment.baseURL == null
+        val isSameAddress = environment.baseURL == newEnvironment.baseURL ||
+            CredentialHostBinding.origin(of = environment.baseURL) == CredentialHostBinding.origin(of = newEnvironment.baseURL)
+        if (!isInitialConfiguration && !isSameAddress && keychain.getString(KeychainKey.authToken) != null) {
+            HLLog.security.error("setEnvironment refused: signed in to another address.")
+            return@withContext
+        }
+        environment = newEnvironment
+    }
+
+    internal suspend fun execute(request: APIRequest<*>): Pair<ByteArray, HTTPURLResponse> {
+        // Nothing goes out that the server refuses until the account has a second factor.
+        refuseWhileMfaEnrollmentHeld(request.path, request.method, request.body)
+        var urlRequest = buildURLRequest(request)
+        var attempt = 0
+        val maxRetries = request.maxRetries
+        val budget = UnauthorizedBudget(userID = keychain.getString(KeychainKey.userID))
+        var attemptedSharingReconcile = false
+        val transport = if (request.failFast) authSession else session
+        val gatesBulk = BulkUploadGate.covers(request.method, request.path)
+        while (true) {
+            attempt += 1
+            try {
+                val (data, http) = bulkGated(gatesBulk) { transport.data(urlRequest) }
+                if (http.statusCode == 401) {
+                    // A wrong code or a wrong password also answers 401. That
+                    // says nothing about the session and reaches the caller.
+                    if (surfaces401(request.path, body = data)) return data to http
+                    budget.refusalCode = errorCode(data)
+                    urlRequest = retryAfterUnauthorized(request, urlRequest, budget)
+                        ?: throw if (isMfaEnrollmentHeldNow()) HLError.MfaEnrollmentRequired else HLError.Unauthorized
+                    attempt = 0
+                    continue
+                }
+                if (http.statusCode == 403 || http.statusCode == 409) {
+                    val sharingCode = sharingErrorCode(data)
+                    if (http.statusCode == 403 && sharingCode == "sharing.access.denied" && selectedAccount != null) {
+                        recoverSharingContext(SharingRecoveryEvent.Reason.accessDenied, clearSelection = true)
+                        return data to http
+                    }
+                    if (http.statusCode == 409 && sharingCode == "sharing.session.changed" && selectedAccount != null && !attemptedSharingReconcile) {
+                        attemptedSharingReconcile = true
+                        val selectedID = selectedAccount?.accountId
+                        recoverSharingContext(SharingRecoveryEvent.Reason.sessionChanged, clearSelection = false)
+                        if (selectedAccount?.accountId != selectedID) return data to http
+                        urlRequest = buildURLRequest(request)
+                        attempt = 0
+                        continue
+                    }
+                }
+                if (http.statusCode == 429) {
+                    throw HLError.RateLimited(retryAfter = RateLimitDelay.seconds(from = http, body = data, now = retryClock.now()))
+                }
+                // A server whose key does not fit its data will not heal between two attempts.
+                if (http.statusCode in 500..599 && attempt <= maxRetries && !isKeyMismatch(http, data)) {
+                    retryClock.sleep(backoffDelay(attempt))
+                    continue
+                }
+                return data to http
+            } catch (urlError: URLError) {
+                val mapped = mapURLError(urlError, sending = request)
+                if (mapped.isRetriable && attempt <= maxRetries) {
+                    retryClock.sleep(backoffDelay(attempt))
+                    continue
+                }
+                throw mapped
+            } catch (error: HLError) {
+                if (error.isRetriable && attempt <= maxRetries) {
+                    retryClock.sleep(rateLimitOrBackoffDelay(error, attempt))
+                    continue
+                }
+                throw error
+            }
+        }
+    }
+
+    /** The place is held for the attempt alone. A wait before the next one keeps nobody out. */
+    private suspend fun <R> bulkGated(gated: Boolean, attempt: suspend () -> R): R {
+        if (!gated) return attempt()
+        bulkGate.acquire()
+        try {
+            return attempt()
+        } finally {
+            bulkGate.release()
+        }
+    }
+
+    private fun isKeyMismatch(http: HTTPURLResponse, data: ByteArray): Boolean =
+        http.statusCode == 503 && sharingErrorCode(data) == HLError.encryptionKeyMismatchCode
+
+    private fun envelope(data: ByteArray): APIEnvelope<EmptyPayload>? =
+        tryOrNull { hlJson.decodeFromString(APIEnvelope.Serializer(EmptyPayload.serializer()), data.decodeToString()) }
+
+    private fun sharingErrorCode(data: ByteArray): String? = envelope(data)?.let { it.meta?.errorCode ?: it.errorCode }
+
+    private suspend fun recoverSharingContext(reason: SharingRecoveryEvent.Reason, clearSelection: Boolean) {
+        if (clearSelection) selectedAccount = null
+        purgeCachedResponses()
+        val user = tryOrNull { send(APIRequest.get<User>("/api/auth/me")) }
+        sharingRecoveryHandler?.invoke(SharingRecoveryEvent(reason, reconciledUser = user))
+    }
+
+    /** What one request may still spend after a 401: one refresh, and one try with a bearer that changed meanwhile. */
+    private class UnauthorizedBudget(
+        /** The account when the request was first built. A new bearer counts only for the same one. */
+        val userID: String?,
+    ) {
+        var attemptedRefresh = false
+        var retriedAfterRotation = false
+
+        /** `meta.errorCode` of the 401, when it had one. */
+        var refusalCode: String? = null
+    }
+
+    /** The request to send again, or null to give up. */
+    private suspend fun retryAfterUnauthorized(request: APIRequest<*>, urlRequest: URLRequest, budget: UnauthorizedBudget): URLRequest? {
+        // Someone else signed in meanwhile. This 401 answers the old bearer:
+        // the body must not go to the new account, and the new session is fine.
+        if (RequestOwnerBinding.canonical(keychain.getString(KeychainKey.userID)) != RequestOwnerBinding.canonical(budget.userID) &&
+            !isAuthExempt(request.path)
+        ) {
+            HLLog.api.info("401 for a session that has since changed accounts, not re-sent")
+            return null
+        }
+        val currentBearer = keychain.getString(KeychainKey.authToken)?.let { "Bearer $it" }
+        if (!budget.retriedAfterRotation && request.allowsAuthenticationRecovery && !isAuthExempt(request.path) &&
+            urlRequest.value(forHTTPHeaderField = "Authorization") != currentBearer
+        ) {
+            budget.retriedAfterRotation = true
+            HLLog.api.info("401 with a superseded bearer, retrying with the rotated session")
+            return buildURLRequest(request)
+        }
+        if (!shouldRetryAfterUnauthorized(request, budget)) return null
+        return buildURLRequest(request)
+    }
+
+    private suspend fun shouldRetryAfterUnauthorized(request: APIRequest<*>, budget: UnauthorizedBudget): Boolean =
+        request.allowsAuthenticationRecovery && handleUnauthorizedAndShouldRetry(request, budget)
+
+    /** At most one refresh. Only a verdict of the server on the session ends it; a refresh that did not get through does not. */
+    private suspend fun handleUnauthorizedAndShouldRetry(request: APIRequest<*>, budget: UnauthorizedBudget): Boolean {
+        HLLog.api.warning("401 Unauthorized")
+        val refreshHandler = refreshHandler
+        if (!budget.attemptedRefresh && !isAuthExempt(request.path) && refreshHandler != null) {
+            budget.attemptedRefresh = true
+            when (refreshHandler()) {
+                RefreshOutcome.refreshed -> return true
+                RefreshOutcome.transient -> {
+                    // Without a refresh token nothing can renew a bearer the server calls dead.
+                    val isFinal = isUnrenewableSessionRefusal(
+                        refusalCode = budget.refusalCode, hasRefreshToken = keychain.getString(KeychainKey.refreshToken) != null,
+                    )
+                    if (!isFinal) return false
+                }
+                RefreshOutcome.authFailure -> Unit
+            }
+        }
+        onUnauthorized?.invoke()
+        return false
+    }
+
+    /** Waits as long as the server says, plus a little. Longer than a minute is for the caller to decide. */
+    private fun rateLimitOrBackoffDelay(error: HLError, attempt: Int): Long {
+        val retryAfter = (error as? HLError.RateLimited)?.retryAfter
+        if (retryAfter != null && retryAfter > 0) {
+            if (retryAfter > inRequestRateLimitCeiling) throw error
+            return ((retryAfter + Random.nextDouble(0.0, 0.5)) * 1_000_000_000).toLong()
+        }
+        return backoffDelay(attempt)
+    }
+
+    /** `httpAdditionalHeaders` of the session. */
+    internal fun applySessionHeaders(to: URLRequest) {
+        to.setValue("$userAgentProduct/${environment.appVersion} (${environment.bundleID})", forHTTPHeaderField = "User-Agent")
+        // Asks the sign-in for a bearer instead of a cookie.
+        to.setValue("native", forHTTPHeaderField = "X-Client-Type")
+    }
+
+    internal suspend fun buildURLRequest(request: APIRequest<*>): URLRequest {
+        val configuredBaseURL = environment.baseURL ?: throw HLError.ServerNotConfigured
+        // The path is complete and encoded. The address may end in a slash.
+        val joined = url(configuredBaseURL.absoluteString.substringBefore('?').removeSuffix("/") + request.path)
+            ?: throw HLError.Unknown("Could not build URL for ${request.path}")
+        val finalURL = if (request.query.isEmpty()) joined else joined.withQueryItems(request.query)
+        val req = URLRequest(finalURL)
+        req.httpMethod = request.method.rawValue
+        applySessionHeaders(to = req)
+        req.setValue("application/json", forHTTPHeaderField = "Accept")
+        req.setValue(AppLanguage.current.acceptLanguageHeader, forHTTPHeaderField = "Accept-Language")
+        request.body?.let {
+            req.httpBody = it
+            req.setValue("application/json", forHTTPHeaderField = "Content-Type")
+        }
+        // Asked here, beside the bearer, and again whenever the request is rebuilt.
+        val owner = currentCoroutineContext()[RequestOwnerBinding]?.owner
+        if (!RequestOwnerBinding.admits(owner, signedIn = keychain.getString(KeychainKey.userID))) throw HLError.authenticatedSessionChanged
+        val credentialsAdmitted = admitsStoredCredentials(to = finalURL, path = request.path)
+        if (credentialsAdmitted) {
+            keychain.getString(KeychainKey.authToken)?.let { req.setValue("Bearer $it", forHTTPHeaderField = "Authorization") }
+        }
+        tryOrNull { keychain.deviceID() }?.let { req.setValue(it, forHTTPHeaderField = "X-Device-Id") }
+        environment.applyAccessHeaders(to = req)
+        // An empty key means that the route reads none.
+        if (request.method.requiresIdempotency && request.idempotencyKey.headerValue.isNotEmpty()) {
+            req.setValue(request.idempotencyKey.headerValue, forHTTPHeaderField = "Idempotency-Key")
+        }
+        for ((key, value) in request.extraHeaders) req.setValue(value, forHTTPHeaderField = key)
+        if (!credentialsAdmitted) req.setValue(null, forHTTPHeaderField = "Authorization")
+        applySelectedAccount(to = req, request = request)
+        return req
+    }
+
+    private fun applySelectedAccount(to: URLRequest, request: APIRequest<*>) {
+        val header = "X-HealthLog-Account"
+        if (request.extraHeaders.keys.any { it.equals(header, ignoreCase = true) }) {
+            throw HLError.Server(403, "sharing.client.selector_not_centralized", "Account selector must be applied by APIClient")
+        }
+        val selectedAccount = selectedAccount ?: return
+        val route = recordRoute(request.path, request.method)
+        if (route == RecordRoute.Actor) return
+        if (!route.admits(selectedAccount, request.method)) throw localSharingDenial()
+        to.setValue(selectedAccount.accountId, forHTTPHeaderField = header)
+    }
+
+    /** Whose record a route is about, and what a grant to it needs. */
+    sealed interface RecordRoute {
+        /** The person themselves, whichever record is on the screen. */
+        data object Actor : RecordRoute
+
+        /** Only the guardian of a managed profile. */
+        data class Guardian(val section: AccountAccessSection) : RecordRoute
+        data object GuardianRecord : RecordRoute
+
+        /** A grant to manage, for every method. */
+        data class Manage(val section: AccountAccessSection) : RecordRoute
+        data class Section(val section: AccountAccessSection) : RecordRoute
+        data object WholeRecord : RecordRoute
+
+        /** Refused: a new route has to be put in its place first. */
+        data object Unclassified : RecordRoute
+
+        fun admits(account: AccountAccessEntry, method: HTTPMethod): Boolean = when (this) {
+            is Actor -> true
+            is Guardian -> account.allowsGuardian(section)
+            is GuardianRecord -> account.isGuardianOfManagedProfile
+            is Manage -> account.level == AccountAccessLevel.manage && account.allows(section, write = true)
+            is Section -> account.allows(section, write = method != HTTPMethod.get)
+            is WholeRecord -> account.allowsWholeRecord(write = method != HTTPMethod.get)
+            is Unclassified -> false
+        }
+    }
+
+    /** Throws what the answer means, unless it is a 2xx. The order matters: the more specific meaning first. */
+    internal fun ensureSuccess(response: HTTPURLResponse, data: ByteArray) {
+        if (response.statusCode in 200..299) return
+        if (response.statusCode == 409 && reportsIdempotentReplayInFlight(response)) throw HLError.IdempotencyReplayInFlight
+        val envelope = envelope(data)
+        val meta = envelope?.meta
+        noteMfaEnrollmentRefusal(response.statusCode, errorCode = meta?.errorCode, url = response.url)
+        val module = meta?.module
+        if (response.statusCode == 403 && (meta?.errorCode == "module.disabled" || meta?.errorCode == "illness.disabled") && !module.isNullOrEmpty()) {
+            onModuleDisabled?.let { handler -> Task { handler(module) } }
+            // It may also name an AI capability; the page then says why.
+            AIRefusal.moduleRefusal(meta)?.let { refusal -> onAIRefusal?.let { handler -> Task { handler(refusal) } } }
+            throw HLError.ModuleDisabled(module)
+        }
+        AIRefusal.from(response.statusCode, meta, topLevelCode = envelope?.errorCode)?.let { refusal ->
+            onAIRefusal?.let { handler -> Task { handler(refusal) } }
+            throw HLError.AiUnavailable(refusal)
+        }
+        APIRefusal.throwIfReasoned(meta)
+        val msg = envelope?.error ?: "HTTP ${response.statusCode}"
+        val path = response.url?.path.orEmpty()
+        // An occupied slot names the take that holds it.
+        IntakeWriteRefusal.throwIfPinHeldByTake(status = response.statusCode, code = meta?.errorCode, body = data)
+        // Two routes name each refused field of a 422, the reminder phases and the profile. They come with their packages.
+        APIRefusalDetail.detail(path, response.statusCode, meta, message = msg)?.let { throw it }
+        throw HLError.Server(
+            status = response.statusCode,
+            code = refusalCode(response.statusCode, meta, fallback = envelope?.errorCode),
+            message = APIValidationBounds.message(response.statusCode, serverMessage = envelope?.error, body = data) ?: msg,
+        )
+    }
+
+    /** A quarter of a second, doubled each time, five seconds at most, a fifth more or less. Nanoseconds. */
+    private fun backoffDelay(attempt: Int): Long {
+        val exponential = min(5.0, 0.25 * 2.0.pow(attempt - 1))
+        val jitter = Random.nextDouble(-0.2, 0.2) * exponential
+        return (maxOf(0.05, exponential + jitter) * 1_000_000_000).toLong()
+    }
+
+    internal fun mapURLError(error: URLError): HLError = when (error.code) {
+        URLError.Code.timedOut -> HLError.Network(HLError.Underlying.Timeout)
+        URLError.Code.notConnectedToInternet -> HLError.Offline
+        // Cut off on the way: a write may have reached the server.
+        URLError.Code.networkConnectionLost -> HLError.Network(HLError.Underlying.ConnectionLost)
+        URLError.Code.cannotFindHost -> HLError.Network(HLError.Underlying.DnsFailure)
+        URLError.Code.secureConnectionFailed -> HLError.Network(HLError.Underlying.SslPinning)
+        URLError.Code.cancelled -> HLError.Canceled
+        URLError.Code.other -> HLError.Network(HLError.Underlying.Other(error.message.orEmpty()))
+    }
+
+    /** A write cut off while its task goes on was cancelled by nobody. It is not sent again by itself and not forgotten. */
+    private suspend fun mapURLError(error: URLError, sending: APIRequest<*>): HLError {
+        val mapped = mapURLError(error)
+        val meant = mapped != HLError.Canceled || !currentCoroutineContext().isActive || sending.method == HTTPMethod.get ||
+            sending.failFast || sending.streaming
+        return if (meant) mapped else HLError.Network(HLError.Underlying.WriteCancelled)
+    }
+
+    /** Only the extra headers change, signed in or not. */
+    suspend fun setAccessHeaders(stored: List<ServerAccessHeader>) = withContext(isolation) {
+        environment = environment.replacingStoredAccessHeaders(stored)
+    }
+
+    companion object {
+        /** iOS sends `HealthLog-iOS`. The server tells the two apart in the list of sessions. */
+        internal const val userAgentProduct = "HealthLog-Android"
+
+        /** The longest wait inside one request. */
+        internal const val inRequestRateLimitCeiling = 60.0
+
+        /** The way in is not itself refreshed: that would go round in circles. */
+        private fun isAuthExempt(path: String): Boolean = listOf(
+            "/api/auth/login", "/api/auth/refresh", "/api/auth/logout", "/api/auth/passkey/", "/api/auth/register",
+            // The ticket or the code is the credential here, there is no bearer yet.
+            "/api/auth/mfa", "/api/auth/oidc",
+        ).any { path.startsWith(it) }
+
+        /** Here a 401 speaks about what was entered, and reaches the page as it is. */
+        internal fun preserves401Body(path: String): Boolean =
+            path.startsWith("/api/auth/mfa/verify") ||
+                path == "/api/auth/passkey/login-verify" ||
+                path == "/api/settings/account" ||
+                path == "/api/settings/data" ||
+                path.startsWith("/api/auth/step-up") ||
+                path.startsWith("/api/auth/me/mfa")
+
+        internal fun recordRoute(path: String, method: HTTPMethod = HTTPMethod.get): RecordRoute {
+            fun under(prefix: String) = path == prefix || path.startsWith("$prefix/")
+            val actorPrefixes = listOf(
+                "/api/auth", "/api/account", "/api/meta", "/api/health", "/api/version",
+                "/api/devices", "/api/notifications", "/api/integrations", "/api/import",
+                "/api/workouts", "/api/insights/ecg", "/api/settings/module-list-layout",
+            )
+            if (actorPrefixes.any(::under)) return RecordRoute.Actor
+            // The device of the owner writes its own record.
+            if (path == "/api/symptoms/events/batch" || path.endsWith("/by-external-ids")) return RecordRoute.Actor
+            if (path in emergencyCardActorPaths) return RecordRoute.Actor
+            guardedRecordRoute(path, method)?.let { return it }
+            val sections = listOf(
+                "/api/measurements" to AccountAccessSection.measurements,
+                "/api/custom-metrics" to AccountAccessSection.measurements,
+                "/api/activity/calendar" to AccountAccessSection.measurements,
+                "/api/medications" to AccountAccessSection.medications,
+                "/api/biomarkers" to AccountAccessSection.labs,
+                "/api/labs" to AccountAccessSection.labs,
+                "/api/allergies" to AccountAccessSection.profile,
+                "/api/family-history" to AccountAccessSection.profile,
+                "/api/anamnesis" to AccountAccessSection.profile,
+                "/api/encounters" to AccountAccessSection.profile,
+                "/api/vaccinations" to AccountAccessSection.profile,
+                "/api/illness" to AccountAccessSection.illness,
+                "/api/symptoms" to AccountAccessSection.illness,
+                "/api/mood" to AccountAccessSection.mind,
+                "/api/mental-health" to AccountAccessSection.mind,
+                "/api/cycle" to AccountAccessSection.cycle,
+                "/api/documents" to AccountAccessSection.documents,
+            )
+            sections.firstOrNull { under(it.first) }?.let { return RecordRoute.Section(it.second) }
+            val wholeRecordPrefixes = listOf("/api/dashboard", "/api/insights", "/api/export/health-record", "/api/timeline")
+            if (wholeRecordPrefixes.any(::under)) return RecordRoute.WholeRecord
+            return RecordRoute.Unclassified
+        }
+
+        /** About the one who asks, not about the record. */
+        internal val emergencyCardActorPaths: Set<String> =
+            setOf("/api/emergency-card/wallet/apple/relay-hint", "/api/emergency-card/wallet/apple/ready-push/dismiss")
+
+        /** Routes whose need depends on the method or on the guardian. Null for every other. */
+        private fun guardedRecordRoute(path: String, method: HTTPMethod): RecordRoute? {
+            fun under(prefix: String) = path == prefix || path.startsWith("$prefix/")
+            if (under("/api/record-settings") || under("/api/emergency-card")) return RecordRoute.GuardianRecord
+            when (DocumentRouteAccess.need(path, method)) {
+                DocumentRouteAccess.Need.read -> return RecordRoute.Section(AccountAccessSection.documents)
+                DocumentRouteAccess.Need.guardian -> return RecordRoute.Guardian(AccountAccessSection.documents)
+                DocumentRouteAccess.Need.ownerOnly -> return RecordRoute.Unclassified
+                null -> Unit
+            }
+            if (under("/api/imaging")) {
+                val isSectionLevel = method == HTTPMethod.get || (method == HTTPMethod.post && path == "/api/imaging")
+                return if (isSectionLevel) RecordRoute.Section(AccountAccessSection.labs) else RecordRoute.Manage(AccountAccessSection.labs)
+            }
+            if (!under("/api/seizures")) return null
+            val isWriteLevelPost = method == HTTPMethod.post && isWriteLevelSeizurePost(path)
+            return if (method == HTTPMethod.get || isWriteLevelPost) {
+                RecordRoute.Section(AccountAccessSection.illness)
+            } else {
+                RecordRoute.Manage(AccountAccessSection.illness)
+            }
+        }
+
+        /** Swift: `SeizureRoutePaths.isWriteLevelPost`. A new seizure and a rescue dose. */
+        private fun isWriteLevelSeizurePost(path: String): Boolean {
+            if (path == "/api/seizures/events") return true
+            val parts = path.splitOmittingEmpty('/')
+            return parts.size == 5 && parts[2] == "events" && parts[4] == "rescue"
+        }
+
+        private fun localSharingDenial(): HLError =
+            HLError.Server(403, "sharing.client.access.denied", "Selected record does not admit this request")
+
+        internal const val idempotentReplayHeader = "X-Idempotent-Replay"
+
+        /** Missing or unreadable means no: another 409 keeps its own meaning. */
+        internal fun reportsIdempotentReplayInFlight(response: HTTPURLResponse): Boolean =
+            response.value(forHTTPHeaderField = idempotentReplayHeader)?.trimmingWhitespacesAndNewlines()?.lowercase() == "false"
+
+        /** Swift: `HLError.refusalCode`. A `410` whose reason says that the person deleted the entry carries it in the code. */
+        internal fun refusalCode(status: Int, meta: APIEnvelopeMeta?, fallback: String?): String? {
+            val code = meta?.errorCode ?: fallback
+            if (status != 410 || meta?.reason != HLError.deletedInHealthLogReason) return code
+            if (code != null && code.endsWith(".${HLError.deletedInHealthLogReason}")) return code
+            return HLError.deletedInHealthLogReason
+        }
+    }
+}
+
+// omitted: streamLines, streamingSession: the chat of the coach, which comes with its own package
+// omitted: uploadFile: comes with documents
+// omitted: disableCookies, purgeStoredCookies: OkHttp keeps no cookies unless told to, and no earlier version did
+// omitted: deletedInHealthLogReason, isDeletedInHealthLog: with the other properties in HLError.kt

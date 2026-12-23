@@ -103,7 +103,7 @@ object MedicationIntakeRecordedPush {
     private fun string(value: Any?): String? = (value as? String)?.ifEmpty { null }
 
     /** ISO 8601, or a number of seconds or milliseconds. */
-    internal fun date(value: Any?): Instant? {
+    fun date(value: Any?): Instant? {
         if (value is Number) {
             val number = value.toDouble()
             return Instant.ofEpochMilli((if (number > 10_000_000_000) number else number * 1000).toLong())

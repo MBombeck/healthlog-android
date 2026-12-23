@@ -38,4 +38,8 @@ fun MedicationIntake.Companion.excludingUntrackedMedications(
         intake.status == IntakeStatus.taken || intake.status == IntakeStatus.skipped
     }
 }
-// omitted: serverKnowsTrackIntake: needs ServerFeatures of the network layer; the row stays open for it
+/** Whether this server can keep a medication as a record only: it says so, or one of its answers carried the field. */
+fun Medication.Companion.serverKnowsTrackIntake(
+    medications: List<Medication>,
+    features: ServerFeatures? = ServerFeatureMirror.shared.current,
+): Boolean = features?.trackIntake == true || medications.any { it.trackIntake != null }

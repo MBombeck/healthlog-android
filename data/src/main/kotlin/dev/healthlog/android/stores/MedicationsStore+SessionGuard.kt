@@ -1,0 +1,114 @@
+package dev.healthlog.android.stores
+
+import dev.healthlog.android.models.MedicationIntake
+import dev.healthlog.android.repositories.MedicationAlreadyTaken
+import dev.healthlog.android.repositories.forgetTodayRead
+import dev.healthlog.android.services.AuthenticatedSessionLease
+import dev.healthlog.android.services.AuthenticatedSessionLeaseRegistry
+import dev.healthlog.android.stores.MedicationsStore.IntakeTakenBack
+import dev.healthlog.android.util.HLClock
+import dev.healthlog.android.util.Task
+import dev.healthlog.android.util.trimmingWhitespacesAndNewlines
+import java.time.Instant
+import kotlin.time.Duration.Companion.seconds
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.joinAll
+
+/** From now on the store works for the account the registry admits. Once. */
+fun MedicationsStore.bindAuthenticatedSessionRegistry(registry: AuthenticatedSessionLeaseRegistry, ownerIDProvider: () -> String?) {
+    check(ownsAuthenticatedSessionRegistry) { "authenticated registry already bound" }
+    authenticatedSessionRegistry.invalidate()
+    authenticatedSessionRegistry = registry
+    authenticatedSessionOwnerProvider = ownerIDProvider
+    ownsAuthenticatedSessionRegistry = false
+}
+
+/** Whose work this is, asked before the first wait. Null: nobody is signed in. */
+internal fun MedicationsStore.captureAuthenticatedSessionLease(): AuthenticatedSessionLease? {
+    val ownerID = authenticatedSessionOwnerProvider()?.trimmingWhitespacesAndNewlines()?.ifEmpty { null } ?: return null
+    return authenticatedSessionRegistry.capture(ownerID = ownerID)
+}
+
+internal suspend fun MedicationsStore.authenticatedEffectIsCurrent(sessionLease: AuthenticatedSessionLease?): Boolean =
+    sessionLease?.isCurrent() == true
+
+/** A store without an account of its own goes on, but nothing begun before does. */
+internal fun MedicationsStore.rotateOwnedAuthenticatedSessionBoundary() {
+    if (!ownsAuthenticatedSessionRegistry) return
+    authenticatedSessionRegistry.invalidate()
+    authenticatedSessionRegistry.activate(ownerID = "_anonymous")
+}
+
+internal suspend fun MedicationsStore.awaitAuthenticatedSessionQuiescence() {
+    listOfNotNull(medicationsFanoutTask, complianceRefreshTask).joinAll()
+}
+
+/** One check at a time, and the store's own: nobody's deadline cancels it. */
+internal fun MedicationsStore.startFreshnessCheck(check: suspend () -> Unit) {
+    if (contract.freshnessCheck != null) return
+    contract.freshnessCheck = Task {
+        check()
+        contract.freshnessCheck = null
+    }
+}
+
+/** Open doses are shown neutral until the server answers, for [doseConfirmationHoldCap] seconds at most. */
+internal fun MedicationsStore.beginDoseHold(now: Instant = HLClock.now()) {
+    val held = doseConfirmation
+    val generation = held.holdGeneration + 1
+    doseConfirmation = held.copy(
+        holdGeneration = generation, isPending = true, pendingSince = if (held.isPending) held.pendingSince else now,
+    )
+    contract.doseHold?.cancel()
+    contract.doseHold = Task {
+        delay(MedicationsStore.doseConfirmationHoldCap.seconds)
+        if (doseConfirmation.holdGeneration == generation) settleDoseHold(reason = "cap")
+    }
+}
+
+/** The next account must not ask "anything new?" about this one's list. */
+internal fun MedicationsStore.forgetTodayRead(): Job = Task { repo.forgetTodayRead() }
+
+/** What the last answers said is on disk. */
+internal suspend fun MedicationsStore.persistPendingCacheWrites() {
+    swr?.drainPendingWrites()
+}
+
+/** The one ending of a dose that is taken back: note, row, badge, then the server. */
+internal suspend fun MedicationsStore.finishIntakeTakenBack(
+    takenBack: IntakeTakenBack,
+    landed: Boolean,
+    sessionLease: AuthenticatedSessionLease,
+) {
+    if (!authenticatedEffectIsCurrent(sessionLease)) return
+    val slotAt = MedicationsStore.slot(of = takenBack, `in` = todayIntakes)
+    forgetTake(takenBack, slotAt)
+    val gone = MedicationsStore.rowsSettled(by = takenBack, slotAt = slotAt, `in` = todayIntakes)
+    if (gone.isNotEmpty()) {
+        bumpMutationGeneration()
+        todayIntakes = todayIntakes.filter { it.id !in gone }
+    }
+    onIntakesDidChange?.invoke()
+    swr?.let {
+        // Written and not cleared: a cleared list flashes empty.
+        if (gone.isNotEmpty()) it.writeThrough(todayIntakesKey, todayIntakes)
+        if (!authenticatedEffectIsCurrent(sessionLease)) return
+        it.invalidate(intakeSiblingKeys)
+        if (!authenticatedEffectIsCurrent(sessionLease)) return
+    }
+    if (landed) readTodayAfterDelete()
+}
+
+internal fun MedicationsStore.readTodayAfterDelete(): Job = Task { load(force = true) }
+
+/** A refused mark. Where somebody took the dose before, the row shows that one and not an open dose. */
+internal fun MedicationsStore.settleRefusedMark(intakeId: String, original: MedicationIntake, already: MedicationAlreadyTaken?) {
+    val settled = already?.let { MedicationsStore.alreadyTakenRow(original, it) } ?: original
+    todayIntakes = todayIntakes.map { if (it.id == intakeId) settled else it }
+    onIntakesDidChange?.invoke()
+    if (already != null) Task { load(force = true) }
+}
+
+// omitted: topUpRemindersFromCache, isDoseStateConfirmed, wakeReconcileRemovesOnly: a wake in the background plans reminders, with that package
+// omitted: ledgerOnlyResolvedDoses, plannerResolvedSlots: what the reminder planner reads

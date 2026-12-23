@@ -1,0 +1,117 @@
+package dev.healthlog.android.repositories
+
+import dev.healthlog.android.services.HLLog
+import dev.healthlog.android.util.HLClock
+import dev.healthlog.android.util.HLError
+import dev.healthlog.android.util.tryOrNull
+import java.time.Instant
+import java.util.UUID
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.withContext
+
+/** Kinds that do no harm when they are sent again after more than a day, when the server has forgotten their key. */
+internal val resendSafeAtAnyAge: Set<OutboxKind> = OutboxReplayService.deleteKinds + OutboxReplayService.externalIdDedupedKinds + setOf(
+    OutboxKind.takeMedication, OutboxKind.logMedicationIntake, OutboxKind.updateIntake,
+    OutboxKind.updateMeasurement, OutboxKind.updateMood, OutboxKind.updateMedication, OutboxKind.updateMedicationInventory,
+    OutboxKind.updateThresholds, OutboxKind.updateInsightsLayout,
+    OutboxKind.logCycleDayLog, OutboxKind.updateCycleDayLog, OutboxKind.cyclePeriod,
+    OutboxKind.updateLab, OutboxKind.restoreLabs, OutboxKind.updateBiomarker,
+    OutboxKind.updateIllnessEpisode, OutboxKind.restoreIllnessEpisode, OutboxKind.resolveIllnessEpisode, OutboxKind.upsertIllnessDayLog,
+    OutboxKind.updateAllergy, OutboxKind.updateFamilyHistory, OutboxKind.updateCustomMetric, OutboxKind.updateCustomMetricEntry,
+    OutboxKind.coachAboutMeAdopt, OutboxKind.coachAboutMeDismissQuestion,
+)
+
+/** A tap on "Take" never vanishes: these keep their row whoever cancels the send. */
+internal val takeKinds: Set<OutboxKind> = setOf(OutboxKind.takeMedication, OutboxKind.logMedicationIntake)
+
+/**
+ * Stores the write, then sends it. There is no moment in which it is neither
+ * stored nor on the server.
+ *
+ * Done: the row goes. No answer or no connection: it stays, and the caller gets
+ * the error it can tell apart by `shouldPersistToOutbox`. Refused: it goes.
+ */
+suspend fun <Result> OutboxQueue.writeAhead(
+    op: OutboxQueue.Operation,
+    now: Instant = HLClock.now(),
+    send: suspend () -> Result,
+): Result = withContext(isolation) {
+    liveSendIDs.add(op.id)
+    try {
+        val heldToWindow = op.kind !in resendSafeAtAnyAge
+        val row = if (heldToWindow) op.copy(lastError = OutboxReplayService.unconfirmedMarker(op, now)) else op
+        val seenAtStart = broadcastGeneration
+        val persisted = try {
+            enqueueUnannounced(row)
+            true
+        } catch (cancellation: CancellationException) {
+            throw cancellation
+        } catch (_: Exception) {
+            // No net. If the send fails too, the person is told below.
+            HLLog.outbox.error("Write-ahead enqueue failed")
+            false
+        }
+        try {
+            val result = send()
+            if (persisted) withContext(NonCancellable) { settleLanded(op.id, seenAtStart) }
+            result
+        } catch (error: Exception) {
+            withContext(NonCancellable) { settleFailed(op, error, persisted, heldToWindow, seenAtStart) }
+            currentCoroutineContext().ensureActive()
+            if (error is HLError && error.shouldPersistToOutbox && !persisted) throw HLError.NotPersisted(error.toString())
+            if (persisted && op.kind in takeKinds && keepsRow(cancelledBy = error)) throw HLError.Network(HLError.Underlying.WriteCancelled)
+            throw error
+        }
+    } finally {
+        liveSendIDs.remove(op.id)
+    }
+}
+
+private suspend fun OutboxQueue.settleFailed(
+    op: OutboxQueue.Operation,
+    error: Exception,
+    persisted: Boolean,
+    heldToWindow: Boolean,
+    seenAtStart: Long,
+) {
+    if (!persisted) return
+    if (error is HLError && error.shouldPersistToOutbox) {
+        // It never left the device: an ordinary waiting row.
+        if (heldToWindow && !mayHaveLeftTheDevice(error, op.kind)) tryOrNull { resolvedStore().clearLastError(op.id) }
+        broadcast()
+        return
+    }
+    if (op.kind in takeKinds && keepsRow(cancelledBy = error)) {
+        HLLog.outbox.info("Write-ahead send cancelled, row kept for replay")
+        broadcast()
+        return
+    }
+    tryOrNull { removeUnannounced(op.id) }
+    if (broadcastGeneration != seenAtStart) broadcast()
+}
+
+/** Cancelled with its task. A refusal or an unreadable answer is something else. */
+internal fun keepsRow(cancelledBy: Throwable): Boolean = cancelledBy is CancellationException || cancelledBy == HLError.Canceled
+
+private fun mayHaveLeftTheDevice(error: HLError, kind: OutboxKind): Boolean =
+    error == HLError.Network(HLError.Underlying.WriteCancelled) || OutboxReplayService.mayHaveLanded(error, kind)
+
+/** The server has it. A row that cannot be removed is at least marked, so it is never sent again. */
+private suspend fun OutboxQueue.settleLanded(id: UUID, seenAtStart: Long) {
+    if (tryOrNull { removeUnannounced(id) } == null) {
+        HLLog.outbox.error("Write-ahead remove failed")
+        tryOrNull { resolvedStore().markDelivered(id) }
+    }
+    // Only when a listener was told of the row in between.
+    if (broadcastGeneration != seenAtStart) broadcast()
+}
+
+/** Not while the first send runs, and not when the row is gone. */
+internal suspend fun OutboxQueue.isReplayable(id: UUID): Boolean = withContext(isolation) {
+    id !in liveSendIDs && tryOrNull { resolvedStore().exists(id) } != false
+}
+
+// omitted: recoverOrDegradeStore: in OutboxStoreRecovery.kt

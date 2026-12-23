@@ -27,7 +27,7 @@ sealed interface IntakeAnsweredSlot {
         get() = this == NoSlot
 
     companion object {
-        internal fun decode(from: KeyedDecodingContainer, forKey: String): IntakeAnsweredSlot {
+        fun decode(from: KeyedDecodingContainer, forKey: String): IntakeAnsweredSlot {
             if (!from.contains(forKey)) return Unstated
             if (from.decodeNil(forKey)) return NoSlot
             tryOrNull { from.decodeDate(forKey) }?.let { return Slot(it) }
@@ -35,7 +35,7 @@ sealed interface IntakeAnsweredSlot {
             return Unstated
         }
 
-        internal fun parse(raw: String): Instant? = iso8601WithFractional(raw)
+        fun parse(raw: String): Instant? = iso8601WithFractional(raw)
     }
 }
 

@@ -17,4 +17,6 @@ data class MedicationAutoMarkTakenFormValue(val isOn: Boolean = false, val serve
     val write: Boolean?
         get() = if (server == null || isOn == server) null else isOn
 }
-// omitted: canManageMedications: needs AccountAccess of User.swift; the row stays open for it
+/** Whoever sees another person's record needs the right to write medications. */
+val AccountAccess.canManageMedications: Boolean
+    get() = active?.allows(AccountAccessSection.medications, write = true) ?: true

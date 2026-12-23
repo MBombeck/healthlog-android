@@ -1,0 +1,97 @@
+package dev.healthlog.android.repositories
+
+import dev.healthlog.android.services.HLLog
+import dev.healthlog.android.util.HLError
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.withContext
+
+/** One pass over the queue. A second call while one runs is caught up on when that one ends. */
+suspend fun OutboxReplayService.runOnce() = withContext(isolation) {
+    // Someone from outside asked: the passes of its own may start counting again.
+    rerun.streak = 0
+    runGuardedPass()
+}
+
+internal suspend fun OutboxReplayService.runGuardedPass() {
+    var again = true
+    while (again) {
+        val generation = beginRun()
+        if (generation == null) {
+            // What this call had to add is picked up when the running pass ends.
+            rerun.triggerTurnedAway = true
+            return
+        }
+        rerun.triggerTurnedAway = false
+        rerun.failedThisPass = false
+        val startedAt = clock()
+        var ownedTheGuard = false
+        try {
+            // Without a session every row would only meet a 401.
+            if (sessionGate?.admitsPass?.invoke() != false) {
+                runPass(generation)
+            } else {
+                HLLog.outbox.info("Outbox replay without a session, pass left out")
+            }
+        } finally {
+            withContext(NonCancellable) {
+                ownedTheGuard = isCurrentRun(generation)
+                endRun(generation, startedAt)
+            }
+        }
+        again = ownedTheGuard && rerun.triggerTurnedAway
+    }
+}
+
+private suspend fun OutboxReplayService.runPass(generation: Long) {
+    runPhase = "snapshot"
+    val snapshot = outbox.snapshot()
+    reportUnreadableRows()
+    if (snapshot.isEmpty()) return
+    HLLog.outbox.info("Outbox replay starts (${snapshot.size} operations)")
+    runPhase = "server health probe"
+    val degraded = serverHealthDegraded?.invoke() ?: false
+    val now = clock()
+    idRemap.clear()
+    // Records whose earlier write failed in this pass. The later ones wait, or
+    // an edit would arrive before what it edits.
+    val blockedEntities = mutableSetOf<String>()
+    for (op in snapshot) {
+        // The watchdog started another pass: this one sends nothing more.
+        if (!isCurrentRun(generation)) break
+        // Read again for every row: someone else may sign in during a long pass.
+        val currentUser = currentUserProvider()
+        val quarantine = op.quarantineReason(currentUserID = currentUser)
+        if (quarantine != null) {
+            HLLog.outbox.warning("Op ${op.kind.rawValue} quarantined (${quarantine.name}), retained, not transmitted")
+            continue
+        }
+        if (op.ownerUserID != null && op.ownerUserID != currentUser) {
+            HLLog.outbox.warning("Op ${op.kind.rawValue} owner-mismatch, retained for its owner, not transmitted")
+            continue
+        }
+        if (holdsThisPass(op, now)) continue
+        if (op.clientEntityId != null && op.clientEntityId in blockedEntities) continue
+        try {
+            runPhase = "dispatch ${op.kind.rawValue}"
+            val createdServerId = pausingOnRateLimit(op, passStartedAt = now) { dispatchBoundToOwner(op) }
+            onReplaySuccess(op, createdServerId, generation)
+        } catch (cancellation: CancellationException) {
+            onInterrupted(op)
+            throw cancellation
+        } catch (error: Exception) {
+            when {
+                OutboxReplayService.isInterruption(error) -> return onInterrupted(op)
+                !isCurrentRun(generation) -> return onSuperseded(op)
+                error is HLError && error.shouldPersistToOutbox -> {
+                    op.clientEntityId?.let { blockedEntities += it }
+                    onRetriableFailure(op, error, degraded, now)
+                }
+                error is OutboxReplayService.UndecodablePayload -> onUndecodablePayload(op, error, now)
+                else -> blockedEntities += holdingDependents(op, afterNonRetriable = error, now = now)
+            }
+        }
+    }
+    finishPass(generation, now)
+    armRerunIfWaiting(after = snapshot, currentUser = currentUserProvider(), generation = generation)
+}

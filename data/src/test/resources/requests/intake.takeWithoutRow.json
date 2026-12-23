@@ -1,0 +1,53 @@
+{
+  "exchanges" : [
+    {
+      "body" : {
+        "entries" : [
+          {
+            "idempotencyKey" : "00000000-0000-4000-8000-000000000001",
+            "medicationId" : "med-1",
+            "scheduledFor" : "2026-12-23T06:00:00Z",
+            "skipped" : false,
+            "takenAt" : "2026-12-23T06:00:00Z"
+          }
+        ]
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "00000000-0000-4000-8000-000000000001",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/medications/intake/bulk",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "entries" : [
+            {
+              "index" : 0,
+              "intake" : {
+                "id" : "intake-9",
+                "syncVersion" : 2
+              },
+              "slotInstant" : "2026-12-23T06:00:00.000Z",
+              "status" : "inserted"
+            }
+          ]
+        },
+        "error" : null
+      },
+      "status" : 200
+    }
+  ],
+  "flow" : "intake.takeWithoutRow",
+  "moment" : "2026-12-23T12:07:27Z",
+  "said" : [
+
+  ]
+}

@@ -17,31 +17,21 @@ import dev.healthlog.android.stores.plotReferenceLines
 // omitted: ReferenceLineMarks, ReferenceLineStyle: other names for HLChartReferenceLines and HLReferenceLineStyle
 // The bands, the logarithmic domain and showsMeasuredPoints are in :core, see MetricTargetBand.kt and MetricChartMath.kt.
 
-/** The layers of a detail chart, the lowest first, so no line crosses a reading. The words of the lines stand above everything. */
-enum class MetricChartLayer { bands, references, series }
+// omitted: Layer, layerOrder, bands, references, series: the order stands in the two functions below. No line crosses a reading, and the
+// words of a line stand under the series too, as Swift Charts draws them (the comment in the Swift file says above).
 
-val MetricChartContent.layerOrder: List<MetricChartLayer>
-    get() = listOf(MetricChartLayer.bands, MetricChartLayer.references, MetricChartLayer.series)
-
-/** The marks of a detail chart, with the server's lines and the target below the series. */
-fun DrawScope.drawMarks(
-    proxy: HLChartProxy,
-    kind: MetricKind,
-    points: List<SeriesPoint>,
-    emphasisTint: Color?,
-    references: HLChartReferenceLines,
-    bands: List<MetricTargetBand> = emptyList(),
-) {
-    for (layer in MetricChartContent.layerOrder) {
-        when (layer) {
-            MetricChartLayer.bands -> for (band in bands) {
-                val top = proxy.y(band.upper)
-                drawRect(band.fill, Offset(0f, top), Size(size.width, proxy.y(band.lower) - top))
-            }
-            MetricChartLayer.references -> with(references) { draw(proxy) }
-            MetricChartLayer.series -> drawMarks(proxy, kind, points, emphasisTint, showsPoints = kind.showsMeasuredPoints)
-        }
+/** The lowest layer: the target as a pale band. Between it and [drawMarks] stand the words of the lines. */
+fun DrawScope.drawBands(proxy: HLChartProxy, bands: List<MetricTargetBand>) {
+    for (band in bands) {
+        val top = proxy.y(band.upper)
+        drawRect(band.fill, Offset(0f, top), Size(size.width, proxy.y(band.lower) - top))
     }
+}
+
+/** The marks of a detail chart above its bands: the server's lines, and the series over them. */
+fun DrawScope.drawMarks(proxy: HLChartProxy, kind: MetricKind, points: List<SeriesPoint>, emphasisTint: Color?, references: HLChartReferenceLines) {
+    with(references) { draw(proxy) }
+    drawMarks(proxy, kind, points, emphasisTint, showsPoints = kind.showsMeasuredPoints)
 }
 
 /** The server's lines, in the unit the chart draws in. */

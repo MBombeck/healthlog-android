@@ -42,8 +42,7 @@ class InsightsMetricScreenCapture(variant: CaptureVariant) : ScreenCapture(varia
             name,
             before = {
                 waitFor(settled)
-                waitUntil(TIMEOUT) { !store.isLoading }
-                waitForIdle()
+                settle { !store.isLoading }
                 before()
             },
         ) {
@@ -55,9 +54,19 @@ class InsightsMetricScreenCapture(variant: CaptureVariant) : ScreenCapture(varia
     private fun ComposeContentTestRule.waitFor(tag: String) =
         waitUntil(TIMEOUT) { onAllNodes(hasTestTag(tag), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty() }
 
+    /** Looks after the main thread has done its work: the stores run on it. */
+    private fun ComposeContentTestRule.settle(condition: () -> Boolean) {
+        waitUntil(TIMEOUT) {
+            waitForIdle()
+            condition()
+        }
+        waitForIdle()
+    }
+
     private fun ComposeContentTestRule.show(tag: String) {
         waitFor(tag)
-        onNodeWithTag(tag, useUnmergedTree = true).performScrollTo()
+        // The forms a ViewThatFits did not choose are in the tree as well.
+        onAllNodes(hasTestTag(tag), useUnmergedTree = true)[0].performScrollTo()
         waitForIdle()
     }
 
@@ -128,7 +137,7 @@ class InsightsMetricScreenCapture(variant: CaptureVariant) : ScreenCapture(varia
             waitForIdle()
             runOnUiThread { state.store.choosePartOfDay(BloodPressureTimeOfDay.Part.morning) }
             waitFor("chart.card.caption")
-            waitUntil(TIMEOUT) { state.store.partOfDayChart.series != null }
+            settle { state.store.partOfDayChart.series != null }
             show("insights.metric.advanced")
         }
     }

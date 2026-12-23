@@ -1,6 +1,9 @@
 package dev.healthlog.android.designsystem
 
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxScope
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.runtime.Composable
@@ -112,6 +115,10 @@ fun HLChart(
     shownDomain: ClosedFloatingPointRange<Double> = domain,
     /** `proxy.plotFrame`: where the plot begins and how wide it is, for what stands under it. */
     onPlotSpan: (leading: Dp, width: Dp) -> Unit = { _, _ -> },
+    /** Drawn on the grid, below everything else. */
+    behind: (DrawScope.(HLChartProxy) -> Unit)? = null,
+    /** Texts below the marks: Swift Charts draws an annotation in the layer of its mark, and the series runs over it. */
+    underlay: (@Composable BoxScope.(HLChartProxy) -> Unit)? = null,
     overlay: (@Composable (HLChartProxy) -> Unit)? = null,
     plot: DrawScope.(HLChartProxy) -> Unit,
 ) {
@@ -144,9 +151,13 @@ fun HLChart(
                         val x = proxy.x(date)
                         drawLine(grid, Offset(x, 0f), Offset(x, size.height), line, pathEffect = dashes)
                     }
-                    plot(proxy)
+                    behind?.invoke(this, proxy)
                 },
-            ) { plotSize?.let { overlay?.invoke(proxy(it)) } }
+            ) {
+                plotSize?.let { underlay?.invoke(this, proxy(it)) }
+                Spacer(Modifier.fillMaxSize().drawBehind { plot(proxy(size)) })
+                plotSize?.let { overlay?.invoke(proxy(it)) }
+            }
             for (value in ticks) Text(HLChartAxis.valueLabel(value, label), HLTextRole.chartAxis)
             dateTicks.forEachIndexed { index, date ->
                 Box { if (HLChartDateAxis.showsLabel(index, typeSize)) Text(LocaleFormats.current.date(date, format, locale, calendar.timeZone), HLTextRole.chartAxis) }
@@ -195,22 +206,28 @@ fun chartTicks(domain: ClosedFloatingPointRange<Double>, step: Double?, typeSize
  * `AxisMarkValues.automatic(desiredCount:)`. Apple does not say how it chooses;
  * this rule gives the same ticks as the running framework on every domain of
  * `port/vectors/values/chart-ticks.json`: of the steps 1, 2, 2.5 and 5 times a
- * power of ten the one whose number of ticks comes closest, the finer of two.
+ * power of ten the one whose number of ticks comes closest, the finer of two. A
+ * step of 2.5 or 0.25, which makes the labels longer, loses against its equal.
  */
 internal fun automaticTicks(domain: ClosedFloatingPointRange<Double>, desiredCount: Int): List<Double> {
     val span = domain.endInclusive - domain.start
     if (span <= 0 || !span.isFinite()) return emptyList()
-    return niceSteps(span).map { multiples(domain, it) }.minBy { abs(it.size - desiredCount) }
+    val step = niceSteps(span).minBy { 2 * abs(multiples(domain, it.size).size - desiredCount) + it.penalty }
+    return multiples(domain, step.size)
 }
 
 /** What `.automatic` without a number aims at. */
 private const val automaticTickCount = 4
 
 /** From fine to coarse. */
-private fun niceSteps(span: Double): List<Double> {
-    val power = floor(log10(span))
-    return (power.toInt() - 2..power.toInt()).flatMap { exponent -> listOf(1.0, 2.0, 2.5, 5.0).map { it * 10.0.pow(exponent) } }
+private fun niceSteps(span: Double): List<NiceStep> {
+    val power = floor(log10(span)).toInt()
+    return (power - 2..power).flatMap { exponent ->
+        listOf(1.0, 2.0, 2.5, 5.0).map { NiceStep(size = it * 10.0.pow(exponent), penalty = if (it == 2.5 && exponent < 1) 1 else 0) }
+    }
 }
+
+private class NiceStep(val size: Double, val penalty: Int)
 
 private fun multiples(domain: ClosedFloatingPointRange<Double>, step: Double): List<Double> {
     val first = ceil(domain.start / step - 1e-9).toLong()
@@ -221,7 +238,7 @@ private fun multiples(domain: ClosedFloatingPointRange<Double>, step: Double): L
 /** The domain Swift Charts gives numbers it is told nothing about: from zero, up to the next tick. */
 internal fun automaticDomain(values: List<Double>): ClosedFloatingPointRange<Double> {
     val high = values.filter { it.isFinite() }.maxOrNull()?.takeIf { it > 0 } ?: return 0.0..1.0
-    val step = niceSteps(high).minBy { abs(ceil(high / it - 1e-9).toInt() + 1 - automaticTickCount) }
+    val step = niceSteps(high).minBy { 2 * abs(ceil(high / it.size - 1e-9).toInt() + 1 - automaticTickCount) + it.penalty }.size
     return 0.0..ceil(high / step - 1e-9) * step
 }
 

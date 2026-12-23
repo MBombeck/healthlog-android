@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -37,7 +38,6 @@ import dev.healthlog.android.designsystem.relativeTime
 import dev.healthlog.android.medicalsources.MedicalSourceTopic
 import dev.healthlog.android.repositories.MetricStatusDTO
 import java.time.Instant
-import java.util.Locale
 
 /** The face of the assessment. */
 sealed interface AssessmentCardState {
@@ -113,7 +113,7 @@ private fun provenance(state: AssessmentCardState.Ready) {
     val words = if (state.updatedAt == null) {
         label
     } else {
-        "$label, ${localizedString("insights.briefingHero.generatedPrefix").lowercase(Locale.getDefault())} ${HLDateFormat.relativeTime(state.updatedAt)}"
+        "$label, ${localizedString("insights.briefingHero.generatedPrefix").lowercase(LocalConfiguration.current.locales[0])} ${HLDateFormat.relativeTime(state.updatedAt)}"
     }
     val cached = localizedString("Cached")
     Row(

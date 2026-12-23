@@ -382,9 +382,13 @@ internal fun MetricChart(
         shownDates = shown.dates,
         shownDomain = shown.domain,
         onPlotSpan = { leading, width -> onPlotSpan(ChartPlotSpan(leading, width)) },
+        behind = { proxy ->
+            with(ChartContextChartContent) { draw(proxy, marks, domain) }
+            drawBands(proxy, bands)
+        },
+        underlay = { proxy -> with(references) { Labels(proxy) } },
         overlay = { proxy ->
             Box(Modifier.fillMaxSize().hlChartScrub(selectedDate, proxy, onSelect) { ChartCard.scrubAnnouncement(it, points, kind, units, unit) }) {
-                with(references) { Labels(proxy) }
                 if (selected != null) {
                     with(HLChartScrubber) {
                         HLSeriesPointCallout(
@@ -397,8 +401,7 @@ internal fun MetricChart(
             }
         },
     ) { proxy ->
-        with(ChartContextChartContent) { draw(proxy, marks, domain) }
-        drawMarks(proxy, kind, plotted, emphasisTint, references, bands)
+        drawMarks(proxy, kind, plotted, emphasisTint, references)
         if (selected != null) with(HLChartScrubber) { drawSelection(proxy, selected.at, selected.value, selected.secondary) }
     }
 }

@@ -1,0 +1,191 @@
+package dev.healthlog.android.services
+
+import android.app.Notification
+import android.app.NotificationManager
+import android.app.PendingIntent
+import android.content.Context
+import android.content.Intent
+import android.graphics.drawable.Icon
+import android.net.Uri
+import android.service.notification.StatusBarNotification
+import dev.healthlog.android.models.DoseAlarm
+import dev.healthlog.android.models.Medication
+import dev.healthlog.android.platform.R
+import dev.healthlog.android.repositories.MedicationAlreadyTaken
+import dev.healthlog.android.repositories.MedicationSnooze
+import dev.healthlog.android.util.localized
+import java.time.Instant
+import java.util.UUID
+
+/** What a notification of the app looks like. Built from what lies on the phone, never from an answer of the server. */
+class DoseNotification(private val context: Context) {
+    private val notifications = context.getSystemService(NotificationManager::class.java)
+
+    /** The three buttons of iOS. */
+    enum class Button(val action: String) {
+        take("dev.healthlog.android.DOSE_TAKE"),
+        snooze("dev.healthlog.android.DOSE_SNOOZE"),
+        skip("dev.healthlog.android.DOSE_SKIP"),
+    }
+
+    val isAllowed: Boolean
+        get() = notifications.areNotificationsEnabled()
+
+    /** [quietly] after the neutral one rang already, or when a refused dose is offered again. */
+    fun show(alarm: DoseAlarm, medication: Medication, quietly: Boolean = false) = notifications.notify(alarm.doseKey, doseID, build(alarm, medication, quietly))
+
+    internal fun build(alarm: DoseAlarm, medication: Medication, quietly: Boolean = false): Notification {
+        val text = NotificationContentPrivacy.apply(named(alarm, medication), NotificationContentPrivacy.Kind.reminder)
+        val channel = if (alarm.isCritical) NotificationChannels.criticalDose else NotificationChannels.dose
+        val builder = builder(channel, text)
+            .setWhen(alarm.occurrence.toEpochMilli())
+            .setShowWhen(true)
+            .setCategory(if (alarm.isCritical) Notification.CATEGORY_ALARM else Notification.CATEGORY_REMINDER)
+            .setContentIntent(landing(alarm))
+            // On a locked phone that hides what is private, and while the screen is shared.
+            .setPublicVersion(builder(channel, neutral).build())
+            .setOngoing(alarm.isCritical)
+        // One id per notification, so two taps are one dose, and another ring of the same dose is another answer.
+        val answerID = UUID.randomUUID().toString()
+        for ((button, title) in listOf(
+            Button.take to localized("med.dose.action.take"),
+            Button.snooze to MedicationSnooze.actionTitle(),
+            Button.skip to localized("med.dose.action.skip"),
+        )) builder.addAction(Notification.Action.Builder(null as Icon?, title, answer(button, alarm, answerID)).build())
+        if (quietly) builder.quiet()
+        return builder.build().also {
+            // Rings until somebody answers, as an alarm does.
+            if (alarm.isCritical && !quietly) it.flags = it.flags or Notification.FLAG_INSISTENT
+        }
+    }
+
+    /** Name and dose. An alarm says it in one line, as on iOS. */
+    private fun named(alarm: DoseAlarm, medication: Medication): NotificationContentPrivacy.Text {
+        val hidesName = LockScreenPrivacy.hideMedicationName()
+        if (!alarm.isCritical) return if (hidesName) neutral else NotificationContentPrivacy.Text(medication.name, medication.dose)
+        val title = when {
+            hidesName || medication.name.isBlank() -> localized("alarm.med.title")
+            medication.dose.isBlank() -> localized("%@ due", medication.name.trim())
+            else -> localized("%@ (%@) due", medication.name.trim(), medication.dose.trim())
+        }
+        return NotificationContentPrivacy.Text(title, "")
+    }
+
+    private val neutral: NotificationContentPrivacy.Text
+        get() = NotificationContentPrivacy.Text(localized("Medication reminder"), "")
+
+    /** Before the first unlock. Names nothing and offers nothing, there is no store to write to yet. */
+    fun showLocked() = notifications.notify(
+        lockedTag, doseID,
+        builder(NotificationChannels.dose, NotificationContentPrivacy.Text(localized("android.reminders.locked.title"), ""))
+            .setCategory(Notification.CATEGORY_REMINDER)
+            .build(),
+    )
+
+    fun withdrawLocked() = notifications.cancel(lockedTag, doseID)
+
+    fun withdraw(alarm: DoseAlarm) = notifications.cancel(alarm.doseKey, doseID)
+
+    fun withdrawAll() = notifications.cancelAll()
+
+    /** The doses that stand in the shade right now. */
+    fun shown(): Set<String> = notifications.activeNotifications.filter { it.id == doseID }.mapNotNull(StatusBarNotification::getTag).toSet()
+
+    /** A tap on "Take" for a dose somebody recorded before. Nothing was written, and no page is there to say so. */
+    fun showAlreadyTaken(already: MedicationAlreadyTaken) {
+        val text = NotificationContentPrivacy.apply(
+            NotificationContentPrivacy.Text(localized("med.already_taken.title"), already.message), NotificationContentPrivacy.Kind.healthData,
+        )
+        notifications.notify("med-already-taken-${UUID.randomUUID()}", noticeID, builder(NotificationChannels.notices, text).setContentIntent(openApp(context)).quiet().build())
+    }
+
+    fun showLowSupply(medication: Medication, runwayDays: Int) {
+        val body = if (LockScreenPrivacy.hideMedicationName()) {
+            localized("med.lowstock.push.body.hidden")
+        } else {
+            localized("med.lowstock.push.body", medication.name, runwayDays)
+        }
+        val text = NotificationContentPrivacy.apply(NotificationContentPrivacy.Text(localized("med.lowstock.push.title"), body), NotificationContentPrivacy.Kind.healthData)
+        notifications.notify("low-supply-local.${medication.id}", noticeID, builder(NotificationChannels.lowSupply, text).setContentIntent(landing(medication.id, null)).build())
+    }
+
+    fun withdrawLowSupply(medicationID: String) = notifications.cancel("low-supply-local.$medicationID", noticeID)
+
+    /** One at a time. Names no medication and no account. */
+    fun showSessionEnded() = notifications.notify(
+        "hl.session.ended", noticeID,
+        builder(NotificationChannels.notices, NotificationContentPrivacy.Text(localized("session.ended.notification.title"), localized("session.ended.notification.body")))
+            .setContentIntent(openApp(context))
+            .build(),
+    )
+
+    /** From the settings: whether anything arrives at all, on the channel a dose uses. */
+    fun showTest() = notifications.notify(
+        "healthlog.test", noticeID,
+        builder(NotificationChannels.dose, NotificationContentPrivacy.Text(localized("HealthLog — Test"), localized("If you see this, your notifications work.")))
+            .setContentIntent(openApp(context))
+            .build(),
+    )
+
+    private fun builder(channel: NotificationChannels, text: NotificationContentPrivacy.Text): Notification.Builder {
+        val builder = Notification.Builder(context, channel.id)
+            .setSmallIcon(R.drawable.ic_notification)
+            .setContentTitle(text.title)
+            .setVisibility(Notification.VISIBILITY_PRIVATE)
+            .setAutoCancel(true)
+        if (text.body.isNotEmpty()) builder.setContentText(text.body).setStyle(Notification.BigTextStyle().bigText(text.body))
+        return builder
+    }
+
+    /** Appears without a sound: only the summary of its group would make one, and there is none. */
+    private fun Notification.Builder.quiet(): Notification.Builder = setGroup("quiet").setGroupAlertBehavior(Notification.GROUP_ALERT_SUMMARY)
+
+    private fun answer(button: Button, alarm: DoseAlarm, answerID: String): PendingIntent = PendingIntent.getBroadcast(
+        context, 0,
+        Intent(context, DoseActionReceiver::class.java)
+            .setAction(button.action)
+            .setData(Uri.fromParts("dose", alarm.doseKey, null))
+            .putExtra(doseKeyExtra, alarm.doseKey)
+            .putExtra(answerIDExtra, answerID),
+        PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+    )
+
+    private fun landing(alarm: DoseAlarm): PendingIntent = landing(alarm.medicationId, alarm.booking().scheduledFor)
+
+    private fun landing(medicationID: String, slot: Instant?): PendingIntent {
+        val intent = appIntent(context)
+            .setData(Uri.fromParts("dose", "$medicationID@${slot?.epochSecond}", null))
+            .putExtra(medicationIDExtra, medicationID)
+        if (slot != null) intent.putExtra(slotExtra, slot.toEpochMilli())
+        return PendingIntent.getActivity(context, 0, intent, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
+    }
+
+    /** What a tap on a reminder asks for: the medication, and the dose if it named one. */
+    data class Landing(val medicationID: String, val slot: Instant?)
+
+    companion object {
+        private const val doseID = 1
+        private const val noticeID = 2
+        private const val lockedTag = "locked"
+        internal const val doseKeyExtra = "doseKey"
+        internal const val answerIDExtra = "answerID"
+        private const val medicationIDExtra = "medicationID"
+        private const val slotExtra = "slot"
+
+        private fun appIntent(context: Context): Intent = Intent(context, (context.applicationContext as HealthLogHost).mainActivity)
+            .setAction(Intent.ACTION_VIEW)
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+
+        /** The app as it was left. */
+        fun openApp(context: Context): PendingIntent = PendingIntent.getActivity(context, 0, appIntent(context), PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
+
+        /** Null for any other way the app was opened. Read once: turning the phone must not lead there again. */
+        fun landing(intent: Intent?): Landing? {
+            if (intent == null) return null
+            val medicationID = intent.getStringExtra(medicationIDExtra) ?: return null
+            val slot = intent.getLongExtra(slotExtra, -1).takeIf { it >= 0 }?.let(Instant::ofEpochMilli)
+            intent.removeExtra(medicationIDExtra)
+            return Landing(medicationID, slot)
+        }
+    }
+}

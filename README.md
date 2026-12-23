@@ -43,6 +43,10 @@ The checks against the iOS source need a copy of it. Locally: `git clone https:/
 
 By hand, before a release and after a change to the sign-in or the network: the workflow "Real server" installs the app on an emulator and walks from the first account to the second sign-in against the published server image.
 
+At night and by hand: the workflow "Reminders" puts a phone to sleep, restarts it, takes its rights away and turns its clock, and looks whether each reminder still comes (`tools/emulator/reminders.py`, one case for everything a phone does to an alarm). What an emulator cannot show, the battery rules of Samsung and Xiaomi over days, the reminder log in the settings of the app does: a tester shares it from the phone.
+
+`./gradlew :app:assemblePlay` is the release without the direct question about the battery, which Google Play does not allow.
+
 ## Licence
 
 [PolyForm Noncommercial 1.0.0](LICENSE), like the iOS app.

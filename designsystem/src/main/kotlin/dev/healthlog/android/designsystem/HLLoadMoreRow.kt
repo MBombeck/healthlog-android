@@ -1,0 +1,58 @@
+package dev.healthlog.android.designsystem
+
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.unit.Dp
+
+object HLLoadMoreRow {
+    /** How the next page is asked for. */
+    enum class Trigger {
+        /** The row loads when it appears: the last row of a list. */
+        onAppear,
+
+        /** The link "Load more": the end of a page of cards. */
+        link,
+    }
+
+    /** What the row shows. */
+    sealed interface Shape {
+        data object Hidden : Shape
+        data object Link : Shape
+
+        /** The spinner; [loadsOnAppear] when its appearing asks for the page. */
+        data class Progress(val loadsOnAppear: Boolean) : Shape
+    }
+
+    const val identifier = "hl.loadMore"
+
+    /** Link and spinner stand at the same height, so nothing below jumps. */
+    val height: Dp = HLLinkButton.hitHeight
+
+    fun shape(hasMore: Boolean, isLoading: Boolean, trigger: Trigger): Shape = when {
+        !hasMore -> Shape.Hidden
+        trigger == Trigger.onAppear -> Shape.Progress(loadsOnAppear = !isLoading)
+        isLoading -> Shape.Progress(loadsOnAppear = false)
+        else -> Shape.Link
+    }
+}
+
+/** The end of a list that has more: one form for "load more" everywhere. */
+@Composable
+fun HLLoadMoreRow(hasMore: Boolean, isLoading: Boolean, modifier: Modifier = Modifier, trigger: HLLoadMoreRow.Trigger = HLLoadMoreRow.Trigger.link, load: () -> Unit) {
+    when (val shape = HLLoadMoreRow.shape(hasMore, isLoading, trigger)) {
+        HLLoadMoreRow.Shape.Hidden -> Unit
+        HLLoadMoreRow.Shape.Link -> HLLinkButton(localizedString("Load more"), modifier.testTag(HLLoadMoreRow.identifier), action = load)
+        is HLLoadMoreRow.Shape.Progress -> {
+            Box(modifier.fillMaxWidth().heightIn(min = HLLoadMoreRow.height), contentAlignment = Alignment.Center) {
+                HLInlineProgress(modifier = Modifier.testTag(HLLoadMoreRow.identifier))
+            }
+            if (shape.loadsOnAppear) LaunchedEffect(Unit) { load() }
+        }
+    }
+}

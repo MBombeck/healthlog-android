@@ -1,0 +1,156 @@
+package dev.healthlog.android.designsystem
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.interaction.InteractionSource
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.ime
+import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.union
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.compositionLocalOf
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.drawOutline
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.translate
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+import dev.chrisbanes.haze.HazeInput
+import dev.chrisbanes.haze.HazeState
+import dev.chrisbanes.haze.glass.GlassStyle
+import dev.chrisbanes.haze.glass.hazeGlass
+import dev.chrisbanes.haze.hazeSource
+import dev.chrisbanes.haze.rememberHazeState
+
+/**
+ * What glass looks through. iOS finds the pixels behind a glass view itself;
+ * here the content says that it can be looked through ([hlGlassSource]) and
+ * the control above it reads this. Null where a control has nothing but the
+ * page's own colour behind it, for example inside the scrolling content.
+ */
+internal val LocalHLGlassState = compositionLocalOf<HazeState?> { null }
+
+/** A layer of content with glass controls above it. */
+@Composable
+fun HLGlassScope(content: @Composable () -> Unit) {
+    val state = rememberHazeState()
+    CompositionLocalProvider(LocalHLGlassState provides state, content = content)
+}
+
+/** Marks content that glass above it shows. Glass inside the same content cannot look at it. */
+@Composable
+internal fun Modifier.hlGlassSource(): Modifier = LocalHLGlassState.current?.let { hazeSource(it) } ?: this
+
+/** Glass behind a surface of [cornerRadius], or [fallback] where transparency is reduced. */
+@Composable
+fun Modifier.hlGlassBackground(cornerRadius: Dp = HLRadius.card, fallback: Color = HLColor.surface): Modifier =
+    hlGlassEffect(RoundedCornerShape(cornerRadius), fallback = fallback)
+
+/**
+ * Glass on a floating control. [interactionSource] makes it answer a touch,
+ * `.interactive()`; only for controls that are tapped. Devices without the
+ * effect (below Android 12) get Haze's own simpler drawing.
+ */
+@Composable
+fun Modifier.hlGlassEffect(
+    shape: RoundedCornerShape = CircleShape,
+    interactionSource: InteractionSource? = null,
+    fallback: Color = HLColor.backgroundEleva,
+): Modifier = when (HLSurfaceOpacity.resolve(LocalAccessibilityReduceTransparency.current)) {
+    HLSurfaceOpacity.Resolution.opaque -> background(fallback, shape)
+    HLSurfaceOpacity.Resolution.glass -> {
+        val state = LocalHLGlassState.current
+        if (state == null) {
+            hlGlassOnPage(shape)
+        } else {
+            val style = remember(shape) { GlassStyle.regular.then { shape(shape) } }
+            hazeGlass(input = HazeInput.Backdrop(state), style = style, interactionSource = interactionSource)
+        }
+    }
+}
+
+/**
+ * Glass over nothing but the colour of the page: what it shows is that colour,
+ * a little lighter, with the thin rim that glass has. Drawn, not rendered.
+ */
+@Composable
+private fun Modifier.hlGlassOnPage(shape: Shape): Modifier {
+    val dark = HLAppearance.colorScheme == ColorScheme.dark
+    val fill = if (dark) Color.White.opacity(0.10) else Color.White.opacity(0.55)
+    val rim = Color.White.opacity(if (dark) 0.28 else 0.9)
+    return this
+        .hlShadow(ShadowToken(Color.Black.opacity(if (dark) 0.25 else 0.08), radius = 6.dp, x = 0.dp, y = 2.dp), shape)
+        .background(fill, shape)
+        .hlGlassRim(shape, rim, outline = Color.Black.opacity(if (dark) 0.35 else 0.16))
+}
+
+/** Light along the upper and lower edge, a dark hairline around it. */
+private fun Modifier.hlGlassRim(shape: Shape, light: Color, outline: Color): Modifier = this
+    .strokeBorder(outline, 0.5.dp, shape)
+    .drawBehind {
+        val brush = Brush.verticalGradient(0f to light, 0.2f to light.opacity(0.0), 0.8f to light.opacity(0.0), 1f to light)
+        val inset = 0.5.dp.toPx()
+        val inner = shape.createOutline(Size(size.width - inset * 2, size.height - inset * 2), layoutDirection, this)
+        translate(inset, inset) { drawOutline(inner, brush, style = Stroke(1.dp.toPx())) }
+    }
+
+// omitted: hlScrollEdgeSoft: changes nothing on iOS either
+// omitted: hlGlassButtonStyle: no page of the proof uses it
+// omitted: apply, buttonStyled, Variant, regular, interactive: hlGlassEffect decides in place, with interactionSource for the interactive one
+// omitted: HLGlassEffectContainer, spacing, content: the one group that uses it is a single surface here (HLHeaderActionGroup)
+
+/** The measures of [HLBottomBar]. */
+object HLBottomBarMetrics {
+    /** The page margin, so the bar's buttons line up with the cards. */
+    val horizontalInset: Dp = HLLayout.pageMargin
+    val verticalInset: Dp = HLSpace.sm
+}
+
+/**
+ * `.hlBottomBar { }`: content with a bar pinned under it (buttons, an input
+ * line). The content scrolls behind the bar and fades into the page there,
+ * which is the soft scroll edge iOS draws. [content] gets the room the bar
+ * takes, to leave it free below its last element.
+ */
+@Composable
+fun HLBottomBar(bar: @Composable ColumnScope.() -> Unit, modifier: Modifier = Modifier, content: @Composable (barHeight: Dp) -> Unit) {
+    val density = LocalDensity.current
+    var height by remember { mutableStateOf(0.dp) }
+    Box(modifier, contentAlignment = Alignment.BottomCenter) {
+        content(height)
+        val page = HLSurface.primary
+        Column(
+            Modifier
+                .fillMaxWidth()
+                .onSizeChanged { height = with(density) { it.height.toDp() } }
+                .drawBehind {
+                    // Clear at the top, the page's colour from the first control on.
+                    drawRect(Brush.verticalGradient(0f to page.opacity(0.0), 0.35f to page.opacity(0.9), 1f to page))
+                }
+                .windowInsetsPadding(WindowInsets.navigationBars.union(WindowInsets.ime))
+                .padding(horizontal = HLBottomBarMetrics.horizontalInset, vertical = HLBottomBarMetrics.verticalInset),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            content = bar,
+        )
+    }
+}

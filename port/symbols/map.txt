@@ -1,0 +1,145 @@
+# The free symbol for each Apple symbol name: name, Material Symbols Rounded,
+# "fill" for the filled version. "own:" is a plain shape drawn in build.py.
+# The Apple name is only a key. No outline is taken from it; metrics.json holds
+# how much room the symbol takes on iOS, so the text beside it stays in place.
+# After a change: build.py (and measure.swift on a Mac for a new name).
+archivebox | inventory_2
+arrow.clockwise | refresh
+arrow.clockwise.circle | change_circle
+arrow.down | arrow_downward
+arrow.forward | arrow_forward
+arrow.right | arrow_forward
+arrow.triangle.2.circlepath | sync
+arrow.up | arrow_upward
+arrow.up.left.and.arrow.down.right | open_in_full
+arrow.up.right | arrow_outward
+arrow.uturn.backward.circle | undo
+arrowtriangle.down.fill | arrow_drop_down | fill
+arrowtriangle.up.fill | arrow_drop_up | fill
+bandage | healing
+bell | notifications
+bell.badge.fill | notifications_unread | fill
+book | menu_book
+books.vertical | newsstand
+calendar | calendar_month
+camera.viewfinder | center_focus_weak
+chart.bar.xaxis | bar_chart
+checklist | checklist
+checkmark | check
+checkmark.circle | check_circle
+checkmark.circle.fill | check_circle | fill
+checkmark.seal.fill | verified | fill
+checkmark.shield.fill | verified_user | fill
+chevron.backward | chevron_left
+chevron.down | keyboard_arrow_down
+chevron.forward | chevron_right
+chevron.left | chevron_left
+chevron.left.forwardslash.chevron.right | code
+chevron.right | chevron_right
+chevron.up | keyboard_arrow_up
+chevron.up.chevron.down | unfold_more
+circle | circle
+circle.dashed | own:dashed_circle
+circle.dotted | own:dotted_circle
+circle.fill | circle | fill
+circle.slash | block
+clock | schedule
+clock.arrow.circlepath | history
+clock.badge.exclamationmark | running_with_errors
+diamond.fill | own:rhombus | fill
+doc.on.doc | content_copy
+doc.text | description
+drop.fill | water_drop | fill
+ellipsis | more_horiz
+envelope.badge.person.crop.fill | contact_mail | fill
+exclamationmark.circle | error
+exclamationmark.shield.fill | gpp_maybe | fill
+exclamationmark.triangle | warning
+exclamationmark.triangle.fill | warning | fill
+eye | visibility
+eye.slash | visibility_off
+face.smiling | mood
+# Android names no brand for it; the fingerprint is what its own dialogs show.
+faceid | fingerprint
+figure | man
+figure.arms.open | accessibility_new
+figure.run | directions_run
+figure.stairs | stairs_2
+figure.stand | man
+figure.strengthtraining.functional | exercise
+figure.walk | directions_walk
+figure.walk.diamond | directions_walk
+figure.walk.motion | directions_walk
+flag.checkered | sports_score
+flame.fill | local_fire_department | fill
+forward.end | skip_next
+gearshape | settings
+globe | language
+hand.raised | front_hand
+hand.tap | touch_app
+headphones | headphones
+heart | favorite
+heart.circle.fill | favorite | fill
+heart.fill | favorite | fill
+heart.text.square | monitor_heart
+heart.text.square.fill | monitor_heart | fill
+humidity.fill | humidity_mid | fill
+info.circle | info
+iphone | mobile
+line.3.horizontal.decrease | filter_list
+line.3.horizontal.decrease.circle | filter_list
+lock.shield.fill | shield_lock | fill
+lungs | pulmonology
+lungs.fill | pulmonology | fill
+minus | remove
+minus.circle.fill | do_not_disturb_on | fill
+moon.fill | dark_mode | fill
+moon.zzz | bedtime
+moon.zzz.fill | bedtime | fill
+note.text | sticky_note_2
+pause.fill | pause | fill
+pencil | edit
+pencil.tip | ink_pen
+person.badge.key.fill | passkey | fill
+person.crop.circle | account_circle
+person.crop.circle.badge.plus | person_add
+person.crop.circle.fill | account_circle | fill
+pills | pill
+pills.circle | pill
+pills.fill | pill | fill
+pin | keep
+pin.slash | keep_off
+play.fill | play_arrow | fill
+plus | add
+questionmark.circle | help
+ruler | straighten
+scalemass | weight
+scalemass.fill | weight | fill
+shippingbox | package_2
+slider.horizontal.3 | tune
+sparkles | auto_awesome
+speaker.wave.2.fill | volume_up | fill
+square.and.arrow.down | download
+square.and.arrow.up | ios_share
+square.and.pencil | edit_square
+star | star
+star.fill | star | fill
+stethoscope | stethoscope
+stop.fill | stop | fill
+sun.max.fill | light_mode | fill
+syringe | syringe
+syringe.fill | syringe | fill
+testtube.2 | labs
+text.book.closed | book
+text.bubble | chat
+thermometer.medium | thermometer
+trash | delete
+trash.fill | delete | fill
+tray | inbox
+tray.full.fill | inbox | fill
+waterbottle | water_bottle
+waveform.path | airwave
+waveform.path.ecg | ecg
+waveform.path.ecg.rectangle | monitor_heart
+xmark | close
+xmark.circle.fill | cancel | fill

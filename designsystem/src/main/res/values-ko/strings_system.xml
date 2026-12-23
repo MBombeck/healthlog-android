@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Words of controls that iOS brings itself, so they are not in its catalogue of texts. -->
+<resources>
+    <string name="stepper_increment">증가</string>
+    <string name="stepper_decrement">감소</string>
+    <string name="calendar_previous_month">이전 달</string>
+    <string name="calendar_next_month">다음 달</string>
+    <string name="calendar_choose_month">월과 연도 선택</string>
+</resources>

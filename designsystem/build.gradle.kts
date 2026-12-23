@@ -18,6 +18,7 @@ dependencies {
     api(libs.compose.animation)
     api(libs.compose.ui)
     implementation(libs.haze)
+    implementation(libs.haze.glass)
 
     testImplementation(project(":testing"))
 }

@@ -1,0 +1,77 @@
+package dev.healthlog.android.designsystem
+
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.text.input.VisualTransformation
+import androidx.compose.ui.text.style.TextAlign
+
+/**
+ * `TextField(_:text:)`: the text alone, without a frame. The [prompt] stands in
+ * the empty field and is also what the field is called.
+ */
+@Composable
+fun TextField(
+    prompt: String,
+    text: String,
+    onChange: (String) -> Unit,
+    modifier: Modifier = Modifier,
+    font: Font = LocalFont.current,
+    foregroundStyle: Color = dev.healthlog.android.designsystem.foregroundStyle,
+    /** `axis: .vertical`: the field grows with its text. */
+    growsVertically: Boolean = false,
+    enabled: Boolean = true,
+    keyboardOptions: KeyboardOptions = KeyboardOptions.Default,
+    keyboardActions: KeyboardActions = KeyboardActions.Default,
+    multilineTextAlignment: TextAlign = TextAlign.Start,
+    visualTransformation: VisualTransformation = VisualTransformation.None,
+) {
+    BasicTextField(
+        value = text,
+        onValueChange = onChange,
+        modifier = modifier.fillMaxWidth().semantics { if (prompt.isNotEmpty()) contentDescription = prompt },
+        enabled = enabled && LocalIsEnabled.current,
+        textStyle = font.textStyle(multilineTextAlignment).copy(color = foregroundStyle),
+        keyboardOptions = keyboardOptions,
+        keyboardActions = keyboardActions,
+        singleLine = !growsVertically,
+        visualTransformation = visualTransformation,
+        cursorBrush = SolidColor(HLText.primary),
+        decorationBox = { field ->
+            Box(contentAlignment = Alignment.CenterStart) {
+                if (text.isEmpty() && prompt.isNotEmpty()) {
+                    Text(prompt, Modifier.fillMaxWidth(), font, SystemColor.placeholderText, lineLimit = if (growsVertically) null else 1, multilineTextAlignment = multilineTextAlignment)
+                }
+                field()
+            }
+        },
+    )
+}
+
+/** `SecureField(_:text:)`: dots instead of letters, and nothing for the keyboard to learn from. */
+@Composable
+fun SecureField(
+    prompt: String,
+    text: String,
+    onChange: (String) -> Unit,
+    modifier: Modifier = Modifier,
+    font: Font = LocalFont.current,
+    foregroundStyle: Color = dev.healthlog.android.designsystem.foregroundStyle,
+    enabled: Boolean = true,
+    keyboardOptions: KeyboardOptions = KeyboardOptions(autoCorrectEnabled = false, keyboardType = KeyboardType.Password),
+    keyboardActions: KeyboardActions = KeyboardActions.Default,
+) = TextField(
+    prompt, text, onChange, modifier, font, foregroundStyle,
+    enabled = enabled, keyboardOptions = keyboardOptions, keyboardActions = keyboardActions, visualTransformation = PasswordVisualTransformation(),
+)

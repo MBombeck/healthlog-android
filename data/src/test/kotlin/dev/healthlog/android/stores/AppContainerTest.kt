@@ -282,22 +282,21 @@ class AppContainerTest {
                 else -> answers(it)
             }
         }
-        val container = container(keychain(server, signedIn = false))
-        container.signIn("a")
+        // One app for each: within one, the answer about the account is shared for a while.
         suspend fun asked(): Boolean {
+            val container = container(keychain(server, signedIn = false))
+            container.signIn("a")
+            container.moduleGate.load()
             server.requests.clear()
             val store = container.makeChartDetailStore(MetricKind.bloodPressure)
             store.load()
             assertNull(store.error)
             return server.asked.any { "blood-pressure-status" in it }
         }
-        container.moduleGate.load()
         assertFalse(asked())
         assertTrue("the readings are asked for all the same", server.asked.any { "measurements/series" in it })
         reports = true
-        container.moduleGate.load()
-        assertTrue("the server says what the account may do", container.moduleGate.reportsAICapabilities)
-        assertTrue("${server.asked}", asked())
+        assertTrue(asked())
     }
 
     @Test

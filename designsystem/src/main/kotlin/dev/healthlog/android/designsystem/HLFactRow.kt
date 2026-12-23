@@ -12,6 +12,7 @@ import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
 import kotlin.math.max
 
 object HLFactRow {
@@ -44,7 +45,8 @@ fun HLFactRow(label: String, value: String, modifier: Modifier = Modifier, value
 /**
  * Two texts on one baseline with a spacer between them, of which the second
  * has the layout priority: it takes what it needs, the first one wraps in the
- * rest.
+ * rest. Beside a long value that rest can be narrower than a word, and the word
+ * breaks between its letters, as it does on iOS.
  */
 @Composable
 internal fun HLLabelAndValue(modifier: Modifier = Modifier, content: @Composable () -> Unit) = Layout(content, modifier) { (label, value), constraints ->
@@ -52,8 +54,8 @@ internal fun HLLabelAndValue(modifier: Modifier = Modifier, content: @Composable
     // Asked how wide it would like to be, it gets no limit.
     val width = if (constraints.hasBoundedWidth) constraints.maxWidth else label.maxIntrinsicWidth(constraints.maxHeight) + between + value.maxIntrinsicWidth(constraints.maxHeight)
     val loose = constraints.copy(minWidth = 0, minHeight = 0)
-    // SwiftUI keeps the room the other child cannot do without.
-    val least = label.minIntrinsicWidth(constraints.maxHeight)
+    // SwiftUI keeps the least the other child can do with: for a text that is one letter, not one word.
+    val least = minOf(label.minIntrinsicWidth(constraints.maxHeight), LETTER.roundToPx())
     val second = value.measure(loose.copy(maxWidth = max(0, width - between - least)))
     val first = label.measure(loose.copy(maxWidth = max(0, width - between - second.width)))
     val ascent = max(first[FirstBaseline], second[FirstBaseline])
@@ -63,6 +65,8 @@ internal fun HLLabelAndValue(modifier: Modifier = Modifier, content: @Composable
         second.placeRelative(width - second.width, ascent - second[FirstBaseline])
     }
 }
+
+private val LETTER = 17.dp
 
 object HLFactGroup {
     /** Gap between two rows of one group. */

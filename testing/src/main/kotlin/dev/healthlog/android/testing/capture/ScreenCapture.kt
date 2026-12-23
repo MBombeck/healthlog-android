@@ -16,6 +16,7 @@ import androidx.compose.ui.test.ComposeUiTestConfig
 import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.junit4.ComposeContentTestRule
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
+import androidx.compose.ui.unit.IntSize
 import androidx.core.graphics.Insets
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
@@ -62,19 +63,24 @@ import org.robolectric.annotation.GraphicsMode
  * `build/outputs/captures/medications-list/germanLight.png` and `.json`, and so
  * on. CI keeps the folder as an artifact. Use the name of the iOS capture.
  *
+ * @param size of the screen in dp; only a page that is laid beside a picture from another phone names one
  * @param effectContext what every animation runs in; a `MotionDurationScale` of 0 is a phone whose owner removed animations
  */
 @RunWith(ParameterizedRobolectricTestRunner::class)
 @Config(sdk = [ScreenCapture.SDK])
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-abstract class ScreenCapture(private val variant: CaptureVariant, effectContext: CoroutineContext = EmptyCoroutineContext) {
+abstract class ScreenCapture(
+    private val variant: CaptureVariant,
+    effectContext: CoroutineContext = EmptyCoroutineContext,
+    private val size: IntSize = IntSize(CaptureVariant.WIDTH, CaptureVariant.HEIGHT),
+) {
     private val compose = createAndroidComposeRule(ComponentActivity::class.java, ComposeUiTestConfig(effectContext, testTimeout = Duration.INFINITE))
 
     /** How high the keyboard stands, in dp. */
     private var keyboard = 0
 
     @get:Rule
-    val rules: RuleChain = RuleChain.outerRule(Phone(variant)).around(compose)
+    val rules: RuleChain = RuleChain.outerRule(Phone(variant, size)).around(compose)
 
     /**
      * @param moment the time the iOS capture was taken; every clock in the app shows it
@@ -106,8 +112,8 @@ abstract class ScreenCapture(private val variant: CaptureVariant, effectContext:
             variant = variant,
             moment = moment.toString(),
             zone = zone.id,
-            width = CaptureVariant.WIDTH,
-            height = CaptureVariant.HEIGHT,
+            width = size.width,
+            height = size.height,
             fontScale = window.resources.configuration.fontScale,
             elements = elements(roots(merged = true), density),
             texts = texts(roots(merged = false), density),
@@ -169,13 +175,13 @@ private fun phoneInsets(density: Float, keyboard: Int): WindowInsetsCompat {
 }
 
 /** Turns the test device into the phone of [variant] and undoes everything afterwards. */
-private class Phone(private val variant: CaptureVariant) : ExternalResource() {
+private class Phone(private val variant: CaptureVariant, private val size: IntSize) : ExternalResource() {
     private val zone = TimeZone.getDefault()
     private val formats = LocaleFormats.current
     private val catalogue = Localized.catalogue
 
     override fun before() {
-        RuntimeEnvironment.setQualifiers(variant.qualifiers)
+        RuntimeEnvironment.setQualifiers(variant.qualifiers(size))
         RuntimeEnvironment.setFontScale(variant.fontScale)
         Locale.setDefault(variant.locale)
         LocaleFormats.current = IcuFormats

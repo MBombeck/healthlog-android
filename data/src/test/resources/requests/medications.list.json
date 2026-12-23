@@ -1,0 +1,390 @@
+{
+  "exchanges" : [
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/medications",
+      "query" : [
+
+      ],
+      "response" : [
+        {
+          "active" : true,
+          "createdAt" : "2026-03-02T08:00:00.000Z",
+          "deliveryForm" : "ORAL",
+          "dose" : "10 mg",
+          "id" : "mkshot-med-lisinopril",
+          "lastTakenAt" : "2026-12-22T07:05:00Z",
+          "name" : "Lisinopril",
+          "notificationsEnabled" : true,
+          "runwayDays" : 28,
+          "schedules" : [
+            {
+              "scheduleType" : "SCHEDULED",
+              "timesOfDay" : [
+                "08:00"
+              ],
+              "windowStart" : "08:00"
+            }
+          ],
+          "stockDosesRemaining" : 28,
+          "todayEventCount" : 0
+        },
+        {
+          "active" : true,
+          "createdAt" : "2026-05-11T08:00:00.000Z",
+          "deliveryForm" : "ORAL",
+          "dose" : "250 mg",
+          "id" : "mkshot-med-naproxen",
+          "lastTakenAt" : "2026-12-22T19:05:00Z",
+          "name" : "Naproxen",
+          "notificationsEnabled" : true,
+          "runwayDays" : 21,
+          "schedules" : [
+            {
+              "scheduleType" : "SCHEDULED",
+              "timesOfDay" : [
+                "08:00",
+                "20:00"
+              ],
+              "windowStart" : "08:00"
+            }
+          ],
+          "stockDosesRemaining" : 42,
+          "todayEventCount" : 0
+        },
+        {
+          "active" : true,
+          "createdAt" : "2026-04-06T08:00:00.000Z",
+          "deliveryForm" : "INJECTION",
+          "dose" : "1.5 mg",
+          "id" : "mkshot-med-trulicity",
+          "lastTakenAt" : "2026-12-21T08:05:00Z",
+          "name" : "Trulicity",
+          "notificationsEnabled" : true,
+          "runwayDays" : 28,
+          "schedules" : [
+            {
+              "daysOfWeek" : "1",
+              "scheduleType" : "SCHEDULED",
+              "timesOfDay" : [
+                "09:00"
+              ],
+              "windowStart" : "09:00"
+            }
+          ],
+          "stockDosesRemaining" : 4,
+          "todayEventCount" : 0,
+          "treatmentClass" : "GLP1"
+        },
+        {
+          "active" : true,
+          "createdAt" : "2026-02-01T08:00:00.000Z",
+          "deliveryForm" : "ORAL",
+          "dose" : "500 mg",
+          "id" : "area-med-metformin",
+          "name" : "Metformin",
+          "notificationsEnabled" : false,
+          "schedules" : [
+            {
+              "scheduleType" : "SCHEDULED",
+              "timesOfDay" : [
+                "08:00",
+                "20:00"
+              ],
+              "windowStart" : "08:00"
+            }
+          ],
+          "trackIntake" : false
+        }
+      ],
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/medications/intake",
+      "query" : [
+        [
+          "scope",
+          "today"
+        ]
+      ],
+      "response" : [
+        {
+          "id" : "area-today-mkshot-med-lisinopril-8",
+          "medicationId" : "mkshot-med-lisinopril",
+          "scheduledAt" : "2026-12-23T07:00:00Z",
+          "snoozedUntil" : null,
+          "status" : "pending",
+          "takenAt" : null
+        },
+        {
+          "id" : "area-today-mkshot-med-naproxen-8",
+          "medicationId" : "mkshot-med-naproxen",
+          "scheduledAt" : "2026-12-23T07:00:00Z",
+          "snoozedUntil" : null,
+          "status" : "pending",
+          "takenAt" : null
+        },
+        {
+          "id" : "area-today-mkshot-med-naproxen-20",
+          "medicationId" : "mkshot-med-naproxen",
+          "scheduledAt" : "2026-12-23T19:00:00Z",
+          "snoozedUntil" : null,
+          "status" : "pending",
+          "takenAt" : null
+        }
+      ],
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/medications/intake",
+      "query" : [
+        [
+          "scope",
+          "compliance"
+        ],
+        [
+          "days",
+          "182"
+        ]
+      ],
+      "response" : [
+        {
+          "id" : "area-today-mkshot-med-lisinopril-8",
+          "medicationId" : "mkshot-med-lisinopril",
+          "scheduledAt" : "2026-12-23T07:00:00Z",
+          "snoozedUntil" : null,
+          "status" : "pending",
+          "takenAt" : null
+        },
+        {
+          "id" : "area-today-mkshot-med-naproxen-8",
+          "medicationId" : "mkshot-med-naproxen",
+          "scheduledAt" : "2026-12-23T07:00:00Z",
+          "snoozedUntil" : null,
+          "status" : "pending",
+          "takenAt" : null
+        },
+        {
+          "id" : "area-today-mkshot-med-naproxen-20",
+          "medicationId" : "mkshot-med-naproxen",
+          "scheduledAt" : "2026-12-23T19:00:00Z",
+          "snoozedUntil" : null,
+          "status" : "pending",
+          "takenAt" : null
+        }
+      ],
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/medications/layout",
+      "query" : [
+
+      ],
+      "response" : [
+
+      ],
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/medications/compliance",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : [
+          {
+            "applicable" : true,
+            "compliance7" : {
+              "missed" : 0,
+              "rate" : 100,
+              "skipped" : 0,
+              "streak" : 11,
+              "taken" : 6,
+              "totalExpected" : 6
+            },
+            "compliance30" : {
+              "missed" : 0,
+              "rate" : 100,
+              "skipped" : 1,
+              "streak" : 11,
+              "taken" : 28,
+              "totalExpected" : 29
+            },
+            "complianceDisplay" : {
+              "long" : {
+                "expected" : 28,
+                "missed" : 0,
+                "rate" : 100,
+                "taken" : 28
+              },
+              "longDays" : 30,
+              "short" : {
+                "expected" : 6,
+                "missed" : 0,
+                "rate" : 100,
+                "taken" : 6
+              },
+              "shortDays" : 7
+            },
+            "medicationId" : "mkshot-med-lisinopril"
+          },
+          {
+            "applicable" : true,
+            "compliance7" : {
+              "missed" : 1,
+              "rate" : 92,
+              "skipped" : 0,
+              "streak" : 2,
+              "taken" : 11,
+              "totalExpected" : 12
+            },
+            "compliance30" : {
+              "missed" : 2,
+              "rate" : 97,
+              "skipped" : 0,
+              "streak" : 2,
+              "taken" : 56,
+              "totalExpected" : 58
+            },
+            "complianceDisplay" : {
+              "long" : {
+                "expected" : 58,
+                "missed" : 2,
+                "rate" : 97,
+                "taken" : 56
+              },
+              "longDays" : 30,
+              "short" : {
+                "expected" : 12,
+                "missed" : 1,
+                "rate" : 92,
+                "taken" : 11
+              },
+              "shortDays" : 7
+            },
+            "medicationId" : "mkshot-med-naproxen"
+          },
+          {
+            "applicable" : true,
+            "compliance7" : {
+              "missed" : 0,
+              "rate" : 100,
+              "skipped" : 0,
+              "streak" : 4,
+              "taken" : 1,
+              "totalExpected" : 1
+            },
+            "compliance30" : {
+              "missed" : 0,
+              "rate" : 100,
+              "skipped" : 0,
+              "streak" : 4,
+              "taken" : 4,
+              "totalExpected" : 4
+            },
+            "complianceDisplay" : {
+              "long" : {
+                "expected" : 4,
+                "missed" : 0,
+                "rate" : 100,
+                "taken" : 4
+              },
+              "longDays" : 90,
+              "short" : {
+                "expected" : 4,
+                "missed" : 0,
+                "rate" : 100,
+                "taken" : 4
+              },
+              "shortDays" : 30
+            },
+            "medicationId" : "mkshot-med-trulicity"
+          },
+          {
+            "applicable" : false,
+            "compliance7" : {
+              "missed" : 0,
+              "rate" : 0,
+              "skipped" : 0,
+              "streak" : 0,
+              "taken" : 0,
+              "totalExpected" : 0
+            },
+            "compliance30" : {
+              "missed" : 0,
+              "rate" : 0,
+              "skipped" : 0,
+              "streak" : 0,
+              "taken" : 0,
+              "totalExpected" : 0
+            },
+            "dailyCompliance" : {
+
+            },
+            "medicationId" : "area-med-metformin",
+            "notApplicableReason" : "INTAKE_NOT_TRACKED"
+          }
+        ]
+      },
+      "status" : 200
+    }
+  ],
+  "flow" : "medications.list",
+  "said" : [
+    "mkshot-med-lisinopril|Lisinopril|10 mg|true|true|1",
+    "mkshot-med-naproxen|Naproxen|250 mg|true|true|1",
+    "mkshot-med-trulicity|Trulicity|1.5 mg|true|true|1",
+    "area-med-metformin|Metformin|500 mg|true|false|0",
+    "area-today-mkshot-med-lisinopril-8|mkshot-med-lisinopril|pending|2026-12-23T07:00:00Z|-",
+    "area-today-mkshot-med-naproxen-8|mkshot-med-naproxen|pending|2026-12-23T07:00:00Z|-",
+    "area-today-mkshot-med-naproxen-20|mkshot-med-naproxen|pending|2026-12-23T19:00:00Z|-",
+    "mkshot-med-lisinopril|100|100",
+    "mkshot-med-naproxen|92|97",
+    "mkshot-med-trulicity|100|100",
+    "area-med-metformin|0|0"
+  ]
+}

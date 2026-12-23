@@ -1,0 +1,33 @@
+#!/bin/sh
+# Writes data/src/test/resources/requests/*.json: what the iOS code asks the
+# server in each flow, in the world of its own UI tests.
+#
+#   tools/requests/generate.sh <iOS checkout at the commit in port/ios-ref>
+#
+# Needs a Mac with Swift 6, no simulator and about a gigabyte. The checkout is
+# only read. HEAVY may name a command the build runs under.
+set -eu
+here="$(cd "$(dirname "$0")" && pwd)"
+values="$here/../../data/src/test/resources/requests"
+build="$(mktemp -d)"
+trap 'rm -rf "$build"' EXIT
+
+cp -R "$here/Package.swift" "$here/Sources" "$build/"
+ln -s "$(cd "$1" && pwd)" "$build/ios"
+for file in "$1"/HealthLog/App/Hermetic*.swift; do
+    sed 's/^\( *\)import Foundation$/\1import Foundation\
+\1@testable import HealthLogCore/' "$file" > "$build/Sources/requests/$(basename "$file")"
+done
+# Rows of Apple Health, which have no counterpart here.
+awk '/func seedSkippedRows/ { print $0 "}"; skip = 1; next } skip && /^        }$/ { skip = 0; next } !skip' \
+    "$build/Sources/requests/HermeticFixtures+Sweep.swift" > "$build/sweep" && mv "$build/sweep" "$build/Sources/requests/HermeticFixtures+Sweep.swift"
+
+cd "$build"
+${HEAVY:-} swift build -c debug
+mkdir -p "$values"
+# Fixed, so a default of the machine does not reach a request.
+export TZ=Europe/Berlin LC_ALL=en_US.UTF-8
+run=".build/debug/requests"
+"$run" "$values" -uitest-hermetic -uitest-marketing -uitest-sweep -uitest-area-meds -uitest-bp-tod
+"$run" "$values" -uitest-auth-journey -uitest-weblogin
+"$run" "$values" -uitest-auth-journey -uitest-mfa-challenge

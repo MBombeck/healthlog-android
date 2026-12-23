@@ -1,0 +1,108 @@
+{
+  "exchanges" : [
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/user/profile",
+      "query" : [
+
+      ],
+      "response" : {
+        "avatarUrl" : "/api/user/avatar/hermetic-user?v=1",
+        "displayName" : "Emma Weber",
+        "username" : "hermetic"
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/auth/me",
+      "query" : [
+
+      ],
+      "response" : {
+        "avatarUrl" : "/api/user/avatar/hermetic-user?v=1",
+        "createdAt" : "2024-01-01T00:00:00.000Z",
+        "disclaimerAcknowledgedAt" : "2024-01-01T00:00:00.000Z",
+        "displayName" : "Emma Weber",
+        "email" : "hermetic@uitest.local",
+        "id" : "hermetic-user",
+        "moodReminderEnabled" : false,
+        "onboardingTourCompleted" : true,
+        "unitPreference" : "metric",
+        "username" : "hermetic"
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/version",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "version" : "1.47.0"
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/sync/state",
+      "query" : [
+
+      ],
+      "response" : {
+        "lastSyncedAt" : "2026-12-23T02:15:09Z",
+        "measurements" : {
+          "lastUpdatedAt" : "2026-12-23T02:15:09Z",
+          "liveCount" : 0,
+          "tombstonedCount" : 0
+        },
+        "serverNow" : "2026-12-23T02:15:09Z",
+        "timezone" : "Europe/Berlin",
+        "userId" : "hermetic-user"
+      },
+      "status" : 200
+    }
+  ],
+  "flow" : "account.profile",
+  "said" : [
+    "hermetic|Emma Weber||0.0",
+    "metric||",
+    "1.47.0"
+  ]
+}

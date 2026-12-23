@@ -63,7 +63,7 @@ internal fun HLSharedGlassScope(content: @Composable () -> Unit) = if (LocalHLGl
 
 /** Marks content that glass above it shows. Glass inside the same content cannot look at it. */
 @Composable
-internal fun Modifier.hlGlassSource(): Modifier = LocalHLGlassState.current?.let { hazeSource(it) } ?: this
+fun Modifier.hlGlassSource(): Modifier = LocalHLGlassState.current?.let { hazeSource(it) } ?: this
 
 /** Glass behind a surface of [cornerRadius], or [fallback] where transparency is reduced. */
 @Composable

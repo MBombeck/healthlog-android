@@ -22,6 +22,8 @@ import dev.healthlog.android.designsystem.HLSheetSize
 import dev.healthlog.android.designsystem.HLSpace
 import dev.healthlog.android.designsystem.HlPeriodBar
 import dev.healthlog.android.designsystem.LocalSafeAreaInsets
+import dev.healthlog.android.designsystem.hlGlassSource
+import dev.healthlog.android.designsystem.hlScreenBackground
 import dev.healthlog.android.designsystem.localizedString
 import dev.healthlog.android.models.ChartContext
 import dev.healthlog.android.models.MetricKind
@@ -61,7 +63,7 @@ fun FullscreenChartCover(
     }
     HLSheetScaffold(kind.displayName, size = HLSheetSize.Cover, closeIdentifier = "chartDetail.fullscreen.dismiss") {
         HlPeriodBar(ChartDetailRange.entries, store.range, { store.range = it }, label = localizedString("Time range")) {
-            Box(Modifier.fillMaxSize().padding(LocalSafeAreaInsets.current).padding(top = HLSpace.sm), Alignment.Center) {
+            Box(Modifier.fillMaxSize().hlGlassSource().hlScreenBackground().padding(LocalSafeAreaInsets.current).padding(top = HLSpace.sm), Alignment.Center) {
                 if (store.chartCardPoints.size >= 2) {
                     BoxWithConstraints(Modifier.fillMaxSize().padding(start = HLSpace.md, end = HLSpace.md, bottom = HLLayout.cardInset)) {
                         MetricChart(kind, store, store.effectiveUnits(settingsUnits), selectedDate, onSelect, context, HLColor.inkGraphite, height = maxHeight)

@@ -4,11 +4,14 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.click
+import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.junit4.ComposeContentTestRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTouchInput
+import dev.healthlog.android.designsystem.HLDateFormat
 import dev.healthlog.android.models.BloodPressureTimeOfDay
 import dev.healthlog.android.models.MetricKind
 import dev.healthlog.android.screens.insights.InsightsMetricRoutes
@@ -20,6 +23,7 @@ import dev.healthlog.android.stores.choosePartOfDay
 import dev.healthlog.android.testing.capture.CaptureVariant
 import dev.healthlog.android.testing.capture.CapturedScreen
 import dev.healthlog.android.testing.capture.ScreenCapture
+import java.time.Instant
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
@@ -76,8 +80,26 @@ class InsightsMetricScreenCapture(variant: CaptureVariant) : ScreenCapture(varia
     }
 
     @Test fun top() {
-        val screen = page("insights-metric-bloodPressure")
+        val world = BloodPressureWorld()
+        val screen = page("insights-metric-bloodPressure", world)
         assertTrue(screen.texts.any { "120/75" in it.text })
+        // Each once. iOS also asks `/api/analytics?slice=summaries` for a mean this page never shows,
+        // and the text of the assessment only for those who chose the assistant.
+        assertEquals(
+            listOf(
+                "/api/analytics/range?range=30d&type=BLOOD_PRESSURE_SYS",
+                "/api/insights/blood-pressure-status?locale",
+                "/api/insights/coach-read?metric=BLOOD_PRESSURE_SYS",
+                "/api/insights/comprehensive",
+                "/api/insights/context",
+                "/api/insights/targets",
+                "/api/measurements/blood-pressure/time-of-day?days=30",
+                "/api/measurements/series?days=30&kind=bloodPressure",
+                "/api/measurements?limit=400&type=BLOOD_PRESSURE_DIA",
+                "/api/measurements?limit=400&type=BLOOD_PRESSURE_SYS",
+            ),
+            world.requests.map(::sortedQuery).sorted(),
+        )
     }
 
     @Test fun chart() {
@@ -92,8 +114,20 @@ class InsightsMetricScreenCapture(variant: CaptureVariant) : ScreenCapture(varia
         page("insights-metric-bloodPressure-day", range = ChartDetailRange.day) { show("chart.card") }
     }
 
+    /** Chosen on the page. The chart ends on the scales of the week, and as nothing happened in it there is no rail. */
     @Test fun week() {
-        page("insights-metric-bloodPressure-week", range = ChartDetailRange.week) { showChart() }
+        val screen = page("insights-metric-bloodPressure-week") {
+            showChart()
+            val segment = onAllNodes(hasContentDescription(ChartDetailRange.week.rangeAccessibilityLabel) and hasClickAction())
+            // At the largest type the control is a menu.
+            if (segment.fetchSemanticsNodes().isEmpty()) runOnUiThread { state.store.range = ChartDetailRange.week } else segment[0].performTouchInput { click() }
+            settle { state.store.range == ChartDetailRange.week && state.store.series?.points?.size == 7 && !state.store.isLoading }
+            show("insights.metric.advanced")
+        }
+        assertTrue(screen.elements.none { it.id == "chart.context.rail" })
+        // The labels between the two edges of the week: 25, 27 and 29 November.
+        val days = listOf(25, 27, 29).map { day -> HLDateFormat.dayMonth(Instant.parse("2026-11-${day}T12:00:00Z")) }
+        assertTrue("$days in ${screen.texts.map { it.text }}", screen.texts.any { it.text in days })
     }
 
     @Test fun sixMonths() {
@@ -163,6 +197,12 @@ class InsightsMetricScreenCapture(variant: CaptureVariant) : ScreenCapture(varia
 
     @Test fun unreachable() {
         page("insights-metric-bloodPressure-failed", BloodPressureWorld(BloodPressureWorld.Readings.unreachable), settled = "chart.card.failed")
+    }
+
+    private fun sortedQuery(request: String): String {
+        val (path, query) = request.split("?", limit = 2) + ""
+        if (query.isEmpty()) return path
+        return path + "?" + query.split("&").map { if (it.startsWith("locale=")) "locale" else it }.sorted().joinToString("&")
     }
 
     private companion object {

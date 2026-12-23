@@ -2,6 +2,7 @@ package dev.healthlog.android.designsystem
 
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -233,7 +234,9 @@ class MotionTraceTest(private val variant: CaptureVariant) : ScreenCapture(varia
 
     private fun rubber(name: String, gesture: ComposeContentTestRule.() -> Unit) = capture("motion-rubber-$name", before = gesture) {
         scroll = rememberScrollState()
-        HLPage(Modifier.testTag("page"), scrollState = scroll) { Box(Modifier.testTag("content").fillMaxWidth().height(3000.dp)) { Text("Inhalt") } }
+        HLPage(Modifier.testTag("page"), scrollState = scroll) {
+            Column(Modifier.testTag("content").fillMaxWidth()) { repeat(30) { Text("Zeile $it", Modifier.height(100.dp)) } }
+        }
     }
 
     /** What the finger has pulled for the content to stand [shift] past the edge. */

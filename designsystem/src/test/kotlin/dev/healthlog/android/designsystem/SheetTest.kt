@@ -25,11 +25,11 @@ class SheetTest(private val variant: CaptureVariant) : ScreenCapture(variant) {
 
     /** The top of the sheet's title bar after [gesture], and how often the sheet was dismissed. */
     private fun run(size: HLSheetSize, isDirty: Boolean = false, gesture: ComposeContentTestRule.() -> Unit): Pair<Double?, Int> =
-        sheet(size, isDirty, gesture).elements.firstOrNull { it.id == "sheet" }?.frame?.y to dismissals
+        sheet(size, isDirty, gesture = gesture).elements.firstOrNull { it.id == "sheet" }?.frame?.y to dismissals
 
-    private fun sheet(size: HLSheetSize, isDirty: Boolean = false, gesture: ComposeContentTestRule.() -> Unit): CapturedScreen {
+    private fun sheet(size: HLSheetSize, isDirty: Boolean = false, name: String = "sheet-test", gesture: ComposeContentTestRule.() -> Unit): CapturedScreen {
         assumeTrue(variant == CaptureVariant.germanLight)
-        return capture("sheet-test", before = gesture) {
+        return capture(name, before = gesture) {
             var isShown by remember { mutableStateOf(true) }
             Text("Seite")
             Sheet(isShown, {
@@ -90,7 +90,7 @@ class SheetTest(private val variant: CaptureVariant) : ScreenCapture(variant) {
 
     @Test
     fun `a cover takes the whole window and cannot be pulled away`() {
-        val screen = sheet(HLSheetSize.Cover) {
+        val screen = sheet(HLSheetSize.Cover, name = "sheet-cover") {
             waitForIdle()
             assertEquals(CaptureVariant.HEIGHT * 3, onNodeWithTag("sheet").fetchSemanticsNode().size.height)
             assertEquals(CaptureVariant.WIDTH * 3, onNodeWithTag("sheet").fetchSemanticsNode().size.width)

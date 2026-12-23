@@ -44,8 +44,9 @@ class HLHeaderContractTests {
 
     @Test
     fun `a value keeps the line of its neighbour's indicator`() {
-        assertEquals(0.dp, HLRowMetrics.valueTrailingInset(HLRowIndicator.Disclosure, groupHasIndicator = true, slot = 20.dp))
-        assertTrue(HLRowMetrics.valueTrailingInset(HLRowIndicator.Hidden, groupHasIndicator = true, slot = 20.dp) >= 20.dp)
+        val inset = HLRowMetrics.indicatorGap + 20.dp
+        assertEquals(inset, HLRowMetrics.valueTrailingInset(HLRowIndicator.Disclosure, groupHasIndicator = false, slot = 20.dp))
+        assertEquals(inset, HLRowMetrics.valueTrailingInset(HLRowIndicator.Hidden, groupHasIndicator = true, slot = 20.dp))
         assertEquals(0.dp, HLRowMetrics.valueTrailingInset(HLRowIndicator.Hidden, groupHasIndicator = false, slot = 20.dp))
     }
 

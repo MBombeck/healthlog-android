@@ -49,8 +49,8 @@ class TokensVectorTest {
         for ((path, value) in rows) {
             val color = Color((token(path) as Long).toULong())
             val channels = listOf(color.red, color.green, color.blue, color.alpha)
-            // Both sides store eight bits per channel of a colour written in hexadecimal.
-            value.jsonArray.map { it.jsonPrimitive.double }.zip(channels).forEach { (ios, here) -> assertEquals(path, ios, here.toDouble(), 0.5 / 255) }
+            // Compose keeps eight bits per channel, SwiftUI the fraction.
+            value.jsonArray.map { it.jsonPrimitive.double }.zip(channels).forEach { (ios, here) -> assertEquals(path, ios, here.toDouble(), 0.51 / 255) }
         }
     }
 

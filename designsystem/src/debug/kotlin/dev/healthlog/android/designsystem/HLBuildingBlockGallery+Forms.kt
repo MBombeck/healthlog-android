@@ -124,7 +124,7 @@ internal fun facts() {
 }
 
 @Composable
-internal fun values() {
+internal fun valueForms() {
     HLSectionHeader("Kennzahl, Kachel, Rasterzelle")
     HLCard {
         Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(HLSpace.md)) {
@@ -158,3 +158,5 @@ private fun compactCell(label: String, value: Double) = Column(Modifier.fillMaxW
     Text(label, font = Font.hlCaption, foregroundStyle = HLText.secondary)
     HLValueText(value, HLUnit.Kilograms, size = HLValueSize.compact, fractionDigits = 1..1)
 }
+
+// omitted: values: valueForms, because the pages are an enum and have a function of that name

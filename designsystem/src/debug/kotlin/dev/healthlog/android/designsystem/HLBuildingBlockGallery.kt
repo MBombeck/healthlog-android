@@ -52,7 +52,7 @@ object HLBuildingBlockGallery {
         }),
         values("Kennzahlen", {
             meters()
-            values()
+            valueForms()
             emptyNote()
             labels()
         }),

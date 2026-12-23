@@ -75,7 +75,7 @@ internal fun textsAndFields() {
     HLSectionHeader("Texte und Felder")
     HLCard {
         Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(HLSpace.md)) {
-            HLWholeWordText("Niedrigdosis-CT der Lunge zur Früherkennung", font = Font.hlHeadline)
+            TextEnvironment(foregroundStyle = HLText.primary) { HLWholeWordText("Niedrigdosis-CT der Lunge zur Früherkennung", font = Font.hlHeadline) }
             HLTextField("Titel", note, { note = it }, HLTextField.Kind.text)
             HLTextField("Noch leer", "", {}, HLTextField.Kind.text)
             SegmentedPicker(listOf("week", "last"), segment, { segment = it }, { if (it == "week") "Diese Woche" else "Letzte Woche" })

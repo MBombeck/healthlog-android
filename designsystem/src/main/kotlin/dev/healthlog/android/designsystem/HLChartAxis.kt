@@ -12,6 +12,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.platform.LocalConfiguration
@@ -42,6 +43,9 @@ internal object HLChartAxis {
         else -> HLValueFormat.number(number, fractionDigits = 0..1)
     }
 }
+
+/** From the plot to the label of a value. */
+private val tickLength: Dp = 4.dp
 
 /** The unit at the top of the value axis. */
 @Composable
@@ -105,11 +109,13 @@ fun HLChart(
                     for (value in ticks) {
                         val y = proxy.y(value)
                         drawLine(grid, Offset(0f, y), Offset(size.width, y), line)
-                        drawLine(tick, Offset(-4.dp.toPx(), y), Offset(0f, y), line)
+                        drawLine(tick, Offset(-tickLength.toPx(), y), Offset(0f, y), line)
                     }
+                    // A line Swift Charts draws on its own terms is dashed.
+                    val dashes = PathEffect.dashPathEffect(floatArrayOf(2.dp.toPx(), 1.67.dp.toPx()))
                     for (date in dateTicks) {
                         val x = proxy.x(date)
-                        drawLine(grid, Offset(x, 0f), Offset(x, size.height), line)
+                        drawLine(grid, Offset(x, 0f), Offset(x, size.height), line, pathEffect = dashes)
                     }
                     plot(proxy)
                 },
@@ -125,7 +131,7 @@ fun HLChart(
         val unitLabel = parts[0].measure(loose)
         val values = parts.subList(2, 2 + ticks.size).map { it.measure(loose) }
         val days = parts.subList(2 + ticks.size, parts.size).map { it.measure(loose) }
-        val gap = HLSpace.xs.roundToPx() + 4.dp.roundToPx()
+        val gap = tickLength.roundToPx()
         val left = (values.maxOfOrNull { it.width } ?: 0) + gap
         val top = if (unitLabel.height > 0) unitLabel.height + HLChartAxis.unitGap.roundToPx() else 0
         val below = (days.maxOfOrNull { it.height } ?: 0) + HLSpace.xs.roundToPx()

@@ -64,7 +64,7 @@ class PictureCapture(private val variant: CaptureVariant) : ScreenCapture(varian
                 dose("n1", "nap", "2026-11-29T07:00:00Z", "2026-11-29T07:05:00Z"),
                 dose("n2", "nap", "2026-11-29T19:00:00Z", null),
             ).joinToString(",", "[", "]")
-            "/api/medications/compliance" -> """{"medications":[${compliance("lis", 100)},${compliance("nap", 97)},${compliance("tru", 100)}]}"""
+            "/api/medications/compliance" -> "[${compliance("lis", 100)},${compliance("nap", 97)},${compliance("tru", 100)}]"
             "/api/auth/me" -> """{"id":"user-1","username":"alex"}"""
             else -> null
         }

@@ -151,7 +151,7 @@ HealthLog/DesignSystem/HLEdgeFade.swift	730abe74ed47ed26	1.7.0	designsystem/src/
 HealthLog/DesignSystem/HLEmptyNote.swift	47e9083dc3addfe3	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLEmptyNote.kt	ported	designsystem		
 HealthLog/DesignSystem/HLEmptyState.swift	8109fad6f46c586d	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLEmptyState.kt	ported	designsystem		
 HealthLog/DesignSystem/HLErrorBanner.swift	cfd77761537025d8	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLErrorBanner.kt	ported	designsystem		
-HealthLog/DesignSystem/HLFactRow.swift	652ce09421de30d0	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLFactRow.kt	ported	designsystem		
+HealthLog/DesignSystem/HLFactRow.swift	652ce09421de30d0	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLFactRow.kt	ported	designsystem		a label beside a long value keeps its longest word whole; iOS breaks the word between its letters
 HealthLog/DesignSystem/HLFloatingPeriodControl.swift	c5d66f5419371402	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLFloatingPeriodControl.kt	ported	designsystem		
 HealthLog/DesignSystem/HLFlowLayout.swift	e194b9c9a3de9678	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLFlowLayout.kt	ported	designsystem		
 HealthLog/DesignSystem/HLFormErrorText.swift	0519c39d70117bbf	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLFormErrorText.kt	ported	designsystem		

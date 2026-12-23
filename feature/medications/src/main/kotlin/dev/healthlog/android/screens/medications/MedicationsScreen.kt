@@ -83,6 +83,7 @@ fun MedicationsScreen(container: AppContainer) {
     val visibility = container.medicationVisibilityStore
     val path = container.appRouter.medsPath
     var isPresentingAdd by rememberSaveable { mutableStateOf(false) }
+    var isPresentingCustomize by rememberSaveable { mutableStateOf(false) }
     var archiveConfirmTarget by remember { mutableStateOf<Medication?>(null) }
     var showArchived by rememberSaveable { mutableStateOf(false) }
     var showHidden by rememberSaveable { mutableStateOf(false) }
@@ -108,6 +109,9 @@ fun MedicationsScreen(container: AppContainer) {
                     HLTabHeader(
                         localizedString("Medications"),
                         actions = HLTabHeaderActions(
+                            HLTabHeaderAction.settings(localizedString("med.layout.customize.title"), "medications.header.customizeButton") {
+                                isPresentingCustomize = true
+                            },
                             HLTabHeaderAction.add(localizedString("Add medication"), "medications.header.addButton") { isPresentingAdd = true },
                         ),
                     )
@@ -154,6 +158,7 @@ fun MedicationsScreen(container: AppContainer) {
     }
 
     Sheet(isPresentingAdd, { isPresentingAdd = false }) { AddMedicationSheet({ isPresentingAdd = false }, store) }
+    Sheet(isPresentingCustomize, { isPresentingCustomize = false }) { MedicationsLayoutCustomizeSheet(store, visibility) }
     Sheet(deviatingDose, { deviatingDose = null }) { target ->
         MedicationIntakeForm(store, preselectedMedicationID = target.medicationID, presentation = MedicationIntakeForm.Presentation.sheet, onDone = {})
     }
@@ -216,4 +221,3 @@ private fun markAdHoc(store: MedicationsStore, medication: Medication, status: I
 }
 
 // omitted: MedicationQuickInterstitial, QuickSiteCapture, injectionSite: the choice of the injection site comes with its sheet
-// omitted: med_layout_customize_title: the sheet that orders the list has its own package

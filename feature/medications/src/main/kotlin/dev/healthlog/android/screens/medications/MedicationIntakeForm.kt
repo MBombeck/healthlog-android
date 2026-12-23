@@ -16,6 +16,7 @@ import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.input.KeyboardCapitalization
+import androidx.compose.ui.text.style.TextAlign
 import dev.healthlog.android.designsystem.DatePicker
 import dev.healthlog.android.designsystem.HLForm
 import dev.healthlog.android.designsystem.HLFormErrorText
@@ -29,6 +30,7 @@ import dev.healthlog.android.designsystem.HLSpace
 import dev.healthlog.android.designsystem.HLTextRole
 import dev.healthlog.android.designsystem.HLTimeFormat
 import dev.healthlog.android.designsystem.LabeledContent
+import dev.healthlog.android.designsystem.LocalDynamicTypeSize
 import dev.healthlog.android.designsystem.OnChange
 import dev.healthlog.android.designsystem.Section
 import dev.healthlog.android.designsystem.SegmentedPicker
@@ -221,7 +223,11 @@ private fun IntakeFormState.Content() {
 private fun IntakeFormState.MedicationSection() = Section {
     val locked = candidates.firstOrNull { it.id == preselectedMedicationID }
     if (locked != null) {
-        LabeledContent({ HLRowTitle(localizedString("med.intake_form.medication")) }) { Text(locked.name, HLTextRole.rowSubtitle) }
+        LabeledContent({ HLRowTitle(localizedString("med.intake_form.medication")) }) {
+            // At the trailing edge, and under its label at the largest sizes.
+            val alignment = if (LocalDynamicTypeSize.current.isAccessibilitySize) TextAlign.Start else TextAlign.End
+            Text(locked.name, HLTextRole.rowSubtitle, Modifier.fillMaxWidth(), multilineTextAlignment = alignment)
+        }
     } else {
         HLFormPicker(
             localizedString("med.intake_form.medication"),

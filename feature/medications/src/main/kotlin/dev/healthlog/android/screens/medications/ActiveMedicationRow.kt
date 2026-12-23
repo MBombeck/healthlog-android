@@ -402,7 +402,7 @@ private fun MedicationCategoryStatusRow(categoryLabel: String?, windowStatus: Me
         if (asOfLabel != null) add { modifier -> Text(asOfLabel, HLTextRole.rowSubtitle, modifier) }
     }
     ViewThatFits(
-        Modifier.fillMaxWidth().clearAndSetSemantics {},
+        Modifier.clearAndSetSemantics {},
         listOf(
             { Row(horizontalArrangement = Arrangement.spacedBy(HLSpace.xs)) { for (part in parts) part(Modifier.alignByBaseline()) } },
             { Column(verticalArrangement = Arrangement.spacedBy(HLSpace.xs)) { for (part in parts) part(Modifier) } },

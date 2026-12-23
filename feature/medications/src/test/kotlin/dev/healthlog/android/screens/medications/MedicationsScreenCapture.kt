@@ -36,7 +36,7 @@ class MedicationsScreenCapture(variant: CaptureVariant) : ScreenCapture(variant)
 
     private fun list(name: String, before: ComposeContentTestRule.(MedicationsWorld) -> Unit = {}) = screen(name, MedicationsWorld.Mode.filled) { world ->
         waitForTag("medications.card.compliance.lis")
-        waitUntil(TIMEOUT) { !world.container.medicationsStore.isLoading }
+        waitFor { !world.container.medicationsStore.isLoading }
         before(world)
     }
 
@@ -47,7 +47,7 @@ class MedicationsScreenCapture(variant: CaptureVariant) : ScreenCapture(variant)
         mode: MedicationsWorld.Mode = MedicationsWorld.Mode.filled,
         before: ComposeContentTestRule.(MedicationsWorld) -> Unit = {},
     ) = screen(name, mode) { world ->
-        waitUntil(TIMEOUT) { world.container.medicationsStore.hasLoadedMedications && !world.container.medicationsStore.isLoading }
+        waitFor { world.container.medicationsStore.hasLoadedMedications && !world.container.medicationsStore.isLoading }
         runOnIdle { world.container.appRouter.openMedicationDetail(MedicationDetailRoute(id, focus)) }
         waitForTag("med.history.showAll")
         waitForTag("medications.detail.inventory")
@@ -72,14 +72,20 @@ class MedicationsScreenCapture(variant: CaptureVariant) : ScreenCapture(variant)
     }
 
     @Test
-    fun listLoading() = screen("25a-meds-loading", MedicationsWorld.Mode.silent) {}
+    fun listLoading() = screen("25a-meds-loading", MedicationsWorld.Mode.silent) { world -> waitFor { world.container.medicationsStore.isLoading } }
 
     @Test
     fun listEmpty() = screen("25a-meds-empty", MedicationsWorld.Mode.empty) { waitForTag("medications.empty") }
 
     @Test
     fun listError() = screen("25a-meds-error", MedicationsWorld.Mode.broken) { world ->
-        waitUntil(TIMEOUT) { world.container.medicationsStore.error != null }
+        waitFor { world.container.medicationsStore.error != null }
+    }
+
+    @Test
+    fun customize() = list("16-meds-customize") {
+        onNodeWithTag("medications.header.customizeButton").performClick()
+        waitForTag("medications.layout.handle.lis")
     }
 
     @Test
@@ -123,4 +129,10 @@ class MedicationsScreenCapture(variant: CaptureVariant) : ScreenCapture(variant)
 
 internal const val TIMEOUT = 10_000L
 
-internal fun ComposeContentTestRule.waitForTag(tag: String) = waitUntil(TIMEOUT) { onAllNodesWithTag(tag).fetchSemanticsNodes().isNotEmpty() }
+/** The stores answer on the main thread, which only runs while the test lets it. */
+internal fun ComposeContentTestRule.waitFor(condition: () -> Boolean) = waitUntil(TIMEOUT) {
+    waitForIdle()
+    condition()
+}
+
+internal fun ComposeContentTestRule.waitForTag(tag: String) = waitFor { onAllNodesWithTag(tag).fetchSemanticsNodes().isNotEmpty() }

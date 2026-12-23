@@ -18,6 +18,7 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipe
 import androidx.test.core.app.ApplicationProvider
 import dev.healthlog.android.designsystem.HLEnvironment
 import dev.healthlog.android.designsystem.IcuFormats
@@ -46,9 +47,11 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
 
 /** What the buttons do: the requests they send, what the page shows after, and the way back. */
 @RunWith(RobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [ScreenCapture.SDK], qualifiers = "w402dp-h874dp-xhdpi")
 class MedicationsFlowTest {
     private val compose = createAndroidComposeRule(ComponentActivity::class.java)
@@ -77,7 +80,7 @@ class MedicationsFlowTest {
     }
 
     private fun settle() {
-        compose.waitUntil(TIMEOUT) { !store.isLoading }
+        compose.waitFor { !store.isLoading }
         compose.waitForIdle()
     }
 
@@ -96,12 +99,12 @@ class MedicationsFlowTest {
     fun `taken books the overdue dose, not the one of the evening, and undo gives it back`() {
         open()
         onCard("nap", localized("med.dose.action.take")).performScrollTo().performClick()
-        compose.waitUntil(TIMEOUT) { writes().isNotEmpty() }
+        compose.waitFor { writes().isNotEmpty() }
         assertTrue(writes().single().toString(), "\"intakeId\":\"t-nap-1\"" in writes().single().body)
         compose.waitForTag("hl.undoToast")
         assertEquals(IntakeStatus.taken, store.todayIntakes.first { it.id == "t-nap-1" }.status)
         compose.onNodeWithTag("hl.undoToast.undo", useUnmergedTree = true).performClick()
-        compose.waitUntil(TIMEOUT) { writes().size == 2 }
+        compose.waitFor { writes().size == 2 }
         settle()
         assertEquals(IntakeStatus.pending, store.todayIntakes.first { it.id == "t-nap-1" }.status)
     }
@@ -111,7 +114,7 @@ class MedicationsFlowTest {
         open()
         compose.onAllNodes(hasContentDescription(localized("med.dose.action.skip")).and(hasAnyAncestor(hasTestTag("medications.card.ibu")))).fetchSemanticsNodes().let { assertEquals(0, it.size) }
         onCard("ibu", localized("med.dose.action.take")).performScrollTo().performClick()
-        compose.waitUntil(TIMEOUT) { writes().isNotEmpty() }
+        compose.waitFor { writes().isNotEmpty() }
         assertEquals("/api/medications/intake/bulk", writes().single().path)
         assertTrue(writes().single().body, "\"scheduledFor\":\"2026-11-30T09:41:00Z\"" in writes().single().body)
     }
@@ -122,7 +125,7 @@ class MedicationsFlowTest {
         compose.onNodeWithTag("medications.card.lis").performTouchInput { longClick(topCenter) }
         compose.onAllNodesWithText(localized("medications.row.action.archive")).onFirst().assertIsDisplayed()
         compose.onAllNodesWithText(localized("medications.row.action.hide")).onFirst().performClick()
-        compose.waitUntil(TIMEOUT) { compose.onAllNodesWithTag("medications.card.lis").fetchSemanticsNodes().isEmpty() }
+        compose.waitFor { compose.onAllNodesWithTag("medications.card.lis").fetchSemanticsNodes().isEmpty() }
         assertTrue(world.container.medicationVisibilityStore.isHidden("lis"))
 
         onCard("nap", localized("med.dose.action.take")).performScrollTo().performTouchInput { longClick() }
@@ -152,7 +155,7 @@ class MedicationsFlowTest {
     fun `take on the page settles the dose the server names`() {
         openPage("nap")
         compose.onNodeWithTag("MedicationDetail.dose.take").performScrollTo().performClick()
-        compose.waitUntil(TIMEOUT) { writes().isNotEmpty() }
+        compose.waitFor { writes().isNotEmpty() }
         assertEquals("/api/medications/intake", writes().first().path)
         compose.waitForTag("hl.undoToast")
     }
@@ -162,9 +165,9 @@ class MedicationsFlowTest {
         openPage("lis")
         compose.onAllNodes(hasText("10:20", substring = true).or(hasText("11:20", substring = true))).onFirst().performScrollTo().performTouchInput { longClick() }
         compose.onAllNodesWithText(localized("Delete")).onFirst().performClick()
-        compose.waitUntil(TIMEOUT) { writes().any { it.method == "DELETE" } }
+        compose.waitFor { writes().any { it.method == "DELETE" } }
         assertEquals("/api/medications/lis/intake/h2", writes().first { it.method == "DELETE" }.path)
-        compose.waitUntil(TIMEOUT) { world.container.undoCoordinator.current != null }
+        compose.waitFor { world.container.undoCoordinator.current != null }
     }
 
     @Test
@@ -174,7 +177,7 @@ class MedicationsFlowTest {
         compose.onNodeWithTag("MedicationDetail.menu.end").performClick()
         assertTrue(writes().isEmpty())
         compose.onAllNodesWithText(localized("med.lifecycle.end.confirm.cta")).onFirst().performClick()
-        compose.waitUntil(TIMEOUT) { writes().isNotEmpty() }
+        compose.waitFor { writes().isNotEmpty() }
         assertEquals("/api/medications/lis/courses/end", writes().first().path)
     }
 
@@ -191,11 +194,23 @@ class MedicationsFlowTest {
     fun `the whole history is a page, and back leads to the medication`() {
         openPage("lis")
         compose.onNodeWithTag("med.history.showAll").performScrollTo().performClick()
-        compose.waitUntil(TIMEOUT) { compose.onAllNodesWithTag("med.history.showAll").fetchSemanticsNodes().isEmpty() }
+        compose.waitFor { compose.onAllNodesWithTag("med.history.showAll").fetchSemanticsNodes().isEmpty() }
         assertNotNull(compose.onAllNodesWithText(localized("History")).fetchSemanticsNodes().firstOrNull())
         compose.runOnUiThread { compose.activity.onBackPressedDispatcher.onBackPressed() }
         compose.waitForTag("med.history.showAll")
         assertEquals(1, world.container.appRouter.medsPath.size)
+    }
+
+    @Test
+    fun `a row moved past its neighbour sends the new order and the state it was made from`() {
+        open()
+        compose.onNodeWithTag("medications.header.customizeButton").performClick()
+        compose.waitForTag("medications.layout.handle.lis")
+        compose.onNodeWithTag("medications.layout.handle.lis").performTouchInput { swipe(center, center.copy(y = center.y + height * 1.4f), durationMillis = 400) }
+        compose.waitFor { writes().isNotEmpty() }
+        val write = writes().single()
+        assertEquals("PUT /api/medications/layout", "${write.method} ${write.path}")
+        assertTrue(write.body, "\"order\":[\"nap\",\"lis\"," in write.body && "\"baseUpdatedAt\":\"2026-11-01T08:00:00Z\"" in write.body)
     }
 
     /** So the module needs no test manifest. */

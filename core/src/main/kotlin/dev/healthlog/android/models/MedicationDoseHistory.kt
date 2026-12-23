@@ -64,7 +64,7 @@ data class MedicationDoseHistoryRow(
         val autoRecorded: Boolean? = null,
     )
 
-    internal val provenance: DoseIntakeProvenance?
+    val provenance: DoseIntakeProvenance?
         get() = DoseIntakeProvenance.entries.fromRawValue(intake?.source)
 }
 

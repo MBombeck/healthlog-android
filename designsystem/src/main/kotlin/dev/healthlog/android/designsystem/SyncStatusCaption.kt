@@ -128,7 +128,9 @@ private val number = Regex("""\p{Nd}+(?:[.,\u00A0\u202F]\p{Nd}+)*""")
 private fun CountingLine(text: String, identifier: String) {
     val count = number.find(text)
     if (count == null || LocalDynamicTypeSize.current.isAccessibilitySize) return Line(text, identifier)
-    val piece = @Composable { words: String -> Text(words.replace(' ', '\u00A0'), font = HLTextRole.footnote.font.monospacedDigit(), foregroundStyle = HLTextRole.footnote.color, lineLimit = 1) }
+    val piece = @Composable { words: String ->
+        if (words.isNotEmpty()) Text(words.replace(' ', '\u00A0'), font = HLTextRole.footnote.font.monospacedDigit(), foregroundStyle = HLTextRole.footnote.color, lineLimit = 1)
+    }
     Row(
         Modifier.clearAndSetSemantics {
             testTag = identifier

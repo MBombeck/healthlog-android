@@ -128,7 +128,7 @@ jobs:
           adb install -r app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
           ID=$(sed -n 's/^healthlog.applicationId=//p' gradle.properties).debug
           adb shell settings put global window_animation_scale 1
-          adb shell am instrument -w -e server http://10.0.2.2:3000 -e setupToken "$SETUP_TOKEN" "$ID.test/androidx.test.runner.AndroidJUnitRunner" | tee result.txt
+          timeout 600 adb shell am instrument -w -e server http://10.0.2.2:3000 -e setupToken "$SETUP_TOKEN" "$ID.test/androidx.test.runner.AndroidJUnitRunner" | tee result.txt
           adb exec-out screencap -p > pictures/debug-end.png
           adb shell am force-stop "$ID"
           grep -q '^OK (' result.txt
@@ -149,9 +149,11 @@ jobs:
 
       - name: What the app and the server said
         if: always()
+        timeout-minutes: 4
         run: |
-          adb exec-out screencap -p > pictures/last.png || true
-          adb logcat -d -v brief '*:E' | grep -v NetlinkEvent | tail -100 || true
+          # An emulator that is gone does not answer, it waits.
+          timeout 30 adb exec-out screencap -p > pictures/last.png || true
+          timeout 60 adb logcat -d -v brief '*:E' | grep -v NetlinkEvent | tail -100 || true
           cat pictures/measured.txt >> "$GITHUB_STEP_SUMMARY" || true
           docker logs --tail 60 app 2>&1 | grep -vi token || true
 

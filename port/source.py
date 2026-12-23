@@ -161,7 +161,10 @@ def without_blocks(text, heads):
 
 
 def shipped(swift, omitted=()):
-    """Swift without comments, previews, what only a debug build contains, and the bodies of declarations that were left out by name."""
+    """Swift without comments, previews, what only a debug build contains, and the bodies of declarations that were left out by name.
+
+    `omitted` holds what "// omitted:" names. A name on an "// inlined:" line keeps its body here: its facts have to be found elsewhere.
+    """
     out, skipping = [], 0
     for line in strip(swift).split("\n"):
         word = line.strip()
@@ -198,14 +201,51 @@ DEEDS = [
     ("confirmationDialog", r"\.confirmationDialog\(", r"\b(Alert|HlConfirmDestructive)\("),
     ("popover", r"\.popover\(", r"\b(Popup|Sheet)\("),
     ("menu", r"\bMenu(\(| \{)", r"\bMenu(Picker)?\("),
-    ("contextMenu", r"\.contextMenu\b", r"\bContextMenu\("),
+    ("contextMenu", r"\.contextMenu\s*[({]", r"\bContextMenu\("),
     ("refresh", r"\.(refreshable|hlPullToRefresh|hlRefresh)\b", r"\bHlPullToRefresh\("),
     ("numericText", r"\.numericText\(|\.hlNumericChange\(", r"\bHlNumericChange\("),
     ("symbolEffect", r"\.symbolEffect\(", r"\bsymbolEffect\b"),
     *((name, rf"\b{name}\(", rf"(?i)\b{name}\(") for name in (
         "ErrorBanner", "hlErrorBannerOverlay", "HLAsyncListErrorRow", "HLEmptyNote", "HLEmptyState", "HLErrorState", "HLSkeleton", "HLStateContainer")),
 ]
+# Sizes written into the source. The ones with a name are tokens, port/tokens.py compares those.
+SIZE = re.compile(
+    r"\b(?:spacing|minHeight|maxHeight|minWidth|maxWidth|height|width|cornerRadius|minLength|lineWidth|size): (\d*\.?\d+)\b"
+    r"|\.padding\((?:\.\w+, |\[[^\]]*\], )?(\d*\.?\d+)\)"
+)
+VIEW_TYPE = re.compile(r"\bstruct (\w+)(?:<[^{]*?>)?\s*:[^{]*?\bView\b")
+HL_MODIFIER = re.compile(r"\bfunc (hl[A-Z]\w*)[(<]")
+# Blocks and modifiers of iOS that go by another name here, or that a wrapper of :designsystem does for every page.
+CALLED_HERE = {
+    "hlText": r"\w*[rR]ole\b",
+    "hlDeleteConfirmation": r"\b(HlDeleteConfirmation|HlConfirmDestructive|Alert)\b",
+    "hlPageActions": r"\bactions = ",
+    "hlTabRootBarActions": r"\bactions = ",
+    "hlChartAxes": r"\bHLChart\(",
+    "hlChartUnit": r"\bHLChart\(",
+    "hlChartValueAxis": r"\bHLChart\(",
+    "hlFormRowSurface": r"\b(HLForm|HLCard|HLFormRow|Section)\b",
+}
+PLACED_BY_THE_PAGE = {
+    "hlPageMargins", "hlScrollEdgeSoft", "hlVisibilityPriority", "hlRefreshCommand", "hlScreenBackground", "hlReserveErrorBannerSpace",
+}
 PLACEHOLDER = re.compile(r"%(?:\d+\$)?(?:l{0,2}[dfu]|@)")
+
+
+def view_names(sources):
+    """The names of every view and of every modifier of its own the app has, from the text of all Swift files."""
+    names = set()
+    for text in map(strip, sources):
+        names.update(VIEW_TYPE.findall(text))
+        names.update(HL_MODIFIER.findall(text))
+    return names
+
+
+def used_views(swift, views):
+    """Blocks and modifiers of `views` a file calls. An extension names the type it belongs to, that is no call."""
+    text = re.sub(r"\bextension \w+", "", strip_strings(swift))
+    called = re.findall(r"(?<!func )\b([A-Z]\w+)(?=\(|<| \{)", text) + re.findall(r"\.(hl[A-Z]\w*)\b", text)
+    return [name for name in dict.fromkeys(called) if name in views and name not in PLACED_BY_THE_PAGE]
 
 
 def curves(text, side):
@@ -237,10 +277,11 @@ def catalogue(keys):
     return {template(key): key for key in keys if re.search(r"[^\W\d_]{2}", PLACEHOLDER.sub("", key)) and not re.fullmatch(r"[a-z]+", key)}
 
 
-def lost_facts(swift, kotlin, keys, string_name, omitted=()):
-    """What the Swift file does and says that its Kotlin files do not: identifiers, texts, paths, curves with their numbers, feedback, sheets, menus, states.
+def lost_facts(swift, kotlin, keys, string_name, omitted=(), views=()):
+    """What the Swift file does and says that its Kotlin files do not: identifiers, texts, paths, sizes, curves with their numbers, feedback, sheets, menus, states, and the blocks it is made of.
 
-    `keys` maps the template of every text of the catalogue to the text (`catalogue`). Also sees what is private to the file.
+    `keys` maps the template of every text of the catalogue to the text (`catalogue`), `views` are the names of all blocks (`view_names`).
+    Also sees what is private to the file. Feedback, sheets and menus are counted: two of three is a loss.
     """
     swift, code = shipped(swift, omitted), strip(kotlin, kotlin=True)
     words = [text.strip('"') for string, text in pieces(kotlin, kotlin=True) if string]
@@ -249,7 +290,14 @@ def lost_facts(swift, kotlin, keys, string_name, omitted=()):
     built = [re.compile(".*".join(map(re.escape, parts))) for word in words
              if len(parts := re.split(r"\$\{[^}]*\}|\$\w+", word)) > 1 and max(map(len, parts)) > 5]
     lost = [name for name in curves(swift, 0) if name not in curves(code, 1)]
-    lost += [label for label, there, here in DEEDS if re.search(there, swift) and not re.search(here, code)]
+    for label, there, here in DEEDS:
+        wanted, present = len(re.findall(there, swift)), len(re.findall(here, code))
+        if present < wanted:
+            lost.append(f"{label} {present} of {wanted}" if present else label)
+    lost += [name for name in used_views(swift, views) if not re.search(CALLED_HERE.get(name, rf"(?i)\b{name}\b"), code)]
+    numbers = {float(number) for number in re.findall(r"(?<![\w.])(\d*\.?\d+)(?:f|\.dp|\.sp)?\b", code)}
+    sizes = dict.fromkeys(float(a or b) for a, b in SIZE.findall(strip_strings(swift)))
+    lost += [f"size {size:g}" for size in sizes if size and size not in numbers]
     for literal in dict.fromkeys(text[1:-1] for string, text in pieces(swift) if string and not text.startswith(('"""', "#"))):
         if literal.startswith("/api/"):
             path = literal.split("\\(")[0]

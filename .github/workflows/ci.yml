@@ -21,6 +21,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: 2
 
       - name: Read the iOS reference
         id: ios
@@ -37,13 +38,17 @@ jobs:
 
       # The cheap checks first: they answer in seconds.
       - name: Guards
+        env:
+          # A pull request is checked as its merge, whose first parent is main.
+          BASE: ${{ github.event_name == 'pull_request' && '--base HEAD^1' || '' }}
         run: |
           python3 -m unittest discover -s port/tests
           python3 port/examples.py --check
           python3 port/forbidden.py
-          python3 port/portmap.py --ios .ios check
+          python3 port/portmap.py --ios .ios check $BASE
           python3 port/tokens.py --ios .ios --check
           python3 port/strings.py --ios .ios --check
+          python3 port/swift_tests.py --ios .ios --check
           python3 port/symbols/build.py --check
 
       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
@@ -71,6 +76,10 @@ jobs:
           ./gradlew --continue \
             :core:test testDebugUnitTest :app:lintDebug :app:assembleDebug \
             ${{ github.event_name != 'pull_request' && ':app:assembleRelease' || '' }}
+
+      - name: Captures against the accepted ones
+        if: success() || failure()
+        run: python3 port/accepted.py check
 
       - name: Summary
         if: always()

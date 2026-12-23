@@ -5,10 +5,15 @@ A file counts as ported when its Kotlin side has every name it declares and
 every fact in it (source.lost_facts): identifiers, texts, paths, curves with
 their numbers, feedback, sheets, menus and states, also private ones.
 
-    portmap.py --ios DIR check            what CI runs; names every file that has drifted
+    portmap.py --ios DIR check [--base REF]
+                                          what CI runs; names every file that has drifted. With a base, also every
+                                          row that was settled there without a change to its Kotlin files
     portmap.py --ios DIR fill             adds rows for new Swift files in scope, fills empty checksums
-    portmap.py --ios DIR done SWIFT...    the Kotlin side now matches the reference
-    portmap.py --ios DIR ack              same for all changed "dropped" and "deferred" rows
+    portmap.py --ios DIR done SWIFT... [--base REF] [--unchanged REASON]
+                                          the Kotlin side now matches the reference. A Swift file that changed needs a
+                                          change here too (against origin/main), or the reason why it needs none
+    portmap.py --ios DIR ack              same for all changed "dropped" and "deferred" rows without a Kotlin file
+    portmap.py --ios DIR stamp FILE...    notes in port/generated.tsv which iOS source a generated file was computed from
     portmap.py --ios DIR list [--status S] [--package P]
     portmap.py string-name KEY...         Android resource name for a key of the string catalogue
 
@@ -22,6 +27,7 @@ import hashlib
 import json
 import pathlib
 import re
+import subprocess
 import sys
 
 import source
@@ -39,7 +45,12 @@ NEEDS_KOTLIN = {"ported", "adapter"}
 NEEDS_NOTE = {"adapter", "deferred", "dropped"}
 # "later S6 100: HealthLog/Screens/Insights/*.swift", see port/scope.txt.
 LATER = re.compile(r"later (\S+) (\d+): (\S+)")
+# "omitted" is not there at all, and the body of the declaration is not looked at. "inlined" is there under another name
+# or in another place: only what the line names is excused, every fact of its body still has to be found.
 OMITTED = re.compile(r"//\s*omitted:\s*([^:]+):\s*\S")
+INLINED = re.compile(r"//\s*inlined:\s*([^:]+):\s*\S")
+# Files the scripts write from running Swift code. Each has a line in generated.tsv.
+GENERATED = ["port/vectors/values/*.json", "tools/vectors/values/*.json", "data/src/test/resources/requests/*.json"]
 
 
 def read_reference(port=PORT):
@@ -95,6 +106,104 @@ def omitted_names(kotlin):
     return {name.strip() for match in OMITTED.finditer(kotlin) for name in match[1].split(",")}
 
 
+def inlined_names(kotlin):
+    return {name.strip() for match in INLINED.finditer(kotlin) for name in match[1].split(",")}
+
+
+def read_android_only(root, port=PORT):
+    """Kotlin files without a Swift file, one glob per line, and what is wrong with the list."""
+    path, found, problems = port / "android-only.txt", set(), []
+    for line in path.read_text().splitlines() if path.is_file() else ():
+        if not line or line[0] == "#":
+            continue
+        pattern, _, reason = line.partition(": ")
+        matches = {str(p.relative_to(root)) for p in root.glob(pattern)}
+        found |= matches
+        if not matches or not reason:
+            problems.append(f"android-only.txt: {pattern} " + ("matches no file" if reason else "has no reason"))
+    return found, problems
+
+
+def unlisted_kotlin(ios, rows, port=PORT):
+    """Kotlin files no row names: then a change of their Swift file would go unnoticed."""
+    root = port.parent
+    listed = {name for row in rows.values() for name in row["kotlin"].split(",") if row["status"] in NEEDS_KOTLIN}
+    own, problems = read_android_only(root, port)
+    swift = collections.defaultdict(list)
+    for path in (ios / "HealthLog").rglob("*.swift"):
+        swift[path.stem].append(str(path.relative_to(ios)))
+    for path in sorted(root.glob("**/src/main/kotlin/**/*.kt")):
+        name = str(path.relative_to(root))
+        if name in listed:
+            continue
+        if path.stem in swift:
+            problems.append(f"{name}: no row names it, but {' or '.join(sorted(swift[path.stem]))} carries its name")
+        elif name not in own:
+            problems.append(f"{name}: no row names it; add it to the row of its Swift file, or to android-only.txt with a reason")
+    return problems
+
+
+def read_generated(port=PORT):
+    path = port / "generated.tsv"
+    return dict((line.split("\t")[0], line.split("\t")[1:]) for line in path.read_text().splitlines()[1:]) if path.is_file() else {}
+
+
+def digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()[:16]
+
+
+def fingerprint(ios):
+    """One sign for every Swift file and every text of the app, so values say what they were computed from."""
+    total = hashlib.sha256()
+    for path in sorted([*(ios / "HealthLog").rglob("*.swift"), *(ios / "HealthLog").rglob("*.xcstrings")]):
+        total.update(f"{path.relative_to(ios)} {hashlib.sha256(path.read_bytes()).hexdigest()}\n".encode())
+    return total.hexdigest()[:16]
+
+
+def stamp(ios, names, port=PORT):
+    root, lines, version, sources = port.parent, read_generated(port), read_reference(port)["version"], fingerprint(ios)
+    for name in names:
+        path = pathlib.Path(name).resolve()
+        lines[str(path.relative_to(root.resolve()))] = [version, sources, digest(path)]
+    body = ["\t".join([name, *cells]) for name, cells in sorted(lines.items()) if (root / name).is_file()]
+    (port / "generated.tsv").write_text("\n".join(["file\tios\tsources\tchecksum", *body]) + "\n")
+
+
+def stale_values(ios, reference, port=PORT):
+    """Expected values of another release would stay green after the reference has moved on."""
+    root, lines, sources = port.parent, read_generated(port), fingerprint(ios)
+    for pattern in GENERATED:
+        for path in sorted(root.glob(pattern)):
+            name = str(path.relative_to(root))
+            version, origin, checksum = lines.get(name, ("an unknown release", "", ""))
+            if origin != sources:
+                yield f"{name}: computed from the source of iOS {version}, not from the checkout of iOS {reference['version']}; generate it again"
+            elif checksum != digest(path):
+                yield f"{name}: changed by hand after it was generated"
+
+
+def excuse(version):
+    return f"iOS {version} needs no change here: "
+
+
+def unchanged_since(base, names, root):
+    """True when no file of `names` differs from the commit `base`."""
+    known = subprocess.run(["git", "-C", str(root), "diff", "--quiet", base, "--", *names]).returncode == 0
+    fresh = subprocess.run(["git", "-C", str(root), "ls-files", "--others", "--exclude-standard", "--", *names], capture_output=True, text=True).stdout
+    return known and not fresh.strip()
+
+
+def settled_without_work(base, port=PORT):
+    """Rows with a new checksum since `base` whose Kotlin files are the old ones."""
+    root, reference = port.parent, read_reference(port)
+    text = subprocess.run(["git", "-C", str(root), "show", f"{base}:{(port / 'map.tsv').relative_to(root)}"], check=True, capture_output=True, text=True).stdout
+    before = {cells[0]: cells[1] for cells in (line.split("\t") for line in text.splitlines()[1:])}
+    for path, row in read_rows(port).items():
+        if row["status"] in NEEDS_KOTLIN and before.get(path, row["checksum"]) != row["checksum"] \
+                and excuse(reference["version"]) not in row["note"] and unchanged_since(base, row["kotlin"].split(","), root):
+            yield f"{path}: settled for iOS {row['ios']}, but its Kotlin files did not change; transfer the change or run done --unchanged REASON"
+
+
 def read_texts(ios):
     path = ios / "HealthLog/Resources/Localizable.xcstrings"
     return source.catalogue(json.loads(path.read_text())["strings"]) if path.is_file() else {}
@@ -102,7 +211,7 @@ def read_texts(ios):
 
 def missing_names(swift, kotlin):
     """Names the Swift file declares that appear nowhere in its Kotlin files."""
-    omitted = omitted_names(kotlin)
+    omitted = omitted_names(kotlin) | inlined_names(kotlin)
     code = source.strip(kotlin, kotlin=True)
 
     def found(name):
@@ -112,12 +221,13 @@ def missing_names(swift, kotlin):
     return [name for name in source.declared_names(swift) if name not in omitted and not found(name)]
 
 
-def check(ios, port=PORT):
+def check(ios, port=PORT, base=None):
     """Returns the list of problems, empty when the map is right."""
     root, reference, rows, problems = port.parent, read_reference(port), read_rows(port), []
     scope, _, unclear = read_scope(ios, port)
-    problems += unclear
-    texts = read_texts(ios)
+    problems += unclear + unlisted_kotlin(ios, rows, port) + list(stale_values(ios, reference, port))
+    problems += settled_without_work(base, port) if base else []
+    texts, views = read_texts(ios), source.view_names(path.read_text() for path in (ios / "HealthLog").rglob("*.swift"))
     problems += [f"{path}: no row in map.tsv" for path in scope if path not in rows]
     for path, row in rows.items():
         def report(text, path=path):
@@ -130,6 +240,10 @@ def check(ios, port=PORT):
             report("still open, but the first pass is marked complete")
         if row["status"] in NEEDS_NOTE and not row["note"]:
             report(f"{row['status']} without a reason in the note column")
+        kotlin = [root / name for name in row["kotlin"].split(",") if name]
+        written = [name for name in row["kotlin"].split(",") if name and (root / name).is_file()]
+        if row["status"] not in NEEDS_KOTLIN | {"open"} and written:
+            report(f"{row['status']}, but {', '.join(written)} exists; it is ported or adapter")
         if not (ios / path).is_file():
             report(f"no longer part of iOS {reference['version']}")
             continue
@@ -139,7 +253,6 @@ def check(ios, port=PORT):
             continue
         if row["ios"] != reference["version"]:
             report(f"unchanged, but the row names iOS {row['ios']}; run ack or done")
-        kotlin = [root / name for name in row["kotlin"].split(",") if name]
         if row["status"] not in NEEDS_KOTLIN:
             continue
         absent = [str(k.relative_to(root)) for k in kotlin if not k.is_file()]
@@ -147,9 +260,10 @@ def check(ios, port=PORT):
             report(f"{row['status']}, but the Kotlin file is missing: {', '.join(absent) or 'none named'}")
         elif row["status"] == "ported":
             code = "\n".join(k.read_text() for k in kotlin)
-            names = missing_names(swift, code) + source.lost_facts(swift, code, texts, string_name, omitted_names(code))
+            facts = source.lost_facts(swift, code, texts, string_name, omitted_names(code), views)
+            names = missing_names(swift, code) + [fact for fact in facts if fact not in inlined_names(code)]
             if names:
-                report(f"ported without {', '.join(names)}; transfer them or write '// omitted: name: reason'")
+                report(f"ported without {', '.join(names)}; transfer them, write '// omitted: name: reason', or '// inlined: name: where' for a name whose body is here")
     return problems
 
 
@@ -164,12 +278,17 @@ def fill(ios, port=PORT):
     write_rows(rows, port)
 
 
-def settle(ios, paths, port=PORT, status=None):
+def settle(ios, paths, port=PORT, status=None, base=None, unchanged=None):
     reference, rows = read_reference(port), read_rows(port)
     for path in paths:
         if path not in rows:
             sys.exit(f"{path}: no row in map.tsv")
-        rows[path]["checksum"] = source.checksum((ios / path).read_text())
+        checksum = source.checksum((ios / path).read_text())
+        if base and rows[path]["checksum"] not in ("", checksum) and unchanged_since(base, rows[path]["kotlin"].split(","), port.parent):
+            if not unchanged:
+                sys.exit(f"{path} changed, its Kotlin files did not. Transfer the change, or say why there is none: done --unchanged REASON")
+            rows[path]["note"] = "; ".join(filter(None, [rows[path]["note"], excuse(reference["version"]) + unchanged]))
+        rows[path]["checksum"] = checksum
         rows[path]["ios"] = reference["version"]
         if status and rows[path]["status"] != "adapter":
             rows[path]["status"] = status
@@ -182,7 +301,8 @@ def acknowledge(ios, port=PORT):
     settle(ios, [
         path for path, row in rows.items()
         if (ios / path).is_file()
-        and (row["status"] in ("dropped", "deferred") or row["checksum"] == source.checksum((ios / path).read_text()))
+        and (row["status"] in ("dropped", "deferred") and not any((port.parent / name).is_file() for name in row["kotlin"].split(",") if name)
+             or row["checksum"] == source.checksum((ios / path).read_text()))
     ], port)
 
 
@@ -198,10 +318,12 @@ def string_name(key):
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--ios", type=pathlib.Path)
-    parser.add_argument("command", choices=["check", "fill", "done", "ack", "list", "string-name"])
+    parser.add_argument("command", choices=["check", "fill", "done", "ack", "stamp", "list", "string-name"])
     parser.add_argument("names", nargs="*")
     parser.add_argument("--status")
     parser.add_argument("--package")
+    parser.add_argument("--base")
+    parser.add_argument("--unchanged")
     options = parser.parse_args()
     if options.command == "string-name":
         print("\n".join(f"{string_name(key)}\t{key}" for key in options.names))
@@ -211,9 +333,11 @@ def main():
     if options.command == "fill":
         fill(options.ios)
     elif options.command == "done":
-        settle(options.ios, options.names, status="ported")
+        settle(options.ios, options.names, status="ported", base=options.base or "origin/main", unchanged=options.unchanged)
     elif options.command == "ack":
         acknowledge(options.ios)
+    elif options.command == "stamp":
+        stamp(options.ios, options.names)
     elif options.command == "list":
         lines = collections.Counter()
         for path, row in read_rows().items():
@@ -224,7 +348,7 @@ def main():
                 print(f"{row['status']:9}{row['package']:13}{count:5}  {path}  {row['note']}")
         print(dict(lines))
     else:
-        problems = check(options.ios)
+        problems = check(options.ios, base=options.base)
         totals = collections.Counter(row["status"] for row in read_rows().values())
         print("\n".join(problems))
         rows, later = read_rows(), read_scope(options.ios)[1]

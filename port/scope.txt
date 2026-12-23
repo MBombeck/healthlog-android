@@ -29,6 +29,16 @@ HealthLog/Stores/MfaEnrollmentGateStore.swift
 HealthLog/Stores/MoreRoute.swift
 HealthLog/Stores/OnboardingTourStore.swift
 HealthLog/Stores/SettingsRoute.swift
+HealthLog/Stores/ModuleGate.swift
+HealthLog/Stores/SyncStateStore.swift
+HealthLog/Stores/SettingsStore+ServerPrefs.swift
+HealthLog/Stores/AppContainer+Wiring.swift
+HealthLog/Stores/AppContainer+ChartDetail.swift
+HealthLog/Repositories/ModuleGateRepository.swift
+HealthLog/Repositories/SettingsRepository+ServerPrefs.swift
+HealthLog/Models/Auth/AccountSecurityBodies.swift
+HealthLog/Models/ModuleAccessState.swift
+HealthLog/Models/ServerFeatures.swift
 
 # Everything the screens are built from
 HealthLog/DesignSystem/*.swift

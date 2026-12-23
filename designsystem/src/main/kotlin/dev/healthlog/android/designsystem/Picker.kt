@@ -56,7 +56,7 @@ fun <T> SegmentedPicker(
         modifier.fillMaxWidth().alpha(if (isEnabled) 1f else 0.5f).height(32.dp).background(SystemColor.tertiarySystemFill, Capsule).selectableGroup(),
     ) {
         val segment = maxWidth / options.size.coerceAtLeast(1)
-        val lens by animateDpAsState(segment * options.indexOf(selection).coerceAtLeast(0), hlAnimation(swiftUISnappy(0.3)), label = "segment")
+        val lens by animateDpAsState(segment * options.indexOf(selection).coerceAtLeast(0), hlAnimation(UnmeasuredMotion.segment()), label = "segment")
         if (selection in options) {
             Box(
                 Modifier

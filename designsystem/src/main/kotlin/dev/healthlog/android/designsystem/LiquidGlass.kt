@@ -12,8 +12,6 @@ import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.union
 import androidx.compose.foundation.layout.windowInsetsPadding
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.compositionLocalOf
@@ -28,6 +26,7 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.drawOutline
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.translate
@@ -37,6 +36,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import dev.chrisbanes.haze.HazeInput
 import dev.chrisbanes.haze.HazeState
+import dev.chrisbanes.haze.glass.ContinuousRoundedCornerShape
 import dev.chrisbanes.haze.glass.GlassStyle
 import dev.chrisbanes.haze.glass.hazeGlass
 import dev.chrisbanes.haze.hazeSource
@@ -64,29 +64,42 @@ internal fun Modifier.hlGlassSource(): Modifier = LocalHLGlassState.current?.let
 /** Glass behind a surface of [cornerRadius], or [fallback] where transparency is reduced. */
 @Composable
 fun Modifier.hlGlassBackground(cornerRadius: Dp = HLRadius.card, fallback: Color = HLColor.surface): Modifier =
-    hlGlassEffect(RoundedCornerShape(cornerRadius), fallback = fallback)
+    hlGlassEffect(cornerRadius, fallback = fallback)
 
 /**
- * Glass on a floating control. [interactionSource] makes it answer a touch,
- * `.interactive()`; only for controls that are tapped. Devices without the
- * effect (below Android 12) get Haze's own simpler drawing.
+ * Glass on a floating control, a capsule unless a [cornerRadius] is named.
+ * [interactionSource] makes it answer a touch, `.interactive()`; only for
+ * controls that are tapped. Devices without the effect (below Android 13) get
+ * Haze's own simpler drawing.
  */
 @Composable
 fun Modifier.hlGlassEffect(
-    shape: RoundedCornerShape = CircleShape,
+    cornerRadius: Dp = Dp.Infinity,
     interactionSource: InteractionSource? = null,
     fallback: Color = HLColor.backgroundEleva,
-): Modifier = when (HLSurfaceOpacity.resolve(LocalAccessibilityReduceTransparency.current)) {
-    HLSurfaceOpacity.Resolution.opaque -> background(fallback, shape)
-    HLSurfaceOpacity.Resolution.glass -> {
-        val state = LocalHLGlassState.current
-        if (state == null) {
-            hlGlassOnPage(shape)
-        } else {
-            val style = remember(shape) { GlassStyle.regular.then { shape(shape) } }
-            hazeGlass(input = HazeInput.Backdrop(state), style = style, interactionSource = interactionSource)
+): Modifier {
+    val isCapsule = cornerRadius == Dp.Infinity
+    val shape = if (isCapsule) Capsule else RoundedRectangle(cornerRadius)
+    if (HLSurfaceOpacity.resolve(LocalAccessibilityReduceTransparency.current) == HLSurfaceOpacity.Resolution.opaque) return background(fallback, shape)
+    val state = LocalHLGlassState.current ?: return hlGlassOnPage(shape)
+    val dark = HLAppearance.colorScheme == ColorScheme.dark
+    val style = remember(cornerRadius, dark) {
+        GlassStyle.regular.then {
+            shape(if (isCapsule) ContinuousRoundedCornerShape(percent = 50) else ContinuousRoundedCornerShape(cornerRadius))
+            // Measured on pictures of the iPhone: in the dark the glass is lighter than the page, and its outline is fine.
+            if (dark) tint(Color.White.copy(alpha = 0.15f))
+            edgeOutline(Color.Black.copy(alpha = GlassEdge.side(dark)), GlassEdge.width, topAndBottomStrength = GlassEdge.top(dark) / GlassEdge.side(dark))
         }
     }
+    return hazeGlass(input = HazeInput.Backdrop(state), style = style, interactionSource = interactionSource)
+}
+
+/** The dark hairline around glass, as the iPhone draws it: fine at the top and the bottom, clearer at the sides. */
+private object GlassEdge {
+    val width: Dp = 0.7.dp
+
+    fun side(dark: Boolean): Float = if (dark) 0.75f else 0.31f
+    fun top(dark: Boolean): Float = if (dark) 0.25f else 0.07f
 }
 
 /**
@@ -96,23 +109,24 @@ fun Modifier.hlGlassEffect(
 @Composable
 private fun Modifier.hlGlassOnPage(shape: Shape): Modifier {
     val dark = HLAppearance.colorScheme == ColorScheme.dark
-    val fill = if (dark) Color.White.opacity(0.10) else Color.White.opacity(0.55)
-    val rim = Color.White.opacity(if (dark) 0.28 else 0.9)
+    // Solid, so the shadow below does not show through.
+    val fill = Color.White.opacity(if (dark) 0.13 else 0.46).compositeOver(HLSurface.primary)
+    val light = Color.White.opacity(if (dark) 0.28 else 0.9)
     return this
-        .hlShadow(ShadowToken(Color.Black.opacity(if (dark) 0.25 else 0.08), radius = 6.dp, x = 0.dp, y = 2.dp), shape)
+        .then(if (dark) Modifier else Modifier.hlShadow(ShadowToken(Color.Black.opacity(0.025), radius = 6.dp, x = 0.dp, y = 2.dp), shape))
         .background(fill, shape)
-        .hlGlassRim(shape, rim, outline = Color.Black.opacity(if (dark) 0.35 else 0.16))
+        .drawBehind {
+            val inset = GlassEdge.width.toPx()
+            val inner = shape.createOutline(Size(size.width - inset * 2, size.height - inset * 2), layoutDirection, this)
+            // Light along the upper and the lower edge.
+            val rim = Brush.verticalGradient(0f to light, 0.2f to light.opacity(0.0), 0.8f to light.opacity(0.0), 1f to light)
+            translate(inset, inset) { drawOutline(inner, rim, style = Stroke(1.dp.toPx())) }
+            val top = Color.Black.opacity(GlassEdge.top(dark))
+            val side = Color.Black.opacity(GlassEdge.side(dark))
+            val edge = Brush.verticalGradient(0f to top, 0.35f to side, 0.65f to side, 1f to top)
+            drawOutline(shape.createOutline(size, layoutDirection, this), edge, style = Stroke(GlassEdge.width.toPx()))
+        }
 }
-
-/** Light along the upper and lower edge, a dark hairline around it. */
-private fun Modifier.hlGlassRim(shape: Shape, light: Color, outline: Color): Modifier = this
-    .strokeBorder(outline, 0.5.dp, shape)
-    .drawBehind {
-        val brush = Brush.verticalGradient(0f to light, 0.2f to light.opacity(0.0), 0.8f to light.opacity(0.0), 1f to light)
-        val inset = 0.5.dp.toPx()
-        val inner = shape.createOutline(Size(size.width - inset * 2, size.height - inset * 2), layoutDirection, this)
-        translate(inset, inset) { drawOutline(inner, brush, style = Stroke(1.dp.toPx())) }
-    }
 
 // omitted: hlScrollEdgeSoft: changes nothing on iOS either
 // omitted: hlGlassButtonStyle: no page of the proof uses it

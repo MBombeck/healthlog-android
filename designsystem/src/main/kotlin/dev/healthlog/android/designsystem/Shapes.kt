@@ -14,6 +14,7 @@ import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.unit.dp
 import kotlin.math.min
 
 /**
@@ -71,8 +72,8 @@ data class RoundedRectangle(val cornerRadius: Dp) : Shape {
     }
 }
 
-/** `Capsule()` */
-val Capsule: Shape = CircleShape
+/** `Capsule()`: its ends are continuous as well, so they are a little squarer than half circles. */
+val Capsule: Shape = RoundedRectangle(cornerRadius = 10_000.dp)
 
 /** `Circle()` */
 val Circle: Shape = CircleShape

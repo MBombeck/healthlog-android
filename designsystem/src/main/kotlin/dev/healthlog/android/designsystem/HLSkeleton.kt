@@ -39,7 +39,8 @@ fun HLSkeleton(shape: HLSkeleton.Shape = HLSkeleton.Shape.rect, modifier: Modifi
     val loading = localizedString("Loading")
     val outline = when (shape) {
         HLSkeleton.Shape.rect -> RoundedRectangle(cornerRadius)
-        HLSkeleton.Shape.capsule, HLSkeleton.Shape.circle -> Capsule
+        HLSkeleton.Shape.capsule -> Capsule
+        HLSkeleton.Shape.circle -> Circle
     }
     val light = HLText.primary
     val shimmer = if (LocalAccessibilityReduceMotion.current) {

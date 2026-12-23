@@ -28,3 +28,13 @@ internal fun Modifier.fixedWidth(): Modifier = layout { measurable, constraints 
     val content = measurable.measure(Constraints(minWidth = width, maxWidth = width, minHeight = 0, maxHeight = constraints.maxHeight))
     layout(content.width, content.height) { content.place(0, 0) }
 }
+
+/**
+ * What an `HStack` offers a text whose neighbour takes the rest: half of the
+ * room, so it wraps before it squeezes the other one to a column of letters. A
+ * `Row` would let it have everything.
+ */
+internal fun Modifier.halfOfRoom(): Modifier = layout { measurable, constraints ->
+    val content = measurable.measure(if (constraints.hasBoundedWidth) constraints.copy(minWidth = 0, maxWidth = constraints.maxWidth / 2) else constraints)
+    layout(content.width, content.height) { content.place(0, 0) }
+}

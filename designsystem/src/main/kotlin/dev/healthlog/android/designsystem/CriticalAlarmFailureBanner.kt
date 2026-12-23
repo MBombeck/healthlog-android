@@ -44,7 +44,7 @@ fun CriticalAlarmFailureBanner(medicationNames: List<String>, modifier: Modifier
                 Text(title, font = Font.hlCaption.weight(Font.Weight.semibold))
                 Text(body)
             }
-            Button(onRetry) { BannerRetryLabel(retry) }
+            Button(onRetry, Modifier.halfOfRoom()) { BannerRetryLabel(retry) }
         }
     }
 }

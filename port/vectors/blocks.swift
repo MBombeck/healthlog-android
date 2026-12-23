@@ -119,6 +119,21 @@ private var pictures: [(String, AnyView)] {
                 }.frame(maxWidth: .infinity, alignment: .leading)
             }
         },
+        section("links") {
+            HLCard {
+                VStack(alignment: .leading, spacing: HLSpace.xs) {
+                    HLLinkButton(t("Den Coach fragen"), systemImage: "sparkles", alignment: .leading) {}
+                    HStack(spacing: HLSpace.xs) {
+                        t("Wetterdaten von")
+                        HLTextLink(verbatim: "Open-Meteo.com", destination: URL(string: "https://open-meteo.com")!)
+                    }
+                    .font(.hlFootnote)
+                    .foregroundStyle(HLText.secondary)
+                    HLTileActions([HLTileAction.Item("med.card.action.taken", icon: "checkmark") {}, HLTileAction.Item("med.card.action.skipped", icon: "forward.end") {}])
+                }
+            }
+            HLCard { VStack(alignment: .leading) { HLSettingsToggleRow(title: "Daily", description: "Weekly", isOn: .constant(true)); HLIconTextRow(icon: "bell", verbatim: "Die Erinnerung kommt zur geplanten Zeit.") } }
+        },
         section("banners") {
             CriticalAlarmFailureBanner(medicationNames: ["Lisinopril", "Metformin"]) {}
             FeatureDisabledCard(reason: "Die KI-Auswertung ist auf diesem Server ausgeschaltet.")
@@ -147,10 +162,11 @@ private enum Blocks {
         try encoder.encode(rows).write(to: URL(fileURLWithPath: CommandLine.arguments[1]))
         guard CommandLine.arguments.count > 2, !CommandLine.arguments[2].hasPrefix("-") else { return }
         for (name, view) in pictures {
-            for scheme in [ColorScheme.light, .dark] {
-                let renderer = ImageRenderer(content: view.dynamicTypeSize(.large).environment(\.locale, Locale(identifier: "de")).environment(\.colorScheme, scheme).environment(\.displayScale, 3))
+            // The third one is the text size Android calls 200 %.
+            for (label, scheme, size) in [("light", ColorScheme.light, DynamicTypeSize.large), ("dark", .dark, .large), ("accessibility1", .light, .accessibility1)] {
+                let renderer = ImageRenderer(content: view.dynamicTypeSize(size).environment(\.locale, Locale(identifier: "de")).environment(\.colorScheme, scheme).environment(\.displayScale, 3))
                 renderer.scale = 3
-                try renderer.uiImage?.pngData()?.write(to: URL(fileURLWithPath: "\(CommandLine.arguments[2])/\(name)-\(scheme == .light ? "light" : "dark").png"))
+                try renderer.uiImage?.pngData()?.write(to: URL(fileURLWithPath: "\(CommandLine.arguments[2])/\(name)-\(label).png"))
             }
         }
     }

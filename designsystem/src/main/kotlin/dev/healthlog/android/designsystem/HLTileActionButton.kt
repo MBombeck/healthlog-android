@@ -1,6 +1,7 @@
 package dev.healthlog.android.designsystem
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -65,7 +66,9 @@ fun HLTileActionButton(title: String, modifier: Modifier = Modifier, icon: Strin
             // The symbol takes the font of the page, as on iOS where none is set for it.
             if (icon != null) Image(icon, foregroundStyle = HLText.secondary)
             if (HLTileAction.wrapsTitle(LocalDynamicTypeSize.current)) {
-                HLWholeWordText(title, Modifier.weight(1f, fill = false).padding(vertical = HLSpace.xs), Font.hlSubhead, Alignment.CenterHorizontally)
+                Box(Modifier.weight(1f, fill = false).padding(vertical = HLSpace.xs)) {
+                    TextEnvironment(foregroundStyle = HLText.secondary) { HLWholeWordText(title, font = Font.hlSubhead, alignment = Alignment.CenterHorizontally) }
+                }
             } else {
                 Text(
                     title,

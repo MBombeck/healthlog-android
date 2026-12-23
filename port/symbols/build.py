@@ -166,6 +166,22 @@ def rounded(points, radius):
     return "".join(path) + "Z"
 
 
+def bar(ax, ay, bx, by, radius):
+    """A line with round ends."""
+    length = math.dist((ax, ay), (bx, by))
+    nx, ny = (by - ay) / length * radius, -(bx - ax) / length * radius
+    return (
+        f"M{ax + nx:.0f} {ay + ny:.0f}L{bx + nx:.0f} {by + ny:.0f}A{radius:.0f} {radius:.0f} 0 0 1 {bx - nx:.0f} {by - ny:.0f}"
+        f"L{ax - nx:.0f} {ay - ny:.0f}A{radius:.0f} {radius:.0f} 0 0 1 {ax + nx:.0f} {ay + ny:.0f}Z"
+    )
+
+
+def check(weight):
+    """A short line down and a long one up, steeper than the one of Material Symbols."""
+    r = 24 + weight / 16
+    return bar(r, 600, 330, 1000 - r, r) + bar(330, 1000 - r, 900 - r, r, r), (0, 0, 900, 1000)
+
+
 def forward_to_end(weight):
     """A triangle that points at a bar."""
     stroke = 62 + weight // 12
@@ -186,6 +202,7 @@ OWN = {
     "own:house": lambda weight, fill: house(weight),
     "own:pills": pills,
     "own:sparkles": lambda weight, fill: sparkles(weight),
+    "own:check": lambda weight, fill: check(weight),
     "own:sliders": lambda weight, fill: sliders(weight),
     "own:forward_to_end": lambda weight, fill: forward_to_end(weight),
     "own:ellipsis": lambda weight, fill: ("".join(circle(x, 110, 80 + weight // 20) for x in (110, 500, 890)), (30 - weight // 20, 30 - weight // 20, 970 + weight // 20, 190 + weight // 20)),

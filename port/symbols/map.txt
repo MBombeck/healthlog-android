@@ -33,7 +33,7 @@ camera.viewfinder | center_focus_weak
 chart.bar.xaxis | bar_chart
 chart.line.flattrend.xyaxis | show_chart
 checklist | checklist
-checkmark | check
+checkmark | own:check
 checkmark.circle | check_circle
 checkmark.circle.fill | check_circle | fill
 checkmark.seal | verified

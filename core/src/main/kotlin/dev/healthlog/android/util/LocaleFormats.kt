@@ -34,7 +34,10 @@ interface LocaleFormats {
     /** "7 Std.", "12 min": a whole number of hours or minutes in the short words of the language. */
     fun duration(amount: Int, unit: DurationUnit, locale: Locale): String
 
-    enum class DurationUnit { hours, minutes }
+    /** "7 Stunden", "30 Sekunden": the same in full words. */
+    fun wideDuration(amount: Int, unit: DurationUnit, locale: Locale): String
+
+    enum class DurationUnit { hours, minutes, seconds }
 
     companion object {
         @Volatile
@@ -68,6 +71,8 @@ private object JdkFormats : LocaleFormats {
     override fun time(instant: Instant, withSeconds: Boolean, locale: Locale, zone: ZoneId): String = needsIcu()
 
     override fun duration(amount: Int, unit: LocaleFormats.DurationUnit, locale: Locale): String = needsIcu()
+
+    override fun wideDuration(amount: Int, unit: LocaleFormats.DurationUnit, locale: Locale): String = needsIcu()
 
     private fun needsIcu(): Nothing = error("Dates need ICU. Install IcuFormats, or run this test with Robolectric.")
 }

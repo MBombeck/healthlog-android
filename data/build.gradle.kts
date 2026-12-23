@@ -12,11 +12,12 @@ android {
 dependencies {
     api(project(":core"))
     implementation(libs.coroutines.android)
-    implementation(libs.okhttp)
+    api(libs.okhttp)
     implementation(libs.room.runtime)
     implementation(libs.room.ktx)
     ksp(libs.room.compiler)
 
     testImplementation(project(":testing"))
+    testImplementation(libs.okhttp.mockwebserver)
     kspTest(libs.room.compiler)
 }

@@ -66,11 +66,18 @@ object IcuFormats : LocaleFormats {
             it.timeZone = TimeZone.getTimeZone(zone.id)
         }.format(Date.from(instant))
 
-    override fun duration(amount: Int, unit: LocaleFormats.DurationUnit, locale: Locale): String {
+    override fun duration(amount: Int, unit: LocaleFormats.DurationUnit, locale: Locale): String =
+        measure(amount, unit, locale, MeasureFormat.FormatWidth.SHORT)
+
+    override fun wideDuration(amount: Int, unit: LocaleFormats.DurationUnit, locale: Locale): String =
+        measure(amount, unit, locale, MeasureFormat.FormatWidth.WIDE)
+
+    private fun measure(amount: Int, unit: LocaleFormats.DurationUnit, locale: Locale, width: MeasureFormat.FormatWidth): String {
         val measure = when (unit) {
             LocaleFormats.DurationUnit.hours -> MeasureUnit.HOUR
             LocaleFormats.DurationUnit.minutes -> MeasureUnit.MINUTE
+            LocaleFormats.DurationUnit.seconds -> MeasureUnit.SECOND
         }
-        return MeasureFormat.getInstance(locale, MeasureFormat.FormatWidth.SHORT).format(Measure(amount, measure))
+        return MeasureFormat.getInstance(locale, width).format(Measure(amount, measure))
     }
 }

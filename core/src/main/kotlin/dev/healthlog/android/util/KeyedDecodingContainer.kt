@@ -37,6 +37,10 @@ class KeyedDecodingContainer(val values: JsonObject, val json: Json) {
     inline fun <reified T : Any> decodeIfPresent(forKey: String): T? =
         values[forKey]?.takeUnless { it is JsonNull }?.let { decode(it, serializer<T>()) }
 
+    /** For a type that is only known as a serializer. */
+    fun <T : Any> decodeIfPresent(forKey: String, serializer: DeserializationStrategy<T>): T? =
+        values[forKey]?.takeUnless { it is JsonNull }?.let { decode(it, serializer) }
+
     /** `decode(Date.self, forKey:)`. `Instant` has no serializer of its own, so dates have their own functions. */
     fun decodeDate(forKey: String): Instant = decode(value(forKey), WireDateSerializer)
 

@@ -1,0 +1,18 @@
+plugins {
+    alias(libs.plugins.android.library)
+    alias(libs.plugins.kotlin.compose)
+}
+
+android {
+    namespace = "dev.healthlog.android.feature.settings"
+    buildFeatures {
+        compose = true
+    }
+}
+
+dependencies {
+    implementation(project(":data"))
+    implementation(project(":designsystem"))
+
+    testImplementation(project(":testing"))
+}

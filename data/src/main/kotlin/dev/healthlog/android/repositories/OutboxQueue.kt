@@ -20,9 +20,8 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.emitAll
 import kotlinx.coroutines.flow.filterNotNull
-import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.onSubscription
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.Serializable
 import okio.ByteString
@@ -127,6 +126,9 @@ class OutboxQueue(
 
     /** What the listeners hold. Null: nobody listens, or the next one needs a fresh reading. */
     private val announced = MutableStateFlow<List<Operation>?>(null)
+    private var fullReadsInFlight = 0
+    private var readsBegun = 0L
+    private var readTaken = 0L
 
     /** For tests: let the named write to the store fail. */
     internal enum class InjectableFault { entityRemap, remove }
@@ -152,12 +154,23 @@ class OutboxQueue(
 
     suspend fun pendingCount(): Int = snapshot().size
 
-    /** The queue now and after every change. */
+    /** The queue now and after every change. It listens before it reads: a write in between is announced to it and not lost. */
     val changes: Flow<List<Operation>>
-        get() = flow {
-            withContext(isolation) { if (announced.value == null) announced.value = snapshot() }
-            emitAll(announced.filterNotNull())
+        get() = announced.onSubscription { withContext(isolation) { if (announced.value == null) readForListeners() } }.filterNotNull()
+
+    /** Of two readings that overlap, the one that began later knows more, whichever ends first. */
+    private suspend fun readForListeners() {
+        val number = ++readsBegun
+        fullReadsInFlight += 1
+        val read = try {
+            snapshot()
+        } finally {
+            fullReadsInFlight -= 1
         }
+        if (number <= readTaken) return
+        readTaken = number
+        announced.value = read
+    }
 
     suspend fun enqueue(op: Operation) = withContext(isolation) { persist(op, ownerUserID = op.ownerUserID ?: currentOwnerProvider()) }
 
@@ -251,11 +264,14 @@ class OutboxQueue(
     internal suspend fun broadcast(change: BroadcastChange? = null) {
         broadcastGeneration += 1
         if (announced.subscriptionCount.value == 0) {
+            // What is still being read is older than this change.
+            readTaken = readsBegun
             announced.value = null
             return
         }
-        val applied = change?.let { announced.value?.let { held -> apply(it, to = held) } }
-        announced.value = applied ?: snapshot()
+        // Not while a reading is under way: it may have begun before the change and would bring the row back.
+        val applied = change.takeIf { fullReadsInFlight == 0 }?.let { announced.value?.let { held -> apply(it, to = held) } }
+        if (applied != null) announced.value = applied else readForListeners()
     }
 
     companion object {

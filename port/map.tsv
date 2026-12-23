@@ -1,4 +1,87 @@
 swift	checksum	ios	kotlin	status	package	captures	note
+HealthLog/App/AppDelegate.swift	d9db2fa07d3ae6fb	1.7.0		dropped	app		callbacks of iOS
+HealthLog/App/AppLockClock.swift	a40676d6e1ac31db	1.7.0		deferred	app		the lock of the app comes with the settings package
+HealthLog/App/AuthenticatedShell+AIConsent.swift	8e98b441f595b66c	1.7.0		deferred	app		comes with the coach package
+HealthLog/App/AuthenticatedShell+Capture.swift	cfb1ed270394c5e4	1.7.0	app/src/main/kotlin/dev/healthlog/android/app/AuthenticatedShell.kt	adapter	app	capture-picker	the picker; the sheets behind it come with their areas
+HealthLog/App/AuthenticatedShell+CaptureButton.swift	faa6dbe6df8ed075	1.7.0		dropped	app		the entry of a wide window; the phone has the tab
+HealthLog/App/AuthenticatedShell+Commands.swift	7b66d982d9643838	1.7.0		dropped	app		menu bar of a wide window, first version has one column
+HealthLog/App/AuthenticatedShell+PushRelay.swift	10e0c0f5917221d6	1.7.0		dropped	app		no relay on Android
+HealthLog/App/AuthenticatedShell+Sidebar.swift	367fe7a83b9889f1	1.7.0		dropped	app		side bar of a wide window, first version has one column
+HealthLog/App/AuthenticatedShell+SplitView.swift	7924fca95aab8571	1.7.0		dropped	app		side bar of a wide window, first version has one column
+HealthLog/App/AuthenticatedShell.swift	e307f56c185e58cf	1.7.0	app/src/main/kotlin/dev/healthlog/android/app/AuthenticatedShell.kt,designsystem/src/main/kotlin/dev/healthlog/android/designsystem/TabView.kt,designsystem/src/main/kotlin/dev/healthlog/android/designsystem/NavigationStack.kt	adapter	app	shell-home,shell-more	the bar, the page change and the stacks are the system's on iOS and drawn here
+HealthLog/App/DetachedHealthSyncRunner.swift	629124f3cc113974	1.7.0		deferred	app		comes with the Health Connect package
+HealthLog/App/FeatureFlags.swift	b399dc3a59b31ead	1.7.0		deferred	app		no area of the proof reads one
+HealthLog/App/FirstFrameSignal.swift	999d94cd431f1de6	1.7.0		dropped	app		the outbox opens on its own here and needs no word from the first frame
+HealthLog/App/FirstLoginSyncBanner.swift	ea460c24419130fe	1.7.0		deferred	app		waits for the start page and the sync, whose state it shows
+HealthLog/App/ForegroundCoordinator.swift	5360ad3ca3eb6d04	1.7.0	app/src/main/kotlin/dev/healthlog/android/app/ForegroundCoordinator.kt	adapter	app		one pass at a time, without deadlines per member
+HealthLog/App/ForegroundPassPlan.swift	567bc6e75dd62729	1.7.0	app/src/main/kotlin/dev/healthlog/android/app/ForegroundCoordinator.kt	adapter	app		the members whose areas exist
+HealthLog/App/FreshInstallGuard.swift	55ca4dbec6d9c54c	1.7.0		dropped	app		the Keychain of iOS outlives the app; Android removes everything with it
+HealthLog/App/HLSceneDelegate.swift	9641e0c48a095dd5	1.7.0		dropped	app		windows of iOS
+HealthLog/App/HealthKitUpdateNotice.swift	c08a495c580b6b3b	1.7.0		deferred	app		comes with the Health Connect package
+HealthLog/App/HealthLogApp+LaunchSession.swift	597fb24eca258e49	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/AppContainer.kt	adapter	app		activateStoredSession; the background wakes come with the sync
+HealthLog/App/HealthLogApp.swift	f03ed4dd9a73e703	1.7.0	app/src/main/kotlin/dev/healthlog/android/app/HealthLogApplication.kt,app/src/main/kotlin/dev/healthlog/android/app/MainActivity.kt	adapter	app		an Application and an Activity
+HealthLog/App/HermeticFixtures+AreaCycle.swift	1c18822a03c8dce2	1.7.0		dropped	app		the test world of iOS; tests here use a server on the machine
+HealthLog/App/HermeticFixtures+AreaIllness.swift	1443160dff5d01c8	1.7.0		dropped	app		the test world of iOS; tests here use a server on the machine
+HealthLog/App/HermeticFixtures+AreaMeds.swift	b8c68d4a2e7d90dc	1.7.0		dropped	app		the test world of iOS; tests here use a server on the machine
+HealthLog/App/HermeticFixtures+AreaMedsDetail.swift	717f45d6f0514abb	1.7.0		dropped	app		the test world of iOS; tests here use a server on the machine
+HealthLog/App/HermeticFixtures+AreaNotifications.swift	1ceaab641752f8e4	1.7.0		dropped	app		the test world of iOS; tests here use a server on the machine
+HealthLog/App/HermeticFixtures+BloodPressureTimeOfDay.swift	17e676ebc9664bc3	1.7.0		dropped	app		the test world of iOS; tests here use a server on the machine
+HealthLog/App/HermeticFixtures+CaptureReceipt.swift	1a7f517a9b283060	1.7.0		dropped	app		the test world of iOS; tests here use a server on the machine
+HealthLog/App/HermeticFixtures+CatchupA.swift	c7ee75739b4cdd09	1.7.0		dropped	app		the test world of iOS; tests here use a server on the machine
+HealthLog/App/HermeticFixtures+CatchupB.swift	ed0668d8898e1621	1.7.0		dropped	app		the test world of iOS; tests here use a server on the machine
+HealthLog/App/HermeticFixtures+Citations.swift	06c032dc7c5cf931	1.7.0		dropped	app		the test world of iOS; tests here use a server on the machine
+HealthLog/App/HermeticFixtures+CoachR.swift	9f6e220f5102ad11	1.7.0		dropped	app		the test world of iOS; tests here use a server on the machine
+HealthLog/App/HermeticFixtures+DocsTrash.swift	275e9676424c7323	1.7.0		dropped	app		the test world of iOS; tests here use a server on the machine
+HealthLog/App/HermeticFixtures+HomeD.swift	422d92a64652f128	1.7.0		dropped	app		the test world of iOS; tests here use a server on the machine
+HealthLog/App/HermeticFixtures+Imaging.swift	e790698e58e7e20a	1.7.0		dropped	app		the test world of iOS; tests here use a server on the machine
+HealthLog/App/HermeticFixtures+Integrations.swift	cf384e4eaad84cb3	1.7.0		dropped	app		the test world of iOS; tests here use a server on the machine
+HealthLog/App/HermeticFixtures+KetoneReminder.swift	636ee1c50b967d23	1.7.0		dropped	app		the test world of iOS; tests here use a server on the machine
+HealthLog/App/HermeticFixtures+Konto.swift	b31bc5bfae696800	1.7.0		dropped	app		the test world of iOS; tests here use a server on the machine
+HealthLog/App/HermeticFixtures+LabDoc.swift	4b15c31e6f28122c	1.7.0		dropped	app		the test world of iOS; tests here use a server on the machine
+HealthLog/App/HermeticFixtures+LabLines.swift	785402b23fa3ce85	1.7.0		dropped	app		the test world of iOS; tests here use a server on the machine
+HealthLog/App/HermeticFixtures+LabOCR.swift	f0e8476632522932	1.7.0		dropped	app		the test world of iOS; tests here use a server on the machine
+HealthLog/App/HermeticFixtures+Life.swift	60a2527d4d386ea5	1.7.0		dropped	app		the test world of iOS; tests here use a server on the machine
+HealthLog/App/HermeticFixtures+LifeAuditC.swift	7884b04433c28f18	1.7.0		dropped	app		the test world of iOS; tests here use a server on the machine
+HealthLog/App/HermeticFixtures+Marketing.swift	cc05787f333a42cb	1.7.0		dropped	app		the test world of iOS; tests here use a server on the machine
+HealthLog/App/HermeticFixtures+MedPlus.swift	fd88a3e868a98e0f	1.7.0		dropped	app		the test world of iOS; tests here use a server on the machine
+HealthLog/App/HermeticFixtures+Movement.swift	54e0962bf9c696a6	1.7.0		dropped	app		the test world of iOS; tests here use a server on the machine
+HealthLog/App/HermeticFixtures+Recovery.swift	f2f227cbe4d0b493	1.7.0		dropped	app		the test world of iOS; tests here use a server on the machine
+HealthLog/App/HermeticFixtures+Related.swift	cd0611de7d8e7083	1.7.0		dropped	app		the test world of iOS; tests here use a server on the machine
+HealthLog/App/HermeticFixtures+RelayOffer.swift	5c30ccd06bb79088	1.7.0		dropped	app		the test world of iOS; tests here use a server on the machine
+HealthLog/App/HermeticFixtures+Scores.swift	a76f03ffdda901c0	1.7.0		dropped	app		the test world of iOS; tests here use a server on the machine
+HealthLog/App/HermeticFixtures+Sec.swift	140692fdeb6c59fb	1.7.0		dropped	app		the test world of iOS; tests here use a server on the machine
+HealthLog/App/HermeticFixtures+Server148.swift	0240de5608be79a7	1.7.0		dropped	app		the test world of iOS; tests here use a server on the machine
+HealthLog/App/HermeticFixtures+Server150B.swift	dff59c4d7417e9b0	1.7.0		dropped	app		the test world of iOS; tests here use a server on the machine
+HealthLog/App/HermeticFixtures+Server150Pack.swift	c724112de33898f1	1.7.0		dropped	app		the test world of iOS; tests here use a server on the machine
+HealthLog/App/HermeticFixtures+Supp.swift	b37637ac17ab6069	1.7.0		dropped	app		the test world of iOS; tests here use a server on the machine
+HealthLog/App/HermeticFixtures+SuppEdit.swift	89b1821e46b20884	1.7.0		dropped	app		the test world of iOS; tests here use a server on the machine
+HealthLog/App/HermeticFixtures+Sweep.swift	2358684565b13767	1.7.0		dropped	app		the test world of iOS; tests here use a server on the machine
+HealthLog/App/HermeticFixtures+SweepRecords.swift	c794a780d7592e2c	1.7.0		dropped	app		the test world of iOS; tests here use a server on the machine
+HealthLog/App/HermeticFixtures+SweepWorld.swift	ee7968d05e9e33dc	1.7.0		dropped	app		the test world of iOS; tests here use a server on the machine
+HealthLog/App/HermeticFixtures+Symptom.swift	816ee1841c61ab5a	1.7.0		dropped	app		the test world of iOS; tests here use a server on the machine
+HealthLog/App/HermeticFixtures+TileRow.swift	ac6b2e9c02c2aaa1	1.7.0		dropped	app		the test world of iOS; tests here use a server on the machine
+HealthLog/App/HermeticFixtures+Timeline.swift	e0a242d343dc12a6	1.7.0		dropped	app		the test world of iOS; tests here use a server on the machine
+HealthLog/App/HermeticFixtures+TodayHero.swift	988ab50e7eceea16	1.7.0		dropped	app		the test world of iOS; tests here use a server on the machine
+HealthLog/App/HermeticFixtures+Units.swift	edbc85dcc66a060d	1.7.0		dropped	app		the test world of iOS; tests here use a server on the machine
+HealthLog/App/HermeticFixtures+Verdicts.swift	11451f9c915c3b77	1.7.0		dropped	app		the test world of iOS; tests here use a server on the machine
+HealthLog/App/HermeticFixtures+Visit.swift	d71552ae5c414594	1.7.0		dropped	app		the test world of iOS; tests here use a server on the machine
+HealthLog/App/HermeticFixtures+WO17.swift	b1769355b3cb331c	1.7.0		dropped	app		the test world of iOS; tests here use a server on the machine
+HealthLog/App/HermeticFixtures+Workouts150.swift	b51d865aeea4665d	1.7.0		dropped	app		the test world of iOS; tests here use a server on the machine
+HealthLog/App/HermeticFixtures.swift	bf2107768aa6b74f	1.7.0		dropped	app		the test world of iOS; tests here use a server on the machine
+HealthLog/App/HermeticUITestSupport.swift	b6126fb1f3f3bff8	1.7.0		dropped	app		the test world of iOS; tests here use a server on the machine
+HealthLog/App/HitchProbe.swift	bddf62490089cd10	1.7.0		dropped	app		a measurement of iOS UI tests
+HealthLog/App/InheritedSessionRevoker.swift	4203f14ca7229a2e	1.7.0		dropped	app		the Keychain of iOS outlives the app; Android removes everything with it
+HealthLog/App/ModuleOffBanner.swift	1adb01242fceb2bb	1.7.0		deferred	app		links into the app come with the reminders
+HealthLog/App/PrivacyCoverView.swift	c8e291a114a79e7d	1.7.0		deferred	app		the lock of the app comes with the settings package
+HealthLog/App/QuickActions.swift	6ab9c90574fea673	1.7.0		deferred	app		shortcuts of the launcher are their own package
+HealthLog/App/ReviewPromptHost.swift	caf77c1e93fb18b0	1.7.0		deferred	app		the store is its own package
+HealthLog/App/RootPrivacyShield.swift	d8ce27c57d4f168a	1.7.0		deferred	app		the lock of the app comes with the settings package
+HealthLog/App/RootView+DisclaimerGate.swift	97f85a210348770e	1.7.0	app/src/main/kotlin/dev/healthlog/android/app/RootView.kt	adapter	app		part of RootView.kt
+HealthLog/App/RootView+MfaEnrollmentGate.swift	972df3dfbd3f0c26	1.7.0	app/src/main/kotlin/dev/healthlog/android/app/RootView.kt	adapter	app		part of RootView.kt
+HealthLog/App/RootView.swift	940c6722d2182196	1.7.0	app/src/main/kotlin/dev/healthlog/android/app/RootView.kt	adapter	app	root-loading	decides in the order of iOS; the lock of the app, the health data, the celebration and the links come with their packages
+HealthLog/App/SceneAnchorProvider.swift	9063ce89b3ff59ee	1.7.0		dropped	app		Android starts a browser from any context
+HealthLog/App/ShellSheetGate.swift	b9568c3a6b00f30d	1.7.0		dropped	app		one sheet at a time comes from the state of the shell
+HealthLog/App/StandaloneRetirement.swift	e60c49d4c94b4759	1.7.0		dropped	app		this app never worked without a server
 HealthLog/Cache/BerlinDayKey.swift	d2403d9415764918	1.7.0	core/src/main/kotlin/dev/healthlog/android/cache/BerlinDayKey.kt	ported	core		the caller names the account zone, no default
 HealthLog/Cache/CacheInvalidator.swift	09acdffcd75ff21d	1.7.0	data/src/main/kotlin/dev/healthlog/android/cache/CacheInvalidator.kt	ported	data		
 HealthLog/Cache/CacheKey.swift	c7a77d4890a69184	1.7.0	core/src/main/kotlin/dev/healthlog/android/cache/CacheKey.kt	ported	core		
@@ -118,7 +201,7 @@ HealthLog/DesignSystem/HLSettingsActionRow+Convenience.swift	cc7d7951eac02a75	1.
 HealthLog/DesignSystem/HLSettingsIconChip.swift	5fd7c932796ffaca	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLSettingsIconChip.kt	ported	designsystem		
 HealthLog/DesignSystem/HLSettingsPage.swift	f943334b3b755cab	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLSettingsPage.kt	deferred	designsystem		no page of the proof and no gallery section uses it
 HealthLog/DesignSystem/HLSettingsRow.swift	fc24734733359e71	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLSettingsRow.kt	ported	designsystem		
-HealthLog/DesignSystem/HLSettingsStatRow.swift	fa0bb6645719f722	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLSettingsStatRow.kt	deferred	designsystem		only the building block gallery uses it
+HealthLog/DesignSystem/HLSettingsStatRow.swift	fa0bb6645719f722	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLSettingsStatRow.kt	ported	designsystem	settings-about	
 HealthLog/DesignSystem/HLSettingsToggleRow.swift	cbb25bc8a947b0e4	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLSettingsToggleRow.kt	ported	designsystem		
 HealthLog/DesignSystem/HLSheet.swift	cf5d9dc512bc864d	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLSheet.kt	ported	designsystem		
 HealthLog/DesignSystem/HLSheetPresence.swift	3d58beedf898121d	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLSheetPresence.kt	deferred	designsystem		no page of the proof and no gallery section uses it
@@ -143,7 +226,7 @@ HealthLog/DesignSystem/HLTileActionRow.swift	81c9f4e6c13e23b0	1.7.0	designsystem
 HealthLog/DesignSystem/HLTimeFormat.swift	0d22ddb872abd0ab	1.7.0	core/src/main/kotlin/dev/healthlog/android/designsystem/HLTimeFormat.kt	ported	core		
 HealthLog/DesignSystem/HLToggleStyle.swift	a97f92cd012c3c5a	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLToggleStyle.kt	ported	designsystem		
 HealthLog/DesignSystem/HLToolbarPriority.swift	ef62621fc35b6a0e	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLToolbarPriority.kt	deferred	designsystem		no page of the proof uses it
-HealthLog/DesignSystem/HLUndoToast.swift	2b5b2842cdc2476d	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLUndoToast.kt	deferred	designsystem		no page of the proof and no gallery section uses it
+HealthLog/DesignSystem/HLUndoToast.swift	2b5b2842cdc2476d	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLUndoToast.kt	ported	designsystem	shell-undo	
 HealthLog/DesignSystem/HLValueFormat.swift	1c52b004520cce69	1.7.0	core/src/main/kotlin/dev/healthlog/android/designsystem/HLValueFormat.kt	ported	core		
 HealthLog/DesignSystem/HLValueText.swift	6d25c1c52bf98666	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLValueText.kt	ported	designsystem		
 HealthLog/DesignSystem/HLWholeWordText.swift	b3f8ea5ed658d79b	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/HLWholeWordText.kt	ported	designsystem		
@@ -152,10 +235,10 @@ HealthLog/DesignSystem/IconMapping.swift	a7c7fb79932fdd2f	1.7.0	designsystem/src
 HealthLog/DesignSystem/InsightsTileSurface.swift	95d13ec74f7890ac	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/InsightsTileSurface.kt	deferred	designsystem		no page of the proof and no gallery section uses it
 HealthLog/DesignSystem/LiquidGlass.swift	e325f3babbee83a4	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/LiquidGlass.kt	ported	designsystem		adapter: Haze behind hlGlassEffect
 HealthLog/DesignSystem/LiveActivityTokens.swift	e7f0f7bbb5cea398	1.7.0		dropped	designsystem		iOS Live Activity; Android gets an ongoing notification of its own
-HealthLog/DesignSystem/LogoutConfirmationModifier.swift	0cb145334f1989b0	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/LogoutConfirmationModifier.kt	deferred	designsystem		no page of the proof and no gallery section uses it
+HealthLog/DesignSystem/LogoutConfirmationModifier.swift	0cb145334f1989b0	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/LogoutConfirmationModifier.kt	ported	designsystem	settings-account-sign-out	
 HealthLog/DesignSystem/PinToHomeContextMenu.swift	19793f4f9a4a6a90	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/PinToHomeContextMenu.kt	deferred	designsystem		no page of the proof and no gallery section uses it
 HealthLog/DesignSystem/QRCodeImage.swift	a37750a2131002e3	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/QRCodeImage.kt	deferred	designsystem		no page of the proof and no gallery section uses it
-HealthLog/DesignSystem/ReachabilityBanner.swift	8c6976318bec9a75	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/ReachabilityBanner.kt	deferred	designsystem		no page of the proof and no gallery section uses it
+HealthLog/DesignSystem/ReachabilityBanner.swift	8c6976318bec9a75	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/ReachabilityBanner.kt	ported	designsystem	shell-offline	
 HealthLog/DesignSystem/Reorder/TileGridEmptyState.swift	d8a34c507df42d43	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/reorder/TileGridEmptyState.kt	deferred	designsystem		no page of the proof and no gallery section uses it
 HealthLog/DesignSystem/Reorder/TileReorderMath.swift	9e00952567da79a9	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/reorder/TileReorderMath.kt	deferred	designsystem		no page of the proof and no gallery section uses it
 HealthLog/DesignSystem/RestModeAnnotation+View.swift	24db779062bbb5d4	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/RestModeAnnotation+View.kt	deferred	designsystem		no page of the proof and no gallery section uses it
@@ -279,6 +362,7 @@ HealthLog/Models/UserThresholdsDTO.swift	953d7f43195439e1	1.7.0		deferred	core		
 HealthLog/Models/WeightTrendJudgement.swift	97959174bccf3dbd	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/WeightTrendJudgement.kt	ported	core		
 HealthLog/Repositories/BloodPressureTimeOfDayRepository.swift	21fb578d8f45e76f	1.7.0	data/src/main/kotlin/dev/healthlog/android/repositories/BloodPressureTimeOfDayRepository.kt	ported	data		
 HealthLog/Repositories/ChartContextRepository.swift	f86d32844b4bdac5	1.7.0	data/src/main/kotlin/dev/healthlog/android/repositories/ChartContextRepository.kt	ported	data		
+HealthLog/Repositories/DisclaimerAckRepository.swift	f8e1299c7b5bdf9c	1.7.0	data/src/main/kotlin/dev/healthlog/android/repositories/DisclaimerAckRepository.kt	ported	data		
 HealthLog/Repositories/InsightsTargetsRepository.swift	e1144b6876f44b2e	1.7.0	data/src/main/kotlin/dev/healthlog/android/repositories/InsightsTargetsRepository.kt	ported	data		
 HealthLog/Repositories/MeasurementCategoriesRepository.swift	e2e38e9506415cec	1.7.0	data/src/main/kotlin/dev/healthlog/android/repositories/MeasurementCategoriesRepository.kt	deferred	data		diagnostics or another area, no flow of the proof needs it
 HealthLog/Repositories/MeasurementSeriesBatcher.swift	ea421a65eea9f2d4	1.7.0	data/src/main/kotlin/dev/healthlog/android/repositories/MeasurementSeriesBatcher.kt	ported	data		
@@ -313,6 +397,8 @@ HealthLog/Repositories/MedicationsRepository+TodayRead.swift	766573470780cb09	1.
 HealthLog/Repositories/MedicationsRepository+WireBodies.swift	90ed612a2753945c	1.7.0	data/src/main/kotlin/dev/healthlog/android/repositories/MedicationsRepository+WireBodies.kt,data/src/main/kotlin/dev/healthlog/android/repositories/MedicationsRepository.kt	ported	data		nested types stand in the class
 HealthLog/Repositories/MedicationsRepository.swift	8e3b2d848f83bdbc	1.7.0	data/src/main/kotlin/dev/healthlog/android/repositories/MedicationsRepository.kt	ported	data		
 HealthLog/Repositories/MetricInsightsRepository.swift	a46e9948a777814b	1.7.0	data/src/main/kotlin/dev/healthlog/android/repositories/MetricInsightsRepository.kt	ported	data		
+HealthLog/Repositories/MfaEnrollmentRepository.swift	936502fc95712749	1.7.0	data/src/main/kotlin/dev/healthlog/android/repositories/MfaEnrollmentRepository.kt	ported	data		
+HealthLog/Repositories/OnboardingTourRepository.swift	cb08a847abe92262	1.7.0	data/src/main/kotlin/dev/healthlog/android/repositories/OnboardingTourRepository.kt	ported	data		
 HealthLog/Repositories/OutboxOperation.swift	b6c47665910aa247	1.7.0	data/src/main/kotlin/dev/healthlog/android/repositories/OutboxOperation.kt	adapter	data		SwiftData becomes Room
 HealthLog/Repositories/OutboxPayloadCipher.swift	dec38291605b9b97	1.7.0	platform/src/main/kotlin/dev/healthlog/android/repositories/OutboxPayloadCipher.kt,data/src/main/kotlin/dev/healthlog/android/repositories/OutboxPayloadCiphering.kt	adapter	platform		key comes from the Android Keystore
 HealthLog/Repositories/OutboxQueue+AppleHealthIngest.swift	65a264c03bf01c33	1.7.0	data/src/main/kotlin/dev/healthlog/android/repositories/OutboxQueue+AppleHealthIngest.kt	deferred	data		outbox entries of another area
@@ -351,6 +437,7 @@ HealthLog/Repositories/OutboxStore+Delivery.swift	ea2766fd9edcf7e1	1.7.0	data/sr
 HealthLog/Repositories/OutboxStore+Held.swift	949d159d264456d1	1.7.0	data/src/main/kotlin/dev/healthlog/android/repositories/OutboxStore+Held.kt	adapter	data		SwiftData becomes Room
 HealthLog/Repositories/OutboxStore.swift	595a1516f10e7c5e	1.7.0	data/src/main/kotlin/dev/healthlog/android/repositories/OutboxStore.kt,data/src/main/kotlin/dev/healthlog/android/repositories/OutboxStoreRecovery.kt	adapter	data		SwiftData becomes Room
 HealthLog/Repositories/SyncStateRepository.swift	201c2268d1608b82	1.7.0	data/src/main/kotlin/dev/healthlog/android/repositories/SyncStateRepository.kt	ported	data		
+HealthLog/Screens/Capture/CapturePickerSheet.swift	56efd6c8c74d8b6a	1.7.0	app/src/main/kotlin/dev/healthlog/android/screens/capture/CapturePickerSheet.kt	ported	app	capture-picker	
 HealthLog/Screens/Charts/BloodPressureTimeOfDayModel.swift	52cf45277562b65d	1.7.0	feature/charts/src/main/kotlin/dev/healthlog/android/screens/charts/BloodPressureTimeOfDayModel.kt	open	charts		
 HealthLog/Screens/Charts/BloodPressureTimeOfDaySection.swift	d4594c7ca8d22cd1	1.7.0	feature/charts/src/main/kotlin/dev/healthlog/android/screens/charts/BloodPressureTimeOfDaySection.kt	open	charts		
 HealthLog/Screens/Charts/ChartCardPhase.swift	1a6e575e96cdab62	1.7.0	feature/charts/src/main/kotlin/dev/healthlog/android/screens/charts/ChartCardPhase.kt	open	charts		
@@ -456,24 +543,24 @@ HealthLog/Screens/Medications/UnitsPerDosePicker.swift	99faf3bcdd8e3ba9	1.7.0	fe
 HealthLog/Screens/Onboarding/AISourceStep.swift	4f3ed9e56cebb43e	1.7.0	feature/signin/src/main/kotlin/dev/healthlog/android/screens/onboarding/AISourceStep.kt	deferred	signin		setup after sign-in is its own package
 HealthLog/Screens/Onboarding/AccountDeletionReceiptNote.swift	455591b2c1b49627	1.7.0	feature/signin/src/main/kotlin/dev/healthlog/android/screens/onboarding/AccountDeletionReceiptNote.kt	deferred	signin		setup after sign-in is its own package
 HealthLog/Screens/Onboarding/AnamnesisStep.swift	7108ff5650a6e063	1.7.0	feature/signin/src/main/kotlin/dev/healthlog/android/screens/onboarding/AnamnesisStep.kt	deferred	signin		setup after sign-in is its own package
-HealthLog/Screens/Onboarding/AuthStepFormVisibility.swift	e5e6b7fade8afa0e	1.7.0	feature/signin/src/main/kotlin/dev/healthlog/android/screens/onboarding/AuthStepFormVisibility.kt	open	signin		
+HealthLog/Screens/Onboarding/AuthStepFormVisibility.swift	e5e6b7fade8afa0e	1.7.0	feature/signin/src/main/kotlin/dev/healthlog/android/screens/onboarding/AuthStepFormVisibility.kt,data/src/main/kotlin/dev/healthlog/android/stores/AuthStore+OnboardingProbes.kt	ported	signin		
 HealthLog/Screens/Onboarding/BaselineProfileStep.swift	5e93088d96e83e72	1.7.0	feature/signin/src/main/kotlin/dev/healthlog/android/screens/onboarding/BaselineProfileStep.kt	deferred	signin		setup after sign-in is its own package
 HealthLog/Screens/Onboarding/HealthKitPermissionGroup.swift	c797056cdec3eb8d	1.7.0	feature/signin/src/main/kotlin/dev/healthlog/android/screens/onboarding/HealthKitPermissionGroup.kt	deferred	signin		the permission pages belong to the reminder and Health Connect packages
 HealthLog/Screens/Onboarding/HealthKitPermissionStep.swift	937367746912ca72	1.7.0	feature/signin/src/main/kotlin/dev/healthlog/android/screens/onboarding/HealthKitPermissionStep.kt	deferred	signin		the permission pages belong to the reminder and Health Connect packages
-HealthLog/Screens/Onboarding/MedicalDisclaimerAckSheet.swift	b25b6f3407c6352b	1.7.0	feature/signin/src/main/kotlin/dev/healthlog/android/screens/onboarding/MedicalDisclaimerAckSheet.kt	deferred	signin		setup after sign-in is its own package
-HealthLog/Screens/Onboarding/MfaChallengeSheet.swift	d10352412d435b65	1.7.0	feature/signin/src/main/kotlin/dev/healthlog/android/screens/onboarding/MfaChallengeSheet.kt	open	signin		
-HealthLog/Screens/Onboarding/MfaEnrollmentGateSheet.swift	c4ead0dd43f80a65	1.7.0	feature/signin/src/main/kotlin/dev/healthlog/android/screens/onboarding/MfaEnrollmentGateSheet.kt	deferred	signin		setup after sign-in is its own package
+HealthLog/Screens/Onboarding/MedicalDisclaimerAckSheet.swift	b25b6f3407c6352b	1.7.0	feature/signin/src/main/kotlin/dev/healthlog/android/screens/onboarding/MedicalDisclaimerAckSheet.kt	ported	signin	disclaimer-ack	
+HealthLog/Screens/Onboarding/MfaChallengeSheet.swift	d10352412d435b65	1.7.0	feature/signin/src/main/kotlin/dev/healthlog/android/screens/onboarding/MfaChallengeSheet.kt	ported	signin	onboarding-mfa-code,onboarding-mfa-recovery	security keys are used in the browser
+HealthLog/Screens/Onboarding/MfaEnrollmentGateSheet.swift	c4ead0dd43f80a65	1.7.0	feature/signin/src/main/kotlin/dev/healthlog/android/screens/onboarding/MfaEnrollmentGateSheet.kt	ported	signin	mfa-enrollment-gate	
 HealthLog/Screens/Onboarding/NotificationsPermissionStep.swift	8a9c6918a26ee969	1.7.0	feature/signin/src/main/kotlin/dev/healthlog/android/screens/onboarding/NotificationsPermissionStep.kt	deferred	signin		the permission pages belong to the reminder and Health Connect packages
-HealthLog/Screens/Onboarding/OnboardingFlow+Draft.swift	671c5065efba5b9a	1.7.0	feature/signin/src/main/kotlin/dev/healthlog/android/screens/onboarding/OnboardingFlow+Draft.kt	open	signin		
-HealthLog/Screens/Onboarding/OnboardingFlow+ServerSetup.swift	15fbbfc5dfb233dd	1.7.0	feature/signin/src/main/kotlin/dev/healthlog/android/screens/onboarding/OnboardingFlow+ServerSetup.kt	open	signin		
-HealthLog/Screens/Onboarding/OnboardingFlow.swift	45d39be2ca0a45cf	1.7.0	feature/signin/src/main/kotlin/dev/healthlog/android/screens/onboarding/OnboardingFlow.kt	open	signin		
-HealthLog/Screens/Onboarding/OnboardingFlowRoute.swift	11a1a51a5ded5548	1.7.0	feature/signin/src/main/kotlin/dev/healthlog/android/screens/onboarding/OnboardingFlowRoute.kt	open	signin		
+HealthLog/Screens/Onboarding/OnboardingFlow+Draft.swift	671c5065efba5b9a	1.7.0	feature/signin/src/main/kotlin/dev/healthlog/android/screens/onboarding/OnboardingFlow+Draft.kt	ported	signin		
+HealthLog/Screens/Onboarding/OnboardingFlow+ServerSetup.swift	15fbbfc5dfb233dd	1.7.0		deferred	signin		setup after sign-in is its own package
+HealthLog/Screens/Onboarding/OnboardingFlow.swift	45d39be2ca0a45cf	1.7.0	feature/signin/src/main/kotlin/dev/healthlog/android/screens/onboarding/OnboardingFlow.kt	ported	signin	onboarding-welcome,onboarding-lookup-fehler	ends with the sign-in: the steps behind it open neither here nor mark the setup as done
+HealthLog/Screens/Onboarding/OnboardingFlowRoute.swift	11a1a51a5ded5548	1.7.0	feature/signin/src/main/kotlin/dev/healthlog/android/screens/onboarding/OnboardingFlowRoute.kt,data/src/main/kotlin/dev/healthlog/android/stores/OnboardingDraftStore.kt	ported	signin		
 HealthLog/Screens/Onboarding/OnboardingPermissionOutcome.swift	d19ae199112941d2	1.7.0	feature/signin/src/main/kotlin/dev/healthlog/android/screens/onboarding/OnboardingPermissionOutcome.kt	deferred	signin		setup after sign-in is its own package
-HealthLog/Screens/Onboarding/OnboardingRouteProgress.swift	5e71b5c8a1a97caa	1.7.0	feature/signin/src/main/kotlin/dev/healthlog/android/screens/onboarding/OnboardingRouteProgress.kt	open	signin		
-HealthLog/Screens/Onboarding/PostAuthenticationRouteSteps.swift	512c0599a3fab3b3	1.7.0	feature/signin/src/main/kotlin/dev/healthlog/android/screens/onboarding/PostAuthenticationRouteSteps.kt	deferred	signin		setup after sign-in is its own package
-HealthLog/Screens/Onboarding/RegistrationFormRules.swift	83169cd20ee32c21	1.7.0	feature/signin/src/main/kotlin/dev/healthlog/android/screens/onboarding/RegistrationFormRules.kt	open	signin		
-HealthLog/Screens/Onboarding/ServerAuthStep.swift	9509725fc848dc54	1.7.0	feature/signin/src/main/kotlin/dev/healthlog/android/screens/onboarding/ServerAuthStep.kt	open	signin		
-HealthLog/Screens/Onboarding/ServerURLStep.swift	3d5747e24c719fdd	1.7.0	feature/signin/src/main/kotlin/dev/healthlog/android/screens/onboarding/ServerURLStep.kt	open	signin		
+HealthLog/Screens/Onboarding/OnboardingRouteProgress.swift	5e71b5c8a1a97caa	1.7.0	feature/signin/src/main/kotlin/dev/healthlog/android/screens/onboarding/OnboardingRouteProgress.kt	ported	signin		
+HealthLog/Screens/Onboarding/PostAuthenticationRouteSteps.swift	512c0599a3fab3b3	1.7.0	feature/signin/src/main/kotlin/dev/healthlog/android/screens/onboarding/PostAuthenticationRouteSteps.kt	ported	signin		
+HealthLog/Screens/Onboarding/RegistrationFormRules.swift	83169cd20ee32c21	1.7.0	feature/signin/src/main/kotlin/dev/healthlog/android/screens/onboarding/RegistrationFormRules.kt	ported	signin		
+HealthLog/Screens/Onboarding/ServerAuthStep.swift	9509725fc848dc54	1.7.0	feature/signin/src/main/kotlin/dev/healthlog/android/screens/onboarding/ServerAuthStep.kt	ported	signin	onboarding-auth-browser,onboarding-auth-password,onboarding-auth-sso-only,onboarding-registration-fehler	no passkey button and no invite: passkeys are used in the browser, and no link can open the app for a server of one's own
+HealthLog/Screens/Onboarding/ServerURLStep.swift	3d5747e24c719fdd	1.7.0	feature/signin/src/main/kotlin/dev/healthlog/android/screens/onboarding/ServerURLStep.kt	ported	signin	onboarding-server-address,onboarding-server-address-fehler,onboarding-server-headers,onboarding-trust-boundary	
 HealthLog/Screens/Onboarding/SetupAreasStep.swift	2134f379762d3ad7	1.7.0	feature/signin/src/main/kotlin/dev/healthlog/android/screens/onboarding/SetupAreasStep.kt	deferred	signin		setup after sign-in is its own package
 HealthLog/Screens/Onboarding/SetupCard.swift	79606439322f07c7	1.7.0	feature/signin/src/main/kotlin/dev/healthlog/android/screens/onboarding/SetupCard.kt	deferred	signin		setup after sign-in is its own package
 HealthLog/Screens/Onboarding/SetupCardHost.swift	caf44ab33aa75763	1.7.0	feature/signin/src/main/kotlin/dev/healthlog/android/screens/onboarding/SetupCardHost.kt	deferred	signin		setup after sign-in is its own package
@@ -488,7 +575,16 @@ HealthLog/Screens/Onboarding/SetupTaskPresentation.swift	6625f84a30b9dc7d	1.7.0	
 HealthLog/Screens/Onboarding/SetupTaskRoute.swift	d4f28f64710b06d0	1.7.0	feature/signin/src/main/kotlin/dev/healthlog/android/screens/onboarding/SetupTaskRoute.kt	deferred	signin		setup after sign-in is its own package
 HealthLog/Screens/Onboarding/SetupUnitsStep.swift	8f0f68d300dbea0d	1.7.0	feature/signin/src/main/kotlin/dev/healthlog/android/screens/onboarding/SetupUnitsStep.kt	deferred	signin		setup after sign-in is its own package
 HealthLog/Screens/Onboarding/SetupWhoStep.swift	6115b5a1acda1368	1.7.0	feature/signin/src/main/kotlin/dev/healthlog/android/screens/onboarding/SetupWhoStep.kt	deferred	signin		setup after sign-in is its own package
-HealthLog/Screens/Onboarding/WelcomeStep.swift	521bbcfd5105df06	1.7.0	feature/signin/src/main/kotlin/dev/healthlog/android/screens/onboarding/WelcomeStep.kt	open	signin		
+HealthLog/Screens/Onboarding/WelcomeStep.swift	521bbcfd5105df06	1.7.0	feature/signin/src/main/kotlin/dev/healthlog/android/screens/onboarding/WelcomeStep.kt	ported	signin	onboarding-welcome	
+HealthLog/Screens/Settings/MoreScreen+ClinicalSection.swift	45cde5682955d17f	1.7.0	feature/settings/src/main/kotlin/dev/healthlog/android/screens/settings/MoreScreen.kt	ported	settings		
+HealthLog/Screens/Settings/MoreScreen+Destinations.swift	99cfd63513cb33de	1.7.0	feature/settings/src/main/kotlin/dev/healthlog/android/screens/settings/MoreScreen+Destinations.kt,feature/settings/src/main/kotlin/dev/healthlog/android/screens/settings/WebArea.kt	ported	settings		
+HealthLog/Screens/Settings/MoreScreen+Layout.swift	df55ae6e66e13ee8	1.7.0	feature/settings/src/main/kotlin/dev/healthlog/android/screens/settings/MoreScreen+Layout.kt	ported	settings		
+HealthLog/Screens/Settings/MoreScreen.swift	f40c7a6e7952d0b5	1.7.0	feature/settings/src/main/kotlin/dev/healthlog/android/screens/settings/MoreScreen.kt	ported	settings	more,more-end	rows of areas that are missing open in the browser
+HealthLog/Screens/Settings/SettingsScreen.swift	a573e65f2d74248d	1.7.0	feature/settings/src/main/kotlin/dev/healthlog/android/screens/settings/SettingsScreen.kt	ported	settings	settings	rows of pages that are missing open in the browser
+HealthLog/Screens/Settings/Sub/MedicalSourcesScreen.swift	eb14f982b6d3dd5d	1.7.0	feature/settings/src/main/kotlin/dev/healthlog/android/screens/settings/sub/MedicalSourcesScreen.kt	ported	settings	medical-sources	
+HealthLog/Screens/Settings/Sub/ServerAccessHeadersEditor.swift	5a2045e05c3b7f0a	1.7.0	feature/signin/src/main/kotlin/dev/healthlog/android/screens/onboarding/ServerAccessHeadersEditor.kt	ported	signin	onboarding-server-headers	stands with the setup until the settings page of the server needs it too
+HealthLog/Screens/Settings/Sub/SettingsAboutScreen.swift	1116c122928a46be	1.7.0	feature/settings/src/main/kotlin/dev/healthlog/android/screens/settings/sub/SettingsAboutScreen.kt	ported	settings	settings-about	
+HealthLog/Screens/Settings/Sub/SettingsAccountScreen.swift	3022ad44250ac8e0	1.7.0	feature/settings/src/main/kotlin/dev/healthlog/android/screens/settings/sub/SettingsAccountScreen.kt	ported	settings	settings-account,settings-account-sign-out	
 HealthLog/Services/APIClient+AuthMeSnapshot.swift	a0ede0627420e32a	1.7.0	data/src/main/kotlin/dev/healthlog/android/services/APIClient+AuthMeSnapshot.kt	ported	data		
 HealthLog/Services/APIClient+CredentialCheck.swift	dc57320e4616caab	1.7.0	data/src/main/kotlin/dev/healthlog/android/services/APIClient+CredentialCheck.kt	ported	data		
 HealthLog/Services/APIClient+CredentialHost.swift	8fa38c385072ce90	1.7.0	data/src/main/kotlin/dev/healthlog/android/services/APIClient+CredentialHost.kt	ported	data		
@@ -550,7 +646,7 @@ HealthLog/Stores/AuthStore+AuthenticatedSession.swift	01b16561ee4e683f	1.7.0	dat
 HealthLog/Stores/AuthStore+IdentityRecovery.swift	127a7c6b5faa964a	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/AuthStore+IdentityRecovery.kt	deferred	data		account settings package
 HealthLog/Stores/AuthStore+MFAChallenge.swift	c6e8605edec3afa7	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/AuthStore.kt	ported	data		nested type, stands in the class
 HealthLog/Stores/AuthStore+OnboardingProbes.swift	9e69d83da2260a56	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/AuthStore+OnboardingProbes.kt	ported	data		
-HealthLog/Stores/AuthStore+PasskeyLoginFailure.swift	9970cd56560e9200	1.7.0		dropped	data		the store build has no native passkey button; sign-in runs in the browser
+HealthLog/Stores/AuthStore+PasskeyLoginFailure.swift	9970cd56560e9200	1.7.0	feature/signin/src/main/kotlin/dev/healthlog/android/screens/onboarding/HLError+SignIn.kt	adapter	signin		only signInFacingDescription; sign-in with a passkey runs in the browser
 HealthLog/Stores/AuthStore+PasswordLoginFailure.swift	c72b8fa3bbde354d	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/AuthStore+PasswordLoginFailure.kt	ported	data		
 HealthLog/Stores/AuthStore+Phase.swift	b8b4a77e491c140f	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/AuthStore+Phase.kt,data/src/main/kotlin/dev/healthlog/android/stores/AuthStore.kt	ported	data		
 HealthLog/Stores/AuthStore+SessionBoundaries.swift	bced9140c6e5fb80	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/AuthStore+SessionBoundaries.kt	ported	data		
@@ -566,6 +662,7 @@ HealthLog/Stores/ChartDetailStore+RawChart.swift	9c0dc5eec52690b1	1.7.0	data/src
 HealthLog/Stores/ChartDetailStore+Trend.swift	c13aafa946be63ce	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/ChartDetailStore+Trend.kt	ported	data		
 HealthLog/Stores/ChartDetailStore+Verdicts.swift	355a20ba2ad86827	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/ChartDetailStore+Verdicts.kt	ported	data		
 HealthLog/Stores/ChartDetailStore.swift	e7bee1fdc51ef768	1.7.0	core/src/main/kotlin/dev/healthlog/android/stores/ChartDetailRange.kt,data/src/main/kotlin/dev/healthlog/android/stores/ChartDetailStore.kt	ported	data		Range is ChartDetailRange in core
+HealthLog/Stores/DisclaimerAckStore.swift	84bdda7a3a6e3304	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/DisclaimerAckStore.kt	ported	data		
 HealthLog/Stores/ForegroundRefreshThrottle.swift	efa68aa41eb63cd1	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/ForegroundRefreshThrottle.kt	ported	data		
 HealthLog/Stores/InsightsTargetsStore.swift	63a0605be64d871f	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/InsightsTargetsStore.kt	ported	data		
 HealthLog/Stores/LogoutClearable.swift	9ab4463a33340dfa	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/LogoutClearable.kt	ported	data		conformances stand on the classes
@@ -600,8 +697,12 @@ HealthLog/Stores/MedicationsStore+TimeZoneChange.swift	9f6412f2da64637e	1.7.0	da
 HealthLog/Stores/MedicationsStore+TodayCount.swift	6d8347d1eaeaa42f	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/MedicationsStore+TodayCount.kt	ported	data		
 HealthLog/Stores/MedicationsStore+Visibility.swift	25ed419c797c5dde	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/MedicationsStore+Visibility.kt	ported	data		
 HealthLog/Stores/MedicationsStore.swift	c9d6e0f83566deca	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/MedicationsStore.kt	ported	data		
+HealthLog/Stores/MfaEnrollmentGateStore.swift	fc590c771d11e453	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/MfaEnrollmentGateStore.kt	ported	data		
+HealthLog/Stores/MoreRoute.swift	e9a732179902bcde	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/MoreRoute.kt	ported	data		
 HealthLog/Stores/OnboardingDraftStore.swift	65a3803c4e721836	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/OnboardingDraftStore.kt	ported	data		
+HealthLog/Stores/OnboardingTourStore.swift	74a4d75bc2754a56	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/OnboardingTourStore.kt	ported	data		
 HealthLog/Stores/PostAuthenticationRouteResolver.swift	1259d32fea70a808	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/PostAuthenticationRouteResolver.kt	ported	data		
+HealthLog/Stores/SettingsRoute.swift	15497464d0a2ae37	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/SettingsRoute.kt	ported	data		
 HealthLog/Stores/SettingsStore.swift	e0f17381ee92b484	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/SettingsStore.kt	ported	data		only what the proof needs, the rest as omitted lines
 HealthLog/Stores/SyncActivity.swift	5687833772654d17	1.7.0	core/src/main/kotlin/dev/healthlog/android/stores/SyncActivity.kt	ported	designsystem		
 HealthLog/Stores/UndoCoordinator.swift	3f3e61ec35305273	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/UndoCoordinator.kt	ported	data		

@@ -9,6 +9,24 @@ HealthLog/Screens/Onboarding/*.swift
 HealthLog/Screens/Insights/InsightsMetric*.swift
 HealthLog/Screens/Insights/InsightsPageHead.swift
 
+# The shell around them
+HealthLog/App/*.swift
+HealthLog/Screens/Capture/CapturePickerSheet.swift
+HealthLog/Screens/Settings/MoreScreen*.swift
+HealthLog/Screens/Settings/SettingsScreen.swift
+HealthLog/Screens/Settings/Sub/MedicalSourcesScreen.swift
+HealthLog/Screens/Settings/Sub/ServerAccessHeadersEditor.swift
+HealthLog/Screens/Settings/Sub/SettingsAboutScreen.swift
+HealthLog/Screens/Settings/Sub/SettingsAccountScreen.swift
+HealthLog/Repositories/DisclaimerAckRepository.swift
+HealthLog/Repositories/MfaEnrollmentRepository.swift
+HealthLog/Repositories/OnboardingTourRepository.swift
+HealthLog/Stores/DisclaimerAckStore.swift
+HealthLog/Stores/MfaEnrollmentGateStore.swift
+HealthLog/Stores/MoreRoute.swift
+HealthLog/Stores/OnboardingTourStore.swift
+HealthLog/Stores/SettingsRoute.swift
+
 # Everything the screens are built from
 HealthLog/DesignSystem/*.swift
 HealthLog/MedicalSources/*.swift

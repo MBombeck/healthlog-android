@@ -14,7 +14,7 @@ The Swift files of the [iOS app](https://github.com/MBombeck/healthlog-iOS) are 
 | `:data` | network, cache, outbox, repositories, stores |
 | `:designsystem` | every building block, drawn on Compose Foundation |
 | `:platform` | Keystore, browser sign-in, background work, Health Connect, widgets |
-| `:feature:medications`, `:feature:charts`, `:feature:signin` | the screens |
+| `:feature:medications`, `:feature:charts`, `:feature:signin`, `:feature:settings` | the screens |
 | `:app` | puts them together |
 | `:testing` | captures, guards and the worked examples of the rulebook; not part of the app |
 

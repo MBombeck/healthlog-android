@@ -32,6 +32,8 @@ A row is `open`, `ported`, `adapter` (same interface, written for Android), `def
 | `Screens/Medications` | `:feature:medications` | `screens.medications` |
 | `Screens/Charts`, `Screens/Insights` | `:feature:charts` | `screens.charts`, `screens.insights` |
 | `Screens/Onboarding` | `:feature:signin` | `screens.onboarding` |
+| `Screens/Settings` | `:feature:settings` | `screens.settings` |
+| `App`, `Screens/Capture` | `:app` | `app`, `screens.capture` |
 | Keychain, browser sign-in, notifications, background, health data | `:platform` | `services` |
 
 `port/map.tsv` names the target of every file. Dependencies point one way: `:core`, then `:data` and `:designsystem`, then `:platform` and the features, then `:app`. `:core` has no Android import. If a protocol and its implementation sit in one Swift file, the protocol goes to `:core` and the implementation to `:platform`. `internal` in Swift spans the whole app; where that crosses a module here, it becomes `public`.
@@ -514,7 +516,10 @@ private fun AddMedicationSheetState.scheduleSection() = HLCard {
 | `.alert`, `.hlConfirmDestructive` | `Alert`, `HlConfirmDestructive` |
 | `ProgressView`, `Divider`, `ViewThatFits`, `@ScaledMetric` | `ProgressView`, `Divider`, `ViewThatFits`, `scaledMetric(…)` |
 | `RoundedRectangle(cornerRadius:style: .continuous)`, `Capsule`, `.strokeBorder` | `RoundedRectangle`, `Capsule`, `Modifier.strokeBorder` |
+| `NavigationStack(path:)` | `NavigationStack(path, root = { … }) { route -> … }`; `dismiss()` of a page is `LocalDismiss.current()`, a store it owns `rememberPageStore(key) { … }` |
 | `NavigationStack` page with a bar | `HLNavigationPage(onBack, title = …, trailing = …) { … }` |
+| `ScrollView { VStack { … } }` that is no `HLPage` | `ScrollView { … }`: keeps the bars free inside and the keyboard outside |
+| `.interactiveDismissDisabled()` | `InteractiveDismissDisabled()` in the content of the sheet |
 | `.refreshable`, `.hlPullToRefresh` | `HlPullToRefresh(…) { … }` |
 | `Chart` with `.hlChartAxes` | `HLChart(…) { proxy -> … }`, see Charts |
 
@@ -626,6 +631,8 @@ private fun MedicationDetail(route: MedicationsRoute.Detail, router: AppRouter) 
     }
 }
 ```
+
+An area this app does not have yet is an entry of `WebArea` in `:feature:settings`: its row or tab opens the page of the person's own server in the browser. When the screen comes, its entry goes. No control leads nowhere.
 
 Back is the system's gesture. The round button at the top left calls the same `onBack`. A page with unsaved input uses `BackHandler` where iOS uses `hlDiscardGuard`.
 

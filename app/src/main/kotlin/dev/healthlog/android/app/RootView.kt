@@ -1,0 +1,206 @@
+package dev.healthlog.android.app
+
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.ContentTransform
+import androidx.compose.animation.core.EaseInOut
+import androidx.compose.animation.core.FiniteAnimationSpec
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.systemBars
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.IntOffset
+import androidx.lifecycle.compose.LifecycleResumeEffect
+import dev.healthlog.android.designsystem.Font
+import dev.healthlog.android.designsystem.HLColor
+import dev.healthlog.android.designsystem.HLIconSize
+import dev.healthlog.android.designsystem.HLSpace
+import dev.healthlog.android.designsystem.HLText
+import dev.healthlog.android.designsystem.Image
+import dev.healthlog.android.designsystem.LocalSafeAreaInsets
+import dev.healthlog.android.designsystem.NavigationStack
+import dev.healthlog.android.designsystem.OnChange
+import dev.healthlog.android.designsystem.ProgressView
+import dev.healthlog.android.designsystem.hlAnimation
+import dev.healthlog.android.designsystem.localizedString
+import dev.healthlog.android.designsystem.pop
+import dev.healthlog.android.repositories.runOnce
+import dev.healthlog.android.screens.onboarding.MedicalDisclaimerAckSheet
+import dev.healthlog.android.screens.onboarding.MfaEnrollmentDestination
+import dev.healthlog.android.screens.onboarding.MfaEnrollmentGateSheet
+import dev.healthlog.android.screens.onboarding.OnboardingFlow
+import dev.healthlog.android.screens.onboarding.ServerURLStep
+import dev.healthlog.android.screens.settings.sub.MedicalSourcesScreen
+import dev.healthlog.android.stores.AppContainer
+import dev.healthlog.android.stores.AuthStore
+import dev.healthlog.android.stores.DisclaimerAckStore
+import dev.healthlog.android.stores.MfaEnrollmentGateStore
+import dev.healthlog.android.stores.authenticatedRouteOwner
+import dev.healthlog.android.stores.resetNavigationForSignOut
+import dev.healthlog.android.stores.revalidateDoseStateOnOpen
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.launch
+
+object RootView {
+    /** What the window shows. Swift nests a `switch` and an `if` chain, the order is the same. */
+    enum class Content {
+        loading,
+        onboarding,
+
+        /** Signed in without an address: the question comes before the app. */
+        serverAddress,
+        disclaimer,
+        mfaEnrollment,
+        shell,
+    }
+
+    fun content(container: AppContainer): Content = when (val phase = container.authStore.phase) {
+        is AuthStore.Phase.Unknown -> Content.loading
+        is AuthStore.Phase.Unauthenticated, is AuthStore.Phase.Authenticating -> Content.onboarding
+        is AuthStore.Phase.Authenticated -> when {
+            needsServerAddressGate(phase, hasServerAddress = container.backendAvailability.hasServerAddress) -> Content.serverAddress
+            needsDisclaimerGate(container) -> Content.disclaimer
+            needsMfaEnrollmentGate(container) && container.environment.baseURL != null -> Content.mfaEnrollment
+            else -> Content.shell
+        }
+    }
+
+    /** Before the sign-in the setup asks for the address itself. */
+    fun needsServerAddressGate(phase: AuthStore.Phase, hasServerAddress: Boolean): Boolean = !hasServerAddress && phase is AuthStore.Phase.Authenticated
+
+    /** The second factor the server demands wins. */
+    private fun needsDisclaimerGate(container: AppContainer): Boolean = !container.mfaEnrollmentGateStore.isEnforcedByServer &&
+        DisclaimerAckStore.shouldGate(container.disclaimerAckStore.hasLoaded, container.disclaimerAckStore.isAcknowledged)
+
+    private fun needsMfaEnrollmentGate(container: AppContainer): Boolean =
+        MfaEnrollmentGateStore.shouldGate(container.mfaEnrollmentGateStore.hasLoaded, container.mfaEnrollmentGateStore.isEnforcedByServer)
+}
+
+/** The one place that decides between the setup, a page that has to be answered first, and the app. */
+@Composable
+fun RootView(container: AppContainer) {
+    val foreground = remember(container) { ForegroundCoordinator(container) }
+    LaunchedEffect(container) { container.authStore.bootstrap() }
+    // `.task(id: phaseKey)`
+    val phaseKey = container.authStore.phase::class
+    OnChange(phaseKey) { _, _ -> foreground.retire() }
+    LaunchedEffect(phaseKey) {
+        // Today's doses first.
+        container.revalidateDoseStateOnOpen()
+        if (container.authStore.phase is AuthStore.Phase.Unauthenticated) container.appRouter.resetNavigationForSignOut()
+        if (container.authStore.phase !is AuthStore.Phase.Authenticated) return@LaunchedEffect
+        loadProfileOnAuthenticationIfNeeded(container)
+        refreshLaunchGatesIfReady(container)
+    }
+    // `scenePhase == .active`
+    LifecycleResumeEffect(foreground) {
+        foreground.begin()
+        onPauseOrDispose {}
+    }
+    fun <T> fade(): FiniteAnimationSpec<T> = tween(300, easing = EaseInOut)
+    val alpha = hlAnimation(fade<Float>())
+    val offset = hlAnimation(fade<IntOffset>())
+    AnimatedContent(
+        targetState = RootView.content(container),
+        modifier = Modifier.fillMaxSize().background(HLColor.background),
+        transitionSpec = {
+            // The setup also moves in from the lower edge, and out again.
+            val enter = if (targetState == RootView.Content.onboarding) fadeIn(alpha) + slideInVertically(offset) { it } else fadeIn(alpha)
+            val exit = if (initialState == RootView.Content.onboarding) fadeOut(alpha) + slideOutVertically(offset) { it } else fadeOut(alpha)
+            ContentTransform(enter, exit, sizeTransform = null)
+        },
+        label = "root",
+    ) { shown ->
+        when (shown) {
+            RootView.Content.loading -> LoadingScreen()
+            RootView.Content.onboarding -> OnboardingFlow(container)
+            RootView.Content.serverAddress -> ServerAddressGate(container)
+            RootView.Content.disclaimer -> DisclaimerGate(container)
+            RootView.Content.mfaEnrollment -> MfaEnrollmentGate(container)
+            RootView.Content.shell -> AuthenticatedShell(container)
+        }
+    }
+}
+
+/** Both share one read of the account. */
+private suspend fun loadProfileOnAuthenticationIfNeeded(container: AppContainer) {
+    if (container.settingsStore.profile != null) return
+    coroutineScope {
+        launch { container.settingsStore.load() }
+        launch { container.moduleGate.load() }
+    }
+}
+
+/** None waits for another: on a slow server the second factor would push a used app aside. */
+private suspend fun refreshLaunchGatesIfReady(container: AppContainer) = coroutineScope {
+    launch { container.disclaimerAckStore.refresh() }
+    launch { container.mfaEnrollmentGateStore.refresh() }
+    launch { container.onboardingTourStore.refresh(owner = container.authStore.authenticatedRouteOwner) }
+}
+
+@Composable
+private fun ServerAddressGate(container: AppContainer) {
+    val insets = WindowInsets.systemBars.asPaddingValues()
+    CompositionLocalProvider(LocalSafeAreaInsets provides PaddingValues(top = insets.calculateTopPadding(), bottom = insets.calculateBottomPadding())) {
+        ServerURLStep(container, onContinue = {}, notice = localizedString("onboarding.serverurl.recovery.notice"))
+    }
+}
+
+/** From `RootView+DisclaimerGate.swift`. */
+@Composable
+private fun DisclaimerGate(container: AppContainer) {
+    val store = container.disclaimerAckStore
+    val path = remember { mutableStateListOf<Any>() }
+    NavigationStack(
+        path,
+        root = {
+            MedicalDisclaimerAckSheet(
+                onAcknowledge = { store.acknowledge() },
+                isSubmitting = store.isAcknowledging,
+                errorMessage = store.error?.userFacingDescription,
+                onOpenSources = { if (path.isEmpty()) path += Unit },
+            )
+        },
+        destination = { MedicalSourcesScreen(onBack = { path.pop() }) },
+    )
+}
+
+/** From `RootView+MfaEnrollmentGate.swift`. */
+@Composable
+private fun MfaEnrollmentGate(container: AppContainer) {
+    val store = container.mfaEnrollmentGateStore
+    val baseURL = container.environment.baseURL ?: return
+    MfaEnrollmentGateSheet(
+        destination = MfaEnrollmentDestination.current(baseURL),
+        requiredSince = store.requiredSinceDueAt,
+        isRechecking = store.isRechecking,
+        recheckFoundNoFactor = store.recheckFoundNoFactor,
+        // What waited while the requests were held goes out now.
+        onRecheck = { userInitiated -> if (store.recheck(userInitiated)) container.outboxReplay.runOnce() },
+        onSignOut = { container.authStore.logout() },
+    )
+}
+
+@Composable
+internal fun LoadingScreen() = Box(Modifier.fillMaxSize(), Alignment.Center) {
+    Column(verticalArrangement = Arrangement.spacedBy(HLSpace.md), horizontalAlignment = Alignment.CenterHorizontally) {
+        Image("heart.text.square.fill", font = Font.hlIcon(HLIconSize.cover, Font.Weight.bold), foregroundStyle = HLText.primary)
+        ProgressView()
+    }
+}

@@ -83,9 +83,10 @@ dependencies {
     implementation(project(":feature:medications"))
     implementation(project(":feature:charts"))
     implementation(project(":feature:signin"))
+    implementation(project(":feature:settings"))
     implementation(libs.activity.compose)
-    implementation(libs.navigation3.ui)
-    implementation(libs.lifecycle.viewmodel.navigation3)
+    implementation(libs.lifecycle.runtime.compose)
 
     testImplementation(project(":testing"))
+    testImplementation(libs.okhttp.mockwebserver)
 }

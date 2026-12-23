@@ -1,4 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="ic_launcher_background">#FF0F766E</color>
+    <!-- The ground of the icon's picture. -->
+    <color name="ic_launcher_background">#FF0F1011</color>
+    <!-- HLSurface.primary: the window has it before the first page is drawn. -->
+    <color name="window_background">#FFF2F0EB</color>
 </resources>

@@ -7,6 +7,7 @@ import androidx.compose.ui.test.TouchInjectionScope
 import androidx.compose.ui.test.junit4.ComposeContentTestRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.unit.dp
 import java.io.File
 import kotlin.math.abs
 import kotlinx.serialization.json.Json
@@ -66,6 +67,18 @@ internal fun <T> ComposeContentTestRule.record(frames: Int, read: () -> T): List
 
 internal fun ComposeContentTestRule.touch(tag: String, gesture: TouchInjectionScope.() -> Unit) {
     onNodeWithTag(tag, useUnmergedTree = true).performTouchInput(gesture)
+}
+
+/** Moves the finger that is down by [step] dp in each of [frames] frames. A gesture that takes time moves the clock along, so each step takes none. */
+internal fun ComposeContentTestRule.drag(tag: String, frames: Int, step: Float) = repeat(frames) {
+    touch(tag) { moveBy(Offset(0f, step.dp.toPx()), delayMillis = 0) }
+    record(1) {}
+}
+
+/** Lifts a finger that has rested, so no speed is left. */
+internal fun ComposeContentTestRule.letGoAtRest(tag: String) = touch(tag) {
+    advanceEventTime(400)
+    up()
 }
 
 internal fun ComposeContentTestRule.coordinates(tag: String): LayoutCoordinates =

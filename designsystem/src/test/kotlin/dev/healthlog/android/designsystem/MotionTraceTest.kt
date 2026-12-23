@@ -91,10 +91,8 @@ class MotionTraceTest(private val variant: CaptureVariant) : ScreenCapture(varia
     /** Pulls the standing sheet down at [speed] dp a second and lets go. Returns where it was then. */
     private fun ComposeContentTestRule.throwDown(speed: Int): Float {
         touch("sheet") { down(Offset(centerX, 20.dp.toPx())) }
-        repeat(8) {
-            touch("sheet") { moveBy(Offset(0f, (speed * FRAME / 1000f).dp.toPx())) }
-            record(1) {}
-        }
+        record(1) {}
+        drag("sheet", frames = 8, step = speed * FRAME / 1000f)
         val released = y("sheet")
         touch("sheet") { up() }
         return released
@@ -105,7 +103,7 @@ class MotionTraceTest(private val variant: CaptureVariant) : ScreenCapture(varia
         sheet("sheet-caught") {
             frameByFrame {
                 present()
-                val rising = record(10) { onAllNodesWithTag("sheet").fetchSemanticsNodes().firstOrNull()?.layoutInfo?.coordinates?.positionInRoot()?.y ?: closed }
+                val rising = record(12) { onAllNodesWithTag("sheet").fetchSemanticsNodes().firstOrNull()?.layoutInfo?.coordinates?.positionInRoot()?.y ?: closed }
                 assertTrue("it is on its way: $rising", rising.last() in standing + 60f..closed - 300f)
                 touch("sheet") { down(Offset(centerX, 20.dp.toPx())) }
                 val held = record(10) { y("sheet") }
@@ -113,10 +111,7 @@ class MotionTraceTest(private val variant: CaptureVariant) : ScreenCapture(varia
                 touch("sheet") { moveBy(Offset(0f, 30.dp.toPx())) }
                 val moved = record(4) { y("sheet") }
                 assertTrue("it follows by 90: $held then $moved", moved.all { abs(it - held.last() - 90f) < 1.5f })
-                touch("sheet") {
-                    advanceEventTime(400)
-                    up()
-                }
+                letGoAtRest("sheet")
             }
             waitForIdle()
             assertEquals(standing, y("sheet"), 1f)
@@ -148,14 +143,8 @@ class MotionTraceTest(private val variant: CaptureVariant) : ScreenCapture(varia
                 throwDown(speed = 1500)
                 record(3) {}
                 touch("sheet") { down(Offset(centerX, 20.dp.toPx())) }
-                repeat(12) {
-                    touch("sheet") { moveBy(Offset(0f, -30.dp.toPx())) }
-                    record(1) {}
-                }
-                touch("sheet") {
-                    advanceEventTime(400)
-                    up()
-                }
+                drag("sheet", frames = 12, step = -30f)
+                letGoAtRest("sheet")
             }
             waitForIdle()
             assertEquals(standing, y("sheet"), 1f)
@@ -250,13 +239,10 @@ class MotionTraceTest(private val variant: CaptureVariant) : ScreenCapture(varia
     /** What the finger has pulled for the content to stand [shift] past the edge. */
     private fun pulled(shift: Float): Float = closed / 0.55f * (1 / (1 - shift / closed) - 1)
 
-    private fun ComposeContentTestRule.pull(steps: Int, by: Float, wait: Long) {
+    private fun ComposeContentTestRule.pull(steps: Int, by: Float) {
         touch("page") { down(Offset(centerX, 200.dp.toPx())) }
-        repeat(steps) {
-            touch("page") { moveBy(Offset(0f, by.dp.toPx())) }
-            record(1) {}
-        }
-        if (wait > 0) touch("page") { advanceEventTime(wait) }
+        record(1) {}
+        drag("page", steps, by)
     }
 
     @Test
@@ -264,10 +250,10 @@ class MotionTraceTest(private val variant: CaptureVariant) : ScreenCapture(varia
         rubber("back") {
             val rest = y("content")
             frameByFrame {
-                pull(steps = 12, by = 15f, wait = 400)
+                pull(steps = 12, by = 15f)
                 val shift = y("content") - rest
                 val from = pulled(shift)
-                touch("page") { up() }
+                letGoAtRest("page")
                 val seen = record(40) { y("content") - rest }
                 val duration = 200 + 200 * (from / pixelsPerDp / 120).coerceAtMost(1f)
                 assertFollows(seen, atRest = shift, tolerance = shift * 0.03) { time ->
@@ -283,14 +269,12 @@ class MotionTraceTest(private val variant: CaptureVariant) : ScreenCapture(varia
         rubber("end") {
             val rest = y("content")
             frameByFrame {
-                pull(steps = 5, by = 48f, wait = 0)
-                val from = pulled(y("content") - rest)
+                pull(steps = 8, by = 48f)
+                val shift = y("content") - rest
                 touch("page") { up() }
                 val seen = record(60) { y("content") - rest }
-                val flight = SwiftMotion.flight("rubberBand.end", from = from.toDouble(), speed = 3000.0 * pixelsPerDp)
-                val furthest = (0L..800L step 8).maxOf { rubberBand(flight(it).toFloat(), closed) }
-                assertEquals(furthest, seen.max(), furthest * 0.06f)
-                assertEquals(0f, seen.last(), 1.5f)
+                val flight = SwiftMotion.flight("rubberBand.end", from = pulled(shift).toDouble(), speed = 3000.0 * pixelsPerDp)
+                assertFollows(seen, atRest = shift, tolerance = shift * 0.03) { rubberBand(flight(it).toFloat(), closed).toDouble() }
             }
         }
     }
@@ -299,11 +283,10 @@ class MotionTraceTest(private val variant: CaptureVariant) : ScreenCapture(varia
     fun `thrown back into the page it scrolls on`() {
         rubber("into") {
             frameByFrame {
-                pull(steps = 12, by = 15f, wait = 100)
-                repeat(3) {
-                    touch("page") { moveBy(Offset(0f, -40.dp.toPx())) }
-                    record(1) {}
-                }
+                pull(steps = 12, by = 15f)
+                // A pause, or the way down would count into the speed.
+                record(8) {}
+                drag("page", frames = 3, step = -40f)
                 assertEquals("the edge is still in sight", 0, scroll.value)
                 touch("page") { up() }
                 record(60) {}
@@ -317,8 +300,8 @@ class MotionTraceTest(private val variant: CaptureVariant) : ScreenCapture(varia
     fun `a page on its way back is caught by the finger`() {
         rubber("caught") {
             frameByFrame {
-                pull(steps = 12, by = 15f, wait = 400)
-                touch("page") { up() }
+                pull(steps = 12, by = 15f)
+                letGoAtRest("page")
                 record(4) {}
                 touch("page") {
                     down(Offset(centerX, 300.dp.toPx()))
@@ -326,10 +309,7 @@ class MotionTraceTest(private val variant: CaptureVariant) : ScreenCapture(varia
                 }
                 val held = record(12) { y("content") }
                 assertTrue("it stays under the finger: $held", held.all { abs(it - held.first()) < 1f })
-                touch("page") {
-                    advanceEventTime(400)
-                    up()
-                }
+                letGoAtRest("page")
             }
         }
     }

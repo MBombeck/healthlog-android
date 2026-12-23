@@ -88,6 +88,7 @@ heart.text.square.fill | monitor_heart | fill
 humidity.fill | humidity_mid | fill
 info.circle | info
 iphone | mobile
+line.3.horizontal | menu
 line.3.horizontal.decrease | filter_list
 line.3.horizontal.decrease.circle | filter_list
 lock.shield.fill | shield_lock | fill

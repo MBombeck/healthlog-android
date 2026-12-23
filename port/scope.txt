@@ -81,6 +81,7 @@ HealthLog/Repositories/ChartContextRepository.swift
 HealthLog/Repositories/InsightsTargetsRepository.swift
 HealthLog/Repositories/MeasurementCategoriesRepository.swift
 HealthLog/Repositories/MeasurementSeriesBatcher.swift
+HealthLog/Repositories/OptimisticWriteToken.swift
 HealthLog/Repositories/MeasurementsRepository.swift
 HealthLog/Repositories/MeasurementsRepository+*.swift
 HealthLog/Repositories/Medication*.swift

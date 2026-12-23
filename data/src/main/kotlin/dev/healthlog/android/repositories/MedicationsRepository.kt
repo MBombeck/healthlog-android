@@ -51,6 +51,10 @@ class MedicationsRepository(
     /** The last list of today with its `ETag`. */
     internal var todayRead = TodayReadMemory()
 
+    /** `updatedAt` of the order last read or written. */
+    @Volatile
+    internal var listLayoutToken: String? = null
+
     private suspend fun invalidateAfterIntakeReplay() {
         swr?.invalidate(MutationKind.MedicationIntakeChange.affectedKeys)
     }

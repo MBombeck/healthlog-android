@@ -42,6 +42,20 @@
       "es": "Solo se envían a tu servidor de HealthLog y se guardan cifradas en este dispositivo. El inicio de sesión en el navegador (SSO, llaves de acceso) no puede usarlas, así que tu proxy tiene que dejar pasar al navegador por sí mismo.",
       "ko": "내 HealthLog 서버로만 전송되고 이 기기에 암호화되어 보관돼요. 브라우저 로그인(SSO, 패스키)에는 이 헤더를 함께 보낼 수 없으므로, 프록시가 브라우저를 따로 통과시켜야 해요.",
       "nl": "Gaan alleen naar je HealthLog-server en worden versleuteld op dit apparaat bewaard. Inloggen in de browser (SSO, passkeys) kan ze niet meesturen, daarom moet je proxy de browser zelf doorlaten."
+    },
+    "more.nutrients.subtitle": {
+      "en": "Vitamins, minerals, water",
+      "de": "Vitamine, Mineralstoffe, Wasser",
+      "es": "Vitaminas, minerales, agua",
+      "ko": "비타민, 미네랄, 수분",
+      "nl": "Vitaminen, mineralen, water"
+    },
+    "sources.method.nutrition": {
+      "en": "Daily nutrient targets are the EFSA Dietary Reference Values for adults (population reference intake, adequate intake or upper level, as labeled). Intake data comes from Health Connect.",
+      "de": "Tägliche Nährstoffziele sind die EFSA-Referenzwerte für Erwachsene (Population Reference Intake, Adequate Intake oder Upper Level, wie beschriftet). Die Zufuhrdaten kommen aus Health Connect.",
+      "es": "Los objetivos diarios de nutrientes son los valores dietéticos de referencia de la EFSA para adultos (ingesta de referencia poblacional, ingesta adecuada o nivel máximo, según se indique). Los datos de ingesta proceden de Health Connect.",
+      "ko": "하루 영양소 목표는 EFSA의 성인 식이 참고값(표시된 대로 인구 기준 섭취량, 충분 섭취량 또는 상한 섭취량)이에요. 섭취 데이터는 Health Connect에서 가져와요.",
+      "nl": "Dagelijkse doelen voor voedingsstoffen zijn de EFSA-referentiewaarden voor volwassenen (Population Reference Intake, Adequate Intake of Upper Level, zoals aangegeven). Gegevens over inname komen uit Health Connect."
     }
   },
   "added": {

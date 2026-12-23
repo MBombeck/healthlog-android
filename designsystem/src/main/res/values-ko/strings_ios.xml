@@ -5165,7 +5165,7 @@
     <string name="more_medicalsources_title">의학 출처</string>
     <string name="more_mentalwellbeing_subtitle">PHQ-9, GAD-7, WHO-5, SCI</string>
     <string name="more_mentalwellbeing_title">정신 건강</string>
-    <string name="more_nutrients_subtitle">Apple Health의 비타민, 미네랄, 수분</string>
+    <string name="more_nutrients_subtitle">비타민, 미네랄, 수분</string>
     <string name="t_ms_f785">ms</string>
     <string name="t_near_peak_d875">최고점 근처</string>
     <string name="nightscout_allowprivatehost">사설/LAN 호스트 허용</string>
@@ -6889,7 +6889,7 @@
     <string name="sources_method_mentalhealth">PHQ-9, GAD-7, WHO-5, Sleep Condition Indicator는 발표된 선별 도구예요. HealthLog는 원래 문항과 아래 검증 논문의 기준값(PHQ-9/GAD-7 구간 5/10/15/20, WHO-5 ≤ 50, SCI ≤ 16)을 사용해요. 선별 점수는 진단이 아니에요. 진단은 자격을 갖춘 전문가만 할 수 있어요.</string>
     <string name="sources_method_metricexplainer">각 지표 페이지의 짧은 설명은 그 값이 무엇인지, 일반적인 성인 범위가 어떤지 알려 줘요. 일반 범위는 아래 참고 문헌에서 가져왔어요. 개인차가 크며, 인구 수치보다 내 기준선이 더 중요해요.</string>
     <string name="sources_method_mood">기분 카드는 내 기록을 바탕으로 태그나 요인이 있는 날과 없는 날의 평균 기분을 비교해요. 원인이 아니라 연관성이며, 임상 척도를 사용하지 않아요.</string>
-    <string name="sources_method_nutrition">하루 영양소 목표는 EFSA의 성인 식이 참고값(표시된 대로 인구 기준 섭취량, 충분 섭취량 또는 상한 섭취량)이에요. 섭취 데이터는 Apple Health에서 가져와요.</string>
+    <string name="sources_method_nutrition">하루 영양소 목표는 EFSA의 성인 식이 참고값(표시된 대로 인구 기준 섭취량, 충분 섭취량 또는 상한 섭취량)이에요. 섭취 데이터는 Health Connect에서 가져와요.</string>
     <string name="sources_method_personalrecords">비교 구간은 아래 조사와 차트에서 가져온 인구 평균 ± 표준편차 1을 기준으로 내 최고 값을 배치해요. “건강한가?”가 아니라 “흔한 수준인가?”에 답해요.</string>
     <string name="sources_method_pulsepressuremap">맥압은 위 숫자와 아래 숫자의 차이로, 안정 시 보통 40 mmHg 정도예요. 평균 동맥압(줄여서 평균 압력)은 아래 숫자에 맥압의 3분의 1을 더한 값으로, 장기가 평균적으로 받는 압력이며 보통 70~100 mmHg 정도예요. 두 값 모두 마지막 측정값에서 계산한 것이지 직접 측정한 값이 아니에요. 일반 수치는 교과서 값으로, 의료진과 이야기를 시작하기에 좋은 출발점이에요.</string>
     <string name="sources_method_rangebands">타일의 목표 구간은 직접 설정한 범위, 내 검사 결과의 범위, 또는 이 페이지에 나온 가이드라인의 일반 성인 참고 구간 중 하나예요. “범위 내 일수”는 그 구간 안에 든 측정값을 세요. 색상은 읽기 쉽게 돕는 장치일 뿐이에요. 구간을 벗어난 값은 정보이지 경보가 아니에요.</string>

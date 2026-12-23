@@ -33,6 +33,8 @@ import java.time.Instant
 import java.time.ZoneId
 import java.util.Locale
 import java.util.TimeZone
+import kotlin.coroutines.CoroutineContext
+import kotlin.coroutines.EmptyCoroutineContext
 import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.json.Json
 import org.junit.Rule
@@ -56,12 +58,17 @@ import org.robolectric.annotation.GraphicsMode
  *
  * `build/outputs/captures/medications-list/germanLight.png` and `.json`, and so
  * on. CI keeps the folder as an artifact. Use the name of the iOS capture.
+ *
+ * @param effectContext what every animation runs in; a `MotionDurationScale` of 0 is a phone whose owner removed animations
  */
 @RunWith(ParameterizedRobolectricTestRunner::class)
 @Config(sdk = [ScreenCapture.SDK])
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-abstract class ScreenCapture(private val variant: CaptureVariant) {
-    private val compose = createAndroidComposeRule(ComponentActivity::class.java)
+abstract class ScreenCapture(private val variant: CaptureVariant, effectContext: CoroutineContext = EmptyCoroutineContext) {
+    private val compose = createAndroidComposeRule(ComponentActivity::class.java, effectContext)
+
+    /** How high the keyboard stands, in dp. */
+    private var keyboard = 0
 
     @get:Rule
     val rules: RuleChain = RuleChain.outerRule(Phone(variant)).around(compose)
@@ -82,7 +89,7 @@ abstract class ScreenCapture(private val variant: CaptureVariant) {
         TimeZone.setDefault(TimeZone.getTimeZone(zone))
         compose.activity.enableEdgeToEdge()
         val window = compose.activity.findViewById<View>(android.R.id.content)
-        ViewCompat.setOnApplyWindowInsetsListener(window) { _, _ -> phoneInsets(window.resources.displayMetrics.density) }
+        ViewCompat.setOnApplyWindowInsetsListener(window) { _, _ -> phoneInsets(window.resources.displayMetrics.density, keyboard) }
         // The whole window: a view that is only as large as its content cuts off what lies beside it.
         compose.setContent { HLEnvironment { Box(Modifier.fillMaxSize()) { content() } } }
         compose.runOnUiThread { ViewCompat.dispatchApplyWindowInsets(window, WindowInsetsCompat.CONSUMED) }
@@ -109,6 +116,13 @@ abstract class ScreenCapture(private val variant: CaptureVariant) {
         if (HLMissingSymbols.isNotEmpty()) throw AssertionError("not in port/symbols/map.txt: $HLMissingSymbols")
         File(target.path.removeSuffix("png") + "json").writeText(json.encodeToString(CapturedScreen.serializer(), screen) + "\n")
         return screen
+    }
+
+    /** Puts a keyboard of [height] dp over the lower edge of the window [view] stands in, 0 takes it away. [view] is the `LocalView` of the content. */
+    protected fun showKeyboard(height: Int, view: View) {
+        keyboard = height
+        compose.runOnUiThread { ViewCompat.dispatchApplyWindowInsets(view, phoneInsets(view.resources.displayMetrics.density, height)) }
+        compose.waitForIdle()
     }
 
     private fun roots(merged: Boolean): List<SemanticsNode> =
@@ -141,11 +155,12 @@ private fun isBlank(picture: File): Boolean {
     return pixels.all { it == pixels[0] }
 }
 
-private fun phoneInsets(density: Float): WindowInsetsCompat {
+private fun phoneInsets(density: Float, keyboard: Int): WindowInsetsCompat {
     fun pixels(dp: Int) = (dp * density).toInt()
     return WindowInsetsCompat.Builder()
         .setInsets(WindowInsetsCompat.Type.statusBars(), Insets.of(0, pixels(CaptureVariant.TOP_INSET), 0, 0))
         .setInsets(WindowInsetsCompat.Type.navigationBars(), Insets.of(0, 0, 0, pixels(CaptureVariant.BOTTOM_INSET)))
+        .setInsets(WindowInsetsCompat.Type.ime(), Insets.of(0, 0, 0, pixels(keyboard)))
         .build()
 }
 

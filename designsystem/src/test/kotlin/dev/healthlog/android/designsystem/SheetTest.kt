@@ -13,6 +13,7 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.unit.dp
 import dev.healthlog.android.testing.capture.CaptureVariant
+import dev.healthlog.android.testing.capture.CapturedScreen
 import dev.healthlog.android.testing.capture.ScreenCapture
 import org.junit.Assert.assertEquals
 import org.junit.Assume.assumeTrue
@@ -20,11 +21,15 @@ import org.junit.Test
 
 /** A sheet under the finger: where it stands, when it goes, and that its caller hears of it. */
 class SheetTest(private val variant: CaptureVariant) : ScreenCapture(variant) {
+    private var dismissals = 0
+
     /** The top of the sheet's title bar after [gesture], and how often the sheet was dismissed. */
-    private fun run(size: HLSheetSize, isDirty: Boolean = false, gesture: ComposeContentTestRule.() -> Unit): Pair<Double?, Int> {
+    private fun run(size: HLSheetSize, isDirty: Boolean = false, gesture: ComposeContentTestRule.() -> Unit): Pair<Double?, Int> =
+        sheet(size, isDirty, gesture).elements.firstOrNull { it.id == "sheet" }?.frame?.y to dismissals
+
+    private fun sheet(size: HLSheetSize, isDirty: Boolean = false, gesture: ComposeContentTestRule.() -> Unit): CapturedScreen {
         assumeTrue(variant == CaptureVariant.germanLight)
-        var dismissals = 0
-        val screen = capture("sheet-test", before = gesture) {
+        return capture("sheet-test", before = gesture) {
             var isShown by remember { mutableStateOf(true) }
             Text("Seite")
             Sheet(isShown, {
@@ -34,7 +39,6 @@ class SheetTest(private val variant: CaptureVariant) : ScreenCapture(variant) {
                 HLSheetScaffold("Titel", Modifier.testTag("sheet"), size = size, action = HLSheetAction.save { true }, isDirty = isDirty) { Text("Inhalt") }
             }
         }
-        return screen.elements.firstOrNull { it.id == "sheet" }?.frame?.y to dismissals
     }
 
     private fun ComposeContentTestRule.drag(distance: Float) = onNodeWithTag("sheet").performTouchInput {
@@ -82,6 +86,25 @@ class SheetTest(private val variant: CaptureVariant) : ScreenCapture(variant) {
     @Test
     fun `unsaved input holds the sheet against a pull`() {
         assertEquals(CaptureVariant.TOP_INSET + 8.0 to 0, run(HLSheetSize.Form, isDirty = true) { drag(700f) })
+    }
+
+    @Test
+    fun `a cover takes the whole window and cannot be pulled away`() {
+        val screen = sheet(HLSheetSize.Cover) {
+            waitForIdle()
+            assertEquals(CaptureVariant.HEIGHT * 3, onNodeWithTag("sheet").fetchSemanticsNode().size.height)
+            assertEquals(CaptureVariant.WIDTH * 3, onNodeWithTag("sheet").fetchSemanticsNode().size.width)
+            drag(700f)
+        }
+        val frames = screen.elements.associate { it.id to it.frame }
+        assertEquals(0.0, frames.getValue("sheet").y, 0.0)
+        assertEquals(0, dismissals)
+        assertEquals("the cross stands under the status bar", true, frames.getValue(HLSheetBar.closeIdentifier).y >= CaptureVariant.TOP_INSET)
+    }
+
+    @Test
+    fun `a cover closes by its cross`() {
+        assertEquals(null to 1, run(HLSheetSize.Cover) { onNodeWithTag(HLSheetBar.closeIdentifier).performClick() })
     }
 
     @Test

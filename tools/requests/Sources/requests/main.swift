@@ -31,6 +31,9 @@ final class World {
         outbox = try OutboxQueue(inMemory: true, currentOwnerProvider: { keychain.getString(forKey: KeychainKey.userID) }, currentAuthTokenProvider: { keychain.getString(forKey: KeychainKey.authToken) })
         auth = AuthService(api: api, keychain: keychain, passkey: NoPasskey())
     }
+
+    /// The outbox seals its rows with a key of the Keychain, which a program without an app has none of.
+    func prepare() async { await outbox.useCipher(OutboxPayloadCipher(keychain: keychain)) }
 }
 
 var flows: [[String: Any]] = []
@@ -43,13 +46,14 @@ nonisolated(unsafe) var said: [String] = []
 func say(_ values: Any...) { said.append(values.map { "\($0)" }.joined(separator: "|")) }
 func wire(_ date: Date?) -> String { date.map { ISO8601DateFormatter().string(from: $0) } ?? "-" }
 
-func flow(_ name: String, signedIn: Bool = true, answers: @escaping (String, String) -> (Int, String)? = { _, _ in nil }, _ run: (World) async throws -> Void) async {
+func flow(_ name: String, signedIn: Bool = true, answers: @escaping (String, String) -> (Int, String)? = { _, _ in nil }, _ run: @MainActor (World) async throws -> Void) async {
     Recorder.exchanges = []
     said = []
     Recorder.answers = answers
     var failure: String?
     do {
         let world = try World(signedIn: signedIn)
+        await world.prepare()
         do { try await run(world) } catch { failure = "\(error)" }
         await world.auth.revokeTask?.value
     } catch { failure = "setup \(error)" }
@@ -58,7 +62,7 @@ func flow(_ name: String, signedIn: Bool = true, answers: @escaping (String, Str
     let exchanges = Recorder.exchanges.map { e -> [String: Any] in
         ["method": e.method, "path": e.path, "query": e.query, "headers": e.headers, "body": e.body, "status": e.status, "response": e.response]
     }
-    flows.append(["flow": name, "exchanges": exchanges, "said": said])
+    flows.append(["flow": name, "moment": wire(moment), "exchanges": exchanges, "said": said])
 }
 
 /// Reads the world leaves empty, answered as `docs/api/openapi.yaml` describes them. Each list holds a row nobody can read.
@@ -76,6 +80,8 @@ let reads: (String, String) -> (Int, String)? = { _, path in
     case "/api/insights/blood-pressure-status": sent(#"{"hasProvider":true,"text":"Your readings are steady.","cached":true,"updatedAt":"2026-12-23T04:00:00.000Z"}"#)
     case "/api/insights/comprehensive":
         sent(#"{"summaries":{"BLOOD_PRESSURE_SYS":{"count":47,"latest":126,"mean":123.4,"slope30":{"slope":-0.12,"direction":"DOWN","confidence":0.61},"avg30LastYear":131.5},"PULSE":{"count":"many"}}}"#)
+    case "/api/measurements?partOfDay":
+        sent(#"{"measurements":[{"value":131.5,"measuredAt":"2026-12-22T00:00:00.000Z"},{"value":128,"measuredAt":"2026-12-21T00:00:00.000Z"}],"meta":{"partOfDay":"morning"}}"#)
     case "/api/analytics/range": sent(#"{"range":"30d","windowDays":30,"delta":-3.4,"deltaPct":-2.7,"trend":"down","unit":"mmHg"}"#)
     case "/api/insights/context":
         sent(#"{"today":"2026-12-23","medications":[{"id":"mark-1","medicationId":"med-1","kind":"start","date":"2026-12-01","estimated":false,"name":"Lisinopril","dose":null,"href":"/medications/med-1?tab=history"},{"id":"mark-2","medicationId":"med-1","kind":"doseChange","date":"2026-12-01","estimated":false,"name":"Lisinopril","dose":"5 mg","href":"/medications/med-1"},{"id":"mark-3","medicationId":"med-1","kind":"doseChange","date":"2026-12-23","estimated":false,"name":"Lisinopril","dose":"10 mg","href":"/medications/med-1"},{"id":"mark-4","medicationId":"med-2","kind":"laterWord","date":"2026-12-10","estimated":false,"name":"Naproxen","href":"/medications/med-2"},{"id":"mark-5","medicationId":"med-2","kind":"stop","date":"2026-10-10","estimated":true,"name":"Naproxen","href":"/medications/med-2"}],"illnesses":[{"id":"illness-1","start":"2026-12-20","end":null,"label":"Cold","href":"/illness/illness-1"},{"id":"illness-2","start":"2026-11-20","end":"2026-11-25","label":"Flu","href":"//elsewhere/illness-2"}],"cyclePhases":[{"phase":"LUTEAL","start":"2026-12-05","end":"2026-12-18"}]}"#)
@@ -197,7 +203,7 @@ func bloodPressureFlow() async {
         let trend = await insights.rangeTrend(metric: .bloodPressure, windowDays: 30)
         say(trend?.trend.rawValue ?? "-", trend?.delta ?? 0, trend?.deltaPct ?? 0, trend?.unit ?? "-")
         for part in try await BloodPressureTimeOfDayRepository(api: w.api).fetch(days: 30).parts { say(part.part.rawValue, part.startHour, part.endHour, part.readingCount, part.systolic ?? 0, part.diastolic ?? 0) }
-        _ = try? await measurements.bloodPressureDailySeries(part: .morning, from: slot, to: now)
+        for point in try await measurements.bloodPressureDailySeries(part: .morning, from: slot, to: now) ?? [] { say(point.id, wire(point.at), point.value, point.secondary ?? 0) }
         let context = try await ChartContextRepository(api: w.api).fetch()
         for days in [30, 365] { sayMarks(ChartContextLayout.resolve(context, window: now.addingTimeInterval(-Double(days) * 86400) ... now, rangeDays: days, showCycle: true, timeZone: TimeZone(identifier: "Europe/Berlin")!)) }
         let targets = try await InsightsTargetsRepository(api: w.api).fetch()
@@ -260,6 +266,7 @@ if ProcessInfo.processInfo.arguments.contains("-uitest-auth-journey") { await si
     await medicationFlows()
     await bloodPressureFlow()
     await accountFlows()
+    await storeFlows()
 }
 for flow in flows {
     let data = try JSONSerialization.data(withJSONObject: flow, options: [.prettyPrinted, .sortedKeys, .withoutEscapingSlashes])

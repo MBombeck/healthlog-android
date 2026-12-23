@@ -3,11 +3,13 @@ package dev.healthlog.android.stores
 import dev.healthlog.android.Answer
 import dev.healthlog.android.TestServer
 import dev.healthlog.android.World
+import dev.healthlog.android.designsystem.IcuFormats
 import dev.healthlog.android.models.IntakeStatus
 import dev.healthlog.android.repositories.MedicationsRepository
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.HLError
 import dev.healthlog.android.util.InMemoryUserDefaults
+import dev.healthlog.android.util.LocaleFormats
 import java.time.Instant
 import java.time.ZoneId
 import java.util.concurrent.Executors
@@ -49,6 +51,7 @@ class MedicationsStoreTest {
     @Before
     fun prepare() {
         Dispatchers.setMain(main)
+        LocaleFormats.current = IcuFormats
         HLClock.hold(now, ZoneId.of("Europe/Berlin"))
         server.answer = { request ->
             when {
@@ -115,7 +118,8 @@ class MedicationsStoreTest {
         write = { Answer(503) }
         assertEquals(MedicationsStore.WriteOutcome.Queued, store.markIntakeQuick("intake-1", IntakeStatus.taken, now))
         assertEquals(listOf(IntakeStatus.taken), store.todayIntakes.map { it.status })
-        assertNull(store.error)
+        // As on iOS the page knows both: it is noted, and the server was not there.
+        assertTrue("${store.error}", store.error?.shouldPersistToOutbox == true)
     }
 
     @Test

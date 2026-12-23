@@ -22,6 +22,20 @@ done
 awk '/func seedSkippedRows/ { print $0 "}"; skip = 1; next } skip && /^        }$/ { skip = 0; next } !skip' \
     "$build/Sources/requests/HermeticFixtures+Sweep.swift" > "$build/sweep" && mv "$build/sweep" "$build/Sources/requests/HermeticFixtures+Sweep.swift"
 
+# The stores are not part of HealthLogCore. What they need of the container is in Stubs.swift.
+mkdir "$build/Sources/requests/stores"
+for file in Stores/MedicationsStore*.swift Stores/MedicationDetailStore*.swift Stores/ChartDetailStore*.swift \
+    Stores/MedicationVisibilityStore.swift Stores/MedicationSlotMaterializationGate.swift Stores/UndoCoordinator.swift \
+    Services/AuthenticatedSessionLease.swift Services/MedicationReminderCompletion.swift DesignSystem/HLTimeFormat.swift \
+    Screens/Charts/MetricChartMath.swift Screens/Medications/MedicationQuickIntakeValues.swift \
+    WidgetShared/ExternalTakeLog.swift WidgetShared/MedicationDoseVocabulary.swift; do
+    for swift in "$build/ios/HealthLog/"$file; do
+        awk '/^import / && !done { print; print "@testable import HealthLogCore"; done = 1; next } { print }' "$swift" \
+            | awk '/^(public )?extension AppContainer \{/ { skip = 1 } !skip { print } skip && /^\}$/ { skip = 0 }' \
+            > "$build/Sources/requests/stores/$(basename "$swift")"
+    done
+done
+
 cd "$build"
 ${HEAVY:-} swift build -c debug
 mkdir -p "$values"

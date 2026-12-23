@@ -38,32 +38,13 @@ import dev.healthlog.android.services.LoginOutcome
 import dev.healthlog.android.services.MfaMethod
 import dev.healthlog.android.services.fetchServerVersion
 import dev.healthlog.android.services.registrationStatus
-import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.addingTimeInterval
-import dev.healthlog.android.util.iso8601
 import dev.healthlog.android.util.rounded
-import dev.healthlog.android.util.swiftDescription
 import dev.healthlog.android.util.tryOrNull
 import java.time.Instant
 import java.time.ZoneId
-import java.util.Locale
 import java.util.UUID
-import kotlinx.coroutines.runBlocking
-import kotlinx.serialization.json.Json
-import kotlinx.serialization.json.JsonArray
-import kotlinx.serialization.json.JsonElement
-import kotlinx.serialization.json.JsonNull
 import kotlinx.serialization.json.JsonObject
-import kotlinx.serialization.json.JsonPrimitive
-import kotlinx.serialization.json.int
-import kotlinx.serialization.json.jsonArray
-import kotlinx.serialization.json.jsonObject
-import kotlinx.serialization.json.jsonPrimitive
-import mockwebserver3.RecordedRequest
-import org.junit.After
-import org.junit.Assert.assertEquals
-import org.junit.Before
-import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -76,28 +57,11 @@ import org.robolectric.annotation.Config
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [36])
-class RequestReplayTest {
-    @get:Rule
-    val server = TestServer()
-
+class RequestReplayTest : ReplayTest() {
     private val slot: Instant = Instant.parse("2026-12-23T06:00:00Z")
     private val now: Instant = Instant.parse("2026-12-23T08:00:00Z")
-    private val key = IdempotencyKey(raw = "00000000-0000-4000-8000-000000000001")
+    private val key = IdempotencyKey(raw = fixedKey)
     private val operation: UUID = UUID.fromString("00000000-0000-4000-8000-0000000000AA")
-    private val language = Locale.getDefault()
-    private val said = mutableListOf<String>()
-
-    @Before
-    fun holdTheMoment() {
-        Locale.setDefault(Locale.US)
-        HLClock.hold(now, ZoneId.of("Europe/Berlin"))
-    }
-
-    @After
-    fun letGo() {
-        HLClock.release()
-        Locale.setDefault(language)
-    }
 
     @Test
     fun `the list of medications`() = flow("medications.list") { w, _ ->
@@ -251,7 +215,9 @@ class RequestReplayTest {
         for (part in BloodPressureTimeOfDayRepository(w.api).fetch(days = 30).parts) {
             say(part.part.rawValue, part.startHour, part.endHour, part.readingCount, part.systolic ?: 0, part.diastolic ?: 0)
         }
-        tryOrNull { measurements.bloodPressureDailySeries(BloodPressureTimeOfDay.Part.morning, from = slot, to = now) }
+        for (point in measurements.bloodPressureDailySeries(BloodPressureTimeOfDay.Part.morning, from = slot, to = now)) {
+            say(point.id, wire(point.at), point.value, point.secondary ?: 0.0)
+        }
         val context = ChartContextRepository(w.api).fetch()
         for (days in listOf(30, 365)) {
             sayMarks(
@@ -331,76 +297,6 @@ class RequestReplayTest {
     @Test
     fun `renewing the session`() = flow("session.refresh") { w, _ -> w.auth.refresh() }
 
-    // MARK: - The recording
-
-    private fun JsonObject.body(name: String): String = getValue("body").jsonObject.getValue(name).jsonPrimitive.content
-
-    private fun flow(name: String, signedIn: Boolean = true, run: suspend (World, List<JsonObject>) -> Unit) = runBlocking {
-        val text = checkNotNull(javaClass.getResource("/requests/$name.json")).readText()
-        val recording = Json.parseToJsonElement(text).jsonObject
-        val exchanges = recording.getValue("exchanges").jsonArray.map { it.jsonObject }
-        val left = exchanges.toMutableList()
-        server.answer = { request ->
-            // The world of iOS answers by the address. The same one twice is answered in order.
-            val match = synchronized(left) { left.firstOrNull { address(it) == address(request) }?.also { left.remove(it) } }
-            if (match == null) Answer(599) else Answer(match.getValue("status").jsonPrimitive.int, bytes(match.getValue("response")))
-        }
-        val world = World(server, signedIn)
-        run(world, exchanges)
-        world.auth.revokeTask?.join()
-        assertEquals(exchanges.map(::expected).sorted().joinToString("\n"), server.requests.map(::sent).sorted().joinToString("\n"))
-        assertEquals(recording.getValue("said").jsonArray.joinToString("\n") { it.jsonPrimitive.content }, said.joinToString("\n"))
-    }
-
-    private fun bytes(response: JsonElement): String = if (response is JsonNull) "" else response.toString()
-
-    private fun address(exchange: JsonObject): String {
-        val query = exchange.getValue("query").jsonArray.joinToString("&") { item ->
-            item.jsonArray.joinToString("=") { it.jsonPrimitive.content }
-        }
-        return "${exchange.getValue("method").jsonPrimitive.content} ${exchange.getValue("path").jsonPrimitive.content}?$query"
-    }
-
-    private fun address(request: RecordedRequest): String {
-        val url = request.url
-        val query = (0 until url.querySize).joinToString("&") { index ->
-            val name = url.queryParameterName(index)
-            // Random on every run, like the keys below.
-            "$name=${if (name == "code_challenge") "*" else url.queryParameterValue(index).orEmpty()}"
-        }
-        return "${request.method} ${url.encodedPath}?$query"
-    }
-
-    private fun expected(exchange: JsonObject): String {
-        val headers = exchange.getValue("headers").jsonObject.map { (name, value) -> name.lowercase() to value.jsonPrimitive.content }
-        return line(address(exchange), headers, exchange.getValue("body"))
-    }
-
-    private fun sent(request: RecordedRequest): String {
-        val headers = request.headers.map { (name, value) -> name.lowercase() to value }.filter { it.first !in transport }
-            .map { (name, value) -> name to if (name == "idempotency-key" && value != key.raw && value.isNotEmpty()) "*" else value }
-        val body = request.body?.utf8().orEmpty()
-        return line(address(request), headers, if (body.isEmpty()) JsonNull else Json.parseToJsonElement(body))
-    }
-
-    private fun line(address: String, headers: List<Pair<String, String>>, body: JsonElement): String =
-        "$address\n    ${headers.sortedBy { it.first }.joinToString { "${it.first}: ${it.second}" }}\n    ${canonical(body)}"
-
-    /** One text for equal contents: keys in order, 1 and 1.0 the same. */
-    private fun canonical(element: JsonElement): String = when (element) {
-        is JsonObject -> element.toSortedMap().entries.joinToString(",", "{", "}") { "${it.key}:${canonical(it.value)}" }
-        is JsonArray -> element.joinToString(",", "[", "]") { canonical(it) }
-        is JsonNull -> "null"
-        is JsonPrimitive -> if (element.isString) element.toString() else element.content.toDoubleOrNull()?.toString() ?: element.content
-    }
-
-    /** `"\(value)"` */
-    private fun say(vararg values: Any) {
-        said += values.joinToString("|") { if (it is Double) it.swiftDescription() else it.toString() }
-    }
-
-    private fun wire(date: Instant?): String = date?.let(::iso8601) ?: "-"
-
     private fun sayMarks(marks: ChartContextMarks?) {
         if (marks == null) return say("no marks")
         for (line in marks.lines) say("line", line.id, wire(line.at))
@@ -409,10 +305,5 @@ class RequestReplayTest {
         say("cycle", marks.hasCycle)
         for (group in marks.groups(plotWidth = 320.0, minimumGap = 44.0)) say("group", group.id, (group.position * 1000).rounded())
         for (anchor in marks.anchors) say("link", ChartContextWording.link(anchor.entry)?.recordID ?: "-", ChartContextWording.day(anchor.entry))
-    }
-
-    private companion object {
-        /** What the connection adds. Which app is calling differs on purpose, see `APIClientTest`. */
-        val transport = setOf("host", "connection", "accept-encoding", "content-length", "user-agent")
     }
 }

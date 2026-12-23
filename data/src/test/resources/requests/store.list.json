@@ -1,0 +1,462 @@
+{
+  "exchanges" : [
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/medications/layout",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "order" : [
+            "med-2",
+            "med-1"
+          ],
+          "version" : 1
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/medications",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : [
+          {
+            "active" : true,
+            "dose" : "10 mg",
+            "id" : "med-1",
+            "name" : "Lisinopril",
+            "notificationsEnabled" : true,
+            "schedules" : [
+              {
+                "timesOfDay" : [
+                  "08:00",
+                  "20:00"
+                ],
+                "windowEnd" : "09:00",
+                "windowStart" : "08:00"
+              }
+            ]
+          },
+          {
+            "active" : true,
+            "dose" : "250 mg",
+            "id" : "med-2",
+            "name" : "Naproxen",
+            "notificationsEnabled" : true,
+            "schedules" : [
+              {
+                "timesOfDay" : [
+                  "12:00"
+                ],
+                "windowStart" : "12:00"
+              }
+            ]
+          },
+          {
+            "active" : true,
+            "dose" : "1000 IU",
+            "id" : "med-3",
+            "name" : "Vitamin D",
+            "notificationsEnabled" : false,
+            "schedules" : [
+              {
+                "timesOfDay" : [
+                  "18:00"
+                ],
+                "windowStart" : "18:00"
+              }
+            ]
+          },
+          {
+            "active" : false,
+            "dose" : "400 mg",
+            "id" : "med-4",
+            "name" : "Ibuprofen",
+            "notificationsEnabled" : false,
+            "schedules" : [
+
+            ]
+          },
+          {
+            "active" : true,
+            "dose" : "8 IU",
+            "id" : "med-5",
+            "name" : "Insulin",
+            "schedules" : [
+
+            ],
+            "trackIntake" : false
+          }
+        ],
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/medications/intake",
+      "query" : [
+        [
+          "scope",
+          "compliance"
+        ],
+        [
+          "days",
+          "182"
+        ]
+      ],
+      "response" : {
+        "data" : [
+          {
+            "id" : "intake-1",
+            "medicationId" : "med-1",
+            "scheduledAt" : "2026-12-23T07:00:00.000Z",
+            "status" : "taken",
+            "takenAt" : "2026-12-23T07:00:00.000Z"
+          },
+          {
+            "id" : "intake-2",
+            "medicationId" : "med-1",
+            "scheduledAt" : "2026-12-23T19:00:00.000Z",
+            "status" : "pending",
+            "takenAt" : null
+          },
+          {
+            "id" : "intake-3",
+            "medicationId" : "med-2",
+            "scheduledAt" : "2026-12-23T11:00:00.000Z",
+            "status" : "pending",
+            "takenAt" : null
+          }
+        ],
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/medications/intake",
+      "query" : [
+        [
+          "scope",
+          "today"
+        ]
+      ],
+      "response" : {
+        "data" : [
+          {
+            "id" : "intake-1",
+            "medicationId" : "med-1",
+            "scheduledAt" : "2026-12-23T07:00:00.000Z",
+            "status" : "taken",
+            "takenAt" : "2026-12-23T07:00:00.000Z"
+          },
+          {
+            "id" : "intake-2",
+            "medicationId" : "med-1",
+            "scheduledAt" : "2026-12-23T19:00:00.000Z",
+            "status" : "pending",
+            "takenAt" : null
+          },
+          {
+            "id" : "intake-3",
+            "medicationId" : "med-2",
+            "scheduledAt" : "2026-12-23T11:00:00.000Z",
+            "status" : "pending",
+            "takenAt" : null
+          }
+        ],
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/medications/compliance",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "medications" : [
+
+          ]
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/medications/med-1/compliance",
+      "query" : [
+
+      ],
+      "response" : {
+        "applicable" : false,
+        "compliance7" : {
+          "missed" : 0,
+          "rate" : 0,
+          "skipped" : 0,
+          "streak" : 0,
+          "taken" : 0,
+          "totalExpected" : 0
+        },
+        "compliance30" : {
+          "missed" : 0,
+          "rate" : 0,
+          "skipped" : 0,
+          "streak" : 0,
+          "taken" : 0,
+          "totalExpected" : 0
+        },
+        "dailyCompliance" : {
+
+        },
+        "notApplicableReason" : "INTAKE_NOT_TRACKED"
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/medications/med-2/compliance",
+      "query" : [
+
+      ],
+      "response" : {
+        "applicable" : false,
+        "compliance7" : {
+          "missed" : 0,
+          "rate" : 0,
+          "skipped" : 0,
+          "streak" : 0,
+          "taken" : 0,
+          "totalExpected" : 0
+        },
+        "compliance30" : {
+          "missed" : 0,
+          "rate" : 0,
+          "skipped" : 0,
+          "streak" : 0,
+          "taken" : 0,
+          "totalExpected" : 0
+        },
+        "dailyCompliance" : {
+
+        },
+        "notApplicableReason" : "INTAKE_NOT_TRACKED"
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/medications/med-3/compliance",
+      "query" : [
+
+      ],
+      "response" : {
+        "applicable" : false,
+        "compliance7" : {
+          "missed" : 0,
+          "rate" : 0,
+          "skipped" : 0,
+          "streak" : 0,
+          "taken" : 0,
+          "totalExpected" : 0
+        },
+        "compliance30" : {
+          "missed" : 0,
+          "rate" : 0,
+          "skipped" : 0,
+          "streak" : 0,
+          "taken" : 0,
+          "totalExpected" : 0
+        },
+        "dailyCompliance" : {
+
+        },
+        "notApplicableReason" : "INTAKE_NOT_TRACKED"
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "active" : true,
+        "dose" : "300 mg",
+        "name" : "Magnesium"
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/medications",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "active" : true,
+          "dose" : "300 mg",
+          "id" : "med-6",
+          "name" : "Magnesium",
+          "schedules" : [
+
+          ]
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "dose" : "20 mg"
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "PUT",
+      "path" : "/api/medications/med-1",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "active" : true,
+          "dose" : "20 mg",
+          "id" : "med-1",
+          "name" : "Lisinopril",
+          "schedules" : [
+
+          ]
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "DELETE",
+      "path" : "/api/medications/med-1",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "deleted" : true
+        },
+        "error" : null
+      },
+      "status" : 200
+    }
+  ],
+  "flow" : "store.list",
+  "moment" : "2026-12-23T11:53:18Z",
+  "said" : [
+    "success",
+    "after|added|-",
+    "  active|Naproxen 250 mg, Lisinopril 10 mg, Magnesium 300 mg, Vitamin D 1000 IU, Insulin 8 IU",
+    "  archived|Ibuprofen",
+    "success",
+    "after|changed|-",
+    "  active|Naproxen 250 mg, Lisinopril 20 mg, Magnesium 300 mg, Vitamin D 1000 IU, Insulin 8 IU",
+    "  archived|Ibuprofen",
+    "success",
+    "after|archived|-",
+    "  active|Naproxen 250 mg, Magnesium 300 mg, Vitamin D 1000 IU, Insulin 8 IU",
+    "  archived|Lisinopril, Ibuprofen",
+    "after|signed out|-",
+    "  active|",
+    "  archived|",
+    "after|signed out|-",
+    "  unknown"
+  ]
+}

@@ -17,7 +17,9 @@ final class Recorder: URLProtocol, @unchecked Sendable {
         let items = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems ?? []
         let method = request.httpMethod ?? "GET"
         let body = request.httpBody ?? request.httpBodyStream.map(Self.read) ?? Data()
-        var (status, data) = Self.answers(method, url.path).map { ($0.0, Data($0.1.utf8)) }
+        // The same address, but another question.
+        let asked = url.path + (items.contains { $0.name == "partOfDay" } ? "?partOfDay" : "")
+        var (status, data) = Self.answers(method, asked).map { ($0.0, Data($0.1.utf8)) }
             ?? HermeticFixtures.response(forPath: url.path, method: method, query: items)
         // A page of 400 readings says no more than one of twelve.
         if var page = Self.json(data) as? [String: Any], let rows = page["measurements"] as? [Any], rows.count > 12 {

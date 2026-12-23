@@ -14,7 +14,7 @@ import org.junit.Test
 /** The rhythm of the doses, against the iOS code: both changes of the clocks in seven zones. */
 class DoseVectorTest {
     @Test
-    fun `which doses a plan has`() = compare("doses", "occurrences") { row ->
+    fun `which doses a plan has`() = compare("doses", "occurrences", "plan") { row ->
         val medication = row.medication()
         val entry = medication.schedule.entries[0]
         val from = row.instant("from")
@@ -56,7 +56,7 @@ class DoseVectorTest {
     }
 
     @Test
-    fun `the picker and back`() = compare("doses", "cadenceForms") { row ->
+    fun `the picker and back`() = compare("doses", "cadenceForms", "plan") { row ->
         val medication = row.medication()
         val calendar = Calendar(row.zone())
         val entries = medication.schedule.entries
@@ -87,7 +87,7 @@ class DoseVectorTest {
     }
 
     @Test
-    fun `due and overdue`() = compare("windows", "status") { row ->
+    fun `due and overdue`() = compare("windows", "status", "name") { row ->
         val medication = row.medication()
         val now = row.instant("now")
         mapOf(

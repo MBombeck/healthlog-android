@@ -4,6 +4,12 @@ import Foundation
 /// Every language of the app, with the regions that write numbers or the clock in another way.
 private let languages = ["de_DE", "de_AT", "de_CH", "en_US", "en_GB", "es_ES", "es_MX", "fr_FR", "it_IT", "ko_KR", "nl_NL", "pl_PL", "ru_RU", "zh_CN"]
 
+/// Each language of the interface with every region it pairs with: English on a phone in Germany is `en_DE`.
+private let regions = Locale.availableIdentifiers.filter { name in
+    let parts = name.split(separator: "_")
+    return parts.count == 2 && ["de", "en", "nl", "ko", "es"].contains(parts[0]) && parts[1].count == 2
+}.sorted() + ["de", "en", "nl", "ko", "es"]
+
 private let accounts: [(String, UnitPreferences)] = [
     ("metric", .standard),
     ("imperial", UnitPreferences(weight: .lb, bloodPressure: .mmHg, glucose: .mgdL, system: .imperial)),
@@ -58,7 +64,20 @@ func formatRows() -> [(String, [Row])] {
         process.waitUntilExit()
         return (try! JSONSerialization.jsonObject(with: data) as! [[String: Any]]).map { $0 as Row }
     }
-    return [("values", values), ("clocks", clocks), ("durations", durations), ("readings", readings)]
+    let pairs = regions.map { name -> Row in
+        func clocks(_ locale: Locale, _ minutes: [Int]) -> String {
+            minutes.map { HLTimeFormat.clock(minutesAfterMidnight: $0, locale: locale) }.joined(separator: " | ")
+        }
+        let locale = Locale(identifier: name)
+        return [
+            "language": name, "number": HLValueFormat.string(1234.5, unit: .kilograms, locale: locale), "large": HLValueFormat.string(-1_234_567.8, unit: .plain, locale: locale),
+            "percent": HLValueFormat.string(40.5, unit: .percent, locale: locale), "clocks": clocks(locale, [5, 485, 725, 1205]),
+            "seconds": HLTimeFormat.timeWithSeconds(instant("2026-06-01T20:05:09Z"), locale: locale, timeZone: zone("UTC")),
+            "twelve": clocks(Locale(identifier: "\(name)@hours=h12"), [5, 485, 1205]), "twentyFour": clocks(Locale(identifier: "\(name)@hours=h23"), [5, 485, 1205]),
+            "durations": [0.0, 60, 3660, 7320].map { HLTimeFormat.duration($0, locale: locale) }.joined(separator: " | "),
+        ]
+    }
+    return [("values", values), ("clocks", clocks), ("durations", durations), ("readings", readings), ("regions", pairs)]
 }
 
 func languageRows(_ name: String) -> [Row] {

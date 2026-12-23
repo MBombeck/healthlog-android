@@ -26,18 +26,26 @@ import org.junit.Assert.assertEquals
 
 /** One line of tools/vectors/values: what went into the Swift code and what came out. */
 internal class VectorRow(private val values: JsonObject) {
-    operator fun get(key: String): JsonElement? = values[key].takeUnless { it is JsonNull }
+    private val used = mutableSetOf<String>()
 
-    fun text(key: String): String = values.getValue(key).jsonPrimitive.content
+    /** The keys nobody asked for: an answer of the Swift code that nothing here is compared with. */
+    val unused: Set<String>
+        get() = values.keys - used
+
+    private fun value(key: String): JsonElement = values.getValue(key).also { used += key }
+
+    operator fun get(key: String): JsonElement? = values[key].also { used += key }.takeUnless { it is JsonNull }
+
+    fun text(key: String): String = value(key).jsonPrimitive.content
     fun textOrNull(key: String): String? = get(key)?.jsonPrimitive?.content
-    fun number(key: String): Double = values.getValue(key).jsonPrimitive.double
+    fun number(key: String): Double = value(key).jsonPrimitive.double
     fun numberOrNull(key: String): Double? = get(key)?.jsonPrimitive?.double
-    fun int(key: String): Int = values.getValue(key).jsonPrimitive.int
-    fun flag(key: String): Boolean = values.getValue(key).jsonPrimitive.boolean
-    fun instant(key: String): Instant = Instant.ofEpochMilli(values.getValue(key).jsonPrimitive.long)
+    fun int(key: String): Int = value(key).jsonPrimitive.int
+    fun flag(key: String): Boolean = value(key).jsonPrimitive.boolean
+    fun instant(key: String): Instant = Instant.ofEpochMilli(value(key).jsonPrimitive.long)
     fun instantOrNull(key: String): Instant? = get(key)?.let { Instant.ofEpochMilli(it.jsonPrimitive.long) }
     fun zone(key: String = "zone"): ZoneId = ZoneId.of(text(key))
-    fun list(key: String): List<JsonElement> = values.getValue(key).jsonArray
+    fun list(key: String): List<JsonElement> = value(key).jsonArray
     fun numbers(key: String): List<Double> = list(key).map { it.jsonPrimitive.double }
     fun instants(key: String): List<Instant> = list(key).map { Instant.ofEpochMilli(it.jsonPrimitive.long) }
     fun rows(key: String): List<VectorRow> = list(key).map { VectorRow(it.jsonObject) }
@@ -54,10 +62,17 @@ internal object CoreVectors {
         return rows.map { VectorRow(it.jsonObject) }
     }
 
-    /** Runs every row through [answer] and compares each value it names. Reports all rows that differ, not the first. */
-    fun compare(file: String, group: String, answer: (VectorRow) -> Map<String, Any?>) {
-        val differences = rows(file, group).flatMap { row -> differences(row, answer(row)) }
+    /**
+     * Runs every row through [answer] and compares each value it names. Reports
+     * all rows that differ, not the first. [labels] are the keys that only name
+     * the row; any other key nobody reads fails too, so no answer of the Swift
+     * code goes unchecked.
+     */
+    fun compare(file: String, group: String, vararg labels: String, answer: (VectorRow) -> Map<String, Any?>) {
+        val rows = rows(file, group)
+        val differences = rows.flatMap { row -> differences(row, answer(row)) }
         assertEquals("${differences.size} of $file.$group differ", "", differences.take(12).joinToString("\n"))
+        assertEquals("$file.$group has answers nothing is compared with", emptySet<String>(), rows.flatMap { it.unused }.toSet() - labels.toSet())
     }
 
     fun differences(row: VectorRow, answer: Map<String, Any?>): List<String> = answer.mapNotNull { (key, actual) ->

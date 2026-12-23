@@ -202,10 +202,10 @@ HealthLog/Models/Measurement+KindRouting.swift	988e968f0574bb93	1.7.0	core/src/m
 HealthLog/Models/Measurement+SyntheticRow.swift	d1c147d3c74d7055	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/Measurement+SyntheticRow.kt	ported	core		
 HealthLog/Models/Measurement.swift	36687d8aae839d7a	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/Measurement.kt	ported	core		displayName is an extension in designsystem, beside the descriptor
 HealthLog/Models/MeasurementAvailabilityDTO.swift	74426c5f953547ef	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/MeasurementAvailabilityDTO.kt	ported	core		
-HealthLog/Models/MeasurementDTO+Create.swift	ced449827fd42b4c	1.7.0		deferred	core		bodies of a new and a changed reading, with the capture pages
+HealthLog/Models/MeasurementDTO+Create.swift	ced449827fd42b4c	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/MeasurementDTO+Create.kt	deferred	core		writing a measurement is not a flow of the proof
 HealthLog/Models/MeasurementDTO+ListPage.swift	90dbd3b4ea5324f2	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/MeasurementDTO+ListPage.kt	ported	core		
 HealthLog/Models/MeasurementDTO+MirrorFlag.swift	65cf2d07c1926976	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/MeasurementDTO+MirrorFlag.kt	ported	core		
-HealthLog/Models/MeasurementDTO+Patch.swift	8f65344b6441cf29	1.7.0		deferred	core		bodies of a new and a changed reading, with the capture pages
+HealthLog/Models/MeasurementDTO+Patch.swift	8f65344b6441cf29	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/MeasurementDTO+Patch.kt	deferred	core		writing a measurement is not a flow of the proof
 HealthLog/Models/MeasurementDTO+ReadingZone.swift	1b8b41abd9634aa5	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/MeasurementDTO+ReadingZone.kt	ported	core		
 HealthLog/Models/MeasurementDTO+Source.swift	bb9447d977fa8c84	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/MeasurementDTO+Source.kt	ported	core		
 HealthLog/Models/MeasurementDTO+UnknownType.swift	f683658094ad53d8	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/MeasurementDTO+UnknownType.kt	ported	core		
@@ -605,7 +605,7 @@ HealthLog/Util/AchievementPoints.swift	ac22cbd8742bb4df	1.7.0	core/src/main/kotl
 HealthLog/Util/AppEnvironment.swift	299de4f0b08295ce	1.7.0	core/src/main/kotlin/dev/healthlog/android/util/AppEnvironment.kt	ported	core		
 HealthLog/Util/AppLanguage.swift	38e7ad3413a86a0a	1.7.0	core/src/main/kotlin/dev/healthlog/android/util/AppLanguage.kt	ported	core		
 HealthLog/Util/CalendarDate.swift	d1557eb8abea8cae	1.7.0	core/src/main/kotlin/dev/healthlog/android/util/CalendarDate.kt	ported	core		the caller names the account zone, no default
-HealthLog/Util/DateOnlyInput.swift	0fbeee0748fc1732	1.7.0		deferred	core		read by the pages for allergies and lab reports
+HealthLog/Util/DateOnlyInput.swift	0fbeee0748fc1732	1.7.0	core/src/main/kotlin/dev/healthlog/android/util/DateOnlyInput.kt	deferred	core		imaging, vaccinations and the lab scan, not a flow of the proof
 HealthLog/Util/EndpointFailureDiagnostics.swift	8cc0d7f553e9e987	1.7.0	core/src/main/kotlin/dev/healthlog/android/util/EndpointFailureDiagnostics.kt	deferred	core		diagnostics or another area, no flow of the proof needs it
 HealthLog/Util/HLError.swift	33bcfbfec395ef5d	1.7.0	core/src/main/kotlin/dev/healthlog/android/util/HLError.kt	ported	core		
 HealthLog/Util/HLNumberFormat.swift	d6c71b58bad3a6e0	1.7.0	core/src/main/kotlin/dev/healthlog/android/util/HLNumberFormat.kt	ported	core		formats through LocaleFormats, IcuFormats in designsystem; Android 9 and 10 group four digits in es, it and pl, their ICU has no rule for it
@@ -613,7 +613,7 @@ HealthLog/Util/Int+SafeServer.swift	5584591c898fbdad	1.7.0	core/src/main/kotlin/
 HealthLog/Util/JSONDecoder+HLDefault.swift	62a6ba440241ef21	1.7.0	core/src/main/kotlin/dev/healthlog/android/util/JSONDecoder+HLDefault.kt	ported	core		
 HealthLog/Util/LTTB.swift	7fc86151ef033ab2	1.7.0	core/src/main/kotlin/dev/healthlog/android/util/LTTB.kt	deferred	core		not used by a flow of the proof
 HealthLog/Util/LoadFreshness.swift	83e61ba931f7f425	1.7.0	core/src/main/kotlin/dev/healthlog/android/util/LoadFreshness.kt,designsystem/src/main/kotlin/dev/healthlog/android/util/LoadFreshness+View.kt	open	core		
-HealthLog/Util/LocaleDecimalParser.swift	9b8810554f8b73ac	1.7.0		deferred	core		typed numbers of the capture, lab and settings pages
+HealthLog/Util/LocaleDecimalParser.swift	9b8810554f8b73ac	1.7.0	core/src/main/kotlin/dev/healthlog/android/util/LocaleDecimalParser.kt	deferred	core		reads typed numbers; the number field that calls it is deferred
 HealthLog/Util/MedicationFreshnessDeadline.swift	389bb6d1ecaa4eab	1.7.0	data/src/main/kotlin/dev/healthlog/android/util/MedicationFreshnessDeadline.kt	ported	core		in data, where its repository is
 HealthLog/Util/ObservedDefaultsString.swift	ea019e22df91191f	1.7.0	core/src/main/kotlin/dev/healthlog/android/util/ObservedDefaultsString.kt	adapter	core		UserDefaults is the interface of the same name in core
 HealthLog/Util/OwnedReloadWait.swift	87800cd33c42a392	1.7.0	core/src/main/kotlin/dev/healthlog/android/util/OwnedReloadWait.kt	ported	core		

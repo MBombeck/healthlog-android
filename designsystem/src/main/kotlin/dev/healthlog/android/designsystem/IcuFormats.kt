@@ -35,10 +35,11 @@ object IcuFormats : LocaleFormats {
         value: Double,
         minimumFractionDigits: Int,
         maximumFractionDigits: Int,
-        locale: Locale,
+        language: Locale,
         grouping: Boolean = true,
         signed: Boolean = false,
     ): String {
+        val locale = AppleRegions.numbers(language)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
             var formatter = NumberFormatter.withLocale(locale)
                 .precision(Precision.minMaxFraction(minimumFractionDigits, maximumFractionDigits))
@@ -54,7 +55,7 @@ object IcuFormats : LocaleFormats {
         return AppleSpelling.number(if (signed && value > 0 && text.any { it in '1'..'9' }) "+$text" else text, locale)
     }
 
-    override fun onePercent(locale: Locale): String = NumberFormat.getPercentInstance(locale).format(0.01)
+    override fun onePercent(locale: Locale): String = NumberFormat.getPercentInstance(AppleRegions.percent(locale)).format(0.01)
 
     override fun date(instant: Instant, skeleton: String, locale: Locale, zone: ZoneId): String =
         DateFormat.getInstanceForSkeleton(skeleton, locale).also {
@@ -62,13 +63,19 @@ object IcuFormats : LocaleFormats {
         }.format(Date.from(instant))
 
     override fun time(instant: Instant, withSeconds: Boolean, locale: Locale, zone: ZoneId): String {
+        val local = instant.atZone(zone)
+        AppleRegions.clock(local.hour, local.minute, local.second.takeIf { withSeconds }, locale)?.let { return it }
         val format = DateFormat.getTimeInstance(if (withSeconds) DateFormat.MEDIUM else DateFormat.SHORT, locale)
         format.timeZone = TimeZone.getTimeZone(zone.id)
-        return AppleSpelling.time(format.format(Date.from(instant)), hour = instant.atZone(zone).hour, locale = locale)
+        return AppleSpelling.time(format.format(Date.from(instant)), hour = local.hour, locale = locale)
     }
 
-    override fun duration(amount: Int, unit: LocaleFormats.DurationUnit, locale: Locale): String =
-        AppleSpelling.duration(measure(amount, unit, locale, MeasureFormat.FormatWidth.SHORT), locale)
+    override fun duration(amount: Int, unit: LocaleFormats.DurationUnit, locale: Locale): String {
+        if (unit != LocaleFormats.DurationUnit.seconds) {
+            AppleRegions.duration(amount, isHours = unit == LocaleFormats.DurationUnit.hours, locale)?.let { return it }
+        }
+        return measure(amount, unit, locale, MeasureFormat.FormatWidth.SHORT)
+    }
 
     override fun wideDuration(amount: Int, unit: LocaleFormats.DurationUnit, locale: Locale): String =
         measure(amount, unit, locale, MeasureFormat.FormatWidth.WIDE)
@@ -86,7 +93,8 @@ object IcuFormats : LocaleFormats {
 /**
  * Both systems format with ICU, but Apple ships a few words and signs of its
  * own. The app writes them as the iPhone does. What differs was measured, not
- * guessed: `CoreFormatVectorTest` compares fourteen languages and regions.
+ * guessed. This is for what `AppleRegions` does not list: the languages the
+ * interface has no texts in.
  */
 private object AppleSpelling {
     /** Switzerland: 1'234 with the typewriter's sign. */
@@ -116,8 +124,4 @@ private object AppleSpelling {
         in 13..18 -> "下午"
         else -> "晚上"
     }
-
-    /** British minutes stay "min" whatever their number, hours do not. */
-    fun duration(text: String, locale: Locale): String =
-        if (locale.language == "en" && locale.country == "GB") text.replace("mins", "min") else text
 }

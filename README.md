@@ -41,6 +41,8 @@ Every pull request builds the app, runs the tests on the JVM and keeps the captu
 
 The checks against the iOS source need a copy of it. Locally: `git clone https://github.com/MBombeck/healthlog-iOS`, check out the commit in `port/ios-ref`, then `python3 port/portmap.py --ios <folder> check`.
 
+By hand, before a release and after a change to the sign-in or the network: the workflow "Real server" installs the app on an emulator and walks from the first account to the second sign-in against the published server image.
+
 ## Licence
 
 [PolyForm Noncommercial 1.0.0](LICENSE), like the iOS app.

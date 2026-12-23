@@ -22,6 +22,7 @@ import androidx.compose.ui.test.swipeUp
 import androidx.test.core.app.ApplicationProvider
 import dev.healthlog.android.cache.SWRCache
 import dev.healthlog.android.designsystem.HLEnvironment
+import dev.healthlog.android.designsystem.IcuFormats
 import dev.healthlog.android.repositories.OutboxStore
 import dev.healthlog.android.repositories.PlainOutboxPayloads
 import dev.healthlog.android.services.InMemoryKeychain
@@ -32,6 +33,7 @@ import dev.healthlog.android.stores.AuthStore
 import dev.healthlog.android.util.AppEnvironment
 import dev.healthlog.android.util.Bundle
 import dev.healthlog.android.util.InMemoryUserDefaults
+import dev.healthlog.android.util.LocaleFormats
 import java.util.concurrent.CopyOnWriteArrayList
 import mockwebserver3.Dispatcher
 import mockwebserver3.MockResponse
@@ -82,6 +84,7 @@ class SignInFlowTest {
 
     @Before
     fun start() {
+        LocaleFormats.current = IcuFormats
         // As in a debug build: a server without a certificate is allowed.
         Bundle.main = Bundle(bundleIdentifier = "dev.healthlog.android.debug", isDebug = true)
         server.dispatcher = object : Dispatcher() {

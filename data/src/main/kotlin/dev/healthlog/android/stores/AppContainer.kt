@@ -6,6 +6,7 @@ import dev.healthlog.android.cache.SWRCoordinator
 import dev.healthlog.android.models.MetricKind
 import dev.healthlog.android.repositories.BloodPressureTimeOfDayRepository
 import dev.healthlog.android.repositories.ChartContextRepository
+import dev.healthlog.android.repositories.CoachReadRepository
 import dev.healthlog.android.repositories.InsightsTargetsRepository
 import dev.healthlog.android.repositories.MeasurementsRepository
 import dev.healthlog.android.repositories.MedicationTherapyLogRepository
@@ -110,6 +111,7 @@ class AppContainer(
     val metricInsightsRepo = MetricInsightsRepository(api = api, swr = swr)
     val bloodPressureTimeOfDayRepo = BloodPressureTimeOfDayRepository(api)
     val chartContextRepo = ChartContextRepository(api)
+    val coachReadRepo = CoachReadRepository(api)
     internal val insightsTargetsRepo = InsightsTargetsRepository(api = api, swr = swr)
     internal val settingsRepo = SettingsRepository(api)
     internal val moduleGateRepo = ModuleGateRepository(api)
@@ -143,6 +145,7 @@ class AppContainer(
     )
     val medicationVisibilityStore = MedicationVisibilityStore(defaults = defaults, ownerIDProvider = ownerIDProvider)
     val insightsTargetsStore = InsightsTargetsStore(insightsTargetsRepo)
+    val insightsStore = InsightsStore(metricInsightsRepo)
     val settingsStore = SettingsStore(
         repo = settingsRepo,
         defaults = defaults,
@@ -210,7 +213,7 @@ class AppContainer(
 // omitted: fitbitIntegrationStore, fitbitRepo, foregroundCheapThrottle, glp1LocalRepo: each comes with its area
 // omitted: healthKit, healthKitDailyStatsSync, healthKitHRBucketSync, healthKitUploader, healthScoreStore: each comes with its area
 // omitted: hkReadinessStore, illnessRepo, illnessStore, imagingStore, injectionSitePrefsRepo: each comes with its area
-// omitted: injectionSitePrefsStore, insightsLayoutRepo, insightsLayoutStore, insightsPrefetch, insightsStore: each comes with its area
+// omitted: injectionSitePrefsStore, insightsLayoutRepo, insightsLayoutStore, insightsPrefetch: each comes with its area
 // omitted: labsRepo, labsStore, legacyStandaloneDefaults, legacyStandaloneStoreBase, liveHealthKitTodayStore: each comes with its area
 // omitted: localDoctorReportStore, measurementCategoriesRepo, measurementReminderRepo, measurementRemindersStore: each comes with its area
 // omitted: measurementsStore, medicationHealthSyncStore, medicationLiveActivityController: each comes with its area

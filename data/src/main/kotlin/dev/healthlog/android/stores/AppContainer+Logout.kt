@@ -31,7 +31,7 @@ enum class LogoutReason {
 
 /** Everything that holds something of the account. A store that is missing here is a leak. */
 val AppContainer.logoutClearables: List<LogoutClearable>
-    get() = listOf(medicationsStore, medicationVisibilityStore, insightsTargetsStore, settingsStore, moduleGate, undoCoordinator)
+    get() = listOf(medicationsStore, medicationVisibilityStore, insightsTargetsStore, insightsStore, settingsStore, moduleGate, undoCoordinator)
 
 /** The one wipe, whatever the reason. */
 suspend fun AppContainer.performFullLocalLogout(reason: LogoutReason) {

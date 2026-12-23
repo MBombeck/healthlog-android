@@ -86,15 +86,25 @@
 
       ],
       "response" : {
-        "lastSyncedAt" : "2026-12-23T02:15:09Z",
-        "measurements" : {
-          "lastUpdatedAt" : "2026-12-23T02:15:09Z",
-          "liveCount" : 0,
-          "tombstonedCount" : 0
+        "data" : {
+          "intakes" : {
+            "lastUpdatedAt" : "later",
+            "liveCount" : 3
+          },
+          "lastSyncedAt" : null,
+          "measurements" : {
+            "lastUpdatedAt" : "2026-12-23T07:00:00.000Z",
+            "liveCount" : 47,
+            "tombstonedCount" : 0
+          },
+          "medications" : {
+            "lastUpdatedAt" : "2026-12-22T09:30:00.000Z"
+          },
+          "serverNow" : "2026-12-23T08:00:00.000Z",
+          "timezone" : "Europe/Berlin",
+          "userId" : "hermetic-user"
         },
-        "serverNow" : "2026-12-23T02:15:09Z",
-        "timezone" : "Europe/Berlin",
-        "userId" : "hermetic-user"
+        "error" : null
       },
       "status" : 200
     }
@@ -103,6 +113,7 @@
   "said" : [
     "hermetic|Emma Weber||0.0",
     "metric||",
-    "1.47.0"
+    "1.47.0",
+    "hermetic-user|Europe/Berlin|-|2026-12-23T08:00:00Z|47|2026-12-22T09:30:00Z|-|3"
   ]
 }

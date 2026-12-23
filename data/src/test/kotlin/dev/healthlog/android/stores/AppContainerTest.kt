@@ -1,0 +1,317 @@
+package dev.healthlog.android.stores
+
+import dev.healthlog.android.Answer
+import dev.healthlog.android.TestServer
+import dev.healthlog.android.cache.SWRCache
+import dev.healthlog.android.context
+import dev.healthlog.android.environment
+import dev.healthlog.android.keychain
+import dev.healthlog.android.models.IntakeStatus
+import dev.healthlog.android.repositories.OutboxStore
+import dev.healthlog.android.repositories.PlainOutboxPayloads
+import dev.healthlog.android.services.InMemoryKeychain
+import dev.healthlog.android.services.KeychainKey
+import dev.healthlog.android.services.MfaMethod
+import dev.healthlog.android.services.OidcAuthOutcome
+import dev.healthlog.android.services.OidcAuthenticating
+import dev.healthlog.android.services.OidcPKCE
+import dev.healthlog.android.util.HLError
+import dev.healthlog.android.util.InMemoryUserDefaults
+import dev.healthlog.android.util.ProfileTimeZoneBox
+import dev.healthlog.android.util.URL
+import dev.healthlog.android.util.absoluteString
+import dev.healthlog.android.util.queryItems
+import dev.healthlog.android.util.url
+import java.util.concurrent.Executors
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.asCoroutineDispatcher
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.test.resetMain
+import kotlinx.coroutines.test.setMain
+import kotlinx.coroutines.withContext
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
+import mockwebserver3.RecordedRequest
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Before
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+
+/** Signing in, changing the account and signing out, with everything that is wired together. */
+@OptIn(ExperimentalCoroutinesApi::class)
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [36])
+class AppContainerTest {
+    @get:Rule
+    val server = TestServer()
+
+    @get:Rule
+    val otherServer = TestServer()
+
+    private val main = Executors.newSingleThreadExecutor().asCoroutineDispatcher()
+    private val defaults = InMemoryUserDefaults()
+    private val shelf = SWRCache.makeInMemory(context)
+    private val rows = OutboxStore.makeInMemory(context, PlainOutboxPayloads())
+
+    /** Set: the server takes no writes. */
+    private var isDown = false
+
+    @Before
+    fun useMain() {
+        Dispatchers.setMain(main)
+        ProfileTimeZoneBox.shared = ProfileTimeZoneBox(defaults)
+        server.answer = ::answer
+    }
+
+    @After
+    fun releaseMain() {
+        Dispatchers.resetMain()
+        main.close()
+    }
+
+    /** One server, two accounts: whoever holds `bearer-a` is "user-a". */
+    private fun answer(request: RecordedRequest): Answer {
+        val body = request.body?.utf8().orEmpty()
+        val who = if (request.headers["Authorization"] == "Bearer bearer-b" || "b@example.org" in body) "b" else "a"
+        val path = request.url.encodedPath
+        return when {
+            path == "/api/auth/login" || path == "/api/auth/native/token" -> session(who)
+            path == "/api/version" -> Answer.data("""{"version":"1.51.0","features":[]}""")
+            path == "/api/medications" ->
+                Answer.data("""[{"id":"med-$who","name":"Medication of $who","dose":"10 mg","active":true,"schedules":[]}]""")
+            path == "/api/medications/intake" && request.method == "GET" ->
+                Answer.data("""[{"id":"intake-$who","medicationId":"med-$who","scheduledFor":"2026-12-23T06:00:00.000Z","status":"pending"}]""")
+            request.method == "POST" && isDown -> Answer(503)
+            path == "/api/medications/intake" -> Answer.data(
+                """{"id":"intake-$who","medicationId":"med-$who","scheduledFor":"2026-12-23T06:00:00.000Z","takenAt":"2026-12-23T06:00:00.000Z","status":"taken"}""",
+            )
+            path == "/api/user/profile" -> Answer.data("""{"username":"user-$who","displayName":"Person $who","timezone":"Asia/Seoul"}""")
+            path == "/api/auth/me" -> Answer.data("""{"id":"user-$who","modules":{"labs":false},"unitPreference":"imperial","glucoseUnit":"mmol/L"}""")
+            else -> Answer.data("{}")
+        }
+    }
+
+    private fun session(who: String) = Answer.data(
+        """{"token":"bearer-$who","refreshToken":"refresh-$who","user":{"id":"user-$who","username":"user-$who","displayName":"Person $who"}}""",
+    )
+
+    private fun container(keychain: InMemoryKeychain, browser: OidcAuthenticating? = null) = AppContainer(
+        environment = environment(server),
+        keychain = keychain,
+        defaults = defaults,
+        networkPathMonitor = { onUpdate -> onUpdate(true) },
+        openOutboxStore = { rows },
+        openCache = { shelf },
+        webAuthenticationDriver = browser,
+    )
+
+    private fun onMain(body: suspend CoroutineScope.() -> Unit) = runBlocking { withContext(Dispatchers.Main, body) }
+
+    private suspend fun waitUntil(what: String, condition: suspend () -> Boolean) {
+        repeat(500) {
+            if (condition()) return
+            delay(10)
+        }
+        throw AssertionError("Waited in vain: $what")
+    }
+
+    private suspend fun AppContainer.signIn(who: String) {
+        authStore.login("$who@example.org", "correct horse")
+        assertNull(authStore.lastError)
+        authStore.completeOnboarding()
+        assertEquals("user-$who", (authStore.phase as AuthStore.Phase.Authenticated).user.id)
+    }
+
+    private suspend fun AppContainer.loadEverything() {
+        medicationsStore.load(force = true)
+        settingsStore.load()
+        moduleGate.load()
+    }
+
+    @Test
+    fun `signing out leaves nothing of the account`() = onMain {
+        val keychain = keychain(server, signedIn = false)
+        val container = container(keychain)
+        container.signIn("a")
+        container.loadEverything()
+        assertEquals(listOf("Medication of a"), container.medicationsStore.medications.map { it.name })
+        assertEquals("Person a", container.settingsStore.profile?.displayName)
+        assertFalse(container.moduleGate.isEnabled("labs"))
+        assertEquals("Asia/Seoul", ProfileTimeZoneBox.shared.current.id)
+        waitUntil("the answers are stored") { shelf.rowCount() > 0 }
+
+        container.authStore.logout()
+        container.auth.revokeTask?.join()
+
+        assertEquals(AuthStore.Phase.Unauthenticated, container.authStore.phase)
+        assertEquals(setOf(KeychainKey.serverURL, KeychainKey.deviceID, KeychainKey.lastSessionUserID), keychain.keys)
+        assertEquals(0, shelf.rowCount())
+        assertTrue(container.medicationsStore.medications.isEmpty() && container.medicationsStore.todayIntakes.isEmpty())
+        assertNull(container.settingsStore.profile)
+        assertNull(container.moduleGate.modules)
+        val left = defaults.keys.associateWith { defaults.string(it) ?: defaults.stringArray(it)?.toString().orEmpty() }
+        assertEquals("$left", emptyMap<String, String>(), left.filter { (key, value) -> "user-a" in key + value || "of a" in value })
+    }
+
+    @Test
+    fun `the next account neither sees nor sends what the first one left`() = onMain {
+        val container = container(keychain(server, signedIn = false))
+        container.signIn("a")
+        container.loadEverything()
+        isDown = true
+        container.medicationsStore.mark("intake-a", IntakeStatus.taken)
+        assertEquals(1, container.outbox.pendingCount())
+        container.authStore.logout()
+        isDown = false
+        assertEquals("a sign-out keeps what waits for its owner", 1, container.outbox.pendingCount())
+
+        server.requests.clear()
+        container.signIn("b")
+        container.loadEverything()
+        assertEquals(listOf("Medication of b"), container.medicationsStore.medications.map { it.name })
+        assertEquals("Person b", container.settingsStore.profile?.displayName)
+        delay(300)
+        assertEquals(emptyList<String>(), server.asked.filter { it.startsWith("POST /api/medications") })
+        assertEquals(1, container.outbox.pendingCount())
+        container.authStore.logout()
+
+        server.requests.clear()
+        container.signIn("a")
+        waitUntil("the dose goes out") { container.outbox.pendingCount() == 0 }
+        val late = server.requests.single { it.method == "POST" && it.url.encodedPath == "/api/medications/intake" }
+        assertEquals("Bearer bearer-a", late.headers["Authorization"])
+        assertTrue("intake-a" in late.body?.utf8().orEmpty())
+    }
+
+    @Test
+    fun `a session the server ended is taken down`() = onMain {
+        val keychain = keychain(server, signedIn = false)
+        val container = container(keychain)
+        container.signIn("a")
+        container.loadEverything()
+        server.answer = { Answer.refusal(401, "auth.token.expired") }
+        container.medicationsStore.load(force = true)
+        waitUntil("the sign-in page") { container.authStore.phase is AuthStore.Phase.Unauthenticated }
+        assertTrue(container.medicationsStore.medications.isEmpty())
+        assertNull(keychain.getString(KeychainKey.authToken))
+        assertNull(keychain.getString(KeychainKey.refreshToken))
+        assertEquals(0, shelf.rowCount())
+    }
+
+    @Test
+    fun `another server begins with nothing`() = onMain {
+        val keychain = keychain(server, signedIn = false)
+        val container = container(keychain)
+        container.signIn("a")
+        container.loadEverything()
+        isDown = true
+        container.medicationsStore.mark("intake-a", IntakeStatus.taken)
+        container.switchServer(to = otherServer.baseURL)
+        assertEquals(0, container.outbox.pendingCount())
+        assertEquals(0, shelf.rowCount())
+        assertEquals(otherServer.baseURL.absoluteString, keychain.getString(KeychainKey.serverURL))
+        assertEquals(setOf(KeychainKey.serverURL, KeychainKey.serverURLExplicitHostFingerprint), keychain.keys)
+        assertEquals(AuthStore.Phase.Unauthenticated, container.authStore.phase)
+        assertEquals("no word about the old session", emptyList<String>(), otherServer.asked)
+    }
+
+    @Test
+    fun `a stored session is there before anything is asked`() = onMain {
+        val container = container(keychain(server))
+        container.authStore.bootstrap()
+        assertEquals("hermetic-user", (container.authStore.phase as AuthStore.Phase.Authenticated).user.id)
+        assertEquals(emptyList<String>(), server.asked)
+    }
+
+    // MARK: - The browser
+
+    private class Browser(val answer: (URL) -> OidcAuthOutcome) : OidcAuthenticating {
+        var opened: URL? = null
+
+        override suspend fun authenticate(loginURL: URL, callbackScheme: String): OidcAuthOutcome {
+            opened = loginURL
+            assertEquals("healthlog", callbackScheme)
+            return answer(loginURL)
+        }
+    }
+
+    private fun callback(address: String) = OidcAuthOutcome.Callback(checkNotNull(url(address)))
+
+    @Test
+    fun `signing in through the browser proves with PKCE who began`() = onMain {
+        val browser = Browser { callback("healthlog://login-callback?code=hlh_1") }
+        val container = container(keychain(server, signedIn = false), browser)
+        container.authStore.loginWithWebLogin()
+        assertNull(container.authStore.lastError)
+        assertTrue(container.authStore.phase is AuthStore.Phase.Authenticating)
+
+        val opened = checkNotNull(browser.opened)
+        assertEquals("/api/auth/native/login", opened.path)
+        val exchange = Json.parseToJsonElement(server.requests.single().body?.utf8().orEmpty()).jsonObject
+        assertEquals("hlh_1", exchange.getValue("code").jsonPrimitive.content)
+        val verifier = exchange.getValue("codeVerifier").jsonPrimitive.content
+        assertEquals(listOf("code_challenge" to OidcPKCE.s256Challenge(verifier)), opened.queryItems)
+    }
+
+    @Test
+    fun `a closed browser shows the password form and no error`() = onMain {
+        val container = container(keychain(server, signedIn = false), Browser { OidcAuthOutcome.Canceled })
+        container.authStore.loginWithWebLogin()
+        assertNull(container.authStore.lastError)
+        assertTrue(container.authStore.passwordFallbackRevealed)
+        assertFalse(container.authStore.isWorking)
+        assertEquals(emptyList<String>(), server.asked)
+    }
+
+    @Test
+    fun `an answer of the browser without a code says why`() = onMain {
+        val browser = Browser { callback("healthlog://login-callback?error=no_session") }
+        val container = container(keychain(server, signedIn = false), browser)
+        container.authStore.loginWithWebLogin()
+        assertEquals(HLError.Unknown("onboarding.webLogin.error.noSession"), container.authStore.lastError)
+        assertTrue(container.authStore.passwordFallbackRevealed)
+        assertEquals(emptyList<String>(), server.asked)
+    }
+
+    @Test
+    fun `a wrong password is no expired session`() = onMain {
+        server.answer = { Answer.refusal(401, "auth.invalid_credentials") }
+        val container = container(keychain(server, signedIn = false))
+        container.authStore.login("a@example.org", "wrong horse")
+        val error = container.authStore.lastError as HLError.Server
+        assertEquals(401, error.status)
+        assertEquals("onboarding.auth.error.invalidCredentials", error.message)
+        assertEquals(1, server.requests.size)
+    }
+
+    @Test
+    fun `a second factor is asked for and a wrong code asks again`() = onMain {
+        server.answer = {
+            when {
+                it.url.encodedPath == "/api/auth/login" ->
+                    Answer(200, """{"data":null,"error":null,"meta":{"mfaRequired":true,"mfaTicket":"ticket-1","methods":["totp","recovery","later"]}}""")
+                "123456" in it.body?.utf8().orEmpty() -> session("a")
+                else -> Answer(401, """{"data":null,"error":"Invalid code"}""")
+            }
+        }
+        val store = container(keychain(server, signedIn = false)).authStore
+        store.login("a@example.org", "correct horse")
+        assertTrue(store.mfaChallenge?.offersRecovery == true && store.mfaChallenge?.offersWebAuthn == false)
+        store.verifyMFA(MfaMethod.totp, "000000")
+        assertTrue("still asking", store.mfaChallenge != null && store.lastError != null)
+        store.verifyMFA(MfaMethod.totp, "123456")
+        assertNull(store.mfaChallenge)
+        assertTrue(store.phase is AuthStore.Phase.Authenticating)
+    }
+}

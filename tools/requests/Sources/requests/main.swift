@@ -61,6 +61,32 @@ func flow(_ name: String, signedIn: Bool = true, answers: @escaping (String, Str
     flows.append(["flow": name, "exchanges": exchanges, "said": said])
 }
 
+/// Reads the world leaves empty, answered as `docs/api/openapi.yaml` describes them. Each list holds a row nobody can read.
+let reads: (String, String) -> (Int, String)? = { _, path in
+    switch path {
+    case "/api/medications/layout": sent(#"{"version":1,"order":["mkshot-med-naproxen","mkshot-med-lisinopril"],"updatedAt":"2026-12-20T08:00:00.000Z"}"#)
+    case "/api/medications/mkshot-med-lisinopril/glp1":
+        sent(#"{"doseChanges":[{"id":"dose-1","effectiveFrom":"2026-12-01T00:00:00.000Z","doseValue":1.5,"doseUnit":"mg","note":null}],"recentIntakes":[{"takenAt":"2026-12-20T08:00:00.000Z","injectionSite":"ABDOMEN_LEFT_UPPER"},{"takenAt":null}],"inventory":{"pensRemaining":2,"dosesRemaining":7,"weeksOfSupply":7,"lowStock":false}}"#)
+    case "/api/medications/mkshot-med-lisinopril/dose-history":
+        sent(#"{"from":"2025-12-22T08:00:00.000Z","to":"2026-12-23T08:00:00.000Z","family":"daily","hasExpectedSlots":true,"rows":[{"kind":"slot","at":"2026-12-22T07:00:00.000Z","timeOfDay":"08:00","status":"taken_late","intake":{"id":"intake-1","scheduledFor":"2026-12-22T07:00:00.000Z","takenAt":"2026-12-22T09:30:00.000Z","skipped":false,"source":"WEB"}},{"kind":"ad_hoc","at":"2026-12-21T12:00:00.000Z","status":"later_word","intake":{"scheduledFor":"2026-12-21T12:00:00.000Z","takenAt":"2026-12-21T12:00:00.000Z","skipped":false}}]}"#)
+    case "/api/medications/mkshot-med-lisinopril/inventory":
+        sent(#"{"items":[{"id":"box-1","userId":"hermetic-user","medicationId":"mkshot-med-lisinopril","state":"IN_USE","unitsTotal":100,"unitsRemaining":41.5,"containerType":"BLISTER","printedExpiry":"2027-06-30T00:00:00.000Z"},{"id":"box-2","state":"ACTIVE","dosesTotal":4,"unitsRemaining":null,"containerType":"SPRAY"}],"summary":{"unitsRemaining":41.5,"unitsTotal":104,"dosesRemaining":41.5,"dosesTotal":104,"expiredUnits":0},"meta":{"total":2}}"#)
+    case "/api/medications/mkshot-med-lisinopril/courses":
+        sent(#"{"courses":[{"id":"course-1","startsOn":"2026-01-05","endsOn":"2026-02-05","endedAt":"2026-02-05T18:00:00.000Z","status":"ENDED"},{"endsOn":"2026-01-01"},{"id":"course-2","startsOn":"2026-12-01","endsOn":null,"status":"LATER_WORD"}],"canStartCourse":true}"#)
+    case "/api/insights/blood-pressure-status": sent(#"{"hasProvider":true,"text":"Your readings are steady.","cached":true,"updatedAt":"2026-12-23T04:00:00.000Z"}"#)
+    case "/api/insights/comprehensive":
+        sent(#"{"summaries":{"BLOOD_PRESSURE_SYS":{"count":47,"latest":126,"mean":123.4,"slope30":{"slope":-0.12,"direction":"DOWN","confidence":0.61},"avg30LastYear":131.5},"PULSE":{"count":"many"}}}"#)
+    case "/api/analytics/range": sent(#"{"range":"30d","windowDays":30,"delta":-3.4,"deltaPct":-2.7,"trend":"down","unit":"mmHg"}"#)
+    case "/api/insights/context":
+        sent(#"{"today":"2026-12-23","medications":[{"id":"mark-1","medicationId":"med-1","kind":"start","date":"2026-12-01","estimated":false,"name":"Lisinopril","dose":null,"href":"/medications/med-1?tab=history"},{"id":"mark-2","medicationId":"med-1","kind":"doseChange","date":"2026-12-01","estimated":false,"name":"Lisinopril","dose":"5 mg","href":"/medications/med-1"},{"id":"mark-3","medicationId":"med-1","kind":"doseChange","date":"2026-12-23","estimated":false,"name":"Lisinopril","dose":"10 mg","href":"/medications/med-1"},{"id":"mark-4","medicationId":"med-2","kind":"laterWord","date":"2026-12-10","estimated":false,"name":"Naproxen","href":"/medications/med-2"},{"id":"mark-5","medicationId":"med-2","kind":"stop","date":"2026-10-10","estimated":true,"name":"Naproxen","href":"/medications/med-2"}],"illnesses":[{"id":"illness-1","start":"2026-12-20","end":null,"label":"Cold","href":"/illness/illness-1"},{"id":"illness-2","start":"2026-11-20","end":"2026-11-25","label":"Flu","href":"//elsewhere/illness-2"}],"cyclePhases":[{"phase":"LUTEAL","start":"2026-12-05","end":"2026-12-18"}]}"#)
+    case "/api/insights/targets":
+        sent(#"{"targets":[{"type":"BLOOD_PRESSURE_SYS","label":"Systolic","current":126,"average30":123.4,"trend":"stable","unit":"mmHg","range":{"min":90,"max":130},"classification":{"category":"Normal","color":"green"},"source":"ESH","daysInRange7d":5,"daysLogged7d":6,"daysInRange30d":20,"daysLogged30d":25,"lastMetGoalAt":null,"streakDays":3,"insufficientData":false,"consistency7d":["in","near",null,"laterWord","out","in","in"],"direction":{"direction":"up-bad","basis":"laterWord"},"trendSentiment":"neutral"}],"pageSummary":{"targetsMetThisWeek":1,"totalTargets":1,"streakHighlight":null},"bpDiastolic":{"current":80,"average30":79.5,"range":{"min":60,"max":85}},"profile":{"heightCm":177.8,"age":40,"gender":null,"glucoseUnit":"mg/dL"}}"#)
+    case "/api/sync/state":
+        sent(#"{"userId":"hermetic-user","timezone":"Europe/Berlin","lastSyncedAt":null,"serverNow":"2026-12-23T08:00:00.000Z","measurements":{"lastUpdatedAt":"2026-12-23T07:00:00.000Z","liveCount":47,"tombstonedCount":0},"medications":{"lastUpdatedAt":"2026-12-22T09:30:00.000Z"},"intakes":{"lastUpdatedAt":"later","liveCount":3}}"#)
+    default: nil
+    }
+}
+
 func medicationFlows() async {
     let writes: (String, String) -> (Int, String)? = { method, path in
         switch (method, path) {
@@ -72,25 +98,31 @@ func medicationFlows() async {
         default: nil
         }
     }
-    await flow("medications.list") { w in
+    await flow("medications.list", answers: reads) { w in
         let repo = MedicationsRepository(api: w.api, outbox: w.outbox)
         for row in try await repo.list() { say(row.id, row.name, row.dose, row.active, row.tracksIntake, row.schedule.entries.count) }
         for row in try await repo.todayIntakes() { say(row.id, row.medicationId, row.status.rawValue, wire(row.scheduledAt), wire(row.takenAt)) }
         // The world answers the heatmap with today's rows, which is a refusal here as in the app.
         _ = try? await repo.compliance(days: CacheKey.complianceWindowDays)
-        _ = try? await repo.listLayout()
+        let layout = try await repo.listLayout()
+        say(layout.version, layout.order.joined(separator: ","), layout.updatedAt ?? "-")
         for row in await (try? repo.complianceSummary()) ?? [] { say(row.medicationId, row.compliance7.rate, row.compliance30.rate) }
     }
-    await flow("medications.detail") { w in
+    await flow("medications.detail", answers: reads) { w in
         let repo = MedicationsRepository(api: w.api, outbox: w.outbox)
         let id = try await repo.list()[0].id
-        _ = try? await repo.glp1Details(medicationID: id)
+        let glp1 = try await repo.glp1Details(medicationID: id)
+        say(glp1.doseChanges[0].doseValue, glp1.doseChanges[0].doseUnit, wire(glp1.doseChanges[0].effectiveFrom), glp1.recentIntakes.count, glp1.inventory?.pensRemaining ?? 0)
         for row in try await repo.intakeHistory(medicationID: id, limit: 30, offset: 0).events { say(row.id, row.skipped, wire(row.scheduledFor), wire(row.takenAt)) }
         let adherence = try await repo.compliance(medicationID: id)
         say(adherence.isApplicable, adherence.compliance7.rate, adherence.compliance30.rate)
-        _ = try? await repo.doseHistory(medicationID: id, now: now)
-        _ = try? await MedicationTherapyLogRepository(api: w.api, outbox: w.outbox).inventoryList(medicationID: id)
-        _ = try? await repo.courses(medicationID: id)
+        for row in try await repo.doseHistory(medicationID: id, now: now).rows { say(row.id, row.kind, wire(row.at), row.status?.rawValue ?? "-", wire(row.intake?.takenAt)) }
+        let boxes = try await MedicationTherapyLogRepository(api: w.api, outbox: w.outbox).inventoryList(medicationID: id)
+        for box in boxes.items { say(box.id, box.state, box.unitsTotal ?? -1, box.unitsRemaining ?? -1, box.containerType?.rawValue ?? "-", wire(box.printedExpiry)) }
+        say(boxes.summary?.dosesRemaining ?? -1, boxes.meta.total)
+        let courses = try await repo.courses(medicationID: id)
+        for course in courses.courses { say(course.id, course.startsOn, course.endsOn ?? "-", wire(course.endedAt), course.status?.rawValue ?? "-") }
+        say(courses.canStartCourse)
         _ = try? await repo.medication(id: id)
     }
     await flow("intake.take", answers: writes) { w in
@@ -142,32 +174,52 @@ func medicationFlows() async {
     }
 }
 
+func sayMarks(_ marks: ChartContextMarks?) {
+    guard let marks else { return say("no marks") }
+    for line in marks.lines { say("line", line.id, wire(line.at)) }
+    for area in marks.areas { say("area", area.id, wire(area.range.lowerBound), wire(area.range.upperBound)) }
+    for phase in marks.phases { say("phase", phase.id, phase.phase.rawValue, wire(phase.range.lowerBound), wire(phase.range.upperBound)) }
+    say("cycle", marks.hasCycle)
+    for group in marks.groups(plotWidth: 320, minimumGap: 44) { say("group", group.id, (group.position * 1000).rounded()) }
+    for anchor in marks.anchors { say("link", ChartContextWording.link(for: anchor.entry)?.recordID ?? "-", ChartContextWording.day(anchor.entry)) }
+}
+
 func bloodPressureFlow() async {
-    await flow("bloodPressure.chart") { w in
+    await flow("bloodPressure.chart", answers: reads) { w in
         let measurements = MeasurementsRepository(api: w.api, outbox: w.outbox)
         let insights = MetricInsightsRepository(api: w.api)
         for point in try await measurements.series(kind: .bloodPressure, days: 30).points { say(point.id, wire(point.at), point.value, point.secondary ?? 0) }
         for row in try await measurements.recent(kind: .bloodPressure, limit: 400) { say(row.kind.rawValue, wire(row.recordedAt), row.value.primaryComponent, row.source.rawValue) }
-        _ = try? await insights.fetch(metric: .bloodPressure, locale: "en")
-        _ = try? await insights.summary(metric: .bloodPressure)
-        _ = await insights.rangeTrend(metric: .bloodPressure, windowDays: 30)
+        let status = try await insights.fetch(metric: .bloodPressure, locale: "en")
+        say(status?.text ?? "-", status?.hasProvider ?? false, status?.cached ?? false, wire(status?.updatedAt))
+        let summary = try await insights.summary(metric: .bloodPressure)
+        say(summary?.count ?? 0, summary?.mean ?? 0, summary?.slope30?.slope ?? 0, summary?.slope30?.direction?.rawValue ?? "-", summary?.avg30LastYear ?? 0)
+        let trend = await insights.rangeTrend(metric: .bloodPressure, windowDays: 30)
+        say(trend?.trend.rawValue ?? "-", trend?.delta ?? 0, trend?.deltaPct ?? 0, trend?.unit ?? "-")
         for part in try await BloodPressureTimeOfDayRepository(api: w.api).fetch(days: 30).parts { say(part.part.rawValue, part.startHour, part.endHour, part.readingCount, part.systolic ?? 0, part.diastolic ?? 0) }
         _ = try? await measurements.bloodPressureDailySeries(part: .morning, from: slot, to: now)
-        _ = try? await ChartContextRepository(api: w.api).fetch()
-        _ = try? await InsightsTargetsRepository(api: w.api).fetch()
+        let context = try await ChartContextRepository(api: w.api).fetch()
+        for days in [30, 365] { sayMarks(ChartContextLayout.resolve(context, window: now.addingTimeInterval(-Double(days) * 86400) ... now, rangeDays: days, showCycle: true, timeZone: TimeZone(identifier: "Europe/Berlin")!)) }
+        let targets = try await InsightsTargetsRepository(api: w.api).fetch()
+        for target in targets.targets {
+            say(target.type, target.current ?? 0, target.average30 ?? 0, target.trend?.rawValue ?? "-", target.range?.min ?? 0, target.range?.max ?? 0, target.daysInRange7d)
+            say(target.consistency7d.map { $0?.rawValue ?? "-" }.joined(separator: ","), target.direction?.direction.rawValue ?? "-", target.direction?.basis.rawValue ?? "-", target.trendSentiment?.rawValue ?? "-")
+        }
+        say(targets.bpDiastolic?.average30 ?? 0, targets.pageSummary.totalTargets, targets.profile?.heightCm ?? 0)
         say(await (try? measurements.availableKinds())?.map(\.rawValue).sorted().joined(separator: ",") ?? "")
     }
 }
 
 func accountFlows() async {
-    await flow("account.profile") { w in
+    await flow("account.profile", answers: reads) { w in
         let settings = SettingsRepository(api: w.api)
         let profile = try await settings.profile()
         say(profile.username ?? "", profile.displayName ?? "", profile.timezone ?? "", profile.heightCm ?? 0)
         let prefs = try await settings.authMeServerPrefs()
         say(prefs.unitPreference ?? "", prefs.glucoseUnit ?? "", prefs.timezone ?? "")
         say(try await w.api.fetchServerVersion().version)
-        _ = try? await SyncStateRepository(api: w.api).handshake()
+        let state = try await SyncStateRepository(api: w.api).handshake()
+        say(state.userId, state.timezone, wire(state.lastSyncedAt), wire(state.serverNow), state.measurements.liveCount, wire(state.medications?.lastUpdatedAt), wire(state.intakes?.lastUpdatedAt), state.intakes?.liveCount ?? -1)
     }
     await flow("account.signOut") { w in try await w.auth.logout() }
 }

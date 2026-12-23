@@ -21,7 +21,7 @@
           "deliveryForm" : "ORAL",
           "dose" : "10 mg",
           "id" : "mkshot-med-lisinopril",
-          "lastTakenAt" : "2026-12-22T07:05:00Z",
+          "lastTakenAt" : "2026-12-23T07:05:00Z",
           "name" : "Lisinopril",
           "notificationsEnabled" : true,
           "runwayDays" : 28,
@@ -35,7 +35,7 @@
             }
           ],
           "stockDosesRemaining" : 28,
-          "todayEventCount" : 0
+          "todayEventCount" : 1
         },
         {
           "active" : true,
@@ -43,7 +43,7 @@
           "deliveryForm" : "ORAL",
           "dose" : "250 mg",
           "id" : "mkshot-med-naproxen",
-          "lastTakenAt" : "2026-12-22T19:05:00Z",
+          "lastTakenAt" : "2026-12-23T07:05:00Z",
           "name" : "Naproxen",
           "notificationsEnabled" : true,
           "runwayDays" : 21,
@@ -58,7 +58,7 @@
             }
           ],
           "stockDosesRemaining" : 42,
-          "todayEventCount" : 0
+          "todayEventCount" : 1
         },
         {
           "active" : true,
@@ -121,9 +121,35 @@
       "query" : [
 
       ],
-      "response" : [
-
-      ],
+      "response" : {
+        "data" : {
+          "doseChanges" : [
+            {
+              "doseUnit" : "mg",
+              "doseValue" : 1.5,
+              "effectiveFrom" : "2026-12-01T00:00:00.000Z",
+              "id" : "dose-1",
+              "note" : null
+            }
+          ],
+          "inventory" : {
+            "dosesRemaining" : 7,
+            "lowStock" : false,
+            "pensRemaining" : 2,
+            "weeksOfSupply" : 7
+          },
+          "recentIntakes" : [
+            {
+              "injectionSite" : "ABDOMEN_LEFT_UPPER",
+              "takenAt" : "2026-12-20T08:00:00.000Z"
+            },
+            {
+              "takenAt" : null
+            }
+          ]
+        },
+        "error" : null
+      },
       "status" : 200
     },
     {
@@ -160,201 +186,208 @@
           {
             "id" : "area-intake-mkshot-med-lisinopril-0",
             "injectionSite" : null,
+            "scheduledFor" : "2026-12-23T07:00:00Z",
+            "skipped" : false,
+            "takenAt" : "2026-12-23T07:05:00Z"
+          },
+          {
+            "id" : "area-intake-mkshot-med-lisinopril-1",
+            "injectionSite" : null,
             "scheduledFor" : "2026-12-22T07:00:00Z",
             "skipped" : false,
             "takenAt" : "2026-12-22T07:05:00Z"
           },
           {
-            "id" : "area-intake-mkshot-med-lisinopril-1",
+            "id" : "area-intake-mkshot-med-lisinopril-2",
             "injectionSite" : null,
             "scheduledFor" : "2026-12-21T07:00:00Z",
             "skipped" : false,
             "takenAt" : "2026-12-21T07:05:00Z"
           },
           {
-            "id" : "area-intake-mkshot-med-lisinopril-2",
+            "id" : "area-intake-mkshot-med-lisinopril-3",
             "injectionSite" : null,
             "scheduledFor" : "2026-12-20T07:00:00Z",
             "skipped" : false,
             "takenAt" : "2026-12-20T07:05:00Z"
           },
           {
-            "id" : "area-intake-mkshot-med-lisinopril-3",
+            "id" : "area-intake-mkshot-med-lisinopril-4",
             "injectionSite" : null,
             "scheduledFor" : "2026-12-19T07:00:00Z",
             "skipped" : false,
             "takenAt" : "2026-12-19T07:05:00Z"
           },
           {
-            "id" : "area-intake-mkshot-med-lisinopril-4",
+            "id" : "area-intake-mkshot-med-lisinopril-5",
             "injectionSite" : null,
             "scheduledFor" : "2026-12-18T07:00:00Z",
             "skipped" : false,
             "takenAt" : "2026-12-18T07:05:00Z"
           },
           {
-            "id" : "area-intake-mkshot-med-lisinopril-5",
+            "id" : "area-intake-mkshot-med-lisinopril-6",
             "injectionSite" : null,
             "scheduledFor" : "2026-12-17T07:00:00Z",
             "skipped" : false,
             "takenAt" : "2026-12-17T07:05:00Z"
           },
           {
-            "id" : "area-intake-mkshot-med-lisinopril-6",
+            "id" : "area-intake-mkshot-med-lisinopril-7",
             "injectionSite" : null,
             "scheduledFor" : "2026-12-16T07:00:00Z",
             "skipped" : false,
             "takenAt" : "2026-12-16T07:05:00Z"
           },
           {
-            "id" : "area-intake-mkshot-med-lisinopril-7",
+            "id" : "area-intake-mkshot-med-lisinopril-8",
             "injectionSite" : null,
             "scheduledFor" : "2026-12-15T07:00:00Z",
             "skipped" : false,
             "takenAt" : "2026-12-15T07:05:00Z"
           },
           {
-            "id" : "area-intake-mkshot-med-lisinopril-8",
+            "id" : "area-intake-mkshot-med-lisinopril-9",
             "injectionSite" : null,
             "scheduledFor" : "2026-12-14T07:00:00Z",
             "skipped" : false,
             "takenAt" : "2026-12-14T07:05:00Z"
           },
           {
-            "id" : "area-intake-mkshot-med-lisinopril-9",
+            "id" : "area-intake-mkshot-med-lisinopril-10",
             "injectionSite" : null,
             "scheduledFor" : "2026-12-13T07:00:00Z",
             "skipped" : false,
             "takenAt" : "2026-12-13T07:05:00Z"
           },
           {
-            "id" : "area-intake-mkshot-med-lisinopril-10",
+            "id" : "area-intake-mkshot-med-lisinopril-11",
             "injectionSite" : null,
             "scheduledFor" : "2026-12-12T07:00:00Z",
             "skipped" : false,
             "takenAt" : "2026-12-12T07:05:00Z"
           },
           {
-            "id" : "area-intake-mkshot-med-lisinopril-11",
+            "id" : "area-intake-mkshot-med-lisinopril-12",
             "injectionSite" : null,
             "scheduledFor" : "2026-12-11T07:00:00Z",
             "skipped" : true,
             "takenAt" : null
           },
           {
-            "id" : "area-intake-mkshot-med-lisinopril-12",
+            "id" : "area-intake-mkshot-med-lisinopril-13",
             "injectionSite" : null,
             "scheduledFor" : "2026-12-10T07:00:00Z",
             "skipped" : false,
             "takenAt" : "2026-12-10T07:05:00Z"
           },
           {
-            "id" : "area-intake-mkshot-med-lisinopril-13",
+            "id" : "area-intake-mkshot-med-lisinopril-14",
             "injectionSite" : null,
             "scheduledFor" : "2026-12-09T07:00:00Z",
             "skipped" : false,
             "takenAt" : "2026-12-09T07:05:00Z"
           },
           {
-            "id" : "area-intake-mkshot-med-lisinopril-14",
+            "id" : "area-intake-mkshot-med-lisinopril-15",
             "injectionSite" : null,
             "scheduledFor" : "2026-12-08T07:00:00Z",
             "skipped" : false,
             "takenAt" : "2026-12-08T07:05:00Z"
           },
           {
-            "id" : "area-intake-mkshot-med-lisinopril-15",
+            "id" : "area-intake-mkshot-med-lisinopril-16",
             "injectionSite" : null,
             "scheduledFor" : "2026-12-07T07:00:00Z",
             "skipped" : false,
             "takenAt" : "2026-12-07T07:05:00Z"
           },
           {
-            "id" : "area-intake-mkshot-med-lisinopril-16",
+            "id" : "area-intake-mkshot-med-lisinopril-17",
             "injectionSite" : null,
             "scheduledFor" : "2026-12-06T07:00:00Z",
             "skipped" : false,
             "takenAt" : "2026-12-06T07:05:00Z"
           },
           {
-            "id" : "area-intake-mkshot-med-lisinopril-17",
+            "id" : "area-intake-mkshot-med-lisinopril-18",
             "injectionSite" : null,
             "scheduledFor" : "2026-12-05T07:00:00Z",
             "skipped" : false,
             "takenAt" : "2026-12-05T07:05:00Z"
           },
           {
-            "id" : "area-intake-mkshot-med-lisinopril-18",
+            "id" : "area-intake-mkshot-med-lisinopril-19",
             "injectionSite" : null,
             "scheduledFor" : "2026-12-04T07:00:00Z",
             "skipped" : false,
             "takenAt" : "2026-12-04T07:05:00Z"
           },
           {
-            "id" : "area-intake-mkshot-med-lisinopril-19",
+            "id" : "area-intake-mkshot-med-lisinopril-20",
             "injectionSite" : null,
             "scheduledFor" : "2026-12-03T07:00:00Z",
             "skipped" : false,
             "takenAt" : "2026-12-03T07:05:00Z"
           },
           {
-            "id" : "area-intake-mkshot-med-lisinopril-20",
+            "id" : "area-intake-mkshot-med-lisinopril-21",
             "injectionSite" : null,
             "scheduledFor" : "2026-12-02T07:00:00Z",
             "skipped" : false,
             "takenAt" : "2026-12-02T07:05:00Z"
           },
           {
-            "id" : "area-intake-mkshot-med-lisinopril-21",
+            "id" : "area-intake-mkshot-med-lisinopril-22",
             "injectionSite" : null,
             "scheduledFor" : "2026-12-01T07:00:00Z",
             "skipped" : false,
             "takenAt" : "2026-12-01T07:05:00Z"
           },
           {
-            "id" : "area-intake-mkshot-med-lisinopril-22",
+            "id" : "area-intake-mkshot-med-lisinopril-23",
             "injectionSite" : null,
             "scheduledFor" : "2026-11-30T07:00:00Z",
             "skipped" : false,
             "takenAt" : "2026-11-30T07:05:00Z"
           },
           {
-            "id" : "area-intake-mkshot-med-lisinopril-23",
+            "id" : "area-intake-mkshot-med-lisinopril-24",
             "injectionSite" : null,
             "scheduledFor" : "2026-11-29T07:00:00Z",
             "skipped" : false,
             "takenAt" : "2026-11-29T07:05:00Z"
           },
           {
-            "id" : "area-intake-mkshot-med-lisinopril-24",
+            "id" : "area-intake-mkshot-med-lisinopril-25",
             "injectionSite" : null,
             "scheduledFor" : "2026-11-28T07:00:00Z",
             "skipped" : false,
             "takenAt" : "2026-11-28T07:05:00Z"
           },
           {
-            "id" : "area-intake-mkshot-med-lisinopril-25",
+            "id" : "area-intake-mkshot-med-lisinopril-26",
             "injectionSite" : null,
             "scheduledFor" : "2026-11-27T07:00:00Z",
             "skipped" : false,
             "takenAt" : "2026-11-27T07:05:00Z"
           },
           {
-            "id" : "area-intake-mkshot-med-lisinopril-26",
+            "id" : "area-intake-mkshot-med-lisinopril-27",
             "injectionSite" : null,
             "scheduledFor" : "2026-11-26T07:00:00Z",
             "skipped" : false,
             "takenAt" : "2026-11-26T07:05:00Z"
           },
           {
-            "id" : "area-intake-mkshot-med-lisinopril-27",
+            "id" : "area-intake-mkshot-med-lisinopril-28",
             "injectionSite" : null,
             "scheduledFor" : "2026-11-25T07:00:00Z",
             "skipped" : false,
             "takenAt" : "2026-11-25T07:05:00Z"
           },
           {
-            "id" : "area-intake-mkshot-med-lisinopril-28",
+            "id" : "area-intake-mkshot-med-lisinopril-29",
             "injectionSite" : null,
             "scheduledFor" : "2026-11-24T07:00:00Z",
             "skipped" : false,
@@ -364,7 +397,7 @@
         "meta" : {
           "limit" : 30,
           "offset" : 0,
-          "total" : 29
+          "total" : 30
         }
       },
       "status" : 200
@@ -389,31 +422,31 @@
           "missed" : 0,
           "rate" : 100,
           "skipped" : 0,
-          "streak" : 11,
-          "taken" : 6,
-          "totalExpected" : 6
+          "streak" : 12,
+          "taken" : 7,
+          "totalExpected" : 7
         },
         "compliance30" : {
           "missed" : 0,
           "rate" : 100,
           "skipped" : 1,
-          "streak" : 11,
-          "taken" : 28,
-          "totalExpected" : 29
+          "streak" : 12,
+          "taken" : 29,
+          "totalExpected" : 30
         },
         "complianceDisplay" : {
           "long" : {
-            "expected" : 28,
+            "expected" : 29,
             "missed" : 0,
             "rate" : 100,
-            "taken" : 28
+            "taken" : 29
           },
           "longDays" : 30,
           "short" : {
-            "expected" : 6,
+            "expected" : 7,
             "missed" : 0,
             "rate" : 100,
-            "taken" : 6
+            "taken" : 7
           },
           "shortDays" : 7
         },
@@ -444,9 +477,40 @@
           "2026-12-23T08:00:00Z"
         ]
       ],
-      "response" : [
-
-      ],
+      "response" : {
+        "data" : {
+          "family" : "daily",
+          "from" : "2025-12-22T08:00:00.000Z",
+          "hasExpectedSlots" : true,
+          "rows" : [
+            {
+              "at" : "2026-12-22T07:00:00.000Z",
+              "intake" : {
+                "id" : "intake-1",
+                "scheduledFor" : "2026-12-22T07:00:00.000Z",
+                "skipped" : false,
+                "source" : "WEB",
+                "takenAt" : "2026-12-22T09:30:00.000Z"
+              },
+              "kind" : "slot",
+              "status" : "taken_late",
+              "timeOfDay" : "08:00"
+            },
+            {
+              "at" : "2026-12-21T12:00:00.000Z",
+              "intake" : {
+                "scheduledFor" : "2026-12-21T12:00:00.000Z",
+                "skipped" : false,
+                "takenAt" : "2026-12-21T12:00:00.000Z"
+              },
+              "kind" : "ad_hoc",
+              "status" : "later_word"
+            }
+          ],
+          "to" : "2026-12-23T08:00:00.000Z"
+        },
+        "error" : null
+      },
       "status" : 200
     },
     {
@@ -466,12 +530,34 @@
       "response" : {
         "data" : {
           "items" : [
-
+            {
+              "containerType" : "BLISTER",
+              "id" : "box-1",
+              "medicationId" : "mkshot-med-lisinopril",
+              "printedExpiry" : "2027-06-30T00:00:00.000Z",
+              "state" : "IN_USE",
+              "unitsRemaining" : 41.5,
+              "unitsTotal" : 100,
+              "userId" : "hermetic-user"
+            },
+            {
+              "containerType" : "SPRAY",
+              "dosesTotal" : 4,
+              "id" : "box-2",
+              "state" : "ACTIVE",
+              "unitsRemaining" : null
+            }
           ],
           "meta" : {
-            "total" : 0
+            "total" : 2
           },
-          "summary" : null
+          "summary" : {
+            "dosesRemaining" : 41.5,
+            "dosesTotal" : 104,
+            "expiredUnits" : 0,
+            "unitsRemaining" : 41.5,
+            "unitsTotal" : 104
+          }
         },
         "error" : null
       },
@@ -491,9 +577,30 @@
       "query" : [
 
       ],
-      "response" : [
-
-      ],
+      "response" : {
+        "data" : {
+          "canStartCourse" : true,
+          "courses" : [
+            {
+              "endedAt" : "2026-02-05T18:00:00.000Z",
+              "endsOn" : "2026-02-05",
+              "id" : "course-1",
+              "startsOn" : "2026-01-05",
+              "status" : "ENDED"
+            },
+            {
+              "endsOn" : "2026-01-01"
+            },
+            {
+              "endsOn" : null,
+              "id" : "course-2",
+              "startsOn" : "2026-12-01",
+              "status" : "LATER_WORD"
+            }
+          ]
+        },
+        "error" : null
+      },
       "status" : 200
     },
     {
@@ -516,7 +623,7 @@
         "deliveryForm" : "ORAL",
         "dose" : "10 mg",
         "id" : "mkshot-med-lisinopril",
-        "lastTakenAt" : "2026-12-22T07:05:00Z",
+        "lastTakenAt" : "2026-12-23T07:05:00Z",
         "name" : "Lisinopril",
         "notificationsEnabled" : true,
         "runwayDays" : 28,
@@ -530,42 +637,52 @@
           }
         ],
         "stockDosesRemaining" : 28,
-        "todayEventCount" : 0
+        "todayEventCount" : 1
       },
       "status" : 200
     }
   ],
   "flow" : "medications.detail",
   "said" : [
-    "area-intake-mkshot-med-lisinopril-0|false|2026-12-22T07:00:00Z|2026-12-22T07:05:00Z",
-    "area-intake-mkshot-med-lisinopril-1|false|2026-12-21T07:00:00Z|2026-12-21T07:05:00Z",
-    "area-intake-mkshot-med-lisinopril-2|false|2026-12-20T07:00:00Z|2026-12-20T07:05:00Z",
-    "area-intake-mkshot-med-lisinopril-3|false|2026-12-19T07:00:00Z|2026-12-19T07:05:00Z",
-    "area-intake-mkshot-med-lisinopril-4|false|2026-12-18T07:00:00Z|2026-12-18T07:05:00Z",
-    "area-intake-mkshot-med-lisinopril-5|false|2026-12-17T07:00:00Z|2026-12-17T07:05:00Z",
-    "area-intake-mkshot-med-lisinopril-6|false|2026-12-16T07:00:00Z|2026-12-16T07:05:00Z",
-    "area-intake-mkshot-med-lisinopril-7|false|2026-12-15T07:00:00Z|2026-12-15T07:05:00Z",
-    "area-intake-mkshot-med-lisinopril-8|false|2026-12-14T07:00:00Z|2026-12-14T07:05:00Z",
-    "area-intake-mkshot-med-lisinopril-9|false|2026-12-13T07:00:00Z|2026-12-13T07:05:00Z",
-    "area-intake-mkshot-med-lisinopril-10|false|2026-12-12T07:00:00Z|2026-12-12T07:05:00Z",
-    "area-intake-mkshot-med-lisinopril-11|true|2026-12-11T07:00:00Z|-",
-    "area-intake-mkshot-med-lisinopril-12|false|2026-12-10T07:00:00Z|2026-12-10T07:05:00Z",
-    "area-intake-mkshot-med-lisinopril-13|false|2026-12-09T07:00:00Z|2026-12-09T07:05:00Z",
-    "area-intake-mkshot-med-lisinopril-14|false|2026-12-08T07:00:00Z|2026-12-08T07:05:00Z",
-    "area-intake-mkshot-med-lisinopril-15|false|2026-12-07T07:00:00Z|2026-12-07T07:05:00Z",
-    "area-intake-mkshot-med-lisinopril-16|false|2026-12-06T07:00:00Z|2026-12-06T07:05:00Z",
-    "area-intake-mkshot-med-lisinopril-17|false|2026-12-05T07:00:00Z|2026-12-05T07:05:00Z",
-    "area-intake-mkshot-med-lisinopril-18|false|2026-12-04T07:00:00Z|2026-12-04T07:05:00Z",
-    "area-intake-mkshot-med-lisinopril-19|false|2026-12-03T07:00:00Z|2026-12-03T07:05:00Z",
-    "area-intake-mkshot-med-lisinopril-20|false|2026-12-02T07:00:00Z|2026-12-02T07:05:00Z",
-    "area-intake-mkshot-med-lisinopril-21|false|2026-12-01T07:00:00Z|2026-12-01T07:05:00Z",
-    "area-intake-mkshot-med-lisinopril-22|false|2026-11-30T07:00:00Z|2026-11-30T07:05:00Z",
-    "area-intake-mkshot-med-lisinopril-23|false|2026-11-29T07:00:00Z|2026-11-29T07:05:00Z",
-    "area-intake-mkshot-med-lisinopril-24|false|2026-11-28T07:00:00Z|2026-11-28T07:05:00Z",
-    "area-intake-mkshot-med-lisinopril-25|false|2026-11-27T07:00:00Z|2026-11-27T07:05:00Z",
-    "area-intake-mkshot-med-lisinopril-26|false|2026-11-26T07:00:00Z|2026-11-26T07:05:00Z",
-    "area-intake-mkshot-med-lisinopril-27|false|2026-11-25T07:00:00Z|2026-11-25T07:05:00Z",
-    "area-intake-mkshot-med-lisinopril-28|false|2026-11-24T07:00:00Z|2026-11-24T07:05:00Z",
-    "true|100|100"
+    "1.5|mg|2026-12-01T00:00:00Z|2|2",
+    "area-intake-mkshot-med-lisinopril-0|false|2026-12-23T07:00:00Z|2026-12-23T07:05:00Z",
+    "area-intake-mkshot-med-lisinopril-1|false|2026-12-22T07:00:00Z|2026-12-22T07:05:00Z",
+    "area-intake-mkshot-med-lisinopril-2|false|2026-12-21T07:00:00Z|2026-12-21T07:05:00Z",
+    "area-intake-mkshot-med-lisinopril-3|false|2026-12-20T07:00:00Z|2026-12-20T07:05:00Z",
+    "area-intake-mkshot-med-lisinopril-4|false|2026-12-19T07:00:00Z|2026-12-19T07:05:00Z",
+    "area-intake-mkshot-med-lisinopril-5|false|2026-12-18T07:00:00Z|2026-12-18T07:05:00Z",
+    "area-intake-mkshot-med-lisinopril-6|false|2026-12-17T07:00:00Z|2026-12-17T07:05:00Z",
+    "area-intake-mkshot-med-lisinopril-7|false|2026-12-16T07:00:00Z|2026-12-16T07:05:00Z",
+    "area-intake-mkshot-med-lisinopril-8|false|2026-12-15T07:00:00Z|2026-12-15T07:05:00Z",
+    "area-intake-mkshot-med-lisinopril-9|false|2026-12-14T07:00:00Z|2026-12-14T07:05:00Z",
+    "area-intake-mkshot-med-lisinopril-10|false|2026-12-13T07:00:00Z|2026-12-13T07:05:00Z",
+    "area-intake-mkshot-med-lisinopril-11|false|2026-12-12T07:00:00Z|2026-12-12T07:05:00Z",
+    "area-intake-mkshot-med-lisinopril-12|true|2026-12-11T07:00:00Z|-",
+    "area-intake-mkshot-med-lisinopril-13|false|2026-12-10T07:00:00Z|2026-12-10T07:05:00Z",
+    "area-intake-mkshot-med-lisinopril-14|false|2026-12-09T07:00:00Z|2026-12-09T07:05:00Z",
+    "area-intake-mkshot-med-lisinopril-15|false|2026-12-08T07:00:00Z|2026-12-08T07:05:00Z",
+    "area-intake-mkshot-med-lisinopril-16|false|2026-12-07T07:00:00Z|2026-12-07T07:05:00Z",
+    "area-intake-mkshot-med-lisinopril-17|false|2026-12-06T07:00:00Z|2026-12-06T07:05:00Z",
+    "area-intake-mkshot-med-lisinopril-18|false|2026-12-05T07:00:00Z|2026-12-05T07:05:00Z",
+    "area-intake-mkshot-med-lisinopril-19|false|2026-12-04T07:00:00Z|2026-12-04T07:05:00Z",
+    "area-intake-mkshot-med-lisinopril-20|false|2026-12-03T07:00:00Z|2026-12-03T07:05:00Z",
+    "area-intake-mkshot-med-lisinopril-21|false|2026-12-02T07:00:00Z|2026-12-02T07:05:00Z",
+    "area-intake-mkshot-med-lisinopril-22|false|2026-12-01T07:00:00Z|2026-12-01T07:05:00Z",
+    "area-intake-mkshot-med-lisinopril-23|false|2026-11-30T07:00:00Z|2026-11-30T07:05:00Z",
+    "area-intake-mkshot-med-lisinopril-24|false|2026-11-29T07:00:00Z|2026-11-29T07:05:00Z",
+    "area-intake-mkshot-med-lisinopril-25|false|2026-11-28T07:00:00Z|2026-11-28T07:05:00Z",
+    "area-intake-mkshot-med-lisinopril-26|false|2026-11-27T07:00:00Z|2026-11-27T07:05:00Z",
+    "area-intake-mkshot-med-lisinopril-27|false|2026-11-26T07:00:00Z|2026-11-26T07:05:00Z",
+    "area-intake-mkshot-med-lisinopril-28|false|2026-11-25T07:00:00Z|2026-11-25T07:05:00Z",
+    "area-intake-mkshot-med-lisinopril-29|false|2026-11-24T07:00:00Z|2026-11-24T07:05:00Z",
+    "true|100|100",
+    "intake-1|slot|2026-12-22T07:00:00Z|taken_late|2026-12-22T09:30:00Z",
+    "slot-1797854400.0-|ad_hoc|2026-12-21T12:00:00Z|-|2026-12-21T12:00:00Z",
+    "box-1|IN_USE|100.0|41.5|BLISTER|2027-06-30T00:00:00Z",
+    "box-2|ACTIVE|4.0|-1.0|__UNKNOWN__|-",
+    "41.5|2",
+    "course-1|2026-01-05|2026-02-05|2026-02-05T18:00:00Z|ENDED",
+    "course-2|2026-12-01|-|-|-",
+    "true"
   ]
 }

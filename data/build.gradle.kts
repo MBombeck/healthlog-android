@@ -19,5 +19,4 @@ dependencies {
 
     testImplementation(project(":testing"))
     testImplementation(libs.okhttp.mockwebserver)
-    kspTest(libs.room.compiler)
 }

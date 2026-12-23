@@ -7,6 +7,7 @@
 archivebox | inventory_2
 arrow.clockwise | refresh
 arrow.clockwise.circle | change_circle
+arrow.counterclockwise | replay
 arrow.down | arrow_downward
 arrow.forward | arrow_forward
 arrow.right | arrow_forward
@@ -15,14 +16,19 @@ arrow.up | arrow_upward
 arrow.up.left.and.arrow.down.right | open_in_full
 arrow.up.right | arrow_outward
 arrow.uturn.backward.circle | undo
+arrow.uturn.backward.circle.fill | undo | fill
 arrowtriangle.down.fill | arrow_drop_down | fill
 arrowtriangle.up.fill | arrow_drop_up | fill
 bandage | healing
 bell | notifications
 bell.badge.fill | notifications_unread | fill
+bell.fill | notifications | fill
+bolt.circle | offline_bolt
 book | menu_book
 books.vertical | newsstand
+brain.head.profile | psychology
 calendar | calendar_month
+calendar.day.timeline.left | view_timeline
 camera.viewfinder | center_focus_weak
 chart.bar.xaxis | bar_chart
 checklist | checklist
@@ -47,9 +53,12 @@ circle.slash | block
 clock | schedule
 clock.arrow.circlepath | history
 clock.badge.exclamationmark | running_with_errors
+cloud.sun | partly_cloudy_day
+cross.case.fill | medical_services | fill
 diamond.fill | own:rhombus | fill
 doc.on.doc | content_copy
 doc.text | description
+doc.text.magnifyingglass | find_in_page
 drop.fill | water_drop | fill
 ellipsis | more_horiz
 envelope.badge.person.crop.fill | contact_mail | fill
@@ -73,6 +82,7 @@ figure.walk.motion | directions_walk
 flag.checkered | sports_score
 flame.fill | local_fire_department | fill
 forward.end | skip_next
+function | function
 gearshape | settings
 globe | language
 hand.raised | front_hand
@@ -83,11 +93,18 @@ heart.circle.fill | favorite | fill
 heart.fill | favorite | fill
 heart.text.square | monitor_heart
 heart.text.square.fill | monitor_heart | fill
+house | home
+house.fill | home | fill
 humidity.fill | humidity_mid | fill
 info.circle | info
+info.circle.fill | info | fill
 iphone | mobile
+key.fill | key | fill
+leaf | eco
 line.3.horizontal.decrease | filter_list
 line.3.horizontal.decrease.circle | filter_list
+link.circle.fill | link | fill
+list.bullet.rectangle | list_alt
 lock.shield.fill | shield_lock | fill
 lungs | pulmonology
 lungs.fill | pulmonology | fill
@@ -97,6 +114,7 @@ moon.fill | dark_mode | fill
 moon.zzz | bedtime
 moon.zzz.fill | bedtime | fill
 note.text | sticky_note_2
+paintpalette.fill | palette | fill
 pause.fill | pause | fill
 pencil | edit
 pencil.tip | ink_pen
@@ -104,6 +122,7 @@ person.badge.key.fill | passkey | fill
 person.crop.circle | account_circle
 person.crop.circle.badge.plus | person_add
 person.crop.circle.fill | account_circle | fill
+person.text.rectangle | id_card
 pills | pill
 pills.circle | pill
 pills.fill | pill | fill
@@ -111,7 +130,12 @@ pin | keep
 pin.slash | keep_off
 play.fill | play_arrow | fill
 plus | add
+plus.circle | add_circle
+plus.circle.fill | add_circle | fill
+powerplug.fill | power | fill
 questionmark.circle | help
+rectangle.portrait.and.arrow.right | logout
+rosette | award_star
 ruler | straighten
 scalemass | weight
 scalemass.fill | weight | fill
@@ -121,8 +145,11 @@ slider.horizontal.3 | tune
 sparkles | auto_awesome
 speaker.wave.2.fill | volume_up | fill
 square.and.arrow.down | download
+square.and.arrow.down.fill | download | fill
 square.and.arrow.up | ios_share
 square.and.pencil | edit_square
+square.grid.2x2.fill | grid_view | fill
+square.stack.3d.up | layers
 star | star
 star.fill | star | fill
 stethoscope | stethoscope
@@ -138,10 +165,13 @@ trash | delete
 trash.fill | delete | fill
 tray | inbox
 tray.full.fill | inbox | fill
+trophy.fill | trophy | fill
+viewfinder | crop_free
 waterbottle | water_bottle
 waveform.path | airwave
 waveform.path.ecg | ecg
 waveform.path.ecg.rectangle | monitor_heart
+wifi.slash | wifi_off
 xmark | close
 xmark.circle | cancel
 xmark.circle.fill | cancel | fill

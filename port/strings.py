@@ -92,7 +92,13 @@ def entries(key, unit, count):
 
 def build(ios):
     catalogue = json.loads((ios / CATALOGUE).read_text())
-    changed = json.loads((ROOT / "port/strings-android.json").read_text())["texts"]
+    android = json.loads((ROOT / "port/strings-android.json").read_text())
+    changed = android["texts"]
+    if known := set(android["added"]) & set(catalogue["strings"]):
+        sys.exit(f"strings-android.json: iOS has a text for {sorted(known)}")
+    # Texts only Android needs, for example where an area is still missing.
+    for key, texts in android["added"].items():
+        catalogue["strings"][key] = {"localizations": {language: {"stringUnit": {"value": text}} for language, text in texts.items()}}
     if unknown := set(changed) - set(catalogue["strings"]):
         sys.exit(f"strings-android.json: no such key {sorted(unknown)}")
     languages = sorted({language for entry in catalogue["strings"].values() for language in entry["localizations"]})

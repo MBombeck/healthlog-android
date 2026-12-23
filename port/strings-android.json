@@ -1,6 +1,27 @@
 {
-  "about": "Texts that differ on Android, and texts that name Apple and stay. Every other text comes from the iOS catalogue unchanged. strings.py --apple lists what is still undecided.",
+  "about": "Texts that differ on Android, texts that only Android has, and texts that name Apple and stay. Every other text comes from the iOS catalogue unchanged. strings.py --apple lists what is still undecided.",
   "texts": {
+    "Apple Health, Withings, WHOOP, Oura": {
+      "en": "Health Connect, Withings, WHOOP, Oura",
+      "de": "Health Connect, Withings, WHOOP, Oura",
+      "es": "Health Connect, Withings, WHOOP, Oura",
+      "ko": "Health Connect, Withings, WHOOP, Oura",
+      "nl": "Health Connect, Withings, WHOOP, Oura"
+    },
+    "Workouts from Apple Health": {
+      "en": "Workouts from Health Connect",
+      "de": "Trainings aus Health Connect",
+      "es": "Entrenamientos de Health Connect",
+      "ko": "Health Connect의 운동",
+      "nl": "Trainingen uit Health Connect"
+    },
+    "appstore.disclaimer.methodology": {
+      "en": "Trends, insights, and coach responses are derived from the values you record and read from Health Connect. They are descriptive summaries (not a medical assessment) and may be inaccurate due to measurement or input errors.",
+      "de": "Trends, Insights und Coach-Antworten basieren auf deinen erfassten und aus Health Connect gelesenen Werten. Sie sind beschreibende Zusammenfassungen (keine ärztliche Beurteilung) und können durch Mess- oder Eingabefehler ungenau sein.",
+      "es": "Las tendencias, la información y las respuestas del Coach se basan en los valores que registras y que se leen de Health Connect. Son resúmenes descriptivos (no una evaluación médica) y pueden ser inexactos debido a errores de medición o de introducción.",
+      "ko": "추세, 인사이트, 코치 답변은 내가 기록한 값과 Health Connect에서 읽어 온 값을 바탕으로 만들어져요. 이는 설명용 요약(의학적 평가 아님)이며, 측정이나 입력 오류로 인해 정확하지 않을 수 있어요.",
+      "nl": "Trends, inzichten en antwoorden van de coach zijn afgeleid van de waarden die je vastlegt en die uit Health Connect worden gelezen. Het zijn beschrijvende samenvattingen (geen medische beoordeling) en ze kunnen onnauwkeurig zijn door meet- of invoerfouten."
+    },
     "onboarding.passkey.providers": {
       "en": "Works with Google Password Manager, Bitwarden, 1Password, and Proton Pass.",
       "de": "Funktioniert mit Google Passwortmanager, Bitwarden, 1Password und Proton Pass.",
@@ -14,6 +35,22 @@
       "es": "Health Connect",
       "ko": "Health Connect",
       "nl": "Health Connect"
+    },
+    "server.accessHeaders.footer": {
+      "en": "Sent only to your HealthLog server and kept encrypted on this device. Sign-in in the browser (SSO, passkeys) cannot carry them, so your proxy has to let the browser through on its own.",
+      "de": "Gehen nur an deinen HealthLog-Server und liegen verschlüsselt auf diesem Gerät. Die Anmeldung im Browser (SSO, Passkeys) kann sie nicht mitschicken, dafür muss dein Proxy den Browser selbst durchlassen.",
+      "es": "Solo se envían a tu servidor de HealthLog y se guardan cifradas en este dispositivo. El inicio de sesión en el navegador (SSO, llaves de acceso) no puede usarlas, así que tu proxy tiene que dejar pasar al navegador por sí mismo.",
+      "ko": "내 HealthLog 서버로만 전송되고 이 기기에 암호화되어 보관돼요. 브라우저 로그인(SSO, 패스키)에는 이 헤더를 함께 보낼 수 없으므로, 프록시가 브라우저를 따로 통과시켜야 해요.",
+      "nl": "Gaan alleen naar je HealthLog-server en worden versleuteld op dit apparaat bewaard. Inloggen in de browser (SSO, passkeys) kan ze niet meesturen, daarom moet je proxy de browser zelf doorlaten."
+    }
+  },
+  "added": {
+    "android.area.web.title": {
+      "en": "Not in the Android app yet",
+      "de": "In der Android-App noch nicht dabei",
+      "es": "Aún no está en la app de Android",
+      "ko": "Android 앱에는 아직 없습니다",
+      "nl": "Nog niet in de Android-app"
     }
   },
   "kept": {

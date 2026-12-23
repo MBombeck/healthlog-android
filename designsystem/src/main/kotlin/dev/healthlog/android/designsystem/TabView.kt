@@ -1,0 +1,152 @@
+package dev.healthlog.android.designsystem
+
+import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.foundation.ScrollState
+import androidx.compose.foundation.background
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.tappableElement
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.compositionLocalOf
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.emptyFlow
+
+/** `Tab(_:systemImage:value:)`. [accessibilityLabel] is read instead of the title. */
+data class Tab<Value>(val title: String, val systemImage: String, val value: Value, val accessibilityLabel: String = title)
+
+/** The measures of the tab bar the system draws on iOS, read off docs/screenshots of the iOS repository. */
+object TabBarMetrics {
+    val height: Dp = 57.dp
+
+    /** From the bar to the sides and the lower edge of the screen. */
+    val margin: Dp = 19.dp
+
+    /** From the edge of the bar to the capsule under the chosen tab. */
+    val inset: Dp = 4.dp
+
+    /** How much of its width a capsule shares with the next one. */
+    val overlap: Dp = 7.25.dp
+
+    /** What a page leaves free above the lower edge of the screen. */
+    val safeArea: Dp = 83.dp
+
+    /** The bar of a phone; it does not grow over a wide window. */
+    val maxWidth: Dp = 402.dp
+}
+
+/** `TabView` as the phone shows it: the pages, and floating over them one bar of glass. */
+@Composable
+fun <Value> TabView(tabs: List<Tab<Value>>, selection: Value, onSelect: (Value) -> Unit, modifier: Modifier = Modifier, content: @Composable () -> Unit) {
+    // The three buttons of older Android versions keep their own strip; the handle of the gesture lies under the bar, as on iOS.
+    val buttons = WindowInsets.tappableElement.asPaddingValues().calculateBottomPadding()
+    HLGlassScope {
+        Box(modifier.fillMaxSize()) {
+            Box(Modifier.fillMaxSize().hlGlassSource()) {
+                CompositionLocalProvider(
+                    // Glass on a page has the page behind it, not the bar's view of it.
+                    LocalHLGlassState provides null,
+                    LocalSafeAreaInsets provides PaddingValues(bottom = TabBarMetrics.safeArea + buttons),
+                    content = content,
+                )
+            }
+            TabBar(tabs, selection, onSelect, Modifier.align(Alignment.BottomCenter).padding(start = TabBarMetrics.margin, end = TabBarMetrics.margin, bottom = TabBarMetrics.margin + buttons))
+        }
+    }
+}
+
+@Composable
+private fun <Value> TabBar(tabs: List<Tab<Value>>, selection: Value, onSelect: (Value) -> Unit, modifier: Modifier) {
+    val dark = HLAppearance.colorScheme == ColorScheme.dark
+    BoxWithConstraints(
+        modifier
+            .widthIn(max = TabBarMetrics.maxWidth - TabBarMetrics.margin * 2)
+            .fillMaxWidth()
+            .height(TabBarMetrics.height)
+            .hlGlassEffect(fallback = HLSurface.secondary)
+            .padding(TabBarMetrics.inset),
+    ) {
+        val capsule = (maxWidth + TabBarMetrics.overlap * (tabs.size - 1)) / tabs.size
+        val step = capsule - TabBarMetrics.overlap
+        val index = tabs.indexOfFirst { it.value == selection }
+        if (index >= 0) {
+            val lens by animateDpAsState(step * index, HLGlassPeriodSegments.lensAnimation(LocalAccessibilityReduceMotion.current), label = "tab lens")
+            Box(
+                Modifier
+                    .offset { IntOffset(lens.roundToPx(), 0) }
+                    .width(capsule)
+                    .fillMaxHeight()
+                    .background(Color.Black.opacity(if (dark) 0.42 else 0.085), Capsule),
+            )
+        }
+        Box(Modifier.fillMaxSize().selectableGroup()) {
+            tabs.forEachIndexed { position, tab ->
+                val isSelected = position == index
+                val ink = if (isSelected) HLText.primary else SystemColor.label
+                Box(
+                    Modifier
+                        .offset(x = step * position)
+                        .width(capsule)
+                        .fillMaxHeight()
+                        .testTag(tab.systemImage)
+                        .selectable(
+                            selected = isSelected,
+                            interactionSource = remember { MutableInteractionSource() },
+                            indication = null,
+                            role = Role.Tab,
+                            onClick = { onSelect(tab.value) },
+                        )
+                        .semantics { contentDescription = tab.accessibilityLabel },
+                    contentAlignment = Alignment.TopCenter,
+                ) {
+                    // Neither grows with the text size, as on iOS.
+                    Box(Modifier.offset(y = 6.dp).size(28.dp, 24.dp), Alignment.Center) {
+                        Image(tab.systemImage, font = Font.system(21.dp, Font.Weight.medium), foregroundStyle = ink, filled = true)
+                    }
+                    Text(tab.title, Modifier.offset(y = 31.dp).clearAndSetSemantics {}, Font.system(10.dp, Font.Weight.medium), ink, lineLimit = 1)
+                }
+            }
+        }
+    }
+}
+
+/** Asks the page in front to go back to its top: iOS does so on a tap on the tab that is already chosen. */
+val LocalScrollsToTop = compositionLocalOf<Flow<Unit>> { emptyFlow() }
+
+/** For a page that scrolls. [HLPage] and [HLForm] have it. */
+@Composable
+internal fun ScrollsToTop(state: ScrollState) {
+    val requests = LocalScrollsToTop.current
+    LaunchedEffect(requests, state) { requests.collect { state.animateScrollTo(0) } }
+}
+
+// omitted: the bar's own drag from tab to tab: the system does it on iOS, a tap is enough here

@@ -26,7 +26,7 @@ data class HLLearnGuide(
 object HLLearnLinks {
     internal const val baseURL = "https://healthlog.dev/learn"
 
-    internal val guides: List<HLLearnGuide> = listOf(
+    val guides: List<HLLearnGuide> = listOf(
         "understanding-your-health-metrics" to "Understanding Your Health Metrics",
         "resting-heart-rate" to "Resting Heart Rate",
         "heart-rate-variability" to "Heart Rate Variability",

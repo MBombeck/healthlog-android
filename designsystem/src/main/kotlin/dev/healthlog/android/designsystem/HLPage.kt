@@ -125,7 +125,7 @@ fun HLPage(modifier: Modifier = Modifier, readable: Boolean = true, scrollState:
  * only asks the overscroll where something scrolls, so the content is always
  * one pixel longer than the view.
  */
-private fun Modifier.alwaysBounces(): Modifier = layout { measurable, constraints ->
+internal fun Modifier.alwaysBounces(): Modifier = layout { measurable, constraints ->
     val content = measurable.measure(constraints.copy(minHeight = constraints.minHeight + 1))
     layout(content.width, content.height) { content.place(0, 0) }
 }

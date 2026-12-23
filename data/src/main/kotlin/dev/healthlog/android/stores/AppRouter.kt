@@ -19,6 +19,10 @@ class AppRouter {
     val insightsPath: SnapshotStateList<Any> = mutableStateListOf()
     val morePath: SnapshotStateList<Any> = mutableStateListOf()
 
+    /** A reminder's dose the list has not taken yet. */
+    var pendingMedicationLanding: MedicationReminderLanding? by mutableStateOf(null)
+        internal set
+
     fun openMedicationDetail(detail: MedicationDetailRoute) {
         selectedTab = TabIdentifier.meds
         medsPath.clear()
@@ -45,7 +49,7 @@ data class MedicationDetailRoute(val id: String, val focus: Focus = Focus.overvi
 // omitted: insightsMetricRequestCount, insightsRootRequestCount, inviteWhileSignedInNoticeCount: requests to pages outside the proof, with the shell
 // omitted: isHiddenFromMedicationsList, isModuleEnabled, isMovingPagesForLayout, kind, measurePrefillRequestCount: requests to pages outside the proof, with the shell
 // omitted: medicationQuickIntakeRequestCount, moduleOffNotice, moodQuickEntryRequestCount: requests to pages outside the proof, with the shell
-// omitted: pendingInsightsMetricSlug, pendingInviteToken, pendingMeasurePrefillKind, pendingMedicationLanding: requests to pages outside the proof, with the shell
+// omitted: pendingInsightsMetricSlug, pendingInviteToken, pendingMeasurePrefillKind: requests to pages outside the proof, with the shell
 // omitted: pendingRoute, refreshRequestCount, requestAppleHealthImport, requestAppleHealthSettings: requests to pages outside the proof, with the shell
 // omitted: requestCapture, requestInsightsOverview, requestInsightsRoot, requestIntegration, requestMeasure: requests to pages outside the proof, with the shell
 // omitted: requestMedicationQuickIntake, requestMentalWellbeingCheckIn, requestMoodQuickEntry, requestRefresh: requests to pages outside the proof, with the shell

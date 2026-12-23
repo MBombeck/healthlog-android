@@ -15,6 +15,7 @@ arrow.up | arrow_upward
 arrow.up.left.and.arrow.down.right | open_in_full
 arrow.up.right | arrow_outward
 arrow.uturn.backward.circle | undo
+arrow.uturn.backward.circle.fill | undo
 arrowtriangle.down.fill | arrow_drop_down | fill
 arrowtriangle.up.fill | arrow_drop_up | fill
 bandage | healing
@@ -30,6 +31,7 @@ checklist | checklist
 checkmark | check
 checkmark.circle | check_circle
 checkmark.circle.fill | check_circle | fill
+checkmark.seal | verified
 checkmark.seal.fill | verified | fill
 checkmark.shield.fill | verified_user | fill
 chevron.backward | chevron_left
@@ -87,6 +89,7 @@ heart.text.square.fill | monitor_heart | fill
 humidity.fill | humidity_mid | fill
 info.circle | info
 iphone | mobile
+line.3.horizontal | menu
 line.3.horizontal.decrease | filter_list
 line.3.horizontal.decrease.circle | filter_list
 lock.shield.fill | shield_lock | fill

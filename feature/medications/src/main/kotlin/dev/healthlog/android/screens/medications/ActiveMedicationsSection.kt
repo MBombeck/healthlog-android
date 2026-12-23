@@ -1,0 +1,177 @@
+package dev.healthlog.android.screens.medications
+
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.FiniteAnimationSpec
+import androidx.compose.animation.core.MutableTransitionState
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.key
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import dev.healthlog.android.designsystem.HLEmptyState
+import dev.healthlog.android.designsystem.HLLayout
+import dev.healthlog.android.designsystem.HLSectionHeader
+import dev.healthlog.android.designsystem.LocalAccessibilityReduceMotion
+import dev.healthlog.android.designsystem.ScrollViewProxy
+import dev.healthlog.android.designsystem.hlAnimation
+import dev.healthlog.android.designsystem.hlCardMark
+import dev.healthlog.android.designsystem.localizedString
+import dev.healthlog.android.designsystem.scrollAnchor
+import dev.healthlog.android.designsystem.swiftUISmooth
+import dev.healthlog.android.models.IntakeStatus
+import dev.healthlog.android.models.Medication
+import dev.healthlog.android.models.MedicationIntake
+import dev.healthlog.android.models.displaySchedule
+import dev.healthlog.android.stores.MedicationReminderLanding
+import dev.healthlog.android.stores.MedicationsStore
+import dev.healthlog.android.stores.cardComplianceSnapshot
+import dev.healthlog.android.stores.doseStateAsOfLabel
+import dev.healthlog.android.stores.isDoseStateUnconfirmed
+import dev.healthlog.android.util.HLClock
+
+/** One card per active medication, with what the store knows about each handed to it. */
+@Composable
+fun ActiveMedicationsSection(
+    store: MedicationsStore,
+    medications: List<Medication>,
+    todayIntakes: List<MedicationIntake>,
+    onOpen: (Medication) -> Unit,
+    onArchive: (Medication) -> Unit,
+    /** A dose with an open row of today: its id, what became of it, its medication. */
+    onMark: (intakeId: String, status: IntakeStatus, medication: Medication) -> Unit,
+    /** The same without a row: taken as needed, or on a day the plan leaves out. */
+    onMarkAdHoc: (medication: Medication, status: IntakeStatus) -> Unit,
+    onHistory: (Medication) -> Unit,
+    onComplianceTap: (Medication) -> Unit,
+    onDeviatingDose: (MedicationCardActions.DeviatingDose) -> Unit,
+    scroll: ScrollViewProxy,
+    onEdit: ((Medication) -> Unit)? = null,
+    onHide: (Medication) -> Unit = {},
+    /** With every active medication hidden the section steps aside instead of claiming there are none. */
+    hiddenCount: Int = 0,
+    /** The dose a reminder is about. Its card and every one with a dose in the same slot is marked. */
+    landing: MedicationReminderLanding? = null,
+) {
+    val now = HLClock.now()
+    when (ActiveMedicationsSection.content(visibleCount = medications.size, hiddenCount = hiddenCount)) {
+        ActiveMedicationsSection.Content.omitted -> Unit
+        ActiveMedicationsSection.Content.empty -> {
+            HLSectionHeader(localizedString("medications.section.active.title"))
+            HLEmptyState(icon = "pills", title = localizedString("medications.section.active.empty.title"))
+        }
+        ActiveMedicationsSection.Content.cards -> {
+            HLSectionHeader(localizedString("medications.section.active.title"))
+            val marked = if (landing == null) {
+                emptyList()
+            } else {
+                MedicationReminderLanding.markedIDs(landing.medicationId, landing.slot, todayIntakes, medications.map { it.id }, now)
+            }
+            CardStack(medications) { medication ->
+                MedicationCard(
+                    medication = medication,
+                    displayState = ActiveMedicationDisplayState.from(medication),
+                    scheduleSummary = ActiveMedicationsSection.scheduleSummary(medication.displaySchedule),
+                    compliance = store.cardComplianceSnapshot(medication),
+                    lastTakenAt = ActiveMedicationsSection.lastTakenAt(medication, todayIntakes),
+                    onOpen = { onOpen(medication) },
+                    onHistory = { onHistory(medication) },
+                    onComplianceTap = { onComplianceTap(medication) },
+                    onMarkTaken = { dispatchMark(medication, IntakeStatus.taken, todayIntakes, onMark, onMarkAdHoc) },
+                    onMarkSkipped = { dispatchMark(medication, IntakeStatus.skipped, todayIntakes, onMark, onMarkAdHoc) },
+                    onArchive = { onArchive(medication) },
+                    modifier = Modifier.scrollAnchor(scroll, medication.id).hlCardMark(medication.id in marked),
+                    onEdit = onEdit?.let { edit -> { edit(medication) } },
+                    onHide = { onHide(medication) },
+                    onDeviatingDose = onDeviatingDose,
+                    isMarking = isMarking(store, medication, todayIntakes),
+                    takenToday = MedicationDueRule.allDosesSettled(medication.id, todayIntakes),
+                    snoozedUntil = ActiveMedicationsSection.snoozedUntil(medication.id, todayIntakes),
+                    serverWindowStatus = ActiveMedicationsSection.serverWindowStatus(medication.id, todayIntakes, now),
+                    doseStateUnconfirmed = store.isDoseStateUnconfirmed,
+                    doseStateAsOfLabel = store.doseStateAsOfLabel,
+                    profileTimeZone = store.profileTimeZone,
+                    now = now,
+                )
+            }
+            MedicationLandingScroll(scroll, cardID = marked.firstOrNull(), sequence = landing?.sequence)
+        }
+    }
+}
+
+/** Only a dose with a row has an id the store can hold; one without a row is on its way for too short a time to show. */
+private fun isMarking(store: MedicationsStore, medication: Medication, todayIntakes: List<MedicationIntake>): Boolean {
+    val pending = todayIntakes
+        .filter { it.medicationId == medication.id && it.status == IntakeStatus.pending }
+        .minByOrNull { it.scheduledAt } ?: return false
+    return store.isMarking(pending.id)
+}
+
+private fun dispatchMark(
+    medication: Medication,
+    status: IntakeStatus,
+    todayIntakes: List<MedicationIntake>,
+    onMark: (String, IntakeStatus, Medication) -> Unit,
+    onMarkAdHoc: (Medication, IntakeStatus) -> Unit,
+) {
+    val pending = ActiveMedicationsSection.resolveDispatchDose(medication.id, todayIntakes, HLClock.now())
+    if (pending != null) onMark(pending.id, status, medication) else onMarkAdHoc(medication, status)
+}
+
+/** One medication in the stack, also while it leaves it. */
+private class CardSlot(var medication: Medication, isShown: Boolean) {
+    val visible = MutableTransitionState(isShown)
+}
+
+/**
+ * The cards. One that is added slides in from the leading edge (Pow's `skid`),
+ * one that is archived slides out there, and the rest close up. Cards that are
+ * there from the start stand still.
+ */
+@Composable
+private fun CardStack(medications: List<Medication>, card: @Composable (Medication) -> Unit) {
+    val stack = remember { mutableListOf<CardSlot>() }
+    val isFirst = stack.isEmpty()
+    val ids = medications.map { it.id }
+    val next = medications.map { medication ->
+        stack.firstOrNull { it.medication.id == medication.id }?.also { it.medication = medication } ?: CardSlot(medication, isShown = isFirst)
+    }.toMutableList()
+    // What leaves keeps its place until it is gone.
+    stack.forEachIndexed { index, slot ->
+        if (slot.medication.id in ids || (slot.visible.isIdle && !slot.visible.currentState)) return@forEachIndexed
+        next.add(index.coerceAtMost(next.size), slot)
+    }
+    for (slot in next) slot.visible.targetState = slot.medication.id in ids
+    stack.clear()
+    stack += next
+
+    val reduceMotion = LocalAccessibilityReduceMotion.current
+    Column(Modifier.fillMaxWidth()) {
+        next.forEachIndexed { index, slot ->
+            key(slot.medication.id) {
+                AnimatedVisibility(
+                    slot.visible,
+                    enter = (if (reduceMotion) fadeIn(stackAnimation()) else slideInHorizontally(stackAnimation()) { -it }) +
+                        expandVertically(stackAnimation(), Alignment.Top, clip = false),
+                    exit = (if (reduceMotion) fadeOut(stackAnimation()) else slideOutHorizontally(stackAnimation()) { -it }) +
+                        shrinkVertically(stackAnimation(), Alignment.Top, clip = false),
+                ) {
+                    Column(Modifier.padding(top = if (index == 0) 0.dp else HLLayout.cardGap)) { card(slot.medication) }
+                }
+            }
+        }
+    }
+}
+
+/** `.hlAnimation(.smooth(duration: 0.3), value: medications.map(\.id))` */
+@Composable
+private fun <T> stackAnimation(): FiniteAnimationSpec<T> = hlAnimation(swiftUISmooth(0.3))

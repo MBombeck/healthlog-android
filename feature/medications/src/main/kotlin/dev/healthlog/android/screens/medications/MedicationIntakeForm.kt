@@ -1,0 +1,304 @@
+package dev.healthlog.android.screens.medications
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.input.KeyboardCapitalization
+import androidx.compose.ui.text.style.TextAlign
+import dev.healthlog.android.designsystem.DatePicker
+import dev.healthlog.android.designsystem.HLForm
+import dev.healthlog.android.designsystem.HLFormErrorText
+import dev.healthlog.android.designsystem.HLFormField
+import dev.healthlog.android.designsystem.HLFormPicker
+import dev.healthlog.android.designsystem.HLRowTitle
+import dev.healthlog.android.designsystem.HLSettingsToggleRow
+import dev.healthlog.android.designsystem.HLSheetAction
+import dev.healthlog.android.designsystem.HLSheetScaffold
+import dev.healthlog.android.designsystem.HLSpace
+import dev.healthlog.android.designsystem.HLTextRole
+import dev.healthlog.android.designsystem.HLTimeFormat
+import dev.healthlog.android.designsystem.LabeledContent
+import dev.healthlog.android.designsystem.LocalDynamicTypeSize
+import dev.healthlog.android.designsystem.OnChange
+import dev.healthlog.android.designsystem.Section
+import dev.healthlog.android.designsystem.SegmentedPicker
+import dev.healthlog.android.designsystem.Text
+import dev.healthlog.android.designsystem.TextField
+import dev.healthlog.android.designsystem.localizedString
+import dev.healthlog.android.models.IntakeFormWrite
+import dev.healthlog.android.models.IntakeSlotAttribution
+import dev.healthlog.android.models.Medication
+import dev.healthlog.android.models.offersIntakeActions
+import dev.healthlog.android.stores.MedicationsStore
+import dev.healthlog.android.stores.daySlots
+import dev.healthlog.android.stores.logIntakeFree
+import dev.healthlog.android.stores.takenAtMaxAge
+import dev.healthlog.android.util.HLClock
+import dev.healthlog.android.util.HLError
+import dev.healthlog.android.util.UserDefaults
+import dev.healthlog.android.util.addingTimeInterval
+import dev.healthlog.android.util.localized
+import java.text.BreakIterator
+import java.time.Instant
+
+object MedicationIntakeForm {
+    /** Where the form stands: on the stack of the capture sheet, or as a sheet of its own. */
+    enum class Presentation { pushed, sheet }
+
+    enum class Outcome { taken, skipped }
+
+    /** The server takes no more for a dose. */
+    const val doseMaxLength = 50
+
+    fun clock(slot: IntakeSlotAttribution.Slot): String = HLTimeFormat.clock(slot.minutesAfterMidnight, UserDefaults.standard)
+
+    fun countNearTitle(slot: IntakeSlotAttribution.Slot): String = localized("med.intake_form.count_near", clock(slot))
+
+    /** For which dose it counts, in words. Null where there is nothing to say. */
+    fun line(`for`: IntakeSlotAttribution): String? = when (`for`) {
+        is IntakeSlotAttribution.Counted -> localized("med.intake_form.counts_for", clock(`for`.slot))
+        is IntakeSlotAttribution.Late -> localized("med.intake_form.counts_for_late", clock(`for`.slot))
+        is IntakeSlotAttribution.Skip -> localized("med.intake_form.skips", clock(`for`.slot))
+        is IntakeSlotAttribution.Extra -> {
+            val near = `for`.near
+            if (near == null) localized("med.intake_form.extra_dose") else localized("med.intake_form.extra_dose_not_for", clock(near))
+        }
+        IntakeSlotAttribution.NoSlot -> null
+    }
+
+    internal fun capped(dose: String): String {
+        val characters = BreakIterator.getCharacterInstance().apply { setText(dose) }
+        val end = characters.next(doseMaxLength)
+        return if (end == BreakIterator.DONE) dose else dose.substring(0, end)
+    }
+}
+
+/** The `@State` of the form. */
+private class IntakeFormState(val store: MedicationsStore, val preselectedMedicationID: String?) {
+    var selectedMedicationID by mutableStateOf("")
+    var outcome by mutableStateOf(MedicationIntakeForm.Outcome.taken)
+    var takenAt: Instant by mutableStateOf(HLClock.now())
+
+    /** What was typed. Null while the field shows the planned dose. */
+    var doseOverride: String? by mutableStateOf(null)
+
+    /** "Count it for the 08:00 dose." */
+    var countNear by mutableStateOf(true)
+    var isSaving by mutableStateOf(false)
+    var saveError: HLError? by mutableStateOf(null)
+    var saveTick by mutableIntStateOf(0)
+    var saveErrorTick by mutableIntStateOf(0)
+
+    /** The open doses of the chosen day as the server lists them. Null while asked, and when it could not be. */
+    var daySlots: List<IntakeSlotAttribution.DaySlot>? by mutableStateOf(null)
+
+    /** Not a record, and not one the server offers no intake for today. */
+    val candidates: List<Medication> get() = store.medications.filter { it.active && it.offersIntakeActions }
+    val medication: Medication? get() = candidates.firstOrNull { it.id == selectedMedicationID }
+
+    /** A day without an open dose has none to skip. */
+    val canSkip: Boolean get() = !daySlots.isNullOrEmpty()
+    val isSkipped: Boolean get() = canSkip && outcome == MedicationIntakeForm.Outcome.skipped
+    val attribution: IntakeSlotAttribution
+        get() = IntakeSlotAttribution.resolve(takenAt = takenAt, daySlots = daySlots.orEmpty(), skipped = isSkipped, countNear = countNear)
+    val configuredDose: String get() = medication?.let { IntakeSlotAttribution.configuredDose(it, attribution) }.orEmpty()
+    val isDirty: Boolean get() = outcome != MedicationIntakeForm.Outcome.taken || doseOverride != null || !countNear
+    val emptyState: MedicationLoggingEmptyState?
+        get() = if (candidates.isNotEmpty()) null else MedicationLoggingEmptyState.resolve(store.hasLoadedMedications, hasActiveMedications = false)
+
+    fun seedSelection() {
+        if (candidates.any { it.id == preselectedMedicationID }) {
+            selectedMedicationID = preselectedMedicationID.orEmpty()
+        } else if (selectedMedicationID.isEmpty()) {
+            selectedMedicationID = candidates.firstOrNull()?.id.orEmpty()
+        }
+    }
+
+    /** True when a sheet of its own may close. */
+    suspend fun save(onDone: (MedicationsStore.WriteOutcome) -> Unit): Boolean {
+        val medication = medication ?: return false
+        if (isSaving) return false
+        isSaving = true
+        try {
+            saveError = null
+            val write = IntakeFormWrite(attribution, takenAt, isSkipped, dose = doseOverride ?: configuredDose, configuredDose = configuredDose)
+            val result = store.logIntakeFree(
+                medicationId = medication.id,
+                takenAt = write.takenAt,
+                skipped = write.skipped,
+                scheduledFor = write.scheduledFor,
+                doseTaken = write.doseTaken,
+                forceSlotInstant = write.forceSlotInstant,
+                extraDose = write.extraDose,
+            )
+            if (result is MedicationsStore.WriteOutcome.Failed) {
+                saveError = result.error
+                saveErrorTick += 1
+                return false
+            }
+            saveTick += 1
+            onDone(result)
+            return true
+        } finally {
+            isSaving = false
+        }
+    }
+}
+
+/**
+ * The one form that logs a dose: which medication, taken or skipped, when, how
+ * much, and in words for which dose it counts. One to four hours off a dose a
+ * switch decides whether it counts for it.
+ */
+@Composable
+fun MedicationIntakeForm(
+    store: MedicationsStore,
+    /** Null: the person chooses. */
+    preselectedMedicationID: String? = null,
+    presentation: MedicationIntakeForm.Presentation = MedicationIntakeForm.Presentation.sheet,
+    /** Not after a refusal: then the form stays with the reason. */
+    onDone: (MedicationsStore.WriteOutcome) -> Unit,
+) {
+    val state = remember { IntakeFormState(store, preselectedMedicationID) }
+    val word = localizedString(if (state.isSkipped) "med.dose.action.skip" else "med.dose.action.take")
+    val action = if (state.emptyState != null) {
+        HLSheetAction.none
+    } else {
+        HLSheetAction.confirm(word, isEnabled = state.medication != null && !state.isSaving) { state.save(onDone) }
+    }
+    when (presentation) {
+        MedicationIntakeForm.Presentation.sheet ->
+            HLSheetScaffold(localizedString("med.dose.form.title"), action = action, isDirty = state.isDirty, confirmIdentifier = "med.intake_form.save") {
+                state.Content()
+            }
+        // omitted: HlConfirmBar: the bar of the capture sheet this form is pushed onto brings it, with that sheet
+        MedicationIntakeForm.Presentation.pushed -> state.Content()
+    }
+}
+
+@Composable
+private fun IntakeFormState.Content() {
+    val haptics = LocalHapticFeedback.current
+    OnChange(saveTick) { _, _ -> haptics.performHapticFeedback(HapticFeedbackType.Confirm) }
+    OnChange(saveErrorTick) { _, _ -> haptics.performHapticFeedback(HapticFeedbackType.Reject) }
+    LaunchedEffect(Unit) { seedSelection() }
+    OnChange(selectedMedicationID) { _, _ -> doseOverride = null }
+    val day = MedicationDueRule.calendar(store.profileTimeZone).startOfDay(takenAt)
+    LaunchedEffect(selectedMedicationID, day) {
+        if (selectedMedicationID.isEmpty()) return@LaunchedEffect
+        daySlots = null
+        daySlots = store.daySlots(selectedMedicationID, day = takenAt)
+        if (!canSkip) outcome = MedicationIntakeForm.Outcome.taken
+    }
+    val empty = emptyState
+    if (empty != null) {
+        MedicationLoggingEmptyStateView(empty, store)
+        return
+    }
+    HLForm {
+        MedicationSection()
+        if (canSkip) OutcomeSection()
+        TimeSection()
+        if (!isSkipped) {
+            DoseSection()
+            attribution.nearSlot?.let { CountNearSection(it) }
+        }
+        saveError?.let { Section { HLFormErrorText(it.userFacingDescription) } }
+    }
+}
+
+@Composable
+private fun IntakeFormState.MedicationSection() = Section {
+    val locked = candidates.firstOrNull { it.id == preselectedMedicationID }
+    if (locked != null) {
+        LabeledContent({ HLRowTitle(localizedString("med.intake_form.medication")) }) {
+            // At the trailing edge, and under its label at the largest sizes.
+            val alignment = if (LocalDynamicTypeSize.current.isAccessibilitySize) TextAlign.Start else TextAlign.End
+            Text(locked.name, HLTextRole.rowSubtitle, Modifier.fillMaxWidth(), multilineTextAlignment = alignment)
+        }
+    } else {
+        HLFormPicker(
+            localizedString("med.intake_form.medication"),
+            selection = selectedMedicationID,
+            onSelect = { selectedMedicationID = it },
+            options = candidates.map { it.id },
+            modifier = Modifier.testTag("med.intake_form.medication"),
+        ) { id -> candidates.firstOrNull { it.id == id }?.name.orEmpty() }
+    }
+    medication?.note?.let { MedicationNoteLine(it) }
+}
+
+@Composable
+private fun IntakeFormState.OutcomeSection() = Section {
+    // Swift: HLAdaptiveSegmentedPicker, which becomes a menu where the words do not fit. Two words in segments of fixed type always do.
+    SegmentedPicker(
+        MedicationIntakeForm.Outcome.entries,
+        outcome,
+        { outcome = it },
+        label = {
+            when (it) {
+                MedicationIntakeForm.Outcome.taken -> localizedString("med.dose.state.taken")
+                MedicationIntakeForm.Outcome.skipped -> localizedString("med.dose.state.skipped")
+            }
+        },
+        modifier = Modifier.testTag("med.intake_form.outcome"),
+    )
+}
+
+@Composable
+private fun IntakeFormState.TimeSection() {
+    val now = HLClock.now()
+    val line = if (isSkipped) MedicationIntakeForm.line(attribution) else null
+    Section(footer = attributionFooter(line)) {
+        // Not older than the server takes, and not ahead: a dose is not logged before it is taken.
+        DatePicker(
+            takenAt,
+            { takenAt = it },
+            Modifier.testTag("med.intake_form.time"),
+            earliest = now.addingTimeInterval(-MedicationsStore.takenAtMaxAge),
+            latest = now,
+            zone = store.profileTimeZone,
+        ) { HLRowTitle(localizedString("med.intake_form.time")) }
+    }
+}
+
+@Composable
+private fun IntakeFormState.DoseSection() = Section(footer = {
+    Column(verticalArrangement = Arrangement.spacedBy(HLSpace.xs)) {
+        Text(localizedString("med.intake_form.dose_hint"), HLTextRole.note)
+        if (attribution.nearSlot == null) MedicationIntakeForm.line(attribution)?.let { AttributionLine(it) }
+    }
+}) {
+    HLFormField(localizedString("med.intake_form.dose")) {
+        TextField(
+            configuredDose,
+            doseOverride ?: configuredDose,
+            { doseOverride = MedicationIntakeForm.capped(it) },
+            Modifier.fillMaxWidth().testTag("med.intake_form.dose"),
+            keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.None, autoCorrectEnabled = false),
+        )
+    }
+}
+
+@Composable
+private fun IntakeFormState.CountNearSection(near: IntakeSlotAttribution.Slot) =
+    Section(footer = attributionFooter(MedicationIntakeForm.line(attribution))) {
+        HLSettingsToggleRow(MedicationIntakeForm.countNearTitle(near), null, countNear, { countNear = it }, accessibilityID = "med.intake_form.count_near")
+    }
+
+@Composable
+private fun AttributionLine(line: String) = Text(line, HLTextRole.note, Modifier.testTag("med.intake_form.counts_for"))
+
+private fun attributionFooter(line: String?): (@Composable () -> Unit)? = if (line == null) null else { { AttributionLine(line) } }

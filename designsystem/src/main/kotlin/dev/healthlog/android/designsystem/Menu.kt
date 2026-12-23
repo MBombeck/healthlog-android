@@ -17,12 +17,14 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -108,12 +110,21 @@ fun Menu(content: MenuContent.() -> Unit, modifier: Modifier = Modifier, enabled
     }
 }
 
+/** Says to the menu around it that the finger rests on something with a menu of its own. */
+private class ContextMenuGate {
+    var isTakenInside = false
+}
+
+private val LocalContextMenuGate = staticCompositionLocalOf<ContextMenuGate?> { null }
+
 /**
  * `.contextMenu { }`: a long press on [content] opens the menu. Its entries are
- * also actions of the element for a screen reader, as iOS offers them.
+ * also actions of the element for a screen reader, as iOS offers them. Of two
+ * menus around the finger the inner one opens. Not [isEnabled], it is as if
+ * there were none.
  */
 @Composable
-fun ContextMenu(menu: MenuContent.() -> Unit, modifier: Modifier = Modifier, content: @Composable () -> Unit) {
+fun ContextMenu(menu: MenuContent.() -> Unit, modifier: Modifier = Modifier, isEnabled: Boolean = true, content: @Composable () -> Unit) {
     var isPresented by remember { mutableStateOf(false) }
     val haptics = LocalHapticFeedback.current
     val open by rememberUpdatedState {
@@ -121,6 +132,8 @@ fun ContextMenu(menu: MenuContent.() -> Unit, modifier: Modifier = Modifier, con
         isPresented = true
     }
     val entries = MenuContent().apply(menu).items.filterIsInstance<MenuContent.Entry>()
+    val outer = LocalContextMenuGate.current
+    val gate = remember { ContextMenuGate() }
     Box(
         modifier
             .semantics {
@@ -131,13 +144,18 @@ fun ContextMenu(menu: MenuContent.() -> Unit, modifier: Modifier = Modifier, con
                     }
                 }
             }
-            .pointerInput(Unit) {
+            .pointerInput(outer, isEnabled) {
+                if (!isEnabled) return@pointerInput
                 awaitEachGesture {
                     // Before the content sees it, so a button below does not also act when the finger lifts.
                     awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
+                    // This pass goes from the outside in: a menu further in answers right after.
+                    gate.isTakenInside = false
+                    outer?.isTakenInside = true
                     try {
                         withTimeout(viewConfiguration.longPressTimeoutMillis) { waitForUpOrCancellation(PointerEventPass.Initial) }
                     } catch (_: PointerEventTimeoutCancellationException) {
+                        if (gate.isTakenInside) return@awaitEachGesture
                         open()
                         do {
                             val event = awaitPointerEvent(PointerEventPass.Initial)
@@ -149,7 +167,7 @@ fun ContextMenu(menu: MenuContent.() -> Unit, modifier: Modifier = Modifier, con
             },
         propagateMinConstraints = true,
     ) {
-        content()
+        CompositionLocalProvider(LocalContextMenuGate provides gate, content)
         MenuPopup(isPresented, { isPresented = false }, menu)
     }
 }

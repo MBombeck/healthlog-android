@@ -1,0 +1,228 @@
+package dev.healthlog.android.screens.medications
+
+import android.app.Application
+import android.content.ComponentName
+import android.content.pm.ActivityInfo
+import androidx.activity.ComponentActivity
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasAnyAncestor
+import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
+import androidx.compose.ui.test.longClick
+import androidx.compose.ui.test.onAllNodesWithTag
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipe
+import androidx.test.core.app.ApplicationProvider
+import dev.healthlog.android.designsystem.HLEnvironment
+import dev.healthlog.android.designsystem.IcuFormats
+import dev.healthlog.android.designsystem.ResourceCatalogue
+import dev.healthlog.android.models.IntakeStatus
+import dev.healthlog.android.stores.MedicationDetailRoute
+import dev.healthlog.android.stores.openMedicationsList
+import dev.healthlog.android.testing.capture.ScreenCapture
+import dev.healthlog.android.util.HLClock
+import dev.healthlog.android.util.LocaleFormats
+import dev.healthlog.android.util.Localized
+import dev.healthlog.android.util.localized
+import java.time.Instant
+import java.util.Locale
+import java.util.TimeZone
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertTrue
+import org.junit.Before
+import org.junit.Rule
+import org.junit.Test
+import org.junit.rules.ExternalResource
+import org.junit.rules.RuleChain
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.Shadows.shadowOf
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+
+/** What the buttons do: the requests they send, what the page shows after, and the way back. */
+@RunWith(RobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(sdk = [ScreenCapture.SDK], qualifiers = "w402dp-h874dp-xhdpi")
+class MedicationsFlowTest {
+    private val compose = createAndroidComposeRule(ComponentActivity::class.java)
+
+    @get:Rule
+    val rules: RuleChain = RuleChain.outerRule(EmptyActivity()).around(compose)
+    private val world by lazy { MedicationsWorld() }
+    private val store get() = world.container.medicationsStore
+
+    @Before
+    fun holdTheClock() {
+        Locale.setDefault(Locale.US)
+        TimeZone.setDefault(TimeZone.getTimeZone(ScreenCapture.ZONE))
+        LocaleFormats.current = IcuFormats
+        Localized.catalogue = ResourceCatalogue { ApplicationProvider.getApplicationContext<Application>().resources }
+        HLClock.hold(ScreenCapture.MOMENT, ScreenCapture.ZONE)
+    }
+
+    @After
+    fun release() = HLClock.release()
+
+    private fun open() {
+        compose.setContent { HLEnvironment { MedicationsTab(world.container) } }
+        compose.waitForTag("medications.card.compliance.lis")
+        settle()
+    }
+
+    private fun settle() {
+        compose.waitFor { !store.isLoading }
+        compose.waitForIdle()
+    }
+
+    private fun openPage(id: String, focus: MedicationDetailRoute.Focus = MedicationDetailRoute.Focus.overview) {
+        open()
+        compose.runOnIdle { world.container.appRouter.openMedicationDetail(MedicationDetailRoute(id, focus)) }
+        compose.waitForTag("med.history.showAll")
+        settle()
+    }
+
+    private fun writes() = world.asked.filter { it.method != "GET" }
+    private fun onCard(id: String, label: String) =
+        compose.onNode(hasContentDescription(label).and(hasAnyAncestor(hasTestTag("medications.card.$id"))))
+
+    @Test
+    fun `taken books the overdue dose, not the one of the evening, and undo gives it back`() {
+        open()
+        onCard("nap", localized("med.dose.action.take")).performScrollTo().performClick()
+        compose.waitFor { writes().isNotEmpty() }
+        assertTrue(writes().single().toString(), "\"intakeId\":\"t-nap-1\"" in writes().single().body)
+        compose.waitForTag("hl.undoToast")
+        assertEquals(IntakeStatus.taken, store.todayIntakes.first { it.id == "t-nap-1" }.status)
+        compose.onNodeWithTag("hl.undoToast.undo", useUnmergedTree = true).performClick()
+        compose.waitFor { writes().size == 2 }
+        compose.waitFor { store.todayIntakes.first { it.id == "t-nap-1" }.status == IntakeStatus.pending }
+    }
+
+    @Test
+    fun `one taken as needed has no skip and is booked for now`() {
+        open()
+        compose.onAllNodes(hasContentDescription(localized("med.dose.action.skip")).and(hasAnyAncestor(hasTestTag("medications.card.ibu")))).fetchSemanticsNodes().let { assertEquals(0, it.size) }
+        onCard("ibu", localized("med.dose.action.take")).performScrollTo().performClick()
+        compose.waitFor { writes().isNotEmpty() }
+        assertEquals("/api/medications/intake/bulk", writes().single().path)
+        assertTrue(writes().single().body, "\"scheduledFor\":\"2026-11-30T09:41:00Z\"" in writes().single().body)
+    }
+
+    @Test
+    fun `the long press on a card opens its menu, the one on its buttons the form`() {
+        open()
+        compose.onNodeWithTag("medications.card.lis").performTouchInput { longClick(topCenter) }
+        compose.onAllNodesWithText(localized("medications.row.action.archive")).onFirst().assertIsDisplayed()
+        compose.onAllNodesWithText(localized("medications.row.action.hide")).onFirst().performClick()
+        compose.waitFor { compose.onAllNodesWithTag("medications.card.lis").fetchSemanticsNodes().isEmpty() }
+        assertTrue(world.container.medicationVisibilityStore.isHidden("lis"))
+
+        onCard("nap", localized("med.dose.action.take")).performScrollTo().performTouchInput { longClick() }
+        assertEquals(0, compose.onAllNodesWithText(localized("medications.row.action.archive")).fetchSemanticsNodes().size)
+        compose.onAllNodesWithText(localized("med.card.action.deviating_dose")).onFirst().performClick()
+        compose.waitForTag("med.intake_form.outcome")
+        assertTrue(writes().isEmpty())
+    }
+
+    @Test
+    fun `the page opens from the card and asks for what iOS asks for`() {
+        open()
+        world.asked.clear()
+        compose.onNodeWithTag("medications.card.lis").performTouchInput { down(topCenter); up() }
+        compose.waitForTag("related.row.medication")
+        settle()
+        assertEquals(
+            listOf(
+                "/api/medications/lis", "/api/medications/lis/compliance", "/api/medications/lis/dose-history", "/api/medications/lis/glp1",
+                "/api/medications/lis/intake", "/api/medications/lis/inventory",
+            ),
+            world.asked.map { it.path.substringBefore('?') }.distinct().sorted(),
+        )
+    }
+
+    @Test
+    fun `take on the page settles the dose the server names`() {
+        openPage("nap")
+        compose.onNodeWithTag("MedicationDetail.dose.take").performScrollTo().performClick()
+        compose.waitFor { writes().isNotEmpty() }
+        assertEquals("/api/medications/intake", writes().first().path)
+        compose.waitForTag("hl.undoToast")
+    }
+
+    @Test
+    fun `an entry is deleted at once and offers the way back`() {
+        openPage("lis")
+        compose.onAllNodes(hasText("10:20", substring = true).or(hasText("11:20", substring = true))).onFirst().performScrollTo().performTouchInput { longClick() }
+        compose.onAllNodesWithText(localized("Delete")).onFirst().performClick()
+        compose.waitFor { writes().any { it.method == "DELETE" } }
+        assertEquals("/api/medications/lis/intake/h2", writes().first { it.method == "DELETE" }.path)
+        compose.waitFor { world.container.undoCoordinator.current != null }
+    }
+
+    @Test
+    fun `ending asks first`() {
+        openPage("lis")
+        compose.onNodeWithTag("MedicationDetail.menu").performClick()
+        compose.onNodeWithTag("MedicationDetail.menu.end").performClick()
+        assertTrue(writes().isEmpty())
+        compose.onAllNodesWithText(localized("med.lifecycle.end.confirm.cta")).onFirst().performClick()
+        compose.waitFor { writes().isNotEmpty() }
+        assertEquals("/api/medications/lis/courses/end", writes().first().path)
+    }
+
+    @Test
+    fun `a reminder lands on the card with its dose`() {
+        open()
+        compose.runOnIdle { world.container.appRouter.openMedicationsList("tru", Instant.parse("2026-11-30T09:00:00Z")) }
+        compose.waitForIdle()
+        compose.onNodeWithTag("medications.card.tru").assertIsDisplayed()
+        assertEquals(null, world.container.appRouter.pendingMedicationLanding)
+    }
+
+    @Test
+    fun `the whole history is a page, and back leads to the medication`() {
+        openPage("lis")
+        compose.onNodeWithTag("med.history.showAll").performScrollTo().performClick()
+        compose.waitFor { compose.onAllNodesWithTag("med.history.showAll").fetchSemanticsNodes().isEmpty() }
+        assertNotNull(compose.onAllNodesWithText(localized("History")).fetchSemanticsNodes().firstOrNull())
+        compose.runOnUiThread { compose.activity.onBackPressedDispatcher.onBackPressed() }
+        compose.waitForTag("med.history.showAll")
+        assertEquals(1, world.container.appRouter.medsPath.size)
+    }
+
+    @Test
+    fun `a row moved past its neighbour sends the new order and the state it was made from`() {
+        open()
+        compose.onNodeWithTag("medications.header.customizeButton").performClick()
+        compose.waitForTag("medications.layout.handle.lis")
+        compose.onNodeWithTag("medications.layout.handle.lis").performTouchInput { swipe(center, center.copy(y = center.y + height * 1.4f), durationMillis = 400) }
+        compose.waitFor { writes().isNotEmpty() }
+        val write = writes().single()
+        assertEquals("PUT /api/medications/layout", "${write.method} ${write.path}")
+        assertTrue(write.body, "\"order\":[\"nap\",\"lis\"," in write.body && "\"baseUpdatedAt\":\"2026-11-01T08:00:00Z\"" in write.body)
+    }
+
+    /** So the module needs no test manifest. */
+    private class EmptyActivity : ExternalResource() {
+        override fun before() {
+            val application = ApplicationProvider.getApplicationContext<Application>()
+            shadowOf(application.packageManager).addOrUpdateActivity(
+                ActivityInfo().apply {
+                    packageName = application.packageName
+                    name = ComponentName(application, ComponentActivity::class.java).className
+                    theme = android.R.style.Theme_Material_Light_NoActionBar
+                },
+            )
+        }
+    }
+}

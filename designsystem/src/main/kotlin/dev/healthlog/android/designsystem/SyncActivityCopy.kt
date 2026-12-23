@@ -15,7 +15,7 @@ import java.util.Locale
 import kotlin.math.abs
 
 /** The sentences about the last sync, the same in the footer, the header and the panel. */
-internal object SyncActivityCopy {
+object SyncActivityCopy {
     /** Seconds in which a sync was "just now". */
     const val justNowWindow = 60.0
 

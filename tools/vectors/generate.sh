@@ -22,7 +22,9 @@ ios/DesignSystem/HLTimeFormat.swift
 ios/DesignSystem/HLValueFormat.swift
 ios/Screens/Charts/MetricChartMath.swift
 ios/Screens/Medications/CadenceFormModel.swift
+ios/Screens/Medications/ActiveMedicationsSection+AdHocResolution.swift
 ios/Screens/Medications/MedicationCadenceLogic.swift
+ios/Screens/Medications/MedicationLowStockTrigger.swift
 ios/WidgetShared/MedicationDoseVocabulary.swift
 cut
 LIST
@@ -55,6 +57,37 @@ cut_block() { # <file> <first line, as a pattern> <indentation>
     cut_block Screens/Medications/MedicationScheduleRows.swift 'enum MedicationScheduleRows'
     cut_block Screens/Medications/MedicationScheduleRows.swift 'extension MedicationScheduleDTO'
 } > core/cut/Medications.swift
+
+# The rules of the medication cards and pages, out of the views that hold them.
+members() { # <file> <type> <first lines, as patterns>
+    file=$1 type=$2
+    shift 2
+    echo "$type {"
+    for member in "$@"; do cut_block "$file" "$member" '    '; done
+    echo '}'
+}
+{
+    echo 'import SwiftUI'
+    cut_block Screens/Medications/MedicationQuickIntakeValues.swift 'enum MedicationDueRule'
+    members Screens/Medications/ActiveMedicationsSection.swift 'enum ActiveMedicationsSection' \
+        'nonisolated static func lastTakenAt' 'nonisolated static func snoozedUntil' 'nonisolated static func serverWindowStatus' \
+        'nonisolated static func resolveDispatchDose'
+    members Screens/Medications/ActiveMedicationRow.swift 'enum MedicationCard' \
+        'nonisolated static func resolveWindowStatus' 'nonisolated static func computeNextDose'
+    members Screens/Medications/MedicationDetailScreen+Sections.swift 'enum MedicationHeroSection' \
+        'nonisolated static func lastTaken' 'nonisolated static func latestTake' 'nonisolated static func nextDose'
+    members Screens/Medications/MedicationHeroNextDose.swift 'extension MedicationHeroSection' \
+        'enum NextWording' 'nonisolated static func nextWording' 'private nonisolated static func isSameSlot' 'nonisolated static func livePhase'
+    members Screens/Medications/MedicationDetailDoseActions.swift 'enum MedicationDetailDoseActions' \
+        'nonisolated static func offersActions' 'nonisolated static func currentOpenDose' 'nonisolated static func openDose' 'nonisolated static func look'
+    members Screens/Medications/MedicationInventorySection.swift 'enum MedicationInventorySection' \
+        'nonisolated static func isEmpty' 'enum SummaryLine' 'nonisolated static func summaryLine' 'nonisolated static func capacityDoseString' \
+        'nonisolated static func expiredUnitsString' 'nonisolated static func remainingDoseString' 'nonisolated static func runwayWithinThreshold' \
+        'nonisolated static func doseString'
+    # Two functions of one name; the first is taken above.
+    awk '/nonisolated static func doseString.*units: Double,/ { on = 1; print "extension MedicationInventorySection {" } on { print } on && /^    }/ { print "}"; exit }' \
+        "$ios/Screens/Medications/MedicationInventorySection.swift"
+} > core/cut/Cards.swift
 
 # The closure that opens on a line, as the body of a function.
 cut_closure() { # <file> <opening line, as a pattern> <signature>

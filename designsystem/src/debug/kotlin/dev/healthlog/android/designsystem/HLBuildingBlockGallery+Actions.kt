@@ -15,6 +15,9 @@ import dev.healthlog.android.medicalsources.MedicalSourceTopic
 import dev.healthlog.android.models.MetricKind
 import dev.healthlog.android.stores.SyncAttention
 import dev.healthlog.android.util.HLClock
+import dev.healthlog.android.util.HLError
+import dev.healthlog.android.util.RecentFailure
+import dev.healthlog.android.util.RecentFailureLog
 
 // Swift: HLActionBlockGallery, a page of its own. Here its sections are pages of HLBuildingBlockGallery.
 // omitted: launchArgument, HLActionBlockGallery, single, multiple, filterOn, sourceURL: the choices and the composer are not transferred yet
@@ -90,9 +93,15 @@ internal fun textsAndFields() {
 
 @Composable
 internal fun banners() {
+    // A log of its own with one failure, so the banner has an id to show.
+    val failed = remember {
+        RecentFailureLog().apply {
+            record(RecentFailure(HLClock.now(), "GET", "/api/medications", 500, errorCode = null, requestId = "7f3a91c4-22d1", kind = RecentFailure.Kind.status))
+        }
+    }
     HLSectionHeader("Fehler über einer Seite")
-    ErrorBanner(ErrorBannerContent("Der Server antwortet nicht.", errorID = "7f3a91c4-22d1"), retry = {})
-    ErrorBanner(ErrorBannerContent("Keine Verbindung zum Internet."))
+    ErrorBanner(HLError.Server(500, code = null, message = ""), failureLog = failed, retry = {})
+    ErrorBanner(HLError.Offline)
     HLSectionHeader("Laute Erinnerungen")
     CriticalAlarmFailureBanner(listOf("Lisinopril", "Metformin")) {}
     HLSectionHeader("Abgeschalteter Bereich")

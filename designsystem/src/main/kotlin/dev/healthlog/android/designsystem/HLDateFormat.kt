@@ -64,15 +64,7 @@ enum class HLDateFormat(override val rawValue: String) : RawRepresentable {
         const val defaultsKey = "hl.settings.dateFormat"
 
         /** What the server said last. */
-        fun current(defaults: UserDefaults): HLDateFormat = entries.fromRawValue(defaults.string(forKey = defaultsKey)) ?: auto
-
-        /**
-         * The formats of the account, for the texts that are built without its
-         * settings at hand. iOS reads `UserDefaults.standard`; the app sets
-         * this from the same two keys.
-         */
-        @Volatile
-        var defaults: UserDefaults? = null
+        fun current(defaults: UserDefaults = UserDefaults.standard): HLDateFormat = entries.fromRawValue(defaults.string(forKey = defaultsKey)) ?: auto
 
         private fun dateTimeLocale(dateOrder: Locale, timeFormat: HLTimeFormat): Locale = when (timeFormat) {
             HLTimeFormat.auto -> dateOrder
@@ -86,15 +78,13 @@ enum class HLDateFormat(override val rawValue: String) : RawRepresentable {
             HLTimeFormat.twentyFourHour -> "Hm"
         }
 
-        fun date(date: Instant, style: Style = Style.abbreviated): String = (defaults?.let(::current) ?: auto).formatDate(date, style)
+        fun date(date: Instant, style: Style = Style.abbreviated): String = current().formatDate(date, style)
 
-        fun dateTime(date: Instant, style: Style = Style.abbreviated): String {
-            val defaults = defaults ?: return auto.formatDateTime(date, style)
-            return current(defaults).formatDateTime(date, style, HLTimeFormat.current(defaults))
-        }
+        fun dateTime(date: Instant, style: Style = Style.abbreviated): String =
+            current().formatDateTime(date, style, HLTimeFormat.current(UserDefaults.standard))
 
         /** The clock in the account's format. */
-        internal fun time(date: Instant): String = defaults?.let { HLTimeFormat.time(date, it) } ?: HLTimeFormat.auto.formatTime(date)
+        internal fun time(date: Instant): String = HLTimeFormat.time(date, UserDefaults.standard)
 
         /** "30 Nov", with the year only when it is another one. */
         fun dayMonth(date: Instant, relativeTo: Instant = HLClock.now(), locale: Locale = Locale.getDefault(), calendar: Calendar = Calendar.current): String =

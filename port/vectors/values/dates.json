@@ -2017,6 +2017,678 @@
   },
   {
     "at" : 1796032800,
+    "locale" : "en_CA",
+    "skeleton" : "yMd",
+    "text" : "2026-11-30",
+    "zone" : "Europe\/Berlin"
+  },
+  {
+    "at" : 1796032800,
+    "locale" : "en_CA",
+    "skeleton" : "yMMMd",
+    "text" : "Nov 30, 2026",
+    "zone" : "Europe\/Berlin"
+  },
+  {
+    "at" : 1796032800,
+    "locale" : "en_CA",
+    "skeleton" : "yMMMMd",
+    "text" : "November 30, 2026",
+    "zone" : "Europe\/Berlin"
+  },
+  {
+    "at" : 1796032800,
+    "locale" : "en_CA",
+    "skeleton" : "yMMMMEEEEd",
+    "text" : "Monday, November 30, 2026",
+    "zone" : "Europe\/Berlin"
+  },
+  {
+    "at" : 1796032800,
+    "locale" : "en_CA",
+    "skeleton" : "yMdjm",
+    "text" : "2026-11-30, 11:00 AM",
+    "zone" : "Europe\/Berlin"
+  },
+  {
+    "at" : 1796032800,
+    "locale" : "en_CA",
+    "skeleton" : "yMMMdjm",
+    "text" : "Nov 30, 2026 at 11:00 AM",
+    "zone" : "Europe\/Berlin"
+  },
+  {
+    "at" : 1796032800,
+    "locale" : "en_CA",
+    "skeleton" : "yMMMMdjm",
+    "text" : "November 30, 2026 at 11:00 AM",
+    "zone" : "Europe\/Berlin"
+  },
+  {
+    "at" : 1796032800,
+    "locale" : "en_CA",
+    "skeleton" : "yMMMMEEEEdjm",
+    "text" : "Monday, November 30, 2026 at 11:00 AM",
+    "zone" : "Europe\/Berlin"
+  },
+  {
+    "at" : 1796032800,
+    "locale" : "en_CA",
+    "skeleton" : "MMMd",
+    "text" : "Nov 30",
+    "zone" : "Europe\/Berlin"
+  },
+  {
+    "at" : 1796032800,
+    "locale" : "en_CA",
+    "skeleton" : "EEEE",
+    "text" : "Monday",
+    "zone" : "Europe\/Berlin"
+  },
+  {
+    "at" : 1796032800,
+    "locale" : "en_CA",
+    "skeleton" : "EEE",
+    "text" : "Mon",
+    "zone" : "Europe\/Berlin"
+  },
+  {
+    "at" : 1796032800,
+    "locale" : "en_CA",
+    "skeleton" : "EEEEMMMd",
+    "text" : "Monday, Nov 30",
+    "zone" : "Europe\/Berlin"
+  },
+  {
+    "at" : 1796032800,
+    "locale" : "en_CA",
+    "skeleton" : "yMMMM",
+    "text" : "November 2026",
+    "zone" : "Europe\/Berlin"
+  },
+  {
+    "at" : 1796032800,
+    "locale" : "en_CA",
+    "skeleton" : "yyMMM",
+    "text" : "Nov 26",
+    "zone" : "Europe\/Berlin"
+  },
+  {
+    "at" : 1796032800,
+    "locale" : "en_CA",
+    "skeleton" : "jm",
+    "text" : "11:00 AM",
+    "zone" : "Europe\/Berlin"
+  },
+  {
+    "at" : 1796032800,
+    "locale" : "en_CA",
+    "skeleton" : "MMMdjm",
+    "text" : "Nov 30 at 11:00 AM",
+    "zone" : "Europe\/Berlin"
+  },
+  {
+    "at" : 1796032800,
+    "locale" : "en_CA",
+    "skeleton" : "yMdhm",
+    "text" : "2026-11-30, 11:00 AM",
+    "zone" : "Europe\/Berlin"
+  },
+  {
+    "at" : 1796032800,
+    "locale" : "en_CA",
+    "skeleton" : "yMMMdhm",
+    "text" : "Nov 30, 2026 at 11:00 AM",
+    "zone" : "Europe\/Berlin"
+  },
+  {
+    "at" : 1796032800,
+    "locale" : "en_CA",
+    "skeleton" : "yMMMMdhm",
+    "text" : "November 30, 2026 at 11:00 AM",
+    "zone" : "Europe\/Berlin"
+  },
+  {
+    "at" : 1796032800,
+    "locale" : "en_CA",
+    "skeleton" : "yMMMMEEEEdhm",
+    "text" : "Monday, November 30, 2026 at 11:00 AM",
+    "zone" : "Europe\/Berlin"
+  },
+  {
+    "at" : 1796032800,
+    "locale" : "en_CA",
+    "skeleton" : "yMdHm",
+    "text" : "2026-11-30, 11:00",
+    "zone" : "Europe\/Berlin"
+  },
+  {
+    "at" : 1796032800,
+    "locale" : "en_CA",
+    "skeleton" : "yMMMdHm",
+    "text" : "Nov 30, 2026 at 11:00",
+    "zone" : "Europe\/Berlin"
+  },
+  {
+    "at" : 1796032800,
+    "locale" : "en_CA",
+    "skeleton" : "yMMMMdHm",
+    "text" : "November 30, 2026 at 11:00",
+    "zone" : "Europe\/Berlin"
+  },
+  {
+    "at" : 1796032800,
+    "locale" : "en_CA",
+    "skeleton" : "yMMMMEEEEdHm",
+    "text" : "Monday, November 30, 2026 at 11:00",
+    "zone" : "Europe\/Berlin"
+  },
+  {
+    "at" : 1772348400,
+    "locale" : "en_CA",
+    "skeleton" : "yMd",
+    "text" : "2026-03-01",
+    "zone" : "Europe\/Berlin"
+  },
+  {
+    "at" : 1772348400,
+    "locale" : "en_CA",
+    "skeleton" : "yMMMd",
+    "text" : "Mar 1, 2026",
+    "zone" : "Europe\/Berlin"
+  },
+  {
+    "at" : 1772348400,
+    "locale" : "en_CA",
+    "skeleton" : "yMMMMd",
+    "text" : "March 1, 2026",
+    "zone" : "Europe\/Berlin"
+  },
+  {
+    "at" : 1772348400,
+    "locale" : "en_CA",
+    "skeleton" : "yMMMMEEEEd",
+    "text" : "Sunday, March 1, 2026",
+    "zone" : "Europe\/Berlin"
+  },
+  {
+    "at" : 1772348400,
+    "locale" : "en_CA",
+    "skeleton" : "yMdjm",
+    "text" : "2026-03-01, 8:00 AM",
+    "zone" : "Europe\/Berlin"
+  },
+  {
+    "at" : 1772348400,
+    "locale" : "en_CA",
+    "skeleton" : "yMMMdjm",
+    "text" : "Mar 1, 2026 at 8:00 AM",
+    "zone" : "Europe\/Berlin"
+  },
+  {
+    "at" : 1772348400,
+    "locale" : "en_CA",
+    "skeleton" : "yMMMMdjm",
+    "text" : "March 1, 2026 at 8:00 AM",
+    "zone" : "Europe\/Berlin"
+  },
+  {
+    "at" : 1772348400,
+    "locale" : "en_CA",
+    "skeleton" : "yMMMMEEEEdjm",
+    "text" : "Sunday, March 1, 2026 at 8:00 AM",
+    "zone" : "Europe\/Berlin"
+  },
+  {
+    "at" : 1772348400,
+    "locale" : "en_CA",
+    "skeleton" : "MMMd",
+    "text" : "Mar 1",
+    "zone" : "Europe\/Berlin"
+  },
+  {
+    "at" : 1772348400,
+    "locale" : "en_CA",
+    "skeleton" : "EEEE",
+    "text" : "Sunday",
+    "zone" : "Europe\/Berlin"
+  },
+  {
+    "at" : 1772348400,
+    "locale" : "en_CA",
+    "skeleton" : "EEE",
+    "text" : "Sun",
+    "zone" : "Europe\/Berlin"
+  },
+  {
+    "at" : 1772348400,
+    "locale" : "en_CA",
+    "skeleton" : "EEEEMMMd",
+    "text" : "Sunday, Mar 1",
+    "zone" : "Europe\/Berlin"
+  },
+  {
+    "at" : 1772348400,
+    "locale" : "en_CA",
+    "skeleton" : "yMMMM",
+    "text" : "March 2026",
+    "zone" : "Europe\/Berlin"
+  },
+  {
+    "at" : 1772348400,
+    "locale" : "en_CA",
+    "skeleton" : "yyMMM",
+    "text" : "Mar 26",
+    "zone" : "Europe\/Berlin"
+  },
+  {
+    "at" : 1772348400,
+    "locale" : "en_CA",
+    "skeleton" : "jm",
+    "text" : "8:00 AM",
+    "zone" : "Europe\/Berlin"
+  },
+  {
+    "at" : 1772348400,
+    "locale" : "en_CA",
+    "skeleton" : "MMMdjm",
+    "text" : "Mar 1 at 8:00 AM",
+    "zone" : "Europe\/Berlin"
+  },
+  {
+    "at" : 1772348400,
+    "locale" : "en_CA",
+    "skeleton" : "yMdhm",
+    "text" : "2026-03-01, 8:00 AM",
+    "zone" : "Europe\/Berlin"
+  },
+  {
+    "at" : 1772348400,
+    "locale" : "en_CA",
+    "skeleton" : "yMMMdhm",
+    "text" : "Mar 1, 2026 at 8:00 AM",
+    "zone" : "Europe\/Berlin"
+  },
+  {
+    "at" : 1772348400,
+    "locale" : "en_CA",
+    "skeleton" : "yMMMMdhm",
+    "text" : "March 1, 2026 at 8:00 AM",
+    "zone" : "Europe\/Berlin"
+  },
+  {
+    "at" : 1772348400,
+    "locale" : "en_CA",
+    "skeleton" : "yMMMMEEEEdhm",
+    "text" : "Sunday, March 1, 2026 at 8:00 AM",
+    "zone" : "Europe\/Berlin"
+  },
+  {
+    "at" : 1772348400,
+    "locale" : "en_CA",
+    "skeleton" : "yMdHm",
+    "text" : "2026-03-01, 08:00",
+    "zone" : "Europe\/Berlin"
+  },
+  {
+    "at" : 1772348400,
+    "locale" : "en_CA",
+    "skeleton" : "yMMMdHm",
+    "text" : "Mar 1, 2026 at 08:00",
+    "zone" : "Europe\/Berlin"
+  },
+  {
+    "at" : 1772348400,
+    "locale" : "en_CA",
+    "skeleton" : "yMMMMdHm",
+    "text" : "March 1, 2026 at 08:00",
+    "zone" : "Europe\/Berlin"
+  },
+  {
+    "at" : 1772348400,
+    "locale" : "en_CA",
+    "skeleton" : "yMMMMEEEEdHm",
+    "text" : "Sunday, March 1, 2026 at 08:00",
+    "zone" : "Europe\/Berlin"
+  },
+  {
+    "at" : 1772320200,
+    "locale" : "en_CA",
+    "skeleton" : "yMd",
+    "text" : "2026-03-01",
+    "zone" : "Europe\/Berlin"
+  },
+  {
+    "at" : 1772320200,
+    "locale" : "en_CA",
+    "skeleton" : "yMMMd",
+    "text" : "Mar 1, 2026",
+    "zone" : "Europe\/Berlin"
+  },
+  {
+    "at" : 1772320200,
+    "locale" : "en_CA",
+    "skeleton" : "yMMMMd",
+    "text" : "March 1, 2026",
+    "zone" : "Europe\/Berlin"
+  },
+  {
+    "at" : 1772320200,
+    "locale" : "en_CA",
+    "skeleton" : "yMMMMEEEEd",
+    "text" : "Sunday, March 1, 2026",
+    "zone" : "Europe\/Berlin"
+  },
+  {
+    "at" : 1772320200,
+    "locale" : "en_CA",
+    "skeleton" : "yMdjm",
+    "text" : "2026-03-01, 12:10 AM",
+    "zone" : "Europe\/Berlin"
+  },
+  {
+    "at" : 1772320200,
+    "locale" : "en_CA",
+    "skeleton" : "yMMMdjm",
+    "text" : "Mar 1, 2026 at 12:10 AM",
+    "zone" : "Europe\/Berlin"
+  },
+  {
+    "at" : 1772320200,
+    "locale" : "en_CA",
+    "skeleton" : "yMMMMdjm",
+    "text" : "March 1, 2026 at 12:10 AM",
+    "zone" : "Europe\/Berlin"
+  },
+  {
+    "at" : 1772320200,
+    "locale" : "en_CA",
+    "skeleton" : "yMMMMEEEEdjm",
+    "text" : "Sunday, March 1, 2026 at 12:10 AM",
+    "zone" : "Europe\/Berlin"
+  },
+  {
+    "at" : 1772320200,
+    "locale" : "en_CA",
+    "skeleton" : "MMMd",
+    "text" : "Mar 1",
+    "zone" : "Europe\/Berlin"
+  },
+  {
+    "at" : 1772320200,
+    "locale" : "en_CA",
+    "skeleton" : "EEEE",
+    "text" : "Sunday",
+    "zone" : "Europe\/Berlin"
+  },
+  {
+    "at" : 1772320200,
+    "locale" : "en_CA",
+    "skeleton" : "EEE",
+    "text" : "Sun",
+    "zone" : "Europe\/Berlin"
+  },
+  {
+    "at" : 1772320200,
+    "locale" : "en_CA",
+    "skeleton" : "EEEEMMMd",
+    "text" : "Sunday, Mar 1",
+    "zone" : "Europe\/Berlin"
+  },
+  {
+    "at" : 1772320200,
+    "locale" : "en_CA",
+    "skeleton" : "yMMMM",
+    "text" : "March 2026",
+    "zone" : "Europe\/Berlin"
+  },
+  {
+    "at" : 1772320200,
+    "locale" : "en_CA",
+    "skeleton" : "yyMMM",
+    "text" : "Mar 26",
+    "zone" : "Europe\/Berlin"
+  },
+  {
+    "at" : 1772320200,
+    "locale" : "en_CA",
+    "skeleton" : "jm",
+    "text" : "12:10 AM",
+    "zone" : "Europe\/Berlin"
+  },
+  {
+    "at" : 1772320200,
+    "locale" : "en_CA",
+    "skeleton" : "MMMdjm",
+    "text" : "Mar 1 at 12:10 AM",
+    "zone" : "Europe\/Berlin"
+  },
+  {
+    "at" : 1772320200,
+    "locale" : "en_CA",
+    "skeleton" : "yMdhm",
+    "text" : "2026-03-01, 12:10 AM",
+    "zone" : "Europe\/Berlin"
+  },
+  {
+    "at" : 1772320200,
+    "locale" : "en_CA",
+    "skeleton" : "yMMMdhm",
+    "text" : "Mar 1, 2026 at 12:10 AM",
+    "zone" : "Europe\/Berlin"
+  },
+  {
+    "at" : 1772320200,
+    "locale" : "en_CA",
+    "skeleton" : "yMMMMdhm",
+    "text" : "March 1, 2026 at 12:10 AM",
+    "zone" : "Europe\/Berlin"
+  },
+  {
+    "at" : 1772320200,
+    "locale" : "en_CA",
+    "skeleton" : "yMMMMEEEEdhm",
+    "text" : "Sunday, March 1, 2026 at 12:10 AM",
+    "zone" : "Europe\/Berlin"
+  },
+  {
+    "at" : 1772320200,
+    "locale" : "en_CA",
+    "skeleton" : "yMdHm",
+    "text" : "2026-03-01, 00:10",
+    "zone" : "Europe\/Berlin"
+  },
+  {
+    "at" : 1772320200,
+    "locale" : "en_CA",
+    "skeleton" : "yMMMdHm",
+    "text" : "Mar 1, 2026 at 00:10",
+    "zone" : "Europe\/Berlin"
+  },
+  {
+    "at" : 1772320200,
+    "locale" : "en_CA",
+    "skeleton" : "yMMMMdHm",
+    "text" : "March 1, 2026 at 00:10",
+    "zone" : "Europe\/Berlin"
+  },
+  {
+    "at" : 1772320200,
+    "locale" : "en_CA",
+    "skeleton" : "yMMMMEEEEdHm",
+    "text" : "Sunday, March 1, 2026 at 00:10",
+    "zone" : "Europe\/Berlin"
+  },
+  {
+    "at" : 1772373600,
+    "locale" : "en_CA",
+    "skeleton" : "yMd",
+    "text" : "2026-03-01",
+    "zone" : "Europe\/Berlin"
+  },
+  {
+    "at" : 1772373600,
+    "locale" : "en_CA",
+    "skeleton" : "yMMMd",
+    "text" : "Mar 1, 2026",
+    "zone" : "Europe\/Berlin"
+  },
+  {
+    "at" : 1772373600,
+    "locale" : "en_CA",
+    "skeleton" : "yMMMMd",
+    "text" : "March 1, 2026",
+    "zone" : "Europe\/Berlin"
+  },
+  {
+    "at" : 1772373600,
+    "locale" : "en_CA",
+    "skeleton" : "yMMMMEEEEd",
+    "text" : "Sunday, March 1, 2026",
+    "zone" : "Europe\/Berlin"
+  },
+  {
+    "at" : 1772373600,
+    "locale" : "en_CA",
+    "skeleton" : "yMdjm",
+    "text" : "2026-03-01, 3:00 PM",
+    "zone" : "Europe\/Berlin"
+  },
+  {
+    "at" : 1772373600,
+    "locale" : "en_CA",
+    "skeleton" : "yMMMdjm",
+    "text" : "Mar 1, 2026 at 3:00 PM",
+    "zone" : "Europe\/Berlin"
+  },
+  {
+    "at" : 1772373600,
+    "locale" : "en_CA",
+    "skeleton" : "yMMMMdjm",
+    "text" : "March 1, 2026 at 3:00 PM",
+    "zone" : "Europe\/Berlin"
+  },
+  {
+    "at" : 1772373600,
+    "locale" : "en_CA",
+    "skeleton" : "yMMMMEEEEdjm",
+    "text" : "Sunday, March 1, 2026 at 3:00 PM",
+    "zone" : "Europe\/Berlin"
+  },
+  {
+    "at" : 1772373600,
+    "locale" : "en_CA",
+    "skeleton" : "MMMd",
+    "text" : "Mar 1",
+    "zone" : "Europe\/Berlin"
+  },
+  {
+    "at" : 1772373600,
+    "locale" : "en_CA",
+    "skeleton" : "EEEE",
+    "text" : "Sunday",
+    "zone" : "Europe\/Berlin"
+  },
+  {
+    "at" : 1772373600,
+    "locale" : "en_CA",
+    "skeleton" : "EEE",
+    "text" : "Sun",
+    "zone" : "Europe\/Berlin"
+  },
+  {
+    "at" : 1772373600,
+    "locale" : "en_CA",
+    "skeleton" : "EEEEMMMd",
+    "text" : "Sunday, Mar 1",
+    "zone" : "Europe\/Berlin"
+  },
+  {
+    "at" : 1772373600,
+    "locale" : "en_CA",
+    "skeleton" : "yMMMM",
+    "text" : "March 2026",
+    "zone" : "Europe\/Berlin"
+  },
+  {
+    "at" : 1772373600,
+    "locale" : "en_CA",
+    "skeleton" : "yyMMM",
+    "text" : "Mar 26",
+    "zone" : "Europe\/Berlin"
+  },
+  {
+    "at" : 1772373600,
+    "locale" : "en_CA",
+    "skeleton" : "jm",
+    "text" : "3:00 PM",
+    "zone" : "Europe\/Berlin"
+  },
+  {
+    "at" : 1772373600,
+    "locale" : "en_CA",
+    "skeleton" : "MMMdjm",
+    "text" : "Mar 1 at 3:00 PM",
+    "zone" : "Europe\/Berlin"
+  },
+  {
+    "at" : 1772373600,
+    "locale" : "en_CA",
+    "skeleton" : "yMdhm",
+    "text" : "2026-03-01, 3:00 PM",
+    "zone" : "Europe\/Berlin"
+  },
+  {
+    "at" : 1772373600,
+    "locale" : "en_CA",
+    "skeleton" : "yMMMdhm",
+    "text" : "Mar 1, 2026 at 3:00 PM",
+    "zone" : "Europe\/Berlin"
+  },
+  {
+    "at" : 1772373600,
+    "locale" : "en_CA",
+    "skeleton" : "yMMMMdhm",
+    "text" : "March 1, 2026 at 3:00 PM",
+    "zone" : "Europe\/Berlin"
+  },
+  {
+    "at" : 1772373600,
+    "locale" : "en_CA",
+    "skeleton" : "yMMMMEEEEdhm",
+    "text" : "Sunday, March 1, 2026 at 3:00 PM",
+    "zone" : "Europe\/Berlin"
+  },
+  {
+    "at" : 1772373600,
+    "locale" : "en_CA",
+    "skeleton" : "yMdHm",
+    "text" : "2026-03-01, 15:00",
+    "zone" : "Europe\/Berlin"
+  },
+  {
+    "at" : 1772373600,
+    "locale" : "en_CA",
+    "skeleton" : "yMMMdHm",
+    "text" : "Mar 1, 2026 at 15:00",
+    "zone" : "Europe\/Berlin"
+  },
+  {
+    "at" : 1772373600,
+    "locale" : "en_CA",
+    "skeleton" : "yMMMMdHm",
+    "text" : "March 1, 2026 at 15:00",
+    "zone" : "Europe\/Berlin"
+  },
+  {
+    "at" : 1772373600,
+    "locale" : "en_CA",
+    "skeleton" : "yMMMMEEEEdHm",
+    "text" : "Sunday, March 1, 2026 at 15:00",
+    "zone" : "Europe\/Berlin"
+  },
+  {
+    "at" : 1796032800,
     "locale" : "es_ES",
     "skeleton" : "yMd",
     "text" : "30\/11\/2026",

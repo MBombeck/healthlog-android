@@ -15,7 +15,7 @@ let forms: [(String, Date.FormatStyle)] = [
     ("MMMdjm", Date.FormatStyle().day().month(.abbreviated).hour().minute()),
 ]
 var rows: [Row] = []
-for identifier in ["de_DE", "en_US", "en_GB", "es_ES", "ko_KR", "nl_NL"] {
+for identifier in ["de_DE", "en_US", "en_GB", "en_CA", "es_ES", "ko_KR", "nl_NL"] {
     for at in [1_796_032_800, 1_772_348_400, 1_772_320_200, 1_772_373_600] as [Int64] {
         for (skeleton, form) in forms {
             var form = form.locale(Locale(identifier: identifier))

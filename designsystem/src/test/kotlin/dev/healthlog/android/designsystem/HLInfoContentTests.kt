@@ -5,6 +5,7 @@ import androidx.test.core.app.ApplicationProvider
 import dev.healthlog.android.medicalsources.MedicalSourceCatalog
 import dev.healthlog.android.medicalsources.MedicalSourceID
 import dev.healthlog.android.medicalsources.MedicalSourceTopic
+import dev.healthlog.android.medicalsources.sources
 import dev.healthlog.android.models.MetricKind
 import dev.healthlog.android.util.Localized
 import dev.healthlog.android.util.localized

@@ -32,8 +32,7 @@ import org.junit.Test
 
 /** The motions frame by frame: against the values of SwiftUI, and with a finger in between. */
 class MotionTraceTest(private val variant: CaptureVariant) : ScreenCapture(variant) {
-    /** Pixels per dp of the test phone. */
-    private val density = 3f
+    private val pixelsPerDp = 3f
 
     @Before
     fun once() = assumeTrue(variant == CaptureVariant.germanLight)
@@ -72,8 +71,8 @@ class MotionTraceTest(private val variant: CaptureVariant) : ScreenCapture(varia
 
     private var isShown by mutableStateOf(false)
     private var dismissals = 0
-    private val standing = (CaptureVariant.TOP_INSET + 8) * density
-    private val closed = CaptureVariant.HEIGHT * density
+    private val standing = (CaptureVariant.TOP_INSET + 8) * pixelsPerDp
+    private val closed = CaptureVariant.HEIGHT * pixelsPerDp
 
     /** Runs [gesture] on a page with a sheet that is not shown yet. */
     private fun sheet(name: String, gesture: ComposeContentTestRule.() -> Unit) = capture("motion-$name", before = gesture) {
@@ -132,7 +131,7 @@ class MotionTraceTest(private val variant: CaptureVariant) : ScreenCapture(varia
             frameByFrame {
                 val released = throwDown(speed = 2000)
                 val seen = record(12) { y("sheet") }
-                val flight = SwiftMotion.flight("sheet", from = (released - closed).toDouble(), speed = 2000.0 * density)
+                val flight = SwiftMotion.flight("sheet", from = (released - closed).toDouble(), speed = 2000.0 * pixelsPerDp)
                 assertFollows(seen, atRest = released, tolerance = (closed - released) * 0.03) { closed + flight(it) }
             }
             waitForIdle()
@@ -270,7 +269,7 @@ class MotionTraceTest(private val variant: CaptureVariant) : ScreenCapture(varia
                 val from = pulled(shift)
                 touch("page") { up() }
                 val seen = record(40) { y("content") - rest }
-                val duration = 200 + 200 * (from / density / 120).coerceAtMost(1f)
+                val duration = 200 + 200 * (from / pixelsPerDp / 120).coerceAtMost(1f)
                 assertFollows(seen, atRest = shift, tolerance = shift * 0.03) { time ->
                     val part = (time / duration).coerceAtMost(1f)
                     if (part == 1f) 0.0 else rubberBand((from * exp(-6.625 * part)).toFloat(), closed).toDouble()
@@ -288,7 +287,7 @@ class MotionTraceTest(private val variant: CaptureVariant) : ScreenCapture(varia
                 val from = pulled(y("content") - rest)
                 touch("page") { up() }
                 val seen = record(60) { y("content") - rest }
-                val flight = SwiftMotion.flight("rubberBand.end", from = from.toDouble(), speed = 3000.0 * density)
+                val flight = SwiftMotion.flight("rubberBand.end", from = from.toDouble(), speed = 3000.0 * pixelsPerDp)
                 val furthest = (0L..800L step 8).maxOf { rubberBand(flight(it).toFloat(), closed) }
                 assertEquals(furthest, seen.max(), furthest * 0.06f)
                 assertEquals(0f, seen.last(), 1.5f)
@@ -310,7 +309,7 @@ class MotionTraceTest(private val variant: CaptureVariant) : ScreenCapture(varia
                 record(60) {}
             }
             waitForIdle()
-            assertTrue("the rest of the throw scrolls the page: ${scroll.value}", scroll.value > 100 * density)
+            assertTrue("the rest of the throw scrolls the page: ${scroll.value}", scroll.value > 100 * pixelsPerDp)
         }
     }
 

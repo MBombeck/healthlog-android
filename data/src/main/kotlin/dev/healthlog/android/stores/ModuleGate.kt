@@ -35,6 +35,10 @@ class ModuleGate(
     var serverFeatures: ServerFeatures? by mutableStateOf(null)
         private set
 
+    /** `AICapabilityGate.reportsCapabilities`. */
+    var reportsAICapabilities by mutableStateOf(false)
+        private set
+
     /** Told of every change, with the state before and after. */
     fun observeModules(observer: (Map<String, Boolean>?, Map<String, Boolean>?) -> Unit) {
         modulesObservers += observer
@@ -80,6 +84,7 @@ class ModuleGate(
         moduleAccess = resolved.moduleAccess
         serverFeatures = resolved.features
         featureMirror.store(resolved.features)
+        reportsAICapabilities = resolved.reportsAICapabilities
         MedicationSnooze.record(serverMinutes = resolved.medicationSnoozeMinutes)
     }
 
@@ -87,6 +92,7 @@ class ModuleGate(
         modules = null
         moduleAccess = null
         serverFeatures = null
+        reportsAICapabilities = false
         featureMirror.store(null)
     }
 
@@ -95,7 +101,7 @@ class ModuleGate(
     }
 }
 
-// omitted: aiCapabilityGate: what the account may do with AI, with the coach package
+// omitted: aiCapabilityGate: what the account may do with AI, with the coach package; whether the server says it is `reportsAICapabilities`
 // omitted: serverFeaturesSink: the uploads of the health data read them, with the sync module
 // omitted: cachedDisabledKinds, cachedDisabledKindsModules: twenty-two lookups need no cache
 // omitted: setEnabled, applyModuleOptimistic, dropAccessEntriesContradicting: switching a module, with the settings package

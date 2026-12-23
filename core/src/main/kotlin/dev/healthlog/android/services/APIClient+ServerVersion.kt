@@ -104,4 +104,4 @@ object MedicationSlotMaterialization {
     fun isAvailable(on: ServerVersionInfo): Boolean = on.isAtLeast(minimumServerVersion)
 }
 
-// omitted: fetchServerVersion: stands beside APIClientProtocol in :data, in APIClient+ServerVersion.kt there
+// inlined: fetchServerVersion: stands beside APIClientProtocol in :data, in APIClient+ServerVersion.kt there

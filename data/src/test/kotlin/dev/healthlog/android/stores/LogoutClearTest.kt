@@ -8,12 +8,15 @@ import dev.healthlog.android.cache.SWRCoordinator
 import dev.healthlog.android.context
 import dev.healthlog.android.repositories.DisclaimerAckRepository
 import dev.healthlog.android.repositories.InsightsTargetsRepository
-import dev.healthlog.android.repositories.MetricInsightsRepository
+import dev.healthlog.android.repositories.MedicationAlreadyTaken
 import dev.healthlog.android.repositories.MedicationsRepository
+import dev.healthlog.android.repositories.MetricInsightsRepository
 import dev.healthlog.android.repositories.MfaEnrollmentRepository
 import dev.healthlog.android.repositories.ModuleGateRepository
 import dev.healthlog.android.repositories.OnboardingTourRepository
+import dev.healthlog.android.repositories.OutboxDiscardNotice
 import dev.healthlog.android.repositories.SettingsRepository
+import dev.healthlog.android.repositories.SyncStateRepository
 import dev.healthlog.android.services.AuthenticatedSessionLeaseRegistry
 import dev.healthlog.android.services.ReachabilityProviding
 import dev.healthlog.android.services.invalidateAuthMeSnapshot
@@ -22,6 +25,8 @@ import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.HLError
 import dev.healthlog.android.util.InMemoryUserDefaults
 import java.util.concurrent.Executors
+import kotlin.time.Duration
+import kotlin.time.Duration.Companion.hours
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -82,7 +87,7 @@ class LogoutClearTest {
     @Test
     fun moduleGate() {
         server.answer = {
-            Answer.data("""{"modules":{"labs":false},"moduleAccess":{"labs":"disabled"},"features":{"trackIntake":true}}""")
+            Answer.data("""{"modules":{"labs":false},"moduleAccess":{"labs":"disabled"},"features":{"trackIntake":true},"ai":{"capabilities":{}}}""")
         }
         assertClearsEverything(
             create = { ModuleGate(ModuleGateRepository(World(server).api)) },
@@ -172,9 +177,45 @@ class LogoutClearTest {
                 }
             },
             clear = { it.clearOnLogout() },
-            kept = mapOf("isLoading" to running, "onProfileTimeZoneChange" to wiring),
+            kept = mapOf(
+                "isLoading" to running, "onProfileTimeZoneChange" to wiring,
+                "appearance" to "light or dark is a choice for this device, not of the account",
+            ),
         )
     }
+
+    @Test
+    fun syncStateStore() {
+        val counts = "the outbox and the requests report their own counts; they settle again after the sign-out"
+        server.answer = { Answer.data(SYNC_STATE) }
+        assertClearsEverything(
+            create = { SyncStateStore(SyncStateRepository(World(server).api), minimumSyncingHold = Duration.ZERO, doneHold = 1.hours) },
+            fill = {
+                onMain {
+                    it.handshake()
+                    it.noteOutboxPending(2)
+                    it.noteOutboxPending(0)
+                    it.noteOutboxPending(1)
+                    it.noteOutboxPending(0)
+                    it.noteDiscarded(listOf(OutboxDiscardNotice("takeMedication", OutboxDiscardNotice.Reason.serverRejected)))
+                }
+            },
+            clear = { onMain { it.clearOnLogout() } },
+            kept = mapOf(
+                "isLoading" to running, "error" to "stands only after a failed exchange, and cleared by the same function",
+                "showsDrainConfirmation" to "taken back by the write that was given up", "pendingOutboxCount" to counts,
+                "activeRevalidationCount" to counts, "outboxPendingSince" to counts, "outboxObservationTask" to wiring,
+                "revalidationObservationTask" to wiring, "handshakeGeneration" to "only counts up",
+            ),
+        )
+    }
+
+    @Test
+    fun alreadyTakenNoticeStore() = assertClearsEverything(
+        create = { AlreadyTakenNoticeStore() },
+        fill = { onMain { it.show(MedicationAlreadyTaken(takenAt = HLClock.now(), source = "web")) } },
+        clear = { onMain { it.clearOnLogout() } },
+    )
 
     @Test
     fun medicationsStore() {
@@ -284,5 +325,10 @@ class LogoutClearTest {
                 "graceDueAt" to "stands only while no factor is demanded, which the other fields say here; cleared by the same function",
             ),
         )
+    }
+
+    private companion object {
+        const val SYNC_STATE = """{"userId":"hermetic-user","timezone":"Europe/Berlin","lastSyncedAt":null,"serverNow":"2026-12-23T12:00:00.000Z",""" +
+            """"measurements":{"lastUpdatedAt":null,"liveCount":3,"tombstonedCount":0}}"""
     }
 }

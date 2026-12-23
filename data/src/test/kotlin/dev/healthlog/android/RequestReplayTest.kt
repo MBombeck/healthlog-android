@@ -12,6 +12,7 @@ import dev.healthlog.android.models.MetricKind
 import dev.healthlog.android.models.tracksIntake
 import dev.healthlog.android.repositories.BloodPressureTimeOfDayRepository
 import dev.healthlog.android.repositories.ChartContextRepository
+import dev.healthlog.android.repositories.CoachReadRepository
 import dev.healthlog.android.repositories.InsightsTargetsRepository
 import dev.healthlog.android.repositories.MeasurementsRepository
 import dev.healthlog.android.repositories.MedicationTherapyLogRepository
@@ -240,6 +241,8 @@ class RequestReplayTest : ReplayTest() {
         }
         say(targets.bpDiastolic?.average30 ?: 0.0, targets.pageSummary.totalTargets, targets.profile?.heightCm ?: 0.0)
         say(measurements.availableKinds().map { it.rawValue }.sorted().joinToString(","))
+        val line = tryOrNull { CoachReadRepository(w.api).fetch(checkNotNull(CoachReadRepository.metric(MetricKind.bloodPressure))) }
+        say("usual range", line != null)
     }
 
     @Test

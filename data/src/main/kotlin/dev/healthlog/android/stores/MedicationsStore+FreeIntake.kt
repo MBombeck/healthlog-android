@@ -76,3 +76,4 @@ fun MedicationsStore.Companion.resolvedSlot(answered: IntakeAnsweredSlot, namedS
     answered.resolved(sent = if (namedSlot) rowScheduledAt else null)
 
 // omitted: noteResolvedSlot, noteAnsweredSlot, refreshResolvedSlotsAfterWrite, refreshResolvedBeyondToday: silence reminders of other days, with the reminder package
+// omitted: refreshResolvedSlotsBeyondToday: silences the reminders of other days, with the reminder package; port/request-differences.tsv names its request

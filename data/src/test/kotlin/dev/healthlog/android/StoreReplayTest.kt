@@ -76,7 +76,6 @@ class StoreReplayTest : ReplayTest() {
     val folder = TemporaryFolder()
 
     private val berlin = ZoneId.of("Europe/Berlin")
-    private val efficacy = mapOf("/efficacy" to "the effect of a medication comes with its own package")
 
     @Before
     fun formatAsTheAppDoes() {
@@ -237,7 +236,7 @@ class StoreReplayTest : ReplayTest() {
     @Test
     fun `one medication on a server without the history`() = detail("store.detailOlderServer")
 
-    private fun detail(name: String) = flow(name, without = efficacy) { w, _ ->
+    private fun detail(name: String) = flow(name, without = leftOut("the page of a medication")) { w, _ ->
         val repo = MedicationsRepository(w.api, w.outbox)
         val medication = repo.list().first()
         val store = MedicationDetailStore(

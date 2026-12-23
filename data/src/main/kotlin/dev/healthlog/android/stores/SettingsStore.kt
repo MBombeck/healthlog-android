@@ -16,14 +16,17 @@ import dev.healthlog.android.models.WeightUnit
 import dev.healthlog.android.repositories.SettingsRepository
 import dev.healthlog.android.services.AuthenticatedSessionLease
 import dev.healthlog.android.services.AuthenticatedSessionLeaseRegistry
+import dev.healthlog.android.util.AppLanguage
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.HLError
+import dev.healthlog.android.util.RawRepresentable
 import dev.healthlog.android.util.StoreEffectDiagnostics
 import dev.healthlog.android.util.UserDefaults
 import dev.healthlog.android.util.fromRawValue
 import dev.healthlog.android.util.trimmingWhitespacesAndNewlines
 import dev.healthlog.android.util.tryOrNull
 import java.time.ZoneId
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.takeWhile
 
 /** Profile, units and time zone of the account. The settings pages bring the rest of it. */
@@ -47,6 +50,10 @@ class SettingsStore(
     var isShowingStaleCache by mutableStateOf(false)
         private set
     var unitPreference by mutableStateOf(HLUnitPreference.current(defaults))
+        private set
+
+    /** Light, dark, or as the phone has it. Dark until someone chooses, whatever the phone says. The page to choose comes with the settings package. */
+    var appearance by mutableStateOf(AppearanceMode.entries.fromRawValue(defaults.string(forKey = Keys.appearance)) ?: AppearanceMode.dark)
         private set
     var glucoseUnit by mutableStateOf(GlucoseUnit.entries.fromRawValue(defaults.string(forKey = Keys.glucoseUnit)) ?: GlucoseUnit.mgdL)
         private set
@@ -88,6 +95,7 @@ class SettingsStore(
                         is SWRState.Fresh -> {
                             error = null
                             adopt(state.value, isStale = false, sessionLease)
+                            backfillAccountLanguageIfNeeded(sessionLease)
                         }
                         is SWRState.Failed -> {
                             state.lastKnown?.let { adopt(it, isStale = true, sessionLease) }
@@ -104,10 +112,44 @@ class SettingsStore(
         profile = value
         isShowingStaleCache = isStale
         isLoading = false
-        val timeFormat = HLTimeFormat.entries.fromRawValue(value.timeFormat) ?: HLTimeFormat.auto
-        defaults.set(timeFormat.rawValue, forKey = HLTimeFormat.defaultsKey)
+        mirrorTimeFormatPreference(value)
+        mirrorDateFormatPreference(value)
         onProfileTimeZoneChange?.invoke(resolvedProfileTimeZone)
         hydrateAuthMeExtras(sessionLease)
+    }
+
+    private fun mirrorTimeFormatPreference(profile: UserProfile) {
+        val timeFormat = HLTimeFormat.entries.fromRawValue(profile.timeFormat) ?: HLTimeFormat.auto
+        defaults.set(timeFormat.rawValue, forKey = HLTimeFormat.defaultsKey)
+    }
+
+    /** Read by `HLDateFormat.current` wherever a date is written. A value nobody knows reads as "by language" there. */
+    private fun mirrorDateFormatPreference(profile: UserProfile) =
+        defaults.set(profile.dateFormat ?: dateFormatAuto, forKey = dateFormatDefaultsKey)
+
+    /**
+     * From `SettingsStore+ServerPrefs.swift`: an account that never picked a
+     * language gets this device's, once, because the server words some texts
+     * itself. A stored language is never replaced, a language the app does not
+     * ship is no choice, and only a profile fresh from the server counts. An
+     * answer that will not change settles it; without one the next load tries again.
+     */
+    private suspend fun backfillAccountLanguageIfNeeded(sessionLease: AuthenticatedSessionLease) {
+        if (!sessionLease.isCurrent() || profile?.locale?.isEmpty() == false || profile == null) return
+        val deviceChoice = AppLanguage.deviceChoice ?: return
+        if (defaults.bool(forKey = accountLanguageBackfillSettledKey)) return
+        try {
+            val inForce = repo.setAccountLanguage(deviceChoice.serverCode)
+            sessionLease.requireCurrent()
+            defaults.set(true, forKey = accountLanguageBackfillSettledKey)
+            // Another answer can have brought a profile with a language meanwhile; it keeps it.
+            profile?.takeIf { it.locale.isNullOrEmpty() }?.let { profile = it.replacingLocale(inForce) }
+        } catch (cancellation: CancellationException) {
+            throw cancellation
+        } catch (failure: Exception) {
+            if (!sessionLease.isCurrent()) return
+            if ((failure as? HLError.Server)?.status in 400..499) defaults.set(true, forKey = accountLanguageBackfillSettledKey)
+        }
     }
 
     /** What the profile does not say. A failure leaves everything as it is. */
@@ -138,6 +180,8 @@ class SettingsStore(
         glucoseUnit = GlucoseUnit.mgdL
         defaults.removeObject(forKey = Keys.glucoseUnit)
         defaults.removeObject(forKey = HLTimeFormat.defaultsKey)
+        defaults.removeObject(forKey = dateFormatDefaultsKey)
+        defaults.removeObject(forKey = accountLanguageBackfillSettledKey)
         accountTimeZoneIdentifier = null
         onProfileTimeZoneChange?.invoke(resolvedProfileTimeZone)
     }
@@ -146,13 +190,28 @@ class SettingsStore(
         const val weightUnit = "hl.settings.weightUnit"
         const val bpUnit = "hl.settings.bpUnit"
         const val glucoseUnit = "hl.settings.glucoseUnit"
+        const val appearance = "hl.settings.appearance"
+    }
+
+    companion object {
+        const val accountLanguageBackfillSettledKey = "hl.settings.accountLanguage.backfillSettled.v1"
+
+        /** `HLDateFormat.defaultsKey` and its first value. The enum is in `:designsystem`, which this module does not see. */
+        const val dateFormatDefaultsKey = "hl.settings.dateFormat"
+        const val dateFormatAuto = "AUTO"
     }
 }
 
-// omitted: AppearanceMode, ComplianceHeatmapWeeks, DashboardLayout, appearance, authenticatedEffectIsCurrent: the settings pages, with their package
+enum class AppearanceMode(override val rawValue: String) : RawRepresentable {
+    dark("dark"),
+    light("light"),
+    system("system"),
+}
+
+// omitted: ComplianceHeatmapWeeks, DashboardLayout, authenticatedEffectIsCurrent: the settings pages, with their package
 // omitted: biometric, biometricLockEnabled, cards, coachHeroDismissed, colorScheme, complianceHeatmapWeeks: the settings pages, with their package
-// omitted: cycleRepo, cycleTrackingOptIn, cycleTrackingServerEnabled, dark, darkDefaultReasserted, dashLayout: the settings pages, with their package
-// omitted: dashboardLayout, dateFormat, eight, four, hkConfig, id, insuranceCountryOffered, label, light: the settings pages, with their package
+// omitted: cycleRepo, cycleTrackingOptIn, cycleTrackingServerEnabled, darkDefaultReasserted, dashLayout: the settings pages, with their package
+// omitted: dashboardLayout, dateFormat, eight, four, hkConfig, id, insuranceCountryOffered, label: the settings pages, with their package
 // omitted: onAccountUnitsChange, onGlucoseUnitChange, onMedicationReminderServerDelivery: the settings pages, with their package
 // omitted: onMoodReminderEnabledChanged, rejectedProfileFields, setDateFormat, setTimeFormat, toggle, twelve: the settings pages, with their package
 // omitted: twentySix, updateMoodReminderEnabled, updateProfile, weightUnitOverride: the settings pages, with their package

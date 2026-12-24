@@ -111,7 +111,11 @@ class KeyedEncodingContainer(val json: Json) {
 }
 
 /** Base for a type whose Swift original writes `init(from:)` or `encode(to:)` by hand. */
-abstract class HandWrittenCodable<T : Any>(name: String) : KSerializer<T> {
+abstract class HandWrittenCodable<T : Any>(
+    name: String,
+    /** `try? decoder.container(…)`: what is no object reads like an empty one, instead of taking the values around it along. */
+    private val readsAnything: Boolean = false,
+) : KSerializer<T> {
     override val descriptor: SerialDescriptor = buildClassSerialDescriptor(name)
 
     protected abstract fun init(c: KeyedDecodingContainer): T
@@ -121,7 +125,8 @@ abstract class HandWrittenCodable<T : Any>(name: String) : KSerializer<T> {
 
     final override fun deserialize(decoder: Decoder): T {
         val input = decoder as JsonDecoder
-        val values = input.decodeJsonElement() as? JsonObject ?: throw SerializationException("${descriptor.serialName} is not an object")
+        val values = input.decodeJsonElement() as? JsonObject
+            ?: if (readsAnything) JsonObject(emptyMap()) else throw SerializationException("${descriptor.serialName} is not an object")
         return init(KeyedDecodingContainer(values, input.json))
     }
 

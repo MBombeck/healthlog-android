@@ -32,7 +32,7 @@ data class ScoreDetail(
     /** What a part was scored from. [label] stands where one number cannot say it, as for a blood pressure. */
     @Serializable(with = Observed.Serializer::class)
     data class Observed(val value: Double?, val unit: String?, val asOf: String? = null, val label: String? = null) {
-        internal object Serializer : HandWrittenCodable<Observed>("ScoreDetail.Observed") {
+        internal object Serializer : HandWrittenCodable<Observed>("ScoreDetail.Observed", readsAnything = true) {
             override fun init(c: KeyedDecodingContainer) =
                 Observed(c.tryDecode<Double>("value"), c.tryDecode<String>("unit"), c.tryDecode<String>("asOf"), c.tryDecode<String>("label"))
         }
@@ -54,7 +54,7 @@ data class ScoreDetail(
         val id: String
             get() = key
 
-        internal object Serializer : HandWrittenCodable<Component>("ScoreDetail.Component") {
+        internal object Serializer : HandWrittenCodable<Component>("ScoreDetail.Component", readsAnything = true) {
             override fun init(c: KeyedDecodingContainer) = Component(
                 key = c.tryDecode<String>("key") ?: "",
                 value = c.tryDecode<Double>("value"),
@@ -116,7 +116,7 @@ data class ScoreMethod(
 
     @Serializable(with = Input.Serializer::class)
     data class Input(val key: String, val weight: Double? = null, val window: Window? = null) {
-        internal object Serializer : HandWrittenCodable<Input>("ScoreMethod.Input") {
+        internal object Serializer : HandWrittenCodable<Input>("ScoreMethod.Input", readsAnything = true) {
             override fun init(c: KeyedDecodingContainer) =
                 Input(key = c.tryDecode<String>("key") ?: "", weight = c.tryDecode<Double>("weight"), window = c.tryDecode<Window>("window"))
         }
@@ -146,7 +146,7 @@ data class ScoreMethod(
     @Serializable
     data class Standard(val name: String, val url: String)
 
-    internal object Serializer : HandWrittenCodable<ScoreMethod>("ScoreMethod") {
+    internal object Serializer : HandWrittenCodable<ScoreMethod>("ScoreMethod", readsAnything = true) {
         override fun init(c: KeyedDecodingContainer) = ScoreMethod(
             origin = c.tryDecode<String>("origin"),
             inputs = c.lossy<Input>("inputs").filter { it.key.isNotEmpty() },

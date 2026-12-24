@@ -132,11 +132,11 @@ class HealthRecordLogoutTest {
         server.answer = {
             when {
                 it.method != "GET" -> Answer.refusal(422, "vaccination.invalid")
-                it.url.encodedPath.endsWith("/custom") -> Answer.data("""{"customVaccines":[{"id":"own-1","name":"Travel"}]}""")
+                it.url.encodedPath.endsWith("/custom") -> Answer.data("""[{"id":"own-1","name":"Travel"}]""")
                 it.url.encodedPath.endsWith("/dose-1") ->
                     Answer.data("""{"id":"dose-1","occurredAt":"2026-09-14","antigenSlug":"tetanus","documents":[{"id":"doc-1","title":"Card"}]}""")
                 else -> Answer.data(
-                    """{"vaccinations":[{"id":"dose-1","occurredAt":"2026-09-14","antigenSlug":"tetanus"}],"renewals":[{"id":"r","antigenSlug":"tetanus","nextDueAt":"2036-09-14T00:00:00.000Z"}]}""",
+                    """{"vaccinations":[{"id":"dose-1","occurredAt":"2026-09-14","antigenSlug":"tetanus"}],"renewals":[{"antigen":"tetanus","dueAt":"2036-09-14T00:00:00.000Z"}]}""",
                 )
             }
         }

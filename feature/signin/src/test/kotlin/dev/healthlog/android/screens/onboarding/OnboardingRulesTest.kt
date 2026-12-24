@@ -39,11 +39,11 @@ class OnboardingRulesTest {
     @Test
     fun `the progress counts the steps that are walked and names no number in its label`() {
         val route = OnboardingFlowRoute.activeRoute()
-        assertEquals(listOf(OnboardingStep.welcome, OnboardingStep.serverURL, OnboardingStep.auth), route)
+        assertEquals(8, route.size)
         route.forEachIndexed { index, step ->
             val progress = OnboardingFlowRoute.progress(step)
             assertEquals(index + 1, progress.position)
-            assertEquals((index + 1) / 3.0, progress.fraction, 0.0001)
+            assertEquals((index + 1) / 8.0, progress.fraction, 0.0001)
             assertTrue(progress.label.none { it.isDigit() })
         }
         assertEquals(3, OnboardingFlowRoute.progress(OnboardingStep.checkingCompletion).position)

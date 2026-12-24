@@ -128,7 +128,7 @@ object SetupFlowPlan {
         return segments.mapIndexed { index, segment ->
             if (currentSegment == null || index < currentSegment) return@mapIndexed SegmentProgress(id = segment.id, fraction = 1.0)
             if (index > currentSegment) return@mapIndexed SegmentProgress(id = segment.id, fraction = 0.0)
-            val position = segment.screens.indexOfFirst { it.id == current.rawValue }.coerceAtLeast(0)
+            val position = segment.screens.indexOfFirst { it.id == current?.rawValue }.coerceAtLeast(0)
             SegmentProgress(id = segment.id, fraction = (position + 1).toDouble() / segment.screens.size)
         }
     }

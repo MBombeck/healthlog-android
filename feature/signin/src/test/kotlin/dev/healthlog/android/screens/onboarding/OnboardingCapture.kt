@@ -15,6 +15,7 @@ import androidx.test.core.app.ApplicationProvider
 import dev.healthlog.android.cache.SWRCache
 import dev.healthlog.android.designsystem.HLColor
 import dev.healthlog.android.designsystem.Sheet
+import dev.healthlog.android.models.AccountDeletionReceipt
 import dev.healthlog.android.repositories.OutboxStore
 import dev.healthlog.android.repositories.PlainOutboxPayloads
 import dev.healthlog.android.services.ConfiguredServerSnapshot
@@ -59,15 +60,27 @@ class OnboardingCapture(variant: CaptureVariant) : ScreenCapture(variant) {
 
     @Test
     fun welcome() {
-        val screen = capture("onboarding-welcome") { OnboardingFlow(remember { container(address = null) }) }
+        val screen = capture("onboarding-welcome") { OnboardingFlow(remember { container(address = null) }, FakeOnboardingPermissions()) }
         assertTrue(screen.elements.any { it.id == "onboarding.welcome.cta" })
         assertTrue(screen.elements.any { it.id == "onboarding.progress" })
+    }
+
+    /** After the account was deleted the sign-in says until when it can come back. */
+    @Test
+    fun deletedAccount() {
+        val screen = capture("onboarding-konto-geloescht") {
+            OnboardingFlow(
+                remember { container(address = null).apply { authStore.deletionReceipt = AccountDeletionReceipt(Instant.parse("2026-12-30T10:00:00Z")) } },
+                FakeOnboardingPermissions(),
+            )
+        }
+        assertTrue(screen.elements.any { it.id == "account.deleted.receipt.ok" })
     }
 
     @Test
     fun serverAddress() {
         capture("onboarding-server-address") {
-            OnboardingFlow(remember { container(address = null).apply { onboardingDraft.step = OnboardingStep.serverURL } })
+            OnboardingFlow(remember { container(address = null).apply { onboardingDraft.step = OnboardingStep.serverURL } }, FakeOnboardingPermissions())
         }
     }
 
@@ -76,7 +89,7 @@ class OnboardingCapture(variant: CaptureVariant) : ScreenCapture(variant) {
         val screen = capture("onboarding-server-address-fehler", before = {
             onNodeWithTag("onboarding.serverCustom").performTextInput("https://")
             onNodeWithTag("onboarding.serverURLContinue").performClick()
-        }) { OnboardingFlow(remember { container(address = null).apply { onboardingDraft.step = OnboardingStep.serverURL } }) }
+        }) { OnboardingFlow(remember { container(address = null).apply { onboardingDraft.step = OnboardingStep.serverURL } }, FakeOnboardingPermissions()) }
         assertTrue(screen.elements.any { it.id == "onboarding.backButton" })
     }
 
@@ -86,7 +99,7 @@ class OnboardingCapture(variant: CaptureVariant) : ScreenCapture(variant) {
             onNodeWithTag("onboarding.serverURLAccessHeaders").performClick()
             waitForIdle()
             onNodeWithTag("serverAccessHeaders.preset.cloudflare", useUnmergedTree = true).performClick()
-        }) { OnboardingFlow(remember { container(address = null).apply { onboardingDraft.step = OnboardingStep.serverURL } }) }
+        }) { OnboardingFlow(remember { container(address = null).apply { onboardingDraft.step = OnboardingStep.serverURL } }, FakeOnboardingPermissions()) }
     }
 
     @Test

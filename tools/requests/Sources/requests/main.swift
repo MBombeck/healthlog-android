@@ -263,11 +263,62 @@ func signInFlows() async {
     }
 }
 
+/// The setup behind the sign-in: what the server says of it, one answer of each page, and the two pages that write into the record.
+func setupFlows() async {
+    let ledger = #"{"onboarding":{"needs":{"recordTarget":"me","areas":["glucose","sleep"],"units":{"glucoseUnit":"mg/dL","unitPreference":"metric"}}}}"#
+    let aboutMe = #"{"aboutMe":null,"conditions":"Hypertension","allergies":null,"coachFocus":null,"pendingQuestions":["Do you smoke?"],"updatedAt":"2026-12-20T08:00:00.000Z","maxChars":4000,"fieldMaxChars":500}"#
+    let answers: (String, String) -> (Int, String)? = { method, path in
+        switch (method, path) {
+        case (_, "/api/setup"):
+            sent(#"{"person":{"status":"pending","currentStep":"units","segments":[{"id":"you","screens":[{"id":"who","status":"done"},{"id":"areas","status":"done"},{"id":"units","status":"pending"},{"id":"laterScreen","status":"laterWord"}]},{"id":"sources","screens":[{"id":"sources","status":"pending"}]}],"planned":true,"cardShown":true,"cardDismissed":false,"firstRunOwed":true,"tasks":[{"id":"resume","status":"todo","value":null,"deadline":null,"count":null},{"id":"second-factor","status":"warning","value":null,"deadline":"2026-12-31T22:59:59.000Z","deadlineDate":"2026-12-31","deadlineTimeZone":"Europe/Berlin","count":null},{"status":"todo"},{"id":"source","status":"todo","value":"laterWord","deadline":null,"count":{"done":1,"total":3}}]},"instance":null,"offers":{"relay":"undecided","ai":true}}"#)
+        case ("GET", "/api/auth/me"): sent(#"{"id":"hermetic-user",\#(ledger.dropFirst())"#)
+        case ("PATCH", "/api/onboarding/answers"): sent(ledger)
+        case ("GET", "/api/measurement-categories"):
+            sent(#"{"version":2,"categories":[{"id":"body","labelKey":"categories.body","order":1},{"id":"vitals","labelKey":"categories.vitals","order":0}],"assignments":{"WEIGHT":"body","PULSE":"vitals"}}"#)
+        case (_, "/api/coach/about-me"): sent(aboutMe)
+        case ("GET", "/api/allergies"):
+            sent(#"[{"id":"allergy-1","substance":"Penicillin","category":"MEDICATION","type":"ALLERGY","severity":"SEVERE","status":"ACTIVE","onsetAt":null,"reaction":"Rash","note":null,"createdAt":"2026-01-01T00:00:00.000Z","updatedAt":"2026-01-01T00:00:00.000Z"}]"#)
+        case ("POST", "/api/allergies"):
+            sent(#"{"id":"allergy-2","substance":"Pollen","category":"OTHER","type":"ALLERGY","severity":null,"status":"ACTIVE","onsetAt":null,"reaction":null,"note":null,"createdAt":"2026-12-23T08:00:00.000Z","updatedAt":"2026-12-23T08:00:00.000Z"}"#)
+        default: nil
+        }
+    }
+    await flow("setup.walk", answers: answers) { w in
+        let setup = SetupRepository(api: w.api)
+        let state = try await setup.state()
+        say(state.person.status.rawValue, state.person.currentStep ?? "-", state.firstRunOwed == true, state.person.planned)
+        for screen in state.person.screens { say(screen.id, screen.status.rawValue) }
+        for task in state.person.tasks { say(task.id, task.status.rawValue, task.value ?? "-", wire(task.deadline), task.deadlineDate ?? "-", task.count?.total ?? -1) }
+        say(state.offers.relay.rawValue, state.offers.ai)
+        let known = try await setup.ledger()
+        say(known?.needs.recordTarget ?? "-", known?.needs.areas.joined(separator: ",") ?? "-", known?.needs.units.glucoseUnit ?? "-")
+        for answer: SetupAnswer in [
+            .who(recordTarget: "me"), .areas(["glucose", "sleep"]), .units(unitPreference: "metric", glucoseUnit: "mg/dL", timezone: "Europe/Berlin"),
+            .units(unitPreference: "metric", glucoseUnit: nil, timezone: "Europe/Berlin"), .skipped(step: "sources"), .reminders, .ai, .confirm(managedRecordId: nil)
+        ] { _ = try await setup.answer(answer) }
+        _ = try await setup.setCardDismissed(true)
+        let map = await MeasurementCategoriesRepository(api: w.api).categoryMap()
+        say(map.orderedCategories.map(\.id).joined(separator: ","), map.categoryId(forRawType: "WEIGHT") ?? "-")
+    }
+    await flow("setup.anamnesis", answers: answers) { w in
+        let about = CoachAboutMeRepository(api: w.api)
+        let stored = try await about.get()
+        say(stored.conditions ?? "-", stored.coachFocus ?? "-", stored.pendingQuestions.count, stored.maxChars, stored.fieldMaxChars)
+        let base = CoachAboutMeWrite(aboutMe: "", conditions: "Hypertension", allergies: "", coachFocus: "")
+        let draft = CoachAboutMeWrite(aboutMe: "", conditions: "Hypertension", allergies: "", coachFocus: "Sleep better")
+        _ = try await about.save(changes: CoachAboutMeFieldChanges(from: base, to: draft))
+        let allergies = AllergiesRepository(api: w.api, outbox: w.outbox)
+        for row in try await allergies.list(includeInactive: true) { say(row.id, row.substance, row.severity?.rawValue ?? "-", row.status.rawValue) }
+        say(try await allergies.create(AllergyCreate(substance: "Pollen")).id)
+    }
+}
+
 UserDefaults.standard.set("en", forKey: "hl.settings.language")
 if ProcessInfo.processInfo.arguments.contains("-uitest-auth-journey") { await signInFlows() } else {
     await medicationFlows()
     await bloodPressureFlow()
     await accountFlows()
+    await setupFlows()
     await storeFlows()
 }
 for flow in flows {

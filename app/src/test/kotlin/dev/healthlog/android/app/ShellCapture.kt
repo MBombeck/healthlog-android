@@ -33,7 +33,8 @@ class ShellCapture(variant: CaptureVariant) : ScreenCapture(variant) {
         return AppContainer(
             environment = AppEnvironment.resolve(keychain),
             keychain = keychain,
-            defaults = InMemoryUserDefaults(),
+            // The first sync is over, see SyncNoticesCapture for it.
+            defaults = InMemoryUserDefaults(mapOf(FirstLoginSyncBanner.completedDefaultsKey to true)),
             networkPathMonitor = { it(online) },
             openOutboxStore = { OutboxStore.makeInMemory(context, PlainOutboxPayloads()) },
             openCache = { SWRCache.makeInMemory(context) },

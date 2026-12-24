@@ -31,9 +31,9 @@ import dev.healthlog.android.designsystem.localizedString
 import dev.healthlog.android.models.ProfilePatch
 import dev.healthlog.android.models.UserProfile
 import dev.healthlog.android.models.records.RecordPatchField
-import dev.healthlog.android.stores.AppContainer
 import dev.healthlog.android.screens.personalsettings.GenderOption
 import dev.healthlog.android.screens.personalsettings.ProfileRejectedFieldsNotice
+import dev.healthlog.android.stores.AppContainer
 import dev.healthlog.android.stores.SettingsStore
 import dev.healthlog.android.util.Calendar
 import dev.healthlog.android.util.CalendarDate

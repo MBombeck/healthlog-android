@@ -1,5 +1,6 @@
 package dev.healthlog.android.services
 
+import android.annotation.SuppressLint
 import android.app.ActivityManager
 import android.app.Notification
 import android.app.PendingIntent
@@ -29,7 +30,6 @@ import dev.healthlog.sync.SyncHost
 import dev.healthlog.sync.api.HealthLogApi
 import dev.healthlog.sync.api.PairingLink
 import dev.healthlog.sync.api.VersionInfo
-import dev.healthlog.sync.health.DataGroup
 import dev.healthlog.sync.health.HealthConnectGate
 import dev.healthlog.sync.health.Readiness
 import dev.healthlog.sync.health.RecordKind
@@ -154,7 +154,10 @@ class HealthConnectSync private constructor(private val context: Context) : Heal
 
     override suspend fun appOpened() = host.appOpened()
 
-    override val progress: Flow<HealthSyncProgress> = combine(host.appState.status, SyncWorker.work(context), ::progress).distinctUntilChanged()
+    // Late, because WorkManager cannot be asked before the phone was unlocked.
+    override val progress: Flow<HealthSyncProgress> by lazy {
+        combine(host.appState.status, SyncWorker.work(context)) { status, work -> reading(status, work) }.distinctUntilChanged()
+    }
 
     private suspend fun offered(): List<RecordKind> {
         val features = HealthConnectClient.getOrCreate(context).features
@@ -244,7 +247,7 @@ class HealthConnectSync private constructor(private val context: Context) : Heal
         HealthSync.Obstacle.unused -> host.appState.putOff(Hold.UNUSED.name)
     }
 
-    @android.annotation.SuppressLint("BatteryLife") // Its manifest line is taken out of the build for Google Play, and this is not asked for there.
+    @SuppressLint("BatteryLife") // Its manifest line is taken out of the build for Google Play, and this is not asked for there.
     private fun exemptionDialog() = Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, page)
 
     private val page: Uri
@@ -333,7 +336,7 @@ class HealthConnectSync private constructor(private val context: Context) : Heal
             else -> null
         }
 
-        internal fun progress(status: Status, work: Work) = HealthSyncProgress(
+        internal fun reading(status: Status, work: Work) = HealthSyncProgress(
             isConnected = status.paired,
             isRunning = work.running || work.startsNow,
             isFirstImport = status.paired && status.agreed && status.backfillPending,

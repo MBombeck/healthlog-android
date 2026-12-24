@@ -23,7 +23,7 @@ internal fun accountSetupComplete(`for`: PostAuthenticationRoute): Boolean? = wh
 }
 
 /** What this sign-in heard from the server counts, else what the app remembers. */
-internal fun setupKeyIsOpen(features: List<String>?, remembered: Boolean): Boolean = features?.let(SetupFeature::isOpen) ?: remembered
+internal fun setupKeyIsOpen(features: List<String>?, remembered: Boolean): Boolean = features?.let { SetupFeature.isOpen(it) } ?: remembered
 
 /**
  * Reads where the setup stands and opens it there. False: the server does not

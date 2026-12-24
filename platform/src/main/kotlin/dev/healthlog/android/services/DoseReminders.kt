@@ -179,7 +179,8 @@ class DoseReminders(
                     medications = snapshot.medications.filter(MedicationReminderDeliveryPolicy::plansLocalReminder).map(::needed),
                     resolved = snapshot.resolved ?: before.resolved,
                     resolvedAt = if (snapshot.resolved != null) snapshot.resolvedAt ?: HLClock.now() else before.resolvedAt,
-                    resolvedBeyondToday = snapshot.resolvedBeyondToday ?: before.resolvedBeyondToday,
+                    resolvedBeyondToday = (snapshot.resolvedBeyondToday ?: before.resolvedBeyondToday)
+                        .filterNot { slot -> snapshot.takenBack.any { it.isSlot(slot) } },
                     lowSupply = LowSupplyAlert.reconcile(snapshot.medications, before.lowSupply, notification),
                 ),
             )

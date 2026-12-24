@@ -17,7 +17,11 @@ import kotlinx.serialization.Serializable
 object MedicationReminderCompletion {
     /** A slot the server reports as settled. Kept over a restart. */
     @Serializable
-    data class ResolvedSlot(val medicationId: String, val scheduledAt: WireDate)
+    data class ResolvedSlot(val medicationId: String, val scheduledAt: WireDate) {
+        /** The same dose, no further apart than [driftTolerance]. */
+        fun isSlot(other: ResolvedSlot): Boolean =
+            medicationId == other.medicationId && abs(scheduledAt.timeIntervalSince(other.scheduledAt)) <= driftTolerance
+    }
 
     /** An open reminder, as far as it matters here. */
     data class ReminderEvent(val index: Int, val medicationId: String, val start: Instant)

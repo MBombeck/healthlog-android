@@ -3,6 +3,7 @@ package dev.healthlog.android.stores
 import dev.healthlog.android.models.IntakeStatus
 import dev.healthlog.android.models.MedicationIntake
 import dev.healthlog.android.services.AuthenticatedSessionLease
+import dev.healthlog.android.services.MedicationReminderCompletion
 import dev.healthlog.android.stores.MedicationsStore.IntakeTakenBack
 import dev.healthlog.android.stores.MedicationsStore.WriteOutcome
 import dev.healthlog.android.util.timeIntervalSince
@@ -40,8 +41,11 @@ internal suspend fun MedicationsStore.finishReopenedRow(
 /** Whatever this device noted for the slot goes, or it would resolve the dose again. */
 internal fun MedicationsStore.forgetTake(takenBack: IntakeTakenBack, slotAt: Instant?) {
     forgetOwnWrite(takenBack.writeKey)
-    if (slotAt != null) resolvedDoseLedger.forgetSlot(medicationId = takenBack.medicationId, slotAt = slotAt)
+    if (slotAt == null) return
+    resolvedDoseLedger.forgetSlot(medicationId = takenBack.medicationId, slotAt = slotAt)
+    onDoseTakenBack?.invoke(MedicationReminderCompletion.ResolvedSlot(takenBack.medicationId, slotAt))
 }
+// inlined: beyondToday: LocalReminderFeed holds the doses of other days, `takeBack`
 
 /** The row itself, and the one this device showed for the same dose. */
 internal fun MedicationsStore.Companion.rowsSettledByDeletedIntake(

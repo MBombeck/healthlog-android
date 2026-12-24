@@ -26,6 +26,7 @@ import dev.healthlog.android.repositories.todayListAsOf
 import dev.healthlog.android.services.AuthenticatedSessionLease
 import dev.healthlog.android.services.AuthenticatedSessionLeaseRegistry
 import dev.healthlog.android.services.HLLog
+import dev.healthlog.android.services.MedicationReminderCompletion
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.HLError
 import dev.healthlog.android.util.OwnedReloadWait
@@ -167,6 +168,9 @@ class MedicationsStore(
 
     /** The doses changed. Badge, widget and reminders hang on it. */
     var onIntakesDidChange: (() -> Unit)? = null
+
+    /** Before [onIntakesDidChange]: the dose of this slot is open again. */
+    internal var onDoseTakenBack: ((MedicationReminderCompletion.ResolvedSlot) -> Unit)? = null
 
     /** The medications changed. The reminders of the phone are planned from it. */
     var onMedicationsDidChange: ((List<Medication>) -> Unit)? = null

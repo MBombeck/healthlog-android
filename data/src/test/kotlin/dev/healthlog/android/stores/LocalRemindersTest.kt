@@ -29,7 +29,9 @@ import java.io.File
 import java.time.Instant
 import java.time.ZoneId
 import java.util.concurrent.CopyOnWriteArrayList
+import java.util.concurrent.CountDownLatch
 import java.util.concurrent.Executors
+import java.util.concurrent.TimeUnit
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -74,6 +76,13 @@ class LocalRemindersTest {
     private val eight: Instant = HLClock.now().atZone(ZoneId.of("UTC")).toLocalDate().atTime(8, 0).toInstant(java.time.ZoneOffset.UTC)
 
     private val lastNight: Instant = eight.minusSeconds(10 * 60 * 60)
+
+    @Volatile
+    private var settledLastNight = true
+
+    /** Holds the answers about other days. */
+    @Volatile
+    private var windowGate: CountDownLatch? = null
 
     private class Phone : LocalReminders {
         /** In the order it was told. */
@@ -149,7 +158,12 @@ class LocalRemindersTest {
         } else {
             Answer.data("""[{"id":"intake-1","medicationId":"med-1","scheduledAt":"${iso8601(eight)}","status":"$status"}]""")
         }
-        "/api/medications/resolved-slots" -> Answer.data("""{"medications":[{"medicationId":"med-1","slots":[{"slotInstant":"${iso8601(lastNight)}","state":"taken"}]}]}""")
+        "/api/medications/resolved-slots" -> {
+            // What the server knew when it was asked.
+            val slots = if (settledLastNight) """{"slotInstant":"${iso8601(lastNight)}","state":"taken"}""" else ""
+            windowGate?.await(5, TimeUnit.SECONDS)
+            Answer.data("""{"medications":[{"medicationId":"med-1","slots":[$slots]}]}""")
+        }
         "/api/medications/intake/bulk" -> Answer.data("""{"entries":[{"index":0,"status":"inserted","id":"row-1"}]}""")
         else -> Answer.data("{}")
     }
@@ -231,6 +245,74 @@ class LocalRemindersTest {
         container.refreshForReminders()
         assertEquals(listOf(lastNight), phone.last?.resolvedBeyondToday?.map { it.scheduledAt })
         assertEquals(null, windows.last().url.queryParameter("from"))
+    }
+
+    private suspend fun AppContainer.takeBack(slot: Instant, landed: Boolean = false) = with(medicationsStore) {
+        finishIntakeTakenBack(MedicationsStore.IntakeTakenBack("med-1", slotAt = slot), landed, checkNotNull(captureAuthenticatedSessionLease()))
+        localReminders?.settle()
+    }
+
+    @Test
+    fun `a dose of another day that is taken back is open again at once, and the window is asked anew`() = onMain {
+        ResolvedSlotsRoute.record(listOf(ResolvedSlotsRoute.featureKey), defaults)
+        val container = container()
+        phone.open = listOf(rang(lastNight))
+        container.refreshForReminders()
+        assertEquals(listOf(lastNight), phone.last?.resolvedBeyondToday?.map { it.scheduledAt })
+        container.takeBack(lastNight)
+        assertEquals(emptyList<Instant>(), phone.last?.resolvedBeyondToday?.map { it.scheduledAt })
+        val asked = windows.size
+        container.refreshForReminders()
+        assertTrue("not five minutes later", windows.size > asked)
+    }
+
+    @Test
+    fun `a dose taken back is said to be open also by a process that has not asked for the window`() = onMain {
+        val container = container()
+        container.refreshForReminders()
+        container.takeBack(lastNight)
+        assertEquals(null, phone.last?.resolvedBeyondToday)
+        assertEquals(listOf(lastNight), phone.last?.takenBack?.map { it.scheduledAt })
+    }
+
+    @Test
+    fun `while the deletion waits the server still counts the dose, and afterwards its word stands again`() = onMain {
+        ResolvedSlotsRoute.record(listOf(ResolvedSlotsRoute.featureKey), defaults)
+        val container = container()
+        phone.open = listOf(rang(lastNight))
+        container.refreshForReminders()
+        container.outbox.enqueue(OutboxQueue.Operation(kind = OutboxKind.takeMedication, payload = "{}".encodeUtf8(), ownerUserID = "user-a"))
+        container.takeBack(lastNight)
+        container.localReminders?.refreshBeyondToday()
+        container.localReminders?.settle()
+        assertEquals("still waiting", emptyList<Instant>(), phone.last?.resolvedBeyondToday?.map { it.scheduledAt })
+        container.outbox.clearAll()
+        container.localReminders?.refreshBeyondToday(HLClock.now().plusSeconds(600))
+        container.localReminders?.settle()
+        assertEquals("somebody has it recorded", listOf(lastNight), phone.last?.resolvedBeyondToday?.map { it.scheduledAt })
+        assertEquals(emptyList<Any>(), phone.last?.takenBack)
+    }
+
+    @Test
+    fun `an answer from before a dose was recorded here does not stand for five minutes`() = onMain {
+        ResolvedSlotsRoute.record(listOf(ResolvedSlotsRoute.featureKey), defaults)
+        settledLastNight = false
+        val container = container()
+        phone.open = listOf(rang(lastNight))
+        container.refreshForReminders()
+        val feed = checkNotNull(container.localReminders)
+        val asked = windows.size
+        val gate = CountDownLatch(1).also { windowGate = it }
+        val reading = launch { feed.refreshBeyondToday(HLClock.now().plusSeconds(600)) }
+        while (windows.size == asked) delay(5)
+        OwnDoseWrite.onRecorded?.invoke(OwnDoseWrite.Dose("med-1", listOf(lastNight), taken = true))
+        windowGate = null
+        gate.countDown()
+        reading.join()
+        settledLastNight = true
+        feed.refreshBeyondToday(HLClock.now().plusSeconds(601))
+        feed.settle()
+        assertEquals(listOf(lastNight), phone.last?.resolvedBeyondToday?.map { it.scheduledAt })
     }
 
     @Test

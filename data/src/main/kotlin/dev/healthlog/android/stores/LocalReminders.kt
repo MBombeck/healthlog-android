@@ -49,6 +49,8 @@ data class ReminderSnapshot(
     val resolvedAt: Instant?,
     /** The same for the days around. Null until this process has asked, and what the last one knew stays. */
     val resolvedBeyondToday: List<ResolvedSlot>? = null,
+    /** Taken back on this phone since then: open again, whatever [resolvedBeyondToday] or the last process says. */
+    val takenBack: List<ResolvedSlot> = emptyList(),
 )
 
 /** What rings on this phone. `:platform` has the alarms and the notifications. */
@@ -118,6 +120,12 @@ class LocalReminderFeed internal constructor(private val container: AppContainer
     @Volatile
     private var beyondTodayReadAt: Instant? = null
 
+    /** Doses taken back that the server's window may still call settled. */
+    private var takenBack: List<ResolvedSlot> = emptyList()
+
+    /** Doses recorded or taken back here. An answer about other days that was asked for before the last one is out of date. */
+    private var ownChanges = 0
+
     internal fun start() {
         val store = container.medicationsStore
         store.onMedicationsDidChange = {
@@ -125,10 +133,15 @@ class LocalReminderFeed internal constructor(private val container: AppContainer
             Task { refreshBeyondToday() }
         }
         store.onIntakesDidChange = ::offer
+        store.onDoseTakenBack = ::takeBack
         // An area that is switched off reminds of nothing.
         container.moduleGate.observeModules { _, _ -> offer() }
         OwnDoseWrite.onRecorded = { dose ->
-            withContext(Dispatchers.Main) { store.showHeldTake(dose) }
+            withContext(Dispatchers.Main) {
+                ownChanges += 1
+                takenBack = takenBack.filterNot { back -> dose.slots.any { back.isSlot(ResolvedSlot(dose.medicationId, it)) } }
+                store.showHeldTake(dose)
+            }
             order.withLock { reminders.replan() }
             // The dose may count for another day, so the window is read anew with the next answer.
             beyondTodayReadAt = null
@@ -169,7 +182,16 @@ class LocalReminderFeed internal constructor(private val container: AppContainer
             resolved = if (knowsToday) MedicationReminderCompletion.resolvedSlots(store.todayIntakes) else null,
             resolvedAt = store.doseConfirmation.asOf,
             resolvedBeyondToday = beyondToday,
+            takenBack = takenBack,
         )
+    }
+
+    /** The change of the list that follows hands it on. */
+    private fun takeBack(slot: ResolvedSlot) {
+        ownChanges += 1
+        takenBack = takenBack + slot
+        beyondToday = beyondToday?.filterNot { it.isSlot(slot) }
+        beyondTodayReadAt = null
     }
 
     /**
@@ -190,10 +212,15 @@ class LocalReminderFeed internal constructor(private val container: AppContainer
         val lease = store.captureAuthenticatedSessionLease() ?: return
         // The server looks two days back by itself, and ten days in all.
         val from = earlier.minOfOrNull { (_, slot) -> slot }?.takeIf { it < now.addingTimeInterval(-windowBack) }?.let { maxOf(it, now.addingTimeInterval(-windowSpan)) }
+        val before = ownChanges
+        // While the deletion waits, the server still counts the dose.
+        val deletionWaits = takenBack.isNotEmpty() && container.somethingWaitsToBeSent()
         val window = tryOrNull { container.medicationsRepo.resolvedSlots(from) } ?: return
-        if (!lease.isCurrent()) return
+        if (!lease.isCurrent() || ownChanges != before) return
         beyondTodayReadAt = now
+        if (!deletionWaits) takenBack = emptyList()
         val slots = due.flatMap { medication -> window.resolvedSlots(of = medication.id).map { ResolvedSlot(medication.id, it) } }
+            .filterNot { slot -> takenBack.any { it.isSlot(slot) } }
         if (slots == beyondToday) return
         beyondToday = slots
         offer()
@@ -208,6 +235,7 @@ class LocalReminderFeed internal constructor(private val container: AppContainer
         offered.value = null
         beyondToday = null
         beyondTodayReadAt = null
+        takenBack = emptyList()
         order.withLock { reminders.clear() }
     }
 
@@ -258,7 +286,11 @@ suspend fun AppContainer.refreshForReminders(): Boolean = withContext(Dispatcher
         localReminders?.refreshBeyondToday()
         localReminders?.settle()
     }
-    // Not the rows of another account, and none that is held back: nobody here can send them. One under way still waits.
+    !somethingWaitsToBeSent()
+}
+
+/** Not the rows of another account, and none that is held back: nobody here can send them. One under way still waits. */
+private suspend fun AppContainer.somethingWaitsToBeSent(): Boolean {
     val account = ownerIDProvider()
-    outbox.snapshot().none { it.belongs(to = account) && it.holdReason(OutboxReplayService.defaultMaxAttempts) == null }
+    return outbox.snapshot().any { it.belongs(to = account) && it.holdReason(OutboxReplayService.defaultMaxAttempts) == null }
 }

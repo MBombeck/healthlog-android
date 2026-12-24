@@ -275,6 +275,10 @@ class DoseRemindersTest {
         assertEquals(listOf("2026-12-23T09:00"), world.set)
         world.load(world.process(), weekly)
         assertEquals("the window is unknown to it, not empty", listOf("2026-12-23T09:00"), world.set)
+        runBlocking { world.process().update(ReminderSnapshot("user-1", ZoneId.of("Europe/Berlin"), listOf(weekly), emptyList(), HLClock.now(), takenBack = beyond)) }
+        assertTrue("taken back it rings again, also when only the last process knew it", "2026-12-24T09:00" in world.set)
+        world.load(world.process(), weekly)
+        assertTrue("and stays open", "2026-12-24T09:00" in world.set)
     }
 
     @Test

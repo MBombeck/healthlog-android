@@ -14,6 +14,7 @@ import dev.healthlog.android.services.InMemoryKeychain
 import dev.healthlog.android.services.KeychainKey
 import dev.healthlog.android.services.NetworkPath
 import dev.healthlog.android.stores.AppContainer
+import dev.healthlog.android.stores.SettingsRoute
 import dev.healthlog.android.util.AppEnvironment
 import dev.healthlog.android.util.Bundle
 import dev.healthlog.android.util.InMemoryUserDefaults

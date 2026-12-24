@@ -8,6 +8,8 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.test.click
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.ComposeContentTestRule
 import androidx.compose.ui.test.onAllNodesWithTag
@@ -16,6 +18,7 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTextReplacement
+import androidx.compose.ui.test.performTouchInput
 import androidx.test.core.app.ApplicationProvider
 import dev.healthlog.android.cache.SWRCache
 import dev.healthlog.android.designsystem.HLColor
@@ -216,7 +219,7 @@ class SetupCapture(variant: CaptureVariant) : ScreenCapture(variant) {
     @Test
     fun assistantOnline() {
         val container = container()
-        capture("onboarding-ai-source-online", before = { onNodeWithTag("aiSourceChoice.online").performScrollTo().performClick() }) {
+        capture("onboarding-ai-source-online", before = { onNodeWithTag("aiSourceChoice.online").performScrollTo().performTouchInput { click(topCenter + Offset(0f, 20f)) } }) {
             Step { AISourceStep(container, onNext = {}, onSkip = {}) }
         }
         assertTrue("the wish waits for its consent", container.aiConsentStore.isOnlineIntentPending)

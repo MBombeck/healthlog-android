@@ -81,7 +81,6 @@ sealed class CacheKey(
 
     /** Read when the page opens, never at launch. */
     data object Visits : CacheKey("visits", 60.0)
-    data object Vaccinations : CacheKey("vaccinations", 60.0)
 
     /** Under which the row is stored. */
     val persistentHash: String

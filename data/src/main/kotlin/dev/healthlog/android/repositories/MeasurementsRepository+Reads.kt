@@ -28,9 +28,6 @@ suspend fun MeasurementsRepository.recent(limit: Int = 50): List<Measurement> =
 /** Only a length a write clears again is stored, see [MeasurementRecentLimits]. */
 internal fun MeasurementsRepository.listCache(limit: Int): SWRCoordinator? = swr?.takeIf { MeasurementRecentLimits.isCached(limit) }
 
-/** Only a length a write clears again is stored, see [MeasurementRecentLimits]. */
-internal fun MeasurementsRepository.listCache(limit: Int): SWRCoordinator? = swr?.takeIf { MeasurementRecentLimits.isCached(limit) }
-
 internal suspend fun MeasurementsRepository.fetchRecentDirect(limit: Int): List<Measurement> {
     val response = api.send(APIRequest.get<MeasurementListWireResponse>("/api/measurements", query = listOf("limit" to "$limit")))
     return MeasurementAggregator.mergeBloodPressure(response.measurements)

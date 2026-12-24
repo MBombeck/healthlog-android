@@ -46,7 +46,8 @@ fun HealthRecordStack(world: HealthRecordWorld, route: Any) = Box {
     NavigationStack(
         path,
         root = { HealthRecordDestinations(route, container, world.routes, onBack = { path.pop() }) },
-        destination = { HealthRecordDestinations(it, container, world.routes, onBack = { path.pop() }) },
+        // The shell has the pages of the other areas.
+        destination = { if (isHealthRecordRoute(it)) HealthRecordDestinations(it, container, world.routes, onBack = { path.pop() }) },
     )
     val undo = container.undoCoordinator
     HLUndoToastSlot(undo.current, { it.message }, { it.ttl.toInt() }, onUndo = { Task { undo.performUndo() } }, onDismiss = { undo.dismiss() })

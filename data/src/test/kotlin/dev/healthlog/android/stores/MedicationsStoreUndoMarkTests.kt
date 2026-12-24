@@ -49,6 +49,7 @@ class MedicationsStoreUndoMarkTests {
     private val now: Instant = scheduled.plusSeconds(3600)
     private val defaults = InMemoryUserDefaults()
     private var reachable = true
+    private var taken = false
 
     @Before
     fun prepare() {
@@ -56,7 +57,6 @@ class MedicationsStoreUndoMarkTests {
         LocaleFormats.current = IcuFormats
         HLClock.hold(now, ZoneId.of("Europe/Berlin"))
         var posted = 0
-        var taken = false
         server.answer = { request ->
             val path = request.url.encodedPath
             when {
@@ -147,14 +147,9 @@ class MedicationsStoreUndoMarkTests {
         store().markIntakeQuick("intake-1", IntakeStatus.taken, now)
         assertTrue(bodyOfTheMark(), "\"takenAt\":\"2026-12-23T07:00:00" in bodyOfTheMark())
         MedicationCapabilities.record(setOf(MedicationCapability.alreadyTaken), defaults)
-        store().apply { undoAll() }.markIntakeQuick("intake-1", IntakeStatus.taken, now)
+        taken = false
+        store().markIntakeQuick("intake-1", IntakeStatus.taken, now)
         assertTrue(bodyOfTheMark(), "\"takenAt\":\"2026-12-23T08:00:00" in bodyOfTheMark())
-    }
-
-    /** The second store of a test finds the row open again. */
-    private suspend fun MedicationsStore.undoAll() {
-        if (states() != listOf(IntakeStatus.pending)) deleteIntake("med-1", "intake-1")
-        load(force = true)
     }
 
     @Test

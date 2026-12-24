@@ -52,7 +52,7 @@ object RecordedNumber {
     }
 
     /** `.number.precision(.significantDigits(1 ... maximum))` */
-    internal fun significantDigitsText(value: Double, maximum: Int, locale: Locale): String {
+    fun significantDigitsText(value: Double, maximum: Int, locale: Locale): String {
         if (!value.isFinite() || value == 0.0) return LocaleFormats.current.number(value, 0, 0, locale)
         val rounded = rounding(value, significantDigits = maximum)
         return LocaleFormats.current.number(rounded, 0, maxOf(0, maximum - 1 - shape(rounded).exponent), locale)

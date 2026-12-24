@@ -78,6 +78,7 @@ private suspend fun UnifiedSharingStore.producePDF(context: OutputContext) {
         locale = arguments.locale,
         selection = arguments.selection,
         practiceName = arguments.practiceName,
+        range = if (arguments.window == null) null else exportRange,
     )
     val url = context.reportStore.pdfURL
     if (url != null && context.reportStore.error == null) {

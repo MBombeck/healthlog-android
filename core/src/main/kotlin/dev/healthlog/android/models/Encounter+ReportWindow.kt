@@ -1,5 +1,6 @@
 package dev.healthlog.android.models
 
+import dev.healthlog.android.util.iso8601
 import dev.healthlog.android.util.tryOrNull
 import java.time.Instant
 import java.time.LocalDate
@@ -17,6 +18,10 @@ data class ReportWindow private constructor(val from: String, val to: String) {
         return if (end > start) Interval(start, end) else null
     }
 
+    /** The two ends as instants, for the request of a report. Null like [interval]. */
+    fun exportRange(zone: ZoneId, now: Instant): HealthRecordExportRequest.Range? =
+        interval(zone, now)?.let { HealthRecordExportRequest.Range(startDate = iso8601(it.start), endDate = iso8601(it.end)) }
+
     companion object {
         /** Null for what is no day, and for a window that ends before it starts. */
         fun of(from: String, to: String): ReportWindow? {
@@ -33,5 +38,5 @@ data class ReportWindow private constructor(val from: String, val to: String) {
     }
 }
 
-// omitted: exportRange, instant, formatter: the body of the report, with the page that sends it
+// inlined: instant, formatter: `iso8601`
 // inlined: dayComponents, dayNumber: `LocalDate`

@@ -7,6 +7,7 @@ import dev.healthlog.android.testing.guards.storesWithoutLogout
 import dev.healthlog.android.util.AppLanguage
 import java.io.File
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -107,5 +108,23 @@ class GuardsTest {
     fun `the phone offers every language of the app`() {
         val offered = Regex("<locale android:name=\"([^\"]+)\"").findAll(File("src/main/res/xml/locales_config.xml").readText()).map { it.groupValues[1] }.toSet()
         assertEquals(AppLanguage.entries.map { it.rawValue }.toSet(), offered)
+    }
+
+    /**
+     * The totals this phone sent belong to it alone (`SentTotals`): carried to a
+     * new phone, they would let it lower the days another one counted. Neither a
+     * backup nor a device transfer takes anything of the app along.
+     */
+    @Test
+    fun `nothing of the app goes into a backup or to a new phone`() {
+        val manifest = File("src/main/AndroidManifest.xml").readText()
+        assertTrue("android:allowBackup=\"false\"" in manifest)
+        assertTrue("android:dataExtractionRules=\"@xml/data_extraction_rules\"" in manifest)
+        val rules = File("src/main/res/xml/data_extraction_rules.xml").readText()
+        for (section in listOf("cloud-backup", "device-transfer")) {
+            val body = rules.substringAfter("<$section").substringBefore("</$section>")
+            for (domain in listOf("root", "file", "database", "sharedpref", "external")) assertTrue("$section $domain", "<exclude domain=\"$domain\" />" in body)
+            assertFalse(section, "<include" in body)
+        }
     }
 }

@@ -213,3 +213,4 @@ internal fun Modifier.hlOptionalIdentifier(identifier: String?): Modifier = if (
 // omitted: HLOptionalIdentifier: hlOptionalIdentifier
 // omitted: HLOptionalAccessibilityLabel, label, identifier: a parameter where it is needed
 // omitted: HLGlassEffectContainer: the group of actions is one surface of glass, there is nothing to merge
+// omitted: HLLayout.cardGap 0 of 1, HLLayout.rowPitch 0 of 1: the head in a row of a list, see hlTabHeaderListRow

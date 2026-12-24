@@ -23,3 +23,4 @@ fun MedicationReminderSettingsSection(medication: Medication, currentDose: Compl
     }
 }
 // omitted: MedicationReminderPhasesSheet, HLButton: adjusting the phases comes with the reminder package
+// omitted: HLSpace.sm 0 of 1: above "Adjust", which comes with its sheet

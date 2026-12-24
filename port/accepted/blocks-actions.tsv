@@ -1,14 +1,10 @@
 # englishDark
 0 0 402 874	id=blocks.ready role=other
 16 136 370 15	role=staticText label=Aktionszeilen: Sheet, Anlegen, extern heading=True
-32 167 338 44	role=button actionable=True
-32 167 338 44	role=staticText label=Profil
-32 227 338 44	role=button actionable=True
-32 227 338 44	role=staticText label=Token anlegen
-32 287 338 44	role=button actionable=True
-32 287 338 44	role=staticText label=Datenschutzerklärung
-32 347 338 44	role=button actionable=True
-32 347 338 44	role=staticText label=Nicht möglich
+32 167 338 44	role=button label=Profil actionable=True
+32 227 338 44	role=button label=Token anlegen actionable=True
+32 287 338 44	role=button label=Datenschutzerklärung actionable=True
+32 347 338 44	role=button label=Nicht möglich actionable=True
 32 407 338 44	role=staticText label=Alle Messungen anzeigen, Entries outside the period
 16 483 370 15	role=staticText label=Formularzeile mit Menü heading=True
 32 528 26 18	role=staticText label=Ziel
@@ -41,14 +37,10 @@
 # germanLargestFont
 0 0 402 874	id=blocks.ready role=other
 16 136 370 64	role=staticText label=Aktionszeilen: Sheet, Anlegen, extern heading=True
-32 216 338 83	role=button actionable=True
-32 216 338 83	role=staticText label=Profil
-32 315 338 83	role=button actionable=True
-32 315 338 83	role=staticText label=Token anlegen
-32 414 338 83	role=button actionable=True
-32 414 338 83	role=staticText label=Datenschutzerklärung
-32 513 338 83	role=button actionable=True
-32 513 338 83	role=staticText label=Nicht möglich
+32 216 338 83	role=button label=Profil actionable=True
+32 315 338 83	role=button label=Token anlegen actionable=True
+32 414 338 83	role=button label=Datenschutzerklärung actionable=True
+32 513 338 83	role=button label=Nicht möglich actionable=True
 32 612 338 95	role=staticText label=Alle Messungen anzeigen, Einträge außerhalb des Zeitraums
 16 739 370 30	role=staticText label=Formularzeile mit Menü heading=True
 32 785 44 32	role=staticText label=Ziel
@@ -77,14 +69,10 @@
 # germanLight
 0 0 402 874	id=blocks.ready role=other
 16 136 370 15	role=staticText label=Aktionszeilen: Sheet, Anlegen, extern heading=True
-32 167 338 44	role=button actionable=True
-32 167 338 44	role=staticText label=Profil
-32 227 338 44	role=button actionable=True
-32 227 338 44	role=staticText label=Token anlegen
-32 287 338 44	role=button actionable=True
-32 287 338 44	role=staticText label=Datenschutzerklärung
-32 347 338 44	role=button actionable=True
-32 347 338 44	role=staticText label=Nicht möglich
+32 167 338 44	role=button label=Profil actionable=True
+32 227 338 44	role=button label=Token anlegen actionable=True
+32 287 338 44	role=button label=Datenschutzerklärung actionable=True
+32 347 338 44	role=button label=Nicht möglich actionable=True
 32 407 338 44	role=staticText label=Alle Messungen anzeigen, Einträge außerhalb des Zeitraums
 16 483 370 15	role=staticText label=Formularzeile mit Menü heading=True
 32 528 26 18	role=staticText label=Ziel
@@ -117,14 +105,10 @@
 # koreanLight
 0 0 402 874	id=blocks.ready role=other
 16 136 370 15	role=staticText label=Aktionszeilen: Sheet, Anlegen, extern heading=True
-32 167 338 44	role=button actionable=True
-32 167 338 44	role=staticText label=Profil
-32 227 338 44	role=button actionable=True
-32 227 338 44	role=staticText label=Token anlegen
-32 287 338 44	role=button actionable=True
-32 287 338 44	role=staticText label=Datenschutzerklärung
-32 347 338 44	role=button actionable=True
-32 347 338 44	role=staticText label=Nicht möglich
+32 167 338 44	role=button label=Profil actionable=True
+32 227 338 44	role=button label=Token anlegen actionable=True
+32 287 338 44	role=button label=Datenschutzerklärung actionable=True
+32 347 338 44	role=button label=Nicht möglich actionable=True
 32 407 338 44	role=staticText label=Alle Messungen anzeigen, 선택 기간 밖의 기록
 16 483 370 15	role=staticText label=Formularzeile mit Menü heading=True
 32 528 26 18	role=staticText label=Ziel

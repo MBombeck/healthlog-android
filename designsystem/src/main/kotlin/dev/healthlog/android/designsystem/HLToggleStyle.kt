@@ -12,12 +12,13 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.drawOutline
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.Role
@@ -56,7 +57,7 @@ fun Toggle(isOn: Boolean, onChange: (Boolean) -> Unit, modifier: Modifier = Modi
 }
 
 @Composable
-private fun Modifier.toggle(isOn: Boolean, isEnabled: Boolean, onChange: (Boolean) -> Unit): Modifier {
+internal fun Modifier.toggle(isOn: Boolean, isEnabled: Boolean, onChange: (Boolean) -> Unit): Modifier {
     val haptics = LocalHapticFeedback.current
     return toggleable(
         value = isOn,
@@ -72,16 +73,17 @@ private fun Modifier.toggle(isOn: Boolean, isEnabled: Boolean, onChange: (Boolea
 }
 
 @Composable
-private fun ToggleTrack(isOn: Boolean, isEnabled: Boolean, modifier: Modifier = Modifier) {
-    val track by animateColorAsState(if (isOn) HLToggleStyle.onTint else SystemColor.tertiarySystemFill, hlAnimation(UnmeasuredMotion.track()), label = "track")
-    val knob by animateDpAsState(if (isOn) 22.dp else 2.dp, hlAnimation(UnmeasuredMotion.knob()), label = "knob")
+internal fun ToggleTrack(isOn: Boolean, isEnabled: Boolean, modifier: Modifier = Modifier) {
+    // Both are read where they are drawn: a switch on its way composes nothing.
+    val track = animateColorAsState(if (isOn) HLToggleStyle.onTint else SystemColor.tertiarySystemFill, hlAnimation(UnmeasuredMotion.track()), label = "track")
+    val knob = animateDpAsState(if (isOn) 22.dp else 2.dp, hlAnimation(UnmeasuredMotion.knob()), label = "knob")
     Box(
-        modifier.alpha(if (isEnabled) 1f else 0.5f).size(61.dp, 28.dp).background(track, Capsule),
+        modifier.alpha(if (isEnabled) 1f else 0.5f).size(61.dp, 28.dp).drawBehind { drawOutline(Capsule.createOutline(size, layoutDirection, this), track.value) },
         contentAlignment = Alignment.CenterStart,
     ) {
         Box(
             Modifier
-                .offset { IntOffset(knob.roundToPx(), 0) }
+                .offset { IntOffset(knob.value.roundToPx(), 0) }
                 .hlShadow(ShadowToken(Color.Black.opacity(0.12), radius = 2.dp, x = 0.dp, y = 1.dp), Capsule)
                 .size(37.dp, 24.dp)
                 .background(Color.White, Capsule),

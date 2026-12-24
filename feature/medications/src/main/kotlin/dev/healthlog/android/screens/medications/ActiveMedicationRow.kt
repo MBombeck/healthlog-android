@@ -142,6 +142,7 @@ fun MedicationCard(
                 }
             },
             style = hlPressable(HLPressableButtonStyle.Hover.highlight),
+            containsChildren = true,
         ) {
             HLObjectCard(
                 MedicationCard.titleLine(medication),
@@ -515,3 +516,4 @@ private fun DeviatingDoseAffordance(
 // omitted: med_card_action_edit_a11y: "Edit" comes with the form that edits
 // inlined: haptic 2 of 3: a skipped dose gives one tick, iOS plays two signals at once
 // inlined: HLCard: the card is the row itself here, with its context menu around it
+// omitted: HLSpace.sm 2 of 4: gaps around the one bar the card has

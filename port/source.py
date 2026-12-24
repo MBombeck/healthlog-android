@@ -1,5 +1,6 @@
 """Reading Swift and Kotlin sources without their comments."""
 
+import collections
 import hashlib
 import re
 
@@ -213,6 +214,12 @@ SIZE = re.compile(
     r"\b(?:spacing|minHeight|maxHeight|minWidth|maxWidth|height|width|cornerRadius|minLength|lineWidth|size): (\d*\.?\d+)\b"
     r"|\.padding\((?:\.\w+, |\[[^\]]*\], )?(\d*\.?\d+)\)"
 )
+# Measures and text styles by their name. How often a file uses each says whether a gap, a margin or a style went missing.
+MEASURE = re.compile(r"\b((?:HLSpace|HLLayout|HLRadius|HLHitTarget|HLIconSize|HLRowMetrics)\.\w+)\b(?:(?:\.roundToPx\(\)|\.toPx\(\))? \* (\d)(?![\w.]))?")
+STYLES = (
+    ("role", r"\.hlText\(\s*\.(\w+)", r"\bHLTextRole\.(\w+)"),
+    ("font", r"\.font\(\s*(?:Font)?\.(hl(?!Icon)\w+)", r"\bFont\.(hl\w+)"),
+)
 VIEW_TYPE = re.compile(r"\bstruct (\w+)(?:<[^{]*?>)?\s*:[^{]*?\bView\b")
 HL_MODIFIER = re.compile(r"\bfunc (hl[A-Z]\w*)[(<]")
 # Blocks and modifiers of iOS that go by another name here, or that a wrapper of :designsystem does for every page.
@@ -260,6 +267,21 @@ def curves(text, side):
     return list(found)
 
 
+def lost_measures(swift, code):
+    """"HLSpace.sm 1 of 2": the file sets a small gap in two places and has one here."""
+    wanted, present = collections.Counter(), collections.Counter()
+    # The least of a Spacer shows only where two texts meet.
+    swift = re.sub(r"\bSpacer\(minLength: [\w.]+\)", "", swift)
+    for text, found in ((swift, wanted), (code, present)):
+        for name, times in MEASURE.findall(text):
+            # "HLSpace.sm * 3" is a gap, the least of a Spacer, and a gap. A radius belongs to a shape, and a shape is named once.
+            found[name] = 1 if name.startswith("HLRadius") else found[name] + int(times or 1)
+    for name, there, here in STYLES:
+        wanted.update(f"{name} {style}" for style in re.findall(there, swift))
+        present.update(f"{name} {style}" for style in re.findall(here, code))
+    return [f"{name} {present[name]} of {count}" for name, count in wanted.items() if present[name] < count]
+
+
 def template(key):
     """A text with every placeholder and every interpolation as one sign, so both sides compare."""
     text, out = PLACEHOLDER.sub("\0", key), ""
@@ -295,6 +317,7 @@ def lost_facts(swift, kotlin, keys, string_name, omitted=(), views=()):
         if present < wanted:
             lost.append(f"{label} {present} of {wanted}" if present else label)
     lost += [name for name in used_views(swift, views) if not re.search(CALLED_HERE.get(name, rf"(?i)\b{name}\b"), code)]
+    lost += lost_measures(strip_strings(swift), code)
     numbers = {float(number) for number in re.findall(r"(?<![\w.])(\d*\.?\d+)(?:f|\.dp|\.sp)?\b", code)}
     sizes = dict.fromkeys(float(a or b) for a, b in SIZE.findall(strip_strings(swift)))
     lost += [f"size {size:g}" for size in sizes if size and size not in numbers]

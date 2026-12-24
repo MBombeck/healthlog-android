@@ -399,3 +399,4 @@ data class IdentifiableURL(val url: URL) {
 }
 
 // omitted: onboarding_serverurl_probe_nonhttp: OkHttp has no answer that is not HTTP; it throws, and that reads as not reachable
+// inlined: HLSpace.sm 5 of 6: the question about the host is one column

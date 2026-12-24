@@ -1,0 +1,105 @@
+view	de	en
+AISourceStep	Einrichtung: Assistent	Setup: assistant
+AccountTimeZonePickerScreen	Zeitzone wählen	Choose the time zone
+AchievementDetailSheet	Erfolg im Einzelnen	One achievement
+AddMedicationSheet	Medikament anlegen	Add a medication
+AllergyEditorSheet	Allergie anlegen und ändern	Add or edit an allergy
+AnamnesisStep	Einrichtung: Anamnese	Setup: history
+AuditCForm	Fragebogen Alkohol (AUDIT-C)	Alcohol questionnaire (AUDIT-C)
+BaselineProfileStep	Einrichtung: Profil	Setup: profile
+BenchmarkSourceSheet	Quelle eines Vergleichswerts	Source of a benchmark
+BiomarkerAliasesSheet	Namen eines Laborwerts	Names of a biomarker
+BiomarkerDetailScreen	Laborwert	One biomarker
+BiomarkerEditorSheet	Laborwert anlegen und ändern	Add or edit a biomarker
+BiomarkerHistoryScreen	Verlauf eines Laborwerts	History of a biomarker
+BiomarkerUnitsSheet	Einheiten eines Laborwerts	Units of a biomarker
+CompletionLookupStep	Einrichtung: Konto wird gelesen	Setup: reading the account
+CustomMetricDetailScreen	Eigene Messgröße	One custom metric
+CustomMetricEditorSheet	Eigene Messgröße anlegen und ändern	Add or edit a custom metric
+CustomMetricEntrySheet	Wert einer eigenen Messgröße	Value of a custom metric
+CycleAdvancedSettingsSheet	Einstellungen zum Zyklus	Cycle settings
+CycleCustomSymptomEditor	Eigenes Zyklussymptom	Custom cycle symptom
+CycleScreen	Zyklus	Cycle
+DashboardScreen	Startseite	Home
+DeleteAccountScreen	Konto löschen	Delete the account
+DeleteSecurityKeySheet	Sicherheitsschlüssel entfernen	Remove a security key
+DocumentDetailScreen	Ein Dokument	One document
+DocumentsScreen	Dokumente	Documents
+EditMeasurementSheet	Messwert bearbeiten	Edit a measurement
+EditMedicationSheet	Medikament bearbeiten	Edit a medication
+EditMoodSheet	Stimmung bearbeiten	Edit a mood
+FamilyHistoryEditorSheet	Familienanamnese anlegen und ändern	Add or edit family history
+FullscreenChartCover	Diagramm im Vollbild	Chart on the whole screen
+HealthKitPermissionStep	Einrichtung: Gesundheitsdaten	Setup: health data
+HeroItemKindSelectionSheet	Inhalt der Startseitenkarte	Content of the home card
+IllnessEpisodeDetailScreen	Eine Krankheitsepisode	One illness episode
+IllnessJournalScreen	Krankheitstagebuch	Illness journal
+ImagingExamDetailScreen	Eine Untersuchung	One imaging exam
+ImagingExamSheet	Untersuchung anlegen und ändern	Add or edit an imaging exam
+ImagingScreen	Bildgebung	Imaging
+InsightsBuiltMetricPage	Insights: Seite einer Messgröße im Blättern	Insights: page of a metric in the pager
+InsightsBuiltOverviewPage	Insights: Überblick im Blättern	Insights: overview in the pager
+InsightsMetricScreen	Seite einer Messgröße	Page of a metric
+InsightsScreen	Insights: Überblick	Insights: overview
+InsightsTargetBandEditorSheet	Zielbereich ändern	Edit a target range
+LabResultDetailScreen	Ein Laborergebnis	One lab result
+LabScanSheet	Laborbericht einlesen	Scan a lab report
+LabsScreen	Laborwerte	Labs
+MeasurementListScreen	Liste einer Messgröße	List of a metric
+MeasurementReminderCreateSheet	Messerinnerung anlegen und ändern	Add or edit a measurement reminder
+MeasurementRemindersScreen	Messerinnerungen und Vorsorge	Measurement reminders and check-ups
+MeasurementsPickerScreen	Messwerte: Auswahl	Measurements: choice
+MedicationCompositionRowEditor	Ein Wirkstoff der Zusammensetzung	One ingredient of the composition
+MedicationDetailScreen	Ein Medikament	One medication
+MedicationQuickIntakeSheet	Fällige Einnahmen beim Erfassen	Due doses in the log sheet
+MedicationSupplyEditorSheet	Vorrat ändern	Edit the supply
+MedicationsLayoutCustomizeSheet	Reihenfolge der Medikamente	Order of the medications
+MentalHealthInstrumentHistoryPage	Verlauf eines Fragebogens	History of a questionnaire
+MentalWellbeingForm	Fragebogen ausfüllen	Fill in a questionnaire
+MentalWellbeingScreen	Seelisches Wohlbefinden	Mental wellbeing
+MfaEnrollmentGateSheet	Zweiter Faktor ist Pflicht	Second factor required
+MoodHistoryScreen	Verlauf der Stimmung	History of the mood
+MoodScreen	Stimmung	Mood
+MoodTagEditSheet	Stimmungs-Tag ändern	Edit a mood tag
+MoreScreen	Mehr	More
+NotificationsPermissionStep	Einrichtung: Mitteilungen	Setup: notifications
+NutrientDetailScreen	Ein Nährstoff	One nutrient
+NutrientTargetEditorSheet	Ziel eines Nährstoffs	Target of a nutrient
+OAuthIntegrationScreen	Integration verbinden	Connect an integration
+OnboardingFlow	Einrichtung: der Ablauf	Setup: the flow
+PersonalRecordsScreen	Persönliche Rekorde	Personal records
+ScoreDetailPage	Ein Score	One score
+ScoreTimelinePage	Score: Verlauf	Score: course
+SecurityKeyRenameSheet	Sicherheitsschlüssel umbenennen	Rename a security key
+SeizureEventDetailScreen	Ein Anfall	One seizure
+SeizureEventSheet	Anfall erfassen und ändern	Add or edit a seizure
+SeizureTypeSheet	Anfallsart ändern	Edit a seizure type
+SeizuresScreen	Anfallskalender	Seizure diary
+SeriesVisitSheet	Termin einer Serie	Visit of a series
+ServerAccessHeadersEditor	Zugangs-Header ändern	Edit the access headers
+ServerAuthStep	Anmelden	Sign in
+ServerURLStep	Adresse des Servers	Address of the server
+SettingsLicenseDetailScreen	Eine Lizenz	One licence
+SettingsNotificationsScreen	Mitteilungen in den Einstellungen	Notifications in the settings
+SettingsServerScreen	Server	Server
+SetupAreasStep	Einrichtung: Bereiche	Setup: areas
+SetupProfileStep	Einrichtung: Angaben	Setup: about you
+SetupUnitsStep	Einrichtung: Einheiten	Setup: units
+SetupWhoStep	Einrichtung: für wen	Setup: for whom
+SideEffectLogSheet	Nebenwirkung erfassen	Log a side effect
+SidebarDestinationScreen	Bereich der Seitenleiste (iPad)	Area of the sidebar (iPad)
+SupplementLabelCameraPage	Etikett fotografieren	Photograph a label
+SymptomEventSheet	Symptom erfassen und ändern	Add or edit a symptom
+TimelineAcrossCover	Zeitleiste im Querformat	Timeline across the phone
+TimelinePage	Zeitleiste: die Seite	Timeline: the page
+TitrationStepEditSheet	Dosisschritt ändern	Edit a titration step
+TreatmentSeriesDetailScreen	Eine Behandlungsserie	One treatment series
+VaccinationDetailScreen	Eine Impfung	One vaccination
+VaccinationSheet	Impfung erfassen und ändern	Add or edit a vaccination
+VaccinationsScreen	Impfungen	Vaccinations
+VisitDetailScreen	Ein Termin	One visit
+VisitsScreen	Termine	Visits
+VorsorgeReminderDetailSheet	Eine Vorsorge	One check-up
+WelcomeStep	Willkommen	Welcome
+WellnessScoreDetailSheet	Ein Wohlfühl-Score	One wellness score
+WorkoutsScreen	Trainings	Workouts

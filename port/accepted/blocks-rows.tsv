@@ -5,14 +5,9 @@
 32 227 338 44	role=staticText label=Gesundheitsdaten exportieren
 16 303 370 15	role=staticText label=Einstellungszeilen heading=True
 32 335 338 44	role=staticText label=Server, uitest.hermetic.local, 1.50.2
-32 395 338 60	role=staticText label=Zur geplanten Zeit
-32 395 338 44	role=staticText label=Erinnern
-309 403 61 28	role=switch value=1 actionable=True
-32 471 338 44	role=staticText label=Laut erinnern
-309 479 61 28	role=switch value=0 actionable=True
-32 531 338 60	role=staticText label=Vom System nicht erlaubt
-32 531 338 44	role=staticText label=Kritische Hinweise
-309 539 61 28	role=switch value=0 actionable=True
+32 395 338 60	role=switch label=Erinnern, Zur geplanten Zeit value=1 actionable=True
+32 471 338 44	role=switch label=Laut erinnern value=0 actionable=True
+32 531 338 60	role=switch label=Kritische Hinweise, Vom System nicht erlaubt value=0 actionable=True
 16 615 129 14	id=blocks.end role=staticText label=Ende der Bausteinseite
 177 74 49 20	role=staticText label=Zeilen heading=True
 16 62 44 44	id=BackButton role=button label=Back actionable=True
@@ -38,14 +33,9 @@
 32 414 338 119	role=staticText label=Gesundheitsdaten exportieren
 16 565 370 30	role=staticText label=Einstellungszeilen heading=True
 32 611 338 150	role=staticText label=Server, uitest.hermetic.local, 1.50.2
-32 777 338 75	role=staticText label=Zur geplanten Zeit
-32 777 338 44	role=staticText label=Erinnern
-309 785 61 28	role=switch value=1 actionable=True
-32 867 338 44	role=staticText label=Laut erinnern
-309 875 61 28	role=switch value=0 actionable=True
-32 927 338 75	role=staticText label=Vom System nicht erlaubt
-32 927 338 44	role=staticText label=Kritische Hinweise
-309 935 61 28	role=switch value=0 actionable=True
+32 777 338 75	role=switch label=Erinnern, Zur geplanten Zeit value=1 actionable=True
+32 867 338 44	role=switch label=Laut erinnern value=0 actionable=True
+32 927 338 75	role=switch label=Kritische Hinweise, Vom System nicht erlaubt value=0 actionable=True
 16 1026 238 29	id=blocks.end role=staticText label=Ende der Bausteinseite
 177 74 49 20	role=staticText label=Zeilen heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
@@ -71,14 +61,9 @@
 32 227 338 44	role=staticText label=Gesundheitsdaten exportieren
 16 303 370 15	role=staticText label=Einstellungszeilen heading=True
 32 335 338 44	role=staticText label=Server, uitest.hermetic.local, 1.50.2
-32 395 338 60	role=staticText label=Zur geplanten Zeit
-32 395 338 44	role=staticText label=Erinnern
-309 403 61 28	role=switch value=1 actionable=True
-32 471 338 44	role=staticText label=Laut erinnern
-309 479 61 28	role=switch value=0 actionable=True
-32 531 338 60	role=staticText label=Vom System nicht erlaubt
-32 531 338 44	role=staticText label=Kritische Hinweise
-309 539 61 28	role=switch value=0 actionable=True
+32 395 338 60	role=switch label=Erinnern, Zur geplanten Zeit value=1 actionable=True
+32 471 338 44	role=switch label=Laut erinnern value=0 actionable=True
+32 531 338 60	role=switch label=Kritische Hinweise, Vom System nicht erlaubt value=0 actionable=True
 16 615 129 14	id=blocks.end role=staticText label=Ende der Bausteinseite
 177 74 49 20	role=staticText label=Zeilen heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
@@ -104,14 +89,9 @@
 32 227 338 44	role=staticText label=Gesundheitsdaten exportieren
 16 303 370 15	role=staticText label=Einstellungszeilen heading=True
 32 335 338 44	role=staticText label=Server, uitest.hermetic.local, 1.50.2
-32 395 338 60	role=staticText label=Zur geplanten Zeit
-32 395 338 44	role=staticText label=Erinnern
-309 403 61 28	role=switch value=1 actionable=True
-32 471 338 44	role=staticText label=Laut erinnern
-309 479 61 28	role=switch value=0 actionable=True
-32 531 338 60	role=staticText label=Vom System nicht erlaubt
-32 531 338 44	role=staticText label=Kritische Hinweise
-309 539 61 28	role=switch value=0 actionable=True
+32 395 338 60	role=switch label=Erinnern, Zur geplanten Zeit value=1 actionable=True
+32 471 338 44	role=switch label=Laut erinnern value=0 actionable=True
+32 531 338 60	role=switch label=Kritische Hinweise, Vom System nicht erlaubt value=0 actionable=True
 16 615 129 14	id=blocks.end role=staticText label=Ende der Bausteinseite
 177 74 49 20	role=staticText label=Zeilen heading=True
 16 62 44 44	id=BackButton role=button label=뒤로 actionable=True

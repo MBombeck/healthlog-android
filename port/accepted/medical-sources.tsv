@@ -1,63 +1,35 @@
 # englishDark
 0 0 402 874	id=sources.hub role=other
 32 144 338 18	role=staticText label=How HealthLog computes things heading=True
-32 182 338 44	id=sources.hub.method.sources.method.correlations role=button actionable=True
-32 182 338 44	role=staticText label=Relationships in your data
-32 242 338 44	id=sources.hub.method.sources.method.healthScore role=button actionable=True
-32 242 338 44	role=staticText label=Health score
+32 182 338 44	id=sources.hub.method.sources.method.correlations role=button label=Relationships in your data actionable=True
+32 242 338 44	id=sources.hub.method.sources.method.healthScore role=button label=Health score actionable=True
 32 290 338 159	role=staticText label=The health score is HealthLog's own composite from 0 to 100, built from up to eight pillars: blood pressure, blood sugar, activity, sleep, waist, wellbeing, fitness and blood lipids. Each pillar compares your recent values with the reference bands listed below; pillars without enough data are left out and the remaining weights are rescaled. It is a summary for orientation, not a clinical risk score and not validated against outcomes.
-32 466 338 44	id=sources.hub.method.sources.method.derivedScores role=button actionable=True
-32 466 338 44	role=staticText label=Readiness, recovery, fitness age
-32 526 338 44	id=sources.hub.method.sources.method.rangeBands role=button actionable=True
-32 526 338 44	role=staticText label=“In range” and target bands
-32 586 338 44	id=sources.hub.method.sources.method.metricExplainer role=button actionable=True
-32 586 338 44	role=staticText label=Metric explanations
-32 646 338 44	id=sources.hub.method.sources.method.bpClassification role=button actionable=True
-32 646 338 44	role=staticText label=Blood-pressure classification
-32 706 338 44	id=sources.hub.method.sources.method.pulsePressureMAP role=button actionable=True
-32 706 338 44	role=staticText label=Pulse pressure and mean arterial pressure
-32 766 338 44	id=sources.hub.method.sources.method.bmi role=button actionable=True
-32 766 338 44	role=staticText label=BMI and waist
-32 826 338 44	id=sources.hub.method.sources.method.healthStatus role=button actionable=True
-32 826 338 44	role=staticText label=Deviations and sustained shifts
-32 886 338 44	id=sources.hub.method.sources.method.sleepRhythm role=button actionable=True
-32 886 338 44	role=staticText label=Sleep debt, chronotype, jetlag
-32 946 338 44	id=sources.hub.method.sources.method.breathing role=button actionable=True
-32 946 338 44	role=staticText label=Breathing disturbances
-32 1006 338 44	id=sources.hub.method.sources.method.ecgRhythm role=button actionable=True
-32 1006 338 44	role=staticText label=ECG and rhythm notifications
-32 1066 338 44	id=sources.hub.method.sources.method.medicationCompliance role=button actionable=True
-32 1066 338 44	role=staticText label=Medication compliance
-32 1126 338 44	id=sources.hub.method.sources.method.glp1PK role=button actionable=True
-32 1126 338 44	role=staticText label=Estimated drug level
-32 1186 338 44	id=sources.hub.method.sources.method.titration role=button actionable=True
-32 1186 338 44	role=staticText label=Titration schedule
-32 1246 338 44	id=sources.hub.method.sources.method.injectionRotation role=button actionable=True
-32 1246 338 44	role=staticText label=Injection-site rotation
-32 1306 338 44	id=sources.hub.method.sources.method.glucoseTargets role=button actionable=True
-32 1306 338 44	role=staticText label=Glucose targets
-32 1366 338 44	id=sources.hub.method.sources.method.labBiomarker role=button actionable=True
-32 1366 338 44	role=staticText label=Lab-value explanations
-32 1426 338 44	id=sources.hub.method.sources.method.labReferenceRanges role=button actionable=True
-32 1426 338 44	role=staticText label=Pre-filled reference ranges
-32 1486 338 44	id=sources.hub.method.sources.method.mentalHealth role=button actionable=True
-32 1486 338 44	role=staticText label=Wellbeing questionnaires
-32 1546 338 44	id=sources.hub.method.sources.method.personalRecords role=button actionable=True
-32 1546 338 44	role=staticText label=Comparison ranges on personal records
-32 1606 338 44	id=sources.hub.method.sources.method.nutrition role=button actionable=True
-32 1606 338 44	role=staticText label=Nutrient reference values
-32 1666 338 44	id=sources.hub.method.sources.method.cycle role=button actionable=True
-32 1666 338 44	role=staticText label=Cycle phases and predictions
-32 1726 338 44	id=sources.hub.method.sources.method.mood role=button actionable=True
-32 1726 338 44	role=staticText label=Mood and factors
-32 1786 338 44	id=sources.hub.method.sources.method.illnessRecovery role=button actionable=True
-32 1786 338 44	role=staticText label=Illness episodes and recovery
-32 1846 338 44	id=sources.hub.method.sources.method.aiAssistant role=button actionable=True
-32 1846 338 44	role=staticText label=Assistant, briefing and assessments
-32 1906 338 44	id=sources.hub.method.sources.method.vorsorge role=button actionable=True
-32 1906 338 44	role=staticText label=Care
-32 1966 338 44	id=sources.hub.method.sources.method.seizures role=button actionable=True
-32 1966 338 44	role=staticText label=Seizure diary
+32 466 338 44	id=sources.hub.method.sources.method.derivedScores role=button label=Readiness, recovery, fitness age actionable=True
+32 526 338 44	id=sources.hub.method.sources.method.rangeBands role=button label=“In range” and target bands actionable=True
+32 586 338 44	id=sources.hub.method.sources.method.metricExplainer role=button label=Metric explanations actionable=True
+32 646 338 44	id=sources.hub.method.sources.method.bpClassification role=button label=Blood-pressure classification actionable=True
+32 706 338 44	id=sources.hub.method.sources.method.pulsePressureMAP role=button label=Pulse pressure and mean arterial pressure actionable=True
+32 766 338 44	id=sources.hub.method.sources.method.bmi role=button label=BMI and waist actionable=True
+32 826 338 44	id=sources.hub.method.sources.method.healthStatus role=button label=Deviations and sustained shifts actionable=True
+32 886 338 44	id=sources.hub.method.sources.method.sleepRhythm role=button label=Sleep debt, chronotype, jetlag actionable=True
+32 946 338 44	id=sources.hub.method.sources.method.breathing role=button label=Breathing disturbances actionable=True
+32 1006 338 44	id=sources.hub.method.sources.method.ecgRhythm role=button label=ECG and rhythm notifications actionable=True
+32 1066 338 44	id=sources.hub.method.sources.method.medicationCompliance role=button label=Medication compliance actionable=True
+32 1126 338 44	id=sources.hub.method.sources.method.glp1PK role=button label=Estimated drug level actionable=True
+32 1186 338 44	id=sources.hub.method.sources.method.titration role=button label=Titration schedule actionable=True
+32 1246 338 44	id=sources.hub.method.sources.method.injectionRotation role=button label=Injection-site rotation actionable=True
+32 1306 338 44	id=sources.hub.method.sources.method.glucoseTargets role=button label=Glucose targets actionable=True
+32 1366 338 44	id=sources.hub.method.sources.method.labBiomarker role=button label=Lab-value explanations actionable=True
+32 1426 338 44	id=sources.hub.method.sources.method.labReferenceRanges role=button label=Pre-filled reference ranges actionable=True
+32 1486 338 44	id=sources.hub.method.sources.method.mentalHealth role=button label=Wellbeing questionnaires actionable=True
+32 1546 338 44	id=sources.hub.method.sources.method.personalRecords role=button label=Comparison ranges on personal records actionable=True
+32 1606 338 44	id=sources.hub.method.sources.method.nutrition role=button label=Nutrient reference values actionable=True
+32 1666 338 44	id=sources.hub.method.sources.method.cycle role=button label=Cycle phases and predictions actionable=True
+32 1726 338 44	id=sources.hub.method.sources.method.mood role=button label=Mood and factors actionable=True
+32 1786 338 44	id=sources.hub.method.sources.method.illnessRecovery role=button label=Illness episodes and recovery actionable=True
+32 1846 338 44	id=sources.hub.method.sources.method.aiAssistant role=button label=Assistant, briefing and assessments actionable=True
+32 1906 338 44	id=sources.hub.method.sources.method.vorsorge role=button label=Care actionable=True
+32 1966 338 44	id=sources.hub.method.sources.method.seizures role=button label=Seizure diary actionable=True
 16 2034 370 2153	id=sources.hub.group.guidelines role=other
 32 2050 338 18	role=staticText label=Clinical guidelines heading=True
 32 2092 338 50	id=sources.ref.esh-2023 role=button label=Open source value=ESH 2023 actionable=True
@@ -375,63 +347,35 @@
 # germanLargestFont
 0 0 402 874	id=sources.hub role=other
 32 144 265 32	role=staticText label=So rechnet HealthLog heading=True
-32 197 338 68	id=sources.hub.method.sources.method.correlations role=button actionable=True
-32 197 338 68	role=staticText label=Zusammenhänge in deinen Daten
-32 281 338 44	id=sources.hub.method.sources.method.healthScore role=button actionable=True
-32 281 338 44	role=staticText label=Gesundheitsscore
+32 197 338 68	id=sources.hub.method.sources.method.correlations role=button label=Zusammenhänge in deinen Daten actionable=True
+32 281 338 44	id=sources.hub.method.sources.method.healthScore role=button label=Gesundheitsscore actionable=True
 32 329 338 550	role=staticText label=Der Gesundheitsscore ist HealthLogs eigener Wert von 0 bis 100 aus bis zu acht Säulen: Blutdruck, Blutzucker, Aktivität, Schlaf, Taille, Wohlbefinden, Fitness und Blutfette. Jede Säule vergleicht deine jüngsten Werte mit den unten genannten Referenzbändern; Säulen ohne ausreichende Daten entfallen, die übrigen Gewichte werden neu skaliert. Er ist eine Zusammenfassung zur Orientierung, kein klinischer Risiko-Score und nicht an Krankheitsverläufen validiert.
-32 895 338 68	id=sources.hub.method.sources.method.derivedScores role=button actionable=True
-32 895 338 68	role=staticText label=Bereitschaft, Erholung, Fitnessalter
-32 979 338 68	id=sources.hub.method.sources.method.rangeBands role=button actionable=True
-32 979 338 68	role=staticText label=„Im Bereich“ und Zielbänder
-32 1063 338 44	id=sources.hub.method.sources.method.metricExplainer role=button actionable=True
-32 1063 338 44	role=staticText label=Metrik-Erklärungen
-32 1123 338 44	id=sources.hub.method.sources.method.bpClassification role=button actionable=True
-32 1123 338 44	role=staticText label=Blutdruck-Einordnung
-32 1183 338 68	id=sources.hub.method.sources.method.pulsePressureMAP role=button actionable=True
-32 1183 338 68	role=staticText label=Pulsdruck und mittlerer arterieller Druck
-32 1268 338 44	id=sources.hub.method.sources.method.bmi role=button actionable=True
-32 1268 338 44	role=staticText label=BMI und Taille
-32 1328 338 68	id=sources.hub.method.sources.method.healthStatus role=button actionable=True
-32 1328 338 68	role=staticText label=Abweichungen und Verschiebungen
-32 1412 338 68	id=sources.hub.method.sources.method.sleepRhythm role=button actionable=True
-32 1412 338 68	role=staticText label=Schlafdefizit, Chronotyp, Jetlag
-32 1496 338 44	id=sources.hub.method.sources.method.breathing role=button actionable=True
-32 1496 338 44	role=staticText label=Atmungsstörungen
-32 1556 338 68	id=sources.hub.method.sources.method.ecgRhythm role=button actionable=True
-32 1556 338 68	role=staticText label=EKG und Rhythmus-Hinweise
-32 1641 338 68	id=sources.hub.method.sources.method.medicationCompliance role=button actionable=True
-32 1641 338 68	role=staticText label=Medikamenten-Therapietreue
-32 1725 338 68	id=sources.hub.method.sources.method.glp1PK role=button actionable=True
-32 1725 338 68	role=staticText label=Geschätzter Wirkstoffspiegel
-32 1809 338 44	id=sources.hub.method.sources.method.titration role=button actionable=True
-32 1809 338 44	role=staticText label=Titrationsschema
-32 1869 338 68	id=sources.hub.method.sources.method.injectionRotation role=button actionable=True
-32 1869 338 68	role=staticText label=Rotation der Injektionsstellen
-32 1954 338 44	id=sources.hub.method.sources.method.glucoseTargets role=button actionable=True
-32 1954 338 44	role=staticText label=Glukose-Ziele
-32 2014 338 44	id=sources.hub.method.sources.method.labBiomarker role=button actionable=True
-32 2014 338 44	role=staticText label=Laborwert-Erklärungen
-32 2074 338 68	id=sources.hub.method.sources.method.labReferenceRanges role=button actionable=True
-32 2074 338 68	role=staticText label=Vorausgefüllte Referenzbereiche
-32 2158 338 68	id=sources.hub.method.sources.method.mentalHealth role=button actionable=True
-32 2158 338 68	role=staticText label=Wohlbefindens-Fragebögen
-32 2242 338 68	id=sources.hub.method.sources.method.personalRecords role=button actionable=True
-32 2242 338 68	role=staticText label=Vergleichsbereiche bei Bestwerten
-32 2327 338 44	id=sources.hub.method.sources.method.nutrition role=button actionable=True
-32 2327 338 44	role=staticText label=Nährstoff-Referenzwerte
-32 2387 338 68	id=sources.hub.method.sources.method.cycle role=button actionable=True
-32 2387 338 68	role=staticText label=Zyklusphasen und Vorhersagen
-32 2471 338 44	id=sources.hub.method.sources.method.mood role=button actionable=True
-32 2471 338 44	role=staticText label=Stimmung und Faktoren
-32 2531 338 68	id=sources.hub.method.sources.method.illnessRecovery role=button actionable=True
-32 2531 338 68	role=staticText label=Krankheitsepisoden und Erholung
-32 2615 338 68	id=sources.hub.method.sources.method.aiAssistant role=button actionable=True
-32 2615 338 68	role=staticText label=Assistent, Briefing und Einschätzungen
-32 2700 338 44	id=sources.hub.method.sources.method.vorsorge role=button actionable=True
-32 2700 338 44	role=staticText label=Vorsorge
-32 2760 338 44	id=sources.hub.method.sources.method.seizures role=button actionable=True
-32 2760 338 44	role=staticText label=Anfallskalender
+32 895 338 68	id=sources.hub.method.sources.method.derivedScores role=button label=Bereitschaft, Erholung, Fitnessalter actionable=True
+32 979 338 68	id=sources.hub.method.sources.method.rangeBands role=button label=„Im Bereich“ und Zielbänder actionable=True
+32 1063 338 44	id=sources.hub.method.sources.method.metricExplainer role=button label=Metrik-Erklärungen actionable=True
+32 1123 338 44	id=sources.hub.method.sources.method.bpClassification role=button label=Blutdruck-Einordnung actionable=True
+32 1183 338 68	id=sources.hub.method.sources.method.pulsePressureMAP role=button label=Pulsdruck und mittlerer arterieller Druck actionable=True
+32 1268 338 44	id=sources.hub.method.sources.method.bmi role=button label=BMI und Taille actionable=True
+32 1328 338 68	id=sources.hub.method.sources.method.healthStatus role=button label=Abweichungen und Verschiebungen actionable=True
+32 1412 338 68	id=sources.hub.method.sources.method.sleepRhythm role=button label=Schlafdefizit, Chronotyp, Jetlag actionable=True
+32 1496 338 44	id=sources.hub.method.sources.method.breathing role=button label=Atmungsstörungen actionable=True
+32 1556 338 68	id=sources.hub.method.sources.method.ecgRhythm role=button label=EKG und Rhythmus-Hinweise actionable=True
+32 1641 338 68	id=sources.hub.method.sources.method.medicationCompliance role=button label=Medikamenten-Therapietreue actionable=True
+32 1725 338 68	id=sources.hub.method.sources.method.glp1PK role=button label=Geschätzter Wirkstoffspiegel actionable=True
+32 1809 338 44	id=sources.hub.method.sources.method.titration role=button label=Titrationsschema actionable=True
+32 1869 338 68	id=sources.hub.method.sources.method.injectionRotation role=button label=Rotation der Injektionsstellen actionable=True
+32 1954 338 44	id=sources.hub.method.sources.method.glucoseTargets role=button label=Glukose-Ziele actionable=True
+32 2014 338 44	id=sources.hub.method.sources.method.labBiomarker role=button label=Laborwert-Erklärungen actionable=True
+32 2074 338 68	id=sources.hub.method.sources.method.labReferenceRanges role=button label=Vorausgefüllte Referenzbereiche actionable=True
+32 2158 338 68	id=sources.hub.method.sources.method.mentalHealth role=button label=Wohlbefindens-Fragebögen actionable=True
+32 2242 338 68	id=sources.hub.method.sources.method.personalRecords role=button label=Vergleichsbereiche bei Bestwerten actionable=True
+32 2327 338 44	id=sources.hub.method.sources.method.nutrition role=button label=Nährstoff-Referenzwerte actionable=True
+32 2387 338 68	id=sources.hub.method.sources.method.cycle role=button label=Zyklusphasen und Vorhersagen actionable=True
+32 2471 338 44	id=sources.hub.method.sources.method.mood role=button label=Stimmung und Faktoren actionable=True
+32 2531 338 68	id=sources.hub.method.sources.method.illnessRecovery role=button label=Krankheitsepisoden und Erholung actionable=True
+32 2615 338 68	id=sources.hub.method.sources.method.aiAssistant role=button label=Assistent, Briefing und Einschätzungen actionable=True
+32 2700 338 44	id=sources.hub.method.sources.method.vorsorge role=button label=Vorsorge actionable=True
+32 2760 338 44	id=sources.hub.method.sources.method.seizures role=button label=Anfallskalender actionable=True
 16 2828 370 6330	id=sources.hub.group.guidelines role=other
 32 2844 229 32	role=staticText label=Klinische Leitlinien heading=True
 32 2900 338 127	id=sources.ref.esh-2023 role=button label=Quelle öffnen value=ESH 2023 actionable=True
@@ -749,63 +693,35 @@
 # germanLight
 0 0 402 874	id=sources.hub role=other
 32 144 338 18	role=staticText label=So rechnet HealthLog heading=True
-32 182 338 44	id=sources.hub.method.sources.method.correlations role=button actionable=True
-32 182 338 44	role=staticText label=Zusammenhänge in deinen Daten
-32 242 338 44	id=sources.hub.method.sources.method.healthScore role=button actionable=True
-32 242 338 44	role=staticText label=Gesundheitsscore
+32 182 338 44	id=sources.hub.method.sources.method.correlations role=button label=Zusammenhänge in deinen Daten actionable=True
+32 242 338 44	id=sources.hub.method.sources.method.healthScore role=button label=Gesundheitsscore actionable=True
 32 290 338 159	role=staticText label=Der Gesundheitsscore ist HealthLogs eigener Wert von 0 bis 100 aus bis zu acht Säulen: Blutdruck, Blutzucker, Aktivität, Schlaf, Taille, Wohlbefinden, Fitness und Blutfette. Jede Säule vergleicht deine jüngsten Werte mit den unten genannten Referenzbändern; Säulen ohne ausreichende Daten entfallen, die übrigen Gewichte werden neu skaliert. Er ist eine Zusammenfassung zur Orientierung, kein klinischer Risiko-Score und nicht an Krankheitsverläufen validiert.
-32 466 338 44	id=sources.hub.method.sources.method.derivedScores role=button actionable=True
-32 466 338 44	role=staticText label=Bereitschaft, Erholung, Fitnessalter
-32 526 338 44	id=sources.hub.method.sources.method.rangeBands role=button actionable=True
-32 526 338 44	role=staticText label=„Im Bereich“ und Zielbänder
-32 586 338 44	id=sources.hub.method.sources.method.metricExplainer role=button actionable=True
-32 586 338 44	role=staticText label=Metrik-Erklärungen
-32 646 338 44	id=sources.hub.method.sources.method.bpClassification role=button actionable=True
-32 646 338 44	role=staticText label=Blutdruck-Einordnung
-32 706 338 44	id=sources.hub.method.sources.method.pulsePressureMAP role=button actionable=True
-32 706 338 44	role=staticText label=Pulsdruck und mittlerer arterieller Druck
-32 766 338 44	id=sources.hub.method.sources.method.bmi role=button actionable=True
-32 766 338 44	role=staticText label=BMI und Taille
-32 826 338 44	id=sources.hub.method.sources.method.healthStatus role=button actionable=True
-32 826 338 44	role=staticText label=Abweichungen und Verschiebungen
-32 886 338 44	id=sources.hub.method.sources.method.sleepRhythm role=button actionable=True
-32 886 338 44	role=staticText label=Schlafdefizit, Chronotyp, Jetlag
-32 946 338 44	id=sources.hub.method.sources.method.breathing role=button actionable=True
-32 946 338 44	role=staticText label=Atmungsstörungen
-32 1006 338 44	id=sources.hub.method.sources.method.ecgRhythm role=button actionable=True
-32 1006 338 44	role=staticText label=EKG und Rhythmus-Hinweise
-32 1066 338 44	id=sources.hub.method.sources.method.medicationCompliance role=button actionable=True
-32 1066 338 44	role=staticText label=Medikamenten-Therapietreue
-32 1126 338 44	id=sources.hub.method.sources.method.glp1PK role=button actionable=True
-32 1126 338 44	role=staticText label=Geschätzter Wirkstoffspiegel
-32 1186 338 44	id=sources.hub.method.sources.method.titration role=button actionable=True
-32 1186 338 44	role=staticText label=Titrationsschema
-32 1246 338 44	id=sources.hub.method.sources.method.injectionRotation role=button actionable=True
-32 1246 338 44	role=staticText label=Rotation der Injektionsstellen
-32 1306 338 44	id=sources.hub.method.sources.method.glucoseTargets role=button actionable=True
-32 1306 338 44	role=staticText label=Glukose-Ziele
-32 1366 338 44	id=sources.hub.method.sources.method.labBiomarker role=button actionable=True
-32 1366 338 44	role=staticText label=Laborwert-Erklärungen
-32 1426 338 44	id=sources.hub.method.sources.method.labReferenceRanges role=button actionable=True
-32 1426 338 44	role=staticText label=Vorausgefüllte Referenzbereiche
-32 1486 338 44	id=sources.hub.method.sources.method.mentalHealth role=button actionable=True
-32 1486 338 44	role=staticText label=Wohlbefindens-Fragebögen
-32 1546 338 44	id=sources.hub.method.sources.method.personalRecords role=button actionable=True
-32 1546 338 44	role=staticText label=Vergleichsbereiche bei Bestwerten
-32 1606 338 44	id=sources.hub.method.sources.method.nutrition role=button actionable=True
-32 1606 338 44	role=staticText label=Nährstoff-Referenzwerte
-32 1666 338 44	id=sources.hub.method.sources.method.cycle role=button actionable=True
-32 1666 338 44	role=staticText label=Zyklusphasen und Vorhersagen
-32 1726 338 44	id=sources.hub.method.sources.method.mood role=button actionable=True
-32 1726 338 44	role=staticText label=Stimmung und Faktoren
-32 1786 338 44	id=sources.hub.method.sources.method.illnessRecovery role=button actionable=True
-32 1786 338 44	role=staticText label=Krankheitsepisoden und Erholung
-32 1846 338 44	id=sources.hub.method.sources.method.aiAssistant role=button actionable=True
-32 1846 338 44	role=staticText label=Assistent, Briefing und Einschätzungen
-32 1906 338 44	id=sources.hub.method.sources.method.vorsorge role=button actionable=True
-32 1906 338 44	role=staticText label=Vorsorge
-32 1966 338 44	id=sources.hub.method.sources.method.seizures role=button actionable=True
-32 1966 338 44	role=staticText label=Anfallskalender
+32 466 338 44	id=sources.hub.method.sources.method.derivedScores role=button label=Bereitschaft, Erholung, Fitnessalter actionable=True
+32 526 338 44	id=sources.hub.method.sources.method.rangeBands role=button label=„Im Bereich“ und Zielbänder actionable=True
+32 586 338 44	id=sources.hub.method.sources.method.metricExplainer role=button label=Metrik-Erklärungen actionable=True
+32 646 338 44	id=sources.hub.method.sources.method.bpClassification role=button label=Blutdruck-Einordnung actionable=True
+32 706 338 44	id=sources.hub.method.sources.method.pulsePressureMAP role=button label=Pulsdruck und mittlerer arterieller Druck actionable=True
+32 766 338 44	id=sources.hub.method.sources.method.bmi role=button label=BMI und Taille actionable=True
+32 826 338 44	id=sources.hub.method.sources.method.healthStatus role=button label=Abweichungen und Verschiebungen actionable=True
+32 886 338 44	id=sources.hub.method.sources.method.sleepRhythm role=button label=Schlafdefizit, Chronotyp, Jetlag actionable=True
+32 946 338 44	id=sources.hub.method.sources.method.breathing role=button label=Atmungsstörungen actionable=True
+32 1006 338 44	id=sources.hub.method.sources.method.ecgRhythm role=button label=EKG und Rhythmus-Hinweise actionable=True
+32 1066 338 44	id=sources.hub.method.sources.method.medicationCompliance role=button label=Medikamenten-Therapietreue actionable=True
+32 1126 338 44	id=sources.hub.method.sources.method.glp1PK role=button label=Geschätzter Wirkstoffspiegel actionable=True
+32 1186 338 44	id=sources.hub.method.sources.method.titration role=button label=Titrationsschema actionable=True
+32 1246 338 44	id=sources.hub.method.sources.method.injectionRotation role=button label=Rotation der Injektionsstellen actionable=True
+32 1306 338 44	id=sources.hub.method.sources.method.glucoseTargets role=button label=Glukose-Ziele actionable=True
+32 1366 338 44	id=sources.hub.method.sources.method.labBiomarker role=button label=Laborwert-Erklärungen actionable=True
+32 1426 338 44	id=sources.hub.method.sources.method.labReferenceRanges role=button label=Vorausgefüllte Referenzbereiche actionable=True
+32 1486 338 44	id=sources.hub.method.sources.method.mentalHealth role=button label=Wohlbefindens-Fragebögen actionable=True
+32 1546 338 44	id=sources.hub.method.sources.method.personalRecords role=button label=Vergleichsbereiche bei Bestwerten actionable=True
+32 1606 338 44	id=sources.hub.method.sources.method.nutrition role=button label=Nährstoff-Referenzwerte actionable=True
+32 1666 338 44	id=sources.hub.method.sources.method.cycle role=button label=Zyklusphasen und Vorhersagen actionable=True
+32 1726 338 44	id=sources.hub.method.sources.method.mood role=button label=Stimmung und Faktoren actionable=True
+32 1786 338 44	id=sources.hub.method.sources.method.illnessRecovery role=button label=Krankheitsepisoden und Erholung actionable=True
+32 1846 338 44	id=sources.hub.method.sources.method.aiAssistant role=button label=Assistent, Briefing und Einschätzungen actionable=True
+32 1906 338 44	id=sources.hub.method.sources.method.vorsorge role=button label=Vorsorge actionable=True
+32 1966 338 44	id=sources.hub.method.sources.method.seizures role=button label=Anfallskalender actionable=True
 16 2034 370 2326	id=sources.hub.group.guidelines role=other
 32 2050 338 18	role=staticText label=Klinische Leitlinien heading=True
 32 2092 338 50	id=sources.ref.esh-2023 role=button label=Quelle öffnen value=ESH 2023 actionable=True
@@ -1123,63 +1039,35 @@
 # koreanLight
 0 0 402 874	id=sources.hub role=other
 32 144 338 22	role=staticText label=HealthLog의 계산 방법 heading=True
-32 186 338 44	id=sources.hub.method.sources.method.correlations role=button actionable=True
-32 186 338 44	role=staticText label=내 데이터 속 관계
-32 246 338 44	id=sources.hub.method.sources.method.healthScore role=button actionable=True
-32 246 338 44	role=staticText label=건강 점수
+32 186 338 44	id=sources.hub.method.sources.method.correlations role=button label=내 데이터 속 관계 actionable=True
+32 246 338 44	id=sources.hub.method.sources.method.healthScore role=button label=건강 점수 actionable=True
 32 294 338 109	role=staticText label=건강 점수는 HealthLog가 자체적으로 만든 0~100 사이의 종합 점수로, 혈압, 혈당, 활동, 수면, 허리둘레, 마음 건강, 체력, 혈중 지질 등 최대 8개 항목으로 구성돼요. 각 항목은 최근 값을 아래에 나온 참고 구간과 비교해요. 데이터가 부족한 항목은 빼고 나머지 가중치를 다시 조정해요. 참고용 요약이며, 임상 위험 점수가 아니고 건강 결과로 검증된 것도 아니에요.
-32 419 338 44	id=sources.hub.method.sources.method.derivedScores role=button actionable=True
-32 419 338 44	role=staticText label=준비도, 회복, 체력 나이
-32 479 338 44	id=sources.hub.method.sources.method.rangeBands role=button actionable=True
-32 479 338 44	role=staticText label=“범위 내”와 목표 구간
-32 539 338 44	id=sources.hub.method.sources.method.metricExplainer role=button actionable=True
-32 539 338 44	role=staticText label=지표 설명
-32 599 338 44	id=sources.hub.method.sources.method.bpClassification role=button actionable=True
-32 599 338 44	role=staticText label=혈압 분류
-32 659 338 44	id=sources.hub.method.sources.method.pulsePressureMAP role=button actionable=True
-32 659 338 44	role=staticText label=맥압과 평균 동맥압
-32 719 338 44	id=sources.hub.method.sources.method.bmi role=button actionable=True
-32 719 338 44	role=staticText label=BMI와 허리둘레
-32 779 338 44	id=sources.hub.method.sources.method.healthStatus role=button actionable=True
-32 779 338 44	role=staticText label=이탈과 지속적 변화
-32 839 338 44	id=sources.hub.method.sources.method.sleepRhythm role=button actionable=True
-32 839 338 44	role=staticText label=수면 부채, 크로노타입, 사회적 시차
-32 899 338 44	id=sources.hub.method.sources.method.breathing role=button actionable=True
-32 899 338 44	role=staticText label=호흡 장애
-32 959 338 44	id=sources.hub.method.sources.method.ecgRhythm role=button actionable=True
-32 959 338 44	role=staticText label=ECG와 리듬 알림
-32 1019 338 44	id=sources.hub.method.sources.method.medicationCompliance role=button actionable=True
-32 1019 338 44	role=staticText label=복약 순응도
-32 1079 338 44	id=sources.hub.method.sources.method.glp1PK role=button actionable=True
-32 1079 338 44	role=staticText label=추정 약물 농도
-32 1139 338 44	id=sources.hub.method.sources.method.titration role=button actionable=True
-32 1139 338 44	role=staticText label=용량 조절 일정
-32 1199 338 44	id=sources.hub.method.sources.method.injectionRotation role=button actionable=True
-32 1199 338 44	role=staticText label=주사 부위 순환
-32 1259 338 44	id=sources.hub.method.sources.method.glucoseTargets role=button actionable=True
-32 1259 338 44	role=staticText label=혈당 목표
-32 1319 338 44	id=sources.hub.method.sources.method.labBiomarker role=button actionable=True
-32 1319 338 44	role=staticText label=검사 결과 설명
-32 1379 338 44	id=sources.hub.method.sources.method.labReferenceRanges role=button actionable=True
-32 1379 338 44	role=staticText label=미리 채워진 참고 범위
-32 1439 338 44	id=sources.hub.method.sources.method.mentalHealth role=button actionable=True
-32 1439 338 44	role=staticText label=마음 건강 설문
-32 1499 338 44	id=sources.hub.method.sources.method.personalRecords role=button actionable=True
-32 1499 338 44	role=staticText label=개인 기록의 비교 범위
-32 1559 338 44	id=sources.hub.method.sources.method.nutrition role=button actionable=True
-32 1559 338 44	role=staticText label=영양소 참고값
-32 1619 338 44	id=sources.hub.method.sources.method.cycle role=button actionable=True
-32 1619 338 44	role=staticText label=생리 주기 단계와 예측
-32 1679 338 44	id=sources.hub.method.sources.method.mood role=button actionable=True
-32 1679 338 44	role=staticText label=기분과 요인
-32 1739 338 44	id=sources.hub.method.sources.method.illnessRecovery role=button actionable=True
-32 1739 338 44	role=staticText label=아픈 날 기록과 회복
-32 1799 338 44	id=sources.hub.method.sources.method.aiAssistant role=button actionable=True
-32 1799 338 44	role=staticText label=어시스턴트, 브리핑, 평가
-32 1859 338 44	id=sources.hub.method.sources.method.vorsorge role=button actionable=True
-32 1859 338 44	role=staticText label=건강검진
-32 1919 338 44	id=sources.hub.method.sources.method.seizures role=button actionable=True
-32 1919 338 44	role=staticText label=발작 일지
+32 419 338 44	id=sources.hub.method.sources.method.derivedScores role=button label=준비도, 회복, 체력 나이 actionable=True
+32 479 338 44	id=sources.hub.method.sources.method.rangeBands role=button label=“범위 내”와 목표 구간 actionable=True
+32 539 338 44	id=sources.hub.method.sources.method.metricExplainer role=button label=지표 설명 actionable=True
+32 599 338 44	id=sources.hub.method.sources.method.bpClassification role=button label=혈압 분류 actionable=True
+32 659 338 44	id=sources.hub.method.sources.method.pulsePressureMAP role=button label=맥압과 평균 동맥압 actionable=True
+32 719 338 44	id=sources.hub.method.sources.method.bmi role=button label=BMI와 허리둘레 actionable=True
+32 779 338 44	id=sources.hub.method.sources.method.healthStatus role=button label=이탈과 지속적 변화 actionable=True
+32 839 338 44	id=sources.hub.method.sources.method.sleepRhythm role=button label=수면 부채, 크로노타입, 사회적 시차 actionable=True
+32 899 338 44	id=sources.hub.method.sources.method.breathing role=button label=호흡 장애 actionable=True
+32 959 338 44	id=sources.hub.method.sources.method.ecgRhythm role=button label=ECG와 리듬 알림 actionable=True
+32 1019 338 44	id=sources.hub.method.sources.method.medicationCompliance role=button label=복약 순응도 actionable=True
+32 1079 338 44	id=sources.hub.method.sources.method.glp1PK role=button label=추정 약물 농도 actionable=True
+32 1139 338 44	id=sources.hub.method.sources.method.titration role=button label=용량 조절 일정 actionable=True
+32 1199 338 44	id=sources.hub.method.sources.method.injectionRotation role=button label=주사 부위 순환 actionable=True
+32 1259 338 44	id=sources.hub.method.sources.method.glucoseTargets role=button label=혈당 목표 actionable=True
+32 1319 338 44	id=sources.hub.method.sources.method.labBiomarker role=button label=검사 결과 설명 actionable=True
+32 1379 338 44	id=sources.hub.method.sources.method.labReferenceRanges role=button label=미리 채워진 참고 범위 actionable=True
+32 1439 338 44	id=sources.hub.method.sources.method.mentalHealth role=button label=마음 건강 설문 actionable=True
+32 1499 338 44	id=sources.hub.method.sources.method.personalRecords role=button label=개인 기록의 비교 범위 actionable=True
+32 1559 338 44	id=sources.hub.method.sources.method.nutrition role=button label=영양소 참고값 actionable=True
+32 1619 338 44	id=sources.hub.method.sources.method.cycle role=button label=생리 주기 단계와 예측 actionable=True
+32 1679 338 44	id=sources.hub.method.sources.method.mood role=button label=기분과 요인 actionable=True
+32 1739 338 44	id=sources.hub.method.sources.method.illnessRecovery role=button label=아픈 날 기록과 회복 actionable=True
+32 1799 338 44	id=sources.hub.method.sources.method.aiAssistant role=button label=어시스턴트, 브리핑, 평가 actionable=True
+32 1859 338 44	id=sources.hub.method.sources.method.vorsorge role=button label=건강검진 actionable=True
+32 1919 338 44	id=sources.hub.method.sources.method.seizures role=button label=발작 일지 actionable=True
 16 1987 370 2214	id=sources.hub.group.guidelines role=other
 32 2003 338 22	role=staticText label=임상 가이드라인 heading=True
 32 2050 338 54	id=sources.ref.esh-2023 role=button label=출처 열기 value=ESH 2023 actionable=True

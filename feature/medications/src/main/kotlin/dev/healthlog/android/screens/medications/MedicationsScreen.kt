@@ -232,3 +232,4 @@ private fun markAdHoc(store: MedicationsStore, medication: Medication, status: I
 // omitted: CriticalAlarmFailureBanner: says that an alarm could not be set; this app sets none before the reminder package
 // omitted: PushRelayDegradedLine: there is no relay on Android
 // omitted: sheet 3 of 4: the two that are missing are those of the editor and of the injection site; the third one here is the dose that differs
+// omitted: font hlTitle2 0 of 3: the page without a container, which there always is

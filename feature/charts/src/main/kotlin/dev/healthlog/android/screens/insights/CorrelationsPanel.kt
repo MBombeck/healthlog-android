@@ -115,3 +115,4 @@ private fun CorrelationCard(title: String, strength: String, n: Int, xAxisTitle:
 // omitted: t_ask_the_coach_about_this_d0c7, insights.correlations.askCoach: the coach, with its package
 // omitted: HLLinkButton: the question to the coach, with its package
 // inlined: hlChartValueAxis, hlChartUnit: HLScatterChart draws both axes and their unit itself
+// omitted: HLSpace.sm 0 of 1, role factLabel 0 of 1: above the sentence, which this pair does not have

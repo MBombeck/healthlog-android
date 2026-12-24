@@ -3,33 +3,20 @@
 298 74 44 44	id=more.toolbar.share role=button label=Share with your doctor actionable=True
 342 74 44 44	id=more.toolbar.gear role=button label=Open Settings actionable=True
 16 142 370 15	role=staticText label=Health & care heading=True
-32 173 338 44	id=more.row.about_me role=button actionable=True
-32 173 338 44	role=staticText label=About me, Profile, conditions, allergies, family
-32 233 338 44	id=more.row.labs role=button actionable=True
-32 233 338 44	role=staticText label=Lab results, Blood panels, biomarkers
-32 293 338 44	id=more.row.illness role=button actionable=True
-32 293 338 44	role=staticText label=Illness, Illnesses, injuries, symptoms
-32 353 338 44	id=more.row.documents role=button actionable=True
-32 353 338 44	role=staticText label=Documents, Doctor's letters, reports, scans
-32 413 338 44	id=more.row.nutrition role=button actionable=True
-32 413 338 44	role=staticText label=Nutrition, Vitamins, minerals, water
-32 473 338 44	id=more.row.environment role=button actionable=True
-32 473 338 44	role=staticText label=Environment, Weather, location context
-32 533 338 44	id=more.row.mental_wellbeing role=button actionable=True
-32 533 338 44	role=staticText label=Mental wellbeing, PHQ-9, GAD-7, WHO-5, SCI
-32 593 338 44	id=more.row.vorsorge role=button actionable=True
-32 593 338 44	role=staticText label=Care, Check-up reminders, visits
-32 653 338 44	id=more.row.medical_sources role=button actionable=True
-32 653 338 44	role=staticText label=Medical sources, Guidelines, reference ranges, methods
+32 173 338 44	id=more.row.about_me role=button label=About me, Profile, conditions, allergies, family actionable=True
+32 233 338 44	id=more.row.labs role=button label=Lab results, Blood panels, biomarkers actionable=True
+32 293 338 44	id=more.row.illness role=button label=Illness, Illnesses, injuries, symptoms actionable=True
+32 353 338 44	id=more.row.documents role=button label=Documents, Doctor's letters, reports, scans actionable=True
+32 413 338 44	id=more.row.nutrition role=button label=Nutrition, Vitamins, minerals, water actionable=True
+32 473 338 44	id=more.row.environment role=button label=Environment, Weather, location context actionable=True
+32 533 338 44	id=more.row.mental_wellbeing role=button label=Mental wellbeing, PHQ-9, GAD-7, WHO-5, SCI actionable=True
+32 593 338 44	id=more.row.vorsorge role=button label=Care, Check-up reminders, visits actionable=True
+32 653 338 44	id=more.row.medical_sources role=button label=Medical sources, Guidelines, reference ranges, methods actionable=True
 16 729 370 15	role=staticText label=Records & achievements heading=True
-32 761 338 44	id=more.row.timeline role=button actionable=True
-32 761 338 44	role=staticText label=Timeline, Conditions, medications and values over time
-32 821 338 44	id=more.row.achievements role=button actionable=True
-32 821 338 44	role=staticText label=Achievements, Badges, milestones
-32 881 338 44	id=more.row.workouts role=button actionable=True
-32 881 338 44	role=staticText label=Workouts, Workouts from Health Connect
-32 941 338 44	id=more.row.measurements role=button actionable=True
-32 941 338 44	role=staticText label=Measurements, Every reading, newest first
+32 761 338 44	id=more.row.timeline role=button label=Timeline, Conditions, medications and values over time actionable=True
+32 821 338 44	id=more.row.achievements role=button label=Achievements, Badges, milestones actionable=True
+32 881 338 44	id=more.row.workouts role=button label=Workouts, Workouts from Health Connect actionable=True
+32 941 338 44	id=more.row.measurements role=button label=Measurements, Every reading, newest first actionable=True
 25 795 77 53	id=house role=button label=Home actionable=True
 94 795 77 53	id=pills role=button label=Meds actionable=True
 163 795 77 53	id=plus.circle role=button label=Add measurement actionable=True
@@ -70,33 +57,20 @@
 258 131 64 64	id=more.toolbar.share role=button label=Mit dem Arzt teilen actionable=True
 322 131 64 64	id=more.toolbar.gear role=button label=Einstellungen öffnen actionable=True
 16 219 370 30	role=staticText label=Gesundheit & Vorsorge heading=True
-32 265 338 146	id=more.row.about_me role=button actionable=True
-32 265 338 146	role=staticText label=Über mich, Profil, Vorerkrankungen, Allergien, Familie
-32 426 338 114	id=more.row.labs role=button actionable=True
-32 426 338 114	role=staticText label=Laborwerte, Blutbilder, Biomarker
-32 556 338 146	id=more.row.illness role=button actionable=True
-32 556 338 146	role=staticText label=Krankheit, Erkrankungen, Verletzungen, Symptome
-32 718 338 114	id=more.row.documents role=button actionable=True
-32 718 338 114	role=staticText label=Dokumente, Arztbriefe, Befunde, Scans
-32 847 338 146	id=more.row.nutrition role=button actionable=True
-32 847 338 146	role=staticText label=Ernährung, Vitamine, Mineralstoffe, Wasser
-32 1009 338 114	id=more.row.environment role=button actionable=True
-32 1009 338 114	role=staticText label=Umwelt, Wetter, Standortkontext
-32 1139 338 114	id=more.row.mental_wellbeing role=button actionable=True
-32 1139 338 114	role=staticText label=Seelisches Wohlbefinden, PHQ-9, GAD-7, WHO-5, SCI
-32 1268 338 146	id=more.row.vorsorge role=button actionable=True
-32 1268 338 146	role=staticText label=Vorsorge, Vorsorge-Erinnerungen, Termine
-32 1430 338 146	id=more.row.medical_sources role=button actionable=True
-32 1430 338 146	role=staticText label=Medizinische Quellen, Leitlinien, Referenzbereiche, Methoden
+32 265 338 146	id=more.row.about_me role=button label=Über mich, Profil, Vorerkrankungen, Allergien, Familie actionable=True
+32 426 338 114	id=more.row.labs role=button label=Laborwerte, Blutbilder, Biomarker actionable=True
+32 556 338 146	id=more.row.illness role=button label=Krankheit, Erkrankungen, Verletzungen, Symptome actionable=True
+32 718 338 114	id=more.row.documents role=button label=Dokumente, Arztbriefe, Befunde, Scans actionable=True
+32 847 338 146	id=more.row.nutrition role=button label=Ernährung, Vitamine, Mineralstoffe, Wasser actionable=True
+32 1009 338 114	id=more.row.environment role=button label=Umwelt, Wetter, Standortkontext actionable=True
+32 1139 338 114	id=more.row.mental_wellbeing role=button label=Seelisches Wohlbefinden, PHQ-9, GAD-7, WHO-5, SCI actionable=True
+32 1268 338 146	id=more.row.vorsorge role=button label=Vorsorge, Vorsorge-Erinnerungen, Termine actionable=True
+32 1430 338 146	id=more.row.medical_sources role=button label=Medizinische Quellen, Leitlinien, Referenzbereiche, Methoden actionable=True
 16 1608 370 30	role=staticText label=Rekorde & Erfolge heading=True
-32 1653 338 146	id=more.row.timeline role=button actionable=True
-32 1653 338 146	role=staticText label=Zeitleiste, Erkrankungen, Medikamente und Werte im Verlauf
-32 1815 338 114	id=more.row.achievements role=button actionable=True
-32 1815 338 114	role=staticText label=Erfolge, Abzeichen, Meilensteine
-32 1945 338 146	id=more.row.workouts role=button actionable=True
-32 1945 338 146	role=staticText label=Trainings, Trainings aus Health Connect
-32 2106 338 146	id=more.row.measurements role=button actionable=True
-32 2106 338 146	role=staticText label=Messungen, Alle Messwerte, neueste zuerst
+32 1653 338 146	id=more.row.timeline role=button label=Zeitleiste, Erkrankungen, Medikamente und Werte im Verlauf actionable=True
+32 1815 338 114	id=more.row.achievements role=button label=Erfolge, Abzeichen, Meilensteine actionable=True
+32 1945 338 146	id=more.row.workouts role=button label=Trainings, Trainings aus Health Connect actionable=True
+32 2106 338 146	id=more.row.measurements role=button label=Messungen, Alle Messwerte, neueste zuerst actionable=True
 25 795 77 53	id=house role=button label=Dashboard actionable=True
 94 795 77 53	id=pills role=button label=Medikamente actionable=True
 163 795 77 53	id=plus.circle role=button label=Messwert erfassen actionable=True
@@ -137,33 +111,20 @@
 298 74 44 44	id=more.toolbar.share role=button label=Mit dem Arzt teilen actionable=True
 342 74 44 44	id=more.toolbar.gear role=button label=Einstellungen öffnen actionable=True
 16 142 370 15	role=staticText label=Gesundheit & Vorsorge heading=True
-32 173 338 44	id=more.row.about_me role=button actionable=True
-32 173 338 44	role=staticText label=Über mich, Profil, Vorerkrankungen, Allergien, Familie
-32 233 338 44	id=more.row.labs role=button actionable=True
-32 233 338 44	role=staticText label=Laborwerte, Blutbilder, Biomarker
-32 293 338 44	id=more.row.illness role=button actionable=True
-32 293 338 44	role=staticText label=Krankheit, Erkrankungen, Verletzungen, Symptome
-32 353 338 44	id=more.row.documents role=button actionable=True
-32 353 338 44	role=staticText label=Dokumente, Arztbriefe, Befunde, Scans
-32 413 338 44	id=more.row.nutrition role=button actionable=True
-32 413 338 44	role=staticText label=Ernährung, Vitamine, Mineralstoffe, Wasser
-32 473 338 44	id=more.row.environment role=button actionable=True
-32 473 338 44	role=staticText label=Umwelt, Wetter, Standortkontext
-32 533 338 44	id=more.row.mental_wellbeing role=button actionable=True
-32 533 338 44	role=staticText label=Seelisches Wohlbefinden, PHQ-9, GAD-7, WHO-5, SCI
-32 593 338 44	id=more.row.vorsorge role=button actionable=True
-32 593 338 44	role=staticText label=Vorsorge, Vorsorge-Erinnerungen, Termine
-32 653 338 44	id=more.row.medical_sources role=button actionable=True
-32 653 338 44	role=staticText label=Medizinische Quellen, Leitlinien, Referenzbereiche, Methoden
+32 173 338 44	id=more.row.about_me role=button label=Über mich, Profil, Vorerkrankungen, Allergien, Familie actionable=True
+32 233 338 44	id=more.row.labs role=button label=Laborwerte, Blutbilder, Biomarker actionable=True
+32 293 338 44	id=more.row.illness role=button label=Krankheit, Erkrankungen, Verletzungen, Symptome actionable=True
+32 353 338 44	id=more.row.documents role=button label=Dokumente, Arztbriefe, Befunde, Scans actionable=True
+32 413 338 44	id=more.row.nutrition role=button label=Ernährung, Vitamine, Mineralstoffe, Wasser actionable=True
+32 473 338 44	id=more.row.environment role=button label=Umwelt, Wetter, Standortkontext actionable=True
+32 533 338 44	id=more.row.mental_wellbeing role=button label=Seelisches Wohlbefinden, PHQ-9, GAD-7, WHO-5, SCI actionable=True
+32 593 338 44	id=more.row.vorsorge role=button label=Vorsorge, Vorsorge-Erinnerungen, Termine actionable=True
+32 653 338 44	id=more.row.medical_sources role=button label=Medizinische Quellen, Leitlinien, Referenzbereiche, Methoden actionable=True
 16 729 370 15	role=staticText label=Rekorde & Erfolge heading=True
-32 761 338 50	id=more.row.timeline role=button actionable=True
-32 761 338 50	role=staticText label=Zeitleiste, Erkrankungen, Medikamente und Werte im Verlauf
-32 827 338 44	id=more.row.achievements role=button actionable=True
-32 827 338 44	role=staticText label=Erfolge, Abzeichen, Meilensteine
-32 887 338 44	id=more.row.workouts role=button actionable=True
-32 887 338 44	role=staticText label=Trainings, Trainings aus Health Connect
-32 947 338 44	id=more.row.measurements role=button actionable=True
-32 947 338 44	role=staticText label=Messungen, Alle Messwerte, neueste zuerst
+32 761 338 50	id=more.row.timeline role=button label=Zeitleiste, Erkrankungen, Medikamente und Werte im Verlauf actionable=True
+32 827 338 44	id=more.row.achievements role=button label=Erfolge, Abzeichen, Meilensteine actionable=True
+32 887 338 44	id=more.row.workouts role=button label=Trainings, Trainings aus Health Connect actionable=True
+32 947 338 44	id=more.row.measurements role=button label=Messungen, Alle Messwerte, neueste zuerst actionable=True
 25 795 77 53	id=house role=button label=Dashboard actionable=True
 94 795 77 53	id=pills role=button label=Medikamente actionable=True
 163 795 77 53	id=plus.circle role=button label=Messwert erfassen actionable=True
@@ -204,33 +165,20 @@
 298 74 44 44	id=more.toolbar.share role=button label=의사와 공유 actionable=True
 342 74 44 44	id=more.toolbar.gear role=button label=설정 열기 actionable=True
 16 148 370 19	role=staticText label=건강 및 관리 heading=True
-32 182 338 44	id=more.row.about_me role=button actionable=True
-32 182 338 44	role=staticText label=나에 대해, 프로필, 질환, 알레르기, 가족력
-32 242 338 44	id=more.row.labs role=button actionable=True
-32 242 338 44	role=staticText label=검사 결과, 혈액 검사, 바이오마커
-32 302 338 44	id=more.row.illness role=button actionable=True
-32 302 338 44	role=staticText label=아픈 날, 질병, 부상, 증상
-32 362 338 44	id=more.row.documents role=button actionable=True
-32 362 338 44	role=staticText label=문서, 진료 소견서, 보고서, 영상 자료
-32 422 338 44	id=more.row.nutrition role=button actionable=True
-32 422 338 44	role=staticText label=영양, 비타민, 미네랄, 수분
-32 482 338 44	id=more.row.environment role=button actionable=True
-32 482 338 44	role=staticText label=환경, 날씨, 위치 정보
-32 542 338 44	id=more.row.mental_wellbeing role=button actionable=True
-32 542 338 44	role=staticText label=정신 건강, PHQ-9, GAD-7, WHO-5, SCI
-32 602 338 44	id=more.row.vorsorge role=button actionable=True
-32 602 338 44	role=staticText label=건강검진, 건강검진 알림, 진료
-32 662 338 44	id=more.row.medical_sources role=button actionable=True
-32 662 338 44	role=staticText label=의학 출처, 가이드라인, 참고 범위, 방법
+32 182 338 44	id=more.row.about_me role=button label=나에 대해, 프로필, 질환, 알레르기, 가족력 actionable=True
+32 242 338 44	id=more.row.labs role=button label=검사 결과, 혈액 검사, 바이오마커 actionable=True
+32 302 338 44	id=more.row.illness role=button label=아픈 날, 질병, 부상, 증상 actionable=True
+32 362 338 44	id=more.row.documents role=button label=문서, 진료 소견서, 보고서, 영상 자료 actionable=True
+32 422 338 44	id=more.row.nutrition role=button label=영양, 비타민, 미네랄, 수분 actionable=True
+32 482 338 44	id=more.row.environment role=button label=환경, 날씨, 위치 정보 actionable=True
+32 542 338 44	id=more.row.mental_wellbeing role=button label=정신 건강, PHQ-9, GAD-7, WHO-5, SCI actionable=True
+32 602 338 44	id=more.row.vorsorge role=button label=건강검진, 건강검진 알림, 진료 actionable=True
+32 662 338 44	id=more.row.medical_sources role=button label=의학 출처, 가이드라인, 참고 범위, 방법 actionable=True
 16 738 370 19	role=staticText label=기록 및 업적 heading=True
-32 773 338 44	id=more.row.timeline role=button actionable=True
-32 773 338 44	role=staticText label=타임라인, 질환, 약, 수치의 흐름
-32 833 338 44	id=more.row.achievements role=button actionable=True
-32 833 338 44	role=staticText label=업적, 배지, 마일스톤
-32 893 338 44	id=more.row.workouts role=button actionable=True
-32 893 338 44	role=staticText label=운동, Health Connect의 운동
-32 953 338 44	id=more.row.measurements role=button actionable=True
-32 953 338 44	role=staticText label=측정, 모든 측정값, 최신순
+32 773 338 44	id=more.row.timeline role=button label=타임라인, 질환, 약, 수치의 흐름 actionable=True
+32 833 338 44	id=more.row.achievements role=button label=업적, 배지, 마일스톤 actionable=True
+32 893 338 44	id=more.row.workouts role=button label=운동, Health Connect의 운동 actionable=True
+32 953 338 44	id=more.row.measurements role=button label=측정, 모든 측정값, 최신순 actionable=True
 25 795 77 53	id=house role=button label=홈 actionable=True
 94 795 77 53	id=pills role=button label=약 actionable=True
 163 795 77 53	id=plus.circle role=button label=측정값 추가 actionable=True

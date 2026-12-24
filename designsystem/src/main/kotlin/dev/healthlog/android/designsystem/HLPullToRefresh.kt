@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -110,18 +111,23 @@ fun HlPullToRefresh(
     }
     Box(modifier) {
         CompositionLocalProvider(LocalOverscrollFactory provides factory, content = content)
-        val top = with(density) { LocalSafeAreaInsets.current.calculateTopPadding().toPx() }
-        val shown = when {
-            showsConfirmation -> Glyph.confirmation
-            isRefreshing -> Glyph.spinner
-            pullDistance > 1 -> Glyph.pull
-            else -> Glyph.none
+        val insets = LocalSafeAreaInsets.current
+        // The distance changes with every frame of a pull. What is composed asks only for what follows from it.
+        val shown by remember {
+            derivedStateOf {
+                when {
+                    showsConfirmation -> Glyph.confirmation
+                    isRefreshing -> Glyph.spinner
+                    pullDistance > 1 -> Glyph.pull
+                    else -> Glyph.none
+                }
+            }
         }
         Box(
             Modifier
                 .fillMaxWidth()
                 .height(HLPullToRefreshModifier.indicatorHeight)
-                .offset { IntOffset(0, (top - band + min(pullDistance, band + 12.dp.toPx())).roundToInt()) }
+                .offset { IntOffset(0, (insets.calculateTopPadding().toPx() - band + min(pullDistance, band + 12.dp.toPx())).roundToInt()) }
                 .clearAndSetSemantics {},
             contentAlignment = Alignment.Center,
         ) {
@@ -135,11 +141,12 @@ fun HlPullToRefresh(
                     Glyph.spinner -> ProgressView(tint = HLText.secondary)
                     Glyph.confirmation -> Image("checkmark.circle.fill", font = Font.system(22.dp, Font.Weight.semibold), foregroundStyle = HLColor.statusOK)
                     Glyph.pull -> {
-                        val progress = (pullDistance / threshold).coerceIn(0f, 1f)
-                        val armed by animateFloatAsState(if (pullDistance >= threshold) 1f else 0f, hlAnimation(HLMotion.smooth()), label = "armed")
+                        val isArmed by remember(threshold) { derivedStateOf { pullDistance >= threshold } }
+                        val armed by animateFloatAsState(if (isArmed) 1f else 0f, hlAnimation(HLMotion.smooth()), label = "armed")
                         Image(
                             "chevron.down",
                             Modifier.graphicsLayer {
+                                val progress = (pullDistance / threshold).coerceIn(0f, 1f)
                                 if (reduceMotion) {
                                     alpha = progress
                                 } else {

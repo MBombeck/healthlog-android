@@ -66,8 +66,7 @@
 60 1413 61 13	role=staticText label=Weight (kg)
 16 1458 144 14	id=insights.correlations.disclaimer role=staticText label=Associations, not causes.
 172 1454 60 22	id=sources.correlations role=button label=Sources and method actionable=True
-32 1500 338 44	role=button actionable=True
-32 1500 338 44	role=staticText label=Show all measurements, 1 entry in the period
+32 1500 338 44	role=button label=Show all measurements, 1 entry in the period actionable=True
 45 788 312 44	id=hl.periodBar role=other label=Select time range
 45 788 52 44	role=button label=Day actionable=True selected=True
 97 788 52 44	role=button label=Week actionable=True
@@ -249,8 +248,7 @@
 78 1893 120 26	role=staticText label=Gewicht (kg)
 16 1947 358 29	id=insights.correlations.disclaimer role=staticText label=Zusammenhänge, keine Ursachen.
 16 1976 105 37	id=sources.correlations role=button label=Quellen und Methode actionable=True
-32 2037 338 99	role=button actionable=True
-32 2037 338 99	role=staticText label=Alle Messungen anzeigen, 1 Eintrag im Zeitraum
+32 2037 338 99	role=button label=Alle Messungen anzeigen, 1 Eintrag im Zeitraum actionable=True
 164 789 74 35	role=button label=Zeitraum value=Tag actionable=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 16 -1251 184 49	text=Blutdruck
@@ -421,8 +419,7 @@
 60 1397 67 13	role=staticText label=Gewicht (kg)
 16 1442 196 14	id=insights.correlations.disclaimer role=staticText label=Zusammenhänge, keine Ursachen.
 224 1438 57 22	id=sources.correlations role=button label=Quellen und Methode actionable=True
-32 1484 338 44	role=button actionable=True
-32 1484 338 44	role=staticText label=Alle Messungen anzeigen, 1 Eintrag im Zeitraum
+32 1484 338 44	role=button label=Alle Messungen anzeigen, 1 Eintrag im Zeitraum actionable=True
 45 788 312 44	id=hl.periodBar role=other label=Zeitraum auswählen
 45 788 52 44	role=button label=Tag actionable=True selected=True
 97 788 52 44	role=button label=Woche actionable=True
@@ -607,8 +604,7 @@
 60 1439 45 16	role=staticText label=체중 (kg)
 16 1488 163 18	id=insights.correlations.disclaimer role=staticText label=상관관계일 뿐, 원인은 아니에요.
 191 1484 36 26	id=sources.correlations role=button label=출처 및 방법 actionable=True
-32 1534 338 44	role=button actionable=True
-32 1534 338 44	role=staticText label=모든 측정값 보기, 기간 내 기록 1개
+32 1534 338 44	role=button label=모든 측정값 보기, 기간 내 기록 1개 actionable=True
 45 788 312 44	id=hl.periodBar role=other label=기간 선택
 45 788 52 44	role=button label=일 actionable=True selected=True
 97 788 52 44	role=button label=주 actionable=True

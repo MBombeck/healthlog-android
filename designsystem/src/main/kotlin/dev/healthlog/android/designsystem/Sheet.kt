@@ -290,6 +290,7 @@ private class SheetTravel(private val catchable: Float) {
         private set
     private var flight: Job? = null
     private var places by mutableStateOf<Map<PresentationDetent, Float>>(emptyMap())
+    private var isLaid = false
 
     val first: Float get() = places.values.first()
     private val highest: Float get() = places.values.min()
@@ -306,7 +307,9 @@ private class SheetTravel(private val catchable: Float) {
     fun lay(places: Map<PresentationDetent, Float>, closed: Float) {
         if (this.closed != closed) this.closed = closed
         if (this.places != places) this.places = places
-        if (offset == Float.MAX_VALUE) offset = closed
+        // Not asked of the offset: this runs in the composition, and one that has read it is composed again with every step of the sheet.
+        if (!isLaid) offset = closed
+        isLaid = true
     }
 
     fun nearest(offset: Float): Float = places.values.minBy { abs(it - offset) }

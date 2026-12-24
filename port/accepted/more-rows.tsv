@@ -1,28 +1,16 @@
 # englishDark
-32 136 338 44	id=settings.hub.account role=button actionable=True
-32 136 338 44	role=staticText label=Account, Profile, passkeys
-32 196 338 44	id=settings.hub.notifications role=button actionable=True
-32 196 338 44	role=staticText label=Notifications, Reminders, channels, delivery
-32 256 338 44	id=settings.hub.dashboard role=button actionable=True
-32 256 338 44	role=staticText label=Appearance, Tiles, rings, Insights layout
-32 316 338 44	id=settings.hub.integrations role=button actionable=True
-32 316 338 44	role=staticText label=Integrations, Health Connect, Withings, WHOOP, Oura
-32 376 338 44	id=settings.hub.mcp role=button actionable=True
-32 376 338 44	role=staticText label=MCP connector, Connected assistants, tokens
-32 436 338 44	id=settings.hub.apiTokens role=button actionable=True
-32 436 338 44	role=staticText label=API tokens, See and revoke API access
-32 496 338 44	id=settings.hub.sources role=button actionable=True
-32 496 338 44	role=staticText label=Source priority, Which source wins per metric
-32 556 338 44	id=settings.hub.ai role=button actionable=True
-32 556 338 44	role=staticText label=Assistant, Coach, trend hints, AI provider
-32 616 338 44	id=settings.hub.export role=button actionable=True
-32 616 338 44	role=staticText label=Export, Full backup, CSV per area
-32 676 338 44	id=settings.hub.healthScore role=button actionable=True
-32 676 338 44	role=staticText label=Health score, Which pillars count
-32 736 338 44	id=settings.hub.modules role=button actionable=True
-32 736 338 44	role=staticText label=Modules, Which features are on
-32 796 338 44	id=settings.hub.about role=button actionable=True
-32 796 338 44	role=staticText label=About this app, Version, privacy policy, docs
+32 136 338 44	id=settings.hub.account role=button label=Account, Profile, passkeys actionable=True
+32 196 338 44	id=settings.hub.notifications role=button label=Notifications, Reminders, channels, delivery actionable=True
+32 256 338 44	id=settings.hub.dashboard role=button label=Appearance, Tiles, rings, Insights layout actionable=True
+32 316 338 44	id=settings.hub.integrations role=button label=Integrations, Health Connect, Withings, WHOOP, Oura actionable=True
+32 376 338 44	id=settings.hub.mcp role=button label=MCP connector, Connected assistants, tokens actionable=True
+32 436 338 44	id=settings.hub.apiTokens role=button label=API tokens, See and revoke API access actionable=True
+32 496 338 44	id=settings.hub.sources role=button label=Source priority, Which source wins per metric actionable=True
+32 556 338 44	id=settings.hub.ai role=button label=Assistant, Coach, trend hints, AI provider actionable=True
+32 616 338 44	id=settings.hub.export role=button label=Export, Full backup, CSV per area actionable=True
+32 676 338 44	id=settings.hub.healthScore role=button label=Health score, Which pillars count actionable=True
+32 736 338 44	id=settings.hub.modules role=button label=Modules, Which features are on actionable=True
+32 796 338 44	id=settings.hub.about role=button label=About this app, Version, privacy policy, docs actionable=True
 168 74 65 20	role=staticText label=Settings heading=True
 16 62 44 44	id=BackButton role=button label=Back actionable=True
 70 141 59 18	text=Account lines=1

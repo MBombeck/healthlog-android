@@ -232,3 +232,4 @@ fun HLSourceRow(name: String, year: Int?, caveatKey: String?, url: String, modif
     }
 }
 // inlined: hlSheetContentHeight: the page reports its height through onHeight
+// inlined: HLSpace.lg 3 of 4: CardChrome is the card of the text and of the sources

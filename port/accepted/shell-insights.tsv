@@ -1,7 +1,6 @@
 # englishDark
 16 74 125 41	role=staticText label=Insights heading=True
-32 142 338 44	id=insights.bloodPressure role=button actionable=True
-32 142 338 44	role=staticText label=Blood pressure
+32 142 338 44	id=insights.bloodPressure role=button label=Blood pressure actionable=True
 98 493 206 20	role=staticText label=Not in the Android app yet heading=True
 41 525 320 48	id=webArea.open role=button label=Open in browser actionable=True
 25 795 77 53	id=house role=button label=Home actionable=True
@@ -20,8 +19,7 @@
 123 539 0 0	text=Open in browser
 # germanLargestFont
 16 74 151 49	role=staticText label=Insights heading=True
-32 147 338 44	id=insights.bloodPressure role=button actionable=True
-32 147 338 44	role=staticText label=Blutdruck
+32 147 338 44	id=insights.bloodPressure role=button label=Blutdruck actionable=True
 16 469 370 72	role=staticText label=In der Android-App noch nicht dabei heading=True
 41 553 320 48	id=webArea.open role=button label=Im Browser öffnen actionable=True
 25 795 77 53	id=house role=button label=Dashboard actionable=True
@@ -43,8 +41,7 @@
 63 560 0 0	text=öffnen
 # germanLight
 16 74 125 41	role=staticText label=Insights heading=True
-32 142 338 44	id=insights.bloodPressure role=button actionable=True
-32 142 338 44	role=staticText label=Blutdruck
+32 142 338 44	id=insights.bloodPressure role=button label=Blutdruck actionable=True
 58 493 287 20	role=staticText label=In der Android-App noch nicht dabei heading=True
 41 525 320 48	id=webArea.open role=button label=Im Browser öffnen actionable=True
 25 795 77 53	id=house role=button label=Dashboard actionable=True
@@ -63,8 +60,7 @@
 116 539 0 0	text=Im Browser öffnen
 # koreanLight
 16 74 126 50	role=staticText label=인사이트 heading=True
-32 148 338 44	id=insights.bloodPressure role=button actionable=True
-32 148 338 44	role=staticText label=혈압
+32 148 338 44	id=insights.bloodPressure role=button label=혈압 actionable=True
 93 493 216 25	role=staticText label=Android 앱에는 아직 없습니다 heading=True
 41 530 320 48	id=webArea.open role=button label=브라우저에서 열기 actionable=True
 25 795 77 53	id=house role=button label=홈 actionable=True

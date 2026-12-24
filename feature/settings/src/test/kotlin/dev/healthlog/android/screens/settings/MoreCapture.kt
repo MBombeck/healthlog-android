@@ -2,10 +2,7 @@ package dev.healthlog.android.screens.settings
 
 import android.content.Context
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
-import androidx.compose.ui.platform.LocalUriHandler
-import androidx.compose.ui.platform.UriHandler
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
@@ -34,7 +31,7 @@ import org.junit.Test
 
 /** The More tab and the pages behind it, and where each row leads. */
 class MoreCapture(private val variant: CaptureVariant) : ScreenCapture(variant) {
-    private val opened = mutableListOf<String>()
+    private val opened get() = openedAddresses
 
     private fun container(vararg path: Any): AppContainer {
         val context = ApplicationProvider.getApplicationContext<Context>()
@@ -51,13 +48,8 @@ class MoreCapture(private val variant: CaptureVariant) : ScreenCapture(variant) 
     }
 
     @Composable
-    private fun More(container: AppContainer) = CompositionLocalProvider(
-        LocalUriHandler provides object : UriHandler {
-            override fun openUri(uri: String) {
-                opened += uri
-            }
-        },
-    ) { NavigationStack(container.appRouter.morePath, root = { MoreScreen(container) }, destination = { HlMoreDestinations(it, container) }) }
+    private fun More(container: AppContainer) =
+        NavigationStack(container.appRouter.morePath, root = { MoreScreen(container) }, destination = { HlMoreDestinations(it, container) })
 
     @Test
     fun more() {

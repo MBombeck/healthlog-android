@@ -2,8 +2,7 @@
 32 172 338 20	role=textField label=e.g. Ozempic value=Ozempic actionable=True
 32 232 338 20	role=textField label=e.g. 1.0 mg value=1.0 mg actionable=True
 16 288 370 15	role=staticText label=Intake tracking heading=True
-32 319 338 44	role=staticText label=Track intake
-309 327 61 28	id=med.edit.trackIntake role=switch value=1 actionable=True
+32 319 338 44	id=med.edit.trackIntake role=switch label=Track intake value=1 actionable=True
 16 395 370 15	role=staticText label=Schedule heading=True
 32 440 72 18	role=staticText label=How often
 120 438 250 20	role=button label=How often value=In cycles: weeks on, then weeks off actionable=True
@@ -18,8 +17,7 @@
 32 613 338 30	role=staticText label=Fires every day during on-weeks, stays silent during off-weeks. The cycle counts from the course start.
 16 683 370 15	role=staticText label=Reminder times heading=True
 32 719 88 34	role=button label=Time 1 value=8:00 AM actionable=True
-32 774 338 44	role=button actionable=True
-32 774 338 44	role=staticText label=Add time
+32 774 338 44	role=button label=Add time actionable=True
 16 850 370 15	role=staticText label=Course window heading=True
 32 894 64 18	role=staticText label=Starts on
 242 886 128 34	role=button label=Nov 30, 2026 actionable=True
@@ -54,8 +52,7 @@
 32 183 338 35	role=textField label=z. B. Ozempic value=Ozempic actionable=True
 32 264 338 35	role=textField label=z. B. 1,0 mg value=1.0 mg actionable=True
 16 331 370 30	role=staticText label=Einnahme-Erfassung heading=True
-32 376 338 44	role=staticText label=Einnahmen erfassen
-309 384 61 28	id=med.edit.trackIntake role=switch value=1 actionable=True
+32 376 338 44	id=med.edit.trackIntake role=switch label=Einnahmen erfassen value=1 actionable=True
 16 452 370 30	role=staticText label=Zeitplan heading=True
 32 504 85 32	role=staticText label=Wie oft
 133 503 237 35	role=button label=Wie oft value=In Zyklen: Wochen aktiv, dann Wochen Pause actionable=True
@@ -70,8 +67,7 @@
 32 727 338 125	role=staticText label=Erinnert täglich in den aktiven Wochen, schweigt in den Pausenwochen. Der Zyklus zählt ab dem Kursbeginn.
 16 883 370 30	role=staticText label=Erinnerungszeiten heading=True
 32 930 100 43	role=button label=Zeit 1 value=08:00 actionable=True
-32 989 338 83	role=button actionable=True
-32 989 338 83	role=staticText label=Zeit hinzufügen
+32 989 338 83	role=button label=Zeit hinzufügen actionable=True
 16 1104 370 30	role=staticText label=Behandlungszeitraum heading=True
 32 1150 136 32	role=staticText label=Beginnt am
 32 1186 200 43	role=button label=30. Nov. 2026 actionable=True
@@ -105,8 +101,7 @@
 32 172 338 20	role=textField label=z. B. Ozempic value=Ozempic actionable=True
 32 232 338 20	role=textField label=z. B. 1,0 mg value=1.0 mg actionable=True
 16 288 370 15	role=staticText label=Einnahme-Erfassung heading=True
-32 319 338 44	role=staticText label=Einnahmen erfassen
-309 327 61 28	id=med.edit.trackIntake role=switch value=1 actionable=True
+32 319 338 44	id=med.edit.trackIntake role=switch label=Einnahmen erfassen value=1 actionable=True
 16 395 370 15	role=staticText label=Zeitplan heading=True
 32 440 51 18	role=staticText label=Wie oft
 99 438 271 20	role=button label=Wie oft value=In Zyklen: Wochen aktiv, dann Wochen Pause actionable=True
@@ -121,8 +116,7 @@
 32 613 338 30	role=staticText label=Erinnert täglich in den aktiven Wochen, schweigt in den Pausenwochen. Der Zyklus zählt ab dem Kursbeginn.
 16 683 370 15	role=staticText label=Erinnerungszeiten heading=True
 32 719 70 34	role=button label=Zeit 1 value=08:00 actionable=True
-32 774 338 44	role=button actionable=True
-32 774 338 44	role=staticText label=Zeit hinzufügen
+32 774 338 44	role=button label=Zeit hinzufügen actionable=True
 16 850 370 15	role=staticText label=Behandlungszeitraum heading=True
 32 894 80 18	role=staticText label=Beginnt am
 238 886 132 34	role=button label=30. Nov. 2026 actionable=True
@@ -157,8 +151,7 @@
 32 174 338 20	role=textField label=예: Ozempic value=Ozempic actionable=True
 32 234 338 20	role=textField label=예: 1.0 mg value=1.0 mg actionable=True
 16 288 370 19	role=staticText label=복용 추적 heading=True
-32 323 338 44	role=staticText label=복용 추적
-309 331 61 28	id=med.edit.trackIntake role=switch value=1 actionable=True
+32 323 338 44	id=med.edit.trackIntake role=switch label=복용 추적 value=1 actionable=True
 16 399 370 19	role=staticText label=일정 heading=True
 32 444 28 22	role=staticText label=빈도
 112 443 258 25	role=button label=빈도 value=주기 복용: 몇 주 복용 후 몇 주 휴약 actionable=True
@@ -173,8 +166,7 @@
 32 618 338 34	role=staticText label=복용 주에는 매일 알리고, 휴약 주에는 알리지 않아요. 주기는 복용 시작일부터 계산해요.
 16 689 370 19	role=staticText label=알림 시각 heading=True
 32 729 95 34	role=button label=시각 1 value=오전 8:00 actionable=True
-32 784 338 44	role=button actionable=True
-32 784 338 44	role=staticText label=시각 추가
+32 784 338 44	role=button label=시각 추가 actionable=True
 16 860 370 19	role=staticText label=복용 기간 heading=True
 32 906 42 22	role=staticText label=시작일
 217 900 153 34	role=button label=2026년 11월 30일 actionable=True

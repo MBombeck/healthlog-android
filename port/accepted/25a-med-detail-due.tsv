@@ -25,8 +25,7 @@
 32 1077 338 44	role=staticText label=Unscheduled
 32 1137 338 44	role=staticText label=Missed
 32 1197 338 44	role=staticText label=Skipped
-32 1257 338 44	id=med.history.showAll role=button actionable=True
-32 1257 338 44	role=staticText label=Show all entries, 7 entries in the period
+32 1257 338 44	id=med.history.showAll role=button label=Show all entries, 7 entries in the period actionable=True
 16 1333 370 20	role=staticText label=Supply heading=True
 16 1361 370 180	id=medications.detail.inventory role=other
 32 1369 338 44	role=staticText label=42 of 30 doses left, Plus 4 units in expired containers
@@ -116,8 +115,7 @@
 32 1925 338 162	role=staticText label=Außerplanmäßig
 32 2103 338 65	role=staticText label=Verpasst
 32 2184 338 96	role=staticText label=Übersprungen
-32 2295 338 63	id=med.history.showAll role=button actionable=True
-32 2295 338 63	role=staticText label=Alle Einträge anzeigen, 7 Einträge im Zeitraum
+32 2295 338 63	id=med.history.showAll role=button label=Alle Einträge anzeigen, 7 Einträge im Zeitraum actionable=True
 16 2390 370 35	role=staticText label=Bestand heading=True
 16 2433 370 448	id=medications.detail.inventory role=other
 32 2441 338 133	role=staticText label=42 von 30 Dosen übrig, Dazu 4 Einheiten in abgelaufenen Packungen
@@ -213,8 +211,7 @@
 32 1084 338 50	role=staticText label=Außerplanmäßig
 32 1150 338 44	role=staticText label=Verpasst
 32 1210 338 44	role=staticText label=Übersprungen
-32 1270 338 44	id=med.history.showAll role=button actionable=True
-32 1270 338 44	role=staticText label=Alle Einträge anzeigen, 7 Einträge im Zeitraum
+32 1270 338 44	id=med.history.showAll role=button label=Alle Einträge anzeigen, 7 Einträge im Zeitraum actionable=True
 16 1346 370 20	role=staticText label=Bestand heading=True
 16 1374 370 180	id=medications.detail.inventory role=other
 32 1382 338 44	role=staticText label=42 von 30 Dosen übrig, Dazu 4 Einheiten in abgelaufenen Packungen
@@ -304,8 +301,7 @@
 32 1133 338 44	role=staticText label=일정 외
 32 1193 338 44	role=staticText label=놓침
 32 1253 338 44	role=staticText label=건너뜀
-32 1313 338 44	id=med.history.showAll role=button actionable=True
-32 1313 338 44	role=staticText label=모든 기록 보기, 기간 내 기록 7개
+32 1313 338 44	id=med.history.showAll role=button label=모든 기록 보기, 기간 내 기록 7개 actionable=True
 16 1389 370 25	role=staticText label=재고 heading=True
 16 1422 370 180	id=medications.detail.inventory role=other
 32 1430 338 44	role=staticText label=30회분 중 42회분 남음, 그 외 유효기간이 지난 용기에 4단위

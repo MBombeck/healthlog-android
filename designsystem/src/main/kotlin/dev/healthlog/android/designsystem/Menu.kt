@@ -123,7 +123,7 @@ class MenuContent {
 fun Menu(content: MenuContent.() -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true, style: ButtonStyle = PlainButtonStyle, label: @Composable () -> Unit) {
     var isPresented by remember { mutableStateOf(false) }
     Box(propagateMinConstraints = true) {
-        Button({ isPresented = true }, modifier, enabled, style, label)
+        Button({ isPresented = true }, modifier, enabled, style, label = label)
         MenuPopup(isPresented, { isPresented = false }, content)
     }
 }

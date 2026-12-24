@@ -83,3 +83,5 @@ private data class FlowPolicy(private val spacing: Dp, private val lineSpacing: 
 
     override fun IntrinsicMeasureScope.maxIntrinsicHeight(measurables: List<IntrinsicMeasurable>, width: Int): Int = minIntrinsicHeight(measurables, width)
 }
+
+// inlined: HLSpace.sm 1 of 2: one function here, a type and a helper there

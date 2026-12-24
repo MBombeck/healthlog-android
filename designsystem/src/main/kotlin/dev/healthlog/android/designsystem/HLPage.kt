@@ -190,3 +190,4 @@ internal fun HLPageColumnsLayout(columns: HLPageColumns, modifier: Modifier = Mo
 }
 
 // omitted: hlPageMargins: part of HLForm, which draws the list iOS takes from the system
+// inlined: HLLayout.cardGap 5 of 9, HLLayout.pageTop 0 of 1, HLLayout.rowPitch 0 of 1: the list of iOS is HLForm here

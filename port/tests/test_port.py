@@ -279,7 +279,7 @@ class Accepted(unittest.TestCase):
             capture("Skip", 5)
             self.assertIn("+ id=a label=Skip", accepted.check(root, root / "accepted")[0])
             tree.unlink()
-            self.assertEqual(accepted.check(root, root / "accepted"), ["list: accepted, but no longer captured"])
+            self.assertEqual(accepted.check(root, root / "accepted"), ["list: accepted, but no longer captured; delete port/accepted/list.tsv"])
 
 
 class Forbidden(unittest.TestCase):

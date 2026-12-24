@@ -65,3 +65,6 @@ fun HLSourcesLink(topic: MedicalSourceTopic, modifier: Modifier = Modifier, styl
     }
     Sheet(isPresented, { isPresented = false }) { HLInfoSheet(HLInfoContent.sources(topic)) }
 }
+
+// inlined: HLSpace.xxs 1 of 2, font hlCaption2 1 of 2: one row for both orders of book and words
+// omitted: HLSpace.md 0 of 1: the reach of the tap area; Android takes taps up to 48 dp around it

@@ -9,7 +9,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.FirstBaseline
 import androidx.compose.ui.layout.Layout
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import kotlin.math.max
@@ -27,7 +26,7 @@ object HLFactRow {
  */
 @Composable
 fun HLFactRow(label: String, value: String, modifier: Modifier = Modifier, valueTint: Color = HLFactRow.valueRole.color) {
-    val merged = modifier.fillMaxWidth().semantics(mergeDescendants = true) {}
+    val merged = modifier.fillMaxWidth().hlCombinedChildren()
     if (LocalDynamicTypeSize.current.isAccessibilitySize) {
         Column(merged, verticalArrangement = Arrangement.spacedBy(HLSpace.xxs)) {
             Text(label, HLFactRow.labelRole)

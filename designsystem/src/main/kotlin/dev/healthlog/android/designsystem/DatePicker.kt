@@ -35,11 +35,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
@@ -224,8 +224,8 @@ private fun CalendarMonth(selected: LocalDate, earliest: LocalDate?, latest: Loc
                         Font.hlHeadline,
                         if (choosesMonth) HLText.primary else SystemColor.label,
                     )
-                    val turn by animateFloatAsState(if (choosesMonth) 90f else 0f, hlAnimation(swiftUISmooth()), label = "title")
-                    Image("chevron.right", Modifier.rotate(turn), Font.hlFootnote.weight(Font.Weight.semibold), HLText.primary)
+                    val turn = animateFloatAsState(if (choosesMonth) 90f else 0f, hlAnimation(swiftUISmooth()), label = "title")
+                    Image("chevron.right", Modifier.graphicsLayer { rotationZ = turn.value }, Font.hlFootnote.weight(Font.Weight.semibold), HLText.primary)
                 }
             }
             Spacer(Modifier.weight(1f))

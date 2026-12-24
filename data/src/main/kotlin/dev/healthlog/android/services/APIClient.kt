@@ -702,3 +702,4 @@ class APIClient(
 // omitted: disableCookies, purgeStoredCookies: OkHttp keeps no cookies unless told to, and no earlier version did
 // omitted: deletedInHealthLogReason, isDeletedInHealthLog, excludedFromSyncReason, isExcludedFromSync, isFinalSyncRefusal: with the other properties in HLError.kt
 // omitted: batchGzip: packs the two batch routes of Apple Health; the health sync of this app has routes of its own
+// inlined: throwIfIssuesRefusal: the two lines of ensureSuccess

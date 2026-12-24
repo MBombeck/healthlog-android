@@ -216,3 +216,5 @@ internal suspend fun trailRows(
     }
     return steps + recalled
 }
+
+// inlined: dropPartialAnswer: CoachConversationStore+Helpers.kt

@@ -95,3 +95,5 @@ internal val handOffExemption = Exemption(Scope.sentence, clinicianHandOff, bloc
 
 /** The same without that guard, for a possibility that is handed to a doctor. */
 internal val handOffExemptionUnguarded = Exemption(Scope.sentence, clinicianHandOff)
+
+// inlined: phrase: a field of Exemption, in MDRSafetyFilter.kt

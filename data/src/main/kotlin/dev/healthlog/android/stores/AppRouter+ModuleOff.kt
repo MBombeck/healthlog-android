@@ -52,3 +52,4 @@ data class ModuleOffNotice(val module: ModuleKey, val sequence: Int) {
 }
 
 // omitted: isMedicationsOff: the bar here always has its tab, so the switch alone decides
+// omitted: id: a data class is its own identity

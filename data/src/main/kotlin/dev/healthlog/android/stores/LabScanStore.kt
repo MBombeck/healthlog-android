@@ -316,5 +316,7 @@ class LabScanStore(
 }
 
 // inlined: ocrRepository, labsStore: the two of the constructor
-// inlined: origin, commitThroughServer: every report here is read and saved through the server
-// omitted: noText, platform, recognisedLines, tables, tableReader, ocr, lines, device, idempotencyKey: reading a report on the phone and saving it row by row; Android lets the server read it
+// inlined: link: linked
+// inlined: labs_scan_saved, t_labs_scan_saved_613a, t_labs_scan_savedpartial_53bf: serverCommitSummary
+// inlined: Origin, origin, commitThroughServer: every report here is read and saved through the server
+// omitted: noText, platform, labs_scan_error_notext, labs_scan_error_platform, recognisedLines, tables, tableReader, ocr, lines, device, idempotencyKey: reading a report on the phone and saving it row by row; Android lets the server read it

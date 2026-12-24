@@ -165,3 +165,4 @@ class ChartLabOverlayPreference(private val defaults: UserDefaults = UserDefault
 }
 
 // inlined: isCancellation: the two catches of load and loadChoices
+// omitted: id: a data class is its own identity

@@ -17,7 +17,7 @@ data class ThirdPartyLicense(
     val notice: String? = null,
 ) {
     companion object {
-        /** A licence is broken at 72 characters. On a phone every line would break twice, so the lines of a paragraph are joined. */
+        /** A licence is broken at 72 characters. On a phone every line would break twice, so the lines of a paragraph are joined. The files begin and end with empty lines, the texts of iOS do not. */
         fun reflowed(text: String): String {
             val lines = mutableListOf<String>()
             for (raw in text.split('\n')) {
@@ -29,7 +29,7 @@ data class ThirdPartyLicense(
                     lines += if (startsOwnLine(line)) raw else line
                 }
             }
-            return lines.joinToString("\n")
+            return lines.dropWhile { it.isBlank() }.dropLastWhile { it.isBlank() }.joinToString("\n")
         }
 
         private fun isRule(text: String): Boolean {

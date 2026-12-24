@@ -62,6 +62,14 @@ class SettingsLicensesScreenTests {
     }
 
     @Test
+    fun `a licence begins with its first words`() {
+        for (item in packages) {
+            val shown = ThirdPartyLicense.reflowed(texts.resolve(item.text).readText()).lines()
+            assertTrue(item.identity, shown.first().isNotBlank() && shown.last().isNotBlank())
+        }
+    }
+
+    @Test
     fun brokenFileIsEmpty() {
         assertTrue(ThirdPartyLicenseCatalog.decode("{".encodeToByteArray()).isEmpty())
         assertTrue(ThirdPartyLicenseCatalog.decode("""{"packages":[]}""".encodeToByteArray()).isEmpty())

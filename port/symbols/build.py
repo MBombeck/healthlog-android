@@ -316,6 +316,12 @@ def bolt_heart(weight, fill):
     return heart + rounded(bolt, 14), (4, 0, 986, 920)
 
 
+def divide(weight, fill):
+    """A line between two dots."""
+    r, dot = 36 + weight // 25, 74 + weight // 25
+    return bar(r, 400, 1000 - r, 400, r) + circle(500, dot, dot) + circle(500, 800 - dot, dot), (0, 0, 1000, 800)
+
+
 # Plain shapes: what Material Symbols lacks, and the few that carry the
 # recognition of the tab bar and the medication card and look different there. Drawn from their idea (a
 # house with a chimney, a capsule beside a tablet, three stars, a moon with three z), not from any outline.
@@ -337,6 +343,7 @@ OWN = {
     "own:moon_zzz": moon_zzz,
     "own:clock_badge": clock_badge,
     "own:bolt_heart": bolt_heart,
+    "own:divide": divide,
     "own:sliders": lambda weight, fill: sliders(weight),
     "own:forward_to_end": lambda weight, fill: forward_to_end(weight),
     "own:ellipsis": lambda weight, fill: ("".join(circle(x, 110, 80 + weight // 20) for x in (110, 500, 890)), (30 - weight // 20, 30 - weight // 20, 970 + weight // 20, 190 + weight // 20)),

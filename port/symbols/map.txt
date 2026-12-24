@@ -346,13 +346,13 @@ circle.grid.cross | drag_pan
 circle.lefthalf.filled | contrast
 clock.badge | more_time
 curlybraces | data_object
-divide | percent
+divide | own:divide
 doc | draft
 doc.richtext | article
 dot.radiowaves.left.and.right | sensors
 dot.radiowaves.up.forward | cell_tower
 drop.halffull | humidity_mid
-ear.trianglebadge.exclamationmark | hearing_disabled
+ear.trianglebadge.exclamationmark | hearing
 envelope | mail
 envelope.badge | mark_email_unread
 equal | equal
@@ -372,7 +372,7 @@ figure.pilates | sports_gymnastics
 figure.pool.swim | pool
 figure.roll | accessible_forward
 figure.rower | rowing
-figure.run.circle | sprint
+figure.run.circle | run_circle
 figure.stand.line.dotted.figure.stand | social_distance
 figure.strengthtraining.traditional | fitness_center
 figure.tennis | sports_tennis
@@ -382,7 +382,7 @@ flame.circle.fill | local_fire_department | fill
 folder.badge.plus | create_new_folder
 forward.circle | arrow_circle_right
 gauge.with.dots.needle.50percent | speed
-hand.raised.fill | back_hand | fill
+hand.raised.fill | front_hand | fill
 hourglass | hourglass_empty
 icloud.slash | cloud_off
 line.3.horizontal.decrease.circle.fill | filter_list
@@ -391,7 +391,7 @@ medal | military_tech
 message | chat_bubble
 mic.fill | mic | fill
 mic.slash.fill | mic_off | fill
-moon.stars.fill | bedtime | fill
+moon.stars.fill | moon_stars | fill
 paperplane | send
 person.2.slash | group_off
 person.3 | groups
@@ -401,7 +401,7 @@ photo.on.rectangle | photo_library
 pill.fill | pill | fill
 pin.fill | keep | fill
 qrcode.viewfinder | qr_code_scanner
-questionmark.square.dashed | quiz
+questionmark.square.dashed | indeterminate_question_box
 rectangle.badge.minus | bookmark_remove
 rectangle.badge.plus | bookmark_add
 rectangle.landscape.rotate | screen_rotation

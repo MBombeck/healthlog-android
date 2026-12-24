@@ -277,6 +277,7 @@ class LogoutClearTest {
                 "profileTimeZoneProvider" to wiring,
                 "derivedIntakeSynthesisEnabledProvider" to wiring,
                 "onIntakesDidChange" to wiring,
+                "onDoseTakenBack" to wiring,
                 "onMedicationsDidChange" to wiring,
             ),
         )

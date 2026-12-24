@@ -120,7 +120,7 @@ fun HLIconMenuButton(
     isSelected: Boolean = false,
 ) = Menu(menu, modifier.spoken(label, isSelected)) { Symbol(systemImage, style, isSelected, HLIconButtonSize.standard, isLoading = false) }
 
-private fun Modifier.spoken(label: String, isSelected: Boolean): Modifier = semantics {
+internal fun Modifier.spoken(label: String, isSelected: Boolean): Modifier = semantics {
     contentDescription = label
     if (isSelected) selected = true
 }

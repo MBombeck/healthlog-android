@@ -90,6 +90,7 @@ fun Modifier.hlRoundedBorder(): Modifier = background(RoundedBorderField.fill, R
     .wrapContentHeight()
     .padding(horizontal = 7.dp, vertical = 3.5.dp)
 
+/** Measured in the light. In the dark the system turns both around; nobody has measured that yet. */
 private object RoundedBorderField {
     val fill: Color get() = SystemColor.systemBackground
     val line: Color get() = SystemColor.label.opacity(0.2)

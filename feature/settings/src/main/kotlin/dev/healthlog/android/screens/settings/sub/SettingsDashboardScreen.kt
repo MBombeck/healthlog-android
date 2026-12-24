@@ -57,7 +57,7 @@ fun SettingsPersonalizationCard(store: SettingsStore) = HLCard(localizedString("
 }
 
 private object StackedPickerRow {
-    /** What the system leaves free around the words of a menu that stands alone. */
+    /** What the system leaves free around the words of a menu that stands alone: its known insets, not yet measured beside this page. */
     val menuInsets = PaddingValues(horizontal = 12.dp, vertical = 7.dp)
 }
 

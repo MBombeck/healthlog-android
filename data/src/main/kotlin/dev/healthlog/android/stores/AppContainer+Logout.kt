@@ -72,6 +72,7 @@ suspend fun AppContainer.performFullLocalLogout(reason: LogoutReason) {
     }
     unauthorizedRef.reset()
     bodyData.wipe(reason)
+    overview.coachConversationStore.wipe()
     if (reason == LogoutReason.accountDeleted) {
         medicationVisibilityStore.wipeSelection()
         tryOrNull { keychain.remove(KeychainKey.localFilesKey) }
@@ -179,4 +180,5 @@ private suspend fun AppContainer.adopt(resolved: AppEnvironment) {
 // omitted: clearsLocalRepos, clearsLegacyStandaloneStore: iOS kept data without a server once; this app never did
 // omitted: drainAuthenticatedSessionWork: work of the steps page, which comes with it; every other task carries a lease
 // inlined: sessionEndedNoticeHook: localReminders says it
-// omitted: wipeCoachChatOnLogout, clearSkipRegister: the chat of the coach and the skipped rows of Apple Health, with those packages
+// inlined: wipeCoachChatOnLogout: the wipe of CoachConversationStore
+// omitted: clearSkipRegister, forgetSensitiveHealthSwitches: the skipped rows and the switches of Apple Health

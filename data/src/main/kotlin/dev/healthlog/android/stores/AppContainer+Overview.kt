@@ -2,6 +2,7 @@ package dev.healthlog.android.stores
 
 import dev.healthlog.android.cache.SWRCoordinator
 import dev.healthlog.android.models.AICapabilityKey
+import dev.healthlog.android.models.CoachChatMessage
 import dev.healthlog.android.models.IntradayVitalDTO
 import dev.healthlog.android.models.imaging.ReportLeafModule
 import dev.healthlog.android.repositories.AICoachSettingsRepository
@@ -47,6 +48,8 @@ import dev.healthlog.android.services.DoctorReportService
 import dev.healthlog.android.services.DoctorReportTmpSweeper
 import dev.healthlog.android.services.HealthRecordExporter
 import dev.healthlog.android.services.ReportFiles
+import dev.healthlog.android.services.ai.CoachChatStore
+import dev.healthlog.android.services.ai.CoachConversationStore
 import dev.healthlog.android.services.ai.CoachServerService
 import dev.healthlog.android.services.personalrecords.PersonalRecordsDerivedSourceLive
 import dev.healthlog.android.services.personalrecords.PersonalRecordsSparklineProviderLive
@@ -77,6 +80,8 @@ class OverviewArea(
     briefingConsent: () -> Boolean,
     /** The coach had the server make a reminder to measure. */
     reloadReminders: suspend () -> Unit,
+    /** The open conversation with the coach, over the end of the process. */
+    coachChatStore: CoachChatStore,
 ) {
     val dashboardRepo = DashboardRepository(api)
     val dailyDigestRepo = DailyDigestRepository(api)
@@ -122,6 +127,16 @@ class OverviewArea(
     val coachFactsStore = CoachFactsStore(CoachFactsRepository(api))
     val coachNudgeStore = CoachNudgeStore(coachService)
     val coachCadenceSuggestionsStore = CoachCadenceSuggestionsStore(CoachCadenceSuggestionsRepository(api), reloadReminders, defaults = defaults)
+    val coachConversationStore = CoachConversationStore(
+        service = coachService,
+        persistence = coachChatStore,
+        consentGate = briefingConsent,
+        aiCapabilities = aiCapabilityGate.reader,
+        userIDProvider = { ownerIDProvider() ?: CoachChatMessage.signedOutUserID },
+        conversationIDDefaults = defaults,
+        onSuggestion = coachCadenceSuggestionsStore::present,
+    )
+    val wellnessCardVisibilityStore = WellnessCardVisibilityStore(defaults)
     val aiCoachSettingsStore = AICoachSettingsStore(AICoachSettingsRepository(api), defaults = defaults, moduleGate = moduleGate)
     val shareLinkStore = ShareLinkStore(ShareLinkRepository(api), capabilities = serverCapabilitiesRepo)
     val doctorReportStore = DoctorReportStore(doctorReport)
@@ -217,7 +232,7 @@ class OverviewArea(
             dismissedHintsStore, clinicalSignalsStore,
             correlationsDiscoveryStore, derivedInsightsStore, ecgStore, insightsLayoutStore, intradayPulseStore, narrativeStore,
             recoveryInsightsStore, rhythmEventsStore, sleepInsightsStore, coachConversationHistoryStore, coachFactsStore, coachNudgeStore,
-            coachCadenceSuggestionsStore, aiCoachSettingsStore, shareLinkStore, doctorReportStore, achievementsStore, personalRecordsStore, celebrationCoordinator,
+            coachCadenceSuggestionsStore, coachConversationStore, wellnessCardVisibilityStore, aiCoachSettingsStore, shareLinkStore, doctorReportStore, achievementsStore, personalRecordsStore, celebrationCoordinator,
         )
 }
 

@@ -11,6 +11,7 @@ suspend fun AppContainer.wipeLocalDataAfterServerReset() {
     outbox.clearAll()
     // A file that still waits would come back into the empty record.
     bodyData.documentUploads.clear()
+    overview.coachConversationStore.wipe()
     medicationVisibilityStore.wipeSelection()
     logoutClearables.filterNot(::survivesDataReset).forEach { it.clearOnLogout() }
     // The doses noted on this device are data as well, and what is planned to ring for them.

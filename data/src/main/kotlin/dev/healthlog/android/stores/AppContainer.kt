@@ -86,6 +86,7 @@ import dev.healthlog.android.services.RefreshOutcome
 import dev.healthlog.android.services.ServerHealthSignal
 import dev.healthlog.android.services.StepUpElevationService
 import dev.healthlog.android.services.WhoopConnecting
+import dev.healthlog.android.services.ai.CoachChatStore
 import dev.healthlog.android.services.isMfaEnrollmentHeld
 import dev.healthlog.android.services.probeHealth
 import dev.healthlog.android.services.setMfaEnrollmentHandler
@@ -348,6 +349,7 @@ class AppContainer(
         aiCapabilityGate = aiCapabilityGate,
         briefingConsent = ::briefingConsent,
         reloadReminders = { bodyData.measurementRemindersStore.load(force = true) },
+        coachChatStore = CoachChatStore(file = filesDirectory?.resolve("coach.sealed"), cipher = fileCipher),
     )
 
     val coachAboutMeStore = CoachAboutMeStore(overview.coachAboutMeRepo)
@@ -363,6 +365,7 @@ class AppContainer(
     private var replayLoopTask: Job? = null
 
     init {
+        appRouter.isModuleEnabled = moduleGate::isEnabled
         authStore.oidcAuthenticator = webAuthenticationDriver
         medicationsStore.bindAuthenticatedSessionRegistry(authenticatedSessionRegistry, ownerIDProvider = ownerIDProvider)
         medicationsStore.derivedIntakeSynthesisEnabledProvider = { medicationSlotGate.synthesisEnabled }

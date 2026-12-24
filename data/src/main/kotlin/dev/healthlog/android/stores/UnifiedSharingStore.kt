@@ -238,6 +238,7 @@ class UnifiedSharingStore(
     /** The profile clears itself. */
     override fun clearOnLogout() {
         outputForm = null
+        window = null
         expiresAt = defaultExpiry()
         linkLabel = ""
         practiceName = ""

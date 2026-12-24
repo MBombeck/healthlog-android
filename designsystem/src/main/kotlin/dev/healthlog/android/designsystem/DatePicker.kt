@@ -286,7 +286,7 @@ private fun MonthPages(
 
 /** The month and the year on wheels, in the order the language writes them. Beyond the range the wheels go back to its edge. */
 @Composable
-private fun MonthWheels(month: YearMonth, first: YearMonth, last: YearMonth, locale: Locale, onChange: (YearMonth) -> Unit) {
+fun MonthWheels(month: YearMonth, first: YearMonth, last: YearMonth, locale: Locale, onChange: (YearMonth) -> Unit) {
     fun written(of: YearMonth, skeleton: String) = LocaleFormats.current.date(of.atDay(1).atStartOfDay(utc).toInstant(), skeleton, locale, utc)
     val months = remember(locale) { (1..12).map { written(YearMonth.of(2026, it), "LLLL") } }
     val years = remember(locale, first, last) { (first.year..last.year).map { written(YearMonth.of(it, 1), "y") } }

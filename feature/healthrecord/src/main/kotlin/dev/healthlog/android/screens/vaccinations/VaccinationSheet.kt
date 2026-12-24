@@ -57,15 +57,15 @@ import dev.healthlog.android.models.VaccinationCreate
 import dev.healthlog.android.models.VaccinationLimit
 import dev.healthlog.android.models.VaccinationSite
 import dev.healthlog.android.services.CreateAttempt
+import dev.healthlog.android.stores.PractitionersStore
 import dev.healthlog.android.stores.VaccinationsStore
 import dev.healthlog.android.util.HLNumberFormat
-import dev.healthlog.android.util.tryOrNull
 import java.util.UUID
-import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.launch
 
 /** The `@State` of [VaccinationSheet], its lists and its save. */
-class VaccinationSheetState(private val store: VaccinationsStore, val dose: Vaccination?) {
+class VaccinationSheetState(private val store: VaccinationsStore, private val addressBook: PractitionersStore, val dose: Vaccination?) {
     var draft by mutableStateOf(VaccinationDraft.of(dose))
     val initial = draft
     private val attempt = CreateAttempt<VaccinationCreate>()
@@ -77,8 +77,9 @@ class VaccinationSheetState(private val store: VaccinationsStore, val dose: Vacc
 
     /** A dose with one of the rare fields shows them open. */
     var showAdvanced by mutableStateOf(dose?.seriesDoses != null || dose?.site != null)
-    private var customVaccines: List<Vaccination.CustomVaccineRef> by mutableStateOf(emptyList())
-    private var practitioners: List<Vaccination.Practitioner> by mutableStateOf(emptyList())
+    private val customVaccines: List<Vaccination.CustomVaccineRef> get() = store.customVaccines
+    private val practitioners: List<Vaccination.Practitioner>
+        get() = addressBook.entries.map { Vaccination.Practitioner(id = it.id, name = it.name, specialty = it.specialty, practice = it.practice) }
 
     /** Read once, so a dose that is saved meanwhile does not take the field out of the open form. */
     val expiryKey: String? = store.lotExpiryWriteKey()
@@ -110,11 +111,8 @@ class VaccinationSheetState(private val store: VaccinationsStore, val dose: Vacc
 
     /** A server without one of the lists only leaves it out. */
     suspend fun loadChoices() = coroutineScope {
-        val repository = store.repositoryForSheet
-        val own = async { tryOrNull { repository.customVaccines() } }
-        val people = async { tryOrNull { repository.practitioners() } }
-        customVaccines = own.await().orEmpty()
-        practitioners = people.await().orEmpty()
+        launch { store.loadCustomVaccines() }
+        launch { addressBook.load() }
     }
 
     /** True when the dose went out and the sheet may close. */
@@ -143,7 +141,12 @@ class VaccinationSheetState(private val store: VaccinationsStore, val dose: Vacc
 
 /** Notes a dose or changes one: the vaccine, the day, dose and batch, a note; what few need waits behind "Advanced". */
 @Composable
-fun VaccinationSheet(store: VaccinationsStore, dose: Vaccination?, state: VaccinationSheetState = remember { VaccinationSheetState(store, dose) }) = with(state) {
+fun VaccinationSheet(
+    store: VaccinationsStore,
+    addressBook: PractitionersStore,
+    dose: Vaccination?,
+    state: VaccinationSheetState = remember { VaccinationSheetState(store, addressBook, dose) },
+) = with(state) {
     LaunchedEffect(Unit) { loadChoices() }
     HLSheetScaffold(
         localizedString(if (isEditing) "vaccinations.editTitle" else "vaccinations.createTitle"),

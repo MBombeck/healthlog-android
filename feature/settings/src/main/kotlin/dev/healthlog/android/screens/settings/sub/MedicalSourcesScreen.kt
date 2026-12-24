@@ -34,6 +34,8 @@ import dev.healthlog.android.medicalsources.MedicalSource
 import dev.healthlog.android.medicalsources.MedicalSourceCatalog
 import dev.healthlog.android.medicalsources.MedicalSourceID
 import dev.healthlog.android.medicalsources.allMethodologyKeys
+import dev.healthlog.android.models.ServerFeatureKey
+import dev.healthlog.android.models.ServerFeatureKeys
 import dev.healthlog.android.util.RawRepresentable
 
 /** Every method and every reference the app relies on, in groups, each with the way to the original. */
@@ -72,7 +74,7 @@ private fun MethodsSection() {
 
 @Composable
 private fun ReferencesSection(group: MedicalSourcesGroup) {
-    val items: List<MedicalSource> = MedicalSourceCatalog.all.filter { group.contains(it.id) }
+    val items = group.references()
     HLCard(localizedString(group.titleKey), Modifier.testTag("sources.hub.group.${group.rawValue}")) {
         for (source in items) HLSourceRow(source.name, source.year, source.caveatKey, source.url)
     }
@@ -97,6 +99,10 @@ enum class MedicalSourcesGroup(override val rawValue: String) : RawRepresentable
 
     fun contains(id: MedicalSourceID): Boolean = of(id) == this
 
+    /** The references of a group. The one behind the blood pressure week alone is listed with the server that has the week. */
+    fun references(hasBloodPressureWeek: Boolean = ServerFeatureKeys.isOpen(ServerFeatureKey.bloodPressureWeek)): List<MedicalSource> =
+        MedicalSourceCatalog.all.filter { contains(it.id) && (it.id != MedicalSourceID.esh2021HomeBloodPressure || hasBloodPressureWeek) }
+
     companion object {
         fun of(id: MedicalSourceID): MedicalSourcesGroup = when (id) {
             MedicalSourceID.esh2023Hypertension, MedicalSourceID.accAha2017Bp, MedicalSourceID.esc2024Bp, MedicalSourceID.escEsh2018Pwv,
@@ -107,7 +113,7 @@ enum class MedicalSourcesGroup(override val rawValue: String) : RawRepresentable
             MedicalSourceID.kdigo2012Ckd, MedicalSourceID.jonklaas2014AtaThyroid, MedicalSourceID.holick2011VitaminD, MedicalSourceID.pearson2003Crp,
             MedicalSourceID.who2020Ferritin, MedicalSourceID.who2024Haemoglobin, MedicalSourceID.acogCo6512015, MedicalSourceID.who2018Noise,
             MedicalSourceID.escNaspe1996Hrv, MedicalSourceID.trinka2015StatusEpilepticus, MedicalSourceID.niceNg217Epilepsies,
-            MedicalSourceID.beniczky2025IlaeSeizures, MedicalSourceID.cdcSeizureFirstAid,
+            MedicalSourceID.beniczky2025IlaeSeizures, MedicalSourceID.cdcSeizureFirstAid, MedicalSourceID.esh2021HomeBloodPressure,
             -> guidelines
             MedicalSourceID.abimLabReferenceRanges, MedicalSourceID.harris2004Omega3Index, MedicalSourceID.matthews1985HomaIr,
             MedicalSourceID.efsaDrv, MedicalSourceID.aceBodyFatStandards, MedicalSourceID.vatImagingThreshold,
@@ -120,7 +126,7 @@ enum class MedicalSourcesGroup(override val rawValue: String) : RawRepresentable
             MedicalSourceID.phillips2017Sri,
             -> methods
             MedicalSourceID.appleEcg, MedicalSourceID.appleIrregularRhythm, MedicalSourceID.appleWalkingSteadiness, MedicalSourceID.appleSleepApnea,
-            MedicalSourceID.fda2024PulseOx,
+            MedicalSourceID.fda2024PulseOx, MedicalSourceID.appleHypertension,
             -> devices
             MedicalSourceID.stepsSaintMaurice2020, MedicalSourceID.tudorLocke2011Steps, MedicalSourceID.cdcNhanes, MedicalSourceID.aha2024Rhr,
             MedicalSourceID.statpearlsPulseOx, MedicalSourceID.statpearlsPulsePressure, MedicalSourceID.statpearlsMap,

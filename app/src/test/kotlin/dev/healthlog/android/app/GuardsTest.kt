@@ -25,6 +25,9 @@ class GuardsTest {
         "AnamnesisFactsStore" to "belongs to its page, and no page outlives the sign-out",
         "LifeCircumstancesStore" to "the same",
         "MovementStore" to "the same",
+        "DayWeatherStore" to "the same",
+        "EmergencyProfileStore" to "the same",
+        "SymptomDefinitionsStore" to "the same",
         "SeizureTimerStore" to "SeizuresStore empties it",
     )
 
@@ -52,6 +55,9 @@ class GuardsTest {
         "dev.healthlog.android.cache.ReminderLog.Way" to "stands in the app's own log of the reminders only",
         "dev.healthlog.android.cache.ReminderLog.Cause" to "the same",
         "dev.healthlog.android.cache.ReminderLog.Outcome" to "the same",
+        "dev.healthlog.android.models.BloodPressureWeek.Part" to "a week whose next step nobody can place says that it could not be read, as on iOS",
+        "dev.healthlog.android.models.BloodPressureWeekStart.FirstDay" to "only ever sent",
+        "dev.healthlog.android.repositories.MedicationIngredientsRepository.Source" to "only ever sent",
         "dev.healthlog.android.models.AnamnesisFactKind" to "AnamnesisFactsPayload leaves out a fact of a kind it does not know",
     ) + lifeAnswers
 

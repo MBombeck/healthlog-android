@@ -37,11 +37,12 @@ import dev.healthlog.android.designsystem.localizedString
 import dev.healthlog.android.designsystem.pop
 import dev.healthlog.android.models.Vaccination
 import dev.healthlog.android.models.VaccinationPermissions
+import dev.healthlog.android.stores.PractitionersStore
 import dev.healthlog.android.stores.VaccinationsStore
 
 /** The doses by year. [permissions] are those of the record that is open. */
 @Composable
-fun VaccinationsScreen(store: VaccinationsStore, permissions: VaccinationPermissions, onBack: () -> Unit) {
+fun VaccinationsScreen(store: VaccinationsStore, addressBook: PractitionersStore, permissions: VaccinationPermissions, onBack: () -> Unit) {
     val path = LocalNavigationPath.current
     var showAdd by rememberSaveable { mutableStateOf(false) }
     var editing by remember { mutableStateOf<Vaccination?>(null) }
@@ -72,7 +73,7 @@ fun VaccinationsScreen(store: VaccinationsStore, permissions: VaccinationPermiss
                             key(dose.id) {
                                 DoseRow(
                                     dose, store, canManage = permissions.canManage,
-                                    open = { path?.add(PushedPage { VaccinationDetailScreen(store, dose.id, permissions, onBack = { path.pop() }) }) },
+                                    open = { path?.add(PushedPage { VaccinationDetailScreen(store, addressBook, dose.id, permissions, onBack = { path.pop() }) }) },
                                     edit = { editing = dose },
                                 )
                             }
@@ -83,8 +84,8 @@ fun VaccinationsScreen(store: VaccinationsStore, permissions: VaccinationPermiss
             Section(footer = { HLSyncStatusFooter(screenLoading = store.isLoading) }) {}
         }
     }
-    Sheet(showAdd, { showAdd = false }) { VaccinationSheet(store, dose = null) }
-    Sheet(editing, { editing = null }) { VaccinationSheet(store, it) }
+    Sheet(showAdd, { showAdd = false }) { VaccinationSheet(store, addressBook, dose = null) }
+    Sheet(editing, { editing = null }) { VaccinationSheet(store, addressBook, it) }
 }
 
 private fun phase(store: VaccinationsStore): HLAsyncListPhase = when {

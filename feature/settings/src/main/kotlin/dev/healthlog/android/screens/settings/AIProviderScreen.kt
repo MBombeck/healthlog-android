@@ -52,7 +52,6 @@ import dev.healthlog.android.models.AIProvider
 import dev.healthlog.android.services.AIConsentStore
 import dev.healthlog.android.stores.AIProviderStore
 import dev.healthlog.android.stores.AppContainer
-import dev.healthlog.android.util.Task
 import kotlinx.coroutines.delay
 
 /** The provider the server uses for this account: how it stands, which one, its key, and the consent. The page puts [saveAction] into its bar. */
@@ -213,7 +212,7 @@ private fun CurrentKey(store: AIProviderStore) {
 @Composable
 private fun KeyHint(sentence: String, address: String) = Column(verticalArrangement = Arrangement.spacedBy(HLSpace.xxs)) {
     Text(sentence, HLTextRole.footnote)
-    HLIdentifierText(address, style = Font.TextStyle.caption1)
+    HLIdentifierText(address, style = Font.TextStyle.caption)
 }
 
 /** Who answers first, and what is left when it cannot. */

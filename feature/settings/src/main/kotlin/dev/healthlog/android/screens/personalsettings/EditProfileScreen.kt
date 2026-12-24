@@ -59,6 +59,7 @@ import dev.healthlog.android.designsystem.Section
 import dev.healthlog.android.designsystem.Text
 import dev.healthlog.android.designsystem.TextField
 import dev.healthlog.android.designsystem.Toggle
+import dev.healthlog.android.designsystem.font
 import dev.healthlog.android.designsystem.localizedString
 import dev.healthlog.android.designsystem.scrollDismissesKeyboard
 import dev.healthlog.android.models.avatarInitials
@@ -104,7 +105,7 @@ internal fun EditProfileForm(container: AppContainer, state: EditProfileState) {
 
 @Composable
 private fun IdentitySection(state: EditProfileState) {
-    val length = EditProfileFormValidator.displayNameError(`for` = state.form.displayName).takeIf { state.hasUserEditedDisplayName }
+    val length = EditProfileState.displayNameFooterError(state.form.displayName, state.hasUserEditedDisplayName)
     Section(
         header = { HLSectionHeader(localizedString("Identity")) },
         footer = if (length == null) null else ({ HLFormErrorText(length) }),
@@ -240,5 +241,5 @@ private suspend fun decode(context: Context, uri: Uri): Bitmap? = withContext(Di
 }
 
 // inlined: avatarSection, handlePickedAvatar, loadBaseline, scheduleCommit, commitNow, commitProfile, buildPatch, signalSaved, formState, sameDay, minBirthDate, defaultBirthDate, ProfileFormState: the parts above and EditProfileState.kt
-// inlined: displayNameFooterError, displayNameValidationError: IdentitySection
+// inlined: displayNameValidationError: IdentitySection
 // inlined: featureKeys: EditProfileState.offersInsuranceCountry

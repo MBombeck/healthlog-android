@@ -27,6 +27,7 @@ import dev.healthlog.android.designsystem.HLText
 import dev.healthlog.android.designsystem.HLTextRole
 import dev.healthlog.android.designsystem.LocalNavigationPath
 import dev.healthlog.android.designsystem.Text
+import dev.healthlog.android.designsystem.font
 import dev.healthlog.android.designsystem.localizedString
 import dev.healthlog.android.screens.settings.CenteredProgress
 import dev.healthlog.android.stores.AppContainer

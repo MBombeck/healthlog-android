@@ -19,11 +19,11 @@ import dev.healthlog.android.designsystem.HLSpace
 import dev.healthlog.android.designsystem.HLTextRole
 import dev.healthlog.android.designsystem.Text
 import dev.healthlog.android.designsystem.localizedString
-import dev.healthlog.android.models.KnownServerVersion
 import dev.healthlog.android.services.fetchServerVersion
 import dev.healthlog.android.stores.AppContainer
 import dev.healthlog.android.util.AppLanguage
 import dev.healthlog.android.util.HLClock
+import dev.healthlog.android.util.KnownServerVersion
 import dev.healthlog.android.util.RecentFailureLog
 import dev.healthlog.android.util.Task
 import dev.healthlog.android.util.tryOrNull

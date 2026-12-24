@@ -8,8 +8,10 @@ import dev.healthlog.android.repositories.OutboxStore
 import dev.healthlog.android.repositories.recoverOrDegradeStore
 import dev.healthlog.android.services.AndroidKeychainStore
 import dev.healthlog.android.services.AndroidNetworkPathMonitor
+import dev.healthlog.android.services.BiometricGate
 import dev.healthlog.android.services.DeviceProfile
 import dev.healthlog.android.services.KeychainKey
+import dev.healthlog.android.services.WhoopConnectService
 import dev.healthlog.android.services.current
 import dev.healthlog.android.util.AppEnvironment
 import dev.healthlog.android.util.Bundle

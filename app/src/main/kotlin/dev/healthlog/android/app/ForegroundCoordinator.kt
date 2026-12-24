@@ -4,6 +4,7 @@ import dev.healthlog.android.stores.AppContainer
 import dev.healthlog.android.stores.AuthStore
 import dev.healthlog.android.stores.foregroundDrainOutboxIfReachable
 import dev.healthlog.android.stores.foregroundNetworkRevalidate
+import dev.healthlog.android.stores.reconcilePendingWebDeletion
 import dev.healthlog.android.stores.revalidateDoseStateOnOpen
 import dev.healthlog.android.stores.startMedicationFreshnessCheck
 import dev.healthlog.android.stores.sweepSWRCacheOnForeground

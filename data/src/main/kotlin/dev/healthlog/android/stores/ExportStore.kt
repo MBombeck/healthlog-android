@@ -4,7 +4,6 @@ import dev.healthlog.android.services.APIClientProtocol
 import dev.healthlog.android.services.ExportService
 import dev.healthlog.android.util.HLClock
 import java.io.File
-import java.time.LocalDate
 import java.time.ZoneOffset
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext

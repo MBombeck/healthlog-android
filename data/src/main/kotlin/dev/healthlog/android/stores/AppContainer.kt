@@ -202,7 +202,7 @@ class AppContainer(
         lockByDefault = lockByDefault,
     )
     val avatarStore = AvatarStore(AvatarRepository(api), refreshProfile = settingsStore::load)
-    val accountSecurityStore = AccountSecurityStore(accountSecurityRepo, StepUpElevationService(api), adoptSession = auth::adoptRotatedSession)
+    val accountSecurityStore = AccountSecurityStore(accountSecurityRepo, StepUpElevationService(accountSecurityRepo), adoptSession = auth::adoptRotatedSession)
     val sessionsStore = SessionsStore(SessionsRepository(api), serverVersion = accountSecurityRepo::serverVersion)
     val passkeyManagementStore = PasskeyManagementStore(PasskeyRepository(api))
     val sourcePriorityStore = SourcePriorityStore(sourcePriorityRepo)

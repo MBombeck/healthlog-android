@@ -26,7 +26,7 @@ import dev.healthlog.android.designsystem.Label
 import dev.healthlog.android.designsystem.Text
 import dev.healthlog.android.designsystem.localizedString
 import dev.healthlog.android.designsystem.rememberPageStore
-import dev.healthlog.android.models.MedicalSourceTopic
+import dev.healthlog.android.medicalsources.MedicalSourceTopic
 import dev.healthlog.android.repositories.HealthScoreConfigRepository
 import dev.healthlog.android.screens.dashboard.HealthScorePresentation
 import dev.healthlog.android.screens.settings.CenteredProgress
@@ -74,7 +74,7 @@ private fun PillarsCard(store: HealthScoreConfigStore) = HLCard(
             )
         }
     }
-    HLSourcesLink(MedicalSourceTopic.healthScore)
+    HLSourcesLink(MedicalSourceTopic.HealthScore)
 }
 
 @Composable

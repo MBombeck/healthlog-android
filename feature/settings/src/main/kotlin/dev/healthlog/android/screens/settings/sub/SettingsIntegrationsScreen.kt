@@ -30,7 +30,6 @@ import dev.healthlog.android.models.WithingsStatus
 import dev.healthlog.android.repositories.IntegrationOverviewRepository
 import dev.healthlog.android.screens.settings.ConnectionHealthPresentation
 import dev.healthlog.android.screens.settings.FitbitRetirementNotice
-import dev.healthlog.android.screens.settings.HubRow
 import dev.healthlog.android.screens.settings.LoadOnReturn
 import dev.healthlog.android.screens.settings.NightscoutIntegrationScreen
 import dev.healthlog.android.screens.settings.OAuthIntegrationScreen

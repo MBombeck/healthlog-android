@@ -1,6 +1,7 @@
 package dev.healthlog.android.screens.settings.sub
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -32,6 +33,8 @@ import dev.healthlog.android.util.Task
 fun SettingsAccountScreen(container: AppContainer, onBack: () -> Unit) {
     val logoutConfirmation = remember { LogoutConfirmationState() }
     val path = LocalNavigationPath.current
+    // The card may have been hidden in the browser or on another device since the start.
+    LaunchedEffect(Unit) { container.setupStore.refresh() }
     var showEditProfile by rememberSaveable { mutableStateOf(false) }
     var showResetDataConfirmation by rememberSaveable { mutableStateOf(false) }
     var showDeleteConfirmation by rememberSaveable { mutableStateOf(false) }

@@ -72,6 +72,13 @@ class WellbeingWorld(mode: Mode = Mode.filled, private val handsOutQuestions: Bo
 
     /** How many of the last cycles the server knows, the running one included. */
     var knownCycles = 4
+
+    /** The start of a period the server folds into the one that is saved. */
+    @Volatile
+    var absorbedStart: String? = null
+
+    /** The names of the tags that were made here. */
+    private val madeTags = CopyOnWriteArrayList<String>()
     val asked = CopyOnWriteArrayList<Asked>()
 
     private val never = CountDownLatch(1)
@@ -151,6 +158,10 @@ class WellbeingWorld(mode: Mode = Mode.filled, private val handsOutQuestions: Bo
         path == "/api/mood/analytics" -> analytics
         path == "/api/mood/insights" -> if (mode == Mode.empty) """{"tagInfluence":{"flat":[],"structured":[]}}""" else insights
         path == "/api/mood/tags/layout" -> """{"groupOrder":["feelings","sleep","factors","custom"],"placements":{},"updatedAt":"2026-11-20T08:00:00.000Z"}"""
+        path == "/api/mood/tags/custom" -> {
+            madeTags += checkNotNull(Regex(""""label":"([^"]+)"""").find(body)).groupValues[1]
+            madeTag(madeTags.lastIndex)
+        }
         path.startsWith("/api/mood/tags") -> tag("custom:garden", "", "Leaf", """"custom":true,"label":"Garten"""")
         else -> null
     }
@@ -193,6 +204,8 @@ class WellbeingWorld(mode: Mode = Mode.filled, private val handsOutQuestions: Bo
     private fun tag(key: String, labelKey: String, icon: String, more: String = "") =
         """{"key":"$key","labelKey":"$labelKey","icon":"$icon","kind":"BINARY","usageCount":7${if (more.isEmpty()) "" else ",$more"}}"""
 
+    private fun madeTag(index: Int) = tag("custom:made$index", "", "Tag", """"custom":true,"label":"${madeTags[index]}"""")
+
     private fun factor(key: String, label: String, icon: String, inverse: Boolean) =
         """{"key":"$key","labelKey":"mood.tag.$label","icon":"$icon","kind":"RATED","scaleMin":1,"scaleMax":5,"inverse":$inverse,"usageCount":21}"""
 
@@ -205,7 +218,7 @@ class WellbeingWorld(mode: Mode = Mode.filled, private val handsOutQuestions: Bo
         {"key":"factors","labelKey":"mood.tagCategory.factors","icon":"SlidersHorizontal","custom":false,"tags":[
             ${factor("factor_sleep_quality", "factorSleepQuality", "MoonStar", inverse = false)},${factor("factor_stress", "factorStress", "Zap", inverse = true)}]},
         {"key":"custom","labelKey":"mood.tagCategory.custom","icon":"Tag","custom":false,"tags":[
-            ${tag("custom:garden", "", "Leaf", """"custom":true,"label":"Garten"""")}${if (forManagement) "," + tag("custom:choir", "", "Music", """"custom":true,"label":"Chor","archived":true""") else ""}]},
+            ${tag("custom:garden", "", "Leaf", """"custom":true,"label":"Garten"""")}${madeTags.indices.joinToString("") { "," + madeTag(it) }}${if (forManagement) "," + tag("custom:choir", "", "Music", """"custom":true,"label":"Chor","archived":true""") else ""}]},
         {"key":"hobby","labelKey":null,"icon":"Palette","custom":true,"label":"Hobby","tags":[]}]}"""
 
     // MARK: - Mental health
@@ -287,7 +300,7 @@ class WellbeingWorld(mode: Mode = Mode.filled, private val handsOutQuestions: Bo
         path == "/api/cycle/symptoms/custom" && method == "GET" ->
             """{"symptoms":[{"key":"custom:warm","label":"Warme Hände","icon":"Flame","isActive":true,"custom":true}]}"""
         path.startsWith("/api/cycle/symptoms/custom") -> """{"key":"custom:warm","label":"Warme Hände","icon":"Flame","isActive":true,"custom":true}"""
-        path == "/api/cycle/period" -> """{"cycle":{"startDate":"2026-11-30"},"absorbed":null}"""
+        path == "/api/cycle/period" -> """{"cycle":{"id":"cycle-3","startDate":"2026-11-30"},"absorbed":${absorbedStart?.let { """{"cycleId":"cycle-2","startDate":"$it"}""" }}}"""
         path == "/api/cycle/day-logs/bulk" -> """{"entries":[{"index":0,"status":"updated","id":"day-1"}]}"""
         path == "/api/cycle/day-logs" && method == "GET" -> dayLog
         path.startsWith("/api/cycle/day-logs") -> dayLog

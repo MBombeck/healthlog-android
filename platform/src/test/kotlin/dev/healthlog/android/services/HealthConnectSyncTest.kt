@@ -34,6 +34,40 @@ class HealthConnectSyncTest {
         assertTrue(HealthConnectSync.reading(status, Work(startsNow = true)).isRunning)
     }
 
+    /** Three ways lead here: a no in the dialog, "Later" after the browser, and an app that was closed between the two. */
+    @Test
+    fun `a phone that is paired but was allowed nothing is not connected`() {
+        val asked = HealthConnectSync.reading(status.copy(agreed = false), Work())
+        assertTrue(asked.isPaired)
+        assertFalse(asked.isConnected)
+        assertFalse("the key is there, the browser has nothing more to do", asked.needsBrowser)
+        assertTrue(HealthConnectSync.reading(status.copy(paired = false, agreed = false), Work()).needsBrowser)
+        assertTrue("agreed and still on its way", HealthConnectSync.reading(status, Work()).isConnected)
+    }
+
+    @Test
+    fun `a key the server no longer takes leads to the browser again`() {
+        assertFalse(HealthConnectSync.isKeyTaken(SyncError.UNAUTHORIZED))
+        for (other in listOf(null, SyncError.OFFLINE, SyncError.NO_PERMISSION, SyncError.NO_BACKGROUND)) assertTrue("$other", HealthConnectSync.isKeyTaken(other))
+        assertTrue(HealthConnectSync.reading(status.copy(lastError = SyncError.UNAUTHORIZED), Work()).needsBrowser)
+    }
+
+    @Test
+    fun `nobody is sent to a page without a link to tap`() {
+        assertFalse("up to 1.50 the code is only a picture", HealthConnectSync.offersConnection(listOf(HealthSync.serverFeature)))
+        assertFalse(HealthConnectSync.offersConnection(listOf(HealthSync.connectFeature)))
+        assertTrue(HealthConnectSync.offersConnection(listOf(HealthSync.serverFeature, HealthSync.connectFeature)))
+    }
+
+    @Test
+    fun `a run that did not get through is no problem, but it is said`() {
+        val offline = HealthConnectSync.reading(status.copy(lastError = SyncError.OFFLINE), Work())
+        assertTrue(offline.isHeldUp)
+        assertNull(offline.problem)
+        assertFalse(HealthConnectSync.reading(status.copy(lastError = SyncError.NO_PERMISSION), Work()).isHeldUp)
+        assertFalse(HealthConnectSync.reading(status, Work()).isHeldUp)
+    }
+
     @Test
     fun `one switch moves one group and leaves the rest as it was`() {
         val all = DataGroup.entries.toSet()

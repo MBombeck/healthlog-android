@@ -14,29 +14,35 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import dev.healthlog.android.models.HealthKitBackfillWindow
 import dev.healthlog.android.models.ReminderAccess
 import dev.healthlog.android.screens.notifications.askedForNotificationsKey
 import dev.healthlog.android.screens.onboarding.OnboardingPermissionOutcome
+import dev.healthlog.android.screens.onboarding.OnboardingPermissionRequest
 import dev.healthlog.android.screens.onboarding.OnboardingPermissions
 import dev.healthlog.android.stores.AppContainer
 import dev.healthlog.android.stores.HealthAccessPhone
+import dev.healthlog.android.stores.healthBackfillWindow
 import dev.healthlog.android.stores.isHealthSyncConnected
 import dev.healthlog.android.stores.requestHealthData
+import dev.healthlog.android.util.tryOrNull
 import kotlinx.coroutines.CompletableDeferred
 
-/** Puts the questions of the setup to the phone, each at the moment its page asks for it. */
+/** Puts the questions of the setup to the phone, each at the moment its page asks for it. Once for the whole app, above the [lock]. */
 @Composable
-fun rememberOnboardingPermissions(container: AppContainer): OnboardingPermissions {
+internal fun rememberOnboardingPermissions(container: AppContainer, lock: AppLock = remember(container) { AppLock(container) }): PhoneOnboardingPermissions {
     val context = LocalContext.current
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
     val activity = LocalActivity.current
     val answers = remember { PhoneAnswers() }
     val health = rememberLauncherForActivityResult(container.healthSync?.permissionContract ?: NoPermissions) { answers.health.arrive(it) }
     val visit = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { answers.visit.arrive(Unit) }
     val notifications = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { answers.notifications.arrive(it) }
-    return remember(container, context, activity) {
+    return remember(container, context, activity, lock) {
         PhoneOnboardingPermissions(
             container, context, answers, health, visit, notifications,
+            awaitOpen = { lock.awaitOpen(lifecycle) },
             mayAskAgain = {
                 Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && activity?.shouldShowRequestPermissionRationale(Manifest.permission.POST_NOTIFICATIONS) == true
             },
@@ -81,6 +87,8 @@ internal class PhoneOnboardingPermissions(
     private val health: ActivityResultLauncher<Set<String>>,
     private val visit: ActivityResultLauncher<Intent>,
     private val notifications: ActivityResultLauncher<String>,
+    /** Until the app is in front and not locked. */
+    private val awaitOpen: suspend () -> Unit,
     /** The system says so after one no, and never after two. */
     private val mayAskAgain: () -> Boolean,
 ) : OnboardingPermissions, HealthAccessPhone {
@@ -89,21 +97,42 @@ internal class PhoneOnboardingPermissions(
     // MARK: Health Connect
 
     override suspend fun connectHealth(window: HealthKitBackfillWindow): OnboardingPermissionOutcome =
-        OnboardingPermissionOutcome.healthKit(container.requestHealthData(phone = this, window = window))
+        // Health Connect is another app and can fail in the middle. That is a failure to say, not the end of this one.
+        tryOrNull { OnboardingPermissionOutcome.healthKit(container.requestHealthData(phone = this, window = window)) } ?: OnboardingPermissionOutcome.failed
+
+    /** What the start page and the settings asked for. It stands here because a page can be gone before the answer is there. */
+    val connection = OnboardingPermissionRequest()
+
+    /** Whether the next question goes to the settings of Health Connect at once, because the button says so. */
+    private var asksInSettings = false
+
+    /** Connects anew, with the start that was chosen before. [inSettings]: the button said "Open settings". */
+    suspend fun reconnectHealth(inSettings: Boolean = false) {
+        val token = connection.begin() ?: return
+        asksInSettings = inSettings
+        val outcome = connectHealth(container.healthBackfillWindow)
+        asksInSettings = false
+        connection.settle(outcome, token)
+    }
 
     override suspend fun healthDetours(): Set<OnboardingPermissions.HealthDetour> = buildSet {
         if (!container.isHealthSyncConnected()) add(OnboardingPermissions.HealthDetour.browser)
         if (container.healthSync?.isSyncAppInstalled() == true) add(OnboardingPermissions.HealthDetour.syncApp)
     }
 
+    override suspend fun front() = awaitOpen()
+
     override fun open(pages: List<Intent>) = context.startFirst(pages)
 
     override suspend fun ask(permissions: Set<String>): Set<String> {
         val sync = container.healthSync ?: return emptySet()
-        val asked = SystemClock.elapsedRealtime()
-        val granted = answers.health.after { health.launch(permissions) }
-        // After two times no Health Connect shows nothing any more and answers at once. Its settings still can.
-        if (sync.readsAnything(granted) || SystemClock.elapsedRealtime() - asked > shownAtLeast) return granted
+        if (!asksInSettings) {
+            val asked = SystemClock.elapsedRealtime()
+            val granted = answers.health.after { health.launch(permissions) }
+            // After two times no Health Connect shows nothing any more and answers at once. Its settings still can.
+            val wasShown = SystemClock.elapsedRealtime() - asked > shownAtLeast
+            if (wasShown || sync.readsAnything(granted) && sync.readsInBackground(granted)) return granted
+        }
         visit(sync.settingsPage())
         return sync.grantedPermissions()
     }
@@ -139,6 +168,8 @@ internal class PhoneOnboardingPermissions(
         reminders?.let { context.startFirst(listOf(it.notificationSettings())) }
     }
 
+    override fun skipNotifications() = ReminderPermissionFlow.later(container.defaults)
+
     override val owesOnTime: Boolean
         get() = reminders?.access()?.ringsOnTime == false && ReminderPermissionFlow.Step.onTime !in ReminderPermissionFlow.answered(container.defaults)
 
@@ -147,8 +178,7 @@ internal class PhoneOnboardingPermissions(
         reminders?.let { context.startFirst(listOf(it.fix(ReminderAccess.Obstacle.notOnTime), it.notificationSettings())) }
     }
 
-    /** The first medication that reminds asks again: then there is a reason. */
-    override fun skipOnTime() = Unit
+    override fun skipOnTime() = ReminderPermissionFlow.later(container.defaults)
 
     private companion object {
         /** Milliseconds. Nobody reads and answers a dialog faster. */

@@ -27,6 +27,7 @@ import dev.healthlog.android.testing.capture.CaptureVariant
 import dev.healthlog.android.testing.capture.ScreenCapture
 import dev.healthlog.android.util.AppEnvironment
 import dev.healthlog.android.util.InMemoryUserDefaults
+import dev.healthlog.android.util.localized
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -62,6 +63,18 @@ class SyncNoticesCapture(variant: CaptureVariant) : ScreenCapture(variant) {
         }
     }
 
+    /** Connecting came to nothing: the card says so, or the wheel would stop without a word. */
+    @Test
+    fun problemStays() {
+        val screen = capture("health-sync-problem-failed") {
+            HLPage {
+                HealthSyncProblemCard(HealthSyncProgress.Problem.disconnected, isWorking = false, hasFailed = true, onConnect = {})
+                HealthSyncProblemCard(HealthSyncProgress.Problem.disconnected, isWorking = true, onConnect = {})
+            }
+        }
+        assertTrue(screen.elements.any { it.id == "home.healthSync.failed" })
+    }
+
     @Test
     fun obstacles() {
         capture("health-sync-obstacles") {
@@ -71,10 +84,27 @@ class SyncNoticesCapture(variant: CaptureVariant) : ScreenCapture(variant) {
 
     @Test
     fun connectBanner() {
-        capture("health-connect-banner") {
+        val screen = capture("health-connect-banner") {
             HLPage {
-                HealthKitConnectBanner(isShown = true, isRequesting = false, onConnect = {}, onDismiss = {})
-                HealthKitConnectBanner(isShown = true, isRequesting = true, onConnect = {}, onDismiss = {})
+                HealthKitConnectBanner(isShown = true, isRequesting = false, isDeclined = false, hasFailed = false, onConnect = {}, onDismiss = {})
+                HealthKitConnectBanner(isShown = true, isRequesting = true, isDeclined = false, hasFailed = false, onConnect = {}, onDismiss = {})
+                HealthKitConnectBanner(isShown = true, isRequesting = false, isDeclined = true, hasFailed = true, onConnect = {}, onDismiss = {})
+                HealthKitConnectBanner(isShown = true, isRequesting = false, isDeclined = false, hasFailed = true, onConnect = {}, onDismiss = {})
+            }
+        }
+        val texts = screen.texts.map { it.text }
+        assertEquals("after a no the button names the way that is left", 1, texts.count { it == localized("Open settings") })
+        assertEquals(3, texts.count { it == localized("Connect") })
+        assertTrue(localized("You declined Apple Health. Tap to allow it in iPhone Settings.") in texts && localized("onboarding.permission.healthKit.failed") in texts)
+    }
+
+    /** The check mark of the end. It goes after a second and a half, so it is drawn alone. */
+    @Test
+    fun firstSyncIsThrough() {
+        capture("first-sync-done") {
+            HLGlassScope {
+                Box(Modifier.fillMaxSize().background(HLColor.background).hlGlassSource())
+                Box(Modifier.fillMaxSize(), Alignment.BottomCenter) { Phase.done.Banner(first) }
             }
         }
     }

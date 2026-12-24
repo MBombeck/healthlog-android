@@ -81,14 +81,14 @@ class HealthConnectSync private constructor(private val context: Context) : Heal
     override fun storePages(): List<Intent> = listOf(HealthConnectGate.storeIntent(context), HealthConnectGate.storeWebIntent())
 
     override suspend fun isConnected(ownerID: String?): Boolean =
-        ownerID != null && defaults.string(forKey = ownerKey) == ownerID && host.appState.pairing()?.server == server()?.toString()
+        ownerID != null && defaults.string(forKey = ownerKey) == ownerID && host.appState.pairing()?.server == server()?.toString() && isKeyTaken(host.appState.lastError())
 
     override suspend fun connect(ownerID: String): HealthSync.Connection {
         val base = AppEnvironment.resolve(keychain = keychain).baseURL ?: return HealthSync.Connection.failed
         val server = server() ?: return HealthSync.Connection.failed
         try {
             // Asked first, so nobody is sent to a page that has nothing to offer.
-            if (VersionInfo.SYNC_FEATURE !in host.api.version(server).features) return HealthSync.Connection.notSupported
+            if (!offersConnection(host.api.version(server).features)) return HealthSync.Connection.notSupported
         } catch (cancellation: CancellationException) {
             throw cancellation
         } catch (error: Exception) {
@@ -120,6 +120,8 @@ class HealthConnectSync private constructor(private val context: Context) : Heal
         val problem = host.offer()
         if (problem != null) {
             HLLog.api.warning("health sync: the server does not say what it takes, $problem")
+            // Written down as a run would, so [isConnected] knows it from here on. No notification: the person is looking.
+            if (problem == SyncError.UNAUTHORIZED) host.appState.recordError(problem, host.appState.pairingId())
             return null
         }
         val off = off(includingCycle)
@@ -131,6 +133,8 @@ class HealthConnectSync private constructor(private val context: Context) : Heal
     override suspend fun grantedPermissions(): Set<String> = HealthConnectClient.getOrCreate(context).permissionController.getGrantedPermissions()
 
     override fun readsAnything(granted: Set<String>): Boolean = RecordKinds.anyAllowed(granted, RecordKinds.all)
+
+    override fun readsInBackground(granted: Set<String>): Boolean = RecordKinds.BACKGROUND in granted
 
     override fun settingsPage(): Intent = HealthConnectGate.settingsIntent()
 
@@ -373,6 +377,12 @@ class HealthConnectSync private constructor(private val context: Context) : Heal
             else -> null
         }
 
+        /** The server still takes the key of this phone, as far as the last run or question knows. A new key begins without an error. */
+        internal fun isKeyTaken(lastError: String?): Boolean = lastError != SyncError.UNAUTHORIZED
+
+        /** The server takes the data, and its page leads back into the app. */
+        internal fun offersConnection(features: Collection<String>): Boolean = VersionInfo.SYNC_FEATURE in features && HealthSync.connectFeature in features
+
         internal fun kind(group: DataGroup): HealthSync.Group.Kind = when (group) {
             DataGroup.ACTIVITY -> HealthSync.Group.Kind.activity
             DataGroup.BODY -> HealthSync.Group.Kind.body
@@ -388,13 +398,16 @@ class HealthConnectSync private constructor(private val context: Context) : Heal
         }
 
         internal fun reading(status: Status, work: Work) = HealthSyncProgress(
-            isConnected = status.paired,
+            // A key alone sends nothing: until somebody has answered Health Connect the way on is still "Connect".
+            isConnected = status.paired && status.agreed,
+            isPaired = status.paired,
             isRunning = work.running || work.startsNow,
             isFirstImport = status.paired && status.agreed && status.backfillPending,
             done = status.backfillDone,
             total = status.backfillTotal,
             lastSuccessAt = status.lastSuccessAt?.let(Instant::ofEpochMilli),
             problem = progressProblem(status.lastError),
+            isHeldUp = status.lastError in SyncError.transient,
         )
     }
 }

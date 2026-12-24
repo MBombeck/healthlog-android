@@ -15,6 +15,9 @@ class FakeHealthSync : HealthSync {
     var offered: Set<String>? = setOf("steps", "weight")
     var hasSyncApp = false
 
+    /** The server has taken the key away, and the phone learns it with its next question. */
+    var takesKeyAway = false
+
     override fun readiness() = readiness
     override fun storePages(): List<Intent> = listOf(Intent("store"))
     override suspend fun isConnected(ownerID: String?): Boolean = owner != null && owner == ownerID
@@ -27,6 +30,11 @@ class FakeHealthSync : HealthSync {
 
     override suspend fun permissions(includingCycle: Boolean): Set<String>? {
         calls += "permissions cycle=$includingCycle"
+        if (takesKeyAway) {
+            takesKeyAway = false
+            owner = null
+            return null
+        }
         return offered
     }
 
@@ -37,6 +45,7 @@ class FakeHealthSync : HealthSync {
 
     override suspend fun grantedPermissions(): Set<String> = emptySet()
     override fun readsAnything(granted: Set<String>): Boolean = granted.any { it in offered.orEmpty() }
+    override fun readsInBackground(granted: Set<String>): Boolean = "background" in granted
     override fun settingsPage() = Intent("settings")
 
     override suspend fun begin(includingCycle: Boolean) {

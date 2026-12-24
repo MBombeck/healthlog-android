@@ -40,7 +40,7 @@ import dev.healthlog.android.util.Task
 
 /**
  * Says what notifications are for before the system asks, as a sheet. Whoever
- * said "Later" in the setup sees it with the first medication that reminds:
+ * said "Later" in the setup sees it with the next medication that reminds:
  * then there is a reason to agree.
  */
 @Composable
@@ -125,7 +125,10 @@ internal fun NotificationsPermissionStep(permissions: OnboardingPermissions, onN
                 size = HLButton.Size.large, isLoading = permission.isRequesting, action = ::request,
             )
         }
-        HLLinkButton(localizedString("Later"), Modifier.testTag("onboarding.notifications.skip"), action = onSkip)
+        HLLinkButton(localizedString("Later"), Modifier.testTag("onboarding.notifications.skip")) {
+            permissions.skipNotifications()
+            onSkip()
+        }
     }
 }
 

@@ -16,10 +16,14 @@ import dev.healthlog.android.repositories.OutboxStore
 import dev.healthlog.android.repositories.PlainOutboxPayloads
 import dev.healthlog.android.services.AIConsentStore
 import dev.healthlog.android.services.FakeHealthSync
+import dev.healthlog.android.services.HealthSync
+import dev.healthlog.android.services.HealthSyncProgress
 import dev.healthlog.android.services.InMemoryKeychain
+import dev.healthlog.android.services.ServerVersionInfo
 import dev.healthlog.android.testing.guards.assertClearsEverything
 import dev.healthlog.android.util.HLError
 import dev.healthlog.android.util.InMemoryUserDefaults
+import dev.healthlog.android.util.KnownServerVersion
 import java.util.concurrent.Executors
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -31,6 +35,8 @@ import kotlinx.coroutines.test.setMain
 import kotlinx.coroutines.withContext
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -153,15 +159,7 @@ class SetupLogoutClearTest {
             }
         }
         val phone = FakeHealthSync()
-        val container = AppContainer(
-            environment = environment(server),
-            keychain = dev.healthlog.android.keychain(server),
-            defaults = InMemoryUserDefaults(),
-            networkPathMonitor = { it(true) },
-            openOutboxStore = { OutboxStore.makeInMemory(context, PlainOutboxPayloads()) },
-            openCache = { SWRCache.makeInMemory(context) },
-            webAuthenticationDriver = null,
-        )
+        val container = container()
         container.connectHealthSync(phone)
         phone.owner = "hermetic-user"
         container.performFullLocalLogout(LogoutReason.userInitiated)
@@ -172,5 +170,43 @@ class SetupLogoutClearTest {
         container.performFullLocalLogout(LogoutReason.switchServer)
         container.performFullLocalLogout(LogoutReason.accountDeleted)
         assertEquals(listOf("pause", "disconnect tellsServer=true", "pause", "disconnect tellsServer=false"), phone.calls)
+    }
+
+    private fun container() = AppContainer(
+        environment = environment(server),
+        keychain = dev.healthlog.android.keychain(server),
+        defaults = InMemoryUserDefaults(),
+        networkPathMonitor = { it(true) },
+        openOutboxStore = { OutboxStore.makeInMemory(context, PlainOutboxPayloads()) },
+        openCache = { SWRCache.makeInMemory(context) },
+        webAuthenticationDriver = null,
+    )
+
+    /** Up to 1.50 the page of the server shows the code only as a picture, and no phone can scan its own screen. */
+    @Test
+    fun `the setup and the start page offer Health Connect only where the way comes back`() {
+        val container = container()
+        assertFalse("a phone without it", container.onboardingIncludesHealthKitStep)
+        container.connectHealthSync(FakeHealthSync())
+        assertTrue("nothing is known of the server yet", container.onboardingIncludesHealthKitStep)
+        for (features in listOf(emptyList(), listOf(HealthSync.serverFeature), listOf(HealthSync.connectFeature))) {
+            KnownServerVersion.record(ServerVersionInfo("1.50.2", features = features), container.defaults)
+            assertFalse("$features", container.onboardingIncludesHealthKitStep)
+            assertFalse("$features", container.showsHealthConnectBanner(isConnected = false))
+        }
+        KnownServerVersion.record(ServerVersionInfo("1.51.0", features = listOf(HealthSync.serverFeature, HealthSync.connectFeature)), container.defaults)
+        assertTrue(container.onboardingIncludesHealthKitStep)
+        assertTrue(container.showsHealthConnectBanner(isConnected = false))
+    }
+
+    @Test
+    fun `declined is who was asked and allowed nothing`() {
+        val container = container()
+        val paired = HealthSyncProgress(isPaired = true)
+        assertFalse("closed between the browser and the dialog", container.hasDeclinedHealthData(paired))
+        HKReadiness.markAuthorizationRequested(container.ownerIDProvider(), container.defaults)
+        assertTrue(container.hasDeclinedHealthData(paired))
+        assertFalse(container.hasDeclinedHealthData(HealthSyncProgress(isConnected = true)))
+        assertFalse("without a key the browser comes first", container.hasDeclinedHealthData(HealthSyncProgress()))
     }
 }

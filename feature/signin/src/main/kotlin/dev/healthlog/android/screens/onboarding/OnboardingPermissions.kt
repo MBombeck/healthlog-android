@@ -24,6 +24,9 @@ interface OnboardingPermissions {
     suspend fun requestNotifications(): Boolean
     fun openNotificationSettings()
 
+    /** "Later" on the page of the notifications. Not asked again by itself, only with a reminder that is new. */
+    fun skipNotifications()
+
     /** Whether a reminder needs a second right to be on time, and nobody was asked for it yet. */
     val owesOnTime: Boolean
     fun requestOnTime()

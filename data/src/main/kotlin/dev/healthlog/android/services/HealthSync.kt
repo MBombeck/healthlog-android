@@ -29,7 +29,7 @@ interface HealthSync {
         /** The person closed the browser. Nothing changed. */
         cancelled,
 
-        /** The server is older than 1.50 or has the sync switched off. */
+        /** The server takes no health data from a phone, or has no link on its page that a phone could tap. */
         notSupported,
         failed,
     }
@@ -39,13 +39,13 @@ interface HealthSync {
     /** Where Health Connect is installed or updated, the best way first. */
     fun storePages(): List<Intent>
 
-    /** Whether this phone has its own key to the server for [ownerID]. */
+    /** Whether this phone has its own key to the server for [ownerID], and the server still takes it. */
     suspend fun isConnected(ownerID: String?): Boolean
 
     /** Gets that key: over the server's own page in the browser, which knows who is signed in there. */
     suspend fun connect(ownerID: String): Connection
 
-    /** What Health Connect is asked for: what this server takes and this phone has. Null when the server does not say. */
+    /** What Health Connect is asked for: what this server takes and this phone has. Null when the server does not say; when it no longer takes the key, [isConnected] says so from then on. */
     suspend fun permissions(includingCycle: Boolean): Set<String>?
 
     /** The one dialog of Health Connect. Answers what is allowed now. */
@@ -56,6 +56,9 @@ interface HealthSync {
 
     /** Whether one kind of value among [granted] can be read. */
     fun readsAnything(granted: Set<String>): Boolean
+
+    /** Whether [granted] lets the hourly run read, while the app is closed. */
+    fun readsInBackground(granted: Set<String>): Boolean
 
     /** Where Health Connect itself is asked, once its dialog no longer comes up. */
     fun settingsPage(): Intent
@@ -146,12 +149,19 @@ interface HealthSync {
     companion object {
         /** In the `features` of `GET /api/version` of a server that takes health data from a phone. */
         const val serverFeature = "health-connect.sync"
+
+        /** The page of the server where a phone is connected has a link to tap. Before that it shows the code only as a picture, and no phone can scan its own screen. */
+        const val connectFeature = "health-connect.pair-link"
     }
 }
 
 /** Where the sync stands. */
 data class HealthSyncProgress(
+    /** The server knows this phone, and the person has allowed something in Health Connect. */
     val isConnected: Boolean = false,
+
+    /** The server knows this phone. Without [isConnected] nobody has answered Health Connect yet, or the answer was no. */
+    val isPaired: Boolean = isConnected,
     val isRunning: Boolean = false,
     /** The history is still being read for the first time. */
     val isFirstImport: Boolean = false,
@@ -160,7 +170,13 @@ data class HealthSyncProgress(
     val total: Int = 0,
     val lastSuccessAt: Instant? = null,
     val problem: Problem? = null,
+    /** The last run did not get through. The next one tries again by itself. */
+    val isHeldUp: Boolean = false,
 ) {
+    /** The way back leads over the page of the server: there is no key yet, or the server no longer takes it. */
+    val needsBrowser: Boolean
+        get() = !isPaired || problem == Problem.disconnected
+
     /** What only the person can settle. Everything else the sync gets past by itself. */
     enum class Problem {
         /** The key of this phone is gone: taken away on the server, or lost with a restored backup. */

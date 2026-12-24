@@ -25,7 +25,9 @@ class HealthAccessRequestTest {
     private val sync = FakeHealthSync()
     private val defaults = InMemoryUserDefaults()
 
-    private inner class Phone(var grants: Set<String> = setOf("steps"), private val removes: Boolean = true) : HealthAccessPhone {
+    private inner class Phone(var grants: Set<String> = setOf("steps"), private val removes: Boolean = true, private val onFront: () -> Unit = {}) : HealthAccessPhone {
+        override suspend fun front() = onFront()
+
         override fun open(pages: List<Intent>) {
             sync.calls += "open ${pages.first().action}"
         }
@@ -60,6 +62,29 @@ class HealthAccessRequestTest {
         sync.owner = "user-a"
         assertEquals(Answer.granted, run())
         assertEquals(listOf("permissions cycle=false", "ask [steps, weight]", "begin"), sync.calls)
+    }
+
+    @Test
+    fun `a phone the server took off its list gets a new key`() {
+        sync.owner = "user-a"
+        sync.takesKeyAway = true
+        assertEquals(Answer.granted, run())
+        assertEquals(listOf("permissions cycle=false", "connect user-a", "permissions cycle=false", "ask [steps, weight]", "begin"), sync.calls)
+        // The browser opens once. Whoever closes it is not sent there again.
+        sync.calls.clear()
+        sync.takesKeyAway = true
+        sync.connection = HealthSync.Connection.cancelled
+        assertEquals(Answer.failed, run())
+        assertEquals(listOf("permissions cycle=false", "connect user-a"), sync.calls)
+    }
+
+    @Test
+    fun `whoever signs out while the app is locked is asked nothing`() {
+        var signedIn = true
+        val phone = Phone(onFront = { signedIn = false })
+        assertEquals(Answer.failed, runBlocking { HealthAccessRequest(sync, phone, defaults).run("user-a", HealthKitBackfillWindow.allTime, includingCycle = false, isCurrent = { signedIn }) })
+        assertFalse(sync.calls.any { it.startsWith("ask") || it == "begin" })
+        assertFalse("nobody answered", HKReadiness.hasEverRequestedAuthorization("user-a", defaults))
     }
 
     @Test

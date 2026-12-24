@@ -132,13 +132,15 @@ fun FirstLoginSyncBanner(syncState: SyncStateStore, health: HealthSyncProgress, 
             }
         },
         label = "first sync",
-    ) { shown ->
-        when (shown) {
-            FirstLoginSyncBanner.Phase.pending, FirstLoginSyncBanner.Phase.finished -> Unit
-            FirstLoginSyncBanner.Phase.visible -> HLSyncBanner(FirstLoginSyncBanner.text(reading), Modifier.testTag("sync.firstLogin.banner"), showsSpinner = true)
-            FirstLoginSyncBanner.Phase.done -> HLSyncBanner(localizedString("sync.banner.done"), Modifier.testTag("sync.firstLogin.done"), symbol = "checkmark.circle.fill")
-        }
-    }
+    ) { shown -> shown.Banner(reading) }
+}
+
+/** What stands above the bar in this phase. */
+@Composable
+internal fun FirstLoginSyncBanner.Phase.Banner(reading: FirstLoginSyncBanner.Reading) = when (this) {
+    FirstLoginSyncBanner.Phase.pending, FirstLoginSyncBanner.Phase.finished -> Unit
+    FirstLoginSyncBanner.Phase.visible -> HLSyncBanner(FirstLoginSyncBanner.text(reading), Modifier.testTag("sync.firstLogin.banner"), showsSpinner = true)
+    FirstLoginSyncBanner.Phase.done -> HLSyncBanner(localizedString("sync.banner.done"), Modifier.testTag("sync.firstLogin.done"), symbol = "checkmark.circle.fill")
 }
 
 // omitted: dashboardStore: the start page is not in this app yet, so the first contact with the server is what ends the wait

@@ -1,10 +1,12 @@
 package dev.healthlog.android.screens.onboarding
 
 import dev.healthlog.android.models.HealthKitBackfillWindow
+import kotlinx.coroutines.awaitCancellation
 
 /** Answers in the place of the system. */
 class FakeOnboardingPermissions(
-    private val health: OnboardingPermissionOutcome = OnboardingPermissionOutcome.granted,
+    /** Null: the person is still in the browser. */
+    private val health: OnboardingPermissionOutcome? = OnboardingPermissionOutcome.granted,
     private val detours: Set<OnboardingPermissions.HealthDetour> = emptySet(),
     private val notifications: Boolean = true,
     override val owesOnTime: Boolean = false,
@@ -14,7 +16,7 @@ class FakeOnboardingPermissions(
 
     override suspend fun connectHealth(window: HealthKitBackfillWindow): OnboardingPermissionOutcome {
         asked += "health ${window.rawValue}"
-        return health
+        return health ?: awaitCancellation()
     }
 
     override suspend fun healthDetours() = detours
@@ -26,6 +28,10 @@ class FakeOnboardingPermissions(
 
     override fun openNotificationSettings() {
         asked += "settings"
+    }
+
+    override fun skipNotifications() {
+        asked += "notifications later"
     }
 
     override fun requestOnTime() {

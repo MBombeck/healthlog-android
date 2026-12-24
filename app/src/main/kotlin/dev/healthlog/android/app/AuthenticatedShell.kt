@@ -61,8 +61,6 @@ import dev.healthlog.android.screens.medications.MedicationsDestinations
 import dev.healthlog.android.screens.medications.MedicationsScreen
 import dev.healthlog.android.screens.medications.QuickMarkQueuedBanner
 import dev.healthlog.android.screens.notifications.ReminderAccessNotice
-import dev.healthlog.android.screens.onboarding.OnboardingPermissionOutcome
-import dev.healthlog.android.screens.onboarding.OnboardingPermissions
 import dev.healthlog.android.screens.onboarding.SetupCardHost
 import dev.healthlog.android.screens.onboarding.SetupCardReads
 import dev.healthlog.android.screens.onboarding.SetupTaskRoute
@@ -79,12 +77,12 @@ import dev.healthlog.android.services.isAtLeast
 import dev.healthlog.android.stores.AppContainer
 import dev.healthlog.android.stores.AppRouter
 import dev.healthlog.android.stores.AppRouter.TabIdentifier
-import dev.healthlog.android.stores.HKReadiness
 import dev.healthlog.android.stores.MedicationDetailRoute
 import dev.healthlog.android.stores.MedicationsStore
 import dev.healthlog.android.stores.SettingsRoute
 import dev.healthlog.android.stores.UndoCoordinator
-import dev.healthlog.android.stores.healthBackfillWindow
+import dev.healthlog.android.stores.dismissHealthConnectBanner
+import dev.healthlog.android.stores.hasDeclinedHealthData
 import dev.healthlog.android.stores.openSettings
 import dev.healthlog.android.stores.showsHealthConnectBanner
 import dev.healthlog.android.util.HLClock
@@ -168,7 +166,7 @@ private class AuthenticatedShellState(private val container: AppContainer) {
 
 /** The app behind the sign-in: five tabs, each with a stack of its own, and what lies over all of them. */
 @Composable
-fun AuthenticatedShell(container: AppContainer) {
+internal fun AuthenticatedShell(container: AppContainer, permissions: PhoneOnboardingPermissions = rememberOnboardingPermissions(container)) {
     val shell = remember(container) { AuthenticatedShellState(container) }
     val medicationsTab = container.moduleGate.isEnabled(ModuleKey.medications)
     val tabs = AuthenticatedShell.tabs(medicationsTab)
@@ -177,7 +175,7 @@ fun AuthenticatedShell(container: AppContainer) {
     HLGlassScope {
         Column(Modifier.fillMaxSize()) {
             Box(Modifier.weight(1f).fillMaxWidth()) {
-                Box(Modifier.fillMaxSize().hlGlassSource()) { Tabs(shell, container, tabs, selection) }
+                Box(Modifier.fillMaxSize().hlGlassSource()) { Tabs(shell, container, permissions, tabs, selection) }
                 // Over the pages, and what they show is blurred behind it.
                 ReachabilityBanner(container.backendAvailability.isOnline, Modifier.align(Alignment.TopCenter).statusBarsPadding())
                 QueuedNotice(shell.quickIntakeQueuedAt != null, Modifier.align(Alignment.TopCenter))
@@ -187,7 +185,6 @@ fun AuthenticatedShell(container: AppContainer) {
             FirstLoginSyncBanner(container.syncStateStore, healthProgress ?: HealthSyncProgress(), container.defaults)
         }
     }
-    SetupCardReads(container)
     CapturePicker(shell, container)
     // Not over the picker or a form: whoever is entering something is not asked in the middle of it.
     if (!shell.showCapturePicker && !shell.showIntakeForm) ReminderPermissionFlow(container)
@@ -195,8 +192,13 @@ fun AuthenticatedShell(container: AppContainer) {
 }
 
 @Composable
-private fun Tabs(shell: AuthenticatedShellState, container: AppContainer, tabs: List<AuthenticatedShell.TabDescriptor>, selection: TabIdentifier) = TabView(
-
+private fun Tabs(
+    shell: AuthenticatedShellState,
+    container: AppContainer,
+    permissions: PhoneOnboardingPermissions,
+    tabs: List<AuthenticatedShell.TabDescriptor>,
+    selection: TabIdentifier,
+) = TabView(
     tabs.map { tab ->
         val title = localizedString(tab.titleKey)
         // "Log" says what it does.
@@ -206,7 +208,7 @@ private fun Tabs(shell: AuthenticatedShellState, container: AppContainer, tabs: 
     onSelect = { shell.select(it, displayed = selection) },
 ) {
     CompositionLocalProvider(LocalScrollsToTop provides shell.scrollsToTop) {
-        TabPages(TabIdentifier.entries, selection) { tab -> TabContent(tab, container, onCapture = { shell.showCapturePicker = true }) }
+        TabPages(TabIdentifier.entries, selection) { tab -> TabContent(tab, container, permissions, onCapture = { shell.showCapturePicker = true }) }
     }
     UndoSlot(container.undoCoordinator)
 }
@@ -241,13 +243,13 @@ private fun AlreadyTakenNotice(already: MedicationAlreadyTaken?, modifier: Modif
 }
 
 @Composable
-private fun TabContent(tab: TabIdentifier, container: AppContainer, onCapture: () -> Unit) {
+private fun TabContent(tab: TabIdentifier, container: AppContainer, permissions: PhoneOnboardingPermissions, onCapture: () -> Unit) {
     val router = container.appRouter
     val server = container.configuredServer
     val none: @Composable (Any) -> Unit = { error("no page for $it") }
     when (tab) {
         TabIdentifier.home, TabIdentifier.measure ->
-            NavigationStack(router.homePath, root = { WebAreaScreen(localizedString("Home"), "house", WebArea.home, server, cards = { HomeNotices(container, onCapture) }) }, destination = none)
+            NavigationStack(router.homePath, root = { WebAreaScreen(localizedString("Home"), "house", WebArea.home, server, cards = { HomeNotices(container, permissions, onCapture) }) }, destination = none)
         TabIdentifier.meds ->
             NavigationStack(router.medsPath, root = { MedicationsScreen(container, notice = { ReminderAccessNotice(container) }) }, destination = { MedicationsDestinations(it, container) })
         TabIdentifier.insights ->
@@ -269,7 +271,7 @@ private fun TabContent(tab: TabIdentifier, container: AppContainer, onCapture: (
             destination = {
                 when (it) {
                     SettingsRoute.serverAccessHeaders -> ServerAccessHeadersScreen(container, LocalDismiss.current)
-                    SettingsRoute.appleHealthDetail -> HealthConnectPage(container)
+                    SettingsRoute.appleHealthDetail -> HealthConnectPage(container, permissions)
                     else -> HlMoreDestinations(it, container)
                 }
             },
@@ -279,20 +281,17 @@ private fun TabContent(tab: TabIdentifier, container: AppContainer, onCapture: (
 
 /** From the integrations. Its questions go to the phone the way the setup puts them. */
 @Composable
-private fun HealthConnectPage(container: AppContainer) {
+private fun HealthConnectPage(container: AppContainer, permissions: PhoneOnboardingPermissions) {
     val sync = container.healthSync ?: return
-    val permissions = rememberOnboardingPermissions(container)
-    AppleHealthIntegrationDetailScreen(
-        sync,
-        onConnect = { permissions.connectHealth(container.healthBackfillWindow) == OnboardingPermissionOutcome.granted },
-        onBack = LocalDismiss.current,
-    )
+    val connection = permissions.connection
+    AppleHealthIntegrationDetailScreen(sync, connection.isRequesting, hasFailed = connection.needsAnAnswer, onConnect = { permissions.reconnectHealth() }, onBack = LocalDismiss.current)
 }
 
 /** What stands above the start page of iOS and is here before it: the way to Health Connect for whoever put it off, the setup that is not done, and what keeps the health data from coming. */
 @Composable
-private fun HomeNotices(container: AppContainer, onCapture: () -> Unit) {
-    val permissions = rememberOnboardingPermissions(container)
+private fun HomeNotices(container: AppContainer, permissions: PhoneOnboardingPermissions, onCapture: () -> Unit) {
+    // Hangs on this page and not on the shell: whoever comes back from a row finds it settled.
+    SetupCardReads(container)
     val openURL = LocalUriHandler.current
     val router = container.appRouter
     val server = container.configuredServer
@@ -320,22 +319,19 @@ private fun HomeNotices(container: AppContainer, onCapture: () -> Unit) {
 
 /** Only once it is known that nothing is connected, and not beside a notice that says what is wrong. */
 @Composable
-private fun ConnectBanner(container: AppContainer, permissions: OnboardingPermissions, progress: HealthSyncProgress?) {
-    var isRequesting by remember { mutableStateOf(false) }
+private fun ConnectBanner(container: AppContainer, permissions: PhoneOnboardingPermissions, progress: HealthSyncProgress?) {
+    val connection = permissions.connection
     var isDismissed by remember { mutableStateOf(false) }
     val isShown = progress != null && progress.problem == null && !isDismissed && container.showsHealthConnectBanner(isConnected = progress.isConnected)
+    val isDeclined = progress != null && container.hasDeclinedHealthData(progress)
     HealthKitConnectBanner(
         // The connection is there before the last question is answered. The card waits for that.
-        isShown || isRequesting, isRequesting,
-        onConnect = {
-            isRequesting = true
-            Task {
-                permissions.connectHealth(container.healthBackfillWindow)
-                isRequesting = false
-            }
-        },
+        isShown || progress?.problem == null && connection.isRequesting, connection.isRequesting,
+        isDeclined = isDeclined,
+        hasFailed = connection.needsAnAnswer,
+        onConnect = { Task { permissions.reconnectHealth(inSettings = isDeclined) } },
         onDismiss = {
-            HKReadiness.dismissBanner(container.ownerIDProvider(), container.defaults)
+            container.dismissHealthConnectBanner()
             isDismissed = true
         },
     )

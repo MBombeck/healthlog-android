@@ -267,6 +267,13 @@
       "ko": "HealthLog가 Health Connect의 데이터를 읽을 수 없어요. 탭해서 연결해 주세요.",
       "nl": "HealthLog kan je gegevens in Health Connect niet lezen. Tik om te verbinden."
     },
+    "You declined Apple Health. Tap to allow it in iPhone Settings.": {
+      "en": "You declined Health Connect. Tap to allow it in Settings.",
+      "de": "Du hast Health Connect abgelehnt. Tippe, um es in den Einstellungen freizugeben.",
+      "es": "Rechazaste Health Connect. Toca para permitirlo en Ajustes.",
+      "ko": "Health Connect 접근을 거부했어요. 탭해서 설정에서 허용하세요.",
+      "nl": "Je hebt Health Connect geweigerd. Tik om het toe te staan in de instellingen."
+    },
     "Read and write access to vitals": {
       "en": "Read access to vitals",
       "de": "Lesezugriff auf Vitalwerte",

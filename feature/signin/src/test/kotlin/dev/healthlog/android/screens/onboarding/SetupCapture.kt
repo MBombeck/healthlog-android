@@ -115,6 +115,19 @@ class SetupCapture(variant: CaptureVariant) : ScreenCapture(variant) {
         assertTrue(screen.elements.any { it.id == "onboarding.healthKit.detours" })
     }
 
+    /** While the person is in the browser the button turns, and a second tap asks nothing. */
+    @Test
+    fun healthConnectUnderWay() {
+        val permissions = FakeOnboardingPermissions(health = null)
+        val container = container()
+        capture("onboarding-health-connect-laeuft", before = {
+            waitForTheOrder(of = container)
+            onNodeWithTag("onboarding.healthKit.connect").performClick()
+            waitUntil(10_000) { permissions.asked.isNotEmpty() }
+        }) { Step { HealthKitPermissionStep(container, permissions, onNext = {}, onSkip = {}) } }
+        assertEquals(listOf("health allTime"), permissions.asked)
+    }
+
     @Test
     fun healthConnectWindow() {
         val container = container()
@@ -153,6 +166,24 @@ class SetupCapture(variant: CaptureVariant) : ScreenCapture(variant) {
             waitFor("onboarding.notifications.openSettings")
         }) { Step { NotificationsPermissionStep(FakeOnboardingPermissions(notifications = false), onNext = {}, onSkip = {}) } }
         assertTrue(screen.elements.any { it.id == "onboarding.notifications.denied" } && screen.elements.any { it.id == "onboarding.notifications.continue" })
+    }
+
+    /** Whoever says "Later" is not asked again right after the setup. */
+    @Test
+    fun `later is written down on both pages`() {
+        var later = 0
+        val permissions = FakeOnboardingPermissions(owesOnTime = true)
+        drive({ Step { NotificationsPermissionStep(permissions, onNext = { later += 1 }, onSkip = { later += 1 }) } }) {
+            onNodeWithTag("onboarding.notifications.skip").performClick()
+            waitForIdle()
+            assertEquals(listOf("notifications later"), permissions.asked)
+            onNodeWithTag("onboarding.notifications.allow").performClick()
+            waitFor("onboarding.onTime.skip")
+            onNodeWithTag("onboarding.onTime.skip").performClick()
+            waitForIdle()
+        }
+        assertEquals(listOf("notifications later", "notifications", "onTime later"), permissions.asked)
+        assertEquals(2, later)
     }
 
     /** The second right of Android follows at once, on the same step. */
@@ -205,6 +236,17 @@ class SetupCapture(variant: CaptureVariant) : ScreenCapture(variant) {
             waitFor("onboarding.anamnesis.partialFailure")
         }) { Step { AnamnesisStep(remember { container() }, onNext = {}, onSkip = {}) } }
         assertTrue(screen.elements.any { it.id == "onboarding.anamnesis.partialFailure" })
+    }
+
+    /** Four lines, then the text scrolls inside: the next card and the buttons stay where they are. */
+    @Test
+    fun anamnesisLongText() {
+        val screen = capture("onboarding-anamnesis-lang", before = {
+            waitForTheFields()
+            onNodeWithTag("onboarding.anamnesis.goals").performTextReplacement(List(9) { "Zeile ${it + 1}" }.joinToString("\n"))
+        }) { Step { AnamnesisStep(remember { container() }, onNext = {}, onSkip = {}) } }
+        val goals = screen.elements.single { it.id == "onboarding.anamnesis.goals" }.frame.height
+        assertTrue("$goals", goals in 60.0..(4 * 24.0 * screen.fontScale))
     }
 
     @Test
@@ -278,6 +320,12 @@ class SetupCapture(variant: CaptureVariant) : ScreenCapture(variant) {
         capture("setup-profile") { Flow(model) }
     }
 
+    /** Before the first page is known. */
+    @Test
+    fun flowWithoutAPage() {
+        capture("setup-laden") { Flow(SetupFlowModel(Transport(SetupLedger()), includesHealthKit = true)) }
+    }
+
     @Test
     fun answerRefused() {
         val model = flow("profile", refuses = true)
@@ -320,6 +368,16 @@ class SetupCapture(variant: CaptureVariant) : ScreenCapture(variant) {
             WebAreaScreen(localizedString("Home"), "house", WebArea.home, remember { container() }.configuredServer, cards = { SetupCard(rows, onOpen = {}, onHide = {}) })
         }
         assertTrue(screen.elements.single { it.id == "webArea.open" }.frame.height >= 44)
+    }
+
+    /** With the settled rows unfolded, and with the word that hiding it did not work. */
+    @Test
+    fun cardUnfolded() {
+        val screen = capture("setup-card-unfolded", before = { onNodeWithTag("setup.card.toggleDone").performScrollTo().performClick() }) {
+            HLPage { SetupCard(rows, hideFailure = SetupStore.DismissFailure.failed, onOpen = {}, onHide = {}) }
+        }
+        assertEquals("every row stands there", rows.size, screen.elements.count { it.id.orEmpty().startsWith("setup.card.task.") })
+        assertTrue(screen.elements.any { it.id == "setup.card.hideFailure" })
     }
 
     @Test

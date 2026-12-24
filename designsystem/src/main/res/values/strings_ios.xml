@@ -1666,7 +1666,7 @@
     <string name="t_yoga_b49d">Yoga</string>
     <string name="t_you_can_disable_transmission_at_any_time_f48e">You can disable transmission at any time in Settings &gt; Assistant.</string>
     <string name="t_you_can_remove_your_key_at_any_time_in_s_e1a4">You can remove your key at any time in Settings &gt; Assistant.</string>
-    <string name="t_you_declined_apple_health_tap_to_allow_i_c1d0">You declined Apple Health. Tap to allow it in Settings.</string>
+    <string name="t_you_declined_apple_health_tap_to_allow_i_c1d0">You declined Health Connect. Tap to allow it in Settings.</string>
     <string name="t_you_have_no_doses_scheduled_for_today_60e4">You have no doses scheduled for today.</string>
     <string name="t_you_have_turned_off_these_notifications_cf6c">You have turned off these notifications</string>
     <string name="t_you_need_to_be_signed_in_if_you_re_signe_1b3c">You need to be signed in. If you’re signed out, Siri will ask you to open HealthLog first.</string>

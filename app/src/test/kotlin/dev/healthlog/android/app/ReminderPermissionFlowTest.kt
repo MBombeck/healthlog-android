@@ -40,6 +40,28 @@ class ReminderPermissionFlowTest {
         assertNull("the system does not ask any more, so neither does the app", step(asks = false))
     }
 
+    @Test
+    fun `a later in the setup is not asked again for what was there already`() {
+        val defaults = InMemoryUserDefaults()
+        fun hasReason(reminding: Int, hasLoaded: Boolean = true) = ReminderPermissionFlow.hasReason(reminding, hasLoaded, defaults)
+        assertTrue("nobody said later: the first one is the reason", hasReason(1))
+        ReminderPermissionFlow.later(defaults)
+        assertFalse("the list is not there yet", hasReason(0, hasLoaded = false))
+        assertFalse("two came with the account", hasReason(2))
+        assertFalse("and stay no reason after the next start", hasReason(2))
+        assertTrue("a third one is", hasReason(3))
+        assertFalse("one went", hasReason(1))
+        assertTrue(hasReason(2))
+    }
+
+    @Test
+    fun `a later without any medication is asked again with the first`() {
+        val defaults = InMemoryUserDefaults()
+        ReminderPermissionFlow.later(defaults)
+        assertFalse(ReminderPermissionFlow.hasReason(0, hasLoaded = true, defaults))
+        assertTrue(ReminderPermissionFlow.hasReason(1, hasLoaded = true, defaults))
+    }
+
     /** The merged manifest is looked at in reminders.yml; here only that the line which takes it out is still there. */
     @Test
     fun `the build for Google Play does not ask for the exemption from the battery saving`() {

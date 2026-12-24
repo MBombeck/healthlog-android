@@ -13,17 +13,18 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.lifecycle.compose.LifecycleResumeEffect
+import dev.healthlog.android.designsystem.Font
 import dev.healthlog.android.designsystem.HLButton
 import dev.healthlog.android.designsystem.HLCard
+import dev.healthlog.android.designsystem.HLColor
 import dev.healthlog.android.designsystem.HLIconTextRow
 import dev.healthlog.android.designsystem.HLLinkButton
 import dev.healthlog.android.designsystem.HLSpace
+import dev.healthlog.android.designsystem.Text
 import dev.healthlog.android.designsystem.localizedString
-import dev.healthlog.android.screens.onboarding.OnboardingPermissions
 import dev.healthlog.android.services.HealthSync
 import dev.healthlog.android.services.HealthSyncProgress
 import dev.healthlog.android.stores.AppContainer
-import dev.healthlog.android.stores.healthBackfillWindow
 import dev.healthlog.android.util.Task
 
 /**
@@ -32,7 +33,7 @@ import dev.healthlog.android.util.Task
  * counterpart, there the system decides when an app may run.
  */
 @Composable
-fun HealthSyncNotice(container: AppContainer, permissions: OnboardingPermissions, progress: HealthSyncProgress) {
+internal fun HealthSyncNotice(container: AppContainer, permissions: PhoneOnboardingPermissions, progress: HealthSyncProgress) {
     val sync = container.healthSync ?: return
     val context = LocalContext.current
     var obstacle by remember { mutableStateOf<HealthSync.Obstacle?>(null) }
@@ -45,14 +46,8 @@ fun HealthSyncNotice(container: AppContainer, permissions: OnboardingPermissions
     LaunchedEffect(sync, reads, progress) { obstacle = if (progress.isConnected && progress.problem == null) sync.obstacle() else null }
     val problem = progress.problem
     if (problem != null) {
-        var isWorking by remember { mutableStateOf(false) }
-        HealthSyncProblemCard(problem, isWorking) {
-            isWorking = true
-            Task {
-                permissions.connectHealth(container.healthBackfillWindow)
-                isWorking = false
-            }
-        }
+        val connection = permissions.connection
+        HealthSyncProblemCard(problem, connection.isRequesting, hasFailed = connection.needsAnAnswer) { Task { permissions.reconnectHealth() } }
         return
     }
     val shown = obstacle ?: return
@@ -74,10 +69,13 @@ fun HealthSyncNotice(container: AppContainer, permissions: OnboardingPermissions
 }
 
 @Composable
-internal fun HealthSyncProblemCard(problem: HealthSyncProgress.Problem, isWorking: Boolean, onConnect: () -> Unit) = NoticeCard(
+internal fun HealthSyncProblemCard(problem: HealthSyncProgress.Problem, isWorking: Boolean, hasFailed: Boolean = false, onConnect: () -> Unit) = NoticeCard(
     "exclamationmark.triangle.fill", problem.message, "home.healthSync.problem",
 ) {
     if (problem != HealthSyncProgress.Problem.appTooOld) {
+        if (hasFailed) {
+            Text(localizedString("onboarding.permission.healthKit.failed"), Modifier.testTag("home.healthSync.failed"), Font.hlCaption, HLColor.statusBad)
+        }
         HLButton(
             localizedString("Connect to Apple Health"), Modifier.testTag("home.healthSync.connect"),
             variant = HLButton.Variant.secondary, isLoading = isWorking, action = onConnect,

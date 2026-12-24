@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.FirstBaseline
@@ -17,26 +18,32 @@ import kotlin.math.max
 object HLFactRow {
     val labelRole: HLTextRole = HLTextRole.rowTitle
     val valueRole: HLTextRole = HLTextRole.rowValue
+    val detailRole: HLTextRole = HLTextRole.rowSubtitle
 }
 
 /**
  * A label and its value on one line: "Last intake … today, 08:05". Both in the
  * content ink, the value one weight heavier. At the accessibility sizes the
  * value moves under its label. Several rows stand in an [HLFactGroup].
- * [valueTint] is the `.foregroundStyle` a caller gives the value.
+ * [valueTint] is the `.foregroundStyle` a caller gives the value. [detail] is a
+ * quieter second line under the value: the practice of a doctor.
  */
 @Composable
-fun HLFactRow(label: String, value: String, modifier: Modifier = Modifier, valueTint: Color = HLFactRow.valueRole.color) {
+fun HLFactRow(label: String, value: String, modifier: Modifier = Modifier, valueTint: Color = HLFactRow.valueRole.color, detail: String? = null) {
     val merged = modifier.fillMaxWidth().semantics(mergeDescendants = true) {}
     if (LocalDynamicTypeSize.current.isAccessibilitySize) {
         Column(merged, verticalArrangement = Arrangement.spacedBy(HLSpace.xxs)) {
             Text(label, HLFactRow.labelRole)
             Text(value, HLFactRow.valueRole, status = valueTint)
+            if (detail != null) Text(detail, HLFactRow.detailRole)
         }
     } else {
         HLLabelAndValue(merged) {
             Text(label, HLFactRow.labelRole)
-            Text(value, HLFactRow.valueRole, status = valueTint, multilineTextAlignment = TextAlign.End)
+            Column(horizontalAlignment = Alignment.End) {
+                Text(value, HLFactRow.valueRole, status = valueTint, multilineTextAlignment = TextAlign.End)
+                if (detail != null) Text(detail, HLFactRow.detailRole, multilineTextAlignment = TextAlign.End)
+            }
         }
     }
 }

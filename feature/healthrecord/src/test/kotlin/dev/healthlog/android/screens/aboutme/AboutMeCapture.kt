@@ -23,6 +23,8 @@ class AboutMeCapture(variant: CaptureVariant) : HealthRecordCapture(variant) {
             waitForTag("aboutMe.injectionSitesRow")
         }
         assertTrue(screen.elements.any { it.id == "aboutMe.screen" })
+        val histories = screen.elements.mapNotNull { it.id }.filter { it.startsWith("more.row.") }
+        assertEquals("the journal is no answer about oneself", listOf("more.row.allergies", "more.row.family_history"), histories)
     }
 
     @Test

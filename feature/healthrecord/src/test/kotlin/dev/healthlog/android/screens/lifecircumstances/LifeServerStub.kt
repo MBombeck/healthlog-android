@@ -43,6 +43,9 @@ class LifeServerStub(private val world: HealthRecordWorld) {
     /** While true an entry arrives and its answer is lost. */
     var losesAnswers = false
 
+    /** False is a server from before the questionnaire. */
+    var offersAuditC = true
+
     init {
         world.handler = { method, path, body -> synchronized(this) { route(method, path, if (body.isEmpty()) JsonObject(emptyMap()) else Json.parseToJsonElement(body).jsonObject) } }
     }
@@ -144,7 +147,7 @@ class LifeServerStub(private val world: HealthRecordWorld) {
                 key.rawValue, layout.getValue(key), facts = facts.filter { it.kind in kinds }.map(::revision), aiIncluded = layout.getValue(key) in aiIncluded,
             )
         }
-        return LifeCircumstancesFixtures.payload(sections, extra = """{"SHIFT_SCHEDULE":${"SHIFT_SCHEDULE" in aiIncluded}}""", auditC = auditC())
+        return LifeCircumstancesFixtures.payload(sections, extra = """{"SHIFT_SCHEDULE":${"SHIFT_SCHEDULE" in aiIncluded}}""", auditC = if (offersAuditC) auditC() else null)
     }
 
     /** The three facts of one word, every key present. */

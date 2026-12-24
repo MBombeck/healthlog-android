@@ -15,6 +15,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -22,6 +23,7 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
+import dev.healthlog.android.designsystem.DeviceRegion
 import dev.healthlog.android.designsystem.Font
 import dev.healthlog.android.designsystem.HLAdaptiveStack
 import dev.healthlog.android.designsystem.HLButton
@@ -43,6 +45,7 @@ import dev.healthlog.android.designsystem.RoundedRectangle
 import dev.healthlog.android.designsystem.Text
 import dev.healthlog.android.designsystem.fixedWidth
 import dev.healthlog.android.designsystem.localizedString
+import dev.healthlog.android.designsystem.rememberPageStore
 import dev.healthlog.android.medicalsources.MedicalSourceTopic
 import dev.healthlog.android.models.seizures.SeizureAlertThreshold
 import dev.healthlog.android.models.seizures.SeizureDateFormat
@@ -93,10 +96,17 @@ private fun everySecond(runs: Boolean): Instant {
     return now
 }
 
+/** Of the country the phone is in. Asked once for each part that shows it, so the panel asks again when it comes up. */
+@Composable
+private fun rememberEmergencyNumber(): String? {
+    val context = LocalContext.current
+    return remember { SeizurePresentation.emergencyNumber(region = DeviceRegion.current(context)) }
+}
+
 /** With the number of the region where it is known. */
 @Composable
 private fun safetyLine(): String =
-    SeizurePresentation.emergencyNumber()?.let { localizedString("seizures.safety.timer %@", it) } ?: localizedString("seizures.safety.timerLocal")
+    rememberEmergencyNumber()?.let { localizedString("seizures.safety.timer %@", it) } ?: localizedString("seizures.safety.timerLocal")
 
 @Composable
 private fun TypeChips(store: SeizuresStore, onManageTypes: () -> Unit) {
@@ -133,7 +143,7 @@ private fun Clock(elapsed: Int, startedAt: Instant?) = Column(Modifier.fillMaxWi
 
 @Composable
 private fun Controls(store: SeizuresStore, runningType: SeizureTypeDTO?) {
-    var isStopping by remember { mutableStateOf(false) }
+    var isStopping by rememberPageStore("seizures.isStopping") { mutableStateOf(false) }
 
     fun stop() = Task {
         isStopping = true
@@ -215,7 +225,7 @@ fun SeizureThresholdPanel(type: SeizureTypeDTO?) = Column(
     } else {
         Text(localizedString("seizures.quick.noPlan"), HLTextRole.prose)
     }
-    val number = SeizurePresentation.emergencyNumber()
+    val number = rememberEmergencyNumber()
     val url = number?.let(SeizurePresentation::callURL)
     if (number != null && url != null) {
         HLButton(

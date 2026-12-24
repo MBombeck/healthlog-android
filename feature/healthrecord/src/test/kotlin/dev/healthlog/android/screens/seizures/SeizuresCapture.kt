@@ -9,6 +9,7 @@ import dev.healthlog.android.screens.waitFor
 import dev.healthlog.android.screens.waitForTag
 import dev.healthlog.android.stores.MoreRoute
 import dev.healthlog.android.testing.capture.CaptureVariant
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /** The diary of seizures with its timer, one seizure, the types and the forms. */
@@ -46,6 +47,39 @@ class SeizuresCapture(variant: CaptureVariant) : HealthRecordCapture(variant) {
             waitForTag("seizures.list.row")
             runOnIdle { world.container.seizuresStore.startTimer(at = MOMENT.minusSeconds(361)) }
             waitForTag("seizures.quick.threshold")
+        }
+    }
+
+    /** The number is that of the country the phone is in, whatever language it speaks. */
+    @Test
+    fun timerAbroad() {
+        val screen = page("seizures-timer-abroad", route, HealthRecordWorld(network = "de")) { world ->
+            waitForTag("seizures.list.row")
+            runOnIdle { world.container.seizuresStore.startTimer(at = MOMENT.minusSeconds(361)) }
+            show("seizures.quick.call")
+        }
+        val call = screen.elements.single { it.id == "seizures.quick.call" }
+        assertTrue("$call", "112" in call.label.orEmpty())
+        assertTrue(screen.texts.none { "911" in it.text || "119" in it.text })
+    }
+
+    @Test
+    fun timerWhereTheCountryIsUnknown() {
+        val screen = page("seizures-timer-nowhere", route, HealthRecordWorld(network = "tv")) { world ->
+            waitForTag("seizures.list.row")
+            runOnIdle { world.container.seizuresStore.startTimer(at = MOMENT.minusSeconds(361)) }
+            show("seizures.quick.callLocal")
+        }
+        assertTrue(screen.elements.none { it.id == "seizures.quick.call" })
+    }
+
+    @Test
+    fun timerRecorded() {
+        page("seizures-recorded", route) { world ->
+            waitForTag("seizures.list.row")
+            runOnIdle { world.container.seizuresStore.startTimer(at = MOMENT.minusSeconds(95)) }
+            tap("seizures.quick.stop")
+            waitForTag("seizures.quick.addDetails")
         }
     }
 
@@ -106,6 +140,17 @@ class SeizuresCapture(variant: CaptureVariant) : HealthRecordCapture(variant) {
             press("seizures.toolbar.more")
             press("seizures.toolbar.types")
             waitForTag("seizures.types.row")
+        }
+    }
+
+    @Test
+    fun typeEdit() {
+        page("seizure-type", route) {
+            waitForTag("seizures.list.row")
+            press("seizures.toolbar.more")
+            press("seizures.toolbar.types")
+            tap("seizures.types.row")
+            waitForTag("hl.sheet.confirm")
         }
     }
 

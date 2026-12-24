@@ -13,7 +13,6 @@ import dev.healthlog.android.models.seizures.SeizureIlaeType
 import dev.healthlog.android.models.seizures.SeizureOnsetPrecision
 import dev.healthlog.android.models.seizures.SeizureRescueDoseDTO
 import dev.healthlog.android.models.seizures.SeizureTypeDTO
-import dev.healthlog.android.util.AppLanguage
 import dev.healthlog.android.util.HLNumberFormat
 import dev.healthlog.android.util.localized
 import dev.healthlog.android.util.swiftInt
@@ -98,8 +97,11 @@ object SeizurePresentation {
         return HLRowDetail.joined(listOf(listOfNotNull(amount, dose.doseUnit).filter { it.isNotEmpty() }.joinToString(" "), dose.route?.label))
     }
 
-    /** The number for a medical emergency where the device is at home, null where this list has none. */
-    fun emergencyNumber(region: String? = AppLanguage.current.formattingLocale.country): String? = region?.let { emergencyNumbers[it.uppercase()] }
+    /**
+     * The number for a medical emergency in the country the phone is in (`DeviceRegion`), never by its language. Null for a
+     * country not in this list, or where the country is not known: a wrong number is worse than none.
+     */
+    fun emergencyNumber(region: String?): String? = region?.let { emergencyNumbers[it.uppercase()] }
 
     /** By region, and only where the number is certain. */
     val emergencyNumbers: Map<String, String> = buildMap {

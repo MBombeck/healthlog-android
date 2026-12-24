@@ -1,5 +1,8 @@
 package dev.healthlog.android.screens
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.junit4.ComposeContentTestRule
 import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithTag
@@ -7,6 +10,7 @@ import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import dev.healthlog.android.designsystem.PushedPage
 import dev.healthlog.android.testing.capture.CaptureVariant
 import dev.healthlog.android.testing.capture.CapturedScreen
 import dev.healthlog.android.testing.capture.ScreenCapture
@@ -30,6 +34,31 @@ abstract class HealthRecordCapture(variant: CaptureVariant) : ScreenCapture(vari
     ): CapturedScreen {
         this.world = world
         return capture(name, before = { before(world) }) { HealthRecordStack(world, route) }
+    }
+
+    /**
+     * The same in a tab. [before] gets a function that puts another tab in front and comes back. Such a run tests what
+     * stays; its picture is that of the page.
+     */
+    protected fun tab(
+        name: String,
+        route: Any,
+        world: HealthRecordWorld = HealthRecordWorld(),
+        before: ComposeContentTestRule.(world: HealthRecordWorld, leaveAndReturn: () -> Unit) -> Unit,
+    ): CapturedScreen {
+        this.world = world
+        var isInFront by mutableStateOf(true)
+        return capture(
+            name,
+            before = {
+                before(world) {
+                    runOnIdle { isInFront = false }
+                    waitForIdle()
+                    runOnIdle { isInFront = true }
+                    waitForIdle()
+                }
+            },
+        ) { HealthRecordTab(world, route, isInFront) }
     }
 }
 
@@ -65,6 +94,13 @@ internal fun ComposeContentTestRule.tap(tag: String) {
 internal fun ComposeContentTestRule.scrollToText(text: String) {
     waitForText(text)
     onAllNodesWithText(text, substring = true).onFirst().performScrollTo()
+    waitForIdle()
+}
+
+/** A page that no row of the record leads to. */
+internal fun ComposeContentTestRule.push(world: HealthRecordWorld, page: PushedPage) {
+    waitForIdle()
+    runOnIdle { world.container.appRouter.morePath.add(page) }
     waitForIdle()
 }
 

@@ -1,11 +1,14 @@
 package dev.healthlog.android.screens
 
+import android.app.Application
+import android.telephony.TelephonyManager
 import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.Composable
 import androidx.test.core.app.ApplicationProvider
 import dev.healthlog.android.cache.SWRCache
 import dev.healthlog.android.designsystem.HLUndoToastSlot
 import dev.healthlog.android.designsystem.NavigationStack
+import dev.healthlog.android.designsystem.TabPages
 import dev.healthlog.android.designsystem.pop
 import dev.healthlog.android.models.ServerFeatureMirror
 import dev.healthlog.android.repositories.OutboxStore
@@ -20,6 +23,7 @@ import dev.healthlog.android.util.KnownServerVersion
 import dev.healthlog.android.util.Task
 import dev.healthlog.android.util.UserDefaults
 import dev.healthlog.android.util.url
+import java.util.Locale
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.CopyOnWriteArrayList
 import java.util.concurrent.CountDownLatch
@@ -31,6 +35,7 @@ import okhttp3.Protocol
 import okhttp3.Response
 import okhttp3.ResponseBody.Companion.toResponseBody
 import okio.Buffer
+import org.robolectric.Shadows.shadowOf
 
 /** The page behind [route] on the stack of the More tab, with the undo at the foot, as the shell puts it together. */
 @Composable
@@ -46,13 +51,22 @@ fun HealthRecordStack(world: HealthRecordWorld, route: Any) = Box {
     HLUndoToastSlot(undo.current, { it.message }, { it.ttl.toInt() }, onUndo = { Task { undo.performUndo() } }, onDismiss = { undo.dismiss() })
 }
 
+/** [HealthRecordStack] as one of two tabs, the way the shell shows it. The other tab is empty. */
+@Composable
+fun HealthRecordTab(world: HealthRecordWorld, route: Any, isInFront: Boolean) = TabPages(listOf(true, false), isInFront) { if (it) HealthRecordStack(world, route) }
+
 /** One request the app sent. */
 data class Asked(val method: String, val path: String, val body: String, val key: String?) {
     override fun toString(): String = "$method $path"
 }
 
 /** A server with an invented health record around Monday, 30 November 2026, 10:41 in Berlin. The real container talks to it; only the wire is cut. */
-class HealthRecordWorld(mode: Mode = Mode.filled, serverVersion: String = "1.51.0") {
+class HealthRecordWorld(
+    mode: Mode = Mode.filled,
+    serverVersion: String = "1.51.0",
+    /** The country of the network the phone is in. */
+    network: String = Locale.getDefault().country,
+) {
     enum class Mode { filled, empty, broken, silent, off }
 
     @Volatile
@@ -309,6 +323,7 @@ class HealthRecordWorld(mode: Mode = Mode.filled, serverVersion: String = "1.51.
 
     init {
         KnownServerVersion.record(ServerVersionInfo(serverVersion), defaults)
+        shadowOf(ApplicationProvider.getApplicationContext<Application>().getSystemService(TelephonyManager::class.java)).setNetworkCountryIso(network.lowercase())
         runBlocking {
             // Without a session the stores ask for nothing.
             container.authStore.bootstrap()

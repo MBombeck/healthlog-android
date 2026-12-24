@@ -43,12 +43,10 @@ class TextWidthVectorTest(private val variant: CaptureVariant) : ScreenCapture(v
             }
             Text("${rows.size} texts")
         }
-        val off = rows.groupBy { Triple(it.size, it.weight, it.digits) }.mapNotNull { (font, texts) ->
-            val share = texts.sumOf { it.width } / texts.sumOf { it.expected } - 1
-            // Eleven values with equal digits are fewer letters to even out.
-            "$font: ${"%.2f".format(share * 100)} %".takeIf { abs(share) > if (font.third) 0.015 else 0.01 }
-        }
-        assertEquals(off.joinToString("\n"), emptyList<String>(), off)
+        val shares = rows.groupBy { Triple(it.size, it.weight, it.digits) }.mapValues { (_, texts) -> texts.sumOf { it.width } / texts.sumOf { it.expected } - 1 }
+        // Eleven values with equal digits are fewer letters to even out.
+        val off = shares.filter { (font, share) -> abs(share) > if (font.third) 0.015 else 0.01 }.keys.toList()
+        assertEquals(shares.entries.joinToString("\n") { (font, share) -> "$font: ${"%.2f".format(share * 100)} %" }, emptyList<Triple<Int, Font.Weight, Boolean>>(), off)
         val single = rows.filter { abs(it.width / it.expected - 1) > 0.05 && abs(it.width - it.expected) > 1.0 }
             .map { "${it.size} ${it.weight} '${it.text}': iOS ${it.expected}, here ${"%.1f".format(it.width)}" }
         assertEquals(single.joinToString("\n"), emptyList<String>(), single)

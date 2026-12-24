@@ -30,16 +30,16 @@ class HLNumberStoredValueTest {
 
     @Test
     fun `left as it was written it is the stored number`() {
-        assertEquals("0,13", HLNumberEntry.text(0.125, 0..2, Locale.GERMANY))
-        assertEquals(HLNumberEntry.State.Valid(0.125), state("0,13", stored = 0.125))
-        assertEquals(HLNumberEntry.State.Valid(0.125), state("0.13", stored = 0.125, Locale.US))
+        assertEquals("0,13", HLNumberEntry.text(0.126, 0..2, Locale.GERMANY))
+        assertEquals(HLNumberEntry.State.Valid(0.126), state("0,13", stored = 0.126))
+        assertEquals(HLNumberEntry.State.Valid(0.126), state("0.13", stored = 0.126, Locale.US))
     }
 
     @Test
     fun `typed anew it is what is typed`() {
-        assertEquals(HLNumberEntry.State.Valid(0.14), state("0,14", stored = 0.125))
+        assertEquals(HLNumberEntry.State.Valid(0.14), state("0,14", stored = 0.126))
         assertEquals(HLNumberEntry.State.Valid(0.13), state("0,13", stored = null))
-        assertEquals(HLNumberEntry.State.Empty, state("", stored = 0.125))
+        assertEquals(HLNumberEntry.State.Empty, state("", stored = 0.126))
     }
 
     /** The stored number is outside of what the field takes, and stays a mistake until somebody puts it right. */

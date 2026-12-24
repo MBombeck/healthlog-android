@@ -84,7 +84,9 @@ fun Modifier.hlFieldPlate(): Modifier = clip(RoundedRectangle(HLRadius.sm)).back
  * more only for a larger text, corners of 5, the text 7 from the side, a line
  * of half a point. A `testTag` stands before it, the frame belongs to the field.
  */
-fun Modifier.hlRoundedBorder(): Modifier = background(RoundedBorderField.fill, RoundedRectangle(5.dp))
+fun Modifier.hlRoundedBorder(): Modifier = semantics(mergeDescendants = true) {}
+    // The frame is the control, for a finger and for TalkBack, not the line of text in it.
+    .background(RoundedBorderField.fill, RoundedRectangle(5.dp))
     .strokeBorder({ RoundedBorderField.line }, 0.5.dp, RoundedRectangle(5.dp))
     .heightIn(min = 34.dp)
     .wrapContentHeight()

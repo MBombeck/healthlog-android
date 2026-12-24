@@ -39,7 +39,7 @@ fun HLInfoButton(content: HLInfoContent, accessibilityIdentifier: String, modifi
         modifier.testTag(accessibilityIdentifier).semantics { contentDescription = spoken },
     ) {
         when (style) {
-            HLInfoButton.Style.toolbar -> Image("info.circle", font = Font.hlBody, foregroundStyle = HLText.primary)
+            HLInfoButton.Style.toolbar -> PageActionSymbol("info.circle")
             HLInfoButton.Style.circle -> HlHeaderCircle { Image("info.circle", font = Font.hlTitle3, foregroundStyle = HLText.secondary) }
         }
     }

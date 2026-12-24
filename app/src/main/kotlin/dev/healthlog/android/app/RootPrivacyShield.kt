@@ -114,3 +114,5 @@ fun HeartMarkView(modifier: Modifier = Modifier) = Image(
 // omitted: PrivacyCoverPolicy, Idiom, Phase, covers: MainActivity marks the window as secret
 // omitted: opaqueSubstrate, colorScheme: the colour of the page is opaque
 // omitted: shotArgument, shotReason, assetName: pictures come from tests here
+// inlined: resolution, shield, t_healthlog_2e40: LockedContent draws the page or the app
+// omitted: Resolution, pad, phone: see PrivacyCoverPolicy

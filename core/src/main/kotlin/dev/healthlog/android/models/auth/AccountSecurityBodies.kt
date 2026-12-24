@@ -147,3 +147,4 @@ data class RecoveryRegenerateResponse(val recoveryCodes: List<String>, val recov
 // inlined: SecurityHTTPHeader, stepUp: services/APIRequest.kt
 // inlined: SecurityStepUp, errorCodePrefix, mfaNotEnrolledCode, isRequired, isMfaNotEnrolled, consumesElevation, proofFamilyPrefixes, isProofFamily, isProofRefusal, asksForProof, meta, errorCode: services/APIClient+CredentialCheck.kt in :data, beside the reading of a refusal
 // omitted: StepUpCeremony, mintMethod, StepUpOptionsRequestBody, WebAuthnAssertionCredential, StepUpOptionsResponse, response, clientDataJSON, authenticatorData, signature, userHandle, challenge, rpId, allowCredentials, challengeId, options: a passkey works in this app only if the domain of the server names it, and every server here has a domain of its own; the browser asks for it instead
+// omitted: Options, rawId, type: the bodies of a passkey, which is used in the browser

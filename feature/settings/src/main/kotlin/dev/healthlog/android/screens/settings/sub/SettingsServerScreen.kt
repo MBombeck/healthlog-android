@@ -152,7 +152,7 @@ private fun VersionCardContent(state: VersionState, retry: () -> Unit) = when (s
     }
     is VersionState.Loaded -> Column(verticalArrangement = Arrangement.spacedBy(HLSpace.sm)) {
         HLSettingsStatRow(localizedString("Version"), "v${state.info.version}", Modifier.testTag("settings.server.versionRow"))
-        state.info.buildSha?.let { HLSettingsStatRow(localizedString("Commit"), it, Modifier.testTag("settings.server.commitRow")) }
+        state.info.buildSha?.let { HLSettingsStatRow("Commit", it, Modifier.testTag("settings.server.commitRow")) }
         state.info.builtAt?.let { HLSettingsStatRow(localizedString("Build date"), it, Modifier.testTag("settings.server.builtAtRow")) }
     }
     is VersionState.Failed -> Column(Modifier.testTag("settings.server.versionError"), Arrangement.spacedBy(HLSpace.sm)) {
@@ -287,6 +287,6 @@ private fun probeState(outcome: ServerReachabilityProbe.Outcome): ProbeState = w
 // inlined: currentServerCard, versionCard, accessHeadersRow, changeServerRow, statRow, urlInputCard, actionButtons, probe: the parts above
 // inlined: refresh, haptic, hlRefresh: SettingsRefresh
 // inlined: versionFailureText: HLError.userFacingText
-// omitted: localSheetPresented, localURLString, t_no_server_configured_b0a6: a preview without a container
-// omitted: t_unknown_error_during_probe_8a26, t_received_a_response_without_an_http_stat_1e3a: OkHttp answers with a status or with a failure
+// omitted: localSheetPresented, localURLString, t_no_server_configured_6009: a preview without a container
+// omitted: t_unknown_error_during_probe_315c, t_received_a_response_without_an_http_stat_06c7: OkHttp answers with a status or with a failure
 // omitted: hlSheetPresentation: a form is full height by itself

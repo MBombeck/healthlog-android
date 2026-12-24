@@ -65,3 +65,4 @@ private fun OverviewRow(
 }
 
 // inlined: setUpRow, addRow, statusText, deviceNote: the parts above
+// omitted: deviceConnectsAppleHealth: never here, see IntegrationOverviewPresentation

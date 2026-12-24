@@ -118,6 +118,6 @@ internal fun augmentedSources(wire: List<String>, offered: List<String> = Source
 
 // inlined: editorList, metricSection, editorRow, handleMove, bumpSaveTick, sourceIcon, ProgressView: the parts above
 // inlined: HLInlineProgress: a small ProgressView, which can be named
-// omitted: cancel: HlConfirmDestructive brings it
-// omitted: accessibilityHint, t_press_and_drag_to_reorder_5b0f: a hint for a gesture a screen reader does not have; the row offers "move up" and "move down" instead
+// inlined: t_cancel_1976, ErrorBanner: HlConfirmDestructive and HlErrorBannerOverlay bring them
+// omitted: accessibilityHint, t_press_and_drag_to_reorder_d0dd: a hint for a gesture a screen reader does not have; the row offers "move up" and "move down" instead
 // omitted: editMode, onMove: HLReorderableRows is always in the mode for ordering, as iOS sets it

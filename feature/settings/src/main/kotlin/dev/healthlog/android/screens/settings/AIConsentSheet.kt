@@ -102,5 +102,6 @@ private fun LegalDisclosure(names: String?) = HLCard(modifier = Modifier.semanti
 }
 
 // inlined: serverConsentCopy, recipientList, recipientBulletText, subProcessorDisclosure, documentProcessingDisclosure: the parts above
-// omitted: Context, serverMediated, userChosen, showsExternalProcessingDisclosure, legalDisclosure, t_your_local_llm_4eb7, t_your_assistant_provider_e93f, t_healthlog_sends_excerpts_of_your_health_da_7a34, consent_documentprocessing_userchosen, t_your_provider_receives_this_data_and_handl_2d5d: every request goes through the person's server here; the other form belongs to a key of one's own
+// inlined: legalDisclosure: LegalDisclosure
+// omitted: Context, context, serverMediated, userChosen, showsExternalProcessingDisclosure, t_your_local_llm_b29f, t_your_assistant_provider_d7b0, t_healthlog_sends_excerpts_of_your_health_098f, consent_documentprocessing_userchosen, t_your_provider_receives_this_data_and_han_1fb9: every request goes through the person's server here; the other form belongs to a key of one's own
 // omitted: DemoMode, demo_consent_note, aiConsent.demoNote: the public demo has no assistant to agree to; its mode comes with the demo

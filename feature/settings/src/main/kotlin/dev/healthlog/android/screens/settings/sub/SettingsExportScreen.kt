@@ -205,4 +205,6 @@ private fun DomainCSVExportCard(container: AppContainer, domain: ExportService.D
 }
 
 // inlined: shareWithDoctorCard, domainExportSection, ImportDataCard, ExportFormat, json, csv, label, serviceFormat, HLButtonLabel, SecureField, runExport: the parts above
+// inlined: ImportDataScreen, hlPressable, hlSecretEntry: a route, HLButton and PlateField
+// omitted: UnifiedSharingScreen: the page for a doctor opens in the browser until the sharing package comes
 // omitted: waveform.path.ecg, face.smiling, pills: iOS hands the three cards an icon that none of them draws

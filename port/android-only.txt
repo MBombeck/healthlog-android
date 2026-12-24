@@ -80,9 +80,24 @@ app/src/main/**/PhoneOnboardingPermissions.kt: the questions only a page of Andr
 data/src/main/**/services/DeviceRows.kt: the phones of the account, for the one that replaces the separate sync app
 data/src/main/**/services/HealthSync.kt: Health Connect as the pages see it
 data/src/main/**/stores/AppContainer+HealthSync.kt: joins it to the container
-data/src/main/**/stores/AppRouter+PushPaths.kt: opens a page of the settings from anywhere
 data/src/main/**/stores/HealthAccessRequest.kt: from the tap on "Connect" to the first run
 feature/signin/src/main/**/OnboardingPermissions.kt: the questions of the setup that only the system can ask
 platform/src/main/**/services/HealthConnectSync.kt: Health Connect behind HealthSync
 platform/src/main/**/services/HealthPrivacyActivity.kt: Health Connect asks for a page about privacy
 platform/src/main/**/services/HealthSyncNotification.kt: what the sync says outside of the app
+core/src/main/**/models/AIProvider.kt: declared in Insight.swift, whose row comes with the coach
+core/src/main/**/models/AccountTimeZonePrompt.kt: new in iOS 1.7.3; its row comes when ios-ref moves
+core/src/main/**/models/ProfilePatch.kt: declared in DashboardRepository.swift, whose row comes with the start page
+core/src/main/**/models/AvatarInitials.kt: the initials of AvatarBadge.swift, whose badge comes with the start page
+core/src/main/**/services/ai/OnDeviceHealthText.kt: new in iOS 1.7.3; its row comes when ios-ref moves
+core/src/main/**/util/HLWeekStart.kt: new in iOS 1.7.3; its row comes when ios-ref moves
+core/src/main/**/util/KeyedDecodingContainer+RawValue.kt: words of an enum and lists that lose one broken element, read by hand
+data/src/main/**/repositories/AIProviderRepository.kt: declared in DashboardRepository.swift, whose row comes with the start page
+data/src/main/**/stores/SettingsStore+AccountTimeZone.kt: new in iOS 1.7.3; its row comes when ios-ref moves
+data/src/main/**/stores/StoreErrors.kt: the catch blocks every store of iOS ends with
+designsystem/src/main/**/HLFormList.kt: List with one section, made as it scrolls
+designsystem/src/main/**/HLReorderableRows.kt: .onMove
+designsystem/src/main/**/HLSearchField.kt: .searchable
+designsystem/src/main/**/ShareLink.kt: ShareLink
+feature/settings/src/main/**/personalsettings/AccountTimeZoneSection.kt: new in iOS 1.7.3; its row comes when ios-ref moves
+feature/settings/src/main/**/settings/SettingsPush.kt: NavigationLink with a page of its own, on a tab and in a sheet

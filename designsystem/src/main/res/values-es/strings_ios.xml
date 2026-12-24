@@ -418,7 +418,7 @@
     <string name="t_couldn_t_start_the_whoop_connection_plea_ec8e">No se pudo iniciar la conexión con WHOOP. Inténtalo de nuevo.</string>
     <string name="t_count_37ba">Cantidad</string>
     <string name="t_create_4759">Crear</string>
-    <string name="t_create_a_whoop_developer_app_at_develope_823e">Crea una app de desarrollador de WHOOP en developer.whoop.com y pega aquí su ID de cliente y su secreto de cliente. Se guardan cifrados en tu servidor y nunca en este iPhone.</string>
+    <string name="t_create_a_whoop_developer_app_at_develope_823e">Crea una app de desarrollador de WHOOP en developer.whoop.com y pega aquí su ID de cliente y su secreto de cliente. Se guardan cifrados en tu servidor y nunca en este teléfono.</string>
     <string name="t_create_new_tag_dc7d">Crear etiqueta nueva</string>
     <string name="t_create_token_5d8e">Crear token</string>
     <string name="t_create_your_healthlog_account_on_the_sel_8369">Crea tu cuenta de HealthLog en el servidor seleccionado. Después podrás iniciar sesión con llave de acceso, correo electrónico o ambos.</string>
@@ -589,7 +589,7 @@
     <string name="t_external_ai_41e4">IA externa</string>
     <string name="t_external_assistants_can_connect_with_a_v_132d">Los asistentes externos pueden conectarse con una credencial válida.</string>
     <string name="t_fev1_d6f4">FEV1</string>
-    <string name="t_face_id_touch_id_or_device_passcode_are_8ec3">Face ID, Touch ID o el código del dispositivo no están disponibles en este dispositivo. Actívalos en Ajustes o cierra sesión aquí.</string>
+    <string name="t_face_id_touch_id_or_device_passcode_are_8ec3">Este teléfono no tiene bloqueo de pantalla. Configúralo en los ajustes del teléfono o cierra sesión aquí.</string>
     <string name="t_falls_b82f">Caídas</string>
     <string name="t_fasting_94cc">En ayunas</string>
     <string name="t_fat_mass_1167">Masa grasa</string>
@@ -1401,7 +1401,7 @@
     <string name="t_sync_with_your_other_devices_is_disrupte_9ac7">La sincronización con tus otros dispositivos tiene problemas desde %1$s. Revisa HealthLog antes de tomar una dosis.</string>
     <string name="t_sync_with_your_other_devices_is_disrupte_c077">La sincronización con tus otros dispositivos tiene problemas. Revisa HealthLog antes de tomar una dosis.</string>
     <string name="t_synced_from_apple_watch_b7d0">Sincronizado desde el Apple Watch</string>
-    <string name="t_synced_via_icloud_keychain_ba95">Sincronizada con el llavero de iCloud</string>
+    <string name="t_synced_via_icloud_keychain_ba95">Sincronizada entre tus dispositivos</string>
     <string name="t_system_6725">Sistema</string>
     <string name="t_system_settings_1f87">Ajustes del sistema</string>
     <string name="t_system_notice_e37c">Aviso del sistema</string>
@@ -1568,7 +1568,7 @@
     <string name="t_visceral_a348">Visceral</string>
     <string name="t_visceral_fat_a330">Grasa visceral</string>
     <string name="t_vitals_85ff">Constantes vitales</string>
-    <string name="t_vitamins_minerals_water_and_caffeine_fro_3a2f">Vitaminas, minerales, agua y cafeína de Apple Health.</string>
+    <string name="t_vitamins_minerals_water_and_caffeine_fro_3a2f">Vitaminas, minerales, agua y cafeína de Health Connect.</string>
     <string name="t_voice_logging_phrases_automations_728d">Registro por voz, frases, automatizaciones</string>
     <string name="t_vomiting_f44c">Vómitos</string>
     <string name="t_vorschlag_laut_rotationsplan_4d60">Sugerencia de rotación: %1$s</string>
@@ -5208,7 +5208,7 @@
     <string name="t_ms_f785">ms</string>
     <string name="t_near_peak_d875">cerca del máximo</string>
     <string name="nightscout_allowprivatehost">Permitir un host privado o de red local</string>
-    <string name="nightscout_formintro">Introduce la URL de tu instancia de Nightscout y, si la requiere, un token de API. Se guardan cifrados en tu servidor y nunca en este iPhone.</string>
+    <string name="nightscout_formintro">Introduce la URL de tu instancia de Nightscout y, si la requiere, un token de API. Se guardan cifrados en tu servidor y nunca en este teléfono.</string>
     <string name="nightscout_tokenplaceholder">Token de API (opcional)</string>
     <string name="nightscout_urlplaceholder">URL de la instancia (https://…)</string>
     <string name="notif_lockscreen_hidename_footer">Los recordatorios muestran entonces una etiqueta genérica en lugar del nombre del medicamento.</string>
@@ -6111,9 +6111,9 @@
     <string name="settings_about_medicalsources">Fuentes médicas y referencias</string>
     <string name="settings_about_support_copied">Copiado. Pégalo en tu solicitud de soporte.</string>
     <string name="settings_about_support_copy">Copiar información de soporte</string>
-    <string name="settings_about_support_footer">Copia la versión de la app y de iOS, la versión del servidor y los ID de los últimos errores, para una solicitud de soporte. Sin nombre, correo electrónico, dirección del servidor ni valores de salud.</string>
+    <string name="settings_about_support_footer">Copia la versión de la app y de Android, la versión del servidor y los ID de los últimos errores, para una solicitud de soporte. Sin nombre, correo electrónico, dirección del servidor ni valores de salud.</string>
     <string name="settings_account_resetdata_rowsubtitle">Tu cuenta y tu inicio de sesión se mantienen</string>
-    <string name="settings_advanced_biometriclock_description">Pide Face ID o Touch ID cada vez que abres la app o vuelves a ella.</string>
+    <string name="settings_advanced_biometriclock_description">Pide la huella, el rostro o el código del teléfono cada vez que abres la app o vuelves a ella.</string>
     <string name="settings_ai_reasoning_error">No se ha podido cambiar la profundidad de razonamiento. Inténtalo de nuevo.</string>
     <string name="settings_ai_reasoning_explainer">Pensar más a fondo significa respuestas más precisas y un poco más de espera.</string>
     <string name="settings_ai_reasoning_level_high">Alto</string>
@@ -6518,7 +6518,7 @@
     <string name="settings_passkeys_rename_save">Guardar</string>
     <string name="settings_passkeys_rename_title">Renombrar llave de acceso</string>
     <string name="settings_passkeys_title">Llaves de acceso</string>
-    <string name="settings_passkeys_web_footer">Las llaves de acceso se añaden en el navegador; después, solo necesitas Face ID para iniciar sesión.</string>
+    <string name="settings_passkeys_web_footer">Las llaves de acceso se añaden en el navegador. Después, allí basta con la huella o el rostro para iniciar sesión.</string>
     <string name="settings_passkeys_web_link">Abrir en el navegador</string>
     <string name="settings_passkeys_web_title">Añadir una llave de acceso</string>
     <string name="settings_profile_photo_remove_confirm_title">¿Eliminar la foto?</string>

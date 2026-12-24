@@ -118,3 +118,4 @@ val ModuleKey.displaySubtitle: String?
 
 // inlined: toggleableCard, moduleToggleRow, toggle: the parts above
 // omitted: requestNutrientAuthorizationIfNeeded, triggerNutrientSync: the rights for nutrients belong to Health Connect and come with the sync
+// inlined: reasonKey: `reason`, the sentence itself

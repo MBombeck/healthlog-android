@@ -161,6 +161,62 @@
       "es": "HealthLog puede añadir hallazgos y un coach. Elige cómo: en línea a través de tu proveedor, con tu propia clave o de ninguna forma. Puedes cambiarlo cuando quieras en Ajustes.",
       "ko": "HealthLog는 분석 결과와 코치를 제공할 수 있어요. 방식을 선택해 주세요: 제공업체를 통해 온라인으로, 내 키로, 또는 사용하지 않기. 설정에서 언제든지 바꿀 수 있어요.",
       "nl": "HealthLog kan bevindingen en een coach toevoegen. Kies hoe: online via je provider, met een eigen sleutel of helemaal niet. Je kunt dit altijd wijzigen in Instellingen."
+    },
+    "Create a WHOOP developer app at developer.whoop.com, then paste its Client ID and Client Secret here. They are stored encrypted on your server and never on this iPhone.": {
+      "en": "Create a WHOOP developer app at developer.whoop.com, then paste its Client ID and Client Secret here. They are stored encrypted on your server and never on this phone.",
+      "de": "Lege unter developer.whoop.com eine WHOOP-Entwickler-App an und füge hier deren Client-ID und Client-Secret ein. Sie werden verschlüsselt auf deinem Server gespeichert, nie auf diesem Telefon.",
+      "es": "Crea una app de desarrollador de WHOOP en developer.whoop.com y pega aquí su ID de cliente y su secreto de cliente. Se guardan cifrados en tu servidor y nunca en este teléfono.",
+      "ko": "developer.whoop.com에서 WHOOP 개발자 앱을 만든 뒤, 클라이언트 ID와 클라이언트 시크릿을 여기에 붙여 넣어 주세요. 이 정보는 내 서버에 암호화되어 저장되며 이 휴대전화에는 저장되지 않아요.",
+      "nl": "Maak een WHOOP-ontwikkelaarsapp aan op developer.whoop.com en plak hier de Client-ID en het clientgeheim. Ze worden versleuteld op je server bewaard en nooit op deze telefoon."
+    },
+    "Face ID, Touch ID or device passcode are unavailable on this device. Please enable them in the iPhone Settings or sign out here.": {
+      "en": "This phone has no screen lock. Please set one up in the settings of the phone or sign out here.",
+      "de": "Dieses Telefon hat keine Displaysperre. Bitte richte in den Einstellungen des Telefons eine ein oder melde dich hier ab.",
+      "es": "Este teléfono no tiene bloqueo de pantalla. Configúralo en los ajustes del teléfono o cierra sesión aquí.",
+      "ko": "이 휴대전화에는 화면 잠금이 없어요. 휴대전화 설정에서 화면 잠금을 설정하거나 여기서 로그아웃해 주세요.",
+      "nl": "Deze telefoon heeft geen schermvergrendeling. Stel er een in via de instellingen van de telefoon of log hier uit."
+    },
+    "Synced via iCloud Keychain": {
+      "en": "Synced between your devices",
+      "de": "Zwischen deinen Geräten synchronisiert",
+      "es": "Sincronizada entre tus dispositivos",
+      "ko": "내 기기 간에 동기화됨",
+      "nl": "Gesynchroniseerd tussen je apparaten"
+    },
+    "Vitamins, minerals, water and caffeine from Apple Health.": {
+      "en": "Vitamins, minerals, water and caffeine from Health Connect.",
+      "de": "Vitamine, Mineralstoffe, Wasser und Koffein aus Health Connect.",
+      "es": "Vitaminas, minerales, agua y cafeína de Health Connect.",
+      "ko": "Health Connect의 비타민, 미네랄, 수분, 카페인.",
+      "nl": "Vitaminen, mineralen, water en cafeïne uit Health Connect."
+    },
+    "nightscout.formIntro": {
+      "en": "Enter your Nightscout instance URL and, if it requires one, an API token. They are stored encrypted on your server and never on this phone.",
+      "de": "Gib die URL deiner Nightscout-Instanz und, falls erforderlich, einen API-Token ein. Sie werden verschlüsselt auf deinem Server gespeichert, nie auf diesem Telefon.",
+      "es": "Introduce la URL de tu instancia de Nightscout y, si la requiere, un token de API. Se guardan cifrados en tu servidor y nunca en este teléfono.",
+      "ko": "Nightscout 인스턴스 URL과, 필요하다면 API 토큰을 입력하세요. 이 정보는 서버에 암호화되어 저장되며 이 휴대전화에는 저장되지 않아요.",
+      "nl": "Voer de URL van je Nightscout-instantie in en, als die erom vraagt, een API-token. Ze worden versleuteld op je server bewaard en nooit op deze telefoon."
+    },
+    "settings.about.support.footer": {
+      "en": "Copies app and Android version, the server version and the IDs of the last errors, for a support request. No name, email, server address or health values.",
+      "de": "Kopiert App- und Android-Version, die Server-Version und die IDs der letzten Fehler für eine Support-Anfrage. Ohne Namen, E-Mail, Serveradresse und Gesundheitswerte.",
+      "es": "Copia la versión de la app y de Android, la versión del servidor y los ID de los últimos errores, para una solicitud de soporte. Sin nombre, correo electrónico, dirección del servidor ni valores de salud.",
+      "ko": "지원 요청을 위해 앱 및 Android 버전, 서버 버전, 최근 오류의 ID를 복사해요. 이름, 이메일, 서버 주소, 건강 수치는 포함되지 않아요.",
+      "nl": "Kopieert de app- en Android-versie, de serverversie en de ID's van de laatste fouten, voor een ondersteuningsverzoek. Geen naam, e-mailadres, serveradres of gezondheidswaarden."
+    },
+    "settings.advanced.biometricLock.description": {
+      "en": "Asks for fingerprint, face or the code of the phone every time you open or return to the app.",
+      "de": "Verlangt Fingerabdruck, Gesicht oder den Code des Telefons bei jedem Öffnen oder Zurückkehren in die App.",
+      "es": "Pide la huella, el rostro o el código del teléfono cada vez que abres la app o vuelves a ella.",
+      "ko": "앱을 열거나 다시 돌아올 때마다 지문, 얼굴 또는 휴대전화 암호가 필요해요.",
+      "nl": "Vraagt om vingerafdruk, gezicht of de code van de telefoon telkens als je de app opent of ernaar terugkeert."
+    },
+    "settings.passkeys.web.footer": {
+      "en": "You add passkeys in the browser. After that your fingerprint or face is enough to sign in there.",
+      "de": "Passkeys fügst du im Browser hinzu. Danach genügt zum Anmelden dort Fingerabdruck oder Gesicht.",
+      "es": "Las llaves de acceso se añaden en el navegador. Después, allí basta con la huella o el rostro para iniciar sesión.",
+      "ko": "패스키는 브라우저에서 추가해요. 그다음부터는 브라우저에서 지문이나 얼굴만으로 로그인할 수 있어요.",
+      "nl": "Passkeys voeg je in de browser toe. Daarna is je vingerafdruk of gezicht daar genoeg om in te loggen."
     }
   },
   "added": {
@@ -527,6 +583,7 @@
     "medications.appleHealth.provenance": "names where a medication came from",
     "med.already_taken.source.apple_health": "names where a dose was recorded",
     "med.already_taken.source.iphone": "names the device a dose was recorded on",
-    "Apple Health": "names a source of data"
+    "Apple Health": "names a source of data",
+    "integration.overview.appleHealth.deviceCannotConnect": "names a service of the account that this phone cannot connect"
   }
 }

@@ -250,4 +250,4 @@ object SecurityKeyDateFormat {
     fun shortDate(raw: String?): String? = raw?.ifEmpty { null }?.let(::iso8601WithFractional)?.let { HLDateFormat.date(it) }
 }
 
-// inlined: HLButtonLabel, size 200: the share button above
+// inlined: HLButtonLabel, hlPressable, size 200: the share button above

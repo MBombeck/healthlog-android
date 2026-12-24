@@ -31,9 +31,8 @@ import dev.healthlog.android.models.CSVImportResult
 import dev.healthlog.android.stores.AppContainer
 import dev.healthlog.android.stores.ImportStore
 import dev.healthlog.android.stores.makeImportStore
+import dev.healthlog.android.util.HLNumberFormat
 import dev.healthlog.android.util.Task
-import java.text.NumberFormat
-import java.util.Locale
 
 /** Readings from a CSV file. The server first says what it would do; nothing is written before a yes. */
 @Composable
@@ -89,7 +88,7 @@ private fun PickButton(pick: () -> Unit) =
     HLButton(localizedString("import.pick.button"), Modifier.testTag("import.pick.button"), systemImage = "doc.badge.plus", action = pick)
 
 @Composable
-private fun CountRow(label: String, value: Int) = HLRow(label, value = NumberFormat.getInstance(Locale.getDefault()).format(value))
+private fun CountRow(label: String, value: Int) = HLRow(label, value = HLNumberFormat.decimal(value.toDouble(), fractionDigits = 0))
 
 @Composable
 private fun MessageRow(icon: String, text: String, isGood: Boolean) = Row(horizontalArrangement = Arrangement.spacedBy(HLSpace.md)) {

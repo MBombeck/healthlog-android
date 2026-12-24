@@ -23,3 +23,5 @@ fun <Item : Any> HlAcknowledgeAlert(title: String, item: Item?, onDismiss: () ->
 object HLAcknowledgeAlert {
     const val identifier = "hlAcknowledgeAlert.ok"
 }
+
+// inlined: HLAcknowledgeItemAlert, onAcknowledge, alert 1 of 2: the second function

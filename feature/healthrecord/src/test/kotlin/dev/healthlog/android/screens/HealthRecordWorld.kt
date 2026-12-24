@@ -8,7 +8,6 @@ import dev.healthlog.android.designsystem.HLUndoToastSlot
 import dev.healthlog.android.designsystem.NavigationStack
 import dev.healthlog.android.designsystem.pop
 import dev.healthlog.android.models.ServerFeatureMirror
-import dev.healthlog.android.models.ServerFeatures
 import dev.healthlog.android.repositories.OutboxStore
 import dev.healthlog.android.repositories.PlainOutboxPayloads
 import dev.healthlog.android.services.InMemoryKeychain
@@ -113,8 +112,9 @@ class HealthRecordWorld(mode: Mode = Mode.filled, serverVersion: String = "1.51.
         val body = Buffer().also { request.body?.writeTo(it) }.readUtf8()
         val path = request.url.encodedPath
         asked += Asked(request.method, path + (request.url.encodedQuery?.let { "?$it" } ?: ""), body, request.header("Idempotency-Key"))
-        if (mode == Mode.silent) never.await()
+        if (mode == Mode.silent && path != ME) never.await()
         val (status, answer) = overrides["${request.method} $path"] ?: handler?.invoke(request.method, path, body) ?: when {
+            path == ME -> 200 to """{"data":$account,"error":null}"""
             mode == Mode.broken -> 500 to """{"data":null,"error":"down"}"""
             mode == Mode.off -> 403 to """{"data":null,"error":"off","meta":{"errorCode":"module.disabled","module":"${module(path)}"}}"""
             else -> data(request.method, path)?.let { 200 to """{"data":$it,"error":null}""" } ?: (404 to """{"data":null,"error":"not found"}""")
@@ -184,7 +184,6 @@ class HealthRecordWorld(mode: Mode = Mode.filled, serverVersion: String = "1.51.
         "/api/environment" -> environment
         "/api/dawarich/status" -> """{"connected":true,"oldestDay":"2026-01-01","latestDay":"2026-11-30"}"""
         "/api/user/profile" -> profile
-        "/api/auth/me" -> """{"unitPreference":"metric","locale":"de"}"""
         "/api/medications" ->
             """[{"id":"med-2","name":"Trulicity","dose":"1,5 mg","active":true,"createdAt":"2026-03-02T08:00:00Z","notificationsEnabled":true,"deliveryForm":"INJECTION","schedules":[]}]"""
         else -> when {
@@ -310,13 +309,19 @@ class HealthRecordWorld(mode: Mode = Mode.filled, serverVersion: String = "1.51.
 
     init {
         KnownServerVersion.record(ServerVersionInfo(serverVersion), defaults)
-        ServerFeatureMirror.shared.store(ServerFeatures(lifeCircumstances = true))
-        // Without a session the stores ask for nothing.
-        runBlocking { container.authStore.bootstrap() }
-        container.moduleGate.apply(mapOf("illness" to true, "seizures" to true, "vaccinations" to true, "environment" to true, "profile" to true))
+        runBlocking {
+            // Without a session the stores ask for nothing.
+            container.authStore.bootstrap()
+            container.moduleGate.load()
+        }
     }
 
     private companion object {
+        const val ME = "/api/auth/me"
+
+        /** Whatever else the server does, it says what the account may see. */
+        const val account =
+            """{"unitPreference":"metric","locale":"de","modules":{"illness":true,"seizures":true,"vaccinations":true,"environment":true,"profile":true},"features":{"lifeCircumstances":true}}"""
         val instrument = (1..3).joinToString(",", """{"items":[""", """],"locale":"de","validatedLocale":true,"standardDrink":"Ein kleines Bier hat 0,3 Liter.","attribution":"Weltgesundheitsorganisation"}""") { index ->
             """{"stem":"Erfundene Frage $index?","options":[{"value":0,"label":"Nie"},{"value":1,"label":"Selten"},{"value":2,"label":"Manchmal"},{"value":3,"label":"Oft"},{"value":4,"label":"Täglich"}]}"""
         }

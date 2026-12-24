@@ -6,8 +6,9 @@ import dev.healthlog.android.screens.press
 import dev.healthlog.android.screens.scrollToText
 import dev.healthlog.android.screens.show
 import dev.healthlog.android.screens.tap
-import dev.healthlog.android.screens.tapText
+import dev.healthlog.android.screens.tapSpoken
 import dev.healthlog.android.screens.waitFor
+import dev.healthlog.android.screens.waitForSpoken
 import dev.healthlog.android.screens.waitForTag
 import dev.healthlog.android.screens.waitForText
 import dev.healthlog.android.stores.MoreRoute
@@ -20,7 +21,7 @@ class IllnessCapture(variant: CaptureVariant) : HealthRecordCapture(variant) {
 
     @Test
     fun journal() {
-        page("illness", route) { waitForText("Erkältung") }
+        page("illness", route) { waitForSpoken("Erkältung") }
     }
 
     @Test
@@ -41,7 +42,7 @@ class IllnessCapture(variant: CaptureVariant) : HealthRecordCapture(variant) {
     @Test
     fun episodeNew() {
         page("illness-new", route) {
-            waitForText("Erkältung")
+            waitForSpoken("Erkältung")
             press("illness.toolbar.add")
             waitForTag("hl.sheet.confirm")
         }
@@ -50,7 +51,7 @@ class IllnessCapture(variant: CaptureVariant) : HealthRecordCapture(variant) {
     @Test
     fun insights() {
         page("illness-insights", route) { world ->
-            waitForText("Erkältung")
+            waitForSpoken("Erkältung")
             press("illness.toolbar.more")
             press("illness.toolbar.insights")
             waitFor { world.container.illnessStore.insights != null }
@@ -60,7 +61,7 @@ class IllnessCapture(variant: CaptureVariant) : HealthRecordCapture(variant) {
     @Test
     fun episode() {
         page("illness-episode", route) { world ->
-            tapText("Erkältung")
+            tapSpoken("Erkältung")
             waitFor { world.container.illnessStore.correlation != null }
         }
     }
@@ -68,7 +69,7 @@ class IllnessCapture(variant: CaptureVariant) : HealthRecordCapture(variant) {
     @Test
     fun episodeSymptoms() {
         page("illness-episode-symptoms", route) {
-            tapText("Erkältung")
+            tapSpoken("Erkältung")
             show("symptoms.add")
         }
     }
@@ -76,7 +77,7 @@ class IllnessCapture(variant: CaptureVariant) : HealthRecordCapture(variant) {
     @Test
     fun episodeEnd() {
         page("illness-episode-end", route) { world ->
-            tapText("Erkältung")
+            tapSpoken("Erkältung")
             waitFor { world.container.illnessStore.correlation != null }
             waitForText("Naproxen")
             scrollToText("Hausarzt")
@@ -86,7 +87,7 @@ class IllnessCapture(variant: CaptureVariant) : HealthRecordCapture(variant) {
     @Test
     fun dayLog() {
         page("illness-log-day", route) {
-            tapText("Erkältung")
+            tapSpoken("Erkältung")
             tap("illness.detail.logDay")
             waitForTag("hl.sheet.confirm")
         }
@@ -95,7 +96,7 @@ class IllnessCapture(variant: CaptureVariant) : HealthRecordCapture(variant) {
     @Test
     fun symptomNew() {
         page("symptom-new", route) {
-            tapText("Erkältung")
+            tapSpoken("Erkältung")
             tap("symptoms.add")
             tap("symptoms.chip.headache")
             tap("symptoms.chip.coughing")
@@ -105,7 +106,7 @@ class IllnessCapture(variant: CaptureVariant) : HealthRecordCapture(variant) {
     @Test
     fun symptomEdit() {
         page("symptom-edit", route) {
-            tapText("Erkältung")
+            tapSpoken("Erkältung")
             tap("symptoms.row.event-1")
             waitForTag("symptoms.edit.note")
         }

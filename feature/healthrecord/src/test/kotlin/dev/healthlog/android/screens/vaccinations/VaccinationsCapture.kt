@@ -53,8 +53,8 @@ class VaccinationsCapture(variant: CaptureVariant) : HealthRecordCapture(variant
             tap("vaccinations.list.row")
             press("vaccinations.detail.menu")
             press("vaccinations.detail.edit")
-            tap("vaccinations.advanced")
-            show("vaccinations.field.lotExpiry")
+            // The dose says where it was given, so the rest stands open.
+            show("vaccinations.field.site")
         }
     }
 }

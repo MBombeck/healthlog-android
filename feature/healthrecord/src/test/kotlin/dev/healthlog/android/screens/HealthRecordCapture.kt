@@ -68,12 +68,6 @@ internal fun ComposeContentTestRule.scrollToText(text: String) {
     waitForIdle()
 }
 
-internal fun ComposeContentTestRule.tapText(text: String) {
-    waitForText(text)
-    onAllNodesWithText(text, substring = true).onFirst().performScrollTo().performClick()
-    waitForIdle()
-}
-
 /** A row that says itself in one sentence. */
 internal fun ComposeContentTestRule.tapSpoken(sentence: String) {
     waitFor { onAllNodesWithContentDescription(sentence, substring = true).fetchSemanticsNodes().isNotEmpty() }

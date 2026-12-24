@@ -24,7 +24,8 @@ object HLTextLink {
 @Composable
 fun HLTextLink(title: String, destination: String, modifier: Modifier = Modifier, font: Font = LocalFont.current) {
     val browser = LocalUriHandler.current
-    TextLink(title, HLTextLink.isExternal(destination), modifier, font) { browser.openUri(destination) }
+    // A tablet without a phone has nothing for `tel:`. iOS stays quiet then, Compose would throw.
+    TextLink(title, HLTextLink.isExternal(destination), modifier, font) { runCatching { browser.openUri(destination) } }
 }
 
 /** A reference that opens something inside the app. */

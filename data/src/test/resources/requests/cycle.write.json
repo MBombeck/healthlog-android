@@ -1,0 +1,407 @@
+{
+  "exchanges" : [
+    {
+      "body" : {
+        "basalBodyTempC" : 36.520000000000003,
+        "cervicalMucus" : "EGG_WHITE",
+        "contraceptive" : "ORAL",
+        "date" : "2026-12-22",
+        "externalId" : "cycle-manual:2026-12-22",
+        "flow" : "LIGHT",
+        "intermenstrualBleeding" : false,
+        "loggedAt" : "2026-12-22T20:00:00Z",
+        "note" : "Slept badly",
+        "ovulationTest" : "POSITIVE_LH_SURGE",
+        "protectedSex" : true,
+        "sexualActivity" : true,
+        "source" : "MANUAL",
+        "symptoms" : [
+          {
+            "key" : "cramps",
+            "severity" : 2
+          }
+        ]
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/cycle/day-logs",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "basalBodyTempC" : 36.520000000000003,
+          "cervicalMucus" : "STICKY",
+          "contraceptive" : null,
+          "cycleId" : "cycle-1",
+          "date" : "2026-12-22",
+          "flow" : "LIGHT",
+          "id" : "day-1",
+          "intermenstrualBleeding" : false,
+          "note" : "Slept badly",
+          "ovulationTest" : null,
+          "protectedSex" : true,
+          "sexualActivity" : true,
+          "symptoms" : [
+            {
+              "key" : "cramps",
+              "severity" : 2
+            },
+            {
+              "key" : "headache",
+              "severity" : null
+            }
+          ],
+          "temperatureExcluded" : false
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "entries" : [
+          {
+            "basalBodyTempC" : 36.520000000000003,
+            "cervicalMucus" : "EGG_WHITE",
+            "contraceptive" : "ORAL",
+            "date" : "2026-12-22",
+            "externalId" : "cycle-manual:2026-12-22",
+            "flow" : "LIGHT",
+            "intermenstrualBleeding" : false,
+            "loggedAt" : "2026-12-22T20:00:00Z",
+            "note" : "Slept badly",
+            "ovulationTest" : "POSITIVE_LH_SURGE",
+            "protectedSex" : true,
+            "sexualActivity" : true,
+            "source" : "MANUAL",
+            "symptoms" : [
+              {
+                "key" : "cramps",
+                "severity" : 2
+              }
+            ]
+          }
+        ]
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "00000000-0000-4000-8000-000000000001",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/cycle/day-logs/bulk",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "entries" : [
+            {
+              "externalId" : "cycle-manual:2026-12-22",
+              "id" : "day-1",
+              "index" : 0,
+              "status" : "updated"
+            }
+          ]
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "basalBodyTempC" : null,
+        "cervicalMucus" : null,
+        "flow" : "HEAVY",
+        "intermenstrualBleeding" : false,
+        "loggedAt" : "2026-12-22T20:00:00Z",
+        "note" : null,
+        "protectedSex" : null,
+        "sexualActivity" : false,
+        "symptoms" : [
+
+        ],
+        "temperatureExcluded" : false
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "00000000-0000-4000-8000-000000000001",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "PATCH",
+      "path" : "/api/cycle/day-logs/day-1",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "basalBodyTempC" : 36.520000000000003,
+          "cervicalMucus" : "STICKY",
+          "contraceptive" : null,
+          "cycleId" : "cycle-1",
+          "date" : "2026-12-22",
+          "flow" : "LIGHT",
+          "id" : "day-1",
+          "intermenstrualBleeding" : false,
+          "note" : "Slept badly",
+          "ovulationTest" : null,
+          "protectedSex" : true,
+          "sexualActivity" : true,
+          "symptoms" : [
+            {
+              "key" : "cramps",
+              "severity" : 2
+            },
+            {
+              "key" : "headache",
+              "severity" : null
+            }
+          ],
+          "temperatureExcluded" : false
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Prefer" : "return=representation",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "DELETE",
+      "path" : "/api/cycle/day-logs/day-1",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "removedCycleId" : null,
+          "restored" : [
+
+          ]
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "action" : "start",
+        "date" : "2026-12-12",
+        "externalId" : "cycle-period:start:2026-12-12",
+        "loggedAt" : "2026-12-12T08:00:00Z"
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "00000000-0000-4000-8000-000000000001",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/cycle/period",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "absorbed" : null,
+          "action" : "start",
+          "startDate" : "2026-12-12"
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "discreetNotifications" : true,
+        "goal" : "GENERAL_HEALTH",
+        "lutealPhaseLength" : 14,
+        "predictionEnabled" : true,
+        "rawChartMode" : false,
+        "secondarySymptom" : "MUCUS",
+        "sensitiveCategoryEncryption" : false,
+        "typicalCycleLength" : 28,
+        "typicalPeriodLength" : null
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "PATCH",
+      "path" : "/api/auth/me/cycle-prefs",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "cycleTrackingEnabled" : true,
+          "discreetNotifications" : true,
+          "goal" : "GENERAL_HEALTH",
+          "lutealPhaseLength" : 14,
+          "predictionEnabled" : true,
+          "rawChartMode" : false,
+          "secondarySymptom" : "MUCUS",
+          "sensitiveCategoryEncryption" : false,
+          "typicalCycleLength" : 28,
+          "typicalPeriodLength" : null,
+          "updatedAt" : "2026-12-20T08:00:00.000Z"
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "categoryKey" : "custom",
+        "label" : "Warm hands"
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/cycle/symptoms/custom",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "custom" : true,
+          "icon" : null,
+          "isActive" : true,
+          "key" : "custom:warm",
+          "label" : "Warm hands"
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "icon" : null,
+        "label" : "Warm hands"
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "PATCH",
+      "path" : "/api/cycle/symptoms/custom/custom:warm",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "custom" : true,
+          "icon" : null,
+          "isActive" : true,
+          "key" : "custom:warm",
+          "label" : "Warm hands"
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "DELETE",
+      "path" : "/api/cycle/symptoms/custom/custom:warm",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "key" : "custom:warm",
+          "purged" : false
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "DELETE",
+      "path" : "/api/cycle/all",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "customSymptoms" : 1,
+          "cycles" : 3,
+          "dayLogs" : 4,
+          "predictions" : 2,
+          "purged" : true
+        },
+        "error" : null
+      },
+      "status" : 200
+    }
+  ],
+  "flow" : "cycle.write",
+  "moment" : "2026-12-24T01:20:39Z",
+  "said" : [
+    "day-1",
+    "day-1",
+    "true",
+    "custom:warm",
+    "custom:warm",
+    "false",
+    "4"
+  ]
+}

@@ -237,7 +237,7 @@ private fun multiples(domain: ClosedFloatingPointRange<Double>, step: Double): L
 }
 
 /** The domain Swift Charts gives numbers it is told nothing about: from zero, up to the next tick. */
-internal fun automaticDomain(values: List<Double>): ClosedFloatingPointRange<Double> {
+fun automaticDomain(values: List<Double>): ClosedFloatingPointRange<Double> {
     val high = values.filter { it.isFinite() }.maxOrNull()?.takeIf { it > 0 } ?: return 0.0..1.0
     val step = niceSteps(high).minBy { 2 * abs(ceil(high / it.size - 1e-9).toInt() + 1 - automaticTickCount) + it.penalty }.size
     return 0.0..ceil(high / step - 1e-9) * step

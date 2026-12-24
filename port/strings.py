@@ -98,7 +98,8 @@ def build(ios):
         sys.exit(f"strings-android.json: iOS has a text for {sorted(known)}")
     # Texts only Android needs, for example where an area is still missing.
     for key, texts in android["added"].items():
-        catalogue["strings"][key] = {"localizations": {language: {"stringUnit": {"value": text}} for language, text in texts.items()}}
+        # A text that counts brings its whole entry along, as the catalogue of iOS writes it.
+        catalogue["strings"][key] = {"localizations": {language: text if isinstance(text, dict) else {"stringUnit": {"value": text}} for language, text in texts.items()}}
     if unknown := set(changed) - set(catalogue["strings"]):
         sys.exit(f"strings-android.json: no such key {sorted(unknown)}")
     languages = sorted({language for entry in catalogue["strings"].values() for language in entry["localizations"]})

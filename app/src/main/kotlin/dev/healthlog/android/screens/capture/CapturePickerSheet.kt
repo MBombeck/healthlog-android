@@ -42,6 +42,9 @@ object CapturePickerSheet {
         medication("medication", "capture.picker.medication.title", "capture.picker.medication.subtitle", "pills.fill"),
         mood("mood", "capture.picker.mood.title", "capture.picker.mood.subtitle", "face.smiling"),
         symptom("symptom", "symptoms.add", "capture.picker.symptom.subtitle", "heart.text.square"),
+
+        /** Only for whom the cycle is meant. */
+        cycle("cycle", "capture.picker.cycle.title", "capture.picker.cycle.subtitle", "drop.fill"),
         ;
 
         val accessibilityIdentifier: String
@@ -55,13 +58,14 @@ object CapturePickerSheet {
     fun estimatedContentHeight(rowCount: Int): Dp =
         HLLayout.pageTop + (HLLayout.rowPitch + HLSpace.md) * maxOf(rowCount, 1) + HLLayout.pageInsets.calculateBottomPadding()
 
-    fun visibleActions(showsSymptomRow: Boolean, showsMedicationRow: Boolean = true, showsMoodRow: Boolean = true): List<CaptureAction> =
+    fun visibleActions(showsCycleRow: Boolean, showsSymptomRow: Boolean, showsMedicationRow: Boolean = true, showsMoodRow: Boolean = true): List<CaptureAction> =
         CaptureAction.entries.filter { action ->
             when (action) {
                 CaptureAction.measurement -> true
                 CaptureAction.medication -> showsMedicationRow
                 CaptureAction.mood -> showsMoodRow
                 CaptureAction.symptom -> showsSymptomRow
+                CaptureAction.cycle -> showsCycleRow
             }
         }
 }
@@ -69,13 +73,14 @@ object CapturePickerSheet {
 /** The sheet behind the tab "Log": as high as its rows. [leavesApp] says which of them open in the browser. */
 @Composable
 fun CapturePickerSheet(
+    showsCycleRow: Boolean,
     showsSymptomRow: Boolean,
     showsMedicationRow: Boolean,
     showsMoodRow: Boolean,
     leavesApp: (CapturePickerSheet.CaptureAction) -> Boolean,
     onSelect: (CapturePickerSheet.CaptureAction) -> Unit,
 ) {
-    val actions = CapturePickerSheet.visibleActions(showsSymptomRow, showsMedicationRow, showsMoodRow)
+    val actions = CapturePickerSheet.visibleActions(showsCycleRow, showsSymptomRow, showsMedicationRow, showsMoodRow)
     var measuredContentHeight by remember { mutableStateOf(0.dp) }
     val content = if (measuredContentHeight > 0.dp) measuredContentHeight else CapturePickerSheet.estimatedContentHeight(actions.size)
     val density = LocalDensity.current
@@ -119,7 +124,6 @@ private fun CapturePickerRow(action: CapturePickerSheet.CaptureAction, leavesApp
     }
 }
 
-// omitted: cycle, showsCycleRow, capture_picker_cycle_title, capture_picker_cycle_subtitle: who sees the cycle is decided by a gate that comes with its package
 // omitted: pulseTrigger, rowTapBeat, tappedAction, isTapped: each row runs its own hop
 // omitted: onCancel: nothing was chosen, so nothing happens
 // omitted: visibleActionsForTesting, measurementSymbol, id: read in place

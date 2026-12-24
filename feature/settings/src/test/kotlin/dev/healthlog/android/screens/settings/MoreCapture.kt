@@ -21,6 +21,7 @@ import dev.healthlog.android.services.KeychainKey
 import dev.healthlog.android.stores.AppContainer
 import dev.healthlog.android.stores.MoreRoute
 import dev.healthlog.android.stores.SettingsRoute
+import dev.healthlog.android.stores.WellbeingRoute
 import dev.healthlog.android.testing.capture.CaptureVariant
 import dev.healthlog.android.testing.capture.ScreenCapture
 import dev.healthlog.android.util.AppEnvironment
@@ -53,16 +54,17 @@ class MoreCapture(private val variant: CaptureVariant) : ScreenCapture(variant) 
     private fun More(container: AppContainer) = NavigationStack(
         container.appRouter.morePath,
         root = { MoreScreen(container) },
-        // The pages of the health record are another module's; the shell puts them here.
-        destination = { if (it in healthRecord) HLNavigationPage(onBack = { container.appRouter.morePath.pop() }, title = "$it") {} else HlMoreDestinations(it, container) },
+        // The pages of the health record and of the wellbeing are in modules of their own; the shell knows them.
+        destination = { if (it in elsewhere) HLNavigationPage(onBack = { container.appRouter.morePath.pop() }, title = "$it") {} else HlMoreDestinations(it, container) },
     )
 
     /** The rows that open a page of the app, by their identifier. */
     private val pushes = mapOf(
         MoreScreen.Layout.aboutMeRow.id to MoreRoute.aboutMe, MoreScreen.Layout.illnessRow.id to MoreRoute.illness,
         MoreScreen.Layout.vaccinationsRow.id to MoreRoute.vaccinations, MoreScreen.Layout.environmentRow.id to MoreRoute.environment,
+        MoreScreen.Layout.cycleRow.id to WellbeingRoute.cycle, MoreScreen.Layout.mentalWellbeingRow.id to WellbeingRoute.mentalWellbeing,
     )
-    private val healthRecord: Set<Any> = pushes.values.toSet()
+    private val elsewhere: Set<Any> = pushes.values.toSet()
 
     @Test
     fun more() {
@@ -115,7 +117,7 @@ class MoreCapture(private val variant: CaptureVariant) : ScreenCapture(variant) 
     @Test
     fun `every row of the list leads somewhere`() {
         assumeTrue(variant == CaptureVariant.englishDark)
-        val container = container()
+        val container = container().apply { moduleGate.apply(mapOf("cycle" to true)) }
         capture("more-rows", before = {
             for (row in MoreScreen.Layout.clinicalRows + MoreScreen.Layout.recordsRows) {
                 // These two stand only where the server names them.

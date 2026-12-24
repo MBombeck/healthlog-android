@@ -29,6 +29,7 @@ internal object OptimisticConflictCode {
     const val healthScoreConfig = "health_score_config_conflict"
     const val modules = "modules_conflict"
     const val aboutMe = "about_me_conflict"
+    const val moodTagLayout = "mood_tag_layout_conflict"
 }
 
 internal fun HLError.isOptimisticConflict(code: String): Boolean = this is HLError.Server && status == 409 && this.code == code
@@ -67,5 +68,4 @@ private fun conflictGiveUp(conflictCode: String, stop: String): HLError {
 }
 
 // omitted: OptimisticRetryStop: its two words stand where it stops
-// omitted: moodTagLayout: each comes with its area
 // omitted: invalidBaseToken, isInvalidBaseToken: a token is never sent as null, see OptimisticWriteBody

@@ -4899,6 +4899,9 @@
     <string name="mentalhealth_band_sci_belowthreshold">Possible insomnia range</string>
     <string name="mentalhealth_band_who5_good">Good well-being</string>
     <string name="mentalhealth_band_who5_low">Lower well-being</string>
+    <string name="mentalhealth_card_fill">Fill in</string>
+    <string name="mentalhealth_card_history">History</string>
+    <string name="mentalhealth_card_lasttaken">Last filled in</string>
     <string name="mentalhealth_chooseprompt">Choose a check-in</string>
     <string name="mentalhealth_considerprofessional">Your score is in a range where talking to a health professional may help. This is a gentle suggestion, not a diagnosis.</string>
     <string name="mentalhealth_considerwellbeing">Your well-being is in a lower range right now. It can help to talk it over with someone you trust or a health professional. This is a gentle suggestion, not a diagnosis.</string>
@@ -4914,13 +4917,18 @@
     <string name="mentalhealth_crisisresource_findahelpline_name">Find a helpline (worldwide directory)</string>
     <string name="mentalhealth_crisisresource_krisenchat_name">krisenchat (24/7 chat, young people)</string>
     <string name="mentalhealth_crisisresource_lifeline988_name">988 Suicide &amp; Crisis Lifeline</string>
+    <string name="mentalhealth_crisisresource_numero3114_name">3114, national suicide prevention number (France, 24/7, free)</string>
     <string name="mentalhealth_crisisresource_nummergegenkummer_name">Nummer gegen Kummer (for young people)</string>
+    <string name="mentalhealth_crisisresource_psychologicalassistance12356_name">National psychological assistance hotline 12356 (mainland China, at least 18 hours a day, hours vary by province)</string>
     <string name="mentalhealth_crisisresource_samu_name">SAMU medical emergency service (Brazil)</string>
     <string name="mentalhealth_crisisresource_sns24_name">SNS 24 psychological counselling (Portugal, 24/7, choose option 4)</string>
     <string name="mentalhealth_crisisresource_sosvozamiga_name">SOS Voz Amiga (Portugal, daily 3.30 pm to 12.30 am)</string>
     <string name="mentalhealth_crisisresource_suicideprevention109_name">Suicide prevention line 109 (South Korea, 24/7, free)</string>
     <string name="mentalhealth_crisisresource_telefonseelsorge_name">TelefonSeelsorge (24/7, free, confidential)</string>
     <string name="mentalhealth_crisisresource_telefonseelsorgeat_name">Telefonseelsorge Österreich (24/7, free, confidential)</string>
+    <string name="mentalhealth_crisisresource_telefonzaufania116111_name">Helpline for children and young people 116 111 (Poland, 24/7, free, anonymous)</string>
+    <string name="mentalhealth_crisisresource_telefonzaufania116123_name">Support line for adults in emotional crisis 116 123 (Poland, 24/7, free, anonymous)</string>
+    <string name="mentalhealth_crisisresource_telefonoamico_name">Telefono Amico Italia (Italy, 24/7)</string>
     <string name="mentalhealth_crisisresource_zelfmoordlijn1813_name">Zelfmoordlijn 1813 (Belgium, 24/7, free, anonymous)</string>
     <string name="mentalhealth_crisisresource_zelfmoordpreventie113_name">113 Zelfmoordpreventie (Netherlands, 24/7, free, anonymous, also by chat)</string>
     <string name="mentalhealth_disclaimer">This is a screening self-assessment, not a diagnosis. A high or low score does not mean you do or do not have a condition. Only a qualified health professional can diagnose. If you have concerns, please talk to your doctor.</string>
@@ -4958,14 +4966,21 @@
     <string name="mentalhealth_optinnote">Opt-in and private: your individual answers are encrypted, kept out of the AI Coach and exports, and never shared.</string>
     <string name="mentalhealth_progress">{current} / {total}</string>
     <string name="t_mentalhealth_progress_3969">%1$s / %2$s</string>
+    <string name="t_mentalhealth_progress_question_7816">Question %1$s of %2$s</string>
     <string name="mentalhealth_result_bandlabel">Range for this screen</string>
     <string name="mentalhealth_result_provisionalnote">Saved offline. Your result will sync once you\'re back online.</string>
+    <string name="t_mentalhealth_result_scoreof_3d8c">of %1$s</string>
     <string name="mentalhealth_result_takeanother">Take another check-in</string>
     <string name="mentalhealth_result_title">Your result</string>
     <string name="mentalhealth_result_totallabel">Total score</string>
     <string name="mentalhealth_start">Start</string>
     <string name="mentalhealth_submit">See my result</string>
     <string name="mentalhealth_submitting">Saving…</string>
+    <plurals name="t_mentalhealth_trend_sincefirst_0032"><item quantity="one">Since your first check-in on %1$s: %2$s%3$s point.</item><item quantity="other">Since your first check-in on %1$s: %2$s%3$s points.</item></plurals>
+    <plurals name="t_mentalhealth_trend_sinceprevious_b9cd"><item quantity="one">Since your previous check-in on %1$s: %2$s%3$s point.</item><item quantity="other">Since your previous check-in on %1$s: %2$s%3$s points.</item></plurals>
+    <string name="t_mentalhealth_trend_verdict_improved_250c">That reaches the %1$s-point change studies treat as meaningful, in the better direction.</string>
+    <string name="t_mentalhealth_trend_verdict_withinthresho_973e">That is smaller than the %1$s-point change studies treat as meaningful.</string>
+    <string name="t_mentalhealth_trend_verdict_worsened_841e">That reaches the %1$s-point change studies treat as meaningful, in the less good direction.</string>
     <string name="mentalhealth_wording_historyunvalidated">Answered in a translation that has not been scientifically validated</string>
     <string name="mentalhealth_wording_originalnote">The questions keep their validated original wording.</string>
     <string name="mentalhealth_wording_resultunvalidated">Answered in a translation that has not been scientifically validated; treat the result as orientation.</string>

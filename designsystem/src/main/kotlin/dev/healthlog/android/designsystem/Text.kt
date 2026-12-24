@@ -11,6 +11,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.takeOrElse
 import androidx.compose.ui.layout.layout
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextLayoutResult
@@ -87,7 +88,9 @@ fun Text(
         autoSize = if (lineLimit == null || minimumScaleFactor >= 1f) {
             null
         } else {
-            TextAutoSize.StepBased(minFontSize = style.fontSize * minimumScaleFactor, maxFontSize = style.fontSize, stepSize = 0.25.sp)
+            // Measured, not counted: from Android 14 on a large size grows less than a small one, so half of 28 sp can be 70 % of its height.
+            val smallest = with(LocalDensity.current) { (style.fontSize.toPx() * minimumScaleFactor).toSp() }
+            TextAutoSize.StepBased(minFontSize = smallest, maxFontSize = style.fontSize, stepSize = 0.25.sp)
         },
     )
 }

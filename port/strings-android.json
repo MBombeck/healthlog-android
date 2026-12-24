@@ -1150,6 +1150,351 @@
       "es": "ambrosía",
       "ko": "돼지풀",
       "nl": "ambrosia"
+    },
+    "mentalHealth.card.fill": {
+      "en": "Fill in",
+      "de": "Ausfüllen",
+      "es": "Rellenar",
+      "ko": "작성하기",
+      "nl": "Invullen"
+    },
+    "mentalHealth.card.history": {
+      "en": "History",
+      "de": "Verlauf",
+      "es": "Historial",
+      "ko": "기록",
+      "nl": "Geschiedenis"
+    },
+    "mentalHealth.card.lastTaken": {
+      "en": "Last filled in",
+      "de": "Zuletzt ausgefüllt",
+      "es": "Última vez",
+      "ko": "마지막 작성",
+      "nl": "Laatst ingevuld"
+    },
+    "mentalHealth.crisisResource.numero3114.name": {
+      "en": "3114, national suicide prevention number (France, 24/7, free)",
+      "de": "3114, nationale Nummer zur Suizidprävention (Frankreich, rund um die Uhr, kostenlos)",
+      "es": "3114, número nacional de prevención del suicidio (Francia, 24 horas, gratuito)",
+      "ko": "3114 국가 자살예방 전화 (프랑스, 24시간, 무료)",
+      "nl": "3114, nationaal nummer voor zelfmoordpreventie (Frankrijk, dag en nacht, gratis)"
+    },
+    "mentalHealth.crisisResource.telefonoAmico.name": {
+      "en": "Telefono Amico Italia (Italy, 24/7)",
+      "de": "Telefono Amico Italia (Italien, rund um die Uhr)",
+      "es": "Telefono Amico Italia (Italia, 24 horas)",
+      "ko": "Telefono Amico Italia (이탈리아, 24시간)",
+      "nl": "Telefono Amico Italia (Italië, dag en nacht)"
+    },
+    "mentalHealth.crisisResource.telefonZaufania116123.name": {
+      "en": "Support line for adults in emotional crisis 116 123 (Poland, 24/7, free, anonymous)",
+      "de": "Telefon für Erwachsene in seelischer Krise 116 123 (Polen, rund um die Uhr, kostenlos, anonym)",
+      "es": "Línea para adultos en crisis emocional 116 123 (Polonia, 24 horas, gratuita, anónima)",
+      "ko": "정서적 위기 성인 상담전화 116 123 (폴란드, 24시간, 무료, 익명)",
+      "nl": "Hulplijn voor volwassenen in emotionele crisis 116 123 (Polen, dag en nacht, gratis, anoniem)"
+    },
+    "mentalHealth.crisisResource.telefonZaufania116111.name": {
+      "en": "Helpline for children and young people 116 111 (Poland, 24/7, free, anonymous)",
+      "de": "Telefon für Kinder und Jugendliche 116 111 (Polen, rund um die Uhr, kostenlos, anonym)",
+      "es": "Línea para niños y jóvenes 116 111 (Polonia, 24 horas, gratuita, anónima)",
+      "ko": "아동 및 청소년 상담전화 116 111 (폴란드, 24시간, 무료, 익명)",
+      "nl": "Hulplijn voor kinderen en jongeren 116 111 (Polen, dag en nacht, gratis, anoniem)"
+    },
+    "mentalHealth.crisisResource.psychologicalAssistance12356.name": {
+      "en": "National psychological assistance hotline 12356 (mainland China, at least 18 hours a day, hours vary by province)",
+      "de": "Nationale Hotline für psychologische Hilfe 12356 (Festlandchina, mindestens 18 Stunden am Tag, Zeiten je Provinz)",
+      "es": "Línea nacional de asistencia psicológica 12356 (China continental, al menos 18 horas al día, horario según la provincia)",
+      "ko": "국가 심리지원 핫라인 12356 (중국 본토, 하루 18시간 이상, 운영 시간은 지역마다 다름)",
+      "nl": "Nationale hulplijn voor psychologische hulp 12356 (vasteland van China, ten minste 18 uur per dag, tijden per provincie)"
+    },
+    "mentalHealth.trend.sincePrevious %@ %@ %lld": {
+      "en": {
+        "stringUnit": {
+          "value": "Since your previous check-in on %1$@: %2$@%#@points@."
+        },
+        "substitutions": {
+          "points": {
+            "argNum": 3,
+            "formatSpecifier": "lld",
+            "variations": {
+              "plural": {
+                "one": {
+                  "stringUnit": {
+                    "value": "%arg point"
+                  }
+                },
+                "other": {
+                  "stringUnit": {
+                    "value": "%arg points"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "de": {
+        "stringUnit": {
+          "value": "Seit deinem vorigen Check-in am %1$@: %2$@%#@points@."
+        },
+        "substitutions": {
+          "points": {
+            "argNum": 3,
+            "formatSpecifier": "lld",
+            "variations": {
+              "plural": {
+                "one": {
+                  "stringUnit": {
+                    "value": "%arg Punkt"
+                  }
+                },
+                "other": {
+                  "stringUnit": {
+                    "value": "%arg Punkte"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "es": {
+        "stringUnit": {
+          "value": "Desde tu cuestionario anterior del %1$@: %2$@%#@points@."
+        },
+        "substitutions": {
+          "points": {
+            "argNum": 3,
+            "formatSpecifier": "lld",
+            "variations": {
+              "plural": {
+                "one": {
+                  "stringUnit": {
+                    "value": "%arg punto"
+                  }
+                },
+                "many": {
+                  "stringUnit": {
+                    "value": "%arg puntos"
+                  }
+                },
+                "other": {
+                  "stringUnit": {
+                    "value": "%arg puntos"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "ko": {
+        "stringUnit": {
+          "value": "%1$@ 이전 체크인 이후: %2$@%#@points@."
+        },
+        "substitutions": {
+          "points": {
+            "argNum": 3,
+            "formatSpecifier": "lld",
+            "variations": {
+              "plural": {
+                "other": {
+                  "stringUnit": {
+                    "value": "%arg 점"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "nl": {
+        "stringUnit": {
+          "value": "Sinds je vorige check-in op %1$@: %2$@%#@points@."
+        },
+        "substitutions": {
+          "points": {
+            "argNum": 3,
+            "formatSpecifier": "lld",
+            "variations": {
+              "plural": {
+                "one": {
+                  "stringUnit": {
+                    "value": "%arg punt"
+                  }
+                },
+                "other": {
+                  "stringUnit": {
+                    "value": "%arg punten"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "mentalHealth.trend.sinceFirst %@ %@ %lld": {
+      "en": {
+        "stringUnit": {
+          "value": "Since your first check-in on %1$@: %2$@%#@points@."
+        },
+        "substitutions": {
+          "points": {
+            "argNum": 3,
+            "formatSpecifier": "lld",
+            "variations": {
+              "plural": {
+                "one": {
+                  "stringUnit": {
+                    "value": "%arg point"
+                  }
+                },
+                "other": {
+                  "stringUnit": {
+                    "value": "%arg points"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "de": {
+        "stringUnit": {
+          "value": "Seit deinem ersten Check-in am %1$@: %2$@%#@points@."
+        },
+        "substitutions": {
+          "points": {
+            "argNum": 3,
+            "formatSpecifier": "lld",
+            "variations": {
+              "plural": {
+                "one": {
+                  "stringUnit": {
+                    "value": "%arg Punkt"
+                  }
+                },
+                "other": {
+                  "stringUnit": {
+                    "value": "%arg Punkte"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "es": {
+        "stringUnit": {
+          "value": "Desde tu primer cuestionario del %1$@: %2$@%#@points@."
+        },
+        "substitutions": {
+          "points": {
+            "argNum": 3,
+            "formatSpecifier": "lld",
+            "variations": {
+              "plural": {
+                "one": {
+                  "stringUnit": {
+                    "value": "%arg punto"
+                  }
+                },
+                "many": {
+                  "stringUnit": {
+                    "value": "%arg puntos"
+                  }
+                },
+                "other": {
+                  "stringUnit": {
+                    "value": "%arg puntos"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "ko": {
+        "stringUnit": {
+          "value": "%1$@ 첫 체크인 이후: %2$@%#@points@."
+        },
+        "substitutions": {
+          "points": {
+            "argNum": 3,
+            "formatSpecifier": "lld",
+            "variations": {
+              "plural": {
+                "other": {
+                  "stringUnit": {
+                    "value": "%arg 점"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "nl": {
+        "stringUnit": {
+          "value": "Sinds je eerste check-in op %1$@: %2$@%#@points@."
+        },
+        "substitutions": {
+          "points": {
+            "argNum": 3,
+            "formatSpecifier": "lld",
+            "variations": {
+              "plural": {
+                "one": {
+                  "stringUnit": {
+                    "value": "%arg punt"
+                  }
+                },
+                "other": {
+                  "stringUnit": {
+                    "value": "%arg punten"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "mentalHealth.trend.verdict.improved %lld": {
+      "en": "That reaches the %lld-point change studies treat as meaningful, in the better direction.",
+      "de": "Das erreicht die Veränderung von %lld Punkten, die Studien als bedeutsam ansehen, in die bessere Richtung.",
+      "es": "Alcanza el cambio de %lld puntos que los estudios consideran relevante, en la dirección favorable.",
+      "ko": "연구에서 의미 있다고 보는 %lld점 변화에 도달했고, 좋아지는 방향입니다.",
+      "nl": "Dat bereikt de verandering van %lld punten die studies als betekenisvol zien, in de betere richting."
+    },
+    "mentalHealth.trend.verdict.worsened %lld": {
+      "en": "That reaches the %lld-point change studies treat as meaningful, in the less good direction.",
+      "de": "Das erreicht die Veränderung von %lld Punkten, die Studien als bedeutsam ansehen, in die weniger gute Richtung.",
+      "es": "Alcanza el cambio de %lld puntos que los estudios consideran relevante, en la dirección menos favorable.",
+      "ko": "연구에서 의미 있다고 보는 %lld점 변화에 도달했고, 덜 좋은 방향입니다.",
+      "nl": "Dat bereikt de verandering van %lld punten die studies als betekenisvol zien, in de minder goede richting."
+    },
+    "mentalHealth.trend.verdict.withinThreshold %lld": {
+      "en": "That is smaller than the %lld-point change studies treat as meaningful.",
+      "de": "Das ist weniger als die Veränderung von %lld Punkten, die Studien als bedeutsam ansehen.",
+      "es": "Es menor que el cambio de %lld puntos que los estudios consideran relevante.",
+      "ko": "연구에서 의미 있다고 보는 %lld점 변화보다 작습니다.",
+      "nl": "Dat is minder dan de verandering van %lld punten die studies als betekenisvol zien."
+    },
+    "mentalHealth.result.scoreOf %lld": {
+      "en": "of %lld",
+      "de": "von %lld",
+      "es": "de %lld",
+      "ko": "/ %lld",
+      "nl": "van %lld"
+    },
+    "mentalHealth.progress.question %lld %lld": {
+      "en": "Question %1$lld of %2$lld",
+      "de": "Frage %1$lld von %2$lld",
+      "es": "Pregunta %1$lld de %2$lld",
+      "ko": "%2$lld개 중 %1$lld번째 질문",
+      "nl": "Vraag %1$lld van %2$lld"
     }
   },
   "kept": {

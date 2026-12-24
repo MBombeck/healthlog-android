@@ -1,0 +1,76 @@
+package dev.healthlog.android.repositories
+
+import dev.healthlog.android.Answer
+import dev.healthlog.android.models.mentalhealth.MentalHealthInstrument
+import dev.healthlog.android.models.mentalhealth.QuestionnaireWordingCatalog
+import dev.healthlog.android.stores.WellbeingStoreTest
+import dev.healthlog.android.util.AppLanguage
+import dev.healthlog.android.util.InMemoryUserDefaults
+import dev.healthlog.android.util.KnownServerVersion
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+/** The words of the questionnaires come from the server or not at all. Every sentence here is made up. */
+class QuestionnaireWordingRepositoryTest : WellbeingStoreTest() {
+    private val offering = InMemoryUserDefaults().apply { set(listOf(QuestionnaireWordingRepository.capability), forKey = KnownServerVersion.capabilitiesDefaultsKey) }
+
+    @After
+    fun forget() = QuestionnaireWordingCatalog.forget()
+
+    private fun file(language: String) = Answer.data(
+        """{"language":"$language","instruments":{"GAD7":{"validated":true,"source":"made up","stems":{"period":"stem $language"},"items":["item $language"],"anchors":{"all":{"0":"never"}},"functional":null}}}""",
+    )
+
+    private fun item(language: AppLanguage) = MentalHealthInstrument.gad7.wording(`in` = language)?.item(0)
+
+    @Test
+    fun `a server that does not offer them is not asked`() = onMain {
+        val repo = QuestionnaireWordingRepository(world.api, serverDefaults = InMemoryUserDefaults())
+        assertFalse(repo.isOffered)
+        assertFalse(repo.load(AppLanguage.de))
+        assertTrue(server.requests.isEmpty())
+        assertNull(item(AppLanguage.de))
+    }
+
+    /** The original stands beside a translation, so that a person can read what was translated. */
+    @Test
+    fun `the language of the person and the original are read once`() = onMain {
+        server.answer = { file(checkNotNull(it.url.queryParameter("locale"))) }
+        val repo = QuestionnaireWordingRepository(world.api, serverDefaults = offering)
+        assertTrue(repo.load(AppLanguage.de))
+        assertTrue(repo.load(AppLanguage.de))
+        assertEquals(listOf("locale=de", "locale=en"), server.requests.map { it.url.query })
+        assertEquals("item de", item(AppLanguage.de))
+        assertEquals("item en", item(AppLanguage.en))
+    }
+
+    @Test
+    fun `an answer in another language is not taken for the one that was asked for`() = onMain {
+        server.answer = { file("en") }
+        assertTrue(QuestionnaireWordingRepository(world.api, serverDefaults = offering).load(AppLanguage.ko))
+        assertNull(item(AppLanguage.ko))
+        assertEquals("item en", item(AppLanguage.en))
+    }
+
+    /** What was read before is there without a connection too. */
+    @Test
+    fun `the cache holds them for the next start`() = onMain {
+        val cache = cache()
+        server.answer = { file(checkNotNull(it.url.queryParameter("locale"))) }
+        assertTrue(QuestionnaireWordingRepository(world.api, cache, offering).load(AppLanguage.de))
+        QuestionnaireWordingCatalog.forget()
+        server.answer = { Answer(503) }
+        assertTrue(QuestionnaireWordingRepository(world.api, cache, offering).load(AppLanguage.de))
+        assertEquals("item de", item(AppLanguage.de))
+    }
+
+    @Test
+    fun `without an answer there is nothing to show`() = onMain {
+        server.answer = { Answer(503) }
+        assertFalse(QuestionnaireWordingRepository(world.api, serverDefaults = offering).load(AppLanguage.de))
+    }
+}

@@ -4899,6 +4899,9 @@
     <string name="mentalhealth_band_sci_belowthreshold">Rango de posible insomnio</string>
     <string name="mentalhealth_band_who5_good">Buen bienestar</string>
     <string name="mentalhealth_band_who5_low">Bienestar más bajo</string>
+    <string name="mentalhealth_card_fill">Rellenar</string>
+    <string name="mentalhealth_card_history">Historial</string>
+    <string name="mentalhealth_card_lasttaken">Última vez</string>
     <string name="mentalhealth_chooseprompt">Elige una revisión</string>
     <string name="mentalhealth_considerprofessional">Tu puntuación está en un rango en el que hablar con un profesional de salud puede ayudar. Es una sugerencia amable, no un diagnóstico.</string>
     <string name="mentalhealth_considerwellbeing">Tu bienestar está ahora en un rango más bajo. Puede ayudar hablarlo con alguien de confianza o con un profesional de salud. Es una sugerencia amable, no un diagnóstico.</string>
@@ -4914,13 +4917,18 @@
     <string name="mentalhealth_crisisresource_findahelpline_name">Find a Helpline (directorio mundial)</string>
     <string name="mentalhealth_crisisresource_krisenchat_name">krisenchat (chat 24/7, para jóvenes)</string>
     <string name="mentalhealth_crisisresource_lifeline988_name">988 Suicide &amp; Crisis Lifeline</string>
+    <string name="mentalhealth_crisisresource_numero3114_name">3114, número nacional de prevención del suicidio (Francia, 24 horas, gratuito)</string>
     <string name="mentalhealth_crisisresource_nummergegenkummer_name">Nummer gegen Kummer (para jóvenes)</string>
+    <string name="mentalhealth_crisisresource_psychologicalassistance12356_name">Línea nacional de asistencia psicológica 12356 (China continental, al menos 18 horas al día, horario según la provincia)</string>
     <string name="mentalhealth_crisisresource_samu_name">SAMU, urgencias médicas (Brasil)</string>
     <string name="mentalhealth_crisisresource_sns24_name">SNS 24, asesoramiento psicológico (Portugal, 24/7, opción 4)</string>
     <string name="mentalhealth_crisisresource_sosvozamiga_name">SOS Voz Amiga (Portugal, todos los días de 15:30 a 0:30)</string>
     <string name="mentalhealth_crisisresource_suicideprevention109_name">Línea de prevención del suicidio 109 (Corea del Sur, 24 horas, gratuita)</string>
     <string name="mentalhealth_crisisresource_telefonseelsorge_name">TelefonSeelsorge (24/7, gratuito y confidencial)</string>
     <string name="mentalhealth_crisisresource_telefonseelsorgeat_name">Telefonseelsorge Österreich (24/7, gratuito y confidencial)</string>
+    <string name="mentalhealth_crisisresource_telefonzaufania116111_name">Línea para niños y jóvenes 116 111 (Polonia, 24 horas, gratuita, anónima)</string>
+    <string name="mentalhealth_crisisresource_telefonzaufania116123_name">Línea para adultos en crisis emocional 116 123 (Polonia, 24 horas, gratuita, anónima)</string>
+    <string name="mentalhealth_crisisresource_telefonoamico_name">Telefono Amico Italia (Italia, 24 horas)</string>
     <string name="mentalhealth_crisisresource_zelfmoordlijn1813_name">Zelfmoordlijn 1813 (Bélgica, 24 horas, gratuito, anónimo)</string>
     <string name="mentalhealth_crisisresource_zelfmoordpreventie113_name">113 Zelfmoordpreventie (Países Bajos, 24 horas, gratuito, anónimo, también por chat)</string>
     <string name="mentalhealth_disclaimer">Esto es una autoevaluación de cribado, no un diagnóstico. Una puntuación alta o baja no significa que tengas o no tengas una enfermedad. Solo un profesional de la salud cualificado puede hacer un diagnóstico. Si tienes dudas, habla con tu médico.</string>
@@ -4958,14 +4966,21 @@
     <string name="mentalhealth_optinnote">Opcional y privado: tus respuestas individuales se cifran, quedan fuera del Coach de IA y de las exportaciones, y nunca se comparten.</string>
     <string name="mentalhealth_progress">{current} / {total}</string>
     <string name="t_mentalhealth_progress_3969">%1$s / %2$s</string>
+    <string name="t_mentalhealth_progress_question_7816">Pregunta %1$s de %2$s</string>
     <string name="mentalhealth_result_bandlabel">Rango para este cribado</string>
     <string name="mentalhealth_result_provisionalnote">Guardado sin conexión. Tu resultado se sincronizará cuando vuelvas a estar en línea.</string>
+    <string name="t_mentalhealth_result_scoreof_3d8c">de %1$s</string>
     <string name="mentalhealth_result_takeanother">Hacer otra revisión</string>
     <string name="mentalhealth_result_title">Tu resultado</string>
     <string name="mentalhealth_result_totallabel">Puntuación total</string>
     <string name="mentalhealth_start">Empezar</string>
     <string name="mentalhealth_submit">Ver mi resultado</string>
     <string name="mentalhealth_submitting">Guardando…</string>
+    <plurals name="t_mentalhealth_trend_sincefirst_0032"><item quantity="one">Desde tu primer cuestionario del %1$s: %2$s%3$s punto.</item><item quantity="many">Desde tu primer cuestionario del %1$s: %2$s%3$s puntos.</item><item quantity="other">Desde tu primer cuestionario del %1$s: %2$s%3$s puntos.</item></plurals>
+    <plurals name="t_mentalhealth_trend_sinceprevious_b9cd"><item quantity="one">Desde tu cuestionario anterior del %1$s: %2$s%3$s punto.</item><item quantity="many">Desde tu cuestionario anterior del %1$s: %2$s%3$s puntos.</item><item quantity="other">Desde tu cuestionario anterior del %1$s: %2$s%3$s puntos.</item></plurals>
+    <string name="t_mentalhealth_trend_verdict_improved_250c">Alcanza el cambio de %1$s puntos que los estudios consideran relevante, en la dirección favorable.</string>
+    <string name="t_mentalhealth_trend_verdict_withinthresho_973e">Es menor que el cambio de %1$s puntos que los estudios consideran relevante.</string>
+    <string name="t_mentalhealth_trend_verdict_worsened_841e">Alcanza el cambio de %1$s puntos que los estudios consideran relevante, en la dirección menos favorable.</string>
     <string name="mentalhealth_wording_historyunvalidated">Respondido con una traducción no validada científicamente</string>
     <string name="mentalhealth_wording_originalnote">Las preguntas conservan su redacción original validada.</string>
     <string name="mentalhealth_wording_resultunvalidated">Respondido con una traducción que no ha sido validada científicamente; toma el resultado como orientación.</string>

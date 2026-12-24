@@ -1,6 +1,7 @@
 package dev.healthlog.android.repositories
 
 import dev.healthlog.android.models.IntakeStatus
+import dev.healthlog.android.models.MoodEntry
 import dev.healthlog.android.services.APIClientProtocol
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.HLError
@@ -38,6 +39,9 @@ class OutboxReplayService(
     internal val rerunSleep: (suspend (seconds: Double) -> Unit)? = null,
     internal val sessionGate: OutboxReplaySessionGate? = null,
     internal val pause: suspend (seconds: Double) -> Unit = { kotlinx.coroutines.delay((it * 1000).toLong()) },
+    internal val moodRepo: MoodRepository? = null,
+    internal val mentalHealthRepo: MentalHealthRepository? = null,
+    internal val cycleRepo: CycleRepository? = null,
     dispatcher: CoroutineDispatcher = Dispatchers.Default,
     internal val measurementsRepo: MeasurementsRepository? = null,
     internal val userThresholdsRepo: UserThresholdsRepository? = null,
@@ -112,6 +116,9 @@ class OutboxReplayService(
             OutboxKind.createIllnessEpisode, OutboxKind.updateIllnessEpisode, OutboxKind.deleteIllnessEpisode, OutboxKind.restoreIllnessEpisode,
             OutboxKind.resolveIllnessEpisode, OutboxKind.upsertIllnessDayLog, OutboxKind.createSymptomEvent,
             -> dispatchIllness(op)
+            OutboxKind.logMood, OutboxKind.updateMood, OutboxKind.deleteMood -> return dispatchMood(op)
+            OutboxKind.logCycleDayLog, OutboxKind.updateCycleDayLog, OutboxKind.deleteCycleDayLog, OutboxKind.cyclePeriod -> dispatchCycle(op)
+            OutboxKind.createMentalHealthAssessment -> dispatchMentalHealth(op)
             else -> throw HLError.Unknown("Op-Kind ${op.kind.rawValue} is not replayed by this version")
         }
         return null
@@ -133,6 +140,33 @@ class OutboxReplayService(
         }
         val envelope = decode<OutboxQueue.Payloads.ReminderIntake>(op)
         medicationsRepo.replayReminderIntake(entry = envelope.entry, idempotencyKey = op.idempotencyKey)
+    }
+
+    private fun provisionalCreateLanded(localID: String, `as`: String): String? {
+        if (!OutboxQueue.isProvisionalEntityID(localID) || localID == `as`) return null
+        idRemap[localID] = `as`
+        return `as`
+    }
+
+    /** From `dispatchMeasurementsAndMood`. Whoever waits for a new entry learns the id it got. */
+    private suspend fun dispatchMood(op: OutboxQueue.Operation): String? {
+        val repo = moodRepo ?: throw HLError.Unknown("Op-Kind ${op.kind.rawValue}: moodRepo unwired")
+        when (op.kind) {
+            OutboxKind.logMood -> {
+                val entry = decode<MoodEntry>(op)
+                return provisionalCreateLanded(entry.id, `as` = repo.replay(entry, idempotencyKey = op.idempotencyKey).id)
+            }
+            OutboxKind.updateMood -> {
+                val p = decode<OutboxQueue.Payloads.UpdateMood>(op)
+                repo.replayUpdate(id = resolveEntityId(p.id, op), patch = p.patch, idempotencyKey = op.idempotencyKey)
+            }
+            OutboxKind.deleteMood -> {
+                val p = decode<OutboxQueue.Payloads.DeleteMood>(op)
+                repo.replayDelete(id = resolveEntityId(p.id, op), idempotencyKey = op.idempotencyKey)
+            }
+            else -> throw HLError.Unknown("dispatchMood received unexpected kind ${op.kind.rawValue}")
+        }
+        return null
     }
 
     private suspend fun dispatchMedications(op: OutboxQueue.Operation) {
@@ -182,6 +216,6 @@ class OutboxReplayService(
 internal val MedicationsRepository.client: APIClientProtocol
     get() = api
 
-// omitted: cycleRepo, workoutsRepo, mentalHealthRepo, MoodMirror, MoodMirrorDelete: each comes with its page
+// omitted: workoutsRepo, MoodMirror, MoodMirrorDelete: each comes with its page
 // omitted: healthKitDeliverySlot, syncTriggerGate, updatePathDefaults: Apple Health, and the way up from iOS 1.2
 // omitted: decoder, alreadyTakenSlot: hlJson, and `alreadyTakenNotifier`

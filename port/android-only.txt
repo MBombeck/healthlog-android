@@ -123,3 +123,15 @@ data/src/main/**/stores/VaccinationsStore.kt: new in iOS 1.7.3, gets its row whe
 feature/healthrecord/src/main/**/screens/vaccinations/*.kt: new in iOS 1.7.3, gets its rows when the reference moves
 feature/healthrecord/src/main/**/screens/HealthRecordRoutes.kt: the pages of the record on a stack, and its ways into other modules
 feature/healthrecord/src/main/**/screens/shared/FormHelpers.kt: two lines the forms of the record share
+core/src/main/**/screens/mentalhealth/MentalHealthHistoryPage.kt: in iOS since 1.7.3, gets its row when the reference moves
+data/src/main/**/repositories/QuestionnaireWordingRepository.kt: iOS has the questionnaires in its bundle, this app asks the server for them
+data/src/main/**/stores/MentalHealthStore+Result.kt: in iOS since 1.7.3, gets its row when the reference moves
+data/src/main/**/stores/WellbeingRoute.kt: the routes of the pages iOS pushes by a flag
+designsystem/src/main/**/MoodImage.kt: the pictures of the mood from the asset catalogue
+feature/wellbeing/src/main/**/screens/WellbeingDestinations.kt: navigationDestination of the pages of this module
+feature/wellbeing/src/main/**/screens/cycle/CycleDayPrefill.kt: DayLogPrefill from Screens/Illness; its row belongs to the module of the illness journal, which this one cannot see
+feature/wellbeing/src/main/**/screens/mentalhealth/MentalHealthHistoryPage.kt: in iOS since 1.7.3, gets its row when the reference moves
+feature/wellbeing/src/main/**/screens/mentalhealth/MentalHealthTrendWording.kt: in iOS since 1.7.3, gets its row when the reference moves
+feature/wellbeing/src/main/**/screens/mentalhealth/MentalWellbeingIntro.kt: in iOS since 1.7.3, gets its row when the reference moves
+feature/wellbeing/src/main/**/screens/shared/OnForeground.kt: onChange(of: scenePhase)
+feature/wellbeing/src/main/**/screens/shared/WeekdaySymbols.kt: the weekday symbols of Foundation's Calendar

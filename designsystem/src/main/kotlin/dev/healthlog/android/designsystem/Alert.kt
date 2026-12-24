@@ -24,7 +24,7 @@ import androidx.compose.ui.window.DialogProperties
 import androidx.compose.ui.window.DialogWindowProvider
 
 /** One answer of an [Alert]. */
-class AlertButton(val title: String, val role: ButtonRole? = null, val identifier: String? = null, val action: () -> Unit = {})
+class AlertButton(val title: String, val role: ButtonRole? = null, val identifier: String? = null, val action: () -> Unit = {}, val enabled: Boolean = true)
 
 /**
  * `.alert(_:isPresented:actions:message:)`: a card in the middle of the screen,
@@ -33,7 +33,7 @@ class AlertButton(val title: String, val role: ButtonRole? = null, val identifie
  * the role cancel.
  */
 @Composable
-fun Alert(title: String, isPresented: Boolean, onDismiss: () -> Unit, buttons: List<AlertButton>, message: String? = null) {
+fun Alert(title: String, isPresented: Boolean, onDismiss: () -> Unit, buttons: List<AlertButton>, message: String? = null, field: (@Composable () -> Unit)? = null) {
     if (!isPresented) return
     val cancel = {
         onDismiss()
@@ -62,6 +62,8 @@ fun Alert(title: String, isPresented: Boolean, onDismiss: () -> Unit, buttons: L
                 Text(title, Modifier.semantics { heading() }, Font.hlHeadline, SystemColor.label)
                 if (message != null) Text(message, font = Font.hlSubhead, foregroundStyle = SystemColor.secondaryLabel)
             }
+            // A text field among the actions stands above the answers.
+            field?.invoke()
             HLTileActionRow {
                 // The way out stands first in the row and the answer last, where the thumb is.
                 for (button in buttons.sortedBy { if (it.role == ButtonRole.cancel) 0 else 1 }) {
@@ -79,6 +81,7 @@ fun Alert(title: String, isPresented: Boolean, onDismiss: () -> Unit, buttons: L
 private fun AlertCapsule(button: AlertButton, action: () -> Unit) = Button(
     action,
     if (button.identifier != null) Modifier.testTag(button.identifier) else Modifier,
+    button.enabled,
 ) {
     Box(
         Modifier.fillMaxWidth().background(SystemColor.tertiarySystemFill, Capsule).heightIn(min = 48.dp).padding(horizontal = HLSpace.lg, vertical = HLSpace.sm),

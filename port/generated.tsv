@@ -15,6 +15,8 @@ data/src/test/resources/requests/body.reports.json	1.7.0	1cdb382785e3684c	0f0b09
 data/src/test/resources/requests/body.uploads.json	1.7.0	1cdb382785e3684c	1658867481c814aa
 data/src/test/resources/requests/body.visits.json	1.7.0	1cdb382785e3684c	33880dd5b364829b
 data/src/test/resources/requests/body.workouts.json	1.7.0	1cdb382785e3684c	b10e6df25752c0bd
+data/src/test/resources/requests/cycle.read.json	1.7.0	1cdb382785e3684c	6a911851e29eb8c4
+data/src/test/resources/requests/cycle.write.json	1.7.0	1cdb382785e3684c	d77bd2b649687122
 data/src/test/resources/requests/environment.read.json	1.7.0	1cdb382785e3684c	21b88cbe8b27fb5e
 data/src/test/resources/requests/illness.read.json	1.7.0	1cdb382785e3684c	26f121eb0d2d5eb2
 data/src/test/resources/requests/illness.symptoms.json	1.7.0	1cdb382785e3684c	bdd2c15fb8b17969
@@ -33,6 +35,10 @@ data/src/test/resources/requests/life.write.json	1.7.0	1cdb382785e3684c	bbf0671d
 data/src/test/resources/requests/medication.edit.json	1.7.0	1cdb382785e3684c	bbb5d2d9f61c23ff
 data/src/test/resources/requests/medications.detail.json	1.7.0	1cdb382785e3684c	bfdb2ad7b52e21d8
 data/src/test/resources/requests/medications.list.json	1.7.0	1cdb382785e3684c	d47c04b34cc64137
+data/src/test/resources/requests/mentalHealth.checks.json	1.7.0	1cdb382785e3684c	b8ae4ec8bf335aaa
+data/src/test/resources/requests/mood.read.json	1.7.0	1cdb382785e3684c	f1cc567950356568
+data/src/test/resources/requests/mood.tags.json	1.7.0	1cdb382785e3684c	0ab59ac059c7a1d3
+data/src/test/resources/requests/mood.write.json	1.7.0	1cdb382785e3684c	3bc5d23511af02f9
 data/src/test/resources/requests/records.allergies.json	1.7.0	1cdb382785e3684c	d930aebc877b8c09
 data/src/test/resources/requests/records.diabetes.json	1.7.0	1cdb382785e3684c	b00d3ba715f4c65e
 data/src/test/resources/requests/records.family.json	1.7.0	1cdb382785e3684c	21a47353c831eb13

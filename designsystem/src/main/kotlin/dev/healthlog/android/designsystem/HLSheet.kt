@@ -53,7 +53,7 @@ sealed interface HLSheetSize {
 // omitted: hlPresentingSizeClass, hlSheetIsDraggable, hlPresentedInSheet: tell a form sheet from a bottom sheet, see above
 // omitted: resolve, formFitted, formSystem, formHeight, page, unset, formDetent, showsDragIndicator, tallForm, proposedSize, sizing: see above
 // omitted: focusesOnOpen: always true here, see above
-// omitted: hlSheetHead: for a sheet with a navigation stack of its own (the mood check-in), not in the proof
+// inlined: hlSheetHead: HLSheetScaffold, which has the stack of the pages in a sheet
 
 object HLSheet {
     val detents: List<PresentationDetent> = HLSheetSize.Form.detents

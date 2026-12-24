@@ -36,6 +36,20 @@ fun HLDateFormat.Companion.relativeTime(date: Instant, now: Instant = HLClock.no
     ).format(amount.toInt().toDouble(), unit)
 }
 
+/** `RelativeDateTimeFormatter` with `.named` and `.abbreviated`: "3 hr. ago" within a day, beyond it the full days that passed: "yesterday", "2 wk. ago". */
+fun HLDateFormat.Companion.relativeShort(date: Instant, now: Instant = HLClock.now(), locale: Locale = Locale.getDefault(), calendar: Calendar = Calendar.current): String {
+    val seconds = date.timeIntervalSince(now)
+    val (amount, unit) = when {
+        abs(seconds) < 60 -> seconds.toInt() to RelativeDateTimeFormatter.RelativeDateTimeUnit.SECOND
+        abs(seconds) < 3600 -> (seconds / 60).toInt() to RelativeDateTimeFormatter.RelativeDateTimeUnit.MINUTE
+        abs(seconds) < 86400 -> (seconds / 3600).toInt() to RelativeDateTimeFormatter.RelativeDateTimeUnit.HOUR
+        else -> relativeComponents(calendar.days(from = now, to = date))
+    }
+    return RelativeDateTimeFormatter.getInstance(
+        ULocale.forLocale(locale), NumberFormat.getInstance(locale), RelativeDateTimeFormatter.Style.SHORT, DisplayContext.CAPITALIZATION_NONE,
+    ).format(amount.toDouble(), unit)
+}
+
 /** Days up to a week, weeks up to five, months up to a year, then years. */
 internal fun relativeComponents(days: Int): Pair<Int, RelativeDateTimeFormatter.RelativeDateTimeUnit> {
     val distance = abs(days)

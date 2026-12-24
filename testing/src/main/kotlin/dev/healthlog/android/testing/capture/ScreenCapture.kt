@@ -34,6 +34,7 @@ import dev.healthlog.android.designsystem.HLEnvironment
 import dev.healthlog.android.designsystem.HLGlassAudit
 import dev.healthlog.android.designsystem.HLMissingSymbols
 import dev.healthlog.android.designsystem.IcuFormats
+import dev.healthlog.android.designsystem.LocalHlDrawsBlur
 import dev.healthlog.android.designsystem.ResourceCatalogue
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.LocaleFormats
@@ -121,9 +122,12 @@ abstract class ScreenCapture(
                 openedAddresses += uri
             }
         }
+        // The renderer of the tests leaves the blur out, so what is drawn is the solid glass of a phone without it.
         compose.setContent {
-            HLEnvironment {
-                CompositionLocalProvider(LocalUriHandler provides browser) { Box(Modifier.fillMaxSize()) { key(showing) { content() } } }
+            CompositionLocalProvider(LocalHlDrawsBlur provides false) {
+                HLEnvironment {
+                    CompositionLocalProvider(LocalUriHandler provides browser) { Box(Modifier.fillMaxSize()) { key(showing) { content() } } }
+                }
             }
         }
         compose.runOnUiThread { ViewCompat.dispatchApplyWindowInsets(window, WindowInsetsCompat.CONSUMED) }

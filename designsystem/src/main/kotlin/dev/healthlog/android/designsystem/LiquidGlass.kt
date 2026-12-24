@@ -201,7 +201,23 @@ private fun Modifier.hlGlassOnPage(shape: Shape): Modifier {
 // inlined: HLGlassEffectContainer: the one group that uses it is a single surface here (HLHeaderActionGroup)
 
 /** An edge of the page that a bar stands at. */
-internal enum class HLScrollEdge { top, bottom }
+internal enum class HLScrollEdge {
+    top,
+    bottom,
+    ;
+
+    companion object {
+        /** How strong the edge is at the top of a page, [at] a share of its height: whole behind the words of the bar, down to [solid], and gone at its lower end. */
+        fun intensity(at: Float, solid: Float): Float = 1f - EaseIn.transform(((at - solid) / (1f - solid)).coerceIn(0f, 1f))
+    }
+}
+
+/**
+ * Whether the device blurs what scrolls under a bar. The machine that draws the
+ * captures says it can and does not, so there it is `false` and they show the
+ * edge of a device without a blur.
+ */
+val LocalHlDrawsBlur = compositionLocalOf { HazeBlurDefaults.isBlurEnabledByDefault() }
 
 /**
  * The soft scroll edge the system draws under a bar: what scrolls there loses
@@ -214,14 +230,14 @@ internal enum class HLScrollEdge { top, bottom }
 internal fun Modifier.hlScrollEdge(edge: HLScrollEdge, solid: Float, page: Color = HLSurface.primary): Modifier {
     val state = LocalHLGlassState.current
     val isGlass = HLSurfaceOpacity.resolve(LocalAccessibilityReduceTransparency.current) == HLSurfaceOpacity.Resolution.glass
-    if (state == null || !isGlass || !HazeBlurDefaults.isBlurEnabledByDefault()) {
+    if (state == null || !isGlass || !LocalHlDrawsBlur.current) {
         return drawBehind {
             val clear = page.opacity(0.0)
             drawRect(if (edge == HLScrollEdge.top) Brush.verticalGradient(0f to page, solid to page, 1f to clear) else Brush.verticalGradient(0f to clear, 1f - solid to page, 1f to page))
         }
     }
     HLGlassAudit.Marks(state, asSource = false)
-    val style = remember(edge, page) {
+    val style = remember(edge, page, solid) {
         HazeBlurStyle {
             blurRadius(HLScrollEdgeMetrics.radius)
             noiseFactor(0f)
@@ -229,7 +245,8 @@ internal fun Modifier.hlScrollEdge(edge: HLScrollEdge, solid: Float, page: Color
             colorEffects(listOf(HazeColorEffect.tint(page.copy(alpha = HLScrollEdgeMetrics.veil))))
             progressive(
                 when (edge) {
-                    HLScrollEdge.top -> HazeProgressive.verticalGradient(easing = EaseIn, startIntensity = 1f, endIntensity = 0f)
+                    // A line under the title must not be read through it, so the blur keeps its strength that far down.
+                    HLScrollEdge.top -> HazeProgressive.verticalGradient(easing = { 1f - HLScrollEdge.intensity(it, solid) }, startIntensity = 1f, endIntensity = 0f)
                     HLScrollEdge.bottom -> HazeProgressive.verticalGradient(easing = EaseOut, startIntensity = 0f, endIntensity = 1f)
                 },
             )

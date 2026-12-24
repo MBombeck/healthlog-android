@@ -28,16 +28,20 @@ fun <Value> HLFormPicker(
     enabled: Boolean = true,
     /** A second line of a choice, only in the menu. */
     detail: (Value) -> String? = { null },
+    systemImage: ((Value) -> String)? = null,
     label: @Composable (Value) -> String,
 ) {
     val row = modifier.fillMaxWidth().heightIn(min = HLLayout.rowMinHeight)
     if (HLFormPicker.stacks(LocalDynamicTypeSize.current)) {
         Column(row, verticalArrangement = Arrangement.spacedBy(HLSpace.xs, Alignment.CenterVertically)) {
             HLRowTitle(title)
-            MenuPicker(title, options, selection, onSelect, label, enabled = enabled, font = HLRowValue.Emphasis.setting.font, foregroundStyle = HLRowValue.Emphasis.setting.tint, wraps = true, detail = detail)
+            MenuPicker(
+                title, options, selection, onSelect, label, enabled = enabled, font = HLRowValue.Emphasis.setting.font,
+                foregroundStyle = HLRowValue.Emphasis.setting.tint, wraps = true, detail = detail, systemImage = systemImage,
+            )
         }
     } else {
-        Picker(title, options, selection, onSelect, label, row, enabled, detail)
+        Picker(title, options, selection, onSelect, label, row, enabled, detail, systemImage)
     }
 }
 

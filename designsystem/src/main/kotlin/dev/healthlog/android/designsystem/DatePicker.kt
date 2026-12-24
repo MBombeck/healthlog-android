@@ -48,6 +48,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.ProgressBarRangeInfo
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.hideFromAccessibility
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.progressBarRangeInfo
 import androidx.compose.ui.semantics.selected
@@ -120,6 +121,33 @@ fun DatePicker(
             capsules()
         }
     }
+}
+
+/** `.datePickerStyle(.graphical)`: the month stands open over the whole width, and under it a row with the time on a capsule. */
+@Composable
+fun GraphicalDatePicker(
+    selection: Instant,
+    onChange: (Instant) -> Unit,
+    modifier: Modifier = Modifier,
+    earliest: Instant? = null,
+    latest: Instant? = null,
+    zone: ZoneId = HLClock.zone(),
+) = Column(modifier.fillMaxWidth(), Arrangement.spacedBy(HLSpace.sm)) {
+    val shown = selection.atZone(zone)
+    CalendarMonth(
+        shown.toLocalDate(), earliest?.atZone(zone)?.toLocalDate(), latest?.atZone(zone)?.toLocalDate(), HLClock.now().atZone(zone).toLocalDate(),
+        LocalConfiguration.current.locales[0], Modifier.fillMaxWidth(),
+    ) { date ->
+        var next = ZonedDateTime.of(date, shown.toLocalTime(), zone).toInstant()
+        if (earliest != null && next < earliest) next = earliest
+        if (latest != null && next > latest) next = latest
+        onChange(next)
+    }
+    // The word the system puts there on iOS.
+    val time = localizedString("sleep.hypnogram.a11y.axis.time")
+    DatePicker(
+        selection, onChange, displayedComponents = setOf(DatePickerComponent.hourAndMinute), earliest = earliest, latest = latest, zone = zone, spokenLabel = time,
+    ) { Text(time, Modifier.semantics { hideFromAccessibility() }, Font.hlBody, SystemColor.label) }
 }
 
 @Composable
@@ -205,7 +233,15 @@ private fun DateCapsule(text: String, enabled: Boolean, spokenLabel: String?, pa
  * a month and a year that are far away.
  */
 @Composable
-private fun CalendarMonth(selected: LocalDate, earliest: LocalDate?, latest: LocalDate?, today: LocalDate, locale: Locale, onSelect: (LocalDate) -> Unit) {
+private fun CalendarMonth(
+    selected: LocalDate,
+    earliest: LocalDate?,
+    latest: LocalDate?,
+    today: LocalDate,
+    locale: Locale,
+    modifier: Modifier = Modifier.width(320.dp).padding(HLSpace.lg),
+    onSelect: (LocalDate) -> Unit,
+) {
     val first = remember { minOf(YearMonth.from(selected), YearMonth.from(earliest ?: selected.minusYears(100))) }
     val last = remember { maxOf(YearMonth.from(selected), YearMonth.from(latest ?: selected.plusYears(100))) }
     fun page(of: YearMonth): Int = ChronoUnit.MONTHS.between(first, of).toInt()
@@ -215,7 +251,7 @@ private fun CalendarMonth(selected: LocalDate, earliest: LocalDate?, latest: Loc
     val turning = rememberCoroutineScope()
     val chooseMonth = stringResource(R.string.calendar_choose_month)
     val firstDay = WeekFields.of(locale).firstDayOfWeek
-    Column(Modifier.width(320.dp).padding(HLSpace.lg), verticalArrangement = Arrangement.spacedBy(HLSpace.sm)) {
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(HLSpace.sm)) {
         Row(Modifier.heightIn(min = HLHitTarget.minimum), verticalAlignment = Alignment.CenterVertically) {
             Button({ choosesMonth = !choosesMonth }, Modifier.semantics { onClick(chooseMonth, null) }) {
                 Row(Modifier.heightIn(min = HLHitTarget.minimum), Arrangement.spacedBy(HLSpace.xs), Alignment.CenterVertically) {
@@ -324,6 +360,7 @@ private fun DayCell(day: LocalDate, isSelected: Boolean, isToday: Boolean, isEna
             if (isSelected) selected = true
         },
         isEnabled,
+        SystemButtonStyle,
     ) {
         Box(Modifier.fillMaxWidth().height(CELL), contentAlignment = Alignment.Center) {
             Box(Modifier.size(CELL).background(if (isSelected) HLText.primary else Color.Transparent, Circle), contentAlignment = Alignment.Center) {
@@ -343,7 +380,7 @@ private fun DayCell(day: LocalDate, isSelected: Boolean, isToday: Boolean, isEna
 }
 
 @Composable
-private fun MonthButton(symbol: String, label: String, enabled: Boolean, action: () -> Unit) = Button(action, Modifier.semantics { contentDescription = label }, enabled) {
+private fun MonthButton(symbol: String, label: String, enabled: Boolean, action: () -> Unit) = Button(action, Modifier.semantics { contentDescription = label }, enabled, SystemButtonStyle) {
     Box(Modifier.size(HLHitTarget.minimum), contentAlignment = Alignment.Center) {
         Image(symbol, font = Font.hlHeadline, foregroundStyle = if (enabled) HLText.primary else SystemColor.tertiaryLabel)
     }

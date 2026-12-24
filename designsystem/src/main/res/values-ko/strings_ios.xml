@@ -4899,6 +4899,9 @@
     <string name="mentalhealth_band_sci_belowthreshold">불면증 가능 구간</string>
     <string name="mentalhealth_band_who5_good">웰빙 좋음</string>
     <string name="mentalhealth_band_who5_low">웰빙 낮음</string>
+    <string name="mentalhealth_card_fill">작성하기</string>
+    <string name="mentalhealth_card_history">기록</string>
+    <string name="mentalhealth_card_lasttaken">마지막 작성</string>
     <string name="mentalhealth_chooseprompt">점검을 선택하세요</string>
     <string name="mentalhealth_considerprofessional">점수가 전문가와 이야기해 보면 도움이 될 수 있는 구간이에요. 진단이 아니라 가벼운 제안이에요.</string>
     <string name="mentalhealth_considerwellbeing">지금은 웰빙이 낮은 구간이에요. 믿을 수 있는 사람이나 전문가와 이야기해 보면 도움이 될 수 있어요. 진단이 아니라 가벼운 제안이에요.</string>
@@ -4914,13 +4917,18 @@
     <string name="mentalhealth_crisisresource_findahelpline_name">Find a helpline (전 세계 상담 전화 목록)</string>
     <string name="mentalhealth_crisisresource_krisenchat_name">krisenchat (24시간 채팅, 청소년 대상)</string>
     <string name="mentalhealth_crisisresource_lifeline988_name">988 Suicide &amp; Crisis Lifeline</string>
+    <string name="mentalhealth_crisisresource_numero3114_name">3114 국가 자살예방 전화 (프랑스, 24시간, 무료)</string>
     <string name="mentalhealth_crisisresource_nummergegenkummer_name">Nummer gegen Kummer (청소년 대상)</string>
+    <string name="mentalhealth_crisisresource_psychologicalassistance12356_name">국가 심리지원 핫라인 12356 (중국 본토, 하루 18시간 이상, 운영 시간은 지역마다 다름)</string>
     <string name="mentalhealth_crisisresource_samu_name">SAMU 응급의료 서비스 (브라질)</string>
     <string name="mentalhealth_crisisresource_sns24_name">SNS 24 심리 상담 (포르투갈, 24시간 연중무휴, 4번 선택)</string>
     <string name="mentalhealth_crisisresource_sosvozamiga_name">SOS Voz Amiga (포르투갈, 매일 15:30~00:30)</string>
     <string name="mentalhealth_crisisresource_suicideprevention109_name">자살예방상담전화 109 (24시간, 무료)</string>
     <string name="mentalhealth_crisisresource_telefonseelsorge_name">TelefonSeelsorge (24시간 연중무휴, 무료, 비밀 보장)</string>
     <string name="mentalhealth_crisisresource_telefonseelsorgeat_name">Telefonseelsorge Österreich (24시간 연중무휴, 무료, 비밀 보장)</string>
+    <string name="mentalhealth_crisisresource_telefonzaufania116111_name">아동 및 청소년 상담전화 116 111 (폴란드, 24시간, 무료, 익명)</string>
+    <string name="mentalhealth_crisisresource_telefonzaufania116123_name">정서적 위기 성인 상담전화 116 123 (폴란드, 24시간, 무료, 익명)</string>
+    <string name="mentalhealth_crisisresource_telefonoamico_name">Telefono Amico Italia (이탈리아, 24시간)</string>
     <string name="mentalhealth_crisisresource_zelfmoordlijn1813_name">Zelfmoordlijn 1813 (벨기에, 24시간, 무료, 익명)</string>
     <string name="mentalhealth_crisisresource_zelfmoordpreventie113_name">113 Zelfmoordpreventie (네덜란드, 24시간, 무료, 익명, 채팅 가능)</string>
     <string name="mentalhealth_disclaimer">이 검사는 선별용 자가 평가이며 진단이 아니에요. 점수가 높거나 낮다고 해서 어떤 질환이 있거나 없다는 뜻은 아니에요. 진단은 자격을 갖춘 의료 전문가만 할 수 있어요. 걱정되는 점이 있다면 의사와 상담해 주세요.</string>
@@ -4958,14 +4966,21 @@
     <string name="mentalhealth_optinnote">선택 사항이며 비공개예요. 개별 답변은 암호화되고, AI 코치와 내보내기에서 제외되며, 절대 공유되지 않아요.</string>
     <string name="mentalhealth_progress">{total}개 중 {current}번째</string>
     <string name="t_mentalhealth_progress_3969">%2$s문항 중 %1$s번째</string>
+    <string name="t_mentalhealth_progress_question_7816">%2$s개 중 %1$s번째 질문</string>
     <string name="mentalhealth_result_bandlabel">이 검사의 구간</string>
     <string name="mentalhealth_result_provisionalnote">오프라인으로 저장했어요. 다시 온라인이 되면 결과가 동기화돼요.</string>
+    <string name="t_mentalhealth_result_scoreof_3d8c">/ %1$s</string>
     <string name="mentalhealth_result_takeanother">다른 점검 하기</string>
     <string name="mentalhealth_result_title">내 결과</string>
     <string name="mentalhealth_result_totallabel">총점</string>
     <string name="mentalhealth_start">시작</string>
     <string name="mentalhealth_submit">결과 보기</string>
     <string name="mentalhealth_submitting">저장 중…</string>
+    <plurals name="t_mentalhealth_trend_sincefirst_0032"><item quantity="other">%1$s 첫 체크인 이후: %2$s%3$s 점.</item></plurals>
+    <plurals name="t_mentalhealth_trend_sinceprevious_b9cd"><item quantity="other">%1$s 이전 체크인 이후: %2$s%3$s 점.</item></plurals>
+    <string name="t_mentalhealth_trend_verdict_improved_250c">연구에서 의미 있다고 보는 %1$s점 변화에 도달했고, 좋아지는 방향입니다.</string>
+    <string name="t_mentalhealth_trend_verdict_withinthresho_973e">연구에서 의미 있다고 보는 %1$s점 변화보다 작습니다.</string>
+    <string name="t_mentalhealth_trend_verdict_worsened_841e">연구에서 의미 있다고 보는 %1$s점 변화에 도달했고, 덜 좋은 방향입니다.</string>
     <string name="mentalhealth_wording_historyunvalidated">과학적으로 검증되지 않은 번역으로 답함</string>
     <string name="mentalhealth_wording_originalnote">질문은 검증된 원문 그대로입니다.</string>
     <string name="mentalhealth_wording_resultunvalidated">과학적으로 검증되지 않은 번역으로 답했어요. 결과는 참고용으로만 봐 주세요.</string>

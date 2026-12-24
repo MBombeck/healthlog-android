@@ -285,7 +285,7 @@ def used():
 
 
 # Material Symbols draws these the same with and without a fill: there is no area to fill.
-NO_AREA = {"square.and.arrow.down"}
+NO_AREA = {"smoke", "square.and.arrow.down"}
 
 
 def same_as_filled(rows, lines):

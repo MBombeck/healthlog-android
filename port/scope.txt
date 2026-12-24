@@ -590,3 +590,25 @@ HealthLog/Stores/LifeCircumstancesStore.swift
 HealthLog/Stores/LifeCircumstancesStore+AuditC.swift
 HealthLog/Stores/EnvironmentStore.swift
 HealthLog/Stores/MovementStore.swift
+
+# Mood, mental health and cycle
+HealthLog/Screens/Mood/*.swift
+HealthLog/Screens/MentalHealth/*.swift
+HealthLog/Screens/Cycle/*.swift
+HealthLog/Screens/Insights/Sub/InsightsMoodPage.swift
+HealthLog/Screens/Shared/HistoryLineChart.swift
+HealthLog/Screens/Dashboard/Tiles/HLDashboardTile+TrendChip.swift
+HealthLog/Models/Cycle/*.swift
+HealthLog/Models/MentalHealth/*.swift
+HealthLog/Models/Mood*.swift
+HealthLog/Repositories/CycleRepository*.swift
+HealthLog/Repositories/MentalHealthRepository.swift
+HealthLog/Repositories/Mood*.swift
+HealthLog/Services/CycleGate.swift
+HealthLog/Services/MoodAnalysisCache.swift
+HealthLog/Stores/AppContainer+Cycle.swift
+HealthLog/Stores/CycleStore*.swift
+HealthLog/Stores/MentalHealthStore*.swift
+HealthLog/Stores/MoodRelationsStore.swift
+HealthLog/Stores/MoodStore.swift
+HealthLog/Stores/MoodTag*.swift

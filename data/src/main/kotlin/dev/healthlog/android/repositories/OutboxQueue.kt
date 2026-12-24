@@ -1,5 +1,9 @@
 package dev.healthlog.android.repositories
 
+import dev.healthlog.android.models.MoodEntryPatch
+import dev.healthlog.android.models.cycle.CycleDayLogPatch
+import dev.healthlog.android.models.cycle.CycleDayLogWrite
+import dev.healthlog.android.models.cycle.CyclePeriodRequest
 import dev.healthlog.android.services.HLLog
 import dev.healthlog.android.services.KeychainKey
 import dev.healthlog.android.services.KeychainStoring
@@ -106,6 +110,24 @@ class OutboxQueue(
         /** `takeMedication` over the bulk route. */
         @Serializable
         data class ReminderIntake(val entry: MedicationsRepository.BulkIntakeEntry)
+
+        @Serializable
+        data class UpdateMood(val id: String, val patch: MoodEntryPatch)
+
+        @Serializable
+        data class DeleteMood(val id: String)
+
+        @Serializable
+        data class LogCycleDayLog(val write: CycleDayLogWrite)
+
+        @Serializable
+        data class UpdateCycleDayLog(val id: String, val patch: CycleDayLogPatch)
+
+        @Serializable
+        data class DeleteCycleDayLog(val id: String)
+
+        @Serializable
+        data class CyclePeriod(val request: CyclePeriodRequest)
 
         /** `logMedicationIntake` over the route of one medication. */
         @Serializable
@@ -300,9 +322,10 @@ class OutboxQueue(
 // omitted: WriteRefusal, noBackgroundExecutionTime, description, mutateStore: iOS ends an app that holds a file while it is put to sleep; Android does not
 // omitted: StoreHandle, deferred, makeWithRecovery, defaultOwnerProvider, defaultAuthTokenProvider: AppContainer hands in the store and the account
 // omitted: UpdateMeasurement, DeleteMeasurement, BulkDeleteMeasurements, UpdateThresholds: MeasurementOutboxPayloads and ThresholdOutboxPayloads, beside their repositories
-// omitted: CreateMedicationSideEffect, DeleteMedicationSideEffect, CreateMedicationInventory, UpdateMedicationInventory, DeleteMedicationInventory: TherapyLogOutboxPayloads, beside its repository
-// omitted: UpdateMood, DeleteMood, UpdateInsightsLayout, LogCycleDayLog, UpdateCycleDayLog, DeleteCycleDayLog, CyclePeriod, UploadWorkoutBatch: each comes with the page that writes it
-// omitted: diastolicId, diastolicValue, glucoseContext, ids, layout, logId, itemId, write, request, workouts: fields of those payloads
+// omitted: CreateMedicationSideEffect, DeleteMedicationSideEffect, CreateMedicationInventory, UpdateMedicationInventory: TherapyLogOutboxPayloads, beside its repository
+// omitted: DeleteMedicationInventory: TherapyLogOutboxPayloads, beside its repository
+// omitted: UpdateInsightsLayout, UploadWorkoutBatch: each comes with the page that writes it
+// omitted: diastolicId, diastolicValue, glucoseContext, ids, layout, logId, itemId, workouts: fields of those payloads
 // omitted: maxDeltasBetweenFullReads, injectFault, clearFaults, useCipher: a test sets `injectedFaults`, the cipher comes with the store
 // omitted: bearerToken, authorizationHeader, validatesCredentialGeneration: fields of AuthLease
 // omitted: legacyWrite: a name older rows of iOS have; there are none here

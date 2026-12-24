@@ -14,3 +14,5 @@ GET /api/medications/{id}/intake	after a skip, on a server before 1.49	the app a
 GET /api/medications/{id}/intake	after a mark, a correction or a refusal on the page of a medication	iOS reads its pages again	the row may have another id, and without the dose history the page shows only these
 DELETE /api/medications/{id}/intake/{eventId}	a skip after the times of the plan were changed	the server looks up a skip in the plan of its day, as it does a dose taken	the skip lay on the nearest slot of the new plan, a dose nobody meant; it is taken back and told. iOS sends the skip by the row
 DELETE /api/medications/{id}/intake/{eventId}	an entry of the history	iOS names the version	the version of the row goes along where the server checks it
+GET /api/measurement-reminders	the page of the self-checks	the reminders of the preventive care	"next due" on the card of a questionnaire; nothing else there reads it
+GET /api/mental-health/wording	the page of the self-checks, only here	stays	iOS brings the questions along; this app may not, so it asks the server that offers them

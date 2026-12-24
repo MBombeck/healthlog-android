@@ -6,7 +6,7 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** Transferred from HealthLogTests/Stores/CycleProjectionTests.swift. The words of the card are in `CycleScreenModelTests`. */
+/** Transferred from HealthLogTests/Stores/CycleProjectionTests.swift. The words of the card are in `CycleCalendarV1391Tests`. */
 class CycleProjectionTests {
     private fun decode(extra: String) = hlJson.decodeFromString<CycleCalendarResponse>("""{"days":[]$extra}""")
 

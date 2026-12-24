@@ -267,7 +267,7 @@ HealthLogTests/Repositories/MoodDurableWriteTests.swift	HealthLog/Models/Mood.sw
 HealthLogTests/Repositories/MoodHealthMirrorReconcileTests.swift	HealthLog/Models/Mood.swift	4	open
 HealthLogTests/Repositories/MoodHistoryCustomRangeProfileDayTests.swift	HealthLog/Models/Mood.swift	3	open
 HealthLogTests/Repositories/MoodLogRetirementTests.swift	HealthLog/Models/Mood.swift	9	open
-HealthLogTests/Repositories/MoodRecentPaginationTests.swift	HealthLog/Models/Mood.swift	6	open
+HealthLogTests/Repositories/MoodRecentPaginationTests.swift	HealthLog/Models/Mood.swift	6	transferred
 HealthLogTests/Repositories/MoodRepositorySWRTests.swift	HealthLog/Repositories/MoodRepository.swift	3	open
 HealthLogTests/Repositories/MoodRepositoryTests.swift	HealthLog/Repositories/MoodRepository.swift	1	open
 HealthLogTests/Repositories/MoodTagCatalogTests.swift	HealthLog/Models/MoodTagCatalog.swift	19	transferred
@@ -462,8 +462,8 @@ HealthLogTests/Stores/AuthStoreFlowConvergenceTests.swift	HealthLog/Stores/AuthS
 HealthLogTests/Stores/BackendAvailabilityTests.swift	HealthLog/Stores/BackendAvailability.swift	5	open
 HealthLogTests/Stores/BloodPressureReadingDeleteTests.swift	HealthLog/Stores/MeasurementsStore+ReadingDelete.swift	7	open
 HealthLogTests/Stores/CycleBoundaryReplayReloadTests.swift	HealthLog/Screens/Cycle/CycleHistoryChart.swift	2	open
-HealthLogTests/Stores/CycleCalendarV1391Tests.swift	HealthLog/Screens/Cycle/CycleHistoryChart.swift	5	open
-HealthLogTests/Stores/CycleCalendarV139Tests.swift	HealthLog/Screens/Cycle/CycleHistoryChart.swift	10	open
+HealthLogTests/Stores/CycleCalendarV1391Tests.swift	HealthLog/Screens/Cycle/CycleHistoryChart.swift	5	transferred
+HealthLogTests/Stores/CycleCalendarV139Tests.swift	HealthLog/Screens/Cycle/CycleHistoryChart.swift	10	transferred
 HealthLogTests/Stores/CycleForecastWithheldH4Tests.swift	HealthLog/Screens/Cycle/CycleHistoryChart.swift	4	transferred
 HealthLogTests/Stores/CycleGateTests.swift	HealthLog/Services/CycleGate.swift	18	open
 HealthLogTests/Stores/CyclePredictionProvenanceTests.swift	HealthLog/Models/Cycle/CyclePredictionProvenance.swift	4	transferred
@@ -567,7 +567,7 @@ HealthLogTests/Stores/MoodStabilityWindowTests.swift	HealthLog/Models/MoodStabil
 HealthLogTests/Stores/MoodStoreTagSuggestionsTests.swift	HealthLog/Stores/MoodStore.swift	6	open
 HealthLogTests/Stores/MoodStoreTodayCountTests.swift	HealthLog/Stores/MoodStore.swift	2	open
 HealthLogTests/Stores/MoodStoreUndoLogTests.swift	HealthLog/Stores/MoodStore.swift	2	transferred
-HealthLogTests/Stores/MoodTagManagementStoreTests.swift	HealthLog/Stores/MoodTagManagementStore.swift	2	open
+HealthLogTests/Stores/MoodTagManagementStoreTests.swift	HealthLog/Stores/MoodTagManagementStore.swift	2	transferred
 HealthLogTests/Stores/OnboardingTourStoreTests.swift	HealthLog/Stores/OnboardingTourStore.swift	15	open
 HealthLogTests/Stores/RevalidationGateTests.swift	HealthLog/Stores/RevalidationGate.swift	5	open
 HealthLogTests/Stores/SettingsStoreAccountLanguageTests.swift	HealthLog/Stores/SettingsStore.swift	9	open

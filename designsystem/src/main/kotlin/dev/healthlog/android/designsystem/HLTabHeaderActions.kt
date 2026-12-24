@@ -1,15 +1,21 @@
 package dev.healthlog.android.designsystem
 
 import android.content.Intent
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
 
 /** One action in a tab header or in the bar of a pushed page. Its role fixes its place, so every page puts the same symbol in the same spot. */
 class HLTabHeaderAction private constructor(
@@ -215,11 +221,34 @@ object HLPageActions {
 @Composable
 internal fun HLPageActions(actions: HLTabHeaderActions) {
     val (group, primary) = HLPageActions.split(actions)
-    if (group.isNotEmpty()) HLTabHeaderGlassGroup { for (item in group) key(item.id) { HeaderSymbol(item) } }
-    if (primary != null) HLTabHeaderGlassGroup { HeaderSymbol(primary) }
+    if (group.isNotEmpty()) HLTabHeaderGlassGroup { for (item in group) key(item.id) { HLPageActionItem(item) } }
+    if (primary != null) HLTabHeaderGlassGroup { HLPageActionItem(primary) }
+}
+
+/** One symbol in the bar of a pushed page. The bar belongs to the system: the symbol has the ink and the size of the back button and grows with no text size. */
+@Composable
+private fun HLPageActionItem(item: HLTabHeaderAction) {
+    val label = item.label
+    val modifier = Modifier.hlOptionalIdentifier(item.identifier).semantics {
+        contentDescription = label
+        if (item.isSelected) selected = true
+    }
+    when (val kind = item.kind) {
+        is HLTabHeaderAction.Kind.Button -> Button(kind.action, modifier) { HLBarSymbol(item.systemImage, item.isSelected) }
+        is HLTabHeaderAction.Kind.Menu -> Menu(kind.content, modifier) { HLBarSymbol(item.systemImage, item.isSelected) }
+        is HLTabHeaderAction.Kind.Info -> HLInfoButton(kind.content, item.identifier ?: kind.content.identifier, style = HLInfoButton.Style.toolbar)
+        is HLTabHeaderAction.Kind.Share -> {
+            val share = rememberShare()
+            Button({ share(kind.text) }, modifier) { HLBarSymbol(item.systemImage, item.isSelected) }
+        }
+    }
+}
+
+@Composable
+internal fun HLBarSymbol(systemImage: String, isSelected: Boolean = false) = Box(Modifier.size(HLLayout.iconButton), Alignment.Center) {
+    Image(systemImage, font = NavigationBarMetrics.symbol, foregroundStyle = HLText.primary, filled = isSelected)
 }
 
 // omitted: control: Kind.Share, the only control anyone passes
 // omitted: hlPageActions: HLPageActions, for the trailing place of HLNavigationPage
-// omitted: item, actions: the bar and the header draw the same symbol
-// inlined: HLPageActionItem: the bar and the header draw the same symbol
+// inlined: symbol: HLBarSymbol

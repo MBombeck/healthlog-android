@@ -19,6 +19,9 @@ write("charts", chartRows())
 write("decoders", decoderRows())
 write("formats", formatRows())
 write("form", formRows())
+write("cycle", cycleRows())
+write("checks", checkRows())
+write("mood", moodRows())
 
 /// One file: groups of rows, a row per line, so a change shows as the lines it is.
 func write(_ name: String, _ groups: [(String, [Row])]) {

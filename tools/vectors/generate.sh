@@ -25,6 +25,8 @@ ios/Screens/Medications/CadenceFormModel.swift
 ios/Screens/Medications/ActiveMedicationsSection+AdHocResolution.swift
 ios/Screens/Medications/MedicationCadenceLogic.swift
 ios/Screens/Medications/MedicationLowStockTrigger.swift
+ios/Screens/Mood/MoodInsights.swift
+ios/Screens/Mood/MoodTrendSeries.swift
 ios/WidgetShared/MedicationDoseVocabulary.swift
 cut
 LIST
@@ -48,6 +50,12 @@ cut_block() { # <file> <first line, as a pattern> <indentation>
     cut_block Stores/ChartDetailStore.swift 'public enum Range' '    '
     echo '}'
 } > core/cut/Charts.swift
+{
+    echo 'import Foundation'
+    echo 'enum MoodTrendChart {'
+    cut_block Screens/Mood/MoodTrendChart.swift 'struct Entry' '    '
+    echo '}'
+} > core/cut/Mood.swift
 {
     echo 'import SwiftUI'
     # Named by the code below, reached by no input.

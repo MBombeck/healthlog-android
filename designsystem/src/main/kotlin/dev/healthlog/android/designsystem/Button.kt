@@ -31,6 +31,10 @@ val PlainButtonStyle = ButtonStyle { interactionSource ->
  * SwiftUI's `Button(action:label:)`, without any look of its own. The button is
  * as large as its label; Android takes taps up to 48 dp around it, so a control
  * that reaches past its drawing on iOS needs nothing here.
+ *
+ * It speaks as one, with every word of its label. [containsChildren] is
+ * `.accessibilityElement(children: .contain)`: a card that has a label of its
+ * own and buttons on it, whose parts stay elements of their own.
  */
 @Composable
 fun Button(
@@ -38,6 +42,7 @@ fun Button(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
     style: ButtonStyle = PlainButtonStyle,
+    containsChildren: Boolean = false,
     label: @Composable () -> Unit,
 ) {
     val interactionSource = remember { MutableInteractionSource() }
@@ -48,5 +53,5 @@ fun Button(
             .then(style.modifier(interactionSource)),
         contentAlignment = Alignment.Center,
         propagateMinConstraints = true,
-    ) { CompositionLocalProvider(LocalIsEnabled provides isEnabled, content = label) }
+    ) { CompositionLocalProvider(LocalIsEnabled provides isEnabled, LocalIsLabel provides !containsChildren, content = label) }
 }

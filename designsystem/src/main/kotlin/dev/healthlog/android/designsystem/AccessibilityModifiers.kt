@@ -6,9 +6,11 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.ReadOnlyComposable
+import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import dev.chrisbanes.haze.HazeInput
 import dev.chrisbanes.haze.blur.HazeBlurDefaults
@@ -18,6 +20,17 @@ import dev.chrisbanes.haze.blur.hazeBlur
 
 // omitted: HLMaterialBackground, resolved: a view behind the content there, the modifier hlMaterialBackground here
 // omitted: withHLAnimation: Compose animates the value that moves, not a block that changes it; the spec comes from hlAnimation
+
+/** Whether what is composed here is the label of a control. */
+internal val LocalIsLabel = compositionLocalOf { false }
+
+/**
+ * `.accessibilityElement(children: .combine)` for a block that also stands in
+ * buttons. A control speaks as one: a block in it that joined its own words
+ * would be a second element, and the control one without a name.
+ */
+@Composable
+internal fun Modifier.hlCombinedChildren(): Modifier = if (LocalIsLabel.current) this else semantics(mergeDescendants = true) {}
 
 /** `.hlAnimation(_:value:)`: [animation], or none where the person has turned animations off. */
 @Composable

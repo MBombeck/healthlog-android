@@ -56,7 +56,7 @@ fun Toggle(isOn: Boolean, onChange: (Boolean) -> Unit, modifier: Modifier = Modi
 }
 
 @Composable
-private fun Modifier.toggle(isOn: Boolean, isEnabled: Boolean, onChange: (Boolean) -> Unit): Modifier {
+internal fun Modifier.toggle(isOn: Boolean, isEnabled: Boolean, onChange: (Boolean) -> Unit): Modifier {
     val haptics = LocalHapticFeedback.current
     return toggleable(
         value = isOn,
@@ -72,7 +72,7 @@ private fun Modifier.toggle(isOn: Boolean, isEnabled: Boolean, onChange: (Boolea
 }
 
 @Composable
-private fun ToggleTrack(isOn: Boolean, isEnabled: Boolean, modifier: Modifier = Modifier) {
+internal fun ToggleTrack(isOn: Boolean, isEnabled: Boolean, modifier: Modifier = Modifier) {
     val track by animateColorAsState(if (isOn) HLToggleStyle.onTint else SystemColor.tertiarySystemFill, hlAnimation(UnmeasuredMotion.track()), label = "track")
     val knob by animateDpAsState(if (isOn) 22.dp else 2.dp, hlAnimation(UnmeasuredMotion.knob()), label = "knob")
     Box(

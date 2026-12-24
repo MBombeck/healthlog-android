@@ -857,11 +857,11 @@ HealthLogTests/Util/AppLanguageTests.swift	HealthLog/Util/AppLanguage.swift	17	t
 HealthLogTests/Util/CalendarDateZoneTests.swift	HealthLog/Util/CalendarDate.swift	17	open
 HealthLogTests/Util/HLNumberFormatTests.swift	HealthLog/Util/HLNumberFormat.swift	3	open
 HealthLogTests/Util/LoadFreshnessOwnBumpsTests.swift	HealthLog/Util/LoadFreshness.swift	5	transferred
-HealthLogTests/Util/LoadFreshnessTests.swift	HealthLog/Util/LoadFreshness.swift	10	open
+HealthLogTests/Util/LoadFreshnessTests.swift	HealthLog/Util/LoadFreshness.swift	10	transferred
 HealthLogTests/Util/LocaleDecimalParserTests.swift	HealthLog/Util/LocaleDecimalParser.swift	7	transferred
 HealthLogTests/Util/ObservedDefaultsStringTests.swift	HealthLog/Util/ObservedDefaultsString.swift	4	open
 HealthLogTests/Util/OutlivingLoadsTests.swift	HealthLog/Util/OutlivingLoads.swift	7	transferred
-HealthLogTests/Util/ProfileDayTests.swift	HealthLog/Util/ProfileDay.swift	10	open
+HealthLogTests/Util/ProfileDayTests.swift	HealthLog/Util/ProfileDay.swift	10	transferred
 HealthLogTests/Util/ProfileTimeZoneSeedTests.swift	HealthLog/Models/InsightsTargetsDTO.swift	9	open
 HealthLogTests/Util/SharedAccountPrefsTests.swift	HealthLog/Util/SharedAccountPrefs.swift	11	open
 HealthLogTests/Util/WireDateTests.swift	HealthLog/Util/JSONDecoder+HLDefault.swift	5	open

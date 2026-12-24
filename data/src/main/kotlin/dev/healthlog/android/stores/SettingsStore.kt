@@ -46,7 +46,7 @@ class SettingsStore(
     private val swr: SWRCoordinator,
     private val authenticatedSessionRegistry: AuthenticatedSessionLeaseRegistry,
     private val userIDProvider: () -> String?,
-    /** Whether the lock is on before anyone chose. iOS says yes; a phone without a screen lock could never be opened again, see below. */
+    /** Whether the lock is on when the app starts for the first time. iOS says yes; an app on a phone without a screen lock could then never be opened. */
     lockByDefault: Boolean = true,
 ) : LogoutClearable {
     var profile: UserProfile? by mutableStateOf(null)
@@ -84,7 +84,17 @@ class SettingsStore(
     var appearance: AppearanceMode by stored(Keys.appearance, AppearanceMode.entries.fromRawValue(defaults.string(forKey = Keys.appearance)) ?: AppearanceMode.dark) { it.rawValue }
 
     /** Asks for the finger, the face or the code of the phone before the app opens. */
-    var biometricLockEnabled: Boolean by stored(Keys.biometric, if (defaults.contains(Keys.biometric)) defaults.bool(forKey = Keys.biometric) else lockByDefault)
+    var biometricLockEnabled: Boolean by stored(Keys.biometric, initialLock(lockByDefault))
+
+    /**
+     * Decided at the first start and written down at once, as on iOS. A screen
+     * lock that somebody takes off the phone later must not open the records:
+     * the app stays locked and says why.
+     */
+    private fun initialLock(lockByDefault: Boolean): Boolean {
+        if (!defaults.contains(Keys.biometric)) defaults.set(lockByDefault, forKey = Keys.biometric)
+        return defaults.bool(forKey = Keys.biometric)
+    }
 
     /** How many weeks the map of the doses goes back. */
     var complianceHeatmapWeeks: ComplianceHeatmapWeeks by stored(

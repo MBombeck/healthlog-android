@@ -43,6 +43,7 @@ import mockwebserver3.MockWebServer
 import mockwebserver3.RecordedRequest
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
@@ -301,6 +302,16 @@ class SignInFlowTest {
         waitFor("onboarding.welcome.cta")
         assertEquals(AuthStore.Phase.Unauthenticated, container.authStore.phase)
         assertNull(keychain.getString(KeychainKey.authToken))
+    }
+
+    /** Decided at the first start: a screen lock taken off the phone later does not open the records, and one that is added later locks nobody out. */
+    @Test
+    fun `the lock stays as it was at the first start`() {
+        assertTrue(container(lockByDefault = true).settingsStore.biometricLockEnabled)
+        assertTrue(container(lockByDefault = false).settingsStore.biometricLockEnabled)
+        for (key in defaults.keys) defaults.removeObject(forKey = key)
+        assertFalse(container(lockByDefault = false).settingsStore.biometricLockEnabled)
+        assertFalse(container(lockByDefault = true).settingsStore.biometricLockEnabled)
     }
 
     /** The time out of sight decides, and the lock is there before the page is drawn again. */

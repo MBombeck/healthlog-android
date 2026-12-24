@@ -35,15 +35,10 @@
 32 465 295 14	text=In an emergency, call your local emergency number. lines=1
 32 528 338 18	text=Links lines=1
 32 579 98 18	text=Privacy policy lines=1
-32 579 98 18	text=Privacy policy lines=1
-32 639 107 18	text=Documentation lines=1
 32 639 107 18	text=Documentation lines=1
 32 699 209 18	text=Medical sources & references lines=1
-32 699 209 18	text=Medical sources & references lines=1
-32 759 63 18	text=Licenses lines=1
 32 759 63 18	text=Licenses lines=1
 70 843 126 18	text=Copy support info lines=1
-32 839 126 18	text=Copy support info lines=1
 32 882 237 14	text=Copied. Paste it into your support request. lines=1
 32 912 338 46	text=Copies app and Android version, the server version and the IDs of the last errors, for a support request. No name, email, server address or health values. lines=3
 177 74 48 20	text=About lines=1
@@ -128,15 +123,10 @@
 32 465 201 14	text=Im Notfall wähle den lokalen Notruf. lines=1
 32 528 338 18	text=Links lines=1
 32 579 155 18	text=Datenschutzerklärung lines=1
-32 579 155 18	text=Datenschutzerklärung lines=1
-32 639 107 18	text=Dokumentation lines=1
 32 639 107 18	text=Dokumentation lines=1
 32 699 248 18	text=Medizinische Quellen & Referenzen lines=1
-32 699 248 18	text=Medizinische Quellen & Referenzen lines=1
-32 759 63 18	text=Lizenzen lines=1
 32 759 63 18	text=Lizenzen lines=1
 70 843 155 18	text=Support-Info kopieren lines=1
-32 839 155 18	text=Support-Info kopieren lines=1
 32 882 264 14	text=Kopiert. Füge sie in deine Support-Anfrage ein. lines=1
 32 912 338 46	text=Kopiert App- und Android-Version, die Server-Version und die IDs der letzten Fehler für eine Support-Anfrage. Ohne Namen, E-Mail, Serveradresse und Gesundheitswerte. lines=3
 181 74 39 20	text=Über lines=1
@@ -177,15 +167,10 @@
 32 458 233 18	text=응급 상황에서는 지역 응급 번호로 전화하세요. lines=1
 32 524 338 22	text=링크 lines=1
 32 577 114 22	text=개인정보 처리방침 lines=1
-32 577 114 22	text=개인정보 처리방침 lines=1
-32 637 73 22	text=도움말 문서 lines=1
 32 637 73 22	text=도움말 문서 lines=1
 32 697 140 22	text=의학 출처 및 참고 문헌 lines=1
-32 697 140 22	text=의학 출처 및 참고 문헌 lines=1
-32 757 55 22	text=라이선스 lines=1
 32 757 55 22	text=라이선스 lines=1
 70 841 91 22	text=지원 정보 복사 lines=1
-32 839 91 22	text=지원 정보 복사 lines=1
 32 882 200 18	text=복사했어요. 지원 요청에 붙여 넣으세요. lines=1
 32 916 338 34	text=지원 요청을 위해 앱 및 Android 버전, 서버 버전, 최근 오류의 ID를 복사해요. 이름, 이메일, 서버 주소, 건강 수치는 포함되지 않아요. lines=2
 185 71 32 25	text=정보 lines=1

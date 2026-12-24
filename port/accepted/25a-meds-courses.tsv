@@ -17,7 +17,6 @@
 32 184 290 20	text=Ramipril 5 mg lines=1
 57 233 109 14	text=From Apple Health lines=1
 40 268 89 14	text=Blood pressure lines=1
-32 264 89 14	text=Blood pressure lines=1
 32 298 77 18	text=Last intake lines=1
 355 298 15 18	text=— lines=1
 32 320 80 18	text=Next intake lines=1
@@ -49,7 +48,6 @@
 32 59 179 35	text=Ramipril 5 mg lines=1
 70 154 185 29	text=aus Apple Health lines=1
 40 202 179 29	text=Blutdrucksenker lines=1
-32 198 179 29	text=Blutdrucksenker lines=1
 32 247 200 32	text=Letzte Einnahme lines=1
 32 281 26 32	text=— lines=1
 32 318 225 32	text=Nächste Einnahme lines=1
@@ -81,7 +79,6 @@
 32 184 290 20	text=Ramipril 5 mg lines=1
 57 233 100 14	text=aus Apple Health lines=1
 40 268 97 14	text=Blutdrucksenker lines=1
-32 264 97 14	text=Blutdrucksenker lines=1
 32 298 117 18	text=Letzte Einnahme lines=1
 355 298 15 18	text=— lines=1
 32 320 131 18	text=Nächste Einnahme lines=1
@@ -113,7 +110,6 @@
 32 193 290 20	text=Ramipril 5 mg lines=1
 57 242 136 18	text=Apple Health에서 가져옴 lines=1
 40 280 23 18	text=혈압 lines=1
-32 276 23 18	text=혈압 lines=1
 32 314 73 22	text=마지막 복용 lines=1
 355 317 15 18	text=— lines=1
 32 340 59 22	text=다음 복용 lines=1

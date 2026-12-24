@@ -127,35 +127,21 @@
 16 671 370 30	text=Kennzahl, Kachel, Rasterzelle lines=1
 32 725 94 50	text=72,4 lines=1
 126 739 33 32	text= kg lines=1
-32 725 93 49	text=72,4 lines=1
-32 725 29 32	text=kg lines=1
 32 786 50 45	text=83 lines=1
 82 796 27 32	text= % lines=1
-32 786 49 44	text=83 lines=1
-32 786 23 32	text=% lines=1
 32 843 165 32	text=71,2 bis 73,1 lines=1
 197 843 33 32	text= kg lines=1
-32 843 165 32	text=71,2 bis 73,1 lines=1
-32 843 29 32	text=kg lines=1
 32 887 53 32	text=-0,8 lines=1
 85 887 33 32	text= kg lines=1
-32 887 53 32	text=-0,8 lines=1
-32 887 29 32	text=kg lines=1
 32 976 96 29	text=Minimum lines=1
 32 1007 66 35	text=71,2 lines=1
 98 1011 29 29	text= kg lines=1
-32 1007 66 35	text=71,2 lines=1
-32 1007 25 29	text=kg lines=1
 150 976 58 29	text=Mittel lines=1
 150 1007 66 35	text=72,0 lines=1
 216 1011 29 29	text= kg lines=1
-150 1007 66 35	text=72,0 lines=1
-150 1007 25 29	text=kg lines=1
 268 976 102 61	text=Maximum lines=2
 268 1039 66 35	text=73,1 lines=1
 334 1043 29 29	text= kg lines=1
-268 1039 66 35	text=73,1 lines=1
-268 1039 25 29	text=kg lines=1
 16 1113 370 30	text=Leer in einer Karte lines=1
 32 1167 81 30	text=Verlauf lines=1
 32 1205 338 68	text=Noch keine Einnahmen erfasst. lines=2

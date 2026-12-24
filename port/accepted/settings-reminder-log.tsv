@@ -12,9 +12,6 @@
 32 144 101 18	text=Next reminder lines=1
 250 144 120 18	text=Dec 23, 8:00 AM lines=1
 177 192 75 20	text=Share log lines=1
-150 190 75 20	text=Share log lines=1
-150 190 74 20	text=Share log lines=1
-150 190 74 20	text=Share log lines=1
 32 242 338 30	text=Not proven on every phone yet. The log stays on this device and names no medication. lines=2
 32 325 113 18	text=Dec 21, 8:00 PM lines=1
 32 345 243 14	text=Missed, the phone could not remind in time lines=1
@@ -41,12 +38,6 @@
 32 144 237 32	text=Nächste Erinnerung lines=1
 32 178 190 32	text=23. Dez., 08:00 lines=1
 124 233 195 35	text=Protokoll teilen lines=1
-83 231 195 35	text=Protokoll teilen lines=1
-83 231 196 35	text=Protokoll teilen
-83 231 0 0	text=a a
-83 231 0 0	text=aa
-83 231 116 35	text=Protokoll lines=1
-83 231 72 35	text=teilen lines=1
 32 291 338 125	text=Noch nicht auf allen Geräten geprüft. Das Protokoll bleibt auf diesem Gerät und nennt keine Medikamente. lines=4
 32 463 176 32	text=21. Dez., 20:00 lines=1
 32 498 338 61	text=Ausgefallen, das Telefon konnte nicht rechtzeitig erinnern lines=2
@@ -73,9 +64,6 @@
 32 144 139 18	text=Nächste Erinnerung lines=1
 258 144 112 18	text=23. Dez., 08:00 lines=1
 156 192 118 20	text=Protokoll teilen lines=1
-129 190 118 20	text=Protokoll teilen lines=1
-129 190 116 20	text=Protokoll teilen lines=1
-129 190 116 20	text=Protokoll teilen lines=1
 32 242 338 30	text=Noch nicht auf allen Geräten geprüft. Das Protokoll bleibt auf diesem Gerät und nennt keine Medikamente. lines=2
 32 325 105 18	text=21. Dez., 20:00 lines=1
 32 345 325 14	text=Ausgefallen, das Telefon konnte nicht rechtzeitig erinnern lines=1
@@ -102,9 +90,6 @@
 32 144 59 22	text=다음 알림 lines=1
 227 144 143 22	text=12월 23일, 오전 8:00 lines=1
 181 194 67 25	text=기록 공유 lines=1
-154 194 67 25	text=기록 공유 lines=1
-154 194 66 25	text=기록 공유 lines=1
-154 194 66 25	text=기록 공유 lines=1
 32 246 338 34	text=아직 모든 기기에서 확인되지 않았어요. 기록은 이 기기에만 남고 약 이름은 포함되지 않아요. lines=2
 32 329 134 22	text=12월 21일, 오후 8:00 lines=1
 32 353 196 18	text=누락됨, 휴대폰이 제때 알리지 못했어요 lines=1

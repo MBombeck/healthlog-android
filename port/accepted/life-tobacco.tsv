@@ -60,8 +60,6 @@
 32 733 220 18	text=Valid since lines=1
 264 733 106 18	text=March 1, 2026 lines=1
 150 789 101 20	text=Save section lines=1
-150 789 100 20	text=Save section lines=1
-150 789 100 20	text=Save section lines=1
 155 860 73 18	text=Advanced lines=1
 70 924 53 18	text=Alcohol lines=1
 70 944 99 14	text=Not answered yet lines=1
@@ -142,11 +140,6 @@
 32 1141 90 32	text=Gilt seit lines=1
 32 1177 167 32	text=1. März 2026 lines=1
 69 1240 263 35	text=Abschnitt speichern lines=1
-69 1240 264 35	text=Abschnitt speichern
-69 1240 0 0	text=a a
-69 1240 0 0	text=aa
-69 1240 127 35	text=Abschnitt lines=1
-69 1240 130 35	text=speichern lines=1
 129 1312 112 32	text=Erweitert lines=1
 32 1428 89 32	text=Alkohol lines=1
 32 1463 243 29	text=Noch nicht beantwortet lines=1
@@ -227,8 +220,6 @@
 32 733 229 18	text=Gilt seit lines=1
 273 733 97 18	text=1. März 2026 lines=1
 121 789 160 20	text=Abschnitt speichern lines=1
-121 789 158 20	text=Abschnitt speichern lines=1
-121 789 158 20	text=Abschnitt speichern lines=1
 159 860 65 18	text=Erweitert lines=1
 70 924 52 18	text=Alkohol lines=1
 70 944 133 14	text=Noch nicht beantwortet lines=1
@@ -309,8 +300,6 @@
 32 760 219 22	text=적용 시작 lines=1
 263 760 107 22	text=2026년 3월 1일 lines=1
 158 818 87 25	text=이 항목 저장 lines=1
-158 818 85 25	text=이 항목 저장 lines=1
-158 818 85 25	text=이 항목 저장 lines=1
 178 889 28 22	text=고급 lines=1
 70 951 28 22	text=음주 lines=1
 70 975 85 18	text=아직 답하지 않음 lines=1

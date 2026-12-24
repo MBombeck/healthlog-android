@@ -6,9 +6,6 @@
 16 74 125 41	text=Insights lines=1
 98 479 206 20	text=Not in the Android app yet lines=1
 148 525 130 20	text=Open in browser lines=1
-123 525 130 20	text=Open in browser lines=1
-123 525 128 20	text=Open in browser lines=1
-123 525 128 20	text=Open in browser lines=1
 # germanLargestFont
 16 74 151 49	role=staticText label=Insights heading=True
 16 456 370 72	role=staticText label=In der Android-App noch nicht dabei heading=True
@@ -17,13 +14,6 @@
 16 74 151 49	text=Insights lines=1
 16 456 370 72	text=In der Android-App noch nicht dabei lines=2
 100 547 239 35	text=Im Browser öffnen lines=1
-63 547 239 35	text=Im Browser öffnen lines=1
-63 547 240 35	text=Im Browser öffnen
-63 547 0 0	text=a a
-63 547 0 0	text=aa
-63 547 33 35	text=Im lines=1
-63 547 109 35	text=Browser lines=1
-63 547 85 35	text=öffnen lines=1
 # germanLight
 16 74 125 41	role=staticText label=Insights heading=True
 58 479 287 20	role=staticText label=In der Android-App noch nicht dabei heading=True
@@ -32,9 +22,6 @@
 16 74 125 41	text=Insights lines=1
 58 479 287 20	text=In der Android-App noch nicht dabei lines=1
 141 525 145 20	text=Im Browser öffnen lines=1
-116 525 145 20	text=Im Browser öffnen lines=1
-116 525 143 20	text=Im Browser öffnen lines=1
-116 525 143 20	text=Im Browser öffnen lines=1
 # koreanLight
 16 74 126 50	role=staticText label=인사이트 heading=True
 93 480 216 25	role=staticText label=Android 앱에는 아직 없습니다 heading=True
@@ -43,6 +30,3 @@
 16 74 126 50	text=인사이트 lines=1
 93 480 216 25	text=Android 앱에는 아직 없습니다 lines=1
 149 528 130 25	text=브라우저에서 열기 lines=1
-124 528 130 25	text=브라우저에서 열기 lines=1
-124 528 127 25	text=브라우저에서 열기 lines=1
-124 528 127 25	text=브라우저에서 열기 lines=1

@@ -141,12 +141,8 @@
 32 818 147 32	text=Ausstehend lines=1
 156 868 131 32	text=Einnehmen
 156 868 131 32	text=Einnehmen lines=1
-156 868 0 0	text=a a
-156 868 0 0	text=aa
 141 920 158 32	text=Überspringen
 141 920 158 32	text=Überspringen lines=1
-141 920 0 0	text=a a
-141 920 0 0	text=aa
 48 976 306 32	text=Später erinnern (30 Min.) lines=1
 32 1062 166 32	text=Erinnerungen lines=1
 32 1119 338 176	text=Erinnerungen für die Dosen um 08:00 und 20:00. Aktuelle Dosis 08:00: fällig ab 07:00, überfällig ab 09:00, verpasst ab 15:00. lines=5

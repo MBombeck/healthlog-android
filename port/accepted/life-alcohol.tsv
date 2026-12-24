@@ -42,8 +42,6 @@
 32 417 286 18	text=Nov 2, 2026: 5 of 12 lines=1
 32 465 286 18	text=Nov 2, 2025: 3 of 12 lines=1
 147 522 108 20	text=Answer again lines=1
-147 522 107 20	text=Answer again lines=1
-147 522 107 20	text=Answer again lines=1
 155 593 73 18	text=Advanced lines=1
 70 657 131 18	text=Activity and sitting lines=1
 70 677 187 14	text=Last confirmed on March 1, 2026 lines=1
@@ -104,11 +102,6 @@
 32 755 286 32	text=2. Nov. 2026: 5 von 12 lines=1
 32 803 286 32	text=2. Nov. 2025: 3 von 12 lines=1
 70 860 262 35	text=Erneut beantworten lines=1
-70 860 263 35	text=Erneut beantworten
-70 860 0 0	text=a a
-70 860 0 0	text=aa
-70 860 87 35	text=Erneut lines=1
-70 860 168 35	text=beantworten lines=1
 129 931 112 32	text=Erweitert lines=1
 32 1048 261 32	text=Bewegung und Sitzen lines=1
 32 1082 307 61	text=Zuletzt bestätigt am 1. März 2026 lines=2
@@ -169,8 +162,6 @@
 32 417 286 18	text=2. Nov. 2026: 5 von 12 lines=1
 32 465 286 18	text=2. Nov. 2025: 3 von 12 lines=1
 123 522 157 20	text=Erneut beantworten lines=1
-123 522 155 20	text=Erneut beantworten lines=1
-123 522 155 20	text=Erneut beantworten lines=1
 159 593 65 18	text=Erweitert lines=1
 70 657 153 18	text=Bewegung und Sitzen lines=1
 70 677 188 14	text=Zuletzt bestätigt am 1. März 2026 lines=1
@@ -231,8 +222,6 @@
 32 438 286 22	text=2026년 11월 2일: 12점 중 5점 lines=1
 32 486 286 22	text=2025년 11월 2일: 12점 중 3점 lines=1
 160 542 83 25	text=다시 답하기 lines=1
-160 542 81 25	text=다시 답하기 lines=1
-160 542 81 25	text=다시 답하기 lines=1
 178 614 28 22	text=고급 lines=1
 70 676 136 22	text=활동과 앉아 있는 시간 lines=1
 70 700 149 18	text=마지막 확인: 2026년 3월 1일 lines=1

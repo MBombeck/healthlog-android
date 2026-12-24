@@ -17,9 +17,6 @@
 155 420 73 18	text=Advanced lines=1
 49 467 213 18	text=The address could not be read. lines=1
 143 550 84 24	text=Continue lines=1
-143 550 84 24	text=Continue lines=1
-143 550 84 24	text=Continue lines=1
-143 550 84 24	text=Continue lines=1
 # germanLargestFont
 16 78 64 44	id=onboarding.backButton role=button label=Zurück actionable=True
 20 130 362 4	id=onboarding.progress role=other label=Server-Adresse value=Schritt 2 von 7
@@ -38,11 +35,6 @@
 32 456 338 93	text=https:// wird automatisch ergänzt. Self-Signed-Zertifikate aktuell nicht unterstützt. lines=3
 129 583 112 32	text=Erweitert lines=1
 64 637 318 68	text=Die Adresse konnte nicht gelesen werden. lines=2
-127 761 100 41	text=Weiter lines=1
-127 761 100 41	text=Weiter lines=1
-127 761 100 41	text=Weiter
-127 761 0 0	text=a a
-127 761 0 0	text=aa
 127 761 100 41	text=Weiter lines=1
 # germanLight
 16 78 44 44	id=onboarding.backButton role=button label=Zurück actionable=True
@@ -63,9 +55,6 @@
 159 420 65 18	text=Erweitert lines=1
 49 467 287 18	text=Die Adresse konnte nicht gelesen werden. lines=1
 155 550 60 24	text=Weiter lines=1
-155 550 60 24	text=Weiter lines=1
-155 550 60 24	text=Weiter lines=1
-155 550 60 24	text=Weiter lines=1
 # koreanLight
 16 78 44 44	id=onboarding.backButton role=button label=뒤로 actionable=True
 20 130 362 4	id=onboarding.progress role=other label=서버 주소 value=7단계 중 2단계
@@ -84,7 +73,4 @@
 32 365 338 34	text=https://는 자동으로 붙어요. 자체 서명 인증서는 현재 지원하지 않아요. lines=2
 178 438 28 22	text=고급 lines=1
 49 487 139 22	text=주소를 읽을 수 없어요. lines=1
-167 570 37 30	text=계속 lines=1
-167 570 37 30	text=계속 lines=1
-167 570 37 30	text=계속 lines=1
 167 570 37 30	text=계속 lines=1

@@ -29,9 +29,6 @@
 16 136 370 15	text=Quick log lines=1
 44 178 50 18	text=Starren lines=1
 153 282 121 20	text=Seizure started lines=1
-129 282 121 20	text=Seizure started lines=1
-129 282 119 20	text=Seizure started lines=1
-129 282 119 20	text=Seizure started lines=1
 32 328 338 94	text=Call emergency services (911 or your local number) if a seizure with jerking or stiffening lasts 5 minutes or longer, if another seizure follows before the person recovers, if breathing is difficult, if they are injured, if the seizure happened in water, or if it is their first seizure. Your own emergency plan comes first. lines=6
 84 447 254 18	text=Record a seizure that was not timed lines=1
 32 498 338 51	text=This diary records what you observe so you can share it with the care team. In an emergency, follow the plan agreed with the care team. lines=3
@@ -90,13 +87,6 @@
 16 136 370 30	text=Schnell erfassen lines=1
 44 190 85 32	text=Starren lines=1
 87 306 263 35	text=Anfall hat begonnen lines=1
-52 306 263 35	text=Anfall hat begonnen lines=1
-52 306 264 35	text=Anfall hat begonnen
-52 306 0 0	text=a a
-52 306 0 0	text=aa
-52 306 76 35	text=Anfall lines=1
-52 306 43 35	text=hat lines=1
-52 306 132 35	text=begonnen lines=1
 32 360 338 381	text=Ruf den Notruf (112 oder die örtliche Notrufnummer), wenn ein Anfall mit Zuckungen oder Versteifung 5 Minuten oder länger dauert, wenn ein weiterer Anfall folgt, bevor sich die Person erholt hat, wenn die Atmung erschwert ist, wenn die Person verletzt ist, wenn der Anfall im Wasser auftrat oder wenn es ihr erster Anfall ist. Dein eigener Notfallplan hat Vorrang. lines=12
 67 752 303 68	text=Anfall ohne gestoppte Zeit erfassen lines=2
 32 841 338 238	text=Dieser Kalender hält fest, was du beobachtest, damit du es mit dem Behandlungsteam teilen kannst. Im Notfall gilt der Plan, den ihr mit dem Behandlungsteam vereinbart habt. lines=7
@@ -155,9 +145,6 @@
 16 136 370 15	text=Schnell erfassen lines=1
 44 178 50 18	text=Starren lines=1
 133 282 159 20	text=Anfall hat begonnen lines=1
-110 282 159 20	text=Anfall hat begonnen lines=1
-110 282 158 20	text=Anfall hat begonnen lines=1
-110 282 158 20	text=Anfall hat begonnen lines=1
 32 328 338 110	text=Ruf den Notruf (112 oder die örtliche Notrufnummer), wenn ein Anfall mit Zuckungen oder Versteifung 5 Minuten oder länger dauert, wenn ein weiterer Anfall folgt, bevor sich die Person erholt hat, wenn die Atmung erschwert ist, wenn die Person verletzt ist, wenn der Anfall im Wasser auftrat oder wenn es ihr erster Anfall ist. Dein eigener Notfallplan hat Vorrang. lines=7
 84 463 255 18	text=Anfall ohne gestoppte Zeit erfassen lines=1
 32 514 338 69	text=Dieser Kalender hält fest, was du beobachtest, damit du es mit dem Behandlungsteam teilen kannst. Im Notfall gilt der Plan, den ihr mit dem Behandlungsteam vereinbart habt. lines=4
@@ -216,9 +203,6 @@
 16 136 370 19	text=빠른 기록 lines=1
 44 182 50 18	text=Starren lines=1
 179 283 67 25	text=발작 시작 lines=1
-156 283 67 25	text=발작 시작 lines=1
-156 283 66 25	text=발작 시작 lines=1
-156 283 66 25	text=발작 시작 lines=1
 32 331 338 66	text=경련이나 몸이 굳는 발작이 5분 이상 계속되거나, 회복하기 전에 다른 발작이 이어지거나, 숨쉬기 힘들어하거나, 다쳤거나, 물속에서 발작이 일어났거나, 처음 겪는 발작이면 응급 신고(119 또는 현지 번호)를 하세요. 본인의 응급 계획이 우선이에요. lines=4
 128 420 167 22	text=시간을 재지 못한 발작 기록 lines=1
 32 473 338 37	text=이 일지는 관찰한 내용을 기록해 의료진과 공유할 수 있게 해 줘요. 응급 상황에서는 의료진과 정한 계획을 따르세요. lines=2

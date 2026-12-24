@@ -32,14 +32,9 @@
 44 178 50 18	text=Starren lines=1
 146 258 110 14	text=Started at 10:39 AM lines=1
 171 298 86 20	text=Save again lines=1
-145 298 86 20	text=Save again lines=1
-145 298 85 20	text=Save again lines=1
-145 298 85 20	text=Save again lines=1
 61 344 256 20	text=Server error. We're looking into it. lines=1
 32 377 338 94	text=Call emergency services (911 or your local number) if a seizure with jerking or stiffening lasts 5 minutes or longer, if another seizure follows before the person recovers, if breathing is difficult, if they are injured, if the seizure happened in water, or if it is their first seizure. Your own emergency plan comes first. lines=6
 148 497 106 20	text=Discard timer lines=1
-148 497 105 20	text=Discard timer lines=1
-148 497 105 20	text=Discard timer lines=1
 32 551 338 51	text=This diary records what you observe so you can share it with the care team. In an emergency, follow the plan agreed with the care team. lines=3
 16 626 370 15	text=Recorded lines=1
 32 671 259 18	text=Recorded seizures since Sep 1, 2026 lines=1
@@ -99,20 +94,9 @@
 44 190 85 32	text=Starren lines=1
 97 290 207 29	text=Begonnen um 10:39 lines=1
 108 337 224 35	text=Erneut speichern lines=1
-70 336 224 35	text=Erneut speichern lines=1
-70 336 224 35	text=Erneut speichern
-70 336 0 0	text=a a
-70 336 0 0	text=aa
-70 336 87 35	text=Erneut lines=1
-70 336 130 35	text=speichern lines=1
 76 390 294 72	text=Server-Fehler. Wir prüfen das. lines=2
 32 475 338 381	text=Ruf den Notruf (112 oder die örtliche Notrufnummer), wenn ein Anfall mit Zuckungen oder Versteifung 5 Minuten oder länger dauert, wenn ein weiterer Anfall folgt, bevor sich die Person erholt hat, wenn die Atmung erschwert ist, wenn die Person verletzt ist, wenn der Anfall im Wasser auftrat oder wenn es ihr erster Anfall ist. Dein eigener Notfallplan hat Vorrang. lines=12
 93 874 216 35	text=Timer verwerfen lines=1
-93 874 217 35	text=Timer verwerfen
-93 874 0 0	text=a a
-93 874 0 0	text=aa
-93 874 76 35	text=Timer lines=1
-93 874 134 35	text=verwerfen lines=1
 32 935 338 238	text=Dieser Kalender hält fest, was du beobachtest, damit du es mit dem Behandlungsteam teilen kannst. Im Notfall gilt der Plan, den ihr mit dem Behandlungsteam vereinbart habt. lines=7
 16 1197 370 30	text=Erfasst lines=1
 32 1243 338 68	text=Erfasste Anfälle seit 1. Sept. 2026 lines=2
@@ -172,14 +156,9 @@
 44 178 50 18	text=Starren lines=1
 145 258 113 14	text=Begonnen um 10:39 lines=1
 146 298 136 20	text=Erneut speichern lines=1
-120 298 136 20	text=Erneut speichern lines=1
-120 298 134 20	text=Erneut speichern lines=1
-120 298 134 20	text=Erneut speichern lines=1
 61 344 230 20	text=Server-Fehler. Wir prüfen das. lines=1
 32 377 338 110	text=Ruf den Notruf (112 oder die örtliche Notrufnummer), wenn ein Anfall mit Zuckungen oder Versteifung 5 Minuten oder länger dauert, wenn ein weiterer Anfall folgt, bevor sich die Person erholt hat, wenn die Atmung erschwert ist, wenn die Person verletzt ist, wenn der Anfall im Wasser auftrat oder wenn es ihr erster Anfall ist. Dein eigener Notfallplan hat Vorrang. lines=7
 135 513 132 20	text=Timer verwerfen lines=1
-135 513 130 20	text=Timer verwerfen lines=1
-135 513 130 20	text=Timer verwerfen lines=1
 32 567 338 69	text=Dieser Kalender hält fest, was du beobachtest, damit du es mit dem Behandlungsteam teilen kannst. Im Notfall gilt der Plan, den ihr mit dem Behandlungsteam vereinbart habt. lines=4
 16 660 370 15	text=Erfasst lines=1
 32 705 237 18	text=Erfasste Anfälle seit 1. Sept. 2026 lines=1
@@ -239,14 +218,9 @@
 44 182 50 18	text=Starren lines=1
 154 261 94 18	text=오전 10:39에 시작 lines=1
 181 303 67 25	text=다시 저장 lines=1
-155 303 67 25	text=다시 저장 lines=1
-155 303 66 25	text=다시 저장 lines=1
-155 303 66 25	text=다시 저장 lines=1
 61 351 290 25	text=서버 오류가 발생했어요. 확인하고 있어요. lines=1
 32 388 338 66	text=경련이나 몸이 굳는 발작이 5분 이상 계속되거나, 회복하기 전에 다른 발작이 이어지거나, 숨쉬기 힘들어하거나, 다쳤거나, 물속에서 발작이 일어났거나, 처음 겪는 발작이면 응급 신고(119 또는 현지 번호)를 하세요. 본인의 응급 계획이 우선이에요. lines=4
 160 478 83 25	text=타이머 취소 lines=1
-160 478 81 25	text=타이머 취소 lines=1
-160 478 81 25	text=타이머 취소 lines=1
 32 534 338 37	text=이 일지는 관찰한 내용을 기록해 의료진과 공유할 수 있게 해 줘요. 응급 상황에서는 의료진과 정한 계획을 따르세요. lines=2
 16 595 370 19	text=기록 lines=1
 32 641 210 22	text=2026년 9월 1일 이후 기록된 발작 lines=1

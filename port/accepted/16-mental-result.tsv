@@ -54,8 +54,6 @@
 127 1138 20 14	text=Oct lines=1
 254 1138 23 14	text=Nov lines=1
 172 1194 58 20	text=History lines=1
-172 1194 57 20	text=History lines=1
-172 1194 57 20	text=History lines=1
 16 1240 370 62	text=Source and license: Developed by Drs. Robert L. Spitzer, Janet B.W. Williams, Kurt Kroenke and colleagues, with an educational grant from Pfizer Inc. No permission required to reproduce, translate, display or distribute. lines=4
 30 1306 46 14	text=Sources lines=1
 143 74 116 20	text=PHQ-9 (mood) lines=1
@@ -110,7 +108,6 @@
 32 1239 170 32	text=Dein Ergebnis lines=1
 32 1295 140 30	text=Gesamtwert lines=1
 32 1327 28 50	text=9 lines=1
-32 1327 27 49	text=9 lines=1
 64 1341 78 32	text=von 27 lines=1
 40 1385 68 29	text=Leicht lines=1
 32 1429 338 212	text=Seit deinem vorigen Check-in am 16.11.2026: −2 Punkte. Das ist weniger als die Veränderung von 5 Punkten, die Studien als bedeutsam ansehen. lines=6
@@ -121,10 +118,6 @@
 41 2416 24 29	text=10 lines=1
 36 2346 28 29	text=20 lines=1
 137 2504 37 29	text=Okt lines=1
-154 2567 94 35	text=Verlauf lines=1
-154 2567 94 35	text=Verlauf
-154 2567 0 0	text=a a
-154 2567 0 0	text=aa
 154 2567 94 35	text=Verlauf lines=1
 16 2620 370 221	text=Quelle und Lizenz im Original: Developed by Drs. Robert L. Spitzer, Janet B.W. Williams, Kurt Kroenke and colleagues, with an educational grant from Pfizer Inc. No permission required to reproduce, translate, display or distribute. lines=7
 42 2845 79 29	text=Quellen lines=1
@@ -193,8 +186,6 @@
 127 1294 20 14	text=Okt lines=1
 254 1294 23 14	text=Nov lines=1
 172 1350 58 20	text=Verlauf lines=1
-172 1350 57 20	text=Verlauf lines=1
-172 1350 57 20	text=Verlauf lines=1
 16 1396 370 62	text=Quelle und Lizenz im Original: Developed by Drs. Robert L. Spitzer, Janet B.W. Williams, Kurt Kroenke and colleagues, with an educational grant from Pfizer Inc. No permission required to reproduce, translate, display or distribute. lines=4
 30 1462 43 14	text=Quellen lines=1
 126 74 150 20	text=PHQ-9 (Stimmung) lines=1
@@ -250,8 +241,6 @@
 127 1070 24 18	text=10월 lines=1
 254 1070 21 18	text=11월 lines=1
 185 1128 32 25	text=기록 lines=1
-185 1128 31 25	text=기록 lines=1
-185 1128 31 25	text=기록 lines=1
 16 1176 370 66	text=출처 및 라이선스(원문): Developed by Drs. Robert L. Spitzer, Janet B.W. Williams, Kurt Kroenke and colleagues, with an educational grant from Pfizer Inc. No permission required to reproduce, translate, display or distribute. lines=4
 30 1246 23 18	text=출처 lines=1
 150 71 102 25	text=PHQ-9 (기분) lines=1

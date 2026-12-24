@@ -10,7 +10,6 @@
 32 180 338 18	text=No passkey set up yet. lines=1
 16 243 370 15	text=Add a passkey lines=1
 32 288 116 18	text=Open in browser lines=1
-32 288 116 18	text=Open in browser lines=1
 32 340 338 33	text=You add passkeys in the browser. After that your fingerprint or face is enough to sign in there. lines=2
 163 74 75 20	text=Passkeys lines=1
 # germanLargestFont
@@ -39,7 +38,6 @@
 32 180 338 18	text=Noch kein Passkey eingerichtet. lines=1
 16 243 370 15	text=Passkey hinzufügen lines=1
 32 288 129 18	text=Im Browser öffnen lines=1
-32 288 129 18	text=Im Browser öffnen lines=1
 32 340 338 33	text=Passkeys fügst du im Browser hinzu. Danach genügt zum Anmelden dort Fingerabdruck oder Gesicht. lines=2
 163 74 75 20	text=Passkeys lines=1
 # koreanLight
@@ -53,7 +51,6 @@
 16 136 370 19	text=등록된 패스키 lines=1
 32 182 338 22	text=아직 설정한 패스키가 없어요. lines=1
 16 247 370 19	text=패스키 추가 lines=1
-32 292 114 22	text=브라우저에서 열기 lines=1
 32 292 114 22	text=브라우저에서 열기 lines=1
 32 345 338 37	text=패스키는 브라우저에서 추가해요. 그다음부터는 브라우저에서 지문이나 얼굴만으로 로그인할 수 있어요. lines=2
 177 71 47 25	text=패스키 lines=1

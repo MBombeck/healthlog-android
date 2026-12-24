@@ -77,7 +77,6 @@
 16 1033 370 15	text=Units lines=1
 97 1079 40 15	text=Metric lines=1
 261 1079 49 15	text=Imperial lines=1
-32 1071 49 20	text=Metric lines=1
 32 1138 50 18	text=Weight lines=1
 335 1137 19 20	text=kg lines=1
 32 1198 106 18	text=Blood pressure lines=1
@@ -91,8 +90,6 @@
 276 1424 77 20	text=Automatic lines=1
 32 1501 73 18	text=Time zone lines=1
 305 1501 42 18	text=Berlin lines=1
-32 1501 73 18	text=Time zone lines=1
-32 1501 42 18	text=Berlin lines=1
 32 1548 338 33	text=Reminders, day boundaries and reports follow this time zone. lines=2
 158 90 86 20	text=Edit profile lines=1
 350 93 36 14	text=Saved lines=1
@@ -179,7 +176,6 @@
 16 1592 370 30	text=Einheiten lines=1
 90 1652 53 15	text=Metrisch lines=1
 262 1652 47 15	text=Imperial lines=1
-32 1643 108 35	text=Metrisch lines=1
 32 1697 99 32	text=Gewicht lines=1
 32 1734 30 32	text=kg lines=1
 32 1782 116 32	text=Blutdruck lines=1
@@ -279,7 +275,6 @@
 16 1075 370 15	text=Einheiten lines=1
 89 1121 55 15	text=Metrisch lines=1
 261 1121 49 15	text=Imperial lines=1
-32 1113 67 20	text=Metrisch lines=1
 32 1180 58 18	text=Gewicht lines=1
 335 1179 19 20	text=kg lines=1
 32 1240 68 18	text=Blutdruck lines=1
@@ -293,8 +288,6 @@
 258 1466 95 20	text=Automatisch lines=1
 32 1543 61 18	text=Zeitzone lines=1
 305 1543 42 18	text=Berlin lines=1
-32 1543 61 18	text=Zeitzone lines=1
-32 1543 42 18	text=Berlin lines=1
 32 1590 338 33	text=Erinnerungen, Tagesgrenzen und Berichte folgen dieser Zeitzone. lines=2
 135 90 132 20	text=Profil bearbeiten lines=1
 316 93 70 14	text=Gespeichert lines=1
@@ -377,7 +370,6 @@
 16 1022 370 19	text=단위 lines=1
 99 1069 36 19	text=미터법 lines=1
 250 1069 71 19	text=야드파운드법 lines=1
-32 1062 47 25	text=미터법 lines=1
 32 1127 28 22	text=체중 lines=1
 335 1128 19 20	text=kg lines=1
 32 1187 28 22	text=혈압 lines=1
@@ -391,8 +383,6 @@
 322 1417 32 25	text=자동 lines=1
 32 1494 42 22	text=시간대 lines=1
 305 1496 42 18	text=Berlin lines=1
-32 1494 42 22	text=시간대 lines=1
-32 1494 42 18	text=Berlin lines=1
 32 1543 284 19	text=알림, 하루의 경계와 보고서는 이 시간대를 따릅니다. lines=1
 160 87 83 25	text=프로필 편집 lines=1
 352 91 34 18	text=저장됨 lines=1

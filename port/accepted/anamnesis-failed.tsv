@@ -10,9 +10,6 @@
 148 368 105 20	text=Couldn’t load lines=1
 82 396 238 18	text=Couldn't load your medical history. lines=1
 177 440 74 20	text=Try again lines=1
-151 440 74 20	text=Try again lines=1
-151 440 73 20	text=Try again lines=1
-151 440 73 20	text=Try again lines=1
 140 74 123 20	text=Medical history lines=1
 # germanLargestFont
 0 0 402 874	id=anamnesis.screen role=other
@@ -26,12 +23,6 @@
 79 336 245 35	text=Konnte nicht laden lines=1
 32 378 338 68	text=Die Anamnese konnte nicht geladen werden. lines=2
 105 465 231 35	text=Erneut versuchen lines=1
-66 465 231 35	text=Erneut versuchen lines=1
-66 465 232 35	text=Erneut versuchen
-66 465 0 0	text=a a
-66 465 0 0	text=aa
-66 465 87 35	text=Erneut lines=1
-66 465 138 35	text=versuchen lines=1
 159 74 85 20	text=Anamnese lines=1
 # germanLight
 0 0 402 874	id=anamnesis.screen role=other
@@ -45,9 +36,6 @@
 127 368 147 20	text=Konnte nicht laden lines=1
 49 396 305 18	text=Die Anamnese konnte nicht geladen werden. lines=1
 144 440 140 20	text=Erneut versuchen lines=1
-118 440 140 20	text=Erneut versuchen lines=1
-118 440 138 20	text=Erneut versuchen lines=1
-118 440 138 20	text=Erneut versuchen lines=1
 159 74 85 20	text=Anamnese lines=1
 # koreanLight
 0 0 402 874	id=anamnesis.screen role=other
@@ -61,7 +49,4 @@
 152 364 98 25	text=불러오지 못함 lines=1
 120 397 163 22	text=병력을 불러오지 못했어요. lines=1
 181 442 67 25	text=다시 시도 lines=1
-155 442 67 25	text=다시 시도 lines=1
-155 442 66 25	text=다시 시도 lines=1
-155 442 66 25	text=다시 시도 lines=1
 185 71 32 25	text=병력 lines=1

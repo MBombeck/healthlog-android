@@ -141,8 +141,6 @@
 32 958 105 30	text=4:00 AM to 11:59 AM lines=2
 32 991 64 20	text=128/82 lines=1
 98 995 37 14	text=mmHg lines=1
-32 991 64 20	text=128/82 lines=1
-32 991 37 14	text=mmHg lines=1
 32 1013 68 14	text=19 readings lines=1
 32 1029 78 14	text=Pulse 61 bpm lines=1
 149 942 44 14	text=Midday lines=1
@@ -153,8 +151,6 @@
 265 958 105 30	text=6:00 PM to 3:59 AM lines=2
 265 991 64 20	text=122/79 lines=1
 331 995 37 14	text=mmHg lines=1
-265 991 64 20	text=122/79 lines=1
-265 991 37 14	text=mmHg lines=1
 265 1013 68 14	text=13 readings lines=1
 265 1029 78 14	text=Pulse 66 bpm lines=1
 32 1057 264 18	text=Morning minus evening: +6/+3 mmHg. lines=1
@@ -173,8 +169,6 @@
 60 1413 61 13	text=Weight (kg) lines=1
 16 1458 144 14	text=Associations, not causes. lines=1
 185 1458 46 14	text=Sources lines=1
-16 1454 144 14	text=Associations, not causes. lines=1
-16 1454 46 14	text=Sources lines=1
 32 1505 167 18	text=Show all measurements lines=1
 32 1525 112 14	text=1 entry in the period lines=1
 66 801 11 18	text=D lines=1
@@ -314,8 +308,6 @@
 32 987 173 29	text=04:00 bis 11:59 lines=1
 32 1018 107 34	text=128/82 lines=1
 141 1022 70 29	text=mmHg lines=1
-32 1018 107 34	text=128/82 lines=1
-32 1018 70 29	text=mmHg lines=1
 32 1054 157 29	text=19 Messungen lines=1
 32 1085 133 29	text=Puls 61 bpm lines=1
 32 1126 82 29	text=Mittags lines=1
@@ -326,8 +318,6 @@
 32 1293 173 29	text=18:00 bis 03:59 lines=1
 32 1323 107 34	text=122/79 lines=1
 141 1328 70 29	text=mmHg lines=1
-32 1323 107 34	text=122/79 lines=1
-32 1323 70 29	text=mmHg lines=1
 32 1360 157 29	text=13 Messungen lines=1
 32 1390 133 29	text=Puls 66 bpm lines=1
 32 1431 338 68	text=Morgens minus abends: +6/+3 mmHg. lines=2
@@ -346,8 +336,6 @@
 78 1893 120 26	text=Gewicht (kg) lines=1
 16 1947 358 29	text=Zusammenhänge, keine Ursachen. lines=1
 42 1980 79 29	text=Quellen lines=1
-16 1947 358 29	text=Zusammenhänge, keine Ursachen. lines=1
-16 1947 0 221	text=Quellen lines=7
 32 2037 301 68	text=Alle Messungen anzeigen lines=2
 32 2107 216 29	text=1 Eintrag im Zeitraum lines=1
 164 789 46 35	text=Tag lines=1
@@ -494,8 +482,6 @@
 32 958 93 14	text=04:00 bis 11:59 lines=1
 32 975 64 20	text=128/82 lines=1
 98 979 37 14	text=mmHg lines=1
-32 975 64 20	text=128/82 lines=1
-32 975 37 14	text=mmHg lines=1
 32 997 85 14	text=19 Messungen lines=1
 32 1013 71 14	text=Puls 61 bpm lines=1
 149 942 44 14	text=Mittags lines=1
@@ -506,8 +492,6 @@
 265 958 93 14	text=18:00 bis 03:59 lines=1
 265 975 64 20	text=122/79 lines=1
 331 979 37 14	text=mmHg lines=1
-265 975 64 20	text=122/79 lines=1
-265 975 37 14	text=mmHg lines=1
 265 997 85 14	text=13 Messungen lines=1
 265 1013 71 14	text=Puls 66 bpm lines=1
 32 1041 264 18	text=Morgens minus abends: +6/+3 mmHg. lines=1
@@ -526,8 +510,6 @@
 60 1397 67 13	text=Gewicht (kg) lines=1
 16 1442 196 14	text=Zusammenhänge, keine Ursachen. lines=1
 238 1442 43 14	text=Quellen lines=1
-16 1438 196 14	text=Zusammenhänge, keine Ursachen. lines=1
-16 1438 43 14	text=Quellen lines=1
 32 1489 181 18	text=Alle Messungen anzeigen lines=1
 32 1509 118 14	text=1 Eintrag im Zeitraum lines=1
 66 801 10 18	text=T lines=1
@@ -679,8 +661,6 @@
 32 967 105 34	text=오전 4:00~오전 11:59 lines=2
 32 1003 64 20	text=128/82 lines=1
 98 1007 37 14	text=mmHg lines=1
-32 1003 64 20	text=128/82 lines=1
-32 1003 37 14	text=mmHg lines=1
 32 1025 53 18	text=측정 19회 lines=1
 32 1045 70 18	text=맥박 61 bpm lines=1
 149 947 11 18	text=낮 lines=1
@@ -691,8 +671,6 @@
 265 967 105 34	text=오후 6:00~오전 3:59 lines=2
 265 1003 64 20	text=122/79 lines=1
 331 1007 37 14	text=mmHg lines=1
-265 1003 64 20	text=122/79 lines=1
-265 1003 37 14	text=mmHg lines=1
 265 1025 53 18	text=측정 13회 lines=1
 265 1045 70 18	text=맥박 66 bpm lines=1
 32 1075 194 22	text=아침 빼기 저녁: +6/+3 mmHg. lines=1
@@ -711,8 +689,6 @@
 60 1439 45 16	text=체중 (kg) lines=1
 16 1488 163 18	text=상관관계일 뿐, 원인은 아니에요. lines=1
 205 1488 23 18	text=출처 lines=1
-16 1484 163 18	text=상관관계일 뿐, 원인은 아니에요. lines=1
-16 1484 23 18	text=출처 lines=1
 32 1535 105 22	text=모든 측정값 보기 lines=1
 32 1559 83 18	text=기간 내 기록 1개 lines=1
 64 799 14 22	text=일 lines=1

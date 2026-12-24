@@ -1,7 +1,42 @@
 # englishDark
 0 0 402 874	id=life.screen role=other
+32 136 338 44	id=life.section.tobacco role=other
+32 136 338 44	id=life.section.tobacco.header role=button label=Smoking and nicotine, Last confirmed on March 1, 2026 value=Collapsed actionable=True
+32 196 338 44	id=life.section.alcohol role=other
+32 196 338 44	id=life.section.alcohol.header role=button label=Alcohol, Not answered yet value=Collapsed actionable=True
+32 256 338 44	id=life.section.activity role=other
+32 256 338 44	id=life.section.activity.header role=button label=Activity and sitting, Last confirmed on March 1, 2026 value=Collapsed actionable=True
+32 316 338 44	id=life.section.work role=other
+32 316 338 44	id=life.section.work.header role=button label=Work and rhythm, Last confirmed on March 1, 2026 value=Collapsed actionable=True
+32 376 338 44	id=life.section.habits role=other
+32 376 338 44	id=life.section.habits.header role=button label=Sleep, diet and caffeine, Last confirmed on March 1, 2026 value=Collapsed actionable=True
+32 436 338 44	id=life.section.goals role=other
+32 436 338 44	id=life.section.goals.header role=button label=Goals, Last confirmed on March 1, 2026 value=Collapsed actionable=True
+16 504 370 191	id=life.screening role=other
+32 520 338 18	role=staticText label=Screening hints heading=True
+32 562 338 87	id=life.screening.lung_ldct role=staticText label=Low-dose CT for lung cancer, Does not apply to you, Fewer than 15 pack-years.
+32 619 255 30	role=button label=Source: G-BA, Beschluss vom 18.06.2025 (Deutschland) actionable=True
+32 665 331 14	role=staticText label=This is a hint only; set a reminder yourself if you want one.
 126 74 150 20	role=staticText label=Life circumstances heading=True
 16 62 44 44	id=BackButton role=button label=Back actionable=True
+70 141 151 18	text=Smoking and nicotine lines=1
+70 161 187 14	text=Last confirmed on March 1, 2026 lines=1
+70 201 53 18	text=Alcohol lines=1
+70 221 99 14	text=Not answered yet lines=1
+70 261 131 18	text=Activity and sitting lines=1
+70 281 187 14	text=Last confirmed on March 1, 2026 lines=1
+70 321 121 18	text=Work and rhythm lines=1
+70 341 187 14	text=Last confirmed on March 1, 2026 lines=1
+70 381 167 18	text=Sleep, diet and caffeine lines=1
+70 401 187 14	text=Last confirmed on March 1, 2026 lines=1
+70 441 40 18	text=Goals lines=1
+70 461 187 14	text=Last confirmed on March 1, 2026 lines=1
+32 520 338 18	text=Screening hints lines=1
+32 562 208 18	text=Low-dose CT for lung cancer lines=1
+32 582 149 18	text=Does not apply to you lines=1
+32 602 149 14	text=Fewer than 15 pack-years. lines=1
+32 619 326 30	text=Source: G-BA, Beschluss vom 18.06.2025 (Deutschland) lines=2
+32 665 331 14	text=This is a hint only; set a reminder yourself if you want one. lines=1
 126 74 150 20	text=Life circumstances lines=1
 # germanLargestFont
 0 0 402 874	id=life.screen role=other

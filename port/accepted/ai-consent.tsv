@@ -19,17 +19,7 @@
 32 585 338 46	text=Processing takes place in the United States. Providers state a retention window of typically up to 30 days for abuse monitoring; the exact period follows the provider's policy. lines=3
 32 639 338 46	text=By tapping Accept you give your explicit consent under GDPR Art. 9(2)(a) to process these special-category (health) data. You can withdraw it at any time. lines=3
 77 832 60 20	text=Decline lines=1
-77 832 59 20	text=Decline lines=1
-77 832 59 20	text=Decline lines=1
 267 832 57 20	text=Accept lines=1
-267 832 56 20	text=Accept lines=1
-267 832 56 20	text=Accept lines=1
-16 818 57 20	text=Accept lines=1
-16 818 56 20	text=Accept lines=1
-16 818 56 20	text=Accept lines=1
-16 818 60 20	text=Decline lines=1
-16 818 59 20	text=Decline lines=1
-16 818 59 20	text=Decline lines=1
 131 90 140 20	text=Assistant insights lines=1
 # germanLargestFont
 16 144 370 336	role=staticText label=HealthLog sendet Auszüge deiner Gesundheitsdaten (aktuelle Messwerte, Medikamente, Schlaf und Stimmung) an deinen Server. Dein Server leitet sie an OpenAI weiter, um persönliche Einblicke zu erstellen.
@@ -52,14 +42,6 @@
 32 1479 338 221	text=Die Verarbeitung erfolgt in den USA. Anbieter nennen ein Speicherfenster von typischerweise bis zu 30 Tagen zur Missbrauchsüberwachung; die genaue Dauer richtet sich nach der Police des Anbieters. lines=7
 32 1708 338 221	text=Mit „Akzeptieren“ erteilst du deine ausdrückliche Einwilligung nach Art. 9 (2) (a) DSGVO in die Verarbeitung dieser besonderen Kategorien personenbezogener Daten (Gesundheitsdaten). Du kannst sie jederzeit widerrufen. lines=7
 122 769 158 35	text=Akzeptieren lines=1
-122 769 158 35	text=Akzeptieren
-122 769 0 0	text=a a
-122 769 0 0	text=aa
-122 769 158 35	text=Akzeptieren lines=1
-138 825 125 35	text=Ablehnen lines=1
-138 825 125 35	text=Ablehnen
-138 825 0 0	text=a a
-138 825 0 0	text=aa
 138 825 125 35	text=Ablehnen lines=1
 129 90 144 20	text=Assistent-Insights lines=1
 # germanLight
@@ -83,17 +65,7 @@
 32 647 338 62	text=Die Verarbeitung erfolgt in den USA. Anbieter nennen ein Speicherfenster von typischerweise bis zu 30 Tagen zur Missbrauchsüberwachung; die genaue Dauer richtet sich nach der Police des Anbieters. lines=4
 32 717 338 62	text=Mit „Akzeptieren“ erteilst du deine ausdrückliche Einwilligung nach Art. 9 (2) (a) DSGVO in die Verarbeitung dieser besonderen Kategorien personenbezogener Daten (Gesundheitsdaten). Du kannst sie jederzeit widerrufen. lines=4
 68 832 76 20	text=Ablehnen lines=1
-68 832 76 20	text=Ablehnen lines=1
-68 832 76 20	text=Ablehnen lines=1
 248 832 96 20	text=Akzeptieren lines=1
-248 832 95 20	text=Akzeptieren lines=1
-248 832 95 20	text=Akzeptieren lines=1
-16 818 96 20	text=Akzeptieren lines=1
-16 818 95 20	text=Akzeptieren lines=1
-16 818 95 20	text=Akzeptieren lines=1
-16 818 76 20	text=Ablehnen lines=1
-16 818 76 20	text=Ablehnen lines=1
-16 818 76 20	text=Ablehnen lines=1
 129 90 144 20	text=Assistent-Insights lines=1
 # koreanLight
 16 144 370 69	role=staticText label=HealthLog는 건강 데이터 일부(최근 측정값, 약, 수면, 기분)를 내 서버로 보내요. 서버가 개인 인사이트를 생성하기 위해 이 데이터를 OpenAI에 전달해요.
@@ -116,15 +88,5 @@
 32 550 338 50	text=처리는 미국에서 이루어져요. 제공자는 남용 모니터링을 위해 일반적으로 최대 30일의 보관 기간을 명시하며, 정확한 기간은 제공자의 정책을 따라요. lines=3
 32 608 338 50	text=수락을 탭하면 GDPR 제9조 제2항 (a)호에 따라 이 특수 범주(건강) 데이터의 처리에 명시적으로 동의하게 돼요. 언제든지 동의를 철회할 수 있어요. lines=3
 91 830 32 25	text=거절 lines=1
-91 830 31 25	text=거절 lines=1
-91 830 31 25	text=거절 lines=1
 280 830 32 25	text=수락 lines=1
-280 830 31 25	text=수락 lines=1
-280 830 31 25	text=수락 lines=1
-16 818 32 25	text=수락 lines=1
-16 818 31 25	text=수락 lines=1
-16 818 31 25	text=수락 lines=1
-16 818 32 25	text=거절 lines=1
-16 818 31 25	text=거절 lines=1
-16 818 31 25	text=거절 lines=1
 111 87 180 25	text=어시스턴트 인사이트 켜기 lines=1

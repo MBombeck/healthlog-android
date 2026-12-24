@@ -71,8 +71,6 @@
 32 944 220 18	text=Valid since lines=1
 264 944 106 18	text=March 1, 2026 lines=1
 150 1000 101 20	text=Save section lines=1
-150 1000 100 20	text=Save section lines=1
-150 1000 100 20	text=Save section lines=1
 155 1071 73 18	text=Advanced lines=1
 70 1135 40 18	text=Goals lines=1
 70 1155 187 14	text=Last confirmed on March 1, 2026 lines=1
@@ -156,11 +154,6 @@
 32 1915 90 32	text=Gilt seit lines=1
 32 1951 167 32	text=1. März 2026 lines=1
 69 2014 263 35	text=Abschnitt speichern lines=1
-69 2014 264 35	text=Abschnitt speichern
-69 2014 0 0	text=a a
-69 2014 0 0	text=aa
-69 2014 127 35	text=Abschnitt lines=1
-69 2014 130 35	text=speichern lines=1
 129 2086 112 32	text=Erweitert lines=1
 32 2202 58 32	text=Ziele lines=1
 32 2237 307 61	text=Zuletzt bestätigt am 1. März 2026 lines=2
@@ -244,8 +237,6 @@
 32 961 229 18	text=Gilt seit lines=1
 273 961 97 18	text=1. März 2026 lines=1
 121 1017 160 20	text=Abschnitt speichern lines=1
-121 1017 158 20	text=Abschnitt speichern lines=1
-121 1017 158 20	text=Abschnitt speichern lines=1
 159 1088 65 18	text=Erweitert lines=1
 70 1152 35 18	text=Ziele lines=1
 70 1172 188 14	text=Zuletzt bestätigt am 1. März 2026 lines=1
@@ -329,8 +320,6 @@
 32 956 219 22	text=적용 시작 lines=1
 263 956 107 22	text=2026년 3월 1일 lines=1
 158 1014 87 25	text=이 항목 저장 lines=1
-158 1014 85 25	text=이 항목 저장 lines=1
-158 1014 85 25	text=이 항목 저장 lines=1
 178 1085 28 22	text=고급 lines=1
 70 1147 28 22	text=목표 lines=1
 70 1171 149 18	text=마지막 확인: 2026년 3월 1일 lines=1

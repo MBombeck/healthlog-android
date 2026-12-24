@@ -145,15 +145,11 @@
 155 820 73 18	text=Advanced lines=1
 32 888 233 18	text=Time of day lines=1
 289 887 64 20	text=Morning lines=1
-32 887 81 18	text=Time of day lines=1
-32 887 64 20	text=Morning lines=1
 16 959 370 20	text=By time of day lines=1
 32 1003 49 14	text=Morning lines=1
 32 1019 105 30	text=4:00 AM to 11:59 AM lines=2
 32 1051 64 20	text=128/82 lines=1
 98 1056 37 14	text=mmHg lines=1
-32 1051 64 20	text=128/82 lines=1
-32 1051 37 14	text=mmHg lines=1
 32 1073 68 14	text=19 readings lines=1
 32 1090 78 14	text=Pulse 61 bpm lines=1
 149 1003 44 14	text=Midday lines=1
@@ -164,8 +160,6 @@
 265 1019 105 30	text=6:00 PM to 3:59 AM lines=2
 265 1051 64 20	text=122/79 lines=1
 331 1056 37 14	text=mmHg lines=1
-265 1051 64 20	text=122/79 lines=1
-265 1051 37 14	text=mmHg lines=1
 265 1073 68 14	text=13 readings lines=1
 265 1090 78 14	text=Pulse 66 bpm lines=1
 32 1118 264 18	text=Morning minus evening: +6/+3 mmHg. lines=1
@@ -184,8 +178,6 @@
 60 1473 61 13	text=Weight (kg) lines=1
 16 1518 144 14	text=Associations, not causes. lines=1
 185 1518 46 14	text=Sources lines=1
-16 1514 144 14	text=Associations, not causes. lines=1
-16 1514 46 14	text=Sources lines=1
 32 1566 167 18	text=Show all measurements lines=1
 32 1586 131 14	text=30 entries in the period lines=1
 66 801 11 18	text=D lines=1
@@ -329,15 +321,11 @@
 129 801 112 32	text=Erweitert lines=1
 32 869 176 32	text=Tageszeit lines=1
 232 868 110 35	text=Morgens lines=1
-32 868 111 32	text=Tageszeit lines=1
-32 868 110 35	text=Morgens lines=1
 16 947 370 35	text=Nach Tageszeit lines=1
 32 1006 96 29	text=Morgens lines=1
 32 1037 173 29	text=04:00 bis 11:59 lines=1
 32 1067 107 34	text=128/82 lines=1
 141 1072 70 29	text=mmHg lines=1
-32 1067 107 34	text=128/82 lines=1
-32 1067 70 29	text=mmHg lines=1
 32 1104 157 29	text=19 Messungen lines=1
 32 1134 133 29	text=Puls 61 bpm lines=1
 32 1175 82 29	text=Mittags lines=1
@@ -348,8 +336,6 @@
 32 1342 173 29	text=18:00 bis 03:59 lines=1
 32 1373 107 34	text=122/79 lines=1
 141 1377 70 29	text=mmHg lines=1
-32 1373 107 34	text=122/79 lines=1
-32 1373 70 29	text=mmHg lines=1
 32 1409 157 29	text=13 Messungen lines=1
 32 1440 133 29	text=Puls 66 bpm lines=1
 32 1480 338 68	text=Morgens minus abends: +6/+3 mmHg. lines=2
@@ -368,8 +354,6 @@
 78 1942 120 26	text=Gewicht (kg) lines=1
 16 1997 358 29	text=Zusammenhänge, keine Ursachen. lines=1
 42 2029 79 29	text=Quellen lines=1
-16 1997 358 29	text=Zusammenhänge, keine Ursachen. lines=1
-16 1997 0 221	text=Quellen lines=7
 32 2086 301 68	text=Alle Messungen anzeigen lines=2
 32 2156 249 29	text=30 Einträge im Zeitraum lines=1
 147 789 79 35	text=Monat lines=1
@@ -520,15 +504,11 @@
 159 820 65 18	text=Erweitert lines=1
 32 888 229 18	text=Tageszeit lines=1
 285 887 68 20	text=Morgens lines=1
-32 887 66 18	text=Tageszeit lines=1
-32 887 68 20	text=Morgens lines=1
 16 959 370 20	text=Nach Tageszeit lines=1
 32 1003 52 14	text=Morgens lines=1
 32 1019 93 14	text=04:00 bis 11:59 lines=1
 32 1035 64 20	text=128/82 lines=1
 98 1040 37 14	text=mmHg lines=1
-32 1035 64 20	text=128/82 lines=1
-32 1035 37 14	text=mmHg lines=1
 32 1057 85 14	text=19 Messungen lines=1
 32 1074 71 14	text=Puls 61 bpm lines=1
 149 1003 44 14	text=Mittags lines=1
@@ -539,8 +519,6 @@
 265 1019 93 14	text=18:00 bis 03:59 lines=1
 265 1035 64 20	text=122/79 lines=1
 331 1040 37 14	text=mmHg lines=1
-265 1035 64 20	text=122/79 lines=1
-265 1035 37 14	text=mmHg lines=1
 265 1057 85 14	text=13 Messungen lines=1
 265 1074 71 14	text=Puls 66 bpm lines=1
 32 1102 264 18	text=Morgens minus abends: +6/+3 mmHg. lines=1
@@ -559,8 +537,6 @@
 60 1457 67 13	text=Gewicht (kg) lines=1
 16 1502 196 14	text=Zusammenhänge, keine Ursachen. lines=1
 238 1502 43 14	text=Quellen lines=1
-16 1498 196 14	text=Zusammenhänge, keine Ursachen. lines=1
-16 1498 43 14	text=Quellen lines=1
 32 1550 181 18	text=Alle Messungen anzeigen lines=1
 32 1570 135 14	text=30 Einträge im Zeitraum lines=1
 66 801 10 18	text=T lines=1
@@ -716,15 +692,11 @@
 178 814 28 22	text=고급 lines=1
 32 882 266 22	text=시간대 lines=1
 322 881 32 25	text=아침 lines=1
-32 881 41 22	text=시간대 lines=1
-32 881 32 25	text=아침 lines=1
 16 955 370 25	text=시간대별 lines=1
 32 1004 23 18	text=아침 lines=1
 32 1024 105 34	text=오전 4:00~오전 11:59 lines=2
 32 1060 64 20	text=128/82 lines=1
 98 1064 37 14	text=mmHg lines=1
-32 1060 64 20	text=128/82 lines=1
-32 1060 37 14	text=mmHg lines=1
 32 1082 53 18	text=측정 19회 lines=1
 32 1102 70 18	text=맥박 61 bpm lines=1
 149 1004 11 18	text=낮 lines=1
@@ -735,8 +707,6 @@
 265 1024 105 34	text=오후 6:00~오전 3:59 lines=2
 265 1060 64 20	text=122/79 lines=1
 331 1064 37 14	text=mmHg lines=1
-265 1060 64 20	text=122/79 lines=1
-265 1060 37 14	text=mmHg lines=1
 265 1082 53 18	text=측정 13회 lines=1
 265 1102 70 18	text=맥박 66 bpm lines=1
 32 1132 194 22	text=아침 빼기 저녁: +6/+3 mmHg. lines=1
@@ -755,8 +725,6 @@
 60 1496 45 16	text=체중 (kg) lines=1
 16 1545 163 18	text=상관관계일 뿐, 원인은 아니에요. lines=1
 205 1545 23 18	text=출처 lines=1
-16 1541 163 18	text=상관관계일 뿐, 원인은 아니에요. lines=1
-16 1541 23 18	text=출처 lines=1
 32 1592 105 22	text=모든 측정값 보기 lines=1
 32 1616 93 18	text=기간 내 기록 30개 lines=1
 64 799 14 22	text=일 lines=1

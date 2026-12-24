@@ -40,9 +40,6 @@
 32 -555 29 15	text=Note lines=1
 32 -536 154 18	text=Seit dem Wochenende lines=1
 176 -472 78 20	text=Log today lines=1
-147 -472 78 20	text=Log today lines=1
-147 -472 76 20	text=Log today lines=1
-147 -472 76 20	text=Log today lines=1
 16 -414 370 20	text=Timeline lines=1
 32 -378 95 18	text=Nov 29, 2026 lines=1
 32 -358 207 30	text=Cough (2), Fatigue (3), Schlecht geschlafen lines=2
@@ -127,12 +124,6 @@
 32 -1951 60 30	text=Notiz lines=1
 32 -1917 264 32	text=Seit dem Wochenende lines=1
 123 -1846 199 35	text=Heute erfassen lines=1
-79 -1847 199 35	text=Heute erfassen lines=1
-79 -1847 200 35	text=Heute erfassen
-79 -1847 0 0	text=a a
-79 -1847 0 0	text=aa
-79 -1847 79 35	text=Heute lines=1
-79 -1847 114 35	text=erfassen lines=1
 16 -1781 370 35	text=Verlauf lines=1
 32 -1730 166 32	text=29. Nov. 2026 lines=1
 32 -1696 338 61	text=Husten (2), Erschöpfung (3), Schlecht geschlafen lines=2
@@ -217,9 +208,6 @@
 32 -598 33 15	text=Notiz lines=1
 32 -578 154 18	text=Seit dem Wochenende lines=1
 155 -514 121 20	text=Heute erfassen lines=1
-126 -515 121 20	text=Heute erfassen lines=1
-126 -515 120 20	text=Heute erfassen lines=1
-126 -515 120 20	text=Heute erfassen lines=1
 16 -456 370 20	text=Verlauf lines=1
 32 -420 99 18	text=29. Nov. 2026 lines=1
 32 -400 184 30	text=Husten (2), Erschöpfung (3), Schlecht geschlafen lines=2
@@ -304,9 +292,6 @@
 32 -585 24 19	text=메모 lines=1
 32 -562 154 18	text=Seit dem Wochenende lines=1
 182 -501 67 25	text=오늘 기록 lines=1
-153 -501 67 25	text=오늘 기록 lines=1
-153 -501 66 25	text=오늘 기록 lines=1
-153 -501 66 25	text=오늘 기록 lines=1
 16 -440 370 25	text=타임라인 lines=1
 32 -399 117 22	text=2026년 11월 29일 lines=1
 32 -375 213 18	text=기침 (2), 피로 (3), Schlecht geschlafen lines=1

@@ -15,9 +15,6 @@
 16 317 370 38	text=Your account stays: sign-in, passkeys and settings are untouched. lines=2
 16 374 297 38	text=I understand that all health data will be permanently deleted. lines=2
 155 445 72 20	text=Continue lines=1
-155 445 72 20	text=Continue lines=1
-155 445 72 20	text=Continue lines=1
-155 445 72 20	text=Continue lines=1
 159 90 83 20	text=Reset data lines=1
 # germanLargestFont
 16 144 370 110	role=staticText label=Wenn du fortfährst, werden diese Daten dauerhaft vom Server gelöscht:
@@ -35,11 +32,6 @@
 39 468 347 72	text=Dieser Schritt lässt sich nicht rückgängig machen. lines=2
 16 557 370 140	text=Dein Konto bleibt bestehen: Anmeldung, Passkeys und Einstellungen sind nicht betroffen. lines=4
 16 713 297 140	text=Ich verstehe, dass alle Gesundheitsdaten dauerhaft gelöscht werden. lines=4
-143 876 86 35	text=Weiter lines=1
-143 876 86 35	text=Weiter lines=1
-143 876 86 35	text=Weiter
-143 876 0 0	text=a a
-143 876 0 0	text=aa
 143 876 86 35	text=Weiter lines=1
 122 90 158 20	text=Daten zurücksetzen lines=1
 # germanLight
@@ -59,9 +51,6 @@
 16 339 370 38	text=Dein Konto bleibt bestehen: Anmeldung, Passkeys und Einstellungen sind nicht betroffen. lines=2
 16 396 297 38	text=Ich verstehe, dass alle Gesundheitsdaten dauerhaft gelöscht werden. lines=2
 165 467 52 20	text=Weiter lines=1
-165 467 52 20	text=Weiter lines=1
-165 467 51 20	text=Weiter lines=1
-165 467 51 20	text=Weiter lines=1
 122 90 158 20	text=Daten zurücksetzen lines=1
 # koreanLight
 16 144 370 47	role=staticText label=계속하면 다음 데이터가 서버에서 영구적으로 삭제돼요:
@@ -80,7 +69,4 @@
 16 314 370 42	text=계정은 그대로 유지돼요. 로그인, 패스키, 설정은 바뀌지 않아요. lines=2
 16 373 297 42	text=모든 건강 데이터가 영구적으로 삭제된다는 것을 이해했어요. lines=2
 175 444 32 25	text=계속 lines=1
-175 444 32 25	text=계속 lines=1
-175 444 31 25	text=계속 lines=1
-175 444 31 25	text=계속 lines=1
 152 87 98 25	text=데이터 초기화 lines=1

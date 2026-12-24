@@ -58,42 +58,28 @@
 32 344 176 32	text=16. Nov. 2026 lines=1
 60 394 108 32	text=Ausfüllen
 60 394 108 32	text=Ausfüllen lines=1
-60 394 0 0	text=a a
-60 394 0 0	text=aa
 247 394 81 32	text=Verlauf
 247 394 81 32	text=Verlauf lines=1
-247 394 0 0	text=a a
-247 394 0 0	text=aa
 32 476 208 35	text=GAD-7 (Sorgen) lines=1
 32 515 310 32	text=Angst-Screening, 7 Fragen lines=1
 32 559 208 32	text=Zuletzt ausgefüllt lines=1
 32 594 94 32	text=gestern lines=1
 60 644 108 32	text=Ausfüllen
 60 644 108 32	text=Ausfüllen lines=1
-60 644 0 0	text=a a
-60 644 0 0	text=aa
 247 644 81 32	text=Verlauf
 247 644 81 32	text=Verlauf lines=1
-247 644 0 0	text=a a
-247 644 0 0	text=aa
 32 726 307 35	text=WHO-5 (Wohlbefinden) lines=1
 32 765 338 68	text=Wohlbefindens-Check, 5 Fragen lines=2
 32 845 208 32	text=Zuletzt ausgefüllt lines=1
 32 879 70 32	text=heute lines=1
 60 930 108 32	text=Ausfüllen
 60 930 108 32	text=Ausfüllen lines=1
-60 930 0 0	text=a a
-60 930 0 0	text=aa
 247 930 81 32	text=Verlauf
 247 930 81 32	text=Verlauf lines=1
-247 930 0 0	text=a a
-247 930 0 0	text=aa
 32 1012 156 35	text=SCI (Schlaf) lines=1
 32 1050 274 32	text=Schlaf-Check, 8 Fragen lines=1
 147 1101 108 32	text=Ausfüllen
 147 1101 108 32	text=Ausfüllen lines=1
-147 1101 0 0	text=a a
-147 1101 0 0	text=aa
 101 74 201 20	text=Seelisches Wohlbefinden lines=1
 # germanLight
 16 136 370 20	role=staticText label=Check-in auswählen heading=True

@@ -1,15 +1,14 @@
 # englishDark
 0 0 402 874	id=aboutMe.screen role=other
-32 -46 338 18	role=staticText label=Profile heading=True
-32 -8 338 18	role=staticText label=Name, Eine Person
-32 26 338 18	role=staticText label=Email, person@example.org
-32 84 338 18	role=staticText label=Body data heading=True
-32 123 338 18	role=staticText label=Height, 176 cm
-32 157 338 18	role=staticText label=Biological sex, Female
-32 191 338 18	role=staticText label=Date of birth, April 12, 1985
-32 225 338 18	role=staticText label=Age, 41 years
-32 259 338 44	id=aboutMe.body.editInProfile role=button label=Edit in profile actionable=True
-32 335 338 44	id=aboutMe.injectionSitesRow role=button label=Injection sites actionable=True
+32 30 338 18	role=staticText label=Profile heading=True
+32 68 338 18	role=staticText label=Name, Eine Person
+32 102 338 18	role=staticText label=Email, person@example.org
+32 160 338 18	role=staticText label=Body data heading=True
+32 199 338 18	role=staticText label=Height, 176 cm
+32 233 338 18	role=staticText label=Biological sex, Female
+32 267 338 18	role=staticText label=Date of birth, April 12, 1985
+32 301 338 18	role=staticText label=Age, 41 years
+32 335 338 44	id=aboutMe.body.editInProfile role=button label=Edit in profile actionable=True
 32 419 338 18	role=staticText label=Medical history heading=True
 32 461 338 44	id=more.row.allergies role=button label=Allergies, Substances and reactions actionable=True
 32 521 338 44	id=more.row.family_history role=button label=Family history actionable=True
@@ -22,29 +21,25 @@
 32 999 338 18	role=staticText label=Health insurer, Musterkasse
 163 74 77 20	role=staticText label=About me heading=True
 16 62 44 44	id=BackButton role=button label=Back actionable=True
-32 -46 338 18	text=Profile lines=1
-32 -8 42 18	text=Name lines=1
-285 -8 85 18	text=Eine Person lines=1
-32 26 38 18	text=Email lines=1
-215 26 155 18	text=person@example.org lines=1
-32 84 338 18	text=Body data lines=1
-32 123 46 18	text=Height lines=1
-293 123 54 18	text=176 cm lines=1
-32 157 97 18	text=Biological sex lines=1
-295 157 52 18	text=Female lines=1
-32 191 88 18	text=Date of birth lines=1
-243 191 104 18	text=April 12, 1985 lines=1
-32 225 29 18	text=Age lines=1
-284 225 63 18	text=41 years lines=1
-70 272 93 18	text=Edit in profile lines=1
-32 268 93 18	text=Edit in profile lines=1
-32 348 97 18	text=Injection sites lines=1
-32 348 97 18	text=Injection sites lines=1
+32 30 338 18	text=Profile lines=1
+32 68 42 18	text=Name lines=1
+285 68 85 18	text=Eine Person lines=1
+32 102 38 18	text=Email lines=1
+215 102 155 18	text=person@example.org lines=1
+32 160 338 18	text=Body data lines=1
+32 199 46 18	text=Height lines=1
+293 199 54 18	text=176 cm lines=1
+32 233 97 18	text=Biological sex lines=1
+295 233 52 18	text=Female lines=1
+32 267 88 18	text=Date of birth lines=1
+243 267 104 18	text=April 12, 1985 lines=1
+32 301 29 18	text=Age lines=1
+284 301 63 18	text=41 years lines=1
+70 348 93 18	text=Edit in profile lines=1
 32 419 338 18	text=Medical history lines=1
 70 466 62 18	text=Allergies lines=1
 70 486 146 14	text=Substances and reactions lines=1
 70 534 99 18	text=Family history lines=1
-32 530 99 18	text=Family history lines=1
 70 618 108 18	text=Medical history lines=1
 70 638 159 14	text=Smoking, alcohol, shift work lines=1
 70 673 133 18	text=Life circumstances lines=1
@@ -59,15 +54,16 @@
 163 74 77 20	text=About me lines=1
 # germanLargestFont
 0 0 402 874	id=aboutMe.screen role=other
-32 -754 64 32	role=staticText label=Profil heading=True
-32 -702 338 69	role=staticText label=Name, Eine Person
-32 -617 338 69	role=staticText label=E-Mail, person@example.org
-32 -508 152 32	role=staticText label=Körperdaten heading=True
-32 -456 338 69	role=staticText label=Größe, 176 cm
-32 -371 338 69	role=staticText label=Biologisches Geschlecht, Weiblich
-32 -286 338 69	role=staticText label=Geburtsdatum, 12. April 1985
-32 -202 338 69	role=staticText label=Alter, 41 Jahre
-32 -117 338 83	id=aboutMe.body.editInProfile role=button label=Im Profil bearbeiten actionable=True
+32 -830 64 32	role=staticText label=Profil heading=True
+32 -778 338 69	role=staticText label=Name, Eine Person
+32 -693 338 69	role=staticText label=E-Mail, person@example.org
+32 -584 152 32	role=staticText label=Körperdaten heading=True
+32 -532 338 69	role=staticText label=Größe, 176 cm
+32 -447 338 69	role=staticText label=Biologisches Geschlecht, Weiblich
+32 -362 338 69	role=staticText label=Geburtsdatum, 12. April 1985
+32 -278 338 69	role=staticText label=Alter, 41 Jahre
+32 -193 338 83	id=aboutMe.body.editInProfile role=button label=Im Profil bearbeiten actionable=True
+32 -78 338 44	id=aboutMe.injectionSitesRow role=button label=Injektionsstellen actionable=True
 32 6 237 32	role=staticText label=Krankengeschichte heading=True
 32 63 338 114	id=more.row.allergies role=button label=Allergien, Stoffe und Reaktionen actionable=True
 32 192 338 83	id=more.row.family_history role=button label=Familienanamnese actionable=True
@@ -80,21 +76,22 @@
 32 1027 338 69	role=staticText label=Krankenkasse, Musterkasse
 160 74 82 20	role=staticText label=Über mich heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
-32 -754 64 32	text=Profil lines=1
-32 -702 71 32	text=Name lines=1
-32 -665 144 32	text=Eine Person lines=1
-32 -617 77 32	text=E-Mail lines=1
-32 -581 262 32	text=person@example.org lines=1
-32 -508 152 32	text=Körperdaten lines=1
-32 -456 74 32	text=Größe lines=1
-32 -419 96 32	text=176 cm lines=1
-32 -371 294 32	text=Biologisches Geschlecht lines=1
-32 -335 105 32	text=Weiblich lines=1
-32 -286 173 32	text=Geburtsdatum lines=1
-32 -250 180 32	text=12. April 1985 lines=1
-32 -202 57 32	text=Alter lines=1
-32 -165 110 32	text=41 Jahre lines=1
-32 -66 232 32	text=Im Profil bearbeiten lines=1
+32 -830 64 32	text=Profil lines=1
+32 -778 71 32	text=Name lines=1
+32 -741 144 32	text=Eine Person lines=1
+32 -693 77 32	text=E-Mail lines=1
+32 -657 262 32	text=person@example.org lines=1
+32 -584 152 32	text=Körperdaten lines=1
+32 -532 74 32	text=Größe lines=1
+32 -495 96 32	text=176 cm lines=1
+32 -447 294 32	text=Biologisches Geschlecht lines=1
+32 -411 105 32	text=Weiblich lines=1
+32 -362 173 32	text=Geburtsdatum lines=1
+32 -326 180 32	text=12. April 1985 lines=1
+32 -278 57 32	text=Alter lines=1
+32 -241 110 32	text=41 Jahre lines=1
+32 -142 232 32	text=Im Profil bearbeiten lines=1
+32 -72 193 32	text=Injektionsstellen lines=1
 32 6 237 32	text=Krankengeschichte lines=1
 32 113 105 32	text=Allergien lines=1
 32 148 228 29	text=Stoffe und Reaktionen lines=1
@@ -150,14 +147,11 @@
 32 225 34 18	text=Alter lines=1
 283 225 64 18	text=41 Jahre lines=1
 70 272 139 18	text=Im Profil bearbeiten lines=1
-32 268 139 18	text=Im Profil bearbeiten lines=1
-32 348 114 18	text=Injektionsstellen lines=1
 32 348 114 18	text=Injektionsstellen lines=1
 32 419 338 18	text=Krankengeschichte lines=1
 70 466 63 18	text=Allergien lines=1
 70 486 125 14	text=Stoffe und Reaktionen lines=1
 70 534 131 18	text=Familienanamnese lines=1
-32 530 131 18	text=Familienanamnese lines=1
 70 618 75 18	text=Anamnese lines=1
 70 638 179 14	text=Rauchen, Alkohol, Schichtarbeit lines=1
 70 673 121 18	text=Lebensumstände lines=1
@@ -209,14 +203,11 @@
 32 215 28 22	text=나이 lines=1
 314 215 33 22	text=41세 lines=1
 70 264 101 22	text=프로필에서 편집 lines=1
-32 262 101 22	text=프로필에서 편집 lines=1
-32 340 59 22	text=주사 부위 lines=1
 32 340 59 22	text=주사 부위 lines=1
 32 413 338 22	text=병력 lines=1
 70 461 55 22	text=알레르기 lines=1
 70 485 60 18	text=물질과 반응 lines=1
 70 531 42 22	text=가족력 lines=1
-32 529 42 22	text=가족력 lines=1
 70 613 28 22	text=병력 lines=1
 70 637 107 18	text=흡연, 음주, 교대 근무 lines=1
 70 673 59 22	text=생활 환경 lines=1

@@ -15,8 +15,6 @@
 32 397 33 18	text=Both lines=1
 32 417 282 30	text=Set up your own record now; the profile for the other person is offered at the end. lines=2
 165 798 72 20	text=Continue lines=1
-165 798 72 20	text=Continue lines=1
-165 798 72 20	text=Continue lines=1
 # germanLargestFont
 0 0 402 874	id=setup.flow role=other
 16 106 370 4	id=setup.progress role=other label=Fortschritt der Einrichtung value=Abschnitt 1 von 4
@@ -33,10 +31,6 @@
 32 511 266 125	text=Zum Beispiel ein Kind oder ein Elternteil. Das Profil wird am Ende angelegt. lines=4
 32 651 81 32	text=Beides lines=1
 32 686 266 125	text=Richte jetzt deine eigene Akte ein; das Profil für die andere Person wird am Ende angeboten. lines=4
-158 791 86 35	text=Weiter lines=1
-158 791 86 35	text=Weiter
-158 791 0 0	text=a a
-158 791 0 0	text=aa
 158 791 86 35	text=Weiter lines=1
 # germanLight
 0 0 402 874	id=setup.flow role=other
@@ -55,8 +49,6 @@
 32 417 48 18	text=Beides lines=1
 32 437 282 30	text=Richte jetzt deine eigene Akte ein; das Profil für die andere Person wird am Ende angeboten. lines=2
 175 798 52 20	text=Weiter lines=1
-175 798 51 20	text=Weiter lines=1
-175 798 51 20	text=Weiter lines=1
 # koreanLight
 0 0 402 874	id=setup.flow role=other
 16 106 370 4	id=setup.progress role=other label=설정 진행 상황 value=4개 중 1번째 단계
@@ -74,5 +66,3 @@
 32 416 32 22	text=둘 다 lines=1
 32 440 282 34	text=지금은 내 기록을 설정하고, 다른 사람의 프로필은 마지막에 안내됩니다. lines=2
 185 796 32 25	text=계속 lines=1
-185 796 31 25	text=계속 lines=1
-185 796 31 25	text=계속 lines=1

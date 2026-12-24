@@ -19,7 +19,6 @@
 32 259 113 18	text=Access headers lines=1
 32 279 289 14	text=For Cloudflare Access, Pangolin and similar proxies lines=1
 32 327 104 18	text=Change server lines=1
-32 327 104 18	text=Change server lines=1
 32 406 338 18	text=Server version lines=1
 61 449 148 20	text=Version unavailable lines=1
 32 477 43 14	text=refused lines=1
@@ -72,7 +71,6 @@
 32 259 120 18	text=Zugangs-Header lines=1
 32 279 298 14	text=Für Cloudflare Access, Pangolin und ähnliche Proxys lines=1
 32 327 118 18	text=Server wechseln lines=1
-32 327 118 18	text=Server wechseln lines=1
 32 406 338 18	text=Server-Version lines=1
 61 449 186 20	text=Version nicht ermittelbar lines=1
 32 477 43 14	text=refused lines=1
@@ -98,7 +96,6 @@
 274 228 73 22	text=자체 호스팅 lines=1
 32 267 59 22	text=접근 헤더 lines=1
 32 291 221 18	text=Cloudflare Access, Pangolin 등 프록시용 lines=1
-32 337 59 22	text=서버 변경 lines=1
 32 337 59 22	text=서버 변경 lines=1
 32 418 338 22	text=서버 버전 lines=1
 61 465 102 25	text=버전 확인 불가 lines=1

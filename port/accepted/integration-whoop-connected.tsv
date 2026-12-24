@@ -12,16 +12,8 @@
 298 148 64 14	text=Connected lines=1
 32 191 117 14	text=Last sync 1 hour ago lines=1
 177 231 78 20	text=Sync now lines=1
-148 231 78 20	text=Sync now lines=1
-148 231 76 20	text=Sync now lines=1
-148 231 76 20	text=Sync now lines=1
 151 291 127 20	text=Test connection lines=1
-124 291 127 20	text=Test connection lines=1
-124 291 125 20	text=Test connection lines=1
-124 291 125 20	text=Test connection lines=1
 156 351 90 20	text=Disconnect lines=1
-156 351 89 20	text=Disconnect lines=1
-156 351 89 20	text=Disconnect lines=1
 32 410 139 18	text=Remove credentials lines=1
 168 74 65 20	text=WHOOP lines=1
 # germanLargestFont
@@ -38,25 +30,8 @@
 70 188 120 29	text=Verbunden lines=1
 32 245 338 61	text=Zuletzt synchronisiert vor 1 Stunde lines=2
 60 325 283 35	text=Jetzt synchronisieren lines=1
-60 325 262 35	text=Jetzt synchronisieren lines=1
-60 325 283 35	text=Jetzt synchronisieren
-60 325 0 0	text=a a
-60 325 0 0	text=aa
-60 325 67 35	text=Jetzt lines=1
-60 325 209 35	text=synchronisieren lines=1
 100 385 241 35	text=Verbindung testen lines=1
-61 385 241 35	text=Verbindung testen lines=1
-61 385 242 35	text=Verbindung testen
-61 385 0 0	text=a a
-61 385 0 0	text=aa
-61 385 152 35	text=Verbindung lines=1
-61 385 83 35	text=testen lines=1
 71 445 260 35	text=Verbindung trennen lines=1
-71 445 261 35	text=Verbindung trennen
-71 445 0 0	text=a a
-71 445 0 0	text=aa
-71 445 152 35	text=Verbindung lines=1
-71 445 102 35	text=trennen lines=1
 32 504 295 32	text=Zugangsdaten entfernen lines=1
 168 74 65 20	text=WHOOP lines=1
 # germanLight
@@ -73,16 +48,8 @@
 297 148 65 14	text=Verbunden lines=1
 32 191 195 14	text=Zuletzt synchronisiert vor 1 Stunde lines=1
 130 231 172 20	text=Jetzt synchronisieren lines=1
-101 231 172 20	text=Jetzt synchronisieren lines=1
-101 231 169 20	text=Jetzt synchronisieren lines=1
-101 231 169 20	text=Jetzt synchronisieren lines=1
 141 291 146 20	text=Verbindung testen lines=1
-115 291 146 20	text=Verbindung testen lines=1
-115 291 145 20	text=Verbindung testen lines=1
-115 291 145 20	text=Verbindung testen lines=1
 122 351 158 20	text=Verbindung trennen lines=1
-122 351 156 20	text=Verbindung trennen lines=1
-122 351 156 20	text=Verbindung trennen lines=1
 32 410 174 18	text=Zugangsdaten entfernen lines=1
 168 74 65 20	text=WHOOP lines=1
 # koreanLight
@@ -99,15 +66,7 @@
 328 148 34 18	text=연결됨 lines=1
 32 195 116 18	text=마지막 동기화 1시간 전 lines=1
 174 236 83 25	text=지금 동기화 lines=1
-145 236 83 25	text=지금 동기화 lines=1
-145 236 81 25	text=지금 동기화 lines=1
-145 236 81 25	text=지금 동기화 lines=1
 173 296 83 25	text=연결 테스트 lines=1
-147 296 83 25	text=연결 테스트 lines=1
-147 296 81 25	text=연결 테스트 lines=1
-147 296 81 25	text=연결 테스트 lines=1
 168 356 67 25	text=연결 해제 lines=1
-168 356 66 25	text=연결 해제 lines=1
-168 356 66 25	text=연결 해제 lines=1
 32 416 91 22	text=자격 증명 삭제 lines=1
 168 74 65 20	text=WHOOP lines=1

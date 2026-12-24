@@ -16,9 +16,6 @@
 32 348 338 30	text=https:// is added automatically. Self-signed certificates are currently not supported. lines=2
 155 420 73 18	text=Advanced lines=1
 143 515 84 24	text=Continue lines=1
-143 515 84 24	text=Continue lines=1
-143 515 84 24	text=Continue lines=1
-143 515 84 24	text=Continue lines=1
 # germanLargestFont
 16 78 64 44	id=onboarding.backButton role=button label=Zurück actionable=True
 20 130 362 4	id=onboarding.progress role=other label=Server-Adresse value=Schritt 2 von 7
@@ -36,11 +33,6 @@
 44 401 314 35	text=z.B. meinserver.example.com lines=1
 32 456 338 93	text=https:// wird automatisch ergänzt. Self-Signed-Zertifikate aktuell nicht unterstützt. lines=3
 129 583 112 32	text=Erweitert lines=1
-127 676 100 41	text=Weiter lines=1
-127 676 100 41	text=Weiter lines=1
-127 676 100 41	text=Weiter
-127 676 0 0	text=a a
-127 676 0 0	text=aa
 127 676 100 41	text=Weiter lines=1
 # germanLight
 16 78 44 44	id=onboarding.backButton role=button label=Zurück actionable=True
@@ -60,9 +52,6 @@
 32 348 338 30	text=https:// wird automatisch ergänzt. Self-Signed-Zertifikate aktuell nicht unterstützt. lines=2
 159 420 65 18	text=Erweitert lines=1
 155 515 60 24	text=Weiter lines=1
-155 515 60 24	text=Weiter lines=1
-155 515 60 24	text=Weiter lines=1
-155 515 60 24	text=Weiter lines=1
 # koreanLight
 16 78 44 44	id=onboarding.backButton role=button label=뒤로 actionable=True
 20 130 362 4	id=onboarding.progress role=other label=서버 주소 value=7단계 중 2단계
@@ -80,7 +69,4 @@
 44 324 314 25	text=예: myserver.example.com lines=1
 32 369 338 34	text=https://는 자동으로 붙어요. 자체 서명 인증서는 현재 지원하지 않아요. lines=2
 178 442 28 22	text=고급 lines=1
-167 537 37 30	text=계속 lines=1
-167 537 37 30	text=계속 lines=1
-167 537 37 30	text=계속 lines=1
 167 537 37 30	text=계속 lines=1

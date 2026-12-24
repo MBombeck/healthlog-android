@@ -14,7 +14,6 @@
 32 259 313 14	text=Created: Oct 11, 2026, Bound to this device, Never used lines=1
 16 310 370 15	text=Add a passkey lines=1
 32 354 116 18	text=Open in browser lines=1
-32 354 116 18	text=Open in browser lines=1
 32 406 338 33	text=You add passkeys in the browser. After that your fingerprint or face is enough to sign in there. lines=2
 163 74 75 20	text=Passkeys lines=1
 # germanLargestFont
@@ -51,7 +50,6 @@
 32 254 338 30	text=Erstellt: 11. Okt. 2026, An dieses Gerät gebunden, Nie benutzt lines=2
 16 316 370 15	text=Passkey hinzufügen lines=1
 32 360 129 18	text=Im Browser öffnen lines=1
-32 360 129 18	text=Im Browser öffnen lines=1
 32 413 338 33	text=Passkeys fügst du im Browser hinzu. Danach genügt zum Anmelden dort Fingerabdruck oder Gesicht. lines=2
 163 74 75 20	text=Passkeys lines=1
 # koreanLight
@@ -69,7 +67,6 @@
 32 242 42 22	text=패스키 lines=1
 32 266 283 18	text=생성일: 2026년 10월 11일, 이 기기 전용, 사용한 적 없음 lines=1
 16 317 370 19	text=패스키 추가 lines=1
-32 362 114 22	text=브라우저에서 열기 lines=1
 32 362 114 22	text=브라우저에서 열기 lines=1
 32 415 338 37	text=패스키는 브라우저에서 추가해요. 그다음부터는 브라우저에서 지문이나 얼굴만으로 로그인할 수 있어요. lines=2
 177 71 47 25	text=패스키 lines=1

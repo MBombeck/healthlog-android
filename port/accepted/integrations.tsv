@@ -18,28 +18,16 @@
 32 144 338 18	text=Other services lines=1
 70 199 62 18	text=Withings lines=1
 262 201 84 14	text=Action needed lines=1
-32 195 62 18	text=Withings lines=1
-32 195 84 14	text=Action needed lines=1
 70 259 57 18	text=WHOOP lines=1
 262 261 85 14	text=Not connected lines=1
-32 255 57 18	text=WHOOP lines=1
-32 255 85 14	text=Not connected lines=1
 70 319 34 18	text=Oura lines=1
 302 321 43 14	text=Limited lines=1
-32 315 34 18	text=Oura lines=1
-32 315 43 14	text=Limited lines=1
 70 379 36 18	text=Polar lines=1
 262 381 85 14	text=Not connected lines=1
-32 375 36 18	text=Polar lines=1
-32 375 85 14	text=Not connected lines=1
 70 439 45 18	text=Strava lines=1
 262 441 85 14	text=Not connected lines=1
-32 435 45 18	text=Strava lines=1
-32 435 85 14	text=Not connected lines=1
 70 499 77 18	text=Nightscout lines=1
 262 501 85 14	text=Not connected lines=1
-32 495 77 18	text=Nightscout lines=1
-32 495 85 14	text=Not connected lines=1
 70 559 66 18	text=Dawarich lines=1
 284 561 63 14	text=Connected lines=1
 32 651 270 20	text=Fitbit lines=1
@@ -104,28 +92,16 @@
 32 144 338 18	text=Weitere Dienste lines=1
 70 199 62 18	text=Withings lines=1
 265 201 81 14	text=Handeln nötig lines=1
-32 195 62 18	text=Withings lines=1
-32 195 81 14	text=Handeln nötig lines=1
 70 259 57 18	text=WHOOP lines=1
 251 261 96 14	text=Nicht verbunden lines=1
-32 255 57 18	text=WHOOP lines=1
-32 255 96 14	text=Nicht verbunden lines=1
 70 319 34 18	text=Oura lines=1
 262 321 83 14	text=Eingeschränkt lines=1
-32 315 34 18	text=Oura lines=1
-32 315 83 14	text=Eingeschränkt lines=1
 70 379 36 18	text=Polar lines=1
 251 381 96 14	text=Nicht verbunden lines=1
-32 375 36 18	text=Polar lines=1
-32 375 96 14	text=Nicht verbunden lines=1
 70 439 45 18	text=Strava lines=1
 251 441 96 14	text=Nicht verbunden lines=1
-32 435 45 18	text=Strava lines=1
-32 435 96 14	text=Nicht verbunden lines=1
 70 499 77 18	text=Nightscout lines=1
 251 501 96 14	text=Nicht verbunden lines=1
-32 495 77 18	text=Nightscout lines=1
-32 495 96 14	text=Nicht verbunden lines=1
 70 559 66 18	text=Dawarich lines=1
 283 561 64 14	text=Verbunden lines=1
 32 651 270 20	text=Fitbit lines=1
@@ -153,28 +129,16 @@
 32 144 338 22	text=기타 서비스 lines=1
 70 203 62 18	text=Withings lines=1
 298 203 48 18	text=조치 필요 lines=1
-32 199 62 18	text=Withings lines=1
-32 199 48 18	text=조치 필요 lines=1
 70 263 57 18	text=WHOOP lines=1
 295 263 52 18	text=연결 안 됨 lines=1
-32 259 57 18	text=WHOOP lines=1
-32 259 52 18	text=연결 안 됨 lines=1
 70 323 34 18	text=Oura lines=1
 311 323 34 18	text=제한적 lines=1
-32 319 34 18	text=Oura lines=1
-32 319 34 18	text=제한적 lines=1
 70 383 36 18	text=Polar lines=1
 295 383 52 18	text=연결 안 됨 lines=1
-32 379 36 18	text=Polar lines=1
-32 379 52 18	text=연결 안 됨 lines=1
 70 443 45 18	text=Strava lines=1
 295 443 52 18	text=연결 안 됨 lines=1
-32 439 45 18	text=Strava lines=1
-32 439 52 18	text=연결 안 됨 lines=1
 70 503 77 18	text=Nightscout lines=1
 295 503 52 18	text=연결 안 됨 lines=1
-32 499 77 18	text=Nightscout lines=1
-32 499 52 18	text=연결 안 됨 lines=1
 70 563 66 18	text=Dawarich lines=1
 313 563 34 18	text=연결됨 lines=1
 32 655 270 20	text=Fitbit lines=1

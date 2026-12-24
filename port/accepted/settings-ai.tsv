@@ -41,7 +41,6 @@
 100 297 86 20	text=External AI lines=1
 100 321 202 78	text=Richer findings and Coach from your server's AI provider. Needs a server connection. lines=4
 32 464 46 18	text=Coach lines=1
-32 464 46 18	text=Coach lines=1
 155 532 73 18	text=Advanced lines=1
 32 595 338 18	text=AI usage lines=1
 32 625 338 58	text=Sets how much the AI works in the background: status cards, the daily briefing, reading documents. The Coach is not affected. lines=3
@@ -214,7 +213,6 @@
 100 317 82 20	text=Externe KI lines=1
 100 341 202 78	text=Ausführlichere Befunde und Coach über die KI, die dein Server nutzt. Braucht eine Verbindung zum Server. lines=4
 32 484 46 18	text=Coach lines=1
-32 484 46 18	text=Coach lines=1
 159 552 65 18	text=Erweitert lines=1
 32 615 338 18	text=KI-Einsatz lines=1
 32 645 338 58	text=Legt fest, wie viel die KI im Hintergrund arbeitet: Statuskarten, Tagesbriefing, Dokumente lesen. Den Coach betrifft das nicht. lines=3
@@ -300,7 +298,6 @@
 100 231 202 42	text=AI 기능 없음. 데이터는 숫자와 차트로만 표시돼요. lines=2
 100 309 52 25	text=외부 AI lines=1
 100 338 202 62	text=서버의 AI 제공자를 통해 더 자세한 분석과 코치를 이용해요. 서버 연결이 필요해요. lines=3
-32 463 28 22	text=코치 lines=1
 32 463 28 22	text=코치 lines=1
 178 531 28 22	text=고급 lines=1
 32 596 338 22	text=AI 사용량 lines=1

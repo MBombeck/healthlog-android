@@ -32,8 +32,6 @@
 42 567 14 14	text=75 lines=1
 36 513 20 14	text=100 lines=1
 172 782 58 20	text=History lines=1
-172 782 57 20	text=History lines=1
-172 782 57 20	text=History lines=1
 16 828 370 62	text=Source and license: World Health Organization. The World Health Organization-Five Well-Being Index (WHO-5). Geneva: World Health Organization; 2024. Licence: CC BY-NC-SA 3.0 IGO. WHO does not endorse this application. lines=4
 30 894 46 14	text=Sources lines=1
 121 74 159 20	text=WHO-5 (well-being) lines=1
@@ -58,7 +56,6 @@
 32 144 170 32	text=Dein Ergebnis lines=1
 32 201 140 30	text=Gesamtwert lines=1
 32 232 55 50	text=40 lines=1
-32 232 54 49	text=40 lines=1
 91 246 91 32	text=von 100 lines=1
 40 290 284 29	text=Niedrigeres Wohlbefinden lines=1
 32 335 338 320	text=Ein Wohlbefindens-Wert von 50 oder darunter kann einen genaueren Blick wert sein. Wenn du magst, schaut der PHQ-9-Check-in auf dieser Seite genauer auf die Stimmung. Das ist ein behutsamer Hinweis, keine Diagnose. lines=9
@@ -67,10 +64,6 @@
 59 1311 15 29	text=0 lines=1
 46 1203 28 29	text=50 lines=1
 36 1095 38 29	text=100 lines=1
-154 1364 94 35	text=Verlauf lines=1
-154 1364 94 35	text=Verlauf
-154 1364 0 0	text=a a
-154 1364 0 0	text=aa
 154 1364 94 35	text=Verlauf lines=1
 16 1417 370 253	text=Quelle und Lizenz im Original: World Health Organization. The World Health Organization-Five Well-Being Index (WHO-5). Geneva: World Health Organization; 2024. Licence: CC BY-NC-SA 3.0 IGO. WHO does not endorse this application. lines=8
 42 1674 79 29	text=Quellen lines=1
@@ -109,8 +102,6 @@
 42 587 14 14	text=75 lines=1
 36 533 20 14	text=100 lines=1
 172 802 58 20	text=Verlauf lines=1
-172 802 57 20	text=Verlauf lines=1
-172 802 57 20	text=Verlauf lines=1
 16 848 370 62	text=Quelle und Lizenz im Original: World Health Organization. The World Health Organization-Five Well-Being Index (WHO-5). Geneva: World Health Organization; 2024. Licence: CC BY-NC-SA 3.0 IGO. WHO does not endorse this application. lines=4
 30 914 43 14	text=Quellen lines=1
 108 74 186 20	text=WHO-5 (Wohlbefinden) lines=1
@@ -148,8 +139,6 @@
 42 548 14 14	text=75 lines=1
 36 494 20 14	text=100 lines=1
 185 761 32 25	text=기록 lines=1
-185 761 31 25	text=기록 lines=1
-185 761 31 25	text=기록 lines=1
 16 809 370 66	text=출처 및 라이선스(원문): World Health Organization. The World Health Organization-Five Well-Being Index (WHO-5). Geneva: World Health Organization; 2024. Licence: CC BY-NC-SA 3.0 IGO. WHO does not endorse this application. lines=4
 30 879 23 18	text=출처 lines=1
 147 71 107 25	text=WHO-5 (웰빙) lines=1

@@ -89,15 +89,11 @@
 155 255 17 33	text=9 lines=1
 179 255 68 33	text=days lines=1
 149 288 104 29	text=overdue lines=1
-149 255 0 0	text=a a
-149 255 0 0	text=aa
 149 325 104 36	text=Cycle started Oct 24
 156 325 39 18	text=Cycle lines=1
 199 325 48 18	text=started lines=1
 178 343 24 18	text=Oct lines=1
 206 343 19 18	text=24 lines=1
-149 325 0 0	text=a a
-149 325 0 0	text=aa
 16 512 370 20	text=Prediction lines=1
 32 556 83 18	text=Next period lines=1
 246 556 124 18	text=Dec 15 to Dec 19 lines=1
@@ -285,14 +281,10 @@
 190 207 22 44	text=9 lines=1
 155 251 92 44	text=Tage lines=1
 149 296 103 24	text=überfällig lines=1
-149 207 0 0	text=a a
-149 207 0 0	text=aa
 149 345 104 65	text=Zyklusbeginn 24. Okt.
 149 345 104 21	text=Zyklusbeginn lines=1
 155 377 37 32	text=24. lines=1
 199 377 48 32	text=Okt. lines=1
-149 345 0 0	text=a a
-149 345 0 0	text=aa
 16 512 370 35	text=Vorhersage lines=1
 32 571 197 32	text=Nächste Periode lines=1
 32 605 251 32	text=15. Dez. bis 19. Dez. lines=1
@@ -480,14 +472,10 @@
 154 255 17 33	text=9 lines=1
 178 255 70 33	text=Tage lines=1
 149 288 104 25	text=überfällig lines=1
-149 255 0 0	text=a a
-149 255 0 0	text=aa
 149 325 104 36	text=Zyklusbeginn 24. Okt.
 155 325 92 18	text=Zyklusbeginn lines=1
 174 343 22 18	text=24. lines=1
 200 343 28 18	text=Okt. lines=1
-149 325 0 0	text=a a
-149 325 0 0	text=aa
 16 512 370 20	text=Vorhersage lines=1
 32 556 117 18	text=Nächste Periode lines=1
 221 556 149 18	text=15. Dez. bis 19. Dez. lines=1
@@ -675,15 +663,11 @@
 149 243 104 83	text=9일 지연
 179 243 44 41	text=9일 lines=1
 174 284 53 41	text=지연 lines=1
-149 243 0 0	text=a a
-149 243 0 0	text=aa
 149 329 104 44	text=10월 24일에 주기 시작
 162 329 29 22	text=10월 lines=1
 195 329 46 22	text=24일에 lines=1
 171 351 28 22	text=주기 lines=1
 203 351 28 22	text=시작 lines=1
-149 329 0 0	text=a a
-149 329 0 0	text=aa
 16 512 370 25	text=예측 lines=1
 32 561 59 22	text=다음 생리 lines=1
 221 561 149 22	text=12월 15일~12월 19일 lines=1

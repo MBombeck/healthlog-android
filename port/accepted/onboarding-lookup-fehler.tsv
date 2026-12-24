@@ -5,8 +5,6 @@
 55 417 293 20	text=We couldn't check your setup status. lines=1
 36 446 330 58	text=Without that answer we don't know whether you already finished setting up, and we won't guess. Your data is untouched. lines=3
 164 530 74 20	text=Try again lines=1
-164 530 73 20	text=Try again lines=1
-164 530 73 20	text=Try again lines=1
 # germanLargestFont
 36 314 330 72	role=staticText label=Der Einrichtungsstand ließ sich nicht abrufen. heading=True
 36 395 330 212	role=staticText label=Ohne diese Antwort wissen wir nicht, ob du die Einrichtung schon abgeschlossen hast, und wir raten nicht. Deine Daten bleiben unberührt.
@@ -14,11 +12,6 @@
 36 314 330 72	text=Der Einrichtungsstand ließ sich nicht abrufen. lines=2
 36 395 330 212	text=Ohne diese Antwort wissen wir nicht, ob du die Einrichtung schon abgeschlossen hast, und wir raten nicht. Deine Daten bleiben unberührt. lines=6
 85 626 231 35	text=Erneut versuchen lines=1
-85 626 232 35	text=Erneut versuchen
-85 626 0 0	text=a a
-85 626 0 0	text=aa
-85 626 87 35	text=Erneut lines=1
-85 626 138 35	text=versuchen lines=1
 # germanLight
 36 406 330 42	role=staticText label=Der Einrichtungsstand ließ sich nicht abrufen. heading=True
 36 457 330 58	role=staticText label=Ohne diese Antwort wissen wir nicht, ob du die Einrichtung schon abgeschlossen hast, und wir raten nicht. Deine Daten bleiben unberührt.
@@ -26,8 +19,6 @@
 36 406 330 42	text=Der Einrichtungsstand ließ sich nicht abrufen. lines=2
 36 457 330 58	text=Ohne diese Antwort wissen wir nicht, ob du die Einrichtung schon abgeschlossen hast, und wir raten nicht. Deine Daten bleiben unberührt. lines=3
 131 541 140 20	text=Erneut versuchen lines=1
-131 541 138 20	text=Erneut versuchen lines=1
-131 541 138 20	text=Erneut versuchen lines=1
 # koreanLight
 91 423 220 25	role=staticText label=설정 상태를 확인하지 못했어요. heading=True
 36 456 330 42	role=staticText label=확인 결과가 없으면 설정을 이미 마쳤는지 알 수 없어서, 추측하지 않아요. 데이터는 그대로예요.
@@ -35,5 +26,3 @@
 91 423 220 25	text=설정 상태를 확인하지 못했어요. lines=1
 36 456 330 42	text=확인 결과가 없으면 설정을 이미 마쳤는지 알 수 없어서, 추측하지 않아요. 데이터는 그대로예요. lines=2
 168 522 67 25	text=다시 시도 lines=1
-168 522 66 25	text=다시 시도 lines=1
-168 522 66 25	text=다시 시도 lines=1

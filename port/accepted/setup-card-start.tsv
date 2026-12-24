@@ -34,13 +34,8 @@
 287 519 60 14	text=Not set up lines=1
 37 578 120 18	text=Show the 2 done lines=1
 246 578 98 18	text=Hide this card lines=1
-16 565 120 18	text=Show the 2 done lines=1
-16 565 98 18	text=Hide this card lines=1
 98 723 206 20	text=Not in the Android app yet lines=1
 148 770 130 20	text=Open in browser lines=1
-123 770 130 20	text=Open in browser lines=1
-123 770 128 20	text=Open in browser lines=1
-123 770 128 20	text=Open in browser lines=1
 # germanLargestFont
 16 -570 207 49	role=staticText label=Dashboard heading=True
 16 -505 370 1119	id=setup.card role=other
@@ -77,17 +72,8 @@
 32 485 190 29	text=Nicht eingerichtet lines=1
 45 532 279 32	text=Die 2 erledigten zeigen lines=1
 93 576 216 32	text=Karte ausblenden lines=1
-16 526 149 104	text=Die 2 erledigten zeigen lines=3
-16 526 181 68	text=Karte ausblenden lines=2
 16 708 370 72	text=In der Android-App noch nicht dabei lines=2
 100 799 239 35	text=Im Browser öffnen lines=1
-63 799 239 35	text=Im Browser öffnen lines=1
-63 799 240 35	text=Im Browser öffnen
-63 799 0 0	text=a a
-63 799 0 0	text=aa
-63 799 33 35	text=Im lines=1
-63 799 109 35	text=Browser lines=1
-63 799 85 35	text=öffnen lines=1
 # germanLight
 16 64 171 41	role=staticText label=Dashboard heading=True
 16 124 370 541	id=setup.card role=other
@@ -124,13 +110,8 @@
 244 531 103 14	text=Nicht eingerichtet lines=1
 110 591 164 18	text=Die 2 erledigten zeigen lines=1
 138 635 126 18	text=Karte ausblenden lines=1
-16 578 162 38	text=Die 2 erledigten zeigen lines=2
-16 578 126 18	text=Karte ausblenden lines=1
 58 760 287 20	text=In der Android-App noch nicht dabei lines=1
 141 806 145 20	text=Im Browser öffnen lines=1
-116 806 145 20	text=Im Browser öffnen lines=1
-116 806 143 20	text=Im Browser öffnen lines=1
-116 806 143 20	text=Im Browser öffnen lines=1
 # koreanLight
 16 74 31 50	role=staticText label=홈 heading=True
 16 140 370 476	id=setup.card role=other
@@ -167,10 +148,5 @@
 295 529 52 18	text=설정 안 됨 lines=1
 30 583 135 22	text=완료된 항목 2 개 보기 lines=1
 250 583 91 22	text=이 카드 숨기기 lines=1
-16 572 135 22	text=완료된 항목 2 개 보기 lines=1
-16 572 91 22	text=이 카드 숨기기 lines=1
 93 725 216 25	text=Android 앱에는 아직 없습니다 lines=1
 149 773 130 25	text=브라우저에서 열기 lines=1
-124 773 130 25	text=브라우저에서 열기 lines=1
-124 773 127 25	text=브라우저에서 열기 lines=1
-124 773 127 25	text=브라우저에서 열기 lines=1

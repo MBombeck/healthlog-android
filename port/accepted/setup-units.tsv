@@ -24,15 +24,11 @@
 44 310 314 20	lines=1
 85 367 63 15	text=kg and cm lines=1
 252 367 66 15	text=lb and ft/in lines=1
-32 358 81 20	text=lb and ft/in lines=1
 97 415 39 15	text=mg/dL lines=1
 263 415 45 15	text=mmol/L lines=1
-32 406 49 20	text=mg/dL lines=1
 32 491 73 18	text=Time zone lines=1
 271 491 99 18	text=Europe/Berlin lines=1
 32 538 132 14	text=Taken from this device. lines=1
-165 742 72 20	text=Continue lines=1
-165 742 72 20	text=Continue lines=1
 165 742 72 20	text=Continue lines=1
 185 801 31 18	text=Skip lines=1
 # germanLargestFont
@@ -61,17 +57,11 @@
 44 490 314 35	lines=1
 86 561 62 15	text=kg und cm lines=1
 253 561 64 15	text=lb und ft/in lines=1
-32 553 132 35	text=kg und cm lines=1
 98 609 38 15	text=mg/dL lines=1
 264 609 44 15	text=mmol/L lines=1
-32 601 81 35	text=mg/dL lines=1
 32 673 104 32	text=Zeitzone lines=1
 32 709 167 32	text=Europe/Berlin lines=1
 32 757 334 29	text=Von diesem Gerät übernommen. lines=1
-158 735 86 35	text=Weiter lines=1
-158 735 86 35	text=Weiter
-158 735 0 0	text=a a
-158 735 0 0	text=aa
 158 735 86 35	text=Weiter lines=1
 117 794 167 32	text=Überspringen lines=1
 # germanLight
@@ -100,16 +90,12 @@
 44 330 314 20	lines=1
 85 387 64 15	text=kg und cm lines=1
 253 387 66 15	text=lb und ft/in lines=1
-32 378 80 20	text=kg und cm lines=1
 97 435 39 15	text=mg/dL lines=1
 263 435 45 15	text=mmol/L lines=1
-32 426 49 20	text=mg/dL lines=1
 32 511 61 18	text=Zeitzone lines=1
 271 511 99 18	text=Europe/Berlin lines=1
 32 558 182 14	text=Von diesem Gerät übernommen. lines=1
 175 742 52 20	text=Weiter lines=1
-175 742 51 20	text=Weiter lines=1
-175 742 51 20	text=Weiter lines=1
 152 801 98 18	text=Überspringen lines=1
 # koreanLight
 0 0 402 874	id=setup.flow role=other
@@ -137,14 +123,10 @@
 44 327 314 20	lines=1
 92 382 49 19	text=kg과 cm lines=1
 260 382 51 19	text=lb와 ft/in lines=1
-32 375 62 25	text=kg과 cm lines=1
 97 431 39 15	text=mg/dL lines=1
 263 431 45 15	text=mmol/L lines=1
-32 423 49 20	text=mg/dL lines=1
 32 506 42 22	text=시간대 lines=1
 271 508 99 18	text=Europe/Berlin lines=1
 32 555 134 18	text=이 기기에서 가져왔습니다. lines=1
 185 740 32 25	text=계속 lines=1
-185 740 31 25	text=계속 lines=1
-185 740 31 25	text=계속 lines=1
 173 799 56 22	text=건너뛰기 lines=1

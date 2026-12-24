@@ -39,7 +39,6 @@
 32 225 77 18	text=Diastolisch lines=1
 295 224 75 20	text=82 mmHg lines=1
 70 301 103 18	text=Token anlegen lines=1
-32 297 103 18	text=Token anlegen lines=1
 84 361 42 18	text=08:00 lines=1
 123 90 156 20	text=Blutdruck eintragen lines=1
 # germanLargestFont
@@ -126,7 +125,6 @@
 32 225 77 18	text=Diastolisch lines=1
 295 224 75 20	text=82 mmHg lines=1
 70 301 103 18	text=Token anlegen lines=1
-32 297 103 18	text=Token anlegen lines=1
 84 361 42 18	text=08:00 lines=1
 123 90 156 20	text=Blutdruck eintragen lines=1
 # koreanLight
@@ -170,6 +168,5 @@
 32 225 77 18	text=Diastolisch lines=1
 295 224 75 20	text=82 mmHg lines=1
 70 301 103 18	text=Token anlegen lines=1
-32 297 103 18	text=Token anlegen lines=1
 84 361 42 18	text=08:00 lines=1
 123 90 156 20	text=Blutdruck eintragen lines=1

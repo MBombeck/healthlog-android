@@ -28,8 +28,6 @@
 20 493 362 30	text=All optional and editable anytime in Settings. These help with age-based reference ranges and the doctor report. lines=2
 16 686 370 30	text=Please enter a height between 50 and 300 cm, or leave the field empty. lines=2
 159 740 84 24	text=Continue lines=1
-159 740 84 24	text=Continue lines=1
-159 740 84 24	text=Continue lines=1
 183 801 37 18	text=Later lines=1
 # germanLargestFont
 20 133 166 45	role=staticText label=Über dich
@@ -60,10 +58,6 @@
 36 640 174 35	text=Keine Angabe lines=1
 20 707 362 157	text=Alles optional und jederzeit in den Einstellungen änderbar. Diese Angaben verbessern altersabhängige Referenzbereiche und den Arztbericht. lines=5
 16 623 370 93	text=Bitte eine Größe zwischen 50 und 300 cm eingeben oder das Feld leer lassen. lines=3
-151 732 100 41	text=Weiter lines=1
-151 732 100 41	text=Weiter
-151 732 0 0	text=a a
-151 732 0 0	text=aa
 151 732 100 41	text=Weiter lines=1
 160 794 81 32	text=Später lines=1
 # germanLight
@@ -96,8 +90,6 @@
 20 493 362 46	text=Alles optional und jederzeit in den Einstellungen änderbar. Diese Angaben verbessern altersabhängige Referenzbereiche und den Arztbericht. lines=3
 16 686 370 30	text=Bitte eine Größe zwischen 50 und 300 cm eingeben oder das Feld leer lassen. lines=2
 171 740 60 24	text=Weiter lines=1
-171 740 60 24	text=Weiter lines=1
-171 740 60 24	text=Weiter lines=1
 178 801 47 18	text=Später lines=1
 # koreanLight
 20 133 85 41	role=staticText label=내 정보
@@ -128,7 +120,5 @@
 36 463 82 25	text=밝히지 않음 lines=1
 20 520 362 34	text=모두 선택 사항이며 설정에서 언제든 수정할 수 있어요. 연령별 참고 범위와 진료용 리포트에 도움이 돼요. lines=2
 74 698 254 18	text=키를 50~300 cm 사이로 입력하거나 비워 두세요. lines=1
-182 737 37 30	text=계속 lines=1
-182 737 37 30	text=계속 lines=1
 182 737 37 30	text=계속 lines=1
 180 799 42 22	text=나중에 lines=1

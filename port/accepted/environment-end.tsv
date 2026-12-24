@@ -43,8 +43,6 @@
 158 136 83 20	text=November lines=1
 245 136 27 20	text=30, lines=1
 275 136 43 20	text=2026 lines=1
-80 136 0 0	text=a a
-80 136 0 0	text=aa
 32 197 62 18	text=Distance lines=1
 311 197 59 18	text=42.5 km lines=1
 32 257 111 18	text=Of which by car lines=1
@@ -113,8 +111,6 @@
 238 -233 42 35	text=30. lines=1
 133 -198 136 35	text=November lines=1
 166 -164 70 35	text=2026 lines=1
-100 -233 0 0	text=a a
-100 -233 0 0	text=aa
 32 -113 92 32	text=Strecke lines=1
 32 -77 103 32	text=42,5 km lines=1
 32 -28 243 32	text=Davon mit dem Auto lines=1
@@ -183,8 +179,6 @@
 156 136 27 20	text=30. lines=1
 187 136 83 20	text=November lines=1
 274 136 43 20	text=2026 lines=1
-80 136 0 0	text=a a
-80 136 0 0	text=aa
 32 197 54 18	text=Strecke lines=1
 311 197 59 18	text=42,5 km lines=1
 32 257 142 18	text=Davon mit dem Auto lines=1
@@ -253,8 +247,6 @@
 171 123 30 25	text=11월 lines=1
 205 123 37 25	text=30일 lines=1
 246 123 47 25	text=월요일 lines=1
-80 123 0 0	text=a a
-80 123 0 0	text=aa
 32 184 59 22	text=이동 거리 lines=1
 311 187 59 18	text=42.5 km lines=1
 32 244 73 22	text=그중 자동차 lines=1

@@ -9,9 +9,6 @@
 16 128 89 41	text=Mood lines=1
 146 442 111 20	text=No entries yet lines=1
 176 488 79 20	text=Log mood lines=1
-147 488 79 20	text=Log mood lines=1
-147 488 77 20	text=Log mood lines=1
-147 488 77 20	text=Log mood lines=1
 # germanLargestFont
 16 128 196 49	id=insights.page.header.title.mood role=staticText label=Stimmung heading=True
 322 185 64 64	id=insights.mood.info role=button label=Info zu Stimmung actionable=True
@@ -23,12 +20,6 @@
 16 128 196 49	text=Stimmung lines=1
 70 512 263 35	text=Noch keine Einträge lines=1
 73 565 256 35	text=Stimmung erfassen lines=1
-73 565 245 35	text=Stimmung erfassen lines=1
-73 565 256 35	text=Stimmung erfassen
-73 565 0 0	text=a a
-73 565 0 0	text=aa
-73 565 135 35	text=Stimmung lines=1
-73 565 114 35	text=erfassen lines=1
 # germanLight
 16 128 161 41	id=insights.page.header.title.mood role=staticText label=Stimmung heading=True
 342 128 44 44	id=insights.mood.info role=button label=Info zu Stimmung actionable=True
@@ -40,9 +31,6 @@
 16 128 161 41	text=Stimmung lines=1
 122 442 159 20	text=Noch keine Einträge lines=1
 138 488 154 20	text=Stimmung erfassen lines=1
-110 488 154 20	text=Stimmung erfassen lines=1
-110 488 153 20	text=Stimmung erfassen lines=1
-110 488 153 20	text=Stimmung erfassen lines=1
 # koreanLight
 16 128 63 50	id=insights.page.header.title.mood role=staticText label=기분 heading=True
 342 128 44 44	id=insights.mood.info role=button label=기분 정보 actionable=True
@@ -54,6 +42,3 @@
 16 128 63 50	text=기분 lines=1
 134 445 134 25	text=아직 기록이 없어요 lines=1
 182 494 67 25	text=기분 기록 lines=1
-153 494 67 25	text=기분 기록 lines=1
-153 494 66 25	text=기분 기록 lines=1
-153 494 66 25	text=기분 기록 lines=1

@@ -12,14 +12,9 @@
 16 74 125 41	text=Insights
 16 74 125 41	text=Insights lines=1
 32 155 106 18	text=Blood pressure lines=1
-32 155 106 18	text=Blood pressure lines=1
-32 215 40 18	text=Mood lines=1
 32 215 40 18	text=Mood lines=1
 98 523 206 20	text=Not in the Android app yet lines=1
 148 569 130 20	text=Open in browser lines=1
-123 569 130 20	text=Open in browser lines=1
-123 569 128 20	text=Open in browser lines=1
-123 569 128 20	text=Open in browser lines=1
 # germanLargestFont
 16 74 151 49	role=staticText label=Insights heading=True
 32 147 338 44	id=insights.bloodPressure role=button label=Blutdruck actionable=True
@@ -37,13 +32,6 @@
 32 213 124 32	text=Stimmung lines=1
 16 499 370 72	text=In der Android-App noch nicht dabei lines=2
 100 590 239 35	text=Im Browser öffnen lines=1
-63 590 239 35	text=Im Browser öffnen lines=1
-63 590 240 35	text=Im Browser öffnen
-63 590 0 0	text=a a
-63 590 0 0	text=aa
-63 590 33 35	text=Im lines=1
-63 590 109 35	text=Browser lines=1
-63 590 85 35	text=öffnen lines=1
 # germanLight
 16 74 125 41	role=staticText label=Insights heading=True
 32 142 338 44	id=insights.bloodPressure role=button label=Blutdruck actionable=True
@@ -58,14 +46,9 @@
 16 74 125 41	text=Insights
 16 74 125 41	text=Insights lines=1
 32 155 68 18	text=Blutdruck lines=1
-32 155 68 18	text=Blutdruck lines=1
-32 215 71 18	text=Stimmung lines=1
 32 215 71 18	text=Stimmung lines=1
 58 523 287 20	text=In der Android-App noch nicht dabei lines=1
 141 569 145 20	text=Im Browser öffnen lines=1
-116 569 145 20	text=Im Browser öffnen lines=1
-116 569 143 20	text=Im Browser öffnen lines=1
-116 569 143 20	text=Im Browser öffnen lines=1
 # koreanLight
 16 74 126 50	role=staticText label=인사이트 heading=True
 32 148 338 44	id=insights.bloodPressure role=button label=혈압 actionable=True
@@ -80,11 +63,6 @@
 16 74 126 50	text=인사이트
 16 74 126 50	text=인사이트 lines=1
 32 159 28 22	text=혈압 lines=1
-32 159 28 22	text=혈압 lines=1
-32 219 28 22	text=기분 lines=1
 32 219 28 22	text=기분 lines=1
 93 523 216 25	text=Android 앱에는 아직 없습니다 lines=1
 149 572 130 25	text=브라우저에서 열기 lines=1
-124 572 130 25	text=브라우저에서 열기 lines=1
-124 572 127 25	text=브라우저에서 열기 lines=1
-124 572 127 25	text=브라우저에서 열기 lines=1

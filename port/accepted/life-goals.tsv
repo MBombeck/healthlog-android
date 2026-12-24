@@ -59,8 +59,6 @@
 32 984 220 18	text=Valid since lines=1
 264 984 106 18	text=March 1, 2026 lines=1
 150 1040 101 20	text=Save section lines=1
-150 1040 100 20	text=Save section lines=1
-150 1040 100 20	text=Save section lines=1
 155 1111 73 18	text=Advanced lines=1
 32 1194 338 18	text=Screening hints lines=1
 32 1237 208 18	text=Low-dose CT for lung cancer lines=1
@@ -130,11 +128,6 @@
 32 1431 90 32	text=Gilt seit lines=1
 32 1468 167 32	text=1. März 2026 lines=1
 69 1531 263 35	text=Abschnitt speichern lines=1
-69 1531 264 35	text=Abschnitt speichern
-69 1531 0 0	text=a a
-69 1531 0 0	text=aa
-69 1531 127 35	text=Abschnitt lines=1
-69 1531 130 35	text=speichern lines=1
 129 1602 112 32	text=Erweitert lines=1
 32 1692 338 68	text=Hinweise zur Früherkennung lines=2
 32 1785 338 104	text=Lungenkrebs-Früherkennung mit Niedrigdosis-CT lines=3
@@ -204,8 +197,6 @@
 32 984 229 18	text=Gilt seit lines=1
 273 984 97 18	text=1. März 2026 lines=1
 121 1040 160 20	text=Abschnitt speichern lines=1
-121 1040 158 20	text=Abschnitt speichern lines=1
-121 1040 158 20	text=Abschnitt speichern lines=1
 159 1111 65 18	text=Erweitert lines=1
 32 1194 338 18	text=Hinweise zur Früherkennung lines=1
 32 1237 338 38	text=Lungenkrebs-Früherkennung mit Niedrigdosis-CT lines=2
@@ -275,8 +266,6 @@
 32 992 219 22	text=적용 시작 lines=1
 263 992 107 22	text=2026년 3월 1일 lines=1
 158 1050 87 25	text=이 항목 저장 lines=1
-158 1050 85 25	text=이 항목 저장 lines=1
-158 1050 85 25	text=이 항목 저장 lines=1
 178 1121 28 22	text=고급 lines=1
 32 1206 338 22	text=검진 안내 lines=1
 32 1252 97 22	text=폐암 저선량 CT lines=1

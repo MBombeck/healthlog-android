@@ -27,9 +27,6 @@
 32 282 244 42	text=7 of 19 data types complete\nRunning. You can close the app. lines=2
 32 354 338 30	text=Your older history follows on its own, even while the app is closed. lines=2
 197 410 37 20	text=Stop lines=1
-168 410 37 20	text=Stop lines=1
-168 410 36 20	text=Stop lines=1
-168 410 36 20	text=Stop lines=1
 32 492 338 18	text=Health Connect data types lines=1
 32 548 152 18	text=Activity and workouts lines=1
 32 604 109 18	text=Vitals and body lines=1
@@ -38,7 +35,6 @@
 32 732 161 18	text=Nutrition and hydration lines=1
 32 788 75 18	text=Cycle data lines=1
 32 867 338 18	text=Transparency & diagnostics lines=1
-32 922 206 18	text=Show Health Connect access lines=1
 32 922 206 18	text=Show Health Connect access lines=1
 # germanLargestFont
 32 28 191 32	role=staticText label=Health Connect heading=True
@@ -69,11 +65,6 @@
 32 459 338 148	text=7 von 19 Datentypen vollständig\nLäuft. Du kannst die App schließen. lines=4
 32 637 338 93	text=Dein älterer Verlauf folgt von selbst, auch wenn die App geschlossen ist. lines=3
 163 748 118 35	text=Anhalten lines=1
-121 748 118 35	text=Anhalten lines=1
-121 748 118 35	text=Anhalten
-121 748 0 0	text=a a
-121 748 0 0	text=aa
-121 748 118 35	text=Anhalten lines=1
 32 838 338 68	text=Health-Connect-Datentypen lines=2
 32 936 254 32	text=Aktivität und Training lines=1
 32 992 260 32	text=Vitalwerte und Körper lines=1
@@ -112,9 +103,6 @@
 32 282 268 42	text=7 von 19 Datentypen vollständig\nLäuft. Du kannst die App schließen. lines=2
 32 354 338 30	text=Dein älterer Verlauf folgt von selbst, auch wenn die App geschlossen ist. lines=2
 180 410 71 20	text=Anhalten lines=1
-151 410 71 20	text=Anhalten lines=1
-151 410 71 20	text=Anhalten lines=1
-151 410 71 20	text=Anhalten lines=1
 32 492 338 18	text=Health-Connect-Datentypen lines=1
 32 548 150 18	text=Aktivität und Training lines=1
 32 604 154 18	text=Vitalwerte und Körper lines=1
@@ -123,7 +111,6 @@
 32 732 183 18	text=Ernährung und Flüssigkeit lines=1
 32 788 86 18	text=Zyklusdaten lines=1
 32 867 338 18	text=Transparenz & Diagnose lines=1
-32 922 234 18	text=Health-Connect-Zugriff anzeigen lines=1
 32 922 234 18	text=Health-Connect-Zugriff anzeigen lines=1
 # koreanLight
 32 31 247 18	role=staticText label=Health Connect heading=True
@@ -154,9 +141,6 @@
 32 297 228 47	text=데이터 유형 19개 중 7개 완료\n실행 중이에요. 앱을 닫아도 돼요. lines=2
 32 374 285 18	text=이전 기록은 앱을 닫아 두어도 자동으로 이어서 전송돼요. lines=1
 199 415 32 25	text=중지 lines=1
-171 415 32 25	text=중지 lines=1
-171 415 31 25	text=중지 lines=1
-171 415 31 25	text=중지 lines=1
 32 500 338 22	text=Health Connect 데이터 유형 lines=1
 32 557 73 22	text=활동과 운동 lines=1
 32 613 87 22	text=바이탈과 신체 lines=1
@@ -165,5 +149,4 @@
 32 745 109 22	text=영양 및 수분 섭취 lines=1
 32 801 59 22	text=생리 주기 lines=1
 32 882 338 22	text=투명성 및 진단 lines=1
-32 939 204 22	text=Health Connect 접근 권한 보기 lines=1
 32 939 204 22	text=Health Connect 접근 권한 보기 lines=1

@@ -13,9 +13,6 @@
 28 144 93 20	text=ZP5H-​6CWE lines=1
 28 167 93 20	text=L2NB-​Y7GF lines=1
 165 225 99 20	text=Share codes lines=1
-138 223 99 20	text=Share codes lines=1
-138 223 97 20	text=Share codes lines=1
-138 223 97 20	text=Share codes lines=1
 # germanLargestFont
 16 12 370 68	role=staticText label=Speichere diese Wiederherstellungscodes
 16 92 370 157	role=staticText label=Jeder Code funktioniert einmal, falls du keinen Zugriff auf deine Authentifizierungs-App hast. Sie werden nur dieses eine Mal angezeigt.
@@ -31,12 +28,6 @@
 28 349 156 34	text=ZP5H-​6CWE lines=1
 28 387 156 34	text=L2NB-​Y7GF lines=1
 140 452 163 35	text=Codes teilen lines=1
-99 449 163 35	text=Codes teilen lines=1
-99 449 164 35	text=Codes teilen
-99 449 0 0	text=a a
-99 449 0 0	text=aa
-99 449 85 35	text=Codes lines=1
-99 449 72 35	text=teilen lines=1
 # germanLight
 16 12 297 18	role=staticText label=Speichere diese Wiederherstellungscodes
 16 42 370 46	role=staticText label=Jeder Code funktioniert einmal, falls du keinen Zugriff auf deine Authentifizierungs-App hast. Sie werden nur dieses eine Mal angezeigt.
@@ -52,9 +43,6 @@
 28 160 93 20	text=ZP5H-​6CWE lines=1
 28 183 93 20	text=L2NB-​Y7GF lines=1
 165 241 99 20	text=Codes teilen lines=1
-138 239 99 20	text=Codes teilen lines=1
-138 239 98 20	text=Codes teilen lines=1
-138 239 98 20	text=Codes teilen lines=1
 # koreanLight
 16 12 146 22	role=staticText label=복구 코드를 저장하세요
 16 46 370 34	role=staticText label=인증 앱에 접근할 수 없을 때 각 코드를 한 번씩 쓸 수 있어요. 코드는 지금 한 번만 표시돼요.
@@ -70,6 +58,3 @@
 28 151 93 20	text=ZP5H-​6CWE lines=1
 28 175 93 20	text=L2NB-​Y7GF lines=1
 181 230 67 25	text=코드 공유 lines=1
-154 230 67 25	text=코드 공유 lines=1
-154 230 66 25	text=코드 공유 lines=1
-154 230 66 25	text=코드 공유 lines=1

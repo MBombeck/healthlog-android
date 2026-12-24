@@ -9,8 +9,6 @@
 117 360 169 20	text=Noch keine Workouts lines=1
 32 388 338 38	text=Workouts erscheinen hier, sobald Apple Watch oder Withings sie liefern. lines=2
 160 452 83 20	text=Verbinden lines=1
-160 452 81 20	text=Verbinden lines=1
-160 452 81 20	text=Verbinden lines=1
 16 687 129 14	text=Ende der Bausteinseite lines=1
 157 74 89 20	text=Leere Seite lines=1
 # germanLargestFont
@@ -23,10 +21,6 @@
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 61 320 279 35	text=Noch keine Workouts lines=1
 32 362 338 104	text=Workouts erscheinen hier, sobald Apple Watch oder Withings sie liefern. lines=3
-134 485 134 35	text=Verbinden lines=1
-134 485 134 35	text=Verbinden
-134 485 0 0	text=a a
-134 485 0 0	text=aa
 134 485 134 35	text=Verbinden lines=1
 16 687 238 29	text=Ende der Bausteinseite lines=1
 157 74 89 20	text=Leere Seite lines=1
@@ -41,8 +35,6 @@
 117 360 169 20	text=Noch keine Workouts lines=1
 32 388 338 38	text=Workouts erscheinen hier, sobald Apple Watch oder Withings sie liefern. lines=2
 160 452 83 20	text=Verbinden lines=1
-160 452 81 20	text=Verbinden lines=1
-160 452 81 20	text=Verbinden lines=1
 16 687 129 14	text=Ende der Bausteinseite lines=1
 157 74 89 20	text=Leere Seite lines=1
 # koreanLight
@@ -56,7 +48,5 @@
 117 360 169 20	text=Noch keine Workouts lines=1
 32 388 338 38	text=Workouts erscheinen hier, sobald Apple Watch oder Withings sie liefern. lines=2
 160 452 83 20	text=Verbinden lines=1
-160 452 81 20	text=Verbinden lines=1
-160 452 81 20	text=Verbinden lines=1
 16 687 129 14	text=Ende der Bausteinseite lines=1
 157 74 89 20	text=Leere Seite lines=1

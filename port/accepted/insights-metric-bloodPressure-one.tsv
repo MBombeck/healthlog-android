@@ -75,8 +75,6 @@
 32 800 105 30	text=4:00 AM to 11:59 AM lines=2
 32 833 64 20	text=128/82 lines=1
 98 837 37 14	text=mmHg lines=1
-32 833 64 20	text=128/82 lines=1
-32 833 37 14	text=mmHg lines=1
 32 855 68 14	text=19 readings lines=1
 32 871 78 14	text=Pulse 61 bpm lines=1
 149 784 44 14	text=Midday lines=1
@@ -87,8 +85,6 @@
 265 800 105 30	text=6:00 PM to 3:59 AM lines=2
 265 833 64 20	text=122/79 lines=1
 331 837 37 14	text=mmHg lines=1
-265 833 64 20	text=122/79 lines=1
-265 833 37 14	text=mmHg lines=1
 265 855 68 14	text=13 readings lines=1
 265 871 78 14	text=Pulse 66 bpm lines=1
 32 899 264 18	text=Morning minus evening: +6/+3 mmHg. lines=1
@@ -171,8 +167,6 @@
 32 1420 173 29	text=04:00 bis 11:59 lines=1
 32 1451 107 34	text=128/82 lines=1
 141 1455 70 29	text=mmHg lines=1
-32 1451 107 34	text=128/82 lines=1
-32 1451 70 29	text=mmHg lines=1
 32 1487 157 29	text=19 Messungen lines=1
 32 1518 133 29	text=Puls 61 bpm lines=1
 32 1559 82 29	text=Mittags lines=1
@@ -183,8 +177,6 @@
 32 1726 173 29	text=18:00 bis 03:59 lines=1
 32 1756 107 34	text=122/79 lines=1
 141 1761 70 29	text=mmHg lines=1
-32 1756 107 34	text=122/79 lines=1
-32 1756 70 29	text=mmHg lines=1
 32 1793 157 29	text=13 Messungen lines=1
 32 1823 133 29	text=Puls 66 bpm lines=1
 32 1864 338 68	text=Morgens minus abends: +6/+3 mmHg. lines=2
@@ -268,8 +260,6 @@
 32 804 93 14	text=04:00 bis 11:59 lines=1
 32 821 64 20	text=128/82 lines=1
 98 825 37 14	text=mmHg lines=1
-32 821 64 20	text=128/82 lines=1
-32 821 37 14	text=mmHg lines=1
 32 843 85 14	text=19 Messungen lines=1
 32 859 71 14	text=Puls 61 bpm lines=1
 149 788 44 14	text=Mittags lines=1
@@ -280,8 +270,6 @@
 265 804 93 14	text=18:00 bis 03:59 lines=1
 265 821 64 20	text=122/79 lines=1
 331 825 37 14	text=mmHg lines=1
-265 821 64 20	text=122/79 lines=1
-265 821 37 14	text=mmHg lines=1
 265 843 85 14	text=13 Messungen lines=1
 265 859 71 14	text=Puls 66 bpm lines=1
 32 887 264 18	text=Morgens minus abends: +6/+3 mmHg. lines=1
@@ -370,8 +358,6 @@
 32 828 105 34	text=오전 4:00~오전 11:59 lines=2
 32 864 64 20	text=128/82 lines=1
 98 869 37 14	text=mmHg lines=1
-32 864 64 20	text=128/82 lines=1
-32 864 37 14	text=mmHg lines=1
 32 886 53 18	text=측정 19회 lines=1
 32 906 70 18	text=맥박 61 bpm lines=1
 149 808 11 18	text=낮 lines=1
@@ -382,8 +368,6 @@
 265 828 105 34	text=오후 6:00~오전 3:59 lines=2
 265 864 64 20	text=122/79 lines=1
 331 869 37 14	text=mmHg lines=1
-265 864 64 20	text=122/79 lines=1
-265 864 37 14	text=mmHg lines=1
 265 886 53 18	text=측정 13회 lines=1
 265 906 70 18	text=맥박 66 bpm lines=1
 32 936 194 22	text=아침 빼기 저녁: +6/+3 mmHg. lines=1

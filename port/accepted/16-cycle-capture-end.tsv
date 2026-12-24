@@ -176,14 +176,10 @@
 170 -1077 27 33	text=in lines=1
 204 -1077 28 33	text=17 lines=1
 167 -1043 68 33	text=days lines=1
-149 -1077 0 0	text=a a
-149 -1077 0 0	text=aa
 149 -1006 104 18	text=Cycle day 12
 157 -1006 39 18	text=Cycle lines=1
 200 -1006 25 18	text=day lines=1
 230 -1006 15 18	text=12 lines=1
-149 -1006 0 0	text=a a
-149 -1006 0 0	text=aa
 16 -828 370 20	text=Prediction lines=1
 32 -784 83 18	text=Next period lines=1
 246 -784 124 18	text=Dec 15 to Dec 19 lines=1
@@ -300,14 +296,12 @@
 55 -1595 66 15	text=No change lines=1
 158 -1595 86 15	text=Period started lines=1
 273 -1595 81 15	text=Period ended lines=1
-32 -1604 84 20	text=No change lines=1
 16 -1534 370 15	text=Flow lines=1
 50 -1488 33 15	text=None lines=1
 108 -1488 51 15	text=Spotting lines=1
 186 -1488 31 15	text=Light lines=1
 244 -1488 49 15	text=Medium lines=1
 317 -1488 38 15	text=Heavy lines=1
-32 -1496 42 20	text=None lines=1
 16 -1426 370 15	text=Physical lines=1
 32 -1390 55 18	text=Cramps lines=1
 50 -1355 32 15	text=None lines=1
@@ -315,14 +309,12 @@
 197 -1355 8 15	text=2 lines=1
 265 -1355 8 15	text=3 lines=1
 332 -1355 8 15	text=4 lines=1
-32 -1363 10 20	text=2 lines=1
 32 -1310 72 18	text=Headache lines=1
 50 -1275 33 15	text=None lines=1
 131 -1275 5 15	text=1 lines=1
 197 -1275 8 15	text=2 lines=1
 265 -1275 8 15	text=3 lines=1
 332 -1275 8 15	text=4 lines=1
-32 -1283 42 20	text=None lines=1
 32 -1222 58 18	text=Bloating lines=1
 32 -1162 37 18	text=Acne lines=1
 32 -1102 129 18	text=Breast tenderness lines=1
@@ -341,7 +333,6 @@
 16 -344 370 15	text=Custom symptoms lines=1
 57 -300 100 18	text=Warme Hände lines=1
 70 -240 154 18	text=Add custom symptom lines=1
-32 -244 154 18	text=Add custom symptom lines=1
 16 -177 370 15	text=Fertility signs lines=1
 32 -133 168 18	text=Basal body temperature lines=1
 130 -86 217 20	text=36.52 lines=1
@@ -541,13 +532,9 @@
 160 -2069 35 44	text=in lines=1
 205 -2069 37 44	text=17 lines=1
 149 -2024 104 40	text=Tagen lines=1
-149 -2069 0 0	text=a a
-149 -2069 0 0	text=aa
 149 -1976 104 65	text=Zyklustag 12
 149 -1976 103 29	text=Zyklustag lines=1
 189 -1943 25 32	text=12 lines=1
-149 -1976 0 0	text=a a
-149 -1976 0 0	text=aa
 16 -1786 370 35	text=Vorhersage lines=1
 32 -1727 197 32	text=Nächste Periode lines=1
 32 -1693 251 32	text=15. Dez. bis 19. Dez. lines=1
@@ -661,16 +648,8 @@
 44 -2333 176 35	text=30. Nov. 2026 lines=1
 32 -2273 146 32	text=Zyklustag 12 lines=1
 32 -2214 200 35	text=Keine Änderung lines=1
-32 -2218 95 15	text=Keine Änderung lines=1
-32 -2218 102 15	text=Periode gestartet lines=1
-32 -2218 97 15	text=Periode beendet lines=1
 16 -2142 370 30	text=Blutung lines=1
 32 -2092 70 35	text=Keine lines=1
-32 -2097 34 15	text=Keine lines=1
-32 -2097 60 11	text=Schmierblutung lines=1
-32 -2097 36 15	text=Leicht lines=1
-32 -2097 33 15	text=Mittel lines=1
-32 -2097 31 15	text=Stark lines=1
 16 -2021 370 30	text=Körperlich lines=1
 32 -1975 102 32	text=Krämpfe lines=1
 49 -1930 33 15	text=Keine lines=1
@@ -678,14 +657,12 @@
 197 -1930 8 15	text=2 lines=1
 265 -1930 8 15	text=3 lines=1
 332 -1930 8 15	text=4 lines=1
-32 -1939 16 35	text=2 lines=1
 32 -1891 188 32	text=Kopfschmerzen lines=1
 49 -1846 34 15	text=Keine lines=1
 131 -1846 5 15	text=1 lines=1
 197 -1846 8 15	text=2 lines=1
 265 -1846 8 15	text=3 lines=1
 332 -1846 8 15	text=4 lines=1
-32 -1854 70 35	text=Keine lines=1
 32 -1801 128 32	text=Blähbauch lines=1
 32 -1741 62 32	text=Akne lines=1
 32 -1681 167 32	text=Brustspannen lines=1
@@ -904,13 +881,9 @@
 170 -1093 27 33	text=in lines=1
 204 -1093 28 33	text=17 lines=1
 157 -1059 88 33	text=Tagen lines=1
-149 -1093 0 0	text=a a
-149 -1093 0 0	text=aa
 149 -1022 104 18	text=Zyklustag 12
 158 -1022 67 18	text=Zyklustag lines=1
 229 -1022 15 18	text=12 lines=1
-149 -1022 0 0	text=a a
-149 -1022 0 0	text=aa
 16 -844 370 20	text=Vorhersage lines=1
 32 -800 117 18	text=Nächste Periode lines=1
 221 -800 149 18	text=15. Dez. bis 19. Dez. lines=1
@@ -1025,16 +998,8 @@
 250 -1734 108 20	text=30. Nov. 2026 lines=1
 32 -1673 86 18	text=Zyklustag 12 lines=1
 32 -1614 122 20	text=Keine Änderung lines=1
-32 -1626 100 15	text=Keine Änderung lines=1
-32 -1626 102 15	text=Periode gestartet lines=1
-32 -1626 101 15	text=Periode beendet lines=1
 16 -1550 370 15	text=Blutung lines=1
 32 -1506 43 20	text=Keine lines=1
-32 -1518 35 15	text=Keine lines=1
-32 -1518 60 11	text=Schmierblutung lines=1
-32 -1518 37 15	text=Leicht lines=1
-32 -1518 35 15	text=Mittel lines=1
-32 -1518 32 15	text=Stark lines=1
 16 -1442 370 15	text=Körperlich lines=1
 32 -1406 61 18	text=Krämpfe lines=1
 49 -1371 34 15	text=Keine lines=1
@@ -1042,14 +1007,12 @@
 197 -1371 8 15	text=2 lines=1
 265 -1371 8 15	text=3 lines=1
 332 -1371 8 15	text=4 lines=1
-32 -1379 10 20	text=2 lines=1
 32 -1326 111 18	text=Kopfschmerzen lines=1
 48 -1291 35 15	text=Keine lines=1
 131 -1291 5 15	text=1 lines=1
 197 -1291 8 15	text=2 lines=1
 265 -1291 8 15	text=3 lines=1
 332 -1291 8 15	text=4 lines=1
-32 -1299 43 20	text=Keine lines=1
 32 -1238 74 18	text=Blähbauch lines=1
 32 -1178 36 18	text=Akne lines=1
 32 -1118 98 18	text=Brustspannen lines=1
@@ -1068,7 +1031,6 @@
 16 -360 370 15	text=Eigene Symptome lines=1
 57 -316 100 18	text=Warme Hände lines=1
 70 -256 210 18	text=Eigenes Symptom hinzufügen lines=1
-32 -260 210 18	text=Eigenes Symptom hinzufügen lines=1
 16 -193 370 15	text=Fruchtbarkeitszeichen lines=1
 32 -149 117 18	text=Basaltemperatur lines=1
 122 -102 225 20	text=36,52 lines=1
@@ -1276,13 +1238,9 @@
 149 -1148 104 41	text=17일 후
 157 -1148 55 41	text=17일 lines=1
 219 -1148 26 41	text=후 lines=1
-149 -1148 0 0	text=a a
-149 -1148 0 0	text=aa
 149 -1103 104 22	text=주기 12일째
 164 -1103 28 22	text=주기 lines=1
 196 -1103 43 22	text=12일째 lines=1
-149 -1103 0 0	text=a a
-149 -1103 0 0	text=aa
 16 -910 370 25	text=예측 lines=1
 32 -862 59 22	text=다음 생리 lines=1
 221 -862 149 22	text=12월 15일~12월 19일 lines=1
@@ -1399,14 +1357,12 @@
 63 -1638 51 19	text=변경 없음 lines=1
 170 -1638 63 19	text=생리 시작됨 lines=1
 288 -1638 51 19	text=생리 끝남 lines=1
-32 -1645 67 25	text=변경 없음 lines=1
 16 -1575 370 19	text=생리량 lines=1
 54 -1527 24 19	text=없음 lines=1
 108 -1527 51 19	text=점상 출혈 lines=1
 189 -1527 24 19	text=적음 lines=1
 257 -1527 24 19	text=보통 lines=1
 325 -1527 24 19	text=많음 lines=1
-32 -1534 32 25	text=없음 lines=1
 16 -1464 370 19	text=신체 lines=1
 32 -1426 42 22	text=생리통 lines=1
 54 -1391 24 19	text=없음 lines=1
@@ -1414,14 +1370,12 @@
 197 -1389 8 15	text=2 lines=1
 265 -1389 8 15	text=3 lines=1
 332 -1389 8 15	text=4 lines=1
-32 -1397 10 20	text=2 lines=1
 32 -1346 28 22	text=두통 lines=1
 54 -1311 24 19	text=없음 lines=1
 131 -1309 5 15	text=1 lines=1
 197 -1309 8 15	text=2 lines=1
 265 -1309 8 15	text=3 lines=1
 332 -1309 8 15	text=4 lines=1
-32 -1317 32 25	text=없음 lines=1
 32 -1258 59 22	text=복부 팽만 lines=1
 32 -1198 42 22	text=여드름 lines=1
 32 -1138 59 22	text=가슴 통증 lines=1
@@ -1440,7 +1394,6 @@
 16 -372 370 19	text=직접 추가한 증상 lines=1
 57 -324 100 18	text=Warme Hände lines=1
 70 -266 91 22	text=증상 직접 추가 lines=1
-32 -268 91 22	text=증상 직접 추가 lines=1
 16 -201 370 19	text=가임 징후 lines=1
 32 -156 59 22	text=기초 체온 lines=1
 68 -106 279 20	text=36.52 lines=1

@@ -38,7 +38,6 @@
 40 600 77 18	text=Diastolisch lines=1
 287 599 75 20	text=82 mmHg lines=1
 78 676 103 18	text=Token anlegen lines=1
-40 672 103 18	text=Token anlegen lines=1
 92 736 42 18	text=08:00 lines=1
 155 465 92 20	text=Halbe Höhe lines=1
 # germanLargestFont
@@ -123,7 +122,6 @@
 40 600 77 18	text=Diastolisch lines=1
 287 599 75 20	text=82 mmHg lines=1
 78 676 103 18	text=Token anlegen lines=1
-40 672 103 18	text=Token anlegen lines=1
 92 736 42 18	text=08:00 lines=1
 155 465 92 20	text=Halbe Höhe lines=1
 # koreanLight
@@ -166,6 +164,5 @@
 40 600 77 18	text=Diastolisch lines=1
 287 599 75 20	text=82 mmHg lines=1
 78 676 103 18	text=Token anlegen lines=1
-40 672 103 18	text=Token anlegen lines=1
 92 736 42 18	text=08:00 lines=1
 155 465 92 20	text=Halbe Höhe lines=1

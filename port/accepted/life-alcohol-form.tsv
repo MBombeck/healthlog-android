@@ -64,17 +64,7 @@
 32 1095 51 18	text=Täglich lines=1
 32 1138 338 14	text=Weltgesundheitsorganisation lines=1
 87 1179 55 20	text=Cancel lines=1
-87 1179 55 20	text=Cancel lines=1
-87 1179 55 20	text=Cancel lines=1
 233 1179 110 20	text=Save answers lines=1
-233 1179 109 20	text=Save answers lines=1
-233 1179 109 20	text=Save answers lines=1
-32 1165 110 20	text=Save answers lines=1
-32 1165 109 20	text=Save answers lines=1
-32 1165 109 20	text=Save answers lines=1
-32 1165 55 20	text=Cancel lines=1
-32 1165 55 20	text=Cancel lines=1
-32 1165 55 20	text=Cancel lines=1
 155 1250 73 18	text=Advanced lines=1
 70 1314 131 18	text=Activity and sitting lines=1
 70 1334 99 14	text=Not answered yet lines=1
@@ -151,15 +141,6 @@
 32 1351 87 32	text=Täglich lines=1
 32 1401 338 29	text=Weltgesundheitsorganisation lines=1
 63 1449 276 35	text=Antworten speichern lines=1
-63 1449 277 35	text=Antworten speichern
-63 1449 0 0	text=a a
-63 1449 0 0	text=aa
-63 1449 140 35	text=Antworten lines=1
-63 1449 130 35	text=speichern lines=1
-129 1505 145 35	text=Abbrechen lines=1
-129 1505 145 35	text=Abbrechen
-129 1505 0 0	text=a a
-129 1505 0 0	text=aa
 129 1505 145 35	text=Abbrechen lines=1
 129 1576 112 32	text=Erweitert lines=1
 32 1693 261 32	text=Bewegung und Sitzen lines=1
@@ -237,17 +218,7 @@
 32 1095 51 18	text=Täglich lines=1
 32 1138 338 14	text=Weltgesundheitsorganisation lines=1
 118 1179 167 20	text=Antworten speichern lines=1
-118 1179 165 20	text=Antworten speichern lines=1
-118 1179 165 20	text=Antworten speichern lines=1
 157 1235 88 20	text=Abbrechen lines=1
-157 1235 87 20	text=Abbrechen lines=1
-157 1235 87 20	text=Abbrechen lines=1
-32 1165 88 20	text=Abbrechen lines=1
-32 1165 87 20	text=Abbrechen lines=1
-32 1165 87 20	text=Abbrechen lines=1
-32 1165 133 20	text=Antworten speichern lines=1
-32 1165 132 16	text=Antworten speichern lines=1
-32 1165 133 42	text=Antworten speichern lines=2
 159 1306 65 18	text=Erweitert lines=1
 70 1370 153 18	text=Bewegung und Sitzen lines=1
 70 1390 133 14	text=Noch nicht beantwortet lines=1
@@ -324,17 +295,7 @@
 32 1099 51 18	text=Täglich lines=1
 32 1142 338 14	text=Weltgesundheitsorganisation lines=1
 99 1180 32 25	text=취소 lines=1
-99 1180 31 25	text=취소 lines=1
-99 1180 31 25	text=취소 lines=1
 254 1180 67 25	text=답변 저장 lines=1
-254 1180 66 25	text=답변 저장 lines=1
-254 1180 66 25	text=답변 저장 lines=1
-32 1169 67 25	text=답변 저장 lines=1
-32 1169 66 25	text=답변 저장 lines=1
-32 1169 66 25	text=답변 저장 lines=1
-32 1169 32 25	text=취소 lines=1
-32 1169 31 25	text=취소 lines=1
-32 1169 31 25	text=취소 lines=1
 178 1252 28 22	text=고급 lines=1
 70 1314 136 22	text=활동과 앉아 있는 시간 lines=1
 70 1338 85 18	text=아직 답하지 않음 lines=1

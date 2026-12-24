@@ -9,9 +9,6 @@
 70 186 263 20	text=No illness, injury or complaint yet lines=1
 32 215 338 38	text=Note when it started, how it went and what helped. lines=2
 163 279 103 20	text=New episode lines=1
-136 279 103 20	text=New episode lines=1
-136 279 102 20	text=New episode lines=1
-136 279 102 20	text=New episode lines=1
 175 74 51 20	text=Illness lines=1
 # germanLargestFont
 32 186 338 110	role=staticText label=Noch keine Erkrankung, Verletzung oder Beschwerde heading=True
@@ -24,12 +21,6 @@
 32 186 338 110	text=Noch keine Erkrankung, Verletzung oder Beschwerde lines=3
 32 304 338 104	text=Halte fest, wann es anfing, wie es verlief und was geholfen hat. lines=3
 130 427 181 35	text=Neue Episode lines=1
-91 427 181 35	text=Neue Episode lines=1
-91 427 181 35	text=Neue Episode
-91 427 0 0	text=a a
-91 427 0 0	text=aa
-91 427 69 35	text=Neue lines=1
-91 427 105 35	text=Episode lines=1
 163 74 77 20	text=Krankheit lines=1
 # germanLight
 32 186 338 42	role=staticText label=Noch keine Erkrankung, Verletzung oder Beschwerde heading=True
@@ -42,9 +33,6 @@
 32 186 338 42	text=Noch keine Erkrankung, Verletzung oder Beschwerde lines=2
 32 237 338 38	text=Halte fest, wann es anfing, wie es verlief und was geholfen hat. lines=2
 159 301 110 20	text=Neue Episode lines=1
-133 301 110 20	text=Neue Episode lines=1
-133 301 108 20	text=Neue Episode lines=1
-133 301 108 20	text=Neue Episode lines=1
 163 74 77 20	text=Krankheit lines=1
 # koreanLight
 59 186 284 25	role=staticText label=아직 질병, 부상, 불편 증상 기록이 없어요 heading=True
@@ -57,7 +45,4 @@
 59 186 284 25	text=아직 질병, 부상, 불편 증상 기록이 없어요 lines=1
 32 219 338 42	text=언제 시작됐는지, 어떻게 진행됐는지, 무엇이 도움이 됐는지 기록하세요. lines=2
 163 285 102 25	text=아픈 기간 추가 lines=1
-137 285 102 25	text=아픈 기간 추가 lines=1
-137 285 100 25	text=아픈 기간 추가 lines=1
-137 285 100 25	text=아픈 기간 추가 lines=1
 175 71 51 25	text=아픈 날 lines=1

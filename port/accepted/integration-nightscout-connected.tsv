@@ -9,16 +9,8 @@
 32 145 217 18	text=Status lines=1
 298 148 64 14	text=Connected lines=1
 177 205 78 20	text=Sync now lines=1
-148 205 78 20	text=Sync now lines=1
-148 205 76 20	text=Sync now lines=1
-148 205 76 20	text=Sync now lines=1
 151 269 127 20	text=Test connection lines=1
-124 269 127 20	text=Test connection lines=1
-124 269 125 20	text=Test connection lines=1
-124 269 125 20	text=Test connection lines=1
 156 333 90 20	text=Disconnect lines=1
-156 333 89 20	text=Disconnect lines=1
-156 333 89 20	text=Disconnect lines=1
 157 74 87 20	text=Nightscout lines=1
 # germanLargestFont
 32 144 79 32	role=staticText label=Status heading=True
@@ -31,25 +23,8 @@
 32 144 79 32	text=Status lines=1
 70 188 120 29	text=Verbunden lines=1
 60 252 283 35	text=Jetzt synchronisieren lines=1
-60 252 262 35	text=Jetzt synchronisieren lines=1
-60 252 283 35	text=Jetzt synchronisieren
-60 252 0 0	text=a a
-60 252 0 0	text=aa
-60 252 67 35	text=Jetzt lines=1
-60 252 209 35	text=synchronisieren lines=1
 100 316 241 35	text=Verbindung testen lines=1
-61 316 241 35	text=Verbindung testen lines=1
-61 316 242 35	text=Verbindung testen
-61 316 0 0	text=a a
-61 316 0 0	text=aa
-61 316 152 35	text=Verbindung lines=1
-61 316 83 35	text=testen lines=1
 71 380 260 35	text=Verbindung trennen lines=1
-71 380 261 35	text=Verbindung trennen
-71 380 0 0	text=a a
-71 380 0 0	text=aa
-71 380 152 35	text=Verbindung lines=1
-71 380 102 35	text=trennen lines=1
 157 74 87 20	text=Nightscout lines=1
 # germanLight
 32 145 216 18	role=staticText label=Status heading=True
@@ -62,16 +37,8 @@
 32 145 216 18	text=Status lines=1
 297 148 65 14	text=Verbunden lines=1
 130 205 172 20	text=Jetzt synchronisieren lines=1
-101 205 172 20	text=Jetzt synchronisieren lines=1
-101 205 169 20	text=Jetzt synchronisieren lines=1
-101 205 169 20	text=Jetzt synchronisieren lines=1
 141 269 146 20	text=Verbindung testen lines=1
-115 269 146 20	text=Verbindung testen lines=1
-115 269 145 20	text=Verbindung testen lines=1
-115 269 145 20	text=Verbindung testen lines=1
 122 333 158 20	text=Verbindung trennen lines=1
-122 333 156 20	text=Verbindung trennen lines=1
-122 333 156 20	text=Verbindung trennen lines=1
 157 74 87 20	text=Nightscout lines=1
 # koreanLight
 32 144 247 22	role=staticText label=상태 heading=True
@@ -84,14 +51,6 @@
 32 144 247 22	text=상태 lines=1
 328 148 34 18	text=연결됨 lines=1
 174 206 83 25	text=지금 동기화 lines=1
-145 206 83 25	text=지금 동기화 lines=1
-145 206 81 25	text=지금 동기화 lines=1
-145 206 81 25	text=지금 동기화 lines=1
 173 270 83 25	text=연결 테스트 lines=1
-147 270 83 25	text=연결 테스트 lines=1
-147 270 81 25	text=연결 테스트 lines=1
-147 270 81 25	text=연결 테스트 lines=1
 168 334 67 25	text=연결 해제 lines=1
-168 334 66 25	text=연결 해제 lines=1
-168 334 66 25	text=연결 해제 lines=1
 157 74 87 20	text=Nightscout lines=1

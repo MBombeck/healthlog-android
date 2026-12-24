@@ -45,17 +45,9 @@
 242 560 14 18	text=Fr lines=1
 289 560 18 18	text=Sa lines=1
 337 560 18 18	text=Su lines=1
-32 553 22 18	text=Mo lines=1
-32 553 17 18	text=Tu lines=1
-32 553 22 18	text=We lines=1
-32 553 18 18	text=Th lines=1
-32 553 14 18	text=Fr lines=1
-32 553 18 18	text=Sa lines=1
-32 553 18 18	text=Su lines=1
 16 623 370 15	text=Reminder times lines=1
 44 666 64 20	text=8:00 AM lines=1
 70 727 63 18	text=Add time lines=1
-32 723 63 18	text=Add time lines=1
 16 790 370 15	text=Course window lines=1
 32 834 64 18	text=Starts on lines=1
 254 833 104 20	text=Nov 30, 2026 lines=1
@@ -109,13 +101,6 @@
 296 622 23 32	text=Fr lines=1
 44 670 30 32	text=Sa lines=1
 106 670 31 32	text=So lines=1
-32 618 37 68	text=Mo lines=2
-32 618 24 32	text=Di lines=1
-32 618 29 32	text=Mi lines=1
-32 618 33 32	text=Do lines=1
-32 618 23 32	text=Fr lines=1
-32 618 30 32	text=Sa lines=1
-32 618 31 32	text=So lines=1
 16 739 370 30	text=Erinnerungszeiten lines=1
 44 789 76 35	text=08:00 lines=1
 32 895 187 32	text=Zeit hinzufügen lines=1
@@ -172,17 +157,9 @@
 242 560 14 18	text=Fr lines=1
 289 560 18 18	text=Sa lines=1
 337 560 18 18	text=So lines=1
-32 553 22 18	text=Mo lines=1
-32 553 14 18	text=Di lines=1
-32 553 17 18	text=Mi lines=1
-32 553 19 18	text=Do lines=1
-32 553 14 18	text=Fr lines=1
-32 553 18 18	text=Sa lines=1
-32 553 18 18	text=So lines=1
 16 623 370 15	text=Erinnerungszeiten lines=1
 44 666 46 20	text=08:00 lines=1
 70 727 110 18	text=Zeit hinzufügen lines=1
-32 723 110 18	text=Zeit hinzufügen lines=1
 16 790 370 15	text=Behandlungszeitraum lines=1
 32 834 80 18	text=Beginnt am lines=1
 250 833 108 20	text=30. Nov. 2026 lines=1
@@ -236,17 +213,9 @@
 242 564 14 22	text=금 lines=1
 291 564 14 22	text=토 lines=1
 339 564 14 22	text=일 lines=1
-32 559 14 22	text=월 lines=1
-32 559 14 22	text=화 lines=1
-32 559 14 22	text=수 lines=1
-32 559 14 22	text=목 lines=1
-32 559 14 22	text=금 lines=1
-32 559 14 22	text=토 lines=1
-32 559 14 22	text=일 lines=1
 16 629 370 19	text=알림 시각 lines=1
 44 674 71 25	text=오전 8:00 lines=1
 70 735 59 22	text=시각 추가 lines=1
-32 733 59 22	text=시각 추가 lines=1
 16 800 370 19	text=복용 기간 lines=1
 32 846 42 22	text=시작일 lines=1
 229 844 129 25	text=2026년 11월 30일 lines=1

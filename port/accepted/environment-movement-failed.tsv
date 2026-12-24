@@ -28,8 +28,6 @@
 16 499 370 15	text=On the move lines=1
 32 533 250 18	text=Movement data could not be loaded. lines=1
 164 573 74 20	text=Try again lines=1
-164 573 73 20	text=Try again lines=1
-164 573 73 20	text=Try again lines=1
 16 637 203 14	text=Weather data by Open-Meteo.com lines=1
 16 653 113 14	text=License: CC BY 4.0 lines=1
 151 74 100 20	text=Environment lines=1
@@ -63,11 +61,6 @@
 16 666 370 30	text=Unterwegs lines=1
 32 714 338 104	text=Die Bewegungsdaten konnten nicht geladen werden. lines=3
 85 833 231 35	text=Erneut versuchen lines=1
-85 833 232 35	text=Erneut versuchen
-85 833 0 0	text=a a
-85 833 0 0	text=aa
-85 833 87 35	text=Erneut lines=1
-85 833 138 35	text=versuchen lines=1
 16 904 349 61	text=Wetterdaten von Open-Meteo.com lines=2
 16 967 194 29	text=Lizenz: CC BY 4.0 lines=1
 171 74 60 20	text=Umwelt lines=1
@@ -101,8 +94,6 @@
 16 499 370 15	text=Unterwegs lines=1
 32 533 338 38	text=Die Bewegungsdaten konnten nicht geladen werden. lines=2
 131 593 140 20	text=Erneut versuchen lines=1
-131 593 138 20	text=Erneut versuchen lines=1
-131 593 138 20	text=Erneut versuchen lines=1
 16 657 203 14	text=Wetterdaten von Open-Meteo.com lines=1
 16 673 106 14	text=Lizenz: CC BY 4.0 lines=1
 171 74 60 20	text=Umwelt lines=1
@@ -136,8 +127,6 @@
 16 513 370 19	text=이동 lines=1
 32 550 208 22	text=이동 데이터를 불러오지 못했어요. lines=1
 168 591 67 25	text=다시 시도 lines=1
-168 591 66 25	text=다시 시도 lines=1
-168 591 66 25	text=다시 시도 lines=1
 16 658 195 18	text=날씨 데이터 제공: Open-Meteo.com lines=1
 16 678 112 18	text=라이선스: CC BY 4.0 lines=1
 185 71 32 25	text=환경 lines=1

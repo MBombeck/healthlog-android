@@ -8,10 +8,7 @@
 167 74 67 20	role=staticText label=Security heading=True
 16 62 44 44	id=BackButton role=button label=Back actionable=True
 32 149 127 18	text=Change password lines=1
-32 149 127 18	text=Change password lines=1
 32 209 66 18	text=Passkeys lines=1
-32 209 66 18	text=Passkeys lines=1
-32 269 110 18	text=Active sessions lines=1
 32 269 110 18	text=Active sessions lines=1
 32 340 338 18	text=Two-factor authentication lines=1
 60 383 114 18	text=Loading status… lines=1
@@ -41,10 +38,7 @@
 160 74 81 20	role=staticText label=Sicherheit heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 32 149 119 18	text=Passwort ändern lines=1
-32 149 119 18	text=Passwort ändern lines=1
 32 209 66 18	text=Passkeys lines=1
-32 209 66 18	text=Passkeys lines=1
-32 269 119 18	text=Aktive Sitzungen lines=1
 32 269 119 18	text=Aktive Sitzungen lines=1
 32 340 338 18	text=Zwei-Faktor-Authentifizierung lines=1
 60 383 152 18	text=Status wird geladen … lines=1
@@ -59,10 +53,7 @@
 185 71 32 25	role=staticText label=보안 heading=True
 16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
 32 147 87 22	text=비밀번호 변경 lines=1
-32 147 87 22	text=비밀번호 변경 lines=1
 32 207 42 22	text=패스키 lines=1
-32 207 42 22	text=패스키 lines=1
-32 267 59 22	text=활성 세션 lines=1
 32 267 59 22	text=활성 세션 lines=1
 32 340 338 22	text=2단계 인증 lines=1
 60 386 116 22	text=상태 불러오는 중… lines=1

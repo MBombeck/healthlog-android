@@ -15,19 +15,12 @@
 298 32 64 14	text=Connected lines=1
 32 75 143 14	text=Last synced: 2 hours ago lines=1
 177 115 78 20	text=Sync now lines=1
-148 115 78 20	text=Sync now lines=1
-148 115 76 20	text=Sync now lines=1
-148 115 76 20	text=Sync now lines=1
 32 197 338 18	text=History from Health Connect lines=1
 32 239 338 42	text=Paused because nothing is getting through right now. Try again later. lines=2
 32 294 338 30	text=Your older history follows on its own, even while the app is closed. lines=2
 132 350 167 20	text=Sync everything now lines=1
-103 350 167 20	text=Sync everything now lines=1
-103 350 164 20	text=Sync everything now lines=1
-103 350 164 20	text=Sync everything now lines=1
 32 432 338 18	text=Health Connect data types lines=1
 32 558 338 18	text=Transparency & diagnostics lines=1
-32 614 206 18	text=Show Health Connect access lines=1
 32 614 206 18	text=Show Health Connect access lines=1
 # germanLargestFont
 32 28 191 32	role=staticText label=Health Connect heading=True
@@ -46,12 +39,6 @@
 70 72 120 29	text=Verbunden lines=1
 32 129 338 61	text=Zuletzt synchronisiert: vor 2 Stunden lines=2
 60 209 283 35	text=Jetzt synchronisieren lines=1
-60 209 262 35	text=Jetzt synchronisieren lines=1
-60 209 283 35	text=Jetzt synchronisieren
-60 209 0 0	text=a a
-60 209 0 0	text=aa
-60 209 67 35	text=Jetzt lines=1
-60 209 209 35	text=synchronisieren lines=1
 32 298 334 32	text=Verlauf aus Health Connect lines=1
 32 355 338 148	text=Pausiert, weil gerade nichts durchkommt. Versuch es später noch einmal. lines=4
 32 514 338 93	text=Dein älterer Verlauf folgt von selbst, auch wenn die App geschlossen ist. lines=3
@@ -59,10 +46,6 @@
 136 623 64 35	text=Alles lines=1
 208 623 58 35	text=jetzt lines=1
 97 658 209 35	text=synchronisieren lines=1
-48 623 0 0	text=a a
-48 623 0 0	text=aa
-48 619 263 35	text=Alles jetzt synchronisieren lines=1
-48 619 306 35	text=Alles jetzt synchronisieren lines=1
 32 744 338 68	text=Health-Connect-Datentypen lines=2
 32 921 297 32	text=Transparenz & Diagnose lines=1
 32 978 301 68	text=Health-Connect-Zugriff anzeigen lines=2
@@ -83,19 +66,12 @@
 297 32 65 14	text=Verbunden lines=1
 32 75 208 14	text=Zuletzt synchronisiert: vor 2 Stunden lines=1
 130 115 172 20	text=Jetzt synchronisieren lines=1
-101 115 172 20	text=Jetzt synchronisieren lines=1
-101 115 169 20	text=Jetzt synchronisieren lines=1
-101 115 169 20	text=Jetzt synchronisieren lines=1
 32 197 338 18	text=Verlauf aus Health Connect lines=1
 32 239 338 42	text=Pausiert, weil gerade nichts durchkommt. Versuch es später noch einmal. lines=2
 32 294 338 30	text=Dein älterer Verlauf folgt von selbst, auch wenn die App geschlossen ist. lines=2
 110 350 210 20	text=Alles jetzt synchronisieren lines=1
-82 350 210 20	text=Alles jetzt synchronisieren lines=1
-82 350 207 20	text=Alles jetzt synchronisieren lines=1
-82 350 207 20	text=Alles jetzt synchronisieren lines=1
 32 432 338 18	text=Health-Connect-Datentypen lines=1
 32 558 338 18	text=Transparenz & Diagnose lines=1
-32 614 234 18	text=Health-Connect-Zugriff anzeigen lines=1
 32 614 234 18	text=Health-Connect-Zugriff anzeigen lines=1
 # koreanLight
 32 31 247 18	role=staticText label=Health Connect heading=True
@@ -114,17 +90,10 @@
 328 32 34 18	text=연결됨 lines=1
 32 78 122 18	text=마지막 동기화: 2시간 전 lines=1
 174 120 83 25	text=지금 동기화 lines=1
-145 120 83 25	text=지금 동기화 lines=1
-145 120 81 25	text=지금 동기화 lines=1
-145 120 81 25	text=지금 동기화 lines=1
 32 204 338 22	text=Health Connect의 이전 기록 lines=1
 32 251 338 47	text=지금은 전송되는 항목이 없어 일시 중지했어요. 나중에 다시 시도해 주세요. lines=2
 32 310 285 18	text=이전 기록은 앱을 닫아 두어도 자동으로 이어서 전송돼요. lines=1
 156 351 118 25	text=지금 모두 동기화 lines=1
-128 351 118 25	text=지금 모두 동기화 lines=1
-128 351 116 25	text=지금 모두 동기화 lines=1
-128 351 116 25	text=지금 모두 동기화 lines=1
 32 436 338 22	text=Health Connect 데이터 유형 lines=1
 32 566 338 22	text=투명성 및 진단 lines=1
-32 623 204 22	text=Health Connect 접근 권한 보기 lines=1
 32 623 204 22	text=Health Connect 접근 권한 보기 lines=1

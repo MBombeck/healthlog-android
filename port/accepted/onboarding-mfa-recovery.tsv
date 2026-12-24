@@ -13,8 +13,6 @@
 44 283 314 24	lines=1
 20 364 244 18	text=Use an authenticator code instead lines=1
 174 427 54 24	text=Verify lines=1
-174 427 54 24	text=Verify lines=1
-174 427 54 24	text=Verify lines=1
 146 90 109 20	text=Verify it's you lines=1
 # germanLargestFont
 20 144 362 86	role=staticText label=Bestätigung in zwei Schritten
@@ -30,10 +28,6 @@
 32 493 251 29	text=Wiederherstellungscode lines=1
 44 538 314 41	lines=1
 20 623 362 104	text=Stattdessen einen Authenticator-Code verwenden lines=3
-118 751 165 41	text=Bestätigen lines=1
-118 751 165 41	text=Bestätigen
-118 751 0 0	text=a a
-118 751 0 0	text=aa
 118 751 165 41	text=Bestätigen lines=1
 124 90 153 20	text=Identität bestätigen lines=1
 # germanLight
@@ -51,8 +45,6 @@
 44 305 314 24	lines=1
 20 386 359 18	text=Stattdessen einen Authenticator-Code verwenden lines=1
 151 449 100 24	text=Bestätigen lines=1
-151 449 100 24	text=Bestätigen lines=1
-151 449 100 24	text=Bestätigen lines=1
 124 90 153 20	text=Identität bestätigen lines=1
 # koreanLight
 20 144 101 33	role=staticText label=2단계 인증
@@ -68,7 +60,5 @@
 32 264 48 18	text=복구 코드 lines=1
 44 298 314 24	lines=1
 20 376 108 22	text=인증 앱 코드 사용 lines=1
-182 439 37 30	text=확인 lines=1
-182 439 37 30	text=확인 lines=1
 182 439 37 30	text=확인 lines=1
 167 87 67 25	text=본인 확인 lines=1

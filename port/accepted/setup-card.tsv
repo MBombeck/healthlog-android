@@ -29,8 +29,6 @@
 287 397 60 14	text=Not set up lines=1
 37 456 120 18	text=Show the 2 done lines=1
 246 456 98 18	text=Hide this card lines=1
-16 443 120 18	text=Show the 2 done lines=1
-16 443 98 18	text=Hide this card lines=1
 # germanLargestFont
 16 12 370 1119	id=setup.card role=other
 32 28 296 32	role=staticText label=Einrichtung abschließen heading=True
@@ -62,8 +60,6 @@
 32 1002 190 29	text=Nicht eingerichtet lines=1
 45 1049 279 32	text=Die 2 erledigten zeigen lines=1
 93 1093 216 32	text=Karte ausblenden lines=1
-16 1043 149 104	text=Die 2 erledigten zeigen lines=3
-16 1043 181 68	text=Karte ausblenden lines=2
 # germanLight
 16 12 370 541	id=setup.card role=other
 32 28 219 18	role=staticText label=Einrichtung abschließen heading=True
@@ -95,8 +91,6 @@
 244 419 103 14	text=Nicht eingerichtet lines=1
 110 478 164 18	text=Die 2 erledigten zeigen lines=1
 138 522 126 18	text=Karte ausblenden lines=1
-16 465 162 38	text=Die 2 erledigten zeigen lines=2
-16 465 126 18	text=Karte ausblenden lines=1
 # koreanLight
 16 12 370 476	id=setup.card role=other
 32 28 226 22	role=staticText label=설정 마치기 heading=True
@@ -128,5 +122,3 @@
 295 401 52 18	text=설정 안 됨 lines=1
 30 455 135 22	text=완료된 항목 2 개 보기 lines=1
 250 455 91 22	text=이 카드 숨기기 lines=1
-16 444 135 22	text=완료된 항목 2 개 보기 lines=1
-16 444 91 22	text=이 카드 숨기기 lines=1

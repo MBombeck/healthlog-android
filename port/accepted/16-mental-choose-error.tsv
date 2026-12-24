@@ -9,9 +9,6 @@
 148 219 105 20	text=Couldn’t load lines=1
 32 247 338 38	text=This does not mean you have no results. The list just could not be fetched. Try again. lines=2
 177 311 74 20	text=Try again lines=1
-151 311 74 20	text=Try again lines=1
-151 311 73 20	text=Try again lines=1
-151 311 73 20	text=Try again lines=1
 134 74 135 20	text=Mental wellbeing lines=1
 # germanLargestFont
 16 136 370 35	role=staticText label=Check-in auswählen heading=True
@@ -24,12 +21,6 @@
 79 234 245 35	text=Konnte nicht laden lines=1
 32 276 338 176	text=Das heißt nicht, dass keine Ergebnisse vorliegen. Die Liste konnte nur nicht abgerufen werden. Versuche es erneut. lines=5
 105 471 231 35	text=Erneut versuchen lines=1
-66 471 231 35	text=Erneut versuchen lines=1
-66 471 232 35	text=Erneut versuchen
-66 471 0 0	text=a a
-66 471 0 0	text=aa
-66 471 87 35	text=Erneut lines=1
-66 471 138 35	text=versuchen lines=1
 101 74 201 20	text=Seelisches Wohlbefinden lines=1
 # germanLight
 16 136 370 20	role=staticText label=Check-in auswählen heading=True
@@ -42,9 +33,6 @@
 127 219 147 20	text=Konnte nicht laden lines=1
 32 247 338 58	text=Das heißt nicht, dass keine Ergebnisse vorliegen. Die Liste konnte nur nicht abgerufen werden. Versuche es erneut. lines=3
 144 331 140 20	text=Erneut versuchen lines=1
-118 331 140 20	text=Erneut versuchen lines=1
-118 331 138 20	text=Erneut versuchen lines=1
-118 331 138 20	text=Erneut versuchen lines=1
 101 74 201 20	text=Seelisches Wohlbefinden lines=1
 # koreanLight
 16 136 370 25	role=staticText label=점검을 선택하세요 heading=True
@@ -57,7 +45,4 @@
 152 224 98 25	text=불러오지 못함 lines=1
 32 257 338 42	text=결과가 없다는 뜻은 아니에요. 목록을 가져오지 못했을 뿐이에요. 다시 시도해 주세요. lines=2
 181 322 67 25	text=다시 시도 lines=1
-155 322 67 25	text=다시 시도 lines=1
-155 322 66 25	text=다시 시도 lines=1
-155 322 66 25	text=다시 시도 lines=1
 167 71 67 25	text=정신 건강 lines=1

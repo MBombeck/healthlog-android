@@ -149,8 +149,6 @@
 32 1420 105 30	text=4:00 AM to 11:59 AM lines=2
 32 1453 64 20	text=128/82 lines=1
 98 1457 37 14	text=mmHg lines=1
-32 1453 64 20	text=128/82 lines=1
-32 1453 37 14	text=mmHg lines=1
 32 1475 68 14	text=19 readings lines=1
 32 1491 78 14	text=Pulse 61 bpm lines=1
 149 1404 44 14	text=Midday lines=1
@@ -161,8 +159,6 @@
 265 1420 105 30	text=6:00 PM to 3:59 AM lines=2
 265 1453 64 20	text=122/79 lines=1
 331 1457 37 14	text=mmHg lines=1
-265 1453 64 20	text=122/79 lines=1
-265 1453 37 14	text=mmHg lines=1
 265 1475 68 14	text=13 readings lines=1
 265 1491 78 14	text=Pulse 66 bpm lines=1
 32 1519 264 18	text=Morning minus evening: +6/+3 mmHg. lines=1
@@ -181,8 +177,6 @@
 60 1875 61 13	text=Weight (kg) lines=1
 16 1920 144 14	text=Associations, not causes. lines=1
 185 1920 46 14	text=Sources lines=1
-16 1916 144 14	text=Associations, not causes. lines=1
-16 1916 46 14	text=Sources lines=1
 32 1967 167 18	text=Show all measurements lines=1
 32 1987 131 14	text=30 entries in the period lines=1
 66 801 11 18	text=D lines=1
@@ -330,8 +324,6 @@
 32 2452 173 29	text=04:00 bis 11:59 lines=1
 32 2483 107 34	text=128/82 lines=1
 141 2487 70 29	text=mmHg lines=1
-32 2483 107 34	text=128/82 lines=1
-32 2483 70 29	text=mmHg lines=1
 32 2519 157 29	text=19 Messungen lines=1
 32 2550 133 29	text=Puls 61 bpm lines=1
 32 2590 82 29	text=Mittags lines=1
@@ -342,8 +334,6 @@
 32 2757 173 29	text=18:00 bis 03:59 lines=1
 32 2788 107 34	text=122/79 lines=1
 141 2792 70 29	text=mmHg lines=1
-32 2788 107 34	text=122/79 lines=1
-32 2788 70 29	text=mmHg lines=1
 32 2824 157 29	text=13 Messungen lines=1
 32 2855 133 29	text=Puls 66 bpm lines=1
 32 2896 338 68	text=Morgens minus abends: +6/+3 mmHg. lines=2
@@ -362,8 +352,6 @@
 78 3358 120 26	text=Gewicht (kg) lines=1
 16 3412 358 29	text=Zusammenhänge, keine Ursachen. lines=1
 42 3445 79 29	text=Quellen lines=1
-16 3412 358 29	text=Zusammenhänge, keine Ursachen. lines=1
-16 3412 0 221	text=Quellen lines=7
 32 3501 301 68	text=Alle Messungen anzeigen lines=2
 32 3572 249 29	text=30 Einträge im Zeitraum lines=1
 147 789 79 35	text=Monat lines=1
@@ -518,8 +506,6 @@
 32 1420 93 14	text=04:00 bis 11:59 lines=1
 32 1437 64 20	text=128/82 lines=1
 98 1441 37 14	text=mmHg lines=1
-32 1437 64 20	text=128/82 lines=1
-32 1437 37 14	text=mmHg lines=1
 32 1459 85 14	text=19 Messungen lines=1
 32 1475 71 14	text=Puls 61 bpm lines=1
 149 1404 44 14	text=Mittags lines=1
@@ -530,8 +516,6 @@
 265 1420 93 14	text=18:00 bis 03:59 lines=1
 265 1437 64 20	text=122/79 lines=1
 331 1441 37 14	text=mmHg lines=1
-265 1437 64 20	text=122/79 lines=1
-265 1437 37 14	text=mmHg lines=1
 265 1459 85 14	text=13 Messungen lines=1
 265 1475 71 14	text=Puls 66 bpm lines=1
 32 1503 264 18	text=Morgens minus abends: +6/+3 mmHg. lines=1
@@ -550,8 +534,6 @@
 60 1859 67 13	text=Gewicht (kg) lines=1
 16 1904 196 14	text=Zusammenhänge, keine Ursachen. lines=1
 238 1904 43 14	text=Quellen lines=1
-16 1900 196 14	text=Zusammenhänge, keine Ursachen. lines=1
-16 1900 43 14	text=Quellen lines=1
 32 1951 181 18	text=Alle Messungen anzeigen lines=1
 32 1971 135 14	text=30 Einträge im Zeitraum lines=1
 66 801 10 18	text=T lines=1
@@ -711,8 +693,6 @@
 32 1485 105 34	text=오전 4:00~오전 11:59 lines=2
 32 1521 64 20	text=128/82 lines=1
 98 1526 37 14	text=mmHg lines=1
-32 1521 64 20	text=128/82 lines=1
-32 1521 37 14	text=mmHg lines=1
 32 1543 53 18	text=측정 19회 lines=1
 32 1563 70 18	text=맥박 61 bpm lines=1
 149 1465 11 18	text=낮 lines=1
@@ -723,8 +703,6 @@
 265 1485 105 34	text=오후 6:00~오전 3:59 lines=2
 265 1521 64 20	text=122/79 lines=1
 331 1526 37 14	text=mmHg lines=1
-265 1521 64 20	text=122/79 lines=1
-265 1521 37 14	text=mmHg lines=1
 265 1543 53 18	text=측정 13회 lines=1
 265 1563 70 18	text=맥박 66 bpm lines=1
 32 1593 194 22	text=아침 빼기 저녁: +6/+3 mmHg. lines=1
@@ -743,8 +721,6 @@
 60 1958 45 16	text=체중 (kg) lines=1
 16 2006 163 18	text=상관관계일 뿐, 원인은 아니에요. lines=1
 205 2006 23 18	text=출처 lines=1
-16 2002 163 18	text=상관관계일 뿐, 원인은 아니에요. lines=1
-16 2002 23 18	text=출처 lines=1
 32 2053 105 22	text=모든 측정값 보기 lines=1
 32 2077 93 18	text=기간 내 기록 30개 lines=1
 64 799 14 22	text=일 lines=1

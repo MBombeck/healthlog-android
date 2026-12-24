@@ -30,7 +30,6 @@
 16 535 370 15	text=Reminder times lines=1
 44 578 64 20	text=8:00 AM lines=1
 70 639 63 18	text=Add time lines=1
-32 635 63 18	text=Add time lines=1
 16 702 370 15	text=Course window lines=1
 32 747 64 18	text=Starts on lines=1
 254 746 104 20	text=Nov 30, 2026 lines=1
@@ -107,7 +106,6 @@
 16 535 370 15	text=Erinnerungszeiten lines=1
 44 578 46 20	text=08:00 lines=1
 70 639 110 18	text=Zeit hinzufügen lines=1
-32 635 110 18	text=Zeit hinzufügen lines=1
 16 702 370 15	text=Behandlungszeitraum lines=1
 32 747 80 18	text=Beginnt am lines=1
 250 746 108 20	text=30. Nov. 2026 lines=1
@@ -146,7 +144,6 @@
 16 531 370 19	text=알림 시각 lines=1
 44 576 71 25	text=오전 8:00 lines=1
 70 637 59 22	text=시각 추가 lines=1
-32 635 59 22	text=시각 추가 lines=1
 16 702 370 19	text=복용 기간 lines=1
 32 748 42 22	text=시작일 lines=1
 229 746 129 25	text=2026년 11월 30일 lines=1

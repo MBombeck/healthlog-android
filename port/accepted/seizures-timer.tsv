@@ -38,25 +38,14 @@
 44 178 50 18	text=Starren lines=1
 146 258 110 14	text=Started at 10:34 AM lines=1
 150 298 129 20	text=Seizure stopped lines=1
-123 298 129 20	text=Seizure stopped lines=1
-123 298 127 20	text=Seizure stopped lines=1
-123 298 127 20	text=Seizure stopped lines=1
 112 354 202 20	text=Rescue given: Midazolam lines=1
-88 353 202 20	text=Rescue given: Midazolam lines=1
-88 353 199 20	text=Rescue given: Midazolam lines=1
-88 353 199 20	text=Rescue given: Midazolam lines=1
 73 412 285 38	text=The seizure has lasted longer than 5:00. Follow the emergency plan. lines=2
 44 458 314 38	text=Nach fünf Minuten Midazolam in die Wangentasche. lines=2
 185 518 59 20	text=Call 911 lines=1
-158 518 59 20	text=Call 911 lines=1
-158 518 58 20	text=Call 911 lines=1
-158 518 58 20	text=Call 911 lines=1
 44 560 314 30	text=You set the emergency plan and the rescue medication on the web. lines=2
 58 603 46 14	text=Sources lines=1
 32 645 338 94	text=Call emergency services (911 or your local number) if a seizure with jerking or stiffening lasts 5 minutes or longer, if another seizure follows before the person recovers, if breathing is difficult, if they are injured, if the seizure happened in water, or if it is their first seizure. Your own emergency plan comes first. lines=6
 148 765 106 20	text=Discard timer lines=1
-148 765 105 20	text=Discard timer lines=1
-148 765 105 20	text=Discard timer lines=1
 32 819 338 51	text=This diary records what you observe so you can share it with the care team. In an emergency, follow the plan agreed with the care team. lines=3
 16 895 370 15	text=Recorded lines=1
 32 939 259 18	text=Recorded seizures since Sep 1, 2026 lines=1
@@ -122,39 +111,17 @@
 44 190 85 32	text=Starren lines=1
 97 290 208 29	text=Begonnen um 10:34 lines=1
 119 337 203 35	text=Anfall ist vorbei lines=1
-80 337 203 35	text=Anfall ist vorbei lines=1
-80 337 204 35	text=Anfall ist vorbei
-80 337 0 0	text=a a
-80 337 0 0	text=aa
-80 337 76 35	text=Anfall lines=1
-80 337 32 35	text=ist lines=1
-80 337 82 35	text=vorbei lines=1
 48 390 306 69	text=Notfallmedikament gegeben: Midazolam
 77 390 249 35	text=Notfallmedikament lines=1
 65 425 122 35	text=gegeben: lines=1
 194 425 143 35	text=Midazolam lines=1
-48 390 0 0	text=a a
-48 390 0 0	text=aa
-48 386 270 35	text=Notfallmedikament gegeben: Midazolam lines=1
-48 386 306 35	text=Notfallmedikament gegeben: Midazolam lines=1
 88 488 270 104	text=Der Anfall dauert länger als 5:00. Folge dem Notfallplan. lines=3
 44 600 314 104	text=Nach fünf Minuten Midazolam in die Wangentasche. lines=3
 148 719 148 35	text=112 anrufen lines=1
-106 719 148 35	text=112 anrufen lines=1
-106 719 148 35	text=112 anrufen
-106 719 0 0	text=a a
-106 719 0 0	text=aa
-106 719 40 35	text=112 lines=1
-106 719 102 35	text=anrufen lines=1
 44 768 314 93	text=Den Notfallplan und das Notfallmedikament legst du im Web fest. lines=3
 70 873 79 29	text=Quellen lines=1
 32 930 338 381	text=Ruf den Notruf (112 oder die örtliche Notrufnummer), wenn ein Anfall mit Zuckungen oder Versteifung 5 Minuten oder länger dauert, wenn ein weiterer Anfall folgt, bevor sich die Person erholt hat, wenn die Atmung erschwert ist, wenn die Person verletzt ist, wenn der Anfall im Wasser auftrat oder wenn es ihr erster Anfall ist. Dein eigener Notfallplan hat Vorrang. lines=12
 93 1329 216 35	text=Timer verwerfen lines=1
-93 1329 217 35	text=Timer verwerfen
-93 1329 0 0	text=a a
-93 1329 0 0	text=aa
-93 1329 76 35	text=Timer lines=1
-93 1329 134 35	text=verwerfen lines=1
 32 1390 338 238	text=Dieser Kalender hält fest, was du beobachtest, damit du es mit dem Behandlungsteam teilen kannst. Im Notfall gilt der Plan, den ihr mit dem Behandlungsteam vereinbart habt. lines=7
 16 1652 370 30	text=Erfasst lines=1
 32 1698 338 68	text=Erfasste Anfälle seit 1. Sept. 2026 lines=2
@@ -220,25 +187,14 @@
 44 178 50 18	text=Starren lines=1
 144 258 113 14	text=Begonnen um 10:34 lines=1
 152 298 124 20	text=Anfall ist vorbei lines=1
-126 298 124 20	text=Anfall ist vorbei lines=1
-126 298 122 20	text=Anfall ist vorbei lines=1
-126 298 122 20	text=Anfall ist vorbei lines=1
 51 355 300 19	text=Notfallmedikament gegeben: Midazolam lines=1
-51 355 282 20	text=Notfallmedikament gegeben: Midazolam lines=1
-51 355 306 20	text=Notfallmedikament gegeben: Midazolam lines=1
-51 355 306 42	text=Notfallmedikament gegeben: Midazolam lines=2
 73 412 285 38	text=Der Anfall dauert länger als 5:00. Folge dem Notfallplan. lines=2
 44 458 314 38	text=Nach fünf Minuten Midazolam in die Wangentasche. lines=2
 170 518 90 20	text=112 anrufen lines=1
-142 518 90 20	text=112 anrufen lines=1
-142 518 89 20	text=112 anrufen lines=1
-142 518 89 20	text=112 anrufen lines=1
 44 560 314 30	text=Den Notfallplan und das Notfallmedikament legst du im Web fest. lines=2
 58 603 43 14	text=Quellen lines=1
 32 645 338 110	text=Ruf den Notruf (112 oder die örtliche Notrufnummer), wenn ein Anfall mit Zuckungen oder Versteifung 5 Minuten oder länger dauert, wenn ein weiterer Anfall folgt, bevor sich die Person erholt hat, wenn die Atmung erschwert ist, wenn die Person verletzt ist, wenn der Anfall im Wasser auftrat oder wenn es ihr erster Anfall ist. Dein eigener Notfallplan hat Vorrang. lines=7
 135 781 132 20	text=Timer verwerfen lines=1
-135 781 130 20	text=Timer verwerfen lines=1
-135 781 130 20	text=Timer verwerfen lines=1
 32 835 338 69	text=Dieser Kalender hält fest, was du beobachtest, damit du es mit dem Behandlungsteam teilen kannst. Im Notfall gilt der Plan, den ihr mit dem Behandlungsteam vereinbart habt. lines=4
 16 929 370 15	text=Erfasst lines=1
 32 973 237 18	text=Erfasste Anfälle seit 1. Sept. 2026 lines=1
@@ -304,25 +260,14 @@
 44 182 50 18	text=Starren lines=1
 154 261 94 18	text=오전 10:34에 시작 lines=1
 181 303 67 25	text=발작 멈춤 lines=1
-154 303 67 25	text=발작 멈춤 lines=1
-154 303 66 25	text=발작 멈춤 lines=1
-154 303 66 25	text=발작 멈춤 lines=1
 124 359 178 25	text=응급약 투여: Midazolam lines=1
-100 359 178 25	text=응급약 투여: Midazolam lines=1
-100 359 175 25	text=응급약 투여: Midazolam lines=1
-100 359 175 25	text=응급약 투여: Midazolam lines=1
 73 419 285 42	text=발작이 5:00 넘게 계속되고 있어요. 응급 계획을 따르세요. lines=2
 44 469 314 38	text=Nach fünf Minuten Midazolam in die Wangentasche. lines=2
 177 527 76 25	text=119에 전화 lines=1
-149 527 76 25	text=119에 전화 lines=1
-149 527 74 25	text=119에 전화 lines=1
-149 527 74 25	text=119에 전화 lines=1
 44 571 196 18	text=응급 계획과 응급약은 웹에서 설정해요. lines=1
 58 601 23 18	text=출처 lines=1
 32 647 338 66	text=경련이나 몸이 굳는 발작이 5분 이상 계속되거나, 회복하기 전에 다른 발작이 이어지거나, 숨쉬기 힘들어하거나, 다쳤거나, 물속에서 발작이 일어났거나, 처음 겪는 발작이면 응급 신고(119 또는 현지 번호)를 하세요. 본인의 응급 계획이 우선이에요. lines=4
 160 737 83 25	text=타이머 취소 lines=1
-160 737 81 25	text=타이머 취소 lines=1
-160 737 81 25	text=타이머 취소 lines=1
 32 793 338 37	text=이 일지는 관찰한 내용을 기록해 의료진과 공유할 수 있게 해 줘요. 응급 상황에서는 의료진과 정한 계획을 따르세요. lines=2
 16 854 370 19	text=기록 lines=1
 32 900 210 22	text=2026년 9월 1일 이후 기록된 발작 lines=1

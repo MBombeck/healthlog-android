@@ -12,13 +12,9 @@
 16 204 93 14	text=6-digit app code lines=1
 28 235 346 20	lines=1
 111 293 179 20	text=Confirm with app code lines=1
-111 293 177 20	text=Confirm with app code lines=1
-111 293 177 20	text=Confirm with app code lines=1
 16 339 55 14	text=Password lines=1
 28 369 346 20	lines=1
 109 428 184 20	text=Confirm with password lines=1
-109 428 182 20	text=Confirm with password lines=1
-109 428 182 20	text=Confirm with password lines=1
 169 90 64 20	text=Rename lines=1
 # germanLargestFont
 28 156 346 35	role=textField label=Umbenennen value=Blue key actionable=True
@@ -34,21 +30,9 @@
 16 219 218 29	text=6-stelliger App-Code lines=1
 28 263 346 35	lines=1
 35 329 332 35	text=Mit App-Code bestätigen lines=1
-35 329 333 35	text=Mit App-Code bestätigen
-35 329 0 0	text=a a
-35 329 0 0	text=aa
-35 329 43 35	text=Mit lines=1
-35 329 137 35	text=App-Code lines=1
-35 329 140 35	text=bestätigen lines=1
 16 382 95 29	text=Passwort lines=1
 28 427 346 35	lines=1
 42 492 318 35	text=Mit Passwort bestätigen lines=1
-42 492 319 35	text=Mit Passwort bestätigen
-42 492 0 0	text=a a
-42 492 0 0	text=aa
-42 492 43 35	text=Mit lines=1
-42 492 122 35	text=Passwort lines=1
-42 492 140 35	text=bestätigen lines=1
 148 90 106 20	text=Umbenennen lines=1
 # germanLight
 28 156 346 20	role=textField label=Umbenennen value=Blue key actionable=True
@@ -64,13 +48,9 @@
 16 204 118 14	text=6-stelliger App-Code lines=1
 28 235 346 20	lines=1
 101 293 199 20	text=Mit App-Code bestätigen lines=1
-101 293 197 20	text=Mit App-Code bestätigen lines=1
-101 293 197 20	text=Mit App-Code bestätigen lines=1
 16 339 52 14	text=Passwort lines=1
 28 369 346 20	lines=1
 106 428 191 20	text=Mit Passwort bestätigen lines=1
-106 428 189 20	text=Mit Passwort bestätigen lines=1
-106 428 189 20	text=Mit Passwort bestätigen lines=1
 148 90 106 20	text=Umbenennen lines=1
 # koreanLight
 28 156 346 20	role=textField label=이름 변경 value=Blue key actionable=True
@@ -86,11 +66,7 @@
 16 204 96 18	text=인증 앱 6자리 코드 lines=1
 28 238 346 20	lines=1
 132 294 137 25	text=인증 앱 코드로 확인 lines=1
-132 294 135 25	text=인증 앱 코드로 확인 lines=1
-132 294 135 25	text=인증 앱 코드로 확인 lines=1
 16 343 45 18	text=비밀번호 lines=1
 28 377 346 20	lines=1
 144 433 114 25	text=비밀번호로 확인 lines=1
-144 433 112 25	text=비밀번호로 확인 lines=1
-144 433 112 25	text=비밀번호로 확인 lines=1
 167 87 67 25	text=이름 변경 lines=1

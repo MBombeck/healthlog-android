@@ -50,12 +50,6 @@
 286 779 57 18	text=Gewicht lines=1
 28 819 44 18	text=Schlaf lines=1
 104 819 53 18	text=Schritte lines=1
-16 772 50 18	text=Übersicht lines=1
-16 772 30 18	text=Puls lines=1
-16 772 50 18	text=Blutdruck lines=1
-16 772 50 18	text=Gewicht lines=1
-16 772 44 18	text=Schlaf lines=1
-16 772 50 18	text=Schritte lines=1
 16 860 129 14	text=Ende der Bausteinseite lines=1
 165 74 71 20	text=Aktionen lines=1
 # germanLargestFont
@@ -93,12 +87,8 @@
 32 -264 191 35	text=Lisinopril 5 mg lines=1
 153 -211 136 32	text=Genommen
 153 -211 136 32	text=Genommen lines=1
-153 -211 0 0	text=a a
-153 -211 0 0	text=aa
 136 -159 167 32	text=Übersprungen
 136 -159 167 32	text=Übersprungen lines=1
-136 -159 0 0	text=a a
-136 -159 0 0	text=aa
 16 -81 370 64	text=F4 Textlink: unter der Karte, in der Karte, im Fließtext lines=2
 129 -3 112 32	text=Erweitert lines=1
 32 67 338 72	text=Schlaf und Ruhepuls hängen zusammen. lines=2
@@ -116,12 +106,6 @@
 28 793 96 32	text=Gewicht lines=1
 156 793 73 32	text=Schlaf lines=1
 261 793 90 32	text=Schritte lines=1
-16 741 50 104	text=Übersicht lines=3
-16 741 49 32	text=Puls lines=1
-16 741 50 104	text=Blutdruck lines=3
-16 741 50 104	text=Gewicht lines=3
-16 741 50 68	text=Schlaf lines=2
-16 741 50 68	text=Schritte lines=2
 16 845 238 29	text=Ende der Bausteinseite lines=1
 165 74 71 20	text=Aktionen lines=1
 # germanLight
@@ -176,12 +160,6 @@
 286 779 57 18	text=Gewicht lines=1
 28 819 44 18	text=Schlaf lines=1
 104 819 53 18	text=Schritte lines=1
-16 772 50 18	text=Übersicht lines=1
-16 772 30 18	text=Puls lines=1
-16 772 50 18	text=Blutdruck lines=1
-16 772 50 18	text=Gewicht lines=1
-16 772 44 18	text=Schlaf lines=1
-16 772 50 18	text=Schritte lines=1
 16 860 129 14	text=Ende der Bausteinseite lines=1
 165 74 71 20	text=Aktionen lines=1
 # koreanLight
@@ -236,11 +214,5 @@
 286 779 57 18	text=Gewicht lines=1
 28 819 44 18	text=Schlaf lines=1
 104 819 53 18	text=Schritte lines=1
-16 772 50 18	text=Übersicht lines=1
-16 772 30 18	text=Puls lines=1
-16 772 50 18	text=Blutdruck lines=1
-16 772 50 18	text=Gewicht lines=1
-16 772 44 18	text=Schlaf lines=1
-16 772 50 18	text=Schritte lines=1
 16 860 129 14	text=Ende der Bausteinseite lines=1
 165 74 71 20	text=Aktionen lines=1

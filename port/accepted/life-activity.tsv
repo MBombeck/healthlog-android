@@ -55,8 +55,6 @@
 32 751 220 18	text=Valid since lines=1
 264 751 106 18	text=March 1, 2026 lines=1
 150 807 101 20	text=Save section lines=1
-150 807 100 20	text=Save section lines=1
-150 807 100 20	text=Save section lines=1
 155 878 73 18	text=Advanced lines=1
 70 942 121 18	text=Work and rhythm lines=1
 70 962 187 14	text=Last confirmed on March 1, 2026 lines=1
@@ -128,11 +126,6 @@
 32 1610 90 32	text=Gilt seit lines=1
 32 1646 167 32	text=1. März 2026 lines=1
 69 1709 263 35	text=Abschnitt speichern lines=1
-69 1709 264 35	text=Abschnitt speichern
-69 1709 0 0	text=a a
-69 1709 0 0	text=aa
-69 1709 127 35	text=Abschnitt lines=1
-69 1709 130 35	text=speichern lines=1
 129 1781 112 32	text=Erweitert lines=1
 32 1897 252 32	text=Arbeit und Rhythmus lines=1
 32 1932 307 61	text=Zuletzt bestätigt am 1. März 2026 lines=2
@@ -204,8 +197,6 @@
 32 807 229 18	text=Gilt seit lines=1
 273 807 97 18	text=1. März 2026 lines=1
 121 863 160 20	text=Abschnitt speichern lines=1
-121 863 158 20	text=Abschnitt speichern lines=1
-121 863 158 20	text=Abschnitt speichern lines=1
 159 934 65 18	text=Erweitert lines=1
 70 998 148 18	text=Arbeit und Rhythmus lines=1
 70 1018 188 14	text=Zuletzt bestätigt am 1. März 2026 lines=1
@@ -277,8 +268,6 @@
 32 740 219 22	text=적용 시작 lines=1
 263 740 107 22	text=2026년 3월 1일 lines=1
 158 798 87 25	text=이 항목 저장 lines=1
-158 798 85 25	text=이 항목 저장 lines=1
-158 798 85 25	text=이 항목 저장 lines=1
 178 869 28 22	text=고급 lines=1
 70 931 91 22	text=일과 생활 리듬 lines=1
 70 955 149 18	text=마지막 확인: 2026년 3월 1일 lines=1

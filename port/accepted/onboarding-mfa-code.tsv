@@ -16,8 +16,6 @@
 20 371 293 30	text=For 30 days this device will not ask for a second factor. Only turn this on for devices you own. lines=2
 20 430 203 18	text=Use a recovery code instead lines=1
 174 493 54 24	text=Verify lines=1
-174 493 54 24	text=Verify lines=1
-174 493 54 24	text=Verify lines=1
 146 90 109 20	text=Verify it's you lines=1
 # germanLargestFont
 20 144 362 86	role=staticText label=Bestätigung in zwei Schritten
@@ -36,10 +34,6 @@
 20 510 283 32	text=Diesem Gerät vertrauen lines=1
 20 544 293 157	text=30 Tage lang wird auf diesem Gerät kein zweiter Faktor mehr abgefragt. Nur auf Geräten aktivieren, die dir gehören. lines=5
 20 717 362 104	text=Stattdessen einen Wiederherstellungscode verwenden lines=3
-118 845 165 41	text=Bestätigen lines=1
-118 845 165 41	text=Bestätigen
-118 845 0 0	text=a a
-118 845 0 0	text=aa
 118 845 165 41	text=Bestätigen lines=1
 124 90 153 20	text=Identität bestätigen lines=1
 # germanLight
@@ -60,8 +54,6 @@
 20 371 293 46	text=30 Tage lang wird auf diesem Gerät kein zweiter Faktor mehr abgefragt. Nur auf Geräten aktivieren, die dir gehören. lines=3
 20 436 362 38	text=Stattdessen einen Wiederherstellungscode verwenden lines=2
 151 509 100 24	text=Bestätigen lines=1
-151 509 100 24	text=Bestätigen lines=1
-151 509 100 24	text=Bestätigen lines=1
 124 90 153 20	text=Identität bestätigen lines=1
 # koreanLight
 20 144 101 33	role=staticText label=2단계 인증
@@ -80,7 +72,5 @@
 20 343 77 22	text=이 기기 신뢰 lines=1
 20 367 293 34	text=30일 동안 이 기기에서는 두 번째 인증 단계를 요청하지 않아요. 내가 소유한 기기에서만 켜세요. lines=2
 20 428 91 22	text=복구 코드 사용 lines=1
-182 491 37 30	text=확인 lines=1
-182 491 37 30	text=확인 lines=1
 182 491 37 30	text=확인 lines=1
 167 87 67 25	text=본인 확인 lines=1

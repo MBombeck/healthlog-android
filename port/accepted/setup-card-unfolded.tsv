@@ -37,8 +37,6 @@
 79 563 245 15	text=The card could not be hidden. Try again. lines=1
 28 595 138 18	text=Hide the done ones lines=1
 246 595 98 18	text=Hide this card lines=1
-16 582 138 18	text=Hide the done ones lines=1
-16 582 98 18	text=Hide this card lines=1
 # germanLargestFont
 16 -304 370 1484	id=setup.card role=other
 32 -288 296 32	role=staticText label=Einrichtung abschließen heading=True
@@ -78,8 +76,6 @@
 16 1009 370 99	text=Die Karte ließ sich nicht ausblenden. Versuch es noch einmal. lines=3
 16 1112 149 68	text=Erledigte ausblenden lines=2
 205 1112 181 68	text=Karte ausblenden lines=2
-45 1118 258 32	text=Erledigte ausblenden lines=1
-93 1162 216 32	text=Karte ausblenden lines=1
 # germanLight
 16 12 370 655	id=setup.card role=other
 32 28 219 18	role=staticText label=Einrichtung abschließen heading=True
@@ -119,8 +115,6 @@
 16 585 370 33	text=Die Karte ließ sich nicht ausblenden. Versuch es noch einmal. lines=2
 22 636 151 18	text=Erledigte ausblenden lines=1
 232 636 126 18	text=Karte ausblenden lines=1
-110 636 151 18	text=Erledigte ausblenden lines=1
-138 680 126 18	text=Karte ausblenden lines=1
 # koreanLight
 16 12 370 619	id=setup.card role=other
 32 28 226 22	role=staticText label=설정 마치기 heading=True
@@ -160,5 +154,3 @@
 73 564 257 19	text=카드를 숨기지 못했습니다. 다시 시도해 주세요. lines=1
 38 598 118 22	text=완료된 항목 숨기기 lines=1
 250 598 91 22	text=이 카드 숨기기 lines=1
-16 587 118 22	text=완료된 항목 숨기기 lines=1
-16 587 91 22	text=이 카드 숨기기 lines=1

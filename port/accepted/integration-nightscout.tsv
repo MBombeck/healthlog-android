@@ -1,6 +1,6 @@
 # englishDark
-32 145 225 18	role=staticText label=Status heading=True
-281 144 89 22	role=other label=Checking
+32 145 195 18	role=staticText label=Status heading=True
+251 144 119 22	role=other label=Not connected
 44 203 314 20	id=settings.nightscout.urlField role=textField label=Instance URL (https://…) actionable=True
 44 259 314 20	id=settings.nightscout.tokenField role=secureTextField label=API token (optional) actionable=True
 32 303 338 44	id=settings.nightscout.allowPrivateHostToggle role=switch label=Allow a private / LAN host value=0 actionable=True
@@ -8,21 +8,19 @@
 32 423 338 46	role=staticText label=Enter your Nightscout instance URL and, if it requires one, an API token. They are stored encrypted on your server and never on this phone.
 157 74 87 20	role=staticText label=Nightscout heading=True
 16 62 44 44	id=BackButton role=button label=Back actionable=True
-32 145 225 18	text=Status lines=1
-306 148 56 14	text=Checking lines=1
+32 145 195 18	text=Status lines=1
+276 148 86 14	text=Not connected lines=1
 44 203 314 20	lines=1
 44 203 314 20	text=Instance URL (https://…) lines=1
 44 259 314 20	lines=1
 44 259 314 20	text=API token (optional) lines=1
 32 316 182 18	text=Allow a private / LAN host lines=1
 167 373 67 20	text=Connect lines=1
-167 373 67 20	text=Connect lines=1
-167 373 67 20	text=Connect lines=1
 32 423 338 46	text=Enter your Nightscout instance URL and, if it requires one, an API token. They are stored encrypted on your server and never on this phone. lines=3
 157 74 87 20	text=Nightscout lines=1
 # germanLargestFont
 32 144 79 32	role=staticText label=Status heading=True
-32 184 183 37	role=other label=Wird geprüft
+32 184 228 37	role=other label=Nicht verbunden
 44 257 314 35	id=settings.nightscout.urlField role=textField label=Instanz-URL (https://…) actionable=True
 44 328 314 35	id=settings.nightscout.tokenField role=secureTextField label=API-Token (optional) actionable=True
 32 387 338 68	id=settings.nightscout.allowPrivateHostToggle role=switch label=Privaten / LAN-Host zulassen value=0 actionable=True
@@ -31,22 +29,18 @@
 157 74 87 20	role=staticText label=Nightscout heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 32 144 79 32	text=Status lines=1
-70 188 137 29	text=Wird geprüft lines=1
+70 188 181 29	text=Nicht verbunden lines=1
 44 257 314 35	lines=1
 44 257 314 35	text=Instanz-URL (https://…) lines=1
 44 328 314 35	lines=1
 44 328 314 35	text=API-Token (optional) lines=1
 32 387 265 68	text=Privaten / LAN-Host zulassen lines=2
 134 474 134 35	text=Verbinden lines=1
-134 474 134 35	text=Verbinden
-134 474 0 0	text=a a
-134 474 0 0	text=aa
-134 474 134 35	text=Verbinden lines=1
 32 531 338 189	text=Gib die URL deiner Nightscout-Instanz und, falls erforderlich, einen API-Token ein. Sie werden verschlüsselt auf deinem Server gespeichert, nie auf diesem Telefon. lines=6
 157 74 87 20	text=Nightscout lines=1
 # germanLight
-32 145 206 18	role=staticText label=Status heading=True
-262 144 108 22	role=other label=Wird geprüft
+32 145 183 18	role=staticText label=Status heading=True
+239 144 131 22	role=other label=Nicht verbunden
 44 203 314 20	id=settings.nightscout.urlField role=textField label=Instanz-URL (https://…) actionable=True
 44 259 314 20	id=settings.nightscout.tokenField role=secureTextField label=API-Token (optional) actionable=True
 32 303 338 44	id=settings.nightscout.allowPrivateHostToggle role=switch label=Privaten / LAN-Host zulassen value=0 actionable=True
@@ -54,16 +48,14 @@
 32 423 338 46	role=staticText label=Gib die URL deiner Nightscout-Instanz und, falls erforderlich, einen API-Token ein. Sie werden verschlüsselt auf deinem Server gespeichert, nie auf diesem Telefon.
 157 74 87 20	role=staticText label=Nightscout heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
-32 145 206 18	text=Status lines=1
-287 148 75 14	text=Wird geprüft lines=1
+32 145 183 18	text=Status lines=1
+264 148 98 14	text=Nicht verbunden lines=1
 44 203 314 20	lines=1
 44 203 314 20	text=Instanz-URL (https://…) lines=1
 44 259 314 20	lines=1
 44 259 314 20	text=API-Token (optional) lines=1
 32 316 207 18	text=Privaten / LAN-Host zulassen lines=1
 160 373 83 20	text=Verbinden lines=1
-160 373 81 20	text=Verbinden lines=1
-160 373 81 20	text=Verbinden lines=1
 32 423 338 46	text=Gib die URL deiner Nightscout-Instanz und, falls erforderlich, einen API-Token ein. Sie werden verschlüsselt auf deinem Server gespeichert, nie auf diesem Telefon. lines=3
 157 74 87 20	text=Nightscout lines=1
 # koreanLight
@@ -84,7 +76,5 @@
 44 268 314 25	text=API 토큰 (선택) lines=1
 32 328 140 22	text=사설/LAN 호스트 허용 lines=1
 185 384 32 25	text=연결 lines=1
-185 384 31 25	text=연결 lines=1
-185 384 31 25	text=연결 lines=1
 32 437 338 50	text=Nightscout 인스턴스 URL과, 필요하다면 API 토큰을 입력하세요. 이 정보는 서버에 암호화되어 저장되며 이 휴대전화에는 저장되지 않아요. lines=3
 157 74 87 20	text=Nightscout lines=1

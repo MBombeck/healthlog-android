@@ -24,7 +24,6 @@
 32 483 251 18	text=For assistants you connect manually. lines=1
 32 525 338 18	text=No connector tokens. lines=1
 70 572 90 18	text=Create token lines=1
-32 568 90 18	text=Create token lines=1
 32 651 338 18	text=What an assistant can see lines=1
 32 693 338 38	text=Your measurements, labs and medications, read-only unless you explicitly allow more. lines=2
 139 74 123 20	text=MCP connector lines=1
@@ -83,7 +82,6 @@
 32 499 294 18	text=Für Assistenten, die du manuell verbindest. lines=1
 32 541 338 18	text=Keine Connector-Tokens. lines=1
 70 588 107 18	text=Token erstellen lines=1
-32 584 107 18	text=Token erstellen lines=1
 32 667 338 18	text=Was ein Assistent sehen kann lines=1
 32 709 338 58	text=Deine Messwerte, Laborwerte und Medikamente, nur lesend, solange du nicht ausdrücklich mehr erlaubst. lines=3
 137 74 129 20	text=MCP-Connector lines=1
@@ -113,7 +111,6 @@
 32 506 217 22	text=직접 연결하는 어시스턴트용이에요. lines=1
 32 552 338 22	text=커넥터 토큰이 없어요. lines=1
 70 601 73 22	text=토큰 만들기 lines=1
-32 599 73 22	text=토큰 만들기 lines=1
 32 682 338 22	text=어시스턴트가 볼 수 있는 정보 lines=1
 32 729 338 42	text=측정값, 검사 결과, 약 정보예요. 직접 더 허용하지 않는 한 읽기 전용이에요. lines=2
 156 71 89 25	text=MCP 커넥터 lines=1

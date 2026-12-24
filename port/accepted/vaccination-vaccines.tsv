@@ -76,8 +76,6 @@
 150 74 103 20	text=Vaccinations lines=1
 32 165 56 18	text=Vaccine lines=1
 220 165 127 18	text=Choose a vaccine lines=1
-32 165 56 18	text=Vaccine lines=1
-32 165 127 18	text=Choose a vaccine lines=1
 32 232 338 20	lines=1
 32 232 338 20	text=as written on the record lines=1
 32 285 33 18	text=Date lines=1
@@ -336,8 +334,6 @@
 158 74 86 20	text=Impfungen lines=1
 32 165 64 18	text=Impfstoff lines=1
 226 165 121 18	text=Impfstoff wählen lines=1
-32 165 64 18	text=Impfstoff lines=1
-32 165 121 18	text=Impfstoff wählen lines=1
 32 232 338 20	lines=1
 32 232 338 20	text=wie im Impfpass angegeben lines=1
 32 285 46 18	text=Datum lines=1
@@ -467,8 +463,6 @@
 169 71 63 25	text=예방접종 lines=1
 32 163 28 22	text=백신 lines=1
 288 163 59 22	text=백신 선택 lines=1
-32 163 28 22	text=백신 lines=1
-32 163 59 22	text=백신 선택 lines=1
 32 232 338 25	lines=1
 32 232 338 25	text=기록에 적힌 그대로 lines=1
 32 284 28 22	text=날짜 lines=1

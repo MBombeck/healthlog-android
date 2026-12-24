@@ -111,39 +111,12 @@
 0 2265 338 44	id=size.deleteRow role=other
 0 2265 338 44	role=button label=Löschen actionable=True
 144 14 83 20	text=Verbinden lines=1
-144 14 81 20	text=Verbinden lines=1
-144 14 81 20	text=Verbinden lines=1
 114 62 172 20	text=Jetzt synchronisieren lines=1
-85 62 172 20	text=Jetzt synchronisieren lines=1
-85 62 169 20	text=Jetzt synchronisieren lines=1
-85 62 169 20	text=Jetzt synchronisieren lines=1
 16 100 338 42	text=Verbindung trennen und alle Daten auf diesem Gerät löschen lines=2
-16 96 338 20	text=Verbindung trennen und alle Daten auf diesem Gerät löschen lines=1
-16 96 338 16	text=Verbindung trennen und alle Daten auf diesem Gerät löschen lines=1
 46 160 88 20	text=Abbrechen lines=1
-46 160 87 20	text=Abbrechen lines=1
-46 160 87 20	text=Abbrechen lines=1
 249 160 61 20	text=Sichern lines=1
-249 160 60 20	text=Sichern lines=1
-249 160 60 20	text=Sichern lines=1
-0 146 61 20	text=Sichern lines=1
-0 146 60 20	text=Sichern lines=1
-0 146 60 20	text=Sichern lines=1
-0 146 88 20	text=Abbrechen lines=1
-0 146 87 20	text=Abbrechen lines=1
-0 146 87 20	text=Abbrechen lines=1
 31 208 309 20	text=Verbindung trennen und Daten löschen lines=1
-31 208 306 20	text=Verbindung trennen und Daten löschen lines=1
-31 208 306 20	text=Verbindung trennen und Daten löschen lines=1
 141 264 88 20	text=Abbrechen lines=1
-141 264 87 20	text=Abbrechen lines=1
-141 264 87 20	text=Abbrechen lines=1
-0 194 88 20	text=Abbrechen lines=1
-0 194 87 20	text=Abbrechen lines=1
-0 194 87 20	text=Abbrechen lines=1
-0 194 149 20	text=Verbindung trennen und Daten löschen lines=1
-0 194 149 16	text=Verbindung trennen und Daten löschen lines=1
-0 194 149 64	text=Verbindung trennen und Daten löschen lines=3
 0 311 82 18	text=Magnesium lines=1
 0 347 82 18	text=Magnesium lines=1
 0 367 107 14	text=Heute, Ziel 350 mg lines=1
@@ -178,7 +151,6 @@
 38 804 43 14	text=Version lines=1
 294 792 44 18	text=1.50.2 lines=1
 38 836 155 18	text=Datenschutzerklärung lines=1
-0 832 155 18	text=Datenschutzerklärung lines=1
 32 867 306 38	text=Die Erinnerung kommt zur geplanten Zeit und bleibt, bis du sie beantwortest. lines=2
 0 905 19 18	text=64 lines=1
 19 905 34 18	text= bpm lines=1

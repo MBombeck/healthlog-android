@@ -18,8 +18,6 @@
 271 244 70 20	text=12 weeks lines=1
 32 319 338 18	text=Customize lines=1
 32 370 110 18	text=Dashboard tiles lines=1
-32 370 110 18	text=Dashboard tiles lines=1
-32 430 118 18	text=Insights sections lines=1
 32 430 118 18	text=Insights sections lines=1
 152 74 97 20	text=Appearance lines=1
 # germanLargestFont
@@ -64,8 +62,6 @@
 258 244 84 20	text=12 Wochen lines=1
 32 319 338 18	text=Anpassen lines=1
 32 370 140 18	text=Dashboard-Kacheln lines=1
-32 370 140 18	text=Dashboard-Kacheln lines=1
-32 430 124 18	text=Insights-Bereiche lines=1
 32 430 124 18	text=Insights-Bereiche lines=1
 161 74 80 20	text=Aussehen lines=1
 # koreanLight
@@ -88,7 +84,5 @@
 309 252 32 25	text=12주 lines=1
 32 332 338 22	text=사용자화 lines=1
 32 386 87 22	text=대시보드 타일 lines=1
-32 386 87 22	text=대시보드 타일 lines=1
-32 446 87 22	text=Insights 섹션 lines=1
 32 446 87 22	text=Insights 섹션 lines=1
 167 71 67 25	text=화면 구성 lines=1

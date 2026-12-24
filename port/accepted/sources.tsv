@@ -27,7 +27,6 @@
 32 427 20 18	text=3. lines=1
 94 427 276 18	text=Manual lines=1
 70 471 69 18	text=Edit order lines=1
-32 467 69 18	text=Edit order lines=1
 142 74 119 20	text=Source priority lines=1
 # germanLargestFont
 32 144 204 32	role=staticText label=Quellen-Priorität heading=True
@@ -88,7 +87,6 @@
 32 427 20 18	text=3. lines=1
 94 427 276 18	text=Manuell lines=1
 70 471 164 18	text=Reihenfolge bearbeiten lines=1
-32 467 164 18	text=Reihenfolge bearbeiten lines=1
 135 74 132 20	text=Quellen-Priorität lines=1
 # koreanLight
 32 144 338 22	role=staticText label=소스 우선순위 heading=True
@@ -119,5 +117,4 @@
 32 446 20 18	text=3. lines=1
 94 444 276 22	text=직접 입력 lines=1
 70 489 59 22	text=순서 편집 lines=1
-32 487 59 22	text=순서 편집 lines=1
 152 71 98 25	text=소스 우선순위 lines=1

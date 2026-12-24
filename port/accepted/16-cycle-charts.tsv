@@ -96,14 +96,10 @@
 170 149 27 33	text=in lines=1
 204 149 28 33	text=17 lines=1
 167 182 68 33	text=days lines=1
-149 149 0 0	text=a a
-149 149 0 0	text=aa
 149 219 104 18	text=Cycle day 12
 157 219 39 18	text=Cycle lines=1
 200 219 25 18	text=day lines=1
 230 219 15 18	text=12 lines=1
-149 219 0 0	text=a a
-149 219 0 0	text=aa
 16 397 370 20	text=Prediction lines=1
 32 441 83 18	text=Next period lines=1
 246 441 124 18	text=Dec 15 to Dec 19 lines=1
@@ -310,13 +306,9 @@
 160 -539 35 44	text=in lines=1
 205 -539 37 44	text=17 lines=1
 149 -494 104 40	text=Tagen lines=1
-149 -539 0 0	text=a a
-149 -539 0 0	text=aa
 149 -446 104 65	text=Zyklustag 12
 149 -446 103 29	text=Zyklustag lines=1
 189 -413 25 32	text=12 lines=1
-149 -446 0 0	text=a a
-149 -446 0 0	text=aa
 16 -256 370 35	text=Vorhersage lines=1
 32 -197 197 32	text=Nächste Periode lines=1
 32 -163 251 32	text=15. Dez. bis 19. Dez. lines=1
@@ -523,13 +515,9 @@
 170 133 27 33	text=in lines=1
 204 133 28 33	text=17 lines=1
 157 166 88 33	text=Tagen lines=1
-149 133 0 0	text=a a
-149 133 0 0	text=aa
 149 203 104 18	text=Zyklustag 12
 158 203 67 18	text=Zyklustag lines=1
 229 203 15 18	text=12 lines=1
-149 203 0 0	text=a a
-149 203 0 0	text=aa
 16 381 370 20	text=Vorhersage lines=1
 32 425 117 18	text=Nächste Periode lines=1
 221 425 149 18	text=15. Dez. bis 19. Dez. lines=1
@@ -736,13 +724,9 @@
 149 111 104 41	text=17일 후
 157 111 55 41	text=17일 lines=1
 219 111 26 41	text=후 lines=1
-149 111 0 0	text=a a
-149 111 0 0	text=aa
 149 156 104 22	text=주기 12일째
 164 156 28 22	text=주기 lines=1
 196 156 43 22	text=12일째 lines=1
-149 156 0 0	text=a a
-149 156 0 0	text=aa
 16 349 370 25	text=예측 lines=1
 32 397 59 22	text=다음 생리 lines=1
 221 397 149 22	text=12월 15일~12월 19일 lines=1

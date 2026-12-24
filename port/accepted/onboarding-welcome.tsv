@@ -17,9 +17,6 @@
 58 617 152 18	text=Your data stays yours lines=1
 58 637 297 14	text=On your own server, never on someone else's cloud. lines=1
 133 792 104 24	text=Get started lines=1
-133 792 104 24	text=Get started lines=1
-133 792 104 24	text=Get started lines=1
-133 792 104 24	text=Get started lines=1
 # germanLargestFont
 20 130 362 4	id=onboarding.progress role=other label=Willkommen value=Schritt 1 von 7
 27 278 349 100	role=staticText label=Deine Gesundheit.\nDein Tempo.
@@ -38,11 +35,6 @@
 79 1026 303 61	text=Erinnerungen, Heatmap, Zielbereiche. lines=2
 79 1098 289 32	text=Deine Daten gehören dir lines=1
 79 1133 303 61	text=Auf deinem eigenen Server, nie auf einer fremden Cloud. lines=2
-107 784 139 41	text=Loslegen lines=1
-107 784 139 41	text=Loslegen lines=1
-107 784 139 41	text=Loslegen
-107 784 0 0	text=a a
-107 784 0 0	text=aa
 107 784 139 41	text=Loslegen lines=1
 # germanLight
 20 130 362 4	id=onboarding.progress role=other label=Willkommen value=Schritt 1 von 7
@@ -63,9 +55,6 @@
 58 633 171 18	text=Deine Daten gehören dir lines=1
 58 653 321 14	text=Auf deinem eigenen Server, nie auf einer fremden Cloud. lines=1
 143 792 84 24	text=Loslegen lines=1
-143 792 84 24	text=Loslegen lines=1
-143 792 84 24	text=Loslegen lines=1
-143 792 84 24	text=Loslegen lines=1
 # koreanLight
 20 130 362 4	id=onboarding.progress role=other label=환영 value=7단계 중 1단계
 129 278 144 91	role=staticText label=나의 건강.\n나의 속도.
@@ -84,7 +73,4 @@
 58 578 122 18	text=알림, 히트맵, 목표 범위. lines=1
 58 608 109 22	text=내 데이터는 내 것 lines=1
 58 632 211 18	text=다른 누군가의 클라우드가 아닌 내 서버에. lines=1
-148 789 75 30	text=시작하기 lines=1
-148 789 75 30	text=시작하기 lines=1
-148 789 75 30	text=시작하기 lines=1
 148 789 75 30	text=시작하기 lines=1

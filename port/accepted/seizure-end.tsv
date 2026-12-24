@@ -52,9 +52,6 @@
 32 662 83 14	text=7.5 mg, Buccal lines=1
 47 695 131 14	text=Effect: Seizure stopped lines=1
 147 750 134 20	text=Add rescue dose lines=1
-121 750 134 20	text=Add rescue dose lines=1
-121 750 131 20	text=Add rescue dose lines=1
-121 750 131 20	text=Add rescue dose lines=1
 32 796 338 30	text=The dose is also recorded on the medication. As-needed medication does not count towards adherence. lines=2
 172 74 59 20	text=Starren lines=1
 # germanLargestFont
@@ -113,10 +110,6 @@
 48 801 306 69	text=Notfalldosis hinzufügen
 124 801 155 35	text=Notfalldosis lines=1
 127 835 148 35	text=hinzufügen lines=1
-48 801 0 0	text=a a
-48 801 0 0	text=aa
-48 797 267 35	text=Notfalldosis hinzufügen lines=1
-48 797 306 35	text=Notfalldosis hinzufügen lines=1
 32 886 338 125	text=Die Dosis wird auch beim Medikament erfasst. Bedarfsmedikation zählt nicht zur Therapietreue. lines=4
 172 74 59 20	text=Starren lines=1
 # germanLight
@@ -173,9 +166,6 @@
 32 682 82 14	text=7,5 mg, Bukkal lines=1
 47 715 136 14	text=Wirkung: Anfall beendet lines=1
 120 770 188 20	text=Notfalldosis hinzufügen lines=1
-94 770 188 20	text=Notfalldosis hinzufügen lines=1
-94 770 186 20	text=Notfalldosis hinzufügen lines=1
-94 770 186 20	text=Notfalldosis hinzufügen lines=1
 32 816 338 30	text=Die Dosis wird auch beim Medikament erfasst. Bedarfsmedikation zählt nicht zur Therapietreue. lines=2
 172 74 59 20	text=Starren lines=1
 # koreanLight
@@ -232,8 +222,5 @@
 32 694 113 18	text=7.5 mg, 볼 점막(협측) lines=1
 47 729 111 18	text=효과: 발작이 멈췄어요 lines=1
 155 783 118 25	text=응급약 투여 추가 lines=1
-129 783 118 25	text=응급약 투여 추가 lines=1
-129 783 116 25	text=응급약 투여 추가 lines=1
-129 783 116 25	text=응급약 투여 추가 lines=1
 32 832 338 34	text=투여 기록은 해당 약에도 남아요. 필요시 약은 복약 순응도에 포함되지 않아요. lines=2
 172 74 59 20	text=Starren lines=1

@@ -21,8 +21,6 @@
 32 232 68 18	text=Blutdruck lines=1
 32 252 80 14	text=Montag, 08:15 lines=1
 176 309 51 20	text=Delete lines=1
-176 309 51 20	text=Delete lines=1
-176 309 51 20	text=Delete lines=1
 16 367 370 15	text=F3 Zeile entfernen lines=1
 84 412 42 18	text=08:00 lines=1
 84 472 42 18	text=20:00 lines=1
@@ -53,10 +51,6 @@
 32 188 102 32	text=Löschen lines=1
 32 242 116 32	text=Blutdruck lines=1
 32 276 147 29	text=Montag, 08:15 lines=1
-145 383 112 35	text=Löschen lines=1
-145 383 112 35	text=Löschen
-145 383 0 0	text=a a
-145 383 0 0	text=aa
 145 383 112 35	text=Löschen lines=1
 16 449 370 30	text=F3 Zeile entfernen lines=1
 84 500 72 32	text=08:00 lines=1
@@ -89,8 +83,6 @@
 32 232 68 18	text=Blutdruck lines=1
 32 252 80 14	text=Montag, 08:15 lines=1
 167 309 68 20	text=Löschen lines=1
-167 309 67 20	text=Löschen lines=1
-167 309 67 20	text=Löschen lines=1
 16 367 370 15	text=F3 Zeile entfernen lines=1
 84 412 42 18	text=08:00 lines=1
 84 472 42 18	text=20:00 lines=1
@@ -122,8 +114,6 @@
 32 232 68 18	text=Blutdruck lines=1
 32 252 80 14	text=Montag, 08:15 lines=1
 185 307 32 25	text=삭제 lines=1
-185 307 31 25	text=삭제 lines=1
-185 307 31 25	text=삭제 lines=1
 16 367 370 15	text=F3 Zeile entfernen lines=1
 84 412 42 18	text=08:00 lines=1
 84 472 42 18	text=20:00 lines=1

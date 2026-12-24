@@ -96,14 +96,10 @@
 170 264 27 33	text=in lines=1
 204 264 28 33	text=17 lines=1
 167 297 68 33	text=days lines=1
-149 264 0 0	text=a a
-149 264 0 0	text=aa
 149 334 104 18	text=Cycle day 12
 157 334 39 18	text=Cycle lines=1
 200 334 25 18	text=day lines=1
 230 334 15 18	text=12 lines=1
-149 334 0 0	text=a a
-149 334 0 0	text=aa
 16 496 370 14	text=As of today, 10:40 AM lines=1
 16 518 370 14	text=Calculated offline on this device. lines=1
 16 557 370 20	text=Prediction lines=1
@@ -308,13 +304,9 @@
 160 229 35 44	text=in lines=1
 205 229 37 44	text=17 lines=1
 149 274 104 40	text=Tagen lines=1
-149 229 0 0	text=a a
-149 229 0 0	text=aa
 149 322 104 65	text=Zyklustag 12
 149 322 103 29	text=Zyklustag lines=1
 189 355 25 32	text=12 lines=1
-149 322 0 0	text=a a
-149 322 0 0	text=aa
 16 496 370 29	text=Stand: heute, 10:40 lines=1
 16 533 370 29	text=Offline auf diesem Gerät berechnet. lines=1
 16 585 370 35	text=Vorhersage lines=1
@@ -519,13 +511,9 @@
 170 264 27 33	text=in lines=1
 204 264 28 33	text=17 lines=1
 157 297 88 33	text=Tagen lines=1
-149 264 0 0	text=a a
-149 264 0 0	text=aa
 149 334 104 18	text=Zyklustag 12
 158 334 67 18	text=Zyklustag lines=1
 229 334 15 18	text=12 lines=1
-149 334 0 0	text=a a
-149 334 0 0	text=aa
 16 496 370 14	text=Stand: heute, 10:40 lines=1
 16 518 370 14	text=Offline auf diesem Gerät berechnet. lines=1
 16 557 370 20	text=Vorhersage lines=1
@@ -730,13 +718,9 @@
 149 274 104 41	text=17일 후
 157 274 55 41	text=17일 lines=1
 219 274 26 41	text=후 lines=1
-149 274 0 0	text=a a
-149 274 0 0	text=aa
 149 320 104 22	text=주기 12일째
 164 320 28 22	text=주기 lines=1
 196 320 43 22	text=12일째 lines=1
-149 320 0 0	text=a a
-149 320 0 0	text=aa
 16 496 370 18	text=오늘, 오전 10:40 기준 lines=1
 16 522 370 18	text=이 기기에서 오프라인으로 계산했어요. lines=1
 16 564 370 25	text=예측 lines=1

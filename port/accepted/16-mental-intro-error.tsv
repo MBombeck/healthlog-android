@@ -7,9 +7,6 @@
 148 187 105 20	text=Couldn’t load lines=1
 32 215 338 38	text=Something went wrong while loading. Check your connection and try again. lines=2
 177 279 74 20	text=Try again lines=1
-151 279 74 20	text=Try again lines=1
-151 279 73 20	text=Try again lines=1
-151 279 73 20	text=Try again lines=1
 143 74 116 20	text=PHQ-9 (mood) lines=1
 # germanLargestFont
 79 187 245 35	role=staticText label=Konnte nicht laden heading=True
@@ -20,12 +17,6 @@
 79 187 245 35	text=Konnte nicht laden lines=1
 32 230 338 140	text=Beim Laden ist etwas schiefgelaufen. Prüfe deine Verbindung und versuche es erneut. lines=4
 105 389 231 35	text=Erneut versuchen lines=1
-66 388 231 35	text=Erneut versuchen lines=1
-66 388 232 35	text=Erneut versuchen
-66 388 0 0	text=a a
-66 388 0 0	text=aa
-66 388 87 35	text=Erneut lines=1
-66 388 138 35	text=versuchen lines=1
 126 74 150 20	text=PHQ-9 (Stimmung) lines=1
 # germanLight
 127 187 147 20	role=staticText label=Konnte nicht laden heading=True
@@ -36,9 +27,6 @@
 127 187 147 20	text=Konnte nicht laden lines=1
 32 215 338 38	text=Beim Laden ist etwas schiefgelaufen. Prüfe deine Verbindung und versuche es erneut. lines=2
 144 279 140 20	text=Erneut versuchen lines=1
-118 279 140 20	text=Erneut versuchen lines=1
-118 279 138 20	text=Erneut versuchen lines=1
-118 279 138 20	text=Erneut versuchen lines=1
 126 74 150 20	text=PHQ-9 (Stimmung) lines=1
 # koreanLight
 152 187 98 25	role=staticText label=불러오지 못함 heading=True
@@ -49,7 +37,4 @@
 152 187 98 25	text=불러오지 못함 lines=1
 32 220 338 42	text=불러오는 중에 문제가 발생했어요. 연결을 확인하고 다시 시도해 주세요. lines=2
 181 286 67 25	text=다시 시도 lines=1
-155 286 67 25	text=다시 시도 lines=1
-155 286 66 25	text=다시 시도 lines=1
-155 286 66 25	text=다시 시도 lines=1
 150 71 102 25	text=PHQ-9 (기분) lines=1

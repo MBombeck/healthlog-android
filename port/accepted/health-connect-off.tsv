@@ -13,11 +13,7 @@
 32 101 338 30	text=Your server opens. Tap “Connect Android device” there, then the link to the app. lines=2
 32 143 338 30	text=If Android asks, open the link with HealthLog. Then remove HealthLog Sync, so nothing is sent twice. lines=2
 109 200 213 20	text=Connect to Health Connect lines=1
-80 200 213 20	text=Connect to Health Connect lines=1
-80 200 211 20	text=Connect to Health Connect lines=1
-80 200 211 20	text=Connect to Health Connect lines=1
 32 282 338 18	text=Transparency & diagnostics lines=1
-32 337 206 18	text=Show Health Connect access lines=1
 32 337 206 18	text=Show Health Connect access lines=1
 # germanLargestFont
 32 28 191 32	role=staticText label=Health Connect heading=True
@@ -38,10 +34,6 @@
 123 447 86 35	text=Health lines=1
 216 447 112 35	text=Connect lines=1
 135 482 131 35	text=verbinden lines=1
-48 447 0 0	text=a a
-48 447 0 0	text=aa
-48 443 262 35	text=Mit Health Connect verbinden lines=1
-48 443 306 35	text=Mit Health Connect verbinden lines=1
 32 569 297 32	text=Transparenz & Diagnose lines=1
 32 625 301 68	text=Health-Connect-Zugriff anzeigen lines=2
 # germanLight
@@ -59,11 +51,7 @@
 32 101 338 30	text=Dein Server öffnet sich. Tippe dort auf „Android-Gerät verbinden“ und dann auf den Link zur App. lines=2
 32 143 338 46	text=Fragt Android nach, öffne den Link mit HealthLog. Entferne danach HealthLog Sync, damit nichts doppelt gesendet wird. lines=3
 98 216 236 20	text=Mit Health Connect verbinden lines=1
-68 216 236 20	text=Mit Health Connect verbinden lines=1
-68 216 234 20	text=Mit Health Connect verbinden lines=1
-68 216 234 20	text=Mit Health Connect verbinden lines=1
 32 298 338 18	text=Transparenz & Diagnose lines=1
-32 353 234 18	text=Health-Connect-Zugriff anzeigen lines=1
 32 353 234 18	text=Health-Connect-Zugriff anzeigen lines=1
 # koreanLight
 32 31 229 18	role=staticText label=Health Connect heading=True
@@ -80,9 +68,5 @@
 32 108 338 34	text=서버 페이지가 열려요. “Android 기기 연결”을 누른 다음 앱 링크를 눌러 주세요. lines=2
 32 154 338 34	text=Android가 물으면 HealthLog로 링크를 열어 주세요. 그런 다음 중복 전송을 막기 위해 HealthLog Sync를 삭제해 주세요. lines=2
 129 212 174 25	text=Health Connect에 연결 lines=1
-100 212 174 25	text=Health Connect에 연결 lines=1
-100 212 172 25	text=Health Connect에 연결 lines=1
-100 212 172 25	text=Health Connect에 연결 lines=1
 32 296 338 22	text=투명성 및 진단 lines=1
-32 354 204 22	text=Health Connect 접근 권한 보기 lines=1
 32 354 204 22	text=Health Connect 접근 권한 보기 lines=1

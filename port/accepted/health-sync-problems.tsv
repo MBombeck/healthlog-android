@@ -15,20 +15,12 @@
 32 576 338 38	role=staticText label=This app is too old for your server. Please update it.
 64 28 306 38	text=This phone is no longer connected to your server. lines=2
 95 88 213 20	text=Connect to Health Connect lines=1
-95 88 211 20	text=Connect to Health Connect lines=1
-95 88 211 20	text=Connect to Health Connect lines=1
 64 170 306 38	text=HealthLog may no longer read Health Connect. lines=2
 95 230 213 20	text=Connect to Health Connect lines=1
-95 230 211 20	text=Connect to Health Connect lines=1
-95 230 211 20	text=Connect to Health Connect lines=1
 64 312 306 38	text=HealthLog may read Health Connect only while the app is open. lines=2
 95 372 213 20	text=Connect to Health Connect lines=1
-95 372 211 20	text=Connect to Health Connect lines=1
-95 372 211 20	text=Connect to Health Connect lines=1
 64 454 251 18	text=Health Connect is missing or too old. lines=1
 95 494 213 20	text=Connect to Health Connect lines=1
-95 494 211 20	text=Connect to Health Connect lines=1
-95 494 211 20	text=Connect to Health Connect lines=1
 64 576 306 38	text=This app is too old for your server. Please update it. lines=2
 # germanLargestFont
 16 12 370 222	id=home.healthSync.problem role=other
@@ -51,36 +43,24 @@
 123 144 86 35	text=Health lines=1
 216 144 112 35	text=Connect lines=1
 135 179 131 35	text=verbinden lines=1
-48 144 0 0	text=a a
-48 144 0 0	text=aa
-48 140 306 35	text=Mit Health Connect verbinden lines=1
 64 266 306 68	text=HealthLog darf Health Connect nicht mehr lesen. lines=2
 48 346 306 69	text=Mit Health Connect verbinden
 73 346 43 35	text=Mit lines=1
 123 346 86 35	text=Health lines=1
 216 346 112 35	text=Connect lines=1
 135 381 131 35	text=verbinden lines=1
-48 346 0 0	text=a a
-48 346 0 0	text=aa
-48 342 306 35	text=Mit Health Connect verbinden lines=1
 64 467 306 104	text=HealthLog darf Health Connect nur lesen, solange die App offen ist. lines=3
 48 584 306 69	text=Mit Health Connect verbinden
 73 584 43 35	text=Mit lines=1
 123 584 86 35	text=Health lines=1
 216 584 112 35	text=Connect lines=1
 135 618 131 35	text=verbinden lines=1
-48 584 0 0	text=a a
-48 584 0 0	text=aa
-48 580 306 35	text=Mit Health Connect verbinden lines=1
 64 705 306 68	text=Health Connect fehlt oder ist zu alt. lines=2
 48 785 306 69	text=Mit Health Connect verbinden
 73 785 43 35	text=Mit lines=1
 123 785 86 35	text=Health lines=1
 216 785 112 35	text=Connect lines=1
 135 820 131 35	text=verbinden lines=1
-48 785 0 0	text=a a
-48 785 0 0	text=aa
-48 781 306 35	text=Mit Health Connect verbinden lines=1
 64 907 306 104	text=Diese App ist zu alt für deinen Server. Bitte aktualisiere sie. lines=3
 # germanLight
 16 12 370 126	id=home.healthSync.problem role=other
@@ -99,20 +79,12 @@
 32 576 338 38	role=staticText label=Diese App ist zu alt für deinen Server. Bitte aktualisiere sie.
 64 28 306 38	text=Dieses Telefon ist nicht mehr mit deinem Server verbunden. lines=2
 83 88 236 20	text=Mit Health Connect verbinden lines=1
-83 88 234 20	text=Mit Health Connect verbinden lines=1
-83 88 234 20	text=Mit Health Connect verbinden lines=1
 64 170 306 38	text=HealthLog darf Health Connect nicht mehr lesen. lines=2
 83 230 236 20	text=Mit Health Connect verbinden lines=1
-83 230 234 20	text=Mit Health Connect verbinden lines=1
-83 230 234 20	text=Mit Health Connect verbinden lines=1
 64 312 306 38	text=HealthLog darf Health Connect nur lesen, solange die App offen ist. lines=2
 83 372 236 20	text=Mit Health Connect verbinden lines=1
-83 372 234 20	text=Mit Health Connect verbinden lines=1
-83 372 234 20	text=Mit Health Connect verbinden lines=1
 64 454 241 18	text=Health Connect fehlt oder ist zu alt. lines=1
 83 494 236 20	text=Mit Health Connect verbinden lines=1
-83 494 234 20	text=Mit Health Connect verbinden lines=1
-83 494 234 20	text=Mit Health Connect verbinden lines=1
 64 576 306 38	text=Diese App ist zu alt für deinen Server. Bitte aktualisiere sie. lines=2
 # koreanLight
 16 12 370 110	id=home.healthSync.problem role=other
@@ -131,18 +103,10 @@
 32 592 338 42	role=staticText label=이 앱은 서버에 비해 너무 오래된 버전이에요. 업데이트해 주세요.
 64 28 305 22	text=이 휴대폰이 더 이상 서버에 연결되어 있지 않아요. lines=1
 114 70 174 25	text=Health Connect에 연결 lines=1
-114 70 172 25	text=Health Connect에 연결 lines=1
-114 70 172 25	text=Health Connect에 연결 lines=1
 64 154 306 42	text=HealthLog가 더 이상 Health Connect를 읽을 수 없어요. lines=2
 114 216 174 25	text=Health Connect에 연결 lines=1
-114 216 172 25	text=Health Connect에 연결 lines=1
-114 216 172 25	text=Health Connect에 연결 lines=1
 64 300 306 42	text=HealthLog는 앱이 열려 있을 때만 Health Connect를 읽을 수 있어요. lines=2
 114 362 174 25	text=Health Connect에 연결 lines=1
-114 362 172 25	text=Health Connect에 연결 lines=1
-114 362 172 25	text=Health Connect에 연결 lines=1
 64 446 306 42	text=Health Connect가 없거나 너무 오래된 버전이에요. lines=2
 114 508 174 25	text=Health Connect에 연결 lines=1
-114 508 172 25	text=Health Connect에 연결 lines=1
-114 508 172 25	text=Health Connect에 연결 lines=1
 64 592 306 42	text=이 앱은 서버에 비해 너무 오래된 버전이에요. 업데이트해 주세요. lines=2

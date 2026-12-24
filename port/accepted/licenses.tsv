@@ -35,8 +35,6 @@
 32 182 338 38	text=HealthLog is licensed under the PolyForm Noncommercial License 1.0.0. lines=2
 32 224 291 15	text=Required Notice: Copyright (c) 2026 MBombeck lines=1
 32 269 99 18	text=License terms lines=1
-32 269 99 18	text=License terms lines=1
-32 329 89 18	text=Source code lines=1
 32 329 89 18	text=Source code lines=1
 32 400 338 18	text=Open-source packages lines=1
 32 443 123 18	text=AndroidX Activity lines=1
@@ -205,8 +203,6 @@
 32 182 338 38	text=HealthLog steht unter der PolyForm Noncommercial License 1.0.0. lines=2
 32 224 291 15	text=Required Notice: Copyright (c) 2026 MBombeck lines=1
 32 269 138 18	text=Lizenzbedingungen lines=1
-32 269 138 18	text=Lizenzbedingungen lines=1
-32 329 71 18	text=Quellcode lines=1
 32 329 71 18	text=Quellcode lines=1
 32 400 338 18	text=Open-Source-Pakete lines=1
 32 443 123 18	text=AndroidX Activity lines=1
@@ -291,8 +287,6 @@
 32 182 338 42	text=HealthLog는 PolyForm Noncommercial License 1.0.0에 따라 배포됩니다. lines=2
 32 228 291 15	text=Required Notice: Copyright (c) 2026 MBombeck lines=1
 32 271 87 22	text=라이선스 조항 lines=1
-32 271 87 22	text=라이선스 조항 lines=1
-32 331 59 22	text=소스 코드 lines=1
 32 331 59 22	text=소스 코드 lines=1
 32 404 338 22	text=오픈 소스 패키지 lines=1
 32 451 123 18	text=AndroidX Activity lines=1

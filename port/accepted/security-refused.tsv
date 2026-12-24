@@ -8,16 +8,11 @@
 167 74 67 20	role=staticText label=Security heading=True
 16 62 44 44	id=BackButton role=button label=Back actionable=True
 32 149 127 18	text=Change password lines=1
-32 149 127 18	text=Change password lines=1
 32 209 66 18	text=Passkeys lines=1
-32 209 66 18	text=Passkeys lines=1
-32 269 110 18	text=Active sessions lines=1
 32 269 110 18	text=Active sessions lines=1
 32 340 338 18	text=Two-factor authentication lines=1
 32 382 338 18	text=refused lines=1
 164 430 74 20	text=Try again lines=1
-164 430 73 20	text=Try again lines=1
-164 430 73 20	text=Try again lines=1
 167 74 67 20	text=Security lines=1
 # germanLargestFont
 32 136 338 44	id=settings.security.changePasswordRow role=button label=Passwort ändern actionable=True
@@ -34,11 +29,6 @@
 32 340 338 68	text=Zwei-Faktor-Authentifizierung lines=2
 32 433 338 32	text=refused lines=1
 85 488 231 35	text=Erneut versuchen lines=1
-85 488 232 35	text=Erneut versuchen
-85 488 0 0	text=a a
-85 488 0 0	text=aa
-85 488 87 35	text=Erneut lines=1
-85 488 138 35	text=versuchen lines=1
 160 74 81 20	text=Sicherheit lines=1
 # germanLight
 32 136 338 44	id=settings.security.changePasswordRow role=button label=Passwort ändern actionable=True
@@ -50,16 +40,11 @@
 160 74 81 20	role=staticText label=Sicherheit heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 32 149 119 18	text=Passwort ändern lines=1
-32 149 119 18	text=Passwort ändern lines=1
 32 209 66 18	text=Passkeys lines=1
-32 209 66 18	text=Passkeys lines=1
-32 269 119 18	text=Aktive Sitzungen lines=1
 32 269 119 18	text=Aktive Sitzungen lines=1
 32 340 338 18	text=Zwei-Faktor-Authentifizierung lines=1
 32 382 338 18	text=refused lines=1
 131 430 140 20	text=Erneut versuchen lines=1
-131 430 138 20	text=Erneut versuchen lines=1
-131 430 138 20	text=Erneut versuchen lines=1
 160 74 81 20	text=Sicherheit lines=1
 # koreanLight
 32 136 338 44	id=settings.security.changePasswordRow role=button label=비밀번호 변경 actionable=True
@@ -71,14 +56,9 @@
 185 71 32 25	role=staticText label=보안 heading=True
 16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
 32 147 87 22	text=비밀번호 변경 lines=1
-32 147 87 22	text=비밀번호 변경 lines=1
 32 207 42 22	text=패스키 lines=1
-32 207 42 22	text=패스키 lines=1
-32 267 59 22	text=활성 세션 lines=1
 32 267 59 22	text=활성 세션 lines=1
 32 340 338 22	text=2단계 인증 lines=1
 32 386 338 18	text=refused lines=1
 168 432 67 25	text=다시 시도 lines=1
-168 432 66 25	text=다시 시도 lines=1
-168 432 66 25	text=다시 시도 lines=1
 185 71 32 25	text=보안 lines=1

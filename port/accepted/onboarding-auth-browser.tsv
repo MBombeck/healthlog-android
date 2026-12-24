@@ -10,15 +10,9 @@
 20 86 88 33	text=Sign in lines=1
 20 127 263 20	text=Sign in to your HealthLog account. lines=1
 114 180 202 24	text=Sign in via your server lines=1
-86 180 202 24	text=Sign in via your server lines=1
-86 180 202 24	text=Sign in via your server lines=1
-86 180 202 24	text=Sign in via your server lines=1
 20 226 362 30	text=Opens the sign-in page in a secure browser, where passkeys and password managers work. lines=2
 52 277 299 18	text=Sign in with a password in the app instead lines=1
 131 338 171 20	text=Create a new account lines=1
-100 337 171 20	text=Create a new account lines=1
-100 337 170 20	text=Create a new account lines=1
-100 337 170 20	text=Create a new account lines=1
 132 384 137 14	text=Change server address lines=1
 154 414 83 14	text=Privacy policy lines=1
 # germanLargestFont
@@ -37,20 +31,9 @@
 136 231 104 41	text=deinen lines=1
 247 231 101 41	text=Server lines=1
 126 272 151 41	text=anmelden lines=1
-36 231 0 0	text=a a
-36 231 0 0	text=aa
-36 227 288 41	text=Über deinen Server anmelden lines=1
-36 227 330 41	text=Über deinen Server anmelden lines=1
 20 322 362 125	text=Öffnet die Anmeldeseite im sicheren Browser, wo Passkeys und Passwort-Manager funktionieren. lines=4
 20 455 362 68	text=Stattdessen mit Passwort in der App anmelden lines=2
 57 546 288 35	text=Neues Konto erstellen lines=1
-57 546 283 35	text=Neues Konto erstellen lines=1
-57 546 289 35	text=Neues Konto erstellen
-57 546 0 0	text=a a
-57 546 0 0	text=aa
-57 546 84 35	text=Neues lines=1
-57 546 78 35	text=Konto lines=1
-57 546 113 35	text=erstellen lines=1
 81 599 240 29	text=Serveradresse ändern lines=1
 70 644 241 29	text=Datenschutzerklärung lines=1
 # germanLight
@@ -65,15 +48,9 @@
 20 86 132 33	text=Anmelden lines=1
 20 127 333 20	text=Verbinde dich mit deinem HealthLog-Konto. lines=1
 79 180 272 24	text=Über deinen Server anmelden lines=1
-51 180 272 24	text=Über deinen Server anmelden lines=1
-51 180 272 24	text=Über deinen Server anmelden lines=1
-51 180 272 24	text=Über deinen Server anmelden lines=1
 20 226 362 30	text=Öffnet die Anmeldeseite im sicheren Browser, wo Passkeys und Passwort-Manager funktionieren. lines=2
 35 277 333 18	text=Stattdessen mit Passwort in der App anmelden lines=1
 130 338 174 20	text=Neues Konto erstellen lines=1
-99 337 174 20	text=Neues Konto erstellen lines=1
-99 337 173 20	text=Neues Konto erstellen lines=1
-99 337 173 20	text=Neues Konto erstellen lines=1
 135 384 131 14	text=Serveradresse ändern lines=1
 130 414 130 14	text=Datenschutzerklärung lines=1
 # koreanLight
@@ -88,14 +65,8 @@
 20 86 78 41	text=로그인 lines=1
 20 135 247 25	text=HealthLog 계정으로 로그인하세요. lines=1
 124 190 181 30	text=내 서버를 통해 로그인 lines=1
-96 190 181 30	text=내 서버를 통해 로그인 lines=1
-96 190 181 30	text=내 서버를 통해 로그인 lines=1
-96 190 181 30	text=내 서버를 통해 로그인 lines=1
 20 238 362 34	text=패스키와 비밀번호 관리자를 쓸 수 있는 보안 브라우저에서 로그인 페이지를 열어요. lines=2
 106 291 191 22	text=대신 앱에서 비밀번호로 로그인 lines=1
 165 352 102 25	text=새 계정 만들기 lines=1
-134 352 102 25	text=새 계정 만들기 lines=1
-134 352 100 25	text=새 계정 만들기 lines=1
-134 352 100 25	text=새 계정 만들기 lines=1
 164 400 74 18	text=서버 주소 변경 lines=1
 148 434 94 18	text=개인정보 처리방침 lines=1

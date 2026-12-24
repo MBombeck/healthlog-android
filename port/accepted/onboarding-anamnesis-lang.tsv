@@ -20,8 +20,6 @@
 36 576 330 20	text=Penicillin lines=1
 20 629 362 30	text=Sent to your HealthLog server, stored encrypted, and shared with the assistant. lines=2
 159 740 84 24	text=Continue lines=1
-159 740 84 24	text=Continue lines=1
-159 740 84 24	text=Continue lines=1
 183 801 37 18	text=Later lines=1
 # germanLargestFont
 20 145 305 45	role=staticText label=Erzähl uns von dir
@@ -44,10 +42,6 @@
 66 858 300 72	text=Allergien & Unverträglichkeiten lines=2
 36 939 330 35	text=Penicillin lines=1
 20 1005 362 125	text=Wird an deinen HealthLog-Server gesendet, verschlüsselt gespeichert und mit dem Assistenten geteilt. lines=4
-151 732 100 41	text=Weiter lines=1
-151 732 100 41	text=Weiter
-151 732 0 0	text=a a
-151 732 0 0	text=aa
 151 732 100 41	text=Weiter lines=1
 160 794 81 32	text=Später lines=1
 # germanLight
@@ -72,8 +66,6 @@
 36 598 330 20	text=Penicillin lines=1
 20 651 362 30	text=Wird an deinen HealthLog-Server gesendet, verschlüsselt gespeichert und mit dem Assistenten geteilt. lines=2
 171 740 60 24	text=Weiter lines=1
-171 740 60 24	text=Weiter lines=1
-171 740 60 24	text=Weiter lines=1
 178 801 47 18	text=Später lines=1
 # koreanLight
 20 145 253 41	role=staticText label=나에 대해 알려 주세요
@@ -96,7 +88,5 @@
 66 568 134 25	text=알레르기 및 불내성 lines=1
 36 601 330 20	text=Penicillin lines=1
 20 654 354 18	text=HealthLog 서버로 전송되어 암호화 저장되며, 어시스턴트와 공유돼요. lines=1
-182 737 37 30	text=계속 lines=1
-182 737 37 30	text=계속 lines=1
 182 737 37 30	text=계속 lines=1
 180 799 42 22	text=나중에 lines=1

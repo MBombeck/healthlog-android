@@ -9,9 +9,6 @@
 82 657 154 18	text=Medication reminders lines=1
 82 677 165 14	text=Banner at the scheduled time lines=1
 191 754 51 24	text=Allow lines=1
-160 754 51 24	text=Allow lines=1
-160 754 51 24	text=Allow lines=1
-160 754 51 24	text=Allow lines=1
 183 815 37 18	text=Later lines=1
 # germanLargestFont
 20 140 362 90	role=staticText label=Erinnerungen aktivieren
@@ -24,11 +21,6 @@
 95 422 271 68	text=Medikamenten-Erinnerung lines=2
 95 492 271 61	text=Banner zur eingestellten Zeit lines=2
 157 754 135 41	text=Erlauben lines=1
-110 753 135 41	text=Erlauben lines=1
-110 753 135 41	text=Erlauben
-110 753 0 0	text=a a
-110 753 0 0	text=aa
-110 753 135 41	text=Erlauben lines=1
 160 816 81 32	text=Später lines=1
 # germanLight
 28 515 311 33	role=staticText label=Erinnerungen aktivieren
@@ -41,9 +33,6 @@
 82 657 188 18	text=Medikamenten-Erinnerung lines=1
 82 677 161 14	text=Banner zur eingestellten Zeit lines=1
 176 754 82 24	text=Erlauben lines=1
-145 754 82 24	text=Erlauben lines=1
-145 754 82 24	text=Erlauben lines=1
-145 754 82 24	text=Erlauben lines=1
 178 815 47 18	text=Später lines=1
 # koreanLight
 28 515 111 41	role=staticText label=알림 켜기
@@ -56,7 +45,4 @@
 82 648 59 22	text=복약 알림 lines=1
 82 672 171 18	text=예정된 시간에 배너로 알려 드려요 lines=1
 198 751 37 30	text=허용 lines=1
-167 751 37 30	text=허용 lines=1
-167 751 37 30	text=허용 lines=1
-167 751 37 30	text=허용 lines=1
 180 813 42 22	text=나중에 lines=1

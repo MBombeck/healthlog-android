@@ -9,8 +9,6 @@
 64 28 306 38	text=This phone is no longer connected to your server. lines=2
 32 74 338 30	text=Health Connect couldn't be connected. No values were imported. lines=2
 95 126 213 20	text=Connect to Health Connect lines=1
-95 126 211 20	text=Connect to Health Connect lines=1
-95 126 211 20	text=Connect to Health Connect lines=1
 64 208 306 38	text=This phone is no longer connected to your server. lines=2
 106 268 213 20	text=Connect to Health Connect lines=1
 # germanLargestFont
@@ -28,11 +26,7 @@
 123 245 86 35	text=Health lines=1
 216 245 112 35	text=Connect lines=1
 135 280 131 35	text=verbinden lines=1
-48 245 0 0	text=a a
-48 245 0 0	text=aa
-48 241 306 35	text=Mit Health Connect verbinden lines=1
 64 366 306 104	text=Dieses Telefon ist nicht mehr mit deinem Server verbunden. lines=3
-194 496 284 35	text=Mit Health Connect verbinden lines=1
 # germanLight
 16 12 370 164	id=home.healthSync.problem role=other
 32 28 338 38	role=staticText label=Dieses Telefon ist nicht mehr mit deinem Server verbunden.
@@ -44,8 +38,6 @@
 64 28 306 38	text=Dieses Telefon ist nicht mehr mit deinem Server verbunden. lines=2
 32 74 338 30	text=Health Connect konnte nicht verbunden werden. Es wurden keine Werte übernommen. lines=2
 83 126 236 20	text=Mit Health Connect verbinden lines=1
-83 126 234 20	text=Mit Health Connect verbinden lines=1
-83 126 234 20	text=Mit Health Connect verbinden lines=1
 64 208 306 38	text=Dieses Telefon ist nicht mehr mit deinem Server verbunden. lines=2
 94 268 236 20	text=Mit Health Connect verbinden lines=1
 # koreanLight
@@ -59,7 +51,5 @@
 64 28 305 22	text=이 휴대폰이 더 이상 서버에 연결되어 있지 않아요. lines=1
 32 58 302 18	text=Health Connect를 연결하지 못했어요. 가져온 값은 없어요. lines=1
 114 96 174 25	text=Health Connect에 연결 lines=1
-114 96 172 25	text=Health Connect에 연결 lines=1
-114 96 172 25	text=Health Connect에 연결 lines=1
 64 180 305 22	text=이 휴대폰이 더 이상 서버에 연결되어 있지 않아요. lines=1
 125 222 174 25	text=Health Connect에 연결 lines=1

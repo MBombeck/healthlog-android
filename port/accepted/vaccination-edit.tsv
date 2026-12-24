@@ -62,8 +62,6 @@
 169 74 64 20	text=Tetanus lines=1
 32 98 56 18	text=Vaccine lines=1
 289 98 58 18	text=Tetanus lines=1
-32 98 56 18	text=Vaccine lines=1
-32 98 58 18	text=Tetanus lines=1
 32 165 338 20	text=Boostrix lines=1
 32 218 33 18	text=Date lines=1
 258 217 100 20	text=Sep 14, 2026 lines=1
@@ -228,8 +226,6 @@
 91 74 220 20	text=Tetanus (Wundstarrkrampf) lines=1
 32 98 64 18	text=Impfstoff lines=1
 148 98 199 18	text=Tetanus (Wundstarrkrampf) lines=1
-32 98 64 18	text=Impfstoff lines=1
-32 98 199 18	text=Tetanus (Wundstarrkrampf) lines=1
 32 165 338 20	text=Boostrix lines=1
 32 218 46 18	text=Datum lines=1
 248 217 110 20	text=14. Sept. 2026 lines=1
@@ -312,8 +308,6 @@
 177 71 47 25	text=파상풍 lines=1
 32 93 28 22	text=백신 lines=1
 305 93 42 22	text=파상풍 lines=1
-32 93 28 22	text=백신 lines=1
-32 93 42 22	text=파상풍 lines=1
 32 163 338 20	text=Boostrix lines=1
 32 213 28 22	text=날짜 lines=1
 235 211 123 25	text=2026년 9월 14일 lines=1

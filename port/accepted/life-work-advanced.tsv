@@ -79,8 +79,6 @@
 32 548 220 18	text=Valid since lines=1
 264 548 106 18	text=March 1, 2026 lines=1
 150 604 101 20	text=Save section lines=1
-150 604 100 20	text=Save section lines=1
-150 604 100 20	text=Save section lines=1
 155 675 73 18	text=Advanced lines=1
 32 743 204 18	text=Share this section with the AI lines=1
 32 811 193 18	text=Share shift work with the AI lines=1
@@ -177,11 +175,6 @@
 32 418 90 32	text=Gilt seit lines=1
 32 454 167 32	text=1. März 2026 lines=1
 69 517 263 35	text=Abschnitt speichern lines=1
-69 517 264 35	text=Abschnitt speichern
-69 517 0 0	text=a a
-69 517 0 0	text=aa
-69 517 127 35	text=Abschnitt lines=1
-69 517 130 35	text=speichern lines=1
 129 589 112 32	text=Erweitert lines=1
 32 651 265 68	text=Diesen Abschnitt für die KI freigeben lines=2
 32 743 265 68	text=Schichtarbeit für die KI freigeben lines=2
@@ -278,8 +271,6 @@
 32 564 229 18	text=Gilt seit lines=1
 273 564 97 18	text=1. März 2026 lines=1
 121 620 160 20	text=Abschnitt speichern lines=1
-121 620 158 20	text=Abschnitt speichern lines=1
-121 620 158 20	text=Abschnitt speichern lines=1
 159 691 65 18	text=Erweitert lines=1
 32 759 259 18	text=Diesen Abschnitt für die KI freigeben lines=1
 32 827 234 18	text=Schichtarbeit für die KI freigeben lines=1
@@ -376,8 +367,6 @@
 32 556 219 22	text=적용 시작 lines=1
 263 556 107 22	text=2026년 3월 1일 lines=1
 158 614 87 25	text=이 항목 저장 lines=1
-158 614 85 25	text=이 항목 저장 lines=1
-158 614 85 25	text=이 항목 저장 lines=1
 178 685 28 22	text=고급 lines=1
 32 753 123 22	text=이 항목을 AI와 공유 lines=1
 32 821 137 22	text=교대 근무를 AI와 공유 lines=1

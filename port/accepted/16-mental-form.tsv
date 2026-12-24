@@ -15,8 +15,6 @@
 216 140 11 20	text=3 lines=1
 230 140 17 20	text=of lines=1
 251 140 11 20	text=9 lines=1
-64 140 0 0	text=a a
-64 140 0 0	text=aa
 16 210 370 82	text=Erfundene Frage Nummer 3 mit einem Satz, der über zwei Zeilen geht lines=3
 32 312 338 44	text=Gar nicht
 32 325 64 18	text=Gar nicht lines=1
@@ -44,8 +42,6 @@
 193 143 18 35	text=3 lines=1
 218 143 48 35	text=von lines=1
 273 143 18 35	text=9 lines=1
-84 143 0 0	text=a a
-84 143 0 0	text=aa
 16 230 370 176	text=Erfundene Frage Nummer 3 mit einem Satz, der über zwei Zeilen geht lines=4
 32 426 338 44	text=Gar nicht
 32 432 109 32	text=Gar nicht lines=1
@@ -73,8 +69,6 @@
 196 140 11 20	text=3 lines=1
 211 140 30 20	text=von lines=1
 244 140 11 20	text=9 lines=1
-64 140 0 0	text=a a
-64 140 0 0	text=aa
 16 210 370 82	text=Erfundene Frage Nummer 3 mit einem Satz, der über zwei Zeilen geht lines=3
 32 312 338 44	text=Gar nicht
 32 325 64 18	text=Gar nicht lines=1
@@ -102,8 +96,6 @@
 168 138 16 25	text=중 lines=1
 188 138 42 25	text=3번째 lines=1
 234 138 32 25	text=질문 lines=1
-64 138 0 0	text=a a
-64 138 0 0	text=aa
 16 210 370 82	text=Erfundene Frage Nummer 3 mit einem Satz, der über zwei Zeilen geht lines=3
 32 312 338 44	text=Gar nicht
 32 325 64 18	text=Gar nicht lines=1

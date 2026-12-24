@@ -23,58 +23,21 @@
 16 62 44 44	id=BackButton role=button label=Back actionable=True
 16 136 370 15	text=F1 Hauptaktion, F2 Sekundäraktion lines=1
 160 173 83 20	text=Verbinden lines=1
-160 173 81 20	text=Verbinden lines=1
-160 173 81 20	text=Verbinden lines=1
 130 237 172 20	text=Jetzt synchronisieren lines=1
-101 237 172 20	text=Jetzt synchronisieren lines=1
-101 237 169 20	text=Jetzt synchronisieren lines=1
-101 237 169 20	text=Jetzt synchronisieren lines=1
 165 301 52 20	text=Weiter lines=1
-165 301 52 20	text=Weiter lines=1
-165 301 51 20	text=Weiter lines=1
-165 301 51 20	text=Weiter lines=1
 170 365 61 20	text=Sichern lines=1
-170 365 60 20	text=Sichern lines=1
-170 365 60 20	text=Sichern lines=1
 165 429 52 20	text=Weiter lines=1
-165 429 52 20	text=Weiter lines=1
-165 429 51 20	text=Weiter lines=1
-165 429 51 20	text=Weiter lines=1
 181 493 61 20	text=Sichern lines=1
 16 551 370 15	text=Knopfpaar und kleine Knöpfe lines=1
 46 589 122 20	text=Auswahl leeren lines=1
-46 589 121 20	text=Auswahl leeren lines=1
-46 589 121 20	text=Auswahl leeren lines=1
 231 589 129 20	text=Alles auswählen lines=1
-231 589 128 20	text=Alles auswählen lines=1
-231 589 128 20	text=Alles auswählen lines=1
-16 575 122 20	text=Auswahl leeren lines=1
-16 575 121 20	text=Auswahl leeren lines=1
-16 575 121 20	text=Auswahl leeren lines=1
-16 575 129 20	text=Alles auswählen lines=1
-16 575 128 20	text=Alles auswählen lines=1
-16 575 128 20	text=Alles auswählen lines=1
-173 668 56 18	text=+250 ml lines=1
-173 668 56 18	text=+250 ml lines=1
 173 668 56 18	text=+250 ml lines=1
 173 720 57 18	text=+500 ml lines=1
-173 720 57 18	text=+500 ml lines=1
-173 720 57 18	text=+500 ml lines=1
 173 772 56 18	text=+750 ml lines=1
-173 772 56 18	text=+750 ml lines=1
-173 772 56 18	text=+750 ml lines=1
-154 851 93 24	text=Los geht’s lines=1
-154 851 93 24	text=Los geht’s lines=1
 154 851 93 24	text=Los geht’s lines=1
 16 915 370 15	text=Ältere Formen und Größen lines=1
 152 951 99 18	text=Zurückhaltend lines=1
-152 951 99 18	text=Zurückhaltend lines=1
-152 951 99 18	text=Zurückhaltend lines=1
 146 1012 111 20	text=Ohne Rahmen lines=1
-146 1012 110 20	text=Ohne Rahmen lines=1
-146 1012 110 20	text=Ohne Rahmen lines=1
-178 1078 46 24	text=Groß lines=1
-178 1078 46 24	text=Groß lines=1
 178 1078 46 24	text=Groß lines=1
 16 1134 129 14	text=Ende der Bausteinseite lines=1
 172 74 58 20	text=Knöpfe lines=1
@@ -103,88 +66,21 @@
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 16 136 370 64	text=F1 Hauptaktion, F2 Sekundäraktion lines=2
 134 215 134 35	text=Verbinden lines=1
-134 215 134 35	text=Verbinden
-134 215 0 0	text=a a
-134 215 0 0	text=aa
-134 215 134 35	text=Verbinden lines=1
 82 279 283 35	text=Jetzt synchronisieren lines=1
-38 279 283 35	text=Jetzt synchronisieren lines=1
-38 279 283 35	text=Jetzt synchronisieren
-38 279 0 0	text=a a
-38 279 0 0	text=aa
-38 279 67 35	text=Jetzt lines=1
-38 279 209 35	text=synchronisieren lines=1
-143 343 86 35	text=Weiter lines=1
-143 343 86 35	text=Weiter lines=1
-143 343 86 35	text=Weiter
-143 343 0 0	text=a a
-143 343 0 0	text=aa
 143 343 86 35	text=Weiter lines=1
 151 407 101 35	text=Sichern lines=1
-151 407 101 35	text=Sichern
-151 407 0 0	text=a a
-151 407 0 0	text=aa
-151 407 101 35	text=Sichern lines=1
-143 471 86 35	text=Weiter lines=1
-143 471 86 35	text=Weiter lines=1
-143 471 86 35	text=Weiter
-143 471 0 0	text=a a
-143 471 0 0	text=aa
 143 471 86 35	text=Weiter lines=1
 162 535 101 35	text=Sichern lines=1
 16 600 370 30	text=Knopfpaar und kleine Knöpfe lines=1
 101 645 201 35	text=Auswahl leeren lines=1
-101 645 201 35	text=Auswahl leeren
-101 645 0 0	text=a a
-101 645 0 0	text=aa
-101 645 113 35	text=Auswahl lines=1
-101 645 82 35	text=leeren lines=1
 95 701 212 35	text=Alles auswählen lines=1
-95 701 212 35	text=Alles auswählen
-95 701 0 0	text=a a
-95 701 0 0	text=aa
-95 701 64 35	text=Alles lines=1
-95 701 141 35	text=auswählen lines=1
 153 780 97 32	text=+250 ml lines=1
-153 780 97 32	text=+250 ml
-153 780 0 0	text=a a
-153 780 0 0	text=aa
-153 780 63 32	text=+250 lines=1
-153 780 28 32	text=ml lines=1
 152 832 99 32	text=+500 ml lines=1
-152 832 99 32	text=+500 ml
-152 832 0 0	text=a a
-152 832 0 0	text=aa
-152 832 64 32	text=+500 lines=1
-152 832 28 32	text=ml lines=1
 153 884 96 32	text=+750 ml lines=1
-153 884 96 32	text=+750 ml
-153 884 0 0	text=a a
-153 884 0 0	text=aa
-153 884 61 32	text=+750 lines=1
-153 884 28 32	text=ml lines=1
 123 962 156 41	text=Los geht’s lines=1
-123 962 156 41	text=Los geht’s
-123 962 0 0	text=a a
-123 962 0 0	text=aa
-123 962 55 41	text=Los lines=1
-123 962 93 41	text=geht’s lines=1
 16 1034 370 30	text=Ältere Formen und Größen lines=1
 117 1078 168 32	text=Zurückhaltend lines=1
-117 1078 168 32	text=Zurückhaltend
-117 1078 0 0	text=a a
-117 1078 0 0	text=aa
-117 1078 168 32	text=Zurückhaltend lines=1
 109 1138 184 35	text=Ohne Rahmen lines=1
-109 1138 185 35	text=Ohne Rahmen
-109 1138 0 0	text=a a
-109 1138 0 0	text=aa
-109 1138 70 35	text=Ohne lines=1
-109 1138 108 35	text=Rahmen lines=1
-163 1203 76 41	text=Groß lines=1
-163 1203 76 41	text=Groß
-163 1203 0 0	text=a a
-163 1203 0 0	text=aa
 163 1203 76 41	text=Groß lines=1
 16 1268 238 29	text=Ende der Bausteinseite lines=1
 172 74 58 20	text=Knöpfe lines=1
@@ -213,58 +109,21 @@
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 16 136 370 15	text=F1 Hauptaktion, F2 Sekundäraktion lines=1
 160 173 83 20	text=Verbinden lines=1
-160 173 81 20	text=Verbinden lines=1
-160 173 81 20	text=Verbinden lines=1
 130 237 172 20	text=Jetzt synchronisieren lines=1
-101 237 172 20	text=Jetzt synchronisieren lines=1
-101 237 169 20	text=Jetzt synchronisieren lines=1
-101 237 169 20	text=Jetzt synchronisieren lines=1
 165 301 52 20	text=Weiter lines=1
-165 301 52 20	text=Weiter lines=1
-165 301 51 20	text=Weiter lines=1
-165 301 51 20	text=Weiter lines=1
 170 365 61 20	text=Sichern lines=1
-170 365 60 20	text=Sichern lines=1
-170 365 60 20	text=Sichern lines=1
 165 429 52 20	text=Weiter lines=1
-165 429 52 20	text=Weiter lines=1
-165 429 51 20	text=Weiter lines=1
-165 429 51 20	text=Weiter lines=1
 181 493 61 20	text=Sichern lines=1
 16 551 370 15	text=Knopfpaar und kleine Knöpfe lines=1
 46 589 122 20	text=Auswahl leeren lines=1
-46 589 121 20	text=Auswahl leeren lines=1
-46 589 121 20	text=Auswahl leeren lines=1
 231 589 129 20	text=Alles auswählen lines=1
-231 589 128 20	text=Alles auswählen lines=1
-231 589 128 20	text=Alles auswählen lines=1
-16 575 122 20	text=Auswahl leeren lines=1
-16 575 121 20	text=Auswahl leeren lines=1
-16 575 121 20	text=Auswahl leeren lines=1
-16 575 129 20	text=Alles auswählen lines=1
-16 575 128 20	text=Alles auswählen lines=1
-16 575 128 20	text=Alles auswählen lines=1
-173 668 56 18	text=+250 ml lines=1
-173 668 56 18	text=+250 ml lines=1
 173 668 56 18	text=+250 ml lines=1
 173 720 57 18	text=+500 ml lines=1
-173 720 57 18	text=+500 ml lines=1
-173 720 57 18	text=+500 ml lines=1
 173 772 56 18	text=+750 ml lines=1
-173 772 56 18	text=+750 ml lines=1
-173 772 56 18	text=+750 ml lines=1
-154 851 93 24	text=Los geht’s lines=1
-154 851 93 24	text=Los geht’s lines=1
 154 851 93 24	text=Los geht’s lines=1
 16 915 370 15	text=Ältere Formen und Größen lines=1
 152 951 99 18	text=Zurückhaltend lines=1
-152 951 99 18	text=Zurückhaltend lines=1
-152 951 99 18	text=Zurückhaltend lines=1
 146 1012 111 20	text=Ohne Rahmen lines=1
-146 1012 110 20	text=Ohne Rahmen lines=1
-146 1012 110 20	text=Ohne Rahmen lines=1
-178 1078 46 24	text=Groß lines=1
-178 1078 46 24	text=Groß lines=1
 178 1078 46 24	text=Groß lines=1
 16 1134 129 14	text=Ende der Bausteinseite lines=1
 172 74 58 20	text=Knöpfe lines=1
@@ -293,58 +152,21 @@
 16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
 16 136 370 15	text=F1 Hauptaktion, F2 Sekundäraktion lines=1
 160 173 83 20	text=Verbinden lines=1
-160 173 81 20	text=Verbinden lines=1
-160 173 81 20	text=Verbinden lines=1
 130 237 172 20	text=Jetzt synchronisieren lines=1
-101 237 172 20	text=Jetzt synchronisieren lines=1
-101 237 169 20	text=Jetzt synchronisieren lines=1
-101 237 169 20	text=Jetzt synchronisieren lines=1
 165 301 52 20	text=Weiter lines=1
-165 301 52 20	text=Weiter lines=1
-165 301 51 20	text=Weiter lines=1
-165 301 51 20	text=Weiter lines=1
 170 365 61 20	text=Sichern lines=1
-170 365 60 20	text=Sichern lines=1
-170 365 60 20	text=Sichern lines=1
 165 429 52 20	text=Weiter lines=1
-165 429 52 20	text=Weiter lines=1
-165 429 51 20	text=Weiter lines=1
-165 429 51 20	text=Weiter lines=1
 181 493 61 20	text=Sichern lines=1
 16 551 370 15	text=Knopfpaar und kleine Knöpfe lines=1
 46 589 122 20	text=Auswahl leeren lines=1
-46 589 121 20	text=Auswahl leeren lines=1
-46 589 121 20	text=Auswahl leeren lines=1
 231 589 129 20	text=Alles auswählen lines=1
-231 589 128 20	text=Alles auswählen lines=1
-231 589 128 20	text=Alles auswählen lines=1
-16 575 122 20	text=Auswahl leeren lines=1
-16 575 121 20	text=Auswahl leeren lines=1
-16 575 121 20	text=Auswahl leeren lines=1
-16 575 129 20	text=Alles auswählen lines=1
-16 575 128 20	text=Alles auswählen lines=1
-16 575 128 20	text=Alles auswählen lines=1
-173 668 56 18	text=+250 ml lines=1
-173 668 56 18	text=+250 ml lines=1
 173 668 56 18	text=+250 ml lines=1
 173 720 57 18	text=+500 ml lines=1
-173 720 57 18	text=+500 ml lines=1
-173 720 57 18	text=+500 ml lines=1
 173 772 56 18	text=+750 ml lines=1
-173 772 56 18	text=+750 ml lines=1
-173 772 56 18	text=+750 ml lines=1
-154 851 93 24	text=Los geht’s lines=1
-154 851 93 24	text=Los geht’s lines=1
 154 851 93 24	text=Los geht’s lines=1
 16 915 370 15	text=Ältere Formen und Größen lines=1
 152 951 99 18	text=Zurückhaltend lines=1
-152 951 99 18	text=Zurückhaltend lines=1
-152 951 99 18	text=Zurückhaltend lines=1
 146 1012 111 20	text=Ohne Rahmen lines=1
-146 1012 110 20	text=Ohne Rahmen lines=1
-146 1012 110 20	text=Ohne Rahmen lines=1
-178 1078 46 24	text=Groß lines=1
-178 1078 46 24	text=Groß lines=1
 178 1078 46 24	text=Groß lines=1
 16 1134 129 14	text=Ende der Bausteinseite lines=1
 172 74 58 20	text=Knöpfe lines=1

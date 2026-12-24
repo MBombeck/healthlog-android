@@ -77,8 +77,6 @@
 32 1209 220 18	text=Valid since lines=1
 264 1209 106 18	text=March 1, 2026 lines=1
 150 1265 101 20	text=Save section lines=1
-150 1265 100 20	text=Save section lines=1
-150 1265 100 20	text=Save section lines=1
 155 1336 73 18	text=Advanced lines=1
 70 1400 167 18	text=Sleep, diet and caffeine lines=1
 70 1420 187 14	text=Last confirmed on March 1, 2026 lines=1
@@ -170,11 +168,6 @@
 32 1840 90 32	text=Gilt seit lines=1
 32 1876 167 32	text=1. März 2026 lines=1
 69 1939 263 35	text=Abschnitt speichern lines=1
-69 1939 264 35	text=Abschnitt speichern
-69 1939 0 0	text=a a
-69 1939 0 0	text=aa
-69 1939 127 35	text=Abschnitt lines=1
-69 1939 130 35	text=speichern lines=1
 129 2010 112 32	text=Erweitert lines=1
 32 2127 307 68	text=Schlaf, Ernährung und Koffein lines=2
 32 2197 307 61	text=Zuletzt bestätigt am 1. März 2026 lines=2
@@ -266,8 +259,6 @@
 32 1209 229 18	text=Gilt seit lines=1
 273 1209 97 18	text=1. März 2026 lines=1
 121 1265 160 20	text=Abschnitt speichern lines=1
-121 1265 158 20	text=Abschnitt speichern lines=1
-121 1265 158 20	text=Abschnitt speichern lines=1
 159 1336 65 18	text=Erweitert lines=1
 70 1400 210 18	text=Schlaf, Ernährung und Koffein lines=1
 70 1420 188 14	text=Zuletzt bestätigt am 1. März 2026 lines=1
@@ -359,8 +350,6 @@
 32 1236 219 22	text=적용 시작 lines=1
 263 1236 107 22	text=2026년 3월 1일 lines=1
 158 1294 87 25	text=이 항목 저장 lines=1
-158 1294 85 25	text=이 항목 저장 lines=1
-158 1294 85 25	text=이 항목 저장 lines=1
 178 1365 28 22	text=고급 lines=1
 70 1427 113 22	text=수면, 식사, 카페인 lines=1
 70 1451 149 18	text=마지막 확인: 2026년 3월 1일 lines=1

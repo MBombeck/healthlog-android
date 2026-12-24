@@ -18,13 +18,9 @@
 16 62 44 44	id=BackButton role=button label=Back actionable=True
 16 136 370 15	text=Aktionszeilen: Sheet, Anlegen, extern lines=1
 70 180 37 18	text=Profil lines=1
-32 176 37 18	text=Profil lines=1
 70 240 103 18	text=Token anlegen lines=1
-32 236 103 18	text=Token anlegen lines=1
 70 300 155 18	text=Datenschutzerklärung lines=1
-32 296 155 18	text=Datenschutzerklärung lines=1
 70 360 97 18	text=Nicht möglich lines=1
-32 356 97 18	text=Nicht möglich lines=1
 32 412 181 18	text=Alle Messungen anzeigen lines=1
 32 432 144 14	text=Entries outside the period lines=1
 16 483 370 15	text=Formularzeile mit Menü lines=1
@@ -86,13 +82,9 @@
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 16 136 370 15	text=Aktionszeilen: Sheet, Anlegen, extern lines=1
 70 180 37 18	text=Profil lines=1
-32 176 37 18	text=Profil lines=1
 70 240 103 18	text=Token anlegen lines=1
-32 236 103 18	text=Token anlegen lines=1
 70 300 155 18	text=Datenschutzerklärung lines=1
-32 296 155 18	text=Datenschutzerklärung lines=1
 70 360 97 18	text=Nicht möglich lines=1
-32 356 97 18	text=Nicht möglich lines=1
 32 412 181 18	text=Alle Messungen anzeigen lines=1
 32 432 190 14	text=Einträge außerhalb des Zeitraums lines=1
 16 483 370 15	text=Formularzeile mit Menü lines=1
@@ -122,13 +114,9 @@
 16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
 16 136 370 15	text=Aktionszeilen: Sheet, Anlegen, extern lines=1
 70 180 37 18	text=Profil lines=1
-32 176 37 18	text=Profil lines=1
 70 240 103 18	text=Token anlegen lines=1
-32 236 103 18	text=Token anlegen lines=1
 70 300 155 18	text=Datenschutzerklärung lines=1
-32 296 155 18	text=Datenschutzerklärung lines=1
 70 360 97 18	text=Nicht möglich lines=1
-32 356 97 18	text=Nicht möglich lines=1
 32 410 181 18	text=Alle Messungen anzeigen lines=1
 32 430 100 18	text=선택 기간 밖의 기록 lines=1
 16 483 370 15	text=Formularzeile mit Menü lines=1

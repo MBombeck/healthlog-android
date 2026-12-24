@@ -9,9 +9,6 @@
 148 358 105 20	text=Couldn’t load lines=1
 32 386 338 38	text=Something went wrong while loading. Check your connection and try again. lines=2
 177 450 74 20	text=Try again lines=1
-151 450 74 20	text=Try again lines=1
-151 450 73 20	text=Try again lines=1
-151 450 73 20	text=Try again lines=1
 16 687 129 14	text=Ende der Bausteinseite lines=1
 176 74 50 20	text=Fehler lines=1
 # germanLargestFont
@@ -25,12 +22,6 @@
 79 300 245 35	text=Konnte nicht laden lines=1
 32 342 338 140	text=Beim Laden ist etwas schiefgelaufen. Prüfe deine Verbindung und versuche es erneut. lines=4
 105 501 231 35	text=Erneut versuchen lines=1
-66 501 231 35	text=Erneut versuchen lines=1
-66 501 232 35	text=Erneut versuchen
-66 501 0 0	text=a a
-66 501 0 0	text=aa
-66 501 87 35	text=Erneut lines=1
-66 501 138 35	text=versuchen lines=1
 16 687 238 29	text=Ende der Bausteinseite lines=1
 176 74 50 20	text=Fehler lines=1
 # germanLight
@@ -44,9 +35,6 @@
 127 358 147 20	text=Konnte nicht laden lines=1
 32 386 338 38	text=Beim Laden ist etwas schiefgelaufen. Prüfe deine Verbindung und versuche es erneut. lines=2
 144 450 140 20	text=Erneut versuchen lines=1
-118 450 140 20	text=Erneut versuchen lines=1
-118 450 138 20	text=Erneut versuchen lines=1
-118 450 138 20	text=Erneut versuchen lines=1
 16 687 129 14	text=Ende der Bausteinseite lines=1
 176 74 50 20	text=Fehler lines=1
 # koreanLight
@@ -60,8 +48,5 @@
 152 354 98 25	text=불러오지 못함 lines=1
 32 387 338 42	text=불러오는 중에 문제가 발생했어요. 연결을 확인하고 다시 시도해 주세요. lines=2
 181 452 67 25	text=다시 시도 lines=1
-155 452 67 25	text=다시 시도 lines=1
-155 452 66 25	text=다시 시도 lines=1
-155 452 66 25	text=다시 시도 lines=1
 16 687 129 14	text=Ende der Bausteinseite lines=1
 176 74 50 20	text=Fehler lines=1

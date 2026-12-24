@@ -41,26 +41,18 @@
 32 229 338 68	text=Depressions-Screening, 9 Fragen lines=2
 147 316 108 32	text=Ausfüllen
 147 316 108 32	text=Ausfüllen lines=1
-147 316 0 0	text=a a
-147 316 0 0	text=aa
 32 398 208 35	text=GAD-7 (Sorgen) lines=1
 32 436 310 32	text=Angst-Screening, 7 Fragen lines=1
 147 487 108 32	text=Ausfüllen
 147 487 108 32	text=Ausfüllen lines=1
-147 487 0 0	text=a a
-147 487 0 0	text=aa
 32 569 307 35	text=WHO-5 (Wohlbefinden) lines=1
 32 607 338 68	text=Wohlbefindens-Check, 5 Fragen lines=2
 147 694 108 32	text=Ausfüllen
 147 694 108 32	text=Ausfüllen lines=1
-147 694 0 0	text=a a
-147 694 0 0	text=aa
 32 776 156 35	text=SCI (Schlaf) lines=1
 32 814 274 32	text=Schlaf-Check, 8 Fragen lines=1
 147 865 108 32	text=Ausfüllen
 147 865 108 32	text=Ausfüllen lines=1
-147 865 0 0	text=a a
-147 865 0 0	text=aa
 101 74 201 20	text=Seelisches Wohlbefinden lines=1
 # germanLight
 16 136 370 20	role=staticText label=Check-in auswählen heading=True

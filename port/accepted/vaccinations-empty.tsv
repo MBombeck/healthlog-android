@@ -9,9 +9,6 @@
 98 193 206 20	text=No vaccination logged yet lines=1
 32 221 338 38	text=Transcribe your vaccination card line by line. A date and the vaccine are enough. lines=2
 145 285 139 20	text=Log a vaccination lines=1
-119 285 139 20	text=Log a vaccination lines=1
-119 285 136 20	text=Log a vaccination lines=1
-119 285 136 20	text=Log a vaccination lines=1
 150 74 103 20	text=Vaccinations lines=1
 # germanLargestFont
 0 0 402 874	id=vaccinations.screen role=other
@@ -24,12 +21,6 @@
 32 193 338 72	text=Noch keine Impfung erfasst lines=2
 32 273 338 104	text=Übertrage deinen Impfpass Zeile für Zeile. Datum und Impfstoff genügen. lines=3
 106 396 230 35	text=Impfung erfassen lines=1
-66 396 230 35	text=Impfung erfassen lines=1
-66 396 231 35	text=Impfung erfassen
-66 396 0 0	text=a a
-66 396 0 0	text=aa
-66 396 110 35	text=Impfung lines=1
-66 396 114 35	text=erfassen lines=1
 158 74 86 20	text=Impfungen lines=1
 # germanLight
 0 0 402 874	id=vaccinations.screen role=other
@@ -42,9 +33,6 @@
 92 193 219 20	text=Noch keine Impfung erfasst lines=1
 32 221 338 38	text=Übertrage deinen Impfpass Zeile für Zeile. Datum und Impfstoff genügen. lines=2
 144 285 140 20	text=Impfung erfassen lines=1
-118 285 140 20	text=Impfung erfassen lines=1
-118 285 139 20	text=Impfung erfassen lines=1
-118 285 139 20	text=Impfung erfassen lines=1
 158 74 86 20	text=Impfungen lines=1
 # koreanLight
 0 0 402 874	id=vaccinations.screen role=other
@@ -57,7 +45,4 @@
 101 193 200 25	text=아직 예방접종 기록이 없어요 lines=1
 32 226 338 42	text=예방접종 수첩을 한 줄씩 옮겨 적어 보세요. 날짜와 백신만 있으면 충분해요. lines=2
 147 292 134 25	text=예방접종 기록 추가 lines=1
-121 292 134 25	text=예방접종 기록 추가 lines=1
-121 292 131 25	text=예방접종 기록 추가 lines=1
-121 292 131 25	text=예방접종 기록 추가 lines=1
 169 71 63 25	text=예방접종 lines=1

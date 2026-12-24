@@ -13,15 +13,11 @@
 298 32 64 14	text=Connected lines=1
 32 75 146 14	text=Last synced: 1 minute ago lines=1
 177 115 78 20	text=Sync now lines=1
-148 115 78 20	text=Sync now lines=1
-148 115 76 20	text=Sync now lines=1
-148 115 76 20	text=Sync now lines=1
 32 197 338 18	text=History from Health Connect lines=1
 32 239 268 20	text=Your whole history is on the server. lines=1
 32 308 338 18	text=Health Connect data types lines=1
 32 350 338 14	text=The setting couldn't be loaded. lines=1
 32 412 338 18	text=Transparency & diagnostics lines=1
-32 468 206 18	text=Show Health Connect access lines=1
 32 468 206 18	text=Show Health Connect access lines=1
 # germanLargestFont
 32 28 191 32	role=staticText label=Health Connect heading=True
@@ -38,12 +34,6 @@
 70 72 120 29	text=Verbunden lines=1
 32 129 338 61	text=Zuletzt synchronisiert: vor 1 Minute lines=2
 60 209 283 35	text=Jetzt synchronisieren lines=1
-60 209 262 35	text=Jetzt synchronisieren lines=1
-60 209 283 35	text=Jetzt synchronisieren
-60 209 0 0	text=a a
-60 209 0 0	text=aa
-60 209 67 35	text=Jetzt lines=1
-60 209 209 35	text=synchronisieren lines=1
 32 298 334 32	text=Verlauf aus Health Connect lines=1
 32 355 338 72	text=Dein ganzer Verlauf ist auf dem Server. lines=2
 32 475 338 68	text=Health-Connect-Datentypen lines=2
@@ -65,15 +55,11 @@
 297 32 65 14	text=Verbunden lines=1
 32 75 197 14	text=Zuletzt synchronisiert: vor 1 Minute lines=1
 130 115 172 20	text=Jetzt synchronisieren lines=1
-101 115 172 20	text=Jetzt synchronisieren lines=1
-101 115 169 20	text=Jetzt synchronisieren lines=1
-101 115 169 20	text=Jetzt synchronisieren lines=1
 32 197 338 18	text=Verlauf aus Health Connect lines=1
 32 239 298 20	text=Dein ganzer Verlauf ist auf dem Server. lines=1
 32 308 338 18	text=Health-Connect-Datentypen lines=1
 32 350 338 14	text=Die Einstellung konnte nicht geladen werden. lines=1
 32 412 338 18	text=Transparenz & Diagnose lines=1
-32 468 234 18	text=Health-Connect-Zugriff anzeigen lines=1
 32 468 234 18	text=Health-Connect-Zugriff anzeigen lines=1
 # koreanLight
 32 31 247 18	role=staticText label=Health Connect heading=True
@@ -90,13 +76,9 @@
 328 32 34 18	text=연결됨 lines=1
 32 78 108 18	text=마지막 동기화: 1분 전 lines=1
 174 120 83 25	text=지금 동기화 lines=1
-145 120 83 25	text=지금 동기화 lines=1
-145 120 81 25	text=지금 동기화 lines=1
-145 120 81 25	text=지금 동기화 lines=1
 32 204 338 22	text=Health Connect의 이전 기록 lines=1
 32 251 189 25	text=전체 기록이 서버에 있어요. lines=1
 32 324 338 22	text=Health Connect 데이터 유형 lines=1
 32 370 338 18	text=설정을 불러오지 못했어요. lines=1
 32 436 338 22	text=투명성 및 진단 lines=1
-32 493 204 22	text=Health Connect 접근 권한 보기 lines=1
 32 493 204 22	text=Health Connect 접근 권한 보기 lines=1

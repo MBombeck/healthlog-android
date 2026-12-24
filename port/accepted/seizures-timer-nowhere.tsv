@@ -38,13 +38,7 @@
 44 178 50 18	text=Starren lines=1
 146 258 110 14	text=Started at 10:34 AM lines=1
 150 298 129 20	text=Seizure stopped lines=1
-123 298 129 20	text=Seizure stopped lines=1
-123 298 127 20	text=Seizure stopped lines=1
-123 298 127 20	text=Seizure stopped lines=1
 112 354 202 20	text=Rescue given: Midazolam lines=1
-88 353 202 20	text=Rescue given: Midazolam lines=1
-88 353 199 20	text=Rescue given: Midazolam lines=1
-88 353 199 20	text=Rescue given: Midazolam lines=1
 73 412 285 38	text=The seizure has lasted longer than 5:00. Follow the emergency plan. lines=2
 44 458 314 38	text=Nach fünf Minuten Midazolam in die Wangentasche. lines=2
 44 504 277 18	text=Call your local emergency number now. lines=1
@@ -52,8 +46,6 @@
 58 573 46 14	text=Sources lines=1
 32 615 338 78	text=Call your local emergency number if a seizure with jerking or stiffening lasts 5 minutes or longer, if another seizure follows before the person recovers, if breathing is difficult, if they are injured, if the seizure happened in water, or if it is their first seizure. Your own emergency plan comes first. lines=5
 148 719 106 20	text=Discard timer lines=1
-148 719 105 20	text=Discard timer lines=1
-148 719 105 20	text=Discard timer lines=1
 32 773 338 51	text=This diary records what you observe so you can share it with the care team. In an emergency, follow the plan agreed with the care team. lines=3
 16 849 370 15	text=Recorded lines=1
 32 893 259 18	text=Recorded seizures since Sep 1, 2026 lines=1
@@ -119,21 +111,10 @@
 44 190 85 32	text=Starren lines=1
 97 290 208 29	text=Begonnen um 10:34 lines=1
 119 337 203 35	text=Anfall ist vorbei lines=1
-80 337 203 35	text=Anfall ist vorbei lines=1
-80 337 204 35	text=Anfall ist vorbei
-80 337 0 0	text=a a
-80 337 0 0	text=aa
-80 337 76 35	text=Anfall lines=1
-80 337 32 35	text=ist lines=1
-80 337 82 35	text=vorbei lines=1
 48 390 306 69	text=Notfallmedikament gegeben: Midazolam
 77 390 249 35	text=Notfallmedikament lines=1
 65 425 122 35	text=gegeben: lines=1
 194 425 143 35	text=Midazolam lines=1
-48 390 0 0	text=a a
-48 390 0 0	text=aa
-48 386 270 35	text=Notfallmedikament gegeben: Midazolam lines=1
-48 386 306 35	text=Notfallmedikament gegeben: Midazolam lines=1
 88 488 270 104	text=Der Anfall dauert länger als 5:00. Folge dem Notfallplan. lines=3
 44 600 314 104	text=Nach fünf Minuten Midazolam in die Wangentasche. lines=3
 44 712 314 68	text=Ruf jetzt die örtliche Notrufnummer an. lines=2
@@ -141,11 +122,6 @@
 70 893 79 29	text=Quellen lines=1
 32 950 338 381	text=Ruf die örtliche Notrufnummer an, wenn ein Anfall mit Zuckungen oder Versteifung 5 Minuten oder länger dauert, wenn ein weiterer Anfall folgt, bevor sich die Person erholt hat, wenn die Atmung erschwert ist, wenn die Person verletzt ist, wenn der Anfall im Wasser auftrat oder wenn es ihr erster Anfall ist. Dein eigener Notfallplan hat Vorrang. lines=12
 93 1349 216 35	text=Timer verwerfen lines=1
-93 1349 217 35	text=Timer verwerfen
-93 1349 0 0	text=a a
-93 1349 0 0	text=aa
-93 1349 76 35	text=Timer lines=1
-93 1349 134 35	text=verwerfen lines=1
 32 1411 338 238	text=Dieser Kalender hält fest, was du beobachtest, damit du es mit dem Behandlungsteam teilen kannst. Im Notfall gilt der Plan, den ihr mit dem Behandlungsteam vereinbart habt. lines=7
 16 1672 370 30	text=Erfasst lines=1
 32 1718 338 68	text=Erfasste Anfälle seit 1. Sept. 2026 lines=2
@@ -211,13 +187,7 @@
 44 178 50 18	text=Starren lines=1
 144 258 113 14	text=Begonnen um 10:34 lines=1
 152 298 124 20	text=Anfall ist vorbei lines=1
-126 298 124 20	text=Anfall ist vorbei lines=1
-126 298 122 20	text=Anfall ist vorbei lines=1
-126 298 122 20	text=Anfall ist vorbei lines=1
 51 355 300 19	text=Notfallmedikament gegeben: Midazolam lines=1
-51 355 282 20	text=Notfallmedikament gegeben: Midazolam lines=1
-51 355 306 20	text=Notfallmedikament gegeben: Midazolam lines=1
-51 355 306 42	text=Notfallmedikament gegeben: Midazolam lines=2
 73 412 285 38	text=Der Anfall dauert länger als 5:00. Folge dem Notfallplan. lines=2
 44 458 314 38	text=Nach fünf Minuten Midazolam in die Wangentasche. lines=2
 44 504 274 18	text=Ruf jetzt die örtliche Notrufnummer an. lines=1
@@ -225,8 +195,6 @@
 58 573 43 14	text=Quellen lines=1
 32 615 338 94	text=Ruf die örtliche Notrufnummer an, wenn ein Anfall mit Zuckungen oder Versteifung 5 Minuten oder länger dauert, wenn ein weiterer Anfall folgt, bevor sich die Person erholt hat, wenn die Atmung erschwert ist, wenn die Person verletzt ist, wenn der Anfall im Wasser auftrat oder wenn es ihr erster Anfall ist. Dein eigener Notfallplan hat Vorrang. lines=6
 135 735 132 20	text=Timer verwerfen lines=1
-135 735 130 20	text=Timer verwerfen lines=1
-135 735 130 20	text=Timer verwerfen lines=1
 32 789 338 69	text=Dieser Kalender hält fest, was du beobachtest, damit du es mit dem Behandlungsteam teilen kannst. Im Notfall gilt der Plan, den ihr mit dem Behandlungsteam vereinbart habt. lines=4
 16 883 370 15	text=Erfasst lines=1
 32 927 237 18	text=Erfasste Anfälle seit 1. Sept. 2026 lines=1
@@ -292,13 +260,7 @@
 44 182 50 18	text=Starren lines=1
 154 261 94 18	text=오전 10:34에 시작 lines=1
 181 303 67 25	text=발작 멈춤 lines=1
-154 303 67 25	text=발작 멈춤 lines=1
-154 303 66 25	text=발작 멈춤 lines=1
-154 303 66 25	text=발작 멈춤 lines=1
 124 359 178 25	text=응급약 투여: Midazolam lines=1
-100 359 178 25	text=응급약 투여: Midazolam lines=1
-100 359 175 25	text=응급약 투여: Midazolam lines=1
-100 359 175 25	text=응급약 투여: Midazolam lines=1
 73 419 285 42	text=발작이 5:00 넘게 계속되고 있어요. 응급 계획을 따르세요. lines=2
 44 469 314 38	text=Nach fünf Minuten Midazolam in die Wangentasche. lines=2
 44 515 213 22	text=지금 현지 응급 번호로 전화하세요. lines=1
@@ -306,8 +268,6 @@
 58 575 23 18	text=출처 lines=1
 32 621 338 66	text=경련이나 몸이 굳는 발작이 5분 이상 계속되거나, 회복하기 전에 다른 발작이 이어지거나, 숨쉬기 힘들어하거나, 다쳤거나, 물속에서 발작이 일어났거나, 처음 겪는 발작이면 현지 응급 번호로 신고하세요. 본인의 응급 계획이 우선이에요. lines=4
 160 711 83 25	text=타이머 취소 lines=1
-160 711 81 25	text=타이머 취소 lines=1
-160 711 81 25	text=타이머 취소 lines=1
 32 767 338 37	text=이 일지는 관찰한 내용을 기록해 의료진과 공유할 수 있게 해 줘요. 응급 상황에서는 의료진과 정한 계획을 따르세요. lines=2
 16 828 370 19	text=기록 lines=1
 32 874 210 22	text=2026년 9월 1일 이후 기록된 발작 lines=1

@@ -47,7 +47,6 @@
 32 394 28 18	text=ntfy lines=1
 296 395 74 14	text=Not enabled. lines=1
 70 478 227 18	text=Telegram, ntfy, webhook, e-mail lines=1
-32 474 227 18	text=Telegram, ntfy, webhook, e-mail lines=1
 32 549 338 18	text=Remind me later lines=1
 32 604 132 18	text=Remind again after lines=1
 301 603 53 20	text=30 min lines=1
@@ -75,13 +74,10 @@
 32 1760 338 30	text=Reminders then show a generic label instead of the medication name. lines=2
 32 1838 338 18	text=Diagnostics lines=1
 70 1893 150 18	text=Send test notification lines=1
-32 1889 150 18	text=Send test notification lines=1
 70 1953 93 18	text=Reminder log lines=1
-32 1949 93 18	text=Reminder log lines=1
 32 2000 338 30	text=Shows on this phone how a reminder arrives. Nothing is sent. lines=2
 32 2079 338 18	text=System Settings lines=1
 70 2130 156 18	text=Open System Settings lines=1
-32 2126 156 18	text=Open System Settings lines=1
 150 74 102 20	text=Notifications lines=1
 # germanLargestFont
 32 144 246 32	role=staticText label=Geräteberechtigung heading=True
@@ -213,7 +209,6 @@
 32 394 28 18	text=ntfy lines=1
 252 395 118 14	text=Nicht freigeschaltet. lines=1
 70 478 229 18	text=Telegram, ntfy, Webhook, E-Mail lines=1
-32 474 229 18	text=Telegram, ntfy, Webhook, E-Mail lines=1
 32 549 338 18	text=Später erinnern lines=1
 32 604 153 18	text=Wieder erinnern nach lines=1
 296 603 58 20	text=30 Min. lines=1
@@ -241,13 +236,10 @@
 32 1776 338 30	text=Erinnerungen zeigen dann eine allgemeine Bezeichnung statt des Medikamentennamens. lines=2
 32 1854 338 18	text=Diagnose lines=1
 70 1909 162 18	text=Test-Mitteilung senden lines=1
-32 1905 162 18	text=Test-Mitteilung senden lines=1
 70 1969 146 18	text=Erinnerungsprotokoll lines=1
-32 1965 146 18	text=Erinnerungsprotokoll lines=1
 32 2016 338 30	text=Zeigt auf diesem Telefon, wie eine Erinnerung ankommt. Es wird nichts gesendet. lines=2
 32 2095 338 18	text=System-Einstellungen lines=1
 70 2146 203 18	text=System-Einstellungen öffnen lines=1
-32 2142 203 18	text=System-Einstellungen öffnen lines=1
 151 74 99 20	text=Mitteilungen lines=1
 # koreanLight
 32 144 338 22	role=staticText label=기기 권한 heading=True
@@ -298,7 +290,6 @@
 32 402 28 18	text=ntfy lines=1
 315 402 55 18	text=사용 안 함. lines=1
 70 484 187 22	text=Telegram, ntfy, 웹훅, 이메일 lines=1
-32 482 187 22	text=Telegram, ntfy, 웹훅, 이메일 lines=1
 32 557 338 22	text=나중에 알림 lines=1
 32 614 87 22	text=다시 알림까지 lines=1
 317 613 36 25	text=30분 lines=1
@@ -326,11 +317,8 @@
 32 1766 274 18	text=그러면 알림에 약 이름 대신 일반적인 문구가 표시돼요. lines=1
 32 1832 338 22	text=진단 lines=1
 70 1890 118 22	text=테스트 알림 보내기 lines=1
-32 1888 118 22	text=테스트 알림 보내기 lines=1
 70 1950 59 22	text=알림 기록 lines=1
-32 1948 59 22	text=알림 기록 lines=1
 32 1999 338 34	text=이 휴대폰에서 알림이 어떻게 오는지 보여 줘요. 아무것도 전송되지 않아요. lines=2
 32 2081 338 22	text=시스템 설정 lines=1
 70 2134 105 22	text=시스템 설정 열기 lines=1
-32 2132 105 22	text=시스템 설정 열기 lines=1
 185 71 32 25	text=알림 lines=1

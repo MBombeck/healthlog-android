@@ -102,8 +102,6 @@
 32 649 206 18	text=Jan 10, 2025 to Dec 20, 2025 lines=1
 32 669 197 14	text=Ended on Dec 20, 2025 at 6:30 PM lines=1
 127 710 148 20	text=Start a new course lines=1
-127 710 146 20	text=Start a new course lines=1
-127 710 146 20	text=Start a new course lines=1
 32 792 338 18	text=Related lines=1
 70 835 68 18	text=Naproxen lines=1
 70 855 74 14	text=May 11, 2026 lines=1
@@ -217,9 +215,6 @@
 58 599 69 35	text=Neue lines=1
 134 599 209 35	text=Einnahmephase lines=1
 154 634 94 35	text=starten lines=1
-48 599 0 0	text=a a
-48 599 0 0	text=aa
-48 595 306 35	text=Neue Einnahmephase starten lines=1
 32 720 121 32	text=Verknüpft lines=1
 32 811 115 32	text=Naproxen lines=1
 32 845 128 29	text=11. Mai 2026 lines=1
@@ -330,8 +325,6 @@
 32 649 221 18	text=10. Jan. 2025 bis 20. Dez. 2025 lines=1
 32 669 205 14	text=Beendet am 20. Dez. 2025 um 18:30 lines=1
 85 710 232 20	text=Neue Einnahmephase starten lines=1
-85 710 231 20	text=Neue Einnahmephase starten lines=1
-85 710 231 20	text=Neue Einnahmephase starten lines=1
 32 792 338 18	text=Verknüpft lines=1
 70 835 68 18	text=Naproxen lines=1
 70 855 70 14	text=11. Mai 2026 lines=1
@@ -442,8 +435,6 @@
 32 641 286 22	text=2025년 1월 10일부터 2025년 12월 20일까지 lines=1
 32 665 200 18	text=2025년 12월 20일 오후 6:30에 종료됨 lines=1
 140 703 122 25	text=새 복용 기간 시작 lines=1
-140 703 120 25	text=새 복용 기간 시작 lines=1
-140 703 120 25	text=새 복용 기간 시작 lines=1
 32 788 338 22	text=관련 항목 lines=1
 70 833 68 18	text=Naproxen lines=1
 70 853 87 18	text=2026년 5월 11일 lines=1

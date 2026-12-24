@@ -19,11 +19,6 @@
 32 391 58 18	text=Skipped lines=1
 360 391 10 18	text=2 lines=1
 155 448 120 20	text=Confirm import lines=1
-127 447 120 20	text=Confirm import lines=1
-127 447 119 20	text=Confirm import lines=1
-127 447 119 20	text=Confirm import lines=1
-173 504 55 20	text=Cancel lines=1
-173 504 55 20	text=Cancel lines=1
 173 504 55 20	text=Cancel lines=1
 155 74 91 20	text=Import data lines=1
 # germanLargestFont
@@ -47,16 +42,6 @@
 32 523 171 32	text=Übersprungen lines=1
 32 559 17 32	text=2 lines=1
 105 610 234 35	text=Import bestätigen lines=1
-63 608 234 35	text=Import bestätigen lines=1
-63 608 234 35	text=Import bestätigen
-63 608 0 0	text=a a
-63 608 0 0	text=aa
-63 608 87 35	text=Import lines=1
-63 608 140 35	text=bestätigen lines=1
-129 666 145 35	text=Abbrechen lines=1
-129 666 145 35	text=Abbrechen
-129 666 0 0	text=a a
-129 666 0 0	text=aa
 129 666 145 35	text=Abbrechen lines=1
 130 74 142 20	text=Daten importieren lines=1
 # germanLight
@@ -80,12 +65,7 @@
 32 391 101 18	text=Übersprungen lines=1
 360 391 10 18	text=2 lines=1
 145 448 140 20	text=Import bestätigen lines=1
-117 447 140 20	text=Import bestätigen lines=1
-117 447 138 20	text=Import bestätigen lines=1
-117 447 138 20	text=Import bestätigen lines=1
 157 504 88 20	text=Abbrechen lines=1
-157 504 87 20	text=Abbrechen lines=1
-157 504 87 20	text=Abbrechen lines=1
 130 74 142 20	text=Daten importieren lines=1
 # koreanLight
 32 144 338 22	role=staticText label=파일 선택 heading=True
@@ -108,10 +88,5 @@
 32 401 42 22	text=건너뜀 lines=1
 360 403 10 18	text=2 lines=1
 166 458 98 25	text=가져오기 확인 lines=1
-138 458 98 25	text=가져오기 확인 lines=1
-138 458 96 25	text=가져오기 확인 lines=1
-138 458 96 25	text=가져오기 확인 lines=1
 185 514 32 25	text=취소 lines=1
-185 514 31 25	text=취소 lines=1
-185 514 31 25	text=취소 lines=1
 144 71 114 25	text=데이터 가져오기 lines=1

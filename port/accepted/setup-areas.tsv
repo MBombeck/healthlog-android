@@ -28,8 +28,6 @@
 68 762 78 18	text=Lab results lines=1
 68 822 168 18	text=Illnesses and symptoms lines=1
 165 742 72 20	text=Continue lines=1
-165 742 72 20	text=Continue lines=1
-165 742 72 20	text=Continue lines=1
 185 801 31 18	text=Skip lines=1
 # germanLargestFont
 0 0 402 874	id=setup.flow role=other
@@ -60,10 +58,6 @@
 84 860 254 32	text=Aktivität und Training lines=1
 84 920 137 32	text=Laborwerte lines=1
 84 974 286 68	text=Krankheiten und Symptome lines=2
-158 735 86 35	text=Weiter lines=1
-158 735 86 35	text=Weiter
-158 735 0 0	text=a a
-158 735 0 0	text=aa
 158 735 86 35	text=Weiter lines=1
 117 794 167 32	text=Überspringen lines=1
 # germanLight
@@ -96,8 +90,6 @@
 68 762 81 18	text=Laborwerte lines=1
 68 822 195 18	text=Krankheiten und Symptome lines=1
 175 742 52 20	text=Weiter lines=1
-175 742 51 20	text=Weiter lines=1
-175 742 51 20	text=Weiter lines=1
 152 801 98 18	text=Überspringen lines=1
 # koreanLight
 0 0 402 874	id=setup.flow role=other
@@ -129,6 +121,4 @@
 68 774 59 22	text=검사 결과 lines=1
 68 834 73 22	text=질병과 증상 lines=1
 185 740 32 25	text=계속 lines=1
-185 740 31 25	text=계속 lines=1
-185 740 31 25	text=계속 lines=1
 173 799 56 22	text=건너뛰기 lines=1

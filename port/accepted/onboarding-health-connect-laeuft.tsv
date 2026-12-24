@@ -78,7 +78,6 @@
 91 1487 279 68	text=Wie weit zurück synchronisieren? lines=2
 91 1557 279 125	text=Begrenzt den ersten Sync. Neue Werte werden danach immer live importiert. lines=4
 32 1690 205 35	text=Alles seit Beginn lines=1
-194 745 316 41	text=Mit Health Connect verbinden lines=1
 160 794 81 32	text=Später lines=1
 # germanLight
 20 130 362 67	role=staticText label=Mit Health Connect verbinden

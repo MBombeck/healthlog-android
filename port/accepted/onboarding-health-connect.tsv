@@ -38,9 +38,6 @@
 70 809 300 30	text=Limits the initial sync. New values are always imported live afterwards. lines=2
 32 848 82 20	text=Everything lines=1
 93 740 249 24	text=Connect to Health Connect lines=1
-60 740 249 24	text=Connect to Health Connect lines=1
-60 740 249 24	text=Connect to Health Connect lines=1
-60 740 249 24	text=Connect to Health Connect lines=1
 183 801 37 18	text=Later lines=1
 # germanLargestFont
 20 130 362 90	role=staticText label=Mit Health Connect verbinden
@@ -86,10 +83,6 @@
 111 695 100 41	text=Health lines=1
 219 695 131 41	text=Connect lines=1
 124 735 153 41	text=verbinden lines=1
-32 695 0 0	text=a a
-32 695 0 0	text=aa
-32 691 287 41	text=Mit Health Connect verbinden lines=1
-32 691 338 41	text=Mit Health Connect verbinden lines=1
 160 794 81 32	text=Später lines=1
 # germanLight
 20 130 362 67	role=staticText label=Mit Health Connect verbinden
@@ -131,9 +124,6 @@
 70 843 300 30	text=Begrenzt den ersten Sync. Neue Werte werden danach immer live importiert. lines=2
 32 882 126 20	text=Alles seit Beginn lines=1
 80 740 274 24	text=Mit Health Connect verbinden lines=1
-47 740 274 24	text=Mit Health Connect verbinden lines=1
-47 740 274 24	text=Mit Health Connect verbinden lines=1
-47 740 274 24	text=Mit Health Connect verbinden lines=1
 178 801 47 18	text=Später lines=1
 # koreanLight
 20 130 287 41	role=staticText label=Health Connect에 연결
@@ -175,7 +165,4 @@
 70 826 300 34	text=초기 동기화 범위를 제한해요. 이후 새 값은 항상 실시간으로 가져와요. lines=2
 32 868 32 25	text=전체 lines=1
 116 737 204 30	text=Health Connect에 연결 lines=1
-83 737 204 30	text=Health Connect에 연결 lines=1
-83 737 204 30	text=Health Connect에 연결 lines=1
-83 737 204 30	text=Health Connect에 연결 lines=1
 180 799 42 22	text=나중에 lines=1

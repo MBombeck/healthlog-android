@@ -92,7 +92,6 @@
 16 375 370 15	text=Units lines=1
 97 421 40 15	text=Metric lines=1
 261 421 49 15	text=Imperial lines=1
-32 413 49 20	text=Metric lines=1
 32 480 50 18	text=Weight lines=1
 335 479 19 20	text=kg lines=1
 32 540 106 18	text=Blood pressure lines=1
@@ -106,8 +105,6 @@
 276 766 77 20	text=Automatic lines=1
 32 843 73 18	text=Time zone lines=1
 305 843 42 18	text=Berlin lines=1
-32 843 73 18	text=Time zone lines=1
-32 843 42 18	text=Berlin lines=1
 32 890 338 33	text=Reminders, day boundaries and reports follow this time zone. lines=2
 158 90 86 20	text=Edit profile lines=1
 56 156 318 20	lines=1
@@ -231,7 +228,6 @@
 16 199 370 30	text=Einheiten lines=1
 90 259 53 15	text=Metrisch lines=1
 262 259 47 15	text=Imperial lines=1
-32 250 108 35	text=Metrisch lines=1
 32 304 99 32	text=Gewicht lines=1
 32 341 30 32	text=kg lines=1
 32 389 116 32	text=Blutdruck lines=1
@@ -364,7 +360,6 @@
 16 375 370 15	text=Einheiten lines=1
 89 421 55 15	text=Metrisch lines=1
 261 421 49 15	text=Imperial lines=1
-32 413 67 20	text=Metrisch lines=1
 32 480 58 18	text=Gewicht lines=1
 335 479 19 20	text=kg lines=1
 32 540 68 18	text=Blutdruck lines=1
@@ -378,8 +373,6 @@
 258 766 95 20	text=Automatisch lines=1
 32 843 61 18	text=Zeitzone lines=1
 305 843 42 18	text=Berlin lines=1
-32 843 61 18	text=Zeitzone lines=1
-32 843 42 18	text=Berlin lines=1
 32 890 338 33	text=Erinnerungen, Tagesgrenzen und Berichte folgen dieser Zeitzone. lines=2
 135 90 132 20	text=Profil bearbeiten lines=1
 56 156 318 20	lines=1
@@ -503,7 +496,6 @@
 16 369 370 19	text=단위 lines=1
 99 416 36 19	text=미터법 lines=1
 250 416 71 19	text=야드파운드법 lines=1
-32 409 47 25	text=미터법 lines=1
 32 474 28 22	text=체중 lines=1
 335 475 19 20	text=kg lines=1
 32 534 28 22	text=혈압 lines=1
@@ -517,8 +509,6 @@
 322 764 32 25	text=자동 lines=1
 32 841 42 22	text=시간대 lines=1
 305 843 42 18	text=Berlin lines=1
-32 841 42 22	text=시간대 lines=1
-32 841 42 18	text=Berlin lines=1
 32 890 284 19	text=알림, 하루의 경계와 보고서는 이 시간대를 따릅니다. lines=1
 160 87 83 25	text=프로필 편집 lines=1
 56 154 318 25	lines=1

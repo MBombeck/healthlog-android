@@ -13,9 +13,6 @@
 66 347 304 58	text=See how your own vitals shifted around an illness, computed on the server from your baseline. lines=3
 66 413 304 38	text=Looks back at what happened. It never predicts. lines=2
 161 497 109 20	text=Enable Illness lines=1
-133 497 109 20	text=Enable Illness lines=1
-133 497 108 20	text=Enable Illness lines=1
-133 497 108 20	text=Enable Illness lines=1
 175 74 51 20	text=Illness lines=1
 # germanLargestFont
 32 186 338 72	role=staticText label=Beschwerden & Symptome festhalten heading=True
@@ -32,12 +29,6 @@
 87 567 283 248	text=Sieh, wie sich deine Vitalwerte rund um eine Erkrankung gegenüber deinem Ausgangswert verändert haben, berechnet auf dem Server. lines=7
 87 824 283 104	text=Blickt zurück auf das Geschehene. Es sagt nichts voraus. lines=3
 91 967 263 35	text=Krankheit aktivieren lines=1
-48 967 263 35	text=Krankheit aktivieren lines=1
-48 967 263 35	text=Krankheit aktivieren
-48 967 0 0	text=a a
-48 967 0 0	text=aa
-48 967 127 35	text=Krankheit lines=1
-48 967 129 35	text=aktivieren lines=1
 163 74 77 20	text=Krankheit lines=1
 # germanLight
 53 186 296 20	role=staticText label=Beschwerden & Symptome festhalten heading=True
@@ -54,9 +45,6 @@
 66 347 304 78	text=Sieh, wie sich deine Vitalwerte rund um eine Erkrankung gegenüber deinem Ausgangswert verändert haben, berechnet auf dem Server. lines=4
 66 433 304 38	text=Blickt zurück auf das Geschehene. Es sagt nichts voraus. lines=2
 136 517 159 20	text=Krankheit aktivieren lines=1
-108 517 159 20	text=Krankheit aktivieren lines=1
-108 517 157 20	text=Krankheit aktivieren lines=1
-108 517 157 20	text=Krankheit aktivieren lines=1
 163 74 77 20	text=Krankheit lines=1
 # koreanLight
 142 186 118 25	role=staticText label=질환과 증상 기록 heading=True
@@ -73,7 +61,4 @@
 66 339 304 62	text=아팠던 기간 전후로 내 활력 징후가 어떻게 달라졌는지 볼 수 있어요. 서버가 내 기준값을 바탕으로 계산해요. lines=3
 66 409 304 22	text=지나간 일을 되돌아볼 뿐, 예측하지는 않아요. lines=1
 172 475 87 25	text=아픈 날 켜기 lines=1
-144 475 87 25	text=아픈 날 켜기 lines=1
-144 475 85 25	text=아픈 날 켜기 lines=1
-144 475 85 25	text=아픈 날 켜기 lines=1
 175 71 51 25	text=아픈 날 lines=1

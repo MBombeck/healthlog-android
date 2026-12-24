@@ -37,14 +37,11 @@
 32 415 29 18	text=Age lines=1
 284 415 63 18	text=41 years lines=1
 70 462 93 18	text=Edit in profile lines=1
-32 458 93 18	text=Edit in profile lines=1
-32 538 97 18	text=Injection sites lines=1
 32 538 97 18	text=Injection sites lines=1
 32 609 338 18	text=Medical history lines=1
 70 656 62 18	text=Allergies lines=1
 70 676 146 14	text=Substances and reactions lines=1
 70 724 99 18	text=Family history lines=1
-32 720 99 18	text=Family history lines=1
 70 808 108 18	text=Medical history lines=1
 70 828 159 14	text=Smoking, alcohol, shift work lines=1
 70 863 133 18	text=Life circumstances lines=1
@@ -152,14 +149,11 @@
 32 415 34 18	text=Alter lines=1
 283 415 64 18	text=41 Jahre lines=1
 70 462 139 18	text=Im Profil bearbeiten lines=1
-32 458 139 18	text=Im Profil bearbeiten lines=1
-32 538 114 18	text=Injektionsstellen lines=1
 32 538 114 18	text=Injektionsstellen lines=1
 32 609 338 18	text=Krankengeschichte lines=1
 70 656 63 18	text=Allergien lines=1
 70 676 125 14	text=Stoffe und Reaktionen lines=1
 70 724 131 18	text=Familienanamnese lines=1
-32 720 131 18	text=Familienanamnese lines=1
 70 808 75 18	text=Anamnese lines=1
 70 828 179 14	text=Rauchen, Alkohol, Schichtarbeit lines=1
 70 863 121 18	text=Lebensumstände lines=1
@@ -211,14 +205,11 @@
 32 443 28 22	text=나이 lines=1
 314 443 33 22	text=41세 lines=1
 70 492 101 22	text=프로필에서 편집 lines=1
-32 490 101 22	text=프로필에서 편집 lines=1
-32 568 59 22	text=주사 부위 lines=1
 32 568 59 22	text=주사 부위 lines=1
 32 641 338 22	text=병력 lines=1
 70 688 55 22	text=알레르기 lines=1
 70 712 60 18	text=물질과 반응 lines=1
 70 758 42 22	text=가족력 lines=1
-32 756 42 22	text=가족력 lines=1
 70 840 28 22	text=병력 lines=1
 70 864 107 18	text=흡연, 음주, 교대 근무 lines=1
 70 900 59 22	text=생활 환경 lines=1

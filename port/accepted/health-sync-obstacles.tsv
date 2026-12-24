@@ -20,27 +20,17 @@
 32 914 338 44	id=home.healthSync.later role=button label=Later actionable=True
 64 28 306 58	text=The battery use of HealthLog is restricted. Health data then arrives only while the app is open. lines=3
 145 108 112 20	text=Open Settings lines=1
-145 108 111 20	text=Open Settings lines=1
-145 108 111 20	text=Open Settings lines=1
 64 190 306 38	text=To save battery, Android holds HealthLog back. Health data then arrives late. lines=2
 145 250 112 20	text=Open Settings lines=1
-145 250 111 20	text=Open Settings lines=1
-145 250 111 20	text=Open Settings lines=1
 183 305 37 18	text=Later lines=1
 64 384 306 58	text=Samsung puts apps to sleep that you rarely open. Add HealthLog to the apps that never sleep. lines=3
 145 464 112 20	text=Open Settings lines=1
-145 464 111 20	text=Open Settings lines=1
-145 464 111 20	text=Open Settings lines=1
 183 519 37 18	text=Later lines=1
 64 598 306 38	text=Xiaomi starts HealthLog in the background only with autostart on. lines=2
 145 658 112 20	text=Open Settings lines=1
-145 658 111 20	text=Open Settings lines=1
-145 658 111 20	text=Open Settings lines=1
 183 713 37 18	text=Later lines=1
 64 792 306 58	text=If you do not open HealthLog for a few months, Android takes its permissions away. Turn that off for this app. lines=3
 145 872 112 20	text=Open Settings lines=1
-145 872 111 20	text=Open Settings lines=1
-145 872 111 20	text=Open Settings lines=1
 183 927 37 18	text=Later lines=1
 # germanLargestFont
 16 12 370 300	id=home.healthSync.obstacle role=other
@@ -64,42 +54,17 @@
 32 1546 338 44	id=home.healthSync.later role=button label=Später actionable=True
 64 28 306 212	text=Der Akkuverbrauch von HealthLog ist eingeschränkt. Gesundheitsdaten kommen dann nur an, solange die App offen ist. lines=6
 67 255 269 35	text=Einstellungen öffnen lines=1
-67 255 269 35	text=Einstellungen öffnen
-67 255 0 0	text=a a
-67 255 0 0	text=aa
-67 255 177 35	text=Einstellungen lines=1
-67 255 85 35	text=öffnen lines=1
 64 344 306 176	text=Um Akku zu sparen, bremst Android HealthLog aus. Gesundheitsdaten kommen dann verspätet an. lines=5
 67 535 269 35	text=Einstellungen öffnen lines=1
-67 535 269 35	text=Einstellungen öffnen
-67 535 0 0	text=a a
-67 535 0 0	text=aa
-67 535 177 35	text=Einstellungen lines=1
-67 535 85 35	text=öffnen lines=1
 160 591 81 32	text=Später lines=1
 64 677 306 176	text=Samsung versetzt selten geöffnete Apps in den Ruhezustand. Füge HealthLog zu den Apps hinzu, die nie schlafen. lines=5
 67 868 269 35	text=Einstellungen öffnen lines=1
-67 868 269 35	text=Einstellungen öffnen
-67 868 0 0	text=a a
-67 868 0 0	text=aa
-67 868 177 35	text=Einstellungen lines=1
-67 868 85 35	text=öffnen lines=1
 160 923 81 32	text=Später lines=1
 64 1009 306 104	text=Xiaomi startet HealthLog im Hintergrund nur, wenn Autostart an ist. lines=3
 67 1128 269 35	text=Einstellungen öffnen lines=1
-67 1128 269 35	text=Einstellungen öffnen
-67 1128 0 0	text=a a
-67 1128 0 0	text=aa
-67 1128 177 35	text=Einstellungen lines=1
-67 1128 85 35	text=öffnen lines=1
 160 1183 81 32	text=Später lines=1
 64 1269 306 212	text=Öffnest du HealthLog einige Monate nicht, nimmt Android der App die Berechtigungen weg. Schalte das für diese App aus. lines=6
 67 1496 269 35	text=Einstellungen öffnen lines=1
-67 1496 269 35	text=Einstellungen öffnen
-67 1496 0 0	text=a a
-67 1496 0 0	text=aa
-67 1496 177 35	text=Einstellungen lines=1
-67 1496 85 35	text=öffnen lines=1
 160 1552 81 32	text=Später lines=1
 # germanLight
 16 12 370 146	id=home.healthSync.obstacle role=other
@@ -123,27 +88,17 @@
 32 934 338 44	id=home.healthSync.later role=button label=Später actionable=True
 64 28 306 58	text=Der Akkuverbrauch von HealthLog ist eingeschränkt. Gesundheitsdaten kommen dann nur an, solange die App offen ist. lines=3
 120 108 163 20	text=Einstellungen öffnen lines=1
-120 108 162 20	text=Einstellungen öffnen lines=1
-120 108 162 20	text=Einstellungen öffnen lines=1
 64 190 306 58	text=Um Akku zu sparen, bremst Android HealthLog aus. Gesundheitsdaten kommen dann verspätet an. lines=3
 120 270 163 20	text=Einstellungen öffnen lines=1
-120 270 162 20	text=Einstellungen öffnen lines=1
-120 270 162 20	text=Einstellungen öffnen lines=1
 178 325 47 18	text=Später lines=1
 64 404 306 58	text=Samsung versetzt selten geöffnete Apps in den Ruhezustand. Füge HealthLog zu den Apps hinzu, die nie schlafen. lines=3
 120 484 163 20	text=Einstellungen öffnen lines=1
-120 484 162 20	text=Einstellungen öffnen lines=1
-120 484 162 20	text=Einstellungen öffnen lines=1
 178 539 47 18	text=Später lines=1
 64 618 306 38	text=Xiaomi startet HealthLog im Hintergrund nur, wenn Autostart an ist. lines=2
 120 678 163 20	text=Einstellungen öffnen lines=1
-120 678 162 20	text=Einstellungen öffnen lines=1
-120 678 162 20	text=Einstellungen öffnen lines=1
 178 733 47 18	text=Später lines=1
 64 812 306 58	text=Öffnest du HealthLog einige Monate nicht, nimmt Android der App die Berechtigungen weg. Schalte das für diese App aus. lines=3
 120 892 163 20	text=Einstellungen öffnen lines=1
-120 892 162 20	text=Einstellungen öffnen lines=1
-120 892 162 20	text=Einstellungen öffnen lines=1
 178 947 47 18	text=Später lines=1
 # koreanLight
 16 12 370 130	id=home.healthSync.obstacle role=other
@@ -167,25 +122,15 @@
 32 894 338 44	id=home.healthSync.later role=button label=나중에 actionable=True
 64 28 306 42	text=HealthLog의 배터리 사용이 제한되어 있어요. 앱이 열려 있을 때만 건강 데이터가 전송돼요. lines=2
 168 90 67 25	text=설정 열기 lines=1
-168 90 66 25	text=설정 열기 lines=1
-168 90 66 25	text=설정 열기 lines=1
 64 174 306 42	text=배터리를 아끼기 위해 Android가 HealthLog를 제한해요. 건강 데이터가 늦게 전송될 수 있어요. lines=2
 168 236 67 25	text=설정 열기 lines=1
-168 236 66 25	text=설정 열기 lines=1
-168 236 66 25	text=설정 열기 lines=1
 180 291 42 22	text=나중에 lines=1
 64 372 306 42	text=삼성은 자주 열지 않는 앱을 절전 상태로 바꿔요. HealthLog를 절전 예외 앱에 추가해 주세요. lines=2
 168 434 67 25	text=설정 열기 lines=1
-168 434 66 25	text=설정 열기 lines=1
-168 434 66 25	text=설정 열기 lines=1
 180 489 42 22	text=나중에 lines=1
 64 570 306 42	text=Xiaomi는 자동 시작이 켜져 있어야 백그라운드에서 HealthLog를 시작해요. lines=2
 168 632 67 25	text=설정 열기 lines=1
-168 632 66 25	text=설정 열기 lines=1
-168 632 66 25	text=설정 열기 lines=1
 180 687 42 22	text=나중에 lines=1
 64 768 306 62	text=몇 달 동안 HealthLog를 열지 않으면 Android가 권한을 회수해요. 이 앱에서는 그 기능을 꺼 주세요. lines=3
 168 850 67 25	text=설정 열기 lines=1
-168 850 66 25	text=설정 열기 lines=1
-168 850 66 25	text=설정 열기 lines=1
 180 905 42 22	text=나중에 lines=1

@@ -110,8 +110,6 @@
 32 1018 303 14	lines=1
 343 1018 27 14	text=0/20 lines=1
 180 1059 42 20	text=Done lines=1
-180 1059 41 20	text=Done lines=1
-180 1059 41 20	text=Done lines=1
 147 90 108 20	text=How are you? lines=1
 32 160 338 18	text=Groups lines=1
 68 215 58 18	text=Feelings lines=1
@@ -125,7 +123,6 @@
 68 455 45 18	text=Hobby lines=1
 68 475 35 14	text=0 tags lines=1
 70 515 77 18	text=New group lines=1
-32 511 77 18	text=New group lines=1
 32 594 338 18	text=Tags and order lines=1
 32 637 52 15	text=Feelings lines=1
 68 677 43 18	text=happy lines=1
@@ -152,7 +149,6 @@
 68 1283 46 18	text=Garten lines=1
 299 1285 7 14	text=7 lines=1
 70 1351 59 18	text=New tag lines=1
-32 1347 59 18	text=New tag lines=1
 32 1430 338 18	text=Archived tags lines=1
 68 1493 211 18	text=Chor lines=1
 299 1495 7 14	text=7 lines=1
@@ -268,10 +264,6 @@
 44 1011 262 35	text=Freien Tag hinzufügen … lines=1
 32 1070 280 29	lines=1
 320 1070 50 29	text=0/20 lines=1
-162 1118 77 35	text=Fertig lines=1
-162 1118 77 35	text=Fertig
-162 1118 0 0	text=a a
-162 1118 0 0	text=aa
 162 1118 77 35	text=Fertig lines=1
 141 90 119 20	text=Wie geht's dir? lines=1
 32 160 107 32	text=Gruppen lines=1
@@ -428,8 +420,6 @@
 32 1018 303 14	lines=1
 343 1018 27 14	text=0/20 lines=1
 178 1059 46 20	text=Fertig lines=1
-178 1059 45 20	text=Fertig lines=1
-178 1059 45 20	text=Fertig lines=1
 141 90 119 20	text=Wie geht's dir? lines=1
 32 160 338 18	text=Gruppen lines=1
 68 215 54 18	text=Gefühle lines=1
@@ -443,7 +433,6 @@
 68 455 45 18	text=Hobby lines=1
 68 475 38 14	text=0 Tags lines=1
 70 515 94 18	text=Neue Gruppe lines=1
-32 511 94 18	text=Neue Gruppe lines=1
 32 594 338 18	text=Tags und Reihenfolge lines=1
 32 637 49 15	text=Gefühle lines=1
 68 677 62 18	text=glücklich lines=1
@@ -470,7 +459,6 @@
 68 1283 46 18	text=Garten lines=1
 299 1285 7 14	text=7 lines=1
 70 1351 73 18	text=Neuer Tag lines=1
-32 1347 73 18	text=Neuer Tag lines=1
 32 1430 338 18	text=Archivierte Tags lines=1
 68 1493 211 18	text=Chor lines=1
 299 1495 7 14	text=7 lines=1
@@ -587,8 +575,6 @@
 32 1023 303 14	lines=1
 343 1023 27 14	text=0/20 lines=1
 185 1061 32 25	text=완료 lines=1
-185 1061 31 25	text=완료 lines=1
-185 1061 31 25	text=완료 lines=1
 156 87 91 25	text=오늘 어때요? lines=1
 32 160 338 22	text=그룹 lines=1
 68 215 28 22	text=감정 lines=1
@@ -602,7 +588,6 @@
 68 457 45 18	text=Hobby lines=1
 68 477 45 18	text=태그 0개 lines=1
 70 517 46 22	text=새 그룹 lines=1
-32 515 46 22	text=새 그룹 lines=1
 32 598 338 22	text=태그와 순서 lines=1
 32 645 24 19	text=감정 lines=1
 68 686 41 22	text=행복함 lines=1
@@ -629,7 +614,6 @@
 68 1304 46 18	text=Garten lines=1
 299 1306 7 14	text=7 lines=1
 70 1370 46 22	text=새 태그 lines=1
-32 1368 46 22	text=새 태그 lines=1
 32 1451 338 22	text=보관한 태그 lines=1
 68 1519 211 18	text=Chor lines=1
 299 1521 7 14	text=7 lines=1

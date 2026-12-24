@@ -119,14 +119,10 @@
 170 264 27 33	text=in lines=1
 204 264 28 33	text=17 lines=1
 167 297 68 33	text=days lines=1
-149 264 0 0	text=a a
-149 264 0 0	text=aa
 149 334 104 18	text=Cycle day 12
 157 334 39 18	text=Cycle lines=1
 200 334 25 18	text=day lines=1
 230 334 15 18	text=12 lines=1
-149 334 0 0	text=a a
-149 334 0 0	text=aa
 16 512 370 20	text=Prediction lines=1
 32 556 83 18	text=Next period lines=1
 246 556 124 18	text=Dec 15 to Dec 19 lines=1
@@ -252,7 +248,6 @@
 16 607 370 15	text=Secondary sign lines=1
 96 652 42 15	text=Mucus lines=1
 266 652 40 15	text=Cervix lines=1
-32 644 52 20	text=Mucus lines=1
 32 698 338 33	text=The symptothermal double-check pairs your temperature with this secondary sign. lines=2
 16 755 370 15	text=Privacy lines=1
 32 800 200 18	text=Encrypt sensitive categories lines=1
@@ -378,13 +373,9 @@
 160 229 35 44	text=in lines=1
 205 229 37 44	text=17 lines=1
 149 274 104 40	text=Tagen lines=1
-149 229 0 0	text=a a
-149 229 0 0	text=aa
 149 322 104 65	text=Zyklustag 12
 149 322 103 29	text=Zyklustag lines=1
 189 355 25 32	text=12 lines=1
-149 322 0 0	text=a a
-149 322 0 0	text=aa
 16 512 370 35	text=Vorhersage lines=1
 32 571 197 32	text=Nächste Periode lines=1
 32 605 251 32	text=15. Dez. bis 19. Dez. lines=1
@@ -509,7 +500,6 @@
 16 741 370 30	text=Sekundäres Zeichen lines=1
 93 801 47 15	text=Schleim lines=1
 236 801 99 15	text=Gebärmutterhals lines=1
-32 793 99 35	text=Schleim lines=1
 32 847 338 134	text=Die symptothermale Doppelkontrolle kombiniert deine Temperatur mit diesem sekundären Zeichen. lines=4
 16 1004 370 30	text=Privatsphäre lines=1
 32 1050 269 68	text=Sensible Kategorien verschlüsseln lines=2
@@ -636,13 +626,9 @@
 170 264 27 33	text=in lines=1
 204 264 28 33	text=17 lines=1
 157 297 88 33	text=Tagen lines=1
-149 264 0 0	text=a a
-149 264 0 0	text=aa
 149 334 104 18	text=Zyklustag 12
 158 334 67 18	text=Zyklustag lines=1
 229 334 15 18	text=12 lines=1
-149 334 0 0	text=a a
-149 334 0 0	text=aa
 16 512 370 20	text=Vorhersage lines=1
 32 556 117 18	text=Nächste Periode lines=1
 221 556 149 18	text=15. Dez. bis 19. Dez. lines=1
@@ -768,7 +754,6 @@
 16 607 370 15	text=Sekundäres Zeichen lines=1
 92 652 49 15	text=Schleim lines=1
 234 652 102 15	text=Gebärmutterhals lines=1
-32 644 61 20	text=Schleim lines=1
 32 698 338 33	text=Die symptothermale Doppelkontrolle kombiniert deine Temperatur mit diesem sekundären Zeichen. lines=2
 16 755 370 15	text=Privatsphäre lines=1
 32 800 242 18	text=Sensible Kategorien verschlüsseln lines=1
@@ -894,13 +879,9 @@
 149 274 104 41	text=17일 후
 157 274 55 41	text=17일 lines=1
 219 274 26 41	text=후 lines=1
-149 274 0 0	text=a a
-149 274 0 0	text=aa
 149 320 104 22	text=주기 12일째
 164 320 28 22	text=주기 lines=1
 196 320 43 22	text=12일째 lines=1
-149 320 0 0	text=a a
-149 320 0 0	text=aa
 16 512 370 25	text=예측 lines=1
 32 561 59 22	text=다음 생리 lines=1
 221 561 149 22	text=12월 15일~12월 19일 lines=1
@@ -1026,7 +1007,6 @@
 16 613 370 19	text=보조 징후 lines=1
 79 661 75 19	text=자궁경부 점액 lines=1
 262 661 48 19	text=자궁경부 lines=1
-32 654 98 25	text=자궁경부 점액 lines=1
 32 708 337 19	text=증상체온법 이중 확인은 체온과 이 보조 징후를 함께 확인해요. lines=1
 16 751 370 19	text=개인정보 보호 lines=1
 32 797 118 22	text=민감한 항목 암호화 lines=1

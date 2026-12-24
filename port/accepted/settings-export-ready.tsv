@@ -26,15 +26,8 @@
 32 220 338 18	text=Full backup (JSON / CSV) lines=1
 99 271 35 15	text=JSON lines=1
 272 271 27 15	text=CSV lines=1
-32 262 45 20	text=JSON lines=1
 161 320 108 20	text=Create export lines=1
-133 319 108 20	text=Create export lines=1
-133 319 107 20	text=Create export lines=1
-133 319 107 20	text=Create export lines=1
 177 380 75 20	text=Share file lines=1
-150 379 75 20	text=Share file lines=1
-150 379 74 20	text=Share file lines=1
-150 379 74 20	text=Share file lines=1
 32 462 338 18	text=Encrypted backup lines=1
 32 492 328 18	text=A passphrase-protected archive of all your data. lines=1
 44 547 314 20	lines=1
@@ -42,9 +35,6 @@
 44 603 314 20	lines=1
 44 603 314 20	text=Confirm passphrase lines=1
 113 661 201 20	text=Create encrypted backup lines=1
-88 661 201 20	text=Create encrypted backup lines=1
-88 661 198 20	text=Create encrypted backup lines=1
-88 661 198 20	text=Create encrypted backup lines=1
 32 711 338 30	text=The passphrase is never stored. Without it the archive cannot be recovered. lines=2
 32 787 81 18	text=Import data lines=1
 32 807 222 14	text=Bring measurements in from a CSV file. lines=1
@@ -83,21 +73,8 @@
 32 239 320 32	text=Voll-Backup (JSON / CSV) lines=1
 100 304 34 15	text=JSON lines=1
 273 304 26 15	text=CSV lines=1
-32 296 74 35	text=JSON lines=1
 118 347 207 35	text=Export erstellen lines=1
-77 345 207 35	text=Export erstellen lines=1
-77 345 208 35	text=Export erstellen
-77 345 0 0	text=a a
-77 345 0 0	text=aa
-77 345 87 35	text=Export lines=1
-77 345 113 35	text=erstellen lines=1
 148 406 147 35	text=Datei teilen lines=1
-107 404 147 35	text=Datei teilen lines=1
-107 404 148 35	text=Datei teilen
-107 404 0 0	text=a a
-107 404 0 0	text=aa
-107 404 68 35	text=Datei lines=1
-107 404 72 35	text=teilen lines=1
 32 496 292 32	text=Verschlüsseltes Backup lines=1
 32 540 338 68	text=Ein passwortgeschütztes Archiv all deiner Daten. lines=2
 44 645 314 35	lines=1
@@ -108,10 +85,6 @@
 98 778 207 35	text=Verschlüsseltes lines=1
 92 813 99 35	text=Backup lines=1
 197 813 113 35	text=erstellen lines=1
-48 778 0 0	text=a a
-48 778 0 0	text=aa
-48 774 270 35	text=Verschlüsseltes Backup erstellen lines=1
-48 774 306 35	text=Verschlüsseltes Backup erstellen lines=1
 32 867 338 125	text=Das Passwort wird nirgends gespeichert. Ohne es lässt sich das Archiv nicht wiederherstellen. lines=4
 32 1032 215 32	text=Daten importieren lines=1
 32 1066 307 61	text=Messwerte aus einer CSV-Datei einspielen. lines=2
@@ -150,15 +123,8 @@
 32 220 338 18	text=Voll-Backup (JSON / CSV) lines=1
 99 271 35 15	text=JSON lines=1
 272 271 27 15	text=CSV lines=1
-32 262 45 20	text=JSON lines=1
 152 320 125 20	text=Export erstellen lines=1
-125 319 125 20	text=Export erstellen lines=1
-125 319 123 20	text=Export erstellen lines=1
-125 319 123 20	text=Export erstellen lines=1
 171 380 88 20	text=Datei teilen lines=1
-143 379 88 20	text=Datei teilen lines=1
-143 379 88 20	text=Datei teilen lines=1
-143 379 88 20	text=Datei teilen lines=1
 32 462 338 18	text=Verschlüsseltes Backup lines=1
 32 492 333 18	text=Ein passwortgeschütztes Archiv all deiner Daten. lines=1
 44 547 314 20	lines=1
@@ -166,9 +132,6 @@
 44 603 314 20	lines=1
 44 603 314 20	text=Passwort bestätigen lines=1
 82 661 263 20	text=Verschlüsseltes Backup erstellen lines=1
-58 661 263 20	text=Verschlüsseltes Backup erstellen lines=1
-58 661 260 20	text=Verschlüsseltes Backup erstellen lines=1
-58 661 260 20	text=Verschlüsseltes Backup erstellen lines=1
 32 711 338 30	text=Das Passwort wird nirgends gespeichert. Ohne es lässt sich das Archiv nicht wiederherstellen. lines=2
 32 787 127 18	text=Daten importieren lines=1
 32 807 242 14	text=Messwerte aus einer CSV-Datei einspielen. lines=1
@@ -207,15 +170,8 @@
 32 220 338 22	text=전체 백업 (JSON / CSV) lines=1
 99 275 35 15	text=JSON lines=1
 272 275 27 15	text=CSV lines=1
-32 266 45 20	text=JSON lines=1
 158 322 114 25	text=내보내기 만들기 lines=1
-130 322 114 25	text=내보내기 만들기 lines=1
-130 322 112 25	text=내보내기 만들기 lines=1
-130 322 112 25	text=내보내기 만들기 lines=1
 181 382 67 25	text=파일 공유 lines=1
-154 382 67 25	text=파일 공유 lines=1
-154 382 66 25	text=파일 공유 lines=1
-154 382 66 25	text=파일 공유 lines=1
 32 466 338 22	text=암호화 백업 lines=1
 32 500 293 22	text=모든 데이터를 암호문구로 보호한 아카이브예요. lines=1
 44 559 314 25	lines=1
@@ -223,9 +179,6 @@
 44 620 314 25	lines=1
 44 620 314 25	text=암호문구 확인 lines=1
 146 680 134 25	text=암호화 백업 만들기 lines=1
-122 680 134 25	text=암호화 백업 만들기 lines=1
-122 680 131 25	text=암호화 백업 만들기 lines=1
-122 680 131 25	text=암호화 백업 만들기 lines=1
 32 733 338 34	text=암호문구는 저장되지 않아요. 암호문구가 없으면 아카이브를 복구할 수 없어요. lines=2
 32 808 101 22	text=데이터 가져오기 lines=1
 32 832 172 18	text=CSV 파일에서 측정값을 가져와요. lines=1

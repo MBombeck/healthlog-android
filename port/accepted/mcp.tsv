@@ -31,7 +31,6 @@
 32 630 260 14	text=health:read, Created: Nov 1, 2026, Never used lines=1
 32 666 51 18	text=Revoke lines=1
 70 726 90 18	text=Create token lines=1
-32 722 90 18	text=Create token lines=1
 32 805 338 18	text=What an assistant can see lines=1
 32 848 338 38	text=Your measurements, labs and medications, read-only unless you explicitly allow more. lines=2
 139 74 123 20	text=MCP connector lines=1
@@ -104,7 +103,6 @@
 32 646 274 14	text=health:read, Erstellt: 1. Nov. 2026, Nie verwendet lines=1
 32 682 80 18	text=Widerrufen lines=1
 70 742 107 18	text=Token erstellen lines=1
-32 738 107 18	text=Token erstellen lines=1
 32 821 338 18	text=Was ein Assistent sehen kann lines=1
 32 864 338 58	text=Deine Messwerte, Laborwerte und Medikamente, nur lesend, solange du nicht ausdrücklich mehr erlaubst. lines=3
 137 74 129 20	text=MCP-Connector lines=1
@@ -141,7 +139,6 @@
 32 655 277 18	text=health:read, 생성일: 2026년 11월 1일, 사용한 적 없음 lines=1
 32 691 28 22	text=해지 lines=1
 70 751 73 22	text=토큰 만들기 lines=1
-32 749 73 22	text=토큰 만들기 lines=1
 32 832 338 22	text=어시스턴트가 볼 수 있는 정보 lines=1
 32 879 338 42	text=측정값, 검사 결과, 약 정보예요. 직접 더 허용하지 않는 한 읽기 전용이에요. lines=2
 156 71 89 25	text=MCP 커넥터 lines=1

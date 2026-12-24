@@ -15,18 +15,12 @@
 32 174 338 38	text=One-time codes from an app like 1Password or Google Authenticator. lines=2
 32 236 157 14	text=7 recovery codes remaining lines=1
 70 280 194 18	text=Regenerate recovery codes lines=1
-32 276 194 18	text=Regenerate recovery codes lines=1
-32 340 239 18	text=Turn off two-factor authentication lines=1
 32 340 239 18	text=Turn off two-factor authentication lines=1
 32 419 338 18	text=Security keys lines=1
 32 449 300 18	text=Physical WebAuthn keys as a second factor. lines=1
 32 504 135 18	text=Rename “Blue key” lines=1
 237 506 110 14	text=Added Aug 2, 2026 lines=1
-32 504 135 18	text=Rename “Blue key” lines=1
-32 504 110 14	text=Added Aug 2, 2026 lines=1
 32 564 134 18	text=Remove “Blue key” lines=1
-32 564 134 18	text=Remove “Blue key” lines=1
-32 624 133 18	text=Add in the browser lines=1
 32 624 133 18	text=Add in the browser lines=1
 98 74 206 20	text=Two-factor authentication lines=1
 # germanLargestFont
@@ -71,18 +65,12 @@
 32 174 338 38	text=Einmalcodes aus einer App wie 1Password oder Google Authenticator. lines=2
 32 236 219 14	text=Noch 7 Wiederherstellungscodes übrig lines=1
 70 280 281 18	text=Wiederherstellungscodes neu erzeugen lines=1
-32 276 281 18	text=Wiederherstellungscodes neu erzeugen lines=1
-32 340 262 18	text=Zwei-Faktor-Anmeldung deaktivieren lines=1
 32 340 262 18	text=Zwei-Faktor-Anmeldung deaktivieren lines=1
 32 419 338 18	text=Sicherheitsschlüssel lines=1
 32 449 338 38	text=Physische WebAuthn-Schlüssel als zweiten Faktor. lines=2
 32 515 170 18	text=„Blue key“ umbenennen lines=1
 32 537 167 14	text=Hinzugefügt am 2. Aug. 2026 lines=1
-32 515 136 18	text=„Blue key“ umbenennen lines=1
-32 515 167 14	text=Hinzugefügt am 2. Aug. 2026 lines=1
 32 584 146 18	text=„Blue key“ entfernen lines=1
-32 584 146 18	text=„Blue key“ entfernen lines=1
-32 644 163 18	text=Im Browser hinzufügen lines=1
 32 644 163 18	text=Im Browser hinzufügen lines=1
 81 74 240 20	text=Zwei-Faktor-Authentifizierung lines=1
 # koreanLight
@@ -102,17 +90,11 @@
 32 178 338 42	text=1Password나 Google Authenticator 같은 앱에서 받는 일회용 코드예요. lines=2
 32 244 96 18	text=남은 복구 코드 7개 lines=1
 70 289 105 22	text=복구 코드 재발급 lines=1
-32 287 105 22	text=복구 코드 재발급 lines=1
-32 349 100 22	text=2단계 인증 끄기 lines=1
 32 349 100 22	text=2단계 인증 끄기 lines=1
 32 430 338 22	text=보안 키 lines=1
 32 464 313 22	text=2단계 인증 수단으로 쓰는 실물 WebAuthn 키예요. lines=1
 32 522 137 22	text=“Blue key” 이름 변경 lines=1
 214 524 133 18	text=2026년 8월 2일에 추가함 lines=1
-32 522 137 22	text=“Blue key” 이름 변경 lines=1
-32 522 133 18	text=2026년 8월 2일에 추가함 lines=1
 32 582 106 22	text=“Blue key” 삭제 lines=1
-32 582 106 22	text=“Blue key” 삭제 lines=1
-32 642 114 22	text=브라우저에서 추가 lines=1
 32 642 114 22	text=브라우저에서 추가 lines=1
 162 71 77 25	text=2단계 인증 lines=1

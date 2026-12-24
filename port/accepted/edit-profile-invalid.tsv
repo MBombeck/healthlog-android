@@ -78,7 +78,6 @@
 16 1053 370 15	text=Units lines=1
 97 1098 40 15	text=Metric lines=1
 261 1098 49 15	text=Imperial lines=1
-32 1090 49 20	text=Metric lines=1
 32 1157 50 18	text=Weight lines=1
 335 1156 19 20	text=kg lines=1
 32 1217 106 18	text=Blood pressure lines=1
@@ -92,8 +91,6 @@
 276 1443 77 20	text=Automatic lines=1
 32 1520 73 18	text=Time zone lines=1
 305 1520 42 18	text=Berlin lines=1
-32 1520 73 18	text=Time zone lines=1
-32 1520 42 18	text=Berlin lines=1
 32 1567 338 33	text=Reminders, day boundaries and reports follow this time zone. lines=2
 158 90 86 20	text=Edit profile lines=1
 # germanLargestFont
@@ -180,7 +177,6 @@
 16 1561 370 30	text=Einheiten lines=1
 90 1622 53 15	text=Metrisch lines=1
 262 1622 47 15	text=Imperial lines=1
-32 1613 108 35	text=Metrisch lines=1
 32 1667 99 32	text=Gewicht lines=1
 32 1703 30 32	text=kg lines=1
 32 1752 116 32	text=Blutdruck lines=1
@@ -280,7 +276,6 @@
 16 1095 370 15	text=Einheiten lines=1
 89 1140 55 15	text=Metrisch lines=1
 261 1140 49 15	text=Imperial lines=1
-32 1132 67 20	text=Metrisch lines=1
 32 1199 58 18	text=Gewicht lines=1
 335 1198 19 20	text=kg lines=1
 32 1259 68 18	text=Blutdruck lines=1
@@ -294,8 +289,6 @@
 258 1485 95 20	text=Automatisch lines=1
 32 1562 61 18	text=Zeitzone lines=1
 305 1562 42 18	text=Berlin lines=1
-32 1562 61 18	text=Zeitzone lines=1
-32 1562 42 18	text=Berlin lines=1
 32 1609 338 33	text=Erinnerungen, Tagesgrenzen und Berichte folgen dieser Zeitzone. lines=2
 135 90 132 20	text=Profil bearbeiten lines=1
 # koreanLight
@@ -378,7 +371,6 @@
 16 1045 370 19	text=단위 lines=1
 99 1092 36 19	text=미터법 lines=1
 250 1092 71 19	text=야드파운드법 lines=1
-32 1085 47 25	text=미터법 lines=1
 32 1150 28 22	text=체중 lines=1
 335 1151 19 20	text=kg lines=1
 32 1210 28 22	text=혈압 lines=1
@@ -392,7 +384,5 @@
 322 1440 32 25	text=자동 lines=1
 32 1517 42 22	text=시간대 lines=1
 305 1519 42 18	text=Berlin lines=1
-32 1517 42 22	text=시간대 lines=1
-32 1517 42 18	text=Berlin lines=1
 32 1566 284 19	text=알림, 하루의 경계와 보고서는 이 시간대를 따릅니다. lines=1
 160 87 83 25	text=프로필 편집 lines=1

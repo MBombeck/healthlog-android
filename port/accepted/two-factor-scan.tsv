@@ -13,8 +13,6 @@
 16 467 210 14	text=Enter the 6-digit code from your app: lines=1
 28 506 346 20	lines=1
 165 564 72 20	text=Continue lines=1
-165 564 72 20	text=Continue lines=1
-165 564 72 20	text=Continue lines=1
 132 90 139 20	text=Set up two-factor lines=1
 # germanLargestFont
 16 144 262 32	role=staticText label=Scanne den QR-Code
@@ -30,10 +28,6 @@
 16 497 283 33	text=EXAM PLEE XAMP LE lines=1
 16 542 370 61	text=Gib den 6-stelligen Code aus deiner App ein: lines=2
 28 627 346 35	lines=1
-158 692 86 35	text=Weiter lines=1
-158 692 86 35	text=Weiter
-158 692 0 0	text=a a
-158 692 0 0	text=aa
 158 692 86 35	text=Weiter lines=1
 111 90 180 20	text=Zwei-Faktor einrichten lines=1
 # germanLight
@@ -51,8 +45,6 @@
 16 467 252 14	text=Gib den 6-stelligen Code aus deiner App ein: lines=1
 28 506 346 20	lines=1
 175 564 52 20	text=Weiter lines=1
-175 564 51 20	text=Weiter lines=1
-175 564 51 20	text=Weiter lines=1
 111 90 180 20	text=Zwei-Faktor einrichten lines=1
 # koreanLight
 16 144 84 22	role=staticText label=QR 코드 스캔
@@ -69,6 +61,4 @@
 16 475 193 18	text=앱에 표시된 6자리 코드를 입력하세요: lines=1
 28 517 346 20	lines=1
 185 573 32 25	text=계속 lines=1
-185 573 31 25	text=계속 lines=1
-185 573 31 25	text=계속 lines=1
 145 87 113 25	text=2단계 인증 설정 lines=1

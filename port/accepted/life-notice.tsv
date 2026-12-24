@@ -65,8 +65,6 @@
 32 676 220 18	text=Valid since lines=1
 264 676 106 18	text=March 1, 2026 lines=1
 150 732 101 20	text=Save section lines=1
-150 732 100 20	text=Save section lines=1
-150 732 100 20	text=Save section lines=1
 155 803 73 18	text=Advanced lines=1
 32 871 204 18	text=Share this section with the AI lines=1
 32 904 338 30	text=Off means the Coach and the briefings never see these answers. lines=2
@@ -154,11 +152,6 @@
 32 1128 90 32	text=Gilt seit lines=1
 32 1164 167 32	text=1. März 2026 lines=1
 69 1227 263 35	text=Abschnitt speichern lines=1
-69 1227 264 35	text=Abschnitt speichern
-69 1227 0 0	text=a a
-69 1227 0 0	text=aa
-69 1227 127 35	text=Abschnitt lines=1
-69 1227 130 35	text=speichern lines=1
 129 1299 112 32	text=Erweitert lines=1
 32 1361 265 68	text=Diesen Abschnitt für die KI freigeben lines=2
 32 1431 338 61	text=Aus heißt: Coach und Briefings sehen diese Angaben nie. lines=2
@@ -246,8 +239,6 @@
 32 692 229 18	text=Gilt seit lines=1
 273 692 97 18	text=1. März 2026 lines=1
 121 748 160 20	text=Abschnitt speichern lines=1
-121 748 158 20	text=Abschnitt speichern lines=1
-121 748 158 20	text=Abschnitt speichern lines=1
 159 819 65 18	text=Erweitert lines=1
 32 887 259 18	text=Diesen Abschnitt für die KI freigeben lines=1
 32 920 338 14	text=Aus heißt: Coach und Briefings sehen diese Angaben nie. lines=1
@@ -335,8 +326,6 @@
 32 692 219 22	text=적용 시작 lines=1
 263 692 107 22	text=2026년 3월 1일 lines=1
 158 750 87 25	text=이 항목 저장 lines=1
-158 750 85 25	text=이 항목 저장 lines=1
-158 750 85 25	text=이 항목 저장 lines=1
 178 821 28 22	text=고급 lines=1
 32 889 123 22	text=이 항목을 AI와 공유 lines=1
 32 924 338 18	text=끄면 코치와 브리핑이 이 응답을 전혀 보지 않아요. lines=1

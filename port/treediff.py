@@ -3,7 +3,9 @@
 
     treediff.py check [DIR]             what CI runs after the tests: fails on every difference nobody has explained
     treediff.py open [DIR]              writes the differences of now into port/reference/open.tsv, the list of what is left to do
-    treediff.py sheet DIR BUNDLE OUT    a page with the picture pairs, the ones that differ most first
+    treediff.py sheet DIR BUNDLE OUT [FOLDER=VARIANT]
+                                        a page with the picture pairs, the ones that differ most first. BUNDLE may also
+                                        hold pictures without trees; a folder that does not say its language is named
 
 DIR holds the captures of a test run (`build/outputs/captures`), or an unpacked
 artifact of CI. The other side are port/reference/trees. A capture is compared
@@ -265,18 +267,23 @@ def write_open(folder, home=reference.HERE):
     return len(rows)
 
 
-def sheet(folder, bundle, out):
+def sheet(folder, bundle, out, named=None):
     """Both pictures of every pair and what the trees say, the worst first. Stays on this machine."""
-    theirs = {path.stem: {} for path in bundle.rglob("*.png")}
+    theirs, named = collections.defaultdict(dict), named or {}
     for path in bundle.rglob("*.png"):
-        if variant := reference.variant_of(str(path.parent.relative_to(bundle))) or reference.variant_of(path.stem):
+        place = str(path.parent.relative_to(bundle))
+        if variant := named.get(place) or reference.variant_of(place) or reference.variant_of(path.stem):
             theirs[path.stem][variant] = path
-    pairs, blocks = {pair.android: pair.ios for pair in read_pairs()}, []
-    for capture, variant, found, _ in sorted(compare_all(folder), key=lambda row: -len(row[2])):
-        ours = next(pathlib.Path(folder).glob(f"**/captures/{capture}/{variant}.png"), None)
-        other = theirs.get(pairs.get(capture, capture), {}).get(variant)
-        images = "".join(f'<img src="{html.escape(os.path.relpath(p, out.parent))}">' for p in (other, ours) if p)
-        blocks.append(f"<h2>{html.escape(capture)} {variant}: {len(found)}</h2><div>{images}<pre>{html.escape(chr(10).join(map(str, found)))}</pre></div>")
+    names = {pair.android: pair.ios for pair in read_pairs()}
+    compared = {(capture, variant): found for capture, variant, found, _ in compare_all(folder)}
+    ours = {(path.parent.name, path.stem): path for path in sorted(pathlib.Path(folder).glob("**/captures/*/*.png"))}
+    pairs = [(capture, variant, path, theirs.get(names.get(capture, capture), {}).get(variant)) for (capture, variant), path in ours.items()]
+    blocks = []
+    for capture, variant, here, there in sorted((pair for pair in pairs if pair[3]), key=lambda pair: (-len(compared.get(pair[:2], ())), pair[:2])):
+        found = compared.get((capture, variant))
+        words = "no tree, only the picture" if found is None else "\n".join(map(str, found)) or "no difference"
+        images = "".join(f'<img src="{html.escape(os.path.relpath(path, out.parent))}">' for path in (there, here))
+        blocks.append(f"<h2>{html.escape(capture)} {variant}</h2><div>{images}<pre>{html.escape(words)}</pre></div>")
     out.write_text("<!doctype html><meta charset=utf-8><title>iPhone and Android</title><style>body{font:14px sans-serif;margin:24px}"
                    "div{display:flex;gap:16px;align-items:start}img{width:300px;border:1px solid #999}pre{white-space:pre-wrap;flex:1}</style>"
                    + "".join(blocks), encoding="utf-8")
@@ -285,13 +292,13 @@ def sheet(folder, bundle, out):
 
 def main():
     arguments = sys.argv[1:]
-    if not arguments or arguments[0] not in ("check", "open", "sheet") or arguments[0] == "sheet" and len(arguments) != 4:
+    if not arguments or arguments[0] not in ("check", "open", "sheet") or arguments[0] == "sheet" and len(arguments) < 4:
         sys.exit(__doc__)
     folder = pathlib.Path(arguments[1]) if len(arguments) > 1 else PORT.parent
     if arguments[0] == "open":
         print(f"{write_open(folder)} differences are open")
     elif arguments[0] == "sheet":
-        print(f"{sheet(folder, pathlib.Path(arguments[2]), pathlib.Path(arguments[3]))} pairs")
+        print(f"{sheet(folder, pathlib.Path(arguments[2]), pathlib.Path(arguments[3]), dict(pair.split('=', 1) for pair in arguments[4:]))} pairs")
     else:
         problems, figures = check(folder)
         print("\n".join([*problems, figures]))

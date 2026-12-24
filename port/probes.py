@@ -48,7 +48,9 @@ def name_of(element):
 def nameless(screen):
     """Controls without a word of their own."""
     for element in screen["elements"]:
-        if element.get("actionable") and not element.get("label") and element["role"] in ("button", "switch", "checkbox", "slider", "popUpButton"):
+        # A wheel says its value, as on iOS.
+        said = element.get("label") or element["role"] == "slider" and element.get("value")
+        if element.get("actionable") and not said and element["role"] in ("button", "switch", "checkbox", "slider", "popUpButton"):
             frame = element["frame"]
             yield element.get("id") or f"{element['role']} at {frame['x']:g} {frame['y']:g}, {frame['width']:g} x {frame['height']:g}"
 

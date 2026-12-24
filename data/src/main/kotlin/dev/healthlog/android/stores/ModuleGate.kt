@@ -80,6 +80,11 @@ class ModuleGate(
         moduleAccess = moduleAccess?.minus(wireKey)
     }
 
+    fun applyModuleOptimistic(wireKey: String, enabled: Boolean) {
+        modules = modules.orEmpty() + (wireKey to enabled)
+        moduleAccess = moduleAccess?.plus(wireKey to if (enabled) ModuleAccessState.enabled else ModuleAccessState.disabled)
+    }
+
     /** A failure leaves what is known. */
     suspend fun load() {
         val resolved = tryOrNull { repo?.fetchModuleGateState() } ?: return
@@ -105,7 +110,6 @@ class ModuleGate(
     }
 }
 
-// omitted: aiCapabilityGate: what the account may do with AI, with the coach package; whether the server says it is `reportsAICapabilities`
 // omitted: serverFeaturesSink: the uploads of the health data read them, with the sync module
 // omitted: cachedDisabledKinds, cachedDisabledKindsModules: twenty-two lookups need no cache
-// omitted: setEnabled, applyModuleOptimistic, dropAccessEntriesContradicting: switching a module, with the settings package
+// omitted: setEnabled, dropAccessEntriesContradicting: switching a module, with the settings package

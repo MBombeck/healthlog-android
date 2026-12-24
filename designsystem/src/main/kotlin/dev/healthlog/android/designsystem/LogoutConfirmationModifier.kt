@@ -50,12 +50,18 @@ class LogoutConfirmationState {
 
 /** The one question before every sign-out. */
 object LogoutConfirmation {
-    val title: String
-        @Composable get() = localizedString("Sign out?")
-    val message: String
-        @Composable get() = localizedString("You will need to sign in again with your HealthLog account afterwards.")
-    val confirmTitle: String
-        @Composable get() = localizedString("Sign out")
+    /** Why the session ends: for good, or to start a new one right away. Both run the same sign-out. */
+    enum class Reason { signOut, signInAgain }
+
+    @Composable
+    fun title(reason: Reason = Reason.signOut): String = localizedString(if (reason == Reason.signOut) "Sign out?" else "session.renew.title")
+
+    @Composable
+    fun message(reason: Reason = Reason.signOut): String =
+        localizedString(if (reason == Reason.signOut) "You will need to sign in again with your HealthLog account afterwards." else "session.renew.message")
+
+    @Composable
+    fun confirmTitle(reason: Reason = Reason.signOut): String = localizedString(if (reason == Reason.signOut) "Sign out" else "session.renew.confirm")
     val cancelTitle: String
         @Composable get() = localizedString("Cancel")
 
@@ -74,12 +80,12 @@ object LogoutConfirmation {
 
 /** `.hlLogoutConfirmation(_:perform:)`: the caller keeps the state and the sign-out, this adds the question. */
 @Composable
-fun HlLogoutConfirmation(state: LogoutConfirmationState, perform: suspend () -> Unit) = HlConfirmDestructive(
-    title = LogoutConfirmation.title,
+fun HlLogoutConfirmation(state: LogoutConfirmationState, reason: LogoutConfirmation.Reason = LogoutConfirmation.Reason.signOut, perform: suspend () -> Unit) = HlConfirmDestructive(
+    title = LogoutConfirmation.title(reason),
     isPresented = state.isAsking,
     onDismiss = state::dialogWasLowered,
-    confirm = LogoutConfirmation.confirmTitle,
-    message = LogoutConfirmation.message,
+    confirm = LogoutConfirmation.confirmTitle(reason),
+    message = LogoutConfirmation.message(reason),
     confirmIdentifier = LogoutConfirmation.confirmButtonIdentifier,
     cancel = LogoutConfirmation.cancelTitle,
     cancelIdentifier = LogoutConfirmation.cancelButtonIdentifier,

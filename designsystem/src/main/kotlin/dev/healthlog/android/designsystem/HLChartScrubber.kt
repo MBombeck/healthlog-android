@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
@@ -67,8 +68,15 @@ object HLChartScrubber {
 
     // inlined: marks: drawSelection draws the line and the points, overSelection places the callout
     // omitted: chart_scrubber_selection, t_value_8e37: names of the marks for Audio Graphs of iOS; the chart speaks its own description
-    // omitted: hoverDate: a pointer over the chart is not followed, a mouse drags like a finger
+    // omitted: hoverDate: a pointer over the chart is not followed, a mouse drags like a finger; a tap reads its date in hlChartScrub
 }
+
+/**
+ * What a tap on a chart does for the card around it (`hlChartTap`). Set by a
+ * card that opens its chart on the whole screen; a chart whose own tap picks a
+ * point leaves it alone.
+ */
+val LocalHlChartTap = compositionLocalOf<(() -> Unit)?> { null }
 
 object HLScrubCallout {
     val surface: Color get() = HLColor.surfaceElevated
@@ -104,15 +112,19 @@ fun HLScrubCallout(title: String, value: String, modifier: Modifier = Modifier, 
 /**
  * `.hlChartScrub(_:)`: a finger that moves sideways over the plot chooses a
  * date, one that moves up or down scrolls the page. Each new reading ticks and
- * is spoken with [announcement] while a screen reader runs.
+ * is spoken with [announcement] while a screen reader runs. A tap beside the
+ * scrub chooses a point for a page that shows more about it ([onPick]), or
+ * opens the chart where it has nothing to pick ([LocalHlChartTap]).
  */
 @Suppress("DEPRECATION") // announceForAccessibility: a live region would also speak while the finger is still moving
 @Composable
-fun Modifier.hlChartScrub(selectedDate: Instant?, proxy: HLChartProxy?, onSelect: (Instant?) -> Unit, announcement: (Instant) -> String? = { null }): Modifier {
+fun Modifier.hlChartScrub(selectedDate: Instant?, proxy: HLChartProxy?, onSelect: (Instant?) -> Unit, announcement: (Instant) -> String? = { null }, onPick: ((Instant) -> Unit)? = null): Modifier {
     val haptics = LocalHapticFeedback.current
     val view = LocalView.current
     val current by rememberUpdatedState(proxy)
     val select by rememberUpdatedState(onSelect)
+    val pick by rememberUpdatedState(onPick)
+    val cardTap by rememberUpdatedState(LocalHlChartTap.current)
     OnChange(selectedDate) { _, date ->
         haptics.performHapticFeedback(HLChartScrubber.haptic)
         if (date != null) announcement(date)?.let(view::announceForAccessibility)
@@ -120,7 +132,16 @@ fun Modifier.hlChartScrub(selectedDate: Instant?, proxy: HLChartProxy?, onSelect
     return pointerInput(Unit) {
         awaitEachGesture {
             val down = awaitFirstDown(requireUnconsumed = false)
-            val start = awaitHorizontalTouchSlopOrCancellation(down.id) { change, _ -> change.consume() } ?: return@awaitEachGesture
+            val start = awaitHorizontalTouchSlopOrCancellation(down.id) { change, _ -> change.consume() }
+            if (start == null) {
+                // Lifted where it came down and nobody else took it: a tap.
+                val up = currentEvent.changes.firstOrNull { it.id == down.id }
+                val moved = up == null || (up.position - down.position).getDistance() > viewConfiguration.touchSlop
+                if (moved || up.pressed || up.isConsumed || up.uptimeMillis - down.uptimeMillis >= viewConfiguration.longPressTimeoutMillis) return@awaitEachGesture
+                val picks = pick
+                if (picks != null) current?.date(atX = up.position.x)?.let(picks) else cardTap?.invoke()
+                return@awaitEachGesture
+            }
             select(current?.date(atX = start.position.x))
             horizontalDrag(start.id) { change ->
                 select(current?.date(atX = change.position.x))
@@ -132,3 +153,4 @@ fun Modifier.hlChartScrub(selectedDate: Instant?, proxy: HLChartProxy?, onSelect
 }
 
 // inlined: HLSpace.xs 1 of 2: overSelection sets the callout this far above the plot
+// inlined: HLChartTap, action: LocalHlChartTap holds the action itself

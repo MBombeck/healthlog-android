@@ -257,3 +257,4 @@ internal fun HLBarSymbol(systemImage: String, filled: Boolean = false) = Box(Mod
 // omitted: hlPageActions: HLPageActions, for the trailing place of HLNavigationPage
 // omitted: font hlTitle3 0 of 1: the size of a foreign control; Share is one of ours
 // inlined: symbol: HLBarSymbol
+// omitted: HLAnchoredAction, HLAnchoredActionModifier, anchored, isPresented, onDismiss, hlAnchored: a popover at the symbol; the page shows the sheet the action asks for

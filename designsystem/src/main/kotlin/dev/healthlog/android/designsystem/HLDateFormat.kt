@@ -62,6 +62,17 @@ enum class HLDateFormat(override val rawValue: String) : RawRepresentable {
     fun formatDateTime(date: Instant, style: Style = Style.abbreviated, timeFormat: HLTimeFormat = HLTimeFormat.auto): String =
         LocaleFormats.current.date(date, style.skeleton + timeFormat.skeleton, dateTimeLocale(locale(style), timeFormat), HLClock.zone())
 
+    /**
+     * The day and the time of [date] with the fields of [skeleton] spelled out,
+     * both in the form the person chose; the year too when it is another one.
+     * Swift hands out the locale (`spelledDateTimeLocale`), here the language
+     * needs the fields as well.
+     */
+    fun spelledDateTime(date: Instant, skeleton: String, hasTime: Boolean, now: Instant, calendar: Calendar, defaults: UserDefaults): String {
+        val clock = HLTimeFormat.current(defaults)
+        return appendingYearIfNeeded(date, if (hasTime) skeleton + clock.skeleton else skeleton, now, dateTimeLocale(locale(Style.complete), clock), calendar)
+    }
+
     companion object {
         const val defaultsKey = "hl.settings.dateFormat"
 
@@ -109,3 +120,5 @@ enum class HLDateFormat(override val rawValue: String) : RawRepresentable {
         }
     }
 }
+
+// inlined: spelledDateTimeLocale: spelledDateTime

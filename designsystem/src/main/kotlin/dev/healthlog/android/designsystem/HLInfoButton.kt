@@ -55,3 +55,4 @@ fun HlHeaderCircle(modifier: Modifier = Modifier, content: @Composable () -> Uni
     Box(surface.size(side), contentAlignment = Alignment.Center) { content() }
 }
 // omitted: hlZoomSource, hlZoomTransition: a sheet rises from below, it does not grow out of the button
+// omitted: hlAnchored: a popover in a regular window of an iPad; here it is the sheet above

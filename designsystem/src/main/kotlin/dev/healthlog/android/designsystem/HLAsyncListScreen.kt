@@ -43,13 +43,17 @@ fun HLAsyncListSkeletonRows(modifier: Modifier = Modifier, rowCount: Int = 6) {
     val loading = localizedString("Loading")
     Section(modifier.clearAndSetSemantics { contentDescription = loading }) {
         repeat(rowCount) {
-            Row(Modifier.padding(vertical = HLSpace.xxs), horizontalArrangement = Arrangement.spacedBy(HLSpace.md), verticalAlignment = Alignment.CenterVertically) {
-                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(HLSpace.xs)) {
-                    HLSkeleton(HLSkeleton.Shape.capsule, width = 160.dp, height = 16.dp)
-                    HLSkeleton(HLSkeleton.Shape.capsule, width = 100.dp, height = 12.dp)
-                }
-                HLSkeleton(HLSkeleton.Shape.capsule, width = 56.dp, height = 16.dp)
-            }
+            HLSkeletonRow(Modifier.padding(vertical = HLSpace.xxs))
         }
     }
+}
+
+/** The silhouette of one row: a title over a line, a value at the end. */
+@Composable
+fun HLSkeletonRow(modifier: Modifier = Modifier) = Row(modifier, horizontalArrangement = Arrangement.spacedBy(HLSpace.md), verticalAlignment = Alignment.CenterVertically) {
+    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(HLSpace.xs)) {
+        HLSkeleton(HLSkeleton.Shape.capsule, width = 160.dp, height = 16.dp)
+        HLSkeleton(HLSkeleton.Shape.capsule, width = 100.dp, height = 12.dp)
+    }
+    HLSkeleton(HLSkeleton.Shape.capsule, width = 56.dp, height = 16.dp)
 }

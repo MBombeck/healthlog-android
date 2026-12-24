@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -113,6 +114,8 @@ internal fun NavigationBar(
     modifier: Modifier = Modifier,
     leading: (@Composable () -> Unit)? = null,
     trailing: (@Composable () -> Unit)? = null,
+    /** The face of a title the page sets itself, `ToolbarItem(placement: .principal)`. The system's own keeps 17 pt at every text size. */
+    titleRole: HLTextRole? = null,
 ) {
     val top = topInset + rowTop
     val height = top + NavigationBarMetrics.row + NavigationBarMetrics.below
@@ -124,8 +127,9 @@ internal fun NavigationBar(
             .hlScrollEdge(HLScrollEdge.top, solid = (top + NavigationBarMetrics.row * 0.75f) / height)
             .padding(start = HLLayout.pageMargin, top = top, end = HLLayout.pageMargin, bottom = NavigationBarMetrics.below),
         title = {
-            // The title keeps 17 pt at every text size.
-            if (title != null) {
+            if (title != null && titleRole != null) {
+                Text(title, titleRole, Modifier.semantics { heading() }, lineLimit = 1, multilineTextAlignment = TextAlign.Center)
+            } else if (title != null) {
                 Text(
                     title,
                     Modifier.semantics { heading() },
@@ -189,18 +193,26 @@ fun HLNavigationPage(
     title: String? = null,
     actions: HLTabHeaderActions = HLTabHeaderActions.none,
     trailing: (@Composable () -> Unit)? = null,
+    /** `.hlPushedPageHead(_:)`: the name of a page that heads itself with an [HLTabHeader]. The bar takes it over once that has scrolled away. */
+    pushedHead: String? = null,
     /** `.navigationBarBackButtonHidden(true)` with a cross in its place: a step inside the page is left, not the page. */
     close: HLPageClose? = null,
     content: @Composable () -> Unit,
 ) = HLGlassScope {
     val top = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
     val isTopPage = LocalIsTopPage.current
+    val head = remember(pushedHead != null) { if (pushedHead != null) HLPushedPageHead() else null }
     val hasBar = onBack != null || close != null || title != null || actions.items.isNotEmpty() || trailing != null
     Box(modifier.fillMaxSize().hlScreenBackground()) {
-        HLGlassContent { SafeArea(top = top + if (hasBar) NavigationBarMetrics.pageHeight else 0.dp, content = content) }
+        HLGlassContent {
+            CompositionLocalProvider(LocalHLPushedPageHead provides head) {
+                SafeArea(top = top + if (hasBar) NavigationBarMetrics.pageHeight else 0.dp, content = content)
+            }
+        }
         if (hasBar) {
             NavigationBar(
-                title = title,
+                title = title ?: pushedHead.takeIf { head?.namesPage() == true },
+                titleRole = if (title == null) HLTextRole.areaHeader else null,
                 rowTop = NavigationBarMetrics.pageTop,
                 topInset = top,
                 leading = when {

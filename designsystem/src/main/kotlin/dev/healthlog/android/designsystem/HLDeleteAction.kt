@@ -74,9 +74,13 @@ class HLDeleteRunner {
         private set
     internal var isAsking by mutableStateOf(false)
 
-    /** What a tap on a delete control does: ask, or delete. */
-    internal fun trigger(action: HLDeleteAction) {
-        if (isRunning) return
+    /**
+     * What a tap on a delete control does: ask, or delete. [endsSwipe]: the
+     * touch is the end of a sideways pull on the row the control stands in
+     * ([LocalHlSwipeIsActive]), and no tap.
+     */
+    internal fun trigger(action: HLDeleteAction, endsSwipe: Boolean = false) {
+        if (isRunning || endsSwipe) return
         if (action.requiresConfirmation) {
             asked = action
             isAsking = true
@@ -120,7 +124,7 @@ class HLDeleteRunner {
 
 /** The question in front of a confirmed deletion. An undoable one has none. */
 @Composable
-internal fun HLDeleteQuestion(runner: HLDeleteRunner) {
+internal fun HLDeleteConfirmation(runner: HLDeleteRunner) {
     val question = runner.asked?.question
     HlConfirmDestructive(
         title = question?.title.orEmpty(),
@@ -143,7 +147,7 @@ internal val LocalHLDeleteRunner = compositionLocalOf<HLDeleteRunner?> { null }
 fun HlDeleteConfirmation(content: @Composable () -> Unit) {
     val runner = remember { HLDeleteRunner() }
     CompositionLocalProvider(LocalHLDeleteRunner provides runner, content = content)
-    HLDeleteQuestion(runner)
+    HLDeleteConfirmation(runner)
 }
 
 // inlined: hlSwipeDelete, HLSwipeDelete: HLDeleteAction+Swipe.kt
@@ -190,10 +194,22 @@ object HLDeleteButton {
 
 /** The delete button outside a swipe and a menu. Without a [title] it says the word of its action. */
 @Composable
-fun HLDeleteButton(form: HLDeleteButton.Form, action: HLDeleteAction, modifier: Modifier = Modifier, title: String? = null, enabled: Boolean = true) {
-    val runner = remember { HLDeleteRunner() }
+fun HLDeleteButton(
+    form: HLDeleteButton.Form,
+    action: HLDeleteAction,
+    modifier: Modifier = Modifier,
+    title: String? = null,
+    enabled: Boolean = true,
+    /** How wide the [HLDeleteButton.Form.page] button stands; the other forms do not read it. */
+    width: HLButton.Width = HLButton.Width.full,
+    /** The runner of a row that offers the same deletion in more than one way (the sign, a pull, the long-press menu). The row itself asks the question. */
+    rowRunner: HLDeleteRunner? = null,
+) {
+    val own = remember { HLDeleteRunner() }
+    val runner = rowRunner ?: own
+    val swipeIsActive = LocalHlSwipeIsActive.current
     val label = title ?: if (form == HLDeleteButton.Form.remove) localizedString("Remove") else action.wordText
-    val trigger = { runner.trigger(action) }
+    val trigger = { runner.trigger(action, endsSwipe = swipeIsActive) }
     val isEnabled = enabled && !runner.isRunning
     when (form) {
         HLDeleteButton.Form.row -> Button(trigger, modifier, isEnabled) {
@@ -201,16 +217,19 @@ fun HLDeleteButton(form: HLDeleteButton.Form, action: HLDeleteAction, modifier: 
                 Text(label, font = HLRowTitle.font, foregroundStyle = HLColor.statusBad)
             }
         }
-        HLDeleteButton.Form.page -> HLButton(label, modifier, variant = HLButton.Variant.destructive, isLoading = runner.isRunning, enabled = enabled, action = trigger)
+        HLDeleteButton.Form.page -> HLButton(label, modifier, variant = HLButton.Variant.destructive, width = width, isLoading = runner.isRunning, enabled = enabled, action = trigger)
         HLDeleteButton.Form.icon -> Glyph(action.symbol, HLRowTitle.font, label, modifier, isEnabled, trigger)
         HLDeleteButton.Form.remove -> Glyph(HLDeleteButton.removeSymbol, Font.hlTitle3, label, modifier, isEnabled, trigger)
         HLDeleteButton.Form.bar -> {
-            val active = LocalHLDeleteRunner.current ?: runner
-            Button({ active.trigger(action) }, modifier, enabled && !active.isRunning) { Label(label, action.symbol, font = Font.hlBody, foregroundStyle = HLColor.statusBad) }
+            val active = rowRunner ?: LocalHLDeleteRunner.current ?: own
+            Button({ active.trigger(action, endsSwipe = swipeIsActive) }, modifier, enabled && !active.isRunning) { Label(label, action.symbol, font = Font.hlBody, foregroundStyle = HLColor.statusBad) }
         }
     }
-    HLDeleteQuestion(runner)
+    if (rowRunner == null) HLDeleteConfirmation(own)
 }
+
+// inlined: activeRunner: runner, or active in a bar
+// inlined: tap: trigger
 
 @Composable
 private fun Glyph(symbol: String, font: Font, label: String, modifier: Modifier, enabled: Boolean, action: () -> Unit) = Button(

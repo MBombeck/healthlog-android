@@ -140,6 +140,9 @@ data class HLRowConfiguration(
 
         /** As above from XXL on, and below that whenever a title without a subtitle does not fit beside the trailing slot. */
         whenTight,
+
+        /** The trailing slot stands under the text at every size: the text is what the reader came for and keeps the full width. */
+        always,
     }
 
     enum class TrailingFit {
@@ -219,6 +222,7 @@ fun HLRowLayout(
                 subtitle == null -> ViewThatFits(forms = listOf<@Composable () -> Unit>({ row.sideBySide(titleOnOneLine = true) }, { row.stacked() }))
                 else -> row.sideBySide(titleOnOneLine = false)
             }
+            HLRowConfiguration.Stacking.always -> row.stacked()
         }
     }
 }
@@ -430,6 +434,7 @@ fun HLRowTitle(title: String, modifier: Modifier = Modifier) = Text(title, modif
  * At the accessibility sizes nothing is cut.
  */
 object HLRowLineLimits {
+    // omitted: hlRowTitleLines, titleLines: two lines in a list that stands narrow beside its detail on an iPad
     fun title(limitsLines: Boolean, dynamicTypeSize: DynamicTypeSize): Int? = if (limitsLines && !dynamicTypeSize.isAccessibilitySize) 1 else null
     fun subtitle(limitsLines: Boolean, dynamicTypeSize: DynamicTypeSize): Int? = if (limitsLines && !dynamicTypeSize.isAccessibilitySize) 2 else null
 }

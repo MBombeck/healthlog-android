@@ -151,7 +151,12 @@ private class Place {
  * there were none.
  */
 @Composable
-fun ContextMenu(menu: MenuContent.() -> Unit, modifier: Modifier = Modifier, isEnabled: Boolean = true, content: @Composable () -> Unit) {
+fun ContextMenu(menu: MenuContent.() -> Unit, modifier: Modifier = Modifier, isEnabled: Boolean = true, content: @Composable () -> Unit) =
+    ContextMenu(speaksEntries = true, menu, modifier, isEnabled, content)
+
+/** @param speaksEntries `false` where the content already offers the entries to a screen reader itself */
+@Composable
+internal fun ContextMenu(speaksEntries: Boolean, menu: MenuContent.() -> Unit, modifier: Modifier = Modifier, isEnabled: Boolean = true, content: @Composable () -> Unit) {
     var isPresented by remember { mutableStateOf(false) }
     val haptics = LocalHapticFeedback.current
     val open by rememberUpdatedState {
@@ -169,7 +174,7 @@ fun ContextMenu(menu: MenuContent.() -> Unit, modifier: Modifier = Modifier, isE
                 place.size = it.size
             }
             .semantics {
-                customActions = entries.filter { it.enabled }.map { entry ->
+                if (speaksEntries) customActions = entries.filter { it.enabled }.map { entry ->
                     CustomAccessibilityAction(entry.title) {
                         entry.action()
                         true

@@ -36,7 +36,7 @@ fun SymptomQuickEntryPage(container: AppContainer, onBack: () -> Unit) {
             val definitions = SymptomEventsRepository(api = container.api).definitions()
             // The episodes only offer a link; without them the page works too.
             container.illnessStore.load()
-            state = SymptomQuickEntryState.loaded(definitions = definitions, episodes = container.illnessStore.episodes)
+            state = SymptomQuickEntryState.loaded(definitions = definitions, episodes = container.illnessStore.linkableEpisodes)
         } catch (cancellation: CancellationException) {
             throw cancellation
         } catch (error: Exception) {

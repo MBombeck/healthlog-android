@@ -8,7 +8,7 @@ import dev.healthlog.android.models.VaccinationPatch
 import dev.healthlog.android.models.VaccinationSite
 import dev.healthlog.android.screens.HealthRecordTest
 import dev.healthlog.android.screens.HealthRecordWorld
-import dev.healthlog.android.services.IdempotencyKey
+import dev.healthlog.android.services.CreateAttempt
 import dev.healthlog.android.stores.VaccinationsAvailability
 import dev.healthlog.android.stores.VaccinationsStore
 import dev.healthlog.android.util.hlJson
@@ -140,12 +140,14 @@ class VaccinationsTests : HealthRecordTest() {
     fun `a new dose is one request, and the answer takes the place of the preview`() = onStore(201 to """{"data":${dose151("null")},"error":null}""") { store, world ->
         val draft = VaccinationDraft.of(null, now = noon("2026-11-28")).copy(choice = VaccinationDraft.Choice.Catalog("tdap"), lotNumber = "  AB12 ", doseNumber = 4, note = "\n")
         val body = checkNotNull(draft.createBody(expiryKey = null, dateOnly = true))
+        val attempt = CreateAttempt<VaccinationCreate>()
+        val key = attempt.key.raw
         val preview = draft.preview(of = null, id = "pending-1", customVaccines = emptyList(), practitioners = emptyList(), expiryKey = null)
-        assertEquals("vac_new", store.create(body, preview = preview, idempotencyKey = IdempotencyKey("key-1"))?.id)
+        assertEquals("vac_new", store.create(body, preview = preview, attempt = attempt)?.id)
         assertEquals(listOf("vac_new", "vac_flu", "vac_old"), store.vaccinations.map { it.id })
         val (request, sent) = sent(world)
         assertEquals("POST /api/vaccinations", request)
-        assertEquals("key-1", world.asked.last { it.method == "POST" && it.path == "/api/vaccinations" }.key)
+        assertEquals(key, world.asked.last { it.method == "POST" && it.path == "/api/vaccinations" }.key)
         assertEquals(mapOf("occurredAt" to "2026-11-28", "antigenSlug" to "tdap", "lotNumber" to "AB12", "doseNumber" to "4"), sent.mapValues { it.value.jsonPrimitive.content })
         assertNull(store.lastError)
     }
@@ -156,7 +158,7 @@ class VaccinationsTests : HealthRecordTest() {
             onStore(422 to """{"data":null,"error":"occurredAt: must not be in the future","meta":{"errorCode":"$code"}}""") { store, _ ->
                 val before = store.vaccinations
                 val preview = Vaccination(id = "pending-2", occurredAt = "2026-11-01")
-                assertNull(store.create(VaccinationCreate(occurredAt = "2026-11-01"), preview = preview, idempotencyKey = IdempotencyKey("key-2")))
+                assertNull(store.create(VaccinationCreate(occurredAt = "2026-11-01"), preview = preview, attempt = CreateAttempt()))
                 assertEquals(before, store.vaccinations)
                 assertEquals(localized(sentence), store.lastError)
             }

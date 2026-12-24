@@ -45,6 +45,8 @@ import dev.healthlog.android.designsystem.localizedString
 import dev.healthlog.android.designsystem.rememberDeleteMenuEntry
 import dev.healthlog.android.designsystem.rememberPageStore
 import dev.healthlog.android.models.illness.IllnessEpisodeDTO
+import dev.healthlog.android.repositories.OutboxQueue
+import dev.healthlog.android.repositories.isProvisionalEntityID
 import dev.healthlog.android.screens.HealthRecordRoutes
 import dev.healthlog.android.screens.shared.RelatedRecordsLoadedSection
 import dev.healthlog.android.screens.shared.RelatedRecordsModel
@@ -89,7 +91,7 @@ fun IllnessEpisodeDetailScreen(container: AppContainer, store: IllnessStore, epi
     var showResolveConfirm by rememberSaveable { mutableStateOf(false) }
 
     LaunchedEffect(Unit) { store.select(state.current) }
-    LaunchedEffect(current.id) { state.related.load { container.illnessRepo.episode(current.id).related?.items } }
+    LaunchedEffect(current.id) { if (!OutboxQueue.isProvisionalEntityID(current.id)) state.related.load { container.illnessRepo.episode(current.id).related?.items } }
 
     // The delete in the menu of the bar asks here.
     HlDeleteConfirmation {

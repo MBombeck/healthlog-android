@@ -38,7 +38,9 @@ import dev.healthlog.android.models.ServerFeatureKeys
 import dev.healthlog.android.models.SymptomDefinition
 import dev.healthlog.android.models.SymptomEvent
 import dev.healthlog.android.models.illness.IllnessEpisodeDTO
+import dev.healthlog.android.repositories.OutboxQueue
 import dev.healthlog.android.repositories.SymptomEventsRepository
+import dev.healthlog.android.repositories.isProvisionalEntityID
 import dev.healthlog.android.services.ServerVersionInfo
 import dev.healthlog.android.services.isAtLeast
 import dev.healthlog.android.stores.AppContainer
@@ -60,6 +62,8 @@ object EpisodeSymptomsSection {
 @Composable
 fun EpisodeSymptomsSection(container: AppContainer, store: IllnessStore, episode: IllnessEpisodeDTO) {
     if (!EpisodeSymptomsSection.isAvailable(serverVersion = KnownServerVersion.observed.value)) return
+    // Nothing can be filed under an episode the server does not know yet.
+    if (OutboxQueue.isProvisionalEntityID(episode.id)) return
     val model = rememberPageStore("illness.symptoms") { EpisodeSymptomsModel() }
     LaunchedEffect(episode.id) {
         val repo = SymptomEventsRepository(api = container.api)
@@ -74,7 +78,7 @@ fun EpisodeSymptomsSection(container: AppContainer, store: IllnessStore, episode
         path?.add(
             PushedPage {
                 SymptomEventSheet(
-                    mode = mode, episode = episode, episodes = store.episodes,
+                    mode = mode, episode = episode, episodes = store.linkableEpisodes,
                     repository = SymptomEventsRepository(api = container.api, outbox = container.outbox),
                     onBack = { path.pop() },
                 ) { model.reload() }

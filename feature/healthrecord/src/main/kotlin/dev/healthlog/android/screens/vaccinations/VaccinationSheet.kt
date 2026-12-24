@@ -53,9 +53,10 @@ import dev.healthlog.android.designsystem.hlAnimation
 import dev.healthlog.android.designsystem.localizedString
 import dev.healthlog.android.designsystem.swiftUISmooth
 import dev.healthlog.android.models.Vaccination
+import dev.healthlog.android.models.VaccinationCreate
 import dev.healthlog.android.models.VaccinationLimit
 import dev.healthlog.android.models.VaccinationSite
-import dev.healthlog.android.services.IdempotencyKey
+import dev.healthlog.android.services.CreateAttempt
 import dev.healthlog.android.stores.VaccinationsStore
 import dev.healthlog.android.util.HLNumberFormat
 import dev.healthlog.android.util.tryOrNull
@@ -67,7 +68,10 @@ import kotlinx.coroutines.coroutineScope
 class VaccinationSheetState(private val store: VaccinationsStore, val dose: Vaccination?) {
     var draft by mutableStateOf(VaccinationDraft.of(dose))
     val initial = draft
-    private val idempotencyKey = IdempotencyKey()
+    private val attempt = CreateAttempt<VaccinationCreate>()
+
+    /** Filed by an earlier try, with less than the form says now: from then on saving changes it. */
+    private var filed: Vaccination? = null
     var saveError: String? by mutableStateOf(null)
         private set
 
@@ -116,13 +120,21 @@ class VaccinationSheetState(private val store: VaccinationsStore, val dose: Vacc
     /** True when the dose went out and the sheet may close. */
     suspend fun save(): Boolean {
         saveError = null
-        val saved = if (dose != null) {
-            draft.patch(dose, expiryKey = expiryKey)?.let { store.update(dose, it, preview = preview(dose.id)) }
-        } else {
-            draft.createBody(expiryKey = expiryKey)?.let { store.create(it, preview = preview("pending-${UUID.randomUUID().toString().uppercase()}"), idempotencyKey = idempotencyKey) }
-        }
+        val existing = dose ?: filed
+        val saved = if (existing != null) change(existing) else file()
         if (saved == null) saveError = store.lastError
         return saved != null
+    }
+
+    private suspend fun change(dose: Vaccination): Vaccination? =
+        draft.patch(dose, expiryKey = expiryKey)?.let { store.update(dose, it, preview = preview(dose.id)) }
+
+    private suspend fun file(): Vaccination? {
+        val body = draft.createBody(expiryKey = expiryKey) ?: return null
+        val created = store.create(body, preview = preview("pending-${UUID.randomUUID().toString().uppercase()}"), attempt = attempt) ?: return null
+        if (attempt.filed == body) return created
+        filed = created
+        return change(created)
     }
 
     private fun preview(id: String): Vaccination =

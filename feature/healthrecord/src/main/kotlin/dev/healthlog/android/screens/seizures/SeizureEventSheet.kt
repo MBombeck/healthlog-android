@@ -47,7 +47,7 @@ import dev.healthlog.android.models.seizures.SeizureSleepState
 import dev.healthlog.android.models.seizures.SeizureTrigger
 import dev.healthlog.android.models.seizures.SeizureTypeDTO
 import dev.healthlog.android.models.seizures.SeizureWord
-import dev.healthlog.android.services.IdempotencyKey
+import dev.healthlog.android.services.CreateAttempt
 import dev.healthlog.android.stores.SeizuresStore
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.HLNumberFormat
@@ -133,7 +133,10 @@ class SeizureEventSheetState(private val store: SeizuresStore, val editing: Seiz
     val baseline = draft
 
     /** One for this seizure, also when it is sent a second time. */
-    private val idempotencyKey = IdempotencyKey()
+    private val attempt = CreateAttempt<SeizureEventWrite>()
+
+    /** Filed by an earlier try, with less than the form says now: from then on saving changes it. */
+    private var filedId: String? = null
     var saveError: String? by mutableStateOf(null)
         private set
 
@@ -148,13 +151,18 @@ class SeizureEventSheetState(private val store: SeizuresStore, val editing: Seiz
     /** True when the sheet may close. */
     suspend fun save(): Boolean {
         saveError = null
-        val saved = if (editing != null) {
-            store.update(editing.id, draft.write(mode = SeizureEventWrite.Mode.update))
-        } else {
-            store.create(draft.write(mode = SeizureEventWrite.Mode.create), idempotencyKey = idempotencyKey)
-        }
+        val existing = editing?.id ?: filedId
+        val saved = if (existing != null) store.update(existing, draft.write(mode = SeizureEventWrite.Mode.update)) else file()
         if (saved == null) saveError = store.lastError ?: localized("seizures.saveError")
         return saved != null
+    }
+
+    private suspend fun file(): SeizureEventDTO? {
+        val body = draft.write(mode = SeizureEventWrite.Mode.create)
+        val created = store.create(body, attempt = attempt) ?: return null
+        if (attempt.filed == body) return created
+        filedId = created.id
+        return store.update(created.id, draft.write(mode = SeizureEventWrite.Mode.update))
     }
 }
 

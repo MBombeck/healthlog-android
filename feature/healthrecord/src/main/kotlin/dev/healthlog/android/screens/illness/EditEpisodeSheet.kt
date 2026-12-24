@@ -63,6 +63,6 @@ fun EditEpisodeSheet(
     isDirty = state.isDirty,
 ) {
     // An episode is not its own parent.
-    HLForm { state.Sections(lifecycles = state.lifecycles, parentCandidates = store.episodes.filter { it.id != episode.id }) }
+    HLForm { state.Sections(lifecycles = state.lifecycles, parentCandidates = store.linkableEpisodes.filter { it.id != episode.id }) }
 }
 // inlined: parentCandidates, canSave, isDirty, formFingerprint, baseline: EpisodeForm.kt, both sheets have them

@@ -28,10 +28,11 @@ import dev.healthlog.android.designsystem.localizedString
 import dev.healthlog.android.models.seizures.SeizureDateFormat
 import dev.healthlog.android.models.seizures.SeizureEventDTO
 import dev.healthlog.android.models.seizures.SeizureRescueDoseCreate
+import dev.healthlog.android.models.seizures.SeizureRescueDoseDTO
 import dev.healthlog.android.models.seizures.SeizureRescueEffect
 import dev.healthlog.android.models.seizures.SeizureRescueRoute
 import dev.healthlog.android.models.seizures.SeizureTypeDTO
-import dev.healthlog.android.services.IdempotencyKey
+import dev.healthlog.android.services.CreateAttempt
 import dev.healthlog.android.stores.SeizuresStore
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.HLNumberFormat
@@ -51,11 +52,13 @@ data class SeizureRescueDoseDraft(
     val route: SeizureRescueRoute?,
     val givenAt: Instant,
     val effect: SeizureRescueEffect,
+    /** The amount of the plan with all its places, while the field still says what it opened with. iOS 1.7 opens with two and sends those. */
+    val storedAmount: Pair<String, Double>? = null,
 ) {
     /** Still the medication of the plan: the dose goes to that one. */
     val usesPlan: Boolean get() = planMedicationId != null && medicationName.trimmingWhitespaces() == planMedicationName
 
-    val parsedAmount: Double? get() = LocaleDecimalParser.parse(amount)
+    val parsedAmount: Double? get() = storedAmount?.takeIf { it.first == amount }?.second ?: LocaleDecimalParser.parse(amount)
 
     val isValid: Boolean
         get() = (medicationName.trimmingWhitespaces().isNotEmpty() || usesPlan) && (amount.trimmingWhitespaces().isEmpty() || (parsedAmount ?: 0.0) > 0)
@@ -72,15 +75,19 @@ data class SeizureRescueDoseDraft(
         )
 
     companion object {
+        /** As many places as a small dose needs: a benzodiazepine of 0.125 mg is no 0.13. */
+        private fun text(amount: Double) = HLNumberFormat.decimalMaximumFractionDigits(amount, maximumFractionDigits = 4)
+
         fun of(plan: SeizureTypeDTO?, givenAt: Instant) = SeizureRescueDoseDraft(
             planMedicationId = plan?.rescueMedicationId,
             planMedicationName = plan?.rescueMedicationName ?: "",
             medicationName = plan?.rescueMedicationName ?: "",
-            amount = plan?.rescueDoseAmount?.let { HLNumberFormat.decimalMaximumFractionDigits(it, maximumFractionDigits = 2) } ?: "",
+            amount = plan?.rescueDoseAmount?.let(::text) ?: "",
             unit = plan?.rescueDoseUnit ?: "",
             route = plan?.rescueRoute,
             givenAt = givenAt,
             effect = SeizureRescueEffect.unknown,
+            storedAmount = plan?.rescueDoseAmount?.let { text(it) to it },
         )
     }
 }
@@ -88,15 +95,31 @@ data class SeizureRescueDoseDraft(
 /** The `@State` of [SeizureRescueDoseSheet] and its save. */
 class SeizureRescueDoseSheetState(private val store: SeizuresStore, private val event: SeizureEventDTO) {
     var draft by mutableStateOf(SeizureRescueDoseDraft.of(plan = store.diary?.type(id = event.typeProfileId), givenAt = event.onsetDate ?: HLClock.now()))
-    private val idempotencyKey = IdempotencyKey()
+    private var attempt = CreateAttempt<SeizureRescueDoseCreate>()
+
+    /** Filed by an earlier try, with other words than the form has now. It still has to go. */
+    private var superseded: SeizureRescueDoseDTO? = null
     var saveError: String? by mutableStateOf(null)
         private set
 
     suspend fun save(): Boolean {
         saveError = null
-        if (store.addRescueDose(event.id, draft.body, idempotencyKey = idempotencyKey) != null) return true
+        if (add(draft.body)) return true
         saveError = store.lastError ?: localized("seizures.saveError")
         return false
+    }
+
+    /** An earlier try may have landed without an answer. A given dose has no change of its amount, so that one goes and this one comes. */
+    private suspend fun add(body: SeizureRescueDoseCreate): Boolean {
+        if (superseded == null) {
+            val given = store.addRescueDose(event.id, body, attempt = attempt) ?: return false
+            if (attempt.filed == body) return true
+            superseded = given
+        }
+        superseded?.let { if (!store.deleteRescueDose(it)) return false }
+        superseded = null
+        attempt = CreateAttempt()
+        return store.addRescueDose(event.id, body, attempt = attempt) != null
     }
 }
 

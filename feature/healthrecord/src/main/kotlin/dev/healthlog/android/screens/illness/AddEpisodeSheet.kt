@@ -49,5 +49,5 @@ fun AddEpisodeSheet(store: IllnessStore, state: AddEpisodeSheetState = remember 
     action = HLSheetAction.add(isEnabled = state.canSave) { state.save(store) },
     isDirty = state.isDirty,
 ) {
-    HLForm { state.Sections(lifecycles = IllnessLifecycle.allCases, parentCandidates = store.episodes) }
+    HLForm { state.Sections(lifecycles = IllnessLifecycle.allCases, parentCandidates = store.linkableEpisodes) }
 }

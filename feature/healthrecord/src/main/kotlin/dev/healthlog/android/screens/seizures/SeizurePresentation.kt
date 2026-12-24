@@ -93,7 +93,7 @@ object SeizurePresentation {
 
     /** "10 mg, buccal" */
     fun doseLine(dose: SeizureRescueDoseDTO): String? {
-        val amount = dose.doseAmount?.let { HLNumberFormat.decimalMaximumFractionDigits(it, maximumFractionDigits = 2) }
+        val amount = dose.doseAmount?.let { HLNumberFormat.decimalMaximumFractionDigits(it, maximumFractionDigits = 4) }
         return HLRowDetail.joined(listOf(listOfNotNull(amount, dose.doseUnit).filter { it.isNotEmpty() }.joinToString(" "), dose.route?.label))
     }
 

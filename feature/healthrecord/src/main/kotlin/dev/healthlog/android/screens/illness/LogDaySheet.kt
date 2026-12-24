@@ -19,6 +19,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import dev.healthlog.android.designsystem.DatePicker
 import dev.healthlog.android.designsystem.DatePickerComponent
+import dev.healthlog.android.designsystem.Disabled
 import dev.healthlog.android.designsystem.Font
 import dev.healthlog.android.designsystem.HLAccent
 import dev.healthlog.android.designsystem.HLAdaptiveSegmentedPicker
@@ -32,6 +33,7 @@ import dev.healthlog.android.designsystem.HLSheetScaffold
 import dev.healthlog.android.designsystem.HLSpace
 import dev.healthlog.android.designsystem.HLText
 import dev.healthlog.android.designsystem.HLValueFormat
+import dev.healthlog.android.designsystem.HlDiscardQuestion
 import dev.healthlog.android.designsystem.Image
 import dev.healthlog.android.designsystem.Section
 import dev.healthlog.android.designsystem.Text
@@ -93,6 +95,12 @@ class LogDaySheetState(private val store: IllnessStore, private val episodeId: S
         private set
     private var baseline: List<Any?>? by mutableStateOf(null)
 
+    /** Another day was chosen while this one holds unsaved input. iOS 1.7 empties the form without a word. */
+    var askedDate: Instant? by mutableStateOf(null)
+
+    /** The fever as it is stored, beside the text the form opened with. */
+    private var storedFever: Pair<String, Double>? = null
+
     private val formFingerprint: List<Any?>
         get() = listOf(functionalImpact, hasFever, feverText, symptomSeverity, note)
 
@@ -100,8 +108,13 @@ class LogDaySheetState(private val store: IllnessStore, private val episodeId: S
 
     val canSave: Boolean get() = LogDaySheet.canSave(load = dayLoad.state, hasFever = hasFever, feverText = feverText)
 
+    /** What is typed belongs to a day. Before the form shows another one it asks. */
     fun onDate(newValue: Instant) {
-        date = newValue
+        if (isDirty && LogDaySheet.dayKey(newValue) != LogDaySheet.dayKey(date)) askedDate = newValue else show(newValue)
+    }
+
+    fun show(newDate: Instant) {
+        date = newDate
         Task { prefill() }
     }
 
@@ -122,7 +135,8 @@ class LogDaySheetState(private val store: IllnessStore, private val episodeId: S
         functionalImpact = log.functionalImpact
         val fever = log.feverC
         hasFever = fever != null
-        feverText = fever?.let { HLValueFormat.number(units.displayValue(it, MetricKind.bodyTemperature), fractionDigits = 0..1) } ?: ""
+        feverText = fever?.let { HLValueFormat.number(units.displayValue(it, MetricKind.bodyTemperature), fractionDigits = 0..2) } ?: ""
+        storedFever = fever?.let { feverText to it }
         symptomSeverity = log.symptoms.associate { it.key to (it.severity ?: 1) }
         note = log.note ?: ""
     }
@@ -131,9 +145,14 @@ class LogDaySheetState(private val store: IllnessStore, private val episodeId: S
         functionalImpact = null
         hasFever = false
         feverText = ""
+        storedFever = null
         symptomSeverity = emptyMap()
         note = ""
     }
+
+    /** Left as it was, it is the stored value and not the rounded one of the field. */
+    private fun feverC(): Double? =
+        storedFever?.takeIf { it.first == feverText }?.second ?: LocaleDecimalParser.parse(feverText)?.let { LogDaySheet.canonicalFeverC(it, units) }
 
     /** True when the sheet may close. */
     suspend fun save(onSaved: (() -> Unit)?): Boolean {
@@ -141,7 +160,7 @@ class LogDaySheetState(private val store: IllnessStore, private val episodeId: S
         val body = IllnessDayLogUpsert(
             date = LogDaySheet.dayKey(date),
             functionalImpact = functionalImpact,
-            feverC = if (hasFever) LocaleDecimalParser.parse(feverText)?.let { LogDaySheet.canonicalFeverC(it, units) } else null,
+            feverC = if (hasFever) feverC() else null,
             symptoms = symptomSeverity.entries.sortedBy { it.key }.map { IllnessSymptom(it.key, it.value) },
             note = note.trimmingWhitespaces().ifEmpty { null },
             loggedAt = iso8601(HLClock.now()),
@@ -173,21 +192,25 @@ fun LogDaySheet(
                     HLRowTitle(localizedString("illness.daylog.date"))
                 }
             }
-            Section {
-                HLFormPicker(localizedString("illness.daylog.impact"), functionalImpact, { functionalImpact = it }, listOf<Int?>(null) + (0..3)) { level ->
-                    level?.let { IllnessPresentation.impactLabel(it) ?: "$it" } ?: localizedString("illness.daylog.impact.none")
+            // Until the day is read there is nothing to change: the answer would write over it.
+            Disabled(dayLoad.state == DayLogPrefill.State.loading) {
+                Section {
+                    HLFormPicker(localizedString("illness.daylog.impact"), functionalImpact, { functionalImpact = it }, listOf<Int?>(null) + (0..3)) { level ->
+                        level?.let { IllnessPresentation.impactLabel(it) ?: "$it" } ?: localizedString("illness.daylog.impact.none")
+                    }
                 }
-            }
-            feverSection(units)
-            Section(header = { HLSectionHeader(localizedString("illness.daylog.section.symptoms")) }) {
-                for (entry in IllnessSymptomCatalog.all) key(entry.key) { symptomRow(entry) }
-            }
-            Section(header = { HLSectionHeader(localizedString("illness.daylog.section.note")) }) {
-                TextField(localizedString("illness.daylog.note"), note, { note = it }, growsVertically = true, minLines = 2, maxLines = 5)
+                feverSection(units)
+                Section(header = { HLSectionHeader(localizedString("illness.daylog.section.symptoms")) }) {
+                    for (entry in IllnessSymptomCatalog.all) key(entry.key) { symptomRow(entry) }
+                }
+                Section(header = { HLSectionHeader(localizedString("illness.daylog.section.note")) }) {
+                    TextField(localizedString("illness.daylog.note"), note, { note = it }, growsVertically = true, minLines = 2, maxLines = 5)
+                }
             }
             if (dayLoad.state == DayLogPrefill.State.failed) DayLogLoadFailedSection { Task { prefill() } }
             saveError?.let { Section { HLFormErrorText(it) } }
         }
+        HlDiscardQuestion(askedDate, onDismiss = { askedDate = null }, onDiscard = ::show)
     }
 }
 

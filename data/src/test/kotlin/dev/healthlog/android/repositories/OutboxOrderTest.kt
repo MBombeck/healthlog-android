@@ -212,8 +212,6 @@ class OutboxOrderTest {
         val inOrderByThemselves = setOf(
             // The server finds the slot of a dose, and answers a second take.
             OutboxKind.takeMedication, OutboxKind.logMedicationIntake,
-            // One request changes several days.
-            OutboxKind.cyclePeriod,
             // An answer to one question each.
             OutboxKind.coachAboutMeAdopt, OutboxKind.coachAboutMeDismissQuestion,
         ) + OutboxReplayService.externalIdDedupedKinds

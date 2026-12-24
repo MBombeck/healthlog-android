@@ -115,7 +115,7 @@ class HealthRecordLogoutTest {
             clear = { it.clearOnLogout() },
             kept = mapOf(
                 "isLoading" to running, "isReloading" to running, "isLoadingInsights" to running, "isLoadingCorrelation" to running,
-                "insightsRequest" to counter, "isDisabled" to exclusive,
+                "insightsRequest" to counter, "dayLogsRequest" to counter, "correlationRequest" to counter, "isDisabled" to exclusive,
             ),
         )
         server.answer = { Answer(403, """{"data":null,"error":"off","meta":{"errorCode":"illness.disabled","module":"illness"}}""") }
@@ -130,13 +130,23 @@ class HealthRecordLogoutTest {
     @Test
     fun vaccinationsStore() {
         server.answer = {
-            if (it.method == "GET") Answer.data("""{"vaccinations":[{"id":"dose-1","occurredAt":"2026-09-14","antigenSlug":"tetanus"}]}""") else Answer.refusal(422, "vaccination.invalid")
+            when {
+                it.method != "GET" -> Answer.refusal(422, "vaccination.invalid")
+                it.url.encodedPath.endsWith("/custom") -> Answer.data("""{"customVaccines":[{"id":"own-1","name":"Travel"}]}""")
+                it.url.encodedPath.endsWith("/dose-1") ->
+                    Answer.data("""{"id":"dose-1","occurredAt":"2026-09-14","antigenSlug":"tetanus","documents":[{"id":"doc-1","title":"Card"}]}""")
+                else -> Answer.data(
+                    """{"vaccinations":[{"id":"dose-1","occurredAt":"2026-09-14","antigenSlug":"tetanus"}],"renewals":[{"id":"r","antigenSlug":"tetanus","nextDueAt":"2036-09-14T00:00:00.000Z"}]}""",
+                )
+            }
         }
         assertClearsEverything(
             create = { VaccinationsStore(VaccinationsRepository(World(server).api)) },
             fill = {
                 main.run {
                     it.load()
+                    it.loadDocuments("dose-1")
+                    it.loadCustomVaccines()
                     it.create(VaccinationCreate(occurredAt = "2026-11-01"), preview = Vaccination(id = "pending", occurredAt = "2026-11-01"), attempt = CreateAttempt())
                 }
             },

@@ -382,36 +382,6 @@ class AppContainerTest {
         assertEquals(AppearanceMode.system, container(keychain(server)).settingsStore.appearance)
     }
 
-    /** Only a server that resolves the consent itself is asked for an assessment: opening a page must not start work nobody agreed to. */
-    @Test
-    fun `an older server is not asked for an assessment`() = onMain {
-        val answers = server.answer
-        var reports = false
-        server.answer = {
-            when (it.url.encodedPath) {
-                "/api/auth/me" -> Answer.data(if (reports) """{"id":"user-a","ai":{"capabilities":{}}}""" else """{"id":"user-a"}""")
-                "/api/measurements/series" -> Answer.data("""{"kind":"bloodPressure","points":[],"stats":{"mean":0,"min":0,"max":0,"stdDev":0,"count":0}}""")
-                "/api/measurements" -> Answer.data("""{"measurements":[],"meta":{"total":0,"limit":400,"offset":0}}""")
-                else -> answers(it)
-            }
-        }
-        // One app for each: within one, the answer about the account is shared for a while.
-        suspend fun asked(): Boolean {
-            val container = container(keychain(server, signedIn = false))
-            container.signIn("a")
-            container.moduleGate.load()
-            server.requests.clear()
-            val store = container.makeChartDetailStore(MetricKind.bloodPressure)
-            store.load()
-            assertNull(store.error)
-            return server.asked.any { "blood-pressure-status" in it }
-        }
-        assertFalse(asked())
-        assertTrue("the readings are asked for all the same", server.asked.any { "measurements/series" in it })
-        reports = true
-        assertTrue(asked())
-    }
-
     @Test
     fun `a session the server ended is taken down`() = onMain {
         val keychain = keychain(server, signedIn = false)

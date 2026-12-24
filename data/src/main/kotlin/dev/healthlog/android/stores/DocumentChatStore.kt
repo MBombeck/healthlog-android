@@ -187,6 +187,9 @@ class DocumentChatStore(internal val repository: DocumentsRepository, internal v
     override fun clearOnLogout() {
         cancel()
         turnTask = null
+        historyTask?.cancel()
+        historyTask = null
+        draft = ""
         messages = emptyList()
         streamingText = ""
         isResponding = false

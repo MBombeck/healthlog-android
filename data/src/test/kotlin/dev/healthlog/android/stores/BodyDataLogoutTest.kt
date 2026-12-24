@@ -104,6 +104,7 @@ class BodyDataLogoutTest {
     fun measurementsStore() = check(
         lease + mapOf(
             "mutationGeneration" to counter, "onRecentDidChange" to wiring, "onCaptured" to wiring, "onAvailabilityDidChange" to wiring,
+            "showsSeriesBacked" to wiring,
         ),
     ) { MeasurementsStore(MeasurementsRepository(world.api, outbox = world.outbox)) }
 

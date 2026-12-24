@@ -421,7 +421,7 @@ class BodyDataReplayTest : ReplayTest() {
         repo.update("series-1", TreatmentSeriesDraft.endBody(ended = false, today = now))
         // iOS 1.8.0 writes the session of a series as any other visit, and reads the address book in its own repository.
         val visits = VisitsRepository(w.api)
-        visits.create(VisitCreate(occurredAt = slot, status = "PLANNED", kind = series.kind, seriesId = "series-1"), idempotencyKey = key)
+        visits.create(VisitCreate(occurredAt = slot, status = "DONE", kind = series.kind, seriesId = "series-1"), idempotencyKey = key)
         visits.update("visit-1", VisitPatch(status = RecordPatchField.Set("DONE"), seriesId = RecordPatchField.Clear))
         for (row in PractitionersRepository(w.api).list()) say(row.id, row.reference.displayName ?: "-")
         repo.delete("series-1")

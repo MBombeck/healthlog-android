@@ -78,17 +78,27 @@ suspend fun MedicationsRepository.recordFromReminderReturningReceipt(
         payload = OutboxQueue.Payloads.encode(OutboxQueue.Payloads.ReminderIntake(entry)),
         idempotencyKey = idempotencyKey.raw,
     )
-    // Landed or waiting, the dose counts as resolved everywhere. Refused, it does not.
+    // Stored, under way or landed, the dose counts as resolved everywhere: a slow request must not show it as open. Refused, it does not.
     try {
-        val receipt = outbox.writeAhead(op, onPersisted = onPersisted) { postBulkIntakeInternal(listOf(entry), idempotencyKey) }
+        val receipt = outbox.writeAhead(
+            op,
+            onPersisted = {
+                noteOwnDose(entry, answered = IntakeAnsweredSlot.Unstated, writeKey = idempotencyKey.raw, awaitsUpload = true)
+                onPersisted()
+            },
+        ) { postBulkIntakeInternal(listOf(entry), idempotencyKey) }
         val slot = receipt?.slot ?: IntakeAnsweredSlot.Unstated
         noteOwnDose(entry, answered = slot, writeKey = idempotencyKey.raw, awaitsUpload = false)
         OwnDoseWrite.announce(ownDose(entry, answered = slot))
         return receipt
+    } catch (already: MedicationAlreadyTaken) {
+        noteTakenElsewhere(entry.medicationId, entry.forceSlotInstant ?: entry.scheduledFor, already, writeKey = idempotencyKey.raw)
+        throw already
     } catch (error: HLError) {
         if (error.shouldPersistToOutbox) {
-            noteOwnDose(entry, answered = IntakeAnsweredSlot.Unstated, writeKey = idempotencyKey.raw, awaitsUpload = true)
             OwnDoseWrite.announce(ownDose(entry, answered = IntakeAnsweredSlot.Unstated))
+        } else {
+            ownDoseLedger.settleOwnWrite(writeKey = idempotencyKey.raw, landed = false)
         }
         throw error
     }
@@ -129,18 +139,53 @@ private fun MedicationsRepository.noteOwnDose(
     writeKey: String,
     awaitsUpload: Boolean,
 ) {
-    val slotAt = answered.resolved(sent = entry.forceSlotInstant ?: entry.scheduledFor) ?: return
+    val slotAt = answered.resolved(sent = entry.forceSlotInstant ?: entry.scheduledFor)
+    noteOwnWrite(entry.medicationId, slotAt, entry.takenAt, entry.skipped, writeKey, awaitsUpload)
+}
+
+/**
+ * Notes a dose of this device under the slot it answers. A write has one note:
+ * what the answer says takes the place of what was noted when it went out, on
+ * another slot or on none at all.
+ */
+internal fun MedicationsRepository.noteOwnWrite(
+    medicationId: String,
+    slotAt: Instant?,
+    takenAt: Instant?,
+    skipped: Boolean,
+    writeKey: String,
+    awaitsUpload: Boolean,
+    intakeId: String? = null,
+) {
+    ownDoseLedger.settleOwnWrite(writeKey = writeKey, landed = false)
+    if (slotAt == null) return
     ownDoseLedger.record(
         ResolvedDose(
-            medicationId = entry.medicationId,
+            medicationId = medicationId,
             slotAt = slotAt,
-            takenAt = entry.takenAt,
+            takenAt = takenAt,
             // iOS writes "IOS" here. Read only on this device.
             source = "ANDROID",
-            outcome = if (entry.skipped) MedicationIntakeOutcome.skipped else MedicationIntakeOutcome.taken,
+            intakeId = intakeId,
+            outcome = if (skipped) MedicationIntakeOutcome.skipped else MedicationIntakeOutcome.taken,
             origin = ResolvedDose.ownWriteOrigin,
             writeKey = writeKey,
             awaitsUpload = if (awaitsUpload) true else null,
+        ),
+    )
+}
+
+/** Somebody was first. The slot shows that dose from now on, not the write of this device and not an open one. */
+internal fun MedicationsRepository.noteTakenElsewhere(medicationId: String, slotAt: Instant?, already: MedicationAlreadyTaken, writeKey: String) {
+    ownDoseLedger.settleOwnWrite(writeKey = writeKey, landed = false)
+    if (slotAt == null) return
+    ownDoseLedger.record(
+        ResolvedDose(
+            medicationId = medicationId,
+            slotAt = slotAt,
+            takenAt = already.takenAt,
+            source = already.source,
+            outcome = MedicationIntakeOutcome.taken,
         ),
     )
 }

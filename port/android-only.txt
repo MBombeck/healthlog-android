@@ -56,3 +56,32 @@ designsystem/src/main/**/Text.kt: Text
 designsystem/src/main/**/TextField.kt: TextField and SecureField
 designsystem/src/main/**/ViewThatFits.kt: ViewThatFits
 designsystem/src/main/**/designsystem/SteadyDialog.kt: the window of a sheet, an alert and a menu, which outlives a change of the text size
+data/src/main/**/services/AIConsentStore+OnDeviceRetirement.kt: new in iOS 1.7.3; its row comes with that release
+core/src/main/**/models/AIEvidenceBlock.kt: new in iOS 1.7.3; its row comes with that release
+data/src/main/**/repositories/AbsentAnswer.kt: a refusal that means "there is none"
+core/src/main/**/services/ai/CrisisGate.kt: new in iOS 1.7.3; its row comes with that release
+core/src/main/**/services/ai/CrisisGate+DutchSpanishKorean.kt: new in iOS 1.7.3; its row comes with that release
+core/src/main/**/services/ai/CrisisGate+EnglishGerman.kt: new in iOS 1.7.3; its row comes with that release
+core/src/main/**/services/ai/CrisisGate+FrenchItalian.kt: new in iOS 1.7.3; its row comes with that release
+core/src/main/**/services/ai/CrisisGate+PortuguesePolish.kt: new in iOS 1.7.3; its row comes with that release
+core/src/main/**/services/ai/CrisisGate+RussianChinese.kt: new in iOS 1.7.3; its row comes with that release
+core/src/main/**/services/ai/CrisisGate+VitalSigns.kt: new in iOS 1.7.3; its row comes with that release
+core/src/main/**/services/ai/CrisisGateNotice.kt: new in iOS 1.7.3; its row comes with that release
+core/src/main/**/util/HLWeekStart.kt: new in iOS 1.7.3; its row comes with that release
+core/src/main/**/models/HRVMeasureRule.kt: new in iOS 1.7.3; its row comes with that release
+core/src/main/**/models/HealthScoreActivityParts.kt: new in iOS 1.7.3; its row comes with that release
+core/src/main/**/models/HeroRingChoice.kt: new in iOS 1.7.3; its row comes with that release
+core/src/main/**/screens/insights/IntradayDays.kt: from day to day under a curve; iOS has it in IntradayPulseMath.swift, with the page
+core/src/main/**/models/IntradayVitalDTO.kt: new in iOS 1.7.3; its row comes with that release
+data/src/main/**/repositories/IntradayVitalRepository.kt: new in iOS 1.7.3; its row comes with that release
+data/src/main/**/stores/IntradayVitalStore.kt: new in iOS 1.7.3; its row comes with that release
+core/src/main/**/util/KeyedDecodingContainer+RawValue.kt: words of an enum and lists that lose one broken element, read by hand
+core/src/main/**/models/labs/LabRangeStatus.kt: stands in LabsDTO.swift on iOS, with the labs
+core/src/main/**/models/mentalhealth/MentalHealthTrendDTO.kt: new in iOS 1.7.3; its row comes with that release
+core/src/main/**/services/ai/OnDeviceHealthText.kt: new in iOS 1.7.3; its row comes with that release
+data/src/main/**/repositories/OutboxQueue+Overview.kt: the writes of this area in the queue; iOS has them in OutboxQueue.swift
+data/src/main/**/repositories/OutboxReplayService+Overview.kt: and how they are sent again; iOS has them in OutboxReplayService.swift
+core/src/main/**/models/PulseMeasureRule.kt: new in iOS 1.7.3; its row comes with that release
+core/src/main/**/models/SleepNightRating.kt: new in iOS 1.7.3; its row comes with that release
+core/src/main/**/models/SleepNightTimeline.kt: new in iOS 1.7.3; its row comes with that release
+core/src/main/**/util/StringValueSerializer.kt: a Swift enum with a case for the unknown, on the wire

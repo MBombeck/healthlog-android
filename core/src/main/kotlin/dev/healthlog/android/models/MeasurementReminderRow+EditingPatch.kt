@@ -28,8 +28,8 @@ fun MeasurementReminderRow.Companion.editingPatch(
     return MeasurementReminderUpdate(
         label = label.takeIf { it != row.label },
         measurementType = field(new = measurementType?.ifEmpty { null }, stored = row.measurementType),
-        intervalDays = if (keepsInterval) RecordPatchField.Unchanged else RecordPatchField.Set((cadence as ReminderCadence.Interval).days),
-        rrule = if (keepsRule) RecordPatchField.Unchanged else RecordPatchField.Set((cadence as ReminderCadence.Rrule).rule),
+        intervalDays = if (keepsInterval) RecordPatchField.Unchanged else RecordPatchField.Set(cadence.days),
+        rrule = if (keepsRule) RecordPatchField.Unchanged else RecordPatchField.Set(cadence.rule),
         anchorDate = anchorField(new = anchorDate, stored = row.anchorDate, timeZone = timeZone),
         notifyHour = notifyHour.takeIf { it != row.notifyHour },
         location = field(new = location?.trimmingWhitespacesAndNewlines()?.ifEmpty { null }, stored = row.location),

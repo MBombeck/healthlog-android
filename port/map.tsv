@@ -693,14 +693,14 @@ HealthLog/Screens/Shared/RelatedRecordsSection.swift	bdf42c197ac7945a	1.7.0	feat
 HealthLog/Services/APIClient+AuthMeSnapshot.swift	a0ede0627420e32a	1.7.0	data/src/main/kotlin/dev/healthlog/android/services/APIClient+AuthMeSnapshot.kt	ported	data		
 HealthLog/Services/APIClient+CredentialCheck.swift	dc57320e4616caab	1.7.0	data/src/main/kotlin/dev/healthlog/android/services/APIClient+CredentialCheck.kt	ported	data		
 HealthLog/Services/APIClient+CredentialHost.swift	8fa38c385072ce90	1.7.0	data/src/main/kotlin/dev/healthlog/android/services/APIClient+CredentialHost.kt	ported	data		
-HealthLog/Services/APIClient+FileUpload.swift	791f47997bf01ad5	1.7.0	data/src/main/kotlin/dev/healthlog/android/services/APIClient+FileUpload.kt	deferred	data		comes with documents
+HealthLog/Services/APIClient+FileUpload.swift	791f47997bf01ad5	1.7.0	data/src/main/kotlin/dev/healthlog/android/services/APIClient+FileUpload.kt	deferred	data		only the import of an Apple Health export sends a file from disk
 HealthLog/Services/APIClient+HealthProbe.swift	b914a248032706fd	1.7.0	data/src/main/kotlin/dev/healthlog/android/services/APIClient+HealthProbe.kt	ported	data		
 HealthLog/Services/APIClient+IssuesRefusal.swift	c529a415d056ae89	1.7.0		deferred	data		typed refusals of the reminder phases and the profile form, with those pages
 HealthLog/Services/APIClient+MfaEnrollmentHold.swift	920ae8ac9f8db710	1.7.0	data/src/main/kotlin/dev/healthlog/android/services/APIClient+MfaEnrollmentHold.kt	ported	data		
 HealthLog/Services/APIClient+Pinning.swift	36ce1a6ec3e7da65	1.7.0	data/src/main/kotlin/dev/healthlog/android/services/APIClient+Pinning.kt	adapter	data		OkHttp CertificatePinner; the shipped build has no pins
 HealthLog/Services/APIClient+ServerVersion.swift	03591d8b7fce1bab	1.7.0	core/src/main/kotlin/dev/healthlog/android/services/APIClient+ServerVersion.kt,data/src/main/kotlin/dev/healthlog/android/services/APIClientProtocol.kt	ported	core		
 HealthLog/Services/APIClient.swift	0c323c5d6a8311dc	1.7.0	data/src/main/kotlin/dev/healthlog/android/services/APIClient.kt,data/src/main/kotlin/dev/healthlog/android/services/APIClientProtocol.kt,data/src/main/kotlin/dev/healthlog/android/services/BulkUploadGate.kt,data/src/main/kotlin/dev/healthlog/android/services/URLSession.kt,data/src/main/kotlin/dev/healthlog/android/services/APIClient+Streaming.kt	ported	data		URLSession is OkHttp behind the interface of the same name
-HealthLog/Services/APIFileUploadRequest.swift	54bb388b333e0fa1	1.7.0	data/src/main/kotlin/dev/healthlog/android/services/APIFileUploadRequest.kt	deferred	data		comes with documents
+HealthLog/Services/APIFileUploadRequest.swift	54bb388b333e0fa1	1.7.0	data/src/main/kotlin/dev/healthlog/android/services/APIFileUploadRequest.kt	deferred	data		only the import of an Apple Health export sends a file from disk
 HealthLog/Services/APIRequest.swift	27a6a27e97fc80b3	1.7.0	core/src/main/kotlin/dev/healthlog/android/services/APIRequest.kt	ported	core		
 HealthLog/Services/AuthService+Account.swift	92f33f71368b999d	1.7.0	data/src/main/kotlin/dev/healthlog/android/services/AuthService+Account.kt	deferred	data		account settings package
 HealthLog/Services/AuthService+DeviceRow.swift	de239caf48fc49f4	1.7.0	data/src/main/kotlin/dev/healthlog/android/services/AuthService+DeviceRow.kt	ported	data		

@@ -640,6 +640,6 @@ class APIClient(
     }
 }
 
-// omitted: uploadFile: comes with documents
+// omitted: uploadFile: sends a file from disk, which only the import of an Apple Health export does
 // omitted: disableCookies, purgeStoredCookies: OkHttp keeps no cookies unless told to, and no earlier version did
 // omitted: deletedInHealthLogReason, isDeletedInHealthLog: with the other properties in HLError.kt

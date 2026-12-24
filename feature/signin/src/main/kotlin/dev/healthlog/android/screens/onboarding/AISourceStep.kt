@@ -1,6 +1,7 @@
 package dev.healthlog.android.screens.onboarding
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -51,11 +52,10 @@ internal fun AISourceStep(
     var selection by rememberSaveable {
         // On the first run nobody has asked the server yet; from the card the app knows its assistant.
         val providerConfigured = container.aiProviderStore.config?.isServerAIAvailable == true
-        val initial = AISourceStep.initialSelection(consent.aiMode, providerConfigured, options)
-        // The way of a tap, so the page and what is kept say the same.
-        if (initial != consent.aiMode) container.commit(initial)
-        mutableStateOf(initial)
+        mutableStateOf(AISourceStep.initialSelection(consent.aiMode, providerConfigured, options))
     }
+    // The way of a tap, so the page and what is kept say the same.
+    LaunchedEffect(Unit) { if (selection != consent.aiMode) container.commit(selection) }
     SetupQuestionPage(
         icon = "sparkles",
         title = localizedString("Choose your assistant"),

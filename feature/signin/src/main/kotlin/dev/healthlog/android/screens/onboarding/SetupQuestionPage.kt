@@ -57,12 +57,12 @@ internal fun SetupQuestionPage(
     CompositionLocalProvider(LocalSafeAreaInsets provides PaddingValues(bottom = barHeight)) {
         ScrollView(dismissesKeyboard = dismissesKeyboard) {
             Column(Modifier.fillMaxWidth().padding(start = HLSpace.xl, top = HLSpace.xxl, end = HLSpace.xl), Arrangement.spacedBy(HLSpace.xl)) {
-                Column(Modifier.entrance(0), Arrangement.spacedBy(HLSpace.sm)) {
+                Column(Modifier.entranceAfter(milliseconds = 0), Arrangement.spacedBy(HLSpace.sm)) {
                     Image(icon, font = Font.hlIcon(HLIconSize.display), foregroundStyle = HLText.primary)
                     Text(title, font = Font.hlTitle1, foregroundStyle = HLText.primary)
                     Text(subtitle, font = Font.hlBody, foregroundStyle = HLText.secondary)
                 }
-                Column(Modifier.entrance(1), Arrangement.spacedBy(HLSpace.lg)) { content() }
+                Column(Modifier.entranceAfter(milliseconds = 50), Arrangement.spacedBy(HLSpace.lg)) { content() }
                 Spacer(Modifier.height(HLSpace.xxl))
             }
         }

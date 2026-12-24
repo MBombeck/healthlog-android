@@ -105,13 +105,17 @@ fun WelcomeStep(onNext: () -> Unit) = HlBottomBar(
 
 /** `entranceAnimation(index:)`: fades in and rises 14, each part 50 ms after the one before. */
 @Composable
-internal fun Modifier.entrance(index: Int): Modifier {
+internal fun Modifier.entrance(index: Int): Modifier = entranceAfter(milliseconds = 50 * (index + 1))
+
+/** The same on a page whose first part does not wait. */
+@Composable
+internal fun Modifier.entranceAfter(milliseconds: Int): Modifier {
     val reduceMotion = LocalAccessibilityReduceMotion.current
     val shown = remember { Animatable(if (reduceMotion) 1f else 0f) }
     LaunchedEffect(Unit) {
         if (shown.value == 1f) return@LaunchedEffect
         // A wait as part of the motion: a spring has no delay of its own.
-        shown.animateTo(0f, tween(50 * (index + 1)))
+        if (milliseconds > 0) shown.animateTo(0f, tween(milliseconds))
         shown.animateTo(1f, swiftUISpring(response = 0.3, dampingFraction = 0.85, visibilityThreshold = 0.005f))
     }
     return graphicsLayer {

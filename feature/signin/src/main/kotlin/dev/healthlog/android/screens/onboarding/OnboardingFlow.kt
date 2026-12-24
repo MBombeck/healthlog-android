@@ -13,8 +13,8 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.asPaddingValues
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.consumeWindowInsets
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -134,7 +134,12 @@ internal class OnboardingFlowModel(internal val container: AppContainer, private
 
     /** Also the retry. The answer counts only for the account it was asked for. */
     fun resolvePostAuthenticationRoute() {
-        val owner: PostAuthenticationRouteInput.Owner = authStore.authenticatedRouteOwner ?: return
+        val owner: PostAuthenticationRouteInput.Owner? = authStore.authenticatedRouteOwner
+        if (owner == null) {
+            // Nobody to ask about, so nobody could answer. The whole walk stays the floor; it never opens the app.
+            enter(PostAuthenticationSetupScope.full)
+            return
+        }
         val store = container.onboardingTourStore
         routeResolution?.cancel()
         advance(to = OnboardingStep.checkingCompletion)

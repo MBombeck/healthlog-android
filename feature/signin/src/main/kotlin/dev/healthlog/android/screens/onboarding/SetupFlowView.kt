@@ -6,11 +6,14 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.layout.union
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.key
 import androidx.compose.ui.Alignment
@@ -22,6 +25,7 @@ import dev.healthlog.android.designsystem.HLIconButton
 import dev.healthlog.android.designsystem.HLInlineProgress
 import dev.healthlog.android.designsystem.HLLayout
 import dev.healthlog.android.designsystem.HLTextRole
+import dev.healthlog.android.designsystem.LocalSafeAreaInsets
 import dev.healthlog.android.designsystem.OnChange
 import dev.healthlog.android.designsystem.Text
 import dev.healthlog.android.designsystem.localizedString
@@ -50,7 +54,9 @@ fun SetupFlowView(
 ) {
     OnChange(model.isFinished) { _, finished -> if (finished) onFinished() }
     BackHandler(enabled = model.canGoBack || onClose != null) { if (model.canGoBack) model.goBack() else onClose?.invoke() }
-    Column(Modifier.testTag("setup.flow").fillMaxSize().background(HLColor.background).statusBarsPadding()) {
+    // Over the start page it is a window of its own, which learns of the bars of the system only after its first picture.
+    val top = WindowInsets.statusBars.union(WindowInsets(top = LocalSafeAreaInsets.current.calculateTopPadding()))
+    Column(Modifier.testTag("setup.flow").fillMaxSize().background(HLColor.background).windowInsetsPadding(top)) {
         Row(
             Modifier.fillMaxWidth().heightIn(min = HLLayout.rowMinHeight).padding(horizontal = HLLayout.pageMargin),
             verticalAlignment = Alignment.CenterVertically,

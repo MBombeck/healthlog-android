@@ -125,7 +125,8 @@ internal class PhoneOnboardingPermissions(
         val reminders = reminders ?: return false
         if (reminders.access().showsNotifications) return true
         // Below Android 13 there is no question, and after two times no there is none either.
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU || (!notificationPermissionIsOpen && !mayAskAgain())) return false
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return false
+        if (!notificationPermissionIsOpen && !mayAskAgain()) return false
         container.defaults.set(true, forKey = askedForNotificationsKey)
         val granted = answers.notifications.after { notifications.launch(Manifest.permission.POST_NOTIFICATIONS) }
         // Answered here, so the first medication does not ask the same again.

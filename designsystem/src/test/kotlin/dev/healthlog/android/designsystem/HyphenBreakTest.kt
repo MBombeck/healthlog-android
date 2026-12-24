@@ -55,6 +55,6 @@ class HyphenBreakTest(private val variant: CaptureVariant) : ScreenCapture(varia
             append("E-Mail ")
             withStyle(SpanStyle(fontWeight = FontWeight.Bold)) { append("QR-Code") }
         }.breakingAfterHyphens()
-        assertEquals(listOf("QR-\u200B", "Code"), text.spanStyles.map { text.text.substring(it.start, it.end) }.map { if (it == "QR-") "QR-\u200B" else it })
+        assertEquals(listOf("QR-", "Code"), text.spanStyles.map { text.text.substring(it.start, it.end) })
     }
 }

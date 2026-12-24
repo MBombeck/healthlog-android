@@ -3,6 +3,7 @@ package dev.healthlog.android.screens.settings
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -84,18 +85,20 @@ fun WebAreaScreen(
     val openURL = LocalUriHandler.current
     BoxWithConstraints(Modifier.fillMaxSize().hlScreenBackground().padding(LocalSafeAreaInsets.current)) {
         val height = maxHeight
-        Column(Modifier.verticalScroll(rememberScrollState()).heightIn(min = height).fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+        // The way into the browser stands in the middle of what the cards leave, and right below them once they leave nothing.
+        Column(Modifier.verticalScroll(rememberScrollState()).heightIn(min = height).fillMaxWidth(), Arrangement.SpaceBetween, Alignment.CenterHorizontally) {
             Column(Modifier.padding(HLLayout.pageInsets).widthIn(max = HLLayout.readableWidth).fillMaxWidth(), Arrangement.spacedBy(HLPage.spacing)) {
                 HLTabHeader(title)
                 cards?.invoke()
                 if (pages != null) HLCard(layout = HLCardLayout.rows) { pages() }
             }
-            HLEmptyState(icon, localizedString("android.area.web.title"), Modifier.weight(1f)) {
+            HLEmptyState(icon, localizedString("android.area.web.title")) {
                 HLButton(
                     localizedString("settings.passkeys.web.link"), Modifier.testTag("webArea.open"), systemImage = HLRowIndicator.externalSymbol,
                     variant = HLButton.Variant.secondary,
                 ) { openURL.open(area, server) }
             }
+            Spacer(Modifier)
         }
     }
 }

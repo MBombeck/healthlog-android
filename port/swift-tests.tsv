@@ -298,7 +298,7 @@ HealthLogTests/Screens/ChartDetailStoreTests.swift	HealthLog/Stores/ChartDetailS
 HealthLogTests/Screens/ChartsAccessibilityTests.swift	HealthLog/Screens/Charts/ChartsAccessibility.swift	12	open
 HealthLogTests/Screens/CorrelationsPanelTests.swift	HealthLog/Screens/Insights/CorrelationsPanel.swift	8	open
 HealthLogTests/Screens/CycleAnalyticsTests.swift	HealthLog/Screens/Cycle/CycleHistoryChart.swift	6	open
-HealthLogTests/Screens/CycleCaptureSheetTests.swift	HealthLog/Screens/Cycle/CycleCaptureSheet.swift	13	open
+HealthLogTests/Screens/CycleCaptureSheetTests.swift	HealthLog/Screens/Cycle/CycleCaptureSheet.swift	13	transferred
 HealthLogTests/Screens/CycleFlowReconciliationTests.swift	HealthLog/Models/Cycle/CycleFlowReconciliation.swift	7	transferred
 HealthLogTests/Screens/CycleMaturityGateTests.swift	HealthLog/Models/Cycle/CycleMaturity.swift	8	transferred
 HealthLogTests/Screens/CycleOptInPresentationTests.swift	HealthLog/Screens/Cycle/CycleHistoryChart.swift	1	open
@@ -372,9 +372,9 @@ HealthLogTests/Screens/Medications/VerlaufGlyphTrackTests.swift	HealthLog/Screen
 HealthLogTests/Screens/MedicationsRowSnapshotTests.swift	HealthLog/Models/SyncStateDTO.swift	7	open
 HealthLogTests/Screens/MedicationsScreenEmptyStateTests.swift	HealthLog/Screens/Medications/MedicationsScreen.swift	4	open
 HealthLogTests/Screens/MetricChartContentHelpersTests.swift	HealthLog/Screens/Charts/MetricChartContent.swift	12	open
-HealthLogTests/Screens/Mood/InsightsMoodPagePeriodTests.swift	HealthLog/Screens/Insights/Sub/InsightsMoodPage.swift	8	open
+HealthLogTests/Screens/Mood/InsightsMoodPagePeriodTests.swift	HealthLog/Screens/Insights/Sub/InsightsMoodPage.swift	8	transferred
 HealthLogTests/Screens/Mood/MoodAnalysisContentTests.swift	HealthLog/Screens/Mood/MoodAnalysisContent.swift	4	open
-HealthLogTests/Screens/Mood/MoodHeatmapPaletteTests.swift	HealthLog/Screens/Mood/MoodHeatmapSection.swift	4	open
+HealthLogTests/Screens/Mood/MoodHeatmapPaletteTests.swift	HealthLog/Screens/Mood/MoodHeatmapSection.swift	4	transferred
 HealthLogTests/Screens/Mood/MoodInsightsRangeBindingTests.swift	HealthLog/Screens/Mood/MoodInsights.swift	5	open
 HealthLogTests/Screens/Mood/MoodInsightsTests.swift	HealthLog/Screens/Mood/MoodInsights.swift	11	transferred
 HealthLogTests/Screens/Mood/MoodPatternsV143Tests.swift	HealthLog/Models/MoodPattern.swift	7	open
@@ -464,13 +464,13 @@ HealthLogTests/Stores/BloodPressureReadingDeleteTests.swift	HealthLog/Stores/Mea
 HealthLogTests/Stores/CycleBoundaryReplayReloadTests.swift	HealthLog/Screens/Cycle/CycleHistoryChart.swift	2	open
 HealthLogTests/Stores/CycleCalendarV1391Tests.swift	HealthLog/Screens/Cycle/CycleHistoryChart.swift	5	open
 HealthLogTests/Stores/CycleCalendarV139Tests.swift	HealthLog/Screens/Cycle/CycleHistoryChart.swift	10	open
-HealthLogTests/Stores/CycleForecastWithheldH4Tests.swift	HealthLog/Screens/Cycle/CycleHistoryChart.swift	4	open
+HealthLogTests/Stores/CycleForecastWithheldH4Tests.swift	HealthLog/Screens/Cycle/CycleHistoryChart.swift	4	transferred
 HealthLogTests/Stores/CycleGateTests.swift	HealthLog/Services/CycleGate.swift	18	open
 HealthLogTests/Stores/CyclePredictionProvenanceTests.swift	HealthLog/Models/Cycle/CyclePredictionProvenance.swift	4	open
 HealthLogTests/Stores/CycleProjectionTests.swift	HealthLog/Models/Cycle/CycleProjection.swift	10	open
-HealthLogTests/Stores/CycleStartMergeV143Tests.swift	HealthLog/Screens/Cycle/CycleHistoryChart.swift	8	open
+HealthLogTests/Stores/CycleStartMergeV143Tests.swift	HealthLog/Screens/Cycle/CycleHistoryChart.swift	8	transferred
 HealthLogTests/Stores/CycleStoreQuietReloadTests.swift	HealthLog/Stores/CycleStore.swift	3	open
-HealthLogTests/Stores/CycleVerdictStoreTests.swift	HealthLog/Models/Cycle/CycleVerdict.swift	5	open
+HealthLogTests/Stores/CycleVerdictStoreTests.swift	HealthLog/Models/Cycle/CycleVerdict.swift	5	transferred
 HealthLogTests/Stores/DailyBriefingReadTests.swift	HealthLog/Models/AIInsightResponse.swift	12	open
 HealthLogTests/Stores/DailyBriefingStoreTests.swift	HealthLog/Models/AIInsightResponse.swift	13	open
 HealthLogTests/Stores/DashboardBugFix2IntegrationTests.swift	HealthLog/Models/Dashboard.swift	3	open
@@ -566,7 +566,7 @@ HealthLogTests/Stores/MoodServerV1397ContractTests.swift	HealthLog/Models/Mood.s
 HealthLogTests/Stores/MoodStabilityWindowTests.swift	HealthLog/Models/MoodStability.swift	3	open
 HealthLogTests/Stores/MoodStoreTagSuggestionsTests.swift	HealthLog/Stores/MoodStore.swift	6	open
 HealthLogTests/Stores/MoodStoreTodayCountTests.swift	HealthLog/Stores/MoodStore.swift	2	open
-HealthLogTests/Stores/MoodStoreUndoLogTests.swift	HealthLog/Stores/MoodStore.swift	2	open
+HealthLogTests/Stores/MoodStoreUndoLogTests.swift	HealthLog/Stores/MoodStore.swift	2	transferred
 HealthLogTests/Stores/MoodTagManagementStoreTests.swift	HealthLog/Stores/MoodTagManagementStore.swift	2	open
 HealthLogTests/Stores/OnboardingTourStoreTests.swift	HealthLog/Stores/OnboardingTourStore.swift	15	open
 HealthLogTests/Stores/RevalidationGateTests.swift	HealthLog/Stores/RevalidationGate.swift	5	open

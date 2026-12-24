@@ -28,6 +28,7 @@ import dev.healthlog.android.util.URL
 import dev.healthlog.android.util.absoluteString
 import dev.healthlog.android.util.queryItems
 import dev.healthlog.android.util.url
+import dev.healthlog.android.widgetshared.ExternalTakeLog
 import java.io.File
 import java.time.Instant
 import java.util.concurrent.Executors
@@ -310,6 +311,30 @@ class AppContainerTest {
         val again = container(keychain, files = files)
         again.noteGivenUpUploads(isInFront = true)
         assertEquals(1 to 0, opened.syncStateStore.discardedWrites.size to again.syncStateStore.discardedWrites.size)
+    }
+
+    @Test
+    fun `after all data is deleted nothing that waited here comes back, and the account stays`() = onMain {
+        val files = folder.root
+        val container = container(keychain(server, signedIn = false), files = files)
+        container.signIn("a")
+        container.loadEverything()
+        val now = HLClock.now()
+        container.externalTakeLog.record("med-a", now, ExternalTakeLog.Source.notification, ExternalTakeLog.Binding("row-1", "key-1"), now = now)
+        val survivors = folder.newFolder("survivors")
+        val draft = DocumentUploadDraft("PDF".encodeUtf8(), filename = "scan.pdf", mimeType = "application/pdf")
+        container.bodyData.documentUploads.keeping(draft) { File(files, "uploads").copyRecursively(survivors) }
+        survivors.copyRecursively(File(files, "uploads"), overwrite = true)
+        assertTrue("a file waits", File(files, "uploads").listFiles().orEmpty().isNotEmpty())
+
+        container.wipeLocalDataAfterServerReset()
+
+        assertTrue(container.medicationsStore.medications.isEmpty())
+        assertEquals("no file", emptyList<File>(), File(files, "uploads").listFiles().orEmpty().toList())
+        container.bodyData.documentUploads.resume()
+        assertEquals("and none is sent", 0, server.asked.count { it == "POST /api/documents/inbound" })
+        assertFalse("no undo for a dose that is gone", File(files, ExternalTakeLog.filename).exists())
+        assertEquals("user-a", (container.authStore.phase as AuthStore.Phase.Authenticated).user.id)
     }
 
     @Test

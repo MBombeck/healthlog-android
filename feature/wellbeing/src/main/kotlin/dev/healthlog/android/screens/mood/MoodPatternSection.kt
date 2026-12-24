@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.Composable
@@ -59,7 +60,9 @@ private fun PatternRow(card: MoodPatternPresentation.Card) = Column(
 ) {
     Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(HLSpace.sm), Alignment.CenterVertically) {
         Box(Modifier.width(20.dp), Alignment.Center) { Image(card.icon, font = HLTextRole.factLabel.font, foregroundStyle = HLTextRole.factLabel.color) }
-        HLCardLabel(card.category, Modifier.weight(1f))
+        // The name first, whole; at the largest sizes the badge breaks instead.
+        HLCardLabel(card.category)
+        Spacer(Modifier.weight(1f))
         HLBadge(card.chip)
     }
     Text(card.sentence, font = Font.hlBody, foregroundStyle = HLText.primary)

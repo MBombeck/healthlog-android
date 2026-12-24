@@ -1,9 +1,12 @@
 package dev.healthlog.android.models.mentalhealth
 
+import dev.healthlog.android.util.AppLanguage
+import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
+import org.junit.Before
 import org.junit.Test
 
 /** Transferred from HealthLogTests/Models/MentalHealthInstrumentTests.swift. The links of the crisis card are in `MentalHealthCrisisCardLogicTests`. */
@@ -12,6 +15,17 @@ class MentalHealthInstrumentTests {
     private val gad7 = MentalHealthInstrument.gad7
     private val who5 = MentalHealthInstrument.who5
     private val sci = MentalHealthInstrument.sci
+
+    /** What a server hands out: a published German text of the WHO-5, and a German SCI of HealthLog's own. No question in it is real. */
+    @Before
+    fun fetchWording() {
+        fun wording(validated: Boolean) = QuestionnaireWording(validated = validated, stems = emptyMap(), items = listOf("made up"), anchors = emptyMap())
+        QuestionnaireWordingCatalog.adopt(QuestionnaireWordingFile("de", mapOf("WHO5" to wording(true), "SCI" to wording(false))), AppLanguage.de)
+        QuestionnaireWordingCatalog.adopt(QuestionnaireWordingFile("en", mapOf("SCI" to wording(true))), AppLanguage.en)
+    }
+
+    @After
+    fun forgetWording() = QuestionnaireWordingCatalog.forget()
 
     private fun bands(instrument: MentalHealthInstrument, vararg expected: Pair<Int, String>) =
         assertEquals(expected.toList(), expected.map { (total, _) -> total to instrument.severityBand(forTotal = total) })
@@ -162,7 +176,7 @@ class MentalHealthInstrumentTests {
         assertNull(sci.safetyItemIndex)
         assertFalse(sci.isSafetyFlagged(items = List(8) { 4 }))
         assertFalse(sci.showsFunctionalFollowUp)
-        assertEquals(listOf("en"), sci.validatedItemLocales)
+        assertEquals(setOf("en"), sci.validatedItemLocales)
         assertTrue(sci.hasValidatedItems(locale = "en-US"))
         assertFalse(sci.hasValidatedItems(locale = "de-DE"))
     }

@@ -15,6 +15,7 @@ import dev.healthlog.android.screens.WellbeingWorld
 import dev.healthlog.android.screens.tap
 import dev.healthlog.android.screens.waitFor
 import dev.healthlog.android.screens.waitForTag
+import dev.healthlog.android.screens.waitForText
 import dev.healthlog.android.stores.WellbeingRoute
 import dev.healthlog.android.testing.capture.CaptureVariant
 import dev.healthlog.android.util.localized
@@ -37,11 +38,17 @@ class MoodScreenCapture(variant: CaptureVariant) : WellbeingCapture(variant) {
     private fun filledPage(name: String, before: ComposeContentTestRule.(WellbeingWorld) -> Unit = {}) = page(name) { world ->
         waitForTag("insights.mood.showAll")
         waitFor { world.container.moodRelationsStore.hasSettledOnce && world.container.moodStore.dailySeries != null && !world.container.moodStore.isLoading }
+        // The analysis is calculated beside the page.
+        waitForText(localized("Mood calendar"))
         before(world)
     }
 
     private fun history(name: String, mode: WellbeingWorld.Mode = WellbeingWorld.Mode.filled, before: ComposeContentTestRule.(WellbeingWorld) -> Unit = {}) =
-        screen(name, WellbeingWorld(mode), content = { WellbeingStack(it.container, WellbeingRoute.moodHistory) }, before)
+        screen(name, WellbeingWorld(mode), content = {
+            // The page before it has read the tags.
+            LaunchedEffect(Unit) { it.container.moodTagCatalogStore.load() }
+            WellbeingStack(it.container, WellbeingRoute.moodHistory)
+        }, before)
 
     @Test
     fun faces() = sheet("01-mood-sheet") {}
@@ -88,10 +95,13 @@ class MoodScreenCapture(variant: CaptureVariant) : WellbeingCapture(variant) {
     fun pageEmpty() = page("16-mood-page-empty", WellbeingWorld(WellbeingWorld.Mode.empty)) { waitForTag("insights.mood.empty") }
 
     @Test
-    fun history() = history("16-mood-history") { waitFor { onAllNodes(hasText(localized("Apply"))).fetchSemanticsNodes().isNotEmpty() } }
+    fun history() = history("16-mood-history") { world ->
+        waitForText(localized("%lld entries", 85))
+        waitFor { world.container.moodTagCatalogStore.didLoad }
+    }
 
     @Test
-    fun historyEmpty() = history("16-mood-history-empty", WellbeingWorld.Mode.empty) { waitFor { onAllNodes(hasText(localized("No entries"))).fetchSemanticsNodes().isNotEmpty() } }
+    fun historyEmpty() = history("16-mood-history-empty", WellbeingWorld.Mode.empty) { waitForText(localized("No entries")) }
 
     @Test
     fun historyError() = history("16-mood-history-error", WellbeingWorld.Mode.broken) { waitForTag("async.list.error.retry") }

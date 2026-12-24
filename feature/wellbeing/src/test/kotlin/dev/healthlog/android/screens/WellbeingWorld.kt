@@ -25,10 +25,12 @@ import java.time.temporal.ChronoUnit
 import java.util.concurrent.CopyOnWriteArrayList
 import java.util.concurrent.CountDownLatch
 import kotlinx.coroutines.runBlocking
+import okhttp3.HttpUrl
 import okhttp3.Interceptor
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
 import okhttp3.Protocol
+import okhttp3.Request
 import okhttp3.Response
 import okhttp3.ResponseBody.Companion.toResponseBody
 import okio.Buffer
@@ -117,18 +119,21 @@ class WellbeingWorld(mode: Mode = Mode.filled, private val handsOutQuestions: Bo
         val (status, answer) = when {
             mode == Mode.broken -> 500 to """{"data":null,"error":"down"}"""
             mode == Mode.cycleOff && path.startsWith("/api/cycle") -> 403 to """{"data":null,"error":"off","meta":{"errorCode":"cycle.disabled"}}"""
-            else -> data(request.method, path, request.url.queryParameter("instrument"), body)?.let { 200 to """{"data":$it,"error":null}""" }
+            else -> data(request, body)?.let { 200 to """{"data":$it,"error":null}""" }
                 ?: (404 to """{"data":null,"error":"not found"}""")
         }
         return Response.Builder().request(request).protocol(Protocol.HTTP_1_1).code(status).message("answer")
             .body(answer.toResponseBody("application/json".toMediaType())).build()
     }
 
-    private fun data(method: String, path: String, instrument: String?, body: String): String? = when {
+    private fun data(request: Request, body: String): String? = answerOf(request.method, request.url.encodedPath, request.url, body)
+
+    private fun answerOf(method: String, path: String, url: HttpUrl, body: String): String? = when {
         path == "/api/mental-health/wording" -> wording
         path == "/api/mental-health/assessments" && method == "POST" -> submitted(body)
-        path == "/api/mental-health/assessments" -> if (mode == Mode.empty) """{"assessments":[]}""" else checks(instrument)
+        path == "/api/mental-health/assessments" -> if (mode == Mode.empty) """{"assessments":[]}""" else checks(url.queryParameter("instrument"))
         path.startsWith("/api/cycle") || path == "/api/auth/me/cycle-prefs" -> cycle(method, path)
+        path == "/api/mood/tags" -> tagCatalog(forManagement = url.queryParameter("include") != null)
         path.startsWith("/api/mood") -> mood(method, path, body)
         else -> null
     }
@@ -137,12 +142,11 @@ class WellbeingWorld(mode: Mode = Mode.filled, private val handsOutQuestions: Bo
 
     private fun mood(method: String, path: String, body: String): String? = when {
         path == "/api/mood-entries" && method == "GET" -> moods.joinToString(",", """{"entries":[""", """],"meta":{"total":${moods.size},"limit":25,"offset":0}}""")
-        path == "/api/mood-entries" -> mood("mood-new", today, score = Regex(""""mood":"(\w+)"""").find(body)?.groupValues?.get(1) ?: "GUT", tags = "", note = null, hour = "09:41")
+        path == "/api/mood-entries" -> mood("mood-new", today, score = Regex(""""mood":"(\w+)"""").find(body)?.groupValues?.get(1) ?: "GUT", tags = "", note = null, hour = NOW)
         path == "/api/mood-entries/restore" -> """{"restored":1}"""
-        path.startsWith("/api/mood-entries/") -> if (method == "DELETE") """{"deleted":true}""" else mood("mood-new", today, "GUT", """"happy"""", "Spaziergang am See", hour = "09:41")
+        path.startsWith("/api/mood-entries/") -> if (method == "DELETE") """{"deleted":true}""" else mood("mood-new", today, "GUT", """"happy"""", "Spaziergang am See", hour = NOW)
         path == "/api/mood/analytics" -> analytics
         path == "/api/mood/insights" -> if (mode == Mode.empty) """{"tagInfluence":{"flat":[],"structured":[]}}""" else insights
-        path == "/api/mood/tags" -> tagCatalog
         path == "/api/mood/tags/layout" -> """{"groupOrder":["feelings","sleep","factors","custom"],"placements":{},"updatedAt":"2026-11-20T08:00:00.000Z"}"""
         path.startsWith("/api/mood/tags") -> tag("custom:garden", "", "Leaf", """"custom":true,"label":"Garten"""")
         else -> null
@@ -160,7 +164,7 @@ class WellbeingWorld(mode: Mode = Mode.filled, private val handsOutQuestions: Bo
 
     private fun mood(id: String, day: LocalDate, score: String, tags: String, note: String?, hour: String) =
         """{"id":"$id","mood":"$score","tags":[],"tagKeys":[$tags],"moodLoggedAt":"${day}T$hour:00.000Z","source":"MANUAL","note":${note?.let { "\"$it\"" }},
-            "ratedFactors":[{"key":"factor_stress","rating":2}]}"""
+            "ratedFactors":[${if (hour == NOW) "" else """{"key":"factor_stress","rating":2}"""}]}"""
 
     private val analytics: String
         get() = (0L until 96L).filter { it % 9 != 4L }.reversed().joinToString(",", """{"entries":[""", """],"summary":{"slope7":{"slope":0.04,"direction":"up"},"slope30":{"slope":0.02,"direction":"up"},"avg30LastMonth":3.2,"avg30LastYear":null}}""") { ago ->
@@ -177,7 +181,7 @@ class WellbeingWorld(mode: Mode = Mode.filled, private val handsOutQuestions: Bo
             ${influence("happy", "happy", "feelings", 4.3, 3.2, "high")},${influence("slept_well", "sleptWell", "sleep", 4.0, 3.3, "medium")},${influence("slept_poorly", "sleptPoorly", "sleep", 2.6, 3.7, "medium")}]},
         "betterDays":[
             {"source":"tag","key":"slept_well","labelKey":"mood.tag.sleptWell","categoryKey":"sleep","icon":"MoonStar","direction":"up","n":14,"confidence":"high","delta":0.7},
-            {"source":"metric","key":"STEPS","labelKey":"insights.derived.steps","categoryKey":null,"icon":null,"direction":"up","n":41,"confidence":"medium","r":0.38}],
+            {"source":"metric","key":"steps","labelKey":null,"categoryKey":null,"icon":null,"direction":"up","n":41,"confidence":"medium","r":0.38}],
         "factorCrosstab":[{"factor":"factor_stress","labelKey":"mood.tag.factorStress","categoryKey":"factors","icon":"Zap","inverse":true,"metricKey":"sleepDuration","display":"hours","mode":"mean",
             "lowDays":12,"highDays":10,"lowAvg":7.4,"highAvg":6.3,"delta":1.1,"pValue":0.02,"qValue":0.03,"confidence":"medium"}],
         "stability":{"score":78,"stdDev":0.6,"band":"steady","days":30},"stabilityWindowDays":365,
@@ -189,15 +193,16 @@ class WellbeingWorld(mode: Mode = Mode.filled, private val handsOutQuestions: Bo
     private fun factor(key: String, label: String, icon: String, inverse: Boolean) =
         """{"key":"$key","labelKey":"mood.tag.$label","icon":"$icon","kind":"RATED","scaleMin":1,"scaleMax":5,"inverse":$inverse,"usageCount":21}"""
 
-    private val tagCatalog = """{"categories":[
+    /** The picker does not get what is hidden or archived. */
+    private fun tagCatalog(forManagement: Boolean) = """{"categories":[
         {"key":"feelings","labelKey":"mood.tagCategory.feelings","icon":"Smile","custom":false,"tags":[
             ${tag("happy", "mood.tag.happy", "Smile")},${tag("relaxed", "mood.tag.relaxed", "Leaf")},${tag("tired", "mood.tag.tired", "Moon")},${tag("sad", "mood.tag.sad", "Frown")}]},
         {"key":"sleep","labelKey":"mood.tagCategory.sleep","icon":"Moon","custom":false,"tags":[
-            ${tag("slept_well", "mood.tag.sleptWell", "MoonStar")},${tag("slept_poorly", "mood.tag.sleptPoorly", "Moon", """"hidden":true""")}]},
+            ${tag("slept_well", "mood.tag.sleptWell", "MoonStar")}${if (forManagement) "," + tag("slept_poorly", "mood.tag.sleptPoorly", "Moon", """"hidden":true""") else ""}]},
         {"key":"factors","labelKey":"mood.tagCategory.factors","icon":"SlidersHorizontal","custom":false,"tags":[
             ${factor("factor_sleep_quality", "factorSleepQuality", "MoonStar", inverse = false)},${factor("factor_stress", "factorStress", "Zap", inverse = true)}]},
         {"key":"custom","labelKey":"mood.tagCategory.custom","icon":"Tag","custom":false,"tags":[
-            ${tag("custom:garden", "", "Leaf", """"custom":true,"label":"Garten"""")},${tag("custom:choir", "", "Music", """"custom":true,"label":"Chor","archived":true""")}]},
+            ${tag("custom:garden", "", "Leaf", """"custom":true,"label":"Garten"""")}${if (forManagement) "," + tag("custom:choir", "", "Music", """"custom":true,"label":"Chor","archived":true""") else ""}]},
         {"key":"hobby","labelKey":null,"icon":"Palette","custom":true,"label":"Hobby","tags":[]}]}"""
 
     // MARK: - Mental health
@@ -260,7 +265,7 @@ class WellbeingWorld(mode: Mode = Mode.filled, private val handsOutQuestions: Bo
         path == "/api/cycle/calendar" -> calendar
         path == "/api/cycle/cycles" -> cycles
         path == "/api/cycle/profile" || path == "/api/auth/me/cycle-prefs" -> profile
-        path == "/api/cycle/insights" -> patterns
+        path == "/api/cycle/insights" -> if (mode == Mode.empty) """{"rows":[],"symptomPatterns":[],"windowDays":180,"cyclesObserved":0}""" else patterns
         path == "/api/cycle/symptoms/custom" && method == "GET" ->
             """{"symptoms":[{"key":"custom:warm","label":"Warme Hände","icon":"Flame","isActive":true,"custom":true}]}"""
         path.startsWith("/api/cycle/symptoms/custom") -> """{"key":"custom:warm","label":"Warme Hände","icon":"Flame","isActive":true,"custom":true}"""
@@ -338,5 +343,6 @@ class WellbeingWorld(mode: Mode = Mode.filled, private val handsOutQuestions: Bo
 
     private companion object {
         val today: LocalDate = LocalDate.parse("2026-11-30")
+        const val NOW = "09:41"
     }
 }

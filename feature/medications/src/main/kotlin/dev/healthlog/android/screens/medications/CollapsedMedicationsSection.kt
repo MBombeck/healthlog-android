@@ -7,22 +7,20 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.key
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import dev.healthlog.android.designsystem.Button
-import dev.healthlog.android.designsystem.HLDisclosureChevron
-import dev.healthlog.android.designsystem.HLHitTarget
 import dev.healthlog.android.designsystem.HLIconButton
 import dev.healthlog.android.designsystem.HLLayout
+import dev.healthlog.android.designsystem.HLPage
+import dev.healthlog.android.designsystem.HLRow
+import dev.healthlog.android.designsystem.HLRowAccessory
+import dev.healthlog.android.designsystem.HLRowButton
 import dev.healthlog.android.designsystem.HLRowDetail
 import dev.healthlog.android.designsystem.HLRowLayout
 import dev.healthlog.android.designsystem.HLSectionHeader
@@ -70,22 +68,21 @@ fun CollapsedMedicationsSection(
             HLTextRole.footnote.color,
         )
     }
-    // `DisclosureGroup`: the label with the chevron of the system behind it, the rows right below.
+    // The heading above says what it is; the row only what the tap does.
     Column(Modifier.fillMaxWidth()) {
-        val state = localizedString(if (isExpanded) "medications.section.list.collapse" else "medications.section.list.expand")
-        Button({ onExpandedChange(!isExpanded) }, Modifier.fillMaxWidth()) {
-            Row(Modifier.fillMaxWidth().heightIn(min = HLHitTarget.minimum), verticalAlignment = Alignment.CenterVertically) {
-                // The heading above says what it is; this only what the tap does.
-                Text(state, HLTextRole.prose, Modifier.weight(1f))
-                HLDisclosureChevron(expanded = isExpanded)
-            }
+        HLRowButton({ onExpandedChange(!isExpanded) }) {
+            HLRow(
+                localizedString(if (isExpanded) "medications.section.list.collapse" else "medications.section.list.expand"),
+                accessory = HLRowAccessory.Expand(isExpanded),
+            )
         }
         AnimatedVisibility(
             isExpanded,
             enter = fadeIn(hlAnimation(swiftUISmooth())) + expandVertically(hlAnimation(swiftUISmooth())),
             exit = fadeOut(hlAnimation(swiftUISmooth())) + shrinkVertically(hlAnimation(swiftUISmooth())),
         ) {
-            Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(HLLayout.rowGap)) {
+            // The gap of the page, inside, so it opens and closes with the rows.
+            Column(Modifier.fillMaxWidth().padding(top = HLPage.spacing), verticalArrangement = Arrangement.spacedBy(HLLayout.rowGap)) {
                 for (medication in medications) key(medication.id) { MedicationRow(medication, detail(medication), action(medication)) }
                 if (footer != null) Text(footer, HLTextRole.rowSubtitle, Modifier.padding(top = HLSpace.xxs))
             }

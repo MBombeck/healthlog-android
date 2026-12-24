@@ -99,7 +99,7 @@ internal fun InsightsMetricScreenState.lastMeasurementBlock() {
     HLSectionHeader(localizedString("Last measurement"), rank = HLSectionRank.area)
     HeroStrip(store, services.settingsStore.unitPreferences)
 }
-// omitted: sleepHypnogramRow, sleepDerivedBlock, intradayPulseBlock, sameTimeBaselineBlock, ecgCrossLinkRow, ecgCrossLinkSubtitle: blocks of other metrics, with their pages
+// omitted: sleepHypnogramRow, sleepDerivedBlock, intradayPulseBlock, intradayVitalBlock, sameTimeBaselineBlock, ecgCrossLinkRow, ecgCrossLinkSubtitle: blocks of other metrics, with their pages
 
 // MARK: - Chart
 

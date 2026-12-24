@@ -259,3 +259,4 @@ private fun doseChangeNote(details: Glp1DetailsDTO?): String? = details?.doseCha
 // omitted: composition: what a supplement contains, with its own package
 // omitted: sheet: the two sheets of the page are those editors
 // omitted: ErrorBanner: HlErrorBannerOverlay draws it and keeps its room free
+// inlined: hlRefresh: HlPullToRefresh around the page

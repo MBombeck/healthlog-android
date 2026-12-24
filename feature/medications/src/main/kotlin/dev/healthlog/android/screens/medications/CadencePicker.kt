@@ -27,6 +27,8 @@ import dev.healthlog.android.designsystem.font
 import dev.healthlog.android.designsystem.localizedString
 import dev.healthlog.android.models.Weekday
 import dev.healthlog.android.util.HLNumberFormat
+import dev.healthlog.android.util.HLWeekStart
+import dev.healthlog.android.util.observedDisplayFirstWeekday
 
 object CadencePicker {
     @Composable
@@ -109,6 +111,9 @@ object CadenceWeekdayChips {
     /** Monday first, in every language. */
     val order: List<Weekday> = listOf(Weekday.mon, Weekday.tue, Weekday.wed, Weekday.thu, Weekday.fri, Weekday.sat, Weekday.sun)
 
+    /** As the account begins its week. Only the row moves, the chosen days stay as they are. */
+    fun order(firstWeekday: Int): List<Weekday> = HLWeekStart.weekdayOrder(first = firstWeekday).mapNotNull { Weekday.fromRawValue(it - 1) }
+
     /** The days after a tap. The last one stays, the server needs at least one. */
     fun toggled(selection: Set<Weekday>, day: Weekday): Set<Weekday> = when {
         day !in selection -> selection + day
@@ -148,7 +153,7 @@ object CadenceWeekdayChips {
 fun CadenceWeekdayChips(selection: Set<Weekday>, onChange: (Set<Weekday>) -> Unit) {
     val group = stringResource(R.string.med_schedule_weekday_group_label)
     HLChipRow(Modifier.semantics { contentDescription = group }) {
-        for (day in CadenceWeekdayChips.order) {
+        for (day in CadenceWeekdayChips.order(firstWeekday = HLWeekStart.observedDisplayFirstWeekday(fallback = 2))) {
             HLChip(CadenceWeekdayChips.shortKey(day), day in selection, spokenTitle = CadenceWeekdayChips.longKey(day)) {
                 onChange(CadenceWeekdayChips.toggled(selection, day))
             }

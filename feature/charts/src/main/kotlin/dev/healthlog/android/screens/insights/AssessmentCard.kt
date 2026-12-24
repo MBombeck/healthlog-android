@@ -118,7 +118,7 @@ private fun provenance(state: AssessmentCardState.Ready) {
         horizontalArrangement = Arrangement.spacedBy(HLSpace.xxs),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(words, HLTextRole.footnote, lineLimit = 1)
+        Text(words, HLTextRole.footnote, lineLimit = 2, minimumScaleFactor = 0.85f)
         if (state.cached) {
             Image("tray.and.arrow.down", Modifier.semantics { contentDescription = cached }, HLTextRole.footnote.font, HLTextRole.footnote.color)
         }

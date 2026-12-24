@@ -1,14 +1,18 @@
 # englishDark
-16 -37 81 41	role=staticText label=More heading=True
-298 -37 44 44	id=more.toolbar.share role=button label=Share with your doctor actionable=True
-342 -37 44 44	id=more.toolbar.gear role=button label=Open Settings actionable=True
-16 31 370 15	role=staticText label=Health & care heading=True
-32 63 338 44	id=more.row.about_me role=button actionable=True
-32 63 338 44	role=staticText label=About me, Profile, conditions, allergies, family
-32 123 338 44	id=more.row.labs role=button actionable=True
-32 123 338 44	role=staticText label=Lab results, Blood panels, biomarkers
-32 183 338 44	id=more.row.illness role=button actionable=True
-32 183 338 44	role=staticText label=Illness, Illnesses, injuries, symptoms
+16 -157 81 41	role=staticText label=More heading=True
+298 -157 44 44	id=more.toolbar.share role=button label=Share with your doctor actionable=True
+342 -157 44 44	id=more.toolbar.gear role=button label=Open Settings actionable=True
+16 -89 370 15	role=staticText label=Health & care heading=True
+32 -57 338 44	id=more.row.about_me role=button actionable=True
+32 -57 338 44	role=staticText label=About me, Profile, conditions, allergies, family
+32 3 338 44	id=more.row.labs role=button actionable=True
+32 3 338 44	role=staticText label=Lab results, Blood panels, biomarkers
+32 63 338 44	id=more.row.visits role=button actionable=True
+32 63 338 44	role=staticText label=Visits, Doctor visits, upcoming and past
+32 123 338 44	id=more.row.illness role=button actionable=True
+32 123 338 44	role=staticText label=Illness, Illnesses, injuries, symptoms
+32 183 338 44	id=more.row.vaccinations role=button actionable=True
+32 183 338 44	role=staticText label=Vaccinations, Vaccine, date and lot
 32 243 338 44	id=more.row.documents role=button actionable=True
 32 243 338 44	role=staticText label=Documents, Doctor's letters, reports, scans
 32 303 338 44	id=more.row.nutrition role=button actionable=True
@@ -30,15 +34,19 @@
 32 770 338 44	role=staticText label=Workouts, Workouts from Health Connect
 32 830 338 44	id=more.row.measurements role=button actionable=True
 32 830 338 44	role=staticText label=Measurements, Every reading, newest first
-16 -37 81 41	text=More
-16 -37 81 41	text=More lines=1
-16 31 370 15	text=Health & care lines=1
-70 68 68 18	text=About me lines=1
-70 88 196 14	text=Profile, conditions, allergies, family lines=1
-70 128 78 18	text=Lab results lines=1
-70 148 143 14	text=Blood panels, biomarkers lines=1
-70 188 45 18	text=Illness lines=1
-70 208 161 14	text=Illnesses, injuries, symptoms lines=1
+16 -157 81 41	text=More
+16 -157 81 41	text=More lines=1
+16 -89 370 15	text=Health & care lines=1
+70 -52 68 18	text=About me lines=1
+70 -32 196 14	text=Profile, conditions, allergies, family lines=1
+70 8 78 18	text=Lab results lines=1
+70 28 143 14	text=Blood panels, biomarkers lines=1
+70 68 39 18	text=Visits lines=1
+70 88 185 14	text=Doctor visits, upcoming and past lines=1
+70 128 45 18	text=Illness lines=1
+70 148 161 14	text=Illnesses, injuries, symptoms lines=1
+70 188 90 18	text=Vaccinations lines=1
+70 208 119 14	text=Vaccine, date and lot lines=1
 70 248 80 18	text=Documents lines=1
 70 268 173 14	text=Doctor's letters, reports, scans lines=1
 70 308 61 18	text=Nutrition lines=1
@@ -61,16 +69,20 @@
 70 835 105 18	text=Measurements lines=1
 70 855 151 14	text=Every reading, newest first lines=1
 # germanLargestFont
-16 -1304 99 49	role=staticText label=Mehr heading=True
-258 -1247 64 64	id=more.toolbar.share role=button label=Mit dem Arzt teilen actionable=True
-322 -1247 64 64	id=more.toolbar.gear role=button label=Einstellungen öffnen actionable=True
-16 -1159 370 30	role=staticText label=Gesundheit & Vorsorge heading=True
-32 -1113 338 146	id=more.row.about_me role=button actionable=True
-32 -1113 338 146	role=staticText label=Über mich, Profil, Vorerkrankungen, Allergien, Familie
-32 -952 338 114	id=more.row.labs role=button actionable=True
-32 -952 338 114	role=staticText label=Laborwerte, Blutbilder, Biomarker
-32 -822 338 146	id=more.row.illness role=button actionable=True
-32 -822 338 146	role=staticText label=Krankheit, Erkrankungen, Verletzungen, Symptome
+16 -1595 99 49	role=staticText label=Mehr heading=True
+258 -1538 64 64	id=more.toolbar.share role=button label=Mit dem Arzt teilen actionable=True
+322 -1538 64 64	id=more.toolbar.gear role=button label=Einstellungen öffnen actionable=True
+16 -1450 370 30	role=staticText label=Gesundheit & Vorsorge heading=True
+32 -1405 338 146	id=more.row.about_me role=button actionable=True
+32 -1405 338 146	role=staticText label=Über mich, Profil, Vorerkrankungen, Allergien, Familie
+32 -1243 338 114	id=more.row.labs role=button actionable=True
+32 -1243 338 114	role=staticText label=Laborwerte, Blutbilder, Biomarker
+32 -1113 338 146	id=more.row.visits role=button actionable=True
+32 -1113 338 146	role=staticText label=Termine, Anstehende und vergangene Termine
+32 -952 338 146	id=more.row.illness role=button actionable=True
+32 -952 338 146	role=staticText label=Krankheit, Erkrankungen, Verletzungen, Symptome
+32 -790 338 114	id=more.row.vaccinations role=button actionable=True
+32 -790 338 114	role=staticText label=Impfungen, Impfstoff, Datum und Charge
 32 -660 338 114	id=more.row.documents role=button actionable=True
 32 -660 338 114	role=staticText label=Dokumente, Arztbriefe, Befunde, Scans
 32 -531 338 146	id=more.row.nutrition role=button actionable=True
@@ -92,15 +104,19 @@
 32 567 338 146	role=staticText label=Trainings, Trainings aus Health Connect
 32 728 338 146	id=more.row.measurements role=button actionable=True
 32 728 338 146	role=staticText label=Messungen, Alle Messwerte, neueste zuerst
-16 -1304 99 49	text=Mehr
-16 -1304 99 49	text=Mehr lines=1
-16 -1159 370 30	text=Gesundheit & Vorsorge lines=1
-32 -1063 123 32	text=Über mich lines=1
-32 -1028 301 61	text=Profil, Vorerkrankungen, Allergien, Familie lines=2
-32 -901 137 32	text=Laborwerte lines=1
-32 -867 213 29	text=Blutbilder, Biomarker lines=1
-32 -771 115 32	text=Krankheit lines=1
-32 -737 301 61	text=Erkrankungen, Verletzungen, Symptome lines=2
+16 -1595 99 49	text=Mehr
+16 -1595 99 49	text=Mehr lines=1
+16 -1450 370 30	text=Gesundheit & Vorsorge lines=1
+32 -1354 123 32	text=Über mich lines=1
+32 -1320 301 61	text=Profil, Vorerkrankungen, Allergien, Familie lines=2
+32 -1192 137 32	text=Laborwerte lines=1
+32 -1158 213 29	text=Blutbilder, Biomarker lines=1
+32 -1063 96 32	text=Termine lines=1
+32 -1028 301 61	text=Anstehende und vergangene Termine lines=2
+32 -901 115 32	text=Krankheit lines=1
+32 -867 301 61	text=Erkrankungen, Verletzungen, Symptome lines=2
+32 -739 130 32	text=Impfungen lines=1
+32 -705 298 29	text=Impfstoff, Datum und Charge lines=1
 32 -610 139 32	text=Dokumente lines=1
 32 -575 275 29	text=Arztbriefe, Befunde, Scans lines=1
 32 -480 124 32	text=Ernährung lines=1
@@ -123,16 +139,20 @@
 32 779 140 32	text=Messungen lines=1
 32 813 301 61	text=Alle Messwerte, neueste zuerst lines=2
 # germanLight
-16 -43 81 41	role=staticText label=Mehr heading=True
-298 -43 44 44	id=more.toolbar.share role=button label=Mit dem Arzt teilen actionable=True
-342 -43 44 44	id=more.toolbar.gear role=button label=Einstellungen öffnen actionable=True
-16 25 370 15	role=staticText label=Gesundheit & Vorsorge heading=True
-32 56 338 44	id=more.row.about_me role=button actionable=True
-32 56 338 44	role=staticText label=Über mich, Profil, Vorerkrankungen, Allergien, Familie
-32 116 338 44	id=more.row.labs role=button actionable=True
-32 116 338 44	role=staticText label=Laborwerte, Blutbilder, Biomarker
-32 176 338 44	id=more.row.illness role=button actionable=True
-32 176 338 44	role=staticText label=Krankheit, Erkrankungen, Verletzungen, Symptome
+16 -163 81 41	role=staticText label=Mehr heading=True
+298 -163 44 44	id=more.toolbar.share role=button label=Mit dem Arzt teilen actionable=True
+342 -163 44 44	id=more.toolbar.gear role=button label=Einstellungen öffnen actionable=True
+16 -95 370 15	role=staticText label=Gesundheit & Vorsorge heading=True
+32 -64 338 44	id=more.row.about_me role=button actionable=True
+32 -64 338 44	role=staticText label=Über mich, Profil, Vorerkrankungen, Allergien, Familie
+32 -4 338 44	id=more.row.labs role=button actionable=True
+32 -4 338 44	role=staticText label=Laborwerte, Blutbilder, Biomarker
+32 56 338 44	id=more.row.visits role=button actionable=True
+32 56 338 44	role=staticText label=Termine, Anstehende und vergangene Termine
+32 116 338 44	id=more.row.illness role=button actionable=True
+32 116 338 44	role=staticText label=Krankheit, Erkrankungen, Verletzungen, Symptome
+32 176 338 44	id=more.row.vaccinations role=button actionable=True
+32 176 338 44	role=staticText label=Impfungen, Impfstoff, Datum und Charge
 32 236 338 44	id=more.row.documents role=button actionable=True
 32 236 338 44	role=staticText label=Dokumente, Arztbriefe, Befunde, Scans
 32 296 338 44	id=more.row.nutrition role=button actionable=True
@@ -154,15 +174,19 @@
 32 770 338 44	role=staticText label=Trainings, Trainings aus Health Connect
 32 830 338 44	id=more.row.measurements role=button actionable=True
 32 830 338 44	role=staticText label=Messungen, Alle Messwerte, neueste zuerst
-16 -43 81 41	text=Mehr
-16 -43 81 41	text=Mehr lines=1
-16 25 370 15	text=Gesundheit & Vorsorge lines=1
-70 61 73 18	text=Über mich lines=1
-70 81 236 14	text=Profil, Vorerkrankungen, Allergien, Familie lines=1
-70 121 81 18	text=Laborwerte lines=1
-70 141 117 14	text=Blutbilder, Biomarker lines=1
-70 181 68 18	text=Krankheit lines=1
-70 201 228 14	text=Erkrankungen, Verletzungen, Symptome lines=1
+16 -163 81 41	text=Mehr
+16 -163 81 41	text=Mehr lines=1
+16 -95 370 15	text=Gesundheit & Vorsorge lines=1
+70 -59 73 18	text=Über mich lines=1
+70 -39 236 14	text=Profil, Vorerkrankungen, Allergien, Familie lines=1
+70 1 81 18	text=Laborwerte lines=1
+70 21 117 14	text=Blutbilder, Biomarker lines=1
+70 61 58 18	text=Termine lines=1
+70 81 212 14	text=Anstehende und vergangene Termine lines=1
+70 121 68 18	text=Krankheit lines=1
+70 141 228 14	text=Erkrankungen, Verletzungen, Symptome lines=1
+70 181 76 18	text=Impfungen lines=1
+70 201 163 14	text=Impfstoff, Datum und Charge lines=1
 70 241 81 18	text=Dokumente lines=1
 70 261 152 14	text=Arztbriefe, Befunde, Scans lines=1
 70 301 73 18	text=Ernährung lines=1
@@ -185,16 +209,20 @@
 70 835 82 18	text=Messungen lines=1
 70 855 176 14	text=Alle Messwerte, neueste zuerst lines=1
 # koreanLight
-16 -49 102 50	role=staticText label=더 보기 heading=True
-298 -49 44 44	id=more.toolbar.share role=button label=의사와 공유 actionable=True
-342 -49 44 44	id=more.toolbar.gear role=button label=설정 열기 actionable=True
-16 25 370 19	role=staticText label=건강 및 관리 heading=True
-32 59 338 44	id=more.row.about_me role=button actionable=True
-32 59 338 44	role=staticText label=나에 대해, 프로필, 질환, 알레르기, 가족력
-32 119 338 44	id=more.row.labs role=button actionable=True
-32 119 338 44	role=staticText label=검사 결과, 혈액 검사, 바이오마커
-32 179 338 44	id=more.row.illness role=button actionable=True
-32 179 338 44	role=staticText label=아픈 날, 질병, 부상, 증상
+16 -169 102 50	role=staticText label=더 보기 heading=True
+298 -169 44 44	id=more.toolbar.share role=button label=의사와 공유 actionable=True
+342 -169 44 44	id=more.toolbar.gear role=button label=설정 열기 actionable=True
+16 -95 370 19	role=staticText label=건강 및 관리 heading=True
+32 -61 338 44	id=more.row.about_me role=button actionable=True
+32 -61 338 44	role=staticText label=나에 대해, 프로필, 질환, 알레르기, 가족력
+32 -1 338 44	id=more.row.labs role=button actionable=True
+32 -1 338 44	role=staticText label=검사 결과, 혈액 검사, 바이오마커
+32 59 338 44	id=more.row.visits role=button actionable=True
+32 59 338 44	role=staticText label=진료, 예정된 진료와 지난 진료
+32 119 338 44	id=more.row.illness role=button actionable=True
+32 119 338 44	role=staticText label=아픈 날, 질병, 부상, 증상
+32 179 338 44	id=more.row.vaccinations role=button actionable=True
+32 179 338 44	role=staticText label=예방접종, 백신, 날짜, 로트
 32 239 338 44	id=more.row.documents role=button actionable=True
 32 239 338 44	role=staticText label=문서, 진료 소견서, 보고서, 영상 자료
 32 299 338 44	id=more.row.nutrition role=button actionable=True
@@ -216,15 +244,19 @@
 32 770 338 44	role=staticText label=운동, Health Connect의 운동
 32 830 338 44	id=more.row.measurements role=button actionable=True
 32 830 338 44	role=staticText label=측정, 모든 측정값, 최신순
-16 -49 102 50	text=더 보기
-16 -49 102 50	text=더 보기 lines=1
-16 25 370 19	text=건강 및 관리 lines=1
-70 60 59 22	text=나에 대해 lines=1
-70 84 155 18	text=프로필, 질환, 알레르기, 가족력 lines=1
-70 120 59 22	text=검사 결과 lines=1
-70 144 111 18	text=혈액 검사, 바이오마커 lines=1
-70 180 46 22	text=아픈 날 lines=1
-70 204 81 18	text=질병, 부상, 증상 lines=1
+16 -169 102 50	text=더 보기
+16 -169 102 50	text=더 보기 lines=1
+16 -95 370 19	text=건강 및 관리 lines=1
+70 -60 59 22	text=나에 대해 lines=1
+70 -36 155 18	text=프로필, 질환, 알레르기, 가족력 lines=1
+70 0 59 22	text=검사 결과 lines=1
+70 24 111 18	text=혈액 검사, 바이오마커 lines=1
+70 60 28 22	text=진료 lines=1
+70 84 122 18	text=예정된 진료와 지난 진료 lines=1
+70 120 46 22	text=아픈 날 lines=1
+70 144 81 18	text=질병, 부상, 증상 lines=1
+70 180 55 22	text=예방접종 lines=1
+70 204 81 18	text=백신, 날짜, 로트 lines=1
 70 240 28 22	text=문서 lines=1
 70 264 155 18	text=진료 소견서, 보고서, 영상 자료 lines=1
 70 300 28 22	text=영양 lines=1

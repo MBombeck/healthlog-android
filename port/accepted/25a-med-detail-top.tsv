@@ -46,8 +46,8 @@
 207 234 163 18	text=Mit einem Glas Wasser lines=1
 32 256 31 18	text=Plan lines=1
 271 256 99 18	text=Daily 8:00 AM lines=1
-32 278 54 38	text=Dose window lines=2
-110 278 260 38	text=8:00 AM: Intake window 7:00 AM to 9:00 AM lines=2
+32 278 94 18	text=Dose window lines=1
+138 278 232 38	text=8:00 AM: Intake window 7:00 AM to 9:00 AM lines=2
 32 320 77 18	text=Last intake lines=1
 262 320 108 18	text=today, 8:05 AM lines=1
 32 342 80 18	text=Next intake lines=1
@@ -162,7 +162,7 @@
 32 1138 338 140	text=Erinnerung für die Dosis um 08:00. Aktuelle Dosis 08:00: fällig ab 07:00, überfällig ab 09:00, verpasst ab 15:00. lines=4
 16 1318 370 35	text=Therapietreue über 30 Tage lines=1
 32 1377 78 45	text=93 % lines=1
-32 1424 311 61	text=In 30 Tagen hast du 2 Dosen verpasst. lines=2
+32 1424 307 61	text=In 30 Tagen hast du 2 Dosen verpasst. lines=2
 58 1492 79 29	text=Quellen lines=1
 16 1565 370 35	text=Verlauf lines=1
 32 1616 182 32	text=30. Nov., 08:05 lines=1
@@ -249,7 +249,7 @@
 32 256 31 18	text=Plan lines=1
 272 256 98 18	text=Täglich 08:00 lines=1
 32 278 77 18	text=Zeitfenster lines=1
-133 278 237 38	text=08:00: Einnahmefenster 07:00 bis 09:00 lines=2
+121 278 249 38	text=08:00: Einnahmefenster 07:00 bis 09:00 lines=2
 32 320 117 18	text=Letzte Einnahme lines=1
 279 320 91 18	text=heute, 08:05 lines=1
 32 342 131 18	text=Nächste Einnahme lines=1
@@ -307,38 +307,38 @@
 32 200 39 26	role=other label=혈압
 32 238 338 22	role=staticText label=메모, Mit einem Glas Wasser
 32 264 338 22	role=staticText label=계획, 매일 오전 8:00
-32 290 338 102	role=staticText label=복용 시간대, 오전 8:00: 복용 가능 시간 오전 7:00~오전 9:00
-32 396 338 22	role=staticText label=마지막 복용, 오늘, 오전 8:05
-32 422 338 22	role=staticText label=다음 복용, 내일, 오전 8:00
-32 456 55 26	role=other label=활성
-16 514 370 131	id=MedicationDetail.today role=other
-32 530 338 22	role=staticText label=오늘 heading=True
-32 576 338 22	id=MedicationDetail.dose.state role=staticText label=오전 8:00, 복용함 오전 8:05
-32 610 136 19	id=MedicationDetail.today.sentence role=staticText label=오늘 남은 용량이 없어요.
-16 661 370 140	id=med.reminders.section role=other
-32 677 338 22	role=staticText label=알림 heading=True
-32 724 338 62	id=med.reminders.words role=staticText label=오전 8:00 복용 알림이 와요. 현재 복용 오전 8:00: 오전 7:00부터 복용 시간, 오전 9:00부터 시간 지남, 오후 3:00부터 놓침.
-16 826 370 25	role=staticText label=30일 복약 순응도 heading=True
-32 874 338 53	role=button label=93%, 30일 동안 2회 놓쳤어요. actionable=True
-32 932 36 26	id=sources.medicationCompliance role=button label=출처 및 방법 actionable=True
-16 998 370 25	role=staticText label=기록 heading=True
-32 1038 338 44	role=staticText label=복용함
-32 1098 338 44	role=staticText label=늦게 복용함
-32 1158 338 44	role=staticText label=일정 외
-32 1218 338 44	role=staticText label=놓침
-32 1278 338 44	role=staticText label=건너뜀
-32 1338 338 44	id=med.history.showAll role=button actionable=True
-32 1338 338 44	role=staticText label=모든 기록 보기, 기간 내 기록 7개
-16 1414 370 25	role=staticText label=재고 heading=True
-16 1447 370 180	id=medications.detail.inventory role=other
-32 1455 338 44	role=staticText label=30회분 중 9회분 남음, 그 외 유효기간이 지난 용기에 4단위
-32 1515 338 44	role=staticText label=사용 중
-32 1575 338 44	role=staticText label=만료됨
-16 1643 370 44	id=med.courses.advanced role=button label=고급 value=접힘 actionable=True
-32 1719 338 22	role=staticText label=관련 항목 heading=True
-32 1761 338 44	id=related.row.medication role=button actionable=True
-32 1761 338 44	role=staticText label=약, Naproxen, 2026년 5월 11일
-32 1821 338 44	id=related.row.encounter role=staticText label=진료, Hausarzt, 2026년 11월 3일
+32 290 338 42	role=staticText label=복용 시간대, 오전 8:00: 복용 가능 시간 오전 7:00~오전 9:00
+32 336 338 22	role=staticText label=마지막 복용, 오늘, 오전 8:05
+32 362 338 22	role=staticText label=다음 복용, 내일, 오전 8:00
+32 396 55 26	role=other label=활성
+16 454 370 131	id=MedicationDetail.today role=other
+32 470 338 22	role=staticText label=오늘 heading=True
+32 516 338 22	id=MedicationDetail.dose.state role=staticText label=오전 8:00, 복용함 오전 8:05
+32 550 136 19	id=MedicationDetail.today.sentence role=staticText label=오늘 남은 용량이 없어요.
+16 601 370 140	id=med.reminders.section role=other
+32 617 338 22	role=staticText label=알림 heading=True
+32 664 338 62	id=med.reminders.words role=staticText label=오전 8:00 복용 알림이 와요. 현재 복용 오전 8:00: 오전 7:00부터 복용 시간, 오전 9:00부터 시간 지남, 오후 3:00부터 놓침.
+16 766 370 25	role=staticText label=30일 복약 순응도 heading=True
+32 814 338 53	role=button label=93%, 30일 동안 2회 놓쳤어요. actionable=True
+32 872 36 26	id=sources.medicationCompliance role=button label=출처 및 방법 actionable=True
+16 938 370 25	role=staticText label=기록 heading=True
+32 978 338 44	role=staticText label=복용함
+32 1038 338 44	role=staticText label=늦게 복용함
+32 1098 338 44	role=staticText label=일정 외
+32 1158 338 44	role=staticText label=놓침
+32 1218 338 44	role=staticText label=건너뜀
+32 1278 338 44	id=med.history.showAll role=button actionable=True
+32 1278 338 44	role=staticText label=모든 기록 보기, 기간 내 기록 7개
+16 1354 370 25	role=staticText label=재고 heading=True
+16 1387 370 180	id=medications.detail.inventory role=other
+32 1395 338 44	role=staticText label=30회분 중 9회분 남음, 그 외 유효기간이 지난 용기에 4단위
+32 1455 338 44	role=staticText label=사용 중
+32 1515 338 44	role=staticText label=만료됨
+16 1583 370 44	id=med.courses.advanced role=button label=고급 value=접힘 actionable=True
+32 1659 338 22	role=staticText label=관련 항목 heading=True
+32 1701 338 44	id=related.row.medication role=button actionable=True
+32 1701 338 44	role=staticText label=약, Naproxen, 2026년 5월 11일
+32 1761 338 44	id=related.row.encounter role=staticText label=진료, Hausarzt, 2026년 11월 3일
 165 74 73 20	role=staticText label=Lisinopril heading=True
 16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
 342 62 44 44	id=MedicationDetail.menu role=button label=더 보기 actionable=True
@@ -349,56 +349,56 @@
 207 241 163 18	text=Mit einem Glas Wasser lines=1
 32 264 28 22	text=계획 lines=1
 274 264 96 22	text=매일 오전 8:00 lines=1
-32 290 18 102	text=복용 시간대 lines=5
-74 290 296 42	text=오전 8:00: 복용 가능 시간 오전 7:00~오전 9:00 lines=2
-32 396 73 22	text=마지막 복용 lines=1
-269 396 101 22	text=오늘, 오전 8:05 lines=1
-32 422 59 22	text=다음 복용 lines=1
-269 422 101 22	text=내일, 오전 8:00 lines=1
-56 460 23 18	text=활성 lines=1
-32 530 338 22	text=오늘 lines=1
-32 576 64 22	text=오전 8:00 lines=1
-260 576 110 22	text=복용함 오전 8:05 lines=1
-32 610 136 19	text=오늘 남은 용량이 없어요. lines=1
-32 677 338 22	text=알림 lines=1
-32 724 338 62	text=오전 8:00 복용 알림이 와요. 현재 복용 오전 8:00: 오전 7:00부터 복용 시간, 오전 9:00부터 시간 지남, 오후 3:00부터 놓침. lines=3
-16 826 370 25	text=30일 복약 순응도 lines=1
-32 874 55 33	text=93% lines=1
-32 910 126 18	text=30일 동안 2회 놓쳤어요. lines=1
-46 936 23 18	text=출처 lines=1
-16 998 370 25	text=기록 lines=1
-32 1039 134 22	text=11월 30일, 오전 8:05 lines=1
-32 1063 11 18	text=웹 lines=1
+32 290 73 22	text=복용 시간대 lines=1
+117 290 253 42	text=오전 8:00: 복용 가능 시간 오전 7:00~오전 9:00 lines=2
+32 336 73 22	text=마지막 복용 lines=1
+269 336 101 22	text=오늘, 오전 8:05 lines=1
+32 362 59 22	text=다음 복용 lines=1
+269 362 101 22	text=내일, 오전 8:00 lines=1
+56 400 23 18	text=활성 lines=1
+32 470 338 22	text=오늘 lines=1
+32 516 64 22	text=오전 8:00 lines=1
+260 516 110 22	text=복용함 오전 8:05 lines=1
+32 550 136 19	text=오늘 남은 용량이 없어요. lines=1
+32 617 338 22	text=알림 lines=1
+32 664 338 62	text=오전 8:00 복용 알림이 와요. 현재 복용 오전 8:00: 오전 7:00부터 복용 시간, 오전 9:00부터 시간 지남, 오후 3:00부터 놓침. lines=3
+16 766 370 25	text=30일 복약 순응도 lines=1
+32 814 55 33	text=93% lines=1
+32 850 126 18	text=30일 동안 2회 놓쳤어요. lines=1
+46 876 23 18	text=출처 lines=1
+16 938 370 25	text=기록 lines=1
+32 979 134 22	text=11월 30일, 오전 8:05 lines=1
+32 1003 11 18	text=웹 lines=1
+301 981 46 18	text=10 mg lines=1
+313 1001 34 18	text=복용함 lines=1
+32 1039 137 22	text=11월 29일, 오전 11:20 lines=1
+32 1063 107 18	text=오전 8:00 복용분, 웹 lines=1
 301 1041 46 18	text=10 mg lines=1
-313 1061 34 18	text=복용함 lines=1
-32 1099 137 22	text=11월 29일, 오전 11:20 lines=1
-32 1123 107 18	text=오전 8:00 복용분, 웹 lines=1
-301 1101 46 18	text=10 mg lines=1
-287 1121 60 18	text=늦게 복용함 lines=1
-32 1159 134 22	text=11월 28일, 오후 5:00 lines=1
-32 1183 136 18	text=원래 예정: 오전 8:00, 알림 lines=1
-311 1161 36 18	text=5 mg lines=1
-310 1181 37 18	text=일정 외 lines=1
-32 1229 134 22	text=11월 28일, 오전 8:00 lines=1
-324 1231 23 18	text=놓침 lines=1
-32 1279 134 22	text=11월 27일, 오전 8:00 lines=1
-32 1303 11 18	text=웹 lines=1
-313 1291 34 18	text=건너뜀 lines=1
-32 1339 91 22	text=모든 기록 보기 lines=1
-32 1363 85 18	text=기간 내 기록 7개 lines=1
-16 1414 370 25	text=재고 lines=1
-70 1456 136 22	text=30회분 중 9회분 남음 lines=1
-70 1480 182 18	text=그 외 유효기간이 지난 용기에 4단위 lines=1
-70 1516 61 22	text=9/30회분 lines=1
-70 1540 92 18	text=2027년 6월 30일 lines=1
-333 1528 37 18	text=사용 중 lines=1
-70 1576 61 22	text=4/30회분 lines=1
-70 1600 95 18	text=2026년 10월 31일 lines=1
-336 1588 34 18	text=만료됨 lines=1
-178 1654 28 22	text=고급 lines=1
-32 1719 338 22	text=관련 항목 lines=1
-70 1764 68 18	text=Naproxen lines=1
-70 1784 87 18	text=2026년 5월 11일 lines=1
-70 1824 63 18	text=Hausarzt lines=1
-70 1844 87 18	text=2026년 11월 3일 lines=1
+287 1061 60 18	text=늦게 복용함 lines=1
+32 1099 134 22	text=11월 28일, 오후 5:00 lines=1
+32 1123 136 18	text=원래 예정: 오전 8:00, 알림 lines=1
+311 1101 36 18	text=5 mg lines=1
+310 1121 37 18	text=일정 외 lines=1
+32 1169 134 22	text=11월 28일, 오전 8:00 lines=1
+324 1171 23 18	text=놓침 lines=1
+32 1219 134 22	text=11월 27일, 오전 8:00 lines=1
+32 1243 11 18	text=웹 lines=1
+313 1231 34 18	text=건너뜀 lines=1
+32 1279 91 22	text=모든 기록 보기 lines=1
+32 1303 85 18	text=기간 내 기록 7개 lines=1
+16 1354 370 25	text=재고 lines=1
+70 1396 136 22	text=30회분 중 9회분 남음 lines=1
+70 1420 182 18	text=그 외 유효기간이 지난 용기에 4단위 lines=1
+70 1456 61 22	text=9/30회분 lines=1
+70 1480 92 18	text=2027년 6월 30일 lines=1
+333 1468 37 18	text=사용 중 lines=1
+70 1516 61 22	text=4/30회분 lines=1
+70 1540 95 18	text=2026년 10월 31일 lines=1
+336 1528 34 18	text=만료됨 lines=1
+178 1594 28 22	text=고급 lines=1
+32 1659 338 22	text=관련 항목 lines=1
+70 1704 68 18	text=Naproxen lines=1
+70 1724 87 18	text=2026년 5월 11일 lines=1
+70 1764 63 18	text=Hausarzt lines=1
+70 1784 87 18	text=2026년 11월 3일 lines=1
 165 74 73 20	text=Lisinopril lines=1

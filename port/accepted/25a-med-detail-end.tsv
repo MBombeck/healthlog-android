@@ -36,7 +36,7 @@
 32 549 338 18	role=staticText label=Courses heading=True
 32 592 338 44	id=med.courses.row.c2 role=other label=Since Mar 2, 2026, Running
 32 644 338 44	id=med.courses.row.c1 role=button label=Jan 10, 2025 to Dec 20, 2025, Ended on Dec 20, 2025 at 6:30 PM actionable=True
-32 696 338 48	id=med.courses.start role=button label=Start a new treatment actionable=True
+32 696 338 48	id=med.courses.start role=button label=Start a new course actionable=True
 32 792 338 18	role=staticText label=Related heading=True
 32 830 338 44	id=related.row.medication role=button actionable=True
 32 830 338 44	role=staticText label=Medication, Naproxen, May 11, 2026
@@ -51,8 +51,8 @@
 207 -799 163 18	text=Mit einem Glas Wasser lines=1
 32 -777 31 18	text=Plan lines=1
 271 -777 99 18	text=Daily 8:00 AM lines=1
-32 -755 54 38	text=Dose window lines=2
-110 -755 260 38	text=8:00 AM: Intake window 7:00 AM to 9:00 AM lines=2
+32 -755 94 18	text=Dose window lines=1
+138 -755 232 38	text=8:00 AM: Intake window 7:00 AM to 9:00 AM lines=2
 32 -713 77 18	text=Last intake lines=1
 262 -713 108 18	text=today, 8:05 AM lines=1
 32 -691 80 18	text=Next intake lines=1
@@ -103,9 +103,9 @@
 32 617 46 14	text=Running lines=1
 32 649 206 18	text=Jan 10, 2025 to Dec 20, 2025 lines=1
 32 669 197 14	text=Ended on Dec 20, 2025 at 6:30 PM lines=1
-116 710 169 20	text=Start a new treatment lines=1
-116 710 0 0	text=Start a new treatment
-116 710 0 0	text=Start a new treatment
+127 710 148 20	text=Start a new course lines=1
+127 710 0 0	text=Start a new course
+127 710 0 0	text=Start a new course
 32 792 338 18	text=Related lines=1
 70 835 68 18	text=Naproxen lines=1
 70 855 74 14	text=May 11, 2026 lines=1
@@ -147,10 +147,10 @@
 32 103 338 134	role=staticText label=Abgelaufen
 16 260 370 44	id=med.courses.advanced role=button label=Erweitert value=Ausgeklappt actionable=True
 16 312 370 376	id=med.courses.section role=other
-32 328 178 32	role=staticText label=Behandlungen heading=True
+32 328 212 32	role=staticText label=Einnahmephasen heading=True
 32 385 338 63	id=med.courses.row.c2 role=other label=Seit 2. März 2026, Läuft
 32 456 338 131	id=med.courses.row.c1 role=button label=10. Jan. 2025 bis 20. Dez. 2025, Beendet am 20. Dez. 2025 um 18:30 actionable=True
-32 595 338 77	id=med.courses.start role=button label=Neue Behandlung starten actionable=True
+32 595 338 77	id=med.courses.start role=button label=Neue Einnahmephase starten actionable=True
 32 720 121 32	role=staticText label=Verknüpft heading=True
 32 773 338 101	id=related.row.medication role=button actionable=True
 32 773 338 101	role=staticText label=Medikament, Naproxen, 11. Mai 2026
@@ -180,7 +180,7 @@
 32 -1482 338 140	text=Erinnerung für die Dosis um 08:00. Aktuelle Dosis 08:00: fällig ab 07:00, überfällig ab 09:00, verpasst ab 15:00. lines=4
 16 -1302 370 35	text=Therapietreue über 30 Tage lines=1
 32 -1243 78 45	text=93 % lines=1
-32 -1196 311 61	text=In 30 Tagen hast du 2 Dosen verpasst. lines=2
+32 -1196 307 61	text=In 30 Tagen hast du 2 Dosen verpasst. lines=2
 58 -1128 79 29	text=Quellen lines=1
 16 -1055 370 35	text=Verlauf lines=1
 32 -1004 182 32	text=30. Nov., 08:05 lines=1
@@ -212,18 +212,18 @@
 32 175 138 29	text=31. Okt. 2026 lines=1
 32 208 123 29	text=Abgelaufen lines=1
 129 266 112 32	text=Erweitert lines=1
-32 328 178 32	text=Behandlungen lines=1
+32 328 212 32	text=Einnahmephasen lines=1
 32 385 211 32	text=Seit 2. März 2026 lines=1
 32 419 52 29	text=Läuft lines=1
 32 456 338 68	text=10. Jan. 2025 bis 20. Dez. 2025 lines=2
 32 526 338 61	text=Beendet am 20. Dez. 2025 um 18:30 lines=2
-48 599 306 69	text=Neue Behandlung starten
-85 599 69 35	text=Neue lines=1
-161 599 157 35	text=Behandlung lines=1
+48 599 306 69	text=Neue Einnahmephase starten
+58 599 69 35	text=Neue lines=1
+134 599 209 35	text=Einnahmephase lines=1
 154 634 94 35	text=starten lines=1
 48 599 0 0	text=a a
 48 599 0 0	text=aa
-48 595 0 0	text=Neue Behandlung starten
+48 595 0 0	text=Neue Einnahmephase starten
 32 720 121 32	text=Verknüpft lines=1
 32 811 115 32	text=Naproxen lines=1
 32 845 128 29	text=11. Mai 2026 lines=1
@@ -265,10 +265,10 @@
 32 413 338 44	role=staticText label=Abgelaufen
 16 481 370 44	id=med.courses.advanced role=button label=Erweitert value=Ausgeklappt actionable=True
 16 533 370 226	id=med.courses.section role=other
-32 549 338 18	role=staticText label=Behandlungen heading=True
+32 549 338 18	role=staticText label=Einnahmephasen heading=True
 32 592 338 44	id=med.courses.row.c2 role=other label=Seit 2. März 2026, Läuft
 32 644 338 44	id=med.courses.row.c1 role=button label=10. Jan. 2025 bis 20. Dez. 2025, Beendet am 20. Dez. 2025 um 18:30 actionable=True
-32 696 338 48	id=med.courses.start role=button label=Neue Behandlung starten actionable=True
+32 696 338 48	id=med.courses.start role=button label=Neue Einnahmephase starten actionable=True
 32 792 338 18	role=staticText label=Verknüpft heading=True
 32 830 338 44	id=related.row.medication role=button actionable=True
 32 830 338 44	role=staticText label=Medikament, Naproxen, 11. Mai 2026
@@ -284,7 +284,7 @@
 32 -790 31 18	text=Plan lines=1
 272 -790 98 18	text=Täglich 08:00 lines=1
 32 -768 77 18	text=Zeitfenster lines=1
-133 -768 237 38	text=08:00: Einnahmefenster 07:00 bis 09:00 lines=2
+121 -768 249 38	text=08:00: Einnahmefenster 07:00 bis 09:00 lines=2
 32 -726 117 18	text=Letzte Einnahme lines=1
 279 -726 91 18	text=heute, 08:05 lines=1
 32 -704 131 18	text=Nächste Einnahme lines=1
@@ -330,14 +330,14 @@
 70 438 75 14	text=31. Okt. 2026 lines=1
 303 428 67 14	text=Abgelaufen lines=1
 159 494 65 18	text=Erweitert lines=1
-32 549 338 18	text=Behandlungen lines=1
+32 549 338 18	text=Einnahmephasen lines=1
 32 597 125 18	text=Seit 2. März 2026 lines=1
 32 617 29 14	text=Läuft lines=1
 32 649 221 18	text=10. Jan. 2025 bis 20. Dez. 2025 lines=1
 32 669 205 14	text=Beendet am 20. Dez. 2025 um 18:30 lines=1
-101 710 201 20	text=Neue Behandlung starten lines=1
-101 710 0 0	text=Neue Behandlung starten
-101 710 0 0	text=Neue Behandlung starten
+85 710 232 20	text=Neue Einnahmephase starten lines=1
+85 710 0 0	text=Neue Einnahmephase starten
+85 710 0 0	text=Neue Einnahmephase starten
 32 792 338 18	text=Verknüpft lines=1
 70 835 68 18	text=Naproxen lines=1
 70 855 70 14	text=11. Mai 2026 lines=1
@@ -345,12 +345,12 @@
 70 915 73 14	text=3. Nov. 2026 lines=1
 165 74 73 20	text=Lisinopril lines=1
 # koreanLight
-88 -1024 73 20	role=staticText label=Lisinopril
-88 -1001 41 18	role=staticText label=10 mg
-32 -970 39 26	role=other label=혈압
-32 -932 338 22	role=staticText label=메모, Mit einem Glas Wasser
-32 -906 338 22	role=staticText label=계획, 매일 오전 8:00
-32 -880 338 102	role=staticText label=복용 시간대, 오전 8:00: 복용 가능 시간 오전 7:00~오전 9:00
+88 -964 73 20	role=staticText label=Lisinopril
+88 -941 41 18	role=staticText label=10 mg
+32 -910 39 26	role=other label=혈압
+32 -872 338 22	role=staticText label=메모, Mit einem Glas Wasser
+32 -846 338 22	role=staticText label=계획, 매일 오전 8:00
+32 -820 338 42	role=staticText label=복용 시간대, 오전 8:00: 복용 가능 시간 오전 7:00~오전 9:00
 32 -774 338 22	role=staticText label=마지막 복용, 오늘, 오전 8:05
 32 -748 338 22	role=staticText label=다음 복용, 내일, 오전 8:00
 32 -714 55 26	role=other label=활성
@@ -390,15 +390,15 @@
 165 74 73 20	role=staticText label=Lisinopril heading=True
 16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
 342 62 44 44	id=MedicationDetail.menu role=button label=더 보기 actionable=True
-88 -1024 73 20	text=Lisinopril lines=1
-88 -1001 41 18	text=10 mg lines=1
-40 -966 23 18	text=혈압 lines=1
-32 -932 28 22	text=메모 lines=1
-207 -929 163 18	text=Mit einem Glas Wasser lines=1
-32 -906 28 22	text=계획 lines=1
-274 -906 96 22	text=매일 오전 8:00 lines=1
-32 -880 18 102	text=복용 시간대 lines=5
-74 -880 296 42	text=오전 8:00: 복용 가능 시간 오전 7:00~오전 9:00 lines=2
+88 -964 73 20	text=Lisinopril lines=1
+88 -941 41 18	text=10 mg lines=1
+40 -906 23 18	text=혈압 lines=1
+32 -872 28 22	text=메모 lines=1
+207 -869 163 18	text=Mit einem Glas Wasser lines=1
+32 -846 28 22	text=계획 lines=1
+274 -846 96 22	text=매일 오전 8:00 lines=1
+32 -820 73 22	text=복용 시간대 lines=1
+117 -820 253 42	text=오전 8:00: 복용 가능 시간 오전 7:00~오전 9:00 lines=2
 32 -774 73 22	text=마지막 복용 lines=1
 269 -774 101 22	text=오늘, 오전 8:05 lines=1
 32 -748 59 22	text=다음 복용 lines=1

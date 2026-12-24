@@ -49,8 +49,8 @@
 207 -339 163 18	text=Mit einem Glas Wasser lines=1
 32 -317 31 18	text=Plan lines=1
 271 -317 99 18	text=Daily 8:00 AM lines=1
-32 -295 54 38	text=Dose window lines=2
-110 -295 260 38	text=8:00 AM: Intake window 7:00 AM to 9:00 AM lines=2
+32 -295 94 18	text=Dose window lines=1
+138 -295 232 38	text=8:00 AM: Intake window 7:00 AM to 9:00 AM lines=2
 32 -253 77 18	text=Last intake lines=1
 262 -253 108 18	text=today, 8:05 AM lines=1
 32 -231 80 18	text=Next intake lines=1
@@ -173,7 +173,7 @@
 32 -579 338 140	text=Erinnerung für die Dosis um 08:00. Aktuelle Dosis 08:00: fällig ab 07:00, überfällig ab 09:00, verpasst ab 15:00. lines=4
 16 -398 370 35	text=Therapietreue über 30 Tage lines=1
 32 -340 78 45	text=93 % lines=1
-32 -293 311 61	text=In 30 Tagen hast du 2 Dosen verpasst. lines=2
+32 -293 298 61	text=In 30 Tagen hast du 2 Dosen verpasst. lines=2
 58 -224 79 29	text=Quellen lines=1
 16 -152 370 35	text=Letzte 7 Tage lines=1
 49 -63 96 29	text=Pünktlich lines=1
@@ -268,7 +268,7 @@
 32 -329 31 18	text=Plan lines=1
 272 -329 98 18	text=Täglich 08:00 lines=1
 32 -307 77 18	text=Zeitfenster lines=1
-133 -307 237 38	text=08:00: Einnahmefenster 07:00 bis 09:00 lines=2
+121 -307 249 38	text=08:00: Einnahmefenster 07:00 bis 09:00 lines=2
 32 -265 117 18	text=Letzte Einnahme lines=1
 279 -265 91 18	text=heute, 08:05 lines=1
 32 -243 131 18	text=Nächste Einnahme lines=1
@@ -326,12 +326,12 @@
 70 1329 73 14	text=3. Nov. 2026 lines=1
 165 74 73 20	text=Lisinopril lines=1
 # koreanLight
-88 -559 73 20	role=staticText label=Lisinopril
-88 -537 41 18	role=staticText label=10 mg
-32 -505 39 26	role=other label=혈압
-32 -467 338 22	role=staticText label=메모, Mit einem Glas Wasser
-32 -441 338 22	role=staticText label=계획, 매일 오전 8:00
-32 -415 338 102	role=staticText label=복용 시간대, 오전 8:00: 복용 가능 시간 오전 7:00~오전 9:00
+88 -499 73 20	role=staticText label=Lisinopril
+88 -477 41 18	role=staticText label=10 mg
+32 -445 39 26	role=other label=혈압
+32 -407 338 22	role=staticText label=메모, Mit einem Glas Wasser
+32 -381 338 22	role=staticText label=계획, 매일 오전 8:00
+32 -355 338 42	role=staticText label=복용 시간대, 오전 8:00: 복용 가능 시간 오전 7:00~오전 9:00
 32 -309 338 22	role=staticText label=마지막 복용, 오늘, 오전 8:05
 32 -283 338 22	role=staticText label=다음 복용, 내일, 오전 8:00
 32 -249 55 26	role=other label=활성
@@ -369,15 +369,15 @@
 165 74 73 20	role=staticText label=Lisinopril heading=True
 16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
 342 62 44 44	id=MedicationDetail.menu role=button label=더 보기 actionable=True
-88 -559 73 20	text=Lisinopril lines=1
-88 -537 41 18	text=10 mg lines=1
-40 -501 23 18	text=혈압 lines=1
-32 -467 28 22	text=메모 lines=1
-207 -464 163 18	text=Mit einem Glas Wasser lines=1
-32 -441 28 22	text=계획 lines=1
-274 -441 96 22	text=매일 오전 8:00 lines=1
-32 -415 18 102	text=복용 시간대 lines=5
-74 -415 296 42	text=오전 8:00: 복용 가능 시간 오전 7:00~오전 9:00 lines=2
+88 -499 73 20	text=Lisinopril lines=1
+88 -477 41 18	text=10 mg lines=1
+40 -441 23 18	text=혈압 lines=1
+32 -407 28 22	text=메모 lines=1
+207 -404 163 18	text=Mit einem Glas Wasser lines=1
+32 -381 28 22	text=계획 lines=1
+274 -381 96 22	text=매일 오전 8:00 lines=1
+32 -355 73 22	text=복용 시간대 lines=1
+117 -355 253 42	text=오전 8:00: 복용 가능 시간 오전 7:00~오전 9:00 lines=2
 32 -309 73 22	text=마지막 복용 lines=1
 269 -309 101 22	text=오늘, 오전 8:05 lines=1
 32 -283 59 22	text=다음 복용 lines=1

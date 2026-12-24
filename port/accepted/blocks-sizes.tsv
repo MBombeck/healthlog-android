@@ -27,84 +27,90 @@
 0 568 338 44	role=staticText label=Alle Messungen anzeigen, 248 Einträge im Zeitraum
 0 612 338 18	id=size.row.fact role=other
 0 612 338 18	role=staticText label=Letzte Einnahme, heute, 08:05
-0 630 338 40	id=size.row.facts role=other
-0 630 338 18	role=staticText label=Vorrat, 24 Stück
-0 652 338 18	role=staticText label=Nächste, 08:00
-0 670 338 44	id=size.row.settings role=other
-0 670 338 44	role=staticText label=Server, Version, 1.50.2
-0 714 338 44	id=size.row.action role=other
-0 714 338 44	role=button actionable=True
-0 714 338 44	role=staticText label=Datenschutzerklärung
-0 758 338 38	id=size.row.iconText role=other
-0 758 338 38	role=staticText label=Die Erinnerung kommt zur geplanten Zeit und bleibt, bis du sie beantwortest.
-0 796 53 18	id=size.value.row role=other
-0 796 53 18	role=other label=64 bpm
-0 814 56 20	id=size.value.compact role=other
-0 814 56 20	role=other label=72,4 kg
-0 835 84 33	id=size.value.tile role=other
-0 835 84 33	role=other label=72,4 kg
-0 868 98 41	id=size.value.hero role=other
-0 868 98 41	role=other label=72,4 kg
-0 909 172 41	id=size.value.pair.hero role=other
-0 909 172 41	role=other label=128/82 mmHg
-0 949 64 18	id=size.rowValue role=other
-0 949 64 18	role=staticText label=1,3 mg/L
-0 967 90 34	id=size.rowValue.status role=other
-67 967 23 18	role=staticText label=1,3
-0 987 90 14	role=other label=Über Bereich
-0 1002 95 22	id=size.badge.capsule role=other
-0 1002 95 22	role=other label=Im Bereich
-0 1024 78 22	id=size.badge.capsule.plain role=other
-0 1024 78 22	role=other label=Im Bereich
-0 1046 77 14	id=size.badge.text role=other
-0 1046 77 14	role=other label=Im Bereich
-0 1061 90 32	id=size.chip role=other
-0 1061 90 32	role=button label=Blutdruck actionable=True
-0 1093 90 32	id=size.chip.selected role=other
-0 1093 90 32	role=button label=Blutdruck actionable=True selected=True
-0 1125 26 20	id=size.glyph role=other
-0 1145 26 26	id=size.iconChip role=other
-0 1171 370 52	id=size.card.plain role=other
-16 1187 66 20	role=staticText label=Ein Satz.
-0 1223 370 120	id=size.card.rows role=other
-16 1231 338 44	role=staticText label=Magnesium, 212 mg
-16 1291 338 44	role=staticText label=Zink, Heute
-0 1343 370 47	id=size.sectionHeader role=other
-0 1367 370 15	role=staticText label=Verlauf heading=True
-0 1391 370 52	id=size.sectionHeader.area role=other
-0 1415 370 20	role=staticText label=Verlauf heading=True
-0 1443 338 28	id=size.compliance role=other
-0 1443 338 28	role=other label=30-Tage-Therapietreue: 92 Prozent
-0 1471 338 69	id=size.statGrid role=other
-0 1479 78 53	role=other label=Min 52 bpm
-86 1479 78 53	role=other label=Ø 58,4 bpm
-173 1479 78 53	role=other label=Max 66 bpm
-259 1479 78 53	role=other label=Median 58 bpm
-0 1540 338 85	id=size.statGrid.long role=other
-0 1548 78 69	role=other label=Ø Länge 28 Tage
-86 1548 78 69	role=other label=Schwankung 1 Tage
-173 1548 78 69	role=other label=Ø Periode 5 Tage
-259 1548 78 69	role=other label=Längster Zyklus im Jahr 31 Tage
-0 1625 338 44	id=size.tileActions role=other
-0 1625 165 44	role=button label=Genommen actionable=True
-173 1625 165 44	role=button label=Übersprungen actionable=True
-0 1669 370 44	id=size.linkButton role=other
-0 1669 370 44	role=button label=Den Coach fragen actionable=True
-0 1713 370 146	id=size.emptyState role=other
-101 1776 169 20	role=staticText label=Noch keine Workouts heading=True
-16 1804 338 38	role=staticText label=Workouts erscheinen hier, sobald Apple Watch oder Withings sie liefern.
-0 1858 338 18	id=size.emptyNote role=other
-0 1858 338 18	role=staticText label=Noch keine Einnahmen erfasst.
-0 1876 370 92	id=size.featureDisabled role=other
-0 1876 370 92	role=staticText label=Diese Funktion ist deaktiviert, Die KI-Auswertung ist auf diesem Server ausgeschaltet.
-0 1969 370 129	id=size.alarmBanner role=other
-0 1969 370 129	id=medications.criticalAlarmFailureBanner role=other label=Kritischer Alarm nicht gestellt value=Für Lisinopril und Metformin konnte der kritische Alarm nicht aktiviert werden. Diese Erinnerung ist nicht garantiert. Bitte versuche es erneut oder prüfe die Einstellungen. actions=['Erneut versuchen']
-0 2097 338 15	id=size.cardLabel role=other
-0 2097 45 15	role=staticText label=Verlauf heading=True
-0 2113 44 44	id=size.deleteIcon role=other
-0 2113 44 44	role=button label=Löschen actionable=True
-0 2157 338 44	id=size.deleteRow role=other
-0 2157 338 44	role=button label=Löschen actionable=True
+0 630 338 18	id=size.row.fact.wraps role=other
+0 630 338 18	role=staticText label=Praxis, Gemeinschaftspraxis Dr. med. Brandt
+0 648 338 58	id=size.row.fact.stacks role=other
+0 648 338 58	role=staticText label=Praxis oder Arzt, Gemeinschaftspraxis Dr. med. Brandt-Lindemann und Kollegen
+0 706 338 32	id=size.row.fact.detail role=other
+0 706 338 32	role=staticText label=Arzt, Dr. Brandt, Praxis am Markt
+0 739 338 40	id=size.row.facts role=other
+0 739 338 18	role=staticText label=Vorrat, 24 Stück
+0 761 338 18	role=staticText label=Nächste, 08:00
+0 779 338 44	id=size.row.settings role=other
+0 779 338 44	role=staticText label=Server, Version, 1.50.2
+0 823 338 44	id=size.row.action role=other
+0 823 338 44	role=button actionable=True
+0 823 338 44	role=staticText label=Datenschutzerklärung
+0 867 338 38	id=size.row.iconText role=other
+0 867 338 38	role=staticText label=Die Erinnerung kommt zur geplanten Zeit und bleibt, bis du sie beantwortest.
+0 905 53 18	id=size.value.row role=other
+0 905 53 18	role=other label=64 bpm
+0 923 56 20	id=size.value.compact role=other
+0 923 56 20	role=other label=72,4 kg
+0 943 84 33	id=size.value.tile role=other
+0 943 84 33	role=other label=72,4 kg
+0 976 98 41	id=size.value.hero role=other
+0 976 98 41	role=other label=72,4 kg
+0 1017 172 41	id=size.value.pair.hero role=other
+0 1017 172 41	role=other label=128/82 mmHg
+0 1058 64 18	id=size.rowValue role=other
+0 1058 64 18	role=staticText label=1,3 mg/L
+0 1076 90 34	id=size.rowValue.status role=other
+67 1076 23 18	role=staticText label=1,3
+0 1096 90 14	role=other label=Über Bereich
+0 1110 95 22	id=size.badge.capsule role=other
+0 1110 95 22	role=other label=Im Bereich
+0 1132 78 22	id=size.badge.capsule.plain role=other
+0 1132 78 22	role=other label=Im Bereich
+0 1155 77 14	id=size.badge.text role=other
+0 1155 77 14	role=other label=Im Bereich
+0 1169 90 32	id=size.chip role=other
+0 1169 90 32	role=button label=Blutdruck actionable=True
+0 1201 90 32	id=size.chip.selected role=other
+0 1201 90 32	role=button label=Blutdruck actionable=True selected=True
+0 1233 26 20	id=size.glyph role=other
+0 1253 26 26	id=size.iconChip role=other
+0 1279 370 52	id=size.card.plain role=other
+16 1295 66 20	role=staticText label=Ein Satz.
+0 1332 370 120	id=size.card.rows role=other
+16 1340 338 44	role=staticText label=Magnesium, 212 mg
+16 1400 338 44	role=staticText label=Zink, Heute
+0 1452 370 47	id=size.sectionHeader role=other
+0 1476 370 15	role=staticText label=Verlauf heading=True
+0 1499 370 52	id=size.sectionHeader.area role=other
+0 1523 370 20	role=staticText label=Verlauf heading=True
+0 1551 338 28	id=size.compliance role=other
+0 1551 338 28	role=other label=30-Tage-Therapietreue: 92 Prozent
+0 1579 338 69	id=size.statGrid role=other
+0 1587 78 53	role=other label=Min 52 bpm
+86 1587 78 53	role=other label=Ø 58,4 bpm
+173 1587 78 53	role=other label=Max 66 bpm
+259 1587 78 53	role=other label=Median 58 bpm
+0 1648 338 85	id=size.statGrid.long role=other
+0 1656 78 69	role=other label=Ø Länge 28 Tage
+86 1656 78 69	role=other label=Schwankung 1 Tage
+173 1656 78 69	role=other label=Ø Periode 5 Tage
+259 1656 78 69	role=other label=Längster Zyklus im Jahr 31 Tage
+0 1733 338 44	id=size.tileActions role=other
+0 1733 165 44	role=button label=Genommen actionable=True
+173 1733 165 44	role=button label=Übersprungen actionable=True
+0 1777 370 44	id=size.linkButton role=other
+0 1777 370 44	role=button label=Den Coach fragen actionable=True
+0 1821 370 146	id=size.emptyState role=other
+101 1884 169 20	role=staticText label=Noch keine Workouts heading=True
+16 1913 338 38	role=staticText label=Workouts erscheinen hier, sobald Apple Watch oder Withings sie liefern.
+0 1967 338 18	id=size.emptyNote role=other
+0 1967 338 18	role=staticText label=Noch keine Einnahmen erfasst.
+0 1985 370 92	id=size.featureDisabled role=other
+0 1985 370 92	role=staticText label=Diese Funktion ist deaktiviert, Die KI-Auswertung ist auf diesem Server ausgeschaltet.
+0 2077 370 129	id=size.alarmBanner role=other
+0 2077 370 129	id=medications.criticalAlarmFailureBanner role=other label=Kritischer Alarm nicht gestellt value=Für Lisinopril und Metformin konnte der kritische Alarm nicht aktiviert werden. Diese Erinnerung ist nicht garantiert. Bitte versuche es erneut oder prüfe die Einstellungen. actions=['Erneut versuchen']
+0 2206 338 15	id=size.cardLabel role=other
+0 2206 45 15	role=staticText label=Verlauf heading=True
+0 2221 44 44	id=size.deleteIcon role=other
+0 2221 44 44	role=button label=Löschen actionable=True
+0 2265 338 44	id=size.deleteRow role=other
+0 2265 338 44	role=button label=Löschen actionable=True
 144 14 83 20	text=Verbinden lines=1
 144 14 0 0	text=Verbinden
 144 14 0 0	text=Verbinden
@@ -158,77 +164,84 @@
 0 593 143 14	text=248 Einträge im Zeitraum lines=1
 0 612 117 18	text=Letzte Einnahme lines=1
 247 612 91 18	text=heute, 08:05 lines=1
-0 630 44 18	text=Vorrat lines=1
-274 630 64 18	text=24 Stück lines=1
-0 652 58 18	text=Nächste lines=1
-296 652 42 18	text=08:00 lines=1
-38 675 47 18	text=Server lines=1
-38 695 43 14	text=Version lines=1
-294 683 44 18	text=1.50.2 lines=1
-38 727 155 18	text=Datenschutzerklärung lines=1
-0 723 0 0	text=Datenschutzerklärung
-32 758 306 38	text=Die Erinnerung kommt zur geplanten Zeit und bleibt, bis du sie beantwortest. lines=2
-0 796 19 18	text=64 lines=1
-19 796 34 18	text= bpm lines=1
-0 814 40 20	text=72,4 lines=1
-40 819 16 14	text= kg lines=1
-0 835 65 33	text=72,4 lines=1
-65 847 20 18	text= kg lines=1
-0 868 78 41	text=72,4 lines=1
-78 886 20 18	text= kg lines=1
-0 909 124 41	text=128/82 lines=1
-124 927 48 18	text= mmHg lines=1
-0 949 64 18	text=1,3 mg/L lines=1
-67 967 23 18	text=1,3 lines=1
-15 987 75 14	text=Über Bereich lines=1
-24 1006 62 14	text=Im Bereich lines=1
-8 1028 62 14	text=Im Bereich lines=1
-16 1046 61 14	text=Im Bereich lines=1
-12 1068 66 18	text=Blutdruck lines=1
-12 1100 66 18	text=Blutdruck lines=1
-16 1187 66 20	text=Ein Satz. lines=1
-16 1244 82 18	text=Magnesium lines=1
-299 1244 55 18	text=212 mg lines=1
-16 1296 30 18	text=Zink lines=1
-16 1316 34 14	text=Heute lines=1
-0 1367 370 15	text=Verlauf lines=1
-0 1415 370 20	text=Verlauf lines=1
-0 1443 164 18	text=30-Tage-Therapietreue lines=1
-301 1443 37 18	text=92 % lines=1
-29 1479 21 14	text=Min lines=1
-28 1495 23 20	text=52 lines=1
-27 1517 25 14	text=bpm lines=1
-121 1479 9 14	text=Ø lines=1
-106 1495 40 20	text=58,4 lines=1
-113 1517 25 14	text=bpm lines=1
-200 1479 24 14	text=Max lines=1
-200 1495 23 20	text=66 lines=1
-200 1517 25 14	text=bpm lines=1
-277 1479 42 14	text=Median lines=1
-287 1495 23 20	text=58 lines=1
-286 1517 25 14	text=bpm lines=1
-16 1548 47 14	text=Ø Länge lines=1
-28 1564 23 20	text=28 lines=1
-26 1586 27 14	text=Tage lines=1
-89 1548 74 14	text=Schwankung lines=1
-120 1564 12 20	text=1 lines=1
-112 1586 27 14	text=Tage lines=1
-184 1548 56 14	text=Ø Periode lines=1
-206 1564 12 20	text=5 lines=1
-198 1586 27 14	text=Tage lines=1
-259 1548 78 28	text=Längster Zyklus im Jahr lines=2
-287 1577 23 20	text=31 lines=1
-285 1599 27 14	text=Tage lines=1
-56 1638 79 18	text=Genommen lines=1
-219 1638 99 18	text=Übersprungen lines=1
-19 1682 129 18	text=Den Coach fragen lines=1
-101 1776 169 20	text=Noch keine Workouts lines=1
-16 1804 338 38	text=Workouts erscheinen hier, sobald Apple Watch oder Withings sie liefern. lines=2
-0 1858 338 18	text=Noch keine Einnahmen erfasst. lines=1
-53 1892 229 20	text=Diese Funktion ist deaktiviert lines=1
-53 1915 301 38	text=Die KI-Auswertung ist auf diesem Server ausgeschaltet. lines=2
-41 1977 175 14	text=Kritischer Alarm nicht gestellt lines=1
-41 1995 190 94	text=Für Lisinopril und Metformin konnte der kritische Alarm nicht aktiviert werden. Diese Erinnerung ist nicht garantiert. Bitte versuche es erneut oder prüfe die Einstellungen. lines=6
-246 1981 104 14	text=Erneut versuchen lines=1
-0 2097 45 15	text=Verlauf lines=1
-0 2170 60 18	text=Löschen lines=1
+0 630 43 18	text=Praxis lines=1
+72 630 266 18	text=Gemeinschaftspraxis Dr. med. Brandt lines=1
+0 648 113 18	text=Praxis oder Arzt lines=1
+0 668 338 38	text=Gemeinschaftspraxis Dr. med. Brandt-Lindemann und Kollegen lines=2
+0 706 30 18	text=Arzt lines=1
+266 706 72 18	text=Dr. Brandt lines=1
+247 724 91 14	text=Praxis am Markt lines=1
+0 739 44 18	text=Vorrat lines=1
+274 739 64 18	text=24 Stück lines=1
+0 761 58 18	text=Nächste lines=1
+296 761 42 18	text=08:00 lines=1
+38 784 47 18	text=Server lines=1
+38 804 43 14	text=Version lines=1
+294 792 44 18	text=1.50.2 lines=1
+38 836 155 18	text=Datenschutzerklärung lines=1
+0 832 0 0	text=Datenschutzerklärung
+32 867 306 38	text=Die Erinnerung kommt zur geplanten Zeit und bleibt, bis du sie beantwortest. lines=2
+0 905 19 18	text=64 lines=1
+19 905 34 18	text= bpm lines=1
+0 923 40 20	text=72,4 lines=1
+40 928 16 14	text= kg lines=1
+0 943 65 33	text=72,4 lines=1
+65 955 20 18	text= kg lines=1
+0 976 78 41	text=72,4 lines=1
+78 994 20 18	text= kg lines=1
+0 1017 124 41	text=128/82 lines=1
+124 1035 48 18	text= mmHg lines=1
+0 1058 64 18	text=1,3 mg/L lines=1
+67 1076 23 18	text=1,3 lines=1
+15 1096 75 14	text=Über Bereich lines=1
+24 1114 62 14	text=Im Bereich lines=1
+8 1136 62 14	text=Im Bereich lines=1
+16 1155 61 14	text=Im Bereich lines=1
+12 1176 66 18	text=Blutdruck lines=1
+12 1208 66 18	text=Blutdruck lines=1
+16 1295 66 20	text=Ein Satz. lines=1
+16 1353 82 18	text=Magnesium lines=1
+299 1353 55 18	text=212 mg lines=1
+16 1405 30 18	text=Zink lines=1
+16 1425 34 14	text=Heute lines=1
+0 1476 370 15	text=Verlauf lines=1
+0 1523 370 20	text=Verlauf lines=1
+0 1551 164 18	text=30-Tage-Therapietreue lines=1
+301 1551 37 18	text=92 % lines=1
+29 1587 21 14	text=Min lines=1
+28 1603 23 20	text=52 lines=1
+27 1625 25 14	text=bpm lines=1
+121 1587 9 14	text=Ø lines=1
+106 1603 40 20	text=58,4 lines=1
+113 1625 25 14	text=bpm lines=1
+200 1587 24 14	text=Max lines=1
+200 1603 23 20	text=66 lines=1
+200 1625 25 14	text=bpm lines=1
+277 1587 42 14	text=Median lines=1
+287 1603 23 20	text=58 lines=1
+286 1625 25 14	text=bpm lines=1
+16 1656 47 14	text=Ø Länge lines=1
+28 1672 23 20	text=28 lines=1
+26 1694 27 14	text=Tage lines=1
+89 1656 74 14	text=Schwankung lines=1
+120 1672 12 20	text=1 lines=1
+112 1694 27 14	text=Tage lines=1
+184 1656 56 14	text=Ø Periode lines=1
+206 1672 12 20	text=5 lines=1
+198 1694 27 14	text=Tage lines=1
+259 1656 78 28	text=Längster Zyklus im Jahr lines=2
+287 1686 23 20	text=31 lines=1
+285 1708 27 14	text=Tage lines=1
+56 1746 79 18	text=Genommen lines=1
+219 1746 99 18	text=Übersprungen lines=1
+19 1790 129 18	text=Den Coach fragen lines=1
+101 1884 169 20	text=Noch keine Workouts lines=1
+16 1913 338 38	text=Workouts erscheinen hier, sobald Apple Watch oder Withings sie liefern. lines=2
+0 1967 338 18	text=Noch keine Einnahmen erfasst. lines=1
+53 2001 229 20	text=Diese Funktion ist deaktiviert lines=1
+53 2023 301 38	text=Die KI-Auswertung ist auf diesem Server ausgeschaltet. lines=2
+41 2085 175 14	text=Kritischer Alarm nicht gestellt lines=1
+41 2103 190 94	text=Für Lisinopril und Metformin konnte der kritische Alarm nicht aktiviert werden. Diese Erinnerung ist nicht garantiert. Bitte versuche es erneut oder prüfe die Einstellungen. lines=6
+246 2089 104 14	text=Erneut versuchen lines=1
+0 2206 45 15	text=Verlauf lines=1
+0 2278 60 18	text=Löschen lines=1

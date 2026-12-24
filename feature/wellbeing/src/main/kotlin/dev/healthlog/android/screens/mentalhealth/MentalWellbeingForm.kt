@@ -56,7 +56,6 @@ import dev.healthlog.android.designsystem.localizedString
 import dev.healthlog.android.models.mentalhealth.MentalHealthInstrument
 import dev.healthlog.android.stores.MentalHealthStore
 import dev.healthlog.android.stores.activeWording
-import dev.healthlog.android.stores.activeWordingLanguage
 import dev.healthlog.android.stores.translationIsUnvalidated
 import dev.healthlog.android.util.AppLanguage
 import dev.healthlog.android.util.Task
@@ -151,49 +150,54 @@ fun MentalWellbeingForm(store: MentalHealthStore) {
 @Composable
 private fun QuestionStep(store: MentalHealthStore, index: Int, answer: (Int) -> Unit) {
     val instrument = store.activeInstrument
-    val wording = store.activeWording
-    val language = store.activeWordingLanguage
-    Column(Modifier.fillMaxWidth(), Arrangement.spacedBy(HLSpace.xs)) {
-        val stem = if (MentalWellbeingForm.stemPlacement(instrument) == MentalWellbeingForm.StemPlacement.aboveQuestion) wording?.stem(instrument.stemIDs.getOrNull(index)) else null
-        if (stem != null) {
-            Text(MentalHealthOptionPicker.spoken(stem, language), Modifier.testTag("mentalHealth.item.$index.stem"), HLTextRole.note.font, HLTextRole.note.color)
+    WordingFade(store) { (wording, language) ->
+        Column(Modifier.fillMaxWidth(), Arrangement.spacedBy(HLSpace.xs)) {
+            val stem = if (MentalWellbeingForm.stemPlacement(instrument) == MentalWellbeingForm.StemPlacement.aboveQuestion) wording?.stem(instrument.stemIDs.getOrNull(index)) else null
+            if (stem != null) {
+                Text(MentalHealthOptionPicker.spoken(stem, language), Modifier.testTag("mentalHealth.item.$index.stem"), HLTextRole.note.font, HLTextRole.note.color)
+            }
+            Question(MentalHealthOptionPicker.spoken(wording?.item(index).orEmpty(), language), Modifier.testTag("mentalHealth.item.$index.text"))
         }
-        Question(MentalHealthOptionPicker.spoken(wording?.item(index).orEmpty(), language), Modifier.testTag("mentalHealth.item.$index.text"))
     }
     val group = instrument.anchorGroup(forItem = index)
-    MentalHealthOptionPicker(
-        labels = instrument.optionOrder.associateWith { wording?.anchor(group, it).orEmpty() },
-        language = language,
-        values = instrument.optionOrder,
-        selected = store.answers.getOrNull(index) ?: -1,
-        accessibilityPrefix = "mentalHealth.item.$index",
-        enabled = !store.isSubmitting,
-        onSelect = answer,
-    )
+    WordingFade(store, covers = true) { (wording, language) ->
+        MentalHealthOptionPicker(
+            labels = instrument.optionOrder.associateWith { wording?.anchor(group, it).orEmpty() },
+            language = language,
+            values = instrument.optionOrder,
+            selected = store.answers.getOrNull(index) ?: -1,
+            accessibilityPrefix = "mentalHealth.item.$index",
+            enabled = !store.isSubmitting,
+            onSelect = answer,
+        )
+    }
 }
 
 /** Not counted and not needed: a second tap takes the answer back. */
 @Composable
 private fun FunctionalStep(store: MentalHealthStore) {
-    val functional = store.activeWording?.functional
     val optional = localizedString("mentalHealth.functionalOptional")
     val quiet = HLText.secondary
-    Question(
-        buildAnnotatedString {
-            append(MentalHealthOptionPicker.spoken(functional?.title.orEmpty(), store.activeWordingLanguage))
-            append(" ")
-            withStyle(SpanStyle(color = quiet)) { append(optional) }
-        },
-    )
-    MentalHealthOptionPicker(
-        labels = (0..3).associateWith { functional?.anchor(it).orEmpty() },
-        language = store.activeWordingLanguage,
-        values = (0..3).toList(),
-        selected = store.functionalDifficulty ?: -1,
-        accessibilityPrefix = "mentalHealth.functional",
-        enabled = !store.isSubmitting,
-        onSelect = { store.answerFunctional(if (store.functionalDifficulty == it) null else it) },
-    )
+    WordingFade(store) { (wording, language) ->
+        Question(
+            buildAnnotatedString {
+                append(MentalHealthOptionPicker.spoken(wording?.functional?.title.orEmpty(), language))
+                append(" ")
+                withStyle(SpanStyle(color = quiet)) { append(optional) }
+            },
+        )
+    }
+    WordingFade(store, covers = true) { (wording, language) ->
+        MentalHealthOptionPicker(
+            labels = (0..3).associateWith { wording?.functional?.anchor(it).orEmpty() },
+            language = language,
+            values = (0..3).toList(),
+            selected = store.functionalDifficulty ?: -1,
+            accessibilityPrefix = "mentalHealth.functional",
+            enabled = !store.isSubmitting,
+            onSelect = { store.answerFunctional(if (store.functionalDifficulty == it) null else it) },
+        )
+    }
 }
 
 /** The largest text of its page. */

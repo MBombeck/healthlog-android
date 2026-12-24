@@ -121,6 +121,15 @@ class MentalHealthStore(
         }
     }
 
+    /**
+     * Asks the server although an answer is kept: a check-in was made beside
+     * this app, in the browser. iOS never leaves the app for one.
+     */
+    suspend fun reload() {
+        repository.forgetHistory()
+        load()
+    }
+
     /** Whether a check-in can be done here. If not, the server has it in the browser. */
     val offersCheckIn: Boolean
         get() = wordingRepository.isOffered

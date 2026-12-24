@@ -234,7 +234,7 @@ HealthLogTests/Repositories/MedicationsIntakeRetroMutateRoundTripTests.swift	Hea
 HealthLogTests/Repositories/MedicationsReplayInvalidationTests.swift	HealthLog/Models/SyncStateDTO.swift	2	open
 HealthLogTests/Repositories/MedicationsRepositoryEfficacyTests.swift	HealthLog/Repositories/MedicationsRepository.swift	5	open
 HealthLogTests/Repositories/MedicationsRepositoryReminderIntakeTests.swift	HealthLog/Repositories/MedicationsRepository.swift	5	open
-HealthLogTests/Repositories/NutrientReadRepositoryTests.swift	HealthLog/Repositories/NutrientReadRepository.swift	7	open
+HealthLogTests/Repositories/NutrientReadRepositoryTests.swift	HealthLog/Repositories/NutrientReadRepository.swift	7	transferred
 HealthLogTests/Repositories/OptimisticWriteTokenTests.swift	HealthLog/Repositories/OptimisticWriteToken.swift	10	open
 HealthLogTests/Repositories/OutboxPayloadCipherRaceTests.swift	HealthLog/Repositories/OutboxPayloadCipher.swift	1	open
 HealthLogTests/Repositories/ReminderTakeCancelTests.swift	HealthLog/WidgetShared/ResolvedDoseLedger.swift	15	open
@@ -355,7 +355,7 @@ HealthLogTests/Stores/DeviceLocalSetupRoutingTests.swift	HealthLog/Services/Auth
 HealthLogTests/Stores/DisclaimerAckStoreTests.swift	HealthLog/Stores/DisclaimerAckStore.swift	12	open
 HealthLogTests/Stores/DocumentChatStoreTests.swift	HealthLog/Stores/DocumentChatStore.swift	6	transferred
 HealthLogTests/Stores/DocumentsStoreRaceTests.swift	HealthLog/Stores/DocumentsStore.swift	6	transferred
-HealthLogTests/Stores/DocumentsStoreTests.swift	HealthLog/Stores/DocumentsStore.swift	7	open
+HealthLogTests/Stores/DocumentsStoreTests.swift	HealthLog/Stores/DocumentsStore.swift	7	transferred
 HealthLogTests/Stores/ForegroundRefreshThrottleTests.swift	HealthLog/Stores/ForegroundRefreshThrottle.swift	5	open
 HealthLogTests/Stores/InjectionSiteStoreTests.swift	HealthLog/Screens/GLP1/InjectionSiteStore.swift	6	transferred
 HealthLogTests/Stores/InsightsStoreSkeletonGateTests.swift	HealthLog/Stores/InsightsStore.swift	5	open
@@ -365,7 +365,7 @@ HealthLogTests/Stores/LabsStoreTests.swift	HealthLog/Stores/LabsStore.swift	14	t
 HealthLogTests/Stores/LockOverlayTests.swift	HealthLog/App/RootView.swift	4	open
 HealthLogTests/Stores/MeasurementBackdatingTests.swift	HealthLog/Models/Measurement.swift	5	open
 HealthLogTests/Stores/MeasurementReminderActionLedgerTests.swift	HealthLog/Stores/MeasurementRemindersStore.swift	14	transferred
-HealthLogTests/Stores/MeasurementRemindersStoreTests.swift	HealthLog/Stores/MeasurementRemindersStore.swift	7	open
+HealthLogTests/Stores/MeasurementRemindersStoreTests.swift	HealthLog/Stores/MeasurementRemindersStore.swift	7	transferred
 HealthLogTests/Stores/MeasurementsAvailabilityArrivalMeasurement.swift	HealthLog/Models/SyncStateDTO.swift	1	open
 HealthLogTests/Stores/MeasurementsAvailabilityRefusalTests.swift	HealthLog/Models/SyncStateDTO.swift	5	open
 HealthLogTests/Stores/MeasurementsStoreBriefingInputTests.swift	HealthLog/Stores/MeasurementsStore.swift	3	open
@@ -373,11 +373,11 @@ HealthLogTests/Stores/MeasurementsStoreCelebrationTests.swift	HealthLog/Stores/M
 HealthLogTests/Stores/MeasurementsStoreGhostRowH3Tests.swift	HealthLog/Stores/MeasurementsStore.swift	1	transferred
 HealthLogTests/Stores/MeasurementsStoreHealthKitCopyTests.swift	HealthLog/Stores/MeasurementsStore.swift	3	open
 HealthLogTests/Stores/MeasurementsStoreHistoricalBackfillTests.swift	HealthLog/Stores/MeasurementsStore.swift	7	open
-HealthLogTests/Stores/MeasurementsStoreIntegrityFixTests.swift	HealthLog/Stores/MeasurementsStore.swift	1	open
+HealthLogTests/Stores/MeasurementsStoreIntegrityFixTests.swift	HealthLog/Stores/MeasurementsStore.swift	1	transferred
 HealthLogTests/Stores/MeasurementsStoreManualCaptureHKMirrorTests.swift	HealthLog/Stores/MeasurementsStore.swift	1	open
 HealthLogTests/Stores/MeasurementsStoreMirrorBackfillV3Tests.swift	HealthLog/Stores/MeasurementsStore.swift	5	open
 HealthLogTests/Stores/MeasurementsStoreSWRTests.swift	HealthLog/Stores/MeasurementsStore.swift	6	transferred
-HealthLogTests/Stores/MeasurementsStoreSeriesBackedTests.swift	HealthLog/Stores/MeasurementsStore.swift	3	open
+HealthLogTests/Stores/MeasurementsStoreSeriesBackedTests.swift	HealthLog/Stores/MeasurementsStore.swift	3	transferred
 HealthLogTests/Stores/MeasurementsStoreTests.swift	HealthLog/Stores/MeasurementsStore.swift	2	open
 HealthLogTests/Stores/MeasurementsStoreUndoDeleteTests.swift	HealthLog/Stores/MeasurementsStore.swift	2	transferred
 HealthLogTests/Stores/MedicationComplianceBatchTests.swift	HealthLog/Models/MedicationCompliance.swift	2	open

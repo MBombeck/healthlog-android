@@ -4,18 +4,22 @@ import dev.healthlog.android.cache.CacheKey
 import dev.healthlog.android.models.InjectionSite
 import dev.healthlog.android.models.IntakeStatus
 import dev.healthlog.android.models.MedicationIntake
+import dev.healthlog.android.models.tracksIntake
 import dev.healthlog.android.repositories.IntakeUndoPrecondition
 import dev.healthlog.android.repositories.IntakeWriteRefusal
 import dev.healthlog.android.repositories.MedicationAlreadyTaken
 import dev.healthlog.android.repositories.MedicationsRepository
-import dev.healthlog.android.repositories.cancelQueuedReminderIntake
+import dev.healthlog.android.repositories.SeenIntake
+import dev.healthlog.android.repositories.historyPage
+import dev.healthlog.android.repositories.recordFromReminderReturningReceipt
+import dev.healthlog.android.repositories.remember
+import dev.healthlog.android.repositories.takeBackOwnDose
 import dev.healthlog.android.services.IdempotencyKey
 import dev.healthlog.android.stores.MedicationsStore.IntakeMarkUndo
 import dev.healthlog.android.stores.MedicationsStore.IntakeTakenBack
 import dev.healthlog.android.stores.MedicationsStore.WriteOutcome
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.HLError
-import dev.healthlog.android.util.Task
 import dev.healthlog.android.util.addingTimeInterval
 import dev.healthlog.android.util.localized
 import dev.healthlog.android.util.tryOrNull
@@ -57,6 +61,8 @@ suspend fun MedicationsStore.updateIntake(medicationId: String, eventId: String,
         // The outbox sends the same patch.
         if (err.shouldPersistToOutbox) return WriteOutcome.Queued
         restoreIntakeSnapshot(optimisticSnapshot)
+        // The row holds something else than the page shows.
+        if (err is HLError.WriteConflictUnresolved) readTodayAfterRefusal()
         WriteOutcome.Failed(err)
     }
 }
@@ -68,7 +74,15 @@ val MedicationsStore.Companion.takenAtMaxAge: Double
 internal fun takenAtOutOfRange(): HLError =
     HLError.Server(422, "medications.intake.taken_at.out_of_range", localized("med.intake.taken_at.out_of_range"))
 
-/** "I took it back then and forgot to say so": at its planned time. */
+/**
+ * "I took it back then and forgot to say so": at its planned time.
+ *
+ * iOS writes both to the row. But a row the page shows as missed or skipped may
+ * hold a dose by now, taken on another phone, and the server would replace it.
+ * So an open dose is answered by its slot, late as it is, and the server refuses
+ * when somebody was first. Only a dose the page shows as taken is changed where
+ * it stands: that it was not taken after all is said about this very row.
+ */
 suspend fun MedicationsStore.markIntakeRetroactively(
     medicationId: String,
     eventId: String,
@@ -95,7 +109,77 @@ suspend fun MedicationsStore.markIntakeRetroactively(
         )
         IntakeStatus.missed, IntakeStatus.unknown -> return rejectReadOnlyIntakeMutation()
     }
-    return updateIntake(medicationId, eventId, patch)
+    // A medication kept as a record takes no new dose, so nobody else can take one, and only its rows can be put right.
+    val isOnRecordOnly = medications.firstOrNull { it.id == medicationId }?.tracksIntake == false
+    val correctsTheRow = isOnRecordOnly || when (status) {
+        IntakeStatus.skipped -> repo.seenIntakes[eventId]?.holdsTake == true
+        IntakeStatus.taken -> false
+        else -> true
+    }
+    if (correctsTheRow) return updateIntake(medicationId, eventId, patch)
+    return markPastSlot(medicationId, eventId, status, slot = scheduledAt, takenAt = minOf(scheduledAt, now), patch = patch)
+}
+
+/** [slot] is where the row of the history lies. The page changes its row by itself; one of today changes here. */
+private suspend fun MedicationsStore.markPastSlot(
+    medicationId: String,
+    eventId: String,
+    status: IntakeStatus,
+    slot: Instant,
+    takenAt: Instant,
+    patch: MedicationsRepository.IntakePatch,
+): WriteOutcome {
+    val sessionLease = captureAuthenticatedSessionLease() ?: return canceled
+    if (!beginMark(eventId)) return WriteOutcome.Success
+    val optimisticSnapshot = optimisticallyApply(patch, toIntake = eventId)
+    val shown = SeenIntake(scheduledFor = slot, takenAt = takenAt.takeIf { status == IntakeStatus.taken }, skipped = status == IntakeStatus.skipped)
+    val writeKey = IdempotencyKey()
+    return try {
+        val receipt = repo.recordFromReminderReturningReceipt(
+            medicationId = medicationId, scheduledFor = slot, status = status, takenAt = takenAt, idempotencyKey = writeKey,
+        )
+        sessionLease.requireCurrent()
+        repo.remember(receipt?.rowID ?: eventId, shown.copy(syncVersion = receipt?.syncVersion))
+        // The plan may have changed since: then the dose is on another slot or on none, and this one is as it was.
+        val isAnswered = MedicationsStore.answers(receipt?.slot, slot)
+        if (optimisticSnapshot != null) {
+            todayIntakes = todayIntakes.map {
+                if (it.id != eventId) it else if (isAnswered) it.asSaved(receipt, writeKey) else optimisticSnapshot
+            }
+            if (!isAnswered) readTodayAfterDelete()
+            swr?.let {
+                it.writeThrough(todayIntakesKey, todayIntakes)
+                sessionLease.requireCurrent()
+            }
+        }
+        swr?.let {
+            it.invalidate(intakeSiblingKeys)
+            sessionLease.requireCurrent()
+        }
+        WriteOutcome.Success
+    } catch (cancellation: CancellationException) {
+        throw cancellation
+    } catch (failure: Exception) {
+        if (!authenticatedEffectIsCurrent(sessionLease)) {
+            restoreIntakeSnapshot(optimisticSnapshot)
+            return canceled
+        }
+        val already = failure as? MedicationAlreadyTaken
+        val err = already?.notice ?: IntakeWriteRefusal.explained(failure.asHLError())
+        error = err
+        if (err.shouldPersistToOutbox) {
+            repo.remember(eventId, shown)
+            return WriteOutcome.Queued
+        }
+        if (optimisticSnapshot != null) {
+            settleRefusedMark(eventId, optimisticSnapshot, already)
+        } else if (already != null) {
+            readTodayAfterRefusal()
+        }
+        WriteOutcome.Failed(err)
+    } finally {
+        endMark(eventId)
+    }
 }
 
 // MARK: - Slot pin / unpin
@@ -185,46 +269,40 @@ suspend fun MedicationsStore.markIntakeQuickReturningUndo(
             medicationId = synthParsed.medicationId,
             idempotencyKey = result.idempotencyKey,
             syncVersion = result.syncVersion,
+            mayHaveLanded = result.mayHaveLanded,
         )
     }
-    val outcome = markIntakeQuick(intakeId, status, now, injectionSite)
+    val receipt = markRealIntake(intakeId, status, now, injectionSite)
     if (!authenticatedEffectIsCurrent(sessionLease)) return canceled to null
-    if (!outcome.didLand || preSnapshot == null) return outcome to null
-    return outcome to IntakeMarkUndo(kind = IntakeMarkUndo.Kind.RealIntake(preSnapshot), medicationId = preSnapshot.medicationId)
+    if (!receipt.outcome.didLand || preSnapshot == null || receipt.writeKey == null) return receipt.outcome to null
+    return receipt.outcome to IntakeMarkUndo(
+        kind = IntakeMarkUndo.Kind.RealIntake(preSnapshot),
+        medicationId = preSnapshot.medicationId,
+        idempotencyKey = receipt.writeKey,
+        syncVersion = receipt.saved?.syncVersion,
+        serverRowID = receipt.saved?.rowID,
+        mayHaveLanded = receipt.mayHaveLanded,
+    )
 }
 
 suspend fun MedicationsStore.undoIntakeMark(token: IntakeMarkUndo) {
     val sessionLease = captureAuthenticatedSessionLease() ?: return
     bumpMutationGeneration()
+    // The next tap is a new one, however soon it comes.
+    contract.lastQuickMark = null
     when (val kind = token.kind) {
-        is IntakeMarkUndo.Kind.RealIntake -> {
-            val snapshot = kind.snapshot
-            if (todayIntakes.any { it.id == snapshot.id }) {
-                todayIntakes = todayIntakes.map { if (it.id == snapshot.id) snapshot else it }
-                onIntakesDidChange?.invoke()
-            }
-            val outcome = markIntakeQuick(intakeId = snapshot.id, status = snapshot.status)
-            if (!authenticatedEffectIsCurrent(sessionLease)) return
-            finishReopenedRow(snapshot, outcome, writeKey = token.idempotencyKey, sessionLease = sessionLease)
-        }
+        is IntakeMarkUndo.Kind.RealIntake -> undoMarkOnOpenRow(kind.snapshot, token, sessionLease)
         is IntakeMarkUndo.Kind.Synthesized -> {
+            val takenBack = IntakeTakenBack(
+                medicationId = kind.medicationId, slotAt = kind.scheduledAt, eventId = kind.serverEventID,
+                optimisticRowId = kind.intakeId, writeKey = token.idempotencyKey,
+            )
             try {
-                // What still waits is taken out of the outbox before it is sent.
-                if (kind.serverEventID != null) {
-                    repo.deleteIntake(
-                        medicationId = kind.medicationId,
-                        eventId = kind.serverEventID,
-                        expected = undoPrecondition(syncVersion = token.syncVersion, idempotencyKey = token.idempotencyKey),
-                    )
-                } else if (kind.queuedOperationID != null) {
-                    repo.cancelQueuedReminderIntake(operationID = kind.queuedOperationID)
-                }
-                sessionLease.requireCurrent()
-                val takenBack = IntakeTakenBack(
-                    medicationId = kind.medicationId, slotAt = kind.scheduledAt, eventId = kind.serverEventID,
-                    optimisticRowId = kind.intakeId, writeKey = token.idempotencyKey,
+                val reachedTheServer = repo.takeBackOwnDose(
+                    kind.medicationId, kind.serverEventID, token.syncVersion, writeKey = token.idempotencyKey, mayHaveLanded = token.mayHaveLanded,
                 )
-                finishIntakeTakenBack(takenBack, landed = kind.serverEventID != null, sessionLease = sessionLease)
+                sessionLease.requireCurrent()
+                finishIntakeTakenBack(takenBack, landed = reachedTheServer, sessionLease = sessionLease)
                 sessionLease.requireCurrent()
                 error = null
             } catch (cancellation: CancellationException) {
@@ -233,7 +311,12 @@ suspend fun MedicationsStore.undoIntakeMark(token: IntakeMarkUndo) {
                 if (!authenticatedEffectIsCurrent(sessionLease)) return
                 val err = failure.asHLError()
                 error = err
-                explainIfChangedSinceSeen(err)
+                if (err.shouldPersistToOutbox) {
+                    // The delete waits, and the dose leaves every surface now, as in deleteIntake.
+                    finishIntakeTakenBack(takenBack, landed = false, sessionLease = sessionLease)
+                } else {
+                    explainIfChangedSinceSeen(err)
+                }
             }
             refreshCardComplianceSnapshot(kind.medicationId, sessionLease)
         }
@@ -246,76 +329,23 @@ suspend fun MedicationsStore.undoIntakeMark(token: IntakeMarkUndo) {
 suspend fun MedicationsStore.recentInjectionSites(medicationID: String, limit: Int = 12): List<InjectionSite> {
     val sessionLease = captureAuthenticatedSessionLease() ?: return emptyList()
     return tryOrNull {
-        val page = repo.intakeHistory(medicationID = medicationID, limit = limit)
+        // Read past the page: what it shows of its rows is not what is asked for here.
+        val page = repo.historyPage(medicationID = medicationID, limit = limit)
         sessionLease.requireCurrent()
         page.events.mapNotNull { InjectionSite.parse(it.injectionSite) }
     }.orEmpty()
 }
 
-/** The tick on the card. Shown at once, taken back when the server refuses. */
+/** The tick on the card. Shown at once, taken back when the server refuses, by the slot for every dose, see [markRealIntake]. */
 suspend fun MedicationsStore.markIntakeQuick(
     intakeId: String,
     status: IntakeStatus,
     now: Instant = HLClock.now(),
     injectionSite: InjectionSite? = null,
 ): WriteOutcome {
-    val sessionLease = captureAuthenticatedSessionLease() ?: return canceled
+    if (captureAuthenticatedSessionLease() == null) return canceled
     if (intakeId.startsWith(MedicationIntake.synthesizedPlaceholderPrefix)) {
         return markSynthesizedPlaceholderWithOutcome(intakeId, status, now, injectionSite)
     }
-    if (!beginMark(intakeId)) return WriteOutcome.Success
-    try {
-        // A reload took the row away meanwhile: nothing to do.
-        val original = todayIntakes.firstOrNull { it.id == intakeId } ?: return WriteOutcome.Success
-        // The nine o'clock dose ticked at eleven was taken at nine.
-        val isLateTick = status == IntakeStatus.taken && original.status == IntakeStatus.pending && original.scheduledAt < now
-        val resolvedTakenAt = if (isLateTick) original.scheduledAt else now
-        bumpMutationGeneration()
-        replaceToday(
-            MedicationIntake(
-                id = original.id,
-                medicationId = original.medicationId,
-                scheduledAt = original.scheduledAt,
-                takenAt = if (status == IntakeStatus.taken) resolvedTakenAt else original.takenAt,
-                status = status,
-            ),
-        )
-        onIntakesDidChange?.invoke()
-        val writeKey = IdempotencyKey()
-        return try {
-            val saved = repo.record(intakeId, status, resolvedTakenAt, injectionSite, writeKey)
-            sessionLease.requireCurrent()
-            noteOwnMark(original, status, resolvedTakenAt, writeKey.raw, awaitsUpload = false)
-            todayIntakes = todayIntakes.map { if (it.id == intakeId) saved else it }
-            swr?.let {
-                it.writeThrough(todayIntakesKey, todayIntakes)
-                sessionLease.requireCurrent()
-                it.invalidate(intakeSiblingKeys)
-                sessionLease.requireCurrent()
-            }
-            onIntakesDidChange?.invoke()
-            complianceRefreshTask?.cancel()
-            complianceRefreshTask = Task { refreshCardComplianceSnapshot(original.medicationId, sessionLease) }
-            WriteOutcome.Success
-        } catch (cancellation: CancellationException) {
-            throw cancellation
-        } catch (failure: Exception) {
-            if (!authenticatedEffectIsCurrent(sessionLease)) return canceled
-            val already = failure as? MedicationAlreadyTaken
-            val err = already?.notice ?: failure.asHLError()
-            error = err
-            if (err.shouldPersistToOutbox) {
-                noteOwnMark(original, status, resolvedTakenAt, writeKey.raw, awaitsUpload = true)
-                return WriteOutcome.Queued
-            }
-            settleRefusedMark(intakeId, original, already)
-            WriteOutcome.Failed(err)
-        }
-    } finally {
-        endMark(intakeId)
-    }
-}
-
-private fun MedicationsStore.replaceToday(row: MedicationIntake) {
-    todayIntakes = todayIntakes.map { if (it.id == row.id) row else it }
+    return markRealIntake(intakeId, status, now, injectionSite).outcome
 }

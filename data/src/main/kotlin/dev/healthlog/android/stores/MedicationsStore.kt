@@ -234,7 +234,7 @@ class MedicationsStore(
     private suspend fun loadDirect(sessionLease: AuthenticatedSessionLease) {
         if (!authenticatedEffectIsCurrent(sessionLease)) return
         isLoading = true
-        error = null
+        error = contract.refusal
         try {
             // Each answer counts for itself: one that fails does not take back what came before it.
             supervisorScope {
@@ -288,7 +288,7 @@ class MedicationsStore(
             when (state) {
                 is SWRState.Empty -> {
                     isLoading = true
-                    error = null
+                    error = contract.refusal
                 }
                 is SWRState.Cached -> {
                     isLoading = false
@@ -298,7 +298,7 @@ class MedicationsStore(
                 }
                 is SWRState.Fresh -> {
                     isLoading = false
-                    error = null
+                    error = contract.refusal
                     if (superseded) return@collect
                     show(state.value, isStale = false)
                     reconcileSpeziSchedulerIfAvailable()
@@ -540,6 +540,10 @@ class MedicationsStore(
         /** The undo names the dose by it and removes no other one. */
         val idempotencyKey: String? = null,
         val syncVersion: Int? = null,
+        /** The row a mark of a row was answered with. A dose the server put on another slot has another one. */
+        val serverRowID: String? = null,
+        /** For a dose that waits: false when it certainly never left this device. */
+        val mayHaveLanded: Boolean = true,
     ) {
         sealed interface Kind {
             data class RealIntake(val snapshot: MedicationIntake) : Kind
@@ -560,6 +564,7 @@ class MedicationsStore(
         val queuedOperationID: UUID? = null,
         val idempotencyKey: String? = null,
         val syncVersion: Int? = null,
+        val mayHaveLanded: Boolean = true,
     )
 
     companion object {

@@ -78,7 +78,8 @@ enum class MedicationTakenVia {
             if (wire.isNullOrEmpty()) return null
             return when (wire.uppercase()) {
                 "WEB" -> web
-                "APP", "IOS" -> app
+                // The ledger of this device writes the second and the third for its own doses.
+                "APP", "IOS", "ANDROID" -> app
                 "INTEGRATION" -> integration
                 "TELEGRAM" -> telegram
                 "APPLE_HEALTH" -> appleHealth

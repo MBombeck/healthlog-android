@@ -30,7 +30,8 @@ suspend fun MedicationsStore.markIntakeQuickUndoable(
     injectionSite: InjectionSite? = null,
 ): WriteOutcome {
     val sessionLease = captureAuthenticatedSessionLease() ?: return WriteOutcome.Failed(HLError.Canceled)
-    if (status == IntakeStatus.taken && !bulkAnswersAlreadyTaken) {
+    repeatedTap(intakeId, status, now)?.let { return it }
+    if (!bulkAnswersAlreadyTaken) {
         val notice = alreadyTakenAfterReread(intakeId, now)
         if (notice != null) {
             if (!authenticatedEffectIsCurrent(sessionLease)) return WriteOutcome.Failed(HLError.Canceled)
@@ -40,6 +41,8 @@ suspend fun MedicationsStore.markIntakeQuickUndoable(
     }
     val (outcome, undo) = markIntakeQuickReturningUndo(intakeId, status, now, injectionSite)
     if (!authenticatedEffectIsCurrent(sessionLease)) return WriteOutcome.Failed(HLError.Canceled)
+    // Refused, the next tap is a new try.
+    if (!outcome.didLand) contract.lastQuickMark = null
     if (undo != null) {
         val name = medications.firstOrNull { it.id == undo.medicationId }?.name
         undoCoordinator?.enqueue(message = MedicationsStore.markToast(status, name, at = now)) {
@@ -48,6 +51,44 @@ suspend fun MedicationsStore.markIntakeQuickUndoable(
     }
     return outcome
 }
+
+/**
+ * Two taps are one dose. On a card the first tap settles the dose that is due,
+ * and the next one a moment later finds the evening's; for a medication taken as
+ * needed every tap is a dose of its own. So the second half of a double tap does
+ * nothing, and a second dose without a slot within a minute of the first is
+ * told to be recorded already, the rule of the server for its single route.
+ * Null when the tap counts. iOS has no such rule.
+ */
+private fun MedicationsStore.repeatedTap(intakeId: String, status: IntakeStatus, now: Instant): WriteOutcome? {
+    if (status != IntakeStatus.taken && status != IntakeStatus.skipped) return null
+    val placeholder = MedicationsStore.parseSynthesizedPlaceholderID(intakeId)
+    val medicationId = placeholder?.medicationId ?: todayIntakes.firstOrNull { it.id == intakeId }?.medicationId ?: return null
+    val last = contract.lastQuickMark
+    if (last != null && last.medicationId == medicationId) {
+        val since = abs(now.timeIntervalSince(last.at))
+        if (since < MedicationsStore.doubleTap) return WriteOutcome.Success
+        val isWithoutSlot = placeholder != null && MedicationsStore.isTapMoment(placeholder.scheduledAt, now)
+        if (since < MedicationsStore.repeatedDose && isWithoutSlot && last.status == IntakeStatus.taken && status == IntakeStatus.taken) {
+            val notice = MedicationAlreadyTaken(takenAt = last.at, source = "APP").notice
+            error = notice
+            return WriteOutcome.Failed(notice)
+        }
+    }
+    contract.lastQuickMark = QuickMark(medicationId, intakeId, status, at = now)
+    return null
+}
+
+/** Seconds in which a second tap is the first one again. */
+internal val MedicationsStore.Companion.doubleTap: Double
+    get() = 1.0
+
+/** Seconds, `REPEAT_TAP_MS` of the server. */
+internal val MedicationsStore.Companion.repeatedDose: Double
+    get() = 60.0
+
+/** A dose without a planned time is booked for the moment of the tap. The card reads the slots of the day in between. */
+internal fun MedicationsStore.Companion.isTapMoment(scheduledAt: Instant, now: Instant): Boolean = abs(now.timeIntervalSince(scheduledAt)) < 5
 
 /** "Lisinopril: taken, 08:12". */
 internal fun MedicationsStore.Companion.markToast(status: IntakeStatus, name: String?, at: Instant): String {
@@ -69,7 +110,7 @@ internal val MedicationsStore.bulkAnswersAlreadyTaken: Boolean
 internal val MedicationsStore.Companion.takeRereadAfter: Double
     get() = 3.0 * 60
 
-/** Somebody may have taken the dose since the list was read. A second one must not follow. */
+/** Somebody may have taken the dose since the list was read. A second one must not follow, and a skip must not take its place. */
 internal suspend fun MedicationsStore.alreadyTakenAfterReread(intakeId: String, now: Instant): HLError? {
     if (swr == null) return null
     val target = derivedTodayIntakes.firstOrNull { it.id == intakeId }?.takeIf { it.status != IntakeStatus.taken } ?: return null

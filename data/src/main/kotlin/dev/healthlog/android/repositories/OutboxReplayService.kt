@@ -1,5 +1,6 @@
 package dev.healthlog.android.repositories
 
+import dev.healthlog.android.models.IntakeStatus
 import dev.healthlog.android.services.APIClientProtocol
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.HLError
@@ -83,10 +84,17 @@ class OutboxReplayService(
         return null
     }
 
-    /** The kind has two shapes: the single intake, and the bulk route. */
+    /**
+     * The kind has two shapes: "later" names the row of a dose, taken and skipped
+     * its slot. By the row they would write over a dose recorded since, so such a
+     * one is not sent, wherever it came from; the person is told.
+     */
     private suspend fun dispatchCreatePath(op: OutboxQueue.Operation) {
         val body = tryOrNull { OutboxQueue.Payloads.decode<MedicationsRepository.IntakeUpdate>(op.payload) }
         if (body != null) {
+            if (body.status != IntakeStatus.snoozed.rawValue) throw IntakeWriteRefusal.byRowID
+            // "Later" is over by now. Sent, it would only move the reminder of the next dose.
+            if (body.snoozedUntil != null && body.snoozedUntil <= clock()) return
             medicationsRepo.replay(body, idempotencyKey = op.idempotencyKey)
             return
         }
@@ -110,11 +118,11 @@ class OutboxReplayService(
             }
             OutboxKind.updateIntake -> {
                 val p = decode<OutboxQueue.Payloads.UpdateIntake>(op)
-                medicationsRepo.replayUpdateIntake(p.medicationId, p.eventId, p.patch, idempotencyKey = op.idempotencyKey)
+                medicationsRepo.replayUpdateIntake(p.medicationId, p.eventId, p.patch, p.seen, idempotencyKey = op.idempotencyKey)
             }
             OutboxKind.deleteIntake -> {
                 val p = decode<OutboxQueue.Payloads.DeleteIntake>(op)
-                medicationsRepo.replayDeleteIntake(p.medicationId, p.eventId, p.expected, idempotencyKey = op.idempotencyKey)
+                medicationsRepo.replayDeleteIntake(p.medicationId, p.eventId, p.expected, p.seen, idempotencyKey = op.idempotencyKey)
             }
             OutboxKind.logMedicationIntake -> {
                 val p = decode<OutboxQueue.Payloads.LogMedicationIntake>(op)

@@ -31,9 +31,8 @@ class OutboxTest {
     private val now: Instant = Instant.parse("2026-12-23T08:00:00Z")
     private val key = IdempotencyKey(raw = "00000000-0000-4000-8000-000000000001")
     private val down = Answer(503)
-    private val saved = Answer.data(
-        """{"id":"intake-1","medicationId":"med-1","scheduledFor":"2026-12-23T06:00:00.000Z","takenAt":"2026-12-23T08:00:00.000Z","status":"taken"}""",
-    )
+    private val saved = Answer.data("""{"entries":[{"index":0,"status":"updated","id":"intake-1","slotInstant":"2026-12-23T06:00:00.000Z"}]}""")
+    private val slot: Instant = Instant.parse("2026-12-23T06:00:00Z")
 
     @Before
     fun holdTheMoment() = HLClock.hold(now, ZoneId.of("Europe/Berlin"))
@@ -50,7 +49,7 @@ class OutboxTest {
     )
 
     private suspend fun take(repo: MedicationsRepository): Throwable? = try {
-        repo.record("intake-1", IntakeStatus.taken, takenAt = now, idempotencyKey = key)
+        repo.recordFromReminder("med-1", scheduledFor = slot, status = IntakeStatus.taken, takenAt = now, idempotencyKey = key)
         null
     } catch (error: HLError) {
         error
@@ -68,7 +67,7 @@ class OutboxTest {
         server.requests.clear()
         server.answer = { saved }
         replay(world, repo).runOnce()
-        assertEquals(listOf("POST /api/medications/intake"), server.asked)
+        assertEquals(listOf("POST /api/medications/intake/bulk"), server.asked)
         assertEquals(key.raw, server.requests.single().headers["Idempotency-Key"])
         assertEquals(0, world.outbox.pendingCount())
     }
@@ -98,7 +97,7 @@ class OutboxTest {
 
         world.keychain.setString("hermetic-user", KeychainKey.userID)
         replay(world, repo).runAfterSignIn()
-        assertEquals(listOf("POST /api/medications/intake"), server.asked)
+        assertEquals(listOf("POST /api/medications/intake/bulk"), server.asked)
         assertEquals(0, world.outbox.pendingCount())
     }
 
@@ -126,7 +125,7 @@ class OutboxTest {
         clock = now.plusSeconds(61)
         server.answer = { saved }
         service.runOnce()
-        assertEquals(listOf("POST /api/medications/intake"), server.asked)
+        assertEquals(listOf("POST /api/medications/intake/bulk"), server.asked)
         assertEquals(0, world.outbox.pendingCount())
     }
 

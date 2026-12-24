@@ -46,7 +46,7 @@ internal suspend fun OutboxReplayService.publishDiscard(notice: OutboxDiscardNot
 
 /** A dose leaves the queue: landed it stays resolved, given up it is open again. */
 internal suspend fun OutboxReplayService.settleOwnDose(op: OutboxQueue.Operation, landed: Boolean) {
-    if (op.kind == OutboxKind.takeMedication) medicationsRepo.settleOwnDose(writeKey = op.idempotencyKey, landed = landed)
+    if (op.kind in takeKinds) medicationsRepo.settleOwnDose(writeKey = op.idempotencyKey, landed = landed)
 }
 
 /** Rows whose key stayed on the old phone. */

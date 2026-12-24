@@ -82,14 +82,22 @@ class OutboxQueue(
         data class DeleteMedication(val id: String)
 
         @Serializable
-        data class UpdateIntake(val medicationId: String, val eventId: String, val patch: MedicationsRepository.IntakePatch)
+        data class UpdateIntake(
+            val medicationId: String,
+            val eventId: String,
+            val patch: MedicationsRepository.IntakePatch,
+            /** What the page showed. Somebody may have changed the row by the time this goes out. */
+            val seen: SeenIntake? = null,
+        )
 
         @Serializable
         data class DeleteIntake(
             val medicationId: String,
+            /** Empty: the row is looked for by [expectedIdempotencyKey]. */
             val eventId: String,
             val expectedSyncVersion: Int? = null,
             val expectedIdempotencyKey: String? = null,
+            val seen: SeenIntake? = null,
         ) {
             val expected: IntakeUndoPrecondition?
                 get() = IntakeUndoPrecondition.of(syncVersion = expectedSyncVersion, idempotencyKey = expectedIdempotencyKey)

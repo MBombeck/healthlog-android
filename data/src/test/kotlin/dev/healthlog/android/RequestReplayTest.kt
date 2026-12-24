@@ -107,15 +107,16 @@ class RequestReplayTest : ReplayTest() {
     }
 
     @Test
-    fun `a dose taken`() = flow("intake.take") { w, _ ->
-        MedicationsRepository(w.api, w.outbox)
-            .record("intake-1", IntakeStatus.taken, takenAt = slot, injectionSite = InjectionSite.abdomenLeftUpper, idempotencyKey = key)
-    }
+    fun `a dose taken`() = flow("intake.take", bySlot = true) { w, _ -> answerBySlot(w, IntakeStatus.taken, takenAt = slot) }
 
     @Test
-    fun `a dose skipped`() = flow("intake.skip") { w, _ ->
-        MedicationsRepository(w.api, w.outbox)
-            .record("intake-1", IntakeStatus.skipped, takenAt = now, injectionSite = InjectionSite.abdomenLeftUpper, idempotencyKey = key)
+    fun `a dose skipped`() = flow("intake.skip", bySlot = true) { w, _ -> answerBySlot(w, IntakeStatus.skipped, takenAt = now) }
+
+    private suspend fun answerBySlot(w: World, status: IntakeStatus, takenAt: Instant) {
+        MedicationsRepository(w.api, w.outbox).recordFromReminderReturningReceipt(
+            "med-1", scheduledFor = slot, status = status, takenAt = takenAt, injectionSite = InjectionSite.abdomenLeftUpper,
+            operationID = operation, idempotencyKey = key,
+        )
     }
 
     @Test

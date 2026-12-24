@@ -48,8 +48,11 @@ suspend fun MedicationsStore.logIntakeFree(
         throw cancellation
     } catch (failure: Exception) {
         if (!authenticatedEffectIsCurrent(sessionLease)) return WriteOutcome.Failed(HLError.Canceled)
-        val err = (failure as? MedicationAlreadyTaken)?.notice ?: failure.asHLError()
+        val already = failure as? MedicationAlreadyTaken
+        val err = already?.notice ?: failure.asHLError()
         error = IntakeWriteRefusal.explained(err)
+        // The lists still show the slot as open.
+        if (already != null) readTodayAfterRefusal()
         if (err.shouldPersistToOutbox) WriteOutcome.Queued else WriteOutcome.Failed(err)
     }
 }

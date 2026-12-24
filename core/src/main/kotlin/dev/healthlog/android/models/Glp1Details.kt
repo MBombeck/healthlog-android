@@ -46,6 +46,13 @@ data class PaginatedIntakeEvent(
     val injectionSite: String? = null,
     /** The server recorded it, not the person. */
     val autoRecorded: Boolean? = null,
+    /** Which state of the row this is. A delete names it, so it never removes a dose recorded since. iOS reads none of these four here. */
+    val syncVersion: Int? = null,
+    /** The key a dose of this device went out under. Finds its row when the answer was lost. */
+    val idempotencyKey: String? = null,
+    val takenVia: String? = null,
+    /** What was taken, when it was not the planned dose. A deleted entry that is brought back says it again. */
+    val doseTaken: String? = null,
 )
 
 @Serializable

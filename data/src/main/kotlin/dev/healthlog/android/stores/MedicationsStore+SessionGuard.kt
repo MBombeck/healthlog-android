@@ -107,7 +107,16 @@ internal fun MedicationsStore.settleRefusedMark(intakeId: String, original: Medi
     val settled = already?.let { MedicationsStore.alreadyTakenRow(original, it) } ?: original
     todayIntakes = todayIntakes.map { if (it.id == intakeId) settled else it }
     onIntakesDidChange?.invoke()
-    if (already != null) Task { load(force = true) }
+    if (already != null) readTodayAfterRefusal()
+}
+
+/** The page still shows what the server refused to change. The reason stays on it until the next load, or nobody could read it. */
+internal fun MedicationsStore.readTodayAfterRefusal(): Job {
+    contract.refusal = error
+    return Task {
+        load(force = true)
+        contract.refusal = null
+    }
 }
 
 // omitted: topUpRemindersFromCache, isDoseStateConfirmed, wakeReconcileRemovesOnly: a wake in the background plans reminders, with that package

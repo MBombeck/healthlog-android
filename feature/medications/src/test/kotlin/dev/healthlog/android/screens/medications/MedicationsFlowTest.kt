@@ -100,7 +100,8 @@ class MedicationsFlowTest {
         open()
         onCard("nap", localized("med.dose.action.take")).performScrollTo().performClick()
         compose.waitFor { writes().isNotEmpty() }
-        assertTrue(writes().single().toString(), "\"intakeId\":\"t-nap-1\"" in writes().single().body)
+        val morning = "\"medicationId\":\"nap\",\"scheduledFor\":\"2026-11-30T07:00:00Z\""
+        assertTrue(writes().single().toString(), morning in writes().single().body)
         compose.waitForTag("hl.undoToast")
         assertEquals(IntakeStatus.taken, store.todayIntakes.first { it.id == "t-nap-1" }.status)
         compose.onNodeWithTag("hl.undoToast.undo", useUnmergedTree = true).performClick()
@@ -155,7 +156,7 @@ class MedicationsFlowTest {
         openPage("nap")
         compose.onNodeWithTag("MedicationDetail.dose.take").performScrollTo().performClick()
         compose.waitFor { writes().isNotEmpty() }
-        assertEquals("/api/medications/intake", writes().first().path)
+        assertEquals("/api/medications/intake/bulk", writes().first().path)
         compose.waitForTag("hl.undoToast")
     }
 

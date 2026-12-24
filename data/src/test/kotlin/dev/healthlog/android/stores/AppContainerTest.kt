@@ -101,9 +101,7 @@ class AppContainerTest {
             request.method == "POST" && isDown -> Answer(503)
             request.method == "POST" && refuses && path.startsWith("/api/medications") -> Answer.refusal(422, "medications.intake.invalid")
             path == "/api/auth/me/locale" -> Answer.data(request.body?.utf8().orEmpty())
-            path == "/api/medications/intake" -> Answer.data(
-                """{"id":"intake-$who","medicationId":"med-$who","scheduledFor":"2026-12-23T06:00:00.000Z","takenAt":"2026-12-23T06:00:00.000Z","status":"taken"}""",
-            )
+            path == "/api/medications/intake/bulk" -> Answer.data("""{"entries":[{"index":0,"status":"updated","id":"intake-$who"}]}""")
             path == "/api/user/profile" -> Answer.data("""{"username":"user-$who","displayName":"Person $who","timezone":"Asia/Seoul"}""")
             path == "/api/auth/me" -> Answer.data("""{"id":"user-$who","modules":{"labs":false},"unitPreference":"imperial","glucoseUnit":"mmol/L"}""")
             else -> Answer.data("{}")
@@ -197,9 +195,9 @@ class AppContainerTest {
         server.requests.clear()
         container.signIn("a")
         waitUntil("the dose goes out") { container.outbox.pendingCount() == 0 }
-        val late = server.requests.single { it.method == "POST" && it.url.encodedPath == "/api/medications/intake" }
+        val late = server.requests.single { it.method == "POST" && it.url.encodedPath == "/api/medications/intake/bulk" }
         assertEquals("Bearer bearer-a", late.headers["Authorization"])
-        assertTrue("intake-a" in late.body?.utf8().orEmpty())
+        assertTrue("med-a" in late.body?.utf8().orEmpty())
     }
 
     /** As `LogoutCompletenessTests.swift`: whatever the container holds of an account is on the list. */

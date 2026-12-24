@@ -7,9 +7,8 @@ import dev.healthlog.android.models.MedicationIntake
 import dev.healthlog.android.models.MedicationIntakeWireDTO
 import dev.healthlog.android.services.APIRequest
 import dev.healthlog.android.services.IdempotencyKey
+import dev.healthlog.android.util.HLError
 import dev.healthlog.android.util.trimmingWhitespacesAndNewlines
-import dev.healthlog.android.widgetshared.MedicationIntakeOutcome
-import dev.healthlog.android.widgetshared.ResolvedDose
 import java.time.Instant
 import java.util.UUID
 
@@ -38,6 +37,8 @@ suspend fun MedicationsRepository.logIntakeReturningSlot(
     extraDose: Boolean = false,
     operationID: UUID = UUID.randomUUID(),
     idempotencyKey: IdempotencyKey = IdempotencyKey(),
+    /** As in [recordFromReminderReturningReceipt]. */
+    onPersisted: suspend () -> Unit = {},
 ): LoggedIntake {
     val fields = DoseTakeRule.singleRouteFields(scheduledFor, forceSlotInstant, takenAt, skipped, extraDose)
     val body = MedicationsRepository.MedicationIdIntakeBody(
@@ -56,8 +57,24 @@ suspend fun MedicationsRepository.logIntakeReturningSlot(
         payload = OutboxQueue.Payloads.encode(OutboxQueue.Payloads.LogMedicationIntake(medicationId, body)),
         idempotencyKey = idempotencyKey.raw,
     )
-    val written = outbox.writeAhead(op) { postIdIntake(medicationId, body, idempotencyKey) }
-    noteOwnSingleRouteDose(written, writeKey = idempotencyKey.raw)
+    val writeKey = idempotencyKey.raw
+    // As for a dose by its slot: one that waits must not show as open, or it is taken again. iOS notes only one that landed.
+    val written = try {
+        outbox.writeAhead(
+            op,
+            onPersisted = {
+                noteOwnWrite(medicationId, body.namedSlot, body.takenAt, skipped, writeKey, awaitsUpload = true)
+                onPersisted()
+            },
+        ) { postIdIntake(medicationId, body, idempotencyKey) }
+    } catch (already: MedicationAlreadyTaken) {
+        noteTakenElsewhere(medicationId, body.namedSlot, already, writeKey)
+        throw already
+    } catch (error: HLError) {
+        if (!error.shouldPersistToOutbox) settleOwnDose(writeKey, landed = false)
+        throw error
+    }
+    noteOwnSingleRouteDose(written, body, writeKey)
     if (written.slot is IntakeAnsweredSlot.Slot && written.isResolved) {
         OwnDoseWrite.announce(
             OwnDoseWrite.dose(
@@ -69,21 +86,25 @@ suspend fun MedicationsRepository.logIntakeReturningSlot(
     return written
 }
 
-/** Only a slot the server names is noted: an extra dose resolves none. */
-private fun MedicationsRepository.noteOwnSingleRouteDose(written: LoggedIntake, writeKey: String) {
-    val slot = written.slot as? IntakeAnsweredSlot.Slot ?: return
-    if (!written.isResolved) return
-    ownDoseLedger.record(
-        ResolvedDose(
-            medicationId = written.intake.medicationId,
-            slotAt = slot.instant,
-            takenAt = written.intake.takenAt,
-            source = "ANDROID",
-            intakeId = written.intake.id,
-            outcome = if (written.intake.status == IntakeStatus.skipped) MedicationIntakeOutcome.skipped else MedicationIntakeOutcome.taken,
-            origin = ResolvedDose.ownWriteOrigin,
-            writeKey = writeKey,
-        ),
+/** The slot a dose entered by hand names, none for an extra one. */
+internal val MedicationsRepository.MedicationIdIntakeBody.namedSlot: Instant?
+    get() = (forceSlotInstant ?: scheduledFor).takeIf { extraDose != true }
+
+/** The slot the server names, or without a word the one the dose went out with. An extra dose resolves none. */
+private fun MedicationsRepository.noteOwnSingleRouteDose(
+    written: LoggedIntake,
+    body: MedicationsRepository.MedicationIdIntakeBody,
+    writeKey: String,
+) {
+    val slotAt = written.slot.resolved(sent = body.namedSlot).takeIf { written.isResolved }
+    noteOwnWrite(
+        medicationId = written.intake.medicationId,
+        slotAt = slotAt,
+        takenAt = written.intake.takenAt,
+        skipped = written.intake.status == IntakeStatus.skipped,
+        writeKey = writeKey,
+        awaitsUpload = false,
+        intakeId = written.intake.id,
     )
 }
 
@@ -92,10 +113,16 @@ suspend fun MedicationsRepository.replayLogIntake(
     body: MedicationsRepository.MedicationIdIntakeBody,
     idempotencyKey: String,
 ): MedicationIntake {
-    val written = postIdIntake(medicationId, body, IdempotencyKey(idempotencyKey))
-    noteOwnSingleRouteDose(written, writeKey = idempotencyKey)
-    swr?.invalidate(MutationKind.MedicationIntakeChange.affectedKeys)
-    return written.intake
+    try {
+        val written = postIdIntake(medicationId, body, IdempotencyKey(idempotencyKey))
+        noteOwnSingleRouteDose(written, body, writeKey = idempotencyKey)
+        return written.intake
+    } catch (already: MedicationAlreadyTaken) {
+        noteTakenElsewhere(medicationId, body.namedSlot, already, writeKey = idempotencyKey)
+        throw already
+    } finally {
+        swr?.invalidate(MutationKind.MedicationIntakeChange.affectedKeys)
+    }
 }
 
 private suspend fun MedicationsRepository.postIdIntake(
@@ -103,6 +130,7 @@ private suspend fun MedicationsRepository.postIdIntake(
     body: MedicationsRepository.MedicationIdIntakeBody,
     idempotencyKey: IdempotencyKey,
 ): LoggedIntake {
+    lookBeforeWriting(medicationId, body.namedSlot, writeKey = idempotencyKey.raw)
     val wire = api.send(
         APIRequest.post<MedicationIntakeWireDTO, _>("/api/medications/$medicationId/intake", body, idempotencyKey = idempotencyKey),
     )

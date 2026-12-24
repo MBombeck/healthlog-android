@@ -144,7 +144,7 @@ class StoreReplayTest : ReplayTest() {
     }
 
     @Test
-    fun `taking, skipping and undoing doses`() = flow("store.doses") { w, _ ->
+    fun `taking, skipping and undoing doses`() = flow("store.doses", bySlot = true, said = ::skippedAsSent) { w, _ ->
         val (store, undo) = makeStore(w)
         store.load()
         store.awaitAuthenticatedSessionQuiescence()
@@ -171,7 +171,22 @@ class StoreReplayTest : ReplayTest() {
     @Test
     fun `writes the server never answers`() = writesThatFail("store.unreachable")
 
-    private fun writesThatFail(name: String) = flow(name) { w, _ ->
+    /** The stub of iOS answers the skip with a dose that was taken. An answer by the slot names no outcome, so here the page shows what was sent. */
+    private fun skippedAsSent(lines: List<String>): List<String> {
+        var isAfterTheSkip = false
+        return lines.map { line ->
+            if (line.startsWith("after|")) isAfterTheSkip = line.startsWith("after|skipped") || line.startsWith("after|taken without a row")
+            when {
+                !isAfterTheSkip -> line
+                line.startsWith("  dose|intake-3|") -> "  dose|intake-3|med-2|skipped|2026-12-23T11:00:00Z|-"
+                line == "  today|4|2|2|med-1,med-3" -> "  today|4|1|2|med-1,med-3"
+                line == "  today|4|3|1|med-1" -> "  today|4|2|1|med-1"
+                else -> line
+            }
+        }
+    }
+
+    private fun writesThatFail(name: String) = flow(name, bySlot = true) { w, _ ->
         val (store, undo) = makeStore(w)
         store.load()
         store.awaitAuthenticatedSessionQuiescence()

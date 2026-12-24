@@ -71,16 +71,22 @@ abstract class ReplayTest {
         .filter { it[1] == page }.associate { (request, _, until, reason) -> request.substringAfterLast('}') to "$reason; until $until" }
         .also { check(it.isNotEmpty()) { "port/request-differences.tsv names nothing for $page" } }
 
-    /** @param without paths that are left out on purpose, see [leftOut] */
+    /**
+     * @param without paths that are left out on purpose, see [leftOut]
+     * @param bySlot a dose goes out by its slot where iOS names its row, see [bySlot]
+     * @param said what the recording says, put right where [bySlot] makes a difference
+     */
     protected fun flow(
         name: String,
         signedIn: Boolean = true,
         without: Map<String, String> = emptyMap(),
+        bySlot: Boolean = false,
+        said: (List<String>) -> List<String> = { it },
         run: suspend (World, List<JsonObject>) -> Unit,
     ) = runBlocking {
         val text = checkNotNull(javaClass.getResource("/requests/$name.json")).readText()
         val recording = Json.parseToJsonElement(text).jsonObject
-        val exchanges = recording.getValue("exchanges").jsonArray.map { it.jsonObject }
+        val exchanges = recording.getValue("exchanges").jsonArray.map { it.jsonObject }.let { if (bySlot) bySlot(it) else it }
         moment = Instant.parse(recording.getValue("moment").jsonPrimitive.content)
         HLClock.hold(moment, ZoneId.of("Europe/Berlin"))
         val left = exchanges.toMutableList()
@@ -93,8 +99,66 @@ abstract class ReplayTest {
         withContext(Dispatchers.Main) { run(world, exchanges) }
         world.auth.revokeTask?.join()
         val wanted = exchanges.filter { exchange -> without.keys.none { exchange.getValue("path").jsonPrimitive.content.endsWith(it) } }
-        assertEquals(recording.getValue("said").jsonArray.joinToString("\n") { it.jsonPrimitive.content }, said.joinToString("\n"))
+        val saidThere = said(recording.getValue("said").jsonArray.map { it.jsonPrimitive.content })
+        assertEquals(saidThere.joinToString("\n"), this@ReplayTest.said.joinToString("\n"))
         assertEquals(wanted.map(::expected).sorted().joinToString("\n"), server.requests.map(::sent).sorted().joinToString("\n"))
+    }
+
+    /**
+     * The recording as this app has to ask it. iOS sends taken and skipped by the
+     * id of a row, where the server writes over a dose recorded since; here both
+     * name the slot, see port/request-differences.tsv. The slot is the one the
+     * recorded answers give the row. "Open again", which iOS 1.7.0 sent and the
+     * server never took, is the delete iOS 1.7.3 sends.
+     */
+    private fun bySlot(exchanges: List<JsonObject>): List<JsonObject> {
+        val rows = exchanges.flatMap { exchange ->
+            when (val data = (exchange["response"] as? JsonObject)?.get("data")) {
+                is JsonArray -> data.filterIsInstance<JsonObject>()
+                is JsonObject -> listOf(data)
+                else -> emptyList()
+            }
+        }.filter { "medicationId" in it && "id" in it }.associateBy { it.getValue("id").jsonPrimitive.content }
+        return exchanges.map { exchange ->
+            val body = exchange["body"] as? JsonObject
+            if (exchange.getValue("path").jsonPrimitive.content != "/api/medications/intake" || body == null) return@map exchange
+            val status = body.getValue("status").jsonPrimitive.content
+            if (status == "snoozed") return@map exchange
+            val id = body.getValue("intakeId")
+            val row = rows.getValue(id.jsonPrimitive.content)
+            val medicationId = row.getValue("medicationId")
+            if (status == "pending") {
+                val headers = JsonObject(exchange.getValue("headers").jsonObject - setOf("Content-Type", "Idempotency-Key"))
+                val path = "/api/medications/${medicationId.jsonPrimitive.content}/intake/${id.jsonPrimitive.content}"
+                return@map JsonObject(
+                    exchange + mapOf(
+                        "method" to JsonPrimitive("DELETE"), "path" to JsonPrimitive(path), "body" to JsonNull, "headers" to headers,
+                        "response" to Json.parseToJsonElement("""{"data":{"deleted":true},"error":null}"""),
+                    ),
+                )
+            }
+            val slot = checkNotNull(iso8601WithFractional((row["scheduledFor"] ?: row.getValue("scheduledAt")).jsonPrimitive.content))
+            val entry = listOfNotNull(
+                "medicationId" to medicationId,
+                "scheduledFor" to JsonPrimitive(iso8601(slot)),
+                body["takenAt"]?.takeIf { status == "taken" }?.let { "takenAt" to it },
+                "skipped" to JsonPrimitive(status == "skipped"),
+                "idempotencyKey" to exchange.getValue("headers").jsonObject.getValue("Idempotency-Key"),
+                body["injectionSite"]?.let { "injectionSite" to it },
+            ).toMap()
+            val answer = if (exchange.getValue("status").jsonPrimitive.int == 200) {
+                Json.parseToJsonElement("""{"data":{"entries":[{"index":0,"status":"updated","id":$id,"slotInstant":"$slot","syncVersion":4}]},"error":null}""")
+            } else {
+                exchange.getValue("response")
+            }
+            JsonObject(
+                exchange + mapOf(
+                    "path" to JsonPrimitive("/api/medications/intake/bulk"),
+                    "body" to JsonObject(mapOf("entries" to JsonArray(listOf(JsonObject(entry))))),
+                    "response" to answer,
+                ),
+            )
+        }
     }
 
     protected fun JsonObject.body(name: String): String = getValue("body").jsonObject.getValue(name).jsonPrimitive.content

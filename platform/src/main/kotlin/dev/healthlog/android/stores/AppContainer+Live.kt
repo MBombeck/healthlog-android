@@ -8,6 +8,7 @@ import dev.healthlog.android.repositories.OutboxStore
 import dev.healthlog.android.repositories.recoverOrDegradeStore
 import dev.healthlog.android.services.AndroidKeychainStore
 import dev.healthlog.android.services.AndroidNetworkPathMonitor
+import dev.healthlog.android.services.BiometricGate
 import dev.healthlog.android.services.DeviceProfile
 import dev.healthlog.android.services.DoseReminders
 import dev.healthlog.android.services.HealthConnectSync

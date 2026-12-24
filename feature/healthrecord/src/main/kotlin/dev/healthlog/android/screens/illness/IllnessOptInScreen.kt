@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -23,6 +22,7 @@ import dev.healthlog.android.designsystem.HLSpace
 import dev.healthlog.android.designsystem.HLTextRole
 import dev.healthlog.android.designsystem.Text
 import dev.healthlog.android.designsystem.localizedString
+import dev.healthlog.android.designsystem.rememberPageStore
 import dev.healthlog.android.models.ModuleKey
 import dev.healthlog.android.stores.ModuleGate
 import dev.healthlog.android.util.Task
@@ -31,8 +31,8 @@ import dev.healthlog.android.util.localized
 /** Stands in the place of the journal while the person has it switched off, with the switch. */
 @Composable
 fun IllnessOptInScreen(moduleGate: ModuleGate, onBack: () -> Unit, onEnabled: (() -> Unit)? = null) {
-    var isEnabling by remember { mutableStateOf(false) }
-    var enableError by remember { mutableStateOf<String?>(null) }
+    var isEnabling by rememberPageStore("illness.isEnabling") { mutableStateOf(false) }
+    var enableError by rememberPageStore("illness.enableError") { mutableStateOf<String?>(null) }
 
     fun enable() = Task {
         isEnabling = true

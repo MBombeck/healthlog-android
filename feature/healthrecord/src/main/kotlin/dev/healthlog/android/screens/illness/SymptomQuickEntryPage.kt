@@ -6,7 +6,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -19,6 +18,7 @@ import dev.healthlog.android.designsystem.HLNavigationPage
 import dev.healthlog.android.designsystem.HLPage
 import dev.healthlog.android.designsystem.HLStateContainer
 import dev.healthlog.android.designsystem.localizedString
+import dev.healthlog.android.designsystem.rememberPageStore
 import dev.healthlog.android.models.ModuleKey
 import dev.healthlog.android.models.SymptomDefinition
 import dev.healthlog.android.models.illness.IllnessEpisodeDTO
@@ -29,7 +29,7 @@ import kotlinx.coroutines.CancellationException
 /** "Note a symptom" from outside of an episode: the same page, without one it was opened from. */
 @Composable
 fun SymptomQuickEntryPage(container: AppContainer, onBack: () -> Unit) {
-    var state by remember { mutableStateOf<SymptomQuickEntryState>(SymptomQuickEntryState.Loading) }
+    var state by rememberPageStore("symptoms.quick") { mutableStateOf<SymptomQuickEntryState>(SymptomQuickEntryState.Loading) }
 
     suspend fun load() {
         try {
@@ -44,7 +44,8 @@ fun SymptomQuickEntryPage(container: AppContainer, onBack: () -> Unit) {
         }
     }
 
-    LaunchedEffect(Unit) { load() }
+    // Also runs on the way back from another tab. A form that stands there half filled is not asked for again.
+    LaunchedEffect(Unit) { if (state !is SymptomQuickEntryState.Ready) load() }
     when (val now = state) {
         is SymptomQuickEntryState.Ready -> SymptomEventSheet(
             mode = SymptomEventSheet.Mode.Create(now.definitions), episode = null, episodes = now.episodes,

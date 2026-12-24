@@ -2,6 +2,7 @@ package dev.healthlog.android.screens.aboutme
 
 import dev.healthlog.android.screens.HealthRecordCapture
 import dev.healthlog.android.screens.HealthRecordWorld
+import dev.healthlog.android.screens.scrollToText
 import dev.healthlog.android.screens.show
 import dev.healthlog.android.screens.tap
 import dev.healthlog.android.screens.waitFor
@@ -32,6 +33,19 @@ class AboutMeCapture(variant: CaptureVariant) : HealthRecordCapture(variant) {
         page("about-me-end", route) { world ->
             waitFor { world.container.diabetesStore.hasDiabetes == true }
             show("aboutMe.diabetesToggle")
+        }
+    }
+
+    @Test
+    fun lifeCircumstancesRow() {
+        page("about-me-life", route) { show("aboutMe.row.lifeCircumstances") }
+    }
+
+    @Test
+    fun insurer() {
+        page("about-me-insurer", route) { world ->
+            waitFor { world.container.settingsStore.profile != null }
+            scrollToText("Musterkasse")
         }
     }
 

@@ -4,7 +4,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
@@ -22,6 +21,7 @@ import dev.healthlog.android.designsystem.LocalNavigationPath
 import dev.healthlog.android.designsystem.PushedPage
 import dev.healthlog.android.designsystem.instantDate
 import dev.healthlog.android.designsystem.localizedString
+import dev.healthlog.android.designsystem.rememberPageStore
 import dev.healthlog.android.designsystem.pop
 import dev.healthlog.android.medicalsources.MedicalSourceTopic
 import dev.healthlog.android.models.HLUnitPreference
@@ -162,7 +162,7 @@ private fun HistoryCard(allergies: () -> Unit, familyHistory: () -> Unit) = HLCa
 /** Whether the tighter bands for glucose are on. */
 @Composable
 private fun GlucoseTargetsCard(diabetes: DiabetesStore) = HLCard(localizedString("settings.diabetes.title")) {
-    var inFlight by remember { mutableStateOf(false) }
+    var inFlight by rememberPageStore("aboutMe.diabetesInFlight") { mutableStateOf(false) }
     val enabled = diabetes.hasDiabetes ?: false
     HLSettingsToggleRow(
         localizedString("settings.diabetes.toggle_label"), description = localizedString("settings.diabetes.toggle_caption"), isOn = enabled,

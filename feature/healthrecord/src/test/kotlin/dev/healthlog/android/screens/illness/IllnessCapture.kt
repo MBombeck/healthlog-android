@@ -1,8 +1,11 @@
 package dev.healthlog.android.screens.illness
 
+import dev.healthlog.android.designsystem.PushedPage
+import dev.healthlog.android.designsystem.pop
 import dev.healthlog.android.screens.HealthRecordCapture
 import dev.healthlog.android.screens.HealthRecordWorld
 import dev.healthlog.android.screens.press
+import dev.healthlog.android.screens.push
 import dev.healthlog.android.screens.scrollToText
 import dev.healthlog.android.screens.show
 import dev.healthlog.android.screens.tap
@@ -102,6 +105,23 @@ class IllnessCapture(variant: CaptureVariant) : HealthRecordCapture(variant) {
             tap("symptoms.chip.coughing")
         }
     }
+
+    /** The same page from the home page, without an episode. */
+    private fun quickEntry(name: String, world: HealthRecordWorld, tag: String) {
+        page(name, route, world) {
+            push(world, PushedPage { SymptomQuickEntryPage(world.container, onBack = { world.container.appRouter.morePath.pop() }) })
+            waitForTag(tag)
+        }
+    }
+
+    @Test
+    fun quickEntry() = quickEntry("symptom-quick", HealthRecordWorld(), "symptoms.edit.symptom")
+
+    @Test
+    fun quickEntryWithoutSymptoms() = quickEntry("symptom-quick-none", HealthRecordWorld(HealthRecordWorld.Mode.empty), "symptoms.quick.none")
+
+    @Test
+    fun quickEntryOff() = quickEntry("symptom-quick-off", HealthRecordWorld(HealthRecordWorld.Mode.off), "symptoms.quick.disabled")
 
     @Test
     fun symptomEdit() {

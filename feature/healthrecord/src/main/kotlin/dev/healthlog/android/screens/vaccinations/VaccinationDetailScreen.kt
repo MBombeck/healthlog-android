@@ -27,6 +27,7 @@ import dev.healthlog.android.designsystem.HLTabHeaderActions
 import dev.healthlog.android.designsystem.HLTextRole
 import dev.healthlog.android.designsystem.HlDeleteConfirmation
 import dev.healthlog.android.designsystem.HlStateFreeArea
+import dev.healthlog.android.designsystem.LocalDismiss
 import dev.healthlog.android.designsystem.Sheet
 import dev.healthlog.android.designsystem.Text
 import dev.healthlog.android.designsystem.localizedString
@@ -46,7 +47,7 @@ fun VaccinationDetailScreen(store: VaccinationsStore, doseID: String, permission
             onBack,
             Modifier.testTag("vaccinations.detail"),
             title = dose?.let(VaccinationsPresentation::title) ?: localizedString("vaccinations.title"),
-            actions = actions(dose, permissions, store, edit = { showEdit = true }, deleted = onBack),
+            actions = actions(dose, permissions, store, edit = { showEdit = true }, deleted = LocalDismiss.current),
         ) {
             HLPage {
                 if (dose != null) {

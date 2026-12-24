@@ -41,6 +41,7 @@ import dev.healthlog.android.designsystem.HLTimeFormat
 import dev.healthlog.android.designsystem.HlDeleteConfirmation
 import dev.healthlog.android.designsystem.HlStateFreeArea
 import dev.healthlog.android.designsystem.Image
+import dev.healthlog.android.designsystem.LocalDismiss
 import dev.healthlog.android.designsystem.Menu
 import dev.healthlog.android.designsystem.Sheet
 import dev.healthlog.android.designsystem.Text
@@ -114,7 +115,7 @@ fun SeizureEventDetailScreen(store: SeizuresStore, eventID: String, onBack: () -
             onBack,
             Modifier.testTag("seizures.detail"),
             title = event?.let { SeizurePresentation.typeName(of = it, `in` = store.diary) } ?: localizedString("seizures.detail.title"),
-            actions = pageActions(event, store, edit = { showEdit = true }, deleted = onBack),
+            actions = pageActions(event, store, edit = { showEdit = true }, deleted = LocalDismiss.current),
         ) {
             HLPage {
                 when (phase) {

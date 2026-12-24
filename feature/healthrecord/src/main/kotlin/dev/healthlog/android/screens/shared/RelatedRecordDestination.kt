@@ -5,7 +5,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
@@ -18,6 +18,7 @@ import dev.healthlog.android.designsystem.HLPage
 import dev.healthlog.android.designsystem.HlStateFreeArea
 import dev.healthlog.android.designsystem.ProgressView
 import dev.healthlog.android.designsystem.localizedString
+import dev.healthlog.android.designsystem.rememberPageStore
 import dev.healthlog.android.models.ModuleKey
 import dev.healthlog.android.models.RelatedLink
 import dev.healthlog.android.models.illness.IllnessEpisodeDTO
@@ -67,11 +68,12 @@ object RelatedRecordResolver {
 /** The record behind a row of "related". The link has no more than its id, so it is read first. */
 @Composable
 fun RelatedRecordDestination(link: RelatedLink, container: AppContainer, routes: HealthRecordRoutes, onBack: () -> Unit) {
-    var phase by remember { mutableStateOf<RelatedRecordPhase>(RelatedRecordPhase.Loading) }
-    var attempt by remember { mutableIntStateOf(0) }
+    // Both stay while another page lies over this one: an episode that was found is not looked for again, which without a network would lose it.
+    var phase by rememberPageStore("related.phase") { mutableStateOf<RelatedRecordPhase>(RelatedRecordPhase.Loading) }
+    var attempt by rememberSaveable { mutableIntStateOf(0) }
     LaunchedEffect(attempt) {
         if (phase is RelatedRecordPhase.Episode) return@LaunchedEffect
-        phase = RelatedRecordPhase.Loading
+        if (attempt > 0) phase = RelatedRecordPhase.Loading
         phase = try {
             RelatedRecordResolver.resolve(link, `in` = container)
         } catch (cancellation: CancellationException) {

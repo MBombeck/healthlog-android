@@ -8,7 +8,6 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
@@ -30,10 +29,12 @@ import dev.healthlog.android.designsystem.HLSpace
 import dev.healthlog.android.designsystem.HlConfirmBar
 import dev.healthlog.android.designsystem.HlDiscardGuard
 import dev.healthlog.android.designsystem.LabeledContent
+import dev.healthlog.android.designsystem.LocalDismiss
 import dev.healthlog.android.designsystem.Section
 import dev.healthlog.android.designsystem.Text
 import dev.healthlog.android.designsystem.TextField
 import dev.healthlog.android.designsystem.localizedString
+import dev.healthlog.android.designsystem.rememberPageStore
 import dev.healthlog.android.models.SymptomDefinition
 import dev.healthlog.android.models.SymptomEpisodeLink
 import dev.healthlog.android.models.SymptomEvent
@@ -269,9 +270,12 @@ fun SymptomEventSheet(
     onBack: () -> Unit,
     onDone: suspend () -> Unit,
 ) {
-    val state = remember { SymptomEventSheetState(mode, episode, episodes, repository, onDone) }
+    // As long as the page: what was picked and typed stays while another tab is in front, and so does a save that is running.
+    val state = rememberPageStore("symptoms.event") { SymptomEventSheetState(mode, episode, episodes, repository, onDone) }
+    // The entry may be gone after the page is. What came in its place stays then.
+    val dismiss = LocalDismiss.current
     LaunchedEffect(Unit) { state.loadLastIntensities() }
-    BackHandler(enabled = state.holdsBack) { state.goBack(onBack) }
+    BackHandler(enabled = state.holdsBack) { state.goBack(dismiss) }
     HLNavigationPage(
         onBack,
         title = when (mode) {
@@ -279,13 +283,13 @@ fun SymptomEventSheet(
             is SymptomEventSheet.Mode.Edit -> SymptomEventFormat.label(mode.label)
         },
         close = if (state.holdsBack) {
-            HLPageClose(HLControlWord.cancel.text, "symptoms.edit.back", isEnabled = !state.isWorking) { state.goBack(onBack) }
+            HLPageClose(HLControlWord.cancel.text, "symptoms.edit.back", isEnabled = !state.isWorking) { state.goBack(dismiss) }
         } else {
             null
         },
         trailing = { HlConfirmBar(SymptomEventSheet.confirmAction(isEnabled = state.canSave) { state.save() }, identifier = SymptomEventSheet.saveIdentifier) },
-    ) { Form(state, mode, onBack) }
-    HlDiscardGuard(state.isDirty, state.showDiscardConfirm, { state.showDiscardConfirm = false }, isSaving = state.isWorking, onDiscard = onBack)
+    ) { Form(state, mode, dismiss) }
+    HlDiscardGuard(state.isDirty, state.showDiscardConfirm, { state.showDiscardConfirm = false }, isSaving = state.isWorking, onDiscard = dismiss)
 }
 
 @Composable

@@ -34,6 +34,7 @@ import dev.healthlog.android.designsystem.HLTabHeaderActions
 import dev.healthlog.android.designsystem.HLTextRole
 import dev.healthlog.android.designsystem.HlDeleteConfirmation
 import dev.healthlog.android.designsystem.Label
+import dev.healthlog.android.designsystem.LocalDismiss
 import dev.healthlog.android.designsystem.LocalDynamicTypeSize
 import dev.healthlog.android.designsystem.LocalNavigationPath
 import dev.healthlog.android.designsystem.Sheet
@@ -82,6 +83,7 @@ fun IllnessEpisodeDetailScreen(container: AppContainer, store: IllnessStore, epi
     val state = rememberPageStore("illness.episode") { IllnessEpisodeDetailScreenState(episode, store) }
     val current = state.current
     val units = container.settingsStore.unitPreferences
+    val dismiss = LocalDismiss.current
     var showEdit by rememberSaveable { mutableStateOf(false) }
     var showLogDay by rememberSaveable { mutableStateOf(false) }
     var showResolveConfirm by rememberSaveable { mutableStateOf(false) }
@@ -98,7 +100,7 @@ fun IllnessEpisodeDetailScreen(container: AppContainer, store: IllnessStore, epi
                 current, edit = { showEdit = true }, resolve = { showResolveConfirm = true },
                 delete = {
                     store.deleteEpisode(state.current, undoMessage = localized("illness.delete.undo"))
-                    onBack()
+                    dismiss()
                 },
             ),
         ) {

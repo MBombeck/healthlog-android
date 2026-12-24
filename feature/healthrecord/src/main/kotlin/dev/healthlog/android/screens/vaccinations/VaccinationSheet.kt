@@ -254,15 +254,14 @@ private fun VaccinationSheetState.DoseSection() = Section {
         HLFormPicker(
             localizedString("vaccinations.form.practitioner"), draft.practitionerId, { draft = draft.copy(practitionerId = it) },
             listOf<String?>(null) + people.map { it.id }, Modifier.testTag("vaccinations.field.practitioner"),
-        ) { id -> people.firstOrNull { it.id == id }?.let(::practitionerLabel) ?: localizedString("vaccinations.form.siteNone") }
+            detail = { id -> people.firstOrNull { it.id == id }?.let(::practitionerLabel)?.second },
+        ) { id -> people.firstOrNull { it.id == id }?.let { practitionerLabel(it)?.first ?: "" } ?: localizedString("vaccinations.form.siteNone") }
     }
 }
 
-/** The doctor, then the practice. iOS puts the practice on a second line of the menu. */
-private fun practitionerLabel(person: Vaccination.Practitioner): String {
-    val (title, detail) = VaccinationsPresentation.practitionerLines(name = person.name, practice = person.practice) ?: return ""
-    return listOfNotNull(title, detail).joinToString(", ")
-}
+/** The doctor, and the practice as the menu's second line: the words the page of a dose shows. The closed row has room for the first. */
+private fun practitionerLabel(person: Vaccination.Practitioner): Pair<String, String?>? =
+    VaccinationsPresentation.practitionerLines(name = person.name, practice = person.practice)
 
 @Composable
 private fun numberOrNone(number: Int?): String =

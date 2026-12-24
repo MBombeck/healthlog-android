@@ -7,8 +7,10 @@ import dev.healthlog.android.screens.show
 import dev.healthlog.android.screens.tap
 import dev.healthlog.android.screens.waitFor
 import dev.healthlog.android.screens.waitForTag
+import dev.healthlog.android.screens.waitForText
 import dev.healthlog.android.stores.MoreRoute
 import dev.healthlog.android.testing.capture.CaptureVariant
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /** The doses, one dose and the form. */
@@ -49,12 +51,33 @@ class VaccinationsCapture(variant: CaptureVariant) : HealthRecordCapture(variant
 
     @Test
     fun doseEdit() {
-        page("vaccination-edit", route) {
+        val screen = page("vaccination-edit", route) {
             tap("vaccinations.list.row")
             press("vaccinations.detail.menu")
             press("vaccinations.detail.edit")
             // The dose says where it was given, so the rest stands open.
             show("vaccinations.field.site")
+        }
+        assertTrue("the closed row names the doctor and leaves the practice to the menu", screen.texts.none { "Dr. Beispiel, " in it.text })
+    }
+
+    @Test
+    fun doctorMenu() {
+        page("vaccination-doctors", route) {
+            tap("vaccinations.list.row")
+            press("vaccinations.detail.menu")
+            press("vaccinations.detail.edit")
+            tap("vaccinations.field.practitioner")
+        }
+    }
+
+    @Test
+    fun vaccines() {
+        page("vaccination-vaccines", route) {
+            waitForTag("vaccinations.list.row")
+            press("vaccinations.toolbar.add")
+            tap("vaccinations.field.vaccine")
+            waitForText("Reiseimpfung")
         }
     }
 }

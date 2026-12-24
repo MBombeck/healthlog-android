@@ -31,7 +31,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.asCoroutineDispatcher
 import kotlinx.coroutines.runBlocking
-import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.setMain
 import kotlinx.coroutines.withContext
 import org.junit.After
@@ -61,7 +60,7 @@ class SetupLogoutClearTest {
 
     @After
     fun releaseMain() {
-        Dispatchers.resetMain()
+        letGoOfMain()
         main.close()
     }
 

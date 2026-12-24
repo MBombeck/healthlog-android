@@ -2,6 +2,7 @@ package dev.healthlog.android
 
 import dev.healthlog.android.repositories.MedicationsRepository
 import dev.healthlog.android.repositories.OutboxKind
+import dev.healthlog.android.stores.letGoOfMain
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.InMemoryUserDefaults
 import dev.healthlog.android.util.iso8601
@@ -21,7 +22,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.asCoroutineDispatcher
 import kotlinx.coroutines.runBlocking
-import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.setMain
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
@@ -68,7 +68,7 @@ abstract class ReplayTest {
     fun finishReplay() {
         HLClock.release()
         Locale.setDefault(language)
-        Dispatchers.resetMain()
+        letGoOfMain()
         main.close()
     }
 
@@ -88,7 +88,7 @@ abstract class ReplayTest {
         signedIn: Boolean = true,
         without: Map<String, String> = emptyMap(),
         bySlot: Boolean = false,
-        looksAt: String? = null,
+        looksAt: (() -> String)? = null,
         said: (List<String>) -> List<String> = { it },
         folder: String = "requests",
         run: suspend (World, List<JsonObject>) -> Unit,
@@ -101,7 +101,7 @@ abstract class ReplayTest {
         val left = exchanges.toMutableList()
         fun looks(request: RecordedRequest) = looksAt != null && request.method == "GET" && request.url.queryParameter("limit") == "200"
         server.answer = answer@{ request ->
-            if (looks(request)) return@answer Answer.data("""{"events":$looksAt,"meta":{}}""")
+            if (looks(request)) return@answer Answer.data("""{"events":${looksAt?.invoke()},"meta":{}}""")
             // The world of iOS answers by the address. The same one twice is answered in order.
             val match = synchronized(left) { left.firstOrNull { address(it) == address(request) }?.also { left.remove(it) } }
             if (match == null) {

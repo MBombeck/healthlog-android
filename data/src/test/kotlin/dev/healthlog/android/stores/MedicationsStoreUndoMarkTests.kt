@@ -21,7 +21,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.asCoroutineDispatcher
 import kotlinx.coroutines.runBlocking
-import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.setMain
 import kotlinx.coroutines.withContext
 import org.junit.After
@@ -65,6 +64,7 @@ class MedicationsStoreUndoMarkTests {
                 request.method == "GET" && request.url.queryParameter("scope") == "today" -> Answer.data(
                     """[{"id":"intake-1","medicationId":"med-1","scheduledAt":"2026-12-23T07:00:00.000Z","status":"${if (taken) "taken" else "pending"}"}]""",
                 )
+                request.method == "GET" && path == "/api/medications/med-1/intake" -> Answer.data("""{"events":[${if (taken) TAKEN else ""}],"meta":{}}""")
                 request.method == "GET" -> Answer.data("[]")
                 !reachable -> Answer(503)
                 request.method == "DELETE" -> Answer.data("null").also { taken = false }
@@ -80,7 +80,7 @@ class MedicationsStoreUndoMarkTests {
     @After
     fun release() {
         HLClock.release()
-        Dispatchers.resetMain()
+        letGoOfMain()
         main.close()
     }
 
@@ -161,6 +161,13 @@ class MedicationsStoreUndoMarkTests {
         val early = scheduled.minusSeconds(600)
         assertEquals(listOf(early, early), listOf(current, older).map { MedicationTakeInstant.takenAt(slot = scheduled, now = early, defaults = it) })
         val row = MedicationIntake(id = "intake-1", medicationId = "med-1", scheduledAt = scheduled, takenAt = null, status = IntakeStatus.taken)
-        assertEquals("only an open dose has a slot to go to", now, MedicationsStore.quickMarkTakenAt(row, IntakeStatus.taken, now, older))
+        assertEquals("a dose goes by its slot whatever the row said", scheduled, MedicationsStore.quickMarkTakenAt(row, IntakeStatus.taken, now, older))
+        assertEquals("a skip has no time of its own", now, MedicationsStore.quickMarkTakenAt(row, IntakeStatus.skipped, now, older))
+    }
+
+    private companion object {
+        /** The row of the dose in the history. */
+        const val TAKEN =
+            """{"id":"intake-1","medicationId":"med-1","scheduledFor":"2026-12-23T07:00:00.000Z","takenAt":"2026-12-23T07:00:00.000Z","skipped":false,"syncVersion":2}"""
     }
 }

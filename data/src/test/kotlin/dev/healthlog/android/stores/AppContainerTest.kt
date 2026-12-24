@@ -46,7 +46,6 @@ import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.asCoroutineDispatcher
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.runBlocking
-import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.setMain
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
@@ -104,7 +103,7 @@ class AppContainerTest {
 
     @After
     fun releaseMain() {
-        Dispatchers.resetMain()
+        letGoOfMain()
         main.close()
     }
 

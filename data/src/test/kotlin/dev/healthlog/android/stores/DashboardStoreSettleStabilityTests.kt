@@ -15,7 +15,6 @@ import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.asCoroutineDispatcher
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.runBlocking
-import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.setMain
 import kotlinx.coroutines.withContext
 import org.junit.After
@@ -57,7 +56,7 @@ class DashboardStoreSettleStabilityTests {
     fun releaseMain() {
         // The look that is still to come belongs to this test.
         onMain { store.clearOnLogout() }
-        Dispatchers.resetMain()
+        letGoOfMain()
         main.close()
     }
 

@@ -179,7 +179,7 @@ class StoreReplayTest : ReplayTest() {
             if (line.startsWith("after|")) isAfterTheSkip = line.startsWith("after|skipped") || line.startsWith("after|taken without a row")
             when {
                 !isAfterTheSkip -> line
-                line.startsWith("  dose|intake-3|") -> "  dose|intake-3|med-2|skipped|2026-12-23T11:00:00Z|-"
+                line.startsWith("  dose|intake-3|") -> "  dose|intake-3|med-2|skipped|${at(12)}|-"
                 line == "  today|4|2|2|med-1,med-3" -> "  today|4|1|2|med-1,med-3"
                 line == "  today|4|3|1|med-1" -> "  today|4|2|1|med-1"
                 else -> line
@@ -223,7 +223,7 @@ class StoreReplayTest : ReplayTest() {
 
     @Test
     fun `doses and medications corrected afterwards`() = flow(
-        "store.corrections", looksAt = """[{"id":"intake-1","scheduledFor":"2026-12-23T07:00:00.000Z","takenAt":"2026-12-23T08:00:00.000Z","skipped":false}]""",
+        "store.corrections", looksAt = { """[{"id":"intake-1","scheduledFor":"${at(8)}","takenAt":"${at(9)}","skipped":false}]""" },
     ) { w, _ ->
         val (store, _) = makeStore(w)
         store.load()

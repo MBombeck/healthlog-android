@@ -34,7 +34,6 @@ import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.asCoroutineDispatcher
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.runBlocking
-import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.setMain
 import kotlinx.coroutines.withContext
 import org.junit.After
@@ -67,7 +66,7 @@ class WellbeingLogoutTest {
     fun releaseMain() {
         QuestionnaireWordingCatalog.forget()
         UserDefaults.standard.removeObject(forKey = KnownServerVersion.capabilitiesDefaultsKey)
-        Dispatchers.resetMain()
+        letGoOfMain()
         main.close()
     }
 

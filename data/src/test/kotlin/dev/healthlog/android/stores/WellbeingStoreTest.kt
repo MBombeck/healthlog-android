@@ -25,7 +25,6 @@ import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.asCoroutineDispatcher
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.runBlocking
-import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.setMain
 import kotlinx.coroutines.withContext
 import org.junit.After
@@ -58,7 +57,7 @@ abstract class WellbeingStoreTest {
     fun releaseMain() {
         HLClock.release()
         LocaleFormats.current = formats
-        Dispatchers.resetMain()
+        letGoOfMain()
         main.close()
     }
 

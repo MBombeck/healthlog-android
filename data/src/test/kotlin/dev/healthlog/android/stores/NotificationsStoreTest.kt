@@ -17,7 +17,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.asCoroutineDispatcher
 import kotlinx.coroutines.runBlocking
-import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.setMain
 import kotlinx.coroutines.withContext
 import mockwebserver3.RecordedRequest
@@ -55,7 +54,7 @@ class NotificationsStoreTest {
 
     @After
     fun stop() {
-        Dispatchers.resetMain()
+        letGoOfMain()
         main.close()
     }
 

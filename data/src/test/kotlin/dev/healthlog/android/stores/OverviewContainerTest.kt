@@ -26,7 +26,6 @@ import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
-import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.setMain
 import kotlinx.coroutines.withContext
 import mockwebserver3.RecordedRequest
@@ -77,7 +76,7 @@ class OverviewContainerTest {
     fun releaseMain() {
         held?.countDown()
         UserDefaults.standard = phone
-        Dispatchers.resetMain()
+        letGoOfMain()
         main.close()
     }
 

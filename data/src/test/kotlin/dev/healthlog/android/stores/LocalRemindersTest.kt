@@ -38,7 +38,6 @@ import kotlinx.coroutines.asCoroutineDispatcher
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
-import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.setMain
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeout
@@ -139,7 +138,7 @@ class LocalRemindersTest {
 
     @After
     fun stop() {
-        Dispatchers.resetMain()
+        letGoOfMain()
         main.close()
     }
 

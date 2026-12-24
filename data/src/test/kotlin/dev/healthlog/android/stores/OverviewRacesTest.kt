@@ -16,7 +16,6 @@ import kotlinx.coroutines.asCoroutineDispatcher
 import kotlinx.coroutines.async
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.runBlocking
-import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.setMain
 import kotlinx.coroutines.withContext
 import org.junit.After
@@ -48,7 +47,7 @@ class OverviewRacesTest {
     @After
     fun releaseMain() {
         held.countDown()
-        Dispatchers.resetMain()
+        letGoOfMain()
         main.close()
     }
 

@@ -173,7 +173,7 @@ class RequestReplayTest : ReplayTest() {
     }
 
     @Test
-    fun `a dose corrected`() = flow("intake.correct", looksAt = """[{"id":"intake-1","scheduledFor":"$slot","takenAt":"$slot","skipped":false}]""") { w, _ ->
+    fun `a dose corrected`() = flow("intake.correct", looksAt = { """[{"id":"intake-1","scheduledFor":"$slot","takenAt":"$slot","skipped":false}]""" }) { w, _ ->
         val repo = repository(w)
         repo.remember("intake-1", SeenIntake(slot))
         // The page shows what the last answer said.

@@ -17,6 +17,11 @@ object LabsRefusal {
     /** A reading for a marker without a unit that already holds numbers: first the unit of the marker, then the reading. */
     const val unitUnset = "labs.unit.unset"
 
+    /** Further units need a unit of the marker to point into. */
+    const val unitsMarkerUnitUnset = "biomarkers.units.marker_unit_unset"
+    const val unitsSameAsMarker = "biomarkers.units.same_as_marker_unit"
+    const val unitsDuplicate = "biomarkers.units.duplicate"
+
     /** Null for anything else; the caller then keeps its general text. */
     fun sentence(error: Throwable): String? = when (error) {
         is HLError.RefusedWithReason -> when (error.code) {
@@ -45,6 +50,7 @@ object LabsRefusal {
     /** What helps is the unit of the marker. */
     fun isMarkerUnitUnset(error: Throwable): Boolean = (error as? HLError.Server)?.code == unitUnset
 
+    // omitted: unitsSentence: names a unit as LabUnit writes it, with the form that keeps further units
     // omitted: markerNeedingUnit: the marker of the reading, with the form that enters one
     /** The marker another one was merged into. */
     fun mergedTarget(of: Throwable): String? = (of as? HLError.RefusedWithReason)?.takeIf { it.code == markerNotFound }?.reason

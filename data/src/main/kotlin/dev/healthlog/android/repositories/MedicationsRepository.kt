@@ -64,6 +64,9 @@ class MedicationsRepository(
     /** The read of it that is on its way. */
     internal var listLayoutInFlight: Deferred<MedicationListLayout>? = null
 
+    /** When [refreshReminderThresholds] last asked. */
+    internal var reminderThresholdsAskedAt: Instant? = null
+
     private suspend fun invalidateAfterIntakeReplay() {
         swr?.invalidate(MutationKind.MedicationIntakeChange.affectedKeys)
     }

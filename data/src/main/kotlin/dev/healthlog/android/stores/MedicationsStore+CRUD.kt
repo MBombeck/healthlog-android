@@ -228,7 +228,7 @@ internal suspend fun MedicationsStore.markSynthesizedPlaceholderReturningReceipt
     val parsed = MedicationsStore.parseSynthesizedPlaceholderID(intakeId) ?: return SynthesizedMarkReceipt(WriteOutcome.Success)
     // The first tap does the work.
     if (!beginMark(intakeId)) return SynthesizedMarkReceipt(WriteOutcome.Success)
-    val resolvedTakenAt = if (status == IntakeStatus.taken) minOf(parsed.scheduledAt, now) else null
+    val resolvedTakenAt = if (status == IntakeStatus.taken) takeInstant(slot = parsed.scheduledAt, now = now) else null
     val operationID = UUID.randomUUID()
     val idempotencyKey = IdempotencyKey()
     try {

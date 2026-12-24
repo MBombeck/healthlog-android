@@ -172,6 +172,8 @@ enum class ServerMeasurementType(override val rawValue: String) : RawRepresentab
     runningGroundContactTime("RUNNING_GROUND_CONTACT_TIME"),
     cyclingDistance("CYCLING_DISTANCE"),
     rowingDistance("ROWING_DISTANCE"),
+    wheelchairPushes("WHEELCHAIR_PUSHES"),
+    wheelchairDistance("WHEELCHAIR_DISTANCE"),
     rowingSpeed("ROWING_SPEED"),
     physicalEffort("PHYSICAL_EFFORT"),
     workoutEffortScore("WORKOUT_EFFORT_SCORE"),
@@ -299,6 +301,8 @@ enum class ServerMeasurementType(override val rawValue: String) : RawRepresentab
             runningGroundContactTime -> MetricKind.runningGroundContactTime
             cyclingDistance -> MetricKind.cyclingDistance
             rowingDistance -> MetricKind.rowingDistance
+            wheelchairPushes -> MetricKind.wheelchairPushes
+            wheelchairDistance -> MetricKind.wheelchairDistance
             rowingSpeed -> MetricKind.rowingSpeed
             physicalEffort -> MetricKind.physicalEffort
             workoutEffortScore -> MetricKind.workoutEffortScore

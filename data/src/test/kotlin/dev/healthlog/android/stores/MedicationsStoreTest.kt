@@ -129,9 +129,10 @@ class MedicationsStoreTest {
         store.load()
         store.markIntakeQuickUndoable("intake-1", IntakeStatus.taken, now)
         assertNotNull(undo.current)
-        write = { row(taken = false) }
+        write = { Answer.data("null") }
         undo.performUndo()
         assertNull(undo.current)
+        assertEquals(listOf("POST", "DELETE"), server.requests.map { it.method }.filter { it != "GET" })
         assertEquals(listOf(IntakeStatus.pending), store.todayIntakes.map { it.status })
     }
 }

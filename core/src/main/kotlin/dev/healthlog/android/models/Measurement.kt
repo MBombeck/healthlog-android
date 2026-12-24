@@ -141,6 +141,8 @@ enum class MetricKind(override val rawValue: String) : RawRepresentable {
     cyclingDistance("cyclingDistance"),
     rowingDistance("rowingDistance"),
     rowingSpeed("rowingSpeed"),
+    wheelchairPushes("wheelchairPushes"),
+    wheelchairDistance("wheelchairDistance"),
     physicalEffort("physicalEffort"),
     workoutEffortScore("workoutEffortScore"),
     estimatedWorkoutEffortScore("estimatedWorkoutEffortScore"),
@@ -201,12 +203,12 @@ enum class MetricKind(override val rawValue: String) : RawRepresentable {
             lowHeartRateEvent, walkingSteadinessEvent, breathingDisturbanceEvent, audioExposureEvent, mood, bodyBattery,
             stressLevel, trainingReadiness, acuteTrainingLoad, stateOfMindValence, workoutEffortScore,
             estimatedWorkoutEffortScore, hypertensionEvent, lowCardioFitnessEvent, bleedingAfterMenopause, menopausalState,
-            nerveResponseScore, sleepQualitySelf, unknown,
+            nerveResponseScore, sleepQualitySelf, wheelchairPushes, unknown,
             -> ""
             hrv, hrvRMSSD, runningGroundContactTime -> "ms"
             vo2Max -> "mL/kg·min"
             walkingSpeed, pulseWaveVelocity, stairAscentSpeed, stairDescentSpeed, runningSpeed, rowingSpeed -> "m/s"
-            walkingStepLength, distanceWalkingRunning, sixMinuteWalk, runningStrideLength, cyclingDistance, rowingDistance -> "m"
+            walkingStepLength, distanceWalkingRunning, sixMinuteWalk, runningStrideLength, cyclingDistance, rowingDistance, wheelchairDistance -> "m"
             bmi -> "kg/m²"
             respiratoryRate -> "br/min"
             audioExposureEnvironment, audioExposureHeadphone -> "dBA"

@@ -467,6 +467,9 @@ class APIClient(
         if (response.statusCode == 409 && reportsIdempotentReplayInFlight(response)) throw HLError.IdempotencyReplayInFlight
         val envelope = envelope(data)
         val meta = envelope?.meta
+        if (response.statusCode == 409 && isBatchConflictInFlight(response, code = meta?.errorCode ?: envelope?.errorCode)) {
+            throw HLError.IdempotencyReplayInFlight
+        }
         noteMfaEnrollmentRefusal(response.statusCode, errorCode = meta?.errorCode, url = response.url)
         val module = if (response.statusCode == 403) disabledModule(errorCode = meta?.errorCode, module = meta?.module) else null
         if (module != null) {
@@ -627,12 +630,19 @@ class APIClient(
         internal fun reportsIdempotentReplayInFlight(response: HTTPURLResponse): Boolean =
             response.value(forHTTPHeaderField = idempotentReplayHeader)?.trimmingWhitespacesAndNewlines()?.lowercase() == "false"
 
-        /** Swift: `HLError.refusalCode`. A `410` whose reason says that the person deleted the entry carries it in the code. */
+        /** On the batch of readings the same also comes as a bare conflict without the header. Only one marked as a replay keeps its own meaning. */
+        internal fun isBatchConflictInFlight(response: HTTPURLResponse, code: String?): Boolean {
+            // `MeasurementBatchInvalid.routeSuffix`, a file of the sync.
+            if (response.url?.path?.endsWith("/api/measurements/batch") != true || code != null && code != "http.conflict") return false
+            return response.value(forHTTPHeaderField = idempotentReplayHeader)?.trimmingWhitespacesAndNewlines()?.lowercase() != "true"
+        }
+
+        /** Swift: `HLError.refusalCode`. A `410` whose reason says that the entry is settled for good carries it in the code. */
         internal fun refusalCode(status: Int, meta: APIEnvelopeMeta?, fallback: String?): String? {
             val code = meta?.errorCode ?: fallback
-            if (status != 410 || meta?.reason != HLError.deletedInHealthLogReason) return code
-            if (code != null && code.endsWith(".${HLError.deletedInHealthLogReason}")) return code
-            return HLError.deletedInHealthLogReason
+            val reason = meta?.reason
+            if (status != 410 || reason != HLError.deletedInHealthLogReason && reason != HLError.excludedFromSyncReason) return code
+            return if (code != null && (code == reason || code.endsWith(".$reason"))) code else reason
         }
     }
 }
@@ -641,4 +651,4 @@ class APIClient(
 // omitted: streamLines, streamingSession: the chat of the coach, which comes with its own package
 // omitted: uploadFile: comes with documents
 // omitted: disableCookies, purgeStoredCookies: OkHttp keeps no cookies unless told to, and no earlier version did
-// omitted: deletedInHealthLogReason, isDeletedInHealthLog: with the other properties in HLError.kt
+// omitted: deletedInHealthLogReason, isDeletedInHealthLog, excludedFromSyncReason, isExcludedFromSync, isFinalSyncRefusal: with the other properties in HLError.kt

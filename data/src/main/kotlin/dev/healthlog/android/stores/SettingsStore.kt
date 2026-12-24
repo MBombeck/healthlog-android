@@ -19,6 +19,7 @@ import dev.healthlog.android.services.AuthenticatedSessionLeaseRegistry
 import dev.healthlog.android.util.AppLanguage
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.HLError
+import dev.healthlog.android.util.HLWeekStart
 import dev.healthlog.android.util.RawRepresentable
 import dev.healthlog.android.util.StoreEffectDiagnostics
 import dev.healthlog.android.util.UserDefaults
@@ -164,6 +165,7 @@ class SettingsStore(
             glucoseUnit = GlucoseUnit.resolvedServerValue(prefs.glucoseUnit)
             defaults.set(glucoseUnit.rawValue, forKey = Keys.glucoseUnit)
         }
+        HLWeekStart.record(weekStart = prefs.weekStart, weekStartDay = prefs.weekStartDay, defaults = defaults)
         if (zone(prefs.timezone) != null && prefs.timezone != accountTimeZoneIdentifier) {
             accountTimeZoneIdentifier = prefs.timezone
             onProfileTimeZoneChange?.invoke(resolvedProfileTimeZone)
@@ -184,6 +186,7 @@ class SettingsStore(
         defaults.removeObject(forKey = accountLanguageBackfillSettledKey)
         accountTimeZoneIdentifier = null
         onProfileTimeZoneChange?.invoke(resolvedProfileTimeZone)
+        HLWeekStart.forget(defaults = defaults)
     }
 
     private object Keys {

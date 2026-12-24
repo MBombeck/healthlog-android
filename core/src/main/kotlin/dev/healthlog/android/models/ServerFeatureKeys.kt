@@ -58,6 +58,12 @@ enum class ServerFeatureKey(override val rawValue: String) : RawRepresentable {
 
     /** A series of treatments may belong to several conditions. */
     treatmentSeriesConditions("care.treatment-series-conditions"),
+
+    /** The day curve of oxygen and variability. */
+    vitalIntraday("insights.vital-intraday"),
+
+    /** The order of the tiles is the saved one alone: nothing is pinned and nothing moves up. */
+    dashboardSavedTileOrder("dashboard.saved-tile-order"),
 }
 
 /** The keys of the last answer, as one text with a line for each. */

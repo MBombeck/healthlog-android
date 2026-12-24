@@ -1,7 +1,9 @@
 package dev.healthlog.android.repositories
 
 import dev.healthlog.android.cache.CacheKey
+import dev.healthlog.android.cache.MeasurementRecentLimits
 import dev.healthlog.android.cache.MeasurementSeriesWindows
+import dev.healthlog.android.cache.SWRCoordinator
 import dev.healthlog.android.models.Measurement
 import dev.healthlog.android.models.MeasurementAggregator
 import dev.healthlog.android.models.MeasurementAvailabilityDTO
@@ -17,7 +19,10 @@ import dev.healthlog.android.util.tryOrNull
 import kotlinx.coroutines.CancellationException
 
 suspend fun MeasurementsRepository.recent(limit: Int = 50): List<Measurement> =
-    swr?.fetchCachingFirst(CacheKey.MeasurementsRecent(limit)) { fetchRecentDirect(limit) } ?: fetchRecentDirect(limit)
+    listCache(limit)?.fetchCachingFirst(CacheKey.MeasurementsRecent(limit)) { fetchRecentDirect(limit) } ?: fetchRecentDirect(limit)
+
+/** Only a length a write clears again is stored, see [MeasurementRecentLimits]. */
+internal fun MeasurementsRepository.listCache(limit: Int): SWRCoordinator? = swr?.takeIf { MeasurementRecentLimits.isCached(limit) }
 
 private suspend fun MeasurementsRepository.fetchRecentDirect(limit: Int): List<Measurement> {
     val response = api.send(APIRequest.get<MeasurementListWireResponse>("/api/measurements", query = listOf("limit" to "$limit")))
@@ -50,7 +55,7 @@ internal suspend fun MeasurementsRepository.recentKindScoped(
     var cacheType = if (groupByDay) "$typeKey:day" else typeKey
     if (sourceEq != null) cacheType += ":src:${sourceEq.wire.rawValue}"
     val rows = try {
-        swr?.fetchCachingFirst(CacheKey.MeasurementsRecentKind(cacheType, limit), fetch = fetch) ?: fetch()
+        listCache(limit)?.fetchCachingFirst(CacheKey.MeasurementsRecentKind(cacheType, limit), fetch = fetch) ?: fetch()
     } catch (cancellation: CancellationException) {
         throw cancellation
     } catch (_: Exception) {

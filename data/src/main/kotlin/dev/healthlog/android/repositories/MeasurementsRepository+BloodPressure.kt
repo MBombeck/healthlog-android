@@ -1,6 +1,7 @@
 package dev.healthlog.android.repositories
 
 import dev.healthlog.android.cache.CacheKey
+import dev.healthlog.android.cache.MeasurementRecentLimits
 import dev.healthlog.android.models.Measurement
 import dev.healthlog.android.models.MeasurementAggregator
 import dev.healthlog.android.models.MeasurementListWireResponse
@@ -26,10 +27,10 @@ internal suspend fun MeasurementsRepository.recentBloodPressurePairScoped(limit:
             MeasurementAggregator.mergeBloodPressure(sys.await().measurements + dia.await().measurements)
         }
     }
-    var cacheType = "BLOOD_PRESSURE_PAIR"
+    var cacheType = MeasurementRecentLimits.bloodPressurePairType
     if (sourceEq != null) cacheType += ":src:${sourceEq.wire.rawValue}"
     val rows = try {
-        swr?.fetchCachingFirst(CacheKey.MeasurementsRecentKind(cacheType, limit), fetch = fetch) ?: fetch()
+        listCache(limit)?.fetchCachingFirst(CacheKey.MeasurementsRecentKind(cacheType, limit), fetch = fetch) ?: fetch()
     } catch (cancellation: CancellationException) {
         throw cancellation
     } catch (_: Exception) {

@@ -8,6 +8,8 @@ import dev.healthlog.android.models.Medication
 import dev.healthlog.android.stores.UnauthorizedHandlerRef
 import dev.healthlog.android.util.AppEnvironment
 import dev.healthlog.android.util.HLError
+import dev.healthlog.android.util.HTTPURLResponse
+import dev.healthlog.android.util.url
 import java.util.concurrent.atomic.AtomicInteger
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
@@ -187,6 +189,38 @@ class APIClientTest {
         server.answer = { Answer(200, "<html>hotel</html>") }
         assertTrue(failure { world.api.send(profile) } is HLError.Decoding)
         assertEquals(listOf(200, 403, 422), world.failureLog.snapshot().map { it.status })
+    }
+
+    /** From `MeasurementExcludedTests`. */
+    @Test
+    fun `an entry deleted or kept out of the sync is settled for good`() = runBlocking {
+        val world = World(server)
+        suspend fun refused(status: Int, meta: String): HLError {
+            server.answer = { Answer(status, """{"data":null,"error":"Gone","meta":{$meta}}""") }
+            return failure { world.api.send(profile) } as HLError
+        }
+        assertTrue(refused(410, """"errorCode":"measurement.excluded","reason":"excluded"""").isExcludedFromSync)
+        val byReason = refused(410, """"errorCode":"measurement.gone","reason":"excluded"""")
+        assertEquals(true to true, byReason.isExcludedFromSync to byReason.isFinalSyncRefusal)
+        val deleted = refused(410, """"reason":"deleted_in_healthlog"""")
+        assertEquals(Triple(true, false, true), Triple(deleted.isDeletedInHealthLog, deleted.isExcludedFromSync, deleted.isFinalSyncRefusal))
+        assertEquals("another reason", false, refused(410, """"errorCode":"share.expired"""").isFinalSyncRefusal)
+        assertEquals("another status", false, refused(422, """"errorCode":"measurement.excluded"""").isFinalSyncRefusal)
+    }
+
+    /** From `MeasurementBatchUploaderSlowServerTests`. */
+    @Test
+    fun `a bare conflict on the batch of readings means the first one still runs`() {
+        fun inFlight(path: String, replay: String?, code: String?) = APIClient.isBatchConflictInFlight(
+            HTTPURLResponse(url("https://test.healthlog.local$path"), 409, listOfNotNull(replay?.let { "X-Idempotent-Replay" to it })), code,
+        )
+        val batch = "/api/measurements/batch"
+        assertTrue(inFlight(batch, replay = null, code = "http.conflict"))
+        assertTrue(inFlight(batch, replay = null, code = null))
+        assertTrue(inFlight(batch, replay = "false", code = "http.conflict"))
+        assertEquals(false, inFlight(batch, replay = "true", code = "http.conflict"))
+        assertEquals(false, inFlight(batch, replay = null, code = "measurement.excluded"))
+        assertEquals(false, inFlight("/api/measurements", replay = null, code = "http.conflict"))
     }
 
     @Test

@@ -165,6 +165,27 @@ class SWRCoordinatorTest {
     }
 
     @Test
+    fun `who reads after a change does not wait for a request from before it`() = runBlocking {
+        val asked = CompletableDeferred<Unit>()
+        val gate = CompletableDeferred<Unit>()
+        val slow = async {
+            swr.fetchCachingFirst<List<String>>(key) {
+                asked.complete(Unit)
+                gate.await()
+                listOf("before the change")
+            }
+        }
+        asked.await()
+        swr.invalidate(listOf(key))
+        assertEquals(0, swr.inflightCounts.value)
+        assertEquals(listOf("after the change"), swr.fetchCachingFirst<List<String>>(key) { listOf("after the change") })
+        gate.complete(Unit)
+        assertEquals("the first reader still gets its answer", listOf("before the change"), slow.await())
+        swr.drainPendingWrites()
+        assertEquals(listOf("after the change"), swr.peek<List<String>>(key)?.value)
+    }
+
+    @Test
     fun `the oldest rows go first`() = runBlocking {
         for (days in 1..5) {
             HLClock.hold(now.plusSeconds(days.toLong()), zone)

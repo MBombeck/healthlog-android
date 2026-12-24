@@ -5,18 +5,47 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.setValue
 import java.time.Instant
 import java.util.concurrent.atomic.AtomicInteger
+import kotlin.coroutines.CoroutineContext
+import kotlinx.coroutines.asContextElement
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.isActive
+import kotlinx.coroutines.withContext
 
 /** Counts every cache invalidation in this process: a write, a sync with new rows, a sign-out. */
 object DataChangeEpoch {
     private val counter = AtomicInteger()
+
+    /** `@TaskLocal`: follows a load into everything it waits for. */
+    private val ownBumpsHere = ThreadLocal<OwnBumps?>()
+
+    /** The changes of the load that runs here, so it can tell them from those of others. */
+    internal val ownBumps: OwnBumps?
+        get() = ownBumpsHere.get()
 
     val current: Int
         get() = counter.get()
 
     fun bump() {
         counter.incrementAndGet()
+        ownBumps?.add()
+    }
+
+    internal suspend fun <T> withOwnBumps(value: OwnBumps?, body: suspend () -> T): T = withContext(ownBumpsHere.asContextElement(value)) { body() }
+
+    /** What a [Task] takes along from where it is started, as in Swift. */
+    internal fun taskLocals(): CoroutineContext = ownBumpsHere.asContextElement()
+
+    /** How often a load changed something itself. An outer load hears the changes of a load it waits for. */
+    internal class OwnBumps(private val parent: OwnBumps?) {
+        private val count = AtomicInteger()
+
+        val value: Int
+            get() = count.get()
+
+        fun add() {
+            count.incrementAndGet()
+            parent?.add()
+        }
     }
 }
 
@@ -71,9 +100,16 @@ class LoadFreshness(private val now: () -> Instant = { HLClock.now() }, private 
     fun isOpen(key: String): Boolean = key in open
 
     /** A stamp taken offline, or with [untilNetworkReturns], stands only until the network is back. */
-    fun stamp(key: String, untilNetworkReturns: Boolean = false) {
+    fun stamp(key: String, untilNetworkReturns: Boolean = false) = stamp(key, epoch = DataChangeEpoch.current, untilNetworkReturns)
+
+    /**
+     * [epoch] is the count the data of a load stands for: the one of its start
+     * plus its own changes. What somebody else changed while it read was not in
+     * what it read, so the view loads again.
+     */
+    private fun stamp(key: String, epoch: Int, untilNetworkReturns: Boolean = false) {
         val provisional = untilNetworkReturns || !network.isOnline
-        stamps[key] = Stamp(now(), DataChangeEpoch.current, if (provisional) network.count else null)
+        stamps[key] = Stamp(now(), epoch, if (provisional) network.count else null)
         open.remove(key)
     }
 
@@ -97,10 +133,12 @@ class LoadFreshness(private val now: () -> Instant = { HLClock.now() }, private 
         if (isFresh(key, within)) return
         do {
             val networkEpoch = network.count
-            val arrived = load()
+            val startEpoch = DataChangeEpoch.current
+            val own = DataChangeEpoch.OwnBumps(parent = DataChangeEpoch.ownBumps)
+            val arrived = DataChangeEpoch.withOwnBumps(own) { load() }
             if (!currentCoroutineContext().isActive) return
             if (arrived) {
-                stamp(key)
+                stamp(key, epoch = startEpoch + own.value)
                 return
             }
             open.add(key)

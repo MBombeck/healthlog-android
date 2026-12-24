@@ -25,13 +25,22 @@ data class AccountLanguageDTO(val locale: String)
 
 /** What `/api/auth/me` says about units and days. Every field on its own. */
 @Serializable(with = AuthMeServerPrefs.Serializer::class)
-data class AuthMeServerPrefs(val unitPreference: String?, val glucoseUnit: String?, val glucoseUnitPresent: Boolean, val timezone: String?) {
+data class AuthMeServerPrefs(
+    val unitPreference: String?,
+    val glucoseUnit: String?,
+    val glucoseUnitPresent: Boolean,
+    val timezone: String?,
+    val weekStart: String? = null,
+    val weekStartDay: Int? = null,
+) {
     internal object Serializer : HandWrittenCodable<AuthMeServerPrefs>("AuthMeServerPrefs") {
         override fun init(c: KeyedDecodingContainer) = AuthMeServerPrefs(
             unitPreference = tryOrNull { c.decodeIfPresent<String>("unitPreference") },
             glucoseUnit = tryOrNull { c.decodeIfPresent<String>("glucoseUnit") },
             glucoseUnitPresent = c.contains("glucoseUnit"),
             timezone = tryOrNull { c.decodeIfPresent<String>("timezone") },
+            weekStart = tryOrNull { c.decodeIfPresent<String>("weekStart") },
+            weekStartDay = tryOrNull { c.decodeIfPresent<Int>("weekStartDay") },
         )
     }
 }

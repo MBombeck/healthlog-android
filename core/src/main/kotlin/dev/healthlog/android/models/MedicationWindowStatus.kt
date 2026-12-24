@@ -27,8 +27,11 @@ enum class MedicationWindowStatus {
     internal data class ResolvedStatus(val status: MedicationWindowStatus, val band: DoseBand, val allBands: List<DoseBand>)
 
     companion object {
-        const val defaultLateMinutes = 120
-        const val defaultMissedMinutes = 240
+        /** While the thresholds of the server are not known. */
+        val defaultLateMinutes: Int
+            get() = MedicationReminderThresholds.standard.lateMinutes
+        val defaultMissedMinutes: Int
+            get() = MedicationReminderThresholds.standard.missedMinutes
         internal const val defaultOnTimeHalfWidthMinutes = 60
         internal const val defaultEarlyGraceMinutes = 60
 
@@ -37,8 +40,16 @@ enum class MedicationWindowStatus {
             medication: Medication,
             now: Instant = HLClock.now(),
             timeZone: ZoneId = HLClock.zone(),
-            lateMinutes: Int = defaultLateMinutes,
-            missedMinutes: Int = defaultMissedMinutes,
+            thresholds: MedicationReminderThresholds = MedicationReminderThresholds.current,
+        ): MedicationWindowStatus? = reduce(medication, now, timeZone, lateMinutes = thresholds.lateMinutes, missedMinutes = thresholds.missedMinutes)
+
+        /** The same with the two thresholds spelled out. */
+        fun reduce(
+            medication: Medication,
+            now: Instant = HLClock.now(),
+            timeZone: ZoneId = HLClock.zone(),
+            lateMinutes: Int,
+            missedMinutes: Int,
         ): MedicationWindowStatus? {
             if (!medication.countsAsActive) return null
 

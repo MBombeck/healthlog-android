@@ -110,6 +110,7 @@ private fun ChartDetailStore.applyRecentPage(recent: List<Measurement>, currentR
     val ofSource = recent.filter { sourceFilter == null || it.source == sourceFilter }
     recentInRange = ofSource.filter { it.recordedAt >= cutoff }
     latestRawMeasurement = ofSource.filter { it.isDisplayableLatest }.latest
+    latestRawIsInSeriesUnit = false
     dataState = MetricDataState.derive(allSamples = recent, inRange = recentInRange, sourceFilterApplied = sourceFilter != null)
 }
 
@@ -132,6 +133,7 @@ private fun ChartDetailStore.applyRecentPageFailure(failure: Exception) {
     val synthetic = ChartDetailStore.measurementsFromSeriesPoints(points, kind)
     recentInRange = synthetic
     latestRawMeasurement = synthetic.filter { it.isDisplayableLatest }.latest
+    latestRawIsInSeriesUnit = true
     dataState = MetricDataState.derive(allSamples = synthetic, inRange = synthetic, sourceFilterApplied = sourceFilter != null)
 }
 

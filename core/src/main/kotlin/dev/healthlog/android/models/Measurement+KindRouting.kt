@@ -9,7 +9,7 @@ val MetricKind.isCumulative: Boolean
     get() = when (this) {
         MetricKind.steps, MetricKind.activeEnergy, MetricKind.flightsClimbed, MetricKind.distanceWalkingRunning, MetricKind.timeInDaylight,
         MetricKind.exerciseMinutes, MetricKind.standMinutes, MetricKind.standHours, MetricKind.mindfulMinutes,
-        MetricKind.basalEnergy, MetricKind.cyclingDistance, MetricKind.rowingDistance,
+        MetricKind.basalEnergy, MetricKind.cyclingDistance, MetricKind.rowingDistance, MetricKind.wheelchairPushes, MetricKind.wheelchairDistance,
         -> true
         else -> false
     }
@@ -135,6 +135,8 @@ private val availabilityKeyTable: Map<MetricKind, String> = mapOf(
     MetricKind.runningGroundContactTime to "RUNNING_GROUND_CONTACT_TIME",
     MetricKind.cyclingDistance to "CYCLING_DISTANCE",
     MetricKind.rowingDistance to "ROWING_DISTANCE",
+    MetricKind.wheelchairPushes to "WHEELCHAIR_PUSHES",
+    MetricKind.wheelchairDistance to "WHEELCHAIR_DISTANCE",
     MetricKind.rowingSpeed to "ROWING_SPEED",
     MetricKind.physicalEffort to "PHYSICAL_EFFORT",
     MetricKind.workoutEffortScore to "WORKOUT_EFFORT_SCORE",

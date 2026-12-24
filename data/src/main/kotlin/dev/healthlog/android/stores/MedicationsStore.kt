@@ -221,7 +221,7 @@ class MedicationsStore(
                     sessionLease,
                 )
             }
-            launch { fetchListLayout(sessionLease) }
+            launch { fetchListLayoutAndThresholds(sessionLease) }
         }
         if (!authenticatedEffectIsCurrent(sessionLease)) {
             StoreEffectDiagnostics.recordRefusal(StoreEffectDiagnostics.Refusal.leaseRetired, StoreEffectDiagnostics.Store.medications)
@@ -540,6 +540,10 @@ class MedicationsStore(
         /** The undo names the dose by it and removes no other one. */
         val idempotencyKey: String? = null,
         val syncVersion: Int? = null,
+        /** The mark of a row of the server: the key it went out under. It finds the write in the queue; the server keeps none on such a row. */
+        val ownWriteKey: String? = null,
+        /** And the row it answered with, a new one when it moved the dose to another slot. */
+        val serverRowID: String? = null,
     ) {
         sealed interface Kind {
             data class RealIntake(val snapshot: MedicationIntake) : Kind

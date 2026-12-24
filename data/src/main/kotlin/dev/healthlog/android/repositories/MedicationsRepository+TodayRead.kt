@@ -99,6 +99,7 @@ suspend fun MedicationsRepository.todayListAsOf(matching: List<MedicationIntake>
 suspend fun MedicationsRepository.forgetTodayRead() = withContext(isolation) {
     todayRead = TodayReadMemory()
     listLayoutHeld = null
+    reminderThresholdsAskedAt = null
 }
 
 internal fun MedicationsRepository.Companion.asOf(of: HTTPURLResponse): Instant? =

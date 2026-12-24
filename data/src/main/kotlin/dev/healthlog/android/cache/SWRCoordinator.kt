@@ -214,6 +214,7 @@ class SWRCoordinator(
     /** Stores a value the app itself changed. */
     suspend fun <T : Any> writeThrough(key: CacheKey, serializer: KSerializer<T>, value: T) = withContext(isolation) {
         bumpWriteGeneration(key)
+        detachInflight(listOf(key))
         settlePendingWrites(listOf(key))
         tryOrNull { cache().write(key, payload = hlJson.encodeToString(serializer, value).encodeToByteArray()) }
             ?: HLLog.cache.warning("Cache writeThrough failed for ${key.canonicalString}")
@@ -249,8 +250,19 @@ class SWRCoordinator(
         // A view that just loaded loads again after a change.
         DataChangeEpoch.bump()
         keys.forEach(::bumpWriteGeneration)
+        detachInflight(keys)
         settlePendingWrites(keys)
         tryOrNull { cache().invalidate(keys) } ?: HLLog.cache.warning("Cache invalidate failed")
+    }
+
+    /**
+     * Who reads after a write never joins a request from before it: that one
+     * answers with the old state. It goes on for those who wait for it already,
+     * and the count of the writes keeps it off the shelf.
+     */
+    private fun detachInflight(keys: List<CacheKey>) {
+        keys.forEach { inflight.remove(it.persistentHash) }
+        inflightCount.value = inflight.size
     }
 
     /**

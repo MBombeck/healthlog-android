@@ -1,6 +1,8 @@
 package dev.healthlog.android.util
 
+import java.text.DecimalFormat
 import java.text.NumberFormat
+import java.text.ParsePosition
 import java.time.Instant
 import java.time.ZoneId
 import java.util.Locale
@@ -36,6 +38,15 @@ interface LocaleFormats {
 
     /** "7 Stunden", "30 Sekunden": the same in full words. */
     fun wideDuration(amount: Int, unit: DurationUnit, locale: Locale): String
+
+    /** `TimeZone.localizedName(for: .generic)`: "Central European Time". Null where the device has no name. */
+    fun genericZoneName(zone: ZoneId, locale: Locale): String? = null
+
+    /** A number written as [locale] writes it, null for anything else. A sign that parts the thousands has to stand where it belongs. */
+    fun parseNumber(text: String, locale: Locale): Double?
+
+    /** "2, 3 and 5" */
+    fun list(items: List<String>, locale: Locale): String
 
     enum class DurationUnit { hours, minutes, seconds }
 
@@ -73,6 +84,18 @@ private object JdkFormats : LocaleFormats {
     override fun duration(amount: Int, unit: LocaleFormats.DurationUnit, locale: Locale): String = needsIcu()
 
     override fun wideDuration(amount: Int, unit: LocaleFormats.DurationUnit, locale: Locale): String = needsIcu()
+
+    override fun parseNumber(text: String, locale: Locale): Double? {
+        val format = NumberFormat.getNumberInstance(locale) as DecimalFormat
+        val point = format.decimalFormatSymbols.decimalSeparator
+        val parts = format.decimalFormatSymbols.groupingSeparator
+        val whole = text.substringBefore(point).split(parts)
+        if (whole.size > 1 && (whole.first().trimStart('-').length !in 1..3 || whole.drop(1).any { it.length != 3 })) return null
+        val position = ParsePosition(0)
+        return format.parse(text, position)?.toDouble()?.takeIf { position.index == text.length }
+    }
+
+    override fun list(items: List<String>, locale: Locale): String = items.joinToString(", ")
 
     private fun needsIcu(): Nothing = error("Dates need ICU. Install IcuFormats, or run this test with Robolectric.")
 }

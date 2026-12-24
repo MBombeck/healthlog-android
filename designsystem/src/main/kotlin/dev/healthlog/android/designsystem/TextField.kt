@@ -32,6 +32,9 @@ fun TextField(
     foregroundStyle: Color = dev.healthlog.android.designsystem.foregroundStyle,
     /** `axis: .vertical`: the field grows with its text. */
     growsVertically: Boolean = false,
+    /** `.lineLimit(2 ... 4)`: how many lines the empty field has, and how many it grows to before its text scrolls. */
+    minLines: Int = 1,
+    maxLines: Int = Int.MAX_VALUE,
     enabled: Boolean = true,
     keyboardOptions: KeyboardOptions = KeyboardOptions.Default,
     keyboardActions: KeyboardActions = KeyboardActions.Default,
@@ -47,6 +50,8 @@ fun TextField(
         keyboardOptions = keyboardOptions,
         keyboardActions = keyboardActions,
         singleLine = !growsVertically,
+        minLines = if (growsVertically) minLines else 1,
+        maxLines = if (growsVertically) maxLines else 1,
         visualTransformation = visualTransformation,
         cursorBrush = SolidColor(HLText.primary),
         decorationBox = { field ->

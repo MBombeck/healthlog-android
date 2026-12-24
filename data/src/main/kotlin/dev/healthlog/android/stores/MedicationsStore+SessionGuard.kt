@@ -108,9 +108,9 @@ internal fun MedicationsStore.readAfterQueueRefusal(): Job {
     return readTodayAfterDelete()
 }
 
-/** A refused mark. Where somebody took the dose before, the row shows that one and not an open dose. */
+/** A refused mark. Where somebody took the dose before, the row shows that one and not an open dose. A dose on another slot says nothing about this one. */
 internal fun MedicationsStore.settleRefusedMark(intakeId: String, original: MedicationIntake, already: MedicationAlreadyTaken?) {
-    val settled = already?.let { MedicationsStore.alreadyTakenRow(original, it) } ?: original
+    val settled = already?.takeIf { MedicationsStore.answers(it.slot, original.slot) }?.let { MedicationsStore.alreadyTakenRow(original, it) } ?: original
     todayIntakes = todayIntakes.map { if (it.id == intakeId) settled else it }
     onIntakesDidChange?.invoke()
     if (already != null) readTodayAfterRefusal()

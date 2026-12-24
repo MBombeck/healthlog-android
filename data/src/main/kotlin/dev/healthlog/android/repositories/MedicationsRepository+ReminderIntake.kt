@@ -1,8 +1,10 @@
 package dev.healthlog.android.repositories
 
 import dev.healthlog.android.cache.MutationKind
+import dev.healthlog.android.models.Cadence
 import dev.healthlog.android.models.InjectionSite
 import dev.healthlog.android.models.IntakeStatus
+import dev.healthlog.android.models.TimeOfDay
 import dev.healthlog.android.services.APIRequest
 import dev.healthlog.android.services.HLLog
 import dev.healthlog.android.services.IdempotencyKey
@@ -10,6 +12,7 @@ import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.HLError
 import dev.healthlog.android.util.HandWrittenCodable
 import dev.healthlog.android.util.KeyedDecodingContainer
+import dev.healthlog.android.util.KnownServerVersion
 import dev.healthlog.android.util.timeIntervalSince
 import dev.healthlog.android.util.trimmingWhitespacesAndNewlines
 import dev.healthlog.android.util.tryOrNull
@@ -187,10 +190,10 @@ internal fun MedicationsRepository.noteOwnWrite(
     )
 }
 
-/** Somebody was first. The slot shows that dose from now on, not the write of this device and not an open one. */
-internal fun MedicationsRepository.noteTakenElsewhere(medicationId: String, slotAt: Instant?, already: MedicationAlreadyTaken, writeKey: String) {
+/** Somebody was first. The slot of that dose shows it from now on, not the write of this device and not an open one. */
+internal fun MedicationsRepository.noteTakenElsewhere(medicationId: String, sentFor: Instant?, already: MedicationAlreadyTaken, writeKey: String) {
     ownDoseLedger.settleOwnWrite(writeKey = writeKey, landed = false)
-    if (slotAt == null) return
+    val slotAt = already.slot.resolved(sent = sentFor) ?: return
     ownDoseLedger.record(
         ResolvedDose(
             medicationId = medicationId,
@@ -249,15 +252,54 @@ suspend fun MedicationsRepository.replayReminderIntake(entry: MedicationsReposit
  * itself; one that has not said yet what it can do, as in the first moments
  * after a sign-in, is taken for an old one. When the history cannot be read
  * nothing is sent: without a connection the dose waits as any other.
+ *
+ * Nor does such a server always go to the slot a write names. The bulk route
+ * files a dose by the time it was taken, a skip goes to the nearest dose of the
+ * plan of today, and "extra" it does not know at all. So with another dose near
+ * by, one that was taken is pinned to its slot, where that server refuses a
+ * second one: the answer is the pin. A skip the plan has no place for any more
+ * and an extra dose beside a plan are not sent, for they would replace that
+ * other dose.
  */
-internal suspend fun MedicationsRepository.lookBeforeWriting(medicationId: String, slot: Instant?, writeKey: String) {
-    if (slot == null || refusesByItself) return
-    val holder = currentRow(medicationId, around = slot) {
-        it.takenAt != null && !it.skipped && it.autoRecorded != true && it.idempotencyKey != writeKey &&
-            abs(it.scheduledFor.timeIntervalSince(slot)) < 60
-    } ?: return
-    throw MedicationAlreadyTaken(holder.takenAt, source = holder.takenVia)
+internal suspend fun MedicationsRepository.lookBeforeWriting(
+    medicationId: String,
+    /** Null for a dose on none. */
+    slot: Instant?,
+    takenAt: Instant?,
+    skipped: Boolean,
+    writeKey: String,
+): Instant? {
+    if (refusesByItself) return null
+    // Without a slot the time decides alone. A newer server keeps such a dose apart, so only one known to be old is asked about it.
+    val around = slot ?: (takenAt ?: HLClock.now()).takeIf { capabilityDefaults.contains(KnownServerVersion.defaultsKey) } ?: return null
+    var isBesideAnother = false
+    val holder = currentRow(medicationId, around = around) {
+        val distance = abs(it.scheduledFor.timeIntervalSince(around))
+        val isRecorded = it.takenAt != null && !it.skipped && it.autoRecorded != true && it.idempotencyKey != writeKey
+        if (isRecorded && distance < halfADay) isBesideAnother = true
+        slot != null && isRecorded && distance < 60
+    }
+    if (holder != null) throw MedicationAlreadyTaken(holder.takenAt, source = holder.takenVia)
+    if (!isBesideAnother) return null
+    if (slot == null) {
+        if (plannedTimes(medicationId).isEmpty()) return null
+        throw IntakeWriteRefusal.onAnotherDose
+    }
+    if (skipped) {
+        val local = slot.atZone(profileTimeZoneProvider())
+        if (TimeOfDay(hour = local.hour, minute = local.minute) in plannedTimes(medicationId)) return null
+        throw IntakeWriteRefusal.onAnotherDose
+    }
+    return slot.takeIf { takenAt == null || abs(takenAt.timeIntervalSince(slot)) >= 60 }
 }
+
+/** Seconds. The widest reach of a slot on the server is half its window. */
+private const val halfADay = 12.0 * 60 * 60
+
+/** Empty for a medication taken as needed. */
+private suspend fun MedicationsRepository.plannedTimes(medicationId: String): Set<TimeOfDay> =
+    list().firstOrNull { it.id == medicationId && !it.asNeeded }?.schedule?.entries.orEmpty()
+        .filter { it.cadence != Cadence.AsNeeded }.flatMap { it.effectiveTimes }.toSet()
 
 private val MedicationsRepository.refusesByItself: Boolean
     get() = MedicationCapabilities.isOpen(MedicationCapability.bulkAlreadyTaken, capabilityDefaults)
@@ -267,7 +309,8 @@ private val MedicationsRepository.refusesByItself: Boolean
  * nearest slot of that day. When the times were changed since, the skip of the
  * old eight o'clock dose lands at nine, on a dose nobody meant, and the one that
  * was tapped stays missed. So the answer is held against the question, and a
- * skip that lies elsewhere is taken back and told. By the row it could be written
+ * skip that lies elsewhere is taken back and told. Where somebody has taken the
+ * dose of nine nothing was written, see [about]. By the row it could be written
  * where it belongs, but that is the way that erases a dose, see
  * [MedicationsRepository.record]. A dose that was taken stays wherever the
  * server counts it.
@@ -295,7 +338,18 @@ internal suspend fun MedicationsRepository.refuseStraySkip(medicationId: String,
             HLLog.outbox.notice("a skip on another dose is not taken back yet: ${error.logLabel}")
         }
     }
-    throw IntakeWriteRefusal.skipOnAnotherDose
+    throw IntakeWriteRefusal.onAnotherDose
+}
+
+/**
+ * What the person is told when the server found a dose. For a skip it may be
+ * another one than the one that was tapped, see [refuseStraySkip]: that one is
+ * open as before and must not pass for taken.
+ */
+internal fun MedicationAlreadyTaken.about(named: Instant?, skipped: Boolean): Exception {
+    val found = (slot as? IntakeAnsweredSlot.Slot)?.instant
+    val isAnother = skipped && named != null && found != null && abs(found.timeIntervalSince(named)) >= 60
+    return if (isAnother) IntakeWriteRefusal.onAnotherDose else this
 }
 
 private suspend fun MedicationsRepository.postBulkIntakeInternal(
@@ -303,18 +357,21 @@ private suspend fun MedicationsRepository.postBulkIntakeInternal(
     idempotencyKey: IdempotencyKey,
 ): ReminderIntakeReceipt? {
     val entry = entries.first()
-    lookBeforeWriting(entry.medicationId, entry.forceSlotInstant ?: entry.scheduledFor, writeKey = idempotencyKey.raw)
+    val pin = lookBeforeWriting(
+        entry.medicationId, entry.forceSlotInstant ?: entry.scheduledFor, entry.takenAt, entry.skipped, writeKey = idempotencyKey.raw,
+    )
+    val body = BulkIntakeBody(if (pin == null) entries else listOf(entry.copy(forceSlotInstant = pin)) + entries.drop(1))
     val response = api.send(
-        APIRequest.post<BulkIntakeResponse, _>("/api/medications/intake/bulk", BulkIntakeBody(entries), idempotencyKey = idempotencyKey),
+        APIRequest.post<BulkIntakeResponse, _>("/api/medications/intake/bulk", body, idempotencyKey = idempotencyKey),
     )
     val first = response.entries.firstOrNull() ?: return null
-    alreadyTaken(first)?.let { throw it }
+    alreadyTaken(first)?.let { throw it.about(entry.scheduledFor, entry.skipped) }
     if (first.status == "skipped") {
         if (first.reason == MedicationAlreadyTaken.pinOccupiedReason) {
             // Without a time it is a skip that holds the slot. iOS calls that taken as well; here it is said as what it is.
             val takenAt = first.takenAt?.let { IntakeAnsweredSlot.parse(it) }
                 ?: throw HLError.Server(422, IntakeWriteRefusal.forceSlotOccupiedCode, MedicationAlreadyTaken.pinOccupiedReason)
-            throw MedicationAlreadyTaken(takenAt = takenAt, source = first.takenVia)
+            throw MedicationAlreadyTaken(takenAt = takenAt, source = first.takenVia, slot = first.slot)
         }
         // The server refused the entry. Sending it again would get the same answer.
         val notTracked = first.reason == HLError.medicationIntakeNotTrackedReason
@@ -328,7 +385,7 @@ private suspend fun MedicationsRepository.postBulkIntakeInternal(
 /** Swift: `MedicationAlreadyTaken.init?(entry:)`. */
 private fun alreadyTaken(entry: BulkIntakeResponse.Entry): MedicationAlreadyTaken? {
     if (listOf(entry.status, entry.reason.orEmpty()).none { it.lowercase() in MedicationAlreadyTaken.markers }) return null
-    return MedicationAlreadyTaken(takenAt = entry.takenAt?.let { IntakeAnsweredSlot.parse(it) }, source = entry.takenVia)
+    return MedicationAlreadyTaken(takenAt = entry.takenAt?.let { IntakeAnsweredSlot.parse(it) }, source = entry.takenVia, slot = entry.slot)
 }
 
 private val String.trimmedNonEmpty: String?

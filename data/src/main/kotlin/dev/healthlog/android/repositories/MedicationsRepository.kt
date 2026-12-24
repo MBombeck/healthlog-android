@@ -29,6 +29,7 @@ import dev.healthlog.android.util.addingTimeInterval
 import dev.healthlog.android.util.iso8601
 import dev.healthlog.android.widgetshared.ResolvedDoseLedger
 import java.time.Instant
+import java.time.ZoneId
 import java.util.concurrent.ConcurrentHashMap
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
@@ -53,6 +54,9 @@ class MedicationsRepository(
 
     /** What the pages last showed of the rows of a history, by their ids. */
     internal val seenIntakes = ConcurrentHashMap<String, SeenIntake>()
+
+    /** The zone the times of a plan are meant in, for [lookBeforeWriting]. */
+    var profileTimeZoneProvider: () -> ZoneId = { HLClock.zone() }
 
     /** `updatedAt` of the order last read or written. */
     @Volatile

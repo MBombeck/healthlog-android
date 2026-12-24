@@ -15,7 +15,12 @@ import java.time.Instant
  * answer carries the first dose. From `MedicationsRepository+ReminderIntake`,
  * whose other parts stand in `:data`.
  */
-data class MedicationAlreadyTaken(val takenAt: Instant?, val source: String?) : Exception() {
+data class MedicationAlreadyTaken(
+    val takenAt: Instant?,
+    val source: String?,
+    /** The slot that dose is on. The server may have looked at another one than the write named, see `refuseStraySkip`. */
+    val slot: IntakeAnsweredSlot = IntakeAnsweredSlot.Unstated,
+) : Exception() {
     /** As the pages show it: a 409 under [errorCode]. */
     val notice: HLError
         get() = HLError.Server(status = 409, code = errorCode, message = message)

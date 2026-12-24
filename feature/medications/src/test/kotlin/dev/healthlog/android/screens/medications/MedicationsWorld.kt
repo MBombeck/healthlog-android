@@ -124,7 +124,8 @@ class MedicationsWorld(mode: Mode = Mode.filled) {
     private fun write(method: String, path: String, body: String): Pair<Int, String> {
         takenElsewhereVia?.let { via ->
             taken += "nap"
-            return 200 to """{"data":{"entries":[{"index":0,"status":"alreadyTaken","id":"t-nap-1","takenAt":"$elsewhere","takenVia":"$via","slotInstant":"2026-11-30T07:00:00Z"}]},"error":null}"""
+            val slot = body.substringAfter("\"scheduledFor\":\"").substringBefore('"')
+            return 200 to """{"data":{"entries":[{"index":0,"status":"alreadyTaken","id":"t-nap-1","takenAt":"$elsewhere","takenVia":"$via","slotInstant":"$slot"}]},"error":null}"""
         }
         val isMorning = """"medicationId":"nap","scheduledFor":"2026-11-30T07:00:00Z"""" in body
         if (isMorning) taken += "nap"

@@ -130,13 +130,14 @@ object IntakeWriteRefusal {
         get() = HLError.Server(422, "medications.intake.by_row_id", "A dose is answered by its slot, not by its row.")
 
     /**
-     * A skip came to lie on another dose than the one that was tapped and was
-     * taken back, see `refuseStraySkip`. The catalogue has no sentence about a
-     * plan that changed; this one is true, and the dose shows as open.
+     * The write came to lie on another dose than the one it named and was taken
+     * back, or it would have, see `refuseStraySkip` and `lookBeforeWriting`. The
+     * catalogue has no sentence about a plan that changed; this one is true, and
+     * the dose shows as open.
      */
-    internal val skipOnAnotherDose: HLError
-        get() = HLError.Server(422, skipOnAnotherDoseCode, localized("That couldn’t be saved just now — nothing was changed."))
-    const val skipOnAnotherDoseCode = "medications.intake.skip.another_dose"
+    internal val onAnotherDose: HLError
+        get() = HLError.Server(422, onAnotherDoseCode, localized("That couldn’t be saved just now — nothing was changed."))
+    const val onAnotherDoseCode = "medications.intake.on_another_dose"
 
     const val forceSlotOccupiedCode = "medications.intake.force_slot.occupied"
     const val forceSlotInvalidCode = "medications.intake.force_slot.invalid"

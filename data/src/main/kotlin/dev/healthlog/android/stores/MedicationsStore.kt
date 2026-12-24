@@ -79,7 +79,7 @@ class MedicationsStore(
         private set
 
     /** The same refusal once more is a new one: a page that has shown the first has to show the second. */
-    var error: HLError? by mutableStateOf(null, referentialEqualityPolicy())
+    var error: HLError? by mutableStateOf<HLError?>(null, referentialEqualityPolicy())
         internal set
 
     /** Counts the refusals of writes that waited. An open page of a medication watches it. */

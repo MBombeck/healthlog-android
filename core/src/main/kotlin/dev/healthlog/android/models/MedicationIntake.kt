@@ -158,7 +158,7 @@ data class MedicationIntakeWireDTO(
     }
 
     val alreadyTakenError: MedicationAlreadyTaken?
-        get() = if (alreadyTaken) MedicationAlreadyTaken(takenAt = takenAt, source = takenVia) else null
+        get() = if (alreadyTaken) MedicationAlreadyTaken(takenAt = takenAt, source = takenVia, slot = slot) else null
 
     /** The state as the today route would name it. */
     fun toDomain(now: Instant = HLClock.now()): MedicationIntake {

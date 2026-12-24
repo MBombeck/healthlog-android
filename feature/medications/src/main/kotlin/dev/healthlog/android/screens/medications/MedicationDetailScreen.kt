@@ -75,7 +75,7 @@ class MedicationDetailScreenState(medication: Medication, internal val container
     internal var queuedBannerShownAt: Instant? by mutableStateOf(null)
 
     /** Of the errors of the list only what came while this page was open and is not read yet belongs here. */
-    private var readError: HLError? by mutableStateOf(container.medicationsStore.error, referentialEqualityPolicy())
+    private var readError: HLError? by mutableStateOf<HLError?>(container.medicationsStore.error, referentialEqualityPolicy())
 
     /**
      * Why a dose, a correction or an undo was refused. iOS shows this page only

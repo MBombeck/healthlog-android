@@ -274,7 +274,13 @@ internal suspend fun MedicationsStore.markSynthesizedPlaceholderReturningReceipt
         // Taken elsewhere. Nothing was written, so there is nothing to undo, and the slot shows that dose. iOS shows it open until the next load.
         if (!authenticatedEffectIsCurrent(sessionLease)) return SynthesizedMarkReceipt(canceled)
         error = already.notice
-        settleRefusedMark(intakeId, optimistic, already)
+        if (MedicationsStore.answers(already.slot, parsed.scheduledAt)) {
+            settleRefusedMark(intakeId, optimistic, already)
+        } else {
+            // That dose is on another slot, or on none. This one is as open as before.
+            removeOptimisticSynth(intakeId)
+            readTodayAfterRefusal()
+        }
         invalidateAfterSynthMark(sessionLease)
         return SynthesizedMarkReceipt(WriteOutcome.Failed(already.notice))
     } catch (cancellation: CancellationException) {

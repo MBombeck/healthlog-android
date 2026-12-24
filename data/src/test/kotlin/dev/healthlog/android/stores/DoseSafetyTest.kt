@@ -80,7 +80,7 @@ import org.robolectric.annotation.Config
  *    One that landed is not told as refused, whatever became of its answer.
  * 4. A tap is one dose, however often it is sent.
  * 5. A dose that waits or is under way does not show as open.
- * 6. A skip lies on the dose that was tapped or nowhere.
+ * 6. A dose lies on the one that was tapped or nowhere, and says nothing about another.
  *
  * A new way to a dose belongs into [ways]; the last test finds one that goes
  * past the repository.
@@ -120,6 +120,9 @@ class DoseSafetyTest {
     /** The history cannot be read, everything else can. */
     private var hidesHistory = false
 
+    /** What the medication says about its plan, `HH:mm`. */
+    private var times = emptyList<String>()
+
     @Before
     fun prepare() {
         Dispatchers.setMain(main)
@@ -142,6 +145,7 @@ class DoseSafetyTest {
         isDown = false
         losesAnswers = false
         hidesHistory = false
+        times = emptyList()
         whenAsked = {}
         server.requests.clear()
     }
@@ -157,10 +161,13 @@ class DoseSafetyTest {
             losesAnswers && request.method != "GET" -> Answer(503)
             reply != null -> Answer(reply.status, reply.body)
             url.encodedPath == "/api/medications" ->
-                Answer.data("""[{"id":"med-1","name":"Lisinopril","dose":"10 mg","active":true,"schedules":[]}]""")
+                Answer.data("""[{"id":"med-1","name":"Lisinopril","dose":"10 mg","active":true,"schedules":[$schedule]}]""")
             else -> Answer.data("[]")
         }
     }
+
+    private val schedule: String
+        get() = if (times.isEmpty()) "" else """{"windowStart":"${times.first()}","timesOfDay":[${times.joinToString(",") { "\"$it\"" }}]}"""
 
     private object Online : ReachabilityProviding {
         override val isOnlineStream = MutableStateFlow(true)
@@ -539,7 +546,7 @@ class DoseSafetyTest {
                 val kind = if ("form" in name) OutboxKind.logMedicationIntake else OutboxKind.takeMedication
                 assertEquals("$what: told", listOf(kind.rawValue), phone.givenUp.map { it.kind })
             } else {
-                assertEquals("$what: told", IntakeWriteRefusal.skipOnAnotherDoseCode, (told as? HLError.Server)?.code)
+                assertEquals("$what: told", IntakeWriteRefusal.onAnotherDoseCode, (told as? HLError.Server)?.code)
             }
             assertTrue("$what: nothing at nine", doses.live.none { it.scheduledFor == nine && it.holdsAnswer })
             assertFalse("$what: eight is as open as before", checkNotNull(doses.at(morning)).holdsAnswer)
@@ -572,6 +579,37 @@ class DoseSafetyTest {
         assertTrue(other.mark(other.row(morning).id, IntakeStatus.skipped, morning) is WriteOutcome.Failed)
         assertTrue("that skip stands", doses.at(nine)?.skipped == true)
         assertFalse(checkNotNull(doses.at(morning)).holdsAnswer)
+    }
+
+    /** The server finds the dose of nine and says that it was taken. That is not said about the one of eight, and an old server would erase it. */
+    @Test
+    fun `a skip whose place in the plan is gone neither erases the dose that was taken there nor shows as that dose`() = onMain {
+        val nine = morning.plusSeconds(3600)
+        for (features in listOf(DoseServer.ALL, emptySet())) for (waits in listOf(false, true)) for ((name, way) in skips) {
+            val what = "$name, waited $waits, ${if (features.isEmpty()) "server before 1.49" else "server of today"}"
+            begin(features = features)
+            val phone = Phone().open()
+            doses.replanned(listOf(nine, noon, evening))
+            times = listOf("09:00", "12:00", "20:00")
+            doses.takenElsewhere(nine, nine.plusSeconds(60))
+            val before = doses.at(nine)
+            isDown = waits
+            val told = phone.way(morning)
+            if (waits) {
+                assertNull("$what: it waits", told)
+                isDown = false
+                phone.sendWhatWaits()
+                assertEquals("$what: told", 1, phone.givenUp.size)
+                assertEquals("$what: not as a dose that was taken", 0, phone.told.size)
+            } else {
+                assertEquals("$what: told", IntakeWriteRefusal.onAnotherDoseCode, (told as? HLError.Server)?.code)
+            }
+            assertEquals("$what: the dose of nine stands", before, doses.at(nine))
+            assertFalse("$what: eight is as open as before", checkNotNull(doses.at(morning)).holdsAnswer)
+            assertEquals("$what: and shown so", "pending", phone.shows(morning))
+            assertFalse("$what: no note of it", phone.ledger.contains("med-1", morning))
+            assertEquals(what, emptyList<OutboxKind>(), phone.waiting())
+        }
     }
 
     @Test
@@ -615,6 +653,58 @@ class DoseSafetyTest {
             blind.sendWhatWaits()
             assertTrue("$what: and lands later", doses.at(morning)?.holdsAnswer == true)
         }
+    }
+
+    /** Eight is still open at half past ten, and the dose of half past nine lies nearer to the tap. */
+    @Test
+    fun `an old server that goes by the time puts no dose on another one that was taken`() = onMain {
+        val halfPastNine = morning.plusSeconds(5400)
+        for (waits in listOf(false, true)) for ((name, way) in allWays) {
+            val what = "$name, waited $waits"
+            begin(slots = listOf(morning, halfPastNine, evening), features = emptySet())
+            times = listOf("08:00", "09:30", "20:00")
+            val phone = Phone().open()
+            doses.takenElsewhere(halfPastNine, halfPastNine)
+            val before = doses.at(halfPastNine)
+            isDown = waits
+            assertNull(what, phone.way(morning))
+            isDown = false
+            if (waits) phone.sendWhatWaits()
+            assertEquals("$what: the other dose stands", before, doses.at(halfPastNine))
+            val row = checkNotNull(doses.at(morning))
+            assertEquals("$what: and this one is where it was meant", name.startsWith("skipped") to name.startsWith("taken"), row.skipped to row.holdsTake)
+            assertEquals(what, emptyList<OutboxDiscardNotice>(), phone.givenUp)
+        }
+    }
+
+    @Test
+    fun `an extra dose replaces no other one, and an old server that cannot tell them apart does not get it`() = onMain {
+        for (features in listOf(DoseServer.ALL, emptySet())) {
+            val what = if (features.isEmpty()) "server before 1.49" else "server of today"
+            begin(features = features)
+            times = listOf("08:00", "12:00", "20:00")
+            val phone = Phone().open()
+            doses.takenElsewhere(morning, morning)
+            val before = doses.at(morning)
+            val outcome = phone.store.logIntakeFree("med-1", takenAt = now, skipped = false, extraDose = true)
+            assertEquals("$what: the first dose stands", before, doses.at(morning))
+            if (features.isEmpty()) {
+                assertEquals("$what: told", IntakeWriteRefusal.onAnotherDoseCode, ((outcome as WriteOutcome.Failed).error as? HLError.Server)?.code)
+                assertEquals(what, outcome.error, phone.store.error)
+                assertEquals(what, 1, doses.live.count { it.holdsTake })
+            } else {
+                assertEquals(what, WriteOutcome.Success, outcome)
+                assertEquals("$what: both are there", 2, doses.live.count { it.holdsTake })
+            }
+            assertEquals(what, emptyList<OutboxKind>(), phone.waiting())
+        }
+
+        // Taken as needed there is no plan it could be mistaken for.
+        begin(slots = emptyList(), features = emptySet())
+        doses.takenBeside(morning)
+        val phone = Phone().open()
+        assertEquals(WriteOutcome.Success, phone.store.logIntakeFree("med-1", takenAt = now, skipped = false, extraDose = true))
+        assertEquals(2, doses.live.count { it.holdsTake })
     }
 
     // MARK: - Deleting and taking back

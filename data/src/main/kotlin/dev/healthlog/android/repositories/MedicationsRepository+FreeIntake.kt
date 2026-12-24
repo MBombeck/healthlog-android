@@ -130,12 +130,13 @@ private suspend fun MedicationsRepository.postIdIntake(
     body: MedicationsRepository.MedicationIdIntakeBody,
     idempotencyKey: IdempotencyKey,
 ): LoggedIntake {
-    lookBeforeWriting(medicationId, body.namedSlot, writeKey = idempotencyKey.raw)
+    val pin = lookBeforeWriting(medicationId, body.namedSlot, body.takenAt, body.skipped, writeKey = idempotencyKey.raw)
+    val placed = if (pin == null) body else body.copy(forceSlotInstant = pin)
     val wire = api.send(
-        APIRequest.post<MedicationIntakeWireDTO, _>("/api/medications/$medicationId/intake", body, idempotencyKey = idempotencyKey),
+        APIRequest.post<MedicationIntakeWireDTO, _>("/api/medications/$medicationId/intake", placed, idempotencyKey = idempotencyKey),
     )
     // The slot held a dose already. Nothing was written.
-    wire.alreadyTakenError?.let { throw it }
+    wire.alreadyTakenError?.let { throw it.about(body.namedSlot, body.skipped) }
     val written = LoggedIntake(intake = wire.toDomain(), slot = wire.slot)
     if (body.skipped) {
         val receipt = ReminderIntakeReceipt(rowID = written.intake.id, syncVersion = written.intake.syncVersion, slot = written.slot)

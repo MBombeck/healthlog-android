@@ -28,7 +28,10 @@ import kotlinx.serialization.json.jsonPrimitive
  *   that day (`resolve-slot-instant.ts`), a dose taken in the plan of its own
  *   day (`attribute-intake.ts` with the archived plans);
  * - a delete checks the version and the key it is given, also of a row that is
- *   deleted already (`delete-intake-event.ts`), and it is not idempotent.
+ *   deleted already (`delete-intake-event.ts`), and it is not idempotent;
+ * - before 1.49 (read at v1.48.5) every slot is written over, the bulk route
+ *   files a dose that was taken by its time alone and never by the slot it names
+ *   (`entry-attribution.ts`), and "extra" is not known (`record-intake/attribution.ts`).
  */
 class DoseServer(
     val medicationId: String = "med-1",
@@ -192,10 +195,10 @@ class DoseServer(
     /** `named-slot.ts`: a named slot counts when it lies behind the dose, or when its window is open. */
     private fun bound(takenAt: Instant, named: Instant?): Instant? {
         val slot = named?.let { slotNear(it) } ?: return band(takenAt)
-        return if (slot <= takenAt + Duration.ofMinutes(5) || takenAt >= slot - opens) slot else band(takenAt)
+        return if (slot <= takenAt + Duration.ofMinutes(5) || (!isBefore149 && takenAt >= slot - opens)) slot else band(takenAt)
     }
 
-    private fun resolve(entry: JsonObject, takenAt: Instant?, skipped: Boolean, via: String): Outcome {
+    private fun resolve(entry: JsonObject, takenAt: Instant?, skipped: Boolean, via: String, isBulk: Boolean): Outcome {
         val key = entry.text("idempotencyKey")
         val write = Write(takenAt, skipped, key, via)
         entry.instant("forceSlotInstant")?.takeIf { !skipped }?.let { pin ->
@@ -205,9 +208,9 @@ class DoseServer(
         }
         val named = entry.instant("scheduledFor")
         val slot = when {
-            entry.flag("extraDose") -> null
+            entry.flag("extraDose") && !isBefore149 -> null
             skipped -> if (named != null) nearestPlanned(named) else band(now())
-            else -> bound(checkNotNull(takenAt), named)
+            else -> bound(checkNotNull(takenAt), named.takeUnless { isBulk && isBefore149 })
         }
         if (slot != null) return onto(slot, write)
         rows.firstOrNull { key != null && it.key == key }?.let { return Outcome("duplicate", it, null) }
@@ -220,7 +223,7 @@ class DoseServer(
     private fun bulk(json: JsonObject): Reply {
         val entries = json.getValue("entries").jsonArray.map { it.jsonObject }.mapIndexed { index, entry ->
             val skipped = entry.flag("skipped")
-            val outcome = resolve(entry, entry.instant("takenAt"), skipped, via = "APP")
+            val outcome = resolve(entry, entry.instant("takenAt"), skipped, via = "APP", isBulk = true)
             val row = outcome.row
             val fields = listOfNotNull(
                 "\"index\":$index", "\"status\":\"${outcome.status}\"", outcome.reason?.let { "\"reason\":\"$it\"" },
@@ -241,7 +244,7 @@ class DoseServer(
     /** `POST /api/medications/{id}/intake`. */
     private fun single(json: JsonObject): Reply {
         val skipped = json.flag("skipped")
-        val outcome = resolve(json, if (skipped) null else json.instant("takenAt") ?: now(), skipped, via = "APP")
+        val outcome = resolve(json, if (skipped) null else json.instant("takenAt") ?: now(), skipped, via = "APP", isBulk = false)
         if (outcome.reason != null) return refusal(422, "medications.intake.force_slot.${outcome.reason.removePrefix("force_slot_")}")
         val extra = if (isBefore149) "" else ""","alreadyTaken":${outcome.status == "alreadyTaken"},"slotInstant":${outcome.slot.json}"""
         return data(bare(checkNotNull(outcome.row)).dropLast(1) + "$extra}")

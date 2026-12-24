@@ -192,6 +192,7 @@ class AppContainer(
         medicationsStore.bindAuthenticatedSessionRegistry(authenticatedSessionRegistry, ownerIDProvider = ownerIDProvider)
         medicationsStore.derivedIntakeSynthesisEnabledProvider = { medicationSlotGate.synthesisEnabled }
         medicationsStore.profileTimeZoneProvider = { profileTimeZoneBox.current }
+        medicationsRepo.profileTimeZoneProvider = { profileTimeZoneBox.current }
         settingsStore.onProfileTimeZoneChange = profileTimeZoneBox::update
         // A module the server calls off goes in the same moment.
         background.launch { api.setModuleDisabledHandler { module -> moduleGate.applyDisabled(wireKey = module) } }

@@ -112,7 +112,6 @@ class EditProfileState(internal val settings: SettingsStore) {
     }
 
     private fun commitNow() {
-        if (!validationPasses) return
         val patch = buildPatch() ?: return
         Task {
             isSaving = true
@@ -134,22 +133,28 @@ class EditProfileState(internal val settings: SettingsStore) {
         }
     }
 
+    /**
+     * What differs and can be sent. A field that says what is wrong with it
+     * stays in the form and keeps none of the others waiting: on iOS 1.7 one of
+     * them stops the whole page, without a word.
+     */
     internal fun buildPatch(): ProfilePatch? {
         var patch = ProfilePatch()
         val name = form.displayName.trimmingWhitespacesAndNewlines()
-        if (name != baseline.displayName) patch = patch.copy(displayName = ProfilePatch.text(name))
+        if (name != baseline.displayName && EditProfileFormValidator.displayNameError(`for` = name) == null) patch = patch.copy(displayName = ProfilePatch.text(name))
         val birthday = if (hasDateOfBirth) dateOfBirth else null
         if (!sameDay(birthday, baseline.dateOfBirth)) patch = patch.copy(dateOfBirth = birthday?.let { RecordPatchField.Set(it) } ?: RecordPatchField.Clear)
         if (form.gender != baseline.gender) patch = patch.copy(gender = form.gender.serverValue?.let { RecordPatchField.Set(it) } ?: RecordPatchField.Clear)
         val height = form.heightCm.trim()
-        if (height != baseline.heightCm) patch = patch.copy(heightCm = height.toIntOrNull()?.let { RecordPatchField.Set(it) } ?: RecordPatchField.Clear)
+        if (height != baseline.heightCm && heightValidationError == null) patch = patch.copy(heightCm = height.toIntOrNull()?.let { RecordPatchField.Set(it) } ?: RecordPatchField.Clear)
         val fullName = form.fullName.trimmingWhitespacesAndNewlines()
-        if (fullName != baseline.fullName) patch = patch.copy(fullName = ProfilePatch.text(fullName))
+        if (fullName != baseline.fullName && EditProfileFormValidator.fullNameError(`for` = fullName) == null) patch = patch.copy(fullName = ProfilePatch.text(fullName))
         val insurer = form.insurerName.trimmingWhitespacesAndNewlines()
-        if (insurer != baseline.insurerName) patch = patch.copy(insurerName = ProfilePatch.text(insurer))
-        patch = insuranceDiff(form.insuranceNumber, form.insuranceCountry, form.insuranceGroupNumber, baseline, offersInsuranceCountry, into = patch)
+        if (insurer != baseline.insurerName && EditProfileFormValidator.insurerNameError(`for` = insurer) == null) patch = patch.copy(insurerName = ProfilePatch.text(insurer))
+        // Number, country and group are judged together, so they go together.
+        if (insuranceValidationError == null) patch = insuranceDiff(form.insuranceNumber, form.insuranceCountry, form.insuranceGroupNumber, baseline, offersInsuranceCountry, into = patch)
         val ik = form.insurerIkNumber.trimmingWhitespacesAndNewlines()
-        if (ik != baseline.insurerIkNumber) patch = patch.copy(insurerIkNumber = ProfilePatch.text(ik))
+        if (ik != baseline.insurerIkNumber && EditProfileFormValidator.insurerIkNumberError(`for` = ik) == null) patch = patch.copy(insurerIkNumber = ProfilePatch.text(ik))
         return patch.takeUnless { it.isEmpty }
     }
 
@@ -168,9 +173,6 @@ class EditProfileState(internal val settings: SettingsStore) {
             return EditProfileFormValidator.insuranceNumberError(`for` = form.insuranceNumber, country = form.insuranceCountry)
                 ?: if (InsuranceNumberCountry.hasGroupNumber(form.insuranceCountry)) EditProfileFormValidator.groupNumberError(`for` = form.insuranceGroupNumber) else null
         }
-
-    private val validationPasses: Boolean
-        get() = EditProfileFormValidator.displayNameError(`for` = form.displayName) == null && heightValidationError == null && identityValidationError == null
 
     companion object {
         private const val COMMIT_DEBOUNCE = 600L

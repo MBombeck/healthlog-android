@@ -10,12 +10,8 @@ object EditProfileFormValidator {
     const val identityTextMaxLength = 120
 
     fun displayNameError(`for`: String): String? {
-        val trimmed = `for`.trimmingWhitespacesAndNewlines()
-        return when {
-            trimmed.isEmpty() -> localized("Please enter a display name.")
-            trimmed.characterCount > 50 -> localized("50 characters max.")
-            else -> null
-        }
+        // Nobody has to have one. iOS 1.7 asks for it, and without it never saves the rest of the page either.
+        return if (`for`.trimmingWhitespacesAndNewlines().characterCount > 50) localized("50 characters max.") else null
     }
 
     fun heightError(`for`: String): String? {
@@ -53,3 +49,5 @@ object EditProfileFormValidator {
         return if (compact.isEmpty() || (compact.length == 9 && compact.all { it.isDigit() })) null else localized("The insurer ID must be 9 digits.")
     }
 }
+
+// omitted: t_please_enter_a_display_name_8540: nobody has to have one, see displayNameError

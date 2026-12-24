@@ -3,7 +3,9 @@ package dev.healthlog.android.screens.personalsettings
 import dev.healthlog.android.models.ProfilePatch
 import dev.healthlog.android.models.UserProfile
 import dev.healthlog.android.models.records.RecordPatchField
+import dev.healthlog.android.screens.settings.SettingsWorld
 import dev.healthlog.android.util.localized
+import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
@@ -14,13 +16,12 @@ import org.robolectric.annotation.Config
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [36])
 class EditProfileScreenValidationTests {
-    private val required = localized("Please enter a display name.")
     private val tooLong = localized("50 characters max.")
 
     @Test
     fun displayName() {
-        assertEquals(required, EditProfileFormValidator.displayNameError(`for` = ""))
-        assertEquals(required, EditProfileFormValidator.displayNameError(`for` = "   "))
+        assertNull("nobody has to have one", EditProfileFormValidator.displayNameError(`for` = ""))
+        assertNull(EditProfileFormValidator.displayNameError(`for` = "   "))
         assertNull(EditProfileFormValidator.displayNameError(`for` = "Anna"))
         assertEquals(tooLong, EditProfileFormValidator.displayNameError(`for` = "a".repeat(51)))
     }
@@ -29,9 +30,21 @@ class EditProfileScreenValidationTests {
     fun `the footer is silent until someone typed`() {
         assertNull(EditProfileState.displayNameFooterError("", hasUserEdited = false))
         assertNull(EditProfileState.displayNameFooterError("a".repeat(80), hasUserEdited = false))
-        assertEquals(required, EditProfileState.displayNameFooterError("", hasUserEdited = true))
+        assertNull(EditProfileState.displayNameFooterError("", hasUserEdited = true))
         assertEquals(tooLong, EditProfileState.displayNameFooterError("a".repeat(75), hasUserEdited = true))
         assertNull(EditProfileState.displayNameFooterError("Anna", hasUserEdited = true))
+    }
+
+    /** On iOS 1.7 one such field, an empty display name above all, keeps the whole page from being saved, and nothing says so. */
+    @Test
+    fun `a field that cannot be sent keeps no other one waiting`() = runBlocking {
+        val state = EditProfileState(SettingsWorld().container.settingsStore)
+        state.settings.load()
+        state.loadBaseline()
+        state.edit { it.copy(displayName = "  ", heightCm = "17", fullName = "R. Example", insurerIkNumber = "12") }
+        assertEquals(ProfilePatch(displayName = RecordPatchField.Clear, fullName = RecordPatchField.Set("R. Example")), state.buildPatch())
+        state.edit { it.copy(heightCm = "180") }
+        assertEquals(RecordPatchField.Set(180), state.buildPatch()?.heightCm)
     }
 
     @Test

@@ -113,7 +113,7 @@ private fun IdentitySection(state: EditProfileState) {
         header = { HLSectionHeader(localizedString("Identity")) },
         footer = if (length == null) null else ({ HLFormErrorText(length) }),
     ) {
-        FieldRow(localizedString("Display name"), localizedString("Required"), state.form.displayName, "editProfile.displayName", autofill = ContentType.PersonFullName) { typed ->
+        FieldRow(localizedString("Display name"), localizedString("Optional"), state.form.displayName, "editProfile.displayName", autofill = ContentType.PersonFullName) { typed ->
             state.edit { it.copy(displayName = typed) }
         }
     }
@@ -253,3 +253,4 @@ private suspend fun decode(context: Context, uri: Uri): Bitmap? = withContext(Di
 // inlined: featureKeys: EditProfileState.offersInsuranceCountry
 // inlined: HLSpace.xs 3 of 4: the foot of a Section has this gap
 // inlined: font hlSubhead 1 of 2: one text says Change photo or Add photo
+// omitted: t_required_4850: the display name is optional, see EditProfileFormValidator

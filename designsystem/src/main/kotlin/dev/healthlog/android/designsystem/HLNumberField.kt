@@ -75,6 +75,16 @@ object HLNumberEntry {
         return State.Valid(rounded)
     }
 
+    /**
+     * The same for a field that opened with [stored]. Its text can have fewer
+     * places than the number: left as it was written, it is still that number.
+     * iOS 1.7 sends the rounded one, and looking at a dose of 0.125 changes it.
+     */
+    fun state(of: String, stored: Double?, range: ClosedFloatingPointRange<Double>?, fractionDigits: IntRange?, locale: Locale): State {
+        val read = state(of, range, fractionDigits, locale)
+        return if (stored != null && read is State.Valid && of == text(stored, fractionDigits, locale)) State.Valid(stored) else read
+    }
+
     fun value(from: String, range: ClosedFloatingPointRange<Double>? = null, fractionDigits: IntRange? = null, locale: Locale = Locale.getDefault()): Double? =
         state(from, range, fractionDigits, locale).value
 
@@ -124,7 +134,7 @@ fun HLNumberField(
     example: Double? = null,
 ) {
     val locale = Locale.getDefault()
-    fun entry(text: String) = HLNumberEntry.state(text, range, fractionDigits, locale)
+    fun entry(text: String) = HLNumberEntry.state(text, stored = value, range, fractionDigits, locale)
     var text by rememberSaveable { mutableStateOf(HLNumberEntry.text(value, fractionDigits, locale)) }
     var isFocused by remember { mutableStateOf(false) }
     val focus = remember { FocusRequester() }

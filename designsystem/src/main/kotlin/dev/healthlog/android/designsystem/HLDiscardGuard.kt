@@ -16,13 +16,17 @@ object HLDiscardGuard {
 fun HlDiscardGuard(isDirty: Boolean, isPresented: Boolean, onDismissQuestion: () -> Unit, isSaving: Boolean = false, onDiscard: () -> Unit) {
     val sheet = LocalHLSheetHost.current
     SideEffect { sheet?.interactiveDismissDisabled = isDirty || isSaving }
-    HlConfirmDestructive(
-        title = localizedString("form.discard.confirm.title"),
-        isPresented = isPresented,
-        onDismiss = onDismissQuestion,
-        confirm = localizedString("form.discard.confirm.discard"),
-        message = localizedString("form.discard.confirm.message"),
-        cancel = localizedString("form.discard.confirm.keep"),
-        action = onDiscard,
-    )
+    HlDiscardQuestion(if (isPresented) Unit else null, onDismissQuestion) { onDiscard() }
 }
+
+/** The question alone, for a form that stays and fills itself with something else: with the day in [presenting], say. */
+@Composable
+fun <Item : Any> HlDiscardQuestion(presenting: Item?, onDismiss: () -> Unit, onDiscard: (Item) -> Unit) = HlConfirmDestructive(
+    title = localizedString("form.discard.confirm.title"),
+    presenting = presenting,
+    onDismiss = onDismiss,
+    confirm = localizedString("form.discard.confirm.discard"),
+    message = { localizedString("form.discard.confirm.message") },
+    cancel = localizedString("form.discard.confirm.keep"),
+    action = onDiscard,
+)

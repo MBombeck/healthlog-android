@@ -53,8 +53,23 @@ enum class TimeBucket(override val rawValue: String) : RawRepresentable {
             week -> "records.bucket.week"
         }
 
-    /** A wide window holds the narrow ones: a record of this week is one of this year too. */
+    /** A wide window holds the narrow ones, as long as nothing began in between; see [includes] with a day. */
     fun includes(recordBucket: TimeBucket): Boolean = recordBucket <= this
+
+    /**
+     * Whether a day falls into this window. Asked of the day itself: a week can
+     * begin in the old year, and iOS 1.7 shows its December under "This year".
+     */
+    fun includes(achievedAt: Instant, now: Instant, calendar: Calendar = Calendar.current, firstWeekday: Int = deviceFirstWeekday): Boolean {
+        val day = calendar.day(achievedAt)
+        val today = calendar.day(now)
+        return when (this) {
+            week -> weekStart(day, firstWeekday) == weekStart(today, firstWeekday)
+            month -> day.year == today.year && day.month == today.month
+            year -> day.year == today.year
+            allTime -> true
+        }
+    }
 
     companion object {
         /** The narrowest window the day falls into. [firstWeekday]: 1 is Sunday, as the account cuts its weeks. */
@@ -66,14 +81,15 @@ enum class TimeBucket(override val rawValue: String) : RawRepresentable {
         ): TimeBucket {
             val day = calendar.day(achievedAt)
             val today = calendar.day(now)
-            fun weekStart(date: LocalDate) = date.minusDays(Math.floorMod(date.dayOfWeek.value % 7 + 1 - firstWeekday, 7).toLong())
             return when {
-                weekStart(day) == weekStart(today) -> week
+                weekStart(day, firstWeekday) == weekStart(today, firstWeekday) -> week
                 day.year == today.year && day.month == today.month -> month
                 day.year == today.year -> year
                 else -> allTime
             }
         }
+
+        private fun weekStart(date: LocalDate, firstWeekday: Int) = date.minusDays(Math.floorMod(date.dayOfWeek.value % 7 + 1 - firstWeekday, 7).toLong())
 
         /** `Calendar.current.firstWeekday` */
         val deviceFirstWeekday: Int

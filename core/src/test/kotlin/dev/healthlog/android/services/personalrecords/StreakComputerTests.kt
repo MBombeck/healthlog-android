@@ -33,6 +33,19 @@ class StreakComputerTests {
     @Test
     fun unsupportedKindReturnsEmpty() = assertEquals(emptyMap<String, PersonalRecordDTO>(), derive(points(0 to 80), kind = MetricKind.pulse))
 
+    /** The account is in Berlin, the phone on the Canaries. The total of a day begins for the phone the evening before. */
+    @Test
+    fun `a total counts for the day it is of`() {
+        val canaries = Calendar(ZoneId.of("Atlantic/Canary"))
+        val totals = (22..24).map { day ->
+            SeriesPoint(id = "p$day", at = Instant.parse("2026-12-${day - 1}T23:00:00Z"), value = 12_000.0, dayKey = "2026-12-$day")
+        }
+        val streak = StreakComputer.derive(points = totals, kind = MetricKind.steps, userId = "u1", now = Instant.parse("2026-12-24T12:00:00Z"), calendar = canaries)
+            .single { it.id == "client.steps.streak" }
+        assertEquals(3.0, streak.value, 0.0)
+        assertEquals("2026-12-24", canaries.day(streak.achievedAt).toString())
+    }
+
     @Test
     fun singleDayProducesBestDayOnly() {
         val best = derive(points(0 to 18_500)).values.single()

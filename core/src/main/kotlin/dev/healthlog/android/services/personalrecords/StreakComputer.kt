@@ -6,7 +6,9 @@ import dev.healthlog.android.models.SeriesPoint
 import dev.healthlog.android.util.Calendar
 import dev.healthlog.android.util.HLNumberFormat
 import dev.healthlog.android.util.localized
+import dev.healthlog.android.util.tryOrNull
 import java.time.Instant
+import java.time.LocalDate
 
 /** The best day and the longest row of days, from the daily numbers of a year. */
 object StreakComputer {
@@ -33,12 +35,18 @@ object StreakComputer {
 
     data class DailyTotal(val day: Instant, val value: Double, val sourceId: String?)
 
-    /** One row a day, the oldest first. A day without anything is no day. */
+    /**
+     * One row a day, the oldest first. A day without anything is no day. A total
+     * says which day of the account it is of; read by its moment alone, as on
+     * iOS 1.7, it slips a day back on a phone west of the account.
+     */
     fun dailyTotals(from: List<SeriesPoint>, calendar: Calendar): List<DailyTotal> = from
-        .groupBy { calendar.startOfDay(it.at) }
+        .groupBy { point -> point.dayKey?.let(::localDay)?.let { calendar.date(it.year, it.monthValue, it.dayOfMonth) } ?: calendar.startOfDay(point.at) }
         .map { (day, points) -> DailyTotal(day = day, value = points.fold(0.0) { sum, point -> sum + point.value }, sourceId = points.first().id) }
         .filter { it.value > 0 }
         .sortedBy { it.day }
+
+    private fun localDay(key: String): LocalDate? = tryOrNull { LocalDate.parse(key) }
 
     /** The first of several equal ones, as `max(by:)` finds it. */
     fun bestDayRecord(dailyTotals: List<DailyTotal>, config: KindConfig, userId: String, now: Instant): PersonalRecordDTO? {

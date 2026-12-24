@@ -214,6 +214,10 @@ class MedicationsRepository(
         idempotencyKey: String,
     ): MedicationIntake {
         if (patch.skipped == true) throw IntakeWriteRefusal.byRowID
+        // Queued without what the page showed, nobody can say whether the row is still that one.
+        if (seen == null && (patch.skipped != null || patch.takenAt !is PatchField.Absent)) {
+            throw HLError.WriteConflictUnresolved(IntakeUndoPrecondition.changedSinceSeenCode)
+        }
         val intake = if (seen != null && !stillNeeds(patch, medicationId, eventId, seen)) {
             seen.applying(patch).asIntake(eventId, medicationId)
         } else {

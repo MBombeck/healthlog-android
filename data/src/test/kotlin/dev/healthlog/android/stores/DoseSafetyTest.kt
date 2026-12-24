@@ -570,6 +570,26 @@ class DoseSafetyTest {
     }
 
     @Test
+    fun `nor does an undo that waited take the dose of somebody else`() = onMain {
+        for (features in listOf(DoseServer.ALL, emptySet())) {
+            val what = if (features.isEmpty()) "server before 1.49" else "server of today"
+            begin(features = features)
+            val phone = Phone().open()
+            phone.store.markIntakeQuickUndoable(phone.row(morning).id, IntakeStatus.taken, now)
+            isDown = true
+            phone.undo.performUndo()
+            assertEquals("$what: open meanwhile", "pending", phone.shows(morning))
+            isDown = false
+            val other = now.plusSeconds(60)
+            doses.changedElsewhere(checkNotNull(doses.at(morning)).id, takenAt = other)
+            phone.sendWhatWaits()
+            assertEquals("$what: the dose stands", other, doses.at(morning)?.takenAt)
+            assertEquals("$what: told", listOf(OutboxKind.deleteIntake.rawValue), phone.givenUp.map { it.kind })
+            assertEquals("$what: and shown", "taken $other", phone.shows(morning))
+        }
+    }
+
+    @Test
     fun `a skipped dose that was taken after all is skipped again by undo`() = onMain {
         doses.changedElsewhere(checkNotNull(doses.at(morning)).id, takenAt = null, skipped = true)
         val phone = Phone().open()
@@ -806,12 +826,16 @@ class DoseSafetyTest {
                 ),
             )
         }
-        val payload = OutboxQueue.Payloads.UpdateIntake("med-1", phone.row(morning).id, MedicationsRepository.IntakePatch(skipped = true))
-        phone.world.outbox.enqueue(OutboxQueue.Operation(kind = OutboxKind.updateIntake, payload = OutboxQueue.Payloads.encode(payload)))
+        for (patch in listOf(MedicationsRepository.IntakePatch(skipped = true), MedicationsRepository.IntakePatch(takenAt = now, skipped = false))) {
+            val payload = OutboxQueue.Payloads.UpdateIntake("med-1", phone.row(morning).id, patch)
+            phone.world.outbox.enqueue(OutboxQueue.Operation(kind = OutboxKind.updateIntake, payload = OutboxQueue.Payloads.encode(payload)))
+        }
+        val delete = OutboxQueue.Payloads.DeleteIntake("med-1", phone.row(morning).id)
+        phone.world.outbox.enqueue(OutboxQueue.Operation(kind = OutboxKind.deleteIntake, payload = OutboxQueue.Payloads.encode(delete)))
         phone.sendWhatWaits()
-        assertEquals(emptyList<String>(), byRow())
+        assertEquals("nothing went out", emptyList<String>(), server.asked.filter { !it.startsWith("GET") })
         assertFalse(checkNotNull(doses.at(morning)).holdsAnswer)
-        assertEquals("told, three times", 3, phone.givenUp.size)
+        assertEquals("told, five times", 5, phone.givenUp.size)
         assertEquals(emptyList<OutboxKind>(), phone.waiting())
     }
 

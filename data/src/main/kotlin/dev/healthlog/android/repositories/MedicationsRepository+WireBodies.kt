@@ -78,6 +78,10 @@ class IntakeUndoPrecondition private constructor(val syncVersion: Int?, val idem
         )
     }
 
+    /** The same question asked of a row, for a server that does not know it. A version it does not name counts as the same. */
+    internal fun isMet(rowVersion: Int?, rowKey: String?): Boolean =
+        (syncVersion == null || rowVersion == null || syncVersion == rowVersion) && (idempotencyKey == null || idempotencyKey == rowKey)
+
     override fun equals(other: Any?): Boolean =
         other is IntakeUndoPrecondition && syncVersion == other.syncVersion && idempotencyKey == other.idempotencyKey
 

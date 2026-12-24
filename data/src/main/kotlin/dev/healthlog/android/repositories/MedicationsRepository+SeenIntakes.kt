@@ -137,7 +137,8 @@ internal fun SeenIntake.asIntake(id: String, medicationId: String): MedicationIn
  * Deletes a row only while it is what the person saw. [expected] goes to the
  * server, which checks it in one step. What a page saw is held against the row
  * once more when the version alone moved on, for nothing the page shows has
- * changed then; and where the server cannot check, before a [late] delete.
+ * changed then; and where the server cannot check, before a [late] delete. One
+ * that is late and names nothing but the row is not sent.
  */
 internal suspend fun MedicationsRepository.deleteAsSeen(
     medicationId: String,
@@ -151,8 +152,16 @@ internal suspend fun MedicationsRepository.deleteAsSeen(
     suspend fun rowSaying(shown: SeenIntake): PaginatedIntakeEvent? = currentRow(medicationId, eventId, shown.scheduledFor)
         ?.also { if (!shown.says(it.takenAt, it.skipped)) throw IntakeUndoPrecondition.changedSinceSeenNotice }
 
+    if (late && expected == null && seen == null) throw IntakeUndoPrecondition.changedSinceSeenNotice
     val serverChecks = expected?.queryItems(capabilities = capabilityDefaults).orEmpty().isNotEmpty()
-    if (seen != null && late && !serverChecks && rowSaying(seen) == null) return
+    if (late && !serverChecks) {
+        if (seen != null) {
+            rowSaying(seen) ?: return
+        } else {
+            val row = historyPage(medicationId, limit = historyPageLimit).events.firstOrNull { it.id == eventId } ?: return
+            if (expected?.isMet(row.syncVersion, row.idempotencyKey) != true) throw IntakeUndoPrecondition.changedSinceSeenNotice
+        }
+    }
     try {
         deleteIntakeRequest(medicationId, eventId, expected, idempotencyKey)
     } catch (error: HLError) {

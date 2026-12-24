@@ -50,6 +50,7 @@ import dev.healthlog.android.models.HealthKitBackfillWindow
 import dev.healthlog.android.repositories.CategoryAssignmentMap
 import dev.healthlog.android.stores.AppContainer
 import dev.healthlog.android.util.Task
+import dev.healthlog.android.util.tryOrNull
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 
@@ -63,9 +64,10 @@ internal fun HealthKitPermissionStep(container: AppContainer, permissions: Onboa
     val permission = remember { OnboardingPermissionRequest() }
     var backfillWindow by rememberSaveable { mutableStateOf(HealthKitBackfillWindow.default) }
     var categoryMap by remember { mutableStateOf<CategoryAssignmentMap?>(null) }
-    var detours by remember { mutableStateOf(emptySet<OnboardingPermissions.HealthDetour>()) }
+    // Null until the phone has said it: the parts come in together, so none may push the others down afterwards.
+    var detours by remember { mutableStateOf<Set<OnboardingPermissions.HealthDetour>?>(null) }
     LaunchedEffect(container) { categoryMap = container.measurementCategoriesRepo.categoryMap() }
-    LaunchedEffect(permissions, permission.outcome) { detours = permissions.healthDetours() }
+    LaunchedEffect(permissions, permission.outcome) { detours = tryOrNull { permissions.healthDetours() }.orEmpty() }
     // The page goes, so nothing that was asked from it may publish onto what replaced it.
     DisposableEffect(permission) { onDispose { permission.invalidate() } }
     fun request() {
@@ -98,6 +100,7 @@ internal fun HealthKitPermissionStep(container: AppContainer, permissions: Onboa
         modifier = Modifier.fillMaxSize(),
         page = HLColor.background,
     ) { barHeight ->
+        val known = detours ?: return@HlBottomBar
         CompositionLocalProvider(LocalSafeAreaInsets provides PaddingValues(bottom = barHeight)) {
             ScrollView {
                 Column(Modifier.fillMaxWidth().padding(top = HLSpace.lg), Arrangement.spacedBy(HLSpace.lg)) {
@@ -109,9 +112,11 @@ internal fun HealthKitPermissionStep(container: AppContainer, permissions: Onboa
                             font = Font.hlBody, foregroundStyle = HLText.secondary,
                         )
                     }
-                    if (detours.isNotEmpty()) Detours(detours, Modifier.padding(horizontal = HLSpace.lg))
+                    // Decided once: a detour that is behind the person moves no other part in anew.
+                    val first = remember { if (known.isEmpty()) 1 else 2 }
+                    if (known.isNotEmpty()) Detours(known, Modifier.entrance(1).padding(horizontal = HLSpace.lg))
                     val orderedGroups = categoryMap?.let { HealthKitPermissionGroup.ordered(by = it) } ?: HealthKitPermissionGroup.onboardingDefaults
-                    HLCard(modifier = Modifier.entrance(1).padding(horizontal = HLSpace.lg)) {
+                    HLCard(modifier = Modifier.entrance(first).padding(horizontal = HLSpace.lg)) {
                         Column(verticalArrangement = Arrangement.spacedBy(HLSpace.md)) {
                             for (group in orderedGroups) {
                                 key(group.id) {
@@ -124,7 +129,7 @@ internal fun HealthKitPermissionStep(container: AppContainer, permissions: Onboa
                             }
                         }
                     }
-                    BackfillWindowPicker(backfillWindow, { backfillWindow = it }, Modifier.entrance(2).padding(horizontal = HLSpace.lg))
+                    BackfillWindowPicker(backfillWindow, { backfillWindow = it }, Modifier.entrance(first + 1).padding(horizontal = HLSpace.lg))
                 }
             }
         }

@@ -195,11 +195,10 @@ private fun AnamnesisCard(icon: String, title: String, prompt: String, text: Str
             Image(icon, font = Font.hlIcon(HLIconSize.rowAction), foregroundStyle = HLText.secondary)
             Text(title, font = Font.hlHeadline, foregroundStyle = HLText.primary)
         }
-        TextField(prompt, text, onChange, Modifier.testTag(identifier), Font.hlBody, growsVertically = true)
+        TextField(prompt, text, onChange, Modifier.testTag(identifier), Font.hlBody, growsVertically = true, minLines = 1, maxLines = 4)
     }
 }
 
 // omitted: appeared, entranceOffset, cardAnimation: entrance in WelcomeStep.kt
 // inlined: header, saveThenContinue, cards: SetupQuestionPage and save above
-// omitted: size 1, size 4: the field grows with its text, the page scrolls
 // inlined: onboarding.anamnesis.continue, onboarding.anamnesis.skip: SetupQuestionPage puts them together

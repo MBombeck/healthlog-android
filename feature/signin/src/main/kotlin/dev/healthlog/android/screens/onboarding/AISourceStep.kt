@@ -1,5 +1,6 @@
 package dev.healthlog.android.screens.onboarding
 
+import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -7,12 +8,14 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
 import dev.healthlog.android.designsystem.AISourceCard
 import dev.healthlog.android.designsystem.AISourceCardState
 import dev.healthlog.android.designsystem.AISourceChoicePicker
 import dev.healthlog.android.designsystem.AISourceOption
 import dev.healthlog.android.designsystem.AISourceOptions
 import dev.healthlog.android.designsystem.Font
+import dev.healthlog.android.designsystem.HLSpace
 import dev.healthlog.android.designsystem.HLText
 import dev.healthlog.android.designsystem.Text
 import dev.healthlog.android.designsystem.choiceSubtitle
@@ -61,6 +64,8 @@ internal fun AISourceStep(
         title = localizedString("Choose your assistant"),
         subtitle = localizedString("HealthLog can add findings and a coach. Pick how — privately on your device, online from your provider, or not at all. You can change this anytime in Settings."),
         name = "onboarding.aiSource",
+        // On iOS the note is a part of the page like the cards, not one of the answers.
+        spacing = HLSpace.xl,
         onContinue = {
             container.commit(selection)
             onNext()
@@ -89,7 +94,7 @@ private fun AppContainer.commit(mode: AIMode) {
 }
 
 @Composable
-private fun FollowUpNote(text: String) = Text(text, font = Font.hlCaption, foregroundStyle = HLText.secondary)
+private fun FollowUpNote(text: String) = Text(text, Modifier.padding(top = HLSpace.xs), Font.hlCaption, foregroundStyle = HLText.secondary)
 
 private val AISourceOption.card: AISourceCard
     get() {

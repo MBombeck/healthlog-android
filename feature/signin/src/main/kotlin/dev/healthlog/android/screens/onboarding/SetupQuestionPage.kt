@@ -14,6 +14,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Dp
 import dev.healthlog.android.designsystem.Font
 import dev.healthlog.android.designsystem.HLButton
 import dev.healthlog.android.designsystem.HLColor
@@ -36,6 +37,8 @@ internal fun SetupQuestionPage(
     subtitle: String,
     /** Begins the identifiers of the two buttons: `<name>.continue`, `<name>.skip`. */
     name: String,
+    /** Between the answers. */
+    spacing: Dp = HLSpace.lg,
     isLoading: Boolean = false,
     dismissesKeyboard: Boolean = false,
     /** What the last "Continue" left to say. */
@@ -62,7 +65,7 @@ internal fun SetupQuestionPage(
                     Text(title, font = Font.hlTitle1, foregroundStyle = HLText.primary)
                     Text(subtitle, font = Font.hlBody, foregroundStyle = HLText.secondary)
                 }
-                Column(Modifier.entranceAfter(milliseconds = 50), Arrangement.spacedBy(HLSpace.lg)) { content() }
+                Column(Modifier.entranceAfter(milliseconds = 50), Arrangement.spacedBy(spacing)) { content() }
                 Spacer(Modifier.height(HLSpace.xxl))
             }
         }

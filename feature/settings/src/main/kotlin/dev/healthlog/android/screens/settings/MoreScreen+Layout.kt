@@ -18,6 +18,7 @@ object MoreScreen {
         }
 
         val achievementsRow = Row("achievements", "trophy.fill", "Achievements", "Badges, milestones")
+        val cycleRow = Row("cycle", "drop.fill", "Cycle", "Calendar, predictions, phases")
         val workoutsRow = Row("workouts", "figure.run", "Workouts", "Workouts from Apple Health")
         val timelineRow = Row("timeline", "calendar.day.timeline.left", "timeline.title", "timeline.more.subtitle")
         val measurementsRow = Row("measurements", "list.bullet.rectangle", "Measurements", "Every reading, newest first")
@@ -39,15 +40,16 @@ object MoreScreen {
 
         val recordsRows: List<Row> = listOf(timelineRow, achievementsRow, workoutsRow, measurementsRow)
         val clinicalRows: List<Row> = listOf(
-            aboutMeRow, vorsorgeRow, medicalSourcesRow, labsRow, imagingRow, illnessRow, seizuresRow, documentsRow, mentalWellbeingRow,
+            aboutMeRow, vorsorgeRow, medicalSourcesRow, labsRow, imagingRow, illnessRow, seizuresRow, documentsRow, mentalWellbeingRow, cycleRow,
         )
         val renderedRows: List<Row> = listOf(
-            aboutMeRow, vorsorgeRow, medicalSourcesRow, labsRow, imagingRow, illnessRow, seizuresRow, documentsRow, mentalWellbeingRow,
+            aboutMeRow, vorsorgeRow, medicalSourcesRow, labsRow, imagingRow, illnessRow, seizuresRow, documentsRow, mentalWellbeingRow, cycleRow,
             nutritionRow, environmentRow, timelineRow, achievementsRow, workoutsRow, measurementsRow, signOutRow, deleteAccountRow,
         )
     }
 }
 
-// omitted: cycleSectionTitle, cycleRow, cycleSettingsRow, t_cycle_5186, t_calendar_predictions_phases_10c6, more_cyclesettings_title, t_turn_tracking_on_or_off_apple_health_syn_5306: who sees the cycle is decided by a gate that comes with its package
+// omitted: cycleSectionTitle: nothing reads it on iOS
+// omitted: cycleSettingsRow, more_cyclesettings_title, t_turn_tracking_on_or_off_apple_health_syn_5306: the page of Apple Health, where iOS has the switch of the cycle; here it is a module of the account
 // omitted: personalRecordsRow, t_personal_records_506e, t_best_values_streaks_milestones_bffa: the browser has no page for it, so the row comes with its screen
 // omitted: allergiesRow, familyHistoryRow, allergies_list_title, more_allergies_subtitle, familyhistory_list_title: rows of the page "About me"

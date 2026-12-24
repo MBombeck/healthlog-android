@@ -16,6 +16,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshots.SnapshotStateList
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalUriHandler
@@ -46,7 +47,9 @@ import dev.healthlog.android.models.MetricKind
 import dev.healthlog.android.models.ModuleKey
 import dev.healthlog.android.models.RelatedLink
 import dev.healthlog.android.repositories.MedicationAlreadyTaken
+import dev.healthlog.android.screens.WellbeingDestinations
 import dev.healthlog.android.screens.capture.CapturePickerSheet
+import dev.healthlog.android.screens.cycle.CycleCaptureSheet
 import dev.healthlog.android.screens.insights.InsightsMetricRoutes
 import dev.healthlog.android.screens.insights.InsightsMetricScreen
 import dev.healthlog.android.screens.insights.InsightsMetricScreenState
@@ -55,6 +58,8 @@ import dev.healthlog.android.screens.medications.MedicationIntakeForm
 import dev.healthlog.android.screens.medications.MedicationsDestinations
 import dev.healthlog.android.screens.medications.MedicationsScreen
 import dev.healthlog.android.screens.medications.QuickMarkQueuedBanner
+import dev.healthlog.android.screens.isWellbeingRoute
+import dev.healthlog.android.screens.mood.MoodScreen
 import dev.healthlog.android.screens.settings.HlMoreDestinations
 import dev.healthlog.android.screens.settings.MoreScreen
 import dev.healthlog.android.screens.settings.WebArea
@@ -68,6 +73,7 @@ import dev.healthlog.android.stores.AppRouter.TabIdentifier
 import dev.healthlog.android.stores.MedicationDetailRoute
 import dev.healthlog.android.stores.MedicationsStore
 import dev.healthlog.android.stores.UndoCoordinator
+import dev.healthlog.android.stores.WellbeingRoute
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.KnownServerVersion
 import dev.healthlog.android.util.Task
@@ -104,6 +110,8 @@ private class AuthenticatedShellState(private val container: AppContainer) {
     val router: AppRouter get() = container.appRouter
     var showCapturePicker by mutableStateOf(false)
     var showIntakeForm by mutableStateOf(false)
+    var showMoodQuickEntrySheet by mutableStateOf(false)
+    var showCycleCaptureSheet by mutableStateOf(false)
 
     /** A dose from the capture sheet waits for the network. */
     var quickIntakeQueuedAt: Instant? by mutableStateOf(null)
@@ -228,12 +236,33 @@ private fun TabContent(tab: TabIdentifier, container: AppContainer) {
                         HLSettingsActionRow(localizedString("Blood pressure"), HLSettingsActionRow.Presents.push, Modifier.testTag("insights.bloodPressure")) {
                             router.insightsPath += MetricKind.bloodPressure
                         }
+                        if (container.moduleGate.isEnabled(ModuleKey.mood)) {
+                            HLSettingsActionRow(localizedString("Mood"), HLSettingsActionRow.Presents.push, Modifier.testTag("insights.mood")) {
+                                router.insightsPath += WellbeingRoute.mood
+                            }
+                        }
                     }
                 },
-                destination = { if (it is MetricKind) MetricPage(it, container) else MedicationsDestinations(it, container, router.insightsPath) },
+                destination = {
+                    when {
+                        it is MetricKind -> MetricPage(it, container)
+                        isWellbeingRoute(it) -> WellbeingPage(it, container, router.insightsPath)
+                        else -> MedicationsDestinations(it, container, router.insightsPath)
+                    }
+                },
             )
-        TabIdentifier.more -> NavigationStack(router.morePath, root = { MoreScreen(container) }, destination = { HlMoreDestinations(it, container) })
+        TabIdentifier.more -> NavigationStack(
+            router.morePath,
+            root = { MoreScreen(container) },
+            destination = { if (isWellbeingRoute(it)) WellbeingPage(it, container, router.morePath) else HlMoreDestinations(it, container) },
+        )
     }
+}
+
+@Composable
+private fun WellbeingPage(route: Any, container: AppContainer, path: SnapshotStateList<Any>) {
+    val openURL = LocalUriHandler.current
+    WellbeingDestinations(route, container, path, onFillInBrowser = { openURL.open(WebArea.mentalWellbeing, container.configuredServer) })
 }
 
 @Composable
@@ -279,13 +308,17 @@ private fun CapturePicker(shell: AuthenticatedShellState, container: AppContaine
         if (!wasShown || isShown) return@OnChange
         val action = shell.pendingCaptureAction ?: return@OnChange
         shell.pendingCaptureAction = null
-        when (val area = webArea(action)) {
-            null -> shell.showIntakeForm = true
-            else -> openURL.open(area, container.configuredServer)
+        when (action) {
+            CapturePickerSheet.CaptureAction.medication -> shell.showIntakeForm = true
+            CapturePickerSheet.CaptureAction.mood -> shell.showMoodQuickEntrySheet = true
+            CapturePickerSheet.CaptureAction.cycle -> shell.showCycleCaptureSheet = true
+            CapturePickerSheet.CaptureAction.measurement, CapturePickerSheet.CaptureAction.symptom -> webArea(action)?.let { openURL.open(it, container.configuredServer) }
         }
     }
+    OnChange(shell.router.moodQuickEntryRequestCount) { _, _ -> shell.showMoodQuickEntrySheet = true }
     Sheet(shell.showCapturePicker, onDismiss = { shell.showCapturePicker = false }) {
         CapturePickerSheet(
+            showsCycleRow = container.cycleGate.isCycleTrackingAvailable,
             showsSymptomRow = gate.isEnabled(ModuleKey.illness) && takesSymptoms(KnownServerVersion.observed.value),
             showsMedicationRow = gate.isEnabled(ModuleKey.medications),
             showsMoodRow = gate.isEnabled(ModuleKey.mood),
@@ -303,13 +336,16 @@ private fun CapturePicker(shell: AuthenticatedShellState, container: AppContaine
             shell.showIntakeForm = false
         })
     }
+    Sheet(shell.showMoodQuickEntrySheet, onDismiss = { shell.showMoodQuickEntrySheet = false }) {
+        MoodScreen(container.moodStore, container.moodTagCatalogStore, container.moodTagManagementStore)
+    }
+    Sheet(shell.showCycleCaptureSheet, onDismiss = { shell.showCycleCaptureSheet = false }) { CycleCaptureSheet(container.cycleStore, container.settingsStore.unitPreferences) }
 }
 
 /** Null: the app does it itself. */
 private fun webArea(of: CapturePickerSheet.CaptureAction): WebArea? = when (of) {
     CapturePickerSheet.CaptureAction.measurement -> WebArea.measurements
-    CapturePickerSheet.CaptureAction.medication -> null
-    CapturePickerSheet.CaptureAction.mood -> WebArea.mood
+    CapturePickerSheet.CaptureAction.medication, CapturePickerSheet.CaptureAction.mood, CapturePickerSheet.CaptureAction.cycle -> null
     CapturePickerSheet.CaptureAction.symptom -> WebArea.illness
 }
 

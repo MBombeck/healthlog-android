@@ -21,6 +21,7 @@ import dev.healthlog.android.services.isAtLeast
 import dev.healthlog.android.stores.AppContainer
 import dev.healthlog.android.stores.MoreRoute
 import dev.healthlog.android.stores.SettingsRoute
+import dev.healthlog.android.stores.WellbeingRoute
 import dev.healthlog.android.util.KnownServerVersion
 import dev.healthlog.android.util.observed
 
@@ -71,6 +72,7 @@ private fun ClinicalSectionRows(container: AppContainer) {
     val server = container.configuredServer
     val gate = container.moduleGate
     MoreRow(MoreScreen.Layout.aboutMeRow) { openURL.open(WebArea.profile, server) }
+    if (container.cycleGate.isCycleTrackingAvailable) MoreRow(MoreScreen.Layout.cycleRow, HLSettingsActionRow.Presents.push) { container.appRouter.morePath += WellbeingRoute.cycle }
     if (gate.isEnabled(ModuleKey.labs)) MoreRow(MoreScreen.Layout.labsRow) { openURL.open(WebArea.labs, server) }
     if (MoreScreen.isImagingAvailable(gate.modules, featureKeys = ServerFeatureKeys.observed.value)) {
         MoreRow(MoreScreen.Layout.imagingRow) { openURL.open(WebArea.imaging, server) }
@@ -81,7 +83,7 @@ private fun ClinicalSectionRows(container: AppContainer) {
     if (gate.isEnabled(ModuleKey.inboundDocuments)) MoreRow(MoreScreen.Layout.documentsRow) { openURL.open(WebArea.documents, server) }
     if (gate.isEnabled(ModuleKey.nutrients)) MoreRow(MoreScreen.Layout.nutritionRow) { openURL.open(WebArea.nutrients, server) }
     if (gate.isEnabled(ModuleKey.environment)) MoreRow(MoreScreen.Layout.environmentRow) { openURL.open(WebArea.environment, server) }
-    if (gate.isEnabled(ModuleKey.mentalHealth)) MoreRow(MoreScreen.Layout.mentalWellbeingRow) { openURL.open(WebArea.mentalWellbeing, server) }
+    if (gate.isEnabled(ModuleKey.mentalHealth)) MoreRow(MoreScreen.Layout.mentalWellbeingRow, HLSettingsActionRow.Presents.push) { container.appRouter.morePath += WellbeingRoute.mentalWellbeing }
     MoreRow(MoreScreen.Layout.vorsorgeRow) { openURL.open(WebArea.checkups, server) }
     MoreRow(MoreScreen.Layout.medicalSourcesRow, HLSettingsActionRow.Presents.push) { container.appRouter.morePath += MoreRoute.medicalSources }
 }

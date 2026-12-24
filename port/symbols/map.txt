@@ -4,6 +4,7 @@
 # how much room the symbol takes on iOS, so the text beside it stays in place.
 # After a change: build.py (and measure.swift on a Mac for a new name).
 # Android names no brand for it; the fingerprint is what its own dialogs show.
+airplane | flight
 archivebox | inventory_2
 arrow.clockwise | refresh
 arrow.clockwise.circle | change_circle
@@ -15,23 +16,40 @@ arrow.triangle.2.circlepath | sync
 arrow.up | arrow_upward
 arrow.up.left.and.arrow.down.right | open_in_full
 arrow.up.right | arrow_outward
+arrow.uturn.backward | undo
 arrow.uturn.backward.circle | undo
 arrow.uturn.backward.circle.fill | undo
 arrowtriangle.down.fill | arrow_drop_down | fill
 arrowtriangle.up.fill | arrow_drop_up | fill
 bandage | healing
+banknote | payments
+bathtub | bathtub
+battery.25percent | battery_low
+bed.double | bed
 bell | notifications
 bell.badge.fill | notifications_unread | fill
 bell.fill | notifications | fill
+bicycle | pedal_bike
+birthday.cake | cake
+bolt | bolt
 bolt.circle | offline_bolt
 book | menu_book
+book.closed | book_2
 books.vertical | newsstand
+brain | neurology
 brain.head.profile | psychology
+briefcase | work
 calendar | calendar_month
 calendar.day.timeline.left | view_timeline
+camera | photo_camera
 camera.viewfinder | center_focus_weak
+car | directions_car
+cart | shopping_cart
+cat | pets
 chart.bar.xaxis | bar_chart
 chart.line.flattrend.xyaxis | show_chart
+chart.line.uptrend.xyaxis | trending_up
+chart.xyaxis.line | show_chart
 checklist | checklist
 checkmark | own:check
 checkmark.circle | check_circle
@@ -48,6 +66,7 @@ chevron.right | chevron_right
 chevron.up | keyboard_arrow_up
 chevron.up.chevron.down | unfold_more
 circle | circle
+circle.circle | radio_button_checked
 circle.dashed | own:dashed_circle
 circle.dotted | own:dotted_circle
 circle.fill | circle | fill
@@ -55,40 +74,65 @@ circle.slash | block
 clock | schedule
 clock.arrow.circlepath | history
 clock.badge.exclamationmark | running_with_errors
+cloud | cloud
+cloud.bolt | thunderstorm
+cloud.moon | partly_cloudy_night
+cloud.rain | rainy
 cloud.sun | partly_cloudy_day
 cross.case.fill | medical_services | fill
+cup.and.saucer | local_cafe
 diamond.fill | own:rhombus | fill
 doc.on.doc | content_copy
 doc.text | description
 doc.text.magnifyingglass | find_in_page
+dog | pets
+drop | water_drop
 drop.fill | water_drop | fill
+dumbbell | fitness_center
 ellipsis | own:ellipsis
 envelope.badge.person.crop.fill | contact_mail | fill
+exclamationmark.bubble | feedback
 exclamationmark.circle | error
 exclamationmark.shield.fill | gpp_maybe | fill
 exclamationmark.triangle | warning
 exclamationmark.triangle.fill | warning | fill
 eye | visibility
 eye.slash | visibility_off
+face.dashed | sentiment_neutral
 face.smiling | mood
+face.smiling.inverse | mood | fill
 faceid | fingerprint
 figure | man
 figure.arms.open | accessibility_new
+figure.child | child_care
+figure.dance | sports_gymnastics
 figure.run | directions_run
 figure.stairs | stairs_2
 figure.stand | man
 figure.strengthtraining.functional | exercise
 figure.walk | directions_walk
+figure.walk.departure | directions_walk
 figure.walk.diamond | directions_walk
 figure.walk.motion | directions_walk
+film | movie
 flag.checkered | sports_score
+flame | local_fire_department
 flame.fill | local_fire_department | fill
+folder | folder
+fork.knife | restaurant
+fork.knife.circle | dining
 forward.end | own:forward_to_end
 function | function
+gamecontroller | sports_esports
 gearshape | settings
+gift | redeem
 globe | language
+graduationcap | school
 hand.raised | front_hand
 hand.tap | touch_app
+hand.thumbsdown | thumb_down
+hand.thumbsup | thumb_up
+hands.and.sparkles | volunteer_activism
 headphones | headphones
 heart | favorite
 heart.circle.fill | favorite | fill
@@ -112,20 +156,33 @@ lock.shield.fill | shield_lock | fill
 lungs | pulmonology
 lungs.fill | pulmonology | fill
 minus | remove
+minus.circle | do_not_disturb_on
 minus.circle.fill | do_not_disturb_on | fill
+moon | dark_mode
 moon.fill | dark_mode | fill
+moon.stars | moon_stars
 moon.zzz | bedtime
 moon.zzz.fill | bedtime | fill
+mountain.2 | landscape
+music.note | music_note
+nosign | block
 note.text | sticky_note_2
+number | tag
+paintpalette | palette
 paintpalette.fill | palette | fill
+party.popper | celebration
 pause.fill | pause | fill
 pencil | edit
 pencil.tip | ink_pen
+person | person
+person.2 | group
 person.badge.key.fill | passkey | fill
 person.crop.circle | account_circle
 person.crop.circle.badge.plus | person_add
 person.crop.circle.fill | account_circle | fill
 person.text.rectangle | id_card
+phone | call
+pill | pill
 pills | own:pills
 pills.circle | pill
 pills.fill | own:pills | fill
@@ -138,6 +195,7 @@ plus.circle.fill | add_circle | fill
 powerplug.fill | power | fill
 questionmark.circle | help
 rectangle.portrait.and.arrow.right | logout
+repeat | repeat
 rosette | award_star
 ruler | straighten
 scalemass | weight
@@ -145,6 +203,8 @@ scalemass.fill | weight | fill
 server.rack | dns
 shippingbox | package_2
 slider.horizontal.3 | own:sliders
+smoke | smoking_rooms
+snowflake | ac_unit
 sparkles | own:sparkles
 speaker.wave.2.fill | volume_up | fill
 square.and.arrow.down | download
@@ -157,18 +217,24 @@ star | star
 star.fill | star | fill
 stethoscope | stethoscope
 stop.fill | stop | fill
+sun.max | sunny
 sun.max.fill | light_mode | fill
 syringe | syringe
 syringe.fill | syringe | fill
+tag | sell
+takeoutbag.and.cup.and.straw | fastfood
 testtube.2 | labs
 text.book.closed | book
 text.bubble | chat
+theatermasks | theater_comedy
+thermometer | thermometer
 thermometer.medium | thermometer
 trash | delete
 trash.fill | delete | fill
 tray | inbox
 tray.and.arrow.down | move_to_inbox
 tray.full.fill | inbox | fill
+tree | park
 trophy.fill | trophy | fill
 viewfinder | crop_free
 waterbottle | water_bottle
@@ -176,6 +242,7 @@ waveform.path | airwave
 waveform.path.ecg | ecg
 waveform.path.ecg.rectangle | monitor_heart
 wifi.slash | wifi_off
+wineglass | wine_bar
 xmark | close
 xmark.circle | cancel
 xmark.circle.fill | cancel | fill

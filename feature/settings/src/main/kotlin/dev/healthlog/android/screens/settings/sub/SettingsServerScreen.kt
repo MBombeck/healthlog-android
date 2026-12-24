@@ -3,7 +3,8 @@ package dev.healthlog.android.screens.settings.sub
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -231,8 +232,10 @@ private fun ChangeServerSheet(container: AppContainer, onCommitted: () -> Unit) 
                 )
             }
             StatusRow(pendingWrites, validationError, probeState)
+            // The spacer of iOS is an element of its own: the gap of the page stands before and after it.
+            Spacer(Modifier.height(HLSpace.lg))
             HLButton(
-                localizedString("Switch and sign in again"), Modifier.padding(top = HLSpace.lg).testTag("settings.server.changeSheet.confirm"), systemImage = "arrow.right",
+                localizedString("Switch and sign in again"), Modifier.testTag("settings.server.changeSheet.confirm"), systemImage = "arrow.right",
                 variant = HLButton.Variant.primary, isLoading = probeState == ProbeState.Probing,
             ) { Task { commit() } }
         }

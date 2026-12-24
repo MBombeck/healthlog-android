@@ -23,6 +23,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.autofill.ContentType
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
@@ -35,21 +36,23 @@ import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import dev.healthlog.android.designsystem.Button
 import dev.healthlog.android.designsystem.ControlSize
 import dev.healthlog.android.designsystem.DatePicker
 import dev.healthlog.android.designsystem.DatePickerComponent
+import dev.healthlog.android.designsystem.Font
 import dev.healthlog.android.designsystem.HLColor
 import dev.healthlog.android.designsystem.HLDeleteAction
 import dev.healthlog.android.designsystem.HLDeleteButton
 import dev.healthlog.android.designsystem.HLForm
 import dev.healthlog.android.designsystem.HLFormErrorText
 import dev.healthlog.android.designsystem.HLFormPicker
-import dev.healthlog.android.designsystem.HLLinkButton
 import dev.healthlog.android.designsystem.HLNavigationPage
 import dev.healthlog.android.designsystem.HLProfileAvatar
 import dev.healthlog.android.designsystem.HLRowTitle
 import dev.healthlog.android.designsystem.HLSectionHeader
 import dev.healthlog.android.designsystem.HLSpace
+import dev.healthlog.android.designsystem.HLText
 import dev.healthlog.android.designsystem.HLTextRole
 import dev.healthlog.android.designsystem.Label
 import dev.healthlog.android.designsystem.LabeledContent
@@ -205,10 +208,15 @@ private fun AvatarSection(settings: SettingsStore, store: AvatarStore, onSaved: 
         Row(Modifier.fillMaxWidth().padding(vertical = HLSpace.xs), Arrangement.spacedBy(HLSpace.md), Alignment.CenterVertically) {
             HLProfileAvatar(64.dp, settings.profile?.avatarInitials ?: "?", image = remember(store.image) { store.image?.asImageBitmap() })
             Column(Modifier.weight(1f), Arrangement.spacedBy(HLSpace.xs)) {
-                HLLinkButton(
-                    localizedString(if (hasImage) "Change photo" else "Add photo"), Modifier.testTag("editProfile.avatarPicker"),
-                    alignment = HLLinkButton.Alignment.leading, enabled = !isBusy,
-                ) { picker.launch(PickVisualMediaRequest(PickVisualMedia.ImageOnly)) }
+                // The label of the picker: the weight of a row title in the tint of the app, like the row under it.
+                Button(
+                    { picker.launch(PickVisualMediaRequest(PickVisualMedia.ImageOnly)) }, Modifier.testTag("editProfile.avatarPicker"), enabled = !isBusy,
+                ) {
+                    Text(
+                        localizedString(if (hasImage) "Change photo" else "Add photo"), Modifier.alpha(if (isBusy) 0.5f else 1f),
+                        Font.hlSubhead.weight(Font.Weight.semibold), HLText.primary,
+                    )
+                }
                 if (hasImage) {
                     HLDeleteButton(
                         HLDeleteButton.Form.row, HLDeleteAction.confirmed(localizedString("settings.profile.photo.remove.confirm.title")) { store.remove() },

@@ -66,7 +66,7 @@ fun SourcePriorityEditorScreen(container: AppContainer, onBack: () -> Unit) {
                 HLLazyPage { item { CenteredProgress() } }
             } else {
                 val list = rememberLazyListState()
-                HLLazyPage(state = list) {
+                HLLazyPage(state = list, spacing = HLLayout.cardGap) {
                     items(store.metricEntries, key = { it.metricKey }) { row ->
                         MetricSection(row, list) { order ->
                             haptics.performHapticFeedback(HapticFeedbackType.GestureThresholdActivate)

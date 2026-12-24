@@ -112,4 +112,4 @@ private fun performDeletion(container: AppContainer, state: DeletionSteps) {
 
 // inlined: headerTitle, introText, consentText, bullet, typeConfirmStep, stepUpCard, errorBanner, requiredConfirmation: ExplainStep and DeletionSteps.kt
 // inlined: HLCard, HLButtonPair, HLFormErrorText, delete, t_type_to_confirm_a6f8, back: DeletionSteps.kt
-// omitted: tint: the switch is green for a yes here too; a red one reads as a refusal
+// omitted: tint: HLToggleStyle, the style of every switch, sets its green nearer to the switch than the row sets its red, so the switch of iOS turns green as well

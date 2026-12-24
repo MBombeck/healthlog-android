@@ -262,7 +262,7 @@ HealthLogTests/Repositories/MedicationsIntakeRetroMutateRoundTripTests.swift	Hea
 HealthLogTests/Repositories/MedicationsReplayInvalidationTests.swift	HealthLog/Models/SyncStateDTO.swift	2	open
 HealthLogTests/Repositories/MedicationsRepositoryEfficacyTests.swift	HealthLog/Repositories/MedicationsRepository.swift	5	open
 HealthLogTests/Repositories/MedicationsRepositoryReminderIntakeTests.swift	HealthLog/Repositories/MedicationsRepository.swift	5	open
-HealthLogTests/Repositories/MentalHealthRepositoryTests.swift	HealthLog/Repositories/MentalHealthRepository.swift	8	open
+HealthLogTests/Repositories/MentalHealthRepositoryTests.swift	HealthLog/Repositories/MentalHealthRepository.swift	8	transferred
 HealthLogTests/Repositories/MoodDurableWriteTests.swift	HealthLog/Models/Mood.swift	6	open
 HealthLogTests/Repositories/MoodHealthMirrorReconcileTests.swift	HealthLog/Models/Mood.swift	4	open
 HealthLogTests/Repositories/MoodHistoryCustomRangeProfileDayTests.swift	HealthLog/Models/Mood.swift	3	open
@@ -318,7 +318,7 @@ HealthLogTests/Screens/DashboardInsightCardTitleTests.swift	HealthLog/Models/Das
 HealthLogTests/Screens/DashboardMetricsSectionStateTests.swift	HealthLog/Models/Dashboard.swift	4	open
 HealthLogTests/Screens/DashboardParallaxTests.swift	HealthLog/Models/Dashboard.swift	7	open
 HealthLogTests/Screens/DashboardSyncStatusRenderTests.swift	HealthLog/Models/Dashboard.swift	9	open
-HealthLogTests/Screens/DayLogPrefillTests.swift	HealthLog/Models/MoodDailySeries.swift	4	open
+HealthLogTests/Screens/DayLogPrefillTests.swift	HealthLog/Models/MoodDailySeries.swift	4	transferred
 HealthLogTests/Screens/DeviatingDoseFastPathTests.swift	HealthLog/Screens/Medications/ActiveMedicationRow.swift	5	open
 HealthLogTests/Screens/EditMoodSheetRoundTripTests.swift	HealthLog/Screens/Mood/EditMoodSheet.swift	6	open
 HealthLogTests/Screens/EditMoodSheetSuggestionTests.swift	HealthLog/Screens/Mood/EditMoodSheet.swift	5	open

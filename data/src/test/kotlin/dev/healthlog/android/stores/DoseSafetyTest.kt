@@ -611,11 +611,12 @@ class DoseSafetyTest {
             val taker = Phone().open()
             val skipper = Phone().open()
             isDown = true
+            val tapped = now
             taker.store.markIntakeQuick(taker.row(morning).id, IntakeStatus.taken, now)
             skipper.store.markIntakeQuick(skipper.row(morning).id, IntakeStatus.skipped, now)
             isDown = false
             for (phone in if (skipFirst) listOf(skipper, taker) else listOf(taker, skipper)) phone.sendWhatWaits()
-            assertEquals("skip first $skipFirst", start, doses.at(morning)?.takenAt)
+            assertEquals("skip first $skipFirst", tapped, doses.at(morning)?.takenAt)
             assertEquals("skip first $skipFirst", if (skipFirst) 0 else 1, skipper.told.size)
         }
     }

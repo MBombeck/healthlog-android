@@ -903,7 +903,7 @@ The repository has 2,000 minutes a month, and each job counts as a full one. In 
 | Run | What it does | Minutes |
 |---|---|---|
 | `gh workflow run CI --ref <branch> -f what=compile`, every push to a draft | the guards, then compiles what the branch touched, with its tests | about 5 |
-| `gh workflow run CI --ref <branch>`, every push to a pull request | tests the modules the branch touched and the ones that can feel it (`tools/ci/plan.py`), captures in German light and English dark | 2 to 14 |
+| `gh workflow run CI --ref <branch>`, every push to a pull request | tests the modules the branch touched and the ones that can feel it (`tools/ci/plan.py`), captures in German light and English dark | 2 to 14, estimated |
 | `gh workflow run CI --ref <branch> -f what=everything` | all modules, all four variants, every control touched, lint | about 23 |
 | every push to main | the same | about 23 |
 

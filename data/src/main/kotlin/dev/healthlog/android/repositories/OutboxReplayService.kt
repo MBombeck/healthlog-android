@@ -10,6 +10,7 @@ import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.launch
 
 /**
  * Sends the waiting writes, one after the other, oldest first. An actor in
@@ -64,11 +65,21 @@ class OutboxReplayService(
     internal var runPhase = "idle"
     internal val rerun = OutboxRerunState()
 
+    init {
+        // A change that queued up behind an older one goes out as soon as that one has.
+        outbox.onTurnWaiting = { tasks.launch { runOnce() } }
+    }
+
+    /**
+     * Only an id the app made up is ever replaced. The column of a row names
+     * the record it is about, and for the reading of a custom metric that is
+     * the reading and not the metric: iOS 1.7 puts the one in the place of the
+     * other, and the server knows no such address.
+     */
     internal fun resolveEntityId(payloadId: String, op: OutboxQueue.Operation): String {
         idRemap[payloadId]?.let { return it }
-        val clientEntityId = op.clientEntityId
-        if (clientEntityId != null && clientEntityId != payloadId && !OutboxQueue.isProvisionalEntityID(clientEntityId)) return clientEntityId
-        return payloadId
+        if (!OutboxQueue.isProvisionalEntityID(payloadId)) return payloadId
+        return op.clientEntityId?.takeUnless { OutboxQueue.isProvisionalEntityID(it) } ?: payloadId
     }
 
     /** The id the server gave a created record, for the kinds others can wait for. None of them is here yet. */

@@ -27,20 +27,41 @@ internal val resendSafeAtAnyAge: Set<OutboxKind> = OutboxReplayService.deleteKin
 /** A tap on "Take" never vanishes: these keep their row whoever cancels the send. */
 internal val takeKinds: Set<OutboxKind> = setOf(OutboxKind.takeMedication, OutboxKind.logMedicationIntake)
 
-/**
- * Stores the write, then sends it. There is no moment in which it is neither
- * stored nor on the server.
- *
- * Done: the row goes. No answer or no connection: it stays, and the caller gets
- * the error it can tell apart by `shouldPersistToOutbox`. Refused: it goes.
- */
+/** What became of a write. Refused is neither: that is thrown. */
+sealed interface WriteDelivery<out Result> {
+    data class Landed<out Result>(val value: Result) : WriteDelivery<Result>
+
+    /** Stored, and sent later. Saved as far as the person is concerned; [reason] says why not yet. */
+    data class Queued(val reason: HLError) : WriteDelivery<Nothing>
+}
+
+/** [deliver] for a caller that tells "it waits" from a refusal by `shouldPersistToOutbox`. Whoever forgets to ask reports a failure for a write that is safe. */
 suspend fun <Result> OutboxQueue.writeAhead(
     op: OutboxQueue.Operation,
     now: Instant = HLClock.now(),
     send: suspend () -> Result,
-): Result = withContext(isolation) {
-    liveSendIDs.add(op.id)
+): Result = when (val delivery = deliver(op, now, send)) {
+    is WriteDelivery.Landed -> delivery.value
+    is WriteDelivery.Queued -> throw delivery.reason
+}
+
+/**
+ * Stores the write, then sends it. There is no moment in which it is neither
+ * stored nor on the server.
+ *
+ * Done: the row goes. No answer, no connection, or an older change of the same
+ * record still waits: it stays. Refused, or not even stored: it throws.
+ */
+suspend fun <Result> OutboxQueue.deliver(
+    op: OutboxQueue.Operation,
+    now: Instant = HLClock.now(),
+    send: suspend () -> Result,
+): WriteDelivery<Result> = withContext(isolation) {
+    val targets = op.targetKeys
+    val isBehindLive = beginTurn(op, targets)
     try {
+        if (isBehindLive || isBehindWaiting(op, targets)) return@withContext WriteDelivery.Queued(queueUp(op, targets))
+        liveSendIDs.add(op.id)
         val heldToWindow = op.kind !in resendSafeAtAnyAge
         val row = if (heldToWindow) op.copy(lastError = OutboxReplayService.unconfirmedMarker(op, now)) else op
         val seenAtStart = broadcastGeneration
@@ -56,17 +77,26 @@ suspend fun <Result> OutboxQueue.writeAhead(
         }
         try {
             val result = send()
-            if (persisted) withContext(NonCancellable) { settleLanded(op.id, seenAtStart) }
-            result
+            withContext(NonCancellable) {
+                if (persisted) settleLanded(op.id, seenAtStart)
+                dropSuperseded(by = op)
+            }
+            WriteDelivery.Landed(result)
         } catch (error: Exception) {
             withContext(NonCancellable) { settleFailed(op, error, persisted, heldToWindow, seenAtStart) }
             currentCoroutineContext().ensureActive()
-            if (error is HLError && error.shouldPersistToOutbox && !persisted) throw HLError.NotPersisted(error.toString())
-            if (persisted && op.kind in takeKinds && keepsRow(cancelledBy = error)) throw HLError.Network(HLError.Underlying.WriteCancelled)
+            if (error is HLError && error.shouldPersistToOutbox) {
+                if (!persisted) throw HLError.NotPersisted(error.toString())
+                return@withContext WriteDelivery.Queued(error)
+            }
+            if (persisted && op.kind in takeKinds && keepsRow(cancelledBy = error)) {
+                return@withContext WriteDelivery.Queued(HLError.Network(HLError.Underlying.WriteCancelled))
+            }
             throw error
         }
     } finally {
         liveSendIDs.remove(op.id)
+        endTurn(targets)
     }
 }
 

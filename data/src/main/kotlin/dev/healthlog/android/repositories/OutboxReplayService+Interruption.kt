@@ -41,13 +41,23 @@ internal fun OutboxReplayService.onInterrupted(op: OutboxQueue.Operation) =
 /** Also names the record whose other writes have to wait, while this row stays. */
 internal suspend fun OutboxReplayService.holdingDependents(op: OutboxQueue.Operation, afterNonRetriable: Throwable, now: Instant): Set<String> {
     val stays = onNonRetriable(op, error = afterNonRetriable, now = now)
-    return setOfNotNull(op.clientEntityId.takeIf { stays })
+    return if (stays) op.orderKeys else emptySet()
 }
 
 internal fun OutboxReplayService.Companion.unconfirmedSince(lastError: String?): Instant? {
     if (lastError?.startsWith(unconfirmedPrefix) != true) return null
     return lastError.removePrefix(unconfirmedPrefix).toDoubleOrNull()?.let { Instant.ofEpochSecond(it.toLong()) }
 }
+
+/** The server may have it and has forgotten its key. */
+private fun isPastResendWindow(op: OutboxQueue.Operation, now: Instant): Boolean {
+    val since = OutboxReplayService.unconfirmedSince(op.lastError) ?: return false
+    return op.kind !in OutboxReplayService.externalIdDedupedKinds && now.timeIntervalSince(since) >= OutboxReplayService.unconfirmedResendWindow
+}
+
+/** Whether a row that rests still goes out by itself. One the server has, or one that is given up, keeps nobody waiting. */
+internal fun OutboxReplayService.keepsItsTurn(op: OutboxQueue.Operation, now: Instant): Boolean =
+    !isDelivered(op) && op.holdReason(maxAttempts) == null && !isPastResendWindow(op, now)
 
 /** The gate before a send. Also ends rows the server has, and those whose window is over. */
 internal suspend fun OutboxReplayService.holdsThisPass(op: OutboxQueue.Operation, now: Instant): Boolean {
@@ -56,10 +66,7 @@ internal suspend fun OutboxReplayService.holdsThisPass(op: OutboxQueue.Operation
         completeDelivery(op)
         return true
     }
-    val since = OutboxReplayService.unconfirmedSince(op.lastError)
-    if (op.kind !in OutboxReplayService.externalIdDedupedKinds && since != null &&
-        now.timeIntervalSince(since) >= OutboxReplayService.unconfirmedResendWindow
-    ) {
+    if (isPastResendWindow(op, now)) {
         retainAsDeadLetter(op, OutboxDiscardNotice.Reason.responseUnreadable, lastError = op.lastError, now = now)
         return true
     }

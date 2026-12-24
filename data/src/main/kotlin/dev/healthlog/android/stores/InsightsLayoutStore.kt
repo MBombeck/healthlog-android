@@ -82,12 +82,18 @@ class InsightsLayoutStore(
             settle(send(next))
             error = null
         } catch (cancellation: CancellationException) {
+            // Only its own change, or a sign-out would get the old layout back.
+            if (layout == next) goBack(previous)
             throw cancellation
         } catch (failure: Exception) {
-            layout = previous
-            writeCache(previous)
+            goBack(previous)
             error = failure.asHLError()
         }
+    }
+
+    private fun goBack(to: InsightsLayout) {
+        layout = to
+        writeCache(to)
     }
 
     private fun settle(answer: InsightsLayout) {

@@ -296,13 +296,18 @@ class DashboardLayoutStore(
             isShowingStaleCache = false
             error = null
         } catch (cancellation: CancellationException) {
+            if (generation == writeGeneration) goBack(rollbackTo)
             throw cancellation
         } catch (failure: Exception) {
             if (generation != writeGeneration) return
-            layout = rollbackTo
-            reconcilePinExemptionsWithLayout()
+            goBack(rollbackTo)
             error = failure.asHLError()
         }
+    }
+
+    private fun goBack(to: DashboardWidgetLayout) {
+        layout = to
+        reconcilePinExemptionsWithLayout()
     }
 
     /** A tile the server refused is not kept on the page for being new. */

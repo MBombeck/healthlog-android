@@ -32,11 +32,17 @@ suspend fun UnifiedSharingStore.produce(context: OutputContext) {
     val form = outputForm ?: return
     clearOutcome()
     outcome = UnifiedSharingStore.Outcome.Working
-    when (form) {
-        UnifiedSharingStore.OutputForm.link -> produceLink(context)
-        UnifiedSharingStore.OutputForm.pdf -> producePDF(context)
-        UnifiedSharingStore.OutputForm.zip -> produceZIP(context)
-        UnifiedSharingStore.OutputForm.fhir -> produceFHIR(context)
+    try {
+        when (form) {
+            UnifiedSharingStore.OutputForm.link -> produceLink(context)
+            UnifiedSharingStore.OutputForm.pdf -> producePDF(context)
+            UnifiedSharingStore.OutputForm.zip -> produceZIP(context)
+            UnifiedSharingStore.OutputForm.fhir -> produceFHIR(context)
+        }
+    } catch (cancellation: CancellationException) {
+        // Nobody waits any more, so nothing is being worked on either.
+        clearOutcome()
+        throw cancellation
     }
 }
 

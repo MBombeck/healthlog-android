@@ -8,7 +8,6 @@ import dev.healthlog.android.models.CoachConversationSummaryDTO
 import dev.healthlog.android.repositories.CoachConversationHistoryRepository
 import dev.healthlog.android.util.HLError
 import dev.healthlog.android.util.localized
-import dev.healthlog.android.util.tryOrNull
 import kotlinx.coroutines.CancellationException
 
 /** Earlier conversations, a page at a time, and the one that is open. */
@@ -115,9 +114,19 @@ class CoachConversationHistoryStore(private val repo: CoachConversationHistoryRe
         conversations = conversations - removed
         if (selected?.id == id) selected = null
         deleteError = null
-        if (tryOrNull { repo.deleteConversation(id) } != null) return
-        conversations = conversations.toMutableList().apply { add(minOf(index, size), removed) }
-        deleteError = localized("Couldn't delete that conversation. Please try again.")
+        fun putBack() {
+            conversations = conversations.toMutableList().apply { add(minOf(index, size), removed) }
+        }
+        try {
+            repo.deleteConversation(id)
+        } catch (cancellation: CancellationException) {
+            // `didLoad` goes with the account.
+            if (didLoad) putBack()
+            throw cancellation
+        } catch (_: Exception) {
+            putBack()
+            deleteError = localized("Couldn't delete that conversation. Please try again.")
+        }
     }
 
     fun clearError() {

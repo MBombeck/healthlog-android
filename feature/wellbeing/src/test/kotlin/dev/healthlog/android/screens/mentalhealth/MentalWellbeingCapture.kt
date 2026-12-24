@@ -37,6 +37,11 @@ class MentalWellbeingCapture(variant: CaptureVariant) : WellbeingCapture(variant
     @Test
     fun chooseFirst() = page("16-mental-choose-first", WellbeingWorld(WellbeingWorld.Mode.empty)) { waitForTag("mentalHealth.choose.phq9") }
 
+    @Test
+    fun chooseLoading() = screen(
+        "16-mental-choose-loading", WellbeingWorld().apply { mode = WellbeingWorld.Mode.silent }, content = { WellbeingStack(it.container, WellbeingRoute.mentalWellbeing) },
+    ) { shown -> waitFor { shown.container.mentalHealthStore.isLoading } }
+
     /** A server that keeps its questions to itself: the check-in is in the browser. */
     @Test
     fun chooseInBrowser() = page("16-mental-choose-browser", WellbeingWorld(handsOutQuestions = false)) { waitForTag("mentalHealth.choose.phq9") }

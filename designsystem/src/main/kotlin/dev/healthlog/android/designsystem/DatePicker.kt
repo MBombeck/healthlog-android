@@ -121,6 +121,29 @@ fun DatePicker(
     }
 }
 
+/** `.datePickerStyle(.graphical)`: the month stands open, and under it the time on a capsule. */
+@Composable
+fun GraphicalDatePicker(
+    selection: Instant,
+    onChange: (Instant) -> Unit,
+    modifier: Modifier = Modifier,
+    earliest: Instant? = null,
+    latest: Instant? = null,
+    zone: ZoneId = HLClock.zone(),
+) = Column(modifier.fillMaxWidth(), Arrangement.spacedBy(HLSpace.sm), Alignment.CenterHorizontally) {
+    val shown = selection.atZone(zone)
+    CalendarMonth(
+        shown.toLocalDate(), earliest?.atZone(zone)?.toLocalDate(), latest?.atZone(zone)?.toLocalDate(), HLClock.now().atZone(zone).toLocalDate(),
+        LocalConfiguration.current.locales[0],
+    ) { date ->
+        var next = ZonedDateTime.of(date, shown.toLocalTime(), zone).toInstant()
+        if (earliest != null && next < earliest) next = earliest
+        if (latest != null && next > latest) next = latest
+        onChange(next)
+    }
+    DatePicker(selection, onChange, displayedComponents = setOf(DatePickerComponent.hourAndMinute), earliest = earliest, latest = latest, zone = zone)
+}
+
 @Composable
 private fun DateCapsules(
     selection: Instant,

@@ -4849,6 +4849,9 @@
     <string name="mentalhealth_band_sci_belowthreshold">Möglicher Insomnie-Bereich</string>
     <string name="mentalhealth_band_who5_good">Gutes Wohlbefinden</string>
     <string name="mentalhealth_band_who5_low">Niedrigeres Wohlbefinden</string>
+    <string name="mentalhealth_card_fill">Ausfüllen</string>
+    <string name="mentalhealth_card_history">Verlauf</string>
+    <string name="mentalhealth_card_lasttaken">Zuletzt ausgefüllt</string>
     <string name="mentalhealth_chooseprompt">Check-in auswählen</string>
     <string name="mentalhealth_considerprofessional">Dein Wert liegt in einem Bereich, in dem ein Gespräch mit einer Fachperson helfen kann. Das ist ein behutsamer Hinweis, keine Diagnose.</string>
     <string name="mentalhealth_considerwellbeing">Dein Wohlbefinden liegt gerade in einem niedrigeren Bereich. Es kann guttun, mit einer vertrauten Person oder einer Fachperson darüber zu sprechen. Das ist ein behutsamer Hinweis, keine Diagnose.</string>
@@ -4864,13 +4867,18 @@
     <string name="mentalhealth_crisisresource_findahelpline_name">Find a Helpline (weltweites Verzeichnis)</string>
     <string name="mentalhealth_crisisresource_krisenchat_name">krisenchat (24/7-Chat, junge Menschen)</string>
     <string name="mentalhealth_crisisresource_lifeline988_name">988 Suicide &amp; Crisis Lifeline</string>
+    <string name="mentalhealth_crisisresource_numero3114_name">3114, nationale Nummer zur Suizidprävention (Frankreich, rund um die Uhr, kostenlos)</string>
     <string name="mentalhealth_crisisresource_nummergegenkummer_name">Nummer gegen Kummer (für junge Menschen)</string>
+    <string name="mentalhealth_crisisresource_psychologicalassistance12356_name">Nationale Hotline für psychologische Hilfe 12356 (Festlandchina, mindestens 18 Stunden am Tag, Zeiten je Provinz)</string>
     <string name="mentalhealth_crisisresource_samu_name">SAMU, medizinischer Notruf (Brasilien)</string>
     <string name="mentalhealth_crisisresource_sns24_name">SNS 24, psychologische Beratung (Portugal, rund um die Uhr, Option 4 wählen)</string>
     <string name="mentalhealth_crisisresource_sosvozamiga_name">SOS Voz Amiga (Portugal, täglich 15:30 bis 0:30 Uhr)</string>
     <string name="mentalhealth_crisisresource_suicideprevention109_name">Suizidpräventions-Telefon 109 (Südkorea, rund um die Uhr, kostenlos)</string>
     <string name="mentalhealth_crisisresource_telefonseelsorge_name">TelefonSeelsorge (rund um die Uhr, kostenlos, vertraulich)</string>
     <string name="mentalhealth_crisisresource_telefonseelsorgeat_name">Telefonseelsorge Österreich (rund um die Uhr, kostenlos, vertraulich)</string>
+    <string name="mentalhealth_crisisresource_telefonzaufania116111_name">Telefon für Kinder und Jugendliche 116 111 (Polen, rund um die Uhr, kostenlos, anonym)</string>
+    <string name="mentalhealth_crisisresource_telefonzaufania116123_name">Telefon für Erwachsene in seelischer Krise 116 123 (Polen, rund um die Uhr, kostenlos, anonym)</string>
+    <string name="mentalhealth_crisisresource_telefonoamico_name">Telefono Amico Italia (Italien, rund um die Uhr)</string>
     <string name="mentalhealth_crisisresource_zelfmoordlijn1813_name">Zelfmoordlijn 1813 (Belgien, rund um die Uhr, kostenlos, anonym)</string>
     <string name="mentalhealth_crisisresource_zelfmoordpreventie113_name">113 Zelfmoordpreventie (Niederlande, rund um die Uhr, kostenlos, anonym, auch per Chat)</string>
     <string name="mentalhealth_disclaimer">Dies ist ein Screening-Selbsttest, keine Diagnose. Ein hoher oder niedriger Wert bedeutet nicht, dass eine Erkrankung vorliegt oder nicht. Nur eine qualifizierte Fachperson kann eine Diagnose stellen. Bei Sorgen sprich bitte mit deiner Ärztin oder deinem Arzt.</string>
@@ -4908,14 +4916,21 @@
     <string name="mentalhealth_optinnote">Freiwillig und privat: Deine einzelnen Antworten sind verschlüsselt, bleiben aus dem KI-Coach und aus Exporten heraus und werden nie geteilt.</string>
     <string name="mentalhealth_progress">{current} / {total}</string>
     <string name="t_mentalhealth_progress_3969">%1$s / %2$s</string>
+    <string name="t_mentalhealth_progress_question_7816">Frage %1$s von %2$s</string>
     <string name="mentalhealth_result_bandlabel">Bereich für dieses Screening</string>
     <string name="mentalhealth_result_provisionalnote">Offline gespeichert. Dein Ergebnis wird synchronisiert, sobald du wieder online bist.</string>
+    <string name="t_mentalhealth_result_scoreof_3d8c">von %1$s</string>
     <string name="mentalhealth_result_takeanother">Weiteren Check-in machen</string>
     <string name="mentalhealth_result_title">Dein Ergebnis</string>
     <string name="mentalhealth_result_totallabel">Gesamtwert</string>
     <string name="mentalhealth_start">Starten</string>
     <string name="mentalhealth_submit">Ergebnis ansehen</string>
     <string name="mentalhealth_submitting">Wird gespeichert…</string>
+    <plurals name="t_mentalhealth_trend_sincefirst_0032"><item quantity="one">Seit deinem ersten Check-in am %1$s: %2$s%3$s Punkt.</item><item quantity="other">Seit deinem ersten Check-in am %1$s: %2$s%3$s Punkte.</item></plurals>
+    <plurals name="t_mentalhealth_trend_sinceprevious_b9cd"><item quantity="one">Seit deinem vorigen Check-in am %1$s: %2$s%3$s Punkt.</item><item quantity="other">Seit deinem vorigen Check-in am %1$s: %2$s%3$s Punkte.</item></plurals>
+    <string name="t_mentalhealth_trend_verdict_improved_250c">Das erreicht die Veränderung von %1$s Punkten, die Studien als bedeutsam ansehen, in die bessere Richtung.</string>
+    <string name="t_mentalhealth_trend_verdict_withinthresho_973e">Das ist weniger als die Veränderung von %1$s Punkten, die Studien als bedeutsam ansehen.</string>
+    <string name="t_mentalhealth_trend_verdict_worsened_841e">Das erreicht die Veränderung von %1$s Punkten, die Studien als bedeutsam ansehen, in die weniger gute Richtung.</string>
     <string name="mentalhealth_wording_historyunvalidated">Beantwortet in einer nicht wissenschaftlich validierten Übersetzung</string>
     <string name="mentalhealth_wording_originalnote">Die Fragen stehen im geprüften Originalwortlaut.</string>
     <string name="mentalhealth_wording_resultunvalidated">Beantwortet in einer Übersetzung, die nicht wissenschaftlich validiert ist; nimm das Ergebnis als Orientierung.</string>
@@ -6595,6 +6610,10 @@
     <string name="settings_unitsystem_imperial">Imperial</string>
     <string name="settings_unitsystem_metric">Metrisch</string>
     <string name="settings_unitsystem_title">Einheitensystem</string>
+    <string name="settings_week_start_auto">Automatisch</string>
+    <string name="settings_week_start_monday">Montag</string>
+    <string name="settings_week_start_saturday">Samstag</string>
+    <string name="settings_week_start_sunday">Sonntag</string>
     <string name="setup_areas_activity">Aktivität und Training</string>
     <string name="setup_areas_bloodpressure">Blutdruck</string>
     <string name="setup_areas_body">Wähle beliebig viele; sie entscheiden, welche Module eingeschaltet sind.</string>

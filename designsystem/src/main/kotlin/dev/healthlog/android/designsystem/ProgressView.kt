@@ -1,7 +1,10 @@
 package dev.healthlog.android.designsystem
 
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.withInfiniteAnimationFrameMillis
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.progressSemantics
 import androidx.compose.runtime.Composable
@@ -42,6 +45,17 @@ fun ProgressView(modifier: Modifier = Modifier, controlSize: ControlSize = Contr
                 )
             }
         }
+    }
+}
+
+/** `ProgressView(value:)` in the linear style: a line that fills. */
+@Composable
+fun ProgressView(value: Double, modifier: Modifier = Modifier, tint: Color = HLAccent.userBrandTint) {
+    val shown by animateFloatAsState(value.coerceIn(0.0, 1.0).toFloat(), hlAnimation(HLMotion.progress()), label = "progress")
+    Canvas(modifier.fillMaxWidth().height(6.dp).progressSemantics(value.toFloat())) {
+        val round = CornerRadius(size.height / 2)
+        drawRoundRect(SystemColor.tertiarySystemFill, cornerRadius = round)
+        drawRoundRect(tint, size = Size(size.width * shown, size.height), cornerRadius = round)
     }
 }
 

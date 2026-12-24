@@ -4849,6 +4849,9 @@
     <string name="mentalhealth_band_sci_belowthreshold">Mogelijk bereik van slapeloosheid</string>
     <string name="mentalhealth_band_who5_good">Goed welzijn</string>
     <string name="mentalhealth_band_who5_low">Lager welzijn</string>
+    <string name="mentalhealth_card_fill">Invullen</string>
+    <string name="mentalhealth_card_history">Geschiedenis</string>
+    <string name="mentalhealth_card_lasttaken">Laatst ingevuld</string>
     <string name="mentalhealth_chooseprompt">Kies een check-in</string>
     <string name="mentalhealth_considerprofessional">Je score ligt in een bereik waarbij een gesprek met een zorgverlener kan helpen. Dit is een voorzichtige suggestie, geen diagnose.</string>
     <string name="mentalhealth_considerwellbeing">Je welzijn ligt op dit moment in een lager bereik. Het kan helpen om erover te praten met iemand die je vertrouwt of met een zorgverlener. Dit is een voorzichtige suggestie, geen diagnose.</string>
@@ -4864,13 +4867,18 @@
     <string name="mentalhealth_crisisresource_findahelpline_name">Find a Helpline (wereldwijd overzicht)</string>
     <string name="mentalhealth_crisisresource_krisenchat_name">krisenchat (24/7 chat, jongeren)</string>
     <string name="mentalhealth_crisisresource_lifeline988_name">988 Suicide &amp; Crisis Lifeline</string>
+    <string name="mentalhealth_crisisresource_numero3114_name">3114, nationaal nummer voor zelfmoordpreventie (Frankrijk, dag en nacht, gratis)</string>
     <string name="mentalhealth_crisisresource_nummergegenkummer_name">Nummer gegen Kummer (voor jongeren)</string>
+    <string name="mentalhealth_crisisresource_psychologicalassistance12356_name">Nationale hulplijn voor psychologische hulp 12356 (vasteland van China, ten minste 18 uur per dag, tijden per provincie)</string>
     <string name="mentalhealth_crisisresource_samu_name">SAMU, medische spoedhulp (Brazilië)</string>
     <string name="mentalhealth_crisisresource_sns24_name">SNS 24, psychologische hulp (Portugal, dag en nacht, keuze 4)</string>
     <string name="mentalhealth_crisisresource_sosvozamiga_name">SOS Voz Amiga (Portugal, dagelijks van 15.30 tot 0.30 uur)</string>
     <string name="mentalhealth_crisisresource_suicideprevention109_name">Zelfmoordpreventielijn 109 (Zuid-Korea, dag en nacht, gratis)</string>
     <string name="mentalhealth_crisisresource_telefonseelsorge_name">TelefonSeelsorge (dag en nacht, gratis, vertrouwelijk)</string>
     <string name="mentalhealth_crisisresource_telefonseelsorgeat_name">Telefonseelsorge Österreich (dag en nacht, gratis, vertrouwelijk)</string>
+    <string name="mentalhealth_crisisresource_telefonzaufania116111_name">Hulplijn voor kinderen en jongeren 116 111 (Polen, dag en nacht, gratis, anoniem)</string>
+    <string name="mentalhealth_crisisresource_telefonzaufania116123_name">Hulplijn voor volwassenen in emotionele crisis 116 123 (Polen, dag en nacht, gratis, anoniem)</string>
+    <string name="mentalhealth_crisisresource_telefonoamico_name">Telefono Amico Italia (Italië, dag en nacht)</string>
     <string name="mentalhealth_crisisresource_zelfmoordlijn1813_name">Zelfmoordlijn 1813 (België, dag en nacht, gratis, anoniem)</string>
     <string name="mentalhealth_crisisresource_zelfmoordpreventie113_name">113 Zelfmoordpreventie (Nederland, dag en nacht, gratis, anoniem, ook via chat)</string>
     <string name="mentalhealth_disclaimer">Dit is een zelftest voor screening, geen diagnose. Een hoge of lage score betekent niet dat je wel of geen aandoening hebt. Alleen een bevoegde zorgverlener kan een diagnose stellen. Maak je je zorgen, praat dan met je arts.</string>
@@ -4908,14 +4916,21 @@
     <string name="mentalhealth_optinnote">Vrijwillig en privé: je afzonderlijke antwoorden worden versleuteld, blijven buiten de AI-coach en exports en worden nooit gedeeld.</string>
     <string name="mentalhealth_progress">{current} / {total}</string>
     <string name="t_mentalhealth_progress_3969">%1$s / %2$s</string>
+    <string name="t_mentalhealth_progress_question_7816">Vraag %1$s van %2$s</string>
     <string name="mentalhealth_result_bandlabel">Bereik voor deze screening</string>
     <string name="mentalhealth_result_provisionalnote">Offline opgeslagen. Je resultaat wordt gesynchroniseerd zodra je weer online bent.</string>
+    <string name="t_mentalhealth_result_scoreof_3d8c">van %1$s</string>
     <string name="mentalhealth_result_takeanother">Nog een check-in doen</string>
     <string name="mentalhealth_result_title">Je resultaat</string>
     <string name="mentalhealth_result_totallabel">Totaalscore</string>
     <string name="mentalhealth_start">Starten</string>
     <string name="mentalhealth_submit">Bekijk mijn resultaat</string>
     <string name="mentalhealth_submitting">Opslaan…</string>
+    <plurals name="t_mentalhealth_trend_sincefirst_0032"><item quantity="one">Sinds je eerste check-in op %1$s: %2$s%3$s punt.</item><item quantity="other">Sinds je eerste check-in op %1$s: %2$s%3$s punten.</item></plurals>
+    <plurals name="t_mentalhealth_trend_sinceprevious_b9cd"><item quantity="one">Sinds je vorige check-in op %1$s: %2$s%3$s punt.</item><item quantity="other">Sinds je vorige check-in op %1$s: %2$s%3$s punten.</item></plurals>
+    <string name="t_mentalhealth_trend_verdict_improved_250c">Dat bereikt de verandering van %1$s punten die studies als betekenisvol zien, in de betere richting.</string>
+    <string name="t_mentalhealth_trend_verdict_withinthresho_973e">Dat is minder dan de verandering van %1$s punten die studies als betekenisvol zien.</string>
+    <string name="t_mentalhealth_trend_verdict_worsened_841e">Dat bereikt de verandering van %1$s punten die studies als betekenisvol zien, in de minder goede richting.</string>
     <string name="mentalhealth_wording_historyunvalidated">Beantwoord in een niet wetenschappelijk gevalideerde vertaling</string>
     <string name="mentalhealth_wording_originalnote">De vragen staan in de gevalideerde oorspronkelijke formulering.</string>
     <string name="mentalhealth_wording_resultunvalidated">Beantwoord in een vertaling die niet wetenschappelijk gevalideerd is; zie de uitkomst als een indicatie.</string>
@@ -6595,6 +6610,10 @@
     <string name="settings_unitsystem_imperial">Imperiaal</string>
     <string name="settings_unitsystem_metric">Metrisch</string>
     <string name="settings_unitsystem_title">Eenhedenstelsel</string>
+    <string name="settings_week_start_auto">Automatisch</string>
+    <string name="settings_week_start_monday">Maandag</string>
+    <string name="settings_week_start_saturday">Zaterdag</string>
+    <string name="settings_week_start_sunday">Zondag</string>
     <string name="setup_areas_activity">Activiteit en trainingen</string>
     <string name="setup_areas_bloodpressure">Bloeddruk</string>
     <string name="setup_areas_body">Kies er zoveel als je wilt; ze bepalen welke modules aan staan.</string>

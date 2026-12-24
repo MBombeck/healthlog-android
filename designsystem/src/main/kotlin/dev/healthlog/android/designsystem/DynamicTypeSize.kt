@@ -1,5 +1,9 @@
 package dev.healthlog.android.designsystem
 
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.Density
 import kotlin.math.abs
 
 /**
@@ -29,10 +33,24 @@ enum class DynamicTypeSize(private val bodySize: Float) {
     val isAccessibilitySize: Boolean
         get() = this >= accessibility1
 
+    internal val scale: Float
+        get() = bodySize / BODY_SIZE
+
     companion object {
         /** @param bodySize the height in dp that text of [BODY_SIZE] sp has on this device */
         fun of(bodySize: Float): DynamicTypeSize = entries.minBy { abs(it.bodySize - bodySize) }
     }
+}
+
+/** `.dynamicTypeSize(...largest)`: the words inside grow no further, because what they stand in does not grow. */
+@Composable
+fun DynamicTypeSizeLimit(largest: DynamicTypeSize, content: @Composable () -> Unit) {
+    if (LocalDynamicTypeSize.current <= largest) return content()
+    CompositionLocalProvider(
+        LocalDensity provides Density(LocalDensity.current.density, fontScale = largest.scale),
+        LocalDynamicTypeSize provides largest,
+        content = content,
+    )
 }
 
 /** Points of `.body` at the default size. */

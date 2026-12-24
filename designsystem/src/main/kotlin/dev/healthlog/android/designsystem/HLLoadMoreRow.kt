@@ -49,10 +49,19 @@ fun HLLoadMoreRow(hasMore: Boolean, isLoading: Boolean, modifier: Modifier = Mod
         HLLoadMoreRow.Shape.Hidden -> Unit
         HLLoadMoreRow.Shape.Link -> HLLinkButton(localizedString("Load more"), modifier.testTag(HLLoadMoreRow.identifier), action = load)
         is HLLoadMoreRow.Shape.Progress -> {
-            Box(modifier.fillMaxWidth().heightIn(min = HLLoadMoreRow.height), contentAlignment = Alignment.Center) {
+            // Most lists here lay out every row at once, so "appears" is when it can be seen, not when it is made.
+            var isVisible by remember { mutableStateOf(false) }
+            Box(modifier.onGloballyPositioned { isVisible = !it.boundsInWindow().isEmpty }.fillMaxWidth().heightIn(min = HLLoadMoreRow.height), contentAlignment = Alignment.Center) {
                 HLInlineProgress(modifier = Modifier.testTag(HLLoadMoreRow.identifier))
             }
-            if (shape.loadsOnAppear) LaunchedEffect(Unit) { load() }
+            if (shape.loadsOnAppear) {
+                LaunchedEffect(Unit) {
+                    // The rows that just came have to push it down first.
+                    withFrameNanos {}
+                    snapshotFlow { isVisible }.first { it }
+                    load()
+                }
+            }
         }
     }
 }

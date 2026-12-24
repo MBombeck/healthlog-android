@@ -120,7 +120,7 @@ class HLDeleteRunner {
 
 /** The question in front of a confirmed deletion. An undoable one has none. */
 @Composable
-private fun HLDeleteConfirmation(runner: HLDeleteRunner) {
+internal fun HLDeleteQuestion(runner: HLDeleteRunner) {
     val question = runner.asked?.question
     HlConfirmDestructive(
         title = question?.title.orEmpty(),
@@ -143,10 +143,10 @@ internal val LocalHLDeleteRunner = compositionLocalOf<HLDeleteRunner?> { null }
 fun HlDeleteConfirmation(content: @Composable () -> Unit) {
     val runner = remember { HLDeleteRunner() }
     CompositionLocalProvider(LocalHLDeleteRunner provides runner, content = content)
-    HLDeleteConfirmation(runner)
+    HLDeleteQuestion(runner)
 }
 
-// omitted: hlSwipeDelete: only lists of the system swipe on iOS, no page of the proof has one that deletes
+// inlined: hlSwipeDelete, HLSwipeDelete: HLDeleteAction+Swipe.kt
 
 /** What a [MenuContent] needs to hold a delete entry: take it where the menu is built. */
 class HLDeleteMenuEntry internal constructor(private val word: String, private val action: HLDeleteAction, private val runner: HLDeleteRunner?) {
@@ -209,7 +209,7 @@ fun HLDeleteButton(form: HLDeleteButton.Form, action: HLDeleteAction, modifier: 
             Button({ active.trigger(action) }, modifier, enabled && !active.isRunning) { Label(label, action.symbol, font = Font.hlBody, foregroundStyle = HLColor.statusBad) }
         }
     }
-    HLDeleteConfirmation(runner)
+    HLDeleteQuestion(runner)
 }
 
 @Composable

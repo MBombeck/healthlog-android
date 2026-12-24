@@ -33,4 +33,7 @@ private val serverVersion by lazy { ObservedDefaultsString(key = KnownServerVers
 val KnownServerVersion.observed: ObservedDefaultsString
     get() = serverVersion
 
+/** The day a calendar or a row of weekdays begins with now: the one of the account, and [fallback] while the server has said nothing. */
+fun HLWeekStart.Companion.observedDisplayFirstWeekday(fallback: Int): Int = displayFirstWeekday(stored(`in` = observed.value)) ?: fallback
+
 // omitted: token: the observer is registered in `init` and lives as long as the process

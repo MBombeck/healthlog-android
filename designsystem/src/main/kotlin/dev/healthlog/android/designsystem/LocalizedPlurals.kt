@@ -50,6 +50,8 @@ internal val localizedPlurals: Map<String, IntArray> = mapOf(
     "med_lowstock_push_body" to intArrayOf(2),
     "med_lowstock_threshold_value" to intArrayOf(1),
     "t_med_schedule_cadence_rolling_preview_21d5" to intArrayOf(1),
+    "t_mentalhealth_trend_sincefirst_0032" to intArrayOf(3),
+    "t_mentalhealth_trend_sinceprevious_b9cd" to intArrayOf(3),
     "mood_tags_manage_group_delete_body" to intArrayOf(1),
     "mood_tags_manage_group_tagcount" to intArrayOf(1),
     "mood_tags_manage_purge_body" to intArrayOf(1),

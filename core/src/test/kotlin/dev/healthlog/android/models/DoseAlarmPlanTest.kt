@@ -45,6 +45,16 @@ class DoseAlarmPlanTest {
         assertEquals(setOf("a"), alarms.filter { it.isCritical }.map { it.medicationId }.toSet())
     }
 
+    /** West of the account the server's time comes first, and the clock of the phone has the same dose once more hours later. */
+    @Test
+    fun `a dose the server names rings once, also west of the account`() {
+        val rolling = medication("a", Cadence.Rolling(intervalDays = 2), morning) {
+            it.copy(lastTakenAt = at("2026-12-22T08:00"), nextDueAt = at("2026-12-24T08:00"))
+        }
+        val alarms = DoseAlarmPlan.plan(listOf(rolling), now = at("2026-12-23T08:00"), deviceTimeZone = ZoneId.of("America/New_York"), accountTimeZone = berlin)
+        assertEquals(listOf("2026-12-24T08:00"), alarms.map { clock(it.occurrence) })
+    }
+
     @Test
     fun `the night the clocks go forward has a dose at half past two, once`() {
         val alarms = plan(listOf(medication("a", times = arrayOf(TimeOfDay(2, 30)))), now = at("2026-03-28T20:00"))

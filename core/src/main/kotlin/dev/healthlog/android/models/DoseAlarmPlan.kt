@@ -82,7 +82,7 @@ object DoseAlarmPlan {
         val settled = { alarm: DoseAlarm -> isResolved(alarm, resolved, deviceTimeZone, accountTimeZone) }
         val doses = planned.flatMap { medication ->
             medication.schedule.entries
-                .flatMap { entry -> upcoming(entry, medication, now, deviceTimeZone, isCritical(medication), settled) }
+                .flatMap { entry -> upcoming(entry, medication, now, deviceTimeZone, accountTimeZone, isCritical(medication), settled) }
                 // Two entries that mean the same minute are one dose, as in today's list.
                 .distinctBy { it.occurrence.truncatedTo(ChronoUnit.MINUTES) }
         }
@@ -99,6 +99,7 @@ object DoseAlarmPlan {
         medication: Medication,
         now: Instant,
         deviceTimeZone: ZoneId,
+        accountTimeZone: ZoneId,
         isCritical: Boolean,
         isSettled: (DoseAlarm) -> Boolean,
     ): List<DoseAlarm> {
@@ -119,10 +120,18 @@ object DoseAlarmPlan {
                 isServerSlot = next.at == context.serverNextDueAt && MedicationRecurrenceEngine.isSingleSlotCadence(entry.cadence, oneShot = context.oneShot),
             )
             if (!isSettled(alarm)) found += alarm
-            after = next.at
+            after = if (alarm.isServerSlot) endOfItsDay(next.at, accountTimeZone, deviceTimeZone) else next.at
         }
         return found
     }
+
+    /**
+     * The server's time and the clock of the phone name the same dose twice where
+     * the phone is west of the account: 08:00 in Berlin is 02:00 in New York, and
+     * at 08:00 there the plan has it once more. So its day is over with it.
+     */
+    private fun endOfItsDay(slot: Instant, accountTimeZone: ZoneId, deviceTimeZone: ZoneId): Instant =
+        maxOf(slot, slot.atZone(accountTimeZone).toLocalDate().plusDays(1).atStartOfDay(deviceTimeZone).toInstant().minusSeconds(1))
 
     /** Whether the dose was taken or skipped already, here or elsewhere. */
     fun isResolved(

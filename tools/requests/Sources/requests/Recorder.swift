@@ -32,7 +32,7 @@ final class Recorder: URLProtocol, @unchecked Sendable {
                 query: items.map { [$0.name, $0.name == "code_challenge" ? "*" : $0.value ?? ""] },
                 headers: (request.allHTTPHeaderFields ?? [:])
                     .filter { $0.key != "User-Agent" && $0.key != "Content-Length" }
-                    .reduce(into: [:]) { $0[$1.key] = $1.key == "Idempotency-Key" && $1.value != key.raw ? "*" : $1.value },
+                    .reduce(into: [:]) { $0[$1.key] = $1.key == "Idempotency-Key" && $1.value != key.raw ? "*" : Self.withoutBoundary($1.value) },
                 body: Self.json(body), status: status, response: Self.json(data)
             ))
         }
@@ -45,7 +45,12 @@ final class Recorder: URLProtocol, @unchecked Sendable {
     override func stopLoading() {}
 
     static func json(_ data: Data) -> Any {
-        data.isEmpty ? NSNull() : (try? JSONSerialization.jsonObject(with: data, options: .fragmentsAllowed)) ?? String(decoding: data, as: UTF8.self)
+        data.isEmpty ? NSNull() : (try? JSONSerialization.jsonObject(with: data, options: .fragmentsAllowed)) ?? withoutBoundary(String(decoding: data, as: UTF8.self))
+    }
+
+    /// The line between the parts of an upload.
+    static func withoutBoundary(_ text: String) -> String {
+        text.replacingOccurrences(of: "(HLDocBoundary|HLLabReport)-[0-9A-F-]{36}", with: "$1-*", options: .regularExpression)
     }
 
     static func read(_ stream: InputStream) -> Data {

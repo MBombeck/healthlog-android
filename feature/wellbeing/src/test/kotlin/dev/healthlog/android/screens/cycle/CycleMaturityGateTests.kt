@@ -57,10 +57,10 @@ class CycleMaturityGateTests : WellbeingTest() {
 
     @Test
     fun a11yFollowsTheGate() {
-        val suppressed = CycleCalendarGrid.accessibilityLabel(dayNumber = 14, dto = fertileDay, suppressFertility = true)
+        val suppressed = CycleCalendarGrid.accessibilityLabel(day = "14", dto = fertileDay, suppressFertility = true)
         assertFalse(localized("cycle.calendar.a11y.ovulation") in suppressed)
         assertFalse(localized("cycle.calendar.a11y.fertile") in suppressed)
         assertTrue(localized("cycle.calendar.a11y.symptoms") in suppressed)
-        assertTrue(localized("cycle.calendar.a11y.ovulation") in CycleCalendarGrid.accessibilityLabel(dayNumber = 14, dto = fertileDay, suppressFertility = false))
+        assertTrue(localized("cycle.calendar.a11y.ovulation") in CycleCalendarGrid.accessibilityLabel(day = "14", dto = fertileDay, suppressFertility = false))
     }
 }

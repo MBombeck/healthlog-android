@@ -10,8 +10,10 @@ import dev.healthlog.android.models.cycle.CycleOvulationTest
 import dev.healthlog.android.models.cycle.CyclePeriodAction
 import dev.healthlog.android.models.cycle.CycleTestResult
 import dev.healthlog.android.screens.WellbeingTest
+import dev.healthlog.android.screens.WellbeingWorld
 import dev.healthlog.android.util.hlJson
 import java.time.Instant
+import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -38,6 +40,29 @@ class CycleCaptureSheetTests : WellbeingTest() {
         assertEquals("MANUAL", write.source)
         assertEquals("cycle-manual:2026-06-06", write.externalId)
         assertEquals(listOf("cramps" to 3, "headache" to null), write.symptoms?.map { it.key to it.severity })
+    }
+
+    /** iOS 1.7 empties the form without a word when the day is changed. */
+    @Test
+    fun anotherDayAsksBeforeItTakesThePlaceOfWhatWasTyped() {
+        val world = WellbeingWorld()
+        val state = CycleCaptureSheetState(world.container.cycleStore, date)
+        runBlocking { state.loadDay() }
+        val nextDay = date.plusSeconds(86_400)
+        state.onDate(nextDay)
+        assertNull("nothing typed, nothing asked", state.askedDate)
+        assertEquals(nextDay, state.date)
+        runBlocking { state.loadDay() }
+
+        state.note = "Tired"
+        state.onDate(date)
+        assertEquals(date, state.askedDate)
+        assertEquals("the form keeps its day until somebody answers", nextDay to "Tired", state.date to state.note)
+        state.show(date)
+        runBlocking { state.loadDay() }
+        assertEquals(date, state.date)
+        assertFalse(state.isDirty)
+        world.close()
     }
 
     /** What was not said is left out: not even a null goes over the wire. */

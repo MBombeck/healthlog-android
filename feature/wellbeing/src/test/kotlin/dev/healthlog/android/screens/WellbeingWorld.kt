@@ -57,7 +57,7 @@ data class Asked(val method: String, val path: String, val body: String)
  * from a server and never stand in this repository.
  */
 class WellbeingWorld(mode: Mode = Mode.filled, private val handsOutQuestions: Boolean = true) {
-    enum class Mode { filled, empty, broken, silent, cycleOff }
+    enum class Mode { filled, empty, broken, silent, cycleOff, refusing }
 
     @Volatile
     var mode = mode
@@ -127,6 +127,7 @@ class WellbeingWorld(mode: Mode = Mode.filled, private val handsOutQuestions: Bo
         asked += Asked(request.method, path + (request.url.encodedQuery?.let { "?$it" } ?: ""), body)
         if (mode == Mode.silent) never.await()
         val (status, answer) = when {
+            mode == Mode.refusing && request.method != "GET" -> 422 to """{"data":null,"error":"refused"}"""
             mode == Mode.broken -> 500 to """{"data":null,"error":"down"}"""
             mode == Mode.cycleOff && path.startsWith("/api/cycle") -> 403 to """{"data":null,"error":"off","meta":{"errorCode":"cycle.disabled"}}"""
             else -> data(request, body)?.let { 200 to """{"data":$it,"error":null}""" }

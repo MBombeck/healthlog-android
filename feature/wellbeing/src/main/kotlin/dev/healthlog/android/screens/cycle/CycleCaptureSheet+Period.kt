@@ -27,9 +27,9 @@ internal fun CycleCapturePeriodSection(state: CycleCaptureSheetState) {
     // A calendar that arrives later can take the end away again.
     OnChange(context.offersPeriodEnd) { _, offers -> if (!offers && state.periodAction == CyclePeriodAction.end) state.periodAction = null }
     Section(header = { HLSectionHeader(localizedString("cycle.capture.period.header")) }) {
-        DatePicker(state.date, { state.date = it }, displayedComponents = setOf(DatePickerComponent.date), zone = ProfileDay.timeZone) { HLRowTitle(localizedString("cycle.capture.date")) }
+        DatePicker(state.date, { state.onDate(it) }, displayedComponents = setOf(DatePickerComponent.date), zone = ProfileDay.timeZone) { HLRowTitle(localizedString("cycle.capture.date")) }
         context.cycleDay?.let { Text(localizedString("cycle.home.center.cycleDay", it), HLTextRole.factLabel) }
-        Disabled(state.isSaving) {
+        Disabled(state.isSaving || state.dayLoad.state == DayLogPrefill.State.loading) {
             HLAdaptiveSegmentedPicker(
                 localizedString("cycle.capture.period.header"),
                 listOfNotNull(CyclePeriodChoice.none, CyclePeriodChoice.start, CyclePeriodChoice.end.takeIf { context.offersPeriodEnd }),

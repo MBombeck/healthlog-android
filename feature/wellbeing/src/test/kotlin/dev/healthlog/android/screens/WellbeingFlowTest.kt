@@ -20,6 +20,7 @@ import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTextInput
 import androidx.lifecycle.Lifecycle
 import androidx.test.core.app.ApplicationProvider
 import dev.healthlog.android.designsystem.HLEnvironment
@@ -91,6 +92,48 @@ class WellbeingFlowTest : WellbeingTest() {
         assertEquals("PUT /api/mood-entries/mood-new", "${added.method} ${added.path}")
         assertTrue(added.body, """"tagKeys":["happy"]""" in added.body)
         assertFalse(added.body, "ratedFactors" in added.body)
+    }
+
+    private fun openMood() {
+        with(world.container) { show { Sheet(true, onDismiss = {}) { MoodScreen(moodStore, moodTagCatalogStore, moodTagManagementStore) } } }
+        compose.waitForTag("mood.face.4")
+        compose.waitFor { !world.container.moodStore.isLoading }
+        compose.tap("mood.face.4")
+        compose.waitForTag("mood.annotate.done")
+    }
+
+    /** iOS 1.7 logs a second entry, the server answers 409, and the wrong face stays. */
+    @Test
+    fun `another face corrects the entry that is open`() {
+        openMood()
+        compose.tap("mood.face.4")
+        compose.tap("mood.face.2")
+        compose.waitFor { writes().size == 2 }
+        compose.waitForIdle()
+        assertEquals(listOf("POST /api/mood-entries", "PUT /api/mood-entries/mood-new"), writes().map { "${it.method} ${it.path}" })
+        assertTrue(writes().last().body, "SCHLECHT" in writes().last().body)
+    }
+
+    /** iOS 1.7 closes the sheet, and the note is gone. */
+    @Test
+    fun `a note that was not sent is not lost without a question`() {
+        openMood()
+        compose.onNodeWithTag("mood.annotate.note").performScrollTo().performTextInput("Long day")
+        compose.onNodeWithTag(HLSheetBar.closeIdentifier).performClick()
+        compose.waitFor { compose.onAllNodes(hasText(localized("form.discard.confirm.discard"))).fetchSemanticsNodes().isNotEmpty() }
+        assertEquals(1, writes().size)
+    }
+
+    /** The server refuses: the panel stays with what was typed, and the banner says why. */
+    @Test
+    fun `a note the server refuses stays on the page`() {
+        openMood()
+        compose.onNodeWithTag("mood.annotate.note").performScrollTo().performTextInput("Long day")
+        world.mode = WellbeingWorld.Mode.refusing
+        compose.tap("mood.annotate.done")
+        compose.waitFor { writes().size == 2 && world.container.moodStore.error != null }
+        compose.waitForIdle()
+        assertTrue(compose.onAllNodesWithTag("mood.annotate.note").fetchSemanticsNodes().isNotEmpty())
     }
 
     /** The scenario of HealthLogTests/Screens/EditMoodSheetRoundTripTests.swift: what nobody touched goes back as it came. */
@@ -267,7 +310,7 @@ class WellbeingFlowTest : WellbeingTest() {
     fun `a day of the calendar opens with what is noted, and saves the whole of it`() {
         openCycle()
         val day = checkNotNull(world.container.cycleStore.calendar).days.first { it.date == "2026-11-30" }
-        compose.onNode(hasContentDescription(CycleCalendarGrid.accessibilityLabel(dayNumber = 30, dto = day))).performScrollTo().performClick()
+        compose.onNode(hasContentDescription(CycleCalendarGrid.accessibilityLabel(CycleCalendarGrid.spokenDay(day.date, isToday = true), dto = day))).performScrollTo().performClick()
         compose.waitFor { world.asked.any { it.path == "/api/cycle/day-logs?date=2026-11-30" } && world.container.cycleStore.customSymptoms.isNotEmpty() }
         compose.onNodeWithTag("hl.sheet.confirm").performClick()
         compose.waitFor { writes().isNotEmpty() }

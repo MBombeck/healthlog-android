@@ -15,7 +15,7 @@ import org.junit.Test
 class CycleCalendarV1391Tests : WellbeingTest() {
     private fun day(fields: String = ""): CalendarDayDTO = hlJson.decodeFromString("""{"date":"2026-09-20","phase":"FOLLICULAR","cycleDay":4,"periodEndable":true$fields}""")
 
-    private fun spoken(day: CalendarDayDTO) = CycleCalendarGrid.accessibilityLabel(dayNumber = 20, dto = day)
+    private fun spoken(day: CalendarDayDTO) = CycleCalendarGrid.accessibilityLabel(day = "20", dto = day)
 
     @Test
     fun intercourse() {
@@ -60,5 +60,12 @@ class CycleCalendarV1391Tests : WellbeingTest() {
         fun day(key: String) = checkNotNull(CyclePredictionSummary.formatted(key))
         assertEquals(day("2026-12-29"), single)
         assertEquals(localized("cycle.prediction.rangeFormat", day("2026-12-25"), day("2027-01-02")), band)
+    }
+
+    /** iOS 1.7 reads a month as thirty numbers. */
+    @Test
+    fun aDayIsReadWithItsWeekdayAndMonth() {
+        assertEquals("Thursday, December 24", CycleCalendarGrid.spokenDay("2026-12-24", isToday = false))
+        assertEquals("Today, Thursday, December 24", CycleCalendarGrid.spokenDay("2026-12-24", isToday = true))
     }
 }

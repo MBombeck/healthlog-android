@@ -37,7 +37,7 @@ class CycleScreenCapture(variant: CaptureVariant) : WellbeingCapture(variant) {
 
     private fun ComposeContentTestRule.openDay(world: WellbeingWorld) {
         val day = checkNotNull(world.container.cycleStore.calendar).days.first { it.date == "2026-11-30" }
-        onNode(hasContentDescription(CycleCalendarGrid.accessibilityLabel(dayNumber = 30, dto = day))).performScrollTo().performClick()
+        onNode(hasContentDescription(CycleCalendarGrid.accessibilityLabel(CycleCalendarGrid.spokenDay(day.date, isToday = true), dto = day))).performScrollTo().performClick()
         waitFor { onAllNodes(hasText(localized("cycle.capture.flow.header"))).fetchSemanticsNodes().isNotEmpty() && !world.container.cycleStore.isLoadingCustomSymptoms }
     }
 

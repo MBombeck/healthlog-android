@@ -23,6 +23,7 @@ import dev.healthlog.android.designsystem.Alert
 import dev.healthlog.android.designsystem.AlertButton
 import dev.healthlog.android.designsystem.Button
 import dev.healthlog.android.designsystem.ButtonRole
+import dev.healthlog.android.designsystem.Disabled
 import dev.healthlog.android.designsystem.HLAdaptiveSegmentedPicker
 import dev.healthlog.android.designsystem.HLControlWord
 import dev.healthlog.android.designsystem.HLDeleteAction
@@ -43,6 +44,7 @@ import dev.healthlog.android.designsystem.HLText
 import dev.healthlog.android.designsystem.HLTextRole
 import dev.healthlog.android.designsystem.HLUnit
 import dev.healthlog.android.designsystem.HlDeleteConfirmation
+import dev.healthlog.android.designsystem.HlDiscardQuestion
 import dev.healthlog.android.designsystem.Image
 import dev.healthlog.android.designsystem.LocalDismiss
 import dev.healthlog.android.designsystem.OnChange
@@ -92,6 +94,10 @@ internal object CycleCaptureSheet {
 /** The `@State` of the sheet: everything about one day. */
 internal class CycleCaptureSheetState(val store: CycleStore, initialDate: Instant?) {
     var date: Instant by mutableStateOf(initialDate ?: HLClock.now())
+        private set
+
+    /** Another day was chosen while this one holds unsaved input. iOS 1.7 empties the form without a word. */
+    var askedDate: Instant? by mutableStateOf(null)
 
     /** A period that begins or ends; it is sent with the day. */
     var periodAction: CyclePeriodAction? by mutableStateOf(null)
@@ -146,6 +152,15 @@ internal class CycleCaptureSheetState(val store: CycleStore, initialDate: Instan
 
     fun rate(symptom: String, severity: Int) {
         symptomSeverity = if (severity == 0) symptomSeverity - symptom else symptomSeverity + (symptom to severity)
+    }
+
+    /** What is typed belongs to a day. Before the form shows another one it asks. */
+    fun onDate(newValue: Instant) {
+        if (isDirty && CycleCaptureSheet.dayKey(newValue) != CycleCaptureSheet.dayKey(date)) askedDate = newValue else show(newValue)
+    }
+
+    fun show(newDate: Instant) {
+        date = newDate
     }
 
     suspend fun loadDay() {
@@ -264,18 +279,22 @@ fun CycleCaptureSheet(store: CycleStore, units: UnitPreferences, initialDate: In
     HLSheetScaffold(localizedString("cycle.capture.title"), action = HLSheetAction.save(state.canSave) { state.save() }, isDirty = state.isDirty) {
         HLForm {
             CycleCapturePeriodSection(state)
-            state.FlowSection()
-            state.SymptomsSections()
-            state.CustomSymptomsSection { customEditor = it }
-            state.FertilitySection(units)
-            state.CervixSection()
-            state.IntimacySection()
-            state.TestsAndContraceptionSection()
-            state.NoteSection()
+            // Until the day is read there is nothing to change: the answer would write over it.
+            Disabled(state.dayLoad.state == DayLogPrefill.State.loading) {
+                state.FlowSection()
+                state.SymptomsSections()
+                state.CustomSymptomsSection { customEditor = it }
+                state.FertilitySection(units)
+                state.CervixSection()
+                state.IntimacySection()
+                state.TestsAndContraceptionSection()
+                state.NoteSection()
+            }
             if (state.dayLoad.state == DayLogPrefill.State.failed) DayLogLoadFailedSection { Task { state.loadDay() } }
             state.error?.let { Section { HLFormErrorText(it) } }
         }
     }
+    HlDiscardQuestion(state.askedDate, onDismiss = { state.askedDate = null }, onDiscard = state::show)
     // The answer saves and closes by itself.
     val answer = { Task { if (state.commit()) dismiss() } }
     Alert(

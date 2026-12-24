@@ -85,6 +85,7 @@ import dev.healthlog.android.models.MoodTagCatalog
 import dev.healthlog.android.models.MoodTagDTO
 import dev.healthlog.android.models.RatedFactorInput
 import dev.healthlog.android.models.RatedFactorOutput
+import dev.healthlog.android.models.ServerMoodLevel
 import dev.healthlog.android.stores.MoodStore
 import dev.healthlog.android.stores.MoodTagCatalogStore
 import dev.healthlog.android.stores.MoodTagManagementStore
@@ -96,7 +97,7 @@ import dev.healthlog.android.util.trimmingWhitespacesAndNewlines
 import java.time.Instant
 
 /** The `@State` of the page. */
-private class MoodScreenState(val store: MoodStore, val catalog: MoodTagCatalogStore) {
+internal class MoodScreenState(val store: MoodStore, val catalog: MoodTagCatalogStore) {
     var selectedDate: Instant by mutableStateOf(HLClock.now())
     var showDatePicker by mutableStateOf(false)
     var lastTappedScore: Int? by mutableStateOf(null)
@@ -118,27 +119,74 @@ private class MoodScreenState(val store: MoodStore, val catalog: MoodTagCatalogS
 
     val ratedFactors: List<MoodTagDTO> get() = catalog.catalog.categories.flatMap { it.tags.filter(MoodTagCatalog::isVisibleRated) }
 
-    suspend fun record(score: Int) {
+    /** The panel as it opened. What differs from it is lost with the sheet. */
+    private var baseline: List<Any>? by mutableStateOf(null)
+    private val panel: List<Any> get() = listOf(annotateNote, annotateTags, annotateTagKeys, annotateRatings)
+
+    /** iOS 1.7 closes over a note and tags that were never sent. */
+    val isDirty: Boolean get() = baseline.let { it != null && it != panel }
+    private var isSaving = false
+
+    /** The moment the open entry was logged or moved to. */
+    private var annotatedDate: Instant? = null
+
+    /** One request at a time: two taps in a row are one entry and its correction. */
+    private suspend fun saving(write: suspend () -> Unit) {
+        if (isSaving) return
+        isSaving = true
+        try {
+            write()
+        } finally {
+            isSaving = false
+        }
+    }
+
+    suspend fun record(score: Int) = saving {
         tapImpactCount += 1
+        val open = annotatingEntry
+        if (open == null) log(score) else correct(open, score)
+    }
+
+    /**
+     * Another face for the entry that is open. iOS 1.7 logs a second one, which
+     * the server refuses with 409: the first face stays, and nobody is told.
+     */
+    private suspend fun correct(open: MoodEntry, score: Int) {
+        if (open.score == score && annotatedDate == selectedDate) return
+        val before = lastTappedScore
+        lastTappedScore = score
+        val saved = store.update(open, score = score, tags = open.tags, recordedAt = selectedDate, note = open.note)
+        if (!saved) {
+            lastTappedScore = before
+            return
+        }
+        annotatedDate = selectedDate
+        annotatingEntry = store.entries.firstOrNull { it.id == open.id } ?: open.copy(mood = ServerMoodLevel.of(score = score), moodLoggedAt = selectedDate)
+        tapCount += 1
+    }
+
+    private suspend fun log(score: Int) {
         lastTappedScore = score
         val saved = store.logUndoable(score = score, recordedAt = selectedDate) ?: return
         tapCount += 1
+        annotatedDate = selectedDate
         // The sheet stays and offers what else there is to say.
         annotatingEntry = saved
         annotateNote = saved.note.orEmpty()
         annotateTags = emptyList()
         annotateTagKeys = saved.tagKeys.toSet()
         annotateRatings = saved.ratedFactors.firstRatings()
+        baseline = panel
     }
 
     /** What was added goes onto the entry that was just logged, then the sheet closes. */
-    suspend fun commitAnnotation(dismiss: () -> Unit) {
-        val entry = annotatingEntry ?: return dismiss()
+    suspend fun commitAnnotation(dismiss: () -> Unit) = saving {
+        val entry = annotatingEntry ?: return@saving dismiss()
         val note = annotateNote.trimmingWhitespacesAndNewlines()
         val tagKeys = catalog.catalog.orderedKeys(from = annotateTagKeys)
         val factors = ratedFactors.payload(annotateRatings)
         if (note.isNotEmpty() || annotateTags.isNotEmpty() || tagKeys.isNotEmpty() || factors.isNotEmpty()) {
-            store.update(
+            val saved = store.update(
                 entry,
                 score = entry.score,
                 tags = annotateTags,
@@ -147,7 +195,10 @@ private class MoodScreenState(val store: MoodStore, val catalog: MoodTagCatalogS
                 recordedAt = entry.recordedAt,
                 note = note.ifEmpty { null },
             )
+            // Refused: the banner says why, and what was typed stays.
+            if (!saved) return@saving
         }
+        baseline = null
         annotatingEntry = null
         if (store.lastWriteDroppedKeys.isEmpty()) dismiss() else showDroppedKeys = true
     }
@@ -179,6 +230,7 @@ fun MoodScreen(store: MoodStore, catalog: MoodTagCatalogStore, management: MoodT
         size = HLSheetSize.Standard,
         // It grows for the first entry and does not shrink again by itself.
         detent = if (state.annotatingEntry == null) PresentationDetent.Medium else PresentationDetent.Large,
+        isDirty = state.isDirty,
     ) {
         HlErrorBannerOverlay(store.error, retry = { Task { store.load() } }) {
             HLPage { state.PickerHero(management, dismiss) }

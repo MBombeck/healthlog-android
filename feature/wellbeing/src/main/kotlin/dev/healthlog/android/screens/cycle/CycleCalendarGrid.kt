@@ -41,10 +41,14 @@ import dev.healthlog.android.models.cycle.CalendarDayDTO
 import dev.healthlog.android.screens.shared.weekdaySymbols
 import dev.healthlog.android.util.Calendar
 import dev.healthlog.android.util.HLWeekStart
+import dev.healthlog.android.util.LocaleFormats
 import dev.healthlog.android.util.ProfileDay
 import dev.healthlog.android.util.localized
 import dev.healthlog.android.util.observedDisplayFirstWeekday
+import dev.healthlog.android.util.tryOrNull
 import java.time.Instant
+import java.time.LocalDate
+import java.time.ZoneOffset
 import java.util.Locale
 
 internal object CycleCalendarGrid {
@@ -59,11 +63,18 @@ internal object CycleCalendarGrid {
         return List(leading) { null } + (0 until first.lengthOfMonth()).map { GridCell(it + 1, ProfileDay.key(calendar.dateByAddingDays(it, to = start), calendar.timeZone)) }
     }
 
+    /** "Thursday, December 24", and that it is today. iOS 1.7 says "24": a month of numbers, and not one of them today. */
+    fun spokenDay(key: String, isToday: Boolean): String {
+        val day = tryOrNull { LocalDate.parse(key) } ?: return key
+        val date = LocaleFormats.current.date(day.atStartOfDay(ZoneOffset.UTC).toInstant(), "EEEEdMMMM", Locale.getDefault(), ZoneOffset.UTC)
+        return if (isToday) "${localized("Today")}, $date" else date
+    }
+
     /** The day with everything its marks say. */
-    fun accessibilityLabel(dayNumber: Int, dto: CalendarDayDTO?, suppressFertility: Boolean = false): String {
-        if (dto == null) return "$dayNumber"
+    fun accessibilityLabel(day: String, dto: CalendarDayDTO?, suppressFertility: Boolean = false): String {
+        if (dto == null) return day
         return listOfNotNull(
-            "$dayNumber",
+            day,
             when {
                 dto.isPeriodLogged -> localized("cycle.calendar.a11y.periodLogged")
                 dto.isPredictedPeriod -> localized("cycle.calendar.a11y.predictedPeriod")
@@ -126,7 +137,7 @@ private val cellHeight = 40.dp
 
 @Composable
 private fun CycleDayCell(cell: CycleCalendarGrid.GridCell, dto: CalendarDayDTO?, isToday: Boolean, suppressFertility: Boolean, modifier: Modifier, action: () -> Unit) {
-    val spoken = CycleCalendarGrid.accessibilityLabel(cell.dayNumber, dto, suppressFertility)
+    val spoken = CycleCalendarGrid.accessibilityLabel(CycleCalendarGrid.spokenDay(cell.key, isToday), dto, suppressFertility)
     Column(
         modifier.clickable(interactionSource = null, indication = null, role = Role.Button, onClick = action).clearAndSetSemantics {
             contentDescription = spoken

@@ -135,7 +135,7 @@ fun RootView(container: AppContainer) = CompositionLocalProvider(LocalSyncState 
     ) { shown ->
         when (shown) {
             RootView.Content.loading -> LoadingScreen()
-            RootView.Content.onboarding -> OnboardingFlow(container)
+            RootView.Content.onboarding -> OnboardingFlow(container, rememberOnboardingPermissions(container))
             RootView.Content.serverAddress -> ServerAddressGate(container)
             RootView.Content.disclaimer -> DisclaimerGate(container)
             RootView.Content.mfaEnrollment -> MfaEnrollmentGate(container)

@@ -8,10 +8,12 @@ import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -20,6 +22,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.testTag
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.healthlog.android.designsystem.HLCard
 import dev.healthlog.android.designsystem.HLGlassScope
 import dev.healthlog.android.designsystem.HLLayout
@@ -56,11 +59,17 @@ import dev.healthlog.android.screens.medications.MedicationsDestinations
 import dev.healthlog.android.screens.medications.MedicationsScreen
 import dev.healthlog.android.screens.medications.QuickMarkQueuedBanner
 import dev.healthlog.android.screens.notifications.ReminderAccessNotice
+import dev.healthlog.android.screens.onboarding.SetupCardHost
+import dev.healthlog.android.screens.onboarding.SetupCardReads
+import dev.healthlog.android.screens.onboarding.SetupTaskRoute
 import dev.healthlog.android.screens.settings.HlMoreDestinations
+import dev.healthlog.android.screens.settings.HubRow
 import dev.healthlog.android.screens.settings.MoreScreen
 import dev.healthlog.android.screens.settings.WebArea
 import dev.healthlog.android.screens.settings.WebAreaScreen
 import dev.healthlog.android.screens.settings.open
+import dev.healthlog.android.screens.settings.openSettings
+import dev.healthlog.android.services.HealthSyncProgress
 import dev.healthlog.android.services.ServerVersionInfo
 import dev.healthlog.android.services.isAtLeast
 import dev.healthlog.android.stores.AppContainer
@@ -72,6 +81,8 @@ import dev.healthlog.android.stores.UndoCoordinator
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.KnownServerVersion
 import dev.healthlog.android.util.Task
+import dev.healthlog.android.util.absoluteString
+import dev.healthlog.android.util.appendingPathComponent
 import dev.healthlog.android.util.observed
 import java.time.Instant
 import kotlin.math.roundToInt
@@ -79,6 +90,7 @@ import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.flowOf
 
 object AuthenticatedShell {
     /** The bar as values. [isAction] is no place to be: a tap opens the picker. */
@@ -152,15 +164,21 @@ fun AuthenticatedShell(container: AppContainer) {
     val medicationsTab = container.moduleGate.isEnabled(ModuleKey.medications)
     val tabs = AuthenticatedShell.tabs(medicationsTab)
     val selection = AuthenticatedShell.displayedTab(shell.router.selectedTab, medicationsTab)
+    val healthProgress by healthSyncProgress(container)
     HLGlassScope {
-        Box(Modifier.fillMaxSize()) {
-            Box(Modifier.fillMaxSize().hlGlassSource()) { Tabs(shell, container, tabs, selection) }
-            // Over the pages, and what they show is blurred behind it.
-            ReachabilityBanner(container.backendAvailability.isOnline, Modifier.align(Alignment.TopCenter).statusBarsPadding())
-            QueuedNotice(shell.quickIntakeQueuedAt != null, Modifier.align(Alignment.TopCenter))
-            AlreadyTakenNotice(container.alreadyTakenNotice.current, Modifier.align(Alignment.TopCenter))
+        Column(Modifier.fillMaxSize()) {
+            Box(Modifier.weight(1f).fillMaxWidth()) {
+                Box(Modifier.fillMaxSize().hlGlassSource()) { Tabs(shell, container, tabs, selection) }
+                // Over the pages, and what they show is blurred behind it.
+                ReachabilityBanner(container.backendAvailability.isOnline, Modifier.align(Alignment.TopCenter).statusBarsPadding())
+                QueuedNotice(shell.quickIntakeQueuedAt != null, Modifier.align(Alignment.TopCenter))
+                AlreadyTakenNotice(container.alreadyTakenNotice.current, Modifier.align(Alignment.TopCenter))
+            }
+            // `.safeAreaInset(edge: .bottom)`: the bar gives way.
+            FirstLoginSyncBanner(container.syncStateStore, healthProgress, container.defaults)
         }
     }
+    SetupCardReads(container)
     CapturePicker(shell, container)
     // Not over the picker or a form: whoever is entering something is not asked in the middle of it.
     if (!shell.showCapturePicker && !shell.showIntakeForm) ReminderPermissionFlow(container)
@@ -178,7 +196,7 @@ private fun Tabs(shell: AuthenticatedShellState, container: AppContainer, tabs: 
     onSelect = { shell.select(it, displayed = selection) },
 ) {
     CompositionLocalProvider(LocalScrollsToTop provides shell.scrollsToTop) {
-        TabPages(TabIdentifier.entries, selection) { tab -> TabContent(tab, container) }
+        TabPages(TabIdentifier.entries, selection) { tab -> TabContent(tab, container, onCapture = { shell.showCapturePicker = true }) }
     }
     UndoSlot(container.undoCoordinator)
 }
@@ -213,13 +231,13 @@ private fun AlreadyTakenNotice(already: MedicationAlreadyTaken?, modifier: Modif
 }
 
 @Composable
-private fun TabContent(tab: TabIdentifier, container: AppContainer) {
+private fun TabContent(tab: TabIdentifier, container: AppContainer, onCapture: () -> Unit) {
     val router = container.appRouter
     val server = container.configuredServer
     val none: @Composable (Any) -> Unit = { error("no page for $it") }
     when (tab) {
         TabIdentifier.home, TabIdentifier.measure ->
-            NavigationStack(router.homePath, root = { WebAreaScreen(localizedString("Home"), "house", WebArea.home, server) }, destination = none)
+            NavigationStack(router.homePath, root = { WebAreaScreen(localizedString("Home"), "house", WebArea.home, server, cards = { HomeNotices(container, onCapture) }) }, destination = none)
         TabIdentifier.meds ->
             NavigationStack(router.medsPath, root = { MedicationsScreen(container, notice = { ReminderAccessNotice(container) }) }, destination = { MedicationsDestinations(it, container) })
         TabIdentifier.insights ->
@@ -238,6 +256,37 @@ private fun TabContent(tab: TabIdentifier, container: AppContainer) {
         TabIdentifier.more -> NavigationStack(router.morePath, root = { MoreScreen(container) }, destination = { HlMoreDestinations(it, container) })
     }
 }
+
+/** What stands above the start page of iOS and is here before it: the setup that is not done, and what keeps the health data from coming. */
+@Composable
+private fun HomeNotices(container: AppContainer, onCapture: () -> Unit) {
+    val permissions = rememberOnboardingPermissions(container)
+    val openURL = LocalUriHandler.current
+    val server = container.configuredServer
+    SetupCardHost(
+        container, permissions,
+        openWeb = { path -> server.baseURL?.appendingPathComponent(path)?.let { openURL.openUri(it.absoluteString) } },
+        openPage = { route ->
+            when (route) {
+                SetupTaskRoute.Medications -> container.appRouter.selectedTab = TabIdentifier.meds
+                SetupTaskRoute.Capture -> onCapture()
+                SetupTaskRoute.Security -> openURL.open(WebArea.settingsSecurity, server)
+                SetupTaskRoute.AboutMe -> openURL.open(WebArea.profile, server)
+                SetupTaskRoute.Integrations -> container.openSettings(HubRow.integrations, openURL)
+                SetupTaskRoute.Notifications -> container.openSettings(HubRow.notifications, openURL)
+                SetupTaskRoute.Assistant -> container.openSettings(HubRow.ai, openURL)
+                // The host performs these two itself.
+                SetupTaskRoute.ResumeFlow, is SetupTaskRoute.Web -> Unit
+            }
+        },
+    )
+    val progress by healthSyncProgress(container)
+    HealthSyncNotice(container, permissions, progress)
+}
+
+@Composable
+private fun healthSyncProgress(container: AppContainer): State<HealthSyncProgress> =
+    remember(container) { container.healthSync?.progress ?: flowOf(HealthSyncProgress()) }.collectAsStateWithLifecycle(HealthSyncProgress())
 
 @Composable
 private fun MetricPage(kind: MetricKind, container: AppContainer) {

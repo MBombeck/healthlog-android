@@ -283,8 +283,8 @@ data class ImagingExamPatch(
         }
     }
 
-    private companion object {
-        fun field(new: String?, old: String?): RecordPatchField<String> = when (new) {
+    companion object {
+        private fun field(new: String?, old: String?): RecordPatchField<String> = when (new) {
             old -> RecordPatchField.Unchanged
             null -> RecordPatchField.Clear
             else -> RecordPatchField.Set(new)

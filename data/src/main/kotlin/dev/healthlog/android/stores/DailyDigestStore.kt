@@ -269,3 +269,4 @@ class DailyDigestStore(private val repo: DailyDigestRepository, private val defa
 }
 
 // inlined: withWorthALook: `copy` of the digest
+// omitted: onDidLoad, onMorningDidChange: they feed the watch and the widgets

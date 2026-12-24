@@ -122,3 +122,5 @@ class UserThresholdsStore(private val repo: UserThresholdsRepository) : LogoutCl
         }
     }
 }
+
+// omitted: onBandsDidChange: the goal of the ring of steps on the widget

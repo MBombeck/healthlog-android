@@ -316,3 +316,5 @@ class SWRCoordinator(
 }
 
 // omitted: pending, resolved: the cache opens in one lazy coroutine
+// inlined: decodeOffActor: `stored` decodes on Dispatchers.Default
+// inlined: resolveCache: cache()

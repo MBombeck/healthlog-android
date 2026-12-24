@@ -282,3 +282,4 @@ class MeasurementsStore(
 // omitted: userIDProvider: `bindAuthenticatedSessionRegistry` brings the account along
 // inlined: captureLeaseOrRecordRefusal, admitsPublication, settleLoad: stand in `load`
 // inlined: authenticatedEffectIsCurrent: `lease.isCurrent()`
+// omitted: onSeriesBackedDidChange: feeds the ring of steps on the widget

@@ -176,3 +176,4 @@ class HealthScoreStore(internal val repo: AnalyticsRepository, internal val swr:
 }
 
 // inlined: analyticsRepository, swrCoordinator: repo and swr are visible in the module
+// omitted: scoreAsOf: the age of the score on the watch

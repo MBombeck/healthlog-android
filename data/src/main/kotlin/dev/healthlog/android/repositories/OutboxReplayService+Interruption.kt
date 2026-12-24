@@ -131,3 +131,5 @@ internal suspend fun OutboxReplayService.retainAsDeadLetter(
     settleOwnDose(op, landed = false)
     publishDiscard(OutboxDiscardNotice(op.kind.rawValue, reason))
 }
+
+// inlined: stillHasItsTurn: keepsItsTurn

@@ -230,3 +230,4 @@ internal val MedicationsRepository.client: APIClientProtocol
 // omitted: workoutsRepo, MoodMirror, MoodMirrorDelete: each comes with its page
 // omitted: healthKitDeliverySlot, syncTriggerGate, updatePathDefaults: Apple Health, and the way up from iOS 1.2
 // omitted: decoder, alreadyTakenSlot: hlJson, and `alreadyTakenNotifier`
+// inlined: peerRemap: landedDiastolicID

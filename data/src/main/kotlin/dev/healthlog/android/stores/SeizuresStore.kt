@@ -444,3 +444,4 @@ internal object SeizureErrorWording {
     }
 }
 // omitted: standard, seedForTesting: the container names the directory; the tests answer the requests
+// omitted: onSeizureLogged: see onSubmitted in MentalHealthStore.kt

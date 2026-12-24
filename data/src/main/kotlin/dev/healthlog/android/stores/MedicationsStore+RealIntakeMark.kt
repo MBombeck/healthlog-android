@@ -315,3 +315,6 @@ private fun MedicationsStore.showTakenBack(rowID: String, open: MedicationIntake
     }
     onIntakesDidChange?.invoke()
 }
+
+// omitted: OverTake, always, asShown, never: a take stands until the person marks that row, and the server is asked first
+// omitted: keyIsOnRow: the undo of a skip on the server names the row itself

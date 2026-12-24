@@ -44,3 +44,4 @@ class MedicationPhaseConfigRepository(private val api: APIClientProtocol) : Medi
 }
 
 // inlined: MedicationReminderPhase, wirePrefix, from, title, hint, Setting, minutes, valueRange, defaults, phasesOutOfRange, encode: MedicationPhaseConfig.kt in :core, with the refusal
+// inlined: Issue, Mode, allowedRange, due, id, maximum, message, minimum, missed, mode, overdue, parseIssues, percent, phases, routeSuffix, stillDue, value: MedicationPhaseConfig.kt in :core, the client names the refusal

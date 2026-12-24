@@ -68,3 +68,4 @@ data class MedicationDetailRoute(val id: String, val focus: Focus = Focus.overvi
 // omitted: requestSettingsAssistant, requestSettingsIntegrations, sectionPaths, selectInsightsMetric: requests to pages outside the proof, with the shell
 // omitted: selectInsightsSpecial, shellLayout, shellRequestMarks, showMeasurementList: requests to pages outside the proof, with the shell
 // omitted: symptomQuickEntryRequestCount, timeline: requests to pages outside the proof, with the shell
+// omitted: consumePendingScore, pendingScore, requestScore: a ring of the widget of iOS opens its score

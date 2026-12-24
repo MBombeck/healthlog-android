@@ -18,3 +18,4 @@ internal suspend fun OutboxReplayService.onAlreadyTaken(op: OutboxQueue.Operatio
 }
 
 // omitted: AlreadyTakenNotifier: a name for the function type
+// omitted: doseKinds, replacedTake: see replacesTake in MedicationsRepository+WireBodies.kt

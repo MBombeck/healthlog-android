@@ -120,3 +120,4 @@ feature/signin/src/main/**/OnboardingPermissions.kt: the questions of the setup 
 platform/src/main/**/services/HealthConnectSync.kt: Health Connect behind HealthSync
 platform/src/main/**/services/HealthPrivacyActivity.kt: Health Connect asks for a page about privacy
 platform/src/main/**/services/HealthSyncNotification.kt: what the sync says outside of the app
+core/src/main/**/util/LocalizedStandardCompare.kt: String.localizedStandardCompare

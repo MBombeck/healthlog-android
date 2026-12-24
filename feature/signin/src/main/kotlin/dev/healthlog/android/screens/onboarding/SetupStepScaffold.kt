@@ -30,6 +30,8 @@ import dev.healthlog.android.designsystem.Image
 import dev.healthlog.android.designsystem.LocalDynamicTypeSize
 import dev.healthlog.android.designsystem.LocalSafeAreaInsets
 import dev.healthlog.android.designsystem.Text
+import dev.healthlog.android.designsystem.color
+import dev.healthlog.android.designsystem.font
 import dev.healthlog.android.designsystem.localizedString
 import dev.healthlog.android.designsystem.scrollDismissesKeyboard
 

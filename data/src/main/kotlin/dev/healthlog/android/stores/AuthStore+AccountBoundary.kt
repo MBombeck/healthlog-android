@@ -53,9 +53,14 @@ internal suspend fun AuthStore.beginAuthenticationTransition(): Boolean {
 internal fun AuthStore.finishAuthenticationTransition() =
     accountBoundaryTransition.release(AuthAccountBoundaryTransition.Owner.authentication)
 
+internal suspend fun AuthStore.beginDeletedAccountTransition(): Boolean =
+    accountBoundaryTransition.acquireOwnership(AuthAccountBoundaryTransition.Owner.deletedAccount)
+
+internal fun AuthStore.finishDeletedAccountTransition() =
+    accountBoundaryTransition.release(AuthAccountBoundaryTransition.Owner.deletedAccount)
+
 internal val AuthStore.deletionOwnsAccountBoundary: Boolean
     get() = accountBoundaryTransition.deletionOwnsTransition
 
-// omitted: beginDeletedAccountTransition, finishDeletedAccountTransition: deleting the account, with the settings package
 // omitted: acquire, cancel: the continuation of a cancelled coroutine knows it by itself
 // omitted: id, cancellation, isCancelled: a cancelled coroutine knows it by itself

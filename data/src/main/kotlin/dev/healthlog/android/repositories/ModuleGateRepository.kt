@@ -54,8 +54,26 @@ class ModuleGateRepository(private val api: APIClientProtocol) {
     suspend fun fetchModules(): Map<String, Boolean>? = fetchModuleGateState().modules
 
     suspend fun fetchModuleGateState(): AuthMeModules = api.send(APIRequest.get<AuthMeModules>("/api/auth/me"))
+
+    private var baseUpdatedAt: String? = null
+
+    fun currentModulesToken(): String? = baseUpdatedAt
+
+    /** Only the modules named in [changes] are written. Answers what is on afterwards. */
+    suspend fun updateModules(changes: Map<String, Boolean>): Map<String, Boolean> = withOptimisticConflictRetry(
+        OptimisticConflictCode.modules, baseUpdatedAt,
+        write = { token ->
+            val echoed = api.send(APIRequest.patch<AuthMeModules, _>("/api/auth/me/modules", OptimisticWriteBody(changes, token)))
+            baseUpdatedAt = echoed.updatedAt
+            echoed.modules.orEmpty()
+        },
+        reread = { fetchModulesToken() },
+    )
+
+    private suspend fun fetchModulesToken(): String? =
+        api.send(APIRequest.get<AuthMeModules>("/api/auth/me/modules")).updatedAt.also { baseUpdatedAt = it }
 }
 
 // omitted: ai: what the AI block of the account says, with the coach package; that there is one is `reportsAICapabilities`
-// omitted: ModulesPatchDTO, changes, updateModules, fetchModulesToken, currentModulesToken, baseUpdatedAt, intValue, stringValue: switching a module, with the settings package
+// inlined: ModulesPatchDTO, WireKey, intValue, stringValue: a map is its own body here
 // omitted: prefs: `notificationPrefs`, read in one line

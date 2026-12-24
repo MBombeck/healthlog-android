@@ -77,8 +77,9 @@ internal class AppLock(private val container: AppContainer) {
 
 /**
  * Shows the lock in the place of [content] while the app is locked. Nothing of
- * the records is drawn behind it, no sheet either; what was typed and where
- * the pages stood comes back with the app.
+ * the records is drawn behind it, no sheet either. Where the pages stood comes
+ * back with the app, and what they keep with `rememberSaveable`; a form that
+ * was open starts anew, as on iOS.
  */
 @Composable
 internal fun LockedContent(container: AppContainer, content: @Composable () -> Unit) {

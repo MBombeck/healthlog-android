@@ -24,7 +24,6 @@ import dev.healthlog.android.stores.SettingsRoute
 import dev.healthlog.android.testing.capture.CaptureVariant
 import dev.healthlog.android.testing.capture.CapturedScreen
 import dev.healthlog.android.testing.capture.ScreenCapture
-import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.addingTimeInterval
 import dev.healthlog.android.util.decodeJSON
 import dev.healthlog.android.util.localized
@@ -229,7 +228,7 @@ class SettingsCapture(private val variant: CaptureVariant) : ScreenCapture(varia
     fun healthConnectHeldUp() {
         val screen = healthConnect(
             "health-connect-held-up",
-            HealthSyncProgress(isConnected = true, isFirstImport = true, done = 7, total = 19, lastSuccessAt = HLClock.now().addingTimeInterval(-7200.0), isHeldUp = true), groups = null,
+            HealthSyncProgress(isConnected = true, isFirstImport = true, done = 7, total = 19, lastSuccessAt = MOMENT.addingTimeInterval(-7200.0), isHeldUp = true), groups = null,
         )
         val texts = screen.texts.map { it.text }
         assertTrue(localized("settings.applehealth.history.stalled") in texts && localized("Apple Health data types") in texts)
@@ -238,14 +237,14 @@ class SettingsCapture(private val variant: CaptureVariant) : ScreenCapture(varia
     @Test
     fun healthConnectGroupsRefused() {
         val screen = healthConnect(
-            "health-connect-groups-refused", HealthSyncProgress(isConnected = true, lastSuccessAt = HLClock.now().addingTimeInterval(-60.0)), groups = null, groupsFailed = true,
+            "health-connect-groups-refused", HealthSyncProgress(isConnected = true, lastSuccessAt = MOMENT.addingTimeInterval(-60.0)), groups = null, groupsFailed = true,
         )
         assertTrue(screen.elements.any { it.id == "settings.integrations.appleHealth.dataTypes.failed" })
     }
 
     @Test
     fun healthConnectStopped() {
-        healthConnect("health-connect-problem", HealthSyncProgress(isConnected = true, lastSuccessAt = HLClock.now().addingTimeInterval(-7200.0), problem = HealthSyncProgress.Problem.notAllowed))
+        healthConnect("health-connect-problem", HealthSyncProgress(isConnected = true, lastSuccessAt = MOMENT.addingTimeInterval(-7200.0), problem = HealthSyncProgress.Problem.notAllowed))
     }
 
     @Test

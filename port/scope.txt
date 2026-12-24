@@ -157,6 +157,8 @@ HealthLog/Stores/SettingsStore.swift
 HealthLog/Stores/Undo*.swift
 
 # The start page, Insights, the timeline, the coach, the reports and the records: their data
+HealthLog/FHIR/ServerFHIREverythingService.swift
+HealthLog/Models/AICoachSettingsDTO.swift
 HealthLog/Models/AIStandingConsent.swift
 HealthLog/Models/AIUsage.swift
 HealthLog/Models/Achievement.swift
@@ -165,6 +167,7 @@ HealthLog/Models/CoachAboutMeDTO.swift
 HealthLog/Models/CoachCadenceSuggestion.swift
 HealthLog/Models/CoachChatMessage.swift
 HealthLog/Models/CoachConversationHistoryDTO.swift
+HealthLog/Models/CoachDefaultWindow.swift
 HealthLog/Models/CoachFactDTO.swift
 HealthLog/Models/CoachInsight.swift
 HealthLog/Models/CoachReasoning.swift
@@ -201,6 +204,8 @@ HealthLog/Models/MentalHealth/MentalHealthAssessmentDetailDTO.swift
 HealthLog/Models/MentalHealth/MentalHealthDTO.swift
 HealthLog/Models/MentalHealth/MentalHealthInstrument.swift
 HealthLog/Models/MentalHealth/QuestionnaireWording.swift
+HealthLog/Models/MetricSeriesProjection.swift
+HealthLog/Models/Mood.swift
 HealthLog/Models/NarrativeDTO.swift
 HealthLog/Models/PersonalRecord.swift
 HealthLog/Models/PersonalRecordDTO.swift
@@ -212,6 +217,7 @@ HealthLog/Models/RhythmEventsDTO.swift
 HealthLog/Models/SameTimeBaseline.swift
 HealthLog/Models/ScoreDetailWire.swift
 HealthLog/Models/ServerCapabilities.swift
+HealthLog/Models/ServerMoodLevel+Unknown.swift
 HealthLog/Models/ShareLinkDTO.swift
 HealthLog/Models/SleepNightDTO.swift
 HealthLog/Models/SleepNightOverlays.swift
@@ -219,6 +225,9 @@ HealthLog/Models/SleepRhythmDTO.swift
 HealthLog/Models/SleepStageBreakdownDTO.swift
 HealthLog/Models/TimelineDay.swift
 HealthLog/Models/TimelineRead.swift
+HealthLog/Repositories/AICoachSettingsRepository+Reasoning.swift
+HealthLog/Repositories/AICoachSettingsRepository+Window.swift
+HealthLog/Repositories/AICoachSettingsRepository.swift
 HealthLog/Repositories/CappedListReader.swift
 HealthLog/Repositories/ClinicalSignalsRepository.swift
 HealthLog/Repositories/CoachAboutMeRepository.swift
@@ -247,6 +256,12 @@ HealthLog/Repositories/ShareLinkRepository.swift
 HealthLog/Repositories/SleepInsightsRepository.swift
 HealthLog/Repositories/SleepNightRepository.swift
 HealthLog/Repositories/TimelineRepository.swift
+HealthLog/Screens/Dashboard/DashboardEmptyTilePolicy.swift
+HealthLog/Screens/Dashboard/Tiles/DashboardPulseTileSource.swift
+HealthLog/Screens/Timeline/TimelineLanes.swift
+HealthLog/Screens/Timeline/TimelineMedications.swift
+HealthLog/Screens/Timeline/TimelineSummary.swift
+HealthLog/Screens/Timeline/TimelineWindow.swift
 HealthLog/Services/AI/BYO/BYOProviderID.swift
 HealthLog/Services/AI/CoachChatStore.swift
 HealthLog/Services/AI/CoachLaunchScope.swift
@@ -260,10 +275,12 @@ HealthLog/Services/AIConsentStore.swift
 HealthLog/Services/CoachStreamTimeoutPolicy.swift
 HealthLog/Services/DoctorReportService.swift
 HealthLog/Services/DoctorReportTmpSweeper.swift
+HealthLog/Services/PDF/ReportLocale+Language.swift
 HealthLog/Services/PersonalRecords/PersonalRecordsDerivedSourceLive.swift
 HealthLog/Services/PersonalRecords/PersonalRecordsSparklineProviderLive.swift
 HealthLog/Services/PersonalRecords/StreakComputer.swift
 HealthLog/Stores/AICapabilityGate.swift
+HealthLog/Stores/AICoachSettingsStore.swift
 HealthLog/Stores/AchievementsStore.swift
 HealthLog/Stores/AppContainer+AICapabilities.swift
 HealthLog/Stores/AppContainer+AIConsentGate.swift
@@ -277,6 +294,7 @@ HealthLog/Stores/CorrelationsDiscoveryStore.swift
 HealthLog/Stores/DailyBriefingStore.swift
 HealthLog/Stores/DailyDigestStore+ToDoHolds.swift
 HealthLog/Stores/DailyDigestStore.swift
+HealthLog/Stores/DashboardLayoutStore.swift
 HealthLog/Stores/DashboardStore+MetricStates.swift
 HealthLog/Stores/DashboardStore+StateTrace.swift
 HealthLog/Stores/DashboardStore+TileStateFallbacks.swift

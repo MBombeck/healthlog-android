@@ -6,6 +6,7 @@ import dev.healthlog.android.stores.foregroundDrainOutboxIfReachable
 import dev.healthlog.android.stores.foregroundNetworkRevalidate
 import dev.healthlog.android.stores.revalidateDoseStateOnOpen
 import dev.healthlog.android.stores.startMedicationFreshnessCheck
+import dev.healthlog.android.stores.sweepReportFilesOnForeground
 import dev.healthlog.android.stores.sweepSWRCacheOnForeground
 import dev.healthlog.android.util.Task
 import kotlinx.coroutines.Job
@@ -37,6 +38,7 @@ class ForegroundCoordinator(private val container: AppContainer) {
                 launch { container.foregroundDrainOutboxIfReachable() }
             }
             container.sweepSWRCacheOnForeground()
+            container.sweepReportFilesOnForeground()
         }
     }
 

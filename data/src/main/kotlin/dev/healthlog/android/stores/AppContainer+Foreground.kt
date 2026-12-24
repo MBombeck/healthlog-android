@@ -11,6 +11,7 @@ import dev.healthlog.android.util.MedicationFreshnessDeadline
 import dev.healthlog.android.util.tryOrNull
 import dev.healthlog.android.widgetshared.MedicationCapabilities
 import dev.healthlog.android.widgetshared.MedicationCapability
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.launch
 
@@ -46,6 +47,11 @@ fun AppContainer.sweepSWRCacheOnForeground(force: Boolean = false) {
         val dropped = swr.foregroundMaintenanceSweep()
         if (dropped > 0) HLLog.cache.info("Foreground SWR cache sweep, dropped=$dropped")
     }
+}
+
+/** A report that was shared yesterday does not stay on the phone. */
+fun AppContainer.sweepReportFilesOnForeground() {
+    background.launch(Dispatchers.IO) { overview.sweepReportFiles() }
 }
 
 /** Asks whether anything changed, where the server can say so. */

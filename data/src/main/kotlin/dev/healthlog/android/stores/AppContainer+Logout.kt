@@ -44,6 +44,7 @@ suspend fun AppContainer.performFullLocalLogout(reason: LogoutReason) {
     swr.invalidateAll()
     insightsTargetsRepo.invalidateCache()
     overview.invalidateCaches()
+    overview.sweepReportFiles(all = true)
     api.purgeCachedResponses()
     if (reason.clearsOutbox) {
         outbox.clearAll()

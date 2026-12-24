@@ -4,7 +4,9 @@ import android.app.Application
 import android.content.pm.ApplicationInfo
 import dev.healthlog.android.designsystem.IcuFormats
 import dev.healthlog.android.designsystem.ResourceCatalogue
+import dev.healthlog.android.models.descriptor
 import dev.healthlog.android.stores.AppContainer
+import dev.healthlog.android.stores.DashboardStore
 import dev.healthlog.android.stores.makeAppContainer
 import dev.healthlog.android.util.Bundle
 import dev.healthlog.android.util.LocaleFormats
@@ -20,6 +22,7 @@ class HealthLogApplication : Application() {
         LocaleFormats.current = IcuFormats
         Localized.catalogue = ResourceCatalogue { resources }
         container = makeAppContainer(this, bundle())
+        container.overview.dashboardStore.tileNames = { DashboardStore.TileNames(title = it.descriptor.title, unit = it.descriptor.unitLabel) }
         container.activateStoredSession()
         container.start()
     }

@@ -190,6 +190,8 @@ class AppContainer(
         defaults = defaults,
         measurementsRepo = measurementsRepo,
         ownerIDProvider = ownerIDProvider,
+        authenticatedSessionRegistry = authenticatedSessionRegistry,
+        moduleGate = moduleGate,
         aiConsent = ::statusFamilyConsent,
     )
 
@@ -276,9 +278,9 @@ class AppContainer(
 // omitted: avatarRepo, avatarStore, backgroundSync, badgeRefreshCoalescer: each comes with its area
 // omitted: chartsStore, clinicalLabRecordsStore: each comes with its area
 // omitted: customMetricsRepo, customMetricsStore, cycleGate, cycleRepo, cycleStore: each comes with its area
-// omitted: dailyStatsForegroundThrottle, dashboardLayoutStore, dashboardStore, deepLinks: each comes with its area
+// omitted: dailyStatsForegroundThrottle, deepLinks: each comes with its area
 // omitted: deliveryPreferencesStore, diabetesStore: each comes with its area
-// omitted: doctorReportStore, documentsRepo, documentsStore, ecgHealthSyncStore, ecgSync: each comes with its area
+// omitted: documentsRepo, documentsStore, ecgHealthSyncStore, ecgSync: each comes with its area
 // omitted: emergencyWalletStore, environmentRepo, environmentStore, familyHistoryRepo, familyHistoryStore: each comes with its area
 // omitted: fitbitIntegrationStore, fitbitRepo, foregroundCheapThrottle, glp1LocalRepo: each comes with its area
 // omitted: healthKit, healthKitDailyStatsSync, healthKitHRBucketSync, healthKitUploader: each comes with its area
@@ -299,5 +301,6 @@ class AppContainer(
 // omitted: trendObservationsService, watchSession, wellnessCardVisibilityStore, whoopIntegrationStore, whoopRepo: each comes with its area
 // omitted: widgetSnapshotWriter, withingsIntegrationStore, withingsRepo: each comes with its area
 // inlined: achievementsStore, aiCapabilityGate, aiConsentStore, analyticsRepo, celebrationCoordinator, coachAboutMeRepo, coachCadenceSuggestionsStore: overview
-// inlined: coachNudgeStore, dailyBriefingStore, dashboardRepo, dismissedHintsStore, doctorReport, healthScoreStore, insightsLayoutRepo: overview
+// inlined: coachNudgeStore, dailyBriefingStore, dashboardLayoutStore, dashboardRepo, dashboardStore, dismissedHintsStore, doctorReport: overview
+// inlined: doctorReportStore, healthScoreStore, insightsLayoutRepo: overview
 // inlined: insightsLayoutStore, serverStatsRepos, serverStatsStores, sleepInsightsRepo, sleepNightRepo: overview

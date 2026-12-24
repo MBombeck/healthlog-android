@@ -3,6 +3,7 @@ package dev.healthlog.android.stores
 import dev.healthlog.android.cache.SWRCoordinator
 import dev.healthlog.android.models.AICapabilityKey
 import dev.healthlog.android.models.IntradayVitalDTO
+import dev.healthlog.android.repositories.AICoachSettingsRepository
 import dev.healthlog.android.repositories.AchievementsRepository
 import dev.healthlog.android.repositories.AnalyticsRepository
 import dev.healthlog.android.repositories.ClinicalSignalsRepository
@@ -39,8 +40,12 @@ import dev.healthlog.android.services.AIConsentStore
 import dev.healthlog.android.services.APIClient
 import dev.healthlog.android.services.APIClientProtocol
 import dev.healthlog.android.services.APIRequest
+import dev.healthlog.android.services.AuthenticatedSessionLeaseRegistry
 import dev.healthlog.android.services.DoctorReportService
+import dev.healthlog.android.services.DoctorReportTmpSweeper
+import dev.healthlog.android.services.HealthRecordExporter
 import dev.healthlog.android.services.KeychainStoring
+import dev.healthlog.android.services.ReportFiles
 import dev.healthlog.android.services.ai.CoachServerService
 import dev.healthlog.android.services.personalrecords.PersonalRecordsDerivedSourceLive
 import dev.healthlog.android.services.personalrecords.PersonalRecordsSparklineProviderLive
@@ -58,9 +63,12 @@ class OverviewArea(
     swr: SWRCoordinator,
     outbox: OutboxQueue,
     keychain: KeychainStoring,
-    defaults: UserDefaults,
+    private val defaults: UserDefaults,
     measurementsRepo: MeasurementsRepository,
     ownerIDProvider: () -> String?,
+    authenticatedSessionRegistry: AuthenticatedSessionLeaseRegistry,
+    /** The switch of the coach opens and closes its module. */
+    moduleGate: ModuleGate,
     /** Whether the server may be asked for what a model writes. */
     aiConsent: () -> Boolean,
 ) {
@@ -78,10 +86,18 @@ class OverviewArea(
     val consentReceiptRepo = ConsentReceiptRepository(api)
     val serverCapabilitiesRepo = ServerCapabilitiesRepository(api)
     val doctorReport = DoctorReportService(api)
+    val healthRecordExporter = HealthRecordExporter(api)
 
     /** What the account may do with AI. The module gate fills it. */
     val aiCapabilityGate = AICapabilityGate()
     val aiConsentStore = AIConsentStore(keychain, defaults = defaults)
+    val dashboardLayoutStore = DashboardLayoutStore(dashboardRepo, swr = swr, defaults = defaults)
+    val dashboardStore = DashboardStore(
+        dashboardRepo,
+        swr = swr,
+        authenticatedSessionRegistry = authenticatedSessionRegistry,
+        userIDProvider = ownerIDProvider,
+    )
     val dailyDigestStore = DailyDigestStore(dailyDigestRepo, defaults = defaults)
     val dailyBriefingStore = DailyBriefingStore(insightsRepo, swr = swr)
     val healthScoreStore = HealthScoreStore(analyticsRepo, swr = swr)
@@ -101,8 +117,10 @@ class OverviewArea(
     val coachFactsStore = CoachFactsStore(CoachFactsRepository(api))
     val coachNudgeStore = CoachNudgeStore(coachService)
     val coachCadenceSuggestionsStore = CoachCadenceSuggestionsStore(CoachCadenceSuggestionsRepository(api), defaults = defaults)
+    val aiCoachSettingsStore = AICoachSettingsStore(AICoachSettingsRepository(api), defaults = defaults, moduleGate = moduleGate)
     val shareLinkStore = ShareLinkStore(ShareLinkRepository(api), capabilities = serverCapabilitiesRepo)
     val reportSelectionStore = ReportSelectionStore(capabilities = serverCapabilitiesRepo, profiles = ReportSelectionRepository(api))
+    val doctorReportStore = DoctorReportStore(doctorReport)
     val reportPracticeNameStore = ReportPracticeNameStore(lastPracticeName = { api.lastReportPracticeName() })
     val achievementsStore = AchievementsStore(AchievementsRepository(api))
     private val personalRecordsRepo = PersonalRecordsRepository(api)
@@ -119,11 +137,32 @@ class OverviewArea(
         dailyBriefingStore.consentGate = aiConsent
         dailyBriefingStore.snapshotFetch = { dashboardRepo.snapshotBriefing() }
         dailyBriefingStore.profileTimeZoneProvider = { ProfileTimeZoneBox.shared.current }
+        dashboardStore.profileTimeZoneProvider = { ProfileTimeZoneBox.shared.current }
         narrativeStore.modelNarrativeAvailable = { aiCapabilityGate.isAvailable(AICapabilityKey.periodNarrative) }
     }
 
     /** One for a page. */
     fun makeIntradayVitalStore(kind: IntradayVitalDTO.Kind) = IntradayVitalStore(kind = kind, repo = intradayVitalRepo)
+
+    /** One for a visit to the page. */
+    fun makeTimelineStore() = TimelineStore(repository = timelineRepo, preferences = TimelinePreferences(defaults))
+
+    /** One for a page. The scope it edits is the saved profile, which every page shares. */
+    fun makeUnifiedSharingStore(form: UnifiedSharingStore.OutputForm? = null) = UnifiedSharingStore(profile = reportSelectionStore, form = form)
+
+    /** What the page hands to `produce`. */
+    fun outputContext(locale: String, isBackendReachable: Boolean) = OutputContext(
+        exportStore = healthRecordExporter,
+        reportStore = doctorReportStore,
+        linkStore = shareLinkStore,
+        locale = locale,
+        isBackendReachable = isBackendReachable,
+    )
+
+    /** Files that were shared. All of them at the sign-out, else what is a day old. */
+    fun sweepReportFiles(all: Boolean = false) {
+        DoctorReportTmpSweeper.sweep(ReportFiles.directory, ttl = if (all) 0.0 else DoctorReportTmpSweeper.defaultTTL)
+    }
 
     /** What the repositories keep in memory belongs to the account as well. */
     fun invalidateCaches() {
@@ -140,11 +179,12 @@ class OverviewArea(
 
     val logoutClearables: List<LogoutClearable>
         get() = listOf(
-            aiCapabilityGate, aiConsentStore, dailyDigestStore, dailyBriefingStore, healthScoreStore, dismissedHintsStore, clinicalSignalsStore,
+            aiCapabilityGate, aiConsentStore, dashboardStore, dashboardLayoutStore, dailyDigestStore, dailyBriefingStore, healthScoreStore,
+            dismissedHintsStore, clinicalSignalsStore,
             correlationsDiscoveryStore, derivedInsightsStore, ecgStore, insightsLayoutStore, intradayPulseStore, narrativeStore,
             recoveryInsightsStore, rhythmEventsStore, sleepInsightsStore, coachConversationHistoryStore, coachFactsStore, coachNudgeStore,
-            coachCadenceSuggestionsStore, shareLinkStore, reportSelectionStore, reportPracticeNameStore, achievementsStore,
-            personalRecordsStore, celebrationCoordinator,
+            coachCadenceSuggestionsStore, aiCoachSettingsStore, shareLinkStore, reportSelectionStore, doctorReportStore, reportPracticeNameStore,
+            achievementsStore, personalRecordsStore, celebrationCoordinator,
         )
 }
 
@@ -153,7 +193,5 @@ class OverviewArea(
 internal data class AuthMeReportPractice(val lastReportPracticeName: String? = null)
 
 private suspend fun APIClientProtocol.lastReportPracticeName(): String? = send(APIRequest.get<AuthMeReportPractice>("/api/auth/me")).lastReportPracticeName
-
-
 
 // inlined: wireAICapabilityGates: the initialiser of OverviewArea

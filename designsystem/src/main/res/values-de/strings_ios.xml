@@ -1050,7 +1050,7 @@
     <string name="t_on_your_worse_days_your_tended_to_run_hi_e94f">An Tagen mit schlechterer Bewertung für %1$s lag der Wert für %2$s meist höher.</string>
     <string name="t_on_your_worse_days_your_tended_to_run_lo_843d">An Tagen mit schlechterer Bewertung für %1$s lag der Wert für %2$s meist niedriger.</string>
     <string name="t_on_device_e624">Auf dem Gerät</string>
-    <string name="t_on_device_and_ai_coaching_98ea">Coaching auf dem Gerät und per KI.</string>
+    <string name="t_on_device_and_ai_coaching_98ea">Coaching per KI.</string>
     <string name="t_on_device_coach_explains_your_data_witho_02bf">Geräteinterner Coach, der deine Daten ohne Cloud erklärt.</string>
     <string name="t_on_device_intelligence_9593">On-Device-Intelligenz</string>
     <string name="t_on_device_suggestions_are_not_available_e134">On-Device-Vorschläge sind auf diesem Gerät nicht verfügbar.</string>

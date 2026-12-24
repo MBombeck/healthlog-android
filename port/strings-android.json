@@ -112,6 +112,15 @@
       "es": "Las llaves de acceso se añaden en el navegador. Después, allí basta con la huella o el rostro para iniciar sesión.",
       "ko": "패스키는 브라우저에서 추가해요. 그다음부터는 브라우저에서 지문이나 얼굴만으로 로그인할 수 있어요.",
       "nl": "Passkeys voeg je in de browser toe. Daarna is je vingerafdruk of gezicht daar genoeg om in te loggen."
+    },
+    "On-device and AI coaching.": {
+      "en": "AI coaching.",
+      "de": "Coaching per KI.",
+      "es": "Coaching con IA.",
+      "ko": "AI 코칭.",
+      "nl": "Coaching met AI.",
+      "ru": "ИИ-тренер.",
+      "zh-Hans": "AI 教练。"
     }
   },
   "added": {

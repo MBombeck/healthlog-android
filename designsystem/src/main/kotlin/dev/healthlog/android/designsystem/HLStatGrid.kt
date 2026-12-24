@@ -100,6 +100,9 @@ object HLStatTile {
     /** Most lines a label takes; a word that does not fit moves down whole. */
     const val labelLineLimit = 2
 
+    /** From the accessibility sizes on, more than any label has. */
+    const val labelLineLimitAtTheLargest = 6
+
     /** Lines a value takes: one, or one per part of a length of time written over two lines. */
     fun valueLineLimit(value: String): Int = value.split("\n").size
 
@@ -121,7 +124,11 @@ fun HLStatTile(cell: HLStatCell, modifier: Modifier = Modifier) {
         verticalArrangement = Arrangement.spacedBy(HLSpace.xxs),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Text(cell.label, HLTextRole.tileLabel, lineLimit = if (wraps) null else HLStatTile.labelLineLimit, minimumScaleFactor = scale, multilineTextAlignment = TextAlign.Center)
+        // Two cells to a row are narrow for the largest sizes, and a word as long as the cell shrinks there as well.
+        Text(
+            cell.label, HLTextRole.tileLabel, lineLimit = if (wraps) HLStatTile.labelLineLimitAtTheLargest else HLStatTile.labelLineLimit,
+            minimumScaleFactor = 0.7f, multilineTextAlignment = TextAlign.Center,
+        )
         HlNumericChange(cell.value) {
             Text(it, HLTextRole.compactValue, lineLimit = if (wraps) null else HLStatTile.valueLineLimit(it), minimumScaleFactor = scale, multilineTextAlignment = TextAlign.Center)
         }

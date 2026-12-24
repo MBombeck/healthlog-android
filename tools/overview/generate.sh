@@ -2,7 +2,7 @@
 # Writes the vectors and flows of the start page, Insights, the coach, the
 # reports and the records, from the code of an iOS checkout.
 #
-#   tools/overview/generate.sh <iOS checkout, 1.7.3>
+#   tools/overview/generate.sh <iOS checkout at the commit in port/ios-ref>
 #
 # Needs a Mac with Swift 6 and no simulator. The checkout is only read. HEAVY
 # may name a command the build runs under.
@@ -40,3 +40,4 @@ mkdir -p "$values"
 export TZ=Europe/Berlin LC_ALL=en_US.UTF-8
 .build/debug/overview "$build/cases.json" "$ios/HealthLogTests/Resources/CrisisGatePrompts.jsonl" "$here/answers.json" \
     "$values" "$values"
+python3 "$root/port/portmap.py" --ios "$ios" stamp "$values"/*.json

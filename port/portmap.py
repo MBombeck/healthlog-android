@@ -53,7 +53,7 @@ INLINED = re.compile(r"//\s*inlined:\s*([^:]+):\s*\S")
 EXCUSE = re.compile(r"//\s*(?:omitted|inlined)\b(?P<rest>.*)")
 EMPTY_REASON = re.compile(r"(?i)^(todo|tbd|fixme|later|not yet|not needed|n/?a|none|missing|\W*)\.?$")
 # Files the scripts write from running Swift code. Each has a line in generated.tsv.
-GENERATED = ["port/vectors/values/*.json", "tools/vectors/values/*.json", "data/src/test/resources/requests/*.json", "testing/hermetic/*.json"]
+GENERATED = ["port/vectors/values/*.json", "tools/vectors/values/*.json", "data/src/test/resources/requests/*.json", "data/src/test/resources/overview/*.json", "testing/hermetic/*.json"]
 
 
 def read_reference(port=PORT):

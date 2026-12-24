@@ -1,8 +1,8 @@
-# What iOS 1.7.3 makes of the start page, Insights, the coach, the reports and the records
+# What iOS makes of the start page, Insights, the coach, the reports and the records
 
-The rest of the port is checked against the release in `port/ios-ref`. These areas follow 1.7.3 already, so their values come from that code and stand apart until the reference moves.
+`tools/values.sh` runs this with the others when the release in `port/ios-ref` moves.
 
-`generate.sh <iOS checkout, 1.7.3>` builds `HealthLogCore` of the checkout, without a simulator, and writes `data/src/test/resources/overview/`:
+`generate.sh <iOS checkout>` builds `HealthLogCore` of the checkout, without a simulator, and writes `data/src/test/resources/overview/`:
 
 - `models.json`: every JSON text of the iOS tests, and those of `more.json`, read by every model the same test file names (`types.txt`). Each case holds every field of the value, or that iOS refuses the text, and what it writes again. `OverviewModelsTest` reads the same texts.
 - `crisis.json`: what the emergency gate of the coach says to each prompt of `CrisisGatePrompts.jsonl`.

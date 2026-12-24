@@ -8,7 +8,7 @@ set -u
 cd "$(dirname "$0")/.."
 ios="$(cd "$1" && pwd)"
 failed=""
-for script in tools/vectors/generate.sh tools/requests/generate.sh port/vectors/generate.sh \
+for script in tools/vectors/generate.sh tools/requests/generate.sh tools/overview/generate.sh port/vectors/generate.sh \
     port/vectors/motion.sh port/vectors/texts.sh port/vectors/tokens.sh port/vectors/blocks.sh port/vectors/charts.sh; do
     echo "== $script"
     "$script" "$ios" || failed="$failed $script"

@@ -143,6 +143,9 @@ internal fun NavigationBar(
     }
 }
 
+/** The cross at the leading edge of a page, see `close` of [HLNavigationPage]. */
+class HLPageClose(val label: String, val identifier: String, val isEnabled: Boolean = true, val action: () -> Unit)
+
 /**
  * A page pushed onto a stack: the bar of `NavigationStack` with the back button,
  * the inline title if the page has one, and the page's actions
@@ -156,10 +159,12 @@ fun HLNavigationPage(
     title: String? = null,
     actions: HLTabHeaderActions = HLTabHeaderActions.none,
     trailing: (@Composable () -> Unit)? = null,
+    /** `.navigationBarBackButtonHidden(true)` with a cross in its place: a step inside the page is left, not the page. */
+    close: HLPageClose? = null,
     content: @Composable () -> Unit,
 ) = HLGlassScope {
     val top = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
-    val hasBar = onBack != null || title != null || actions.items.isNotEmpty() || trailing != null
+    val hasBar = onBack != null || close != null || title != null || actions.items.isNotEmpty() || trailing != null
     Box(modifier.fillMaxSize().hlScreenBackground()) {
         HLGlassContent { SafeArea(top = top + if (hasBar) NavigationBarMetrics.pageHeight else 0.dp, content = content) }
         if (hasBar) {
@@ -167,7 +172,15 @@ fun HLNavigationPage(
                 title = title,
                 rowTop = NavigationBarMetrics.pageTop,
                 topInset = top,
-                leading = if (onBack == null) null else { { BackButton(onBack) } },
+                leading = when {
+                    close != null -> {
+                        { BarButton("xmark", close.label, identifier = close.identifier, enabled = close.isEnabled, action = close.action) }
+                    }
+                    onBack != null -> {
+                        { BackButton(onBack) }
+                    }
+                    else -> null
+                },
                 trailing = {
                     HLPageActions(actions)
                     trailing?.invoke()

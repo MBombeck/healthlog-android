@@ -26,6 +26,7 @@ internal fun AppContainer.wireLogoutHooks() {
                 medicationsRepo.reconcileOwnDoseNotes(owner = ownerIDProvider())
                 outboxReplay.runAfterSignIn()
             }
+            launch { bodyData.documentUploads.resume() }
             launch { refreshServerCapabilitiesAfterSignIn() }
         }
     }

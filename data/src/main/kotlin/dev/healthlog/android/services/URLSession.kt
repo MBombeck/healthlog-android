@@ -6,7 +6,9 @@ import dev.healthlog.android.util.URL
 import dev.healthlog.android.util.URLRequest
 import dev.healthlog.android.util.absoluteString
 import dev.healthlog.android.util.hostName
+import dev.healthlog.android.util.resultOf
 import dev.healthlog.android.util.url
+import java.io.Closeable
 import java.io.EOFException
 import java.io.IOException
 import java.io.InterruptedIOException
@@ -17,8 +19,13 @@ import javax.net.ssl.SSLHandshakeException
 import javax.net.ssl.SSLPeerUnverifiedException
 import kotlin.coroutines.resume
 import kotlin.coroutines.resumeWithException
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.async
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withTimeoutOrNull
 import okhttp3.Call
@@ -80,6 +87,51 @@ class URLSession(
         throw URLError(URLError.Code.other, "too many redirects", current.url)
     }
 
+    /**
+     * `bytes(for:)`: the head of the answer, and its lines as they arrive. The
+     * lines have to be read or the answer [StreamedAnswer.close]d. A redirect is
+     * not followed.
+     */
+    internal suspend fun stream(request: URLRequest): StreamedAnswer {
+        waitForConnectivity(request)
+        val call = call(request)
+        val response = suspendCancellableCoroutine<Response> { continuation ->
+            continuation.invokeOnCancellation { call.cancel() }
+            call.enqueue(object : Callback {
+                override fun onFailure(call: Call, e: IOException) = continuation.resumeWithException(urlError(e, request.url))
+
+                override fun onResponse(call: Call, response: Response) = continuation.resume(response) { _, unread, _ -> unread.close() }
+            })
+        }
+        return StreamedAnswer(request.url, call, response)
+    }
+
+    /** An answer that is still arriving. */
+    internal class StreamedAnswer(private val url: URL, private val call: Call, private val response: Response) : Closeable {
+        val http = HTTPURLResponse(url, response.code, response.headers.toList())
+
+        /** Every line, blank ones too: they end an event. Whoever stops collecting ends the connection. */
+        val lines: Flow<String> = flow {
+            use { while (true) emit(reading { response.body.source().readUtf8Line() } ?: break) }
+        }
+
+        /** All of it at once, for the few words of a refusal. */
+        suspend fun body(): ByteArray = use { reading { response.body.bytes() } }
+
+        /** A read blocks its thread. Only the end of the call wakes it up. */
+        private suspend fun <T> reading(read: () -> T): T = coroutineScope {
+            val result = async(Dispatchers.IO) { resultOf(read) }
+            try {
+                result.await()
+            } catch (cancellation: CancellationException) {
+                call.cancel()
+                throw cancellation
+            }
+        }.getOrElse { throw (it as? IOException)?.let { error -> urlError(error, url, receiving = true) } ?: it }
+
+        override fun close() = response.close()
+    }
+
     private suspend fun waitForConnectivity(request: URLRequest) {
         if (!configuration.waitsForConnectivity || isOnline == null) return
         withTimeoutOrNull(seconds(configuration.timeoutIntervalForResource).toMillis()) { isOnline.first { it } }
@@ -101,7 +153,9 @@ class URLSession(
         }
     }
 
-    private suspend fun send(request: URLRequest): Pair<ByteArray, HTTPURLResponse> {
+    private suspend fun send(request: URLRequest): Pair<ByteArray, HTTPURLResponse> = call(request).await(request)
+
+    private fun call(request: URLRequest): Call {
         val address = request.url.absoluteString.toHttpUrlOrNull()
             ?: throw URLError(URLError.Code.other, "unsupported address", request.url)
         val builder = Request.Builder().url(address)
@@ -110,7 +164,7 @@ class URLSession(
         builder.method(request.httpMethod, body?.toRequestBody())
         val timeout = request.timeoutInterval
         val http = if (timeout == null) client else client.newBuilder().readTimeout(seconds(timeout)).callTimeout(seconds(timeout)).build()
-        return http.newCall(builder.build()).await(request)
+        return http.newCall(builder.build())
     }
 
     private suspend fun Call.await(request: URLRequest): Pair<ByteArray, HTTPURLResponse> = suspendCancellableCoroutine { continuation ->

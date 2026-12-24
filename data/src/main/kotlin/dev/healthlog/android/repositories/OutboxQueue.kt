@@ -299,7 +299,9 @@ class OutboxQueue(
 // omitted: OwnerLeaseError, staleOwner, AuthLease, captureAuthLease, validateAuthLease: batches of health data hold on to one session; they come with the sync module
 // omitted: WriteRefusal, noBackgroundExecutionTime, description, mutateStore: iOS ends an app that holds a file while it is put to sleep; Android does not
 // omitted: StoreHandle, deferred, makeWithRecovery, defaultOwnerProvider, defaultAuthTokenProvider: AppContainer hands in the store and the account
-// omitted: UpdateMeasurement, DeleteMeasurement, BulkDeleteMeasurements, UpdateMood, DeleteMood, UpdateThresholds, UpdateInsightsLayout, CreateMedicationSideEffect, DeleteMedicationSideEffect, CreateMedicationInventory, UpdateMedicationInventory, DeleteMedicationInventory, LogCycleDayLog, UpdateCycleDayLog, DeleteCycleDayLog, CyclePeriod, UploadWorkoutBatch: each comes with the page that writes it
+// omitted: UpdateMeasurement, DeleteMeasurement, BulkDeleteMeasurements, UpdateThresholds: MeasurementOutboxPayloads and ThresholdOutboxPayloads, beside their repositories
+// omitted: CreateMedicationSideEffect, DeleteMedicationSideEffect, CreateMedicationInventory, UpdateMedicationInventory, DeleteMedicationInventory: TherapyLogOutboxPayloads, beside its repository
+// omitted: UpdateMood, DeleteMood, UpdateInsightsLayout, LogCycleDayLog, UpdateCycleDayLog, DeleteCycleDayLog, CyclePeriod, UploadWorkoutBatch: each comes with the page that writes it
 // omitted: diastolicId, diastolicValue, glucoseContext, ids, layout, logId, itemId, write, request, workouts: fields of those payloads
 // omitted: maxDeltasBetweenFullReads, injectFault, clearFaults, useCipher: a test sets `injectedFaults`, the cipher comes with the store
 // omitted: bearerToken, authorizationHeader, validatesCredentialGeneration: fields of AuthLease

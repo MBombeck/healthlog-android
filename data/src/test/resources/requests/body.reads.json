@@ -1,0 +1,677 @@
+{
+  "exchanges" : [
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer lease-1",
+        "Idempotency-Key" : "*",
+        "Prefer" : "respond-async",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/documents/inbound/doc-1/extract",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "pollAfterMs" : 100,
+          "runId" : "run-1"
+        },
+        "error" : null
+      },
+      "status" : 202
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/ai-runs/run-1",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "id" : "run-1",
+          "retryAfterMs" : 100,
+          "status" : "QUEUED"
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/ai-runs/run-1",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "id" : "run-1",
+          "retryAfterMs" : 100,
+          "status" : "LATER_WORD"
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/ai-runs/run-1",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "id" : "run-1",
+          "result" : {
+            "documentId" : "doc-1",
+            "factsStaged" : 2,
+            "incomplete" : true
+          },
+          "status" : "SUCCEEDED"
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/documents/inbound/doc-1",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "document" : {
+            "byteSize" : 8,
+            "createdAt" : "2026-12-02T08:00:00.000Z",
+            "factCount" : 1,
+            "filename" : "scan.pdf",
+            "id" : "doc-1",
+            "kind" : "LAB_RESULT",
+            "mimeType" : "application/pdf",
+            "status" : "STORED",
+            "title" : "Blood count",
+            "updatedAt" : "2026-12-02T08:00:00.000Z"
+          },
+          "facts" : [
+            {
+              "confidence" : 0.80000000000000004,
+              "data" : {
+                "name" : "Ferritin",
+                "value" : 21.5
+              },
+              "factType" : "OBSERVATION",
+              "id" : "fact-1",
+              "needsReview" : true,
+              "status" : "PENDING"
+            }
+          ]
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "kind" : "LAB_RESULT",
+        "mode" : "text",
+        "text" : "Ferritin 21,5"
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer lease-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "Prefer" : "respond-async",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/documents/inbound/doc-1/extract",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "document" : {
+            "byteSize" : 8,
+            "createdAt" : "2026-12-02T08:00:00.000Z",
+            "factCount" : 1,
+            "filename" : "scan.pdf",
+            "id" : "doc-1",
+            "kind" : "LAB_RESULT",
+            "mimeType" : "application/pdf",
+            "status" : "STORED",
+            "title" : "Blood count",
+            "updatedAt" : "2026-12-02T08:00:00.000Z"
+          },
+          "facts" : [
+            {
+              "confidence" : 0.80000000000000004,
+              "data" : {
+                "name" : "Ferritin",
+                "value" : 21.5
+              },
+              "factType" : "OBSERVATION",
+              "id" : "fact-1",
+              "needsReview" : true,
+              "status" : "PENDING"
+            }
+          ]
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer lease-1",
+        "Idempotency-Key" : "*",
+        "Prefer" : "respond-async",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/documents/inbound/doc-1/index",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "pollAfterMs" : 100,
+          "runId" : "run-2"
+        },
+        "error" : null
+      },
+      "status" : 202
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/ai-runs/run-2",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "error" : {
+            "code" : "aiRuns.readerBusy",
+            "message" : "busy",
+            "status" : 409
+          },
+          "id" : "run-2",
+          "status" : "FAILED"
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "mode" : "text",
+        "text" : "Ferritin 21,5"
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer lease-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "Prefer" : "respond-async",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/documents/inbound/doc-1/index",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "documentId" : "doc-1",
+          "indexed" : true,
+          "tokenCount" : 812
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer lease-1",
+        "Idempotency-Key" : "*",
+        "Prefer" : "respond-async",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/documents/inbound/doc-1/summary",
+      "query" : [
+        [
+          "mode",
+          "text"
+        ]
+      ],
+      "response" : {
+        "data" : {
+          "pollAfterMs" : 100,
+          "runId" : "run-3"
+        },
+        "error" : null
+      },
+      "status" : 202
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/ai-runs/run-3",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "id" : "run-3",
+          "result" : {
+            "summary" : "",
+            "text" : "Ferritin 21,5"
+          },
+          "status" : "SUCCEEDED"
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer lease-1",
+        "Idempotency-Key" : "*",
+        "Prefer" : "respond-async",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/documents/inbound/doc-1/summary",
+      "query" : [
+        [
+          "mode",
+          "summary"
+        ]
+      ],
+      "response" : {
+        "data" : {
+          "pollAfterMs" : 100,
+          "runId" : "run-4"
+        },
+        "error" : null
+      },
+      "status" : 202
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/ai-runs/run-4",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "error" : {
+            "code" : "documents.inbound.outputLimit",
+            "status" : 422
+          },
+          "id" : "run-4",
+          "status" : "FAILED"
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "kind" : "LAB_RESULT",
+        "mode" : "text",
+        "text" : "Ferritin 21,5"
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer lease-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "Prefer" : "respond-async",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/documents/inbound/doc-1/summary",
+      "query" : [
+        [
+          "mode",
+          "summary"
+        ]
+      ],
+      "response" : {
+        "data" : {
+          "pollAfterMs" : 100,
+          "runId" : "run-5"
+        },
+        "error" : null
+      },
+      "status" : 202
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/ai-runs/run-5",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "error" : {
+            "code" : "rate",
+            "message" : "slow down",
+            "status" : 429
+          },
+          "id" : "run-5",
+          "status" : "FAILED"
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer lease-1",
+        "Idempotency-Key" : "*",
+        "Prefer" : "respond-async",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/documents/inbound/doc-1/suggest",
+      "query" : [
+
+      ],
+      "response" : {
+        "suggestions" : {
+          "kind" : "LATER_KIND",
+          "title" : "Blood count"
+        }
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer lease-1",
+        "Idempotency-Key" : "*",
+        "Prefer" : "respond-async",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/documents/inbound/doc-1/suggest",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : null,
+        "error" : "refused",
+        "meta" : {
+          "errorCode" : "assistant.disabled.documents"
+        }
+      },
+      "status" : 403
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer lease-1",
+        "Idempotency-Key" : "*",
+        "Prefer" : "respond-async",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/documents/inbound/doc-1/suggest",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : null,
+        "error" : "refused",
+        "meta" : {
+          "errorCode" : "ai.record.notPermitted"
+        }
+      },
+      "status" : 403
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer lease-1",
+        "Idempotency-Key" : "*",
+        "Prefer" : "respond-async",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/documents/inbound/doc-1/suggest",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : null,
+        "error" : "refused",
+        "meta" : {
+          "errorCode" : "ai.provider.none"
+        }
+      },
+      "status" : 409
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer lease-1",
+        "Idempotency-Key" : "*",
+        "Prefer" : "respond-async",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/documents/inbound/doc-1/suggest",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : null,
+        "error" : "refused",
+        "meta" : {
+          "errorCode" : "documents.inbound.providerUnsupported"
+        }
+      },
+      "status" : 422
+    },
+    {
+      "body" : {
+
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer lease-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/documents/inbound/reindex",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "enqueued" : 3
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/documents/inbound/doc-1/lab-values",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "document" : {
+            "byteSize" : 8,
+            "createdAt" : "2026-12-02T08:00:00.000Z",
+            "factCount" : 1,
+            "filename" : "scan.pdf",
+            "id" : "doc-1",
+            "kind" : "LAB_RESULT",
+            "mimeType" : "application/pdf",
+            "status" : "STORED",
+            "title" : "Blood count",
+            "updatedAt" : "2026-12-02T08:00:00.000Z"
+          },
+          "facts" : [
+            {
+              "confidence" : 0.80000000000000004,
+              "data" : {
+                "name" : "Ferritin",
+                "value" : 21.5
+              },
+              "factType" : "OBSERVATION",
+              "id" : "fact-1",
+              "needsReview" : true,
+              "status" : "PENDING"
+            }
+          ]
+        },
+        "error" : null
+      },
+      "status" : 200
+    }
+  ],
+  "flow" : "body.reads",
+  "moment" : "2026-12-24T10:13:56Z",
+  "said" : [
+    "|1|true",
+    "|1|false",
+    "server 409 aiRuns.readerBusy|true",
+    "doc-1|true|812",
+    "Ferritin 21,5",
+    "server 422 documents.inbound.outputLimit|true",
+    "rate limited",
+    "Blood count|-|true",
+    "refused operatorDisabled",
+    "refused recordNotPermitted",
+    "refused noProvider",
+    "refused noProvider",
+    "true",
+    "1",
+    "consent required"
+  ]
+}

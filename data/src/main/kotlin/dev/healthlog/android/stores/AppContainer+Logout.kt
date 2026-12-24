@@ -1,6 +1,7 @@
 package dev.healthlog.android.stores
 
 import dev.healthlog.android.models.ServerFeatureKeys
+import dev.healthlog.android.models.TreatmentSeriesCapability
 import dev.healthlog.android.repositories.ResolvedSlotsRoute
 import dev.healthlog.android.services.CredentialHostBinding
 import dev.healthlog.android.services.HLLog
@@ -38,7 +39,7 @@ val AppContainer.logoutClearables: List<LogoutClearable>
     get() = listOf(
         medicationsStore, medicationVisibilityStore, insightsTargetsStore, insightsStore, settingsStore, moduleGate, undoCoordinator,
         disclaimerAckStore, onboardingTourStore, mfaEnrollmentGateStore, syncStateStore, alreadyTakenNotice,
-    )
+    ) + bodyData.logoutClearables
 
 /** The one wipe, whatever the reason. */
 suspend fun AppContainer.performFullLocalLogout(reason: LogoutReason) {
@@ -57,7 +58,11 @@ suspend fun AppContainer.performFullLocalLogout(reason: LogoutReason) {
         }
     }
     unauthorizedRef.reset()
-    if (reason == LogoutReason.accountDeleted) medicationVisibilityStore.wipeSelection()
+    bodyData.wipe(reason)
+    if (reason == LogoutReason.accountDeleted) {
+        medicationVisibilityStore.wipeSelection()
+        tryOrNull { keychain.remove(KeychainKey.localFilesKey) }
+    }
     logoutClearables.forEach { it.clearOnLogout() }
     // The doses noted on this device.
     resolvedDoseLedger.clear()
@@ -115,6 +120,7 @@ suspend fun AppContainer.reloadEnvironment() {
     ServerFeatureKeys.forget(defaults)
     capabilityFreshness.forget()
     KnownServerVersion.forget(defaults)
+    TreatmentSeriesCapability.forget(defaults)
     api.setEnvironment(resolved)
 }
 

@@ -4075,6 +4075,8 @@
     <string name="labs_refusal_unit_notfinite">Este valor no se puede convertir. Revisa el número.</string>
     <string name="labs_refusal_unit_unknownanalyte">El servidor no puede convertir este marcador a otra unidad. Introduce el valor en la unidad del marcador.</string>
     <string name="labs_refusal_unit_unknownunit">El servidor no conoce esta unidad. Revisa cómo está escrita o introduce el valor en la unidad del marcador.</string>
+    <string name="labs_refusal_unitlocked">Este marcador ya tiene valores, así que no puedes cambiar su unidad. Los valores guardados se mostrarían en la nueva unidad sin convertirse.</string>
+    <string name="labs_refusal_unitunset">Este marcador tiene valores guardados sin unidad. Define primero la unidad del marcador y luego vuelve a guardar el valor.</string>
     <string name="labs_row_a11y">%1$s, %2$s, %3$s</string>
     <string name="labs_save_failed">No se pudo guardar. Inténtalo de nuevo.</string>
     <string name="labs_scan_capture">Escanear con la cámara</string>
@@ -4115,6 +4117,12 @@
     <string name="labs_unit_none">Sin unidad</string>
     <string name="labs_unit_nonehint">Para un cociente o un índice como el INR o colesterol/HDL.</string>
     <string name="labs_unit_placeholder">p. ej. mg/L</string>
+    <string name="t_labs_units_duplicate_6e34">%1$s ya está en la lista.</string>
+    <string name="labs_units_duplicate_unnamed">Una unidad aparece dos veces en la lista.</string>
+    <string name="t_labs_units_factorline_1ecb">1 %1$s = %2$s %3$s</string>
+    <string name="labs_units_markerunitunset">Primero indica la unidad de este marcador. Los factores se refieren a ella.</string>
+    <string name="t_labs_units_sameasmarker_80a3">%1$s ya es la unidad de este marcador.</string>
+    <string name="labs_units_sameasmarker_unnamed">Una de estas unidades ya es la unidad de este marcador.</string>
     <string name="t_last_7_days_2163">últimos 7 días</string>
     <string name="t_learn_guide_beyond_the_scale_1489">Más allá de la báscula: peso, IMC y composición corporal</string>
     <string name="t_learn_guide_blood_oxygen_spo2_11bd">Lo que te dice el oxígeno en sangre (y lo que no)</string>
@@ -7311,6 +7319,7 @@
     <string name="workout_stat_maxheartrate">FC máxima</string>
     <string name="t_workouts_count_partial_6dca">%1$s de %2$s entrenamientos</string>
     <string name="t_workouts_count_partial_a11y_9716">%1$s de %2$s entrenamientos cargados</string>
+    <string name="workouts_delete_unsupported">Este servidor todavía no puede eliminar entrenamientos sincronizados.</string>
     <string name="t_workouts_detail_route_a11y_85ce">Mapa de la ruta, %1$s puntos GPS.</string>
     <string name="workouts_detail_source_title">Fuente</string>
     <string name="workouts_filter_all">Todos los deportes</string>

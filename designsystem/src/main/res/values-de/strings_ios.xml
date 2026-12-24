@@ -4075,6 +4075,8 @@
     <string name="labs_refusal_unit_notfinite">Dieser Wert lässt sich nicht umrechnen. Prüf die Zahl.</string>
     <string name="labs_refusal_unit_unknownanalyte">Der Server kann diesen Marker nicht in eine andere Einheit umrechnen. Gib den Wert in der Einheit des Markers ein.</string>
     <string name="labs_refusal_unit_unknownunit">Diese Einheit kennt der Server nicht. Prüf die Schreibweise oder gib den Wert in der Einheit des Markers ein.</string>
+    <string name="labs_refusal_unitlocked">Dieser Marker hat schon Werte, deshalb kannst du seine Einheit nicht ändern. Die gespeicherten Werte würden sonst in der neuen Einheit angezeigt, ohne umgerechnet zu werden.</string>
+    <string name="labs_refusal_unitunset">Dieser Marker hat Werte ohne Einheit. Lege zuerst die Einheit des Markers fest und speichere den Wert dann erneut.</string>
     <string name="labs_row_a11y">%1$s, %2$s, %3$s</string>
     <string name="labs_save_failed">Speichern fehlgeschlagen. Bitte erneut versuchen.</string>
     <string name="labs_scan_capture">Mit Kamera scannen</string>
@@ -4115,6 +4117,12 @@
     <string name="labs_unit_none">Keine Einheit</string>
     <string name="labs_unit_nonehint">Für einen Quotienten oder Index wie INR oder Cholesterin/HDL.</string>
     <string name="labs_unit_placeholder">z. B. mg/L</string>
+    <string name="t_labs_units_duplicate_6e34">%1$s steht schon in der Liste.</string>
+    <string name="labs_units_duplicate_unnamed">Eine Einheit steht doppelt in der Liste.</string>
+    <string name="t_labs_units_factorline_1ecb">1 %1$s = %2$s %3$s</string>
+    <string name="labs_units_markerunitunset">Lege zuerst die Einheit dieses Markers fest. Die Faktoren beziehen sich auf sie.</string>
+    <string name="t_labs_units_sameasmarker_80a3">%1$s ist schon die Einheit dieses Markers.</string>
+    <string name="labs_units_sameasmarker_unnamed">Eine dieser Einheiten ist schon die Einheit dieses Markers.</string>
     <string name="t_last_7_days_2163">letzte 7 Tage</string>
     <string name="t_learn_guide_beyond_the_scale_1489">Mehr als die Waage: Gewicht, BMI und Körperzusammensetzung</string>
     <string name="t_learn_guide_blood_oxygen_spo2_11bd">Was die Blutsauerstoffsättigung verrät (und was nicht)</string>
@@ -7311,6 +7319,7 @@
     <string name="workout_stat_maxheartrate">Max Puls</string>
     <string name="t_workouts_count_partial_6dca">%1$s von %2$s Trainings</string>
     <string name="t_workouts_count_partial_a11y_9716">%1$s von %2$s Trainings geladen</string>
+    <string name="workouts_delete_unsupported">Dieser Server kann synchronisierte Trainings noch nicht löschen.</string>
     <string name="t_workouts_detail_route_a11y_85ce">Streckenkarte, %1$s GPS-Punkte.</string>
     <string name="workouts_detail_source_title">Quelle</string>
     <string name="workouts_filter_all">Alle Sportarten</string>

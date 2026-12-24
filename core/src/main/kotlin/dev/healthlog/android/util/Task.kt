@@ -34,3 +34,15 @@ inline fun <T> tryOrNull(body: () -> T): T? = try {
 } catch (_: Exception) {
     null
 }
+
+/**
+ * `Result { try await … }`: the value or the error, to be looked at later.
+ * Lets a cancellation through, which `runCatching` would keep.
+ */
+inline fun <T> resultOf(body: () -> T): Result<T> = try {
+    Result.success(body())
+} catch (cancellation: CancellationException) {
+    throw cancellation
+} catch (failure: Exception) {
+    Result.failure(failure)
+}

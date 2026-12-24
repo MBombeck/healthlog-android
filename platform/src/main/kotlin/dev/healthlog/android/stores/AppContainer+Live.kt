@@ -9,8 +9,10 @@ import dev.healthlog.android.repositories.recoverOrDegradeStore
 import dev.healthlog.android.services.AndroidKeychainStore
 import dev.healthlog.android.services.AndroidNetworkPathMonitor
 import dev.healthlog.android.services.DeviceProfile
+import dev.healthlog.android.services.DocumentUploadWorker
 import dev.healthlog.android.services.DoseReminders
 import dev.healthlog.android.services.KeychainKey
+import dev.healthlog.android.services.WorkManagerLabUploadGrace
 import dev.healthlog.android.services.current
 import dev.healthlog.android.util.AppEnvironment
 import dev.healthlog.android.util.Bundle
@@ -42,6 +44,11 @@ fun makeAppContainer(context: Context, bundle: Bundle): AppContainer {
         openCache = { SWRCache.makeWithRecovery(context) },
         webAuthenticationDriver = webAuthenticationDriver(context),
         filesDirectory = SensitiveDataBackupExclusion.prepareDirectory(context),
+        fileCipher = OutboxPayloadCipher(keychain, keyAccount = KeychainKey.localFilesKey),
         deviceProfile = DeviceProfile.current(),
-    ).also { it.connectLocalReminders(DoseReminders.of(context)) }
+    ).also {
+        it.connectLocalReminders(DoseReminders.of(context))
+        DocumentUploadWorker.attach(it.bodyData.documentUploads, context)
+        it.bodyData.labUploadGrace = WorkManagerLabUploadGrace(context.applicationContext)
+    }
 }

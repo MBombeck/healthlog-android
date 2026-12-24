@@ -2,6 +2,19 @@ file	ios	sources	checksum
 data/src/test/resources/requests/account.profile.json	1.7.0	1cdb382785e3684c	ff3674d5dc4015ba
 data/src/test/resources/requests/account.signOut.json	1.7.0	1cdb382785e3684c	b4c84aa0e9396ab5
 data/src/test/resources/requests/bloodPressure.chart.json	1.7.0	1cdb382785e3684c	5203f4c0eb26359f
+data/src/test/resources/requests/body.chat.json	1.7.0	1cdb382785e3684c	f56919dd58c5d045
+data/src/test/resources/requests/body.customMetrics.json	1.7.0	1cdb382785e3684c	a231404f1842bcd2
+data/src/test/resources/requests/body.documents.json	1.7.0	1cdb382785e3684c	facf993376e7c68b
+data/src/test/resources/requests/body.imaging.json	1.7.0	1cdb382785e3684c	c8b476600d8c9c90
+data/src/test/resources/requests/body.journals.json	1.7.0	1cdb382785e3684c	f197fa9efd873a23
+data/src/test/resources/requests/body.labs.json	1.7.0	1cdb382785e3684c	4421aeb479c45fe2
+data/src/test/resources/requests/body.nutrition.json	1.7.0	1cdb382785e3684c	cdf8987698c23550
+data/src/test/resources/requests/body.readings.json	1.7.0	1cdb382785e3684c	560c8c7d6ab3579e
+data/src/test/resources/requests/body.reads.json	1.7.0	1cdb382785e3684c	320a44a18b73703d
+data/src/test/resources/requests/body.reports.json	1.7.0	1cdb382785e3684c	0f0b0978dd18fcaa
+data/src/test/resources/requests/body.uploads.json	1.7.0	1cdb382785e3684c	1658867481c814aa
+data/src/test/resources/requests/body.visits.json	1.7.0	1cdb382785e3684c	33880dd5b364829b
+data/src/test/resources/requests/body.workouts.json	1.7.0	1cdb382785e3684c	b10e6df25752c0bd
 data/src/test/resources/requests/intake.correct.json	1.7.0	1cdb382785e3684c	1d72124034d671ba
 data/src/test/resources/requests/intake.logFree.json	1.7.0	1cdb382785e3684c	710bc91296ed559b
 data/src/test/resources/requests/intake.skip.json	1.7.0	1cdb382785e3684c	2fa0d885b4ca2300
@@ -36,6 +49,7 @@ port/vectors/values/motion.json	1.7.0	1cdb382785e3684c	3690e788dc384f5e
 port/vectors/values/string-names.json	1.7.0	1cdb382785e3684c	726a3e5ee997aded
 port/vectors/values/texts.json	1.7.0	1cdb382785e3684c	8001919b5f228611
 port/vectors/values/tokens.json	1.7.0	1cdb382785e3684c	1571d97b9eb1ba59
+tools/vectors/values/bodydata.json	1.7.0	1cdb382785e3684c	a22c89a65dc6193a
 tools/vectors/values/cards.json	1.7.0	1cdb382785e3684c	9df5e45aa53d15e5
 tools/vectors/values/charts.json	1.7.0	1cdb382785e3684c	8bbbdcd991226a30
 tools/vectors/values/decoders.json	1.7.0	1cdb382785e3684c	d64e75056b10624d

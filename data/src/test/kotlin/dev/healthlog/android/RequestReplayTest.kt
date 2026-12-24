@@ -92,7 +92,7 @@ class RequestReplayTest : ReplayTest() {
         for (row in repo.doseHistory(medicationID = id, now = now).rows) {
             say(row.id, row.kind, wire(row.at), row.status?.rawValue ?: "-", wire(row.intake?.takenAt))
         }
-        val boxes = MedicationTherapyLogRepository(w.api).inventoryList(medicationID = id)
+        val boxes = MedicationTherapyLogRepository(w.api, w.outbox).inventoryList(medicationID = id)
         for (box in boxes.items) {
             say(
                 box.id, box.state, box.unitsTotal ?: -1.0, box.unitsRemaining ?: -1.0, box.containerType?.rawValue ?: "-",

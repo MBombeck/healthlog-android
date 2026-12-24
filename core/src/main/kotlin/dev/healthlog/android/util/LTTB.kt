@@ -68,5 +68,5 @@ object LTTB {
 }
 
 /** Seconds since 2001, the zero of Swift's `Date`: the areas are compared in it. */
-private val java.time.Instant.timeIntervalSinceReferenceDate: Double
+val java.time.Instant.timeIntervalSinceReferenceDate: Double
     get() = epochSecond - 978_307_200 + nano / 1e9

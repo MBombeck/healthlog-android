@@ -45,6 +45,10 @@ object WireDateSerializer : KSerializer<Instant> {
 /** `ISO8601DateFormatter.plain.string(from:)`. `Instant.toString()` would add the fraction. */
 fun iso8601(date: Instant): String = date.truncatedTo(ChronoUnit.SECONDS).toString()
 
+/** `ISO8601DateFormatter.fractional.string(from:)`: always with three digits. */
+fun iso8601Fractional(date: Instant): String =
+    "${iso8601(date).removeSuffix("Z")}.${(date.nano / 1_000_000).toString().padStart(3, '0')}Z"
+
 fun iso8601WithFractionalOrDayKey(raw: String): Instant? = iso8601WithFractional(raw) ?: hlDayKey(raw)
 
 /** Milliseconds is as fine as iOS reads. */

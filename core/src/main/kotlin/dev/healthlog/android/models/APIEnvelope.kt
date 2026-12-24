@@ -57,6 +57,8 @@ data class APIEnvelopeMeta(
     /** ISO 8601, when a locked account is erased. */
     val purgeAt: String? = null,
     val existingId: String? = null,
+    /** The unit that was refused, for the further units of a marker. */
+    val unit: String? = null,
 ) {
     internal object Serializer : HandWrittenCodable<APIEnvelopeMeta>("APIEnvelopeMeta") {
         override fun init(c: KeyedDecodingContainer) = APIEnvelopeMeta(
@@ -76,14 +78,17 @@ data class APIEnvelopeMeta(
             mergedInto = tryOrNull { c.decodeIfPresent<String>("mergedInto") },
             purgeAt = tryOrNull { c.decodeIfPresent<String>("purgeAt") },
             existingId = tryOrNull { c.decodeIfPresent<String>("existingId") },
+            unit = tryOrNull { c.decodeIfPresent<String>("unit") },
         )
     }
 }
 
 /** Which refusals carry a reason worth a sentence of its own. */
 object APIRefusal {
-    val reasonedCodes: Set<String> =
-        setOf(HealthScoreConfigErrorCode.tooNarrow, LabsRefusal.unitMismatch, LabsRefusal.aliasTaken, LabsRefusal.markerNotFound)
+    val reasonedCodes: Set<String> = setOf(
+        HealthScoreConfigErrorCode.tooNarrow, LabsRefusal.unitMismatch, LabsRefusal.aliasTaken, LabsRefusal.markerNotFound,
+        LabsRefusal.unitsSameAsMarker, LabsRefusal.unitsDuplicate,
+    )
 
     const val mfaEnrollmentRequiredCode = "auth.mfa.enrollment_required"
 
@@ -97,6 +102,7 @@ object APIRefusal {
         val detail = when (code) {
             LabsRefusal.aliasTaken -> meta.alias
             LabsRefusal.markerNotFound -> meta.mergedInto
+            LabsRefusal.unitsSameAsMarker, LabsRefusal.unitsDuplicate -> meta.unit
             else -> meta.reason
         }
         if (detail.isNullOrEmpty()) return

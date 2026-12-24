@@ -331,4 +331,6 @@ enum class MeasurementSource(override val rawValue: String) : RawRepresentable {
 
         override fun serialize(encoder: Encoder, value: MeasurementSource) = encoder.encodeString(value.rawValue)
     }
+
+    companion object
 }

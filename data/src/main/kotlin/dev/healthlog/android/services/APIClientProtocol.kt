@@ -7,6 +7,8 @@ import dev.healthlog.android.util.HLError
 import dev.healthlog.android.util.HTTPURLResponse
 import dev.healthlog.android.util.hlJson
 import dev.healthlog.android.util.tryOrNull
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.asFlow
 import kotlinx.serialization.builtins.ByteArraySerializer
 
 /** Everything the repositories need of the network. Swift declares it at the top of `APIClient.swift`. */
@@ -16,6 +18,13 @@ interface APIClientProtocol : WebLoginRouteProbing {
 
     /** The bytes as they came. */
     suspend fun download(request: APIRequest<ByteArray>): Pair<ByteArray, HTTPURLResponse>
+
+    /**
+     * The answer line by line as it arrives. Everything a refusal says is thrown
+     * before the first line. This one here waits for all of it, which is enough
+     * for a stand-in; [APIClient] has the real one.
+     */
+    suspend fun streamLines(request: APIRequest<ByteArray>): Flow<String> = download(request).first.decodeToString().lineSequence().asFlow()
 
     /** Removes what a session may have kept of its answers. Part of every sign-out. */
     suspend fun purgeCachedResponses() = Unit

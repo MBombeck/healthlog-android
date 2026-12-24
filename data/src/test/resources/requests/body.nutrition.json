@@ -1,0 +1,286 @@
+{
+  "exchanges" : [
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/nutrients",
+      "query" : [
+        [
+          "days",
+          "90"
+        ]
+      ],
+      "response" : {
+        "data" : {
+          "nutrients" : [
+            {
+              "daysWithData" : 18,
+              "latestAboveUpperLimit" : false,
+              "latestAmount" : 412.5,
+              "latestBySource" : {
+                "APPLE_HEALTH" : 212.5,
+                "LATER" : 1,
+                "SUPPLEMENT" : 200
+              },
+              "latestDay" : "2026-12-22",
+              "nutrient" : "magnesium",
+              "unit" : "mg",
+              "upperLimit" : {
+                "form" : "magnesium_salts",
+                "scope" : "supplemental",
+                "source" : "EFSA",
+                "unit" : "mg",
+                "value" : 250
+              }
+            },
+            {
+              "daysWithData" : 1,
+              "latestAmount" : 3,
+              "latestDay" : "2026-12-22",
+              "nutrient" : "later_code",
+              "unit" : "mg"
+            },
+            {
+              "unit" : "mg"
+            }
+          ],
+          "windowDays" : 90
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/nutrients/daily",
+      "query" : [
+        [
+          "nutrient",
+          "magnesium"
+        ],
+        [
+          "days",
+          "30"
+        ]
+      ],
+      "response" : {
+        "data" : {
+          "days" : [
+            {
+              "amount" : 0,
+              "day" : "2026-12-21"
+            },
+            {
+              "aboveUpperLimit" : false,
+              "amount" : 412.5,
+              "bySource" : {
+                "APPLE_HEALTH" : 412.5
+              },
+              "day" : "2026-12-22"
+            }
+          ],
+          "nutrient" : "magnesium",
+          "personalTarget" : {
+            "direction" : "target",
+            "value" : 380
+          },
+          "reference" : {
+            "direction" : "target",
+            "kind" : "AI",
+            "source" : "EFSA 2015",
+            "value" : 350
+          },
+          "unit" : "mg",
+          "windowDays" : 30
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/nutrients/targets",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "targets" : {
+            "magnesium" : {
+              "direction" : "target",
+              "value" : 380
+            },
+            "sodium" : {
+              "direction" : "later",
+              "value" : 2000
+            }
+          }
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "targets" : {
+          "magnesium" : {
+            "direction" : "target",
+            "value" : 380
+          },
+          "sodium" : null
+        }
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "PATCH",
+      "path" : "/api/nutrients/targets",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "targets" : {
+            "magnesium" : {
+              "direction" : "target",
+              "value" : 380
+            },
+            "sodium" : {
+              "direction" : "later",
+              "value" : 2000
+            }
+          }
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "amountMl" : 500,
+        "day" : "2026-12-23",
+        "mode" : "add"
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/nutrients/water",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "amount" : 500,
+          "day" : "2026-12-23",
+          "nutrient" : "water",
+          "source" : "MANUAL",
+          "unit" : "ml"
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/nutrients/energy-balance",
+      "query" : [
+        [
+          "days",
+          "7"
+        ]
+      ],
+      "response" : {
+        "data" : {
+          "days" : [
+            {
+              "activeKcal" : 520,
+              "balanceKcal" : -120,
+              "day" : "2026-12-22",
+              "expenditureKcal" : 2220,
+              "intakeKcal" : 2100,
+              "partial" : false,
+              "restingEstimated" : true,
+              "restingKcal" : 1700,
+              "trendKcal" : -80.5
+            },
+            {
+              "day" : "2026-12-23",
+              "intakeKcal" : 600,
+              "partial" : true
+            },
+            {
+              "intakeKcal" : 1
+            }
+          ],
+          "estimateGaps" : [
+            "height"
+          ],
+          "summary" : {
+            "daysWithBalance" : 1,
+            "meanBalanceKcal" : -120,
+            "meanExpenditureKcal" : 2220,
+            "meanIntakeKcal" : 2100
+          },
+          "windowDays" : 30
+        },
+        "error" : null
+      },
+      "status" : 200
+    }
+  ],
+  "flow" : "body.nutrition",
+  "moment" : "2026-12-24T01:52:08Z",
+  "said" : [
+    "90",
+    "magnesium|magnesium|412.5|2|supplemental",
+    "later_code|__UNKNOWN__|3.0|-1|-",
+    "2026-12-22|350.0|380.0",
+    "magnesium",
+    "500.0",
+    "2|-80.5|true|1|2026-12-23|1|true"
+  ]
+}

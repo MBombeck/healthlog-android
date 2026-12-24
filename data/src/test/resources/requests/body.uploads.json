@@ -1,0 +1,398 @@
+{
+  "exchanges" : [
+    {
+      "body" : "--HLDocBoundary-*\r\nContent-Disposition: form-data; name=\"file\"; filename=\"scan.pdf\"\r\nContent-Type: application/pdf\r\n\r\n%PDF-1.4\r\n--HLDocBoundary-*--\r\n",
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "multipart/form-data; boundary=HLDocBoundary-*",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/documents/inbound",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "byteSize" : 8,
+          "createdAt" : "2026-12-02T08:00:00.000Z",
+          "factCount" : 1,
+          "filename" : "scan.pdf",
+          "id" : "doc-1",
+          "kind" : "LAB_RESULT",
+          "mimeType" : "application/pdf",
+          "status" : "STORED",
+          "title" : "Blood count",
+          "updatedAt" : "2026-12-02T08:00:00.000Z"
+        },
+        "error" : null,
+        "meta" : {
+          "duplicate" : false
+        }
+      },
+      "status" : 201
+    },
+    {
+      "body" : "--HLDocBoundary-*\r\nContent-Disposition: form-data; name=\"file\"; filename=\"Befund März.pdf\"\r\nContent-Type: application/pdf\r\n\r\n%PDF-1.4\r\n--HLDocBoundary-*\r\nContent-Disposition: form-data; name=\"title\"\r\n\r\nBlood count\r\n--HLDocBoundary-*\r\nContent-Disposition: form-data; name=\"kind\"\r\n\r\nLAB_RESULT\r\n--HLDocBoundary-*\r\nContent-Disposition: form-data; name=\"documentDate\"\r\n\r\n2026-12-01\r\n--HLDocBoundary-*\r\nContent-Disposition: form-data; name=\"episodeIds\"\r\n\r\nep-1\r\n--HLDocBoundary-*\r\nContent-Disposition: form-data; name=\"episodeIds\"\r\n\r\nep-2\r\n--HLDocBoundary-*\r\nContent-Disposition: form-data; name=\"aiRead\"\r\n\r\ndefer\r\n--HLDocBoundary-*--\r\n",
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "multipart/form-data; boundary=HLDocBoundary-*",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/documents/inbound",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "byteSize" : 8,
+          "createdAt" : "2026-12-02T08:00:00.000Z",
+          "factCount" : 1,
+          "filename" : "scan.pdf",
+          "id" : "doc-2",
+          "kind" : "LAB_RESULT",
+          "mimeType" : "application/pdf",
+          "status" : "STORED",
+          "title" : "Blood count",
+          "updatedAt" : "2026-12-02T08:00:00.000Z"
+        },
+        "error" : null,
+        "meta" : {
+          "duplicate" : true
+        }
+      },
+      "status" : 201
+    },
+    {
+      "body" : "--HLDocBoundary-*\r\nContent-Disposition: form-data; name=\"file\"; filename=\"scan.pdf\"\r\nContent-Type: application/pdf\r\n\r\n%PDF-1.4\r\n--HLDocBoundary-*--\r\n",
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "multipart/form-data; boundary=HLDocBoundary-*",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/documents/inbound",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "byteSize" : 8,
+          "createdAt" : "2026-12-02T08:00:00.000Z",
+          "factCount" : 1,
+          "filename" : "scan.pdf",
+          "id" : "doc-3",
+          "kind" : "LAB_RESULT",
+          "mimeType" : "application/pdf",
+          "status" : "STORED",
+          "title" : "Blood count",
+          "updatedAt" : "2026-12-02T08:00:00.000Z"
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : "--HLDocBoundary-*\r\nContent-Disposition: form-data; name=\"file\"; filename=\"scan.pdf\"\r\nContent-Type: application/pdf\r\n\r\n%PDF-1.4\r\n--HLDocBoundary-*--\r\n",
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "multipart/form-data; boundary=HLDocBoundary-*",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/documents/inbound",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : null,
+        "error" : "refused",
+        "meta" : {
+          "errorCode" : "documents.inbound.duplicate",
+          "existingId" : "doc-7",
+          "reason" : "duplicateExists"
+        }
+      },
+      "status" : 409
+    },
+    {
+      "body" : "--HLDocBoundary-*\r\nContent-Disposition: form-data; name=\"file\"; filename=\"scan.pdf\"\r\nContent-Type: application/pdf\r\n\r\n%PDF-1.4\r\n--HLDocBoundary-*--\r\n",
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "multipart/form-data; boundary=HLDocBoundary-*",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/documents/inbound",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : null,
+        "error" : "refused",
+        "meta" : {
+          "errorCode" : "documents.inbound.conflict"
+        }
+      },
+      "status" : 409
+    },
+    {
+      "body" : "--HLDocBoundary-*\r\nContent-Disposition: form-data; name=\"file\"; filename=\"scan.pdf\"\r\nContent-Type: application/pdf\r\n\r\n%PDF-1.4\r\n--HLDocBoundary-*--\r\n",
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "multipart/form-data; boundary=HLDocBoundary-*",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/documents/inbound",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : null,
+        "error" : "refused",
+        "meta" : {
+          "errorCode" : "documents.inbound.fileTooLarge"
+        }
+      },
+      "status" : 413
+    },
+    {
+      "body" : "--HLDocBoundary-*\r\nContent-Disposition: form-data; name=\"file\"; filename=\"scan.pdf\"\r\nContent-Type: application/pdf\r\n\r\n%PDF-1.4\r\n--HLDocBoundary-*--\r\n",
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "multipart/form-data; boundary=HLDocBoundary-*",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/documents/inbound",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : null,
+        "error" : "refused",
+        "meta" : {
+          "errorCode" : "documents.inbound.unsupportedType"
+        }
+      },
+      "status" : 415
+    },
+    {
+      "body" : "--HLDocBoundary-*\r\nContent-Disposition: form-data; name=\"file\"; filename=\"scan.pdf\"\r\nContent-Type: application/pdf\r\n\r\n%PDF-1.4\r\n--HLDocBoundary-*--\r\n",
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "multipart/form-data; boundary=HLDocBoundary-*",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/documents/inbound",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : null,
+        "error" : "refused",
+        "meta" : {
+          "errorCode" : "documents.inbound.rateLimited"
+        }
+      },
+      "status" : 429
+    },
+    {
+      "body" : "--HLDocBoundary-*\r\nContent-Disposition: form-data; name=\"file\"; filename=\"scan.pdf\"\r\nContent-Type: application/pdf\r\n\r\n%PDF-1.4\r\n--HLDocBoundary-*--\r\n",
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "multipart/form-data; boundary=HLDocBoundary-*",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/documents/inbound",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : null,
+        "error" : "refused",
+        "meta" : {
+          "errorCode" : "module.disabled",
+          "module" : "inboundDocuments"
+        }
+      },
+      "status" : 403
+    },
+    {
+      "body" : "--HLDocBoundary-*\r\nContent-Disposition: form-data; name=\"file\"; filename=\"scan.pdf\"\r\nContent-Type: application/pdf\r\n\r\n%PDF-1.4\r\n--HLDocBoundary-*--\r\n",
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "multipart/form-data; boundary=HLDocBoundary-*",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/documents/inbound",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : null,
+        "error" : "refused",
+        "meta" : {
+          "errorCode" : "internal"
+        }
+      },
+      "status" : 500
+    },
+    {
+      "body" : "--HLDocBoundary-*\r\nContent-Disposition: form-data; name=\"file\"; filename=\"scan.pdf\"\r\nContent-Type: application/pdf\r\n\r\n%PDF-1.4\r\n--HLDocBoundary-*--\r\n",
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "multipart/form-data; boundary=HLDocBoundary-*",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/documents/inbound",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : null,
+        "error" : null
+      },
+      "status" : 201
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/documents/inbound/usage",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "acceptedExtensions" : [
+            "pdf"
+          ],
+          "maxFileBytes" : 20,
+          "quotaBytes" : 100,
+          "usedBytes" : 95
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/documents/inbound/usage",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "acceptedExtensions" : [
+            "pdf"
+          ],
+          "maxFileBytes" : 4,
+          "quotaBytes" : 100,
+          "usedBytes" : 0
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/pdf, image/*, application/octet-stream",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/documents/inbound/doc-1/original",
+      "query" : [
+
+      ],
+      "response" : "%PDF-1.4",
+      "status" : 200
+    }
+  ],
+  "flow" : "body.uploads",
+  "moment" : "2026-12-24T10:13:56Z",
+  "said" : [
+    "doc-1|false",
+    "doc-2|true",
+    "doc-3|true",
+    "duplicate of doc-7",
+    "generic HTTP 409",
+    "too large, 8 at most",
+    "unsupported type",
+    "rate limited",
+    "module disabled",
+    "generic HTTP 500",
+    "generic upload: empty document in response",
+    "no room, 95 of 100",
+    "too large, 4 at most",
+    "%PDF-1.4|200"
+  ]
+}

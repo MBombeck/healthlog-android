@@ -19,4 +19,5 @@ dependencies {
 
     testImplementation(project(":testing"))
     testImplementation(libs.okhttp.mockwebserver)
+    testImplementation(libs.work.testing)
 }

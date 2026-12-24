@@ -1,0 +1,1079 @@
+{
+  "exchanges" : [
+    {
+      "body" : {
+        "measuredAt" : "2026-12-23T08:00:00Z",
+        "notes" : "after sport",
+        "source" : "MANUAL",
+        "type" : "WEIGHT",
+        "value" : 81.400000000000006
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/measurements",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "id" : "row-1",
+          "measuredAt" : "2026-12-23T08:00:00.000Z",
+          "notes" : "after sport",
+          "source" : "MANUAL",
+          "type" : "WEIGHT",
+          "unit" : "kg",
+          "value" : 81.400000000000006
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "measuredAt" : "2026-12-23T08:00:00Z",
+        "notes" : "after sport",
+        "source" : "MANUAL",
+        "type" : "BLOOD_PRESSURE_SYS",
+        "value" : 124
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/measurements",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "id" : "row-1",
+          "measuredAt" : "2026-12-23T08:00:00.000Z",
+          "notes" : "after sport",
+          "source" : "MANUAL",
+          "type" : "WEIGHT",
+          "unit" : "kg",
+          "value" : 81.400000000000006
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "measuredAt" : "2026-12-23T08:00:00Z",
+        "source" : "MANUAL",
+        "type" : "BLOOD_PRESSURE_DIA",
+        "value" : 81
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/measurements",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "id" : "row-1",
+          "measuredAt" : "2026-12-23T08:00:00.000Z",
+          "notes" : "after sport",
+          "source" : "MANUAL",
+          "type" : "WEIGHT",
+          "unit" : "kg",
+          "value" : 81.400000000000006
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "glucoseContext" : "RANDOM",
+        "measuredAt" : "2026-12-23T08:00:00Z",
+        "source" : "MANUAL",
+        "type" : "BLOOD_GLUCOSE",
+        "value" : 98
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/measurements",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "id" : "row-1",
+          "measuredAt" : "2026-12-23T08:00:00.000Z",
+          "notes" : "after sport",
+          "source" : "MANUAL",
+          "type" : "WEIGHT",
+          "unit" : "kg",
+          "value" : 81.400000000000006
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "glucoseContext" : "POSTPRANDIAL",
+        "measuredAt" : "2026-12-23T08:00:00Z",
+        "source" : "MANUAL",
+        "type" : "BLOOD_GLUCOSE",
+        "value" : 98
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/measurements",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "id" : "row-1",
+          "measuredAt" : "2026-12-23T08:00:00.000Z",
+          "notes" : "after sport",
+          "source" : "MANUAL",
+          "type" : "WEIGHT",
+          "unit" : "kg",
+          "value" : 81.400000000000006
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "measuredAt" : "2026-12-23T08:00:00Z",
+        "source" : "MANUAL",
+        "type" : "PULSE",
+        "value" : 7
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/measurements",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "id" : "row-1",
+          "measuredAt" : "2026-12-23T08:00:00.000Z",
+          "notes" : "after sport",
+          "source" : "MANUAL",
+          "type" : "WEIGHT",
+          "unit" : "kg",
+          "value" : 81.400000000000006
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "measuredAt" : "2026-12-23T08:00:00Z",
+        "source" : "MANUAL",
+        "type" : "OXYGEN_SATURATION",
+        "value" : 7
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/measurements",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "id" : "row-1",
+          "measuredAt" : "2026-12-23T08:00:00.000Z",
+          "notes" : "after sport",
+          "source" : "MANUAL",
+          "type" : "WEIGHT",
+          "unit" : "kg",
+          "value" : 81.400000000000006
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "measuredAt" : "2026-12-23T08:00:00Z",
+        "source" : "MANUAL",
+        "type" : "BODY_FAT",
+        "value" : 7
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/measurements",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "id" : "row-1",
+          "measuredAt" : "2026-12-23T08:00:00.000Z",
+          "notes" : "after sport",
+          "source" : "MANUAL",
+          "type" : "WEIGHT",
+          "unit" : "kg",
+          "value" : 81.400000000000006
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "measuredAt" : "2026-12-23T08:00:00Z",
+        "source" : "MANUAL",
+        "type" : "BODY_TEMPERATURE",
+        "value" : 7
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/measurements",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "id" : "row-1",
+          "measuredAt" : "2026-12-23T08:00:00.000Z",
+          "notes" : "after sport",
+          "source" : "MANUAL",
+          "type" : "WEIGHT",
+          "unit" : "kg",
+          "value" : 81.400000000000006
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "measuredAt" : "2026-12-23T08:00:00Z",
+        "source" : "MANUAL",
+        "type" : "TOTAL_BODY_WATER",
+        "value" : 7
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/measurements",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "id" : "row-1",
+          "measuredAt" : "2026-12-23T08:00:00.000Z",
+          "notes" : "after sport",
+          "source" : "MANUAL",
+          "type" : "WEIGHT",
+          "unit" : "kg",
+          "value" : 81.400000000000006
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "measuredAt" : "2026-12-23T08:00:00Z",
+        "source" : "MANUAL",
+        "type" : "BONE_MASS",
+        "value" : 7
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/measurements",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "id" : "row-1",
+          "measuredAt" : "2026-12-23T08:00:00.000Z",
+          "notes" : "after sport",
+          "source" : "MANUAL",
+          "type" : "WEIGHT",
+          "unit" : "kg",
+          "value" : 81.400000000000006
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "measuredAt" : "2026-12-23T08:00:00Z",
+        "source" : "MANUAL",
+        "type" : "RESTING_HEART_RATE",
+        "value" : 7
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/measurements",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "id" : "row-1",
+          "measuredAt" : "2026-12-23T08:00:00.000Z",
+          "notes" : "after sport",
+          "source" : "MANUAL",
+          "type" : "WEIGHT",
+          "unit" : "kg",
+          "value" : 81.400000000000006
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "measuredAt" : "2026-12-23T08:00:00Z",
+        "source" : "MANUAL",
+        "type" : "HEART_RATE_VARIABILITY",
+        "value" : 7
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/measurements",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "id" : "row-1",
+          "measuredAt" : "2026-12-23T08:00:00.000Z",
+          "notes" : "after sport",
+          "source" : "MANUAL",
+          "type" : "WEIGHT",
+          "unit" : "kg",
+          "value" : 81.400000000000006
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "measuredAt" : "2026-12-23T08:00:00Z",
+        "source" : "MANUAL",
+        "type" : "VO2_MAX",
+        "value" : 7
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/measurements",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "id" : "row-1",
+          "measuredAt" : "2026-12-23T08:00:00.000Z",
+          "notes" : "after sport",
+          "source" : "MANUAL",
+          "type" : "WEIGHT",
+          "unit" : "kg",
+          "value" : 81.400000000000006
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "measuredAt" : "2026-12-23T08:00:00Z",
+        "source" : "MANUAL",
+        "type" : "RESPIRATORY_RATE",
+        "value" : 7
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/measurements",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "id" : "row-1",
+          "measuredAt" : "2026-12-23T08:00:00.000Z",
+          "notes" : "after sport",
+          "source" : "MANUAL",
+          "type" : "WEIGHT",
+          "unit" : "kg",
+          "value" : 81.400000000000006
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "measuredAt" : "2026-12-23T08:00:00Z",
+        "source" : "MANUAL",
+        "type" : "PAIN_NRS",
+        "value" : 7
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/measurements",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "id" : "row-1",
+          "measuredAt" : "2026-12-23T08:00:00.000Z",
+          "notes" : "after sport",
+          "source" : "MANUAL",
+          "type" : "WEIGHT",
+          "unit" : "kg",
+          "value" : 81.400000000000006
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "measuredAt" : "2026-12-23T08:00:00Z",
+        "source" : "MANUAL",
+        "type" : "GRIP_STRENGTH",
+        "value" : 7
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/measurements",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "id" : "row-1",
+          "measuredAt" : "2026-12-23T08:00:00.000Z",
+          "notes" : "after sport",
+          "source" : "MANUAL",
+          "type" : "WEIGHT",
+          "unit" : "kg",
+          "value" : 81.400000000000006
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "measuredAt" : "2026-12-23T08:00:00Z",
+        "source" : "MANUAL",
+        "type" : "WAIST_CIRCUMFERENCE",
+        "value" : 7
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/measurements",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "id" : "row-1",
+          "measuredAt" : "2026-12-23T08:00:00.000Z",
+          "notes" : "after sport",
+          "source" : "MANUAL",
+          "type" : "WEIGHT",
+          "unit" : "kg",
+          "value" : 81.400000000000006
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "measuredAt" : "2026-12-23T06:00:00Z",
+        "notes" : null,
+        "value" : 80
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "PUT",
+      "path" : "/api/measurements/row-1",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "id" : "row-1",
+          "measuredAt" : "2026-12-23T08:00:00.000Z",
+          "notes" : "after sport",
+          "source" : "MANUAL",
+          "type" : "WEIGHT",
+          "unit" : "kg",
+          "value" : 81.400000000000006
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "glucoseContext" : "FASTING",
+        "measuredAt" : "2026-12-23T06:00:00Z",
+        "notes" : "sober",
+        "value" : 98
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "PUT",
+      "path" : "/api/measurements/row-1",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "id" : "row-1",
+          "measuredAt" : "2026-12-23T08:00:00.000Z",
+          "notes" : "after sport",
+          "source" : "MANUAL",
+          "type" : "WEIGHT",
+          "unit" : "kg",
+          "value" : 81.400000000000006
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "glucoseContext" : null,
+        "value" : 98
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "PUT",
+      "path" : "/api/measurements/row-1",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "id" : "row-1",
+          "measuredAt" : "2026-12-23T08:00:00.000Z",
+          "notes" : "after sport",
+          "source" : "MANUAL",
+          "type" : "WEIGHT",
+          "unit" : "kg",
+          "value" : 81.400000000000006
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "measuredAt" : "2026-12-23T06:00:00Z",
+        "notes" : "sober",
+        "value" : 124
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "PUT",
+      "path" : "/api/measurements/sys-1",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "id" : "sys-1",
+          "measuredAt" : "2026-12-23T08:00:00.000Z",
+          "notes" : "after sport",
+          "source" : "MANUAL",
+          "type" : "BLOOD_PRESSURE_SYS",
+          "unit" : "mmHg",
+          "value" : 124
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "measuredAt" : "2026-12-23T06:00:00Z",
+        "value" : 81
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "PUT",
+      "path" : "/api/measurements/dia-1",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "id" : "dia-1",
+          "measuredAt" : "2026-12-23T08:00:00.000Z",
+          "notes" : "after sport",
+          "source" : "MANUAL",
+          "type" : "BLOOD_PRESSURE_DIA",
+          "unit" : "mmHg",
+          "value" : 81
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "DELETE",
+      "path" : "/api/measurements/row-1",
+      "query" : [
+
+      ],
+      "response" : null,
+      "status" : 204
+    },
+    {
+      "body" : {
+        "ids" : [
+          "a",
+          "b",
+          "c"
+        ]
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/measurements/bulk-delete",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "deleted" : 3
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "ids" : [
+          "a",
+          "b"
+        ]
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/measurements/restore",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "restored" : 3
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "externalIds" : [
+          "hk-1",
+          "hk-2"
+        ]
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "DELETE",
+      "path" : "/api/measurements/by-external-ids",
+      "query" : [
+
+      ],
+      "response" : null,
+      "status" : 204
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/measurements/series-batch",
+      "query" : [
+        [
+          "types",
+          "PULSE"
+        ],
+        [
+          "from",
+          "2026-12-23T06:00:00Z"
+        ],
+        [
+          "to",
+          "2026-12-23T08:00:00Z"
+        ]
+      ],
+      "response" : {
+        "data" : {
+          "series" : {
+            "PULSE" : [
+              {
+                "count" : 40,
+                "maxValue" : 131,
+                "measuredAt" : "2026-12-21",
+                "minValue" : 48,
+                "value" : 62.5
+              },
+              {
+                "value" : "high"
+              }
+            ]
+          }
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/user/thresholds",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "effective" : {
+            "ODD" : 7,
+            "PULSE" : {
+              "max" : 90,
+              "min" : 55
+            },
+            "WEIGHT" : {
+              "bounds" : {
+                "max" : 300,
+                "min" : 30
+              },
+              "default" : {
+                "greenMax" : 78,
+                "greenMin" : 60
+              },
+              "isOverride" : true,
+              "range" : {
+                "greenMax" : 80,
+                "greenMin" : 70,
+                "orangeMax" : 85,
+                "orangeMin" : 65
+              }
+            }
+          },
+          "overrides" : {
+            "WEIGHT" : {
+              "max" : 80,
+              "min" : 70
+            }
+          }
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "PULSE" : {
+          "max" : 85,
+          "min" : 50
+        }
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "PUT",
+      "path" : "/api/user/thresholds",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "overrides" : {
+            "PULSE" : {
+              "max" : 85,
+              "min" : 50
+            }
+          }
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "DELETE",
+      "path" : "/api/user/thresholds",
+      "query" : [
+        [
+          "metric",
+          "PULSE"
+        ]
+      ],
+      "response" : {
+        "data" : {
+          "overrides" : {
+            "PULSE" : {
+              "max" : 85,
+              "min" : 50
+            }
+          }
+        },
+        "error" : null
+      },
+      "status" : 200
+    }
+  ],
+  "flow" : "body.readings",
+  "moment" : "2026-12-24T01:52:08Z",
+  "said" : [
+    "row-1",
+    "row-1|row-1",
+    "sys-1|bloodPressure(systolic: 124.0, diastolic: 81.0)|dia-1|after sport",
+    "3",
+    "3",
+    "2026-12-21T00:00:00Z|62.5|40|48.0|131.0",
+    "-1|1",
+    "1"
+  ]
+}

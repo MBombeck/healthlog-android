@@ -1,6 +1,7 @@
 package dev.healthlog.android.stores
 
 import dev.healthlog.android.models.ServerFeatureKeys
+import dev.healthlog.android.models.TreatmentSeriesCapability
 import dev.healthlog.android.repositories.ResolvedSlotsRoute
 import dev.healthlog.android.repositories.runOnce
 import dev.healthlog.android.services.HLLog
@@ -31,6 +32,7 @@ suspend fun AppContainer.refreshMedicationSlotGate(): List<String>? {
     ResolvedSlotsRoute.record(info.features, defaults = defaults)
     ServerFeatureKeys.record(info.features, defaults = defaults)
     KnownServerVersion.record(info, defaults = defaults)
+    TreatmentSeriesCapability.noteServerVersion(info.version, defaults = defaults)
     return info.features
 }
 

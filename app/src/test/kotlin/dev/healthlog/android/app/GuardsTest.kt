@@ -18,6 +18,7 @@ class GuardsTest {
         "AuthStore" to "it is the one that signs out, and ends as nobody",
         "OnboardingDraftStore" to "what was typed before the sign-in; the next setup begins with resetOnboarding",
         "OutboxStore" to "unsent writes wait for their owner; OutboxQueue.clearAll empties it when nobody will come back",
+        "GLP1LocalStore" to "the journals wait for their owner; BodyDataContainer.wipe deletes them with the account",
         "AndroidKeychainStore" to "AuthService takes the credentials out; the id of the device stays",
     )
 
@@ -31,6 +32,9 @@ class GuardsTest {
         "dev.healthlog.android.models.MeasurementSource" to "the same",
         "dev.healthlog.android.models.InjectionSite" to "the wire carries it as text; this is the form of the app's own cache",
         "dev.healthlog.android.models.Weekday" to "the wire carries the days as text and skips a number that is no day; this is the form of the app's own cache",
+        "dev.healthlog.android.models.NutrientReferenceDirection" to "NutrientDailySeriesDTO leaves out a reference it cannot place, a guess would colour it wrongly",
+        "dev.healthlog.android.models.NutrientTargetDirection" to "NutrientTargetsDTO leaves out that target alone",
+        "dev.healthlog.android.models.NutrientWaterWriteMode" to "only ever sent",
         "dev.healthlog.android.widgetshared.MedicationIntakeOutcome" to "stands in the app's own ledger only",
         "dev.healthlog.android.cache.ReminderLog.Way" to "stands in the app's own log of the reminders only",
         "dev.healthlog.android.cache.ReminderLog.Cause" to "the same",

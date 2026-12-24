@@ -134,4 +134,5 @@ internal val HLError.isTransientConnectivity: Boolean
 internal val HLError.is5xxOrRateLimited: Boolean
     get() = (this is HLError.Server && status in 500..599) || this is HLError.RateLimited
 
-// omitted: dispatchCycle, dispatchWorkoutBatch, dispatchCoachAboutMe, dispatchTherapyLog: each comes with its page
+// omitted: dispatchCycle, dispatchWorkoutBatch, dispatchCoachAboutMe: each comes with its page
+// omitted: dispatchTherapyLog: stands in OutboxReplayService+Measurements.kt

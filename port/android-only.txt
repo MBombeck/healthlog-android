@@ -77,3 +77,10 @@ platform/src/main/**/services/ReminderAccessReader.kt: the rights and the pages 
 platform/src/main/**/services/ReminderBackground.kt: WorkManager
 app/src/main/**/app/ReminderPermissionFlow.kt: asks for two rights where iOS asks for one, and when
 designsystem/src/main/**/designsystem/SteadyDialog.kt: the window of a sheet, an alert and a menu, which outlives a change of the text size
+core/src/main/**/models/Visit.kt: new with iOS 1.7.3, gets its row when port/ios-ref moves
+core/src/main/**/models/documents/DocumentImagingLink.kt: new with iOS 1.7.3, gets its row when port/ios-ref moves
+core/src/main/**/models/labs/BiomarkerUnitFactor.kt: new with iOS 1.7.3, gets its row when port/ios-ref moves
+data/src/main/**/cache/MeasurementRecentLimits.kt: new with iOS 1.7.3, gets its row when port/ios-ref moves
+data/src/main/**/repositories/VisitsRepository.kt: new with iOS 1.7.3, gets its row when port/ios-ref moves
+data/src/main/**/services/DocumentUploads.kt: keeps a file while it is uploaded; Android may end the app in between
+platform/src/main/**/services/DocumentUploadWorker.kt: takes such an upload up again

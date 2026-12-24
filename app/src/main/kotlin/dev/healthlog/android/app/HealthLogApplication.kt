@@ -6,6 +6,7 @@ import android.content.pm.ApplicationInfo
 import android.os.UserManager
 import dev.healthlog.android.designsystem.IcuFormats
 import dev.healthlog.android.designsystem.ResourceCatalogue
+import dev.healthlog.android.models.displayName
 import dev.healthlog.android.services.HealthLogHost
 import dev.healthlog.android.services.NotificationChannels
 import dev.healthlog.android.stores.AppContainer
@@ -19,6 +20,7 @@ class HealthLogApplication : Application(), HealthLogHost {
     /** Built at the first call, on the main thread. */
     override val container: AppContainer by lazy(LazyThreadSafetyMode.NONE) {
         makeAppContainer(this, bundle()).also {
+            it.measurementsRepo.displayName = { kind -> kind.displayName }
             it.activateStoredSession()
             it.start()
         }

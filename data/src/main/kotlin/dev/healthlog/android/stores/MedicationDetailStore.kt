@@ -9,19 +9,25 @@ import dev.healthlog.android.models.Glp1DetailsDTO
 import dev.healthlog.android.models.Medication
 import dev.healthlog.android.models.MedicationCompliancePayload
 import dev.healthlog.android.models.MedicationDoseHistoryEnvelope
+import dev.healthlog.android.models.MedicationInventoryCreate
 import dev.healthlog.android.models.MedicationInventoryItemDTO
 import dev.healthlog.android.models.MedicationInventoryListDTO
+import dev.healthlog.android.models.MedicationInventoryPatch
 import dev.healthlog.android.models.MedicationSupplySummary
 import dev.healthlog.android.models.PaginatedIntakeEvent
 import dev.healthlog.android.models.PaginatedIntakeMeta
+import dev.healthlog.android.pharmacokinetics.GLP1DrugCatalog
+import dev.healthlog.android.pharmacokinetics.Glp1PK
 import dev.healthlog.android.repositories.MedicationTherapyLogRepository
 import dev.healthlog.android.repositories.MedicationsRepository
 import dev.healthlog.android.repositories.compliance
 import dev.healthlog.android.util.Calendar
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.HLError
+import dev.healthlog.android.util.Task
 import dev.healthlog.android.util.rounded
 import dev.healthlog.android.util.tryOrNull
+import java.time.Instant
 import java.time.ZoneId
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.async
@@ -65,6 +71,18 @@ class MedicationDetailStore(
         private set
     var hasSettledIntakeCollection by mutableStateOf(false)
         private set
+
+    /** How the level of a GLP-1 medication went. Nothing until the history is complete, or it would grow under the reader's eyes. */
+    var drugLevelSection: DrugLevelSection by mutableStateOf(DrugLevelSection.Loading)
+        internal set
+
+    /** What was worked out for an older load is thrown away. */
+    internal var pkGeneration = 0
+        private set
+
+    /** Null for a name the catalogue does not know. Nobody then falls back to the curve of another. */
+    val drug: GLP1DrugCatalog.DrugRecord? =
+        GLP1DrugCatalog.detectDrugID(fromMedicationName = medication.name)?.let { GLP1DrugCatalog.drug(`for` = it) }
     var inventoryItems: List<MedicationInventoryItemDTO>? by mutableStateOf(null)
         private set
     var inventorySummary: MedicationSupplySummary? by mutableStateOf(null)
@@ -77,11 +95,20 @@ class MedicationDetailStore(
     internal val profileCalendar: Calendar
         get() = Calendar(profileTimeZone)
 
+    val isGLP1Recognised: Boolean
+        get() = medication.treatmentClass == "GLP1" && drug != null
+
+    /** A GLP-1 medication whose name says nothing to the catalogue. */
+    val isUnknownGLP1Brand: Boolean
+        get() = medication.treatmentClass == "GLP1" && drug == null
+
     /** Everything at once. What the page can do without fails without a word. */
     suspend fun load() {
         isLoading = true
         error = null
+        pkGeneration += 1
         hasSettledIntakeCollection = false
+        drugLevelSection = DrugLevelSection.Loading
         val medication = medication
         try {
             supervisorScope {
@@ -101,6 +128,7 @@ class MedicationDetailStore(
                 show(intakesPage.events, intakesPage.meta)
                 drainRemainingIntakes()
                 hasSettledIntakeCollection = true
+                recomputeDrugLevelSection()
                 this@MedicationDetailStore.compliance = tryOrNull { compliance.await() }
                 this@MedicationDetailStore.doseHistory = tryOrNull { doseHistory.await() }
                 val inventoryList = inventory.await()
@@ -115,6 +143,7 @@ class MedicationDetailStore(
             // On every way out, or the page waits for ever.
             hasSettledComplianceLoad = true
             hasSettledIntakeCollection = true
+            settleDrugLevelSectionIfStillLoading()
             isLoading = false
         }
     }
@@ -133,6 +162,24 @@ class MedicationDetailStore(
         val refreshed = fetchInventory() ?: return
         inventoryItems = refreshed.items
         inventorySummary = refreshed.summary
+    }
+
+    // Each waits in the outbox when it has to, and tells the caller that it failed. The stock is read again either way.
+
+    suspend fun registerContainer(body: MedicationInventoryCreate) = changeInventory { it.createInventoryItem(medicationID = medication.id, body = body) }
+
+    suspend fun updateContainer(itemID: String, patch: MedicationInventoryPatch) =
+        changeInventory { it.updateInventoryItem(medicationID = medication.id, itemID = itemID, patch = patch) }
+
+    suspend fun deleteContainer(itemID: String) = changeInventory { it.deleteInventoryItem(medicationID = medication.id, itemID = itemID) }
+
+    private suspend fun changeInventory(write: suspend (MedicationTherapyLogRepository) -> Unit) {
+        val therapyRepo = therapyRepo ?: return
+        try {
+            write(therapyRepo)
+        } finally {
+            Task { reloadInventory() }
+        }
     }
 
     /** After every correction: the server decides which slot a dose belongs to. */
@@ -217,11 +264,31 @@ class MedicationDetailStore(
         doseHistory = null
         inventoryItems = null
         inventorySummary = null
+        drugLevelSection = DrugLevelSection.Loading
+        pkGeneration += 1
         hasSettledComplianceLoad = false
         hasSettledIntakeCollection = false
         isLoading = false
         error = null
     }
+
+    // MARK: - Types that Swift declares in `MedicationDetailStore+PK.swift`
+
+    sealed interface DrugLevelSection {
+        /** The history still comes in. The page keeps the room free. */
+        data object Loading : DrugLevelSection
+        data object Empty : DrugLevelSection
+        data class Curve(val curve: DrugLevelCurve) : DrugLevelSection
+    }
+
+    data class DrugLevelCurve(
+        val doses: List<Glp1PK.DoseEvent>,
+        val samples: List<Glp1PK.Sample>,
+        /** One for each sample, for what is said aloud. */
+        val phases: List<Glp1PK.ShotPhase>,
+        /** So the curve does not move under the reader's eyes. */
+        val asOf: Instant,
+    )
 
     // MARK: - Types that Swift declares in `MedicationDetailStore+Compliance.swift`
 
@@ -271,6 +338,6 @@ class MedicationDetailStore(
 }
 
 // omitted: efficacy, reloadEfficacy, setEfficacyTarget: the effect of a medication, with its own package
-// omitted: drugLevelSection, pkGeneration, onDrugLevelCurveComputed, drug, isGLP1Recognised, isUnknownGLP1Brand: the drug level, with its own package
-// omitted: registerContainer, updateContainer, deleteContainer: the supply editor, with its own package
+// omitted: onDrugLevelCurveComputed: a test looks at the section
+// inlined: pkGenerationCounter: `pkGeneration`
 // omitted: _testInject: tests go through the server

@@ -12,6 +12,7 @@ import dev.healthlog.android.widgetshared.MedicationCapability
 import java.io.File
 import java.time.Instant
 import java.time.ZoneId
+import java.time.temporal.ChronoUnit
 import java.util.Locale
 import java.util.concurrent.Executors
 import kotlin.math.floor
@@ -94,7 +95,7 @@ abstract class ReplayTest {
         val recording = Json.parseToJsonElement(text).jsonObject
         val exchanges = recording.getValue("exchanges").jsonArray.map { it.jsonObject }.let { if (bySlot) bySlot(it) else it }
         moment = Instant.parse(recording.getValue("moment").jsonPrimitive.content)
-        HLClock.hold(moment, ZoneId.of("Europe/Berlin"))
+        HLClock.hold(moment, zone)
         val left = exchanges.toMutableList()
         fun looks(request: RecordedRequest) = looksAt != null && request.method == "GET" && request.url.queryParameter("limit") == "200"
         server.answer = answer@{ request ->
@@ -218,10 +219,18 @@ abstract class ReplayTest {
 
     private fun sent(request: RecordedRequest): String {
         val headers = request.headers.map { (name, value) -> name.lowercase() to value }.filter { it.first !in transport }
-            .map { (name, value) -> name to if (name == "idempotency-key" && value != fixedKey && value.isNotEmpty()) "*" else value }
+            .map { (name, value) -> name to if (name == "idempotency-key" && value != fixedKey && value.isNotEmpty()) "*" else withoutBoundary(value) }
         val body = request.body?.utf8().orEmpty()
-        return line(address(request), headers, if (body.isEmpty()) JsonNull else Json.parseToJsonElement(body))
+        val sent = when {
+            body.isEmpty() -> JsonNull
+            body.startsWith("--") -> JsonPrimitive(withoutBoundary(body))
+            else -> Json.parseToJsonElement(body)
+        }
+        return line(address(request), headers, sent)
     }
+
+    /** The line between the parts of an upload is random. */
+    private fun withoutBoundary(text: String): String = text.replace(boundary, "$1-*")
 
     private fun line(address: String, headers: List<Pair<String, String>>, body: JsonElement): String =
         "$address\n    ${headers.sortedBy { it.first }.joinToString { "${it.first}: ${it.second}" }}\n    ${canonical(body)}"
@@ -238,16 +247,27 @@ abstract class ReplayTest {
             if (element.isString) "\"${relative(element.content)}\"" else element.content.toDoubleOrNull()?.toString() ?: element.content
     }
 
-    /** iOS cannot hold its clock. A time up to a minute after the moment, or whole days before that, is the same as "now". */
+    /**
+     * iOS cannot hold its clock. A time up to a minute after the moment, or whole
+     * days before that, is the same as "now". Days of the calendar count as well:
+     * one the clocks changed in is an hour longer or shorter.
+     */
     private fun relative(text: String): String {
         if (!text.endsWith("Z")) return text
-        val seconds = iso8601WithFractional(text)?.timeIntervalSince(moment) ?: return text
+        val time = iso8601WithFractional(text) ?: return text
+        val seconds = time.timeIntervalSince(moment)
         val days = floor(seconds / 86_400)
-        return if (seconds - days * 86_400 < 60) "now${days.toInt()}d" else text
+        if (seconds - days * 86_400 < 60) return "now${days.toInt()}d"
+        val start = moment.atZone(zone)
+        val onTheCalendar = ChronoUnit.DAYS.between(start.toLocalDate(), time.atZone(zone).toLocalDate())
+        val late = time.timeIntervalSince(start.plusDays(onTheCalendar).toInstant())
+        return if (late >= 0 && late < 60) "now${onTheCalendar}d" else text
     }
 
     protected companion object {
+        private val zone: ZoneId = ZoneId.of("Europe/Berlin")
         const val fixedKey = "00000000-0000-4000-8000-000000000001"
+        private val boundary = Regex("(HLDocBoundary|HLLabReport)-[0-9A-F-]{36}")
 
         /** What the connection adds. Which app is calling differs on purpose, see `APIClientTest`. */
         private val transport = setOf("host", "connection", "accept-encoding", "content-length", "user-agent")

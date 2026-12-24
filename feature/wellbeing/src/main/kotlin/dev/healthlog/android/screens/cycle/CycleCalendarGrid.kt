@@ -38,6 +38,7 @@ import dev.healthlog.android.designsystem.HLText
 import dev.healthlog.android.designsystem.Text
 import dev.healthlog.android.designsystem.opacity
 import dev.healthlog.android.models.cycle.CalendarDayDTO
+import dev.healthlog.android.screens.shared.weekdaySymbols
 import dev.healthlog.android.util.Calendar
 import dev.healthlog.android.util.HLWeekStart
 import dev.healthlog.android.util.ProfileDay

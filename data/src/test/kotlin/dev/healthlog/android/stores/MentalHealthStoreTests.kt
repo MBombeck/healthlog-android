@@ -5,6 +5,7 @@ import dev.healthlog.android.TestServer
 import dev.healthlog.android.World
 import dev.healthlog.android.models.mentalhealth.MentalHealthInstrument
 import dev.healthlog.android.repositories.MentalHealthRepository
+import dev.healthlog.android.repositories.OutboxKind
 import dev.healthlog.android.repositories.OutboxQueue
 import dev.healthlog.android.repositories.QuestionnaireWordingRepository
 import dev.healthlog.android.util.AppLanguage
@@ -141,7 +142,7 @@ class MentalHealthStoreTests {
         assertTrue(result.item9Flagged)
         assertFalse(result.serverDerived)
         assertTrue(result.crisis?.resources.orEmpty().any { it.id == "telefonSeelsorge" })
-        assertEquals(List(waiting) { OutboxQueue.Operation.Kind.createMentalHealthAssessment }, bench.outbox.snapshot().map { it.kind })
+        assertEquals(List(waiting) { OutboxKind.createMentalHealthAssessment }, bench.outbox.snapshot().map { it.kind })
         assertFalse("1, 2, 1" in store.lastError.orEmpty())
     }
 

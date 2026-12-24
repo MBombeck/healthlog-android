@@ -29,6 +29,13 @@ class EnvironmentCapture(variant: CaptureVariant) : HealthRecordCapture(variant)
         }
     }
 
+    /** The rest of the page is there, only the places could not be read. */
+    @Test
+    fun movementFailed() {
+        val world = HealthRecordWorld().apply { overrides["GET /api/dawarich/status"] = 500 to """{"data":null,"error":"down"}""" }
+        page("environment-movement-failed", route, world) { show("environment.movement.failed") }
+    }
+
     @Test
     fun empty() {
         page("environment-empty", route, HealthRecordWorld(HealthRecordWorld.Mode.empty)) { world -> waitFor { world.container.environmentStore.hasLoaded } }

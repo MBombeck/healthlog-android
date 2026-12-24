@@ -89,7 +89,9 @@ object EnvironmentMovementSection {
     fun country(code: String?, locale: Locale): String {
         if (code.isNullOrEmpty()) return localized("environment.movement.travelDay.yes")
         val region = code.uppercase(Locale.ROOT)
-        return Locale.Builder().setRegion(region.takeIf { it.length == 2 }).build().getDisplayCountry(locale).ifEmpty { region }
+        // The builder throws at anything but two letters.
+        if (region.length != 2 || !region.all { it in 'A'..'Z' }) return region
+        return Locale.Builder().setRegion(region).build().getDisplayCountry(locale).ifEmpty { region }
     }
 
     /** The weekday and the date. */

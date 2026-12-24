@@ -58,6 +58,12 @@ class EnvironmentMovementTests : HealthRecordTest() {
     }
 
     @Test
+    fun `a code that names no country is shown as it is`() {
+        for (code in listOf("1A", "É1", "XYZ", "1")) assertEquals(code, EnvironmentMovementSection.country(code, Locale.GERMANY))
+        assertEquals("Niederlande", EnvironmentMovementSection.country("nl", Locale.GERMANY))
+    }
+
+    @Test
     fun `the title is the day of the server`() {
         val title = EnvironmentMovementSection.dayTitle("2026-11-03", Locale.GERMANY)
         assertTrue(title, listOf("Dienstag", "3", "November").all { it in title })

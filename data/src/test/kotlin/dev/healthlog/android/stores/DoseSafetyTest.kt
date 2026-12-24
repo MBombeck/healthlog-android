@@ -664,7 +664,7 @@ class DoseSafetyTest {
             assertEquals(what, 1, blind.waiting().size)
             hidesHistory = false
             blind.sendWhatWaits()
-            assertTrue("$what: and lands later", doses.at(morning)?.holdsAnswer == true)
+            assertTrue("$what: and lands later, given up ${blind.givenUp}, told ${blind.told}, there ${doses.at(morning)}, waits ${blind.world.outbox.snapshot()}, asked ${server.asked}", doses.at(morning)?.holdsAnswer == true)
         }
     }
 

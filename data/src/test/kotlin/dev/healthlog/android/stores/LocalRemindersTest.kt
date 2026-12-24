@@ -192,7 +192,7 @@ class LocalRemindersTest {
         container.medicationsRepo.noteOwnWrite("med-1", eight, takenAt = eight, skipped = false, writeKey = "answer-1", awaitsUpload = true)
         assertEquals(IntakeStatus.pending, container.medicationsStore.todayIntakes.single().status)
         container.showOwnDoses().join()
-        assertEquals(IntakeStatus.taken, container.medicationsStore.todayIntakes.single().status)
+        assertEquals("noted ${container.resolvedDoseLedger.read()}, list ${container.medicationsStore.todayIntakes}", IntakeStatus.taken, container.medicationsStore.todayIntakes.single().status)
     }
 
     @Test

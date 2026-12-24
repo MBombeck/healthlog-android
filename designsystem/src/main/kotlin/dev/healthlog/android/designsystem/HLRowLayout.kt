@@ -328,7 +328,10 @@ private data class HLRowGrid(
         val room = max(0, width - taken)
 
         val labelsSlot = measurables.first { it.slotId == Slot.labels }
-        val trailingSlot = slot(Slot.trailing)?.takeIf { it.maxIntrinsicWidth(Constraints.Infinity) > 0 }
+        // An empty one takes no gap. It is measured all the same, or it asks for that again and again, see ViewThatFits.
+        val trailingSlot = slot(Slot.trailing)?.let { slot ->
+            if (slot.maxIntrinsicWidth(Constraints.Infinity) > 0) slot else null.also { slot.measure(Constraints.fixed(0, 0)) }
+        }
         val trailing: Placeable?
         val labels: Placeable
         if (fit == HLRowConfiguration.TrailingFit.intrinsic) {

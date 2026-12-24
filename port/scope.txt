@@ -215,6 +215,11 @@ HealthLog/Repositories/DocumentsRepository+Runs.swift
 HealthLog/Repositories/DocumentsRepository+Trash.swift
 HealthLog/Repositories/DocumentsRepository.swift
 HealthLog/Repositories/EncountersRepository.swift
+HealthLog/Models/TreatmentSeries.swift
+HealthLog/Models/TreatmentSeriesDraft.swift
+HealthLog/Models/TreatmentSeriesCapability.swift
+HealthLog/Repositories/TreatmentSeriesRepository.swift
+HealthLog/Stores/TreatmentSeriesListModel.swift
 HealthLog/Repositories/EnergyBalanceRepository.swift
 HealthLog/Repositories/Glp1DoseChangeRepository.swift
 HealthLog/Repositories/ImagingRepository.swift

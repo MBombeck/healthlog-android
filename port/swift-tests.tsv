@@ -365,6 +365,7 @@ HealthLogTests/Screens/SyncStatusCaptionResolveTests.swift	HealthLog/DesignSyste
 HealthLogTests/Screens/TitrationCatalogTimelineTests.swift	HealthLog/Screens/GLP1/TitrationCatalogTimeline.swift	12	open
 HealthLogTests/Server150/ChartContextTests.swift	HealthLog/Models/ChartContext.swift	13	open
 HealthLogTests/Server150/MedicationDetail150Tests.swift	HealthLog/Models/Medication.swift	16	transferred
+HealthLogTests/Server150/TreatmentSeriesContractTests.swift	HealthLog/Models/TreatmentSeries.swift	15	open
 HealthLogTests/Services/AI/MedicationExtractionServiceTests.swift	HealthLog/Models/Medication.swift	9	open
 HealthLogTests/Services/AI/TrendObservationCardIntegrationTests.swift	HealthLog/Models/InsightsTargetsDTO.swift	5	open
 HealthLogTests/Services/AI/TrendObservationsServiceTests.swift	HealthLog/Models/InsightsTargetsDTO.swift	23	open

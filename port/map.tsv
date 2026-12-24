@@ -394,6 +394,9 @@ HealthLog/Models/SyncStateDTO.swift	eb4ac78f0491fa55	1.7.0	core/src/main/kotlin/
 HealthLog/Models/ThresholdMetric+AccountUnit.swift	fb764f85b0342349	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/ThresholdMetric+AccountUnit.kt	ported	core		
 HealthLog/Models/TimelineLab.swift	c76ba3c0f55569b0	1.7.0		deferred	core		the lab marker under a chart: needs the timeline module, which is off until someone switches it on in the settings
 HealthLog/Models/TolerantServerEnum.swift	d7373f20cf16706e	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/TolerantServerEnum.kt,core/src/main/kotlin/dev/healthlog/android/util/KeyedDecodingContainer.kt	ported	core		
+HealthLog/Models/TreatmentSeries.swift	87db22d6d19d2704	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/TreatmentSeries.kt	ported	core		transferred from iOS 1.7.3
+HealthLog/Models/TreatmentSeriesCapability.swift	65d1d16a148d103e	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/TreatmentSeriesCapability.kt	ported	core		
+HealthLog/Models/TreatmentSeriesDraft.swift	80f687397e111ca2	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/TreatmentSeriesDraft.kt	ported	core		transferred from iOS 1.7.3
 HealthLog/Models/TrendDirectionSentiment.swift	159936060c5cb1f4	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/TrendDirectionSentiment.kt	ported	core		
 HealthLog/Models/TrendVerdict.swift	0de7c7bfa9644581	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/TrendVerdict.kt	ported	core		
 HealthLog/Models/UnitPreferences+AccountDisplay.swift	9752aa47a51f9e01	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/UnitPreferences+AccountDisplay.kt	ported	core		
@@ -514,6 +517,7 @@ HealthLog/Repositories/OutboxStore.swift	595a1516f10e7c5e	1.7.0	data/src/main/ko
 HealthLog/Repositories/RecordSettingsRepository.swift	8b1572e6d87aa2bc	1.7.0	data/src/main/kotlin/dev/healthlog/android/repositories/RecordSettingsRepository.kt	ported	data		
 HealthLog/Repositories/SettingsRepository+ServerPrefs.swift	510f8e7faafb69bf	1.7.0	data/src/main/kotlin/dev/healthlog/android/repositories/SettingsRepository.kt	adapter	data		what is read and the language; the writes of the other choices come with the settings package
 HealthLog/Repositories/SyncStateRepository.swift	201c2268d1608b82	1.7.0	data/src/main/kotlin/dev/healthlog/android/repositories/SyncStateRepository.kt	ported	data		
+HealthLog/Repositories/TreatmentSeriesRepository.swift	82e8a21fa1741478	1.7.0	data/src/main/kotlin/dev/healthlog/android/repositories/TreatmentSeriesRepository.kt	ported	data		
 HealthLog/Repositories/UserThresholdsRepository.swift	1c411006de62347d	1.7.0	data/src/main/kotlin/dev/healthlog/android/repositories/UserThresholdsRepository.kt	ported	data		
 HealthLog/Repositories/WorkoutRoutesSettingRepository.swift	724a104828f295a8	1.7.0	data/src/main/kotlin/dev/healthlog/android/repositories/WorkoutRoutesSettingRepository.kt	ported	data		
 HealthLog/Repositories/WorkoutsRepository.swift	5c702e86cb0e058a	1.7.0	data/src/main/kotlin/dev/healthlog/android/repositories/WorkoutsRepository.kt	ported	data		transferred from iOS 1.7.3
@@ -844,6 +848,7 @@ HealthLog/Stores/SettingsStore+ServerPrefs.swift	bef76686aeed33ee	1.7.0	data/src
 HealthLog/Stores/SettingsStore.swift	e0f17381ee92b484	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/SettingsStore.kt	ported	data		only what the proof needs, the rest as omitted lines
 HealthLog/Stores/SyncActivity.swift	5687833772654d17	1.7.0	core/src/main/kotlin/dev/healthlog/android/stores/SyncActivity.kt	ported	designsystem		
 HealthLog/Stores/SyncStateStore.swift	0f8aded858475ac1	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/SyncStateStore.kt,core/src/main/kotlin/dev/healthlog/android/stores/SyncActivity.kt	ported	data		
+HealthLog/Stores/TreatmentSeriesListModel.swift	cb0ae4bbe3962b0f	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/TreatmentSeriesListModel.kt	ported	data		
 HealthLog/Stores/UndoCoordinator.swift	3f3e61ec35305273	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/UndoCoordinator.kt	ported	data		
 HealthLog/Stores/UserThresholdsStore.swift	4be2b180e2d56b36	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/UserThresholdsStore.kt	ported	data		
 HealthLog/Stores/WorkoutPageMerge.swift	b851b31335b87ec1	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/WorkoutPageMerge.kt	ported	data		

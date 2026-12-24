@@ -100,7 +100,7 @@ class LoadFreshness(private val now: () -> Instant = { HLClock.now() }, private 
     fun isOpen(key: String): Boolean = key in open
 
     /** A stamp taken offline, or with [untilNetworkReturns], stands only until the network is back. */
-    fun stamp(key: String, untilNetworkReturns: Boolean = false) = stamp(key, epoch = DataChangeEpoch.current, untilNetworkReturns)
+    fun stamp(key: String, untilNetworkReturns: Boolean = false): Unit = stamp(key, epoch = DataChangeEpoch.current, untilNetworkReturns = untilNetworkReturns)
 
     /**
      * [epoch] is the count the data of a load stands for: the one of its start

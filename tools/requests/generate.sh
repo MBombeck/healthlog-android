@@ -27,7 +27,7 @@ awk '/func seedSkippedRows/ { match($0, /^ */); end = substr($0, 1, RLENGTH) "}"
 mkdir "$build/Sources/requests/stores"
 for file in Stores/MedicationsStore*.swift Stores/MedicationDetailStore*.swift Stores/ChartDetailStore*.swift \
     Stores/MedicationVisibilityStore.swift Stores/MedicationSlotMaterializationGate.swift Stores/UndoCoordinator.swift \
-    Services/AuthenticatedSessionLease.swift Services/MedicationReminderCompletion.swift DesignSystem/HLTimeFormat.swift \
+    Services/AuthenticatedSessionLease.swift Services/MedicationReminderCompletion.swift Services/MedicationTakeInstant.swift DesignSystem/HLTimeFormat.swift \
     Screens/Charts/MetricChartMath.swift Screens/Medications/MedicationQuickIntakeValues.swift \
     WidgetShared/ExternalTakeLog.swift WidgetShared/MedicationDoseVocabulary.swift; do
     for swift in "$build/ios/HealthLog/"$file; do

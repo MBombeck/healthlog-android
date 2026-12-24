@@ -1,0 +1,576 @@
+{
+  "exchanges" : [
+    {
+      "body" : {
+        "kind" : "SMOKING_STATUS",
+        "value" : "NEVER"
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/anamnesis/facts",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "createdAt" : "2026-01-01T08:00:00.000Z",
+          "id" : "fact-1",
+          "kind" : "SMOKING_STATUS",
+          "provenance" : "USER_CORRECTION",
+          "supersededByRevisionId" : null,
+          "unreadable" : false,
+          "validFrom" : "2026-01-01T00:00:00.000Z",
+          "validUntil" : null,
+          "value" : "FORMER"
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "validFrom" : "2026-12-01",
+        "value" : {
+          "cigarettesPerDay" : 10,
+          "products" : [
+            "cigarettes",
+            "cigars_pipe"
+          ],
+          "quitMonth" : "2021-03",
+          "schema" : 1,
+          "secondhandSmoke" : false,
+          "startYear" : null
+        }
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "PATCH",
+      "path" : "/api/anamnesis/facts/fact-2",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "createdAt" : "2026-01-01T08:00:00.000Z",
+          "id" : "fact-1",
+          "kind" : "SMOKING_STATUS",
+          "provenance" : "USER_CORRECTION",
+          "supersededByRevisionId" : null,
+          "unreadable" : false,
+          "validFrom" : "2026-01-01T00:00:00.000Z",
+          "validUntil" : null,
+          "value" : "FORMER"
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "kind" : "ACTIVITY_HABIT",
+        "value" : {
+          "moderateDaysPerWeek" : 3,
+          "moderateMinutesPerDay" : null,
+          "schema" : 1,
+          "sittingHoursWorkday" : 7.5
+        }
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/anamnesis/facts",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "createdAt" : "2026-01-01T08:00:00.000Z",
+          "id" : "fact-1",
+          "kind" : "SMOKING_STATUS",
+          "provenance" : "USER_CORRECTION",
+          "supersededByRevisionId" : null,
+          "unreadable" : false,
+          "validFrom" : "2026-01-01T00:00:00.000Z",
+          "validUntil" : null,
+          "value" : "FORMER"
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "kind" : "WORK_CONTEXT",
+        "value" : {
+          "exposures" : [
+            "fumes_solvents"
+          ],
+          "nightWork" : null,
+          "physicalNature" : "mostly_sitting",
+          "schema" : 1,
+          "situation" : "none"
+        }
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/anamnesis/facts",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "createdAt" : "2026-01-01T08:00:00.000Z",
+          "id" : "fact-1",
+          "kind" : "SMOKING_STATUS",
+          "provenance" : "USER_CORRECTION",
+          "supersededByRevisionId" : null,
+          "unreadable" : false,
+          "validFrom" : "2026-01-01T00:00:00.000Z",
+          "validUntil" : null,
+          "value" : "FORMER"
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "kind" : "FREE_WEEKDAYS",
+        "value" : {
+          "days" : [
+            1,
+            7
+          ],
+          "schema" : 1
+        }
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/anamnesis/facts",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "createdAt" : "2026-01-01T08:00:00.000Z",
+          "id" : "fact-1",
+          "kind" : "SMOKING_STATUS",
+          "provenance" : "USER_CORRECTION",
+          "supersededByRevisionId" : null,
+          "unreadable" : false,
+          "validFrom" : "2026-01-01T00:00:00.000Z",
+          "validUntil" : null,
+          "value" : "FORMER"
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "kind" : "HABITS",
+        "value" : {
+          "caffeineDrinksPerDay" : 3,
+          "dietPattern" : "vegan",
+          "dietSpecifics" : [
+            "low_carb"
+          ],
+          "fruitVegPortionsPerDay" : null,
+          "lateMealsPerWeek" : 2,
+          "latestCaffeine" : "12_15",
+          "napRegularly" : true,
+          "schema" : 1,
+          "snoringReported" : null
+        }
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/anamnesis/facts",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "createdAt" : "2026-01-01T08:00:00.000Z",
+          "id" : "fact-1",
+          "kind" : "SMOKING_STATUS",
+          "provenance" : "USER_CORRECTION",
+          "supersededByRevisionId" : null,
+          "unreadable" : false,
+          "validFrom" : "2026-01-01T00:00:00.000Z",
+          "validUntil" : null,
+          "value" : "FORMER"
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "kind" : "HEALTH_GOALS",
+        "value" : {
+          "goals" : [
+            "sleep",
+            "quit_smoking"
+          ],
+          "schema" : 1
+        }
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/anamnesis/facts",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "createdAt" : "2026-01-01T08:00:00.000Z",
+          "id" : "fact-1",
+          "kind" : "SMOKING_STATUS",
+          "provenance" : "USER_CORRECTION",
+          "supersededByRevisionId" : null,
+          "unreadable" : false,
+          "validFrom" : "2026-01-01T00:00:00.000Z",
+          "validUntil" : null,
+          "value" : "FORMER"
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "DELETE",
+      "path" : "/api/anamnesis/facts/fact-1",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "id" : "fact-1",
+          "kind" : "SMOKING_STATUS",
+          "removedAt" : "2026-12-23T08:00:00.000Z"
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "baseUpdatedAt" : "2026-12-20T08:00:00.000Z",
+        "sections" : {
+          "SMOKING_STATUS" : false
+        }
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "PATCH",
+      "path" : "/api/anamnesis/life-circumstances/ai-sections",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "updatedAt" : "2026-12-23T08:00:00.000Z"
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "sections" : {
+          "SHIFT_SCHEDULE" : true
+        }
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "PATCH",
+      "path" : "/api/anamnesis/life-circumstances/ai-sections",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "updatedAt" : "2026-12-23T08:00:00.000Z"
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "section" : "tobacco"
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/anamnesis/life-circumstances/confirm",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "externalId" : "00000000-0000-4000-8000-0000000000aa",
+        "items" : [
+          4,
+          1,
+          2
+        ],
+        "locale" : "en",
+        "source" : "IOS",
+        "takenAt" : "2026-12-23T06:00:00.000Z",
+        "tz" : "Europe/Berlin"
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/anamnesis/audit-c",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "result" : {
+            "aboveCutoff" : true,
+            "cutoff" : {
+              "sex" : "male",
+              "source" : "BRADLEY_2007",
+              "sourceLabel" : "Bradley 2007",
+              "sourceUrl" : "https://example.org/audit",
+              "value" : 4
+            },
+            "id" : "audit-1",
+            "locale" : "en",
+            "takenAt" : "2026-12-20T09:00:00.000Z",
+            "totalScore" : 5,
+            "validatedLocale" : true
+          }
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "DELETE",
+      "path" : "/api/anamnesis/audit-c/audit-1",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "kind" : "SMOKING_STATUS",
+        "value" : "NEVER"
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/anamnesis/facts",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "createdAt" : "2026-01-01T08:00:00.000Z",
+          "id" : "fact-1",
+          "kind" : "SMOKING_STATUS",
+          "provenance" : "USER_CORRECTION",
+          "supersededByRevisionId" : null,
+          "unreadable" : false,
+          "validFrom" : "2026-01-01T00:00:00.000Z",
+          "validUntil" : null,
+          "value" : "FORMER"
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "value" : "FORMER"
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "PATCH",
+      "path" : "/api/anamnesis/facts/fact-1",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "createdAt" : "2026-01-01T08:00:00.000Z",
+          "id" : "fact-1",
+          "kind" : "SMOKING_STATUS",
+          "provenance" : "USER_CORRECTION",
+          "supersededByRevisionId" : null,
+          "unreadable" : false,
+          "validFrom" : "2026-01-01T00:00:00.000Z",
+          "validUntil" : null,
+          "value" : "FORMER"
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "DELETE",
+      "path" : "/api/anamnesis/facts/fact-1",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "id" : "fact-1",
+          "kind" : "SMOKING_STATUS",
+          "removedAt" : "2026-12-23T08:00:00.000Z"
+        },
+        "error" : null
+      },
+      "status" : 200
+    }
+  ],
+  "flow" : "life.write",
+  "moment" : "2026-12-24T02:33:23Z",
+  "said" : [
+    "2026-12-23T08:00:00.000Z",
+    "5",
+    "fact-1",
+    "true",
+    "2026-12-23T08:00:00Z"
+  ]
+}

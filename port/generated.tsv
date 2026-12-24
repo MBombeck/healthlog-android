@@ -2,6 +2,10 @@ file	ios	sources	checksum
 data/src/test/resources/requests/account.profile.json	1.7.0	1cdb382785e3684c	ff3674d5dc4015ba
 data/src/test/resources/requests/account.signOut.json	1.7.0	1cdb382785e3684c	b4c84aa0e9396ab5
 data/src/test/resources/requests/bloodPressure.chart.json	1.7.0	1cdb382785e3684c	5203f4c0eb26359f
+data/src/test/resources/requests/environment.read.json	1.7.0	1cdb382785e3684c	21b88cbe8b27fb5e
+data/src/test/resources/requests/illness.read.json	1.7.0	1cdb382785e3684c	26f121eb0d2d5eb2
+data/src/test/resources/requests/illness.symptoms.json	1.7.0	1cdb382785e3684c	bdd2c15fb8b17969
+data/src/test/resources/requests/illness.write.json	1.7.0	1cdb382785e3684c	474c695bf3c1df3f
 data/src/test/resources/requests/intake.correct.json	1.7.0	1cdb382785e3684c	1d72124034d671ba
 data/src/test/resources/requests/intake.logFree.json	1.7.0	1cdb382785e3684c	710bc91296ed559b
 data/src/test/resources/requests/intake.skip.json	1.7.0	1cdb382785e3684c	2fa0d885b4ca2300
@@ -11,9 +15,16 @@ data/src/test/resources/requests/intake.take.json	1.7.0	1cdb382785e3684c	99b2e13
 data/src/test/resources/requests/intake.takeEarly.json	1.7.0	1cdb382785e3684c	4ab7e72802589c1d
 data/src/test/resources/requests/intake.takeFarAhead.json	1.7.0	1cdb382785e3684c	4179bbd6fbae3d22
 data/src/test/resources/requests/intake.takeWithoutRow.json	1.7.0	1cdb382785e3684c	419d8ec1d9944d40
+data/src/test/resources/requests/life.read.json	1.7.0	1cdb382785e3684c	b65bb70024ae683b
+data/src/test/resources/requests/life.write.json	1.7.0	1cdb382785e3684c	bbf0671d67d73565
 data/src/test/resources/requests/medication.edit.json	1.7.0	1cdb382785e3684c	bbb5d2d9f61c23ff
 data/src/test/resources/requests/medications.detail.json	1.7.0	1cdb382785e3684c	bfdb2ad7b52e21d8
 data/src/test/resources/requests/medications.list.json	1.7.0	1cdb382785e3684c	d47c04b34cc64137
+data/src/test/resources/requests/records.allergies.json	1.7.0	1cdb382785e3684c	d930aebc877b8c09
+data/src/test/resources/requests/records.diabetes.json	1.7.0	1cdb382785e3684c	b00d3ba715f4c65e
+data/src/test/resources/requests/records.family.json	1.7.0	1cdb382785e3684c	21a47353c831eb13
+data/src/test/resources/requests/seizures.read.json	1.7.0	1cdb382785e3684c	7970755d958d8bab
+data/src/test/resources/requests/seizures.write.json	1.7.0	1cdb382785e3684c	94356b86bf7f5f09
 data/src/test/resources/requests/session.refresh.json	1.7.0	1cdb382785e3684c	22a41217f231355e
 data/src/test/resources/requests/signIn.browser.json	1.7.0	1cdb382785e3684c	fb6e0f255ddad931
 data/src/test/resources/requests/signIn.identityProvider.json	1.7.0	1cdb382785e3684c	5af343f16834b986

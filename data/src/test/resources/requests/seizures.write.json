@@ -1,0 +1,492 @@
+{
+  "exchanges" : [
+    {
+      "body" : {
+        "certainty" : "CONFIRMED",
+        "count" : 1,
+        "durationSec" : 247,
+        "durationSource" : "TIMED",
+        "emergency" : "NONE",
+        "injuries" : [
+
+        ],
+        "onsetAt" : "2026-12-23T06:00:00.000Z",
+        "onsetPrecision" : "EXACT",
+        "postictal" : [
+
+        ],
+        "rescueDoses" : [
+          {
+            "doseAmount" : 7.5,
+            "doseUnit" : "mg",
+            "effect" : "STOPPED",
+            "givenAt" : "2026-12-23T06:00:00.000Z",
+            "medicationId" : "med-9",
+            "route" : "BUCCAL"
+          }
+        ],
+        "semiology" : [
+
+        ],
+        "sleepState" : "UNKNOWN",
+        "triggers" : [
+
+        ],
+        "typeProfileId" : "type-1",
+        "witnessed" : true
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "00000000-0000-4000-8000-000000000001",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/seizures/events",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "certainty" : "CONFIRMED",
+          "count" : 1,
+          "createdAt" : "2026-12-22T10:10:00.000Z",
+          "durationSec" : 247,
+          "durationSource" : "TIMED",
+          "effectiveIlaeType" : "FOCAL_IMPAIRED",
+          "emergency" : "NONE",
+          "flags" : {
+            "overT1" : true,
+            "prolonged" : null
+          },
+          "id" : "seizure-1",
+          "ilaeType" : null,
+          "incontinence" : null,
+          "injuries" : [
+
+          ],
+          "loggedBy" : "delegate",
+          "loggedByName" : "A parent",
+          "loggedByViewer" : false,
+          "note" : "At the table",
+          "onsetAt" : "2026-12-22T10:00:00.000Z",
+          "onsetPrecision" : "EXACT",
+          "postictal" : [
+            "SLEEP"
+          ],
+          "rescueDoses" : [
+            {
+              "doseAmount" : 7.5,
+              "doseUnit" : "mg",
+              "effect" : "STOPPED",
+              "eventId" : "seizure-1",
+              "givenAt" : "2026-12-22T10:05:00.000Z",
+              "givenBy" : "PARENT",
+              "id" : "dose-1",
+              "intakeEventId" : "intake-1",
+              "medicationId" : "med-9",
+              "medicationName" : "Midazolam",
+              "route" : "BUCCAL",
+              "seizureEndedAt" : null
+            }
+          ],
+          "semiology" : [
+            "STARING",
+            "LATER_WORD"
+          ],
+          "sleepState" : "AWAKE",
+          "triggers" : [
+            "FEVER"
+          ],
+          "typeProfileId" : "type-1",
+          "updatedAt" : "2026-12-22T10:10:00.000Z",
+          "witnessed" : true,
+          "witnessRole" : "PARENT"
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "certainty" : "SUSPECTED",
+        "count" : 500,
+        "durationSec" : null,
+        "durationSource" : "UNKNOWN",
+        "emergency" : "NONE",
+        "injuries" : [
+
+        ],
+        "note" : "At the table",
+        "onsetAt" : "2026-12-23T06:00:00.000Z",
+        "onsetPrecision" : "APPROX",
+        "postictal" : [
+
+        ],
+        "semiology" : [
+          "STARING"
+        ],
+        "sleepState" : "UNKNOWN",
+        "triggers" : [
+
+        ],
+        "typeProfileId" : null,
+        "witnessed" : null,
+        "witnessRole" : null
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "PATCH",
+      "path" : "/api/seizures/events/seizure-1",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "certainty" : "CONFIRMED",
+          "count" : 1,
+          "createdAt" : "2026-12-22T10:10:00.000Z",
+          "durationSec" : 247,
+          "durationSource" : "TIMED",
+          "effectiveIlaeType" : "FOCAL_IMPAIRED",
+          "emergency" : "NONE",
+          "flags" : {
+            "overT1" : true,
+            "prolonged" : null
+          },
+          "id" : "seizure-1",
+          "ilaeType" : null,
+          "incontinence" : null,
+          "injuries" : [
+
+          ],
+          "loggedBy" : "delegate",
+          "loggedByName" : "A parent",
+          "loggedByViewer" : false,
+          "note" : "At the table",
+          "onsetAt" : "2026-12-22T10:00:00.000Z",
+          "onsetPrecision" : "EXACT",
+          "postictal" : [
+            "SLEEP"
+          ],
+          "rescueDoses" : [
+            {
+              "doseAmount" : 7.5,
+              "doseUnit" : "mg",
+              "effect" : "STOPPED",
+              "eventId" : "seizure-1",
+              "givenAt" : "2026-12-22T10:05:00.000Z",
+              "givenBy" : "PARENT",
+              "id" : "dose-1",
+              "intakeEventId" : "intake-1",
+              "medicationId" : "med-9",
+              "medicationName" : "Midazolam",
+              "route" : "BUCCAL",
+              "seizureEndedAt" : null
+            }
+          ],
+          "semiology" : [
+            "STARING",
+            "LATER_WORD"
+          ],
+          "sleepState" : "AWAKE",
+          "triggers" : [
+            "FEVER"
+          ],
+          "typeProfileId" : "type-1",
+          "updatedAt" : "2026-12-22T10:10:00.000Z",
+          "witnessed" : true,
+          "witnessRole" : "PARENT"
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "doseAmount" : 7.5,
+        "doseUnit" : "mg",
+        "effect" : "STOPPED",
+        "givenAt" : "2026-12-23T06:00:00.000Z",
+        "medicationId" : "med-9",
+        "route" : "BUCCAL"
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "00000000-0000-4000-8000-000000000001",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/seizures/events/seizure-1/rescue",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "doseAmount" : 7.5,
+          "doseUnit" : "mg",
+          "effect" : "STOPPED",
+          "eventId" : "seizure-1",
+          "givenAt" : "2026-12-22T10:05:00.000Z",
+          "givenBy" : "PARENT",
+          "id" : "dose-1",
+          "intakeEventId" : "intake-1",
+          "medicationId" : "med-9",
+          "medicationName" : "Midazolam",
+          "route" : "BUCCAL",
+          "seizureEndedAt" : null
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "effect" : "REDUCED",
+        "route" : null
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "PATCH",
+      "path" : "/api/seizures/events/seizure-1/rescue/dose-1",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "doseAmount" : 7.5,
+          "doseUnit" : "mg",
+          "effect" : "STOPPED",
+          "eventId" : "seizure-1",
+          "givenAt" : "2026-12-22T10:05:00.000Z",
+          "givenBy" : "PARENT",
+          "id" : "dose-1",
+          "intakeEventId" : "intake-1",
+          "medicationId" : "med-9",
+          "medicationName" : "Midazolam",
+          "route" : "BUCCAL",
+          "seizureEndedAt" : null
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "DELETE",
+      "path" : "/api/seizures/events/seizure-1/rescue/dose-1",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "deleted" : true
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "DELETE",
+      "path" : "/api/seizures/events/seizure-1",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "deleted" : true
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "ilaeType" : "FOCAL_IMPAIRED",
+        "label" : "Staring spell",
+        "usualDurationSec" : 90
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/seizures/types",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "alert" : {
+            "seconds" : 300,
+            "source" : "t1"
+          },
+          "archived" : false,
+          "id" : "type-1",
+          "ilaeType" : "FOCAL_IMPAIRED",
+          "label" : "Staring spell",
+          "rescueDoseAmount" : 7.5,
+          "rescueDoseUnit" : "mg",
+          "rescueMedicationId" : "med-9",
+          "rescueMedicationName" : "Midazolam",
+          "rescuePlan" : "Give midazolam after five minutes.",
+          "rescueRoute" : "BUCCAL",
+          "sortOrder" : 0,
+          "usualDurationSec" : 90
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "archived" : true,
+        "usualDurationSec" : null
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "PATCH",
+      "path" : "/api/seizures/types/type-1",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "alert" : {
+            "seconds" : 300,
+            "source" : "t1"
+          },
+          "archived" : false,
+          "id" : "type-1",
+          "ilaeType" : "FOCAL_IMPAIRED",
+          "label" : "Staring spell",
+          "rescueDoseAmount" : 7.5,
+          "rescueDoseUnit" : "mg",
+          "rescueMedicationId" : "med-9",
+          "rescueMedicationName" : "Midazolam",
+          "rescuePlan" : "Give midazolam after five minutes.",
+          "rescueRoute" : "BUCCAL",
+          "sortOrder" : 0,
+          "usualDurationSec" : 90
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "DELETE",
+      "path" : "/api/seizures/types/type-1",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "deleted" : true
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "clusterCount" : 20,
+        "clusterWindowHours" : 12
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "PATCH",
+      "path" : "/api/seizures/settings",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "niceRule" : {
+            "count" : 3,
+            "windowHours" : 24
+          },
+          "rule" : {
+            "count" : 3,
+            "windowHours" : 12
+          }
+        },
+        "error" : null
+      },
+      "status" : 200
+    }
+  ],
+  "flow" : "seizures.write",
+  "moment" : "2026-12-24T02:33:23Z",
+  "said" : [
+    "seizure-1|EXACT|247|TIMED|1|STARING|1|PARENT|delegate|1|true|false",
+    "seizure-1|EXACT|247|TIMED|1|STARING|1|PARENT|delegate|1|true|false",
+    "STOPPED",
+    "dose-1",
+    "type-1",
+    "type-1",
+    "3"
+  ]
+}

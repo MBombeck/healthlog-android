@@ -1,0 +1,280 @@
+{
+  "exchanges" : [
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/anamnesis/life-circumstances",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "auditC" : {
+            "history" : [
+              {
+                "id" : "audit-1",
+                "takenAt" : "2026-12-20T09:00:00.000Z",
+                "totalScore" : 5
+              }
+            ],
+            "instrument" : {
+              "attribution" : "WHO",
+              "items" : [
+                {
+                  "options" : [
+                    {
+                      "label" : "Never",
+                      "value" : 0
+                    },
+                    {
+                      "label" : "Daily",
+                      "value" : 4
+                    }
+                  ],
+                  "stem" : "How often?"
+                },
+                {
+                  "options" : [
+                    {
+                      "label" : "One",
+                      "value" : 1
+                    }
+                  ],
+                  "stem" : "How many?"
+                },
+                {
+                  "options" : [
+                    {
+                      "label" : "Monthly",
+                      "value" : 2
+                    }
+                  ],
+                  "stem" : "Six or more?"
+                }
+              ],
+              "locale" : "en",
+              "standardDrink" : "One small beer",
+              "validatedLocale" : true
+            },
+            "latest" : {
+              "aboveCutoff" : true,
+              "cutoff" : {
+                "sex" : "male",
+                "source" : "BRADLEY_2007",
+                "sourceLabel" : "Bradley 2007",
+                "sourceUrl" : "https://example.org/audit",
+                "value" : 4
+              },
+              "id" : "audit-1",
+              "locale" : "en",
+              "takenAt" : "2026-12-20T09:00:00.000Z",
+              "totalScore" : 5,
+              "validatedLocale" : true
+            },
+            "offerDue" : false
+          },
+          "derived" : {
+            "activityMinutesPerWeek" : {
+              "meetsWho150" : false,
+              "value" : 120
+            },
+            "packYears" : {
+              "status" : "computed",
+              "value" : 8.5
+            },
+            "screeningHints" : [
+              {
+                "id" : "lung_ldct",
+                "reasonKeys" : [
+                  "pack_years_below_15"
+                ],
+                "region" : "DE",
+                "sourceLabel" : "G-BA",
+                "sourceUrl" : "http://example.org",
+                "status" : "not_eligible"
+              },
+              {
+                "id" : "later"
+              }
+            ]
+          },
+          "extraAiSections" : {
+            "SHIFT_SCHEDULE" : true
+          },
+          "sections" : [
+            {
+              "aiIncluded" : true,
+              "aiSection" : "SMOKING_STATUS",
+              "facts" : [
+                {
+                  "id" : "fact-1",
+                  "kind" : "SMOKING_STATUS",
+                  "validFrom" : "2026-01-01T00:00:00.000Z",
+                  "value" : "FORMER"
+                },
+                {
+                  "id" : "fact-2",
+                  "kind" : "TOBACCO_DETAIL",
+                  "validFrom" : "2026-01-01T00:00:00.000Z",
+                  "value" : {
+                    "cigarettesPerDay" : 10,
+                    "products" : [
+                      "cigarettes"
+                    ],
+                    "quitMonth" : "2021-03",
+                    "schema" : 1,
+                    "secondhandSmoke" : null,
+                    "startYear" : 2004
+                  }
+                }
+              ],
+              "key" : "tobacco",
+              "lastConfirmedAt" : "2026-01-01T08:00:00.000Z",
+              "reviewDue" : true
+            },
+            {
+              "aiIncluded" : false,
+              "aiSection" : "HEALTH_GOALS",
+              "facts" : [
+                {
+                  "id" : "fact-3",
+                  "kind" : "HEALTH_GOALS",
+                  "validFrom" : "2026-01-01T00:00:00.000Z",
+                  "value" : {
+                    "goals" : [
+                      "sleep"
+                    ],
+                    "schema" : 2
+                  }
+                },
+                {
+                  "id" : "fact-4",
+                  "kind" : "LATER_KIND",
+                  "validFrom" : "2026-01-01T00:00:00.000Z",
+                  "value" : "x"
+                }
+              ],
+              "key" : "goals",
+              "lastConfirmedAt" : null
+            },
+            {
+              "aiIncluded" : true,
+              "aiSection" : "X",
+              "facts" : [
+
+              ],
+              "key" : "later"
+            }
+          ]
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/coach/about-me",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "updatedAt" : "2026-12-20T08:00:00.000Z"
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/anamnesis/facts",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "current" : {
+            "LATER_KIND" : {
+              "createdAt" : "2026-01-01T08:00:00.000Z",
+              "id" : "fact-1",
+              "kind" : "SMOKING_STATUS",
+              "provenance" : "USER_CORRECTION",
+              "supersededByRevisionId" : null,
+              "unreadable" : false,
+              "validFrom" : "2026-01-01T00:00:00.000Z",
+              "validUntil" : null,
+              "value" : "FORMER"
+            },
+            "SHIFT_SCHEDULE" : {
+              "id" : "half"
+            },
+            "SMOKING_STATUS" : {
+              "createdAt" : "2026-01-01T08:00:00.000Z",
+              "id" : "fact-1",
+              "kind" : "SMOKING_STATUS",
+              "provenance" : "USER_CORRECTION",
+              "supersededByRevisionId" : null,
+              "unreadable" : false,
+              "validFrom" : "2026-01-01T00:00:00.000Z",
+              "validUntil" : null,
+              "value" : "FORMER"
+            }
+          },
+          "history" : [
+            {
+              "createdAt" : "2026-01-01T08:00:00.000Z",
+              "id" : "fact-1",
+              "kind" : "SMOKING_STATUS",
+              "provenance" : "USER_CORRECTION",
+              "supersededByRevisionId" : null,
+              "unreadable" : false,
+              "validFrom" : "2026-01-01T00:00:00.000Z",
+              "validUntil" : null,
+              "value" : "FORMER"
+            },
+            {
+              "id" : "half"
+            }
+          ]
+        },
+        "error" : null
+      },
+      "status" : 200
+    }
+  ],
+  "flow" : "life.read",
+  "moment" : "2026-12-24T02:33:23Z",
+  "said" : [
+    "tobacco|true|true|2026-01-01T08:00:00Z|2|2|2026-01-01T00:00:00Z",
+    "goals|false|false|-|1|0|-",
+    "true|8.5|false|1|true",
+    "5|1|3",
+    "2026-12-20T08:00:00.000Z",
+    "SMOKING_STATUS|true|FORMER|1",
+    "ALCOHOL_PATTERN|false|-|0",
+    "SHIFT_SCHEDULE|false|-|0"
+  ]
+}

@@ -1,0 +1,225 @@
+{
+  "exchanges" : [
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/family-history",
+      "query" : [
+        [
+          "limit",
+          "100"
+        ]
+      ],
+      "response" : {
+        "data" : [
+          {
+            "ageAtOnset" : 52,
+            "condition" : "Hypertension",
+            "createdAt" : "2026-12-01T08:00:00.000Z",
+            "id" : "family-1",
+            "note" : null,
+            "relationship" : "MOTHER",
+            "updatedAt" : "2026-12-01T08:00:00.000Z"
+          }
+        ],
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "ageAtOnset" : 52,
+        "condition" : "Hypertension",
+        "relationship" : "MOTHER"
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/family-history",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "ageAtOnset" : 52,
+          "condition" : "Hypertension",
+          "createdAt" : "2026-12-01T08:00:00.000Z",
+          "id" : "family-1",
+          "note" : null,
+          "relationship" : "MOTHER",
+          "updatedAt" : "2026-12-01T08:00:00.000Z"
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "ageAtOnset" : 52,
+        "condition" : "Hypertension",
+        "relationship" : "MOTHER"
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "00000000-0000-4000-8000-000000000001",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/family-history",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "ageAtOnset" : 52,
+          "condition" : "Hypertension",
+          "createdAt" : "2026-12-01T08:00:00.000Z",
+          "id" : "family-1",
+          "note" : null,
+          "relationship" : "MOTHER",
+          "updatedAt" : "2026-12-01T08:00:00.000Z"
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "ageAtOnset" : null,
+        "note" : "Later than hers",
+        "relationship" : "FATHER"
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "PATCH",
+      "path" : "/api/family-history/family-1",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "ageAtOnset" : 52,
+          "condition" : "Hypertension",
+          "createdAt" : "2026-12-01T08:00:00.000Z",
+          "id" : "family-1",
+          "note" : null,
+          "relationship" : "MOTHER",
+          "updatedAt" : "2026-12-01T08:00:00.000Z"
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "ageAtOnset" : null,
+        "note" : "Later than hers",
+        "relationship" : "FATHER"
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "00000000-0000-4000-8000-000000000001",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "PATCH",
+      "path" : "/api/family-history/family-1",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "ageAtOnset" : 52,
+          "condition" : "Hypertension",
+          "createdAt" : "2026-12-01T08:00:00.000Z",
+          "id" : "family-1",
+          "note" : null,
+          "relationship" : "MOTHER",
+          "updatedAt" : "2026-12-01T08:00:00.000Z"
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "DELETE",
+      "path" : "/api/family-history/family-1",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "deleted" : true
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "DELETE",
+      "path" : "/api/family-history/family-1",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "deleted" : true
+        },
+        "error" : null
+      },
+      "status" : 200
+    }
+  ],
+  "flow" : "records.family",
+  "moment" : "2026-12-24T02:33:23Z",
+  "said" : [
+    "family-1|MOTHER|Hypertension|52|-",
+    "family-1",
+    "family-1",
+    "true"
+  ]
+}

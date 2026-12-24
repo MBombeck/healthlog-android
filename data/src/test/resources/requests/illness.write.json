@@ -1,0 +1,558 @@
+{
+  "exchanges" : [
+    {
+      "body" : {
+        "label" : "Cold",
+        "lifecycle" : "ACUTE",
+        "note" : "Since the weekend",
+        "onsetAt" : "2026-12-18T08:00:00Z",
+        "type" : "INFECTION"
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/illness/episodes",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "createdAt" : "2026-12-18T08:00:00.000Z",
+          "id" : "episode-1",
+          "label" : "Cold",
+          "lifecycle" : "ACUTE",
+          "note" : "Since the weekend",
+          "onsetAt" : "2026-12-18T08:00:00.000Z",
+          "parentConditionId" : null,
+          "related" : [
+            {
+              "date" : "2026-12-18T00:00:00.000Z",
+              "id" : "med-1",
+              "kind" : "medication",
+              "label" : "Naproxen"
+            },
+            {
+              "id" : "x",
+              "kind" : "laterWord"
+            }
+          ],
+          "resolvedAt" : null,
+          "type" : "INFECTION",
+          "updatedAt" : "2026-12-18T08:00:00.000Z"
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "label" : "Cold",
+        "lifecycle" : "ACUTE",
+        "note" : "Since the weekend",
+        "onsetAt" : "2026-12-18T08:00:00Z",
+        "type" : "INFECTION"
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "00000000-0000-4000-8000-000000000001",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/illness/episodes",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "createdAt" : "2026-12-18T08:00:00.000Z",
+          "id" : "episode-1",
+          "label" : "Cold",
+          "lifecycle" : "ACUTE",
+          "note" : "Since the weekend",
+          "onsetAt" : "2026-12-18T08:00:00.000Z",
+          "parentConditionId" : null,
+          "related" : [
+            {
+              "date" : "2026-12-18T00:00:00.000Z",
+              "id" : "med-1",
+              "kind" : "medication",
+              "label" : "Naproxen"
+            },
+            {
+              "id" : "x",
+              "kind" : "laterWord"
+            }
+          ],
+          "resolvedAt" : null,
+          "type" : "INFECTION",
+          "updatedAt" : "2026-12-18T08:00:00.000Z"
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "label" : "Flu",
+        "note" : null,
+        "parentConditionId" : null,
+        "resolvedAt" : "2026-12-22T08:00:00Z"
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "PATCH",
+      "path" : "/api/illness/episodes/episode-1",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "createdAt" : "2026-12-18T08:00:00.000Z",
+          "id" : "episode-1",
+          "label" : "Cold",
+          "lifecycle" : "ACUTE",
+          "note" : "Since the weekend",
+          "onsetAt" : "2026-12-18T08:00:00.000Z",
+          "parentConditionId" : null,
+          "related" : [
+            {
+              "date" : "2026-12-18T00:00:00.000Z",
+              "id" : "med-1",
+              "kind" : "medication",
+              "label" : "Naproxen"
+            },
+            {
+              "id" : "x",
+              "kind" : "laterWord"
+            }
+          ],
+          "resolvedAt" : null,
+          "type" : "INFECTION",
+          "updatedAt" : "2026-12-18T08:00:00.000Z"
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "label" : "Flu",
+        "note" : null,
+        "parentConditionId" : null,
+        "resolvedAt" : "2026-12-22T08:00:00Z"
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "00000000-0000-4000-8000-000000000001",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "PATCH",
+      "path" : "/api/illness/episodes/episode-1",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "createdAt" : "2026-12-18T08:00:00.000Z",
+          "id" : "episode-1",
+          "label" : "Cold",
+          "lifecycle" : "ACUTE",
+          "note" : "Since the weekend",
+          "onsetAt" : "2026-12-18T08:00:00.000Z",
+          "parentConditionId" : null,
+          "related" : [
+            {
+              "date" : "2026-12-18T00:00:00.000Z",
+              "id" : "med-1",
+              "kind" : "medication",
+              "label" : "Naproxen"
+            },
+            {
+              "id" : "x",
+              "kind" : "laterWord"
+            }
+          ],
+          "resolvedAt" : null,
+          "type" : "INFECTION",
+          "updatedAt" : "2026-12-18T08:00:00.000Z"
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "PATCH",
+      "path" : "/api/illness/episodes/episode-1/resolve",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "createdAt" : "2026-12-18T08:00:00.000Z",
+          "id" : "episode-1",
+          "label" : "Cold",
+          "lifecycle" : "ACUTE",
+          "note" : "Since the weekend",
+          "onsetAt" : "2026-12-18T08:00:00.000Z",
+          "parentConditionId" : null,
+          "related" : [
+            {
+              "date" : "2026-12-18T00:00:00.000Z",
+              "id" : "med-1",
+              "kind" : "medication",
+              "label" : "Naproxen"
+            },
+            {
+              "id" : "x",
+              "kind" : "laterWord"
+            }
+          ],
+          "resolvedAt" : null,
+          "type" : "INFECTION",
+          "updatedAt" : "2026-12-18T08:00:00.000Z"
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "resolvedAt" : "2026-12-22T08:00:00Z"
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "00000000-0000-4000-8000-000000000001",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "PATCH",
+      "path" : "/api/illness/episodes/episode-1/resolve",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "createdAt" : "2026-12-18T08:00:00.000Z",
+          "id" : "episode-1",
+          "label" : "Cold",
+          "lifecycle" : "ACUTE",
+          "note" : "Since the weekend",
+          "onsetAt" : "2026-12-18T08:00:00.000Z",
+          "parentConditionId" : null,
+          "related" : [
+            {
+              "date" : "2026-12-18T00:00:00.000Z",
+              "id" : "med-1",
+              "kind" : "medication",
+              "label" : "Naproxen"
+            },
+            {
+              "id" : "x",
+              "kind" : "laterWord"
+            }
+          ],
+          "resolvedAt" : null,
+          "type" : "INFECTION",
+          "updatedAt" : "2026-12-18T08:00:00.000Z"
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "DELETE",
+      "path" : "/api/illness/episodes/episode-1",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "deleted" : true
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "DELETE",
+      "path" : "/api/illness/episodes/episode-1",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "deleted" : true
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/illness/episodes/episode-1/restore",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "createdAt" : "2026-12-18T08:00:00.000Z",
+          "id" : "episode-1",
+          "label" : "Cold",
+          "lifecycle" : "ACUTE",
+          "note" : "Since the weekend",
+          "onsetAt" : "2026-12-18T08:00:00.000Z",
+          "parentConditionId" : null,
+          "related" : [
+            {
+              "date" : "2026-12-18T00:00:00.000Z",
+              "id" : "med-1",
+              "kind" : "medication",
+              "label" : "Naproxen"
+            },
+            {
+              "id" : "x",
+              "kind" : "laterWord"
+            }
+          ],
+          "resolvedAt" : null,
+          "type" : "INFECTION",
+          "updatedAt" : "2026-12-18T08:00:00.000Z"
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "00000000-0000-4000-8000-000000000001",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/illness/episodes/episode-1/restore",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "createdAt" : "2026-12-18T08:00:00.000Z",
+          "id" : "episode-1",
+          "label" : "Cold",
+          "lifecycle" : "ACUTE",
+          "note" : "Since the weekend",
+          "onsetAt" : "2026-12-18T08:00:00.000Z",
+          "parentConditionId" : null,
+          "related" : [
+            {
+              "date" : "2026-12-18T00:00:00.000Z",
+              "id" : "med-1",
+              "kind" : "medication",
+              "label" : "Naproxen"
+            },
+            {
+              "id" : "x",
+              "kind" : "laterWord"
+            }
+          ],
+          "resolvedAt" : null,
+          "type" : "INFECTION",
+          "updatedAt" : "2026-12-18T08:00:00.000Z"
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "date" : "2026-12-22",
+        "feverC" : 38.399999999999999,
+        "functionalImpact" : null,
+        "loggedAt" : "2026-12-22T20:00:00Z",
+        "note" : null,
+        "symptoms" : [
+          {
+            "key" : "cough",
+            "severity" : 2
+          },
+          {
+            "key" : "fatigue"
+          }
+        ]
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/illness/episodes/episode-1/day-logs",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "date" : "2026-12-22",
+          "episodeId" : "episode-1",
+          "feverC" : 38.399999999999999,
+          "functionalImpact" : 2,
+          "id" : "log-1",
+          "note" : "Slept badly",
+          "symptoms" : [
+            {
+              "key" : "cough",
+              "severity" : 2
+            },
+            {
+              "key" : "fatigue",
+              "severity" : 0
+            }
+          ],
+          "updatedAt" : "2026-12-22T20:00:00.000Z"
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "date" : "2026-12-22",
+        "feverC" : 38.399999999999999,
+        "functionalImpact" : null,
+        "loggedAt" : "2026-12-22T20:00:00Z",
+        "note" : null,
+        "symptoms" : [
+          {
+            "key" : "cough",
+            "severity" : 2
+          },
+          {
+            "key" : "fatigue"
+          }
+        ]
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "00000000-0000-4000-8000-000000000001",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/illness/episodes/episode-1/day-logs",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "date" : "2026-12-22",
+          "episodeId" : "episode-1",
+          "feverC" : 38.399999999999999,
+          "functionalImpact" : 2,
+          "id" : "log-1",
+          "note" : "Slept badly",
+          "symptoms" : [
+            {
+              "key" : "cough",
+              "severity" : 2
+            },
+            {
+              "key" : "fatigue",
+              "severity" : 0
+            }
+          ],
+          "updatedAt" : "2026-12-22T20:00:00.000Z"
+        },
+        "error" : null
+      },
+      "status" : 200
+    }
+  ],
+  "flow" : "illness.write",
+  "moment" : "2026-12-24T02:33:23Z",
+  "said" : [
+    "episode-1|Cold|INFECTION|ACUTE|2026-12-18T08:00:00.000Z|-|Since the weekend|true|1",
+    "episode-1|Cold|INFECTION|ACUTE|2026-12-18T08:00:00.000Z|-|Since the weekend|true|1",
+    "episode-1|Cold|INFECTION|ACUTE|2026-12-18T08:00:00.000Z|-|Since the weekend|true|1",
+    "true",
+    "episode-1|Cold|INFECTION|ACUTE|2026-12-18T08:00:00.000Z|-|Since the weekend|true|1",
+    "log-1"
+  ]
+}

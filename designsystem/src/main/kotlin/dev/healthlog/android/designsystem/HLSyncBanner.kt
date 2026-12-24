@@ -2,8 +2,11 @@ package dev.healthlog.android.designsystem
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -27,7 +30,7 @@ fun HLSyncBanner(
     action: (() -> Unit)? = null,
     actionAccessibilityIdentifier: String? = null,
 ) = Row(
-    modifier.fillMaxWidth().hlMaterialBackground().padding(horizontal = HLSpace.xl, vertical = HLSpace.sm).semantics(mergeDescendants = true) {},
+    modifier.fillMaxWidth().hlMaterialBackground().windowInsetsPadding(WindowInsets.navigationBars).padding(horizontal = HLSpace.xl, vertical = HLSpace.sm).semantics(mergeDescendants = true) {},
     Arrangement.spacedBy(HLSpace.sm),
     Alignment.CenterVertically,
 ) {

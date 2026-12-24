@@ -73,6 +73,8 @@ class OverviewArea(
     val aiCapabilityGate: AICapabilityGate,
     /** Whether the person agreed on this phone that the provider of the account may write the briefing. What the server reports about AI does not answer that. */
     briefingConsent: () -> Boolean,
+    /** The coach had the server make a reminder to measure. */
+    reloadReminders: suspend () -> Unit,
 ) {
     val dashboardRepo = DashboardRepository(api)
     val dailyDigestRepo = DailyDigestRepository(api)
@@ -115,7 +117,7 @@ class OverviewArea(
     val coachConversationHistoryStore = CoachConversationHistoryStore(CoachConversationHistoryRepository(api))
     val coachFactsStore = CoachFactsStore(CoachFactsRepository(api))
     val coachNudgeStore = CoachNudgeStore(coachService)
-    val coachCadenceSuggestionsStore = CoachCadenceSuggestionsStore(CoachCadenceSuggestionsRepository(api), defaults = defaults)
+    val coachCadenceSuggestionsStore = CoachCadenceSuggestionsStore(CoachCadenceSuggestionsRepository(api), reloadReminders, defaults = defaults)
     val aiCoachSettingsStore = AICoachSettingsStore(AICoachSettingsRepository(api), defaults = defaults, moduleGate = moduleGate)
     val shareLinkStore = ShareLinkStore(ShareLinkRepository(api), capabilities = serverCapabilitiesRepo)
     val doctorReportStore = DoctorReportStore(doctorReport)

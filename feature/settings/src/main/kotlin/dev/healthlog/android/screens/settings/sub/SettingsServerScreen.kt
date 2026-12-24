@@ -49,6 +49,7 @@ import dev.healthlog.android.designsystem.LocalNavigationPath
 import dev.healthlog.android.designsystem.Sheet
 import dev.healthlog.android.designsystem.Text
 import dev.healthlog.android.designsystem.TextField
+import dev.healthlog.android.designsystem.font
 import dev.healthlog.android.designsystem.hlFieldPlate
 import dev.healthlog.android.designsystem.localizedString
 import dev.healthlog.android.screens.settings.SettingsRefresh
@@ -227,7 +228,7 @@ private fun ChangeServerSheet(container: AppContainer, onCommitted: () -> Unit) 
                         validationError = null
                         probeState = ProbeState.Idle
                     },
-                    Modifier.hlFieldPlate().focusRequester(urlFocused).testTag("settings.server.changeSheet.urlField"), Font.hlHeadline, HLText.primary,
+                    Modifier.hlFieldPlate().focusRequester(urlFocused).testTag("settings.server.changeSheet.urlField"), HLTextRole.objectName.font, HLText.primary,
                     keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.None, autoCorrectEnabled = false, keyboardType = KeyboardType.Uri),
                 )
             }
@@ -293,3 +294,6 @@ private fun probeState(outcome: ServerReachabilityProbe.Outcome): ProbeState = w
 // omitted: localSheetPresented, localURLString, t_no_server_configured_6009: a preview without a container
 // omitted: t_unknown_error_during_probe_315c, t_received_a_response_without_an_http_stat_06c7: OkHttp answers with a status or with a failure
 // omitted: hlSheetPresentation: a form is full height by itself
+// inlined: HLLayout.cardGap 0 of 1, HLLayout.cardInset 0 of 1, HLLayout.pageBottom 0 of 1: HLPage
+// inlined: HLSpace.md 0 of 2, HLRadius.sm 0 of 1: HLPage has the gap above, hlFieldPlate is the plate under the address
+// omitted: HLSpace.sm 5 of 6: around the one button at the end

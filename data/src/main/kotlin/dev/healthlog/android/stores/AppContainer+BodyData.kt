@@ -112,7 +112,7 @@ class BodyDataContainer internal constructor(
     )
     val userThresholdsStore = UserThresholdsStore(userThresholdsRepo)
     val customMetricsStore = CustomMetricsStore(repository = customMetricsRepo, undo = undoCoordinator)
-    val nutrientStore = NutrientStore(repository = nutrientReadRepo, moduleGate = moduleGate)
+    val nutrientStore = NutrientStore(repository = nutrientReadRepo, moduleGate = moduleGate, enableModule = { moduleGate.setEnabled(it, enabled = true) })
     val workoutsStore = WorkoutsStore(repo = workoutsRepo)
     val injectionSitePrefsStore = InjectionSitePrefsStore(injectionSitePrefsRepo)
     val measurementRemindersStore = MeasurementRemindersStore(measurementReminderRepo, swr = swr)

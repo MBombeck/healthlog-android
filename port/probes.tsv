@@ -1,12 +1,14 @@
 kind	capture	what	reason
 unwired	*	setRefreshHandler	the container passes the same function to the constructor, before the first request
-unwired	*	setAIRefusalHandler	its reader is the gate of the AI capabilities, which comes with the coach package
 unwired	*	setSharingRecoveryHandler	it tells the store of shared access, which comes with the sharing package
-unwired	*	MetricInsightsRepository.statusTextAvailable	reads the AI capabilities of the account, with the coach package; until then the server decides
-unwired	*	InsightsMetricServices.externalAIChosen	the choice of an AI provider lives in the settings of the assistant, which are not here yet
 unwired	*	ActiveMedicationsSection.onEdit	changing a plan opens the form with a medication in it, which comes with the medications package
 unwired	*	MedicationLoggingEmptyStateView.onLogManually	offered by the sheet of the due doses, which comes with the medications package
-unwired	*	HLSheetScaffold.onClose	a block of the design system; the first sheet with something to undo will pass it
+unwired	*	MoodAnalysisEngine.isCached	only the performance tests of iOS pass it as well; the app calculates and keeps the result beside it
+unwired	*	InsightsMetricServices.externalAIChosen	the constructor that takes the container passes it, in the same file
+unwired	*	CoachNudgeStore.postSeen	the constructor that takes the service of the coach passes it, in the same file
+unwired	*	AISourceChoicePicker.onRecover	the way out of a choice that cannot be made; the two pages here offer none that is closed, and the chooser of the coach comes with it
+unwired	*	HLSyncBanner.action	nobody passes it on iOS 1.7.3 either; the block is transferred whole
+unwired	*	LogDaySheet.onSaved	nobody passes it on iOS either; the page reads the store
 unasked	*	/api/onboarding/disclaimer	SignInFlowTest sends it; a flow beside iOS is still to be recorded
 unasked	*	/api/medications/{id}/side-effects	transferred without a recorded flow; its method, query and body are still to be compared
 unasked	*	/api/medications/{id}/side-effects/{id}	transferred without a recorded flow; its method, query and body are still to be compared

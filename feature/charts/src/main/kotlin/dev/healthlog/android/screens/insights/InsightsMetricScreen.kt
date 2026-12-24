@@ -37,7 +37,9 @@ import dev.healthlog.android.stores.ChartDetailStore
 import dev.healthlog.android.stores.InsightsStore
 import dev.healthlog.android.stores.InsightsTargetsStore
 import dev.healthlog.android.stores.SettingsStore
+import dev.healthlog.android.stores.aiOnlineIntentPending
 import dev.healthlog.android.stores.load
+import dev.healthlog.android.stores.remoteAIEnabled
 import dev.healthlog.android.util.HLError
 import dev.healthlog.android.util.HlFreshTask
 import dev.healthlog.android.util.LoadFreshness
@@ -55,10 +57,7 @@ class InsightsMetricServices(
     val coachReadRepo: CoachReadRepository,
     val bloodPressureTimeOfDayRepo: BloodPressureTimeOfDayRepository,
     val measurementsRepo: MeasurementsRepository,
-    /**
-     * Whether the person chose the assistant on the server. The settings for it
-     * are not there yet, and nobody has chosen until then: no assessment.
-     */
+    /** Whether the person chose the assistant on the server: agreed to it, or chose it and has still to agree. */
     val externalAIChosen: () -> Boolean = { false },
 ) {
     constructor(container: AppContainer) : this(
@@ -69,6 +68,7 @@ class InsightsMetricServices(
         chartContextRepo = container.chartContextRepo,
         coachReadRepo = container.coachReadRepo,
         bloodPressureTimeOfDayRepo = container.bloodPressureTimeOfDayRepo,
+        externalAIChosen = { container.remoteAIEnabled || container.aiOnlineIntentPending },
         measurementsRepo = container.measurementsRepo,
     )
 }

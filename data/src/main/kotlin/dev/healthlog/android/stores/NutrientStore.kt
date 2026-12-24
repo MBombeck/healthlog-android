@@ -39,7 +39,7 @@ class NutrientStore(
     private val repository: NutrientReadRepository,
     private val moduleGate: ModuleGate? = null,
     private val dailySync: NutrientDailySyncing? = null,
-    /** Switches the area on. `ModuleGate.setEnabled`, which comes with the settings. */
+    /** Switches the area on: `ModuleGate.setEnabled`. */
     private val enableModule: suspend (ModuleKey) -> Unit = {},
 ) : LogoutClearable {
     var rows: List<NutrientOverviewRowDTO> by mutableStateOf(emptyList())

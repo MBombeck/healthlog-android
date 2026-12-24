@@ -6,6 +6,7 @@ import androidx.compose.runtime.setValue
 import dev.healthlog.android.cache.CacheInvalidator
 import dev.healthlog.android.cache.SWRCache
 import dev.healthlog.android.cache.SWRCoordinator
+import dev.healthlog.android.models.AICapabilityKey
 import dev.healthlog.android.models.MetricKind
 import dev.healthlog.android.models.SetupFeature
 import dev.healthlog.android.repositories.AIProviderRepository
@@ -170,9 +171,10 @@ class AppContainer(
     val medicationTherapyLogRepo = MedicationTherapyLogRepository(api, outbox)
     val metricInsightsRepo = MetricInsightsRepository(
         api = api,
-        consentGate = { statusFamilyConsent() },
+        consentGate = { briefingConsent() },
         swr = swr,
-        serverResolvesConsent = { statusFamilyConsent() },
+        serverResolvesConsent = { serverResolvesAIConsent() },
+        statusTextAvailable = { showsStatusText() },
     )
     val bloodPressureTimeOfDayRepo = BloodPressureTimeOfDayRepository(api)
     val chartContextRepo = ChartContextRepository(api)
@@ -332,6 +334,7 @@ class AppContainer(
         moduleGate = moduleGate,
         aiCapabilityGate = aiCapabilityGate,
         briefingConsent = ::briefingConsent,
+        reloadReminders = { bodyData.measurementRemindersStore.load(force = true) },
     )
 
     val coachAboutMeStore = CoachAboutMeStore(overview.coachAboutMeRepo)
@@ -440,7 +443,12 @@ class AppContainer(
      * An older one leaves it to the app, which asks what was agreed to here.
      */
     private fun statusFamilyConsent(): Boolean =
-        moduleGate.reportsAICapabilities || briefingConsent()
+        serverResolvesAIConsent() || briefingConsent()
+
+    private fun serverResolvesAIConsent(): Boolean = aiCapabilityGate.reader.reportsCapabilities
+
+    /** While the account may not have it the server sends none, and what this phone kept of it is not shown either. */
+    private fun showsStatusText(): Boolean = aiCapabilityGate.reader.isAvailable(AICapabilityKey.statusText)
 
     /**
      * The sync gate of `makeInsightsConsentGates`, from `AppContainer+AIConsentGate.swift`:

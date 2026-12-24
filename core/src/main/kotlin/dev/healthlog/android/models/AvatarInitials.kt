@@ -8,7 +8,7 @@ val UserProfile.avatarInitials: String
     get() = makeInitials(from = displayName, username = username)
 
 /** The name of the profile, else the one the sign-in knew. */
-fun UserProfile.Companion.initials(profile: UserProfile?, user: User?): String = makeInitials(
+fun profileInitials(profile: UserProfile?, user: User?): String = makeInitials(
     from = profile?.displayName?.trimmedNonEmpty ?: user?.displayName?.trimmedNonEmpty,
     username = profile?.username?.trimmedNonEmpty ?: user?.username?.trimmedNonEmpty,
 )

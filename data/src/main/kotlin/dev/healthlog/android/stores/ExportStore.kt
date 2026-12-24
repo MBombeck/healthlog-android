@@ -43,7 +43,7 @@ class ExportStore(private val api: APIClientProtocol, private val directory: Fil
         val defaultDirectory: File
             get() = File(System.getProperty("java.io.tmpdir") ?: ".", "exports")
 
-        internal fun dayStamp(): String = LocalDate.ofInstant(HLClock.now(), ZoneOffset.UTC).toString()
+        internal fun dayStamp(): String = HLClock.now().atZone(ZoneOffset.UTC).toLocalDate().toString()
 
         /** The system clears the cache when it wants to. A sign-out does not wait for it. */
         fun removeFiles(directory: File = defaultDirectory) {

@@ -1,0 +1,61 @@
+package dev.healthlog.android.designsystem
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.calculateEndPadding
+import androidx.compose.foundation.layout.calculateStartPadding
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.dp
+
+/**
+ * `List { Section { ForEach } }` for hundreds of rows: one section like the one
+ * of a [HLForm], but a row is only made when it comes into view. [above] is the
+ * search field, which scrolls with the rows.
+ */
+@Composable
+fun <Item : Any> HLFormList(items: List<Item>, key: (Item) -> Any, modifier: Modifier = Modifier, above: (@Composable () -> Unit)? = null, row: @Composable (Item) -> Unit) {
+    val safeArea = LocalSafeAreaInsets.current
+    val page = HLPage.insets
+    val direction = LocalLayoutDirection.current
+    Box(modifier.fillMaxSize().hlGlassSource().hlScreenBackground()) {
+        CompositionLocalProvider(LocalHLGlassState provides null) {
+            LazyColumn(
+                Modifier.imePadding().fillMaxSize().scrollDismissesKeyboard(),
+                contentPadding = PaddingValues(
+                    start = page.calculateStartPadding(direction), top = safeArea.calculateTopPadding() + page.calculateTopPadding(),
+                    end = page.calculateEndPadding(direction), bottom = safeArea.calculateBottomPadding() + page.calculateBottomPadding(),
+                ),
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                if (above != null) item(key = "above") { Box(Modifier.widthIn(max = HLLayout.readableWidth).padding(bottom = HLLayout.cardGap)) { above() } }
+                itemsIndexed(items, key = { _, item -> key(item) }) { index, item ->
+                    val top = if (index == 0) HLFormRowMetrics.sectionRadius else 0.dp
+                    val bottom = if (index == items.lastIndex) HLFormRowMetrics.sectionRadius else 0.dp
+                    Box(
+                        Modifier
+                            .widthIn(max = HLLayout.readableWidth)
+                            .fillMaxWidth()
+                            .background(HLSurface.secondary, RoundedCornerShape(topStart = top, topEnd = top, bottomStart = bottom, bottomEnd = bottom))
+                            .heightIn(min = HLLayout.rowPitch)
+                            .padding(HLFormRowMetrics.insets),
+                        Alignment.CenterStart,
+                    ) { row(item) }
+                }
+            }
+        }
+    }
+}

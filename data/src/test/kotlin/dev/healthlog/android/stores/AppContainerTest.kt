@@ -353,7 +353,7 @@ class AppContainerTest {
         environment = AppEnvironment(baseURL = null, bundleID = "dev.healthlog.app", appVersion = "1.7.0", buildNumber = "1"),
         keychain = keychain,
         defaults = defaults,
-        networkPathMonitor = { onUpdate -> onUpdate(true) },
+        networkPathMonitor = { onUpdate -> onUpdate(NetworkPath(true)) },
         openOutboxStore = { rows },
         openCache = { shelf },
         webAuthenticationDriver = null,

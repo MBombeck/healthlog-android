@@ -133,13 +133,22 @@ private object Tracking {
         Font.Weight.semibold to listOf(20 to 0.0134f, 22 to 0.0079f, 28 to 0.0070f, 34 to 0.0046f, 44 to 0.0017f),
         Font.Weight.bold to listOf(20 to 0.0175f, 22 to 0.0127f, 28 to 0.0128f, 34 to 0.0104f, 44 to 0.0075f),
     )
+
+    /** What digits of one width need on top, from the values and dates of `port/vectors/texts.swift`: a heavy one is not as wide here. Nothing is measured from 20 on. */
+    private val fixed = mapOf(
+        Font.Weight.regular to listOf(13 to 0f, 15 to -0.006f, 17 to -0.009f),
+        Font.Weight.medium to listOf(13 to 0.0065f, 15 to 0f, 17 to -0.005f),
+        Font.Weight.semibold to listOf(13 to 0.007f, 15 to 0.004f, 17 to 0f),
+        Font.Weight.bold to listOf(13 to 0.012f, 15 to 0.009f, 17 to 0.005f),
+    )
     private val rounded = listOf(11 to 0.0800f, 13 to 0.0683f, 15 to 0.0585f, 17 to 0.0512f, 19 to 0.0483f)
     private val roundedDisplay = listOf(20 to 0.0587f, 22 to 0.0562f, 28 to 0.0533f, 34 to 0.0519f, 44 to 0.0489f)
     private val roundedFixed = listOf(11 to 0.0289f, 13 to 0.0172f, 15 to 0.0074f, 17 to 0.0001f, 19 to -0.0028f)
     private val roundedFixedDisplay = listOf(20 to 0.0087f, 22 to 0.0062f, 28 to 0.0033f, 34 to 0.0019f, 44 to -0.0011f)
 
     fun of(design: Font.Design, weight: Font.Weight, size: Float, fixedDigits: Boolean): Float = when (design) {
-        Font.Design.standard -> at(size, (if (size < DISPLAY_SIZE) text else display).getValue(weight))
+        Font.Design.standard ->
+            at(size, (if (size < DISPLAY_SIZE) text else display).getValue(weight)) + if (fixedDigits && size < DISPLAY_SIZE) at(size, fixed.getValue(weight)) else 0f
         Font.Design.rounded -> at(size, if (fixedDigits) (if (size < DISPLAY_SIZE) roundedFixed else roundedFixedDisplay) else if (size < DISPLAY_SIZE) rounded else roundedDisplay)
         Font.Design.monospaced -> 0f
     }

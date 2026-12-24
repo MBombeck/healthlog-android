@@ -20,12 +20,15 @@ import androidx.test.core.app.ApplicationProvider
 import dev.healthlog.android.cache.SWRCache
 import dev.healthlog.android.designsystem.HLColor
 import dev.healthlog.android.designsystem.HLPage
+import dev.healthlog.android.designsystem.localizedString
 import dev.healthlog.android.models.SetupAnswer
 import dev.healthlog.android.models.SetupLedger
 import dev.healthlog.android.models.SetupState
 import dev.healthlog.android.repositories.OutboxStore
 import dev.healthlog.android.repositories.PlainOutboxPayloads
 import dev.healthlog.android.repositories.SetupTransport
+import dev.healthlog.android.screens.settings.WebArea
+import dev.healthlog.android.screens.settings.WebAreaScreen
 import dev.healthlog.android.services.InMemoryKeychain
 import dev.healthlog.android.services.KeychainKey
 import dev.healthlog.android.stores.AppContainer
@@ -212,8 +215,8 @@ class SetupCapture(variant: CaptureVariant) : ScreenCapture(variant) {
     @Test
     fun baselineProfileInvalid() {
         val screen = capture("onboarding-profil-fehler", before = {
-            onNodeWithTag("onboarding.baselineProfile.hasDateOfBirth").performClick()
-            onNodeWithTag("onboarding.baselineProfile.height").performTextInput("17")
+            onNodeWithTag("onboarding.baselineProfile.hasDateOfBirth").performScrollTo().performClick()
+            onNodeWithTag("onboarding.baselineProfile.height").performScrollTo().performTextInput("17")
             onNodeWithTag("onboarding.baselineProfile.continue").performClick()
         }) { Step { BaselineProfileStep(remember { container() }, onNext = {}, onSkip = {}) } }
         assertTrue(screen.elements.any { it.id == "onboarding.baselineProfile.invalidHeight" })
@@ -287,24 +290,36 @@ class SetupCapture(variant: CaptureVariant) : ScreenCapture(variant) {
 
     // MARK: - The card
 
-    private val rows = SetupTaskPresentation.rows(
-        listOf(
-            SetupState.TaskRow("resume", SetupState.TaskStatus.todo),
-            SetupState.TaskRow("medication", SetupState.TaskStatus.done),
-            SetupState.TaskRow("second-factor", SetupState.TaskStatus.warning, deadlineDate = "2026-12-01"),
-            SetupState.TaskRow("about-you", SetupState.TaskStatus.todo),
-            SetupState.TaskRow("reading", SetupState.TaskStatus.todo),
-            SetupState.TaskRow("source", SetupState.TaskStatus.todo),
-            SetupState.TaskRow("second-channel", SetupState.TaskStatus.todo),
-            SetupState.TaskRow("coach", SetupState.TaskStatus.declined, value = "off"),
-        ),
-        resumesNatively = true,
-    )
+    // Late: the words are those of the variant, and that is set up after the test is made.
+    private val rows by lazy {
+        SetupTaskPresentation.rows(
+            listOf(
+                SetupState.TaskRow("resume", SetupState.TaskStatus.todo),
+                SetupState.TaskRow("medication", SetupState.TaskStatus.done),
+                SetupState.TaskRow("second-factor", SetupState.TaskStatus.warning, deadlineDate = "2026-12-01"),
+                SetupState.TaskRow("about-you", SetupState.TaskStatus.todo),
+                SetupState.TaskRow("reading", SetupState.TaskStatus.todo),
+                SetupState.TaskRow("source", SetupState.TaskStatus.todo),
+                SetupState.TaskRow("second-channel", SetupState.TaskStatus.todo),
+                SetupState.TaskRow("coach", SetupState.TaskStatus.declined, value = "off"),
+            ),
+            resumesNatively = true,
+        )
+    }
 
     @Test
     fun card() {
         val screen = capture("setup-card") { HLPage { SetupCard(rows, onOpen = {}, onHide = {}) } }
         assertTrue(screen.elements.any { it.id == "setup.card" })
+    }
+
+    /** Where it stands until the start page is here. What the card leaves no room for has to scroll, not shrink. */
+    @Test
+    fun cardOnTheStartPage() {
+        val screen = capture("setup-card-start", before = { onNodeWithTag("webArea.open").performScrollTo() }) {
+            WebAreaScreen(localizedString("Home"), "house", WebArea.home, remember { container() }.configuredServer, cards = { SetupCard(rows, onOpen = {}, onHide = {}) })
+        }
+        assertTrue(screen.elements.single { it.id == "webArea.open" }.frame.height >= 44)
     }
 
     @Test

@@ -104,3 +104,5 @@ object AchievementPoints {
         "sleep-log-7" to 50,
     )
 }
+
+// inlined: knownIDs: the keys of the table

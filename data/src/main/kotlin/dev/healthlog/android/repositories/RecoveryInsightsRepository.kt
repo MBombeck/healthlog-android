@@ -44,3 +44,7 @@ class RecoveryInsightsRepository(private val api: APIClientProtocol, private val
         )
     }
 }
+
+
+
+// omitted: RecoverySummariesEnvelope, count, hrvShowsRMSSD, mean, unreportedReason, /api/analytics: iOS 1.7.3 reads /api/measurements/availability instead

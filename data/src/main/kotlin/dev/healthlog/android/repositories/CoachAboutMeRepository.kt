@@ -65,10 +65,10 @@ class CoachAboutMeRepository(private val api: APIClientProtocol, private val out
         sendDismiss(write, IdempotencyKey(raw = idempotencyKey))
 
     private suspend fun sendAdopt(write: CoachAboutMeAdoptWrite, key: IdempotencyKey): CoachAboutMeAdoptResult =
-        api.send(APIRequest.post<CoachAboutMeAdoptResult, CoachAboutMeAdoptWrite>("$path/adopt", body = write, idempotencyKey = key))
+        api.send(APIRequest.post<CoachAboutMeAdoptResult, CoachAboutMeAdoptWrite>("/api/coach/about-me/adopt", body = write, idempotencyKey = key))
 
     private suspend fun sendDismiss(write: CoachAboutMeDismissWrite, key: IdempotencyKey): CoachAboutMeQuestionsResult = api.send(
-        APIRequest.deleteWithBody<CoachAboutMeQuestionsResult, CoachAboutMeDismissWrite>("$path/questions", body = write, idempotencyKey = key),
+        APIRequest.deleteWithBody<CoachAboutMeQuestionsResult, CoachAboutMeDismissWrite>("/api/coach/about-me/questions", body = write, idempotencyKey = key),
     )
 
     private suspend fun <Result> writeAhead(kind: OutboxKind, payload: ByteArray, key: IdempotencyKey, send: suspend () -> Result): Result {

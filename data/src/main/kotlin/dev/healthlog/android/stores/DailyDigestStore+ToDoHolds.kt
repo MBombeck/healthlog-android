@@ -9,3 +9,7 @@ fun DailyDigestStore.activeToDoHolds(): Map<String, Instant> {
     val current = now()
     return toDoHolds.filterValues { it > current }
 }
+
+
+
+// inlined: readHolds: DailyDigestStore

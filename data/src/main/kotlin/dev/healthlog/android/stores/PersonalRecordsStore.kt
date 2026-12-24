@@ -173,3 +173,7 @@ data class PersonalRecordsSparklineSnapshot(val values: List<Double>, val peakIn
 interface PersonalRecordsSparklineProvider {
     suspend fun sparkline(`for`: MetricKind, endingAt: Instant): PersonalRecordsSparklineSnapshot
 }
+
+
+
+// omitted: previousValuesByType: iOS 1.7.3 has previousValuesByRecord in its place

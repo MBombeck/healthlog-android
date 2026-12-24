@@ -289,7 +289,7 @@ class BodyDataReplayTest : ReplayTest() {
         val thresholds = UserThresholdsRepository(w.api, w.outbox)
         val bands = thresholds.fetch()
         for ((name, band) in bands.effective.toSortedMap()) say(name, band.min, band.max)
-        say(bands.defaults["WEIGHT"]?.max ?: -1.0, bands.overrides.size)
+        say(bands.defaults["WEIGHT"]?.max ?: -1, bands.overrides.size)
         say(thresholds.update(mapOf("PULSE" to ThresholdRange(min = 50.0, max = 85.0))).overrides.size)
         thresholds.reset(ThresholdMetric.pulse)
     }

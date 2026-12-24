@@ -438,8 +438,8 @@ HealthLogTests/Stores/DashboardStoreUniversalSparklineTests.swift	HealthLog/Mode
 HealthLogTests/Stores/DashboardSummaryDayAnchorTests.swift	HealthLog/Models/Dashboard.swift	5	open
 HealthLogTests/Stores/DeviceLocalSetupRoutingTests.swift	HealthLog/Services/AuthService+DeviceRow.swift	8	open
 HealthLogTests/Stores/DisclaimerAckStoreTests.swift	HealthLog/Stores/DisclaimerAckStore.swift	12	open
-HealthLogTests/Stores/DocumentChatStoreTests.swift	HealthLog/Stores/DocumentChatStore.swift	6	open
-HealthLogTests/Stores/DocumentsStoreRaceTests.swift	HealthLog/Stores/DocumentsStore.swift	6	open
+HealthLogTests/Stores/DocumentChatStoreTests.swift	HealthLog/Stores/DocumentChatStore.swift	6	transferred
+HealthLogTests/Stores/DocumentsStoreRaceTests.swift	HealthLog/Stores/DocumentsStore.swift	6	transferred
 HealthLogTests/Stores/DocumentsStoreTests.swift	HealthLog/Stores/DocumentsStore.swift	7	open
 HealthLogTests/Stores/ForegroundRefreshThrottleTests.swift	HealthLog/Stores/ForegroundRefreshThrottle.swift	5	open
 HealthLogTests/Stores/HealthScoreConfigStoreTests.swift	HealthLog/Models/HealthScoreConfig.swift	11	open

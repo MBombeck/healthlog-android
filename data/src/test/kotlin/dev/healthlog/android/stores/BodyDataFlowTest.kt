@@ -20,7 +20,6 @@ import dev.healthlog.android.repositories.OutboxPayloadCiphering.CipherError
 import dev.healthlog.android.repositories.OutboxReplayService
 import dev.healthlog.android.repositories.PlainOutboxPayloads
 import dev.healthlog.android.repositories.UserThresholdsRepository
-import dev.healthlog.android.repositories.WorkoutsRepository
 import dev.healthlog.android.repositories.runOnce
 import dev.healthlog.android.screens.glp1.GLP1LocalRepository
 import dev.healthlog.android.screens.glp1.GLP1LocalStore
@@ -207,26 +206,6 @@ class BodyDataFlowTest : StoreTest() {
     private class Refusing(private val error: CipherError) : OutboxPayloadCiphering {
         override fun encrypt(plaintext: ByteString): ByteString = plaintext
         override fun decrypt(ciphertext: ByteString): ByteString = throw error
-    }
-
-    // MARK: - Workouts
-
-    @Test
-    fun `the list goes on page by page and forgets what was deleted meanwhile`() = onMain {
-        var all = (1..5).map { """{"id":"w$it","startedAt":"2026-12-${20 - it}T07:00:00Z","source":"APPLE_HEALTH"}""" }
-        server.answer = { request ->
-            val offset = checkNotNull(request.url.queryParameter("offset")).toInt()
-            val rows = all.drop(offset).take(2).joinToString(",")
-            Answer.data("""{"workouts":[$rows],"meta":{"total":${all.size},"limit":2,"offset":$offset,"droppedDuplicates":0}}""")
-        }
-        val store = WorkoutsStore(WorkoutsRepository(world.api, cacheTTL = 0.0))
-        store.load(limit = 2)
-        store.loadNextPage()
-        assertEquals(listOf("w1", "w2", "w3", "w4"), store.workouts.map { it.id })
-        all = all.filterNot { "\"w1\"" in it }
-        while (store.hasMorePages) store.loadNextPage()
-        assertEquals(listOf("w2", "w3", "w4", "w5"), store.workouts.map { it.id })
-        assertNull(store.loadMoreError)
     }
 
     // MARK: - Documents

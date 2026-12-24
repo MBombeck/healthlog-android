@@ -19,11 +19,14 @@ import org.junit.Test
 
 /** The list of workouts goes on to its end, in the order of the server, also while the server's list changes. */
 class WorkoutsStorePagingTests : StoreTest() {
-    private data class Row(val id: String, val sport: String)
+    private data class Row(val id: String, val sport: String, val startedAt: Instant)
 
     private data class Asked(val offset: Int, val limit: Int, val sportType: String?)
 
-    private val rows = (0 until 730).mapTo(mutableListOf()) { Row(id = "w%04d".format(it), sport = if (it % 3 == 0) "running" else "walking") }
+    /** The newest first, one a day. */
+    private val rows = (0L until 730L).mapTo(mutableListOf()) {
+        Row(id = "w%04d".format(it), sport = if (it % 3 == 0L) "running" else "walking", startedAt = newest.minusSeconds(it * 86_400))
+    }
     private val asked = CopyOnWriteArrayList<Asked>()
     private val offsets: List<Int>
         get() = asked.map { it.offset }
@@ -35,12 +38,16 @@ class WorkoutsStorePagingTests : StoreTest() {
     private var answersEmpty = false
 
     @Volatile
-    private var held: Int? = null
+    private var heldBack: Int? = null
     private val reached = CountDownLatch(1)
     private val released = CountDownLatch(1)
-    private var now: Instant = Instant.ofEpochSecond(1_790_000_000)
+    private var now: Instant = newest
 
-    private fun ids(sport: String? = null): List<String> = synchronized(rows) { rows.filter { sport == null || it.sport == sport }.map { it.id } }
+    private fun held(sport: String?): List<Row> = synchronized(rows) { rows.filter { sport == null || it.sport == sport } }
+
+    private fun ids(sport: String? = null): List<String> = held(sport).map { it.id }
+
+    private fun addNewest() = change { add(0, Row("w-new", "walking", startedAt = newest.plusSeconds(3600))) }
 
     private fun change(body: MutableList<Row>.() -> Unit) = synchronized(rows) { rows.body() }
 
@@ -51,15 +58,15 @@ class WorkoutsStorePagingTests : StoreTest() {
             sportType = request.url.queryParameter("sportType"),
         )
         asked += entry
-        if (held == entry.offset) {
-            held = null
+        if (heldBack == entry.offset) {
+            heldBack = null
             reached.countDown()
             released.await(20, TimeUnit.SECONDS)
         }
         if (failing == entry.offset) return Answer(400, """{"data":null,"error":"bad request"}""")
-        val all = ids(entry.sportType)
+        val all = held(entry.sportType)
         val page = if (answersEmpty) emptyList() else all.drop(entry.offset).take(entry.limit)
-        val workouts = page.joinToString(",") { """{"id":"$it","startedAt":"2026-09-21T13:46:40Z","endedAt":null,"source":"APPLE_HEALTH"}""" }
+        val workouts = page.joinToString(",") { """{"id":"${it.id}","startedAt":"${it.startedAt}","endedAt":null,"source":"APPLE_HEALTH"}""" }
         return Answer.data(
             """{"workouts":[$workouts],"meta":{"total":${all.size},"limit":${entry.limit},"offset":${entry.offset},"droppedDuplicates":0}}""",
         )
@@ -142,7 +149,7 @@ class WorkoutsStorePagingTests : StoreTest() {
         store.refresh()
         store.loadNextPage()
         assertEquals("inside the minute both are the kept ones", listOf(0, 50), offsets)
-        change { add(0, Row("w-new", "walking")) }
+        addNewest()
         now = now.plusSeconds(31)
         store.refresh()
         store.loadNextPage()
@@ -173,7 +180,7 @@ class WorkoutsStorePagingTests : StoreTest() {
     fun `a workout that is added meanwhile stands there once in the end`() = onMain {
         val store = store()
         store.load()
-        change { add(0, Row("w-new", "walking")) }
+        addNewest()
         assertEquals(15, store.loadToTheEnd())
         assertEquals(731, store.meta?.total)
         assertEquals(ids(), store.workouts.map { it.id })
@@ -223,7 +230,7 @@ class WorkoutsStorePagingTests : StoreTest() {
     fun `a page that comes after a new list is thrown away`() = onMain {
         val store = store()
         store.load()
-        held = 50
+        heldBack = 50
         val pending = launch { store.loadNextPage() }
         withContext(Dispatchers.IO) { assertTrue(reached.await(20, TimeUnit.SECONDS)) }
         assertTrue(store.isLoadingMore)
@@ -243,7 +250,7 @@ class WorkoutsStorePagingTests : StoreTest() {
         repeat(3) { store.loadNextPage() }
         store.revalidateIfStale()
         assertEquals(listOf(0, 50, 100, 150), offsets)
-        change { add(0, Row("w-new", "walking")) }
+        addNewest()
         now = now.plusSeconds(61)
         store.revalidateIfStale()
         assertEquals(ids().take(201), store.workouts.map { it.id })
@@ -272,7 +279,7 @@ class WorkoutsStorePagingTests : StoreTest() {
         val store = store()
         store.load()
         repeat(3) { store.loadNextPage() }
-        change { addAll(120, (1..5).map { Row("w-old-$it", "walking") }) }
+        change { addAll(120, (1L..5L).map { Row("w-old-$it", "walking", startedAt = this[119].startedAt.minusSeconds(it * 60)) }) }
         now = now.plusSeconds(61)
         store.revalidateIfStale()
         assertEquals("no row goes", 200, store.workouts.size)
@@ -295,5 +302,9 @@ class WorkoutsStorePagingTests : StoreTest() {
         assertEquals(0, store.currentOffset)
         assertNull(store.currentSportType)
         assertFalse(store.hasMorePages)
+    }
+
+    private companion object {
+        val newest: Instant = Instant.ofEpochSecond(1_790_000_000)
     }
 }

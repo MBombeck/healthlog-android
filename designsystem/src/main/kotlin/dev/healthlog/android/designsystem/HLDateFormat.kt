@@ -55,9 +55,9 @@ enum class HLDateFormat(override val rawValue: String) : RawRepresentable {
     fun formatDate(date: Instant, style: Style = Style.abbreviated, timeZone: ZoneId = HLClock.zone()): String =
         LocaleFormats.current.date(date, style.skeleton, locale(style), timeZone)
 
-    /** Korean has no locale of its own for the other orders: a month in words stays Korean, only the numbers turn. */
+    /** Korean and Chinese have no locale of their own for the other orders: a month in words stays as it is, only the numbers turn. */
     internal fun locale(style: Style): Locale =
-        if (this == auto || style == Style.numeric || AppLanguage.current != AppLanguage.ko) formattingLocale else AppLanguage.current.formattingLocale
+        if (this == auto || style == Style.numeric || !AppLanguage.current.spellsDateYearFirst) formattingLocale else AppLanguage.current.formattingLocale
 
     fun formatDateTime(date: Instant, style: Style = Style.abbreviated, timeFormat: HLTimeFormat = HLTimeFormat.auto): String =
         LocaleFormats.current.date(date, style.skeleton + timeFormat.skeleton, dateTimeLocale(locale(style), timeFormat), HLClock.zone())

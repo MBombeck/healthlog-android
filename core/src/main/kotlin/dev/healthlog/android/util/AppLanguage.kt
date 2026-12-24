@@ -9,21 +9,28 @@ enum class AppLanguage(override val rawValue: String) : RawRepresentable {
     nl("nl"),
     ko("ko"),
     es("es"),
+    ru("ru"),
+
+    /** Simplified Chinese. The raw value names the texts, the server calls it `zh-CN`; see [serverCode]. */
+    zhHans("zh-Hans"),
     ;
 
     /** For formatting in this language, without a region. */
     val locale: Locale
         get() = Locale.forLanguageTag(rawValue)
 
-    /** The `locale` for an endpoint that takes every interface language. */
+    /** The `locale` for an endpoint that takes every interface language. It answers a tag it does not know with a 422. */
     val serverCode: String
-        get() = rawValue
+        get() = when (this) {
+            de, en, nl, ko, es, ru -> rawValue
+            zhHans -> "zh-CN"
+        }
 
-    /** The `Accept-Language` of every request. */
+    /** The `Accept-Language` of every request. The server reads `zh-Hans` there itself. */
     val acceptLanguageHeader: String
         get() = rawValue
 
-    /** `nl-BE`, `de-AT`; the language alone without a region. */
+    /** `nl-BE`, `de-AT`, `zh-Hans-CN`; the language alone without a region. */
     val regionTag: String
         get() = regionTag(region = deviceRegion)
 
@@ -34,7 +41,8 @@ enum class AppLanguage(override val rawValue: String) : RawRepresentable {
         get() = formattingLocale(region = deviceRegion)
 
     internal fun formattingLocale(region: String?): Locale {
-        if (!region.isNullOrEmpty()) {
+        // iOS knows no pair of `zh-Hans` and a region, so Chinese always formats at home.
+        if (!region.isNullOrEmpty() && this != zhHans) {
             val paired = Locale.forLanguageTag("$rawValue-${region.uppercase()}")
             if (paired in Locale.getAvailableLocales()) return paired
         }
@@ -48,9 +56,11 @@ enum class AppLanguage(override val rawValue: String) : RawRepresentable {
             nl -> "nl_NL"
             ko -> "ko_KR"
             es -> "es_ES"
+            ru -> "ru_RU"
+            zhHans -> "zh_CN"
         }
 
-    /** A locale in this language that writes day, month, year in this order. No Korean one does. */
+    /** A locale in this language that writes day, month, year in this order. No Korean and no Chinese one does. */
     val dayMonthYearLocale: Locale
         get() = when (this) {
             de -> Locale.forLanguageTag("de-DE")
@@ -58,13 +68,23 @@ enum class AppLanguage(override val rawValue: String) : RawRepresentable {
             nl -> Locale.forLanguageTag("nl-NL")
             ko -> Locale.forLanguageTag("en-GB")
             es -> Locale.forLanguageTag("es-ES")
+            ru -> Locale.forLanguageTag("ru-RU")
+            zhHans -> Locale.forLanguageTag("en-GB")
         }
 
-    /** A short day without a year: German writes the month as a number, the others name it. */
+    /** Whether a date is written year first, whatever order the person picked. */
+    val spellsDateYearFirst: Boolean
+        get() = when (this) {
+            ko, zhHans -> true
+            de, en, nl, es, ru -> false
+        }
+
+    /** A short day without a year: German writes the month as a number, the others name it, Chinese in front of the day. */
     val shortDayMonthTemplate: String
         get() = when (this) {
             de -> "dM"
-            en, nl, ko, es -> "dMMM"
+            en, nl, ko, es, ru -> "dMMM"
+            zhHans -> "MMMd"
         }
 
     companion object {
@@ -73,10 +93,30 @@ enum class AppLanguage(override val rawValue: String) : RawRepresentable {
         internal var pinned: AppLanguage? = null
 
         val current: AppLanguage
-            get() = pinned ?: resolve(Locale.getDefault())
+            get() = pinned ?: resolve(Locale.getDefault().toLanguageTag())
 
-        /** By the first part of the tag ("nl-BE", "de_AT"). Anything else reads English. */
+        /** By the tag ("nl-BE", "de_AT", "zh-Hans-CN"). Anything else reads English. */
         fun resolve(identifier: String?): AppLanguage = chosen(preferredLanguage = identifier) ?: en
+
+        /** "zh_Hans_CN" is `[zh, hans, cn]`. */
+        internal fun subtags(of: String): List<String> = of.lowercase().split('-', '_').filter { it.isNotEmpty() }
+
+        /** The first part decides, except for Chinese: "zh" alone names no language of the app. */
+        internal fun match(subtags: List<String>): AppLanguage? {
+            val primary = subtags.firstOrNull() ?: return null
+            return entries.fromRawValue(primary) ?: chinese(subtags)
+        }
+
+        /** Only Simplified is shipped. A reader of Traditional keeps English instead of a script nobody asked for. */
+        internal fun chinese(subtags: List<String>): AppLanguage? {
+            if (subtags.firstOrNull() != "zh") return null
+            val rest = subtags.drop(1)
+            if ("hans" in rest) return zhHans
+            if ("hant" in rest) return null
+            if (rest.any { it == "tw" || it == "hk" || it == "mo" }) return null
+            // A bare `zh`, the mainland, Singapore, or a region without texts of its own. The server reads them the same way.
+            return zhHans
+        }
 
         fun resolve(locale: Locale): AppLanguage = resolve(locale.language)
 
@@ -84,8 +124,7 @@ enum class AppLanguage(override val rawValue: String) : RawRepresentable {
         val deviceChoice: AppLanguage?
             get() = chosen(preferredLanguage = Locale.getDefault().toLanguageTag())
 
-        fun chosen(preferredLanguage: String?): AppLanguage? =
-            entries.fromRawValue(preferredLanguage?.lowercase()?.split('-', '_')?.firstOrNull { it.isNotEmpty() })
+        fun chosen(preferredLanguage: String?): AppLanguage? = preferredLanguage?.let { match(subtags(of = it)) }
 
         /** A fact of the device: the interface language never implies a country. */
         internal val deviceRegion: String?

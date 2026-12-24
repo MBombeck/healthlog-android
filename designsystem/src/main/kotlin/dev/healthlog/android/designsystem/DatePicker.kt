@@ -293,7 +293,7 @@ private fun MonthWheels(month: YearMonth, first: YearMonth, last: YearMonth, loc
     val monthWheel = @Composable { Wheel(months, month.monthValue - 1, 140.dp) { onChange(month.withMonth(it + 1).coerceIn(first, last)) } }
     val yearWheel = @Composable { Wheel(years, month.year - first.year, 100.dp) { onChange(month.withYear(first.year + it).coerceIn(first, last)) } }
     Wheels(Modifier.fillMaxWidth()) {
-        if (locale.language == "ko") {
+        if (locale.language == "ko" || locale.language == "zh") {
             yearWheel()
             monthWheel()
         } else {

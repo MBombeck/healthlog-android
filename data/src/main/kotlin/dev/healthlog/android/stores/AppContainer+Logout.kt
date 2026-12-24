@@ -34,7 +34,7 @@ val AppContainer.logoutClearables: List<LogoutClearable>
     get() = listOf(
         medicationsStore, medicationVisibilityStore, insightsTargetsStore, insightsStore, settingsStore, moduleGate, undoCoordinator,
         disclaimerAckStore, onboardingTourStore, mfaEnrollmentGateStore, syncStateStore, alreadyTakenNotice,
-    )
+    ) + overview.logoutClearables
 
 /** The one wipe, whatever the reason. */
 suspend fun AppContainer.performFullLocalLogout(reason: LogoutReason) {
@@ -43,6 +43,7 @@ suspend fun AppContainer.performFullLocalLogout(reason: LogoutReason) {
     // Before the stores: a store that is asked again would paint the stored rows.
     swr.invalidateAll()
     insightsTargetsRepo.invalidateCache()
+    overview.invalidateCaches()
     api.purgeCachedResponses()
     if (reason.clearsOutbox) {
         outbox.clearAll()

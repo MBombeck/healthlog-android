@@ -39,6 +39,9 @@ class ModuleGate(
     var reportsAICapabilities by mutableStateOf(false)
         private set
 
+    /** Filled by the same read. */
+    var aiCapabilityGate: AICapabilityGate? = null
+
     /** Told of every change, with the state before and after. */
     fun observeModules(observer: (Map<String, Boolean>?, Map<String, Boolean>?) -> Unit) {
         modulesObservers += observer
@@ -85,6 +88,7 @@ class ModuleGate(
         serverFeatures = resolved.features
         featureMirror.store(resolved.features)
         reportsAICapabilities = resolved.reportsAICapabilities
+        aiCapabilityGate?.apply(resolved.ai)
         MedicationSnooze.record(serverMinutes = resolved.medicationSnoozeMinutes)
     }
 

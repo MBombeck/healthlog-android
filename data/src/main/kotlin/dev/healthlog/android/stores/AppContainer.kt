@@ -181,6 +181,18 @@ class AppContainer(
     val onboardingTourStore = OnboardingTourStore(onboardingTourRepo, defaults = defaults)
     val mfaEnrollmentGateStore = MfaEnrollmentGateStore(mfaEnrollmentRepo, hold = MfaEnrollmentHoldControl.live(api), defaults = defaults)
 
+    /** The start page, Insights, the coach, the reports and the records. */
+    val overview = OverviewArea(
+        api = api,
+        swr = swr,
+        outbox = outbox,
+        keychain = keychain,
+        defaults = defaults,
+        measurementsRepo = measurementsRepo,
+        ownerIDProvider = ownerIDProvider,
+        aiConsent = ::statusFamilyConsent,
+    )
+
     /** For what runs as long as the app and draws nothing. */
     internal val background = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     private var replayLoopTask: Job? = null
@@ -191,6 +203,11 @@ class AppContainer(
         medicationsStore.derivedIntakeSynthesisEnabledProvider = { medicationSlotGate.synthesisEnabled }
         medicationsStore.profileTimeZoneProvider = { profileTimeZoneBox.current }
         settingsStore.onProfileTimeZoneChange = profileTimeZoneBox::update
+        moduleGate.aiCapabilityGate = overview.aiCapabilityGate
+        outboxReplay.insightsLayoutRepo = overview.insightsLayoutRepo
+        outboxReplay.coachAboutMeRepo = overview.coachAboutMeRepo
+        // A refusal of the server closes what it names in the same moment.
+        background.launch { api.setAIRefusalHandler { refusal -> withContext(Dispatchers.Main) { overview.aiCapabilityGate.applyRefusal(refusal) } } }
         // A module the server calls off goes in the same moment.
         background.launch { api.setModuleDisabledHandler { module -> moduleGate.applyDisabled(wireKey = module) } }
         // The first refusal of a session raises the page in the same moment.
@@ -254,19 +271,19 @@ class AppContainer(
     )
 }
 
-// omitted: accountDataResetRepo, accountSecurityRepo, accountSecurityStore, achievementsRepo, achievementsStore: each comes with its area
-// omitted: aiCapabilityGate, aiConsentStore, aiProviderRepo, aiProviderStore, allergiesRepo, allergiesStore: each comes with its area
-// omitted: analyticsRepo, avatarRepo, avatarStore, backgroundSync, badgeRefreshCoalescer, celebrationCoordinator: each comes with its area
-// omitted: chartsStore, clinicalLabRecordsStore, coachAboutMeRepo, coachCadenceSuggestionsStore, coachNudgeStore: each comes with its area
-// omitted: customMetricsRepo, customMetricsStore, cycleGate, cycleRepo, cycleStore, dailyBriefingStore: each comes with its area
-// omitted: dailyStatsForegroundThrottle, dashboardLayoutStore, dashboardRepo, dashboardStore, deepLinks: each comes with its area
-// omitted: deliveryPreferencesStore, diabetesStore, dismissedHintsStore: each comes with its area
-// omitted: doctorReport, doctorReportStore, documentsRepo, documentsStore, ecgHealthSyncStore, ecgSync: each comes with its area
+// omitted: accountDataResetRepo, accountSecurityRepo, accountSecurityStore, achievementsRepo: each comes with its area
+// omitted: aiProviderRepo, aiProviderStore, allergiesRepo, allergiesStore: each comes with its area
+// omitted: avatarRepo, avatarStore, backgroundSync, badgeRefreshCoalescer: each comes with its area
+// omitted: chartsStore, clinicalLabRecordsStore: each comes with its area
+// omitted: customMetricsRepo, customMetricsStore, cycleGate, cycleRepo, cycleStore: each comes with its area
+// omitted: dailyStatsForegroundThrottle, dashboardLayoutStore, dashboardStore, deepLinks: each comes with its area
+// omitted: deliveryPreferencesStore, diabetesStore: each comes with its area
+// omitted: doctorReportStore, documentsRepo, documentsStore, ecgHealthSyncStore, ecgSync: each comes with its area
 // omitted: emergencyWalletStore, environmentRepo, environmentStore, familyHistoryRepo, familyHistoryStore: each comes with its area
 // omitted: fitbitIntegrationStore, fitbitRepo, foregroundCheapThrottle, glp1LocalRepo: each comes with its area
-// omitted: healthKit, healthKitDailyStatsSync, healthKitHRBucketSync, healthKitUploader, healthScoreStore: each comes with its area
+// omitted: healthKit, healthKitDailyStatsSync, healthKitHRBucketSync, healthKitUploader: each comes with its area
 // omitted: hkReadinessStore, illnessRepo, illnessStore, imagingStore, injectionSitePrefsRepo: each comes with its area
-// omitted: injectionSitePrefsStore, insightsLayoutRepo, insightsLayoutStore, insightsPrefetch: each comes with its area
+// omitted: injectionSitePrefsStore, insightsPrefetch: each comes with its area
 // omitted: labsRepo, labsStore, legacyStandaloneDefaults, legacyStandaloneStoreBase, liveHealthKitTodayStore: each comes with its area
 // omitted: localDoctorReportStore, measurementCategoriesRepo, measurementReminderRepo, measurementRemindersStore: each comes with its area
 // omitted: measurementsStore, medicationHealthSyncStore, medicationLiveActivityController: each comes with its area
@@ -276,8 +293,11 @@ class AppContainer(
 // omitted: nightscoutRepo, notificationClearOnLogoutHook, notifications, nutrientDailySync, nutrientReadRepo: each comes with its area
 // omitted: nutrientStore, onDeviceBriefingService, ouraIntegrationStore: each comes with its area
 // omitted: ouraRepo, ownerPartitionCleanup, passkeyManagementStore, passkeyRepo, polarIntegrationStore, polarRepo: each comes with its area
-// omitted: pushRelay, reminderPlanning, seizuresStore, serverStatsRepos, serverStatsStores: each comes with its area
-// omitted: sessionEndedNoticeHook, sessionsRepo, sessionsStore, setupStore, sleepInsightsRepo, sleepNightRepo: each comes with its area
+// omitted: pushRelay, reminderPlanning, seizuresStore: each comes with its area
+// omitted: sessionEndedNoticeHook, sessionsRepo, sessionsStore, setupStore: each comes with its area
 // omitted: smartReminderPhraseService, spotlightCoordinator, stravaIntegrationStore, stravaRepo: each comes with its area
 // omitted: trendObservationsService, watchSession, wellnessCardVisibilityStore, whoopIntegrationStore, whoopRepo: each comes with its area
 // omitted: widgetSnapshotWriter, withingsIntegrationStore, withingsRepo: each comes with its area
+// inlined: achievementsStore, aiCapabilityGate, aiConsentStore, analyticsRepo, celebrationCoordinator, coachAboutMeRepo, coachCadenceSuggestionsStore: overview
+// inlined: coachNudgeStore, dailyBriefingStore, dashboardRepo, dismissedHintsStore, doctorReport, healthScoreStore, insightsLayoutRepo: overview
+// inlined: insightsLayoutStore, serverStatsRepos, serverStatsStores, sleepInsightsRepo, sleepNightRepo: overview

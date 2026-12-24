@@ -70,7 +70,7 @@ class MedicationsScreenCapture(variant: CaptureVariant) : ScreenCapture(variant)
     @Test
     fun listCourses() = screen("25a-meds-courses", MedicationsWorld.Mode.courses) { world ->
         waitFor { world.container.medicationsStore.hasLoadedMedications && !world.container.medicationsStore.isLoading }
-        waitForTag("medications.appleHealth.scheduleHint.mir")
+        waitFor { onAllNodesWithTag("medications.appleHealth.scheduleHint.mir", useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty() }
         onAllNodes(hasText(localized("medications.section.list.expand"))).onFirst().performScrollTo().performClick()
         waitForTag("medications.archived.restore.old")
         onNodeWithTag("medications.archived.open.end").performScrollTo()

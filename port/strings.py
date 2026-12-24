@@ -26,7 +26,7 @@ MODULE = ROOT / "designsystem/src/main"
 CATALOGUE = "HealthLog/Resources/Localizable.xcstrings"
 PLURALS = MODULE / "kotlin/dev/healthlog/android/designsystem/LocalizedPlurals.kt"
 # The forms Android wants to see where iOS leaves one out because it reads like the last one.
-QUANTITIES = {language: ("one", "other") for language in ("de", "en", "es", "nl")} | {"ru": ("one", "few", "many", "other")}
+QUANTITIES = {language: ("one", "other") for language in ("de", "en", "nl")} | {"es": ("one", "many", "other"), "ru": ("one", "few", "many", "other")}
 # "%lld {день|дня|дней}" in a correction: the forms for one, few and many, or for one and other.
 CHOICE = re.compile(r"\{([^{}]*\|[^{}]*)\}")
 SPECIFIER = re.compile(r"%(?:(\d+)\$)?(?:(lld|ld|d|@)|(\.\d+f)|#@(\w+)@)|%(arg)\b|%%|%")

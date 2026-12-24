@@ -1,8 +1,13 @@
 package dev.healthlog.android.screens.mood
 
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.SizeTransform
 import androidx.compose.animation.core.EaseInOut
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -32,6 +37,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import dev.healthlog.android.designsystem.Button
 import dev.healthlog.android.designsystem.Circle
@@ -56,6 +62,7 @@ import dev.healthlog.android.designsystem.hlAnimation
 import dev.healthlog.android.designsystem.localizedString
 import dev.healthlog.android.designsystem.opacity
 import dev.healthlog.android.designsystem.strokeBorder
+import dev.healthlog.android.designsystem.swiftUISnappy
 import dev.healthlog.android.screens.shared.weekdaySymbols
 import dev.healthlog.android.util.Calendar
 import dev.healthlog.android.util.HLClock
@@ -149,16 +156,25 @@ fun MoodHeatmapSection(dailyAverages: List<MoodDailyAverage>, onSelectDay: ((Ins
                     Text(it, font = HLTextRole.rowSubtitle.font.monospacedDigit(), foregroundStyle = HLTextRole.rowSubtitle.color)
                 }
             }
-            when (MoodHeatmapSection.mode(period)) {
-                MoodHeatmapSection.Mode.twelveWeeks -> Grid(
-                    columns = MoodHeatmapSection.compactWeeks(period), cell = MoodHeatmapSection.cellSize, spacing = HLSpace.xxs,
-                    columnMaxWidth = MoodHeatmapSection.weekColumnMaxWidth, showsLabel = { true }, buckets, onSelectDay,
-                )
-                // The dots of a year are too small to be touched.
-                MoodHeatmapSection.Mode.year -> Grid(
-                    columns = MoodHeatmapSection.yearColumns, cell = MoodHeatmapSection.yearCellSize, spacing = 1.dp,
-                    columnMaxWidth = Dp.Infinity, showsLabel = MoodHeatmapSection::showsYearLabel, buckets, onSelectDay = null,
-                )
+            // `.animation(.snappy(duration: 0.25), value: period)` of the page: one grid gives way to the other, and what stands below moves along.
+            val fade = hlAnimation(swiftUISnappy<Float>(duration = 0.25))
+            val grow = hlAnimation(swiftUISnappy<IntSize>(duration = 0.25))
+            AnimatedContent(
+                period,
+                transitionSpec = { fadeIn(fade) togetherWith fadeOut(fade) using SizeTransform(clip = false) { _, _ -> grow } },
+                label = "period",
+            ) { shown ->
+                when (MoodHeatmapSection.mode(shown)) {
+                    MoodHeatmapSection.Mode.twelveWeeks -> Grid(
+                        columns = MoodHeatmapSection.compactWeeks(shown), cell = MoodHeatmapSection.cellSize, spacing = HLSpace.xxs,
+                        columnMaxWidth = MoodHeatmapSection.weekColumnMaxWidth, showsLabel = { true }, buckets, onSelectDay,
+                    )
+                    // The dots of a year are too small to be touched.
+                    MoodHeatmapSection.Mode.year -> Grid(
+                        columns = MoodHeatmapSection.yearColumns, cell = MoodHeatmapSection.yearCellSize, spacing = 1.dp,
+                        columnMaxWidth = Dp.Infinity, showsLabel = MoodHeatmapSection::showsYearLabel, buckets, onSelectDay = null,
+                    )
+                }
             }
             Legend()
         }

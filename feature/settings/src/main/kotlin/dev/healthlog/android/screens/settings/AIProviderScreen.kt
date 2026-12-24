@@ -61,7 +61,7 @@ object AIProviderSection {
     const val missingKeyBadgeIdentifier = "aiProvider.status.missingKey"
     const val savedBadgeIdentifier = "aiProvider.status.saved"
     const val keyPreviewIdentifier = "aiProvider.keyPreview"
-    const val providerKeyFieldIdentifier = "aiProvider.field.key"
+    const val providerKeyFieldIdentifier = "aiProvider.field.apiKey"
     const val localKeyFieldIdentifier = "aiProvider.field.localKey"
     const val baseURLFieldIdentifier = "aiProvider.field.baseURL"
     const val modelFieldIdentifier = "aiProvider.field.model"
@@ -261,3 +261,6 @@ private fun AIConsentToggleCard(provider: AIProvider, consentStore: AIConsentSto
 
 // inlined: statusCard, statusBadge, statusFooter, providerPickerCard, providerCases, consentToggleProvider, providerDetailsCard, keyHint, providerDetailsFooter, cloudKeyField, localKeyField, baseURLField, modelOverrideField, chainCard, chainStep, chainArrow, errorCard, SecureField: the parts above
 // inlined: didPerformInitialLoad: LaunchedEffect(Unit)
+// inlined: apiKeyFieldIdentifier: providerKeyFieldIdentifier
+// inlined: hlConfirmBar: SettingsAIScreen puts saveAction into its bar
+// inlined: hlSecretEntry: PlateField

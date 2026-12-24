@@ -177,3 +177,4 @@ private fun mappedErrorMessage(error: HLError): String = when ((error as? HLErro
 
 // inlined: liveBody, connectionCard, connectionBody, stageContent, saveCredentialsAction, canSaveCredentials, saveCredentials, connectActions, connectedActions, rateLimitedParkedNotice, testOkRow, testOkText, detailRow, credentialsFields, removeCredentialsRow: the parts above
 // inlined: refresh, haptic, hlRefresh, SecureField: SettingsRefresh, PlateField
+// inlined: hlSecretEntry: PlateField

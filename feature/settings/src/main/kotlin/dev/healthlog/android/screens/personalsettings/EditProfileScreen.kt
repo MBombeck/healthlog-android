@@ -241,3 +241,4 @@ private suspend fun decode(context: Context, uri: Uri): Bitmap? = withContext(Di
 
 // inlined: avatarSection, handlePickedAvatar, loadBaseline, scheduleCommit, commitNow, commitProfile, buildPatch, signalSaved, formState, sameDay, minBirthDate, defaultBirthDate, ProfileFormState: the parts above and EditProfileState.kt
 // inlined: displayNameFooterError, displayNameValidationError: IdentitySection
+// inlined: featureKeys: EditProfileState.offersInsuranceCountry

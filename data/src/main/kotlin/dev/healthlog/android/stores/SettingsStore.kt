@@ -393,3 +393,4 @@ enum class AppearanceMode(override val rawValue: String) : RawRepresentable {
 // omitted: onMedicationReminderServerDelivery: who reminds, with the reminders
 // omitted: authenticatedEffectIsCurrent: the lease says it itself
 // omitted: insuranceCountryOffered: a test puts the key into the defaults
+// inlined: id: the enums name themselves

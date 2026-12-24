@@ -65,3 +65,5 @@ private fun SettingsRouteDestination(route: SettingsRoute, container: AppContain
 
 // omitted: destination: `route`
 // omitted: MoreDestinations, MoreRouteDestination, SidebarDestinationScreen: one function here; the other values open in the browser, see WebArea
+// inlined: ServerAccessHeadersScreen: the shell opens it, see AuthenticatedShell
+// omitted: SettingsNotificationsScreen, SettingsAppleHealthImportScreen, AppleHealthIntegrationDetailScreen, MeasurementRemindersScreen, CycleScreen: pages of areas that are not here yet

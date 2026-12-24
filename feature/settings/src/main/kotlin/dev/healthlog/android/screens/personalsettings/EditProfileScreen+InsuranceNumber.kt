@@ -101,4 +101,4 @@ private fun StackingRow(label: @Composable () -> Unit, field: @Composable () -> 
 }
 
 // inlined: insuranceCountryRow, insuranceNumberRow, insuranceGroupNumberRow, stackingRow, Picker: the parts above
-// inlined: offersInsuranceCountry, insuranceValidationError, applyInsuranceDiff, insuranceDiff, isInsurancePath, showsRejectionAtField, capitalizes, numberLabel, countryOptions, InsuranceCountryOptionsCache, rejectionText: EditProfileState.kt and EditProfileScreen.kt
+// inlined: offersInsuranceCountry, insuranceValidationError, applyInsuranceDiff, insuranceDiff, isInsurancePath, showsRejectionAtField, capitalizes, numberLabel, countryOptions, InsuranceCountryOptionsCache, rejectionText, HLFormErrorText, hlText, editProfile.rejection.: EditProfileState.kt and EditProfileScreen.kt

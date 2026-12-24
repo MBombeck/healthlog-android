@@ -192,3 +192,4 @@ fun StepUpArmPicker(
 // inlined: PickerError, verbatim, errorText: a text either way here
 // inlined: arms: the first line of StepUpArmPicker
 // omitted: mintPasskey, settings_security_twofactor_stepup_passkey, settings_security_twofactor_stepup_freshonweb: a passkey is used in the browser, see AccountSecurityBodies.kt; the sentence beside it goes with it
+// inlined: settings_security_web_manage: WebSecurityRow

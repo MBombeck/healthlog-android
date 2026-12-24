@@ -21,11 +21,10 @@ import dev.healthlog.android.models.AIUsageOption
 import dev.healthlog.android.models.AIUsageSource
 import dev.healthlog.android.models.AIUsageState
 import dev.healthlog.android.screens.settings.RedLine
+import dev.healthlog.android.util.HLNumberFormat
 import dev.healthlog.android.util.Task
 import dev.healthlog.android.util.localized
 import kotlinx.coroutines.CancellationException
-import java.text.NumberFormat
-import java.util.Locale
 
 /** How much the AI may use, with what each level costs a day as far as the server can tell. */
 @Composable
@@ -81,7 +80,7 @@ object AIUsagePresentation {
         `for`.measuredTokensPerDay?.takeIf { _ -> `for`.measuredDays > 0 }?.let { localized("settings.ai.usage.measured %@ %lld", formatted(it), `for`.measuredDays) },
     )
 
-    private fun formatted(value: Int): String = NumberFormat.getIntegerInstance(Locale.getDefault()).format(value)
+    private fun formatted(value: Int): String = HLNumberFormat.decimal(value.toDouble(), fractionDigits = 0)
 }
 
 // inlined: optionRow: the card

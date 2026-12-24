@@ -13,3 +13,6 @@ fun EditProfileSheet(container: AppContainer) {
     val state = remember { EditProfileState(container.settingsStore) }
     HLSheetScaffold(localizedString("Edit Profile"), action = HLSheetAction.done(), trailing = { SavedCue(state) }) { EditProfileForm(container, state) }
 }
+
+
+// inlined: EditProfileScreen: EditProfileForm, the page without its bar

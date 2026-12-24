@@ -61,3 +61,6 @@ fun AppContainer.makeImportStore(): ImportStore = ImportStore(dev.healthlog.andr
 // inlined: persist, ExportPersistenceWriter, handler, write, live: `persistExport`
 // omitted: FHIRAssembly, FHIRAssemblyOutcome, assembled, empty, unavailable, assembleFHIR, json, source, fetchLabsBlock, fetchIllnessBlock, fetchImagingBlock, hasSavedReportSelection, writeData, persistFHIR, fhirStamp, downloadHealthRecordPackage: the report for a doctor, with the sharing package
 // omitted: ImportPhase, idle, uploading, polling, done, failed, importPhase, resetImport, cancelImport, startAppleHealthImport, applyPollSnapshot, settings_applehealth_import_error_generic, settings_applehealth_import_error_timeout: the archive of Apple Health, with the page of the health data
+// inlined: ExportPersistence: `persistExport`
+// omitted: writeFHIR: the report for a doctor, with the sharing package
+// omitted: makeReportPracticeNameStore, makeReportSelectionStore, makeUnifiedSharingStore: the same

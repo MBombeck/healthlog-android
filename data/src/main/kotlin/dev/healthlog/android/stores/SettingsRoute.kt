@@ -56,6 +56,7 @@ enum class IntegrationRoute(override val rawValue: String) : RawRepresentable {
 /** `SettingsRoute.integration(_:)` */
 data class SettingsIntegrationRoute(val route: IntegrationRoute)
 
+// inlined: integration: SettingsIntegrationRoute
 // omitted: notifications: opens in the browser until its page is there
 // omitted: appleHealthImport, appleHealthDetail: Health Connect and its page come with the sync
 // omitted: checkups, cycle: the browser has them until their packages come

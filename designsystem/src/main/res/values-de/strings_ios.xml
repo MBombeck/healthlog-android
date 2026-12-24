@@ -418,7 +418,7 @@
     <string name="t_couldn_t_start_the_whoop_connection_plea_ec8e">Die WHOOP-Verbindung konnte nicht gestartet werden. Bitte versuche es erneut.</string>
     <string name="t_count_37ba">Anzahl</string>
     <string name="t_create_4759">Erstellen</string>
-    <string name="t_create_a_whoop_developer_app_at_develope_823e">Lege unter developer.whoop.com eine WHOOP-Entwickler-App an und füge hier deren Client-ID und Client-Secret ein. Sie werden verschlüsselt auf deinem Server gespeichert, nie auf diesem iPhone.</string>
+    <string name="t_create_a_whoop_developer_app_at_develope_823e">Lege unter developer.whoop.com eine WHOOP-Entwickler-App an und füge hier deren Client-ID und Client-Secret ein. Sie werden verschlüsselt auf deinem Server gespeichert, nie auf diesem Telefon.</string>
     <string name="t_create_new_tag_dc7d">Neuen Tag anlegen</string>
     <string name="t_create_token_5d8e">Token erstellen</string>
     <string name="t_create_your_healthlog_account_on_the_sel_8369">Erstelle dein HealthLog-Konto auf dem ausgewählten Server. Du kannst dich danach mit Passkey, E-Mail oder beidem anmelden.</string>
@@ -589,7 +589,7 @@
     <string name="t_external_ai_41e4">Externe KI</string>
     <string name="t_external_assistants_can_connect_with_a_v_132d">Externe Assistenten können sich mit gültigen Zugangsdaten verbinden.</string>
     <string name="t_fev1_d6f4">FEV1</string>
-    <string name="t_face_id_touch_id_or_device_passcode_are_8ec3">Face ID, Touch ID oder Code sind auf diesem Gerät nicht verfügbar. Bitte in den Einstellungen aktivieren oder hier abmelden.</string>
+    <string name="t_face_id_touch_id_or_device_passcode_are_8ec3">Dieses Telefon hat keine Displaysperre. Bitte richte in den Einstellungen des Telefons eine ein oder melde dich hier ab.</string>
     <string name="t_falls_b82f">Stürze</string>
     <string name="t_fasting_94cc">Nüchtern</string>
     <string name="t_fat_mass_1167">Fettmasse</string>
@@ -1401,7 +1401,7 @@
     <string name="t_sync_with_your_other_devices_is_disrupte_9ac7">Der Abgleich mit deinen anderen Geräten ist seit %1$s gestört. Sieh vor einer Einnahme in HealthLog nach.</string>
     <string name="t_sync_with_your_other_devices_is_disrupte_c077">Der Abgleich mit deinen anderen Geräten ist gestört. Sieh vor einer Einnahme in HealthLog nach.</string>
     <string name="t_synced_from_apple_watch_b7d0">Wird über die Apple Watch synchronisiert</string>
-    <string name="t_synced_via_icloud_keychain_ba95">Über iCloud-Schlüsselbund synchronisiert</string>
+    <string name="t_synced_via_icloud_keychain_ba95">Zwischen deinen Geräten synchronisiert</string>
     <string name="t_system_6725">System</string>
     <string name="t_system_settings_1f87">System-Einstellungen</string>
     <string name="t_system_notice_e37c">System-Hinweis</string>
@@ -1568,7 +1568,7 @@
     <string name="t_visceral_a348">Viszeral</string>
     <string name="t_visceral_fat_a330">Viszeralfett</string>
     <string name="t_vitals_85ff">Vitalwerte</string>
-    <string name="t_vitamins_minerals_water_and_caffeine_fro_3a2f">Vitamine, Mineralstoffe, Wasser und Koffein aus Apple Health.</string>
+    <string name="t_vitamins_minerals_water_and_caffeine_fro_3a2f">Vitamine, Mineralstoffe, Wasser und Koffein aus Health Connect.</string>
     <string name="t_voice_logging_phrases_automations_728d">Sprach-Erfassung, Befehle, Automationen</string>
     <string name="t_vomiting_f44c">Erbrechen</string>
     <string name="t_vorschlag_laut_rotationsplan_4d60">Vorschlag laut Rotationsplan: %1$s</string>
@@ -5169,7 +5169,7 @@
     <string name="t_ms_f785">ms</string>
     <string name="t_near_peak_d875">nahe Maximum</string>
     <string name="nightscout_allowprivatehost">Privaten / LAN-Host zulassen</string>
-    <string name="nightscout_formintro">Gib die URL deiner Nightscout-Instanz und, falls erforderlich, einen API-Token ein. Sie werden verschlüsselt auf deinem Server gespeichert, nie auf diesem iPhone.</string>
+    <string name="nightscout_formintro">Gib die URL deiner Nightscout-Instanz und, falls erforderlich, einen API-Token ein. Sie werden verschlüsselt auf deinem Server gespeichert, nie auf diesem Telefon.</string>
     <string name="nightscout_tokenplaceholder">API-Token (optional)</string>
     <string name="nightscout_urlplaceholder">Instanz-URL (https://…)</string>
     <string name="notif_lockscreen_hidename_footer">Erinnerungen und die Live-Aktivität zeigen dann eine allgemeine Bezeichnung statt des Medikamentennamens.</string>
@@ -6072,9 +6072,9 @@
     <string name="settings_about_medicalsources">Medizinische Quellen &amp; Referenzen</string>
     <string name="settings_about_support_copied">Kopiert. Füge sie in deine Support-Anfrage ein.</string>
     <string name="settings_about_support_copy">Support-Info kopieren</string>
-    <string name="settings_about_support_footer">Kopiert App- und iOS-Version, die Server-Version und die IDs der letzten Fehler für eine Support-Anfrage. Ohne Namen, E-Mail, Serveradresse und Gesundheitswerte.</string>
+    <string name="settings_about_support_footer">Kopiert App- und Android-Version, die Server-Version und die IDs der letzten Fehler für eine Support-Anfrage. Ohne Namen, E-Mail, Serveradresse und Gesundheitswerte.</string>
     <string name="settings_account_resetdata_rowsubtitle">Konto und Anmeldung bleiben</string>
-    <string name="settings_advanced_biometriclock_description">Verlangt Face ID oder Touch ID bei jedem Öffnen oder Zurückkehren in die App.</string>
+    <string name="settings_advanced_biometriclock_description">Verlangt Fingerabdruck, Gesicht oder den Code des Telefons bei jedem Öffnen oder Zurückkehren in die App.</string>
     <string name="settings_ai_reasoning_error">Die Denktiefe ließ sich nicht ändern. Bitte versuche es noch einmal.</string>
     <string name="settings_ai_reasoning_explainer">Gründlicher denken heißt genauere Antworten und etwas mehr Wartezeit.</string>
     <string name="settings_ai_reasoning_level_high">Hoch</string>
@@ -6479,7 +6479,7 @@
     <string name="settings_passkeys_rename_save">Speichern</string>
     <string name="settings_passkeys_rename_title">Passkey umbenennen</string>
     <string name="settings_passkeys_title">Passkeys</string>
-    <string name="settings_passkeys_web_footer">Passkeys fügst du im Browser hinzu, danach genügt zum Anmelden Face ID.</string>
+    <string name="settings_passkeys_web_footer">Passkeys fügst du im Browser hinzu. Danach genügt zum Anmelden dort Fingerabdruck oder Gesicht.</string>
     <string name="settings_passkeys_web_link">Im Browser öffnen</string>
     <string name="settings_passkeys_web_title">Passkey hinzufügen</string>
     <string name="settings_profile_photo_remove_confirm_title">Foto entfernen?</string>
@@ -6588,6 +6588,12 @@
     <string name="settings_support_pending_empty">iOS hat gerade keine lokale Mitteilung geplant.</string>
     <string name="settings_support_pending_title">Kennungen geplanter Mitteilungen</string>
     <string name="settings_support_title">Support-Details</string>
+    <string name="settings_timezone_follow_accept">Übernehmen</string>
+    <string name="settings_timezone_follow_decline">Beibehalten</string>
+    <string name="t_settings_timezone_follow_prompt_95e8">Dein Gerät ist gerade in der Zeitzone %1$s. Soll dein Konto ihr folgen, damit Erinnerungen zur Ortszeit kommen?</string>
+    <string name="settings_timezone_footer">Erinnerungen, Tagesgrenzen und Berichte folgen dieser Zeitzone.</string>
+    <string name="settings_timezone_search">Ort suchen</string>
+    <string name="settings_timezone_title">Zeitzone</string>
     <string name="settings_time_format_auto">Automatisch</string>
     <string name="settings_time_format_h12">12-Stunden</string>
     <string name="settings_time_format_h24">24-Stunden</string>
@@ -6595,6 +6601,11 @@
     <string name="settings_unitsystem_imperial">Imperial</string>
     <string name="settings_unitsystem_metric">Metrisch</string>
     <string name="settings_unitsystem_title">Einheitensystem</string>
+    <string name="settings_week_start_auto">Automatisch</string>
+    <string name="settings_week_start_monday">Montag</string>
+    <string name="settings_week_start_saturday">Samstag</string>
+    <string name="settings_week_start_sunday">Sonntag</string>
+    <string name="settings_week_start_title">Erster Tag der Woche</string>
     <string name="setup_areas_activity">Aktivität und Training</string>
     <string name="setup_areas_bloodpressure">Blutdruck</string>
     <string name="setup_areas_body">Wähle beliebig viele; sie entscheiden, welche Module eingeschaltet sind.</string>

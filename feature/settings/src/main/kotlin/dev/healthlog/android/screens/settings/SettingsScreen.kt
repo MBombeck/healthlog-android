@@ -95,7 +95,7 @@ internal fun HubRow.Destination.follow(path: SnapshotStateList<Any>?, openURL: U
 // omitted: hkReadiness: Health Connect comes with the sync
 // omitted: notificationAuthorizationStatus, notificationsCalloutSection, notificationsCalloutTitle, notificationsCalloutAction, notificationsCalloutSubtitle, runNotificationsCalloutAction, refreshNotificationStatus: the call to turn on notifications comes with the reminders
 // inlined: hubSection, HLSettingsRow: one function draws each row, HLSettingsActionRow
-// inlined: refreshTick, haptic, hlRefresh: SettingsRefresh
+// inlined: refresh, refreshTick, haptic, hlRefresh: SettingsRefresh
 // inlined: refreshError: the parameter of the banner
 // inlined: SettingsAccountScreen, SettingsAboutScreen, SettingsIntegrationsScreen, SettingsMcpScreen, SettingsApiTokensScreen, SettingsDashboardScreen, SettingsSourcesScreen, SettingsAIScreen, SettingsServerScreen, SettingsExportScreen, SettingsHealthScoreScreen, SettingsModulesScreen, SettingsAdvancedScreen: pushed as routes, HlMoreDestinations opens them
 // omitted: SettingsDevicesScreen, SettingsSiriShortcutsScreen, SettingsNotificationsScreen: not part of the first version, or in the browser

@@ -135,3 +135,4 @@ private object AISourceCardStyle : ButtonStyle {
 // omitted: accessibilityHint: TalkBack says what a tap does
 // inlined: PressReportingButtonStyle, pressed: AISourceCardStyle
 // inlined: AISourceRecovery, actionTitle, choiceSymbol, choiceTitle, choiceSubtitle: AISourceOption.kt in :data, which knows the modes
+// omitted: t_open_settings_3f94, t_on_device_e624, t_generated_privately_on_your_iphone_works_19c3: no assistant answers on the phone itself

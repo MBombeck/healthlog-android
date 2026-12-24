@@ -287,7 +287,10 @@ private fun MoodTagGroupEditSheet(group: MoodTagCategoryDTO?, store: MoodTagMana
                     localizedString("mood.tags.edit.label.placeholder"), state.label, { state.label = it }, Modifier.focusRequester(focus),
                     keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),
                 )
-                HLFormPicker(localizedString("mood.tags.edit.icon.title"), state.icon, { state.icon = it }, MoodTagCatalog.customIconAllowList) { MoodTagIconName.label(it) }
+                HLFormPicker(
+                    localizedString("mood.tags.edit.icon.title"), state.icon, { state.icon = it }, MoodTagCatalog.customIconAllowList,
+                    systemImage = MoodTagSFSymbol::symbolForAllowListIcon,
+                ) { MoodTagIconName.label(it) }
             }
             store.mutationError?.let { Section { HLFormErrorText(it.userFacingDescription) } }
         }
@@ -297,4 +300,3 @@ private fun MoodTagGroupEditSheet(group: MoodTagCategoryDTO?, store: MoodTagMana
 // omitted: menu: the groups a tag can move to stand in the same menu under their heading
 // inlined: HLIconButton, HLRowTitle: HLIconMenuButton and HLFormPicker
 // inlined: loadErrorCard, mutationErrorCard: in the page
-// omitted: symbolForAllowListIcon: the menu of the icons names them; the entries of a picker here carry no symbol

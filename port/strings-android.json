@@ -65,6 +65,678 @@
       "es": "Aún no está en la app de Android",
       "ko": "Android 앱에는 아직 없습니다",
       "nl": "Nog niet in de Android-app"
+    },
+    "symptoms.field.severalHint": {
+      "de": "Wähle mehrere, wenn sie zusammen kamen.",
+      "en": "Pick several if they came together.",
+      "es": "Elige varios si aparecieron juntos.",
+      "ko": "함께 나타났다면 여러 개를 고르세요.",
+      "nl": "Kies er meerdere als ze samen kwamen."
+    },
+    "symptoms.field.intensityFor %@": {
+      "de": "Stärke: %@",
+      "en": "Intensity: %@",
+      "es": "Intensidad: %@",
+      "ko": "강도: %@",
+      "nl": "Intensiteit: %@"
+    },
+    "symptoms.save.partly %lld %lld": {
+      "de": "%1$lld von %2$lld gespeichert, der Rest ist noch gewählt.",
+      "en": "%1$lld of %2$lld saved, the rest is still picked.",
+      "es": "%1$lld de %2$lld guardados, el resto sigue elegido.",
+      "ko": "%2$lld개 중 %1$lld개를 저장했어요. 나머지는 아직 골라져 있어요.",
+      "nl": "%1$lld van %2$lld opgeslagen, de rest is nog gekozen."
+    },
+    "visits.title": {
+      "de": "Termine",
+      "en": "Visits",
+      "es": "Citas",
+      "ko": "진료",
+      "nl": "Bezoeken"
+    },
+    "visits.more.subtitle": {
+      "de": "Anstehende und vergangene Termine",
+      "en": "Doctor visits, upcoming and past",
+      "es": "Citas médicas, próximas y pasadas",
+      "ko": "예정된 진료와 지난 진료",
+      "nl": "Doktersbezoeken, gepland en eerder"
+    },
+    "vaccinations.title": {
+      "de": "Impfungen",
+      "en": "Vaccinations",
+      "es": "Vacunas",
+      "ko": "예방접종",
+      "nl": "Vaccinaties"
+    },
+    "vaccinations.createTitle": {
+      "de": "Impfung erfassen",
+      "en": "Log a vaccination",
+      "es": "Registrar una vacuna",
+      "ko": "예방접종 기록 추가",
+      "nl": "Vaccinatie vastleggen"
+    },
+    "vaccinations.editTitle": {
+      "de": "Impfung bearbeiten",
+      "en": "Edit vaccination",
+      "es": "Editar vacuna",
+      "ko": "예방접종 기록 편집",
+      "nl": "Vaccinatie bewerken"
+    },
+    "vaccinations.saveFailed": {
+      "de": "Impfung konnte nicht gespeichert werden.",
+      "en": "The vaccination could not be saved.",
+      "es": "No se pudo guardar la vacuna.",
+      "ko": "예방접종 기록을 저장하지 못했어요.",
+      "nl": "De vaccinatie kon niet worden opgeslagen."
+    },
+    "vaccinations.deleteTitle": {
+      "de": "Impfung löschen?",
+      "en": "Delete this vaccination?",
+      "es": "¿Eliminar esta vacuna?",
+      "ko": "이 예방접종 기록을 삭제할까요?",
+      "nl": "Deze vaccinatie verwijderen?"
+    },
+    "vaccinations.deleteDescription": {
+      "de": "Der Eintrag wird aus deinem Impfpass entfernt. Ein geplanter Auffrischungs-Reminder bleibt bestehen.",
+      "en": "The entry is removed from your record. A planned booster reminder stays.",
+      "es": "La entrada se elimina de tu registro. Un recordatorio de refuerzo programado se mantiene.",
+      "ko": "기록에서 항목이 사라져요. 예정된 추가 접종 알림은 그대로 남아요.",
+      "nl": "De registratie wordt uit je dossier verwijderd. Een geplande boosterherinnering blijft staan."
+    },
+    "vaccinations.deleteFailed": {
+      "de": "Impfung konnte nicht gelöscht werden.",
+      "en": "The vaccination could not be deleted.",
+      "es": "No se pudo eliminar la vacuna.",
+      "ko": "예방접종 기록을 삭제하지 못했어요.",
+      "nl": "De vaccinatie kon niet worden verwijderd."
+    },
+    "vaccinations.empty.title": {
+      "de": "Noch keine Impfung erfasst",
+      "en": "No vaccination logged yet",
+      "es": "Aún no hay ninguna vacuna registrada",
+      "ko": "아직 예방접종 기록이 없어요",
+      "nl": "Nog geen vaccinatie vastgelegd"
+    },
+    "vaccinations.empty.description": {
+      "de": "Übertrage deinen Impfpass Zeile für Zeile. Datum und Impfstoff genügen.",
+      "en": "Transcribe your vaccination card line by line. A date and the vaccine are enough.",
+      "es": "Transcribe tu cartilla de vacunación línea por línea: bastan una fecha y la vacuna.",
+      "ko": "예방접종 수첩을 한 줄씩 옮겨 적어 보세요. 날짜와 백신만 있으면 충분해요.",
+      "nl": "Neem je vaccinatiebewijs regel voor regel over. Een datum en het vaccin zijn genoeg."
+    },
+    "vaccinations.unnamed": {
+      "de": "Impfung",
+      "en": "Vaccination",
+      "es": "Vacuna",
+      "ko": "예방접종",
+      "nl": "Vaccinatie"
+    },
+    "vaccinations.form.date": {
+      "de": "Datum",
+      "en": "Date",
+      "es": "Fecha",
+      "ko": "날짜",
+      "nl": "Datum"
+    },
+    "vaccinations.form.catalogLabel": {
+      "de": "Impfstoff",
+      "en": "Vaccine",
+      "es": "Vacuna",
+      "ko": "백신",
+      "nl": "Vaccin"
+    },
+    "vaccinations.form.identityHint": {
+      "de": "Aus der Liste wählen oder unten frei eintragen. Eins genügt.",
+      "en": "Pick a vaccine from the list or type it in below. Either is enough.",
+      "es": "Elige una vacuna de la lista o escríbela abajo. Basta con una.",
+      "ko": "목록에서 고르거나 아래에 직접 입력해 주세요. 둘 중 하나면 충분해요.",
+      "nl": "Kies een vaccin uit de lijst of typ het hieronder in. Eén van beide is genoeg."
+    },
+    "vaccinations.form.catalogNone": {
+      "de": "Impfstoff wählen",
+      "en": "Choose a vaccine",
+      "es": "Elegir una vacuna",
+      "ko": "백신 선택",
+      "nl": "Kies een vaccin"
+    },
+    "vaccinations.form.freeTextLabel": {
+      "de": "Freitext",
+      "en": "Free text",
+      "es": "Texto libre",
+      "ko": "직접 입력",
+      "nl": "Vrije tekst"
+    },
+    "vaccinations.form.freeTextPlaceholder": {
+      "de": "wie im Impfpass angegeben",
+      "en": "as written on the record",
+      "es": "tal como figura en la cartilla",
+      "ko": "기록에 적힌 그대로",
+      "nl": "zoals het op je vaccinatiebewijs staat"
+    },
+    "vaccinations.form.doseNumber": {
+      "de": "Dosis-Nr.",
+      "en": "Dose no.",
+      "es": "N.º de dosis",
+      "ko": "접종 차수",
+      "nl": "Dosisnr."
+    },
+    "vaccinations.form.seriesDoses": {
+      "de": "Dosen in Serie",
+      "en": "Doses in series",
+      "es": "Dosis en la serie",
+      "ko": "총 접종 횟수",
+      "nl": "Doses in serie"
+    },
+    "vaccinations.form.lot": {
+      "de": "Chargennummer",
+      "en": "Lot number",
+      "es": "Número de lote",
+      "ko": "로트 번호",
+      "nl": "Batchnummer"
+    },
+    "vaccinations.form.site": {
+      "de": "Impfstelle",
+      "en": "Injection site",
+      "es": "Lugar de aplicación",
+      "ko": "접종 부위",
+      "nl": "Injectieplaats"
+    },
+    "vaccinations.form.siteNone": {
+      "de": "Keine Angabe",
+      "en": "Not specified",
+      "es": "Sin especificar",
+      "ko": "지정 안 함",
+      "nl": "Niet opgegeven"
+    },
+    "vaccinations.form.practitioner": {
+      "de": "Praxis oder Arzt",
+      "en": "Practice or doctor",
+      "es": "Consulta o médico",
+      "ko": "의료기관 또는 의사",
+      "nl": "Praktijk of arts"
+    },
+    "vaccinations.form.note": {
+      "de": "Notiz",
+      "en": "Note",
+      "es": "Nota",
+      "ko": "메모",
+      "nl": "Notitie"
+    },
+    "vaccinations.custom.title": {
+      "de": "Eigene Impfstoffe",
+      "en": "Own vaccines",
+      "es": "Vacunas propias",
+      "ko": "직접 추가한 백신",
+      "nl": "Eigen vaccins"
+    },
+    "vaccinations.custom.catalogGroup": {
+      "de": "Katalog",
+      "en": "Catalog",
+      "es": "Catálogo",
+      "ko": "목록",
+      "nl": "Catalogus"
+    },
+    "vaccinations.series.booster": {
+      "de": "Auffrischung",
+      "en": "Booster",
+      "es": "Refuerzo",
+      "ko": "추가 접종",
+      "nl": "Booster"
+    },
+    "vaccinations.series.ofTotal %lld %lld": {
+      "de": "Dosis %1$lld von %2$lld",
+      "en": "Dose %1$lld of %2$lld",
+      "es": "Dosis %1$lld de %2$lld",
+      "ko": "%2$lld회 중 %1$lld회차",
+      "nl": "Dosis %1$lld van %2$lld"
+    },
+    "vaccinations.series.doseN %lld": {
+      "de": "%lld. Dosis",
+      "en": "Dose %lld",
+      "es": "Dosis %lld",
+      "ko": "%lld회차",
+      "nl": "Dosis %lld"
+    },
+    "vaccinations.site.LEFT_ARM": {
+      "de": "Linker Oberarm",
+      "en": "Left upper arm",
+      "es": "Brazo izquierdo",
+      "ko": "왼쪽 위팔",
+      "nl": "Linkerbovenarm"
+    },
+    "vaccinations.site.RIGHT_ARM": {
+      "de": "Rechter Oberarm",
+      "en": "Right upper arm",
+      "es": "Brazo derecho",
+      "ko": "오른쪽 위팔",
+      "nl": "Rechterbovenarm"
+    },
+    "vaccinations.site.LEFT_THIGH": {
+      "de": "Linker Oberschenkel",
+      "en": "Left thigh",
+      "es": "Muslo izquierdo",
+      "ko": "왼쪽 허벅지",
+      "nl": "Linkerdij"
+    },
+    "vaccinations.site.RIGHT_THIGH": {
+      "de": "Rechter Oberschenkel",
+      "en": "Right thigh",
+      "es": "Muslo derecho",
+      "ko": "오른쪽 허벅지",
+      "nl": "Rechterdij"
+    },
+    "vaccinations.site.ORAL": {
+      "de": "Oral",
+      "en": "Oral",
+      "es": "Oral",
+      "ko": "경구",
+      "nl": "Oraal"
+    },
+    "vaccinations.site.NASAL": {
+      "de": "Nasal",
+      "en": "Nasal",
+      "es": "Nasal",
+      "ko": "비강",
+      "nl": "Nasaal"
+    },
+    "vaccinations.site.OTHER": {
+      "de": "Andere",
+      "en": "Other",
+      "es": "Otro",
+      "ko": "기타",
+      "nl": "Anders"
+    },
+    "vaccinations.catalog.tetanus": {
+      "de": "Tetanus (Wundstarrkrampf)",
+      "en": "Tetanus",
+      "es": "Tétanos",
+      "ko": "파상풍",
+      "nl": "Tetanus"
+    },
+    "vaccinations.catalog.diphtheria": {
+      "de": "Diphtherie",
+      "en": "Diphtheria",
+      "es": "Difteria",
+      "ko": "디프테리아",
+      "nl": "Difterie"
+    },
+    "vaccinations.catalog.pertussis": {
+      "de": "Keuchhusten (Pertussis)",
+      "en": "Whooping cough (pertussis)",
+      "es": "Tos ferina (pertussis)",
+      "ko": "백일해",
+      "nl": "Kinkhoest (pertussis)"
+    },
+    "vaccinations.catalog.polio": {
+      "de": "Polio (Kinderlähmung)",
+      "en": "Polio",
+      "es": "Poliomielitis",
+      "ko": "폴리오(소아마비)",
+      "nl": "Polio"
+    },
+    "vaccinations.catalog.measles": {
+      "de": "Masern",
+      "en": "Measles",
+      "es": "Sarampión",
+      "ko": "홍역",
+      "nl": "Mazelen"
+    },
+    "vaccinations.catalog.mumps": {
+      "de": "Mumps",
+      "en": "Mumps",
+      "es": "Paperas",
+      "ko": "유행성이하선염",
+      "nl": "Bof"
+    },
+    "vaccinations.catalog.rubella": {
+      "de": "Röteln",
+      "en": "Rubella",
+      "es": "Rubéola",
+      "ko": "풍진",
+      "nl": "Rodehond (rubella)"
+    },
+    "vaccinations.catalog.varicella": {
+      "de": "Windpocken (Varizellen)",
+      "en": "Chickenpox (varicella)",
+      "es": "Varicela",
+      "ko": "수두",
+      "nl": "Waterpokken (varicella)"
+    },
+    "vaccinations.catalog.hib": {
+      "de": "Hib (Haemophilus influenzae b)",
+      "en": "Hib (Haemophilus influenzae b)",
+      "es": "Hib (Haemophilus influenzae b)",
+      "ko": "Hib(b형 헤모필루스 인플루엔자)",
+      "nl": "Hib (Haemophilus influenzae type b)"
+    },
+    "vaccinations.catalog.hepatitis-a": {
+      "de": "Hepatitis A",
+      "en": "Hepatitis A",
+      "es": "Hepatitis A",
+      "ko": "A형간염",
+      "nl": "Hepatitis A"
+    },
+    "vaccinations.catalog.hepatitis-b": {
+      "de": "Hepatitis B",
+      "en": "Hepatitis B",
+      "es": "Hepatitis B",
+      "ko": "B형간염",
+      "nl": "Hepatitis B"
+    },
+    "vaccinations.catalog.influenza": {
+      "de": "Grippe (Influenza)",
+      "en": "Influenza (flu)",
+      "es": "Gripe (influenza)",
+      "ko": "인플루엔자(독감)",
+      "nl": "Influenza (griep)"
+    },
+    "vaccinations.catalog.pneumococcal": {
+      "de": "Pneumokokken",
+      "en": "Pneumococcus",
+      "es": "Neumococo",
+      "ko": "폐렴구균",
+      "nl": "Pneumokokken"
+    },
+    "vaccinations.catalog.herpes-zoster": {
+      "de": "Gürtelrose (Herpes zoster)",
+      "en": "Shingles (herpes zoster)",
+      "es": "Herpes zóster (culebrilla)",
+      "ko": "대상포진",
+      "nl": "Gordelroos (herpes zoster)"
+    },
+    "vaccinations.catalog.rsv": {
+      "de": "RSV",
+      "en": "RSV",
+      "es": "VRS",
+      "ko": "RSV(호흡기세포융합바이러스)",
+      "nl": "RSV"
+    },
+    "vaccinations.catalog.covid-19": {
+      "de": "COVID-19",
+      "en": "COVID-19",
+      "es": "COVID-19",
+      "ko": "코로나19",
+      "nl": "COVID-19"
+    },
+    "vaccinations.catalog.fsme": {
+      "de": "FSME (Frühsommer-Meningoenzephalitis)",
+      "en": "Tick-borne encephalitis (TBE)",
+      "es": "Encefalitis por garrapatas (TBE)",
+      "ko": "진드기매개뇌염(TBE)",
+      "nl": "Tekenencefalitis (TBE)"
+    },
+    "vaccinations.catalog.hpv": {
+      "de": "HPV (Humane Papillomviren)",
+      "en": "HPV (human papillomavirus)",
+      "es": "VPH (virus del papiloma humano)",
+      "ko": "HPV(사람유두종바이러스)",
+      "nl": "HPV (humaan papillomavirus)"
+    },
+    "vaccinations.catalog.meningococcal-acwy": {
+      "de": "Meningokokken ACWY",
+      "en": "Meningococcus ACWY",
+      "es": "Meningococo ACWY",
+      "ko": "수막구균 ACWY",
+      "nl": "Meningokokken ACWY"
+    },
+    "vaccinations.catalog.meningococcal-b": {
+      "de": "Meningokokken B",
+      "en": "Meningococcus B",
+      "es": "Meningococo B",
+      "ko": "수막구균 B",
+      "nl": "Meningokokken B"
+    },
+    "vaccinations.catalog.rotavirus": {
+      "de": "Rotaviren",
+      "en": "Rotavirus",
+      "es": "Rotavirus",
+      "ko": "로타바이러스",
+      "nl": "Rotavirus"
+    },
+    "vaccinations.catalog.typhoid": {
+      "de": "Typhus",
+      "en": "Typhoid",
+      "es": "Fiebre tifoidea",
+      "ko": "장티푸스",
+      "nl": "Buiktyfus"
+    },
+    "vaccinations.catalog.rabies": {
+      "de": "Tollwut",
+      "en": "Rabies",
+      "es": "Rabia",
+      "ko": "광견병",
+      "nl": "Hondsdolheid (rabiës)"
+    },
+    "vaccinations.catalog.yellow-fever": {
+      "de": "Gelbfieber",
+      "en": "Yellow fever",
+      "es": "Fiebre amarilla",
+      "ko": "황열",
+      "nl": "Gele koorts"
+    },
+    "vaccinations.catalog.japanese-encephalitis": {
+      "de": "Japanische Enzephalitis",
+      "en": "Japanese encephalitis",
+      "es": "Encefalitis japonesa",
+      "ko": "일본뇌염",
+      "nl": "Japanse encefalitis"
+    },
+    "vaccinations.catalog.cholera": {
+      "de": "Cholera",
+      "en": "Cholera",
+      "es": "Cólera",
+      "ko": "콜레라",
+      "nl": "Cholera"
+    },
+    "vaccinations.catalog.dengue": {
+      "de": "Dengue",
+      "en": "Dengue",
+      "es": "Dengue",
+      "ko": "뎅기열",
+      "nl": "Dengue"
+    },
+    "vaccinations.catalog.tuberculosis": {
+      "de": "Tuberkulose",
+      "en": "Tuberculosis",
+      "es": "Tuberculosis",
+      "ko": "결핵",
+      "nl": "Tuberculose"
+    },
+    "vaccinations.catalog.td": {
+      "de": "Td (Tetanus, Diphtherie)",
+      "en": "Td (tetanus, diphtheria)",
+      "es": "Td (tétanos, difteria)",
+      "ko": "Td(파상풍, 디프테리아)",
+      "nl": "Td (tetanus, difterie)"
+    },
+    "vaccinations.catalog.tdap": {
+      "de": "Tdap (Tetanus, Diphtherie, Pertussis)",
+      "en": "Tdap (tetanus, diphtheria, pertussis)",
+      "es": "Tdap (tétanos, difteria, tos ferina)",
+      "ko": "Tdap(파상풍, 디프테리아, 백일해)",
+      "nl": "Tdap (tetanus, difterie, kinkhoest)"
+    },
+    "vaccinations.catalog.tdap-ipv": {
+      "de": "Tdap-IPV (Vierfachimpfung)",
+      "en": "Tdap-IPV (four-in-one)",
+      "es": "Tdap-IPV (tetravalente)",
+      "ko": "Tdap-IPV(4종 혼합)",
+      "nl": "Tdap-IPV (vier-in-één)"
+    },
+    "vaccinations.catalog.dtap-ipv": {
+      "de": "DTaP-IPV (Vierfachimpfung, Kindesalter)",
+      "en": "DTaP-IPV (childhood four-in-one)",
+      "es": "DTaP-IPV (tetravalente infantil)",
+      "ko": "DTaP-IPV(소아용 4종 혼합)",
+      "nl": "DTaP-IPV (vier-in-één voor kinderen)"
+    },
+    "vaccinations.catalog.hexavalent": {
+      "de": "Sechsfachimpfung (DTaP-IPV-Hib-HepB)",
+      "en": "Six-in-one (DTaP-IPV-Hib-HepB)",
+      "es": "Hexavalente (DTaP-IPV-Hib-HepB)",
+      "ko": "6종 혼합(DTaP-IPV-Hib-HepB)",
+      "nl": "Zes-in-één (DTaP-IPV-Hib-HepB)"
+    },
+    "vaccinations.catalog.mmr": {
+      "de": "MMR (Masern, Mumps, Röteln)",
+      "en": "MMR (measles, mumps, rubella)",
+      "es": "Triple vírica (sarampión, paperas, rubéola)",
+      "ko": "MMR(홍역, 유행성이하선염, 풍진)",
+      "nl": "BMR (bof, mazelen, rodehond)"
+    },
+    "vaccinations.catalog.mmrv": {
+      "de": "MMRV (Masern, Mumps, Röteln, Varizellen)",
+      "en": "MMRV (measles, mumps, rubella, varicella)",
+      "es": "Tetravírica (sarampión, paperas, rubéola, varicela)",
+      "ko": "MMRV(홍역, 유행성이하선염, 풍진, 수두)",
+      "nl": "BMRV (bof, mazelen, rodehond, waterpokken)"
+    },
+    "vaccinations.catalog.hepa-hepb": {
+      "de": "Hepatitis A und B",
+      "en": "Hepatitis A and B",
+      "es": "Hepatitis A y B",
+      "ko": "A형 및 B형 간염",
+      "nl": "Hepatitis A en B"
+    },
+    "vaccinations.catalog.hepa-typhoid": {
+      "de": "Hepatitis A und Typhus",
+      "en": "Hepatitis A and typhoid",
+      "es": "Hepatitis A y fiebre tifoidea",
+      "ko": "A형간염 및 장티푸스",
+      "nl": "Hepatitis A en buiktyfus"
+    },
+    "vaccinations.more.subtitle": {
+      "de": "Impfstoff, Datum und Charge",
+      "en": "Vaccine, date and lot",
+      "es": "Vacuna, fecha y lote",
+      "ko": "백신, 날짜, 로트",
+      "nl": "Vaccin, datum en batch"
+    },
+    "vaccinations.notFound": {
+      "de": "Diese Impfung gibt es nicht mehr.",
+      "en": "This vaccination no longer exists.",
+      "es": "Esta vacuna ya no existe.",
+      "ko": "이 예방접종 기록은 더 이상 없어요.",
+      "nl": "Deze vaccinatie bestaat niet meer."
+    },
+    "vaccinations.field.series": {
+      "de": "Serie",
+      "en": "Series",
+      "es": "Serie",
+      "ko": "접종 순서",
+      "nl": "Reeks"
+    },
+    "vaccinations.form.lotExpiry": {
+      "de": "Ablaufdatum der Charge",
+      "en": "Lot expiry date",
+      "es": "Caducidad del lote",
+      "ko": "로트 유효기간",
+      "nl": "Vervaldatum batch"
+    },
+    "vaccinations.form.lotExpiryDate": {
+      "de": "Läuft ab am",
+      "en": "Expires on",
+      "es": "Caduca el",
+      "ko": "만료일",
+      "nl": "Vervalt op"
+    },
+    "environment.weather.section": {
+      "de": "Wetter",
+      "en": "Weather",
+      "es": "Tiempo",
+      "ko": "날씨",
+      "nl": "Weer"
+    },
+    "environment.weather.low": {
+      "de": "Nachttiefstwert",
+      "en": "Overnight low",
+      "es": "Mínima nocturna",
+      "ko": "밤 최저 기온",
+      "nl": "Laagste nachttemperatuur"
+    },
+    "environment.weather.high": {
+      "de": "Tageshöchstwert",
+      "en": "Daytime high",
+      "es": "Máxima diurna",
+      "ko": "낮 최고 기온",
+      "nl": "Hoogste dagtemperatuur"
+    },
+    "environment.weather.precipitation": {
+      "de": "Niederschlag",
+      "en": "Precipitation",
+      "es": "Precipitación",
+      "ko": "강수량",
+      "nl": "Neerslag"
+    },
+    "environment.weather.pressureSwing": {
+      "de": "Druckschwankung",
+      "en": "Pressure swing",
+      "es": "Variación de presión",
+      "ko": "기압 변화",
+      "nl": "Luchtdrukschommeling"
+    },
+    "environment.weather.flag.hotNight": {
+      "de": "Warme Nacht",
+      "en": "Warm night",
+      "es": "Noche cálida",
+      "ko": "더운 밤",
+      "nl": "Warme nacht"
+    },
+    "environment.weather.flag.veryPoorAir": {
+      "de": "Sehr schlechte Luft",
+      "en": "Very poor air",
+      "es": "Aire muy malo",
+      "ko": "대기질 매우 나쁨",
+      "nl": "Zeer slechte luchtkwaliteit"
+    },
+    "environment.weather.flag.highPollen %@": {
+      "de": "Viel Pollen: %@",
+      "en": "High pollen: %@",
+      "es": "Mucho polen: %@",
+      "ko": "꽃가루 많음: %@",
+      "nl": "Veel pollen: %@"
+    },
+    "environment.weather.pollen.alder": {
+      "de": "Erle",
+      "en": "alder",
+      "es": "aliso",
+      "ko": "오리나무",
+      "nl": "els"
+    },
+    "environment.weather.pollen.birch": {
+      "de": "Birke",
+      "en": "birch",
+      "es": "abedul",
+      "ko": "자작나무",
+      "nl": "berk"
+    },
+    "environment.weather.pollen.grass": {
+      "de": "Gräser",
+      "en": "grass",
+      "es": "gramíneas",
+      "ko": "잔디",
+      "nl": "gras"
+    },
+    "environment.weather.pollen.mugwort": {
+      "de": "Beifuß",
+      "en": "mugwort",
+      "es": "artemisa",
+      "ko": "쑥",
+      "nl": "bijvoet"
+    },
+    "environment.weather.pollen.olive": {
+      "de": "Olive",
+      "en": "olive",
+      "es": "olivo",
+      "ko": "올리브",
+      "nl": "olijf"
+    },
+    "environment.weather.pollen.ragweed": {
+      "de": "Ambrosia",
+      "en": "ragweed",
+      "es": "ambrosía",
+      "ko": "돼지풀",
+      "nl": "ambrosia"
     }
   },
   "kept": {

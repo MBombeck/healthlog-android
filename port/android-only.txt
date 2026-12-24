@@ -56,3 +56,11 @@ designsystem/src/main/**/Text.kt: Text
 designsystem/src/main/**/TextField.kt: TextField and SecureField
 designsystem/src/main/**/ViewThatFits.kt: ViewThatFits
 designsystem/src/main/**/designsystem/SteadyDialog.kt: the window of a sheet, an alert and a menu, which outlives a change of the text size
+core/src/main/**/models/LenientDecoding.kt: `try?` before a field, and a list that skips what it cannot read
+core/src/main/**/models/Vaccination.kt: new in iOS 1.7.3, gets its row when the reference moves
+core/src/main/**/models/DayWeather.kt: new in iOS 1.7.3, gets its row when the reference moves
+data/src/main/**/repositories/VaccinationsRepository.kt: new in iOS 1.7.3, gets its row when the reference moves
+data/src/main/**/stores/VaccinationsStore.kt: new in iOS 1.7.3, gets its row when the reference moves
+feature/healthrecord/src/main/**/screens/vaccinations/*.kt: new in iOS 1.7.3, gets its rows when the reference moves
+feature/healthrecord/src/main/**/screens/HealthRecordRoutes.kt: the pages of the record on a stack, and its ways into other modules
+feature/healthrecord/src/main/**/screens/shared/FormHelpers.kt: two lines the forms of the record share

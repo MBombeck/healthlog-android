@@ -11,8 +11,10 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.test.core.app.ApplicationProvider
 import dev.healthlog.android.cache.SWRCache
+import dev.healthlog.android.designsystem.HLNavigationPage
 import dev.healthlog.android.designsystem.NavigationStack
 import dev.healthlog.android.designsystem.localizedString
+import dev.healthlog.android.designsystem.pop
 import dev.healthlog.android.medicalsources.MedicalSourceCatalog
 import dev.healthlog.android.repositories.OutboxStore
 import dev.healthlog.android.repositories.PlainOutboxPayloads
@@ -57,7 +59,21 @@ class MoreCapture(private val variant: CaptureVariant) : ScreenCapture(variant) 
                 opened += uri
             }
         },
-    ) { NavigationStack(container.appRouter.morePath, root = { MoreScreen(container) }, destination = { HlMoreDestinations(it, container) }) }
+    ) {
+        NavigationStack(
+            container.appRouter.morePath,
+            root = { MoreScreen(container) },
+            // The pages of the health record are another module's; the shell puts them here.
+            destination = { if (it in healthRecord) HLNavigationPage(onBack = { container.appRouter.morePath.pop() }, title = "$it") {} else HlMoreDestinations(it, container) },
+        )
+    }
+
+    /** The rows that open a page of the app, by their identifier. */
+    private val pushes = mapOf(
+        MoreScreen.Layout.aboutMeRow.id to MoreRoute.aboutMe, MoreScreen.Layout.illnessRow.id to MoreRoute.illness,
+        MoreScreen.Layout.vaccinationsRow.id to MoreRoute.vaccinations, MoreScreen.Layout.environmentRow.id to MoreRoute.environment,
+    )
+    private val healthRecord: Set<Any> = pushes.values.toSet()
 
     @Test
     fun more() {
@@ -118,7 +134,13 @@ class MoreCapture(private val variant: CaptureVariant) : ScreenCapture(variant) 
                 val before = opened.size
                 onNodeWithTag(row.accessibilityIdentifier).performScrollTo().performClick()
                 waitForIdle()
-                assertEquals(row.id, before + 1, opened.size)
+                val page = pushes[row.id]
+                assertEquals(row.id, before + if (page == null) 1 else 0, opened.size)
+                if (page != null) {
+                    assertEquals(row.id, listOf<Any>(page), container.appRouter.morePath.toList())
+                    onNodeWithTag("BackButton").performClick()
+                    waitForIdle()
+                }
             }
             onNodeWithTag(MoreScreen.Layout.gearToolbarAccessibilityIdentifier).performScrollTo().performClick()
             waitForIdle()

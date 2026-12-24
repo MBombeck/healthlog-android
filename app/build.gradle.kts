@@ -85,6 +85,7 @@ dependencies {
     implementation(project(":feature:charts"))
     implementation(project(":feature:signin"))
     implementation(project(":feature:settings"))
+    implementation(project(":feature:healthrecord"))
     implementation(libs.activity.compose)
     implementation(libs.lifecycle.runtime.compose)
 

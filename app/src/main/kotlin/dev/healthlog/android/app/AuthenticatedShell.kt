@@ -30,6 +30,7 @@ import dev.healthlog.android.designsystem.HLUndoToastSlot
 import dev.healthlog.android.designsystem.LocalScrollsToTop
 import dev.healthlog.android.designsystem.NavigationStack
 import dev.healthlog.android.designsystem.OnChange
+import dev.healthlog.android.designsystem.PushedPage
 import dev.healthlog.android.designsystem.ReachabilityBanner
 import dev.healthlog.android.designsystem.Sheet
 import dev.healthlog.android.designsystem.Tab
@@ -46,11 +47,16 @@ import dev.healthlog.android.models.MetricKind
 import dev.healthlog.android.models.ModuleKey
 import dev.healthlog.android.models.RelatedLink
 import dev.healthlog.android.repositories.MedicationAlreadyTaken
+import dev.healthlog.android.screens.HealthRecordDestinations
+import dev.healthlog.android.screens.HealthRecordDoor
+import dev.healthlog.android.screens.HealthRecordRoutes
 import dev.healthlog.android.screens.capture.CapturePickerSheet
+import dev.healthlog.android.screens.illness.SymptomQuickEntryPage
 import dev.healthlog.android.screens.insights.InsightsMetricRoutes
 import dev.healthlog.android.screens.insights.InsightsMetricScreen
 import dev.healthlog.android.screens.insights.InsightsMetricScreenState
 import dev.healthlog.android.screens.insights.InsightsMetricServices
+import dev.healthlog.android.screens.isHealthRecordRoute
 import dev.healthlog.android.screens.medications.MedicationIntakeForm
 import dev.healthlog.android.screens.medications.MedicationsDestinations
 import dev.healthlog.android.screens.medications.MedicationsScreen
@@ -116,6 +122,13 @@ private class AuthenticatedShellState(private val container: AppContainer) {
             delay(3.seconds)
             quickIntakeQueuedAt = null
         }
+    }
+
+    /** From `AppRouter+SymptomEntry.swift`: the page stands on the stack of the first tab. */
+    fun openSymptomQuickEntry() {
+        router.selectedTab = TabIdentifier.home
+        router.homePath.clear()
+        router.homePath += PushedPage { SymptomQuickEntryPage(container, onBack = { router.homePath.pop() }) }
     }
 
     /** Chosen in the picker, done once the picker is on its way out. */
@@ -232,8 +245,29 @@ private fun TabContent(tab: TabIdentifier, container: AppContainer) {
                 },
                 destination = { if (it is MetricKind) MetricPage(it, container) else MedicationsDestinations(it, container, router.insightsPath) },
             )
-        TabIdentifier.more -> NavigationStack(router.morePath, root = { MoreScreen(container) }, destination = { HlMoreDestinations(it, container) })
+        TabIdentifier.more -> NavigationStack(router.morePath, root = { MoreScreen(container) }, destination = { MorePage(it, container) })
     }
+}
+
+/** The pages of the record and of a medication it names stand on the same stack as the settings. */
+@Composable
+private fun MorePage(route: Any, container: AppContainer) {
+    val path = container.appRouter.morePath
+    when {
+        isHealthRecordRoute(route) -> HealthRecordDestinations(route, container, healthRecordRoutes(container), onBack = { path.pop() })
+        route is MedicationDetailRoute -> MedicationsDestinations(route, container, path)
+        else -> HlMoreDestinations(route, container)
+    }
+}
+
+/** Where the record leads into areas that are only in the browser yet. */
+@Composable
+private fun healthRecordRoutes(container: AppContainer): HealthRecordRoutes {
+    val openURL = LocalUriHandler.current
+    fun web(area: WebArea) = HealthRecordDoor(leavesApp = true) { openURL.open(area, container.configuredServer) }
+    return HealthRecordRoutes(
+        editProfile = web(WebArea.profile), injectionSites = web(WebArea.injectionSites), labs = web(WebArea.labs), documents = web(WebArea.documents),
+    )
 }
 
 @Composable
@@ -241,6 +275,7 @@ private fun MetricPage(kind: MetricKind, container: AppContainer) {
     val path = container.appRouter.insightsPath
     val openURL = LocalUriHandler.current
     val server = container.configuredServer
+    val routes = healthRecordRoutes(container)
     val state = rememberPageStore("metric") { InsightsMetricScreenState(kind, container.makeChartDetailStore(kind), InsightsMetricServices(container)) }
     InsightsMetricScreen(
         state,
@@ -250,7 +285,7 @@ private fun MetricPage(kind: MetricKind, container: AppContainer) {
             openRecord = { link ->
                 when (link.kind) {
                     RelatedLink.Kind.medication -> { { path += MedicationDetailRoute(link.recordID) } }
-                    RelatedLink.Kind.conditionEpisode -> { { openURL.open(WebArea.illness, server) } }
+                    RelatedLink.Kind.conditionEpisode -> routes.openRelated(link, container, path)
                     // The chart marks nothing else.
                     else -> null
                 }
@@ -279,9 +314,11 @@ private fun CapturePicker(shell: AuthenticatedShellState, container: AppContaine
         if (!wasShown || isShown) return@OnChange
         val action = shell.pendingCaptureAction ?: return@OnChange
         shell.pendingCaptureAction = null
-        when (val area = webArea(action)) {
-            null -> shell.showIntakeForm = true
-            else -> openURL.open(area, container.configuredServer)
+        val area = webArea(action)
+        when {
+            area != null -> openURL.open(area, container.configuredServer)
+            action == CapturePickerSheet.CaptureAction.symptom -> shell.openSymptomQuickEntry()
+            else -> shell.showIntakeForm = true
         }
     }
     Sheet(shell.showCapturePicker, onDismiss = { shell.showCapturePicker = false }) {
@@ -308,9 +345,8 @@ private fun CapturePicker(shell: AuthenticatedShellState, container: AppContaine
 /** Null: the app does it itself. */
 private fun webArea(of: CapturePickerSheet.CaptureAction): WebArea? = when (of) {
     CapturePickerSheet.CaptureAction.measurement -> WebArea.measurements
-    CapturePickerSheet.CaptureAction.medication -> null
+    CapturePickerSheet.CaptureAction.medication, CapturePickerSheet.CaptureAction.symptom -> null
     CapturePickerSheet.CaptureAction.mood -> WebArea.mood
-    CapturePickerSheet.CaptureAction.symptom -> WebArea.illness
 }
 
 /** From `SymptomEventsRepository.swift`. */

@@ -19,7 +19,17 @@ class GuardsTest {
         "OnboardingDraftStore" to "what was typed before the sign-in; the next setup begins with resetOnboarding",
         "OutboxStore" to "unsent writes wait for their owner; OutboxQueue.clearAll empties it when nobody will come back",
         "AndroidKeychainStore" to "AuthService takes the credentials out; the id of the device stays",
+        "AnamnesisFactsStore" to "belongs to its page, and no page outlives the sign-out",
+        "LifeCircumstancesStore" to "the same",
+        "MovementStore" to "the same",
+        "SeizureTimerStore" to "SeizuresStore empties it",
     )
+
+    /** The answers about life circumstances: one nobody can read is left out or says so, and never passes for another, as on iOS. */
+    private val lifeAnswers = listOf(
+        "LifeSectionKey", "LifeFactKind", "LifeTobaccoProduct", "LifeWorkSituation", "LifeWorkPhysicalNature", "LifeWorkExposure", "LifeDietPattern", "LifeDietSpecific",
+        "LifeLatestCaffeine", "LifeHealthGoal", "LifeWeekday", "LifeDerived.PackYears.Status", "LifeDerived.ScreeningHint.HintID", "LifeDerived.ScreeningHint.Status",
+    ).associate { "dev.healthlog.android.models.lifecircumstances.$it" to "stands above" }
 
     /** Enums that may throw on a new value, each with its reason. */
     private val mayThrow = mapOf(
@@ -32,7 +42,8 @@ class GuardsTest {
         "dev.healthlog.android.models.InjectionSite" to "the wire carries it as text; this is the form of the app's own cache",
         "dev.healthlog.android.models.Weekday" to "the wire carries the days as text and skips a number that is no day; this is the form of the app's own cache",
         "dev.healthlog.android.widgetshared.MedicationIntakeOutcome" to "stands in the app's own ledger only",
-    )
+        "dev.healthlog.android.models.AnamnesisFactKind" to "AnamnesisFactsPayload leaves out a fact of a kind it does not know",
+    ) + lifeAnswers
 
     @Test
     fun `account-wipe, every store takes part in the logout`() =

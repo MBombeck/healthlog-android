@@ -78,7 +78,7 @@ fun rememberReminderFix(reminders: LocalReminders, onAnswer: (Boolean) -> Unit =
     }
 }
 
-internal const val askedForNotificationsKey = "hl.reminders.askedForNotifications"
+const val askedForNotificationsKey = "hl.reminders.askedForNotifications"
 
 /**
  * On the page of the medications: what keeps the reminders from coming, one

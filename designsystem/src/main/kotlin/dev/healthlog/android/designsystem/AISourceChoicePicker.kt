@@ -77,7 +77,12 @@ private fun AISourceCardView(option: AISourceCard, isSelected: Boolean, onSelect
             Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(HLSpace.md), Alignment.Top) {
                 IconChip(option.symbol)
                 // Beside the symbol the words would keep half a card in large type and break inside.
-                if (large) Spacer(Modifier.weight(1f)) else ChoiceText(option, Modifier.weight(1f))
+                if (large) {
+                    Spacer(Modifier.weight(1f))
+                } else {
+                    // `Spacer(minLength:)` with the gap on its other side: it decides where the words break.
+                    ChoiceText(option, Modifier.weight(1f).padding(end = HLSpace.md + HLSpace.sm))
+                }
                 if (!isDisabled) {
                     Image(
                         if (isSelected) "checkmark.circle.fill" else "circle",

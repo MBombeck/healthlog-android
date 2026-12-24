@@ -101,6 +101,9 @@ object RootView {
 @Composable
 fun RootView(container: AppContainer) = CompositionLocalProvider(LocalSyncState provides container.syncStateStore) {
     val foreground = remember(container) { ForegroundCoordinator(container) }
+    val lock = remember(container) { AppLock(container) }
+    // Above the lock: it takes the pages away while the person is in the browser or in Health Connect, and the answer has to arrive all the same.
+    val permissions = rememberOnboardingPermissions(container, lock)
     LaunchedEffect(container) {
         container.authStore.bootstrap()
         // Without a session every one of these requests would be refused.
@@ -108,7 +111,11 @@ fun RootView(container: AppContainer) = CompositionLocalProvider(LocalSyncState 
     }
     // `.task(id: phaseKey)`
     val phaseKey = container.authStore.phase::class
-    OnChange(phaseKey) { _, _ -> foreground.retire() }
+    OnChange(phaseKey) { _, _ ->
+        foreground.retire()
+        // An answer for whoever was here before tells the next person nothing.
+        permissions.connection.invalidate()
+    }
     LaunchedEffect(phaseKey) {
         // Today's doses first.
         container.revalidateDoseStateOnOpen()
@@ -122,12 +129,12 @@ fun RootView(container: AppContainer) = CompositionLocalProvider(LocalSyncState 
         foreground.begin()
         onPauseOrDispose {}
     }
-    LockedContent(container) { RootContent(container) }
+    LockedContent(container, lock) { RootContent(container, permissions) }
 }
 
 @OptIn(ExperimentalComposeUiApi::class)
 @Composable
-private fun RootContent(container: AppContainer) {
+private fun RootContent(container: AppContainer, permissions: PhoneOnboardingPermissions) {
     fun <T> fade(): FiniteAnimationSpec<T> = tween(300, easing = EaseInOut)
     val alpha = hlAnimation(fade<Float>())
     val offset = hlAnimation(fade<IntOffset>())
@@ -145,11 +152,11 @@ private fun RootContent(container: AppContainer) {
     ) { shown ->
         when (shown) {
             RootView.Content.loading -> LoadingScreen()
-            RootView.Content.onboarding -> OnboardingFlow(container)
+            RootView.Content.onboarding -> OnboardingFlow(container, permissions)
             RootView.Content.serverAddress -> ServerAddressGate(container)
             RootView.Content.disclaimer -> DisclaimerGate(container)
             RootView.Content.mfaEnrollment -> MfaEnrollmentGate(container)
-            RootView.Content.shell -> AuthenticatedShell(container)
+            RootView.Content.shell -> AuthenticatedShell(container, permissions)
         }
     }
 }

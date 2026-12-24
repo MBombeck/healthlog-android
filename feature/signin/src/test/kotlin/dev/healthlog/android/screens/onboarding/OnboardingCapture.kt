@@ -61,7 +61,7 @@ class OnboardingCapture(variant: CaptureVariant) : ScreenCapture(variant) {
 
     @Test
     fun welcome() {
-        val screen = capture("onboarding-welcome") { OnboardingFlow(remember { container(address = null) }) }
+        val screen = capture("onboarding-welcome") { OnboardingFlow(remember { container(address = null) }, FakeOnboardingPermissions()) }
         assertTrue(screen.elements.any { it.id == "onboarding.welcome.cta" })
         assertTrue(screen.elements.any { it.id == "onboarding.progress" })
     }
@@ -69,7 +69,7 @@ class OnboardingCapture(variant: CaptureVariant) : ScreenCapture(variant) {
     @Test
     fun serverAddress() {
         capture("onboarding-server-address") {
-            OnboardingFlow(remember { container(address = null).apply { onboardingDraft.step = OnboardingStep.serverURL } })
+            OnboardingFlow(remember { container(address = null).apply { onboardingDraft.step = OnboardingStep.serverURL } }, FakeOnboardingPermissions())
         }
     }
 
@@ -78,7 +78,7 @@ class OnboardingCapture(variant: CaptureVariant) : ScreenCapture(variant) {
         val screen = capture("onboarding-server-address-fehler", before = {
             onNodeWithTag("onboarding.serverCustom").performTextInput("https://")
             onNodeWithTag("onboarding.serverURLContinue").performClick()
-        }) { OnboardingFlow(remember { container(address = null).apply { onboardingDraft.step = OnboardingStep.serverURL } }) }
+        }) { OnboardingFlow(remember { container(address = null).apply { onboardingDraft.step = OnboardingStep.serverURL } }, FakeOnboardingPermissions()) }
         assertTrue(screen.elements.any { it.id == "onboarding.backButton" })
     }
 
@@ -88,7 +88,7 @@ class OnboardingCapture(variant: CaptureVariant) : ScreenCapture(variant) {
             onNodeWithTag("onboarding.serverURLAccessHeaders").performClick()
             waitForIdle()
             onNodeWithTag("serverAccessHeaders.preset.cloudflare", useUnmergedTree = true).performClick()
-        }) { OnboardingFlow(remember { container(address = null).apply { onboardingDraft.step = OnboardingStep.serverURL } }) }
+        }) { OnboardingFlow(remember { container(address = null).apply { onboardingDraft.step = OnboardingStep.serverURL } }, FakeOnboardingPermissions()) }
     }
 
     /** The same rows as a page of the settings, with a check in the bar. */
@@ -103,7 +103,10 @@ class OnboardingCapture(variant: CaptureVariant) : ScreenCapture(variant) {
     @Test
     fun deletionReceipt() {
         val screen = capture("deletion-receipt") {
-            OnboardingFlow(remember { container().apply { authStore.deletionReceipt = AccountDeletionReceipt(Instant.parse("2027-01-29T09:00:00Z")) } })
+            OnboardingFlow(
+                remember { container().apply { authStore.deletionReceipt = AccountDeletionReceipt(Instant.parse("2027-01-29T09:00:00Z")) } },
+                FakeOnboardingPermissions(),
+            )
         }
         assertTrue(screen.elements.any { it.id == "account.deleted.receipt.ok" })
     }

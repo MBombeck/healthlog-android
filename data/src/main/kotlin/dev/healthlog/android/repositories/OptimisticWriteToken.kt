@@ -28,7 +28,6 @@ internal object OptimisticConflictCode {
     const val notificationPrefs = "notification_prefs_conflict"
     const val healthScoreConfig = "health_score_config_conflict"
     const val modules = "modules_conflict"
-    const val aboutMe = "about_me_conflict"
     const val moodTagLayout = "mood_tag_layout_conflict"
 }
 

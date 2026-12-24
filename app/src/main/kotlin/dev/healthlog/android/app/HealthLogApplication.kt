@@ -8,6 +8,7 @@ import dev.healthlog.android.designsystem.IcuFormats
 import dev.healthlog.android.designsystem.ResourceCatalogue
 import dev.healthlog.android.models.descriptor
 import dev.healthlog.android.models.displayName
+import dev.healthlog.android.services.HealthConnectSync
 import dev.healthlog.android.services.HealthLogHost
 import dev.healthlog.android.services.NotificationChannels
 import dev.healthlog.android.stores.AppContainer
@@ -36,6 +37,8 @@ class HealthLogApplication : Application(), HealthLogHost {
         LocaleFormats.current = IcuFormats
         Localized.catalogue = ResourceCatalogue { resources }
         NotificationChannels.create(this)
+        // Before WorkManager starts a run of the health data, which can start the process.
+        HealthConnectSync.of(this)
         // A reminder may start the process before the phone was ever unlocked. The keys and the databases are closed then.
         if (getSystemService(UserManager::class.java).isUserUnlocked) container
     }

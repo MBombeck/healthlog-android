@@ -92,7 +92,8 @@ internal fun HubRow.Destination.follow(path: SnapshotStateList<Any>?, openURL: U
 }
 
 // omitted: devices, siri, t_devices_4ba5, t_siri_shortcuts_dc3a, t_paired_devices_add_new_feaa, t_voice_logging_phrases_automations_728d: Bluetooth devices and Siri are not part of the first version
-// omitted: hkReadiness, notificationAuthorizationStatus, notificationsCalloutSection, notificationsCalloutTitle: the page of the medications says what keeps a reminder from coming, and the notifications page has the way out
+// omitted: hkReadiness: Health Connect says on its own page how it stands
+// omitted: notificationAuthorizationStatus, notificationsCalloutSection, notificationsCalloutTitle: the page of the medications says what keeps a reminder from coming, and the notifications page has the way out
 // omitted: notificationsCalloutAction, notificationsCalloutSubtitle, runNotificationsCalloutAction: the page of the medications says what keeps a reminder from coming, and the notifications page has the way out
 // omitted: refreshNotificationStatus: the page of the medications says what keeps a reminder from coming, and the notifications page has the way out
 // inlined: hubSection, HLSettingsRow: one function draws each row, HLSettingsActionRow

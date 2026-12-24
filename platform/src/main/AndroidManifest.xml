@@ -10,8 +10,15 @@
     <!-- One question instead of a way through the settings. The build for Google Play goes without, see app/src/play. -->
     <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
 
-    <!-- Finds the browser that opens the sign-in page. -->
+    <!-- Asks Android to remove the separate sync app, once this one has taken over. Android asks the person. -->
+    <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES" />
+
+    <!-- Finds the browser that opens the sign-in page, the separate sync app, and the settings of a phone maker that puts apps to sleep. -->
     <queries>
+        <package android:name="dev.healthlog.sync" />
+        <package android:name="com.samsung.android.lool" />
+        <package android:name="com.samsung.android.sm" />
+        <package android:name="com.miui.securitycenter" />
         <intent>
             <action android:name="android.support.customtabs.action.CustomTabsService" />
         </intent>
@@ -66,6 +73,38 @@
                 <data android:host="oidc-callback" />
                 <data android:host="login-callback" />
             </intent-filter>
+            <!-- The one-time code that connects Health Connect. The web makes one link for this app and the separate one. -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+
+                <data
+                    android:host="pair"
+                    android:scheme="healthlog-sync" />
+            </intent-filter>
         </activity>
+
+        <!-- Where the dialog of Health Connect leads whoever asks what happens to the data: up to Android 13, and from 14 on. -->
+        <activity
+            android:name="dev.healthlog.android.services.HealthPrivacyActivity"
+            android:exported="true"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar">
+            <intent-filter>
+                <action android:name="androidx.health.ACTION_SHOW_PERMISSIONS_RATIONALE" />
+            </intent-filter>
+        </activity>
+        <activity-alias
+            android:name="dev.healthlog.android.services.ViewPermissionUsageActivity"
+            android:exported="true"
+            android:permission="android.permission.START_VIEW_PERMISSION_USAGE"
+            android:targetActivity="dev.healthlog.android.services.HealthPrivacyActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW_PERMISSION_USAGE" />
+
+                <category android:name="android.intent.category.HEALTH_PERMISSIONS" />
+            </intent-filter>
+        </activity-alias>
     </application>
 </manifest>

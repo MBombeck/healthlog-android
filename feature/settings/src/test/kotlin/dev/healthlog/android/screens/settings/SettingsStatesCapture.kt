@@ -27,15 +27,18 @@ import androidx.core.app.ActivityOptionsCompat
 import androidx.test.core.app.ApplicationProvider
 import dev.healthlog.android.designsystem.Sheet
 import dev.healthlog.android.models.ApiTokenMintResponse
+import dev.healthlog.android.models.SetupFeature
 import dev.healthlog.android.models.auth.MfaStatus
 import dev.healthlog.android.screens.personalsettings.EditProfileSheet
 import dev.healthlog.android.screens.settings.sub.McpTokenRevealSheet
+import dev.healthlog.android.services.ServerVersionInfo
 import dev.healthlog.android.stores.AccountSecurityStore
 import dev.healthlog.android.stores.IntegrationRoute
 import dev.healthlog.android.stores.SettingsIntegrationRoute
 import dev.healthlog.android.stores.SettingsRoute
 import dev.healthlog.android.testing.capture.CaptureVariant
 import dev.healthlog.android.testing.capture.ScreenCapture
+import dev.healthlog.android.util.KnownServerVersion
 import dev.healthlog.android.util.localized
 import java.io.File
 import java.time.Instant
@@ -95,6 +98,17 @@ class SettingsStatesCapture(private val variant: CaptureVariant) : ScreenCapture
 
     @Test
     fun profileRefused() = page("settings-refused", SettingsRoute.root, worldWithout("GET /api/user/profile")) { waitForTag("hl.errorBanner") }
+
+    /** Hidden in the browser while the app was running: the way back is there without a new start, and what the last try left is gone. */
+    @Test
+    fun `the account page asks how the setup card stands each time it opens`() {
+        val setup = "GET /api/setup" to
+            """{"person":{"status":"pending","currentStep":"units","segments":[],"planned":true,"cardShown":false,"cardDismissed":true,"tasks":[{"id":"source","status":"todo"}]}}"""
+        val world = world(setup)
+        KnownServerVersion.record(ServerVersionInfo("1.51.0", features = listOf(SetupFeature.key)), world.container.defaults)
+        drive({ world.Stack(SettingsRoute.account) }) { waitForTag("settings.account.showSetupCardRow") }
+        assertEquals(1, world.asked.count { it.path == "/api/setup" })
+    }
 
     @Composable
     private fun ProfileSheet(world: SettingsWorld) {

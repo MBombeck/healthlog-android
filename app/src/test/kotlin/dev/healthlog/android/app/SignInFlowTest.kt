@@ -74,7 +74,7 @@ class SignInFlowTest {
     private val server = MockWebServer()
     private val asked = CopyOnWriteArrayList<String>()
     private val keychain = InMemoryKeychain()
-    private val defaults = InMemoryUserDefaults()
+    private val defaults = InMemoryUserDefaults(mapOf(FirstLoginSyncBanner.completedDefaultsKey to true))
 
     @Volatile
     private var acknowledged = false

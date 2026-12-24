@@ -42,8 +42,9 @@ A row is `open`, `ported`, `adapter` (same interface, written for Android), `def
 | `Screens/Mood`, `Screens/MentalHealth`, `Screens/Cycle` | `:feature:wellbeing` | `screens.mood`, `screens.mentalhealth`, `screens.cycle` |
 | `App`, `Screens/Capture` | `:app` | `app`, `screens.capture` |
 | Keychain, browser sign-in, notifications, background, health data | `:platform` | `services` |
+| nothing: Health Connect to the server, the code of the separate sync app | `:core-sync` | `dev.healthlog.sync` |
 
-`port/map.tsv` names the target of every file. Dependencies point one way: `:core`, then `:data` and `:designsystem`, then `:platform` and the features, then `:app`. `:core` has no Android import. If a protocol and its implementation sit in one Swift file, the protocol goes to `:core` and the implementation to `:platform`. `internal` in Swift spans the whole app; where that crosses a module here, it becomes `public`.
+`port/map.tsv` names the target of every file. Dependencies point one way: `:core`, then `:data` and `:designsystem`, then `:platform` and the features, then `:app`. `:core-sync` stands beside them and only `:platform` reads it. `:feature:signin` may read `:feature:settings`, because the setup asks for fields of the profile; the other way is closed. `:core` has no Android import. If a protocol and its implementation sit in one Swift file, the protocol goes to `:core` and the implementation to `:platform`. `internal` in Swift spans the whole app; where that crosses a module here, it becomes `public`.
 
 ## Same look, different effect
 
@@ -653,6 +654,8 @@ private fun MedicationDetail(route: MedicationsRoute.Detail, router: AppRouter) 
 ```
 
 An area this app does not have yet is an entry of `WebArea` in `:feature:settings`: its row or tab opens the page of the person's own server in the browser. When the screen comes, its entry goes. No control leads nowhere.
+
+The lock of the app takes every page out of the composition, also while a page waits for another app: thirty seconds in the browser are enough. What asks the phone or the browser and goes on afterwards is therefore registered above the lock, in `RootView`, together with what the page shows of it (`PhoneOnboardingPermissions`), and waits with `front()` before it asks the next question.
 
 Back is the system's gesture. The round button at the top left calls the same `onBack`. A page with unsaved input uses `BackHandler` where iOS uses `hlDiscardGuard`.
 

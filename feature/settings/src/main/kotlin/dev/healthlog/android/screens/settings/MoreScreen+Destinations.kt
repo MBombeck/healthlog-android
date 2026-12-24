@@ -62,6 +62,7 @@ private fun SettingsRouteDestination(route: SettingsRoute, container: AppContain
     SettingsRoute.twoFactor -> TwoFactorManagementScreen(container, onBack)
     SettingsRoute.sessions -> SessionsScreen(container, onBack)
     SettingsRoute.serverAccessHeaders -> error("the shell opens it: its editor belongs to the sign-in")
+    SettingsRoute.appleHealthDetail -> error("the shell opens it: only a page of the app can put the questions to the phone")
     SettingsRoute.sourcePriorityEditor -> SourcePriorityEditorScreen(container, onBack)
     SettingsRoute.importData -> ImportDataScreen(container, onBack)
     SettingsRoute.licenses -> SettingsLicensesScreen(onBack)
@@ -69,5 +70,5 @@ private fun SettingsRouteDestination(route: SettingsRoute, container: AppContain
 
 // omitted: destination: `route`
 // omitted: MoreDestinations, MoreRouteDestination, SidebarDestinationScreen: one function here; the other values open in the browser, see WebArea
-// inlined: ServerAccessHeadersScreen: the shell opens it, see AuthenticatedShell
-// omitted: SettingsNotificationsScreen, SettingsAppleHealthImportScreen, AppleHealthIntegrationDetailScreen, MeasurementRemindersScreen, CycleScreen: pages of areas that are not here yet
+// inlined: ServerAccessHeadersScreen, AppleHealthIntegrationDetailScreen: the shell opens them, see AuthenticatedShell
+// omitted: SettingsNotificationsScreen, SettingsAppleHealthImportScreen, MeasurementRemindersScreen, CycleScreen: pages of areas that are not here yet

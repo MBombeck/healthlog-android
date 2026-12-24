@@ -307,3 +307,15 @@ qrcode | qr_code_2
 stopwatch.fill | timer | fill
 tray.full | inbox
 watch.analog | watch
+arrow.down.circle | arrow_circle_down
+bubble.left | chat_bubble
+flask | science
+list.clipboard | assignment
+person.badge.plus | person_add
+play | play_arrow
+powerplug | power
+scope | my_location
+speaker.wave.3.fill | volume_up | fill
+square.grid.2x2 | grid_view
+stop.circle | stop_circle
+touchid | fingerprint

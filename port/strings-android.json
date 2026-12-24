@@ -191,6 +191,104 @@
       "nl": "Coaching met AI.",
       "ru": "ИИ-тренер.",
       "zh-Hans": "AI 教练。"
+    },
+    "Connect to Apple Health": {
+      "en": "Connect to Health Connect",
+      "de": "Mit Health Connect verbinden",
+      "es": "Conectar con Health Connect",
+      "ko": "Health Connect에 연결",
+      "nl": "Verbinden met Health Connect"
+    },
+    "HealthLog reads values from Apple Health and writes your entries back. You stay in control per data type.": {
+      "en": "HealthLog reads values from Health Connect. You stay in control per data type.",
+      "de": "HealthLog liest Werte aus Health Connect. Du behältst die Kontrolle pro Datentyp.",
+      "es": "HealthLog lee valores de Health Connect. Tú decides para cada tipo de datos.",
+      "ko": "HealthLog는 Health Connect에서 값을 읽어요. 데이터 유형별로 직접 관리할 수 있어요.",
+      "nl": "HealthLog leest waarden uit Health Connect. Je houdt per gegevenstype zelf de controle."
+    },
+    "onboarding.permission.healthKit.failed": {
+      "en": "Health Connect couldn't be connected. No values were imported.",
+      "de": "Health Connect konnte nicht verbunden werden. Es wurden keine Werte übernommen.",
+      "es": "No se pudo conectar Health Connect. No se importó ningún valor.",
+      "ko": "Health Connect를 연결하지 못했어요. 가져온 값은 없어요.",
+      "nl": "Health Connect kon niet worden gekoppeld. Er zijn geen waarden geïmporteerd."
+    },
+    "onboarding.healthkit.row.nutrition": {
+      "en": "Nutrition and hydration",
+      "de": "Ernährung und Flüssigkeit",
+      "es": "Nutrición e hidratación",
+      "ko": "영양 및 수분 섭취",
+      "nl": "Voeding en vocht"
+    },
+    "HealthLog can add findings and a coach. Pick how — privately on your device, online from your provider, or not at all. You can change this anytime in Settings.": {
+      "en": "HealthLog can add findings and a coach. Pick how: online from your provider, with a key of your own, or not at all. You can change this anytime in Settings.",
+      "de": "HealthLog kann Einschätzungen und einen Coach ergänzen. Wähle, wie: online von deinem Anbieter, mit einem eigenen Schlüssel oder gar nicht. Du kannst das jederzeit in den Einstellungen ändern.",
+      "es": "HealthLog puede añadir hallazgos y un coach. Elige cómo: en línea a través de tu proveedor, con tu propia clave o de ninguna forma. Puedes cambiarlo cuando quieras en Ajustes.",
+      "ko": "HealthLog는 분석 결과와 코치를 제공할 수 있어요. 방식을 선택해 주세요: 제공업체를 통해 온라인으로, 내 키로, 또는 사용하지 않기. 설정에서 언제든지 바꿀 수 있어요.",
+      "nl": "HealthLog kan bevindingen en een coach toevoegen. Kies hoe: online via je provider, met een eigen sleutel of helemaal niet. Je kunt dit altijd wijzigen in Instellingen."
+    },
+    "Apple Health data types": {
+      "en": "Health Connect data types",
+      "de": "Health-Connect-Datentypen",
+      "es": "Tipos de datos de Health Connect",
+      "ko": "Health Connect 데이터 유형",
+      "nl": "Health Connect-gegevenstypen"
+    },
+    "settings.applehealth.history.title": {
+      "en": "History from Health Connect",
+      "de": "Verlauf aus Health Connect",
+      "es": "Historial de Health Connect",
+      "ko": "Health Connect의 이전 기록",
+      "nl": "Geschiedenis uit Health Connect"
+    },
+    "settings.applehealth.history.note": {
+      "en": "Your older history follows on its own, even while the app is closed.",
+      "de": "Dein älterer Verlauf folgt von selbst, auch wenn die App geschlossen ist.",
+      "es": "Tu historial anterior se irá enviando solo, incluso con la app cerrada.",
+      "ko": "이전 기록은 앱을 닫아 두어도 자동으로 이어서 전송돼요.",
+      "nl": "Je oudere geschiedenis volgt vanzelf, ook als de app gesloten is."
+    },
+    "settings.applehealth.history.running": {
+      "en": "Running. You can close the app.",
+      "de": "Läuft. Du kannst die App schließen.",
+      "es": "En curso. Puedes cerrar la app.",
+      "ko": "실행 중이에요. 앱을 닫아도 돼요.",
+      "nl": "Bezig. Je kunt de app sluiten."
+    },
+    "health.permissions.nav_row": {
+      "en": "Show Health Connect access",
+      "de": "Health-Connect-Zugriff anzeigen",
+      "es": "Mostrar acceso a Health Connect",
+      "ko": "Health Connect 접근 권한 보기",
+      "nl": "Toegang tot Health Connect tonen"
+    },
+    "Apple Health not connected": {
+      "en": "Health Connect not connected",
+      "de": "Health Connect nicht verbunden",
+      "es": "Health Connect no conectado",
+      "ko": "Health Connect 연결 안 됨",
+      "nl": "Health Connect niet verbonden"
+    },
+    "HealthLog can't read your Apple Health data. Tap to connect.": {
+      "en": "HealthLog can't read your data in Health Connect. Tap to connect.",
+      "de": "HealthLog kann deine Daten in Health Connect nicht abrufen. Tippe zum Verbinden.",
+      "es": "HealthLog no puede leer tus datos de Health Connect. Toca para conectar.",
+      "ko": "HealthLog가 Health Connect의 데이터를 읽을 수 없어요. 탭해서 연결해 주세요.",
+      "nl": "HealthLog kan je gegevens in Health Connect niet lezen. Tik om te verbinden."
+    },
+    "You declined Apple Health. Tap to allow it in iPhone Settings.": {
+      "en": "You declined Health Connect. Tap to allow it in Settings.",
+      "de": "Du hast Health Connect abgelehnt. Tippe, um es in den Einstellungen freizugeben.",
+      "es": "Rechazaste Health Connect. Toca para permitirlo en Ajustes.",
+      "ko": "Health Connect 접근을 거부했어요. 탭해서 설정에서 허용하세요.",
+      "nl": "Je hebt Health Connect geweigerd. Tik om het toe te staan in de instellingen."
+    },
+    "Read and write access to vitals": {
+      "en": "Read access to vitals",
+      "de": "Lesezugriff auf Vitalwerte",
+      "es": "Acceso de lectura a las constantes vitales",
+      "ko": "바이탈 읽기 권한",
+      "nl": "Leestoegang tot vitale waarden"
     }
   },
   "added": {
@@ -1616,6 +1714,132 @@
       "es": "Health Connect, con la app de Android",
       "ko": "Android 앱을 통한 Health Connect",
       "nl": "Health Connect, via de Android-app"
+    },
+    "android.health.browser.title": {
+      "en": "One step in the browser",
+      "de": "Ein Schritt im Browser",
+      "es": "Un paso en el navegador",
+      "ko": "브라우저에서 한 단계",
+      "nl": "Eén stap in de browser"
+    },
+    "android.health.browser.text": {
+      "en": "Your server opens. Tap “Connect Android device” there, then the link to the app.",
+      "de": "Dein Server öffnet sich. Tippe dort auf „Android-Gerät verbinden“ und dann auf den Link zur App.",
+      "es": "Se abre tu servidor. Toca allí «Conectar dispositivo Android» y después el enlace a la app.",
+      "ko": "서버 페이지가 열려요. “Android 기기 연결”을 누른 다음 앱 링크를 눌러 주세요.",
+      "nl": "Je server wordt geopend. Tik daar op ‘Android-apparaat koppelen’ en dan op de link naar de app."
+    },
+    "android.health.syncApp.title": {
+      "en": "Takes over from HealthLog Sync",
+      "de": "Übernimmt von HealthLog Sync",
+      "es": "Sustituye a HealthLog Sync",
+      "ko": "HealthLog Sync를 대신해요",
+      "nl": "Neemt het over van HealthLog Sync"
+    },
+    "android.health.syncApp.text": {
+      "en": "If Android asks, open the link with HealthLog. Then remove HealthLog Sync, so nothing is sent twice.",
+      "de": "Fragt Android nach, öffne den Link mit HealthLog. Entferne danach HealthLog Sync, damit nichts doppelt gesendet wird.",
+      "es": "Si Android pregunta, abre el enlace con HealthLog. Después elimina HealthLog Sync para que nada se envíe dos veces.",
+      "ko": "Android가 물으면 HealthLog로 링크를 열어 주세요. 그런 다음 중복 전송을 막기 위해 HealthLog Sync를 삭제해 주세요.",
+      "nl": "Als Android het vraagt, open de link met HealthLog. Verwijder daarna HealthLog Sync, zodat niets dubbel wordt verstuurd."
+    },
+    "android.health.running": {
+      "en": "Health data is on its way",
+      "de": "Gesundheitsdaten werden übertragen",
+      "es": "Transfiriendo datos de salud",
+      "ko": "건강 데이터를 전송하고 있어요",
+      "nl": "Gezondheidsgegevens worden overgezet"
+    },
+    "android.health.problem.title": {
+      "en": "Health data no longer arrives",
+      "de": "Gesundheitsdaten kommen nicht mehr an",
+      "es": "Ya no llegan datos de salud",
+      "ko": "건강 데이터가 더 이상 전송되지 않아요",
+      "nl": "Er komen geen gezondheidsgegevens meer aan"
+    },
+    "android.health.problem.disconnected": {
+      "en": "This phone is no longer connected to your server.",
+      "de": "Dieses Telefon ist nicht mehr mit deinem Server verbunden.",
+      "es": "Este teléfono ya no está conectado a tu servidor.",
+      "ko": "이 휴대폰이 더 이상 서버에 연결되어 있지 않아요.",
+      "nl": "Deze telefoon is niet meer verbonden met je server."
+    },
+    "android.health.problem.notAllowed": {
+      "en": "HealthLog may no longer read Health Connect.",
+      "de": "HealthLog darf Health Connect nicht mehr lesen.",
+      "es": "HealthLog ya no puede leer Health Connect.",
+      "ko": "HealthLog가 더 이상 Health Connect를 읽을 수 없어요.",
+      "nl": "HealthLog mag Health Connect niet meer lezen."
+    },
+    "android.health.problem.noBackground": {
+      "en": "HealthLog may read Health Connect only while the app is open.",
+      "de": "HealthLog darf Health Connect nur lesen, solange die App offen ist.",
+      "es": "HealthLog solo puede leer Health Connect con la app abierta.",
+      "ko": "HealthLog는 앱이 열려 있을 때만 Health Connect를 읽을 수 있어요.",
+      "nl": "HealthLog mag Health Connect alleen lezen zolang de app open is."
+    },
+    "android.health.problem.healthConnect": {
+      "en": "Health Connect is missing or too old.",
+      "de": "Health Connect fehlt oder ist zu alt.",
+      "es": "Falta Health Connect o es demasiado antiguo.",
+      "ko": "Health Connect가 없거나 너무 오래된 버전이에요.",
+      "nl": "Health Connect ontbreekt of is te oud."
+    },
+    "android.health.problem.appTooOld": {
+      "en": "This app is too old for your server. Please update it.",
+      "de": "Diese App ist zu alt für deinen Server. Bitte aktualisiere sie.",
+      "es": "Esta app es demasiado antigua para tu servidor. Actualízala.",
+      "ko": "이 앱은 서버에 비해 너무 오래된 버전이에요. 업데이트해 주세요.",
+      "nl": "Deze app is te oud voor je server. Werk hem bij."
+    },
+    "android.health.obstacle.blocked": {
+      "en": "The battery use of HealthLog is restricted. Health data then arrives only while the app is open.",
+      "de": "Der Akkuverbrauch von HealthLog ist eingeschränkt. Gesundheitsdaten kommen dann nur an, solange die App offen ist.",
+      "es": "El uso de batería de HealthLog está restringido. Los datos de salud solo llegan con la app abierta.",
+      "ko": "HealthLog의 배터리 사용이 제한되어 있어요. 앱이 열려 있을 때만 건강 데이터가 전송돼요.",
+      "nl": "Het batterijgebruik van HealthLog is beperkt. Gezondheidsgegevens komen dan alleen aan zolang de app open is."
+    },
+    "android.health.obstacle.optimised": {
+      "en": "To save battery, Android holds HealthLog back. Health data then arrives late.",
+      "de": "Um Akku zu sparen, bremst Android HealthLog aus. Gesundheitsdaten kommen dann verspätet an.",
+      "es": "Para ahorrar batería, Android frena HealthLog. Los datos de salud llegan entonces con retraso.",
+      "ko": "배터리를 아끼기 위해 Android가 HealthLog를 제한해요. 건강 데이터가 늦게 전송될 수 있어요.",
+      "nl": "Om batterij te sparen houdt Android HealthLog tegen. Gezondheidsgegevens komen dan te laat aan."
+    },
+    "android.health.obstacle.samsung": {
+      "en": "Samsung puts apps to sleep that you rarely open. Add HealthLog to the apps that never sleep.",
+      "de": "Samsung versetzt selten geöffnete Apps in den Ruhezustand. Füge HealthLog zu den Apps hinzu, die nie schlafen.",
+      "es": "Samsung suspende las apps que abres poco. Añade HealthLog a las apps que nunca se suspenden.",
+      "ko": "삼성은 자주 열지 않는 앱을 절전 상태로 바꿔요. HealthLog를 절전 예외 앱에 추가해 주세요.",
+      "nl": "Samsung zet apps die je zelden opent in slaapstand. Voeg HealthLog toe aan de apps die nooit slapen."
+    },
+    "android.health.obstacle.autostart": {
+      "en": "Xiaomi starts HealthLog in the background only with autostart on.",
+      "de": "Xiaomi startet HealthLog im Hintergrund nur, wenn Autostart an ist.",
+      "es": "Xiaomi solo inicia HealthLog en segundo plano con el inicio automático activado.",
+      "ko": "Xiaomi는 자동 시작이 켜져 있어야 백그라운드에서 HealthLog를 시작해요.",
+      "nl": "Xiaomi start HealthLog alleen op de achtergrond als automatisch starten aanstaat."
+    },
+    "android.health.obstacle.unused": {
+      "en": "If you do not open HealthLog for a few months, Android takes its permissions away. Turn that off for this app.",
+      "de": "Öffnest du HealthLog einige Monate nicht, nimmt Android der App die Berechtigungen weg. Schalte das für diese App aus.",
+      "es": "Si no abres HealthLog durante unos meses, Android le quita los permisos. Desactívalo para esta app.",
+      "ko": "몇 달 동안 HealthLog를 열지 않으면 Android가 권한을 회수해요. 이 앱에서는 그 기능을 꺼 주세요.",
+      "nl": "Open je HealthLog een paar maanden niet, dan trekt Android de machtigingen in. Zet dat uit voor deze app."
+    },
+    "android.health.group.body": {
+      "en": "Vitals and body",
+      "de": "Vitalwerte und Körper",
+      "es": "Constantes vitales y cuerpo",
+      "ko": "바이탈과 신체",
+      "nl": "Vitale waarden en lichaam"
+    },
+    "android.health.history.limited": {
+      "en": "Health Connect shares only the last 30 days with HealthLog. Older values in HealthLog are kept.",
+      "de": "Health Connect teilt nur die letzten 30 Tage mit HealthLog. Ältere Werte in HealthLog bleiben erhalten.",
+      "es": "Health Connect solo comparte los últimos 30 días con HealthLog. Los valores anteriores en HealthLog se conservan.",
+      "ko": "Health Connect는 최근 30일의 데이터만 HealthLog와 공유해요. HealthLog에 있는 이전 값은 그대로 유지돼요.",
+      "nl": "Health Connect deelt alleen de laatste 30 dagen met HealthLog. Oudere waarden in HealthLog blijven behouden."
     }
   },
   "kept": {

@@ -318,7 +318,7 @@ def bolt_heart(weight, fill):
 
 # Plain shapes: what Material Symbols lacks, and the few that carry the
 # recognition of the tab bar and the medication card and look different there. Drawn from their idea (a
-# house with a chimney, a capsule beside a tablet, three stars), not from any outline.
+# house with a chimney, a capsule beside a tablet, three stars, a moon with three z), not from any outline.
 OWN = {
     "own:dashed_circle": lambda weight, fill: ring(12, 0.62, weight // 6),
     "own:dotted_circle": lambda weight, fill: dots(16, weight // 12),

@@ -7,6 +7,7 @@ import dev.healthlog.android.stores.foregroundDashboardSummary
 import dev.healthlog.android.stores.foregroundDrainOutboxIfReachable
 import dev.healthlog.android.stores.foregroundInsightsWarm
 import dev.healthlog.android.stores.foregroundNetworkRevalidate
+import dev.healthlog.android.stores.healthSyncAppOpened
 import dev.healthlog.android.stores.noteGivenUpUploads
 import dev.healthlog.android.stores.reconcilePendingWebDeletion
 import dev.healthlog.android.stores.revalidateDoseStateOnOpen
@@ -50,6 +51,7 @@ class ForegroundCoordinator(private val container: AppContainer) {
                 launch { container.foregroundInsightsWarm() }
                 // Once a minute at most. Yesterday's mood must not stand there as today's.
                 launch { container.moodStore.revalidateIfStale() }
+                launch { container.healthSyncAppOpened() }
             }
             container.sweepSWRCacheOnForeground()
             container.sweepReportFilesOnForeground()

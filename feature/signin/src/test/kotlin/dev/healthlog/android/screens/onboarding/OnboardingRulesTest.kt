@@ -3,6 +3,7 @@ package dev.healthlog.android.screens.onboarding
 import dev.healthlog.android.models.User
 import dev.healthlog.android.services.ServerReachabilityProbe.Outcome
 import dev.healthlog.android.stores.AuthStore.Phase
+import dev.healthlog.android.stores.OnboardingDraftStore
 import dev.healthlog.android.stores.OnboardingStep
 import dev.healthlog.android.stores.ServerAddressDraft
 import dev.healthlog.android.stores.WebLoginAvailability
@@ -39,15 +40,28 @@ class OnboardingRulesTest {
     @Test
     fun `the progress counts the steps that are walked and names no number in its label`() {
         val route = OnboardingFlowRoute.activeRoute()
-        assertEquals(listOf(OnboardingStep.welcome, OnboardingStep.serverURL, OnboardingStep.auth), route)
+        assertEquals(8, route.size)
         route.forEachIndexed { index, step ->
             val progress = OnboardingFlowRoute.progress(step)
             assertEquals(index + 1, progress.position)
-            assertEquals((index + 1) / 3.0, progress.fraction, 0.0001)
+            assertEquals((index + 1) / 8.0, progress.fraction, 0.0001)
             assertTrue(progress.label.none { it.isDigit() })
         }
         assertEquals(3, OnboardingFlowRoute.progress(OnboardingStep.checkingCompletion).position)
         assertEquals(1.0, OnboardingFlowRoute.progress(OnboardingStep.done).fraction, 0.0001)
+    }
+
+    /** Whoever signed out over the locked page left them behind, and the values of the headers are secrets. */
+    @Test
+    fun `what was typed in the settings does not wait for the next account`() {
+        val draft = OnboardingDraftStore()
+        draft.settingsAccessHeaderRows = listOf(ServerAddressDraft.Row("X-Access", "left behind"))
+        draft.changeServerAddress = "https://other.example.org"
+        draft.inviteToken = "kept"
+        draft.prepareForAppearance(phase = Phase.Unauthenticated)
+        assertNull(draft.settingsAccessHeaderRows)
+        assertNull(draft.changeServerAddress)
+        assertEquals("the walk itself goes on", "kept", draft.inviteToken)
     }
 
     @Test

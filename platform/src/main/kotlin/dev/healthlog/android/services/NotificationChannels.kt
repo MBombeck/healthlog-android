@@ -22,6 +22,9 @@ enum class NotificationChannels(val id: String, private val title: String, priva
 
     /** The session ended, a test. */
     notices("notices.v1", "android.reminders.channel.notices", NotificationManager.IMPORTANCE_DEFAULT),
+
+    /** Health data on its way, only as long as Android asks for a notification about it. */
+    healthSync("health.v1", "onboarding.progress.healthKit", NotificationManager.IMPORTANCE_LOW),
     ;
 
     /** Switched off in the settings of the system. */

@@ -61,5 +61,5 @@ val AIMode.choiceSubtitle: String
         AIMode.online -> localized("Richer findings and Coach from your server's AI provider. Needs a server connection.")
     }
 
-// omitted: iphone.gen3, onDeviceAvailability, onDeviceCardState, openAppleIntelligenceSettings: no assistant answers on the phone itself, see OnDeviceHealthText
+// omitted: iphone.gen3, t_open_settings_3f94, t_on_device_e624, t_generated_privately_on_your_iphone_works_19c3, onDeviceAvailability, onDeviceCardState, openAppleIntelligenceSettings: no assistant answers on the phone itself, see OnDeviceHealthText
 // omitted: coachChoice: the page of the coach asks for it and brings it along

@@ -19,6 +19,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
@@ -34,6 +35,7 @@ import dev.healthlog.android.stores.AppContainer
 import dev.healthlog.android.stores.AuthStore
 import dev.healthlog.android.util.HLClock
 import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
 /** The lock as `RootView` keeps it in its `@State`. */
@@ -62,6 +64,18 @@ internal class AppLock(private val container: AppContainer) {
         return locks
     }
 
+    /**
+     * Until the app is in front and open. Whether a return locks is decided
+     * before the app is in front, so it is known by then; the page of the
+     * system that opens the lock covers the app once more.
+     */
+    suspend fun awaitOpen(lifecycle: Lifecycle) {
+        do {
+            snapshotFlow { locked }.first { !it }
+            lifecycle.withResumed {}
+        } while (locked)
+    }
+
     suspend fun tryUnlock(ask: suspend () -> BiometricGate.Result) {
         // The page of the lock can still be tapped while it fades away.
         if (unlockInFlight || !locked) return
@@ -82,8 +96,7 @@ internal class AppLock(private val container: AppContainer) {
  * was open starts anew, as on iOS.
  */
 @Composable
-internal fun LockedContent(container: AppContainer, content: @Composable () -> Unit) {
-    val lock = remember(container) { AppLock(container) }
+internal fun LockedContent(container: AppContainer, lock: AppLock, content: @Composable () -> Unit) {
     val ask = rememberDeviceQuestion()
     val signOut = remember { LogoutConfirmationState() }
     val scope = rememberCoroutineScope()

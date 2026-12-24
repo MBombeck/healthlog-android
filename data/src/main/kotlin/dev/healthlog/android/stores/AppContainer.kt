@@ -7,6 +7,7 @@ import dev.healthlog.android.cache.CacheInvalidator
 import dev.healthlog.android.cache.SWRCache
 import dev.healthlog.android.cache.SWRCoordinator
 import dev.healthlog.android.models.MetricKind
+import dev.healthlog.android.models.SetupFeature
 import dev.healthlog.android.repositories.AIProviderRepository
 import dev.healthlog.android.repositories.AccountDataResetRepository
 import dev.healthlog.android.repositories.AccountSecurityRepository
@@ -22,6 +23,7 @@ import dev.healthlog.android.repositories.EnvironmentRepository
 import dev.healthlog.android.repositories.FamilyHistoryRepository
 import dev.healthlog.android.repositories.IllnessRepository
 import dev.healthlog.android.repositories.InsightsTargetsRepository
+import dev.healthlog.android.repositories.MeasurementCategoriesRepository
 import dev.healthlog.android.repositories.MeasurementsRepository
 import dev.healthlog.android.repositories.MedicationTherapyLogRepository
 import dev.healthlog.android.repositories.MedicationsRepository
@@ -46,6 +48,8 @@ import dev.healthlog.android.repositories.QuestionnaireWordingRepository
 import dev.healthlog.android.repositories.SeizuresRepository
 import dev.healthlog.android.repositories.SessionsRepository
 import dev.healthlog.android.repositories.SettingsRepository
+import dev.healthlog.android.repositories.SetupRepository
+import dev.healthlog.android.repositories.SetupTransport
 import dev.healthlog.android.repositories.SourcePriorityRepository
 import dev.healthlog.android.repositories.SyncStateRepository
 import dev.healthlog.android.repositories.VaccinationsRepository
@@ -65,6 +69,7 @@ import dev.healthlog.android.services.ConfiguredServerSnapshot
 import dev.healthlog.android.services.CycleGate
 import dev.healthlog.android.services.DeviceProfile
 import dev.healthlog.android.services.HLLog
+import dev.healthlog.android.services.HealthSync
 import dev.healthlog.android.services.InsightsPrefetchService
 import dev.healthlog.android.services.KeychainKey
 import dev.healthlog.android.services.KeychainStoring
@@ -211,6 +216,8 @@ class AppContainer(
     internal val seizuresRepo = SeizuresRepository(api)
     internal val environmentRepo = EnvironmentRepository(api)
     internal val diabetesRepo = DiabetesRepository(api)
+    val setupRepo: SetupTransport = SetupRepository(api)
+    val measurementCategoriesRepo = MeasurementCategoriesRepository(api)
     internal val accountSecurityRepo = AccountSecurityRepository(api)
     val accountDataResetRepo = AccountDataResetRepository(api)
     internal val sourcePriorityRepo = SourcePriorityRepository(api)
@@ -303,6 +310,12 @@ class AppContainer(
     val onboardingTourStore = OnboardingTourStore(onboardingTourRepo, defaults = defaults)
     val mfaEnrollmentGateStore = MfaEnrollmentGateStore(mfaEnrollmentRepo, hold = MfaEnrollmentHoldControl.live(api), defaults = defaults)
 
+    val setupStore = SetupStore(setupRepo, isOpen = { SetupFeature.isOpen(defaults) })
+
+    /** Set by `connectHealthSync`. Null in a test that has no phone: then there is no Health Connect. */
+    var healthSync: HealthSync? = null
+        internal set
+
     /** Set by `connectLocalReminders`. Null in a test that has no phone. */
     var localReminders: LocalReminderFeed? = null
         internal set
@@ -320,6 +333,8 @@ class AppContainer(
         aiCapabilityGate = aiCapabilityGate,
         briefingConsent = ::briefingConsent,
     )
+
+    val coachAboutMeStore = CoachAboutMeStore(overview.coachAboutMeRepo)
 
     /** Reads what the server writes once a day, before anybody opens Insights. */
     val insightsPrefetch = InsightsPrefetchService(
@@ -447,18 +462,18 @@ class AppContainer(
 
 // omitted: achievementsRepo, backgroundSync, badgeRefreshCoalescer, chartsStore, clinicalLabRecordsStore: each comes with its area
 // omitted: dailyStatsForegroundThrottle, deepLinks, deliveryPreferencesStore, ecgHealthSyncStore, ecgSync: each comes with its area
-// omitted: emergencyWalletStore, foregroundCheapThrottle, healthKit, healthKitDailyStatsSync, healthKitHRBucketSync: each comes with its area
-// omitted: healthKitUploader, hkReadinessStore, legacyStandaloneDefaults, legacyStandaloneStoreBase: each comes with its area
-// omitted: liveHealthKitTodayStore, localDoctorReportStore, measurementCategoriesRepo, medicationHealthSyncStore: each comes with its area
-// omitted: medicationLiveActivityController, medicationReminderDelivery, moodHealthSyncStore, notificationClearOnLogoutHook: each comes with its area
-// omitted: notifications, nutrientDailySync, onDeviceBriefingService, ownerPartitionCleanup, pushRelay, reminderPlanning: each comes with its area
-// omitted: sessionEndedNoticeHook, setupStore, smartReminderPhraseService, spotlightCoordinator, trendObservationsService: each comes with its area
-// omitted: watchSession, wellnessCardVisibilityStore, widgetSnapshotWriter: each comes with its area
+// omitted: emergencyWalletStore, foregroundCheapThrottle, legacyStandaloneDefaults, legacyStandaloneStoreBase: each comes with its area
+// omitted: liveHealthKitTodayStore, localDoctorReportStore, medicationHealthSyncStore, medicationLiveActivityController: each comes with its area
+// omitted: medicationReminderDelivery, moodHealthSyncStore, notificationClearOnLogoutHook, notifications, nutrientDailySync: each comes with its area
+// omitted: onDeviceBriefingService, ownerPartitionCleanup, pushRelay, reminderPlanning, sessionEndedNoticeHook: each comes with its area
+// omitted: smartReminderPhraseService, spotlightCoordinator, trendObservationsService, watchSession: each comes with its area
+// omitted: wellnessCardVisibilityStore, widgetSnapshotWriter: each comes with its area
+// inlined: healthKit, healthKitDailyStatsSync, healthKitHRBucketSync, healthKitUploader, hkReadinessStore: healthSync
 // inlined: aiProviderRepo, avatarRepo, fitbitRepo, nightscoutRepo, ouraRepo, passkeyRepo, polarRepo, sessionsRepo: made for their stores, nobody else reads them
 // inlined: stravaRepo, whoopRepo, withingsRepo: made for their stores, nobody else reads them
-// inlined: achievementsStore, analyticsRepo, celebrationCoordinator, coachAboutMeRepo, coachCadenceSuggestionsStore: overview
-// inlined: coachNudgeStore, dailyBriefingStore, dashboardLayoutStore, dashboardRepo, dashboardStore, dismissedHintsStore: overview
-// inlined: doctorReport, doctorReportStore, healthScoreStore, insightsLayoutRepo, insightsLayoutStore, serverStatsRepos: overview
+// inlined: achievementsStore, analyticsRepo, celebrationCoordinator, coachCadenceSuggestionsStore, coachNudgeStore: overview
+// inlined: dailyBriefingStore, dashboardLayoutStore, dashboardRepo, dashboardStore, dismissedHintsStore, doctorReport: overview
+// inlined: doctorReportStore, healthScoreStore, insightsLayoutRepo, insightsLayoutStore, serverStatsRepos: overview
 // inlined: serverStatsStores, sleepInsightsRepo, sleepNightRepo: overview
 // omitted: customMetricsRepo, customMetricsStore, documentsRepo, documentsStore, glp1LocalRepo, imagingStore: stand in `bodyData`, with extensions of these names
 // omitted: injectionSitePrefsRepo, injectionSitePrefsStore, labsRepo, labsStore, measurementReminderRepo: stand in `bodyData`, with extensions of these names

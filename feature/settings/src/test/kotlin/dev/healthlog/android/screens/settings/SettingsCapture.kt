@@ -13,14 +13,21 @@ import dev.healthlog.android.designsystem.HLPage
 import dev.healthlog.android.designsystem.Sheet
 import dev.healthlog.android.models.IntegrationOverview
 import dev.healthlog.android.screens.personalsettings.EditProfileSheet
+import dev.healthlog.android.screens.settings.sub.AppleHealthCards
+import dev.healthlog.android.screens.settings.sub.AppleHealthIntegrationDetailScreen
 import dev.healthlog.android.screens.settings.sub.IntegrationOverviewList
+import dev.healthlog.android.services.HealthSync
+import dev.healthlog.android.services.HealthSyncProgress
 import dev.healthlog.android.stores.IntegrationRoute
 import dev.healthlog.android.stores.SettingsIntegrationRoute
 import dev.healthlog.android.stores.SettingsRoute
 import dev.healthlog.android.testing.capture.CaptureVariant
 import dev.healthlog.android.testing.capture.CapturedScreen
 import dev.healthlog.android.testing.capture.ScreenCapture
+import dev.healthlog.android.util.HLClock
+import dev.healthlog.android.util.addingTimeInterval
 import dev.healthlog.android.util.decodeJSON
+import dev.healthlog.android.util.localized
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Assume.assumeTrue
@@ -172,6 +179,73 @@ class SettingsCapture(private val variant: CaptureVariant) : ScreenCapture(varia
     fun integrationOverview() {
         val overview = decodeJSON<IntegrationOverview>(OVERVIEW.encodeToByteArray())
         capture("integrations-overview") { HLPage { IntegrationOverviewList(overview) {} } }
+    }
+
+    @Test
+    fun integrationOverviewOfThisPhone() {
+        val overview = decodeJSON<IntegrationOverview>(OVERVIEW.encodeToByteArray())
+        val screen = capture("integrations-overview-phone") { HLPage { IntegrationOverviewList(overview, deviceConnectsAppleHealth = true) {} } }
+        assertTrue("the phone is the one that sends", screen.texts.any { AppleHealthIntegrationDetailScreen.name in it.text })
+    }
+
+    private fun healthConnect(
+        name: String, progress: HealthSyncProgress?, groups: List<HealthSync.Group>? = emptyList(), groupsFailed: Boolean = false,
+        isHistoryLimited: Boolean = false, handsOver: Boolean = false, isRequesting: Boolean = false, hasFailed: Boolean = false,
+    ) = capture(name) {
+        AppleHealthCards(
+            progress, groups, groupsFailed, isHistoryLimited, handsOver, isRequesting, hasFailed,
+            onConnect = {}, onSyncNow = {}, onStop = {}, onSwitch = { _, _ -> }, onAccess = {},
+        )
+    }
+
+    @Test
+    fun healthConnectNotConnected() {
+        healthConnect("health-connect-off", HealthSyncProgress(), handsOver = true)
+    }
+
+    @Test
+    fun healthConnectImporting() {
+        healthConnect(
+            "health-connect-importing", HealthSyncProgress(isConnected = true, isRunning = true, isFirstImport = true, done = 7, total = 19),
+            HealthSync.Group.Kind.entries.map { HealthSync.Group(it, isOn = it != HealthSync.Group.Kind.cycle, isAllowed = it != HealthSync.Group.Kind.sleep) },
+            isHistoryLimited = true,
+        )
+    }
+
+    /** The key is there and Health Connect was told no: the way on is still "Connect", and the browser is not spoken of any more. */
+    @Test
+    fun healthConnectNothingAllowed() {
+        val screen = healthConnect("health-connect-not-allowed", HealthSyncProgress(isPaired = true), hasFailed = true)
+        for (id in listOf("settings.integrations.connectAppleHealth", "settings.integrations.appleHealth.failed", "settings.integrations.healthAccessRow")) {
+            assertTrue(id, screen.elements.any { it.id == id })
+        }
+        val texts = screen.texts.map { it.text }
+        assertTrue(localized("Not connected") in texts)
+        assertTrue(localized("android.health.browser.text") !in texts)
+    }
+
+    /** The history waits for the server, and the groups are still being read. */
+    @Test
+    fun healthConnectHeldUp() {
+        val screen = healthConnect(
+            "health-connect-held-up",
+            HealthSyncProgress(isConnected = true, isFirstImport = true, done = 7, total = 19, lastSuccessAt = HLClock.now().addingTimeInterval(-7200.0), isHeldUp = true), groups = null,
+        )
+        val texts = screen.texts.map { it.text }
+        assertTrue(localized("settings.applehealth.history.stalled") in texts && localized("Apple Health data types") in texts)
+    }
+
+    @Test
+    fun healthConnectGroupsRefused() {
+        val screen = healthConnect(
+            "health-connect-groups-refused", HealthSyncProgress(isConnected = true, lastSuccessAt = HLClock.now().addingTimeInterval(-60.0)), groups = null, groupsFailed = true,
+        )
+        assertTrue(screen.elements.any { it.id == "settings.integrations.appleHealth.dataTypes.failed" })
+    }
+
+    @Test
+    fun healthConnectStopped() {
+        healthConnect("health-connect-problem", HealthSyncProgress(isConnected = true, lastSuccessAt = HLClock.now().addingTimeInterval(-7200.0), problem = HealthSyncProgress.Problem.notAllowed))
     }
 
     @Test

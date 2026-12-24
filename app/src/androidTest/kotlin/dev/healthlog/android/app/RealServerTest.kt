@@ -59,6 +59,31 @@ class RealServerTest {
     private fun shell(command: String) =
         InstrumentationRegistry.getInstrumentation().uiAutomation.executeShellCommand(command).let { ParcelFileDescriptor.AutoCloseInputStream(it).use { out -> out.readBytes() } }
 
+    /**
+     * The setup behind the sign-in, whichever pages this server and this phone
+     * ask for: everything is left for later, only whose record it is has to be
+     * said. Ends where [until] shows.
+     */
+    private fun walkSetup(until: String) {
+        val answers = listOf(
+            "onboarding.healthKit.skip", "onboarding.notifications.skip", "onboarding.aiSource.skip", "onboarding.anamnesis.skip",
+            "onboarding.baselineProfile.skip", "setup.step.skip",
+        )
+        fun isShown(tag: String) = compose.onAllNodesWithTag(tag).fetchSemanticsNodes().isNotEmpty()
+        repeat(12) {
+            compose.waitUntil("the next page of the setup", 60_000) { isShown(until) || isShown("setup.who.me") || answers.any(::isShown) }
+            if (isShown(until)) return
+            if (isShown("setup.who.me")) {
+                tap("setup.who.me")
+                tap("setup.step.continue")
+            } else {
+                tap(answers.first(::isShown))
+            }
+            compose.waitForIdle()
+        }
+        throw AssertionError("the setup does not end")
+    }
+
     /** Past the app: what the server holds, and a reading this app cannot enter yet. */
     private fun ask(method: String, path: String, body: String? = null): String {
         val request = URL(checkNotNull(arguments.getString("server")) + path).openConnection() as HttpURLConnection
@@ -151,6 +176,7 @@ class RealServerTest {
         compose.onNodeWithTag("onboarding.registration.setupToken").performScrollTo().performTextInput(checkNotNull(arguments.getString("setupToken")))
         compose.onNodeWithTag("onboarding.registrationSubmit").performScrollTo().performClick()
 
+        walkSetup(until = "disclaimer.ack.confirm")
         tap("disclaimer.ack.confirm")
         waitFor("house")
         assertTrue(app.container.keychain.getString(KeychainKey.authToken) != null)
@@ -188,8 +214,8 @@ class RealServerTest {
         type("Email", EMAIL)
         type("Password", PASSWORD)
         compose.onNodeWithTag("onboarding.passwordLoginCTA").performScrollTo().performClick()
-        // The notice was confirmed on the server, so it does not come again.
-        waitFor("house")
+        // The notice was confirmed on the server, so it does not come again. The account is set up, this phone may still owe its own pages.
+        walkSetup(until = "house")
         compose.waitUntil("the profile is loaded", 30_000) { app.container.settingsStore.profile != null }
         assertEquals("tester", app.container.settingsStore.profile?.username)
         compose.waitUntil("the server still has the medication", 30_000) { app.container.medicationsStore.medications.any { it.name == MEDICATION } }

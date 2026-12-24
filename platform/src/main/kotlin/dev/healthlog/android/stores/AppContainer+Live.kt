@@ -12,6 +12,7 @@ import dev.healthlog.android.services.BiometricGate
 import dev.healthlog.android.services.DeviceProfile
 import dev.healthlog.android.services.DocumentUploadWorker
 import dev.healthlog.android.services.DoseReminders
+import dev.healthlog.android.services.HealthConnectSync
 import dev.healthlog.android.services.KeychainKey
 import dev.healthlog.android.services.WhoopConnectService
 import dev.healthlog.android.services.WorkManagerLabUploadGrace
@@ -37,6 +38,7 @@ fun makeAppContainer(context: Context, bundle: Bundle): AppContainer {
     SharedAccountPrefs.live = SharedAccountPrefs(defaults, currentUserID = { keychain.getString(KeychainKey.userID) })
     ProfileTimeZoneBox.shared = ProfileTimeZoneBox(defaults, SharedAccountPrefs.live)
     val cipher = OutboxPayloadCipher(keychain)
+    val browser = webAuthenticationDriver(context)
     return AppContainer(
         environment = AppEnvironment.resolve(keychain = keychain),
         keychain = keychain,
@@ -44,15 +46,18 @@ fun makeAppContainer(context: Context, bundle: Bundle): AppContainer {
         networkPathMonitor = AndroidNetworkPathMonitor(context),
         openOutboxStore = { OutboxStore.recoverOrDegradeStore(context, cipher) },
         openCache = { SWRCache.makeWithRecovery(context) },
-        webAuthenticationDriver = webAuthenticationDriver(context),
+        webAuthenticationDriver = browser,
         filesDirectory = SensitiveDataBackupExclusion.prepareDirectory(context),
         fileCipher = OutboxPayloadCipher(keychain, keyAccount = KeychainKey.localFilesKey),
         deviceProfile = DeviceProfile.current(),
-        whoopConnector = WhoopConnectService(webAuthenticationDriver(context)),
+        whoopConnector = WhoopConnectService(browser),
         lockByDefault = BiometricGate.isAvailable(context),
     ).also {
         it.connectLocalReminders(DoseReminders.of(context))
         DocumentUploadWorker.attach(it.bodyData.documentUploads, context)
         it.bodyData.labUploadGrace = WorkManagerLabUploadGrace(context.applicationContext)
+        val healthSync = HealthConnectSync.of(context)
+        healthSync.join(api = it.api, browser = browser)
+        it.connectHealthSync(healthSync)
     }
 }

@@ -13,8 +13,8 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.asPaddingValues
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.consumeWindowInsets
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -55,6 +55,7 @@ import dev.healthlog.android.designsystem.localizedString
 import dev.healthlog.android.designsystem.swiftUISpring
 import dev.healthlog.android.stores.AppContainer
 import dev.healthlog.android.stores.AuthStore
+import dev.healthlog.android.stores.DeviceLocalSetupState
 import dev.healthlog.android.stores.OnboardingDraftStore
 import dev.healthlog.android.stores.OnboardingStep
 import dev.healthlog.android.stores.PostAuthenticationRoute
@@ -65,12 +66,14 @@ import dev.healthlog.android.stores.WebLoginAvailability
 import dev.healthlog.android.stores.authenticatedRouteOwner
 import dev.healthlog.android.stores.fetchOidcStatus
 import dev.healthlog.android.stores.fetchRegistrationStatus
+import dev.healthlog.android.stores.hasEverRequestedHealthData
+import dev.healthlog.android.stores.onboardingIncludesHealthKitStep
 import dev.healthlog.android.stores.webLoginAvailability
 import dev.healthlog.android.util.Task
 import kotlin.math.roundToInt
 
 /** What `OnboardingFlow` does. Its state is the draft of the container. */
-internal class OnboardingFlowModel(private val container: AppContainer) {
+internal class OnboardingFlowModel(internal val container: AppContainer, private val permissions: OnboardingPermissions) {
     val authStore: AuthStore get() = container.authStore
     val draft: OnboardingDraftStore get() = container.onboardingDraft
 
@@ -78,11 +81,15 @@ internal class OnboardingFlowModel(private val container: AppContainer) {
     val resolvedStep: OnboardingStep
         get() = OnboardingFlowRoute.resolveStep(step, hasServerAddress = container.backendAvailability.hasServerAddress, phase = authStore.phase)
 
+    /** False on a phone that cannot run Health Connect. */
+    val includesHealthKit: Boolean
+        get() = container.onboardingIncludesHealthKitStep
+
     val canGoBack: Boolean
-        get() = OnboardingFlowRoute.previousStep(from = resolvedStep, setupScope = setupScope) != null
+        get() = OnboardingFlowRoute.previousStep(from = resolvedStep, setupScope = setupScope, includesHealthKit = includesHealthKit) != null
 
     val routeProgress: RouteProgress
-        get() = OnboardingFlowRoute.progress(resolvedStep, setupScope = setupScope)
+        get() = OnboardingFlowRoute.progress(resolvedStep, setupScope = setupScope, includesHealthKit = includesHealthKit)
 
     fun onAppear() {
         draft.prepareForAppearance(phase = authStore.phase)
@@ -99,7 +106,7 @@ internal class OnboardingFlowModel(private val container: AppContainer) {
     fun goToServerURL() = advance(to = OnboardingStep.serverURL)
 
     fun goBack() {
-        OnboardingFlowRoute.previousStep(from = resolvedStep, setupScope = setupScope)?.let { step = it }
+        OnboardingFlowRoute.previousStep(from = resolvedStep, setupScope = setupScope, includesHealthKit = includesHealthKit)?.let { step = it }
     }
 
     /** Asks the new server which ways into an account it has. The page shows them as the answers arrive. */
@@ -128,7 +135,12 @@ internal class OnboardingFlowModel(private val container: AppContainer) {
 
     /** Also the retry. The answer counts only for the account it was asked for. */
     fun resolvePostAuthenticationRoute() {
-        val owner: PostAuthenticationRouteInput.Owner = authStore.authenticatedRouteOwner ?: return
+        val owner: PostAuthenticationRouteInput.Owner? = authStore.authenticatedRouteOwner
+        if (owner == null) {
+            // Nobody to ask about, so nobody could answer. The whole walk stays the floor; it never opens the app.
+            enter(PostAuthenticationSetupScope.full)
+            return
+        }
         val store = container.onboardingTourStore
         routeResolution?.cancel()
         advance(to = OnboardingStep.checkingCompletion)
@@ -137,42 +149,87 @@ internal class OnboardingFlowModel(private val container: AppContainer) {
             if (authStore.authenticatedRouteOwner != owner) return@Task
             // Not settled: the answer was thrown away.
             val answer = store.resolution ?: return@Task
-            follow(PostAuthenticationRouteResolver.resolve(server = answer, cache = store.evidence))
+            val route = PostAuthenticationRouteResolver.resolve(server = answer, cache = store.evidence)
+            // A server from 1.50 on says itself where the setup stands.
+            if (enterServerSetupIfOwed(accountRoute = route, owner = owner)) return@Task
+            if (authStore.authenticatedRouteOwner != owner) return@Task
+            follow(route)
         }
     }
 
-    /** Swift: `apply(_:)`. */
+    /** Swift: `apply(_:)`. Whether the account is done says nothing about this phone, so the phone is asked for its own half. */
     private fun follow(route: PostAuthenticationRoute) = when (route) {
-        PostAuthenticationRoute.authenticatedShell -> enter(PostAuthenticationSetupScope.none)
+        PostAuthenticationRoute.authenticatedShell ->
+            enter(PostAuthenticationRouteResolver.setupScope(accountSetupComplete = true, deviceLocalSetup = deviceLocalSetupState()))
         PostAuthenticationRoute.setup -> enter(PostAuthenticationSetupScope.full)
         PostAuthenticationRoute.retryCompletionLookup -> advance(to = OnboardingStep.completionUnavailable)
     }
 
-    /**
-     * The steps behind the sign-in are not in this app yet, so both ways lead
-     * into it. An open setup is not marked as done: the browser and the iPhone
-     * still offer it.
-     */
-    private fun enter(scope: PostAuthenticationSetupScope) {
+    /** The scope the bar measures and the page that is shown come from one decision. */
+    fun enter(scope: PostAuthenticationSetupScope) {
         setupScope = scope
-        advance(to = OnboardingStep.done)
-        authStore.completeOnboarding()
+        when (scope) {
+            PostAuthenticationSetupScope.none -> {
+                advance(to = OnboardingStep.done)
+                authStore.completeOnboarding()
+            }
+            PostAuthenticationSetupScope.deviceLocalOnly, PostAuthenticationSetupScope.full ->
+                advance(to = OnboardingFlowRoute.firstPostAuthenticationStep(includesHealthKit = includesHealthKit))
+        }
     }
 
-    private fun advance(to: OnboardingStep) {
+    fun deviceLocalSetupState(): DeviceLocalSetupState = OnboardingFlowRoute.deviceLocalSetupState(
+        includesHealthKit = includesHealthKit,
+        healthKitRequested = container.hasEverRequestedHealthData,
+        notificationPermissionOpen = if (includesHealthKit) null else permissions.notificationPermissionIsOpen,
+    )
+
+    fun advance(to: OnboardingStep) {
         step = to
+    }
+
+    fun advanceFromHealthKit() = advance(to = OnboardingStep.notifications)
+
+    fun advanceFromNotifications() {
+        // The account answered the rest where it was set up. It is complete there already, so nothing is stamped.
+        if (setupScope == PostAuthenticationSetupScope.deviceLocalOnly) {
+            advance(to = OnboardingStep.done)
+            authStore.completeOnboarding()
+            return
+        }
+        advance(to = OnboardingStep.aiSource)
+    }
+
+    fun advanceFromAISource() = advance(to = OnboardingStep.anamnesis)
+
+    fun advanceFromAnamnesis() = advance(to = OnboardingStep.baselineProfile)
+
+    /** The end of the walk: from here on the app itself is shown. */
+    fun finishOnboarding() {
+        advance(to = OnboardingStep.done)
+        authStore.completeOnboarding()
+        stampOnboardingComplete()
+    }
+
+    /** Tells the server, so a reinstall, another device and the browser know it too. Only for somebody who walked the setup here. */
+    private fun stampOnboardingComplete() {
+        val store = container.onboardingTourStore
+        if (store.isCompleted) return
+        // On the scope of the app: this page is gone in the same moment.
+        Task { store.markCompleted(owner = authStore.authenticatedRouteOwner) }
     }
 }
 
 /** From the welcome over the address of the server to the signed-in account. */
 @Composable
-fun OnboardingFlow(container: AppContainer, modifier: Modifier = Modifier) {
-    val flow = remember(container) { OnboardingFlowModel(container) }
+fun OnboardingFlow(container: AppContainer, permissions: OnboardingPermissions, modifier: Modifier = Modifier) {
+    val flow = remember(container, permissions) { OnboardingFlowModel(container, permissions) }
     LaunchedEffect(flow) { flow.onAppear() }
     OnChange(container.authStore.phase) { _, newPhase -> flow.handlePhase(newPhase) }
     BackHandler(enabled = flow.canGoBack) { flow.goBack() }
     Column(modifier.fillMaxSize().background(HLColor.background)) {
-        flow.RouteChrome()
+        // The setup of the server brings its own bar and its own progress.
+        if (flow.resolvedStep != OnboardingStep.serverSetup) flow.RouteChrome()
         val spring = hlAnimation(swiftUISpring<IntOffset>(response = 0.3, dampingFraction = 0.85))
         // The note takes the room of the system bar, so the step ends right above it.
         val hasNote = flow.authStore.deletionReceipt != null
@@ -185,15 +242,16 @@ fun OnboardingFlow(container: AppContainer, modifier: Modifier = Modifier) {
         ) { step ->
             val bottom = if (hasNote) 0.dp else WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
             CompositionLocalProvider(LocalSafeAreaInsets provides PaddingValues(bottom = bottom)) {
-                Box(Modifier.fillMaxSize()) { flow.Step(step, container) }
+                Box(Modifier.fillMaxSize()) { flow.Step(step, container, permissions) }
             }
         }
+        // Once, after an account was deleted.
         AccountDeletionReceiptNote(flow.authStore, Modifier.navigationBarsPadding())
     }
 }
 
 @Composable
-private fun OnboardingFlowModel.Step(shown: OnboardingStep, container: AppContainer) = when (shown) {
+private fun OnboardingFlowModel.Step(shown: OnboardingStep, container: AppContainer, permissions: OnboardingPermissions) = when (shown) {
     OnboardingStep.welcome -> WelcomeStep(onNext = this::advanceFromWelcome)
     OnboardingStep.serverURL -> ServerURLStep(container, onContinue = this::handleServerURLContinue)
     OnboardingStep.auth -> {
@@ -205,6 +263,12 @@ private fun OnboardingFlowModel.Step(shown: OnboardingStep, container: AppContai
     }
     OnboardingStep.checkingCompletion -> CompletionLookupStep()
     OnboardingStep.completionUnavailable -> CompletionUnavailableStep(onRetry = this::resolvePostAuthenticationRoute)
+    OnboardingStep.healthKit -> HealthKitPermissionStep(container, permissions, onNext = this::advanceFromHealthKit, onSkip = this::advanceFromHealthKit)
+    OnboardingStep.notifications -> NotificationsPermissionStep(permissions, onNext = this::advanceFromNotifications, onSkip = this::advanceFromNotifications)
+    OnboardingStep.aiSource -> AISourceStep(container, onNext = this::advanceFromAISource, onSkip = this::advanceFromAISource)
+    OnboardingStep.anamnesis -> AnamnesisStep(container, onNext = this::advanceFromAnamnesis, onSkip = this::advanceFromAnamnesis)
+    OnboardingStep.baselineProfile -> BaselineProfileStep(container, onNext = this::finishOnboarding, onSkip = this::finishOnboarding)
+    OnboardingStep.serverSetup -> ServerSetupStep(permissions)
     OnboardingStep.done -> LoadingHandoffView()
 }
 
@@ -260,8 +324,6 @@ private fun LoadingHandoffView() = Column(
 }
 
 // omitted: consumeInviteTokenIfPresent: no link can bring an invite into this app, see ServerAuthStep.kt
-// omitted: includesHealthKit, deviceLocalSetupState, advanceFromHealthKit, advanceFromNotifications, advanceFromAISource, advanceFromAnamnesis: the steps behind the sign-in, with their package
-// omitted: finishOnboarding, stampOnboardingComplete, askRelayQuestionInFlow: nobody walks the setup here, so nothing is marked as walked
+// omitted: askRelayQuestionInFlow: the app has no push from the server, so there is nothing to ask
 // omitted: fallbackDraft: there is always a container
-// omitted: resumePostAuthenticationRouteIfNeeded: onAppear
-// omitted: HealthKitPermissionStep, NotificationsPermissionStep, AISourceStep, AnamnesisStep, BaselineProfileStep: the steps after the sign-in come with their packages
+// inlined: resumePostAuthenticationRouteIfNeeded: onAppear

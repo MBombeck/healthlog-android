@@ -5,15 +5,22 @@ import dev.healthlog.android.models.BloodPressureTimeOfDay
 import dev.healthlog.android.models.ChartContextLayout
 import dev.healthlog.android.models.ChartContextMarks
 import dev.healthlog.android.models.ChartContextWording
+import dev.healthlog.android.models.CoachAboutMeFieldChanges
+import dev.healthlog.android.models.CoachAboutMeWrite
 import dev.healthlog.android.models.InjectionSite
 import dev.healthlog.android.models.IntakeStatus
 import dev.healthlog.android.models.MedicationScheduleDTO
 import dev.healthlog.android.models.MetricKind
+import dev.healthlog.android.models.SetupAnswer
+import dev.healthlog.android.models.records.AllergyCreate
 import dev.healthlog.android.models.tracksIntake
+import dev.healthlog.android.repositories.AllergiesRepository
 import dev.healthlog.android.repositories.BloodPressureTimeOfDayRepository
 import dev.healthlog.android.repositories.ChartContextRepository
+import dev.healthlog.android.repositories.CoachAboutMeRepository
 import dev.healthlog.android.repositories.CoachReadRepository
 import dev.healthlog.android.repositories.InsightsTargetsRepository
+import dev.healthlog.android.repositories.MeasurementCategoriesRepository
 import dev.healthlog.android.repositories.MeasurementsRepository
 import dev.healthlog.android.repositories.MedicationTherapyLogRepository
 import dev.healthlog.android.repositories.MedicationsRepository
@@ -22,6 +29,7 @@ import dev.healthlog.android.repositories.MedicationsRepository.PatchField
 import dev.healthlog.android.repositories.MetricInsightsRepository
 import dev.healthlog.android.repositories.SeenIntake
 import dev.healthlog.android.repositories.SettingsRepository
+import dev.healthlog.android.repositories.SetupRepository
 import dev.healthlog.android.repositories.SyncStateRepository
 import dev.healthlog.android.repositories.availableKinds
 import dev.healthlog.android.repositories.bloodPressureDailySeries
@@ -264,6 +272,44 @@ class RequestReplayTest : ReplayTest() {
             state.userId, state.timezone, wire(state.lastSyncedAt), wire(state.serverNow), state.measurements.liveCount,
             wire(state.medications?.lastUpdatedAt), wire(state.intakes?.lastUpdatedAt), state.intakes?.liveCount ?: -1,
         )
+    }
+
+    @Test
+    fun `the setup of the server`() = flow("setup.walk") { w, _ ->
+        val setup = SetupRepository(w.api)
+        val state = setup.state()
+        say(state.person.status.rawValue, state.person.currentStep ?: "-", state.firstRunOwed == true, state.person.planned)
+        for (screen in state.person.screens) say(screen.id, screen.status.rawValue)
+        for (task in state.person.tasks) {
+            say(task.id, task.status.rawValue, task.value ?: "-", wire(task.deadline), task.deadlineDate ?: "-", task.count?.total ?: -1)
+        }
+        say(state.offers.relay.rawValue, state.offers.ai)
+        val known = setup.ledger()
+        say(known?.needs?.recordTarget ?: "-", known?.needs?.areas?.joinToString(",") ?: "-", known?.needs?.units?.glucoseUnit ?: "-")
+        for (
+            answer in listOf(
+                SetupAnswer.Who("me"), SetupAnswer.Areas(listOf("glucose", "sleep")), SetupAnswer.Units("metric", "mg/dL", "Europe/Berlin"),
+                SetupAnswer.Units("metric", null, "Europe/Berlin"), SetupAnswer.Skipped("sources"), SetupAnswer.Reminders, SetupAnswer.Ai,
+                SetupAnswer.Confirm(managedRecordId = null),
+            )
+        ) {
+            setup.answer(answer)
+        }
+        setup.setCardDismissed(true)
+        val map = MeasurementCategoriesRepository(w.api).categoryMap()
+        say(map.orderedCategories.joinToString(",") { it.id }, map.categoryId(forRawType = "WEIGHT") ?: "-")
+    }
+
+    @Test
+    fun `conditions and allergies in the setup`() = flow("setup.anamnesis") { w, _ ->
+        val about = CoachAboutMeRepository(w.api)
+        val stored = about.get()
+        say(stored.conditions ?: "-", stored.coachFocus ?: "-", stored.pendingQuestions.size, stored.maxChars, stored.fieldMaxChars)
+        val base = CoachAboutMeWrite(aboutMe = "", conditions = "Hypertension", allergies = "", coachFocus = "")
+        about.save(CoachAboutMeFieldChanges(from = base, to = base.copy(coachFocus = "Sleep better")))
+        val allergies = AllergiesRepository(w.api, w.outbox)
+        for (row in allergies.list(includeInactive = true)) say(row.id, row.substance, row.severity?.rawValue ?: "-", row.status.rawValue)
+        say(allergies.create(AllergyCreate(substance = "Pollen")).id)
     }
 
     @Test

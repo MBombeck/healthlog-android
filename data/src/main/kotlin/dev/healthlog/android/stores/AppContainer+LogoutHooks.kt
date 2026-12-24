@@ -29,6 +29,7 @@ internal fun AppContainer.wireLogoutHooks() {
             }
             launch { bodyData.documentUploads.resume() }
             launch { refreshServerCapabilitiesAfterSignIn() }
+            launch { ownerIDProvider()?.let { healthSync?.sessionBegan(ownerID = it) } }
         }
     }
 }

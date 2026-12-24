@@ -50,6 +50,8 @@ data/src/test/resources/requests/settings.account.json	1.7.0	1cdb382785e3684c	22
 data/src/test/resources/requests/settings.assistant.json	1.7.0	1cdb382785e3684c	7ce0742b374155e5
 data/src/test/resources/requests/settings.integrations.json	1.7.0	1cdb382785e3684c	38522a030b149bf3
 data/src/test/resources/requests/settings.security.json	1.7.0	1cdb382785e3684c	ac41a852005a4aa4
+data/src/test/resources/requests/setup.anamnesis.json	1.7.0	1cdb382785e3684c	a8e732f02741dd2a
+data/src/test/resources/requests/setup.walk.json	1.7.0	1cdb382785e3684c	2789da7c264ef9ca
 data/src/test/resources/requests/signIn.browser.json	1.7.0	1cdb382785e3684c	fb6e0f255ddad931
 data/src/test/resources/requests/signIn.identityProvider.json	1.7.0	1cdb382785e3684c	5af343f16834b986
 data/src/test/resources/requests/signIn.password.json	1.7.0	1cdb382785e3684c	094e1ba18027a7bb

@@ -8,6 +8,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.testTag
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.healthlog.android.designsystem.HLBadge
 import dev.healthlog.android.designsystem.HLCard
 import dev.healthlog.android.designsystem.HLDismissButton
@@ -37,11 +38,14 @@ import dev.healthlog.android.screens.settings.SettingsRefresh
 import dev.healthlog.android.screens.settings.WhoopIntegrationScreen
 import dev.healthlog.android.screens.settings.WithingsIntegrationScreen
 import dev.healthlog.android.screens.settings.follow
+import dev.healthlog.android.services.HealthSync
 import dev.healthlog.android.stores.AppContainer
 import dev.healthlog.android.stores.IntegrationOverviewModel
 import dev.healthlog.android.stores.IntegrationRoute
 import dev.healthlog.android.stores.OAuthIntegrationCore
 import dev.healthlog.android.stores.SettingsIntegrationRoute
+import dev.healthlog.android.stores.SettingsRoute
+import dev.healthlog.android.stores.onboardingIncludesHealthKitStep
 import dev.healthlog.android.util.Task
 import dev.healthlog.android.util.observed
 import dev.healthlog.android.util.tryOrNull
@@ -82,8 +86,9 @@ fun SettingsIntegrationsScreen(container: AppContainer, onBack: () -> Unit) {
             HLPage {
                 val overview = model.overview
                 if (overview != null) {
-                    IntegrationOverviewList(overview) { it.follow(path, openURL, container.configuredServer) }
+                    IntegrationOverviewList(overview, container.onboardingIncludesHealthKitStep) { it.follow(path, openURL, container.configuredServer) }
                 } else if (!overviewIsOpen || model.hasSettled) {
+                    container.healthSync?.takeIf { container.onboardingIncludesHealthKitStep }?.let { AppleHealthCard(it) { path?.add(SettingsRoute.appleHealthDetail) } }
                     ServicesCard(container, dawarich) { path?.add(SettingsIntegrationRoute(it)) }
                 }
                 if (fitbit.showsRemovalNotice) {
@@ -97,6 +102,16 @@ fun SettingsIntegrationsScreen(container: AppContainer, onBack: () -> Unit) {
             }
         }
     }
+}
+
+/** On iOS the way to the page of Apple Health. */
+@Composable
+private fun AppleHealthCard(sync: HealthSync, open: () -> Unit) = HLCard {
+    val progress by remember(sync) { sync.progress }.collectAsStateWithLifecycle(null)
+    HLSettingsActionRow(
+        AppleHealthIntegrationDetailScreen.name, HLSettingsActionRow.Presents.push, Modifier.testTag("settings.integrations.appleHealthRow"), icon = "heart.fill",
+        subtitle = localizedString("Read and write access to vitals"), trailing = { ConnectedPill(AppleHealthIntegrationDetailScreen.isConnected(progress)) }, action = open,
+    )
 }
 
 @Composable
@@ -170,4 +185,5 @@ fun IntegrationRouteDestination(route: IntegrationRoute, container: AppContainer
 
 // inlined: providerCards, servicesCard, fitbitRemovalCard, dawarichRow, withingsConnected, whoopConnected, featureKeys, overviewIsOpen: the parts above
 // inlined: refresh, haptic, hlRefresh: SettingsRefresh
-// omitted: appleHealthCard, appleHealthPill, appleHealthRow, HealthKitStatusPill, hkReadiness, sheetAnswered, authorizationSheetAnswered, HealthKitAvailabilityPolicy, offersAuthorization, deviceConnectsAppleHealth, heart.fill, apple_health, t_apple_health_4f0e, t_read_and_write_access_to_vitals_ea0c, health_padnotice_row, settings.integrations.appleHealthRow: there is no Apple Health here; Health Connect takes this place with the sync
+// inlined: appleHealthPill, appleHealthRow, HealthKitStatusPill, hkReadiness, deviceConnectsAppleHealth: AppleHealthCard above
+// omitted: sheetAnswered, authorizationSheetAnswered, HealthKitAvailabilityPolicy, offersAuthorization, apple_health, t_apple_health_4f0e, t_apple_health_a2ea, health_padnotice_row: Health Connect says itself what it allows, and a phone without it has no row

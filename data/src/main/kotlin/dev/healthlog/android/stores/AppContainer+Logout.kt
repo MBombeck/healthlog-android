@@ -41,6 +41,7 @@ val AppContainer.logoutClearables: List<LogoutClearable>
         disclaimerAckStore, onboardingTourStore, mfaEnrollmentGateStore, syncStateStore, alreadyTakenNotice,
         allergiesStore, familyHistoryStore, illnessStore, vaccinationsStore, seizuresStore, environmentStore, diabetesStore,
         moodStore, moodRelationsStore, moodTagCatalogStore, moodTagManagementStore, mentalHealthStore, cycleStore,
+        setupStore, coachAboutMeStore,
         aiCapabilityGate, aiConsentStore, aiProviderStore, avatarStore, accountSecurityStore, sessionsStore, passkeyManagementStore, sourcePriorityStore,
         withingsIntegrationStore, whoopIntegrationStore, ouraIntegrationStore, polarIntegrationStore, fitbitIntegrationStore, stravaIntegrationStore, nightscoutIntegrationStore,
     ) + bodyData.logoutClearables + overview.logoutClearables
@@ -50,6 +51,9 @@ suspend fun AppContainer.performFullLocalLogout(reason: LogoutReason) {
     // Nothing under way may write any more.
     authenticatedSessionRegistry.invalidate()
     overview.cancelDailyReload()
+    healthSync?.sessionEnded()
+    // The key to the health data belongs to the account. The same one gets it back with the next sign-in, another one never.
+    if (reason.clearsOutbox) healthSync?.disconnect(tellsServer = reason == LogoutReason.switchServer)
     // Before the stores: a store that is asked again would paint the stored rows.
     swr.invalidateAll()
     insightsTargetsRepo.invalidateCache()

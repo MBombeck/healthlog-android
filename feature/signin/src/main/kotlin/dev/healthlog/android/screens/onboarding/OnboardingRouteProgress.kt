@@ -22,7 +22,7 @@ class RouteProgress(step: OnboardingStep, route: List<OnboardingStep>) {
             OnboardingStep.checkingCompletion, OnboardingStep.completionUnavailable ->
                 if (OnboardingStep.auth in route) OnboardingStep.auth else route.firstOrNull()
             OnboardingStep.done -> route.lastOrNull()
-            OnboardingStep.welcome, OnboardingStep.serverURL, OnboardingStep.auth -> if (step in route) step else route.firstOrNull()
+            else -> if (step in route) step else route.firstOrNull()
         }
 
         fun label(step: OnboardingStep): String = when (step) {
@@ -31,9 +31,13 @@ class RouteProgress(step: OnboardingStep, route: List<OnboardingStep>) {
             OnboardingStep.auth -> localized("onboarding.progress.auth")
             OnboardingStep.checkingCompletion -> localized("onboarding.progress.checkingCompletion")
             OnboardingStep.completionUnavailable -> localized("onboarding.progress.completionUnavailable")
+            OnboardingStep.healthKit -> localized("onboarding.progress.healthKit")
+            OnboardingStep.notifications -> localized("onboarding.progress.notifications")
+            OnboardingStep.aiSource -> localized("onboarding.progress.aiSource")
+            OnboardingStep.anamnesis -> localized("onboarding.progress.anamnesis")
+            OnboardingStep.baselineProfile -> localized("onboarding.progress.baselineProfile")
+            OnboardingStep.serverSetup -> localized("setup.progress.label")
             OnboardingStep.done -> localized("Done")
         }
     }
 }
-
-// omitted: onboarding_progress_healthkit, onboarding_progress_notifications, onboarding_progress_aisource, onboarding_progress_anamnesis, onboarding_progress_baselineprofile, setup_progress_label: the steps after the sign-in come with their package

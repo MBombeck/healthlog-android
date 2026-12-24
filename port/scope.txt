@@ -777,3 +777,14 @@ HealthLog/Stores/WithingsIntegrationStore.swift
 
 # The settings of the account and the app
 HealthLog/Screens/Dashboard/HealthScorePresentation.swift
+
+# The setup behind the sign-in, and Health Connect
+HealthLog/Models/HealthKitBackfillWindow.swift
+HealthLog/Models/Setup*.swift
+HealthLog/Repositories/SetupRepository.swift
+HealthLog/Services/HealthKit/HealthKitAvailabilityPolicy.swift
+HealthLog/Services/HealthKitBackfillWindowStore.swift
+HealthLog/Stores/CoachAboutMeStore.swift
+HealthLog/Stores/HKReadinessStore.swift
+HealthLog/Stores/SetupFlowModel.swift
+HealthLog/Stores/SetupStore.swift

@@ -62,7 +62,9 @@ import dev.healthlog.android.models.Glp1InventoryDTO
 import dev.healthlog.android.models.InventorySanity
 import dev.healthlog.android.models.Medication
 import dev.healthlog.android.models.PaginatedIntakeEvent
+import dev.healthlog.android.models.countsAsActive
 import dev.healthlog.android.models.displaySchedule
+import dev.healthlog.android.models.needsScheduleFromAppleHealth
 import dev.healthlog.android.models.tracksIntake
 import dev.healthlog.android.stores.MedicationsStore
 import dev.healthlog.android.stores.takenAtMaxAge
@@ -89,6 +91,8 @@ fun MedicationHeroSection(
     /** The newest dose the history on this page shows. The medication's own can lag behind it. */
     latestHistoryTake: Instant? = null,
     currentDose: ComplianceCurrentDose? = null,
+    /** Opens the editor at the plan. Null shows the note without the way. */
+    onSetUpSchedule: (() -> Unit)? = null,
 ) = HLCard {
     val now = HLClock.now()
     val unset = localizedString("med.card.schedule.value.unset")
@@ -120,14 +124,15 @@ fun MedicationHeroSection(
                 HLFactRow(localizedString("med.card.schedule.daily.next.label"), line ?: unset)
             }
         }
+        if (medication.needsScheduleFromAppleHealth) AppleHealthScheduleHint(medication.id, setUp = onSetUpSchedule)
         val treatmentClass = MedicationTreatmentClassOption.visibleName(forWireValue = medication.treatmentClass)
         val course = MedicationCourseBadge.resolve(medication)
-        if (treatmentClass != null || medication.active || !medication.tracksIntake || course != null) {
+        if (treatmentClass != null || medication.countsAsActive || !medication.tracksIntake || course != null) {
             // Whole badges wrap, so large type never breaks one apart.
             HLFlowLayout(spacing = HLSpace.sm) {
                 // omitted: innLabel, frequencyLabel: the active ingredient and how often it is injected come from the catalogue of the drug level, with its own package
                 if (treatmentClass != null) HLBadge(treatmentClass, tone = HLBadge.Tone.neutral)
-                if (medication.active) HLBadge(localizedString("Active"), icon = "checkmark", tone = HLBadge.Tone.success)
+                if (medication.countsAsActive) HLBadge(localizedString("Active"), icon = "checkmark", tone = HLBadge.Tone.success)
                 if (!medication.tracksIntake) {
                     HLBadge(localizedString("medications.recordOnly.badge"), Modifier.testTag("medications.recordOnly.badge"), icon = "doc.text")
                 }

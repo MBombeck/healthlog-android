@@ -155,7 +155,7 @@ fun MedicationsScreen(container: AppContainer) {
                         if (archived.isNotEmpty()) {
                             ArchivedMedicationsSection(archived, showArchived, { showArchived = it }, onUnarchive = { medication ->
                                 Task { store.unarchive(medication.id, releasingFrom = visibility) }
-                            })
+                            }, onOpen = { path += MedicationDetailRoute(it.id) })
                         }
                     }
                     HLSyncStatusFooter(screenLoading = store.isLoading)

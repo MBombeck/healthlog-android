@@ -398,4 +398,5 @@ data class IdentifiableURL(val url: URL) {
         get() = url.absoluteString
 }
 
+// omitted: tryDemoIdentifier, demoStarting, demoFailed, startDemo, onboarding_serverurl_trydemo, onboarding_serverurl_trydemo_failed: the demonstration without a server has its own package
 // omitted: onboarding_serverurl_probe_nonhttp: OkHttp has no answer that is not HTTP; it throws, and that reads as not reachable

@@ -58,7 +58,8 @@ fun CollapsedMedicationsSection(
     isExpanded: Boolean,
     onExpandedChange: (Boolean) -> Unit,
     detail: @Composable (Medication) -> String,
-    action: CollapsedMedicationsSection.RowAction,
+    /** Per row: an ended course opens where another one is restored. */
+    action: (Medication) -> CollapsedMedicationsSection.RowAction,
     footer: String? = null,
 ) {
     HLSectionHeader(title) {
@@ -85,7 +86,7 @@ fun CollapsedMedicationsSection(
             exit = fadeOut(hlAnimation(swiftUISmooth())) + shrinkVertically(hlAnimation(swiftUISmooth())),
         ) {
             Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(HLLayout.rowGap)) {
-                for (medication in medications) key(medication.id) { MedicationRow(medication, detail(medication), action) }
+                for (medication in medications) key(medication.id) { MedicationRow(medication, detail(medication), action(medication)) }
                 if (footer != null) Text(footer, HLTextRole.rowSubtitle, Modifier.padding(top = HLSpace.xxs))
             }
         }
@@ -110,11 +111,13 @@ fun HiddenMedicationsSection(medications: List<Medication>, isExpanded: Boolean,
         isExpanded = isExpanded,
         onExpandedChange = onExpandedChange,
         detail = { it.dose },
-        action = CollapsedMedicationsSection.RowAction(
-            systemImage = "eye",
-            accessibilityLabel = { localizedString("medications.hidden.unhide_a11y %@", it.name) },
-            identifierPrefix = "medications.hidden.unhide",
-            perform = onUnhide,
-        ),
+        action = {
+            CollapsedMedicationsSection.RowAction(
+                systemImage = "eye",
+                accessibilityLabel = { localizedString("medications.hidden.unhide_a11y %@", it.name) },
+                identifierPrefix = "medications.hidden.unhide",
+                perform = onUnhide,
+            )
+        },
         footer = localizedString("medications.section.hidden.footer"),
     )

@@ -149,6 +149,7 @@ private fun Sections(state: MedicationDetailScreenState, isHistoryExpanded: Bool
         profileTimeZone = state.medicationsStore.profileTimeZone,
         latestHistoryTake = MedicationHeroSection.latestTake(store.doseHistory?.rows, store.intakes),
         currentDose = display?.currentDose,
+        // omitted: onSetUpSchedule, setUpSchedule: the way to the plan comes with the editor
     )
     MedicationDetailDoseActions(store.medication, state.medicationsStore, display)
     MedicationReminderSettingsSection(store.medication, display?.currentDose, state.medicationsStore.profileTimeZone)
@@ -204,6 +205,7 @@ private fun Sections(state: MedicationDetailScreenState, isHistoryExpanded: Bool
     }
     store.details?.inventory?.let { InventorySection(it) }
     doseChangeNote(store.details)?.let { NotesSection(it) }
+    // omitted: changeDose: "Change dose" comes with the editor it opens
     MedicationCoursesSection(store.medication, state.container)
     // omitted: MedicationCompositionSection: what a supplement contains is edited and shown in its own package
     RelatedRecordsLoadedSection(state.related) { link ->

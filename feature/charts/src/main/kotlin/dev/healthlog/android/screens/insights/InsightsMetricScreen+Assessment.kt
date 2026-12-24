@@ -20,7 +20,7 @@ internal const val assessmentPollMaxAttempts = 12
  * there. Without the person's choice nothing is asked and nothing is shown.
  */
 internal suspend fun InsightsMetricScreenState.loadAssessment() {
-    if (!services.externalAIChosen()) {
+    if (!readsAssessment || !services.externalAIChosen()) {
         assessment = null
         return
     }

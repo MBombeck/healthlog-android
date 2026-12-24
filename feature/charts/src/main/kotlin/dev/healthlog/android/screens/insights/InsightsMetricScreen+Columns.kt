@@ -58,6 +58,7 @@ internal fun InsightsMetricScreenState.statsBlock() {
     }
 }
 
+// omitted: InsightsHRVOtherMeasureRow: the way to the other measure of the variability, with the page of the variability
 /** The way to all readings. An empty period with readings elsewhere says that they lie outside of it. */
 @Composable
 internal fun InsightsMetricScreenState.linksColumn(routes: InsightsMetricRoutes) {

@@ -40,6 +40,7 @@ import dev.healthlog.android.designsystem.localizedString
 import dev.healthlog.android.models.IntakeFormWrite
 import dev.healthlog.android.models.IntakeSlotAttribution
 import dev.healthlog.android.models.Medication
+import dev.healthlog.android.models.countsAsActive
 import dev.healthlog.android.models.offersIntakeActions
 import dev.healthlog.android.stores.MedicationsStore
 import dev.healthlog.android.stores.daySlots
@@ -105,7 +106,7 @@ private class IntakeFormState(val store: MedicationsStore, val preselectedMedica
     var daySlots: List<IntakeSlotAttribution.DaySlot>? by mutableStateOf(null)
 
     /** Not a record, and not one the server offers no intake for today. */
-    val candidates: List<Medication> get() = store.medications.filter { it.active && it.offersIntakeActions }
+    val candidates: List<Medication> get() = store.medications.filter { it.countsAsActive && it.offersIntakeActions }
     val medication: Medication? get() = candidates.firstOrNull { it.id == selectedMedicationID }
 
     /** A day without an open dose has none to skip. */

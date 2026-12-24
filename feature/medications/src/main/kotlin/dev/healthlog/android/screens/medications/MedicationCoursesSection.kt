@@ -48,10 +48,12 @@ import dev.healthlog.android.designsystem.Text
 import dev.healthlog.android.designsystem.hlAnimation
 import dev.healthlog.android.designsystem.localizedString
 import dev.healthlog.android.designsystem.rememberPageStore
+import dev.healthlog.android.models.AccountAccess
 import dev.healthlog.android.models.Medication
 import dev.healthlog.android.models.MedicationCourse
 import dev.healthlog.android.models.MedicationCourseList
 import dev.healthlog.android.models.ModuleKey
+import dev.healthlog.android.models.canManageMedications
 import dev.healthlog.android.models.offersCourseHistory
 import dev.healthlog.android.repositories.MedicationsRepository
 import dev.healthlog.android.repositories.courseErrorCode
@@ -60,6 +62,7 @@ import dev.healthlog.android.repositories.deleteCourse
 import dev.healthlog.android.repositories.startCourse
 import dev.healthlog.android.repositories.updateCourse
 import dev.healthlog.android.stores.AppContainer
+import dev.healthlog.android.stores.AuthStore
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.HLError
 import dev.healthlog.android.util.ProfileDay
@@ -72,13 +75,19 @@ import java.time.ZoneOffset
 import kotlin.coroutines.cancellation.CancellationException
 
 /**
- * The treatments of a medication, under "Advanced" on its page: every course
- * with its days, and "Start a new treatment" where the server allows it. Read
- * when it is unfolded, not on every visit, and there only with a server that
- * knows courses.
+ * The courses of a medication, under "Advanced" on its page: every course with
+ * its days, and the start of a new one where the server allows it. Read when it
+ * is unfolded, not on every visit, and there only with a server that knows
+ * courses. Under them stands "Change dose": the dose is edited with the
+ * packaging, but people look for it here.
  */
 @Composable
-fun MedicationCoursesSection(medication: Medication, container: AppContainer) {
+fun MedicationCoursesSection(
+    medication: Medication,
+    container: AppContainer,
+    /** Opens the editor at the packaging. Offered only to someone who may change the medication. */
+    onChangeDose: (() -> Unit)? = null,
+) {
     if (!medication.offersCourseHistory) return
     val model = rememberPageStore("courses") { MedicationCoursesModel() }
     var isExpanded by rememberSaveable { mutableStateOf(false) }
@@ -100,14 +109,18 @@ fun MedicationCoursesSection(medication: Medication, container: AppContainer) {
             Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(HLSpace.sm)) {
                 // The gap of the stack around it on iOS, unfolded with the card.
                 Box {}
-                Content(medication, model)
+                Content(medication, model, MedicationChangeDose.action(access = container.accountAccess, open = onChangeDose))
             }
         }
     }
 }
 
+/** The record in use. Null while signed out or unknown: then it is the person's own, and the server refuses otherwise. */
+private val AppContainer.accountAccess: AccountAccess?
+    get() = (authStore.phase as? AuthStore.Phase.Authenticated)?.user?.accountAccess
+
 @Composable
-private fun Content(medication: Medication, model: MedicationCoursesModel) {
+private fun Content(medication: Medication, model: MedicationCoursesModel, onChangeDose: (() -> Unit)?) {
     when (val state = model.state) {
         MedicationCoursesModel.State.Idle -> {
             val loading = localizedString("med.courses.loading")
@@ -116,7 +129,7 @@ private fun Content(medication: Medication, model: MedicationCoursesModel) {
                 contentAlignment = Alignment.Center,
             ) { HLInlineProgress() }
         }
-        is MedicationCoursesModel.State.Loaded -> MedicationCoursesCard(state.list, medication, model)
+        is MedicationCoursesModel.State.Loaded -> MedicationCoursesCard(state.list, medication, model, onChangeDose)
         is MedicationCoursesModel.State.Disabled -> FeatureDisabledCard(Modifier.testTag("med.courses.disabled"), FeatureDisabledCard.Variant.inline, state.reason)
         MedicationCoursesModel.State.Failed -> HLCard {
             Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(HLSpace.sm)) {
@@ -130,13 +143,25 @@ private fun Content(medication: Medication, model: MedicationCoursesModel) {
 
 /** The courses, the newest first, and the way to begin a new one. */
 @Composable
-fun MedicationCoursesCard(list: MedicationCourseList, medication: Medication, model: MedicationCoursesModel) =
+fun MedicationCoursesCard(
+    list: MedicationCourseList,
+    medication: Medication,
+    model: MedicationCoursesModel,
+    /** Null without the right to change the medication. */
+    onChangeDose: (() -> Unit)? = null,
+) =
     HLCard(localizedString("med.courses.title"), Modifier.testTag("med.courses.section")) {
         Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(HLSpace.sm)) {
             if (list.courses.isEmpty()) {
                 HLEmptyNote(localizedString("med.courses.none"))
             } else {
                 for (course in list.newestFirst) key(course.id) { CourseRow(course, model) }
+            }
+            if (onChangeDose != null) {
+                HLLinkButton(
+                    localizedString("medications.course.changeDose"), Modifier.testTag(MedicationChangeDose.identifier),
+                    alignment = HLLinkButton.Alignment.leading, action = onChangeDose,
+                )
             }
             if (MedicationCoursesModel.offersStart(list, medication)) {
                 HLButton(
@@ -161,6 +186,18 @@ private fun CourseRow(course: MedicationCourse, model: MedicationCoursesModel) {
         MedicationCourseRowLabel(course, tag)
     }
 }
+
+/** "Change dose" under the courses, for whoever may change the medication. It opens the editor at the packaging. */
+object MedicationChangeDose {
+    const val identifier = "med.courses.changeDose"
+
+    /** Null, signed out or unknown, reads as the person's own record. */
+    fun isOffered(access: AccountAccess?): Boolean = access?.canManageMedications ?: true
+
+    /** Null when the row stays hidden. */
+    fun action(access: AccountAccess?, open: (() -> Unit)?): (() -> Unit)? = open?.takeIf { isOffered(access) }
+}
+// omitted: MedicationEditRequest, landing, changeDose, setUpSchedule: what the editor opens with, and where; it comes with the editor
 
 /** One course: its days, and under them where it stands. */
 @Composable

@@ -37,6 +37,7 @@ import dev.healthlog.android.stores.ChartDetailStore
 import dev.healthlog.android.stores.InsightsStore
 import dev.healthlog.android.stores.InsightsTargetsStore
 import dev.healthlog.android.stores.SettingsStore
+import dev.healthlog.android.stores.bmiTargetType
 import dev.healthlog.android.stores.load
 import dev.healthlog.android.util.HLError
 import dev.healthlog.android.util.HlFreshTask
@@ -74,7 +75,13 @@ class InsightsMetricServices(
 }
 
 /** The `@State` of the page. It lives as long as the page is on the stack, so a page that comes back does not ask again. */
-class InsightsMetricScreenState(val kind: MetricKind, val store: ChartDetailStore, val services: InsightsMetricServices) {
+class InsightsMetricScreenState(
+    val kind: MetricKind,
+    val store: ChartDetailStore,
+    val services: InsightsMetricServices,
+    /** False leaves the assessment out: the server writes the one about the variability on the account's own measure, not on the other. */
+    val readsAssessment: Boolean = true,
+) {
     var assessment: MetricStatusDTO? by mutableStateOf(null)
     var assessmentLoading by mutableStateOf(false)
 
@@ -185,7 +192,8 @@ private fun InsightsMetricScreenState.loads() {
     }
     // The target of the metric. When it is missing from an answer that is there, it is asked for once more.
     HlFreshTask(kind, freshness("targets")) {
-        val type = MetricChartMath.targetType(kind) ?: return@HlFreshTask true
+        // The body mass index reads its value from its row of the targets.
+        val type = MetricChartMath.targetType(kind) ?: bmiTargetType.takeIf { kind == MetricKind.bmi } ?: return@HlFreshTask true
         val targets = services.insightsTargetsStore
         when {
             targets.response == null -> targets.load()
@@ -230,4 +238,5 @@ fun rememberInsightsMetricScreenState(kind: MetricKind, container: AppContainer)
 // inlined: rangeBinding, scrollBody, serverFeatureKeys, appContainer: InsightsMetricScreen and loads() above
 // inlined: haptic: the period bar ticks with a new period and the scrub with each reading, see HLFloatingPeriodControl and HLChartScrubber; iOS says both here
 // inlined: fullScreenCover, sheet 1 of 2, ErrorBanner, hlReserveErrorBannerSpace: the cover is the Sheet above with the size Cover, the missing sheets are those of the coach and of the target editor, HlErrorBannerOverlay draws the banner
+// omitted: sleepDebtDevice: the device whose sleep debt the page of the sleep shows, with that page
 // omitted: DeviceRecoveryCard: the card of a maker's score, with the page of that score

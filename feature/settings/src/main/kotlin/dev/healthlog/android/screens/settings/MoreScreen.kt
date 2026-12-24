@@ -75,9 +75,14 @@ private fun ClinicalSectionRows(container: AppContainer) {
     if (MoreScreen.isImagingAvailable(gate.modules, featureKeys = ServerFeatureKeys.observed.value)) {
         MoreRow(MoreScreen.Layout.imagingRow) { openURL.open(WebArea.imaging, server) }
     }
+    val serverVersion = KnownServerVersion.observed.value
+    if (MoreScreen.isVisitsAvailable(serverVersion)) MoreRow(MoreScreen.Layout.visitsRow) { openURL.open(WebArea.visits, server) }
     if (gate.isEnabled(ModuleKey.illness)) MoreRow(MoreScreen.Layout.illnessRow) { openURL.open(WebArea.illness, server) }
     // Off until the server says on.
     if (gate.modules?.get(ModuleKey.seizures.wireKey) == true) MoreRow(MoreScreen.Layout.seizuresRow) { openURL.open(WebArea.seizures, server) }
+    if (MoreScreen.isVaccinationsAvailable(moduleEnabled = gate.isEnabled(ModuleKey.vaccinations), serverVersion = serverVersion)) {
+        MoreRow(MoreScreen.Layout.vaccinationsRow) { openURL.open(WebArea.vaccinations, server) }
+    }
     if (gate.isEnabled(ModuleKey.inboundDocuments)) MoreRow(MoreScreen.Layout.documentsRow) { openURL.open(WebArea.documents, server) }
     if (gate.isEnabled(ModuleKey.nutrients)) MoreRow(MoreScreen.Layout.nutritionRow) { openURL.open(WebArea.nutrients, server) }
     if (gate.isEnabled(ModuleKey.environment)) MoreRow(MoreScreen.Layout.environmentRow) { openURL.open(WebArea.environment, server) }
@@ -103,6 +108,16 @@ internal fun MoreScreen.isTimelineAvailable(serverVersion: String?): Boolean = s
 internal fun MoreScreen.isImagingAvailable(modules: Map<String, Boolean>?, featureKeys: String?): Boolean =
     ServerFeatureKeys.isOpen(ServerFeatureKey.recordsImaging, stored = featureKeys) && modules?.get(ModuleKey.imaging.wireKey) != false
 
+/** `VisitsAvailability`, from `VisitsStore.swift`. Whether the route answers is noticed by the page, which is the browser's. */
+@Suppress("UnusedReceiverParameter")
+internal fun MoreScreen.isVisitsAvailable(serverVersion: String?): Boolean = serverVersion == null || ServerVersionInfo(serverVersion).isAtLeast("1.37.2")
+
+/** `VaccinationsAvailability`, from `VaccinationsStore.swift`. */
+@Suppress("UnusedReceiverParameter")
+internal fun MoreScreen.isVaccinationsAvailable(moduleEnabled: Boolean, serverVersion: String?): Boolean =
+    moduleEnabled && (serverVersion == null || ServerVersionInfo(serverVersion).isAtLeast("1.38.0"))
+
+// omitted: DemoEndSection: the way out of the demonstration, with its package
 // omitted: listsRow: a wide window moves rows into its side bar, there is none here
 // omitted: serverVersion: read in place
 // inlined: HLSettingsRow, hlMoreDestinations, hlTabHeaderListRow: MoreRow draws the rows, the shell hands the destinations to the stack, and the header stands in the page

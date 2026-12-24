@@ -66,6 +66,7 @@ object InsightsMetricStatusDescriptor {
         )
     }
 
-    // omitted: sleepAverage, buildBMI, bmiLabel, bmiTone, bmiBandHint, buildGeneric: the cards of the other metrics, with their pages
+    // inlined: bmiTargetType: ChartDetailStore+ServerBMI.kt, which reads the row in :data
+    // omitted: sleepAverage, t_bmi_c164, buildBMI, bmiLabel, bmiTone, bmiBandHint, buildGeneric: the cards of the other metrics, with their pages
     // omitted: classificationChip, classificationTone, pctInTarget, headlineText, targetBandCaption, fmt: see above
 }

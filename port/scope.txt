@@ -304,6 +304,7 @@ HealthLog/Services/AIConsentStore.swift
 HealthLog/Services/AvatarCache.swift
 HealthLog/Services/AvatarImageProcessor.swift
 HealthLog/Services/BiometricGate.swift
+HealthLog/Services/DoctorReportTmpSweeper.swift
 HealthLog/Services/ExportPersistence.swift
 HealthLog/Services/ExportService.swift
 HealthLog/Services/ImportService.swift

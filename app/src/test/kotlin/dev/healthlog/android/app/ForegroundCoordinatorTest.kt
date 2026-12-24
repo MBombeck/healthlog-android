@@ -9,6 +9,7 @@ import dev.healthlog.android.repositories.PlainOutboxPayloads
 import dev.healthlog.android.services.InMemoryKeychain
 import dev.healthlog.android.services.KeychainKey
 import dev.healthlog.android.stores.AppContainer
+import dev.healthlog.android.stores.ExportStore
 import dev.healthlog.android.stores.doseStateAsOfLabel
 import dev.healthlog.android.stores.isDoseStateUnconfirmed
 import dev.healthlog.android.util.AppEnvironment
@@ -16,6 +17,7 @@ import dev.healthlog.android.util.Bundle
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.InMemoryUserDefaults
 import dev.healthlog.android.util.LocaleFormats
+import java.io.File
 import java.time.Instant
 import java.time.ZoneId
 import java.util.concurrent.CountDownLatch
@@ -37,6 +39,7 @@ import org.junit.After
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -125,6 +128,29 @@ class ForegroundCoordinatorTest {
             tunnel?.countDown()
             waitUntil("the age is said") { !store.isDoseStateUnconfirmed && store.doseStateAsOfLabel != null }
             assertNotNull(store.doseStateAsOfLabel)
+        }
+    }
+
+    @Test
+    fun `an old export goes when the app comes back, a fresh one stays`() = runBlocking {
+        withContext(Dispatchers.Main) {
+            val context = ApplicationProvider.getApplicationContext<Context>()
+            val directory = ExportStore.defaultDirectory.apply { mkdirs() }
+            val old = File(directory, "healthlog-measurements-2026-12-22.csv").apply { writeText("a") }
+            old.setLastModified(HLClock.now().minusSeconds(25 * 60 * 60).toEpochMilli())
+            val fresh = File(directory, "healthlog-mood-2026-12-23.csv").apply { writeText("a") }
+            try {
+                val container = AppContainer(
+                    environment = AppEnvironment.resolve(InMemoryKeychain()), keychain = InMemoryKeychain(), defaults = InMemoryUserDefaults(), networkPathMonitor = { it(true) },
+                    openOutboxStore = { OutboxStore.makeInMemory(context, PlainOutboxPayloads()) }, openCache = { SWRCache.makeInMemory(context) },
+                    webAuthenticationDriver = null,
+                )
+                ForegroundCoordinator(container).begin()
+                waitUntil("the old file is gone") { !old.exists() }
+                assertTrue(fresh.exists())
+            } finally {
+                ExportStore.removeFiles()
+            }
         }
     }
 }

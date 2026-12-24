@@ -699,7 +699,7 @@ HealthLog/Screens/Settings/Sub/SettingsApiTokensScreen.swift	ddb996a7527c3368	1.
 HealthLog/Screens/Settings/Sub/SettingsAppleHealthImportScreen.swift	95b3055c470cae66	1.7.0		deferred	settings		Health Connect and its page come with the sync
 HealthLog/Screens/Settings/Sub/SettingsCoachScreen.swift	fd72f5cdd46275a1	1.7.0		deferred	settings		a page of the coach, with the coach package; the browser has it until then
 HealthLog/Screens/Settings/Sub/SettingsDashboardScreen.swift	ede1485de82db0f3	1.7.0	feature/settings/src/main/kotlin/dev/healthlog/android/screens/settings/sub/SettingsDashboardScreen.kt	ported	settings	settings-dashboard	the content is that of iOS 1.7.3; the checksum follows when ios-ref moves; the rows of the start page and the insights open in the browser
-HealthLog/Screens/Settings/Sub/SettingsDevicesScreen.swift	f75496c40cd52ef0	1.7.0		dropped	settings		Bluetooth devices are not part of the first version
+HealthLog/Screens/Settings/Sub/SettingsDevicesScreen.swift	f75496c40cd52ef0	1.7.0		dropped	settings		Bluetooth devices are not part of the first version; the page behind it in iOS 1.7.3 (SettingsVendorMonitorScreen.swift: any monitor works once the app of its maker writes to the health store) is true of Health Connect as well and waits for the sync package, it is not dropped
 HealthLog/Screens/Settings/Sub/SettingsExportScreen.swift	677717c435ab5317	1.7.0	feature/settings/src/main/kotlin/dev/healthlog/android/screens/settings/sub/SettingsExportScreen.kt,feature/settings/src/main/kotlin/dev/healthlog/android/screens/settings/SettingsPageParts.kt	ported	settings	settings-export,settings-export-ready,settings-export-passphrase	
 HealthLog/Screens/Settings/Sub/SettingsHKSyncDiagnosticsScreen+Backfill.swift	53b7e61f6f38765d	1.7.0		deferred	settings		Health Connect and its page come with the sync
 HealthLog/Screens/Settings/Sub/SettingsHKSyncDiagnosticsScreen+HeartRateBuckets.swift	ea4b75044c73533f	1.7.0		deferred	settings		Health Connect and its page come with the sync
@@ -773,6 +773,7 @@ HealthLog/Services/CertificatePinner.swift	a6ee024f2613f390	1.7.0	data/src/main/
 HealthLog/Services/ConfiguredServerSnapshot.swift	c06071a0c2340eac	1.7.0	data/src/main/kotlin/dev/healthlog/android/services/ConfiguredServerSnapshot.kt	ported	data		
 HealthLog/Services/CredentialHostBinding.swift	a74a959fa0220028	1.7.0	data/src/main/kotlin/dev/healthlog/android/services/CredentialHostBinding.kt	ported	data		
 HealthLog/Services/DeviceProfile.swift	3903f99bc177664e	1.7.0	data/src/main/kotlin/dev/healthlog/android/services/DeviceProfile.kt,platform/src/main/kotlin/dev/healthlog/android/services/AndroidDeviceProfile.kt	ported	data		
+HealthLog/Services/DoctorReportTmpSweeper.swift	71ebe18d0b05b897	1.7.0	data/src/main/kotlin/dev/healthlog/android/services/DoctorReportTmpSweeper.kt	ported	data		
 HealthLog/Services/ExportPersistence.swift	b9fa1eec7f0181bc	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/ExportStore.kt	ported	data		
 HealthLog/Services/ExportService.swift	e42398652502e755	1.7.0	data/src/main/kotlin/dev/healthlog/android/services/ExportService.kt	ported	data		
 HealthLog/Services/IdempotencyKey.swift	1d9e1786e06377af	1.7.0	core/src/main/kotlin/dev/healthlog/android/services/IdempotencyKey.kt	ported	core		

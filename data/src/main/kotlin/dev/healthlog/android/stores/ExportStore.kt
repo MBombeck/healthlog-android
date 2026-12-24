@@ -1,9 +1,12 @@
 package dev.healthlog.android.stores
 
 import dev.healthlog.android.services.APIClientProtocol
+import dev.healthlog.android.services.DoctorReportTmpSweeper
 import dev.healthlog.android.services.ExportService
 import dev.healthlog.android.util.HLClock
+import dev.healthlog.android.util.addingTimeInterval
 import java.io.File
+import java.time.Instant
 import java.time.ZoneOffset
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -43,6 +46,19 @@ class ExportStore(private val api: APIClientProtocol, private val directory: Fil
             get() = File(System.getProperty("java.io.tmpdir") ?: ".", "exports")
 
         internal fun dayStamp(): String = HLClock.now().atZone(ZoneOffset.UTC).toLocalDate().toString()
+
+        /** The full and the encrypted backup. iOS sweeps the reports and the lists and leaves these two to the system; they hold everything, so here they go as well. */
+        private val backupPrefixes = listOf("healthlog-export-", "healthlog-backup-")
+
+        /** What was exported a day ago or earlier goes when the app comes back to the front. */
+        fun sweepOldFiles(directory: File = defaultDirectory, now: Instant = HLClock.now()) {
+            DoctorReportTmpSweeper.sweep(directory, now)
+            val cutoff = now.addingTimeInterval(-DoctorReportTmpSweeper.defaultTTL)
+            for (file in directory.listFiles().orEmpty()) {
+                val written = file.lastModified()
+                if (backupPrefixes.any { file.name.startsWith(it) } && written > 0 && Instant.ofEpochMilli(written) < cutoff) file.delete()
+            }
+        }
 
         /** The system clears the cache when it wants to. A sign-out does not wait for it. */
         fun removeFiles(directory: File = defaultDirectory) {

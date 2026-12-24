@@ -2,6 +2,7 @@ package dev.healthlog.android.app
 
 import dev.healthlog.android.stores.AppContainer
 import dev.healthlog.android.stores.AuthStore
+import dev.healthlog.android.stores.ExportStore
 import dev.healthlog.android.stores.foregroundDrainOutboxIfReachable
 import dev.healthlog.android.stores.foregroundNetworkRevalidate
 import dev.healthlog.android.stores.reconcilePendingWebDeletion
@@ -9,9 +10,11 @@ import dev.healthlog.android.stores.revalidateDoseStateOnOpen
 import dev.healthlog.android.stores.startMedicationFreshnessCheck
 import dev.healthlog.android.stores.sweepSWRCacheOnForeground
 import dev.healthlog.android.util.Task
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 /**
  * What happens each time the app comes back to the front, in one pass. A new
@@ -40,6 +43,8 @@ class ForegroundCoordinator(private val container: AppContainer) {
                 launch { container.foregroundDrainOutboxIfReachable() }
             }
             container.sweepSWRCacheOnForeground()
+            // Exported files hold the whole record in plain text.
+            withContext(Dispatchers.IO) { ExportStore.sweepOldFiles() }
         }
     }
 

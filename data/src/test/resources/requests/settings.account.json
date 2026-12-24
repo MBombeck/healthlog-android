@@ -1,0 +1,387 @@
+{
+  "exchanges" : [
+    {
+      "body" : {
+        "displayName" : "Kim",
+        "heightCm" : 178,
+        "insuranceNumber" : null
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "PATCH",
+      "path" : "/api/user/profile",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "displayName" : "Kim",
+          "insuranceGroupNumber" : "G-1",
+          "insuranceNumberCountry" : "US",
+          "rejectedFields" : [
+            {
+              "code" : "too_big",
+              "message" : "no",
+              "path" : "heightCm"
+            }
+          ],
+          "username" : "robin"
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "dateOfBirth" : "1984-05-17",
+        "gender" : null,
+        "insuranceGroupNumber" : "G-1",
+        "insuranceNumberCountry" : "US"
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "PATCH",
+      "path" : "/api/user/profile",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "displayName" : "Kim",
+          "insuranceGroupNumber" : "G-1",
+          "insuranceNumberCountry" : "US",
+          "rejectedFields" : [
+            {
+              "code" : "too_big",
+              "message" : "no",
+              "path" : "heightCm"
+            }
+          ],
+          "username" : "robin"
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "unitPreference" : "imperial"
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "PATCH",
+      "path" : "/api/auth/me/unit-preference",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "glucoseUnit" : "mmol/L"
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "PATCH",
+      "path" : "/api/auth/me/glucose-unit",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/auth/me/health-score-config",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "excludedPillars" : [
+            "ACTIVITY"
+          ],
+          "hasSelection" : true,
+          "pillars" : [
+            "SLEEP",
+            "LATER_WORD"
+          ],
+          "updatedAt" : "2026-12-20T08:00:00.000Z",
+          "version" : 3
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "baseUpdatedAt" : "2026-12-20T08:00:00.000Z",
+        "pillars" : [
+          "SLEEP",
+          "ACTIVITY"
+        ]
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "PATCH",
+      "path" : "/api/auth/me/health-score-config",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "excludedPillars" : [
+            "ACTIVITY"
+          ],
+          "hasSelection" : true,
+          "pillars" : [
+            "SLEEP",
+            "LATER_WORD"
+          ],
+          "updatedAt" : "2026-12-20T08:00:00.000Z",
+          "version" : 3
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "labs" : false
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "PATCH",
+      "path" : "/api/auth/me/modules",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "modules" : {
+            "labs" : false,
+            "mood" : true
+          },
+          "updatedAt" : "2026-12-20T08:00:00.000Z"
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/auth/me/source-priority",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "deviceTypePriority" : {
+            "steps" : [
+              "watch",
+              "phone"
+            ]
+          },
+          "laterWord" : [
+            "A"
+          ],
+          "metricPriority" : {
+            "laterMetric" : [
+              "WITHINGS"
+            ],
+            "steps" : [
+              "APPLE_HEALTH",
+              "MANUAL"
+            ]
+          },
+          "steps" : [
+            "APPLE_HEALTH",
+            "MANUAL"
+          ]
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "deviceTypePriority" : {
+          "steps" : [
+            "watch",
+            "phone"
+          ]
+        },
+        "laterWord" : [
+          "A"
+        ],
+        "metricPriority" : {
+          "laterMetric" : [
+            "WITHINGS"
+          ],
+          "steps" : [
+            "APPLE_HEALTH",
+            "MANUAL"
+          ],
+          "weight" : [
+            "WITHINGS",
+            "MANUAL"
+          ]
+        },
+        "steps" : [
+          "APPLE_HEALTH",
+          "MANUAL"
+        ],
+        "weight" : [
+          "WITHINGS",
+          "MANUAL"
+        ]
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "PUT",
+      "path" : "/api/auth/me/source-priority",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "deviceTypePriority" : {
+            "steps" : [
+              "watch",
+              "phone"
+            ]
+          },
+          "laterWord" : [
+            "A"
+          ],
+          "metricPriority" : {
+            "laterMetric" : [
+              "WITHINGS"
+            ],
+            "steps" : [
+              "APPLE_HEALTH",
+              "MANUAL"
+            ]
+          },
+          "steps" : [
+            "APPLE_HEALTH",
+            "MANUAL"
+          ]
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "confirm" : "DELETE"
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "DELETE",
+      "path" : "/api/settings/data",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "deleted" : true,
+          "restorableUntil" : "2027-01-22T08:00:00.000Z"
+        },
+        "error" : null
+      },
+      "status" : 200
+    }
+  ],
+  "flow" : "settings.account",
+  "moment" : "2026-12-24T01:44:27Z",
+  "said" : [
+    "Kim|heightCm too_big",
+    "SLEEP,LATER_WORD|true|3",
+    "labs=false,mood=true",
+    "APPLE_HEALTH,MANUAL|-",
+    "2027-01-22T08:00:00Z"
+  ]
+}

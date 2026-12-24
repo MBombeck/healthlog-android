@@ -1,0 +1,519 @@
+{
+  "exchanges" : [
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/auth/me/sessions",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "sessions" : [
+            {
+              "createdAt" : "2026-12-01T08:00:00.000Z",
+              "device" : "Firefox",
+              "id" : "s1",
+              "ipMasked" : "203.0.113.x",
+              "isCurrent" : true,
+              "lastActiveAt" : "2026-12-22T08:00:00.000Z",
+              "location" : "Bochum"
+            },
+            {
+              "createdAt" : "2026-12-01T08:00:00.000Z",
+              "device" : "Phone",
+              "id" : "s2"
+            }
+          ]
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "DELETE",
+      "path" : "/api/auth/me/sessions/s2",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "DELETE",
+      "path" : "/api/auth/me/sessions",
+      "query" : [
+        [
+          "keepShareLinks",
+          "1"
+        ]
+      ],
+      "response" : {
+        "data" : {
+          "accessTokensRevoked" : 1,
+          "connectorsRevoked" : 0,
+          "grantsKept" : [
+            {
+              "account" : {
+                "displayName" : " Kim ",
+                "username" : "kim"
+              },
+              "id" : "g1"
+            },
+            {
+              "nobody" : true
+            }
+          ],
+          "sessionsRevoked" : 2,
+          "shareLinksRevoked" : 0
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "DELETE",
+      "path" : "/api/auth/me/sessions",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "accessTokensRevoked" : 1,
+          "connectorsRevoked" : 0,
+          "grantsKept" : [
+            {
+              "account" : {
+                "displayName" : " Kim ",
+                "username" : "kim"
+              },
+              "id" : "g1"
+            },
+            {
+              "nobody" : true
+            }
+          ],
+          "sessionsRevoked" : 2,
+          "shareLinksRevoked" : 0
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/auth/passkeys",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : [
+          {
+            "createdAt" : "2026-12-01T08:00:00.000Z",
+            "credentialBackedUp" : true,
+            "credentialDeviceType" : "multiDevice",
+            "id" : "p1",
+            "lastUsedAt" : null,
+            "name" : "Laptop"
+          }
+        ],
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "name" : "Work laptop"
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "PATCH",
+      "path" : "/api/auth/passkeys/p1",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "DELETE",
+      "path" : "/api/auth/passkeys/p1",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "confirmPassword" : "new password",
+        "currentPassword" : "old",
+        "newPassword" : "new password"
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/auth/password",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/auth/me/mfa",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "passkeyNudgeDismissed" : false,
+          "proofMethods" : [
+            "totp"
+          ],
+          "recoveryCodesRemaining" : 7,
+          "totp" : {
+            "enabled" : true
+          },
+          "webauthn" : [
+            {
+              "createdAt" : "2026-12-01T08:00:00.000Z",
+              "id" : "k1",
+              "name" : "Blue key"
+            }
+          ]
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "method" : "password",
+        "password" : "old"
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/auth/step-up",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "elevation" : "proof-1",
+          "expiresAt" : "2026-12-23T08:05:00.000Z",
+          "expiresInSeconds" : 300,
+          "method" : "totp",
+          "satisfiesFreshFactor" : true
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "code" : "123456",
+        "method" : "totp"
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/auth/step-up",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "elevation" : "proof-1",
+          "expiresAt" : "2026-12-23T08:05:00.000Z",
+          "expiresInSeconds" : 300,
+          "method" : "totp",
+          "satisfiesFreshFactor" : true
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1",
+        "X-Step-Up" : "proof-1"
+      },
+      "method" : "POST",
+      "path" : "/api/auth/me/mfa/totp/setup",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "otpauthUri" : "otpauth://totp/HealthLog?secret=ABC",
+          "totpSecret" : "ABC"
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "code" : "123456"
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1",
+        "X-Step-Up" : "proof-1"
+      },
+      "method" : "POST",
+      "path" : "/api/auth/me/mfa/totp/confirm",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "enabled" : true,
+          "recoveryCodes" : [
+            "a-1",
+            "b-2"
+          ],
+          "recoveryCodesRemaining" : 2
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1",
+        "X-Step-Up" : "proof-1"
+      },
+      "method" : "POST",
+      "path" : "/api/auth/me/mfa/recovery-codes/regenerate",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "recoveryCodes" : [
+            "c-3"
+          ],
+          "recoveryCodesRemaining" : 1
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "code" : "a-1",
+        "method" : "recovery"
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1",
+        "X-Step-Up" : "proof-1"
+      },
+      "method" : "POST",
+      "path" : "/api/auth/me/mfa/disable",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "name" : "Red key"
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1",
+        "X-Step-Up" : "proof-1"
+      },
+      "method" : "PATCH",
+      "path" : "/api/auth/me/mfa/webauthn/k1",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1",
+        "X-Step-Up" : "proof-1"
+      },
+      "method" : "DELETE",
+      "path" : "/api/auth/me/mfa/webauthn/k1",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+
+        },
+        "error" : null
+      },
+      "status" : 200
+    }
+  ],
+  "flow" : "settings.security",
+  "moment" : "2026-12-24T01:44:27Z",
+  "said" : [
+    "s1|Firefox|Bochum, 203.0.113.x|2026-12-22T08:00:00Z|true",
+    "s2|Phone|-|2026-12-01T08:00:00Z|false",
+    "2|0|Kim",
+    "p1|Laptop|multiDevice|2026-12-01T08:00:00Z|-",
+    "true|7|Blue key|totp",
+    "proof-1",
+    "true",
+    "ABC",
+    "a-1,b-2",
+    "c-3"
+  ]
+}

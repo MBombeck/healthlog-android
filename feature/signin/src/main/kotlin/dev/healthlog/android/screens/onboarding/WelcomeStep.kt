@@ -105,7 +105,7 @@ fun WelcomeStep(onNext: () -> Unit) = HlBottomBar(
 
 /** `entranceAnimation(index:)`: fades in and rises 14, each part 50 ms after the one before. */
 @Composable
-private fun Modifier.entrance(index: Int): Modifier {
+internal fun Modifier.entrance(index: Int): Modifier {
     val reduceMotion = LocalAccessibilityReduceMotion.current
     val shown = remember { Animatable(if (reduceMotion) 1f else 0f) }
     LaunchedEffect(Unit) {

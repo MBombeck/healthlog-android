@@ -23,6 +23,7 @@ internal fun AppContainer.wireLogoutHooks() {
         coroutineScope {
             launch { outboxReplay.runAfterSignIn() }
             launch { refreshServerCapabilitiesAfterSignIn() }
+            launch { ownerIDProvider()?.let { healthSync?.sessionBegan(ownerID = it) } }
         }
     }
 }

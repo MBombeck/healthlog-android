@@ -65,6 +65,7 @@ class HealthAccessRequest(private val sync: HealthSync, private val phone: Healt
                 sync.disconnect()
                 return Answer.granted
             }
+            sync.forgetSyncApp()
         }
         sync.begin(includingCycle)
         return Answer.granted

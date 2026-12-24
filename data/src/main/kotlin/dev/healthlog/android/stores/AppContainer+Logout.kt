@@ -38,12 +38,16 @@ val AppContainer.logoutClearables: List<LogoutClearable>
     get() = listOf(
         medicationsStore, medicationVisibilityStore, insightsTargetsStore, insightsStore, settingsStore, moduleGate, undoCoordinator,
         disclaimerAckStore, onboardingTourStore, mfaEnrollmentGateStore, syncStateStore, alreadyTakenNotice,
+        setupStore, coachAboutMeStore, allergiesStore, aiConsentStore,
     )
 
 /** The one wipe, whatever the reason. */
 suspend fun AppContainer.performFullLocalLogout(reason: LogoutReason) {
     // Nothing under way may write any more.
     authenticatedSessionRegistry.invalidate()
+    healthSync?.sessionEnded()
+    // The key to the health data belongs to the account. The same one gets it back with the next sign-in, another one never.
+    if (reason.clearsOutbox) healthSync?.disconnect(tellsServer = reason == LogoutReason.switchServer)
     // Before the stores: a store that is asked again would paint the stored rows.
     swr.invalidateAll()
     insightsTargetsRepo.invalidateCache()

@@ -7,11 +7,16 @@ import dev.healthlog.android.cache.CacheInvalidator
 import dev.healthlog.android.cache.SWRCache
 import dev.healthlog.android.cache.SWRCoordinator
 import dev.healthlog.android.models.MetricKind
+import dev.healthlog.android.models.SetupFeature
+import dev.healthlog.android.repositories.AllergiesRepository
 import dev.healthlog.android.repositories.BloodPressureTimeOfDayRepository
 import dev.healthlog.android.repositories.ChartContextRepository
+import dev.healthlog.android.repositories.CoachAboutMeRepository
 import dev.healthlog.android.repositories.CoachReadRepository
 import dev.healthlog.android.repositories.DisclaimerAckRepository
+import dev.healthlog.android.repositories.FamilyHistoryRepository
 import dev.healthlog.android.repositories.InsightsTargetsRepository
+import dev.healthlog.android.repositories.MeasurementCategoriesRepository
 import dev.healthlog.android.repositories.MeasurementsRepository
 import dev.healthlog.android.repositories.MedicationTherapyLogRepository
 import dev.healthlog.android.repositories.MedicationsRepository
@@ -24,11 +29,14 @@ import dev.healthlog.android.repositories.OutboxReplayService
 import dev.healthlog.android.repositories.OutboxReplaySessionGate
 import dev.healthlog.android.repositories.OutboxStore
 import dev.healthlog.android.repositories.SettingsRepository
+import dev.healthlog.android.repositories.SetupRepository
+import dev.healthlog.android.repositories.SetupTransport
 import dev.healthlog.android.repositories.SyncStateRepository
 import dev.healthlog.android.repositories.attachDeadLetterSink
 import dev.healthlog.android.repositories.attachDiscardSink
 import dev.healthlog.android.repositories.runOnce
 import dev.healthlog.android.repositories.setAlreadyTakenNotifier
+import dev.healthlog.android.services.AIConsentStore
 import dev.healthlog.android.services.APIClient
 import dev.healthlog.android.services.AuthService
 import dev.healthlog.android.services.AuthenticatedSessionLeaseRegistry
@@ -36,6 +44,7 @@ import dev.healthlog.android.services.CertificatePinner
 import dev.healthlog.android.services.ConfiguredServerSnapshot
 import dev.healthlog.android.services.DeviceProfile
 import dev.healthlog.android.services.HLLog
+import dev.healthlog.android.services.HealthSync
 import dev.healthlog.android.services.KeychainKey
 import dev.healthlog.android.services.KeychainStoring
 import dev.healthlog.android.services.NetworkPathMonitor
@@ -142,9 +151,16 @@ class AppContainer(
     internal val disclaimerAckRepo = DisclaimerAckRepository(api)
     internal val onboardingTourRepo = OnboardingTourRepository(api)
     internal val mfaEnrollmentRepo = MfaEnrollmentRepository(api)
+    val setupRepo: SetupTransport = SetupRepository(api)
+    val measurementCategoriesRepo = MeasurementCategoriesRepository(api)
+    internal val coachAboutMeRepo = CoachAboutMeRepository(api)
+    internal val allergiesRepo = AllergiesRepository(api = api, outbox = outbox, swr = swr)
+    internal val familyHistoryRepo = FamilyHistoryRepository(api = api, outbox = outbox, swr = swr)
     val outboxReplay = OutboxReplayService(
         outbox = outbox,
         medicationsRepo = medicationsRepo,
+        allergiesRepo = allergiesRepo,
+        familyHistoryRepo = familyHistoryRepo,
         currentUserProvider = ownerIDProvider,
         serverHealthDegraded = { serverHealth.isKnownDegraded() },
         rerunSleep = { delay(it.seconds) },
@@ -185,6 +201,15 @@ class AppContainer(
     val disclaimerAckStore = DisclaimerAckStore(disclaimerAckRepo)
     val onboardingTourStore = OnboardingTourStore(onboardingTourRepo, defaults = defaults)
     val mfaEnrollmentGateStore = MfaEnrollmentGateStore(mfaEnrollmentRepo, hold = MfaEnrollmentHoldControl.live(api), defaults = defaults)
+
+    val setupStore = SetupStore(setupRepo, isOpen = { SetupFeature.isOpen(defaults) })
+    val coachAboutMeStore = CoachAboutMeStore(coachAboutMeRepo)
+    val allergiesStore = AllergiesStore(allergiesRepo, undo = undoCoordinator)
+    val aiConsentStore = AIConsentStore(keychain, defaults = defaults)
+
+    /** Set by `connectHealthSync`. Null in a test that has no phone: then there is no Health Connect. */
+    var healthSync: HealthSync? = null
+        internal set
 
     /** Set by `connectLocalReminders`. Null in a test that has no phone. */
     var localReminders: LocalReminderFeed? = null
@@ -264,20 +289,20 @@ class AppContainer(
 }
 
 // omitted: accountDataResetRepo, accountSecurityRepo, accountSecurityStore, achievementsRepo, achievementsStore: each comes with its area
-// omitted: aiCapabilityGate, aiConsentStore, aiProviderRepo, aiProviderStore, allergiesRepo, allergiesStore: each comes with its area
+// omitted: aiCapabilityGate, aiProviderRepo, aiProviderStore: each comes with its area
 // omitted: analyticsRepo, avatarRepo, avatarStore, backgroundSync, badgeRefreshCoalescer, celebrationCoordinator: each comes with its area
-// omitted: chartsStore, clinicalLabRecordsStore, coachAboutMeRepo, coachCadenceSuggestionsStore, coachNudgeStore: each comes with its area
+// omitted: chartsStore, clinicalLabRecordsStore, coachCadenceSuggestionsStore, coachNudgeStore: each comes with its area
 // omitted: customMetricsRepo, customMetricsStore, cycleGate, cycleRepo, cycleStore, dailyBriefingStore: each comes with its area
 // omitted: dailyStatsForegroundThrottle, dashboardLayoutStore, dashboardRepo, dashboardStore, deepLinks: each comes with its area
 // omitted: deliveryPreferencesStore, diabetesStore, dismissedHintsStore: each comes with its area
 // omitted: doctorReport, doctorReportStore, documentsRepo, documentsStore, ecgHealthSyncStore, ecgSync: each comes with its area
-// omitted: emergencyWalletStore, environmentRepo, environmentStore, familyHistoryRepo, familyHistoryStore: each comes with its area
+// omitted: emergencyWalletStore, environmentRepo, environmentStore, familyHistoryStore: each comes with its area
 // omitted: fitbitIntegrationStore, fitbitRepo, foregroundCheapThrottle, glp1LocalRepo: each comes with its area
-// omitted: healthKit, healthKitDailyStatsSync, healthKitHRBucketSync, healthKitUploader, healthScoreStore: each comes with its area
-// omitted: hkReadinessStore, illnessRepo, illnessStore, imagingStore, injectionSitePrefsRepo: each comes with its area
+// inlined: healthKit, healthKitDailyStatsSync, healthKitHRBucketSync, healthKitUploader, hkReadinessStore: healthSync
+// omitted: healthScoreStore, illnessRepo, illnessStore, imagingStore, injectionSitePrefsRepo: each comes with its area
 // omitted: injectionSitePrefsStore, insightsLayoutRepo, insightsLayoutStore, insightsPrefetch: each comes with its area
 // omitted: labsRepo, labsStore, legacyStandaloneDefaults, legacyStandaloneStoreBase, liveHealthKitTodayStore: each comes with its area
-// omitted: localDoctorReportStore, measurementCategoriesRepo, measurementReminderRepo, measurementRemindersStore: each comes with its area
+// omitted: localDoctorReportStore, measurementReminderRepo, measurementRemindersStore: each comes with its area
 // omitted: measurementsStore, medicationHealthSyncStore, medicationLiveActivityController: each comes with its area
 // omitted: medicationReminderDelivery, mentalHealthRepo, mentalHealthStore: each comes with its area
 // omitted: moodHealthSyncStore, moodRepo, moodStore: each comes with its area
@@ -286,7 +311,7 @@ class AppContainer(
 // omitted: nutrientStore, onDeviceBriefingService, ouraIntegrationStore: each comes with its area
 // omitted: ouraRepo, ownerPartitionCleanup, passkeyManagementStore, passkeyRepo, polarIntegrationStore, polarRepo: each comes with its area
 // omitted: pushRelay, reminderPlanning, seizuresStore, serverStatsRepos, serverStatsStores: each comes with its area
-// omitted: sessionEndedNoticeHook, sessionsRepo, sessionsStore, setupStore, sleepInsightsRepo, sleepNightRepo: each comes with its area
+// omitted: sessionEndedNoticeHook, sessionsRepo, sessionsStore, sleepInsightsRepo, sleepNightRepo: each comes with its area
 // omitted: smartReminderPhraseService, spotlightCoordinator, stravaIntegrationStore, stravaRepo: each comes with its area
 // omitted: trendObservationsService, watchSession, wellnessCardVisibilityStore, whoopIntegrationStore, whoopRepo: each comes with its area
 // omitted: widgetSnapshotWriter, withingsIntegrationStore, withingsRepo: each comes with its area

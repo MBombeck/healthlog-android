@@ -50,6 +50,9 @@ interface HealthSync {
     /** The one dialog of Health Connect. Answers what is allowed now. */
     val permissionContract: ActivityResultContract<Set<String>, Set<String>>
 
+    /** What is allowed now, also after a visit to the settings of Health Connect. */
+    suspend fun grantedPermissions(): Set<String>
+
     /** Whether one kind of value among [granted] can be read. */
     fun readsAnything(granted: Set<String>): Boolean
 
@@ -65,8 +68,8 @@ interface HealthSync {
     /** Until somebody is signed in again nothing is read. */
     fun sessionEnded()
 
-    /** Forgets the connection and all of its progress. What the server has stays there. */
-    suspend fun disconnect()
+    /** Forgets the connection and all of its progress. What the server has stays there. [tellsServer] while there is a session: then the phone leaves its list. */
+    suspend fun disconnect(tellsServer: Boolean = true)
 
     /** The app came to the front. */
     suspend fun appOpened()
@@ -80,6 +83,9 @@ interface HealthSync {
 
     /** Android's own question whether it may go. */
     fun removeSyncAppPage(): Intent
+
+    /** It is gone. Its row on the server goes too, or somebody would be told in a few days that a phone fell silent. */
+    suspend fun forgetSyncApp()
 
     // MARK: What holds the app back in the background
 

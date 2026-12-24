@@ -154,16 +154,18 @@ class MedicationsRepository(
     suspend fun replayUpdate(id: String, patch: MedicationPatch, idempotencyKey: String): Medication =
         putMedication(id, patch, IdempotencyKey(idempotencyKey)).also { invalidateAfterMedicationReplay() }
 
+    /**
+     * To the archive, as `unarchive` brings it back. iOS 1.7 sends `DELETE`
+     * here and takes it for the same; the server erases the medication with
+     * every dose ever recorded for it.
+     */
     suspend fun delete(id: String) {
-        val idempotencyKey = IdempotencyKey()
-        val payload = OutboxQueue.Payloads.encode(OutboxQueue.Payloads.DeleteMedication(id))
-        val op = OutboxQueue.Operation(kind = OutboxKind.deleteMedication, payload = payload, idempotencyKey = idempotencyKey.raw)
-        outbox.writeAhead(op) { deleteMedication(id, idempotencyKey) }
+        update(id, archived)
     }
 
+    /** A deletion an earlier build left in the queue meant the archive as well. */
     suspend fun replayDelete(id: String, idempotencyKey: String) {
-        deleteMedication(id, IdempotencyKey(idempotencyKey))
-        invalidateAfterMedicationReplay()
+        replayUpdate(id, archived, idempotencyKey)
     }
 
     // MARK: - Intake retro-mutate
@@ -201,10 +203,6 @@ class MedicationsRepository(
 
     private suspend fun putMedication(id: String, patch: MedicationPatch, idempotencyKey: IdempotencyKey): Medication =
         api.send(APIRequest.put<MedicationWireDTO, _>("/api/medications/$id", patch, idempotencyKey = idempotencyKey)).toDomain()
-
-    private suspend fun deleteMedication(id: String, idempotencyKey: IdempotencyKey) {
-        api.send(APIRequest.delete<EmptyResponse>("/api/medications/$id", idempotencyKey = idempotencyKey))
-    }
 
     private suspend fun putIntake(medicationId: String, eventId: String, patch: IntakePatch, idempotencyKey: IdempotencyKey): MedicationIntake =
         api.send(
@@ -448,9 +446,12 @@ class MedicationsRepository(
     companion object {
         /** The longest span the server answers. */
         const val doseHistoryMaxWindowDays = 366
+
+        private val archived = MedicationPatch(active = false)
     }
 }
 
 // omitted: encoder: is hlJson
 // omitted: listLayoutToken, listLayoutInFlight: the order of the list comes with its own package
+// omitted: deleteMedication: `DELETE` erases the doses with the medication; the archive is a change, see delete
 // omitted: useCapabilitySuite: a test hands in its own UserDefaults

@@ -400,7 +400,7 @@ HealthLog/Repositories/MedicationsRepository+ReminderIntake.swift	cb78c5d4432793
 HealthLog/Repositories/MedicationsRepository+ResolvedSlots.swift	e1044fd51039df0f	1.7.0	data/src/main/kotlin/dev/healthlog/android/repositories/MedicationsRepository+ResolvedSlots.kt	ported	data		
 HealthLog/Repositories/MedicationsRepository+TodayRead.swift	766573470780cb09	1.7.0	data/src/main/kotlin/dev/healthlog/android/repositories/MedicationsRepository+TodayRead.kt	ported	data		
 HealthLog/Repositories/MedicationsRepository+WireBodies.swift	90ed612a2753945c	1.7.0	data/src/main/kotlin/dev/healthlog/android/repositories/MedicationsRepository+WireBodies.kt,data/src/main/kotlin/dev/healthlog/android/repositories/MedicationsRepository.kt	ported	data		nested types stand in the class
-HealthLog/Repositories/MedicationsRepository.swift	8e3b2d848f83bdbc	1.7.0	data/src/main/kotlin/dev/healthlog/android/repositories/MedicationsRepository.kt	ported	data		
+HealthLog/Repositories/MedicationsRepository.swift	8e3b2d848f83bdbc	1.7.0	data/src/main/kotlin/dev/healthlog/android/repositories/MedicationsRepository.kt	ported	data		the archive is PUT with active false, also for a waiting deletion; iOS 1.7.0 sends DELETE and the server erases the medication with every dose
 HealthLog/Repositories/MetricInsightsRepository.swift	a46e9948a777814b	1.7.0	data/src/main/kotlin/dev/healthlog/android/repositories/MetricInsightsRepository.kt	ported	data		
 HealthLog/Repositories/MfaEnrollmentRepository.swift	936502fc95712749	1.7.0	data/src/main/kotlin/dev/healthlog/android/repositories/MfaEnrollmentRepository.kt	ported	data		
 HealthLog/Repositories/ModuleGateRepository.swift	32b8fce1312f2e62	1.7.0	data/src/main/kotlin/dev/healthlog/android/repositories/ModuleGateRepository.kt	ported	data		

@@ -2,3 +2,4 @@ request	flow	until	reason
 GET /api/medications/{id}/efficacy	the page of a medication	the package of the effect of a medication	the section "Effect" is not here yet; the request fills nothing else
 GET /api/medications/{id}/phase-config	the page of a medication	the reminder package	the phases of a reminder are only adjusted there, and this app sets no reminder
 GET /api/medications/resolved-slots	after a dose of another day	the reminder package	iOS silences the reminders of the other day with it; the page of the medication is loaded again either way
+DELETE /api/medications/{id}	archiving a medication	iOS sends a change as well	the server erases the medication with every recorded dose; the archive is PUT with active false, and ReplayTest turns the recorded request into it

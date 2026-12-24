@@ -1,0 +1,113 @@
+package dev.healthlog.android.screens.illness
+
+import dev.healthlog.android.screens.HealthRecordCapture
+import dev.healthlog.android.screens.HealthRecordWorld
+import dev.healthlog.android.screens.press
+import dev.healthlog.android.screens.scrollToText
+import dev.healthlog.android.screens.show
+import dev.healthlog.android.screens.tap
+import dev.healthlog.android.screens.tapText
+import dev.healthlog.android.screens.waitFor
+import dev.healthlog.android.screens.waitForTag
+import dev.healthlog.android.screens.waitForText
+import dev.healthlog.android.stores.MoreRoute
+import dev.healthlog.android.testing.capture.CaptureVariant
+import org.junit.Test
+
+/** The journal of illnesses in every state, one episode, its days and its symptoms. */
+class IllnessCapture(variant: CaptureVariant) : HealthRecordCapture(variant) {
+    private val route = MoreRoute.illness
+
+    @Test
+    fun journal() {
+        page("illness", route) { waitForText("Erkältung") }
+    }
+
+    @Test
+    fun journalEmpty() {
+        page("illness-empty", route, HealthRecordWorld(HealthRecordWorld.Mode.empty)) { waitForTag("illness.empty.add") }
+    }
+
+    @Test
+    fun journalFailed() {
+        page("illness-failed", route, HealthRecordWorld(HealthRecordWorld.Mode.broken)) { world -> waitFor { world.container.illnessStore.lastError != null } }
+    }
+
+    @Test
+    fun journalOff() {
+        page("illness-off", route, HealthRecordWorld(HealthRecordWorld.Mode.off)) { waitForTag("illness.optIn.enable") }
+    }
+
+    @Test
+    fun episodeNew() {
+        page("illness-new", route) {
+            waitForText("Erkältung")
+            press("illness.toolbar.add")
+            waitForTag("hl.sheet.confirm")
+        }
+    }
+
+    @Test
+    fun insights() {
+        page("illness-insights", route) { world ->
+            waitForText("Erkältung")
+            press("illness.toolbar.more")
+            press("illness.toolbar.insights")
+            waitFor { world.container.illnessStore.insights != null }
+        }
+    }
+
+    @Test
+    fun episode() {
+        page("illness-episode", route) { world ->
+            tapText("Erkältung")
+            waitFor { world.container.illnessStore.correlation != null }
+        }
+    }
+
+    @Test
+    fun episodeSymptoms() {
+        page("illness-episode-symptoms", route) {
+            tapText("Erkältung")
+            show("symptoms.add")
+        }
+    }
+
+    @Test
+    fun episodeEnd() {
+        page("illness-episode-end", route) { world ->
+            tapText("Erkältung")
+            waitFor { world.container.illnessStore.correlation != null }
+            waitForText("Naproxen")
+            scrollToText("Hausarzt")
+        }
+    }
+
+    @Test
+    fun dayLog() {
+        page("illness-log-day", route) {
+            tapText("Erkältung")
+            tap("illness.detail.logDay")
+            waitForTag("hl.sheet.confirm")
+        }
+    }
+
+    @Test
+    fun symptomNew() {
+        page("symptom-new", route) {
+            tapText("Erkältung")
+            tap("symptoms.add")
+            tap("symptoms.chip.headache")
+            tap("symptoms.chip.coughing")
+        }
+    }
+
+    @Test
+    fun symptomEdit() {
+        page("symptom-edit", route) {
+            tapText("Erkältung")
+            tap("symptoms.row.event-1")
+            waitForTag("symptoms.edit.note")
+        }
+    }
+}

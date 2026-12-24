@@ -68,6 +68,9 @@ class OnboardingDraftStore {
 
     /** Every setup page calls it when it comes up. */
     fun prepareForAppearance(phase: AuthStore.Phase) {
+        // The sheets of the settings belong to a session that is gone once the setup is there.
+        settingsAccessHeaderRows = null
+        changeServerAddress = null
         val orphaned = phase !is AuthStore.Phase.Authenticating && !step.isPreAuthentication
         if (step == OnboardingStep.done || orphaned) resetOnboarding()
     }

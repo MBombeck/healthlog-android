@@ -194,6 +194,7 @@ fun HLNavigationPage(
     content: @Composable () -> Unit,
 ) = HLGlassScope {
     val top = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
+    val isTopPage = LocalIsTopPage.current
     val hasBar = onBack != null || close != null || title != null || actions.items.isNotEmpty() || trailing != null
     Box(modifier.fillMaxSize().hlScreenBackground()) {
         HLGlassContent { SafeArea(top = top + if (hasBar) NavigationBarMetrics.pageHeight else 0.dp, content = content) }
@@ -207,7 +208,7 @@ fun HLNavigationPage(
                         { BarButton("xmark", close.label, identifier = close.identifier, enabled = close.isEnabled, action = close.action) }
                     }
                     onBack != null -> {
-                        { BackButton(onBack) }
+                        { BackButton { if (isTopPage()) onBack() } }
                     }
                     else -> null
                 },

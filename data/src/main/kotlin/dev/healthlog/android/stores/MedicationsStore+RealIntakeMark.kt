@@ -8,6 +8,7 @@ import dev.healthlog.android.repositories.IntakeAnsweredSlot
 import dev.healthlog.android.repositories.IntakeWriteRefusal
 import dev.healthlog.android.repositories.MedicationAlreadyTaken
 import dev.healthlog.android.repositories.ReminderIntakeReceipt
+import dev.healthlog.android.repositories.SeenIntake
 import dev.healthlog.android.repositories.recordFromReminderReturningReceipt
 import dev.healthlog.android.repositories.takeBackOwnDose
 import dev.healthlog.android.services.AuthenticatedSessionLease
@@ -38,6 +39,8 @@ internal data class RealIntakeMarkReceipt(
     val saved: ReminderIntakeReceipt? = null,
     /** False when the dose certainly never left this device. */
     val mayHaveLanded: Boolean = true,
+    /** What the dose said when it went out. */
+    val sent: SeenIntake? = null,
 )
 
 internal suspend fun MedicationsStore.markRealIntake(
@@ -78,6 +81,7 @@ private suspend fun MedicationsStore.answer(
     val marked = if (leavesSlotOpen) original else MedicationsStore.optimisticMarkRow(original, status, takenAt)
     showInToday(marked)
     val writeKey = IdempotencyKey()
+    val sent = SeenIntake(scheduledFor = slot, takenAt = takenAt.takeIf { status == IntakeStatus.taken }, skipped = status == IntakeStatus.skipped)
     return try {
         val receipt = repo.recordFromReminderReturningReceipt(
             medicationId = original.medicationId,
@@ -102,7 +106,7 @@ private suspend fun MedicationsStore.answer(
         onIntakesDidChange?.invoke()
         if (!isAnswered) readTodayAfterDelete()
         scheduleComplianceRefresh(original.medicationId, sessionLease)
-        RealIntakeMarkReceipt(WriteOutcome.Success, writeKey.raw, receipt)
+        RealIntakeMarkReceipt(WriteOutcome.Success, writeKey.raw, receipt, sent = sent)
     } catch (cancellation: CancellationException) {
         throw cancellation
     } catch (failure: Exception) {
@@ -111,7 +115,7 @@ private suspend fun MedicationsStore.answer(
         val err = already?.notice ?: IntakeWriteRefusal.explained(failure.asHLError())
         error = err
         if (err.shouldPersistToOutbox) {
-            return RealIntakeMarkReceipt(WriteOutcome.Queued, writeKey.raw, mayHaveLanded = !err.neverLeftTheDevice)
+            return RealIntakeMarkReceipt(WriteOutcome.Queued, writeKey.raw, mayHaveLanded = !err.neverLeftTheDevice, sent = sent)
         }
         settleRefusedMark(original.id, original, already)
         RealIntakeMarkReceipt(WriteOutcome.Failed(err))
@@ -230,7 +234,8 @@ internal suspend fun MedicationsStore.undoMarkOnOpenRow(snapshot: MedicationInta
     showTakenBack(rowID, open)
     val outcome = try {
         val reachedTheServer = repo.takeBackOwnDose(
-            snapshot.medicationId, token.serverRowID, token.syncVersion, writeKey = token.idempotencyKey, mayHaveLanded = token.mayHaveLanded,
+            snapshot.medicationId, token.serverRowID, token.syncVersion, writeKey = token.idempotencyKey, sent = token.sent,
+            mayHaveLanded = token.mayHaveLanded,
         )
         sessionLease.requireCurrent()
         error = null

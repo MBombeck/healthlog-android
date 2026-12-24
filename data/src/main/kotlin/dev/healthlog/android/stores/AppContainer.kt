@@ -160,7 +160,7 @@ class AppContainer(
     val appRouter = AppRouter()
     val undoCoordinator = UndoCoordinator()
     val syncStateStore = SyncStateStore(syncStateRepo)
-    val alreadyTakenNotice = AlreadyTakenNoticeStore()
+    val alreadyTakenNotice = AlreadyTakenNoticeStore(defaults)
     val moduleGate = ModuleGate(moduleGateRepo)
     val medicationsStore = MedicationsStore(
         repo = medicationsRepo,
@@ -221,17 +221,23 @@ class AppContainer(
         replayLoopTask = background.launch {
             // The sinks before anything can be sent: a write that is given up is never gone without a word.
             outboxReplay.attachDeadLetterSink { count ->
-                withContext(Dispatchers.Main) { syncStateStore.noteDeadLettered(count) }
-                medicationsStore.readTodayAfterDelete()
+                withContext(Dispatchers.Main) {
+                    syncStateStore.noteDeadLettered(count)
+                    medicationsStore.readAfterQueueRefusal()
+                }
             }
             // What was given up still shows as done. The doses are read again, or a dose nobody recorded would pass for taken.
             outboxReplay.attachDiscardSink { notices ->
-                withContext(Dispatchers.Main) { syncStateStore.noteDiscarded(notices) }
-                if (notices.any { it.kind in doseKinds }) medicationsStore.readTodayAfterDelete()
+                withContext(Dispatchers.Main) {
+                    syncStateStore.noteDiscarded(notices)
+                    if (notices.any { it.kind in doseKinds }) medicationsStore.readAfterQueueRefusal()
+                }
             }
             outboxReplay.setAlreadyTakenNotifier { already ->
-                withContext(Dispatchers.Main) { alreadyTakenNotice.show(already) }
-                medicationsStore.readTodayAfterDelete()
+                withContext(Dispatchers.Main) {
+                    alreadyTakenNotice.show(already)
+                    medicationsStore.readAfterQueueRefusal()
+                }
             }
             reachability.setProbe {
                 val outcome = api.probeHealth()

@@ -136,7 +136,12 @@ private suspend fun MedicationsRepository.postIdIntake(
     )
     // The slot held a dose already. Nothing was written.
     wire.alreadyTakenError?.let { throw it }
-    return LoggedIntake(intake = wire.toDomain(), slot = wire.slot)
+    val written = LoggedIntake(intake = wire.toDomain(), slot = wire.slot)
+    if (body.skipped) {
+        val receipt = ReminderIntakeReceipt(rowID = written.intake.id, syncVersion = written.intake.syncVersion, slot = written.slot)
+        refuseStraySkip(medicationId, named = body.namedSlot, receipt, writeKey = idempotencyKey.raw)
+    }
+    return written
 }
 
 data class LoggedIntake(val intake: MedicationIntake, val slot: IntakeAnsweredSlot) {

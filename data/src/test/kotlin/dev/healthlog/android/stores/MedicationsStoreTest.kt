@@ -10,6 +10,8 @@ import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.HLError
 import dev.healthlog.android.util.InMemoryUserDefaults
 import dev.healthlog.android.util.LocaleFormats
+import dev.healthlog.android.widgetshared.MedicationCapabilities
+import dev.healthlog.android.widgetshared.MedicationCapability
 import java.time.Instant
 import java.time.ZoneId
 import java.util.concurrent.Executors
@@ -78,7 +80,8 @@ class MedicationsStoreTest {
 
     private fun store(undo: UndoCoordinator? = null): MedicationsStore {
         val world = World(server)
-        return MedicationsStore(MedicationsRepository(world.api, world.outbox), undoCoordinator = undo, capabilityDefaults = InMemoryUserDefaults())
+        val defaults = InMemoryUserDefaults().also { MedicationCapabilities.record(setOf(MedicationCapability.bulkAlreadyTaken), it) }
+        return MedicationsStore(MedicationsRepository(world.api, world.outbox, capabilityDefaults = defaults), undoCoordinator = undo, capabilityDefaults = defaults)
     }
 
     @Test

@@ -2,6 +2,7 @@ package dev.healthlog.android.testing.server
 
 import java.time.Duration
 import java.time.Instant
+import java.time.ZoneId
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonNull
 import kotlinx.serialization.json.JsonObject
@@ -16,22 +17,34 @@ import kotlinx.serialization.json.jsonPrimitive
  * What the HealthLog server does with a dose, in memory: one medication, its
  * slots, and every route that writes to them. Several clients of a test share
  * it, so two phones can meet. Its rules are read from the server's main at
- * a7436c91c5 (1.51), and each names the file it stands in:
+ * a7436c91c5 (1.51), read again at 04b83f29ba, and each names the file it stands in:
  *
  * - by the slot (`slot-upsert.ts`, `named-slot.ts`, `pin-conflict.ts`): a slot
  *   somebody has taken is never written again, the answer is `alreadyTaken`;
  * - by the row (`update-intake-status`, `update-intake-event.ts`): the row
  *   takes whatever is sent, also over a dose recorded since. That is the danger
  *   the rules of `DoseSafetyTest` are about, so the double must have it;
- * - a delete checks the version and the key it is given (`delete-intake-event.ts`).
+ * - a skip looks its slot up in the plan of now and takes the nearest one of
+ *   that day (`resolve-slot-instant.ts`), a dose taken in the plan of its own
+ *   day (`attribute-intake.ts` with the archived plans);
+ * - a delete checks the version and the key it is given, also of a row that is
+ *   deleted already (`delete-intake-event.ts`), and it is not idempotent.
  */
 class DoseServer(
     val medicationId: String = "med-1",
-    val slots: List<Instant>,
+    slots: List<Instant>,
     /** How long before its time a dose can be taken. */
     private val opens: Duration = Duration.ofHours(1),
     private val now: () -> Instant,
+    private val zone: ZoneId = ZoneId.of("Europe/Berlin"),
 ) {
+    /** Every slot there ever was, of the plan of now and of the ones before it. */
+    var slots: List<Instant> = slots
+        private set
+
+    /** The slots as the plan of now has them, on every day. */
+    private var plan: List<Instant> = slots
+
     data class Row(
         val id: String,
         val scheduledFor: Instant,
@@ -79,9 +92,28 @@ class DoseServer(
         check(outcome.status == "updated" || outcome.status == "inserted") { "the slot was taken: $outcome" }
     }
 
+    /** The same with "Skipped", on an open dose. */
+    @Synchronized
+    fun skippedElsewhere(slot: Instant) {
+        onto(slot, Write(takenAt = null, skipped = true, key = null, via = "WEB"))
+    }
+
+    /** One more dose, on no slot. */
+    @Synchronized
+    fun takenBeside(at: Instant) {
+        insert(at, Write(takenAt = at, skipped = false, key = null, via = "WEB"))
+    }
+
     /** The web changes a row by its id, as its edit dialog does. */
     @Synchronized
     fun changedElsewhere(id: String, takenAt: Instant?, skipped: Boolean = false) = change(id) { it.copy(takenAt = takenAt, skipped = skipped) }
+
+    /** The times are changed on the web. What was planned before keeps its rows. */
+    @Synchronized
+    fun replanned(slots: List<Instant>) {
+        plan = slots
+        this.slots = (this.slots + slots).distinct()
+    }
 
     @Synchronized
     fun deletedElsewhere(id: String) = change(id) { it.copy(deleted = true) }
@@ -143,6 +175,16 @@ class DoseServer(
 
     private fun slotNear(instant: Instant): Instant? = slots.firstOrNull { Duration.between(it, instant).abs() <= Duration.ofMinutes(1) }
 
+    /** `resolveCanonicalSlotInstant`: at most two hours away, and never more than half the way to the next dose of the day. */
+    private fun nearestPlanned(named: Instant): Instant? {
+        fun day(instant: Instant) = instant.atZone(zone).toLocalDate()
+        val times = plan.map { it.atZone(zone).toLocalTime().toSecondOfDay().toLong() }.distinct().sorted()
+        val gaps = if (times.size > 1) times.zipWithNext { a, b -> b - a } + (times.first() + 86_400 - times.last()) else emptyList()
+        val reach = Duration.ofSeconds(minOf(7_200L, gaps.minOrNull()?.div(2) ?: 7_200L).coerceAtLeast(60))
+        return plan.filter { day(it) == day(named) }.minByOrNull { Duration.between(it, named).abs() }
+            ?.takeIf { Duration.between(it, named).abs() <= reach }
+    }
+
     /** `attribution.ts`, as far as a rule here needs it: from the opening of a slot to four hours after it. */
     private fun band(instant: Instant): Instant? = slots.filter { instant >= it - opens && instant <= it + Duration.ofHours(4) }
         .minByOrNull { Duration.between(it, instant).abs() }
@@ -164,7 +206,7 @@ class DoseServer(
         val named = entry.instant("scheduledFor")
         val slot = when {
             entry.flag("extraDose") -> null
-            skipped -> named?.let { slotNear(it) } ?: band(named ?: now())
+            skipped -> if (named != null) nearestPlanned(named) else band(now())
             else -> bound(checkNotNull(takenAt), named)
         }
         if (slot != null) return onto(slot, write)

@@ -4,7 +4,12 @@ import android.app.Application
 import android.content.ComponentName
 import android.content.pm.ActivityInfo
 import androidx.activity.ComponentActivity
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasTestTag
@@ -34,6 +39,7 @@ import dev.healthlog.android.util.localized
 import java.time.Instant
 import java.util.Locale
 import java.util.TimeZone
+import java.util.concurrent.CountDownLatch
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
@@ -159,6 +165,58 @@ class MedicationsFlowTest {
         assertEquals("/api/medications/intake/bulk", writes().first().path)
         compose.waitForTag("hl.undoToast")
     }
+
+    /** iOS says it on the first page only; here the mark jumped back and nobody said why. */
+    @Test
+    fun `a refused dose is told on the page too, with the time and without a wrong source`() {
+        openPage("nap")
+        world.takenElsewhereVia = "APP"
+        compose.onNodeWithTag("MedicationDetail.dose.skip").performScrollTo().performClick()
+        compose.waitForTag("hl.errorBanner")
+        settle()
+        assertEquals("not \"(iPhone)\": the server says APP for this phone too", "Already taken at 10:30 AM", bannerText())
+        assertEquals("the dose shows as taken", IntakeStatus.taken, store.todayIntakes.first { it.id == "t-nap-1" }.status)
+
+        // "Try again" reads the page once more, and what was read goes.
+        val again = compose.onNodeWithTag("hl.errorBanner").fetchSemanticsNode().config[SemanticsActions.CustomActions].first()
+        compose.runOnUiThread { again.action() }
+        compose.waitFor { compose.onAllNodesWithTag("hl.errorBanner").fetchSemanticsNodes().isEmpty() }
+    }
+
+    @Test
+    fun `so is a refused mark in the history, and both histories are read again`() {
+        openPage("lis")
+        world.takenElsewhereVia = "WEB"
+        world.asked.clear()
+        // A dose that was skipped.
+        compose.onAllNodes(hasText("Nov 27", substring = true)).onFirst().performScrollTo().performTouchInput { longClick() }
+        compose.onAllNodesWithText(localized("Mark as taken")).onFirst().performClick()
+        compose.waitForTag("hl.errorBanner")
+        settle()
+        assertEquals("Already taken at 10:30 AM (web)", bannerText())
+        assertTrue("by its slot", "\"scheduledFor\":\"2026-11-27T07:00:00Z\"" in writes().single().body)
+        compose.waitFor { world.asked.any { "/lis/dose-history" in it.path } && world.asked.any { "/lis/intake?limit=200" in it.path } }
+    }
+
+    @Test
+    fun `the card rests while a dose of its medication is on its way`() {
+        open()
+        val gate = CountDownLatch(1)
+        world.writeGate = gate
+        onCard("nap", localized("med.dose.action.take")).performScrollTo().performClick()
+        compose.waitFor { writes().size == 1 }
+        // The buttons already stand for the dose of the evening.
+        onCard("nap", localized("med.dose.action.take")).assertIsNotEnabled()
+        onCard("nap", localized("med.dose.action.skip")).assertIsNotEnabled()
+        gate.countDown()
+        compose.waitFor { !store.isMarking("t-nap-1") }
+        onCard("nap", localized("med.dose.action.take")).assertIsEnabled()
+        assertEquals(1, writes().size)
+    }
+
+    /** What the banner says, with plain spaces: the formats write a narrow one before AM. */
+    private fun bannerText(): String? = compose.onNodeWithTag("hl.errorBanner").fetchSemanticsNode().config
+        .getOrNull(SemanticsProperties.StateDescription)?.replace(Regex("[\\u202f\\u00a0]"), " ")
 
     @Test
     fun `an entry is deleted at once and offers the way back`() {

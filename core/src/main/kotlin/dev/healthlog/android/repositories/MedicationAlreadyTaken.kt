@@ -35,10 +35,14 @@ data class MedicationAlreadyTaken(val takenAt: Instant?, val source: String?) : 
         const val pinOccupiedReason = "force_slot_occupied"
         const val errorCode = "medications.intake.alreadyTaken"
 
-        /** An API token can be anything, a pill box or a script, so that source stays unnamed. */
+        /**
+         * An API token can be anything, a pill box or a script, so that source
+         * stays unnamed. An app does too: the server writes the same word for
+         * this phone, another one with Android and an iPhone. iOS says "iPhone".
+         */
         fun sourceLabel(raw: String?): String? = when (MedicationTakenVia.of(wire = raw)) {
             MedicationTakenVia.web -> localized("med.already_taken.source.web")
-            MedicationTakenVia.app -> localized("med.already_taken.source.iphone")
+            MedicationTakenVia.app -> null
             MedicationTakenVia.integration -> null
             MedicationTakenVia.telegram -> localized("med.already_taken.source.telegram")
             MedicationTakenVia.appleHealth -> localized("med.already_taken.source.apple_health")
@@ -52,6 +56,8 @@ data class MedicationAlreadyTaken(val takenAt: Instant?, val source: String?) : 
             LocaleFormats.current.date(date, "jm", AppLanguage.current.formattingLocale, HLClock.zone())
     }
 }
+
+// omitted: med_already_taken_source_iphone: the server does not tell an iPhone from an Android phone, see sourceLabel
 
 /** "taken at 07:12 (pill box)" on a row of today, when another device recorded it. */
 object MedicationTakenNote {

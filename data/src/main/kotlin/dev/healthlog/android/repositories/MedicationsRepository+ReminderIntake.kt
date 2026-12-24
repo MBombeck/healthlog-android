@@ -4,12 +4,12 @@ import dev.healthlog.android.cache.MutationKind
 import dev.healthlog.android.models.InjectionSite
 import dev.healthlog.android.models.IntakeStatus
 import dev.healthlog.android.services.APIRequest
+import dev.healthlog.android.services.HLLog
 import dev.healthlog.android.services.IdempotencyKey
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.HLError
 import dev.healthlog.android.util.HandWrittenCodable
 import dev.healthlog.android.util.KeyedDecodingContainer
-import dev.healthlog.android.util.KnownServerVersion
 import dev.healthlog.android.util.timeIntervalSince
 import dev.healthlog.android.util.trimmingWhitespacesAndNewlines
 import dev.healthlog.android.util.tryOrNull
@@ -20,6 +20,8 @@ import dev.healthlog.android.widgetshared.ResolvedDose
 import java.time.Instant
 import java.util.UUID
 import kotlin.math.abs
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.withContext
 import kotlinx.serialization.Serializable
 
 /**
@@ -243,26 +245,65 @@ suspend fun MedicationsRepository.replayReminderIntake(entry: MedicationsReposit
 
 /**
  * A server before 1.49 writes a dose over the one that holds the slot. There the
- * app looks first. The server of today refuses by itself; one that has not
- * said what it can do is taken for that.
+ * app looks first, as far back as the slot lies. The server of today refuses by
+ * itself; one that has not said yet what it can do, as in the first moments
+ * after a sign-in, is taken for an old one. When the history cannot be read
+ * nothing is sent: without a connection the dose waits as any other.
  */
 internal suspend fun MedicationsRepository.lookBeforeWriting(medicationId: String, slot: Instant?, writeKey: String) {
-    val isKnown = capabilityDefaults.contains(KnownServerVersion.defaultsKey)
-    if (slot == null || !isKnown || MedicationCapabilities.isOpen(MedicationCapability.bulkAlreadyTaken, capabilityDefaults)) return
-    // Cannot be read, or no network: the write itself says what is wrong.
-    val events = tryOrNull { historyPage(medicationId, limit = 100).events } ?: return
-    val holder = events.firstOrNull {
+    if (slot == null || refusesByItself) return
+    val holder = currentRow(medicationId, around = slot) {
         it.takenAt != null && !it.skipped && it.autoRecorded != true && it.idempotencyKey != writeKey &&
             abs(it.scheduledFor.timeIntervalSince(slot)) < 60
     } ?: return
     throw MedicationAlreadyTaken(holder.takenAt, source = holder.takenVia)
 }
 
+private val MedicationsRepository.refusesByItself: Boolean
+    get() = MedicationCapabilities.isOpen(MedicationCapability.bulkAlreadyTaken, capabilityDefaults)
+
+/**
+ * For a skip the server looks only at the plan as it is today and takes the
+ * nearest slot of that day. When the times were changed since, the skip of the
+ * old eight o'clock dose lands at nine, on a dose nobody meant, and the one that
+ * was tapped stays missed. So the answer is held against the question, and a
+ * skip that lies elsewhere is taken back and told. By the row it could be written
+ * where it belongs, but that is the way that erases a dose, see
+ * [MedicationsRepository.record]. A dose that was taken stays wherever the
+ * server counts it.
+ */
+internal suspend fun MedicationsRepository.refuseStraySkip(medicationId: String, named: Instant?, receipt: ReminderIntakeReceipt, writeKey: String) {
+    val rowID = receipt.rowID
+    if (named == null || rowID == null) return
+    val landed = when (val slot = receipt.slot) {
+        is IntakeAnsweredSlot.Slot -> slot.instant
+        // On no slot it lies on the very moment it named.
+        is IntakeAnsweredSlot.NoSlot -> return
+        // An older server does not say.
+        is IntakeAnsweredSlot.Unstated ->
+            if (refusesByItself) return else tryOrNull { currentRow(medicationId, around = named) { it.id == rowID } }?.scheduledFor ?: return
+    }
+    if (abs(landed.timeIntervalSince(named)) < 60) return
+    // The page showed that dose as skipped already: nothing has changed there.
+    if (seenIntakes[rowID]?.skipped != true) {
+        try {
+            withContext(NonCancellable) {
+                deleteIntake(medicationId, rowID, SeenIntake(landed, skipped = true), IntakeUndoPrecondition.of(receipt.syncVersion, writeKey))
+            }
+        } catch (error: HLError) {
+            // It waits in the outbox, or somebody has put something else there since, which stands.
+            HLLog.outbox.notice("a skip on another dose is not taken back yet: ${error.logLabel}")
+        }
+    }
+    throw IntakeWriteRefusal.skipOnAnotherDose
+}
+
 private suspend fun MedicationsRepository.postBulkIntakeInternal(
     entries: List<MedicationsRepository.BulkIntakeEntry>,
     idempotencyKey: IdempotencyKey,
 ): ReminderIntakeReceipt? {
-    entries.firstOrNull()?.let { lookBeforeWriting(it.medicationId, it.forceSlotInstant ?: it.scheduledFor, writeKey = idempotencyKey.raw) }
+    val entry = entries.first()
+    lookBeforeWriting(entry.medicationId, entry.forceSlotInstant ?: entry.scheduledFor, writeKey = idempotencyKey.raw)
     val response = api.send(
         APIRequest.post<BulkIntakeResponse, _>("/api/medications/intake/bulk", BulkIntakeBody(entries), idempotencyKey = idempotencyKey),
     )
@@ -279,7 +320,9 @@ private suspend fun MedicationsRepository.postBulkIntakeInternal(
         val notTracked = first.reason == HLError.medicationIntakeNotTrackedReason
         throw HLError.Server(422, if (notTracked) HLError.medicationIntakeNotTrackedCode else null, first.reason ?: "intake_rejected")
     }
-    return ReminderIntakeReceipt(rowID = first.rowID, syncVersion = first.rowSyncVersion, slot = first.slot)
+    val receipt = ReminderIntakeReceipt(rowID = first.rowID, syncVersion = first.rowSyncVersion, slot = first.slot)
+    if (entry.skipped) refuseStraySkip(entry.medicationId, named = entry.scheduledFor, receipt, writeKey = idempotencyKey.raw)
+    return receipt
 }
 
 /** Swift: `MedicationAlreadyTaken.init?(entry:)`. */

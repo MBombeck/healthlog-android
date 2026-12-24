@@ -14,6 +14,7 @@ import dev.healthlog.android.models.serverEndsCourseNow
 import dev.healthlog.android.repositories.IntakeWriteRefusal
 import dev.healthlog.android.repositories.MedicationAlreadyTaken
 import dev.healthlog.android.repositories.MedicationsRepository
+import dev.healthlog.android.repositories.SeenIntake
 import dev.healthlog.android.repositories.endCourse
 import dev.healthlog.android.repositories.listLayout
 import dev.healthlog.android.repositories.recordFromReminderReturningReceipt
@@ -240,6 +241,7 @@ internal suspend fun MedicationsStore.markSynthesizedPlaceholderReturningReceipt
     )
     val operationID = UUID.randomUUID()
     val idempotencyKey = IdempotencyKey()
+    val sent = SeenIntake(scheduledFor = parsed.scheduledAt, takenAt = resolvedTakenAt, skipped = status == IntakeStatus.skipped)
     try {
         if (!leavesSlotOpen) appendOrReplaceOptimisticSynth(optimistic)
         val written = repo.recordFromReminderReturningReceipt(
@@ -266,6 +268,7 @@ internal suspend fun MedicationsStore.markSynthesizedPlaceholderReturningReceipt
             serverEventID = written?.rowID,
             idempotencyKey = idempotencyKey.raw,
             syncVersion = written?.syncVersion,
+            sent = sent,
         )
     } catch (already: MedicationAlreadyTaken) {
         // Taken elsewhere. Nothing was written, so there is nothing to undo, and the slot shows that dose. iOS shows it open until the next load.
@@ -284,6 +287,7 @@ internal suspend fun MedicationsStore.markSynthesizedPlaceholderReturningReceipt
             // The outbox sends it. The row it makes carries this key.
             return SynthesizedMarkReceipt(
                 WriteOutcome.Queued, queuedOperationID = operationID, idempotencyKey = idempotencyKey.raw, mayHaveLanded = !err.neverLeftTheDevice,
+                sent = sent,
             )
         }
         removeOptimisticSynth(intakeId)

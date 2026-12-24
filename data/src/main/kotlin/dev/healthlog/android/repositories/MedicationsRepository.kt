@@ -176,13 +176,15 @@ class MedicationsRepository(
 
     /**
      * Puts a recorded dose right: its time, taken or skipped, its slot, its site.
-     * The row has to be the one the page showed, see [SeenIntake].
+     * The row has to be the one the page [shown] shows, see [SeenIntake].
      */
-    suspend fun updateIntake(medicationId: String, eventId: String, patch: IntakePatch): MedicationIntake {
+    suspend fun updateIntake(medicationId: String, eventId: String, patch: IntakePatch, shown: SeenIntake): MedicationIntake {
         val idempotencyKey = IdempotencyKey()
-        val seen = seenIntakes[eventId]
+        val seen = standing(eventId, shown)
         suspend fun send(): MedicationIntake {
-            if (seen != null && !seen.isRecent() && !stillNeeds(patch, medicationId, eventId, seen)) {
+            // A skip takes a dose out of the record, so for it no reading is recent enough.
+            val looksFirst = patch.skipped == true || !seen.isRecent()
+            if (looksFirst && !stillNeeds(patch, medicationId, eventId, seen)) {
                 return seen.applying(patch).asIntake(eventId, medicationId)
             }
             return putIntake(medicationId, eventId, patch, idempotencyKey)
@@ -201,7 +203,7 @@ class MedicationsRepository(
             outbox.writeAhead(op) { send() }
         } catch (error: HLError) {
             // It waits, and the page shows it. The next correction starts from there.
-            if (error.shouldPersistToOutbox && seen != null) seenIntakes[eventId] = seen.applying(patch)
+            if (error.shouldPersistToOutbox) seenIntakes[eventId] = seen.applying(patch)
             throw error
         }
     }
@@ -227,16 +229,20 @@ class MedicationsRepository(
         return intake
     }
 
-    /** [expected] is the row the person saw. The server deletes no other one. Without it the row is the one the page showed. */
-    suspend fun deleteIntake(medicationId: String, eventId: String, expected: IntakeUndoPrecondition? = null) {
+    /**
+     * [shown] is the row the person saw, or what their own tap had put there.
+     * No other one is deleted. An undo names the version and the key of the
+     * answer as [expected]; without them it is the version of the page.
+     */
+    suspend fun deleteIntake(medicationId: String, eventId: String, shown: SeenIntake, expected: IntakeUndoPrecondition? = null) {
         val idempotencyKey = IdempotencyKey()
-        val seen = if (expected == null) seenIntakes[eventId] else null
-        val condition = expected ?: IntakeUndoPrecondition.of(syncVersion = seen?.syncVersion, idempotencyKey = null)
+        val seen = standing(eventId, shown)
+        val condition = expected ?: IntakeUndoPrecondition.of(syncVersion = seen.syncVersion, idempotencyKey = null)
         val payload = OutboxQueue.Payloads.encode(
             OutboxQueue.Payloads.DeleteIntake(medicationId, eventId, condition?.syncVersion, condition?.idempotencyKey, seen),
         )
         val op = OutboxQueue.Operation(kind = OutboxKind.deleteIntake, payload = payload, idempotencyKey = idempotencyKey.raw)
-        outbox.writeAhead(op) { deleteAsSeen(medicationId, eventId, condition, seen, late = seen?.isRecent() == false, idempotencyKey) }
+        outbox.writeAhead(op) { deleteAsSeen(medicationId, eventId, condition, seen, late = !seen.isRecent(), idempotencyKey) }
     }
 
     /** Without the id of a row it is the undo of a dose whose answer was lost, see [takeBackOwnDose]. */
@@ -247,9 +253,11 @@ class MedicationsRepository(
         seen: SeenIntake? = null,
         idempotencyKey: String,
     ) {
+        // Queued without what it deletes, nobody can say whether the row is still that one.
+        if (seen == null) throw IntakeUndoPrecondition.changedSinceSeenNotice
         val writeKey = expected?.idempotencyKey
         if (eventId.isEmpty() && writeKey != null) {
-            deleteByKey(medicationId, writeKey, IdempotencyKey(idempotencyKey))
+            deleteByKey(medicationId, writeKey, seen, IdempotencyKey(idempotencyKey))
         } else {
             deleteAsSeen(medicationId, eventId, expected, seen, late = true, IdempotencyKey(idempotencyKey))
         }

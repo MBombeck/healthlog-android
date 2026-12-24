@@ -3,6 +3,7 @@ package dev.healthlog.android.screens.medications
 import dev.healthlog.android.models.IntakeStatus
 import dev.healthlog.android.models.MedicationDoseHistoryRow
 import dev.healthlog.android.models.PaginatedIntakeEvent
+import dev.healthlog.android.repositories.SeenIntake
 import dev.healthlog.android.stores.MedicationsStore
 import dev.healthlog.android.stores.applyOptimisticDelete
 import dev.healthlog.android.stores.applyOptimisticMark
@@ -29,88 +30,107 @@ import kotlinx.coroutines.delay
  * sent it stays, refused it goes back to what it was.
  */
 internal fun MedicationDetailScreenState.retroMark(event: PaginatedIntakeEvent, status: IntakeStatus) {
+    dismissRefusal()
     val original = store.applyOptimisticMark(event.id, status) ?: return
     val medicationId = store.medication.id
     Task {
-        val outcome = medicationsStore.markIntakeRetroactively(medicationId, event.id, status, scheduledAt = event.scheduledFor)
+        val outcome = medicationsStore.markIntakeRetroactively(
+            medicationId, event.id, status, scheduledAt = event.scheduledFor, shown = SeenIntake.shown(event),
+        )
         handleOutcome(outcome) { store.rollbackOptimisticMark(event.id, original) }
-        if (outcome is MedicationsStore.WriteOutcome.Success) store.reloadDoseHistory()
     }
 }
 
 /** When a logged dose was taken. Only the time is sent. */
 internal fun MedicationDetailScreenState.editIntakeTime(event: PaginatedIntakeEvent, to: Instant) {
+    dismissRefusal()
     val original = store.applyOptimisticTimeEdit(event.id, takenAt = to) ?: return
     val medicationId = store.medication.id
     Task {
-        val outcome = medicationsStore.editIntakeTakenAt(medicationId, event.id, takenAt = to)
+        val outcome = medicationsStore.editIntakeTakenAt(medicationId, event.id, takenAt = to, shown = SeenIntake.shown(event))
         handleOutcome(outcome) { store.rollbackOptimisticMark(event.id, original) }
-        // On time or late is graded from the time.
-        if (outcome is MedicationsStore.WriteOutcome.Success) store.reloadDoseHistory()
     }
 }
 
 internal fun MedicationDetailScreenState.deleteIntake(event: PaginatedIntakeEvent) {
+    dismissRefusal()
     // An entry of the ledger may not be on the pages loaded; it is deleted all the same.
     val snapshot = store.applyOptimisticDelete(event.id)
     val medicationId = store.medication.id
     Task {
         // With the slot, what this device marked for it goes as well.
-        val outcome = medicationsStore.deleteIntake(medicationId, event.id, slotAt = event.scheduledFor)
+        val outcome = medicationsStore.deleteIntake(medicationId, event.id, SeenIntake.shown(event), slotAt = event.scheduledFor)
         handleOutcome(outcome) { if (snapshot != null) store.rollbackOptimisticDelete(snapshot.event, at = snapshot.index) }
         if (outcome is MedicationsStore.WriteOutcome.Success) {
-            store.reloadDoseHistory()
-            medicationsStore.offerUndoForDeletedIntake(event, medicationId) { store.reloadDoseHistory() }
+            medicationsStore.offerUndoForDeletedIntake(event, medicationId) { reloadHistory() }
         }
     }
 }
 
 // MARK: - Ledger-row actions
 
-/** The grade afterwards is the server's, so the ledger is read again. */
 internal fun MedicationDetailScreenState.ledgerRetroMark(row: MedicationDoseHistoryRow, status: IntakeStatus) {
-    val eventId = row.intake?.id ?: return
+    dismissRefusal()
+    val intake = row.intake ?: return
+    val eventId = intake.id ?: return
     val medicationId = store.medication.id
-    val scheduledAt = row.intake?.scheduledFor ?: row.at
     val original = store.applyOptimisticMark(eventId, status)
     Task {
-        val outcome = medicationsStore.markIntakeRetroactively(medicationId, eventId, status, scheduledAt = scheduledAt)
+        val outcome = medicationsStore.markIntakeRetroactively(
+            medicationId, eventId, status, scheduledAt = intake.scheduledFor, shown = SeenIntake.shown(intake),
+        )
         handleOutcome(outcome) { if (original != null) store.rollbackOptimisticMark(eventId, original) }
-        if (outcome is MedicationsStore.WriteOutcome.Success) store.reloadDoseHistory()
     }
 }
 
 /** Counts a dose taken off the plan for the free slot nearest to it. */
 internal fun MedicationDetailScreenState.ledgerPin(row: MedicationDoseHistoryRow) {
-    val eventId = row.intake?.id ?: return
+    dismissRefusal()
+    val intake = row.intake ?: return
+    val eventId = intake.id ?: return
     val slot = row.nearestSlot?.at ?: return
     val medicationId = store.medication.id
     Task {
-        val outcome = medicationsStore.pinIntakeToSlot(medicationId, eventId, slotInstant = slot)
-        handleOutcome(outcome) {}
-        if (outcome is MedicationsStore.WriteOutcome.Success) store.reloadDoseHistory()
+        handleOutcome(medicationsStore.pinIntakeToSlot(medicationId, eventId, slotInstant = slot, shown = SeenIntake.shown(intake))) {}
     }
 }
 
 /** The server then finds the slot by the time the dose was taken. */
 internal fun MedicationDetailScreenState.ledgerUnpin(row: MedicationDoseHistoryRow) {
-    val eventId = row.intake?.id ?: return
+    dismissRefusal()
+    val intake = row.intake ?: return
+    val eventId = intake.id ?: return
     val medicationId = store.medication.id
     Task {
-        val outcome = medicationsStore.unpinIntake(medicationId, eventId)
-        handleOutcome(outcome) {}
-        if (outcome is MedicationsStore.WriteOutcome.Success) store.reloadDoseHistory()
+        handleOutcome(medicationsStore.unpinIntake(medicationId, eventId, shown = SeenIntake.shown(intake))) {}
     }
 }
 
-/** The entry behind a row of the ledger, as the delete wants it. */
+/** The entry behind a row of the ledger, as the delete wants it, with everything an undo has to bring back. The site stands only on the pages. */
 internal fun MedicationDetailScreenState.deleteCandidate(`for`: MedicationDoseHistoryRow): PaginatedIntakeEvent? {
     val intake = `for`.intake ?: return null
     val id = intake.id ?: return null
-    return PaginatedIntakeEvent(id = id, takenAt = intake.takenAt, skipped = intake.skipped, scheduledFor = intake.scheduledFor)
+    return PaginatedIntakeEvent(
+        id = id,
+        takenAt = intake.takenAt,
+        skipped = intake.skipped,
+        scheduledFor = intake.scheduledFor,
+        injectionSite = store.intakes.firstOrNull { it.id == id }?.injectionSite,
+        autoRecorded = intake.autoRecorded,
+        doseTaken = intake.doseTaken,
+    )
 }
 
-internal fun MedicationDetailScreenState.handleOutcome(outcome: MedicationsStore.WriteOutcome, rollback: () -> Unit) {
+/**
+ * Both kinds of the history. On time or late is the server's grade, and the row
+ * may have another id; after a refusal the page has to show what the server has.
+ */
+internal suspend fun MedicationDetailScreenState.reloadHistory() {
+    store.reloadDoseHistory()
+    store.reloadIntakes()
+}
+
+internal suspend fun MedicationDetailScreenState.handleOutcome(outcome: MedicationsStore.WriteOutcome, rollback: () -> Unit) {
     when (outcome) {
         is MedicationsStore.WriteOutcome.Success -> queuedBannerShownAt = null
         is MedicationsStore.WriteOutcome.Queued -> {
@@ -127,4 +147,6 @@ internal fun MedicationDetailScreenState.handleOutcome(outcome: MedicationsStore
             queuedBannerShownAt = null
         }
     }
+    // What waits is shown as the person left it.
+    if (outcome !is MedicationsStore.WriteOutcome.Queued) reloadHistory()
 }

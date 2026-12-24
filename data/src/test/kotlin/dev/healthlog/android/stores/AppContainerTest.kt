@@ -8,6 +8,7 @@ import dev.healthlog.android.environment
 import dev.healthlog.android.keychain
 import dev.healthlog.android.models.IntakeStatus
 import dev.healthlog.android.models.MetricKind
+import dev.healthlog.android.repositories.MedicationAlreadyTaken
 import dev.healthlog.android.repositories.OutboxStore
 import dev.healthlog.android.repositories.PlainOutboxPayloads
 import dev.healthlog.android.repositories.runOnce
@@ -25,7 +26,9 @@ import dev.healthlog.android.util.URL
 import dev.healthlog.android.util.absoluteString
 import dev.healthlog.android.util.queryItems
 import dev.healthlog.android.util.url
+import java.time.Instant
 import java.util.concurrent.Executors
+import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -73,6 +76,9 @@ class AppContainerTest {
     /** Set: the server refuses every write for good. */
     private var refuses = false
 
+    /** Set: somebody took every dose before. */
+    private var wasTakenElsewhere = false
+
     @Before
     fun useMain() {
         Dispatchers.setMain(main)
@@ -93,12 +99,19 @@ class AppContainerTest {
         val path = request.url.encodedPath
         return when {
             path == "/api/auth/login" || path == "/api/auth/native/token" -> session(who)
-            path == "/api/version" -> Answer.data("""{"version":"1.51.0","features":[]}""")
+            path == "/api/version" -> Answer.data("""{"version":"1.51.0","features":["medication.bulk-already-taken"]}""")
             path == "/api/medications" ->
                 Answer.data("""[{"id":"med-$who","name":"Medication of $who","dose":"10 mg","active":true,"schedules":[]}]""")
             path == "/api/medications/intake" && request.method == "GET" ->
                 Answer.data("""[{"id":"intake-$who","medicationId":"med-$who","scheduledAt":"2026-12-23T06:00:00.000Z","status":"pending"}]""")
+            // Read before a dose while the server has not said yet what it can do.
+            request.method == "GET" && path.endsWith("/intake") -> Answer.data("""{"events":[],"meta":{}}""")
             request.method == "POST" && isDown -> Answer(503)
+            request.method == "POST" && wasTakenElsewhere && path == "/api/medications/intake/bulk" ->
+                Answer.data("""{"entries":[{"index":0,"status":"alreadyTaken","id":"intake-$who","takenAt":"2026-12-23T06:30:00.000Z","takenVia":"WEB"}]}""")
+            request.method == "POST" && wasTakenElsewhere && path == "/api/medications/med-$who/intake" -> Answer.data(
+                """{"id":"intake-2","medicationId":"med-$who","scheduledFor":"2026-12-23T11:00:00.000Z","takenAt":"2026-12-23T11:30:00.000Z","skipped":false,"alreadyTaken":true,"takenVia":"TELEGRAM"}""",
+            )
             request.method == "POST" && refuses && path.startsWith("/api/medications") -> Answer.refusal(422, "medications.intake.invalid")
             path == "/api/auth/me/locale" -> Answer.data(request.body?.utf8().orEmpty())
             path == "/api/medications/intake/bulk" -> Answer.data("""{"entries":[{"index":0,"status":"updated","id":"intake-$who"}]}""")
@@ -226,6 +239,40 @@ class AppContainerTest {
         assertEquals(SyncAttention.FailedWrites(1), container.syncStateStore.attention(HLClock.now()))
         assertFalse(container.syncStateStore.showsDrainConfirmation)
         assertTrue("told by the shell", container.outboxReplay.alreadyTakenNotifier != null)
+    }
+
+    @Test
+    fun `every dose taken elsewhere is told, one after the other and while somebody can see it`() = onMain {
+        val container = container(keychain(server, signedIn = false))
+        val notice = container.alreadyTakenNotice.also { it.hold = 200.milliseconds }
+        container.start()
+        container.signIn("a")
+        container.loadEverything()
+        isDown = true
+        container.medicationsStore.mark("intake-a", IntakeStatus.taken)
+        container.medicationsStore.logIntakeFree("med-a", takenAt = HLClock.now(), skipped = false, scheduledFor = Instant.parse("2026-12-23T11:00:00Z"))
+        assertEquals(2, container.outbox.pendingCount())
+        isDown = false
+        wasTakenElsewhere = true
+        val before = container.medicationsStore.refusedFromQueue
+        container.outboxReplay.runOnce()
+        waitUntil("both are told, and an open page reads again") { container.medicationsStore.refusedFromQueue == before + 2 }
+        assertEquals(0, container.outbox.pendingCount())
+
+        // The connection came back with the app in a pocket.
+        val first = checkNotNull(notice.current)
+        delay(500)
+        assertEquals("nobody has seen it", first, notice.current)
+        assertEquals("nor when the process ends", first, AlreadyTakenNoticeStore(defaults).current)
+
+        val told = mutableListOf<MedicationAlreadyTaken>()
+        notice.isVisible = true
+        waitUntil("both have had their time") {
+            notice.current?.let { if (it != told.lastOrNull()) told += it }
+            notice.current == null
+        }
+        assertEquals(listOf("2026-12-23T06:30:00Z", "2026-12-23T11:30:00Z"), told.map { it.takenAt.toString() }.sorted())
+        assertNull(AlreadyTakenNoticeStore(defaults).current)
     }
 
     @Test

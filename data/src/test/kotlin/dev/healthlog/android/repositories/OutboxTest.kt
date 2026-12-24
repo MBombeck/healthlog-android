@@ -8,6 +8,9 @@ import dev.healthlog.android.services.IdempotencyKey
 import dev.healthlog.android.services.KeychainKey
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.HLError
+import dev.healthlog.android.util.InMemoryUserDefaults
+import dev.healthlog.android.widgetshared.MedicationCapabilities
+import dev.healthlog.android.widgetshared.MedicationCapability
 import java.time.Instant
 import java.time.ZoneId
 import kotlinx.coroutines.runBlocking
@@ -48,6 +51,12 @@ class OutboxTest {
         pause = {},
     )
 
+    /** On a server that refuses a second dose by itself, or the history is read before each. */
+    private fun repository(world: World) = MedicationsRepository(
+        world.api, world.outbox,
+        capabilityDefaults = InMemoryUserDefaults().also { MedicationCapabilities.record(setOf(MedicationCapability.bulkAlreadyTaken), it) },
+    )
+
     private suspend fun take(repo: MedicationsRepository): Throwable? = try {
         repo.recordFromReminder("med-1", scheduledFor = slot, status = IntakeStatus.taken, takenAt = now, idempotencyKey = key)
         null
@@ -59,7 +68,7 @@ class OutboxTest {
     fun `a dose waits without a server and lands under the same key`() = runBlocking {
         server.answer = { down }
         val world = World(server)
-        val repo = MedicationsRepository(world.api, world.outbox)
+        val repo = repository(world)
         val error = take(repo) as HLError
         assertTrue("$error", error.shouldPersistToOutbox)
         assertEquals(listOf("hermetic-user"), world.outbox.snapshot().map { it.ownerUserID })
@@ -76,7 +85,7 @@ class OutboxTest {
     fun `what the server refuses is not kept`() = runBlocking {
         server.answer = { Answer.refusal(422, "medications.intake.invalid", "No such dose") }
         val world = World(server)
-        val error = take(MedicationsRepository(world.api, world.outbox))
+        val error = take(repository(world))
         assertEquals(HLError.Server(422, "medications.intake.invalid", "No such dose"), error)
         assertEquals(0, world.outbox.pendingCount())
     }
@@ -85,7 +94,7 @@ class OutboxTest {
     fun `a waiting dose is never sent for somebody else`() = runBlocking {
         server.answer = { down }
         val world = World(server)
-        val repo = MedicationsRepository(world.api, world.outbox)
+        val repo = repository(world)
         take(repo)
         server.requests.clear()
         server.answer = { saved }
@@ -114,7 +123,7 @@ class OutboxTest {
     fun `an old attempt waits its minute`() = runBlocking {
         server.answer = { down }
         val world = World(server)
-        val repo = MedicationsRepository(world.api, world.outbox)
+        val repo = repository(world)
         take(repo)
         var clock = now
         val service = replay(world, repo) { clock }
@@ -133,7 +142,7 @@ class OutboxTest {
     fun `waiting rows are changed and taken back`() = runBlocking {
         server.answer = { down }
         val world = World(server)
-        val repo = MedicationsRepository(world.api, world.outbox)
+        val repo = repository(world)
         take(repo)
         val withdrawn = world.outbox.withdrawPending { it.kind == OutboxKind.takeMedication }
         assertTrue("$withdrawn", withdrawn is PendingWithdrawal.Withdrawn)

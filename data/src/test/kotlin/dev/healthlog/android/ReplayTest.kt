@@ -1,10 +1,14 @@
 package dev.healthlog.android
 
+import dev.healthlog.android.repositories.MedicationsRepository
 import dev.healthlog.android.util.HLClock
+import dev.healthlog.android.util.InMemoryUserDefaults
 import dev.healthlog.android.util.iso8601
 import dev.healthlog.android.util.iso8601WithFractional
 import dev.healthlog.android.util.swiftDescription
 import dev.healthlog.android.util.timeIntervalSince
+import dev.healthlog.android.widgetshared.MedicationCapabilities
+import dev.healthlog.android.widgetshared.MedicationCapability
 import java.io.File
 import java.time.Instant
 import java.time.ZoneId
@@ -74,6 +78,7 @@ abstract class ReplayTest {
     /**
      * @param without paths that are left out on purpose, see [leftOut]
      * @param bySlot a dose goes out by its slot where iOS names its row, see [bySlot]
+     * @param looksAt the rows of the history this app reads before it changes one, see port/request-differences.tsv; iOS does not
      * @param said what the recording says, put right where [bySlot] makes a difference
      */
     protected fun flow(
@@ -81,6 +86,7 @@ abstract class ReplayTest {
         signedIn: Boolean = true,
         without: Map<String, String> = emptyMap(),
         bySlot: Boolean = false,
+        looksAt: String? = null,
         said: (List<String>) -> List<String> = { it },
         run: suspend (World, List<JsonObject>) -> Unit,
     ) = runBlocking {
@@ -90,7 +96,9 @@ abstract class ReplayTest {
         moment = Instant.parse(recording.getValue("moment").jsonPrimitive.content)
         HLClock.hold(moment, ZoneId.of("Europe/Berlin"))
         val left = exchanges.toMutableList()
-        server.answer = { request ->
+        fun looks(request: RecordedRequest) = looksAt != null && request.method == "GET" && request.url.queryParameter("limit") == "200"
+        server.answer = answer@{ request ->
+            if (looks(request)) return@answer Answer.data("""{"events":$looksAt,"meta":{}}""")
             // The world of iOS answers by the address. The same one twice is answered in order.
             val match = synchronized(left) { left.firstOrNull { address(it) == address(request) }?.also { left.remove(it) } }
             if (match == null) Answer(599) else Answer(match.getValue("status").jsonPrimitive.int, bytes(match.getValue("response")))
@@ -101,7 +109,8 @@ abstract class ReplayTest {
         val wanted = exchanges.filter { exchange -> without.keys.none { exchange.getValue("path").jsonPrimitive.content.endsWith(it) } }
         val saidThere = said(recording.getValue("said").jsonArray.map { it.jsonPrimitive.content })
         assertEquals(saidThere.joinToString("\n"), this@ReplayTest.said.joinToString("\n"))
-        assertEquals(wanted.map(::expected).sorted().joinToString("\n"), server.requests.map(::sent).sorted().joinToString("\n"))
+        assertEquals(wanted.map(::expected).sorted().joinToString("\n"), server.requests.filterNot(::looks).map(::sent).sorted().joinToString("\n"))
+        assertEquals("it looked", looksAt != null, server.requests.any(::looks))
     }
 
     /**
@@ -160,6 +169,15 @@ abstract class ReplayTest {
             )
         }
     }
+
+    /**
+     * iOS ran the flows without asking what the server can do. Of all it could
+     * say these name one thing: it refuses a second dose by itself. Without it
+     * this app reads the history before every dose.
+     */
+    protected fun capabilities() = InMemoryUserDefaults().also { MedicationCapabilities.record(setOf(MedicationCapability.bulkAlreadyTaken), it) }
+
+    protected fun repository(w: World) = MedicationsRepository(w.api, w.outbox, capabilityDefaults = capabilities())
 
     protected fun JsonObject.body(name: String): String = getValue("body").jsonObject.getValue(name).jsonPrimitive.content
 

@@ -20,6 +20,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import dev.healthlog.android.designsystem.HLCard
 import dev.healthlog.android.designsystem.HLGlassScope
 import dev.healthlog.android.designsystem.HLLayout
@@ -154,11 +158,18 @@ fun AuthenticatedShell(container: AppContainer) {
     HLGlassScope {
         Box(Modifier.fillMaxSize()) {
             Box(Modifier.fillMaxSize().hlGlassSource()) { Tabs(shell, container, tabs, selection) }
-            // Over the pages, and what they show is blurred behind it.
-            ReachabilityBanner(container.backendAvailability.isOnline, Modifier.align(Alignment.TopCenter).statusBarsPadding())
-            QueuedNotice(shell.quickIntakeQueuedAt != null, Modifier.align(Alignment.TopCenter))
-            AlreadyTakenNotice(container.alreadyTakenNotice.current, Modifier.align(Alignment.TopCenter))
+            // Over the pages, and what they show is blurred behind it. One below the other: two may have something to say at once.
+            Column(Modifier.align(Alignment.TopCenter).statusBarsPadding(), horizontalAlignment = Alignment.CenterHorizontally) {
+                ReachabilityBanner(container.backendAvailability.isOnline)
+                QueuedNotice(shell.quickIntakeQueuedAt != null)
+                AlreadyTakenNotice(container.alreadyTakenNotice.current)
+            }
         }
+    }
+    // A notice counts as read only when somebody could see it.
+    LifecycleResumeEffect(container) {
+        container.alreadyTakenNotice.isVisible = true
+        onPauseOrDispose { container.alreadyTakenNotice.isVisible = false }
     }
     CapturePicker(shell, container)
 }
@@ -182,25 +193,26 @@ private fun Tabs(shell: AuthenticatedShellState, container: AppContainer, tabs: 
 
 /** `.transition(.move(edge: .top).combined(with: .opacity))` */
 @Composable
-private fun TopNotice(isShown: Boolean, modifier: Modifier, content: @Composable () -> Unit) = AnimatedVisibility(
+private fun TopNotice(isShown: Boolean, content: @Composable () -> Unit) = AnimatedVisibility(
     isShown,
-    modifier.statusBarsPadding(),
     enter = slideInVertically(hlAnimation(swiftUISmooth())) { -it } + fadeIn(hlAnimation(swiftUISmooth())),
     exit = slideOutVertically(hlAnimation(swiftUISmooth())) { -it } + fadeOut(hlAnimation(swiftUISmooth())),
 ) { content() }
 
 /** The page the dose was entered over does not show it: without this nobody learns that it only waits. */
 @Composable
-private fun QueuedNotice(isShown: Boolean, modifier: Modifier) = TopNotice(isShown, modifier) { QuickMarkQueuedBanner() }
+private fun QueuedNotice(isShown: Boolean) = TopNotice(isShown) { QuickMarkQueuedBanner() }
 
 /** The words of the quiet notification of iOS, until this app has notifications. */
 @Composable
-private fun AlreadyTakenNotice(already: MedicationAlreadyTaken?, modifier: Modifier) {
+private fun AlreadyTakenNotice(already: MedicationAlreadyTaken?) {
     // What was said stays while it slides away.
     var last by remember { mutableStateOf(already) }
     if (already != null) last = already
-    TopNotice(already != null, modifier) {
-        Column(Modifier.padding(horizontal = HLLayout.pageMargin, vertical = HLSpace.sm).testTag("med.alreadyTaken.notice")) {
+    TopNotice(already != null) {
+        // Said aloud too, as a notification is.
+        val notice = Modifier.testTag("med.alreadyTaken.notice").semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Polite }
+        Column(notice.padding(horizontal = HLLayout.pageMargin, vertical = HLSpace.sm)) {
             HLCard {
                 Text(localizedString("med.already_taken.title"), HLTextRole.rowTitle)
                 Text(last?.message.orEmpty(), HLTextRole.rowSubtitle)

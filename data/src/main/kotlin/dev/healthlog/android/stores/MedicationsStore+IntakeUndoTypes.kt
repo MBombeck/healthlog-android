@@ -58,7 +58,8 @@ suspend fun MedicationsStore.markIntakeQuickUndoable(
  * needed every tap is a dose of its own. So the second half of a double tap does
  * nothing, and a second dose without a slot within a minute of the first is
  * told to be recorded already, the rule of the server for its single route.
- * Null when the tap counts. iOS has no such rule.
+ * Another button is no double tap, however soon it comes: that would be a tap
+ * nobody answers. Null when the tap counts. iOS has no such rule.
  */
 private fun MedicationsStore.repeatedTap(intakeId: String, status: IntakeStatus, now: Instant): WriteOutcome? {
     if (status != IntakeStatus.taken && status != IntakeStatus.skipped) return null
@@ -67,10 +68,11 @@ private fun MedicationsStore.repeatedTap(intakeId: String, status: IntakeStatus,
     val last = contract.lastQuickMark
     if (last != null && last.medicationId == medicationId) {
         val since = abs(now.timeIntervalSince(last.at))
-        if (since < MedicationsStore.doubleTap) return WriteOutcome.Success
+        if (since < MedicationsStore.doubleTap && last.status == status) return WriteOutcome.Success
         val isWithoutSlot = placeholder != null && MedicationsStore.isTapMoment(placeholder.scheduledAt, now)
         if (since < MedicationsStore.repeatedDose && isWithoutSlot && last.status == IntakeStatus.taken && status == IntakeStatus.taken) {
-            val notice = MedicationAlreadyTaken(takenAt = last.at, source = "APP").notice
+            // No source: it was this phone.
+            val notice = MedicationAlreadyTaken(takenAt = last.at, source = null).notice
             error = notice
             return WriteOutcome.Failed(notice)
         }

@@ -212,9 +212,15 @@ class LogoutClearTest {
 
     @Test
     fun alreadyTakenNoticeStore() = assertClearsEverything(
-        create = { AlreadyTakenNoticeStore() },
-        fill = { onMain { it.show(MedicationAlreadyTaken(takenAt = HLClock.now(), source = "web")) } },
+        create = { AlreadyTakenNoticeStore(InMemoryUserDefaults()) },
+        fill = {
+            onMain {
+                it.isVisible = true
+                it.show(MedicationAlreadyTaken(takenAt = HLClock.now(), source = "web"))
+            }
+        },
         clear = { onMain { it.clearOnLogout() } },
+        kept = mapOf("hold" to wiring),
     )
 
     @Test
@@ -250,6 +256,7 @@ class LogoutClearTest {
                 store.lastComplianceFanoutAt = now
                 store.lastFreshTodayIntakesAt = now
                 store.recordForegroundLoad(at = now)
+                store.refusedFromQueue = 1
             },
             clear = { store -> onMain { store.clearOnLogout() } },
             kept = mapOf(

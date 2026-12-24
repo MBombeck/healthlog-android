@@ -78,10 +78,6 @@ class IntakeUndoPrecondition private constructor(val syncVersion: Int?, val idem
         )
     }
 
-    /** The same question asked of a row, for a server that does not know it. A version it does not name counts as the same. */
-    internal fun isMet(rowVersion: Int?, rowKey: String?): Boolean =
-        (syncVersion == null || rowVersion == null || syncVersion == rowVersion) && (idempotencyKey == null || idempotencyKey == rowKey)
-
     override fun equals(other: Any?): Boolean =
         other is IntakeUndoPrecondition && syncVersion == other.syncVersion && idempotencyKey == other.idempotencyKey
 
@@ -132,6 +128,15 @@ object IntakeWriteRefusal {
     /** Taken and skipped never name the row, see [MedicationsRepository.record]. Said by the app itself; nothing was sent. */
     internal val byRowID: HLError
         get() = HLError.Server(422, "medications.intake.by_row_id", "A dose is answered by its slot, not by its row.")
+
+    /**
+     * A skip came to lie on another dose than the one that was tapped and was
+     * taken back, see `refuseStraySkip`. The catalogue has no sentence about a
+     * plan that changed; this one is true, and the dose shows as open.
+     */
+    internal val skipOnAnotherDose: HLError
+        get() = HLError.Server(422, skipOnAnotherDoseCode, localized("That couldn’t be saved just now — nothing was changed."))
+    const val skipOnAnotherDoseCode = "medications.intake.skip.another_dose"
 
     const val forceSlotOccupiedCode = "medications.intake.force_slot.occupied"
     const val forceSlotInvalidCode = "medications.intake.force_slot.invalid"

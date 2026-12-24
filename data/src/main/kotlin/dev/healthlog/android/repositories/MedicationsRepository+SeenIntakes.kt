@@ -20,11 +20,11 @@ import kotlinx.coroutines.delay
 import kotlinx.serialization.Serializable
 
 /**
- * A row of the history as the page showed it. A correction and a delete name a
+ * A row of the history as the page shows it. A correction and a delete name a
  * row by its id, and the server then changes whatever the row holds by that
  * time: a dose taken on another phone meanwhile would go without a word. So the
- * app remembers what it showed, and a write that comes late goes out only while
- * the row still says the same. iOS sends it either way.
+ * page says what it shows, and a write that comes late goes out only while the
+ * row still says the same. iOS sends it either way.
  */
 @Serializable
 data class SeenIntake(
@@ -57,12 +57,19 @@ data class SeenIntake(
         syncVersion = null,
     )
 
-    internal companion object {
-        const val recent = 120.0
+    companion object {
+        internal const val recent = 120.0
 
         /** The wire carries whole seconds, the server's rows also parts of one. */
-        fun isSameMoment(lhs: Instant?, rhs: Instant?): Boolean =
+        internal fun isSameMoment(lhs: Instant?, rhs: Instant?): Boolean =
             if (lhs == null || rhs == null) lhs == rhs else abs(lhs.timeIntervalSince(rhs)) < 1
+
+        /** What a page shows. It does not know when that was read, so it counts as old until a reading says the same, see [standing]. */
+        fun shown(event: PaginatedIntakeEvent): SeenIntake =
+            SeenIntake(event.scheduledFor, event.takenAt, event.skipped, event.autoRecorded, event.syncVersion, readAt = Instant.EPOCH)
+
+        fun shown(intake: MedicationDoseHistoryRow.Intake): SeenIntake =
+            SeenIntake(intake.scheduledFor, intake.takenAt, intake.skipped, intake.autoRecorded, readAt = Instant.EPOCH)
     }
 }
 
@@ -86,6 +93,15 @@ internal fun MedicationsRepository.remember(written: MedicationIntakeWireDTO, in
     remember(written.id, SeenIntake(written.scheduledFor, written.takenAt, written.skipped, syncVersion = written.syncVersion))
 }
 
+/**
+ * The row a write stands on: what its page shows, with the moment and the
+ * version of the last reading that said the same. The form, another page and a
+ * reload read the same rows. What they found counts for a page only when the
+ * page shows it as well; one that is behind them stays as old as it is.
+ */
+internal fun MedicationsRepository.standing(eventId: String, shown: SeenIntake): SeenIntake =
+    seenIntakes[eventId]?.takeIf { it.says(shown.takenAt, shown.skipped) } ?: shown
+
 /** A page of the history for the app itself. What a page of the app shows goes through `intakeHistory`, which remembers it. */
 internal suspend fun MedicationsRepository.historyPage(medicationID: String, limit: Int, offset: Int = 0): PaginatedIntakeEnvelope = api.send(
     APIRequest.get<PaginatedIntakeEnvelope>(
@@ -94,13 +110,21 @@ internal suspend fun MedicationsRepository.historyPage(medicationID: String, lim
     ),
 )
 
-/** The row as the server has it now, or null when it is gone. The newest come first, so past its time it cannot follow any more. */
-private suspend fun MedicationsRepository.currentRow(medicationId: String, eventId: String, scheduledFor: Instant): PaginatedIntakeEvent? {
+/**
+ * The row as the server has it now, or null when it is gone. The newest come
+ * first, so once a page ends a day before [around] it cannot follow any more:
+ * the server may have put a dose on a slot before the one it was sent for.
+ */
+internal suspend fun MedicationsRepository.currentRow(
+    medicationId: String,
+    around: Instant,
+    matches: (PaginatedIntakeEvent) -> Boolean,
+): PaginatedIntakeEvent? {
     var offset = 0
     while (true) {
         val events = historyPage(medicationId, limit = historyPageLimit, offset = offset).events
-        events.firstOrNull { it.id == eventId }?.let { return it }
-        if (events.size < historyPageLimit || events.last().scheduledFor < scheduledFor) return null
+        events.firstOrNull(matches)?.let { return it }
+        if (events.size < historyPageLimit || events.last().scheduledFor < around.minusSeconds(86_400)) return null
         offset += events.size
     }
 }
@@ -113,7 +137,7 @@ private const val historyPageLimit = 200
  * lost. Throws when the row says something else.
  */
 internal suspend fun MedicationsRepository.stillNeeds(patch: IntakePatch, medicationId: String, eventId: String, seen: SeenIntake): Boolean {
-    val row = currentRow(medicationId, eventId, seen.scheduledFor)
+    val row = currentRow(medicationId, around = seen.scheduledFor) { it.id == eventId }
     if (row != null && seen.says(row.takenAt, row.skipped)) return true
     val wanted = seen.applying(patch)
     if (row != null && wanted.says(row.takenAt, row.skipped) && !wanted.says(seen.takenAt, seen.skipped)) return false
@@ -134,60 +158,58 @@ internal fun SeenIntake.asIntake(id: String, medicationId: String): MedicationIn
 )
 
 /**
- * Deletes a row only while it is what the person saw. [expected] goes to the
- * server, which checks it in one step. What a page saw is held against the row
- * once more when the version alone moved on, for nothing the page shows has
- * changed then; and where the server cannot check, before a [late] delete. One
- * that is late and names nothing but the row is not sent.
+ * Deletes a row only while it is what the person saw, or what their own tap put
+ * there. [expected] goes to the server, which checks it in one step; where the
+ * server cannot, a [late] delete reads the row first. When the server says that
+ * the row moved on, it is read as well: gone, an earlier send of this delete
+ * landed and only its answer was lost; the same but for its version, a job
+ * touched it. Anything else stands, and the person is told.
  */
 internal suspend fun MedicationsRepository.deleteAsSeen(
     medicationId: String,
     eventId: String,
     expected: IntakeUndoPrecondition?,
-    seen: SeenIntake?,
+    seen: SeenIntake,
     late: Boolean,
     idempotencyKey: IdempotencyKey,
 ) {
-    // Null when it is gone, which is what the person asked for.
-    suspend fun rowSaying(shown: SeenIntake): PaginatedIntakeEvent? = currentRow(medicationId, eventId, shown.scheduledFor)
-        ?.also { if (!shown.says(it.takenAt, it.skipped)) throw IntakeUndoPrecondition.changedSinceSeenNotice }
+    val writeKey = expected?.idempotencyKey
 
-    if (late && expected == null && seen == null) throw IntakeUndoPrecondition.changedSinceSeenNotice
-    val serverChecks = expected?.queryItems(capabilities = capabilityDefaults).orEmpty().isNotEmpty()
-    if (late && !serverChecks) {
-        if (seen != null) {
-            rowSaying(seen) ?: return
-        } else {
-            val row = historyPage(medicationId, limit = historyPageLimit).events.firstOrNull { it.id == eventId } ?: return
-            if (expected?.isMet(row.syncVersion, row.idempotencyKey) != true) throw IntakeUndoPrecondition.changedSinceSeenNotice
-        }
+    // Null when it is gone, which is what the person asked for.
+    suspend fun rowAsSeen(): PaginatedIntakeEvent? = currentRow(medicationId, around = seen.scheduledFor) { it.id == eventId }?.also {
+        val isTheirs = writeKey == null || it.idempotencyKey == writeKey
+        if (!isTheirs || !seen.says(it.takenAt, it.skipped)) throw IntakeUndoPrecondition.changedSinceSeenNotice
     }
+
+    val serverChecks = expected?.queryItems(capabilities = capabilityDefaults).orEmpty().isNotEmpty()
+    if (late && !serverChecks) rowAsSeen() ?: return
     try {
         deleteIntakeRequest(medicationId, eventId, expected, idempotencyKey)
     } catch (error: HLError) {
-        if (seen == null || !IntakeUndoPrecondition.isChangedSinceSeen(error)) throw error
-        val row = rowSaying(seen) ?: return
-        deleteIntakeRequest(medicationId, eventId, IntakeUndoPrecondition.of(row.syncVersion, null), idempotencyKey)
+        if (!IntakeUndoPrecondition.isChangedSinceSeen(error)) throw error
+        val row = rowAsSeen() ?: return
+        deleteIntakeRequest(medicationId, eventId, IntakeUndoPrecondition.of(row.syncVersion, writeKey), idempotencyKey)
     }
 }
 
 // MARK: - Taking an own dose back
 
 /**
- * Undo of a dose that went out under [writeKey]. With the row the server
- * answered it is deleted, and no other one. Without an answer it is taken out of
- * the outbox; when it may have been sent all the same, its row is looked for by
- * the key. False when it never left this device.
+ * Undo of a dose that said [sent] and went out under [writeKey]. With the row
+ * the server answered it is deleted, and no other one. Without an answer it is
+ * taken out of the outbox; when it may have been sent all the same, its row is
+ * looked for by the key. False when it never left this device.
  */
 suspend fun MedicationsRepository.takeBackOwnDose(
     medicationId: String,
     rowID: String?,
     syncVersion: Int?,
     writeKey: String?,
+    sent: SeenIntake,
     mayHaveLanded: Boolean = true,
 ): Boolean {
     if (rowID != null) {
-        deleteIntake(medicationId, rowID, expected = IntakeUndoPrecondition.of(syncVersion, writeKey))
+        deleteIntake(medicationId, rowID, shown = sent, expected = IntakeUndoPrecondition.of(syncVersion, writeKey))
         return true
     }
     if (writeKey == null) return false
@@ -197,11 +219,11 @@ suspend fun MedicationsRepository.takeBackOwnDose(
     val op = OutboxQueue.Operation(
         kind = OutboxKind.deleteIntake,
         payload = OutboxQueue.Payloads.encode(
-            OutboxQueue.Payloads.DeleteIntake(medicationId, eventId = "", expectedIdempotencyKey = writeKey),
+            OutboxQueue.Payloads.DeleteIntake(medicationId, eventId = "", expectedIdempotencyKey = writeKey, seen = sent),
         ),
         idempotencyKey = idempotencyKey.raw,
     )
-    outbox.writeAhead(op) { deleteByKey(medicationId, writeKey, idempotencyKey) }
+    outbox.writeAhead(op) { deleteByKey(medicationId, writeKey, sent, idempotencyKey) }
     return true
 }
 
@@ -223,8 +245,13 @@ private suspend fun MedicationsRepository.withdrawQueuedTake(idempotencyKey: Str
 private const val withdrawAttempts = 240
 private const val withdrawPause = 250L
 
-/** A dose whose row nobody here knows. When it never arrived there is nothing to delete. */
-internal suspend fun MedicationsRepository.deleteByKey(medicationId: String, writeKey: String, idempotencyKey: IdempotencyKey) {
-    val row = historyPage(medicationId, limit = historyPageLimit).events.firstOrNull { it.idempotencyKey == writeKey } ?: return
-    deleteIntakeRequest(medicationId, row.id, IntakeUndoPrecondition.of(row.syncVersion, writeKey), idempotencyKey)
+/**
+ * A dose whose row nobody here knows. When it never arrived there is nothing to
+ * delete. A correction by the id of the row keeps the key, so the key alone does
+ * not say that the row is still the dose that was [sent].
+ */
+internal suspend fun MedicationsRepository.deleteByKey(medicationId: String, writeKey: String, sent: SeenIntake, idempotencyKey: IdempotencyKey) {
+    val row = currentRow(medicationId, around = sent.scheduledFor) { it.idempotencyKey == writeKey } ?: return
+    if (!sent.says(row.takenAt, row.skipped)) throw IntakeUndoPrecondition.changedSinceSeenNotice
+    deleteAsSeen(medicationId, row.id, IntakeUndoPrecondition.of(row.syncVersion, writeKey), sent, late = false, idempotencyKey)
 }

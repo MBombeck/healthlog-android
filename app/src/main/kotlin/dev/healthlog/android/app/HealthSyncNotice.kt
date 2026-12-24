@@ -75,15 +75,7 @@ fun HealthSyncNotice(container: AppContainer, permissions: OnboardingPermissions
 
 @Composable
 internal fun HealthSyncProblemCard(problem: HealthSyncProgress.Problem, isWorking: Boolean, onConnect: () -> Unit) = NoticeCard(
-    "exclamationmark.triangle.fill",
-    when (problem) {
-        HealthSyncProgress.Problem.disconnected -> localizedString("android.health.problem.disconnected")
-        HealthSyncProgress.Problem.notAllowed -> localizedString("android.health.problem.notAllowed")
-        HealthSyncProgress.Problem.noBackground -> localizedString("android.health.problem.noBackground")
-        HealthSyncProgress.Problem.healthConnectMissing -> localizedString("android.health.problem.healthConnect")
-        HealthSyncProgress.Problem.appTooOld -> localizedString("android.health.problem.appTooOld")
-    },
-    "home.healthSync.problem",
+    "exclamationmark.triangle.fill", problem.message, "home.healthSync.problem",
 ) {
     if (problem != HealthSyncProgress.Problem.appTooOld) {
         HLButton(

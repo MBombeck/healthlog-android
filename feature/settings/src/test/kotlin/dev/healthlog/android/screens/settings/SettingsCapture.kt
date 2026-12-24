@@ -13,13 +13,19 @@ import dev.healthlog.android.designsystem.HLPage
 import dev.healthlog.android.designsystem.Sheet
 import dev.healthlog.android.models.IntegrationOverview
 import dev.healthlog.android.screens.personalsettings.EditProfileSheet
+import dev.healthlog.android.screens.settings.sub.AppleHealthCards
+import dev.healthlog.android.screens.settings.sub.AppleHealthIntegrationDetailScreen
 import dev.healthlog.android.screens.settings.sub.IntegrationOverviewList
+import dev.healthlog.android.services.HealthSync
+import dev.healthlog.android.services.HealthSyncProgress
 import dev.healthlog.android.stores.IntegrationRoute
 import dev.healthlog.android.stores.SettingsIntegrationRoute
 import dev.healthlog.android.stores.SettingsRoute
 import dev.healthlog.android.testing.capture.CaptureVariant
 import dev.healthlog.android.testing.capture.CapturedScreen
 import dev.healthlog.android.testing.capture.ScreenCapture
+import dev.healthlog.android.util.HLClock
+import dev.healthlog.android.util.addingTimeInterval
 import dev.healthlog.android.util.decodeJSON
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -172,6 +178,35 @@ class SettingsCapture(private val variant: CaptureVariant) : ScreenCapture(varia
     fun integrationOverview() {
         val overview = decodeJSON<IntegrationOverview>(OVERVIEW.encodeToByteArray())
         capture("integrations-overview") { HLPage { IntegrationOverviewList(overview) {} } }
+    }
+
+    @Test
+    fun integrationOverviewOfThisPhone() {
+        val overview = decodeJSON<IntegrationOverview>(OVERVIEW.encodeToByteArray())
+        val screen = capture("integrations-overview-phone") { HLPage { IntegrationOverviewList(overview, deviceConnectsAppleHealth = true) {} } }
+        assertTrue("the phone is the one that sends", screen.texts.any { AppleHealthIntegrationDetailScreen.name in it.text })
+    }
+
+    private fun healthConnect(name: String, progress: HealthSyncProgress?, groups: List<HealthSync.Group> = emptyList(), isHistoryLimited: Boolean = false, handsOver: Boolean = false) =
+        capture(name) { AppleHealthCards(progress, groups, isHistoryLimited, handsOver, onConnect = { true }, onSyncNow = {}, onStop = {}, onSwitch = { _, _ -> }, onAccess = {}) }
+
+    @Test
+    fun healthConnectNotConnected() {
+        healthConnect("health-connect-off", HealthSyncProgress(), handsOver = true)
+    }
+
+    @Test
+    fun healthConnectImporting() {
+        healthConnect(
+            "health-connect-importing", HealthSyncProgress(isConnected = true, isRunning = true, isFirstImport = true, done = 7, total = 19),
+            HealthSync.Group.Kind.entries.map { HealthSync.Group(it, isOn = it != HealthSync.Group.Kind.cycle, isAllowed = it != HealthSync.Group.Kind.sleep) },
+            isHistoryLimited = true,
+        )
+    }
+
+    @Test
+    fun healthConnectStopped() {
+        healthConnect("health-connect-problem", HealthSyncProgress(isConnected = true, lastSuccessAt = HLClock.now().addingTimeInterval(-7200.0), problem = HealthSyncProgress.Problem.notAllowed))
     }
 
     @Test

@@ -217,6 +217,62 @@
       "es": "Las llaves de acceso se añaden en el navegador. Después, allí basta con la huella o el rostro para iniciar sesión.",
       "ko": "패스키는 브라우저에서 추가해요. 그다음부터는 브라우저에서 지문이나 얼굴만으로 로그인할 수 있어요.",
       "nl": "Passkeys voeg je in de browser toe. Daarna is je vingerafdruk of gezicht daar genoeg om in te loggen."
+    },
+    "Apple Health data types": {
+      "en": "Health Connect data types",
+      "de": "Health-Connect-Datentypen",
+      "es": "Tipos de datos de Health Connect",
+      "ko": "Health Connect 데이터 유형",
+      "nl": "Health Connect-gegevenstypen"
+    },
+    "settings.applehealth.history.title": {
+      "en": "History from Health Connect",
+      "de": "Verlauf aus Health Connect",
+      "es": "Historial de Health Connect",
+      "ko": "Health Connect의 이전 기록",
+      "nl": "Geschiedenis uit Health Connect"
+    },
+    "settings.applehealth.history.note": {
+      "en": "Your older history follows on its own, even while the app is closed.",
+      "de": "Dein älterer Verlauf folgt von selbst, auch wenn die App geschlossen ist.",
+      "es": "Tu historial anterior se irá enviando solo, incluso con la app cerrada.",
+      "ko": "이전 기록은 앱을 닫아 두어도 자동으로 이어서 전송돼요.",
+      "nl": "Je oudere geschiedenis volgt vanzelf, ook als de app gesloten is."
+    },
+    "settings.applehealth.history.running": {
+      "en": "Running. You can close the app.",
+      "de": "Läuft. Du kannst die App schließen.",
+      "es": "En curso. Puedes cerrar la app.",
+      "ko": "실행 중이에요. 앱을 닫아도 돼요.",
+      "nl": "Bezig. Je kunt de app sluiten."
+    },
+    "health.permissions.nav_row": {
+      "en": "Show Health Connect access",
+      "de": "Health-Connect-Zugriff anzeigen",
+      "es": "Mostrar acceso a Health Connect",
+      "ko": "Health Connect 접근 권한 보기",
+      "nl": "Toegang tot Health Connect tonen"
+    },
+    "Apple Health not connected": {
+      "en": "Health Connect not connected",
+      "de": "Health Connect nicht verbunden",
+      "es": "Health Connect no conectado",
+      "ko": "Health Connect 연결 안 됨",
+      "nl": "Health Connect niet verbonden"
+    },
+    "HealthLog can't read your Apple Health data. Tap to connect.": {
+      "en": "HealthLog can't read your data in Health Connect. Tap to connect.",
+      "de": "HealthLog kann deine Daten in Health Connect nicht abrufen. Tippe zum Verbinden.",
+      "es": "HealthLog no puede leer tus datos de Health Connect. Toca para conectar.",
+      "ko": "HealthLog가 Health Connect의 데이터를 읽을 수 없어요. 탭해서 연결해 주세요.",
+      "nl": "HealthLog kan je gegevens in Health Connect niet lezen. Tik om te verbinden."
+    },
+    "Read and write access to vitals": {
+      "en": "Read access to vitals",
+      "de": "Lesezugriff auf Vitalwerte",
+      "es": "Acceso de lectura a las constantes vitales",
+      "ko": "바이탈 읽기 권한",
+      "nl": "Leestoegang tot vitale waarden"
     }
   },
   "added": {
@@ -583,6 +639,20 @@
       "es": "Health Connect, con la app de Android",
       "ko": "Android 앱을 통한 Health Connect",
       "nl": "Health Connect, via de Android-app"
+    },
+    "android.health.group.body": {
+      "en": "Vitals and body",
+      "de": "Vitalwerte und Körper",
+      "es": "Constantes vitales y cuerpo",
+      "ko": "바이탈과 신체",
+      "nl": "Vitale waarden en lichaam"
+    },
+    "android.health.history.limited": {
+      "en": "Health Connect shares only the last 30 days with HealthLog. Older values in HealthLog are kept.",
+      "de": "Health Connect teilt nur die letzten 30 Tage mit HealthLog. Ältere Werte in HealthLog bleiben erhalten.",
+      "es": "Health Connect solo comparte los últimos 30 días con HealthLog. Los valores anteriores en HealthLog se conservan.",
+      "ko": "Health Connect는 최근 30일의 데이터만 HealthLog와 공유해요. HealthLog에 있는 이전 값은 그대로 유지돼요.",
+      "nl": "Health Connect deelt alleen de laatste 30 dagen met HealthLog. Oudere waarden in HealthLog blijven behouden."
     }
   },
   "kept": {

@@ -169,8 +169,8 @@
     <string name="t_app_uninstalled_on_the_device_renew_the_5667">La app se ha desinstalado en el dispositivo. Renueva el token push.</string>
     <string name="t_appearance_3907">Apariencia</string>
     <string name="t_apple_health_a2ea">Apple Health</string>
-    <string name="t_apple_health_data_types_d0f7">Tipos de datos de Apple Health</string>
-    <string name="t_apple_health_not_connected_ee1d">Apple Health no conectado</string>
+    <string name="t_apple_health_data_types_d0f7">Tipos de datos de Health Connect</string>
+    <string name="t_apple_health_not_connected_ee1d">Health Connect no conectado</string>
     <string name="t_apple_health_not_connected_healthlog_can_e739">Apple Health no está conectado. HealthLog no puede leer tus datos de Apple Health. Toca para conectar.</string>
     <string name="t_apple_health_withings_whoop_oura_805a">Health Connect, Withings, WHOOP, Oura</string>
     <string name="t_apple_intelligence_is_off_75af">Apple Intelligence está desactivado</string>
@@ -670,7 +670,7 @@
     <string name="t_healthlog_2e40">HealthLog</string>
     <string name="t_healthlog_can_add_findings_and_a_coach_p_c37f">HealthLog puede añadir hallazgos y un coach. Elige cómo: en línea a través de tu proveedor, con tu propia clave o de ninguna forma. Puedes cambiarlo cuando quieras en Ajustes.</string>
     <string name="t_healthlog_can_remind_you_of_your_medicat_3c1e">HealthLog puede recordarte tus medicamentos. Puedes cambiarlo en Ajustes en cualquier momento.</string>
-    <string name="t_healthlog_can_t_read_your_apple_health_d_1069">HealthLog no puede leer tus datos de Apple Health. Toca para conectar.</string>
+    <string name="t_healthlog_can_t_read_your_apple_health_d_1069">HealthLog no puede leer tus datos de Health Connect. Toca para conectar.</string>
     <string name="t_healthlog_has_no_access_to_data_types_ta_f9ec">HealthLog no tiene acceso a %1$s tipos de datos. Toca para conectar.</string>
     <string name="t_healthlog_has_no_access_to_one_data_type_8686">HealthLog no tiene acceso a un tipo de datos. Toca para conectar.</string>
     <string name="t_healthlog_has_no_access_to_your_apple_he_ea03">HealthLog no tiene acceso a tus datos de Apple Health en este dispositivo. Conéctalo para que tus valores lleguen automáticamente.</string>
@@ -1171,7 +1171,7 @@
     <string name="t_re_enables_the_paused_channel_39e5">Vuelve a activar el canal en pausa.</string>
     <string name="t_re_register_apns_token_c14e">Volver a registrar el token de APNs</string>
     <string name="t_read_and_write_822d">Lectura y escritura</string>
-    <string name="t_read_and_write_access_to_vitals_af38">Acceso de lectura y escritura a las constantes vitales</string>
+    <string name="t_read_and_write_access_to_vitals_af38">Acceso de lectura a las constantes vitales</string>
     <string name="t_read_only_8ac7">Solo lectura</string>
     <string name="t_readiness_d53d">Disposición</string>
     <string name="t_reading_photo_152a">Leyendo foto…</string>
@@ -1845,6 +1845,8 @@
     <string name="android_area_web_title">Aún no está en la app de Android</string>
     <string name="android_health_browser_text">Se abre tu servidor. Toca allí «Conectar dispositivo Android» y después el enlace a la app.</string>
     <string name="android_health_browser_title">Un paso en el navegador</string>
+    <string name="android_health_group_body">Constantes vitales y cuerpo</string>
+    <string name="android_health_history_limited">Health Connect solo comparte los últimos 30 días con HealthLog. Los valores anteriores en HealthLog se conservan.</string>
     <string name="android_health_obstacle_autostart">Xiaomi solo inicia HealthLog en segundo plano con el inicio automático activado.</string>
     <string name="android_health_obstacle_blocked">El uso de batería de HealthLog está restringido. Los datos de salud solo llegan con la app abierta.</string>
     <string name="android_health_obstacle_optimised">Para ahorrar batería, Android frena HealthLog. Los datos de salud llegan entonces con retraso.</string>
@@ -2958,7 +2960,7 @@
     <string name="health_permissions_group_cycle">Datos del ciclo</string>
     <string name="health_permissions_group_nutrition">Nutrición</string>
     <string name="health_permissions_group_symptoms">Síntomas</string>
-    <string name="health_permissions_nav_row">Mostrar acceso a Apple Health</string>
+    <string name="health_permissions_nav_row">Mostrar acceso a Health Connect</string>
     <string name="health_permissions_read_empty">Apple Health no está disponible en este dispositivo.</string>
     <string name="health_permissions_read_subtitle">HealthLog lee estos valores de Apple Health. Apple no le dice a la app si los has permitido.</string>
     <string name="health_permissions_read_title">Acceso de lectura</string>
@@ -6152,13 +6154,13 @@
     <string name="settings_applehealth_ecgsync_label">Tomar ECG de Apple Health</string>
     <string name="settings_applehealth_history_cancelled">Detenido. La próxima vez continuará desde ahí.</string>
     <string name="settings_applehealth_history_complete">Todo tu historial está en el servidor.</string>
-    <string name="settings_applehealth_history_note">Tu historial anterior se irá enviando solo. Para enviarlo todo de una vez, la app tiene que estar abierta y el iPhone cargándose.</string>
+    <string name="settings_applehealth_history_note">Tu historial anterior se irá enviando solo, incluso con la app cerrada.</string>
     <string name="t_settings_applehealth_history_progress_a97a">%1$s de %2$s tipos de datos completos</string>
-    <string name="settings_applehealth_history_running">En curso. Mantén la app abierta.</string>
+    <string name="settings_applehealth_history_running">En curso. Puedes cerrar la app.</string>
     <string name="settings_applehealth_history_stalled">En pausa porque ahora mismo no se transmite nada. Inténtalo más tarde.</string>
     <string name="settings_applehealth_history_stop">Detener</string>
     <string name="settings_applehealth_history_sync_all">Sincronizar todo ahora</string>
-    <string name="settings_applehealth_history_title">Historial de Apple Health</string>
+    <string name="settings_applehealth_history_title">Historial de Health Connect</string>
     <string name="settings_applehealth_history_unknown">Se mostrará tras la próxima sincronización.</string>
     <string name="t_settings_applehealth_limitedhistory_b7c1">Apple Health solo comparte con HealthLog datos desde el %1$s. Los valores anteriores en HealthLog se conservan.</string>
     <string name="settings_applehealth_medsync_error_unstableexternalid">Este medicamento de Apple Health no tiene un identificador estable y no se reflejó.</string>

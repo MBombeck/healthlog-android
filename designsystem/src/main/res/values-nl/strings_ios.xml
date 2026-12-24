@@ -169,8 +169,8 @@
     <string name="t_app_uninstalled_on_the_device_renew_the_5667">App verwijderd van het apparaat. Vernieuw het pushtoken.</string>
     <string name="t_appearance_3907">Weergave</string>
     <string name="t_apple_health_a2ea">Apple Health</string>
-    <string name="t_apple_health_data_types_d0f7">Apple Health-gegevenstypen</string>
-    <string name="t_apple_health_not_connected_ee1d">Apple Health niet verbonden</string>
+    <string name="t_apple_health_data_types_d0f7">Health Connect-gegevenstypen</string>
+    <string name="t_apple_health_not_connected_ee1d">Health Connect niet verbonden</string>
     <string name="t_apple_health_not_connected_healthlog_can_e739">Apple Health niet verbonden. HealthLog kan je Apple Health-gegevens niet lezen. Tik om te verbinden.</string>
     <string name="t_apple_health_withings_whoop_oura_805a">Health Connect, Withings, WHOOP, Oura</string>
     <string name="t_apple_intelligence_is_off_75af">Apple Intelligence staat uit</string>
@@ -670,7 +670,7 @@
     <string name="t_healthlog_2e40">HealthLog</string>
     <string name="t_healthlog_can_add_findings_and_a_coach_p_c37f">HealthLog kan bevindingen en een coach toevoegen. Kies hoe: online via je provider, met een eigen sleutel of helemaal niet. Je kunt dit altijd wijzigen in Instellingen.</string>
     <string name="t_healthlog_can_remind_you_of_your_medicat_3c1e">HealthLog kan je aan je medicijnen herinneren. Je kunt dit altijd wijzigen in Instellingen.</string>
-    <string name="t_healthlog_can_t_read_your_apple_health_d_1069">HealthLog kan je Apple Health-gegevens niet lezen. Tik om te verbinden.</string>
+    <string name="t_healthlog_can_t_read_your_apple_health_d_1069">HealthLog kan je gegevens in Health Connect niet lezen. Tik om te verbinden.</string>
     <string name="t_healthlog_has_no_access_to_data_types_ta_f9ec">HealthLog heeft geen toegang tot %1$s gegevenstypen. Tik om te verbinden.</string>
     <string name="t_healthlog_has_no_access_to_one_data_type_8686">HealthLog heeft geen toegang tot één gegevenstype. Tik om te verbinden.</string>
     <string name="t_healthlog_has_no_access_to_your_apple_he_ea03">HealthLog heeft op dit apparaat geen toegang tot je Apple Health-gegevens. Verbind het zodat je waarden automatisch binnenkomen.</string>
@@ -1171,7 +1171,7 @@
     <string name="t_re_enables_the_paused_channel_39e5">Schakelt het gepauzeerde kanaal weer in.</string>
     <string name="t_re_register_apns_token_c14e">APNs-token opnieuw registreren</string>
     <string name="t_read_and_write_822d">Lezen en schrijven</string>
-    <string name="t_read_and_write_access_to_vitals_af38">Lees- en schrijftoegang tot vitale waarden</string>
+    <string name="t_read_and_write_access_to_vitals_af38">Leestoegang tot vitale waarden</string>
     <string name="t_read_only_8ac7">Alleen lezen</string>
     <string name="t_readiness_d53d">Paraatheid</string>
     <string name="t_reading_photo_152a">Foto lezen…</string>
@@ -1845,6 +1845,8 @@
     <string name="android_area_web_title">Nog niet in de Android-app</string>
     <string name="android_health_browser_text">Je server wordt geopend. Tik daar op ‘Android-apparaat koppelen’ en dan op de link naar de app.</string>
     <string name="android_health_browser_title">Eén stap in de browser</string>
+    <string name="android_health_group_body">Vitale waarden en lichaam</string>
+    <string name="android_health_history_limited">Health Connect deelt alleen de laatste 30 dagen met HealthLog. Oudere waarden in HealthLog blijven behouden.</string>
     <string name="android_health_obstacle_autostart">Xiaomi start HealthLog alleen op de achtergrond als automatisch starten aanstaat.</string>
     <string name="android_health_obstacle_blocked">Het batterijgebruik van HealthLog is beperkt. Gezondheidsgegevens komen dan alleen aan zolang de app open is.</string>
     <string name="android_health_obstacle_optimised">Om batterij te sparen houdt Android HealthLog tegen. Gezondheidsgegevens komen dan te laat aan.</string>
@@ -2958,7 +2960,7 @@
     <string name="health_permissions_group_cycle">Cyclusgegevens</string>
     <string name="health_permissions_group_nutrition">Voeding</string>
     <string name="health_permissions_group_symptoms">Symptomen</string>
-    <string name="health_permissions_nav_row">Toegang tot Apple Health tonen</string>
+    <string name="health_permissions_nav_row">Toegang tot Health Connect tonen</string>
     <string name="health_permissions_read_empty">Apple Health is niet beschikbaar op dit apparaat.</string>
     <string name="health_permissions_read_subtitle">HealthLog leest deze waarden uit Apple Health. Of je ze hebt toegestaan, vertelt Apple niet aan de app.</string>
     <string name="health_permissions_read_title">Leestoegang</string>
@@ -6152,13 +6154,13 @@
     <string name="settings_applehealth_ecgsync_label">ECG\'s overnemen uit Apple Health</string>
     <string name="settings_applehealth_history_cancelled">Gestopt. De volgende keer gaat het verder waar het was gebleven.</string>
     <string name="settings_applehealth_history_complete">Je volledige geschiedenis staat op de server.</string>
-    <string name="settings_applehealth_history_note">Je oudere geschiedenis volgt vanzelf. Alles in één keer vraagt dat de app open is en de iPhone aan de oplader ligt.</string>
+    <string name="settings_applehealth_history_note">Je oudere geschiedenis volgt vanzelf, ook als de app gesloten is.</string>
     <string name="t_settings_applehealth_history_progress_a97a">%1$s van %2$s gegevenstypen voltooid</string>
-    <string name="settings_applehealth_history_running">Bezig. Houd de app open.</string>
+    <string name="settings_applehealth_history_running">Bezig. Je kunt de app sluiten.</string>
     <string name="settings_applehealth_history_stalled">Gepauzeerd omdat er nu niets doorkomt. Probeer het later opnieuw.</string>
     <string name="settings_applehealth_history_stop">Stoppen</string>
     <string name="settings_applehealth_history_sync_all">Nu alles synchroniseren</string>
-    <string name="settings_applehealth_history_title">Geschiedenis uit Apple Health</string>
+    <string name="settings_applehealth_history_title">Geschiedenis uit Health Connect</string>
     <string name="settings_applehealth_history_unknown">Wordt getoond na de volgende synchronisatie.</string>
     <string name="t_settings_applehealth_limitedhistory_b7c1">Apple Health deelt alleen gegevens vanaf %1$s met HealthLog. Oudere waarden in HealthLog blijven bewaard.</string>
     <string name="settings_applehealth_medsync_error_unstableexternalid">Dit medicijn uit Apple Health heeft geen stabiele ID en is niet gespiegeld.</string>

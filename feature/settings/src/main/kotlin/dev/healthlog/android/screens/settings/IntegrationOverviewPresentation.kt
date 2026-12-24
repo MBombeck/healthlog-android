@@ -4,8 +4,10 @@ import dev.healthlog.android.designsystem.HLDateFormat
 import dev.healthlog.android.designsystem.HLStatusPill
 import dev.healthlog.android.designsystem.HLTimeFormat
 import dev.healthlog.android.models.IntegrationOverviewItem
+import dev.healthlog.android.screens.settings.sub.AppleHealthIntegrationDetailScreen
 import dev.healthlog.android.stores.IntegrationRoute
 import dev.healthlog.android.stores.SettingsIntegrationRoute
+import dev.healthlog.android.stores.SettingsRoute
 import dev.healthlog.android.util.Calendar
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.UserDefaults
@@ -15,7 +17,12 @@ import java.time.Instant
 /** The words, the signs and the ways of the list the server hands out. */
 object IntegrationOverviewPresentation {
     /** A brand as it is, a kind of the app by its words, anything newer by the name the server gives it. */
-    fun name(key: String): String = brandNames[key] ?: if (key in localizedNames) localized("integration.overview.name.$key") else key
+    fun name(key: String, deviceConnectsAppleHealth: Boolean = false): String = when {
+        // This phone is the one that sends: then it is the place the values come from, not an app beside this one.
+        key == healthConnectAppKey && deviceConnectsAppleHealth -> AppleHealthIntegrationDetailScreen.name
+        key in localizedNames -> localized("integration.overview.name.$key")
+        else -> brandNames[key] ?: key
+    }
 
     private val brandNames = mapOf(
         "apple-health" to "Apple Health",
@@ -34,7 +41,8 @@ object IntegrationOverviewPresentation {
     )
     private val localizedNames = setOf("health-connect-remote", "document-sources", "web-push", "webhook", "email", "apns")
 
-    fun icon(key: String): String = symbols[key] ?: "link"
+    fun icon(key: String, deviceConnectsAppleHealth: Boolean = false): String =
+        if (key == healthConnectAppKey && deviceConnectsAppleHealth) "heart.fill" else symbols[key] ?: "link"
 
     private val symbols = mapOf(
         "apple-health" to "heart.fill",
@@ -127,17 +135,20 @@ object IntegrationOverviewPresentation {
 
     const val healthConnectAppKey = "health-connect-app"
 
-    internal fun route(item: IntegrationOverviewItem): HubRow.Destination? = when (item.key) {
+    internal fun route(item: IntegrationOverviewItem, deviceConnectsAppleHealth: Boolean = false): HubRow.Destination? = when (item.key) {
         "telegram", "ntfy", "webhook", "email", "apns" -> HubRow.notifications.destination
+        healthConnectAppKey -> if (deviceConnectsAppleHealth) HubRow.Destination.Page(SettingsRoute.appleHealthDetail) else null
         else -> IntegrationRoute.of(source = item.key)?.let { HubRow.Destination.Page(SettingsIntegrationRoute(it)) }
     }
 
     /** A push channel is set up by the phone that wants it, so it cannot be added from a list. */
-    internal fun addRoute(item: IntegrationOverviewItem): HubRow.Destination? = if (item.key == "apns") null else route(item)
+    internal fun addRoute(item: IntegrationOverviewItem, deviceConnectsAppleHealth: Boolean = false): HubRow.Destination? =
+        if (item.key == "apns") null else route(item, deviceConnectsAppleHealth)
 
-    fun addLine(item: IntegrationOverviewItem): String = when {
+    fun addLine(item: IntegrationOverviewItem, deviceConnectsAppleHealth: Boolean = false): String = when {
         isAppleHealthWithoutDevice(item) -> localized("integration.overview.appleHealth.deviceCannotConnect")
-        item.key == healthConnectAppKey -> localized("integration.overview.brings.${item.key}")
+        // On this phone the name says it all.
+        item.key == healthConnectAppKey -> if (deviceConnectsAppleHealth) "" else localized("integration.overview.brings.${item.key}")
         addRoute(item) == null -> localized("integration.dawarich.webOnly")
         item.setupNote == "own_credentials" -> localized("integration.overview.ownCredentials")
         !isKnown(item.key) -> ""
@@ -145,4 +156,4 @@ object IntegrationOverviewPresentation {
     }
 }
 
-// omitted: deviceConnectsAppleHealth, HealthKitAvailabilityPolicy: never here, see isAppleHealthWithoutDevice
+// omitted: HealthKitAvailabilityPolicy: deviceConnectsAppleHealth is whether this phone can run Health Connect

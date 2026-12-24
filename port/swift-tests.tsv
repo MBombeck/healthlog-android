@@ -288,6 +288,7 @@ HealthLogTests/Resources/Phase8LocalizationKeysTests.swift	HealthLog/App/Foregro
 HealthLogTests/Resources/Phase8PrivacyDeltaTests.swift	HealthLog/App/ForegroundCoordinator.swift	3	open
 HealthLogTests/Screens/ActiveMedicationRowTests.swift	HealthLog/Screens/Medications/ActiveMedicationRow.swift	9	open
 HealthLogTests/Screens/AddMedicationSheetTests.swift	HealthLog/Screens/Medications/AddMedicationSheet.swift	39	transferred
+HealthLogTests/Screens/AppleHealthConnectActionsTests.swift	HealthLog/Screens/Settings/Sub/AppleHealthIntegrationDetailScreen+ConnectActions.swift	7	open
 HealthLogTests/Screens/AreaMedsMoodTidyTests.swift	HealthLog/Screens/Onboarding/SetupAreasStep.swift	11	open
 HealthLogTests/Screens/AreaMedsPolishTests.swift	HealthLog/Screens/Onboarding/SetupAreasStep.swift	11	open
 HealthLogTests/Screens/AreaTodayInsightsCalmTests.swift	HealthLog/Screens/Onboarding/SetupAreasStep.swift	5	open
@@ -322,6 +323,7 @@ HealthLogTests/Screens/EditProfileScreenValidationTests.swift	HealthLog/Screens/
 HealthLogTests/Screens/FormFixTests.swift	HealthLog/DesignSystem/HLBadge.swift	6	open
 HealthLogTests/Screens/FormInputFormattingTests.swift	HealthLog/DesignSystem/HLBadge.swift	12	open
 HealthLogTests/Screens/FormSaveGateTests.swift	HealthLog/DesignSystem/HLBadge.swift	3	open
+HealthLogTests/Screens/HealthKitConnectBannerTests.swift	HealthLog/Components/HealthKitConnectBanner.swift	2	open
 HealthLogTests/Screens/HealthKitPermissionGroupTests.swift	HealthLog/Screens/Onboarding/HealthKitPermissionGroup.swift	6	transferred
 HealthLogTests/Screens/HealthScoreConfiguredProvenanceTests.swift	HealthLog/Models/HealthScoreConfig.swift	8	open
 HealthLogTests/Screens/HeroStripValueLayoutTests.swift	HealthLog/Screens/Charts/ChartDetailComponents.swift	2	open
@@ -496,7 +498,7 @@ HealthLogTests/Stores/DeviceLocalSetupRoutingTests.swift	HealthLog/Services/Auth
 HealthLogTests/Stores/DisclaimerAckStoreTests.swift	HealthLog/Stores/DisclaimerAckStore.swift	12	open
 HealthLogTests/Stores/ExportStoreTests.swift	HealthLog/Stores/ExportStore.swift	16	open
 HealthLogTests/Stores/ForegroundRefreshThrottleTests.swift	HealthLog/Stores/ForegroundRefreshThrottle.swift	5	open
-HealthLogTests/Stores/HKReadinessStoreTests.swift	HealthLog/Stores/HKReadinessStore.swift	18	open
+HealthLogTests/Stores/HKReadinessStoreTests.swift	HealthLog/Stores/HKReadinessStore.swift	18	transferred
 HealthLogTests/Stores/HealthScoreConfigStoreTests.swift	HealthLog/Stores/HealthScoreConfigStore.swift	11	open
 HealthLogTests/Stores/InjectionSiteStoreTests.swift	HealthLog/Models/InjectionSite.swift	6	open
 HealthLogTests/Stores/InsightsStoreSkeletonGateTests.swift	HealthLog/Stores/InsightsStore.swift	5	open

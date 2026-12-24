@@ -12,6 +12,7 @@ import androidx.test.core.app.ApplicationProvider
 import dev.healthlog.android.app.FirstLoginSyncBanner.Phase
 import dev.healthlog.android.app.FirstLoginSyncBanner.Reading
 import dev.healthlog.android.cache.SWRCache
+import dev.healthlog.android.components.HealthKitConnectBanner
 import dev.healthlog.android.designsystem.HLColor
 import dev.healthlog.android.designsystem.HLGlassScope
 import dev.healthlog.android.designsystem.HLPage
@@ -65,6 +66,16 @@ class SyncNoticesCapture(variant: CaptureVariant) : ScreenCapture(variant) {
     fun obstacles() {
         capture("health-sync-obstacles") {
             HLPage { for (obstacle in HealthSync.Obstacle.entries) HealthSyncObstacleCard(obstacle, onFix = {}, onLater = {}) }
+        }
+    }
+
+    @Test
+    fun connectBanner() {
+        capture("health-connect-banner") {
+            HLPage {
+                HealthKitConnectBanner(isShown = true, isRequesting = false, onConnect = {}, onDismiss = {})
+                HealthKitConnectBanner(isShown = true, isRequesting = true, onConnect = {}, onDismiss = {})
+            }
         }
     }
 

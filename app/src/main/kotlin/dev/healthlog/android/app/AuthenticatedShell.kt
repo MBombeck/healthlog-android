@@ -23,6 +23,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.testTag
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import dev.healthlog.android.components.HealthKitConnectBanner
 import dev.healthlog.android.designsystem.HLCard
 import dev.healthlog.android.designsystem.HLGlassScope
 import dev.healthlog.android.designsystem.HLLayout
@@ -60,6 +61,8 @@ import dev.healthlog.android.screens.medications.MedicationsDestinations
 import dev.healthlog.android.screens.medications.MedicationsScreen
 import dev.healthlog.android.screens.medications.QuickMarkQueuedBanner
 import dev.healthlog.android.screens.notifications.ReminderAccessNotice
+import dev.healthlog.android.screens.onboarding.OnboardingPermissionOutcome
+import dev.healthlog.android.screens.onboarding.OnboardingPermissions
 import dev.healthlog.android.screens.onboarding.SetupCardHost
 import dev.healthlog.android.screens.onboarding.SetupCardReads
 import dev.healthlog.android.screens.onboarding.SetupTaskRoute
@@ -68,6 +71,7 @@ import dev.healthlog.android.screens.settings.MoreScreen
 import dev.healthlog.android.screens.settings.WebArea
 import dev.healthlog.android.screens.settings.WebAreaScreen
 import dev.healthlog.android.screens.settings.open
+import dev.healthlog.android.screens.settings.sub.AppleHealthIntegrationDetailScreen
 import dev.healthlog.android.screens.settings.sub.ServerAccessHeadersScreen
 import dev.healthlog.android.services.HealthSyncProgress
 import dev.healthlog.android.services.ServerVersionInfo
@@ -75,11 +79,14 @@ import dev.healthlog.android.services.isAtLeast
 import dev.healthlog.android.stores.AppContainer
 import dev.healthlog.android.stores.AppRouter
 import dev.healthlog.android.stores.AppRouter.TabIdentifier
+import dev.healthlog.android.stores.HKReadiness
 import dev.healthlog.android.stores.MedicationDetailRoute
 import dev.healthlog.android.stores.MedicationsStore
 import dev.healthlog.android.stores.SettingsRoute
 import dev.healthlog.android.stores.UndoCoordinator
+import dev.healthlog.android.stores.healthBackfillWindow
 import dev.healthlog.android.stores.openSettings
+import dev.healthlog.android.stores.showsHealthConnectBanner
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.KnownServerVersion
 import dev.healthlog.android.util.Task
@@ -177,7 +184,7 @@ fun AuthenticatedShell(container: AppContainer) {
                 AlreadyTakenNotice(container.alreadyTakenNotice.current, Modifier.align(Alignment.TopCenter))
             }
             // `.safeAreaInset(edge: .bottom)`: the bar gives way.
-            FirstLoginSyncBanner(container.syncStateStore, healthProgress, container.defaults)
+            FirstLoginSyncBanner(container.syncStateStore, healthProgress ?: HealthSyncProgress(), container.defaults)
         }
     }
     SetupCardReads(container)
@@ -259,18 +266,38 @@ private fun TabContent(tab: TabIdentifier, container: AppContainer, onCapture: (
         TabIdentifier.more -> NavigationStack(
             router.morePath,
             root = { MoreScreen(container) },
-            destination = { if (it == SettingsRoute.serverAccessHeaders) ServerAccessHeadersScreen(container, LocalDismiss.current) else HlMoreDestinations(it, container) },
+            destination = {
+                when (it) {
+                    SettingsRoute.serverAccessHeaders -> ServerAccessHeadersScreen(container, LocalDismiss.current)
+                    SettingsRoute.appleHealthDetail -> HealthConnectPage(container)
+                    else -> HlMoreDestinations(it, container)
+                }
+            },
         )
     }
 }
 
-/** What stands above the start page of iOS and is here before it: the setup that is not done, and what keeps the health data from coming. */
+/** From the integrations. Its questions go to the phone the way the setup puts them. */
+@Composable
+private fun HealthConnectPage(container: AppContainer) {
+    val sync = container.healthSync ?: return
+    val permissions = rememberOnboardingPermissions(container)
+    AppleHealthIntegrationDetailScreen(
+        sync,
+        onConnect = { permissions.connectHealth(container.healthBackfillWindow) == OnboardingPermissionOutcome.granted },
+        onBack = LocalDismiss.current,
+    )
+}
+
+/** What stands above the start page of iOS and is here before it: the way to Health Connect for whoever put it off, the setup that is not done, and what keeps the health data from coming. */
 @Composable
 private fun HomeNotices(container: AppContainer, onCapture: () -> Unit) {
     val permissions = rememberOnboardingPermissions(container)
     val openURL = LocalUriHandler.current
     val router = container.appRouter
     val server = container.configuredServer
+    val progress by healthSyncProgress(container)
+    ConnectBanner(container, permissions, progress)
     SetupCardHost(
         container, permissions,
         openWeb = { path -> server.baseURL?.appendingPathComponent(path)?.let { openURL.openUri(it.absoluteString) } },
@@ -288,13 +315,36 @@ private fun HomeNotices(container: AppContainer, onCapture: () -> Unit) {
             }
         },
     )
-    val progress by healthSyncProgress(container)
-    HealthSyncNotice(container, permissions, progress)
+    progress?.let { HealthSyncNotice(container, permissions, it) }
 }
 
+/** Only once it is known that nothing is connected, and not beside a notice that says what is wrong. */
 @Composable
-private fun healthSyncProgress(container: AppContainer): State<HealthSyncProgress> =
-    remember(container) { container.healthSync?.progress ?: flowOf(HealthSyncProgress()) }.collectAsStateWithLifecycle(HealthSyncProgress())
+private fun ConnectBanner(container: AppContainer, permissions: OnboardingPermissions, progress: HealthSyncProgress?) {
+    var isRequesting by remember { mutableStateOf(false) }
+    var isDismissed by remember { mutableStateOf(false) }
+    val isShown = progress != null && progress.problem == null && !isDismissed && container.showsHealthConnectBanner(isConnected = progress.isConnected)
+    HealthKitConnectBanner(
+        // The connection is there before the last question is answered. The card waits for that.
+        isShown || isRequesting, isRequesting,
+        onConnect = {
+            isRequesting = true
+            Task {
+                permissions.connectHealth(container.healthBackfillWindow)
+                isRequesting = false
+            }
+        },
+        onDismiss = {
+            HKReadiness.dismissBanner(container.ownerIDProvider(), container.defaults)
+            isDismissed = true
+        },
+    )
+}
+
+/** Null until the phone has said how it stands. */
+@Composable
+private fun healthSyncProgress(container: AppContainer): State<HealthSyncProgress?> =
+    remember(container) { container.healthSync?.progress ?: flowOf(HealthSyncProgress()) }.collectAsStateWithLifecycle(null)
 
 @Composable
 private fun MetricPage(kind: MetricKind, container: AppContainer) {

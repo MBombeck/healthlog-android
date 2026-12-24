@@ -34,6 +34,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import dev.healthlog.android.util.HLNumberFormat
 import dev.healthlog.android.util.LocaleDecimalParser
+import dev.healthlog.android.util.localized
 import dev.healthlog.android.util.trimmingWhitespaces
 import java.util.Locale
 import kotlin.math.floor

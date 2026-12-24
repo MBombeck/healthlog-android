@@ -19,7 +19,6 @@ import dev.healthlog.android.repositories.MetricInsightsRepository
 import dev.healthlog.android.repositories.MfaEnrollmentRepository
 import dev.healthlog.android.repositories.ModuleGateRepository
 import dev.healthlog.android.repositories.OnboardingTourRepository
-import dev.healthlog.android.repositories.OutboxDiscardNotice
 import dev.healthlog.android.repositories.OutboxPayloadCiphering
 import dev.healthlog.android.repositories.OutboxQueue
 import dev.healthlog.android.repositories.OutboxReplayService
@@ -37,7 +36,6 @@ import dev.healthlog.android.services.AuthenticatedSessionLeaseRegistry
 import dev.healthlog.android.services.CertificatePinner
 import dev.healthlog.android.services.ConfiguredServerSnapshot
 import dev.healthlog.android.services.DeviceProfile
-import dev.healthlog.android.services.DocumentUploads
 import dev.healthlog.android.services.HLLog
 import dev.healthlog.android.services.KeychainKey
 import dev.healthlog.android.services.KeychainStoring
@@ -159,6 +157,7 @@ class AppContainer(
         filesDirectory = filesDirectory,
         fileCipher = fileCipher,
         ownerIDProvider = ownerIDProvider,
+        selectedRecord = { api.selectedAccountID() },
     )
     val outboxReplay = OutboxReplayService(
         outbox = outbox,
@@ -247,10 +246,7 @@ class AppContainer(
             // The sinks before anything can be sent: a write that is given up is never gone without a word.
             outboxReplay.attachDeadLetterSink { count -> withContext(Dispatchers.Main) { syncStateStore.noteDeadLettered(count) } }
             outboxReplay.attachDiscardSink { notices -> withContext(Dispatchers.Main) { syncStateStore.noteDiscarded(notices) } }
-            bodyData.documentUploads.onGivenUp = {
-                val notice = OutboxDiscardNotice(kind = DocumentUploads.discardKind, reason = OutboxDiscardNotice.Reason.serverRejected)
-                withContext(Dispatchers.Main) { syncStateStore.noteDiscarded(listOf(notice)) }
-            }
+            bodyData.documentUploads.onGivenUp = { noteGivenUpUploads(isInFront = false) }
             outboxReplay.setAlreadyTakenNotifier { already -> withContext(Dispatchers.Main) { alreadyTakenNotice.show(already) } }
             reachability.setProbe {
                 val outcome = api.probeHealth()

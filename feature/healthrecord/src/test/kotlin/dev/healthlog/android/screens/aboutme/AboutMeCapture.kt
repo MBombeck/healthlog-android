@@ -38,7 +38,11 @@ class AboutMeCapture(variant: CaptureVariant) : HealthRecordCapture(variant) {
 
     @Test
     fun lifeCircumstancesRow() {
-        page("about-me-life", route) { show("aboutMe.row.lifeCircumstances") }
+        page("about-me-life", route) { world ->
+            // What still loads above the row would push it away again.
+            waitFor { world.container.settingsStore.profile != null && world.container.diabetesStore.hasDiabetes == true }
+            show("aboutMe.row.lifeCircumstances")
+        }
     }
 
     @Test

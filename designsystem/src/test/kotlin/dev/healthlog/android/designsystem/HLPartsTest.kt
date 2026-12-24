@@ -122,7 +122,7 @@ class HLPartsTest(private val variant: CaptureVariant) : ScreenCapture(variant) 
     @Test
     fun `every way to end an access asks the same question once`() {
         capture("harness-access", before = {
-            val spoken = onNodeWithText("Claude").fetchSemanticsNode().config[SemanticsActions.CustomActions].map { it.label }
+            val spoken = onNodeWithText("Kalender").fetchSemanticsNode().config[SemanticsActions.CustomActions].map { it.label }
             assertEquals("the pulls are actions of the text that is read", 2, spoken.size)
             onNodeWithTag("end").performClick()
             onNodeWithText("Zugriff beenden?").assertIsDisplayed()
@@ -133,7 +133,7 @@ class HLPartsTest(private val variant: CaptureVariant) : ScreenCapture(variant) 
             onNodeWithTag(HLConfirmDestructive.confirmIdentifier).performClick()
             waitForIdle()
         }) {
-            HLPage { HLCard(layout = HLCardLayout.rows) { HLAccessRow("Claude", "end", HLDeleteAction.confirmed("Zugriff beenden?") { done += "ended" }, Modifier.testTag("row"), edit = HLRowEdit("Umbenennen") {}) } }
+            HLPage { HLCard(layout = HLCardLayout.rows) { HLAccessRow("Kalender", "end", HLDeleteAction.confirmed("Zugriff beenden?") { done += "ended" }, Modifier.testTag("row"), edit = HLRowEdit("Umbenennen") {}) } }
         }
         assertEquals(listOf("ended"), done)
     }

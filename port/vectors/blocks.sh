@@ -25,7 +25,9 @@ blocks="
     HLHomeCard HLListDetail HLListDetailKind HLMenuLabel HLReadingHero HLRing HLRowActions HLScoreBand HLScoreRing 
     HLScoreRingLockup HLSleepRatingFaces HLSubpageTitle HLSwipeToDismiss 
 "
-set -- "$ios/Util/HLNumberFormat.swift" "$ios/Util/AppLanguage.swift" "$ios/Util/HLWeekStart.swift" "$ios/Services/Logger.swift" "$ios/Models/SleepNightRating.swift" blocks-stubs.swift blocks.swift
+# The silhouette of a row stands in the file of a whole page.
+{ echo 'import SwiftUI'; awk '/^struct HLSkeletonRow/ { on = 1 } on { print } on && /^}/ { exit }' "$ios/DesignSystem/HLAsyncListScreen.swift"; } > "$build/HLSkeletonRow.swift"
+set -- "$ios/Util/HLNumberFormat.swift" "$ios/Util/AppLanguage.swift" "$ios/Util/HLWeekStart.swift" "$ios/Services/Logger.swift" "$ios/Models/SleepNightRating.swift" blocks-stubs.swift "$build/HLSkeletonRow.swift" blocks.swift
 for name in $blocks; do set -- "$@" "$ios/DesignSystem/$name.swift"; done
 
 app="$build/Blocks.app/Contents"

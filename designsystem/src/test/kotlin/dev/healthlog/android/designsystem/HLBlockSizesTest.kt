@@ -179,7 +179,7 @@ class HLBlockSizesTest(private val variant: CaptureVariant) : ScreenCapture(vari
         at(row, "heatmap.year") { HLHeatmapGrid(53, firstWeekday = 2) { _, _ -> HLHeatmapEmptyMark() } },
         at(row, "accessRow") {
             HLAccessRow(
-                "Claude", "x", HLDeleteAction.undoable {}, detail = "health:read, erstellt 12.11.2026, zuletzt benutzt 20.12.2026",
+                "Kalender", "x", HLDeleteAction.undoable {}, detail = "health:read, erstellt 12.11.2026, zuletzt benutzt 20.12.2026",
                 status = HLRowStatus("Darf auch schreiben", "square.and.pencil", HLBadge.Tone.warning),
             )
         },

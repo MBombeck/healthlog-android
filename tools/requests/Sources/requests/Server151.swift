@@ -15,6 +15,8 @@ private let week = #"{"week":{"id":"week-1","status":"active","plannedDays":7,"d
 private let phases = #"{"greenValue":60,"greenMode":"MINUTES","yellowValue":50,"yellowMode":"PERCENT","orangeValue":0,"orangeMode":"LATER_MODE","redValue":240,"redMode":"MINUTES"}"#
 private let effect = #"{"medicationId":"med-1","medicationName":"Lisinopril","eligible":true,"reason":null,"startsOn":"2026-09-01T00:00:00.000Z","resolution":{"tier":"class","class":"ACE"},"windowDays":180,"minWeeksPerSide":4,"markers":{"start":"2026-09-01T00:00:00.000Z","startSource":"plan","doseChanges":[{"at":"2026-10-01T00:00:00.000Z","label":"20 mg"}],"pauses":[]},"targets":[{"kind":"metric","key":"BLOOD_PRESSURE_SYS","label":"Systolic","unit":"mmHg","primary":true,"referenceBand":{"low":90,"high":130},"series":[{"t":"2026-08-20T00:00:00.000Z","value":141},{"t":"2026-10-20T00:00:00.000Z","value":128,"status":"in"}],"beforeAfter":{"present":true,"reason":null,"before":{"mean":141,"count":9,"from":"2026-06-01T00:00:00.000Z","to":"2026-09-01T00:00:00.000Z"},"after":{"mean":128,"count":12,"from":"2026-09-01T00:00:00.000Z","to":"2026-12-01T00:00:00.000Z"},"delta":{"mean":-13,"pct":-9.2}},"levelShift":null,"result":{"direction":"down","text":" Lower than before. "}}],"adherence":[{"date":"2026-12-01T00:00:00.000Z","rate":0.9}],"overrideOptions":{"metrics":[],"labs":[]}}"#
 private let ingredients = #"[{"nutrient":"magnesium","amount":100,"unit":"mg"},{"nutrient":"","amount":1,"unit":"mg"}]"#
+private let plan = #"{"id":"med-1","name":"Lisinopril","dose":"5 mg","active":true,"trackIntake":true,"schedules":[{"windowStart":"08:00","windowEnd":"09:00","label":"Morning","dose":"5 mg","unitsPerDose":0.5,"daysOfWeek":"i2;1,3","timesOfDay":["08:00"],"reminderGraceMinutes":60,"scheduleType":"SCHEDULED"},{"windowStart":"20:00","windowEnd":"21:00","dose":"10 mg","timesOfDay":["20:00"],"rrule":"FREQ=MONTHLY;BYMONTHDAY=1,15","scheduleType":"SCHEDULED"}]}"#
+private let kept = #"{"id":"med-2","name":"Vitamin D","dose":"1","active":true,"trackIntake":false,"schedules":[],"recordedSchedules":[{"windowStart":"07:00","windowEnd":"08:00","timesOfDay":["07:00"],"rollingIntervalDays":3,"scheduleType":"SCHEDULED"}]}"#
 private let symptom = #"{"id":"symptom-1","label":"Aura","icon":"Zap","sortOrder":4,"isActive":true,"code":null}"#
 
 @MainActor
@@ -234,6 +236,36 @@ private func medicationFlows151() async {
         let stored = try await content.save(medicationID: "med-1", body: .init(ingredients: lines, source: .manual), idempotencyKey: key)
         say(stored.ingredients.items.count, stored.recomputeQueued)
         _ = try await content.save(medicationID: "med-1", body: .init(ingredients: [], source: .labelAI), idempotencyKey: key)
+    }
+    await flow("medication.plan", answers: { _, path in
+        switch path {
+        case "/api/medications/med-1/schedule-revisions": sent(#"{"revisions":[{"id":"rev-2","validFrom":"2026-10-01T06:00:00.000Z","validUntil":"2026-12-01T06:00:00.000Z","entries":[{"timesOfDay":["08:00","20:00"],"dose":"5 mg"},{"timesOfDay":[],"dose":null}]},{"id":"rev-1","validFrom":"2026-09-01T06:00:00.000Z","validUntil":"2026-10-01T06:00:00.000Z","entries":[]}]}"#)
+        case "/api/medications/med-2": sent(kept)
+        default: sent(plan)
+        }
+    }) { w in
+        let repo = MedicationsRepository(api: w.api, outbox: w.outbox)
+        for id in ["med-1", "med-2"] {
+            var rows = try await repo.planRows(id: id)
+            say(rows.medicationID, rows.rows.count, rows.isRecord, rows.canBeReplaced)
+            let answer = try await repo.replacePlan(rows)
+            say(answer.medication.id, answer.plan == rows)
+            rows.rows.removeLast()
+            say(rows.canBeReplaced)
+        }
+        for closed in try await repo.planHistory(id: "med-1").revisions {
+            say(closed.id, wire(closed.validFrom), wire(closed.validUntil), closed.entries.map { "\($0.timesOfDay.joined(separator: "+")):\($0.dose ?? "-")" }.joined(separator: ","))
+        }
+    }
+    await flow("medications.categories", answers: { method, _ in
+        method == "POST"
+            ? sent(#"{"key":"custom:00000000-0000-4000-8000-000000000002","label":"Travel","isActive":true}"#)
+            : sent(#"{"categories":[{"key":"custom:00000000-0000-4000-8000-000000000003","label":"Eyes","isActive":true},{"key":"custom:00000000-0000-4000-8000-000000000004","label":"Old","isActive":false}]}"#)
+    }) { w in
+        let repo = MedicationsRepository(api: w.api, outbox: w.outbox)
+        for own in try await repo.customCategories() { say(own.key, own.label, own.isActive) }
+        let new = try await repo.createCategory(label: "Travel")
+        say(new.key, new.label, new.isActive)
     }
     await flow("medications.report", answers: { _, _ in (200, #"{"data":[{"medicationId":"med-1","isApplicable":true,"compliance7":{"rate":100,"taken":7,"skipped":0,"missed":0,"total":7},"compliance30":{"rate":93.3,"taken":28,"skipped":1,"missed":1,"total":30},"streak":7}],"meta":{"aggregate":{"compliance7":{"rate":100,"taken":7,"skipped":0,"missed":0,"total":7},"compliance30":{"rate":93.3,"taken":28,"skipped":1,"missed":1,"total":30}}},"error":null}"#) }) { w in
         let repo = MedicationsRepository(api: w.api, outbox: w.outbox)

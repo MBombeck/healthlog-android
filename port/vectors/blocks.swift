@@ -97,7 +97,7 @@ private var blocks: [(name: String, width: CGFloat?, view: AnyView)] {
         at(nil, "legend.scale", HLChartScaleLegend(low: t("Schlecht"), high: t("Sehr gut"), colors: [HLChartTints.seriesLow, HLChartTints.seriesMid, HLChartTints.series])),
         at(row, "heatmap.quarter", HLHeatmapGrid(weeks: 12, firstWeekday: 2) { _, _ in HLHeatmapEmptyMark() }),
         at(row, "heatmap.year", HLHeatmapGrid(weeks: 53, firstWeekday: 2) { _, _ in HLHeatmapEmptyMark() }),
-        at(row, "accessRow", HLAccessRow(title: t("Claude"), detail: t("health:read, erstellt 12.11.2026, zuletzt benutzt 20.12.2026"), status: HLRowStatus("Darf auch schreiben", icon: "square.and.pencil", tone: .warning), identifier: "x", revoke: .undoable {})),
+        at(row, "accessRow", HLAccessRow(title: t("Kalender"), detail: t("health:read, erstellt 12.11.2026, zuletzt benutzt 20.12.2026"), status: HLRowStatus("Darf auch schreiben", icon: "square.and.pencil", tone: .warning), identifier: "x", revoke: .undoable {})),
         at(row, "accessRow.ended", HLAccessRow(title: t("Alter Schlüssel"), detail: t("erstellt 03.02.2026"), identifier: "x", revoke: nil)),
         at(row, "blockLoading.rows", HLBlockLoading(rows: 2)),
         at(row, "blockFailure", HLBlockFailure {}),

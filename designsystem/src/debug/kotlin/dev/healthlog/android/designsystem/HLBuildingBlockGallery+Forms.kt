@@ -27,7 +27,7 @@ internal fun listRows() {
             status = HLRowStatus("Über Bereich", icon = "arrow.up", tone = HLBadge.Tone.warning),
         )
         HLRow("Magnesium", detail = HLRowDetail.text("Heute", "Ziel 350 mg"), value = "212 mg")
-        HLRow("iPhone von Alex", detail = HLRowDetail.text("Diese Sitzung", "Bochum"), accessory = HLRowAccessory.Menu, leading = { HLRowGlyph("iphone") })
+        HLRow("iPhone von Alex", detail = HLRowDetail.text("Diese Sitzung", "Berlin"), accessory = HLRowAccessory.Menu, leading = { HLRowGlyph("iphone") })
         HLRow(
             "Benachrichtigungen",
             detail = HLRowDetail.text("Medikamente", "Messungen", "Wochenbericht"),

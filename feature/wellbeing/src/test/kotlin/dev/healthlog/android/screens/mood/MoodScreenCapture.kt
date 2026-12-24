@@ -39,6 +39,8 @@ class MoodScreenCapture(variant: CaptureVariant) : WellbeingCapture(variant) {
     private fun filledPage(name: String, before: ComposeContentTestRule.(WellbeingWorld) -> Unit = {}) = page(name) { world ->
         waitForTag("insights.mood.showAll")
         waitFor { world.container.moodRelationsStore.hasSettledOnce && world.container.moodStore.dailySeries != null && !world.container.moodStore.isLoading }
+        // The names of the tags change how high the cards are, and a page that scrolls before they are there stops elsewhere.
+        waitFor { world.container.moodTagCatalogStore.didLoad }
         // The analysis is calculated beside the page.
         waitForText(localized("Mood calendar"))
         before(world)

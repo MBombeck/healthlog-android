@@ -101,10 +101,10 @@ internal fun accesses() {
     HLSectionHeader("Zugriffe: laufend, wird beendet, beendet, geladen, leer")
     HLCard(layout = HLCardLayout.rows) {
         HLAccessRow(
-            "Claude", "blocks.access.revoke", question, detail = "health:read, erstellt 12.11.2026, zuletzt benutzt 20.12.2026",
+            "Kalender", "blocks.access.revoke", question, detail = "health:read, erstellt 12.11.2026, zuletzt benutzt 20.12.2026",
             status = HLRowStatus("Darf auch schreiben", "square.and.pencil", HLBadge.Tone.warning), edit = HLRowEdit("Umbenennen") {},
         )
-        HLAccessRow("Safari auf dem Mac", "blocks.access.revoking", question, detail = "Bochum, vor 2 Stunden", isRevoking = true)
+        HLAccessRow("Safari auf dem Mac", "blocks.access.revoking", question, detail = "Berlin, vor 2 Stunden", isRevoking = true)
         HLAccessRow("Alter Schlüssel", "blocks.access.ended", revoke = null, detail = "erstellt 03.02.2026", status = HLRowStatus("Widerrufen"))
     }
     for (isLoading in listOf(true, false)) {

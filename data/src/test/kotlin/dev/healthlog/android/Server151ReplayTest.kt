@@ -38,8 +38,13 @@ import dev.healthlog.android.repositories.SymptomEventsRepository
 import dev.healthlog.android.repositories.VaccinationsRepository
 import dev.healthlog.android.repositories.VisitsRepository
 import dev.healthlog.android.repositories.complianceReport
+import dev.healthlog.android.repositories.createCategory
+import dev.healthlog.android.repositories.customCategories
 import dev.healthlog.android.repositories.efficacy
 import dev.healthlog.android.repositories.glp1Plateau
+import dev.healthlog.android.repositories.planHistory
+import dev.healthlog.android.repositories.planRows
+import dev.healthlog.android.repositories.replacePlan
 import dev.healthlog.android.repositories.setEfficacyTarget
 import dev.healthlog.android.services.IdempotencyKey
 import java.time.Instant
@@ -228,6 +233,29 @@ class Server151ReplayTest : ReplayTest() {
         val stored = content.save("med-1", MedicationIngredientsRepository.PutBody(lines, MedicationIngredientsRepository.Source.manual), idempotencyKey = key)
         say(stored.ingredients.items.size, stored.recomputeQueued)
         content.save("med-1", MedicationIngredientsRepository.PutBody(emptyList(), MedicationIngredientsRepository.Source.labelAI), idempotencyKey = key)
+    }
+
+    @Test
+    fun `the rows of a plan go back as they came`() = flow("medication.plan") { w, _ ->
+        val repo = MedicationsRepository(w.api, w.outbox)
+        for (id in listOf("med-1", "med-2")) {
+            val rows = repo.planRows(id)
+            say(rows.medicationID, rows.rows.size, rows.isRecord, rows.canBeReplaced)
+            val (medication, plan) = repo.replacePlan(rows)
+            say(medication.id, plan == rows)
+            say(rows.copy(rows = rows.rows.dropLast(1)).canBeReplaced)
+        }
+        for (closed in repo.planHistory("med-1").revisions) {
+            say(closed.id, wire(closed.validFrom), wire(closed.validUntil), closed.entries.joinToString(",") { "${it.timesOfDay.joinToString("+")}:${it.dose ?: "-"}" })
+        }
+    }
+
+    @Test
+    fun `categories of one's own`() = flow("medications.categories") { w, _ ->
+        val repo = MedicationsRepository(w.api, w.outbox)
+        for (own in repo.customCategories()) say(own.key, own.label, own.isActive)
+        val new = repo.createCategory("Travel")
+        say(new.key, new.label, new.isActive)
     }
 
     @Test

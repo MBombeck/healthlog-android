@@ -18,10 +18,9 @@ import dev.healthlog.android.designsystem.choiceSubtitle
 import dev.healthlog.android.designsystem.choiceSymbol
 import dev.healthlog.android.designsystem.choiceTitle
 import dev.healthlog.android.designsystem.localizedString
-import dev.healthlog.android.models.AIProvider
-import dev.healthlog.android.services.AIConsentStore
 import dev.healthlog.android.services.AIMode
 import dev.healthlog.android.stores.AppContainer
+import dev.healthlog.android.stores.resolvedAIProvider
 
 object AISourceStep {
     /** Never a card that cannot be chosen. */
@@ -46,15 +45,15 @@ internal fun AISourceStep(
     container: AppContainer,
     onNext: () -> Unit,
     onSkip: () -> Unit,
-    /** The server is known to have a provider. iOS learns that once the app itself is open. */
-    providerConfigured: Boolean = false,
 ) {
     val consent = container.aiConsentStore
     val options = remember { AISourceOptions.offered() }
     var selection by rememberSaveable {
+        // On the first run nobody has asked the server yet; from the card the app knows its assistant.
+        val providerConfigured = container.aiProviderStore.config?.isServerAIAvailable == true
         val initial = AISourceStep.initialSelection(consent.aiMode, providerConfigured, options)
         // The way of a tap, so the page and what is kept say the same.
-        if (initial != consent.aiMode) consent.commit(initial)
+        if (initial != consent.aiMode) container.commit(initial)
         mutableStateOf(initial)
     }
     SetupQuestionPage(
@@ -63,7 +62,7 @@ internal fun AISourceStep(
         subtitle = localizedString("HealthLog can add findings and a coach. Pick how — privately on your device, online from your provider, or not at all. You can change this anytime in Settings."),
         name = "onboarding.aiSource",
         onContinue = {
-            consent.commit(selection)
+            container.commit(selection)
             onNext()
         },
         onSkip = onSkip,
@@ -73,7 +72,7 @@ internal fun AISourceStep(
             selection = selection.rawValue,
             onSelect = { card ->
                 selection = AIMode.entries.first { it.rawValue == card.id }
-                consent.commit(selection)
+                container.commit(selection)
             },
         )
         when (selection) {
@@ -85,8 +84,8 @@ internal fun AISourceStep(
 }
 
 /** The page has no room for the consent sheet, so nobody is asked here. */
-private fun AIConsentStore.commit(mode: AIMode) {
-    setMode(mode, activeProvider = AIProvider.unconfigured, requestOnlineConsent = false)
+private fun AppContainer.commit(mode: AIMode) {
+    aiConsentStore.setMode(mode, activeProvider = resolvedAIProvider, requestOnlineConsent = false)
 }
 
 @Composable

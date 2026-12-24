@@ -182,6 +182,8 @@ fun HLSheetScaffold(
     /** `false` for a sheet that is only a choice: it leaves by a swipe down, a tap beside it or back. */
     showsCloseButton: Boolean = true,
     detent: PresentationDetent? = null,
+    /** What stands in the place of the confirm on a sheet without one, `ToolbarItem`. */
+    trailing: (@Composable () -> Unit)? = null,
     content: @Composable () -> Unit,
 ) {
     val dismiss = LocalDismiss.current
@@ -240,7 +242,7 @@ fun HLSheetScaffold(
                 } else {
                     { BarButton("xmark", HLSheetBar.closeLabel(action.kind, closeWord), identifier = closeIdentifier, enabled = !isWorking, action = close) }
                 },
-                trailing = if (spoken == null) null else { { ConfirmItem(spoken, confirmIdentifier, action.isEnabled && !isBusy, runner.isRunning, confirm) } },
+                trailing = if (spoken == null) trailing else { { ConfirmItem(spoken, confirmIdentifier, action.isEnabled && !isBusy, runner.isRunning, confirm) } },
             )
             SheetPages(stack, topInset, rowTop, barHeight)
         }

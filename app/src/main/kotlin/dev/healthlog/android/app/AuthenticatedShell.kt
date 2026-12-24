@@ -30,6 +30,7 @@ import dev.healthlog.android.designsystem.HLSettingsActionRow
 import dev.healthlog.android.designsystem.HLSpace
 import dev.healthlog.android.designsystem.HLTextRole
 import dev.healthlog.android.designsystem.HLUndoToastSlot
+import dev.healthlog.android.designsystem.LocalDismiss
 import dev.healthlog.android.designsystem.LocalScrollsToTop
 import dev.healthlog.android.designsystem.NavigationStack
 import dev.healthlog.android.designsystem.OnChange
@@ -63,12 +64,11 @@ import dev.healthlog.android.screens.onboarding.SetupCardHost
 import dev.healthlog.android.screens.onboarding.SetupCardReads
 import dev.healthlog.android.screens.onboarding.SetupTaskRoute
 import dev.healthlog.android.screens.settings.HlMoreDestinations
-import dev.healthlog.android.screens.settings.HubRow
 import dev.healthlog.android.screens.settings.MoreScreen
 import dev.healthlog.android.screens.settings.WebArea
 import dev.healthlog.android.screens.settings.WebAreaScreen
 import dev.healthlog.android.screens.settings.open
-import dev.healthlog.android.screens.settings.openSettings
+import dev.healthlog.android.screens.settings.sub.ServerAccessHeadersScreen
 import dev.healthlog.android.services.HealthSyncProgress
 import dev.healthlog.android.services.ServerVersionInfo
 import dev.healthlog.android.services.isAtLeast
@@ -77,7 +77,9 @@ import dev.healthlog.android.stores.AppRouter
 import dev.healthlog.android.stores.AppRouter.TabIdentifier
 import dev.healthlog.android.stores.MedicationDetailRoute
 import dev.healthlog.android.stores.MedicationsStore
+import dev.healthlog.android.stores.SettingsRoute
 import dev.healthlog.android.stores.UndoCoordinator
+import dev.healthlog.android.stores.openSettings
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.KnownServerVersion
 import dev.healthlog.android.util.Task
@@ -182,6 +184,7 @@ fun AuthenticatedShell(container: AppContainer) {
     CapturePicker(shell, container)
     // Not over the picker or a form: whoever is entering something is not asked in the middle of it.
     if (!shell.showCapturePicker && !shell.showIntakeForm) ReminderPermissionFlow(container)
+    AIConsentHost(container)
 }
 
 @Composable
@@ -253,7 +256,11 @@ private fun TabContent(tab: TabIdentifier, container: AppContainer, onCapture: (
                 },
                 destination = { if (it is MetricKind) MetricPage(it, container) else MedicationsDestinations(it, container, router.insightsPath) },
             )
-        TabIdentifier.more -> NavigationStack(router.morePath, root = { MoreScreen(container) }, destination = { HlMoreDestinations(it, container) })
+        TabIdentifier.more -> NavigationStack(
+            router.morePath,
+            root = { MoreScreen(container) },
+            destination = { if (it == SettingsRoute.serverAccessHeaders) ServerAccessHeadersScreen(container, LocalDismiss.current) else HlMoreDestinations(it, container) },
+        )
     }
 }
 
@@ -262,19 +269,20 @@ private fun TabContent(tab: TabIdentifier, container: AppContainer, onCapture: (
 private fun HomeNotices(container: AppContainer, onCapture: () -> Unit) {
     val permissions = rememberOnboardingPermissions(container)
     val openURL = LocalUriHandler.current
+    val router = container.appRouter
     val server = container.configuredServer
     SetupCardHost(
         container, permissions,
         openWeb = { path -> server.baseURL?.appendingPathComponent(path)?.let { openURL.openUri(it.absoluteString) } },
         openPage = { route ->
             when (route) {
-                SetupTaskRoute.Medications -> container.appRouter.selectedTab = TabIdentifier.meds
+                SetupTaskRoute.Medications -> router.selectedTab = TabIdentifier.meds
                 SetupTaskRoute.Capture -> onCapture()
-                SetupTaskRoute.Security -> openURL.open(WebArea.settingsSecurity, server)
+                SetupTaskRoute.Security -> router.openSettings(SettingsRoute.security)
                 SetupTaskRoute.AboutMe -> openURL.open(WebArea.profile, server)
-                SetupTaskRoute.Integrations -> container.openSettings(HubRow.integrations, openURL)
-                SetupTaskRoute.Notifications -> container.openSettings(HubRow.notifications, openURL)
-                SetupTaskRoute.Assistant -> container.openSettings(HubRow.ai, openURL)
+                SetupTaskRoute.Integrations -> router.openSettings(SettingsRoute.integrations)
+                SetupTaskRoute.Notifications -> router.openSettings(SettingsRoute.notifications)
+                SetupTaskRoute.Assistant -> router.openSettings(SettingsRoute.assistant)
                 // The host performs these two itself.
                 SetupTaskRoute.ResumeFlow, is SetupTaskRoute.Web -> Unit
             }

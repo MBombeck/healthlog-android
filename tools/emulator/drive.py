@@ -56,10 +56,21 @@ def fields():
     return [n for n in screen() if n.get("class") == "android.widget.EditText"]
 
 
-def type_into(field, text):
-    tap(field)
-    adb("shell", "input", "text", text.replace(" ", "%s"))
-    time.sleep(1)
+def type_into(find_field, text):
+    """Types letter by letter, as a keyboard does, and reads it back: a slow emulator has lost some once."""
+    for attempt in (1, 2, 3):
+        tap(find_field())
+        adb("shell", "input", "text", text.replace(" ", "%s"))
+        for _ in range(8):
+            time.sleep(1)
+            # A password shows as dots, so its length has to do.
+            shown = find_field().get("text", "")
+            if shown == text or (len(shown) == len(text) and set(shown) == {"\u2022"}):
+                return
+        print(f"typed {len(text)} letters, {len(shown)} arrived (attempt {attempt})")
+        adb("shell", "input", "keyevent", "KEYCODE_MOVE_END")
+        adb("shell", "input", "keyevent", *["KEYCODE_DEL"] * (len(shown) + 1))
+    sys.exit("letters are lost on the way into a field")
 
 
 def hide_keyboard():
@@ -72,7 +83,7 @@ def hide_keyboard():
 def sign_in(address, email, password):
     tap(wait("onboarding.welcome.cta"))
     wait("onboarding.serverCustom")
-    type_into(find("onboarding.serverCustom"), address)
+    type_into(lambda: fields()[0], address)
     # It may stand over the button.
     hide_keyboard()
     tap(wait("onboarding.serverURLContinue"))
@@ -82,7 +93,7 @@ def sign_in(address, email, password):
         hide_keyboard()
     wait("onboarding.passwordLoginCTA")
     for index, text in enumerate((email, password)):
-        type_into(fields()[index], text)
+        type_into(lambda: fields()[index], text)
         hide_keyboard()
     tap(wait("onboarding.passwordLoginCTA"))
     wait("house")

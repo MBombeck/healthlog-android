@@ -176,7 +176,7 @@ class McpStore(
 
     companion object {
         /** In doubt yes: the server then says that none is needed. */
-        internal fun accountNeedsProof(state: AccountSecurityStore.TwoFactorState): Boolean {
+        fun accountNeedsProof(state: AccountSecurityStore.TwoFactorState): Boolean {
             val status = (state as? AccountSecurityStore.TwoFactorState.Loaded)?.status ?: return true
             if (status.totp.enabled || status.webauthn.isNotEmpty()) return true
             return status.proofMethods?.contains("passkey") ?: true

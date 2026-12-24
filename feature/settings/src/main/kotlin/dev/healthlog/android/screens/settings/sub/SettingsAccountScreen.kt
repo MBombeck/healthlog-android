@@ -1,9 +1,12 @@
 package dev.healthlog.android.screens.settings.sub
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.testTag
 import dev.healthlog.android.designsystem.HLCard
 import dev.healthlog.android.designsystem.HLCardLayout
@@ -11,32 +14,38 @@ import dev.healthlog.android.designsystem.HLNavigationPage
 import dev.healthlog.android.designsystem.HLPage
 import dev.healthlog.android.designsystem.HLSettingsActionRow
 import dev.healthlog.android.designsystem.HlLogoutConfirmation
+import dev.healthlog.android.designsystem.LocalNavigationPath
 import dev.healthlog.android.designsystem.LogoutConfirmationState
+import dev.healthlog.android.designsystem.Sheet
 import dev.healthlog.android.designsystem.localizedString
 import dev.healthlog.android.screens.onboarding.SetupCardShowAgainRow
+import dev.healthlog.android.screens.personalsettings.EditProfileSheet
+import dev.healthlog.android.screens.settings.DeleteAccountScreen
 import dev.healthlog.android.screens.settings.MoreScreen
-import dev.healthlog.android.screens.settings.WebArea
-import dev.healthlog.android.screens.settings.open
+import dev.healthlog.android.screens.settings.ResetDataScreen
 import dev.healthlog.android.stores.AppContainer
+import dev.healthlog.android.stores.SettingsRoute
 import dev.healthlog.android.util.Task
 
 /** The account itself, and under it what ends it: signing out first, deleting last. */
 @Composable
 fun SettingsAccountScreen(container: AppContainer, onBack: () -> Unit) {
     val logoutConfirmation = remember { LogoutConfirmationState() }
-    val openURL = LocalUriHandler.current
-    val server = container.configuredServer
+    val path = LocalNavigationPath.current
+    var showEditProfile by rememberSaveable { mutableStateOf(false) }
+    var showResetDataConfirmation by rememberSaveable { mutableStateOf(false) }
+    var showDeleteConfirmation by rememberSaveable { mutableStateOf(false) }
     HLNavigationPage(onBack, title = localizedString("Account")) {
         HLPage {
             HLCard(layout = HLCardLayout.rows) {
                 HLSettingsActionRow(
-                    localizedString("Profile"), HLSettingsActionRow.Presents.external, Modifier.testTag("settings.account.profileRow"),
+                    localizedString("Profile"), HLSettingsActionRow.Presents.sheet, Modifier.testTag("settings.account.profileRow"),
                     icon = "person.crop.circle.fill", subtitle = localizedString("Display name, date of birth, height, time zone."),
-                ) { openURL.open(WebArea.settingsAccount, server) }
+                ) { showEditProfile = true }
                 HLSettingsActionRow(
-                    localizedString("settings.security.title"), HLSettingsActionRow.Presents.external, Modifier.testTag("settings.account.securityRow"),
+                    localizedString("settings.security.title"), HLSettingsActionRow.Presents.push, Modifier.testTag("settings.account.securityRow"),
                     icon = "lock.shield.fill", subtitle = localizedString("settings.security.subtitle"),
-                ) { openURL.open(WebArea.settingsSecurity, server) }
+                ) { path?.add(SettingsRoute.security) }
                 val setup = container.setupStore
                 if (setup.canShowCardAgain) {
                     SetupCardShowAgainRow(isWorking = setup.isDismissing, failed = setup.dismissFailure != null) { Task { setup.setCardDismissed(false) } }
@@ -50,24 +59,25 @@ fun SettingsAccountScreen(container: AppContainer, onBack: () -> Unit) {
                     enabled = !logoutConfirmation.isSigningOut, action = logoutConfirmation::request,
                 )
                 HLSettingsActionRow(
-                    localizedString("resetData.title"), HLSettingsActionRow.Presents.external, Modifier.testTag("settings.account.resetDataRow"),
+                    localizedString("resetData.title"), HLSettingsActionRow.Presents.confirm, Modifier.testTag("settings.account.resetDataRow"),
                     icon = "arrow.counterclockwise", subtitle = localizedString("settings.account.resetData.rowSubtitle"),
                     role = HLSettingsActionRow.Role.destructive,
-                ) { openURL.open(WebArea.settingsAdvanced, server) }
+                ) { showResetDataConfirmation = true }
                 val delete = MoreScreen.Layout.deleteAccountRow
                 HLSettingsActionRow(
-                    localizedString(delete.title), HLSettingsActionRow.Presents.external, Modifier.testTag(delete.accessibilityIdentifier),
+                    localizedString(delete.title), HLSettingsActionRow.Presents.confirm, Modifier.testTag(delete.accessibilityIdentifier),
                     icon = delete.icon, subtitle = delete.subtitle?.let { localizedString(it) }, role = HLSettingsActionRow.Role.destructive,
-                ) { openURL.open(WebArea.settingsAdvanced, server) }
+                ) { showDeleteConfirmation = true }
             }
         }
     }
+    Sheet(showEditProfile, { showEditProfile = false }) { EditProfileSheet(container) }
+    Sheet(showResetDataConfirmation, { showResetDataConfirmation = false }) { ResetDataScreen(container) }
+    Sheet(showDeleteConfirmation, { showDeleteConfirmation = false }) { DeleteAccountScreen(container) }
     HlLogoutConfirmation(logoutConfirmation) { container.authStore.logout() }
 }
 
-// omitted: sheet, t_delete_account_a2e2, resetdata_navtitle, showDeleteConfirmation, showResetDataConfirmation, showEditProfile: these pages open in the browser until they are transferred
 // omitted: routesByValue, showsIrreversibleActions: for the sheet of the start page, which is not there yet
 // inlined: showSetupCardRow: SetupCardShowAgainRow
-// omitted: securityRow: the parts above, in the same order
-// inlined: accountCard, lifecycleCard, profileRow, signOutRow, resetDataRow, deleteAccountRow: the parts above, in the same order
-// omitted: HLSheetScaffold, DeleteAccountScreen, ResetDataScreen, EditProfileSheet: open in the browser until the settings package comes
+// inlined: accountCard, lifecycleCard, profileRow, securityRow, signOutRow, resetDataRow, deleteAccountRow: the parts above, in the same order
+// inlined: HLSheetScaffold, t_delete_account_a2e2, resetdata_navtitle, SettingsSecurityScreen: each sheet brings its frame along, and the security page is a route

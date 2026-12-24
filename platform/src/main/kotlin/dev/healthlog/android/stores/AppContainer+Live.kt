@@ -45,6 +45,8 @@ fun makeAppContainer(context: Context, bundle: Bundle): AppContainer {
         webAuthenticationDriver = browser,
         filesDirectory = SensitiveDataBackupExclusion.prepareDirectory(context),
         deviceProfile = DeviceProfile.current(),
+        whoopConnector = WhoopConnectService(browser),
+        lockByDefault = BiometricGate.isAvailable(context),
     ).also {
         it.connectLocalReminders(DoseReminders.of(context))
         val healthSync = HealthConnectSync.of(context)

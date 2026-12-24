@@ -67,7 +67,7 @@ class ExportService(private val api: APIClientProtocol) {
     }
 
     companion object {
-        private fun stamp(): String = LocalDate.ofInstant(HLClock.now(), java.time.ZoneOffset.UTC).toString()
+        private fun stamp(): String = HLClock.now().atZone(java.time.ZoneOffset.UTC).toLocalDate().toString()
 
         internal fun encryptedFilename(from: HTTPURLResponse): String = named(from) ?: "healthlog-backup-${stamp()}.hlx"
 

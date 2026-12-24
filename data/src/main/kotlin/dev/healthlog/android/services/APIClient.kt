@@ -227,6 +227,9 @@ class APIClient(
         var attemptedSharingReconcile = false
         val transport = if (request.failFast) authSession else session
         val gatesBulk = BulkUploadGate.covers(request.method, request.path)
+        val isWrite = request.method != HTTPMethod.get
+        // An attempt that went out and was never answered. Whatever the ones after it met, the server may have the write.
+        var mayHaveLanded: HLError? = null
         while (true) {
             attempt += 1
             try {
@@ -268,11 +271,16 @@ class APIClient(
                 return data to http
             } catch (urlError: URLError) {
                 val mapped = mapURLError(urlError, sending = request)
-                if (mapped.isRetriable && attempt <= maxRetries) {
+                if (isWrite && (mapped == HLError.Network(HLError.Underlying.Timeout) || mapped == HLError.Network(HLError.Underlying.ConnectionLost))) {
+                    mayHaveLanded = mapped
+                }
+                // Without a connection a write goes to the queue at once instead of waiting a minute for each attempt.
+                val waitsInTheQueue = isWrite && mapped == HLError.Offline
+                if (mapped.isRetriable && attempt <= maxRetries && !waitsInTheQueue) {
                     retryClock.sleep(backoffDelay(attempt))
                     continue
                 }
-                throw mapped
+                throw if (mapped.isRetriable) mayHaveLanded ?: mapped else mapped
             } catch (error: HLError) {
                 if (error.isRetriable && attempt <= maxRetries) {
                     retryClock.sleep(rateLimitOrBackoffDelay(error, attempt))

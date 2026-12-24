@@ -45,7 +45,7 @@ class QuietMotionTest(private val variant: CaptureVariant) : ScreenCapture(varia
                 begin()
                 // What starts to move may be composed for it.
                 record(3) {}
-                quiet("motion-quiet-$name", FRAMES, counter.during { move() })
+                quiet("motion-quiet-$name", FRAMES, counter.during(mainClock) { move() })
             }
         }, content = content)
     }
@@ -56,7 +56,7 @@ class QuietMotionTest(private val variant: CaptureVariant) : ScreenCapture(varia
         lateinit var runs: Map<String, Int>
         capture("motion-counter", before = {
             frameByFrame {
-                runs = counter.during {
+                runs = counter.during(mainClock) {
                     repeat(FRAMES) {
                         runOnUiThread { frame += 1 }
                         record(1) {}
@@ -64,7 +64,7 @@ class QuietMotionTest(private val variant: CaptureVariant) : ScreenCapture(varia
                 }
             }
         }) { Text("Bild $frame") }
-        assertTrue("$runs", runs.any { (name, count) -> name.startsWith("dev.healthlog.android.designsystem.Text") && count >= FRAMES - 1 })
+        assertTrue("$runs", runs.any { (name, count) -> name.startsWith("designsystem.Text") && count >= FRAMES - 1 })
     }
 
     // MARK: Sheet

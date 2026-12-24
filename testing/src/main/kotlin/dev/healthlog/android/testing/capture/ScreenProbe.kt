@@ -26,7 +26,7 @@ internal data class Touch(val what: String, val role: String, val effect: String
  * captures; `port/probes.py` judges it, so an exception needs a reason in one
  * list and not in the test.
  *
- * @param scroll composables that ran in at least half of the [frames] of one slow drag; null when nothing scrolls
+ * @param scroll the composables that ran in at least half of the [frames] of one slow drag, with the number of frames; null when nothing scrolls
  * @param stopped why the controls after the last of [touches] were not tried
  */
 @Serializable
@@ -55,6 +55,7 @@ internal class ScreenProber(
     fun run(name: String): ScreenProbe {
         // A test of a motion may have stopped the clock.
         compose.mainClock.autoAdvance = true
+        liftFinger()
         val scroll = scroll()
         val touches = mutableListOf<Touch>()
         var stopped: String? = null
@@ -65,7 +66,7 @@ internal class ScreenProber(
                 stopped = "the time for one screen is over"
                 break
             }
-            val again = runCatching { leaveSubpages(); showAgain() }.exceptionOrNull()
+            val again = runCatching { liftFinger(); leaveSubpages(); showAgain(); liftFinger() }.exceptionOrNull()
             if (again != null) {
                 stopped = "the screen did not come back: ${again.toString().lineSequence().first()}"
                 break
@@ -93,7 +94,7 @@ internal class ScreenProber(
         val action = node.config[SemanticsActions.OnClick].action ?: return Touch(control.name, control.role, "none")
         val before = Trace()
         val failures = mutableListOf<Throwable>()
-        val runs = counter.during {
+        val runs = counter.during(compose.mainClock) {
             runCatching {
                 compose.runOnUiThread { action() }
                 compose.waitForIdle()
@@ -125,6 +126,12 @@ internal class ScreenProber(
     private fun roots(merged: Boolean): List<SemanticsNode> =
         compose.onAllNodes(isRoot(), useUnmergedTree = !merged).fetchSemanticsNodes(atLeastOneRootRequired = false)
 
+    /** The capture may show a page under a finger that is still down. */
+    private fun liftFinger() {
+        compose.onAllNodes(isRoot())[0].performTouchInput { if (currentPosition() != null) cancel() }
+        compose.waitForIdle()
+    }
+
     /** What an earlier touch pushed or opened is still there when the stores of the test hold it. */
     private fun leaveSubpages() {
         val back = activity.onBackPressedDispatcher
@@ -142,7 +149,7 @@ internal class ScreenProber(
             it.config[SemanticsProperties.VerticalScrollAxisRange].maxValue() > 0f && it.size.height > 200 * density
         }
         if (index < 0) return null
-        val runs = counter.during {
+        val runs = counter.during(compose.mainClock) {
             pages[index].performTouchInput {
                 // In the margin of the page, beside the cards.
                 down(Offset(5.dp.toPx(), height * 0.7f))

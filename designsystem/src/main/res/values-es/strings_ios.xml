@@ -3783,6 +3783,7 @@
     <string name="integration_overview_brings_email">Recordatorios por correo</string>
     <string name="integration_overview_brings_garmin">Sueño, VFC, estrés, actividad</string>
     <string name="t_integration_overview_brings_google_healt_e9d3">Fitbit y Pixel Watch</string>
+    <string name="t_integration_overview_brings_health_conne_b3de">Health Connect, con la app de Android</string>
     <string name="t_integration_overview_brings_health_conne_cc59">Exportación de Health Connect desde WebDAV o Nextcloud</string>
     <string name="integration_overview_brings_nightscout">Glucosa continua</string>
     <string name="integration_overview_brings_ntfy">Un tema de ntfy</string>

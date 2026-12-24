@@ -3783,6 +3783,7 @@
     <string name="integration_overview_brings_email">이메일 알림</string>
     <string name="integration_overview_brings_garmin">수면, HRV, 스트레스, 활동</string>
     <string name="t_integration_overview_brings_google_healt_e9d3">Fitbit 및 Pixel Watch</string>
+    <string name="t_integration_overview_brings_health_conne_b3de">Android 앱을 통한 Health Connect</string>
     <string name="t_integration_overview_brings_health_conne_cc59">WebDAV 또는 Nextcloud의 Health Connect 내보내기</string>
     <string name="integration_overview_brings_nightscout">연속 혈당</string>
     <string name="integration_overview_brings_ntfy">ntfy 토픽</string>

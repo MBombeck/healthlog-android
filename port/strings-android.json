@@ -198,6 +198,13 @@
       "es": "Mantener",
       "ko": "유지",
       "nl": "Behouden"
+    },
+    "integration.overview.brings.health-connect-app": {
+      "en": "Health Connect, through the Android app",
+      "de": "Health Connect über die Android-App",
+      "es": "Health Connect, con la app de Android",
+      "ko": "Android 앱을 통한 Health Connect",
+      "nl": "Health Connect, via de Android-app"
     }
   },
   "kept": {

@@ -3783,6 +3783,7 @@
     <string name="integration_overview_brings_email">Herinneringen per e-mail</string>
     <string name="integration_overview_brings_garmin">Slaap, HRV, stress, activiteit</string>
     <string name="t_integration_overview_brings_google_healt_e9d3">Fitbit en Pixel Watch</string>
+    <string name="t_integration_overview_brings_health_conne_b3de">Health Connect, via de Android-app</string>
     <string name="t_integration_overview_brings_health_conne_cc59">Health Connect-export uit WebDAV of Nextcloud</string>
     <string name="integration_overview_brings_nightscout">Continue glucose</string>
     <string name="integration_overview_brings_ntfy">Een ntfy-onderwerp</string>

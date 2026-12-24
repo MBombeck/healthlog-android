@@ -1,6 +1,7 @@
 package dev.healthlog.android.stores
 
 import dev.healthlog.android.Answer
+import dev.healthlog.android.models.ModuleKey
 import dev.healthlog.android.models.documents.DocumentBulkAction
 import dev.healthlog.android.models.documents.DocumentImportOutcome
 import dev.healthlog.android.models.documents.DocumentKind
@@ -46,6 +47,9 @@ class DocumentsStoreRaceTests : StoreTest() {
 
     private val alpha = usage(bytes = 10, episode = "Alpha")
     private val beta = usage(bytes = 99, episode = "Beta")
+    private val switchedOff = Answer(
+        403, """{"data":null,"error":"off","meta":{"errorCode":"module.disabled","module":"${ModuleKey.inboundDocuments.wireKey}"}}""",
+    )
     private var usageCalls = 0
 
     private fun usage(bytes: Int, episode: String) = Answer.data(
@@ -177,7 +181,7 @@ class DocumentsStoreRaceTests : StoreTest() {
     @Test
     fun `an upload that is refused says so, and so does a file nobody could read`() = onMain {
         val store = store()
-        answers { if (it.method == "POST") Answer.refusal(403, "module.disabled") else page() }
+        answers { if (it.method == "POST") switchedOff else page() }
         store.load()
         val outcome = store.upload(DocumentUploadDraft("abc".encodeUtf8(), filename = "f.pdf", mimeType = "application/pdf"))
         assertEquals(DocumentOperationError.ModuleDisabled, outcome.failure)
@@ -219,7 +223,7 @@ class DocumentsStoreRaceTests : StoreTest() {
             usage = { call ->
                 if (call == 2) {
                     gate.hold()
-                    Answer.refusal(403, "module.disabled")
+                    switchedOff
                 } else {
                     alpha
                 }
@@ -231,7 +235,7 @@ class DocumentsStoreRaceTests : StoreTest() {
         assertFalse(store.isDisabled)
         assertEquals(listOf("d-b"), store.documents.map { it.id })
 
-        answers(usage = { Answer.refusal(403, "module.disabled") }) { Answer.refusal(403, "module.disabled") }
+        answers(usage = { switchedOff }) { switchedOff }
         store.toggleSelection("d-b")
         store.applyFilter(DocumentListFilter(q = "still-here", year = 2026))
         assertTrue(store.isDisabled)

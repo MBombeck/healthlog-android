@@ -1,6 +1,5 @@
 package dev.healthlog.android.repositories
 
-import dev.healthlog.android.medicalsources.ids
 import dev.healthlog.android.models.APIRefusalDetail
 import dev.healthlog.android.models.SavedReportProfile
 import dev.healthlog.android.services.APIClientProtocol

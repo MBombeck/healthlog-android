@@ -3,7 +3,6 @@ package dev.healthlog.android.stores
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
-import dev.healthlog.android.medicalsources.ids
 import dev.healthlog.android.models.HealthRecordExportError
 import dev.healthlog.android.models.ReportFormat
 import dev.healthlog.android.models.ReportSelection

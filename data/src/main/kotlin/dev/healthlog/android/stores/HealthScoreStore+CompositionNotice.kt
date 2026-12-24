@@ -16,8 +16,7 @@ suspend fun AnalyticsRepository.dismissScoreNotice(itemKey: String) {
 @Serializable
 private data class ScoreNoticeDismissBody(val itemKey: String)
 
-internal fun HealthScore.withCompositionNoticeDismissed(): HealthScore =
-    if (compositionNotice == null) this else copy(compositionNotice = compositionNotice.copy(dismissed = true))
+internal fun HealthScore.withCompositionNoticeDismissed(): HealthScore = copy(compositionNotice = compositionNotice?.copy(dismissed = true))
 
 /** The note goes only when the server has stored it. */
 suspend fun HealthScoreStore.dismissCompositionNotice(): Boolean {

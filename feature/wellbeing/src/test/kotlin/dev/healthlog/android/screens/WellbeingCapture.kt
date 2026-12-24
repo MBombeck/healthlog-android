@@ -11,6 +11,7 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import dev.healthlog.android.testing.capture.CaptureVariant
 import dev.healthlog.android.testing.capture.ScreenCapture
+import dev.healthlog.android.testing.capture.settle
 import org.junit.After
 
 /** A capture with a [WellbeingWorld] behind it. */
@@ -45,6 +46,7 @@ internal fun ComposeContentTestRule.waitForText(text: String) = waitFor { onAllN
 
 internal fun ComposeContentTestRule.tap(tag: String) {
     waitForTag(tag)
+    settle()
     onNodeWithTag(tag).performScrollTo().performClick()
     waitForIdle()
 }

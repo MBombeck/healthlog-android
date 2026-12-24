@@ -20,6 +20,7 @@ import dev.healthlog.android.screens.waitForTag
 import dev.healthlog.android.screens.waitForText
 import dev.healthlog.android.stores.WellbeingRoute
 import dev.healthlog.android.testing.capture.CaptureVariant
+import dev.healthlog.android.testing.capture.settle
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.Task
 import dev.healthlog.android.util.localized
@@ -83,6 +84,8 @@ class CycleScreenCapture(variant: CaptureVariant) : WellbeingCapture(variant) {
     @Test
     fun offline() = page("16-cycle-offline") { world ->
         val store = world.container.cycleStore
+        // What was read is stored first.
+        settle()
         world.mode = WellbeingWorld.Mode.broken
         // Months nobody read before, so no stored answer stands in.
         val spring = CycleCalendarWindow.covering(month = Instant.parse("2026-03-10T12:00:00Z"), timeZone = HLClock.zone())

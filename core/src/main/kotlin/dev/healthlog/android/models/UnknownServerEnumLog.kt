@@ -7,7 +7,7 @@ import java.util.concurrent.ConcurrentHashMap
  * Logs each server value this app does not know once per process. The value is
  * the name of an enum case, never a reading or a note.
  */
-internal object UnknownServerEnumLog {
+object UnknownServerEnumLog {
     private val seen = ConcurrentHashMap.newKeySet<String>()
 
     fun noteFirstSighting(of: String, vocabulary: String, consequence: String) {

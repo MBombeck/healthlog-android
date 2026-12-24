@@ -9,6 +9,7 @@ import dev.healthlog.android.models.documents.DocumentBulkAction
 import dev.healthlog.android.models.documents.DocumentBulkRequest
 import dev.healthlog.android.models.documents.DocumentBulkResponse
 import dev.healthlog.android.models.documents.DocumentKind
+import dev.healthlog.android.models.documents.DocumentPatch
 import dev.healthlog.android.models.documents.DocumentTextExtractRequest
 import dev.healthlog.android.models.documents.DocumentUploadDraft
 import dev.healthlog.android.models.documents.DocumentUploadDuplicate

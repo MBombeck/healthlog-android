@@ -121,7 +121,7 @@ object EndpointFailureDiagnostics {
             "class=${failureClass.rawValue} elapsedMs=$elapsedMs"
 
     /** Null for what must not produce a line. */
-    internal fun classify(error: Throwable): EndpointFailureClass? = when (error) {
+    fun classify(error: Throwable): EndpointFailureClass? = when (error) {
         is CancellationException -> null
         is APIRefusalDetail -> EndpointFailureClass.status
         is HLError.Canceled -> null

@@ -86,10 +86,12 @@ private object JdkFormats : LocaleFormats {
         val format = NumberFormat.getNumberInstance(locale) as DecimalFormat
         val point = format.decimalFormatSymbols.decimalSeparator
         val parts = format.decimalFormatSymbols.groupingSeparator
-        val whole = text.substringBefore(point).split(parts)
+        // The Swiss apostrophe, as it is typed.
+        val typed = if (parts == '\u2019') text.replace('\'', parts) else text
+        val whole = typed.substringBefore(point).split(parts)
         if (whole.size > 1 && (whole.first().trimStart('-').length !in 1..3 || whole.drop(1).any { it.length != 3 })) return null
         val position = ParsePosition(0)
-        return format.parse(text, position)?.toDouble()?.takeIf { position.index == text.length }
+        return format.parse(typed, position)?.toDouble()?.takeIf { position.index == typed.length }
     }
 
     override fun list(items: List<String>, locale: Locale): String = items.joinToString(", ")

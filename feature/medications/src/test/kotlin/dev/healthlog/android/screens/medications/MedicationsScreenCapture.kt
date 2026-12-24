@@ -66,6 +66,16 @@ class MedicationsScreenCapture(variant: CaptureVariant) : ScreenCapture(variant)
         onNodeWithTag("medications.archived.restore.old").performScrollTo()
     }
 
+    /** An ended course stands among the inactive ones and opens, a paused one is restored. */
+    @Test
+    fun listCourses() = screen("25a-meds-courses", MedicationsWorld.Mode.courses) { world ->
+        waitFor { world.container.medicationsStore.hasLoadedMedications && !world.container.medicationsStore.isLoading }
+        waitForTag("medications.appleHealth.scheduleHint.mir")
+        onAllNodes(hasText(localized("medications.section.list.expand"))).onFirst().performScrollTo().performClick()
+        waitForTag("medications.archived.restore.old")
+        onNodeWithTag("medications.archived.open.end").performScrollTo()
+    }
+
     @Test
     fun listMenu() = list("25a-meds-menu") {
         onNodeWithTag("medications.card.lis").performTouchInput { longClick(topCenter) }

@@ -6,6 +6,7 @@ import dev.healthlog.android.models.Medication
 import dev.healthlog.android.models.MedicationIntake
 import dev.healthlog.android.models.MedicationWindowStatus
 import dev.healthlog.android.models.TimeOfDay
+import dev.healthlog.android.models.countsAsActive
 import dev.healthlog.android.models.offersIntakeActions
 import dev.healthlog.android.services.MedicationServerResolvedSlots
 import dev.healthlog.android.util.Calendar
@@ -51,7 +52,7 @@ data class MedicationQuickIntakeOptions(
                 .sortedBy { it.scheduledAt }
                 .mapNotNull { intake ->
                     val medication = medications.firstOrNull { it.id == intake.medicationId } ?: return@mapNotNull null
-                    if (!medication.active || !medication.offersIntakeActions) return@mapNotNull null
+                    if (!medication.countsAsActive || !medication.offersIntakeActions) return@mapNotNull null
                     IntakeOption(intake, medication)
                 }
             val serverState = MedicationServerResolvedSlots.isAvailable()
@@ -65,7 +66,7 @@ data class MedicationQuickIntakeOptions(
             val dueMedicationIDs = due.map { it.medication.id }.toSet()
             val collator = Collator.getInstance().apply { strength = Collator.SECONDARY }
             val asNeeded = medications
-                .filter { it.active && it.asNeeded && it.offersIntakeActions && it.id !in dueMedicationIDs }
+                .filter { it.countsAsActive && it.asNeeded && it.offersIntakeActions && it.id !in dueMedicationIDs }
                 .sortedWith { a, b -> collator.compare(a.name, b.name) }
             return MedicationQuickIntakeOptions(due = due, asNeeded = asNeeded, later = later)
         }

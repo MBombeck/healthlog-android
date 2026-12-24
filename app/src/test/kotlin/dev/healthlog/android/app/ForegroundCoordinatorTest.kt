@@ -8,6 +8,7 @@ import dev.healthlog.android.repositories.OutboxStore
 import dev.healthlog.android.repositories.PlainOutboxPayloads
 import dev.healthlog.android.services.InMemoryKeychain
 import dev.healthlog.android.services.KeychainKey
+import dev.healthlog.android.services.NetworkPath
 import dev.healthlog.android.stores.AppContainer
 import dev.healthlog.android.stores.doseStateAsOfLabel
 import dev.healthlog.android.stores.isDoseStateUnconfirmed
@@ -106,7 +107,7 @@ class ForegroundCoordinatorTest {
                 ),
             )
             val container = AppContainer(
-                environment = AppEnvironment.resolve(keychain), keychain = keychain, defaults = InMemoryUserDefaults(), networkPathMonitor = { it(true) },
+                environment = AppEnvironment.resolve(keychain), keychain = keychain, defaults = InMemoryUserDefaults(), networkPathMonitor = { it(NetworkPath(true)) },
                 openOutboxStore = { OutboxStore.makeInMemory(context, PlainOutboxPayloads()) }, openCache = { SWRCache.makeInMemory(context) },
                 webAuthenticationDriver = null,
             )

@@ -3,7 +3,6 @@ package dev.healthlog.android.services.personalrecords
 import dev.healthlog.android.models.MetricKind
 import dev.healthlog.android.models.PersonalRecordDTO
 import dev.healthlog.android.models.SeriesPoint
-import dev.healthlog.android.models.derive
 import dev.healthlog.android.util.Calendar
 import dev.healthlog.android.util.HLNumberFormat
 import dev.healthlog.android.util.localized

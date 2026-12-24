@@ -6,7 +6,6 @@ import dev.healthlog.android.models.ReportFormat
 import dev.healthlog.android.models.ReportSelection
 import dev.healthlog.android.util.HLError
 import dev.healthlog.android.util.encodeJSON
-import dev.healthlog.android.util.value
 
 /** The report as a PDF, made by the server. */
 class DoctorReportService(private val api: APIClientProtocol) {

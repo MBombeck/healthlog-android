@@ -269,7 +269,7 @@ class CoachServerService(internal val api: APIClientProtocol) {
         fun parseSSE(data: ByteArray): Reply {
             val acc = FrameAccumulator()
             val reassembler = SSEEventReassembler(isComplete = { frame(fromEventPayload = it) != null })
-            for (line in data.decodeToString().split('\n')) reassembler.feed(line)?.let(::frame)?.let(acc::ingest)
+            for (line in data.decodeToString().lineSequence()) reassembler.feed(line)?.let(::frame)?.let(acc::ingest)
             reassembler.flush()?.let(::frame)?.let(acc::ingest)
             return acc.finalize()
         }

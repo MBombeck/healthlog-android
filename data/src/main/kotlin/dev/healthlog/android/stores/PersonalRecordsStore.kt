@@ -9,8 +9,6 @@ import dev.healthlog.android.models.PersonalRecord
 import dev.healthlog.android.models.PersonalRecordDTO
 import dev.healthlog.android.models.TimeBucket
 import dev.healthlog.android.repositories.PersonalRecordsRepository
-import dev.healthlog.android.repositories.series
-import dev.healthlog.android.services.classify
 import dev.healthlog.android.util.Calendar
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.HLError
@@ -173,7 +171,5 @@ data class PersonalRecordsSparklineSnapshot(val values: List<Double>, val peakIn
 interface PersonalRecordsSparklineProvider {
     suspend fun sparkline(`for`: MetricKind, endingAt: Instant): PersonalRecordsSparklineSnapshot
 }
-
-
 
 // omitted: previousValuesByType: iOS 1.7.3 has previousValuesByRecord in its place

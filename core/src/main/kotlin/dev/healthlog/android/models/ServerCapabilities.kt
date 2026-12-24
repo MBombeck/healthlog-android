@@ -100,8 +100,8 @@ data class ServerCapabilities(
         val groupDescriptors: List<Group> = emptyList(),
         val leaves: List<String> = emptyList(),
     ) {
-        val groups: List<String>
-            get() = groupDescriptors.map { it.id }
+        /** The ids alone. */
+        val groups: List<String> = groupDescriptors.map { it.id }
 
         val leafVocabulary: Set<String>
             get() = leaves.toSet()

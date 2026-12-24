@@ -4,7 +4,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import dev.healthlog.android.cache.CacheKey
-import dev.healthlog.android.cache.Cached
 import dev.healthlog.android.cache.SWRCoordinator
 import dev.healthlog.android.cache.SWRState
 import dev.healthlog.android.models.HealthScore
@@ -13,6 +12,7 @@ import dev.healthlog.android.repositories.AnalyticsRepository
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.HLError
 import dev.healthlog.android.util.LoadFreshness
+import dev.healthlog.android.util.StoreEffectDiagnostics
 import dev.healthlog.android.util.Task
 import dev.healthlog.android.util.tryOrNull
 import java.time.Instant
@@ -103,6 +103,7 @@ class HealthScoreStore(internal val repo: AnalyticsRepository, internal val swr:
         } catch (failure: Exception) {
             error = failure.asHLError()
         } finally {
+            if (isLoading && swr != null) StoreEffectDiagnostics.recordRefusal(StoreEffectDiagnostics.Refusal.loadInterrupted, StoreEffectDiagnostics.Store.healthScore)
             isLoading = false
         }
     }

@@ -11,7 +11,6 @@ import dev.healthlog.android.models.CoachAboutMeWrite
 import dev.healthlog.android.services.APIClientProtocol
 import dev.healthlog.android.services.APIRequest
 import dev.healthlog.android.services.IdempotencyKey
-import dev.healthlog.android.stores.update
 import dev.healthlog.android.util.HLError
 import dev.healthlog.android.util.encodeJSON
 import kotlinx.serialization.json.JsonObject

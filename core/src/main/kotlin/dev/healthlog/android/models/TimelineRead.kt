@@ -7,7 +7,6 @@ import dev.healthlog.android.util.RawRepresentable
 import dev.healthlog.android.util.decodeRaw
 import dev.healthlog.android.util.fromRawValue
 import dev.healthlog.android.util.tryDecode
-import kotlinx.coroutines.isActive
 import kotlinx.serialization.Serializable
 
 /** `GET /api/timeline`: the lanes of a life with its record, and beside them values, labs and symptoms as lines. */

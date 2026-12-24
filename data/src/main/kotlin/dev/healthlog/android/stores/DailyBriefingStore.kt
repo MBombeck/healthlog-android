@@ -4,7 +4,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import dev.healthlog.android.cache.CacheKey
-import dev.healthlog.android.cache.Cached
 import dev.healthlog.android.cache.MedicationDayKey
 import dev.healthlog.android.cache.SWRCoordinator
 import dev.healthlog.android.cache.SWRState
@@ -16,11 +15,11 @@ import dev.healthlog.android.models.DashboardBriefingRenderPolicy
 import dev.healthlog.android.models.DashboardSnapshotBriefing
 import dev.healthlog.android.models.Recommendation
 import dev.healthlog.android.repositories.InsightsRepository
-import dev.healthlog.android.repositories.asOf
 import dev.healthlog.android.repositories.generateBriefing
 import dev.healthlog.android.repositories.readBriefing
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.HLError
+import dev.healthlog.android.util.StoreEffectDiagnostics
 import dev.healthlog.android.util.Task
 import dev.healthlog.android.util.timeIntervalSince
 import dev.healthlog.android.util.trimmingWhitespacesAndNewlines
@@ -103,6 +102,7 @@ class DailyBriefingStore(private val repo: InsightsRepository, private val swr: 
                 isLoading = true
                 error = null
                 readOnce()
+                isLoading = false
                 return followUpIfRevalidating()
             }
             var servedUnsettledCache = false
@@ -139,6 +139,7 @@ class DailyBriefingStore(private val repo: InsightsRepository, private val swr: 
             if (servedUnsettledCache && !force) readOnce()
             followUpIfRevalidating()
         } finally {
+            if (isLoading) StoreEffectDiagnostics.recordRefusal(StoreEffectDiagnostics.Refusal.loadInterrupted, StoreEffectDiagnostics.Store.dailyBriefing)
             isLoading = false
         }
     }

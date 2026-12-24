@@ -13,6 +13,7 @@ import dev.healthlog.android.util.UserDefaults
 import dev.healthlog.android.util.decodeJSON
 import dev.healthlog.android.util.encodeJSON
 import dev.healthlog.android.util.tryOrNull
+import kotlinx.coroutines.CancellationException
 import kotlinx.serialization.Serializable
 
 /**
@@ -131,8 +132,10 @@ class DismissedHintsStore(
                 val restore = snapshot.restore
                 val answer = try {
                     transport.change(dismiss = dismiss, restore = restore)
-                } catch (error: HLError) {
-                    if (!isRefusedForGood(error)) return
+                } catch (cancellation: CancellationException) {
+                    throw cancellation
+                } catch (error: Exception) {
+                    if (error !is HLError || !isRefusedForGood(error)) return
                     null
                 }
                 if (account != userID() || account != loadedFor) return

@@ -1,6 +1,5 @@
 package dev.healthlog.android.models
 
-import dev.healthlog.android.medicalsources.ids
 import dev.healthlog.android.util.fromRawValue
 
 fun DashboardWidgetLayout.settingSelectedScoreRings(ids: List<ScoreRingID>): DashboardWidgetLayout =

@@ -7,7 +7,6 @@ import dev.healthlog.android.models.ShareLinkListResponse
 import dev.healthlog.android.services.APIClientProtocol
 import dev.healthlog.android.services.APIRequest
 import dev.healthlog.android.services.HLLog
-import dev.healthlog.android.stores.create
 import dev.healthlog.android.util.HLError
 import dev.healthlog.android.util.localized
 

@@ -29,7 +29,7 @@ data class Font(
     val style: TextStyle? = null,
     val weight: Weight = Weight.regular,
     val design: Design = Design.standard,
-    /** Digits of equal width. */
+    /** Digits of equal width. The files of the fonts leave everything between them as it is, see port/fonts/build.py. */
     val fixedDigits: Boolean = false,
 ) {
     /** Size, line distance and weight, as iOS sets them at "Large". */
@@ -135,8 +135,8 @@ private object Tracking {
     )
     private val rounded = listOf(11 to 0.0800f, 13 to 0.0683f, 15 to 0.0585f, 17 to 0.0512f, 19 to 0.0483f)
     private val roundedDisplay = listOf(20 to 0.0587f, 22 to 0.0562f, 28 to 0.0533f, 34 to 0.0519f, 44 to 0.0489f)
-    private val roundedFixed = listOf(11 to 0.0229f, 13 to 0.0112f, 15 to 0.0014f, 17 to -0.0059f, 19 to -0.0088f)
-    private val roundedFixedDisplay = listOf(20 to 0.0026f, 22 to 0.0002f, 28 to -0.0027f, 34 to -0.0042f, 44 to -0.0071f)
+    private val roundedFixed = listOf(11 to 0.0289f, 13 to 0.0172f, 15 to 0.0074f, 17 to 0.0001f, 19 to -0.0028f)
+    private val roundedFixedDisplay = listOf(20 to 0.0087f, 22 to 0.0062f, 28 to 0.0033f, 34 to 0.0019f, 44 to -0.0011f)
 
     fun of(design: Font.Design, weight: Font.Weight, size: Float, fixedDigits: Boolean): Float = when (design) {
         Font.Design.standard -> at(size, (if (size < DISPLAY_SIZE) text else display).getValue(weight))

@@ -11,7 +11,8 @@ struct Catalogue: Decodable {
     let strings: [String: Entry]
 }
 
-struct Row: Encodable { let size: Int, weight: String, text: String, width: Double }
+/// `digits`: set with `.monospacedDigit()`.
+struct Row: Encodable { let size: Int, weight: String, text: String, width: Double, digits: Bool? }
 
 let catalogue = try! JSONDecoder().decode(Catalogue.self, from: Data(contentsOf: URL(fileURLWithPath: CommandLine.arguments[1])))
 var texts: [String] = []
@@ -25,13 +26,20 @@ for entry in catalogue.strings.values {
 let shown = ["Lisinopril 10 mg", "Last intake", "30-day compliance", "today, 8:05 AM", "Take", "Skip", "Insights", "Einnahme dokumentieren"]
 texts = shown + texts.sorted().enumerated().filter { $0.offset % 97 == 0 }.map(\.element)
 let weights: [(String, NSFont.Weight)] = [("regular", .regular), ("medium", .medium), ("semibold", .semibold), ("bold", .bold)]
-let rows = [10, 11, 12, 13, 14, 15, 16, 17].flatMap { size in
+func width(_ text: String, _ font: NSFont) -> Double {
+    let line = CTLineCreateWithAttributedString(NSAttributedString(string: text, attributes: [.font: font]))
+    return (CTLineGetTypographicBounds(line, nil, nil, nil) * 100).rounded() / 100
+}
+var rows = [10, 11, 12, 13, 14, 15, 16, 17].flatMap { size in
     weights.flatMap { name, weight in
-        texts.map { text in
-            let font = NSFont.systemFont(ofSize: CGFloat(size), weight: weight)
-            let line = CTLineCreateWithAttributedString(NSAttributedString(string: text, attributes: [.font: font]))
-            return Row(size: size, weight: name, text: text, width: (CTLineGetTypographicBounds(line, nil, nil, nil) * 100).rounded() / 100)
-        }
+        texts.map { Row(size: size, weight: name, text: $0, width: width($0, .systemFont(ofSize: CGFloat(size), weight: weight)), digits: nil) }
+    }
+}
+// Values of rows: only their digits have one width, a hyphen, a point and a letter keep theirs.
+let values = ["Self-hosted", "Apache-2.0", "2026-12-19T09:00:00Z", "2026-12-19", "1.51.0", "d06ce36", "128/82 mmHg", "09:41", "72.4 kg", "-1,250", "100 %"]
+rows += [13, 15, 17].flatMap { size in
+    weights.flatMap { name, weight in
+        values.map { Row(size: size, weight: name, text: $0, width: width($0, .monospacedDigitSystemFont(ofSize: CGFloat(size), weight: weight)), digits: true) }
     }
 }
 let encoder = JSONEncoder()

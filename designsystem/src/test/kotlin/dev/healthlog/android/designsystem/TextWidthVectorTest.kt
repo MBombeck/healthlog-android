@@ -23,7 +23,7 @@ import org.junit.Test
  * One word alone may differ more, its letters are others.
  */
 class TextWidthVectorTest(private val variant: CaptureVariant) : ScreenCapture(variant) {
-    private class Row(val size: Int, val weight: Font.Weight, val text: String, val expected: Double) {
+    private class Row(val size: Int, val weight: Font.Weight, val text: String, val expected: Double, val digits: Boolean) {
         var width = 0.0
     }
 
@@ -33,18 +33,20 @@ class TextWidthVectorTest(private val variant: CaptureVariant) : ScreenCapture(v
         val rows = Json.parseToJsonElement(File(System.getProperty("healthlog.vectors"), "texts.json").readText()).jsonArray.map {
             val row: JsonObject = it.jsonObject
             fun value(key: String) = row.getValue(key).jsonPrimitive
-            Row(value("size").int, Font.Weight.valueOf(value("weight").content), value("text").content, value("width").double)
+            Row(value("size").int, Font.Weight.valueOf(value("weight").content), value("text").content, value("width").double, digits = "digits" in row)
         }
         capture("harness-text-widths") {
             val measurer = rememberTextMeasurer(cacheSize = 0)
             for (row in rows) {
-                row.width = measurer.measure(row.text, Font.system(row.size.dp, row.weight).textStyle(), maxLines = 1).multiParagraph.maxIntrinsicWidth / 3.0
+                val font = Font.system(row.size.dp, row.weight).let { if (row.digits) it.monospacedDigit() else it }
+                row.width = measurer.measure(row.text, font.textStyle(), maxLines = 1).multiParagraph.maxIntrinsicWidth / 3.0
             }
             Text("${rows.size} texts")
         }
-        val off = rows.groupBy { it.size to it.weight }.mapNotNull { (font, texts) ->
+        val off = rows.groupBy { Triple(it.size, it.weight, it.digits) }.mapNotNull { (font, texts) ->
             val share = texts.sumOf { it.width } / texts.sumOf { it.expected } - 1
-            "$font: ${"%.2f".format(share * 100)} %".takeIf { abs(share) > 0.01 }
+            // Eleven values with equal digits are fewer letters to even out.
+            "$font: ${"%.2f".format(share * 100)} %".takeIf { abs(share) > if (font.third) 0.015 else 0.01 }
         }
         assertEquals(off.joinToString("\n"), emptyList<String>(), off)
         val single = rows.filter { abs(it.width / it.expected - 1) > 0.05 && abs(it.width - it.expected) > 1.0 }

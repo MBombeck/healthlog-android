@@ -1,0 +1,675 @@
+{
+ "CoachAboutMeDTO": [
+  {
+   "aboutMe": "Runner",
+   "conditions": null,
+   "allergies": "Pollen",
+   "pendingQuestions": [
+    "Do you smoke?",
+    "How well do you sleep?"
+   ],
+   "updatedAt": "2026-12-20T08:00:00.123Z",
+   "maxChars": 4000,
+   "fieldMaxChars": 500
+  },
+  {
+   "pendingQuestions": [],
+   "maxChars": 4000,
+   "fieldMaxChars": 500
+  },
+  {
+   "aboutMe": "x"
+  }
+ ],
+ "CoachAboutMeAdoptResult": [
+  {
+   "adopted": true,
+   "field": "conditions"
+  },
+  {
+   "adopted": false,
+   "reason": "duplicate"
+  }
+ ],
+ "CoachAboutMeQuestionsResult": [
+  {
+   "questions": [
+    "How well do you sleep?"
+   ]
+  },
+  {}
+ ],
+ "CoachConversationSummaryDTO": [
+  {
+   "id": "conversation-1",
+   "title": "Sleep",
+   "createdAt": "2026-12-20T08:00:00.000Z",
+   "updatedAt": "2026-12-21T08:00:00.000Z",
+   "messageCount": 3
+  },
+  {
+   "id": "c2"
+  },
+  {
+   "title": "no id"
+  }
+ ],
+ "CoachConversationsPageDTO": [
+  {
+   "conversations": [
+    {
+     "id": "conversation-1",
+     "title": "Sleep",
+     "createdAt": "2026-12-20T08:00:00.000Z",
+     "updatedAt": "2026-12-21T08:00:00.000Z",
+     "messageCount": 3
+    },
+    {
+     "id": "c2"
+    }
+   ],
+   "nextCursor": "cursor-1"
+  },
+  {},
+  {
+   "conversations": [
+    {
+     "title": "no id"
+    }
+   ]
+  }
+ ],
+ "CoachConversationMessageDTO": [
+  {
+   "id": "m1",
+   "role": "user",
+   "content": "How did I sleep?",
+   "createdAt": "2026-12-20T08:00:00.000Z"
+  },
+  {
+   "id": "m2",
+   "role": "assistant",
+   "content": "Seven hours."
+  },
+  {
+   "id": "m3",
+   "role": "later",
+   "content": "Later word"
+  },
+  {
+   "id": "m4",
+   "role": "assistant",
+   "content": "  \n"
+  }
+ ],
+ "CoachConversationDetailDTO": [
+  {
+   "id": "conversation-1",
+   "title": "Sleep",
+   "createdAt": "2026-12-20T08:00:00.000Z",
+   "updatedAt": "2026-12-21T08:00:00.000Z",
+   "messageCount": 3,
+   "messages": [
+    {
+     "id": "m1",
+     "role": "user",
+     "content": "How did I sleep?",
+     "createdAt": "2026-12-20T08:00:00.000Z"
+    },
+    {
+     "id": "m2",
+     "role": "assistant",
+     "content": "Seven hours."
+    },
+    {
+     "id": "m3",
+     "role": "later",
+     "content": "Later word"
+    },
+    {
+     "id": "m4",
+     "role": "assistant",
+     "content": "  \n"
+    }
+   ],
+   "summary": "About sleep"
+  },
+  {
+   "id": "c2",
+   "messages": []
+  },
+  {
+   "messages": []
+  }
+ ],
+ "CoachFactDTO": [
+  {
+   "id": "fact-1",
+   "category": "habit",
+   "text": "Runs twice a week",
+   "confidence": 0.8,
+   "createdAt": "2026-12-01T08:00:00.000Z"
+  },
+  {
+   "id": "fact-2",
+   "text": "No category"
+  },
+  {
+   "id": "fact-3"
+  }
+ ],
+ "CoachFactsListResponse": [
+  {
+   "facts": [
+    {
+     "id": "fact-1",
+     "category": "habit",
+     "text": "Runs"
+    }
+   ]
+  },
+  {}
+ ],
+ "CoachFactDeleteResponse": [
+  {
+   "deleted": true
+  },
+  {}
+ ],
+ "CoachFactsClearResponse": [
+  {
+   "cleared": 3
+  },
+  {}
+ ],
+ "CorrelationDiscoveryResponse": [
+  {
+   "discovered": [
+    {
+     "behaviour": "STEPS",
+     "outcome": "SLEEP_DURATION",
+     "n": 60,
+     "r": 0.34,
+     "pValue": 0.004,
+     "qValue": 0.03,
+     "interpretation": "More steps, longer sleep.",
+     "lagDays": 1,
+     "tier": "strong",
+     "shrunkR": 0.31,
+     "nEff": 48.5,
+     "behaviourLabel": "Steps",
+     "outcomeLabel": "Sleep",
+     "patternId": "pattern-1",
+     "canonicalKey": "STEPS>SLEEP_DURATION@1",
+     "dismissed": false
+    },
+    {
+     "behaviour": "ALCOHOL",
+     "outcome": "HRV",
+     "n": 31,
+     "r": -0.52,
+     "pValue": 0.001,
+     "qValue": 0.01,
+     "interpretation": "",
+     "lagDays": 0,
+     "dismissed": true
+    }
+   ],
+   "pairsTested": 120,
+   "fdrQ": 0.05,
+   "minPairs": 21
+  },
+  {
+   "discovered": [],
+   "pairsTested": 0,
+   "fdrQ": 0.05,
+   "minPairs": 21
+  },
+  {
+   "discovered": [
+    {
+     "behaviour": "X"
+    }
+   ],
+   "pairsTested": 1,
+   "fdrQ": 0.05,
+   "minPairs": 21
+  }
+ ],
+ "CorrelationPatternsResponse": [
+  {
+   "patterns": [
+    {
+     "id": "pattern-1",
+     "canonicalKey": "STEPS>SLEEP_DURATION@1",
+     "family": "behaviour",
+     "factorKey": "STEPS",
+     "outcomeKey": "SLEEP_DURATION",
+     "lagDays": 1,
+     "sampleSize": 60,
+     "effectSize": 0.34,
+     "pValue": 0.004,
+     "qValue": 0.03,
+     "evidenceHash": "abc",
+     "lastComputedAt": "2026-12-22T03:00:00.000Z",
+     "dismissedAt": null
+    },
+    {
+     "id": "p2",
+     "canonicalKey": "STEPS>SLEEP_DURATION@1",
+     "family": "later",
+     "factorKey": "STEPS",
+     "outcomeKey": "SLEEP_DURATION",
+     "lagDays": 1,
+     "sampleSize": 60,
+     "effectSize": 0.34,
+     "pValue": 0.004,
+     "qValue": 0.03,
+     "evidenceHash": "abc",
+     "lastComputedAt": "2026-12-22T03:00:00.000Z",
+     "dismissedAt": "2026-12-22T08:00:00.000Z"
+    }
+   ]
+  },
+  {
+   "patterns": []
+  }
+ ],
+ "CorrelationPatternDismissal": [
+  {
+   "id": "pattern-1",
+   "canonicalKey": "k",
+   "dismissed": true,
+   "dismissedAt": "2026-12-23T08:00:00.000Z",
+   "evidenceHash": "abc"
+  }
+ ],
+ "EcgListDTO": [
+  {
+   "recordings": [
+    {
+     "id": "ecg-1",
+     "recordedAt": "2026-12-20T07:12:33.000Z",
+     "durationSeconds": 30,
+     "samplingFrequency": 512.4,
+     "sampleCount": 15360,
+     "averageHeartRate": 61,
+     "lead": "appleWatchSimilarToLeadI",
+     "classification": "sinusRhythm",
+     "source": "APPLE_HEALTH",
+     "hasWaveform": true
+    },
+    {
+     "id": "ecg-2",
+     "recordedAt": "2026-12-10T07:12:33Z",
+     "sampleCount": 0,
+     "classification": "laterWord",
+     "hasWaveform": false
+    }
+   ],
+   "hasRecordings": true
+  },
+  {
+   "recordings": [],
+   "hasRecordings": false
+  }
+ ],
+ "EcgRecordingDTO": [
+  {
+   "id": "ecg-1",
+   "recordedAt": "2026-12-20T07:12:33.000Z",
+   "durationSeconds": 30,
+   "samplingFrequency": 512.4,
+   "sampleCount": 15360,
+   "averageHeartRate": 61,
+   "lead": "appleWatchSimilarToLeadI",
+   "classification": "sinusRhythm",
+   "source": "APPLE_HEALTH",
+   "hasWaveform": true
+  },
+  {
+   "id": "ecg-1",
+   "recordedAt": "2026-12-20T07:12:33.000Z",
+   "durationSeconds": 30,
+   "samplingFrequency": 512.4,
+   "sampleCount": 15360,
+   "averageHeartRate": 61,
+   "lead": "appleWatchSimilarToLeadI",
+   "classification": "atrialFibrillation",
+   "source": "APPLE_HEALTH",
+   "hasWaveform": true
+  },
+  {
+   "id": "ecg-1",
+   "recordedAt": "2026-12-20T07:12:33.000Z",
+   "durationSeconds": 30,
+   "samplingFrequency": 512.4,
+   "sampleCount": 15360,
+   "averageHeartRate": 61,
+   "lead": "appleWatchSimilarToLeadI",
+   "classification": null,
+   "source": "APPLE_HEALTH",
+   "hasWaveform": true
+  },
+  {
+   "id": "ecg-3"
+  }
+ ],
+ "EcgDetailDTO": [
+  {
+   "recordedAt": "2026-12-20T07:12:33.000Z",
+   "durationSeconds": 30,
+   "samplingFrequency": 512,
+   "averageHeartRate": 61,
+   "lead": "I",
+   "classification": "sinusRhythm",
+   "source": "APPLE_HEALTH",
+   "samples": [
+    0.012,
+    -0.4,
+    1.25
+   ],
+   "decimated": true
+  }
+ ],
+ "IntradayPulseDTO": [
+  {
+   "dateKey": "2026-12-20",
+   "timezone": "Europe/Berlin",
+   "bucketMinutes": 10,
+   "series": [
+    {
+     "startMinute": 0,
+     "mean": 54.2,
+     "count": 6,
+     "min": 50.2,
+     "max": 63.7
+    },
+    {
+     "startMinute": 10,
+     "mean": 55,
+     "count": 6,
+     "min": 51,
+     "max": 64.5
+    },
+    {
+     "startMinute": 480,
+     "mean": 81.6,
+     "count": 1
+    }
+   ],
+   "baseline": 58.5,
+   "baselineSource": "resting",
+   "tension": {
+    "startMinute": 840,
+    "endMinute": 900,
+    "partOfDay": "afternoon",
+    "meanHr": 88.4,
+    "baseline": 61,
+    "hrvConfirmed": true
+   },
+   "resolution": "10min"
+  },
+  {
+   "dateKey": "2026-12-20",
+   "timezone": "Europe/Berlin",
+   "bucketMinutes": 10,
+   "series": [
+    {
+     "startMinute": 0,
+     "mean": 54.2,
+     "count": 6,
+     "min": 50.2,
+     "max": 63.7
+    },
+    {
+     "startMinute": 10,
+     "mean": 55,
+     "count": 6,
+     "min": 51,
+     "max": 64.5
+    },
+    {
+     "startMinute": 480,
+     "mean": 81.6,
+     "count": 1
+    }
+   ],
+   "baseline": null,
+   "baselineSource": "none",
+   "tension": null,
+   "resolution": "5min"
+  },
+  {
+   "dateKey": "2026-12-20"
+  }
+ ],
+ "IntradayVitalDTO": [
+  {
+   "dateKey": "2026-12-23",
+   "timezone": "Europe/Berlin",
+   "kind": "spo2",
+   "type": "OXYGEN_SATURATION",
+   "source": "APPLE_HEALTH",
+   "unit": "%",
+   "bucketMinutes": 10,
+   "resolution": "10min",
+   "series": [
+    {
+     "startMinute": 30,
+     "mean": 96.5,
+     "count": 6,
+     "min": 92.5,
+     "max": 106.0
+    }
+   ]
+  },
+  {
+   "dateKey": "2026-12-23",
+   "timezone": "Europe/Berlin",
+   "kind": "hrv",
+   "type": "HRV_RMSSD",
+   "source": "APPLE_HEALTH",
+   "unit": "ms",
+   "bucketMinutes": 10,
+   "resolution": "10min",
+   "series": [
+    {
+     "startMinute": 30,
+     "mean": 96.5,
+     "count": 6,
+     "min": 92.5,
+     "max": 106.0
+    }
+   ]
+  },
+  {
+   "dateKey": "2026-12-20"
+  },
+  {
+   "kind": "hrv"
+  }
+ ],
+ "SleepStageBreakdownDTO": [
+  {
+   "windowDays": 30,
+   "nights": 2,
+   "totalMinutes": 905.4,
+   "stages": {
+    "DEEP": 140,
+    "REM": 180.6,
+    "CORE": 520,
+    "AWAKE": 64,
+    "LATER": 3
+   },
+   "perNight": [
+    {
+     "dayKey": "2026-12-20",
+     "stages": {
+      "DEEP": 70,
+      "REM": 90,
+      "CORE": 260,
+      "AWAKE": 32
+     }
+    },
+    {
+     "dayKey": "2026-12-21",
+     "stages": {}
+    }
+   ]
+  },
+  {
+   "windowDays": 30,
+   "nights": 0,
+   "totalMinutes": 0
+  }
+ ],
+ "SleepRhythmDTO": [
+  {
+   "sleepDebt": {
+    "state": "ready",
+    "debtMinutes": 95,
+    "needMinutes": 480,
+    "nightsCounted": 14,
+    "windowNights": 14,
+    "nightsUntilReady": 0,
+    "source": "OURA"
+   },
+   "chronotype": {
+    "state": "ready",
+    "msfMinutes": 225,
+    "msfScMinutes": 210.4,
+    "band": "intermediate",
+    "socialJetlagMinutes": 45,
+    "freeNightsCounted": 8,
+    "workNightsCounted": 20,
+    "freeNightsUntilReady": 0
+   },
+   "averagePerNight": {
+    "state": "partial",
+    "averageMinutes": 431,
+    "nightsCounted": 5,
+    "nightsUntilReady": 2
+   }
+  },
+  {
+   "sleepDebt": {
+    "state": "later"
+   },
+   "chronotype": null
+  },
+  {}
+ ],
+ "TimelineRead": [
+  {
+   "zoom": "quarter",
+   "range": {
+    "from": "2026-10-01",
+    "to": "2026-12-23",
+    "dataFrom": "2019-03-02"
+   },
+   "lanes": [
+    {
+     "key": "illness",
+     "items": [
+      {
+       "id": "i1",
+       "kind": "episode",
+       "start": "2026-11-20",
+       "end": "2026-11-25",
+       "label": "Flu",
+       "href": "/illness/i1",
+       "open": false
+      },
+      {
+       "id": "i2",
+       "kind": "laterKind",
+       "start": "2026-11-20"
+      }
+     ]
+    },
+    {
+     "key": "laterLane",
+     "items": []
+    },
+    {
+     "key": "medications",
+     "items": [
+      {
+       "id": "m1",
+       "kind": "medication",
+       "start": "2026-01-01",
+       "end": null,
+       "label": "Lisinopril",
+       "sublabel": "10 mg",
+       "href": "/medications/m1"
+      }
+     ]
+    }
+   ],
+   "bucket": "day",
+   "series": [
+    {
+     "key": "WEIGHT",
+     "unit": "kg",
+     "points": [
+      {
+       "at": "2026-12-01",
+       "value": 82.4
+      },
+      {
+       "at": "2026-12-02",
+       "value": 82.1,
+       "min": 81.9,
+       "max": 82.6
+      }
+     ]
+    },
+    {
+     "key": 7
+    }
+   ],
+   "availableSeries": [
+    "WEIGHT",
+    "RESTING_HEART_RATE"
+   ],
+   "availableLabs": [
+    {
+     "key": "marker:ldl",
+     "label": "LDL",
+     "unit": "mg/dL"
+    },
+    {
+     "label": "broken"
+    }
+   ],
+   "labSeries": [],
+   "symptomSeries": [],
+   "availableSymptoms": [
+    {
+     "key": "HEADACHE",
+     "label": "Headache"
+    }
+   ]
+  },
+  {
+   "zoom": "later",
+   "bucket": "later",
+   "range": {
+    "from": "2026-01-01",
+    "to": "2026-12-23"
+   },
+   "lanes": [],
+   "series": []
+  },
+  {
+   "lanes": []
+  }
+ ],
+ "RhythmEventsDTO": [
+  {
+   "events": [],
+   "hasEvents": false
+  }
+ ]
+}

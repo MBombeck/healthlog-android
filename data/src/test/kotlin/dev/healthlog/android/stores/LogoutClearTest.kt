@@ -93,7 +93,7 @@ class LogoutClearTest {
             create = { ModuleGate(ModuleGateRepository(World(server).api)) },
             fill = { onMain { it.load() } },
             clear = { it.clearOnLogout() },
-            kept = mapOf("modulesObservers" to wiring),
+            kept = mapOf("modulesObservers" to wiring, "aiCapabilityGate" to wiring),
         )
     }
 

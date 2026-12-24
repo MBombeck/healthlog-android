@@ -76,9 +76,10 @@ abstract class ReplayTest {
         name: String,
         signedIn: Boolean = true,
         without: Map<String, String> = emptyMap(),
+        folder: String = "requests",
         run: suspend (World, List<JsonObject>) -> Unit,
     ) = runBlocking {
-        val text = checkNotNull(javaClass.getResource("/requests/$name.json")).readText()
+        val text = checkNotNull(javaClass.getResource("/$folder/$name.json")).readText()
         val recording = Json.parseToJsonElement(text).jsonObject
         val exchanges = recording.getValue("exchanges").jsonArray.map { it.jsonObject }
         moment = Instant.parse(recording.getValue("moment").jsonPrimitive.content)

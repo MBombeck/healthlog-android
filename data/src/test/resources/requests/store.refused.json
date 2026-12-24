@@ -300,7 +300,7 @@
         "X-Device-Id" : "device-1"
       },
       "method" : "GET",
-      "path" : "/api/medications/med-2/compliance",
+      "path" : "/api/medications/med-3/compliance",
       "query" : [
 
       ],
@@ -339,7 +339,7 @@
         "X-Device-Id" : "device-1"
       },
       "method" : "GET",
-      "path" : "/api/medications/med-3/compliance",
+      "path" : "/api/medications/med-2/compliance",
       "query" : [
 
       ],
@@ -449,7 +449,7 @@
     }
   ],
   "flow" : "store.refused",
-  "moment" : "2026-12-24T12:18:54Z",
+  "moment" : "2026-12-24T14:09:08Z",
   "said" : [
     "failed, server 422 medications.intake.invalid",
     "after|taken|server 422 medications.intake.invalid",

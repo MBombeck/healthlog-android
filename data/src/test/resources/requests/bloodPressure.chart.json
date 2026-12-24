@@ -234,201 +234,6 @@
         ],
         [
           "type",
-          "BLOOD_PRESSURE_DIA"
-        ]
-      ],
-      "response" : {
-        "measurements" : [
-          {
-            "createdAt" : "2026-12-24T06:30:00.000Z",
-            "externalId" : null,
-            "glucoseContext" : null,
-            "id" : "sweep-dia-0",
-            "measuredAt" : "2026-12-24T06:30:00.000Z",
-            "notes" : null,
-            "source" : "MANUAL",
-            "type" : "BLOOD_PRESSURE_DIA",
-            "unit" : "mmHg",
-            "updatedAt" : "2026-12-24T06:30:00.000Z",
-            "userId" : "hermetic-user",
-            "value" : 78
-          },
-          {
-            "createdAt" : "2026-12-23T06:30:00.000Z",
-            "externalId" : null,
-            "glucoseContext" : null,
-            "id" : "sweep-dia-1",
-            "measuredAt" : "2026-12-23T06:30:00.000Z",
-            "notes" : null,
-            "source" : "MANUAL",
-            "type" : "BLOOD_PRESSURE_DIA",
-            "unit" : "mmHg",
-            "updatedAt" : "2026-12-23T06:30:00.000Z",
-            "userId" : "hermetic-user",
-            "value" : 81
-          },
-          {
-            "createdAt" : "2026-12-22T06:30:00.000Z",
-            "externalId" : null,
-            "glucoseContext" : null,
-            "id" : "sweep-dia-2",
-            "measuredAt" : "2026-12-22T06:30:00.000Z",
-            "notes" : null,
-            "source" : "MANUAL",
-            "type" : "BLOOD_PRESSURE_DIA",
-            "unit" : "mmHg",
-            "updatedAt" : "2026-12-22T06:30:00.000Z",
-            "userId" : "hermetic-user",
-            "value" : 81
-          },
-          {
-            "createdAt" : "2026-12-21T06:30:00.000Z",
-            "externalId" : null,
-            "glucoseContext" : null,
-            "id" : "sweep-dia-3",
-            "measuredAt" : "2026-12-21T06:30:00.000Z",
-            "notes" : null,
-            "source" : "MANUAL",
-            "type" : "BLOOD_PRESSURE_DIA",
-            "unit" : "mmHg",
-            "updatedAt" : "2026-12-21T06:30:00.000Z",
-            "userId" : "hermetic-user",
-            "value" : 78
-          },
-          {
-            "createdAt" : "2026-12-20T06:30:00.000Z",
-            "externalId" : null,
-            "glucoseContext" : null,
-            "id" : "sweep-dia-4",
-            "measuredAt" : "2026-12-20T06:30:00.000Z",
-            "notes" : null,
-            "source" : "MANUAL",
-            "type" : "BLOOD_PRESSURE_DIA",
-            "unit" : "mmHg",
-            "updatedAt" : "2026-12-20T06:30:00.000Z",
-            "userId" : "hermetic-user",
-            "value" : 76
-          },
-          {
-            "createdAt" : "2026-12-19T06:30:00.000Z",
-            "externalId" : null,
-            "glucoseContext" : null,
-            "id" : "sweep-dia-5",
-            "measuredAt" : "2026-12-19T06:30:00.000Z",
-            "notes" : null,
-            "source" : "MANUAL",
-            "type" : "BLOOD_PRESSURE_DIA",
-            "unit" : "mmHg",
-            "updatedAt" : "2026-12-19T06:30:00.000Z",
-            "userId" : "hermetic-user",
-            "value" : 75
-          },
-          {
-            "createdAt" : "2026-12-18T06:30:00.000Z",
-            "externalId" : null,
-            "glucoseContext" : null,
-            "id" : "sweep-dia-6",
-            "measuredAt" : "2026-12-18T06:30:00.000Z",
-            "notes" : null,
-            "source" : "MANUAL",
-            "type" : "BLOOD_PRESSURE_DIA",
-            "unit" : "mmHg",
-            "updatedAt" : "2026-12-18T06:30:00.000Z",
-            "userId" : "hermetic-user",
-            "value" : 77
-          },
-          {
-            "createdAt" : "2026-12-17T06:30:00.000Z",
-            "externalId" : null,
-            "glucoseContext" : null,
-            "id" : "sweep-dia-7",
-            "measuredAt" : "2026-12-17T06:30:00.000Z",
-            "notes" : null,
-            "source" : "MANUAL",
-            "type" : "BLOOD_PRESSURE_DIA",
-            "unit" : "mmHg",
-            "updatedAt" : "2026-12-17T06:30:00.000Z",
-            "userId" : "hermetic-user",
-            "value" : 80
-          },
-          {
-            "createdAt" : "2026-12-16T06:30:00.000Z",
-            "externalId" : null,
-            "glucoseContext" : null,
-            "id" : "sweep-dia-8",
-            "measuredAt" : "2026-12-16T06:30:00.000Z",
-            "notes" : null,
-            "source" : "MANUAL",
-            "type" : "BLOOD_PRESSURE_DIA",
-            "unit" : "mmHg",
-            "updatedAt" : "2026-12-16T06:30:00.000Z",
-            "userId" : "hermetic-user",
-            "value" : 81
-          },
-          {
-            "createdAt" : "2026-12-15T06:30:00.000Z",
-            "externalId" : null,
-            "glucoseContext" : null,
-            "id" : "sweep-dia-9",
-            "measuredAt" : "2026-12-15T06:30:00.000Z",
-            "notes" : null,
-            "source" : "MANUAL",
-            "type" : "BLOOD_PRESSURE_DIA",
-            "unit" : "mmHg",
-            "updatedAt" : "2026-12-15T06:30:00.000Z",
-            "userId" : "hermetic-user",
-            "value" : 79
-          },
-          {
-            "createdAt" : "2026-12-14T06:30:00.000Z",
-            "externalId" : null,
-            "glucoseContext" : null,
-            "id" : "sweep-dia-10",
-            "measuredAt" : "2026-12-14T06:30:00.000Z",
-            "notes" : null,
-            "source" : "MANUAL",
-            "type" : "BLOOD_PRESSURE_DIA",
-            "unit" : "mmHg",
-            "updatedAt" : "2026-12-14T06:30:00.000Z",
-            "userId" : "hermetic-user",
-            "value" : 76
-          },
-          {
-            "createdAt" : "2026-12-13T06:30:00.000Z",
-            "externalId" : null,
-            "glucoseContext" : null,
-            "id" : "sweep-dia-11",
-            "measuredAt" : "2026-12-13T06:30:00.000Z",
-            "notes" : null,
-            "source" : "MANUAL",
-            "type" : "BLOOD_PRESSURE_DIA",
-            "unit" : "mmHg",
-            "updatedAt" : "2026-12-13T06:30:00.000Z",
-            "userId" : "hermetic-user",
-            "value" : 75
-          }
-        ]
-      },
-      "status" : 200
-    },
-    {
-      "body" : null,
-      "headers" : {
-        "Accept" : "application/json",
-        "Accept-Language" : "en",
-        "Authorization" : "Bearer bearer-1",
-        "X-Client-Type" : "native",
-        "X-Device-Id" : "device-1"
-      },
-      "method" : "GET",
-      "path" : "/api/measurements",
-      "query" : [
-        [
-          "limit",
-          "400"
-        ],
-        [
-          "type",
           "BLOOD_PRESSURE_SYS"
         ]
       ],
@@ -601,6 +406,201 @@
             "updatedAt" : "2026-12-13T06:30:00.000Z",
             "userId" : "hermetic-user",
             "value" : 126
+          }
+        ]
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/measurements",
+      "query" : [
+        [
+          "limit",
+          "400"
+        ],
+        [
+          "type",
+          "BLOOD_PRESSURE_DIA"
+        ]
+      ],
+      "response" : {
+        "measurements" : [
+          {
+            "createdAt" : "2026-12-24T06:30:00.000Z",
+            "externalId" : null,
+            "glucoseContext" : null,
+            "id" : "sweep-dia-0",
+            "measuredAt" : "2026-12-24T06:30:00.000Z",
+            "notes" : null,
+            "source" : "MANUAL",
+            "type" : "BLOOD_PRESSURE_DIA",
+            "unit" : "mmHg",
+            "updatedAt" : "2026-12-24T06:30:00.000Z",
+            "userId" : "hermetic-user",
+            "value" : 78
+          },
+          {
+            "createdAt" : "2026-12-23T06:30:00.000Z",
+            "externalId" : null,
+            "glucoseContext" : null,
+            "id" : "sweep-dia-1",
+            "measuredAt" : "2026-12-23T06:30:00.000Z",
+            "notes" : null,
+            "source" : "MANUAL",
+            "type" : "BLOOD_PRESSURE_DIA",
+            "unit" : "mmHg",
+            "updatedAt" : "2026-12-23T06:30:00.000Z",
+            "userId" : "hermetic-user",
+            "value" : 81
+          },
+          {
+            "createdAt" : "2026-12-22T06:30:00.000Z",
+            "externalId" : null,
+            "glucoseContext" : null,
+            "id" : "sweep-dia-2",
+            "measuredAt" : "2026-12-22T06:30:00.000Z",
+            "notes" : null,
+            "source" : "MANUAL",
+            "type" : "BLOOD_PRESSURE_DIA",
+            "unit" : "mmHg",
+            "updatedAt" : "2026-12-22T06:30:00.000Z",
+            "userId" : "hermetic-user",
+            "value" : 81
+          },
+          {
+            "createdAt" : "2026-12-21T06:30:00.000Z",
+            "externalId" : null,
+            "glucoseContext" : null,
+            "id" : "sweep-dia-3",
+            "measuredAt" : "2026-12-21T06:30:00.000Z",
+            "notes" : null,
+            "source" : "MANUAL",
+            "type" : "BLOOD_PRESSURE_DIA",
+            "unit" : "mmHg",
+            "updatedAt" : "2026-12-21T06:30:00.000Z",
+            "userId" : "hermetic-user",
+            "value" : 78
+          },
+          {
+            "createdAt" : "2026-12-20T06:30:00.000Z",
+            "externalId" : null,
+            "glucoseContext" : null,
+            "id" : "sweep-dia-4",
+            "measuredAt" : "2026-12-20T06:30:00.000Z",
+            "notes" : null,
+            "source" : "MANUAL",
+            "type" : "BLOOD_PRESSURE_DIA",
+            "unit" : "mmHg",
+            "updatedAt" : "2026-12-20T06:30:00.000Z",
+            "userId" : "hermetic-user",
+            "value" : 76
+          },
+          {
+            "createdAt" : "2026-12-19T06:30:00.000Z",
+            "externalId" : null,
+            "glucoseContext" : null,
+            "id" : "sweep-dia-5",
+            "measuredAt" : "2026-12-19T06:30:00.000Z",
+            "notes" : null,
+            "source" : "MANUAL",
+            "type" : "BLOOD_PRESSURE_DIA",
+            "unit" : "mmHg",
+            "updatedAt" : "2026-12-19T06:30:00.000Z",
+            "userId" : "hermetic-user",
+            "value" : 75
+          },
+          {
+            "createdAt" : "2026-12-18T06:30:00.000Z",
+            "externalId" : null,
+            "glucoseContext" : null,
+            "id" : "sweep-dia-6",
+            "measuredAt" : "2026-12-18T06:30:00.000Z",
+            "notes" : null,
+            "source" : "MANUAL",
+            "type" : "BLOOD_PRESSURE_DIA",
+            "unit" : "mmHg",
+            "updatedAt" : "2026-12-18T06:30:00.000Z",
+            "userId" : "hermetic-user",
+            "value" : 77
+          },
+          {
+            "createdAt" : "2026-12-17T06:30:00.000Z",
+            "externalId" : null,
+            "glucoseContext" : null,
+            "id" : "sweep-dia-7",
+            "measuredAt" : "2026-12-17T06:30:00.000Z",
+            "notes" : null,
+            "source" : "MANUAL",
+            "type" : "BLOOD_PRESSURE_DIA",
+            "unit" : "mmHg",
+            "updatedAt" : "2026-12-17T06:30:00.000Z",
+            "userId" : "hermetic-user",
+            "value" : 80
+          },
+          {
+            "createdAt" : "2026-12-16T06:30:00.000Z",
+            "externalId" : null,
+            "glucoseContext" : null,
+            "id" : "sweep-dia-8",
+            "measuredAt" : "2026-12-16T06:30:00.000Z",
+            "notes" : null,
+            "source" : "MANUAL",
+            "type" : "BLOOD_PRESSURE_DIA",
+            "unit" : "mmHg",
+            "updatedAt" : "2026-12-16T06:30:00.000Z",
+            "userId" : "hermetic-user",
+            "value" : 81
+          },
+          {
+            "createdAt" : "2026-12-15T06:30:00.000Z",
+            "externalId" : null,
+            "glucoseContext" : null,
+            "id" : "sweep-dia-9",
+            "measuredAt" : "2026-12-15T06:30:00.000Z",
+            "notes" : null,
+            "source" : "MANUAL",
+            "type" : "BLOOD_PRESSURE_DIA",
+            "unit" : "mmHg",
+            "updatedAt" : "2026-12-15T06:30:00.000Z",
+            "userId" : "hermetic-user",
+            "value" : 79
+          },
+          {
+            "createdAt" : "2026-12-14T06:30:00.000Z",
+            "externalId" : null,
+            "glucoseContext" : null,
+            "id" : "sweep-dia-10",
+            "measuredAt" : "2026-12-14T06:30:00.000Z",
+            "notes" : null,
+            "source" : "MANUAL",
+            "type" : "BLOOD_PRESSURE_DIA",
+            "unit" : "mmHg",
+            "updatedAt" : "2026-12-14T06:30:00.000Z",
+            "userId" : "hermetic-user",
+            "value" : 76
+          },
+          {
+            "createdAt" : "2026-12-13T06:30:00.000Z",
+            "externalId" : null,
+            "glucoseContext" : null,
+            "id" : "sweep-dia-11",
+            "measuredAt" : "2026-12-13T06:30:00.000Z",
+            "notes" : null,
+            "source" : "MANUAL",
+            "type" : "BLOOD_PRESSURE_DIA",
+            "unit" : "mmHg",
+            "updatedAt" : "2026-12-13T06:30:00.000Z",
+            "userId" : "hermetic-user",
+            "value" : 75
           }
         ]
       },
@@ -1226,7 +1226,7 @@
     }
   ],
   "flow" : "bloodPressure.chart",
-  "moment" : "2026-12-24T12:18:54Z",
+  "moment" : "2026-12-24T14:09:08Z",
   "said" : [
     "sweep-pt-bloodPressure-29|2026-11-25T06:30:00Z|126.0|76.0",
     "sweep-pt-bloodPressure-28|2026-11-26T06:30:00Z|125.0|79.0",

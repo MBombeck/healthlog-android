@@ -6,6 +6,7 @@ enum FirstLoginSyncBanner { static let completedDefaultsKey = "" }
 enum HKReadinessStore { static func clearPersisted(for _: String) {} }
 enum HealthKitUpdateNotice { static func disarm() {} }
 enum HLPushRelayKeys { static let host = "" }
+enum InsightsMetricStatusDescriptor { static let bmiTargetType = "BMI" }
 extension AppLanguage {
     func pick<V>(de: V, en: V, nl _: V, ko: V, es _: V, ru _: V, zh _: V? = nil) -> V { switch FixtureWorld.language { case "de": de; case "ko": ko; default: en } }
 }

@@ -479,7 +479,7 @@
     }
   ],
   "flow" : "seizures.write",
-  "moment" : "2026-12-24T02:33:23Z",
+  "moment" : "2026-12-24T14:09:08Z",
   "said" : [
     "seizure-1|EXACT|247|TIMED|1|STARING|1|PARENT|delegate|1|true|false",
     "seizure-1|EXACT|247|TIMED|1|STARING|1|PARENT|delegate|1|true|false",

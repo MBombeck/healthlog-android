@@ -162,6 +162,56 @@
         "X-Device-Id" : "device-1"
       },
       "method" : "GET",
+      "path" : "/api/medications/mkshot-med-lisinopril/inventory",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "items" : [
+            {
+              "containerType" : "BLISTER",
+              "id" : "box-1",
+              "medicationId" : "mkshot-med-lisinopril",
+              "printedExpiry" : "2027-06-30T00:00:00.000Z",
+              "state" : "IN_USE",
+              "unitsRemaining" : 41.5,
+              "unitsTotal" : 100,
+              "userId" : "hermetic-user"
+            },
+            {
+              "containerType" : "SPRAY",
+              "dosesTotal" : 4,
+              "id" : "box-2",
+              "state" : "ACTIVE",
+              "unitsRemaining" : null
+            }
+          ],
+          "meta" : {
+            "total" : 2
+          },
+          "summary" : {
+            "dosesRemaining" : 41.5,
+            "dosesTotal" : 104,
+            "expiredUnits" : 0,
+            "unitsRemaining" : 41.5,
+            "unitsTotal" : 104
+          }
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
       "path" : "/api/medications/mkshot-med-lisinopril/intake",
       "query" : [
         [
@@ -466,65 +516,15 @@
         "X-Device-Id" : "device-1"
       },
       "method" : "GET",
-      "path" : "/api/medications/mkshot-med-lisinopril/inventory",
-      "query" : [
-
-      ],
-      "response" : {
-        "data" : {
-          "items" : [
-            {
-              "containerType" : "BLISTER",
-              "id" : "box-1",
-              "medicationId" : "mkshot-med-lisinopril",
-              "printedExpiry" : "2027-06-30T00:00:00.000Z",
-              "state" : "IN_USE",
-              "unitsRemaining" : 41.5,
-              "unitsTotal" : 100,
-              "userId" : "hermetic-user"
-            },
-            {
-              "containerType" : "SPRAY",
-              "dosesTotal" : 4,
-              "id" : "box-2",
-              "state" : "ACTIVE",
-              "unitsRemaining" : null
-            }
-          ],
-          "meta" : {
-            "total" : 2
-          },
-          "summary" : {
-            "dosesRemaining" : 41.5,
-            "dosesTotal" : 104,
-            "expiredUnits" : 0,
-            "unitsRemaining" : 41.5,
-            "unitsTotal" : 104
-          }
-        },
-        "error" : null
-      },
-      "status" : 200
-    },
-    {
-      "body" : null,
-      "headers" : {
-        "Accept" : "application/json",
-        "Accept-Language" : "en",
-        "Authorization" : "Bearer bearer-1",
-        "X-Client-Type" : "native",
-        "X-Device-Id" : "device-1"
-      },
-      "method" : "GET",
       "path" : "/api/medications/mkshot-med-lisinopril/dose-history",
       "query" : [
         [
           "from",
-          "2025-12-23T12:19:05Z"
+          "2025-12-23T14:09:20Z"
         ],
         [
           "to",
-          "2026-12-24T12:19:05Z"
+          "2026-12-24T14:09:20Z"
         ]
       ],
       "response" : {
@@ -765,7 +765,7 @@
     }
   ],
   "flow" : "store.detail",
-  "moment" : "2026-12-24T12:18:54Z",
+  "moment" : "2026-12-24T14:09:08Z",
   "said" : [
     "-|false|30|false|true",
     "server|100|29|29|30|0",

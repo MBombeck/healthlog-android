@@ -229,7 +229,10 @@ class AppContainer(
             // The sinks before anything can be sent: a write that is given up is never gone without a word.
             outboxReplay.attachDeadLetterSink { count -> withContext(Dispatchers.Main) { syncStateStore.noteDeadLettered(count) } }
             outboxReplay.attachDiscardSink { notices -> withContext(Dispatchers.Main) { syncStateStore.noteDiscarded(notices) } }
-            outboxReplay.setAlreadyTakenNotifier { already -> withContext(Dispatchers.Main) { alreadyTakenNotice.show(already) } }
+            // As on iOS a quiet notification, which waits until it is read. The shell says it where the phone shows none.
+            outboxReplay.setAlreadyTakenNotifier { already ->
+                if (localReminders?.sayAlreadyTaken(already) != true) withContext(Dispatchers.Main) { alreadyTakenNotice.show(already) }
+            }
             reachability.setProbe {
                 val outcome = api.probeHealth()
                 serverHealth.record(outcome)

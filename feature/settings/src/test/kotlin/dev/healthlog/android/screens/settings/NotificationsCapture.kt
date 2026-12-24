@@ -20,6 +20,7 @@ import dev.healthlog.android.models.NotificationChannel
 import dev.healthlog.android.models.NotificationPreference
 import dev.healthlog.android.models.NotificationPreferencesPayload
 import dev.healthlog.android.models.ReminderAccess
+import dev.healthlog.android.repositories.MedicationAlreadyTaken
 import dev.healthlog.android.repositories.OutboxStore
 import dev.healthlog.android.repositories.PlainOutboxPayloads
 import dev.healthlog.android.screens.notifications.CompactRelativeDate
@@ -58,6 +59,7 @@ class NotificationsCapture(variant: CaptureVariant) : ScreenCapture(variant) {
         override suspend fun wordingChanged() = Unit
         override suspend fun clear() = Unit
         override suspend fun sayThatTheSessionEnded() = Unit
+        override fun sayAlreadyTaken(already: MedicationAlreadyTaken) = true
         override suspend fun appOpened() = Unit
         override fun access() = access
         override val asksForNotifications = !access.showsNotifications

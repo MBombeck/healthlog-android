@@ -10,6 +10,7 @@ import dev.healthlog.android.environment
 import dev.healthlog.android.models.DoseAlarm
 import dev.healthlog.android.models.IntakeStatus
 import dev.healthlog.android.models.ReminderAccess
+import dev.healthlog.android.repositories.MedicationAlreadyTaken
 import dev.healthlog.android.repositories.OutboxKind
 import dev.healthlog.android.repositories.OutboxQueue
 import dev.healthlog.android.repositories.OutboxStore
@@ -105,6 +106,12 @@ class LocalRemindersTest {
             told += "ended"
         }
 
+        var showsNotices = true
+        override fun sayAlreadyTaken(already: MedicationAlreadyTaken): Boolean {
+            told += "already"
+            return showsNotices
+        }
+
         override suspend fun appOpened() = Unit
         override fun access() = ReminderAccess(showsNotifications = true, showsDoses = true, ringsOnTime = true, isBatteryRestricted = false)
         override val asksForNotifications = false
@@ -186,6 +193,20 @@ class LocalRemindersTest {
         assertEquals(IntakeStatus.pending, container.medicationsStore.todayIntakes.single().status)
         container.showOwnDoses().join()
         assertEquals(IntakeStatus.taken, container.medicationsStore.todayIntakes.single().status)
+    }
+
+    @Test
+    fun `a waiting dose somebody else had recorded is said by a notification, or by the shell where there is none`() = onMain {
+        val container = container()
+        container.start()
+        while (container.outboxReplay.alreadyTakenNotifier == null) delay(5)
+        val already = MedicationAlreadyTaken(takenAt = eight, source = "WEB")
+        container.outboxReplay.alreadyTakenNotifier?.invoke(already)
+        assertEquals(1, phone.told.count { it == "already" })
+        assertEquals("said once", null, container.alreadyTakenNotice.current)
+        phone.showsNotices = false
+        container.outboxReplay.alreadyTakenNotifier?.invoke(already)
+        assertEquals(already, container.alreadyTakenNotice.current)
     }
 
     private val windows: List<RecordedRequest>

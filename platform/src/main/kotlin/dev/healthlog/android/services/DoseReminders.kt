@@ -15,6 +15,7 @@ import dev.healthlog.android.models.DoseSnooze
 import dev.healthlog.android.models.Medication
 import dev.healthlog.android.models.MedicationReminderDeliveryPolicy
 import dev.healthlog.android.models.ReminderAccess
+import dev.healthlog.android.repositories.MedicationAlreadyTaken
 import dev.healthlog.android.repositories.MedicationSnooze
 import dev.healthlog.android.services.MedicationReminderCompletion.ResolvedSlot
 import dev.healthlog.android.stores.LocalReminders
@@ -220,6 +221,9 @@ class DoseReminders(
     }
 
     override suspend fun sayThatTheSessionEnded() = notification.showSessionEnded()
+
+    override fun sayAlreadyTaken(already: MedicationAlreadyTaken): Boolean =
+        notification.isAllowed(NotificationChannels.notices).also { if (it) notification.showAlreadyTaken(already) }
 
     /** Nothing of the account stays: no alarm, no notification, no file. */
     private fun forget() {

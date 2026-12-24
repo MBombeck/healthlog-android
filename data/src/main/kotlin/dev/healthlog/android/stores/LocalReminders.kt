@@ -8,6 +8,7 @@ import dev.healthlog.android.models.Medication
 import dev.healthlog.android.models.MedicationReminderDeliveryPolicy
 import dev.healthlog.android.models.ModuleKey
 import dev.healthlog.android.models.ReminderAccess
+import dev.healthlog.android.repositories.MedicationAlreadyTaken
 import dev.healthlog.android.repositories.OutboxReplayService
 import dev.healthlog.android.repositories.OwnDoseWrite
 import dev.healthlog.android.repositories.ResolvedSlotsRoute
@@ -68,6 +69,9 @@ interface LocalReminders {
 
     /** The server ended the session. From now on nothing rings, and somebody relies on it. */
     suspend fun sayThatTheSessionEnded()
+
+    /** A dose that waited had been recorded elsewhere, so nothing was written. False when the phone shows no such notification. */
+    fun sayAlreadyTaken(already: MedicationAlreadyTaken): Boolean
 
     /** Somebody opened the app. After a forced stop that is the first moment at which anything can be set again. */
     suspend fun appOpened()
@@ -201,6 +205,8 @@ class LocalReminderFeed internal constructor(private val container: AppContainer
         beyondTodayReadAt = null
         order.withLock { reminders.clear() }
     }
+
+    internal fun sayAlreadyTaken(already: MedicationAlreadyTaken): Boolean = reminders.sayAlreadyTaken(already)
 
     internal suspend fun sayThatTheSessionEnded() = reminders.sayThatTheSessionEnded()
 

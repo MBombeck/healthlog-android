@@ -11,9 +11,9 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 
 /**
- * A dose that waited had been recorded elsewhere. iOS says so with a quiet
- * notification, also inside the app; there the shell shows the same two lines.
- * An answer from a notification says it with one, see `DoseActions`.
+ * A dose that waited had been recorded elsewhere. As on iOS a quiet
+ * notification says so; the shell shows the same two lines where the phone
+ * allows none.
  */
 class AlreadyTakenNoticeStore(private val hold: Duration = 6.seconds) : LogoutClearable {
     var current: MedicationAlreadyTaken? by mutableStateOf(null)

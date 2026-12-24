@@ -13,6 +13,8 @@ dependencies {
     api(project(":core"))
     implementation(libs.coroutines.android)
     api(libs.okhttp)
+    // The contract of the dialog of Health Connect, see HealthSync.
+    api(libs.activity)
     implementation(libs.room.runtime)
     implementation(libs.room.ktx)
     ksp(libs.room.compiler)

@@ -17,6 +17,20 @@ enum class OnboardingStep {
     /** Signed in, and the server is asked whether the setup is done. */
     checkingCompletion,
     completionUnavailable,
+    healthKit,
+    notifications,
+
+    /** Which assistant. After the permissions, so the person has seen what the app is for. */
+    aiSource,
+
+    /** Conditions, allergies and goals. Can be left out. */
+    anamnesis,
+
+    /** Name, height, day of birth, gender. Can be left out. */
+    baselineProfile,
+
+    /** The setup as the server resolved it. Which pages it has is the server's answer, so here it is one step and no part of the route. */
+    serverSetup,
     done,
     ;
 
@@ -41,6 +55,9 @@ class OnboardingDraftStore {
     /** Secret. */
     var inviteToken: String? by mutableStateOf(null)
     var routeResolution: Job? = null
+
+    /** The walk through the server's setup, so a page that is built again comes back to the place it left. */
+    var setupFlow: SetupFlowModel? by mutableStateOf(null)
     var server by mutableStateOf(ServerAddressDraft())
 
     /** Every setup page calls it when it comes up. */
@@ -60,6 +77,7 @@ class OnboardingDraftStore {
         oidcStatus = OidcStatus.unknown
         webLoginAvailability = WebLoginAvailability.probing
         inviteToken = null
+        setupFlow = null
         server = ServerAddressDraft()
     }
 
@@ -83,5 +101,3 @@ data class ServerAddressDraft(
 }
 
 // omitted: settingsAccessHeaderRows, changeServerAddress: drafts of the settings pages
-// omitted: healthKit, notifications, aiSource, anamnesis, baselineProfile, serverSetup: the steps of the setup behind the sign-in, with its own package
-// omitted: setupFlow: the setup behind the sign-in, with its own package

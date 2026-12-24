@@ -69,6 +69,9 @@ class WellbeingWorld(mode: Mode = Mode.filled, private val handsOutQuestions: Bo
     /** The state of the cycle: `IN_CYCLE`, `OVERDUE` or `INSUFFICIENT_DATA`. */
     @Volatile
     var cycleState = "IN_CYCLE"
+
+    /** How many of the last cycles the server knows, the running one included. */
+    var knownCycles = 4
     val asked = CopyOnWriteArrayList<Asked>()
 
     private val never = CountDownLatch(1)
@@ -337,7 +340,7 @@ class WellbeingWorld(mode: Mode = Mode.filled, private val handsOutQuestions: Bo
     }
 
     private val cycles: String
-        get() = if (mode == Mode.empty) """{"cycles":[],"stats":null}""" else starts.indices.reversed().joinToString(
+        get() = if (mode == Mode.empty) """{"cycles":[],"stats":null}""" else starts.indices.reversed().take(knownCycles).joinToString(
             ",", """{"cycles":[""", """],"stats":{"avgLengthDays":28,"lengthVariabilityDays":1.6,"avgPeriodLengthDays":5,"regularity":"REGULAR"}}""",
         ) { index ->
             val next = starts.getOrNull(index + 1)

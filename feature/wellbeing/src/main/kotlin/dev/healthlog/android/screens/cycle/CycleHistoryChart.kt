@@ -128,7 +128,9 @@ private fun LengthChart(model: CycleHistoryChartModel) {
     // The place of the average at the trailing edge.
     val averageRoom = if (model.averageLength == null) 0.dp else scaledMetric(34.dp, relativeTo = Font.TextStyle.caption)
     HLChart(
-        dates = first.addingTimeInterval(-room)..last.addingTimeInterval(room),
+        // The labels go by the starts alone: a single cycle has none.
+        dates = first..last,
+        shownDates = first.addingTimeInterval(-room)..last.addingTimeInterval(room),
         domain = domain,
         ticks = chartTicks(domain, null, LocalDynamicTypeSize.current),
         unit = unit,

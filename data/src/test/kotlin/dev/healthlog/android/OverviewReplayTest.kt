@@ -49,12 +49,6 @@ import dev.healthlog.android.services.DoctorReportService
 import dev.healthlog.android.services.IdempotencyKey
 import dev.healthlog.android.services.ai.CoachScopeWire
 import dev.healthlog.android.services.ai.CoachServerService
-import kotlinx.coroutines.CancellationException
-import kotlinx.serialization.json.Json
-import kotlinx.serialization.json.jsonArray
-import kotlinx.serialization.json.jsonObject
-import kotlinx.serialization.json.jsonPrimitive
-import org.junit.Assert.assertEquals
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -66,35 +60,8 @@ import org.robolectric.annotation.Config
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [36])
-class OverviewReplayTest : ReplayTest() {
+class OverviewReplayTest : OverviewReplay() {
     private val key = IdempotencyKey(raw = fixedKey)
-    private val features = "daily.asks\ndaily.morning\ndaily.scores-short-labels\nsleep.night-rating\ndashboard.hero-rings"
-    private val told = mutableListOf<Pair<String, Map<String, String>>>()
-
-    private suspend fun said(name: String, body: suspend () -> Any?) {
-        val value = try {
-            body().let { if (it == Unit) "done" else it }
-        } catch (cancellation: CancellationException) {
-            throw cancellation
-        } catch (_: Exception) {
-            "failed"
-        }
-        told += name to tell(value)
-    }
-
-    /** The requests and the answers are both reported: one of them wrong hides the other otherwise. */
-    private fun overview(name: String, run: suspend (World) -> Unit) {
-        val requests = runCatching { flow(name, folder = "overview") { w, _ -> run(w) } }.exceptionOrNull()?.message.orEmpty()
-        val recording = Json.parseToJsonElement(checkNotNull(javaClass.getResource("/overview/$name.json")).readText()).jsonObject
-        val ios = recording.getValue("told").jsonArray.map { it.jsonObject }.map { row ->
-            row.getValue("name").jsonPrimitive.content to row.getValue("told").jsonObject.mapValues { it.value.jsonPrimitive.content }
-        }
-        val answers = ios.flatMapIndexed { index, (step, wanted) ->
-            val (here, values) = told.getOrNull(index) ?: ("nothing" to emptyMap())
-            if (here != step) listOf("$step: here $here") else differences(wanted, values).map { "$step.$it" }
-        }
-        assertEquals("", (listOf(requests).filter { it.isNotEmpty() } + answers).joinToString("\n"))
-    }
 
     @Test
     fun `the start page`() = overview("home.digest") { w ->

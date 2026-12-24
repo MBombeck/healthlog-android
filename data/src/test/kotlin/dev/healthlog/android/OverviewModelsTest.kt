@@ -58,8 +58,10 @@ import dev.healthlog.android.models.DashboardWidgetConfig
 import dev.healthlog.android.models.DashboardWidgetLayout
 import dev.healthlog.android.models.DerivedBatchResponse
 import dev.healthlog.android.models.DerivedMetricDTO
+import dev.healthlog.android.models.DisableCoachDTO
 import dev.healthlog.android.models.DiscoveredCorrelation
 import dev.healthlog.android.models.DismissedHintsAnswer
+import dev.healthlog.android.models.DocumentsAutoAiReadDTO
 import dev.healthlog.android.models.EcgDetailDTO
 import dev.healthlog.android.models.EcgListDTO
 import dev.healthlog.android.models.EcgRecordingDTO
@@ -86,6 +88,7 @@ import dev.healthlog.android.models.InsightsLabsChangesDTO
 import dev.healthlog.android.models.InsightsLayout
 import dev.healthlog.android.models.InsightsLayoutSection
 import dev.healthlog.android.models.InsightsLayoutTile
+import dev.healthlog.android.models.InsightsPrivacySettingsDTO
 import dev.healthlog.android.models.IntradayPulseDTO
 import dev.healthlog.android.models.IntradayVitalDTO
 import dev.healthlog.android.models.KeyFinding
@@ -255,6 +258,7 @@ class OverviewModelsTest {
     /** iOS can write these and never does. Here they have no way of being written, so nobody stores one by mistake. */
     private val onlyRead = setOf(
         "Achievement", "DailyAsk", "DailyDigest", "DailyPriorityItem", "DashboardSnapshotBriefing", "SleepNightDTO", "SleepNightOverlays", "SleepSession",
+        "DocumentsAutoAiReadDTO", "DisableCoachDTO", "InsightsPrivacySettingsDTO",
     )
 
     @Suppress("UNCHECKED_CAST")
@@ -406,5 +410,8 @@ class OverviewModelsTest {
         "TimelineSymptomSeries" to serializer<TimelineSymptomSeries>(),
         "TimelineSymptomOption" to serializer<TimelineSymptomOption>(),
         "LabRangeStatus" to serializer<LabRangeStatus>(),
+        "DocumentsAutoAiReadDTO" to serializer<DocumentsAutoAiReadDTO>(),
+        "DisableCoachDTO" to serializer<DisableCoachDTO>(),
+        "InsightsPrivacySettingsDTO" to serializer<InsightsPrivacySettingsDTO>(),
     ) as Map<String, KSerializer<Any>>
 }

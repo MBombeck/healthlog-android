@@ -4191,5 +4191,45 @@
    "hrvShowsRMSSD": true
   },
   {}
+ ],
+ "DocumentsAutoAiReadDTO": [
+  {
+   "documentsAutoAiRead": true
+  },
+  {},
+  {
+   "documentsAutoAiRead": null
+  },
+  {
+   "documentsAutoAiRead": "yes"
+  }
+ ],
+ "DisableCoachDTO": [
+  {
+   "disableCoach": true
+  },
+  {},
+  {
+   "disableCoach": null
+  },
+  {
+   "disableCoach": 1
+  }
+ ],
+ "InsightsPrivacySettingsDTO": [
+  {
+   "privacyMode": "raw",
+   "connected": true
+  },
+  {},
+  {
+   "privacyMode": null
+  },
+  {
+   "privacyMode": "later"
+  },
+  {
+   "privacyMode": 7
+  }
  ]
 }

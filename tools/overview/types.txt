@@ -145,3 +145,6 @@ TimelineValuePoint
 TimelineSymptomSeries
 TimelineSymptomOption
 LabRangeStatus
+DocumentsAutoAiReadDTO
+DisableCoachDTO
+InsightsPrivacySettingsDTO

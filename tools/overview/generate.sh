@@ -31,6 +31,28 @@ for file in "$root/tools/requests/Sources/requests/Recorder.swift" \
         *) sed "$core" "$file" > "$build/Sources/overview/$(basename "$file")" ;;
     esac
 done
+# The stores of the pages, and the plain rules they need. Four pieces are cut out of files that need the whole app.
+app="$ios/HealthLog"
+for file in "$app"/Stores/DashboardLayoutStore.swift "$app"/Stores/DashboardStore*.swift "$app"/Stores/MeasurementsRepository+TileFallback.swift \
+    "$app"/Screens/Dashboard/DashboardEmptyTilePolicy.swift "$app"/Screens/Dashboard/Tiles/DashboardPulseTileSource.swift \
+    "$app"/Services/AuthenticatedSessionLease.swift "$app"/Stores/TimelineStore.swift "$app"/Screens/Timeline/TimelineWindow.swift \
+    "$app"/Screens/Timeline/TimelineMedications.swift "$app"/Screens/Timeline/TimelineLanes.swift "$app"/Screens/Timeline/TimelineSummary.swift \
+    "$app"/Stores/ReportSelectionStore.swift "$app"/Stores/UnifiedSharingStore.swift "$app"/Stores/UnifiedSharingStore+Outputs.swift \
+    "$app"/Stores/UnifiedSharingStore+VisitWindow.swift "$app"/FHIR/FHIRExportSource.swift "$app"/Services/PDF/ReportLocale+Language.swift \
+    "$app"/Stores/DailyDigestStore*.swift "$app"/Stores/DismissedHintsStore.swift "$app"/Stores/HealthScoreStore*.swift "$app"/Stores/HealthScoreConfigStore.swift \
+    "$app"/Stores/PersonalRecordsStore.swift "$app"/Stores/RevalidationGate.swift "$app"/Services/PersonalRecords/StreakComputer.swift \
+    "$app"/Stores/ShareLinkStore.swift "$app"/Stores/StepUpRetry.swift "$app"/Stores/CoachConversationHistoryStore.swift "$app"/Stores/CoachFactsStore.swift \
+    "$app"/Stores/DerivedInsightsStore.swift "$app"/Stores/CorrelationsDiscoveryStore.swift "$app"/Stores/DailyBriefingStore.swift; do
+    sed "$core" "$file" > "$build/Sources/overview/$(basename "$file")"
+done
+{
+    printf 'import Foundation\n@testable import HealthLogCore\n\n'
+    sed -n '/^public enum ReportLocale:/,/^}/p' "$app/Services/PDF/DoctorReportSpec.swift"
+    sed -n '/^enum ShareLinkDateFormat {/,/^}/p' "$app/Screens/Settings/Sub/ShareWithClinicianScreen.swift"
+    printf 'enum ChartDetailStore {\n'
+    sed -n '/func measurementsFromSeriesPoints/,/^    }/p' "$app/Stores/ChartDetailStore+Loading.swift"
+    printf '}\n'
+} > "$build/Sources/overview/Pieces.swift"
 python3 "$here/cases.py" "$ios" "$here/types.txt" "$here/more.json" > "$build/cases.json"
 
 cd "$build"

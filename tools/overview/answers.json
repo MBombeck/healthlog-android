@@ -2577,5 +2577,1018 @@
    "hrvConfirmed": true
   },
   "resolution": "10min"
+ },
+ "GET /api/auth/me/documents-auto-ai-read": {
+  "documentsAutoAiRead": false
+ },
+ "PATCH /api/auth/me/documents-auto-ai-read": {
+  "documentsAutoAiRead": true
+ },
+ "GET /api/insights/settings": {
+  "connected": true,
+  "privacyMode": "aggregated"
+ },
+ "PUT /api/insights/settings": {
+  "updated": true
+ },
+ "GET /api/auth/me/disable-coach": {
+  "disableCoach": false
+ },
+ "PATCH /api/auth/me/disable-coach": {
+  "disableCoach": true
+ },
+ "GET /api/auth/me/coach-prefs": {
+  "tone": "warm",
+  "verbosity": "default",
+  "defaultWindow": "last90days",
+  "excludeMetrics": [
+   "WEIGHT"
+  ],
+  "laterField": {
+   "kept": [
+    1,
+    2.5,
+    null
+   ]
+  },
+  "updatedAt": "2026-12-20T08:00:00.000Z"
+ },
+ "PUT /api/auth/me/coach-prefs": {
+  "tone": "warm",
+  "verbosity": "default",
+  "defaultWindow": "last90days",
+  "excludeMetrics": [
+   "WEIGHT"
+  ],
+  "laterField": {
+   "kept": [
+    1,
+    2.5,
+    null
+   ]
+  },
+  "updatedAt": "2026-12-23T09:00:00.000Z"
+ },
+ "coach.settings GET /api/auth/me": {
+  "coachReasoning": {
+   "level": "low",
+   "preference": "medium",
+   "maxLevel": "low",
+   "available": true,
+   "offIsReal": false,
+   "source": "admin_cap"
+  }
+ },
+ "home.layout.refused PUT /api/dashboard/widgets": {
+  "status": 422,
+  "body": {
+   "data": null,
+   "error": "Invalid layout"
+  }
+ },
+ "home.tiles GET /api/measurements": {
+  "measurements": [
+   {
+    "id": "w2",
+    "type": "WEIGHT",
+    "value": 78.2,
+    "unit": "kg",
+    "measuredAt": "2026-12-19T07:00:00.000Z",
+    "source": "MANUAL"
+   },
+   {
+    "id": "w1",
+    "type": "WEIGHT",
+    "value": 79,
+    "unit": "kg",
+    "measuredAt": "2026-12-01T07:00:00.000Z",
+    "source": "MANUAL"
+   },
+   {
+    "id": "s1",
+    "type": "BLOOD_PRESSURE_SYS",
+    "value": 124,
+    "unit": "mmHg",
+    "measuredAt": "2026-10-01T07:00:00.000Z",
+    "source": "MANUAL"
+   },
+   {
+    "id": "d1",
+    "type": "BLOOD_PRESSURE_DIA",
+    "value": 81,
+    "unit": "mmHg",
+    "measuredAt": "2026-10-01T07:00:00.000Z",
+    "source": "MANUAL"
+   }
+  ],
+  "meta": {
+   "total": 4,
+   "limit": 400,
+   "offset": 0
+  }
+ },
+ "home.tiles GET /api/measurements/series": {
+  "kind": "pulse",
+  "points": [
+   {
+    "id": "p1",
+    "at": "2026-11-30T08:00:00.000Z",
+    "value": 62
+   },
+   {
+    "id": "p2",
+    "at": "2026-12-21T08:00:00.000Z",
+    "value": 58
+   }
+  ],
+  "stats": {
+   "min": 58,
+   "max": 62,
+   "avg": 60,
+   "count": 2
+  }
+ },
+ "timeline.store GET /api/timeline": {
+  "zoom": "range",
+  "range": {
+   "from": "2026-10-01",
+   "to": "2026-12-23",
+   "dataFrom": "2024-03-02"
+  },
+  "bucket": "week",
+  "lanes": [
+   {
+    "key": "life",
+    "items": [
+     {
+      "id": "life1",
+      "kind": "lifeEvent",
+      "start": "2026-11-05",
+      "end": null,
+      "open": false,
+      "label": "Moved"
+     },
+     {
+      "id": "trip",
+      "kind": "travel",
+      "start": "2026-11-20",
+      "end": "2026-12-02",
+      "open": false,
+      "label": "Norway"
+     }
+    ]
+   },
+   {
+    "key": "illness",
+    "items": [
+     {
+      "id": "flu",
+      "kind": "episode",
+      "start": "2026-11-20",
+      "end": "2026-11-25",
+      "open": false,
+      "label": "Flu"
+     },
+     {
+      "id": "cold",
+      "kind": "episode",
+      "start": "2026-11-24",
+      "end": "2026-11-28",
+      "open": false,
+      "label": "Cold"
+     },
+     {
+      "id": "cough",
+      "kind": "episode",
+      "start": "2026-12-01",
+      "end": null,
+      "open": true,
+      "label": "Cough"
+     },
+     {
+      "id": "asthma",
+      "kind": "chronic",
+      "start": "2019-05-01",
+      "end": null,
+      "open": true,
+      "label": "Asthma",
+      "startKnown": false
+     },
+     {
+      "id": "odd",
+      "kind": "laterKind",
+      "start": "2026-12-10",
+      "end": null,
+      "open": false,
+      "label": "Odd"
+     },
+     {
+      "id": "nodate",
+      "kind": "episode",
+      "start": "sometime",
+      "end": null,
+      "open": false,
+      "label": "No date"
+     }
+    ]
+   },
+   {
+    "key": "allergies",
+    "items": [
+     {
+      "id": "pollen",
+      "kind": "allergy",
+      "start": "2020-01-01",
+      "end": null,
+      "open": true,
+      "label": "Pollen"
+     }
+    ]
+   },
+   {
+    "key": "medications",
+    "items": [
+     {
+      "id": "m1",
+      "kind": "medication",
+      "start": "2026-01-01",
+      "end": null,
+      "open": true,
+      "label": "Lisinopril",
+      "sub": "20 mg",
+      "group": "m1"
+     },
+     {
+      "id": "m1c1",
+      "kind": "course",
+      "start": "2026-01-01",
+      "end": "2026-06-30",
+      "open": false,
+      "label": "Course 1",
+      "group": "m1"
+     },
+     {
+      "id": "m1c2",
+      "kind": "course",
+      "start": "2026-08-01",
+      "end": "2026-11-10",
+      "open": false,
+      "label": "Course 2",
+      "group": "m1"
+     },
+     {
+      "id": "m1d1",
+      "kind": "doseChange",
+      "start": "2026-01-01",
+      "end": null,
+      "open": false,
+      "label": "Dose",
+      "sub": "5 mg",
+      "group": "m1"
+     },
+     {
+      "id": "m1d2",
+      "kind": "doseChange",
+      "start": "2026-04-15",
+      "end": null,
+      "open": false,
+      "label": "Dose",
+      "sub": "10 mg",
+      "group": "m1"
+     },
+     {
+      "id": "m1d3",
+      "kind": "doseChange",
+      "start": "2026-07-10",
+      "end": null,
+      "open": false,
+      "label": "Dose",
+      "sub": "15 mg",
+      "group": "m1"
+     },
+     {
+      "id": "m1d4",
+      "kind": "doseChange",
+      "start": "2026-12-03",
+      "end": null,
+      "open": false,
+      "label": "Dose",
+      "sub": "20 mg",
+      "group": "m1"
+     },
+     {
+      "id": "m1p1",
+      "kind": "pause",
+      "start": "2026-10-12",
+      "end": "2026-10-18",
+      "open": false,
+      "label": "Pause",
+      "group": "m1"
+     },
+     {
+      "id": "m2",
+      "kind": "medication",
+      "start": "2026-12-18",
+      "end": "2026-12-18",
+      "open": false,
+      "label": "Ibuprofen",
+      "sub": "400 mg"
+     },
+     {
+      "id": "m3",
+      "kind": "medication",
+      "start": "2025-02-01",
+      "end": "2026-10-20",
+      "open": false,
+      "label": "Magnesium"
+     },
+     {
+      "id": "m4",
+      "kind": "medication",
+      "start": "2026-12-15",
+      "end": null,
+      "open": true,
+      "label": "Vitamin D",
+      "sub": "1000 IU",
+      "group": "m4"
+     }
+    ]
+   },
+   {
+    "key": "visits",
+    "items": [
+     {
+      "id": "v1",
+      "kind": "visit",
+      "start": "2026-12-02",
+      "end": null,
+      "open": false,
+      "label": "Cardiology"
+     }
+    ]
+   },
+   {
+    "key": "documents",
+    "items": [
+     {
+      "id": "doc1",
+      "kind": "document",
+      "start": "2026-12-22",
+      "end": null,
+      "open": false,
+      "label": "Letter"
+     }
+    ]
+   },
+   {
+    "key": "labs",
+    "items": [
+     {
+      "id": "lab1",
+      "kind": "labDay",
+      "start": "2026-12-01",
+      "end": null,
+      "open": false,
+      "label": "Lab",
+      "sub": "12"
+     }
+    ]
+   }
+  ],
+  "series": [
+   {
+    "key": "WEIGHT",
+    "unit": "kg",
+    "points": [
+     {
+      "t": "2026-11-16",
+      "mean": 82.4,
+      "count": 4
+     },
+     {
+      "t": "2026-11-30",
+      "mean": 81.9,
+      "count": 2
+     },
+     {
+      "t": "2026-12-07",
+      "mean": 81.5,
+      "count": 5
+     }
+    ]
+   },
+   {
+    "key": "RESTING_HEART_RATE",
+    "unit": "bpm",
+    "points": []
+   }
+  ],
+  "availableSeries": [
+   "WEIGHT",
+   "RESTING_HEART_RATE"
+  ],
+  "availableLabs": [
+   {
+    "key": "lab:ldl",
+    "biomarkerId": "ldl",
+    "name": "LDL",
+    "panel": "Lipids",
+    "unit": "mg/dL"
+   }
+  ],
+  "labSeries": [
+   {
+    "key": "lab:ldl",
+    "biomarkerId": "ldl",
+    "name": "LDL",
+    "panel": null,
+    "unit": "mg/dL",
+    "band": {
+     "low": null,
+     "high": 115
+    },
+    "points": [
+     {
+      "id": "l1",
+      "date": "2026-12-01",
+      "value": 124.5,
+      "rangeStatus": "above"
+     },
+     {
+      "id": "l2",
+      "date": "2026-05-03",
+      "value": 101,
+      "rangeStatus": "in-range"
+     }
+    ],
+    "excluded": 0
+   }
+  ],
+  "symptomSeries": [
+   {
+    "key": "symptom:head",
+    "definitionId": "head",
+    "label": "Headache",
+    "isActive": true,
+    "points": [
+     {
+      "t": "2026-11-30",
+      "mean": 3.5,
+      "count": 2
+     }
+    ]
+   }
+  ],
+  "availableSymptoms": []
+ },
+ "timeline.refused GET /api/timeline": {
+  "status": 403,
+  "body": {
+   "data": null,
+   "error": "Forbidden"
+  }
+ },
+ "sharing.form GET /api/meta/capabilities": {
+  "apiContractVersion": "1.34.2",
+  "derivedMetricIds": [
+   "HEALTH_SCORE",
+   "SAME_TIME_BASELINE"
+  ],
+  "fhir": {
+   "atcSystem": "http://www.whocc.no/atc",
+   "germanAtcDefaultLocales": [
+    "de"
+   ],
+   "operations": [
+    "Patient/$everything"
+   ],
+   "resourceTypes": [
+    "Patient",
+    "Observation"
+   ],
+   "restBaseUrl": "/api/fhir",
+   "scopeMintable": false,
+   "searchParams": [
+    "_count",
+    "_offset"
+   ],
+   "snomedRoute": "http://snomed.info/sct"
+  },
+  "ingest": {
+   "computedScores": [
+    "RECOVERY_SCORE"
+   ],
+   "eventTypes": [
+    "IRREGULAR_RHYTHM"
+   ],
+   "quantityTypes": [
+    {
+     "hk": "HKQuantityTypeIdentifierBodyMass",
+     "type": "WEIGHT",
+     "unit": "kg"
+    }
+   ],
+   "writeAllowlist": [
+    "APPLE_HEALTH",
+    "MANUAL"
+   ]
+  },
+  "layoutTileIds": [
+   "trends"
+  ],
+  "metricStatusIds": [
+   "bp"
+  ],
+  "share": {
+   "groups": [
+    "identity",
+    "vitals",
+    "sensitive"
+   ],
+   "leaves": [
+    "PATIENT_IDENTITY",
+    "INSURANCE",
+    "WEIGHT",
+    "MOOD",
+    "CYCLE"
+   ],
+   "maxDays": 90,
+   "reportDownload": [
+    "fhir",
+    "pdf"
+   ],
+   "selectionVersion": 2,
+   "supported": true
+  },
+  "vitalsBaselineTypes": [
+   "HEART_RATE"
+  ]
+ },
+ "sharing.form GET /api/auth/me/report-selection": {
+  "profile": {
+   "format": "package",
+   "includeCharts": true,
+   "leaves": [
+    "INSURANCE",
+    "WEIGHT",
+    "LAB_RESULTS"
+   ],
+   "rangeDays": 90,
+   "v": 2
+  }
+ },
+ "sharing.form PUT /api/auth/me/report-selection": {
+  "profile": {
+   "format": "fhir",
+   "includeCharts": false,
+   "leaves": [
+    "WEIGHT"
+   ],
+   "rangeDays": 365,
+   "v": 2
+  }
+ },
+ "home.digestStore GET /api/daily/digest": {
+  "generatedAt": "2026-11-26T07:00:00Z",
+  "line": "A calm day.",
+  "phase": "final",
+  "score": {
+   "band": "green",
+   "delta": 2,
+   "steadyWeeks": 3,
+   "value": 78
+  },
+  "sleepPending": false,
+  "today": [
+   {
+    "href": "/insights/sleep",
+    "kind": "sleep",
+    "label": "Sleep",
+    "value": "7 h 20 min, close to your usual"
+   },
+   {
+    "href": "/cycle",
+    "kind": "cycle",
+    "label": "Cycle",
+    "moduleKey": "cycle",
+    "value": "Day 12"
+   },
+   {
+    "href": "/medications",
+    "kind": "medications",
+    "label": "Medications",
+    "moduleKey": "medications",
+    "value": "3 of 5 taken"
+   },
+   {
+    "href": "/insights",
+    "kind": "vitals",
+    "label": "Vitals",
+    "value": "3 in range"
+   }
+  ],
+  "worthALook": [
+   {
+    "actions": [
+     {
+      "href": "/medications",
+      "intent": "dose.log",
+      "labelKey": "daily.action.logDose"
+     }
+    ],
+    "body": "Lisinopril is due today.",
+    "kind": "dose_window",
+    "moduleKey": "medications",
+    "status": "warning",
+    "title": "Medication due"
+   },
+   {
+    "actions": [
+     {
+      "href": null,
+      "intent": "coach.checkin.keep:plan_1",
+      "labelKey": "daily.action.keep"
+     },
+     {
+      "href": null,
+      "intent": "coach.checkin.letGo:plan_1",
+      "labelKey": "daily.action.letGo"
+     }
+    ],
+    "body": "Day 5 of 14.",
+    "kind": "coach_checkin",
+    "status": "info",
+    "title": "Still on your walking plan?"
+   },
+   {
+    "actions": [],
+    "body": "",
+    "itemKey": "milestone:30d",
+    "kind": "milestone",
+    "status": "success",
+    "title": "30 days logged"
+   }
+  ],
+  "asks": [
+   {
+    "itemKey": "ask-1",
+    "kind": "WEIGHT",
+    "title": "Your weight?"
+   },
+   {
+    "itemKey": "ask-2",
+    "kind": "BLOOD_PRESSURE",
+    "title": "Your blood pressure?"
+   }
+  ]
+ },
+ "home.hintsStore GET /api/auth/me": {
+  "dismissedHints": [
+   "ai-setup",
+   "correlation-seasonal.SLEEP"
+  ]
+ },
+ "home.hintsStore PATCH /api/auth/me/dismissed-hints": {
+  "dismissedHints": [
+   "ai-setup",
+   "correlation-seasonal.SLEEP",
+   "labs-changes.a"
+  ]
+ },
+ "home.hintsStore.refused PATCH /api/auth/me/dismissed-hints": {
+  "status": 422,
+  "body": {
+   "data": null,
+   "error": "Invalid hint"
+  }
+ },
+ "home.scoreConfigStore GET /api/auth/me/health-score-config": {
+  "pillars": [
+   "SLEEP",
+   "ACTIVITY"
+  ],
+  "excludedPillars": [
+   "BLOOD_PRESSURE",
+   "VO2MAX_NEXT"
+  ],
+  "hasSelection": true,
+  "version": 3
+ },
+ "home.scoreConfigStore.refused GET /api/auth/me/health-score-config": {
+  "pillars": [
+   "SLEEP",
+   "ACTIVITY"
+  ],
+  "excludedPillars": [
+   "BLOOD_PRESSURE",
+   "VO2MAX_NEXT"
+  ],
+  "hasSelection": true,
+  "version": 3
+ },
+ "home.scoreConfigStore.refused PATCH /api/auth/me/health-score-config": {
+  "status": 422,
+  "body": {
+   "data": null,
+   "error": "Too narrow",
+   "meta": {
+    "errorCode": "health_score_config.too_narrow",
+    "reason": "too_few_pillars"
+   }
+  }
+ },
+ "home.scoreStore GET /api/dashboard/snapshot": {
+  "briefingStale": false,
+  "briefingState": "ready",
+  "healthScore": {
+   "band": "yellow",
+   "bandSetter": "SLEEP",
+   "composition": [
+    "BLOOD_PRESSURE",
+    "ACTIVITY",
+    "SLEEP",
+    "WELLBEING"
+   ],
+   "confidence": {
+    "band": "medium",
+    "score": 82
+   },
+   "delta": null,
+   "deltaReason": "algorithm_changed",
+   "restMode": {
+    "active": true,
+    "episodeCount": 2,
+    "since": "2026-07-24T06:00:00.000Z"
+   },
+   "returnToBand": {
+    "daysInside": 3,
+    "metricType": "RESTING_HEART_RATE"
+   },
+   "score": 71,
+   "scoreVersion": 2,
+   "tension": {
+    "band": "yellow",
+    "negative": [
+     "rhr"
+    ],
+    "positive": [
+     "hrv"
+    ]
+   },
+   "compositionNotice": {
+    "itemKey": "score:2026-12",
+    "left": [
+     "WELLBEING"
+    ],
+    "joined": [
+     "SLEEP"
+    ],
+    "dismissed": false
+   }
+  },
+  "scoreRings": [
+   {
+    "band": "yellow",
+    "id": "READINESS",
+    "score": 63
+   },
+   {
+    "band": "yellow",
+    "doses": {
+     "scheduled": 3,
+     "taken": 1
+    },
+    "id": "MED_COMPLIANCE",
+    "score": 42
+   }
+  ]
+ },
+ "records.store GET /api/personal-records": [
+  {
+   "id": "r1",
+   "userId": "u",
+   "metricType": "WEIGHT",
+   "metricSlot": null,
+   "direction": "MIN",
+   "value": 80,
+   "unit": "kg",
+   "achievedAt": "2026-12-21T07:00:00.000Z",
+   "sourceMeasurementId": null,
+   "source": "MANUAL",
+   "externalId": null,
+   "createdAt": "2026-12-21T07:00:00.000Z"
+  },
+  {
+   "id": "r2",
+   "userId": "u",
+   "metricType": "WEIGHT",
+   "metricSlot": null,
+   "direction": "MIN",
+   "value": 82.5,
+   "unit": " KG ",
+   "achievedAt": "2026-11-30T07:00:00.000Z",
+   "sourceMeasurementId": null,
+   "source": "MANUAL",
+   "externalId": null,
+   "createdAt": "2026-11-30T07:00:00.000Z"
+  },
+  {
+   "id": "r3",
+   "userId": "u",
+   "metricType": "VO2_MAX",
+   "metricSlot": null,
+   "direction": "MAX",
+   "value": 44,
+   "unit": "ml",
+   "achievedAt": "2026-02-10T07:00:00.000Z",
+   "sourceMeasurementId": null,
+   "source": "MANUAL",
+   "externalId": null,
+   "createdAt": "2026-02-10T07:00:00.000Z"
+  },
+  {
+   "id": "r4",
+   "userId": "u",
+   "metricType": "ACTIVITY_STEPS",
+   "metricSlot": "Longest streak of 10,000",
+   "direction": "MAX",
+   "value": 7,
+   "unit": "days",
+   "achievedAt": "2024-02-10T07:00:00.000Z",
+   "sourceMeasurementId": null,
+   "source": "MANUAL",
+   "externalId": null,
+   "createdAt": "2024-02-10T07:00:00.000Z"
+  },
+  {
+   "id": "r5",
+   "userId": "u",
+   "metricType": "SOMETHING_NEW",
+   "metricSlot": null,
+   "direction": "MAX",
+   "value": 0,
+   "unit": "kg",
+   "achievedAt": "2026-12-23T07:00:00.000Z",
+   "sourceMeasurementId": null,
+   "source": "MANUAL",
+   "externalId": null,
+   "createdAt": "2026-12-23T07:00:00.000Z"
+  },
+  {
+   "id": "r6",
+   "userId": "u",
+   "metricType": "SOMETHING_NEW",
+   "metricSlot": null,
+   "direction": "MAX",
+   "value": 3,
+   "unit": "kg",
+   "achievedAt": "2026-12-19T07:00:00.000Z",
+   "sourceMeasurementId": null,
+   "source": "MANUAL",
+   "externalId": null,
+   "createdAt": "2026-12-19T07:00:00.000Z"
+  }
+ ],
+ "sharing.links GET /api/share-links": {
+  "shareLinks": [
+   {
+    "id": "link-1",
+    "label": "link-1",
+    "rangeStart": "2026-01-01",
+    "rangeEnd": null,
+    "resourceTypes": [],
+    "allowFhirApi": false,
+    "expiresAt": "2027-01-01T00:00:00Z",
+    "createdAt": "2026-12-01T00:00:00Z",
+    "revokedAt": null,
+    "lastAccessAt": null,
+    "accessCount": 0,
+    "active": true,
+    "needsReselection": false
+   },
+   {
+    "id": "link-9",
+    "label": "link-9",
+    "rangeStart": "2026-01-01",
+    "rangeEnd": null,
+    "resourceTypes": [],
+    "allowFhirApi": false,
+    "expiresAt": "2027-01-01T00:00:00Z",
+    "createdAt": "2026-12-01T00:00:00Z",
+    "revokedAt": null,
+    "lastAccessAt": null,
+    "accessCount": 0,
+    "active": false,
+    "needsReselection": true
+   }
+  ]
+ },
+ "sharing.links.refused GET /api/share-links": {
+  "shareLinks": [
+   {
+    "id": "link-1",
+    "label": "link-1",
+    "rangeStart": "2026-01-01",
+    "rangeEnd": null,
+    "resourceTypes": [],
+    "allowFhirApi": false,
+    "expiresAt": "2027-01-01T00:00:00Z",
+    "createdAt": "2026-12-01T00:00:00Z",
+    "revokedAt": null,
+    "lastAccessAt": null,
+    "accessCount": 0,
+    "active": true,
+    "needsReselection": false
+   },
+   {
+    "id": "link-9",
+    "label": "link-9",
+    "rangeStart": "2026-01-01",
+    "rangeEnd": null,
+    "resourceTypes": [],
+    "allowFhirApi": false,
+    "expiresAt": "2027-01-01T00:00:00Z",
+    "createdAt": "2026-12-01T00:00:00Z",
+    "revokedAt": null,
+    "lastAccessAt": null,
+    "accessCount": 0,
+    "active": false,
+    "needsReselection": true
+   }
+  ]
+ },
+ "sharing.links.refused POST /api/share-links": {
+  "status": 401,
+  "body": {
+   "data": null,
+   "error": "Step up",
+   "meta": {
+    "errorCode": "auth.stepup.required"
+   }
+  }
+ },
+ "sharing.links.refused DELETE /api/share-links/link-1": {
+  "status": 400,
+  "body": {
+   "data": null,
+   "error": "No"
+  }
+ },
+ "coach.stores.refused GET /api/insights/chat": {
+  "conversations": [
+   {
+    "id": "conversation-1",
+    "title": "Sleep",
+    "createdAt": "2026-12-20T08:00:00.000Z",
+    "updatedAt": "2026-12-21T08:00:00.000Z",
+    "messageCount": 3
+   },
+   {
+    "id": "c2"
+   }
+  ],
+  "nextCursor": "cursor-1"
+ },
+ "coach.stores.refused GET /api/insights/chat/conversation-1": {
+  "status": 403,
+  "body": {
+   "data": null,
+   "error": "AI is off",
+   "meta": {
+    "errorCode": "ai.record.notPermitted",
+    "capability": "coach",
+    "reason": "record"
+   }
+  }
+ },
+ "coach.stores.refused DELETE /api/insights/chat/conversation-1": {
+  "status": 400,
+  "body": {
+   "data": null,
+   "error": "No"
+  }
+ },
+ "coach.stores.refused GET /api/insights/coach/facts": {
+  "facts": [
+   {
+    "id": "fact-1",
+    "category": "habit",
+    "text": "Runs"
+   }
+  ]
+ },
+ "coach.stores.refused DELETE /api/insights/coach/facts/fact-1": {
+  "status": 400,
+  "body": {
+   "data": null,
+   "error": "No"
+  }
+ },
+ "coach.stores.refused DELETE /api/insights/coach/facts": {
+  "status": 400,
+  "body": {
+   "data": null,
+   "error": "No"
+  }
  }
 }

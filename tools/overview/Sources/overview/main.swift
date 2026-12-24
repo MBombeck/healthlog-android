@@ -22,4 +22,6 @@ try await homeFlows()
 try await insightsFlows()
 try await coachFlows()
 try await recordFlows()
+try await storeFlows()
+try await moreStoreFlows()
 for flow in flows { try write(flow, to: arguments[5] + "/\(flow["flow"]!).json") }

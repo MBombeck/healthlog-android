@@ -33,13 +33,31 @@ for file in Stores/MedicationsStore*.swift Stores/MedicationDetailStore*.swift S
     Stores/MedicationVisibilityStore.swift Stores/MedicationSlotMaterializationGate.swift Stores/UndoCoordinator.swift \
     Services/AuthenticatedSessionLease.swift Services/MedicationReminderCompletion.swift Services/MedicationTakeInstant.swift DesignSystem/HLTimeFormat.swift DesignSystem/HLDateFormat.swift \
     Screens/Charts/MetricChartMath.swift Screens/Medications/MedicationQuickIntakeValues.swift \
-    WidgetShared/ExternalTakeLog.swift WidgetShared/MedicationDoseVocabulary.swift; do
+    WidgetShared/ExternalTakeLog.swift WidgetShared/MedicationDoseVocabulary.swift \
+    WatchConnectivity/WatchPayload.swift WatchConnectivity/WatchSnapshot+NextDose.swift WatchConnectivity/WatchSnapshot+Extras.swift \
+    WatchConnectivity/WatchSnapshot+Today.swift WatchConnectivity/WatchEntryUnits.swift WatchConnectivity/WatchDoseTracker.swift; do
     for swift in "$build/ios/HealthLog/"$file; do
         awk '/^import / && !done { print; print "@testable import HealthLogCore"; done = 1; next } { print }' "$swift" \
             | awk '/^(public )?extension AppContainer \{/ { skip = 1 } !skip { print } skip && /^\}$/ { skip = 0 }' \
             > "$build/Sources/requests/stores/$(basename "$swift")"
     done
 done
+
+# The rules for the watch decide whether the list of today asks for the day before as well.
+functions() { # <file> <names>
+    file="$build/ios/HealthLog/$1"
+    shift
+    for name in "$@"; do
+        awk -v start="^    static func $name\\\\(" '$0 ~ start { on = 1 } on { print } on && /^    }/ { exit }' "$file" | grep . || { echo "$file has no $name" >&2; exit 1; }
+    done
+}
+{
+    printf 'import Foundation\n@testable import HealthLogCore\n\nextension WatchSnapshot {\n'
+    functions WatchConnectivity/WatchSnapshotBuilder.swift plannedDoses nameableUntil isSlot openUntil dayCalendar
+    printf '}\n\nenum MedicationLiveActivityPlan {\n'
+    functions LiveActivity/MedicationLiveActivityPlan.swift isOwed
+    echo '}'
+} > "$build/Sources/requests/stores/WatchRules.swift"
 
 # Two repositories the core leaves out, because their answers are declared beside a screen.
 for name in Passkey:PasskeyEntry:PasskeyManagementScreen Withings:WithingsStatus:WithingsIntegrationScreen; do

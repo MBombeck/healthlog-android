@@ -16,6 +16,8 @@ enum AppContainer {
     static func reconcileCriticalAlarms(medications: [Medication], alarmEnabled _: (String) -> Bool, resolvedSlots _: [MedicationReminderCompletion.ResolvedSlot], accountTimeZone _: TimeZone, onSchedulingFailures _: @escaping @MainActor (Set<String>) -> Void) -> [Medication] { medications }
 }
 
+enum FeatureTips { static func noteDose(_: IntakeStatus, outcome _: MedicationsStore.WriteOutcome) {} }
+
 enum MeasurementsStore {
     static func backfillPartitionToken(for owner: String) -> String { owner }
 }

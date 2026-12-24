@@ -428,7 +428,7 @@ class SyncWorker(context: Context, params: WorkerParameters) : CoroutineWorker(c
          * picks up changed constraints after an app update. WorkManager itself
          * reschedules after a reboot.
          */
-        suspend fun schedulePeriodic(context: Context) {
+        suspend fun schedulePeriodic(context: Context, delayHours: Long = 0) {
             val request = PeriodicWorkRequestBuilder<SyncWorker>(1, TimeUnit.HOURS)
                 .setConstraints(
                     Constraints.Builder()
@@ -436,6 +436,7 @@ class SyncWorker(context: Context, params: WorkerParameters) : CoroutineWorker(c
                         .setRequiresBatteryNotLow(true)
                         .build(),
                 )
+                .setInitialDelay(delayHours, TimeUnit.HOURS)
                 .setBackoffCriteria(BackoffPolicy.EXPONENTIAL, 15, TimeUnit.MINUTES)
                 .setInputData(workDataOf(KEY_TRIGGER to TRIGGER_PERIODIC))
                 .build()
@@ -584,6 +585,17 @@ class SyncWorker(context: Context, params: WorkerParameters) : CoroutineWorker(c
 
         fun cancelPeriodic(context: Context) {
             WorkManager.getInstance(context).cancelUniqueWork(PERIODIC)
+        }
+
+        /** The user stopped the run at work, whichever it is. The next one goes on from there, an hour from now if the hourly run was the one. */
+        suspend fun stop(context: Context) {
+            val wm = WorkManager.getInstance(context)
+            val hourlyRuns = wm.getWorkInfosForUniqueWorkFlow(PERIODIC).first().any { it.state == WorkInfo.State.RUNNING }
+            wm.cancelUniqueWork(ONE_TIME)
+            wm.cancelUniqueWork(CONTINUE)
+            if (!hourlyRuns) return
+            cancelPeriodic(context)
+            schedulePeriodic(context, delayHours = 1)
         }
 
         fun cancelAll(context: Context) {

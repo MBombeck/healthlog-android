@@ -64,7 +64,7 @@
 215 201 155 34	role=button label=2025년 12월 20일 actionable=True
 32 256 200 18	role=staticText label=이 기간에 기록한 복용은 기록에 남아요.
 32 298 338 44	id=med.courses.edit.delete role=button label=복용 기간 삭제 actionable=True
-150 72 102 25	role=staticText label=복용 기간 수정 heading=True
+150 71 102 25	role=staticText label=복용 기간 수정 heading=True
 16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
 342 62 44 44	id=med.courses.edit.save role=button label=저장 actionable=True
 32 147 42 22	text=시작일 lines=1
@@ -73,4 +73,4 @@
 227 206 131 25	text=2025년 12월 20일 lines=1
 32 256 200 18	text=이 기간에 기록한 복용은 기록에 남아요. lines=1
 32 309 91 22	text=복용 기간 삭제 lines=1
-150 72 102 25	text=복용 기간 수정 lines=1
+150 71 102 25	text=복용 기간 수정 lines=1

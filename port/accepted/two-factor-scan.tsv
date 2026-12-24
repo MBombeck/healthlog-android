@@ -1,0 +1,74 @@
+# englishDark
+16 144 126 18	role=staticText label=Scan the QR code
+16 410 151 14	role=staticText label=Or enter this key manually:
+16 436 164 19	role=staticText label=EXAM PLEE XAMP LE
+16 467 210 14	role=staticText label=Enter the 6-digit code from your app:
+28 506 346 20	role=textField label=Enter the 6-digit code from your app: actionable=True
+16 550 370 48	role=button label=Continue actionable=True
+132 90 139 20	role=staticText label=Set up two-factor heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Close actionable=True
+16 144 126 18	text=Scan the QR code lines=1
+16 410 151 14	text=Or enter this key manually: lines=1
+16 436 164 19	text=EXAM PLEE XAMP LE lines=1
+16 467 210 14	text=Enter the 6-digit code from your app: lines=1
+28 506 346 20	lines=1
+165 564 72 20	text=Continue lines=1
+165 564 72 20	text=Continue lines=1
+165 564 72 20	text=Continue lines=1
+132 90 139 20	text=Set up two-factor lines=1
+# germanLargestFont
+16 144 262 32	role=staticText label=Scanne den QR-Code
+16 424 370 61	role=staticText label=Oder gib diesen Schlüssel manuell ein:
+16 497 283 33	role=staticText label=EXAM PLEE XAMP LE
+16 542 370 61	role=staticText label=Gib den 6-stelligen Code aus deiner App ein:
+28 627 346 35	role=textField label=Gib den 6-stelligen Code aus deiner App ein: actionable=True
+16 685 370 48	role=button label=Weiter actionable=True
+111 90 180 20	role=staticText label=Zwei-Faktor einrichten heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Schließen actionable=True
+16 144 262 32	text=Scanne den QR-Code lines=1
+16 424 370 61	text=Oder gib diesen Schlüssel manuell ein: lines=2
+16 497 283 33	text=EXAM PLEE XAMP LE lines=1
+16 542 370 61	text=Gib den 6-stelligen Code aus deiner App ein: lines=2
+28 627 346 35	lines=1
+158 692 86 35	text=Weiter lines=1
+158 692 86 35	text=Weiter
+158 692 0 0	text=a a
+158 692 0 0	text=aa
+158 692 86 35	text=Weiter lines=1
+111 90 180 20	text=Zwei-Faktor einrichten lines=1
+# germanLight
+16 144 152 18	role=staticText label=Scanne den QR-Code
+16 410 217 14	role=staticText label=Oder gib diesen Schlüssel manuell ein:
+16 436 164 19	role=staticText label=EXAM PLEE XAMP LE
+16 467 252 14	role=staticText label=Gib den 6-stelligen Code aus deiner App ein:
+28 506 346 20	role=textField label=Gib den 6-stelligen Code aus deiner App ein: actionable=True
+16 550 370 48	role=button label=Weiter actionable=True
+111 90 180 20	role=staticText label=Zwei-Faktor einrichten heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Schließen actionable=True
+16 144 152 18	text=Scanne den QR-Code lines=1
+16 410 217 14	text=Oder gib diesen Schlüssel manuell ein: lines=1
+16 436 164 19	text=EXAM PLEE XAMP LE lines=1
+16 467 252 14	text=Gib den 6-stelligen Code aus deiner App ein: lines=1
+28 506 346 20	lines=1
+175 564 52 20	text=Weiter lines=1
+175 564 51 20	text=Weiter lines=1
+175 564 51 20	text=Weiter lines=1
+111 90 180 20	text=Zwei-Faktor einrichten lines=1
+# koreanLight
+16 144 84 22	role=staticText label=QR 코드 스캔
+16 414 152 18	role=staticText label=또는 이 키를 직접 입력하세요:
+16 444 164 19	role=staticText label=EXAM PLEE XAMP LE
+16 475 193 18	role=staticText label=앱에 표시된 6자리 코드를 입력하세요:
+28 517 346 20	role=textField label=앱에 표시된 6자리 코드를 입력하세요: actionable=True
+16 561 370 48	role=button label=계속 actionable=True
+145 87 113 25	role=staticText label=2단계 인증 설정 heading=True
+16 78 44 44	id=hl.sheet.close role=button label=닫기 actionable=True
+16 144 84 22	text=QR 코드 스캔 lines=1
+16 414 152 18	text=또는 이 키를 직접 입력하세요: lines=1
+16 444 164 19	text=EXAM PLEE XAMP LE lines=1
+16 475 193 18	text=앱에 표시된 6자리 코드를 입력하세요: lines=1
+28 517 346 20	lines=1
+185 573 32 25	text=계속 lines=1
+185 573 31 25	text=계속 lines=1
+185 573 31 25	text=계속 lines=1
+145 87 113 25	text=2단계 인증 설정 lines=1

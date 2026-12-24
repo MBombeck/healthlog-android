@@ -1,36 +1,28 @@
 # englishDark
-32 136 338 76	role=staticText label=Asks for fingerprint, face or the code of the phone every time you open or return to the app.
-32 136 338 44	role=staticText label=App lock
-309 144 61 28	id=settings.advanced.biometricLockToggle role=switch value=1 actionable=True
+32 136 338 76	id=settings.advanced.biometricLockToggle role=switch label=App lock, Asks for fingerprint, face or the code of the phone every time you open or return to the app. value=1 actionable=True
 129 74 144 20	role=staticText label=Privacy & security heading=True
 16 62 44 44	id=BackButton role=button label=Back actionable=True
 32 149 62 18	text=App lock lines=1
 32 182 338 30	text=Asks for fingerprint, face or the code of the phone every time you open or return to the app. lines=2
 129 74 144 20	text=Privacy & security lines=1
 # germanLargestFont
-32 136 338 171	role=staticText label=Verlangt Fingerabdruck, Gesicht oder den Code des Telefons bei jedem Öffnen oder Zurückkehren in die App.
-32 136 338 44	role=staticText label=App-Sperre
-309 144 61 28	id=settings.advanced.biometricLockToggle role=switch value=1 actionable=True
+32 136 338 171	id=settings.advanced.biometricLockToggle role=switch label=App-Sperre, Verlangt Fingerabdruck, Gesicht oder den Code des Telefons bei jedem Öffnen oder Zurückkehren in die App. value=1 actionable=True
 101 74 200 20	role=staticText label=Datenschutz & Sicherheit heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 32 142 140 32	text=App-Sperre lines=1
 32 182 338 125	text=Verlangt Fingerabdruck, Gesicht oder den Code des Telefons bei jedem Öffnen oder Zurückkehren in die App. lines=4
 101 74 200 20	text=Datenschutz & Sicherheit lines=1
 # germanLight
-32 136 338 76	role=staticText label=Verlangt Fingerabdruck, Gesicht oder den Code des Telefons bei jedem Öffnen oder Zurückkehren in die App.
-32 136 338 44	role=staticText label=App-Sperre
-309 144 61 28	id=settings.advanced.biometricLockToggle role=switch value=1 actionable=True
+32 136 338 76	id=settings.advanced.biometricLockToggle role=switch label=App-Sperre, Verlangt Fingerabdruck, Gesicht oder den Code des Telefons bei jedem Öffnen oder Zurückkehren in die App. value=1 actionable=True
 101 74 200 20	role=staticText label=Datenschutz & Sicherheit heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 32 149 83 18	text=App-Sperre lines=1
 32 182 338 30	text=Verlangt Fingerabdruck, Gesicht oder den Code des Telefons bei jedem Öffnen oder Zurückkehren in die App. lines=2
 101 74 200 20	text=Datenschutz & Sicherheit lines=1
 # koreanLight
-32 136 338 80	role=staticText label=앱을 열거나 다시 돌아올 때마다 지문, 얼굴 또는 휴대전화 암호가 필요해요.
-32 136 338 44	role=staticText label=앱 잠금
-309 144 61 28	id=settings.advanced.biometricLockToggle role=switch value=1 actionable=True
-125 72 153 25	role=staticText label=개인정보 보호 및 보안 heading=True
+32 136 338 80	id=settings.advanced.biometricLockToggle role=switch label=앱 잠금, 앱을 열거나 다시 돌아올 때마다 지문, 얼굴 또는 휴대전화 암호가 필요해요. value=1 actionable=True
+124 71 153 25	role=staticText label=개인정보 보호 및 보안 heading=True
 16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
 32 147 46 22	text=앱 잠금 lines=1
 32 182 338 34	text=앱을 열거나 다시 돌아올 때마다 지문, 얼굴 또는 휴대전화 암호가 필요해요. lines=2
-125 72 153 25	text=개인정보 보호 및 보안 lines=1
+124 71 153 25	text=개인정보 보호 및 보안 lines=1

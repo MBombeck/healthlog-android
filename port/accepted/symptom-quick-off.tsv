@@ -1,0 +1,24 @@
+# englishDark
+16 128 370 60	id=symptoms.quick.disabled role=staticText label=This feature is disabled
+140 74 121 20	role=staticText label=Log a symptom heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+69 148 184 20	text=This feature is disabled lines=1
+140 74 121 20	text=Log a symptom lines=1
+# germanLargestFont
+16 128 370 104	id=symptoms.quick.disabled role=staticText label=Diese Funktion ist deaktiviert
+126 74 149 20	role=staticText label=Symptom erfassen heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+83 144 287 72	text=Diese Funktion ist deaktiviert lines=2
+126 74 149 20	text=Symptom erfassen lines=1
+# germanLight
+16 128 370 60	id=symptoms.quick.disabled role=staticText label=Diese Funktion ist deaktiviert
+126 74 149 20	role=staticText label=Symptom erfassen heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+69 148 229 20	text=Diese Funktion ist deaktiviert lines=1
+126 74 149 20	text=Symptom erfassen lines=1
+# koreanLight
+16 128 370 60	id=symptoms.quick.disabled role=staticText label=이 기능은 꺼져 있어요
+167 71 67 25	role=staticText label=증상 기록 heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+69 146 153 25	text=이 기능은 꺼져 있어요 lines=1
+167 71 67 25	text=증상 기록 lines=1

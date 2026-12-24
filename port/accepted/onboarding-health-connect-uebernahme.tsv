@@ -1,0 +1,209 @@
+# englishDark
+20 130 353 33	role=staticText label=Connect to Health Connect
+20 175 362 42	role=staticText label=HealthLog reads values from Health Connect. You stay in control per data type.
+16 233 370 145	id=onboarding.healthKit.detours role=other
+32 249 338 50	role=staticText label=One step in the browser, Your server opens. Tap “Connect Android device” there, then the link to the app.
+32 312 338 50	role=staticText label=Takes over from HealthLog Sync, If Android asks, open the link with HealthLog. Then remove HealthLog Sync, so nothing is sent twice.
+32 410 338 44	role=staticText label=Body temperature, Read
+32 466 338 44	role=staticText label=Blood pressure, Read
+32 522 338 44	role=staticText label=Oxygen saturation, Read
+32 578 338 44	role=staticText label=Weight & body fat, Read
+32 634 338 44	role=staticText label=Blood glucose, Read
+32 690 338 44	role=staticText label=Pulse (HR + resting HR + HRV + VO2 Max), Read
+32 746 338 44	role=staticText label=Steps, energy, distance, floors, Read
+32 802 338 44	role=staticText label=Sleep (all stages), Read
+32 858 338 44	role=staticText label=Nutrition and hydration, Read
+32 950 338 50	role=staticText label=How far back should we sync?, Limits the initial sync. New values are always imported live afterwards.
+32 1008 98 20	id=backfillWindowPicker role=button label=Sync from value=Everything actionable=True
+16 724 370 56	id=onboarding.healthKit.connect role=button label=Connect to Health Connect actionable=True
+16 788 370 44	id=onboarding.healthKit.skip role=button label=Later actionable=True
+20 130 353 33	text=Connect to Health Connect lines=1
+20 175 362 42	text=HealthLog reads values from Health Connect. You stay in control per data type. lines=2
+70 249 168 18	text=One step in the browser lines=1
+70 269 300 30	text=Your server opens. Tap “Connect Android device” there, then the link to the app. lines=2
+70 312 228 18	text=Takes over from HealthLog Sync lines=1
+70 332 300 30	text=If Android asks, open the link with HealthLog. Then remove HealthLog Sync, so nothing is sent twice. lines=2
+70 415 127 18	text=Body temperature lines=1
+70 435 29 14	text=Read lines=1
+70 471 106 18	text=Blood pressure lines=1
+70 491 29 14	text=Read lines=1
+70 527 129 18	text=Oxygen saturation lines=1
+70 547 29 14	text=Read lines=1
+70 583 126 18	text=Weight & body fat lines=1
+70 603 29 14	text=Read lines=1
+70 639 100 18	text=Blood glucose lines=1
+70 659 29 14	text=Read lines=1
+70 695 294 18	text=Pulse (HR + resting HR + HRV + VO2 Max) lines=1
+70 715 29 14	text=Read lines=1
+70 751 214 18	text=Steps, energy, distance, floors lines=1
+70 771 29 14	text=Read lines=1
+70 807 122 18	text=Sleep (all stages) lines=1
+70 827 29 14	text=Read lines=1
+70 863 161 18	text=Nutrition and hydration lines=1
+70 883 29 14	text=Read lines=1
+70 950 214 18	text=How far back should we sync? lines=1
+70 970 300 30	text=Limits the initial sync. New values are always imported live afterwards. lines=2
+32 1008 82 20	text=Everything lines=1
+93 740 249 24	text=Connect to Health Connect lines=1
+60 740 249 24	text=Connect to Health Connect lines=1
+60 740 249 24	text=Connect to Health Connect lines=1
+60 740 249 24	text=Connect to Health Connect lines=1
+183 801 37 18	text=Later lines=1
+# germanLargestFont
+20 130 362 90	role=staticText label=Mit Health Connect verbinden
+20 232 362 110	role=staticText label=HealthLog liest Werte aus Health Connect. Du behältst die Kontrolle pro Datentyp.
+16 358 370 462	id=onboarding.healthKit.detours role=other
+32 374 338 159	role=staticText label=Ein Schritt im Browser, Dein Server öffnet sich. Tippe dort auf „Android-Gerät verbinden“ und dann auf den Link zur App.
+32 545 338 259	role=staticText label=Übernimmt von HealthLog Sync, Fragt Android nach, öffne den Link mit HealthLog. Entferne danach HealthLog Sync, damit nichts doppelt gesendet wird.
+32 852 338 102	role=staticText label=Körpertemperatur, Lesen
+32 965 338 100	role=staticText label=Blutdruck, Lesen
+32 1077 338 98	role=staticText label=Sauerstoffsättigung, Lesen
+32 1187 338 101	role=staticText label=Gewicht & Körperfett, Lesen
+32 1300 338 99	role=staticText label=Blutzucker, Lesen
+32 1411 338 133	role=staticText label=Puls (HR + Ruhe-HR + HRV + VO2 Max), Lesen
+32 1555 338 140	role=staticText label=Schritte, Energie, Distanz, Stockwerke, Lesen
+32 1707 338 95	role=staticText label=Schlaf (alle Phasen), Lesen
+32 1814 338 103	role=staticText label=Ernährung und Flüssigkeit, Lesen
+32 1965 338 195	role=staticText label=Wie weit zurück synchronisieren?, Begrenzt den ersten Sync. Neue Werte werden danach immer live importiert.
+32 2168 233 35	id=backfillWindowPicker role=button label=Sync ab value=Alles seit Beginn actionable=True
+16 691 370 89	id=onboarding.healthKit.connect role=button label=Mit Health Connect verbinden actionable=True
+16 788 370 44	id=onboarding.healthKit.skip role=button label=Später actionable=True
+20 130 362 90	text=Mit Health Connect verbinden lines=2
+20 232 362 110	text=HealthLog liest Werte aus Health Connect. Du behältst die Kontrolle pro Datentyp. lines=3
+91 374 263 32	text=Ein Schritt im Browser lines=1
+91 408 279 125	text=Dein Server öffnet sich. Tippe dort auf „Android-Gerät verbinden“ und dann auf den Link zur App. lines=4
+91 545 279 68	text=Übernimmt von HealthLog Sync lines=2
+91 615 279 189	text=Fragt Android nach, öffne den Link mit HealthLog. Entferne danach HealthLog Sync, damit nichts doppelt gesendet wird. lines=6
+32 890 213 32	text=Körpertemperatur lines=1
+32 925 63 29	text=Lesen lines=1
+32 1002 116 32	text=Blutdruck lines=1
+32 1037 63 29	text=Lesen lines=1
+32 1112 235 32	text=Sauerstoffsättigung lines=1
+32 1146 63 29	text=Lesen lines=1
+32 1225 249 32	text=Gewicht & Körperfett lines=1
+32 1259 63 29	text=Lesen lines=1
+32 1336 128 32	text=Blutzucker lines=1
+32 1370 63 29	text=Lesen lines=1
+32 1444 338 68	text=Puls (HR + Ruhe-HR + HRV + VO2 Max) lines=2
+32 1515 63 29	text=Lesen lines=1
+32 1596 338 68	text=Schritte, Energie, Distanz, Stockwerke lines=2
+32 1666 63 29	text=Lesen lines=1
+32 1739 236 32	text=Schlaf (alle Phasen) lines=1
+32 1773 63 29	text=Lesen lines=1
+32 1854 311 32	text=Ernährung und Flüssigkeit lines=1
+32 1888 63 29	text=Lesen lines=1
+91 1965 279 68	text=Wie weit zurück synchronisieren? lines=2
+91 2035 279 125	text=Begrenzt den ersten Sync. Neue Werte werden danach immer live importiert. lines=4
+32 2168 205 35	text=Alles seit Beginn lines=1
+32 695 338 81	text=Mit Health Connect verbinden
+53 695 50 41	text=Mit lines=1
+111 695 100 41	text=Health lines=1
+219 695 131 41	text=Connect lines=1
+124 735 153 41	text=verbinden lines=1
+32 695 0 0	text=a a
+32 695 0 0	text=aa
+32 691 287 41	text=Mit Health Connect verbinden lines=1
+32 691 338 41	text=Mit Health Connect verbinden lines=1
+160 794 81 32	text=Später lines=1
+# germanLight
+20 130 362 67	role=staticText label=Mit Health Connect verbinden
+20 209 362 42	role=staticText label=HealthLog liest Werte aus Health Connect. Du behältst die Kontrolle pro Datentyp.
+16 267 370 161	id=onboarding.healthKit.detours role=other
+32 283 338 50	role=staticText label=Ein Schritt im Browser, Dein Server öffnet sich. Tippe dort auf „Android-Gerät verbinden“ und dann auf den Link zur App.
+32 346 338 66	role=staticText label=Übernimmt von HealthLog Sync, Fragt Android nach, öffne den Link mit HealthLog. Entferne danach HealthLog Sync, damit nichts doppelt gesendet wird.
+32 460 338 44	role=staticText label=Körpertemperatur, Lesen
+32 516 338 44	role=staticText label=Blutdruck, Lesen
+32 572 338 44	role=staticText label=Sauerstoffsättigung, Lesen
+32 628 338 44	role=staticText label=Gewicht & Körperfett, Lesen
+32 684 338 44	role=staticText label=Blutzucker, Lesen
+32 740 338 44	role=staticText label=Puls (HR + Ruhe-HR + HRV + VO2 Max), Lesen
+32 796 338 44	role=staticText label=Schritte, Energie, Distanz, Stockwerke, Lesen
+32 852 338 44	role=staticText label=Schlaf (alle Phasen), Lesen
+32 908 338 44	role=staticText label=Ernährung und Flüssigkeit, Lesen
+32 1000 338 50	role=staticText label=Wie weit zurück synchronisieren?, Begrenzt den ersten Sync. Neue Werte werden danach immer live importiert.
+32 1058 142 20	id=backfillWindowPicker role=button label=Sync ab value=Alles seit Beginn actionable=True
+16 724 370 56	id=onboarding.healthKit.connect role=button label=Mit Health Connect verbinden actionable=True
+16 788 370 44	id=onboarding.healthKit.skip role=button label=Später actionable=True
+20 130 362 67	text=Mit Health Connect verbinden lines=2
+20 209 362 42	text=HealthLog liest Werte aus Health Connect. Du behältst die Kontrolle pro Datentyp. lines=2
+70 283 155 18	text=Ein Schritt im Browser lines=1
+70 303 300 30	text=Dein Server öffnet sich. Tippe dort auf „Android-Gerät verbinden“ und dann auf den Link zur App. lines=2
+70 346 223 18	text=Übernimmt von HealthLog Sync lines=1
+70 366 300 46	text=Fragt Android nach, öffne den Link mit HealthLog. Entferne danach HealthLog Sync, damit nichts doppelt gesendet wird. lines=3
+70 465 126 18	text=Körpertemperatur lines=1
+70 485 34 14	text=Lesen lines=1
+70 521 68 18	text=Blutdruck lines=1
+70 541 34 14	text=Lesen lines=1
+70 577 139 18	text=Sauerstoffsättigung lines=1
+70 597 34 14	text=Lesen lines=1
+70 633 148 18	text=Gewicht & Körperfett lines=1
+70 653 34 14	text=Lesen lines=1
+70 689 75 18	text=Blutzucker lines=1
+70 709 34 14	text=Lesen lines=1
+70 745 275 18	text=Puls (HR + Ruhe-HR + HRV + VO2 Max) lines=1
+70 765 34 14	text=Lesen lines=1
+70 801 268 18	text=Schritte, Energie, Distanz, Stockwerke lines=1
+70 821 34 14	text=Lesen lines=1
+70 857 140 18	text=Schlaf (alle Phasen) lines=1
+70 877 34 14	text=Lesen lines=1
+70 913 183 18	text=Ernährung und Flüssigkeit lines=1
+70 933 34 14	text=Lesen lines=1
+70 1000 236 18	text=Wie weit zurück synchronisieren? lines=1
+70 1020 300 30	text=Begrenzt den ersten Sync. Neue Werte werden danach immer live importiert. lines=2
+32 1058 126 20	text=Alles seit Beginn lines=1
+80 740 274 24	text=Mit Health Connect verbinden lines=1
+47 740 274 24	text=Mit Health Connect verbinden lines=1
+47 740 274 24	text=Mit Health Connect verbinden lines=1
+47 740 274 24	text=Mit Health Connect verbinden lines=1
+178 801 47 18	text=Später lines=1
+# koreanLight
+20 130 287 41	role=staticText label=Health Connect에 연결
+20 183 362 47	role=staticText label=HealthLog는 Health Connect에서 값을 읽어요. 데이터 유형별로 직접 관리할 수 있어요.
+16 246 370 176	id=onboarding.healthKit.detours role=other
+32 262 338 58	role=staticText label=브라우저에서 한 단계, 서버 페이지가 열려요. “Android 기기 연결”을 누른 다음 앱 링크를 눌러 주세요.
+32 332 338 74	role=staticText label=HealthLog Sync를 대신해요, Android가 물으면 HealthLog로 링크를 열어 주세요. 그런 다음 중복 전송을 막기 위해 HealthLog Sync를 삭제해 주세요.
+32 454 338 44	role=staticText label=체온, 읽기
+32 510 338 44	role=staticText label=혈압, 읽기
+32 566 338 44	role=staticText label=산소포화도, 읽기
+32 622 338 44	role=staticText label=체중 및 체지방, 읽기
+32 678 338 44	role=staticText label=혈당, 읽기
+32 734 338 44	role=staticText label=맥박 (심박수 + 안정 시 심박수 + HRV + VO2 Max), 읽기
+32 790 338 44	role=staticText label=걸음 수, 에너지, 거리, 오른 층수, 읽기
+32 846 338 44	role=staticText label=수면 (모든 단계), 읽기
+32 902 338 44	role=staticText label=영양 및 수분 섭취, 읽기
+32 994 338 58	role=staticText label=얼마나 이전 데이터까지 동기화할까요?, 초기 동기화 범위를 제한해요. 이후 새 값은 항상 실시간으로 가져와요.
+32 1060 48 25	id=backfillWindowPicker role=button label=동기화 시작 시점 value=전체 actionable=True
+16 724 370 56	id=onboarding.healthKit.connect role=button label=Health Connect에 연결 actionable=True
+16 788 370 44	id=onboarding.healthKit.skip role=button label=나중에 actionable=True
+20 130 287 41	text=Health Connect에 연결 lines=1
+20 183 362 47	text=HealthLog는 Health Connect에서 값을 읽어요. 데이터 유형별로 직접 관리할 수 있어요. lines=2
+70 262 132 22	text=브라우저에서 한 단계 lines=1
+70 286 300 34	text=서버 페이지가 열려요. “Android 기기 연결”을 누른 다음 앱 링크를 눌러 주세요. lines=2
+70 332 184 22	text=HealthLog Sync를 대신해요 lines=1
+70 356 300 50	text=Android가 물으면 HealthLog로 링크를 열어 주세요. 그런 다음 중복 전송을 막기 위해 HealthLog Sync를 삭제해 주세요. lines=3
+70 455 28 22	text=체온 lines=1
+70 479 23 18	text=읽기 lines=1
+70 511 28 22	text=혈압 lines=1
+70 535 23 18	text=읽기 lines=1
+70 567 69 22	text=산소포화도 lines=1
+70 591 23 18	text=읽기 lines=1
+70 623 91 22	text=체중 및 체지방 lines=1
+70 647 23 18	text=읽기 lines=1
+70 679 28 22	text=혈당 lines=1
+70 703 23 18	text=읽기 lines=1
+70 735 300 22	text=맥박 (심박수 + 안정 시 심박수 + HRV + VO2 Max) lines=1
+70 759 23 18	text=읽기 lines=1
+70 791 199 22	text=걸음 수, 에너지, 거리, 오른 층수 lines=1
+70 815 23 18	text=읽기 lines=1
+70 847 102 22	text=수면 (모든 단계) lines=1
+70 871 23 18	text=읽기 lines=1
+70 903 109 22	text=영양 및 수분 섭취 lines=1
+70 927 23 18	text=읽기 lines=1
+70 994 239 22	text=얼마나 이전 데이터까지 동기화할까요? lines=1
+70 1018 300 34	text=초기 동기화 범위를 제한해요. 이후 새 값은 항상 실시간으로 가져와요. lines=2
+32 1060 32 25	text=전체 lines=1
+116 737 204 30	text=Health Connect에 연결 lines=1
+83 737 204 30	text=Health Connect에 연결 lines=1
+83 737 204 30	text=Health Connect에 연결 lines=1
+83 737 204 30	text=Health Connect에 연결 lines=1
+180 799 42 22	text=나중에 lines=1

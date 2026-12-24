@@ -1,0 +1,155 @@
+# englishDark
+32 144 338 18	role=staticText label=Your result heading=True
+32 186 68 15	role=staticText label=Total score heading=True
+32 204 92 41	role=staticText label=40
+252 186 118 22	role=other label=Lower well-being
+32 256 338 78	role=staticText label=A well-being score of 50 or below can be worth a closer look. If you like, the PHQ-9 check-in on this page looks at mood in more depth. This is a gentle suggestion, not a diagnosis.
+32 346 338 87	id=mentalHealth.result.disclaimer role=staticText label=This is a screening self-assessment, not a diagnosis. A high or low score does not mean you do or do not have a condition. Only a qualified health professional can diagnose. If you have concerns, please talk to your doctor.
+16 462 370 294	id=mentalHealth.result.chart role=other
+32 478 338 18	role=staticText label=Score trend heading=True
+32 520 338 220	role=other label=Score trend value=Nov 30, 2026: 64, Good well-being; Nov 30, 2026: 40, Lower well-being
+48 729 8 14	role=staticText label=0
+41 675 15 14	role=staticText label=25
+41 621 15 14	role=staticText label=50
+42 567 14 14	role=staticText label=75
+36 513 20 14	role=staticText label=100
+16 768 370 48	id=mentalHealth.result.history role=button label=History actionable=True
+16 828 370 62	role=staticText label=Source and license: World Health Organization. The World Health Organization-Five Well-Being Index (WHO-5). Geneva: World Health Organization; 2024. Licence: CC BY-NC-SA 3.0 IGO. WHO does not endorse this application.
+16 890 60 22	id=sources.mentalHealth.WHO5 role=button label=Sources and method actionable=True
+121 74 159 20	role=staticText label=WHO-5 (well-being) heading=True
+16 62 44 44	id=mentalHealth.result.done role=button label=Close actionable=True
+32 144 338 18	text=Your result lines=1
+32 186 68 15	text=Total score lines=1
+32 204 45 41	text=40 lines=1
+81 222 42 18	text=of 100 lines=1
+260 190 102 14	text=Lower well-being lines=1
+32 256 338 78	text=A well-being score of 50 or below can be worth a closer look. If you like, the PHQ-9 check-in on this page looks at mood in more depth. This is a gentle suggestion, not a diagnosis. lines=4
+32 346 338 87	text=This is a screening self-assessment, not a diagnosis. A high or low score does not mean you do or do not have a condition. Only a qualified health professional can diagnose. If you have concerns, please talk to your doctor. lines=5
+32 478 338 18	text=Score trend lines=1
+48 729 8 14	text=0 lines=1
+41 675 15 14	text=25 lines=1
+41 621 15 14	text=50 lines=1
+42 567 14 14	text=75 lines=1
+36 513 20 14	text=100 lines=1
+172 782 58 20	text=History lines=1
+172 782 57 20	text=History lines=1
+172 782 57 20	text=History lines=1
+16 828 370 62	text=Source and license: World Health Organization. The World Health Organization-Five Well-Being Index (WHO-5). Geneva: World Health Organization; 2024. Licence: CC BY-NC-SA 3.0 IGO. WHO does not endorse this application. lines=4
+30 894 46 14	text=Sources lines=1
+121 74 159 20	text=WHO-5 (well-being) lines=1
+# germanLargestFont
+32 144 170 32	role=staticText label=Dein Ergebnis heading=True
+32 201 140 30	role=staticText label=Gesamtwert heading=True
+32 232 150 50	role=staticText label=40
+32 286 300 37	role=other label=Niedrigeres Wohlbefinden
+32 335 338 320	role=staticText label=Ein Wohlbefindens-Wert von 50 oder darunter kann einen genaueren Blick wert sein. Wenn du magst, schaut der PHQ-9-Check-in auf dieser Seite genauer auf die Stimmung. Das ist ein behutsamer Hinweis, keine Diagnose.
+32 667 338 342	id=mentalHealth.result.disclaimer role=staticText label=Dies ist ein Screening-Selbsttest, keine Diagnose. Ein hoher oder niedriger Wert bedeutet nicht, dass eine Erkrankung vorliegt oder nicht. Nur eine qualifizierte Fachperson kann eine Diagnose stellen. Bei Sorgen sprich bitte mit deiner Ärztin oder deinem Arzt.
+16 1037 370 309	id=mentalHealth.result.chart role=other
+32 1053 171 32	role=staticText label=Punkteverlauf heading=True
+32 1109 338 220	role=other label=Punkteverlauf value=30. Nov. 2026: 64, Gutes Wohlbefinden; 30. Nov. 2026: 40, Niedrigeres Wohlbefinden
+59 1311 15 29	role=staticText label=0
+46 1203 28 29	role=staticText label=50
+36 1095 38 29	role=staticText label=100
+16 1357 370 48	id=mentalHealth.result.history role=button label=Verlauf actionable=True
+16 1417 370 253	role=staticText label=Quelle und Lizenz im Original: World Health Organization. The World Health Organization-Five Well-Being Index (WHO-5). Geneva: World Health Organization; 2024. Licence: CC BY-NC-SA 3.0 IGO. WHO does not endorse this application.
+16 1670 105 37	id=sources.mentalHealth.WHO5 role=button label=Quellen und Methode actionable=True
+108 74 186 20	role=staticText label=WHO-5 (Wohlbefinden) heading=True
+16 62 44 44	id=mentalHealth.result.done role=button label=Schließen actionable=True
+32 144 170 32	text=Dein Ergebnis lines=1
+32 201 140 30	text=Gesamtwert lines=1
+32 232 55 50	text=40 lines=1
+32 232 54 49	text=40 lines=1
+91 246 91 32	text=von 100 lines=1
+40 290 284 29	text=Niedrigeres Wohlbefinden lines=1
+32 335 338 320	text=Ein Wohlbefindens-Wert von 50 oder darunter kann einen genaueren Blick wert sein. Wenn du magst, schaut der PHQ-9-Check-in auf dieser Seite genauer auf die Stimmung. Das ist ein behutsamer Hinweis, keine Diagnose. lines=9
+32 667 338 342	text=Dies ist ein Screening-Selbsttest, keine Diagnose. Ein hoher oder niedriger Wert bedeutet nicht, dass eine Erkrankung vorliegt oder nicht. Nur eine qualifizierte Fachperson kann eine Diagnose stellen. Bei Sorgen sprich bitte mit deiner Ärztin oder deinem Arzt. lines=10
+32 1053 171 32	text=Punkteverlauf lines=1
+59 1311 15 29	text=0 lines=1
+46 1203 28 29	text=50 lines=1
+36 1095 38 29	text=100 lines=1
+154 1364 94 35	text=Verlauf lines=1
+154 1364 94 35	text=Verlauf
+154 1364 0 0	text=a a
+154 1364 0 0	text=aa
+154 1364 94 35	text=Verlauf lines=1
+16 1417 370 253	text=Quelle und Lizenz im Original: World Health Organization. The World Health Organization-Five Well-Being Index (WHO-5). Geneva: World Health Organization; 2024. Licence: CC BY-NC-SA 3.0 IGO. WHO does not endorse this application. lines=8
+42 1674 79 29	text=Quellen lines=1
+108 74 186 20	text=WHO-5 (Wohlbefinden) lines=1
+# germanLight
+32 144 338 18	role=staticText label=Dein Ergebnis heading=True
+32 186 75 15	role=staticText label=Gesamtwert heading=True
+32 204 103 41	role=staticText label=40
+199 186 171 22	role=other label=Niedrigeres Wohlbefinden
+32 256 338 98	role=staticText label=Ein Wohlbefindens-Wert von 50 oder darunter kann einen genaueren Blick wert sein. Wenn du magst, schaut der PHQ-9-Check-in auf dieser Seite genauer auf die Stimmung. Das ist ein behutsamer Hinweis, keine Diagnose.
+32 366 338 87	id=mentalHealth.result.disclaimer role=staticText label=Dies ist ein Screening-Selbsttest, keine Diagnose. Ein hoher oder niedriger Wert bedeutet nicht, dass eine Erkrankung vorliegt oder nicht. Nur eine qualifizierte Fachperson kann eine Diagnose stellen. Bei Sorgen sprich bitte mit deiner Ärztin oder deinem Arzt.
+16 482 370 294	id=mentalHealth.result.chart role=other
+32 498 338 18	role=staticText label=Punkteverlauf heading=True
+32 540 338 220	role=other label=Punkteverlauf value=30. Nov. 2026: 64, Gutes Wohlbefinden; 30. Nov. 2026: 40, Niedrigeres Wohlbefinden
+48 749 8 14	role=staticText label=0
+41 695 15 14	role=staticText label=25
+41 641 15 14	role=staticText label=50
+42 587 14 14	role=staticText label=75
+36 533 20 14	role=staticText label=100
+16 788 370 48	id=mentalHealth.result.history role=button label=Verlauf actionable=True
+16 848 370 62	role=staticText label=Quelle und Lizenz im Original: World Health Organization. The World Health Organization-Five Well-Being Index (WHO-5). Geneva: World Health Organization; 2024. Licence: CC BY-NC-SA 3.0 IGO. WHO does not endorse this application.
+16 910 57 22	id=sources.mentalHealth.WHO5 role=button label=Quellen und Methode actionable=True
+108 74 186 20	role=staticText label=WHO-5 (Wohlbefinden) heading=True
+16 62 44 44	id=mentalHealth.result.done role=button label=Schließen actionable=True
+32 144 338 18	text=Dein Ergebnis lines=1
+32 186 75 15	text=Gesamtwert lines=1
+32 204 45 41	text=40 lines=1
+81 222 53 18	text=von 100 lines=1
+207 190 155 14	text=Niedrigeres Wohlbefinden lines=1
+32 256 338 98	text=Ein Wohlbefindens-Wert von 50 oder darunter kann einen genaueren Blick wert sein. Wenn du magst, schaut der PHQ-9-Check-in auf dieser Seite genauer auf die Stimmung. Das ist ein behutsamer Hinweis, keine Diagnose. lines=5
+32 366 338 87	text=Dies ist ein Screening-Selbsttest, keine Diagnose. Ein hoher oder niedriger Wert bedeutet nicht, dass eine Erkrankung vorliegt oder nicht. Nur eine qualifizierte Fachperson kann eine Diagnose stellen. Bei Sorgen sprich bitte mit deiner Ärztin oder deinem Arzt. lines=5
+32 498 338 18	text=Punkteverlauf lines=1
+48 749 8 14	text=0 lines=1
+41 695 15 14	text=25 lines=1
+41 641 15 14	text=50 lines=1
+42 587 14 14	text=75 lines=1
+36 533 20 14	text=100 lines=1
+172 802 58 20	text=Verlauf lines=1
+172 802 57 20	text=Verlauf lines=1
+172 802 57 20	text=Verlauf lines=1
+16 848 370 62	text=Quelle und Lizenz im Original: World Health Organization. The World Health Organization-Five Well-Being Index (WHO-5). Geneva: World Health Organization; 2024. Licence: CC BY-NC-SA 3.0 IGO. WHO does not endorse this application. lines=4
+30 914 43 14	text=Quellen lines=1
+108 74 186 20	text=WHO-5 (Wohlbefinden) lines=1
+# koreanLight
+32 144 338 22	role=staticText label=내 결과 heading=True
+32 190 24 19	role=staticText label=총점 heading=True
+32 211 83 41	role=staticText label=40
+305 190 65 26	role=other label=웰빙 낮음
+32 264 338 62	role=staticText label=웰빙 점수가 50점 이하라면 좀 더 살펴볼 만해요. 원한다면 이 페이지의 PHQ-9 점검이 기분을 더 자세히 살펴봐요. 진단이 아니라 가벼운 제안이에요.
+32 338 338 73	id=mentalHealth.result.disclaimer role=staticText label=이 검사는 선별용 자가 평가이며 진단이 아니에요. 점수가 높거나 낮다고 해서 어떤 질환이 있거나 없다는 뜻은 아니에요. 진단은 자격을 갖춘 의료 전문가만 할 수 있어요. 걱정되는 점이 있다면 의사와 상담해 주세요.
+16 439 370 298	id=mentalHealth.result.chart role=other
+32 455 338 22	role=staticText label=점수 추이 heading=True
+32 501 338 220	role=other label=점수 추이 value=2026년 11월 30일: 64, 웰빙 좋음; 2026년 11월 30일: 40, 웰빙 낮음
+48 710 8 14	role=staticText label=0
+41 656 15 14	role=staticText label=25
+41 602 15 14	role=staticText label=50
+42 548 14 14	role=staticText label=75
+36 494 20 14	role=staticText label=100
+16 749 370 48	id=mentalHealth.result.history role=button label=기록 actionable=True
+16 809 370 66	role=staticText label=출처 및 라이선스(원문): World Health Organization. The World Health Organization-Five Well-Being Index (WHO-5). Geneva: World Health Organization; 2024. Licence: CC BY-NC-SA 3.0 IGO. WHO does not endorse this application.
+16 875 36 26	id=sources.mentalHealth.WHO5 role=button label=출처 및 방법 actionable=True
+147 71 107 25	role=staticText label=WHO-5 (웰빙) heading=True
+16 62 44 44	id=mentalHealth.result.done role=button label=닫기 actionable=True
+32 144 338 22	text=내 결과 lines=1
+32 190 24 19	text=총점 lines=1
+32 211 45 41	text=40 lines=1
+81 229 34 18	text=/ 100 lines=1
+313 194 49 18	text=웰빙 낮음 lines=1
+32 264 338 62	text=웰빙 점수가 50점 이하라면 좀 더 살펴볼 만해요. 원한다면 이 페이지의 PHQ-9 점검이 기분을 더 자세히 살펴봐요. 진단이 아니라 가벼운 제안이에요. lines=3
+32 338 338 73	text=이 검사는 선별용 자가 평가이며 진단이 아니에요. 점수가 높거나 낮다고 해서 어떤 질환이 있거나 없다는 뜻은 아니에요. 진단은 자격을 갖춘 의료 전문가만 할 수 있어요. 걱정되는 점이 있다면 의사와 상담해 주세요. lines=4
+32 455 338 22	text=점수 추이 lines=1
+48 710 8 14	text=0 lines=1
+41 656 15 14	text=25 lines=1
+41 602 15 14	text=50 lines=1
+42 548 14 14	text=75 lines=1
+36 494 20 14	text=100 lines=1
+185 761 32 25	text=기록 lines=1
+185 761 31 25	text=기록 lines=1
+185 761 31 25	text=기록 lines=1
+16 809 370 66	text=출처 및 라이선스(원문): World Health Organization. The World Health Organization-Five Well-Being Index (WHO-5). Geneva: World Health Organization; 2024. Licence: CC BY-NC-SA 3.0 IGO. WHO does not endorse this application. lines=4
+30 879 23 18	text=출처 lines=1
+147 71 107 25	text=WHO-5 (웰빙) lines=1

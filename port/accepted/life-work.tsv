@@ -1,0 +1,375 @@
+# englishDark
+0 0 402 874	id=life.screen role=other
+32 136 338 44	id=life.section.tobacco role=other
+32 136 338 44	id=life.section.tobacco.header role=button label=Smoking and nicotine, Last confirmed on March 1, 2026 value=Collapsed actionable=True
+32 196 338 44	id=life.section.alcohol role=other
+32 196 338 44	id=life.section.alcohol.header role=button label=Alcohol, Not answered yet value=Collapsed actionable=True
+32 256 338 44	id=life.section.activity role=other
+32 256 338 44	id=life.section.activity.header role=button label=Activity and sitting, Last confirmed on March 1, 2026 value=Collapsed actionable=True
+32 316 338 1063	id=life.section.work role=other
+32 316 338 44	id=life.section.work.header role=button label=Work and rhythm, Last confirmed on March 1, 2026 value=Expanded actionable=True
+32 373 196 18	role=staticText label=Work situation
+240 372 130 20	id=life.work.situation role=button label=Work situation value=Mostly indoors actionable=True
+32 418 208 18	role=staticText label=Kind of work
+252 416 118 20	id=life.work.nature role=button label=Kind of work value=Mostly sitting actionable=True
+32 462 202 18	role=staticText label=Shift work
+246 461 124 20	id=life.work.shift role=button label=Shift work value=Rotating shifts actionable=True
+32 506 281 18	role=staticText label=Night work
+325 505 45 20	id=life.work.nightWork role=button label=Night work value=Yes actionable=True
+32 549 130 18	role=staticText label=Exposures at work
+32 571 338 44	id=life.work.exposures.0 role=button label=Heat actionable=True
+32 619 338 44	id=life.work.exposures.1 role=button label=Cold actionable=True
+32 667 338 44	id=life.work.exposures.2 role=button label=Dust actionable=True
+32 715 338 44	id=life.work.exposures.3 role=button label=Fumes or solvents actionable=True
+32 763 338 44	id=life.work.exposures.4 role=button label=Noise actionable=True selected=True
+32 831 156 18	role=staticText label=Free days of the week
+32 853 338 44	id=life.work.freeDays.0 role=button label=Mon actionable=True
+32 901 338 44	id=life.work.freeDays.1 role=button label=Tue actionable=True
+32 949 338 44	id=life.work.freeDays.2 role=button label=Wed actionable=True
+32 997 338 44	id=life.work.freeDays.3 role=button label=Thu actionable=True
+32 1045 338 44	id=life.work.freeDays.4 role=button label=Fri actionable=True
+32 1093 338 44	id=life.work.freeDays.5 role=button label=Sat actionable=True selected=True
+32 1141 338 44	id=life.work.freeDays.6 role=button label=Sun actionable=True selected=True
+32 1209 338 18	role=staticText label=Valid since, March 1, 2026
+32 1251 338 48	id=life.section.work.save role=button label=Save section actionable=True
+32 1323 338 44	id=life.section.work.advanced role=button label=Advanced value=Collapsed actionable=True
+32 1395 338 44	id=life.section.habits role=other
+32 1395 338 44	id=life.section.habits.header role=button label=Sleep, diet and caffeine, Last confirmed on March 1, 2026 value=Collapsed actionable=True
+32 1455 338 44	id=life.section.goals role=other
+32 1455 338 44	id=life.section.goals.header role=button label=Goals, Last confirmed on March 1, 2026 value=Collapsed actionable=True
+16 1523 370 191	id=life.screening role=other
+32 1539 338 18	role=staticText label=Screening hints heading=True
+32 1582 338 87	id=life.screening.lung_ldct role=staticText label=Low-dose CT for lung cancer, Does not apply to you, Fewer than 15 pack-years.
+32 1638 255 30	role=button label=Source: G-BA, Beschluss vom 18.06.2025 (Deutschland) actionable=True
+32 1684 331 14	role=staticText label=This is a hint only; set a reminder yourself if you want one.
+126 74 150 20	role=staticText label=Life circumstances heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+70 141 151 18	text=Smoking and nicotine lines=1
+70 161 187 14	text=Last confirmed on March 1, 2026 lines=1
+70 201 53 18	text=Alcohol lines=1
+70 221 99 14	text=Not answered yet lines=1
+70 261 131 18	text=Activity and sitting lines=1
+70 281 187 14	text=Last confirmed on March 1, 2026 lines=1
+70 321 121 18	text=Work and rhythm lines=1
+70 341 187 14	text=Last confirmed on March 1, 2026 lines=1
+32 373 196 18	text=Work situation lines=1
+240 372 114 20	text=Mostly indoors lines=1
+32 418 208 18	text=Kind of work lines=1
+252 416 102 20	text=Mostly sitting lines=1
+32 462 202 18	text=Shift work lines=1
+246 461 108 20	text=Rotating shifts lines=1
+32 506 281 18	text=Night work lines=1
+325 505 28 20	text=Yes lines=1
+32 549 130 18	text=Exposures at work lines=1
+68 584 33 18	text=Heat lines=1
+68 632 33 18	text=Cold lines=1
+68 680 32 18	text=Dust lines=1
+68 728 128 18	text=Fumes or solvents lines=1
+68 776 40 18	text=Noise lines=1
+32 831 156 18	text=Free days of the week lines=1
+68 866 31 18	text=Mon lines=1
+68 914 26 18	text=Tue lines=1
+68 962 32 18	text=Wed lines=1
+68 1010 27 18	text=Thu lines=1
+68 1058 18 18	text=Fri lines=1
+68 1106 23 18	text=Sat lines=1
+68 1154 27 18	text=Sun lines=1
+32 1209 220 18	text=Valid since lines=1
+264 1209 106 18	text=March 1, 2026 lines=1
+150 1265 101 20	text=Save section lines=1
+150 1265 100 20	text=Save section lines=1
+150 1265 100 20	text=Save section lines=1
+155 1336 73 18	text=Advanced lines=1
+70 1400 167 18	text=Sleep, diet and caffeine lines=1
+70 1420 187 14	text=Last confirmed on March 1, 2026 lines=1
+70 1460 40 18	text=Goals lines=1
+70 1480 187 14	text=Last confirmed on March 1, 2026 lines=1
+32 1539 338 18	text=Screening hints lines=1
+32 1582 208 18	text=Low-dose CT for lung cancer lines=1
+32 1602 149 18	text=Does not apply to you lines=1
+32 1622 149 14	text=Fewer than 15 pack-years. lines=1
+32 1638 326 30	text=Source: G-BA, Beschluss vom 18.06.2025 (Deutschland) lines=2
+32 1684 331 14	text=This is a hint only; set a reminder yourself if you want one. lines=1
+126 74 150 20	text=Life circumstances lines=1
+# germanLargestFont
+0 0 402 874	id=life.screen role=other
+32 136 338 146	id=life.section.tobacco role=other
+32 136 338 146	id=life.section.tobacco.header role=button label=Rauchen und Nikotin, Zuletzt bestätigt am 1. März 2026 value=Eingeklappt actionable=True
+32 298 338 114	id=life.section.alcohol role=other
+32 298 338 114	id=life.section.alcohol.header role=button label=Alkohol, Noch nicht beantwortet value=Eingeklappt actionable=True
+32 427 338 146	id=life.section.activity role=other
+32 427 338 146	id=life.section.activity.header role=button label=Bewegung und Sitzen, Zuletzt bestätigt am 1. März 2026 value=Eingeklappt actionable=True
+32 589 338 1471	id=life.section.work role=other
+32 589 338 146	id=life.section.work.header role=button label=Arbeit und Rhythmus, Zuletzt bestätigt am 1. März 2026 value=Ausgeklappt actionable=True
+32 747 188 32	role=staticText label=Arbeitssituation
+32 783 297 35	id=life.work.situation role=button label=Arbeitssituation value=Überwiegend drinnen actionable=True
+32 842 161 32	role=staticText label=Art der Arbeit
+32 878 293 35	id=life.work.nature role=button label=Art der Arbeit value=Überwiegend sitzend actionable=True
+32 937 160 32	role=staticText label=Schichtarbeit
+32 973 224 35	id=life.work.shift role=button label=Schichtarbeit value=Wechselschicht actionable=True
+32 1032 141 32	role=staticText label=Nachtarbeit
+32 1068 58 35	id=life.work.nightWork role=button label=Nachtarbeit value=Ja actionable=True
+32 1127 317 32	role=staticText label=Belastungen bei der Arbeit
+32 1163 338 44	id=life.work.exposures.0 role=button label=Hitze actionable=True
+32 1211 338 44	id=life.work.exposures.1 role=button label=Kälte actionable=True
+32 1259 338 44	id=life.work.exposures.2 role=button label=Staub actionable=True
+32 1307 338 68	id=life.work.exposures.3 role=button label=Dämpfe oder Lösungsmittel actionable=True
+32 1379 338 44	id=life.work.exposures.4 role=button label=Lärm actionable=True selected=True
+32 1447 217 32	role=staticText label=Freie Wochentage
+32 1484 338 44	id=life.work.freeDays.0 role=button label=Mo actionable=True
+32 1532 338 44	id=life.work.freeDays.1 role=button label=Di actionable=True
+32 1580 338 44	id=life.work.freeDays.2 role=button label=Mi actionable=True
+32 1628 338 44	id=life.work.freeDays.3 role=button label=Do actionable=True
+32 1676 338 44	id=life.work.freeDays.4 role=button label=Fr actionable=True
+32 1724 338 44	id=life.work.freeDays.5 role=button label=Sa actionable=True selected=True
+32 1772 338 44	id=life.work.freeDays.6 role=button label=So actionable=True selected=True
+32 1840 338 69	role=staticText label=Gilt seit, 1. März 2026
+32 1932 338 48	id=life.section.work.save role=button label=Abschnitt speichern actionable=True
+32 2004 338 44	id=life.section.work.advanced role=button label=Erweitert value=Eingeklappt actionable=True
+32 2076 338 182	id=life.section.habits role=other
+32 2076 338 182	id=life.section.habits.header role=button label=Schlaf, Ernährung und Koffein, Zuletzt bestätigt am 1. März 2026 value=Eingeklappt actionable=True
+32 2274 338 146	id=life.section.goals role=other
+32 2274 338 146	id=life.section.goals.header role=button label=Ziele, Zuletzt bestätigt am 1. März 2026 value=Eingeklappt actionable=True
+16 2444 370 433	id=life.screening role=other
+32 2460 338 68	role=staticText label=Hinweise zur Früherkennung heading=True
+32 2552 338 232	id=life.screening.lung_ldct role=staticText label=Lungenkrebs-Früherkennung mit Niedrigdosis-CT, Gilt nicht für dich, Weniger als 15 Packungsjahre.
+32 2724 337 61	role=button label=Quelle: G-BA, Beschluss vom 18.06.2025 (Deutschland) actionable=True
+32 2800 338 61	role=staticText label=Nur ein Hinweis; eine Erinnerung legst du bei Bedarf selbst an.
+133 74 137 20	role=staticText label=Lebensumstände heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+32 187 248 32	text=Rauchen und Nikotin lines=1
+32 221 307 61	text=Zuletzt bestätigt am 1. März 2026 lines=2
+32 348 89 32	text=Alkohol lines=1
+32 383 243 29	text=Noch nicht beantwortet lines=1
+32 478 261 32	text=Bewegung und Sitzen lines=1
+32 512 307 61	text=Zuletzt bestätigt am 1. März 2026 lines=2
+32 640 252 32	text=Arbeit und Rhythmus lines=1
+32 674 298 61	text=Zuletzt bestätigt am 1. März 2026 lines=2
+32 747 188 32	text=Arbeitssituation lines=1
+32 783 269 35	text=Überwiegend drinnen lines=1
+32 842 161 32	text=Art der Arbeit lines=1
+32 878 265 35	text=Überwiegend sitzend lines=1
+32 937 160 32	text=Schichtarbeit lines=1
+32 973 196 35	text=Wechselschicht lines=1
+32 1032 141 32	text=Nachtarbeit lines=1
+32 1068 30 35	text=Ja lines=1
+32 1127 317 32	text=Belastungen bei der Arbeit lines=1
+84 1169 62 32	text=Hitze lines=1
+84 1217 61 32	text=Kälte lines=1
+84 1265 71 32	text=Staub lines=1
+84 1307 249 68	text=Dämpfe oder Lösungsmittel lines=2
+84 1385 61 32	text=Lärm lines=1
+32 1447 217 32	text=Freie Wochentage lines=1
+84 1490 39 32	text=Mo lines=1
+84 1538 25 32	text=Di lines=1
+84 1586 30 32	text=Mi lines=1
+84 1634 34 32	text=Do lines=1
+84 1682 24 32	text=Fr lines=1
+84 1730 31 32	text=Sa lines=1
+84 1778 32 32	text=So lines=1
+32 1840 90 32	text=Gilt seit lines=1
+32 1876 167 32	text=1. März 2026 lines=1
+69 1939 263 35	text=Abschnitt speichern lines=1
+69 1939 264 35	text=Abschnitt speichern
+69 1939 0 0	text=a a
+69 1939 0 0	text=aa
+69 1939 127 35	text=Abschnitt lines=1
+69 1939 130 35	text=speichern lines=1
+129 2010 112 32	text=Erweitert lines=1
+32 2127 307 68	text=Schlaf, Ernährung und Koffein lines=2
+32 2197 307 61	text=Zuletzt bestätigt am 1. März 2026 lines=2
+32 2325 58 32	text=Ziele lines=1
+32 2359 307 61	text=Zuletzt bestätigt am 1. März 2026 lines=2
+32 2460 338 68	text=Hinweise zur Früherkennung lines=2
+32 2552 338 104	text=Lungenkrebs-Früherkennung mit Niedrigdosis-CT lines=3
+32 2659 198 32	text=Gilt nicht für dich lines=1
+32 2693 312 29	text=Weniger als 15 Packungsjahre. lines=1
+32 2724 317 61	text=Quelle: G-BA, Beschluss vom 18.06.2025 (Deutschland) lines=2
+32 2800 338 61	text=Nur ein Hinweis; eine Erinnerung legst du bei Bedarf selbst an. lines=2
+133 74 137 20	text=Lebensumstände lines=1
+# germanLight
+0 0 402 874	id=life.screen role=other
+32 136 338 44	id=life.section.tobacco role=other
+32 136 338 44	id=life.section.tobacco.header role=button label=Rauchen und Nikotin, Zuletzt bestätigt am 1. März 2026 value=Eingeklappt actionable=True
+32 196 338 44	id=life.section.alcohol role=other
+32 196 338 44	id=life.section.alcohol.header role=button label=Alkohol, Noch nicht beantwortet value=Eingeklappt actionable=True
+32 256 338 44	id=life.section.activity role=other
+32 256 338 44	id=life.section.activity.header role=button label=Bewegung und Sitzen, Zuletzt bestätigt am 1. März 2026 value=Eingeklappt actionable=True
+32 316 338 1063	id=life.section.work role=other
+32 316 338 44	id=life.section.work.header role=button label=Arbeit und Rhythmus, Zuletzt bestätigt am 1. März 2026 value=Ausgeklappt actionable=True
+32 373 144 18	role=staticText label=Arbeitssituation
+188 372 182 20	id=life.work.situation role=button label=Arbeitssituation value=Überwiegend drinnen actionable=True
+32 418 147 18	role=staticText label=Art der Arbeit
+191 416 179 20	id=life.work.nature role=button label=Art der Arbeit value=Überwiegend sitzend actionable=True
+32 462 189 18	role=staticText label=Schichtarbeit
+233 461 137 20	id=life.work.shift role=button label=Schichtarbeit value=Wechselschicht actionable=True
+32 506 291 18	role=staticText label=Nachtarbeit
+335 505 35 20	id=life.work.nightWork role=button label=Nachtarbeit value=Ja actionable=True
+32 549 188 18	role=staticText label=Belastungen bei der Arbeit
+32 571 338 44	id=life.work.exposures.0 role=button label=Hitze actionable=True
+32 619 338 44	id=life.work.exposures.1 role=button label=Kälte actionable=True
+32 667 338 44	id=life.work.exposures.2 role=button label=Staub actionable=True
+32 715 338 44	id=life.work.exposures.3 role=button label=Dämpfe oder Lösungsmittel actionable=True
+32 763 338 44	id=life.work.exposures.4 role=button label=Lärm actionable=True selected=True
+32 831 128 18	role=staticText label=Freie Wochentage
+32 853 338 44	id=life.work.freeDays.0 role=button label=Mo actionable=True
+32 901 338 44	id=life.work.freeDays.1 role=button label=Di actionable=True
+32 949 338 44	id=life.work.freeDays.2 role=button label=Mi actionable=True
+32 997 338 44	id=life.work.freeDays.3 role=button label=Do actionable=True
+32 1045 338 44	id=life.work.freeDays.4 role=button label=Fr actionable=True
+32 1093 338 44	id=life.work.freeDays.5 role=button label=Sa actionable=True selected=True
+32 1141 338 44	id=life.work.freeDays.6 role=button label=So actionable=True selected=True
+32 1209 338 18	role=staticText label=Gilt seit, 1. März 2026
+32 1251 338 48	id=life.section.work.save role=button label=Abschnitt speichern actionable=True
+32 1323 338 44	id=life.section.work.advanced role=button label=Erweitert value=Eingeklappt actionable=True
+32 1395 338 44	id=life.section.habits role=other
+32 1395 338 44	id=life.section.habits.header role=button label=Schlaf, Ernährung und Koffein, Zuletzt bestätigt am 1. März 2026 value=Eingeklappt actionable=True
+32 1455 338 44	id=life.section.goals role=other
+32 1455 338 44	id=life.section.goals.header role=button label=Ziele, Zuletzt bestätigt am 1. März 2026 value=Eingeklappt actionable=True
+16 1523 370 211	id=life.screening role=other
+32 1539 338 18	role=staticText label=Hinweise zur Früherkennung heading=True
+32 1582 338 91	id=life.screening.lung_ldct role=staticText label=Lungenkrebs-Früherkennung mit Niedrigdosis-CT, Gilt nicht für dich, Weniger als 15 Packungsjahre.
+32 1658 338 14	role=button label=Quelle: G-BA, Beschluss vom 18.06.2025 (Deutschland) actionable=True
+32 1688 338 30	role=staticText label=Nur ein Hinweis; eine Erinnerung legst du bei Bedarf selbst an.
+133 74 137 20	role=staticText label=Lebensumstände heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+70 141 145 18	text=Rauchen und Nikotin lines=1
+70 161 188 14	text=Zuletzt bestätigt am 1. März 2026 lines=1
+70 201 52 18	text=Alkohol lines=1
+70 221 133 14	text=Noch nicht beantwortet lines=1
+70 261 153 18	text=Bewegung und Sitzen lines=1
+70 281 188 14	text=Zuletzt bestätigt am 1. März 2026 lines=1
+70 321 148 18	text=Arbeit und Rhythmus lines=1
+70 341 188 14	text=Zuletzt bestätigt am 1. März 2026 lines=1
+32 373 144 18	text=Arbeitssituation lines=1
+188 372 165 20	text=Überwiegend drinnen lines=1
+32 418 147 18	text=Art der Arbeit lines=1
+191 416 162 20	text=Überwiegend sitzend lines=1
+32 462 189 18	text=Schichtarbeit lines=1
+233 461 120 20	text=Wechselschicht lines=1
+32 506 291 18	text=Nachtarbeit lines=1
+335 505 19 20	text=Ja lines=1
+32 549 188 18	text=Belastungen bei der Arbeit lines=1
+68 584 37 18	text=Hitze lines=1
+68 632 36 18	text=Kälte lines=1
+68 680 41 18	text=Staub lines=1
+68 728 194 18	text=Dämpfe oder Lösungsmittel lines=1
+68 776 36 18	text=Lärm lines=1
+32 831 128 18	text=Freie Wochentage lines=1
+68 866 23 18	text=Mo lines=1
+68 914 15 18	text=Di lines=1
+68 962 18 18	text=Mi lines=1
+68 1010 20 18	text=Do lines=1
+68 1058 15 18	text=Fr lines=1
+68 1106 18 18	text=Sa lines=1
+68 1154 19 18	text=So lines=1
+32 1209 229 18	text=Gilt seit lines=1
+273 1209 97 18	text=1. März 2026 lines=1
+121 1265 160 20	text=Abschnitt speichern lines=1
+121 1265 158 20	text=Abschnitt speichern lines=1
+121 1265 158 20	text=Abschnitt speichern lines=1
+159 1336 65 18	text=Erweitert lines=1
+70 1400 210 18	text=Schlaf, Ernährung und Koffein lines=1
+70 1420 188 14	text=Zuletzt bestätigt am 1. März 2026 lines=1
+70 1460 35 18	text=Ziele lines=1
+70 1480 188 14	text=Zuletzt bestätigt am 1. März 2026 lines=1
+32 1539 338 18	text=Hinweise zur Früherkennung lines=1
+32 1582 338 38	text=Lungenkrebs-Früherkennung mit Niedrigdosis-CT lines=2
+32 1622 118 18	text=Gilt nicht für dich lines=1
+32 1642 171 14	text=Weniger als 15 Packungsjahre. lines=1
+32 1658 326 14	text=Quelle: G-BA, Beschluss vom 18.06.2025 (Deutschland) lines=1
+32 1688 338 30	text=Nur ein Hinweis; eine Erinnerung legst du bei Bedarf selbst an. lines=2
+133 74 137 20	text=Lebensumstände lines=1
+# koreanLight
+0 0 402 874	id=life.screen role=other
+32 136 338 44	id=life.section.tobacco role=other
+32 136 338 44	id=life.section.tobacco.header role=button label=흡연과 니코틴, 마지막 확인: 2026년 3월 1일 value=접힘 actionable=True
+32 196 338 44	id=life.section.alcohol role=other
+32 196 338 44	id=life.section.alcohol.header role=button label=음주, 아직 답하지 않음 value=접힘 actionable=True
+32 256 338 44	id=life.section.activity role=other
+32 256 338 44	id=life.section.activity.header role=button label=활동과 앉아 있는 시간, 마지막 확인: 2026년 3월 1일 value=접힘 actionable=True
+32 316 338 1094	id=life.section.work role=other
+32 316 338 44	id=life.section.work.header role=button label=일과 생활 리듬, 마지막 확인: 2026년 3월 1일 value=펼침 actionable=True
+32 374 243 22	role=staticText label=근무 환경
+287 372 83 25	id=life.work.situation role=button label=근무 환경 value=주로 실내 actionable=True
+32 423 227 22	role=staticText label=일의 종류
+271 421 99 25	id=life.work.nature role=button label=일의 종류 value=주로 앉아서 actionable=True
+32 472 243 22	role=staticText label=교대 근무
+287 470 83 25	id=life.work.shift role=button label=교대 근무 value=순환 교대 actionable=True
+32 521 294 22	role=staticText label=야간 근무
+338 519 32 25	id=life.work.nightWork role=button label=야간 근무 value=예 actionable=True
+32 568 91 22	role=staticText label=일할 때의 노출
+32 594 338 44	id=life.work.exposures.0 role=button label=더위 actionable=True
+32 642 338 44	id=life.work.exposures.1 role=button label=추위 actionable=True
+32 690 338 44	id=life.work.exposures.2 role=button label=먼지 actionable=True
+32 738 338 44	id=life.work.exposures.3 role=button label=연기 또는 용제 actionable=True
+32 786 338 44	id=life.work.exposures.4 role=button label=소음 actionable=True selected=True
+32 854 59 22	role=staticText label=쉬는 요일
+32 880 338 44	id=life.work.freeDays.0 role=button label=월 actionable=True
+32 928 338 44	id=life.work.freeDays.1 role=button label=화 actionable=True
+32 976 338 44	id=life.work.freeDays.2 role=button label=수 actionable=True
+32 1024 338 44	id=life.work.freeDays.3 role=button label=목 actionable=True
+32 1072 338 44	id=life.work.freeDays.4 role=button label=금 actionable=True
+32 1120 338 44	id=life.work.freeDays.5 role=button label=토 actionable=True selected=True
+32 1168 338 44	id=life.work.freeDays.6 role=button label=일 actionable=True selected=True
+32 1236 338 22	role=staticText label=적용 시작, 2026년 3월 1일
+32 1282 338 48	id=life.section.work.save role=button label=이 항목 저장 actionable=True
+32 1354 338 44	id=life.section.work.advanced role=button label=고급 value=접힘 actionable=True
+32 1426 338 44	id=life.section.habits role=other
+32 1426 338 44	id=life.section.habits.header role=button label=수면, 식사, 카페인, 마지막 확인: 2026년 3월 1일 value=접힘 actionable=True
+32 1486 338 44	id=life.section.goals role=other
+32 1486 338 44	id=life.section.goals.header role=button label=목표, 마지막 확인: 2026년 3월 1일 value=접힘 actionable=True
+16 1554 370 198	id=life.screening role=other
+32 1570 338 22	role=staticText label=검진 안내 heading=True
+32 1616 338 86	id=life.screening.lung_ldct role=staticText label=폐암 저선량 CT, 해당되지 않아요, 15갑년 미만이에요.
+32 1684 323 18	role=button label=출처: G-BA, Beschluss vom 18.06.2025 (Deutschland) actionable=True
+32 1718 274 18	role=staticText label=안내일 뿐이에요. 알림이 필요하면 직접 만들어 주세요.
+167 71 67 25	role=staticText label=생활 환경 heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+70 137 87 22	text=흡연과 니코틴 lines=1
+70 161 149 18	text=마지막 확인: 2026년 3월 1일 lines=1
+70 197 28 22	text=음주 lines=1
+70 221 85 18	text=아직 답하지 않음 lines=1
+70 257 136 22	text=활동과 앉아 있는 시간 lines=1
+70 281 149 18	text=마지막 확인: 2026년 3월 1일 lines=1
+70 317 91 22	text=일과 생활 리듬 lines=1
+70 341 149 18	text=마지막 확인: 2026년 3월 1일 lines=1
+32 374 243 22	text=근무 환경 lines=1
+287 372 67 25	text=주로 실내 lines=1
+32 423 227 22	text=일의 종류 lines=1
+271 421 82 25	text=주로 앉아서 lines=1
+32 472 243 22	text=교대 근무 lines=1
+287 470 67 25	text=순환 교대 lines=1
+32 521 294 22	text=야간 근무 lines=1
+338 519 16 25	text=예 lines=1
+32 568 91 22	text=일할 때의 노출 lines=1
+68 605 28 22	text=더위 lines=1
+68 653 28 22	text=추위 lines=1
+68 701 28 22	text=먼지 lines=1
+68 749 91 22	text=연기 또는 용제 lines=1
+68 797 28 22	text=소음 lines=1
+32 854 59 22	text=쉬는 요일 lines=1
+68 891 14 22	text=월 lines=1
+68 939 14 22	text=화 lines=1
+68 987 14 22	text=수 lines=1
+68 1035 14 22	text=목 lines=1
+68 1083 14 22	text=금 lines=1
+68 1131 14 22	text=토 lines=1
+68 1179 14 22	text=일 lines=1
+32 1236 219 22	text=적용 시작 lines=1
+263 1236 107 22	text=2026년 3월 1일 lines=1
+158 1294 87 25	text=이 항목 저장 lines=1
+158 1294 85 25	text=이 항목 저장 lines=1
+158 1294 85 25	text=이 항목 저장 lines=1
+178 1365 28 22	text=고급 lines=1
+70 1427 113 22	text=수면, 식사, 카페인 lines=1
+70 1451 149 18	text=마지막 확인: 2026년 3월 1일 lines=1
+70 1487 28 22	text=목표 lines=1
+70 1511 149 18	text=마지막 확인: 2026년 3월 1일 lines=1
+32 1570 338 22	text=검진 안내 lines=1
+32 1616 97 22	text=폐암 저선량 CT lines=1
+32 1640 100 22	text=해당되지 않아요 lines=1
+32 1664 97 18	text=15갑년 미만이에요. lines=1
+32 1684 311 18	text=출처: G-BA, Beschluss vom 18.06.2025 (Deutschland) lines=1
+32 1718 274 18	text=안내일 뿐이에요. 알림이 필요하면 직접 만들어 주세요. lines=1
+167 71 67 25	text=생활 환경 lines=1

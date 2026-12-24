@@ -1,0 +1,224 @@
+# englishDark
+32 144 338 28	id=allergies.list.showInactiveToggle role=switch label=Show inactive value=1 actionable=True
+32 212 338 44	role=button label=Penicillin. Medication. Allergy actionable=True actions=['Delete', 'Edit']
+32 272 338 44	role=button label=Birkenpollen. Environment. Allergy actionable=True actions=['Delete', 'Edit']
+32 332 338 44	role=button label=Kuhmilch. Food. Allergy actionable=True actions=['Delete', 'Edit']
+166 74 70 20	role=staticText label=Allergies heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+342 62 44 44	id=allergies.toolbar.add role=button label=Add allergy actionable=True
+16 152 370 15	role=staticText label=Allergy heading=True
+32 195 338 20	role=textField label=Substance actionable=True
+32 256 65 18	role=staticText label=Category
+310 255 60 20	role=button label=Category value=Other actionable=True
+32 316 35 18	role=staticText label=Type
+300 315 70 20	role=button label=Type value=Allergy actionable=True
+32 376 58 18	role=staticText label=Severity
+252 375 118 20	role=button label=Severity value=Not recorded actionable=True
+32 436 45 18	role=staticText label=Status
+306 435 64 20	role=button label=Status value=Active actionable=True
+16 499 370 15	role=staticText label=Onset heading=True
+32 539 338 28	role=switch label=Known onset date value=0 actionable=True
+16 607 370 15	role=staticText label=Reaction heading=True
+32 650 338 20	role=textField label=Reaction actionable=True
+16 714 370 15	role=staticText label=Note heading=True
+32 746 338 42	role=textField label=Note actionable=True
+156 90 91 20	role=staticText label=Add allergy heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Cancel actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=Add actionable=True
+32 149 98 18	text=Show inactive lines=1
+32 217 63 18	text=Penicillin lines=1
+32 237 153 14	text=Allergy, Medication, Severe lines=1
+32 277 88 18	text=Birkenpollen lines=1
+32 297 147 14	text=Allergy, Environment, Mild lines=1
+32 337 65 18	text=Kuhmilch lines=1
+32 357 74 14	text=Allergy, Food lines=1
+317 347 53 14	text=Resolved lines=1
+166 74 70 20	text=Allergies lines=1
+16 152 370 15	text=Allergy lines=1
+32 195 338 20	lines=1
+32 195 338 20	text=Substance lines=1
+32 256 65 18	text=Category lines=1
+310 255 43 20	text=Other lines=1
+32 316 35 18	text=Type lines=1
+300 315 54 20	text=Allergy lines=1
+32 376 58 18	text=Severity lines=1
+252 375 101 20	text=Not recorded lines=1
+32 436 45 18	text=Status lines=1
+306 435 48 20	text=Active lines=1
+16 499 370 15	text=Onset lines=1
+32 544 127 18	text=Known onset date lines=1
+16 607 370 15	text=Reaction lines=1
+32 650 338 20	lines=1
+32 650 338 20	text=Reaction lines=1
+16 714 370 15	text=Note lines=1
+32 746 338 42	lines=1
+32 757 338 20	text=Note lines=1
+156 90 91 20	text=Add allergy lines=1
+# germanLargestFont
+32 142 338 32	id=allergies.list.showInactiveToggle role=switch label=Inaktive anzeigen value=1 actionable=True
+32 212 338 63	role=button label=Penicillin. Medikament. Allergie actionable=True actions=['Löschen', 'Bearbeiten']
+32 291 338 63	role=button label=Birkenpollen. Umwelt. Allergie actionable=True actions=['Löschen', 'Bearbeiten']
+32 370 338 96	role=button label=Kuhmilch. Lebensmittel. Allergie actionable=True actions=['Löschen', 'Bearbeiten']
+165 74 71 20	role=staticText label=Allergien heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+342 62 44 44	id=allergies.toolbar.add role=button label=Allergie hinzufügen actionable=True
+16 152 370 30	role=staticText label=Allergie heading=True
+32 202 338 35	role=textField label=Stoff actionable=True
+32 258 116 32	role=staticText label=Kategorie
+32 294 136 32	role=button label=Kategorie value=Sonstige actionable=True
+32 342 37 32	role=staticText label=Art
+32 379 122 32	role=button label=Art value=Allergie actionable=True
+32 427 159 32	role=staticText label=Schweregrad
+32 463 185 32	role=button label=Schweregrad value=Nicht erfasst actionable=True
+32 512 78 32	role=staticText label=Status
+32 548 92 32	role=button label=Status value=Aktiv actionable=True
+16 612 370 30	role=staticText label=Beginn heading=True
+32 664 338 32	role=switch label=Beginndatum bekannt value=0 actionable=True
+16 734 370 30	role=staticText label=Reaktion heading=True
+32 784 338 35	role=textField label=Reaktion actionable=True
+16 856 370 30	role=staticText label=Notiz heading=True
+32 901 338 72	role=textField label=Notiz actionable=True
+147 90 107 20	role=staticText label=Neue Allergie heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=Hinzufügen actionable=True
+32 142 208 32	text=Inaktive anzeigen lines=1
+32 212 106 32	text=Penicillin lines=1
+32 246 306 29	text=Allergie, Medikament, Schwer lines=1
+32 291 148 32	text=Birkenpollen lines=1
+32 325 242 29	text=Allergie, Umwelt, Leicht lines=1
+32 370 112 32	text=Kuhmilch lines=1
+32 404 221 29	text=Allergie, Lebensmittel lines=1
+32 437 142 29	text=Abgeklungen lines=1
+165 74 71 20	text=Allergien lines=1
+16 152 370 30	text=Allergie lines=1
+32 202 338 35	lines=1
+32 202 338 35	text=Stoff lines=1
+32 258 116 32	text=Kategorie lines=1
+32 294 108 32	text=Sonstige lines=1
+32 342 37 32	text=Art lines=1
+32 379 94 32	text=Allergie lines=1
+32 427 159 32	text=Schweregrad lines=1
+32 463 157 32	text=Nicht erfasst lines=1
+32 512 78 32	text=Status lines=1
+32 548 64 32	text=Aktiv lines=1
+16 612 370 30	text=Beginn lines=1
+32 664 264 32	text=Beginndatum bekannt lines=1
+16 734 370 30	text=Reaktion lines=1
+32 784 338 35	lines=1
+32 784 338 35	text=Reaktion lines=1
+16 856 370 30	text=Notiz lines=1
+32 901 338 72	lines=1
+32 920 338 35	text=Notiz lines=1
+147 90 107 20	text=Neue Allergie lines=1
+# germanLight
+32 144 338 28	id=allergies.list.showInactiveToggle role=switch label=Inaktive anzeigen value=1 actionable=True
+32 212 338 44	role=button label=Penicillin. Medikament. Allergie actionable=True actions=['Löschen', 'Bearbeiten']
+32 272 338 44	role=button label=Birkenpollen. Umwelt. Allergie actionable=True actions=['Löschen', 'Bearbeiten']
+32 332 338 44	role=button label=Kuhmilch. Lebensmittel. Allergie actionable=True actions=['Löschen', 'Bearbeiten']
+165 74 71 20	role=staticText label=Allergien heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+342 62 44 44	id=allergies.toolbar.add role=button label=Allergie hinzufügen actionable=True
+16 152 370 15	role=staticText label=Allergie heading=True
+32 195 338 20	role=textField label=Stoff actionable=True
+32 256 69 18	role=staticText label=Kategorie
+287 255 83 20	role=button label=Kategorie value=Sonstige actionable=True
+32 316 22 18	role=staticText label=Art
+296 315 74 20	role=button label=Art value=Allergie actionable=True
+32 376 94 18	role=staticText label=Schweregrad
+256 375 114 20	role=button label=Schweregrad value=Nicht erfasst actionable=True
+32 436 45 18	role=staticText label=Status
+315 435 55 20	role=button label=Status value=Aktiv actionable=True
+16 499 370 15	role=staticText label=Beginn heading=True
+32 539 338 28	role=switch label=Beginndatum bekannt value=0 actionable=True
+16 607 370 15	role=staticText label=Reaktion heading=True
+32 650 338 20	role=textField label=Reaktion actionable=True
+16 714 370 15	role=staticText label=Notiz heading=True
+32 746 338 42	role=textField label=Notiz actionable=True
+147 90 107 20	role=staticText label=Neue Allergie heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=Hinzufügen actionable=True
+32 149 123 18	text=Inaktive anzeigen lines=1
+32 217 63 18	text=Penicillin lines=1
+32 237 167 14	text=Allergie, Medikament, Schwer lines=1
+32 277 88 18	text=Birkenpollen lines=1
+32 297 133 14	text=Allergie, Umwelt, Leicht lines=1
+32 337 65 18	text=Kuhmilch lines=1
+32 357 120 14	text=Allergie, Lebensmittel lines=1
+293 347 77 14	text=Abgeklungen lines=1
+165 74 71 20	text=Allergien lines=1
+16 152 370 15	text=Allergie lines=1
+32 195 338 20	lines=1
+32 195 338 20	text=Stoff lines=1
+32 256 69 18	text=Kategorie lines=1
+287 255 67 20	text=Sonstige lines=1
+32 316 22 18	text=Art lines=1
+296 315 58 20	text=Allergie lines=1
+32 376 94 18	text=Schweregrad lines=1
+256 375 97 20	text=Nicht erfasst lines=1
+32 436 45 18	text=Status lines=1
+315 435 39 20	text=Aktiv lines=1
+16 499 370 15	text=Beginn lines=1
+32 544 154 18	text=Beginndatum bekannt lines=1
+16 607 370 15	text=Reaktion lines=1
+32 650 338 20	lines=1
+32 650 338 20	text=Reaktion lines=1
+16 714 370 15	text=Notiz lines=1
+32 746 338 42	lines=1
+32 757 338 20	text=Notiz lines=1
+147 90 107 20	text=Neue Allergie lines=1
+# koreanLight
+32 144 338 28	id=allergies.list.showInactiveToggle role=switch label=비활성 항목 표시 value=1 actionable=True
+32 212 338 44	role=button label=Penicillin. 약. 알레르기 actionable=True actions=['삭제', '편집']
+32 272 338 44	role=button label=Birkenpollen. 환경. 알레르기 actionable=True actions=['삭제', '편집']
+32 332 338 44	role=button label=Kuhmilch. 음식. 알레르기 actionable=True actions=['삭제', '편집']
+169 71 63 25	role=staticText label=알레르기 heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+342 62 44 44	id=allergies.toolbar.add role=button label=알레르기 추가 actionable=True
+16 152 370 19	role=staticText label=알레르기 heading=True
+32 196 338 25	role=textField label=물질 actionable=True
+32 258 28 22	role=staticText label=분류
+322 256 48 25	role=button label=분류 value=기타 actionable=True
+32 318 28 22	role=staticText label=유형
+291 316 79 25	role=button label=유형 value=알레르기 actionable=True
+32 378 42 22	role=staticText label=심각도
+282 376 88 25	role=button label=심각도 value=기록 안 됨 actionable=True
+32 438 28 22	role=staticText label=상태
+322 436 48 25	role=button label=상태 value=활성 actionable=True
+16 503 370 19	role=staticText label=발병 heading=True
+32 545 338 28	role=switch label=발병일 알고 있음 value=0 actionable=True
+16 613 370 19	role=staticText label=반응 heading=True
+32 657 338 25	role=textField label=반응 actionable=True
+16 724 370 19	role=staticText label=메모 heading=True
+32 759 338 42	role=textField label=메모 actionable=True
+152 87 98 25	role=staticText label=알레르기 추가 heading=True
+16 78 44 44	id=hl.sheet.close role=button label=취소 actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=추가 actionable=True
+32 147 105 22	text=비활성 항목 표시 lines=1
+32 215 63 18	text=Penicillin lines=1
+32 235 92 18	text=알레르기, 약, 중증 lines=1
+32 275 88 18	text=Birkenpollen lines=1
+32 295 104 18	text=알레르기, 환경, 경도 lines=1
+32 335 65 18	text=Kuhmilch lines=1
+32 355 74 18	text=알레르기, 음식 lines=1
+347 345 23 18	text=회복 lines=1
+169 71 63 25	text=알레르기 lines=1
+16 152 370 19	text=알레르기 lines=1
+32 196 338 25	lines=1
+32 196 338 25	text=물질 lines=1
+32 258 28 22	text=분류 lines=1
+322 256 32 25	text=기타 lines=1
+32 318 28 22	text=유형 lines=1
+291 316 63 25	text=알레르기 lines=1
+32 378 42 22	text=심각도 lines=1
+282 376 71 25	text=기록 안 됨 lines=1
+32 438 28 22	text=상태 lines=1
+322 436 32 25	text=활성 lines=1
+16 503 370 19	text=발병 lines=1
+32 548 105 22	text=발병일 알고 있음 lines=1
+16 613 370 19	text=반응 lines=1
+32 657 338 25	lines=1
+32 657 338 25	text=반응 lines=1
+16 724 370 19	text=메모 lines=1
+32 759 338 42	lines=1
+32 768 338 25	text=메모 lines=1
+152 87 98 25	text=알레르기 추가 lines=1

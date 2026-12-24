@@ -1,0 +1,56 @@
+# englishDark
+32 144 314 18	role=staticText label=Withings heading=True
+32 186 338 48	role=button label=Connect Withings actionable=True
+32 246 338 14	id=settings.withings.error role=staticText label=refused
+166 74 71 20	role=staticText label=Withings heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+32 144 314 18	text=Withings lines=1
+145 200 141 20	text=Connect Withings lines=1
+115 199 141 20	text=Connect Withings lines=1
+115 199 140 20	text=Connect Withings lines=1
+115 199 140 20	text=Connect Withings lines=1
+32 246 338 14	text=refused lines=1
+166 74 71 20	text=Withings lines=1
+# germanLargestFont
+32 144 109 32	role=staticText label=Withings heading=True
+32 201 338 48	role=button label=Mit Withings verbinden actionable=True
+32 261 338 29	id=settings.withings.error role=staticText label=refused
+166 74 71 20	role=staticText label=Withings heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+32 144 109 32	text=Withings lines=1
+49 207 304 35	text=Mit Withings verbinden lines=1
+49 207 261 35	text=Mit Withings verbinden lines=1
+49 207 305 35	text=Mit Withings verbinden
+49 207 0 0	text=a a
+49 207 0 0	text=aa
+49 207 43 35	text=Mit lines=1
+49 207 117 35	text=Withings lines=1
+49 207 131 35	text=verbinden lines=1
+32 261 338 29	text=refused lines=1
+166 74 71 20	text=Withings lines=1
+# germanLight
+32 144 314 18	role=staticText label=Withings heading=True
+32 186 338 48	role=button label=Mit Withings verbinden actionable=True
+32 246 338 14	id=settings.withings.error role=staticText label=refused
+166 74 71 20	role=staticText label=Withings heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+32 144 314 18	text=Withings lines=1
+124 200 184 20	text=Mit Withings verbinden lines=1
+94 199 184 20	text=Mit Withings verbinden lines=1
+94 199 182 20	text=Mit Withings verbinden lines=1
+94 199 182 20	text=Mit Withings verbinden lines=1
+32 246 338 14	text=refused lines=1
+166 74 71 20	text=Withings lines=1
+# koreanLight
+32 144 314 18	role=staticText label=Withings heading=True
+32 186 338 48	role=button label=Withings 연결 actionable=True
+32 246 338 14	id=settings.withings.error role=staticText label=refused
+166 74 71 20	role=staticText label=Withings heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+32 144 314 18	text=Withings lines=1
+163 198 106 25	text=Withings 연결 lines=1
+133 198 106 25	text=Withings 연결 lines=1
+133 198 105 25	text=Withings 연결 lines=1
+133 198 105 25	text=Withings 연결 lines=1
+32 246 338 14	text=refused lines=1
+166 74 71 20	text=Withings lines=1

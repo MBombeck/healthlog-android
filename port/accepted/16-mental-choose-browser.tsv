@@ -1,0 +1,173 @@
+# englishDark
+16 136 370 20	role=staticText label=Choose a check-in heading=True
+32 176 338 72	id=mentalHealth.card.phq9 role=button label=PHQ-9 (mood), Depression screen, 9 questions, Last filled in, Nov 16, 2026 actionable=True heading=True
+32 260 165 44	id=mentalHealth.choose.phq9 role=button label=Fill in, PHQ-9 (mood) actionable=True
+205 260 165 44	id=mentalHealth.history.phq9 role=button label=History, PHQ-9 (mood) actionable=True
+32 348 338 72	id=mentalHealth.card.gad7 role=button label=GAD-7 (worry), Anxiety screen, 7 questions, Last filled in, yesterday actionable=True heading=True
+32 433 165 44	id=mentalHealth.choose.gad7 role=button label=Fill in, GAD-7 (worry) actionable=True
+205 433 165 44	id=mentalHealth.history.gad7 role=button label=History, GAD-7 (worry) actionable=True
+32 521 338 72	id=mentalHealth.card.who5 role=button label=WHO-5 (well-being), Well-being check, 5 questions, Last filled in, today actionable=True heading=True
+32 605 165 44	id=mentalHealth.choose.who5 role=button label=Fill in, WHO-5 (well-being) actionable=True
+205 605 165 44	id=mentalHealth.history.who5 role=button label=History, WHO-5 (well-being) actionable=True
+32 693 338 42	id=mentalHealth.card.sci role=staticText label=SCI (sleep), Sleep check, 8 questions heading=True
+32 747 338 44	id=mentalHealth.choose.sci role=button label=Fill in, SCI (sleep) actionable=True
+134 74 135 20	role=staticText label=Mental wellbeing heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+16 136 370 20	text=Choose a check-in lines=1
+32 176 116 20	text=PHQ-9 (mood) lines=1
+32 200 216 18	text=Depression screen, 9 questions lines=1
+32 230 85 18	text=Last filled in lines=1
+271 230 99 18	text=Nov 16, 2026 lines=1
+109 273 36 18	text=Fill in lines=1
+263 273 49 18	text=History lines=1
+32 348 115 20	text=GAD-7 (worry) lines=1
+32 373 189 18	text=Anxiety screen, 7 questions lines=1
+32 403 85 18	text=Last filled in lines=1
+298 403 72 18	text=yesterday lines=1
+109 446 36 18	text=Fill in lines=1
+263 446 49 18	text=History lines=1
+32 521 159 20	text=WHO-5 (well-being) lines=1
+32 545 208 18	text=Well-being check, 5 questions lines=1
+32 575 85 18	text=Last filled in lines=1
+329 575 41 18	text=today lines=1
+109 618 36 18	text=Fill in lines=1
+263 618 49 18	text=History lines=1
+32 693 86 20	text=SCI (sleep) lines=1
+32 717 172 18	text=Sleep check, 8 questions lines=1
+195 760 36 18	text=Fill in lines=1
+134 74 135 20	text=Mental wellbeing lines=1
+# germanLargestFont
+16 136 370 35	role=staticText label=Check-in auswählen heading=True
+32 191 338 186	id=mentalHealth.card.phq9 role=button label=PHQ-9 (Stimmung), Depressions-Screening, 9 Fragen, Zuletzt ausgefüllt, 16. Nov. 2026 actionable=True heading=True
+32 388 338 44	id=mentalHealth.choose.phq9 role=button label=Ausfüllen, PHQ-9 (Stimmung) actionable=True
+32 440 338 44	id=mentalHealth.history.phq9 role=button label=Verlauf, PHQ-9 (Stimmung) actionable=True
+32 528 338 150	id=mentalHealth.card.gad7 role=button label=GAD-7 (Sorgen), Angst-Screening, 7 Fragen, Zuletzt ausgefüllt, gestern actionable=True heading=True
+32 690 338 44	id=mentalHealth.choose.gad7 role=button label=Ausfüllen, GAD-7 (Sorgen) actionable=True
+32 742 338 44	id=mentalHealth.history.gad7 role=button label=Verlauf, GAD-7 (Sorgen) actionable=True
+32 830 338 186	id=mentalHealth.card.who5 role=button label=WHO-5 (Wohlbefinden), Wohlbefindens-Check, 5 Fragen, Zuletzt ausgefüllt, heute actionable=True heading=True
+32 1028 338 44	id=mentalHealth.choose.who5 role=button label=Ausfüllen, WHO-5 (Wohlbefinden) actionable=True
+32 1080 338 44	id=mentalHealth.history.who5 role=button label=Verlauf, WHO-5 (Wohlbefinden) actionable=True
+32 1168 338 71	id=mentalHealth.card.sci role=staticText label=SCI (Schlaf), Schlaf-Check, 8 Fragen heading=True
+32 1251 338 44	id=mentalHealth.choose.sci role=button label=Ausfüllen, SCI (Schlaf) actionable=True
+101 74 201 20	role=staticText label=Seelisches Wohlbefinden heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+16 136 370 35	text=Check-in auswählen lines=1
+32 191 251 35	text=PHQ-9 (Stimmung) lines=1
+32 229 338 68	text=Depressions-Screening, 9 Fragen lines=2
+32 310 208 32	text=Zuletzt ausgefüllt lines=1
+32 344 176 32	text=16. Nov. 2026 lines=1
+165 394 108 32	text=Ausfüllen
+165 394 108 32	text=Ausfüllen lines=1
+165 394 0 0	text=a a
+165 394 0 0	text=aa
+160 446 81 32	text=Verlauf
+160 446 81 32	text=Verlauf lines=1
+160 446 0 0	text=a a
+160 446 0 0	text=aa
+32 528 208 35	text=GAD-7 (Sorgen) lines=1
+32 567 310 32	text=Angst-Screening, 7 Fragen lines=1
+32 611 208 32	text=Zuletzt ausgefüllt lines=1
+32 646 94 32	text=gestern lines=1
+165 696 108 32	text=Ausfüllen
+165 696 108 32	text=Ausfüllen lines=1
+165 696 0 0	text=a a
+165 696 0 0	text=aa
+160 748 81 32	text=Verlauf
+160 748 81 32	text=Verlauf lines=1
+160 748 0 0	text=a a
+160 748 0 0	text=aa
+32 830 307 35	text=WHO-5 (Wohlbefinden) lines=1
+32 869 338 68	text=Wohlbefindens-Check, 5 Fragen lines=2
+32 949 208 32	text=Zuletzt ausgefüllt lines=1
+32 983 70 32	text=heute lines=1
+165 1034 108 32	text=Ausfüllen
+165 1034 108 32	text=Ausfüllen lines=1
+165 1034 0 0	text=a a
+165 1034 0 0	text=aa
+160 1086 81 32	text=Verlauf
+160 1086 81 32	text=Verlauf lines=1
+160 1086 0 0	text=a a
+160 1086 0 0	text=aa
+32 1168 156 35	text=SCI (Schlaf) lines=1
+32 1206 274 32	text=Schlaf-Check, 8 Fragen lines=1
+165 1257 108 32	text=Ausfüllen
+165 1257 108 32	text=Ausfüllen lines=1
+165 1257 0 0	text=a a
+165 1257 0 0	text=aa
+101 74 201 20	text=Seelisches Wohlbefinden lines=1
+# germanLight
+16 136 370 20	role=staticText label=Check-in auswählen heading=True
+32 176 338 72	id=mentalHealth.card.phq9 role=button label=PHQ-9 (Stimmung), Depressions-Screening, 9 Fragen, Zuletzt ausgefüllt, 16. Nov. 2026 actionable=True heading=True
+32 260 165 44	id=mentalHealth.choose.phq9 role=button label=Ausfüllen, PHQ-9 (Stimmung) actionable=True
+205 260 165 44	id=mentalHealth.history.phq9 role=button label=Verlauf, PHQ-9 (Stimmung) actionable=True
+32 348 338 72	id=mentalHealth.card.gad7 role=button label=GAD-7 (Sorgen), Angst-Screening, 7 Fragen, Zuletzt ausgefüllt, gestern actionable=True heading=True
+32 433 165 44	id=mentalHealth.choose.gad7 role=button label=Ausfüllen, GAD-7 (Sorgen) actionable=True
+205 433 165 44	id=mentalHealth.history.gad7 role=button label=Verlauf, GAD-7 (Sorgen) actionable=True
+32 521 338 72	id=mentalHealth.card.who5 role=button label=WHO-5 (Wohlbefinden), Wohlbefindens-Check, 5 Fragen, Zuletzt ausgefüllt, heute actionable=True heading=True
+32 605 165 44	id=mentalHealth.choose.who5 role=button label=Ausfüllen, WHO-5 (Wohlbefinden) actionable=True
+205 605 165 44	id=mentalHealth.history.who5 role=button label=Verlauf, WHO-5 (Wohlbefinden) actionable=True
+32 693 338 42	id=mentalHealth.card.sci role=staticText label=SCI (Schlaf), Schlaf-Check, 8 Fragen heading=True
+32 747 338 44	id=mentalHealth.choose.sci role=button label=Ausfüllen, SCI (Schlaf) actionable=True
+101 74 201 20	role=staticText label=Seelisches Wohlbefinden heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+16 136 370 20	text=Check-in auswählen lines=1
+32 176 150 20	text=PHQ-9 (Stimmung) lines=1
+32 200 229 18	text=Depressions-Screening, 9 Fragen lines=1
+32 230 123 18	text=Zuletzt ausgefüllt lines=1
+267 230 103 18	text=16. Nov. 2026 lines=1
+94 273 65 18	text=Ausfüllen lines=1
+263 273 49 18	text=Verlauf lines=1
+32 348 125 20	text=GAD-7 (Sorgen) lines=1
+32 373 184 18	text=Angst-Screening, 7 Fragen lines=1
+32 403 123 18	text=Zuletzt ausgefüllt lines=1
+314 403 56 18	text=gestern lines=1
+94 446 65 18	text=Ausfüllen lines=1
+263 446 49 18	text=Verlauf lines=1
+32 521 186 20	text=WHO-5 (Wohlbefinden) lines=1
+32 545 222 18	text=Wohlbefindens-Check, 5 Fragen lines=1
+32 575 123 18	text=Zuletzt ausgefüllt lines=1
+329 575 41 18	text=heute lines=1
+94 618 65 18	text=Ausfüllen lines=1
+263 618 49 18	text=Verlauf lines=1
+32 693 94 20	text=SCI (Schlaf) lines=1
+32 717 162 18	text=Schlaf-Check, 8 Fragen lines=1
+181 760 65 18	text=Ausfüllen lines=1
+101 74 201 20	text=Seelisches Wohlbefinden lines=1
+# koreanLight
+16 136 370 25	role=staticText label=점검을 선택하세요 heading=True
+32 181 338 85	id=mentalHealth.card.phq9 role=button label=PHQ-9 (기분), 우울 선별, 9문항, 마지막 작성, 2026년 11월 16일 actionable=True heading=True
+32 278 165 44	id=mentalHealth.choose.phq9 role=button label=작성하기, PHQ-9 (기분) actionable=True
+205 278 165 44	id=mentalHealth.history.phq9 role=button label=기록, PHQ-9 (기분) actionable=True
+32 366 338 85	id=mentalHealth.card.gad7 role=button label=GAD-7 (걱정), 불안 선별, 7문항, 마지막 작성, 어제 actionable=True heading=True
+32 463 165 44	id=mentalHealth.choose.gad7 role=button label=작성하기, GAD-7 (걱정) actionable=True
+205 463 165 44	id=mentalHealth.history.gad7 role=button label=기록, GAD-7 (걱정) actionable=True
+32 551 338 85	id=mentalHealth.card.who5 role=button label=WHO-5 (웰빙), 웰빙 점검, 5문항, 마지막 작성, 오늘 actionable=True heading=True
+32 648 165 44	id=mentalHealth.choose.who5 role=button label=작성하기, WHO-5 (웰빙) actionable=True
+205 648 165 44	id=mentalHealth.history.who5 role=button label=기록, WHO-5 (웰빙) actionable=True
+32 736 338 51	id=mentalHealth.card.sci role=staticText label=SCI (수면), 수면 점검, 8문항 heading=True
+32 799 338 44	id=mentalHealth.choose.sci role=button label=작성하기, SCI (수면) actionable=True
+167 71 67 25	role=staticText label=정신 건강 heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+16 136 370 25	text=점검을 선택하세요 lines=1
+32 181 102 25	text=PHQ-9 (기분) lines=1
+32 210 103 22	text=우울 선별, 9문항 lines=1
+32 244 73 22	text=마지막 작성 lines=1
+244 244 126 22	text=2026년 11월 16일 lines=1
+99 289 55 22	text=작성하기 lines=1
+274 289 28 22	text=기록 lines=1
+32 366 100 25	text=GAD-7 (걱정) lines=1
+32 395 103 22	text=불안 선별, 7문항 lines=1
+32 429 73 22	text=마지막 작성 lines=1
+342 429 28 22	text=어제 lines=1
+99 474 55 22	text=작성하기 lines=1
+274 474 28 22	text=기록 lines=1
+32 551 107 25	text=WHO-5 (웰빙) lines=1
+32 580 103 22	text=웰빙 점검, 5문항 lines=1
+32 614 73 22	text=마지막 작성 lines=1
+342 614 28 22	text=오늘 lines=1
+99 659 55 22	text=작성하기 lines=1
+274 659 28 22	text=기록 lines=1
+32 736 75 25	text=SCI (수면) lines=1
+32 765 103 22	text=수면 점검, 8문항 lines=1
+186 810 55 22	text=작성하기 lines=1
+167 71 67 25	text=정신 건강 lines=1

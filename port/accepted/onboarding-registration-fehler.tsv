@@ -30,12 +30,12 @@
 36 254 55 14	text=Password lines=1
 48 285 306 20	lines=1
 170 357 62 24	text=Sign in lines=1
-170 357 0 0	text=Sign in
-170 357 0 0	text=Sign in
+170 357 62 24	text=Sign in lines=1
+170 357 62 24	text=Sign in lines=1
 131 427 171 20	text=Create a new account lines=1
-100 426 0 0	text=Create a new account
-100 426 0 0	text=Create a new account
-100 426 0 0	text=Create a new account
+100 426 171 20	text=Create a new account lines=1
+100 426 170 20	text=Create a new account lines=1
+100 426 170 20	text=Create a new account lines=1
 132 473 137 14	text=Change server address lines=1
 154 503 83 14	text=Privacy policy lines=1
 20 144 362 64	text=Create your HealthLog account on the selected server. You can then sign in with passkey, email, or both. lines=3
@@ -51,8 +51,8 @@
 44 576 314 20	text=Setup token lines=1
 20 640 236 18	text=Please enter a valid email address. lines=1
 131 691 141 24	text=Create account lines=1
-131 691 0 0	text=Create account
-131 691 0 0	text=Create account
+131 691 141 24	text=Create account lines=1
+131 691 141 24	text=Create account lines=1
 149 90 104 20	text=New account lines=1
 # germanLargestFont
 20 86 176 45	role=staticText label=Anmelden
@@ -72,18 +72,18 @@
 36 346 95 29	text=Passwort lines=1
 48 391 306 35	lines=1
 123 469 156 41	text=Anmelden lines=1
-123 469 0 0	text=Anmelden
+123 469 156 41	text=Anmelden
 123 469 0 0	text=a a
 123 469 0 0	text=aa
-123 469 0 0	text=Anmelden
+123 469 156 41	text=Anmelden lines=1
 57 540 288 35	text=Neues Konto erstellen lines=1
-57 540 0 0	text=Neues Konto erstellen
-57 540 0 0	text=Neues Konto erstellen
+57 540 283 35	text=Neues Konto erstellen lines=1
+57 540 289 35	text=Neues Konto erstellen
 57 540 0 0	text=a a
 57 540 0 0	text=aa
-57 540 0 0	text=Neues
-57 540 0 0	text=Konto
-57 540 0 0	text=erstellen
+57 540 84 35	text=Neues lines=1
+57 540 78 35	text=Konto lines=1
+57 540 113 35	text=erstellen lines=1
 81 594 240 29	text=Serveradresse ändern lines=1
 70 638 241 29	text=Datenschutzerklärung lines=1
 # germanLight
@@ -118,12 +118,12 @@
 36 254 52 14	text=Passwort lines=1
 48 285 306 20	lines=1
 154 357 94 24	text=Anmelden lines=1
-154 357 0 0	text=Anmelden
-154 357 0 0	text=Anmelden
+154 357 94 24	text=Anmelden lines=1
+154 357 94 24	text=Anmelden lines=1
 130 427 174 20	text=Neues Konto erstellen lines=1
-99 426 0 0	text=Neues Konto erstellen
-99 426 0 0	text=Neues Konto erstellen
-99 426 0 0	text=Neues Konto erstellen
+99 426 174 20	text=Neues Konto erstellen lines=1
+99 426 173 20	text=Neues Konto erstellen lines=1
+99 426 173 20	text=Neues Konto erstellen lines=1
 135 473 131 14	text=Serveradresse ändern lines=1
 130 503 130 14	text=Datenschutzerklärung lines=1
 20 144 362 64	text=Erstelle dein HealthLog-Konto auf dem ausgewählten Server. Du kannst dich danach mit Passkey, E-Mail oder beidem anmelden. lines=3
@@ -139,8 +139,8 @@
 44 576 314 20	text=Einrichtungscode lines=1
 20 640 279 18	text=Bitte gib eine gültige E-Mail-Adresse ein. lines=1
 132 691 139 24	text=Konto erstellen lines=1
-132 691 0 0	text=Konto erstellen
-132 691 0 0	text=Konto erstellen
+132 691 139 24	text=Konto erstellen lines=1
+132 691 139 24	text=Konto erstellen lines=1
 150 90 102 20	text=Neues Konto lines=1
 # koreanLight
 20 86 78 41	role=staticText label=로그인
@@ -165,7 +165,7 @@
 44 559 314 25	id=onboarding.registration.setupToken role=secureTextField label=설정 토큰 actionable=True
 20 628 225 22	role=staticText label=올바른 이메일 주소를 입력해 주세요.
 16 666 370 56	id=onboarding.registrationSubmit role=button label=계정 만들기 actionable=True
-175 88 51 25	role=staticText label=새 계정 heading=True
+175 87 51 25	role=staticText label=새 계정 heading=True
 16 78 44 44	id=hl.sheet.close role=button label=닫기 actionable=True
 20 86 78 41	text=로그인 lines=1
 20 135 247 25	text=HealthLog 계정으로 로그인하세요. lines=1
@@ -174,12 +174,12 @@
 36 271 45 18	text=비밀번호 lines=1
 48 305 306 20	lines=1
 173 374 56 30	text=로그인 lines=1
-173 374 0 0	text=로그인
-173 374 0 0	text=로그인
+173 374 56 30	text=로그인 lines=1
+173 374 56 30	text=로그인 lines=1
 165 445 102 25	text=새 계정 만들기 lines=1
-134 445 0 0	text=새 계정 만들기
-134 445 0 0	text=새 계정 만들기
-134 445 0 0	text=새 계정 만들기
+134 445 102 25	text=새 계정 만들기 lines=1
+134 445 100 25	text=새 계정 만들기 lines=1
+134 445 100 25	text=새 계정 만들기 lines=1
 164 493 74 18	text=서버 주소 변경 lines=1
 148 527 94 18	text=개인정보 처리방침 lines=1
 20 144 362 47	text=선택한 서버에 HealthLog 계정을 만들어요. 그다음 패스키, 이메일 또는 둘 다로 로그인할 수 있어요. lines=2
@@ -195,6 +195,6 @@
 44 559 314 25	text=설정 토큰 lines=1
 20 628 225 22	text=올바른 이메일 주소를 입력해 주세요. lines=1
 152 679 98 30	text=계정 만들기 lines=1
-152 679 0 0	text=계정 만들기
-152 679 0 0	text=계정 만들기
-175 88 51 25	text=새 계정 lines=1
+152 679 98 30	text=계정 만들기 lines=1
+152 679 98 30	text=계정 만들기 lines=1
+175 87 51 25	text=새 계정 lines=1

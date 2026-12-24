@@ -12,12 +12,12 @@
 74 280 165 14	text=Banner at the scheduled time lines=1
 20 644 362 30	text=Notifications are off. Without them there are no medication reminders. lines=2
 153 698 130 24	text=Open Settings lines=1
-119 697 0 0	text=Open Settings
-119 697 0 0	text=Open Settings
-119 697 0 0	text=Open Settings
+119 697 130 24	text=Open Settings lines=1
+119 697 130 24	text=Open Settings lines=1
+119 697 130 24	text=Open Settings lines=1
 159 762 84 24	text=Continue lines=1
-159 762 0 0	text=Continue
-159 762 0 0	text=Continue
+159 762 84 24	text=Continue lines=1
+159 762 84 24	text=Continue lines=1
 183 823 37 18	text=Later lines=1
 # germanLargestFont
 20 140 362 90	role=staticText label=Erinnerungen aktivieren
@@ -33,17 +33,17 @@
 95 492 271 61	text=Banner zur eingestellten Zeit lines=2
 20 581 362 93	text=Mitteilungen sind aus. Ohne sie gibt es keine Medikamenten-Erinnerungen. lines=3
 45 690 313 41	text=Einstellungen öffnen lines=1
-45 690 0 0	text=Einstellungen öffnen
-45 690 0 0	text=Einstellungen öffnen
+45 690 277 41	text=Einstellungen öffnen lines=1
+45 690 313 41	text=Einstellungen öffnen
 45 690 0 0	text=a a
 45 690 0 0	text=aa
-45 690 0 0	text=Einstellungen
-45 690 0 0	text=öffnen
+45 690 207 41	text=Einstellungen lines=1
+45 690 99 41	text=öffnen lines=1
 151 754 100 41	text=Weiter lines=1
-151 754 0 0	text=Weiter
+151 754 100 41	text=Weiter
 151 754 0 0	text=a a
 151 754 0 0	text=aa
-151 754 0 0	text=Weiter
+151 754 100 41	text=Weiter lines=1
 160 816 81 32	text=Später lines=1
 # germanLight
 20 140 311 33	role=staticText label=Erinnerungen aktivieren
@@ -59,12 +59,12 @@
 74 302 161 14	text=Banner zur eingestellten Zeit lines=1
 20 644 362 30	text=Mitteilungen sind aus. Ohne sie gibt es keine Medikamenten-Erinnerungen. lines=2
 124 698 189 24	text=Einstellungen öffnen lines=1
-89 697 0 0	text=Einstellungen öffnen
-89 697 0 0	text=Einstellungen öffnen
-89 697 0 0	text=Einstellungen öffnen
+89 697 189 24	text=Einstellungen öffnen lines=1
+89 697 189 24	text=Einstellungen öffnen lines=1
+89 697 189 24	text=Einstellungen öffnen lines=1
 171 762 60 24	text=Weiter lines=1
-171 762 0 0	text=Weiter
-171 762 0 0	text=Weiter
+171 762 60 24	text=Weiter lines=1
+171 762 60 24	text=Weiter lines=1
 178 823 47 18	text=Später lines=1
 # koreanLight
 20 140 111 41	role=staticText label=알림 켜기
@@ -80,10 +80,10 @@
 74 297 171 18	text=예정된 시간에 배너로 알려 드려요 lines=1
 42 656 318 18	text=알림이 꺼져 있어요. 알림이 없으면 복용 알림도 받을 수 없어요. lines=1
 179 695 79 30	text=설정 열기 lines=1
-144 695 0 0	text=설정 열기
-144 695 0 0	text=설정 열기
-144 695 0 0	text=설정 열기
+144 695 79 30	text=설정 열기 lines=1
+144 695 79 30	text=설정 열기 lines=1
+144 695 79 30	text=설정 열기 lines=1
 182 759 37 30	text=계속 lines=1
-182 759 0 0	text=계속
-182 759 0 0	text=계속
+182 759 37 30	text=계속 lines=1
+182 759 37 30	text=계속 lines=1
 180 821 42 22	text=나중에 lines=1

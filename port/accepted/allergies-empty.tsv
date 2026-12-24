@@ -1,0 +1,36 @@
+# englishDark
+140 196 123 20	role=staticText label=No allergies yet heading=True
+32 224 338 38	role=staticText label=Record an allergy or intolerance to share it with your doctor.
+166 74 70 20	role=staticText label=Allergies heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+342 62 44 44	id=allergies.toolbar.add role=button label=Add allergy actionable=True
+140 196 123 20	text=No allergies yet lines=1
+32 224 338 38	text=Record an allergy or intolerance to share it with your doctor. lines=2
+166 74 70 20	text=Allergies lines=1
+# germanLargestFont
+66 196 269 35	role=staticText label=Noch keine Allergien heading=True
+32 239 338 104	role=staticText label=Erfasse eine Allergie oder Unverträglichkeit, um sie mit deinem Arzt zu teilen.
+165 74 71 20	role=staticText label=Allergien heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+342 62 44 44	id=allergies.toolbar.add role=button label=Allergie hinzufügen actionable=True
+66 196 269 35	text=Noch keine Allergien lines=1
+32 239 338 104	text=Erfasse eine Allergie oder Unverträglichkeit, um sie mit deinem Arzt zu teilen. lines=3
+165 74 71 20	text=Allergien lines=1
+# germanLight
+119 196 164 20	role=staticText label=Noch keine Allergien heading=True
+32 224 338 38	role=staticText label=Erfasse eine Allergie oder Unverträglichkeit, um sie mit deinem Arzt zu teilen.
+165 74 71 20	role=staticText label=Allergien heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+342 62 44 44	id=allergies.toolbar.add role=button label=Allergie hinzufügen actionable=True
+119 196 164 20	text=Noch keine Allergien lines=1
+32 224 338 38	text=Erfasse eine Allergie oder Unverträglichkeit, um sie mit deinem Arzt zu teilen. lines=2
+165 74 71 20	text=Allergien lines=1
+# koreanLight
+119 196 165 25	role=staticText label=아직 알레르기가 없어요 heading=True
+54 229 293 22	role=staticText label=알레르기나 불내성을 기록해 의사와 공유하세요.
+169 71 63 25	role=staticText label=알레르기 heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+342 62 44 44	id=allergies.toolbar.add role=button label=알레르기 추가 actionable=True
+119 196 165 25	text=아직 알레르기가 없어요 lines=1
+54 229 293 22	text=알레르기나 불내성을 기록해 의사와 공유하세요. lines=1
+169 71 63 25	text=알레르기 lines=1

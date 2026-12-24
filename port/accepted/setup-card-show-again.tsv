@@ -1,0 +1,28 @@
+# englishDark
+32 20 338 50	id=settings.account.showSetupCardRow role=button label=Show the setup card again, It shows on the start page while something is still open. actionable=True
+32 86 338 44	id=settings.account.showSetupCardRow role=button label=Show the setup card again, That did not work. Try again. actionable=True
+70 20 187 18	text=Show the setup card again lines=1
+70 40 300 30	text=It shows on the start page while something is still open. lines=2
+70 91 187 18	text=Show the setup card again lines=1
+70 111 163 14	text=That did not work. Try again. lines=1
+# germanLargestFont
+32 20 338 182	id=settings.account.showSetupCardRow role=button label=Einrichtungskarte wieder anzeigen, Sie erscheint auf der Startseite, solange noch etwas offen ist. actionable=True
+32 218 338 182	id=settings.account.showSetupCardRow role=button label=Einrichtungskarte wieder anzeigen, Das hat nicht geklappt. Versuch es noch einmal. actionable=True
+32 71 338 68	text=Einrichtungskarte wieder anzeigen lines=2
+32 141 338 61	text=Sie erscheint auf der Startseite, solange noch etwas offen ist. lines=2
+32 268 338 68	text=Einrichtungskarte wieder anzeigen lines=2
+32 339 338 61	text=Das hat nicht geklappt. Versuch es noch einmal. lines=2
+# germanLight
+32 20 338 50	id=settings.account.showSetupCardRow role=button label=Einrichtungskarte wieder anzeigen, Sie erscheint auf der Startseite, solange noch etwas offen ist. actionable=True
+32 86 338 44	id=settings.account.showSetupCardRow role=button label=Einrichtungskarte wieder anzeigen, Das hat nicht geklappt. Versuch es noch einmal. actionable=True
+70 20 244 18	text=Einrichtungskarte wieder anzeigen lines=1
+70 40 300 30	text=Sie erscheint auf der Startseite, solange noch etwas offen ist. lines=2
+70 91 244 18	text=Einrichtungskarte wieder anzeigen lines=1
+70 111 271 14	text=Das hat nicht geklappt. Versuch es noch einmal. lines=1
+# koreanLight
+32 20 338 44	id=settings.account.showSetupCardRow role=button label=설정 카드 다시 표시, 할 일이 남아 있는 동안 시작 페이지에 표시됩니다. actionable=True
+32 80 338 44	id=settings.account.showSetupCardRow role=button label=설정 카드 다시 표시, 실패했습니다. 다시 시도해 주세요. actionable=True
+70 21 122 22	text=설정 카드 다시 표시 lines=1
+70 45 251 18	text=할 일이 남아 있는 동안 시작 페이지에 표시됩니다. lines=1
+70 81 122 22	text=설정 카드 다시 표시 lines=1
+70 105 174 18	text=실패했습니다. 다시 시도해 주세요. lines=1

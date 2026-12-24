@@ -39,23 +39,23 @@
 16 503 370 15	text=Reminder times lines=1
 44 546 64 20	text=8:00 AM lines=1
 70 607 63 18	text=Add time lines=1
-32 603 0 0	text=Add time
+32 603 63 18	text=Add time lines=1
 16 670 370 15	text=Course window lines=1
 32 714 64 18	text=Starts on lines=1
 254 713 104 20	text=Nov 30, 2026 lines=1
 32 774 86 18	text=No end date lines=1
 155 842 73 18	text=Advanced lines=1
 139 90 125 20	text=Add medication lines=1
-198 408 182 20	text=Every day lines=1
+198 408 77 20	text=Every day lines=1
 198 448 182 42	text=Certain days of the week lines=2
 198 506 182 42	text=Every few weeks on certain days lines=2
-198 569 182 20	text=Monthly on a day lines=1
+198 569 132 20	text=Monthly on a day lines=1
 198 609 182 42	text=Every few months on a day lines=2
-198 671 182 20	text=Yearly on a date lines=1
+198 671 124 20	text=Yearly on a date lines=1
 198 711 182 64	text=Flexible: a set number of days after each intake lines=3
 198 791 182 42	text=In cycles: weeks on, then weeks off lines=2
-198 854 182 20	text=One-time dose lines=1
-198 898 182 20	text=As needed (log only) lines=1
+198 854 114 20	text=One-time dose lines=1
+198 898 158 20	text=As needed (log only) lines=1
 # germanLargestFont
 32 183 338 35	role=textField label=z. B. Ozempic actionable=True
 32 264 338 35	role=textField label=z. B. 1,0 mg actionable=True
@@ -103,7 +103,7 @@
 32 941 182 32	text=Kein Enddatum lines=1
 129 1009 112 32	text=Erweitert lines=1
 152 90 99 20	text=Medikament lines=1
-198 33 182 35	text=Täglich lines=1
+198 33 90 35	text=Täglich lines=1
 198 83 182 72	text=Bestimmte Wochentage lines=2
 198 172 182 148	text=Alle paar Wochen an bestimmten Tagen lines=4
 198 335 182 72	text=Monatlich an einem Tag lines=2
@@ -154,22 +154,22 @@
 16 503 370 15	text=Erinnerungszeiten lines=1
 44 546 46 20	text=08:00 lines=1
 70 607 110 18	text=Zeit hinzufügen lines=1
-32 603 0 0	text=Zeit hinzufügen
+32 603 110 18	text=Zeit hinzufügen lines=1
 16 670 370 15	text=Behandlungszeitraum lines=1
 32 714 80 18	text=Beginnt am lines=1
 250 713 108 20	text=30. Nov. 2026 lines=1
 32 774 106 18	text=Kein Enddatum lines=1
 159 842 65 18	text=Erweitert lines=1
 152 90 99 20	text=Medikament lines=1
-198 408 182 20	text=Täglich lines=1
-198 452 182 20	text=Bestimmte Wochentage lines=1
+198 408 56 20	text=Täglich lines=1
+198 452 181 20	text=Bestimmte Wochentage lines=1
 198 492 182 42	text=Alle paar Wochen an bestimmten Tagen lines=2
 198 554 182 20	text=Monatlich an einem Tag lines=1
 198 594 182 42	text=Alle paar Monate an einem Tag lines=2
 198 653 182 42	text=Jährlich an einem Datum lines=2
 198 711 182 64	text=Flexibel: eine feste Anzahl Tage nach jeder Einnahme lines=3
 198 791 182 64	text=In Zyklen: Wochen aktiv, dann Wochen Pause lines=3
-198 876 182 20	text=Einmalige Dosis lines=1
+198 876 121 20	text=Einmalige Dosis lines=1
 198 916 182 42	text=Bei Bedarf (nur protokollieren) lines=2
 # koreanLight
 32 172 338 25	role=textField label=예: Ozempic actionable=True
@@ -187,7 +187,7 @@
 217 722 153 34	role=button label=2026년 11월 30일 actionable=True
 32 785 338 28	role=switch label=종료일 없음 value=1 actionable=True
 16 845 370 44	id=med.add.advanced role=button label=고급 value=접힘 actionable=True
-175 88 51 25	role=staticText label=약 추가 heading=True
+175 87 51 25	role=staticText label=약 추가 heading=True
 16 78 44 44	id=hl.sheet.close role=button label=취소 actionable=True
 342 78 44 44	id=hl.sheet.confirm role=button label=추가 actionable=True
 146 396 250 44	role=button label=매일 actionable=True selected=True
@@ -212,20 +212,20 @@
 16 511 370 19	text=알림 시각 lines=1
 44 556 71 25	text=오전 8:00 lines=1
 70 617 59 22	text=시각 추가 lines=1
-32 615 0 0	text=시각 추가
+32 615 59 22	text=시각 추가 lines=1
 16 682 370 19	text=복용 기간 lines=1
 32 728 42 22	text=시작일 lines=1
 229 726 129 25	text=2026년 11월 30일 lines=1
 32 788 73 22	text=종료일 없음 lines=1
 178 856 28 22	text=고급 lines=1
-175 88 51 25	text=약 추가 lines=1
-198 406 182 25	text=매일 lines=1
-198 450 182 25	text=특정 요일 lines=1
-198 494 182 25	text=몇 주마다 특정 요일 lines=1
-198 538 182 25	text=매월 특정 날짜 lines=1
-198 582 182 25	text=몇 개월마다 특정 날짜 lines=1
-198 626 182 25	text=매년 특정 날짜 lines=1
+175 87 51 25	text=약 추가 lines=1
+198 406 32 25	text=매일 lines=1
+198 450 67 25	text=특정 요일 lines=1
+198 494 138 25	text=몇 주마다 특정 요일 lines=1
+198 538 102 25	text=매월 특정 날짜 lines=1
+198 582 153 25	text=몇 개월마다 특정 날짜 lines=1
+198 626 102 25	text=매년 특정 날짜 lines=1
 198 668 182 47	text=유동: 복용 후 정해진 일수마다 lines=2
 198 731 182 47	text=주기 복용: 몇 주 복용 후 몇 주 휴약 lines=2
-198 796 182 25	text=1회 복용 lines=1
-198 840 182 25	text=필요시 (기록만) lines=1
+198 796 58 25	text=1회 복용 lines=1
+198 840 110 25	text=필요시 (기록만) lines=1

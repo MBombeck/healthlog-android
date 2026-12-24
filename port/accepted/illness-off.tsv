@@ -1,0 +1,79 @@
+# englishDark
+84 186 234 20	role=staticText label=Track conditions & symptoms heading=True
+32 215 338 38	role=staticText label=Keep a private record of illnesses, injuries and ongoing conditions.
+66 301 304 38	role=staticText label=Log episodes and a day-by-day symptom timeline.
+66 347 304 58	role=staticText label=See how your own vitals shifted around an illness, computed on the server from your baseline.
+66 413 304 38	role=staticText label=Looks back at what happened. It never predicts.
+16 483 370 48	id=illness.optIn.enable role=button label=Enable Illness actionable=True
+175 74 51 20	role=staticText label=Illness heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+84 186 234 20	text=Track conditions & symptoms lines=1
+32 215 338 38	text=Keep a private record of illnesses, injuries and ongoing conditions. lines=2
+66 301 304 38	text=Log episodes and a day-by-day symptom timeline. lines=2
+66 347 304 58	text=See how your own vitals shifted around an illness, computed on the server from your baseline. lines=3
+66 413 304 38	text=Looks back at what happened. It never predicts. lines=2
+161 497 109 20	text=Enable Illness lines=1
+133 497 109 20	text=Enable Illness lines=1
+133 497 108 20	text=Enable Illness lines=1
+133 497 108 20	text=Enable Illness lines=1
+175 74 51 20	text=Illness lines=1
+# germanLargestFont
+32 186 338 72	role=staticText label=Beschwerden & Symptome festhalten heading=True
+32 267 338 140	role=staticText label=Halte Erkrankungen, Verletzungen und anhaltende Beschwerden privat fest.
+87 455 283 104	role=staticText label=Erfasse Episoden und einen Symptomverlauf Tag für Tag.
+87 567 283 248	role=staticText label=Sieh, wie sich deine Vitalwerte rund um eine Erkrankung gegenüber deinem Ausgangswert verändert haben, berechnet auf dem Server.
+87 824 283 104	role=staticText label=Blickt zurück auf das Geschehene. Es sagt nichts voraus.
+16 960 370 48	id=illness.optIn.enable role=button label=Krankheit aktivieren actionable=True
+163 74 77 20	role=staticText label=Krankheit heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+32 186 338 72	text=Beschwerden & Symptome festhalten lines=2
+32 267 338 140	text=Halte Erkrankungen, Verletzungen und anhaltende Beschwerden privat fest. lines=4
+87 455 283 104	text=Erfasse Episoden und einen Symptomverlauf Tag für Tag. lines=3
+87 567 283 248	text=Sieh, wie sich deine Vitalwerte rund um eine Erkrankung gegenüber deinem Ausgangswert verändert haben, berechnet auf dem Server. lines=7
+87 824 283 104	text=Blickt zurück auf das Geschehene. Es sagt nichts voraus. lines=3
+91 967 263 35	text=Krankheit aktivieren lines=1
+48 967 263 35	text=Krankheit aktivieren lines=1
+48 967 263 35	text=Krankheit aktivieren
+48 967 0 0	text=a a
+48 967 0 0	text=aa
+48 967 127 35	text=Krankheit lines=1
+48 967 129 35	text=aktivieren lines=1
+163 74 77 20	text=Krankheit lines=1
+# germanLight
+53 186 296 20	role=staticText label=Beschwerden & Symptome festhalten heading=True
+32 215 338 38	role=staticText label=Halte Erkrankungen, Verletzungen und anhaltende Beschwerden privat fest.
+66 301 304 38	role=staticText label=Erfasse Episoden und einen Symptomverlauf Tag für Tag.
+66 347 304 78	role=staticText label=Sieh, wie sich deine Vitalwerte rund um eine Erkrankung gegenüber deinem Ausgangswert verändert haben, berechnet auf dem Server.
+66 433 304 38	role=staticText label=Blickt zurück auf das Geschehene. Es sagt nichts voraus.
+16 503 370 48	id=illness.optIn.enable role=button label=Krankheit aktivieren actionable=True
+163 74 77 20	role=staticText label=Krankheit heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+53 186 296 20	text=Beschwerden & Symptome festhalten lines=1
+32 215 338 38	text=Halte Erkrankungen, Verletzungen und anhaltende Beschwerden privat fest. lines=2
+66 301 304 38	text=Erfasse Episoden und einen Symptomverlauf Tag für Tag. lines=2
+66 347 304 78	text=Sieh, wie sich deine Vitalwerte rund um eine Erkrankung gegenüber deinem Ausgangswert verändert haben, berechnet auf dem Server. lines=4
+66 433 304 38	text=Blickt zurück auf das Geschehene. Es sagt nichts voraus. lines=2
+136 517 159 20	text=Krankheit aktivieren lines=1
+108 517 159 20	text=Krankheit aktivieren lines=1
+108 517 157 20	text=Krankheit aktivieren lines=1
+108 517 157 20	text=Krankheit aktivieren lines=1
+163 74 77 20	text=Krankheit lines=1
+# koreanLight
+142 186 118 25	role=staticText label=질환과 증상 기록 heading=True
+32 219 338 42	role=staticText label=질환, 부상, 지속되는 건강 상태를 나만 볼 수 있게 기록해요.
+66 309 304 22	role=staticText label=아픈 기간과 날짜별 증상 타임라인을 기록해요.
+66 339 304 62	role=staticText label=아팠던 기간 전후로 내 활력 징후가 어떻게 달라졌는지 볼 수 있어요. 서버가 내 기준값을 바탕으로 계산해요.
+66 409 304 22	role=staticText label=지나간 일을 되돌아볼 뿐, 예측하지는 않아요.
+16 463 370 48	id=illness.optIn.enable role=button label=아픈 날 켜기 actionable=True
+175 71 51 25	role=staticText label=아픈 날 heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+142 186 118 25	text=질환과 증상 기록 lines=1
+32 219 338 42	text=질환, 부상, 지속되는 건강 상태를 나만 볼 수 있게 기록해요. lines=2
+66 309 304 22	text=아픈 기간과 날짜별 증상 타임라인을 기록해요. lines=1
+66 339 304 62	text=아팠던 기간 전후로 내 활력 징후가 어떻게 달라졌는지 볼 수 있어요. 서버가 내 기준값을 바탕으로 계산해요. lines=3
+66 409 304 22	text=지나간 일을 되돌아볼 뿐, 예측하지는 않아요. lines=1
+172 475 87 25	text=아픈 날 켜기 lines=1
+144 475 87 25	text=아픈 날 켜기 lines=1
+144 475 85 25	text=아픈 날 켜기 lines=1
+144 475 85 25	text=아픈 날 켜기 lines=1
+175 71 51 25	text=아픈 날 lines=1

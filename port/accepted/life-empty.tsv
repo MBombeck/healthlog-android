@@ -1,0 +1,116 @@
+# englishDark
+0 0 402 874	id=life.screen role=other
+32 136 338 44	id=life.section.tobacco role=other
+32 136 338 44	id=life.section.tobacco.header role=button label=Smoking and nicotine, Not answered yet value=Collapsed actionable=True
+32 196 338 44	id=life.section.alcohol role=other
+32 196 338 44	id=life.section.alcohol.header role=button label=Alcohol, Not answered yet value=Collapsed actionable=True
+32 256 338 44	id=life.section.activity role=other
+32 256 338 44	id=life.section.activity.header role=button label=Activity and sitting, Not answered yet value=Collapsed actionable=True
+32 316 338 44	id=life.section.work role=other
+32 316 338 44	id=life.section.work.header role=button label=Work and rhythm, Not answered yet value=Collapsed actionable=True
+32 376 338 44	id=life.section.habits role=other
+32 376 338 44	id=life.section.habits.header role=button label=Sleep, diet and caffeine, Not answered yet value=Collapsed actionable=True
+32 436 338 44	id=life.section.goals role=other
+32 436 338 44	id=life.section.goals.header role=button label=Goals, Not answered yet value=Collapsed actionable=True
+126 74 150 20	role=staticText label=Life circumstances heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+70 141 151 18	text=Smoking and nicotine lines=1
+70 161 99 14	text=Not answered yet lines=1
+70 201 53 18	text=Alcohol lines=1
+70 221 99 14	text=Not answered yet lines=1
+70 261 131 18	text=Activity and sitting lines=1
+70 281 99 14	text=Not answered yet lines=1
+70 321 121 18	text=Work and rhythm lines=1
+70 341 99 14	text=Not answered yet lines=1
+70 381 167 18	text=Sleep, diet and caffeine lines=1
+70 401 99 14	text=Not answered yet lines=1
+70 441 40 18	text=Goals lines=1
+70 461 99 14	text=Not answered yet lines=1
+126 74 150 20	text=Life circumstances lines=1
+# germanLargestFont
+0 0 402 874	id=life.screen role=other
+32 136 338 114	id=life.section.tobacco role=other
+32 136 338 114	id=life.section.tobacco.header role=button label=Rauchen und Nikotin, Noch nicht beantwortet value=Eingeklappt actionable=True
+32 266 338 114	id=life.section.alcohol role=other
+32 266 338 114	id=life.section.alcohol.header role=button label=Alkohol, Noch nicht beantwortet value=Eingeklappt actionable=True
+32 395 338 114	id=life.section.activity role=other
+32 395 338 114	id=life.section.activity.header role=button label=Bewegung und Sitzen, Noch nicht beantwortet value=Eingeklappt actionable=True
+32 525 338 114	id=life.section.work role=other
+32 525 338 114	id=life.section.work.header role=button label=Arbeit und Rhythmus, Noch nicht beantwortet value=Eingeklappt actionable=True
+32 655 338 150	id=life.section.habits role=other
+32 655 338 150	id=life.section.habits.header role=button label=Schlaf, Ernährung und Koffein, Noch nicht beantwortet value=Eingeklappt actionable=True
+32 820 338 114	id=life.section.goals role=other
+32 820 338 114	id=life.section.goals.header role=button label=Ziele, Noch nicht beantwortet value=Eingeklappt actionable=True
+133 74 137 20	role=staticText label=Lebensumstände heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+32 187 248 32	text=Rauchen und Nikotin lines=1
+32 221 243 29	text=Noch nicht beantwortet lines=1
+32 316 89 32	text=Alkohol lines=1
+32 351 243 29	text=Noch nicht beantwortet lines=1
+32 446 261 32	text=Bewegung und Sitzen lines=1
+32 480 243 29	text=Noch nicht beantwortet lines=1
+32 576 252 32	text=Arbeit und Rhythmus lines=1
+32 610 243 29	text=Noch nicht beantwortet lines=1
+32 705 307 68	text=Schlaf, Ernährung und Koffein lines=2
+32 776 243 29	text=Noch nicht beantwortet lines=1
+32 871 58 32	text=Ziele lines=1
+32 905 243 29	text=Noch nicht beantwortet lines=1
+133 74 137 20	text=Lebensumstände lines=1
+# germanLight
+0 0 402 874	id=life.screen role=other
+32 136 338 44	id=life.section.tobacco role=other
+32 136 338 44	id=life.section.tobacco.header role=button label=Rauchen und Nikotin, Noch nicht beantwortet value=Eingeklappt actionable=True
+32 196 338 44	id=life.section.alcohol role=other
+32 196 338 44	id=life.section.alcohol.header role=button label=Alkohol, Noch nicht beantwortet value=Eingeklappt actionable=True
+32 256 338 44	id=life.section.activity role=other
+32 256 338 44	id=life.section.activity.header role=button label=Bewegung und Sitzen, Noch nicht beantwortet value=Eingeklappt actionable=True
+32 316 338 44	id=life.section.work role=other
+32 316 338 44	id=life.section.work.header role=button label=Arbeit und Rhythmus, Noch nicht beantwortet value=Eingeklappt actionable=True
+32 376 338 44	id=life.section.habits role=other
+32 376 338 44	id=life.section.habits.header role=button label=Schlaf, Ernährung und Koffein, Noch nicht beantwortet value=Eingeklappt actionable=True
+32 436 338 44	id=life.section.goals role=other
+32 436 338 44	id=life.section.goals.header role=button label=Ziele, Noch nicht beantwortet value=Eingeklappt actionable=True
+133 74 137 20	role=staticText label=Lebensumstände heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+70 141 145 18	text=Rauchen und Nikotin lines=1
+70 161 133 14	text=Noch nicht beantwortet lines=1
+70 201 52 18	text=Alkohol lines=1
+70 221 133 14	text=Noch nicht beantwortet lines=1
+70 261 153 18	text=Bewegung und Sitzen lines=1
+70 281 133 14	text=Noch nicht beantwortet lines=1
+70 321 148 18	text=Arbeit und Rhythmus lines=1
+70 341 133 14	text=Noch nicht beantwortet lines=1
+70 381 210 18	text=Schlaf, Ernährung und Koffein lines=1
+70 401 133 14	text=Noch nicht beantwortet lines=1
+70 441 35 18	text=Ziele lines=1
+70 461 133 14	text=Noch nicht beantwortet lines=1
+133 74 137 20	text=Lebensumstände lines=1
+# koreanLight
+0 0 402 874	id=life.screen role=other
+32 136 338 44	id=life.section.tobacco role=other
+32 136 338 44	id=life.section.tobacco.header role=button label=흡연과 니코틴, 아직 답하지 않음 value=접힘 actionable=True
+32 196 338 44	id=life.section.alcohol role=other
+32 196 338 44	id=life.section.alcohol.header role=button label=음주, 아직 답하지 않음 value=접힘 actionable=True
+32 256 338 44	id=life.section.activity role=other
+32 256 338 44	id=life.section.activity.header role=button label=활동과 앉아 있는 시간, 아직 답하지 않음 value=접힘 actionable=True
+32 316 338 44	id=life.section.work role=other
+32 316 338 44	id=life.section.work.header role=button label=일과 생활 리듬, 아직 답하지 않음 value=접힘 actionable=True
+32 376 338 44	id=life.section.habits role=other
+32 376 338 44	id=life.section.habits.header role=button label=수면, 식사, 카페인, 아직 답하지 않음 value=접힘 actionable=True
+32 436 338 44	id=life.section.goals role=other
+32 436 338 44	id=life.section.goals.header role=button label=목표, 아직 답하지 않음 value=접힘 actionable=True
+167 71 67 25	role=staticText label=생활 환경 heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+70 137 87 22	text=흡연과 니코틴 lines=1
+70 161 85 18	text=아직 답하지 않음 lines=1
+70 197 28 22	text=음주 lines=1
+70 221 85 18	text=아직 답하지 않음 lines=1
+70 257 136 22	text=활동과 앉아 있는 시간 lines=1
+70 281 85 18	text=아직 답하지 않음 lines=1
+70 317 91 22	text=일과 생활 리듬 lines=1
+70 341 85 18	text=아직 답하지 않음 lines=1
+70 377 113 22	text=수면, 식사, 카페인 lines=1
+70 401 85 18	text=아직 답하지 않음 lines=1
+70 437 28 22	text=목표 lines=1
+70 461 85 18	text=아직 답하지 않음 lines=1
+167 71 67 25	text=생활 환경 lines=1

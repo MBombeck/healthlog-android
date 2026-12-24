@@ -3,8 +3,7 @@
 32 186 338 44	role=staticText label=Kitchen display, health:read, Created: Sep 1, 2026, Last used: Nov 29, 2026
 32 234 338 44	id=settings.apiTokens.revoke role=button label=Revoke actionable=True
 32 326 338 18	role=staticText label=Revoked and expired heading=True
-32 369 338 44	id=settings.apiTokens.toggleInactive role=button actionable=True
-32 369 338 44	role=staticText label=Hide
+32 369 338 44	id=settings.apiTokens.toggleInactive role=button label=Hide actionable=True
 32 429 338 50	role=staticText label=Revoked
 159 74 85 20	role=staticText label=API tokens heading=True
 16 62 44 44	id=BackButton role=button label=Back actionable=True
@@ -24,12 +23,11 @@
 32 201 338 127	role=staticText label=Kitchen display, health:read, Erstellt: 1. Sept. 2026, Zuletzt benutzt: 29. Nov. 2026
 32 332 338 44	id=settings.apiTokens.revoke role=button label=Widerrufen actionable=True
 32 424 335 32	role=staticText label=Widerrufen und abgelaufen heading=True
-32 480 338 44	id=settings.apiTokens.toggleInactive role=button actionable=True
-32 480 338 44	role=staticText label=Ausblenden
+32 480 338 44	id=settings.apiTokens.toggleInactive role=button label=Ausblenden actionable=True
 32 540 338 128	role=staticText label=Widerrufen
 155 74 91 20	role=staticText label=API-Tokens heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
-322 62 64 44	id=settings.apiTokens.info role=button label=Info zu API-Tokens actionable=True
+342 62 44 44	id=settings.apiTokens.info role=button label=Info zu API-Tokens actionable=True
 32 144 171 32	text=Aktive Tokens lines=1
 32 201 183 32	text=Kitchen display lines=1
 32 235 338 93	text=health:read, Erstellt: 1. Sept. 2026, Zuletzt benutzt: 29. Nov. 2026 lines=3
@@ -45,8 +43,7 @@
 32 186 338 50	role=staticText label=Kitchen display, health:read, Erstellt: 1. Sept. 2026, Zuletzt benutzt: 29. Nov. 2026
 32 241 338 44	id=settings.apiTokens.revoke role=button label=Widerrufen actionable=True
 32 333 338 18	role=staticText label=Widerrufen und abgelaufen heading=True
-32 375 338 44	id=settings.apiTokens.toggleInactive role=button actionable=True
-32 375 338 44	role=staticText label=Ausblenden
+32 375 338 44	id=settings.apiTokens.toggleInactive role=button label=Ausblenden actionable=True
 32 435 338 50	role=staticText label=Widerrufen
 155 74 91 20	role=staticText label=API-Tokens heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
@@ -66,10 +63,9 @@
 32 190 338 54	role=staticText label=Kitchen display, health:read, 생성일: 2026년 9월 1일, 마지막 사용: 2026년 11월 29일
 32 248 338 44	id=settings.apiTokens.revoke role=button label=해지 actionable=True
 32 340 338 22	role=staticText label=폐기됨 및 만료됨 heading=True
-32 387 338 44	id=settings.apiTokens.toggleInactive role=button actionable=True
-32 387 338 44	role=staticText label=숨기기
+32 387 338 44	id=settings.apiTokens.toggleInactive role=button label=숨기기 actionable=True
 32 447 338 54	role=staticText label=폐기됨
-170 72 63 25	role=staticText label=API 토큰 heading=True
+169 71 63 25	role=staticText label=API 토큰 heading=True
 16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
 342 62 44 44	id=settings.apiTokens.info role=button label=API 토큰 정보 actionable=True
 32 144 338 22	text=활성 토큰 lines=1
@@ -81,4 +77,4 @@
 32 447 68 18	text=Old script lines=1
 32 467 249 34	text=health:read, health:write, 생성일: 2026년 2월 1일, 사용한 적 없음 lines=2
 313 465 34 18	text=폐기됨 lines=1
-170 72 63 25	text=API 토큰 lines=1
+169 71 63 25	text=API 토큰 lines=1

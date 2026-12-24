@@ -38,15 +38,15 @@
 88 168 53 18	text=250 mg lines=1
 40 204 59 14	text=Pain relief lines=1
 32 234 31 18	text=Plan lines=1
-205 234 165 18	text=Daily 8:00 AM, 8:00 PM lines=1
+202 234 168 18	text=Daily 8:00 AM, 8:00 PM lines=1
 32 256 77 18	text=Last intake lines=1
-262 256 108 18	text=today, 8:05 AM lines=1
+261 256 109 18	text=today, 8:05 AM lines=1
 32 278 80 18	text=Next intake lines=1
-241 278 129 18	text=Overdue, 8:00 AM lines=1
+239 278 131 18	text=Overdue, 8:00 AM lines=1
 56 312 37 14	text=Active lines=1
 32 379 338 18	text=Today lines=1
 32 421 59 18	text=8:00 AM lines=1
-309 421 61 18	text=Overdue lines=1
+308 421 62 18	text=Overdue lines=1
 32 443 58 18	text=8:00 PM lines=1
 311 443 59 18	text=Pending lines=1
 112 486 33 18	text=Take lines=1
@@ -55,8 +55,8 @@
 32 621 338 18	text=Reminders lines=1
 32 663 338 58	text=Reminders for the doses at 8:00 AM and 8:00 PM. Current dose 8:00 AM: due from 7:00 AM, overdue from 9:00 AM, missed from 3:00 PM. lines=3
 16 761 370 20	text=Compliance over 30 days lines=1
-32 805 55 33	text=58% lines=1
-32 841 185 14	text=You missed 25 doses in 30 days. lines=1
+32 805 61 33	text=58% lines=1
+32 841 187 14	text=You missed 25 doses in 30 days. lines=1
 46 863 46 14	text=Sources lines=1
 16 921 370 20	text=History lines=1
 32 962 117 18	text=Nov 30, 8:05 AM lines=1
@@ -123,16 +123,16 @@
 32 2740 338 134	role=staticText label=Abgelaufen
 162 74 77 20	role=staticText label=Naproxen heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
-322 62 64 44	id=MedicationDetail.menu role=button label=Mehr actionable=True
+342 62 44 44	id=MedicationDetail.menu role=button label=Mehr actionable=True
 32 222 126 35	text=Naproxen lines=1
 32 259 90 32	text=250 mg lines=1
 40 307 158 29	text=Schmerzmittel lines=1
 32 352 52 32	text=Plan lines=1
-32 386 263 32	text=Täglich 08:00, 20:00 lines=1
+32 386 260 32	text=Täglich 08:00, 20:00 lines=1
 32 422 200 32	text=Letzte Einnahme lines=1
-32 457 160 32	text=heute, 08:05 lines=1
+32 457 159 32	text=heute, 08:05 lines=1
 32 493 225 32	text=Nächste Einnahme lines=1
-32 527 210 32	text=Überfällig, 08:00 lines=1
+32 527 208 32	text=Überfällig, 08:00 lines=1
 69 576 57 29	text=Aktiv lines=1
 32 656 74 32	text=Heute lines=1
 32 713 72 32	text=08:00 lines=1
@@ -151,21 +151,21 @@
 32 1062 166 32	text=Erinnerungen lines=1
 32 1119 338 176	text=Erinnerungen für die Dosen um 08:00 und 20:00. Aktuelle Dosis 08:00: fällig ab 07:00, überfällig ab 09:00, verpasst ab 15:00. lines=5
 16 1335 370 35	text=Therapietreue über 30 Tage lines=1
-32 1394 78 45	text=58 % lines=1
+32 1394 86 45	text=58 % lines=1
 32 1441 307 61	text=In 30 Tagen hast du 25 Dosen verpasst. lines=2
 58 1509 79 29	text=Quellen lines=1
 16 1582 370 35	text=Verlauf lines=1
 32 1633 182 32	text=30. Nov., 08:05 lines=1
 32 1667 48 29	text=Web lines=1
-32 1700 98 32	text=250 mg lines=1
+32 1700 97 32	text=250 mg lines=1
 32 1734 125 29	text=Genommen lines=1
 32 1779 168 32	text=29. Nov., 11:20 lines=1
 32 1813 299 29	text=Für die Dosis um 08:00, Web lines=1
-32 1846 98 32	text=250 mg lines=1
+32 1846 97 32	text=250 mg lines=1
 32 1880 230 29	text=Verspätet genommen lines=1
 32 1925 173 32	text=28. Nov., 17:00 lines=1
 32 1959 338 61	text=Fällig gewesen: 08:00, Erinnerung lines=2
-32 2024 64 32	text=5 mg lines=1
+32 2024 63 32	text=5 mg lines=1
 32 2058 177 29	text=Außerplanmäßig lines=1
 32 2103 182 32	text=28. Nov., 08:00 lines=1
 32 2139 94 29	text=Verpasst lines=1
@@ -224,25 +224,25 @@
 88 168 53 18	text=250 mg lines=1
 40 204 85 14	text=Schmerzmittel lines=1
 32 234 31 18	text=Plan lines=1
-222 234 148 18	text=Täglich 08:00, 20:00 lines=1
+219 234 151 18	text=Täglich 08:00, 20:00 lines=1
 32 256 117 18	text=Letzte Einnahme lines=1
-279 256 91 18	text=heute, 08:05 lines=1
+277 256 93 18	text=heute, 08:05 lines=1
 32 278 131 18	text=Nächste Einnahme lines=1
-250 278 120 18	text=Überfällig, 08:00 lines=1
+248 278 122 18	text=Überfällig, 08:00 lines=1
 56 312 30 14	text=Aktiv lines=1
 32 379 338 18	text=Heute lines=1
 32 421 42 18	text=08:00 lines=1
 300 421 70 18	text=Überfällig lines=1
 32 443 42 18	text=20:00 lines=1
-284 443 86 18	text=Ausstehend lines=1
+283 443 87 18	text=Ausstehend lines=1
 90 486 77 18	text=Einnehmen lines=1
 253 486 94 18	text=Überspringen lines=1
 111 542 180 18	text=Später erinnern (30 Min.) lines=1
 32 621 338 18	text=Erinnerungen lines=1
 32 663 338 58	text=Erinnerungen für die Dosen um 08:00 und 20:00. Aktuelle Dosis 08:00: fällig ab 07:00, überfällig ab 09:00, verpasst ab 15:00. lines=3
 16 761 370 20	text=Therapietreue über 30 Tage lines=1
-32 805 58 33	text=58 % lines=1
-32 841 225 14	text=In 30 Tagen hast du 25 Dosen verpasst. lines=1
+32 805 64 33	text=58 % lines=1
+32 841 227 14	text=In 30 Tagen hast du 25 Dosen verpasst. lines=1
 46 863 43 14	text=Quellen lines=1
 16 921 370 20	text=Verlauf lines=1
 32 962 108 18	text=30. Nov., 08:05 lines=1
@@ -314,11 +314,11 @@
 88 168 53 18	text=250 mg lines=1
 40 204 23 18	text=진통 lines=1
 32 238 28 22	text=계획 lines=1
-201 238 169 22	text=매일 오전 8:00, 오후 8:00 lines=1
+200 238 170 22	text=매일 오전 8:00, 오후 8:00 lines=1
 32 264 73 22	text=마지막 복용 lines=1
 269 264 101 22	text=오늘, 오전 8:05 lines=1
 32 290 59 22	text=다음 복용 lines=1
-238 290 132 22	text=시간 지남, 오전 8:00 lines=1
+237 290 133 22	text=시간 지남, 오전 8:00 lines=1
 56 328 23 18	text=활성 lines=1
 32 398 338 22	text=오늘 lines=1
 32 444 64 22	text=오전 8:00 lines=1
@@ -331,8 +331,8 @@
 32 652 338 22	text=알림 lines=1
 32 699 338 62	text=오전 8:00 및 오후 8:00 복용 알림이 와요. 현재 복용 오전 8:00: 오전 7:00부터 복용 시간, 오전 9:00부터 시간 지남, 오후 3:00부터 놓침. lines=3
 16 801 370 25	text=30일 복약 순응도 lines=1
-32 849 55 33	text=58% lines=1
-32 885 134 18	text=30일 동안 25회 놓쳤어요. lines=1
+32 849 61 33	text=58% lines=1
+32 885 135 18	text=30일 동안 25회 놓쳤어요. lines=1
 46 911 23 18	text=출처 lines=1
 16 973 370 25	text=기록 lines=1
 32 1014 134 22	text=11월 30일, 오전 8:05 lines=1

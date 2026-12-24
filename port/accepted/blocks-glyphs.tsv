@@ -42,11 +42,11 @@
 292 587 44 14	text=Weekly lines=1
 16 645 370 15	text=Fakten lines=1
 32 684 117 18	text=Letzte Einnahme lines=1
-279 684 91 18	text=heute, 08:05 lines=1
+277 684 93 18	text=heute, 08:05 lines=1
 32 706 131 18	text=Nächste Einnahme lines=1
-265 706 105 18	text=morgen, 08:00 lines=1
+263 706 107 18	text=morgen, 08:00 lines=1
 32 728 44 18	text=Vorrat lines=1
-195 728 175 18	text=24 Stück, reicht 12 Tage lines=1
+194 728 176 18	text=24 Stück, reicht 12 Tage lines=1
 16 778 129 14	text=Ende der Bausteinseite lines=1
 103 74 197 20	text=Symbolspalte und Status lines=1
 # germanLargestFont
@@ -93,11 +93,11 @@
 214 953 137 29	text=Wöchentlich lines=1
 16 1026 370 30	text=Fakten lines=1
 32 1080 200 32	text=Letzte Einnahme lines=1
-32 1114 160 32	text=heute, 08:05 lines=1
+32 1114 159 32	text=heute, 08:05 lines=1
 32 1150 225 32	text=Nächste Einnahme lines=1
-32 1185 185 32	text=morgen, 08:00 lines=1
+32 1185 183 32	text=morgen, 08:00 lines=1
 32 1221 73 32	text=Vorrat lines=1
-32 1255 305 32	text=24 Stück, reicht 12 Tage lines=1
+32 1255 301 32	text=24 Stück, reicht 12 Tage lines=1
 16 1320 238 29	text=Ende der Bausteinseite lines=1
 103 74 197 20	text=Symbolspalte und Status lines=1
 # germanLight
@@ -144,11 +144,11 @@
 40 617 73 14	text=Wöchentlich lines=1
 16 675 370 15	text=Fakten lines=1
 32 715 117 18	text=Letzte Einnahme lines=1
-279 715 91 18	text=heute, 08:05 lines=1
+277 715 93 18	text=heute, 08:05 lines=1
 32 737 131 18	text=Nächste Einnahme lines=1
-265 737 105 18	text=morgen, 08:00 lines=1
+263 737 107 18	text=morgen, 08:00 lines=1
 32 759 44 18	text=Vorrat lines=1
-195 759 175 18	text=24 Stück, reicht 12 Tage lines=1
+194 759 176 18	text=24 Stück, reicht 12 Tage lines=1
 16 809 129 14	text=Ende der Bausteinseite lines=1
 103 74 197 20	text=Symbolspalte und Status lines=1
 # koreanLight
@@ -195,10 +195,10 @@
 292 587 23 18	text=매주 lines=1
 16 649 370 15	text=Fakten lines=1
 32 688 117 18	text=Letzte Einnahme lines=1
-279 688 91 18	text=heute, 08:05 lines=1
+277 688 93 18	text=heute, 08:05 lines=1
 32 710 131 18	text=Nächste Einnahme lines=1
-265 710 105 18	text=morgen, 08:00 lines=1
+263 710 107 18	text=morgen, 08:00 lines=1
 32 732 44 18	text=Vorrat lines=1
-195 732 175 18	text=24 Stück, reicht 12 Tage lines=1
+194 732 176 18	text=24 Stück, reicht 12 Tage lines=1
 16 782 129 14	text=Ende der Bausteinseite lines=1
 103 74 197 20	text=Symbolspalte und Status lines=1

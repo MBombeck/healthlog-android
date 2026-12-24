@@ -1,0 +1,12 @@
+# englishDark
+20 818 362 14	id=sync.firstLogin.banner role=staticText label=Syncing… 12 pending
+42 818 340 14	text=Syncing… 12 pending lines=1
+# germanLargestFont
+20 771 362 61	id=sync.firstLogin.banner role=staticText label=Wird synchronisiert… 12 ausstehend
+42 771 340 61	text=Wird synchronisiert… 12 ausstehend lines=2
+# germanLight
+20 818 362 14	id=sync.firstLogin.banner role=staticText label=Wird synchronisiert… 12 ausstehend
+42 818 340 14	text=Wird synchronisiert… 12 ausstehend lines=1
+# koreanLight
+20 814 362 18	id=sync.firstLogin.banner role=staticText label=동기화 중… 12개 대기 중
+42 814 340 18	text=동기화 중… 12개 대기 중 lines=1

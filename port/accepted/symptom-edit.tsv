@@ -1,0 +1,136 @@
+# englishDark
+32 149 67 18	role=staticText label=Symptom
+107 148 101 20	role=staticText label=Kopfschmerz
+32 196 338 44	id=symptoms.edit.intensity role=other
+32 209 61 18	role=staticText label=Intensity
+343 208 27 20	role=button label=Intensity value=6 actionable=True
+32 256 239 15	role=staticText label=0 means none, 10 the worst imaginable.
+32 300 338 34	id=symptoms.edit.when role=other
+32 308 41 18	role=staticText label=When
+147 300 128 34	role=button label=Nov 29, 2026 actionable=True
+279 300 91 34	role=button label=11:00 AM actionable=True
+32 355 338 44	id=symptoms.edit.episode role=other
+32 368 116 18	role=staticText label=During an illness
+281 367 89 20	role=button label=During an illness value=Erkältung actionable=True
+16 431 370 15	role=staticText label=Note heading=True
+32 463 338 42	id=symptoms.edit.note role=textField label=Anything else? value=Nach dem Essen actionable=True
+32 539 338 44	id=symptoms.edit.delete role=button label=Delete entry actionable=True
+148 74 107 20	role=staticText label=Kopfschmerz heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+342 62 44 44	id=symptoms.edit.save role=button label=Save actionable=True
+32 149 67 18	text=Symptom lines=1
+107 148 101 20	text=Kopfschmerz lines=1
+32 209 61 18	text=Intensity lines=1
+343 208 11 20	text=6 lines=1
+32 256 239 15	text=0 means none, 10 the worst imaginable. lines=1
+32 308 41 18	text=When lines=1
+159 307 104 20	text=Nov 29, 2026 lines=1
+291 307 67 20	text=11:00 AM lines=1
+32 368 116 18	text=During an illness lines=1
+281 367 73 20	text=Erkältung lines=1
+16 431 370 15	text=Note lines=1
+32 463 338 42	text=Nach dem Essen lines=1
+32 552 87 18	text=Delete entry lines=1
+148 74 107 20	text=Kopfschmerz lines=1
+# germanLargestFont
+32 136 116 32	role=staticText label=Symptom
+32 172 164 35	role=staticText label=Kopfschmerz
+32 223 338 69	id=symptoms.edit.intensity role=other
+32 223 78 32	role=staticText label=Stärke
+32 259 44 32	role=button label=Stärke value=6 actionable=True
+32 308 338 64	role=staticText label=0 heißt keine, 10 die stärkste vorstellbare.
+32 396 338 79	id=symptoms.edit.when role=other
+32 396 69 32	role=staticText label=Wann
+32 432 199 43	role=button label=29. Nov. 2026 actionable=True
+235 432 86 43	role=button label=11:00 actionable=True
+32 491 338 69	id=symptoms.edit.episode role=other
+32 491 317 32	role=staticText label=Während einer Erkrankung
+32 527 146 32	role=button label=Während einer Erkrankung value=Erkältung actionable=True
+16 592 370 30	role=staticText label=Notiz heading=True
+32 637 338 72	id=symptoms.edit.note role=textField label=Was war sonst noch? value=Nach dem Essen actionable=True
+32 742 338 44	id=symptoms.edit.delete role=button label=Eintrag löschen actionable=True
+148 74 107 20	role=staticText label=Kopfschmerz heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+342 62 44 44	id=symptoms.edit.save role=button label=Speichern actionable=True
+32 136 116 32	text=Symptom lines=1
+32 172 164 35	text=Kopfschmerz lines=1
+32 223 78 32	text=Stärke lines=1
+32 259 16 32	text=6 lines=1
+32 308 338 64	text=0 heißt keine, 10 die stärkste vorstellbare. lines=2
+32 396 69 32	text=Wann lines=1
+44 436 175 35	text=29. Nov. 2026 lines=1
+247 436 62 35	text=11:00 lines=1
+32 491 317 32	text=Während einer Erkrankung lines=1
+32 527 118 32	text=Erkältung lines=1
+16 592 370 30	text=Notiz lines=1
+32 637 338 72	text=Nach dem Essen lines=1
+32 748 185 32	text=Eintrag löschen lines=1
+148 74 107 20	text=Kopfschmerz lines=1
+# germanLight
+32 149 67 18	role=staticText label=Symptom
+107 148 101 20	role=staticText label=Kopfschmerz
+32 196 338 44	id=symptoms.edit.intensity role=other
+32 209 46 18	role=staticText label=Stärke
+343 208 27 20	role=button label=Stärke value=6 actionable=True
+32 256 251 15	role=staticText label=0 heißt keine, 10 die stärkste vorstellbare.
+32 300 338 34	id=symptoms.edit.when role=other
+32 308 40 18	role=staticText label=Wann
+172 300 132 34	role=button label=29. Nov. 2026 actionable=True
+308 300 62 34	role=button label=11:00 actionable=True
+32 355 338 44	id=symptoms.edit.episode role=other
+32 368 187 18	role=staticText label=Während einer Erkrankung
+281 367 89 20	role=button label=Während einer Erkrankung value=Erkältung actionable=True
+16 431 370 15	role=staticText label=Notiz heading=True
+32 463 338 42	id=symptoms.edit.note role=textField label=Was war sonst noch? value=Nach dem Essen actionable=True
+32 539 338 44	id=symptoms.edit.delete role=button label=Eintrag löschen actionable=True
+148 74 107 20	role=staticText label=Kopfschmerz heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+342 62 44 44	id=symptoms.edit.save role=button label=Speichern actionable=True
+32 149 67 18	text=Symptom lines=1
+107 148 101 20	text=Kopfschmerz lines=1
+32 209 46 18	text=Stärke lines=1
+343 208 11 20	text=6 lines=1
+32 256 251 15	text=0 heißt keine, 10 die stärkste vorstellbare. lines=1
+32 308 40 18	text=Wann lines=1
+184 307 108 20	text=29. Nov. 2026 lines=1
+320 307 38 20	text=11:00 lines=1
+32 368 187 18	text=Während einer Erkrankung lines=1
+281 367 73 20	text=Erkältung lines=1
+16 431 370 15	text=Notiz lines=1
+32 463 338 42	text=Nach dem Essen lines=1
+32 552 109 18	text=Eintrag löschen lines=1
+148 74 107 20	text=Kopfschmerz lines=1
+# koreanLight
+32 147 28 22	role=staticText label=증상
+68 148 101 20	role=staticText label=Kopfschmerz
+32 196 338 44	id=symptoms.edit.intensity role=other
+32 207 28 22	role=staticText label=강도
+343 208 27 20	role=button label=강도 value=6 actionable=True
+32 256 233 19	role=staticText label=0은 없음, 10은 상상할 수 있는 최악이에요.
+32 304 338 34	id=symptoms.edit.when role=other
+32 310 28 22	role=staticText label=시각
+116 304 153 34	role=button label=2026년 11월 29일 actionable=True
+272 304 98 34	role=button label=오전 11:00 actionable=True
+32 359 338 44	id=symptoms.edit.episode role=other
+32 370 77 22	role=staticText label=질병 기간 중
+281 371 89 20	role=button label=질병 기간 중 value=Erkältung actionable=True
+16 435 370 19	role=staticText label=메모 heading=True
+32 470 338 42	id=symptoms.edit.note role=textField label=그 밖에 어떤 일이 있었나요? value=Nach dem Essen actionable=True
+32 546 338 44	id=symptoms.edit.delete role=button label=기록 삭제 actionable=True
+148 74 107 20	role=staticText label=Kopfschmerz heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+342 62 44 44	id=symptoms.edit.save role=button label=저장 actionable=True
+32 147 28 22	text=증상 lines=1
+68 148 101 20	text=Kopfschmerz lines=1
+32 207 28 22	text=강도 lines=1
+343 208 11 20	text=6 lines=1
+32 256 233 19	text=0은 없음, 10은 상상할 수 있는 최악이에요. lines=1
+32 310 28 22	text=시각 lines=1
+128 309 129 25	text=2026년 11월 29일 lines=1
+284 309 74 25	text=오전 11:00 lines=1
+32 370 77 22	text=질병 기간 중 lines=1
+281 371 73 20	text=Erkältung lines=1
+16 435 370 19	text=메모 lines=1
+32 470 338 42	text=Nach dem Essen lines=1
+32 557 59 22	text=기록 삭제 lines=1
+148 74 107 20	text=Kopfschmerz lines=1

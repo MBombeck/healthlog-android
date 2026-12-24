@@ -1,5 +1,5 @@
 # englishDark
-20 130 362 4	id=onboarding.progress role=other label=Welcome value=Step 1 of 3
+20 130 362 4	id=onboarding.progress role=other label=Welcome value=Step 1 of 7
 107 278 188 82	role=staticText label=Your health.\nYour pace.
 20 372 362 42	role=staticText label=Values, medications, mood: in one place, at your pace.
 20 430 362 78	id=onboarding.welcome.serverRequired role=staticText label=Next, connect HealthLog to your own server. It powers sync, the assistant, your health score and the doctor report. Your health data stays under your control.
@@ -19,12 +19,12 @@
 58 617 152 18	text=Your data stays yours lines=1
 58 637 297 14	text=On your own server, never on someone else's cloud. lines=1
 133 714 104 24	text=Get started lines=1
-133 714 0 0	text=Get started
-133 714 0 0	text=Get started
-133 714 0 0	text=Get started
+133 714 104 24	text=Get started lines=1
+133 714 104 24	text=Get started lines=1
+133 714 104 24	text=Get started lines=1
 32 778 286 46	text=Your account is locked and will be deleted for good on Jan 29, 2027. Until then an admin can undo the deletion. lines=3
 # germanLargestFont
-20 130 362 4	id=onboarding.progress role=other label=Willkommen value=Schritt 1 von 3
+20 130 362 4	id=onboarding.progress role=other label=Willkommen value=Schritt 1 von 7
 27 278 349 100	role=staticText label=Deine Gesundheit.\nDein Tempo.
 20 390 362 110	role=staticText label=Werte, Medikamente, Stimmung: an einer Stelle, in deinem Rhythmus.
 20 516 362 284	id=onboarding.welcome.serverRequired role=staticText label=Gleich verbindest du HealthLog mit deinem eigenen Server. Über ihn laufen Sync, der Assistent, dein Gesundheitsscore und der Arztbericht. Deine Gesundheitsdaten bleiben unter deiner Kontrolle.
@@ -44,14 +44,14 @@
 79 1098 289 32	text=Deine Daten gehören dir lines=1
 79 1133 303 61	text=Auf deinem eigenen Server, nie auf einer fremden Cloud. lines=2
 107 563 139 41	text=Loslegen lines=1
-107 563 0 0	text=Loslegen
-107 563 0 0	text=Loslegen
+107 563 139 41	text=Loslegen lines=1
+107 563 139 41	text=Loslegen
 107 563 0 0	text=a a
 107 563 0 0	text=aa
-107 563 0 0	text=Loslegen
+107 563 139 41	text=Loslegen lines=1
 32 635 266 189	text=Dein Konto ist gesperrt und wird am 29. Jan. 2027 endgültig gelöscht. Bis dahin kann ein Admin die Löschung rückgängig machen. lines=6
 # germanLight
-20 130 362 4	id=onboarding.progress role=other label=Willkommen value=Schritt 1 von 3
+20 130 362 4	id=onboarding.progress role=other label=Willkommen value=Schritt 1 von 7
 56 278 289 82	role=staticText label=Deine Gesundheit.\nDein Tempo.
 20 372 362 42	role=staticText label=Werte, Medikamente, Stimmung: an einer Stelle, in deinem Rhythmus.
 20 430 362 78	id=onboarding.welcome.serverRequired role=staticText label=Gleich verbindest du HealthLog mit deinem eigenen Server. Über ihn laufen Sync, der Assistent, dein Gesundheitsscore und der Arztbericht. Deine Gesundheitsdaten bleiben unter deiner Kontrolle.
@@ -71,12 +71,12 @@
 58 633 171 18	text=Deine Daten gehören dir lines=1
 58 653 321 14	text=Auf deinem eigenen Server, nie auf einer fremden Cloud. lines=1
 143 714 84 24	text=Loslegen lines=1
-143 714 0 0	text=Loslegen
-143 714 0 0	text=Loslegen
-143 714 0 0	text=Loslegen
+143 714 84 24	text=Loslegen lines=1
+143 714 84 24	text=Loslegen lines=1
+143 714 84 24	text=Loslegen lines=1
 32 778 286 46	text=Dein Konto ist gesperrt und wird am 29. Jan. 2027 endgültig gelöscht. Bis dahin kann ein Admin die Löschung rückgängig machen. lines=3
 # koreanLight
-20 130 362 4	id=onboarding.progress role=other label=환영 value=3단계 중 1단계
+20 130 362 4	id=onboarding.progress role=other label=환영 value=7단계 중 1단계
 129 278 144 91	role=staticText label=나의 건강.\n나의 속도.
 65 381 273 25	role=staticText label=측정값, 약, 기분: 한곳에서 내 속도대로.
 20 422 362 62	id=onboarding.welcome.serverRequired role=staticText label=다음으로 HealthLog를 내 서버에 연결하세요. 서버가 동기화, 어시스턴트, 건강 점수, 진료용 리포트를 지원해요. 건강 데이터는 내가 관리해요.
@@ -96,7 +96,7 @@
 58 608 109 22	text=내 데이터는 내 것 lines=1
 58 632 211 18	text=다른 누군가의 클라우드가 아닌 내 서버에. lines=1
 148 713 75 30	text=시작하기 lines=1
-148 713 0 0	text=시작하기
-148 713 0 0	text=시작하기
-148 713 0 0	text=시작하기
+148 713 75 30	text=시작하기 lines=1
+148 713 75 30	text=시작하기 lines=1
+148 713 75 30	text=시작하기 lines=1
 32 785 286 34	text=계정이 잠겼고 2027년 1월 29일에 완전히 삭제돼요. 그때까지는 관리자가 삭제를 취소할 수 있어요. lines=2

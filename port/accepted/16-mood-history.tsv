@@ -1,0 +1,1128 @@
+# englishDark
+16 136 370 15	role=staticText label=Filters heading=True
+32 180 46 18	role=staticText label=Period
+297 179 73 20	role=button label=Period value=All time actionable=True
+32 240 40 18	role=staticText label=Mood
+278 239 92 20	role=button label=Mood value=All moods actionable=True
+32 300 50 18	role=staticText label=Source
+269 299 101 20	role=button label=Source value=All sources actionable=True
+263 362 57 14	role=staticText label=85 entries
+328 347 42 44	role=button label=Apply actionable=True
+16 423 370 15	role=staticText label=November 2026 heading=True
+32 455 338 50	role=staticText label=Great, 15 hr. ago, Stress: good, slept well, Früh raus, lange am Wasser gesessen actions=['Delete', 'Edit']
+32 521 338 44	role=staticText label=Good, yesterday, Stress: good, Garten actions=['Delete', 'Edit']
+32 581 338 44	role=staticText label=OK, 2 days ago, Stress: good, slept poorly actions=['Delete', 'Edit']
+32 641 338 44	role=staticText label=Great, 4 days ago, Stress: good, happy actions=['Delete', 'Edit']
+32 701 338 50	role=staticText label=Great, 5 days ago, Stress: good, slept well, Früh raus, lange am Wasser gesessen actions=['Delete', 'Edit']
+32 767 338 44	role=staticText label=Good, 6 days ago, Stress: good, Garten actions=['Delete', 'Edit']
+32 827 338 44	role=staticText label=OK, last wk., Stress: good, slept poorly actions=['Delete', 'Edit']
+32 887 338 44	role=staticText label=Bad, last wk., Stress: good actions=['Delete', 'Edit']
+32 947 338 44	role=staticText label=Great, last wk., Stress: good, happy actions=['Delete', 'Edit']
+32 1007 338 50	role=staticText label=Good, last wk., Stress: good, slept well, Früh raus, lange am Wasser gesessen actions=['Delete', 'Edit']
+32 1074 338 44	role=staticText label=Good, last wk., Stress: good, Garten actions=['Delete', 'Edit']
+32 1134 338 44	role=staticText label=Bad, last wk., Stress: good actions=['Delete', 'Edit']
+32 1194 338 44	role=staticText label=Great, 2 wk. ago, Stress: good, happy actions=['Delete', 'Edit']
+32 1254 338 50	role=staticText label=Good, 2 wk. ago, Stress: good, slept well, Früh raus, lange am Wasser gesessen actions=['Delete', 'Edit']
+32 1320 338 44	role=staticText label=OK, 2 wk. ago, Stress: good, Garten actions=['Delete', 'Edit']
+32 1380 338 44	role=staticText label=OK, 2 wk. ago, Stress: good, slept poorly actions=['Delete', 'Edit']
+32 1440 338 44	role=staticText label=Bad, 2 wk. ago, Stress: good actions=['Delete', 'Edit']
+32 1500 338 44	role=staticText label=Great, 2 wk. ago, Stress: good, happy actions=['Delete', 'Edit']
+32 1560 338 50	role=staticText label=Good, 2 wk. ago, Stress: good, slept well, Früh raus, lange am Wasser gesessen actions=['Delete', 'Edit']
+32 1626 338 44	role=staticText label=Bad, 3 wk. ago, Stress: good, slept poorly actions=['Delete', 'Edit']
+32 1686 338 44	role=staticText label=Bad, 3 wk. ago, Stress: good actions=['Delete', 'Edit']
+32 1746 338 44	role=staticText label=Great, 3 wk. ago, Stress: good, happy actions=['Delete', 'Edit']
+32 1806 338 50	role=staticText label=Good, 3 wk. ago, Stress: good, slept well, Früh raus, lange am Wasser gesessen actions=['Delete', 'Edit']
+32 1873 338 44	role=staticText label=OK, 3 wk. ago, Stress: good, Garten actions=['Delete', 'Edit']
+32 1933 338 44	role=staticText label=Bad, 3 wk. ago, Stress: good, slept poorly actions=['Delete', 'Edit']
+32 1993 338 44	role=staticText label=Great, 4 wk. ago, Stress: good actions=['Delete', 'Edit']
+16 2069 370 15	role=staticText label=October 2026 heading=True
+32 2100 338 44	role=staticText label=Great, 4 wk. ago, Stress: good, happy actions=['Delete', 'Edit']
+32 2160 338 44	role=staticText label=OK, 4 wk. ago, Stress: good, Garten actions=['Delete', 'Edit']
+32 2220 338 44	role=staticText label=Bad, 4 wk. ago, Stress: good, slept poorly actions=['Delete', 'Edit']
+32 2280 338 44	role=staticText label=Great, 4 wk. ago, Stress: good actions=['Delete', 'Edit']
+32 2340 338 44	role=staticText label=Good, 4 wk. ago, Stress: good, happy actions=['Delete', 'Edit']
+32 2400 338 50	role=staticText label=Good, last mo., Stress: good, slept well, Früh raus, lange am Wasser gesessen actions=['Delete', 'Edit']
+32 2466 338 44	role=staticText label=OK, last mo., Stress: good, Garten actions=['Delete', 'Edit']
+32 2526 338 44	role=staticText label=Bad, last mo., Stress: good, slept poorly actions=['Delete', 'Edit']
+32 2586 338 44	role=staticText label=Great, last mo., Stress: good actions=['Delete', 'Edit']
+32 2646 338 50	role=staticText label=OK, last mo., Stress: good, slept well, Früh raus, lange am Wasser gesessen actions=['Delete', 'Edit']
+32 2713 338 44	role=staticText label=OK, last mo., Stress: good, Garten actions=['Delete', 'Edit']
+32 2773 338 44	role=staticText label=Bad, last mo., Stress: good, slept poorly actions=['Delete', 'Edit']
+32 2833 338 44	role=staticText label=Great, last mo., Stress: good actions=['Delete', 'Edit']
+32 2893 338 44	role=staticText label=Good, last mo., Stress: good, happy actions=['Delete', 'Edit']
+32 2953 338 50	role=staticText label=OK, last mo., Stress: good, slept well, Früh raus, lange am Wasser gesessen actions=['Delete', 'Edit']
+32 3019 338 44	role=staticText label=Bad, last mo., Stress: good, Garten actions=['Delete', 'Edit']
+32 3079 338 44	role=staticText label=Bad, last mo., Stress: good, slept poorly actions=['Delete', 'Edit']
+32 3139 338 44	role=staticText label=Good, last mo., Stress: good, happy actions=['Delete', 'Edit']
+32 3199 338 50	role=staticText label=OK, last mo., Stress: good, slept well, Früh raus, lange am Wasser gesessen actions=['Delete', 'Edit']
+32 3265 338 44	role=staticText label=Bad, last mo., Stress: good, Garten actions=['Delete', 'Edit']
+32 3325 338 44	role=staticText label=Great, last mo., Stress: good, slept poorly actions=['Delete', 'Edit']
+32 3385 338 44	role=staticText label=Great, last mo., Stress: good actions=['Delete', 'Edit']
+32 3445 338 44	role=staticText label=Good, last mo., Stress: good, happy actions=['Delete', 'Edit']
+32 3505 338 50	role=staticText label=OK, last mo., Stress: good, slept well, Früh raus, lange am Wasser gesessen actions=['Delete', 'Edit']
+32 3572 338 44	role=staticText label=Bad, last mo., Stress: good, Garten actions=['Delete', 'Edit']
+32 3632 338 44	role=staticText label=Good, last mo., Stress: good actions=['Delete', 'Edit']
+32 3692 338 44	role=staticText label=Good, last mo., Stress: good, happy actions=['Delete', 'Edit']
+16 3768 370 15	role=staticText label=September 2026 heading=True
+32 3799 338 50	role=staticText label=OK, 2 mo. ago, Stress: good, slept well, Früh raus, lange am Wasser gesessen actions=['Delete', 'Edit']
+32 3865 338 44	role=staticText label=Bad, 2 mo. ago, Stress: good, Garten actions=['Delete', 'Edit']
+32 3925 338 44	role=staticText label=Great, 2 mo. ago, Stress: good, slept poorly actions=['Delete', 'Edit']
+32 3985 338 44	role=staticText label=Good, 2 mo. ago, Stress: good actions=['Delete', 'Edit']
+32 4045 338 44	role=staticText label=OK, 2 mo. ago, Stress: good, happy actions=['Delete', 'Edit']
+32 4105 338 50	role=staticText label=OK, 2 mo. ago, Stress: good, slept well, Früh raus, lange am Wasser gesessen actions=['Delete', 'Edit']
+32 4172 338 44	role=staticText label=Great, 2 mo. ago, Stress: good, slept poorly actions=['Delete', 'Edit']
+32 4232 338 44	role=staticText label=Good, 2 mo. ago, Stress: good actions=['Delete', 'Edit']
+32 4292 338 44	role=staticText label=OK, 2 mo. ago, Stress: good, happy actions=['Delete', 'Edit']
+32 4352 338 50	role=staticText label=Bad, 2 mo. ago, Stress: good, slept well, Früh raus, lange am Wasser gesessen actions=['Delete', 'Edit']
+32 4418 338 44	role=staticText label=Bad, 2 mo. ago, Stress: good, Garten actions=['Delete', 'Edit']
+32 4478 338 44	role=staticText label=Great, 2 mo. ago, Stress: good, slept poorly actions=['Delete', 'Edit']
+32 4538 338 44	role=staticText label=Good, 2 mo. ago, Stress: good actions=['Delete', 'Edit']
+32 4598 338 44	role=staticText label=OK, 2 mo. ago, Stress: good, happy actions=['Delete', 'Edit']
+32 4658 338 44	role=staticText label=Great, 2 mo. ago, Stress: good, Garten actions=['Delete', 'Edit']
+32 4718 338 44	role=staticText label=Great, 2 mo. ago, Stress: good, slept poorly actions=['Delete', 'Edit']
+32 4778 338 44	role=staticText label=Good, 2 mo. ago, Stress: good actions=['Delete', 'Edit']
+32 4838 338 44	role=staticText label=OK, 2 mo. ago, Stress: good, happy actions=['Delete', 'Edit']
+32 4898 338 50	role=staticText label=Bad, 2 mo. ago, Stress: good, slept well, Früh raus, lange am Wasser gesessen actions=['Delete', 'Edit']
+32 4964 338 44	role=staticText label=Great, 2 mo. ago, Stress: good, Garten actions=['Delete', 'Edit']
+32 5024 338 44	role=staticText label=Good, 2 mo. ago, Stress: good, slept poorly actions=['Delete', 'Edit']
+32 5084 338 44	role=staticText label=Good, 2 mo. ago, Stress: good actions=['Delete', 'Edit']
+32 5144 338 50	role=staticText label=Bad, 2 mo. ago, Stress: good, slept well, Früh raus, lange am Wasser gesessen actions=['Delete', 'Edit']
+32 5211 338 44	role=staticText label=Great, 2 mo. ago, Stress: good, Garten actions=['Delete', 'Edit']
+32 5271 338 44	role=staticText label=Good, 2 mo. ago, Stress: good, slept poorly actions=['Delete', 'Edit']
+32 5331 338 44	role=staticText label=OK, 2 mo. ago, Stress: good actions=['Delete', 'Edit']
+32 5391 338 44	role=staticText label=OK, 2 mo. ago, Stress: good, happy actions=['Delete', 'Edit']
+16 5467 370 15	role=staticText label=August 2026 heading=True
+32 5498 338 50	role=staticText label=Bad, 3 mo. ago, Stress: good, slept well, Früh raus, lange am Wasser gesessen actions=['Delete', 'Edit']
+32 5564 338 44	role=staticText label=Great, 3 mo. ago, Stress: good, Garten actions=['Delete', 'Edit']
+32 5624 338 44	role=staticText label=Good, 3 mo. ago, Stress: good, slept poorly actions=['Delete', 'Edit']
+32 5684 338 44	role=staticText label=Bad, 3 mo. ago, Stress: good, happy actions=['Delete', 'Edit']
+172 74 58 20	role=staticText label=History heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+16 136 370 15	text=Filters lines=1
+32 180 46 18	text=Period lines=1
+297 179 56 20	text=All time lines=1
+32 240 40 18	text=Mood lines=1
+278 239 76 20	text=All moods lines=1
+32 300 50 18	text=Source lines=1
+269 299 84 20	text=All sources lines=1
+263 362 57 14	text=85 entries lines=1
+328 360 42 18	text=Apply lines=1
+16 423 370 15	text=November 2026 lines=1
+70 455 39 18	text=Great lines=1
+70 475 300 30	text=15 hr. ago, Stress: good, slept well, Früh raus, lange am Wasser gesessen lines=2
+70 526 38 18	text=Good lines=1
+70 546 177 14	text=yesterday, Stress: good, Garten lines=1
+70 586 22 18	text=OK lines=1
+70 606 213 14	text=2 days ago, Stress: good, slept poorly lines=1
+70 646 39 18	text=Great lines=1
+70 666 182 14	text=4 days ago, Stress: good, happy lines=1
+70 701 39 18	text=Great lines=1
+70 721 300 30	text=5 days ago, Stress: good, slept well, Früh raus, lange am Wasser gesessen lines=2
+70 772 38 18	text=Good lines=1
+70 792 185 14	text=6 days ago, Stress: good, Garten lines=1
+70 832 22 18	text=OK lines=1
+70 852 194 14	text=last wk., Stress: good, slept poorly lines=1
+70 892 28 18	text=Bad lines=1
+70 912 121 14	text=last wk., Stress: good lines=1
+70 952 39 18	text=Great lines=1
+70 972 162 14	text=last wk., Stress: good, happy lines=1
+70 1007 38 18	text=Good lines=1
+70 1027 300 30	text=last wk., Stress: good, slept well, Früh raus, lange am Wasser gesessen lines=2
+70 1079 38 18	text=Good lines=1
+70 1099 166 14	text=last wk., Stress: good, Garten lines=1
+70 1139 28 18	text=Bad lines=1
+70 1159 121 14	text=last wk., Stress: good lines=1
+70 1199 39 18	text=Great lines=1
+70 1219 175 14	text=2 wk. ago, Stress: good, happy lines=1
+70 1254 38 18	text=Good lines=1
+70 1274 300 30	text=2 wk. ago, Stress: good, slept well, Früh raus, lange am Wasser gesessen lines=2
+70 1325 22 18	text=OK lines=1
+70 1345 178 14	text=2 wk. ago, Stress: good, Garten lines=1
+70 1385 22 18	text=OK lines=1
+70 1405 206 14	text=2 wk. ago, Stress: good, slept poorly lines=1
+70 1445 28 18	text=Bad lines=1
+70 1465 133 14	text=2 wk. ago, Stress: good lines=1
+70 1505 39 18	text=Great lines=1
+70 1525 175 14	text=2 wk. ago, Stress: good, happy lines=1
+70 1560 38 18	text=Good lines=1
+70 1580 300 30	text=2 wk. ago, Stress: good, slept well, Früh raus, lange am Wasser gesessen lines=2
+70 1631 28 18	text=Bad lines=1
+70 1651 206 14	text=3 wk. ago, Stress: good, slept poorly lines=1
+70 1691 28 18	text=Bad lines=1
+70 1711 133 14	text=3 wk. ago, Stress: good lines=1
+70 1751 39 18	text=Great lines=1
+70 1771 175 14	text=3 wk. ago, Stress: good, happy lines=1
+70 1806 38 18	text=Good lines=1
+70 1826 300 30	text=3 wk. ago, Stress: good, slept well, Früh raus, lange am Wasser gesessen lines=2
+70 1878 22 18	text=OK lines=1
+70 1898 178 14	text=3 wk. ago, Stress: good, Garten lines=1
+70 1938 28 18	text=Bad lines=1
+70 1958 206 14	text=3 wk. ago, Stress: good, slept poorly lines=1
+70 1998 39 18	text=Great lines=1
+70 2018 133 14	text=4 wk. ago, Stress: good lines=1
+16 2069 370 15	text=October 2026 lines=1
+70 2105 39 18	text=Great lines=1
+70 2125 175 14	text=4 wk. ago, Stress: good, happy lines=1
+70 2165 22 18	text=OK lines=1
+70 2185 178 14	text=4 wk. ago, Stress: good, Garten lines=1
+70 2225 28 18	text=Bad lines=1
+70 2245 207 14	text=4 wk. ago, Stress: good, slept poorly lines=1
+70 2285 39 18	text=Great lines=1
+70 2305 133 14	text=4 wk. ago, Stress: good lines=1
+70 2345 38 18	text=Good lines=1
+70 2365 175 14	text=4 wk. ago, Stress: good, happy lines=1
+70 2400 38 18	text=Good lines=1
+70 2420 300 30	text=last mo., Stress: good, slept well, Früh raus, lange am Wasser gesessen lines=2
+70 2471 22 18	text=OK lines=1
+70 2491 167 14	text=last mo., Stress: good, Garten lines=1
+70 2531 28 18	text=Bad lines=1
+70 2551 195 14	text=last mo., Stress: good, slept poorly lines=1
+70 2591 39 18	text=Great lines=1
+70 2611 122 14	text=last mo., Stress: good lines=1
+70 2646 22 18	text=OK lines=1
+70 2666 300 30	text=last mo., Stress: good, slept well, Früh raus, lange am Wasser gesessen lines=2
+70 2718 22 18	text=OK lines=1
+70 2738 167 14	text=last mo., Stress: good, Garten lines=1
+70 2778 28 18	text=Bad lines=1
+70 2798 195 14	text=last mo., Stress: good, slept poorly lines=1
+70 2838 39 18	text=Great lines=1
+70 2858 122 14	text=last mo., Stress: good lines=1
+70 2898 38 18	text=Good lines=1
+70 2918 164 14	text=last mo., Stress: good, happy lines=1
+70 2953 22 18	text=OK lines=1
+70 2973 300 30	text=last mo., Stress: good, slept well, Früh raus, lange am Wasser gesessen lines=2
+70 3024 28 18	text=Bad lines=1
+70 3044 167 14	text=last mo., Stress: good, Garten lines=1
+70 3084 28 18	text=Bad lines=1
+70 3104 195 14	text=last mo., Stress: good, slept poorly lines=1
+70 3144 38 18	text=Good lines=1
+70 3164 164 14	text=last mo., Stress: good, happy lines=1
+70 3199 22 18	text=OK lines=1
+70 3219 300 30	text=last mo., Stress: good, slept well, Früh raus, lange am Wasser gesessen lines=2
+70 3270 28 18	text=Bad lines=1
+70 3290 167 14	text=last mo., Stress: good, Garten lines=1
+70 3330 39 18	text=Great lines=1
+70 3350 195 14	text=last mo., Stress: good, slept poorly lines=1
+70 3390 39 18	text=Great lines=1
+70 3410 122 14	text=last mo., Stress: good lines=1
+70 3450 38 18	text=Good lines=1
+70 3470 164 14	text=last mo., Stress: good, happy lines=1
+70 3505 22 18	text=OK lines=1
+70 3525 300 30	text=last mo., Stress: good, slept well, Früh raus, lange am Wasser gesessen lines=2
+70 3577 28 18	text=Bad lines=1
+70 3597 167 14	text=last mo., Stress: good, Garten lines=1
+70 3637 38 18	text=Good lines=1
+70 3657 122 14	text=last mo., Stress: good lines=1
+70 3697 38 18	text=Good lines=1
+70 3717 164 14	text=last mo., Stress: good, happy lines=1
+16 3768 370 15	text=September 2026 lines=1
+70 3799 22 18	text=OK lines=1
+70 3819 300 30	text=2 mo. ago, Stress: good, slept well, Früh raus, lange am Wasser gesessen lines=2
+70 3870 28 18	text=Bad lines=1
+70 3890 179 14	text=2 mo. ago, Stress: good, Garten lines=1
+70 3930 39 18	text=Great lines=1
+70 3950 207 14	text=2 mo. ago, Stress: good, slept poorly lines=1
+70 3990 38 18	text=Good lines=1
+70 4010 134 14	text=2 mo. ago, Stress: good lines=1
+70 4050 22 18	text=OK lines=1
+70 4070 176 14	text=2 mo. ago, Stress: good, happy lines=1
+70 4105 22 18	text=OK lines=1
+70 4125 300 30	text=2 mo. ago, Stress: good, slept well, Früh raus, lange am Wasser gesessen lines=2
+70 4177 39 18	text=Great lines=1
+70 4197 207 14	text=2 mo. ago, Stress: good, slept poorly lines=1
+70 4237 38 18	text=Good lines=1
+70 4257 134 14	text=2 mo. ago, Stress: good lines=1
+70 4297 22 18	text=OK lines=1
+70 4317 176 14	text=2 mo. ago, Stress: good, happy lines=1
+70 4352 28 18	text=Bad lines=1
+70 4372 300 30	text=2 mo. ago, Stress: good, slept well, Früh raus, lange am Wasser gesessen lines=2
+70 4423 28 18	text=Bad lines=1
+70 4443 179 14	text=2 mo. ago, Stress: good, Garten lines=1
+70 4483 39 18	text=Great lines=1
+70 4503 207 14	text=2 mo. ago, Stress: good, slept poorly lines=1
+70 4543 38 18	text=Good lines=1
+70 4563 134 14	text=2 mo. ago, Stress: good lines=1
+70 4603 22 18	text=OK lines=1
+70 4623 176 14	text=2 mo. ago, Stress: good, happy lines=1
+70 4663 39 18	text=Great lines=1
+70 4683 179 14	text=2 mo. ago, Stress: good, Garten lines=1
+70 4723 39 18	text=Great lines=1
+70 4743 207 14	text=2 mo. ago, Stress: good, slept poorly lines=1
+70 4783 38 18	text=Good lines=1
+70 4803 134 14	text=2 mo. ago, Stress: good lines=1
+70 4843 22 18	text=OK lines=1
+70 4863 176 14	text=2 mo. ago, Stress: good, happy lines=1
+70 4898 28 18	text=Bad lines=1
+70 4918 300 30	text=2 mo. ago, Stress: good, slept well, Früh raus, lange am Wasser gesessen lines=2
+70 4969 39 18	text=Great lines=1
+70 4989 179 14	text=2 mo. ago, Stress: good, Garten lines=1
+70 5029 38 18	text=Good lines=1
+70 5049 207 14	text=2 mo. ago, Stress: good, slept poorly lines=1
+70 5089 38 18	text=Good lines=1
+70 5109 134 14	text=2 mo. ago, Stress: good lines=1
+70 5144 28 18	text=Bad lines=1
+70 5164 300 30	text=2 mo. ago, Stress: good, slept well, Früh raus, lange am Wasser gesessen lines=2
+70 5216 39 18	text=Great lines=1
+70 5236 179 14	text=2 mo. ago, Stress: good, Garten lines=1
+70 5276 38 18	text=Good lines=1
+70 5296 207 14	text=2 mo. ago, Stress: good, slept poorly lines=1
+70 5336 22 18	text=OK lines=1
+70 5356 134 14	text=2 mo. ago, Stress: good lines=1
+70 5396 22 18	text=OK lines=1
+70 5416 176 14	text=2 mo. ago, Stress: good, happy lines=1
+16 5467 370 15	text=August 2026 lines=1
+70 5498 28 18	text=Bad lines=1
+70 5518 300 30	text=3 mo. ago, Stress: good, slept well, Früh raus, lange am Wasser gesessen lines=2
+70 5569 39 18	text=Great lines=1
+70 5589 179 14	text=3 mo. ago, Stress: good, Garten lines=1
+70 5629 38 18	text=Good lines=1
+70 5649 208 14	text=3 mo. ago, Stress: good, slept poorly lines=1
+70 5689 28 18	text=Bad lines=1
+70 5709 176 14	text=3 mo. ago, Stress: good, happy lines=1
+172 74 58 20	text=History lines=1
+# germanLargestFont
+16 136 370 30	role=staticText label=Filter heading=True
+32 182 107 32	role=staticText label=Zeitraum
+32 218 264 32	role=button label=Zeitraum value=Gesamter Zeitraum actionable=True
+32 266 124 32	role=staticText label=Stimmung
+32 303 237 32	role=button label=Stimmung value=Alle Stimmungen actionable=True
+32 351 77 32	role=staticText label=Quelle
+32 387 175 32	role=button label=Quelle value=Alle Quellen actionable=True
+112 443 119 29	role=staticText label=85 Einträge
+238 436 132 44	role=button label=Anwenden actionable=True
+16 512 370 30	role=staticText label=November 2026 heading=True
+32 557 338 178	role=staticText label=Super, vor 15 Std., Stress: gut, gut geschlafen, Früh raus, lange am Wasser gesessen actions=['Löschen', 'Bearbeiten']
+32 751 338 114	role=staticText label=Gut, gestern, Stress: gut, Garten actions=['Löschen', 'Bearbeiten']
+32 881 338 146	role=staticText label=OK, vorgestern, Stress: gut, schlecht geschlafen actions=['Löschen', 'Bearbeiten']
+32 1042 338 146	role=staticText label=Super, vor 4 Tagen, Stress: gut, glücklich actions=['Löschen', 'Bearbeiten']
+32 1204 338 178	role=staticText label=Super, vor 5 Tagen, Stress: gut, gut geschlafen, Früh raus, lange am Wasser gesessen actions=['Löschen', 'Bearbeiten']
+32 1398 338 114	role=staticText label=Gut, vor 6 Tagen, Stress: gut, Garten actions=['Löschen', 'Bearbeiten']
+32 1527 338 146	role=staticText label=OK, letzte Woche, Stress: gut, schlecht geschlafen actions=['Löschen', 'Bearbeiten']
+32 1689 338 114	role=staticText label=Schlecht, letzte Woche, Stress: gut actions=['Löschen', 'Bearbeiten']
+32 1819 338 146	role=staticText label=Super, letzte Woche, Stress: gut, glücklich actions=['Löschen', 'Bearbeiten']
+32 1980 338 178	role=staticText label=Gut, letzte Woche, Stress: gut, gut geschlafen, Früh raus, lange am Wasser gesessen actions=['Löschen', 'Bearbeiten']
+32 2174 338 114	role=staticText label=Gut, letzte Woche, Stress: gut, Garten actions=['Löschen', 'Bearbeiten']
+32 2304 338 114	role=staticText label=Schlecht, letzte Woche, Stress: gut actions=['Löschen', 'Bearbeiten']
+32 2433 338 146	role=staticText label=Super, vor 2 Wochen, Stress: gut, glücklich actions=['Löschen', 'Bearbeiten']
+32 2595 338 178	role=staticText label=Gut, vor 2 Wochen, Stress: gut, gut geschlafen, Früh raus, lange am Wasser gesessen actions=['Löschen', 'Bearbeiten']
+32 2789 338 146	role=staticText label=OK, vor 2 Wochen, Stress: gut, Garten actions=['Löschen', 'Bearbeiten']
+32 2950 338 146	role=staticText label=OK, vor 2 Wochen, Stress: gut, schlecht geschlafen actions=['Löschen', 'Bearbeiten']
+32 3112 338 114	role=staticText label=Schlecht, vor 2 Wochen, Stress: gut actions=['Löschen', 'Bearbeiten']
+32 3242 338 146	role=staticText label=Super, vor 2 Wochen, Stress: gut, glücklich actions=['Löschen', 'Bearbeiten']
+32 3403 338 178	role=staticText label=Gut, vor 2 Wochen, Stress: gut, gut geschlafen, Früh raus, lange am Wasser gesessen actions=['Löschen', 'Bearbeiten']
+32 3597 338 146	role=staticText label=Schlecht, vor 3 Wochen, Stress: gut, schlecht geschlafen actions=['Löschen', 'Bearbeiten']
+32 3759 338 114	role=staticText label=Schlecht, vor 3 Wochen, Stress: gut actions=['Löschen', 'Bearbeiten']
+32 3888 338 146	role=staticText label=Super, vor 3 Wochen, Stress: gut, glücklich actions=['Löschen', 'Bearbeiten']
+32 4050 338 178	role=staticText label=Gut, vor 3 Wochen, Stress: gut, gut geschlafen, Früh raus, lange am Wasser gesessen actions=['Löschen', 'Bearbeiten']
+32 4244 338 146	role=staticText label=OK, vor 3 Wochen, Stress: gut, Garten actions=['Löschen', 'Bearbeiten']
+32 4405 338 146	role=staticText label=Schlecht, vor 3 Wochen, Stress: gut, schlecht geschlafen actions=['Löschen', 'Bearbeiten']
+32 4567 338 114	role=staticText label=Super, vor 4 Wochen, Stress: gut actions=['Löschen', 'Bearbeiten']
+16 4713 370 30	role=staticText label=Oktober 2026 heading=True
+32 4758 338 146	role=staticText label=Super, vor 4 Wochen, Stress: gut, glücklich actions=['Löschen', 'Bearbeiten']
+32 4920 338 146	role=staticText label=OK, vor 4 Wochen, Stress: gut, Garten actions=['Löschen', 'Bearbeiten']
+32 5082 338 146	role=staticText label=Schlecht, vor 4 Wochen, Stress: gut, schlecht geschlafen actions=['Löschen', 'Bearbeiten']
+32 5243 338 114	role=staticText label=Super, vor 4 Wochen, Stress: gut actions=['Löschen', 'Bearbeiten']
+32 5373 338 146	role=staticText label=Gut, vor 4 Wochen, Stress: gut, glücklich actions=['Löschen', 'Bearbeiten']
+32 5535 338 178	role=staticText label=Gut, letzten Monat, Stress: gut, gut geschlafen, Früh raus, lange am Wasser gesessen actions=['Löschen', 'Bearbeiten']
+32 5728 338 146	role=staticText label=OK, letzten Monat, Stress: gut, Garten actions=['Löschen', 'Bearbeiten']
+32 5890 338 146	role=staticText label=Schlecht, letzten Monat, Stress: gut, schlecht geschlafen actions=['Löschen', 'Bearbeiten']
+32 6052 338 114	role=staticText label=Super, letzten Monat, Stress: gut actions=['Löschen', 'Bearbeiten']
+32 6181 338 178	role=staticText label=OK, letzten Monat, Stress: gut, gut geschlafen, Früh raus, lange am Wasser gesessen actions=['Löschen', 'Bearbeiten']
+32 6375 338 146	role=staticText label=OK, letzten Monat, Stress: gut, Garten actions=['Löschen', 'Bearbeiten']
+32 6537 338 146	role=staticText label=Schlecht, letzten Monat, Stress: gut, schlecht geschlafen actions=['Löschen', 'Bearbeiten']
+32 6698 338 114	role=staticText label=Super, letzten Monat, Stress: gut actions=['Löschen', 'Bearbeiten']
+32 6828 338 146	role=staticText label=Gut, letzten Monat, Stress: gut, glücklich actions=['Löschen', 'Bearbeiten']
+32 6990 338 178	role=staticText label=OK, letzten Monat, Stress: gut, gut geschlafen, Früh raus, lange am Wasser gesessen actions=['Löschen', 'Bearbeiten']
+32 7183 338 146	role=staticText label=Schlecht, letzten Monat, Stress: gut, Garten actions=['Löschen', 'Bearbeiten']
+32 7345 338 146	role=staticText label=Schlecht, letzten Monat, Stress: gut, schlecht geschlafen actions=['Löschen', 'Bearbeiten']
+32 7507 338 146	role=staticText label=Gut, letzten Monat, Stress: gut, glücklich actions=['Löschen', 'Bearbeiten']
+32 7668 338 178	role=staticText label=OK, letzten Monat, Stress: gut, gut geschlafen, Früh raus, lange am Wasser gesessen actions=['Löschen', 'Bearbeiten']
+32 7862 338 146	role=staticText label=Schlecht, letzten Monat, Stress: gut, Garten actions=['Löschen', 'Bearbeiten']
+32 8024 338 146	role=staticText label=Super, letzten Monat, Stress: gut, schlecht geschlafen actions=['Löschen', 'Bearbeiten']
+32 8185 338 114	role=staticText label=Super, letzten Monat, Stress: gut actions=['Löschen', 'Bearbeiten']
+32 8315 338 146	role=staticText label=Gut, letzten Monat, Stress: gut, glücklich actions=['Löschen', 'Bearbeiten']
+32 8477 338 178	role=staticText label=OK, letzten Monat, Stress: gut, gut geschlafen, Früh raus, lange am Wasser gesessen actions=['Löschen', 'Bearbeiten']
+32 8670 338 146	role=staticText label=Schlecht, letzten Monat, Stress: gut, Garten actions=['Löschen', 'Bearbeiten']
+32 8832 338 114	role=staticText label=Gut, letzten Monat, Stress: gut actions=['Löschen', 'Bearbeiten']
+32 8962 338 146	role=staticText label=Gut, letzten Monat, Stress: gut, glücklich actions=['Löschen', 'Bearbeiten']
+16 9139 370 30	role=staticText label=September 2026 heading=True
+32 9185 338 178	role=staticText label=OK, vor 2 Monaten, Stress: gut, gut geschlafen, Früh raus, lange am Wasser gesessen actions=['Löschen', 'Bearbeiten']
+32 9379 338 146	role=staticText label=Schlecht, vor 2 Monaten, Stress: gut, Garten actions=['Löschen', 'Bearbeiten']
+32 9540 338 146	role=staticText label=Super, vor 2 Monaten, Stress: gut, schlecht geschlafen actions=['Löschen', 'Bearbeiten']
+32 9702 338 114	role=staticText label=Gut, vor 2 Monaten, Stress: gut actions=['Löschen', 'Bearbeiten']
+32 9832 338 146	role=staticText label=OK, vor 2 Monaten, Stress: gut, glücklich actions=['Löschen', 'Bearbeiten']
+32 9993 338 178	role=staticText label=OK, vor 2 Monaten, Stress: gut, gut geschlafen, Früh raus, lange am Wasser gesessen actions=['Löschen', 'Bearbeiten']
+32 10187 338 146	role=staticText label=Super, vor 2 Monaten, Stress: gut, schlecht geschlafen actions=['Löschen', 'Bearbeiten']
+32 10349 338 114	role=staticText label=Gut, vor 2 Monaten, Stress: gut actions=['Löschen', 'Bearbeiten']
+32 10478 338 146	role=staticText label=OK, vor 2 Monaten, Stress: gut, glücklich actions=['Löschen', 'Bearbeiten']
+32 10640 338 178	role=staticText label=Schlecht, vor 2 Monaten, Stress: gut, gut geschlafen, Früh raus, lange am Wasser gesessen actions=['Löschen', 'Bearbeiten']
+32 10834 338 146	role=staticText label=Schlecht, vor 2 Monaten, Stress: gut, Garten actions=['Löschen', 'Bearbeiten']
+32 10995 338 146	role=staticText label=Super, vor 2 Monaten, Stress: gut, schlecht geschlafen actions=['Löschen', 'Bearbeiten']
+32 11157 338 114	role=staticText label=Gut, vor 2 Monaten, Stress: gut actions=['Löschen', 'Bearbeiten']
+32 11287 338 146	role=staticText label=OK, vor 2 Monaten, Stress: gut, glücklich actions=['Löschen', 'Bearbeiten']
+32 11448 338 146	role=staticText label=Super, vor 2 Monaten, Stress: gut, Garten actions=['Löschen', 'Bearbeiten']
+32 11610 338 146	role=staticText label=Super, vor 2 Monaten, Stress: gut, schlecht geschlafen actions=['Löschen', 'Bearbeiten']
+32 11772 338 114	role=staticText label=Gut, vor 2 Monaten, Stress: gut actions=['Löschen', 'Bearbeiten']
+32 11901 338 146	role=staticText label=OK, vor 2 Monaten, Stress: gut, glücklich actions=['Löschen', 'Bearbeiten']
+32 12063 338 178	role=staticText label=Schlecht, vor 2 Monaten, Stress: gut, gut geschlafen, Früh raus, lange am Wasser gesessen actions=['Löschen', 'Bearbeiten']
+32 12257 338 146	role=staticText label=Super, vor 2 Monaten, Stress: gut, Garten actions=['Löschen', 'Bearbeiten']
+32 12418 338 146	role=staticText label=Gut, vor 2 Monaten, Stress: gut, schlecht geschlafen actions=['Löschen', 'Bearbeiten']
+32 12580 338 114	role=staticText label=Gut, vor 2 Monaten, Stress: gut actions=['Löschen', 'Bearbeiten']
+32 12710 338 178	role=staticText label=Schlecht, vor 2 Monaten, Stress: gut, gut geschlafen, Früh raus, lange am Wasser gesessen actions=['Löschen', 'Bearbeiten']
+32 12903 338 146	role=staticText label=Super, vor 2 Monaten, Stress: gut, Garten actions=['Löschen', 'Bearbeiten']
+32 13065 338 146	role=staticText label=Gut, vor 2 Monaten, Stress: gut, schlecht geschlafen actions=['Löschen', 'Bearbeiten']
+32 13227 338 114	role=staticText label=OK, vor 2 Monaten, Stress: gut actions=['Löschen', 'Bearbeiten']
+32 13356 338 146	role=staticText label=OK, vor 2 Monaten, Stress: gut, glücklich actions=['Löschen', 'Bearbeiten']
+16 13534 370 30	role=staticText label=August 2026 heading=True
+32 13580 338 178	role=staticText label=Schlecht, vor 3 Monaten, Stress: gut, gut geschlafen, Früh raus, lange am Wasser gesessen actions=['Löschen', 'Bearbeiten']
+32 13773 338 146	role=staticText label=Super, vor 3 Monaten, Stress: gut, Garten actions=['Löschen', 'Bearbeiten']
+32 13935 338 146	role=staticText label=Gut, vor 3 Monaten, Stress: gut, schlecht geschlafen actions=['Löschen', 'Bearbeiten']
+32 14097 338 146	role=staticText label=Schlecht, vor 3 Monaten, Stress: gut, glücklich actions=['Löschen', 'Bearbeiten']
+172 74 58 20	role=staticText label=Verlauf heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+16 136 370 30	text=Filter lines=1
+32 182 107 32	text=Zeitraum lines=1
+32 218 236 32	text=Gesamter Zeitraum lines=1
+32 266 124 32	text=Stimmung lines=1
+32 303 209 32	text=Alle Stimmungen lines=1
+32 351 77 32	text=Quelle lines=1
+32 387 147 32	text=Alle Quellen lines=1
+112 443 119 29	text=85 Einträge lines=1
+238 442 132 32	text=Anwenden lines=1
+16 512 370 30	text=November 2026 lines=1
+32 608 71 32	text=Super lines=1
+32 642 338 93	text=vor 15 Std., Stress: gut, gut geschlafen, Früh raus, lange am Wasser gesessen lines=3
+32 802 44 32	text=Gut lines=1
+32 836 282 29	text=gestern, Stress: gut, Garten lines=1
+32 931 38 32	text=OK lines=1
+32 966 338 61	text=vorgestern, Stress: gut, schlecht geschlafen lines=2
+32 1093 71 32	text=Super lines=1
+32 1127 338 61	text=vor 4 Tagen, Stress: gut, glücklich lines=2
+32 1255 71 32	text=Super lines=1
+32 1289 338 93	text=vor 5 Tagen, Stress: gut, gut geschlafen, Früh raus, lange am Wasser gesessen lines=3
+32 1448 44 32	text=Gut lines=1
+32 1483 325 29	text=vor 6 Tagen, Stress: gut, Garten lines=1
+32 1578 38 32	text=OK lines=1
+32 1612 338 61	text=letzte Woche, Stress: gut, schlecht geschlafen lines=2
+32 1740 106 32	text=Schlecht lines=1
+32 1774 257 29	text=letzte Woche, Stress: gut lines=1
+32 1869 71 32	text=Super lines=1
+32 1904 338 61	text=letzte Woche, Stress: gut, glücklich lines=2
+32 2031 44 32	text=Gut lines=1
+32 2065 338 93	text=letzte Woche, Stress: gut, gut geschlafen, Früh raus, lange am Wasser gesessen lines=3
+32 2225 44 32	text=Gut lines=1
+32 2259 338 29	text=letzte Woche, Stress: gut, Garten lines=1
+32 2354 106 32	text=Schlecht lines=1
+32 2389 257 29	text=letzte Woche, Stress: gut lines=1
+32 2484 71 32	text=Super lines=1
+32 2518 338 61	text=vor 2 Wochen, Stress: gut, glücklich lines=2
+32 2646 44 32	text=Gut lines=1
+32 2680 338 93	text=vor 2 Wochen, Stress: gut, gut geschlafen, Früh raus, lange am Wasser gesessen lines=3
+32 2839 38 32	text=OK lines=1
+32 2874 338 61	text=vor 2 Wochen, Stress: gut, Garten lines=2
+32 3001 38 32	text=OK lines=1
+32 3035 338 61	text=vor 2 Wochen, Stress: gut, schlecht geschlafen lines=2
+32 3163 106 32	text=Schlecht lines=1
+32 3197 265 29	text=vor 2 Wochen, Stress: gut lines=1
+32 3292 71 32	text=Super lines=1
+32 3327 338 61	text=vor 2 Wochen, Stress: gut, glücklich lines=2
+32 3454 44 32	text=Gut lines=1
+32 3488 338 93	text=vor 2 Wochen, Stress: gut, gut geschlafen, Früh raus, lange am Wasser gesessen lines=3
+32 3648 106 32	text=Schlecht lines=1
+32 3682 338 61	text=vor 3 Wochen, Stress: gut, schlecht geschlafen lines=2
+32 3809 106 32	text=Schlecht lines=1
+32 3844 265 29	text=vor 3 Wochen, Stress: gut lines=1
+32 3939 71 32	text=Super lines=1
+32 3973 338 61	text=vor 3 Wochen, Stress: gut, glücklich lines=2
+32 4101 44 32	text=Gut lines=1
+32 4135 338 93	text=vor 3 Wochen, Stress: gut, gut geschlafen, Früh raus, lange am Wasser gesessen lines=3
+32 4294 38 32	text=OK lines=1
+32 4329 338 61	text=vor 3 Wochen, Stress: gut, Garten lines=2
+32 4456 106 32	text=Schlecht lines=1
+32 4490 338 61	text=vor 3 Wochen, Stress: gut, schlecht geschlafen lines=2
+32 4618 71 32	text=Super lines=1
+32 4652 266 29	text=vor 4 Wochen, Stress: gut lines=1
+16 4713 370 30	text=Oktober 2026 lines=1
+32 4809 71 32	text=Super lines=1
+32 4843 338 61	text=vor 4 Wochen, Stress: gut, glücklich lines=2
+32 4971 38 32	text=OK lines=1
+32 5005 338 61	text=vor 4 Wochen, Stress: gut, Garten lines=2
+32 5132 106 32	text=Schlecht lines=1
+32 5167 338 61	text=vor 4 Wochen, Stress: gut, schlecht geschlafen lines=2
+32 5294 71 32	text=Super lines=1
+32 5328 266 29	text=vor 4 Wochen, Stress: gut lines=1
+32 5424 44 32	text=Gut lines=1
+32 5458 338 61	text=vor 4 Wochen, Stress: gut, glücklich lines=2
+32 5585 44 32	text=Gut lines=1
+32 5620 338 93	text=letzten Monat, Stress: gut, gut geschlafen, Früh raus, lange am Wasser gesessen lines=3
+32 5779 38 32	text=OK lines=1
+32 5813 338 61	text=letzten Monat, Stress: gut, Garten lines=2
+32 5941 106 32	text=Schlecht lines=1
+32 5975 338 61	text=letzten Monat, Stress: gut, schlecht geschlafen lines=2
+32 6102 71 32	text=Super lines=1
+32 6137 263 29	text=letzten Monat, Stress: gut lines=1
+32 6232 38 32	text=OK lines=1
+32 6266 338 93	text=letzten Monat, Stress: gut, gut geschlafen, Früh raus, lange am Wasser gesessen lines=3
+32 6426 38 32	text=OK lines=1
+32 6460 338 61	text=letzten Monat, Stress: gut, Garten lines=2
+32 6587 106 32	text=Schlecht lines=1
+32 6622 338 61	text=letzten Monat, Stress: gut, schlecht geschlafen lines=2
+32 6749 71 32	text=Super lines=1
+32 6783 263 29	text=letzten Monat, Stress: gut lines=1
+32 6879 44 32	text=Gut lines=1
+32 6913 338 61	text=letzten Monat, Stress: gut, glücklich lines=2
+32 7040 38 32	text=OK lines=1
+32 7075 338 93	text=letzten Monat, Stress: gut, gut geschlafen, Früh raus, lange am Wasser gesessen lines=3
+32 7234 106 32	text=Schlecht lines=1
+32 7268 338 61	text=letzten Monat, Stress: gut, Garten lines=2
+32 7396 106 32	text=Schlecht lines=1
+32 7430 338 61	text=letzten Monat, Stress: gut, schlecht geschlafen lines=2
+32 7557 44 32	text=Gut lines=1
+32 7592 338 61	text=letzten Monat, Stress: gut, glücklich lines=2
+32 7719 38 32	text=OK lines=1
+32 7753 338 93	text=letzten Monat, Stress: gut, gut geschlafen, Früh raus, lange am Wasser gesessen lines=3
+32 7913 106 32	text=Schlecht lines=1
+32 7947 338 61	text=letzten Monat, Stress: gut, Garten lines=2
+32 8074 71 32	text=Super lines=1
+32 8109 338 61	text=letzten Monat, Stress: gut, schlecht geschlafen lines=2
+32 8236 71 32	text=Super lines=1
+32 8270 263 29	text=letzten Monat, Stress: gut lines=1
+32 8366 44 32	text=Gut lines=1
+32 8400 338 61	text=letzten Monat, Stress: gut, glücklich lines=2
+32 8527 38 32	text=OK lines=1
+32 8562 338 93	text=letzten Monat, Stress: gut, gut geschlafen, Früh raus, lange am Wasser gesessen lines=3
+32 8721 106 32	text=Schlecht lines=1
+32 8755 338 61	text=letzten Monat, Stress: gut, Garten lines=2
+32 8883 44 32	text=Gut lines=1
+32 8917 263 29	text=letzten Monat, Stress: gut lines=1
+32 9012 44 32	text=Gut lines=1
+32 9047 338 61	text=letzten Monat, Stress: gut, glücklich lines=2
+16 9139 370 30	text=September 2026 lines=1
+32 9236 38 32	text=OK lines=1
+32 9270 338 93	text=vor 2 Monaten, Stress: gut, gut geschlafen, Früh raus, lange am Wasser gesessen lines=3
+32 9429 106 32	text=Schlecht lines=1
+32 9464 338 61	text=vor 2 Monaten, Stress: gut, Garten lines=2
+32 9591 71 32	text=Super lines=1
+32 9625 338 61	text=vor 2 Monaten, Stress: gut, schlecht geschlafen lines=2
+32 9753 44 32	text=Gut lines=1
+32 9787 271 29	text=vor 2 Monaten, Stress: gut lines=1
+32 9882 38 32	text=OK lines=1
+32 9917 338 61	text=vor 2 Monaten, Stress: gut, glücklich lines=2
+32 10044 38 32	text=OK lines=1
+32 10078 338 93	text=vor 2 Monaten, Stress: gut, gut geschlafen, Früh raus, lange am Wasser gesessen lines=3
+32 10238 71 32	text=Super lines=1
+32 10272 338 61	text=vor 2 Monaten, Stress: gut, schlecht geschlafen lines=2
+32 10399 44 32	text=Gut lines=1
+32 10434 271 29	text=vor 2 Monaten, Stress: gut lines=1
+32 10529 38 32	text=OK lines=1
+32 10563 338 61	text=vor 2 Monaten, Stress: gut, glücklich lines=2
+32 10691 106 32	text=Schlecht lines=1
+32 10725 338 93	text=vor 2 Monaten, Stress: gut, gut geschlafen, Früh raus, lange am Wasser gesessen lines=3
+32 10884 106 32	text=Schlecht lines=1
+32 10919 338 61	text=vor 2 Monaten, Stress: gut, Garten lines=2
+32 11046 71 32	text=Super lines=1
+32 11080 338 61	text=vor 2 Monaten, Stress: gut, schlecht geschlafen lines=2
+32 11208 44 32	text=Gut lines=1
+32 11242 271 29	text=vor 2 Monaten, Stress: gut lines=1
+32 11337 38 32	text=OK lines=1
+32 11372 338 61	text=vor 2 Monaten, Stress: gut, glücklich lines=2
+32 11499 71 32	text=Super lines=1
+32 11533 338 61	text=vor 2 Monaten, Stress: gut, Garten lines=2
+32 11661 71 32	text=Super lines=1
+32 11695 338 61	text=vor 2 Monaten, Stress: gut, schlecht geschlafen lines=2
+32 11822 44 32	text=Gut lines=1
+32 11857 271 29	text=vor 2 Monaten, Stress: gut lines=1
+32 11952 38 32	text=OK lines=1
+32 11986 338 61	text=vor 2 Monaten, Stress: gut, glücklich lines=2
+32 12114 106 32	text=Schlecht lines=1
+32 12148 338 93	text=vor 2 Monaten, Stress: gut, gut geschlafen, Früh raus, lange am Wasser gesessen lines=3
+32 12307 71 32	text=Super lines=1
+32 12342 338 61	text=vor 2 Monaten, Stress: gut, Garten lines=2
+32 12469 44 32	text=Gut lines=1
+32 12503 338 61	text=vor 2 Monaten, Stress: gut, schlecht geschlafen lines=2
+32 12631 44 32	text=Gut lines=1
+32 12665 271 29	text=vor 2 Monaten, Stress: gut lines=1
+32 12760 106 32	text=Schlecht lines=1
+32 12795 338 93	text=vor 2 Monaten, Stress: gut, gut geschlafen, Früh raus, lange am Wasser gesessen lines=3
+32 12954 71 32	text=Super lines=1
+32 12988 338 61	text=vor 2 Monaten, Stress: gut, Garten lines=2
+32 13116 44 32	text=Gut lines=1
+32 13150 338 61	text=vor 2 Monaten, Stress: gut, schlecht geschlafen lines=2
+32 13277 38 32	text=OK lines=1
+32 13312 271 29	text=vor 2 Monaten, Stress: gut lines=1
+32 13407 38 32	text=OK lines=1
+32 13441 338 61	text=vor 2 Monaten, Stress: gut, glücklich lines=2
+16 13534 370 30	text=August 2026 lines=1
+32 13630 106 32	text=Schlecht lines=1
+32 13665 338 93	text=vor 3 Monaten, Stress: gut, gut geschlafen, Früh raus, lange am Wasser gesessen lines=3
+32 13824 71 32	text=Super lines=1
+32 13858 338 61	text=vor 3 Monaten, Stress: gut, Garten lines=2
+32 13986 44 32	text=Gut lines=1
+32 14020 338 61	text=vor 3 Monaten, Stress: gut, schlecht geschlafen lines=2
+32 14147 106 32	text=Schlecht lines=1
+32 14182 338 61	text=vor 3 Monaten, Stress: gut, glücklich lines=2
+172 74 58 20	text=Verlauf lines=1
+# germanLight
+16 136 370 15	role=staticText label=Filter heading=True
+32 180 63 18	role=staticText label=Zeitraum
+207 179 163 20	role=button label=Zeitraum value=Gesamter Zeitraum actionable=True
+32 240 71 18	role=staticText label=Stimmung
+225 239 145 20	role=button label=Stimmung value=Alle Stimmungen actionable=True
+32 300 45 18	role=staticText label=Quelle
+262 299 108 20	role=button label=Quelle value=Alle Quellen actionable=True
+220 362 65 14	role=staticText label=85 Einträge
+293 347 77 44	role=button label=Anwenden actionable=True
+16 423 370 15	role=staticText label=November 2026 heading=True
+32 455 338 50	role=staticText label=Super, vor 15 Std., Stress: gut, gut geschlafen, Früh raus, lange am Wasser gesessen actions=['Löschen', 'Bearbeiten']
+32 521 338 44	role=staticText label=Gut, gestern, Stress: gut, Garten actions=['Löschen', 'Bearbeiten']
+32 581 338 44	role=staticText label=OK, vorgestern, Stress: gut, schlecht geschlafen actions=['Löschen', 'Bearbeiten']
+32 641 338 44	role=staticText label=Super, vor 4 Tagen, Stress: gut, glücklich actions=['Löschen', 'Bearbeiten']
+32 701 338 50	role=staticText label=Super, vor 5 Tagen, Stress: gut, gut geschlafen, Früh raus, lange am Wasser gesessen actions=['Löschen', 'Bearbeiten']
+32 767 338 44	role=staticText label=Gut, vor 6 Tagen, Stress: gut, Garten actions=['Löschen', 'Bearbeiten']
+32 827 338 44	role=staticText label=OK, letzte Woche, Stress: gut, schlecht geschlafen actions=['Löschen', 'Bearbeiten']
+32 887 338 44	role=staticText label=Schlecht, letzte Woche, Stress: gut actions=['Löschen', 'Bearbeiten']
+32 947 338 44	role=staticText label=Super, letzte Woche, Stress: gut, glücklich actions=['Löschen', 'Bearbeiten']
+32 1007 338 50	role=staticText label=Gut, letzte Woche, Stress: gut, gut geschlafen, Früh raus, lange am Wasser gesessen actions=['Löschen', 'Bearbeiten']
+32 1074 338 44	role=staticText label=Gut, letzte Woche, Stress: gut, Garten actions=['Löschen', 'Bearbeiten']
+32 1134 338 44	role=staticText label=Schlecht, letzte Woche, Stress: gut actions=['Löschen', 'Bearbeiten']
+32 1194 338 44	role=staticText label=Super, vor 2 Wochen, Stress: gut, glücklich actions=['Löschen', 'Bearbeiten']
+32 1254 338 50	role=staticText label=Gut, vor 2 Wochen, Stress: gut, gut geschlafen, Früh raus, lange am Wasser gesessen actions=['Löschen', 'Bearbeiten']
+32 1320 338 44	role=staticText label=OK, vor 2 Wochen, Stress: gut, Garten actions=['Löschen', 'Bearbeiten']
+32 1380 338 44	role=staticText label=OK, vor 2 Wochen, Stress: gut, schlecht geschlafen actions=['Löschen', 'Bearbeiten']
+32 1440 338 44	role=staticText label=Schlecht, vor 2 Wochen, Stress: gut actions=['Löschen', 'Bearbeiten']
+32 1500 338 44	role=staticText label=Super, vor 2 Wochen, Stress: gut, glücklich actions=['Löschen', 'Bearbeiten']
+32 1560 338 50	role=staticText label=Gut, vor 2 Wochen, Stress: gut, gut geschlafen, Früh raus, lange am Wasser gesessen actions=['Löschen', 'Bearbeiten']
+32 1626 338 44	role=staticText label=Schlecht, vor 3 Wochen, Stress: gut, schlecht geschlafen actions=['Löschen', 'Bearbeiten']
+32 1686 338 44	role=staticText label=Schlecht, vor 3 Wochen, Stress: gut actions=['Löschen', 'Bearbeiten']
+32 1746 338 44	role=staticText label=Super, vor 3 Wochen, Stress: gut, glücklich actions=['Löschen', 'Bearbeiten']
+32 1806 338 50	role=staticText label=Gut, vor 3 Wochen, Stress: gut, gut geschlafen, Früh raus, lange am Wasser gesessen actions=['Löschen', 'Bearbeiten']
+32 1873 338 44	role=staticText label=OK, vor 3 Wochen, Stress: gut, Garten actions=['Löschen', 'Bearbeiten']
+32 1933 338 44	role=staticText label=Schlecht, vor 3 Wochen, Stress: gut, schlecht geschlafen actions=['Löschen', 'Bearbeiten']
+32 1993 338 44	role=staticText label=Super, vor 4 Wochen, Stress: gut actions=['Löschen', 'Bearbeiten']
+16 2069 370 15	role=staticText label=Oktober 2026 heading=True
+32 2100 338 44	role=staticText label=Super, vor 4 Wochen, Stress: gut, glücklich actions=['Löschen', 'Bearbeiten']
+32 2160 338 44	role=staticText label=OK, vor 4 Wochen, Stress: gut, Garten actions=['Löschen', 'Bearbeiten']
+32 2220 338 44	role=staticText label=Schlecht, vor 4 Wochen, Stress: gut, schlecht geschlafen actions=['Löschen', 'Bearbeiten']
+32 2280 338 44	role=staticText label=Super, vor 4 Wochen, Stress: gut actions=['Löschen', 'Bearbeiten']
+32 2340 338 44	role=staticText label=Gut, vor 4 Wochen, Stress: gut, glücklich actions=['Löschen', 'Bearbeiten']
+32 2400 338 50	role=staticText label=Gut, letzten Monat, Stress: gut, gut geschlafen, Früh raus, lange am Wasser gesessen actions=['Löschen', 'Bearbeiten']
+32 2466 338 44	role=staticText label=OK, letzten Monat, Stress: gut, Garten actions=['Löschen', 'Bearbeiten']
+32 2526 338 44	role=staticText label=Schlecht, letzten Monat, Stress: gut, schlecht geschlafen actions=['Löschen', 'Bearbeiten']
+32 2586 338 44	role=staticText label=Super, letzten Monat, Stress: gut actions=['Löschen', 'Bearbeiten']
+32 2646 338 50	role=staticText label=OK, letzten Monat, Stress: gut, gut geschlafen, Früh raus, lange am Wasser gesessen actions=['Löschen', 'Bearbeiten']
+32 2713 338 44	role=staticText label=OK, letzten Monat, Stress: gut, Garten actions=['Löschen', 'Bearbeiten']
+32 2773 338 44	role=staticText label=Schlecht, letzten Monat, Stress: gut, schlecht geschlafen actions=['Löschen', 'Bearbeiten']
+32 2833 338 44	role=staticText label=Super, letzten Monat, Stress: gut actions=['Löschen', 'Bearbeiten']
+32 2893 338 44	role=staticText label=Gut, letzten Monat, Stress: gut, glücklich actions=['Löschen', 'Bearbeiten']
+32 2953 338 50	role=staticText label=OK, letzten Monat, Stress: gut, gut geschlafen, Früh raus, lange am Wasser gesessen actions=['Löschen', 'Bearbeiten']
+32 3019 338 44	role=staticText label=Schlecht, letzten Monat, Stress: gut, Garten actions=['Löschen', 'Bearbeiten']
+32 3079 338 44	role=staticText label=Schlecht, letzten Monat, Stress: gut, schlecht geschlafen actions=['Löschen', 'Bearbeiten']
+32 3139 338 44	role=staticText label=Gut, letzten Monat, Stress: gut, glücklich actions=['Löschen', 'Bearbeiten']
+32 3199 338 50	role=staticText label=OK, letzten Monat, Stress: gut, gut geschlafen, Früh raus, lange am Wasser gesessen actions=['Löschen', 'Bearbeiten']
+32 3265 338 44	role=staticText label=Schlecht, letzten Monat, Stress: gut, Garten actions=['Löschen', 'Bearbeiten']
+32 3325 338 44	role=staticText label=Super, letzten Monat, Stress: gut, schlecht geschlafen actions=['Löschen', 'Bearbeiten']
+32 3385 338 44	role=staticText label=Super, letzten Monat, Stress: gut actions=['Löschen', 'Bearbeiten']
+32 3445 338 44	role=staticText label=Gut, letzten Monat, Stress: gut, glücklich actions=['Löschen', 'Bearbeiten']
+32 3505 338 50	role=staticText label=OK, letzten Monat, Stress: gut, gut geschlafen, Früh raus, lange am Wasser gesessen actions=['Löschen', 'Bearbeiten']
+32 3572 338 44	role=staticText label=Schlecht, letzten Monat, Stress: gut, Garten actions=['Löschen', 'Bearbeiten']
+32 3632 338 44	role=staticText label=Gut, letzten Monat, Stress: gut actions=['Löschen', 'Bearbeiten']
+32 3692 338 44	role=staticText label=Gut, letzten Monat, Stress: gut, glücklich actions=['Löschen', 'Bearbeiten']
+16 3768 370 15	role=staticText label=September 2026 heading=True
+32 3799 338 50	role=staticText label=OK, vor 2 Monaten, Stress: gut, gut geschlafen, Früh raus, lange am Wasser gesessen actions=['Löschen', 'Bearbeiten']
+32 3865 338 44	role=staticText label=Schlecht, vor 2 Monaten, Stress: gut, Garten actions=['Löschen', 'Bearbeiten']
+32 3925 338 44	role=staticText label=Super, vor 2 Monaten, Stress: gut, schlecht geschlafen actions=['Löschen', 'Bearbeiten']
+32 3985 338 44	role=staticText label=Gut, vor 2 Monaten, Stress: gut actions=['Löschen', 'Bearbeiten']
+32 4045 338 44	role=staticText label=OK, vor 2 Monaten, Stress: gut, glücklich actions=['Löschen', 'Bearbeiten']
+32 4105 338 50	role=staticText label=OK, vor 2 Monaten, Stress: gut, gut geschlafen, Früh raus, lange am Wasser gesessen actions=['Löschen', 'Bearbeiten']
+32 4172 338 44	role=staticText label=Super, vor 2 Monaten, Stress: gut, schlecht geschlafen actions=['Löschen', 'Bearbeiten']
+32 4232 338 44	role=staticText label=Gut, vor 2 Monaten, Stress: gut actions=['Löschen', 'Bearbeiten']
+32 4292 338 44	role=staticText label=OK, vor 2 Monaten, Stress: gut, glücklich actions=['Löschen', 'Bearbeiten']
+32 4352 338 50	role=staticText label=Schlecht, vor 2 Monaten, Stress: gut, gut geschlafen, Früh raus, lange am Wasser gesessen actions=['Löschen', 'Bearbeiten']
+32 4418 338 44	role=staticText label=Schlecht, vor 2 Monaten, Stress: gut, Garten actions=['Löschen', 'Bearbeiten']
+32 4478 338 44	role=staticText label=Super, vor 2 Monaten, Stress: gut, schlecht geschlafen actions=['Löschen', 'Bearbeiten']
+32 4538 338 44	role=staticText label=Gut, vor 2 Monaten, Stress: gut actions=['Löschen', 'Bearbeiten']
+32 4598 338 44	role=staticText label=OK, vor 2 Monaten, Stress: gut, glücklich actions=['Löschen', 'Bearbeiten']
+32 4658 338 44	role=staticText label=Super, vor 2 Monaten, Stress: gut, Garten actions=['Löschen', 'Bearbeiten']
+32 4718 338 44	role=staticText label=Super, vor 2 Monaten, Stress: gut, schlecht geschlafen actions=['Löschen', 'Bearbeiten']
+32 4778 338 44	role=staticText label=Gut, vor 2 Monaten, Stress: gut actions=['Löschen', 'Bearbeiten']
+32 4838 338 44	role=staticText label=OK, vor 2 Monaten, Stress: gut, glücklich actions=['Löschen', 'Bearbeiten']
+32 4898 338 50	role=staticText label=Schlecht, vor 2 Monaten, Stress: gut, gut geschlafen, Früh raus, lange am Wasser gesessen actions=['Löschen', 'Bearbeiten']
+32 4964 338 44	role=staticText label=Super, vor 2 Monaten, Stress: gut, Garten actions=['Löschen', 'Bearbeiten']
+32 5024 338 44	role=staticText label=Gut, vor 2 Monaten, Stress: gut, schlecht geschlafen actions=['Löschen', 'Bearbeiten']
+32 5084 338 44	role=staticText label=Gut, vor 2 Monaten, Stress: gut actions=['Löschen', 'Bearbeiten']
+32 5144 338 50	role=staticText label=Schlecht, vor 2 Monaten, Stress: gut, gut geschlafen, Früh raus, lange am Wasser gesessen actions=['Löschen', 'Bearbeiten']
+32 5211 338 44	role=staticText label=Super, vor 2 Monaten, Stress: gut, Garten actions=['Löschen', 'Bearbeiten']
+32 5271 338 44	role=staticText label=Gut, vor 2 Monaten, Stress: gut, schlecht geschlafen actions=['Löschen', 'Bearbeiten']
+32 5331 338 44	role=staticText label=OK, vor 2 Monaten, Stress: gut actions=['Löschen', 'Bearbeiten']
+32 5391 338 44	role=staticText label=OK, vor 2 Monaten, Stress: gut, glücklich actions=['Löschen', 'Bearbeiten']
+16 5467 370 15	role=staticText label=August 2026 heading=True
+32 5498 338 50	role=staticText label=Schlecht, vor 3 Monaten, Stress: gut, gut geschlafen, Früh raus, lange am Wasser gesessen actions=['Löschen', 'Bearbeiten']
+32 5564 338 44	role=staticText label=Super, vor 3 Monaten, Stress: gut, Garten actions=['Löschen', 'Bearbeiten']
+32 5624 338 44	role=staticText label=Gut, vor 3 Monaten, Stress: gut, schlecht geschlafen actions=['Löschen', 'Bearbeiten']
+32 5684 338 44	role=staticText label=Schlecht, vor 3 Monaten, Stress: gut, glücklich actions=['Löschen', 'Bearbeiten']
+172 74 58 20	role=staticText label=Verlauf heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+16 136 370 15	text=Filter lines=1
+32 180 63 18	text=Zeitraum lines=1
+207 179 146 20	text=Gesamter Zeitraum lines=1
+32 240 71 18	text=Stimmung lines=1
+225 239 129 20	text=Alle Stimmungen lines=1
+32 300 45 18	text=Quelle lines=1
+262 299 91 20	text=Alle Quellen lines=1
+220 362 65 14	text=85 Einträge lines=1
+293 360 77 18	text=Anwenden lines=1
+16 423 370 15	text=November 2026 lines=1
+70 455 42 18	text=Super lines=1
+70 475 300 30	text=vor 15 Std., Stress: gut, gut geschlafen, Früh raus, lange am Wasser gesessen lines=2
+70 526 25 18	text=Gut lines=1
+70 546 155 14	text=gestern, Stress: gut, Garten lines=1
+70 586 22 18	text=OK lines=1
+70 606 248 14	text=vorgestern, Stress: gut, schlecht geschlafen lines=1
+70 646 42 18	text=Super lines=1
+70 666 192 14	text=vor 4 Tagen, Stress: gut, glücklich lines=1
+70 701 42 18	text=Super lines=1
+70 721 300 30	text=vor 5 Tagen, Stress: gut, gut geschlafen, Früh raus, lange am Wasser gesessen lines=2
+70 772 25 18	text=Gut lines=1
+70 792 180 14	text=vor 6 Tagen, Stress: gut, Garten lines=1
+70 832 22 18	text=OK lines=1
+70 852 260 14	text=letzte Woche, Stress: gut, schlecht geschlafen lines=1
+70 892 62 18	text=Schlecht lines=1
+70 912 140 14	text=letzte Woche, Stress: gut lines=1
+70 952 42 18	text=Super lines=1
+70 972 197 14	text=letzte Woche, Stress: gut, glücklich lines=1
+70 1007 25 18	text=Gut lines=1
+70 1027 300 30	text=letzte Woche, Stress: gut, gut geschlafen, Früh raus, lange am Wasser gesessen lines=2
+70 1079 25 18	text=Gut lines=1
+70 1099 185 14	text=letzte Woche, Stress: gut, Garten lines=1
+70 1139 62 18	text=Schlecht lines=1
+70 1159 140 14	text=letzte Woche, Stress: gut lines=1
+70 1199 42 18	text=Super lines=1
+70 1219 203 14	text=vor 2 Wochen, Stress: gut, glücklich lines=1
+70 1254 25 18	text=Gut lines=1
+70 1274 300 30	text=vor 2 Wochen, Stress: gut, gut geschlafen, Früh raus, lange am Wasser gesessen lines=2
+70 1325 22 18	text=OK lines=1
+70 1345 191 14	text=vor 2 Wochen, Stress: gut, Garten lines=1
+70 1385 22 18	text=OK lines=1
+70 1405 266 14	text=vor 2 Wochen, Stress: gut, schlecht geschlafen lines=1
+70 1445 62 18	text=Schlecht lines=1
+70 1465 146 14	text=vor 2 Wochen, Stress: gut lines=1
+70 1505 42 18	text=Super lines=1
+70 1525 203 14	text=vor 2 Wochen, Stress: gut, glücklich lines=1
+70 1560 25 18	text=Gut lines=1
+70 1580 300 30	text=vor 2 Wochen, Stress: gut, gut geschlafen, Früh raus, lange am Wasser gesessen lines=2
+70 1631 62 18	text=Schlecht lines=1
+70 1651 266 14	text=vor 3 Wochen, Stress: gut, schlecht geschlafen lines=1
+70 1691 62 18	text=Schlecht lines=1
+70 1711 146 14	text=vor 3 Wochen, Stress: gut lines=1
+70 1751 42 18	text=Super lines=1
+70 1771 203 14	text=vor 3 Wochen, Stress: gut, glücklich lines=1
+70 1806 25 18	text=Gut lines=1
+70 1826 300 30	text=vor 3 Wochen, Stress: gut, gut geschlafen, Früh raus, lange am Wasser gesessen lines=2
+70 1878 22 18	text=OK lines=1
+70 1898 191 14	text=vor 3 Wochen, Stress: gut, Garten lines=1
+70 1938 62 18	text=Schlecht lines=1
+70 1958 266 14	text=vor 3 Wochen, Stress: gut, schlecht geschlafen lines=1
+70 1998 42 18	text=Super lines=1
+70 2018 146 14	text=vor 4 Wochen, Stress: gut lines=1
+16 2069 370 15	text=Oktober 2026 lines=1
+70 2105 42 18	text=Super lines=1
+70 2125 203 14	text=vor 4 Wochen, Stress: gut, glücklich lines=1
+70 2165 22 18	text=OK lines=1
+70 2185 191 14	text=vor 4 Wochen, Stress: gut, Garten lines=1
+70 2225 62 18	text=Schlecht lines=1
+70 2245 266 14	text=vor 4 Wochen, Stress: gut, schlecht geschlafen lines=1
+70 2285 42 18	text=Super lines=1
+70 2305 146 14	text=vor 4 Wochen, Stress: gut lines=1
+70 2345 25 18	text=Gut lines=1
+70 2365 203 14	text=vor 4 Wochen, Stress: gut, glücklich lines=1
+70 2400 25 18	text=Gut lines=1
+70 2420 300 30	text=letzten Monat, Stress: gut, gut geschlafen, Früh raus, lange am Wasser gesessen lines=2
+70 2471 22 18	text=OK lines=1
+70 2491 189 14	text=letzten Monat, Stress: gut, Garten lines=1
+70 2531 62 18	text=Schlecht lines=1
+70 2551 264 14	text=letzten Monat, Stress: gut, schlecht geschlafen lines=1
+70 2591 42 18	text=Super lines=1
+70 2611 144 14	text=letzten Monat, Stress: gut lines=1
+70 2646 22 18	text=OK lines=1
+70 2666 300 30	text=letzten Monat, Stress: gut, gut geschlafen, Früh raus, lange am Wasser gesessen lines=2
+70 2718 22 18	text=OK lines=1
+70 2738 189 14	text=letzten Monat, Stress: gut, Garten lines=1
+70 2778 62 18	text=Schlecht lines=1
+70 2798 264 14	text=letzten Monat, Stress: gut, schlecht geschlafen lines=1
+70 2838 42 18	text=Super lines=1
+70 2858 144 14	text=letzten Monat, Stress: gut lines=1
+70 2898 25 18	text=Gut lines=1
+70 2918 201 14	text=letzten Monat, Stress: gut, glücklich lines=1
+70 2953 22 18	text=OK lines=1
+70 2973 300 30	text=letzten Monat, Stress: gut, gut geschlafen, Früh raus, lange am Wasser gesessen lines=2
+70 3024 62 18	text=Schlecht lines=1
+70 3044 189 14	text=letzten Monat, Stress: gut, Garten lines=1
+70 3084 62 18	text=Schlecht lines=1
+70 3104 264 14	text=letzten Monat, Stress: gut, schlecht geschlafen lines=1
+70 3144 25 18	text=Gut lines=1
+70 3164 201 14	text=letzten Monat, Stress: gut, glücklich lines=1
+70 3199 22 18	text=OK lines=1
+70 3219 300 30	text=letzten Monat, Stress: gut, gut geschlafen, Früh raus, lange am Wasser gesessen lines=2
+70 3270 62 18	text=Schlecht lines=1
+70 3290 189 14	text=letzten Monat, Stress: gut, Garten lines=1
+70 3330 42 18	text=Super lines=1
+70 3350 264 14	text=letzten Monat, Stress: gut, schlecht geschlafen lines=1
+70 3390 42 18	text=Super lines=1
+70 3410 144 14	text=letzten Monat, Stress: gut lines=1
+70 3450 25 18	text=Gut lines=1
+70 3470 201 14	text=letzten Monat, Stress: gut, glücklich lines=1
+70 3505 22 18	text=OK lines=1
+70 3525 300 30	text=letzten Monat, Stress: gut, gut geschlafen, Früh raus, lange am Wasser gesessen lines=2
+70 3577 62 18	text=Schlecht lines=1
+70 3597 189 14	text=letzten Monat, Stress: gut, Garten lines=1
+70 3637 25 18	text=Gut lines=1
+70 3657 144 14	text=letzten Monat, Stress: gut lines=1
+70 3697 25 18	text=Gut lines=1
+70 3717 201 14	text=letzten Monat, Stress: gut, glücklich lines=1
+16 3768 370 15	text=September 2026 lines=1
+70 3799 22 18	text=OK lines=1
+70 3819 300 30	text=vor 2 Monaten, Stress: gut, gut geschlafen, Früh raus, lange am Wasser gesessen lines=2
+70 3870 62 18	text=Schlecht lines=1
+70 3890 194 14	text=vor 2 Monaten, Stress: gut, Garten lines=1
+70 3930 42 18	text=Super lines=1
+70 3950 269 14	text=vor 2 Monaten, Stress: gut, schlecht geschlafen lines=1
+70 3990 25 18	text=Gut lines=1
+70 4010 149 14	text=vor 2 Monaten, Stress: gut lines=1
+70 4050 22 18	text=OK lines=1
+70 4070 206 14	text=vor 2 Monaten, Stress: gut, glücklich lines=1
+70 4105 22 18	text=OK lines=1
+70 4125 300 30	text=vor 2 Monaten, Stress: gut, gut geschlafen, Früh raus, lange am Wasser gesessen lines=2
+70 4177 42 18	text=Super lines=1
+70 4197 269 14	text=vor 2 Monaten, Stress: gut, schlecht geschlafen lines=1
+70 4237 25 18	text=Gut lines=1
+70 4257 149 14	text=vor 2 Monaten, Stress: gut lines=1
+70 4297 22 18	text=OK lines=1
+70 4317 206 14	text=vor 2 Monaten, Stress: gut, glücklich lines=1
+70 4352 62 18	text=Schlecht lines=1
+70 4372 300 30	text=vor 2 Monaten, Stress: gut, gut geschlafen, Früh raus, lange am Wasser gesessen lines=2
+70 4423 62 18	text=Schlecht lines=1
+70 4443 194 14	text=vor 2 Monaten, Stress: gut, Garten lines=1
+70 4483 42 18	text=Super lines=1
+70 4503 269 14	text=vor 2 Monaten, Stress: gut, schlecht geschlafen lines=1
+70 4543 25 18	text=Gut lines=1
+70 4563 149 14	text=vor 2 Monaten, Stress: gut lines=1
+70 4603 22 18	text=OK lines=1
+70 4623 206 14	text=vor 2 Monaten, Stress: gut, glücklich lines=1
+70 4663 42 18	text=Super lines=1
+70 4683 194 14	text=vor 2 Monaten, Stress: gut, Garten lines=1
+70 4723 42 18	text=Super lines=1
+70 4743 269 14	text=vor 2 Monaten, Stress: gut, schlecht geschlafen lines=1
+70 4783 25 18	text=Gut lines=1
+70 4803 149 14	text=vor 2 Monaten, Stress: gut lines=1
+70 4843 22 18	text=OK lines=1
+70 4863 206 14	text=vor 2 Monaten, Stress: gut, glücklich lines=1
+70 4898 62 18	text=Schlecht lines=1
+70 4918 300 30	text=vor 2 Monaten, Stress: gut, gut geschlafen, Früh raus, lange am Wasser gesessen lines=2
+70 4969 42 18	text=Super lines=1
+70 4989 194 14	text=vor 2 Monaten, Stress: gut, Garten lines=1
+70 5029 25 18	text=Gut lines=1
+70 5049 269 14	text=vor 2 Monaten, Stress: gut, schlecht geschlafen lines=1
+70 5089 25 18	text=Gut lines=1
+70 5109 149 14	text=vor 2 Monaten, Stress: gut lines=1
+70 5144 62 18	text=Schlecht lines=1
+70 5164 300 30	text=vor 2 Monaten, Stress: gut, gut geschlafen, Früh raus, lange am Wasser gesessen lines=2
+70 5216 42 18	text=Super lines=1
+70 5236 194 14	text=vor 2 Monaten, Stress: gut, Garten lines=1
+70 5276 25 18	text=Gut lines=1
+70 5296 269 14	text=vor 2 Monaten, Stress: gut, schlecht geschlafen lines=1
+70 5336 22 18	text=OK lines=1
+70 5356 149 14	text=vor 2 Monaten, Stress: gut lines=1
+70 5396 22 18	text=OK lines=1
+70 5416 206 14	text=vor 2 Monaten, Stress: gut, glücklich lines=1
+16 5467 370 15	text=August 2026 lines=1
+70 5498 62 18	text=Schlecht lines=1
+70 5518 300 30	text=vor 3 Monaten, Stress: gut, gut geschlafen, Früh raus, lange am Wasser gesessen lines=2
+70 5569 42 18	text=Super lines=1
+70 5589 194 14	text=vor 3 Monaten, Stress: gut, Garten lines=1
+70 5629 25 18	text=Gut lines=1
+70 5649 269 14	text=vor 3 Monaten, Stress: gut, schlecht geschlafen lines=1
+70 5689 62 18	text=Schlecht lines=1
+70 5709 206 14	text=vor 3 Monaten, Stress: gut, glücklich lines=1
+172 74 58 20	text=Verlauf lines=1
+# koreanLight
+16 136 370 19	role=staticText label=필터 heading=True
+32 182 28 22	role=staticText label=기간
+287 180 83 25	role=button label=기간 value=전체 기간 actionable=True
+32 242 28 22	role=staticText label=기분
+287 240 83 25	role=button label=기분 value=모든 기분 actionable=True
+32 302 28 22	role=staticText label=출처
+287 300 83 25	role=button label=출처 value=모든 출처 actionable=True
+282 364 52 18	role=staticText label=기록 85개
+342 351 28 44	role=button label=적용 actionable=True
+16 427 370 19	role=staticText label=2026년 11월 heading=True
+32 461 338 58	role=staticText label=아주 좋음, 15시간 전, 스트레스: 좋음, 숙면, Früh raus, lange am Wasser gesessen actions=['삭제', '편집']
+32 535 338 44	role=staticText label=좋음, 어제, 스트레스: 좋음, Garten actions=['삭제', '편집']
+32 595 338 44	role=staticText label=보통, 그저께, 스트레스: 좋음, 잠 설침 actions=['삭제', '편집']
+32 655 338 44	role=staticText label=아주 좋음, 4일 전, 스트레스: 좋음, 행복함 actions=['삭제', '편집']
+32 715 338 58	role=staticText label=아주 좋음, 5일 전, 스트레스: 좋음, 숙면, Früh raus, lange am Wasser gesessen actions=['삭제', '편집']
+32 789 338 44	role=staticText label=좋음, 6일 전, 스트레스: 좋음, Garten actions=['삭제', '편집']
+32 849 338 44	role=staticText label=보통, 지난주, 스트레스: 좋음, 잠 설침 actions=['삭제', '편집']
+32 909 338 44	role=staticText label=나쁨, 지난주, 스트레스: 좋음 actions=['삭제', '편집']
+32 969 338 44	role=staticText label=아주 좋음, 지난주, 스트레스: 좋음, 행복함 actions=['삭제', '편집']
+32 1029 338 58	role=staticText label=좋음, 지난주, 스트레스: 좋음, 숙면, Früh raus, lange am Wasser gesessen actions=['삭제', '편집']
+32 1103 338 44	role=staticText label=좋음, 지난주, 스트레스: 좋음, Garten actions=['삭제', '편집']
+32 1163 338 44	role=staticText label=나쁨, 지난주, 스트레스: 좋음 actions=['삭제', '편집']
+32 1223 338 44	role=staticText label=아주 좋음, 2주 전, 스트레스: 좋음, 행복함 actions=['삭제', '편집']
+32 1283 338 58	role=staticText label=좋음, 2주 전, 스트레스: 좋음, 숙면, Früh raus, lange am Wasser gesessen actions=['삭제', '편집']
+32 1357 338 44	role=staticText label=보통, 2주 전, 스트레스: 좋음, Garten actions=['삭제', '편집']
+32 1417 338 44	role=staticText label=보통, 2주 전, 스트레스: 좋음, 잠 설침 actions=['삭제', '편집']
+32 1477 338 44	role=staticText label=나쁨, 2주 전, 스트레스: 좋음 actions=['삭제', '편집']
+32 1537 338 44	role=staticText label=아주 좋음, 2주 전, 스트레스: 좋음, 행복함 actions=['삭제', '편집']
+32 1597 338 58	role=staticText label=좋음, 2주 전, 스트레스: 좋음, 숙면, Früh raus, lange am Wasser gesessen actions=['삭제', '편집']
+32 1671 338 44	role=staticText label=나쁨, 3주 전, 스트레스: 좋음, 잠 설침 actions=['삭제', '편집']
+32 1731 338 44	role=staticText label=나쁨, 3주 전, 스트레스: 좋음 actions=['삭제', '편집']
+32 1791 338 44	role=staticText label=아주 좋음, 3주 전, 스트레스: 좋음, 행복함 actions=['삭제', '편집']
+32 1851 338 58	role=staticText label=좋음, 3주 전, 스트레스: 좋음, 숙면, Früh raus, lange am Wasser gesessen actions=['삭제', '편집']
+32 1925 338 44	role=staticText label=보통, 3주 전, 스트레스: 좋음, Garten actions=['삭제', '편집']
+32 1985 338 44	role=staticText label=나쁨, 3주 전, 스트레스: 좋음, 잠 설침 actions=['삭제', '편집']
+32 2045 338 44	role=staticText label=아주 좋음, 4주 전, 스트레스: 좋음 actions=['삭제', '편집']
+16 2121 370 19	role=staticText label=2026년 10월 heading=True
+32 2156 338 44	role=staticText label=아주 좋음, 4주 전, 스트레스: 좋음, 행복함 actions=['삭제', '편집']
+32 2216 338 44	role=staticText label=보통, 4주 전, 스트레스: 좋음, Garten actions=['삭제', '편집']
+32 2276 338 44	role=staticText label=나쁨, 4주 전, 스트레스: 좋음, 잠 설침 actions=['삭제', '편집']
+32 2336 338 44	role=staticText label=아주 좋음, 4주 전, 스트레스: 좋음 actions=['삭제', '편집']
+32 2396 338 44	role=staticText label=좋음, 4주 전, 스트레스: 좋음, 행복함 actions=['삭제', '편집']
+32 2456 338 58	role=staticText label=좋음, 지난달, 스트레스: 좋음, 숙면, Früh raus, lange am Wasser gesessen actions=['삭제', '편집']
+32 2530 338 44	role=staticText label=보통, 지난달, 스트레스: 좋음, Garten actions=['삭제', '편집']
+32 2590 338 44	role=staticText label=나쁨, 지난달, 스트레스: 좋음, 잠 설침 actions=['삭제', '편집']
+32 2650 338 44	role=staticText label=아주 좋음, 지난달, 스트레스: 좋음 actions=['삭제', '편집']
+32 2710 338 58	role=staticText label=보통, 지난달, 스트레스: 좋음, 숙면, Früh raus, lange am Wasser gesessen actions=['삭제', '편집']
+32 2784 338 44	role=staticText label=보통, 지난달, 스트레스: 좋음, Garten actions=['삭제', '편집']
+32 2844 338 44	role=staticText label=나쁨, 지난달, 스트레스: 좋음, 잠 설침 actions=['삭제', '편집']
+32 2904 338 44	role=staticText label=아주 좋음, 지난달, 스트레스: 좋음 actions=['삭제', '편집']
+32 2964 338 44	role=staticText label=좋음, 지난달, 스트레스: 좋음, 행복함 actions=['삭제', '편집']
+32 3024 338 58	role=staticText label=보통, 지난달, 스트레스: 좋음, 숙면, Früh raus, lange am Wasser gesessen actions=['삭제', '편집']
+32 3098 338 44	role=staticText label=나쁨, 지난달, 스트레스: 좋음, Garten actions=['삭제', '편집']
+32 3158 338 44	role=staticText label=나쁨, 지난달, 스트레스: 좋음, 잠 설침 actions=['삭제', '편집']
+32 3218 338 44	role=staticText label=좋음, 지난달, 스트레스: 좋음, 행복함 actions=['삭제', '편집']
+32 3278 338 58	role=staticText label=보통, 지난달, 스트레스: 좋음, 숙면, Früh raus, lange am Wasser gesessen actions=['삭제', '편집']
+32 3352 338 44	role=staticText label=나쁨, 지난달, 스트레스: 좋음, Garten actions=['삭제', '편집']
+32 3412 338 44	role=staticText label=아주 좋음, 지난달, 스트레스: 좋음, 잠 설침 actions=['삭제', '편집']
+32 3472 338 44	role=staticText label=아주 좋음, 지난달, 스트레스: 좋음 actions=['삭제', '편집']
+32 3532 338 44	role=staticText label=좋음, 지난달, 스트레스: 좋음, 행복함 actions=['삭제', '편집']
+32 3592 338 58	role=staticText label=보통, 지난달, 스트레스: 좋음, 숙면, Früh raus, lange am Wasser gesessen actions=['삭제', '편집']
+32 3666 338 44	role=staticText label=나쁨, 지난달, 스트레스: 좋음, Garten actions=['삭제', '편집']
+32 3726 338 44	role=staticText label=좋음, 지난달, 스트레스: 좋음 actions=['삭제', '편집']
+32 3786 338 44	role=staticText label=좋음, 지난달, 스트레스: 좋음, 행복함 actions=['삭제', '편집']
+16 3862 370 19	role=staticText label=2026년 9월 heading=True
+32 3897 338 58	role=staticText label=보통, 2개월 전, 스트레스: 좋음, 숙면, Früh raus, lange am Wasser gesessen actions=['삭제', '편집']
+32 3971 338 44	role=staticText label=나쁨, 2개월 전, 스트레스: 좋음, Garten actions=['삭제', '편집']
+32 4031 338 44	role=staticText label=아주 좋음, 2개월 전, 스트레스: 좋음, 잠 설침 actions=['삭제', '편집']
+32 4091 338 44	role=staticText label=좋음, 2개월 전, 스트레스: 좋음 actions=['삭제', '편집']
+32 4151 338 44	role=staticText label=보통, 2개월 전, 스트레스: 좋음, 행복함 actions=['삭제', '편집']
+32 4211 338 58	role=staticText label=보통, 2개월 전, 스트레스: 좋음, 숙면, Früh raus, lange am Wasser gesessen actions=['삭제', '편집']
+32 4285 338 44	role=staticText label=아주 좋음, 2개월 전, 스트레스: 좋음, 잠 설침 actions=['삭제', '편집']
+32 4345 338 44	role=staticText label=좋음, 2개월 전, 스트레스: 좋음 actions=['삭제', '편집']
+32 4405 338 44	role=staticText label=보통, 2개월 전, 스트레스: 좋음, 행복함 actions=['삭제', '편집']
+32 4465 338 58	role=staticText label=나쁨, 2개월 전, 스트레스: 좋음, 숙면, Früh raus, lange am Wasser gesessen actions=['삭제', '편집']
+32 4539 338 44	role=staticText label=나쁨, 2개월 전, 스트레스: 좋음, Garten actions=['삭제', '편집']
+32 4599 338 44	role=staticText label=아주 좋음, 2개월 전, 스트레스: 좋음, 잠 설침 actions=['삭제', '편집']
+32 4659 338 44	role=staticText label=좋음, 2개월 전, 스트레스: 좋음 actions=['삭제', '편집']
+32 4719 338 44	role=staticText label=보통, 2개월 전, 스트레스: 좋음, 행복함 actions=['삭제', '편집']
+32 4779 338 44	role=staticText label=아주 좋음, 2개월 전, 스트레스: 좋음, Garten actions=['삭제', '편집']
+32 4839 338 44	role=staticText label=아주 좋음, 2개월 전, 스트레스: 좋음, 잠 설침 actions=['삭제', '편집']
+32 4899 338 44	role=staticText label=좋음, 2개월 전, 스트레스: 좋음 actions=['삭제', '편집']
+32 4959 338 44	role=staticText label=보통, 2개월 전, 스트레스: 좋음, 행복함 actions=['삭제', '편집']
+32 5019 338 58	role=staticText label=나쁨, 2개월 전, 스트레스: 좋음, 숙면, Früh raus, lange am Wasser gesessen actions=['삭제', '편집']
+32 5093 338 44	role=staticText label=아주 좋음, 2개월 전, 스트레스: 좋음, Garten actions=['삭제', '편집']
+32 5153 338 44	role=staticText label=좋음, 2개월 전, 스트레스: 좋음, 잠 설침 actions=['삭제', '편집']
+32 5213 338 44	role=staticText label=좋음, 2개월 전, 스트레스: 좋음 actions=['삭제', '편집']
+32 5273 338 58	role=staticText label=나쁨, 2개월 전, 스트레스: 좋음, 숙면, Früh raus, lange am Wasser gesessen actions=['삭제', '편집']
+32 5347 338 44	role=staticText label=아주 좋음, 2개월 전, 스트레스: 좋음, Garten actions=['삭제', '편집']
+32 5407 338 44	role=staticText label=좋음, 2개월 전, 스트레스: 좋음, 잠 설침 actions=['삭제', '편집']
+32 5467 338 44	role=staticText label=보통, 2개월 전, 스트레스: 좋음 actions=['삭제', '편집']
+32 5527 338 44	role=staticText label=보통, 2개월 전, 스트레스: 좋음, 행복함 actions=['삭제', '편집']
+16 5603 370 19	role=staticText label=2026년 8월 heading=True
+32 5637 338 58	role=staticText label=나쁨, 3개월 전, 스트레스: 좋음, 숙면, Früh raus, lange am Wasser gesessen actions=['삭제', '편집']
+32 5711 338 44	role=staticText label=아주 좋음, 3개월 전, 스트레스: 좋음, Garten actions=['삭제', '편집']
+32 5771 338 44	role=staticText label=좋음, 3개월 전, 스트레스: 좋음, 잠 설침 actions=['삭제', '편집']
+32 5831 338 44	role=staticText label=나쁨, 3개월 전, 스트레스: 좋음, 행복함 actions=['삭제', '편집']
+185 71 32 25	role=staticText label=기록 heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+16 136 370 19	text=필터 lines=1
+32 182 28 22	text=기간 lines=1
+287 180 67 25	text=전체 기간 lines=1
+32 242 28 22	text=기분 lines=1
+287 240 67 25	text=모든 기분 lines=1
+32 302 28 22	text=출처 lines=1
+287 300 67 25	text=모든 출처 lines=1
+282 364 52 18	text=기록 85개 lines=1
+342 362 28 22	text=적용 lines=1
+16 427 370 19	text=2026년 11월 lines=1
+70 461 59 22	text=아주 좋음 lines=1
+70 485 300 34	text=15시간 전, 스트레스: 좋음, 숙면, Früh raus, lange am Wasser gesessen lines=2
+70 536 28 22	text=좋음 lines=1
+70 560 149 18	text=어제, 스트레스: 좋음, Garten lines=1
+70 596 28 22	text=보통 lines=1
+70 620 159 18	text=그저께, 스트레스: 좋음, 잠 설침 lines=1
+70 656 59 22	text=아주 좋음 lines=1
+70 680 155 18	text=4일 전, 스트레스: 좋음, 행복함 lines=1
+70 715 59 22	text=아주 좋음 lines=1
+70 739 300 34	text=5일 전, 스트레스: 좋음, 숙면, Früh raus, lange am Wasser gesessen lines=2
+70 790 28 22	text=좋음 lines=1
+70 814 160 18	text=6일 전, 스트레스: 좋음, Garten lines=1
+70 850 28 22	text=보통 lines=1
+70 874 159 18	text=지난주, 스트레스: 좋음, 잠 설침 lines=1
+70 910 28 22	text=나쁨 lines=1
+70 934 115 18	text=지난주, 스트레스: 좋음 lines=1
+70 970 59 22	text=아주 좋음 lines=1
+70 994 155 18	text=지난주, 스트레스: 좋음, 행복함 lines=1
+70 1029 28 22	text=좋음 lines=1
+70 1053 300 34	text=지난주, 스트레스: 좋음, 숙면, Früh raus, lange am Wasser gesessen lines=2
+70 1104 28 22	text=좋음 lines=1
+70 1128 160 18	text=지난주, 스트레스: 좋음, Garten lines=1
+70 1164 28 22	text=나쁨 lines=1
+70 1188 115 18	text=지난주, 스트레스: 좋음 lines=1
+70 1224 59 22	text=아주 좋음 lines=1
+70 1248 155 18	text=2주 전, 스트레스: 좋음, 행복함 lines=1
+70 1283 28 22	text=좋음 lines=1
+70 1307 300 34	text=2주 전, 스트레스: 좋음, 숙면, Früh raus, lange am Wasser gesessen lines=2
+70 1358 28 22	text=보통 lines=1
+70 1382 159 18	text=2주 전, 스트레스: 좋음, Garten lines=1
+70 1418 28 22	text=보통 lines=1
+70 1442 158 18	text=2주 전, 스트레스: 좋음, 잠 설침 lines=1
+70 1478 28 22	text=나쁨 lines=1
+70 1502 114 18	text=2주 전, 스트레스: 좋음 lines=1
+70 1538 59 22	text=아주 좋음 lines=1
+70 1562 155 18	text=2주 전, 스트레스: 좋음, 행복함 lines=1
+70 1597 28 22	text=좋음 lines=1
+70 1621 300 34	text=2주 전, 스트레스: 좋음, 숙면, Früh raus, lange am Wasser gesessen lines=2
+70 1672 28 22	text=나쁨 lines=1
+70 1696 158 18	text=3주 전, 스트레스: 좋음, 잠 설침 lines=1
+70 1732 28 22	text=나쁨 lines=1
+70 1756 115 18	text=3주 전, 스트레스: 좋음 lines=1
+70 1792 59 22	text=아주 좋음 lines=1
+70 1816 155 18	text=3주 전, 스트레스: 좋음, 행복함 lines=1
+70 1851 28 22	text=좋음 lines=1
+70 1875 300 34	text=3주 전, 스트레스: 좋음, 숙면, Früh raus, lange am Wasser gesessen lines=2
+70 1926 28 22	text=보통 lines=1
+70 1950 160 18	text=3주 전, 스트레스: 좋음, Garten lines=1
+70 1986 28 22	text=나쁨 lines=1
+70 2010 158 18	text=3주 전, 스트레스: 좋음, 잠 설침 lines=1
+70 2046 59 22	text=아주 좋음 lines=1
+70 2070 115 18	text=4주 전, 스트레스: 좋음 lines=1
+16 2121 370 19	text=2026년 10월 lines=1
+70 2157 59 22	text=아주 좋음 lines=1
+70 2181 155 18	text=4주 전, 스트레스: 좋음, 행복함 lines=1
+70 2217 28 22	text=보통 lines=1
+70 2241 160 18	text=4주 전, 스트레스: 좋음, Garten lines=1
+70 2277 28 22	text=나쁨 lines=1
+70 2301 159 18	text=4주 전, 스트레스: 좋음, 잠 설침 lines=1
+70 2337 59 22	text=아주 좋음 lines=1
+70 2361 115 18	text=4주 전, 스트레스: 좋음 lines=1
+70 2397 28 22	text=좋음 lines=1
+70 2421 155 18	text=4주 전, 스트레스: 좋음, 행복함 lines=1
+70 2456 28 22	text=좋음 lines=1
+70 2480 300 34	text=지난달, 스트레스: 좋음, 숙면, Früh raus, lange am Wasser gesessen lines=2
+70 2531 28 22	text=보통 lines=1
+70 2555 160 18	text=지난달, 스트레스: 좋음, Garten lines=1
+70 2591 28 22	text=나쁨 lines=1
+70 2615 159 18	text=지난달, 스트레스: 좋음, 잠 설침 lines=1
+70 2651 59 22	text=아주 좋음 lines=1
+70 2675 115 18	text=지난달, 스트레스: 좋음 lines=1
+70 2710 28 22	text=보통 lines=1
+70 2734 300 34	text=지난달, 스트레스: 좋음, 숙면, Früh raus, lange am Wasser gesessen lines=2
+70 2785 28 22	text=보통 lines=1
+70 2809 160 18	text=지난달, 스트레스: 좋음, Garten lines=1
+70 2845 28 22	text=나쁨 lines=1
+70 2869 159 18	text=지난달, 스트레스: 좋음, 잠 설침 lines=1
+70 2905 59 22	text=아주 좋음 lines=1
+70 2929 115 18	text=지난달, 스트레스: 좋음 lines=1
+70 2965 28 22	text=좋음 lines=1
+70 2989 155 18	text=지난달, 스트레스: 좋음, 행복함 lines=1
+70 3024 28 22	text=보통 lines=1
+70 3048 300 34	text=지난달, 스트레스: 좋음, 숙면, Früh raus, lange am Wasser gesessen lines=2
+70 3099 28 22	text=나쁨 lines=1
+70 3123 160 18	text=지난달, 스트레스: 좋음, Garten lines=1
+70 3159 28 22	text=나쁨 lines=1
+70 3183 159 18	text=지난달, 스트레스: 좋음, 잠 설침 lines=1
+70 3219 28 22	text=좋음 lines=1
+70 3243 155 18	text=지난달, 스트레스: 좋음, 행복함 lines=1
+70 3278 28 22	text=보통 lines=1
+70 3302 300 34	text=지난달, 스트레스: 좋음, 숙면, Früh raus, lange am Wasser gesessen lines=2
+70 3353 28 22	text=나쁨 lines=1
+70 3377 160 18	text=지난달, 스트레스: 좋음, Garten lines=1
+70 3413 59 22	text=아주 좋음 lines=1
+70 3437 159 18	text=지난달, 스트레스: 좋음, 잠 설침 lines=1
+70 3473 59 22	text=아주 좋음 lines=1
+70 3497 115 18	text=지난달, 스트레스: 좋음 lines=1
+70 3533 28 22	text=좋음 lines=1
+70 3557 155 18	text=지난달, 스트레스: 좋음, 행복함 lines=1
+70 3592 28 22	text=보통 lines=1
+70 3616 300 34	text=지난달, 스트레스: 좋음, 숙면, Früh raus, lange am Wasser gesessen lines=2
+70 3667 28 22	text=나쁨 lines=1
+70 3691 160 18	text=지난달, 스트레스: 좋음, Garten lines=1
+70 3727 28 22	text=좋음 lines=1
+70 3751 115 18	text=지난달, 스트레스: 좋음 lines=1
+70 3787 28 22	text=좋음 lines=1
+70 3811 155 18	text=지난달, 스트레스: 좋음, 행복함 lines=1
+16 3862 370 19	text=2026년 9월 lines=1
+70 3897 28 22	text=보통 lines=1
+70 3921 300 34	text=2개월 전, 스트레스: 좋음, 숙면, Früh raus, lange am Wasser gesessen lines=2
+70 3972 28 22	text=나쁨 lines=1
+70 3996 170 18	text=2개월 전, 스트레스: 좋음, Garten lines=1
+70 4032 59 22	text=아주 좋음 lines=1
+70 4056 169 18	text=2개월 전, 스트레스: 좋음, 잠 설침 lines=1
+70 4092 28 22	text=좋음 lines=1
+70 4116 125 18	text=2개월 전, 스트레스: 좋음 lines=1
+70 4152 28 22	text=보통 lines=1
+70 4176 166 18	text=2개월 전, 스트레스: 좋음, 행복함 lines=1
+70 4211 28 22	text=보통 lines=1
+70 4235 300 34	text=2개월 전, 스트레스: 좋음, 숙면, Früh raus, lange am Wasser gesessen lines=2
+70 4286 59 22	text=아주 좋음 lines=1
+70 4310 169 18	text=2개월 전, 스트레스: 좋음, 잠 설침 lines=1
+70 4346 28 22	text=좋음 lines=1
+70 4370 125 18	text=2개월 전, 스트레스: 좋음 lines=1
+70 4406 28 22	text=보통 lines=1
+70 4430 166 18	text=2개월 전, 스트레스: 좋음, 행복함 lines=1
+70 4465 28 22	text=나쁨 lines=1
+70 4489 300 34	text=2개월 전, 스트레스: 좋음, 숙면, Früh raus, lange am Wasser gesessen lines=2
+70 4540 28 22	text=나쁨 lines=1
+70 4564 170 18	text=2개월 전, 스트레스: 좋음, Garten lines=1
+70 4600 59 22	text=아주 좋음 lines=1
+70 4624 169 18	text=2개월 전, 스트레스: 좋음, 잠 설침 lines=1
+70 4660 28 22	text=좋음 lines=1
+70 4684 125 18	text=2개월 전, 스트레스: 좋음 lines=1
+70 4720 28 22	text=보통 lines=1
+70 4744 166 18	text=2개월 전, 스트레스: 좋음, 행복함 lines=1
+70 4780 59 22	text=아주 좋음 lines=1
+70 4804 170 18	text=2개월 전, 스트레스: 좋음, Garten lines=1
+70 4840 59 22	text=아주 좋음 lines=1
+70 4864 169 18	text=2개월 전, 스트레스: 좋음, 잠 설침 lines=1
+70 4900 28 22	text=좋음 lines=1
+70 4924 125 18	text=2개월 전, 스트레스: 좋음 lines=1
+70 4960 28 22	text=보통 lines=1
+70 4984 166 18	text=2개월 전, 스트레스: 좋음, 행복함 lines=1
+70 5019 28 22	text=나쁨 lines=1
+70 5043 300 34	text=2개월 전, 스트레스: 좋음, 숙면, Früh raus, lange am Wasser gesessen lines=2
+70 5094 59 22	text=아주 좋음 lines=1
+70 5118 170 18	text=2개월 전, 스트레스: 좋음, Garten lines=1
+70 5154 28 22	text=좋음 lines=1
+70 5178 169 18	text=2개월 전, 스트레스: 좋음, 잠 설침 lines=1
+70 5214 28 22	text=좋음 lines=1
+70 5238 125 18	text=2개월 전, 스트레스: 좋음 lines=1
+70 5273 28 22	text=나쁨 lines=1
+70 5297 300 34	text=2개월 전, 스트레스: 좋음, 숙면, Früh raus, lange am Wasser gesessen lines=2
+70 5348 59 22	text=아주 좋음 lines=1
+70 5372 170 18	text=2개월 전, 스트레스: 좋음, Garten lines=1
+70 5408 28 22	text=좋음 lines=1
+70 5432 169 18	text=2개월 전, 스트레스: 좋음, 잠 설침 lines=1
+70 5468 28 22	text=보통 lines=1
+70 5492 125 18	text=2개월 전, 스트레스: 좋음 lines=1
+70 5528 28 22	text=보통 lines=1
+70 5552 166 18	text=2개월 전, 스트레스: 좋음, 행복함 lines=1
+16 5603 370 19	text=2026년 8월 lines=1
+70 5637 28 22	text=나쁨 lines=1
+70 5661 300 34	text=3개월 전, 스트레스: 좋음, 숙면, Früh raus, lange am Wasser gesessen lines=2
+70 5712 59 22	text=아주 좋음 lines=1
+70 5736 171 18	text=3개월 전, 스트레스: 좋음, Garten lines=1
+70 5772 28 22	text=좋음 lines=1
+70 5796 170 18	text=3개월 전, 스트레스: 좋음, 잠 설침 lines=1
+70 5832 28 22	text=나쁨 lines=1
+70 5856 166 18	text=3개월 전, 스트레스: 좋음, 행복함 lines=1
+185 71 32 25	text=기록 lines=1

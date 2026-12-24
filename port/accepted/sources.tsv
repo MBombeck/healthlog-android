@@ -3,8 +3,7 @@
 32 186 338 87	role=other label=Steps: Apple Health, Withings, Manual
 32 285 338 62	role=other label=Sleep: WHOOP, Apple Health
 32 359 338 87	role=other label=Weight: Withings, Apple Health, Manual
-32 458 338 44	id=settings.sources.priority.edit role=button actionable=True
-32 458 338 44	role=staticText label=Edit order
+32 458 338 44	id=settings.sources.priority.edit role=button label=Edit order actionable=True
 142 74 119 20	role=staticText label=Source priority heading=True
 16 62 44 44	id=BackButton role=button label=Back actionable=True
 32 144 338 18	text=Source priority lines=1
@@ -28,36 +27,35 @@
 32 427 20 18	text=3. lines=1
 94 427 276 18	text=Manual lines=1
 70 471 69 18	text=Edit order lines=1
-32 467 0 0	text=Edit order
+32 467 69 18	text=Edit order lines=1
 142 74 119 20	text=Source priority lines=1
 # germanLargestFont
 32 144 204 32	role=staticText label=Quellen-Priorität heading=True
 32 201 338 147	role=other label=Schritte: Apple Health, Withings, Manuell
 32 359 338 105	role=other label=Schlaf: WHOOP, Apple Health
 32 476 338 147	role=other label=Gewicht: Withings, Apple Health, Manuell
-32 635 338 83	id=settings.sources.priority.edit role=button actionable=True
-32 635 338 83	role=staticText label=Reihenfolge bearbeiten
+32 635 338 83	id=settings.sources.priority.edit role=button label=Reihenfolge bearbeiten actionable=True
 135 74 132 20	role=staticText label=Quellen-Priorität heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 32 144 204 32	text=Quellen-Priorität lines=1
 32 201 93 32	text=Schritte lines=1
-32 237 25 32	text=1. lines=1
+32 237 24 32	text=1. lines=1
 119 237 251 32	text=Apple Health lines=1
-32 274 25 32	text=2. lines=1
+32 274 24 32	text=2. lines=1
 119 274 251 32	text=Withings lines=1
-32 313 25 32	text=3. lines=1
+32 313 24 32	text=3. lines=1
 119 313 251 32	text=Manuell lines=1
 32 359 76 32	text=Schlaf lines=1
-32 396 25 32	text=1. lines=1
+32 396 24 32	text=1. lines=1
 119 396 251 32	text=WHOOP lines=1
-32 432 25 32	text=2. lines=1
+32 432 24 32	text=2. lines=1
 119 432 251 32	text=Apple Health lines=1
 32 476 99 32	text=Gewicht lines=1
-32 513 25 32	text=1. lines=1
+32 513 24 32	text=1. lines=1
 119 513 251 32	text=Withings lines=1
-32 550 25 32	text=2. lines=1
+32 550 24 32	text=2. lines=1
 119 550 251 32	text=Apple Health lines=1
-32 589 25 32	text=3. lines=1
+32 589 24 32	text=3. lines=1
 119 589 251 32	text=Manuell lines=1
 32 686 276 32	text=Reihenfolge bearbeiten lines=1
 135 74 132 20	text=Quellen-Priorität lines=1
@@ -66,8 +64,7 @@
 32 186 338 87	role=other label=Schritte: Apple Health, Withings, Manuell
 32 285 338 62	role=other label=Schlaf: WHOOP, Apple Health
 32 359 338 87	role=other label=Gewicht: Withings, Apple Health, Manuell
-32 458 338 44	id=settings.sources.priority.edit role=button actionable=True
-32 458 338 44	role=staticText label=Reihenfolge bearbeiten
+32 458 338 44	id=settings.sources.priority.edit role=button label=Reihenfolge bearbeiten actionable=True
 135 74 132 20	role=staticText label=Quellen-Priorität heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 32 144 338 18	text=Quellen-Priorität lines=1
@@ -91,16 +88,15 @@
 32 427 20 18	text=3. lines=1
 94 427 276 18	text=Manuell lines=1
 70 471 164 18	text=Reihenfolge bearbeiten lines=1
-32 467 0 0	text=Reihenfolge bearbeiten
+32 467 164 18	text=Reihenfolge bearbeiten lines=1
 135 74 132 20	text=Quellen-Priorität lines=1
 # koreanLight
 32 144 338 22	role=staticText label=소스 우선순위 heading=True
 32 190 338 93	role=other label=걸음 수: Apple Health, Withings, 직접 입력
 32 295 338 66	role=other label=수면: WHOOP, Apple Health
 32 373 338 93	role=other label=체중: Withings, Apple Health, 직접 입력
-32 478 338 44	id=settings.sources.priority.edit role=button actionable=True
-32 478 338 44	role=staticText label=순서 편집
-152 72 98 25	role=staticText label=소스 우선순위 heading=True
+32 478 338 44	id=settings.sources.priority.edit role=button label=순서 편집 actionable=True
+152 71 98 25	role=staticText label=소스 우선순위 heading=True
 16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
 32 144 338 22	text=소스 우선순위 lines=1
 32 190 46 22	text=걸음 수 lines=1
@@ -123,5 +119,5 @@
 32 446 20 18	text=3. lines=1
 94 444 276 22	text=직접 입력 lines=1
 70 489 59 22	text=순서 편집 lines=1
-32 487 0 0	text=순서 편집
-152 72 98 25	text=소스 우선순위 lines=1
+32 487 59 22	text=순서 편집 lines=1
+152 71 98 25	text=소스 우선순위 lines=1

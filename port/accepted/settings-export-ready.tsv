@@ -1,0 +1,238 @@
+# englishDark
+32 136 338 44	id=settings.export.shareWithDoctorRow role=button label=Share with your doctor, PDF, FHIR, link or ZIP actionable=True
+32 220 338 18	role=staticText label=Full backup (JSON / CSV) heading=True
+32 262 338 32	role=other label=Format
+32 262 169 32	role=button label=JSON actionable=True selected=True
+201 262 169 32	role=button label=CSV actionable=True
+32 306 338 48	id=export.create.button role=button label=Create export actionable=True
+32 366 338 48	id=settings.export.full.share role=button label=Share file actionable=True
+32 462 338 18	role=staticText label=Encrypted backup heading=True
+32 492 328 18	role=staticText label=A passphrase-protected archive of all your data.
+44 547 314 20	id=export.encrypted.passphrase role=secureTextField label=Passphrase actionable=True
+44 603 314 20	id=export.encrypted.confirm role=secureTextField label=Confirm passphrase actionable=True
+32 647 338 48	id=export.encrypted.button role=button label=Create encrypted backup actionable=True
+32 711 338 30	role=staticText label=The passphrase is never stored. Without it the archive cannot be recovered.
+32 782 338 44	id=settings.export.importRow role=button label=Import data, Bring measurements in from a CSV file. actionable=True
+32 866 338 18	role=staticText label=Measurements (CSV) heading=True
+32 908 338 44	id=settings.export.csv.measurements role=button label=Download CSV actionable=True
+32 1000 338 18	role=staticText label=Mood (CSV) heading=True
+32 1042 338 44	id=settings.export.csv.mood role=button label=Download CSV actionable=True
+32 1134 338 18	role=staticText label=Medications (CSV) heading=True
+32 1177 338 44	id=settings.export.csv.medications role=button label=Download CSV actionable=True
+175 74 53 20	role=staticText label=Export heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+32 141 160 18	text=Share with your doctor lines=1
+32 161 120 14	text=PDF, FHIR, link or ZIP lines=1
+32 220 338 18	text=Full backup (JSON / CSV) lines=1
+99 271 35 15	text=JSON lines=1
+272 271 27 15	text=CSV lines=1
+32 262 45 20	text=JSON lines=1
+161 320 108 20	text=Create export lines=1
+133 319 108 20	text=Create export lines=1
+133 319 107 20	text=Create export lines=1
+133 319 107 20	text=Create export lines=1
+177 380 75 20	text=Share file lines=1
+150 379 75 20	text=Share file lines=1
+150 379 74 20	text=Share file lines=1
+150 379 74 20	text=Share file lines=1
+32 462 338 18	text=Encrypted backup lines=1
+32 492 328 18	text=A passphrase-protected archive of all your data. lines=1
+44 547 314 20	lines=1
+44 547 314 20	text=Passphrase lines=1
+44 603 314 20	lines=1
+44 603 314 20	text=Confirm passphrase lines=1
+113 661 201 20	text=Create encrypted backup lines=1
+88 661 201 20	text=Create encrypted backup lines=1
+88 661 198 20	text=Create encrypted backup lines=1
+88 661 198 20	text=Create encrypted backup lines=1
+32 711 338 30	text=The passphrase is never stored. Without it the archive cannot be recovered. lines=2
+32 787 81 18	text=Import data lines=1
+32 807 222 14	text=Bring measurements in from a CSV file. lines=1
+32 866 338 18	text=Measurements (CSV) lines=1
+32 921 105 18	text=Download CSV lines=1
+32 1000 338 18	text=Mood (CSV) lines=1
+32 1055 105 18	text=Download CSV lines=1
+32 1134 338 18	text=Medications (CSV) lines=1
+32 1190 105 18	text=Download CSV lines=1
+175 74 53 20	text=Export lines=1
+# germanLargestFont
+32 136 338 63	id=settings.export.shareWithDoctorRow role=button label=Mit deinem Arzt teilen, PDF, FHIR, Link oder ZIP actionable=True
+32 239 320 32	role=staticText label=Voll-Backup (JSON / CSV) heading=True
+32 296 338 32	role=other label=Format
+32 296 169 32	role=button label=JSON actionable=True selected=True
+201 296 169 32	role=button label=CSV actionable=True
+32 340 338 48	id=export.create.button role=button label=Export erstellen actionable=True
+32 400 338 48	id=settings.export.full.share role=button label=Datei teilen actionable=True
+32 496 292 32	role=staticText label=Verschlüsseltes Backup heading=True
+32 540 338 68	role=staticText label=Ein passwortgeschütztes Archiv all deiner Daten.
+44 645 314 35	id=export.encrypted.passphrase role=secureTextField label=Passwort actionable=True
+44 715 314 35	id=export.encrypted.confirm role=secureTextField label=Passwort bestätigen actionable=True
+32 774 338 77	id=export.encrypted.button role=button label=Verschlüsseltes Backup erstellen actionable=True
+32 867 338 125	role=staticText label=Das Passwort wird nirgends gespeichert. Ohne es lässt sich das Archiv nicht wiederherstellen.
+32 1032 338 95	id=settings.export.importRow role=button label=Daten importieren, Messwerte aus einer CSV-Datei einspielen. actionable=True
+32 1167 214 32	role=staticText label=Messwerte (CSV) heading=True
+32 1224 338 44	id=settings.export.csv.measurements role=button label=CSV herunterladen actionable=True
+32 1316 205 32	role=staticText label=Stimmung (CSV) heading=True
+32 1372 338 44	id=settings.export.csv.mood role=button label=CSV herunterladen actionable=True
+32 1464 246 32	role=staticText label=Medikamente (CSV) heading=True
+32 1521 338 44	id=settings.export.csv.medications role=button label=CSV herunterladen actionable=True
+175 74 53 20	role=staticText label=Export heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+32 136 261 32	text=Mit deinem Arzt teilen lines=1
+32 170 252 29	text=PDF, FHIR, Link oder ZIP lines=1
+32 239 320 32	text=Voll-Backup (JSON / CSV) lines=1
+100 304 34 15	text=JSON lines=1
+273 304 26 15	text=CSV lines=1
+32 296 74 35	text=JSON lines=1
+118 347 207 35	text=Export erstellen lines=1
+77 345 207 35	text=Export erstellen lines=1
+77 345 208 35	text=Export erstellen
+77 345 0 0	text=a a
+77 345 0 0	text=aa
+77 345 87 35	text=Export lines=1
+77 345 113 35	text=erstellen lines=1
+148 406 147 35	text=Datei teilen lines=1
+107 404 147 35	text=Datei teilen lines=1
+107 404 148 35	text=Datei teilen
+107 404 0 0	text=a a
+107 404 0 0	text=aa
+107 404 68 35	text=Datei lines=1
+107 404 72 35	text=teilen lines=1
+32 496 292 32	text=Verschlüsseltes Backup lines=1
+32 540 338 68	text=Ein passwortgeschütztes Archiv all deiner Daten. lines=2
+44 645 314 35	lines=1
+44 645 314 35	text=Passwort lines=1
+44 715 314 35	lines=1
+44 715 314 35	text=Passwort bestätigen lines=1
+48 778 306 69	text=Verschlüsseltes Backup erstellen
+98 778 207 35	text=Verschlüsseltes lines=1
+92 813 99 35	text=Backup lines=1
+197 813 113 35	text=erstellen lines=1
+48 778 0 0	text=a a
+48 778 0 0	text=aa
+48 774 270 35	text=Verschlüsseltes Backup erstellen lines=1
+48 774 306 35	text=Verschlüsseltes Backup erstellen lines=1
+32 867 338 125	text=Das Passwort wird nirgends gespeichert. Ohne es lässt sich das Archiv nicht wiederherstellen. lines=4
+32 1032 215 32	text=Daten importieren lines=1
+32 1066 307 61	text=Messwerte aus einer CSV-Datei einspielen. lines=2
+32 1167 214 32	text=Messwerte (CSV) lines=1
+32 1230 227 32	text=CSV herunterladen lines=1
+32 1316 205 32	text=Stimmung (CSV) lines=1
+32 1378 227 32	text=CSV herunterladen lines=1
+32 1464 246 32	text=Medikamente (CSV) lines=1
+32 1527 227 32	text=CSV herunterladen lines=1
+175 74 53 20	text=Export lines=1
+# germanLight
+32 136 338 44	id=settings.export.shareWithDoctorRow role=button label=Mit deinem Arzt teilen, PDF, FHIR, Link oder ZIP actionable=True
+32 220 338 18	role=staticText label=Voll-Backup (JSON / CSV) heading=True
+32 262 338 32	role=other label=Format
+32 262 169 32	role=button label=JSON actionable=True selected=True
+201 262 169 32	role=button label=CSV actionable=True
+32 306 338 48	id=export.create.button role=button label=Export erstellen actionable=True
+32 366 338 48	id=settings.export.full.share role=button label=Datei teilen actionable=True
+32 462 338 18	role=staticText label=Verschlüsseltes Backup heading=True
+32 492 333 18	role=staticText label=Ein passwortgeschütztes Archiv all deiner Daten.
+44 547 314 20	id=export.encrypted.passphrase role=secureTextField label=Passwort actionable=True
+44 603 314 20	id=export.encrypted.confirm role=secureTextField label=Passwort bestätigen actionable=True
+32 647 338 48	id=export.encrypted.button role=button label=Verschlüsseltes Backup erstellen actionable=True
+32 711 338 30	role=staticText label=Das Passwort wird nirgends gespeichert. Ohne es lässt sich das Archiv nicht wiederherstellen.
+32 782 338 44	id=settings.export.importRow role=button label=Daten importieren, Messwerte aus einer CSV-Datei einspielen. actionable=True
+32 866 338 18	role=staticText label=Messwerte (CSV) heading=True
+32 908 338 44	id=settings.export.csv.measurements role=button label=CSV herunterladen actionable=True
+32 1000 338 18	role=staticText label=Stimmung (CSV) heading=True
+32 1042 338 44	id=settings.export.csv.mood role=button label=CSV herunterladen actionable=True
+32 1134 338 18	role=staticText label=Medikamente (CSV) heading=True
+32 1177 338 44	id=settings.export.csv.medications role=button label=CSV herunterladen actionable=True
+175 74 53 20	role=staticText label=Export heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+32 141 155 18	text=Mit deinem Arzt teilen lines=1
+32 161 138 14	text=PDF, FHIR, Link oder ZIP lines=1
+32 220 338 18	text=Voll-Backup (JSON / CSV) lines=1
+99 271 35 15	text=JSON lines=1
+272 271 27 15	text=CSV lines=1
+32 262 45 20	text=JSON lines=1
+152 320 125 20	text=Export erstellen lines=1
+125 319 125 20	text=Export erstellen lines=1
+125 319 123 20	text=Export erstellen lines=1
+125 319 123 20	text=Export erstellen lines=1
+171 380 88 20	text=Datei teilen lines=1
+143 379 88 20	text=Datei teilen lines=1
+143 379 88 20	text=Datei teilen lines=1
+143 379 88 20	text=Datei teilen lines=1
+32 462 338 18	text=Verschlüsseltes Backup lines=1
+32 492 333 18	text=Ein passwortgeschütztes Archiv all deiner Daten. lines=1
+44 547 314 20	lines=1
+44 547 314 20	text=Passwort lines=1
+44 603 314 20	lines=1
+44 603 314 20	text=Passwort bestätigen lines=1
+82 661 263 20	text=Verschlüsseltes Backup erstellen lines=1
+58 661 263 20	text=Verschlüsseltes Backup erstellen lines=1
+58 661 260 20	text=Verschlüsseltes Backup erstellen lines=1
+58 661 260 20	text=Verschlüsseltes Backup erstellen lines=1
+32 711 338 30	text=Das Passwort wird nirgends gespeichert. Ohne es lässt sich das Archiv nicht wiederherstellen. lines=2
+32 787 127 18	text=Daten importieren lines=1
+32 807 242 14	text=Messwerte aus einer CSV-Datei einspielen. lines=1
+32 866 338 18	text=Messwerte (CSV) lines=1
+32 921 134 18	text=CSV herunterladen lines=1
+32 1000 338 18	text=Stimmung (CSV) lines=1
+32 1055 134 18	text=CSV herunterladen lines=1
+32 1134 338 18	text=Medikamente (CSV) lines=1
+32 1190 134 18	text=CSV herunterladen lines=1
+175 74 53 20	text=Export lines=1
+# koreanLight
+32 136 338 44	id=settings.export.shareWithDoctorRow role=button label=의사와 공유, PDF, FHIR, 링크 또는 ZIP actionable=True
+32 220 338 22	role=staticText label=전체 백업 (JSON / CSV) heading=True
+32 266 338 32	role=other label=형식
+32 266 169 32	role=button label=JSON actionable=True selected=True
+201 266 169 32	role=button label=CSV actionable=True
+32 310 338 48	id=export.create.button role=button label=내보내기 만들기 actionable=True
+32 370 338 48	id=settings.export.full.share role=button label=파일 공유 actionable=True
+32 466 338 22	role=staticText label=암호화 백업 heading=True
+32 500 293 22	role=staticText label=모든 데이터를 암호문구로 보호한 아카이브예요.
+44 559 314 25	id=export.encrypted.passphrase role=secureTextField label=암호문구 actionable=True
+44 620 314 25	id=export.encrypted.confirm role=secureTextField label=암호문구 확인 actionable=True
+32 669 338 48	id=export.encrypted.button role=button label=암호화 백업 만들기 actionable=True
+32 733 338 34	role=staticText label=암호문구는 저장되지 않아요. 암호문구가 없으면 아카이브를 복구할 수 없어요.
+32 807 338 44	id=settings.export.importRow role=button label=데이터 가져오기, CSV 파일에서 측정값을 가져와요. actionable=True
+32 891 338 22	role=staticText label=측정값 (CSV) heading=True
+32 937 338 44	id=settings.export.csv.measurements role=button label=CSV 다운로드 actionable=True
+32 1029 338 22	role=staticText label=기분 (CSV) heading=True
+32 1075 338 44	id=settings.export.csv.mood role=button label=CSV 다운로드 actionable=True
+32 1167 338 22	role=staticText label=약 (CSV) heading=True
+32 1214 338 44	id=settings.export.csv.medications role=button label=CSV 다운로드 actionable=True
+169 71 63 25	role=staticText label=내보내기 heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+32 137 73 22	text=의사와 공유 lines=1
+32 161 133 18	text=PDF, FHIR, 링크 또는 ZIP lines=1
+32 220 338 22	text=전체 백업 (JSON / CSV) lines=1
+99 275 35 15	text=JSON lines=1
+272 275 27 15	text=CSV lines=1
+32 266 45 20	text=JSON lines=1
+158 322 114 25	text=내보내기 만들기 lines=1
+130 322 114 25	text=내보내기 만들기 lines=1
+130 322 112 25	text=내보내기 만들기 lines=1
+130 322 112 25	text=내보내기 만들기 lines=1
+181 382 67 25	text=파일 공유 lines=1
+154 382 67 25	text=파일 공유 lines=1
+154 382 66 25	text=파일 공유 lines=1
+154 382 66 25	text=파일 공유 lines=1
+32 466 338 22	text=암호화 백업 lines=1
+32 500 293 22	text=모든 데이터를 암호문구로 보호한 아카이브예요. lines=1
+44 559 314 25	lines=1
+44 559 314 25	text=암호문구 lines=1
+44 620 314 25	lines=1
+44 620 314 25	text=암호문구 확인 lines=1
+146 680 134 25	text=암호화 백업 만들기 lines=1
+122 680 134 25	text=암호화 백업 만들기 lines=1
+122 680 131 25	text=암호화 백업 만들기 lines=1
+122 680 131 25	text=암호화 백업 만들기 lines=1
+32 733 338 34	text=암호문구는 저장되지 않아요. 암호문구가 없으면 아카이브를 복구할 수 없어요. lines=2
+32 808 101 22	text=데이터 가져오기 lines=1
+32 832 172 18	text=CSV 파일에서 측정값을 가져와요. lines=1
+32 891 338 22	text=측정값 (CSV) lines=1
+32 948 90 22	text=CSV 다운로드 lines=1
+32 1029 338 22	text=기분 (CSV) lines=1
+32 1086 90 22	text=CSV 다운로드 lines=1
+32 1167 338 22	text=약 (CSV) lines=1
+32 1225 90 22	text=CSV 다운로드 lines=1
+169 71 63 25	text=내보내기 lines=1

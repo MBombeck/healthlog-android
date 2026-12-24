@@ -48,7 +48,7 @@
 32 504 85 32	role=staticText label=Wie oft
 133 503 237 35	role=button label=Wie oft value=Flexibel: eine feste Anzahl Tage nach jeder Einnahme actionable=True
 32 564 147 32	role=staticText label=Intervall
-187 564 81 32	role=staticText label=7 Tage
+187 564 80 32	role=staticText label=7 Tage
 276 564 47 32	role=button label=Verringern actionable=True
 323 564 47 32	role=button label=Erhöhen actionable=True
 32 618 338 61	role=staticText label=Nächste Dosis etwa 7 Tage nach deiner letzten Einnahme.
@@ -70,7 +70,7 @@
 32 504 85 32	text=Wie oft lines=1
 133 503 209 35	text=Flexibel: eine feste Anzahl Tage nach jeder Einnahme lines=1
 32 564 147 32	text=Intervall lines=1
-187 564 81 32	text=7 Tage lines=1
+187 564 80 32	text=7 Tage lines=1
 32 618 338 61	text=Nächste Dosis etwa 7 Tage nach deiner letzten Einnahme. lines=2
 16 711 370 30	text=Erinnerungszeiten lines=1
 44 761 76 35	text=08:00 lines=1
@@ -88,8 +88,8 @@
 16 395 370 15	role=staticText label=Zeitplan heading=True
 32 440 51 18	role=staticText label=Wie oft
 99 438 271 20	role=button label=Wie oft value=Flexibel: eine feste Anzahl Tage nach jeder Einnahme actionable=True
-32 500 180 18	role=staticText label=Intervall
-220 500 47 18	role=staticText label=7 Tage
+32 500 181 18	role=staticText label=Intervall
+221 500 47 18	role=staticText label=7 Tage
 276 493 47 32	role=button label=Verringern actionable=True
 323 493 47 32	role=button label=Erhöhen actionable=True
 32 561 327 14	role=staticText label=Nächste Dosis etwa 7 Tage nach deiner letzten Einnahme.
@@ -110,8 +110,8 @@
 16 395 370 15	text=Zeitplan lines=1
 32 440 51 18	text=Wie oft lines=1
 99 438 255 20	text=Flexibel: eine feste Anzahl Tage nach jeder Einnahme lines=1
-32 500 180 18	text=Intervall lines=1
-220 500 47 18	text=7 Tage lines=1
+32 500 181 18	text=Intervall lines=1
+221 500 47 18	text=7 Tage lines=1
 32 561 327 14	text=Nächste Dosis etwa 7 Tage nach deiner letzten Einnahme. lines=1
 16 623 370 15	text=Erinnerungszeiten lines=1
 44 666 46 20	text=08:00 lines=1
@@ -141,7 +141,7 @@
 217 780 153 34	role=button label=2026년 11월 30일 actionable=True
 32 843 338 28	role=switch label=종료일 없음 value=1 actionable=True
 16 903 370 44	id=med.add.advanced role=button label=고급 value=접힘 actionable=True
-175 88 51 25	role=staticText label=약 추가 heading=True
+175 87 51 25	role=staticText label=약 추가 heading=True
 16 78 44 44	id=hl.sheet.close role=button label=취소 actionable=True
 342 78 44 44	id=hl.sheet.confirm role=button label=추가 actionable=True
 32 174 338 20	text=Ozempic lines=1
@@ -161,4 +161,4 @@
 229 784 129 25	text=2026년 11월 30일 lines=1
 32 846 73 22	text=종료일 없음 lines=1
 178 914 28 22	text=고급 lines=1
-175 88 51 25	text=약 추가 lines=1
+175 87 51 25	text=약 추가 lines=1

@@ -4,7 +4,7 @@
 32 272 338 44	id=more.row.sign_out role=button label=Sign out, Your data on the server is preserved actionable=True
 32 332 338 44	id=settings.account.resetDataRow role=button label=Reset health data, Your account and sign-in stay actionable=True
 32 392 338 44	id=more.row.delete_account role=button label=Delete account, Removes your account and all data actionable=True
-168 74 67 20	role=staticText label=Account heading=True
+167 74 67 20	role=staticText label=Account heading=True
 16 62 44 44	id=BackButton role=button label=Back actionable=True
 70 141 46 18	text=Profile lines=1
 70 161 256 14	text=Display name, date of birth, height, time zone lines=1
@@ -16,33 +16,33 @@
 70 357 170 14	text=Your account and sign-in stay lines=1
 70 397 106 18	text=Delete account lines=1
 70 417 198 14	text=Removes your account and all data lines=1
-168 74 67 20	text=Account lines=1
+167 74 67 20	text=Account lines=1
 # germanLargestFont
-32 136 338 178	id=settings.account.profileRow role=button label=Profil, Anzeigename, Geburtsdatum, Größe, Zeitzone actionable=True
-32 330 338 146	id=settings.account.securityRow role=button label=Sicherheit, Passwort, Passkeys, Zwei-Faktor-Schutz actionable=True
-32 507 338 146	id=more.row.sign_out role=button label=Abmelden, Daten auf dem Server bleiben erhalten actionable=True
-32 669 338 182	id=settings.account.resetDataRow role=button label=Gesundheitsdaten zurücksetzen, Konto und Anmeldung bleiben actionable=True
-32 867 338 146	id=more.row.delete_account role=button label=Konto löschen, Entfernt dein Konto und alle Daten actionable=True
-178 74 47 20	role=staticText label=Konto heading=True
+32 136 338 146	id=settings.account.profileRow role=button label=Profil, Anzeigename, Geburtsdatum, Größe, Zeitzone actionable=True
+32 298 338 146	id=settings.account.securityRow role=button label=Sicherheit, Passwort, Passkeys, Zwei-Faktor-Schutz actionable=True
+32 475 338 146	id=more.row.sign_out role=button label=Abmelden, Daten auf dem Server bleiben erhalten actionable=True
+32 637 338 150	id=settings.account.resetDataRow role=button label=Gesundheitsdaten zurücksetzen, Konto und Anmeldung bleiben actionable=True
+32 803 338 146	id=more.row.delete_account role=button label=Konto löschen, Entfernt dein Konto und alle Daten actionable=True
+177 74 47 20	role=staticText label=Konto heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 32 187 62 32	text=Profil lines=1
-32 221 301 93	text=Anzeigename, Geburtsdatum, Größe, Zeitzone lines=3
-32 380 121 32	text=Sicherheit lines=1
-32 415 301 61	text=Passwort, Passkeys, Zwei-Faktor-Schutz lines=2
-32 558 122 32	text=Abmelden lines=1
-32 592 338 61	text=Daten auf dem Server bleiben erhalten lines=2
-32 720 301 68	text=Gesundheitsdaten zurücksetzen lines=2
-32 790 301 61	text=Konto und Anmeldung bleiben lines=2
-32 917 171 32	text=Konto löschen lines=1
-32 952 301 61	text=Entfernt dein Konto und alle Daten lines=2
-178 74 47 20	text=Konto lines=1
+32 221 307 61	text=Anzeigename, Geburtsdatum, Größe, Zeitzone lines=2
+32 348 121 32	text=Sicherheit lines=1
+32 383 307 61	text=Passwort, Passkeys, Zwei-Faktor-Schutz lines=2
+32 526 122 32	text=Abmelden lines=1
+32 560 338 61	text=Daten auf dem Server bleiben erhalten lines=2
+32 688 338 68	text=Gesundheitsdaten zurücksetzen lines=2
+32 758 312 29	text=Konto und Anmeldung bleiben lines=1
+32 853 171 32	text=Konto löschen lines=1
+32 888 338 61	text=Entfernt dein Konto und alle Daten lines=2
+177 74 47 20	text=Konto lines=1
 # germanLight
 32 136 338 44	id=settings.account.profileRow role=button label=Profil, Anzeigename, Geburtsdatum, Größe, Zeitzone actionable=True
 32 196 338 44	id=settings.account.securityRow role=button label=Sicherheit, Passwort, Passkeys, Zwei-Faktor-Schutz actionable=True
 32 272 338 44	id=more.row.sign_out role=button label=Abmelden, Daten auf dem Server bleiben erhalten actionable=True
 32 332 338 44	id=settings.account.resetDataRow role=button label=Gesundheitsdaten zurücksetzen, Konto und Anmeldung bleiben actionable=True
 32 392 338 44	id=more.row.delete_account role=button label=Konto löschen, Entfernt dein Konto und alle Daten actionable=True
-178 74 47 20	role=staticText label=Konto heading=True
+177 74 47 20	role=staticText label=Konto heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 70 141 37 18	text=Profil lines=1
 70 161 260 14	text=Anzeigename, Geburtsdatum, Größe, Zeitzone lines=1
@@ -54,14 +54,14 @@
 70 357 170 14	text=Konto und Anmeldung bleiben lines=1
 70 397 100 18	text=Konto löschen lines=1
 70 417 193 14	text=Entfernt dein Konto und alle Daten lines=1
-178 74 47 20	text=Konto lines=1
+177 74 47 20	text=Konto lines=1
 # koreanLight
 32 136 338 44	id=settings.account.profileRow role=button label=프로필, 표시 이름, 생년월일, 키, 시간대 actionable=True
 32 196 338 44	id=settings.account.securityRow role=button label=보안, 비밀번호, 패스키, 2단계 인증 actionable=True
 32 272 338 44	id=more.row.sign_out role=button label=로그아웃, 서버에 있는 데이터는 그대로 유지돼요 actionable=True
 32 332 338 44	id=settings.account.resetDataRow role=button label=건강 데이터 초기화, 계정과 로그인은 유지돼요 actionable=True
 32 392 338 44	id=more.row.delete_account role=button label=계정 삭제, 계정과 모든 데이터를 삭제해요 actionable=True
-185 72 32 25	role=staticText label=계정 heading=True
+185 71 32 25	role=staticText label=계정 heading=True
 16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
 70 137 42 22	text=프로필 lines=1
 70 161 159 18	text=표시 이름, 생년월일, 키, 시간대 lines=1
@@ -73,4 +73,4 @@
 70 357 130 18	text=계정과 로그인은 유지돼요 lines=1
 70 393 59 22	text=계정 삭제 lines=1
 70 417 156 18	text=계정과 모든 데이터를 삭제해요 lines=1
-185 72 32 25	text=계정 lines=1
+185 71 32 25	text=계정 lines=1

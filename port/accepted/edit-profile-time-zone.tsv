@@ -1,0 +1,550 @@
+# englishDark
+16 -506 370 15	role=staticText label=Photo heading=True
+108 -448 74 18	id=editProfile.avatarPicker role=button label=Add photo actionable=True
+32 -387 338 33	role=staticText label=Your photo is stored on your own HealthLog server and never shared with a third party.
+16 -329 370 15	role=staticText label=Identity heading=True
+32 -285 95 18	role=staticText label=Display name
+135 -286 235 20	id=editProfile.displayName role=textField label=Display name value=Robin Example actionable=True
+16 -222 370 15	role=staticText label=Body data heading=True
+32 -183 338 28	id=editProfile.hasDateOfBirth role=switch label=Set date of birth value=1 actionable=True
+32 -126 338 34	id=editProfile.dateOfBirth role=other
+32 -118 88 18	role=staticText label=Date of birth
+248 -126 122 34	role=button label=May 17, 1984 actionable=True
+32 -71 338 44	id=editProfile.gender role=other
+32 -58 52 18	role=staticText label=Gender
+310 -59 60 20	role=button label=Gender value=Other actionable=True
+32 2 83 18	role=staticText label=Height (cm)
+123 1 247 20	id=editProfile.heightCm role=textField label=Height (cm) value=178 actionable=True
+32 49 338 33	role=staticText label=Used for age-based reference ranges, such as pulse zones.
+16 107 370 15	role=staticText label=Patient identity heading=True
+32 151 68 18	role=staticText label=Full name
+108 150 262 20	id=editProfile.fullName role=textField label=Full name value=Robin Example actionable=True
+32 211 99 18	role=staticText label=Health insurer
+139 210 231 20	id=editProfile.insurerName role=textField label=Health insurer value=Example Health actionable=True
+32 271 128 18	role=staticText label=Insurance number
+168 270 202 20	id=editProfile.insuranceNumber role=textField label=Insurance number value=A123456780 actionable=True
+32 318 338 33	role=staticText label=Printed on the doctor report and included in the FHIR data.
+16 375 370 15	role=staticText label=Units heading=True
+32 413 338 32	id=settings.units.systemPicker role=other
+32 413 338 32	role=other label=Unit system
+32 413 169 32	role=button label=Metric actionable=True selected=True
+201 413 169 32	role=button label=Imperial actionable=True
+32 467 338 44	id=settings.units.weightPicker role=other
+32 480 50 18	role=staticText label=Weight
+335 479 35 20	role=button label=Weight value=kg actionable=True
+32 527 338 44	id=settings.units.bloodPressurePicker role=other
+32 540 106 18	role=staticText label=Blood pressure
+303 539 67 20	role=button label=Blood pressure value=mmHg actionable=True
+32 587 338 44	id=settings.units.glucosePicker role=other
+32 600 100 18	role=staticText label=Blood glucose
+304 599 66 20	role=button label=Blood glucose value=mg/dL actionable=True
+16 663 370 15	role=staticText label=Date and time heading=True
+32 694 338 44	id=editProfile.timeFormatPicker role=other
+32 707 86 18	role=staticText label=Time format
+276 706 94 20	role=button label=Time format value=Automatic actionable=True
+32 754 338 44	id=editProfile.dateFormatPicker role=other
+32 767 83 18	role=staticText label=Date format
+276 766 94 20	role=button label=Date format value=Automatic actionable=True
+32 830 338 44	id=editProfile.timeZoneRow role=button label=Time zone, Berlin actionable=True
+32 890 338 33	role=staticText label=Reminders, day boundaries and reports follow this time zone.
+158 90 86 20	role=staticText label=Edit profile heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Close actionable=True
+0 62 402 812	id=editProfile.timeZonePicker role=other
+56 156 318 20	role=textField label=Search places actionable=True
+32 212 338 44	id=editProfile.timeZonePicker.row role=button label=Abidjan, Greenwich Mean Time actionable=True
+32 272 338 44	id=editProfile.timeZonePicker.row role=button label=Accra, Greenwich Mean Time actionable=True
+32 332 338 44	id=editProfile.timeZonePicker.row role=button label=Addis Ababa, East Africa Time actionable=True
+32 392 338 44	id=editProfile.timeZonePicker.row role=button label=Algiers, Central European Standard Time actionable=True
+32 452 338 44	id=editProfile.timeZonePicker.row role=button label=Asmara, East Africa Time actionable=True
+32 512 338 44	id=editProfile.timeZonePicker.row role=button label=Asmera, East Africa Time actionable=True
+32 572 338 44	id=editProfile.timeZonePicker.row role=button label=Bamako, Greenwich Mean Time actionable=True
+32 632 338 44	id=editProfile.timeZonePicker.row role=button label=Bangui, West Africa Standard Time actionable=True
+32 692 338 44	id=editProfile.timeZonePicker.row role=button label=Banjul, Greenwich Mean Time actionable=True
+32 752 338 44	id=editProfile.timeZonePicker.row role=button label=Bissau, Greenwich Mean Time actionable=True
+32 812 338 44	id=editProfile.timeZonePicker.row role=button label=Blantyre, Central Africa Time actionable=True
+32 872 338 44	id=editProfile.timeZonePicker.row role=button label=Brazzaville, West Africa Standard Time actionable=True
+160 90 83 20	role=staticText label=Time zone heading=True
+16 78 44 44	id=BackButton role=button label=Back actionable=True
+16 -506 370 15	text=Photo lines=1
+47 -455 35 32	text=RE lines=1
+108 -448 74 18	text=Add photo lines=1
+32 -387 338 33	text=Your photo is stored on your own HealthLog server and never shared with a third party. lines=2
+16 -329 370 15	text=Identity lines=1
+32 -285 95 18	text=Display name lines=1
+135 -286 235 20	text=Robin Example lines=1
+16 -222 370 15	text=Body data lines=1
+32 -178 114 18	text=Set date of birth lines=1
+32 -118 88 18	text=Date of birth lines=1
+260 -119 98 20	text=May 17, 1984 lines=1
+32 -58 52 18	text=Gender lines=1
+310 -59 43 20	text=Other lines=1
+32 2 83 18	text=Height (cm) lines=1
+123 1 247 20	text=178 lines=1
+32 49 338 33	text=Used for age-based reference ranges, such as pulse zones. lines=2
+16 107 370 15	text=Patient identity lines=1
+32 151 68 18	text=Full name lines=1
+108 150 262 20	text=Robin Example lines=1
+32 211 99 18	text=Health insurer lines=1
+139 210 231 20	text=Example Health lines=1
+32 271 128 18	text=Insurance number lines=1
+168 270 202 20	text=A123456780 lines=1
+32 318 338 33	text=Printed on the doctor report and included in the FHIR data. lines=2
+16 375 370 15	text=Units lines=1
+97 421 40 15	text=Metric lines=1
+261 421 49 15	text=Imperial lines=1
+32 413 49 20	text=Metric lines=1
+32 480 50 18	text=Weight lines=1
+335 479 19 20	text=kg lines=1
+32 540 106 18	text=Blood pressure lines=1
+303 539 51 20	text=mmHg lines=1
+32 600 100 18	text=Blood glucose lines=1
+304 599 49 20	text=mg/dL lines=1
+16 663 370 15	text=Date and time lines=1
+32 707 86 18	text=Time format lines=1
+276 706 77 20	text=Automatic lines=1
+32 767 83 18	text=Date format lines=1
+276 766 77 20	text=Automatic lines=1
+32 843 73 18	text=Time zone lines=1
+305 843 42 18	text=Berlin lines=1
+32 843 73 18	text=Time zone lines=1
+32 843 42 18	text=Berlin lines=1
+32 890 338 33	text=Reminders, day boundaries and reports follow this time zone. lines=2
+158 90 86 20	text=Edit profile lines=1
+56 156 318 20	lines=1
+56 156 318 20	text=Search places lines=1
+32 217 54 18	text=Abidjan lines=1
+32 237 127 14	text=Greenwich Mean Time lines=1
+32 277 42 18	text=Accra lines=1
+32 297 127 14	text=Greenwich Mean Time lines=1
+32 337 90 18	text=Addis Ababa lines=1
+32 357 93 14	text=East Africa Time lines=1
+32 397 50 18	text=Algiers lines=1
+32 417 184 14	text=Central European Standard Time lines=1
+32 457 54 18	text=Asmara lines=1
+32 477 93 14	text=East Africa Time lines=1
+32 517 54 18	text=Asmera lines=1
+32 537 93 14	text=East Africa Time lines=1
+32 577 56 18	text=Bamako lines=1
+32 597 127 14	text=Greenwich Mean Time lines=1
+32 637 49 18	text=Bangui lines=1
+32 657 151 14	text=West Africa Standard Time lines=1
+32 697 43 18	text=Banjul lines=1
+32 717 127 14	text=Greenwich Mean Time lines=1
+32 757 46 18	text=Bissau lines=1
+32 777 127 14	text=Greenwich Mean Time lines=1
+32 817 59 18	text=Blantyre lines=1
+32 837 110 14	text=Central Africa Time lines=1
+32 877 77 18	text=Brazzaville lines=1
+32 897 151 14	text=West Africa Standard Time lines=1
+160 90 83 20	text=Time zone lines=1
+# germanLargestFont
+16 -1241 370 30	role=staticText label=Foto heading=True
+108 -1175 199 32	id=editProfile.avatarPicker role=button label=Foto hinzufügen actionable=True
+32 -1107 338 134	role=staticText label=Dein Foto wird auf deinem eigenen HealthLog-Server gespeichert und niemals an Dritte weitergegeben.
+16 -950 370 30	role=staticText label=Identität heading=True
+32 -904 164 32	role=staticText label=Anzeigename
+32 -868 338 35	id=editProfile.displayName role=textField label=Anzeigename value=Robin Example actionable=True
+16 -801 370 30	role=staticText label=Körperdaten heading=True
+32 -755 338 68	id=editProfile.hasDateOfBirth role=switch label=Geburtsdatum angeben value=1 actionable=True
+32 -671 338 79	id=editProfile.dateOfBirth role=other
+32 -671 173 32	role=staticText label=Geburtsdatum
+32 -635 173 43	role=button label=17. Mai 1984 actionable=True
+32 -576 338 69	id=editProfile.gender role=other
+32 -576 136 32	role=staticText label=Geschlecht
+32 -540 106 32	role=button label=Geschlecht value=Divers actionable=True
+32 -491 135 32	role=staticText label=Größe (cm)
+32 -455 338 35	id=editProfile.heightCm role=textField label=Größe (cm) value=178 actionable=True
+32 -404 338 99	role=staticText label=Wird für altersbezogene Referenzbereiche genutzt, etwa für Puls-Zonen.
+16 -281 370 30	role=staticText label=Versicherung heading=True
+32 -236 145 32	role=staticText label=Voller Name
+32 -199 338 35	id=editProfile.fullName role=textField label=Voller Name value=Robin Example actionable=True
+32 -149 168 32	role=staticText label=Krankenkasse
+32 -112 338 35	id=editProfile.insurerName role=textField label=Krankenkasse value=Example Health actionable=True
+32 -62 271 32	role=staticText label=Versicherungsnummer
+32 -27 159 35	id=editProfile.insuranceNumber role=textField label=Versicherungsnummer value=A123456780 actionable=True
+32 23 137 32	role=staticText label=IK-Nummer
+32 60 338 35	id=editProfile.insurerIkNumber role=textField label=IK-Nummer value=101575519 actionable=True
+32 110 338 64	role=staticText label=Steht auf dem Arztbericht und in den FHIR-Daten.
+16 199 370 30	role=staticText label=Einheiten heading=True
+32 250 338 32	id=settings.units.systemPicker role=other
+32 250 338 32	role=other label=Einheitensystem
+32 250 169 32	role=button label=Metrisch actionable=True selected=True
+201 250 169 32	role=button label=Imperial actionable=True
+32 304 338 69	id=settings.units.weightPicker role=other
+32 304 99 32	role=staticText label=Gewicht
+32 341 58 32	role=button label=Gewicht value=kg actionable=True
+32 389 338 69	id=settings.units.bloodPressurePicker role=other
+32 389 116 32	role=staticText label=Blutdruck
+32 425 110 32	role=button label=Blutdruck value=mmHg actionable=True
+32 474 338 69	id=settings.units.glucosePicker role=other
+32 474 128 32	role=staticText label=Blutzucker
+32 510 107 32	role=button label=Blutzucker value=mg/dL actionable=True
+16 574 370 30	role=staticText label=Datum und Uhrzeit heading=True
+32 620 338 69	id=editProfile.timeFormatPicker role=other
+32 620 125 32	role=staticText label=Zeitformat
+32 656 184 32	role=button label=Zeitformat value=Automatisch actionable=True
+32 705 338 69	id=editProfile.dateFormatPicker role=other
+32 705 172 32	role=staticText label=Datumsformat
+32 741 184 32	role=button label=Datumsformat value=Automatisch actionable=True
+32 805 338 69	id=editProfile.timeZoneRow role=button label=Zeitzone, Berlin actionable=True
+32 890 338 99	role=staticText label=Erinnerungen, Tagesgrenzen und Berichte folgen dieser Zeitzone.
+135 90 132 20	role=staticText label=Profil bearbeiten heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Schließen actionable=True
+0 62 402 812	id=editProfile.timeZonePicker role=other
+70 149 304 35	role=textField label=Ort suchen actionable=True
+32 212 338 63	id=editProfile.timeZonePicker.row role=button label=Abidjan, Mittlere Greenwich-Zeit actionable=True
+32 291 338 63	id=editProfile.timeZonePicker.row role=button label=Accra, Mittlere Greenwich-Zeit actionable=True
+32 370 338 63	id=editProfile.timeZonePicker.row role=button label=Addis Ababa, Ostafrikanische Zeit actionable=True
+32 449 338 95	id=editProfile.timeZonePicker.row role=button label=Algiers, Mitteleuropäische Normalzeit actionable=True
+32 560 338 63	id=editProfile.timeZonePicker.row role=button label=Asmara, Ostafrikanische Zeit actionable=True
+32 639 338 63	id=editProfile.timeZonePicker.row role=button label=Asmera, Ostafrikanische Zeit actionable=True
+32 718 338 63	id=editProfile.timeZonePicker.row role=button label=Bamako, Mittlere Greenwich-Zeit actionable=True
+32 797 338 95	id=editProfile.timeZonePicker.row role=button label=Bangui, Westafrikanische Normalzeit actionable=True
+166 90 69 20	role=staticText label=Zeitzone heading=True
+16 78 44 44	id=BackButton role=button label=Zurück actionable=True
+16 -1241 370 30	text=Foto lines=1
+47 -1175 35 32	text=RE lines=1
+108 -1175 199 32	text=Foto hinzufügen lines=1
+32 -1107 338 134	text=Dein Foto wird auf deinem eigenen HealthLog-Server gespeichert und niemals an Dritte weitergegeben. lines=4
+16 -950 370 30	text=Identität lines=1
+32 -904 164 32	text=Anzeigename lines=1
+32 -868 338 35	text=Robin Example lines=1
+16 -801 370 30	text=Körperdaten lines=1
+32 -755 269 68	text=Geburtsdatum angeben lines=2
+32 -671 173 32	text=Geburtsdatum lines=1
+44 -631 149 35	text=17. Mai 1984 lines=1
+32 -576 136 32	text=Geschlecht lines=1
+32 -540 78 32	text=Divers lines=1
+32 -491 135 32	text=Größe (cm) lines=1
+32 -455 338 35	text=178 lines=1
+32 -404 338 99	text=Wird für altersbezogene Referenzbereiche genutzt, etwa für Puls-Zonen. lines=3
+16 -281 370 30	text=Versicherung lines=1
+32 -236 145 32	text=Voller Name lines=1
+32 -199 338 35	text=Robin Example lines=1
+32 -149 168 32	text=Krankenkasse lines=1
+32 -112 338 35	text=Example Health lines=1
+32 -62 271 32	text=Versicherungsnummer lines=1
+32 -27 159 35	text=A123456780 lines=1
+32 23 137 32	text=IK-Nummer lines=1
+32 60 338 35	text=101575519 lines=1
+32 110 338 64	text=Steht auf dem Arztbericht und in den FHIR-Daten. lines=2
+16 199 370 30	text=Einheiten lines=1
+90 259 53 15	text=Metrisch lines=1
+262 259 47 15	text=Imperial lines=1
+32 250 108 35	text=Metrisch lines=1
+32 304 99 32	text=Gewicht lines=1
+32 341 30 32	text=kg lines=1
+32 389 116 32	text=Blutdruck lines=1
+32 425 82 32	text=mmHg lines=1
+32 474 128 32	text=Blutzucker lines=1
+32 510 79 32	text=mg/dL lines=1
+16 574 370 30	text=Datum und Uhrzeit lines=1
+32 620 125 32	text=Zeitformat lines=1
+32 656 156 32	text=Automatisch lines=1
+32 705 172 32	text=Datumsformat lines=1
+32 741 156 32	text=Automatisch lines=1
+32 805 104 32	text=Zeitzone lines=1
+32 842 71 32	text=Berlin lines=1
+32 890 338 99	text=Erinnerungen, Tagesgrenzen und Berichte folgen dieser Zeitzone. lines=3
+135 90 132 20	text=Profil bearbeiten lines=1
+70 149 304 35	lines=1
+70 149 304 35	text=Ort suchen lines=1
+32 212 91 32	text=Abidjan lines=1
+32 246 245 29	text=Mittlere Greenwich-Zeit lines=1
+32 291 70 32	text=Accra lines=1
+32 325 245 29	text=Mittlere Greenwich-Zeit lines=1
+32 370 152 32	text=Addis Ababa lines=1
+32 404 207 29	text=Ostafrikanische Zeit lines=1
+32 449 83 32	text=Algiers lines=1
+32 483 273 61	text=Mitteleuropäische Normalzeit lines=2
+32 560 91 32	text=Asmara lines=1
+32 594 207 29	text=Ostafrikanische Zeit lines=1
+32 639 92 32	text=Asmera lines=1
+32 673 207 29	text=Ostafrikanische Zeit lines=1
+32 718 97 32	text=Bamako lines=1
+32 752 245 29	text=Mittlere Greenwich-Zeit lines=1
+32 797 84 32	text=Bangui lines=1
+32 831 273 61	text=Westafrikanische Normalzeit lines=2
+166 90 69 20	text=Zeitzone lines=1
+# germanLight
+16 -548 370 15	role=staticText label=Foto heading=True
+108 -490 117 18	id=editProfile.avatarPicker role=button label=Foto hinzufügen actionable=True
+32 -429 338 33	role=staticText label=Dein Foto wird auf deinem eigenen HealthLog-Server gespeichert und niemals an Dritte weitergegeben.
+16 -371 370 15	role=staticText label=Identität heading=True
+32 -327 97 18	role=staticText label=Anzeigename
+137 -328 233 20	id=editProfile.displayName role=textField label=Anzeigename value=Robin Example actionable=True
+16 -264 370 15	role=staticText label=Körperdaten heading=True
+32 -225 338 28	id=editProfile.hasDateOfBirth role=switch label=Geburtsdatum angeben value=1 actionable=True
+32 -168 338 34	id=editProfile.dateOfBirth role=other
+32 -160 101 18	role=staticText label=Geburtsdatum
+254 -168 116 34	role=button label=17. Mai 1984 actionable=True
+32 -113 338 44	id=editProfile.gender role=other
+32 -100 80 18	role=staticText label=Geschlecht
+305 -101 65 20	role=button label=Geschlecht value=Divers actionable=True
+32 -40 80 18	role=staticText label=Größe (cm)
+120 -41 250 20	id=editProfile.heightCm role=textField label=Größe (cm) value=178 actionable=True
+32 7 338 33	role=staticText label=Wird für altersbezogene Referenzbereiche genutzt, etwa für Puls-Zonen.
+16 65 370 15	role=staticText label=Versicherung heading=True
+32 109 86 18	role=staticText label=Voller Name
+126 108 244 20	id=editProfile.fullName role=textField label=Voller Name value=Robin Example actionable=True
+32 169 99 18	role=staticText label=Krankenkasse
+139 168 231 20	id=editProfile.insurerName role=textField label=Krankenkasse value=Example Health actionable=True
+32 229 160 18	role=staticText label=Versicherungsnummer
+200 228 170 20	id=editProfile.insuranceNumber role=textField label=Versicherungsnummer value=A123456780 actionable=True
+32 289 80 18	role=staticText label=IK-Nummer
+120 288 250 20	id=editProfile.insurerIkNumber role=textField label=IK-Nummer value=101575519 actionable=True
+32 336 299 15	role=staticText label=Steht auf dem Arztbericht und in den FHIR-Daten.
+16 375 370 15	role=staticText label=Einheiten heading=True
+32 413 338 32	id=settings.units.systemPicker role=other
+32 413 338 32	role=other label=Einheitensystem
+32 413 169 32	role=button label=Metrisch actionable=True selected=True
+201 413 169 32	role=button label=Imperial actionable=True
+32 467 338 44	id=settings.units.weightPicker role=other
+32 480 58 18	role=staticText label=Gewicht
+335 479 35 20	role=button label=Gewicht value=kg actionable=True
+32 527 338 44	id=settings.units.bloodPressurePicker role=other
+32 540 68 18	role=staticText label=Blutdruck
+303 539 67 20	role=button label=Blutdruck value=mmHg actionable=True
+32 587 338 44	id=settings.units.glucosePicker role=other
+32 600 75 18	role=staticText label=Blutzucker
+304 599 66 20	role=button label=Blutzucker value=mg/dL actionable=True
+16 663 370 15	role=staticText label=Datum und Uhrzeit heading=True
+32 694 338 44	id=editProfile.timeFormatPicker role=other
+32 707 73 18	role=staticText label=Zeitformat
+258 706 112 20	role=button label=Zeitformat value=Automatisch actionable=True
+32 754 338 44	id=editProfile.dateFormatPicker role=other
+32 767 100 18	role=staticText label=Datumsformat
+258 766 112 20	role=button label=Datumsformat value=Automatisch actionable=True
+32 830 338 44	id=editProfile.timeZoneRow role=button label=Zeitzone, Berlin actionable=True
+32 890 338 33	role=staticText label=Erinnerungen, Tagesgrenzen und Berichte folgen dieser Zeitzone.
+135 90 132 20	role=staticText label=Profil bearbeiten heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Schließen actionable=True
+0 62 402 812	id=editProfile.timeZonePicker role=other
+56 156 318 20	role=textField label=Ort suchen actionable=True
+32 212 338 44	id=editProfile.timeZonePicker.row role=button label=Abidjan, Mittlere Greenwich-Zeit actionable=True
+32 272 338 44	id=editProfile.timeZonePicker.row role=button label=Accra, Mittlere Greenwich-Zeit actionable=True
+32 332 338 44	id=editProfile.timeZonePicker.row role=button label=Addis Ababa, Ostafrikanische Zeit actionable=True
+32 392 338 44	id=editProfile.timeZonePicker.row role=button label=Algiers, Mitteleuropäische Normalzeit actionable=True
+32 452 338 44	id=editProfile.timeZonePicker.row role=button label=Asmara, Ostafrikanische Zeit actionable=True
+32 512 338 44	id=editProfile.timeZonePicker.row role=button label=Asmera, Ostafrikanische Zeit actionable=True
+32 572 338 44	id=editProfile.timeZonePicker.row role=button label=Bamako, Mittlere Greenwich-Zeit actionable=True
+32 632 338 44	id=editProfile.timeZonePicker.row role=button label=Bangui, Westafrikanische Normalzeit actionable=True
+32 692 338 44	id=editProfile.timeZonePicker.row role=button label=Banjul, Mittlere Greenwich-Zeit actionable=True
+32 752 338 44	id=editProfile.timeZonePicker.row role=button label=Bissau, Mittlere Greenwich-Zeit actionable=True
+32 812 338 44	id=editProfile.timeZonePicker.row role=button label=Blantyre, Zentralafrikanische Zeit actionable=True
+32 872 338 44	id=editProfile.timeZonePicker.row role=button label=Brazzaville, Westafrikanische Normalzeit actionable=True
+166 90 69 20	role=staticText label=Zeitzone heading=True
+16 78 44 44	id=BackButton role=button label=Zurück actionable=True
+16 -548 370 15	text=Foto lines=1
+47 -497 35 32	text=RE lines=1
+108 -490 117 18	text=Foto hinzufügen lines=1
+32 -429 338 33	text=Dein Foto wird auf deinem eigenen HealthLog-Server gespeichert und niemals an Dritte weitergegeben. lines=2
+16 -371 370 15	text=Identität lines=1
+32 -327 97 18	text=Anzeigename lines=1
+137 -328 233 20	text=Robin Example lines=1
+16 -264 370 15	text=Körperdaten lines=1
+32 -220 166 18	text=Geburtsdatum angeben lines=1
+32 -160 101 18	text=Geburtsdatum lines=1
+266 -161 92 20	text=17. Mai 1984 lines=1
+32 -100 80 18	text=Geschlecht lines=1
+305 -101 49 20	text=Divers lines=1
+32 -40 80 18	text=Größe (cm) lines=1
+120 -41 250 20	text=178 lines=1
+32 7 338 33	text=Wird für altersbezogene Referenzbereiche genutzt, etwa für Puls-Zonen. lines=2
+16 65 370 15	text=Versicherung lines=1
+32 109 86 18	text=Voller Name lines=1
+126 108 244 20	text=Robin Example lines=1
+32 169 99 18	text=Krankenkasse lines=1
+139 168 231 20	text=Example Health lines=1
+32 229 160 18	text=Versicherungsnummer lines=1
+200 228 170 20	text=A123456780 lines=1
+32 289 80 18	text=IK-Nummer lines=1
+120 288 250 20	text=101575519 lines=1
+32 336 299 15	text=Steht auf dem Arztbericht und in den FHIR-Daten. lines=1
+16 375 370 15	text=Einheiten lines=1
+89 421 55 15	text=Metrisch lines=1
+261 421 49 15	text=Imperial lines=1
+32 413 67 20	text=Metrisch lines=1
+32 480 58 18	text=Gewicht lines=1
+335 479 19 20	text=kg lines=1
+32 540 68 18	text=Blutdruck lines=1
+303 539 51 20	text=mmHg lines=1
+32 600 75 18	text=Blutzucker lines=1
+304 599 49 20	text=mg/dL lines=1
+16 663 370 15	text=Datum und Uhrzeit lines=1
+32 707 73 18	text=Zeitformat lines=1
+258 706 95 20	text=Automatisch lines=1
+32 767 100 18	text=Datumsformat lines=1
+258 766 95 20	text=Automatisch lines=1
+32 843 61 18	text=Zeitzone lines=1
+305 843 42 18	text=Berlin lines=1
+32 843 61 18	text=Zeitzone lines=1
+32 843 42 18	text=Berlin lines=1
+32 890 338 33	text=Erinnerungen, Tagesgrenzen und Berichte folgen dieser Zeitzone. lines=2
+135 90 132 20	text=Profil bearbeiten lines=1
+56 156 318 20	lines=1
+56 156 318 20	text=Ort suchen lines=1
+32 217 54 18	text=Abidjan lines=1
+32 237 133 14	text=Mittlere Greenwich-Zeit lines=1
+32 277 42 18	text=Accra lines=1
+32 297 133 14	text=Mittlere Greenwich-Zeit lines=1
+32 337 90 18	text=Addis Ababa lines=1
+32 357 113 14	text=Ostafrikanische Zeit lines=1
+32 397 50 18	text=Algiers lines=1
+32 417 164 14	text=Mitteleuropäische Normalzeit lines=1
+32 457 54 18	text=Asmara lines=1
+32 477 113 14	text=Ostafrikanische Zeit lines=1
+32 517 54 18	text=Asmera lines=1
+32 537 113 14	text=Ostafrikanische Zeit lines=1
+32 577 56 18	text=Bamako lines=1
+32 597 133 14	text=Mittlere Greenwich-Zeit lines=1
+32 637 49 18	text=Bangui lines=1
+32 657 161 14	text=Westafrikanische Normalzeit lines=1
+32 697 43 18	text=Banjul lines=1
+32 717 133 14	text=Mittlere Greenwich-Zeit lines=1
+32 757 46 18	text=Bissau lines=1
+32 777 133 14	text=Mittlere Greenwich-Zeit lines=1
+32 817 59 18	text=Blantyre lines=1
+32 837 133 14	text=Zentralafrikanische Zeit lines=1
+32 877 77 18	text=Brazzaville lines=1
+32 897 161 14	text=Westafrikanische Normalzeit lines=1
+166 90 69 20	text=Zeitzone lines=1
+# koreanLight
+16 -501 370 19	role=staticText label=사진 heading=True
+108 -441 59 22	id=editProfile.avatarPicker role=button label=사진 추가 actionable=True
+32 -378 338 37	role=staticText label=사진은 내 HealthLog 서버에 저장되며 제3자와 절대 공유되지 않아요.
+16 -317 370 19	role=staticText label=신원 정보 heading=True
+32 -272 59 22	role=staticText label=표시 이름
+99 -271 271 20	id=editProfile.displayName role=textField label=표시 이름 value=Robin Example actionable=True
+16 -207 370 19	role=staticText label=신체 정보 heading=True
+32 -164 338 28	id=editProfile.hasDateOfBirth role=switch label=생년월일 입력 value=1 actionable=True
+32 -107 338 34	id=editProfile.dateOfBirth role=other
+32 -101 55 22	role=staticText label=생년월일
+228 -107 142 34	role=button label=1984년 5월 17일 actionable=True
+32 -52 338 44	id=editProfile.gender role=other
+32 -41 28 22	role=staticText label=성별
+322 -42 48 25	role=button label=성별 value=기타 actionable=True
+32 19 50 22	role=staticText label=키 (cm)
+90 20 280 20	id=editProfile.heightCm role=textField label=키 (cm) value=178 actionable=True
+32 68 269 19	role=staticText label=맥박 구간처럼 나이에 따른 참고 범위에 사용돼요.
+16 111 370 19	role=staticText label=환자 정보 heading=True
+32 157 28 22	role=staticText label=이름
+68 158 302 20	id=editProfile.fullName role=textField label=이름 value=Robin Example actionable=True
+32 217 69 22	role=staticText label=건강보험사
+109 218 261 20	id=editProfile.insurerName role=textField label=건강보험사 value=Example Health actionable=True
+32 277 59 22	role=staticText label=보험 번호
+99 277 271 20	id=editProfile.insuranceNumber role=textField label=보험 번호 value=A123456780 actionable=True
+32 326 269 19	role=staticText label=의사 보고서에 인쇄되고 FHIR 데이터에 포함돼요.
+16 369 370 19	role=staticText label=단위 heading=True
+32 409 338 32	id=settings.units.systemPicker role=other
+32 409 338 32	role=other label=단위계
+32 409 169 32	role=button label=미터법 actionable=True selected=True
+201 409 169 32	role=button label=야드파운드법 actionable=True
+32 463 338 44	id=settings.units.weightPicker role=other
+32 474 28 22	role=staticText label=체중
+335 475 35 20	role=button label=체중 value=kg actionable=True
+32 523 338 44	id=settings.units.bloodPressurePicker role=other
+32 534 28 22	role=staticText label=혈압
+303 535 67 20	role=button label=혈압 value=mmHg actionable=True
+32 583 338 44	id=settings.units.glucosePicker role=other
+32 594 28 22	role=staticText label=혈당
+304 595 66 20	role=button label=혈당 value=mg/dL actionable=True
+16 659 370 19	role=staticText label=날짜 및 시간 heading=True
+32 694 338 44	id=editProfile.timeFormatPicker role=other
+32 705 91 22	role=staticText label=시간 표시 형식
+322 704 48 25	role=button label=시간 표시 형식 value=자동 actionable=True
+32 754 338 44	id=editProfile.dateFormatPicker role=other
+32 765 59 22	role=staticText label=날짜 형식
+322 764 48 25	role=button label=날짜 형식 value=자동 actionable=True
+32 830 338 44	id=editProfile.timeZoneRow role=button label=시간대, Berlin actionable=True
+32 890 284 19	role=staticText label=알림, 하루의 경계와 보고서는 이 시간대를 따릅니다.
+160 87 83 25	role=staticText label=프로필 편집 heading=True
+16 78 44 44	id=hl.sheet.close role=button label=닫기 actionable=True
+0 62 402 812	id=editProfile.timeZonePicker role=other
+56 154 318 25	role=textField label=장소 검색 actionable=True
+32 212 338 44	id=editProfile.timeZonePicker.row role=button label=Abidjan, 그리니치 표준시 actionable=True
+32 272 338 44	id=editProfile.timeZonePicker.row role=button label=Accra, 그리니치 표준시 actionable=True
+32 332 338 44	id=editProfile.timeZonePicker.row role=button label=Addis Ababa, 동아프리카 시간 actionable=True
+32 392 338 44	id=editProfile.timeZonePicker.row role=button label=Algiers, 중부유럽 표준시 actionable=True
+32 452 338 44	id=editProfile.timeZonePicker.row role=button label=Asmara, 동아프리카 시간 actionable=True
+32 512 338 44	id=editProfile.timeZonePicker.row role=button label=Asmera, 동아프리카 시간 actionable=True
+32 572 338 44	id=editProfile.timeZonePicker.row role=button label=Bamako, 그리니치 표준시 actionable=True
+32 632 338 44	id=editProfile.timeZonePicker.row role=button label=Bangui, 서아프리카 표준시 actionable=True
+32 692 338 44	id=editProfile.timeZonePicker.row role=button label=Banjul, 그리니치 표준시 actionable=True
+32 752 338 44	id=editProfile.timeZonePicker.row role=button label=Bissau, 그리니치 표준시 actionable=True
+32 812 338 44	id=editProfile.timeZonePicker.row role=button label=Blantyre, 중앙아프리카 시간 actionable=True
+32 872 338 44	id=editProfile.timeZonePicker.row role=button label=Brazzaville, 서아프리카 표준시 actionable=True
+177 87 47 25	role=staticText label=시간대 heading=True
+16 78 44 44	id=BackButton role=button label=뒤로 actionable=True
+16 -501 370 19	text=사진 lines=1
+47 -446 35 32	text=RE lines=1
+108 -441 59 22	text=사진 추가 lines=1
+32 -378 338 37	text=사진은 내 HealthLog 서버에 저장되며 제3자와 절대 공유되지 않아요. lines=2
+16 -317 370 19	text=신원 정보 lines=1
+32 -272 59 22	text=표시 이름 lines=1
+99 -271 271 20	text=Robin Example lines=1
+16 -207 370 19	text=신체 정보 lines=1
+32 -161 87 22	text=생년월일 입력 lines=1
+32 -101 55 22	text=생년월일 lines=1
+240 -102 118 25	text=1984년 5월 17일 lines=1
+32 -41 28 22	text=성별 lines=1
+322 -42 32 25	text=기타 lines=1
+32 19 50 22	text=키 (cm) lines=1
+90 20 280 20	text=178 lines=1
+32 68 269 19	text=맥박 구간처럼 나이에 따른 참고 범위에 사용돼요. lines=1
+16 111 370 19	text=환자 정보 lines=1
+32 157 28 22	text=이름 lines=1
+68 158 302 20	text=Robin Example lines=1
+32 217 69 22	text=건강보험사 lines=1
+109 218 261 20	text=Example Health lines=1
+32 277 59 22	text=보험 번호 lines=1
+99 277 271 20	text=A123456780 lines=1
+32 326 269 19	text=의사 보고서에 인쇄되고 FHIR 데이터에 포함돼요. lines=1
+16 369 370 19	text=단위 lines=1
+99 416 36 19	text=미터법 lines=1
+250 416 71 19	text=야드파운드법 lines=1
+32 409 47 25	text=미터법 lines=1
+32 474 28 22	text=체중 lines=1
+335 475 19 20	text=kg lines=1
+32 534 28 22	text=혈압 lines=1
+303 535 51 20	text=mmHg lines=1
+32 594 28 22	text=혈당 lines=1
+304 595 49 20	text=mg/dL lines=1
+16 659 370 19	text=날짜 및 시간 lines=1
+32 705 91 22	text=시간 표시 형식 lines=1
+322 704 32 25	text=자동 lines=1
+32 765 59 22	text=날짜 형식 lines=1
+322 764 32 25	text=자동 lines=1
+32 841 42 22	text=시간대 lines=1
+305 843 42 18	text=Berlin lines=1
+32 841 42 22	text=시간대 lines=1
+32 841 42 18	text=Berlin lines=1
+32 890 284 19	text=알림, 하루의 경계와 보고서는 이 시간대를 따릅니다. lines=1
+160 87 83 25	text=프로필 편집 lines=1
+56 154 318 25	lines=1
+56 154 318 25	text=장소 검색 lines=1
+32 215 54 18	text=Abidjan lines=1
+32 235 82 18	text=그리니치 표준시 lines=1
+32 275 42 18	text=Accra lines=1
+32 295 82 18	text=그리니치 표준시 lines=1
+32 335 90 18	text=Addis Ababa lines=1
+32 355 82 18	text=동아프리카 시간 lines=1
+32 395 50 18	text=Algiers lines=1
+32 415 82 18	text=중부유럽 표준시 lines=1
+32 455 54 18	text=Asmara lines=1
+32 475 82 18	text=동아프리카 시간 lines=1
+32 515 54 18	text=Asmera lines=1
+32 535 82 18	text=동아프리카 시간 lines=1
+32 575 56 18	text=Bamako lines=1
+32 595 82 18	text=그리니치 표준시 lines=1
+32 635 49 18	text=Bangui lines=1
+32 655 93 18	text=서아프리카 표준시 lines=1
+32 695 43 18	text=Banjul lines=1
+32 715 82 18	text=그리니치 표준시 lines=1
+32 755 46 18	text=Bissau lines=1
+32 775 82 18	text=그리니치 표준시 lines=1
+32 815 59 18	text=Blantyre lines=1
+32 835 93 18	text=중앙아프리카 시간 lines=1
+32 875 77 18	text=Brazzaville lines=1
+32 895 93 18	text=서아프리카 표준시 lines=1
+177 87 47 25	text=시간대 lines=1

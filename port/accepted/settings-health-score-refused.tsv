@@ -1,0 +1,55 @@
+# englishDark
+148 187 105 20	role=staticText label=Couldn’t load heading=True
+87 215 229 18	role=staticText label=Couldn't load which pillars count.
+41 245 320 48	id=async.list.error.retry role=button label=Try again actionable=True
+151 74 101 20	role=staticText label=Health score heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+148 187 105 20	text=Couldn’t load lines=1
+87 215 229 18	text=Couldn't load which pillars count. lines=1
+177 259 74 20	text=Try again lines=1
+151 259 74 20	text=Try again lines=1
+151 259 73 20	text=Try again lines=1
+151 259 73 20	text=Try again lines=1
+151 74 101 20	text=Health score lines=1
+# germanLargestFont
+79 187 245 35	role=staticText label=Konnte nicht laden heading=True
+32 230 338 104	role=staticText label=Welche Säulen zählen, konnte nicht geladen werden.
+41 346 320 48	id=async.list.error.retry role=button label=Erneut versuchen actionable=True
+129 74 144 20	role=staticText label=Gesundheitsscore heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+79 187 245 35	text=Konnte nicht laden lines=1
+32 230 338 104	text=Welche Säulen zählen, konnte nicht geladen werden. lines=3
+105 353 231 35	text=Erneut versuchen lines=1
+66 352 231 35	text=Erneut versuchen lines=1
+66 352 232 35	text=Erneut versuchen
+66 352 0 0	text=a a
+66 352 0 0	text=aa
+66 352 87 35	text=Erneut lines=1
+66 352 138 35	text=versuchen lines=1
+129 74 144 20	text=Gesundheitsscore lines=1
+# germanLight
+127 187 147 20	role=staticText label=Konnte nicht laden heading=True
+32 215 338 38	role=staticText label=Welche Säulen zählen, konnte nicht geladen werden.
+41 265 320 48	id=async.list.error.retry role=button label=Erneut versuchen actionable=True
+129 74 144 20	role=staticText label=Gesundheitsscore heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+127 187 147 20	text=Konnte nicht laden lines=1
+32 215 338 38	text=Welche Säulen zählen, konnte nicht geladen werden. lines=2
+144 279 140 20	text=Erneut versuchen lines=1
+118 279 140 20	text=Erneut versuchen lines=1
+118 279 138 20	text=Erneut versuchen lines=1
+118 279 138 20	text=Erneut versuchen lines=1
+129 74 144 20	text=Gesundheitsscore lines=1
+# koreanLight
+152 187 98 25	role=staticText label=불러오지 못함 heading=True
+91 220 221 22	role=staticText label=반영되는 항목을 불러오지 못했어요.
+41 254 320 48	id=async.list.error.retry role=button label=다시 시도 actionable=True
+167 71 67 25	role=staticText label=건강 점수 heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+152 187 98 25	text=불러오지 못함 lines=1
+91 220 221 22	text=반영되는 항목을 불러오지 못했어요. lines=1
+181 266 67 25	text=다시 시도 lines=1
+155 266 67 25	text=다시 시도 lines=1
+155 266 66 25	text=다시 시도 lines=1
+155 266 66 25	text=다시 시도 lines=1
+167 71 67 25	text=건강 점수 lines=1

@@ -1,0 +1,84 @@
+# englishDark
+16 12 370 244	id=setup.card role=other
+32 28 247 18	role=staticText label=Finish setting up heading=True
+303 30 67 15	id=setup.card.progress role=staticText label=1 of 3 done
+32 66 338 44	id=setup.card.task.resume role=button label=Continue setting up, Continue actionable=True
+32 126 338 54	id=setup.card.task.second-factor role=button label=By Dec 1, 2026 actionable=True
+94 193 214 15	id=setup.card.hideFailure role=staticText label=The card stays on the demo server.
+16 212 181 44	id=setup.card.toggleDone role=button label=Show the done one value=Collapsed actionable=True
+205 212 181 44	id=setup.card.hide role=button label=Hide this card actionable=True
+32 28 247 18	text=Finish setting up lines=1
+303 30 67 15	text=1 of 3 done lines=1
+70 79 138 18	text=Continue setting up lines=1
+281 79 66 18	text=Continue lines=1
+70 126 141 38	text=Add a second factor lines=2
+70 166 130 14	text=Required on this server lines=1
+261 146 86 14	text=By Dec 1, 2026 lines=1
+94 193 214 15	text=The card stays on the demo server. lines=1
+28 225 138 18	text=Show the done one lines=1
+246 225 98 18	text=Hide this card lines=1
+16 212 138 18	text=Show the done one lines=1
+16 212 98 18	text=Hide this card lines=1
+# germanLargestFont
+16 12 370 561	id=setup.card role=other
+32 28 296 32	role=staticText label=Einrichtung abschließen heading=True
+32 68 164 30	id=setup.card.progress role=staticText label=1 von 3 erledigt
+32 118 338 101	id=setup.card.task.resume role=button label=Einrichtung fortsetzen, Fortsetzen actionable=True
+32 235 338 170	id=setup.card.task.second-factor role=button label=Bis 1. Dez. 2026 actionable=True
+16 417 370 64	id=setup.card.hideFailure role=staticText label=Auf dem Demo-Server bleibt die Karte stehen.
+16 485 370 44	id=setup.card.toggleDone role=button label=Den erledigten zeigen value=Eingeklappt actionable=True
+16 529 370 44	id=setup.card.hide role=button label=Karte ausblenden actionable=True
+32 28 296 32	text=Einrichtung abschließen lines=1
+32 68 164 30	text=1 von 3 erledigt lines=1
+32 150 264 32	text=Einrichtung fortsetzen lines=1
+32 187 131 32	text=Fortsetzen lines=1
+32 273 307 68	text=Zweiten Faktor hinzufügen lines=2
+32 343 261 29	text=Auf diesem Server Pflicht lines=1
+63 376 169 29	text=Bis 1. Dez. 2026 lines=1
+16 417 370 64	text=Auf dem Demo-Server bleibt die Karte stehen. lines=2
+52 491 266 32	text=Den erledigten zeigen lines=1
+93 535 216 32	text=Karte ausblenden lines=1
+16 485 149 104	text=Den erledigten zeigen lines=3
+16 485 181 68	text=Karte ausblenden lines=2
+# germanLight
+16 12 370 260	id=setup.card role=other
+32 28 222 18	role=staticText label=Einrichtung abschließen heading=True
+278 30 92 15	id=setup.card.progress role=staticText label=1 von 3 erledigt
+32 66 338 44	id=setup.card.task.resume role=button label=Einrichtung fortsetzen, Fortsetzen actionable=True
+32 126 338 70	id=setup.card.task.second-factor role=button label=Bis 1. Dez. 2026 actionable=True
+62 209 278 15	id=setup.card.hideFailure role=staticText label=Auf dem Demo-Server bleibt die Karte stehen.
+16 228 181 44	id=setup.card.toggleDone role=button label=Den erledigten zeigen value=Eingeklappt actionable=True
+205 228 181 44	id=setup.card.hide role=button label=Karte ausblenden actionable=True
+32 28 222 18	text=Einrichtung abschließen lines=1
+278 30 92 15	text=1 von 3 erledigt lines=1
+70 79 156 18	text=Einrichtung fortsetzen lines=1
+270 79 77 18	text=Fortsetzen lines=1
+70 126 135 38	text=Zweiten Faktor hinzufügen lines=2
+70 166 135 30	text=Auf diesem Server Pflicht lines=2
+255 154 92 14	text=Bis 1. Dez. 2026 lines=1
+62 209 278 15	text=Auf dem Demo-Server bleibt die Karte stehen. lines=1
+19 241 156 18	text=Den erledigten zeigen lines=1
+232 241 126 18	text=Karte ausblenden lines=1
+16 228 156 18	text=Den erledigten zeigen lines=1
+16 228 126 18	text=Karte ausblenden lines=1
+# koreanLight
+16 12 370 259	id=setup.card role=other
+32 28 229 22	role=staticText label=설정 마치기 heading=True
+285 30 85 19	id=setup.card.progress role=staticText label=3개 중 1개 완료
+32 70 338 44	id=setup.card.task.resume role=button label=설정 계속하기, 계속 actionable=True
+32 130 338 62	id=setup.card.task.second-factor role=button label=2026년 12월 1일까지 actionable=True
+83 204 237 19	id=setup.card.hideFailure role=staticText label=데모 서버에서는 카드가 그대로 표시됩니다.
+16 227 181 44	id=setup.card.toggleDone role=button label=완료된 항목 1 개 보기 value=접힘 actionable=True
+205 227 181 44	id=setup.card.hide role=button label=이 카드 숨기기 actionable=True
+32 28 229 22	text=설정 마치기 lines=1
+285 30 85 19	text=3개 중 1개 완료 lines=1
+70 81 87 22	text=설정 계속하기 lines=1
+319 81 28 22	text=계속 lines=1
+70 130 123 42	text=2단계 인증 수단 추가 lines=2
+70 174 85 18	text=이 서버에서 필수 lines=1
+242 144 105 34	text=2026년 12월 1일까지 lines=2
+83 204 237 19	text=데모 서버에서는 카드가 그대로 표시됩니다. lines=1
+31 238 132 22	text=완료된 항목 1 개 보기 lines=1
+250 238 91 22	text=이 카드 숨기기 lines=1
+16 227 132 22	text=완료된 항목 1 개 보기 lines=1
+16 227 91 22	text=이 카드 숨기기 lines=1

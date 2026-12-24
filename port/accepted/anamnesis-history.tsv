@@ -1,0 +1,236 @@
+# englishDark
+0 0 402 874	id=anamnesis.screen role=other
+16 128 370 470	id=anamnesis.card.SMOKING_STATUS role=other
+32 144 338 18	role=staticText label=Smoking heading=True
+32 186 338 22	id=anamnesis.state.recorded.SMOKING_STATUS role=other
+32 189 104 18	role=staticText label=Used to smoke
+144 186 77 22	role=other label=First entry
+32 213 149 14	role=staticText label=In effect since Jan 1, 2026
+32 243 338 44	id=anamnesis.choice.SMOKING_STATUS.NEVER role=button label=Never smoked actionable=True
+32 287 338 44	id=anamnesis.choice.SMOKING_STATUS.FORMER role=button label=Used to smoke actionable=True selected=True
+32 331 338 44	id=anamnesis.choice.SMOKING_STATUS.CURRENT role=button label=Currently smoking actionable=True
+32 391 338 44	id=anamnesis.remove.SMOKING_STATUS role=button label=Remove entry actionable=True
+32 451 338 44	id=anamnesis.history.SMOKING_STATUS role=button label=History, 2 value=Expanded actionable=True
+32 499 338 37	role=staticText label=First entry
+32 544 338 37	role=staticText label=First entry
+16 614 370 289	id=anamnesis.card.ALCOHOL_PATTERN role=other
+32 630 338 18	role=staticText label=Alcohol heading=True
+32 672 125 22	id=anamnesis.state.neverRecorded.ALCOHOL_PATTERN role=other label=Never recorded
+32 710 338 44	id=anamnesis.choice.ALCOHOL_PATTERN.NONE role=button label=I don't drink alcohol actionable=True
+32 754 338 44	id=anamnesis.choice.ALCOHOL_PATTERN.OCCASIONAL role=button label=Occasionally actionable=True
+32 798 338 44	id=anamnesis.choice.ALCOHOL_PATTERN.WEEKLY role=button label=Weekly actionable=True
+32 842 338 44	id=anamnesis.choice.ALCOHOL_PATTERN.MOST_DAYS role=button label=Most days actionable=True
+16 918 370 245	id=anamnesis.card.SHIFT_SCHEDULE role=other
+32 934 338 18	role=staticText label=Shift work heading=True
+32 977 125 22	id=anamnesis.state.neverRecorded.SHIFT_SCHEDULE role=other label=Never recorded
+32 1015 338 44	id=anamnesis.choice.SHIFT_SCHEDULE.NONE role=button label=No shift work actionable=True
+32 1059 338 44	id=anamnesis.choice.SHIFT_SCHEDULE.FIXED_SHIFT role=button label=Fixed shift actionable=True
+32 1103 338 44	id=anamnesis.choice.SHIFT_SCHEDULE.ROTATING role=button label=Rotating shift actionable=True
+140 74 123 20	role=staticText label=Medical history heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+342 62 44 44	id=anamnesis.info role=button label=About Medical history actionable=True
+32 144 338 18	text=Smoking lines=1
+32 189 104 18	text=Used to smoke lines=1
+152 190 61 14	text=First entry lines=1
+32 213 149 14	text=In effect since Jan 1, 2026 lines=1
+32 256 102 18	text=Never smoked lines=1
+32 300 104 18	text=Used to smoke lines=1
+32 344 129 18	text=Currently smoking lines=1
+32 404 98 18	text=Remove entry lines=1
+32 465 45 15	text=History lines=1
+81 467 270 13	text=2 lines=1
+53 503 94 15	text=Used to smoke lines=1
+159 503 61 14	text=First entry lines=1
+53 523 138 13	text=In effect since Jan 1, 2026 lines=1
+53 548 111 15	text=Currently smoking lines=1
+176 548 61 14	text=First entry lines=1
+53 569 137 13	text=Jan 1, 2026 to Jan 1, 2026 lines=1
+32 630 338 18	text=Alcohol lines=1
+57 676 92 14	text=Never recorded lines=1
+32 723 139 18	text=I don't drink alcohol lines=1
+32 767 90 18	text=Occasionally lines=1
+32 811 52 18	text=Weekly lines=1
+32 855 73 18	text=Most days lines=1
+32 934 338 18	text=Shift work lines=1
+57 981 92 14	text=Never recorded lines=1
+32 1028 93 18	text=No shift work lines=1
+32 1072 73 18	text=Fixed shift lines=1
+32 1116 93 18	text=Rotating shift lines=1
+140 74 123 20	text=Medical history lines=1
+# germanLargestFont
+0 0 402 874	id=anamnesis.screen role=other
+16 128 370 627	id=anamnesis.card.SMOKING_STATUS role=other
+32 144 108 32	role=staticText label=Rauchen heading=True
+32 201 338 68	id=anamnesis.state.recorded.SMOKING_STATUS role=other
+32 201 189 68	role=staticText label=Früher geraucht
+229 217 141 37	role=other label=Erstangabe
+32 273 208 29	role=staticText label=Gilt seit 1. Jan. 2026
+32 318 338 44	id=anamnesis.choice.SMOKING_STATUS.NEVER role=button label=Nie geraucht actionable=True
+32 362 338 44	id=anamnesis.choice.SMOKING_STATUS.FORMER role=button label=Früher geraucht actionable=True selected=True
+32 406 338 44	id=anamnesis.choice.SMOKING_STATUS.CURRENT role=button label=Rauche aktuell actionable=True
+32 466 338 44	id=anamnesis.remove.SMOKING_STATUS role=button label=Angabe entfernen actionable=True
+32 526 338 44	id=anamnesis.history.SMOKING_STATUS role=button label=Verlauf, 2 value=Ausgeklappt actionable=True
+32 574 338 93	role=staticText label=Erstangabe
+32 674 338 65	role=staticText label=Erstangabe
+16 771 370 317	id=anamnesis.card.ALCOHOL_PATTERN role=other
+32 787 92 32	role=staticText label=Alkohol heading=True
+32 844 164 37	id=anamnesis.state.neverRecorded.ALCOHOL_PATTERN role=other label=Nie erfasst
+32 897 338 44	id=anamnesis.choice.ALCOHOL_PATTERN.NONE role=button label=Trinke keinen Alkohol actionable=True
+32 941 338 44	id=anamnesis.choice.ALCOHOL_PATTERN.OCCASIONAL role=button label=Gelegentlich actionable=True
+32 985 338 44	id=anamnesis.choice.ALCOHOL_PATTERN.WEEKLY role=button label=Wöchentlich actionable=True
+32 1029 338 44	id=anamnesis.choice.ALCOHOL_PATTERN.MOST_DAYS role=button label=An den meisten Tagen actionable=True
+16 1105 370 273	id=anamnesis.card.SHIFT_SCHEDULE role=other
+32 1121 164 32	role=staticText label=Schichtarbeit heading=True
+32 1177 164 37	id=anamnesis.state.neverRecorded.SHIFT_SCHEDULE role=other label=Nie erfasst
+32 1230 338 44	id=anamnesis.choice.SHIFT_SCHEDULE.NONE role=button label=Keine Schichtarbeit actionable=True
+32 1274 338 44	id=anamnesis.choice.SHIFT_SCHEDULE.FIXED_SHIFT role=button label=Feste Schicht actionable=True
+32 1318 338 44	id=anamnesis.choice.SHIFT_SCHEDULE.ROTATING role=button label=Wechselschicht actionable=True
+159 74 85 20	role=staticText label=Anamnese heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+342 62 44 44	id=anamnesis.info role=button label=Info zu Anamnese actionable=True
+32 144 108 32	text=Rauchen lines=1
+32 201 189 68	text=Früher geraucht lines=2
+237 221 125 29	text=Erstangabe lines=1
+32 273 208 29	text=Gilt seit 1. Jan. 2026 lines=1
+32 324 153 32	text=Nie geraucht lines=1
+32 368 191 32	text=Früher geraucht lines=1
+32 412 176 32	text=Rauche aktuell lines=1
+32 472 215 32	text=Angabe entfernen lines=1
+32 533 81 30	text=Verlauf lines=1
+117 535 220 26	text=2 lines=1
+66 574 159 64	text=Früher geraucht lines=2
+237 592 125 29	text=Erstangabe lines=1
+66 640 191 26	text=Gilt seit 1. Jan. 2026 lines=1
+66 678 158 30	text=Rauche aktuell lines=1
+236 678 125 29	text=Erstangabe lines=1
+66 713 268 26	text=1. Jan. 2026 bis 1. Jan. 2026 lines=1
+32 787 92 32	text=Alkohol lines=1
+70 848 118 29	text=Nie erfasst lines=1
+32 903 254 32	text=Trinke keinen Alkohol lines=1
+32 947 151 32	text=Gelegentlich lines=1
+32 991 150 32	text=Wöchentlich lines=1
+32 1035 266 32	text=An den meisten Tagen lines=1
+32 1121 164 32	text=Schichtarbeit lines=1
+70 1181 118 29	text=Nie erfasst lines=1
+32 1236 233 32	text=Keine Schichtarbeit lines=1
+32 1280 164 32	text=Feste Schicht lines=1
+32 1324 190 32	text=Wechselschicht lines=1
+159 74 85 20	text=Anamnese lines=1
+# germanLight
+0 0 402 874	id=anamnesis.screen role=other
+16 128 370 470	id=anamnesis.card.SMOKING_STATUS role=other
+32 144 338 18	role=staticText label=Rauchen heading=True
+32 186 338 22	id=anamnesis.state.recorded.SMOKING_STATUS role=other
+32 189 113 18	role=staticText label=Früher geraucht
+153 186 83 22	role=other label=Erstangabe
+32 213 114 14	role=staticText label=Gilt seit 1. Jan. 2026
+32 243 338 44	id=anamnesis.choice.SMOKING_STATUS.NEVER role=button label=Nie geraucht actionable=True
+32 287 338 44	id=anamnesis.choice.SMOKING_STATUS.FORMER role=button label=Früher geraucht actionable=True selected=True
+32 331 338 44	id=anamnesis.choice.SMOKING_STATUS.CURRENT role=button label=Rauche aktuell actionable=True
+32 391 338 44	id=anamnesis.remove.SMOKING_STATUS role=button label=Angabe entfernen actionable=True
+32 451 338 44	id=anamnesis.history.SMOKING_STATUS role=button label=Verlauf, 2 value=Ausgeklappt actionable=True
+32 499 338 37	role=staticText label=Erstangabe
+32 544 338 37	role=staticText label=Erstangabe
+16 614 370 289	id=anamnesis.card.ALCOHOL_PATTERN role=other
+32 630 338 18	role=staticText label=Alkohol heading=True
+32 672 98 22	id=anamnesis.state.neverRecorded.ALCOHOL_PATTERN role=other label=Nie erfasst
+32 710 338 44	id=anamnesis.choice.ALCOHOL_PATTERN.NONE role=button label=Trinke keinen Alkohol actionable=True
+32 754 338 44	id=anamnesis.choice.ALCOHOL_PATTERN.OCCASIONAL role=button label=Gelegentlich actionable=True
+32 798 338 44	id=anamnesis.choice.ALCOHOL_PATTERN.WEEKLY role=button label=Wöchentlich actionable=True
+32 842 338 44	id=anamnesis.choice.ALCOHOL_PATTERN.MOST_DAYS role=button label=An den meisten Tagen actionable=True
+16 918 370 245	id=anamnesis.card.SHIFT_SCHEDULE role=other
+32 934 338 18	role=staticText label=Schichtarbeit heading=True
+32 977 98 22	id=anamnesis.state.neverRecorded.SHIFT_SCHEDULE role=other label=Nie erfasst
+32 1015 338 44	id=anamnesis.choice.SHIFT_SCHEDULE.NONE role=button label=Keine Schichtarbeit actionable=True
+32 1059 338 44	id=anamnesis.choice.SHIFT_SCHEDULE.FIXED_SHIFT role=button label=Feste Schicht actionable=True
+32 1103 338 44	id=anamnesis.choice.SHIFT_SCHEDULE.ROTATING role=button label=Wechselschicht actionable=True
+159 74 85 20	role=staticText label=Anamnese heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+342 62 44 44	id=anamnesis.info role=button label=Info zu Anamnese actionable=True
+32 144 338 18	text=Rauchen lines=1
+32 189 113 18	text=Früher geraucht lines=1
+161 190 67 14	text=Erstangabe lines=1
+32 213 114 14	text=Gilt seit 1. Jan. 2026 lines=1
+32 256 91 18	text=Nie geraucht lines=1
+32 300 113 18	text=Früher geraucht lines=1
+32 344 103 18	text=Rauche aktuell lines=1
+32 404 127 18	text=Angabe entfernen lines=1
+32 465 45 15	text=Verlauf lines=1
+81 467 270 13	text=2 lines=1
+53 503 101 15	text=Früher geraucht lines=1
+166 503 67 14	text=Erstangabe lines=1
+53 523 106 13	text=Gilt seit 1. Jan. 2026 lines=1
+53 548 88 15	text=Rauche aktuell lines=1
+153 548 67 14	text=Erstangabe lines=1
+53 569 149 13	text=1. Jan. 2026 bis 1. Jan. 2026 lines=1
+32 630 338 18	text=Alkohol lines=1
+57 676 65 14	text=Nie erfasst lines=1
+32 723 150 18	text=Trinke keinen Alkohol lines=1
+32 767 89 18	text=Gelegentlich lines=1
+32 811 87 18	text=Wöchentlich lines=1
+32 855 157 18	text=An den meisten Tagen lines=1
+32 934 338 18	text=Schichtarbeit lines=1
+57 981 65 14	text=Nie erfasst lines=1
+32 1028 137 18	text=Keine Schichtarbeit lines=1
+32 1072 95 18	text=Feste Schicht lines=1
+32 1116 111 18	text=Wechselschicht lines=1
+159 74 85 20	text=Anamnese lines=1
+# koreanLight
+0 0 402 874	id=anamnesis.screen role=other
+16 128 370 495	id=anamnesis.card.SMOKING_STATUS role=other
+32 144 338 22	role=staticText label=흡연 heading=True
+32 190 338 26	id=anamnesis.state.recorded.SMOKING_STATUS role=other
+32 192 87 22	role=staticText label=과거에 흡연함
+127 190 53 26	role=other label=첫 기록
+32 220 128 18	role=staticText label=2026년 1월 1일부터 적용
+32 254 338 44	id=anamnesis.choice.SMOKING_STATUS.NEVER role=button label=흡연한 적 없음 actionable=True
+32 298 338 44	id=anamnesis.choice.SMOKING_STATUS.FORMER role=button label=과거에 흡연함 actionable=True selected=True
+32 342 338 44	id=anamnesis.choice.SMOKING_STATUS.CURRENT role=button label=현재 흡연 중 actionable=True
+32 402 338 44	id=anamnesis.remove.SMOKING_STATUS role=button label=항목 제거 actionable=True
+32 462 338 44	id=anamnesis.history.SMOKING_STATUS role=button label=기록, 2 value=펼침 actionable=True
+32 510 338 44	role=staticText label=첫 기록
+32 563 338 44	role=staticText label=첫 기록
+16 639 370 296	id=anamnesis.card.ALCOHOL_PATTERN role=other
+32 655 338 22	role=staticText label=음주 heading=True
+32 701 82 26	id=anamnesis.state.neverRecorded.ALCOHOL_PATTERN role=other label=기록 없음
+32 743 338 44	id=anamnesis.choice.ALCOHOL_PATTERN.NONE role=button label=술을 마시지 않음 actionable=True
+32 787 338 44	id=anamnesis.choice.ALCOHOL_PATTERN.OCCASIONAL role=button label=가끔 actionable=True
+32 831 338 44	id=anamnesis.choice.ALCOHOL_PATTERN.WEEKLY role=button label=매주 actionable=True
+32 875 338 44	id=anamnesis.choice.ALCOHOL_PATTERN.MOST_DAYS role=button label=거의 매일 actionable=True
+16 951 370 252	id=anamnesis.card.SHIFT_SCHEDULE role=other
+32 967 338 22	role=staticText label=교대 근무 heading=True
+32 1014 82 26	id=anamnesis.state.neverRecorded.SHIFT_SCHEDULE role=other label=기록 없음
+32 1056 338 44	id=anamnesis.choice.SHIFT_SCHEDULE.NONE role=button label=교대 근무 안 함 actionable=True
+32 1100 338 44	id=anamnesis.choice.SHIFT_SCHEDULE.FIXED_SHIFT role=button label=고정 근무 actionable=True
+32 1144 338 44	id=anamnesis.choice.SHIFT_SCHEDULE.ROTATING role=button label=순환 교대 근무 actionable=True
+185 71 32 25	role=staticText label=병력 heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+342 62 44 44	id=anamnesis.info role=button label=병력 정보 actionable=True
+32 144 338 22	text=흡연 lines=1
+32 192 87 22	text=과거에 흡연함 lines=1
+135 194 37 18	text=첫 기록 lines=1
+32 220 128 18	text=2026년 1월 1일부터 적용 lines=1
+32 265 91 22	text=흡연한 적 없음 lines=1
+32 309 87 22	text=과거에 흡연함 lines=1
+32 353 77 22	text=현재 흡연 중 lines=1
+32 413 59 22	text=항목 제거 lines=1
+32 475 24 19	text=기록 lines=1
+60 478 291 13	text=2 lines=1
+53 514 77 19	text=과거에 흡연함 lines=1
+142 514 37 18	text=첫 기록 lines=1
+53 538 117 16	text=2026년 1월 1일부터 적용 lines=1
+53 566 68 19	text=현재 흡연 중 lines=1
+133 567 37 18	text=첫 기록 lines=1
+53 591 153 16	text=2026년 1월 1일~2026년 1월 1일 lines=1
+32 655 338 22	text=음주 lines=1
+57 705 49 18	text=기록 없음 lines=1
+32 754 105 22	text=술을 마시지 않음 lines=1
+32 798 28 22	text=가끔 lines=1
+32 842 28 22	text=매주 lines=1
+32 886 59 22	text=거의 매일 lines=1
+32 967 338 22	text=교대 근무 lines=1
+57 1018 49 18	text=기록 없음 lines=1
+32 1067 95 22	text=교대 근무 안 함 lines=1
+32 1111 59 22	text=고정 근무 lines=1
+32 1155 91 22	text=순환 교대 근무 lines=1
+185 71 32 25	text=병력 lines=1

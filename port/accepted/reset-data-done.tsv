@@ -1,0 +1,50 @@
+# englishDark
+32 160 338 18	role=staticText label=Data reset heading=True
+32 202 338 58	role=staticText label=Your health data has been deleted. An admin can restore it until Dec 30, 2026. Your account and sign-in remain active.
+32 276 338 48	id=resetData.doneButton role=button label=Done actionable=True
+159 90 83 20	role=staticText label=Reset data heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Close actionable=True
+32 160 338 18	text=Data reset lines=1
+32 202 338 58	text=Your health data has been deleted. An admin can restore it until Dec 30, 2026. Your account and sign-in remain active. lines=3
+180 290 42 20	text=Done lines=1
+180 290 41 20	text=Done lines=1
+180 290 41 20	text=Done lines=1
+159 90 83 20	text=Reset data lines=1
+# germanLargestFont
+32 160 254 32	role=staticText label=Daten zurückgesetzt heading=True
+32 216 338 212	role=staticText label=Deine Gesundheitsdaten wurden gelöscht. Ein Admin kann sie bis zum 30. Dez. 2026 wiederherstellen. Dein Konto und deine Anmeldung bestehen weiter.
+32 445 338 48	id=resetData.doneButton role=button label=Fertig actionable=True
+122 90 158 20	role=staticText label=Daten zurücksetzen heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Schließen actionable=True
+32 160 254 32	text=Daten zurückgesetzt lines=1
+32 216 338 212	text=Deine Gesundheitsdaten wurden gelöscht. Ein Admin kann sie bis zum 30. Dez. 2026 wiederherstellen. Dein Konto und deine Anmeldung bestehen weiter. lines=6
+162 451 77 35	text=Fertig lines=1
+162 451 77 35	text=Fertig
+162 451 0 0	text=a a
+162 451 0 0	text=aa
+162 451 77 35	text=Fertig lines=1
+122 90 158 20	text=Daten zurücksetzen lines=1
+# germanLight
+32 160 338 18	role=staticText label=Daten zurückgesetzt heading=True
+32 202 338 78	role=staticText label=Deine Gesundheitsdaten wurden gelöscht. Ein Admin kann sie bis zum 30. Dez. 2026 wiederherstellen. Dein Konto und deine Anmeldung bestehen weiter.
+32 296 338 48	id=resetData.doneButton role=button label=Fertig actionable=True
+122 90 158 20	role=staticText label=Daten zurücksetzen heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Schließen actionable=True
+32 160 338 18	text=Daten zurückgesetzt lines=1
+32 202 338 78	text=Deine Gesundheitsdaten wurden gelöscht. Ein Admin kann sie bis zum 30. Dez. 2026 wiederherstellen. Dein Konto und deine Anmeldung bestehen weiter. lines=4
+178 310 46 20	text=Fertig lines=1
+178 310 45 20	text=Fertig lines=1
+178 310 45 20	text=Fertig lines=1
+122 90 158 20	text=Daten zurücksetzen lines=1
+# koreanLight
+32 160 338 22	role=staticText label=데이터 초기화됨 heading=True
+32 206 338 62	role=staticText label=건강 데이터가 삭제됐어요. 2026년 12월 30일까지는 관리자가 복원할 수 있어요. 계정과 로그인은 계속 유지돼요.
+32 284 338 48	id=resetData.doneButton role=button label=완료 actionable=True
+152 87 98 25	role=staticText label=데이터 초기화 heading=True
+16 78 44 44	id=hl.sheet.close role=button label=닫기 actionable=True
+32 160 338 22	text=데이터 초기화됨 lines=1
+32 206 338 62	text=건강 데이터가 삭제됐어요. 2026년 12월 30일까지는 관리자가 복원할 수 있어요. 계정과 로그인은 계속 유지돼요. lines=3
+185 296 32 25	text=완료 lines=1
+185 296 31 25	text=완료 lines=1
+185 296 31 25	text=완료 lines=1
+152 87 98 25	text=데이터 초기화 lines=1

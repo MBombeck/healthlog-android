@@ -9,14 +9,14 @@
 32 474 338 44	role=staticText label=Wochenbericht, Montags, 08:00
 309 482 61 28	role=switch label=Wochenbericht value=1 actionable=True
 16 542 129 14	id=blocks.end role=staticText label=Ende der Bausteinseite
-154 74 95 20	role=staticText label=Listenzeilen heading=True
+153 74 95 20	role=staticText label=Listenzeilen heading=True
 16 62 44 44	id=BackButton role=button label=Back actionable=True
 16 136 370 15	text=Listenzeile: Datenzeilen ohne Pfeil, Menüzeile mit Pfeil lines=1
 70 167 277 18	text=Befund Hausarztpraxis Dr. Mustermann, Blutbild und Urin lines=1
 70 187 277 30	text=12.11.2026, PDF, 240 KB, Hausarzt, verknüpft mit Besuch lines=2
 32 239 25 18	text=INR lines=1
 32 259 122 14	text=2 Werte, zuletzt 03.11. lines=1
-324 239 23 18	text=1,3 lines=1
+323 239 24 18	text=1,3 lines=1
 272 259 75 14	text=Über Bereich lines=1
 32 299 82 18	text=Magnesium lines=1
 32 319 107 14	text=Heute, Ziel 350 mg lines=1
@@ -28,7 +28,7 @@
 32 479 107 18	text=Wochenbericht lines=1
 32 499 90 14	text=Montags, 08:00 lines=1
 16 542 129 14	text=Ende der Bausteinseite lines=1
-154 74 95 20	text=Listenzeilen lines=1
+153 74 95 20	text=Listenzeilen lines=1
 # germanLargestFont
 0 0 402 874	id=blocks.ready role=other
 16 136 370 64	role=staticText label=Listenzeile: Datenzeilen ohne Pfeil, Menüzeile mit Pfeil heading=True
@@ -40,7 +40,7 @@
 32 977 338 95	role=staticText label=Wochenbericht, Montags, 08:00
 32 1044 61 28	role=switch label=Wochenbericht value=1 actionable=True
 16 1096 238 29	id=blocks.end role=staticText label=Ende der Bausteinseite
-154 74 95 20	role=staticText label=Listenzeilen heading=True
+153 74 95 20	role=staticText label=Listenzeilen heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 16 136 370 64	text=Listenzeile: Datenzeilen ohne Pfeil, Menüzeile mit Pfeil lines=2
 32 254 338 104	text=Befund Hausarztpraxis Dr. Mustermann, Blutbild und Urin lines=3
@@ -51,7 +51,7 @@
 58 538 139 29	text=Über Bereich lines=1
 32 583 140 32	text=Magnesium lines=1
 32 617 198 29	text=Heute, Ziel 350 mg lines=1
-32 650 98 32	text=212 mg lines=1
+32 650 97 32	text=212 mg lines=1
 32 736 191 32	text=iPhone von Alex lines=1
 32 770 240 29	text=Diese Sitzung, Bochum lines=1
 32 866 242 32	text=Benachrichtigungen lines=1
@@ -59,7 +59,7 @@
 32 977 183 32	text=Wochenbericht lines=1
 32 1011 165 29	text=Montags, 08:00 lines=1
 16 1096 238 29	text=Ende der Bausteinseite lines=1
-154 74 95 20	text=Listenzeilen lines=1
+153 74 95 20	text=Listenzeilen lines=1
 # germanLight
 0 0 402 874	id=blocks.ready role=other
 16 136 370 15	role=staticText label=Listenzeile: Datenzeilen ohne Pfeil, Menüzeile mit Pfeil heading=True
@@ -71,14 +71,14 @@
 32 474 338 44	role=staticText label=Wochenbericht, Montags, 08:00
 309 482 61 28	role=switch label=Wochenbericht value=1 actionable=True
 16 542 129 14	id=blocks.end role=staticText label=Ende der Bausteinseite
-154 74 95 20	role=staticText label=Listenzeilen heading=True
+153 74 95 20	role=staticText label=Listenzeilen heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 16 136 370 15	text=Listenzeile: Datenzeilen ohne Pfeil, Menüzeile mit Pfeil lines=1
 70 167 277 18	text=Befund Hausarztpraxis Dr. Mustermann, Blutbild und Urin lines=1
 70 187 277 30	text=12.11.2026, PDF, 240 KB, Hausarzt, verknüpft mit Besuch lines=2
 32 239 25 18	text=INR lines=1
 32 259 122 14	text=2 Werte, zuletzt 03.11. lines=1
-324 239 23 18	text=1,3 lines=1
+323 239 24 18	text=1,3 lines=1
 272 259 75 14	text=Über Bereich lines=1
 32 299 82 18	text=Magnesium lines=1
 32 319 107 14	text=Heute, Ziel 350 mg lines=1
@@ -90,7 +90,7 @@
 32 479 107 18	text=Wochenbericht lines=1
 32 499 90 14	text=Montags, 08:00 lines=1
 16 542 129 14	text=Ende der Bausteinseite lines=1
-154 74 95 20	text=Listenzeilen lines=1
+153 74 95 20	text=Listenzeilen lines=1
 # koreanLight
 0 0 402 874	id=blocks.ready role=other
 16 136 370 15	role=staticText label=Listenzeile: Datenzeilen ohne Pfeil, Menüzeile mit Pfeil heading=True
@@ -102,14 +102,14 @@
 32 474 338 44	role=staticText label=Wochenbericht, Montags, 08:00
 309 482 61 28	role=switch label=Wochenbericht value=1 actionable=True
 16 542 129 14	id=blocks.end role=staticText label=Ende der Bausteinseite
-154 74 95 20	role=staticText label=Listenzeilen heading=True
+153 74 95 20	role=staticText label=Listenzeilen heading=True
 16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
 16 136 370 15	text=Listenzeile: Datenzeilen ohne Pfeil, Menüzeile mit Pfeil lines=1
 70 167 277 18	text=Befund Hausarztpraxis Dr. Mustermann, Blutbild und Urin lines=1
 70 187 277 30	text=12.11.2026, PDF, 240 KB, Hausarzt, verknüpft mit Besuch lines=2
 32 239 25 18	text=INR lines=1
 32 259 122 14	text=2 Werte, zuletzt 03.11. lines=1
-324 239 23 18	text=1,3 lines=1
+323 239 24 18	text=1,3 lines=1
 272 259 75 14	text=Über Bereich lines=1
 32 299 82 18	text=Magnesium lines=1
 32 319 107 14	text=Heute, Ziel 350 mg lines=1
@@ -121,4 +121,4 @@
 32 479 107 18	text=Wochenbericht lines=1
 32 499 90 14	text=Montags, 08:00 lines=1
 16 542 129 14	text=Ende der Bausteinseite lines=1
-154 74 95 20	text=Listenzeilen lines=1
+153 74 95 20	text=Listenzeilen lines=1

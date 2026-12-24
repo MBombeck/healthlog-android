@@ -46,7 +46,7 @@
 16 28 370 15	text=Reminder times lines=1
 44 72 64 20	text=8:00 AM lines=1
 70 133 63 18	text=Add time lines=1
-32 129 0 0	text=Add time
+32 129 63 18	text=Add time lines=1
 16 196 370 15	text=Course window lines=1
 32 240 64 18	text=Starts on lines=1
 254 239 104 20	text=Nov 30, 2026 lines=1
@@ -97,8 +97,8 @@
 32 613 39 32	role=button label=Einheiten pro Dosis value=1 actionable=True
 32 667 338 32	role=switch label=Mitteilungen value=1 actionable=True
 32 721 338 68	role=switch label=Eigene Erinnerungstoleranz value=1 actionable=True
-32 806 152 68	role=staticText label=Toleranz (Minuten)
-192 824 75 32	role=staticText label=1.440
+32 806 153 68	role=staticText label=Toleranz (Minuten)
+193 824 74 32	role=staticText label=1.440
 276 824 47 32	role=button label=Verringern actionable=True
 323 824 47 32	role=button label=Erhöhen actionable=True
 152 90 99 20	role=staticText label=Medikament heading=True
@@ -134,8 +134,8 @@
 32 613 11 32	text=1 lines=1
 32 667 149 32	text=Mitteilungen lines=1
 32 721 269 68	text=Eigene Erinnerungstoleranz lines=2
-32 806 152 68	text=Toleranz (Minuten) lines=2
-192 824 75 32	text=1.440 lines=1
+32 806 153 68	text=Toleranz (Minuten) lines=2
+193 824 74 32	text=1.440 lines=1
 152 90 99 20	text=Medikament lines=1
 # germanLight
 32 -302 338 20	role=textField label=z. B. Ozempic actionable=True
@@ -185,7 +185,7 @@
 16 28 370 15	text=Erinnerungszeiten lines=1
 44 72 46 20	text=08:00 lines=1
 70 133 110 18	text=Zeit hinzufügen lines=1
-32 129 0 0	text=Zeit hinzufügen
+32 129 110 18	text=Zeit hinzufügen lines=1
 16 196 370 15	text=Behandlungszeitraum lines=1
 32 240 80 18	text=Beginnt am lines=1
 250 239 108 20	text=30. Nov. 2026 lines=1
@@ -240,7 +240,7 @@
 226 854 42 18	role=staticText label=1,440
 276 847 47 32	role=button label=감소 actionable=True
 323 847 47 32	role=button label=증가 actionable=True
-175 88 51 25	role=staticText label=약 추가 heading=True
+175 87 51 25	role=staticText label=약 추가 heading=True
 16 78 44 44	id=hl.sheet.close role=button label=취소 actionable=True
 342 78 44 44	id=hl.sheet.confirm role=button label=추가 actionable=True
 32 -320 338 25	lines=1
@@ -255,7 +255,7 @@
 16 20 370 19	text=알림 시각 lines=1
 44 64 71 25	text=오전 8:00 lines=1
 70 125 59 22	text=시각 추가 lines=1
-32 123 0 0	text=시각 추가
+32 123 59 22	text=시각 추가 lines=1
 16 190 370 19	text=복용 기간 lines=1
 32 236 42 22	text=시작일 lines=1
 229 235 129 25	text=2026년 11월 30일 lines=1
@@ -276,4 +276,4 @@
 32 792 154 22	text=알림 유예 시간 직접 설정 lines=1
 32 852 186 22	text=유예 시간 (분) lines=1
 226 854 42 18	text=1,440 lines=1
-175 88 51 25	text=약 추가 lines=1
+175 87 51 25	text=약 추가 lines=1

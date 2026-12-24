@@ -1,0 +1,134 @@
+# englishDark
+0 0 402 874	id=setup.flow role=other
+16 62 44 44	id=setup.flow.back role=button label=Back actionable=True
+342 62 44 44	id=setup.flow.close role=button label=Finish later actionable=True
+16 106 370 4	id=setup.progress role=other label=Setup progress value=Section 1 of 4
+16 173 370 82	role=staticText label=What do you want to keep an eye on? heading=True
+16 267 370 38	role=staticText label=Pick as many as you like; they decide which modules are on.
+32 329 338 44	id=setup.areas.blood-pressure role=button label=Blood pressure actionable=True selected=True
+32 389 338 44	id=setup.areas.weight-body role=button label=Weight and body actionable=True
+32 449 338 44	id=setup.areas.glucose role=button label=Blood glucose actionable=True
+32 509 338 44	id=setup.areas.sleep role=button label=Sleep and recovery actionable=True selected=True
+32 569 338 44	id=setup.areas.mood role=button label=Mood and mental wellbeing actionable=True
+32 629 338 44	id=setup.areas.cycle role=button label=Cycle actionable=True
+32 689 338 44	id=setup.areas.activity role=button label=Activity and workouts actionable=True
+32 749 338 44	id=setup.areas.labs role=button label=Lab results actionable=True
+32 809 338 44	id=setup.areas.illness role=button label=Illnesses and symptoms actionable=True
+16 728 370 48	id=setup.step.continue role=button label=Continue actionable=True
+16 788 370 44	id=setup.step.skip role=button label=Skip actionable=True
+16 173 370 82	text=What do you want to keep an eye on? lines=2
+16 267 370 38	text=Pick as many as you like; they decide which modules are on. lines=2
+68 342 106 18	text=Blood pressure lines=1
+68 402 119 18	text=Weight and body lines=1
+68 462 100 18	text=Blood glucose lines=1
+68 522 137 18	text=Sleep and recovery lines=1
+68 582 194 18	text=Mood and mental wellbeing lines=1
+68 642 40 18	text=Cycle lines=1
+68 702 152 18	text=Activity and workouts lines=1
+68 762 78 18	text=Lab results lines=1
+68 822 168 18	text=Illnesses and symptoms lines=1
+165 742 72 20	text=Continue lines=1
+165 742 72 20	text=Continue lines=1
+165 742 72 20	text=Continue lines=1
+185 801 31 18	text=Skip lines=1
+# germanLargestFont
+0 0 402 874	id=setup.flow role=other
+16 62 64 64	id=setup.flow.back role=button label=Zurück actionable=True
+322 62 64 64	id=setup.flow.close role=button label=Später fertig machen actionable=True
+16 126 370 4	id=setup.progress role=other label=Fortschritt der Einrichtung value=Abschnitt 1 von 4
+16 193 370 100	role=staticText label=Worauf möchtest du achten? heading=True
+16 305 370 104	role=staticText label=Wähle beliebig viele; sie entscheiden, welche Module eingeschaltet sind.
+32 434 338 44	id=setup.areas.blood-pressure role=button label=Blutdruck actionable=True selected=True
+32 494 338 44	id=setup.areas.weight-body role=button label=Gewicht und Körper actionable=True
+32 554 338 44	id=setup.areas.glucose role=button label=Blutzucker actionable=True
+32 614 338 44	id=setup.areas.sleep role=button label=Schlaf und Erholung actionable=True selected=True
+32 674 338 104	id=setup.areas.mood role=button label=Stimmung und seelisches Wohlbefinden actionable=True
+32 794 338 44	id=setup.areas.cycle role=button label=Zyklus actionable=True
+32 854 338 44	id=setup.areas.activity role=button label=Aktivität und Training actionable=True
+32 914 338 44	id=setup.areas.labs role=button label=Laborwerte actionable=True
+32 974 338 68	id=setup.areas.illness role=button label=Krankheiten und Symptome actionable=True
+16 728 370 48	id=setup.step.continue role=button label=Weiter actionable=True
+16 788 370 44	id=setup.step.skip role=button label=Überspringen actionable=True
+16 193 370 100	text=Worauf möchtest du achten? lines=2
+16 305 370 104	text=Wähle beliebig viele; sie entscheiden, welche Module eingeschaltet sind. lines=3
+84 440 116 32	text=Blutdruck lines=1
+84 500 238 32	text=Gewicht und Körper lines=1
+84 560 128 32	text=Blutzucker lines=1
+84 620 242 32	text=Schlaf und Erholung lines=1
+84 674 286 104	text=Stimmung und seelisches Wohlbefinden lines=3
+84 800 80 32	text=Zyklus lines=1
+84 860 254 32	text=Aktivität und Training lines=1
+84 920 137 32	text=Laborwerte lines=1
+84 974 286 68	text=Krankheiten und Symptome lines=2
+158 735 86 35	text=Weiter lines=1
+158 735 86 35	text=Weiter
+158 735 0 0	text=a a
+158 735 0 0	text=aa
+158 735 86 35	text=Weiter lines=1
+117 794 167 32	text=Überspringen lines=1
+# germanLight
+0 0 402 874	id=setup.flow role=other
+16 62 44 44	id=setup.flow.back role=button label=Zurück actionable=True
+342 62 44 44	id=setup.flow.close role=button label=Später fertig machen actionable=True
+16 106 370 4	id=setup.progress role=other label=Fortschritt der Einrichtung value=Abschnitt 1 von 4
+16 173 370 82	role=staticText label=Worauf möchtest du achten? heading=True
+16 267 370 38	role=staticText label=Wähle beliebig viele; sie entscheiden, welche Module eingeschaltet sind.
+32 329 338 44	id=setup.areas.blood-pressure role=button label=Blutdruck actionable=True selected=True
+32 389 338 44	id=setup.areas.weight-body role=button label=Gewicht und Körper actionable=True
+32 449 338 44	id=setup.areas.glucose role=button label=Blutzucker actionable=True
+32 509 338 44	id=setup.areas.sleep role=button label=Schlaf und Erholung actionable=True selected=True
+32 569 338 44	id=setup.areas.mood role=button label=Stimmung und seelisches Wohlbefinden actionable=True
+32 629 338 44	id=setup.areas.cycle role=button label=Zyklus actionable=True
+32 689 338 44	id=setup.areas.activity role=button label=Aktivität und Training actionable=True
+32 749 338 44	id=setup.areas.labs role=button label=Laborwerte actionable=True
+32 809 338 44	id=setup.areas.illness role=button label=Krankheiten und Symptome actionable=True
+16 728 370 48	id=setup.step.continue role=button label=Weiter actionable=True
+16 788 370 44	id=setup.step.skip role=button label=Überspringen actionable=True
+16 173 370 82	text=Worauf möchtest du achten? lines=2
+16 267 370 38	text=Wähle beliebig viele; sie entscheiden, welche Module eingeschaltet sind. lines=2
+68 342 68 18	text=Blutdruck lines=1
+68 402 140 18	text=Gewicht und Körper lines=1
+68 462 75 18	text=Blutzucker lines=1
+68 522 142 18	text=Schlaf und Erholung lines=1
+68 582 282 18	text=Stimmung und seelisches Wohlbefinden lines=1
+68 642 47 18	text=Zyklus lines=1
+68 702 150 18	text=Aktivität und Training lines=1
+68 762 81 18	text=Laborwerte lines=1
+68 822 195 18	text=Krankheiten und Symptome lines=1
+175 742 52 20	text=Weiter lines=1
+175 742 51 20	text=Weiter lines=1
+175 742 51 20	text=Weiter lines=1
+152 801 98 18	text=Überspringen lines=1
+# koreanLight
+0 0 402 874	id=setup.flow role=other
+16 62 44 44	id=setup.flow.back role=button label=뒤로 actionable=True
+342 62 44 44	id=setup.flow.close role=button label=나중에 마치기 actionable=True
+16 106 370 4	id=setup.progress role=other label=설정 진행 상황 value=4개 중 1번째 단계
+16 173 370 91	role=staticText label=무엇을 관심 있게 보고 싶으신가요? heading=True
+16 277 370 42	role=staticText label=원하는 만큼 고르세요. 고른 항목에 따라 켜지는 모듈이 정해집니다.
+32 343 338 44	id=setup.areas.blood-pressure role=button label=혈압 actionable=True selected=True
+32 403 338 44	id=setup.areas.weight-body role=button label=체중과 신체 actionable=True
+32 463 338 44	id=setup.areas.glucose role=button label=혈당 actionable=True
+32 523 338 44	id=setup.areas.sleep role=button label=수면과 회복 actionable=True selected=True
+32 583 338 44	id=setup.areas.mood role=button label=기분과 정신 건강 actionable=True
+32 643 338 44	id=setup.areas.cycle role=button label=생리 주기 actionable=True
+32 703 338 44	id=setup.areas.activity role=button label=활동과 운동 actionable=True
+32 763 338 44	id=setup.areas.labs role=button label=검사 결과 actionable=True
+32 823 338 44	id=setup.areas.illness role=button label=질병과 증상 actionable=True
+16 728 370 48	id=setup.step.continue role=button label=계속 actionable=True
+16 788 370 44	id=setup.step.skip role=button label=건너뛰기 actionable=True
+16 173 370 91	text=무엇을 관심 있게 보고 싶으신가요? lines=2
+16 277 370 42	text=원하는 만큼 고르세요. 고른 항목에 따라 켜지는 모듈이 정해집니다. lines=2
+68 354 28 22	text=혈압 lines=1
+68 414 73 22	text=체중과 신체 lines=1
+68 474 28 22	text=혈당 lines=1
+68 534 73 22	text=수면과 회복 lines=1
+68 594 105 22	text=기분과 정신 건강 lines=1
+68 654 59 22	text=생리 주기 lines=1
+68 714 73 22	text=활동과 운동 lines=1
+68 774 59 22	text=검사 결과 lines=1
+68 834 73 22	text=질병과 증상 lines=1
+185 740 32 25	text=계속 lines=1
+185 740 31 25	text=계속 lines=1
+185 740 31 25	text=계속 lines=1
+173 799 56 22	text=건너뛰기 lines=1

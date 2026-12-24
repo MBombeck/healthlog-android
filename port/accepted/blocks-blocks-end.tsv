@@ -50,12 +50,12 @@
 286 779 57 18	text=Gewicht lines=1
 28 819 44 18	text=Schlaf lines=1
 104 819 53 18	text=Schritte lines=1
-16 772 0 0	text=Übersicht
-16 772 0 0	text=Puls
-16 772 0 0	text=Blutdruck
-16 772 0 0	text=Gewicht
-16 772 0 0	text=Schlaf
-16 772 0 0	text=Schritte
+16 772 50 18	text=Übersicht lines=1
+16 772 30 18	text=Puls lines=1
+16 772 50 18	text=Blutdruck lines=1
+16 772 50 18	text=Gewicht lines=1
+16 772 44 18	text=Schlaf lines=1
+16 772 50 18	text=Schritte lines=1
 16 860 129 14	text=Ende der Bausteinseite lines=1
 165 74 71 20	text=Aktionen lines=1
 # germanLargestFont
@@ -69,7 +69,7 @@
 32 67 338 72	role=staticText label=Schlaf und Ruhepuls hängen zusammen.
 32 144 338 44	role=button label=Den Coach fragen actionable=True
 32 192 178 30	role=staticText label=Wetterdaten von
-214 192 156 64	role=button label=Open-Meteo.com actionable=True
+214 192 149 64	role=button label=Open-Meteo.com actionable=True
 16 296 370 30	role=staticText label=Mehr laden: Link und Laden heading=True
 16 334 370 44	id=hl.loadMore role=button label=Mehr laden actionable=True
 194 409 14 14	id=hl.loadMore role=other label=Wird geladen
@@ -116,12 +116,12 @@
 28 793 96 32	text=Gewicht lines=1
 156 793 73 32	text=Schlaf lines=1
 261 793 90 32	text=Schritte lines=1
-16 741 0 0	text=Übersicht
-16 741 0 0	text=Puls
-16 741 0 0	text=Blutdruck
-16 741 0 0	text=Gewicht
-16 741 0 0	text=Schlaf
-16 741 0 0	text=Schritte
+16 741 50 104	text=Übersicht lines=3
+16 741 49 32	text=Puls lines=1
+16 741 50 104	text=Blutdruck lines=3
+16 741 50 104	text=Gewicht lines=3
+16 741 50 68	text=Schlaf lines=2
+16 741 50 68	text=Schritte lines=2
 16 845 238 29	text=Ende der Bausteinseite lines=1
 165 74 71 20	text=Aktionen lines=1
 # germanLight
@@ -176,12 +176,12 @@
 286 779 57 18	text=Gewicht lines=1
 28 819 44 18	text=Schlaf lines=1
 104 819 53 18	text=Schritte lines=1
-16 772 0 0	text=Übersicht
-16 772 0 0	text=Puls
-16 772 0 0	text=Blutdruck
-16 772 0 0	text=Gewicht
-16 772 0 0	text=Schlaf
-16 772 0 0	text=Schritte
+16 772 50 18	text=Übersicht lines=1
+16 772 30 18	text=Puls lines=1
+16 772 50 18	text=Blutdruck lines=1
+16 772 50 18	text=Gewicht lines=1
+16 772 44 18	text=Schlaf lines=1
+16 772 50 18	text=Schritte lines=1
 16 860 129 14	text=Ende der Bausteinseite lines=1
 165 74 71 20	text=Aktionen lines=1
 # koreanLight
@@ -236,11 +236,11 @@
 286 779 57 18	text=Gewicht lines=1
 28 819 44 18	text=Schlaf lines=1
 104 819 53 18	text=Schritte lines=1
-16 772 0 0	text=Übersicht
-16 772 0 0	text=Puls
-16 772 0 0	text=Blutdruck
-16 772 0 0	text=Gewicht
-16 772 0 0	text=Schlaf
-16 772 0 0	text=Schritte
+16 772 50 18	text=Übersicht lines=1
+16 772 30 18	text=Puls lines=1
+16 772 50 18	text=Blutdruck lines=1
+16 772 50 18	text=Gewicht lines=1
+16 772 44 18	text=Schlaf lines=1
+16 772 50 18	text=Schritte lines=1
 16 860 129 14	text=Ende der Bausteinseite lines=1
 165 74 71 20	text=Aktionen lines=1

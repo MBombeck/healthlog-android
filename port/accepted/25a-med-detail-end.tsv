@@ -39,32 +39,32 @@
 32 792 338 18	role=staticText label=Related heading=True
 32 830 338 44	id=related.row.medication role=button label=Medication, Naproxen, May 11, 2026 actionable=True
 32 890 338 44	id=related.row.encounter role=staticText label=Visit, Hausarzt, Nov 3, 2026
-165 74 73 20	role=staticText label=Lisinopril heading=True
+164 74 73 20	role=staticText label=Lisinopril heading=True
 16 62 44 44	id=BackButton role=button label=Back actionable=True
 342 62 44 44	id=MedicationDetail.menu role=button label=More actionable=True
 88 -887 73 20	text=Lisinopril lines=1
 88 -865 41 18	text=10 mg lines=1
 40 -829 89 14	text=Blood pressure lines=1
 32 -799 34 18	text=Note lines=1
-207 -799 163 18	text=Mit einem Glas Wasser lines=1
+206 -799 164 18	text=Mit einem Glas Wasser lines=1
 32 -777 31 18	text=Plan lines=1
-271 -777 99 18	text=Daily 8:00 AM lines=1
+270 -777 100 18	text=Daily 8:00 AM lines=1
 32 -755 94 18	text=Dose window lines=1
 138 -755 232 38	text=8:00 AM: Intake window 7:00 AM to 9:00 AM lines=2
 32 -713 77 18	text=Last intake lines=1
-262 -713 108 18	text=today, 8:05 AM lines=1
+261 -713 109 18	text=today, 8:05 AM lines=1
 32 -691 80 18	text=Next intake lines=1
-233 -691 137 18	text=tomorrow, 8:00 AM lines=1
+232 -691 138 18	text=tomorrow, 8:00 AM lines=1
 56 -657 37 14	text=Active lines=1
 32 -591 338 18	text=Today lines=1
 32 -548 59 18	text=8:00 AM lines=1
-263 -548 107 18	text=Taken 8:05 AM lines=1
+262 -548 108 18	text=Taken 8:05 AM lines=1
 32 -518 162 15	text=No dose is left open today. lines=1
 32 -455 338 18	text=Reminders lines=1
 32 -413 338 58	text=Reminder for the dose at 8:00 AM. Current dose 8:00 AM: due from 7:00 AM, overdue from 9:00 AM, missed from 3:00 PM. lines=3
 16 -315 370 20	text=Compliance over 30 days lines=1
-32 -271 55 33	text=93% lines=1
-32 -235 177 14	text=You missed 2 doses in 30 days. lines=1
+32 -271 61 33	text=93% lines=1
+32 -235 180 14	text=You missed 2 doses in 30 days. lines=1
 46 -213 46 14	text=Sources lines=1
 16 -155 370 20	text=History lines=1
 32 -114 117 18	text=Nov 30, 8:05 AM lines=1
@@ -102,14 +102,14 @@
 32 649 206 18	text=Jan 10, 2025 to Dec 20, 2025 lines=1
 32 669 197 14	text=Ended on Dec 20, 2025 at 6:30 PM lines=1
 127 710 148 20	text=Start a new course lines=1
-127 710 0 0	text=Start a new course
-127 710 0 0	text=Start a new course
+127 710 146 20	text=Start a new course lines=1
+127 710 146 20	text=Start a new course lines=1
 32 792 338 18	text=Related lines=1
 70 835 68 18	text=Naproxen lines=1
 70 855 74 14	text=May 11, 2026 lines=1
 70 895 63 18	text=Hausarzt lines=1
 70 915 70 14	text=Nov 3, 2026 lines=1
-165 74 73 20	text=Lisinopril lines=1
+164 74 73 20	text=Lisinopril lines=1
 # germanLargestFont
 32 -2398 119 35	role=staticText label=Lisinopril
 32 -2361 70 32	role=staticText label=10 mg
@@ -151,45 +151,45 @@
 32 720 121 32	role=staticText label=Verknüpft heading=True
 32 773 338 101	id=related.row.medication role=button label=Medikament, Naproxen, 11. Mai 2026 actionable=True
 32 890 338 101	id=related.row.encounter role=staticText label=Termin, Hausarzt, 3. Nov. 2026
-165 74 73 20	role=staticText label=Lisinopril heading=True
+164 74 73 20	role=staticText label=Lisinopril heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
-322 62 64 44	id=MedicationDetail.menu role=button label=Mehr actionable=True
+342 62 44 44	id=MedicationDetail.menu role=button label=Mehr actionable=True
 32 -2398 119 35	text=Lisinopril lines=1
 32 -2361 70 32	text=10 mg lines=1
 40 -2313 179 29	text=Blutdrucksenker lines=1
 32 -2268 95 32	text=Hinweis lines=1
-32 -2234 281 32	text=Mit einem Glas Wasser lines=1
+32 -2234 278 32	text=Mit einem Glas Wasser lines=1
 32 -2198 52 32	text=Plan lines=1
-32 -2163 173 32	text=Täglich 08:00 lines=1
+32 -2163 171 32	text=Täglich 08:00 lines=1
 32 -2127 130 32	text=Zeitfenster lines=1
 32 -2093 338 68	text=08:00: Einnahmefenster 07:00 bis 09:00 lines=2
 32 -2020 200 32	text=Letzte Einnahme lines=1
-32 -1986 160 32	text=heute, 08:05 lines=1
+32 -1986 159 32	text=heute, 08:05 lines=1
 32 -1950 225 32	text=Nächste Einnahme lines=1
-32 -1915 185 32	text=morgen, 08:00 lines=1
+32 -1915 183 32	text=morgen, 08:00 lines=1
 69 -1867 57 29	text=Aktiv lines=1
 32 -1786 74 32	text=Heute lines=1
 32 -1730 72 32	text=08:00 lines=1
-32 -1695 225 32	text=Genommen 08:05 lines=1
+32 -1695 224 32	text=Genommen 08:05 lines=1
 32 -1651 338 64	text=Für heute ist keine Dosis mehr offen. lines=2
 32 -1539 166 32	text=Erinnerungen lines=1
 32 -1482 338 140	text=Erinnerung für die Dosis um 08:00. Aktuelle Dosis 08:00: fällig ab 07:00, überfällig ab 09:00, verpasst ab 15:00. lines=4
 16 -1302 370 35	text=Therapietreue über 30 Tage lines=1
-32 -1243 78 45	text=93 % lines=1
+32 -1243 86 45	text=93 % lines=1
 32 -1196 307 61	text=In 30 Tagen hast du 2 Dosen verpasst. lines=2
 58 -1128 79 29	text=Quellen lines=1
 16 -1055 370 35	text=Verlauf lines=1
 32 -1004 182 32	text=30. Nov., 08:05 lines=1
 32 -970 48 29	text=Web lines=1
-32 -937 81 32	text=10 mg lines=1
+32 -937 80 32	text=10 mg lines=1
 32 -903 125 29	text=Genommen lines=1
 32 -858 168 32	text=29. Nov., 11:20 lines=1
 32 -824 299 29	text=Für die Dosis um 08:00, Web lines=1
-32 -791 81 32	text=10 mg lines=1
+32 -791 80 32	text=10 mg lines=1
 32 -757 230 29	text=Verspätet genommen lines=1
 32 -712 173 32	text=28. Nov., 17:00 lines=1
 32 -678 338 61	text=Fällig gewesen: 08:00, Erinnerung lines=2
-32 -613 64 32	text=5 mg lines=1
+32 -613 63 32	text=5 mg lines=1
 32 -579 177 29	text=Außerplanmäßig lines=1
 32 -534 182 32	text=28. Nov., 08:00 lines=1
 32 -498 94 29	text=Verpasst lines=1
@@ -219,13 +219,13 @@
 154 634 94 35	text=starten lines=1
 48 599 0 0	text=a a
 48 599 0 0	text=aa
-48 595 0 0	text=Neue Einnahmephase starten
+48 595 306 35	text=Neue Einnahmephase starten lines=1
 32 720 121 32	text=Verknüpft lines=1
 32 811 115 32	text=Naproxen lines=1
 32 845 128 29	text=11. Mai 2026 lines=1
 32 928 107 32	text=Hausarzt lines=1
 32 962 131 29	text=3. Nov. 2026 lines=1
-165 74 73 20	text=Lisinopril lines=1
+164 74 73 20	text=Lisinopril lines=1
 # germanLight
 88 -900 73 20	role=staticText label=Lisinopril
 88 -878 41 18	role=staticText label=10 mg
@@ -267,32 +267,32 @@
 32 792 338 18	role=staticText label=Verknüpft heading=True
 32 830 338 44	id=related.row.medication role=button label=Medikament, Naproxen, 11. Mai 2026 actionable=True
 32 890 338 44	id=related.row.encounter role=staticText label=Termin, Hausarzt, 3. Nov. 2026
-165 74 73 20	role=staticText label=Lisinopril heading=True
+164 74 73 20	role=staticText label=Lisinopril heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 342 62 44 44	id=MedicationDetail.menu role=button label=Mehr actionable=True
 88 -900 73 20	text=Lisinopril lines=1
 88 -878 41 18	text=10 mg lines=1
 40 -842 97 14	text=Blutdrucksenker lines=1
 32 -812 56 18	text=Hinweis lines=1
-207 -812 163 18	text=Mit einem Glas Wasser lines=1
+206 -812 164 18	text=Mit einem Glas Wasser lines=1
 32 -790 31 18	text=Plan lines=1
-272 -790 98 18	text=Täglich 08:00 lines=1
+271 -790 99 18	text=Täglich 08:00 lines=1
 32 -768 77 18	text=Zeitfenster lines=1
 121 -768 249 38	text=08:00: Einnahmefenster 07:00 bis 09:00 lines=2
 32 -726 117 18	text=Letzte Einnahme lines=1
-279 -726 91 18	text=heute, 08:05 lines=1
+277 -726 93 18	text=heute, 08:05 lines=1
 32 -704 131 18	text=Nächste Einnahme lines=1
-265 -704 105 18	text=morgen, 08:00 lines=1
+263 -704 107 18	text=morgen, 08:00 lines=1
 56 -670 30 14	text=Aktiv lines=1
 32 -603 338 18	text=Heute lines=1
 32 -561 42 18	text=08:00 lines=1
-241 -561 129 18	text=Genommen 08:05 lines=1
+240 -561 130 18	text=Genommen 08:05 lines=1
 32 -531 221 15	text=Für heute ist keine Dosis mehr offen. lines=1
 32 -468 338 18	text=Erinnerungen lines=1
 32 -425 338 58	text=Erinnerung für die Dosis um 08:00. Aktuelle Dosis 08:00: fällig ab 07:00, überfällig ab 09:00, verpasst ab 15:00. lines=3
 16 -327 370 20	text=Therapietreue über 30 Tage lines=1
-32 -283 58 33	text=93 % lines=1
-32 -248 217 14	text=In 30 Tagen hast du 2 Dosen verpasst. lines=1
+32 -283 64 33	text=93 % lines=1
+32 -248 219 14	text=In 30 Tagen hast du 2 Dosen verpasst. lines=1
 46 -226 43 14	text=Quellen lines=1
 16 -167 370 20	text=Verlauf lines=1
 32 -126 108 18	text=30. Nov., 08:05 lines=1
@@ -330,14 +330,14 @@
 32 649 221 18	text=10. Jan. 2025 bis 20. Dez. 2025 lines=1
 32 669 205 14	text=Beendet am 20. Dez. 2025 um 18:30 lines=1
 85 710 232 20	text=Neue Einnahmephase starten lines=1
-85 710 0 0	text=Neue Einnahmephase starten
-85 710 0 0	text=Neue Einnahmephase starten
+85 710 231 20	text=Neue Einnahmephase starten lines=1
+85 710 231 20	text=Neue Einnahmephase starten lines=1
 32 792 338 18	text=Verknüpft lines=1
 70 835 68 18	text=Naproxen lines=1
 70 855 70 14	text=11. Mai 2026 lines=1
 70 895 63 18	text=Hausarzt lines=1
 70 915 73 14	text=3. Nov. 2026 lines=1
-165 74 73 20	text=Lisinopril lines=1
+164 74 73 20	text=Lisinopril lines=1
 # koreanLight
 88 -964 73 20	role=staticText label=Lisinopril
 88 -941 41 18	role=staticText label=10 mg
@@ -379,16 +379,16 @@
 32 788 338 22	role=staticText label=관련 항목 heading=True
 32 830 338 44	id=related.row.medication role=button label=약, Naproxen, 2026년 5월 11일 actionable=True
 32 890 338 44	id=related.row.encounter role=staticText label=진료, Hausarzt, 2026년 11월 3일
-165 74 73 20	role=staticText label=Lisinopril heading=True
+164 74 73 20	role=staticText label=Lisinopril heading=True
 16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
 342 62 44 44	id=MedicationDetail.menu role=button label=더 보기 actionable=True
 88 -964 73 20	text=Lisinopril lines=1
 88 -941 41 18	text=10 mg lines=1
 40 -906 23 18	text=혈압 lines=1
 32 -872 28 22	text=메모 lines=1
-207 -869 163 18	text=Mit einem Glas Wasser lines=1
+206 -869 164 18	text=Mit einem Glas Wasser lines=1
 32 -846 28 22	text=계획 lines=1
-274 -846 96 22	text=매일 오전 8:00 lines=1
+273 -846 97 22	text=매일 오전 8:00 lines=1
 32 -820 73 22	text=복용 시간대 lines=1
 117 -820 253 42	text=오전 8:00: 복용 가능 시간 오전 7:00~오전 9:00 lines=2
 32 -774 73 22	text=마지막 복용 lines=1
@@ -398,13 +398,13 @@
 56 -710 23 18	text=활성 lines=1
 32 -640 338 22	text=오늘 lines=1
 32 -593 64 22	text=오전 8:00 lines=1
-260 -593 110 22	text=복용함 오전 8:05 lines=1
+259 -593 111 22	text=복용함 오전 8:05 lines=1
 32 -559 136 19	text=오늘 남은 용량이 없어요. lines=1
 32 -492 338 22	text=알림 lines=1
 32 -446 338 62	text=오전 8:00 복용 알림이 와요. 현재 복용 오전 8:00: 오전 7:00부터 복용 시간, 오전 9:00부터 시간 지남, 오후 3:00부터 놓침. lines=3
 16 -344 370 25	text=30일 복약 순응도 lines=1
-32 -295 55 33	text=93% lines=1
-32 -260 126 18	text=30일 동안 2회 놓쳤어요. lines=1
+32 -295 61 33	text=93% lines=1
+32 -260 127 18	text=30일 동안 2회 놓쳤어요. lines=1
 46 -234 23 18	text=출처 lines=1
 16 -172 370 25	text=기록 lines=1
 32 -130 134 22	text=11월 30일, 오전 8:05 lines=1
@@ -442,11 +442,11 @@
 32 641 286 22	text=2025년 1월 10일부터 2025년 12월 20일까지 lines=1
 32 665 200 18	text=2025년 12월 20일 오후 6:30에 종료됨 lines=1
 140 703 122 25	text=새 복용 기간 시작 lines=1
-140 703 0 0	text=새 복용 기간 시작
-140 703 0 0	text=새 복용 기간 시작
+140 703 120 25	text=새 복용 기간 시작 lines=1
+140 703 120 25	text=새 복용 기간 시작 lines=1
 32 788 338 22	text=관련 항목 lines=1
 70 833 68 18	text=Naproxen lines=1
 70 853 87 18	text=2026년 5월 11일 lines=1
 70 893 63 18	text=Hausarzt lines=1
 70 913 87 18	text=2026년 11월 3일 lines=1
-165 74 73 20	text=Lisinopril lines=1
+164 74 73 20	text=Lisinopril lines=1

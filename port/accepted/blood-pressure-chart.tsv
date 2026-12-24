@@ -51,7 +51,7 @@
 284 268 41 14	text=Nov 22 lines=1
 32 294 38 14	text=mmHg lines=1
 162 302 111 14	text=Mo., 16. Nov., 08:41 lines=1
-162 318 73 24	text=126/81 lines=1
+162 318 74 24	text=126/81 lines=1
 240 326 37 14	text=mmHg lines=1
 41 489 15 14	text=60 lines=1
 41 453 15 14	text=80 lines=1
@@ -64,7 +64,7 @@
 284 500 41 14	text=Nov 22 lines=1
 32 526 38 14	text=mmHg lines=1
 247 534 111 14	text=Mo., 16. Nov., 08:41 lines=1
-247 550 73 24	text=122/76 lines=1
+247 550 74 24	text=122/76 lines=1
 325 558 37 14	text=mmHg lines=1
 41 721 15 14	text=60 lines=1
 41 685 15 14	text=80 lines=1
@@ -92,7 +92,7 @@
 278 352 92 26	role=other label=Obere Referenzlinie value=129 mmHg, Ziel oben
 272 438 98 26	role=other label=Untere Referenzlinie value=70 mmHg, Ziel unten
 278 425 92 26	role=other label=Obere Referenzlinie value=79 mmHg, Ziel oben
-121 294 214 87	role=other label=Mo., 16. Nov., 08:41, 126/81 mmHg
+121 294 215 87	role=other label=Mo., 16. Nov., 08:41, 126/81 mmHg
 46 467 29 29	role=staticText label=60
 46 438 29 29	role=staticText label=80
 36 408 38 29	role=staticText label=100
@@ -104,7 +104,7 @@
 32 526 72 29	role=staticText label=mmHg
 254 568 116 26	role=other label=Obere Referenzlinie value=140 mmHg, Obergrenze
 366 641 4 26	role=other label=Obere Referenzlinie value=90 mmHg
-156 526 214 87	role=other label=Mo., 16. Nov., 08:41, 122/76 mmHg
+155 526 215 87	role=other label=Mo., 16. Nov., 08:41, 122/76 mmHg
 46 699 29 29	role=staticText label=60
 46 670 29 29	role=staticText label=80
 36 640 38 29	role=staticText label=100
@@ -124,7 +124,7 @@
 286 253 84 29	text=23. Nov. lines=1
 32 294 72 29	text=mmHg lines=1
 129 302 196 29	text=Mo., 16. Nov., 08:41 lines=1
-129 333 124 41	text=126/81 lines=1
+129 333 125 41	text=126/81 lines=1
 258 342 70 29	text=mmHg lines=1
 46 467 29 29	text=60 lines=1
 46 438 29 29	text=80 lines=1
@@ -135,8 +135,8 @@
 158 485 70 29	text=9. Nov. lines=1
 286 485 84 29	text=23. Nov. lines=1
 32 526 72 29	text=mmHg lines=1
-164 534 196 29	text=Mo., 16. Nov., 08:41 lines=1
-164 565 124 41	text=122/76 lines=1
+163 534 196 29	text=Mo., 16. Nov., 08:41 lines=1
+163 565 125 41	text=122/76 lines=1
 292 574 70 29	text=mmHg lines=1
 46 699 29 29	text=60 lines=1
 46 670 29 29	text=80 lines=1
@@ -199,7 +199,7 @@
 294 268 47 14	text=23. Nov. lines=1
 32 294 38 14	text=mmHg lines=1
 162 302 111 14	text=Mo., 16. Nov., 08:41 lines=1
-162 318 73 24	text=126/81 lines=1
+162 318 74 24	text=126/81 lines=1
 240 326 37 14	text=mmHg lines=1
 41 489 15 14	text=60 lines=1
 41 453 15 14	text=80 lines=1
@@ -212,7 +212,7 @@
 294 500 47 14	text=23. Nov. lines=1
 32 526 38 14	text=mmHg lines=1
 247 534 111 14	text=Mo., 16. Nov., 08:41 lines=1
-247 550 73 24	text=122/76 lines=1
+247 550 74 24	text=122/76 lines=1
 325 558 37 14	text=mmHg lines=1
 41 721 15 14	text=60 lines=1
 41 685 15 14	text=80 lines=1
@@ -276,7 +276,7 @@
 284 264 50 18	text=11월 22일 lines=1
 32 294 38 14	text=mmHg lines=1
 162 302 111 14	text=Mo., 16. Nov., 08:41 lines=1
-162 318 73 24	text=126/81 lines=1
+162 318 74 24	text=126/81 lines=1
 240 326 37 14	text=mmHg lines=1
 41 485 15 14	text=60 lines=1
 41 451 15 14	text=80 lines=1
@@ -289,7 +289,7 @@
 284 496 50 18	text=11월 22일 lines=1
 32 526 38 14	text=mmHg lines=1
 247 534 111 14	text=Mo., 16. Nov., 08:41 lines=1
-247 550 73 24	text=122/76 lines=1
+247 550 74 24	text=122/76 lines=1
 325 558 37 14	text=mmHg lines=1
 41 717 15 14	text=60 lines=1
 41 683 15 14	text=80 lines=1

@@ -2,8 +2,8 @@
 16 -334 235 41	id=insights.page.header.title.bloodPressure role=staticText label=Blood pressure heading=True
 342 -334 44 44	id=insights.metric.info.bloodPressure role=button label=About Blood pressure actionable=True
 16 -266 370 20	role=staticText label=Last measurement heading=True
-32 -222 124 41	role=staticText label=120/75
-160 -204 45 18	role=staticText label=mmHg
+32 -222 125 41	role=staticText label=120/75
+161 -204 45 18	role=staticText label=mmHg
 249 -222 121 22	role=other label=Delta to the previous period: -3.4 mmHg, a good direction for you
 32 -173 157 14	role=staticText label=Monday, Nov 30 at 7:30 AM
 32 -151 338 30	id=insights.metric.bp.derived role=staticText label=Derived: pulse pressure 45 mmHg, mean pressure 90 mmHg
@@ -85,14 +85,14 @@
 16 -334 235 41	text=Blood pressure
 16 -334 235 41	text=Blood pressure lines=1
 16 -266 370 20	text=Last measurement lines=1
-32 -222 124 41	text=120/75 lines=1
-160 -204 45 18	text=mmHg lines=1
+32 -222 125 41	text=120/75 lines=1
+161 -204 45 18	text=mmHg lines=1
 272 -218 90 14	text=Sys. 3.4 mmHg lines=1
 32 -173 157 14	text=Monday, Nov 30 at 7:30 AM lines=1
 32 -151 338 30	text=Derived: pulse pressure 45 mmHg, mean pressure 90 mmHg lines=2
 32 -111 58 14	text=1 year ago lines=1
-94 -111 76 14	text=126.4 mmHg lines=1
-174 -111 67 14	text=−4.8 mmHg lines=1
+94 -111 78 14	text=126.4 mmHg lines=1
+176 -111 68 14	text=−4.8 mmHg lines=1
 32 -44 89 14	text=Blood pressure lines=1
 129 -44 57 14	text=ESH 2023 lines=1
 289 -44 73 14	text=High-normal lines=1
@@ -104,16 +104,16 @@
 32 67 321 14	text=Target band: systolic 120 to 129, diastolic 70 to 79 mmHg lines=1
 16 121 370 15	text=Systolic lines=1
 49 153 21 14	text=Min lines=1
-42 169 34 20	text=118 lines=1
+42 169 35 20	text=118 lines=1
 41 191 36 14	text=mmHg lines=1
 138 153 32 14	text=Mean lines=1
-136 169 34 20	text=122 lines=1
+136 169 35 20	text=122 lines=1
 135 191 36 14	text=mmHg lines=1
 236 153 24 14	text=Max lines=1
-231 169 34 20	text=126 lines=1
+231 169 35 20	text=126 lines=1
 230 191 36 14	text=mmHg lines=1
 321 153 42 14	text=Median lines=1
-325 169 34 20	text=122 lines=1
+325 169 35 20	text=122 lines=1
 324 191 36 14	text=mmHg lines=1
 16 238 370 15	text=Diastolic lines=1
 49 269 21 14	text=Min lines=1
@@ -145,15 +145,15 @@
 155 820 73 18	text=Advanced lines=1
 32 888 233 18	text=Time of day lines=1
 289 887 64 20	text=Morning lines=1
-32 887 0 0	text=Time of day
-32 887 0 0	text=Morning
+32 887 81 18	text=Time of day lines=1
+32 887 64 20	text=Morning lines=1
 16 959 370 20	text=By time of day lines=1
 32 1003 49 14	text=Morning lines=1
 32 1019 105 30	text=4:00 AM to 11:59 AM lines=2
-32 1051 63 20	text=128/82 lines=1
-97 1056 37 14	text=mmHg lines=1
-32 1051 0 0	text=128/82
-32 1051 0 0	text=mmHg
+32 1051 64 20	text=128/82 lines=1
+98 1056 37 14	text=mmHg lines=1
+32 1051 64 20	text=128/82 lines=1
+32 1051 37 14	text=mmHg lines=1
 32 1073 68 14	text=19 readings lines=1
 32 1090 78 14	text=Pulse 61 bpm lines=1
 149 1003 44 14	text=Midday lines=1
@@ -162,10 +162,10 @@
 149 1091 60 14	text=2 readings lines=1
 265 1003 47 14	text=Evening lines=1
 265 1019 105 30	text=6:00 PM to 3:59 AM lines=2
-265 1051 63 20	text=122/79 lines=1
+265 1051 64 20	text=122/79 lines=1
 331 1056 37 14	text=mmHg lines=1
-265 1051 0 0	text=122/79
-265 1051 0 0	text=mmHg
+265 1051 64 20	text=122/79 lines=1
+265 1051 37 14	text=mmHg lines=1
 265 1073 68 14	text=13 readings lines=1
 265 1090 78 14	text=Pulse 66 bpm lines=1
 32 1118 264 18	text=Morning minus evening: +6/+3 mmHg. lines=1
@@ -184,8 +184,8 @@
 60 1473 61 13	text=Weight (kg) lines=1
 16 1518 144 14	text=Associations, not causes. lines=1
 185 1518 46 14	text=Sources lines=1
-16 1514 0 0	text=Associations, not causes.
-16 1514 0 0	text=Sources
+16 1514 144 14	text=Associations, not causes. lines=1
+16 1514 46 14	text=Sources lines=1
 32 1566 167 18	text=Show all measurements lines=1
 32 1586 131 14	text=30 entries in the period lines=1
 66 801 11 18	text=D lines=1
@@ -196,10 +196,10 @@
 322 801 18 18	text=All lines=1
 # germanLargestFont
 16 -1337 184 49	id=insights.page.header.title.bloodPressure role=staticText label=Blutdruck heading=True
-322 -1280 64 64	id=insights.metric.info.bloodPressure role=button label=Info zu Blutdruck actionable=True
-16 -1192 370 35	role=staticText label=Letzte Messung heading=True
-32 -1133 152 50	role=staticText label=120/75
-188 -1119 78 32	role=staticText label=mmHg
+322 -1279 64 64	id=insights.metric.info.bloodPressure role=button label=Info zu Blutdruck actionable=True
+16 -1191 370 35	role=staticText label=Letzte Messung heading=True
+32 -1133 151 49	role=staticText label=120/75
+187 -1119 78 32	role=staticText label=mmHg
 32 -1079 207 37	role=other label=Delta zum vorherigen Zeitraum: -3,4 mmHg, gute Richtung für dich
 32 -1035 247 29	role=staticText label=Montag, 30. Nov., 07:30
 32 -998 338 61	id=insights.metric.bp.derived role=staticText label=Abgeleitet: Pulsdruck 45 mmHg, Mitteldruck 90 mmHg
@@ -271,49 +271,49 @@
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 16 -1337 184 49	text=Blutdruck
 16 -1337 184 49	text=Blutdruck lines=1
-16 -1192 370 35	text=Letzte Messung lines=1
-32 -1133 152 50	text=120/75 lines=1
-188 -1119 78 32	text=mmHg lines=1
+16 -1191 370 35	text=Letzte Messung lines=1
+32 -1133 151 49	text=120/75 lines=1
+187 -1119 78 32	text=mmHg lines=1
 66 -1075 165 29	text=Sys. 3,4 mmHg lines=1
 32 -1035 247 29	text=Montag, 30. Nov., 07:30 lines=1
 32 -998 338 61	text=Abgeleitet: Pulsdruck 45 mmHg, Mitteldruck 90 mmHg lines=2
 32 -927 102 29	text=Vor 1 Jahr lines=1
-138 -927 146 29	text=126,4 mmHg lines=1
-288 -927 82 61	text=−4,8 mmHg lines=2
+138 -927 145 29	text=126,4 mmHg lines=1
+286 -927 84 61	text=−4,8 mmHg lines=2
 32 -815 106 29	text=Blutdruck lines=1
 146 -814 106 29	text=ESH 2023 lines=1
 294 -815 68 93	text=Hoch-normal lines=3
 32 -710 338 52	text=Kategorie aus deinen Heimmessungen, keine Diagnose. lines=2
 32 -650 257 32	text=30 Tage Durchschnitt lines=1
-32 -615 184 32	text=122/78 mmHg lines=1
+32 -615 183 32	text=122/78 mmHg lines=1
 32 -575 247 32	text=Im Zielbereich (90 T) lines=1
 32 -541 63 32	text=72 % lines=1
 32 -488 338 61	text=Zielband: systolisch 120 bis 129, diastolisch 70 bis 79 mmHg lines=2
 16 -388 370 30	text=Systolisch lines=1
-86 -342 41 29	text=Min lines=1
-78 -311 57 35	text=118 lines=1
+87 -342 40 28	text=Min lines=1
+78 -312 58 35	text=118 lines=1
 72 -275 70 29	text=mmHg lines=1
-287 -342 18 29	text=Ø lines=1
-267 -311 57 35	text=122 lines=1
+287 -342 18 28	text=Ø lines=1
+267 -312 58 35	text=122 lines=1
 261 -275 70 29	text=mmHg lines=1
-83 -222 47 29	text=Max lines=1
-78 -191 57 35	text=126 lines=1
+83 -222 46 28	text=Max lines=1
+78 -192 58 35	text=126 lines=1
 72 -155 70 29	text=mmHg lines=1
-255 -222 81 29	text=Median lines=1
-267 -191 57 35	text=122 lines=1
+256 -222 80 28	text=Median lines=1
+267 -192 58 35	text=122 lines=1
 261 -155 70 29	text=mmHg lines=1
 16 -94 370 30	text=Diastolisch lines=1
-86 -48 41 29	text=Min lines=1
-87 -18 38 35	text=75 lines=1
+87 -48 40 28	text=Min lines=1
+87 -18 39 35	text=75 lines=1
 72 19 70 29	text=mmHg lines=1
-287 -48 18 29	text=Ø lines=1
-276 -18 38 35	text=78 lines=1
+287 -48 18 28	text=Ø lines=1
+276 -18 39 35	text=78 lines=1
 261 19 70 29	text=mmHg lines=1
-83 72 47 29	text=Max lines=1
-87 102 38 35	text=81 lines=1
+83 72 46 28	text=Max lines=1
+87 102 39 35	text=81 lines=1
 72 139 70 29	text=mmHg lines=1
-255 72 81 29	text=Median lines=1
-276 102 38 35	text=78 lines=1
+256 72 80 28	text=Median lines=1
+276 102 39 35	text=78 lines=1
 261 139 70 29	text=mmHg lines=1
 32 208 88 32	text=Verlauf lines=1
 32 264 338 104	text=Dein üblicher Bereich liegt bei 117 bis 126 mmHg; heute liegt 120 mmHg darin. lines=3
@@ -329,28 +329,28 @@
 129 801 112 32	text=Erweitert lines=1
 32 869 176 32	text=Tageszeit lines=1
 232 868 110 35	text=Morgens lines=1
-32 868 0 0	text=Tageszeit
-32 868 0 0	text=Morgens
+32 868 111 32	text=Tageszeit lines=1
+32 868 110 35	text=Morgens lines=1
 16 947 370 35	text=Nach Tageszeit lines=1
 32 1006 96 29	text=Morgens lines=1
-32 1037 176 29	text=04:00 bis 11:59 lines=1
-32 1067 106 34	text=128/82 lines=1
-140 1072 70 29	text=mmHg lines=1
-32 1067 0 0	text=128/82
-32 1067 0 0	text=mmHg
-32 1104 158 29	text=19 Messungen lines=1
+32 1037 173 29	text=04:00 bis 11:59 lines=1
+32 1067 107 34	text=128/82 lines=1
+141 1072 70 29	text=mmHg lines=1
+32 1067 107 34	text=128/82 lines=1
+32 1067 70 29	text=mmHg lines=1
+32 1104 157 29	text=19 Messungen lines=1
 32 1134 133 29	text=Puls 61 bpm lines=1
 32 1175 82 29	text=Mittags lines=1
-32 1206 176 29	text=12:00 bis 17:59 lines=1
+32 1206 173 29	text=12:00 bis 17:59 lines=1
 32 1236 264 32	text=Zu wenige Messungen lines=1
-32 1271 143 29	text=2 Messungen lines=1
+32 1271 142 29	text=2 Messungen lines=1
 32 1311 84 29	text=Abends lines=1
-32 1342 176 29	text=18:00 bis 03:59 lines=1
-32 1373 106 34	text=122/79 lines=1
-140 1377 70 29	text=mmHg lines=1
-32 1373 0 0	text=122/79
-32 1373 0 0	text=mmHg
-32 1409 158 29	text=13 Messungen lines=1
+32 1342 173 29	text=18:00 bis 03:59 lines=1
+32 1373 107 34	text=122/79 lines=1
+141 1377 70 29	text=mmHg lines=1
+32 1373 107 34	text=122/79 lines=1
+32 1373 70 29	text=mmHg lines=1
+32 1409 157 29	text=13 Messungen lines=1
 32 1440 133 29	text=Puls 66 bpm lines=1
 32 1480 338 68	text=Morgens minus abends: +6/+3 mmHg. lines=2
 16 1589 370 35	text=Zusammenhänge lines=1
@@ -368,8 +368,8 @@
 78 1942 120 26	text=Gewicht (kg) lines=1
 16 1997 358 29	text=Zusammenhänge, keine Ursachen. lines=1
 42 2029 79 29	text=Quellen lines=1
-16 1997 0 0	text=Zusammenhänge, keine Ursachen.
-16 1997 0 0	text=Quellen
+16 1997 358 29	text=Zusammenhänge, keine Ursachen. lines=1
+16 1997 0 221	text=Quellen lines=7
 32 2086 301 68	text=Alle Messungen anzeigen lines=2
 32 2156 249 29	text=30 Einträge im Zeitraum lines=1
 147 789 79 35	text=Monat lines=1
@@ -377,8 +377,8 @@
 16 -334 151 41	id=insights.page.header.title.bloodPressure role=staticText label=Blutdruck heading=True
 342 -334 44 44	id=insights.metric.info.bloodPressure role=button label=Info zu Blutdruck actionable=True
 16 -266 370 20	role=staticText label=Letzte Messung heading=True
-32 -222 124 41	role=staticText label=120/75
-160 -204 45 18	role=staticText label=mmHg
+32 -222 125 41	role=staticText label=120/75
+161 -204 45 18	role=staticText label=mmHg
 249 -222 121 22	role=other label=Delta zum vorherigen Zeitraum: -3,4 mmHg, gute Richtung für dich
 32 -173 136 14	role=staticText label=Montag, 30. Nov., 07:30
 32 -151 307 14	id=insights.metric.bp.derived role=staticText label=Abgeleitet: Pulsdruck 45 mmHg, Mitteldruck 90 mmHg
@@ -460,14 +460,14 @@
 16 -334 151 41	text=Blutdruck
 16 -334 151 41	text=Blutdruck lines=1
 16 -266 370 20	text=Letzte Messung lines=1
-32 -222 124 41	text=120/75 lines=1
-160 -204 45 18	text=mmHg lines=1
+32 -222 125 41	text=120/75 lines=1
+161 -204 45 18	text=mmHg lines=1
 272 -218 90 14	text=Sys. 3,4 mmHg lines=1
 32 -173 136 14	text=Montag, 30. Nov., 07:30 lines=1
 32 -151 307 14	text=Abgeleitet: Pulsdruck 45 mmHg, Mitteldruck 90 mmHg lines=1
 32 -127 57 14	text=Vor 1 Jahr lines=1
-93 -127 76 14	text=126,4 mmHg lines=1
-173 -127 67 14	text=−4,8 mmHg lines=1
+93 -127 78 14	text=126,4 mmHg lines=1
+174 -127 68 14	text=−4,8 mmHg lines=1
 32 -60 57 14	text=Blutdruck lines=1
 97 -60 57 14	text=ESH 2023 lines=1
 285 -60 77 14	text=Hoch-normal lines=1
@@ -479,16 +479,16 @@
 32 51 338 30	text=Zielband: systolisch 120 bis 129, diastolisch 70 bis 79 mmHg lines=2
 16 121 370 15	text=Systolisch lines=1
 49 153 21 14	text=Min lines=1
-42 169 34 20	text=118 lines=1
+42 169 35 20	text=118 lines=1
 41 191 36 14	text=mmHg lines=1
 149 153 9 14	text=Ø lines=1
-136 169 34 20	text=122 lines=1
+136 169 35 20	text=122 lines=1
 135 191 36 14	text=mmHg lines=1
 236 153 24 14	text=Max lines=1
-231 169 34 20	text=126 lines=1
+231 169 35 20	text=126 lines=1
 230 191 36 14	text=mmHg lines=1
 321 153 42 14	text=Median lines=1
-325 169 34 20	text=122 lines=1
+325 169 35 20	text=122 lines=1
 324 191 36 14	text=mmHg lines=1
 16 238 370 15	text=Diastolisch lines=1
 49 269 21 14	text=Min lines=1
@@ -520,28 +520,28 @@
 159 820 65 18	text=Erweitert lines=1
 32 888 229 18	text=Tageszeit lines=1
 285 887 68 20	text=Morgens lines=1
-32 887 0 0	text=Tageszeit
-32 887 0 0	text=Morgens
+32 887 66 18	text=Tageszeit lines=1
+32 887 68 20	text=Morgens lines=1
 16 959 370 20	text=Nach Tageszeit lines=1
 32 1003 52 14	text=Morgens lines=1
-32 1019 92 14	text=04:00 bis 11:59 lines=1
-32 1035 63 20	text=128/82 lines=1
-97 1040 37 14	text=mmHg lines=1
-32 1035 0 0	text=128/82
-32 1035 0 0	text=mmHg
-32 1057 84 14	text=19 Messungen lines=1
+32 1019 93 14	text=04:00 bis 11:59 lines=1
+32 1035 64 20	text=128/82 lines=1
+98 1040 37 14	text=mmHg lines=1
+32 1035 64 20	text=128/82 lines=1
+32 1035 37 14	text=mmHg lines=1
+32 1057 85 14	text=19 Messungen lines=1
 32 1074 71 14	text=Puls 61 bpm lines=1
 149 1003 44 14	text=Mittags lines=1
-149 1019 92 14	text=12:00 bis 17:59 lines=1
+149 1019 93 14	text=12:00 bis 17:59 lines=1
 149 1035 105 38	text=Zu wenige Messungen lines=2
-149 1075 76 14	text=2 Messungen lines=1
+149 1075 77 14	text=2 Messungen lines=1
 265 1003 45 14	text=Abends lines=1
-265 1019 92 14	text=18:00 bis 03:59 lines=1
-265 1035 63 20	text=122/79 lines=1
+265 1019 93 14	text=18:00 bis 03:59 lines=1
+265 1035 64 20	text=122/79 lines=1
 331 1040 37 14	text=mmHg lines=1
-265 1035 0 0	text=122/79
-265 1035 0 0	text=mmHg
-265 1057 84 14	text=13 Messungen lines=1
+265 1035 64 20	text=122/79 lines=1
+265 1035 37 14	text=mmHg lines=1
+265 1057 85 14	text=13 Messungen lines=1
 265 1074 71 14	text=Puls 66 bpm lines=1
 32 1102 264 18	text=Morgens minus abends: +6/+3 mmHg. lines=1
 16 1160 370 20	text=Zusammenhänge lines=1
@@ -559,8 +559,8 @@
 60 1457 67 13	text=Gewicht (kg) lines=1
 16 1502 196 14	text=Zusammenhänge, keine Ursachen. lines=1
 238 1502 43 14	text=Quellen lines=1
-16 1498 0 0	text=Zusammenhänge, keine Ursachen.
-16 1498 0 0	text=Quellen
+16 1498 196 14	text=Zusammenhänge, keine Ursachen. lines=1
+16 1498 43 14	text=Quellen lines=1
 32 1550 181 18	text=Alle Messungen anzeigen lines=1
 32 1570 135 14	text=30 Einträge im Zeitraum lines=1
 66 801 10 18	text=T lines=1
@@ -573,8 +573,8 @@
 16 -391 63 50	id=insights.page.header.title.bloodPressure role=staticText label=혈압 heading=True
 342 -391 44 44	id=insights.metric.info.bloodPressure role=button label=혈압 정보 actionable=True
 16 -317 370 25	role=staticText label=마지막 측정 heading=True
-32 -268 124 41	role=staticText label=120/75
-160 -250 45 18	role=staticText label=mmHg
+32 -268 125 41	role=staticText label=120/75
+161 -250 45 18	role=staticText label=mmHg
 241 -268 129 26	role=other label=이전 기간 대비 변화: -3.4 mmHg, 나에게 좋은 방향
 32 -220 142 18	role=staticText label=11월 30일 월요일 오전 7:30
 32 -194 247 18	id=insights.metric.bp.derived role=staticText label=계산값: 맥압 45 mmHg, 평균 동맥압 90 mmHg
@@ -656,14 +656,14 @@
 16 -391 63 50	text=혈압
 16 -391 63 50	text=혈압 lines=1
 16 -317 370 25	text=마지막 측정 lines=1
-32 -268 124 41	text=120/75 lines=1
-160 -250 45 18	text=mmHg lines=1
+32 -268 125 41	text=120/75 lines=1
+161 -250 45 18	text=mmHg lines=1
 264 -264 98 18	text=수축기 3.4 mmHg lines=1
 32 -220 142 18	text=11월 30일 월요일 오전 7:30 lines=1
 32 -194 247 18	text=계산값: 맥압 45 mmHg, 평균 동맥압 90 mmHg lines=1
 32 -166 31 18	text=1년 전 lines=1
-67 -163 76 14	text=126.4 mmHg lines=1
-147 -163 67 14	text=−4.8 mmHg lines=1
+67 -163 78 14	text=126.4 mmHg lines=1
+149 -163 68 14	text=−4.8 mmHg lines=1
 32 -96 23 18	text=혈압 lines=1
 63 -93 57 14	text=ESH 2023 lines=1
 313 -96 49 18	text=정상 상위 lines=1
@@ -675,16 +675,16 @@
 32 31 259 18	text=목표 범위: 수축기 120~129, 이완기 70~79 mmHg lines=1
 16 89 370 19	text=수축기 lines=1
 48 123 22 17	text=최소 lines=1
-42 143 34 20	text=118 lines=1
+42 143 35 20	text=118 lines=1
 41 165 36 14	text=mmHg lines=1
 143 123 22 17	text=평균 lines=1
-136 143 34 20	text=122 lines=1
+136 143 35 20	text=122 lines=1
 135 165 36 14	text=mmHg lines=1
 237 123 22 17	text=최대 lines=1
-231 143 34 20	text=126 lines=1
+231 143 35 20	text=126 lines=1
 230 165 36 14	text=mmHg lines=1
 326 123 33 17	text=중앙값 lines=1
-325 143 34 20	text=122 lines=1
+325 143 35 20	text=122 lines=1
 324 165 36 14	text=mmHg lines=1
 16 212 370 19	text=이완기 lines=1
 48 247 22 17	text=최소 lines=1
@@ -716,29 +716,29 @@
 178 814 28 22	text=고급 lines=1
 32 882 266 22	text=시간대 lines=1
 322 881 32 25	text=아침 lines=1
-32 881 0 0	text=시간대
-32 881 0 0	text=아침
+32 881 41 22	text=시간대 lines=1
+32 881 32 25	text=아침 lines=1
 16 955 370 25	text=시간대별 lines=1
 32 1004 23 18	text=아침 lines=1
 32 1024 105 34	text=오전 4:00~오전 11:59 lines=2
-32 1060 63 20	text=128/82 lines=1
-97 1064 37 14	text=mmHg lines=1
-32 1060 0 0	text=128/82
-32 1060 0 0	text=mmHg
+32 1060 64 20	text=128/82 lines=1
+98 1064 37 14	text=mmHg lines=1
+32 1060 64 20	text=128/82 lines=1
+32 1060 37 14	text=mmHg lines=1
 32 1082 53 18	text=측정 19회 lines=1
-32 1102 69 18	text=맥박 61 bpm lines=1
+32 1102 70 18	text=맥박 61 bpm lines=1
 149 1004 11 18	text=낮 lines=1
 149 1024 105 34	text=오후 12:00~오후 5:59 lines=2
 149 1060 90 22	text=측정 횟수 부족 lines=1
 149 1084 45 18	text=측정 2회 lines=1
 265 1004 23 18	text=저녁 lines=1
 265 1024 105 34	text=오후 6:00~오전 3:59 lines=2
-265 1060 63 20	text=122/79 lines=1
+265 1060 64 20	text=122/79 lines=1
 331 1064 37 14	text=mmHg lines=1
-265 1060 0 0	text=122/79
-265 1060 0 0	text=mmHg
+265 1060 64 20	text=122/79 lines=1
+265 1060 37 14	text=mmHg lines=1
 265 1082 53 18	text=측정 13회 lines=1
-265 1102 69 18	text=맥박 66 bpm lines=1
+265 1102 70 18	text=맥박 66 bpm lines=1
 32 1132 194 22	text=아침 빼기 저녁: +6/+3 mmHg. lines=1
 16 1194 370 25	text=관계 lines=1
 32 1243 242 22	text=체중 × 혈압 lines=1
@@ -755,8 +755,8 @@
 60 1496 45 16	text=체중 (kg) lines=1
 16 1545 163 18	text=상관관계일 뿐, 원인은 아니에요. lines=1
 205 1545 23 18	text=출처 lines=1
-16 1541 0 0	text=상관관계일 뿐, 원인은 아니에요.
-16 1541 0 0	text=출처
+16 1541 163 18	text=상관관계일 뿐, 원인은 아니에요. lines=1
+16 1541 23 18	text=출처 lines=1
 32 1592 105 22	text=모든 측정값 보기 lines=1
 32 1616 93 18	text=기간 내 기록 30개 lines=1
 64 799 14 22	text=일 lines=1

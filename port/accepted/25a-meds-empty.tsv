@@ -11,7 +11,7 @@
 16 74 259 49	role=staticText label=Medikamente heading=True
 258 131 64 64	id=medications.header.customizeButton role=button label=Anpassen actionable=True
 322 131 64 64	id=medications.header.addButton role=button label=Medikament hinzufügen actionable=True
-16 446 370 113	id=medications.empty role=other
+16 447 370 113	id=medications.empty role=other
 35 509 332 35	role=staticText label=Noch keine Medikamente heading=True
 16 74 259 49	text=Medikamente
 16 74 259 49	text=Medikamente lines=1

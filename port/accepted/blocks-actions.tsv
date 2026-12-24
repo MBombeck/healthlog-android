@@ -14,17 +14,17 @@
 32 635 338 44	role=staticText label=Rohdatenmodus
 309 643 61 28	role=switch label=Rohdatenmodus value=0 actionable=True
 16 703 129 14	id=blocks.end role=staticText label=Ende der Bausteinseite
-70 74 263 20	role=staticText label=Aktionszeilen und Formularzeilen heading=True
+69 74 263 20	role=staticText label=Aktionszeilen und Formularzeilen heading=True
 16 62 44 44	id=BackButton role=button label=Back actionable=True
 16 136 370 15	text=Aktionszeilen: Sheet, Anlegen, extern lines=1
 70 180 37 18	text=Profil lines=1
-32 176 0 0	text=Profil
+32 176 37 18	text=Profil lines=1
 70 240 103 18	text=Token anlegen lines=1
-32 236 0 0	text=Token anlegen
+32 236 103 18	text=Token anlegen lines=1
 70 300 155 18	text=Datenschutzerklärung lines=1
-32 296 0 0	text=Datenschutzerklärung
+32 296 155 18	text=Datenschutzerklärung lines=1
 70 360 97 18	text=Nicht möglich lines=1
-32 356 0 0	text=Nicht möglich
+32 356 97 18	text=Nicht möglich lines=1
 32 412 181 18	text=Alle Messungen anzeigen lines=1
 32 432 144 14	text=Entries outside the period lines=1
 16 483 370 15	text=Formularzeile mit Menü lines=1
@@ -33,7 +33,7 @@
 32 588 91 18	text=Vorhersagen lines=1
 32 648 114 18	text=Rohdatenmodus lines=1
 16 703 129 14	text=Ende der Bausteinseite lines=1
-70 74 263 20	text=Aktionszeilen und Formularzeilen lines=1
+69 74 263 20	text=Aktionszeilen und Formularzeilen lines=1
 # germanLargestFont
 0 0 402 874	id=blocks.ready role=other
 16 136 370 64	role=staticText label=Aktionszeilen: Sheet, Anlegen, extern heading=True
@@ -50,7 +50,7 @@
 32 950 338 64	role=staticText label=Rohdatenmodus
 32 986 61 28	role=switch label=Rohdatenmodus value=0 actionable=True
 16 1038 238 29	id=blocks.end role=staticText label=Ende der Bausteinseite
-70 74 263 20	role=staticText label=Aktionszeilen und Formularzeilen heading=True
+69 74 263 20	role=staticText label=Aktionszeilen und Formularzeilen heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 16 136 370 64	text=Aktionszeilen: Sheet, Anlegen, extern lines=2
 32 267 62 32	text=Profil lines=1
@@ -65,7 +65,7 @@
 32 870 152 32	text=Vorhersagen lines=1
 32 950 197 32	text=Rohdatenmodus lines=1
 16 1038 238 29	text=Ende der Bausteinseite lines=1
-70 74 263 20	text=Aktionszeilen und Formularzeilen lines=1
+69 74 263 20	text=Aktionszeilen und Formularzeilen lines=1
 # germanLight
 0 0 402 874	id=blocks.ready role=other
 16 136 370 15	role=staticText label=Aktionszeilen: Sheet, Anlegen, extern heading=True
@@ -82,17 +82,17 @@
 32 635 338 44	role=staticText label=Rohdatenmodus
 309 643 61 28	role=switch label=Rohdatenmodus value=0 actionable=True
 16 703 129 14	id=blocks.end role=staticText label=Ende der Bausteinseite
-70 74 263 20	role=staticText label=Aktionszeilen und Formularzeilen heading=True
+69 74 263 20	role=staticText label=Aktionszeilen und Formularzeilen heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 16 136 370 15	text=Aktionszeilen: Sheet, Anlegen, extern lines=1
 70 180 37 18	text=Profil lines=1
-32 176 0 0	text=Profil
+32 176 37 18	text=Profil lines=1
 70 240 103 18	text=Token anlegen lines=1
-32 236 0 0	text=Token anlegen
+32 236 103 18	text=Token anlegen lines=1
 70 300 155 18	text=Datenschutzerklärung lines=1
-32 296 0 0	text=Datenschutzerklärung
+32 296 155 18	text=Datenschutzerklärung lines=1
 70 360 97 18	text=Nicht möglich lines=1
-32 356 0 0	text=Nicht möglich
+32 356 97 18	text=Nicht möglich lines=1
 32 412 181 18	text=Alle Messungen anzeigen lines=1
 32 432 190 14	text=Einträge außerhalb des Zeitraums lines=1
 16 483 370 15	text=Formularzeile mit Menü lines=1
@@ -101,7 +101,7 @@
 32 588 91 18	text=Vorhersagen lines=1
 32 648 114 18	text=Rohdatenmodus lines=1
 16 703 129 14	text=Ende der Bausteinseite lines=1
-70 74 263 20	text=Aktionszeilen und Formularzeilen lines=1
+69 74 263 20	text=Aktionszeilen und Formularzeilen lines=1
 # koreanLight
 0 0 402 874	id=blocks.ready role=other
 16 136 370 15	role=staticText label=Aktionszeilen: Sheet, Anlegen, extern heading=True
@@ -118,17 +118,17 @@
 32 635 338 44	role=staticText label=Rohdatenmodus
 309 643 61 28	role=switch label=Rohdatenmodus value=0 actionable=True
 16 703 129 14	id=blocks.end role=staticText label=Ende der Bausteinseite
-70 74 263 20	role=staticText label=Aktionszeilen und Formularzeilen heading=True
+69 74 263 20	role=staticText label=Aktionszeilen und Formularzeilen heading=True
 16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
 16 136 370 15	text=Aktionszeilen: Sheet, Anlegen, extern lines=1
 70 180 37 18	text=Profil lines=1
-32 176 0 0	text=Profil
+32 176 37 18	text=Profil lines=1
 70 240 103 18	text=Token anlegen lines=1
-32 236 0 0	text=Token anlegen
+32 236 103 18	text=Token anlegen lines=1
 70 300 155 18	text=Datenschutzerklärung lines=1
-32 296 0 0	text=Datenschutzerklärung
+32 296 155 18	text=Datenschutzerklärung lines=1
 70 360 97 18	text=Nicht möglich lines=1
-32 356 0 0	text=Nicht möglich
+32 356 97 18	text=Nicht möglich lines=1
 32 410 181 18	text=Alle Messungen anzeigen lines=1
 32 430 100 18	text=선택 기간 밖의 기록 lines=1
 16 483 370 15	text=Formularzeile mit Menü lines=1
@@ -137,4 +137,4 @@
 32 588 91 18	text=Vorhersagen lines=1
 32 648 114 18	text=Rohdatenmodus lines=1
 16 703 129 14	text=Ende der Bausteinseite lines=1
-70 74 263 20	text=Aktionszeilen und Formularzeilen lines=1
+69 74 263 20	text=Aktionszeilen und Formularzeilen lines=1

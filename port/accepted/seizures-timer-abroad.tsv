@@ -1,0 +1,350 @@
+# englishDark
+0 0 402 874	id=seizures.screen role=other
+16 136 370 15	role=staticText label=Quick log heading=True
+32 171 74 32	role=other label=Seizure type
+32 171 74 32	id=seizures.quick.type role=button label=Starren actionable=True selected=True
+163 215 77 41	id=seizures.quick.elapsed role=other label=Time since the seizure started, 6:01
+146 258 110 14	role=staticText label=Started at 10:34 AM
+32 284 338 48	id=seizures.quick.stop role=button label=Seizure stopped actionable=True
+32 340 338 48	id=seizures.quick.rescue role=button label=Rescue given: Midazolam actionable=True
+44 412 314 209	id=seizures.quick.threshold role=other
+44 412 314 38	role=staticText label=The seizure has lasted longer than 5:00. Follow the emergency plan.
+44 458 314 38	id=seizures.quick.plan role=staticText label=Nach fünf Minuten Midazolam in die Wangentasche.
+44 504 314 48	id=seizures.quick.call role=button label=Call 112 actionable=True
+44 560 314 30	role=staticText label=You set the emergency plan and the rescue medication on the web.
+44 599 60 22	id=sources.seizures role=button label=Sources and method actionable=True
+32 645 338 94	id=seizures.quick.safety role=staticText label=Call emergency services (112 or your local number) if a seizure with jerking or stiffening lasts 5 minutes or longer, if another seizure follows before the person recovers, if breathing is difficult, if they are injured, if the seizure happened in water, or if it is their first seizure. Your own emergency plan comes first.
+32 751 338 48	id=seizures.quick.discard role=button label=Discard timer actionable=True
+32 819 338 51	role=staticText label=This diary records what you observe so you can share it with the care team. In an emergency, follow the plan agreed with the care team.
+16 887 370 452	id=seizures.summary role=other
+16 895 370 15	role=staticText label=Recorded heading=True
+32 926 338 44	role=staticText label=Recorded seizures since Sep 1, 2026, 4
+32 986 338 44	role=staticText label=Days with a seizure, 2
+32 1046 338 44	role=staticText label=Days since the last recorded seizure, 1
+32 1106 338 44	role=staticText label=Longest run without one, days, 31
+32 1166 338 44	role=staticText label=Clusters (2 or more in 24 h), 1
+32 1226 338 44	role=staticText label=Clusters under NICE (3 in 24 h), 1
+32 1286 272 15	role=staticText label=1 suspected seizure is listed but not counted.
+32 1305 338 33	role=staticText label=Recorded seizures, likely an undercount, especially for seizures from sleep.
+16 1363 370 15	role=staticText label=Recorded seizures heading=True
+32 1394 338 44	id=seizures.list.row role=button label=Rescue actionable=True actions=['Delete', 'Edit details']
+32 1454 338 44	id=seizures.list.row role=button label=Suspected actionable=True actions=['Delete', 'Edit details']
+16 1522 370 44	id=seizures.list.loadOlder role=button label=Load more actionable=True
+149 74 105 20	role=staticText label=Seizure diary heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+298 62 44 44	id=seizures.toolbar.more role=button label=More actionable=True
+342 62 44 44	id=seizures.toolbar.add role=button label=Record a seizure actionable=True
+16 136 370 15	text=Quick log lines=1
+44 178 50 18	text=Starren lines=1
+146 258 110 14	text=Started at 10:34 AM lines=1
+150 298 129 20	text=Seizure stopped lines=1
+123 298 129 20	text=Seizure stopped lines=1
+123 298 127 20	text=Seizure stopped lines=1
+123 298 127 20	text=Seizure stopped lines=1
+112 354 202 20	text=Rescue given: Midazolam lines=1
+88 353 202 20	text=Rescue given: Midazolam lines=1
+88 353 199 20	text=Rescue given: Midazolam lines=1
+88 353 199 20	text=Rescue given: Midazolam lines=1
+73 412 285 38	text=The seizure has lasted longer than 5:00. Follow the emergency plan. lines=2
+44 458 314 38	text=Nach fünf Minuten Midazolam in die Wangentasche. lines=2
+186 518 59 20	text=Call 112 lines=1
+158 518 59 20	text=Call 112 lines=1
+158 518 58 20	text=Call 112 lines=1
+158 518 58 20	text=Call 112 lines=1
+44 560 314 30	text=You set the emergency plan and the rescue medication on the web. lines=2
+58 603 46 14	text=Sources lines=1
+32 645 338 94	text=Call emergency services (112 or your local number) if a seizure with jerking or stiffening lasts 5 minutes or longer, if another seizure follows before the person recovers, if breathing is difficult, if they are injured, if the seizure happened in water, or if it is their first seizure. Your own emergency plan comes first. lines=6
+148 765 106 20	text=Discard timer lines=1
+148 765 105 20	text=Discard timer lines=1
+148 765 105 20	text=Discard timer lines=1
+32 819 338 51	text=This diary records what you observe so you can share it with the care team. In an emergency, follow the plan agreed with the care team. lines=3
+16 895 370 15	text=Recorded lines=1
+32 939 259 18	text=Recorded seizures since Sep 1, 2026 lines=1
+360 939 10 18	text=4 lines=1
+32 999 136 18	text=Days with a seizure lines=1
+360 999 10 18	text=2 lines=1
+32 1059 255 18	text=Days since the last recorded seizure lines=1
+360 1059 10 18	text=1 lines=1
+32 1119 212 18	text=Longest run without one, days lines=1
+351 1119 19 18	text=31 lines=1
+32 1179 193 18	text=Clusters (2 or more in 24 h) lines=1
+360 1179 10 18	text=1 lines=1
+32 1239 218 18	text=Clusters under NICE (3 in 24 h) lines=1
+360 1239 10 18	text=1 lines=1
+32 1286 272 15	text=1 suspected seizure is listed but not counted. lines=1
+32 1305 338 33	text=Recorded seizures, likely an undercount, especially for seizures from sleep. lines=2
+16 1363 370 15	text=Recorded seizures lines=1
+70 1399 52 18	text=Starren lines=1
+70 1419 176 14	text=Nov 29, 2026 at 11:00 AM, 6:07 lines=1
+327 1409 43 14	text=Rescue lines=1
+70 1459 206 18	text=Seizure, unknown whether focal or generalized lines=1
+70 1479 139 14	text=Nov 13, 2026, 3 seizures lines=1
+308 1469 62 14	text=Suspected lines=1
+163 1535 76 18	text=Load more lines=1
+149 74 105 20	text=Seizure diary lines=1
+# germanLargestFont
+0 0 402 874	id=seizures.screen role=other
+16 136 370 30	role=staticText label=Schnell erfassen heading=True
+32 186 109 40	role=other label=Anfallsart
+32 186 109 40	id=seizures.quick.type role=button label=Starren actionable=True selected=True
+154 238 94 50	id=seizures.quick.elapsed role=other label=Zeit seit Anfallsbeginn, 6:01
+97 290 208 29	role=staticText label=Begonnen um 10:34
+32 330 338 48	id=seizures.quick.stop role=button label=Anfall ist vorbei actionable=True
+32 386 338 77	id=seizures.quick.rescue role=button label=Notfallmedikament gegeben: Midazolam actionable=True
+44 488 314 418	id=seizures.quick.threshold role=other
+44 488 314 104	role=staticText label=Der Anfall dauert länger als 5:00. Folge dem Notfallplan.
+44 600 314 104	id=seizures.quick.plan role=staticText label=Nach fünf Minuten Midazolam in die Wangentasche.
+44 712 314 48	id=seizures.quick.call role=button label=112 anrufen actionable=True
+44 768 314 93	role=staticText label=Den Notfallplan und das Notfallmedikament legst du im Web fest.
+44 869 105 37	id=sources.seizures role=button label=Quellen und Methode actionable=True
+32 930 338 381	id=seizures.quick.safety role=staticText label=Ruf den Notruf (112 oder die örtliche Notrufnummer), wenn ein Anfall mit Zuckungen oder Versteifung 5 Minuten oder länger dauert, wenn ein weiterer Anfall folgt, bevor sich die Person erholt hat, wenn die Atmung erschwert ist, wenn die Person verletzt ist, wenn der Anfall im Wasser auftrat oder wenn es ihr erster Anfall ist. Dein eigener Notfallplan hat Vorrang.
+32 1322 338 48	id=seizures.quick.discard role=button label=Timer verwerfen actionable=True
+32 1390 338 238	role=staticText label=Dieser Kalender hält fest, was du beobachtest, damit du es mit dem Behandlungsteam teilen kannst. Im Notfall gilt der Plan, den ihr mit dem Behandlungsteam vereinbart habt.
+16 1644 370 944	id=seizures.summary role=other
+16 1652 370 30	role=staticText label=Erfasst heading=True
+32 1698 338 105	role=staticText label=Erfasste Anfälle seit 1. Sept. 2026, 4
+32 1818 338 69	role=staticText label=Tage mit Anfall, 2
+32 1903 338 105	role=staticText label=Tage seit dem letzten erfassten Anfall, 1
+32 2024 338 105	role=staticText label=Längster anfallsfreier Zeitraum, Tage, 31
+32 2144 338 105	role=staticText label=Anfallsserien (2 oder mehr in 24 h), 1
+32 2265 338 105	role=staticText label=Anfallsserien nach NICE (3 in 24 h), 1
+32 2386 338 64	role=staticText label=1 Verdachtsfall ist aufgeführt, aber nicht mitgezählt.
+32 2454 338 134	role=staticText label=Erfasste Anfälle, wahrscheinlich zu wenige, insbesondere bei Anfällen aus dem Schlaf.
+16 2612 370 30	role=staticText label=Erfasste Anfälle heading=True
+32 2657 338 132	id=seizures.list.row role=button label=Notfallmed. actionable=True actions=['Löschen', 'Details bearbeiten']
+32 2805 338 168	id=seizures.list.row role=button label=Verdacht actionable=True actions=['Löschen', 'Details bearbeiten']
+16 2997 370 44	id=seizures.list.loadOlder role=button label=Mehr laden actionable=True
+139 74 124 20	role=staticText label=Anfallskalender heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+298 62 44 44	id=seizures.toolbar.more role=button label=Mehr actionable=True
+342 62 44 44	id=seizures.toolbar.add role=button label=Anfall erfassen actionable=True
+16 136 370 30	text=Schnell erfassen lines=1
+44 190 85 32	text=Starren lines=1
+97 290 208 29	text=Begonnen um 10:34 lines=1
+119 337 203 35	text=Anfall ist vorbei lines=1
+80 337 203 35	text=Anfall ist vorbei lines=1
+80 337 204 35	text=Anfall ist vorbei
+80 337 0 0	text=a a
+80 337 0 0	text=aa
+80 337 76 35	text=Anfall lines=1
+80 337 32 35	text=ist lines=1
+80 337 82 35	text=vorbei lines=1
+48 390 306 69	text=Notfallmedikament gegeben: Midazolam
+77 390 249 35	text=Notfallmedikament lines=1
+65 425 122 35	text=gegeben: lines=1
+194 425 143 35	text=Midazolam lines=1
+48 390 0 0	text=a a
+48 390 0 0	text=aa
+48 386 270 35	text=Notfallmedikament gegeben: Midazolam lines=1
+48 386 306 35	text=Notfallmedikament gegeben: Midazolam lines=1
+88 488 270 104	text=Der Anfall dauert länger als 5:00. Folge dem Notfallplan. lines=3
+44 600 314 104	text=Nach fünf Minuten Midazolam in die Wangentasche. lines=3
+148 719 148 35	text=112 anrufen lines=1
+106 719 148 35	text=112 anrufen lines=1
+106 719 148 35	text=112 anrufen
+106 719 0 0	text=a a
+106 719 0 0	text=aa
+106 719 40 35	text=112 lines=1
+106 719 102 35	text=anrufen lines=1
+44 768 314 93	text=Den Notfallplan und das Notfallmedikament legst du im Web fest. lines=3
+70 873 79 29	text=Quellen lines=1
+32 930 338 381	text=Ruf den Notruf (112 oder die örtliche Notrufnummer), wenn ein Anfall mit Zuckungen oder Versteifung 5 Minuten oder länger dauert, wenn ein weiterer Anfall folgt, bevor sich die Person erholt hat, wenn die Atmung erschwert ist, wenn die Person verletzt ist, wenn der Anfall im Wasser auftrat oder wenn es ihr erster Anfall ist. Dein eigener Notfallplan hat Vorrang. lines=12
+93 1329 216 35	text=Timer verwerfen lines=1
+93 1329 217 35	text=Timer verwerfen
+93 1329 0 0	text=a a
+93 1329 0 0	text=aa
+93 1329 76 35	text=Timer lines=1
+93 1329 134 35	text=verwerfen lines=1
+32 1390 338 238	text=Dieser Kalender hält fest, was du beobachtest, damit du es mit dem Behandlungsteam teilen kannst. Im Notfall gilt der Plan, den ihr mit dem Behandlungsteam vereinbart habt. lines=7
+16 1652 370 30	text=Erfasst lines=1
+32 1698 338 68	text=Erfasste Anfälle seit 1. Sept. 2026 lines=2
+32 1770 17 32	text=4 lines=1
+32 1818 177 32	text=Tage mit Anfall lines=1
+32 1855 17 32	text=2 lines=1
+32 1903 338 68	text=Tage seit dem letzten erfassten Anfall lines=2
+32 1975 17 32	text=1 lines=1
+32 2024 338 68	text=Längster anfallsfreier Zeitraum, Tage lines=2
+32 2096 35 32	text=31 lines=1
+32 2144 338 68	text=Anfallsserien (2 oder mehr in 24 h) lines=2
+32 2217 17 32	text=1 lines=1
+32 2265 338 68	text=Anfallsserien nach NICE (3 in 24 h) lines=2
+32 2337 17 32	text=1 lines=1
+32 2386 338 64	text=1 Verdachtsfall ist aufgeführt, aber nicht mitgezählt. lines=2
+32 2454 338 134	text=Erfasste Anfälle, wahrscheinlich zu wenige, insbesondere bei Anfällen aus dem Schlaf. lines=4
+16 2612 370 30	text=Erfasste Anfälle lines=1
+32 2693 88 32	text=Starren lines=1
+32 2728 263 29	text=29. Nov. 2026, 11:00, 6:07 lines=1
+32 2760 122 29	text=Notfallmed. lines=1
+32 2841 338 68	text=Anfall, unklar ob fokal oder generalisiert lines=2
+32 2911 242 29	text=13. Nov. 2026, 3 Anfälle lines=1
+32 2944 96 29	text=Verdacht lines=1
+132 3003 138 32	text=Mehr laden lines=1
+139 74 124 20	text=Anfallskalender lines=1
+# germanLight
+0 0 402 874	id=seizures.screen role=other
+16 136 370 15	role=staticText label=Schnell erfassen heading=True
+32 171 74 32	role=other label=Anfallsart
+32 171 74 32	id=seizures.quick.type role=button label=Starren actionable=True selected=True
+163 215 77 41	id=seizures.quick.elapsed role=other label=Zeit seit Anfallsbeginn, 6:01
+144 258 113 14	role=staticText label=Begonnen um 10:34
+32 284 338 48	id=seizures.quick.stop role=button label=Anfall ist vorbei actionable=True
+32 340 338 48	id=seizures.quick.rescue role=button label=Notfallmedikament gegeben: Midazolam actionable=True
+44 412 314 209	id=seizures.quick.threshold role=other
+44 412 314 38	role=staticText label=Der Anfall dauert länger als 5:00. Folge dem Notfallplan.
+44 458 314 38	id=seizures.quick.plan role=staticText label=Nach fünf Minuten Midazolam in die Wangentasche.
+44 504 314 48	id=seizures.quick.call role=button label=112 anrufen actionable=True
+44 560 314 30	role=staticText label=Den Notfallplan und das Notfallmedikament legst du im Web fest.
+44 599 57 22	id=sources.seizures role=button label=Quellen und Methode actionable=True
+32 645 338 110	id=seizures.quick.safety role=staticText label=Ruf den Notruf (112 oder die örtliche Notrufnummer), wenn ein Anfall mit Zuckungen oder Versteifung 5 Minuten oder länger dauert, wenn ein weiterer Anfall folgt, bevor sich die Person erholt hat, wenn die Atmung erschwert ist, wenn die Person verletzt ist, wenn der Anfall im Wasser auftrat oder wenn es ihr erster Anfall ist. Dein eigener Notfallplan hat Vorrang.
+32 767 338 48	id=seizures.quick.discard role=button label=Timer verwerfen actionable=True
+32 835 338 69	role=staticText label=Dieser Kalender hält fest, was du beobachtest, damit du es mit dem Behandlungsteam teilen kannst. Im Notfall gilt der Plan, den ihr mit dem Behandlungsteam vereinbart habt.
+16 921 370 452	id=seizures.summary role=other
+16 929 370 15	role=staticText label=Erfasst heading=True
+32 960 338 44	role=staticText label=Erfasste Anfälle seit 1. Sept. 2026, 4
+32 1020 338 44	role=staticText label=Tage mit Anfall, 2
+32 1080 338 44	role=staticText label=Tage seit dem letzten erfassten Anfall, 1
+32 1140 338 44	role=staticText label=Längster anfallsfreier Zeitraum, Tage, 31
+32 1200 338 44	role=staticText label=Anfallsserien (2 oder mehr in 24 h), 1
+32 1260 338 44	role=staticText label=Anfallsserien nach NICE (3 in 24 h), 1
+32 1320 309 15	role=staticText label=1 Verdachtsfall ist aufgeführt, aber nicht mitgezählt.
+32 1339 338 33	role=staticText label=Erfasste Anfälle, wahrscheinlich zu wenige, insbesondere bei Anfällen aus dem Schlaf.
+16 1397 370 15	role=staticText label=Erfasste Anfälle heading=True
+32 1428 338 44	id=seizures.list.row role=button label=Notfallmed. actionable=True actions=['Löschen', 'Details bearbeiten']
+32 1488 338 44	id=seizures.list.row role=button label=Verdacht actionable=True actions=['Löschen', 'Details bearbeiten']
+16 1556 370 44	id=seizures.list.loadOlder role=button label=Mehr laden actionable=True
+139 74 124 20	role=staticText label=Anfallskalender heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+298 62 44 44	id=seizures.toolbar.more role=button label=Mehr actionable=True
+342 62 44 44	id=seizures.toolbar.add role=button label=Anfall erfassen actionable=True
+16 136 370 15	text=Schnell erfassen lines=1
+44 178 50 18	text=Starren lines=1
+144 258 113 14	text=Begonnen um 10:34 lines=1
+152 298 124 20	text=Anfall ist vorbei lines=1
+126 298 124 20	text=Anfall ist vorbei lines=1
+126 298 122 20	text=Anfall ist vorbei lines=1
+126 298 122 20	text=Anfall ist vorbei lines=1
+51 355 300 19	text=Notfallmedikament gegeben: Midazolam lines=1
+51 355 282 20	text=Notfallmedikament gegeben: Midazolam lines=1
+51 355 306 20	text=Notfallmedikament gegeben: Midazolam lines=1
+51 355 306 42	text=Notfallmedikament gegeben: Midazolam lines=2
+73 412 285 38	text=Der Anfall dauert länger als 5:00. Folge dem Notfallplan. lines=2
+44 458 314 38	text=Nach fünf Minuten Midazolam in die Wangentasche. lines=2
+170 518 90 20	text=112 anrufen lines=1
+142 518 90 20	text=112 anrufen lines=1
+142 518 89 20	text=112 anrufen lines=1
+142 518 89 20	text=112 anrufen lines=1
+44 560 314 30	text=Den Notfallplan und das Notfallmedikament legst du im Web fest. lines=2
+58 603 43 14	text=Quellen lines=1
+32 645 338 110	text=Ruf den Notruf (112 oder die örtliche Notrufnummer), wenn ein Anfall mit Zuckungen oder Versteifung 5 Minuten oder länger dauert, wenn ein weiterer Anfall folgt, bevor sich die Person erholt hat, wenn die Atmung erschwert ist, wenn die Person verletzt ist, wenn der Anfall im Wasser auftrat oder wenn es ihr erster Anfall ist. Dein eigener Notfallplan hat Vorrang. lines=7
+135 781 132 20	text=Timer verwerfen lines=1
+135 781 130 20	text=Timer verwerfen lines=1
+135 781 130 20	text=Timer verwerfen lines=1
+32 835 338 69	text=Dieser Kalender hält fest, was du beobachtest, damit du es mit dem Behandlungsteam teilen kannst. Im Notfall gilt der Plan, den ihr mit dem Behandlungsteam vereinbart habt. lines=4
+16 929 370 15	text=Erfasst lines=1
+32 973 237 18	text=Erfasste Anfälle seit 1. Sept. 2026 lines=1
+360 973 10 18	text=4 lines=1
+32 1033 105 18	text=Tage mit Anfall lines=1
+360 1033 10 18	text=2 lines=1
+32 1093 266 18	text=Tage seit dem letzten erfassten Anfall lines=1
+360 1093 10 18	text=1 lines=1
+32 1153 260 18	text=Längster anfallsfreier Zeitraum, Tage lines=1
+351 1153 19 18	text=31 lines=1
+32 1213 245 18	text=Anfallsserien (2 oder mehr in 24 h) lines=1
+360 1213 10 18	text=1 lines=1
+32 1273 245 18	text=Anfallsserien nach NICE (3 in 24 h) lines=1
+360 1273 10 18	text=1 lines=1
+32 1320 309 15	text=1 Verdachtsfall ist aufgeführt, aber nicht mitgezählt. lines=1
+32 1339 338 33	text=Erfasste Anfälle, wahrscheinlich zu wenige, insbesondere bei Anfällen aus dem Schlaf. lines=2
+16 1397 370 15	text=Erfasste Anfälle lines=1
+70 1433 52 18	text=Starren lines=1
+70 1453 146 14	text=29. Nov. 2026, 11:00, 6:07 lines=1
+303 1443 67 14	text=Notfallmed. lines=1
+70 1493 216 18	text=Anfall, unklar ob fokal oder generalisiert lines=1
+70 1513 134 14	text=13. Nov. 2026, 3 Anfälle lines=1
+318 1503 52 14	text=Verdacht lines=1
+161 1569 81 18	text=Mehr laden lines=1
+139 74 124 20	text=Anfallskalender lines=1
+# koreanLight
+0 0 402 874	id=seizures.screen role=other
+16 136 370 19	role=staticText label=빠른 기록 heading=True
+32 175 74 32	role=other label=발작 유형
+32 175 74 32	id=seizures.quick.type role=button label=Starren actionable=True selected=True
+163 219 77 41	id=seizures.quick.elapsed role=other label=발작 시작 후 경과 시간, 6:01
+154 261 94 18	role=staticText label=오전 10:34에 시작
+32 291 338 48	id=seizures.quick.stop role=button label=발작 멈춤 actionable=True
+32 347 338 48	id=seizures.quick.rescue role=button label=응급약 투여: Midazolam actionable=True
+44 419 314 204	id=seizures.quick.threshold role=other
+44 419 314 42	role=staticText label=발작이 5:00 넘게 계속되고 있어요. 응급 계획을 따르세요.
+44 469 314 38	id=seizures.quick.plan role=staticText label=Nach fünf Minuten Midazolam in die Wangentasche.
+44 515 314 48	id=seizures.quick.call role=button label=112에 전화 actionable=True
+44 571 196 18	role=staticText label=응급 계획과 응급약은 웹에서 설정해요.
+44 597 36 26	id=sources.seizures role=button label=출처 및 방법 actionable=True
+32 647 338 66	id=seizures.quick.safety role=staticText label=경련이나 몸이 굳는 발작이 5분 이상 계속되거나, 회복하기 전에 다른 발작이 이어지거나, 숨쉬기 힘들어하거나, 다쳤거나, 물속에서 발작이 일어났거나, 처음 겪는 발작이면 응급 신고(112 또는 현지 번호)를 하세요. 본인의 응급 계획이 우선이에요.
+32 725 338 48	id=seizures.quick.discard role=button label=타이머 취소 actionable=True
+32 793 338 37	role=staticText label=이 일지는 관찰한 내용을 기록해 의료진과 공유할 수 있게 해 줘요. 응급 상황에서는 의료진과 정한 계획을 따르세요.
+16 846 370 463	id=seizures.summary role=other
+16 854 370 19	role=staticText label=기록 heading=True
+32 889 338 44	role=staticText label=2026년 9월 1일 이후 기록된 발작, 4
+32 949 338 44	role=staticText label=발작이 있었던 날, 2
+32 1009 338 44	role=staticText label=마지막으로 기록된 발작 이후 일수, 1
+32 1069 338 44	role=staticText label=발작 없이 지난 가장 긴 기간(일), 31
+32 1129 338 44	role=staticText label=군집 발작(24시간 내 2회 이상), 1
+32 1189 338 44	role=staticText label=NICE 기준 군집 발작(24시간 내 3회), 1
+32 1249 286 19	role=staticText label=의심 발작 1건은 목록에는 있지만 집계에서 제외돼요.
+32 1272 338 37	role=staticText label=기록된 발작이며 실제보다 적을 가능성이 높고, 특히 수면 중 발작이 그래요.
+16 1333 370 19	role=staticText label=기록된 발작 heading=True
+32 1368 338 44	id=seizures.list.row role=button label=응급약 actionable=True actions=['삭제', '세부 정보 편집']
+32 1428 338 44	id=seizures.list.row role=button label=의심 actionable=True actions=['삭제', '세부 정보 편집']
+16 1496 370 44	id=seizures.list.loadOlder role=button label=더 불러오기 actionable=True
+167 71 67 25	role=staticText label=발작 일지 heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+298 62 44 44	id=seizures.toolbar.more role=button label=더 보기 actionable=True
+342 62 44 44	id=seizures.toolbar.add role=button label=발작 기록 actionable=True
+16 136 370 19	text=빠른 기록 lines=1
+44 182 50 18	text=Starren lines=1
+154 261 94 18	text=오전 10:34에 시작 lines=1
+181 303 67 25	text=발작 멈춤 lines=1
+154 303 67 25	text=발작 멈춤 lines=1
+154 303 66 25	text=발작 멈춤 lines=1
+154 303 66 25	text=발작 멈춤 lines=1
+124 359 178 25	text=응급약 투여: Midazolam lines=1
+100 359 178 25	text=응급약 투여: Midazolam lines=1
+100 359 175 25	text=응급약 투여: Midazolam lines=1
+100 359 175 25	text=응급약 투여: Midazolam lines=1
+73 419 285 42	text=발작이 5:00 넘게 계속되고 있어요. 응급 계획을 따르세요. lines=2
+44 469 314 38	text=Nach fünf Minuten Midazolam in die Wangentasche. lines=2
+177 527 76 25	text=112에 전화 lines=1
+149 527 76 25	text=112에 전화 lines=1
+149 527 74 25	text=112에 전화 lines=1
+149 527 74 25	text=112에 전화 lines=1
+44 571 196 18	text=응급 계획과 응급약은 웹에서 설정해요. lines=1
+58 601 23 18	text=출처 lines=1
+32 647 338 66	text=경련이나 몸이 굳는 발작이 5분 이상 계속되거나, 회복하기 전에 다른 발작이 이어지거나, 숨쉬기 힘들어하거나, 다쳤거나, 물속에서 발작이 일어났거나, 처음 겪는 발작이면 응급 신고(112 또는 현지 번호)를 하세요. 본인의 응급 계획이 우선이에요. lines=4
+160 737 83 25	text=타이머 취소 lines=1
+160 737 81 25	text=타이머 취소 lines=1
+160 737 81 25	text=타이머 취소 lines=1
+32 793 338 37	text=이 일지는 관찰한 내용을 기록해 의료진과 공유할 수 있게 해 줘요. 응급 상황에서는 의료진과 정한 계획을 따르세요. lines=2
+16 854 370 19	text=기록 lines=1
+32 900 210 22	text=2026년 9월 1일 이후 기록된 발작 lines=1
+360 902 10 18	text=4 lines=1
+32 960 105 22	text=발작이 있었던 날 lines=1
+360 962 10 18	text=2 lines=1
+32 1020 209 22	text=마지막으로 기록된 발작 이후 일수 lines=1
+360 1022 10 18	text=1 lines=1
+32 1080 196 22	text=발작 없이 지난 가장 긴 기간(일) lines=1
+351 1082 19 18	text=31 lines=1
+32 1140 192 22	text=군집 발작(24시간 내 2회 이상) lines=1
+360 1142 10 18	text=1 lines=1
+32 1200 231 22	text=NICE 기준 군집 발작(24시간 내 3회) lines=1
+360 1202 10 18	text=1 lines=1
+32 1249 286 19	text=의심 발작 1건은 목록에는 있지만 집계에서 제외돼요. lines=1
+32 1272 338 37	text=기록된 발작이며 실제보다 적을 가능성이 높고, 특히 수면 중 발작이 그래요. lines=2
+16 1333 370 19	text=기록된 발작 lines=1
+70 1371 52 18	text=Starren lines=1
+70 1391 184 18	text=2026년 11월 29일 오전 11:00, 6:07 lines=1
+336 1381 34 18	text=응급약 lines=1
+70 1429 217 22	text=발작, 국소인지 전신인지 알 수 없음 lines=1
+70 1453 143 18	text=2026년 11월 13일, 발작 3회 lines=1
+347 1441 23 18	text=의심 lines=1
+165 1507 73 22	text=더 불러오기 lines=1
+167 71 67 25	text=발작 일지 lines=1

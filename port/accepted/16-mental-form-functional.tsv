@@ -1,0 +1,125 @@
+# englishDark
+16 128 44 44	id=mentalHealth.step.previous role=button label=Previous actionable=True
+64 140 274 20	role=staticText label=Follow-up question heading=True
+342 128 44 44	id=mentalHealth.step.next role=button label=Next actionable=True
+16 180 370 6	id=mentalHealth.progressLine role=other
+16 210 370 54	role=staticText label=Erfundene Zusatzfrage nach dem Alltag (optional) heading=True
+32 284 338 44	id=mentalHealth.functional.option.0 role=button label=Leicht actionable=True
+32 344 338 44	id=mentalHealth.functional.option.1 role=button label=Etwas schwer actionable=True
+32 404 338 44	id=mentalHealth.functional.option.2 role=button label=Schwer actionable=True
+32 464 338 44	id=mentalHealth.functional.option.3 role=button label=Sehr schwer actionable=True
+16 528 370 48	id=mentalHealth.submit role=button label=See my result actionable=True
+143 74 116 20	role=staticText label=PHQ-9 (mood) heading=True
+16 62 44 44	id=mentalHealth.abort role=button label=Cancel actionable=True
+64 140 274 20	text=Follow-up question
+125 140 79 20	text=Follow-up lines=1
+208 140 69 20	text=question lines=1
+64 140 0 0	text=a a
+64 140 0 0	text=aa
+16 210 370 54	text=Erfundene Zusatzfrage nach dem Alltag (optional) lines=2
+32 284 338 44	text=Leicht
+32 297 43 18	text=Leicht lines=1
+32 344 338 44	text=Etwas schwer
+32 357 98 18	text=Etwas schwer lines=1
+32 404 338 44	text=Schwer
+32 417 53 18	text=Schwer lines=1
+32 464 338 44	text=Sehr schwer
+32 477 88 18	text=Sehr schwer lines=1
+147 542 107 20	text=See my result lines=1
+147 542 106 20	text=See my result lines=1
+147 542 106 20	text=See my result lines=1
+143 74 116 20	text=PHQ-9 (mood) lines=1
+# germanLargestFont
+16 128 64 64	id=mentalHealth.step.previous role=button label=Zurück actionable=True
+84 143 234 35	role=staticText label=Zusatzfrage heading=True
+322 128 64 64	id=mentalHealth.step.next role=button label=Weiter actionable=True
+16 200 370 6	id=mentalHealth.progressLine role=other
+16 230 370 131	role=staticText label=Erfundene Zusatzfrage nach dem Alltag (optional) heading=True
+32 381 338 44	id=mentalHealth.functional.option.0 role=button label=Leicht actionable=True
+32 441 338 44	id=mentalHealth.functional.option.1 role=button label=Etwas schwer actionable=True
+32 501 338 44	id=mentalHealth.functional.option.2 role=button label=Schwer actionable=True
+32 561 338 44	id=mentalHealth.functional.option.3 role=button label=Sehr schwer actionable=True
+16 625 370 48	id=mentalHealth.submit role=button label=Ergebnis ansehen actionable=True
+126 74 150 20	role=staticText label=PHQ-9 (Stimmung) heading=True
+16 62 44 44	id=mentalHealth.abort role=button label=Abbrechen actionable=True
+84 143 234 35	text=Zusatzfrage
+122 143 158 35	text=Zusatzfrage lines=1
+84 143 0 0	text=a a
+84 143 0 0	text=aa
+16 230 370 131	text=Erfundene Zusatzfrage nach dem Alltag (optional) lines=3
+32 381 338 44	text=Leicht
+32 387 74 32	text=Leicht lines=1
+32 441 338 44	text=Etwas schwer
+32 447 166 32	text=Etwas schwer lines=1
+32 501 338 44	text=Schwer
+32 507 91 32	text=Schwer lines=1
+32 561 338 44	text=Sehr schwer
+32 567 149 32	text=Sehr schwer lines=1
+84 632 233 35	text=Ergebnis ansehen lines=1
+84 632 234 35	text=Ergebnis ansehen
+84 632 0 0	text=a a
+84 632 0 0	text=aa
+84 632 115 35	text=Ergebnis lines=1
+84 632 112 35	text=ansehen lines=1
+126 74 150 20	text=PHQ-9 (Stimmung) lines=1
+# germanLight
+16 128 44 44	id=mentalHealth.step.previous role=button label=Zurück actionable=True
+64 140 274 20	role=staticText label=Zusatzfrage heading=True
+342 128 44 44	id=mentalHealth.step.next role=button label=Weiter actionable=True
+16 180 370 6	id=mentalHealth.progressLine role=other
+16 210 370 54	role=staticText label=Erfundene Zusatzfrage nach dem Alltag (optional) heading=True
+32 284 338 44	id=mentalHealth.functional.option.0 role=button label=Leicht actionable=True
+32 344 338 44	id=mentalHealth.functional.option.1 role=button label=Etwas schwer actionable=True
+32 404 338 44	id=mentalHealth.functional.option.2 role=button label=Schwer actionable=True
+32 464 338 44	id=mentalHealth.functional.option.3 role=button label=Sehr schwer actionable=True
+16 528 370 48	id=mentalHealth.submit role=button label=Ergebnis ansehen actionable=True
+126 74 150 20	role=staticText label=PHQ-9 (Stimmung) heading=True
+16 62 44 44	id=mentalHealth.abort role=button label=Abbrechen actionable=True
+64 140 274 20	text=Zusatzfrage
+153 140 96 20	text=Zusatzfrage lines=1
+64 140 0 0	text=a a
+64 140 0 0	text=aa
+16 210 370 54	text=Erfundene Zusatzfrage nach dem Alltag (optional) lines=2
+32 284 338 44	text=Leicht
+32 297 43 18	text=Leicht lines=1
+32 344 338 44	text=Etwas schwer
+32 357 98 18	text=Etwas schwer lines=1
+32 404 338 44	text=Schwer
+32 417 53 18	text=Schwer lines=1
+32 464 338 44	text=Sehr schwer
+32 477 88 18	text=Sehr schwer lines=1
+130 542 142 20	text=Ergebnis ansehen lines=1
+130 542 140 20	text=Ergebnis ansehen lines=1
+130 542 140 20	text=Ergebnis ansehen lines=1
+126 74 150 20	text=PHQ-9 (Stimmung) lines=1
+# koreanLight
+16 128 44 44	id=mentalHealth.step.previous role=button label=이전 actionable=True
+64 138 274 25	role=staticText label=추가 질문 heading=True
+342 128 44 44	id=mentalHealth.step.next role=button label=다음 actionable=True
+16 180 370 6	id=mentalHealth.progressLine role=other
+16 210 370 54	role=staticText label=Erfundene Zusatzfrage nach dem Alltag (선택 사항) heading=True
+32 284 338 44	id=mentalHealth.functional.option.0 role=button label=Leicht actionable=True
+32 344 338 44	id=mentalHealth.functional.option.1 role=button label=Etwas schwer actionable=True
+32 404 338 44	id=mentalHealth.functional.option.2 role=button label=Schwer actionable=True
+32 464 338 44	id=mentalHealth.functional.option.3 role=button label=Sehr schwer actionable=True
+16 528 370 48	id=mentalHealth.submit role=button label=결과 보기 actionable=True
+150 71 102 25	role=staticText label=PHQ-9 (기분) heading=True
+16 62 44 44	id=mentalHealth.abort role=button label=취소 actionable=True
+64 138 274 25	text=추가 질문
+167 138 32 25	text=추가 lines=1
+203 138 32 25	text=질문 lines=1
+64 138 0 0	text=a a
+64 138 0 0	text=aa
+16 210 370 54	text=Erfundene Zusatzfrage nach dem Alltag (선택 사항) lines=2
+32 284 338 44	text=Leicht
+32 297 43 18	text=Leicht lines=1
+32 344 338 44	text=Etwas schwer
+32 357 98 18	text=Etwas schwer lines=1
+32 404 338 44	text=Schwer
+32 417 53 18	text=Schwer lines=1
+32 464 338 44	text=Sehr schwer
+32 477 88 18	text=Sehr schwer lines=1
+168 540 67 25	text=결과 보기 lines=1
+168 540 66 25	text=결과 보기 lines=1
+168 540 66 25	text=결과 보기 lines=1
+150 71 102 25	text=PHQ-9 (기분) lines=1

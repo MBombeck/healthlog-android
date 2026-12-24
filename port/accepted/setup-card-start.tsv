@@ -1,0 +1,176 @@
+# englishDark
+16 74 92 41	role=staticText label=Home heading=True
+16 134 370 475	id=setup.card role=other
+32 150 244 18	role=staticText label=Finish setting up heading=True
+300 152 70 15	id=setup.card.progress role=staticText label=2 of 8 done
+32 188 338 44	id=setup.card.task.resume role=button label=Continue setting up, Continue actionable=True
+32 248 338 54	id=setup.card.task.second-factor role=button label=By Dec 1, 2026 actionable=True
+32 319 338 44	id=setup.card.task.about-you role=button label=Not set up actionable=True
+32 379 338 44	id=setup.card.task.reading role=button label=Not set up actionable=True
+32 439 338 44	id=setup.card.task.source role=button label=Not set up actionable=True
+32 499 338 54	id=setup.card.task.second-channel role=button label=Not set up actionable=True
+16 565 181 44	id=setup.card.toggleDone role=button label=Show the 2 done value=Collapsed actionable=True
+205 565 181 44	id=setup.card.hide role=button label=Hide this card actionable=True
+98 723 206 20	role=staticText label=Not in the Android app yet heading=True
+41 756 320 48	id=webArea.open role=button label=Open in browser actionable=True
+16 74 92 41	text=Home
+16 74 92 41	text=Home lines=1
+32 150 244 18	text=Finish setting up lines=1
+300 152 70 15	text=2 of 8 done lines=1
+70 201 138 18	text=Continue setting up lines=1
+281 201 66 18	text=Continue lines=1
+70 248 141 38	text=Add a second factor lines=2
+70 288 130 14	text=Required on this server lines=1
+261 268 86 14	text=By Dec 1, 2026 lines=1
+70 324 108 18	text=Medical history lines=1
+70 344 139 14	text=Height, date of birth, sex lines=1
+287 334 60 14	text=Not set up lines=1
+70 382 185 38	text=Log your first measurement lines=2
+287 393 60 14	text=Not set up lines=1
+70 452 159 18	text=Connect a data source lines=1
+287 453 60 14	text=Not set up lines=1
+70 499 185 38	text=A second way for reminders lines=2
+70 539 93 14	text=Telegram or ntfy lines=1
+287 519 60 14	text=Not set up lines=1
+37 578 120 18	text=Show the 2 done lines=1
+246 578 98 18	text=Hide this card lines=1
+16 565 120 18	text=Show the 2 done lines=1
+16 565 98 18	text=Hide this card lines=1
+98 723 206 20	text=Not in the Android app yet lines=1
+148 770 130 20	text=Open in browser lines=1
+123 770 130 20	text=Open in browser lines=1
+123 770 128 20	text=Open in browser lines=1
+123 770 128 20	text=Open in browser lines=1
+# germanLargestFont
+16 -570 207 49	role=staticText label=Dashboard heading=True
+16 -505 370 1119	id=setup.card role=other
+32 -489 296 32	role=staticText label=Einrichtung abschließen heading=True
+32 -449 168 30	id=setup.card.progress role=staticText label=2 von 8 erledigt
+32 -399 338 101	id=setup.card.task.resume role=button label=Einrichtung fortsetzen, Fortsetzen actionable=True
+32 -282 338 170	id=setup.card.task.second-factor role=button label=Bis 1. Dez. 2026 actionable=True
+32 -96 338 161	id=setup.card.task.about-you role=button label=Nicht eingerichtet actionable=True
+32 81 338 138	id=setup.card.task.reading role=button label=Nicht eingerichtet actionable=True
+32 235 338 95	id=setup.card.task.source role=button label=Nicht eingerichtet actionable=True
+32 345 338 168	id=setup.card.task.second-channel role=button label=Nicht eingerichtet actionable=True
+16 526 370 44	id=setup.card.toggleDone role=button label=Die 2 erledigten zeigen value=Eingeklappt actionable=True
+16 570 370 44	id=setup.card.hide role=button label=Karte ausblenden actionable=True
+16 708 370 72	role=staticText label=In der Android-App noch nicht dabei heading=True
+41 792 320 48	id=webArea.open role=button label=Im Browser öffnen actionable=True
+16 -570 207 49	text=Dashboard
+16 -570 207 49	text=Dashboard lines=1
+32 -489 296 32	text=Einrichtung abschließen lines=1
+32 -449 168 30	text=2 von 8 erledigt lines=1
+32 -367 264 32	text=Einrichtung fortsetzen lines=1
+32 -330 131 32	text=Fortsetzen lines=1
+32 -244 307 68	text=Zweiten Faktor hinzufügen lines=2
+32 -174 261 29	text=Auf diesem Server Pflicht lines=1
+63 -141 169 29	text=Bis 1. Dez. 2026 lines=1
+32 -63 128 32	text=Anamnese lines=1
+32 -29 307 61	text=Größe, Geburtsdatum, Geschlecht lines=2
+32 36 190 29	text=Nicht eingerichtet lines=1
+32 118 307 68	text=Ersten Messwert erfassen lines=2
+32 190 190 29	text=Nicht eingerichtet lines=1
+32 264 269 32	text=Datenquelle verbinden lines=1
+32 301 190 29	text=Nicht eingerichtet lines=1
+32 382 307 68	text=Zweiter Weg für Erinnerungen lines=2
+32 452 194 29	text=Telegram oder ntfy lines=1
+32 485 190 29	text=Nicht eingerichtet lines=1
+45 532 279 32	text=Die 2 erledigten zeigen lines=1
+93 576 216 32	text=Karte ausblenden lines=1
+16 526 149 104	text=Die 2 erledigten zeigen lines=3
+16 526 181 68	text=Karte ausblenden lines=2
+16 708 370 72	text=In der Android-App noch nicht dabei lines=2
+100 799 239 35	text=Im Browser öffnen lines=1
+63 799 239 35	text=Im Browser öffnen lines=1
+63 799 240 35	text=Im Browser öffnen
+63 799 0 0	text=a a
+63 799 0 0	text=aa
+63 799 33 35	text=Im lines=1
+63 799 109 35	text=Browser lines=1
+63 799 85 35	text=öffnen lines=1
+# germanLight
+16 64 171 41	role=staticText label=Dashboard heading=True
+16 124 370 541	id=setup.card role=other
+32 140 219 18	role=staticText label=Einrichtung abschließen heading=True
+275 142 95 15	id=setup.card.progress role=staticText label=2 von 8 erledigt
+32 179 338 44	id=setup.card.task.resume role=button label=Einrichtung fortsetzen, Fortsetzen actionable=True
+32 239 338 70	id=setup.card.task.second-factor role=button label=Bis 1. Dez. 2026 actionable=True
+32 325 338 50	id=setup.card.task.about-you role=button label=Nicht eingerichtet actionable=True
+32 391 338 44	id=setup.card.task.reading role=button label=Nicht eingerichtet actionable=True
+32 451 338 44	id=setup.card.task.source role=button label=Nicht eingerichtet actionable=True
+32 511 338 54	id=setup.card.task.second-channel role=button label=Nicht eingerichtet actionable=True
+16 578 370 44	id=setup.card.toggleDone role=button label=Die 2 erledigten zeigen value=Eingeklappt actionable=True
+16 622 370 44	id=setup.card.hide role=button label=Karte ausblenden actionable=True
+58 760 287 20	role=staticText label=In der Android-App noch nicht dabei heading=True
+41 792 320 48	id=webArea.open role=button label=Im Browser öffnen actionable=True
+16 64 171 41	text=Dashboard
+16 64 171 41	text=Dashboard lines=1
+32 140 219 18	text=Einrichtung abschließen lines=1
+275 142 95 15	text=2 von 8 erledigt lines=1
+70 192 156 18	text=Einrichtung fortsetzen lines=1
+270 192 77 18	text=Fortsetzen lines=1
+70 239 135 38	text=Zweiten Faktor hinzufügen lines=2
+70 279 135 30	text=Auf diesem Server Pflicht lines=2
+255 267 92 14	text=Bis 1. Dez. 2026 lines=1
+70 325 75 18	text=Anamnese lines=1
+70 345 142 30	text=Größe, Geburtsdatum, Geschlecht lines=2
+244 343 103 14	text=Nicht eingerichtet lines=1
+70 394 142 38	text=Ersten Messwert erfassen lines=2
+244 406 103 14	text=Nicht eingerichtet lines=1
+70 454 142 38	text=Datenquelle verbinden lines=2
+244 466 103 14	text=Nicht eingerichtet lines=1
+70 511 142 38	text=Zweiter Weg für Erinnerungen lines=2
+70 551 107 14	text=Telegram oder ntfy lines=1
+244 531 103 14	text=Nicht eingerichtet lines=1
+110 591 164 18	text=Die 2 erledigten zeigen lines=1
+138 635 126 18	text=Karte ausblenden lines=1
+16 578 162 38	text=Die 2 erledigten zeigen lines=2
+16 578 126 18	text=Karte ausblenden lines=1
+58 760 287 20	text=In der Android-App noch nicht dabei lines=1
+141 806 145 20	text=Im Browser öffnen lines=1
+116 806 145 20	text=Im Browser öffnen lines=1
+116 806 143 20	text=Im Browser öffnen lines=1
+116 806 143 20	text=Im Browser öffnen lines=1
+# koreanLight
+16 74 31 50	role=staticText label=홈 heading=True
+16 140 370 476	id=setup.card role=other
+32 156 226 22	role=staticText label=설정 마치기 heading=True
+282 158 88 19	id=setup.card.progress role=staticText label=8개 중 2개 완료
+32 198 338 44	id=setup.card.task.resume role=button label=설정 계속하기, 계속 actionable=True
+32 258 338 62	id=setup.card.task.second-factor role=button label=2026년 12월 1일까지 actionable=True
+32 336 338 44	id=setup.card.task.about-you role=button label=설정 안 됨 actionable=True
+32 396 338 44	id=setup.card.task.reading role=button label=설정 안 됨 actionable=True
+32 456 338 44	id=setup.card.task.source role=button label=설정 안 됨 actionable=True
+32 516 338 44	id=setup.card.task.second-channel role=button label=설정 안 됨 actionable=True
+16 572 181 44	id=setup.card.toggleDone role=button label=완료된 항목 2 개 보기 value=접힘 actionable=True
+205 572 181 44	id=setup.card.hide role=button label=이 카드 숨기기 actionable=True
+93 725 216 25	role=staticText label=Android 앱에는 아직 없습니다 heading=True
+41 762 320 48	id=webArea.open role=button label=브라우저에서 열기 actionable=True
+16 74 31 50	text=홈
+16 74 31 50	text=홈 lines=1
+32 156 226 22	text=설정 마치기 lines=1
+282 158 88 19	text=8개 중 2개 완료 lines=1
+70 209 87 22	text=설정 계속하기 lines=1
+319 209 28 22	text=계속 lines=1
+70 258 123 42	text=2단계 인증 수단 추가 lines=2
+70 302 85 18	text=이 서버에서 필수 lines=1
+242 272 105 34	text=2026년 12월 1일까지 lines=2
+70 337 28 22	text=병력 lines=1
+70 361 92 18	text=키, 생년월일, 성별 lines=1
+295 349 52 18	text=설정 안 됨 lines=1
+70 407 77 22	text=첫 측정 기록 lines=1
+295 409 52 18	text=설정 안 됨 lines=1
+70 467 105 22	text=데이터 소스 연결 lines=1
+295 469 52 18	text=설정 안 됨 lines=1
+70 517 154 22	text=알림을 받을 두 번째 방법 lines=1
+70 541 104 18	text=Telegram 또는 ntfy lines=1
+295 529 52 18	text=설정 안 됨 lines=1
+30 583 135 22	text=완료된 항목 2 개 보기 lines=1
+250 583 91 22	text=이 카드 숨기기 lines=1
+16 572 135 22	text=완료된 항목 2 개 보기 lines=1
+16 572 91 22	text=이 카드 숨기기 lines=1
+93 725 216 25	text=Android 앱에는 아직 없습니다 lines=1
+149 773 130 25	text=브라우저에서 열기 lines=1
+124 773 130 25	text=브라우저에서 열기 lines=1
+124 773 127 25	text=브라우저에서 열기 lines=1
+124 773 127 25	text=브라우저에서 열기 lines=1

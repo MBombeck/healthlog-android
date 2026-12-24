@@ -1,0 +1,248 @@
+# englishDark
+0 0 402 874	id=seizures.screen role=other
+16 -107 370 15	role=staticText label=Quick log heading=True
+32 -72 74 32	role=other label=Seizure type
+32 -72 74 32	id=seizures.quick.type role=button label=Starren actionable=True selected=True
+163 -28 77 41	id=seizures.quick.elapsed role=other label=Time since the seizure started, 0:00
+32 25 338 48	id=seizures.quick.start role=button label=Seizure started actionable=True
+32 85 338 94	id=seizures.quick.safety role=staticText label=Call emergency services (911 or your local number) if a seizure with jerking or stiffening lasts 5 minutes or longer, if another seizure follows before the person recovers, if breathing is difficult, if they are injured, if the seizure happened in water, or if it is their first seizure. Your own emergency plan comes first.
+32 191 338 44	id=seizures.quick.logPast role=button label=Record a seizure that was not timed actionable=True
+32 255 338 51	role=staticText label=This diary records what you observe so you can share it with the care team. In an emergency, follow the plan agreed with the care team.
+16 323 370 452	id=seizures.summary role=other
+16 331 370 15	role=staticText label=Recorded heading=True
+32 362 338 44	role=staticText label=Recorded seizures since Sep 1, 2026, 4
+32 422 338 44	role=staticText label=Days with a seizure, 2
+32 482 338 44	role=staticText label=Days since the last recorded seizure, 1
+32 542 338 44	role=staticText label=Longest run without one, days, 31
+32 602 338 44	role=staticText label=Clusters (2 or more in 24 h), 1
+32 662 338 44	role=staticText label=Clusters under NICE (3 in 24 h), 1
+32 722 272 15	role=staticText label=1 suspected seizure is listed but not counted.
+32 741 338 33	role=staticText label=Recorded seizures, likely an undercount, especially for seizures from sleep.
+16 799 370 15	role=staticText label=Recorded seizures heading=True
+32 830 338 44	id=seizures.list.row role=button label=Rescue actionable=True actions=['Delete', 'Edit details']
+32 890 338 44	id=seizures.list.row role=button label=Suspected actionable=True actions=['Delete', 'Edit details']
+16 958 370 44	id=seizures.list.loadOlder role=button label=Load more actionable=True
+149 74 105 20	role=staticText label=Seizure diary heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+298 62 44 44	id=seizures.toolbar.more role=button label=More actionable=True
+342 62 44 44	id=seizures.toolbar.add role=button label=Record a seizure actionable=True
+16 -107 370 15	text=Quick log lines=1
+44 -65 50 18	text=Starren lines=1
+153 39 121 20	text=Seizure started lines=1
+129 39 121 20	text=Seizure started lines=1
+129 39 119 20	text=Seizure started lines=1
+129 39 119 20	text=Seizure started lines=1
+32 85 338 94	text=Call emergency services (911 or your local number) if a seizure with jerking or stiffening lasts 5 minutes or longer, if another seizure follows before the person recovers, if breathing is difficult, if they are injured, if the seizure happened in water, or if it is their first seizure. Your own emergency plan comes first. lines=6
+84 204 254 18	text=Record a seizure that was not timed lines=1
+32 255 338 51	text=This diary records what you observe so you can share it with the care team. In an emergency, follow the plan agreed with the care team. lines=3
+16 331 370 15	text=Recorded lines=1
+32 375 259 18	text=Recorded seizures since Sep 1, 2026 lines=1
+360 375 10 18	text=4 lines=1
+32 435 136 18	text=Days with a seizure lines=1
+360 435 10 18	text=2 lines=1
+32 495 255 18	text=Days since the last recorded seizure lines=1
+360 495 10 18	text=1 lines=1
+32 555 212 18	text=Longest run without one, days lines=1
+351 555 19 18	text=31 lines=1
+32 615 193 18	text=Clusters (2 or more in 24 h) lines=1
+360 615 10 18	text=1 lines=1
+32 675 218 18	text=Clusters under NICE (3 in 24 h) lines=1
+360 675 10 18	text=1 lines=1
+32 722 272 15	text=1 suspected seizure is listed but not counted. lines=1
+32 741 338 33	text=Recorded seizures, likely an undercount, especially for seizures from sleep. lines=2
+16 799 370 15	text=Recorded seizures lines=1
+70 835 52 18	text=Starren lines=1
+70 855 176 14	text=Nov 29, 2026 at 11:00 AM, 6:07 lines=1
+327 845 43 14	text=Rescue lines=1
+70 895 206 18	text=Seizure, unknown whether focal or generalized lines=1
+70 915 139 14	text=Nov 13, 2026, 3 seizures lines=1
+308 905 62 14	text=Suspected lines=1
+163 971 76 18	text=Load more lines=1
+149 74 105 20	text=Seizure diary lines=1
+# germanLargestFont
+0 0 402 874	id=seizures.screen role=other
+16 -1229 370 30	role=staticText label=Schnell erfassen heading=True
+32 -1180 109 40	role=other label=Anfallsart
+32 -1180 109 40	id=seizures.quick.type role=button label=Starren actionable=True selected=True
+154 -1127 94 50	id=seizures.quick.elapsed role=other label=Zeit seit Anfallsbeginn, 0:00
+32 -1066 338 48	id=seizures.quick.start role=button label=Anfall hat begonnen actionable=True
+32 -1006 338 381	id=seizures.quick.safety role=staticText label=Ruf den Notruf (112 oder die örtliche Notrufnummer), wenn ein Anfall mit Zuckungen oder Versteifung 5 Minuten oder länger dauert, wenn ein weiterer Anfall folgt, bevor sich die Person erholt hat, wenn die Atmung erschwert ist, wenn die Person verletzt ist, wenn der Anfall im Wasser auftrat oder wenn es ihr erster Anfall ist. Dein eigener Notfallplan hat Vorrang.
+32 -613 338 68	id=seizures.quick.logPast role=button label=Anfall ohne gestoppte Zeit erfassen actionable=True
+32 -525 338 238	role=staticText label=Dieser Kalender hält fest, was du beobachtest, damit du es mit dem Behandlungsteam teilen kannst. Im Notfall gilt der Plan, den ihr mit dem Behandlungsteam vereinbart habt.
+16 -271 370 944	id=seizures.summary role=other
+16 -263 370 30	role=staticText label=Erfasst heading=True
+32 -217 338 105	role=staticText label=Erfasste Anfälle seit 1. Sept. 2026, 4
+32 -97 338 69	role=staticText label=Tage mit Anfall, 2
+32 -12 338 105	role=staticText label=Tage seit dem letzten erfassten Anfall, 1
+32 109 338 105	role=staticText label=Längster anfallsfreier Zeitraum, Tage, 31
+32 229 338 105	role=staticText label=Anfallsserien (2 oder mehr in 24 h), 1
+32 350 338 105	role=staticText label=Anfallsserien nach NICE (3 in 24 h), 1
+32 471 338 64	role=staticText label=1 Verdachtsfall ist aufgeführt, aber nicht mitgezählt.
+32 539 338 134	role=staticText label=Erfasste Anfälle, wahrscheinlich zu wenige, insbesondere bei Anfällen aus dem Schlaf.
+16 697 370 30	role=staticText label=Erfasste Anfälle heading=True
+32 742 338 132	id=seizures.list.row role=button label=Notfallmed. actionable=True actions=['Löschen', 'Details bearbeiten']
+32 890 338 168	id=seizures.list.row role=button label=Verdacht actionable=True actions=['Löschen', 'Details bearbeiten']
+16 1082 370 44	id=seizures.list.loadOlder role=button label=Mehr laden actionable=True
+139 74 124 20	role=staticText label=Anfallskalender heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+298 62 44 44	id=seizures.toolbar.more role=button label=Mehr actionable=True
+342 62 44 44	id=seizures.toolbar.add role=button label=Anfall erfassen actionable=True
+16 -1229 370 30	text=Schnell erfassen lines=1
+44 -1176 85 32	text=Starren lines=1
+87 -1059 263 35	text=Anfall hat begonnen lines=1
+52 -1059 263 35	text=Anfall hat begonnen lines=1
+52 -1059 264 35	text=Anfall hat begonnen
+52 -1059 0 0	text=a a
+52 -1059 0 0	text=aa
+52 -1059 76 35	text=Anfall lines=1
+52 -1059 43 35	text=hat lines=1
+52 -1059 132 35	text=begonnen lines=1
+32 -1006 338 381	text=Ruf den Notruf (112 oder die örtliche Notrufnummer), wenn ein Anfall mit Zuckungen oder Versteifung 5 Minuten oder länger dauert, wenn ein weiterer Anfall folgt, bevor sich die Person erholt hat, wenn die Atmung erschwert ist, wenn die Person verletzt ist, wenn der Anfall im Wasser auftrat oder wenn es ihr erster Anfall ist. Dein eigener Notfallplan hat Vorrang. lines=12
+67 -613 303 68	text=Anfall ohne gestoppte Zeit erfassen lines=2
+32 -525 338 238	text=Dieser Kalender hält fest, was du beobachtest, damit du es mit dem Behandlungsteam teilen kannst. Im Notfall gilt der Plan, den ihr mit dem Behandlungsteam vereinbart habt. lines=7
+16 -263 370 30	text=Erfasst lines=1
+32 -217 338 68	text=Erfasste Anfälle seit 1. Sept. 2026 lines=2
+32 -145 17 32	text=4 lines=1
+32 -97 177 32	text=Tage mit Anfall lines=1
+32 -60 17 32	text=2 lines=1
+32 -12 338 68	text=Tage seit dem letzten erfassten Anfall lines=2
+32 60 17 32	text=1 lines=1
+32 109 338 68	text=Längster anfallsfreier Zeitraum, Tage lines=2
+32 181 35 32	text=31 lines=1
+32 229 338 68	text=Anfallsserien (2 oder mehr in 24 h) lines=2
+32 302 17 32	text=1 lines=1
+32 350 338 68	text=Anfallsserien nach NICE (3 in 24 h) lines=2
+32 422 17 32	text=1 lines=1
+32 471 338 64	text=1 Verdachtsfall ist aufgeführt, aber nicht mitgezählt. lines=2
+32 539 338 134	text=Erfasste Anfälle, wahrscheinlich zu wenige, insbesondere bei Anfällen aus dem Schlaf. lines=4
+16 697 370 30	text=Erfasste Anfälle lines=1
+32 778 88 32	text=Starren lines=1
+32 813 263 29	text=29. Nov. 2026, 11:00, 6:07 lines=1
+32 845 122 29	text=Notfallmed. lines=1
+32 926 338 68	text=Anfall, unklar ob fokal oder generalisiert lines=2
+32 996 242 29	text=13. Nov. 2026, 3 Anfälle lines=1
+32 1029 96 29	text=Verdacht lines=1
+132 1088 138 32	text=Mehr laden lines=1
+139 74 124 20	text=Anfallskalender lines=1
+# germanLight
+0 0 402 874	id=seizures.screen role=other
+16 -141 370 15	role=staticText label=Schnell erfassen heading=True
+32 -106 74 32	role=other label=Anfallsart
+32 -106 74 32	id=seizures.quick.type role=button label=Starren actionable=True selected=True
+163 -62 77 41	id=seizures.quick.elapsed role=other label=Zeit seit Anfallsbeginn, 0:00
+32 -9 338 48	id=seizures.quick.start role=button label=Anfall hat begonnen actionable=True
+32 51 338 110	id=seizures.quick.safety role=staticText label=Ruf den Notruf (112 oder die örtliche Notrufnummer), wenn ein Anfall mit Zuckungen oder Versteifung 5 Minuten oder länger dauert, wenn ein weiterer Anfall folgt, bevor sich die Person erholt hat, wenn die Atmung erschwert ist, wenn die Person verletzt ist, wenn der Anfall im Wasser auftrat oder wenn es ihr erster Anfall ist. Dein eigener Notfallplan hat Vorrang.
+32 173 338 44	id=seizures.quick.logPast role=button label=Anfall ohne gestoppte Zeit erfassen actionable=True
+32 237 338 69	role=staticText label=Dieser Kalender hält fest, was du beobachtest, damit du es mit dem Behandlungsteam teilen kannst. Im Notfall gilt der Plan, den ihr mit dem Behandlungsteam vereinbart habt.
+16 323 370 452	id=seizures.summary role=other
+16 331 370 15	role=staticText label=Erfasst heading=True
+32 362 338 44	role=staticText label=Erfasste Anfälle seit 1. Sept. 2026, 4
+32 422 338 44	role=staticText label=Tage mit Anfall, 2
+32 482 338 44	role=staticText label=Tage seit dem letzten erfassten Anfall, 1
+32 542 338 44	role=staticText label=Längster anfallsfreier Zeitraum, Tage, 31
+32 602 338 44	role=staticText label=Anfallsserien (2 oder mehr in 24 h), 1
+32 662 338 44	role=staticText label=Anfallsserien nach NICE (3 in 24 h), 1
+32 722 309 15	role=staticText label=1 Verdachtsfall ist aufgeführt, aber nicht mitgezählt.
+32 741 338 33	role=staticText label=Erfasste Anfälle, wahrscheinlich zu wenige, insbesondere bei Anfällen aus dem Schlaf.
+16 799 370 15	role=staticText label=Erfasste Anfälle heading=True
+32 830 338 44	id=seizures.list.row role=button label=Notfallmed. actionable=True actions=['Löschen', 'Details bearbeiten']
+32 890 338 44	id=seizures.list.row role=button label=Verdacht actionable=True actions=['Löschen', 'Details bearbeiten']
+16 958 370 44	id=seizures.list.loadOlder role=button label=Mehr laden actionable=True
+139 74 124 20	role=staticText label=Anfallskalender heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+298 62 44 44	id=seizures.toolbar.more role=button label=Mehr actionable=True
+342 62 44 44	id=seizures.toolbar.add role=button label=Anfall erfassen actionable=True
+16 -141 370 15	text=Schnell erfassen lines=1
+44 -99 50 18	text=Starren lines=1
+133 5 159 20	text=Anfall hat begonnen lines=1
+110 5 159 20	text=Anfall hat begonnen lines=1
+110 5 158 20	text=Anfall hat begonnen lines=1
+110 5 158 20	text=Anfall hat begonnen lines=1
+32 51 338 110	text=Ruf den Notruf (112 oder die örtliche Notrufnummer), wenn ein Anfall mit Zuckungen oder Versteifung 5 Minuten oder länger dauert, wenn ein weiterer Anfall folgt, bevor sich die Person erholt hat, wenn die Atmung erschwert ist, wenn die Person verletzt ist, wenn der Anfall im Wasser auftrat oder wenn es ihr erster Anfall ist. Dein eigener Notfallplan hat Vorrang. lines=7
+84 186 255 18	text=Anfall ohne gestoppte Zeit erfassen lines=1
+32 237 338 69	text=Dieser Kalender hält fest, was du beobachtest, damit du es mit dem Behandlungsteam teilen kannst. Im Notfall gilt der Plan, den ihr mit dem Behandlungsteam vereinbart habt. lines=4
+16 331 370 15	text=Erfasst lines=1
+32 375 237 18	text=Erfasste Anfälle seit 1. Sept. 2026 lines=1
+360 375 10 18	text=4 lines=1
+32 435 105 18	text=Tage mit Anfall lines=1
+360 435 10 18	text=2 lines=1
+32 495 266 18	text=Tage seit dem letzten erfassten Anfall lines=1
+360 495 10 18	text=1 lines=1
+32 555 260 18	text=Längster anfallsfreier Zeitraum, Tage lines=1
+351 555 19 18	text=31 lines=1
+32 615 245 18	text=Anfallsserien (2 oder mehr in 24 h) lines=1
+360 615 10 18	text=1 lines=1
+32 675 245 18	text=Anfallsserien nach NICE (3 in 24 h) lines=1
+360 675 10 18	text=1 lines=1
+32 722 309 15	text=1 Verdachtsfall ist aufgeführt, aber nicht mitgezählt. lines=1
+32 741 338 33	text=Erfasste Anfälle, wahrscheinlich zu wenige, insbesondere bei Anfällen aus dem Schlaf. lines=2
+16 799 370 15	text=Erfasste Anfälle lines=1
+70 835 52 18	text=Starren lines=1
+70 855 146 14	text=29. Nov. 2026, 11:00, 6:07 lines=1
+303 845 67 14	text=Notfallmed. lines=1
+70 895 216 18	text=Anfall, unklar ob fokal oder generalisiert lines=1
+70 915 134 14	text=13. Nov. 2026, 3 Anfälle lines=1
+318 905 52 14	text=Verdacht lines=1
+161 971 81 18	text=Mehr laden lines=1
+139 74 124 20	text=Anfallskalender lines=1
+# koreanLight
+0 0 402 874	id=seizures.screen role=other
+16 -82 370 19	role=staticText label=빠른 기록 heading=True
+32 -43 74 32	role=other label=발작 유형
+32 -43 74 32	id=seizures.quick.type role=button label=Starren actionable=True selected=True
+163 1 77 41	id=seizures.quick.elapsed role=other label=발작 시작 후 경과 시간, 0:00
+32 54 338 48	id=seizures.quick.start role=button label=발작 시작 actionable=True
+32 114 338 66	id=seizures.quick.safety role=staticText label=경련이나 몸이 굳는 발작이 5분 이상 계속되거나, 회복하기 전에 다른 발작이 이어지거나, 숨쉬기 힘들어하거나, 다쳤거나, 물속에서 발작이 일어났거나, 처음 겪는 발작이면 응급 신고(119 또는 현지 번호)를 하세요. 본인의 응급 계획이 우선이에요.
+32 192 338 44	id=seizures.quick.logPast role=button label=시간을 재지 못한 발작 기록 actionable=True
+32 256 338 37	role=staticText label=이 일지는 관찰한 내용을 기록해 의료진과 공유할 수 있게 해 줘요. 응급 상황에서는 의료진과 정한 계획을 따르세요.
+16 309 370 463	id=seizures.summary role=other
+16 317 370 19	role=staticText label=기록 heading=True
+32 351 338 44	role=staticText label=2026년 9월 1일 이후 기록된 발작, 4
+32 411 338 44	role=staticText label=발작이 있었던 날, 2
+32 471 338 44	role=staticText label=마지막으로 기록된 발작 이후 일수, 1
+32 531 338 44	role=staticText label=발작 없이 지난 가장 긴 기간(일), 31
+32 591 338 44	role=staticText label=군집 발작(24시간 내 2회 이상), 1
+32 651 338 44	role=staticText label=NICE 기준 군집 발작(24시간 내 3회), 1
+32 711 286 19	role=staticText label=의심 발작 1건은 목록에는 있지만 집계에서 제외돼요.
+32 734 338 37	role=staticText label=기록된 발작이며 실제보다 적을 가능성이 높고, 특히 수면 중 발작이 그래요.
+16 795 370 19	role=staticText label=기록된 발작 heading=True
+32 830 338 44	id=seizures.list.row role=button label=응급약 actionable=True actions=['삭제', '세부 정보 편집']
+32 890 338 44	id=seizures.list.row role=button label=의심 actionable=True actions=['삭제', '세부 정보 편집']
+16 958 370 44	id=seizures.list.loadOlder role=button label=더 불러오기 actionable=True
+167 71 67 25	role=staticText label=발작 일지 heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+298 62 44 44	id=seizures.toolbar.more role=button label=더 보기 actionable=True
+342 62 44 44	id=seizures.toolbar.add role=button label=발작 기록 actionable=True
+16 -82 370 19	text=빠른 기록 lines=1
+44 -36 50 18	text=Starren lines=1
+179 65 67 25	text=발작 시작 lines=1
+156 65 67 25	text=발작 시작 lines=1
+156 65 66 25	text=발작 시작 lines=1
+156 65 66 25	text=발작 시작 lines=1
+32 114 338 66	text=경련이나 몸이 굳는 발작이 5분 이상 계속되거나, 회복하기 전에 다른 발작이 이어지거나, 숨쉬기 힘들어하거나, 다쳤거나, 물속에서 발작이 일어났거나, 처음 겪는 발작이면 응급 신고(119 또는 현지 번호)를 하세요. 본인의 응급 계획이 우선이에요. lines=4
+128 203 167 22	text=시간을 재지 못한 발작 기록 lines=1
+32 256 338 37	text=이 일지는 관찰한 내용을 기록해 의료진과 공유할 수 있게 해 줘요. 응급 상황에서는 의료진과 정한 계획을 따르세요. lines=2
+16 317 370 19	text=기록 lines=1
+32 362 210 22	text=2026년 9월 1일 이후 기록된 발작 lines=1
+360 364 10 18	text=4 lines=1
+32 422 105 22	text=발작이 있었던 날 lines=1
+360 424 10 18	text=2 lines=1
+32 482 209 22	text=마지막으로 기록된 발작 이후 일수 lines=1
+360 484 10 18	text=1 lines=1
+32 542 196 22	text=발작 없이 지난 가장 긴 기간(일) lines=1
+351 544 19 18	text=31 lines=1
+32 602 192 22	text=군집 발작(24시간 내 2회 이상) lines=1
+360 604 10 18	text=1 lines=1
+32 662 231 22	text=NICE 기준 군집 발작(24시간 내 3회) lines=1
+360 664 10 18	text=1 lines=1
+32 711 286 19	text=의심 발작 1건은 목록에는 있지만 집계에서 제외돼요. lines=1
+32 734 338 37	text=기록된 발작이며 실제보다 적을 가능성이 높고, 특히 수면 중 발작이 그래요. lines=2
+16 795 370 19	text=기록된 발작 lines=1
+70 833 52 18	text=Starren lines=1
+70 853 184 18	text=2026년 11월 29일 오전 11:00, 6:07 lines=1
+336 843 34 18	text=응급약 lines=1
+70 891 217 22	text=발작, 국소인지 전신인지 알 수 없음 lines=1
+70 915 143 18	text=2026년 11월 13일, 발작 3회 lines=1
+347 903 23 18	text=의심 lines=1
+165 969 73 22	text=더 불러오기 lines=1
+167 71 67 25	text=발작 일지 lines=1

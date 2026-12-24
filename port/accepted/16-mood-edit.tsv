@@ -1,0 +1,252 @@
+# englishDark
+16 152 370 15	role=staticText label=Mood heading=True
+32 187 61 66	role=button label=Very bad value=1 of 5 actionable=True
+101 187 61 66	role=button label=Bad value=2 of 5 actionable=True selected=True
+170 187 61 66	role=button label=Neutral value=3 of 5 actionable=True
+239 187 61 66	role=button label=Good value=4 of 5 actionable=True
+309 187 61 66	role=button label=Very good value=5 of 5 actionable=True
+16 290 370 15	role=staticText label=Rate factors heading=True
+32 323 338 83	role=slider label=Sleep quality value=not rated actionable=True
+32 422 338 85	role=slider label=Stress value=75% actionable=True
+16 541 370 15	role=staticText label=Tags heading=True
+32 574 72 15	role=staticText label=Feelings heading=True
+32 597 78 84	role=button label=Feelings: happy actionable=True selected=True
+119 597 78 84	role=button label=Feelings: relaxed actionable=True
+205 597 78 84	role=button label=Feelings: tired actionable=True
+32 697 54 17	role=staticText label=Sleep heading=True
+32 723 78 84	role=button label=Sleep: slept well actionable=True
+119 723 78 84	role=button label=Sleep: slept poorly actionable=True
+32 823 69 17	role=staticText label=Custom heading=True
+32 848 78 84	role=button label=Custom: Garten actionable=True
+16 966 370 15	role=staticText label=Time heading=True
+32 1010 85 18	role=staticText label=Recorded at
+155 1002 128 34	role=button label=Nov 30, 2026 actionable=True
+288 1002 82 34	role=button label=7:10 PM actionable=True
+16 1073 370 15	role=staticText label=Note heading=True
+32 1105 338 42	role=textField label=Optional actionable=True
+44 1188 262 20	id=mood.tags.free.input role=textField label=Add a free-text tag… actionable=True
+314 1176 44 44	role=button label=Add tag actionable=True
+343 1240 27 14	role=staticText label=0/20
+186 90 31 20	role=staticText label=Edit heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Cancel actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=Save actionable=True
+16 152 370 15	text=Mood lines=1
+16 290 370 15	text=Rate factors lines=1
+53 323 266 18	text=Sleep quality lines=1
+323 326 47 13	text=not rated lines=1
+32 393 20 13	text=bad lines=1
+343 393 27 13	text=good lines=1
+50 423 320 18	text=Stress lines=1
+32 494 20 13	text=bad lines=1
+343 494 27 13	text=good lines=1
+16 541 370 15	text=Tags lines=1
+51 574 52 15	text=Feelings lines=1
+54 635 34 14	text=happy lines=1
+137 635 41 14	text=relaxed lines=1
+232 635 25 14	text=tired lines=1
+51 698 35 15	text=Sleep lines=1
+45 761 52 14	text=slept well lines=1
+125 761 65 14	text=slept poorly lines=1
+54 824 47 15	text=Custom lines=1
+53 886 37 14	text=Garten lines=1
+16 966 370 15	text=Time lines=1
+32 1010 85 18	text=Recorded at lines=1
+167 1009 104 20	text=Nov 30, 2026 lines=1
+300 1009 58 20	text=7:10 PM lines=1
+16 1073 370 15	text=Note lines=1
+32 1105 338 42	lines=1
+32 1116 338 20	text=Optional lines=1
+44 1188 262 20	lines=1
+44 1188 262 20	text=Add a free-text tag… lines=1
+32 1240 303 14	lines=1
+343 1240 27 14	text=0/20 lines=1
+186 90 31 20	text=Edit lines=1
+# germanLargestFont
+16 152 370 30	role=staticText label=Stimmung heading=True
+32 202 338 48	role=button label=Sehr schlecht value=1 von 5 actionable=True
+32 254 338 48	role=button label=Schlecht value=2 von 5 actionable=True selected=True
+32 306 338 48	role=button label=Neutral value=3 von 5 actionable=True
+32 358 338 48	role=button label=Gut value=4 von 5 actionable=True
+32 410 338 48	role=button label=Sehr gut value=5 von 5 actionable=True
+16 494 370 30	role=staticText label=Faktoren bewerten heading=True
+32 541 338 111	role=slider label=Schlafqualität value=nicht bewertet actionable=True
+32 668 338 111	role=slider label=Stress value=75 % actionable=True
+16 813 370 30	role=staticText label=Tags heading=True
+32 860 123 30	role=staticText label=Gefühle heading=True
+32 898 100 84	role=button label=Gefühle: glücklich actionable=True selected=True
+140 898 112 84	role=button label=Gefühle: entspannt actionable=True
+260 898 67 84	role=button label=Gefühle: müde actionable=True
+32 998 105 33	role=staticText label=Schlaf heading=True
+32 1039 161 84	role=button label=Schlaf: gut geschlafen actionable=True
+32 1131 215 84	role=button label=Schlaf: schlecht geschlafen actionable=True
+32 1231 115 33	role=staticText label=Eigene heading=True
+32 1272 79 84	role=button label=Eigene: Garten actionable=True
+16 1390 370 30	role=staticText label=Zeit heading=True
+32 1436 127 32	role=staticText label=Erfasst am
+32 1472 200 43	role=button label=30. Nov. 2026 actionable=True
+236 1472 86 43	role=button label=19:10 actionable=True
+16 1547 370 30	role=staticText label=Notiz heading=True
+32 1593 338 72	role=textField label=Optional actionable=True
+44 1698 262 35	id=mood.tags.free.input role=textField label=Freien Tag hinzufügen … actionable=True
+314 1693 44 44	role=button label=Tag hinzufügen actionable=True
+320 1757 50 29	role=staticText label=0/20
+158 90 87 20	role=staticText label=Bearbeiten heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=Speichern actionable=True
+16 152 370 30	text=Stimmung lines=1
+16 494 370 30	text=Faktoren bewerten lines=1
+53 541 177 32	text=Schlafqualität lines=1
+234 544 136 26	text=nicht bewertet lines=1
+32 626 81 26	text=schlecht lines=1
+338 626 32 26	text=gut lines=1
+50 668 320 32	text=Stress lines=1
+32 752 81 26	text=schlecht lines=1
+338 752 32 26	text=gut lines=1
+16 813 370 30	text=Tags lines=1
+66 860 89 30	text=Gefühle lines=1
+36 936 91 28	text=glücklich lines=1
+145 936 102 28	text=entspannt lines=1
+264 936 59 28	text=müde lines=1
+65 1000 72 30	text=Schlaf lines=1
+37 1077 152 28	text=gut geschlafen lines=1
+37 1169 204 28	text=schlecht geschlafen lines=1
+70 1233 77 30	text=Eigene lines=1
+37 1310 70 28	text=Garten lines=1
+16 1390 370 30	text=Zeit lines=1
+32 1436 127 32	text=Erfasst am lines=1
+44 1476 176 35	text=30. Nov. 2026 lines=1
+248 1476 62 35	text=19:10 lines=1
+16 1547 370 30	text=Notiz lines=1
+32 1593 338 72	lines=1
+32 1612 338 35	text=Optional lines=1
+44 1698 262 35	lines=1
+44 1698 262 35	text=Freien Tag hinzufügen … lines=1
+32 1757 280 29	lines=1
+320 1757 50 29	text=0/20 lines=1
+158 90 87 20	text=Bearbeiten lines=1
+# germanLight
+16 152 370 15	role=staticText label=Stimmung heading=True
+32 187 61 66	role=button label=Sehr schlecht value=1 von 5 actionable=True
+101 187 61 66	role=button label=Schlecht value=2 von 5 actionable=True selected=True
+170 187 61 66	role=button label=Neutral value=3 von 5 actionable=True
+239 187 61 66	role=button label=Gut value=4 von 5 actionable=True
+309 187 61 66	role=button label=Sehr gut value=5 von 5 actionable=True
+16 290 370 15	role=staticText label=Faktoren bewerten heading=True
+32 323 338 83	role=slider label=Schlafqualität value=nicht bewertet actionable=True
+32 422 338 85	role=slider label=Stress value=75 % actionable=True
+16 541 370 15	role=staticText label=Tags heading=True
+32 574 68 15	role=staticText label=Gefühle heading=True
+32 597 78 84	role=button label=Gefühle: glücklich actionable=True selected=True
+119 597 78 84	role=button label=Gefühle: entspannt actionable=True
+205 597 78 84	role=button label=Gefühle: müde actionable=True
+32 697 59 17	role=staticText label=Schlaf heading=True
+32 723 78 84	role=button label=Schlaf: gut geschlafen actionable=True
+119 723 78 84	role=button label=Schlaf: schlecht geschlafen actionable=True
+32 823 64 17	role=staticText label=Eigene heading=True
+32 848 78 84	role=button label=Eigene: Garten actionable=True
+16 966 370 15	role=staticText label=Zeit heading=True
+32 1010 75 18	role=staticText label=Erfasst am
+171 1002 132 34	role=button label=30. Nov. 2026 actionable=True
+308 1002 62 34	role=button label=19:10 actionable=True
+16 1073 370 15	role=staticText label=Notiz heading=True
+32 1105 338 42	role=textField label=Optional actionable=True
+44 1188 262 20	id=mood.tags.free.input role=textField label=Freien Tag hinzufügen … actionable=True
+314 1176 44 44	role=button label=Tag hinzufügen actionable=True
+343 1240 27 14	role=staticText label=0/20
+158 90 87 20	role=staticText label=Bearbeiten heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=Speichern actionable=True
+16 152 370 15	text=Stimmung lines=1
+16 290 370 15	text=Faktoren bewerten lines=1
+53 323 238 18	text=Schlafqualität lines=1
+294 326 76 13	text=nicht bewertet lines=1
+32 393 45 13	text=schlecht lines=1
+353 393 17 13	text=gut lines=1
+50 423 320 18	text=Stress lines=1
+32 494 45 13	text=schlecht lines=1
+353 494 17 13	text=gut lines=1
+16 541 370 15	text=Tags lines=1
+51 574 49 15	text=Gefühle lines=1
+47 635 49 14	text=glücklich lines=1
+130 635 55 14	text=entspannt lines=1
+229 635 31 14	text=müde lines=1
+51 698 39 15	text=Schlaf lines=1
+36 761 70 30	text=gut geschlafen lines=2
+123 761 70 30	text=schlecht geschlafen lines=2
+54 824 42 15	text=Eigene lines=1
+53 886 37 14	text=Garten lines=1
+16 966 370 15	text=Zeit lines=1
+32 1010 75 18	text=Erfasst am lines=1
+183 1009 108 20	text=30. Nov. 2026 lines=1
+320 1009 38 20	text=19:10 lines=1
+16 1073 370 15	text=Notiz lines=1
+32 1105 338 42	lines=1
+32 1116 338 20	text=Optional lines=1
+44 1188 262 20	lines=1
+44 1188 262 20	text=Freien Tag hinzufügen … lines=1
+32 1240 303 14	lines=1
+343 1240 27 14	text=0/20 lines=1
+158 90 87 20	text=Bearbeiten lines=1
+# koreanLight
+16 152 370 19	role=staticText label=기분 heading=True
+32 191 61 70	role=button label=매우 나쁨 value=1 / 5 actionable=True
+101 191 61 70	role=button label=나쁨 value=2 / 5 actionable=True selected=True
+170 191 61 70	role=button label=중립 value=3 / 5 actionable=True
+239 191 61 70	role=button label=좋음 value=4 / 5 actionable=True
+309 191 61 70	role=button label=매우 좋음 value=5 / 5 actionable=True
+16 297 370 19	role=staticText label=요인 평가 heading=True
+32 333 338 90	role=slider label=수면의 질 value=평가 안 함 actionable=True
+32 440 338 90	role=slider label=스트레스 value=75% actionable=True
+16 564 370 19	role=staticText label=태그 heading=True
+32 601 43 19	role=staticText label=감정 heading=True
+32 627 78 84	role=button label=감정: 행복함 actionable=True selected=True
+119 627 78 84	role=button label=감정: 느긋함 actionable=True
+205 627 78 84	role=button label=감정: 피곤함 actionable=True
+32 727 43 19	role=staticText label=수면 heading=True
+32 754 78 84	role=button label=수면: 숙면 actionable=True
+119 754 78 84	role=button label=수면: 잠 설침 actionable=True
+32 854 73 19	role=staticText label=직접 추가 heading=True
+32 881 78 84	role=button label=직접 추가: Garten actionable=True
+16 999 370 19	role=staticText label=시간 heading=True
+32 1044 59 22	role=staticText label=기록 시각
+123 1038 153 34	role=button label=2026년 11월 30일 actionable=True
+280 1038 90 34	role=button label=오후 7:10 actionable=True
+16 1109 370 19	role=staticText label=메모 heading=True
+32 1145 338 42	role=textField label=선택 사항 actionable=True
+44 1226 262 25	id=mood.tags.free.input role=textField label=자유 입력 태그 추가… actionable=True
+314 1216 44 44	role=button label=태그 추가 actionable=True
+343 1280 27 14	role=staticText label=0/20
+185 87 32 25	role=staticText label=편집 heading=True
+16 78 44 44	id=hl.sheet.close role=button label=취소 actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=저장 actionable=True
+16 152 370 19	text=기분 lines=1
+16 297 370 19	text=요인 평가 lines=1
+53 333 266 22	text=수면의 질 lines=1
+322 336 48 16	text=평가 안 함 lines=1
+32 407 21 16	text=나쁨 lines=1
+349 407 21 16	text=좋음 lines=1
+50 440 320 22	text=스트레스 lines=1
+32 514 21 16	text=나쁨 lines=1
+349 514 21 16	text=좋음 lines=1
+16 564 370 19	text=태그 lines=1
+51 601 24 19	text=감정 lines=1
+55 665 33 17	text=행복함 lines=1
+142 665 33 17	text=느긋함 lines=1
+228 665 33 17	text=피곤함 lines=1
+51 727 24 19	text=수면 lines=1
+61 792 22 17	text=숙면 lines=1
+140 792 36 17	text=잠 설침 lines=1
+54 854 51 19	text=직접 추가 lines=1
+53 919 37 14	text=Garten lines=1
+16 999 370 19	text=시간 lines=1
+32 1044 59 22	text=기록 시각 lines=1
+135 1043 129 25	text=2026년 11월 30일 lines=1
+292 1043 66 25	text=오후 7:10 lines=1
+16 1109 370 19	text=메모 lines=1
+32 1145 338 42	lines=1
+32 1153 338 25	text=선택 사항 lines=1
+44 1226 262 25	lines=1
+44 1226 262 25	text=자유 입력 태그 추가… lines=1
+32 1280 303 14	lines=1
+343 1280 27 14	text=0/20 lines=1
+185 87 32 25	text=편집 lines=1

@@ -1,0 +1,56 @@
+# englishDark
+32 160 338 18	role=staticText label=Shown once heading=True
+32 202 338 15	id=settings.mcp.reveal.token role=staticText label=example-only-shown-once
+32 234 338 44	id=settings.mcp.reveal.copy role=button label=Copy token actionable=True
+32 326 338 18	role=staticText label=Expires heading=True
+32 368 79 18	role=staticText label=Jan 1, 2027
+140 90 122 20	role=staticText label=Your new token heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Close actionable=True
+32 160 338 18	text=Shown once lines=1
+32 202 338 15	text=example-​only-​shown-​once lines=1
+32 247 80 18	text=Copy token lines=1
+32 326 338 18	text=Expires lines=1
+32 368 79 18	text=Jan 1, 2027 lines=1
+140 90 122 20	text=Your new token lines=1
+# germanLargestFont
+32 160 238 32	role=staticText label=Nur einmal sichtbar heading=True
+32 217 338 64	id=settings.mcp.reveal.token role=staticText label=example-only-shown-once
+32 297 338 44	id=settings.mcp.reveal.copy role=button label=Token kopieren actionable=True
+32 389 99 32	role=staticText label=Läuft ab heading=True
+32 445 138 32	role=staticText label=1. Jan. 2027
+131 90 141 20	role=staticText label=Dein neues Token heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Schließen actionable=True
+32 160 238 32	text=Nur einmal sichtbar lines=1
+32 217 338 64	text=example-​only-​shown-​once lines=2
+32 303 182 32	text=Token kopieren lines=1
+32 389 99 32	text=Läuft ab lines=1
+32 445 138 32	text=1. Jan. 2027 lines=1
+131 90 141 20	text=Dein neues Token lines=1
+# germanLight
+32 160 338 18	role=staticText label=Nur einmal sichtbar heading=True
+32 202 338 15	id=settings.mcp.reveal.token role=staticText label=example-only-shown-once
+32 234 338 44	id=settings.mcp.reveal.copy role=button label=Token kopieren actionable=True
+32 326 338 18	role=staticText label=Läuft ab heading=True
+32 368 83 18	role=staticText label=1. Jan. 2027
+131 90 141 20	role=staticText label=Dein neues Token heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Schließen actionable=True
+32 160 338 18	text=Nur einmal sichtbar lines=1
+32 202 338 15	text=example-​only-​shown-​once lines=1
+32 247 108 18	text=Token kopieren lines=1
+32 326 338 18	text=Läuft ab lines=1
+32 368 83 18	text=1. Jan. 2027 lines=1
+131 90 141 20	text=Dein neues Token lines=1
+# koreanLight
+32 160 338 22	role=staticText label=한 번만 표시됨 heading=True
+32 206 338 15	id=settings.mcp.reveal.token role=staticText label=example-only-shown-once
+32 238 338 44	id=settings.mcp.reveal.copy role=button label=토큰 복사 actionable=True
+32 330 338 22	role=staticText label=만료 heading=True
+32 376 96 22	role=staticText label=2027년 1월 1일
+175 87 51 25	role=staticText label=새 토큰 heading=True
+16 78 44 44	id=hl.sheet.close role=button label=닫기 actionable=True
+32 160 338 22	text=한 번만 표시됨 lines=1
+32 206 338 15	text=example-​only-​shown-​once lines=1
+32 249 59 22	text=토큰 복사 lines=1
+32 330 338 22	text=만료 lines=1
+32 376 96 22	text=2027년 1월 1일 lines=1
+175 87 51 25	text=새 토큰 lines=1

@@ -1,0 +1,150 @@
+# englishDark
+0 0 402 874	id=setup.flow role=other
+16 62 44 44	id=setup.flow.back role=button label=Back actionable=True
+16 106 370 4	id=setup.progress role=other label=Setup progress value=Section 1 of 4
+16 177 259 41	role=staticText label=Region and units heading=True
+16 230 341 18	role=staticText label=Days, times and units across the app follow these.
+32 280 76 14	role=staticText label=Display name
+44 310 314 20	id=setup.units.name role=textField label=Display name actionable=True
+32 358 338 32	id=setup.units.system role=other
+32 358 338 32	role=other label=Weight and height
+32 358 169 32	role=button label=kg and cm actionable=True
+201 358 169 32	role=button label=lb and ft/in actionable=True selected=True
+32 406 338 32	id=setup.units.glucose role=other
+32 406 338 32	role=other label=Blood glucose
+32 406 169 32	role=button label=mg/dL actionable=True selected=True
+201 406 169 32	role=button label=mmol/L actionable=True
+32 478 338 44	role=staticText label=Time zone, Europe/Berlin
+32 538 132 14	role=staticText label=Taken from this device.
+16 728 370 48	id=setup.step.continue role=button label=Continue actionable=True
+16 788 370 44	id=setup.step.skip role=button label=Skip actionable=True
+16 177 259 41	text=Region and units lines=1
+16 230 341 18	text=Days, times and units across the app follow these. lines=1
+32 280 76 14	text=Display name lines=1
+44 310 314 20	lines=1
+85 367 63 15	text=kg and cm lines=1
+252 367 66 15	text=lb and ft/in lines=1
+32 358 81 20	text=lb and ft/in lines=1
+97 415 39 15	text=mg/dL lines=1
+263 415 45 15	text=mmol/L lines=1
+32 406 49 20	text=mg/dL lines=1
+32 491 73 18	text=Time zone lines=1
+271 491 99 18	text=Europe/Berlin lines=1
+32 538 132 14	text=Taken from this device. lines=1
+165 742 72 20	text=Continue lines=1
+165 742 72 20	text=Continue lines=1
+165 742 72 20	text=Continue lines=1
+185 801 31 18	text=Skip lines=1
+# germanLargestFont
+0 0 402 874	id=setup.flow role=other
+16 62 64 64	id=setup.flow.back role=button label=Zurück actionable=True
+16 126 370 4	id=setup.progress role=other label=Fortschritt der Einrichtung value=Abschnitt 1 von 4
+16 197 370 100	role=staticText label=Region und Einheiten heading=True
+16 309 370 104	role=staticText label=Danach richten sich Tage, Uhrzeiten und Einheiten in der ganzen App.
+32 445 142 29	role=staticText label=Anzeigename
+44 490 314 35	id=setup.units.name role=textField label=Anzeigename actionable=True
+32 553 338 32	id=setup.units.system role=other
+32 553 338 32	role=other label=Gewicht und Größe
+32 553 169 32	role=button label=kg und cm actionable=True selected=True
+201 553 169 32	role=button label=lb und ft/in actionable=True
+32 601 338 32	id=setup.units.glucose role=other
+32 601 338 32	role=other label=Blutzucker
+32 601 169 32	role=button label=mg/dL actionable=True selected=True
+201 601 169 32	role=button label=mmol/L actionable=True
+32 673 338 69	role=staticText label=Zeitzone, Europe/Berlin
+32 757 334 29	role=staticText label=Von diesem Gerät übernommen.
+16 728 370 48	id=setup.step.continue role=button label=Weiter actionable=True
+16 788 370 44	id=setup.step.skip role=button label=Überspringen actionable=True
+16 197 370 100	text=Region und Einheiten lines=2
+16 309 370 104	text=Danach richten sich Tage, Uhrzeiten und Einheiten in der ganzen App. lines=3
+32 445 142 29	text=Anzeigename lines=1
+44 490 314 35	lines=1
+86 561 62 15	text=kg und cm lines=1
+253 561 64 15	text=lb und ft/in lines=1
+32 553 132 35	text=kg und cm lines=1
+98 609 38 15	text=mg/dL lines=1
+264 609 44 15	text=mmol/L lines=1
+32 601 81 35	text=mg/dL lines=1
+32 673 104 32	text=Zeitzone lines=1
+32 709 167 32	text=Europe/Berlin lines=1
+32 757 334 29	text=Von diesem Gerät übernommen. lines=1
+158 735 86 35	text=Weiter lines=1
+158 735 86 35	text=Weiter
+158 735 0 0	text=a a
+158 735 0 0	text=aa
+158 735 86 35	text=Weiter lines=1
+117 794 167 32	text=Überspringen lines=1
+# germanLight
+0 0 402 874	id=setup.flow role=other
+16 62 44 44	id=setup.flow.back role=button label=Zurück actionable=True
+16 106 370 4	id=setup.progress role=other label=Fortschritt der Einrichtung value=Abschnitt 1 von 4
+16 177 329 41	role=staticText label=Region und Einheiten heading=True
+16 230 370 38	role=staticText label=Danach richten sich Tage, Uhrzeiten und Einheiten in der ganzen App.
+32 300 77 14	role=staticText label=Anzeigename
+44 330 314 20	id=setup.units.name role=textField label=Anzeigename actionable=True
+32 378 338 32	id=setup.units.system role=other
+32 378 338 32	role=other label=Gewicht und Größe
+32 378 169 32	role=button label=kg und cm actionable=True selected=True
+201 378 169 32	role=button label=lb und ft/in actionable=True
+32 426 338 32	id=setup.units.glucose role=other
+32 426 338 32	role=other label=Blutzucker
+32 426 169 32	role=button label=mg/dL actionable=True selected=True
+201 426 169 32	role=button label=mmol/L actionable=True
+32 498 338 44	role=staticText label=Zeitzone, Europe/Berlin
+32 558 182 14	role=staticText label=Von diesem Gerät übernommen.
+16 728 370 48	id=setup.step.continue role=button label=Weiter actionable=True
+16 788 370 44	id=setup.step.skip role=button label=Überspringen actionable=True
+16 177 329 41	text=Region und Einheiten lines=1
+16 230 370 38	text=Danach richten sich Tage, Uhrzeiten und Einheiten in der ganzen App. lines=2
+32 300 77 14	text=Anzeigename lines=1
+44 330 314 20	lines=1
+85 387 64 15	text=kg und cm lines=1
+253 387 66 15	text=lb und ft/in lines=1
+32 378 80 20	text=kg und cm lines=1
+97 435 39 15	text=mg/dL lines=1
+263 435 45 15	text=mmol/L lines=1
+32 426 49 20	text=mg/dL lines=1
+32 511 61 18	text=Zeitzone lines=1
+271 511 99 18	text=Europe/Berlin lines=1
+32 558 182 14	text=Von diesem Gerät übernommen. lines=1
+175 742 52 20	text=Weiter lines=1
+175 742 51 20	text=Weiter lines=1
+175 742 51 20	text=Weiter lines=1
+152 801 98 18	text=Überspringen lines=1
+# koreanLight
+0 0 402 874	id=setup.flow role=other
+16 62 44 44	id=setup.flow.back role=button label=뒤로 actionable=True
+16 106 370 4	id=setup.progress role=other label=설정 진행 상황 value=4개 중 1번째 단계
+16 177 172 50	role=staticText label=지역 및 단위 heading=True
+16 239 300 22	role=staticText label=앱 전체의 날짜, 시간, 단위가 이 설정을 따릅니다.
+32 293 48 18	role=staticText label=표시 이름
+44 327 314 20	id=setup.units.name role=textField label=표시 이름 actionable=True
+32 375 338 32	id=setup.units.system role=other
+32 375 338 32	role=other label=체중과 키
+32 375 169 32	role=button label=kg과 cm actionable=True selected=True
+201 375 169 32	role=button label=lb와 ft/in actionable=True
+32 423 338 32	id=setup.units.glucose role=other
+32 423 338 32	role=other label=혈당
+32 423 169 32	role=button label=mg/dL actionable=True selected=True
+201 423 169 32	role=button label=mmol/L actionable=True
+32 495 338 44	role=staticText label=시간대, Europe/Berlin
+32 555 134 18	role=staticText label=이 기기에서 가져왔습니다.
+16 728 370 48	id=setup.step.continue role=button label=계속 actionable=True
+16 788 370 44	id=setup.step.skip role=button label=건너뛰기 actionable=True
+16 177 172 50	text=지역 및 단위 lines=1
+16 239 300 22	text=앱 전체의 날짜, 시간, 단위가 이 설정을 따릅니다. lines=1
+32 293 48 18	text=표시 이름 lines=1
+44 327 314 20	lines=1
+92 382 49 19	text=kg과 cm lines=1
+260 382 51 19	text=lb와 ft/in lines=1
+32 375 62 25	text=kg과 cm lines=1
+97 431 39 15	text=mg/dL lines=1
+263 431 45 15	text=mmol/L lines=1
+32 423 49 20	text=mg/dL lines=1
+32 506 42 22	text=시간대 lines=1
+271 508 99 18	text=Europe/Berlin lines=1
+32 555 134 18	text=이 기기에서 가져왔습니다. lines=1
+185 740 32 25	text=계속 lines=1
+185 740 31 25	text=계속 lines=1
+185 740 31 25	text=계속 lines=1
+173 799 56 22	text=건너뛰기 lines=1

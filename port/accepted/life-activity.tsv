@@ -1,0 +1,295 @@
+# englishDark
+0 0 402 874	id=life.screen role=other
+32 136 338 44	id=life.section.tobacco role=other
+32 136 338 44	id=life.section.tobacco.header role=button label=Smoking and nicotine, Last confirmed on March 1, 2026 value=Collapsed actionable=True
+32 196 338 44	id=life.section.alcohol role=other
+32 196 338 44	id=life.section.alcohol.header role=button label=Alcohol, Not answered yet value=Collapsed actionable=True
+32 256 338 665	id=life.section.activity role=other
+32 256 338 44	id=life.section.activity.header role=button label=Activity and sitting, Last confirmed on March 1, 2026 value=Expanded actionable=True
+32 312 338 38	role=staticText label=Is this still true? Your last answer is more than a year old.
+32 354 338 44	id=life.section.activity.confirm role=button label=Still true actionable=True
+32 422 299 38	role=staticText label=Days per week with moderate to strenuous activity, such as brisk walking
+343 431 27 20	id=life.activity.days role=button label=Days per week with moderate to strenuous activity, such as brisk walking value=3 actionable=True
+32 484 254 18	role=staticText label=Minutes on those days, on average
+298 484 72 18	id=life.activity.minutes role=textField label=Minutes on those days, on average value=40 actionable=True
+32 527 288 18	role=staticText label=Hours sitting on a workday
+332 526 38 20	id=life.activity.sitting role=button label=Hours sitting on a workday value=7.5 actionable=True
+32 570 338 18	id=life.derived.activityMinutes role=staticText label=120 minutes a week.
+32 612 338 38	id=life.derived.who role=staticText label=That is below the WHO recommendation of 150 minutes a week.
+32 674 226 14	role=button label=Source: WHO 2020 Physical Activity actionable=True
+32 713 338 14	role=staticText label=Your measured steps come first; this answer adds context.
+32 751 338 18	role=staticText label=Valid since, March 1, 2026
+32 793 338 48	id=life.section.activity.save role=button label=Save section actionable=True
+32 865 338 44	id=life.section.activity.advanced role=button label=Advanced value=Collapsed actionable=True
+32 937 338 44	id=life.section.work role=other
+32 937 338 44	id=life.section.work.header role=button label=Work and rhythm, Last confirmed on March 1, 2026 value=Collapsed actionable=True
+32 997 338 44	id=life.section.habits role=other
+32 997 338 44	id=life.section.habits.header role=button label=Sleep, diet and caffeine, Last confirmed on March 1, 2026 value=Collapsed actionable=True
+32 1057 338 44	id=life.section.goals role=other
+32 1057 338 44	id=life.section.goals.header role=button label=Goals, Last confirmed on March 1, 2026 value=Collapsed actionable=True
+16 1125 370 191	id=life.screening role=other
+32 1141 338 18	role=staticText label=Screening hints heading=True
+32 1183 338 87	id=life.screening.lung_ldct role=staticText label=Low-dose CT for lung cancer, Does not apply to you, Fewer than 15 pack-years.
+32 1240 255 30	role=button label=Source: G-BA, Beschluss vom 18.06.2025 (Deutschland) actionable=True
+32 1286 331 14	role=staticText label=This is a hint only; set a reminder yourself if you want one.
+126 74 150 20	role=staticText label=Life circumstances heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+70 141 151 18	text=Smoking and nicotine lines=1
+70 161 187 14	text=Last confirmed on March 1, 2026 lines=1
+70 201 53 18	text=Alcohol lines=1
+70 221 99 14	text=Not answered yet lines=1
+70 261 131 18	text=Activity and sitting lines=1
+70 281 187 14	text=Last confirmed on March 1, 2026 lines=1
+32 312 338 38	text=Is this still true? Your last answer is more than a year old. lines=2
+32 367 59 18	text=Still true lines=1
+32 422 299 38	text=Days per week with moderate to strenuous activity, such as brisk walking lines=2
+343 431 11 20	text=3 lines=1
+32 484 254 18	text=Minutes on those days, on average lines=1
+298 484 72 18	text=40 lines=1
+32 527 288 18	text=Hours sitting on a workday lines=1
+332 526 21 20	text=7.5 lines=1
+32 570 338 18	text=120 minutes a week. lines=1
+32 612 338 38	text=That is below the WHO recommendation of 150 minutes a week. lines=2
+32 674 214 14	text=Source: WHO 2020 Physical Activity lines=1
+32 713 338 14	text=Your measured steps come first; this answer adds context. lines=1
+32 751 220 18	text=Valid since lines=1
+264 751 106 18	text=March 1, 2026 lines=1
+150 807 101 20	text=Save section lines=1
+150 807 100 20	text=Save section lines=1
+150 807 100 20	text=Save section lines=1
+155 878 73 18	text=Advanced lines=1
+70 942 121 18	text=Work and rhythm lines=1
+70 962 187 14	text=Last confirmed on March 1, 2026 lines=1
+70 1002 167 18	text=Sleep, diet and caffeine lines=1
+70 1022 187 14	text=Last confirmed on March 1, 2026 lines=1
+70 1062 40 18	text=Goals lines=1
+70 1082 187 14	text=Last confirmed on March 1, 2026 lines=1
+32 1141 338 18	text=Screening hints lines=1
+32 1183 208 18	text=Low-dose CT for lung cancer lines=1
+32 1203 149 18	text=Does not apply to you lines=1
+32 1223 149 14	text=Fewer than 15 pack-years. lines=1
+32 1240 326 30	text=Source: G-BA, Beschluss vom 18.06.2025 (Deutschland) lines=2
+32 1286 331 14	text=This is a hint only; set a reminder yourself if you want one. lines=1
+126 74 150 20	text=Life circumstances lines=1
+# germanLargestFont
+0 0 402 874	id=life.screen role=other
+32 136 338 146	id=life.section.tobacco role=other
+32 136 338 146	id=life.section.tobacco.header role=button label=Rauchen und Nikotin, Zuletzt bestätigt am 1. März 2026 value=Eingeklappt actionable=True
+32 298 338 114	id=life.section.alcohol role=other
+32 298 338 114	id=life.section.alcohol.header role=button label=Alkohol, Noch nicht beantwortet value=Eingeklappt actionable=True
+32 427 338 1403	id=life.section.activity role=other
+32 427 338 146	id=life.section.activity.header role=button label=Bewegung und Sitzen, Zuletzt bestätigt am 1. März 2026 value=Ausgeklappt actionable=True
+32 585 338 104	role=staticText label=Stimmt das noch? Deine letzte Angabe ist über ein Jahr alt.
+32 693 338 44	id=life.section.activity.confirm role=button label=Stimmt noch actionable=True
+32 761 338 140	role=staticText label=Tage pro Woche mit mäßiger bis anstrengender Bewegung, etwa zügigem Gehen
+32 906 45 35	id=life.activity.days role=button label=Tage pro Woche mit mäßiger bis anstrengender Bewegung, etwa zügigem Gehen value=3 actionable=True
+32 964 338 68	role=staticText label=Minuten an diesen Tagen, im Schnitt
+32 1037 140 32	id=life.activity.minutes role=textField label=Minuten an diesen Tagen, im Schnitt value=40 actionable=True
+32 1093 338 68	role=staticText label=Stunden im Sitzen an einem Werktag
+32 1165 62 35	id=life.activity.sitting role=button label=Stunden im Sitzen an einem Werktag value=7,5 actionable=True
+32 1224 338 32	id=life.derived.activityMinutes role=staticText label=120 Minuten pro Woche.
+32 1280 338 104	id=life.derived.who role=staticText label=Das liegt unter der WHO-Empfehlung von 150 Minuten pro Woche.
+32 1409 320 61	role=button label=Quelle: WHO 2020 Physical Activity actionable=True
+32 1493 338 93	role=staticText label=Deine gemessenen Schritte haben Vorrang, diese Angabe ergänzt sie.
+32 1610 338 69	role=staticText label=Gilt seit, 1. März 2026
+32 1703 338 48	id=life.section.activity.save role=button label=Abschnitt speichern actionable=True
+32 1775 338 44	id=life.section.activity.advanced role=button label=Erweitert value=Eingeklappt actionable=True
+32 1847 338 146	id=life.section.work role=other
+32 1847 338 146	id=life.section.work.header role=button label=Arbeit und Rhythmus, Zuletzt bestätigt am 1. März 2026 value=Eingeklappt actionable=True
+32 2008 338 182	id=life.section.habits role=other
+32 2008 338 182	id=life.section.habits.header role=button label=Schlaf, Ernährung und Koffein, Zuletzt bestätigt am 1. März 2026 value=Eingeklappt actionable=True
+32 2206 338 146	id=life.section.goals role=other
+32 2206 338 146	id=life.section.goals.header role=button label=Ziele, Zuletzt bestätigt am 1. März 2026 value=Eingeklappt actionable=True
+16 2376 370 433	id=life.screening role=other
+32 2392 338 68	role=staticText label=Hinweise zur Früherkennung heading=True
+32 2484 338 232	id=life.screening.lung_ldct role=staticText label=Lungenkrebs-Früherkennung mit Niedrigdosis-CT, Gilt nicht für dich, Weniger als 15 Packungsjahre.
+32 2656 337 61	role=button label=Quelle: G-BA, Beschluss vom 18.06.2025 (Deutschland) actionable=True
+32 2732 338 61	role=staticText label=Nur ein Hinweis; eine Erinnerung legst du bei Bedarf selbst an.
+133 74 137 20	role=staticText label=Lebensumstände heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+32 187 248 32	text=Rauchen und Nikotin lines=1
+32 221 307 61	text=Zuletzt bestätigt am 1. März 2026 lines=2
+32 348 89 32	text=Alkohol lines=1
+32 383 243 29	text=Noch nicht beantwortet lines=1
+32 478 261 32	text=Bewegung und Sitzen lines=1
+32 512 298 61	text=Zuletzt bestätigt am 1. März 2026 lines=2
+32 585 338 104	text=Stimmt das noch? Deine letzte Angabe ist über ein Jahr alt. lines=3
+32 699 155 32	text=Stimmt noch lines=1
+32 761 338 140	text=Tage pro Woche mit mäßiger bis anstrengender Bewegung, etwa zügigem Gehen lines=4
+32 906 17 35	text=3 lines=1
+32 964 338 68	text=Minuten an diesen Tagen, im Schnitt lines=2
+32 1037 140 32	text=40 lines=1
+32 1093 338 68	text=Stunden im Sitzen an einem Werktag lines=2
+32 1165 34 35	text=7,5 lines=1
+32 1224 338 32	text=120 Minuten pro Woche. lines=1
+32 1280 338 104	text=Das liegt unter der WHO-Empfehlung von 150 Minuten pro Woche. lines=3
+32 1409 317 61	text=Quelle: WHO 2020 Physical Activity lines=2
+32 1493 338 93	text=Deine gemessenen Schritte haben Vorrang, diese Angabe ergänzt sie. lines=3
+32 1610 90 32	text=Gilt seit lines=1
+32 1646 167 32	text=1. März 2026 lines=1
+69 1709 263 35	text=Abschnitt speichern lines=1
+69 1709 264 35	text=Abschnitt speichern
+69 1709 0 0	text=a a
+69 1709 0 0	text=aa
+69 1709 127 35	text=Abschnitt lines=1
+69 1709 130 35	text=speichern lines=1
+129 1781 112 32	text=Erweitert lines=1
+32 1897 252 32	text=Arbeit und Rhythmus lines=1
+32 1932 307 61	text=Zuletzt bestätigt am 1. März 2026 lines=2
+32 2059 307 68	text=Schlaf, Ernährung und Koffein lines=2
+32 2129 307 61	text=Zuletzt bestätigt am 1. März 2026 lines=2
+32 2257 58 32	text=Ziele lines=1
+32 2291 307 61	text=Zuletzt bestätigt am 1. März 2026 lines=2
+32 2392 338 68	text=Hinweise zur Früherkennung lines=2
+32 2484 338 104	text=Lungenkrebs-Früherkennung mit Niedrigdosis-CT lines=3
+32 2591 198 32	text=Gilt nicht für dich lines=1
+32 2625 312 29	text=Weniger als 15 Packungsjahre. lines=1
+32 2656 317 61	text=Quelle: G-BA, Beschluss vom 18.06.2025 (Deutschland) lines=2
+32 2732 338 61	text=Nur ein Hinweis; eine Erinnerung legst du bei Bedarf selbst an. lines=2
+133 74 137 20	text=Lebensumstände lines=1
+# germanLight
+0 0 402 874	id=life.screen role=other
+32 136 338 44	id=life.section.tobacco role=other
+32 136 338 44	id=life.section.tobacco.header role=button label=Rauchen und Nikotin, Zuletzt bestätigt am 1. März 2026 value=Eingeklappt actionable=True
+32 196 338 44	id=life.section.alcohol role=other
+32 196 338 44	id=life.section.alcohol.header role=button label=Alkohol, Noch nicht beantwortet value=Eingeklappt actionable=True
+32 256 338 721	id=life.section.activity role=other
+32 256 338 44	id=life.section.activity.header role=button label=Bewegung und Sitzen, Zuletzt bestätigt am 1. März 2026 value=Ausgeklappt actionable=True
+32 312 338 38	role=staticText label=Stimmt das noch? Deine letzte Angabe ist über ein Jahr alt.
+32 354 338 44	id=life.section.activity.confirm role=button label=Stimmt noch actionable=True
+32 422 299 58	role=staticText label=Tage pro Woche mit mäßiger bis anstrengender Bewegung, etwa zügigem Gehen
+343 441 27 20	id=life.activity.days role=button label=Tage pro Woche mit mäßiger bis anstrengender Bewegung, etwa zügigem Gehen value=3 actionable=True
+32 504 254 38	role=staticText label=Minuten an diesen Tagen, im Schnitt
+298 514 72 18	id=life.activity.minutes role=textField label=Minuten an diesen Tagen, im Schnitt value=40 actionable=True
+32 567 288 18	role=staticText label=Stunden im Sitzen an einem Werktag
+332 566 38 20	id=life.activity.sitting role=button label=Stunden im Sitzen an einem Werktag value=7,5 actionable=True
+32 610 338 18	id=life.derived.activityMinutes role=staticText label=120 Minuten pro Woche.
+32 652 338 38	id=life.derived.who role=staticText label=Das liegt unter der WHO-Empfehlung von 150 Minuten pro Woche.
+32 714 222 14	role=button label=Quelle: WHO 2020 Physical Activity actionable=True
+32 753 338 30	role=staticText label=Deine gemessenen Schritte haben Vorrang, diese Angabe ergänzt sie.
+32 807 338 18	role=staticText label=Gilt seit, 1. März 2026
+32 849 338 48	id=life.section.activity.save role=button label=Abschnitt speichern actionable=True
+32 921 338 44	id=life.section.activity.advanced role=button label=Erweitert value=Eingeklappt actionable=True
+32 993 338 44	id=life.section.work role=other
+32 993 338 44	id=life.section.work.header role=button label=Arbeit und Rhythmus, Zuletzt bestätigt am 1. März 2026 value=Eingeklappt actionable=True
+32 1053 338 44	id=life.section.habits role=other
+32 1053 338 44	id=life.section.habits.header role=button label=Schlaf, Ernährung und Koffein, Zuletzt bestätigt am 1. März 2026 value=Eingeklappt actionable=True
+32 1113 338 44	id=life.section.goals role=other
+32 1113 338 44	id=life.section.goals.header role=button label=Ziele, Zuletzt bestätigt am 1. März 2026 value=Eingeklappt actionable=True
+16 1181 370 211	id=life.screening role=other
+32 1197 338 18	role=staticText label=Hinweise zur Früherkennung heading=True
+32 1239 338 91	id=life.screening.lung_ldct role=staticText label=Lungenkrebs-Früherkennung mit Niedrigdosis-CT, Gilt nicht für dich, Weniger als 15 Packungsjahre.
+32 1316 338 14	role=button label=Quelle: G-BA, Beschluss vom 18.06.2025 (Deutschland) actionable=True
+32 1346 338 30	role=staticText label=Nur ein Hinweis; eine Erinnerung legst du bei Bedarf selbst an.
+133 74 137 20	role=staticText label=Lebensumstände heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+70 141 145 18	text=Rauchen und Nikotin lines=1
+70 161 188 14	text=Zuletzt bestätigt am 1. März 2026 lines=1
+70 201 52 18	text=Alkohol lines=1
+70 221 133 14	text=Noch nicht beantwortet lines=1
+70 261 153 18	text=Bewegung und Sitzen lines=1
+70 281 188 14	text=Zuletzt bestätigt am 1. März 2026 lines=1
+32 312 338 38	text=Stimmt das noch? Deine letzte Angabe ist über ein Jahr alt. lines=2
+32 367 90 18	text=Stimmt noch lines=1
+32 422 299 58	text=Tage pro Woche mit mäßiger bis anstrengender Bewegung, etwa zügigem Gehen lines=3
+343 441 11 20	text=3 lines=1
+32 504 254 38	text=Minuten an diesen Tagen, im Schnitt lines=2
+298 514 72 18	text=40 lines=1
+32 567 288 18	text=Stunden im Sitzen an einem Werktag lines=1
+332 566 21 20	text=7,5 lines=1
+32 610 338 18	text=120 Minuten pro Woche. lines=1
+32 652 338 38	text=Das liegt unter der WHO-Empfehlung von 150 Minuten pro Woche. lines=2
+32 714 211 14	text=Quelle: WHO 2020 Physical Activity lines=1
+32 753 338 30	text=Deine gemessenen Schritte haben Vorrang, diese Angabe ergänzt sie. lines=2
+32 807 229 18	text=Gilt seit lines=1
+273 807 97 18	text=1. März 2026 lines=1
+121 863 160 20	text=Abschnitt speichern lines=1
+121 863 158 20	text=Abschnitt speichern lines=1
+121 863 158 20	text=Abschnitt speichern lines=1
+159 934 65 18	text=Erweitert lines=1
+70 998 148 18	text=Arbeit und Rhythmus lines=1
+70 1018 188 14	text=Zuletzt bestätigt am 1. März 2026 lines=1
+70 1058 210 18	text=Schlaf, Ernährung und Koffein lines=1
+70 1078 188 14	text=Zuletzt bestätigt am 1. März 2026 lines=1
+70 1118 35 18	text=Ziele lines=1
+70 1138 188 14	text=Zuletzt bestätigt am 1. März 2026 lines=1
+32 1197 338 18	text=Hinweise zur Früherkennung lines=1
+32 1239 338 38	text=Lungenkrebs-Früherkennung mit Niedrigdosis-CT lines=2
+32 1279 118 18	text=Gilt nicht für dich lines=1
+32 1299 171 14	text=Weniger als 15 Packungsjahre. lines=1
+32 1316 326 14	text=Quelle: G-BA, Beschluss vom 18.06.2025 (Deutschland) lines=1
+32 1346 338 30	text=Nur ein Hinweis; eine Erinnerung legst du bei Bedarf selbst an. lines=2
+133 74 137 20	text=Lebensumstände lines=1
+# koreanLight
+0 0 402 874	id=life.screen role=other
+32 136 338 44	id=life.section.tobacco role=other
+32 136 338 44	id=life.section.tobacco.header role=button label=흡연과 니코틴, 마지막 확인: 2026년 3월 1일 value=접힘 actionable=True
+32 196 338 44	id=life.section.alcohol role=other
+32 196 338 44	id=life.section.alcohol.header role=button label=음주, 아직 답하지 않음 value=접힘 actionable=True
+32 256 338 658	id=life.section.activity role=other
+32 256 338 44	id=life.section.activity.header role=button label=활동과 앉아 있는 시간, 마지막 확인: 2026년 3월 1일 value=펼침 actionable=True
+32 312 338 22	role=staticText label=아직 그대로인가요? 마지막 응답이 1년도 더 지났어요.
+32 338 338 44	id=life.section.activity.confirm role=button label=그대로예요 actionable=True
+32 406 299 42	role=staticText label=빠르게 걷기처럼 중간 강도 이상으로 움직이는 날, 주당
+343 417 27 20	id=life.activity.days role=button label=빠르게 걷기처럼 중간 강도 이상으로 움직이는 날, 주당 value=3 actionable=True
+32 472 254 22	role=staticText label=그런 날의 평균 시간(분)
+298 474 72 18	id=life.activity.minutes role=textField label=그런 날의 평균 시간(분) value=40 actionable=True
+32 518 288 22	role=staticText label=평일에 앉아 있는 시간
+332 519 38 20	id=life.activity.sitting role=button label=평일에 앉아 있는 시간 value=7.5 actionable=True
+32 564 338 22	id=life.derived.activityMinutes role=staticText label=주당 120분.
+32 610 338 22	id=life.derived.who role=staticText label=WHO 권장량인 주당 150분보다 적어요.
+32 656 207 18	role=button label=출처: WHO 2020 Physical Activity actionable=True
+32 698 338 18	role=staticText label=측정된 걸음 수가 우선이고, 이 응답은 맥락을 더해요.
+32 740 338 22	role=staticText label=적용 시작, 2026년 3월 1일
+32 786 338 48	id=life.section.activity.save role=button label=이 항목 저장 actionable=True
+32 858 338 44	id=life.section.activity.advanced role=button label=고급 value=접힘 actionable=True
+32 930 338 44	id=life.section.work role=other
+32 930 338 44	id=life.section.work.header role=button label=일과 생활 리듬, 마지막 확인: 2026년 3월 1일 value=접힘 actionable=True
+32 990 338 44	id=life.section.habits role=other
+32 990 338 44	id=life.section.habits.header role=button label=수면, 식사, 카페인, 마지막 확인: 2026년 3월 1일 value=접힘 actionable=True
+32 1050 338 44	id=life.section.goals role=other
+32 1050 338 44	id=life.section.goals.header role=button label=목표, 마지막 확인: 2026년 3월 1일 value=접힘 actionable=True
+16 1118 370 198	id=life.screening role=other
+32 1134 338 22	role=staticText label=검진 안내 heading=True
+32 1180 338 86	id=life.screening.lung_ldct role=staticText label=폐암 저선량 CT, 해당되지 않아요, 15갑년 미만이에요.
+32 1248 323 18	role=button label=출처: G-BA, Beschluss vom 18.06.2025 (Deutschland) actionable=True
+32 1282 274 18	role=staticText label=안내일 뿐이에요. 알림이 필요하면 직접 만들어 주세요.
+167 71 67 25	role=staticText label=생활 환경 heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+70 137 87 22	text=흡연과 니코틴 lines=1
+70 161 149 18	text=마지막 확인: 2026년 3월 1일 lines=1
+70 197 28 22	text=음주 lines=1
+70 221 85 18	text=아직 답하지 않음 lines=1
+70 257 136 22	text=활동과 앉아 있는 시간 lines=1
+70 281 149 18	text=마지막 확인: 2026년 3월 1일 lines=1
+32 312 338 22	text=아직 그대로인가요? 마지막 응답이 1년도 더 지났어요. lines=1
+32 349 69 22	text=그대로예요 lines=1
+32 406 299 42	text=빠르게 걷기처럼 중간 강도 이상으로 움직이는 날, 주당 lines=2
+343 417 11 20	text=3 lines=1
+32 472 254 22	text=그런 날의 평균 시간(분) lines=1
+298 474 72 18	text=40 lines=1
+32 518 288 22	text=평일에 앉아 있는 시간 lines=1
+332 519 21 20	text=7.5 lines=1
+32 564 338 22	text=주당 120분. lines=1
+32 610 338 22	text=WHO 권장량인 주당 150분보다 적어요. lines=1
+32 656 195 18	text=출처: WHO 2020 Physical Activity lines=1
+32 698 338 18	text=측정된 걸음 수가 우선이고, 이 응답은 맥락을 더해요. lines=1
+32 740 219 22	text=적용 시작 lines=1
+263 740 107 22	text=2026년 3월 1일 lines=1
+158 798 87 25	text=이 항목 저장 lines=1
+158 798 85 25	text=이 항목 저장 lines=1
+158 798 85 25	text=이 항목 저장 lines=1
+178 869 28 22	text=고급 lines=1
+70 931 91 22	text=일과 생활 리듬 lines=1
+70 955 149 18	text=마지막 확인: 2026년 3월 1일 lines=1
+70 991 113 22	text=수면, 식사, 카페인 lines=1
+70 1015 149 18	text=마지막 확인: 2026년 3월 1일 lines=1
+70 1051 28 22	text=목표 lines=1
+70 1075 149 18	text=마지막 확인: 2026년 3월 1일 lines=1
+32 1134 338 22	text=검진 안내 lines=1
+32 1180 97 22	text=폐암 저선량 CT lines=1
+32 1204 100 22	text=해당되지 않아요 lines=1
+32 1228 97 18	text=15갑년 미만이에요. lines=1
+32 1248 311 18	text=출처: G-BA, Beschluss vom 18.06.2025 (Deutschland) lines=1
+32 1282 274 18	text=안내일 뿐이에요. 알림이 필요하면 직접 만들어 주세요. lines=1
+167 71 67 25	text=생활 환경 lines=1

@@ -9,7 +9,7 @@
 32 471 338 44	role=switch label=Laut erinnern value=0 actionable=True
 32 531 338 60	role=switch label=Kritische Hinweise, Vom System nicht erlaubt value=0 actionable=True
 16 615 129 14	id=blocks.end role=staticText label=Ende der Bausteinseite
-177 74 49 20	role=staticText label=Zeilen heading=True
+176 74 49 20	role=staticText label=Zeilen heading=True
 16 62 44 44	id=BackButton role=button label=Back actionable=True
 16 152 370 15	role=staticText label=Angaben heading=True
 32 203 338 20	id=blocks.form.name role=textField label=Name value=Lisinopril actionable=True
@@ -46,7 +46,7 @@
 32 544 130 18	text=Kritische Hinweise lines=1
 32 577 338 14	text=Vom System nicht erlaubt lines=1
 16 615 129 14	text=Ende der Bausteinseite lines=1
-177 74 49 20	text=Zeilen lines=1
+176 74 49 20	text=Zeilen lines=1
 16 152 370 15	text=Angaben lines=1
 32 203 338 20	text=Lisinopril lines=1
 32 263 338 20	lines=1
@@ -74,7 +74,7 @@
 32 867 338 44	role=switch label=Laut erinnern value=0 actionable=True
 32 927 338 75	role=switch label=Kritische Hinweise, Vom System nicht erlaubt value=0 actionable=True
 16 1026 238 29	id=blocks.end role=staticText label=Ende der Bausteinseite
-177 74 49 20	role=staticText label=Zeilen heading=True
+176 74 49 20	role=staticText label=Zeilen heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 16 152 370 30	role=staticText label=Angaben heading=True
 32 228 338 35	id=blocks.form.name role=textField label=Name value=Lisinopril actionable=True
@@ -111,7 +111,7 @@
 32 933 221 32	text=Kritische Hinweise lines=1
 32 973 338 29	text=Vom System nicht erlaubt lines=1
 16 1026 238 29	text=Ende der Bausteinseite lines=1
-177 74 49 20	text=Zeilen lines=1
+176 74 49 20	text=Zeilen lines=1
 16 152 370 30	text=Angaben lines=1
 32 228 338 35	text=Lisinopril lines=1
 32 310 338 35	lines=1
@@ -139,7 +139,7 @@
 32 471 338 44	role=switch label=Laut erinnern value=0 actionable=True
 32 531 338 60	role=switch label=Kritische Hinweise, Vom System nicht erlaubt value=0 actionable=True
 16 615 129 14	id=blocks.end role=staticText label=Ende der Bausteinseite
-177 74 49 20	role=staticText label=Zeilen heading=True
+176 74 49 20	role=staticText label=Zeilen heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 16 152 370 15	role=staticText label=Angaben heading=True
 32 203 338 20	id=blocks.form.name role=textField label=Name value=Lisinopril actionable=True
@@ -176,7 +176,7 @@
 32 544 130 18	text=Kritische Hinweise lines=1
 32 577 338 14	text=Vom System nicht erlaubt lines=1
 16 615 129 14	text=Ende der Bausteinseite lines=1
-177 74 49 20	text=Zeilen lines=1
+176 74 49 20	text=Zeilen lines=1
 16 152 370 15	text=Angaben lines=1
 32 203 338 20	text=Lisinopril lines=1
 32 263 338 20	lines=1
@@ -204,7 +204,7 @@
 32 471 338 44	role=switch label=Laut erinnern value=0 actionable=True
 32 531 338 60	role=switch label=Kritische Hinweise, Vom System nicht erlaubt value=0 actionable=True
 16 615 129 14	id=blocks.end role=staticText label=Ende der Bausteinseite
-177 74 49 20	role=staticText label=Zeilen heading=True
+176 74 49 20	role=staticText label=Zeilen heading=True
 16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
 16 152 370 15	role=staticText label=Angaben heading=True
 32 203 338 20	id=blocks.form.name role=textField label=Name value=Lisinopril actionable=True
@@ -241,7 +241,7 @@
 32 544 130 18	text=Kritische Hinweise lines=1
 32 577 338 14	text=Vom System nicht erlaubt lines=1
 16 615 129 14	text=Ende der Bausteinseite lines=1
-177 74 49 20	text=Zeilen lines=1
+176 74 49 20	text=Zeilen lines=1
 16 152 370 15	text=Angaben lines=1
 32 203 338 20	text=Lisinopril lines=1
 32 263 338 20	lines=1

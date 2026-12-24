@@ -39,7 +39,7 @@
 96 367 70 20	text=12:00 PM lines=1
 96 427 64 20	text=8:30 PM lines=1
 70 488 63 18	text=Add time lines=1
-32 484 0 0	text=Add time
+32 484 63 18	text=Add time lines=1
 16 551 370 15	text=Course window lines=1
 32 595 64 18	text=Starts on lines=1
 267 594 91 20	text=Dec 1, 2026 lines=1
@@ -140,7 +140,7 @@
 96 367 42 20	text=12:00 lines=1
 96 427 45 20	text=20:30 lines=1
 70 488 110 18	text=Zeit hinzufügen lines=1
-32 484 0 0	text=Zeit hinzufügen
+32 484 110 18	text=Zeit hinzufügen lines=1
 16 551 370 15	text=Behandlungszeitraum lines=1
 32 595 80 18	text=Beginnt am lines=1
 263 594 95 20	text=1. Dez. 2026 lines=1
@@ -174,7 +174,7 @@
 217 707 153 34	role=button label=2026년 11월 30일 actionable=True
 32 775 245 18	role=other label=오류: 종료일은 시작일과 같거나 그 이후여야 해요.
 16 830 370 44	id=med.add.advanced role=button label=고급 value=접힘 actionable=True
-175 88 51 25	role=staticText label=약 추가 heading=True
+175 87 51 25	role=staticText label=약 추가 heading=True
 16 78 44 44	id=hl.sheet.close role=button label=취소 actionable=True
 342 78 44 44	id=hl.sheet.confirm role=button label=추가 actionable=True
 32 -83 338 25	lines=1
@@ -191,7 +191,7 @@
 96 361 77 25	text=오후 12:00 lines=1
 96 421 71 25	text=오후 8:30 lines=1
 70 482 59 22	text=시각 추가 lines=1
-32 480 0 0	text=시각 추가
+32 480 59 22	text=시각 추가 lines=1
 16 547 370 19	text=복용 기간 lines=1
 32 593 42 22	text=시작일 lines=1
 239 592 119 25	text=2026년 12월 1일 lines=1
@@ -200,4 +200,4 @@
 229 712 129 25	text=2026년 11월 30일 lines=1
 55 775 222 18	text=종료일은 시작일과 같거나 그 이후여야 해요. lines=1
 178 841 28 22	text=고급 lines=1
-175 88 51 25	text=약 추가 lines=1
+175 87 51 25	text=약 추가 lines=1

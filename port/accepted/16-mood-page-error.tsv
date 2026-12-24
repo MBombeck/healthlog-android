@@ -1,0 +1,63 @@
+# englishDark
+16 128 89 41	id=insights.page.header.title.mood role=staticText label=Mood heading=True
+342 128 44 44	id=insights.mood.info role=button label=About Mood actionable=True
+148 418 105 20	role=staticText label=Couldn’t load heading=True
+32 446 338 38	role=staticText label=Something went wrong while loading. Check your connection and try again.
+41 496 320 48	id=async.list.error.retry role=button label=Try again actionable=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+16 128 89 41	text=Mood
+16 128 89 41	text=Mood lines=1
+148 418 105 20	text=Couldn’t load lines=1
+32 446 338 38	text=Something went wrong while loading. Check your connection and try again. lines=2
+177 510 74 20	text=Try again lines=1
+151 510 74 20	text=Try again lines=1
+151 510 73 20	text=Try again lines=1
+151 510 73 20	text=Try again lines=1
+# germanLargestFont
+16 128 196 49	id=insights.page.header.title.mood role=staticText label=Stimmung heading=True
+322 185 64 64	id=insights.mood.info role=button label=Info zu Stimmung actionable=True
+79 437 245 35	role=staticText label=Konnte nicht laden heading=True
+32 480 338 140	role=staticText label=Beim Laden ist etwas schiefgelaufen. Prüfe deine Verbindung und versuche es erneut.
+41 632 320 48	id=async.list.error.retry role=button label=Erneut versuchen actionable=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+16 128 196 49	text=Stimmung
+16 128 196 49	text=Stimmung lines=1
+79 437 245 35	text=Konnte nicht laden lines=1
+32 480 338 140	text=Beim Laden ist etwas schiefgelaufen. Prüfe deine Verbindung und versuche es erneut. lines=4
+105 639 231 35	text=Erneut versuchen lines=1
+66 638 231 35	text=Erneut versuchen lines=1
+66 638 232 35	text=Erneut versuchen
+66 638 0 0	text=a a
+66 638 0 0	text=aa
+66 638 87 35	text=Erneut lines=1
+66 638 138 35	text=versuchen lines=1
+# germanLight
+16 128 161 41	id=insights.page.header.title.mood role=staticText label=Stimmung heading=True
+342 128 44 44	id=insights.mood.info role=button label=Info zu Stimmung actionable=True
+127 418 147 20	role=staticText label=Konnte nicht laden heading=True
+32 446 338 38	role=staticText label=Beim Laden ist etwas schiefgelaufen. Prüfe deine Verbindung und versuche es erneut.
+41 496 320 48	id=async.list.error.retry role=button label=Erneut versuchen actionable=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+16 128 161 41	text=Stimmung
+16 128 161 41	text=Stimmung lines=1
+127 418 147 20	text=Konnte nicht laden lines=1
+32 446 338 38	text=Beim Laden ist etwas schiefgelaufen. Prüfe deine Verbindung und versuche es erneut. lines=2
+144 510 140 20	text=Erneut versuchen lines=1
+118 510 140 20	text=Erneut versuchen lines=1
+118 510 138 20	text=Erneut versuchen lines=1
+118 510 138 20	text=Erneut versuchen lines=1
+# koreanLight
+16 128 63 50	id=insights.page.header.title.mood role=staticText label=기분 heading=True
+342 128 44 44	id=insights.mood.info role=button label=기분 정보 actionable=True
+152 419 98 25	role=staticText label=불러오지 못함 heading=True
+32 452 338 42	role=staticText label=불러오는 중에 문제가 발생했어요. 연결을 확인하고 다시 시도해 주세요.
+41 506 320 48	id=async.list.error.retry role=button label=다시 시도 actionable=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+16 128 63 50	text=기분
+16 128 63 50	text=기분 lines=1
+152 419 98 25	text=불러오지 못함 lines=1
+32 452 338 42	text=불러오는 중에 문제가 발생했어요. 연결을 확인하고 다시 시도해 주세요. lines=2
+181 518 67 25	text=다시 시도 lines=1
+155 518 67 25	text=다시 시도 lines=1
+155 518 66 25	text=다시 시도 lines=1
+155 518 66 25	text=다시 시도 lines=1

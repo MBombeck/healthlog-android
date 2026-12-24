@@ -25,27 +25,27 @@
 16 142 408 15	text=Active medications lines=1
 32 184 328 20	text=Lisinopril 10 mg lines=1
 32 229 77 18	text=Last intake lines=1
-300 229 108 18	text=today, 8:05 AM lines=1
+299 229 109 18	text=today, 8:05 AM lines=1
 32 251 80 18	text=Next intake lines=1
-271 251 137 18	text=tomorrow, 8:00 AM lines=1
+270 251 138 18	text=tomorrow, 8:00 AM lines=1
 32 281 136 18	text=30-day compliance lines=1
 364 281 44 18	text=100% lines=1
 121 338 33 18	text=Take lines=1
 313 338 30 18	text=Skip lines=1
 32 420 328 20	text=Naproxen 250 mg lines=1
 32 465 77 18	text=Last intake lines=1
-300 465 108 18	text=today, 8:05 AM lines=1
+299 465 109 18	text=today, 8:05 AM lines=1
 32 487 80 18	text=Next intake lines=1
-301 487 107 18	text=today, 8:00 PM lines=1
+300 487 108 18	text=today, 8:00 PM lines=1
 32 517 136 18	text=30-day compliance lines=1
 374 517 34 18	text=97% lines=1
 121 574 33 18	text=Take lines=1
 313 574 30 18	text=Skip lines=1
 32 656 328 20	text=Trulicity 1.5 mg lines=1
 32 701 77 18	text=Last intake lines=1
-249 701 159 18	text=Mon, Nov 23, 9:05 AM lines=1
+246 701 162 18	text=Mon, Nov 23, 9:05 AM lines=1
 32 723 80 18	text=Next intake lines=1
-271 723 137 18	text=tomorrow, 9:00 AM lines=1
+270 723 138 18	text=tomorrow, 9:00 AM lines=1
 32 753 136 18	text=30-day compliance lines=1
 364 753 44 18	text=100% lines=1
 121 810 33 18	text=Take lines=1

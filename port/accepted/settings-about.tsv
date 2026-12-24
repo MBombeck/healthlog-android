@@ -1,8 +1,8 @@
 # englishDark
 32 144 338 18	role=staticText label=HealthLog heading=True
-32 262 338 18	role=staticText label=Version, 0.0.0
-32 296 338 18	role=staticText label=Build, 0
-32 330 338 18	role=staticText label=Bundle ID, Unknown
+32 262 338 18	role=staticText label=Version, 1.0.0
+32 296 338 18	role=staticText label=Build, 100
+32 330 338 18	role=staticText label=Bundle ID, dev.healthlog.app
 16 380 370 421	id=settings.about.disclaimerCard role=other
 32 396 338 18	role=staticText label=Not a medical device heading=True
 32 426 161 18	role=staticText label=Please read before use.
@@ -14,15 +14,18 @@
 32 871 338 44	id=settings.about.privacyLink role=button label=Privacy policy actionable=True
 32 931 338 44	id=settings.about.docsLink role=button label=Documentation actionable=True
 32 991 338 44	id=settings.about.medicalSourcesLink role=button label=Medical sources & references actionable=True
+32 1051 338 44	id=settings.about.licensesLink role=button label=Licenses actionable=True
+32 1135 338 44	id=settings.about.copySupportInfo role=button label=Copy support info actionable=True
+32 1195 338 46	role=staticText label=Copies app and Android version, the server version and the IDs of the last errors, for a support request. No name, email, server address or health values.
 177 74 48 20	role=staticText label=About heading=True
 16 62 44 44	id=BackButton role=button label=Back actionable=True
 32 144 338 18	text=HealthLog lines=1
 32 262 53 18	text=Version lines=1
-333 262 37 18	text=0.0.0 lines=1
+331 262 39 18	text=1.0.0 lines=1
 32 296 35 18	text=Build lines=1
-360 296 10 18	text=0 lines=1
+341 296 29 18	text=100 lines=1
 32 330 68 18	text=Bundle ID lines=1
-302 330 68 18	text=Unknown lines=1
+240 330 130 18	text=dev.healthlog.app lines=1
 32 396 338 18	text=Not a medical device lines=1
 32 426 161 18	text=Please read before use. lines=1
 64 469 306 58	text=HealthLog is not intended to diagnose, treat, or prevent any disease. The app is not a substitute for a medical examination. lines=3
@@ -31,17 +34,22 @@
 32 771 295 14	text=In an emergency, call your local emergency number. lines=1
 32 833 338 18	text=Links lines=1
 32 884 98 18	text=Privacy policy lines=1
-32 884 0 0	text=Privacy policy
+32 884 98 18	text=Privacy policy lines=1
 32 944 107 18	text=Documentation lines=1
-32 944 0 0	text=Documentation
+32 944 107 18	text=Documentation lines=1
 32 1004 209 18	text=Medical sources & references lines=1
-32 1004 0 0	text=Medical sources & references
+32 1004 209 18	text=Medical sources & references lines=1
+32 1064 63 18	text=Licenses lines=1
+32 1064 63 18	text=Licenses lines=1
+70 1148 126 18	text=Copy support info lines=1
+32 1144 126 18	text=Copy support info lines=1
+32 1195 338 46	text=Copies app and Android version, the server version and the IDs of the last errors, for a support request. No name, email, server address or health values. lines=3
 177 74 48 20	text=About lines=1
 # germanLargestFont
 32 144 126 32	role=staticText label=HealthLog heading=True
-32 277 338 69	role=staticText label=Version, 0.0.0
-32 361 338 69	role=staticText label=Build, 0
-32 446 338 69	role=staticText label=Bundle-ID, Unbekannt
+32 277 338 69	role=staticText label=Version, 1.0.0
+32 361 338 69	role=staticText label=Build, 100
+32 446 338 69	role=staticText label=Bundle-ID, dev.healthlog.app
 16 547 370 1275	id=settings.about.disclaimerCard role=other
 32 563 338 68	role=staticText label=Kein medizinisches Hilfsmittel heading=True
 32 643 321 32	role=staticText label=Bitte vor der Nutzung lesen.
@@ -53,15 +61,18 @@
 32 1906 338 44	id=settings.about.privacyLink role=button label=Datenschutzerklärung actionable=True
 32 1966 338 44	id=settings.about.docsLink role=button label=Dokumentation actionable=True
 32 2026 338 68	id=settings.about.medicalSourcesLink role=button label=Medizinische Quellen & Referenzen actionable=True
-182 74 39 20	role=staticText label=Über heading=True
+32 2110 338 44	id=settings.about.licensesLink role=button label=Lizenzen actionable=True
+32 2194 338 83	id=settings.about.copySupportInfo role=button label=Support-Info kopieren actionable=True
+32 2293 338 189	role=staticText label=Kopiert App- und Android-Version, die Server-Version und die IDs der letzten Fehler für eine Support-Anfrage. Ohne Namen, E-Mail, Serveradresse und Gesundheitswerte.
+181 74 39 20	role=staticText label=Über heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 32 144 126 32	text=HealthLog lines=1
 32 277 90 32	text=Version lines=1
-32 313 66 32	text=0.0.0 lines=1
+32 313 66 32	text=1.0.0 lines=1
 32 361 60 32	text=Build lines=1
-32 398 17 32	text=0 lines=1
+32 398 52 32	text=100 lines=1
 32 446 121 32	text=Bundle-ID lines=1
-32 482 135 32	text=Unbekannt lines=1
+32 482 218 32	text=dev.healthlog.app lines=1
 32 563 338 68	text=Kein medizinisches Hilfsmittel lines=2
 32 643 321 32	text=Bitte vor der Nutzung lesen. lines=1
 64 700 306 248	text=HealthLog ist nicht für die Diagnose, Behandlung oder Vorbeugung von Krankheiten bestimmt. Die App ersetzt keine medizinische Untersuchung. lines=7
@@ -72,12 +83,15 @@
 32 1912 264 32	text=Datenschutzerklärung lines=1
 32 1972 184 32	text=Dokumentation lines=1
 32 2026 307 68	text=Medizinische Quellen & Referenzen lines=2
-182 74 39 20	text=Über lines=1
+32 2116 106 32	text=Lizenzen lines=1
+32 2245 264 32	text=Support-Info kopieren lines=1
+32 2293 338 189	text=Kopiert App- und Android-Version, die Server-Version und die IDs der letzten Fehler für eine Support-Anfrage. Ohne Namen, E-Mail, Serveradresse und Gesundheitswerte. lines=6
+181 74 39 20	text=Über lines=1
 # germanLight
 32 144 338 18	role=staticText label=HealthLog heading=True
-32 262 338 18	role=staticText label=Version, 0.0.0
-32 296 338 18	role=staticText label=Build, 0
-32 330 338 18	role=staticText label=Bundle-ID, Unbekannt
+32 262 338 18	role=staticText label=Version, 1.0.0
+32 296 338 18	role=staticText label=Build, 100
+32 330 338 18	role=staticText label=Bundle-ID, dev.healthlog.app
 16 380 370 441	id=settings.about.disclaimerCard role=other
 32 396 338 18	role=staticText label=Kein medizinisches Hilfsmittel heading=True
 32 426 190 18	role=staticText label=Bitte vor der Nutzung lesen.
@@ -89,15 +103,18 @@
 32 891 338 44	id=settings.about.privacyLink role=button label=Datenschutzerklärung actionable=True
 32 951 338 44	id=settings.about.docsLink role=button label=Dokumentation actionable=True
 32 1011 338 44	id=settings.about.medicalSourcesLink role=button label=Medizinische Quellen & Referenzen actionable=True
-182 74 39 20	role=staticText label=Über heading=True
+32 1071 338 44	id=settings.about.licensesLink role=button label=Lizenzen actionable=True
+32 1155 338 44	id=settings.about.copySupportInfo role=button label=Support-Info kopieren actionable=True
+32 1215 338 46	role=staticText label=Kopiert App- und Android-Version, die Server-Version und die IDs der letzten Fehler für eine Support-Anfrage. Ohne Namen, E-Mail, Serveradresse und Gesundheitswerte.
+181 74 39 20	role=staticText label=Über heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 32 144 338 18	text=HealthLog lines=1
 32 262 53 18	text=Version lines=1
-333 262 37 18	text=0.0.0 lines=1
+331 262 39 18	text=1.0.0 lines=1
 32 296 35 18	text=Build lines=1
-360 296 10 18	text=0 lines=1
+341 296 29 18	text=100 lines=1
 32 330 70 18	text=Bundle-ID lines=1
-292 330 78 18	text=Unbekannt lines=1
+240 330 130 18	text=dev.healthlog.app lines=1
 32 396 338 18	text=Kein medizinisches Hilfsmittel lines=1
 32 426 190 18	text=Bitte vor der Nutzung lesen. lines=1
 64 469 306 78	text=HealthLog ist nicht für die Diagnose, Behandlung oder Vorbeugung von Krankheiten bestimmt. Die App ersetzt keine medizinische Untersuchung. lines=4
@@ -106,17 +123,22 @@
 32 791 201 14	text=Im Notfall wähle den lokalen Notruf. lines=1
 32 853 338 18	text=Links lines=1
 32 904 155 18	text=Datenschutzerklärung lines=1
-32 904 0 0	text=Datenschutzerklärung
+32 904 155 18	text=Datenschutzerklärung lines=1
 32 964 107 18	text=Dokumentation lines=1
-32 964 0 0	text=Dokumentation
+32 964 107 18	text=Dokumentation lines=1
 32 1024 248 18	text=Medizinische Quellen & Referenzen lines=1
-32 1024 0 0	text=Medizinische Quellen & Referenzen
-182 74 39 20	text=Über lines=1
+32 1024 248 18	text=Medizinische Quellen & Referenzen lines=1
+32 1084 63 18	text=Lizenzen lines=1
+32 1084 63 18	text=Lizenzen lines=1
+70 1168 155 18	text=Support-Info kopieren lines=1
+32 1164 155 18	text=Support-Info kopieren lines=1
+32 1215 338 46	text=Kopiert App- und Android-Version, die Server-Version und die IDs der letzten Fehler für eine Support-Anfrage. Ohne Namen, E-Mail, Serveradresse und Gesundheitswerte. lines=3
+181 74 39 20	text=Über lines=1
 # koreanLight
 32 144 338 18	role=staticText label=HealthLog heading=True
-32 262 338 22	role=staticText label=버전, 0.0.0
-32 300 338 18	role=staticText label=Build, 0
-32 334 338 22	role=staticText label=번들 ID, 알 수 없음
+32 262 338 22	role=staticText label=버전, 1.0.0
+32 300 338 18	role=staticText label=Build, 100
+32 334 338 22	role=staticText label=번들 ID, dev.healthlog.app
 16 388 370 404	id=settings.about.disclaimerCard role=other
 32 404 338 22	role=staticText label=의료기기 아님 heading=True
 32 438 157 22	role=staticText label=사용 전에 꼭 읽어 주세요.
@@ -128,15 +150,18 @@
 32 867 338 44	id=settings.about.privacyLink role=button label=개인정보 처리방침 actionable=True
 32 927 338 44	id=settings.about.docsLink role=button label=도움말 문서 actionable=True
 32 987 338 44	id=settings.about.medicalSourcesLink role=button label=의학 출처 및 참고 문헌 actionable=True
-185 72 32 25	role=staticText label=정보 heading=True
+32 1047 338 44	id=settings.about.licensesLink role=button label=라이선스 actionable=True
+32 1131 338 44	id=settings.about.copySupportInfo role=button label=지원 정보 복사 actionable=True
+32 1191 338 34	role=staticText label=지원 요청을 위해 앱 및 Android 버전, 서버 버전, 최근 오류의 ID를 복사해요. 이름, 이메일, 서버 주소, 건강 수치는 포함되지 않아요.
+185 71 32 25	role=staticText label=정보 heading=True
 16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
 32 144 338 18	text=HealthLog lines=1
 32 262 28 22	text=버전 lines=1
-333 265 37 18	text=0.0.0 lines=1
+331 265 39 18	text=1.0.0 lines=1
 32 300 35 18	text=Build lines=1
-360 300 10 18	text=0 lines=1
+341 300 29 18	text=100 lines=1
 32 334 46 22	text=번들 ID lines=1
-306 334 64 22	text=알 수 없음 lines=1
+240 337 130 18	text=dev.healthlog.app lines=1
 32 404 338 22	text=의료기기 아님 lines=1
 32 438 157 22	text=사용 전에 꼭 읽어 주세요. lines=1
 64 485 306 62	text=HealthLog는 질병을 진단, 치료, 예방하기 위한 앱이 아니에요. 이 앱은 의학적 진찰을 대신하지 않아요. lines=3
@@ -145,9 +170,14 @@
 32 759 233 18	text=응급 상황에서는 지역 응급 번호로 전화하세요. lines=1
 32 825 338 22	text=링크 lines=1
 32 878 114 22	text=개인정보 처리방침 lines=1
-32 878 0 0	text=개인정보 처리방침
+32 878 114 22	text=개인정보 처리방침 lines=1
 32 938 73 22	text=도움말 문서 lines=1
-32 938 0 0	text=도움말 문서
+32 938 73 22	text=도움말 문서 lines=1
 32 998 140 22	text=의학 출처 및 참고 문헌 lines=1
-32 998 0 0	text=의학 출처 및 참고 문헌
-185 72 32 25	text=정보 lines=1
+32 998 140 22	text=의학 출처 및 참고 문헌 lines=1
+32 1058 55 22	text=라이선스 lines=1
+32 1058 55 22	text=라이선스 lines=1
+70 1142 91 22	text=지원 정보 복사 lines=1
+32 1140 91 22	text=지원 정보 복사 lines=1
+32 1191 338 34	text=지원 요청을 위해 앱 및 Android 버전, 서버 버전, 최근 오류의 ID를 복사해요. 이름, 이메일, 서버 주소, 건강 수치는 포함되지 않아요. lines=2
+185 71 32 25	text=정보 lines=1

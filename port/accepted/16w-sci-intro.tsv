@@ -1,0 +1,102 @@
+# englishDark
+16 128 370 579	id=mentalHealth.intro role=other
+16 128 172 18	role=staticText label=Sleep check, 8 questions
+32 186 338 38	id=mentalHealth.intro.period role=staticText label=Most questions ask about the past month; higher scores mean better sleep.
+32 236 338 38	id=mentalHealth.wording.unvalidatedNote role=staticText label=This translation has not been scientifically validated; treat the result as orientation.
+32 286 338 98	id=mentalHealth.form.disclaimer role=staticText label=This is a screening self-assessment, not a diagnosis. A high or low score does not mean you do or do not have a condition. Only a qualified health professional can diagnose. If you have concerns, please talk to your doctor.
+32 396 338 58	id=mentalHealth.intro.optInNote role=staticText label=Opt-in and private: your individual answers are encrypted, kept out of the AI Coach and exports, and never shared.
+32 466 338 44	id=mentalHealth.wording.toggle role=button label=Show original English wording actionable=True
+16 550 370 48	id=mentalHealth.intro.continue role=button label=Next actionable=True
+16 622 370 62	role=staticText label=Source and license: Espie CA, Kyle SD, Hames P, et al. The Sleep Condition Indicator: a clinical screening tool to evaluate insomnia disorder. BMJ Open 2014;4:e004183. © Sleepio Limited; free for non-commercial use (CC BY-NC).
+16 684 60 22	id=sources.mentalHealth.SCI role=button label=Sources and method actionable=True
+158 74 86 20	role=staticText label=SCI (sleep) heading=True
+16 62 44 44	id=mentalHealth.abort role=button label=Cancel actionable=True
+16 128 172 18	text=Sleep check, 8 questions lines=1
+32 186 338 38	text=Most questions ask about the past month; higher scores mean better sleep. lines=2
+32 236 338 38	text=This translation has not been scientifically validated; treat the result as orientation. lines=2
+32 286 338 98	text=This is a screening self-assessment, not a diagnosis. A high or low score does not mean you do or do not have a condition. Only a qualified health professional can diagnose. If you have concerns, please talk to your doctor. lines=5
+32 396 338 58	text=Opt-in and private: your individual answers are encrypted, kept out of the AI Coach and exports, and never shared. lines=3
+94 479 214 18	text=Show original English wording lines=1
+182 564 38 20	text=Next lines=1
+182 564 37 20	text=Next lines=1
+182 564 37 20	text=Next lines=1
+16 622 370 62	text=Source and license: Espie CA, Kyle SD, Hames P, et al. The Sleep Condition Indicator: a clinical screening tool to evaluate insomnia disorder. BMJ Open 2014;4:e004183. © Sleepio Limited; free for non-commercial use (CC BY-NC). lines=4
+30 688 46 14	text=Sources lines=1
+158 74 86 20	text=SCI (sleep) lines=1
+# germanLargestFont
+16 128 370 1475	id=mentalHealth.intro role=other
+16 128 274 32	role=staticText label=Schlaf-Check, 8 Fragen
+32 200 338 140	id=mentalHealth.intro.period role=staticText label=Die meisten Fragen beziehen sich auf den letzten Monat; höhere Werte bedeuten besseren Schlaf.
+32 353 338 140	id=mentalHealth.wording.unvalidatedNote role=staticText label=Diese Übersetzung ist nicht wissenschaftlich validiert; nimm das Ergebnis als Orientierung.
+32 505 338 392	id=mentalHealth.form.disclaimer role=staticText label=Dies ist ein Screening-Selbsttest, keine Diagnose. Ein hoher oder niedriger Wert bedeutet nicht, dass eine Erkrankung vorliegt oder nicht. Nur eine qualifizierte Fachperson kann eine Diagnose stellen. Bei Sorgen sprich bitte mit deiner Ärztin oder deinem Arzt.
+32 909 338 212	id=mentalHealth.intro.optInNote role=staticText label=Freiwillig und privat: Deine einzelnen Antworten sind verschlüsselt, bleiben aus dem KI-Coach und aus Exporten heraus und werden nie geteilt.
+32 1134 338 68	id=mentalHealth.wording.toggle role=button label=Englischen Originaltext zeigen actionable=True
+16 1242 370 48	id=mentalHealth.intro.continue role=button label=Weiter actionable=True
+16 1314 370 253	role=staticText label=Quelle und Lizenz im Original: Espie CA, Kyle SD, Hames P, et al. The Sleep Condition Indicator: a clinical screening tool to evaluate insomnia disorder. BMJ Open 2014;4:e004183. © Sleepio Limited; free for non-commercial use (CC BY-NC).
+16 1567 105 37	id=sources.mentalHealth.SCI role=button label=Quellen und Methode actionable=True
+154 74 94 20	role=staticText label=SCI (Schlaf) heading=True
+16 62 44 44	id=mentalHealth.abort role=button label=Abbrechen actionable=True
+16 128 274 32	text=Schlaf-Check, 8 Fragen lines=1
+32 200 338 140	text=Die meisten Fragen beziehen sich auf den letzten Monat; höhere Werte bedeuten besseren Schlaf. lines=4
+32 353 338 140	text=Diese Übersetzung ist nicht wissenschaftlich validiert; nimm das Ergebnis als Orientierung. lines=4
+32 505 338 392	text=Dies ist ein Screening-Selbsttest, keine Diagnose. Ein hoher oder niedriger Wert bedeutet nicht, dass eine Erkrankung vorliegt oder nicht. Nur eine qualifizierte Fachperson kann eine Diagnose stellen. Bei Sorgen sprich bitte mit deiner Ärztin oder deinem Arzt. lines=11
+32 909 338 212	text=Freiwillig und privat: Deine einzelnen Antworten sind verschlüsselt, bleiben aus dem KI-Coach und aus Exporten heraus und werden nie geteilt. lines=6
+32 1134 338 68	text=Englischen Originaltext zeigen lines=2
+158 1249 86 35	text=Weiter lines=1
+158 1249 86 35	text=Weiter
+158 1249 0 0	text=a a
+158 1249 0 0	text=aa
+158 1249 86 35	text=Weiter lines=1
+16 1314 370 253	text=Quelle und Lizenz im Original: Espie CA, Kyle SD, Hames P, et al. The Sleep Condition Indicator: a clinical screening tool to evaluate insomnia disorder. BMJ Open 2014;4:e004183. © Sleepio Limited; free for non-commercial use (CC BY-NC). lines=8
+42 1571 79 29	text=Quellen lines=1
+154 74 94 20	text=SCI (Schlaf) lines=1
+# germanLight
+16 128 370 599	id=mentalHealth.intro role=other
+16 128 162 18	role=staticText label=Schlaf-Check, 8 Fragen
+32 186 338 38	id=mentalHealth.intro.period role=staticText label=Die meisten Fragen beziehen sich auf den letzten Monat; höhere Werte bedeuten besseren Schlaf.
+32 236 338 38	id=mentalHealth.wording.unvalidatedNote role=staticText label=Diese Übersetzung ist nicht wissenschaftlich validiert; nimm das Ergebnis als Orientierung.
+32 286 338 118	id=mentalHealth.form.disclaimer role=staticText label=Dies ist ein Screening-Selbsttest, keine Diagnose. Ein hoher oder niedriger Wert bedeutet nicht, dass eine Erkrankung vorliegt oder nicht. Nur eine qualifizierte Fachperson kann eine Diagnose stellen. Bei Sorgen sprich bitte mit deiner Ärztin oder deinem Arzt.
+32 416 338 58	id=mentalHealth.intro.optInNote role=staticText label=Freiwillig und privat: Deine einzelnen Antworten sind verschlüsselt, bleiben aus dem KI-Coach und aus Exporten heraus und werden nie geteilt.
+32 486 338 44	id=mentalHealth.wording.toggle role=button label=Englischen Originaltext zeigen actionable=True
+16 570 370 48	id=mentalHealth.intro.continue role=button label=Weiter actionable=True
+16 642 370 62	role=staticText label=Quelle und Lizenz im Original: Espie CA, Kyle SD, Hames P, et al. The Sleep Condition Indicator: a clinical screening tool to evaluate insomnia disorder. BMJ Open 2014;4:e004183. © Sleepio Limited; free for non-commercial use (CC BY-NC).
+16 704 57 22	id=sources.mentalHealth.SCI role=button label=Quellen und Methode actionable=True
+154 74 94 20	role=staticText label=SCI (Schlaf) heading=True
+16 62 44 44	id=mentalHealth.abort role=button label=Abbrechen actionable=True
+16 128 162 18	text=Schlaf-Check, 8 Fragen lines=1
+32 186 338 38	text=Die meisten Fragen beziehen sich auf den letzten Monat; höhere Werte bedeuten besseren Schlaf. lines=2
+32 236 338 38	text=Diese Übersetzung ist nicht wissenschaftlich validiert; nimm das Ergebnis als Orientierung. lines=2
+32 286 338 118	text=Dies ist ein Screening-Selbsttest, keine Diagnose. Ein hoher oder niedriger Wert bedeutet nicht, dass eine Erkrankung vorliegt oder nicht. Nur eine qualifizierte Fachperson kann eine Diagnose stellen. Bei Sorgen sprich bitte mit deiner Ärztin oder deinem Arzt. lines=6
+32 416 338 58	text=Freiwillig und privat: Deine einzelnen Antworten sind verschlüsselt, bleiben aus dem KI-Coach und aus Exporten heraus und werden nie geteilt. lines=3
+93 499 216 18	text=Englischen Originaltext zeigen lines=1
+175 584 52 20	text=Weiter lines=1
+175 584 51 20	text=Weiter lines=1
+175 584 51 20	text=Weiter lines=1
+16 642 370 62	text=Quelle und Lizenz im Original: Espie CA, Kyle SD, Hames P, et al. The Sleep Condition Indicator: a clinical screening tool to evaluate insomnia disorder. BMJ Open 2014;4:e004183. © Sleepio Limited; free for non-commercial use (CC BY-NC). lines=4
+30 708 43 14	text=Quellen lines=1
+154 74 94 20	text=SCI (Schlaf) lines=1
+# koreanLight
+16 128 370 566	id=mentalHealth.intro role=other
+16 128 103 22	role=staticText label=수면 점검, 8문항
+32 190 338 42	id=mentalHealth.intro.period role=staticText label=8문항 수면 점검이에요. 대부분 지난 한 달을 묻고, 점수가 높을수록 수면이 좋아요.
+32 244 338 42	id=mentalHealth.wording.unvalidatedNote role=staticText label=이 번역은 과학적으로 검증되지 않았어요. 결과는 참고용으로만 봐 주세요.
+32 298 338 82	id=mentalHealth.form.disclaimer role=staticText label=이 검사는 선별용 자가 평가이며 진단이 아니에요. 점수가 높거나 낮다고 해서 어떤 질환이 있거나 없다는 뜻은 아니에요. 진단은 자격을 갖춘 의료 전문가만 할 수 있어요. 걱정되는 점이 있다면 의사와 상담해 주세요.
+32 392 338 42	id=mentalHealth.intro.optInNote role=staticText label=선택 사항이며 비공개예요. 개별 답변은 암호화되고, AI 코치와 내보내기에서 제외되며, 절대 공유되지 않아요.
+32 446 338 44	id=mentalHealth.wording.toggle role=button label=영어 원문 보기 actionable=True
+16 530 370 48	id=mentalHealth.intro.continue role=button label=다음 actionable=True
+16 602 370 66	role=staticText label=출처 및 라이선스(원문): Espie CA, Kyle SD, Hames P, et al. The Sleep Condition Indicator: a clinical screening tool to evaluate insomnia disorder. BMJ Open 2014;4:e004183. © Sleepio Limited; free for non-commercial use (CC BY-NC).
+16 668 36 26	id=sources.mentalHealth.SCI role=button label=출처 및 방법 actionable=True
+163 71 75 25	role=staticText label=SCI (수면) heading=True
+16 62 44 44	id=mentalHealth.abort role=button label=취소 actionable=True
+16 128 103 22	text=수면 점검, 8문항 lines=1
+32 190 338 42	text=8문항 수면 점검이에요. 대부분 지난 한 달을 묻고, 점수가 높을수록 수면이 좋아요. lines=2
+32 244 338 42	text=이 번역은 과학적으로 검증되지 않았어요. 결과는 참고용으로만 봐 주세요. lines=2
+32 298 338 82	text=이 검사는 선별용 자가 평가이며 진단이 아니에요. 점수가 높거나 낮다고 해서 어떤 질환이 있거나 없다는 뜻은 아니에요. 진단은 자격을 갖춘 의료 전문가만 할 수 있어요. 걱정되는 점이 있다면 의사와 상담해 주세요. lines=4
+32 392 338 42	text=선택 사항이며 비공개예요. 개별 답변은 암호화되고, AI 코치와 내보내기에서 제외되며, 절대 공유되지 않아요. lines=2
+156 457 91 22	text=영어 원문 보기 lines=1
+185 542 32 25	text=다음 lines=1
+185 542 31 25	text=다음 lines=1
+185 542 31 25	text=다음 lines=1
+16 602 370 66	text=출처 및 라이선스(원문): Espie CA, Kyle SD, Hames P, et al. The Sleep Condition Indicator: a clinical screening tool to evaluate insomnia disorder. BMJ Open 2014;4:e004183. © Sleepio Limited; free for non-commercial use (CC BY-NC). lines=4
+30 672 23 18	text=출처 lines=1
+163 71 75 25	text=SCI (수면) lines=1

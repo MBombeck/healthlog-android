@@ -1,0 +1,137 @@
+# englishDark
+32 145 170 18	role=staticText label=Status heading=True
+226 144 144 22	role=other label=Reconnect needed
+32 191 310 14	role=staticText label=Your WHOOP authorization expired, so sync is paused.
+32 217 338 48	id=settings.whoop.reconnectButton role=button label=Reconnect WHOOP actionable=True
+32 277 338 48	id=settings.whoop.syncButton role=button label=Sync now actionable=True
+32 337 338 48	id=settings.whoop.testButton role=button label=Test connection actionable=True
+32 397 338 48	id=settings.whoop.disconnectButton role=button label=Disconnect actionable=True
+32 457 338 44	id=settings.whoop.removeCredentialsButton role=button label=Remove credentials actionable=True
+168 74 65 20	role=staticText label=WHOOP heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+32 145 170 18	text=Status lines=1
+251 148 110 14	text=Reconnect needed lines=1
+32 191 310 14	text=Your WHOOP authorization expired, so sync is paused. lines=1
+139 231 154 20	text=Reconnect WHOOP lines=1
+109 230 154 20	text=Reconnect WHOOP lines=1
+109 230 151 20	text=Reconnect WHOOP lines=1
+109 230 151 20	text=Reconnect WHOOP lines=1
+177 291 78 20	text=Sync now lines=1
+148 291 78 20	text=Sync now lines=1
+148 291 76 20	text=Sync now lines=1
+148 291 76 20	text=Sync now lines=1
+151 351 127 20	text=Test connection lines=1
+124 351 127 20	text=Test connection lines=1
+124 351 125 20	text=Test connection lines=1
+124 351 125 20	text=Test connection lines=1
+156 411 90 20	text=Disconnect lines=1
+156 411 89 20	text=Disconnect lines=1
+156 411 89 20	text=Disconnect lines=1
+32 470 139 18	text=Remove credentials lines=1
+168 74 65 20	text=WHOOP lines=1
+# germanLargestFont
+32 144 79 32	role=staticText label=Status heading=True
+32 184 268 37	role=other label=Neu verbinden nötig
+32 245 338 93	role=staticText label=Deine WHOOP-Autorisierung ist abgelaufen, deshalb pausiert die Synchronisierung.
+32 350 338 48	id=settings.whoop.reconnectButton role=button label=WHOOP neu verbinden actionable=True
+32 410 338 48	id=settings.whoop.syncButton role=button label=Jetzt synchronisieren actionable=True
+32 470 338 48	id=settings.whoop.testButton role=button label=Verbindung testen actionable=True
+32 530 338 48	id=settings.whoop.disconnectButton role=button label=Verbindung trennen actionable=True
+32 590 338 44	id=settings.whoop.removeCredentialsButton role=button label=Zugangsdaten entfernen actionable=True
+168 74 65 20	role=staticText label=WHOOP heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+32 144 79 32	text=Status lines=1
+71 188 220 29	text=Neu verbinden nötig lines=1
+32 245 338 93	text=Deine WHOOP-Autorisierung ist abgelaufen, deshalb pausiert die Synchronisierung. lines=3
+50 357 302 35	text=WHOOP neu verbinden lines=1
+50 357 261 35	text=WHOOP neu verbinden lines=1
+50 357 304 35	text=WHOOP neu verbinden
+50 357 0 0	text=a a
+50 357 0 0	text=aa
+50 357 109 35	text=WHOOP lines=1
+50 357 49 35	text=neu lines=1
+50 357 131 35	text=verbinden lines=1
+60 417 283 35	text=Jetzt synchronisieren lines=1
+60 417 262 35	text=Jetzt synchronisieren lines=1
+60 417 283 35	text=Jetzt synchronisieren
+60 417 0 0	text=a a
+60 417 0 0	text=aa
+60 417 67 35	text=Jetzt lines=1
+60 417 209 35	text=synchronisieren lines=1
+100 477 241 35	text=Verbindung testen lines=1
+61 477 241 35	text=Verbindung testen lines=1
+61 477 242 35	text=Verbindung testen
+61 477 0 0	text=a a
+61 477 0 0	text=aa
+61 477 152 35	text=Verbindung lines=1
+61 477 83 35	text=testen lines=1
+71 537 260 35	text=Verbindung trennen lines=1
+71 537 261 35	text=Verbindung trennen
+71 537 0 0	text=a a
+71 537 0 0	text=aa
+71 537 152 35	text=Verbindung lines=1
+71 537 102 35	text=trennen lines=1
+32 596 295 32	text=Zugangsdaten entfernen lines=1
+168 74 65 20	text=WHOOP lines=1
+# germanLight
+32 145 161 18	role=staticText label=Status heading=True
+217 144 153 22	role=other label=Neu verbinden nötig
+32 191 338 30	role=staticText label=Deine WHOOP-Autorisierung ist abgelaufen, deshalb pausiert die Synchronisierung.
+32 233 338 48	id=settings.whoop.reconnectButton role=button label=WHOOP neu verbinden actionable=True
+32 293 338 48	id=settings.whoop.syncButton role=button label=Jetzt synchronisieren actionable=True
+32 353 338 48	id=settings.whoop.testButton role=button label=Verbindung testen actionable=True
+32 413 338 48	id=settings.whoop.disconnectButton role=button label=Verbindung trennen actionable=True
+32 473 338 44	id=settings.whoop.removeCredentialsButton role=button label=Zugangsdaten entfernen actionable=True
+168 74 65 20	role=staticText label=WHOOP heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+32 145 161 18	text=Status lines=1
+242 148 119 14	text=Neu verbinden nötig lines=1
+32 191 338 30	text=Deine WHOOP-Autorisierung ist abgelaufen, deshalb pausiert die Synchronisierung. lines=2
+125 247 183 20	text=WHOOP neu verbinden lines=1
+95 246 183 20	text=WHOOP neu verbinden lines=1
+95 246 180 20	text=WHOOP neu verbinden lines=1
+95 246 180 20	text=WHOOP neu verbinden lines=1
+130 307 172 20	text=Jetzt synchronisieren lines=1
+101 307 172 20	text=Jetzt synchronisieren lines=1
+101 307 169 20	text=Jetzt synchronisieren lines=1
+101 307 169 20	text=Jetzt synchronisieren lines=1
+141 367 146 20	text=Verbindung testen lines=1
+115 367 146 20	text=Verbindung testen lines=1
+115 367 145 20	text=Verbindung testen lines=1
+115 367 145 20	text=Verbindung testen lines=1
+122 427 158 20	text=Verbindung trennen lines=1
+122 427 156 20	text=Verbindung trennen lines=1
+122 427 156 20	text=Verbindung trennen lines=1
+32 486 174 18	text=Zugangsdaten entfernen lines=1
+168 74 65 20	text=WHOOP lines=1
+# koreanLight
+32 144 206 22	role=staticText label=상태 heading=True
+262 144 108 26	role=other label=다시 연결 필요
+32 195 268 18	role=staticText label=WHOOP 인증이 만료되어 동기화가 일시 중지됐어요.
+32 225 338 48	id=settings.whoop.reconnectButton role=button label=WHOOP 다시 연결 actionable=True
+32 285 338 48	id=settings.whoop.syncButton role=button label=지금 동기화 actionable=True
+32 345 338 48	id=settings.whoop.testButton role=button label=연결 테스트 actionable=True
+32 405 338 48	id=settings.whoop.disconnectButton role=button label=연결 해제 actionable=True
+32 465 338 44	id=settings.whoop.removeCredentialsButton role=button label=자격 증명 삭제 actionable=True
+168 74 65 20	role=staticText label=WHOOP heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+32 144 206 22	text=상태 lines=1
+287 148 74 18	text=다시 연결 필요 lines=1
+32 195 268 18	text=WHOOP 인증이 만료되어 동기화가 일시 중지됐어요. lines=1
+148 236 136 25	text=WHOOP 다시 연결 lines=1
+118 236 136 25	text=WHOOP 다시 연결 lines=1
+118 236 133 25	text=WHOOP 다시 연결 lines=1
+118 236 133 25	text=WHOOP 다시 연결 lines=1
+174 296 83 25	text=지금 동기화 lines=1
+145 296 83 25	text=지금 동기화 lines=1
+145 296 81 25	text=지금 동기화 lines=1
+145 296 81 25	text=지금 동기화 lines=1
+173 356 83 25	text=연결 테스트 lines=1
+147 356 83 25	text=연결 테스트 lines=1
+147 356 81 25	text=연결 테스트 lines=1
+147 356 81 25	text=연결 테스트 lines=1
+168 416 67 25	text=연결 해제 lines=1
+168 416 66 25	text=연결 해제 lines=1
+168 416 66 25	text=연결 해제 lines=1
+32 476 91 22	text=자격 증명 삭제 lines=1
+168 74 65 20	text=WHOOP lines=1

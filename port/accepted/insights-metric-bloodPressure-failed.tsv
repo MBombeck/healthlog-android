@@ -26,15 +26,15 @@
 148 325 105 20	text=Couldn’t load lines=1
 48 354 306 38	text=Something went wrong while loading. Check your connection and try again. lines=2
 177 418 74 20	text=Try again lines=1
-151 417 0 0	text=Try again
-151 417 0 0	text=Try again
-151 417 0 0	text=Try again
+151 417 74 20	text=Try again lines=1
+151 417 73 20	text=Try again lines=1
+151 417 73 20	text=Try again lines=1
 155 513 73 18	text=Advanced lines=1
 16 568 370 20	text=By time of day lines=1
 32 612 321 18	text=The time-of-day averages could not be loaded. lines=1
 164 652 74 20	text=Try again lines=1
-164 652 0 0	text=Try again
-164 652 0 0	text=Try again
+164 652 73 20	text=Try again lines=1
+164 652 73 20	text=Try again lines=1
 32 731 167 18	text=Show all measurements lines=1
 32 751 58 14	text=No entries lines=1
 57 140 189 14	text=Server error. We're looking into it. lines=1
@@ -50,13 +50,13 @@
 322 338 64 64	id=insights.metric.info.bloodPressure role=button label=Info zu Blutdruck actionable=True
 16 418 370 350	id=chart.card.failed role=other
 79 493 245 35	role=staticText label=Konnte nicht laden heading=True
-48 535 306 140	role=staticText label=Beim Laden ist etwas schiefgelaufen. Prüfe deine Verbindung und versuche es erneut.
+48 536 306 140	role=staticText label=Beim Laden ist etwas schiefgelaufen. Prüfe deine Verbindung und versuche es erneut.
 48 688 306 48	id=async.list.error.retry role=button label=Erneut versuchen actionable=True
 16 784 370 44	id=insights.metric.advanced role=button label=Erweitert value=Eingeklappt actionable=True
 16 844 370 243	id=insights.bpTimeOfDay role=other
 16 852 370 35	role=staticText label=Nach Tageszeit heading=True
-16 894 370 192	id=insights.bpTimeOfDay.failed role=other
-32 910 338 104	role=staticText label=Die Werte nach Tageszeit konnten nicht geladen werden.
+16 895 370 192	id=insights.bpTimeOfDay.failed role=other
+32 911 338 104	role=staticText label=Die Werte nach Tageszeit konnten nicht geladen werden.
 32 1023 338 48	id=insights.bpTimeOfDay.retry role=button label=Erneut versuchen actionable=True
 32 1111 338 99	role=button label=Alle Messungen anzeigen, Keine Einträge actionable=True
 16 132 370 129	id=hl.errorBanner role=other label=Fehler value=Server-Fehler. Wir prüfen das. actions=['Erneut versuchen']
@@ -65,23 +65,23 @@
 16 281 184 49	text=Blutdruck
 16 281 184 49	text=Blutdruck lines=1
 79 493 245 35	text=Konnte nicht laden lines=1
-48 535 306 140	text=Beim Laden ist etwas schiefgelaufen. Prüfe deine Verbindung und versuche es erneut. lines=4
-105 694 231 35	text=Erneut versuchen lines=1
-66 694 0 0	text=Erneut versuchen
-66 694 0 0	text=Erneut versuchen
+48 536 306 140	text=Beim Laden ist etwas schiefgelaufen. Prüfe deine Verbindung und versuche es erneut. lines=4
+105 695 231 35	text=Erneut versuchen lines=1
+66 694 231 35	text=Erneut versuchen lines=1
+66 694 232 35	text=Erneut versuchen
 66 694 0 0	text=a a
 66 694 0 0	text=aa
-66 694 0 0	text=Erneut
-66 694 0 0	text=versuchen
+66 694 87 35	text=Erneut lines=1
+66 694 138 35	text=versuchen lines=1
 129 790 112 32	text=Erweitert lines=1
 16 852 370 35	text=Nach Tageszeit lines=1
-32 910 338 104	text=Die Werte nach Tageszeit konnten nicht geladen werden. lines=3
-85 1029 231 35	text=Erneut versuchen lines=1
-85 1029 0 0	text=Erneut versuchen
-85 1029 0 0	text=a a
-85 1029 0 0	text=aa
-85 1029 0 0	text=Erneut
-85 1029 0 0	text=versuchen
+32 911 338 104	text=Die Werte nach Tageszeit konnten nicht geladen werden. lines=3
+85 1030 231 35	text=Erneut versuchen lines=1
+85 1030 232 35	text=Erneut versuchen
+85 1030 0 0	text=a a
+85 1030 0 0	text=aa
+85 1030 87 35	text=Erneut lines=1
+85 1030 138 35	text=versuchen lines=1
 32 1111 301 68	text=Alle Messungen anzeigen lines=2
 32 1181 149 29	text=Keine Einträge lines=1
 72 140 302 61	text=Server-Fehler. Wir prüfen das. lines=2
@@ -115,15 +115,15 @@
 127 325 147 20	text=Konnte nicht laden lines=1
 48 354 306 38	text=Beim Laden ist etwas schiefgelaufen. Prüfe deine Verbindung und versuche es erneut. lines=2
 144 418 140 20	text=Erneut versuchen lines=1
-118 417 0 0	text=Erneut versuchen
-118 417 0 0	text=Erneut versuchen
-118 417 0 0	text=Erneut versuchen
+118 417 140 20	text=Erneut versuchen lines=1
+118 417 138 20	text=Erneut versuchen lines=1
+118 417 138 20	text=Erneut versuchen lines=1
 159 513 65 18	text=Erweitert lines=1
 16 568 370 20	text=Nach Tageszeit lines=1
 32 612 338 38	text=Die Werte nach Tageszeit konnten nicht geladen werden. lines=2
 131 672 140 20	text=Erneut versuchen lines=1
-131 672 0 0	text=Erneut versuchen
-131 672 0 0	text=Erneut versuchen
+131 672 138 20	text=Erneut versuchen lines=1
+131 672 138 20	text=Erneut versuchen lines=1
 32 751 181 18	text=Alle Messungen anzeigen lines=1
 32 771 81 14	text=Keine Einträge lines=1
 57 140 170 14	text=Server-Fehler. Wir prüfen das. lines=1
@@ -162,15 +162,15 @@
 152 335 98 25	text=불러오지 못함 lines=1
 48 368 306 42	text=불러오는 중에 문제가 발생했어요. 연결을 확인하고 다시 시도해 주세요. lines=2
 181 433 67 25	text=다시 시도 lines=1
-155 433 0 0	text=다시 시도
-155 433 0 0	text=다시 시도
-155 433 0 0	text=다시 시도
+155 433 67 25	text=다시 시도 lines=1
+155 433 66 25	text=다시 시도 lines=1
+155 433 66 25	text=다시 시도 lines=1
 178 529 28 22	text=고급 lines=1
 16 586 370 25	text=시간대별 lines=1
 32 634 221 22	text=시간대별 평균을 불러오지 못했어요. lines=1
 168 676 67 25	text=다시 시도 lines=1
-168 676 0 0	text=다시 시도
-168 676 0 0	text=다시 시도
+168 676 66 25	text=다시 시도 lines=1
+168 676 66 25	text=다시 시도 lines=1
 32 753 105 22	text=모든 측정값 보기 lines=1
 32 777 48 18	text=기록 없음 lines=1
 57 140 211 18	text=서버 오류가 발생했어요. 확인하고 있어요. lines=1

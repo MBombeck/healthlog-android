@@ -1,0 +1,347 @@
+# englishDark
+0 0 402 874	id=life.screen role=other
+32 136 338 44	id=life.section.tobacco role=other
+32 136 338 44	id=life.section.tobacco.header role=button label=Smoking and nicotine, Not answered yet value=Collapsed actionable=True
+32 196 338 1097	id=life.section.alcohol role=other
+32 196 338 44	id=life.section.alcohol.header role=button label=Alcohol, Not answered yet value=Expanded actionable=True
+32 252 338 38	id=life.auditC.intro role=staticText label=Three questions on alcohol from the WHO AUDIT. A screening, not a diagnosis.
+32 302 338 14	id=life.auditC.standardDrink role=staticText label=Ein kleines Bier hat 0,3 Liter.
+32 328 338 18	id=life.auditC.item.0 role=staticText label=1. Erfundene Frage 1? heading=True
+32 350 338 44	id=life.auditC.item.0.option.0 role=button label=Nie actionable=True
+32 398 338 44	id=life.auditC.item.0.option.1 role=button label=Selten actionable=True
+32 446 338 44	id=life.auditC.item.0.option.2 role=button label=Manchmal actionable=True selected=True
+32 494 338 44	id=life.auditC.item.0.option.3 role=button label=Oft actionable=True
+32 542 338 44	id=life.auditC.item.0.option.4 role=button label=Täglich actionable=True
+32 598 338 18	id=life.auditC.item.1 role=staticText label=2. Erfundene Frage 2? heading=True
+32 620 338 44	id=life.auditC.item.1.option.0 role=button label=Nie actionable=True
+32 668 338 44	id=life.auditC.item.1.option.1 role=button label=Selten actionable=True
+32 716 338 44	id=life.auditC.item.1.option.2 role=button label=Manchmal actionable=True
+32 764 338 44	id=life.auditC.item.1.option.3 role=button label=Oft actionable=True
+32 812 338 44	id=life.auditC.item.1.option.4 role=button label=Täglich actionable=True
+32 868 338 18	id=life.auditC.item.2 role=staticText label=3. Erfundene Frage 3? heading=True
+32 890 338 44	id=life.auditC.item.2.option.0 role=button label=Nie actionable=True
+32 938 338 44	id=life.auditC.item.2.option.1 role=button label=Selten actionable=True
+32 986 338 44	id=life.auditC.item.2.option.2 role=button label=Manchmal actionable=True
+32 1034 338 44	id=life.auditC.item.2.option.3 role=button label=Oft actionable=True
+32 1082 338 44	id=life.auditC.item.2.option.4 role=button label=Täglich actionable=True
+32 1138 338 14	id=life.auditC.attribution role=staticText label=Weltgesundheitsorganisation
+32 1165 165 48	id=life.auditC.cancel role=button label=Cancel actionable=True
+205 1165 165 48	id=life.auditC.submit role=button label=Save answers actionable=True
+32 1237 338 44	id=life.section.alcohol.advanced role=button label=Advanced value=Collapsed actionable=True
+32 1309 338 44	id=life.section.activity role=other
+32 1309 338 44	id=life.section.activity.header role=button label=Activity and sitting, Not answered yet value=Collapsed actionable=True
+32 1369 338 44	id=life.section.work role=other
+32 1369 338 44	id=life.section.work.header role=button label=Work and rhythm, Not answered yet value=Collapsed actionable=True
+32 1429 338 44	id=life.section.habits role=other
+32 1429 338 44	id=life.section.habits.header role=button label=Sleep, diet and caffeine, Not answered yet value=Collapsed actionable=True
+32 1489 338 44	id=life.section.goals role=other
+32 1489 338 44	id=life.section.goals.header role=button label=Goals, Not answered yet value=Collapsed actionable=True
+126 74 150 20	role=staticText label=Life circumstances heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+70 141 151 18	text=Smoking and nicotine lines=1
+70 161 99 14	text=Not answered yet lines=1
+70 201 53 18	text=Alcohol lines=1
+70 221 99 14	text=Not answered yet lines=1
+32 252 338 38	text=Three questions on alcohol from the WHO AUDIT. A screening, not a diagnosis. lines=2
+32 302 338 14	text=Ein kleines Bier hat 0,3 Liter. lines=1
+32 328 338 18	text=1. Erfundene Frage 1? lines=1
+32 363 24 18	text=Nie lines=1
+32 411 45 18	text=Selten lines=1
+32 459 73 18	text=Manchmal lines=1
+32 507 22 18	text=Oft lines=1
+32 555 51 18	text=Täglich lines=1
+32 598 338 18	text=2. Erfundene Frage 2? lines=1
+32 633 24 18	text=Nie lines=1
+32 681 45 18	text=Selten lines=1
+32 729 73 18	text=Manchmal lines=1
+32 777 22 18	text=Oft lines=1
+32 825 51 18	text=Täglich lines=1
+32 868 338 18	text=3. Erfundene Frage 3? lines=1
+32 903 24 18	text=Nie lines=1
+32 951 45 18	text=Selten lines=1
+32 999 73 18	text=Manchmal lines=1
+32 1047 22 18	text=Oft lines=1
+32 1095 51 18	text=Täglich lines=1
+32 1138 338 14	text=Weltgesundheitsorganisation lines=1
+87 1179 55 20	text=Cancel lines=1
+87 1179 55 20	text=Cancel lines=1
+87 1179 55 20	text=Cancel lines=1
+233 1179 110 20	text=Save answers lines=1
+233 1179 109 20	text=Save answers lines=1
+233 1179 109 20	text=Save answers lines=1
+32 1165 110 20	text=Save answers lines=1
+32 1165 109 20	text=Save answers lines=1
+32 1165 109 20	text=Save answers lines=1
+32 1165 55 20	text=Cancel lines=1
+32 1165 55 20	text=Cancel lines=1
+32 1165 55 20	text=Cancel lines=1
+155 1250 73 18	text=Advanced lines=1
+70 1314 131 18	text=Activity and sitting lines=1
+70 1334 99 14	text=Not answered yet lines=1
+70 1374 121 18	text=Work and rhythm lines=1
+70 1394 99 14	text=Not answered yet lines=1
+70 1434 167 18	text=Sleep, diet and caffeine lines=1
+70 1454 99 14	text=Not answered yet lines=1
+70 1494 40 18	text=Goals lines=1
+70 1514 99 14	text=Not answered yet lines=1
+126 74 150 20	text=Life circumstances lines=1
+# germanLargestFont
+0 0 402 874	id=life.screen role=other
+32 136 338 114	id=life.section.tobacco role=other
+32 136 338 114	id=life.section.tobacco.header role=button label=Rauchen und Nikotin, Noch nicht beantwortet value=Eingeklappt actionable=True
+32 266 338 1360	id=life.section.alcohol role=other
+32 266 338 114	id=life.section.alcohol.header role=button label=Alkohol, Noch nicht beantwortet value=Ausgeklappt actionable=True
+32 391 338 104	id=life.auditC.intro role=staticText label=Drei Fragen zu Alkohol aus dem WHO-AUDIT. Ein Screening, keine Diagnose.
+32 508 338 29	id=life.auditC.standardDrink role=staticText label=Ein kleines Bier hat 0,3 Liter.
+32 548 338 32	id=life.auditC.item.0 role=staticText label=1. Erfundene Frage 1? heading=True
+32 585 338 44	id=life.auditC.item.0.option.0 role=button label=Nie actionable=True
+32 633 338 44	id=life.auditC.item.0.option.1 role=button label=Selten actionable=True
+32 681 338 44	id=life.auditC.item.0.option.2 role=button label=Manchmal actionable=True selected=True
+32 729 338 44	id=life.auditC.item.0.option.3 role=button label=Oft actionable=True
+32 777 338 44	id=life.auditC.item.0.option.4 role=button label=Täglich actionable=True
+32 833 338 32	id=life.auditC.item.1 role=staticText label=2. Erfundene Frage 2? heading=True
+32 869 338 44	id=life.auditC.item.1.option.0 role=button label=Nie actionable=True
+32 917 338 44	id=life.auditC.item.1.option.1 role=button label=Selten actionable=True
+32 965 338 44	id=life.auditC.item.1.option.2 role=button label=Manchmal actionable=True
+32 1013 338 44	id=life.auditC.item.1.option.3 role=button label=Oft actionable=True
+32 1061 338 44	id=life.auditC.item.1.option.4 role=button label=Täglich actionable=True
+32 1117 338 32	id=life.auditC.item.2 role=staticText label=3. Erfundene Frage 3? heading=True
+32 1153 338 44	id=life.auditC.item.2.option.0 role=button label=Nie actionable=True
+32 1201 338 44	id=life.auditC.item.2.option.1 role=button label=Selten actionable=True
+32 1249 338 44	id=life.auditC.item.2.option.2 role=button label=Manchmal actionable=True
+32 1297 338 44	id=life.auditC.item.2.option.3 role=button label=Oft actionable=True
+32 1345 338 44	id=life.auditC.item.2.option.4 role=button label=Täglich actionable=True
+32 1401 338 29	id=life.auditC.attribution role=staticText label=Weltgesundheitsorganisation
+32 1442 338 48	id=life.auditC.submit role=button label=Antworten speichern actionable=True
+32 1498 338 48	id=life.auditC.cancel role=button label=Abbrechen actionable=True
+32 1570 338 44	id=life.section.alcohol.advanced role=button label=Erweitert value=Eingeklappt actionable=True
+32 1642 338 114	id=life.section.activity role=other
+32 1642 338 114	id=life.section.activity.header role=button label=Bewegung und Sitzen, Noch nicht beantwortet value=Eingeklappt actionable=True
+32 1772 338 114	id=life.section.work role=other
+32 1772 338 114	id=life.section.work.header role=button label=Arbeit und Rhythmus, Noch nicht beantwortet value=Eingeklappt actionable=True
+32 1901 338 150	id=life.section.habits role=other
+32 1901 338 150	id=life.section.habits.header role=button label=Schlaf, Ernährung und Koffein, Noch nicht beantwortet value=Eingeklappt actionable=True
+32 2067 338 114	id=life.section.goals role=other
+32 2067 338 114	id=life.section.goals.header role=button label=Ziele, Noch nicht beantwortet value=Eingeklappt actionable=True
+133 74 137 20	role=staticText label=Lebensumstände heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+32 187 248 32	text=Rauchen und Nikotin lines=1
+32 221 243 29	text=Noch nicht beantwortet lines=1
+32 316 89 32	text=Alkohol lines=1
+32 351 243 29	text=Noch nicht beantwortet lines=1
+32 391 338 104	text=Drei Fragen zu Alkohol aus dem WHO-AUDIT. Ein Screening, keine Diagnose. lines=3
+32 508 338 29	text=Ein kleines Bier hat 0,3 Liter. lines=1
+32 548 338 32	text=1. Erfundene Frage 1? lines=1
+32 591 40 32	text=Nie lines=1
+32 639 76 32	text=Selten lines=1
+32 687 126 32	text=Manchmal lines=1
+32 735 37 32	text=Oft lines=1
+32 783 87 32	text=Täglich lines=1
+32 833 338 32	text=2. Erfundene Frage 2? lines=1
+32 875 40 32	text=Nie lines=1
+32 923 76 32	text=Selten lines=1
+32 971 126 32	text=Manchmal lines=1
+32 1019 37 32	text=Oft lines=1
+32 1067 87 32	text=Täglich lines=1
+32 1117 338 32	text=3. Erfundene Frage 3? lines=1
+32 1159 40 32	text=Nie lines=1
+32 1207 76 32	text=Selten lines=1
+32 1255 126 32	text=Manchmal lines=1
+32 1303 37 32	text=Oft lines=1
+32 1351 87 32	text=Täglich lines=1
+32 1401 338 29	text=Weltgesundheitsorganisation lines=1
+63 1449 276 35	text=Antworten speichern lines=1
+63 1449 277 35	text=Antworten speichern
+63 1449 0 0	text=a a
+63 1449 0 0	text=aa
+63 1449 140 35	text=Antworten lines=1
+63 1449 130 35	text=speichern lines=1
+129 1505 145 35	text=Abbrechen lines=1
+129 1505 145 35	text=Abbrechen
+129 1505 0 0	text=a a
+129 1505 0 0	text=aa
+129 1505 145 35	text=Abbrechen lines=1
+129 1576 112 32	text=Erweitert lines=1
+32 1693 261 32	text=Bewegung und Sitzen lines=1
+32 1727 243 29	text=Noch nicht beantwortet lines=1
+32 1822 252 32	text=Arbeit und Rhythmus lines=1
+32 1857 243 29	text=Noch nicht beantwortet lines=1
+32 1952 307 68	text=Schlaf, Ernährung und Koffein lines=2
+32 2022 243 29	text=Noch nicht beantwortet lines=1
+32 2118 58 32	text=Ziele lines=1
+32 2152 243 29	text=Noch nicht beantwortet lines=1
+133 74 137 20	text=Lebensumstände lines=1
+# germanLight
+0 0 402 874	id=life.screen role=other
+32 136 338 44	id=life.section.tobacco role=other
+32 136 338 44	id=life.section.tobacco.header role=button label=Rauchen und Nikotin, Noch nicht beantwortet value=Eingeklappt actionable=True
+32 196 338 1153	id=life.section.alcohol role=other
+32 196 338 44	id=life.section.alcohol.header role=button label=Alkohol, Noch nicht beantwortet value=Ausgeklappt actionable=True
+32 252 338 38	id=life.auditC.intro role=staticText label=Drei Fragen zu Alkohol aus dem WHO-AUDIT. Ein Screening, keine Diagnose.
+32 302 338 14	id=life.auditC.standardDrink role=staticText label=Ein kleines Bier hat 0,3 Liter.
+32 328 338 18	id=life.auditC.item.0 role=staticText label=1. Erfundene Frage 1? heading=True
+32 350 338 44	id=life.auditC.item.0.option.0 role=button label=Nie actionable=True
+32 398 338 44	id=life.auditC.item.0.option.1 role=button label=Selten actionable=True
+32 446 338 44	id=life.auditC.item.0.option.2 role=button label=Manchmal actionable=True selected=True
+32 494 338 44	id=life.auditC.item.0.option.3 role=button label=Oft actionable=True
+32 542 338 44	id=life.auditC.item.0.option.4 role=button label=Täglich actionable=True
+32 598 338 18	id=life.auditC.item.1 role=staticText label=2. Erfundene Frage 2? heading=True
+32 620 338 44	id=life.auditC.item.1.option.0 role=button label=Nie actionable=True
+32 668 338 44	id=life.auditC.item.1.option.1 role=button label=Selten actionable=True
+32 716 338 44	id=life.auditC.item.1.option.2 role=button label=Manchmal actionable=True
+32 764 338 44	id=life.auditC.item.1.option.3 role=button label=Oft actionable=True
+32 812 338 44	id=life.auditC.item.1.option.4 role=button label=Täglich actionable=True
+32 868 338 18	id=life.auditC.item.2 role=staticText label=3. Erfundene Frage 3? heading=True
+32 890 338 44	id=life.auditC.item.2.option.0 role=button label=Nie actionable=True
+32 938 338 44	id=life.auditC.item.2.option.1 role=button label=Selten actionable=True
+32 986 338 44	id=life.auditC.item.2.option.2 role=button label=Manchmal actionable=True
+32 1034 338 44	id=life.auditC.item.2.option.3 role=button label=Oft actionable=True
+32 1082 338 44	id=life.auditC.item.2.option.4 role=button label=Täglich actionable=True
+32 1138 338 14	id=life.auditC.attribution role=staticText label=Weltgesundheitsorganisation
+32 1165 338 48	id=life.auditC.submit role=button label=Antworten speichern actionable=True
+32 1221 338 48	id=life.auditC.cancel role=button label=Abbrechen actionable=True
+32 1293 338 44	id=life.section.alcohol.advanced role=button label=Erweitert value=Eingeklappt actionable=True
+32 1365 338 44	id=life.section.activity role=other
+32 1365 338 44	id=life.section.activity.header role=button label=Bewegung und Sitzen, Noch nicht beantwortet value=Eingeklappt actionable=True
+32 1425 338 44	id=life.section.work role=other
+32 1425 338 44	id=life.section.work.header role=button label=Arbeit und Rhythmus, Noch nicht beantwortet value=Eingeklappt actionable=True
+32 1485 338 44	id=life.section.habits role=other
+32 1485 338 44	id=life.section.habits.header role=button label=Schlaf, Ernährung und Koffein, Noch nicht beantwortet value=Eingeklappt actionable=True
+32 1545 338 44	id=life.section.goals role=other
+32 1545 338 44	id=life.section.goals.header role=button label=Ziele, Noch nicht beantwortet value=Eingeklappt actionable=True
+133 74 137 20	role=staticText label=Lebensumstände heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+70 141 145 18	text=Rauchen und Nikotin lines=1
+70 161 133 14	text=Noch nicht beantwortet lines=1
+70 201 52 18	text=Alkohol lines=1
+70 221 133 14	text=Noch nicht beantwortet lines=1
+32 252 338 38	text=Drei Fragen zu Alkohol aus dem WHO-AUDIT. Ein Screening, keine Diagnose. lines=2
+32 302 338 14	text=Ein kleines Bier hat 0,3 Liter. lines=1
+32 328 338 18	text=1. Erfundene Frage 1? lines=1
+32 363 24 18	text=Nie lines=1
+32 411 45 18	text=Selten lines=1
+32 459 73 18	text=Manchmal lines=1
+32 507 22 18	text=Oft lines=1
+32 555 51 18	text=Täglich lines=1
+32 598 338 18	text=2. Erfundene Frage 2? lines=1
+32 633 24 18	text=Nie lines=1
+32 681 45 18	text=Selten lines=1
+32 729 73 18	text=Manchmal lines=1
+32 777 22 18	text=Oft lines=1
+32 825 51 18	text=Täglich lines=1
+32 868 338 18	text=3. Erfundene Frage 3? lines=1
+32 903 24 18	text=Nie lines=1
+32 951 45 18	text=Selten lines=1
+32 999 73 18	text=Manchmal lines=1
+32 1047 22 18	text=Oft lines=1
+32 1095 51 18	text=Täglich lines=1
+32 1138 338 14	text=Weltgesundheitsorganisation lines=1
+118 1179 167 20	text=Antworten speichern lines=1
+118 1179 165 20	text=Antworten speichern lines=1
+118 1179 165 20	text=Antworten speichern lines=1
+157 1235 88 20	text=Abbrechen lines=1
+157 1235 87 20	text=Abbrechen lines=1
+157 1235 87 20	text=Abbrechen lines=1
+32 1165 88 20	text=Abbrechen lines=1
+32 1165 87 20	text=Abbrechen lines=1
+32 1165 87 20	text=Abbrechen lines=1
+32 1165 133 20	text=Antworten speichern lines=1
+32 1165 132 16	text=Antworten speichern lines=1
+32 1165 133 42	text=Antworten speichern lines=2
+159 1306 65 18	text=Erweitert lines=1
+70 1370 153 18	text=Bewegung und Sitzen lines=1
+70 1390 133 14	text=Noch nicht beantwortet lines=1
+70 1430 148 18	text=Arbeit und Rhythmus lines=1
+70 1450 133 14	text=Noch nicht beantwortet lines=1
+70 1490 210 18	text=Schlaf, Ernährung und Koffein lines=1
+70 1510 133 14	text=Noch nicht beantwortet lines=1
+70 1550 35 18	text=Ziele lines=1
+70 1570 133 14	text=Noch nicht beantwortet lines=1
+133 74 137 20	text=Lebensumstände lines=1
+# koreanLight
+0 0 402 874	id=life.screen role=other
+32 136 338 44	id=life.section.tobacco role=other
+32 136 338 44	id=life.section.tobacco.header role=button label=흡연과 니코틴, 아직 답하지 않음 value=접힘 actionable=True
+32 196 338 1101	id=life.section.alcohol role=other
+32 196 338 44	id=life.section.alcohol.header role=button label=음주, 아직 답하지 않음 value=펼침 actionable=True
+32 252 338 42	id=life.auditC.intro role=staticText label=WHO AUDIT의 음주 관련 세 문항이에요. 선별검사이며 진단이 아니에요.
+32 306 338 14	id=life.auditC.standardDrink role=staticText label=Ein kleines Bier hat 0,3 Liter.
+32 332 338 18	id=life.auditC.item.0 role=staticText label=1. Erfundene Frage 1? heading=True
+32 354 338 44	id=life.auditC.item.0.option.0 role=button label=Nie actionable=True
+32 402 338 44	id=life.auditC.item.0.option.1 role=button label=Selten actionable=True
+32 450 338 44	id=life.auditC.item.0.option.2 role=button label=Manchmal actionable=True selected=True
+32 498 338 44	id=life.auditC.item.0.option.3 role=button label=Oft actionable=True
+32 546 338 44	id=life.auditC.item.0.option.4 role=button label=Täglich actionable=True
+32 602 338 18	id=life.auditC.item.1 role=staticText label=2. Erfundene Frage 2? heading=True
+32 624 338 44	id=life.auditC.item.1.option.0 role=button label=Nie actionable=True
+32 672 338 44	id=life.auditC.item.1.option.1 role=button label=Selten actionable=True
+32 720 338 44	id=life.auditC.item.1.option.2 role=button label=Manchmal actionable=True
+32 768 338 44	id=life.auditC.item.1.option.3 role=button label=Oft actionable=True
+32 816 338 44	id=life.auditC.item.1.option.4 role=button label=Täglich actionable=True
+32 872 338 18	id=life.auditC.item.2 role=staticText label=3. Erfundene Frage 3? heading=True
+32 894 338 44	id=life.auditC.item.2.option.0 role=button label=Nie actionable=True
+32 942 338 44	id=life.auditC.item.2.option.1 role=button label=Selten actionable=True
+32 990 338 44	id=life.auditC.item.2.option.2 role=button label=Manchmal actionable=True
+32 1038 338 44	id=life.auditC.item.2.option.3 role=button label=Oft actionable=True
+32 1086 338 44	id=life.auditC.item.2.option.4 role=button label=Täglich actionable=True
+32 1142 338 14	id=life.auditC.attribution role=staticText label=Weltgesundheitsorganisation
+32 1169 165 48	id=life.auditC.cancel role=button label=취소 actionable=True
+205 1169 165 48	id=life.auditC.submit role=button label=답변 저장 actionable=True
+32 1241 338 44	id=life.section.alcohol.advanced role=button label=고급 value=접힘 actionable=True
+32 1313 338 44	id=life.section.activity role=other
+32 1313 338 44	id=life.section.activity.header role=button label=활동과 앉아 있는 시간, 아직 답하지 않음 value=접힘 actionable=True
+32 1373 338 44	id=life.section.work role=other
+32 1373 338 44	id=life.section.work.header role=button label=일과 생활 리듬, 아직 답하지 않음 value=접힘 actionable=True
+32 1433 338 44	id=life.section.habits role=other
+32 1433 338 44	id=life.section.habits.header role=button label=수면, 식사, 카페인, 아직 답하지 않음 value=접힘 actionable=True
+32 1493 338 44	id=life.section.goals role=other
+32 1493 338 44	id=life.section.goals.header role=button label=목표, 아직 답하지 않음 value=접힘 actionable=True
+167 71 67 25	role=staticText label=생활 환경 heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+70 137 87 22	text=흡연과 니코틴 lines=1
+70 161 85 18	text=아직 답하지 않음 lines=1
+70 197 28 22	text=음주 lines=1
+70 221 85 18	text=아직 답하지 않음 lines=1
+32 252 338 42	text=WHO AUDIT의 음주 관련 세 문항이에요. 선별검사이며 진단이 아니에요. lines=2
+32 306 338 14	text=Ein kleines Bier hat 0,3 Liter. lines=1
+32 332 338 18	text=1. Erfundene Frage 1? lines=1
+32 367 24 18	text=Nie lines=1
+32 415 45 18	text=Selten lines=1
+32 463 73 18	text=Manchmal lines=1
+32 511 22 18	text=Oft lines=1
+32 559 51 18	text=Täglich lines=1
+32 602 338 18	text=2. Erfundene Frage 2? lines=1
+32 637 24 18	text=Nie lines=1
+32 685 45 18	text=Selten lines=1
+32 733 73 18	text=Manchmal lines=1
+32 781 22 18	text=Oft lines=1
+32 829 51 18	text=Täglich lines=1
+32 872 338 18	text=3. Erfundene Frage 3? lines=1
+32 907 24 18	text=Nie lines=1
+32 955 45 18	text=Selten lines=1
+32 1003 73 18	text=Manchmal lines=1
+32 1051 22 18	text=Oft lines=1
+32 1099 51 18	text=Täglich lines=1
+32 1142 338 14	text=Weltgesundheitsorganisation lines=1
+99 1180 32 25	text=취소 lines=1
+99 1180 31 25	text=취소 lines=1
+99 1180 31 25	text=취소 lines=1
+254 1180 67 25	text=답변 저장 lines=1
+254 1180 66 25	text=답변 저장 lines=1
+254 1180 66 25	text=답변 저장 lines=1
+32 1169 67 25	text=답변 저장 lines=1
+32 1169 66 25	text=답변 저장 lines=1
+32 1169 66 25	text=답변 저장 lines=1
+32 1169 32 25	text=취소 lines=1
+32 1169 31 25	text=취소 lines=1
+32 1169 31 25	text=취소 lines=1
+178 1252 28 22	text=고급 lines=1
+70 1314 136 22	text=활동과 앉아 있는 시간 lines=1
+70 1338 85 18	text=아직 답하지 않음 lines=1
+70 1374 91 22	text=일과 생활 리듬 lines=1
+70 1398 85 18	text=아직 답하지 않음 lines=1
+70 1434 113 22	text=수면, 식사, 카페인 lines=1
+70 1458 85 18	text=아직 답하지 않음 lines=1
+70 1494 28 22	text=목표 lines=1
+70 1518 85 18	text=아직 답하지 않음 lines=1
+167 71 67 25	text=생활 환경 lines=1

@@ -1,0 +1,92 @@
+# englishDark
+16 144 370 38	role=staticText label=Confirm with a current code and your identity to remove two-factor authentication.
+16 198 370 32	role=other label=Code type
+16 198 185 32	role=button label=App code actionable=True selected=True
+201 198 185 32	role=button label=Recovery code actionable=True
+28 258 346 20	role=textField label=App code actionable=True
+16 306 93 14	role=staticText label=6-digit app code
+28 337 346 20	role=textField label=6-digit app code actionable=True
+16 381 370 48	role=button label=Confirm with app code actionable=True
+126 90 151 20	role=staticText label=Turn off two-factor heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Close actionable=True
+16 144 370 38	text=Confirm with a current code and your identity to remove two-factor authentication. lines=2
+79 206 59 15	text=App code lines=1
+248 206 91 15	text=Recovery code lines=1
+16 198 74 20	text=App code lines=1
+28 258 346 20	lines=1
+16 306 93 14	text=6-digit app code lines=1
+28 337 346 20	lines=1
+111 395 179 20	text=Confirm with app code lines=1
+111 395 177 20	text=Confirm with app code lines=1
+111 395 177 20	text=Confirm with app code lines=1
+126 90 151 20	text=Turn off two-factor lines=1
+# germanLargestFont
+16 144 370 140	role=staticText label=Bestätige mit einem aktuellen Code und deiner Identität, um die Zwei-Faktor-Anmeldung zu entfernen.
+16 300 370 32	role=other label=Code-Art
+16 300 185 32	role=button label=App-Code actionable=True selected=True
+201 300 185 32	role=button label=Wiederherstellungscode actionable=True
+28 360 346 35	role=textField label=App-Code actionable=True
+16 423 218 29	role=staticText label=6-stelliger App-Code
+28 468 346 35	role=textField label=6-stelliger App-Code actionable=True
+16 526 370 48	role=button label=Mit App-Code bestätigen actionable=True
+103 90 196 20	role=staticText label=Zwei-Faktor ausschalten heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Schließen actionable=True
+16 144 370 140	text=Bestätige mit einem aktuellen Code und deiner Identität, um die Zwei-Faktor-Anmeldung zu entfernen. lines=4
+78 309 61 15	text=App-Code lines=1
+221 309 145 15	text=Wiederherstellungscode lines=1
+16 300 132 35	text=App-Code lines=1
+28 360 346 35	lines=1
+16 423 218 29	text=6-stelliger App-Code lines=1
+28 468 346 35	lines=1
+35 533 332 35	text=Mit App-Code bestätigen lines=1
+35 537 333 35	text=Mit App-Code bestätigen
+108 537 43 35	text=Mit lines=1
+158 537 137 35	text=App-Code lines=1
+131 572 140 35	text=bestätigen lines=1
+35 537 0 0	text=a a
+35 537 0 0	text=aa
+103 90 196 20	text=Zwei-Faktor ausschalten lines=1
+# germanLight
+16 144 370 58	role=staticText label=Bestätige mit einem aktuellen Code und deiner Identität, um die Zwei-Faktor-Anmeldung zu entfernen.
+16 218 370 32	role=other label=Code-Art
+16 218 185 32	role=button label=App-Code actionable=True selected=True
+201 218 185 32	role=button label=Wiederherstellungscode actionable=True
+28 278 346 20	role=textField label=App-Code actionable=True
+16 326 118 14	role=staticText label=6-stelliger App-Code
+28 357 346 20	role=textField label=6-stelliger App-Code actionable=True
+16 401 370 48	role=button label=Mit App-Code bestätigen actionable=True
+103 90 196 20	role=staticText label=Zwei-Faktor ausschalten heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Schließen actionable=True
+16 144 370 58	text=Bestätige mit einem aktuellen Code und deiner Identität, um die Zwei-Faktor-Anmeldung zu entfernen. lines=3
+77 226 63 15	text=App-Code lines=1
+219 226 149 15	text=Wiederherstellungscode lines=1
+16 218 80 20	text=App-Code lines=1
+28 278 346 20	lines=1
+16 326 118 14	text=6-stelliger App-Code lines=1
+28 357 346 20	lines=1
+101 415 199 20	text=Mit App-Code bestätigen lines=1
+101 415 197 20	text=Mit App-Code bestätigen lines=1
+101 415 197 20	text=Mit App-Code bestätigen lines=1
+103 90 196 20	text=Zwei-Faktor ausschalten lines=1
+# koreanLight
+16 144 369 22	role=staticText label=2단계 인증을 해제하려면 현재 코드와 본인 확인이 필요해요.
+16 182 370 32	role=other label=코드 유형
+16 182 185 32	role=button label=인증 앱 코드 actionable=True selected=True
+201 182 185 32	role=button label=복구 코드 actionable=True
+28 242 346 20	role=textField label=인증 앱 코드 actionable=True
+16 290 96 18	role=staticText label=인증 앱 6자리 코드
+28 324 346 20	role=textField label=인증 앱 6자리 코드 actionable=True
+16 369 370 48	role=button label=인증 앱 코드로 확인 actionable=True
+145 87 113 25	role=staticText label=2단계 인증 끄기 heading=True
+16 78 44 44	id=hl.sheet.close role=button label=닫기 actionable=True
+16 144 369 22	text=2단계 인증을 해제하려면 현재 코드와 본인 확인이 필요해요. lines=1
+76 189 66 19	text=인증 앱 코드 lines=1
+268 189 51 19	text=복구 코드 lines=1
+16 182 87 25	text=인증 앱 코드 lines=1
+28 242 346 20	lines=1
+16 290 96 18	text=인증 앱 6자리 코드 lines=1
+28 324 346 20	lines=1
+132 380 137 25	text=인증 앱 코드로 확인 lines=1
+132 380 135 25	text=인증 앱 코드로 확인 lines=1
+132 380 135 25	text=인증 앱 코드로 확인 lines=1
+145 87 113 25	text=2단계 인증 끄기 lines=1

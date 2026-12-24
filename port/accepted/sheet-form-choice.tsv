@@ -39,9 +39,9 @@
 291 626 67 20	text=10:41 AM lines=1
 32 687 46 18	text=Delete lines=1
 165 90 71 20	text=Formular lines=1
-198 422 182 20	text=mg lines=1
-198 466 182 20	text=µg lines=1
-198 510 182 20	text=ml lines=1
+198 422 25 20	text=mg lines=1
+198 466 20 20	text=µg lines=1
+198 510 19 20	text=ml lines=1
 # germanLargestFont
 16 152 370 30	role=staticText label=Angaben heading=True
 32 228 338 35	id=blocks.form.name role=textField label=Name value=Lisinopril actionable=True
@@ -83,9 +83,9 @@
 248 788 62 35	text=10:41 lines=1
 32 849 102 32	text=Löschen lines=1
 165 90 71 20	text=Formular lines=1
-58 532 182 35	text=mg lines=1
-58 583 182 35	text=µg lines=1
-58 634 182 35	text=ml lines=1
+58 532 40 35	text=mg lines=1
+58 583 32 35	text=µg lines=1
+58 634 30 35	text=ml lines=1
 # germanLight
 16 152 370 15	role=staticText label=Angaben heading=True
 32 203 338 20	id=blocks.form.name role=textField label=Name value=Lisinopril actionable=True
@@ -127,9 +127,9 @@
 320 626 38 20	text=10:41 lines=1
 32 687 60 18	text=Löschen lines=1
 165 90 71 20	text=Formular lines=1
-198 422 182 20	text=mg lines=1
-198 466 182 20	text=µg lines=1
-198 510 182 20	text=ml lines=1
+198 422 25 20	text=mg lines=1
+198 466 20 20	text=µg lines=1
+198 510 19 20	text=ml lines=1
 # koreanLight
 16 152 370 15	role=staticText label=Angaben heading=True
 32 203 338 20	id=blocks.form.name role=textField label=Name value=Lisinopril actionable=True
@@ -171,6 +171,6 @@
 284 624 74 25	text=오전 10:41 lines=1
 32 685 28 22	text=삭제 lines=1
 165 90 71 20	text=Formular lines=1
-198 422 182 20	text=mg lines=1
-198 466 182 20	text=µg lines=1
-198 510 182 20	text=ml lines=1
+198 422 25 20	text=mg lines=1
+198 466 20 20	text=µg lines=1
+198 510 19 20	text=ml lines=1

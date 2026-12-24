@@ -1,6 +1,6 @@
 # englishDark
 16 78 44 44	id=onboarding.backButton role=button label=Back actionable=True
-20 130 362 4	id=onboarding.progress role=other label=Server address value=Step 2 of 3
+20 130 362 4	id=onboarding.progress role=other label=Server address value=Step 2 of 7
 20 158 149 33	role=staticText label=Your server
 20 199 362 42	role=staticText label=Enter the address of your self-hosted HealthLog instance.
 32 274 46 14	role=staticText label=Address
@@ -16,12 +16,12 @@
 32 348 338 30	text=https:// is added automatically. Self-signed certificates are currently not supported. lines=2
 155 420 73 18	text=Advanced lines=1
 143 515 84 24	text=Continue lines=1
-143 515 0 0	text=Continue
-143 515 0 0	text=Continue
-143 515 0 0	text=Continue
+143 515 84 24	text=Continue lines=1
+143 515 84 24	text=Continue lines=1
+143 515 84 24	text=Continue lines=1
 # germanLargestFont
 16 78 64 44	id=onboarding.backButton role=button label=Zurück actionable=True
-20 130 362 4	id=onboarding.progress role=other label=Server-Adresse value=Schritt 2 von 3
+20 130 362 4	id=onboarding.progress role=other label=Server-Adresse value=Schritt 2 von 7
 20 158 201 45	role=staticText label=Dein Server
 20 211 362 110	role=staticText label=Gib die Adresse deiner selbstgehosteten HealthLog-Instanz ein.
 32 353 84 29	role=staticText label=Adresse
@@ -37,14 +37,14 @@
 32 456 338 93	text=https:// wird automatisch ergänzt. Self-Signed-Zertifikate aktuell nicht unterstützt. lines=3
 129 583 112 32	text=Erweitert lines=1
 127 676 100 41	text=Weiter lines=1
-127 676 0 0	text=Weiter
-127 676 0 0	text=Weiter
+127 676 100 41	text=Weiter lines=1
+127 676 100 41	text=Weiter
 127 676 0 0	text=a a
 127 676 0 0	text=aa
-127 676 0 0	text=Weiter
+127 676 100 41	text=Weiter lines=1
 # germanLight
 16 78 44 44	id=onboarding.backButton role=button label=Zurück actionable=True
-20 130 362 4	id=onboarding.progress role=other label=Server-Adresse value=Schritt 2 von 3
+20 130 362 4	id=onboarding.progress role=other label=Server-Adresse value=Schritt 2 von 7
 20 158 151 33	role=staticText label=Dein Server
 20 199 362 42	role=staticText label=Gib die Adresse deiner selbstgehosteten HealthLog-Instanz ein.
 32 274 46 14	role=staticText label=Adresse
@@ -60,12 +60,12 @@
 32 348 338 30	text=https:// wird automatisch ergänzt. Self-Signed-Zertifikate aktuell nicht unterstützt. lines=2
 159 420 65 18	text=Erweitert lines=1
 155 515 60 24	text=Weiter lines=1
-155 515 0 0	text=Weiter
-155 515 0 0	text=Weiter
-155 515 0 0	text=Weiter
+155 515 60 24	text=Weiter lines=1
+155 515 60 24	text=Weiter lines=1
+155 515 60 24	text=Weiter lines=1
 # koreanLight
 16 78 44 44	id=onboarding.backButton role=button label=뒤로 actionable=True
-20 130 362 4	id=onboarding.progress role=other label=서버 주소 value=3단계 중 2단계
+20 130 362 4	id=onboarding.progress role=other label=서버 주소 value=7단계 중 2단계
 20 158 85 41	role=staticText label=내 서버
 20 207 362 47	role=staticText label=직접 호스팅하는 HealthLog 인스턴스의 주소를 입력하세요.
 32 286 23 18	role=staticText label=주소
@@ -81,6 +81,6 @@
 32 369 338 34	text=https://는 자동으로 붙어요. 자체 서명 인증서는 현재 지원하지 않아요. lines=2
 178 442 28 22	text=고급 lines=1
 167 537 37 30	text=계속 lines=1
-167 537 0 0	text=계속
-167 537 0 0	text=계속
-167 537 0 0	text=계속
+167 537 37 30	text=계속 lines=1
+167 537 37 30	text=계속 lines=1
+167 537 37 30	text=계속 lines=1

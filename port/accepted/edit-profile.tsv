@@ -1,6 +1,6 @@
 # englishDark
 16 152 370 15	role=staticText label=Photo heading=True
-108 197 262 44	id=editProfile.avatarPicker role=button label=Add photo actionable=True
+108 210 74 18	id=editProfile.avatarPicker role=button label=Add photo actionable=True
 32 271 338 33	role=staticText label=Your photo is stored on your own HealthLog server and never shared with a third party.
 16 329 370 15	role=staticText label=Identity heading=True
 32 373 95 18	role=staticText label=Display name
@@ -45,8 +45,7 @@
 32 1412 338 44	id=editProfile.dateFormatPicker role=other
 32 1425 83 18	role=staticText label=Date format
 276 1424 94 20	role=button label=Date format value=Automatic actionable=True
-32 1488 338 44	id=editProfile.timeZoneRow role=button actionable=True
-32 1488 338 44	role=staticText label=Time zone, Berlin
+32 1488 338 44	id=editProfile.timeZoneRow role=button label=Time zone, Berlin actionable=True
 32 1548 338 33	role=staticText label=Reminders, day boundaries and reports follow this time zone.
 158 90 86 20	role=staticText label=Edit profile heading=True
 16 78 44 44	id=hl.sheet.close role=button label=Close actionable=True
@@ -77,7 +76,7 @@
 16 1033 370 15	text=Units lines=1
 97 1079 40 15	text=Metric lines=1
 261 1079 49 15	text=Imperial lines=1
-32 1071 0 0	text=Metric
+32 1071 49 20	text=Metric lines=1
 32 1138 50 18	text=Weight lines=1
 335 1137 19 20	text=kg lines=1
 32 1198 106 18	text=Blood pressure lines=1
@@ -91,13 +90,13 @@
 276 1424 77 20	text=Automatic lines=1
 32 1501 73 18	text=Time zone lines=1
 305 1501 42 18	text=Berlin lines=1
-32 1501 0 0	text=Time zone
-32 1501 0 0	text=Berlin
+32 1501 73 18	text=Time zone lines=1
+32 1501 42 18	text=Berlin lines=1
 32 1548 338 33	text=Reminders, day boundaries and reports follow this time zone. lines=2
 158 90 86 20	text=Edit profile lines=1
 # germanLargestFont
 16 152 370 30	role=staticText label=Foto heading=True
-108 212 262 44	id=editProfile.avatarPicker role=button label=Foto hinzufügen actionable=True
+108 218 199 32	id=editProfile.avatarPicker role=button label=Foto hinzufügen actionable=True
 32 286 338 134	role=staticText label=Dein Foto wird auf deinem eigenen HealthLog-Server gespeichert und niemals an Dritte weitergegeben.
 16 443 370 30	role=staticText label=Identität heading=True
 32 489 164 32	role=staticText label=Anzeigename
@@ -144,8 +143,7 @@
 32 2098 338 69	id=editProfile.dateFormatPicker role=other
 32 2098 172 32	role=staticText label=Datumsformat
 32 2134 184 32	role=button label=Datumsformat value=Automatisch actionable=True
-32 2198 338 69	id=editProfile.timeZoneRow role=button actionable=True
-32 2198 338 69	role=staticText label=Zeitzone, Berlin
+32 2198 338 69	id=editProfile.timeZoneRow role=button label=Zeitzone, Berlin actionable=True
 32 2283 338 99	role=staticText label=Erinnerungen, Tagesgrenzen und Berichte folgen dieser Zeitzone.
 135 90 132 20	role=staticText label=Profil bearbeiten heading=True
 16 78 44 44	id=hl.sheet.close role=button label=Schließen actionable=True
@@ -178,7 +176,7 @@
 16 1592 370 30	text=Einheiten lines=1
 90 1652 53 15	text=Metrisch lines=1
 262 1652 47 15	text=Imperial lines=1
-32 1643 0 0	text=Metrisch
+32 1643 108 35	text=Metrisch lines=1
 32 1697 99 32	text=Gewicht lines=1
 32 1734 30 32	text=kg lines=1
 32 1782 116 32	text=Blutdruck lines=1
@@ -196,7 +194,7 @@
 135 90 132 20	text=Profil bearbeiten lines=1
 # germanLight
 16 152 370 15	role=staticText label=Foto heading=True
-108 197 262 44	id=editProfile.avatarPicker role=button label=Foto hinzufügen actionable=True
+108 210 117 18	id=editProfile.avatarPicker role=button label=Foto hinzufügen actionable=True
 32 271 338 33	role=staticText label=Dein Foto wird auf deinem eigenen HealthLog-Server gespeichert und niemals an Dritte weitergegeben.
 16 329 370 15	role=staticText label=Identität heading=True
 32 373 97 18	role=staticText label=Anzeigename
@@ -243,8 +241,7 @@
 32 1454 338 44	id=editProfile.dateFormatPicker role=other
 32 1467 100 18	role=staticText label=Datumsformat
 258 1466 112 20	role=button label=Datumsformat value=Automatisch actionable=True
-32 1530 338 44	id=editProfile.timeZoneRow role=button actionable=True
-32 1530 338 44	role=staticText label=Zeitzone, Berlin
+32 1530 338 44	id=editProfile.timeZoneRow role=button label=Zeitzone, Berlin actionable=True
 32 1590 338 33	role=staticText label=Erinnerungen, Tagesgrenzen und Berichte folgen dieser Zeitzone.
 135 90 132 20	role=staticText label=Profil bearbeiten heading=True
 16 78 44 44	id=hl.sheet.close role=button label=Schließen actionable=True
@@ -277,7 +274,7 @@
 16 1075 370 15	text=Einheiten lines=1
 89 1121 55 15	text=Metrisch lines=1
 261 1121 49 15	text=Imperial lines=1
-32 1113 0 0	text=Metrisch
+32 1113 67 20	text=Metrisch lines=1
 32 1180 58 18	text=Gewicht lines=1
 335 1179 19 20	text=kg lines=1
 32 1240 68 18	text=Blutdruck lines=1
@@ -291,13 +288,13 @@
 258 1466 95 20	text=Automatisch lines=1
 32 1543 61 18	text=Zeitzone lines=1
 305 1543 42 18	text=Berlin lines=1
-32 1543 0 0	text=Zeitzone
-32 1543 0 0	text=Berlin
+32 1543 61 18	text=Zeitzone lines=1
+32 1543 42 18	text=Berlin lines=1
 32 1590 338 33	text=Erinnerungen, Tagesgrenzen und Berichte folgen dieser Zeitzone. lines=2
 135 90 132 20	text=Profil bearbeiten lines=1
 # koreanLight
 16 152 370 19	role=staticText label=사진 heading=True
-108 201 262 44	id=editProfile.avatarPicker role=button label=사진 추가 actionable=True
+108 212 59 22	id=editProfile.avatarPicker role=button label=사진 추가 actionable=True
 32 275 338 37	role=staticText label=사진은 내 HealthLog 서버에 저장되며 제3자와 절대 공유되지 않아요.
 16 336 370 19	role=staticText label=신원 정보 heading=True
 32 381 59 22	role=staticText label=표시 이름
@@ -342,10 +339,9 @@
 32 1407 338 44	id=editProfile.dateFormatPicker role=other
 32 1418 59 22	role=staticText label=날짜 형식
 322 1417 48 25	role=button label=날짜 형식 value=자동 actionable=True
-32 1483 338 44	id=editProfile.timeZoneRow role=button actionable=True
-32 1483 338 44	role=staticText label=시간대, Berlin
+32 1483 338 44	id=editProfile.timeZoneRow role=button label=시간대, Berlin actionable=True
 32 1543 284 19	role=staticText label=알림, 하루의 경계와 보고서는 이 시간대를 따릅니다.
-160 88 83 25	role=staticText label=프로필 편집 heading=True
+160 87 83 25	role=staticText label=프로필 편집 heading=True
 16 78 44 44	id=hl.sheet.close role=button label=닫기 actionable=True
 16 152 370 19	text=사진 lines=1
 47 207 35 32	text=RE lines=1
@@ -374,7 +370,7 @@
 16 1022 370 19	text=단위 lines=1
 99 1069 36 19	text=미터법 lines=1
 250 1069 71 19	text=야드파운드법 lines=1
-32 1062 0 0	text=미터법
+32 1062 47 25	text=미터법 lines=1
 32 1127 28 22	text=체중 lines=1
 335 1128 19 20	text=kg lines=1
 32 1187 28 22	text=혈압 lines=1
@@ -388,7 +384,7 @@
 322 1417 32 25	text=자동 lines=1
 32 1494 42 22	text=시간대 lines=1
 305 1496 42 18	text=Berlin lines=1
-32 1494 0 0	text=시간대
-32 1494 0 0	text=Berlin
+32 1494 42 22	text=시간대 lines=1
+32 1494 42 18	text=Berlin lines=1
 32 1543 284 19	text=알림, 하루의 경계와 보고서는 이 시간대를 따릅니다. lines=1
-160 88 83 25	text=프로필 편집 lines=1
+160 87 83 25	text=프로필 편집 lines=1

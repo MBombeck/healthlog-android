@@ -1,0 +1,76 @@
+# englishDark
+0 0 402 874	id=vaccinations.screen role=other
+16 136 370 15	role=staticText label=2026 heading=True
+32 167 338 44	id=vaccinations.list.row role=button label=Tetanus, Sep 14, 2026, Dose 2 of 3 actionable=True actions=['Delete', 'Edit vaccination']
+32 227 338 44	id=vaccinations.list.row role=button label=Reiseimpfung, Jan 20, 2026 actionable=True actions=['Delete', 'Edit vaccination']
+16 303 370 15	role=staticText label=2025 heading=True
+32 335 338 44	id=vaccinations.list.row role=button label=Influenza (flu), Oct 2, 2025, Booster actionable=True actions=['Delete', 'Edit vaccination']
+150 74 103 20	role=staticText label=Vaccinations heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+342 62 44 44	id=vaccinations.toolbar.add role=button label=Log a vaccination actionable=True
+16 136 370 15	text=2026 lines=1
+70 172 56 18	text=Tetanus lines=1
+70 192 146 14	text=Sep 14, 2026, Dose 2 of 3 lines=1
+70 232 97 18	text=Reiseimpfung lines=1
+70 252 75 14	text=Jan 20, 2026 lines=1
+16 303 370 15	text=2025 lines=1
+70 340 98 18	text=Influenza (flu) lines=1
+70 360 117 14	text=Oct 2, 2025, Booster lines=1
+150 74 103 20	text=Vaccinations lines=1
+# germanLargestFont
+0 0 402 874	id=vaccinations.screen role=other
+16 136 370 30	role=staticText label=2026 heading=True
+32 182 338 103	id=vaccinations.list.row role=button label=Tetanus (Wundstarrkrampf), 14. Sept. 2026, Dosis 2 von 3 actionable=True actions=['Löschen', 'Impfung bearbeiten']
+32 301 338 103	id=vaccinations.list.row role=button label=Reiseimpfung, 20. Jan. 2026 actionable=True actions=['Löschen', 'Impfung bearbeiten']
+16 436 370 30	role=staticText label=2025 heading=True
+32 482 338 103	id=vaccinations.list.row role=button label=Grippe (Influenza), 2. Okt. 2025, Auffrischung actionable=True actions=['Löschen', 'Impfung bearbeiten']
+158 74 86 20	role=staticText label=Impfungen heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+342 62 44 44	id=vaccinations.toolbar.add role=button label=Impfung erfassen actionable=True
+16 136 370 30	text=2026 lines=1
+32 222 329 32	text=Tetanus (Wundstarrkrampf) lines=1
+32 256 299 29	text=14. Sept. 2026, Dosis 2 von 3 lines=1
+32 341 164 32	text=Reiseimpfung lines=1
+32 376 143 29	text=20. Jan. 2026 lines=1
+16 436 370 30	text=2025 lines=1
+32 522 213 32	text=Grippe (Influenza) lines=1
+32 557 270 29	text=2. Okt. 2025, Auffrischung lines=1
+158 74 86 20	text=Impfungen lines=1
+# germanLight
+0 0 402 874	id=vaccinations.screen role=other
+16 136 370 15	role=staticText label=2026 heading=True
+32 167 338 44	id=vaccinations.list.row role=button label=Tetanus (Wundstarrkrampf), 14. Sept. 2026, Dosis 2 von 3 actionable=True actions=['Löschen', 'Impfung bearbeiten']
+32 227 338 44	id=vaccinations.list.row role=button label=Reiseimpfung, 20. Jan. 2026 actionable=True actions=['Löschen', 'Impfung bearbeiten']
+16 303 370 15	role=staticText label=2025 heading=True
+32 335 338 44	id=vaccinations.list.row role=button label=Grippe (Influenza), 2. Okt. 2025, Auffrischung actionable=True actions=['Löschen', 'Impfung bearbeiten']
+158 74 86 20	role=staticText label=Impfungen heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+342 62 44 44	id=vaccinations.toolbar.add role=button label=Impfung erfassen actionable=True
+16 136 370 15	text=2026 lines=1
+70 172 195 18	text=Tetanus (Wundstarrkrampf) lines=1
+70 192 165 14	text=14. Sept. 2026, Dosis 2 von 3 lines=1
+70 232 97 18	text=Reiseimpfung lines=1
+70 252 79 14	text=20. Jan. 2026 lines=1
+16 303 370 15	text=2025 lines=1
+70 340 128 18	text=Grippe (Influenza) lines=1
+70 360 149 14	text=2. Okt. 2025, Auffrischung lines=1
+158 74 86 20	text=Impfungen lines=1
+# koreanLight
+0 0 402 874	id=vaccinations.screen role=other
+16 136 370 15	role=staticText label=2026 heading=True
+32 167 338 44	id=vaccinations.list.row role=button label=파상풍, 2026년 9월 14일, 3회 중 2회차 actionable=True actions=['삭제', '예방접종 기록 편집']
+32 227 338 44	id=vaccinations.list.row role=button label=Reiseimpfung, 2026년 1월 20일 actionable=True actions=['삭제', '예방접종 기록 편집']
+16 303 370 15	role=staticText label=2025 heading=True
+32 335 338 44	id=vaccinations.list.row role=button label=인플루엔자(독감), 2025년 10월 2일, 추가 접종 actionable=True actions=['삭제', '예방접종 기록 편집']
+169 71 63 25	role=staticText label=예방접종 heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+342 62 44 44	id=vaccinations.toolbar.add role=button label=예방접종 기록 추가 actionable=True
+16 136 370 15	text=2026 lines=1
+70 168 42 22	text=파상풍 lines=1
+70 192 163 18	text=2026년 9월 14일, 3회 중 2회차 lines=1
+70 230 97 18	text=Reiseimpfung lines=1
+70 250 90 18	text=2026년 1월 20일 lines=1
+16 303 370 15	text=2025 lines=1
+70 336 107 22	text=인플루엔자(독감) lines=1
+70 360 144 18	text=2025년 10월 2일, 추가 접종 lines=1
+169 71 63 25	text=예방접종 lines=1

@@ -1,0 +1,398 @@
+# englishDark
+16 152 370 15	role=staticText label=Photo heading=True
+108 210 74 18	id=editProfile.avatarPicker role=button label=Add photo actionable=True
+32 271 338 33	role=staticText label=Your photo is stored on your own HealthLog server and never shared with a third party.
+16 329 370 15	role=staticText label=Identity heading=True
+32 373 95 18	role=staticText label=Display name
+135 372 235 20	id=editProfile.displayName role=textField label=Display name value=Robin Example actionable=True
+16 436 370 15	role=staticText label=Body data heading=True
+32 475 338 28	id=editProfile.hasDateOfBirth role=switch label=Set date of birth value=1 actionable=True
+32 532 338 34	id=editProfile.dateOfBirth role=other
+32 540 88 18	role=staticText label=Date of birth
+248 532 122 34	role=button label=May 17, 1984 actionable=True
+32 587 338 44	id=editProfile.gender role=other
+32 600 52 18	role=staticText label=Gender
+310 599 60 20	role=button label=Gender value=Other actionable=True
+32 660 83 18	role=staticText label=Height (cm)
+123 659 247 20	id=editProfile.heightCm role=textField label=Height (cm) value=900 actionable=True
+32 707 338 33	role=staticText label=Used for age-based reference ranges, such as pulse zones.
+32 745 212 15	role=other label=Error: Value between 50 and 300 cm.
+16 784 370 15	role=staticText label=Patient identity heading=True
+32 828 68 18	role=staticText label=Full name
+108 827 262 20	id=editProfile.fullName role=textField label=Full name value=Robin Example actionable=True
+32 888 99 18	role=staticText label=Health insurer
+139 887 231 20	id=editProfile.insurerName role=textField label=Health insurer value=Example Health actionable=True
+32 948 128 18	role=staticText label=Insurance number
+168 947 202 20	id=editProfile.insuranceNumber role=textField label=Insurance number value=A123456780 actionable=True
+32 995 338 33	role=staticText label=Printed on the doctor report and included in the FHIR data.
+16 1053 370 15	role=staticText label=Units heading=True
+32 1090 338 32	id=settings.units.systemPicker role=other
+32 1090 338 32	role=other label=Unit system
+32 1090 169 32	role=button label=Metric actionable=True selected=True
+201 1090 169 32	role=button label=Imperial actionable=True
+32 1144 338 44	id=settings.units.weightPicker role=other
+32 1157 50 18	role=staticText label=Weight
+335 1156 35 20	role=button label=Weight value=kg actionable=True
+32 1204 338 44	id=settings.units.bloodPressurePicker role=other
+32 1217 106 18	role=staticText label=Blood pressure
+303 1216 67 20	role=button label=Blood pressure value=mmHg actionable=True
+32 1264 338 44	id=settings.units.glucosePicker role=other
+32 1277 100 18	role=staticText label=Blood glucose
+304 1276 66 20	role=button label=Blood glucose value=mg/dL actionable=True
+16 1340 370 15	role=staticText label=Date and time heading=True
+32 1371 338 44	id=editProfile.timeFormatPicker role=other
+32 1384 86 18	role=staticText label=Time format
+276 1383 94 20	role=button label=Time format value=Automatic actionable=True
+32 1431 338 44	id=editProfile.dateFormatPicker role=other
+32 1444 83 18	role=staticText label=Date format
+276 1443 94 20	role=button label=Date format value=Automatic actionable=True
+32 1507 338 44	id=editProfile.timeZoneRow role=button label=Time zone, Berlin actionable=True
+32 1567 338 33	role=staticText label=Reminders, day boundaries and reports follow this time zone.
+158 90 86 20	role=staticText label=Edit profile heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Close actionable=True
+16 152 370 15	text=Photo lines=1
+47 203 35 32	text=RE lines=1
+108 210 74 18	text=Add photo lines=1
+32 271 338 33	text=Your photo is stored on your own HealthLog server and never shared with a third party. lines=2
+16 329 370 15	text=Identity lines=1
+32 373 95 18	text=Display name lines=1
+135 372 235 20	text=Robin Example lines=1
+16 436 370 15	text=Body data lines=1
+32 480 114 18	text=Set date of birth lines=1
+32 540 88 18	text=Date of birth lines=1
+260 539 98 20	text=May 17, 1984 lines=1
+32 600 52 18	text=Gender lines=1
+310 599 43 20	text=Other lines=1
+32 660 83 18	text=Height (cm) lines=1
+123 659 247 20	text=900 lines=1
+32 707 338 33	text=Used for age-based reference ranges, such as pulse zones. lines=2
+56 745 188 15	text=Value between 50 and 300 cm. lines=1
+16 784 370 15	text=Patient identity lines=1
+32 828 68 18	text=Full name lines=1
+108 827 262 20	text=Robin Example lines=1
+32 888 99 18	text=Health insurer lines=1
+139 887 231 20	text=Example Health lines=1
+32 948 128 18	text=Insurance number lines=1
+168 947 202 20	text=A123456780 lines=1
+32 995 338 33	text=Printed on the doctor report and included in the FHIR data. lines=2
+16 1053 370 15	text=Units lines=1
+97 1098 40 15	text=Metric lines=1
+261 1098 49 15	text=Imperial lines=1
+32 1090 49 20	text=Metric lines=1
+32 1157 50 18	text=Weight lines=1
+335 1156 19 20	text=kg lines=1
+32 1217 106 18	text=Blood pressure lines=1
+303 1216 51 20	text=mmHg lines=1
+32 1277 100 18	text=Blood glucose lines=1
+304 1276 49 20	text=mg/dL lines=1
+16 1340 370 15	text=Date and time lines=1
+32 1384 86 18	text=Time format lines=1
+276 1383 77 20	text=Automatic lines=1
+32 1444 83 18	text=Date format lines=1
+276 1443 77 20	text=Automatic lines=1
+32 1520 73 18	text=Time zone lines=1
+305 1520 42 18	text=Berlin lines=1
+32 1520 73 18	text=Time zone lines=1
+32 1520 42 18	text=Berlin lines=1
+32 1567 338 33	text=Reminders, day boundaries and reports follow this time zone. lines=2
+158 90 86 20	text=Edit profile lines=1
+# germanLargestFont
+16 53 370 30	role=staticText label=Foto heading=True
+108 119 199 32	id=editProfile.avatarPicker role=button label=Foto hinzufügen actionable=True
+32 187 338 134	role=staticText label=Dein Foto wird auf deinem eigenen HealthLog-Server gespeichert und niemals an Dritte weitergegeben.
+16 345 370 30	role=staticText label=Identität heading=True
+32 390 164 32	role=staticText label=Anzeigename
+32 427 338 35	id=editProfile.displayName role=textField label=Anzeigename value=Robin Example actionable=True
+16 493 370 30	role=staticText label=Körperdaten heading=True
+32 539 338 68	id=editProfile.hasDateOfBirth role=switch label=Geburtsdatum angeben value=1 actionable=True
+32 623 338 79	id=editProfile.dateOfBirth role=other
+32 623 173 32	role=staticText label=Geburtsdatum
+32 660 173 43	role=button label=17. Mai 1984 actionable=True
+32 718 338 69	id=editProfile.gender role=other
+32 718 136 32	role=staticText label=Geschlecht
+32 755 106 32	role=button label=Geschlecht value=Divers actionable=True
+32 803 135 32	role=staticText label=Größe (cm)
+32 839 338 35	id=editProfile.heightCm role=textField label=Größe (cm) value=900 actionable=True
+32 890 338 99	role=staticText label=Wird für altersbezogene Referenzbereiche genutzt, etwa für Puls-Zonen.
+32 993 338 64	role=other label=Fehler: Wert zwischen 50 und 300 cm.
+16 1081 370 30	role=staticText label=Versicherung heading=True
+32 1127 145 32	role=staticText label=Voller Name
+32 1163 338 35	id=editProfile.fullName role=textField label=Voller Name value=Robin Example actionable=True
+32 1214 168 32	role=staticText label=Krankenkasse
+32 1250 338 35	id=editProfile.insurerName role=textField label=Krankenkasse value=Example Health actionable=True
+32 1301 271 32	role=staticText label=Versicherungsnummer
+32 1335 159 35	id=editProfile.insuranceNumber role=textField label=Versicherungsnummer value=A123456780 actionable=True
+32 1386 137 32	role=staticText label=IK-Nummer
+32 1422 338 35	id=editProfile.insurerIkNumber role=textField label=IK-Nummer value=101575519 actionable=True
+32 1473 338 64	role=staticText label=Steht auf dem Arztbericht und in den FHIR-Daten.
+16 1561 370 30	role=staticText label=Einheiten heading=True
+32 1613 338 32	id=settings.units.systemPicker role=other
+32 1613 338 32	role=other label=Einheitensystem
+32 1613 169 32	role=button label=Metrisch actionable=True selected=True
+201 1613 169 32	role=button label=Imperial actionable=True
+32 1667 338 69	id=settings.units.weightPicker role=other
+32 1667 99 32	role=staticText label=Gewicht
+32 1703 58 32	role=button label=Gewicht value=kg actionable=True
+32 1752 338 69	id=settings.units.bloodPressurePicker role=other
+32 1752 116 32	role=staticText label=Blutdruck
+32 1788 110 32	role=button label=Blutdruck value=mmHg actionable=True
+32 1836 338 69	id=settings.units.glucosePicker role=other
+32 1836 128 32	role=staticText label=Blutzucker
+32 1873 107 32	role=button label=Blutzucker value=mg/dL actionable=True
+16 1937 370 30	role=staticText label=Datum und Uhrzeit heading=True
+32 1983 338 69	id=editProfile.timeFormatPicker role=other
+32 1983 125 32	role=staticText label=Zeitformat
+32 2019 184 32	role=button label=Zeitformat value=Automatisch actionable=True
+32 2067 338 69	id=editProfile.dateFormatPicker role=other
+32 2067 172 32	role=staticText label=Datumsformat
+32 2104 184 32	role=button label=Datumsformat value=Automatisch actionable=True
+32 2168 338 69	id=editProfile.timeZoneRow role=button label=Zeitzone, Berlin actionable=True
+32 2253 338 99	role=staticText label=Erinnerungen, Tagesgrenzen und Berichte folgen dieser Zeitzone.
+135 90 132 20	role=staticText label=Profil bearbeiten heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Schließen actionable=True
+16 53 370 30	text=Foto lines=1
+47 119 35 32	text=RE lines=1
+108 119 199 32	text=Foto hinzufügen lines=1
+32 187 338 134	text=Dein Foto wird auf deinem eigenen HealthLog-Server gespeichert und niemals an Dritte weitergegeben. lines=4
+16 345 370 30	text=Identität lines=1
+32 390 164 32	text=Anzeigename lines=1
+32 427 338 35	text=Robin Example lines=1
+16 493 370 30	text=Körperdaten lines=1
+32 539 269 68	text=Geburtsdatum angeben lines=2
+32 623 173 32	text=Geburtsdatum lines=1
+44 664 149 35	text=17. Mai 1984 lines=1
+32 718 136 32	text=Geschlecht lines=1
+32 755 78 32	text=Divers lines=1
+32 803 135 32	text=Größe (cm) lines=1
+32 839 338 35	text=900 lines=1
+32 890 338 99	text=Wird für altersbezogene Referenzbereiche genutzt, etwa für Puls-Zonen. lines=3
+71 993 299 64	text=Wert zwischen 50 und 300 cm. lines=2
+16 1081 370 30	text=Versicherung lines=1
+32 1127 145 32	text=Voller Name lines=1
+32 1163 338 35	text=Robin Example lines=1
+32 1214 168 32	text=Krankenkasse lines=1
+32 1250 338 35	text=Example Health lines=1
+32 1301 271 32	text=Versicherungsnummer lines=1
+32 1335 159 35	text=A123456780 lines=1
+32 1386 137 32	text=IK-Nummer lines=1
+32 1422 338 35	text=101575519 lines=1
+32 1473 338 64	text=Steht auf dem Arztbericht und in den FHIR-Daten. lines=2
+16 1561 370 30	text=Einheiten lines=1
+90 1622 53 15	text=Metrisch lines=1
+262 1622 47 15	text=Imperial lines=1
+32 1613 108 35	text=Metrisch lines=1
+32 1667 99 32	text=Gewicht lines=1
+32 1703 30 32	text=kg lines=1
+32 1752 116 32	text=Blutdruck lines=1
+32 1788 82 32	text=mmHg lines=1
+32 1836 128 32	text=Blutzucker lines=1
+32 1873 79 32	text=mg/dL lines=1
+16 1937 370 30	text=Datum und Uhrzeit lines=1
+32 1983 125 32	text=Zeitformat lines=1
+32 2019 156 32	text=Automatisch lines=1
+32 2067 172 32	text=Datumsformat lines=1
+32 2104 156 32	text=Automatisch lines=1
+32 2168 104 32	text=Zeitzone lines=1
+32 2204 71 32	text=Berlin lines=1
+32 2253 338 99	text=Erinnerungen, Tagesgrenzen und Berichte folgen dieser Zeitzone. lines=3
+135 90 132 20	text=Profil bearbeiten lines=1
+# germanLight
+16 152 370 15	role=staticText label=Foto heading=True
+108 210 117 18	id=editProfile.avatarPicker role=button label=Foto hinzufügen actionable=True
+32 271 338 33	role=staticText label=Dein Foto wird auf deinem eigenen HealthLog-Server gespeichert und niemals an Dritte weitergegeben.
+16 329 370 15	role=staticText label=Identität heading=True
+32 373 97 18	role=staticText label=Anzeigename
+137 372 233 20	id=editProfile.displayName role=textField label=Anzeigename value=Robin Example actionable=True
+16 436 370 15	role=staticText label=Körperdaten heading=True
+32 475 338 28	id=editProfile.hasDateOfBirth role=switch label=Geburtsdatum angeben value=1 actionable=True
+32 532 338 34	id=editProfile.dateOfBirth role=other
+32 540 101 18	role=staticText label=Geburtsdatum
+254 532 116 34	role=button label=17. Mai 1984 actionable=True
+32 587 338 44	id=editProfile.gender role=other
+32 600 80 18	role=staticText label=Geschlecht
+305 599 65 20	role=button label=Geschlecht value=Divers actionable=True
+32 660 80 18	role=staticText label=Größe (cm)
+120 659 250 20	id=editProfile.heightCm role=textField label=Größe (cm) value=900 actionable=True
+32 707 338 33	role=staticText label=Wird für altersbezogene Referenzbereiche genutzt, etwa für Puls-Zonen.
+32 745 213 15	role=other label=Fehler: Wert zwischen 50 und 300 cm.
+16 784 370 15	role=staticText label=Versicherung heading=True
+32 828 86 18	role=staticText label=Voller Name
+126 827 244 20	id=editProfile.fullName role=textField label=Voller Name value=Robin Example actionable=True
+32 888 99 18	role=staticText label=Krankenkasse
+139 887 231 20	id=editProfile.insurerName role=textField label=Krankenkasse value=Example Health actionable=True
+32 948 160 18	role=staticText label=Versicherungsnummer
+200 947 170 20	id=editProfile.insuranceNumber role=textField label=Versicherungsnummer value=A123456780 actionable=True
+32 1008 80 18	role=staticText label=IK-Nummer
+120 1007 250 20	id=editProfile.insurerIkNumber role=textField label=IK-Nummer value=101575519 actionable=True
+32 1055 299 15	role=staticText label=Steht auf dem Arztbericht und in den FHIR-Daten.
+16 1095 370 15	role=staticText label=Einheiten heading=True
+32 1132 338 32	id=settings.units.systemPicker role=other
+32 1132 338 32	role=other label=Einheitensystem
+32 1132 169 32	role=button label=Metrisch actionable=True selected=True
+201 1132 169 32	role=button label=Imperial actionable=True
+32 1186 338 44	id=settings.units.weightPicker role=other
+32 1199 58 18	role=staticText label=Gewicht
+335 1198 35 20	role=button label=Gewicht value=kg actionable=True
+32 1246 338 44	id=settings.units.bloodPressurePicker role=other
+32 1259 68 18	role=staticText label=Blutdruck
+303 1258 67 20	role=button label=Blutdruck value=mmHg actionable=True
+32 1306 338 44	id=settings.units.glucosePicker role=other
+32 1319 75 18	role=staticText label=Blutzucker
+304 1318 66 20	role=button label=Blutzucker value=mg/dL actionable=True
+16 1382 370 15	role=staticText label=Datum und Uhrzeit heading=True
+32 1413 338 44	id=editProfile.timeFormatPicker role=other
+32 1426 73 18	role=staticText label=Zeitformat
+258 1425 112 20	role=button label=Zeitformat value=Automatisch actionable=True
+32 1473 338 44	id=editProfile.dateFormatPicker role=other
+32 1486 100 18	role=staticText label=Datumsformat
+258 1485 112 20	role=button label=Datumsformat value=Automatisch actionable=True
+32 1549 338 44	id=editProfile.timeZoneRow role=button label=Zeitzone, Berlin actionable=True
+32 1609 338 33	role=staticText label=Erinnerungen, Tagesgrenzen und Berichte folgen dieser Zeitzone.
+135 90 132 20	role=staticText label=Profil bearbeiten heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Schließen actionable=True
+16 152 370 15	text=Foto lines=1
+47 203 35 32	text=RE lines=1
+108 210 117 18	text=Foto hinzufügen lines=1
+32 271 338 33	text=Dein Foto wird auf deinem eigenen HealthLog-Server gespeichert und niemals an Dritte weitergegeben. lines=2
+16 329 370 15	text=Identität lines=1
+32 373 97 18	text=Anzeigename lines=1
+137 372 233 20	text=Robin Example lines=1
+16 436 370 15	text=Körperdaten lines=1
+32 480 166 18	text=Geburtsdatum angeben lines=1
+32 540 101 18	text=Geburtsdatum lines=1
+266 539 92 20	text=17. Mai 1984 lines=1
+32 600 80 18	text=Geschlecht lines=1
+305 599 49 20	text=Divers lines=1
+32 660 80 18	text=Größe (cm) lines=1
+120 659 250 20	text=900 lines=1
+32 707 338 33	text=Wird für altersbezogene Referenzbereiche genutzt, etwa für Puls-Zonen. lines=2
+56 745 189 15	text=Wert zwischen 50 und 300 cm. lines=1
+16 784 370 15	text=Versicherung lines=1
+32 828 86 18	text=Voller Name lines=1
+126 827 244 20	text=Robin Example lines=1
+32 888 99 18	text=Krankenkasse lines=1
+139 887 231 20	text=Example Health lines=1
+32 948 160 18	text=Versicherungsnummer lines=1
+200 947 170 20	text=A123456780 lines=1
+32 1008 80 18	text=IK-Nummer lines=1
+120 1007 250 20	text=101575519 lines=1
+32 1055 299 15	text=Steht auf dem Arztbericht und in den FHIR-Daten. lines=1
+16 1095 370 15	text=Einheiten lines=1
+89 1140 55 15	text=Metrisch lines=1
+261 1140 49 15	text=Imperial lines=1
+32 1132 67 20	text=Metrisch lines=1
+32 1199 58 18	text=Gewicht lines=1
+335 1198 19 20	text=kg lines=1
+32 1259 68 18	text=Blutdruck lines=1
+303 1258 51 20	text=mmHg lines=1
+32 1319 75 18	text=Blutzucker lines=1
+304 1318 49 20	text=mg/dL lines=1
+16 1382 370 15	text=Datum und Uhrzeit lines=1
+32 1426 73 18	text=Zeitformat lines=1
+258 1425 95 20	text=Automatisch lines=1
+32 1486 100 18	text=Datumsformat lines=1
+258 1485 95 20	text=Automatisch lines=1
+32 1562 61 18	text=Zeitzone lines=1
+305 1562 42 18	text=Berlin lines=1
+32 1562 61 18	text=Zeitzone lines=1
+32 1562 42 18	text=Berlin lines=1
+32 1609 338 33	text=Erinnerungen, Tagesgrenzen und Berichte folgen dieser Zeitzone. lines=2
+135 90 132 20	text=Profil bearbeiten lines=1
+# koreanLight
+16 152 370 19	role=staticText label=사진 heading=True
+108 212 59 22	id=editProfile.avatarPicker role=button label=사진 추가 actionable=True
+32 275 338 37	role=staticText label=사진은 내 HealthLog 서버에 저장되며 제3자와 절대 공유되지 않아요.
+16 336 370 19	role=staticText label=신원 정보 heading=True
+32 381 59 22	role=staticText label=표시 이름
+99 382 271 20	id=editProfile.displayName role=textField label=표시 이름 value=Robin Example actionable=True
+16 446 370 19	role=staticText label=신체 정보 heading=True
+32 489 338 28	id=editProfile.hasDateOfBirth role=switch label=생년월일 입력 value=1 actionable=True
+32 546 338 34	id=editProfile.dateOfBirth role=other
+32 552 55 22	role=staticText label=생년월일
+228 546 142 34	role=button label=1984년 5월 17일 actionable=True
+32 601 338 44	id=editProfile.gender role=other
+32 612 28 22	role=staticText label=성별
+322 611 48 25	role=button label=성별 value=기타 actionable=True
+32 672 50 22	role=staticText label=키 (cm)
+90 673 280 20	id=editProfile.heightCm role=textField label=키 (cm) value=900 actionable=True
+32 721 269 19	role=staticText label=맥박 구간처럼 나이에 따른 참고 범위에 사용돼요.
+32 744 142 19	role=other label=오류: 50~300 cm 사이 값.
+16 787 370 19	role=staticText label=환자 정보 heading=True
+32 833 28 22	role=staticText label=이름
+68 834 302 20	id=editProfile.fullName role=textField label=이름 value=Robin Example actionable=True
+32 893 69 22	role=staticText label=건강보험사
+109 894 261 20	id=editProfile.insurerName role=textField label=건강보험사 value=Example Health actionable=True
+32 953 59 22	role=staticText label=보험 번호
+99 953 271 20	id=editProfile.insuranceNumber role=textField label=보험 번호 value=A123456780 actionable=True
+32 1002 269 19	role=staticText label=의사 보고서에 인쇄되고 FHIR 데이터에 포함돼요.
+16 1045 370 19	role=staticText label=단위 heading=True
+32 1085 338 32	id=settings.units.systemPicker role=other
+32 1085 338 32	role=other label=단위계
+32 1085 169 32	role=button label=미터법 actionable=True selected=True
+201 1085 169 32	role=button label=야드파운드법 actionable=True
+32 1139 338 44	id=settings.units.weightPicker role=other
+32 1150 28 22	role=staticText label=체중
+335 1151 35 20	role=button label=체중 value=kg actionable=True
+32 1199 338 44	id=settings.units.bloodPressurePicker role=other
+32 1210 28 22	role=staticText label=혈압
+303 1211 67 20	role=button label=혈압 value=mmHg actionable=True
+32 1259 338 44	id=settings.units.glucosePicker role=other
+32 1270 28 22	role=staticText label=혈당
+304 1271 66 20	role=button label=혈당 value=mg/dL actionable=True
+16 1335 370 19	role=staticText label=날짜 및 시간 heading=True
+32 1370 338 44	id=editProfile.timeFormatPicker role=other
+32 1381 91 22	role=staticText label=시간 표시 형식
+322 1380 48 25	role=button label=시간 표시 형식 value=자동 actionable=True
+32 1430 338 44	id=editProfile.dateFormatPicker role=other
+32 1441 59 22	role=staticText label=날짜 형식
+322 1440 48 25	role=button label=날짜 형식 value=자동 actionable=True
+32 1506 338 44	id=editProfile.timeZoneRow role=button label=시간대, Berlin actionable=True
+32 1566 284 19	role=staticText label=알림, 하루의 경계와 보고서는 이 시간대를 따릅니다.
+160 87 83 25	role=staticText label=프로필 편집 heading=True
+16 78 44 44	id=hl.sheet.close role=button label=닫기 actionable=True
+16 152 370 19	text=사진 lines=1
+47 207 35 32	text=RE lines=1
+108 212 59 22	text=사진 추가 lines=1
+32 275 338 37	text=사진은 내 HealthLog 서버에 저장되며 제3자와 절대 공유되지 않아요. lines=2
+16 336 370 19	text=신원 정보 lines=1
+32 381 59 22	text=표시 이름 lines=1
+99 382 271 20	text=Robin Example lines=1
+16 446 370 19	text=신체 정보 lines=1
+32 492 87 22	text=생년월일 입력 lines=1
+32 552 55 22	text=생년월일 lines=1
+240 551 118 25	text=1984년 5월 17일 lines=1
+32 612 28 22	text=성별 lines=1
+322 611 32 25	text=기타 lines=1
+32 672 50 22	text=키 (cm) lines=1
+90 673 280 20	text=900 lines=1
+32 721 269 19	text=맥박 구간처럼 나이에 따른 참고 범위에 사용돼요. lines=1
+56 744 118 19	text=50~300 cm 사이 값. lines=1
+16 787 370 19	text=환자 정보 lines=1
+32 833 28 22	text=이름 lines=1
+68 834 302 20	text=Robin Example lines=1
+32 893 69 22	text=건강보험사 lines=1
+109 894 261 20	text=Example Health lines=1
+32 953 59 22	text=보험 번호 lines=1
+99 953 271 20	text=A123456780 lines=1
+32 1002 269 19	text=의사 보고서에 인쇄되고 FHIR 데이터에 포함돼요. lines=1
+16 1045 370 19	text=단위 lines=1
+99 1092 36 19	text=미터법 lines=1
+250 1092 71 19	text=야드파운드법 lines=1
+32 1085 47 25	text=미터법 lines=1
+32 1150 28 22	text=체중 lines=1
+335 1151 19 20	text=kg lines=1
+32 1210 28 22	text=혈압 lines=1
+303 1211 51 20	text=mmHg lines=1
+32 1270 28 22	text=혈당 lines=1
+304 1271 49 20	text=mg/dL lines=1
+16 1335 370 19	text=날짜 및 시간 lines=1
+32 1381 91 22	text=시간 표시 형식 lines=1
+322 1380 32 25	text=자동 lines=1
+32 1441 59 22	text=날짜 형식 lines=1
+322 1440 32 25	text=자동 lines=1
+32 1517 42 22	text=시간대 lines=1
+305 1519 42 18	text=Berlin lines=1
+32 1517 42 22	text=시간대 lines=1
+32 1517 42 18	text=Berlin lines=1
+32 1566 284 19	text=알림, 하루의 경계와 보고서는 이 시간대를 따릅니다. lines=1
+160 87 83 25	text=프로필 편집 lines=1

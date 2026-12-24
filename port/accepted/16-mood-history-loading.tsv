@@ -1,0 +1,84 @@
+# englishDark
+16 136 370 15	role=staticText label=Filters heading=True
+32 180 46 18	role=staticText label=Period
+297 179 73 20	role=button label=Period value=All time actionable=True
+32 240 40 18	role=staticText label=Mood
+278 239 92 20	role=button label=Mood value=All moods actionable=True
+32 300 50 18	role=staticText label=Source
+269 299 101 20	role=button label=Source value=All sources actionable=True
+328 347 42 44	role=button label=Apply actionable=True
+32 423 338 240	role=other label=Loading
+172 74 58 20	role=staticText label=History heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+16 136 370 15	text=Filters lines=1
+32 180 46 18	text=Period lines=1
+297 179 56 20	text=All time lines=1
+32 240 40 18	text=Mood lines=1
+278 239 76 20	text=All moods lines=1
+32 300 50 18	text=Source lines=1
+269 299 84 20	text=All sources lines=1
+328 360 42 18	text=Apply lines=1
+172 74 58 20	text=History lines=1
+# germanLargestFont
+16 136 370 30	role=staticText label=Filter heading=True
+32 182 107 32	role=staticText label=Zeitraum
+32 218 264 32	role=button label=Zeitraum value=Gesamter Zeitraum actionable=True
+32 266 124 32	role=staticText label=Stimmung
+32 303 237 32	role=button label=Stimmung value=Alle Stimmungen actionable=True
+32 351 77 32	role=staticText label=Quelle
+32 387 175 32	role=button label=Quelle value=Alle Quellen actionable=True
+238 436 132 44	role=button label=Anwenden actionable=True
+32 512 338 240	role=other label=Wird geladen
+172 74 58 20	role=staticText label=Verlauf heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+16 136 370 30	text=Filter lines=1
+32 182 107 32	text=Zeitraum lines=1
+32 218 236 32	text=Gesamter Zeitraum lines=1
+32 266 124 32	text=Stimmung lines=1
+32 303 209 32	text=Alle Stimmungen lines=1
+32 351 77 32	text=Quelle lines=1
+32 387 147 32	text=Alle Quellen lines=1
+238 442 132 32	text=Anwenden lines=1
+172 74 58 20	text=Verlauf lines=1
+# germanLight
+16 136 370 15	role=staticText label=Filter heading=True
+32 180 63 18	role=staticText label=Zeitraum
+207 179 163 20	role=button label=Zeitraum value=Gesamter Zeitraum actionable=True
+32 240 71 18	role=staticText label=Stimmung
+225 239 145 20	role=button label=Stimmung value=Alle Stimmungen actionable=True
+32 300 45 18	role=staticText label=Quelle
+262 299 108 20	role=button label=Quelle value=Alle Quellen actionable=True
+293 347 77 44	role=button label=Anwenden actionable=True
+32 423 338 240	role=other label=Wird geladen
+172 74 58 20	role=staticText label=Verlauf heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+16 136 370 15	text=Filter lines=1
+32 180 63 18	text=Zeitraum lines=1
+207 179 146 20	text=Gesamter Zeitraum lines=1
+32 240 71 18	text=Stimmung lines=1
+225 239 129 20	text=Alle Stimmungen lines=1
+32 300 45 18	text=Quelle lines=1
+262 299 91 20	text=Alle Quellen lines=1
+293 360 77 18	text=Anwenden lines=1
+172 74 58 20	text=Verlauf lines=1
+# koreanLight
+16 136 370 19	role=staticText label=필터 heading=True
+32 182 28 22	role=staticText label=기간
+287 180 83 25	role=button label=기간 value=전체 기간 actionable=True
+32 242 28 22	role=staticText label=기분
+287 240 83 25	role=button label=기분 value=모든 기분 actionable=True
+32 302 28 22	role=staticText label=출처
+287 300 83 25	role=button label=출처 value=모든 출처 actionable=True
+342 351 28 44	role=button label=적용 actionable=True
+32 427 338 240	role=other label=불러오는 중
+185 71 32 25	role=staticText label=기록 heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+16 136 370 19	text=필터 lines=1
+32 182 28 22	text=기간 lines=1
+287 180 67 25	text=전체 기간 lines=1
+32 242 28 22	text=기분 lines=1
+287 240 67 25	text=모든 기분 lines=1
+32 302 28 22	text=출처 lines=1
+287 300 67 25	text=모든 출처 lines=1
+342 362 28 22	text=적용 lines=1
+185 71 32 25	text=기록 lines=1

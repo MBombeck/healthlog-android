@@ -1,0 +1,28 @@
+# englishDark
+0 0 402 874	id=life.screen role=other
+16 128 370 68	id=life.disabled role=staticText label=This feature is disabled
+126 74 150 20	role=staticText label=Life circumstances heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+75 152 184 20	text=This feature is disabled lines=1
+126 74 150 20	text=Life circumstances lines=1
+# germanLargestFont
+0 0 402 874	id=life.screen role=other
+16 128 370 104	id=life.disabled role=staticText label=Diese Funktion ist deaktiviert
+133 74 137 20	role=staticText label=Lebensumstände heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+86 144 284 72	text=Diese Funktion ist deaktiviert lines=2
+133 74 137 20	text=Lebensumstände lines=1
+# germanLight
+0 0 402 874	id=life.screen role=other
+16 128 370 68	id=life.disabled role=staticText label=Diese Funktion ist deaktiviert
+133 74 137 20	role=staticText label=Lebensumstände heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+75 152 229 20	text=Diese Funktion ist deaktiviert lines=1
+133 74 137 20	text=Lebensumstände lines=1
+# koreanLight
+0 0 402 874	id=life.screen role=other
+16 128 370 68	id=life.disabled role=staticText label=이 기능은 꺼져 있어요
+167 71 67 25	role=staticText label=생활 환경 heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+75 150 153 25	text=이 기능은 꺼져 있어요 lines=1
+167 71 67 25	text=생활 환경 lines=1

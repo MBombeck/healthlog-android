@@ -1,0 +1,12 @@
+# englishDark
+20 815 362 17	id=sync.firstLogin.done role=staticText label=Synced
+45 817 337 14	text=Synced lines=1
+# germanLargestFont
+20 803 362 29	id=sync.firstLogin.done role=staticText label=Synchronisiert
+45 803 337 29	text=Synchronisiert lines=1
+# germanLight
+20 815 362 17	id=sync.firstLogin.done role=staticText label=Synchronisiert
+45 817 337 14	text=Synchronisiert lines=1
+# koreanLight
+20 814 362 18	id=sync.firstLogin.done role=staticText label=동기화 완료
+45 814 337 18	text=동기화 완료 lines=1

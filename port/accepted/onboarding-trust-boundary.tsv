@@ -19,17 +19,17 @@
 32 276 338 30	text=https:// is added automatically. Self-signed certificates are currently not supported. lines=2
 155 348 73 18	text=Advanced lines=1
 143 443 84 24	text=Continue lines=1
-143 443 0 0	text=Continue
-143 443 0 0	text=Continue
-143 443 0 0	text=Continue
+143 443 84 24	text=Continue lines=1
+143 443 84 24	text=Continue lines=1
+143 443 84 24	text=Continue lines=1
 70 460 191 26	text=Self-hosted server lines=1
 28 505 346 86	text=You are connecting to your own HealthLog server. Your health data will be sent to and stored on this host. Make sure you trust whoever runs this server. lines=4
 44 624 85 14	text=Server address lines=1
 44 642 186 20	text=health.example.org lines=1
 116 754 199 24	text=Understood, continue lines=1
-87 754 0 0	text=Understood, continue
-87 754 0 0	text=Understood, continue
-87 754 0 0	text=Understood, continue
+87 754 199 24	text=Understood, continue lines=1
+87 754 199 24	text=Understood, continue lines=1
+87 754 199 24	text=Understood, continue lines=1
 176 815 50 18	text=Cancel lines=1
 # germanLargestFont
 20 86 201 45	role=staticText label=Dein Server
@@ -52,22 +52,22 @@
 32 384 338 93	text=https:// wird automatisch ergänzt. Self-Signed-Zertifikate aktuell nicht unterstützt. lines=3
 129 511 112 32	text=Erweitert lines=1
 127 604 100 41	text=Weiter lines=1
-127 604 0 0	text=Weiter
-127 604 0 0	text=Weiter
+127 604 100 41	text=Weiter lines=1
+127 604 100 41	text=Weiter
 127 604 0 0	text=a a
 127 604 0 0	text=aa
-127 604 0 0	text=Weiter
+127 604 100 41	text=Weiter lines=1
 70 457 304 86	text=Selbstgehosteter Server lines=2
 28 559 346 336	text=Du verbindest dich mit deinem eigenen HealthLog-Server. Deine Gesundheitsdaten werden an diesen Host gesendet und dort gespeichert. Stelle sicher, dass du dem Betreiber dieses Servers vertraust. lines=9
 44 927 160 29	text=Server-Adresse lines=1
 44 960 312 34	text=health.example.org lines=1
 57 746 288 41	text=Verstanden, weiter lines=1
-57 746 0 0	text=Verstanden, weiter
-57 746 0 0	text=Verstanden, weiter
+57 746 269 41	text=Verstanden, weiter lines=1
+57 746 288 41	text=Verstanden, weiter
 57 746 0 0	text=a a
 57 746 0 0	text=aa
-57 746 0 0	text=Verstanden,
-57 746 0 0	text=weiter
+57 746 185 41	text=Verstanden, lines=1
+57 746 96 41	text=weiter lines=1
 133 808 135 32	text=Abbrechen lines=1
 # germanLight
 20 86 151 33	role=staticText label=Dein Server
@@ -90,17 +90,17 @@
 32 276 338 30	text=https:// wird automatisch ergänzt. Self-Signed-Zertifikate aktuell nicht unterstützt. lines=2
 159 348 65 18	text=Erweitert lines=1
 155 443 60 24	text=Weiter lines=1
-155 443 0 0	text=Weiter
-155 443 0 0	text=Weiter
-155 443 0 0	text=Weiter
+155 443 60 24	text=Weiter lines=1
+155 443 60 24	text=Weiter lines=1
+155 443 60 24	text=Weiter lines=1
 70 460 250 26	text=Selbstgehosteter Server lines=1
 28 505 346 108	text=Du verbindest dich mit deinem eigenen HealthLog-Server. Deine Gesundheitsdaten werden an diesen Host gesendet und dort gespeichert. Stelle sicher, dass du dem Betreiber dieses Servers vertraust. lines=5
 44 646 87 14	text=Server-Adresse lines=1
 44 664 186 20	text=health.example.org lines=1
 129 754 173 24	text=Verstanden, weiter lines=1
-100 754 0 0	text=Verstanden, weiter
-100 754 0 0	text=Verstanden, weiter
-100 754 0 0	text=Verstanden, weiter
+100 754 173 24	text=Verstanden, weiter lines=1
+100 754 173 24	text=Verstanden, weiter lines=1
+100 754 173 24	text=Verstanden, weiter lines=1
 162 815 79 18	text=Abbrechen lines=1
 # koreanLight
 20 86 85 41	role=staticText label=내 서버
@@ -123,15 +123,15 @@
 32 293 338 34	text=https://는 자동으로 붙어요. 자체 서명 인증서는 현재 지원하지 않아요. lines=2
 178 366 28 22	text=고급 lines=1
 167 460 37 30	text=계속 lines=1
-167 460 0 0	text=계속
-167 460 0 0	text=계속
-167 460 0 0	text=계속
+167 460 37 30	text=계속 lines=1
+167 460 37 30	text=계속 lines=1
+167 460 37 30	text=계속 lines=1
 70 457 154 33	text=자체 호스팅 서버 lines=1
 28 506 346 69	text=내 HealthLog 서버에 연결하고 있어요. 건강 데이터가 이 호스트로 전송되어 저장돼요. 이 서버를 운영하는 사람을 신뢰할 수 있는지 확인하세요. lines=3
 44 607 48 18	text=서버 주소 lines=1
 44 629 186 20	text=health.example.org lines=1
 145 751 141 30	text=이해했어요, 계속 lines=1
-116 751 0 0	text=이해했어요, 계속
-116 751 0 0	text=이해했어요, 계속
-116 751 0 0	text=이해했어요, 계속
+116 751 141 30	text=이해했어요, 계속 lines=1
+116 751 141 30	text=이해했어요, 계속 lines=1
+116 751 141 30	text=이해했어요, 계속 lines=1
 187 813 28 22	text=취소 lines=1

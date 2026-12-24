@@ -33,20 +33,20 @@
 16 128 184 49	id=insights.page.header.title.bloodPressure role=staticText label=Blutdruck heading=True
 322 185 64 64	id=insights.metric.info.bloodPressure role=button label=Info zu Blutdruck actionable=True
 16 265 370 64	role=staticText label=Noch keine Daten
-16 345 370 44	id=insights.metric.advanced role=button label=Erweitert value=Eingeklappt actionable=True
-16 405 370 187	id=insights.bpTimeOfDay role=other
-16 413 370 35	role=staticText label=Nach Tageszeit heading=True
+16 346 370 44	id=insights.metric.advanced role=button label=Erweitert value=Eingeklappt actionable=True
+16 406 370 187	id=insights.bpTimeOfDay role=other
+16 414 370 35	role=staticText label=Nach Tageszeit heading=True
 32 472 338 104	id=insights.bpTimeOfDay.empty role=staticText label=Keine vollständigen Messungen in diesem Zeitraum.
-32 616 338 99	role=button label=Alle Messungen anzeigen, Keine Einträge actionable=True
+32 617 338 99	role=button label=Alle Messungen anzeigen, Keine Einträge actionable=True
 147 789 107 35	role=button label=Zeitraum value=Monat actionable=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 16 128 184 49	text=Blutdruck
 16 128 184 49	text=Blutdruck lines=1
 32 281 338 32	text=Noch keine Daten lines=1
-129 351 112 32	text=Erweitert lines=1
-16 413 370 35	text=Nach Tageszeit lines=1
+129 352 112 32	text=Erweitert lines=1
+16 414 370 35	text=Nach Tageszeit lines=1
 32 472 338 104	text=Keine vollständigen Messungen in diesem Zeitraum. lines=3
-32 616 301 68	text=Alle Messungen anzeigen lines=2
+32 617 301 68	text=Alle Messungen anzeigen lines=2
 32 687 149 29	text=Keine Einträge lines=1
 147 789 79 35	text=Monat lines=1
 # germanLight

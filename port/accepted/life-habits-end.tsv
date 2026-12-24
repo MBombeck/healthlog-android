@@ -1,0 +1,343 @@
+# englishDark
+0 0 402 874	id=life.screen role=other
+32 90 338 44	id=life.section.tobacco role=other
+32 90 338 44	id=life.section.tobacco.header role=button label=Smoking and nicotine, Last confirmed on March 1, 2026 value=Collapsed actionable=True
+32 150 338 44	id=life.section.alcohol role=other
+32 150 338 44	id=life.section.alcohol.header role=button label=Alcohol, Not answered yet value=Collapsed actionable=True
+32 210 338 44	id=life.section.activity role=other
+32 210 338 44	id=life.section.activity.header role=button label=Activity and sitting, Last confirmed on March 1, 2026 value=Collapsed actionable=True
+32 270 338 44	id=life.section.work role=other
+32 270 338 44	id=life.section.work.header role=button label=Work and rhythm, Last confirmed on March 1, 2026 value=Collapsed actionable=True
+32 330 338 738	id=life.section.habits role=other
+32 330 338 44	id=life.section.habits.header role=button label=Sleep, diet and caffeine, Last confirmed on March 1, 2026 value=Expanded actionable=True
+32 388 287 18	role=staticText label=Regular nap
+331 386 39 20	id=life.habits.nap role=button label=Regular nap value=No actionable=True
+32 432 227 18	role=staticText label=Others say you snore
+271 431 99 20	id=life.habits.snoring role=button label=Others say you snore value=No answer actionable=True
+32 476 230 18	role=staticText label=Diet
+274 475 96 20	id=life.habits.diet role=button label=Diet value=Mixed diet actionable=True
+32 519 65 18	role=staticText label=Specifics
+32 541 338 44	id=life.habits.dietSpecifics.0 role=button label=Intermittent fasting actionable=True
+32 589 338 44	id=life.habits.dietSpecifics.1 role=button label=Low carb actionable=True selected=True
+32 637 338 44	id=life.habits.dietSpecifics.2 role=button label=Diet prescribed by a doctor actionable=True
+32 707 299 18	role=staticText label=Meals after 9 pm per week
+343 705 27 20	id=life.habits.lateMeals role=button label=Meals after 9 pm per week value=2 actionable=True
+32 750 254 38	role=staticText label=Portions of fruit and vegetables per day
+298 760 72 18	id=life.habits.fruitVeg role=textField label=Portions of fruit and vegetables per day value=4 actionable=True
+32 812 254 18	role=staticText label=Caffeinated drinks per day
+298 812 72 18	id=life.habits.caffeine role=textField label=Caffeinated drinks per day value=3 actionable=True
+32 855 206 18	role=staticText label=Latest caffeine of the day
+250 854 120 20	id=life.habits.latestCaffeine role=button label=Latest caffeine of the day value=Noon to 3 pm actionable=True
+32 898 338 18	role=staticText label=Valid since, March 1, 2026
+32 940 338 48	id=life.section.habits.save role=button label=Save section actionable=True
+32 1012 338 44	id=life.section.habits.advanced role=button label=Advanced value=Collapsed actionable=True
+32 1084 338 44	id=life.section.goals role=other
+32 1084 338 44	id=life.section.goals.header role=button label=Goals, Last confirmed on March 1, 2026 value=Collapsed actionable=True
+16 1152 370 191	id=life.screening role=other
+32 1168 338 18	role=staticText label=Screening hints heading=True
+32 1210 338 87	id=life.screening.lung_ldct role=staticText label=Low-dose CT for lung cancer, Does not apply to you, Fewer than 15 pack-years.
+32 1267 255 30	role=button label=Source: G-BA, Beschluss vom 18.06.2025 (Deutschland) actionable=True
+32 1313 331 14	role=staticText label=This is a hint only; set a reminder yourself if you want one.
+126 74 150 20	role=staticText label=Life circumstances heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+70 95 151 18	text=Smoking and nicotine lines=1
+70 115 187 14	text=Last confirmed on March 1, 2026 lines=1
+70 155 53 18	text=Alcohol lines=1
+70 175 99 14	text=Not answered yet lines=1
+70 215 131 18	text=Activity and sitting lines=1
+70 235 187 14	text=Last confirmed on March 1, 2026 lines=1
+70 275 121 18	text=Work and rhythm lines=1
+70 295 187 14	text=Last confirmed on March 1, 2026 lines=1
+70 335 167 18	text=Sleep, diet and caffeine lines=1
+70 355 187 14	text=Last confirmed on March 1, 2026 lines=1
+32 388 287 18	text=Regular nap lines=1
+331 386 23 20	text=No lines=1
+32 432 227 18	text=Others say you snore lines=1
+271 431 83 20	text=No answer lines=1
+32 476 230 18	text=Diet lines=1
+274 475 80 20	text=Mixed diet lines=1
+32 519 65 18	text=Specifics lines=1
+68 554 134 18	text=Intermittent fasting lines=1
+68 602 65 18	text=Low carb lines=1
+68 650 192 18	text=Diet prescribed by a doctor lines=1
+32 707 299 18	text=Meals after 9 pm per week lines=1
+343 705 10 20	text=2 lines=1
+32 750 254 38	text=Portions of fruit and vegetables per day lines=2
+298 760 72 18	text=4 lines=1
+32 812 254 18	text=Caffeinated drinks per day lines=1
+298 812 72 18	text=3 lines=1
+32 855 206 18	text=Latest caffeine of the day lines=1
+250 854 104 20	text=Noon to 3 pm lines=1
+32 898 220 18	text=Valid since lines=1
+264 898 106 18	text=March 1, 2026 lines=1
+150 954 101 20	text=Save section lines=1
+150 954 100 20	text=Save section lines=1
+150 954 100 20	text=Save section lines=1
+155 1025 73 18	text=Advanced lines=1
+70 1089 40 18	text=Goals lines=1
+70 1109 187 14	text=Last confirmed on March 1, 2026 lines=1
+32 1168 338 18	text=Screening hints lines=1
+32 1210 208 18	text=Low-dose CT for lung cancer lines=1
+32 1230 149 18	text=Does not apply to you lines=1
+32 1250 149 14	text=Fewer than 15 pack-years. lines=1
+32 1267 326 30	text=Source: G-BA, Beschluss vom 18.06.2025 (Deutschland) lines=2
+32 1313 331 14	text=This is a hint only; set a reminder yourself if you want one. lines=1
+126 74 150 20	text=Life circumstances lines=1
+# germanLargestFont
+0 0 402 874	id=life.screen role=other
+32 -939 338 146	id=life.section.tobacco role=other
+32 -939 338 146	id=life.section.tobacco.header role=button label=Rauchen und Nikotin, Zuletzt bestätigt am 1. März 2026 value=Eingeklappt actionable=True
+32 -778 338 114	id=life.section.alcohol role=other
+32 -778 338 114	id=life.section.alcohol.header role=button label=Alkohol, Noch nicht beantwortet value=Eingeklappt actionable=True
+32 -648 338 146	id=life.section.activity role=other
+32 -648 338 146	id=life.section.activity.header role=button label=Bewegung und Sitzen, Zuletzt bestätigt am 1. März 2026 value=Eingeklappt actionable=True
+32 -486 338 146	id=life.section.work role=other
+32 -486 338 146	id=life.section.work.header role=button label=Arbeit und Rhythmus, Zuletzt bestätigt am 1. März 2026 value=Eingeklappt actionable=True
+32 -325 338 1443	id=life.section.habits role=other
+32 -325 338 182	id=life.section.habits.header role=button label=Schlaf, Ernährung und Koffein, Zuletzt bestätigt am 1. März 2026 value=Ausgeklappt actionable=True
+32 -131 333 32	role=staticText label=Regelmäßiger Mittagsschlaf
+32 -95 86 35	id=life.habits.nap role=button label=Regelmäßiger Mittagsschlaf value=Nein actionable=True
+32 -36 338 68	role=staticText label=Andere sagen, du schnarchst
+32 36 202 35	id=life.habits.snoring role=button label=Andere sagen, du schnarchst value=Keine Angabe actionable=True
+32 95 206 32	role=staticText label=Ernährungsweise
+32 131 155 35	id=life.habits.diet role=button label=Ernährungsweise value=Mischkost actionable=True
+32 190 189 32	role=staticText label=Besonderheiten
+32 226 338 44	id=life.habits.dietSpecifics.0 role=button label=Intervallfasten actionable=True
+32 274 338 44	id=life.habits.dietSpecifics.1 role=button label=Kohlenhydratarm actionable=True selected=True
+32 322 338 68	id=life.habits.dietSpecifics.2 role=button label=Ärztlich verordnete Diät actionable=True
+32 415 338 68	role=staticText label=Mahlzeiten nach 21 Uhr pro Woche
+32 487 44 35	id=life.habits.lateMeals role=button label=Mahlzeiten nach 21 Uhr pro Woche value=2 actionable=True
+32 546 338 68	role=staticText label=Portionen Obst und Gemüse pro Tag
+32 618 140 32	id=life.habits.fruitVeg role=textField label=Portionen Obst und Gemüse pro Tag value=4 actionable=True
+32 674 338 68	role=staticText label=Koffeinhaltige Getränke pro Tag
+32 747 140 32	id=life.habits.caffeine role=textField label=Koffeinhaltige Getränke pro Tag value=3 actionable=True
+32 803 304 32	role=staticText label=Spätestes Koffein am Tag
+32 839 184 35	id=life.habits.latestCaffeine role=button label=Spätestes Koffein am Tag value=12 bis 15 Uhr actionable=True
+32 898 338 69	role=staticText label=Gilt seit, 1. März 2026
+32 991 338 48	id=life.section.habits.save role=button label=Abschnitt speichern actionable=True
+32 1063 338 44	id=life.section.habits.advanced role=button label=Erweitert value=Eingeklappt actionable=True
+32 1135 338 146	id=life.section.goals role=other
+32 1135 338 146	id=life.section.goals.header role=button label=Ziele, Zuletzt bestätigt am 1. März 2026 value=Eingeklappt actionable=True
+16 1304 370 433	id=life.screening role=other
+32 1320 338 68	role=staticText label=Hinweise zur Früherkennung heading=True
+32 1413 338 232	id=life.screening.lung_ldct role=staticText label=Lungenkrebs-Früherkennung mit Niedrigdosis-CT, Gilt nicht für dich, Weniger als 15 Packungsjahre.
+32 1584 337 61	role=button label=Quelle: G-BA, Beschluss vom 18.06.2025 (Deutschland) actionable=True
+32 1661 338 61	role=staticText label=Nur ein Hinweis; eine Erinnerung legst du bei Bedarf selbst an.
+133 74 137 20	role=staticText label=Lebensumstände heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+32 -889 248 32	text=Rauchen und Nikotin lines=1
+32 -854 307 61	text=Zuletzt bestätigt am 1. März 2026 lines=2
+32 -727 89 32	text=Alkohol lines=1
+32 -693 243 29	text=Noch nicht beantwortet lines=1
+32 -597 261 32	text=Bewegung und Sitzen lines=1
+32 -563 307 61	text=Zuletzt bestätigt am 1. März 2026 lines=2
+32 -436 252 32	text=Arbeit und Rhythmus lines=1
+32 -401 307 61	text=Zuletzt bestätigt am 1. März 2026 lines=2
+32 -274 298 68	text=Schlaf, Ernährung und Koffein lines=2
+32 -204 298 61	text=Zuletzt bestätigt am 1. März 2026 lines=2
+32 -131 333 32	text=Regelmäßiger Mittagsschlaf lines=1
+32 -95 58 35	text=Nein lines=1
+32 -36 338 68	text=Andere sagen, du schnarchst lines=2
+32 36 174 35	text=Keine Angabe lines=1
+32 95 206 32	text=Ernährungsweise lines=1
+32 131 127 35	text=Mischkost lines=1
+32 190 189 32	text=Besonderheiten lines=1
+84 232 169 32	text=Intervallfasten lines=1
+84 280 205 32	text=Kohlenhydratarm lines=1
+84 322 249 68	text=Ärztlich verordnete Diät lines=2
+32 415 338 68	text=Mahlzeiten nach 21 Uhr pro Woche lines=2
+32 487 16 35	text=2 lines=1
+32 546 338 68	text=Portionen Obst und Gemüse pro Tag lines=2
+32 618 140 32	text=4 lines=1
+32 674 338 68	text=Koffeinhaltige Getränke pro Tag lines=2
+32 747 140 32	text=3 lines=1
+32 803 304 32	text=Spätestes Koffein am Tag lines=1
+32 839 156 35	text=12 bis 15 Uhr lines=1
+32 898 90 32	text=Gilt seit lines=1
+32 934 167 32	text=1. März 2026 lines=1
+69 997 263 35	text=Abschnitt speichern lines=1
+69 997 264 35	text=Abschnitt speichern
+69 997 0 0	text=a a
+69 997 0 0	text=aa
+69 997 127 35	text=Abschnitt lines=1
+69 997 130 35	text=speichern lines=1
+129 1069 112 32	text=Erweitert lines=1
+32 1185 58 32	text=Ziele lines=1
+32 1220 307 61	text=Zuletzt bestätigt am 1. März 2026 lines=2
+32 1320 338 68	text=Hinweise zur Früherkennung lines=2
+32 1413 338 104	text=Lungenkrebs-Früherkennung mit Niedrigdosis-CT lines=3
+32 1519 198 32	text=Gilt nicht für dich lines=1
+32 1554 312 29	text=Weniger als 15 Packungsjahre. lines=1
+32 1584 317 61	text=Quelle: G-BA, Beschluss vom 18.06.2025 (Deutschland) lines=2
+32 1661 338 61	text=Nur ein Hinweis; eine Erinnerung legst du bei Bedarf selbst an. lines=2
+133 74 137 20	text=Lebensumstände lines=1
+# germanLight
+0 0 402 874	id=life.screen role=other
+32 73 338 44	id=life.section.tobacco role=other
+32 73 338 44	id=life.section.tobacco.header role=button label=Rauchen und Nikotin, Zuletzt bestätigt am 1. März 2026 value=Eingeklappt actionable=True
+32 133 338 44	id=life.section.alcohol role=other
+32 133 338 44	id=life.section.alcohol.header role=button label=Alkohol, Noch nicht beantwortet value=Eingeklappt actionable=True
+32 193 338 44	id=life.section.activity role=other
+32 193 338 44	id=life.section.activity.header role=button label=Bewegung und Sitzen, Zuletzt bestätigt am 1. März 2026 value=Eingeklappt actionable=True
+32 253 338 44	id=life.section.work role=other
+32 253 338 44	id=life.section.work.header role=button label=Arbeit und Rhythmus, Zuletzt bestätigt am 1. März 2026 value=Eingeklappt actionable=True
+32 313 338 755	id=life.section.habits role=other
+32 313 338 44	id=life.section.habits.header role=button label=Schlaf, Ernährung und Koffein, Zuletzt bestätigt am 1. März 2026 value=Ausgeklappt actionable=True
+32 370 274 18	role=staticText label=Regelmäßiger Mittagsschlaf
+318 369 52 20	id=life.habits.nap role=button label=Regelmäßiger Mittagsschlaf value=Nein actionable=True
+32 413 203 38	role=staticText label=Andere sagen, du schnarchst
+247 422 123 20	id=life.habits.snoring role=button label=Andere sagen, du schnarchst value=Keine Angabe actionable=True
+32 476 232 18	role=staticText label=Ernährungsweise
+276 475 94 20	id=life.habits.diet role=button label=Ernährungsweise value=Mischkost actionable=True
+32 519 111 18	role=staticText label=Besonderheiten
+32 541 338 44	id=life.habits.dietSpecifics.0 role=button label=Intervallfasten actionable=True
+32 589 338 44	id=life.habits.dietSpecifics.1 role=button label=Kohlenhydratarm actionable=True selected=True
+32 637 338 44	id=life.habits.dietSpecifics.2 role=button label=Ärztlich verordnete Diät actionable=True
+32 707 299 18	role=staticText label=Mahlzeiten nach 21 Uhr pro Woche
+343 705 27 20	id=life.habits.lateMeals role=button label=Mahlzeiten nach 21 Uhr pro Woche value=2 actionable=True
+32 750 254 38	role=staticText label=Portionen Obst und Gemüse pro Tag
+298 760 72 18	id=life.habits.fruitVeg role=textField label=Portionen Obst und Gemüse pro Tag value=4 actionable=True
+32 812 254 18	role=staticText label=Koffeinhaltige Getränke pro Tag
+298 812 72 18	id=life.habits.caffeine role=textField label=Koffeinhaltige Getränke pro Tag value=3 actionable=True
+32 855 214 18	role=staticText label=Spätestes Koffein am Tag
+258 854 112 20	id=life.habits.latestCaffeine role=button label=Spätestes Koffein am Tag value=12 bis 15 Uhr actionable=True
+32 898 338 18	role=staticText label=Gilt seit, 1. März 2026
+32 940 338 48	id=life.section.habits.save role=button label=Abschnitt speichern actionable=True
+32 1012 338 44	id=life.section.habits.advanced role=button label=Erweitert value=Eingeklappt actionable=True
+32 1084 338 44	id=life.section.goals role=other
+32 1084 338 44	id=life.section.goals.header role=button label=Ziele, Zuletzt bestätigt am 1. März 2026 value=Eingeklappt actionable=True
+16 1152 370 211	id=life.screening role=other
+32 1168 338 18	role=staticText label=Hinweise zur Früherkennung heading=True
+32 1210 338 91	id=life.screening.lung_ldct role=staticText label=Lungenkrebs-Früherkennung mit Niedrigdosis-CT, Gilt nicht für dich, Weniger als 15 Packungsjahre.
+32 1287 338 14	role=button label=Quelle: G-BA, Beschluss vom 18.06.2025 (Deutschland) actionable=True
+32 1317 338 30	role=staticText label=Nur ein Hinweis; eine Erinnerung legst du bei Bedarf selbst an.
+133 74 137 20	role=staticText label=Lebensumstände heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+70 78 145 18	text=Rauchen und Nikotin lines=1
+70 98 188 14	text=Zuletzt bestätigt am 1. März 2026 lines=1
+70 138 52 18	text=Alkohol lines=1
+70 158 133 14	text=Noch nicht beantwortet lines=1
+70 198 153 18	text=Bewegung und Sitzen lines=1
+70 218 188 14	text=Zuletzt bestätigt am 1. März 2026 lines=1
+70 258 148 18	text=Arbeit und Rhythmus lines=1
+70 278 188 14	text=Zuletzt bestätigt am 1. März 2026 lines=1
+70 318 210 18	text=Schlaf, Ernährung und Koffein lines=1
+70 338 188 14	text=Zuletzt bestätigt am 1. März 2026 lines=1
+32 370 274 18	text=Regelmäßiger Mittagsschlaf lines=1
+318 369 36 20	text=Nein lines=1
+32 413 203 38	text=Andere sagen, du schnarchst lines=2
+247 422 106 20	text=Keine Angabe lines=1
+32 476 232 18	text=Ernährungsweise lines=1
+276 475 78 20	text=Mischkost lines=1
+32 519 111 18	text=Besonderheiten lines=1
+68 554 101 18	text=Intervallfasten lines=1
+68 602 121 18	text=Kohlenhydratarm lines=1
+68 650 167 18	text=Ärztlich verordnete Diät lines=1
+32 707 299 18	text=Mahlzeiten nach 21 Uhr pro Woche lines=1
+343 705 10 20	text=2 lines=1
+32 750 254 38	text=Portionen Obst und Gemüse pro Tag lines=2
+298 760 72 18	text=4 lines=1
+32 812 254 18	text=Koffeinhaltige Getränke pro Tag lines=1
+298 812 72 18	text=3 lines=1
+32 855 214 18	text=Spätestes Koffein am Tag lines=1
+258 854 96 20	text=12 bis 15 Uhr lines=1
+32 898 229 18	text=Gilt seit lines=1
+273 898 97 18	text=1. März 2026 lines=1
+121 954 160 20	text=Abschnitt speichern lines=1
+121 954 158 20	text=Abschnitt speichern lines=1
+121 954 158 20	text=Abschnitt speichern lines=1
+159 1025 65 18	text=Erweitert lines=1
+70 1089 35 18	text=Ziele lines=1
+70 1109 188 14	text=Zuletzt bestätigt am 1. März 2026 lines=1
+32 1168 338 18	text=Hinweise zur Früherkennung lines=1
+32 1210 338 38	text=Lungenkrebs-Früherkennung mit Niedrigdosis-CT lines=2
+32 1250 118 18	text=Gilt nicht für dich lines=1
+32 1270 171 14	text=Weniger als 15 Packungsjahre. lines=1
+32 1287 326 14	text=Quelle: G-BA, Beschluss vom 18.06.2025 (Deutschland) lines=1
+32 1317 338 30	text=Nur ein Hinweis; eine Erinnerung legst du bei Bedarf selbst an. lines=2
+133 74 137 20	text=Lebensumstände lines=1
+# koreanLight
+0 0 402 874	id=life.screen role=other
+32 78 338 44	id=life.section.tobacco role=other
+32 78 338 44	id=life.section.tobacco.header role=button label=흡연과 니코틴, 마지막 확인: 2026년 3월 1일 value=접힘 actionable=True
+32 138 338 44	id=life.section.alcohol role=other
+32 138 338 44	id=life.section.alcohol.header role=button label=음주, 아직 답하지 않음 value=접힘 actionable=True
+32 198 338 44	id=life.section.activity role=other
+32 198 338 44	id=life.section.activity.header role=button label=활동과 앉아 있는 시간, 마지막 확인: 2026년 3월 1일 value=접힘 actionable=True
+32 258 338 44	id=life.section.work role=other
+32 258 338 44	id=life.section.work.header role=button label=일과 생활 리듬, 마지막 확인: 2026년 3월 1일 value=접힘 actionable=True
+32 318 338 754	id=life.section.habits role=other
+32 318 338 44	id=life.section.habits.header role=button label=수면, 식사, 카페인, 마지막 확인: 2026년 3월 1일 value=펼침 actionable=True
+32 376 263 22	role=staticText label=규칙적인 낮잠
+307 374 63 25	id=life.habits.nap role=button label=규칙적인 낮잠 value=아니요 actionable=True
+32 425 238 22	role=staticText label=다른 사람이 코를 곤다고 함
+282 423 88 25	id=life.habits.snoring role=button label=다른 사람이 코를 곤다고 함 value=응답 안 함 actionable=True
+32 474 263 22	role=staticText label=식사 방식
+307 472 63 25	id=life.habits.diet role=button label=식사 방식 value=일반식 actionable=True
+32 521 59 22	role=staticText label=특이 사항
+32 547 338 44	id=life.habits.dietSpecifics.0 role=button label=간헐적 단식 actionable=True
+32 595 338 44	id=life.habits.dietSpecifics.1 role=button label=저탄수화물 actionable=True selected=True
+32 643 338 44	id=life.habits.dietSpecifics.2 role=button label=의사가 처방한 식단 actionable=True
+32 711 299 22	role=staticText label=주당 밤 9시 이후 식사 횟수
+343 712 27 20	id=life.habits.lateMeals role=button label=주당 밤 9시 이후 식사 횟수 value=2 actionable=True
+32 757 254 22	role=staticText label=하루 과일과 채소 섭취량(회)
+298 759 72 18	id=life.habits.fruitVeg role=textField label=하루 과일과 채소 섭취량(회) value=4 actionable=True
+32 803 254 22	role=staticText label=하루 카페인 음료 수
+298 805 72 18	id=life.habits.caffeine role=textField label=하루 카페인 음료 수 value=3 actionable=True
+32 851 182 22	role=staticText label=하루 중 마지막 카페인
+226 849 144 25	id=life.habits.latestCaffeine role=button label=하루 중 마지막 카페인 value=정오부터 오후 3시 actionable=True
+32 898 338 22	role=staticText label=적용 시작, 2026년 3월 1일
+32 944 338 48	id=life.section.habits.save role=button label=이 항목 저장 actionable=True
+32 1016 338 44	id=life.section.habits.advanced role=button label=고급 value=접힘 actionable=True
+32 1088 338 44	id=life.section.goals role=other
+32 1088 338 44	id=life.section.goals.header role=button label=목표, 마지막 확인: 2026년 3월 1일 value=접힘 actionable=True
+16 1156 370 198	id=life.screening role=other
+32 1172 338 22	role=staticText label=검진 안내 heading=True
+32 1218 338 86	id=life.screening.lung_ldct role=staticText label=폐암 저선량 CT, 해당되지 않아요, 15갑년 미만이에요.
+32 1286 323 18	role=button label=출처: G-BA, Beschluss vom 18.06.2025 (Deutschland) actionable=True
+32 1320 274 18	role=staticText label=안내일 뿐이에요. 알림이 필요하면 직접 만들어 주세요.
+167 71 67 25	role=staticText label=생활 환경 heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+70 79 87 22	text=흡연과 니코틴 lines=1
+70 103 149 18	text=마지막 확인: 2026년 3월 1일 lines=1
+70 139 28 22	text=음주 lines=1
+70 163 85 18	text=아직 답하지 않음 lines=1
+70 199 136 22	text=활동과 앉아 있는 시간 lines=1
+70 223 149 18	text=마지막 확인: 2026년 3월 1일 lines=1
+70 259 91 22	text=일과 생활 리듬 lines=1
+70 283 149 18	text=마지막 확인: 2026년 3월 1일 lines=1
+70 319 113 22	text=수면, 식사, 카페인 lines=1
+70 343 149 18	text=마지막 확인: 2026년 3월 1일 lines=1
+32 376 263 22	text=규칙적인 낮잠 lines=1
+307 374 47 25	text=아니요 lines=1
+32 425 238 22	text=다른 사람이 코를 곤다고 함 lines=1
+282 423 71 25	text=응답 안 함 lines=1
+32 474 263 22	text=식사 방식 lines=1
+307 472 47 25	text=일반식 lines=1
+32 521 59 22	text=특이 사항 lines=1
+68 558 73 22	text=간헐적 단식 lines=1
+68 606 69 22	text=저탄수화물 lines=1
+68 654 118 22	text=의사가 처방한 식단 lines=1
+32 711 299 22	text=주당 밤 9시 이후 식사 횟수 lines=1
+343 712 10 20	text=2 lines=1
+32 757 254 22	text=하루 과일과 채소 섭취량(회) lines=1
+298 759 72 18	text=4 lines=1
+32 803 254 22	text=하루 카페인 음료 수 lines=1
+298 805 72 18	text=3 lines=1
+32 851 182 22	text=하루 중 마지막 카페인 lines=1
+226 849 128 25	text=정오부터 오후 3시 lines=1
+32 898 219 22	text=적용 시작 lines=1
+263 898 107 22	text=2026년 3월 1일 lines=1
+158 956 87 25	text=이 항목 저장 lines=1
+158 956 85 25	text=이 항목 저장 lines=1
+158 956 85 25	text=이 항목 저장 lines=1
+178 1027 28 22	text=고급 lines=1
+70 1089 28 22	text=목표 lines=1
+70 1113 149 18	text=마지막 확인: 2026년 3월 1일 lines=1
+32 1172 338 22	text=검진 안내 lines=1
+32 1218 97 22	text=폐암 저선량 CT lines=1
+32 1242 100 22	text=해당되지 않아요 lines=1
+32 1266 97 18	text=15갑년 미만이에요. lines=1
+32 1286 311 18	text=출처: G-BA, Beschluss vom 18.06.2025 (Deutschland) lines=1
+32 1320 274 18	text=안내일 뿐이에요. 알림이 필요하면 직접 만들어 주세요. lines=1
+167 71 67 25	text=생활 환경 lines=1

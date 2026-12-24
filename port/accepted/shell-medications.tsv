@@ -17,7 +17,7 @@
 258 131 64 64	id=medications.header.customizeButton role=button label=Anpassen actionable=True
 322 131 64 64	id=medications.header.addButton role=button label=Medikament hinzufügen actionable=True
 16 428 370 113	id=medications.empty role=other
-35 490 332 35	role=staticText label=Noch keine Medikamente heading=True
+35 491 332 35	role=staticText label=Noch keine Medikamente heading=True
 25 795 77 53	id=house role=button label=Dashboard actionable=True
 94 795 77 53	id=pills role=button label=Medikamente actionable=True selected=True
 163 795 77 53	id=plus.circle role=button label=Messwert erfassen actionable=True
@@ -25,7 +25,7 @@
 300 795 77 53	id=ellipsis role=button label=Mehr actionable=True
 16 74 259 49	text=Medikamente
 16 74 259 49	text=Medikamente lines=1
-35 490 332 35	text=Noch keine Medikamente lines=1
+35 491 332 35	text=Noch keine Medikamente lines=1
 # germanLight
 16 74 214 41	role=staticText label=Medikamente heading=True
 298 74 44 44	id=medications.header.customizeButton role=button label=Anpassen actionable=True

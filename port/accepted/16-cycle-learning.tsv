@@ -1,0 +1,389 @@
+# englishDark
+32 144 338 18	role=staticText label=Getting to know your cycle heading=True
+32 186 338 58	role=staticText label=Log your period and any symptoms over a few cycles, and HealthLog will start showing your phases and predicting what's ahead.
+16 284 370 20	role=staticText label=Calendar heading=True
+32 328 44 44	role=button label=Previous month actionable=True
+143 341 116 18	role=staticText label=November 2026
+326 328 44 44	role=button label=Next month actionable=True
+32 388 45 14	role=staticText label=M
+81 388 45 14	role=staticText label=T
+129 388 45 14	role=staticText label=W
+178 388 45 14	role=staticText label=T
+227 388 45 14	role=staticText label=F
+276 388 45 14	role=staticText label=S
+325 388 45 14	role=staticText label=S
+325 415 45 40	role=button label=Sunday, November 1 actionable=True
+32 463 45 40	role=button label=Monday, November 2 actionable=True
+81 463 45 40	role=button label=Tuesday, November 3 actionable=True
+129 463 45 40	role=button label=Wednesday, November 4 actionable=True
+178 463 45 40	role=button label=Thursday, November 5 actionable=True
+227 463 45 40	role=button label=Friday, November 6 actionable=True
+276 463 45 40	role=button label=Saturday, November 7 actionable=True
+325 463 45 40	role=button label=Sunday, November 8 actionable=True
+32 511 45 40	role=button label=Monday, November 9 actionable=True
+81 511 45 40	role=button label=Tuesday, November 10 actionable=True
+129 511 45 40	role=button label=Wednesday, November 11 actionable=True
+178 511 45 40	role=button label=Thursday, November 12 actionable=True
+227 511 45 40	role=button label=Friday, November 13 actionable=True
+276 511 45 40	role=button label=Saturday, November 14 actionable=True
+325 511 45 40	role=button label=Sunday, November 15 actionable=True
+32 559 45 40	role=button label=Monday, November 16 actionable=True
+81 559 45 40	role=button label=Tuesday, November 17 actionable=True
+129 559 45 40	role=button label=Wednesday, November 18 actionable=True
+178 559 45 40	role=button label=Thursday, November 19 actionable=True
+227 559 45 40	role=button label=Friday, November 20 actionable=True
+276 559 45 40	role=button label=Saturday, November 21 actionable=True
+325 559 45 40	role=button label=Sunday, November 22 actionable=True
+32 607 45 40	role=button label=Monday, November 23 actionable=True
+81 607 45 40	role=button label=Tuesday, November 24 actionable=True
+129 607 45 40	role=button label=Wednesday, November 25 actionable=True
+178 607 45 40	role=button label=Thursday, November 26 actionable=True
+227 607 45 40	role=button label=Friday, November 27 actionable=True
+276 607 45 40	role=button label=Saturday, November 28 actionable=True
+325 607 45 40	role=button label=Sunday, November 29 actionable=True
+32 655 45 40	role=button label=Today, Monday, November 30 actionable=True
+32 715 338 64	role=staticText label=Period, Period (predicted), Symptoms, Intercourse, Other entries, Today
+178 74 45 20	role=staticText label=Cycle heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+298 62 44 44	id=cycle.info role=button label=About Cycle actionable=True
+342 62 44 44	id=cycle.home.advancedSettings role=button label=Cycle settings actionable=True
+32 144 338 18	text=Getting to know your cycle lines=1
+32 186 338 58	text=Log your period and any symptoms over a few cycles, and HealthLog will start showing your phases and predicting what's ahead. lines=3
+16 284 370 20	text=Calendar lines=1
+143 341 116 18	text=November 2026 lines=1
+32 388 45 14	text=M lines=1
+81 388 45 14	text=T lines=1
+129 388 45 14	text=W lines=1
+178 388 45 14	text=T lines=1
+227 388 45 14	text=F lines=1
+276 388 45 14	text=S lines=1
+325 388 45 14	text=S lines=1
+343 421 10 18	text=1 lines=1
+50 469 10 18	text=2 lines=1
+98 469 10 18	text=3 lines=1
+147 469 10 18	text=4 lines=1
+196 469 10 18	text=5 lines=1
+245 469 10 18	text=6 lines=1
+294 469 10 18	text=7 lines=1
+343 469 10 18	text=8 lines=1
+50 517 10 18	text=9 lines=1
+94 517 19 18	text=10 lines=1
+142 517 19 18	text=11 lines=1
+191 517 19 18	text=12 lines=1
+240 517 19 18	text=13 lines=1
+289 517 19 18	text=14 lines=1
+338 517 19 18	text=15 lines=1
+45 565 19 18	text=16 lines=1
+94 565 19 18	text=17 lines=1
+142 565 19 18	text=18 lines=1
+191 565 19 18	text=19 lines=1
+240 565 19 18	text=20 lines=1
+289 565 19 18	text=21 lines=1
+338 565 19 18	text=22 lines=1
+45 613 19 18	text=23 lines=1
+94 613 19 18	text=24 lines=1
+142 613 19 18	text=25 lines=1
+191 613 19 18	text=26 lines=1
+240 613 19 18	text=27 lines=1
+289 613 19 18	text=28 lines=1
+338 613 19 18	text=29 lines=1
+45 661 20 18	text=30 lines=1
+52 716 36 14	text=Period lines=1
+225 716 102 14	text=Period (predicted) lines=1
+52 740 60 14	text=Symptoms lines=1
+225 740 64 14	text=Intercourse lines=1
+52 764 73 14	text=Other entries lines=1
+225 764 35 14	text=Today lines=1
+178 74 45 20	text=Cycle lines=1
+# germanLargestFont
+32 144 338 68	role=staticText label=Deinen Zyklus kennenlernen heading=True
+32 237 338 176	role=staticText label=Erfasse deine Periode und Symptome über ein paar Zyklen, dann zeigt dir HealthLog deine Phasen und sagt voraus, was bevorsteht.
+16 453 370 35	role=staticText label=Kalender heading=True
+32 512 64 64	role=button label=Voriger Monat actionable=True
+102 528 198 32	role=staticText label=November 2026
+306 512 64 64	role=button label=Nächster Monat actionable=True
+32 592 45 29	role=staticText label=M
+81 592 45 29	role=staticText label=D
+129 592 45 29	role=staticText label=M
+178 592 45 29	role=staticText label=D
+227 592 45 29	role=staticText label=F
+276 592 45 29	role=staticText label=S
+325 592 45 29	role=staticText label=S
+325 632 45 40	role=button label=Sonntag, 1. November actionable=True
+32 680 45 40	role=button label=Montag, 2. November actionable=True
+81 680 45 40	role=button label=Dienstag, 3. November actionable=True
+129 680 45 40	role=button label=Mittwoch, 4. November actionable=True
+178 680 45 40	role=button label=Donnerstag, 5. November actionable=True
+227 680 45 40	role=button label=Freitag, 6. November actionable=True
+276 680 45 40	role=button label=Samstag, 7. November actionable=True
+325 680 45 40	role=button label=Sonntag, 8. November actionable=True
+32 728 45 40	role=button label=Montag, 9. November actionable=True
+81 728 45 40	role=button label=Dienstag, 10. November actionable=True
+129 728 45 40	role=button label=Mittwoch, 11. November actionable=True
+178 728 45 40	role=button label=Donnerstag, 12. November actionable=True
+227 728 45 40	role=button label=Freitag, 13. November actionable=True
+276 728 45 40	role=button label=Samstag, 14. November actionable=True
+325 728 45 40	role=button label=Sonntag, 15. November actionable=True
+32 776 45 40	role=button label=Montag, 16. November actionable=True
+81 776 45 40	role=button label=Dienstag, 17. November actionable=True
+129 776 45 40	role=button label=Mittwoch, 18. November actionable=True
+178 776 45 40	role=button label=Donnerstag, 19. November actionable=True
+227 776 45 40	role=button label=Freitag, 20. November actionable=True
+276 776 45 40	role=button label=Samstag, 21. November actionable=True
+325 776 45 40	role=button label=Sonntag, 22. November actionable=True
+32 824 45 40	role=button label=Montag, 23. November actionable=True
+81 824 45 40	role=button label=Dienstag, 24. November actionable=True
+129 824 45 40	role=button label=Mittwoch, 25. November actionable=True
+178 824 45 40	role=button label=Donnerstag, 26. November actionable=True
+227 824 45 40	role=button label=Freitag, 27. November actionable=True
+276 824 45 40	role=button label=Samstag, 28. November actionable=True
+325 824 45 40	role=button label=Sonntag, 29. November actionable=True
+32 872 45 40	role=button label=Heute, Montag, 30. November actionable=True
+32 932 338 198	role=staticText label=Periode, Periode (Prognose), Symptome, Geschlechtsverkehr, Weitere Einträge, Heute
+16 1190 370 72	role=staticText label=Zyklusmuster werden geladen …
+174 74 53 20	role=staticText label=Zyklus heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+298 62 44 44	id=cycle.info role=button label=Info zu Zyklus actionable=True
+342 62 44 44	id=cycle.home.advancedSettings role=button label=Einstellungen actionable=True
+32 144 338 68	text=Deinen Zyklus kennenlernen lines=2
+32 237 338 176	text=Erfasse deine Periode und Symptome über ein paar Zyklen, dann zeigt dir HealthLog deine Phasen und sagt voraus, was bevorsteht. lines=5
+16 453 370 35	text=Kalender lines=1
+102 528 198 32	text=November 2026 lines=1
+32 592 45 29	text=M lines=1
+81 592 45 29	text=D lines=1
+129 592 45 29	text=M lines=1
+178 592 45 29	text=D lines=1
+227 592 45 29	text=F lines=1
+276 592 45 29	text=S lines=1
+325 592 45 29	text=S lines=1
+341 635 13 24	text=1 lines=1
+48 683 13 24	text=2 lines=1
+97 683 13 24	text=3 lines=1
+145 683 13 24	text=4 lines=1
+194 683 13 24	text=5 lines=1
+243 683 13 24	text=6 lines=1
+292 683 13 24	text=7 lines=1
+341 683 13 24	text=8 lines=1
+48 731 13 24	text=9 lines=1
+90 731 26 24	text=10 lines=1
+139 731 26 24	text=11 lines=1
+188 731 26 24	text=12 lines=1
+237 731 26 24	text=13 lines=1
+286 731 26 24	text=14 lines=1
+335 731 26 24	text=15 lines=1
+41 779 26 24	text=16 lines=1
+90 779 26 24	text=17 lines=1
+139 779 26 24	text=18 lines=1
+188 779 26 24	text=19 lines=1
+237 779 26 24	text=20 lines=1
+286 779 26 24	text=21 lines=1
+335 779 26 24	text=22 lines=1
+41 827 26 24	text=23 lines=1
+90 827 26 24	text=24 lines=1
+139 827 26 24	text=25 lines=1
+188 827 26 24	text=26 lines=1
+237 827 26 24	text=27 lines=1
+286 827 26 24	text=28 lines=1
+335 827 26 24	text=29 lines=1
+42 875 26 24	text=30 lines=1
+52 932 79 29	text=Periode lines=1
+225 932 145 61	text=Periode (Prognose) lines=2
+52 1001 112 29	text=Symptome lines=1
+225 1001 145 61	text=Geschlechtsverkehr lines=2
+52 1070 145 61	text=Weitere Einträge lines=2
+225 1070 63 29	text=Heute lines=1
+174 74 53 20	text=Zyklus lines=1
+# germanLight
+32 144 338 18	role=staticText label=Deinen Zyklus kennenlernen heading=True
+32 186 338 58	role=staticText label=Erfasse deine Periode und Symptome über ein paar Zyklen, dann zeigt dir HealthLog deine Phasen und sagt voraus, was bevorsteht.
+16 284 370 20	role=staticText label=Kalender heading=True
+32 328 44 44	role=button label=Voriger Monat actionable=True
+143 341 116 18	role=staticText label=November 2026
+326 328 44 44	role=button label=Nächster Monat actionable=True
+32 388 45 14	role=staticText label=M
+81 388 45 14	role=staticText label=D
+129 388 45 14	role=staticText label=M
+178 388 45 14	role=staticText label=D
+227 388 45 14	role=staticText label=F
+276 388 45 14	role=staticText label=S
+325 388 45 14	role=staticText label=S
+325 415 45 40	role=button label=Sonntag, 1. November actionable=True
+32 463 45 40	role=button label=Montag, 2. November actionable=True
+81 463 45 40	role=button label=Dienstag, 3. November actionable=True
+129 463 45 40	role=button label=Mittwoch, 4. November actionable=True
+178 463 45 40	role=button label=Donnerstag, 5. November actionable=True
+227 463 45 40	role=button label=Freitag, 6. November actionable=True
+276 463 45 40	role=button label=Samstag, 7. November actionable=True
+325 463 45 40	role=button label=Sonntag, 8. November actionable=True
+32 511 45 40	role=button label=Montag, 9. November actionable=True
+81 511 45 40	role=button label=Dienstag, 10. November actionable=True
+129 511 45 40	role=button label=Mittwoch, 11. November actionable=True
+178 511 45 40	role=button label=Donnerstag, 12. November actionable=True
+227 511 45 40	role=button label=Freitag, 13. November actionable=True
+276 511 45 40	role=button label=Samstag, 14. November actionable=True
+325 511 45 40	role=button label=Sonntag, 15. November actionable=True
+32 559 45 40	role=button label=Montag, 16. November actionable=True
+81 559 45 40	role=button label=Dienstag, 17. November actionable=True
+129 559 45 40	role=button label=Mittwoch, 18. November actionable=True
+178 559 45 40	role=button label=Donnerstag, 19. November actionable=True
+227 559 45 40	role=button label=Freitag, 20. November actionable=True
+276 559 45 40	role=button label=Samstag, 21. November actionable=True
+325 559 45 40	role=button label=Sonntag, 22. November actionable=True
+32 607 45 40	role=button label=Montag, 23. November actionable=True
+81 607 45 40	role=button label=Dienstag, 24. November actionable=True
+129 607 45 40	role=button label=Mittwoch, 25. November actionable=True
+178 607 45 40	role=button label=Donnerstag, 26. November actionable=True
+227 607 45 40	role=button label=Freitag, 27. November actionable=True
+276 607 45 40	role=button label=Samstag, 28. November actionable=True
+325 607 45 40	role=button label=Sonntag, 29. November actionable=True
+32 655 45 40	role=button label=Heute, Montag, 30. November actionable=True
+32 715 338 64	role=staticText label=Periode, Periode (Prognose), Symptome, Geschlechtsverkehr, Weitere Einträge, Heute
+174 74 53 20	role=staticText label=Zyklus heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+298 62 44 44	id=cycle.info role=button label=Info zu Zyklus actionable=True
+342 62 44 44	id=cycle.home.advancedSettings role=button label=Einstellungen actionable=True
+32 144 338 18	text=Deinen Zyklus kennenlernen lines=1
+32 186 338 58	text=Erfasse deine Periode und Symptome über ein paar Zyklen, dann zeigt dir HealthLog deine Phasen und sagt voraus, was bevorsteht. lines=3
+16 284 370 20	text=Kalender lines=1
+143 341 116 18	text=November 2026 lines=1
+32 388 45 14	text=M lines=1
+81 388 45 14	text=D lines=1
+129 388 45 14	text=M lines=1
+178 388 45 14	text=D lines=1
+227 388 45 14	text=F lines=1
+276 388 45 14	text=S lines=1
+325 388 45 14	text=S lines=1
+343 421 10 18	text=1 lines=1
+50 469 10 18	text=2 lines=1
+98 469 10 18	text=3 lines=1
+147 469 10 18	text=4 lines=1
+196 469 10 18	text=5 lines=1
+245 469 10 18	text=6 lines=1
+294 469 10 18	text=7 lines=1
+343 469 10 18	text=8 lines=1
+50 517 10 18	text=9 lines=1
+94 517 19 18	text=10 lines=1
+142 517 19 18	text=11 lines=1
+191 517 19 18	text=12 lines=1
+240 517 19 18	text=13 lines=1
+289 517 19 18	text=14 lines=1
+338 517 19 18	text=15 lines=1
+45 565 19 18	text=16 lines=1
+94 565 19 18	text=17 lines=1
+142 565 19 18	text=18 lines=1
+191 565 19 18	text=19 lines=1
+240 565 19 18	text=20 lines=1
+289 565 19 18	text=21 lines=1
+338 565 19 18	text=22 lines=1
+45 613 19 18	text=23 lines=1
+94 613 19 18	text=24 lines=1
+142 613 19 18	text=25 lines=1
+191 613 19 18	text=26 lines=1
+240 613 19 18	text=27 lines=1
+289 613 19 18	text=28 lines=1
+338 613 19 18	text=29 lines=1
+45 661 20 18	text=30 lines=1
+52 716 43 14	text=Periode lines=1
+225 716 109 14	text=Periode (Prognose) lines=1
+52 740 60 14	text=Symptome lines=1
+225 740 112 14	text=Geschlechtsverkehr lines=1
+52 764 92 14	text=Weitere Einträge lines=1
+225 764 34 14	text=Heute lines=1
+174 74 53 20	text=Zyklus lines=1
+# koreanLight
+32 144 338 22	role=staticText label=주기를 알아 가는 중 heading=True
+32 190 338 62	role=staticText label=몇 번의 주기 동안 생리와 증상을 기록하면 HealthLog가 주기 단계를 보여 주고 앞으로의 일정을 예측하기 시작해요.
+16 292 370 25	role=staticText label=캘린더 heading=True
+32 341 44 44	role=button label=이전 달 actionable=True
+160 352 81 22	role=staticText label=2026년 11월
+326 341 44 44	role=button label=다음 달 actionable=True
+32 401 45 18	role=staticText label=월
+81 401 45 18	role=staticText label=화
+129 401 45 18	role=staticText label=수
+178 401 45 18	role=staticText label=목
+227 401 45 18	role=staticText label=금
+276 401 45 18	role=staticText label=토
+325 401 45 18	role=staticText label=일
+325 431 45 40	role=button label=11월 1일 일요일 actionable=True
+32 479 45 40	role=button label=11월 2일 월요일 actionable=True
+81 479 45 40	role=button label=11월 3일 화요일 actionable=True
+129 479 45 40	role=button label=11월 4일 수요일 actionable=True
+178 479 45 40	role=button label=11월 5일 목요일 actionable=True
+227 479 45 40	role=button label=11월 6일 금요일 actionable=True
+276 479 45 40	role=button label=11월 7일 토요일 actionable=True
+325 479 45 40	role=button label=11월 8일 일요일 actionable=True
+32 527 45 40	role=button label=11월 9일 월요일 actionable=True
+81 527 45 40	role=button label=11월 10일 화요일 actionable=True
+129 527 45 40	role=button label=11월 11일 수요일 actionable=True
+178 527 45 40	role=button label=11월 12일 목요일 actionable=True
+227 527 45 40	role=button label=11월 13일 금요일 actionable=True
+276 527 45 40	role=button label=11월 14일 토요일 actionable=True
+325 527 45 40	role=button label=11월 15일 일요일 actionable=True
+32 575 45 40	role=button label=11월 16일 월요일 actionable=True
+81 575 45 40	role=button label=11월 17일 화요일 actionable=True
+129 575 45 40	role=button label=11월 18일 수요일 actionable=True
+178 575 45 40	role=button label=11월 19일 목요일 actionable=True
+227 575 45 40	role=button label=11월 20일 금요일 actionable=True
+276 575 45 40	role=button label=11월 21일 토요일 actionable=True
+325 575 45 40	role=button label=11월 22일 일요일 actionable=True
+32 623 45 40	role=button label=11월 23일 월요일 actionable=True
+81 623 45 40	role=button label=11월 24일 화요일 actionable=True
+129 623 45 40	role=button label=11월 25일 수요일 actionable=True
+178 623 45 40	role=button label=11월 26일 목요일 actionable=True
+227 623 45 40	role=button label=11월 27일 금요일 actionable=True
+276 623 45 40	role=button label=11월 28일 토요일 actionable=True
+325 623 45 40	role=button label=11월 29일 일요일 actionable=True
+32 671 45 40	role=button label=오늘, 11월 30일 월요일 actionable=True
+32 731 338 70	role=staticText label=생리, 생리 (예상), 증상, 성관계, 기타 기록, 오늘
+167 71 67 25	role=staticText label=생리 주기 heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+298 62 44 44	id=cycle.info role=button label=생리 주기 정보 actionable=True
+342 62 44 44	id=cycle.home.advancedSettings role=button label=주기 설정 actionable=True
+32 144 338 22	text=주기를 알아 가는 중 lines=1
+32 190 338 62	text=몇 번의 주기 동안 생리와 증상을 기록하면 HealthLog가 주기 단계를 보여 주고 앞으로의 일정을 예측하기 시작해요. lines=3
+16 292 370 25	text=캘린더 lines=1
+160 352 81 22	text=2026년 11월 lines=1
+32 401 45 18	text=월 lines=1
+81 401 45 18	text=화 lines=1
+129 401 45 18	text=수 lines=1
+178 401 45 18	text=목 lines=1
+227 401 45 18	text=금 lines=1
+276 401 45 18	text=토 lines=1
+325 401 45 18	text=일 lines=1
+343 437 10 18	text=1 lines=1
+50 485 10 18	text=2 lines=1
+98 485 10 18	text=3 lines=1
+147 485 10 18	text=4 lines=1
+196 485 10 18	text=5 lines=1
+245 485 10 18	text=6 lines=1
+294 485 10 18	text=7 lines=1
+343 485 10 18	text=8 lines=1
+50 533 10 18	text=9 lines=1
+94 533 19 18	text=10 lines=1
+142 533 19 18	text=11 lines=1
+191 533 19 18	text=12 lines=1
+240 533 19 18	text=13 lines=1
+289 533 19 18	text=14 lines=1
+338 533 19 18	text=15 lines=1
+45 581 19 18	text=16 lines=1
+94 581 19 18	text=17 lines=1
+142 581 19 18	text=18 lines=1
+191 581 19 18	text=19 lines=1
+240 581 19 18	text=20 lines=1
+289 581 19 18	text=21 lines=1
+338 581 19 18	text=22 lines=1
+45 629 19 18	text=23 lines=1
+94 629 19 18	text=24 lines=1
+142 629 19 18	text=25 lines=1
+191 629 19 18	text=26 lines=1
+240 629 19 18	text=27 lines=1
+289 629 19 18	text=28 lines=1
+338 629 19 18	text=29 lines=1
+45 677 20 18	text=30 lines=1
+52 731 23 18	text=생리 lines=1
+225 731 57 18	text=생리 (예상) lines=1
+52 757 23 18	text=증상 lines=1
+225 757 34 18	text=성관계 lines=1
+52 783 48 18	text=기타 기록 lines=1
+225 783 23 18	text=오늘 lines=1
+167 71 67 25	text=생리 주기 lines=1

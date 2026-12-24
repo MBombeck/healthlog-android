@@ -6,8 +6,7 @@
 16 165 370 239	id=medications.card.mir role=button label=Ramipril 5 mg. Blood pressure. 30-day compliance: 93 percent, From Apple Health, Last intake: —, Next intake: — actionable=True heading=True
 16 428 354 15	role=staticText label=Archived heading=True
 378 428 8 14	role=staticText label=2 archived entries
-16 451 370 44	role=button actionable=True
-16 451 370 44	role=staticText label=Collapse list
+16 451 370 44	role=button label=Collapse list actionable=True
 16 511 370 44	role=staticText label=Doxycyclin, Ended
 342 511 44 44	id=medications.archived.open.end role=button label=Open Doxycyclin actionable=True
 16 567 370 44	role=staticText label=Amoxicillin, 500 mg
@@ -18,7 +17,7 @@
 32 184 290 20	text=Ramipril 5 mg lines=1
 57 233 109 14	text=From Apple Health lines=1
 40 268 89 14	text=Blood pressure lines=1
-32 264 0 0	text=Blood pressure
+32 264 89 14	text=Blood pressure lines=1
 32 298 77 18	text=Last intake lines=1
 355 298 15 18	text=— lines=1
 32 320 80 18	text=Next intake lines=1
@@ -39,8 +38,7 @@
 16 43 370 546	id=medications.card.mir role=button label=Ramipril 5 mg. Blutdrucksenker. 30-Tage-Therapietreue: 93 Prozent, aus Apple Health, Letzte Einnahme: —, Nächste Einnahme: — actionable=True heading=True
 16 613 370 30	role=staticText label=Archiviert heading=True
 16 646 15 29	role=staticText label=2 archivierte Einträge
-16 683 370 44	role=button actionable=True
-16 683 370 44	role=staticText label=Liste zuklappen
+16 683 370 44	role=button label=Liste zuklappen actionable=True
 16 743 370 131	role=staticText label=Doxycyclin, Beendet
 16 810 64 64	id=medications.archived.open.end role=button label=Doxycyclin öffnen actionable=True
 16 886 370 131	role=staticText label=Amoxicillin, 500 mg
@@ -51,7 +49,7 @@
 32 59 179 35	text=Ramipril 5 mg lines=1
 70 154 185 29	text=aus Apple Health lines=1
 40 202 179 29	text=Blutdrucksenker lines=1
-32 198 0 0	text=Blutdrucksenker
+32 198 179 29	text=Blutdrucksenker lines=1
 32 247 200 32	text=Letzte Einnahme lines=1
 32 281 26 32	text=— lines=1
 32 318 225 32	text=Nächste Einnahme lines=1
@@ -72,8 +70,7 @@
 16 165 370 259	id=medications.card.mir role=button label=Ramipril 5 mg. Blutdrucksenker. 30-Tage-Therapietreue: 93 Prozent, aus Apple Health, Letzte Einnahme: —, Nächste Einnahme: — actionable=True heading=True
 16 448 354 15	role=staticText label=Archiviert heading=True
 378 448 8 14	role=staticText label=2 archivierte Einträge
-16 471 370 44	role=button actionable=True
-16 471 370 44	role=staticText label=Liste zuklappen
+16 471 370 44	role=button label=Liste zuklappen actionable=True
 16 531 370 44	role=staticText label=Doxycyclin, Beendet
 342 531 44 44	id=medications.archived.open.end role=button label=Doxycyclin öffnen actionable=True
 16 587 370 44	role=staticText label=Amoxicillin, 500 mg
@@ -84,7 +81,7 @@
 32 184 290 20	text=Ramipril 5 mg lines=1
 57 233 100 14	text=aus Apple Health lines=1
 40 268 97 14	text=Blutdrucksenker lines=1
-32 264 0 0	text=Blutdrucksenker
+32 264 97 14	text=Blutdrucksenker lines=1
 32 298 117 18	text=Letzte Einnahme lines=1
 355 298 15 18	text=— lines=1
 32 320 131 18	text=Nächste Einnahme lines=1
@@ -105,8 +102,7 @@
 16 174 370 278	id=medications.card.mir role=button label=Ramipril 5 mg. 혈압. 30일 복약 순응도: 93퍼센트, Apple Health에서 가져옴, 마지막 복용: —, 다음 복용: — actionable=True heading=True
 16 476 354 19	role=staticText label=보관됨 heading=True
 378 478 8 14	role=staticText label=보관한 항목 2개
-16 503 370 44	role=button actionable=True
-16 503 370 44	role=staticText label=목록 접기
+16 503 370 44	role=button label=목록 접기 actionable=True
 16 563 370 44	role=staticText label=Doxycyclin, 종료
 342 563 44 44	id=medications.archived.open.end role=button label=Doxycyclin 열기 actionable=True
 16 619 370 44	role=staticText label=Amoxicillin, 500 mg
@@ -117,7 +113,7 @@
 32 193 290 20	text=Ramipril 5 mg lines=1
 57 242 136 18	text=Apple Health에서 가져옴 lines=1
 40 280 23 18	text=혈압 lines=1
-32 276 0 0	text=혈압
+32 276 23 18	text=혈압 lines=1
 32 314 73 22	text=마지막 복용 lines=1
 355 317 15 18	text=— lines=1
 32 340 59 22	text=다음 복용 lines=1

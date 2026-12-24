@@ -1,0 +1,132 @@
+# englishDark
+16 12 370 475	id=setup.card role=other
+32 28 244 18	role=staticText label=Finish setting up heading=True
+300 30 70 15	id=setup.card.progress role=staticText label=2 of 8 done
+32 66 338 44	id=setup.card.task.resume role=button label=Continue setting up, Continue actionable=True
+32 126 338 54	id=setup.card.task.second-factor role=button label=By Dec 1, 2026 actionable=True
+32 197 338 44	id=setup.card.task.about-you role=button label=Not set up actionable=True
+32 257 338 44	id=setup.card.task.reading role=button label=Not set up actionable=True
+32 317 338 44	id=setup.card.task.source role=button label=Not set up actionable=True
+32 377 338 54	id=setup.card.task.second-channel role=button label=Not set up actionable=True
+16 443 181 44	id=setup.card.toggleDone role=button label=Show the 2 done value=Collapsed actionable=True
+205 443 181 44	id=setup.card.hide role=button label=Hide this card actionable=True
+32 28 244 18	text=Finish setting up lines=1
+300 30 70 15	text=2 of 8 done lines=1
+70 79 138 18	text=Continue setting up lines=1
+281 79 66 18	text=Continue lines=1
+70 126 141 38	text=Add a second factor lines=2
+70 166 130 14	text=Required on this server lines=1
+261 146 86 14	text=By Dec 1, 2026 lines=1
+70 202 108 18	text=Medical history lines=1
+70 222 139 14	text=Height, date of birth, sex lines=1
+287 212 60 14	text=Not set up lines=1
+70 260 185 38	text=Log your first measurement lines=2
+287 271 60 14	text=Not set up lines=1
+70 330 159 18	text=Connect a data source lines=1
+287 331 60 14	text=Not set up lines=1
+70 377 185 38	text=A second way for reminders lines=2
+70 417 93 14	text=Telegram or ntfy lines=1
+287 397 60 14	text=Not set up lines=1
+37 456 120 18	text=Show the 2 done lines=1
+246 456 98 18	text=Hide this card lines=1
+16 443 120 18	text=Show the 2 done lines=1
+16 443 98 18	text=Hide this card lines=1
+# germanLargestFont
+16 12 370 1119	id=setup.card role=other
+32 28 296 32	role=staticText label=Einrichtung abschließen heading=True
+32 68 168 30	id=setup.card.progress role=staticText label=2 von 8 erledigt
+32 118 338 101	id=setup.card.task.resume role=button label=Einrichtung fortsetzen, Fortsetzen actionable=True
+32 235 338 170	id=setup.card.task.second-factor role=button label=Bis 1. Dez. 2026 actionable=True
+32 421 338 161	id=setup.card.task.about-you role=button label=Nicht eingerichtet actionable=True
+32 598 338 138	id=setup.card.task.reading role=button label=Nicht eingerichtet actionable=True
+32 752 338 95	id=setup.card.task.source role=button label=Nicht eingerichtet actionable=True
+32 862 338 168	id=setup.card.task.second-channel role=button label=Nicht eingerichtet actionable=True
+16 1043 370 44	id=setup.card.toggleDone role=button label=Die 2 erledigten zeigen value=Eingeklappt actionable=True
+16 1087 370 44	id=setup.card.hide role=button label=Karte ausblenden actionable=True
+32 28 296 32	text=Einrichtung abschließen lines=1
+32 68 168 30	text=2 von 8 erledigt lines=1
+32 150 264 32	text=Einrichtung fortsetzen lines=1
+32 187 131 32	text=Fortsetzen lines=1
+32 273 307 68	text=Zweiten Faktor hinzufügen lines=2
+32 343 261 29	text=Auf diesem Server Pflicht lines=1
+63 376 169 29	text=Bis 1. Dez. 2026 lines=1
+32 454 128 32	text=Anamnese lines=1
+32 488 307 61	text=Größe, Geburtsdatum, Geschlecht lines=2
+32 553 190 29	text=Nicht eingerichtet lines=1
+32 635 307 68	text=Ersten Messwert erfassen lines=2
+32 707 190 29	text=Nicht eingerichtet lines=1
+32 781 269 32	text=Datenquelle verbinden lines=1
+32 818 190 29	text=Nicht eingerichtet lines=1
+32 899 307 68	text=Zweiter Weg für Erinnerungen lines=2
+32 969 194 29	text=Telegram oder ntfy lines=1
+32 1002 190 29	text=Nicht eingerichtet lines=1
+45 1049 279 32	text=Die 2 erledigten zeigen lines=1
+93 1093 216 32	text=Karte ausblenden lines=1
+16 1043 149 104	text=Die 2 erledigten zeigen lines=3
+16 1043 181 68	text=Karte ausblenden lines=2
+# germanLight
+16 12 370 541	id=setup.card role=other
+32 28 219 18	role=staticText label=Einrichtung abschließen heading=True
+275 30 95 15	id=setup.card.progress role=staticText label=2 von 8 erledigt
+32 66 338 44	id=setup.card.task.resume role=button label=Einrichtung fortsetzen, Fortsetzen actionable=True
+32 126 338 70	id=setup.card.task.second-factor role=button label=Bis 1. Dez. 2026 actionable=True
+32 213 338 50	id=setup.card.task.about-you role=button label=Nicht eingerichtet actionable=True
+32 279 338 44	id=setup.card.task.reading role=button label=Nicht eingerichtet actionable=True
+32 339 338 44	id=setup.card.task.source role=button label=Nicht eingerichtet actionable=True
+32 399 338 54	id=setup.card.task.second-channel role=button label=Nicht eingerichtet actionable=True
+16 465 370 44	id=setup.card.toggleDone role=button label=Die 2 erledigten zeigen value=Eingeklappt actionable=True
+16 509 370 44	id=setup.card.hide role=button label=Karte ausblenden actionable=True
+32 28 219 18	text=Einrichtung abschließen lines=1
+275 30 95 15	text=2 von 8 erledigt lines=1
+70 79 156 18	text=Einrichtung fortsetzen lines=1
+270 79 77 18	text=Fortsetzen lines=1
+70 126 135 38	text=Zweiten Faktor hinzufügen lines=2
+70 166 135 30	text=Auf diesem Server Pflicht lines=2
+255 154 92 14	text=Bis 1. Dez. 2026 lines=1
+70 213 75 18	text=Anamnese lines=1
+70 233 142 30	text=Größe, Geburtsdatum, Geschlecht lines=2
+244 231 103 14	text=Nicht eingerichtet lines=1
+70 282 142 38	text=Ersten Messwert erfassen lines=2
+244 294 103 14	text=Nicht eingerichtet lines=1
+70 342 142 38	text=Datenquelle verbinden lines=2
+244 354 103 14	text=Nicht eingerichtet lines=1
+70 399 142 38	text=Zweiter Weg für Erinnerungen lines=2
+70 439 107 14	text=Telegram oder ntfy lines=1
+244 419 103 14	text=Nicht eingerichtet lines=1
+110 478 164 18	text=Die 2 erledigten zeigen lines=1
+138 522 126 18	text=Karte ausblenden lines=1
+16 465 162 38	text=Die 2 erledigten zeigen lines=2
+16 465 126 18	text=Karte ausblenden lines=1
+# koreanLight
+16 12 370 476	id=setup.card role=other
+32 28 226 22	role=staticText label=설정 마치기 heading=True
+282 30 88 19	id=setup.card.progress role=staticText label=8개 중 2개 완료
+32 70 338 44	id=setup.card.task.resume role=button label=설정 계속하기, 계속 actionable=True
+32 130 338 62	id=setup.card.task.second-factor role=button label=2026년 12월 1일까지 actionable=True
+32 208 338 44	id=setup.card.task.about-you role=button label=설정 안 됨 actionable=True
+32 268 338 44	id=setup.card.task.reading role=button label=설정 안 됨 actionable=True
+32 328 338 44	id=setup.card.task.source role=button label=설정 안 됨 actionable=True
+32 388 338 44	id=setup.card.task.second-channel role=button label=설정 안 됨 actionable=True
+16 444 181 44	id=setup.card.toggleDone role=button label=완료된 항목 2 개 보기 value=접힘 actionable=True
+205 444 181 44	id=setup.card.hide role=button label=이 카드 숨기기 actionable=True
+32 28 226 22	text=설정 마치기 lines=1
+282 30 88 19	text=8개 중 2개 완료 lines=1
+70 81 87 22	text=설정 계속하기 lines=1
+319 81 28 22	text=계속 lines=1
+70 130 123 42	text=2단계 인증 수단 추가 lines=2
+70 174 85 18	text=이 서버에서 필수 lines=1
+242 144 105 34	text=2026년 12월 1일까지 lines=2
+70 209 28 22	text=병력 lines=1
+70 233 92 18	text=키, 생년월일, 성별 lines=1
+295 221 52 18	text=설정 안 됨 lines=1
+70 279 77 22	text=첫 측정 기록 lines=1
+295 281 52 18	text=설정 안 됨 lines=1
+70 339 105 22	text=데이터 소스 연결 lines=1
+295 341 52 18	text=설정 안 됨 lines=1
+70 389 154 22	text=알림을 받을 두 번째 방법 lines=1
+70 413 104 18	text=Telegram 또는 ntfy lines=1
+295 401 52 18	text=설정 안 됨 lines=1
+30 455 135 22	text=완료된 항목 2 개 보기 lines=1
+250 455 91 22	text=이 카드 숨기기 lines=1
+16 444 135 22	text=완료된 항목 2 개 보기 lines=1
+16 444 91 22	text=이 카드 숨기기 lines=1

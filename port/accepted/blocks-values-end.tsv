@@ -8,17 +8,17 @@
 205 207 78 69	role=other label=Ø Periode 5 Tage
 291 207 78 69	role=other label=Längster Zyklus im Jahr 31 Tage
 16 324 370 15	role=staticText label=Kennzahl, Kachel, Rasterzelle heading=True
-32 363 98 41	role=other label=72.4 kg
+32 363 97 41	role=other label=72.4 kg
 32 416 52 33	role=other label=83%
-32 461 107 18	role=other label=71.2 to 73.1 kg
-32 491 53 18	role=other label=-0.8 kg
+32 461 109 18	role=other label=71.2 to 73.1 kg
+32 491 51 18	role=other label=-0.8 kg
 32 521 15 18	role=other label=No data
 32 551 52 14	role=staticText label=Minimum
-32 568 56 20	role=other label=71.2 kg
+32 568 55 20	role=other label=71.2 kg
 150 551 31 14	role=staticText label=Mittel
-150 568 56 20	role=other label=72.0 kg
+150 568 55 20	role=other label=72.0 kg
 268 551 55 14	role=staticText label=Maximum
-268 568 56 20	role=other label=73.1 kg
+268 568 55 20	role=other label=73.1 kg
 16 628 370 15	role=staticText label=Leer in einer Karte heading=True
 32 667 45 15	role=staticText label=Verlauf heading=True
 32 691 338 18	role=staticText label=Noch keine Einnahmen erfasst.
@@ -48,23 +48,23 @@
 319 237 23 20	text=31 lines=1
 317 259 27 14	text=Tage lines=1
 16 324 370 15	text=Kennzahl, Kachel, Rasterzelle lines=1
-32 363 78 41	text=72.4 lines=1
-110 381 20 18	text= kg lines=1
+32 363 77 41	text=72.4 lines=1
+109 381 20 18	text= kg lines=1
 32 416 37 33	text=83 lines=1
 69 428 15 18	text=% lines=1
-32 461 88 18	text=71.2 to 73.1 lines=1
-120 461 20 18	text= kg lines=1
-32 491 33 18	text=-0.8 lines=1
-65 491 20 18	text= kg lines=1
+32 461 89 18	text=71.2 to 73.1 lines=1
+121 461 20 18	text= kg lines=1
+32 491 31 18	text=-0.8 lines=1
+63 491 20 18	text= kg lines=1
 32 551 52 14	text=Minimum lines=1
-32 568 40 20	text=71.2 lines=1
-72 573 16 14	text= kg lines=1
+32 568 39 20	text=71.2 lines=1
+71 573 16 14	text= kg lines=1
 150 551 31 14	text=Mittel lines=1
-150 568 40 20	text=72.0 lines=1
-190 573 16 14	text= kg lines=1
+150 568 39 20	text=72.0 lines=1
+189 573 16 14	text= kg lines=1
 268 551 55 14	text=Maximum lines=1
-268 568 40 20	text=73.1 lines=1
-308 573 16 14	text= kg lines=1
+268 568 39 20	text=73.1 lines=1
+307 573 16 14	text= kg lines=1
 16 628 370 15	text=Leer in einer Karte lines=1
 32 667 45 15	text=Verlauf lines=1
 32 691 338 18	text=Noch keine Einnahmen erfasst. lines=1
@@ -85,17 +85,17 @@
 32 -161 165 128	role=other label=Ø Periode 5 Tage
 205 -161 165 128	role=other label=Längster Zyklus im Jahr 31 Tage
 16 15 370 30	role=staticText label=Kennzahl, Kachel, Rasterzelle heading=True
-32 68 128 50	role=other label=72,4 kg
+32 68 126 50	role=other label=72,4 kg
 32 130 77 45	role=other label=83 %
-32 187 201 32	role=other label=71,2 bis 73,1 kg
-32 231 92 32	role=other label=-0,8 kg
+32 187 198 32	role=other label=71,2 bis 73,1 kg
+32 231 86 32	role=other label=-0,8 kg
 32 275 26 32	role=other label=Keine Daten
 32 320 96 29	role=staticText label=Minimum
-32 350 96 35	role=other label=71,2 kg
+32 350 95 35	role=other label=71,2 kg
 150 320 58 29	role=staticText label=Mittel
-150 350 96 35	role=other label=72,0 kg
+150 350 95 35	role=other label=72,0 kg
 268 320 102 61	role=staticText label=Maximum
-268 382 96 35	role=other label=73,1 kg
+268 382 95 35	role=other label=73,1 kg
 16 457 370 30	role=staticText label=Leer in einer Karte heading=True
 32 511 81 30	role=staticText label=Verlauf heading=True
 32 548 338 68	role=staticText label=Noch keine Einnahmen erfasst.
@@ -112,50 +112,50 @@
 32 -432 63 32	text=92 % lines=1
 32 -378 259 32	text=7-Tage-Therapietreue lines=1
 32 -344 63 32	text=64 % lines=1
-69 -281 91 29	text=Ø Länge lines=1
-95 -251 38 35	text=28 lines=1
+70 -281 90 28	text=Ø Länge lines=1
+95 -251 39 35	text=28 lines=1
 89 -214 51 29	text=Tage lines=1
-216 -281 143 29	text=Schwankung lines=1
+218 -281 140 28	text=Schwankung lines=1
 278 -251 19 35	text=1 lines=1
 262 -214 51 29	text=Tage lines=1
-61 -161 106 29	text=Ø Periode lines=1
+62 -161 105 28	text=Ø Periode lines=1
 105 -131 19 35	text=5 lines=1
 89 -94 51 29	text=Tage lines=1
-205 -161 165 61	text=Längster Zyklus im Jahr lines=2
-268 -99 38 35	text=31 lines=1
+205 -161 165 60	text=Längster Zyklus im Jahr lines=2
+268 -99 39 35	text=31 lines=1
 262 -62 51 29	text=Tage lines=1
 16 15 370 30	text=Kennzahl, Kachel, Rasterzelle lines=1
-32 68 95 50	text=72,4 lines=1
-127 82 33 32	text= kg lines=1
-32 68 0 0	text=72,4
-32 68 0 0	text=kg
+32 68 94 50	text=72,4 lines=1
+126 82 33 32	text= kg lines=1
+32 68 93 49	text=72,4 lines=1
+32 68 29 32	text=kg lines=1
 32 130 50 45	text=83 lines=1
 82 140 27 32	text= % lines=1
-32 130 0 0	text=83
-32 130 0 0	text=%
-32 187 168 32	text=71,2 bis 73,1 lines=1
-200 187 33 32	text= kg lines=1
-32 187 0 0	text=71,2 bis 73,1
-32 187 0 0	text=kg
-32 231 59 32	text=-0,8 lines=1
-91 231 33 32	text= kg lines=1
-32 231 0 0	text=-0,8
-32 231 0 0	text=kg
+32 130 49 44	text=83 lines=1
+32 130 23 32	text=% lines=1
+32 187 165 32	text=71,2 bis 73,1 lines=1
+197 187 33 32	text= kg lines=1
+32 187 165 32	text=71,2 bis 73,1 lines=1
+32 187 29 32	text=kg lines=1
+32 231 53 32	text=-0,8 lines=1
+85 231 33 32	text= kg lines=1
+32 231 53 32	text=-0,8 lines=1
+32 231 29 32	text=kg lines=1
 32 320 96 29	text=Minimum lines=1
-32 350 67 35	text=71,2 lines=1
-99 355 29 29	text= kg lines=1
-32 350 0 0	text=71,2
-32 350 0 0	text=kg
+32 350 66 35	text=71,2 lines=1
+98 355 29 29	text= kg lines=1
+32 350 66 35	text=71,2 lines=1
+32 350 25 29	text=kg lines=1
 150 320 58 29	text=Mittel lines=1
-150 350 67 35	text=72,0 lines=1
-217 355 29 29	text= kg lines=1
-150 350 0 0	text=72,0
-150 350 0 0	text=kg
+150 350 66 35	text=72,0 lines=1
+216 355 29 29	text= kg lines=1
+150 350 66 35	text=72,0 lines=1
+150 350 25 29	text=kg lines=1
 268 320 102 61	text=Maximum lines=2
-268 382 67 35	text=73,1 lines=1
-335 387 29 29	text= kg lines=1
-268 382 0 0	text=73,1
-268 382 0 0	text=kg
+268 382 66 35	text=73,1 lines=1
+334 387 29 29	text= kg lines=1
+268 382 66 35	text=73,1 lines=1
+268 382 25 29	text=kg lines=1
 16 457 370 30	text=Leer in einer Karte lines=1
 32 511 81 30	text=Verlauf lines=1
 32 548 338 68	text=Noch keine Einnahmen erfasst. lines=2
@@ -176,17 +176,17 @@
 205 207 78 69	role=other label=Ø Periode 5 Tage
 291 207 78 69	role=other label=Längster Zyklus im Jahr 31 Tage
 16 324 370 15	role=staticText label=Kennzahl, Kachel, Rasterzelle heading=True
-32 363 98 41	role=other label=72,4 kg
-32 416 54 33	role=other label=83 %
-32 461 114 18	role=other label=71,2 bis 73,1 kg
-32 491 53 18	role=other label=-0,8 kg
+32 363 97 41	role=other label=72,4 kg
+32 416 55 33	role=other label=83 %
+32 461 116 18	role=other label=71,2 bis 73,1 kg
+32 491 51 18	role=other label=-0,8 kg
 32 521 15 18	role=other label=Keine Daten
 32 551 52 14	role=staticText label=Minimum
-32 568 56 20	role=other label=71,2 kg
+32 568 55 20	role=other label=71,2 kg
 150 551 31 14	role=staticText label=Mittel
-150 568 56 20	role=other label=72,0 kg
+150 568 55 20	role=other label=72,0 kg
 268 551 55 14	role=staticText label=Maximum
-268 568 56 20	role=other label=73,1 kg
+268 568 55 20	role=other label=73,1 kg
 16 628 370 15	role=staticText label=Leer in einer Karte heading=True
 32 667 45 15	role=staticText label=Verlauf heading=True
 32 691 338 18	role=staticText label=Noch keine Einnahmen erfasst.
@@ -216,23 +216,23 @@
 319 237 23 20	text=31 lines=1
 317 259 27 14	text=Tage lines=1
 16 324 370 15	text=Kennzahl, Kachel, Rasterzelle lines=1
-32 363 78 41	text=72,4 lines=1
-110 381 20 18	text= kg lines=1
+32 363 77 41	text=72,4 lines=1
+109 381 20 18	text= kg lines=1
 32 416 37 33	text=83 lines=1
 69 428 17 18	text= % lines=1
-32 461 95 18	text=71,2 bis 73,1 lines=1
-127 461 20 18	text= kg lines=1
-32 491 33 18	text=-0,8 lines=1
-65 491 20 18	text= kg lines=1
+32 461 96 18	text=71,2 bis 73,1 lines=1
+128 461 20 18	text= kg lines=1
+32 491 31 18	text=-0,8 lines=1
+63 491 20 18	text= kg lines=1
 32 551 52 14	text=Minimum lines=1
-32 568 40 20	text=71,2 lines=1
-72 573 16 14	text= kg lines=1
+32 568 39 20	text=71,2 lines=1
+71 573 16 14	text= kg lines=1
 150 551 31 14	text=Mittel lines=1
-150 568 40 20	text=72,0 lines=1
-190 573 16 14	text= kg lines=1
+150 568 39 20	text=72,0 lines=1
+189 573 16 14	text= kg lines=1
 268 551 55 14	text=Maximum lines=1
-268 568 40 20	text=73,1 lines=1
-308 573 16 14	text= kg lines=1
+268 568 39 20	text=73,1 lines=1
+307 573 16 14	text= kg lines=1
 16 628 370 15	text=Leer in einer Karte lines=1
 32 667 45 15	text=Verlauf lines=1
 32 691 338 18	text=Noch keine Einnahmen erfasst. lines=1
@@ -253,17 +253,17 @@
 205 207 78 69	role=other label=Ø Periode 5 Tage
 291 207 78 69	role=other label=Längster Zyklus im Jahr 31 Tage
 16 324 370 15	role=staticText label=Kennzahl, Kachel, Rasterzelle heading=True
-32 363 98 41	role=other label=72.4 kg
+32 363 97 41	role=other label=72.4 kg
 32 416 52 33	role=other label=83%
-32 461 94 18	role=other label=71.2~73.1 kg
-32 491 53 18	role=other label=-0.8 kg
+32 461 97 18	role=other label=71.2~73.1 kg
+32 491 51 18	role=other label=-0.8 kg
 32 521 15 18	role=other label=데이터 없음
 32 551 52 14	role=staticText label=Minimum
-32 568 56 20	role=other label=71.2 kg
+32 568 55 20	role=other label=71.2 kg
 150 551 31 14	role=staticText label=Mittel
-150 568 56 20	role=other label=72.0 kg
+150 568 55 20	role=other label=72.0 kg
 268 551 55 14	role=staticText label=Maximum
-268 568 56 20	role=other label=73.1 kg
+268 568 55 20	role=other label=73.1 kg
 16 628 370 15	role=staticText label=Leer in einer Karte heading=True
 32 667 45 15	role=staticText label=Verlauf heading=True
 32 691 338 18	role=staticText label=Noch keine Einnahmen erfasst.
@@ -293,23 +293,23 @@
 319 237 23 20	text=31 lines=1
 317 259 27 14	text=Tage lines=1
 16 324 370 15	text=Kennzahl, Kachel, Rasterzelle lines=1
-32 363 78 41	text=72.4 lines=1
-110 381 20 18	text= kg lines=1
+32 363 77 41	text=72.4 lines=1
+109 381 20 18	text= kg lines=1
 32 416 37 33	text=83 lines=1
 69 428 15 18	text=% lines=1
-32 461 75 18	text=71.2~73.1 lines=1
-107 461 20 18	text= kg lines=1
-32 491 33 18	text=-0.8 lines=1
-65 491 20 18	text= kg lines=1
+32 461 77 18	text=71.2~73.1 lines=1
+109 461 20 18	text= kg lines=1
+32 491 31 18	text=-0.8 lines=1
+63 491 20 18	text= kg lines=1
 32 551 52 14	text=Minimum lines=1
-32 568 40 20	text=71.2 lines=1
-72 573 16 14	text= kg lines=1
+32 568 39 20	text=71.2 lines=1
+71 573 16 14	text= kg lines=1
 150 551 31 14	text=Mittel lines=1
-150 568 40 20	text=72.0 lines=1
-190 573 16 14	text= kg lines=1
+150 568 39 20	text=72.0 lines=1
+189 573 16 14	text= kg lines=1
 268 551 55 14	text=Maximum lines=1
-268 568 40 20	text=73.1 lines=1
-308 573 16 14	text= kg lines=1
+268 568 39 20	text=73.1 lines=1
+307 573 16 14	text= kg lines=1
 16 628 370 15	text=Leer in einer Karte lines=1
 32 667 45 15	text=Verlauf lines=1
 32 691 338 18	text=Noch keine Einnahmen erfasst. lines=1

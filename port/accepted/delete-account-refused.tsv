@@ -1,0 +1,103 @@
+# englishDark
+16 144 190 20	role=staticText label=Type DELETE to confirm.
+16 180 370 34	id=deleteAccount.confirmField role=textField label=DELETE value=DELETE actionable=True
+16 230 370 48	id=deleteAccount.deleteButton role=button label=Delete account forever actionable=True
+16 286 370 48	role=button label=Back actionable=True
+16 350 153 14	role=other label=Error: Deletion failed: refused
+89 90 223 20	role=staticText label=Delete account permanently heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Close actionable=True
+16 144 190 20	text=Type DELETE to confirm. lines=1
+16 180 370 34	text=DELETE lines=1
+125 244 180 20	text=Delete account forever lines=1
+97 243 180 20	text=Delete account forever lines=1
+97 243 178 20	text=Delete account forever lines=1
+97 243 178 20	text=Delete account forever lines=1
+181 300 40 20	text=Back lines=1
+181 300 39 20	text=Back lines=1
+181 300 39 20	text=Back lines=1
+16 230 40 20	text=Back lines=1
+16 230 39 20	text=Back lines=1
+16 230 39 20	text=Back lines=1
+16 230 122 20	text=Delete account forever lines=1
+16 230 149 20	text=Delete account forever lines=1
+16 230 149 17	text=Delete account forever lines=1
+16 230 149 42	text=Delete account forever lines=2
+39 350 130 14	text=Deletion failed: refused lines=1
+89 90 223 20	text=Delete account permanently lines=1
+# germanLargestFont
+16 144 370 72	role=staticText label=Tippe LÖSCHEN um zu bestätigen.
+16 232 370 42	id=deleteAccount.confirmField role=textField label=LÖSCHEN value=LÖSCHEN actionable=True
+16 290 370 48	id=deleteAccount.deleteButton role=button label=Konto endgültig löschen actionable=True
+16 346 370 48	role=button label=Zurück actionable=True
+16 410 370 61	role=other label=Fehler: Löschen fehlgeschlagen: refused
+84 90 233 20	role=staticText label=Konto unwiderruflich löschen heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Schließen actionable=True
+16 144 370 72	text=Tippe LÖSCHEN um zu bestätigen. lines=2
+16 232 370 42	text=LÖSCHEN lines=1
+42 297 318 35	text=Konto endgültig löschen lines=1
+42 297 297 35	text=Konto endgültig löschen lines=1
+42 297 319 35	text=Konto endgültig löschen
+42 297 0 0	text=a a
+42 297 0 0	text=aa
+42 297 78 35	text=Konto lines=1
+42 297 124 35	text=endgültig lines=1
+42 297 103 35	text=löschen lines=1
+155 353 93 35	text=Zurück lines=1
+155 353 93 35	text=Zurück
+155 353 0 0	text=a a
+155 353 0 0	text=aa
+155 353 93 35	text=Zurück lines=1
+53 410 333 61	text=Löschen fehlgeschlagen: refused lines=2
+84 90 233 20	text=Konto unwiderruflich löschen lines=1
+# germanLight
+16 144 265 20	role=staticText label=Tippe LÖSCHEN um zu bestätigen.
+16 180 370 34	id=deleteAccount.confirmField role=textField label=LÖSCHEN value=LÖSCHEN actionable=True
+16 230 370 48	id=deleteAccount.deleteButton role=button label=Konto endgültig löschen actionable=True
+16 286 370 48	role=button label=Zurück actionable=True
+16 350 210 14	role=other label=Fehler: Löschen fehlgeschlagen: refused
+84 90 233 20	role=staticText label=Konto unwiderruflich löschen heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Schließen actionable=True
+16 144 265 20	text=Tippe LÖSCHEN um zu bestätigen. lines=1
+16 180 370 34	text=LÖSCHEN lines=1
+119 244 192 20	text=Konto endgültig löschen lines=1
+91 243 192 20	text=Konto endgültig löschen lines=1
+91 243 190 20	text=Konto endgültig löschen lines=1
+91 243 190 20	text=Konto endgültig löschen lines=1
+173 300 57 20	text=Zurück lines=1
+173 300 56 20	text=Zurück lines=1
+173 300 56 20	text=Zurück lines=1
+16 230 57 20	text=Zurück lines=1
+16 230 56 20	text=Zurück lines=1
+16 230 56 20	text=Zurück lines=1
+16 230 122 20	text=Konto endgültig löschen lines=1
+16 230 149 20	text=Konto endgültig löschen lines=1
+16 230 149 16	text=Konto endgültig löschen lines=1
+16 230 149 42	text=Konto endgültig löschen lines=2
+39 350 188 14	text=Löschen fehlgeschlagen: refused lines=1
+84 90 233 20	text=Konto unwiderruflich löschen lines=1
+# koreanLight
+16 144 242 25	role=staticText label=확인하려면 삭제을(를) 입력하세요.
+16 185 370 34	id=deleteAccount.confirmField role=textField label=삭제 value=삭제 actionable=True
+16 235 181 48	role=button label=뒤로 actionable=True
+205 235 181 48	id=deleteAccount.deleteButton role=button label=계정 영구 삭제 actionable=True
+16 299 121 18	role=other label=오류: 삭제 실패: refused
+150 87 102 25	role=staticText label=계정 영구 삭제 heading=True
+16 78 44 44	id=hl.sheet.close role=button label=닫기 actionable=True
+16 144 242 25	text=확인하려면 삭제을(를) 입력하세요. lines=1
+16 185 370 34	text=삭제 lines=1
+91 247 32 25	text=뒤로 lines=1
+91 247 31 25	text=뒤로 lines=1
+91 247 31 25	text=뒤로 lines=1
+258 247 102 25	text=계정 영구 삭제 lines=1
+231 247 102 25	text=계정 영구 삭제 lines=1
+231 247 100 25	text=계정 영구 삭제 lines=1
+231 247 100 25	text=계정 영구 삭제 lines=1
+16 235 102 25	text=계정 영구 삭제 lines=1
+16 235 102 25	text=계정 영구 삭제 lines=1
+16 235 100 25	text=계정 영구 삭제 lines=1
+16 235 100 25	text=계정 영구 삭제 lines=1
+16 235 32 25	text=뒤로 lines=1
+16 235 31 25	text=뒤로 lines=1
+16 235 31 25	text=뒤로 lines=1
+39 299 98 18	text=삭제 실패: refused lines=1
+150 87 102 25	text=계정 영구 삭제 lines=1

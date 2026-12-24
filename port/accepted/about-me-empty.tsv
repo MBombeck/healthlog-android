@@ -1,0 +1,222 @@
+# englishDark
+0 0 402 874	id=aboutMe.screen role=other
+32 144 338 18	role=staticText label=Profile heading=True
+32 182 338 18	role=staticText label=Name, Not set
+32 216 338 18	role=staticText label=Email, person@example.org
+32 274 338 18	role=staticText label=Body data heading=True
+32 313 338 18	role=staticText label=Height, Not set
+32 347 338 18	role=staticText label=Biological sex, Not set
+32 381 338 18	role=staticText label=Date of birth, Not set
+32 415 338 18	role=staticText label=Age, Not set
+32 449 338 44	id=aboutMe.body.editInProfile role=button label=Edit in profile actionable=True
+32 533 338 18	role=staticText label=Medical history heading=True
+32 575 338 44	id=more.row.allergies role=button label=Allergies, Substances and reactions actionable=True
+32 635 338 44	id=more.row.family_history role=button label=Family history actionable=True
+32 727 338 44	id=aboutMe.row.anamnesis role=button label=Medical history, Smoking, alcohol, shift work actionable=True
+32 787 338 50	id=aboutMe.row.lifeCircumstances role=button label=Life circumstances, Smoking, alcohol, activity, work, habits and goals actionable=True
+32 885 338 18	role=staticText label=Glucose targets heading=True
+32 928 338 60	id=aboutMe.diabetesToggle role=switch label=I have diabetes, Uses the tighter ADA glucose targets. value=0 actionable=True
+32 1004 60 22	id=sources.glucoseTargets role=button label=Sources and method actionable=True
+32 1074 338 18	role=staticText label=Insurance heading=True
+32 1113 338 18	role=staticText label=Health insurer, Not set
+163 74 77 20	role=staticText label=About me heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+32 144 338 18	text=Profile lines=1
+32 182 42 18	text=Name lines=1
+318 182 52 18	text=Not set lines=1
+32 216 38 18	text=Email lines=1
+215 216 155 18	text=person@example.org lines=1
+32 274 338 18	text=Body data lines=1
+32 313 46 18	text=Height lines=1
+295 313 52 18	text=Not set lines=1
+32 347 97 18	text=Biological sex lines=1
+295 347 52 18	text=Not set lines=1
+32 381 88 18	text=Date of birth lines=1
+295 381 52 18	text=Not set lines=1
+32 415 29 18	text=Age lines=1
+295 415 52 18	text=Not set lines=1
+70 462 93 18	text=Edit in profile lines=1
+32 458 93 18	text=Edit in profile lines=1
+32 533 338 18	text=Medical history lines=1
+70 580 62 18	text=Allergies lines=1
+70 600 146 14	text=Substances and reactions lines=1
+70 648 99 18	text=Family history lines=1
+32 644 99 18	text=Family history lines=1
+70 732 108 18	text=Medical history lines=1
+70 752 159 14	text=Smoking, alcohol, shift work lines=1
+70 787 133 18	text=Life circumstances lines=1
+70 807 277 30	text=Smoking, alcohol, activity, work, habits and goals lines=2
+32 885 338 18	text=Glucose targets lines=1
+32 941 107 18	text=I have diabetes lines=1
+32 974 338 14	text=Uses the tighter ADA glucose targets. lines=1
+46 1008 46 14	text=Sources lines=1
+32 1074 338 18	text=Insurance lines=1
+32 1113 99 18	text=Health insurer lines=1
+318 1113 52 18	text=Not set lines=1
+163 74 77 20	text=About me lines=1
+# germanLargestFont
+0 0 402 874	id=aboutMe.screen role=other
+32 144 64 32	role=staticText label=Profil heading=True
+32 197 338 69	role=staticText label=Name, Fehlt
+32 281 338 69	role=staticText label=E-Mail, person@example.org
+32 390 152 32	role=staticText label=Körperdaten heading=True
+32 443 338 69	role=staticText label=Größe, Fehlt
+32 527 338 69	role=staticText label=Biologisches Geschlecht, Fehlt
+32 612 338 69	role=staticText label=Geburtsdatum, Fehlt
+32 697 338 69	role=staticText label=Alter, Fehlt
+32 781 338 83	id=aboutMe.body.editInProfile role=button label=Im Profil bearbeiten actionable=True
+32 904 237 32	role=staticText label=Krankengeschichte heading=True
+32 961 338 114	id=more.row.allergies role=button label=Allergien, Stoffe und Reaktionen actionable=True
+32 1091 338 83	id=more.row.family_history role=button label=Familienanamnese actionable=True
+32 1222 338 146	id=aboutMe.row.anamnesis role=button label=Anamnese, Rauchen, Alkohol, Schichtarbeit actionable=True
+32 1383 338 178	id=aboutMe.row.lifeCircumstances role=button label=Lebensumstände, Rauchen, Alkohol, Bewegung, Arbeit, Gewohnheiten und Ziele actionable=True
+32 1609 226 32	role=staticText label=Glukose-Zielwerte heading=True
+32 1666 338 107	id=aboutMe.diabetesToggle role=switch label=Ich habe Diabetes, Verwendet die strengeren ADA-Glukose-Zielwerte. value=0 actionable=True
+32 1788 105 37	id=sources.glucoseTargets role=button label=Quellen und Methode actionable=True
+32 1873 163 32	role=staticText label=Versicherung heading=True
+32 1926 338 69	role=staticText label=Krankenkasse, Fehlt
+160 74 82 20	role=staticText label=Über mich heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+32 144 64 32	text=Profil lines=1
+32 197 71 32	text=Name lines=1
+32 233 61 32	text=Fehlt lines=1
+32 281 77 32	text=E-Mail lines=1
+32 318 262 32	text=person@example.org lines=1
+32 390 152 32	text=Körperdaten lines=1
+32 443 74 32	text=Größe lines=1
+32 479 61 32	text=Fehlt lines=1
+32 527 294 32	text=Biologisches Geschlecht lines=1
+32 564 61 32	text=Fehlt lines=1
+32 612 173 32	text=Geburtsdatum lines=1
+32 648 61 32	text=Fehlt lines=1
+32 697 57 32	text=Alter lines=1
+32 733 61 32	text=Fehlt lines=1
+32 832 232 32	text=Im Profil bearbeiten lines=1
+32 904 237 32	text=Krankengeschichte lines=1
+32 1012 105 32	text=Allergien lines=1
+32 1046 228 29	text=Stoffe und Reaktionen lines=1
+32 1141 224 32	text=Familienanamnese lines=1
+32 1272 128 32	text=Anamnese lines=1
+32 1307 307 61	text=Rauchen, Alkohol, Schichtarbeit lines=2
+32 1434 207 32	text=Lebensumstände lines=1
+32 1468 307 93	text=Rauchen, Alkohol, Bewegung, Arbeit, Gewohnheiten und Ziele lines=3
+32 1609 226 32	text=Glukose-Zielwerte lines=1
+32 1672 214 32	text=Ich habe Diabetes lines=1
+32 1712 338 61	text=Verwendet die strengeren ADA-Glukose-Zielwerte. lines=2
+58 1792 79 29	text=Quellen lines=1
+32 1873 163 32	text=Versicherung lines=1
+32 1926 168 32	text=Krankenkasse lines=1
+32 1962 61 32	text=Fehlt lines=1
+160 74 82 20	text=Über mich lines=1
+# germanLight
+0 0 402 874	id=aboutMe.screen role=other
+32 144 338 18	role=staticText label=Profil heading=True
+32 182 338 18	role=staticText label=Name, Fehlt
+32 216 338 18	role=staticText label=E-Mail, person@example.org
+32 274 338 18	role=staticText label=Körperdaten heading=True
+32 313 338 18	role=staticText label=Größe, Fehlt
+32 347 338 18	role=staticText label=Biologisches Geschlecht, Fehlt
+32 381 338 18	role=staticText label=Geburtsdatum, Fehlt
+32 415 338 18	role=staticText label=Alter, Fehlt
+32 449 338 44	id=aboutMe.body.editInProfile role=button label=Im Profil bearbeiten actionable=True
+32 533 338 18	role=staticText label=Krankengeschichte heading=True
+32 575 338 44	id=more.row.allergies role=button label=Allergien, Stoffe und Reaktionen actionable=True
+32 635 338 44	id=more.row.family_history role=button label=Familienanamnese actionable=True
+32 727 338 44	id=aboutMe.row.anamnesis role=button label=Anamnese, Rauchen, Alkohol, Schichtarbeit actionable=True
+32 787 338 50	id=aboutMe.row.lifeCircumstances role=button label=Lebensumstände, Rauchen, Alkohol, Bewegung, Arbeit, Gewohnheiten und Ziele actionable=True
+32 885 338 18	role=staticText label=Glukose-Zielwerte heading=True
+32 928 338 60	id=aboutMe.diabetesToggle role=switch label=Ich habe Diabetes, Verwendet die strengeren ADA-Glukose-Zielwerte. value=0 actionable=True
+32 1004 57 22	id=sources.glucoseTargets role=button label=Quellen und Methode actionable=True
+32 1074 338 18	role=staticText label=Versicherung heading=True
+32 1113 338 18	role=staticText label=Krankenkasse, Fehlt
+160 74 82 20	role=staticText label=Über mich heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+32 144 338 18	text=Profil lines=1
+32 182 42 18	text=Name lines=1
+334 182 36 18	text=Fehlt lines=1
+32 216 45 18	text=E-Mail lines=1
+215 216 155 18	text=person@example.org lines=1
+32 274 338 18	text=Körperdaten lines=1
+32 313 43 18	text=Größe lines=1
+311 313 36 18	text=Fehlt lines=1
+32 347 173 18	text=Biologisches Geschlecht lines=1
+311 347 36 18	text=Fehlt lines=1
+32 381 101 18	text=Geburtsdatum lines=1
+311 381 36 18	text=Fehlt lines=1
+32 415 34 18	text=Alter lines=1
+311 415 36 18	text=Fehlt lines=1
+70 462 139 18	text=Im Profil bearbeiten lines=1
+32 458 139 18	text=Im Profil bearbeiten lines=1
+32 533 338 18	text=Krankengeschichte lines=1
+70 580 63 18	text=Allergien lines=1
+70 600 125 14	text=Stoffe und Reaktionen lines=1
+70 648 131 18	text=Familienanamnese lines=1
+32 644 131 18	text=Familienanamnese lines=1
+70 732 75 18	text=Anamnese lines=1
+70 752 179 14	text=Rauchen, Alkohol, Schichtarbeit lines=1
+70 787 121 18	text=Lebensumstände lines=1
+70 807 277 30	text=Rauchen, Alkohol, Bewegung, Arbeit, Gewohnheiten und Ziele lines=2
+32 885 338 18	text=Glukose-Zielwerte lines=1
+32 941 126 18	text=Ich habe Diabetes lines=1
+32 974 338 14	text=Verwendet die strengeren ADA-Glukose-Zielwerte. lines=1
+46 1008 43 14	text=Quellen lines=1
+32 1074 338 18	text=Versicherung lines=1
+32 1113 99 18	text=Krankenkasse lines=1
+334 1113 36 18	text=Fehlt lines=1
+160 74 82 20	text=Über mich lines=1
+# koreanLight
+0 0 402 874	id=aboutMe.screen role=other
+32 144 338 22	role=staticText label=프로필 heading=True
+32 186 338 22	role=staticText label=이름, 설정 안 됨
+32 224 338 22	role=staticText label=이메일, person@example.org
+32 286 338 22	role=staticText label=신체 정보 heading=True
+32 329 338 22	role=staticText label=키, 설정 안 됨
+32 367 338 22	role=staticText label=생물학적 성별, 설정 안 됨
+32 405 338 22	role=staticText label=생년월일, 설정 안 됨
+32 443 338 22	role=staticText label=나이, 설정 안 됨
+32 481 338 44	id=aboutMe.body.editInProfile role=button label=프로필에서 편집 actionable=True
+32 565 338 22	role=staticText label=병력 heading=True
+32 611 338 44	id=more.row.allergies role=button label=알레르기, 물질과 반응 actionable=True
+32 671 338 44	id=more.row.family_history role=button label=가족력 actionable=True
+32 763 338 44	id=aboutMe.row.anamnesis role=button label=병력, 흡연, 음주, 교대 근무 actionable=True
+32 823 338 44	id=aboutMe.row.lifeCircumstances role=button label=생활 환경, 흡연, 음주, 활동, 일, 습관과 목표 actionable=True
+32 915 338 22	role=staticText label=혈당 목표 heading=True
+32 961 338 64	id=aboutMe.diabetesToggle role=switch label=당뇨가 있어요, 더 엄격한 ADA 혈당 목표를 사용해요. value=0 actionable=True
+32 1041 36 26	id=sources.glucoseTargets role=button label=출처 및 방법 actionable=True
+32 1115 338 22	role=staticText label=보험 heading=True
+32 1158 338 22	role=staticText label=건강보험사, 설정 안 됨
+167 71 67 25	role=staticText label=나에 대해 heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+32 144 338 22	text=프로필 lines=1
+32 186 28 22	text=이름 lines=1
+307 186 63 22	text=설정 안 됨 lines=1
+32 224 42 22	text=이메일 lines=1
+215 227 155 18	text=person@example.org lines=1
+32 286 338 22	text=신체 정보 lines=1
+32 329 14 22	text=키 lines=1
+284 329 63 22	text=설정 안 됨 lines=1
+32 367 87 22	text=생물학적 성별 lines=1
+284 367 63 22	text=설정 안 됨 lines=1
+32 405 55 22	text=생년월일 lines=1
+284 405 63 22	text=설정 안 됨 lines=1
+32 443 28 22	text=나이 lines=1
+284 443 63 22	text=설정 안 됨 lines=1
+70 492 101 22	text=프로필에서 편집 lines=1
+32 490 101 22	text=프로필에서 편집 lines=1
+32 565 338 22	text=병력 lines=1
+70 612 55 22	text=알레르기 lines=1
+70 636 60 18	text=물질과 반응 lines=1
+70 682 42 22	text=가족력 lines=1
+32 680 42 22	text=가족력 lines=1
+70 764 28 22	text=병력 lines=1
+70 788 107 18	text=흡연, 음주, 교대 근무 lines=1
+70 824 59 22	text=생활 환경 lines=1
+70 848 166 18	text=흡연, 음주, 활동, 일, 습관과 목표 lines=1
+32 915 338 22	text=혈당 목표 lines=1
+32 972 87 22	text=당뇨가 있어요 lines=1
+32 1007 338 18	text=더 엄격한 ADA 혈당 목표를 사용해요. lines=1
+46 1045 23 18	text=출처 lines=1
+32 1115 338 22	text=보험 lines=1
+32 1158 69 22	text=건강보험사 lines=1
+307 1158 63 22	text=설정 안 됨 lines=1
+167 71 67 25	text=나에 대해 lines=1

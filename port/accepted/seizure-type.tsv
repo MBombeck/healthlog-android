@@ -1,0 +1,184 @@
+# englishDark
+0 0 402 874	id=seizures.types role=other
+32 136 338 50	id=seizures.types.row role=button label=Rescue: Midazolam actionable=True actions=['Delete', 'Archive']
+32 202 338 33	role=staticText label=The classification is chosen by you or the care team; HealthLog does not classify.
+147 74 109 20	role=staticText label=Seizure types heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+342 62 44 44	id=seizures.types.add role=button label=Add a seizure type actionable=True
+32 164 338 20	id=seizures.types.label role=textField label=Your name for it value=Starren actionable=True
+32 212 299 15	role=staticText label=The word your family uses, such as “the big one”.
+32 264 42 18	role=staticText label=Onset
+265 263 105 20	role=button label=Onset value=Focal onset actionable=True
+32 324 176 18	role=staticText label=Seizure type (ILAE 2025)
+224 323 146 20	role=button label=Seizure type (ILAE 2025) value=Focal impaired consciousness seizure actionable=True
+32 371 338 33	role=staticText label=The classification is chosen by you or the care team; HealthLog does not classify.
+16 429 370 15	role=staticText label=Usual duration heading=True
+32 472 155 20	id=seizures.sheet.minutes role=textField label=Minutes value=1 actionable=True
+215 472 155 20	id=seizures.sheet.seconds role=textField label=Seconds value=30 actionable=True
+32 520 338 33	role=staticText label=Used to show the plan when a seizure lasts 2 minutes longer than usual (NICE).
+16 577 370 15	role=staticText label=Emergency plan heading=True
+32 612 338 38	id=seizures.types.plan role=staticText label=Nach fünf Minuten Midazolam in die Wangentasche.
+32 683 109 14	role=staticText label=Rescue: Midazolam
+32 729 338 33	role=staticText label=You set the emergency plan and the rescue medication on the web.
+135 90 132 20	role=staticText label=Edit seizure type heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Cancel actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=Save actionable=True
+70 136 52 18	text=Starren lines=1
+70 156 132 30	text=Focal impaired consciousness seizure, Usual duration 1:30 lines=2
+234 154 113 14	text=Rescue: Midazolam lines=1
+32 202 338 33	text=The classification is chosen by you or the care team; HealthLog does not classify. lines=2
+147 74 109 20	text=Seizure types lines=1
+32 164 338 20	text=Starren lines=1
+32 212 299 15	text=The word your family uses, such as “the big one”. lines=1
+32 264 42 18	text=Onset lines=1
+265 263 88 20	text=Focal onset lines=1
+32 324 176 18	text=Seizure type (ILAE 2025) lines=1
+224 323 130 20	text=Focal impaired consciousness seizure lines=1
+32 371 338 33	text=The classification is chosen by you or the care team; HealthLog does not classify. lines=2
+16 429 370 15	text=Usual duration lines=1
+32 472 155 20	text=1 lines=1
+215 472 155 20	text=30 lines=1
+32 520 338 33	text=Used to show the plan when a seizure lasts 2 minutes longer than usual (NICE). lines=2
+16 577 370 15	text=Emergency plan lines=1
+32 612 338 38	text=Nach fünf Minuten Midazolam in die Wangentasche. lines=2
+32 683 109 14	text=Rescue: Midazolam lines=1
+32 729 338 33	text=You set the emergency plan and the rescue medication on the web. lines=2
+135 90 132 20	text=Edit seizure type lines=1
+# germanLargestFont
+0 0 402 874	id=seizures.types role=other
+32 136 338 228	id=seizures.types.row role=button label=Notfallmedikament: Midazolam actionable=True actions=['Löschen', 'Archivieren']
+32 380 338 99	role=staticText label=Die Klassifikation wählst du oder das Behandlungsteam; HealthLog klassifiziert nicht.
+153 74 97 20	role=staticText label=Anfallsarten heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+342 62 44 44	id=seizures.types.add role=button label=Anfallsart hinzufügen actionable=True
+32 157 338 35	id=seizures.types.label role=textField label=Eigene Bezeichnung value=Starren actionable=True
+32 212 338 99	role=staticText label=Das Wort, das in deiner Familie verwendet wird, etwa „der große“.
+32 335 84 32	role=staticText label=Beginn
+32 371 210 32	role=button label=Beginn value=Fokaler Beginn actionable=True
+32 420 261 32	role=staticText label=Anfallsart (ILAE 2025)
+32 456 338 104	role=button label=Anfallsart (ILAE 2025) value=Fokaler Anfall mit beeinträchtigtem Bewusstsein actionable=True
+32 576 338 99	role=staticText label=Die Klassifikation wählst du oder das Behandlungsteam; HealthLog klassifiziert nicht.
+16 699 370 30	role=staticText label=Übliche Dauer heading=True
+32 750 154 35	id=seizures.sheet.minutes role=textField label=Minuten value=1 actionable=True
+216 750 154 35	id=seizures.sheet.seconds role=textField label=Sekunden value=30 actionable=True
+32 805 338 134	role=staticText label=Damit wird der Notfallplan angezeigt, wenn ein Anfall 2 Minuten länger dauert als üblich (NICE).
+16 963 370 30	role=staticText label=Notfallplan heading=True
+32 1008 338 104	id=seizures.types.plan role=staticText label=Nach fünf Minuten Midazolam in die Wangentasche.
+32 1136 319 29	role=staticText label=Notfallmedikament: Midazolam
+32 1189 338 99	role=staticText label=Den Notfallplan und das Notfallmedikament legst du im Web fest.
+118 90 167 20	role=staticText label=Anfallsart bearbeiten heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=Speichern actionable=True
+32 172 88 32	text=Starren lines=1
+32 206 307 125	text=Fokaler Anfall mit beeinträchtigtem Bewusstsein, Übliche Dauer 1:30 lines=4
+32 335 330 29	text=Notfallmedikament: Midazolam lines=1
+32 380 338 99	text=Die Klassifikation wählst du oder das Behandlungsteam; HealthLog klassifiziert nicht. lines=3
+153 74 97 20	text=Anfallsarten lines=1
+32 157 338 35	text=Starren lines=1
+32 212 338 99	text=Das Wort, das in deiner Familie verwendet wird, etwa „der große“. lines=3
+32 335 84 32	text=Beginn lines=1
+32 371 182 32	text=Fokaler Beginn lines=1
+32 420 261 32	text=Anfallsart (ILAE 2025) lines=1
+32 456 310 104	text=Fokaler Anfall mit beeinträchtigtem Bewusstsein lines=3
+32 576 338 99	text=Die Klassifikation wählst du oder das Behandlungsteam; HealthLog klassifiziert nicht. lines=3
+16 699 370 30	text=Übliche Dauer lines=1
+32 750 154 35	text=1 lines=1
+216 750 154 35	text=30 lines=1
+32 805 338 134	text=Damit wird der Notfallplan angezeigt, wenn ein Anfall 2 Minuten länger dauert als üblich (NICE). lines=4
+16 963 370 30	text=Notfallplan lines=1
+32 1008 338 104	text=Nach fünf Minuten Midazolam in die Wangentasche. lines=3
+32 1136 319 29	text=Notfallmedikament: Midazolam lines=1
+32 1189 338 99	text=Den Notfallplan und das Notfallmedikament legst du im Web fest. lines=3
+118 90 167 20	text=Anfallsart bearbeiten lines=1
+# germanLight
+0 0 402 874	id=seizures.types role=other
+32 136 338 50	id=seizures.types.row role=button label=Notfallmedikament: Midazolam actionable=True actions=['Löschen', 'Archivieren']
+32 202 338 33	role=staticText label=Die Klassifikation wählst du oder das Behandlungsteam; HealthLog klassifiziert nicht.
+153 74 97 20	role=staticText label=Anfallsarten heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+342 62 44 44	id=seizures.types.add role=button label=Anfallsart hinzufügen actionable=True
+32 164 338 20	id=seizures.types.label role=textField label=Eigene Bezeichnung value=Starren actionable=True
+32 212 338 33	role=staticText label=Das Wort, das in deiner Familie verwendet wird, etwa „der große“.
+32 282 49 18	role=staticText label=Beginn
+240 281 130 20	role=button label=Beginn value=Fokaler Beginn actionable=True
+32 342 155 18	role=staticText label=Anfallsart (ILAE 2025)
+203 341 167 20	role=button label=Anfallsart (ILAE 2025) value=Fokaler Anfall mit beeinträchtigtem Bewusstsein actionable=True
+32 389 338 33	role=staticText label=Die Klassifikation wählst du oder das Behandlungsteam; HealthLog klassifiziert nicht.
+16 447 370 15	role=staticText label=Übliche Dauer heading=True
+32 490 155 20	id=seizures.sheet.minutes role=textField label=Minuten value=1 actionable=True
+215 490 155 20	id=seizures.sheet.seconds role=textField label=Sekunden value=30 actionable=True
+32 538 338 33	role=staticText label=Damit wird der Notfallplan angezeigt, wenn ein Anfall 2 Minuten länger dauert als üblich (NICE).
+16 595 370 15	role=staticText label=Notfallplan heading=True
+32 630 338 38	id=seizures.types.plan role=staticText label=Nach fünf Minuten Midazolam in die Wangentasche.
+32 701 173 14	role=staticText label=Notfallmedikament: Midazolam
+32 747 338 33	role=staticText label=Den Notfallplan und das Notfallmedikament legst du im Web fest.
+118 90 167 20	role=staticText label=Anfallsart bearbeiten heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=Speichern actionable=True
+70 136 52 18	text=Starren lines=1
+70 156 123 30	text=Fokaler Anfall mit beeinträchtigtem Bewusstsein, Übliche Dauer 1:30 lines=2
+225 146 122 30	text=Notfallmedikament: Midazolam lines=2
+32 202 338 33	text=Die Klassifikation wählst du oder das Behandlungsteam; HealthLog klassifiziert nicht. lines=2
+153 74 97 20	text=Anfallsarten lines=1
+32 164 338 20	text=Starren lines=1
+32 212 338 33	text=Das Wort, das in deiner Familie verwendet wird, etwa „der große“. lines=2
+32 282 49 18	text=Beginn lines=1
+240 281 113 20	text=Fokaler Beginn lines=1
+32 342 155 18	text=Anfallsart (ILAE 2025) lines=1
+203 341 151 20	text=Fokaler Anfall mit beeinträchtigtem Bewusstsein lines=1
+32 389 338 33	text=Die Klassifikation wählst du oder das Behandlungsteam; HealthLog klassifiziert nicht. lines=2
+16 447 370 15	text=Übliche Dauer lines=1
+32 490 155 20	text=1 lines=1
+215 490 155 20	text=30 lines=1
+32 538 338 33	text=Damit wird der Notfallplan angezeigt, wenn ein Anfall 2 Minuten länger dauert als üblich (NICE). lines=2
+16 595 370 15	text=Notfallplan lines=1
+32 630 338 38	text=Nach fünf Minuten Midazolam in die Wangentasche. lines=2
+32 701 173 14	text=Notfallmedikament: Midazolam lines=1
+32 747 338 33	text=Den Notfallplan und das Notfallmedikament legst du im Web fest. lines=2
+118 90 167 20	text=Anfallsart bearbeiten lines=1
+# koreanLight
+0 0 402 874	id=seizures.types role=other
+32 136 338 54	id=seizures.types.row role=button label=응급약: Midazolam actionable=True actions=['삭제', '보관']
+32 206 338 37	role=staticText label=분류는 본인이나 의료진이 정해요. HealthLog는 분류하지 않아요.
+167 71 67 25	role=staticText label=발작 유형 heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+342 62 44 44	id=seizures.types.add role=button label=발작 유형 추가 actionable=True
+32 164 338 20	id=seizures.types.label role=textField label=부르는 이름 value=Starren actionable=True
+32 212 218 19	role=staticText label=가족끼리 부르는 말, 예를 들어 '큰 발작'.
+32 266 28 22	role=staticText label=시작
+287 265 83 25	role=button label=시작 value=국소 시작 actionable=True
+32 326 142 22	role=staticText label=발작 유형(ILAE 2025)
+205 325 165 25	role=button label=발작 유형(ILAE 2025) value=의식 손상 국결신발작 actionable=True
+32 375 338 37	role=staticText label=분류는 본인이나 의료진이 정해요. HealthLog는 분류하지 않아요.
+16 436 370 19	role=staticText label=평소 지속 시간 heading=True
+32 482 155 20	id=seizures.sheet.minutes role=textField label=분 value=1 actionable=True
+215 482 155 20	id=seizures.sheet.seconds role=textField label=초 value=30 actionable=True
+32 531 338 37	role=staticText label=발작이 평소보다 2분 더 길어지면 계획을 보여 주는 데 쓰여요(NICE).
+16 592 370 19	role=staticText label=응급 계획 heading=True
+32 629 338 38	id=seizures.types.plan role=staticText label=Nach fünf Minuten Midazolam in die Wangentasche.
+32 699 102 18	role=staticText label=응급약: Midazolam
+32 746 213 19	role=staticText label=응급 계획과 응급약은 웹에서 설정해요.
+150 87 102 25	role=staticText label=발작 유형 수정 heading=True
+16 78 44 44	id=hl.sheet.close role=button label=취소 actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=저장 actionable=True
+70 136 52 18	text=Starren lines=1
+70 156 141 34	text=의식 손상 국결신발작, 평소 지속 시간 1:30 lines=2
+243 154 104 18	text=응급약: Midazolam lines=1
+32 206 338 37	text=분류는 본인이나 의료진이 정해요. HealthLog는 분류하지 않아요. lines=2
+167 71 67 25	text=발작 유형 lines=1
+32 164 338 20	text=Starren lines=1
+32 212 218 19	text=가족끼리 부르는 말, 예를 들어 '큰 발작'. lines=1
+32 266 28 22	text=시작 lines=1
+287 265 67 25	text=국소 시작 lines=1
+32 326 142 22	text=발작 유형(ILAE 2025) lines=1
+205 325 149 25	text=의식 손상 국결신발작 lines=1
+32 375 338 37	text=분류는 본인이나 의료진이 정해요. HealthLog는 분류하지 않아요. lines=2
+16 436 370 19	text=평소 지속 시간 lines=1
+32 482 155 20	text=1 lines=1
+215 482 155 20	text=30 lines=1
+32 531 338 37	text=발작이 평소보다 2분 더 길어지면 계획을 보여 주는 데 쓰여요(NICE). lines=2
+16 592 370 19	text=응급 계획 lines=1
+32 629 338 38	text=Nach fünf Minuten Midazolam in die Wangentasche. lines=2
+32 699 102 18	text=응급약: Midazolam lines=1
+32 746 213 19	text=응급 계획과 응급약은 웹에서 설정해요. lines=1
+150 87 102 25	text=발작 유형 수정 lines=1

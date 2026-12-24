@@ -1,0 +1,257 @@
+# englishDark
+16 -226 370 358	id=mentalHealth.crisisCard role=other
+32 -210 338 18	role=staticText label=You don't have to face this alone heading=True
+32 -168 338 58	role=staticText label=You indicated thoughts of being better off dead or of hurting yourself. Support is available right now, and reaching out is a sign of strength.
+32 -98 311 18	role=staticText label=If you are in immediate danger, call 911 now.
+32 -55 127 15	role=staticText label=People who can help heading=True
+32 -28 196 18	role=staticText label=988 Suicide & Crisis Lifeline
+32 -6 43 18	role=button label=988 actionable=True
+32 24 108 18	role=staticText label=Crisis Text Line
+32 46 143 18	role=staticText label=Text HOME to 741741
+32 76 258 18	role=staticText label=Find a helpline (worldwide directory)
+32 98 142 18	role=button label=findahelpline.com actionable=True
+32 160 338 18	role=staticText label=Your result heading=True
+32 202 68 15	role=staticText label=Total score heading=True
+32 220 62 41	role=staticText label=9
+329 202 41 22	role=other label=Mild
+32 272 338 120	id=mentalHealth.result.trend role=staticText label=Since your previous check-in on 11/16/2026: −2 points. That is smaller than the 5-point change studies treat as meaningful., Since your first check-in on 9/14/2026: −4 points. That is smaller than the 5-point change studies treat as meaningful.
+32 404 338 87	id=mentalHealth.result.disclaimer role=staticText label=This is a screening self-assessment, not a diagnosis. A high or low score does not mean you do or do not have a condition. Only a qualified health professional can diagnose. If you have concerns, please talk to your doctor.
+16 520 370 294	id=mentalHealth.result.chart role=other
+32 536 338 18	role=staticText label=Score trend heading=True
+32 578 338 220	role=other label=Score trend value=Sep 14, 2026: 13, Moderate; Oct 19, 2026: 8, Mild; Nov 16, 2026: 11, Moderate; Nov 30, 2026: 9, Mild
+43 773 8 14	role=staticText label=0
+38 698 13 14	role=staticText label=10
+36 623 15 14	role=staticText label=20
+127 784 20 14	role=staticText label=Oct
+254 784 23 14	role=staticText label=Nov
+16 826 370 48	id=mentalHealth.result.history role=button label=History actionable=True
+16 886 370 62	role=staticText label=Source and license: Developed by Drs. Robert L. Spitzer, Janet B.W. Williams, Kurt Kroenke and colleagues, with an educational grant from Pfizer Inc. No permission required to reproduce, translate, display or distribute.
+16 948 60 22	id=sources.mentalHealth.PHQ9 role=button label=Sources and method actionable=True
+143 74 116 20	role=staticText label=PHQ-9 (mood) heading=True
+16 62 44 44	id=mentalHealth.result.done role=button label=Close actionable=True
+32 -210 338 18	text=You don't have to face this alone lines=1
+32 -168 338 58	text=You indicated thoughts of being better off dead or of hurting yourself. Support is available right now, and reaching out is a sign of strength. lines=3
+32 -98 311 18	text=If you are in immediate danger, call 911 now. lines=1
+32 -55 127 15	text=People who can help lines=1
+32 -28 196 18	text=988 Suicide & Crisis Lifeline lines=1
+32 -6 29 18	text=988 lines=1
+32 24 108 18	text=Crisis Text Line lines=1
+32 46 143 18	text=Text HOME to 741741 lines=1
+32 76 258 18	text=Find a helpline (worldwide directory) lines=1
+32 98 128 18	text=findahelpline.com lines=1
+32 160 338 18	text=Your result lines=1
+32 202 68 15	text=Total score lines=1
+32 220 23 41	text=9 lines=1
+59 238 36 18	text=of 27 lines=1
+337 206 25 14	text=Mild lines=1
+32 272 338 58	text=Since your previous check-in on 11/16/2026: −2 points. That is smaller than the 5-point change studies treat as meaningful. lines=3
+32 334 338 58	text=Since your first check-in on 9/14/2026: −4 points. That is smaller than the 5-point change studies treat as meaningful. lines=3
+32 404 338 87	text=This is a screening self-assessment, not a diagnosis. A high or low score does not mean you do or do not have a condition. Only a qualified health professional can diagnose. If you have concerns, please talk to your doctor. lines=5
+32 536 338 18	text=Score trend lines=1
+43 773 8 14	text=0 lines=1
+38 698 13 14	text=10 lines=1
+36 623 15 14	text=20 lines=1
+127 784 20 14	text=Oct lines=1
+254 784 23 14	text=Nov lines=1
+172 840 58 20	text=History lines=1
+172 840 57 20	text=History lines=1
+172 840 57 20	text=History lines=1
+16 886 370 62	text=Source and license: Developed by Drs. Robert L. Spitzer, Janet B.W. Williams, Kurt Kroenke and colleagues, with an educational grant from Pfizer Inc. No permission required to reproduce, translate, display or distribute. lines=4
+30 952 46 14	text=Sources lines=1
+143 74 116 20	text=PHQ-9 (mood) lines=1
+# germanLargestFont
+16 -1606 370 1083	id=mentalHealth.crisisCard role=other
+32 -1590 338 68	role=staticText label=Du musst das nicht allein durchstehen heading=True
+32 -1498 338 248	role=staticText label=Du hast Gedanken angegeben, lieber tot zu sein oder dir etwas anzutun. Es gibt jetzt sofort Unterstützung, und sich zu melden ist ein Zeichen von Stärke.
+32 -1237 338 68	role=staticText label=Wenn du in unmittelbarer Gefahr bist, ruf jetzt 112 an.
+32 -1145 330 30	role=staticText label=Menschen, die helfen können heading=True
+32 -1103 338 104	role=staticText label=TelefonSeelsorge (rund um die Uhr, kostenlos, vertraulich)
+32 -995 189 32	role=button label=0800 111 0 111 actionable=True
+32 -958 205 32	role=button label=0800 111 0 222 actionable=True
+32 -922 266 32	role=button label=telefonseelsorge.de actionable=True
+32 -878 338 68	role=staticText label=Nummer gegen Kummer (für junge Menschen)
+32 -805 99 32	role=button label=116 111 actionable=True
+32 -761 338 68	role=staticText label=krisenchat (24/7-Chat, junge Menschen)
+32 -689 190 32	role=button label=krisenchat.de actionable=True
+32 -644 338 68	role=staticText label=Find a Helpline (weltweites Verzeichnis)
+32 -572 242 32	role=button label=findahelpline.com actionable=True
+32 -496 170 32	role=staticText label=Dein Ergebnis heading=True
+32 -439 140 30	role=staticText label=Gesamtwert heading=True
+32 -407 110 50	role=staticText label=9
+32 -354 84 37	role=other label=Leicht
+32 -305 338 429	id=mentalHealth.result.trend role=staticText label=Seit deinem vorigen Check-in am 16.11.2026: −2 Punkte. Das ist weniger als die Veränderung von 5 Punkten, die Studien als bedeutsam ansehen., Seit deinem ersten Check-in am 14.9.2026: −4 Punkte. Das ist weniger als die Veränderung von 5 Punkten, die Studien als bedeutsam ansehen.
+32 136 338 342	id=mentalHealth.result.disclaimer role=staticText label=Dies ist ein Screening-Selbsttest, keine Diagnose. Ein hoher oder niedriger Wert bedeutet nicht, dass eine Erkrankung vorliegt oder nicht. Nur eine qualifizierte Fachperson kann eine Diagnose stellen. Bei Sorgen sprich bitte mit deiner Ärztin oder deinem Arzt.
+16 505 370 309	id=mentalHealth.result.chart role=other
+32 521 171 32	role=staticText label=Punkteverlauf heading=True
+32 578 338 220	role=other label=Punkteverlauf value=14. Sept. 2026: 13, Mittelgradig; 19. Okt. 2026: 8, Leicht; 16. Nov. 2026: 11, Mittelgradig; 30. Nov. 2026: 9, Leicht
+50 751 15 29	role=staticText label=0
+41 681 24 29	role=staticText label=10
+36 612 28 29	role=staticText label=20
+137 769 37 29	role=staticText label=Okt
+16 826 370 48	id=mentalHealth.result.history role=button label=Verlauf actionable=True
+16 886 370 221	role=staticText label=Quelle und Lizenz im Original: Developed by Drs. Robert L. Spitzer, Janet B.W. Williams, Kurt Kroenke and colleagues, with an educational grant from Pfizer Inc. No permission required to reproduce, translate, display or distribute.
+16 1107 105 37	id=sources.mentalHealth.PHQ9 role=button label=Quellen und Methode actionable=True
+126 74 150 20	role=staticText label=PHQ-9 (Stimmung) heading=True
+16 62 44 44	id=mentalHealth.result.done role=button label=Schließen actionable=True
+32 -1590 338 68	text=Du musst das nicht allein durchstehen lines=2
+32 -1498 338 248	text=Du hast Gedanken angegeben, lieber tot zu sein oder dir etwas anzutun. Es gibt jetzt sofort Unterstützung, und sich zu melden ist ein Zeichen von Stärke. lines=7
+32 -1237 338 68	text=Wenn du in unmittelbarer Gefahr bist, ruf jetzt 112 an. lines=2
+32 -1145 330 30	text=Menschen, die helfen können lines=1
+32 -1103 338 104	text=TelefonSeelsorge (rund um die Uhr, kostenlos, vertraulich) lines=3
+32 -995 166 32	text=0800 111 0 111 lines=1
+32 -958 182 32	text=0800 111 0 222 lines=1
+32 -922 242 32	text=telefonseelsorge.de lines=1
+32 -878 338 68	text=Nummer gegen Kummer (für junge Menschen) lines=2
+32 -805 75 32	text=116 111 lines=1
+32 -761 338 68	text=krisenchat (24/7-Chat, junge Menschen) lines=2
+32 -689 167 32	text=krisenchat.de lines=1
+32 -644 338 68	text=Find a Helpline (weltweites Verzeichnis) lines=2
+32 -572 218 32	text=findahelpline.com lines=1
+32 -496 170 32	text=Dein Ergebnis lines=1
+32 -439 140 30	text=Gesamtwert lines=1
+32 -407 28 50	text=9 lines=1
+32 -407 27 49	text=9 lines=1
+64 -393 78 32	text=von 27 lines=1
+40 -350 68 29	text=Leicht lines=1
+32 -305 338 212	text=Seit deinem vorigen Check-in am 16.11.2026: −2 Punkte. Das ist weniger als die Veränderung von 5 Punkten, die Studien als bedeutsam ansehen. lines=6
+32 -89 338 212	text=Seit deinem ersten Check-in am 14.9.2026: −4 Punkte. Das ist weniger als die Veränderung von 5 Punkten, die Studien als bedeutsam ansehen. lines=6
+32 136 338 342	text=Dies ist ein Screening-Selbsttest, keine Diagnose. Ein hoher oder niedriger Wert bedeutet nicht, dass eine Erkrankung vorliegt oder nicht. Nur eine qualifizierte Fachperson kann eine Diagnose stellen. Bei Sorgen sprich bitte mit deiner Ärztin oder deinem Arzt. lines=10
+32 521 171 32	text=Punkteverlauf lines=1
+50 751 15 29	text=0 lines=1
+41 681 24 29	text=10 lines=1
+36 612 28 29	text=20 lines=1
+137 769 37 29	text=Okt lines=1
+154 833 94 35	text=Verlauf lines=1
+154 833 94 35	text=Verlauf
+154 833 0 0	text=a a
+154 833 0 0	text=aa
+154 833 94 35	text=Verlauf lines=1
+16 886 370 221	text=Quelle und Lizenz im Original: Developed by Drs. Robert L. Spitzer, Janet B.W. Williams, Kurt Kroenke and colleagues, with an educational grant from Pfizer Inc. No permission required to reproduce, translate, display or distribute. lines=7
+42 1111 79 29	text=Quellen lines=1
+126 74 150 20	text=PHQ-9 (Stimmung) lines=1
+# germanLight
+16 -382 370 514	id=mentalHealth.crisisCard role=other
+32 -366 338 18	role=staticText label=Du musst das nicht allein durchstehen heading=True
+32 -324 338 78	role=staticText label=Du hast Gedanken angegeben, lieber tot zu sein oder dir etwas anzutun. Es gibt jetzt sofort Unterstützung, und sich zu melden ist ein Zeichen von Stärke.
+32 -234 338 38	role=staticText label=Wenn du in unmittelbarer Gefahr bist, ruf jetzt 112 an.
+32 -171 182 15	role=staticText label=Menschen, die helfen können heading=True
+32 -144 338 38	role=staticText label=TelefonSeelsorge (rund um die Uhr, kostenlos, vertraulich)
+32 -102 111 18	role=button label=0800 111 0 111 actionable=True
+32 -80 120 18	role=button label=0800 111 0 222 actionable=True
+32 -58 157 18	role=button label=telefonseelsorge.de actionable=True
+32 -28 327 18	role=staticText label=Nummer gegen Kummer (für junge Menschen)
+32 -6 58 18	role=button label=116 111 actionable=True
+32 24 285 18	role=staticText label=krisenchat (24/7-Chat, junge Menschen)
+32 46 112 18	role=button label=krisenchat.de actionable=True
+32 76 280 18	role=staticText label=Find a Helpline (weltweites Verzeichnis)
+32 98 142 18	role=button label=findahelpline.com actionable=True
+32 160 338 18	role=staticText label=Dein Ergebnis heading=True
+32 202 75 15	role=staticText label=Gesamtwert heading=True
+32 220 73 41	role=staticText label=9
+318 202 52 22	role=other label=Leicht
+32 272 338 120	id=mentalHealth.result.trend role=staticText label=Seit deinem vorigen Check-in am 16.11.2026: −2 Punkte. Das ist weniger als die Veränderung von 5 Punkten, die Studien als bedeutsam ansehen., Seit deinem ersten Check-in am 14.9.2026: −4 Punkte. Das ist weniger als die Veränderung von 5 Punkten, die Studien als bedeutsam ansehen.
+32 404 338 87	id=mentalHealth.result.disclaimer role=staticText label=Dies ist ein Screening-Selbsttest, keine Diagnose. Ein hoher oder niedriger Wert bedeutet nicht, dass eine Erkrankung vorliegt oder nicht. Nur eine qualifizierte Fachperson kann eine Diagnose stellen. Bei Sorgen sprich bitte mit deiner Ärztin oder deinem Arzt.
+16 520 370 294	id=mentalHealth.result.chart role=other
+32 536 338 18	role=staticText label=Punkteverlauf heading=True
+32 578 338 220	role=other label=Punkteverlauf value=14. Sept. 2026: 13, Mittelgradig; 19. Okt. 2026: 8, Leicht; 16. Nov. 2026: 11, Mittelgradig; 30. Nov. 2026: 9, Leicht
+43 773 8 14	role=staticText label=0
+38 698 13 14	role=staticText label=10
+36 623 15 14	role=staticText label=20
+127 784 20 14	role=staticText label=Okt
+254 784 23 14	role=staticText label=Nov
+16 826 370 48	id=mentalHealth.result.history role=button label=Verlauf actionable=True
+16 886 370 62	role=staticText label=Quelle und Lizenz im Original: Developed by Drs. Robert L. Spitzer, Janet B.W. Williams, Kurt Kroenke and colleagues, with an educational grant from Pfizer Inc. No permission required to reproduce, translate, display or distribute.
+16 948 57 22	id=sources.mentalHealth.PHQ9 role=button label=Quellen und Methode actionable=True
+126 74 150 20	role=staticText label=PHQ-9 (Stimmung) heading=True
+16 62 44 44	id=mentalHealth.result.done role=button label=Schließen actionable=True
+32 -366 338 18	text=Du musst das nicht allein durchstehen lines=1
+32 -324 338 78	text=Du hast Gedanken angegeben, lieber tot zu sein oder dir etwas anzutun. Es gibt jetzt sofort Unterstützung, und sich zu melden ist ein Zeichen von Stärke. lines=4
+32 -234 338 38	text=Wenn du in unmittelbarer Gefahr bist, ruf jetzt 112 an. lines=2
+32 -171 182 15	text=Menschen, die helfen können lines=1
+32 -144 338 38	text=TelefonSeelsorge (rund um die Uhr, kostenlos, vertraulich) lines=2
+32 -102 97 18	text=0800 111 0 111 lines=1
+32 -80 106 18	text=0800 111 0 222 lines=1
+32 -58 143 18	text=telefonseelsorge.de lines=1
+32 -28 327 18	text=Nummer gegen Kummer (für junge Menschen) lines=1
+32 -6 44 18	text=116 111 lines=1
+32 24 285 18	text=krisenchat (24/7-Chat, junge Menschen) lines=1
+32 46 98 18	text=krisenchat.de lines=1
+32 76 280 18	text=Find a Helpline (weltweites Verzeichnis) lines=1
+32 98 128 18	text=findahelpline.com lines=1
+32 160 338 18	text=Dein Ergebnis lines=1
+32 202 75 15	text=Gesamtwert lines=1
+32 220 23 41	text=9 lines=1
+59 238 47 18	text=von 27 lines=1
+326 206 36 14	text=Leicht lines=1
+32 272 338 58	text=Seit deinem vorigen Check-in am 16.11.2026: −2 Punkte. Das ist weniger als die Veränderung von 5 Punkten, die Studien als bedeutsam ansehen. lines=3
+32 334 338 58	text=Seit deinem ersten Check-in am 14.9.2026: −4 Punkte. Das ist weniger als die Veränderung von 5 Punkten, die Studien als bedeutsam ansehen. lines=3
+32 404 338 87	text=Dies ist ein Screening-Selbsttest, keine Diagnose. Ein hoher oder niedriger Wert bedeutet nicht, dass eine Erkrankung vorliegt oder nicht. Nur eine qualifizierte Fachperson kann eine Diagnose stellen. Bei Sorgen sprich bitte mit deiner Ärztin oder deinem Arzt. lines=5
+32 536 338 18	text=Punkteverlauf lines=1
+43 773 8 14	text=0 lines=1
+38 698 13 14	text=10 lines=1
+36 623 15 14	text=20 lines=1
+127 784 20 14	text=Okt lines=1
+254 784 23 14	text=Nov lines=1
+172 840 58 20	text=Verlauf lines=1
+172 840 57 20	text=Verlauf lines=1
+172 840 57 20	text=Verlauf lines=1
+16 886 370 62	text=Quelle und Lizenz im Original: Developed by Drs. Robert L. Spitzer, Janet B.W. Williams, Kurt Kroenke and colleagues, with an educational grant from Pfizer Inc. No permission required to reproduce, translate, display or distribute. lines=4
+30 952 43 14	text=Quellen lines=1
+126 74 150 20	text=PHQ-9 (Stimmung) lines=1
+# koreanLight
+16 -162 370 329	id=mentalHealth.crisisCard role=other
+32 -146 338 22	role=staticText label=혼자 견디지 않아도 돼요 heading=True
+32 -100 338 62	role=staticText label=죽는 편이 낫겠다는 생각이나 스스로를 해치려는 생각이 있다고 답하셨어요. 지금 바로 받을 수 있는 도움이 있고, 도움을 청하는 건 강함의 표시예요.
+32 -26 294 22	role=staticText label=당장 위험한 상황이라면 지금 119로 전화하세요.
+32 20 108 19	role=staticText label=도움을 줄 수 있는 곳 heading=True
+32 51 236 22	role=staticText label=자살예방상담전화 109 (24시간, 무료)
+32 77 40 18	role=button label=109 actionable=True
+32 107 257 22	role=staticText label=Find a helpline (전 세계 상담 전화 목록)
+32 133 142 18	role=button label=findahelpline.com actionable=True
+32 195 338 22	role=staticText label=내 결과 heading=True
+32 241 24 19	role=staticText label=총점 heading=True
+32 262 54 41	role=staticText label=9
+331 241 39 26	role=other label=경도
+32 315 338 88	id=mentalHealth.result.trend role=staticText label=2026. 11. 16. 이전 체크인 이후: −2 점. 연구에서 의미 있다고 보는 5점 변화보다 작습니다., 2026. 9. 14. 첫 체크인 이후: −4 점. 연구에서 의미 있다고 보는 5점 변화보다 작습니다.
+32 415 338 73	id=mentalHealth.result.disclaimer role=staticText label=이 검사는 선별용 자가 평가이며 진단이 아니에요. 점수가 높거나 낮다고 해서 어떤 질환이 있거나 없다는 뜻은 아니에요. 진단은 자격을 갖춘 의료 전문가만 할 수 있어요. 걱정되는 점이 있다면 의사와 상담해 주세요.
+16 516 370 298	id=mentalHealth.result.chart role=other
+32 532 338 22	role=staticText label=점수 추이 heading=True
+32 578 338 220	role=other label=점수 추이 value=2026년 9월 14일: 13, 중등도; 2026년 10월 19일: 8, 경도; 2026년 11월 16일: 11, 중등도; 2026년 11월 30일: 9, 경도
+43 769 8 14	role=staticText label=0
+38 696 13 14	role=staticText label=10
+36 622 15 14	role=staticText label=20
+127 780 24 18	role=staticText label=10월
+254 780 21 18	role=staticText label=11월
+16 826 370 48	id=mentalHealth.result.history role=button label=기록 actionable=True
+16 886 370 66	role=staticText label=출처 및 라이선스(원문): Developed by Drs. Robert L. Spitzer, Janet B.W. Williams, Kurt Kroenke and colleagues, with an educational grant from Pfizer Inc. No permission required to reproduce, translate, display or distribute.
+16 952 36 26	id=sources.mentalHealth.PHQ9 role=button label=출처 및 방법 actionable=True
+150 71 102 25	role=staticText label=PHQ-9 (기분) heading=True
+16 62 44 44	id=mentalHealth.result.done role=button label=닫기 actionable=True
+32 -146 338 22	text=혼자 견디지 않아도 돼요 lines=1
+32 -100 338 62	text=죽는 편이 낫겠다는 생각이나 스스로를 해치려는 생각이 있다고 답하셨어요. 지금 바로 받을 수 있는 도움이 있고, 도움을 청하는 건 강함의 표시예요. lines=3
+32 -26 294 22	text=당장 위험한 상황이라면 지금 119로 전화하세요. lines=1
+32 20 108 19	text=도움을 줄 수 있는 곳 lines=1
+32 51 236 22	text=자살예방상담전화 109 (24시간, 무료) lines=1
+32 77 26 18	text=109 lines=1
+32 107 257 22	text=Find a helpline (전 세계 상담 전화 목록) lines=1
+32 133 128 18	text=findahelpline.com lines=1
+32 195 338 22	text=내 결과 lines=1
+32 241 24 19	text=총점 lines=1
+32 262 23 41	text=9 lines=1
+59 280 27 18	text=/ 27 lines=1
+339 245 23 18	text=경도 lines=1
+32 315 338 42	text=2026. 11. 16. 이전 체크인 이후: −2 점. 연구에서 의미 있다고 보는 5점 변화보다 작습니다. lines=2
+32 361 338 42	text=2026. 9. 14. 첫 체크인 이후: −4 점. 연구에서 의미 있다고 보는 5점 변화보다 작습니다. lines=2
+32 415 338 73	text=이 검사는 선별용 자가 평가이며 진단이 아니에요. 점수가 높거나 낮다고 해서 어떤 질환이 있거나 없다는 뜻은 아니에요. 진단은 자격을 갖춘 의료 전문가만 할 수 있어요. 걱정되는 점이 있다면 의사와 상담해 주세요. lines=4
+32 532 338 22	text=점수 추이 lines=1
+43 769 8 14	text=0 lines=1
+38 696 13 14	text=10 lines=1
+36 622 15 14	text=20 lines=1
+127 780 24 18	text=10월 lines=1
+254 780 21 18	text=11월 lines=1
+185 838 32 25	text=기록 lines=1
+185 838 31 25	text=기록 lines=1
+185 838 31 25	text=기록 lines=1
+16 886 370 66	text=출처 및 라이선스(원문): Developed by Drs. Robert L. Spitzer, Janet B.W. Williams, Kurt Kroenke and colleagues, with an educational grant from Pfizer Inc. No permission required to reproduce, translate, display or distribute. lines=4
+30 956 23 18	text=출처 lines=1
+150 71 102 25	text=PHQ-9 (기분) lines=1

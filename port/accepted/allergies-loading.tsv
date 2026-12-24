@@ -1,0 +1,24 @@
+# englishDark
+16 128 370 360	role=other label=Loading
+166 74 70 20	role=staticText label=Allergies heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+342 62 44 44	id=allergies.toolbar.add role=button label=Add allergy actionable=True
+166 74 70 20	text=Allergies lines=1
+# germanLargestFont
+16 128 370 360	role=other label=Wird geladen
+165 74 71 20	role=staticText label=Allergien heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+342 62 44 44	id=allergies.toolbar.add role=button label=Allergie hinzufügen actionable=True
+165 74 71 20	text=Allergien lines=1
+# germanLight
+16 128 370 360	role=other label=Wird geladen
+165 74 71 20	role=staticText label=Allergien heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+342 62 44 44	id=allergies.toolbar.add role=button label=Allergie hinzufügen actionable=True
+165 74 71 20	text=Allergien lines=1
+# koreanLight
+16 128 370 360	role=other label=불러오는 중
+169 71 63 25	role=staticText label=알레르기 heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+342 62 44 44	id=allergies.toolbar.add role=button label=알레르기 추가 actionable=True
+169 71 63 25	text=알레르기 lines=1

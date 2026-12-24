@@ -1,0 +1,44 @@
+# englishDark
+24 519 354 44	role=button label=Pick date value=Monday, Nov 30, 10:41 AM actionable=True
+24 587 61 74	id=mood.face.5 role=button label=Very good value=5 of 5 actionable=True
+97 587 61 74	id=mood.face.4 role=button label=Good value=4 of 5 actionable=True
+170 587 61 74	id=mood.face.3 role=button label=Neutral value=3 of 5 actionable=True
+243 587 61 74	id=mood.face.2 role=button label=Bad value=2 of 5 actionable=True
+317 587 61 74	id=mood.face.1 role=button label=Very bad value=1 of 5 actionable=True
+147 465 108 20	role=staticText label=How are you? heading=True
+24 453 44 44	id=hl.sheet.close role=button label=Close actionable=True
+117 532 189 18	text=Monday, Nov 30, 10:41 AM lines=1
+147 465 108 20	text=How are you? lines=1
+# germanLargestFont
+24 519 354 44	role=button label=Datum wählen value=Montag, 30. Nov., 10:41 actionable=True
+24 587 354 56	id=mood.face.5 role=button label=Sehr gut value=5 von 5 actionable=True
+24 651 354 56	id=mood.face.4 role=button label=Gut value=4 von 5 actionable=True
+24 715 354 56	id=mood.face.3 role=button label=Neutral value=3 von 5 actionable=True
+24 779 354 56	id=mood.face.2 role=button label=Schlecht value=2 von 5 actionable=True
+24 843 354 56	id=mood.face.1 role=button label=Sehr schlecht value=1 von 5 actionable=True
+141 465 119 20	role=staticText label=Wie geht's dir? heading=True
+24 453 44 44	id=hl.sheet.close role=button label=Schließen actionable=True
+79 525 280 32	text=Montag, 30. Nov., 10:41 lines=1
+141 465 119 20	text=Wie geht's dir? lines=1
+# germanLight
+24 519 354 44	role=button label=Datum wählen value=Montag, 30. Nov., 10:41 actionable=True
+24 587 61 74	id=mood.face.5 role=button label=Sehr gut value=5 von 5 actionable=True
+97 587 61 74	id=mood.face.4 role=button label=Gut value=4 von 5 actionable=True
+170 587 61 74	id=mood.face.3 role=button label=Neutral value=3 von 5 actionable=True
+243 587 61 74	id=mood.face.2 role=button label=Schlecht value=2 von 5 actionable=True
+317 587 61 74	id=mood.face.1 role=button label=Sehr schlecht value=1 von 5 actionable=True
+141 465 119 20	role=staticText label=Wie geht's dir? heading=True
+24 453 44 44	id=hl.sheet.close role=button label=Schließen actionable=True
+127 532 168 18	text=Montag, 30. Nov., 10:41 lines=1
+141 465 119 20	text=Wie geht's dir? lines=1
+# koreanLight
+24 519 354 44	role=button label=날짜 선택 value=11월 30일 월요일, 오전 10:41 actionable=True
+24 587 61 78	id=mood.face.5 role=button label=매우 좋음 value=5 / 5 actionable=True
+97 587 61 78	id=mood.face.4 role=button label=좋음 value=4 / 5 actionable=True
+170 587 61 78	id=mood.face.3 role=button label=중립 value=3 / 5 actionable=True
+243 587 61 78	id=mood.face.2 role=button label=나쁨 value=2 / 5 actionable=True
+317 587 61 78	id=mood.face.1 role=button label=매우 나쁨 value=1 / 5 actionable=True
+156 462 91 25	role=staticText label=오늘 어때요? heading=True
+24 453 44 44	id=hl.sheet.close role=button label=닫기 actionable=True
+119 530 184 22	text=11월 30일 월요일, 오전 10:41 lines=1
+156 462 91 25	text=오늘 어때요? lines=1

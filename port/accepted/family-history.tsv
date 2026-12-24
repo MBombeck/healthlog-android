@@ -1,0 +1,44 @@
+# englishDark
+32 136 338 44	role=button label=Mother: Bluthochdruck actionable=True actions=['Delete', 'Edit']
+32 196 338 44	role=button label=Grandfather (paternal): Diabetes Typ 2 actionable=True actions=['Delete', 'Edit']
+145 74 111 20	role=staticText label=Family history heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+342 62 44 44	id=familyHistory.toolbar.add role=button label=Add entry actionable=True
+32 141 102 18	text=Bluthochdruck lines=1
+32 161 136 14	text=Mother, Onset at age 52 lines=1
+32 201 105 18	text=Diabetes Typ 2 lines=1
+32 221 127 14	text=Grandfather (paternal) lines=1
+145 74 111 20	text=Family history lines=1
+# germanLargestFont
+32 136 338 63	role=button label=Mutter: Bluthochdruck actionable=True actions=['Löschen', 'Bearbeiten']
+32 215 338 63	role=button label=Großvater (väterlich): Diabetes Typ 2 actionable=True actions=['Löschen', 'Bearbeiten']
+127 74 148 20	role=staticText label=Familienanamnese heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+342 62 44 44	id=familyHistory.toolbar.add role=button label=Eintrag hinzufügen actionable=True
+32 136 176 32	text=Bluthochdruck lines=1
+32 170 299 29	text=Mutter, Beginn mit 52 Jahren lines=1
+32 215 177 32	text=Diabetes Typ 2 lines=1
+32 249 211 29	text=Großvater (väterlich) lines=1
+127 74 148 20	text=Familienanamnese lines=1
+# germanLight
+32 136 338 44	role=button label=Mutter: Bluthochdruck actionable=True actions=['Löschen', 'Bearbeiten']
+32 196 338 44	role=button label=Großvater (väterlich): Diabetes Typ 2 actionable=True actions=['Löschen', 'Bearbeiten']
+127 74 148 20	role=staticText label=Familienanamnese heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+342 62 44 44	id=familyHistory.toolbar.add role=button label=Eintrag hinzufügen actionable=True
+32 141 102 18	text=Bluthochdruck lines=1
+32 161 163 14	text=Mutter, Beginn mit 52 Jahren lines=1
+32 201 105 18	text=Diabetes Typ 2 lines=1
+32 221 117 14	text=Großvater (väterlich) lines=1
+127 74 148 20	text=Familienanamnese lines=1
+# koreanLight
+32 136 338 44	role=button label=어머니: Bluthochdruck actionable=True actions=['삭제', '편집']
+32 196 338 44	role=button label=친할아버지: Diabetes Typ 2 actionable=True actions=['삭제', '편집']
+177 71 47 25	role=staticText label=가족력 heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+342 62 44 44	id=familyHistory.toolbar.add role=button label=기록 추가 actionable=True
+32 139 102 18	text=Bluthochdruck lines=1
+32 159 103 18	text=어머니, 52세에 발병 lines=1
+32 199 105 18	text=Diabetes Typ 2 lines=1
+32 219 56 18	text=친할아버지 lines=1
+177 71 47 25	text=가족력 lines=1

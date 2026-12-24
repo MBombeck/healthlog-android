@@ -1,0 +1,32 @@
+# englishDark
+32 144 338 18	role=staticText label=Cycle tracking is off heading=True
+32 186 338 38	role=staticText label=Enable cycle tracking to see your calendar, predictions and phases.
+178 74 45 20	role=staticText label=Cycle heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+32 144 338 18	text=Cycle tracking is off lines=1
+32 186 338 38	text=Enable cycle tracking to see your calendar, predictions and phases. lines=2
+178 74 45 20	text=Cycle lines=1
+# germanLargestFont
+32 144 283 32	role=staticText label=Zyklus-Tracking ist aus heading=True
+32 201 338 140	role=staticText label=Aktiviere das Zyklus-Tracking, um Kalender, Vorhersagen und Phasen zu sehen.
+174 74 53 20	role=staticText label=Zyklus heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+32 144 283 32	text=Zyklus-Tracking ist aus lines=1
+32 201 338 140	text=Aktiviere das Zyklus-Tracking, um Kalender, Vorhersagen und Phasen zu sehen. lines=4
+174 74 53 20	text=Zyklus lines=1
+# germanLight
+32 144 338 18	role=staticText label=Zyklus-Tracking ist aus heading=True
+32 186 338 38	role=staticText label=Aktiviere das Zyklus-Tracking, um Kalender, Vorhersagen und Phasen zu sehen.
+174 74 53 20	role=staticText label=Zyklus heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+32 144 338 18	text=Zyklus-Tracking ist aus lines=1
+32 186 338 38	text=Aktiviere das Zyklus-Tracking, um Kalender, Vorhersagen und Phasen zu sehen. lines=2
+174 74 53 20	text=Zyklus lines=1
+# koreanLight
+32 144 338 22	role=staticText label=생리 주기 기록이 꺼져 있어요 heading=True
+32 190 338 42	role=staticText label=생리 주기 기록을 켜면 캘린더, 예측, 주기 단계를 볼 수 있어요.
+167 71 67 25	role=staticText label=생리 주기 heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+32 144 338 22	text=생리 주기 기록이 꺼져 있어요 lines=1
+32 190 338 42	text=생리 주기 기록을 켜면 캘린더, 예측, 주기 단계를 볼 수 있어요. lines=2
+167 71 67 25	text=생리 주기 lines=1

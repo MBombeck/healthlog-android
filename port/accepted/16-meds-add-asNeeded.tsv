@@ -105,7 +105,7 @@
 217 609 153 34	role=button label=2026년 11월 30일 actionable=True
 32 672 338 28	role=switch label=종료일 없음 value=1 actionable=True
 16 732 370 44	id=med.add.advanced role=button label=고급 value=접힘 actionable=True
-175 88 51 25	role=staticText label=약 추가 heading=True
+175 87 51 25	role=staticText label=약 추가 heading=True
 16 78 44 44	id=hl.sheet.close role=button label=취소 actionable=True
 342 78 44 44	id=hl.sheet.confirm role=button label=추가 actionable=True
 32 174 338 20	text=Ozempic lines=1
@@ -121,4 +121,4 @@
 229 614 129 25	text=2026년 11월 30일 lines=1
 32 675 73 22	text=종료일 없음 lines=1
 178 743 28 22	text=고급 lines=1
-175 88 51 25	text=약 추가 lines=1
+175 87 51 25	text=약 추가 lines=1

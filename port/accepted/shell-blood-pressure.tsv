@@ -39,7 +39,7 @@
 16 128 184 49	text=Blutdruck
 16 128 184 49	text=Blutdruck lines=1
 32 541 301 68	text=Alle Messungen anzeigen lines=2
-32 611 149 29	text=Keine Einträge lines=1
+32 612 149 29	text=Keine Einträge lines=1
 147 740 79 35	text=Monat lines=1
 # germanLight
 16 128 151 41	id=insights.page.header.title.bloodPressure role=staticText label=Blutdruck heading=True

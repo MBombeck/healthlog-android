@@ -3,10 +3,9 @@
 32 167 338 50	role=staticText label=Laptop, Created: Jun 1, 2026, Synced between your devices, Last used: Nov 28, 2026 actions=['Delete', 'Rename']
 32 234 338 44	role=staticText label=Passkey, Created: Oct 11, 2026, Bound to this device, Never used actions=['Delete', 'Rename']
 16 310 370 15	role=staticText label=Add a passkey heading=True
-32 341 338 44	id=settings.passkeys.webLink role=button actionable=True
-32 341 338 44	role=staticText label=Open in browser
+32 341 338 44	id=settings.passkeys.webLink role=button label=Open in browser actionable=True
 32 406 338 33	role=staticText label=You add passkeys in the browser. After that your fingerprint or face is enough to sign in there.
-164 74 75 20	role=staticText label=Passkeys heading=True
+163 74 75 20	role=staticText label=Passkeys heading=True
 16 62 44 44	id=BackButton role=button label=Back actionable=True
 16 136 370 15	text=Registered passkeys lines=1
 32 167 49 18	text=Laptop lines=1
@@ -15,18 +14,17 @@
 32 259 313 14	text=Created: Oct 11, 2026, Bound to this device, Never used lines=1
 16 310 370 15	text=Add a passkey lines=1
 32 354 116 18	text=Open in browser lines=1
-32 354 0 0	text=Open in browser
+32 354 116 18	text=Open in browser lines=1
 32 406 338 33	text=You add passkeys in the browser. After that your fingerprint or face is enough to sign in there. lines=2
-164 74 75 20	text=Passkeys lines=1
+163 74 75 20	text=Passkeys lines=1
 # germanLargestFont
 16 136 370 30	role=staticText label=Registrierte Passkeys heading=True
 32 182 338 127	role=staticText label=Laptop, Erstellt: 1. Juni 2026, Zwischen deinen Geräten synchronisiert, Zuletzt benutzt: 28. Nov. 2026 actions=['Löschen', 'Umbenennen']
 32 325 338 95	role=staticText label=Passkey, Erstellt: 11. Okt. 2026, An dieses Gerät gebunden, Nie benutzt actions=['Löschen', 'Umbenennen']
 16 452 370 30	role=staticText label=Passkey hinzufügen heading=True
-32 497 338 44	id=settings.passkeys.webLink role=button actionable=True
-32 497 338 44	role=staticText label=Im Browser öffnen
+32 497 338 44	id=settings.passkeys.webLink role=button label=Im Browser öffnen actionable=True
 32 557 338 134	role=staticText label=Passkeys fügst du im Browser hinzu. Danach genügt zum Anmelden dort Fingerabdruck oder Gesicht.
-164 74 75 20	role=staticText label=Passkeys heading=True
+163 74 75 20	role=staticText label=Passkeys heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 16 136 370 30	text=Registrierte Passkeys lines=1
 32 182 84 32	text=Laptop lines=1
@@ -36,16 +34,15 @@
 16 452 370 30	text=Passkey hinzufügen lines=1
 32 503 218 32	text=Im Browser öffnen lines=1
 32 557 338 134	text=Passkeys fügst du im Browser hinzu. Danach genügt zum Anmelden dort Fingerabdruck oder Gesicht. lines=4
-164 74 75 20	text=Passkeys lines=1
+163 74 75 20	text=Passkeys lines=1
 # germanLight
 16 136 370 15	role=staticText label=Registrierte Passkeys heading=True
 32 167 338 50	role=staticText label=Laptop, Erstellt: 1. Juni 2026, Zwischen deinen Geräten synchronisiert, Zuletzt benutzt: 28. Nov. 2026 actions=['Löschen', 'Umbenennen']
 32 234 338 50	role=staticText label=Passkey, Erstellt: 11. Okt. 2026, An dieses Gerät gebunden, Nie benutzt actions=['Löschen', 'Umbenennen']
 16 316 370 15	role=staticText label=Passkey hinzufügen heading=True
-32 347 338 44	id=settings.passkeys.webLink role=button actionable=True
-32 347 338 44	role=staticText label=Im Browser öffnen
+32 347 338 44	id=settings.passkeys.webLink role=button label=Im Browser öffnen actionable=True
 32 413 338 33	role=staticText label=Passkeys fügst du im Browser hinzu. Danach genügt zum Anmelden dort Fingerabdruck oder Gesicht.
-164 74 75 20	role=staticText label=Passkeys heading=True
+163 74 75 20	role=staticText label=Passkeys heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 16 136 370 15	text=Registrierte Passkeys lines=1
 32 167 49 18	text=Laptop lines=1
@@ -54,18 +51,17 @@
 32 254 338 30	text=Erstellt: 11. Okt. 2026, An dieses Gerät gebunden, Nie benutzt lines=2
 16 316 370 15	text=Passkey hinzufügen lines=1
 32 360 129 18	text=Im Browser öffnen lines=1
-32 360 0 0	text=Im Browser öffnen
+32 360 129 18	text=Im Browser öffnen lines=1
 32 413 338 33	text=Passkeys fügst du im Browser hinzu. Danach genügt zum Anmelden dort Fingerabdruck oder Gesicht. lines=2
-164 74 75 20	text=Passkeys lines=1
+163 74 75 20	text=Passkeys lines=1
 # koreanLight
 16 136 370 19	role=staticText label=등록된 패스키 heading=True
 32 171 338 54	role=staticText label=Laptop, 생성일: 2026년 6월 1일, 내 기기 간에 동기화됨, 마지막 사용: 2026년 11월 28일 actions=['삭제', '이름 변경']
 32 241 338 44	role=staticText label=패스키, 생성일: 2026년 10월 11일, 이 기기 전용, 사용한 적 없음 actions=['삭제', '이름 변경']
 16 317 370 19	role=staticText label=패스키 추가 heading=True
-32 351 338 44	id=settings.passkeys.webLink role=button actionable=True
-32 351 338 44	role=staticText label=브라우저에서 열기
+32 351 338 44	id=settings.passkeys.webLink role=button label=브라우저에서 열기 actionable=True
 32 415 338 37	role=staticText label=패스키는 브라우저에서 추가해요. 그다음부터는 브라우저에서 지문이나 얼굴만으로 로그인할 수 있어요.
-177 72 47 25	role=staticText label=패스키 heading=True
+177 71 47 25	role=staticText label=패스키 heading=True
 16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
 16 136 370 19	text=등록된 패스키 lines=1
 32 171 49 18	text=Laptop lines=1
@@ -74,6 +70,6 @@
 32 266 283 18	text=생성일: 2026년 10월 11일, 이 기기 전용, 사용한 적 없음 lines=1
 16 317 370 19	text=패스키 추가 lines=1
 32 362 114 22	text=브라우저에서 열기 lines=1
-32 362 0 0	text=브라우저에서 열기
+32 362 114 22	text=브라우저에서 열기 lines=1
 32 415 338 37	text=패스키는 브라우저에서 추가해요. 그다음부터는 브라우저에서 지문이나 얼굴만으로 로그인할 수 있어요. lines=2
-177 72 47 25	text=패스키 lines=1
+177 71 47 25	text=패스키 lines=1

@@ -119,7 +119,6 @@ unseen	16w-sci-form	the rest of the screen	its steps give answers that are given
 unseen	16-mood-*	the rest of the screen	its steps wait for a state that is gone the second time; 16-mood-page and 16-mood-tags touch the same controls
 restless	*	screens.settings.WebAreaScreen*	stands in for an area that is not here yet and measures what its cards leave; it goes with the last of them
 restless	seizures-timer-nowhere	designsystem.SheetWindow*	the sheet takes the height of its words, which come in while it opens
-restless	16-mood-page-loading	designsystem.*	the grey shapes shimmer while the page waits
 unshown	*	aiSourceChoice.\(mode.rawValue).recover	a state the invented answers of the captures do not lead to; no picture of it was looked at yet
 unshown	*	cycle.home.verdictUnavailable	a state the invented answers of the captures do not lead to; no picture of it was looked at yet
 unshown	*	environment.movement.loading	stands there for a moment only; no picture of it was looked at yet
@@ -210,3 +209,4 @@ unshown	*	HistoryLineChart	its words stand in captures under another name or com
 silent	*	Button *.toolbar.add	the sheet it opens is open already
 unseen	*-loading	the rest of the screen	its steps wait for a request that is never answered, and the second walk finds it asked already
 unseen	*-new	the rest of the screen	its steps open a sheet and fill it, which stands there filled the second time; the page below it touches the same controls
+unshown	*	editProfile.saveProgress	stands there for a moment only; no picture of it was looked at yet

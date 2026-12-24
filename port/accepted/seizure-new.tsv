@@ -1,0 +1,832 @@
+# englishDark
+0 0 402 874	id=seizures.screen role=other
+16 136 370 15	role=staticText label=Quick log heading=True
+32 171 74 32	role=other label=Seizure type
+32 171 74 32	id=seizures.quick.type role=button label=Starren actionable=True selected=True
+163 215 77 41	id=seizures.quick.elapsed role=other label=Time since the seizure started, 0:00
+32 268 338 48	id=seizures.quick.start role=button label=Seizure started actionable=True
+32 328 338 94	id=seizures.quick.safety role=staticText label=Call emergency services (911 or your local number) if a seizure with jerking or stiffening lasts 5 minutes or longer, if another seizure follows before the person recovers, if breathing is difficult, if they are injured, if the seizure happened in water, or if it is their first seizure. Your own emergency plan comes first.
+32 434 338 44	id=seizures.quick.logPast role=button label=Record a seizure that was not timed actionable=True
+32 498 338 51	role=staticText label=This diary records what you observe so you can share it with the care team. In an emergency, follow the plan agreed with the care team.
+16 566 370 452	id=seizures.summary role=other
+16 574 370 15	role=staticText label=Recorded heading=True
+32 605 338 44	role=staticText label=Recorded seizures since Sep 1, 2026, 4
+32 665 338 44	role=staticText label=Days with a seizure, 2
+32 725 338 44	role=staticText label=Days since the last recorded seizure, 1
+32 785 338 44	role=staticText label=Longest run without one, days, 31
+32 845 338 44	role=staticText label=Clusters (2 or more in 24 h), 1
+32 905 338 44	role=staticText label=Clusters under NICE (3 in 24 h), 1
+32 965 272 15	role=staticText label=1 suspected seizure is listed but not counted.
+32 984 338 33	role=staticText label=Recorded seizures, likely an undercount, especially for seizures from sleep.
+16 1042 370 15	role=staticText label=Recorded seizures heading=True
+32 1073 338 44	id=seizures.list.row role=button label=Rescue actionable=True actions=['Delete', 'Edit details']
+32 1133 338 44	id=seizures.list.row role=button label=Suspected actionable=True actions=['Delete', 'Edit details']
+16 1201 370 44	id=seizures.list.loadOlder role=button label=Load more actionable=True
+149 74 105 20	role=staticText label=Seizure diary heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+298 62 44 44	id=seizures.toolbar.more role=button label=More actionable=True
+342 62 44 44	id=seizures.toolbar.add role=button label=Record a seizure actionable=True
+32 152 338 44	id=seizures.sheet.type role=other
+32 165 89 18	role=staticText label=Seizure type
+297 164 73 20	role=button label=Seizure type value=Starren actionable=True
+32 225 52 18	role=staticText label=Started
+147 217 128 34	role=button label=Nov 30, 2026 actionable=True
+279 217 91 34	role=button label=10:41 AM actionable=True
+32 285 180 18	role=staticText label=How sure is the start time
+239 284 131 20	role=button label=How sure is the start time value=About this time actionable=True
+32 332 273 15	role=staticText label=Only the start is needed. Add what you know.
+16 371 370 15	role=staticText label=Duration heading=True
+32 414 155 20	id=seizures.sheet.minutes role=textField label=Minutes actionable=True
+215 414 155 20	id=seizures.sheet.seconds role=textField label=Seconds actionable=True
+32 463 305 15	role=staticText label=Leave empty when nobody saw how long it lasted.
+32 515 66 18	role=staticText label=Certainty
+296 514 74 20	role=button label=Certainty value=Seizure actionable=True
+32 575 218 18	role=staticText label=How many
+258 575 10 18	role=staticText label=1
+276 568 47 32	role=button label=Decrement actionable=True
+323 568 47 32	role=button label=Increment actionable=True
+32 635 116 18	role=staticText label=Awake or asleep
+271 634 99 20	role=button label=Awake or asleep value=Not known actionable=True
+32 682 338 33	role=staticText label=More than one for a tally, such as the absences of a day.
+16 739 370 15	role=staticText label=What happened, in order heading=True
+32 771 56 32	role=button label=Aura actionable=True
+96 771 233 32	role=button label=Stopped what they were doing actionable=True
+32 811 73 32	role=button label=Staring actionable=True
+32 851 282 32	role=button label=Automatisms (lip smacking, fumbling) actionable=True
+32 891 90 32	role=button label=Stiffening actionable=True
+130 891 139 32	role=button label=Rhythmic jerking actionable=True
+32 931 94 32	role=button label=Brief jerks actionable=True
+134 931 113 32	role=button label=Sudden drop actionable=True
+255 931 79 32	role=button label=Spasms actionable=True
+32 971 242 32	role=button label=Head or eyes turned to one side actionable=True
+32 1011 121 32	role=button label=Cry or sounds actionable=True
+161 1011 134 32	role=button label=Blue lips or face actionable=True
+32 1051 82 32	role=button label=Drooling actionable=True
+122 1051 155 32	role=button label=Changed breathing actionable=True
+16 1115 370 15	role=staticText label=After the seizure heading=True
+32 1146 63 32	role=button label=Sleep actionable=True
+103 1146 95 32	role=button label=Confusion actionable=True
+206 1146 94 32	role=button label=Headache actionable=True
+32 1186 292 32	role=button label=Weakness on one side (Todd's paresis) actionable=True
+32 1226 140 32	role=button label=Speech difficulty actionable=True
+180 1226 85 32	role=button label=Agitation actionable=True
+273 1226 62 32	role=button label=Other actionable=True
+16 1290 370 15	role=staticText label=Injuries heading=True
+32 1321 86 32	role=button label=No injury actionable=True
+126 1321 105 32	role=button label=Tongue bite actionable=True
+239 1321 102 32	role=button label=Head injury actionable=True
+32 1361 176 32	role=button label=Other injury from a fall actionable=True
+216 1361 57 32	role=button label=Burn actionable=True
+281 1361 81 32	role=button label=Fracture actionable=True
+32 1401 62 32	role=button label=Other actionable=True
+32 1478 115 18	role=staticText label=Emergency care
+312 1477 58 20	role=button label=Emergency care value=None actionable=True
+16 1541 370 15	role=staticText label=Suspected triggers heading=True
+32 1573 111 32	role=button label=Missed dose actionable=True
+151 1573 116 32	role=button label=Lack of sleep actionable=True
+275 1573 62 32	role=button label=Fever actionable=True
+32 1613 68 32	role=button label=Illness actionable=True
+108 1613 69 32	role=button label=Period actionable=True
+185 1613 76 32	role=button label=Alcohol actionable=True
+32 1653 123 32	role=button label=Flashing lights actionable=True
+163 1653 67 32	role=button label=Stress actionable=True
+238 1653 62 32	role=button label=Other actionable=True
+32 1693 129 32	role=button label=None identified actionable=True
+32 1741 331 15	role=staticText label=Your own suspicion, shown as suspected in the report.
+32 1793 134 18	role=staticText label=Did someone see it
+252 1792 118 20	role=button label=Did someone see it value=Not recorded actionable=True
+16 1856 370 15	role=staticText label=Note heading=True
+32 1888 338 42	id=seizures.sheet.note role=textField label=Note actionable=True
+135 90 132 20	role=staticText label=Record a seizure heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Cancel actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=Add actionable=True
+16 136 370 15	text=Quick log lines=1
+44 178 50 18	text=Starren lines=1
+153 282 121 20	text=Seizure started lines=1
+129 282 121 20	text=Seizure started lines=1
+129 282 119 20	text=Seizure started lines=1
+129 282 119 20	text=Seizure started lines=1
+32 328 338 94	text=Call emergency services (911 or your local number) if a seizure with jerking or stiffening lasts 5 minutes or longer, if another seizure follows before the person recovers, if breathing is difficult, if they are injured, if the seizure happened in water, or if it is their first seizure. Your own emergency plan comes first. lines=6
+84 447 254 18	text=Record a seizure that was not timed lines=1
+32 498 338 51	text=This diary records what you observe so you can share it with the care team. In an emergency, follow the plan agreed with the care team. lines=3
+16 574 370 15	text=Recorded lines=1
+32 618 259 18	text=Recorded seizures since Sep 1, 2026 lines=1
+360 618 10 18	text=4 lines=1
+32 678 136 18	text=Days with a seizure lines=1
+360 678 10 18	text=2 lines=1
+32 738 255 18	text=Days since the last recorded seizure lines=1
+360 738 10 18	text=1 lines=1
+32 798 212 18	text=Longest run without one, days lines=1
+351 798 19 18	text=31 lines=1
+32 858 193 18	text=Clusters (2 or more in 24 h) lines=1
+360 858 10 18	text=1 lines=1
+32 918 218 18	text=Clusters under NICE (3 in 24 h) lines=1
+360 918 10 18	text=1 lines=1
+32 965 272 15	text=1 suspected seizure is listed but not counted. lines=1
+32 984 338 33	text=Recorded seizures, likely an undercount, especially for seizures from sleep. lines=2
+16 1042 370 15	text=Recorded seizures lines=1
+70 1078 52 18	text=Starren lines=1
+70 1098 176 14	text=Nov 29, 2026 at 11:00 AM, 6:07 lines=1
+327 1088 43 14	text=Rescue lines=1
+70 1138 206 18	text=Seizure, unknown whether focal or generalized lines=1
+70 1158 139 14	text=Nov 13, 2026, 3 seizures lines=1
+308 1148 62 14	text=Suspected lines=1
+163 1214 76 18	text=Load more lines=1
+149 74 105 20	text=Seizure diary lines=1
+32 165 89 18	text=Seizure type lines=1
+297 164 57 20	text=Starren lines=1
+32 225 52 18	text=Started lines=1
+159 224 104 20	text=Nov 30, 2026 lines=1
+291 224 67 20	text=10:41 AM lines=1
+32 285 180 18	text=How sure is the start time lines=1
+239 284 114 20	text=About this time lines=1
+32 332 273 15	text=Only the start is needed. Add what you know. lines=1
+16 371 370 15	text=Duration lines=1
+32 414 155 20	lines=1
+32 414 155 20	text=Minutes lines=1
+215 414 155 20	lines=1
+215 414 155 20	text=Seconds lines=1
+32 463 305 15	text=Leave empty when nobody saw how long it lasted. lines=1
+32 515 66 18	text=Certainty lines=1
+296 514 58 20	text=Seizure lines=1
+32 575 218 18	text=How many lines=1
+258 575 10 18	text=1 lines=1
+32 635 116 18	text=Awake or asleep lines=1
+271 634 83 20	text=Not known lines=1
+32 682 338 33	text=More than one for a tally, such as the absences of a day. lines=2
+16 739 370 15	text=What happened, in order lines=1
+44 778 32 18	text=Aura lines=1
+108 778 209 18	text=Stopped what they were doing lines=1
+44 818 49 18	text=Staring lines=1
+44 858 258 18	text=Automatisms (lip smacking, fumbling) lines=1
+44 898 66 18	text=Stiffening lines=1
+142 898 115 18	text=Rhythmic jerking lines=1
+44 938 70 18	text=Brief jerks lines=1
+146 938 89 18	text=Sudden drop lines=1
+267 938 55 18	text=Spasms lines=1
+44 978 218 18	text=Head or eyes turned to one side lines=1
+44 1018 97 18	text=Cry or sounds lines=1
+173 1018 110 18	text=Blue lips or face lines=1
+44 1058 58 18	text=Drooling lines=1
+134 1058 131 18	text=Changed breathing lines=1
+16 1115 370 15	text=After the seizure lines=1
+44 1153 39 18	text=Sleep lines=1
+115 1153 71 18	text=Confusion lines=1
+218 1153 70 18	text=Headache lines=1
+44 1193 268 18	text=Weakness on one side (Todd's paresis) lines=1
+44 1233 116 18	text=Speech difficulty lines=1
+192 1233 61 18	text=Agitation lines=1
+285 1233 38 18	text=Other lines=1
+16 1290 370 15	text=Injuries lines=1
+44 1328 62 18	text=No injury lines=1
+138 1328 81 18	text=Tongue bite lines=1
+251 1328 78 18	text=Head injury lines=1
+44 1368 152 18	text=Other injury from a fall lines=1
+228 1368 33 18	text=Burn lines=1
+293 1368 57 18	text=Fracture lines=1
+44 1408 38 18	text=Other lines=1
+32 1478 115 18	text=Emergency care lines=1
+312 1477 42 20	text=None lines=1
+16 1541 370 15	text=Suspected triggers lines=1
+44 1580 87 18	text=Missed dose lines=1
+163 1580 92 18	text=Lack of sleep lines=1
+287 1580 38 18	text=Fever lines=1
+44 1620 44 18	text=Illness lines=1
+120 1620 45 18	text=Period lines=1
+197 1620 52 18	text=Alcohol lines=1
+44 1660 99 18	text=Flashing lights lines=1
+175 1660 43 18	text=Stress lines=1
+250 1660 38 18	text=Other lines=1
+44 1700 105 18	text=None identified lines=1
+32 1741 331 15	text=Your own suspicion, shown as suspected in the report. lines=1
+32 1793 134 18	text=Did someone see it lines=1
+252 1792 101 20	text=Not recorded lines=1
+16 1856 370 15	text=Note lines=1
+32 1888 338 42	lines=1
+32 1899 338 20	text=Note lines=1
+135 90 132 20	text=Record a seizure lines=1
+# germanLargestFont
+0 0 402 874	id=seizures.screen role=other
+16 136 370 30	role=staticText label=Schnell erfassen heading=True
+32 186 109 40	role=other label=Anfallsart
+32 186 109 40	id=seizures.quick.type role=button label=Starren actionable=True selected=True
+154 238 94 50	id=seizures.quick.elapsed role=other label=Zeit seit Anfallsbeginn, 0:00
+32 300 338 48	id=seizures.quick.start role=button label=Anfall hat begonnen actionable=True
+32 360 338 381	id=seizures.quick.safety role=staticText label=Ruf den Notruf (112 oder die örtliche Notrufnummer), wenn ein Anfall mit Zuckungen oder Versteifung 5 Minuten oder länger dauert, wenn ein weiterer Anfall folgt, bevor sich die Person erholt hat, wenn die Atmung erschwert ist, wenn die Person verletzt ist, wenn der Anfall im Wasser auftrat oder wenn es ihr erster Anfall ist. Dein eigener Notfallplan hat Vorrang.
+32 752 338 68	id=seizures.quick.logPast role=button label=Anfall ohne gestoppte Zeit erfassen actionable=True
+32 841 338 238	role=staticText label=Dieser Kalender hält fest, was du beobachtest, damit du es mit dem Behandlungsteam teilen kannst. Im Notfall gilt der Plan, den ihr mit dem Behandlungsteam vereinbart habt.
+16 1094 370 944	id=seizures.summary role=other
+16 1102 370 30	role=staticText label=Erfasst heading=True
+32 1148 338 105	role=staticText label=Erfasste Anfälle seit 1. Sept. 2026, 4
+32 1269 338 69	role=staticText label=Tage mit Anfall, 2
+32 1353 338 105	role=staticText label=Tage seit dem letzten erfassten Anfall, 1
+32 1474 338 105	role=staticText label=Längster anfallsfreier Zeitraum, Tage, 31
+32 1595 338 105	role=staticText label=Anfallsserien (2 oder mehr in 24 h), 1
+32 1715 338 105	role=staticText label=Anfallsserien nach NICE (3 in 24 h), 1
+32 1836 338 64	role=staticText label=1 Verdachtsfall ist aufgeführt, aber nicht mitgezählt.
+32 1904 338 134	role=staticText label=Erfasste Anfälle, wahrscheinlich zu wenige, insbesondere bei Anfällen aus dem Schlaf.
+16 2062 370 30	role=staticText label=Erfasste Anfälle heading=True
+32 2108 338 132	id=seizures.list.row role=button label=Notfallmed. actionable=True actions=['Löschen', 'Details bearbeiten']
+32 2255 338 168	id=seizures.list.row role=button label=Verdacht actionable=True actions=['Löschen', 'Details bearbeiten']
+16 2447 370 44	id=seizures.list.loadOlder role=button label=Mehr laden actionable=True
+139 74 124 20	role=staticText label=Anfallskalender heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+298 62 44 44	id=seizures.toolbar.more role=button label=Mehr actionable=True
+342 62 44 44	id=seizures.toolbar.add role=button label=Anfall erfassen actionable=True
+32 152 338 69	id=seizures.sheet.type role=other
+32 152 114 32	role=staticText label=Anfallsart
+32 188 119 32	role=button label=Anfallsart value=Starren actionable=True
+32 237 84 32	role=staticText label=Beginn
+32 273 200 43	role=button label=30. Nov. 2026 actionable=True
+236 273 86 43	role=button label=10:41 actionable=True
+32 332 310 32	role=staticText label=Wie sicher ist die Startzeit
+32 368 313 32	role=button label=Wie sicher ist die Startzeit value=Ungefähr um diese Zeit actionable=True
+32 416 338 64	role=staticText label=Nur der Beginn ist nötig. Ergänze, was du weißt.
+16 505 370 30	role=staticText label=Dauer heading=True
+32 555 154 35	id=seizures.sheet.minutes role=textField label=Minuten actionable=True
+216 555 154 35	id=seizures.sheet.seconds role=textField label=Sekunden actionable=True
+32 610 338 99	role=staticText label=Leer lassen, wenn niemand gesehen hat, wie lange er dauerte.
+32 733 132 32	role=staticText label=Gewissheit
+32 770 99 32	role=button label=Gewissheit value=Anfall actionable=True
+32 824 210 32	role=staticText label=Wie viele
+250 824 17 32	role=staticText label=1
+276 824 47 32	role=button label=Verringern actionable=True
+323 824 47 32	role=button label=Erhöhen actionable=True
+32 878 247 32	role=staticText label=Wach oder im Schlaf
+32 914 199 32	role=button label=Wach oder im Schlaf value=Nicht bekannt actionable=True
+32 963 338 99	role=staticText label=Mehr als einer für eine Strichliste, etwa die Absencen eines Tages.
+16 1086 370 30	role=staticText label=Was geschah, in der Reihenfolge heading=True
+32 1131 79 40	role=button label=Aura actionable=True
+32 1180 311 40	role=button label=Hielt in der Tätigkeit inne actionable=True
+32 1228 166 40	role=button label=Starrer Blick actionable=True
+32 1276 338 76	role=button label=Automatismen (Schmatzen, Nesteln) actionable=True
+32 1361 157 40	role=button label=Versteifung actionable=True
+32 1409 314 40	role=button label=Rhythmische Zuckungen actionable=True
+32 1457 229 40	role=button label=Kurze Zuckungen actionable=True
+32 1506 338 76	role=button label=Plötzliches Zusammensacken actionable=True
+32 1590 133 40	role=button label=Spasmen actionable=True
+32 1638 338 76	role=button label=Kopf oder Augen zu einer Seite gedreht actionable=True
+32 1723 229 40	role=button label=Schrei oder Laute actionable=True
+32 1771 338 76	role=button label=Blaue Lippen oder blaues Gesicht actionable=True
+32 1855 178 40	role=button label=Speichelfluss actionable=True
+32 1904 250 40	role=button label=Veränderte Atmung actionable=True
+16 1976 370 30	role=staticText label=Nach dem Anfall heading=True
+32 2022 97 40	role=button label=Schlaf actionable=True
+137 2022 158 40	role=button label=Verwirrtheit actionable=True
+32 2070 205 40	role=button label=Kopfschmerzen actionable=True
+32 2118 338 76	role=button label=Halbseitige Schwäche (Todd-Parese) actionable=True
+32 2203 195 40	role=button label=Sprachstörung actionable=True
+235 2203 110 40	role=button label=Unruhe actionable=True
+32 2251 139 40	role=button label=Sonstiges actionable=True
+16 2323 370 30	role=staticText label=Verletzungen heading=True
+32 2369 220 40	role=button label=Keine Verletzung actionable=True
+32 2417 160 40	role=button label=Zungenbiss actionable=True
+32 2466 200 40	role=button label=Kopfverletzung actionable=True
+32 2514 298 40	role=button label=Andere Sturzverletzung actionable=True
+32 2562 174 40	role=button label=Verbrennung actionable=True
+32 2611 195 40	role=button label=Knochenbruch actionable=True
+32 2659 139 40	role=button label=Sonstiges actionable=True
+32 2731 214 32	role=staticText label=Notfallversorgung
+32 2768 97 32	role=button label=Notfallversorgung value=Keine actionable=True
+16 2832 370 30	role=staticText label=Vermutete Auslöser heading=True
+32 2878 282 40	role=button label=Vergessene Einnahme actionable=True
+32 2926 182 40	role=button label=Schlafmangel actionable=True
+222 2926 97 40	role=button label=Fieber actionable=True
+32 2974 157 40	role=button label=Erkrankung actionable=True
+197 2974 113 40	role=button label=Periode actionable=True
+32 3023 110 40	role=button label=Alkohol actionable=True
+150 3023 157 40	role=button label=Flackerlicht actionable=True
+32 3071 97 40	role=button label=Stress actionable=True
+137 3071 139 40	role=button label=Sonstiges actionable=True
+32 3119 222 40	role=button label=Keiner erkennbar actionable=True
+32 3176 338 99	role=staticText label=Deine eigene Vermutung, im Bericht als vermutet gekennzeichnet.
+32 3299 338 68	role=staticText label=Hat jemand den Anfall gesehen
+32 3371 185 32	role=button label=Hat jemand den Anfall gesehen value=Nicht erfasst actionable=True
+16 3435 370 30	role=staticText label=Notiz heading=True
+32 3481 338 72	id=seizures.sheet.note role=textField label=Notiz actionable=True
+141 90 120 20	role=staticText label=Anfall erfassen heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=Hinzufügen actionable=True
+16 136 370 30	text=Schnell erfassen lines=1
+44 190 85 32	text=Starren lines=1
+87 306 263 35	text=Anfall hat begonnen lines=1
+52 306 263 35	text=Anfall hat begonnen lines=1
+52 306 264 35	text=Anfall hat begonnen
+52 306 0 0	text=a a
+52 306 0 0	text=aa
+52 306 76 35	text=Anfall lines=1
+52 306 43 35	text=hat lines=1
+52 306 132 35	text=begonnen lines=1
+32 360 338 381	text=Ruf den Notruf (112 oder die örtliche Notrufnummer), wenn ein Anfall mit Zuckungen oder Versteifung 5 Minuten oder länger dauert, wenn ein weiterer Anfall folgt, bevor sich die Person erholt hat, wenn die Atmung erschwert ist, wenn die Person verletzt ist, wenn der Anfall im Wasser auftrat oder wenn es ihr erster Anfall ist. Dein eigener Notfallplan hat Vorrang. lines=12
+67 752 303 68	text=Anfall ohne gestoppte Zeit erfassen lines=2
+32 841 338 238	text=Dieser Kalender hält fest, was du beobachtest, damit du es mit dem Behandlungsteam teilen kannst. Im Notfall gilt der Plan, den ihr mit dem Behandlungsteam vereinbart habt. lines=7
+16 1102 370 30	text=Erfasst lines=1
+32 1148 338 68	text=Erfasste Anfälle seit 1. Sept. 2026 lines=2
+32 1220 17 32	text=4 lines=1
+32 1269 177 32	text=Tage mit Anfall lines=1
+32 1305 17 32	text=2 lines=1
+32 1353 338 68	text=Tage seit dem letzten erfassten Anfall lines=2
+32 1426 17 32	text=1 lines=1
+32 1474 338 68	text=Längster anfallsfreier Zeitraum, Tage lines=2
+32 1546 35 32	text=31 lines=1
+32 1595 338 68	text=Anfallsserien (2 oder mehr in 24 h) lines=2
+32 1667 17 32	text=1 lines=1
+32 1715 338 68	text=Anfallsserien nach NICE (3 in 24 h) lines=2
+32 1788 17 32	text=1 lines=1
+32 1836 338 64	text=1 Verdachtsfall ist aufgeführt, aber nicht mitgezählt. lines=2
+32 1904 338 134	text=Erfasste Anfälle, wahrscheinlich zu wenige, insbesondere bei Anfällen aus dem Schlaf. lines=4
+16 2062 370 30	text=Erfasste Anfälle lines=1
+32 2144 88 32	text=Starren lines=1
+32 2178 263 29	text=29. Nov. 2026, 11:00, 6:07 lines=1
+32 2211 122 29	text=Notfallmed. lines=1
+32 2291 338 68	text=Anfall, unklar ob fokal oder generalisiert lines=2
+32 2362 242 29	text=13. Nov. 2026, 3 Anfälle lines=1
+32 2394 96 29	text=Verdacht lines=1
+132 2453 138 32	text=Mehr laden lines=1
+139 74 124 20	text=Anfallskalender lines=1
+32 152 114 32	text=Anfallsart lines=1
+32 188 91 32	text=Starren lines=1
+32 237 84 32	text=Beginn lines=1
+44 277 176 35	text=30. Nov. 2026 lines=1
+248 277 62 35	text=10:41 lines=1
+32 332 310 32	text=Wie sicher ist die Startzeit lines=1
+32 368 285 32	text=Ungefähr um diese Zeit lines=1
+32 416 338 64	text=Nur der Beginn ist nötig. Ergänze, was du weißt. lines=2
+16 505 370 30	text=Dauer lines=1
+32 555 154 35	lines=1
+32 555 154 35	text=Minuten lines=1
+216 555 154 35	lines=1
+216 555 154 35	text=Sekunden lines=1
+32 610 338 99	text=Leer lassen, wenn niemand gesehen hat, wie lange er dauerte. lines=3
+32 733 132 32	text=Gewissheit lines=1
+32 770 71 32	text=Anfall lines=1
+32 824 210 32	text=Wie viele lines=1
+250 824 17 32	text=1 lines=1
+32 878 247 32	text=Wach oder im Schlaf lines=1
+32 914 171 32	text=Nicht bekannt lines=1
+32 963 338 99	text=Mehr als einer für eine Strichliste, etwa die Absencen eines Tages. lines=3
+16 1086 370 30	text=Was geschah, in der Reihenfolge lines=1
+44 1135 55 32	text=Aura lines=1
+44 1184 287 32	text=Hielt in der Tätigkeit inne lines=1
+44 1232 142 32	text=Starrer Blick lines=1
+44 1280 314 68	text=Automatismen (Schmatzen, Nesteln) lines=2
+44 1365 133 32	text=Versteifung lines=1
+44 1413 290 32	text=Rhythmische Zuckungen lines=1
+44 1461 205 32	text=Kurze Zuckungen lines=1
+44 1510 314 68	text=Plötzliches Zusammensacken lines=2
+44 1594 109 32	text=Spasmen lines=1
+44 1642 314 68	text=Kopf oder Augen zu einer Seite gedreht lines=2
+44 1727 205 32	text=Schrei oder Laute lines=1
+44 1775 314 68	text=Blaue Lippen oder blaues Gesicht lines=2
+44 1859 154 32	text=Speichelfluss lines=1
+44 1908 226 32	text=Veränderte Atmung lines=1
+16 1976 370 30	text=Nach dem Anfall lines=1
+44 2026 73 32	text=Schlaf lines=1
+149 2026 134 32	text=Verwirrtheit lines=1
+44 2074 181 32	text=Kopfschmerzen lines=1
+44 2122 314 68	text=Halbseitige Schwäche (Todd-Parese) lines=2
+44 2207 171 32	text=Sprachstörung lines=1
+247 2207 86 32	text=Unruhe lines=1
+44 2255 115 32	text=Sonstiges lines=1
+16 2323 370 30	text=Verletzungen lines=1
+44 2373 196 32	text=Keine Verletzung lines=1
+44 2421 136 32	text=Zungenbiss lines=1
+44 2470 176 32	text=Kopfverletzung lines=1
+44 2518 274 32	text=Andere Sturzverletzung lines=1
+44 2566 150 32	text=Verbrennung lines=1
+44 2615 171 32	text=Knochenbruch lines=1
+44 2663 115 32	text=Sonstiges lines=1
+32 2731 214 32	text=Notfallversorgung lines=1
+32 2768 69 32	text=Keine lines=1
+16 2832 370 30	text=Vermutete Auslöser lines=1
+44 2882 258 32	text=Vergessene Einnahme lines=1
+44 2930 158 32	text=Schlafmangel lines=1
+234 2930 73 32	text=Fieber lines=1
+44 2978 133 32	text=Erkrankung lines=1
+209 2978 89 32	text=Periode lines=1
+44 3027 86 32	text=Alkohol lines=1
+162 3027 133 32	text=Flackerlicht lines=1
+44 3075 73 32	text=Stress lines=1
+149 3075 115 32	text=Sonstiges lines=1
+44 3123 198 32	text=Keiner erkennbar lines=1
+32 3176 338 99	text=Deine eigene Vermutung, im Bericht als vermutet gekennzeichnet. lines=3
+32 3299 338 68	text=Hat jemand den Anfall gesehen lines=2
+32 3371 157 32	text=Nicht erfasst lines=1
+16 3435 370 30	text=Notiz lines=1
+32 3481 338 72	lines=1
+32 3500 338 35	text=Notiz lines=1
+141 90 120 20	text=Anfall erfassen lines=1
+# germanLight
+0 0 402 874	id=seizures.screen role=other
+16 136 370 15	role=staticText label=Schnell erfassen heading=True
+32 171 74 32	role=other label=Anfallsart
+32 171 74 32	id=seizures.quick.type role=button label=Starren actionable=True selected=True
+163 215 77 41	id=seizures.quick.elapsed role=other label=Zeit seit Anfallsbeginn, 0:00
+32 268 338 48	id=seizures.quick.start role=button label=Anfall hat begonnen actionable=True
+32 328 338 110	id=seizures.quick.safety role=staticText label=Ruf den Notruf (112 oder die örtliche Notrufnummer), wenn ein Anfall mit Zuckungen oder Versteifung 5 Minuten oder länger dauert, wenn ein weiterer Anfall folgt, bevor sich die Person erholt hat, wenn die Atmung erschwert ist, wenn die Person verletzt ist, wenn der Anfall im Wasser auftrat oder wenn es ihr erster Anfall ist. Dein eigener Notfallplan hat Vorrang.
+32 450 338 44	id=seizures.quick.logPast role=button label=Anfall ohne gestoppte Zeit erfassen actionable=True
+32 514 338 69	role=staticText label=Dieser Kalender hält fest, was du beobachtest, damit du es mit dem Behandlungsteam teilen kannst. Im Notfall gilt der Plan, den ihr mit dem Behandlungsteam vereinbart habt.
+16 600 370 452	id=seizures.summary role=other
+16 608 370 15	role=staticText label=Erfasst heading=True
+32 639 338 44	role=staticText label=Erfasste Anfälle seit 1. Sept. 2026, 4
+32 699 338 44	role=staticText label=Tage mit Anfall, 2
+32 759 338 44	role=staticText label=Tage seit dem letzten erfassten Anfall, 1
+32 819 338 44	role=staticText label=Längster anfallsfreier Zeitraum, Tage, 31
+32 879 338 44	role=staticText label=Anfallsserien (2 oder mehr in 24 h), 1
+32 939 338 44	role=staticText label=Anfallsserien nach NICE (3 in 24 h), 1
+32 999 309 15	role=staticText label=1 Verdachtsfall ist aufgeführt, aber nicht mitgezählt.
+32 1018 338 33	role=staticText label=Erfasste Anfälle, wahrscheinlich zu wenige, insbesondere bei Anfällen aus dem Schlaf.
+16 1076 370 15	role=staticText label=Erfasste Anfälle heading=True
+32 1107 338 44	id=seizures.list.row role=button label=Notfallmed. actionable=True actions=['Löschen', 'Details bearbeiten']
+32 1167 338 44	id=seizures.list.row role=button label=Verdacht actionable=True actions=['Löschen', 'Details bearbeiten']
+16 1235 370 44	id=seizures.list.loadOlder role=button label=Mehr laden actionable=True
+139 74 124 20	role=staticText label=Anfallskalender heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+298 62 44 44	id=seizures.toolbar.more role=button label=Mehr actionable=True
+342 62 44 44	id=seizures.toolbar.add role=button label=Anfall erfassen actionable=True
+32 152 338 44	id=seizures.sheet.type role=other
+32 165 68 18	role=staticText label=Anfallsart
+297 164 73 20	role=button label=Anfallsart value=Starren actionable=True
+32 225 49 18	role=staticText label=Beginn
+171 217 132 34	role=button label=30. Nov. 2026 actionable=True
+308 217 62 34	role=button label=10:41 actionable=True
+32 285 184 18	role=staticText label=Wie sicher ist die Startzeit
+232 284 138 20	role=button label=Wie sicher ist die Startzeit value=Ungefähr um diese Zeit actionable=True
+32 332 290 15	role=staticText label=Nur der Beginn ist nötig. Ergänze, was du weißt.
+16 371 370 15	role=staticText label=Dauer heading=True
+32 414 155 20	id=seizures.sheet.minutes role=textField label=Minuten actionable=True
+215 414 155 20	id=seizures.sheet.seconds role=textField label=Sekunden actionable=True
+32 463 338 33	role=staticText label=Leer lassen, wenn niemand gesehen hat, wie lange er dauerte.
+32 533 77 18	role=staticText label=Gewissheit
+310 532 60 20	role=button label=Gewissheit value=Anfall actionable=True
+32 593 218 18	role=staticText label=Wie viele
+258 593 10 18	role=staticText label=1
+276 586 47 32	role=button label=Verringern actionable=True
+323 586 47 32	role=button label=Erhöhen actionable=True
+32 653 146 18	role=staticText label=Wach oder im Schlaf
+248 652 122 20	role=button label=Wach oder im Schlaf value=Nicht bekannt actionable=True
+32 700 338 33	role=staticText label=Mehr als einer für eine Strichliste, etwa die Absencen eines Tages.
+16 757 370 15	role=staticText label=Was geschah, in der Reihenfolge heading=True
+32 789 56 32	role=button label=Aura actionable=True
+96 789 194 32	role=button label=Hielt in der Tätigkeit inne actionable=True
+32 829 108 32	role=button label=Starrer Blick actionable=True
+32 869 273 32	role=button label=Automatismen (Schmatzen, Nesteln) actionable=True
+32 909 103 32	role=button label=Versteifung actionable=True
+143 909 194 32	role=button label=Rhythmische Zuckungen actionable=True
+32 949 145 32	role=button label=Kurze Zuckungen actionable=True
+32 989 227 32	role=button label=Plötzliches Zusammensacken actionable=True
+267 989 88 32	role=button label=Spasmen actionable=True
+32 1029 293 32	role=button label=Kopf oder Augen zu einer Seite gedreht actionable=True
+32 1069 145 32	role=button label=Schrei oder Laute actionable=True
+32 1109 254 32	role=button label=Blaue Lippen oder blaues Gesicht actionable=True
+32 1149 116 32	role=button label=Speichelfluss actionable=True
+156 1149 157 32	role=button label=Veränderte Atmung actionable=True
+16 1213 370 15	role=staticText label=Nach dem Anfall heading=True
+32 1244 68 32	role=button label=Schlaf actionable=True
+108 1244 104 32	role=button label=Verwirrtheit actionable=True
+220 1244 132 32	role=button label=Kopfschmerzen actionable=True
+32 1284 278 32	role=button label=Halbseitige Schwäche (Todd-Parese) actionable=True
+32 1324 125 32	role=button label=Sprachstörung actionable=True
+165 1324 75 32	role=button label=Unruhe actionable=True
+248 1324 92 32	role=button label=Sonstiges actionable=True
+16 1388 370 15	role=staticText label=Verletzungen heading=True
+32 1419 140 32	role=button label=Keine Verletzung actionable=True
+180 1419 104 32	role=button label=Zungenbiss actionable=True
+32 1459 129 32	role=button label=Kopfverletzung actionable=True
+169 1459 186 32	role=button label=Andere Sturzverletzung actionable=True
+32 1499 113 32	role=button label=Verbrennung actionable=True
+153 1499 125 32	role=button label=Knochenbruch actionable=True
+32 1539 92 32	role=button label=Sonstiges actionable=True
+32 1616 126 18	role=staticText label=Notfallversorgung
+311 1615 59 20	role=button label=Notfallversorgung value=Keine actionable=True
+16 1679 370 15	role=staticText label=Vermutete Auslöser heading=True
+32 1711 176 32	role=button label=Vergessene Einnahme actionable=True
+216 1711 118 32	role=button label=Schlafmangel actionable=True
+32 1751 68 32	role=button label=Fieber actionable=True
+108 1751 103 32	role=button label=Erkrankung actionable=True
+218 1751 77 32	role=button label=Periode actionable=True
+32 1791 75 32	role=button label=Alkohol actionable=True
+115 1791 103 32	role=button label=Flackerlicht actionable=True
+227 1791 67 32	role=button label=Stress actionable=True
+32 1831 92 32	role=button label=Sonstiges actionable=True
+132 1831 141 32	role=button label=Keiner erkennbar actionable=True
+32 1879 338 33	role=staticText label=Deine eigene Vermutung, im Bericht als vermutet gekennzeichnet.
+32 1949 220 18	role=staticText label=Hat jemand den Anfall gesehen
+268 1948 102 20	role=button label=Hat jemand den Anfall gesehen value=Nicht erfasst actionable=True
+16 2012 370 15	role=staticText label=Notiz heading=True
+32 2044 338 42	id=seizures.sheet.note role=textField label=Notiz actionable=True
+141 90 120 20	role=staticText label=Anfall erfassen heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=Hinzufügen actionable=True
+16 136 370 15	text=Schnell erfassen lines=1
+44 178 50 18	text=Starren lines=1
+133 282 159 20	text=Anfall hat begonnen lines=1
+110 282 159 20	text=Anfall hat begonnen lines=1
+110 282 158 20	text=Anfall hat begonnen lines=1
+110 282 158 20	text=Anfall hat begonnen lines=1
+32 328 338 110	text=Ruf den Notruf (112 oder die örtliche Notrufnummer), wenn ein Anfall mit Zuckungen oder Versteifung 5 Minuten oder länger dauert, wenn ein weiterer Anfall folgt, bevor sich die Person erholt hat, wenn die Atmung erschwert ist, wenn die Person verletzt ist, wenn der Anfall im Wasser auftrat oder wenn es ihr erster Anfall ist. Dein eigener Notfallplan hat Vorrang. lines=7
+84 463 255 18	text=Anfall ohne gestoppte Zeit erfassen lines=1
+32 514 338 69	text=Dieser Kalender hält fest, was du beobachtest, damit du es mit dem Behandlungsteam teilen kannst. Im Notfall gilt der Plan, den ihr mit dem Behandlungsteam vereinbart habt. lines=4
+16 608 370 15	text=Erfasst lines=1
+32 652 237 18	text=Erfasste Anfälle seit 1. Sept. 2026 lines=1
+360 652 10 18	text=4 lines=1
+32 712 105 18	text=Tage mit Anfall lines=1
+360 712 10 18	text=2 lines=1
+32 772 266 18	text=Tage seit dem letzten erfassten Anfall lines=1
+360 772 10 18	text=1 lines=1
+32 832 260 18	text=Längster anfallsfreier Zeitraum, Tage lines=1
+351 832 19 18	text=31 lines=1
+32 892 245 18	text=Anfallsserien (2 oder mehr in 24 h) lines=1
+360 892 10 18	text=1 lines=1
+32 952 245 18	text=Anfallsserien nach NICE (3 in 24 h) lines=1
+360 952 10 18	text=1 lines=1
+32 999 309 15	text=1 Verdachtsfall ist aufgeführt, aber nicht mitgezählt. lines=1
+32 1018 338 33	text=Erfasste Anfälle, wahrscheinlich zu wenige, insbesondere bei Anfällen aus dem Schlaf. lines=2
+16 1076 370 15	text=Erfasste Anfälle lines=1
+70 1112 52 18	text=Starren lines=1
+70 1132 146 14	text=29. Nov. 2026, 11:00, 6:07 lines=1
+303 1122 67 14	text=Notfallmed. lines=1
+70 1172 216 18	text=Anfall, unklar ob fokal oder generalisiert lines=1
+70 1192 134 14	text=13. Nov. 2026, 3 Anfälle lines=1
+318 1182 52 14	text=Verdacht lines=1
+161 1248 81 18	text=Mehr laden lines=1
+139 74 124 20	text=Anfallskalender lines=1
+32 165 68 18	text=Anfallsart lines=1
+297 164 57 20	text=Starren lines=1
+32 225 49 18	text=Beginn lines=1
+183 224 108 20	text=30. Nov. 2026 lines=1
+320 224 38 20	text=10:41 lines=1
+32 285 184 18	text=Wie sicher ist die Startzeit lines=1
+232 284 121 20	text=Ungefähr um diese Zeit lines=1
+32 332 290 15	text=Nur der Beginn ist nötig. Ergänze, was du weißt. lines=1
+16 371 370 15	text=Dauer lines=1
+32 414 155 20	lines=1
+32 414 155 20	text=Minuten lines=1
+215 414 155 20	lines=1
+215 414 155 20	text=Sekunden lines=1
+32 463 338 33	text=Leer lassen, wenn niemand gesehen hat, wie lange er dauerte. lines=2
+32 533 77 18	text=Gewissheit lines=1
+310 532 44 20	text=Anfall lines=1
+32 593 218 18	text=Wie viele lines=1
+258 593 10 18	text=1 lines=1
+32 653 146 18	text=Wach oder im Schlaf lines=1
+248 652 106 20	text=Nicht bekannt lines=1
+32 700 338 33	text=Mehr als einer für eine Strichliste, etwa die Absencen eines Tages. lines=2
+16 757 370 15	text=Was geschah, in der Reihenfolge lines=1
+44 796 32 18	text=Aura lines=1
+108 796 170 18	text=Hielt in der Tätigkeit inne lines=1
+44 836 84 18	text=Starrer Blick lines=1
+44 876 249 18	text=Automatismen (Schmatzen, Nesteln) lines=1
+44 916 79 18	text=Versteifung lines=1
+155 916 170 18	text=Rhythmische Zuckungen lines=1
+44 956 121 18	text=Kurze Zuckungen lines=1
+44 996 203 18	text=Plötzliches Zusammensacken lines=1
+279 996 64 18	text=Spasmen lines=1
+44 1036 269 18	text=Kopf oder Augen zu einer Seite gedreht lines=1
+44 1076 121 18	text=Schrei oder Laute lines=1
+44 1116 230 18	text=Blaue Lippen oder blaues Gesicht lines=1
+44 1156 92 18	text=Speichelfluss lines=1
+168 1156 133 18	text=Veränderte Atmung lines=1
+16 1213 370 15	text=Nach dem Anfall lines=1
+44 1251 44 18	text=Schlaf lines=1
+120 1251 80 18	text=Verwirrtheit lines=1
+232 1251 108 18	text=Kopfschmerzen lines=1
+44 1291 254 18	text=Halbseitige Schwäche (Todd-Parese) lines=1
+44 1331 101 18	text=Sprachstörung lines=1
+177 1331 51 18	text=Unruhe lines=1
+260 1331 68 18	text=Sonstiges lines=1
+16 1388 370 15	text=Verletzungen lines=1
+44 1426 116 18	text=Keine Verletzung lines=1
+192 1426 80 18	text=Zungenbiss lines=1
+44 1466 105 18	text=Kopfverletzung lines=1
+181 1466 162 18	text=Andere Sturzverletzung lines=1
+44 1506 89 18	text=Verbrennung lines=1
+165 1506 101 18	text=Knochenbruch lines=1
+44 1546 68 18	text=Sonstiges lines=1
+32 1616 126 18	text=Notfallversorgung lines=1
+311 1615 43 20	text=Keine lines=1
+16 1679 370 15	text=Vermutete Auslöser lines=1
+44 1718 152 18	text=Vergessene Einnahme lines=1
+228 1718 94 18	text=Schlafmangel lines=1
+44 1758 44 18	text=Fieber lines=1
+120 1758 79 18	text=Erkrankung lines=1
+230 1758 53 18	text=Periode lines=1
+44 1798 51 18	text=Alkohol lines=1
+127 1798 79 18	text=Flackerlicht lines=1
+239 1798 43 18	text=Stress lines=1
+44 1838 68 18	text=Sonstiges lines=1
+144 1838 117 18	text=Keiner erkennbar lines=1
+32 1879 338 33	text=Deine eigene Vermutung, im Bericht als vermutet gekennzeichnet. lines=2
+32 1949 220 18	text=Hat jemand den Anfall gesehen lines=1
+268 1948 86 20	text=Nicht erfasst lines=1
+16 2012 370 15	text=Notiz lines=1
+32 2044 338 42	lines=1
+32 2055 338 20	text=Notiz lines=1
+141 90 120 20	text=Anfall erfassen lines=1
+# koreanLight
+0 0 402 874	id=seizures.screen role=other
+16 136 370 19	role=staticText label=빠른 기록 heading=True
+32 175 74 32	role=other label=발작 유형
+32 175 74 32	id=seizures.quick.type role=button label=Starren actionable=True selected=True
+163 219 77 41	id=seizures.quick.elapsed role=other label=발작 시작 후 경과 시간, 0:00
+32 271 338 48	id=seizures.quick.start role=button label=발작 시작 actionable=True
+32 331 338 66	id=seizures.quick.safety role=staticText label=경련이나 몸이 굳는 발작이 5분 이상 계속되거나, 회복하기 전에 다른 발작이 이어지거나, 숨쉬기 힘들어하거나, 다쳤거나, 물속에서 발작이 일어났거나, 처음 겪는 발작이면 응급 신고(119 또는 현지 번호)를 하세요. 본인의 응급 계획이 우선이에요.
+32 409 338 44	id=seizures.quick.logPast role=button label=시간을 재지 못한 발작 기록 actionable=True
+32 473 338 37	role=staticText label=이 일지는 관찰한 내용을 기록해 의료진과 공유할 수 있게 해 줘요. 응급 상황에서는 의료진과 정한 계획을 따르세요.
+16 526 370 463	id=seizures.summary role=other
+16 534 370 19	role=staticText label=기록 heading=True
+32 569 338 44	role=staticText label=2026년 9월 1일 이후 기록된 발작, 4
+32 629 338 44	role=staticText label=발작이 있었던 날, 2
+32 689 338 44	role=staticText label=마지막으로 기록된 발작 이후 일수, 1
+32 749 338 44	role=staticText label=발작 없이 지난 가장 긴 기간(일), 31
+32 809 338 44	role=staticText label=군집 발작(24시간 내 2회 이상), 1
+32 869 338 44	role=staticText label=NICE 기준 군집 발작(24시간 내 3회), 1
+32 929 286 19	role=staticText label=의심 발작 1건은 목록에는 있지만 집계에서 제외돼요.
+32 952 338 37	role=staticText label=기록된 발작이며 실제보다 적을 가능성이 높고, 특히 수면 중 발작이 그래요.
+16 1013 370 19	role=staticText label=기록된 발작 heading=True
+32 1048 338 44	id=seizures.list.row role=button label=응급약 actionable=True actions=['삭제', '세부 정보 편집']
+32 1108 338 44	id=seizures.list.row role=button label=의심 actionable=True actions=['삭제', '세부 정보 편집']
+16 1176 370 44	id=seizures.list.loadOlder role=button label=더 불러오기 actionable=True
+167 71 67 25	role=staticText label=발작 일지 heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+298 62 44 44	id=seizures.toolbar.more role=button label=더 보기 actionable=True
+342 62 44 44	id=seizures.toolbar.add role=button label=발작 기록 actionable=True
+32 152 338 44	id=seizures.sheet.type role=other
+32 163 59 22	role=staticText label=발작 유형
+297 164 73 20	role=button label=발작 유형 value=Starren actionable=True
+32 223 28 22	role=staticText label=시작
+115 217 153 34	role=button label=2026년 11월 30일 actionable=True
+272 217 98 34	role=button label=오전 10:41 actionable=True
+32 283 191 22	role=staticText label=시작 시각이 얼마나 정확한가요
+267 282 103 25	role=button label=시작 시각이 얼마나 정확한가요 value=대략 이 시각 actionable=True
+32 332 272 19	role=staticText label=시작 시각만 있으면 돼요. 아는 내용을 추가하세요.
+16 375 370 19	role=staticText label=지속 시간 heading=True
+32 419 155 25	id=seizures.sheet.minutes role=textField label=분 actionable=True
+215 419 155 25	id=seizures.sheet.seconds role=textField label=초 actionable=True
+32 470 297 19	role=staticText label=얼마나 오래 지속됐는지 본 사람이 없으면 비워 두세요.
+32 524 42 22	role=staticText label=확실성
+322 522 48 25	role=button label=확실성 value=발작 actionable=True
+32 584 218 22	role=staticText label=횟수
+258 586 10 18	role=staticText label=1
+276 579 47 32	role=button label=감소 actionable=True
+323 579 47 32	role=button label=증가 actionable=True
+32 644 182 22	role=staticText label=깨어 있었나요, 자고 있었나요
+322 642 48 25	role=button label=깨어 있었나요, 자고 있었나요 value=모름 actionable=True
+32 693 338 37	role=staticText label=하루 동안의 결신발작처럼 한꺼번에 셀 때는 1보다 크게 입력하세요.
+16 754 370 19	role=staticText label=일어난 일, 순서대로 heading=True
+32 788 103 32	role=button label=전조(아우라) actionable=True
+143 788 128 32	role=button label=하던 행동을 멈춤 actionable=True
+32 828 97 32	role=button label=멍하니 응시 actionable=True
+32 868 256 32	role=button label=자동증(입맛 다시기, 손 만지작거리기) actionable=True
+32 908 83 32	role=button label=몸이 굳음 actionable=True
+123 908 110 32	role=button label=규칙적인 떨림 actionable=True
+241 908 110 32	role=button label=짧은 움찔거림 actionable=True
+32 948 110 32	role=button label=갑자기 쓰러짐 actionable=True
+150 948 52 32	role=button label=연축 actionable=True
+32 988 200 32	role=button label=머리나 눈이 한쪽으로 돌아감 actionable=True
+240 988 110 32	role=button label=비명이나 소리 actionable=True
+32 1028 169 32	role=button label=입술이나 얼굴이 파래짐 actionable=True
+209 1028 69 32	role=button label=침 흘림 actionable=True
+286 1028 83 32	role=button label=호흡 변화 actionable=True
+16 1092 370 19	role=staticText label=발작 후 heading=True
+32 1127 44 32	role=button label=잠 actionable=True
+84 1127 52 32	role=button label=혼돈 actionable=True
+144 1127 52 32	role=button label=두통 actionable=True
+32 1167 183 32	role=button label=한쪽 근력 약화(토드 마비) actionable=True
+223 1167 110 32	role=button label=말하기 어려움 actionable=True
+32 1207 65 32	role=button label=초조함 actionable=True
+105 1207 52 32	role=button label=기타 actionable=True
+16 1271 370 19	role=staticText label=부상 heading=True
+32 1306 83 32	role=button label=부상 없음 actionable=True
+123 1306 69 32	role=button label=혀 깨묾 actionable=True
+200 1306 83 32	role=button label=머리 부상 actionable=True
+32 1346 173 32	role=button label=넘어져서 생긴 다른 부상 actionable=True
+213 1346 52 32	role=button label=화상 actionable=True
+272 1346 52 32	role=button label=골절 actionable=True
+32 1386 52 32	role=button label=기타 actionable=True
+32 1461 59 22	role=staticText label=응급 처치
+322 1459 48 25	role=button label=응급 처치 value=없음 actionable=True
+16 1526 370 19	role=staticText label=의심되는 유발 요인 heading=True
+32 1560 101 32	role=button label=약 복용 누락 actionable=True
+141 1560 83 32	role=button label=수면 부족 actionable=True
+232 1560 52 32	role=button label=발열 actionable=True
+291 1560 52 32	role=button label=질병 actionable=True
+32 1600 52 32	role=button label=생리 actionable=True
+92 1600 52 32	role=button label=음주 actionable=True
+151 1600 97 32	role=button label=깜박이는 빛 actionable=True
+256 1600 79 32	role=button label=스트레스 actionable=True
+32 1640 52 32	role=button label=기타 actionable=True
+92 1640 83 32	role=button label=찾지 못함 actionable=True
+32 1688 333 19	role=staticText label=본인이 짐작한 내용이며, 리포트에는 의심 요인으로 표시돼요.
+32 1742 87 22	role=staticText label=누군가 봤나요
+287 1741 83 25	role=button label=누군가 봤나요 value=기록 없음 actionable=True
+16 1807 370 19	role=staticText label=메모 heading=True
+32 1843 338 42	id=seizures.sheet.note role=textField label=메모 actionable=True
+167 87 67 25	role=staticText label=발작 기록 heading=True
+16 78 44 44	id=hl.sheet.close role=button label=취소 actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=추가 actionable=True
+16 136 370 19	text=빠른 기록 lines=1
+44 182 50 18	text=Starren lines=1
+179 283 67 25	text=발작 시작 lines=1
+156 283 67 25	text=발작 시작 lines=1
+156 283 66 25	text=발작 시작 lines=1
+156 283 66 25	text=발작 시작 lines=1
+32 331 338 66	text=경련이나 몸이 굳는 발작이 5분 이상 계속되거나, 회복하기 전에 다른 발작이 이어지거나, 숨쉬기 힘들어하거나, 다쳤거나, 물속에서 발작이 일어났거나, 처음 겪는 발작이면 응급 신고(119 또는 현지 번호)를 하세요. 본인의 응급 계획이 우선이에요. lines=4
+128 420 167 22	text=시간을 재지 못한 발작 기록 lines=1
+32 473 338 37	text=이 일지는 관찰한 내용을 기록해 의료진과 공유할 수 있게 해 줘요. 응급 상황에서는 의료진과 정한 계획을 따르세요. lines=2
+16 534 370 19	text=기록 lines=1
+32 580 210 22	text=2026년 9월 1일 이후 기록된 발작 lines=1
+360 582 10 18	text=4 lines=1
+32 640 105 22	text=발작이 있었던 날 lines=1
+360 642 10 18	text=2 lines=1
+32 700 209 22	text=마지막으로 기록된 발작 이후 일수 lines=1
+360 702 10 18	text=1 lines=1
+32 760 196 22	text=발작 없이 지난 가장 긴 기간(일) lines=1
+351 762 19 18	text=31 lines=1
+32 820 192 22	text=군집 발작(24시간 내 2회 이상) lines=1
+360 822 10 18	text=1 lines=1
+32 880 231 22	text=NICE 기준 군집 발작(24시간 내 3회) lines=1
+360 882 10 18	text=1 lines=1
+32 929 286 19	text=의심 발작 1건은 목록에는 있지만 집계에서 제외돼요. lines=1
+32 952 338 37	text=기록된 발작이며 실제보다 적을 가능성이 높고, 특히 수면 중 발작이 그래요. lines=2
+16 1013 370 19	text=기록된 발작 lines=1
+70 1051 52 18	text=Starren lines=1
+70 1071 184 18	text=2026년 11월 29일 오전 11:00, 6:07 lines=1
+336 1061 34 18	text=응급약 lines=1
+70 1109 217 22	text=발작, 국소인지 전신인지 알 수 없음 lines=1
+70 1133 143 18	text=2026년 11월 13일, 발작 3회 lines=1
+347 1121 23 18	text=의심 lines=1
+165 1187 73 22	text=더 불러오기 lines=1
+167 71 67 25	text=발작 일지 lines=1
+32 163 59 22	text=발작 유형 lines=1
+297 164 57 20	text=Starren lines=1
+32 223 28 22	text=시작 lines=1
+127 222 129 25	text=2026년 11월 30일 lines=1
+284 222 74 25	text=오전 10:41 lines=1
+32 283 191 22	text=시작 시각이 얼마나 정확한가요 lines=1
+267 282 87 25	text=대략 이 시각 lines=1
+32 332 272 19	text=시작 시각만 있으면 돼요. 아는 내용을 추가하세요. lines=1
+16 375 370 19	text=지속 시간 lines=1
+32 419 155 25	lines=1
+32 419 155 25	text=분 lines=1
+215 419 155 25	lines=1
+215 419 155 25	text=초 lines=1
+32 470 297 19	text=얼마나 오래 지속됐는지 본 사람이 없으면 비워 두세요. lines=1
+32 524 42 22	text=확실성 lines=1
+322 522 32 25	text=발작 lines=1
+32 584 218 22	text=횟수 lines=1
+258 586 10 18	text=1 lines=1
+32 644 182 22	text=깨어 있었나요, 자고 있었나요 lines=1
+322 642 32 25	text=모름 lines=1
+32 693 338 37	text=하루 동안의 결신발작처럼 한꺼번에 셀 때는 1보다 크게 입력하세요. lines=2
+16 754 370 19	text=일어난 일, 순서대로 lines=1
+44 793 79 22	text=전조(아우라) lines=1
+155 793 104 22	text=하던 행동을 멈춤 lines=1
+44 833 73 22	text=멍하니 응시 lines=1
+44 873 232 22	text=자동증(입맛 다시기, 손 만지작거리기) lines=1
+44 913 59 22	text=몸이 굳음 lines=1
+135 913 86 22	text=규칙적인 떨림 lines=1
+253 913 86 22	text=짧은 움찔거림 lines=1
+44 953 86 22	text=갑자기 쓰러짐 lines=1
+162 953 28 22	text=연축 lines=1
+44 993 176 22	text=머리나 눈이 한쪽으로 돌아감 lines=1
+252 993 86 22	text=비명이나 소리 lines=1
+44 1033 145 22	text=입술이나 얼굴이 파래짐 lines=1
+221 1033 45 22	text=침 흘림 lines=1
+298 1033 59 22	text=호흡 변화 lines=1
+16 1092 370 19	text=발작 후 lines=1
+47 1132 14 22	text=잠 lines=1
+96 1132 28 22	text=혼돈 lines=1
+156 1132 28 22	text=두통 lines=1
+44 1172 159 22	text=한쪽 근력 약화(토드 마비) lines=1
+235 1172 86 22	text=말하기 어려움 lines=1
+44 1212 41 22	text=초조함 lines=1
+117 1212 28 22	text=기타 lines=1
+16 1271 370 19	text=부상 lines=1
+44 1311 59 22	text=부상 없음 lines=1
+135 1311 45 22	text=혀 깨묾 lines=1
+212 1311 59 22	text=머리 부상 lines=1
+44 1351 149 22	text=넘어져서 생긴 다른 부상 lines=1
+225 1351 28 22	text=화상 lines=1
+284 1351 28 22	text=골절 lines=1
+44 1391 28 22	text=기타 lines=1
+32 1461 59 22	text=응급 처치 lines=1
+322 1459 32 25	text=없음 lines=1
+16 1526 370 19	text=의심되는 유발 요인 lines=1
+44 1565 77 22	text=약 복용 누락 lines=1
+153 1565 59 22	text=수면 부족 lines=1
+244 1565 28 22	text=발열 lines=1
+303 1565 28 22	text=질병 lines=1
+44 1605 28 22	text=생리 lines=1
+104 1605 28 22	text=음주 lines=1
+163 1605 73 22	text=깜박이는 빛 lines=1
+268 1605 55 22	text=스트레스 lines=1
+44 1645 28 22	text=기타 lines=1
+104 1645 59 22	text=찾지 못함 lines=1
+32 1688 333 19	text=본인이 짐작한 내용이며, 리포트에는 의심 요인으로 표시돼요. lines=1
+32 1742 87 22	text=누군가 봤나요 lines=1
+287 1741 67 25	text=기록 없음 lines=1
+16 1807 370 19	text=메모 lines=1
+32 1843 338 42	lines=1
+32 1851 338 25	text=메모 lines=1
+167 87 67 25	text=발작 기록 lines=1

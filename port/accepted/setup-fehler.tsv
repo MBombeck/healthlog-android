@@ -1,0 +1,58 @@
+# englishDark
+0 0 402 874	id=setup.flow role=other
+16 62 44 44	id=setup.flow.back role=button label=Back actionable=True
+16 106 370 4	id=setup.progress role=other label=Setup progress value=Section 1 of 4
+16 122 370 15	id=setup.flow.failed role=staticText label=That could not be saved. Try again.
+16 209 368 38	role=staticText label=The profile you look after heading=True
+16 259 370 38	role=staticText label=You create the profile later on the web, under Settings and Access. Until then it stays an open task.
+16 784 370 48	id=setup.step.continue role=button label=Continue actionable=True
+16 122 370 15	text=That could not be saved. Try again. lines=1
+16 209 368 38	text=The profile you look after lines=1
+16 259 370 38	text=You create the profile later on the web, under Settings and Access. Until then it stays an open task. lines=2
+165 798 72 20	text=Continue lines=1
+165 798 72 20	text=Continue lines=1
+165 798 72 20	text=Continue lines=1
+# germanLargestFont
+0 0 402 874	id=setup.flow role=other
+16 62 64 64	id=setup.flow.back role=button label=Zurück actionable=True
+16 126 370 4	id=setup.progress role=other label=Fortschritt der Einrichtung value=Abschnitt 1 von 4
+16 142 370 64	id=setup.flow.failed role=staticText label=Das ließ sich nicht speichern. Versuch es noch einmal.
+16 278 370 100	role=staticText label=Profil der betreuten Person heading=True
+16 390 370 140	role=staticText label=Das Profil legst du später im Web an, unter Einstellungen und Zugriff. Bis dahin bleibt es als offene Aufgabe stehen.
+16 784 370 48	id=setup.step.continue role=button label=Weiter actionable=True
+16 142 370 64	text=Das ließ sich nicht speichern. Versuch es noch einmal. lines=2
+16 278 370 100	text=Profil der betreuten Person lines=2
+16 390 370 140	text=Das Profil legst du später im Web an, unter Einstellungen und Zugriff. Bis dahin bleibt es als offene Aufgabe stehen. lines=4
+158 791 86 35	text=Weiter lines=1
+158 791 86 35	text=Weiter
+158 791 0 0	text=a a
+158 791 0 0	text=aa
+158 791 86 35	text=Weiter lines=1
+# germanLight
+0 0 402 874	id=setup.flow role=other
+16 62 44 44	id=setup.flow.back role=button label=Zurück actionable=True
+16 106 370 4	id=setup.progress role=other label=Fortschritt der Einrichtung value=Abschnitt 1 von 4
+16 122 370 15	id=setup.flow.failed role=staticText label=Das ließ sich nicht speichern. Versuch es noch einmal.
+16 209 370 36	role=staticText label=Profil der betreuten Person heading=True
+16 257 370 58	role=staticText label=Das Profil legst du später im Web an, unter Einstellungen und Zugriff. Bis dahin bleibt es als offene Aufgabe stehen.
+16 784 370 48	id=setup.step.continue role=button label=Weiter actionable=True
+16 122 370 15	text=Das ließ sich nicht speichern. Versuch es noch einmal. lines=1
+16 209 370 36	text=Profil der betreuten Person lines=1
+16 257 370 58	text=Das Profil legst du später im Web an, unter Einstellungen und Zugriff. Bis dahin bleibt es als offene Aufgabe stehen. lines=3
+175 798 52 20	text=Weiter lines=1
+175 798 51 20	text=Weiter lines=1
+175 798 51 20	text=Weiter lines=1
+# koreanLight
+0 0 402 874	id=setup.flow role=other
+16 62 44 44	id=setup.flow.back role=button label=뒤로 actionable=True
+16 106 370 4	id=setup.progress role=other label=설정 진행 상황 value=4개 중 1번째 단계
+16 122 370 19	id=setup.flow.failed role=staticText label=저장하지 못했습니다. 다시 시도해 주세요.
+16 213 297 50	role=staticText label=돌보는 사람의 프로필 heading=True
+16 274 370 42	role=staticText label=프로필은 나중에 웹의 설정과 접근 권한에서 만듭니다. 그때까지 할 일로 남아 있습니다.
+16 784 370 48	id=setup.step.continue role=button label=계속 actionable=True
+16 122 370 19	text=저장하지 못했습니다. 다시 시도해 주세요. lines=1
+16 213 297 50	text=돌보는 사람의 프로필 lines=1
+16 274 370 42	text=프로필은 나중에 웹의 설정과 접근 권한에서 만듭니다. 그때까지 할 일로 남아 있습니다. lines=2
+185 796 32 25	text=계속 lines=1
+185 796 31 25	text=계속 lines=1
+185 796 31 25	text=계속 lines=1

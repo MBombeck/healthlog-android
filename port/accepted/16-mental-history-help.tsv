@@ -1,0 +1,294 @@
+# englishDark
+0 0 402 874	id=mentalHealth.history.page role=other
+32 144 338 18	role=staticText label=Score trend heading=True
+32 186 338 220	role=other label=Score trend value=Sep 14, 2026: 13, Moderate; Oct 19, 2026: 8, Mild; Nov 16, 2026: 11, Moderate
+43 381 8 14	role=staticText label=0
+38 306 13 14	role=staticText label=10
+36 231 15 14	role=staticText label=20
+122 392 39 14	role=staticText label=Sep 27
+192 392 33 14	role=staticText label=Oct 11
+262 392 38 14	role=staticText label=Oct 25
+332 392 34 14	role=staticText label=Nov 8
+32 446 338 44	id=mentalHealth.history.resources role=button label=Moderate actionable=True
+32 506 338 44	role=staticText label=Mild
+32 566 338 44	role=staticText label=Moderate
+172 74 58 20	role=staticText label=History heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+40 465 322 18	role=staticText label=You don't have to face this alone heading=True
+40 507 322 78	role=staticText label=You indicated thoughts of being better off dead or of hurting yourself. Support is available right now, and reaching out is a sign of strength.
+40 597 311 18	role=staticText label=If you are in immediate danger, call 112 now.
+40 640 127 15	role=staticText label=People who can help heading=True
+40 667 297 18	role=staticText label=TelefonSeelsorge (24/7, free, confidential)
+40 689 111 18	role=button label=0800 111 0 111 actionable=True
+40 711 120 18	role=button label=0800 111 0 222 actionable=True
+40 733 157 18	role=button label=telefonseelsorge.de actionable=True
+40 763 306 18	role=staticText label=Nummer gegen Kummer (for young people)
+40 785 58 18	role=button label=116 111 actionable=True
+40 815 259 18	role=staticText label=krisenchat (24/7 chat, young people)
+40 837 112 18	role=button label=krisenchat.de actionable=True
+40 867 322 38	role=staticText label=Telefonseelsorge Österreich (24/7, free, confidential)
+40 909 39 18	role=button label=142 actionable=True
+40 931 153 18	role=button label=telefonseelsorge.at actionable=True
+40 961 322 38	role=staticText label=Die Dargebotene Hand (24/7, free, confidential)
+40 1003 40 18	role=button label=143 actionable=True
+40 1025 62 18	role=button label=143.ch actionable=True
+40 1055 258 18	role=staticText label=Find a helpline (worldwide directory)
+40 1077 142 18	role=button label=findahelpline.com actionable=True
+32 144 338 18	text=Score trend lines=1
+43 381 8 14	text=0 lines=1
+38 306 13 14	text=10 lines=1
+36 231 15 14	text=20 lines=1
+122 392 39 14	text=Sep 27 lines=1
+192 392 33 14	text=Oct 11 lines=1
+262 392 38 14	text=Oct 25 lines=1
+332 392 34 14	text=Nov 8 lines=1
+32 451 92 18	text=Nov 16, 2026 lines=1
+32 471 86 14	text=Support shown lines=1
+351 451 19 18	text=11 lines=1
+315 471 55 14	text=Moderate lines=1
+32 519 89 18	text=Oct 19, 2026 lines=1
+360 511 10 18	text=8 lines=1
+345 531 25 14	text=Mild lines=1
+32 579 92 18	text=Sep 14, 2026 lines=1
+351 571 19 18	text=13 lines=1
+315 591 55 14	text=Moderate lines=1
+172 74 58 20	text=History lines=1
+40 465 322 18	text=You don't have to face this alone lines=1
+40 507 322 78	text=You indicated thoughts of being better off dead or of hurting yourself. Support is available right now, and reaching out is a sign of strength. lines=4
+40 597 311 18	text=If you are in immediate danger, call 112 now. lines=1
+40 640 127 15	text=People who can help lines=1
+40 667 297 18	text=TelefonSeelsorge (24/7, free, confidential) lines=1
+40 689 97 18	text=0800 111 0 111 lines=1
+40 711 106 18	text=0800 111 0 222 lines=1
+40 733 143 18	text=telefonseelsorge.de lines=1
+40 763 306 18	text=Nummer gegen Kummer (for young people) lines=1
+40 785 44 18	text=116 111 lines=1
+40 815 259 18	text=krisenchat (24/7 chat, young people) lines=1
+40 837 98 18	text=krisenchat.de lines=1
+40 867 322 38	text=Telefonseelsorge Österreich (24/7, free, confidential) lines=2
+40 909 25 18	text=142 lines=1
+40 931 139 18	text=telefonseelsorge.at lines=1
+40 961 322 38	text=Die Dargebotene Hand (24/7, free, confidential) lines=2
+40 1003 26 18	text=143 lines=1
+40 1025 48 18	text=143.ch lines=1
+40 1055 258 18	text=Find a helpline (worldwide directory) lines=1
+40 1077 128 18	text=findahelpline.com lines=1
+# germanLargestFont
+0 0 402 874	id=mentalHealth.history.page role=other
+32 144 171 32	role=staticText label=Punkteverlauf heading=True
+32 201 338 220	role=other label=Punkteverlauf value=14. Sept. 2026: 13, Mittelgradig; 19. Okt. 2026: 8, Leicht; 16. Nov. 2026: 11, Mittelgradig
+50 374 15 29	role=staticText label=0
+41 304 24 29	role=staticText label=10
+36 235 28 29	role=staticText label=20
+137 392 92 29	role=staticText label=28. Sept.
+272 392 80 29	role=staticText label=26. Okt.
+32 461 338 130	id=mentalHealth.history.resources role=button label=Mittelgradig actionable=True
+32 607 338 99	role=staticText label=Leicht
+32 722 338 99	role=staticText label=Mittelgradig
+172 74 58 20	role=staticText label=Verlauf heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+40 465 322 68	role=staticText label=Du musst das nicht allein durchstehen heading=True
+40 558 322 248	role=staticText label=Du hast Gedanken angegeben, lieber tot zu sein oder dir etwas anzutun. Es gibt jetzt sofort Unterstützung, und sich zu melden ist ein Zeichen von Stärke.
+40 818 322 104	role=staticText label=Wenn du in unmittelbarer Gefahr bist, ruf jetzt 112 an.
+40 947 322 64	role=staticText label=Menschen, die helfen können heading=True
+40 1023 322 104	role=staticText label=TelefonSeelsorge (rund um die Uhr, kostenlos, vertraulich)
+40 1131 189 32	role=button label=0800 111 0 111 actionable=True
+40 1168 205 32	role=button label=0800 111 0 222 actionable=True
+40 1204 266 32	role=button label=telefonseelsorge.de actionable=True
+40 1248 322 68	role=staticText label=Nummer gegen Kummer (für junge Menschen)
+40 1321 99 32	role=button label=116 111 actionable=True
+40 1365 322 68	role=staticText label=krisenchat (24/7-Chat, junge Menschen)
+40 1437 190 32	role=button label=krisenchat.de actionable=True
+40 1482 322 104	role=staticText label=Telefonseelsorge Österreich (rund um die Uhr, kostenlos, vertraulich)
+40 1590 68 32	role=button label=142 actionable=True
+40 1626 259 32	role=button label=telefonseelsorge.at actionable=True
+40 1671 322 104	role=staticText label=Die Dargebotene Hand (rund um die Uhr, kostenlos, vertraulich)
+40 1779 68 32	role=button label=143 actionable=True
+40 1815 104 32	role=button label=143.ch actionable=True
+40 1860 322 68	role=staticText label=Find a Helpline (weltweites Verzeichnis)
+40 1932 242 32	role=button label=findahelpline.com actionable=True
+32 144 171 32	text=Punkteverlauf lines=1
+50 374 15 29	text=0 lines=1
+41 304 24 29	text=10 lines=1
+36 235 28 29	text=20 lines=1
+137 392 92 29	text=28. Sept. lines=1
+272 392 80 29	text=26. Okt. lines=1
+32 461 161 32	text=16. Nov. 2026 lines=1
+32 495 154 29	text=Hilfe angezeigt lines=1
+32 528 35 32	text=11 lines=1
+32 562 127 29	text=Mittelgradig lines=1
+32 607 158 32	text=19. Okt. 2026 lines=1
+32 643 17 32	text=8 lines=1
+32 677 66 29	text=Leicht lines=1
+32 722 171 32	text=14. Sept. 2026 lines=1
+32 758 35 32	text=13 lines=1
+32 793 127 29	text=Mittelgradig lines=1
+172 74 58 20	text=Verlauf lines=1
+40 465 322 68	text=Du musst das nicht allein durchstehen lines=2
+40 558 322 248	text=Du hast Gedanken angegeben, lieber tot zu sein oder dir etwas anzutun. Es gibt jetzt sofort Unterstützung, und sich zu melden ist ein Zeichen von Stärke. lines=7
+40 818 322 104	text=Wenn du in unmittelbarer Gefahr bist, ruf jetzt 112 an. lines=3
+40 947 322 64	text=Menschen, die helfen können lines=2
+40 1023 322 104	text=TelefonSeelsorge (rund um die Uhr, kostenlos, vertraulich) lines=3
+40 1131 166 32	text=0800 111 0 111 lines=1
+40 1168 182 32	text=0800 111 0 222 lines=1
+40 1204 242 32	text=telefonseelsorge.de lines=1
+40 1248 322 68	text=Nummer gegen Kummer (für junge Menschen) lines=2
+40 1321 75 32	text=116 111 lines=1
+40 1365 322 68	text=krisenchat (24/7-Chat, junge Menschen) lines=2
+40 1437 167 32	text=krisenchat.de lines=1
+40 1482 322 104	text=Telefonseelsorge Österreich (rund um die Uhr, kostenlos, vertraulich) lines=3
+40 1590 44 32	text=142 lines=1
+40 1626 235 32	text=telefonseelsorge.at lines=1
+40 1671 322 104	text=Die Dargebotene Hand (rund um die Uhr, kostenlos, vertraulich) lines=3
+40 1779 44 32	text=143 lines=1
+40 1815 81 32	text=143.ch lines=1
+40 1860 322 68	text=Find a Helpline (weltweites Verzeichnis) lines=2
+40 1932 218 32	text=findahelpline.com lines=1
+# germanLight
+0 0 402 874	id=mentalHealth.history.page role=other
+32 144 338 18	role=staticText label=Punkteverlauf heading=True
+32 186 338 220	role=other label=Punkteverlauf value=14. Sept. 2026: 13, Mittelgradig; 19. Okt. 2026: 8, Leicht; 16. Nov. 2026: 11, Mittelgradig
+43 381 8 14	role=staticText label=0
+38 306 13 14	role=staticText label=10
+36 231 15 14	role=staticText label=20
+127 392 50 14	role=staticText label=28. Sept.
+197 392 42 14	role=staticText label=12. Okt.
+267 392 45 14	role=staticText label=26. Okt.
+32 446 338 44	id=mentalHealth.history.resources role=button label=Mittelgradig actionable=True
+32 506 338 44	role=staticText label=Leicht
+32 566 338 44	role=staticText label=Mittelgradig
+172 74 58 20	role=staticText label=Verlauf heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+40 465 322 18	role=staticText label=Du musst das nicht allein durchstehen heading=True
+40 507 322 78	role=staticText label=Du hast Gedanken angegeben, lieber tot zu sein oder dir etwas anzutun. Es gibt jetzt sofort Unterstützung, und sich zu melden ist ein Zeichen von Stärke.
+40 597 322 38	role=staticText label=Wenn du in unmittelbarer Gefahr bist, ruf jetzt 112 an.
+40 660 182 15	role=staticText label=Menschen, die helfen können heading=True
+40 687 322 38	role=staticText label=TelefonSeelsorge (rund um die Uhr, kostenlos, vertraulich)
+40 729 111 18	role=button label=0800 111 0 111 actionable=True
+40 751 120 18	role=button label=0800 111 0 222 actionable=True
+40 773 157 18	role=button label=telefonseelsorge.de actionable=True
+40 803 322 38	role=staticText label=Nummer gegen Kummer (für junge Menschen)
+40 845 58 18	role=button label=116 111 actionable=True
+40 875 285 18	role=staticText label=krisenchat (24/7-Chat, junge Menschen)
+40 897 112 18	role=button label=krisenchat.de actionable=True
+40 927 322 38	role=staticText label=Telefonseelsorge Österreich (rund um die Uhr, kostenlos, vertraulich)
+40 969 39 18	role=button label=142 actionable=True
+40 991 153 18	role=button label=telefonseelsorge.at actionable=True
+40 1021 322 38	role=staticText label=Die Dargebotene Hand (rund um die Uhr, kostenlos, vertraulich)
+40 1063 40 18	role=button label=143 actionable=True
+40 1085 62 18	role=button label=143.ch actionable=True
+40 1115 280 18	role=staticText label=Find a Helpline (weltweites Verzeichnis)
+40 1137 142 18	role=button label=findahelpline.com actionable=True
+32 144 338 18	text=Punkteverlauf lines=1
+43 381 8 14	text=0 lines=1
+38 306 13 14	text=10 lines=1
+36 231 15 14	text=20 lines=1
+127 392 50 14	text=28. Sept. lines=1
+197 392 42 14	text=12. Okt. lines=1
+267 392 45 14	text=26. Okt. lines=1
+32 451 96 18	text=16. Nov. 2026 lines=1
+32 471 84 14	text=Hilfe angezeigt lines=1
+351 451 19 18	text=11 lines=1
+300 471 70 14	text=Mittelgradig lines=1
+32 519 93 18	text=19. Okt. 2026 lines=1
+360 511 10 18	text=8 lines=1
+334 531 36 14	text=Leicht lines=1
+32 579 101 18	text=14. Sept. 2026 lines=1
+351 571 19 18	text=13 lines=1
+300 591 70 14	text=Mittelgradig lines=1
+172 74 58 20	text=Verlauf lines=1
+40 465 322 18	text=Du musst das nicht allein durchstehen lines=1
+40 507 322 78	text=Du hast Gedanken angegeben, lieber tot zu sein oder dir etwas anzutun. Es gibt jetzt sofort Unterstützung, und sich zu melden ist ein Zeichen von Stärke. lines=4
+40 597 322 38	text=Wenn du in unmittelbarer Gefahr bist, ruf jetzt 112 an. lines=2
+40 660 182 15	text=Menschen, die helfen können lines=1
+40 687 322 38	text=TelefonSeelsorge (rund um die Uhr, kostenlos, vertraulich) lines=2
+40 729 97 18	text=0800 111 0 111 lines=1
+40 751 106 18	text=0800 111 0 222 lines=1
+40 773 143 18	text=telefonseelsorge.de lines=1
+40 803 322 38	text=Nummer gegen Kummer (für junge Menschen) lines=2
+40 845 44 18	text=116 111 lines=1
+40 875 285 18	text=krisenchat (24/7-Chat, junge Menschen) lines=1
+40 897 98 18	text=krisenchat.de lines=1
+40 927 322 38	text=Telefonseelsorge Österreich (rund um die Uhr, kostenlos, vertraulich) lines=2
+40 969 25 18	text=142 lines=1
+40 991 139 18	text=telefonseelsorge.at lines=1
+40 1021 322 38	text=Die Dargebotene Hand (rund um die Uhr, kostenlos, vertraulich) lines=2
+40 1063 26 18	text=143 lines=1
+40 1085 48 18	text=143.ch lines=1
+40 1115 280 18	text=Find a Helpline (weltweites Verzeichnis) lines=1
+40 1137 128 18	text=findahelpline.com lines=1
+# koreanLight
+0 0 402 874	id=mentalHealth.history.page role=other
+32 144 338 22	role=staticText label=점수 추이 heading=True
+32 190 338 220	role=other label=점수 추이 value=2026년 9월 14일: 13, 중등도; 2026년 10월 19일: 8, 경도; 2026년 11월 16일: 11, 중등도
+43 381 8 14	role=staticText label=0
+38 308 13 14	role=staticText label=10
+36 235 15 14	role=staticText label=20
+122 392 48 18	role=staticText label=9월 27일
+192 392 48 18	role=staticText label=10월 11일
+262 392 53 18	role=staticText label=10월 25일
+327 392 43 18	role=staticText label=11월 8일
+32 450 338 44	id=mentalHealth.history.resources role=button label=중등도 actionable=True
+32 510 338 44	role=staticText label=경도
+32 570 338 44	role=staticText label=중등도
+185 71 32 25	role=staticText label=기록 heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+40 465 322 22	role=staticText label=혼자 견디지 않아도 돼요 heading=True
+40 511 322 62	role=staticText label=죽는 편이 낫겠다는 생각이나 스스로를 해치려는 생각이 있다고 답하셨어요. 지금 바로 받을 수 있는 도움이 있고, 도움을 청하는 건 강함의 표시예요.
+40 585 293 22	role=staticText label=당장 위험한 상황이라면 지금 112로 전화하세요.
+40 632 108 19	role=staticText label=도움을 줄 수 있는 곳 heading=True
+40 662 322 42	role=staticText label=TelefonSeelsorge (24시간 연중무휴, 무료, 비밀 보장)
+40 708 111 18	role=button label=0800 111 0 111 actionable=True
+40 730 120 18	role=button label=0800 111 0 222 actionable=True
+40 752 157 18	role=button label=telefonseelsorge.de actionable=True
+40 782 260 22	role=staticText label=Nummer gegen Kummer (청소년 대상)
+40 808 58 18	role=button label=116 111 actionable=True
+40 838 247 22	role=staticText label=krisenchat (24시간 채팅, 청소년 대상)
+40 864 112 18	role=button label=krisenchat.de actionable=True
+40 894 322 42	role=staticText label=Telefonseelsorge Österreich (24시간 연중무휴, 무료, 비밀 보장)
+40 940 39 18	role=button label=142 actionable=True
+40 962 153 18	role=button label=telefonseelsorge.at actionable=True
+40 992 322 42	role=staticText label=Die Dargebotene Hand (24시간 연중무휴, 무료, 비밀 보장)
+40 1038 40 18	role=button label=143 actionable=True
+40 1060 62 18	role=button label=143.ch actionable=True
+40 1090 257 22	role=staticText label=Find a helpline (전 세계 상담 전화 목록)
+40 1116 142 18	role=button label=findahelpline.com actionable=True
+32 144 338 22	text=점수 추이 lines=1
+43 381 8 14	text=0 lines=1
+38 308 13 14	text=10 lines=1
+36 235 15 14	text=20 lines=1
+122 392 48 18	text=9월 27일 lines=1
+192 392 48 18	text=10월 11일 lines=1
+262 392 53 18	text=10월 25일 lines=1
+327 392 43 18	text=11월 8일 lines=1
+32 451 114 22	text=2026년 11월 16일 lines=1
+32 475 85 18	text=지원 안내 표시됨 lines=1
+351 453 19 18	text=11 lines=1
+336 473 34 18	text=중등도 lines=1
+32 521 117 22	text=2026년 10월 19일 lines=1
+360 513 10 18	text=8 lines=1
+347 533 23 18	text=경도 lines=1
+32 581 111 22	text=2026년 9월 14일 lines=1
+351 573 19 18	text=13 lines=1
+336 593 34 18	text=중등도 lines=1
+185 71 32 25	text=기록 lines=1
+40 465 322 22	text=혼자 견디지 않아도 돼요 lines=1
+40 511 322 62	text=죽는 편이 낫겠다는 생각이나 스스로를 해치려는 생각이 있다고 답하셨어요. 지금 바로 받을 수 있는 도움이 있고, 도움을 청하는 건 강함의 표시예요. lines=3
+40 585 293 22	text=당장 위험한 상황이라면 지금 112로 전화하세요. lines=1
+40 632 108 19	text=도움을 줄 수 있는 곳 lines=1
+40 662 322 42	text=TelefonSeelsorge (24시간 연중무휴, 무료, 비밀 보장) lines=2
+40 708 97 18	text=0800 111 0 111 lines=1
+40 730 106 18	text=0800 111 0 222 lines=1
+40 752 143 18	text=telefonseelsorge.de lines=1
+40 782 260 22	text=Nummer gegen Kummer (청소년 대상) lines=1
+40 808 44 18	text=116 111 lines=1
+40 838 247 22	text=krisenchat (24시간 채팅, 청소년 대상) lines=1
+40 864 98 18	text=krisenchat.de lines=1
+40 894 322 42	text=Telefonseelsorge Österreich (24시간 연중무휴, 무료, 비밀 보장) lines=2
+40 940 25 18	text=142 lines=1
+40 962 139 18	text=telefonseelsorge.at lines=1
+40 992 322 42	text=Die Dargebotene Hand (24시간 연중무휴, 무료, 비밀 보장) lines=2
+40 1038 26 18	text=143 lines=1
+40 1060 48 18	text=143.ch lines=1
+40 1090 257 22	text=Find a helpline (전 세계 상담 전화 목록) lines=1
+40 1116 128 18	text=findahelpline.com lines=1

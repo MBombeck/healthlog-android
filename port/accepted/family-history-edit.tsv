@@ -1,0 +1,156 @@
+# englishDark
+32 136 338 44	role=button label=Mother: Bluthochdruck actionable=True actions=['Delete', 'Edit']
+32 196 338 44	role=button label=Grandfather (paternal): Diabetes Typ 2 actionable=True actions=['Delete', 'Edit']
+145 74 111 20	role=staticText label=Family history heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+342 62 44 44	id=familyHistory.toolbar.add role=button label=Add entry actionable=True
+16 152 370 15	role=staticText label=Relative heading=True
+32 196 86 18	role=staticText label=Relationship
+298 195 72 20	role=button label=Relationship value=Mother actionable=True
+32 255 338 20	role=textField label=Condition value=Bluthochdruck actionable=True
+16 319 370 15	role=staticText label=Age at onset heading=True
+32 359 338 28	role=switch label=Known age at onset value=1 actionable=True
+32 417 338 32	id=familyHistory.field.ageAtOnsetStepper role=other
+32 424 208 18	role=staticText label=Age at onset
+248 423 20 20	role=staticText label=52
+276 417 47 32	role=button label=Decrement actionable=True
+323 417 47 32	role=button label=Increment actionable=True
+16 487 370 15	role=staticText label=Note heading=True
+32 519 338 42	role=textField label=Note actionable=True
+163 90 76 20	role=staticText label=Edit entry heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Cancel actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=Save actionable=True
+32 141 102 18	text=Bluthochdruck lines=1
+32 161 136 14	text=Mother, Onset at age 52 lines=1
+32 201 105 18	text=Diabetes Typ 2 lines=1
+32 221 127 14	text=Grandfather (paternal) lines=1
+145 74 111 20	text=Family history lines=1
+16 152 370 15	text=Relative lines=1
+32 196 86 18	text=Relationship lines=1
+298 195 55 20	text=Mother lines=1
+32 255 338 20	text=Bluthochdruck lines=1
+16 319 370 15	text=Age at onset lines=1
+32 364 139 18	text=Known age at onset lines=1
+32 424 208 18	text=Age at onset lines=1
+248 423 20 20	text=52 lines=1
+16 487 370 15	text=Note lines=1
+32 519 338 42	lines=1
+32 530 338 20	text=Note lines=1
+163 90 76 20	text=Edit entry lines=1
+# germanLargestFont
+32 136 338 63	role=button label=Mutter: Bluthochdruck actionable=True actions=['Löschen', 'Bearbeiten']
+32 215 338 63	role=button label=Großvater (väterlich): Diabetes Typ 2 actionable=True actions=['Löschen', 'Bearbeiten']
+127 74 148 20	role=staticText label=Familienanamnese heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+342 62 44 44	id=familyHistory.toolbar.add role=button label=Eintrag hinzufügen actionable=True
+16 152 370 30	role=staticText label=Angehörige:r heading=True
+32 198 188 32	role=staticText label=Verwandtschaft
+32 234 109 32	role=button label=Verwandtschaft value=Mutter actionable=True
+32 287 338 35	role=textField label=Erkrankung value=Bluthochdruck actionable=True
+16 358 370 30	role=staticText label=Erkrankungsalter heading=True
+32 404 338 68	role=switch label=Erkrankungsalter bekannt value=1 actionable=True
+32 488 338 68	id=familyHistory.field.ageAtOnsetStepper role=other
+32 488 195 68	role=staticText label=Erkrankungsalter
+235 505 33 35	role=staticText label=52
+276 507 47 32	role=button label=Verringern actionable=True
+323 507 47 32	role=button label=Erhöhen actionable=True
+16 589 370 30	role=staticText label=Notiz heading=True
+32 634 338 72	role=textField label=Notiz actionable=True
+143 90 116 20	role=staticText label=Eintrag ändern heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=Speichern actionable=True
+32 136 176 32	text=Bluthochdruck lines=1
+32 170 299 29	text=Mutter, Beginn mit 52 Jahren lines=1
+32 215 177 32	text=Diabetes Typ 2 lines=1
+32 249 211 29	text=Großvater (väterlich) lines=1
+127 74 148 20	text=Familienanamnese lines=1
+16 152 370 30	text=Angehörige:r lines=1
+32 198 188 32	text=Verwandtschaft lines=1
+32 234 81 32	text=Mutter lines=1
+32 287 338 35	text=Bluthochdruck lines=1
+16 358 370 30	text=Erkrankungsalter lines=1
+32 404 269 68	text=Erkrankungsalter bekannt lines=2
+32 488 195 68	text=Erkrankungsalter lines=2
+235 505 33 35	text=52 lines=1
+16 589 370 30	text=Notiz lines=1
+32 634 338 72	lines=1
+32 653 338 35	text=Notiz lines=1
+143 90 116 20	text=Eintrag ändern lines=1
+# germanLight
+32 136 338 44	role=button label=Mutter: Bluthochdruck actionable=True actions=['Löschen', 'Bearbeiten']
+32 196 338 44	role=button label=Großvater (väterlich): Diabetes Typ 2 actionable=True actions=['Löschen', 'Bearbeiten']
+127 74 148 20	role=staticText label=Familienanamnese heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+342 62 44 44	id=familyHistory.toolbar.add role=button label=Eintrag hinzufügen actionable=True
+16 152 370 15	role=staticText label=Angehörige:r heading=True
+32 196 112 18	role=staticText label=Verwandtschaft
+303 195 67 20	role=button label=Verwandtschaft value=Mutter actionable=True
+32 255 338 20	role=textField label=Erkrankung value=Bluthochdruck actionable=True
+16 319 370 15	role=staticText label=Erkrankungsalter heading=True
+32 359 338 28	role=switch label=Erkrankungsalter bekannt value=1 actionable=True
+32 417 338 32	id=familyHistory.field.ageAtOnsetStepper role=other
+32 424 208 18	role=staticText label=Erkrankungsalter
+248 423 20 20	role=staticText label=52
+276 417 47 32	role=button label=Verringern actionable=True
+323 417 47 32	role=button label=Erhöhen actionable=True
+16 487 370 15	role=staticText label=Notiz heading=True
+32 519 338 42	role=textField label=Notiz actionable=True
+143 90 116 20	role=staticText label=Eintrag ändern heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=Speichern actionable=True
+32 141 102 18	text=Bluthochdruck lines=1
+32 161 163 14	text=Mutter, Beginn mit 52 Jahren lines=1
+32 201 105 18	text=Diabetes Typ 2 lines=1
+32 221 117 14	text=Großvater (väterlich) lines=1
+127 74 148 20	text=Familienanamnese lines=1
+16 152 370 15	text=Angehörige:r lines=1
+32 196 112 18	text=Verwandtschaft lines=1
+303 195 51 20	text=Mutter lines=1
+32 255 338 20	text=Bluthochdruck lines=1
+16 319 370 15	text=Erkrankungsalter lines=1
+32 364 181 18	text=Erkrankungsalter bekannt lines=1
+32 424 208 18	text=Erkrankungsalter lines=1
+248 423 20 20	text=52 lines=1
+16 487 370 15	text=Notiz lines=1
+32 519 338 42	lines=1
+32 530 338 20	text=Notiz lines=1
+143 90 116 20	text=Eintrag ändern lines=1
+# koreanLight
+32 136 338 44	role=button label=어머니: Bluthochdruck actionable=True actions=['삭제', '편집']
+32 196 338 44	role=button label=친할아버지: Diabetes Typ 2 actionable=True actions=['삭제', '편집']
+177 71 47 25	role=staticText label=가족력 heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+342 62 44 44	id=familyHistory.toolbar.add role=button label=기록 추가 actionable=True
+16 152 370 19	role=staticText label=가족 heading=True
+32 198 28 22	role=staticText label=관계
+307 196 63 25	role=button label=관계 value=어머니 actionable=True
+32 258 338 20	role=textField label=질환 value=Bluthochdruck actionable=True
+16 323 370 19	role=staticText label=발병 나이 heading=True
+32 365 338 28	role=switch label=발병 나이 알고 있음 value=1 actionable=True
+32 423 338 32	id=familyHistory.field.ageAtOnsetStepper role=other
+32 428 208 22	role=staticText label=발병 나이
+248 429 20 20	role=staticText label=52
+276 423 47 32	role=button label=감소 actionable=True
+323 423 47 32	role=button label=증가 actionable=True
+16 493 370 19	role=staticText label=메모 heading=True
+32 529 338 42	role=textField label=메모 actionable=True
+167 87 67 25	role=staticText label=기록 편집 heading=True
+16 78 44 44	id=hl.sheet.close role=button label=취소 actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=저장 actionable=True
+32 139 102 18	text=Bluthochdruck lines=1
+32 159 103 18	text=어머니, 52세에 발병 lines=1
+32 199 105 18	text=Diabetes Typ 2 lines=1
+32 219 56 18	text=친할아버지 lines=1
+177 71 47 25	text=가족력 lines=1
+16 152 370 19	text=가족 lines=1
+32 198 28 22	text=관계 lines=1
+307 196 47 25	text=어머니 lines=1
+32 258 338 20	text=Bluthochdruck lines=1
+16 323 370 19	text=발병 나이 lines=1
+32 368 122 22	text=발병 나이 알고 있음 lines=1
+32 428 208 22	text=발병 나이 lines=1
+248 429 20 20	text=52 lines=1
+16 493 370 19	text=메모 lines=1
+32 529 338 42	lines=1
+32 537 338 25	text=메모 lines=1
+167 87 67 25	text=기록 편집 lines=1

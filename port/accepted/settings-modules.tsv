@@ -1,47 +1,23 @@
 # englishDark
 32 144 338 18	role=staticText label=Optional features heading=True
 32 174 338 38	role=staticText label=Weight, blood pressure and pulse are always available.
-32 236 338 44	role=staticText label=Mood
-309 244 61 28	id=settings.modules.toggle.mood role=switch value=1 actionable=True
-32 296 338 44	role=staticText label=Sleep
-309 304 61 28	id=settings.modules.toggle.sleep role=switch value=1 actionable=True
-32 356 338 44	role=staticText label=Blood glucose
-309 364 61 28	id=settings.modules.toggle.glucose role=switch value=1 actionable=True
-32 416 338 44	role=staticText label=Workouts
-309 424 61 28	id=settings.modules.toggle.workouts role=switch value=1 actionable=True
-32 476 338 60	role=staticText label=Strain, training load and autonomic charge.
-32 476 338 44	role=staticText label=Recovery
-309 484 61 28	id=settings.modules.toggle.recovery role=switch value=1 actionable=True
-32 553 338 44	role=staticText label=Lab results
-309 561 61 28	id=settings.modules.toggle.labs role=switch value=1 actionable=True
-32 613 338 44	role=staticText label=Achievements
-309 621 61 28	id=settings.modules.toggle.achievements role=switch value=1 actionable=True
-32 673 338 60	role=staticText label=AI summaries and wellness scores.
-32 673 338 44	role=staticText label=Insights overview
-309 681 61 28	id=settings.modules.toggle.insights role=switch value=1 actionable=True
-32 749 338 60	role=staticText label=PDF report and FHIR export for your doctor.
-32 749 338 44	role=staticText label=Doctor report
-309 757 61 28	id=settings.modules.toggle.doctorReport role=switch value=1 actionable=True
-32 825 338 44	role=staticText label=Illness
-309 833 61 28	id=settings.modules.toggle.illness role=switch value=1 actionable=True
-32 885 338 76	role=staticText label=Store doctor's letters, lab reports and scans, encrypted and searchable.
-32 885 338 44	role=staticText label=Documents
-309 893 61 28	id=settings.modules.toggle.inboundDocuments role=switch value=1 actionable=True
-32 978 338 76	role=staticText label=Vitamins, minerals, water and caffeine from Health Connect.
-32 978 338 44	role=staticText label=Nutrients
-309 986 61 28	id=settings.modules.toggle.nutrients role=switch value=1 actionable=True
-32 1070 338 44	role=staticText label=Medications
-309 1078 61 28	id=settings.modules.toggle.medications role=switch value=1 actionable=True
-32 1130 338 60	role=staticText label=Weather and daylight context for your readings.
-32 1130 338 44	role=staticText label=Environment
-309 1138 61 28	id=settings.modules.toggle.environment role=switch value=1 actionable=True
-32 1206 338 60	role=staticText label=WHO-5, PHQ-9, GAD-7 and SCI questionnaires.
-32 1206 338 44	role=staticText label=Mental wellbeing
-309 1214 61 28	id=settings.modules.toggle.mentalHealth role=switch value=1 actionable=True
-32 1283 338 60	role=staticText label=Let an external assistant read your record over MCP.
-32 1283 338 44	role=staticText label=MCP connector
-309 1291 61 28	id=settings.modules.toggle.mcp role=switch value=1 actionable=True
-167 74 69 20	role=staticText label=Modules heading=True
+32 236 338 44	id=settings.modules.toggle.mood role=switch label=Mood value=1 actionable=True
+32 296 338 44	id=settings.modules.toggle.sleep role=switch label=Sleep value=1 actionable=True
+32 356 338 44	id=settings.modules.toggle.glucose role=switch label=Blood glucose value=1 actionable=True
+32 416 338 44	id=settings.modules.toggle.workouts role=switch label=Workouts value=1 actionable=True
+32 476 338 60	id=settings.modules.toggle.recovery role=switch label=Recovery, Strain, training load and autonomic charge. value=1 actionable=True
+32 553 338 44	id=settings.modules.toggle.labs role=switch label=Lab results value=1 actionable=True
+32 613 338 44	id=settings.modules.toggle.achievements role=switch label=Achievements value=1 actionable=True
+32 673 338 60	id=settings.modules.toggle.insights role=switch label=Insights overview, AI summaries and wellness scores. value=1 actionable=True
+32 749 338 60	id=settings.modules.toggle.doctorReport role=switch label=Doctor report, PDF report and FHIR export for your doctor. value=1 actionable=True
+32 825 338 44	id=settings.modules.toggle.illness role=switch label=Illness value=1 actionable=True
+32 885 338 76	id=settings.modules.toggle.inboundDocuments role=switch label=Documents, Store doctor's letters, lab reports and scans, encrypted and searchable. value=1 actionable=True
+32 978 338 76	id=settings.modules.toggle.nutrients role=switch label=Nutrients, Vitamins, minerals, water and caffeine from Health Connect. value=1 actionable=True
+32 1070 338 44	id=settings.modules.toggle.medications role=switch label=Medications value=1 actionable=True
+32 1130 338 60	id=settings.modules.toggle.environment role=switch label=Environment, Weather and daylight context for your readings. value=1 actionable=True
+32 1206 338 60	id=settings.modules.toggle.mentalHealth role=switch label=Mental wellbeing, WHO-5, PHQ-9, GAD-7 and SCI questionnaires. value=1 actionable=True
+32 1283 338 60	id=settings.modules.toggle.mcp role=switch label=MCP connector, Let an external assistant read your record over MCP. value=1 actionable=True
+166 74 69 20	role=staticText label=Modules heading=True
 16 62 44 44	id=BackButton role=button label=Back actionable=True
 32 144 338 18	text=Optional features lines=1
 32 174 338 38	text=Weight, blood pressure and pulse are always available. lines=2
@@ -69,50 +45,26 @@
 32 1252 338 14	text=WHO-5, PHQ-9, GAD-7 and SCI questionnaires. lines=1
 32 1296 109 18	text=MCP connector lines=1
 32 1329 338 14	text=Let an external assistant read your record over MCP. lines=1
-167 74 69 20	text=Modules lines=1
+166 74 69 20	text=Modules lines=1
 # germanLargestFont
 32 144 261 32	role=staticText label=Optionale Funktionen heading=True
 32 188 338 68	role=staticText label=Gewicht, Blutdruck und Puls sind immer verfügbar.
-32 281 338 44	role=staticText label=Stimmung
-309 289 61 28	id=settings.modules.toggle.mood role=switch value=1 actionable=True
-32 341 338 44	role=staticText label=Schlaf
-309 349 61 28	id=settings.modules.toggle.sleep role=switch value=1 actionable=True
-32 401 338 44	role=staticText label=Blutzucker
-309 409 61 28	id=settings.modules.toggle.glucose role=switch value=1 actionable=True
-32 461 338 44	role=staticText label=Trainings
-309 469 61 28	id=settings.modules.toggle.workouts role=switch value=1 actionable=True
-32 521 338 107	role=staticText label=Belastung, Trainingslast und autonome Ladung.
-32 521 338 44	role=staticText label=Erholung
-309 529 61 28	id=settings.modules.toggle.recovery role=switch value=1 actionable=True
-32 644 338 44	role=staticText label=Laborwerte
-309 652 61 28	id=settings.modules.toggle.labs role=switch value=1 actionable=True
-32 704 338 44	role=staticText label=Erfolge
-309 712 61 28	id=settings.modules.toggle.achievements role=switch value=1 actionable=True
-32 764 338 107	role=staticText label=KI-Zusammenfassungen und Wellness-Scores.
-32 764 338 44	role=staticText label=Insights-Übersicht
-309 772 61 28	id=settings.modules.toggle.insights role=switch value=1 actionable=True
-32 886 338 139	role=staticText label=PDF-Bericht und FHIR-Export für deine Ärztin oder deinen Arzt.
-32 886 338 44	role=staticText label=Arztbericht
-309 894 61 28	id=settings.modules.toggle.doctorReport role=switch value=1 actionable=True
-32 1041 338 44	role=staticText label=Krankheit
-309 1049 61 28	id=settings.modules.toggle.illness role=switch value=1 actionable=True
-32 1101 338 139	role=staticText label=Arztbriefe, Laborberichte und Scans ablegen: verschlüsselt und durchsuchbar.
-32 1101 338 44	role=staticText label=Dokumente
-309 1109 61 28	id=settings.modules.toggle.inboundDocuments role=switch value=1 actionable=True
-32 1256 338 107	role=staticText label=Vitamine, Mineralstoffe, Wasser und Koffein aus Health Connect.
-32 1256 338 44	role=staticText label=Nährstoffe
-309 1264 61 28	id=settings.modules.toggle.nutrients role=switch value=1 actionable=True
-32 1378 338 44	role=staticText label=Medikamente
-309 1386 61 28	id=settings.modules.toggle.medications role=switch value=1 actionable=True
-32 1438 338 107	role=staticText label=Wetter- und Tageslicht-Kontext zu deinen Messwerten.
-32 1438 338 44	role=staticText label=Umwelt
-309 1446 61 28	id=settings.modules.toggle.environment role=switch value=1 actionable=True
-32 1561 338 131	role=staticText label=Fragebögen WHO-5, PHQ-9, GAD-7 und SCI.
-32 1561 338 68	role=staticText label=Seelisches Wohlbefinden
-309 1581 61 28	id=settings.modules.toggle.mentalHealth role=switch value=1 actionable=True
-32 1708 338 139	role=staticText label=Einem externen Assistenten erlauben, deine Akte über MCP zu lesen.
-32 1708 338 44	role=staticText label=MCP-Connector
-309 1716 61 28	id=settings.modules.toggle.mcp role=switch value=1 actionable=True
+32 281 338 44	id=settings.modules.toggle.mood role=switch label=Stimmung value=1 actionable=True
+32 341 338 44	id=settings.modules.toggle.sleep role=switch label=Schlaf value=1 actionable=True
+32 401 338 44	id=settings.modules.toggle.glucose role=switch label=Blutzucker value=1 actionable=True
+32 461 338 44	id=settings.modules.toggle.workouts role=switch label=Trainings value=1 actionable=True
+32 521 338 107	id=settings.modules.toggle.recovery role=switch label=Erholung, Belastung, Trainingslast und autonome Ladung. value=1 actionable=True
+32 644 338 44	id=settings.modules.toggle.labs role=switch label=Laborwerte value=1 actionable=True
+32 704 338 44	id=settings.modules.toggle.achievements role=switch label=Erfolge value=1 actionable=True
+32 764 338 107	id=settings.modules.toggle.insights role=switch label=Insights-Übersicht, KI-Zusammenfassungen und Wellness-Scores. value=1 actionable=True
+32 886 338 139	id=settings.modules.toggle.doctorReport role=switch label=Arztbericht, PDF-Bericht und FHIR-Export für deine Ärztin oder deinen Arzt. value=1 actionable=True
+32 1041 338 44	id=settings.modules.toggle.illness role=switch label=Krankheit value=1 actionable=True
+32 1101 338 139	id=settings.modules.toggle.inboundDocuments role=switch label=Dokumente, Arztbriefe, Laborberichte und Scans ablegen: verschlüsselt und durchsuchbar. value=1 actionable=True
+32 1256 338 107	id=settings.modules.toggle.nutrients role=switch label=Nährstoffe, Vitamine, Mineralstoffe, Wasser und Koffein aus Health Connect. value=1 actionable=True
+32 1378 338 44	id=settings.modules.toggle.medications role=switch label=Medikamente value=1 actionable=True
+32 1438 338 107	id=settings.modules.toggle.environment role=switch label=Umwelt, Wetter- und Tageslicht-Kontext zu deinen Messwerten. value=1 actionable=True
+32 1561 338 131	id=settings.modules.toggle.mentalHealth role=switch label=Seelisches Wohlbefinden, Fragebögen WHO-5, PHQ-9, GAD-7 und SCI. value=1 actionable=True
+32 1708 338 139	id=settings.modules.toggle.mcp role=switch label=MCP-Connector, Einem externen Assistenten erlauben, deine Akte über MCP zu lesen. value=1 actionable=True
 171 74 60 20	role=staticText label=Module heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 32 144 261 32	text=Optionale Funktionen lines=1
@@ -145,46 +97,22 @@
 # germanLight
 32 144 338 18	role=staticText label=Optionale Funktionen heading=True
 32 174 338 38	role=staticText label=Gewicht, Blutdruck und Puls sind immer verfügbar.
-32 236 338 44	role=staticText label=Stimmung
-309 244 61 28	id=settings.modules.toggle.mood role=switch value=1 actionable=True
-32 296 338 44	role=staticText label=Schlaf
-309 304 61 28	id=settings.modules.toggle.sleep role=switch value=1 actionable=True
-32 356 338 44	role=staticText label=Blutzucker
-309 364 61 28	id=settings.modules.toggle.glucose role=switch value=1 actionable=True
-32 416 338 44	role=staticText label=Trainings
-309 424 61 28	id=settings.modules.toggle.workouts role=switch value=1 actionable=True
-32 476 338 60	role=staticText label=Belastung, Trainingslast und autonome Ladung.
-32 476 338 44	role=staticText label=Erholung
-309 484 61 28	id=settings.modules.toggle.recovery role=switch value=1 actionable=True
-32 553 338 44	role=staticText label=Laborwerte
-309 561 61 28	id=settings.modules.toggle.labs role=switch value=1 actionable=True
-32 613 338 44	role=staticText label=Erfolge
-309 621 61 28	id=settings.modules.toggle.achievements role=switch value=1 actionable=True
-32 673 338 60	role=staticText label=KI-Zusammenfassungen und Wellness-Scores.
-32 673 338 44	role=staticText label=Insights-Übersicht
-309 681 61 28	id=settings.modules.toggle.insights role=switch value=1 actionable=True
-32 749 338 76	role=staticText label=PDF-Bericht und FHIR-Export für deine Ärztin oder deinen Arzt.
-32 749 338 44	role=staticText label=Arztbericht
-309 757 61 28	id=settings.modules.toggle.doctorReport role=switch value=1 actionable=True
-32 841 338 44	role=staticText label=Krankheit
-309 849 61 28	id=settings.modules.toggle.illness role=switch value=1 actionable=True
-32 901 338 76	role=staticText label=Arztbriefe, Laborberichte und Scans ablegen: verschlüsselt und durchsuchbar.
-32 901 338 44	role=staticText label=Dokumente
-309 909 61 28	id=settings.modules.toggle.inboundDocuments role=switch value=1 actionable=True
-32 994 338 76	role=staticText label=Vitamine, Mineralstoffe, Wasser und Koffein aus Health Connect.
-32 994 338 44	role=staticText label=Nährstoffe
-309 1002 61 28	id=settings.modules.toggle.nutrients role=switch value=1 actionable=True
-32 1086 338 44	role=staticText label=Medikamente
-309 1094 61 28	id=settings.modules.toggle.medications role=switch value=1 actionable=True
-32 1146 338 60	role=staticText label=Wetter- und Tageslicht-Kontext zu deinen Messwerten.
-32 1146 338 44	role=staticText label=Umwelt
-309 1154 61 28	id=settings.modules.toggle.environment role=switch value=1 actionable=True
-32 1222 338 60	role=staticText label=Fragebögen WHO-5, PHQ-9, GAD-7 und SCI.
-32 1222 338 44	role=staticText label=Seelisches Wohlbefinden
-309 1230 61 28	id=settings.modules.toggle.mentalHealth role=switch value=1 actionable=True
-32 1299 338 76	role=staticText label=Einem externen Assistenten erlauben, deine Akte über MCP zu lesen.
-32 1299 338 44	role=staticText label=MCP-Connector
-309 1307 61 28	id=settings.modules.toggle.mcp role=switch value=1 actionable=True
+32 236 338 44	id=settings.modules.toggle.mood role=switch label=Stimmung value=1 actionable=True
+32 296 338 44	id=settings.modules.toggle.sleep role=switch label=Schlaf value=1 actionable=True
+32 356 338 44	id=settings.modules.toggle.glucose role=switch label=Blutzucker value=1 actionable=True
+32 416 338 44	id=settings.modules.toggle.workouts role=switch label=Trainings value=1 actionable=True
+32 476 338 60	id=settings.modules.toggle.recovery role=switch label=Erholung, Belastung, Trainingslast und autonome Ladung. value=1 actionable=True
+32 553 338 44	id=settings.modules.toggle.labs role=switch label=Laborwerte value=1 actionable=True
+32 613 338 44	id=settings.modules.toggle.achievements role=switch label=Erfolge value=1 actionable=True
+32 673 338 60	id=settings.modules.toggle.insights role=switch label=Insights-Übersicht, KI-Zusammenfassungen und Wellness-Scores. value=1 actionable=True
+32 749 338 76	id=settings.modules.toggle.doctorReport role=switch label=Arztbericht, PDF-Bericht und FHIR-Export für deine Ärztin oder deinen Arzt. value=1 actionable=True
+32 841 338 44	id=settings.modules.toggle.illness role=switch label=Krankheit value=1 actionable=True
+32 901 338 76	id=settings.modules.toggle.inboundDocuments role=switch label=Dokumente, Arztbriefe, Laborberichte und Scans ablegen: verschlüsselt und durchsuchbar. value=1 actionable=True
+32 994 338 76	id=settings.modules.toggle.nutrients role=switch label=Nährstoffe, Vitamine, Mineralstoffe, Wasser und Koffein aus Health Connect. value=1 actionable=True
+32 1086 338 44	id=settings.modules.toggle.medications role=switch label=Medikamente value=1 actionable=True
+32 1146 338 60	id=settings.modules.toggle.environment role=switch label=Umwelt, Wetter- und Tageslicht-Kontext zu deinen Messwerten. value=1 actionable=True
+32 1222 338 60	id=settings.modules.toggle.mentalHealth role=switch label=Seelisches Wohlbefinden, Fragebögen WHO-5, PHQ-9, GAD-7 und SCI. value=1 actionable=True
+32 1299 338 76	id=settings.modules.toggle.mcp role=switch label=MCP-Connector, Einem externen Assistenten erlauben, deine Akte über MCP zu lesen. value=1 actionable=True
 171 74 60 20	role=staticText label=Module heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 32 144 338 18	text=Optionale Funktionen lines=1
@@ -217,47 +145,23 @@
 # koreanLight
 32 144 338 22	role=staticText label=선택 기능 heading=True
 32 178 255 22	role=staticText label=체중, 혈압, 맥박은 항상 사용할 수 있어요.
-32 224 338 44	role=staticText label=기분
-309 232 61 28	id=settings.modules.toggle.mood role=switch value=1 actionable=True
-32 284 338 44	role=staticText label=수면
-309 292 61 28	id=settings.modules.toggle.sleep role=switch value=1 actionable=True
-32 344 338 44	role=staticText label=혈당
-309 352 61 28	id=settings.modules.toggle.glucose role=switch value=1 actionable=True
-32 404 338 44	role=staticText label=운동
-309 412 61 28	id=settings.modules.toggle.workouts role=switch value=1 actionable=True
-32 464 338 64	role=staticText label=부하, 훈련량, 자율신경 충전도.
-32 464 338 44	role=staticText label=회복
-309 472 61 28	id=settings.modules.toggle.recovery role=switch value=1 actionable=True
-32 544 338 44	role=staticText label=검사 결과
-309 552 61 28	id=settings.modules.toggle.labs role=switch value=1 actionable=True
-32 604 338 44	role=staticText label=업적
-309 612 61 28	id=settings.modules.toggle.achievements role=switch value=1 actionable=True
-32 664 338 64	role=staticText label=AI 요약과 웰니스 점수.
-32 664 338 44	role=staticText label=인사이트 개요
-309 672 61 28	id=settings.modules.toggle.insights role=switch value=1 actionable=True
-32 744 338 64	role=staticText label=의사를 위한 PDF 보고서와 FHIR 내보내기.
-32 744 338 44	role=staticText label=진료용 리포트
-309 752 61 28	id=settings.modules.toggle.doctorReport role=switch value=1 actionable=True
-32 824 338 44	role=staticText label=아픈 날
-309 832 61 28	id=settings.modules.toggle.illness role=switch value=1 actionable=True
-32 884 338 80	role=staticText label=진료 소견서, 검사 보고서, 스캔 문서를 암호화해 검색할 수 있게 보관해요.
-32 884 338 44	role=staticText label=문서
-309 892 61 28	id=settings.modules.toggle.inboundDocuments role=switch value=1 actionable=True
-32 980 338 64	role=staticText label=Health Connect의 비타민, 미네랄, 수분, 카페인.
-32 980 338 44	role=staticText label=영양소
-309 988 61 28	id=settings.modules.toggle.nutrients role=switch value=1 actionable=True
-32 1060 338 44	role=staticText label=복약
-309 1068 61 28	id=settings.modules.toggle.medications role=switch value=1 actionable=True
-32 1120 338 64	role=staticText label=측정값에 날씨와 햇빛 정보를 함께 보여 줘요.
-32 1120 338 44	role=staticText label=환경
-309 1128 61 28	id=settings.modules.toggle.environment role=switch value=1 actionable=True
-32 1200 338 64	role=staticText label=WHO-5, PHQ-9, GAD-7, SCI 설문.
-32 1200 338 44	role=staticText label=정신 건강
-309 1208 61 28	id=settings.modules.toggle.mentalHealth role=switch value=1 actionable=True
-32 1280 338 64	role=staticText label=외부 어시스턴트가 MCP로 내 기록을 읽을 수 있게 해요.
-32 1280 338 44	role=staticText label=MCP 커넥터
-309 1288 61 28	id=settings.modules.toggle.mcp role=switch value=1 actionable=True
-185 72 32 25	role=staticText label=모듈 heading=True
+32 224 338 44	id=settings.modules.toggle.mood role=switch label=기분 value=1 actionable=True
+32 284 338 44	id=settings.modules.toggle.sleep role=switch label=수면 value=1 actionable=True
+32 344 338 44	id=settings.modules.toggle.glucose role=switch label=혈당 value=1 actionable=True
+32 404 338 44	id=settings.modules.toggle.workouts role=switch label=운동 value=1 actionable=True
+32 464 338 64	id=settings.modules.toggle.recovery role=switch label=회복, 부하, 훈련량, 자율신경 충전도. value=1 actionable=True
+32 544 338 44	id=settings.modules.toggle.labs role=switch label=검사 결과 value=1 actionable=True
+32 604 338 44	id=settings.modules.toggle.achievements role=switch label=업적 value=1 actionable=True
+32 664 338 64	id=settings.modules.toggle.insights role=switch label=인사이트 개요, AI 요약과 웰니스 점수. value=1 actionable=True
+32 744 338 64	id=settings.modules.toggle.doctorReport role=switch label=진료용 리포트, 의사를 위한 PDF 보고서와 FHIR 내보내기. value=1 actionable=True
+32 824 338 44	id=settings.modules.toggle.illness role=switch label=아픈 날 value=1 actionable=True
+32 884 338 80	id=settings.modules.toggle.inboundDocuments role=switch label=문서, 진료 소견서, 검사 보고서, 스캔 문서를 암호화해 검색할 수 있게 보관해요. value=1 actionable=True
+32 980 338 64	id=settings.modules.toggle.nutrients role=switch label=영양소, Health Connect의 비타민, 미네랄, 수분, 카페인. value=1 actionable=True
+32 1060 338 44	id=settings.modules.toggle.medications role=switch label=복약 value=1 actionable=True
+32 1120 338 64	id=settings.modules.toggle.environment role=switch label=환경, 측정값에 날씨와 햇빛 정보를 함께 보여 줘요. value=1 actionable=True
+32 1200 338 64	id=settings.modules.toggle.mentalHealth role=switch label=정신 건강, WHO-5, PHQ-9, GAD-7, SCI 설문. value=1 actionable=True
+32 1280 338 64	id=settings.modules.toggle.mcp role=switch label=MCP 커넥터, 외부 어시스턴트가 MCP로 내 기록을 읽을 수 있게 해요. value=1 actionable=True
+185 71 32 25	role=staticText label=모듈 heading=True
 16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
 32 144 338 22	text=선택 기능 lines=1
 32 178 255 22	text=체중, 혈압, 맥박은 항상 사용할 수 있어요. lines=1
@@ -285,4 +189,4 @@
 32 1246 338 18	text=WHO-5, PHQ-9, GAD-7, SCI 설문. lines=1
 32 1291 79 22	text=MCP 커넥터 lines=1
 32 1326 338 18	text=외부 어시스턴트가 MCP로 내 기록을 읽을 수 있게 해요. lines=1
-185 72 32 25	text=모듈 lines=1
+185 71 32 25	text=모듈 lines=1

@@ -1,0 +1,332 @@
+# englishDark
+24 519 354 44	role=button label=Pick date value=Monday, Nov 30, 10:41 AM actionable=True
+24 587 61 74	id=mood.face.5 role=button label=Very good value=5 of 5 actionable=True
+97 587 61 74	id=mood.face.4 role=button label=Good value=4 of 5 actionable=True
+170 587 61 74	id=mood.face.3 role=button label=Neutral value=3 of 5 actionable=True
+243 587 61 74	id=mood.face.2 role=button label=Bad value=2 of 5 actionable=True
+317 587 61 74	id=mood.face.1 role=button label=Very bad value=1 of 5 actionable=True
+147 465 108 20	role=staticText label=How are you? heading=True
+24 453 44 44	id=hl.sheet.close role=button label=Close actionable=True
+24 519 151 44	role=button label=November 2026 actionable=True
+290 519 44 44	role=button label=Previous month actionable=True
+334 519 44 44	role=button label=Next month actionable=True
+24 594 50 40	role=button label=Sunday, November 1 actionable=True
+74 594 50 40	role=button label=Monday, November 2 actionable=True
+125 594 50 40	role=button label=Tuesday, November 3 actionable=True
+175 594 50 40	role=button label=Wednesday, November 4 actionable=True
+225 594 50 40	role=button label=Thursday, November 5 actionable=True
+276 594 50 40	role=button label=Friday, November 6 actionable=True
+326 594 50 40	role=button label=Saturday, November 7 actionable=True
+24 642 50 40	role=button label=Sunday, November 8 actionable=True
+74 642 50 40	role=button label=Monday, November 9 actionable=True
+125 642 50 40	role=button label=Tuesday, November 10 actionable=True
+175 642 50 40	role=button label=Wednesday, November 11 actionable=True
+225 642 50 40	role=button label=Thursday, November 12 actionable=True
+276 642 50 40	role=button label=Friday, November 13 actionable=True
+326 642 50 40	role=button label=Saturday, November 14 actionable=True
+24 690 50 40	role=button label=Sunday, November 15 actionable=True
+74 690 50 40	role=button label=Monday, November 16 actionable=True
+125 690 50 40	role=button label=Tuesday, November 17 actionable=True
+175 690 50 40	role=button label=Wednesday, November 18 actionable=True
+225 690 50 40	role=button label=Thursday, November 19 actionable=True
+276 690 50 40	role=button label=Friday, November 20 actionable=True
+326 690 50 40	role=button label=Saturday, November 21 actionable=True
+24 738 50 40	role=button label=Sunday, November 22 actionable=True
+74 738 50 40	role=button label=Monday, November 23 actionable=True
+125 738 50 40	role=button label=Tuesday, November 24 actionable=True
+175 738 50 40	role=button label=Wednesday, November 25 actionable=True
+225 738 50 40	role=button label=Thursday, November 26 actionable=True
+276 738 50 40	role=button label=Friday, November 27 actionable=True
+326 738 50 40	role=button label=Saturday, November 28 actionable=True
+24 786 50 40	role=button label=Sunday, November 29 actionable=True
+74 786 50 40	role=button label=Monday, November 30 actionable=True selected=True
+287 882 91 34	role=button label=Time value=10:41 AM actionable=True
+24 932 354 44	role=button label=Today actionable=True
+141 465 120 20	role=staticText label=Backdate entry heading=True
+24 453 44 44	id=hl.sheet.close role=button label=Close actionable=True
+117 532 189 18	text=Monday, Nov 30, 10:41 AM lines=1
+147 465 108 20	text=How are you? lines=1
+32 531 129 20	text=November 2026 lines=1
+46 603 8 23	text=1 lines=1
+94 603 12 23	text=2 lines=1
+144 603 12 23	text=3 lines=1
+194 603 12 23	text=4 lines=1
+245 603 11 23	text=5 lines=1
+295 603 12 23	text=6 lines=1
+346 603 11 23	text=7 lines=1
+44 651 12 23	text=8 lines=1
+94 651 12 23	text=9 lines=1
+140 651 19 23	text=10 lines=1
+193 651 15 23	text=11 lines=1
+241 651 19 23	text=12 lines=1
+292 651 19 23	text=13 lines=1
+342 651 20 23	text=14 lines=1
+40 699 19 23	text=15 lines=1
+90 699 19 23	text=16 lines=1
+141 699 18 23	text=17 lines=1
+191 699 19 23	text=18 lines=1
+241 699 19 23	text=19 lines=1
+289 699 23 23	text=20 lines=1
+342 699 19 23	text=21 lines=1
+38 747 23 23	text=22 lines=1
+88 747 23 23	text=23 lines=1
+138 747 23 23	text=24 lines=1
+189 747 23 23	text=25 lines=1
+239 747 23 23	text=26 lines=1
+290 747 22 23	text=27 lines=1
+340 747 23 23	text=28 lines=1
+38 795 23 23	text=29 lines=1
+88 795 24 23	text=30 lines=1
+24 889 39 20	text=Time lines=1
+299 889 67 20	text=10:41 AM lines=1
+189 945 44 18	text=Today lines=1
+141 465 120 20	text=Backdate entry lines=1
+# germanLargestFont
+24 519 354 44	role=button label=Datum wählen value=Montag, 30. Nov., 10:41 actionable=True
+24 587 354 56	id=mood.face.5 role=button label=Sehr gut value=5 von 5 actionable=True
+24 651 354 56	id=mood.face.4 role=button label=Gut value=4 von 5 actionable=True
+24 715 354 56	id=mood.face.3 role=button label=Neutral value=3 von 5 actionable=True
+24 779 354 56	id=mood.face.2 role=button label=Schlecht value=2 von 5 actionable=True
+24 843 354 56	id=mood.face.1 role=button label=Sehr schlecht value=1 von 5 actionable=True
+141 465 119 20	role=staticText label=Wie geht's dir? heading=True
+24 453 44 44	id=hl.sheet.close role=button label=Schließen actionable=True
+24 519 243 44	role=button label=November 2026 actionable=True
+290 519 44 44	role=button label=Vorheriger Monat actionable=True
+334 519 44 44	role=button label=Nächster Monat actionable=True
+326 609 50 40	role=button label=Sonntag, 1. November actionable=True
+24 657 50 40	role=button label=Montag, 2. November actionable=True
+74 657 50 40	role=button label=Dienstag, 3. November actionable=True
+125 657 50 40	role=button label=Mittwoch, 4. November actionable=True
+175 657 50 40	role=button label=Donnerstag, 5. November actionable=True
+225 657 50 40	role=button label=Freitag, 6. November actionable=True
+276 657 50 40	role=button label=Samstag, 7. November actionable=True
+326 657 50 40	role=button label=Sonntag, 8. November actionable=True
+24 705 50 40	role=button label=Montag, 9. November actionable=True
+74 705 50 40	role=button label=Dienstag, 10. November actionable=True
+125 705 50 40	role=button label=Mittwoch, 11. November actionable=True
+175 705 50 40	role=button label=Donnerstag, 12. November actionable=True
+225 705 50 40	role=button label=Freitag, 13. November actionable=True
+276 705 50 40	role=button label=Samstag, 14. November actionable=True
+326 705 50 40	role=button label=Sonntag, 15. November actionable=True
+24 753 50 40	role=button label=Montag, 16. November actionable=True
+74 753 50 40	role=button label=Dienstag, 17. November actionable=True
+125 753 50 40	role=button label=Mittwoch, 18. November actionable=True
+175 753 50 40	role=button label=Donnerstag, 19. November actionable=True
+225 753 50 40	role=button label=Freitag, 20. November actionable=True
+276 753 50 40	role=button label=Samstag, 21. November actionable=True
+326 753 50 40	role=button label=Sonntag, 22. November actionable=True
+24 801 50 40	role=button label=Montag, 23. November actionable=True
+74 801 50 40	role=button label=Dienstag, 24. November actionable=True
+125 801 50 40	role=button label=Mittwoch, 25. November actionable=True
+175 801 50 40	role=button label=Donnerstag, 26. November actionable=True
+225 801 50 40	role=button label=Freitag, 27. November actionable=True
+276 801 50 40	role=button label=Samstag, 28. November actionable=True
+326 801 50 40	role=button label=Sonntag, 29. November actionable=True
+24 849 50 40	role=button label=Montag, 30. November actionable=True selected=True
+24 935 86 43	role=button label=Uhrzeit value=10:41 actionable=True
+24 994 354 44	role=button label=Heute actionable=True
+121 465 161 20	role=staticText label=Eintrag rückdatieren heading=True
+24 453 44 44	id=hl.sheet.close role=button label=Schließen actionable=True
+79 525 280 32	text=Montag, 30. Nov., 10:41 lines=1
+141 465 119 20	text=Wie geht's dir? lines=1
+32 524 212 35	text=November 2026 lines=1
+348 617 8 23	text=1 lines=1
+44 665 12 23	text=2 lines=1
+94 665 12 23	text=3 lines=1
+144 665 12 23	text=4 lines=1
+195 665 11 23	text=5 lines=1
+245 665 12 23	text=6 lines=1
+296 665 11 23	text=7 lines=1
+346 665 12 23	text=8 lines=1
+44 713 12 23	text=9 lines=1
+90 713 19 23	text=10 lines=1
+143 713 15 23	text=11 lines=1
+191 713 19 23	text=12 lines=1
+241 713 19 23	text=13 lines=1
+291 713 20 23	text=14 lines=1
+342 713 19 23	text=15 lines=1
+40 761 19 23	text=16 lines=1
+91 761 18 23	text=17 lines=1
+141 761 19 23	text=18 lines=1
+191 761 19 23	text=19 lines=1
+239 761 23 23	text=20 lines=1
+292 761 19 23	text=21 lines=1
+340 761 23 23	text=22 lines=1
+38 809 23 23	text=23 lines=1
+88 809 23 23	text=24 lines=1
+139 809 23 23	text=25 lines=1
+189 809 23 23	text=26 lines=1
+240 809 22 23	text=27 lines=1
+290 809 23 23	text=28 lines=1
+340 809 23 23	text=29 lines=1
+37 857 24 23	text=30 lines=1
+24 897 89 35	text=Uhrzeit lines=1
+36 939 62 35	text=10:41 lines=1
+182 1000 74 32	text=Heute lines=1
+121 465 161 20	text=Eintrag rückdatieren lines=1
+# germanLight
+24 519 354 44	role=button label=Datum wählen value=Montag, 30. Nov., 10:41 actionable=True
+24 587 61 74	id=mood.face.5 role=button label=Sehr gut value=5 von 5 actionable=True
+97 587 61 74	id=mood.face.4 role=button label=Gut value=4 von 5 actionable=True
+170 587 61 74	id=mood.face.3 role=button label=Neutral value=3 von 5 actionable=True
+243 587 61 74	id=mood.face.2 role=button label=Schlecht value=2 von 5 actionable=True
+317 587 61 74	id=mood.face.1 role=button label=Sehr schlecht value=1 von 5 actionable=True
+141 465 119 20	role=staticText label=Wie geht's dir? heading=True
+24 453 44 44	id=hl.sheet.close role=button label=Schließen actionable=True
+24 519 151 44	role=button label=November 2026 actionable=True
+290 519 44 44	role=button label=Vorheriger Monat actionable=True
+334 519 44 44	role=button label=Nächster Monat actionable=True
+326 594 50 40	role=button label=Sonntag, 1. November actionable=True
+24 642 50 40	role=button label=Montag, 2. November actionable=True
+74 642 50 40	role=button label=Dienstag, 3. November actionable=True
+125 642 50 40	role=button label=Mittwoch, 4. November actionable=True
+175 642 50 40	role=button label=Donnerstag, 5. November actionable=True
+225 642 50 40	role=button label=Freitag, 6. November actionable=True
+276 642 50 40	role=button label=Samstag, 7. November actionable=True
+326 642 50 40	role=button label=Sonntag, 8. November actionable=True
+24 690 50 40	role=button label=Montag, 9. November actionable=True
+74 690 50 40	role=button label=Dienstag, 10. November actionable=True
+125 690 50 40	role=button label=Mittwoch, 11. November actionable=True
+175 690 50 40	role=button label=Donnerstag, 12. November actionable=True
+225 690 50 40	role=button label=Freitag, 13. November actionable=True
+276 690 50 40	role=button label=Samstag, 14. November actionable=True
+326 690 50 40	role=button label=Sonntag, 15. November actionable=True
+24 738 50 40	role=button label=Montag, 16. November actionable=True
+74 738 50 40	role=button label=Dienstag, 17. November actionable=True
+125 738 50 40	role=button label=Mittwoch, 18. November actionable=True
+175 738 50 40	role=button label=Donnerstag, 19. November actionable=True
+225 738 50 40	role=button label=Freitag, 20. November actionable=True
+276 738 50 40	role=button label=Samstag, 21. November actionable=True
+326 738 50 40	role=button label=Sonntag, 22. November actionable=True
+24 786 50 40	role=button label=Montag, 23. November actionable=True
+74 786 50 40	role=button label=Dienstag, 24. November actionable=True
+125 786 50 40	role=button label=Mittwoch, 25. November actionable=True
+175 786 50 40	role=button label=Donnerstag, 26. November actionable=True
+225 786 50 40	role=button label=Freitag, 27. November actionable=True
+276 786 50 40	role=button label=Samstag, 28. November actionable=True
+326 786 50 40	role=button label=Sonntag, 29. November actionable=True
+24 834 50 40	role=button label=Montag, 30. November actionable=True selected=True
+316 882 62 34	role=button label=Uhrzeit value=10:41 actionable=True
+24 932 354 44	role=button label=Heute actionable=True
+121 465 161 20	role=staticText label=Eintrag rückdatieren heading=True
+24 453 44 44	id=hl.sheet.close role=button label=Schließen actionable=True
+127 532 168 18	text=Montag, 30. Nov., 10:41 lines=1
+141 465 119 20	text=Wie geht's dir? lines=1
+32 531 129 20	text=November 2026 lines=1
+348 603 8 23	text=1 lines=1
+44 651 12 23	text=2 lines=1
+94 651 12 23	text=3 lines=1
+144 651 12 23	text=4 lines=1
+195 651 11 23	text=5 lines=1
+245 651 12 23	text=6 lines=1
+296 651 11 23	text=7 lines=1
+346 651 12 23	text=8 lines=1
+44 699 12 23	text=9 lines=1
+90 699 19 23	text=10 lines=1
+143 699 15 23	text=11 lines=1
+191 699 19 23	text=12 lines=1
+241 699 19 23	text=13 lines=1
+291 699 20 23	text=14 lines=1
+342 699 19 23	text=15 lines=1
+40 747 19 23	text=16 lines=1
+91 747 18 23	text=17 lines=1
+141 747 19 23	text=18 lines=1
+191 747 19 23	text=19 lines=1
+239 747 23 23	text=20 lines=1
+292 747 19 23	text=21 lines=1
+340 747 23 23	text=22 lines=1
+38 795 23 23	text=23 lines=1
+88 795 23 23	text=24 lines=1
+139 795 23 23	text=25 lines=1
+189 795 23 23	text=26 lines=1
+240 795 22 23	text=27 lines=1
+290 795 23 23	text=28 lines=1
+340 795 23 23	text=29 lines=1
+37 843 24 23	text=30 lines=1
+24 889 55 20	text=Uhrzeit lines=1
+328 889 38 20	text=10:41 lines=1
+190 945 43 18	text=Heute lines=1
+121 465 161 20	text=Eintrag rückdatieren lines=1
+# koreanLight
+24 519 354 44	role=button label=날짜 선택 value=11월 30일 월요일, 오전 10:41 actionable=True
+24 587 61 78	id=mood.face.5 role=button label=매우 좋음 value=5 / 5 actionable=True
+97 587 61 78	id=mood.face.4 role=button label=좋음 value=4 / 5 actionable=True
+170 587 61 78	id=mood.face.3 role=button label=중립 value=3 / 5 actionable=True
+243 587 61 78	id=mood.face.2 role=button label=나쁨 value=2 / 5 actionable=True
+317 587 61 78	id=mood.face.1 role=button label=매우 나쁨 value=1 / 5 actionable=True
+156 462 91 25	role=staticText label=오늘 어때요? heading=True
+24 453 44 44	id=hl.sheet.close role=button label=닫기 actionable=True
+24 519 114 44	role=button label=2026년 11월 actionable=True
+290 519 44 44	role=button label=이전 달 actionable=True
+334 519 44 44	role=button label=다음 달 actionable=True
+24 598 50 40	role=button label=11월 1일 일요일 actionable=True
+74 598 50 40	role=button label=11월 2일 월요일 actionable=True
+125 598 50 40	role=button label=11월 3일 화요일 actionable=True
+175 598 50 40	role=button label=11월 4일 수요일 actionable=True
+225 598 50 40	role=button label=11월 5일 목요일 actionable=True
+276 598 50 40	role=button label=11월 6일 금요일 actionable=True
+326 598 50 40	role=button label=11월 7일 토요일 actionable=True
+24 646 50 40	role=button label=11월 8일 일요일 actionable=True
+74 646 50 40	role=button label=11월 9일 월요일 actionable=True
+125 646 50 40	role=button label=11월 10일 화요일 actionable=True
+175 646 50 40	role=button label=11월 11일 수요일 actionable=True
+225 646 50 40	role=button label=11월 12일 목요일 actionable=True
+276 646 50 40	role=button label=11월 13일 금요일 actionable=True
+326 646 50 40	role=button label=11월 14일 토요일 actionable=True
+24 694 50 40	role=button label=11월 15일 일요일 actionable=True
+74 694 50 40	role=button label=11월 16일 월요일 actionable=True
+125 694 50 40	role=button label=11월 17일 화요일 actionable=True
+175 694 50 40	role=button label=11월 18일 수요일 actionable=True
+225 694 50 40	role=button label=11월 19일 목요일 actionable=True
+276 694 50 40	role=button label=11월 20일 금요일 actionable=True
+326 694 50 40	role=button label=11월 21일 토요일 actionable=True
+24 742 50 40	role=button label=11월 22일 일요일 actionable=True
+74 742 50 40	role=button label=11월 23일 월요일 actionable=True
+125 742 50 40	role=button label=11월 24일 화요일 actionable=True
+175 742 50 40	role=button label=11월 25일 수요일 actionable=True
+225 742 50 40	role=button label=11월 26일 목요일 actionable=True
+276 742 50 40	role=button label=11월 27일 금요일 actionable=True
+326 742 50 40	role=button label=11월 28일 토요일 actionable=True
+24 790 50 40	role=button label=11월 29일 일요일 actionable=True
+74 790 50 40	role=button label=11월 30일 월요일 actionable=True selected=True
+280 886 98 34	role=button label=시간 value=오전 10:41 actionable=True
+24 936 354 44	role=button label=오늘 actionable=True
+142 462 118 25	role=staticText label=지난 날짜로 기록 heading=True
+24 453 44 44	id=hl.sheet.close role=button label=닫기 actionable=True
+119 530 184 22	text=11월 30일 월요일, 오전 10:41 lines=1
+156 462 91 25	text=오늘 어때요? lines=1
+32 529 92 25	text=2026년 11월 lines=1
+46 607 8 23	text=1 lines=1
+94 607 12 23	text=2 lines=1
+144 607 12 23	text=3 lines=1
+194 607 12 23	text=4 lines=1
+245 607 11 23	text=5 lines=1
+295 607 12 23	text=6 lines=1
+346 607 11 23	text=7 lines=1
+44 655 12 23	text=8 lines=1
+94 655 12 23	text=9 lines=1
+140 655 19 23	text=10 lines=1
+193 655 15 23	text=11 lines=1
+241 655 19 23	text=12 lines=1
+292 655 19 23	text=13 lines=1
+342 655 20 23	text=14 lines=1
+40 703 19 23	text=15 lines=1
+90 703 19 23	text=16 lines=1
+141 703 18 23	text=17 lines=1
+191 703 19 23	text=18 lines=1
+241 703 19 23	text=19 lines=1
+289 703 23 23	text=20 lines=1
+342 703 19 23	text=21 lines=1
+38 751 23 23	text=22 lines=1
+88 751 23 23	text=23 lines=1
+138 751 23 23	text=24 lines=1
+189 751 23 23	text=25 lines=1
+239 751 23 23	text=26 lines=1
+290 751 22 23	text=27 lines=1
+340 751 23 23	text=28 lines=1
+38 799 23 23	text=29 lines=1
+88 799 24 23	text=30 lines=1
+24 891 32 25	text=시간 lines=1
+292 891 74 25	text=오전 10:41 lines=1
+197 947 28 22	text=오늘 lines=1
+142 462 118 25	text=지난 날짜로 기록 lines=1

@@ -1,34 +1,26 @@
 # englishDark
-32 136 338 44	id=settings.security.changePasswordRow role=button actionable=True
-32 136 338 44	role=staticText label=Change password
-32 196 338 44	id=settings.security.passkeysRow role=button actionable=True
-32 196 338 44	role=staticText label=Passkeys
-32 256 338 44	id=settings.security.twoFactorManageRow role=button actionable=True
-32 256 338 44	role=staticText label=Two-factor authentication, 7 recovery codes remaining, On
-32 316 338 44	id=settings.security.sessionsRow role=button actionable=True
-32 316 338 44	role=staticText label=Active sessions
-168 74 67 20	role=staticText label=Security heading=True
+32 136 338 44	id=settings.security.changePasswordRow role=button label=Change password actionable=True
+32 196 338 44	id=settings.security.passkeysRow role=button label=Passkeys actionable=True
+32 256 338 44	id=settings.security.twoFactorManageRow role=button label=Two-factor authentication, 7 recovery codes remaining, On actionable=True
+32 316 338 44	id=settings.security.sessionsRow role=button label=Active sessions actionable=True
+167 74 67 20	role=staticText label=Security heading=True
 16 62 44 44	id=BackButton role=button label=Back actionable=True
 32 149 127 18	text=Change password lines=1
-32 149 0 0	text=Change password
+32 149 127 18	text=Change password lines=1
 32 209 66 18	text=Passkeys lines=1
-32 209 0 0	text=Passkeys
+32 209 66 18	text=Passkeys lines=1
 32 261 182 18	text=Two-factor authentication lines=1
 32 281 157 14	text=7 recovery codes remaining lines=1
 326 269 21 18	text=On lines=1
 32 329 110 18	text=Active sessions lines=1
-32 329 0 0	text=Active sessions
-168 74 67 20	text=Security lines=1
+32 329 110 18	text=Active sessions lines=1
+167 74 67 20	text=Security lines=1
 # germanLargestFont
-32 136 338 44	id=settings.security.changePasswordRow role=button actionable=True
-32 136 338 44	role=staticText label=Passwort ändern
-32 196 338 44	id=settings.security.passkeysRow role=button actionable=True
-32 196 338 44	role=staticText label=Passkeys
-32 256 338 199	id=settings.security.twoFactorManageRow role=button actionable=True
-32 256 338 199	role=staticText label=Zwei-Faktor-Authentifizierung, Noch 7 Wiederherstellungscodes übrig, An
-32 471 338 44	id=settings.security.sessionsRow role=button actionable=True
-32 471 338 44	role=staticText label=Aktive Sitzungen
-161 74 81 20	role=staticText label=Sicherheit heading=True
+32 136 338 44	id=settings.security.changePasswordRow role=button label=Passwort ändern actionable=True
+32 196 338 44	id=settings.security.passkeysRow role=button label=Passkeys actionable=True
+32 256 338 199	id=settings.security.twoFactorManageRow role=button label=Zwei-Faktor-Authentifizierung, Noch 7 Wiederherstellungscodes übrig, An actionable=True
+32 471 338 44	id=settings.security.sessionsRow role=button label=Aktive Sitzungen actionable=True
+160 74 81 20	role=staticText label=Sicherheit heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 32 142 201 32	text=Passwort ändern lines=1
 32 202 111 32	text=Passkeys lines=1
@@ -36,46 +28,38 @@
 32 326 307 93	text=Noch 7 Wiederherstellungscodes übrig lines=3
 32 423 34 32	text=An lines=1
 32 477 203 32	text=Aktive Sitzungen lines=1
-161 74 81 20	text=Sicherheit lines=1
+160 74 81 20	text=Sicherheit lines=1
 # germanLight
-32 136 338 44	id=settings.security.changePasswordRow role=button actionable=True
-32 136 338 44	role=staticText label=Passwort ändern
-32 196 338 44	id=settings.security.passkeysRow role=button actionable=True
-32 196 338 44	role=staticText label=Passkeys
-32 256 338 44	id=settings.security.twoFactorManageRow role=button actionable=True
-32 256 338 44	role=staticText label=Zwei-Faktor-Authentifizierung, Noch 7 Wiederherstellungscodes übrig, An
-32 316 338 44	id=settings.security.sessionsRow role=button actionable=True
-32 316 338 44	role=staticText label=Aktive Sitzungen
-161 74 81 20	role=staticText label=Sicherheit heading=True
+32 136 338 44	id=settings.security.changePasswordRow role=button label=Passwort ändern actionable=True
+32 196 338 44	id=settings.security.passkeysRow role=button label=Passkeys actionable=True
+32 256 338 44	id=settings.security.twoFactorManageRow role=button label=Zwei-Faktor-Authentifizierung, Noch 7 Wiederherstellungscodes übrig, An actionable=True
+32 316 338 44	id=settings.security.sessionsRow role=button label=Aktive Sitzungen actionable=True
+160 74 81 20	role=staticText label=Sicherheit heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 32 149 119 18	text=Passwort ändern lines=1
-32 149 0 0	text=Passwort ändern
+32 149 119 18	text=Passwort ändern lines=1
 32 209 66 18	text=Passkeys lines=1
-32 209 0 0	text=Passkeys
+32 209 66 18	text=Passkeys lines=1
 32 261 212 18	text=Zwei-Faktor-Authentifizierung lines=1
 32 281 219 14	text=Noch 7 Wiederherstellungscodes übrig lines=1
 327 269 20 18	text=An lines=1
 32 329 119 18	text=Aktive Sitzungen lines=1
-32 329 0 0	text=Aktive Sitzungen
-161 74 81 20	text=Sicherheit lines=1
+32 329 119 18	text=Aktive Sitzungen lines=1
+160 74 81 20	text=Sicherheit lines=1
 # koreanLight
-32 136 338 44	id=settings.security.changePasswordRow role=button actionable=True
-32 136 338 44	role=staticText label=비밀번호 변경
-32 196 338 44	id=settings.security.passkeysRow role=button actionable=True
-32 196 338 44	role=staticText label=패스키
-32 256 338 44	id=settings.security.twoFactorManageRow role=button actionable=True
-32 256 338 44	role=staticText label=2단계 인증, 남은 복구 코드 7개, 켜짐
-32 316 338 44	id=settings.security.sessionsRow role=button actionable=True
-32 316 338 44	role=staticText label=활성 세션
-185 72 32 25	role=staticText label=보안 heading=True
+32 136 338 44	id=settings.security.changePasswordRow role=button label=비밀번호 변경 actionable=True
+32 196 338 44	id=settings.security.passkeysRow role=button label=패스키 actionable=True
+32 256 338 44	id=settings.security.twoFactorManageRow role=button label=2단계 인증, 남은 복구 코드 7개, 켜짐 actionable=True
+32 316 338 44	id=settings.security.sessionsRow role=button label=활성 세션 actionable=True
+185 71 32 25	role=staticText label=보안 heading=True
 16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
 32 147 87 22	text=비밀번호 변경 lines=1
-32 147 0 0	text=비밀번호 변경
+32 147 87 22	text=비밀번호 변경 lines=1
 32 207 42 22	text=패스키 lines=1
-32 207 0 0	text=패스키
+32 207 42 22	text=패스키 lines=1
 32 257 68 22	text=2단계 인증 lines=1
 32 281 96 18	text=남은 복구 코드 7개 lines=1
 319 267 28 22	text=켜짐 lines=1
 32 327 59 22	text=활성 세션 lines=1
-32 327 0 0	text=활성 세션
-185 72 32 25	text=보안 lines=1
+32 327 59 22	text=활성 세션 lines=1
+185 71 32 25	text=보안 lines=1

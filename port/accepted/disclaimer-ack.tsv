@@ -26,9 +26,9 @@
 70 865 95 18	text=View sources lines=1
 16 932 370 14	text=In an emergency, call your local emergency number. lines=1
 159 792 116 24	text=I understand lines=1
-127 792 0 0	text=I understand
-127 792 0 0	text=I understand
-127 792 0 0	text=I understand
+127 792 116 24	text=I understand lines=1
+127 792 116 24	text=I understand lines=1
+127 792 116 24	text=I understand lines=1
 138 74 127 20	text=Before you start lines=1
 # germanLargestFont
 81 148 289 72	role=staticText label=Kurz erklärt, was HealthLog ist
@@ -44,7 +44,7 @@
 32 2088 338 70	id=disclaimer.ack.sourcesLink role=button label=Quellen ansehen actionable=True
 16 2193 370 29	role=staticText label=Im Notfall wähle den lokalen Notruf.
 16 776 370 56	id=disclaimer.ack.confirm role=button label=Verstanden actionable=True
-133 74 137 20	role=staticText label=Bevor du loslegst heading=True
+132 74 137 20	role=staticText label=Bevor du loslegst heading=True
 81 148 289 72	text=Kurz erklärt, was HealthLog ist lines=2
 32 228 338 374	text=HealthLog ist ein privates Tracking-Werkzeug, keine klinische Bewertung oder Diagnose. Wenn du dir Sorgen machst, sprich mit deiner Ärztin oder deinem Arzt, nicht mit dieser App. Bitte lies dies einmal; du findest es jederzeit wieder unter Einstellungen > Über. lines=10
 16 638 370 72	text=Kein medizinisches Hilfsmittel lines=2
@@ -58,12 +58,12 @@
 32 2125 200 32	text=Quellen ansehen lines=1
 16 2193 370 29	text=Im Notfall wähle den lokalen Notruf. lines=1
 137 784 176 41	text=Verstanden lines=1
-89 784 0 0	text=Verstanden
-89 784 0 0	text=Verstanden
+89 784 176 41	text=Verstanden lines=1
+89 784 176 41	text=Verstanden
 89 784 0 0	text=a a
 89 784 0 0	text=aa
-89 784 0 0	text=Verstanden
-133 74 137 20	text=Bevor du loslegst lines=1
+89 784 176 41	text=Verstanden lines=1
+132 74 137 20	text=Bevor du loslegst lines=1
 # germanLight
 66 150 242 20	role=staticText label=Kurz erklärt, was HealthLog ist
 32 180 338 152	role=staticText label=HealthLog ist ein privates Tracking-Werkzeug, keine klinische Bewertung oder Diagnose. Wenn du dir Sorgen machst, sprich mit deiner Ärztin oder deinem Arzt, nicht mit dieser App. Bitte lies dies einmal; du findest es jederzeit wieder unter Einstellungen > Über.
@@ -78,7 +78,7 @@
 32 960 338 44	id=disclaimer.ack.sourcesLink role=button label=Quellen ansehen actionable=True
 16 1040 370 14	role=staticText label=Im Notfall wähle den lokalen Notruf.
 16 776 370 56	id=disclaimer.ack.confirm role=button label=Verstanden actionable=True
-133 74 137 20	role=staticText label=Bevor du loslegst heading=True
+132 74 137 20	role=staticText label=Bevor du loslegst heading=True
 66 150 242 20	text=Kurz erklärt, was HealthLog ist lines=1
 32 180 338 152	text=HealthLog ist ein privates Tracking-Werkzeug, keine klinische Bewertung oder Diagnose. Wenn du dir Sorgen machst, sprich mit deiner Ärztin oder deinem Arzt, nicht mit dieser App. Bitte lies dies einmal; du findest es jederzeit wieder unter Einstellungen > Über. lines=7
 16 368 235 20	text=Kein medizinisches Hilfsmittel lines=1
@@ -92,10 +92,10 @@
 70 973 118 18	text=Quellen ansehen lines=1
 16 1040 370 14	text=Im Notfall wähle den lokalen Notruf. lines=1
 164 792 106 24	text=Verstanden lines=1
-132 792 0 0	text=Verstanden
-132 792 0 0	text=Verstanden
-132 792 0 0	text=Verstanden
-133 74 137 20	text=Bevor du loslegst lines=1
+132 792 106 24	text=Verstanden lines=1
+132 792 106 24	text=Verstanden lines=1
+132 792 106 24	text=Verstanden lines=1
+132 74 137 20	text=Bevor du loslegst lines=1
 # koreanLight
 66 148 219 25	role=staticText label=HealthLog에 대한 간단한 안내
 32 181 338 91	role=staticText label=HealthLog는 개인 기록 도구이며 임상 평가나 진단이 아니에요. 걱정되는 점이 있으면 이 앱이 아니라 의사와 상담하세요. 한 번 읽어 주세요. 설정 > 정보에서 언제든 다시 볼 수 있어요.
@@ -110,7 +110,7 @@
 32 805 338 44	id=disclaimer.ack.sourcesLink role=button label=출처 보기 actionable=True
 16 885 370 18	role=staticText label=응급 상황에서는 지역 응급 번호로 전화하세요.
 16 776 370 56	id=disclaimer.ack.confirm role=button label=확인 actionable=True
-152 72 98 25	role=staticText label=시작하기 전에 heading=True
+152 71 98 25	role=staticText label=시작하기 전에 heading=True
 66 148 219 25	text=HealthLog에 대한 간단한 안내 lines=1
 32 181 338 91	text=HealthLog는 개인 기록 도구이며 임상 평가나 진단이 아니에요. 걱정되는 점이 있으면 이 앱이 아니라 의사와 상담하세요. 한 번 읽어 주세요. 설정 > 정보에서 언제든 다시 볼 수 있어요. lines=4
 16 308 96 25	text=의료기기 아님 lines=1
@@ -124,7 +124,7 @@
 70 816 59 22	text=출처 보기 lines=1
 16 885 370 18	text=응급 상황에서는 지역 응급 번호로 전화하세요. lines=1
 198 789 37 30	text=확인 lines=1
-167 789 0 0	text=확인
-167 789 0 0	text=확인
-167 789 0 0	text=확인
-152 72 98 25	text=시작하기 전에 lines=1
+167 789 37 30	text=확인 lines=1
+167 789 37 30	text=확인 lines=1
+167 789 37 30	text=확인 lines=1
+152 71 98 25	text=시작하기 전에 lines=1

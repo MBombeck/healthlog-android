@@ -1,0 +1,164 @@
+# englishDark
+16 12 370 614	id=setup.card role=other
+32 28 244 18	role=staticText label=Finish setting up heading=True
+300 30 70 15	id=setup.card.progress role=staticText label=2 of 8 done
+32 66 338 44	id=setup.card.task.resume role=button label=Continue setting up, Continue actionable=True
+32 126 338 44	id=setup.card.task.medication role=button label=Add your first medication, Done actionable=True
+32 186 338 54	id=setup.card.task.second-factor role=button label=By Dec 1, 2026 actionable=True
+32 257 338 44	id=setup.card.task.about-you role=button label=Not set up actionable=True
+32 317 338 44	id=setup.card.task.reading role=button label=Not set up actionable=True
+32 377 338 44	id=setup.card.task.source role=button label=Not set up actionable=True
+32 437 338 54	id=setup.card.task.second-channel role=button label=Not set up actionable=True
+32 507 338 44	id=setup.card.task.coach role=button label=Coach, Off actionable=True
+79 563 245 15	id=setup.card.hideFailure role=staticText label=The card could not be hidden. Try again.
+16 582 181 44	id=setup.card.toggleDone role=button label=Hide the done ones value=Expanded actionable=True
+205 582 181 44	id=setup.card.hide role=button label=Hide this card actionable=True
+32 28 244 18	text=Finish setting up lines=1
+300 30 70 15	text=2 of 8 done lines=1
+70 79 138 18	text=Continue setting up lines=1
+281 79 66 18	text=Continue lines=1
+70 139 178 18	text=Add your first medication lines=1
+309 139 38 18	text=Done lines=1
+70 186 141 38	text=Add a second factor lines=2
+70 226 130 14	text=Required on this server lines=1
+261 206 86 14	text=By Dec 1, 2026 lines=1
+70 262 108 18	text=Medical history lines=1
+70 282 139 14	text=Height, date of birth, sex lines=1
+287 272 60 14	text=Not set up lines=1
+70 320 185 38	text=Log your first measurement lines=2
+287 331 60 14	text=Not set up lines=1
+70 390 159 18	text=Connect a data source lines=1
+287 391 60 14	text=Not set up lines=1
+70 437 185 38	text=A second way for reminders lines=2
+70 477 93 14	text=Telegram or ntfy lines=1
+287 457 60 14	text=Not set up lines=1
+70 520 46 18	text=Coach lines=1
+324 520 23 18	text=Off lines=1
+79 563 245 15	text=The card could not be hidden. Try again. lines=1
+28 595 138 18	text=Hide the done ones lines=1
+246 595 98 18	text=Hide this card lines=1
+16 582 138 18	text=Hide the done ones lines=1
+16 582 98 18	text=Hide this card lines=1
+# germanLargestFont
+16 -304 370 1484	id=setup.card role=other
+32 -288 296 32	role=staticText label=Einrichtung abschließen heading=True
+32 -247 168 30	id=setup.card.progress role=staticText label=2 von 8 erledigt
+32 -197 338 101	id=setup.card.task.resume role=button label=Einrichtung fortsetzen, Fortsetzen actionable=True
+32 -81 338 143	id=setup.card.task.medication role=button label=Erstes Medikament anlegen, Erledigt actionable=True
+32 78 338 170	id=setup.card.task.second-factor role=button label=Bis 1. Dez. 2026 actionable=True
+32 264 338 161	id=setup.card.task.about-you role=button label=Nicht eingerichtet actionable=True
+32 441 338 138	id=setup.card.task.reading role=button label=Nicht eingerichtet actionable=True
+32 595 338 95	id=setup.card.task.source role=button label=Nicht eingerichtet actionable=True
+32 705 338 168	id=setup.card.task.second-channel role=button label=Nicht eingerichtet actionable=True
+32 890 338 108	id=setup.card.task.coach role=button label=Coach, Aus actionable=True
+16 1009 370 99	id=setup.card.hideFailure role=staticText label=Die Karte ließ sich nicht ausblenden. Versuch es noch einmal.
+16 1112 181 68	id=setup.card.toggleDone role=button label=Erledigte ausblenden value=Ausgeklappt actionable=True
+205 1112 181 68	id=setup.card.hide role=button label=Karte ausblenden actionable=True
+32 -288 296 32	text=Einrichtung abschließen lines=1
+32 -247 168 30	text=2 von 8 erledigt lines=1
+32 -165 264 32	text=Einrichtung fortsetzen lines=1
+32 -129 131 32	text=Fortsetzen lines=1
+32 -43 307 68	text=Erstes Medikament anlegen lines=2
+32 30 95 32	text=Erledigt lines=1
+32 116 307 68	text=Zweiten Faktor hinzufügen lines=2
+32 186 261 29	text=Auf diesem Server Pflicht lines=1
+63 219 169 29	text=Bis 1. Dez. 2026 lines=1
+32 297 128 32	text=Anamnese lines=1
+32 331 307 61	text=Größe, Geburtsdatum, Geschlecht lines=2
+32 396 190 29	text=Nicht eingerichtet lines=1
+32 478 307 68	text=Ersten Messwert erfassen lines=2
+32 550 190 29	text=Nicht eingerichtet lines=1
+32 624 269 32	text=Datenquelle verbinden lines=1
+32 661 190 29	text=Nicht eingerichtet lines=1
+32 742 307 68	text=Zweiter Weg für Erinnerungen lines=2
+32 812 194 29	text=Telegram oder ntfy lines=1
+32 845 190 29	text=Nicht eingerichtet lines=1
+32 929 79 32	text=Coach lines=1
+32 965 48 32	text=Aus lines=1
+16 1009 370 99	text=Die Karte ließ sich nicht ausblenden. Versuch es noch einmal. lines=3
+16 1112 149 68	text=Erledigte ausblenden lines=2
+205 1112 181 68	text=Karte ausblenden lines=2
+45 1118 258 32	text=Erledigte ausblenden lines=1
+93 1162 216 32	text=Karte ausblenden lines=1
+# germanLight
+16 12 370 655	id=setup.card role=other
+32 28 219 18	role=staticText label=Einrichtung abschließen heading=True
+275 30 95 15	id=setup.card.progress role=staticText label=2 von 8 erledigt
+32 66 338 44	id=setup.card.task.resume role=button label=Einrichtung fortsetzen, Fortsetzen actionable=True
+32 126 338 44	id=setup.card.task.medication role=button label=Erstes Medikament anlegen, Erledigt actionable=True
+32 186 338 70	id=setup.card.task.second-factor role=button label=Bis 1. Dez. 2026 actionable=True
+32 273 338 50	id=setup.card.task.about-you role=button label=Nicht eingerichtet actionable=True
+32 339 338 44	id=setup.card.task.reading role=button label=Nicht eingerichtet actionable=True
+32 399 338 44	id=setup.card.task.source role=button label=Nicht eingerichtet actionable=True
+32 459 338 54	id=setup.card.task.second-channel role=button label=Nicht eingerichtet actionable=True
+32 529 338 44	id=setup.card.task.coach role=button label=Coach, Aus actionable=True
+16 585 370 33	id=setup.card.hideFailure role=staticText label=Die Karte ließ sich nicht ausblenden. Versuch es noch einmal.
+16 623 181 44	id=setup.card.toggleDone role=button label=Erledigte ausblenden value=Ausgeklappt actionable=True
+205 623 181 44	id=setup.card.hide role=button label=Karte ausblenden actionable=True
+32 28 219 18	text=Einrichtung abschließen lines=1
+275 30 95 15	text=2 von 8 erledigt lines=1
+70 79 156 18	text=Einrichtung fortsetzen lines=1
+270 79 77 18	text=Fortsetzen lines=1
+70 129 190 38	text=Erstes Medikament anlegen lines=2
+292 139 55 18	text=Erledigt lines=1
+70 186 135 38	text=Zweiten Faktor hinzufügen lines=2
+70 226 135 30	text=Auf diesem Server Pflicht lines=2
+255 214 92 14	text=Bis 1. Dez. 2026 lines=1
+70 273 75 18	text=Anamnese lines=1
+70 293 142 30	text=Größe, Geburtsdatum, Geschlecht lines=2
+244 291 103 14	text=Nicht eingerichtet lines=1
+70 342 142 38	text=Ersten Messwert erfassen lines=2
+244 354 103 14	text=Nicht eingerichtet lines=1
+70 402 142 38	text=Datenquelle verbinden lines=2
+244 414 103 14	text=Nicht eingerichtet lines=1
+70 459 142 38	text=Zweiter Weg für Erinnerungen lines=2
+70 499 107 14	text=Telegram oder ntfy lines=1
+244 479 103 14	text=Nicht eingerichtet lines=1
+70 542 46 18	text=Coach lines=1
+318 542 29 18	text=Aus lines=1
+16 585 370 33	text=Die Karte ließ sich nicht ausblenden. Versuch es noch einmal. lines=2
+22 636 151 18	text=Erledigte ausblenden lines=1
+232 636 126 18	text=Karte ausblenden lines=1
+110 636 151 18	text=Erledigte ausblenden lines=1
+138 680 126 18	text=Karte ausblenden lines=1
+# koreanLight
+16 12 370 619	id=setup.card role=other
+32 28 226 22	role=staticText label=설정 마치기 heading=True
+282 30 88 19	id=setup.card.progress role=staticText label=8개 중 2개 완료
+32 70 338 44	id=setup.card.task.resume role=button label=설정 계속하기, 계속 actionable=True
+32 130 338 44	id=setup.card.task.medication role=button label=첫 약 추가, 완료 actionable=True
+32 190 338 62	id=setup.card.task.second-factor role=button label=2026년 12월 1일까지 actionable=True
+32 268 338 44	id=setup.card.task.about-you role=button label=설정 안 됨 actionable=True
+32 328 338 44	id=setup.card.task.reading role=button label=설정 안 됨 actionable=True
+32 388 338 44	id=setup.card.task.source role=button label=설정 안 됨 actionable=True
+32 448 338 44	id=setup.card.task.second-channel role=button label=설정 안 됨 actionable=True
+32 508 338 44	id=setup.card.task.coach role=button label=코치, 끔 actionable=True
+73 564 257 19	id=setup.card.hideFailure role=staticText label=카드를 숨기지 못했습니다. 다시 시도해 주세요.
+16 587 181 44	id=setup.card.toggleDone role=button label=완료된 항목 숨기기 value=펼침 actionable=True
+205 587 181 44	id=setup.card.hide role=button label=이 카드 숨기기 actionable=True
+32 28 226 22	text=설정 마치기 lines=1
+282 30 88 19	text=8개 중 2개 완료 lines=1
+70 81 87 22	text=설정 계속하기 lines=1
+319 81 28 22	text=계속 lines=1
+70 141 63 22	text=첫 약 추가 lines=1
+319 141 28 22	text=완료 lines=1
+70 190 123 42	text=2단계 인증 수단 추가 lines=2
+70 234 85 18	text=이 서버에서 필수 lines=1
+242 204 105 34	text=2026년 12월 1일까지 lines=2
+70 269 28 22	text=병력 lines=1
+70 293 92 18	text=키, 생년월일, 성별 lines=1
+295 281 52 18	text=설정 안 됨 lines=1
+70 339 77 22	text=첫 측정 기록 lines=1
+295 341 52 18	text=설정 안 됨 lines=1
+70 399 105 22	text=데이터 소스 연결 lines=1
+295 401 52 18	text=설정 안 됨 lines=1
+70 449 154 22	text=알림을 받을 두 번째 방법 lines=1
+70 473 104 18	text=Telegram 또는 ntfy lines=1
+295 461 52 18	text=설정 안 됨 lines=1
+70 519 28 22	text=코치 lines=1
+333 519 14 22	text=끔 lines=1
+73 564 257 19	text=카드를 숨기지 못했습니다. 다시 시도해 주세요. lines=1
+38 598 118 22	text=완료된 항목 숨기기 lines=1
+250 598 91 22	text=이 카드 숨기기 lines=1
+16 587 118 22	text=완료된 항목 숨기기 lines=1
+16 587 91 22	text=이 카드 숨기기 lines=1

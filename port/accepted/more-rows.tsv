@@ -7,10 +7,12 @@
 32 436 338 44	id=settings.hub.apiTokens role=button label=API tokens, See and revoke API access actionable=True
 32 496 338 44	id=settings.hub.sources role=button label=Source priority, Which source wins per metric actionable=True
 32 556 338 44	id=settings.hub.ai role=button label=Assistant, Coach, trend hints, AI provider actionable=True
-32 616 338 44	id=settings.hub.export role=button label=Export, Full backup, CSV per area actionable=True
-32 676 338 44	id=settings.hub.healthScore role=button label=Health score, Which pillars count actionable=True
-32 736 338 44	id=settings.hub.modules role=button label=Modules, Which features are on actionable=True
-32 796 338 44	id=settings.hub.about role=button label=About this app, Version, privacy policy, docs actionable=True
+32 616 338 44	id=settings.hub.serverSync role=button label=Server & sync, Connection, region, server version actionable=True
+32 676 338 44	id=settings.hub.export role=button label=Export, Full backup, CSV per area actionable=True
+32 736 338 44	id=settings.hub.healthScore role=button label=Health score, Which pillars count actionable=True
+32 796 338 44	id=settings.hub.modules role=button label=Modules, Which features are on actionable=True
+32 856 338 44	id=settings.hub.advanced role=button label=Privacy & security, Biometric app lock actionable=True
+32 916 338 44	id=settings.hub.about role=button label=About this app, Version, privacy policy, docs actionable=True
 168 74 65 20	role=staticText label=Settings heading=True
 16 62 44 44	id=BackButton role=button label=Back actionable=True
 70 141 59 18	text=Account lines=1
@@ -29,12 +31,16 @@
 70 521 168 14	text=Which source wins per metric lines=1
 70 561 65 18	text=Assistant lines=1
 70 581 172 14	text=Coach, trend hints, AI provider lines=1
-70 621 46 18	text=Export lines=1
-70 641 147 14	text=Full backup, CSV per area lines=1
-70 681 89 18	text=Health score lines=1
-70 701 108 14	text=Which pillars count lines=1
-70 741 61 18	text=Modules lines=1
-70 761 125 14	text=Which features are on lines=1
-70 801 102 18	text=About this app lines=1
-70 821 162 14	text=Version, privacy policy, docs lines=1
+70 621 98 18	text=Server & sync lines=1
+70 641 195 14	text=Connection, region, server version lines=1
+70 681 46 18	text=Export lines=1
+70 701 147 14	text=Full backup, CSV per area lines=1
+70 741 89 18	text=Health score lines=1
+70 761 108 14	text=Which pillars count lines=1
+70 801 61 18	text=Modules lines=1
+70 821 125 14	text=Which features are on lines=1
+70 861 127 18	text=Privacy & security lines=1
+70 881 105 14	text=Biometric app lock lines=1
+70 921 102 18	text=About this app lines=1
+70 941 162 14	text=Version, privacy policy, docs lines=1
 168 74 65 20	text=Settings lines=1

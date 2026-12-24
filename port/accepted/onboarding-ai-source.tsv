@@ -1,0 +1,82 @@
+# englishDark
+20 141 290 33	role=staticText label=Choose your assistant
+20 182 362 86	role=staticText label=HealthLog can add findings and a coach. Pick how: online from your provider, with a key of your own, or not at all. You can change this anytime in Settings.
+20 288 362 86	id=aiSourceChoice.none role=button label=No assistant, No AI features. Your data stays as numbers and charts. actionable=True selected=True
+20 387 362 106	id=aiSourceChoice.online role=button label=External AI, Richer findings and Coach from your server's AI provider. Needs a server connection. actionable=True
+20 505 362 106	id=aiSourceChoice.byoKey role=button label=Own key, Use your own AI provider key. Requests go straight from this device to your provider. actionable=True
+16 724 370 56	id=onboarding.aiSource.continue role=button label=Continue actionable=True
+16 788 370 44	id=onboarding.aiSource.skip role=button label=Later actionable=True
+20 141 290 33	text=Choose your assistant lines=1
+20 182 362 86	text=HealthLog can add findings and a coach. Pick how: online from your provider, with a key of your own, or not at all. You can change this anytime in Settings. lines=4
+88 300 98 20	text=No assistant lines=1
+88 325 226 38	text=No AI features. Your data stays as numbers and charts. lines=2
+88 399 86 20	text=External AI lines=1
+88 423 226 58	text=Richer findings and Coach from your server's AI provider. Needs a server connection. lines=3
+88 517 69 20	text=Own key lines=1
+88 541 226 58	text=Use your own AI provider key. Requests go straight from this device to your provider. lines=3
+159 740 84 24	text=Continue lines=1
+159 740 84 24	text=Continue lines=1
+159 740 84 24	text=Continue lines=1
+183 801 37 18	text=Later lines=1
+# germanLargestFont
+20 141 362 90	role=staticText label=Wähle deinen Assistenten
+20 239 362 298	role=staticText label=HealthLog kann Einschätzungen und einen Coach ergänzen. Wähle, wie: online von deinem Anbieter, mit einem eigenen Schlüssel oder gar nicht. Du kannst das jederzeit in den Einstellungen ändern.
+20 557 362 219	id=aiSourceChoice.none role=button label=Kein Assistent, Keine KI-Funktionen. Deine Daten bleiben Zahlen und Diagramme. actionable=True selected=True
+20 788 362 255	id=aiSourceChoice.online role=button label=Externe KI, Ausführlichere Befunde und Coach über die KI, die dein Server nutzt. Braucht eine Verbindung zum Server. actionable=True
+20 1055 362 291	id=aiSourceChoice.byoKey role=button label=Eigener Schlüssel, Nutze den API-Schlüssel deines eigenen KI-Anbieters. Anfragen gehen direkt von diesem Gerät an deinen Anbieter. actionable=True
+16 724 370 56	id=onboarding.aiSource.continue role=button label=Weiter actionable=True
+16 788 370 44	id=onboarding.aiSource.skip role=button label=Später actionable=True
+20 141 362 90	text=Wähle deinen Assistenten lines=2
+20 239 362 298	text=HealthLog kann Einschätzungen und einen Coach ergänzen. Wähle, wie: online von deinem Anbieter, mit einem eigenen Schlüssel oder gar nicht. Du kannst das jederzeit in den Einstellungen ändern. lines=8
+32 621 187 35	text=Kein Assistent lines=1
+32 660 338 104	text=Keine KI-Funktionen. Deine Daten bleiben Zahlen und Diagramme. lines=3
+32 852 136 35	text=Externe KI lines=1
+32 891 338 140	text=Ausführlichere Befunde und Coach über die KI, die dein Server nutzt. Braucht eine Verbindung zum Server. lines=4
+32 1119 233 35	text=Eigener Schlüssel lines=1
+32 1158 338 176	text=Nutze den API-Schlüssel deines eigenen KI-Anbieters. Anfragen gehen direkt von diesem Gerät an deinen Anbieter. lines=5
+151 732 100 41	text=Weiter lines=1
+151 732 100 41	text=Weiter
+151 732 0 0	text=a a
+151 732 0 0	text=aa
+151 732 100 41	text=Weiter lines=1
+160 794 81 32	text=Später lines=1
+# germanLight
+20 141 337 33	role=staticText label=Wähle deinen Assistenten
+20 182 362 108	role=staticText label=HealthLog kann Einschätzungen und einen Coach ergänzen. Wähle, wie: online von deinem Anbieter, mit einem eigenen Schlüssel oder gar nicht. Du kannst das jederzeit in den Einstellungen ändern.
+20 310 362 106	id=aiSourceChoice.none role=button label=Kein Assistent, Keine KI-Funktionen. Deine Daten bleiben Zahlen und Diagramme. actionable=True selected=True
+20 429 362 126	id=aiSourceChoice.online role=button label=Externe KI, Ausführlichere Befunde und Coach über die KI, die dein Server nutzt. Braucht eine Verbindung zum Server. actionable=True
+20 567 362 126	id=aiSourceChoice.byoKey role=button label=Eigener Schlüssel, Nutze den API-Schlüssel deines eigenen KI-Anbieters. Anfragen gehen direkt von diesem Gerät an deinen Anbieter. actionable=True
+16 724 370 56	id=onboarding.aiSource.continue role=button label=Weiter actionable=True
+16 788 370 44	id=onboarding.aiSource.skip role=button label=Später actionable=True
+20 141 337 33	text=Wähle deinen Assistenten lines=1
+20 182 362 108	text=HealthLog kann Einschätzungen und einen Coach ergänzen. Wähle, wie: online von deinem Anbieter, mit einem eigenen Schlüssel oder gar nicht. Du kannst das jederzeit in den Einstellungen ändern. lines=5
+88 322 113 20	text=Kein Assistent lines=1
+88 347 226 58	text=Keine KI-Funktionen. Deine Daten bleiben Zahlen und Diagramme. lines=3
+88 441 82 20	text=Externe KI lines=1
+88 465 226 78	text=Ausführlichere Befunde und Coach über die KI, die dein Server nutzt. Braucht eine Verbindung zum Server. lines=4
+88 579 141 20	text=Eigener Schlüssel lines=1
+88 603 226 78	text=Nutze den API-Schlüssel deines eigenen KI-Anbieters. Anfragen gehen direkt von diesem Gerät an deinen Anbieter. lines=4
+171 740 60 24	text=Weiter lines=1
+171 740 60 24	text=Weiter lines=1
+171 740 60 24	text=Weiter lines=1
+178 801 47 18	text=Später lines=1
+# koreanLight
+20 141 189 41	role=staticText label=어시스턴트 선택
+20 190 362 91	role=staticText label=HealthLog는 분석 결과와 코치를 제공할 수 있어요. 방식을 선택해 주세요: 제공업체를 통해 온라인으로, 내 키로, 또는 사용하지 않기. 설정에서 언제든지 바꿀 수 있어요.
+20 301 362 95	id=aiSourceChoice.none role=button label=어시스턴트 없음, AI 기능 없음. 데이터는 숫자와 차트로만 표시돼요. actionable=True selected=True
+20 408 362 115	id=aiSourceChoice.online role=button label=외부 AI, 서버의 AI 제공자를 통해 더 자세한 분석과 코치를 이용해요. 서버 연결이 필요해요. actionable=True
+20 535 362 95	id=aiSourceChoice.byoKey role=button label=내 키, 내 AI 제공자 키를 사용해요. 요청은 이 기기에서 제공자로 바로 전송돼요. actionable=True
+16 724 370 56	id=onboarding.aiSource.continue role=button label=계속 actionable=True
+16 788 370 44	id=onboarding.aiSource.skip role=button label=나중에 actionable=True
+20 141 189 41	text=어시스턴트 선택 lines=1
+20 190 362 91	text=HealthLog는 분석 결과와 코치를 제공할 수 있어요. 방식을 선택해 주세요: 제공업체를 통해 온라인으로, 내 키로, 또는 사용하지 않기. 설정에서 언제든지 바꿀 수 있어요. lines=4
+88 313 114 25	text=어시스턴트 없음 lines=1
+88 342 226 42	text=AI 기능 없음. 데이터는 숫자와 차트로만 표시돼요. lines=2
+88 420 52 25	text=외부 AI lines=1
+88 449 226 62	text=서버의 AI 제공자를 통해 더 자세한 분석과 코치를 이용해요. 서버 연결이 필요해요. lines=3
+88 547 36 25	text=내 키 lines=1
+88 576 226 42	text=내 AI 제공자 키를 사용해요. 요청은 이 기기에서 제공자로 바로 전송돼요. lines=2
+182 737 37 30	text=계속 lines=1
+182 737 37 30	text=계속 lines=1
+182 737 37 30	text=계속 lines=1
+180 799 42 22	text=나중에 lines=1

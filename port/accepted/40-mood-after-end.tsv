@@ -1,0 +1,230 @@
+# englishDark
+16 -168 370 44	role=button label=Pick date value=Monday, Nov 30, 10:41 AM actionable=True
+16 -100 65 74	id=mood.face.5 role=button label=Very good value=5 of 5 actionable=True
+93 -100 64 74	id=mood.face.4 role=button label=Good value=4 of 5 actionable=True
+169 -100 64 74	id=mood.face.3 role=button label=Neutral value=3 of 5 actionable=True
+245 -100 64 74	id=mood.face.2 role=button label=Bad value=2 of 5 actionable=True
+322 -100 64 74	id=mood.face.1 role=button label=Very bad value=1 of 5 actionable=True
+32 19 95 15	role=staticText label=Rate factors heading=True
+32 46 338 83	role=slider label=Sleep quality value=not rated actionable=True
+32 145 338 85	role=slider label=Stress value=not rated actionable=True
+32 242 72 15	role=staticText label=Feelings heading=True
+32 265 78 84	role=button label=Feelings: happy actionable=True
+119 265 78 84	role=button label=Feelings: relaxed actionable=True
+205 265 78 84	role=button label=Feelings: tired actionable=True
+32 365 54 17	role=staticText label=Sleep heading=True
+32 390 78 84	role=button label=Sleep: slept well actionable=True
+119 390 78 84	role=button label=Sleep: slept poorly actionable=True
+32 490 69 17	role=staticText label=Custom heading=True
+32 515 78 84	role=button label=Custom: Garten actionable=True
+32 611 338 44	id=mood.annotate.manageTags role=button label=Manage tags actionable=True
+44 679 314 20	id=mood.annotate.note role=textField label=Add a note (optional) actionable=True
+44 748 262 20	id=mood.tags.free.input role=textField label=Add a free-text tag… actionable=True
+314 736 44 44	role=button label=Add tag actionable=True
+343 800 27 14	role=staticText label=0/20
+32 826 338 48	id=mood.annotate.done role=button label=Done actionable=True
+147 90 108 20	role=staticText label=How are you? heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Close actionable=True
+117 -155 189 18	text=Monday, Nov 30, 10:41 AM lines=1
+53 19 74 15	text=Rate factors lines=1
+53 46 266 18	text=Sleep quality lines=1
+323 49 47 13	text=not rated lines=1
+32 116 20 13	text=bad lines=1
+343 116 27 13	text=good lines=1
+50 146 268 18	text=Stress lines=1
+323 148 47 13	text=not rated lines=1
+32 217 20 13	text=bad lines=1
+343 217 27 13	text=good lines=1
+51 242 52 15	text=Feelings lines=1
+54 303 34 14	text=happy lines=1
+137 303 41 14	text=relaxed lines=1
+232 303 25 14	text=tired lines=1
+51 366 35 15	text=Sleep lines=1
+45 428 52 14	text=slept well lines=1
+125 428 65 14	text=slept poorly lines=1
+54 491 47 15	text=Custom lines=1
+53 553 37 14	text=Garten lines=1
+53 624 92 18	text=Manage tags lines=1
+44 679 314 20	lines=1
+44 679 314 20	text=Add a note (optional) lines=1
+44 748 262 20	lines=1
+44 748 262 20	text=Add a free-text tag… lines=1
+32 800 303 14	lines=1
+343 800 27 14	text=0/20 lines=1
+180 840 42 20	text=Done lines=1
+180 840 41 20	text=Done lines=1
+180 840 41 20	text=Done lines=1
+147 90 108 20	text=How are you? lines=1
+# germanLargestFont
+16 -678 370 44	role=button label=Datum wählen value=Montag, 30. Nov., 10:41 actionable=True
+16 -610 370 56	id=mood.face.5 role=button label=Sehr gut value=5 von 5 actionable=True
+16 -546 370 56	id=mood.face.4 role=button label=Gut value=4 von 5 actionable=True
+16 -482 370 56	id=mood.face.3 role=button label=Neutral value=3 von 5 actionable=True
+16 -418 370 56	id=mood.face.2 role=button label=Schlecht value=2 von 5 actionable=True
+16 -354 370 56	id=mood.face.1 role=button label=Sehr schlecht value=1 von 5 actionable=True
+32 -254 249 30	role=staticText label=Faktoren bewerten heading=True
+32 -212 338 111	role=slider label=Schlafqualität value=nicht bewertet actionable=True
+32 -86 338 111	role=slider label=Stress value=nicht bewertet actionable=True
+32 37 123 30	role=staticText label=Gefühle heading=True
+32 75 100 84	role=button label=Gefühle: glücklich actionable=True
+140 75 112 84	role=button label=Gefühle: entspannt actionable=True
+260 75 67 84	role=button label=Gefühle: müde actionable=True
+32 175 105 33	role=staticText label=Schlaf heading=True
+32 216 161 84	role=button label=Schlaf: gut geschlafen actionable=True
+32 308 215 84	role=button label=Schlaf: schlecht geschlafen actionable=True
+32 408 115 33	role=staticText label=Eigene heading=True
+32 449 79 84	role=button label=Eigene: Garten actionable=True
+32 545 338 44	id=mood.annotate.manageTags role=button label=Tags verwalten actionable=True
+44 613 314 72	id=mood.annotate.note role=textField label=Notiz hinzufügen (optional) actionable=True
+44 726 262 35	id=mood.tags.free.input role=textField label=Freien Tag hinzufügen … actionable=True
+314 721 44 44	role=button label=Tag hinzufügen actionable=True
+320 785 50 29	role=staticText label=0/20
+32 826 338 48	id=mood.annotate.done role=button label=Fertig actionable=True
+141 90 119 20	role=staticText label=Wie geht's dir? heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Schließen actionable=True
+79 -672 280 32	text=Montag, 30. Nov., 10:41 lines=1
+68 -254 213 30	text=Faktoren bewerten lines=1
+53 -212 177 32	text=Schlafqualität lines=1
+234 -209 136 26	text=nicht bewertet lines=1
+32 -128 81 26	text=schlecht lines=1
+338 -128 32 26	text=gut lines=1
+50 -86 179 32	text=Stress lines=1
+234 -83 136 26	text=nicht bewertet lines=1
+32 -1 81 26	text=schlecht lines=1
+338 -1 32 26	text=gut lines=1
+66 37 89 30	text=Gefühle lines=1
+36 113 91 28	text=glücklich lines=1
+145 113 102 28	text=entspannt lines=1
+264 113 59 28	text=müde lines=1
+65 177 72 30	text=Schlaf lines=1
+37 254 152 28	text=gut geschlafen lines=1
+37 346 204 28	text=schlecht geschlafen lines=1
+70 410 77 30	text=Eigene lines=1
+37 487 70 28	text=Garten lines=1
+68 551 185 32	text=Tags verwalten lines=1
+44 613 314 72	lines=1
+44 613 314 72	text=Notiz hinzufügen (optional) lines=2
+44 726 262 35	lines=1
+44 726 262 35	text=Freien Tag hinzufügen … lines=1
+32 785 280 29	lines=1
+320 785 50 29	text=0/20 lines=1
+162 833 77 35	text=Fertig lines=1
+162 833 77 35	text=Fertig
+162 833 0 0	text=a a
+162 833 0 0	text=aa
+162 833 77 35	text=Fertig lines=1
+141 90 119 20	text=Wie geht's dir? lines=1
+# germanLight
+16 -168 370 44	role=button label=Datum wählen value=Montag, 30. Nov., 10:41 actionable=True
+16 -100 65 74	id=mood.face.5 role=button label=Sehr gut value=5 von 5 actionable=True
+93 -100 64 74	id=mood.face.4 role=button label=Gut value=4 von 5 actionable=True
+169 -100 64 74	id=mood.face.3 role=button label=Neutral value=3 von 5 actionable=True
+245 -100 64 74	id=mood.face.2 role=button label=Schlecht value=2 von 5 actionable=True
+322 -100 64 74	id=mood.face.1 role=button label=Sehr schlecht value=1 von 5 actionable=True
+32 19 137 15	role=staticText label=Faktoren bewerten heading=True
+32 46 338 83	role=slider label=Schlafqualität value=nicht bewertet actionable=True
+32 145 338 85	role=slider label=Stress value=nicht bewertet actionable=True
+32 242 68 15	role=staticText label=Gefühle heading=True
+32 265 78 84	role=button label=Gefühle: glücklich actionable=True
+119 265 78 84	role=button label=Gefühle: entspannt actionable=True
+205 265 78 84	role=button label=Gefühle: müde actionable=True
+32 365 59 17	role=staticText label=Schlaf heading=True
+32 390 78 84	role=button label=Schlaf: gut geschlafen actionable=True
+119 390 78 84	role=button label=Schlaf: schlecht geschlafen actionable=True
+32 490 64 17	role=staticText label=Eigene heading=True
+32 515 78 84	role=button label=Eigene: Garten actionable=True
+32 611 338 44	id=mood.annotate.manageTags role=button label=Tags verwalten actionable=True
+44 679 314 20	id=mood.annotate.note role=textField label=Notiz hinzufügen (optional) actionable=True
+44 748 262 20	id=mood.tags.free.input role=textField label=Freien Tag hinzufügen … actionable=True
+314 736 44 44	role=button label=Tag hinzufügen actionable=True
+343 800 27 14	role=staticText label=0/20
+32 826 338 48	id=mood.annotate.done role=button label=Fertig actionable=True
+141 90 119 20	role=staticText label=Wie geht's dir? heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Schließen actionable=True
+127 -155 168 18	text=Montag, 30. Nov., 10:41 lines=1
+53 19 116 15	text=Faktoren bewerten lines=1
+53 46 238 18	text=Schlafqualität lines=1
+294 49 76 13	text=nicht bewertet lines=1
+32 116 45 13	text=schlecht lines=1
+353 116 17 13	text=gut lines=1
+50 146 240 18	text=Stress lines=1
+294 148 76 13	text=nicht bewertet lines=1
+32 217 45 13	text=schlecht lines=1
+353 217 17 13	text=gut lines=1
+51 242 49 15	text=Gefühle lines=1
+47 303 49 14	text=glücklich lines=1
+130 303 55 14	text=entspannt lines=1
+229 303 31 14	text=müde lines=1
+51 366 39 15	text=Schlaf lines=1
+36 428 70 30	text=gut geschlafen lines=2
+123 428 70 30	text=schlecht geschlafen lines=2
+54 491 42 15	text=Eigene lines=1
+53 553 37 14	text=Garten lines=1
+53 624 109 18	text=Tags verwalten lines=1
+44 679 314 20	lines=1
+44 679 314 20	text=Notiz hinzufügen (optional) lines=1
+44 748 262 20	lines=1
+44 748 262 20	text=Freien Tag hinzufügen … lines=1
+32 800 303 14	lines=1
+343 800 27 14	text=0/20 lines=1
+178 840 46 20	text=Fertig lines=1
+178 840 45 20	text=Fertig lines=1
+178 840 45 20	text=Fertig lines=1
+141 90 119 20	text=Wie geht's dir? lines=1
+# koreanLight
+16 -199 370 44	role=button label=날짜 선택 value=11월 30일 월요일, 오전 10:41 actionable=True
+16 -131 65 78	id=mood.face.5 role=button label=매우 좋음 value=5 / 5 actionable=True
+93 -131 64 78	id=mood.face.4 role=button label=좋음 value=4 / 5 actionable=True
+169 -131 64 78	id=mood.face.3 role=button label=중립 value=3 / 5 actionable=True
+245 -131 64 78	id=mood.face.2 role=button label=나쁨 value=2 / 5 actionable=True
+322 -131 64 78	id=mood.face.1 role=button label=매우 나쁨 value=1 / 5 actionable=True
+32 -9 72 19	role=staticText label=요인 평가 heading=True
+32 22 338 90	role=slider label=수면의 질 value=평가 안 함 actionable=True
+32 128 338 90	role=slider label=스트레스 value=평가 안 함 actionable=True
+32 231 43 19	role=staticText label=감정 heading=True
+32 257 78 84	role=button label=감정: 행복함 actionable=True
+119 257 78 84	role=button label=감정: 느긋함 actionable=True
+205 257 78 84	role=button label=감정: 피곤함 actionable=True
+32 357 43 19	role=staticText label=수면 heading=True
+32 384 78 84	role=button label=수면: 숙면 actionable=True
+119 384 78 84	role=button label=수면: 잠 설침 actionable=True
+32 484 73 19	role=staticText label=직접 추가 heading=True
+32 511 78 84	role=button label=직접 추가: Garten actionable=True
+32 607 338 44	id=mood.annotate.manageTags role=button label=태그 관리 actionable=True
+44 675 314 25	id=mood.annotate.note role=textField label=메모 추가 (선택) actionable=True
+44 745 262 25	id=mood.tags.free.input role=textField label=자유 입력 태그 추가… actionable=True
+314 736 44 44	role=button label=태그 추가 actionable=True
+343 800 27 14	role=staticText label=0/20
+32 826 338 48	id=mood.annotate.done role=button label=완료 actionable=True
+156 87 91 25	role=staticText label=오늘 어때요? heading=True
+16 78 44 44	id=hl.sheet.close role=button label=닫기 actionable=True
+119 -188 184 22	text=11월 30일 월요일, 오전 10:41 lines=1
+53 -9 51 19	text=요인 평가 lines=1
+53 22 266 22	text=수면의 질 lines=1
+322 25 48 16	text=평가 안 함 lines=1
+32 96 21 16	text=나쁨 lines=1
+349 96 21 16	text=좋음 lines=1
+50 128 268 22	text=스트레스 lines=1
+322 131 48 16	text=평가 안 함 lines=1
+32 202 21 16	text=나쁨 lines=1
+349 202 21 16	text=좋음 lines=1
+51 231 24 19	text=감정 lines=1
+55 295 33 17	text=행복함 lines=1
+142 295 33 17	text=느긋함 lines=1
+228 295 33 17	text=피곤함 lines=1
+51 357 24 19	text=수면 lines=1
+61 422 22 17	text=숙면 lines=1
+140 422 36 17	text=잠 설침 lines=1
+54 484 51 19	text=직접 추가 lines=1
+53 549 37 14	text=Garten lines=1
+53 618 59 22	text=태그 관리 lines=1
+44 675 314 25	lines=1
+44 675 314 25	text=메모 추가 (선택) lines=1
+44 745 262 25	lines=1
+44 745 262 25	text=자유 입력 태그 추가… lines=1
+32 800 303 14	lines=1
+343 800 27 14	text=0/20 lines=1
+185 838 32 25	text=완료 lines=1
+185 838 31 25	text=완료 lines=1
+185 838 31 25	text=완료 lines=1
+156 87 91 25	text=오늘 어때요? lines=1

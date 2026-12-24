@@ -1,108 +1,125 @@
 # englishDark
 32 144 338 18	role=staticText label=Assistant source heading=True
 32 186 338 86	id=aiSourceChoice.none role=button label=No assistant, No AI features. Your data stays as numbers and charts. actionable=True selected=True
-32 285 338 106	id=aiSourceChoice.online role=button label=External AI, Richer findings and Coach from your server's AI provider. Needs a server connection. actionable=True
-32 431 338 44	id=SettingsAIScreen.coach.row role=button actionable=True
-32 431 338 44	role=staticText label=Coach
-16 499 370 44	id=settings.ai.advanced role=button label=Advanced value=Collapsed actionable=True
-32 576 213 18	role=staticText label=Status heading=True
-269 575 101 23	id=aiProvider.status.configured role=other label=Configured
-32 622 338 44	role=staticText label=OpenAI
-32 682 338 18	id=aiProvider.keyPreview role=staticText label=Current key, …f7a1
-32 716 338 30	role=staticText label=OpenAI processes your insights. Your API key is stored encrypted on the server.
-32 794 338 18	role=staticText label=Select provider heading=True
-32 837 338 34	id=aiProvider.row.unconfigured role=button label=Not configured, No assistant provider is being used. actionable=True
-32 887 338 34	id=aiProvider.row.anthropic role=button label=Anthropic, API key from console.anthropic.com actionable=True
-32 937 338 34	id=aiProvider.row.openai role=button label=OpenAI, API key from platform.openai.com actionable=True selected=True
-32 988 338 50	id=aiProvider.row.local role=button label=Local (Ollama / LM Studio), Your own Ollama or LM Studio instance on the network. actionable=True
-32 1086 338 18	role=staticText label=OpenAI heading=True
-32 1128 338 18	role=staticText label=Current key, …f7a1
-32 1162 338 44	role=button label=Remove actionable=True
-44 1234 314 20	id=aiProvider.field.apiKey role=secureTextField label=New API key actionable=True
-44 1295 314 20	id=aiProvider.field.model role=textField label=Model (optional) value=gpt-5 actionable=True
-32 1343 262 14	role=staticText label=You create an API key on the OpenAI platform:
-32 1359 169 14	role=staticText label=platform.openai.com/api-keys
-32 1414 338 76	role=staticText label=Consent missing: assistant insights and findings are paused.
-32 1414 338 44	role=staticText label=Send data to your server
-309 1422 61 28	id=aiProvider.consentToggle role=switch value=0 actionable=True
-32 1506 243 14	role=staticText label=You can withdraw this consent at any time.
-32 1568 338 18	role=staticText label=Order heading=True
-32 1611 338 28	role=staticText label=1, Primary: OpenAI
-32 1677 338 28	role=staticText label=2, Otherwise: a fixed template without AI
+32 285 338 126	id=aiSourceChoice.online role=button label=External AI, Richer findings and Coach from your server's AI provider. Needs a server connection. actionable=True
+32 451 338 44	id=SettingsAIScreen.coach.row role=button label=Coach actionable=True
+16 519 370 44	id=settings.ai.advanced role=button label=Advanced value=Collapsed actionable=True
+16 579 370 315	id=settings.ai.usage.card role=other
+32 595 338 18	role=staticText label=AI usage heading=True
+32 625 338 58	role=staticText label=Sets how much the AI works in the background: status cards, the daily briefing, reading documents. The Coach is not affected.
+32 707 338 44	id=settings.ai.usage.option.frugal role=button label=Frugal, About 4,000 tokens a day (estimate) actionable=True
+32 759 338 44	id=settings.ai.usage.option.standard role=button label=Standard, About 21,000 tokens a day (estimate) actionable=True selected=True
+32 811 338 44	id=settings.ai.usage.option.full role=button label=Full, Limited by the server operator actionable=True
+32 863 325 14	role=staticText label=Measured: about 18,200 tokens a day over the last 7 days
+32 927 213 18	role=staticText label=Status heading=True
+269 926 101 23	id=aiProvider.status.configured role=other label=Configured
+32 973 338 44	role=staticText label=OpenAI
+32 1033 338 18	id=aiProvider.keyPreview role=staticText label=Current key, …f7a1
+32 1067 338 30	role=staticText label=OpenAI processes your insights. Your API key is stored encrypted on the server.
+32 1145 338 18	role=staticText label=Select provider heading=True
+32 1187 338 34	id=aiProvider.row.unconfigured role=button label=Not configured, No assistant provider is being used. actionable=True
+32 1238 338 34	id=aiProvider.row.anthropic role=button label=Anthropic, API key from console.anthropic.com actionable=True
+32 1288 338 34	id=aiProvider.row.openai role=button label=OpenAI, API key from platform.openai.com actionable=True selected=True
+32 1338 338 50	id=aiProvider.row.local role=button label=Local (Ollama / LM Studio), Your own Ollama or LM Studio instance on the network. actionable=True
+32 1437 338 18	role=staticText label=OpenAI heading=True
+32 1479 338 18	role=staticText label=Current key, …f7a1
+32 1513 338 44	role=button label=Remove actionable=True
+44 1585 314 20	id=aiProvider.field.apiKey role=secureTextField label=New API key actionable=True
+44 1645 314 20	id=aiProvider.field.model role=textField label=Model (optional) value=gpt-5 actionable=True
+32 1694 262 14	role=staticText label=You create an API key on the OpenAI platform:
+32 1710 169 14	role=staticText label=platform.openai.com/api-keys
+32 1764 338 76	id=aiProvider.consentToggle role=switch label=Send data to your server, Consent missing: assistant insights and findings are paused. value=0 actionable=True
+32 1857 243 14	role=staticText label=You can withdraw this consent at any time.
+32 1919 338 18	role=staticText label=Order heading=True
+32 1961 338 28	role=staticText label=1, Primary: OpenAI
+32 2028 338 28	role=staticText label=2, Otherwise: a fixed template without AI
 164 74 74 20	role=staticText label=Assistant heading=True
 16 62 44 44	id=BackButton role=button label=Back actionable=True
 32 144 338 18	text=Assistant source lines=1
 100 198 98 20	text=No assistant lines=1
-100 223 222 38	text=No AI features. Your data stays as numbers and charts. lines=2
+100 223 202 38	text=No AI features. Your data stays as numbers and charts. lines=2
 100 297 86 20	text=External AI lines=1
-100 321 222 58	text=Richer findings and Coach from your server's AI provider. Needs a server connection. lines=3
-32 444 46 18	text=Coach lines=1
-32 444 0 0	text=Coach
-155 512 73 18	text=Advanced lines=1
-32 576 213 18	text=Status lines=1
-296 579 66 14	text=Configured lines=1
-70 635 52 18	text=OpenAI lines=1
-32 682 82 18	text=Current key lines=1
-322 682 48 18	text=…f7a1 lines=1
-32 716 338 30	text=OpenAI processes your insights. Your API key is stored encrypted on the server. lines=2
-32 794 338 18	text=Select provider lines=1
-70 837 106 18	text=Not configured lines=1
-70 857 201 14	text=No assistant provider is being used. lines=1
-70 887 69 18	text=Anthropic lines=1
-70 907 204 14	text=API key from console.anthropic.com lines=1
-70 937 52 18	text=OpenAI lines=1
-70 957 192 14	text=API key from platform.openai.com lines=1
-70 988 185 18	text=Local (Ollama / LM Studio) lines=1
-70 1008 300 30	text=Your own Ollama or LM Studio instance on the network. lines=2
-32 1086 338 18	text=OpenAI lines=1
-32 1128 82 18	text=Current key lines=1
-322 1128 48 18	text=…f7a1 lines=1
-32 1175 57 18	text=Remove lines=1
-44 1234 314 20	lines=1
-44 1234 314 20	text=New API key lines=1
-44 1295 314 20	text=gpt-5 lines=1
-32 1343 262 14	text=You create an API key on the OpenAI platform: lines=1
-32 1359 169 14	text=platform.​openai.​com/​api-​keys lines=1
-32 1427 174 18	text=Send data to your server lines=1
-32 1460 338 30	text=Consent missing: assistant insights and findings are paused. lines=2
-32 1506 243 14	text=You can withdraw this consent at any time. lines=1
-32 1568 338 18	text=Order lines=1
-43 1618 5 14	text=1 lines=1
-72 1616 298 18	text=Primary: OpenAI lines=1
-42 1684 8 14	text=2 lines=1
-72 1682 298 18	text=Otherwise: a fixed template without AI lines=1
+100 321 202 78	text=Richer findings and Coach from your server's AI provider. Needs a server connection. lines=4
+32 464 46 18	text=Coach lines=1
+32 464 46 18	text=Coach lines=1
+155 532 73 18	text=Advanced lines=1
+32 595 338 18	text=AI usage lines=1
+32 625 338 58	text=Sets how much the AI works in the background: status cards, the daily briefing, reading documents. The Coach is not affected. lines=3
+32 712 44 18	text=Frugal lines=1
+32 732 205 14	text=About 4,000 tokens a day (estimate) lines=1
+32 764 64 18	text=Standard lines=1
+32 784 210 14	text=About 21,000 tokens a day (estimate) lines=1
+32 816 25 18	text=Full lines=1
+32 836 170 14	text=Limited by the server operator lines=1
+32 863 325 14	text=Measured: about 18,200 tokens a day over the last 7 days lines=1
+32 927 213 18	text=Status lines=1
+296 930 66 14	text=Configured lines=1
+70 986 52 18	text=OpenAI lines=1
+32 1033 82 18	text=Current key lines=1
+322 1033 48 18	text=…f7a1 lines=1
+32 1067 338 30	text=OpenAI processes your insights. Your API key is stored encrypted on the server. lines=2
+32 1145 338 18	text=Select provider lines=1
+70 1187 106 18	text=Not configured lines=1
+70 1207 201 14	text=No assistant provider is being used. lines=1
+70 1238 69 18	text=Anthropic lines=1
+70 1258 204 14	text=API key from console.anthropic.com lines=1
+70 1288 52 18	text=OpenAI lines=1
+70 1308 192 14	text=API key from platform.openai.com lines=1
+70 1338 185 18	text=Local (Ollama / LM Studio) lines=1
+70 1358 300 30	text=Your own Ollama or LM Studio instance on the network. lines=2
+32 1437 338 18	text=OpenAI lines=1
+32 1479 82 18	text=Current key lines=1
+322 1479 48 18	text=…f7a1 lines=1
+32 1526 57 18	text=Remove lines=1
+44 1585 314 20	lines=1
+44 1585 314 20	text=New API key lines=1
+44 1645 314 20	text=gpt-5 lines=1
+32 1694 262 14	text=You create an API key on the OpenAI platform: lines=1
+32 1710 169 14	text=platform.​openai.​com/​api-​keys lines=1
+32 1777 174 18	text=Send data to your server lines=1
+32 1810 338 30	text=Consent missing: assistant insights and findings are paused. lines=2
+32 1857 243 14	text=You can withdraw this consent at any time. lines=1
+32 1919 338 18	text=Order lines=1
+43 1968 5 14	text=1 lines=1
+72 1966 298 18	text=Primary: OpenAI lines=1
+42 2035 8 14	text=2 lines=1
+72 2033 298 18	text=Otherwise: a fixed template without AI lines=1
 164 74 74 20	text=Assistant lines=1
 # germanLargestFont
 32 144 204 32	role=staticText label=Assistent-Quelle heading=True
 32 201 338 219	id=aiSourceChoice.none role=button label=Kein Assistent, Keine KI-Funktionen. Deine Daten bleiben Zahlen und Diagramme. actionable=True selected=True
 32 432 338 291	id=aiSourceChoice.online role=button label=Externe KI, Ausführlichere Befunde und Coach über die KI, die dein Server nutzt. Braucht eine Verbindung zum Server. actionable=True
-32 763 338 44	id=SettingsAIScreen.coach.row role=button actionable=True
-32 763 338 44	role=staticText label=Coach
+32 763 338 44	id=SettingsAIScreen.coach.row role=button label=Coach actionable=True
 16 831 370 44	id=settings.ai.advanced role=button label=Erweitert value=Eingeklappt actionable=True
-32 907 79 32	role=staticText label=Status heading=True
-32 947 178 37	id=aiProvider.status.configured role=other label=Konfiguriert
-32 1009 338 83	role=staticText label=OpenAI
-32 1108 338 69	id=aiProvider.keyPreview role=staticText label=Aktueller Schlüssel, …f7a1
-32 1192 338 125	role=staticText label=OpenAI bearbeitet deine Insights. Dein API-Schlüssel wird verschlüsselt auf dem Server gespeichert.
-32 1365 243 32	role=staticText label=Anbieter auswählen heading=True
-32 1422 338 127	id=aiProvider.row.unconfigured role=button label=Nicht konfiguriert, Es wird kein Assistent-Anbieter verwendet. actionable=True
-32 1565 338 95	id=aiProvider.row.anthropic role=button label=Anthropic, API-Schlüssel von console.anthropic.com actionable=True
-32 1676 338 95	id=aiProvider.row.openai role=button label=OpenAI, API-Schlüssel von platform.openai.com actionable=True selected=True
-32 1787 338 163	id=aiProvider.row.local role=button label=Lokal (Ollama / LM Studio), Eigene Ollama- oder LM-Studio-Instanz im Netzwerk. actionable=True
-32 1998 92 32	role=staticText label=OpenAI heading=True
-32 2054 338 69	role=staticText label=Aktueller Schlüssel, …f7a1
-32 2139 338 44	role=button label=Entfernen actionable=True
-44 2211 314 35	id=aiProvider.field.apiKey role=secureTextField label=Neuer API-Schlüssel actionable=True
-44 2286 314 35	id=aiProvider.field.model role=textField label=Modell (optional) value=gpt-5 actionable=True
-32 2348 338 61	role=staticText label=Einen API-Schlüssel legst du auf der OpenAI-Plattform an:
-32 2411 307 29	role=staticText label=platform.openai.com/api-keys
-32 2480 338 163	role=staticText label=Zustimmung fehlt: Assistent-Insights und Befunde sind pausiert.
-32 2480 338 68	role=staticText label=Daten an deinen Server senden
-309 2500 61 28	id=aiProvider.consentToggle role=switch value=0 actionable=True
-32 2659 338 61	role=staticText label=Diese Einwilligung kannst du jederzeit widerrufen.
-32 2767 146 32	role=staticText label=Reihenfolge heading=True
-32 2824 338 32	role=staticText label=1, Primär: OpenAI
-32 2895 338 68	role=staticText label=2, Sonst: feste Textvorlage ohne KI
+16 891 370 647	id=settings.ai.usage.card role=other
+32 907 126 32	role=staticText label=KI-Einsatz heading=True
+32 951 338 176	role=staticText label=Legt fest, wie viel die KI im Hintergrund arbeitet: Statuskarten, Tagesbriefing, Dokumente lesen. Den Coach betrifft das nicht.
+32 1152 338 95	id=settings.ai.usage.option.frugal role=button label=Sparsam, Etwa 4.000 Tokens am Tag (Schätzung) actionable=True
+32 1255 338 95	id=settings.ai.usage.option.standard role=button label=Standard, Etwa 21.000 Tokens am Tag (Schätzung) actionable=True selected=True
+32 1358 338 95	id=settings.ai.usage.option.full role=button label=Voll, Vom Betreiber des Servers begrenzt actionable=True
+32 1461 338 61	role=staticText label=Gemessen: etwa 18.200 Tokens am Tag in den letzten 7 Tagen
+32 1569 79 32	role=staticText label=Status heading=True
+32 1610 178 37	id=aiProvider.status.configured role=other label=Konfiguriert
+32 1671 338 83	role=staticText label=OpenAI
+32 1770 338 69	id=aiProvider.keyPreview role=staticText label=Aktueller Schlüssel, …f7a1
+32 1855 338 125	role=staticText label=OpenAI bearbeitet deine Insights. Dein API-Schlüssel wird verschlüsselt auf dem Server gespeichert.
+32 2028 243 32	role=staticText label=Anbieter auswählen heading=True
+32 2084 338 95	id=aiProvider.row.unconfigured role=button label=Nicht konfiguriert, Es wird kein Assistent-Anbieter verwendet. actionable=True
+32 2195 338 95	id=aiProvider.row.anthropic role=button label=Anthropic, API-Schlüssel von console.anthropic.com actionable=True
+32 2306 338 95	id=aiProvider.row.openai role=button label=OpenAI, API-Schlüssel von platform.openai.com actionable=True selected=True
+32 2417 338 163	id=aiProvider.row.local role=button label=Lokal (Ollama / LM Studio), Eigene Ollama- oder LM-Studio-Instanz im Netzwerk. actionable=True
+32 2628 92 32	role=staticText label=OpenAI heading=True
+32 2685 338 69	role=staticText label=Aktueller Schlüssel, …f7a1
+32 2770 338 44	role=button label=Entfernen actionable=True
+44 2842 314 35	id=aiProvider.field.apiKey role=secureTextField label=Neuer API-Schlüssel actionable=True
+44 2916 314 35	id=aiProvider.field.model role=textField label=Modell (optional) value=gpt-5 actionable=True
+32 2979 338 61	role=staticText label=Einen API-Schlüssel legst du auf der OpenAI-Plattform an:
+32 3042 307 29	role=staticText label=platform.openai.com/api-keys
+32 3110 338 163	id=aiProvider.consentToggle role=switch label=Daten an deinen Server senden, Zustimmung fehlt: Assistent-Insights und Befunde sind pausiert. value=0 actionable=True
+32 3289 338 61	role=staticText label=Diese Einwilligung kannst du jederzeit widerrufen.
+32 3398 146 32	role=staticText label=Reihenfolge heading=True
+32 3455 338 32	role=staticText label=1, Primär: OpenAI
+32 3525 338 68	role=staticText label=2, Sonst: feste Textvorlage ohne KI
 164 74 74 20	role=staticText label=Assistent heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 32 144 204 32	text=Assistent-Quelle lines=1
@@ -112,184 +129,219 @@
 44 534 314 176	text=Ausführlichere Befunde und Coach über die KI, die dein Server nutzt. Braucht eine Verbindung zum Server. lines=5
 32 769 79 32	text=Coach lines=1
 129 837 112 32	text=Erweitert lines=1
-32 907 79 32	text=Status lines=1
-72 951 130 29	text=Konfiguriert lines=1
-32 1059 90 32	text=OpenAI lines=1
-32 1108 228 32	text=Aktueller Schlüssel lines=1
-32 1144 79 32	text=…f7a1 lines=1
-32 1192 338 125	text=OpenAI bearbeitet deine Insights. Dein API-Schlüssel wird verschlüsselt auf dem Server gespeichert. lines=4
-32 1365 243 32	text=Anbieter auswählen lines=1
-91 1422 209 32	text=Nicht konfiguriert lines=1
-91 1456 279 93	text=Es wird kein Assistent-Anbieter verwendet. lines=3
-91 1565 117 32	text=Anthropic lines=1
-91 1599 279 61	text=API-Schlüssel von console.anthropic.com lines=2
-91 1676 90 32	text=OpenAI lines=1
-91 1710 250 61	text=API-Schlüssel von platform.openai.com lines=2
-91 1787 279 68	text=Lokal (Ollama / LM Studio) lines=2
-91 1857 279 93	text=Eigene Ollama- oder LM-Studio-Instanz im Netzwerk. lines=3
-32 1998 92 32	text=OpenAI lines=1
-32 2054 228 32	text=Aktueller Schlüssel lines=1
-32 2091 79 32	text=…f7a1 lines=1
-32 2145 117 32	text=Entfernen lines=1
-44 2211 314 35	lines=1
-44 2211 314 35	text=Neuer API-Schlüssel lines=1
-44 2286 314 35	text=gpt-5 lines=1
-32 2348 338 61	text=Einen API-Schlüssel legst du auf der OpenAI-Plattform an: lines=2
-32 2411 307 29	text=platform.​openai.​com/​api-​keys lines=1
-32 2480 265 68	text=Daten an deinen Server senden lines=2
-32 2550 338 93	text=Zustimmung fehlt: Assistent-Insights und Befunde sind pausiert. lines=3
-32 2659 338 61	text=Diese Einwilligung kannst du jederzeit widerrufen. lines=2
-32 2767 146 32	text=Reihenfolge lines=1
-41 2826 10 28	text=1 lines=1
-72 2824 298 32	text=Primär: OpenAI lines=1
-39 2915 14 28	text=2 lines=1
-72 2895 298 68	text=Sonst: feste Textvorlage ohne KI lines=2
+32 907 126 32	text=KI-Einsatz lines=1
+32 951 338 176	text=Legt fest, wie viel die KI im Hintergrund arbeitet: Statuskarten, Tagesbriefing, Dokumente lesen. Den Coach betrifft das nicht. lines=5
+32 1152 106 32	text=Sparsam lines=1
+32 1186 273 61	text=Etwa 4.000 Tokens am Tag (Schätzung) lines=2
+32 1255 110 32	text=Standard lines=1
+32 1289 273 61	text=Etwa 21.000 Tokens am Tag (Schätzung) lines=2
+32 1358 44 32	text=Voll lines=1
+32 1392 273 61	text=Vom Betreiber des Servers begrenzt lines=2
+32 1461 338 61	text=Gemessen: etwa 18.200 Tokens am Tag in den letzten 7 Tagen lines=2
+32 1569 79 32	text=Status lines=1
+72 1614 130 29	text=Konfiguriert lines=1
+32 1722 90 32	text=OpenAI lines=1
+32 1770 228 32	text=Aktueller Schlüssel lines=1
+32 1807 79 32	text=…f7a1 lines=1
+32 1855 338 125	text=OpenAI bearbeitet deine Insights. Dein API-Schlüssel wird verschlüsselt auf dem Server gespeichert. lines=4
+32 2028 243 32	text=Anbieter auswählen lines=1
+91 2084 209 32	text=Nicht konfiguriert lines=1
+91 2119 279 61	text=Es wird kein Assistent-Anbieter verwendet. lines=2
+91 2195 117 32	text=Anthropic lines=1
+91 2230 279 61	text=API-Schlüssel von console.anthropic.com lines=2
+91 2306 90 32	text=OpenAI lines=1
+91 2341 250 61	text=API-Schlüssel von platform.openai.com lines=2
+91 2417 279 68	text=Lokal (Ollama / LM Studio) lines=2
+91 2488 279 93	text=Eigene Ollama- oder LM-Studio-Instanz im Netzwerk. lines=3
+32 2628 92 32	text=OpenAI lines=1
+32 2685 228 32	text=Aktueller Schlüssel lines=1
+32 2721 79 32	text=…f7a1 lines=1
+32 2776 117 32	text=Entfernen lines=1
+44 2842 314 35	lines=1
+44 2842 314 35	text=Neuer API-Schlüssel lines=1
+44 2916 314 35	text=gpt-5 lines=1
+32 2979 338 61	text=Einen API-Schlüssel legst du auf der OpenAI-Plattform an: lines=2
+32 3042 307 29	text=platform.​openai.​com/​api-​keys lines=1
+32 3110 265 68	text=Daten an deinen Server senden lines=2
+32 3181 338 93	text=Zustimmung fehlt: Assistent-Insights und Befunde sind pausiert. lines=3
+32 3289 338 61	text=Diese Einwilligung kannst du jederzeit widerrufen. lines=2
+32 3398 146 32	text=Reihenfolge lines=1
+41 3457 10 28	text=1 lines=1
+72 3455 298 32	text=Primär: OpenAI lines=1
+39 3546 14 28	text=2 lines=1
+72 3525 298 68	text=Sonst: feste Textvorlage ohne KI lines=2
 164 74 74 20	text=Assistent lines=1
 # germanLight
 32 144 338 18	role=staticText label=Assistent-Quelle heading=True
 32 186 338 106	id=aiSourceChoice.none role=button label=Kein Assistent, Keine KI-Funktionen. Deine Daten bleiben Zahlen und Diagramme. actionable=True selected=True
 32 305 338 126	id=aiSourceChoice.online role=button label=Externe KI, Ausführlichere Befunde und Coach über die KI, die dein Server nutzt. Braucht eine Verbindung zum Server. actionable=True
-32 471 338 44	id=SettingsAIScreen.coach.row role=button actionable=True
-32 471 338 44	role=staticText label=Coach
+32 471 338 44	id=SettingsAIScreen.coach.row role=button label=Coach actionable=True
 16 539 370 44	id=settings.ai.advanced role=button label=Erweitert value=Eingeklappt actionable=True
-32 616 209 18	role=staticText label=Status heading=True
-265 615 105 23	id=aiProvider.status.configured role=other label=Konfiguriert
-32 662 338 44	role=staticText label=OpenAI
-32 722 338 18	id=aiProvider.keyPreview role=staticText label=Aktueller Schlüssel, …f7a1
-32 756 338 30	role=staticText label=OpenAI bearbeitet deine Insights. Dein API-Schlüssel wird verschlüsselt auf dem Server gespeichert.
-32 834 338 18	role=staticText label=Anbieter auswählen heading=True
-32 877 338 34	id=aiProvider.row.unconfigured role=button label=Nicht konfiguriert, Es wird kein Assistent-Anbieter verwendet. actionable=True
-32 927 338 34	id=aiProvider.row.anthropic role=button label=Anthropic, API-Schlüssel von console.anthropic.com actionable=True
-32 977 338 34	id=aiProvider.row.openai role=button label=OpenAI, API-Schlüssel von platform.openai.com actionable=True selected=True
-32 1028 338 50	id=aiProvider.row.local role=button label=Lokal (Ollama / LM Studio), Eigene Ollama- oder LM-Studio-Instanz im Netzwerk. actionable=True
-32 1126 338 18	role=staticText label=OpenAI heading=True
-32 1168 338 18	role=staticText label=Aktueller Schlüssel, …f7a1
-32 1202 338 44	role=button label=Entfernen actionable=True
-44 1274 314 20	id=aiProvider.field.apiKey role=secureTextField label=Neuer API-Schlüssel actionable=True
-44 1335 314 20	id=aiProvider.field.model role=textField label=Modell (optional) value=gpt-5 actionable=True
-32 1383 327 14	role=staticText label=Einen API-Schlüssel legst du auf der OpenAI-Plattform an:
-32 1399 169 14	role=staticText label=platform.openai.com/api-keys
-32 1454 338 76	role=staticText label=Zustimmung fehlt: Assistent-Insights und Befunde sind pausiert.
-32 1454 338 44	role=staticText label=Daten an deinen Server senden
-309 1462 61 28	id=aiProvider.consentToggle role=switch value=0 actionable=True
-32 1546 280 14	role=staticText label=Diese Einwilligung kannst du jederzeit widerrufen.
-32 1608 338 18	role=staticText label=Reihenfolge heading=True
-32 1651 338 28	role=staticText label=1, Primär: OpenAI
-32 1717 338 28	role=staticText label=2, Sonst: feste Textvorlage ohne KI
+16 599 370 331	id=settings.ai.usage.card role=other
+32 615 338 18	role=staticText label=KI-Einsatz heading=True
+32 645 338 58	role=staticText label=Legt fest, wie viel die KI im Hintergrund arbeitet: Statuskarten, Tagesbriefing, Dokumente lesen. Den Coach betrifft das nicht.
+32 727 338 44	id=settings.ai.usage.option.frugal role=button label=Sparsam, Etwa 4.000 Tokens am Tag (Schätzung) actionable=True
+32 779 338 44	id=settings.ai.usage.option.standard role=button label=Standard, Etwa 21.000 Tokens am Tag (Schätzung) actionable=True selected=True
+32 831 338 44	id=settings.ai.usage.option.full role=button label=Voll, Vom Betreiber des Servers begrenzt actionable=True
+32 883 338 30	role=staticText label=Gemessen: etwa 18.200 Tokens am Tag in den letzten 7 Tagen
+32 963 209 18	role=staticText label=Status heading=True
+265 962 105 23	id=aiProvider.status.configured role=other label=Konfiguriert
+32 1009 338 44	role=staticText label=OpenAI
+32 1069 338 18	id=aiProvider.keyPreview role=staticText label=Aktueller Schlüssel, …f7a1
+32 1103 338 30	role=staticText label=OpenAI bearbeitet deine Insights. Dein API-Schlüssel wird verschlüsselt auf dem Server gespeichert.
+32 1181 338 18	role=staticText label=Anbieter auswählen heading=True
+32 1223 338 34	id=aiProvider.row.unconfigured role=button label=Nicht konfiguriert, Es wird kein Assistent-Anbieter verwendet. actionable=True
+32 1274 338 34	id=aiProvider.row.anthropic role=button label=Anthropic, API-Schlüssel von console.anthropic.com actionable=True
+32 1324 338 34	id=aiProvider.row.openai role=button label=OpenAI, API-Schlüssel von platform.openai.com actionable=True selected=True
+32 1374 338 50	id=aiProvider.row.local role=button label=Lokal (Ollama / LM Studio), Eigene Ollama- oder LM-Studio-Instanz im Netzwerk. actionable=True
+32 1473 338 18	role=staticText label=OpenAI heading=True
+32 1515 338 18	role=staticText label=Aktueller Schlüssel, …f7a1
+32 1549 338 44	role=button label=Entfernen actionable=True
+44 1621 314 20	id=aiProvider.field.apiKey role=secureTextField label=Neuer API-Schlüssel actionable=True
+44 1681 314 20	id=aiProvider.field.model role=textField label=Modell (optional) value=gpt-5 actionable=True
+32 1730 327 14	role=staticText label=Einen API-Schlüssel legst du auf der OpenAI-Plattform an:
+32 1746 169 14	role=staticText label=platform.openai.com/api-keys
+32 1800 338 76	id=aiProvider.consentToggle role=switch label=Daten an deinen Server senden, Zustimmung fehlt: Assistent-Insights und Befunde sind pausiert. value=0 actionable=True
+32 1893 280 14	role=staticText label=Diese Einwilligung kannst du jederzeit widerrufen.
+32 1955 338 18	role=staticText label=Reihenfolge heading=True
+32 1997 338 28	role=staticText label=1, Primär: OpenAI
+32 2064 338 28	role=staticText label=2, Sonst: feste Textvorlage ohne KI
 164 74 74 20	role=staticText label=Assistent heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 32 144 338 18	text=Assistent-Quelle lines=1
 100 198 113 20	text=Kein Assistent lines=1
-100 223 222 58	text=Keine KI-Funktionen. Deine Daten bleiben Zahlen und Diagramme. lines=3
+100 223 202 58	text=Keine KI-Funktionen. Deine Daten bleiben Zahlen und Diagramme. lines=3
 100 317 82 20	text=Externe KI lines=1
-100 341 222 78	text=Ausführlichere Befunde und Coach über die KI, die dein Server nutzt. Braucht eine Verbindung zum Server. lines=4
+100 341 202 78	text=Ausführlichere Befunde und Coach über die KI, die dein Server nutzt. Braucht eine Verbindung zum Server. lines=4
 32 484 46 18	text=Coach lines=1
-32 484 0 0	text=Coach
+32 484 46 18	text=Coach lines=1
 159 552 65 18	text=Erweitert lines=1
-32 616 209 18	text=Status lines=1
-291 619 71 14	text=Konfiguriert lines=1
-70 675 52 18	text=OpenAI lines=1
-32 722 134 18	text=Aktueller Schlüssel lines=1
-322 722 48 18	text=…f7a1 lines=1
-32 756 338 30	text=OpenAI bearbeitet deine Insights. Dein API-Schlüssel wird verschlüsselt auf dem Server gespeichert. lines=2
-32 834 338 18	text=Anbieter auswählen lines=1
-70 877 123 18	text=Nicht konfiguriert lines=1
-70 897 241 14	text=Es wird kein Assistent-Anbieter verwendet. lines=1
-70 927 69 18	text=Anthropic lines=1
-70 947 235 14	text=API-Schlüssel von console.anthropic.com lines=1
-70 977 52 18	text=OpenAI lines=1
-70 997 222 14	text=API-Schlüssel von platform.openai.com lines=1
-70 1028 185 18	text=Lokal (Ollama / LM Studio) lines=1
-70 1048 300 30	text=Eigene Ollama- oder LM-Studio-Instanz im Netzwerk. lines=2
-32 1126 338 18	text=OpenAI lines=1
-32 1168 134 18	text=Aktueller Schlüssel lines=1
-322 1168 48 18	text=…f7a1 lines=1
-32 1215 69 18	text=Entfernen lines=1
-44 1274 314 20	lines=1
-44 1274 314 20	text=Neuer API-Schlüssel lines=1
-44 1335 314 20	text=gpt-5 lines=1
-32 1383 327 14	text=Einen API-Schlüssel legst du auf der OpenAI-Plattform an: lines=1
-32 1399 169 14	text=platform.​openai.​com/​api-​keys lines=1
-32 1467 221 18	text=Daten an deinen Server senden lines=1
-32 1500 338 30	text=Zustimmung fehlt: Assistent-Insights und Befunde sind pausiert. lines=2
-32 1546 280 14	text=Diese Einwilligung kannst du jederzeit widerrufen. lines=1
-32 1608 338 18	text=Reihenfolge lines=1
-43 1658 5 14	text=1 lines=1
-72 1656 298 18	text=Primär: OpenAI lines=1
-42 1724 8 14	text=2 lines=1
-72 1722 298 18	text=Sonst: feste Textvorlage ohne KI lines=1
+32 615 338 18	text=KI-Einsatz lines=1
+32 645 338 58	text=Legt fest, wie viel die KI im Hintergrund arbeitet: Statuskarten, Tagesbriefing, Dokumente lesen. Den Coach betrifft das nicht. lines=3
+32 732 62 18	text=Sparsam lines=1
+32 752 226 14	text=Etwa 4.000 Tokens am Tag (Schätzung) lines=1
+32 784 64 18	text=Standard lines=1
+32 804 231 14	text=Etwa 21.000 Tokens am Tag (Schätzung) lines=1
+32 836 26 18	text=Voll lines=1
+32 856 203 14	text=Vom Betreiber des Servers begrenzt lines=1
+32 883 338 30	text=Gemessen: etwa 18.200 Tokens am Tag in den letzten 7 Tagen lines=2
+32 963 209 18	text=Status lines=1
+291 966 71 14	text=Konfiguriert lines=1
+70 1022 52 18	text=OpenAI lines=1
+32 1069 134 18	text=Aktueller Schlüssel lines=1
+322 1069 48 18	text=…f7a1 lines=1
+32 1103 338 30	text=OpenAI bearbeitet deine Insights. Dein API-Schlüssel wird verschlüsselt auf dem Server gespeichert. lines=2
+32 1181 338 18	text=Anbieter auswählen lines=1
+70 1223 123 18	text=Nicht konfiguriert lines=1
+70 1243 241 14	text=Es wird kein Assistent-Anbieter verwendet. lines=1
+70 1274 69 18	text=Anthropic lines=1
+70 1294 235 14	text=API-Schlüssel von console.anthropic.com lines=1
+70 1324 52 18	text=OpenAI lines=1
+70 1344 222 14	text=API-Schlüssel von platform.openai.com lines=1
+70 1374 185 18	text=Lokal (Ollama / LM Studio) lines=1
+70 1394 300 30	text=Eigene Ollama- oder LM-Studio-Instanz im Netzwerk. lines=2
+32 1473 338 18	text=OpenAI lines=1
+32 1515 134 18	text=Aktueller Schlüssel lines=1
+322 1515 48 18	text=…f7a1 lines=1
+32 1562 69 18	text=Entfernen lines=1
+44 1621 314 20	lines=1
+44 1621 314 20	text=Neuer API-Schlüssel lines=1
+44 1681 314 20	text=gpt-5 lines=1
+32 1730 327 14	text=Einen API-Schlüssel legst du auf der OpenAI-Plattform an: lines=1
+32 1746 169 14	text=platform.​openai.​com/​api-​keys lines=1
+32 1813 221 18	text=Daten an deinen Server senden lines=1
+32 1846 338 30	text=Zustimmung fehlt: Assistent-Insights und Befunde sind pausiert. lines=2
+32 1893 280 14	text=Diese Einwilligung kannst du jederzeit widerrufen. lines=1
+32 1955 338 18	text=Reihenfolge lines=1
+43 2004 5 14	text=1 lines=1
+72 2002 298 18	text=Primär: OpenAI lines=1
+42 2071 8 14	text=2 lines=1
+72 2069 298 18	text=Sonst: feste Textvorlage ohne KI lines=1
 164 74 74 20	text=Assistent lines=1
 # koreanLight
 32 144 338 22	role=staticText label=어시스턴트 소스 heading=True
 32 190 338 95	id=aiSourceChoice.none role=button label=어시스턴트 없음, AI 기능 없음. 데이터는 숫자와 차트로만 표시돼요. actionable=True selected=True
 32 297 338 115	id=aiSourceChoice.online role=button label=외부 AI, 서버의 AI 제공자를 통해 더 자세한 분석과 코치를 이용해요. 서버 연결이 필요해요. actionable=True
-32 452 338 44	id=SettingsAIScreen.coach.row role=button actionable=True
-32 452 338 44	role=staticText label=코치
+32 452 338 44	id=SettingsAIScreen.coach.row role=button label=코치 actionable=True
 16 520 370 44	id=settings.ai.advanced role=button label=고급 value=접힘 actionable=True
-32 596 246 22	role=staticText label=상태 heading=True
-302 597 68 26	id=aiProvider.status.configured role=other label=설정됨
-32 647 338 44	role=staticText label=OpenAI
-32 707 338 22	id=aiProvider.keyPreview role=staticText label=현재 키, …f7a1
-32 745 338 34	role=staticText label=OpenAI가 인사이트를 처리해요. API 키는 서버에 암호화되어 저장돼요.
-32 827 338 22	role=staticText label=제공자 선택 heading=True
-32 873 338 42	id=aiProvider.row.unconfigured role=button label=설정 안 됨, 사용 중인 어시스턴트 제공업체가 없어요. actionable=True
-32 931 338 38	id=aiProvider.row.anthropic role=button label=Anthropic, console.anthropic.com에서 발급한 API 키 actionable=True
-32 985 338 38	id=aiProvider.row.openai role=button label=OpenAI, platform.openai.com에서 발급한 API 키 actionable=True selected=True
-32 1039 338 42	id=aiProvider.row.local role=button label=로컬 (Ollama / LM Studio), 네트워크에 있는 내 Ollama 또는 LM Studio 인스턴스예요. actionable=True
-32 1129 338 18	role=staticText label=OpenAI heading=True
-32 1172 338 22	role=staticText label=현재 키, …f7a1
-32 1210 338 44	role=button label=삭제 actionable=True
-44 1282 314 25	id=aiProvider.field.apiKey role=secureTextField label=새 API 키 actionable=True
-44 1347 314 20	id=aiProvider.field.model role=textField label=모델 (선택) value=gpt-5 actionable=True
-32 1395 201 18	role=staticText label=API 키는 OpenAI 플랫폼에서 만들어요:
-32 1415 169 14	role=staticText label=platform.openai.com/api-keys
-32 1469 338 80	role=staticText label=동의 없음: 어시스턴트 인사이트와 발견 사항이 일시 중지되어 있어요.
-32 1469 338 44	role=staticText label=내 서버로 데이터 보내기
-309 1477 61 28	id=aiProvider.consentToggle role=switch value=0 actionable=True
-32 1565 189 18	role=staticText label=이 동의는 언제든지 철회할 수 있어요.
-32 1631 338 22	role=staticText label=순서 heading=True
-32 1678 338 28	role=staticText label=1, 기본: OpenAI
-32 1744 338 28	role=staticText label=2, 그 외: AI 없이 고정 템플릿 사용
-162 72 79 25	role=staticText label=어시스턴트 heading=True
+16 580 370 326	id=settings.ai.usage.card role=other
+32 596 338 22	role=staticText label=AI 사용량 heading=True
+32 630 338 62	role=staticText label=AI가 백그라운드에서 얼마나 작업할지 정해요: 상태 카드, 일일 브리핑, 문서 읽기. 코치에는 영향을 주지 않아요.
+32 717 338 44	id=settings.ai.usage.option.frugal role=button label=절약, 하루 약 4,000토큰 (추정) actionable=True
+32 769 338 44	id=settings.ai.usage.option.standard role=button label=표준, 하루 약 21,000토큰 (추정) actionable=True selected=True
+32 821 338 44	id=settings.ai.usage.option.full role=button label=전체, 서버 운영자가 제한함 actionable=True
+32 873 203 18	role=staticText label=실측: 최근 7일 동안 하루 약 18,200토큰
+32 939 246 22	role=staticText label=상태 heading=True
+302 939 68 26	id=aiProvider.status.configured role=other label=설정됨
+32 989 338 44	role=staticText label=OpenAI
+32 1049 338 22	id=aiProvider.keyPreview role=staticText label=현재 키, …f7a1
+32 1087 338 34	role=staticText label=OpenAI가 인사이트를 처리해요. API 키는 서버에 암호화되어 저장돼요.
+32 1169 338 22	role=staticText label=제공자 선택 heading=True
+32 1216 338 42	id=aiProvider.row.unconfigured role=button label=설정 안 됨, 사용 중인 어시스턴트 제공업체가 없어요. actionable=True
+32 1274 338 38	id=aiProvider.row.anthropic role=button label=Anthropic, console.anthropic.com에서 발급한 API 키 actionable=True
+32 1328 338 38	id=aiProvider.row.openai role=button label=OpenAI, platform.openai.com에서 발급한 API 키 actionable=True selected=True
+32 1382 338 42	id=aiProvider.row.local role=button label=로컬 (Ollama / LM Studio), 네트워크에 있는 내 Ollama 또는 LM Studio 인스턴스예요. actionable=True
+32 1472 338 18	role=staticText label=OpenAI heading=True
+32 1514 338 22	role=staticText label=현재 키, …f7a1
+32 1552 338 44	role=button label=삭제 actionable=True
+44 1624 314 25	id=aiProvider.field.apiKey role=secureTextField label=새 API 키 actionable=True
+44 1689 314 20	id=aiProvider.field.model role=textField label=모델 (선택) value=gpt-5 actionable=True
+32 1737 201 18	role=staticText label=API 키는 OpenAI 플랫폼에서 만들어요:
+32 1757 169 14	role=staticText label=platform.openai.com/api-keys
+32 1812 338 80	id=aiProvider.consentToggle role=switch label=내 서버로 데이터 보내기, 동의 없음: 어시스턴트 인사이트와 발견 사항이 일시 중지되어 있어요. value=0 actionable=True
+32 1908 189 18	role=staticText label=이 동의는 언제든지 철회할 수 있어요.
+32 1974 338 22	role=staticText label=순서 heading=True
+32 2020 338 28	role=staticText label=1, 기본: OpenAI
+32 2086 338 28	role=staticText label=2, 그 외: AI 없이 고정 템플릿 사용
+162 71 79 25	role=staticText label=어시스턴트 heading=True
 16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
 32 144 338 22	text=어시스턴트 소스 lines=1
 100 202 114 25	text=어시스턴트 없음 lines=1
-100 231 222 42	text=AI 기능 없음. 데이터는 숫자와 차트로만 표시돼요. lines=2
+100 231 202 42	text=AI 기능 없음. 데이터는 숫자와 차트로만 표시돼요. lines=2
 100 309 52 25	text=외부 AI lines=1
-100 338 222 62	text=서버의 AI 제공자를 통해 더 자세한 분석과 코치를 이용해요. 서버 연결이 필요해요. lines=3
+100 338 202 62	text=서버의 AI 제공자를 통해 더 자세한 분석과 코치를 이용해요. 서버 연결이 필요해요. lines=3
 32 463 28 22	text=코치 lines=1
-32 463 0 0	text=코치
+32 463 28 22	text=코치 lines=1
 178 531 28 22	text=고급 lines=1
-32 596 246 22	text=상태 lines=1
-328 601 34 18	text=설정됨 lines=1
-70 660 52 18	text=OpenAI lines=1
-32 707 46 22	text=현재 키 lines=1
-322 710 48 18	text=…f7a1 lines=1
-32 745 338 34	text=OpenAI가 인사이트를 처리해요. API 키는 서버에 암호화되어 저장돼요. lines=2
-32 827 338 22	text=제공자 선택 lines=1
-70 873 63 22	text=설정 안 됨 lines=1
-70 897 207 18	text=사용 중인 어시스턴트 제공업체가 없어요. lines=1
-70 931 69 18	text=Anthropic lines=1
-70 951 225 18	text=console.anthropic.com에서 발급한 API 키 lines=1
-70 985 52 18	text=OpenAI lines=1
-70 1005 213 18	text=platform.openai.com에서 발급한 API 키 lines=1
-70 1039 175 22	text=로컬 (Ollama / LM Studio) lines=1
-70 1063 299 18	text=네트워크에 있는 내 Ollama 또는 LM Studio 인스턴스예요. lines=1
-32 1129 338 18	text=OpenAI lines=1
-32 1172 46 22	text=현재 키 lines=1
-322 1175 48 18	text=…f7a1 lines=1
-32 1221 28 22	text=삭제 lines=1
-44 1282 314 25	lines=1
-44 1282 314 25	text=새 API 키 lines=1
-44 1347 314 20	text=gpt-5 lines=1
-32 1395 201 18	text=API 키는 OpenAI 플랫폼에서 만들어요: lines=1
-32 1415 169 14	text=platform.​openai.​com/​api-​keys lines=1
-32 1480 150 22	text=내 서버로 데이터 보내기 lines=1
-32 1515 338 34	text=동의 없음: 어시스턴트 인사이트와 발견 사항이 일시 중지되어 있어요. lines=2
-32 1565 189 18	text=이 동의는 언제든지 철회할 수 있어요. lines=1
-32 1631 338 22	text=순서 lines=1
-43 1685 5 14	text=1 lines=1
-72 1681 298 22	text=기본: OpenAI lines=1
-42 1751 8 14	text=2 lines=1
-72 1747 298 22	text=그 외: AI 없이 고정 템플릿 사용 lines=1
-162 72 79 25	text=어시스턴트 lines=1
+32 596 338 22	text=AI 사용량 lines=1
+32 630 338 62	text=AI가 백그라운드에서 얼마나 작업할지 정해요: 상태 카드, 일일 브리핑, 문서 읽기. 코치에는 영향을 주지 않아요. lines=3
+32 718 28 22	text=절약 lines=1
+32 742 131 18	text=하루 약 4,000토큰 (추정) lines=1
+32 770 28 22	text=표준 lines=1
+32 794 136 18	text=하루 약 21,000토큰 (추정) lines=1
+32 822 28 22	text=전체 lines=1
+32 846 108 18	text=서버 운영자가 제한함 lines=1
+32 873 203 18	text=실측: 최근 7일 동안 하루 약 18,200토큰 lines=1
+32 939 246 22	text=상태 lines=1
+328 943 34 18	text=설정됨 lines=1
+70 1002 52 18	text=OpenAI lines=1
+32 1049 46 22	text=현재 키 lines=1
+322 1052 48 18	text=…f7a1 lines=1
+32 1087 338 34	text=OpenAI가 인사이트를 처리해요. API 키는 서버에 암호화되어 저장돼요. lines=2
+32 1169 338 22	text=제공자 선택 lines=1
+70 1216 63 22	text=설정 안 됨 lines=1
+70 1240 207 18	text=사용 중인 어시스턴트 제공업체가 없어요. lines=1
+70 1274 69 18	text=Anthropic lines=1
+70 1294 225 18	text=console.anthropic.com에서 발급한 API 키 lines=1
+70 1328 52 18	text=OpenAI lines=1
+70 1348 213 18	text=platform.openai.com에서 발급한 API 키 lines=1
+70 1382 175 22	text=로컬 (Ollama / LM Studio) lines=1
+70 1406 299 18	text=네트워크에 있는 내 Ollama 또는 LM Studio 인스턴스예요. lines=1
+32 1472 338 18	text=OpenAI lines=1
+32 1514 46 22	text=현재 키 lines=1
+322 1517 48 18	text=…f7a1 lines=1
+32 1563 28 22	text=삭제 lines=1
+44 1624 314 25	lines=1
+44 1624 314 25	text=새 API 키 lines=1
+44 1689 314 20	text=gpt-5 lines=1
+32 1737 201 18	text=API 키는 OpenAI 플랫폼에서 만들어요: lines=1
+32 1757 169 14	text=platform.​openai.​com/​api-​keys lines=1
+32 1823 150 22	text=내 서버로 데이터 보내기 lines=1
+32 1858 338 34	text=동의 없음: 어시스턴트 인사이트와 발견 사항이 일시 중지되어 있어요. lines=2
+32 1908 189 18	text=이 동의는 언제든지 철회할 수 있어요. lines=1
+32 1974 338 22	text=순서 lines=1
+43 2027 5 14	text=1 lines=1
+72 2023 298 22	text=기본: OpenAI lines=1
+42 2093 8 14	text=2 lines=1
+72 2089 298 22	text=그 외: AI 없이 고정 템플릿 사용 lines=1
+162 71 79 25	text=어시스턴트 lines=1

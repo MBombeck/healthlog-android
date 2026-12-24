@@ -6,8 +6,8 @@
 16 395 370 15	role=staticText label=Schedule heading=True
 32 440 72 18	role=staticText label=How often
 120 438 250 20	role=button label=How often value=Every few weeks on certain days actionable=True
-32 500 170 18	role=staticText label=Interval
-210 500 58 18	role=staticText label=2 weeks
+32 500 171 18	role=staticText label=Interval
+211 500 57 18	role=staticText label=2 weeks
 276 493 47 32	role=button label=Decrement actionable=True
 323 493 47 32	role=button label=Increment actionable=True
 32 553 338 32	role=other label=Days of week
@@ -36,8 +36,8 @@
 16 395 370 15	text=Schedule lines=1
 32 440 72 18	text=How often lines=1
 120 438 234 20	text=Every few weeks on certain days lines=1
-32 500 170 18	text=Interval lines=1
-210 500 58 18	text=2 weeks lines=1
+32 500 171 18	text=Interval lines=1
+211 500 57 18	text=2 weeks lines=1
 43 560 22 18	text=Mo lines=1
 94 560 17 18	text=Tu lines=1
 141 560 22 18	text=We lines=1
@@ -45,17 +45,17 @@
 242 560 14 18	text=Fr lines=1
 289 560 18 18	text=Sa lines=1
 337 560 18 18	text=Su lines=1
-32 553 0 0	text=Mo
-32 553 0 0	text=Tu
-32 553 0 0	text=We
-32 553 0 0	text=Th
-32 553 0 0	text=Fr
-32 553 0 0	text=Sa
-32 553 0 0	text=Su
+32 553 22 18	text=Mo lines=1
+32 553 17 18	text=Tu lines=1
+32 553 22 18	text=We lines=1
+32 553 18 18	text=Th lines=1
+32 553 14 18	text=Fr lines=1
+32 553 18 18	text=Sa lines=1
+32 553 18 18	text=Su lines=1
 16 623 370 15	text=Reminder times lines=1
 44 666 64 20	text=8:00 AM lines=1
 70 727 63 18	text=Add time lines=1
-32 723 0 0	text=Add time
+32 723 63 18	text=Add time lines=1
 16 790 370 15	text=Course window lines=1
 32 834 64 18	text=Starts on lines=1
 254 833 104 20	text=Nov 30, 2026 lines=1
@@ -70,8 +70,8 @@
 16 452 370 30	role=staticText label=Zeitplan heading=True
 32 504 85 32	role=staticText label=Wie oft
 133 503 237 35	role=button label=Wie oft value=Alle paar Wochen an bestimmten Tagen actionable=True
-32 564 107 32	role=staticText label=Intervall
-147 564 120 32	role=staticText label=2 Wochen
+32 564 108 32	role=staticText label=Intervall
+148 564 120 32	role=staticText label=2 Wochen
 276 564 47 32	role=button label=Verringern actionable=True
 323 564 47 32	role=button label=Erhöhen actionable=True
 32 618 299 89	role=other label=Wochentage
@@ -100,8 +100,8 @@
 16 452 370 30	text=Zeitplan lines=1
 32 504 85 32	text=Wie oft lines=1
 133 503 209 35	text=Alle paar Wochen an bestimmten Tagen lines=1
-32 564 107 32	text=Intervall lines=1
-147 564 120 32	text=2 Wochen lines=1
+32 564 108 32	text=Intervall lines=1
+148 564 120 32	text=2 Wochen lines=1
 44 622 38 32	text=Mo lines=1
 114 622 24 32	text=Di lines=1
 170 622 29 32	text=Mi lines=1
@@ -109,13 +109,13 @@
 296 622 23 32	text=Fr lines=1
 44 670 30 32	text=Sa lines=1
 106 670 31 32	text=So lines=1
-32 618 0 0	text=Mo
-32 618 0 0	text=Di
-32 618 0 0	text=Mi
-32 618 0 0	text=Do
-32 618 0 0	text=Fr
-32 618 0 0	text=Sa
-32 618 0 0	text=So
+32 618 37 68	text=Mo lines=2
+32 618 24 32	text=Di lines=1
+32 618 29 32	text=Mi lines=1
+32 618 33 32	text=Do lines=1
+32 618 23 32	text=Fr lines=1
+32 618 30 32	text=Sa lines=1
+32 618 31 32	text=So lines=1
 16 739 370 30	text=Erinnerungszeiten lines=1
 44 789 76 35	text=08:00 lines=1
 32 895 187 32	text=Zeit hinzufügen lines=1
@@ -134,7 +134,7 @@
 32 440 51 18	role=staticText label=Wie oft
 99 438 271 20	role=button label=Wie oft value=Alle paar Wochen an bestimmten Tagen actionable=True
 32 500 158 18	role=staticText label=Intervall
-198 500 70 18	role=staticText label=2 Wochen
+198 500 69 18	role=staticText label=2 Wochen
 276 493 47 32	role=button label=Verringern actionable=True
 323 493 47 32	role=button label=Erhöhen actionable=True
 32 553 338 32	role=other label=Wochentage
@@ -164,7 +164,7 @@
 32 440 51 18	text=Wie oft lines=1
 99 438 255 20	text=Alle paar Wochen an bestimmten Tagen lines=1
 32 500 158 18	text=Intervall lines=1
-198 500 70 18	text=2 Wochen lines=1
+198 500 69 18	text=2 Wochen lines=1
 43 560 22 18	text=Mo lines=1
 96 560 14 18	text=Di lines=1
 143 560 17 18	text=Mi lines=1
@@ -172,17 +172,17 @@
 242 560 14 18	text=Fr lines=1
 289 560 18 18	text=Sa lines=1
 337 560 18 18	text=So lines=1
-32 553 0 0	text=Mo
-32 553 0 0	text=Di
-32 553 0 0	text=Mi
-32 553 0 0	text=Do
-32 553 0 0	text=Fr
-32 553 0 0	text=Sa
-32 553 0 0	text=So
+32 553 22 18	text=Mo lines=1
+32 553 14 18	text=Di lines=1
+32 553 17 18	text=Mi lines=1
+32 553 19 18	text=Do lines=1
+32 553 14 18	text=Fr lines=1
+32 553 18 18	text=Sa lines=1
+32 553 18 18	text=So lines=1
 16 623 370 15	text=Erinnerungszeiten lines=1
 44 666 46 20	text=08:00 lines=1
 70 727 110 18	text=Zeit hinzufügen lines=1
-32 723 0 0	text=Zeit hinzufügen
+32 723 110 18	text=Zeit hinzufügen lines=1
 16 790 370 15	text=Behandlungszeitraum lines=1
 32 834 80 18	text=Beginnt am lines=1
 250 833 108 20	text=30. Nov. 2026 lines=1
@@ -217,7 +217,7 @@
 217 840 153 34	role=button label=2026년 11월 30일 actionable=True
 32 903 338 28	role=switch label=종료일 없음 value=1 actionable=True
 16 963 370 44	id=med.add.advanced role=button label=고급 value=접힘 actionable=True
-175 88 51 25	role=staticText label=약 추가 heading=True
+175 87 51 25	role=staticText label=약 추가 heading=True
 16 78 44 44	id=hl.sheet.close role=button label=취소 actionable=True
 342 78 44 44	id=hl.sheet.confirm role=button label=추가 actionable=True
 32 174 338 20	text=Ozempic lines=1
@@ -236,20 +236,20 @@
 242 564 14 22	text=금 lines=1
 291 564 14 22	text=토 lines=1
 339 564 14 22	text=일 lines=1
-32 559 0 0	text=월
-32 559 0 0	text=화
-32 559 0 0	text=수
-32 559 0 0	text=목
-32 559 0 0	text=금
-32 559 0 0	text=토
-32 559 0 0	text=일
+32 559 14 22	text=월 lines=1
+32 559 14 22	text=화 lines=1
+32 559 14 22	text=수 lines=1
+32 559 14 22	text=목 lines=1
+32 559 14 22	text=금 lines=1
+32 559 14 22	text=토 lines=1
+32 559 14 22	text=일 lines=1
 16 629 370 19	text=알림 시각 lines=1
 44 674 71 25	text=오전 8:00 lines=1
 70 735 59 22	text=시각 추가 lines=1
-32 733 0 0	text=시각 추가
+32 733 59 22	text=시각 추가 lines=1
 16 800 370 19	text=복용 기간 lines=1
 32 846 42 22	text=시작일 lines=1
 229 844 129 25	text=2026년 11월 30일 lines=1
 32 906 73 22	text=종료일 없음 lines=1
 178 974 28 22	text=고급 lines=1
-175 88 51 25	text=약 추가 lines=1
+175 87 51 25	text=약 추가 lines=1

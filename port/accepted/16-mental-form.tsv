@@ -1,0 +1,116 @@
+# englishDark
+16 128 44 44	id=mentalHealth.step.previous role=button label=Previous actionable=True
+64 140 274 20	role=staticText label=Question 3 of 9 heading=True
+342 128 44 44	id=mentalHealth.step.next role=button label=Next actionable=True
+16 180 370 6	id=mentalHealth.progressLine role=other
+16 210 370 82	id=mentalHealth.item.2.text role=staticText label=Erfundene Frage Nummer 3 mit einem Satz, der über zwei Zeilen geht heading=True
+32 312 338 44	id=mentalHealth.item.2.option.0 role=button label=Gar nicht actionable=True
+32 372 338 44	id=mentalHealth.item.2.option.1 role=button label=An einzelnen Tagen actionable=True
+32 432 338 44	id=mentalHealth.item.2.option.2 role=button label=An vielen Tagen actionable=True
+32 492 338 44	id=mentalHealth.item.2.option.3 role=button label=An fast allen Tagen actionable=True
+143 74 116 20	role=staticText label=PHQ-9 (mood) heading=True
+16 62 44 44	id=mentalHealth.abort role=button label=Cancel actionable=True
+64 140 274 20	text=Question 3 of 9
+140 140 72 20	text=Question lines=1
+216 140 11 20	text=3 lines=1
+230 140 17 20	text=of lines=1
+251 140 11 20	text=9 lines=1
+64 140 0 0	text=a a
+64 140 0 0	text=aa
+16 210 370 82	text=Erfundene Frage Nummer 3 mit einem Satz, der über zwei Zeilen geht lines=3
+32 312 338 44	text=Gar nicht
+32 325 64 18	text=Gar nicht lines=1
+32 372 338 44	text=An einzelnen Tagen
+32 385 139 18	text=An einzelnen Tagen lines=1
+32 432 338 44	text=An vielen Tagen
+32 445 113 18	text=An vielen Tagen lines=1
+32 492 338 44	text=An fast allen Tagen
+32 505 135 18	text=An fast allen Tagen lines=1
+143 74 116 20	text=PHQ-9 (mood) lines=1
+# germanLargestFont
+16 128 64 64	id=mentalHealth.step.previous role=button label=Zurück actionable=True
+84 143 234 35	role=staticText label=Frage 3 von 9 heading=True
+322 128 64 64	id=mentalHealth.step.next role=button label=Weiter actionable=True
+16 200 370 6	id=mentalHealth.progressLine role=other
+16 230 370 176	id=mentalHealth.item.2.text role=staticText label=Erfundene Frage Nummer 3 mit einem Satz, der über zwei Zeilen geht heading=True
+32 426 338 44	id=mentalHealth.item.2.option.0 role=button label=Gar nicht actionable=True
+32 486 338 44	id=mentalHealth.item.2.option.1 role=button label=An einzelnen Tagen actionable=True
+32 546 338 44	id=mentalHealth.item.2.option.2 role=button label=An vielen Tagen actionable=True
+32 606 338 44	id=mentalHealth.item.2.option.3 role=button label=An fast allen Tagen actionable=True
+126 74 150 20	role=staticText label=PHQ-9 (Stimmung) heading=True
+16 62 44 44	id=mentalHealth.abort role=button label=Abbrechen actionable=True
+84 143 234 35	text=Frage 3 von 9
+111 143 75 35	text=Frage lines=1
+193 143 18 35	text=3 lines=1
+218 143 48 35	text=von lines=1
+273 143 18 35	text=9 lines=1
+84 143 0 0	text=a a
+84 143 0 0	text=aa
+16 230 370 176	text=Erfundene Frage Nummer 3 mit einem Satz, der über zwei Zeilen geht lines=4
+32 426 338 44	text=Gar nicht
+32 432 109 32	text=Gar nicht lines=1
+32 486 338 44	text=An einzelnen Tagen
+32 492 234 32	text=An einzelnen Tagen lines=1
+32 546 338 44	text=An vielen Tagen
+32 552 190 32	text=An vielen Tagen lines=1
+32 606 338 44	text=An fast allen Tagen
+32 612 227 32	text=An fast allen Tagen lines=1
+126 74 150 20	text=PHQ-9 (Stimmung) lines=1
+# germanLight
+16 128 44 44	id=mentalHealth.step.previous role=button label=Zurück actionable=True
+64 140 274 20	role=staticText label=Frage 3 von 9 heading=True
+342 128 44 44	id=mentalHealth.step.next role=button label=Weiter actionable=True
+16 180 370 6	id=mentalHealth.progressLine role=other
+16 210 370 82	id=mentalHealth.item.2.text role=staticText label=Erfundene Frage Nummer 3 mit einem Satz, der über zwei Zeilen geht heading=True
+32 312 338 44	id=mentalHealth.item.2.option.0 role=button label=Gar nicht actionable=True
+32 372 338 44	id=mentalHealth.item.2.option.1 role=button label=An einzelnen Tagen actionable=True
+32 432 338 44	id=mentalHealth.item.2.option.2 role=button label=An vielen Tagen actionable=True
+32 492 338 44	id=mentalHealth.item.2.option.3 role=button label=An fast allen Tagen actionable=True
+126 74 150 20	role=staticText label=PHQ-9 (Stimmung) heading=True
+16 62 44 44	id=mentalHealth.abort role=button label=Abbrechen actionable=True
+64 140 274 20	text=Frage 3 von 9
+147 140 45 20	text=Frage lines=1
+196 140 11 20	text=3 lines=1
+211 140 30 20	text=von lines=1
+244 140 11 20	text=9 lines=1
+64 140 0 0	text=a a
+64 140 0 0	text=aa
+16 210 370 82	text=Erfundene Frage Nummer 3 mit einem Satz, der über zwei Zeilen geht lines=3
+32 312 338 44	text=Gar nicht
+32 325 64 18	text=Gar nicht lines=1
+32 372 338 44	text=An einzelnen Tagen
+32 385 139 18	text=An einzelnen Tagen lines=1
+32 432 338 44	text=An vielen Tagen
+32 445 113 18	text=An vielen Tagen lines=1
+32 492 338 44	text=An fast allen Tagen
+32 505 135 18	text=An fast allen Tagen lines=1
+126 74 150 20	text=PHQ-9 (Stimmung) lines=1
+# koreanLight
+16 128 44 44	id=mentalHealth.step.previous role=button label=이전 actionable=True
+64 138 274 25	role=staticText label=9개 중 3번째 질문 heading=True
+342 128 44 44	id=mentalHealth.step.next role=button label=다음 actionable=True
+16 180 370 6	id=mentalHealth.progressLine role=other
+16 210 370 82	id=mentalHealth.item.2.text role=staticText label=Erfundene Frage Nummer 3 mit einem Satz, der über zwei Zeilen geht heading=True
+32 312 338 44	id=mentalHealth.item.2.option.0 role=button label=Gar nicht actionable=True
+32 372 338 44	id=mentalHealth.item.2.option.1 role=button label=An einzelnen Tagen actionable=True
+32 432 338 44	id=mentalHealth.item.2.option.2 role=button label=An vielen Tagen actionable=True
+32 492 338 44	id=mentalHealth.item.2.option.3 role=button label=An fast allen Tagen actionable=True
+150 71 102 25	role=staticText label=PHQ-9 (기분) heading=True
+16 62 44 44	id=mentalHealth.abort role=button label=취소 actionable=True
+64 138 274 25	text=9개 중 3번째 질문
+137 138 27 25	text=9개 lines=1
+168 138 16 25	text=중 lines=1
+188 138 42 25	text=3번째 lines=1
+234 138 32 25	text=질문 lines=1
+64 138 0 0	text=a a
+64 138 0 0	text=aa
+16 210 370 82	text=Erfundene Frage Nummer 3 mit einem Satz, der über zwei Zeilen geht lines=3
+32 312 338 44	text=Gar nicht
+32 325 64 18	text=Gar nicht lines=1
+32 372 338 44	text=An einzelnen Tagen
+32 385 139 18	text=An einzelnen Tagen lines=1
+32 432 338 44	text=An vielen Tagen
+32 445 113 18	text=An vielen Tagen lines=1
+32 492 338 44	text=An fast allen Tagen
+32 505 135 18	text=An fast allen Tagen lines=1
+150 71 102 25	text=PHQ-9 (기분) lines=1

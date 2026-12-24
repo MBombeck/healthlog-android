@@ -48,19 +48,19 @@
 32 995 338 130	role=staticText label=Genommen
 172 74 58 20	role=staticText label=Verlauf heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
-322 62 64 44	role=button label=Verlauf filtern actionable=True
+342 62 44 44	role=button label=Verlauf filtern actionable=True
 16 136 370 35	text=Verlauf lines=1
 32 187 182 32	text=30. Nov., 08:05 lines=1
 32 221 48 29	text=Web lines=1
-32 254 81 32	text=10 mg lines=1
+32 254 80 32	text=10 mg lines=1
 32 288 125 29	text=Genommen lines=1
 32 333 168 32	text=29. Nov., 11:20 lines=1
 32 367 299 29	text=Für die Dosis um 08:00, Web lines=1
-32 400 81 32	text=10 mg lines=1
+32 400 80 32	text=10 mg lines=1
 32 434 230 29	text=Verspätet genommen lines=1
 32 479 173 32	text=28. Nov., 17:00 lines=1
 32 513 338 61	text=Fällig gewesen: 08:00, Erinnerung lines=2
-32 578 64 32	text=5 mg lines=1
+32 578 63 32	text=5 mg lines=1
 32 612 177 29	text=Außerplanmäßig lines=1
 32 657 182 32	text=28. Nov., 08:00 lines=1
 32 693 94 29	text=Verpasst lines=1
@@ -69,11 +69,11 @@
 32 805 153 29	text=Übersprungen lines=1
 32 849 175 32	text=26. Nov., 08:01 lines=1
 32 884 179 29	text=Web, Zugeordnet lines=1
-32 916 81 32	text=10 mg lines=1
+32 916 80 32	text=10 mg lines=1
 32 951 125 29	text=Genommen lines=1
 32 995 175 32	text=25. Nov., 08:01 lines=1
 32 1030 48 29	text=Web lines=1
-32 1062 81 32	text=10 mg lines=1
+32 1062 80 32	text=10 mg lines=1
 32 1097 125 29	text=Genommen lines=1
 172 74 58 20	text=Verlauf lines=1
 # germanLight
@@ -124,7 +124,7 @@
 32 417 338 44	role=staticText label=건너뜀
 32 477 338 44	role=staticText label=복용함
 32 537 338 44	role=staticText label=복용함
-185 72 32 25	role=staticText label=기록 heading=True
+185 71 32 25	role=staticText label=기록 heading=True
 16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
 342 62 44 44	role=button label=기록 필터 actionable=True
 16 136 370 25	text=기록 lines=1
@@ -153,4 +153,4 @@
 32 562 11 18	text=웹 lines=1
 324 540 46 18	text=10 mg lines=1
 336 560 34 18	text=복용함 lines=1
-185 72 32 25	text=기록 lines=1
+185 71 32 25	text=기록 lines=1

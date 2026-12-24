@@ -6,8 +6,8 @@
 28 512 242 33	text=Reminders on time lines=1
 28 557 346 64	text=To save battery, Android holds apps back. Allow HealthLog to remind you at the exact minute, also while the phone sleeps. lines=3
 175 754 51 24	text=Allow lines=1
-175 754 0 0	text=Allow
-175 754 0 0	text=Allow
+175 754 51 24	text=Allow lines=1
+175 754 51 24	text=Allow lines=1
 183 815 37 18	text=Later lines=1
 # germanLargestFont
 20 137 315 45	role=staticText label=Pünktlich erinnern
@@ -17,10 +17,10 @@
 20 137 315 45	text=Pünktlich erinnern lines=1
 20 194 362 185	text=Um Akku zu sparen, bremst Android Apps aus. Erlaube HealthLog, auf die Minute zu erinnern, auch wenn das Telefon schläft. lines=5
 133 754 135 41	text=Erlauben lines=1
-133 754 0 0	text=Erlauben
+133 754 135 41	text=Erlauben
 133 754 0 0	text=a a
 133 754 0 0	text=aa
-133 754 0 0	text=Erlauben
+133 754 135 41	text=Erlauben lines=1
 160 816 81 32	text=Später lines=1
 # germanLight
 28 512 238 33	role=staticText label=Pünktlich erinnern
@@ -30,8 +30,8 @@
 28 512 238 33	text=Pünktlich erinnern lines=1
 28 557 346 64	text=Um Akku zu sparen, bremst Android Apps aus. Erlaube HealthLog, auf die Minute zu erinnern, auch wenn das Telefon schläft. lines=3
 160 754 82 24	text=Erlauben lines=1
-160 754 0 0	text=Erlauben
-160 754 0 0	text=Erlauben
+160 754 82 24	text=Erlauben lines=1
+160 754 82 24	text=Erlauben lines=1
 178 815 47 18	text=Später lines=1
 # koreanLight
 28 512 163 41	role=staticText label=제시간에 알림
@@ -41,6 +41,6 @@
 28 512 163 41	text=제시간에 알림 lines=1
 28 565 346 69	text=배터리를 아끼기 위해 Android는 앱을 제한해요. 휴대폰이 잠자기 상태일 때도 HealthLog가 정확한 시각에 알릴 수 있도록 허용해 주세요. lines=3
 182 751 37 30	text=허용 lines=1
-182 751 0 0	text=허용
-182 751 0 0	text=허용
+182 751 37 30	text=허용 lines=1
+182 751 37 30	text=허용 lines=1
 180 813 42 22	text=나중에 lines=1

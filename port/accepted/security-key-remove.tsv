@@ -1,0 +1,60 @@
+# englishDark
+16 144 370 38	role=staticText label=Remove “Blue key” as a second factor? Confirm with your identity.
+16 198 93 14	role=staticText label=6-digit app code
+28 228 346 20	role=textField label=6-digit app code actionable=True
+16 273 370 48	role=button label=Confirm with app code actionable=True
+169 90 64 20	role=staticText label=Remove heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Close actionable=True
+16 144 370 38	text=Remove “Blue key” as a second factor? Confirm with your identity. lines=2
+16 198 93 14	text=6-digit app code lines=1
+28 228 346 20	lines=1
+111 287 179 20	text=Confirm with app code lines=1
+111 287 177 20	text=Confirm with app code lines=1
+111 287 177 20	text=Confirm with app code lines=1
+169 90 64 20	text=Remove lines=1
+# germanLargestFont
+16 144 370 104	role=staticText label=„Blue key“ als zweiten Faktor entfernen? Bestätige mit deiner Identität.
+16 264 218 29	role=staticText label=6-stelliger App-Code
+28 309 346 35	role=textField label=6-stelliger App-Code actionable=True
+16 368 370 48	role=button label=Mit App-Code bestätigen actionable=True
+162 90 77 20	role=staticText label=Entfernen heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Schließen actionable=True
+16 144 370 104	text=„Blue key“ als zweiten Faktor entfernen? Bestätige mit deiner Identität. lines=3
+16 264 218 29	text=6-stelliger App-Code lines=1
+28 309 346 35	lines=1
+35 374 332 35	text=Mit App-Code bestätigen lines=1
+35 374 333 35	text=Mit App-Code bestätigen
+35 374 0 0	text=a a
+35 374 0 0	text=aa
+35 374 43 35	text=Mit lines=1
+35 374 137 35	text=App-Code lines=1
+35 374 140 35	text=bestätigen lines=1
+162 90 77 20	text=Entfernen lines=1
+# germanLight
+16 144 370 38	role=staticText label=„Blue key“ als zweiten Faktor entfernen? Bestätige mit deiner Identität.
+16 198 118 14	role=staticText label=6-stelliger App-Code
+28 228 346 20	role=textField label=6-stelliger App-Code actionable=True
+16 273 370 48	role=button label=Mit App-Code bestätigen actionable=True
+162 90 77 20	role=staticText label=Entfernen heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Schließen actionable=True
+16 144 370 38	text=„Blue key“ als zweiten Faktor entfernen? Bestätige mit deiner Identität. lines=2
+16 198 118 14	text=6-stelliger App-Code lines=1
+28 228 346 20	lines=1
+101 287 199 20	text=Mit App-Code bestätigen lines=1
+101 287 197 20	text=Mit App-Code bestätigen lines=1
+101 287 197 20	text=Mit App-Code bestätigen lines=1
+162 90 77 20	text=Entfernen lines=1
+# koreanLight
+16 144 370 42	role=staticText label=“Blue key”을(를) 2단계 인증 수단에서 삭제할까요? 본인 확인이 필요해요.
+16 202 96 18	role=staticText label=인증 앱 6자리 코드
+28 236 346 20	role=textField label=인증 앱 6자리 코드 actionable=True
+16 280 370 48	role=button label=인증 앱 코드로 확인 actionable=True
+185 87 32 25	role=staticText label=삭제 heading=True
+16 78 44 44	id=hl.sheet.close role=button label=닫기 actionable=True
+16 144 370 42	text=“Blue key”을(를) 2단계 인증 수단에서 삭제할까요? 본인 확인이 필요해요. lines=2
+16 202 96 18	text=인증 앱 6자리 코드 lines=1
+28 236 346 20	lines=1
+132 292 137 25	text=인증 앱 코드로 확인 lines=1
+132 292 135 25	text=인증 앱 코드로 확인 lines=1
+132 292 135 25	text=인증 앱 코드로 확인 lines=1
+185 87 32 25	text=삭제 lines=1

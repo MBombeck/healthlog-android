@@ -1,0 +1,160 @@
+# englishDark
+0 0 402 874	id=life.screen role=other
+32 136 338 44	id=life.section.tobacco role=other
+32 136 338 44	id=life.section.tobacco.header role=button label=Smoking and nicotine, Last confirmed on March 1, 2026 value=Collapsed actionable=True
+32 196 338 44	id=life.section.alcohol role=other
+32 196 338 44	id=life.section.alcohol.header role=button label=Alcohol, Not answered yet value=Collapsed actionable=True
+32 256 338 44	id=life.section.activity role=other
+32 256 338 44	id=life.section.activity.header role=button label=Activity and sitting, Last confirmed on March 1, 2026 value=Collapsed actionable=True
+32 316 338 44	id=life.section.work role=other
+32 316 338 44	id=life.section.work.header role=button label=Work and rhythm, Last confirmed on March 1, 2026 value=Collapsed actionable=True
+32 376 338 44	id=life.section.habits role=other
+32 376 338 44	id=life.section.habits.header role=button label=Sleep, diet and caffeine, Last confirmed on March 1, 2026 value=Collapsed actionable=True
+32 436 338 44	id=life.section.goals role=other
+32 436 338 44	id=life.section.goals.header role=button label=Goals, Last confirmed on March 1, 2026 value=Collapsed actionable=True
+16 504 370 191	id=life.screening role=other
+32 520 338 18	role=staticText label=Screening hints heading=True
+32 562 338 87	id=life.screening.lung_ldct role=staticText label=Low-dose CT for lung cancer, Does not apply to you, Fewer than 15 pack-years.
+32 619 255 30	role=button label=Source: G-BA, Beschluss vom 18.06.2025 (Deutschland) actionable=True
+32 665 331 14	role=staticText label=This is a hint only; set a reminder yourself if you want one.
+126 74 150 20	role=staticText label=Life circumstances heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+70 141 151 18	text=Smoking and nicotine lines=1
+70 161 187 14	text=Last confirmed on March 1, 2026 lines=1
+70 201 53 18	text=Alcohol lines=1
+70 221 99 14	text=Not answered yet lines=1
+70 261 131 18	text=Activity and sitting lines=1
+70 281 187 14	text=Last confirmed on March 1, 2026 lines=1
+70 321 121 18	text=Work and rhythm lines=1
+70 341 187 14	text=Last confirmed on March 1, 2026 lines=1
+70 381 167 18	text=Sleep, diet and caffeine lines=1
+70 401 187 14	text=Last confirmed on March 1, 2026 lines=1
+70 441 40 18	text=Goals lines=1
+70 461 187 14	text=Last confirmed on March 1, 2026 lines=1
+32 520 338 18	text=Screening hints lines=1
+32 562 208 18	text=Low-dose CT for lung cancer lines=1
+32 582 149 18	text=Does not apply to you lines=1
+32 602 149 14	text=Fewer than 15 pack-years. lines=1
+32 619 326 30	text=Source: G-BA, Beschluss vom 18.06.2025 (Deutschland) lines=2
+32 665 331 14	text=This is a hint only; set a reminder yourself if you want one. lines=1
+126 74 150 20	text=Life circumstances lines=1
+# germanLargestFont
+0 0 402 874	id=life.screen role=other
+32 136 338 146	id=life.section.tobacco role=other
+32 136 338 146	id=life.section.tobacco.header role=button label=Rauchen und Nikotin, Zuletzt bestätigt am 1. März 2026 value=Eingeklappt actionable=True
+32 298 338 114	id=life.section.alcohol role=other
+32 298 338 114	id=life.section.alcohol.header role=button label=Alkohol, Noch nicht beantwortet value=Eingeklappt actionable=True
+32 427 338 146	id=life.section.activity role=other
+32 427 338 146	id=life.section.activity.header role=button label=Bewegung und Sitzen, Zuletzt bestätigt am 1. März 2026 value=Eingeklappt actionable=True
+32 589 338 146	id=life.section.work role=other
+32 589 338 146	id=life.section.work.header role=button label=Arbeit und Rhythmus, Zuletzt bestätigt am 1. März 2026 value=Eingeklappt actionable=True
+32 751 338 182	id=life.section.habits role=other
+32 751 338 182	id=life.section.habits.header role=button label=Schlaf, Ernährung und Koffein, Zuletzt bestätigt am 1. März 2026 value=Eingeklappt actionable=True
+32 948 338 146	id=life.section.goals role=other
+32 948 338 146	id=life.section.goals.header role=button label=Ziele, Zuletzt bestätigt am 1. März 2026 value=Eingeklappt actionable=True
+16 1118 370 433	id=life.screening role=other
+32 1134 338 68	role=staticText label=Hinweise zur Früherkennung heading=True
+32 1227 338 232	id=life.screening.lung_ldct role=staticText label=Lungenkrebs-Früherkennung mit Niedrigdosis-CT, Gilt nicht für dich, Weniger als 15 Packungsjahre.
+32 1398 337 61	role=button label=Quelle: G-BA, Beschluss vom 18.06.2025 (Deutschland) actionable=True
+32 1475 338 61	role=staticText label=Nur ein Hinweis; eine Erinnerung legst du bei Bedarf selbst an.
+133 74 137 20	role=staticText label=Lebensumstände heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+32 187 248 32	text=Rauchen und Nikotin lines=1
+32 221 307 61	text=Zuletzt bestätigt am 1. März 2026 lines=2
+32 348 89 32	text=Alkohol lines=1
+32 383 243 29	text=Noch nicht beantwortet lines=1
+32 478 261 32	text=Bewegung und Sitzen lines=1
+32 512 307 61	text=Zuletzt bestätigt am 1. März 2026 lines=2
+32 640 252 32	text=Arbeit und Rhythmus lines=1
+32 674 307 61	text=Zuletzt bestätigt am 1. März 2026 lines=2
+32 801 307 68	text=Schlaf, Ernährung und Koffein lines=2
+32 872 307 61	text=Zuletzt bestätigt am 1. März 2026 lines=2
+32 999 58 32	text=Ziele lines=1
+32 1033 307 61	text=Zuletzt bestätigt am 1. März 2026 lines=2
+32 1134 338 68	text=Hinweise zur Früherkennung lines=2
+32 1227 338 104	text=Lungenkrebs-Früherkennung mit Niedrigdosis-CT lines=3
+32 1333 198 32	text=Gilt nicht für dich lines=1
+32 1367 312 29	text=Weniger als 15 Packungsjahre. lines=1
+32 1398 317 61	text=Quelle: G-BA, Beschluss vom 18.06.2025 (Deutschland) lines=2
+32 1475 338 61	text=Nur ein Hinweis; eine Erinnerung legst du bei Bedarf selbst an. lines=2
+133 74 137 20	text=Lebensumstände lines=1
+# germanLight
+0 0 402 874	id=life.screen role=other
+32 136 338 44	id=life.section.tobacco role=other
+32 136 338 44	id=life.section.tobacco.header role=button label=Rauchen und Nikotin, Zuletzt bestätigt am 1. März 2026 value=Eingeklappt actionable=True
+32 196 338 44	id=life.section.alcohol role=other
+32 196 338 44	id=life.section.alcohol.header role=button label=Alkohol, Noch nicht beantwortet value=Eingeklappt actionable=True
+32 256 338 44	id=life.section.activity role=other
+32 256 338 44	id=life.section.activity.header role=button label=Bewegung und Sitzen, Zuletzt bestätigt am 1. März 2026 value=Eingeklappt actionable=True
+32 316 338 44	id=life.section.work role=other
+32 316 338 44	id=life.section.work.header role=button label=Arbeit und Rhythmus, Zuletzt bestätigt am 1. März 2026 value=Eingeklappt actionable=True
+32 376 338 44	id=life.section.habits role=other
+32 376 338 44	id=life.section.habits.header role=button label=Schlaf, Ernährung und Koffein, Zuletzt bestätigt am 1. März 2026 value=Eingeklappt actionable=True
+32 436 338 44	id=life.section.goals role=other
+32 436 338 44	id=life.section.goals.header role=button label=Ziele, Zuletzt bestätigt am 1. März 2026 value=Eingeklappt actionable=True
+16 504 370 211	id=life.screening role=other
+32 520 338 18	role=staticText label=Hinweise zur Früherkennung heading=True
+32 562 338 91	id=life.screening.lung_ldct role=staticText label=Lungenkrebs-Früherkennung mit Niedrigdosis-CT, Gilt nicht für dich, Weniger als 15 Packungsjahre.
+32 639 338 14	role=button label=Quelle: G-BA, Beschluss vom 18.06.2025 (Deutschland) actionable=True
+32 669 338 30	role=staticText label=Nur ein Hinweis; eine Erinnerung legst du bei Bedarf selbst an.
+133 74 137 20	role=staticText label=Lebensumstände heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+70 141 145 18	text=Rauchen und Nikotin lines=1
+70 161 188 14	text=Zuletzt bestätigt am 1. März 2026 lines=1
+70 201 52 18	text=Alkohol lines=1
+70 221 133 14	text=Noch nicht beantwortet lines=1
+70 261 153 18	text=Bewegung und Sitzen lines=1
+70 281 188 14	text=Zuletzt bestätigt am 1. März 2026 lines=1
+70 321 148 18	text=Arbeit und Rhythmus lines=1
+70 341 188 14	text=Zuletzt bestätigt am 1. März 2026 lines=1
+70 381 210 18	text=Schlaf, Ernährung und Koffein lines=1
+70 401 188 14	text=Zuletzt bestätigt am 1. März 2026 lines=1
+70 441 35 18	text=Ziele lines=1
+70 461 188 14	text=Zuletzt bestätigt am 1. März 2026 lines=1
+32 520 338 18	text=Hinweise zur Früherkennung lines=1
+32 562 338 38	text=Lungenkrebs-Früherkennung mit Niedrigdosis-CT lines=2
+32 602 118 18	text=Gilt nicht für dich lines=1
+32 622 171 14	text=Weniger als 15 Packungsjahre. lines=1
+32 639 326 14	text=Quelle: G-BA, Beschluss vom 18.06.2025 (Deutschland) lines=1
+32 669 338 30	text=Nur ein Hinweis; eine Erinnerung legst du bei Bedarf selbst an. lines=2
+133 74 137 20	text=Lebensumstände lines=1
+# koreanLight
+0 0 402 874	id=life.screen role=other
+32 136 338 44	id=life.section.tobacco role=other
+32 136 338 44	id=life.section.tobacco.header role=button label=흡연과 니코틴, 마지막 확인: 2026년 3월 1일 value=접힘 actionable=True
+32 196 338 44	id=life.section.alcohol role=other
+32 196 338 44	id=life.section.alcohol.header role=button label=음주, 아직 답하지 않음 value=접힘 actionable=True
+32 256 338 44	id=life.section.activity role=other
+32 256 338 44	id=life.section.activity.header role=button label=활동과 앉아 있는 시간, 마지막 확인: 2026년 3월 1일 value=접힘 actionable=True
+32 316 338 44	id=life.section.work role=other
+32 316 338 44	id=life.section.work.header role=button label=일과 생활 리듬, 마지막 확인: 2026년 3월 1일 value=접힘 actionable=True
+32 376 338 44	id=life.section.habits role=other
+32 376 338 44	id=life.section.habits.header role=button label=수면, 식사, 카페인, 마지막 확인: 2026년 3월 1일 value=접힘 actionable=True
+32 436 338 44	id=life.section.goals role=other
+32 436 338 44	id=life.section.goals.header role=button label=목표, 마지막 확인: 2026년 3월 1일 value=접힘 actionable=True
+16 504 370 198	id=life.screening role=other
+32 520 338 22	role=staticText label=검진 안내 heading=True
+32 566 338 86	id=life.screening.lung_ldct role=staticText label=폐암 저선량 CT, 해당되지 않아요, 15갑년 미만이에요.
+32 634 323 18	role=button label=출처: G-BA, Beschluss vom 18.06.2025 (Deutschland) actionable=True
+32 668 274 18	role=staticText label=안내일 뿐이에요. 알림이 필요하면 직접 만들어 주세요.
+167 71 67 25	role=staticText label=생활 환경 heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+70 137 87 22	text=흡연과 니코틴 lines=1
+70 161 149 18	text=마지막 확인: 2026년 3월 1일 lines=1
+70 197 28 22	text=음주 lines=1
+70 221 85 18	text=아직 답하지 않음 lines=1
+70 257 136 22	text=활동과 앉아 있는 시간 lines=1
+70 281 149 18	text=마지막 확인: 2026년 3월 1일 lines=1
+70 317 91 22	text=일과 생활 리듬 lines=1
+70 341 149 18	text=마지막 확인: 2026년 3월 1일 lines=1
+70 377 113 22	text=수면, 식사, 카페인 lines=1
+70 401 149 18	text=마지막 확인: 2026년 3월 1일 lines=1
+70 437 28 22	text=목표 lines=1
+70 461 149 18	text=마지막 확인: 2026년 3월 1일 lines=1
+32 520 338 22	text=검진 안내 lines=1
+32 566 97 22	text=폐암 저선량 CT lines=1
+32 590 100 22	text=해당되지 않아요 lines=1
+32 614 97 18	text=15갑년 미만이에요. lines=1
+32 634 311 18	text=출처: G-BA, Beschluss vom 18.06.2025 (Deutschland) lines=1
+32 668 274 18	text=안내일 뿐이에요. 알림이 필요하면 직접 만들어 주세요. lines=1
+167 71 67 25	text=생활 환경 lines=1

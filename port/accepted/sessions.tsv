@@ -1,0 +1,76 @@
+# englishDark
+16 136 370 15	role=staticText label=Browser sign-ins heading=True
+32 167 338 50	id=sessions.row role=staticText label=This device actions=['Sign out']
+32 234 338 44	id=sessions.row role=staticText label=Firefox on Linux, 198.51.100.x, Signed in 4 weeks ago actions=['Sign out']
+32 310 338 44	id=sessions.signOutAll.keepShareLinks role=switch label=Keep share links value=0 actionable=True
+32 370 338 44	id=sessions.signOutAllButton role=button label=Sign out everywhere actionable=True
+32 430 338 51	role=staticText label=Signs out every browser session and every other app, and ends connected AI assistants, API tokens and share links. This device stays signed in.
+139 74 124 20	role=staticText label=Active sessions heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+16 136 370 15	text=Browser sign-ins lines=1
+32 167 155 18	text=HealthLog for Android lines=1
+32 187 239 30	text=Leipzig, Germany, 203.0.113.x, Last active 21 minutes ago lines=2
+303 185 67 14	text=This device lines=1
+32 239 112 18	text=Firefox on Linux lines=1
+32 259 202 14	text=198.51.100.x, Signed in 4 weeks ago lines=1
+32 323 116 18	text=Keep share links lines=1
+32 383 145 18	text=Sign out everywhere lines=1
+32 430 338 51	text=Signs out every browser session and every other app, and ends connected AI assistants, API tokens and share links. This device stays signed in. lines=3
+139 74 124 20	text=Active sessions lines=1
+# germanLargestFont
+16 136 370 30	role=staticText label=Anmeldungen im Browser heading=True
+32 182 338 128	id=sessions.row role=staticText label=Dieses Gerät actions=['Abmelden']
+32 325 338 95	id=sessions.row role=staticText label=Firefox on Linux, 198.51.100.x, Angemeldet vor 4 Wochen actions=['Abmelden']
+32 452 338 68	id=sessions.signOutAll.keepShareLinks role=switch label=Freigabelinks behalten value=0 actionable=True
+32 537 338 44	id=sessions.signOutAllButton role=button label=Überall abmelden actionable=True
+32 597 338 203	role=staticText label=Meldet alle Browser-Sitzungen und alle anderen Apps ab und beendet verbundene KI-Assistenten, API-Tokens und Freigabelinks. Dieses Gerät bleibt angemeldet.
+134 74 134 20	role=staticText label=Aktive Sitzungen heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+16 136 370 30	text=Anmeldungen im Browser lines=1
+32 182 264 32	text=HealthLog for Android lines=1
+32 216 338 61	text=Leipzig, Germany, 203.0.113.x, Zuletzt aktiv vor 21 Minuten lines=2
+32 281 137 29	text=Dieses Gerät lines=1
+32 325 190 32	text=Firefox on Linux lines=1
+32 360 338 61	text=198.51.100.x, Angemeldet vor 4 Wochen lines=2
+32 452 265 68	text=Freigabelinks behalten lines=2
+32 543 209 32	text=Überall abmelden lines=1
+32 597 338 203	text=Meldet alle Browser-Sitzungen und alle anderen Apps ab und beendet verbundene KI-Assistenten, API-Tokens und Freigabelinks. Dieses Gerät bleibt angemeldet. lines=6
+134 74 134 20	text=Aktive Sitzungen lines=1
+# germanLight
+16 136 370 15	role=staticText label=Anmeldungen im Browser heading=True
+32 167 338 50	id=sessions.row role=staticText label=Dieses Gerät actions=['Abmelden']
+32 234 338 44	id=sessions.row role=staticText label=Firefox on Linux, 198.51.100.x, Angemeldet vor 4 Wochen actions=['Abmelden']
+32 310 338 44	id=sessions.signOutAll.keepShareLinks role=switch label=Freigabelinks behalten value=0 actionable=True
+32 370 338 44	id=sessions.signOutAllButton role=button label=Überall abmelden actionable=True
+32 430 338 51	role=staticText label=Meldet alle Browser-Sitzungen und alle anderen Apps ab und beendet verbundene KI-Assistenten, API-Tokens und Freigabelinks. Dieses Gerät bleibt angemeldet.
+134 74 134 20	role=staticText label=Aktive Sitzungen heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+16 136 370 15	text=Anmeldungen im Browser lines=1
+32 167 155 18	text=HealthLog for Android lines=1
+32 187 232 30	text=Leipzig, Germany, 203.0.113.x, Zuletzt aktiv vor 21 Minuten lines=2
+296 185 74 14	text=Dieses Gerät lines=1
+32 239 112 18	text=Firefox on Linux lines=1
+32 259 224 14	text=198.51.100.x, Angemeldet vor 4 Wochen lines=1
+32 323 159 18	text=Freigabelinks behalten lines=1
+32 383 124 18	text=Überall abmelden lines=1
+32 430 338 51	text=Meldet alle Browser-Sitzungen und alle anderen Apps ab und beendet verbundene KI-Assistenten, API-Tokens und Freigabelinks. Dieses Gerät bleibt angemeldet. lines=3
+134 74 134 20	text=Aktive Sitzungen lines=1
+# koreanLight
+16 136 370 19	role=staticText label=브라우저 로그인 heading=True
+32 171 338 54	id=sessions.row role=staticText label=이 기기 actions=['로그아웃']
+32 241 338 44	id=sessions.row role=staticText label=Firefox on Linux, 198.51.100.x, 로그인: 4주 전 actions=['로그아웃']
+32 317 338 44	id=sessions.signOutAll.keepShareLinks role=switch label=공유 링크 유지 value=0 actionable=True
+32 377 338 44	id=sessions.signOutAllButton role=button label=모든 기기에서 로그아웃 actionable=True
+32 437 338 55	role=staticText label=모든 브라우저 세션과 다른 앱에서 로그아웃하고, 연결된 AI 어시스턴트, API 토큰, 공유 링크를 종료해요. 이 기기는 로그인 상태로 유지돼요.
+167 71 67 25	role=staticText label=활성 세션 heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+16 136 370 19	text=브라우저 로그인 lines=1
+32 171 155 18	text=HealthLog for Android lines=1
+32 191 269 34	text=Leipzig, Germany, 203.0.113.x, 마지막 활동: 21분 전 lines=2
+333 189 37 18	text=이 기기 lines=1
+32 244 112 18	text=Firefox on Linux lines=1
+32 264 148 18	text=198.51.100.x, 로그인: 4주 전 lines=1
+32 328 91 22	text=공유 링크 유지 lines=1
+32 388 146 22	text=모든 기기에서 로그아웃 lines=1
+32 437 338 55	text=모든 브라우저 세션과 다른 앱에서 로그아웃하고, 연결된 AI 어시스턴트, API 토큰, 공유 링크를 종료해요. 이 기기는 로그인 상태로 유지돼요. lines=3
+167 71 67 25	text=활성 세션 lines=1

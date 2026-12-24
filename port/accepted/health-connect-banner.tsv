@@ -1,0 +1,132 @@
+# englishDark
+80 28 240 20	role=staticText label=Health Connect not connected heading=True
+80 52 290 38	role=staticText label=HealthLog can't read your data in Health Connect. Tap to connect.
+80 98 61 18	id=healthkitConnectBanner.connectButton role=button label=Connect actionable=True
+149 98 58 18	id=healthkitConnectBanner.dismissButton role=button label=Not now actionable=True
+80 164 240 20	role=staticText label=Health Connect not connected heading=True
+80 189 290 38	role=staticText label=HealthLog can't read your data in Health Connect. Tap to connect.
+80 235 85 20	id=healthkitConnectBanner.connectButton role=button label=Connect actionable=True
+173 236 58 18	id=healthkitConnectBanner.dismissButton role=button label=Not now actionable=True
+80 303 240 20	role=staticText label=Health Connect not connected heading=True
+80 327 290 38	role=staticText label=You declined Health Connect. Tap to allow it in Settings.
+80 373 99 18	id=healthkitConnectBanner.connectButton role=button label=Open settings actionable=True
+187 373 58 18	id=healthkitConnectBanner.dismissButton role=button label=Not now actionable=True
+80 439 240 20	role=staticText label=Health Connect not connected heading=True
+80 463 290 38	role=staticText label=Health Connect couldn't be connected. No values were imported.
+80 509 61 18	id=healthkitConnectBanner.connectButton role=button label=Connect actionable=True
+149 509 58 18	id=healthkitConnectBanner.dismissButton role=button label=Not now actionable=True
+80 28 240 20	text=Health Connect not connected lines=1
+80 52 290 38	text=HealthLog can't read your data in Health Connect. Tap to connect. lines=2
+80 98 61 18	text=Connect lines=1
+149 98 58 18	text=Not now lines=1
+80 164 240 20	text=Health Connect not connected lines=1
+80 189 290 38	text=HealthLog can't read your data in Health Connect. Tap to connect. lines=2
+104 236 61 18	text=Connect lines=1
+173 236 58 18	text=Not now lines=1
+80 303 240 20	text=Health Connect not connected lines=1
+80 327 290 38	text=You declined Health Connect. Tap to allow it in Settings. lines=2
+80 373 99 18	text=Open settings lines=1
+187 373 58 18	text=Not now lines=1
+80 439 240 20	text=Health Connect not connected lines=1
+80 463 290 38	text=Health Connect couldn't be connected. No values were imported. lines=2
+80 509 61 18	text=Connect lines=1
+149 509 58 18	text=Not now lines=1
+# germanLargestFont
+80 28 290 72	role=staticText label=Health Connect nicht verbunden heading=True
+80 104 290 140	role=staticText label=HealthLog kann deine Daten in Health Connect nicht abrufen. Tippe zum Verbinden.
+80 253 126 32	id=healthkitConnectBanner.connectButton role=button label=Verbinden actionable=True
+214 253 118 32	id=healthkitConnectBanner.dismissButton role=button label=Nicht jetzt actionable=True
+80 333 290 72	role=staticText label=Health Connect nicht verbunden heading=True
+80 409 290 140	role=staticText label=HealthLog kann deine Daten in Health Connect nicht abrufen. Tippe zum Verbinden.
+80 558 150 32	id=healthkitConnectBanner.connectButton role=button label=Verbinden actionable=True
+238 558 118 32	id=healthkitConnectBanner.dismissButton role=button label=Nicht jetzt actionable=True
+80 638 290 72	role=staticText label=Health Connect nicht verbunden heading=True
+80 714 290 140	role=staticText label=Du hast Health Connect abgelehnt. Tippe, um es in den Einstellungen freizugeben.
+80 935 251 32	id=healthkitConnectBanner.connectButton role=button label=Einstellungen öffnen actionable=True
+339 863 31 176	id=healthkitConnectBanner.dismissButton role=button label=Nicht jetzt actionable=True
+80 1087 290 72	role=staticText label=Health Connect nicht verbunden heading=True
+80 1163 290 140	role=staticText label=Health Connect konnte nicht verbunden werden. Es wurden keine Werte übernommen.
+80 1312 126 32	id=healthkitConnectBanner.connectButton role=button label=Verbinden actionable=True
+214 1312 118 32	id=healthkitConnectBanner.dismissButton role=button label=Nicht jetzt actionable=True
+80 28 290 72	text=Health Connect nicht verbunden lines=2
+80 104 290 140	text=HealthLog kann deine Daten in Health Connect nicht abrufen. Tippe zum Verbinden. lines=4
+80 253 126 32	text=Verbinden lines=1
+214 253 118 32	text=Nicht jetzt lines=1
+80 333 290 72	text=Health Connect nicht verbunden lines=2
+80 409 290 140	text=HealthLog kann deine Daten in Health Connect nicht abrufen. Tippe zum Verbinden. lines=4
+104 558 126 32	text=Verbinden lines=1
+238 558 118 32	text=Nicht jetzt lines=1
+80 638 290 72	text=Health Connect nicht verbunden lines=2
+80 714 290 140	text=Du hast Health Connect abgelehnt. Tippe, um es in den Einstellungen freizugeben. lines=4
+80 935 251 32	text=Einstellungen öffnen lines=1
+339 863 31 176	text=Nicht jetzt lines=5
+80 1087 290 72	text=Health Connect nicht verbunden lines=2
+80 1163 290 140	text=Health Connect konnte nicht verbunden werden. Es wurden keine Werte übernommen. lines=4
+80 1312 126 32	text=Verbinden lines=1
+214 1312 118 32	text=Nicht jetzt lines=1
+# germanLight
+80 28 256 20	role=staticText label=Health Connect nicht verbunden heading=True
+80 52 290 58	role=staticText label=HealthLog kann deine Daten in Health Connect nicht abrufen. Tippe zum Verbinden.
+80 118 74 18	id=healthkitConnectBanner.connectButton role=button label=Verbinden actionable=True
+162 118 70 18	id=healthkitConnectBanner.dismissButton role=button label=Nicht jetzt actionable=True
+80 184 256 20	role=staticText label=Health Connect nicht verbunden heading=True
+80 209 290 58	role=staticText label=HealthLog kann deine Daten in Health Connect nicht abrufen. Tippe zum Verbinden.
+80 275 98 20	id=healthkitConnectBanner.connectButton role=button label=Verbinden actionable=True
+186 276 70 18	id=healthkitConnectBanner.dismissButton role=button label=Nicht jetzt actionable=True
+80 343 256 20	role=staticText label=Health Connect nicht verbunden heading=True
+80 367 290 38	role=staticText label=Du hast Health Connect abgelehnt. Tippe, um es in den Einstellungen freizugeben.
+80 413 148 18	id=healthkitConnectBanner.connectButton role=button label=Einstellungen öffnen actionable=True
+236 413 70 18	id=healthkitConnectBanner.dismissButton role=button label=Nicht jetzt actionable=True
+80 479 256 20	role=staticText label=Health Connect nicht verbunden heading=True
+80 503 290 58	role=staticText label=Health Connect konnte nicht verbunden werden. Es wurden keine Werte übernommen.
+80 569 74 18	id=healthkitConnectBanner.connectButton role=button label=Verbinden actionable=True
+162 569 70 18	id=healthkitConnectBanner.dismissButton role=button label=Nicht jetzt actionable=True
+80 28 256 20	text=Health Connect nicht verbunden lines=1
+80 52 290 58	text=HealthLog kann deine Daten in Health Connect nicht abrufen. Tippe zum Verbinden. lines=3
+80 118 74 18	text=Verbinden lines=1
+162 118 70 18	text=Nicht jetzt lines=1
+80 184 256 20	text=Health Connect nicht verbunden lines=1
+80 209 290 58	text=HealthLog kann deine Daten in Health Connect nicht abrufen. Tippe zum Verbinden. lines=3
+104 276 74 18	text=Verbinden lines=1
+186 276 70 18	text=Nicht jetzt lines=1
+80 343 256 20	text=Health Connect nicht verbunden lines=1
+80 367 290 38	text=Du hast Health Connect abgelehnt. Tippe, um es in den Einstellungen freizugeben. lines=2
+80 413 148 18	text=Einstellungen öffnen lines=1
+236 413 70 18	text=Nicht jetzt lines=1
+80 479 256 20	text=Health Connect nicht verbunden lines=1
+80 503 290 58	text=Health Connect konnte nicht verbunden werden. Es wurden keine Werte übernommen. lines=3
+80 569 74 18	text=Verbinden lines=1
+162 569 70 18	text=Nicht jetzt lines=1
+# koreanLight
+80 28 197 25	role=staticText label=Health Connect 연결 안 됨 heading=True
+80 57 290 42	role=staticText label=HealthLog가 Health Connect의 데이터를 읽을 수 없어요. 탭해서 연결해 주세요.
+80 107 28 22	id=healthkitConnectBanner.connectButton role=button label=연결 actionable=True
+116 107 41 22	id=healthkitConnectBanner.dismissButton role=button label=나중에 actionable=True
+80 177 197 25	role=staticText label=Health Connect 연결 안 됨 heading=True
+80 206 290 42	role=staticText label=HealthLog가 Health Connect의 데이터를 읽을 수 없어요. 탭해서 연결해 주세요.
+80 256 52 22	id=healthkitConnectBanner.connectButton role=button label=연결 actionable=True
+140 256 41 22	id=healthkitConnectBanner.dismissButton role=button label=나중에 actionable=True
+80 326 197 25	role=staticText label=Health Connect 연결 안 됨 heading=True
+80 355 290 42	role=staticText label=Health Connect 접근을 거부했어요. 탭해서 설정에서 허용하세요.
+80 405 59 22	id=healthkitConnectBanner.connectButton role=button label=설정 열기 actionable=True
+147 405 41 22	id=healthkitConnectBanner.dismissButton role=button label=나중에 actionable=True
+80 475 197 25	role=staticText label=Health Connect 연결 안 됨 heading=True
+80 504 290 42	role=staticText label=Health Connect를 연결하지 못했어요. 가져온 값은 없어요.
+80 554 28 22	id=healthkitConnectBanner.connectButton role=button label=연결 actionable=True
+116 554 41 22	id=healthkitConnectBanner.dismissButton role=button label=나중에 actionable=True
+80 28 197 25	text=Health Connect 연결 안 됨 lines=1
+80 57 290 42	text=HealthLog가 Health Connect의 데이터를 읽을 수 없어요. 탭해서 연결해 주세요. lines=2
+80 107 28 22	text=연결 lines=1
+116 107 41 22	text=나중에 lines=1
+80 177 197 25	text=Health Connect 연결 안 됨 lines=1
+80 206 290 42	text=HealthLog가 Health Connect의 데이터를 읽을 수 없어요. 탭해서 연결해 주세요. lines=2
+104 256 28 22	text=연결 lines=1
+140 256 41 22	text=나중에 lines=1
+80 326 197 25	text=Health Connect 연결 안 됨 lines=1
+80 355 290 42	text=Health Connect 접근을 거부했어요. 탭해서 설정에서 허용하세요. lines=2
+80 405 59 22	text=설정 열기 lines=1
+147 405 41 22	text=나중에 lines=1
+80 475 197 25	text=Health Connect 연결 안 됨 lines=1
+80 504 290 42	text=Health Connect를 연결하지 못했어요. 가져온 값은 없어요. lines=2
+80 554 28 22	text=연결 lines=1
+116 554 41 22	text=나중에 lines=1

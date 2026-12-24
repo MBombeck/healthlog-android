@@ -1,8 +1,6 @@
 # englishDark
 32 144 338 18	role=staticText label=Connector status heading=True
-32 186 338 60	role=staticText label=External assistants can connect with a valid credential.
-32 186 338 44	role=staticText label=Enable MCP connector
-309 194 61 28	id=settings.mcp.toggle role=switch value=1 actionable=True
+32 186 338 60	id=settings.mcp.toggle role=switch label=Enable MCP connector, External assistants can connect with a valid credential. value=1 actionable=True
 32 263 52 14	role=staticText label=Endpoint
 32 281 230 15	id=settings.mcp.endpoint role=staticText label=https://health.example.org/mcp
 32 344 338 18	role=staticText label=Connected assistants heading=True
@@ -12,8 +10,7 @@
 32 563 251 18	role=staticText label=For assistants you connect manually.
 32 605 338 44	role=staticText label=My health dashboard, health:read, Created: Nov 1, 2026, Never used
 32 653 338 44	id=settings.mcp.tokens.revoke role=button label=Revoke actionable=True
-32 713 338 44	id=settings.mcp.tokens.create role=button actionable=True
-32 713 338 44	role=staticText label=Create token
+32 713 338 44	id=settings.mcp.tokens.create role=button label=Create token actionable=True
 32 805 338 18	role=staticText label=What an assistant can see heading=True
 32 848 338 38	role=staticText label=Your measurements, labs and medications, read-only unless you explicitly allow more.
 139 74 123 20	role=staticText label=MCP connector heading=True
@@ -34,15 +31,13 @@
 32 630 260 14	text=health:read, Created: Nov 1, 2026, Never used lines=1
 32 666 51 18	text=Revoke lines=1
 70 726 90 18	text=Create token lines=1
-32 722 0 0	text=Create token
+32 722 90 18	text=Create token lines=1
 32 805 338 18	text=What an assistant can see lines=1
 32 848 338 38	text=Your measurements, labs and medications, read-only unless you explicitly allow more. lines=2
 139 74 123 20	text=MCP connector lines=1
 # germanLargestFont
 32 144 219 32	role=staticText label=Connector-Status heading=True
-32 201 338 163	role=staticText label=Externe Assistenten können sich mit gültigen Zugangsdaten verbinden.
-32 201 338 68	role=staticText label=MCP-Connector aktivieren
-309 221 61 28	id=settings.mcp.toggle role=switch value=1 actionable=True
+32 201 338 163	id=settings.mcp.toggle role=switch label=MCP-Connector aktivieren, Externe Assistenten können sich mit gültigen Zugangsdaten verbinden. value=1 actionable=True
 32 380 105 29	role=staticText label=Endpunkt
 32 412 338 64	id=settings.mcp.endpoint role=staticText label=https://health.example.org/mcp
 32 524 300 32	role=staticText label=Verbundene Assistenten heading=True
@@ -52,8 +47,7 @@
 32 849 338 68	role=staticText label=Für Assistenten, die du manuell verbindest.
 32 942 338 95	role=staticText label=My health dashboard, health:read, Erstellt: 1. Nov. 2026, Nie verwendet
 32 1041 338 44	id=settings.mcp.tokens.revoke role=button label=Widerrufen actionable=True
-32 1101 338 83	id=settings.mcp.tokens.create role=button actionable=True
-32 1101 338 83	role=staticText label=Token erstellen
+32 1101 338 83	id=settings.mcp.tokens.create role=button label=Token erstellen actionable=True
 32 1232 338 68	role=staticText label=Was ein Assistent sehen kann heading=True
 32 1324 338 176	role=staticText label=Deine Messwerte, Laborwerte und Medikamente, nur lesend, solange du nicht ausdrücklich mehr erlaubst.
 137 74 129 20	role=staticText label=MCP-Connector heading=True
@@ -79,9 +73,7 @@
 137 74 129 20	text=MCP-Connector lines=1
 # germanLight
 32 144 338 18	role=staticText label=Connector-Status heading=True
-32 186 338 76	role=staticText label=Externe Assistenten können sich mit gültigen Zugangsdaten verbinden.
-32 186 338 44	role=staticText label=MCP-Connector aktivieren
-309 194 61 28	id=settings.mcp.toggle role=switch value=1 actionable=True
+32 186 338 76	id=settings.mcp.toggle role=switch label=MCP-Connector aktivieren, Externe Assistenten können sich mit gültigen Zugangsdaten verbinden. value=1 actionable=True
 32 279 56 14	role=staticText label=Endpunkt
 32 297 230 15	id=settings.mcp.endpoint role=staticText label=https://health.example.org/mcp
 32 360 338 18	role=staticText label=Verbundene Assistenten heading=True
@@ -91,8 +83,7 @@
 32 579 294 18	role=staticText label=Für Assistenten, die du manuell verbindest.
 32 621 338 44	role=staticText label=My health dashboard, health:read, Erstellt: 1. Nov. 2026, Nie verwendet
 32 669 338 44	id=settings.mcp.tokens.revoke role=button label=Widerrufen actionable=True
-32 729 338 44	id=settings.mcp.tokens.create role=button actionable=True
-32 729 338 44	role=staticText label=Token erstellen
+32 729 338 44	id=settings.mcp.tokens.create role=button label=Token erstellen actionable=True
 32 821 338 18	role=staticText label=Was ein Assistent sehen kann heading=True
 32 864 338 58	role=staticText label=Deine Messwerte, Laborwerte und Medikamente, nur lesend, solange du nicht ausdrücklich mehr erlaubst.
 137 74 129 20	role=staticText label=MCP-Connector heading=True
@@ -113,15 +104,13 @@
 32 646 274 14	text=health:read, Erstellt: 1. Nov. 2026, Nie verwendet lines=1
 32 682 80 18	text=Widerrufen lines=1
 70 742 107 18	text=Token erstellen lines=1
-32 738 0 0	text=Token erstellen
+32 738 107 18	text=Token erstellen lines=1
 32 821 338 18	text=Was ein Assistent sehen kann lines=1
 32 864 338 58	text=Deine Messwerte, Laborwerte und Medikamente, nur lesend, solange du nicht ausdrücklich mehr erlaubst. lines=3
 137 74 129 20	text=MCP-Connector lines=1
 # koreanLight
 32 144 338 22	role=staticText label=커넥터 상태 heading=True
-32 190 338 64	role=staticText label=유효한 자격 증명이 있으면 외부 어시스턴트가 연결할 수 있어요.
-32 190 338 44	role=staticText label=MCP 커넥터 켜기
-309 198 61 28	id=settings.mcp.toggle role=switch value=1 actionable=True
+32 190 338 64	id=settings.mcp.toggle role=switch label=MCP 커넥터 켜기, 유효한 자격 증명이 있으면 외부 어시스턴트가 연결할 수 있어요. value=1 actionable=True
 32 270 57 18	role=staticText label=엔드포인트
 32 292 230 15	id=settings.mcp.endpoint role=staticText label=https://health.example.org/mcp
 32 356 338 22	role=staticText label=연결된 어시스턴트 heading=True
@@ -131,11 +120,10 @@
 32 586 217 22	role=staticText label=직접 연결하는 어시스턴트용이에요.
 32 632 338 44	role=staticText label=My health dashboard, health:read, 생성일: 2026년 11월 1일, 사용한 적 없음
 32 680 338 44	id=settings.mcp.tokens.revoke role=button label=해지 actionable=True
-32 740 338 44	id=settings.mcp.tokens.create role=button actionable=True
-32 740 338 44	role=staticText label=토큰 만들기
+32 740 338 44	id=settings.mcp.tokens.create role=button label=토큰 만들기 actionable=True
 32 832 338 22	role=staticText label=어시스턴트가 볼 수 있는 정보 heading=True
 32 879 338 42	role=staticText label=측정값, 검사 결과, 약 정보예요. 직접 더 허용하지 않는 한 읽기 전용이에요.
-156 72 89 25	role=staticText label=MCP 커넥터 heading=True
+156 71 89 25	role=staticText label=MCP 커넥터 heading=True
 16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
 32 144 338 22	text=커넥터 상태 lines=1
 32 201 111 22	text=MCP 커넥터 켜기 lines=1
@@ -153,7 +141,7 @@
 32 655 277 18	text=health:read, 생성일: 2026년 11월 1일, 사용한 적 없음 lines=1
 32 691 28 22	text=해지 lines=1
 70 751 73 22	text=토큰 만들기 lines=1
-32 749 0 0	text=토큰 만들기
+32 749 73 22	text=토큰 만들기 lines=1
 32 832 338 22	text=어시스턴트가 볼 수 있는 정보 lines=1
 32 879 338 42	text=측정값, 검사 결과, 약 정보예요. 직접 더 허용하지 않는 한 읽기 전용이에요. lines=2
-156 72 89 25	text=MCP 커넥터 lines=1
+156 71 89 25	text=MCP 커넥터 lines=1

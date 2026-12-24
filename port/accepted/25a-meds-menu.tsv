@@ -21,12 +21,10 @@
 16 1163 370 167	id=medications.card.vit role=button label=Vitamin D3 1000 IE. Vitamins. Record only, Record only, Last intake: — actionable=True heading=True
 16 1353 354 15	role=staticText label=Hidden heading=True
 378 1354 8 14	role=staticText label=1 hidden medications
-16 1377 370 44	role=button actionable=True
-16 1377 370 44	role=staticText label=Expand list
+16 1377 370 44	role=button label=Expand list actionable=True
 16 1445 354 15	role=staticText label=Archived heading=True
 378 1445 8 14	role=staticText label=1 archived entries
-16 1468 370 44	role=button actionable=True
-16 1468 370 44	role=staticText label=Expand list
+16 1468 370 44	role=button label=Expand list actionable=True
 16 436 250 44	role=button label=Open intake history actionable=True
 16 480 250 44	role=button label=Hide actionable=True
 16 524 250 44	role=button label=Archive actionable=True
@@ -35,11 +33,11 @@
 16 142 370 15	text=Active medications lines=1
 32 184 290 20	text=Lisinopril 10 mg lines=1
 40 233 89 14	text=Blood pressure lines=1
-32 229 0 0	text=Blood pressure
+32 229 89 14	text=Blood pressure lines=1
 32 264 77 18	text=Last intake lines=1
-262 264 108 18	text=today, 8:05 AM lines=1
+261 264 109 18	text=today, 8:05 AM lines=1
 32 286 80 18	text=Next intake lines=1
-233 286 137 18	text=tomorrow, 8:00 AM lines=1
+232 286 138 18	text=tomorrow, 8:00 AM lines=1
 32 316 136 18	text=30-day compliance lines=1
 336 316 34 18	text=93% lines=1
 112 373 33 18	text=Take lines=1
@@ -47,21 +45,21 @@
 32 454 290 20	text=Naproxen 250 mg lines=1
 40 504 59 14	text=Pain relief lines=1
 136 504 50 14	text=Overdue lines=1
-32 500 0 0	text=Pain relief
-32 500 0 0	text=Overdue
+32 500 59 14	text=Pain relief lines=1
+32 500 50 14	text=Overdue lines=1
 32 534 77 18	text=Last intake lines=1
-233 534 137 18	text=yesterday, 8:10 PM lines=1
+231 534 139 18	text=yesterday, 8:10 PM lines=1
 32 556 80 18	text=Next intake lines=1
-262 556 108 18	text=today, 8:00 AM lines=1
+261 556 109 18	text=today, 8:00 AM lines=1
 32 586 136 18	text=30-day compliance lines=1
 336 586 34 18	text=58% lines=1
 112 643 33 18	text=Take lines=1
 285 643 30 18	text=Skip lines=1
 32 725 290 20	text=Trulicity 1,5 mg lines=1
 40 774 52 14	text=Diabetes lines=1
-32 770 0 0	text=Diabetes
+32 770 52 14	text=Diabetes lines=1
 32 805 77 18	text=Last intake lines=1
-211 805 159 18	text=Mon, Nov 23, 9:05 AM lines=1
+208 805 162 18	text=Mon, Nov 23, 9:05 AM lines=1
 32 827 80 18	text=Next intake lines=1
 341 827 29 18	text=Due lines=1
 32 857 136 18	text=30-day compliance lines=1
@@ -70,12 +68,12 @@
 285 914 30 18	text=Skip lines=1
 32 995 290 20	text=Ibuprofen 400 mg lines=1
 32 1041 77 18	text=Last intake lines=1
-239 1041 131 18	text=none recorded yet lines=1
+238 1041 132 18	text=none recorded yet lines=1
 198 1100 33 18	text=Take lines=1
 32 1181 290 20	text=Vitamin D3 1000 IE lines=1
 56 1231 70 14	text=Record only lines=1
 40 1265 51 14	text=Vitamins lines=1
-32 1261 0 0	text=Vitamins
+32 1261 51 14	text=Vitamins lines=1
 32 1295 77 18	text=Last intake lines=1
 355 1295 15 18	text=— lines=1
 16 1353 354 15	text=Hidden lines=1
@@ -86,47 +84,45 @@
 16 1481 77 18	text=Expand list lines=1
 29 182 290 20	text=Lisinopril 10 mg lines=1
 37 232 89 14	text=Blood pressure lines=1
-29 228 0 0	text=Blood pressure
+29 228 89 14	text=Blood pressure lines=1
 29 263 77 18	text=Last intake lines=1
-263 263 108 18	text=today, 8:05 AM lines=1
+262 263 109 18	text=today, 8:05 AM lines=1
 29 286 80 18	text=Next intake lines=1
-234 286 137 18	text=tomorrow, 8:00 AM lines=1
+233 286 138 18	text=tomorrow, 8:00 AM lines=1
 29 316 136 18	text=30-day compliance lines=1
-339 316 34 18	text=93% lines=1
+338 316 34 18	text=93% lines=1
 110 374 33 18	text=Take lines=1
 287 374 30 18	text=Skip lines=1
-68 448 182 20	text=Open intake history lines=1
-68 492 182 20	text=Hide lines=1
-68 536 182 20	text=Archive lines=1
+68 448 148 20	text=Open intake history lines=1
+68 492 36 20	text=Hide lines=1
+68 536 58 20	text=Archive lines=1
 # germanLargestFont
 16 74 259 49	role=staticText label=Medikamente heading=True
 258 131 64 64	id=medications.header.customizeButton role=button label=Anpassen actionable=True
 322 131 64 64	id=medications.header.addButton role=button label=Medikament hinzufügen actionable=True
 16 219 370 30	role=staticText label=Aktive Medikamente heading=True
 16 257 370 509	id=medications.card.lis role=button label=Lisinopril 10 mg. Blutdrucksenker. 08:00. 30-Tage-Therapietreue: 93 Prozent, Letzte Einnahme: heute, 08:05, Nächste Einnahme: morgen, 08:00 actionable=True heading=True actions=['Mit abweichender Dosis erfassen…']
-32 561 338 77	id=medications.card.compliance.lis role=button label=30-Tage-Therapietreue: 93 Prozent actionable=True
+32 562 338 77	id=medications.card.compliance.lis role=button label=30-Tage-Therapietreue: 93 Prozent actionable=True
 32 654 338 44	role=button label=Einnehmen, Lisinopril 10 mg actionable=True
 32 706 338 44	role=button label=Überspringen, Lisinopril 10 mg actionable=True
 16 782 370 510	id=medications.card.nap role=button label=Naproxen 250 mg. Schmerzmittel. Überfällig. 08:00, 20:00. 30-Tage-Therapietreue: 58 Prozent, Letzte Einnahme: gestern, 20:10, Nächste Einnahme: heute, 08:00 actionable=True heading=True actions=['Mit abweichender Dosis erfassen…']
-32 1087 338 77	id=medications.card.compliance.nap role=button label=30-Tage-Therapietreue: 58 Prozent actionable=True
+32 1088 338 77	id=medications.card.compliance.nap role=button label=30-Tage-Therapietreue: 58 Prozent actionable=True
 32 1180 338 44	role=button label=Einnehmen, Naproxen 250 mg actionable=True
 32 1232 338 44	role=button label=Überspringen, Naproxen 250 mg actionable=True
 16 1308 370 509	id=medications.card.tru role=button label=Trulicity 1,5 mg. Diabetes. 10:00. 30-Tage-Therapietreue: 100 Prozent, Letzte Einnahme: Mo., 23. Nov., 09:05, Nächste Einnahme: Fällig actionable=True heading=True actions=['Mit abweichender Dosis erfassen…']
 32 1613 338 77	id=medications.card.compliance.tru role=button label=30-Tage-Therapietreue: 100 Prozent actionable=True
-32 1705 338 44	role=button label=Einnehmen, Trulicity 1,5 mg actionable=True
-32 1757 338 44	role=button label=Überspringen, Trulicity 1,5 mg actionable=True
-16 1833 370 261	id=medications.card.ibu role=button label=Ibuprofen 400 mg, Letzte Einnahme: noch keine erfasst actionable=True heading=True actions=['Mit abweichender Dosis erfassen…']
+32 1706 338 44	role=button label=Einnehmen, Trulicity 1,5 mg actionable=True
+32 1758 338 44	role=button label=Überspringen, Trulicity 1,5 mg actionable=True
+16 1834 370 261	id=medications.card.ibu role=button label=Ibuprofen 400 mg, Letzte Einnahme: noch keine erfasst actionable=True heading=True actions=['Mit abweichender Dosis erfassen…']
 32 2019 338 0	id=medications.card.compliance.ibu role=button actionable=True
 32 2035 338 44	role=button label=Einnehmen, Ibuprofen 400 mg actionable=True
 16 2111 370 287	id=medications.card.vit role=button label=Vitamin D3 1000 IE. Vitamine. Nur dokumentiert, Nur dokumentiert, Letzte Einnahme: — actionable=True heading=True
-16 2421 370 30	role=staticText label=Ausgeblendet heading=True
+16 2422 370 30	role=staticText label=Ausgeblendet heading=True
 16 2455 15 29	role=staticText label=1 ausgeblendete Medikamente
-16 2492 370 44	role=button actionable=True
-16 2492 370 44	role=staticText label=Liste aufklappen
+16 2492 370 44	role=button label=Liste aufklappen actionable=True
 16 2560 370 30	role=staticText label=Archiviert heading=True
-16 2593 15 29	role=staticText label=1 archivierte Einträge
-16 2630 370 44	role=button actionable=True
-16 2630 370 44	role=staticText label=Liste aufklappen
+16 2594 15 29	role=staticText label=1 archivierte Einträge
+16 2630 370 44	role=button label=Liste aufklappen actionable=True
 16 634 250 88	role=button label=Einnahmeverlauf öffnen actionable=True
 16 722 250 51	role=button label=Ausblenden actionable=True
 16 773 250 51	role=button label=Archivieren actionable=True
@@ -134,13 +130,13 @@
 16 74 259 49	text=Medikamente lines=1
 16 219 370 30	text=Aktive Medikamente lines=1
 32 273 203 35	text=Lisinopril 10 mg lines=1
-40 367 179 29	text=Blutdrucksenker lines=1
-32 363 0 0	text=Blutdrucksenker
+40 368 179 29	text=Blutdrucksenker lines=1
+32 364 179 29	text=Blutdrucksenker lines=1
 32 412 200 32	text=Letzte Einnahme lines=1
-32 446 160 32	text=heute, 08:05 lines=1
+32 447 159 32	text=heute, 08:05 lines=1
 32 483 225 32	text=Nächste Einnahme lines=1
-32 517 185 32	text=morgen, 08:00 lines=1
-32 561 278 32	text=30-Tage-Therapietreue lines=1
+32 517 183 32	text=morgen, 08:00 lines=1
+32 562 278 32	text=30-Tage-Therapietreue lines=1
 32 596 63 32	text=93 % lines=1
 156 660 131 32	text=Einnehmen
 156 660 131 32	text=Einnehmen lines=1
@@ -152,14 +148,14 @@
 141 712 0 0	text=aa
 32 798 233 35	text=Naproxen 250 mg lines=1
 40 893 158 29	text=Schmerzmittel lines=1
-248 893 106 29	text=Überfällig lines=1
-32 889 0 0	text=Schmerzmittel
-32 889 0 0	text=Überfällig
+248 894 106 29	text=Überfällig lines=1
+32 889 158 29	text=Schmerzmittel lines=1
+32 889 106 29	text=Überfällig lines=1
 32 938 200 32	text=Letzte Einnahme lines=1
-32 972 184 32	text=gestern, 20:10 lines=1
+32 973 183 32	text=gestern, 20:10 lines=1
 32 1009 225 32	text=Nächste Einnahme lines=1
-32 1043 160 32	text=heute, 08:00 lines=1
-32 1087 278 32	text=30-Tage-Therapietreue lines=1
+32 1043 159 32	text=heute, 08:00 lines=1
+32 1088 278 32	text=30-Tage-Therapietreue lines=1
 32 1122 63 32	text=58 % lines=1
 156 1186 131 32	text=Einnehmen
 156 1186 131 32	text=Einnehmen lines=1
@@ -171,47 +167,47 @@
 141 1238 0 0	text=aa
 32 1324 197 35	text=Trulicity 1,5 mg lines=1
 40 1419 96 29	text=Diabetes lines=1
-32 1415 0 0	text=Diabetes
-32 1463 200 32	text=Letzte Einnahme lines=1
-32 1498 255 32	text=Mo., 23. Nov., 09:05 lines=1
+32 1415 96 29	text=Diabetes lines=1
+32 1464 200 32	text=Letzte Einnahme lines=1
+32 1498 249 32	text=Mo., 23. Nov., 09:05 lines=1
 32 1534 225 32	text=Nächste Einnahme lines=1
-32 1568 65 32	text=Fällig lines=1
+32 1569 65 32	text=Fällig lines=1
 32 1613 278 32	text=30-Tage-Therapietreue lines=1
 32 1647 80 32	text=100 % lines=1
-156 1711 131 32	text=Einnehmen
-156 1711 131 32	text=Einnehmen lines=1
-156 1711 0 0	text=a a
-156 1711 0 0	text=aa
-141 1763 158 32	text=Überspringen
-141 1763 158 32	text=Überspringen lines=1
-141 1763 0 0	text=a a
-141 1763 0 0	text=aa
-32 1849 237 35	text=Ibuprofen 400 mg lines=1
+156 1712 131 32	text=Einnehmen
+156 1712 131 32	text=Einnehmen lines=1
+156 1712 0 0	text=a a
+156 1712 0 0	text=aa
+141 1764 158 32	text=Überspringen
+141 1764 158 32	text=Überspringen lines=1
+141 1764 0 0	text=a a
+141 1764 0 0	text=aa
+32 1850 237 35	text=Ibuprofen 400 mg lines=1
 32 1940 200 32	text=Letzte Einnahme lines=1
-32 1974 226 32	text=noch keine erfasst lines=1
+32 1975 224 32	text=noch keine erfasst lines=1
 156 2041 131 32	text=Einnehmen
 156 2041 131 32	text=Einnehmen lines=1
 156 2041 0 0	text=a a
 156 2041 0 0	text=aa
 32 2127 250 35	text=Vitamin D3 1000 IE lines=1
-68 2221 192 29	text=Nur dokumentiert lines=1
+68 2222 192 29	text=Nur dokumentiert lines=1
 40 2270 97 29	text=Vitamine lines=1
-32 2266 0 0	text=Vitamine
+32 2266 97 29	text=Vitamine lines=1
 32 2315 200 32	text=Letzte Einnahme lines=1
 32 2349 26 32	text=— lines=1
-16 2421 370 30	text=Ausgeblendet lines=1
+16 2422 370 30	text=Ausgeblendet lines=1
 16 2455 15 29	text=1 lines=1
 16 2498 197 32	text=Liste aufklappen lines=1
 16 2560 370 30	text=Archiviert lines=1
-16 2593 15 29	text=1 lines=1
+16 2594 15 29	text=1 lines=1
 16 2636 197 32	text=Liste aufklappen lines=1
 29 120 203 35	text=Lisinopril 10 mg lines=1
 37 216 179 29	text=Blutdrucksenker lines=1
-29 212 0 0	text=Blutdrucksenker
+29 212 179 29	text=Blutdrucksenker lines=1
 29 262 200 32	text=Letzte Einnahme lines=1
-29 297 160 32	text=heute, 08:05 lines=1
+29 297 159 32	text=heute, 08:05 lines=1
 29 334 225 32	text=Nächste Einnahme lines=1
-29 369 185 32	text=morgen, 08:00 lines=1
+29 369 183 32	text=morgen, 08:00 lines=1
 29 414 278 32	text=30-Tage-Therapietreue lines=1
 29 449 63 32	text=93 % lines=1
 155 515 131 32	text=Einnehmen
@@ -223,8 +219,8 @@
 140 568 0 0	text=a a
 140 568 0 0	text=aa
 68 642 182 72	text=Einnahmeverlauf öffnen lines=2
-68 730 182 35	text=Ausblenden lines=1
-68 781 182 35	text=Archivieren lines=1
+68 730 149 35	text=Ausblenden lines=1
+68 781 141 35	text=Archivieren lines=1
 # germanLight
 16 74 214 41	role=staticText label=Medikamente heading=True
 298 74 44 44	id=medications.header.customizeButton role=button label=Anpassen actionable=True
@@ -248,12 +244,10 @@
 16 1163 370 167	id=medications.card.vit role=button label=Vitamin D3 1000 IE. Vitamine. Nur dokumentiert, Nur dokumentiert, Letzte Einnahme: — actionable=True heading=True
 16 1353 354 15	role=staticText label=Ausgeblendet heading=True
 378 1354 8 14	role=staticText label=1 ausgeblendete Medikamente
-16 1377 370 44	role=button actionable=True
-16 1377 370 44	role=staticText label=Liste aufklappen
+16 1377 370 44	role=button label=Liste aufklappen actionable=True
 16 1445 354 15	role=staticText label=Archiviert heading=True
 378 1445 8 14	role=staticText label=1 archivierte Einträge
-16 1468 370 44	role=button actionable=True
-16 1468 370 44	role=staticText label=Liste aufklappen
+16 1468 370 44	role=button label=Liste aufklappen actionable=True
 16 436 250 44	role=button label=Einnahmeverlauf öffnen actionable=True
 16 480 250 44	role=button label=Ausblenden actionable=True
 16 524 250 44	role=button label=Archivieren actionable=True
@@ -262,11 +256,11 @@
 16 142 370 15	text=Aktive Medikamente lines=1
 32 184 290 20	text=Lisinopril 10 mg lines=1
 40 233 97 14	text=Blutdrucksenker lines=1
-32 229 0 0	text=Blutdrucksenker
+32 229 97 14	text=Blutdrucksenker lines=1
 32 264 117 18	text=Letzte Einnahme lines=1
-279 264 91 18	text=heute, 08:05 lines=1
+277 264 93 18	text=heute, 08:05 lines=1
 32 286 131 18	text=Nächste Einnahme lines=1
-265 286 105 18	text=morgen, 08:00 lines=1
+263 286 107 18	text=morgen, 08:00 lines=1
 32 316 164 18	text=30-Tage-Therapietreue lines=1
 333 316 37 18	text=93 % lines=1
 90 373 77 18	text=Einnehmen lines=1
@@ -274,21 +268,21 @@
 32 454 290 20	text=Naproxen 250 mg lines=1
 40 504 85 14	text=Schmerzmittel lines=1
 162 504 58 14	text=Überfällig lines=1
-32 500 0 0	text=Schmerzmittel
-32 500 0 0	text=Überfällig
+32 500 85 14	text=Schmerzmittel lines=1
+32 500 58 14	text=Überfällig lines=1
 32 534 117 18	text=Letzte Einnahme lines=1
-265 534 105 18	text=gestern, 20:10 lines=1
+263 534 107 18	text=gestern, 20:10 lines=1
 32 556 131 18	text=Nächste Einnahme lines=1
-279 556 91 18	text=heute, 08:00 lines=1
+277 556 93 18	text=heute, 08:00 lines=1
 32 586 164 18	text=30-Tage-Therapietreue lines=1
 333 586 37 18	text=58 % lines=1
 90 643 77 18	text=Einnehmen lines=1
 253 643 94 18	text=Überspringen lines=1
 32 725 290 20	text=Trulicity 1,5 mg lines=1
 40 774 52 14	text=Diabetes lines=1
-32 770 0 0	text=Diabetes
+32 770 52 14	text=Diabetes lines=1
 32 805 117 18	text=Letzte Einnahme lines=1
-225 805 145 18	text=Mo., 23. Nov., 09:05 lines=1
+221 805 149 18	text=Mo., 23. Nov., 09:05 lines=1
 32 827 131 18	text=Nächste Einnahme lines=1
 332 827 38 18	text=Fällig lines=1
 32 857 164 18	text=30-Tage-Therapietreue lines=1
@@ -302,7 +296,7 @@
 32 1181 290 20	text=Vitamin D3 1000 IE lines=1
 56 1231 103 14	text=Nur dokumentiert lines=1
 40 1265 52 14	text=Vitamine lines=1
-32 1261 0 0	text=Vitamine
+32 1261 52 14	text=Vitamine lines=1
 32 1295 117 18	text=Letzte Einnahme lines=1
 355 1295 15 18	text=— lines=1
 16 1353 354 15	text=Ausgeblendet lines=1
@@ -313,18 +307,18 @@
 16 1481 117 18	text=Liste aufklappen lines=1
 29 182 290 20	text=Lisinopril 10 mg lines=1
 37 232 97 14	text=Blutdrucksenker lines=1
-29 228 0 0	text=Blutdrucksenker
+29 228 97 14	text=Blutdrucksenker lines=1
 29 263 117 18	text=Letzte Einnahme lines=1
-280 263 91 18	text=heute, 08:05 lines=1
+278 263 93 18	text=heute, 08:05 lines=1
 29 286 131 18	text=Nächste Einnahme lines=1
-266 286 105 18	text=morgen, 08:00 lines=1
+264 286 107 18	text=morgen, 08:00 lines=1
 29 316 164 18	text=30-Tage-Therapietreue lines=1
 336 316 37 18	text=93 % lines=1
 87 374 77 18	text=Einnehmen lines=1
 254 374 94 18	text=Überspringen lines=1
-68 448 182 20	text=Einnahmeverlauf öffnen lines=1
-68 492 182 20	text=Ausblenden lines=1
-68 536 182 20	text=Archivieren lines=1
+68 448 181 20	text=Einnahmeverlauf öffnen lines=1
+68 492 91 20	text=Ausblenden lines=1
+68 536 87 20	text=Archivieren lines=1
 # koreanLight
 16 74 63 50	role=staticText label=복약 heading=True
 298 74 44 44	id=medications.header.customizeButton role=button label=사용자화 actionable=True
@@ -348,12 +342,10 @@
 16 1223 370 178	id=medications.card.vit role=button label=Vitamin D3 1000 IE. 비타민. 기록용, 기록용, 마지막 복용: — actionable=True heading=True
 16 1425 354 19	role=staticText label=숨김 heading=True
 378 1427 8 14	role=staticText label=숨긴 약 1개
-16 1452 370 44	role=button actionable=True
-16 1452 370 44	role=staticText label=목록 펼치기
+16 1452 370 44	role=button label=목록 펼치기 actionable=True
 16 1520 354 19	role=staticText label=보관됨 heading=True
 378 1522 8 14	role=staticText label=보관한 항목 1개
-16 1547 370 44	role=button actionable=True
-16 1547 370 44	role=staticText label=목록 펼치기
+16 1547 370 44	role=button label=목록 펼치기 actionable=True
 16 460 250 44	role=button label=복용 기록 열기 actionable=True
 16 504 250 44	role=button label=숨기기 actionable=True
 16 548 250 44	role=button label=보관 actionable=True
@@ -362,7 +354,7 @@
 16 148 370 19	text=복용 중인 약 lines=1
 32 193 290 20	text=Lisinopril 10 mg lines=1
 40 242 23 18	text=혈압 lines=1
-32 238 0 0	text=혈압
+32 238 23 18	text=혈압 lines=1
 32 276 73 22	text=마지막 복용 lines=1
 269 276 101 22	text=오늘, 오전 8:05 lines=1
 32 302 59 22	text=다음 복용 lines=1
@@ -374,8 +366,8 @@
 32 479 290 20	text=Naproxen 250 mg lines=1
 40 528 23 18	text=진통 lines=1
 100 529 49 18	text=시간 지남 lines=1
-32 524 0 0	text=진통
-32 524 0 0	text=시간 지남
+32 524 23 18	text=진통 lines=1
+32 524 49 18	text=시간 지남 lines=1
 32 563 73 22	text=마지막 복용 lines=1
 269 563 101 22	text=어제, 오후 8:10 lines=1
 32 589 59 22	text=다음 복용 lines=1
@@ -386,7 +378,7 @@
 273 682 55 22	text=건너뛰기 lines=1
 32 766 290 20	text=Trulicity 1,5 mg lines=1
 40 815 23 18	text=당뇨 lines=1
-32 811 0 0	text=당뇨
+32 811 23 18	text=당뇨 lines=1
 32 849 73 22	text=마지막 복용 lines=1
 198 849 172 22	text=11월 23일 (월), 오전 9:05 lines=1
 32 875 59 22	text=다음 복용 lines=1
@@ -402,7 +394,7 @@
 32 1242 290 20	text=Vitamin D3 1000 IE lines=1
 56 1291 34 18	text=기록용 lines=1
 40 1329 34 18	text=비타민 lines=1
-32 1325 0 0	text=비타민
+32 1325 34 18	text=비타민 lines=1
 32 1363 73 22	text=마지막 복용 lines=1
 355 1366 15 18	text=— lines=1
 16 1425 354 19	text=숨김 lines=1
@@ -413,15 +405,15 @@
 16 1558 73 22	text=목록 펼치기 lines=1
 29 191 290 20	text=Lisinopril 10 mg lines=1
 37 241 23 18	text=혈압 lines=1
-29 237 0 0	text=혈압
+29 237 23 18	text=혈압 lines=1
 29 276 73 22	text=마지막 복용 lines=1
-271 276 101 22	text=오늘, 오전 8:05 lines=1
+270 276 101 22	text=오늘, 오전 8:05 lines=1
 29 302 59 22	text=다음 복용 lines=1
-271 302 101 22	text=내일, 오전 8:00 lines=1
+270 302 101 22	text=내일, 오전 8:00 lines=1
 29 337 109 22	text=30일 복약 순응도 lines=1
-339 340 34 18	text=93% lines=1
+338 340 34 18	text=93% lines=1
 112 397 28 22	text=복용 lines=1
 274 397 55 22	text=건너뛰기 lines=1
-68 470 182 25	text=복용 기록 열기 lines=1
-68 514 182 25	text=숨기기 lines=1
-68 558 182 25	text=보관 lines=1
+68 470 102 25	text=복용 기록 열기 lines=1
+68 514 47 25	text=숨기기 lines=1
+68 558 32 25	text=보관 lines=1

@@ -1,0 +1,359 @@
+# englishDark
+0 0 402 874	id=life.screen role=other
+28 11 346 44	id=life.notice role=other
+56 11 266 15	role=staticText label=The AI setting could not be saved.
+330 11 44 44	role=button label=Dismiss message actionable=True
+32 79 338 867	id=life.section.tobacco role=other
+32 79 338 44	id=life.section.tobacco.header role=button label=Smoking and nicotine, Last confirmed on March 1, 2026 value=Expanded actionable=True
+32 136 193 18	role=staticText label=Smoking status
+237 135 133 20	id=life.tobacco.status role=button label=Smoking status value=Former smoker actionable=True
+32 179 101 18	role=staticText label=Products used
+32 201 338 44	id=life.tobacco.products.0 role=button label=Cigarettes actionable=True selected=True
+32 249 338 44	id=life.tobacco.products.1 role=button label=Cigars or pipe actionable=True
+32 297 338 44	id=life.tobacco.products.2 role=button label=E-cigarette actionable=True
+32 345 338 44	id=life.tobacco.products.3 role=button label=Heated tobacco actionable=True
+32 393 338 44	id=life.tobacco.products.4 role=button label=Snus or nicotine pouches actionable=True
+32 461 254 18	role=staticText label=Cigarettes per day
+298 461 72 18	id=life.tobacco.cigarettes role=textField label=Cigarettes per day value=10 actionable=True
+32 504 272 18	role=staticText label=Year you started
+316 503 54 20	id=life.tobacco.startYear role=button label=Year you started value=1998 actionable=True
+32 547 338 18	id=life.tobacco.quitMonth role=button label=When you stopped, March 2019 actionable=True
+32 591 227 18	role=staticText label=Regular secondhand smoke
+271 589 99 20	id=life.tobacco.secondhand role=button label=Regular secondhand smoke value=No answer actionable=True
+32 634 338 18	id=life.derived.packYears role=staticText label=10.5 pack-years
+32 676 338 18	role=staticText label=Valid since, March 1, 2026
+32 718 338 48	id=life.section.tobacco.save role=button label=Save section actionable=True
+32 790 338 44	id=life.section.tobacco.advanced role=button label=Advanced value=Expanded actionable=True
+32 858 338 76	id=life.section.tobacco.ai role=switch label=Share this section with the AI, Off means the Coach and the briefings never see these answers. value=1 actionable=True
+32 962 338 44	id=life.section.alcohol role=other
+32 962 338 44	id=life.section.alcohol.header role=button label=Alcohol, Not answered yet value=Collapsed actionable=True
+32 1022 338 44	id=life.section.activity role=other
+32 1022 338 44	id=life.section.activity.header role=button label=Activity and sitting, Last confirmed on March 1, 2026 value=Collapsed actionable=True
+32 1082 338 44	id=life.section.work role=other
+32 1082 338 44	id=life.section.work.header role=button label=Work and rhythm, Last confirmed on March 1, 2026 value=Collapsed actionable=True
+32 1142 338 44	id=life.section.habits role=other
+32 1142 338 44	id=life.section.habits.header role=button label=Sleep, diet and caffeine, Last confirmed on March 1, 2026 value=Collapsed actionable=True
+32 1202 338 44	id=life.section.goals role=other
+32 1202 338 44	id=life.section.goals.header role=button label=Goals, Last confirmed on March 1, 2026 value=Collapsed actionable=True
+16 1270 370 191	id=life.screening role=other
+32 1286 338 18	role=staticText label=Screening hints heading=True
+32 1328 338 87	id=life.screening.lung_ldct role=staticText label=Low-dose CT for lung cancer, Does not apply to you, Fewer than 15 pack-years.
+32 1385 255 30	role=button label=Source: G-BA, Beschluss vom 18.06.2025 (Deutschland) actionable=True
+32 1431 331 14	role=staticText label=This is a hint only; set a reminder yourself if you want one.
+126 74 150 20	role=staticText label=Life circumstances heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+56 11 266 15	text=The AI setting could not be saved. lines=1
+70 84 151 18	text=Smoking and nicotine lines=1
+70 104 187 14	text=Last confirmed on March 1, 2026 lines=1
+32 136 193 18	text=Smoking status lines=1
+237 135 116 20	text=Former smoker lines=1
+32 179 101 18	text=Products used lines=1
+68 214 73 18	text=Cigarettes lines=1
+68 262 99 18	text=Cigars or pipe lines=1
+68 310 78 18	text=E-cigarette lines=1
+68 358 112 18	text=Heated tobacco lines=1
+68 406 178 18	text=Snus or nicotine pouches lines=1
+32 461 254 18	text=Cigarettes per day lines=1
+298 461 72 18	text=10 lines=1
+32 504 272 18	text=Year you started lines=1
+316 503 38 20	text=1998 lines=1
+32 547 242 18	text=When you stopped lines=1
+286 547 84 18	text=March 2019 lines=1
+32 591 227 18	text=Regular secondhand smoke lines=1
+271 589 83 20	text=No answer lines=1
+32 634 338 18	text=10.5 pack-years lines=1
+32 676 220 18	text=Valid since lines=1
+264 676 106 18	text=March 1, 2026 lines=1
+150 732 101 20	text=Save section lines=1
+150 732 100 20	text=Save section lines=1
+150 732 100 20	text=Save section lines=1
+155 803 73 18	text=Advanced lines=1
+32 871 204 18	text=Share this section with the AI lines=1
+32 904 338 30	text=Off means the Coach and the briefings never see these answers. lines=2
+70 967 53 18	text=Alcohol lines=1
+70 987 99 14	text=Not answered yet lines=1
+70 1027 131 18	text=Activity and sitting lines=1
+70 1047 187 14	text=Last confirmed on March 1, 2026 lines=1
+70 1087 121 18	text=Work and rhythm lines=1
+70 1107 187 14	text=Last confirmed on March 1, 2026 lines=1
+70 1147 167 18	text=Sleep, diet and caffeine lines=1
+70 1167 187 14	text=Last confirmed on March 1, 2026 lines=1
+70 1207 40 18	text=Goals lines=1
+70 1227 187 14	text=Last confirmed on March 1, 2026 lines=1
+32 1286 338 18	text=Screening hints lines=1
+32 1328 208 18	text=Low-dose CT for lung cancer lines=1
+32 1348 149 18	text=Does not apply to you lines=1
+32 1368 149 14	text=Fewer than 15 pack-years. lines=1
+32 1385 326 30	text=Source: G-BA, Beschluss vom 18.06.2025 (Deutschland) lines=2
+32 1431 331 14	text=This is a hint only; set a reminder yourself if you want one. lines=1
+126 74 150 20	text=Life circumstances lines=1
+# germanLargestFont
+0 0 402 874	id=life.screen role=other
+28 0 346 99	id=life.notice role=other
+70 0 232 99	role=staticText label=Die KI-Freigabe konnte nicht gespeichert werden.
+310 0 64 64	role=button label=Meldung ausblenden actionable=True
+32 123 338 1381	id=life.section.tobacco role=other
+32 123 338 146	id=life.section.tobacco.header role=button label=Rauchen und Nikotin, Zuletzt bestätigt am 1. März 2026 value=Ausgeklappt actionable=True
+32 281 150 32	role=staticText label=Rauchstatus
+32 317 226 35	id=life.tobacco.status role=button label=Rauchstatus value=Früher geraucht actionable=True
+32 376 225 32	role=staticText label=Genutzte Produkte
+32 412 338 44	id=life.tobacco.products.0 role=button label=Zigaretten actionable=True selected=True
+32 460 338 44	id=life.tobacco.products.1 role=button label=Zigarre oder Pfeife actionable=True
+32 508 338 44	id=life.tobacco.products.2 role=button label=E-Zigarette actionable=True
+32 556 338 44	id=life.tobacco.products.3 role=button label=Tabakerhitzer actionable=True
+32 604 338 68	id=life.tobacco.products.4 role=button label=Snus oder Nikotinbeutel actionable=True
+32 696 218 32	role=staticText label=Zigaretten pro Tag
+32 733 140 32	id=life.tobacco.cigarettes role=textField label=Zigaretten pro Tag value=10 actionable=True
+32 789 280 32	role=staticText label=Jahr des Rauchbeginns
+32 825 89 35	id=life.tobacco.startYear role=button label=Jahr des Rauchbeginns value=1998 actionable=True
+32 884 338 69	id=life.tobacco.quitMonth role=button label=Rauchstopp, März 2019 actionable=True
+32 977 293 32	role=staticText label=Regelmäßig Passivrauch
+32 1013 202 35	id=life.tobacco.secondhand role=button label=Regelmäßig Passivrauch value=Keine Angabe actionable=True
+32 1072 338 32	id=life.derived.packYears role=staticText label=10,5 Packungsjahre
+32 1128 338 69	role=staticText label=Gilt seit, 1. März 2026
+32 1221 338 48	id=life.section.tobacco.save role=button label=Abschnitt speichern actionable=True
+32 1293 338 44	id=life.section.tobacco.advanced role=button label=Erweitert value=Ausgeklappt actionable=True
+32 1361 338 131	id=life.section.tobacco.ai role=switch label=Diesen Abschnitt für die KI freigeben, Aus heißt: Coach und Briefings sehen diese Angaben nie. value=1 actionable=True
+32 1520 338 114	id=life.section.alcohol role=other
+32 1520 338 114	id=life.section.alcohol.header role=button label=Alkohol, Noch nicht beantwortet value=Eingeklappt actionable=True
+32 1649 338 146	id=life.section.activity role=other
+32 1649 338 146	id=life.section.activity.header role=button label=Bewegung und Sitzen, Zuletzt bestätigt am 1. März 2026 value=Eingeklappt actionable=True
+32 1811 338 146	id=life.section.work role=other
+32 1811 338 146	id=life.section.work.header role=button label=Arbeit und Rhythmus, Zuletzt bestätigt am 1. März 2026 value=Eingeklappt actionable=True
+32 1973 338 182	id=life.section.habits role=other
+32 1973 338 182	id=life.section.habits.header role=button label=Schlaf, Ernährung und Koffein, Zuletzt bestätigt am 1. März 2026 value=Eingeklappt actionable=True
+32 2170 338 146	id=life.section.goals role=other
+32 2170 338 146	id=life.section.goals.header role=button label=Ziele, Zuletzt bestätigt am 1. März 2026 value=Eingeklappt actionable=True
+16 2340 370 433	id=life.screening role=other
+32 2356 338 68	role=staticText label=Hinweise zur Früherkennung heading=True
+32 2449 338 232	id=life.screening.lung_ldct role=staticText label=Lungenkrebs-Früherkennung mit Niedrigdosis-CT, Gilt nicht für dich, Weniger als 15 Packungsjahre.
+32 2620 337 61	role=button label=Quelle: G-BA, Beschluss vom 18.06.2025 (Deutschland) actionable=True
+32 2697 338 61	role=staticText label=Nur ein Hinweis; eine Erinnerung legst du bei Bedarf selbst an.
+133 74 137 20	role=staticText label=Lebensumstände heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+70 0 232 99	text=Die KI-Freigabe konnte nicht gespeichert werden. lines=3
+32 174 248 32	text=Rauchen und Nikotin lines=1
+32 208 298 61	text=Zuletzt bestätigt am 1. März 2026 lines=2
+32 281 150 32	text=Rauchstatus lines=1
+32 317 198 35	text=Früher geraucht lines=1
+32 376 225 32	text=Genutzte Produkte lines=1
+84 418 122 32	text=Zigaretten lines=1
+84 466 222 32	text=Zigarre oder Pfeife lines=1
+84 514 134 32	text=E-Zigarette lines=1
+84 562 162 32	text=Tabakerhitzer lines=1
+84 604 249 68	text=Snus oder Nikotinbeutel lines=2
+32 696 218 32	text=Zigaretten pro Tag lines=1
+32 733 140 32	text=10 lines=1
+32 789 280 32	text=Jahr des Rauchbeginns lines=1
+32 825 61 35	text=1998 lines=1
+32 884 144 32	text=Rauchstopp lines=1
+32 920 128 32	text=März 2019 lines=1
+32 977 293 32	text=Regelmäßig Passivrauch lines=1
+32 1013 174 35	text=Keine Angabe lines=1
+32 1072 338 32	text=10,5 Packungsjahre lines=1
+32 1128 90 32	text=Gilt seit lines=1
+32 1164 167 32	text=1. März 2026 lines=1
+69 1227 263 35	text=Abschnitt speichern lines=1
+69 1227 264 35	text=Abschnitt speichern
+69 1227 0 0	text=a a
+69 1227 0 0	text=aa
+69 1227 127 35	text=Abschnitt lines=1
+69 1227 130 35	text=speichern lines=1
+129 1299 112 32	text=Erweitert lines=1
+32 1361 265 68	text=Diesen Abschnitt für die KI freigeben lines=2
+32 1431 338 61	text=Aus heißt: Coach und Briefings sehen diese Angaben nie. lines=2
+32 1570 89 32	text=Alkohol lines=1
+32 1605 243 29	text=Noch nicht beantwortet lines=1
+32 1700 261 32	text=Bewegung und Sitzen lines=1
+32 1734 307 61	text=Zuletzt bestätigt am 1. März 2026 lines=2
+32 1862 252 32	text=Arbeit und Rhythmus lines=1
+32 1896 307 61	text=Zuletzt bestätigt am 1. März 2026 lines=2
+32 2023 307 68	text=Schlaf, Ernährung und Koffein lines=2
+32 2094 307 61	text=Zuletzt bestätigt am 1. März 2026 lines=2
+32 2221 58 32	text=Ziele lines=1
+32 2255 307 61	text=Zuletzt bestätigt am 1. März 2026 lines=2
+32 2356 338 68	text=Hinweise zur Früherkennung lines=2
+32 2449 338 104	text=Lungenkrebs-Früherkennung mit Niedrigdosis-CT lines=3
+32 2555 198 32	text=Gilt nicht für dich lines=1
+32 2589 312 29	text=Weniger als 15 Packungsjahre. lines=1
+32 2620 317 61	text=Quelle: G-BA, Beschluss vom 18.06.2025 (Deutschland) lines=2
+32 2697 338 61	text=Nur ein Hinweis; eine Erinnerung legst du bei Bedarf selbst an. lines=2
+133 74 137 20	text=Lebensumstände lines=1
+# germanLight
+0 0 402 874	id=life.screen role=other
+28 27 346 44	id=life.notice role=other
+56 27 266 33	role=staticText label=Die KI-Freigabe konnte nicht gespeichert werden.
+330 27 44 44	role=button label=Meldung ausblenden actionable=True
+32 95 338 851	id=life.section.tobacco role=other
+32 95 338 44	id=life.section.tobacco.header role=button label=Rauchen und Nikotin, Zuletzt bestätigt am 1. März 2026 value=Ausgeklappt actionable=True
+32 152 187 18	role=staticText label=Rauchstatus
+231 151 139 20	id=life.tobacco.status role=button label=Rauchstatus value=Früher geraucht actionable=True
+32 195 132 18	role=staticText label=Genutzte Produkte
+32 217 338 44	id=life.tobacco.products.0 role=button label=Zigaretten actionable=True selected=True
+32 265 338 44	id=life.tobacco.products.1 role=button label=Zigarre oder Pfeife actionable=True
+32 313 338 44	id=life.tobacco.products.2 role=button label=E-Zigarette actionable=True
+32 361 338 44	id=life.tobacco.products.3 role=button label=Tabakerhitzer actionable=True
+32 409 338 44	id=life.tobacco.products.4 role=button label=Snus oder Nikotinbeutel actionable=True
+32 477 254 18	role=staticText label=Zigaretten pro Tag
+298 477 72 18	id=life.tobacco.cigarettes role=textField label=Zigaretten pro Tag value=10 actionable=True
+32 520 272 18	role=staticText label=Jahr des Rauchbeginns
+316 519 54 20	id=life.tobacco.startYear role=button label=Jahr des Rauchbeginns value=1998 actionable=True
+32 563 338 18	id=life.tobacco.quitMonth role=button label=Rauchstopp, März 2019 actionable=True
+32 607 203 18	role=staticText label=Regelmäßig Passivrauch
+247 605 123 20	id=life.tobacco.secondhand role=button label=Regelmäßig Passivrauch value=Keine Angabe actionable=True
+32 650 338 18	id=life.derived.packYears role=staticText label=10,5 Packungsjahre
+32 692 338 18	role=staticText label=Gilt seit, 1. März 2026
+32 734 338 48	id=life.section.tobacco.save role=button label=Abschnitt speichern actionable=True
+32 806 338 44	id=life.section.tobacco.advanced role=button label=Erweitert value=Ausgeklappt actionable=True
+32 874 338 60	id=life.section.tobacco.ai role=switch label=Diesen Abschnitt für die KI freigeben, Aus heißt: Coach und Briefings sehen diese Angaben nie. value=1 actionable=True
+32 962 338 44	id=life.section.alcohol role=other
+32 962 338 44	id=life.section.alcohol.header role=button label=Alkohol, Noch nicht beantwortet value=Eingeklappt actionable=True
+32 1022 338 44	id=life.section.activity role=other
+32 1022 338 44	id=life.section.activity.header role=button label=Bewegung und Sitzen, Zuletzt bestätigt am 1. März 2026 value=Eingeklappt actionable=True
+32 1082 338 44	id=life.section.work role=other
+32 1082 338 44	id=life.section.work.header role=button label=Arbeit und Rhythmus, Zuletzt bestätigt am 1. März 2026 value=Eingeklappt actionable=True
+32 1142 338 44	id=life.section.habits role=other
+32 1142 338 44	id=life.section.habits.header role=button label=Schlaf, Ernährung und Koffein, Zuletzt bestätigt am 1. März 2026 value=Eingeklappt actionable=True
+32 1202 338 44	id=life.section.goals role=other
+32 1202 338 44	id=life.section.goals.header role=button label=Ziele, Zuletzt bestätigt am 1. März 2026 value=Eingeklappt actionable=True
+16 1270 370 211	id=life.screening role=other
+32 1286 338 18	role=staticText label=Hinweise zur Früherkennung heading=True
+32 1328 338 91	id=life.screening.lung_ldct role=staticText label=Lungenkrebs-Früherkennung mit Niedrigdosis-CT, Gilt nicht für dich, Weniger als 15 Packungsjahre.
+32 1405 338 14	role=button label=Quelle: G-BA, Beschluss vom 18.06.2025 (Deutschland) actionable=True
+32 1435 338 30	role=staticText label=Nur ein Hinweis; eine Erinnerung legst du bei Bedarf selbst an.
+133 74 137 20	role=staticText label=Lebensumstände heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+56 27 266 33	text=Die KI-Freigabe konnte nicht gespeichert werden. lines=2
+70 100 145 18	text=Rauchen und Nikotin lines=1
+70 120 188 14	text=Zuletzt bestätigt am 1. März 2026 lines=1
+32 152 187 18	text=Rauchstatus lines=1
+231 151 122 20	text=Früher geraucht lines=1
+32 195 132 18	text=Genutzte Produkte lines=1
+68 230 73 18	text=Zigaretten lines=1
+68 278 133 18	text=Zigarre oder Pfeife lines=1
+68 326 79 18	text=E-Zigarette lines=1
+68 374 97 18	text=Tabakerhitzer lines=1
+68 422 168 18	text=Snus oder Nikotinbeutel lines=1
+32 477 254 18	text=Zigaretten pro Tag lines=1
+298 477 72 18	text=10 lines=1
+32 520 272 18	text=Jahr des Rauchbeginns lines=1
+316 519 38 20	text=1998 lines=1
+32 563 251 18	text=Rauchstopp lines=1
+295 563 75 18	text=März 2019 lines=1
+32 607 203 18	text=Regelmäßig Passivrauch lines=1
+247 605 106 20	text=Keine Angabe lines=1
+32 650 338 18	text=10,5 Packungsjahre lines=1
+32 692 229 18	text=Gilt seit lines=1
+273 692 97 18	text=1. März 2026 lines=1
+121 748 160 20	text=Abschnitt speichern lines=1
+121 748 158 20	text=Abschnitt speichern lines=1
+121 748 158 20	text=Abschnitt speichern lines=1
+159 819 65 18	text=Erweitert lines=1
+32 887 259 18	text=Diesen Abschnitt für die KI freigeben lines=1
+32 920 338 14	text=Aus heißt: Coach und Briefings sehen diese Angaben nie. lines=1
+70 967 52 18	text=Alkohol lines=1
+70 987 133 14	text=Noch nicht beantwortet lines=1
+70 1027 153 18	text=Bewegung und Sitzen lines=1
+70 1047 188 14	text=Zuletzt bestätigt am 1. März 2026 lines=1
+70 1087 148 18	text=Arbeit und Rhythmus lines=1
+70 1107 188 14	text=Zuletzt bestätigt am 1. März 2026 lines=1
+70 1147 210 18	text=Schlaf, Ernährung und Koffein lines=1
+70 1167 188 14	text=Zuletzt bestätigt am 1. März 2026 lines=1
+70 1207 35 18	text=Ziele lines=1
+70 1227 188 14	text=Zuletzt bestätigt am 1. März 2026 lines=1
+32 1286 338 18	text=Hinweise zur Früherkennung lines=1
+32 1328 338 38	text=Lungenkrebs-Früherkennung mit Niedrigdosis-CT lines=2
+32 1368 118 18	text=Gilt nicht für dich lines=1
+32 1388 171 14	text=Weniger als 15 Packungsjahre. lines=1
+32 1405 326 14	text=Quelle: G-BA, Beschluss vom 18.06.2025 (Deutschland) lines=1
+32 1435 338 30	text=Nur ein Hinweis; eine Erinnerung legst du bei Bedarf selbst an. lines=2
+133 74 137 20	text=Lebensumstände lines=1
+# koreanLight
+0 0 402 874	id=life.screen role=other
+28 0 346 44	id=life.notice role=other
+56 0 266 19	role=staticText label=AI 설정을 저장하지 못했어요.
+330 0 44 44	role=button label=메시지 닫기 actionable=True
+32 68 338 886	id=life.section.tobacco role=other
+32 68 338 44	id=life.section.tobacco.header role=button label=흡연과 니코틴, 마지막 확인: 2026년 3월 1일 value=펼침 actionable=True
+32 126 243 22	role=staticText label=흡연 상태
+287 124 83 25	id=life.tobacco.status role=button label=흡연 상태 value=과거 흡연 actionable=True
+32 173 87 22	role=staticText label=사용하는 제품
+32 199 338 44	id=life.tobacco.products.0 role=button label=궐련 actionable=True selected=True
+32 247 338 44	id=life.tobacco.products.1 role=button label=시가 또는 파이프 actionable=True
+32 295 338 44	id=life.tobacco.products.2 role=button label=전자담배 actionable=True
+32 343 338 44	id=life.tobacco.products.3 role=button label=궐련형 전자담배 actionable=True
+32 391 338 44	id=life.tobacco.products.4 role=button label=스누스 또는 니코틴 파우치 actionable=True
+32 459 254 22	role=staticText label=하루 담배 개비 수
+298 461 72 18	id=life.tobacco.cigarettes role=textField label=하루 담배 개비 수 value=10 actionable=True
+32 505 272 22	role=staticText label=흡연을 시작한 해
+316 506 54 20	id=life.tobacco.startYear role=button label=흡연을 시작한 해 value=1998 actionable=True
+32 551 338 22	id=life.tobacco.quitMonth role=button label=금연한 시기, 2019년 3월 actionable=True
+32 599 238 22	role=staticText label=간접흡연에 자주 노출
+282 597 88 25	id=life.tobacco.secondhand role=button label=간접흡연에 자주 노출 value=응답 안 함 actionable=True
+32 646 338 22	id=life.derived.packYears role=staticText label=10.5갑년
+32 692 338 22	role=staticText label=적용 시작, 2026년 3월 1일
+32 738 338 48	id=life.section.tobacco.save role=button label=이 항목 저장 actionable=True
+32 810 338 44	id=life.section.tobacco.advanced role=button label=고급 value=펼침 actionable=True
+32 878 338 64	id=life.section.tobacco.ai role=switch label=이 항목을 AI와 공유, 끄면 코치와 브리핑이 이 응답을 전혀 보지 않아요. value=1 actionable=True
+32 970 338 44	id=life.section.alcohol role=other
+32 970 338 44	id=life.section.alcohol.header role=button label=음주, 아직 답하지 않음 value=접힘 actionable=True
+32 1030 338 44	id=life.section.activity role=other
+32 1030 338 44	id=life.section.activity.header role=button label=활동과 앉아 있는 시간, 마지막 확인: 2026년 3월 1일 value=접힘 actionable=True
+32 1090 338 44	id=life.section.work role=other
+32 1090 338 44	id=life.section.work.header role=button label=일과 생활 리듬, 마지막 확인: 2026년 3월 1일 value=접힘 actionable=True
+32 1150 338 44	id=life.section.habits role=other
+32 1150 338 44	id=life.section.habits.header role=button label=수면, 식사, 카페인, 마지막 확인: 2026년 3월 1일 value=접힘 actionable=True
+32 1210 338 44	id=life.section.goals role=other
+32 1210 338 44	id=life.section.goals.header role=button label=목표, 마지막 확인: 2026년 3월 1일 value=접힘 actionable=True
+16 1278 370 198	id=life.screening role=other
+32 1294 338 22	role=staticText label=검진 안내 heading=True
+32 1340 338 86	id=life.screening.lung_ldct role=staticText label=폐암 저선량 CT, 해당되지 않아요, 15갑년 미만이에요.
+32 1408 323 18	role=button label=출처: G-BA, Beschluss vom 18.06.2025 (Deutschland) actionable=True
+32 1442 274 18	role=staticText label=안내일 뿐이에요. 알림이 필요하면 직접 만들어 주세요.
+167 71 67 25	role=staticText label=생활 환경 heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+56 0 266 19	text=AI 설정을 저장하지 못했어요. lines=1
+70 69 87 22	text=흡연과 니코틴 lines=1
+70 93 149 18	text=마지막 확인: 2026년 3월 1일 lines=1
+32 126 243 22	text=흡연 상태 lines=1
+287 124 67 25	text=과거 흡연 lines=1
+32 173 87 22	text=사용하는 제품 lines=1
+68 210 28 22	text=궐련 lines=1
+68 258 105 22	text=시가 또는 파이프 lines=1
+68 306 55 22	text=전자담배 lines=1
+68 354 101 22	text=궐련형 전자담배 lines=1
+68 402 164 22	text=스누스 또는 니코틴 파우치 lines=1
+32 459 254 22	text=하루 담배 개비 수 lines=1
+298 461 72 18	text=10 lines=1
+32 505 272 22	text=흡연을 시작한 해 lines=1
+316 506 38 20	text=1998 lines=1
+32 551 250 22	text=금연한 시기 lines=1
+294 551 76 22	text=2019년 3월 lines=1
+32 599 238 22	text=간접흡연에 자주 노출 lines=1
+282 597 71 25	text=응답 안 함 lines=1
+32 646 338 22	text=10.5갑년 lines=1
+32 692 219 22	text=적용 시작 lines=1
+263 692 107 22	text=2026년 3월 1일 lines=1
+158 750 87 25	text=이 항목 저장 lines=1
+158 750 85 25	text=이 항목 저장 lines=1
+158 750 85 25	text=이 항목 저장 lines=1
+178 821 28 22	text=고급 lines=1
+32 889 123 22	text=이 항목을 AI와 공유 lines=1
+32 924 338 18	text=끄면 코치와 브리핑이 이 응답을 전혀 보지 않아요. lines=1
+70 971 28 22	text=음주 lines=1
+70 995 85 18	text=아직 답하지 않음 lines=1
+70 1031 136 22	text=활동과 앉아 있는 시간 lines=1
+70 1055 149 18	text=마지막 확인: 2026년 3월 1일 lines=1
+70 1091 91 22	text=일과 생활 리듬 lines=1
+70 1115 149 18	text=마지막 확인: 2026년 3월 1일 lines=1
+70 1151 113 22	text=수면, 식사, 카페인 lines=1
+70 1175 149 18	text=마지막 확인: 2026년 3월 1일 lines=1
+70 1211 28 22	text=목표 lines=1
+70 1235 149 18	text=마지막 확인: 2026년 3월 1일 lines=1
+32 1294 338 22	text=검진 안내 lines=1
+32 1340 97 22	text=폐암 저선량 CT lines=1
+32 1364 100 22	text=해당되지 않아요 lines=1
+32 1388 97 18	text=15갑년 미만이에요. lines=1
+32 1408 311 18	text=출처: G-BA, Beschluss vom 18.06.2025 (Deutschland) lines=1
+32 1442 274 18	text=안내일 뿐이에요. 알림이 필요하면 직접 만들어 주세요. lines=1
+167 71 67 25	text=생활 환경 lines=1

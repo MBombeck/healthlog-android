@@ -1,0 +1,854 @@
+# englishDark
+21 -822 360 360	role=other label=Cycle value=in 17 days, Cycle day 12
+16 -438 370 20	role=staticText label=Prediction heading=True
+32 -394 338 18	role=staticText label=Next period, Dec 15 to Dec 19
+32 -372 338 18	role=staticText label=Fertile window, Nov 28 to Dec 4
+32 -350 338 18	role=staticText label=Ovulation, Dec 3
+32 -316 292 14	id=cycle.prediction.disclaimer role=staticText label=An estimate. Not contraception, not medical advice.
+32 -290 60 22	id=sources.cycle role=button label=Sources and method actionable=True
+16 -227 370 20	role=staticText label=Upcoming cycles heading=True
+16 -199 370 238	id=cycle.upcoming role=other
+32 -183 338 38	id=cycle.upcoming.row.2 role=staticText label=Around Jan 14, 2027, Jan 12, 2027 to Jan 16, 2027
+32 -141 338 38	id=cycle.upcoming.row.3 role=staticText label=Around Feb 11, 2027, Feb 8, 2027 to Feb 14, 2027
+32 -99 338 38	id=cycle.upcoming.row.4 role=staticText label=Around Mar 11, 2027, Mar 7, 2027 to Mar 15, 2027
+32 -57 338 38	id=cycle.upcoming.row.5 role=staticText label=Around Apr 8, 2027, Apr 3, 2027 to Apr 13, 2027
+32 -7 338 30	role=staticText label=Each line names the most likely first day and the window it may fall in. The further ahead, the wider the window.
+16 63 370 20	role=staticText label=Your cycles heading=True
+32 115 107 53	role=other label=Ø length 28 days
+147 115 107 53	role=other label=Variability 2 days
+263 115 107 53	role=other label=Ø period 5 days
+32 188 338 18	role=staticText label=Regularity, Regular
+16 246 370 20	role=staticText label=Basal body temperature heading=True
+32 290 338 220	role=other label=Basal body temperature value=Temperature trend; excluded readings are marked with a cross.
+32 290 15 14	role=staticText label=°C
+37 455 26 14	role=staticText label=36.2
+36 397 26 14	role=staticText label=36.4
+37 338 26 14	role=staticText label=36.6
+153 496 41 14	role=staticText label=Nov 22
+16 550 370 20	role=staticText label=Your cycles heading=True
+32 594 304 220	role=other label=Your cycles value=Length of recent observed cycles, oldest to newest.
+32 594 29 14	role=staticText label=Days
+340 625 28 14	role=staticText label=Ø 28
+44 789 8 14	role=staticText label=0
+39 730 13 14	role=staticText label=10
+36 672 15 14	role=staticText label=20
+36 613 15 14	role=staticText label=30
+112 800 33 14	role=staticText label=Sep 6
+175 800 40 14	role=staticText label=Sep 20
+238 800 31 14	role=staticText label=Oct 4
+16 854 370 20	role=staticText label=Calendar heading=True
+32 898 44 44	role=button label=Previous month actionable=True
+143 911 116 18	role=staticText label=November 2026
+326 898 44 44	role=button label=Next month actionable=True
+32 958 45 14	role=staticText label=M
+81 958 45 14	role=staticText label=T
+129 958 45 14	role=staticText label=W
+178 958 45 14	role=staticText label=T
+227 958 45 14	role=staticText label=F
+276 958 45 14	role=staticText label=S
+325 958 45 14	role=staticText label=S
+325 984 45 40	role=button label=Sunday, November 1, intercourse logged, Basal body temperature actionable=True
+32 1032 45 40	role=button label=Monday, November 2, fertile window actionable=True
+81 1032 45 40	role=button label=Tuesday, November 3, fertile window, Basal body temperature actionable=True
+129 1032 45 40	role=button label=Wednesday, November 4, fertile window, Basal body temperature actionable=True
+178 1032 45 40	role=button label=Thursday, November 5, fertile window, Basal body temperature actionable=True
+227 1032 45 40	role=button label=Friday, November 6, fertile window, Basal body temperature actionable=True
+276 1032 45 40	role=button label=Saturday, November 7, fertile window, Basal body temperature actionable=True
+325 1032 45 40	role=button label=Sunday, November 8, fertile window, Basal body temperature actionable=True
+32 1080 45 40	role=button label=Monday, November 9 actionable=True
+81 1080 45 40	role=button label=Tuesday, November 10, Basal body temperature actionable=True
+129 1080 45 40	role=button label=Wednesday, November 11, Basal body temperature actionable=True
+178 1080 45 40	role=button label=Thursday, November 12, Basal body temperature actionable=True
+227 1080 45 40	role=button label=Friday, November 13, Basal body temperature actionable=True
+276 1080 45 40	role=button label=Saturday, November 14, Basal body temperature actionable=True
+325 1080 45 40	role=button label=Sunday, November 15, Basal body temperature actionable=True
+32 1128 45 40	role=button label=Monday, November 16 actionable=True
+81 1128 45 40	role=button label=Tuesday, November 17, Basal body temperature actionable=True
+129 1128 45 40	role=button label=Wednesday, November 18, Basal body temperature actionable=True
+178 1128 45 40	role=button label=Thursday, November 19, period logged, symptoms logged, Basal body temperature actionable=True
+227 1128 45 40	role=button label=Friday, November 20, period logged, symptoms logged, Basal body temperature actionable=True
+276 1128 45 40	role=button label=Saturday, November 21, period logged, symptoms logged actionable=True
+325 1128 45 40	role=button label=Sunday, November 22, period logged, Basal body temperature actionable=True
+32 1176 45 40	role=button label=Monday, November 23, period logged, Basal body temperature actionable=True
+81 1176 45 40	role=button label=Tuesday, November 24, Basal body temperature, Note actionable=True
+129 1176 45 40	role=button label=Wednesday, November 25, Basal body temperature actionable=True
+178 1176 45 40	role=button label=Thursday, November 26, Basal body temperature actionable=True
+227 1176 45 40	role=button label=Friday, November 27, intercourse logged, Basal body temperature actionable=True
+276 1176 45 40	role=button label=Saturday, November 28, fertile window actionable=True
+325 1176 45 40	role=button label=Sunday, November 29, fertile window, Basal body temperature actionable=True
+32 1224 45 40	role=button label=Today, Monday, November 30, fertile window, Basal body temperature actionable=True
+32 1284 338 88	role=staticText label=Period, Period (predicted), Fertile, Ovulation, Symptoms, Intercourse, Other entries, Today
+16 1412 370 20	role=staticText label=Phase × vitals heading=True
+32 1448 338 50	role=staticText label=Sleep duration, Luteal phase 6.7 hr, follicular phase 7.3 hr, 34 / 31 days, -0.6 hr
+32 1515 338 50	role=staticText label=Resting heart rate, Luteal phase 63.0 bpm, follicular phase 60.0 bpm, 30 / 29 days, +3.0 bpm
+16 1597 370 20	role=staticText label=Symptoms by phase heading=True
+32 1641 223 18	role=staticText label=Cramps
+263 1644 107 14	role=staticText label=Menstruation: 75%
+32 1663 338 10	role=other label=Distribution across cycle phases value=Menstruation: 6, Follicular phase: 0, Ovulation: 0, Luteal phase: 2
+16 1713 370 20	role=staticText label=What's happening right now heading=True
+32 1757 338 195	role=staticText label=Day 12, Follicular phase
+32 1968 60 22	id=sources.cycle role=button label=Sources and method actionable=True
+178 74 45 20	role=staticText label=Cycle heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+298 62 44 44	id=cycle.info role=button label=About Cycle actionable=True
+342 62 44 44	id=cycle.home.advancedSettings role=button label=Cycle settings actionable=True
+149 -686 104 67	text=in 17 days
+170 -686 27 33	text=in lines=1
+204 -686 28 33	text=17 lines=1
+167 -653 68 33	text=days lines=1
+149 -686 0 0	text=a a
+149 -686 0 0	text=aa
+149 -616 104 18	text=Cycle day 12
+157 -616 39 18	text=Cycle lines=1
+200 -616 25 18	text=day lines=1
+230 -616 15 18	text=12 lines=1
+149 -616 0 0	text=a a
+149 -616 0 0	text=aa
+16 -438 370 20	text=Prediction lines=1
+32 -394 83 18	text=Next period lines=1
+246 -394 124 18	text=Dec 15 to Dec 19 lines=1
+32 -372 103 18	text=Fertile window lines=1
+255 -372 115 18	text=Nov 28 to Dec 4 lines=1
+32 -350 67 18	text=Ovulation lines=1
+328 -350 42 18	text=Dec 3 lines=1
+32 -316 292 14	text=An estimate. Not contraception, not medical advice. lines=1
+46 -286 46 14	text=Sources lines=1
+16 -227 370 20	text=Upcoming cycles lines=1
+32 -183 145 18	text=Around Jan 14, 2027 lines=1
+189 -183 181 38	text=Jan 12, 2027 to Jan 16, 2027 lines=2
+32 -141 142 18	text=Around Feb 11, 2027 lines=1
+186 -141 184 38	text=Feb 8, 2027 to Feb 14, 2027 lines=2
+32 -99 144 18	text=Around Mar 11, 2027 lines=1
+188 -99 182 38	text=Mar 7, 2027 to Mar 15, 2027 lines=2
+32 -57 138 18	text=Around Apr 8, 2027 lines=1
+182 -57 188 38	text=Apr 3, 2027 to Apr 13, 2027 lines=2
+32 -7 338 30	text=Each line names the most likely first day and the window it may fall in. The further ahead, the wider the window. lines=2
+16 63 370 20	text=Your cycles lines=1
+61 115 49 14	text=Ø length lines=1
+74 131 23 20	text=28 lines=1
+73 153 26 14	text=days lines=1
+172 115 58 14	text=Variability lines=1
+195 131 12 20	text=2 lines=1
+188 153 26 14	text=days lines=1
+292 115 49 14	text=Ø period lines=1
+311 131 12 20	text=5 lines=1
+303 153 26 14	text=days lines=1
+32 188 72 18	text=Regularity lines=1
+315 188 55 18	text=Regular lines=1
+16 246 370 20	text=Basal body temperature lines=1
+32 290 15 14	text=°C lines=1
+37 455 26 14	text=36.2 lines=1
+36 397 26 14	text=36.4 lines=1
+37 338 26 14	text=36.6 lines=1
+153 496 41 14	text=Nov 22 lines=1
+16 550 370 20	text=Your cycles lines=1
+32 594 29 14	text=Days lines=1
+340 625 28 14	text=Ø 28 lines=1
+44 789 8 14	text=0 lines=1
+39 730 13 14	text=10 lines=1
+36 672 15 14	text=20 lines=1
+36 613 15 14	text=30 lines=1
+112 800 33 14	text=Sep 6 lines=1
+175 800 40 14	text=Sep 20 lines=1
+238 800 31 14	text=Oct 4 lines=1
+16 854 370 20	text=Calendar lines=1
+143 911 116 18	text=November 2026 lines=1
+32 958 45 14	text=M lines=1
+81 958 45 14	text=T lines=1
+129 958 45 14	text=W lines=1
+178 958 45 14	text=T lines=1
+227 958 45 14	text=F lines=1
+276 958 45 14	text=S lines=1
+325 958 45 14	text=S lines=1
+343 991 10 18	text=1 lines=1
+50 1039 10 18	text=2 lines=1
+98 1039 10 18	text=3 lines=1
+147 1039 10 18	text=4 lines=1
+196 1039 10 18	text=5 lines=1
+245 1039 10 18	text=6 lines=1
+294 1039 10 18	text=7 lines=1
+343 1039 10 18	text=8 lines=1
+50 1087 10 18	text=9 lines=1
+94 1087 19 18	text=10 lines=1
+142 1087 19 18	text=11 lines=1
+191 1087 19 18	text=12 lines=1
+240 1087 19 18	text=13 lines=1
+289 1087 19 18	text=14 lines=1
+338 1087 19 18	text=15 lines=1
+45 1135 19 18	text=16 lines=1
+94 1135 19 18	text=17 lines=1
+142 1135 19 18	text=18 lines=1
+191 1135 19 18	text=19 lines=1
+240 1135 19 18	text=20 lines=1
+289 1135 19 18	text=21 lines=1
+338 1135 19 18	text=22 lines=1
+45 1183 19 18	text=23 lines=1
+94 1183 19 18	text=24 lines=1
+142 1183 19 18	text=25 lines=1
+191 1183 19 18	text=26 lines=1
+240 1183 19 18	text=27 lines=1
+289 1183 19 18	text=28 lines=1
+338 1183 19 18	text=29 lines=1
+45 1231 20 18	text=30 lines=1
+52 1285 36 14	text=Period lines=1
+225 1285 102 14	text=Period (predicted) lines=1
+52 1309 35 14	text=Fertile lines=1
+225 1309 54 14	text=Ovulation lines=1
+52 1333 60 14	text=Symptoms lines=1
+225 1333 64 14	text=Intercourse lines=1
+52 1357 73 14	text=Other entries lines=1
+225 1357 35 14	text=Today lines=1
+16 1412 370 20	text=Phase × vitals lines=1
+32 1448 102 18	text=Sleep duration lines=1
+32 1468 256 30	text=Luteal phase 6.7 hr, follicular phase 7.3 hr, 34 / 31 days lines=2
+320 1464 50 18	text=-0.6 hr lines=1
+32 1515 126 18	text=Resting heart rate lines=1
+32 1535 237 30	text=Luteal phase 63.0 bpm, follicular phase 60.0 bpm, 30 / 29 days lines=2
+301 1531 69 18	text=+3.0 bpm lines=1
+16 1597 370 20	text=Symptoms by phase lines=1
+32 1641 223 18	text=Cramps lines=1
+263 1644 107 14	text=Menstruation: 75% lines=1
+16 1713 370 20	text=What's happening right now lines=1
+57 1897 139 14	text=Day 12, Follicular phase lines=1
+32 1931 262 20	text=Energy is returning. A fresh start. lines=1
+46 1972 46 14	text=Sources lines=1
+178 74 45 20	text=Cycle lines=1
+# germanLargestFont
+21 -1745 360 360	role=other label=Zyklus value=in 17 Tagen, Zyklustag 12
+16 -1361 370 35	role=staticText label=Vorhersage heading=True
+32 -1303 338 67	role=staticText label=Nächste Periode, 15. Dez. bis 19. Dez.
+32 -1232 338 67	role=staticText label=Fruchtbares Fenster, 28. Nov. bis 4. Dez.
+32 -1161 338 67	role=staticText label=Eisprung, 3. Dez.
+32 -1079 338 93	id=cycle.prediction.disclaimer role=staticText label=Eine Schätzung. Keine Verhütung, kein medizinischer Rat.
+32 -974 105 37	id=sources.cycle role=button label=Quellen und Methode actionable=True
+16 -897 370 35	role=staticText label=Kommende Zyklen heading=True
+16 -855 370 623	id=cycle.upcoming role=other
+32 -839 338 103	id=cycle.upcoming.row.2 role=staticText label=Um den 14. Jan. 2027, 12. Jan. 2027 bis 16. Jan. 2027
+32 -732 338 103	id=cycle.upcoming.row.3 role=staticText label=Um den 11. Feb. 2027, 8. Feb. 2027 bis 14. Feb. 2027
+32 -625 338 103	id=cycle.upcoming.row.4 role=staticText label=Um den 11. März 2027, 7. März 2027 bis 15. März 2027
+32 -519 338 103	id=cycle.upcoming.row.5 role=staticText label=Um den 8. Apr. 2027, 3. Apr. 2027 bis 13. Apr. 2027
+32 -404 338 157	role=staticText label=Jede Zeile nennt den wahrscheinlichsten ersten Tag und das Zeitfenster, in das er fallen kann. Je weiter voraus, desto breiter das Fenster.
+16 -207 370 35	role=staticText label=Deine Zyklen heading=True
+32 -141 165 96	role=other label=Ø Länge 28 Tage
+205 -141 165 96	role=other label=Schwankung 2 Tage
+32 -21 165 96	role=other label=Ø Periode 5 Tage
+32 95 338 67	role=staticText label=Regelmäßigkeit, Regelmäßig
+16 202 370 35	role=staticText label=Basaltemperatur heading=True
+32 261 338 220	role=other label=Basaltemperatur value=Temperaturverlauf; ausgeschlossene Werte sind als Kreuz markiert.
+32 261 28 29	role=staticText label=°C
+37 409 46 29	role=staticText label=36,2
+36 360 48 29	role=staticText label=36,4
+38 311 46 29	role=staticText label=36,6
+194 452 84 29	role=staticText label=23. Nov.
+16 521 370 35	role=staticText label=Deine Zyklen heading=True
+32 579 270 220	role=other label=Deine Zyklen value=Länge der letzten beobachteten Zyklen, vom ältesten zum neuesten.
+32 579 53 29	role=staticText label=Tage
+306 615 51 29	role=staticText label=Ø 28
+50 752 15 29	role=staticText label=0
+41 703 24 29	role=staticText label=10
+37 654 28 29	role=staticText label=20
+36 606 29 29	role=staticText label=30
+120 771 74 29	role=staticText label=7. Sept.
+225 771 67 29	role=staticText label=5. Okt.
+16 839 370 35	role=staticText label=Kalender heading=True
+32 898 64 64	role=button label=Voriger Monat actionable=True
+102 914 198 32	role=staticText label=November 2026
+306 898 64 64	role=button label=Nächster Monat actionable=True
+32 978 45 29	role=staticText label=M
+81 978 45 29	role=staticText label=D
+129 978 45 29	role=staticText label=M
+178 978 45 29	role=staticText label=D
+227 978 45 29	role=staticText label=F
+276 978 45 29	role=staticText label=S
+325 978 45 29	role=staticText label=S
+325 1019 45 40	role=button label=Sonntag, 1. November, Geschlechtsverkehr erfasst, Basaltemperatur actionable=True
+32 1067 45 40	role=button label=Montag, 2. November, fruchtbares Fenster actionable=True
+81 1067 45 40	role=button label=Dienstag, 3. November, fruchtbares Fenster, Basaltemperatur actionable=True
+129 1067 45 40	role=button label=Mittwoch, 4. November, fruchtbares Fenster, Basaltemperatur actionable=True
+178 1067 45 40	role=button label=Donnerstag, 5. November, fruchtbares Fenster, Basaltemperatur actionable=True
+227 1067 45 40	role=button label=Freitag, 6. November, fruchtbares Fenster, Basaltemperatur actionable=True
+276 1067 45 40	role=button label=Samstag, 7. November, fruchtbares Fenster, Basaltemperatur actionable=True
+325 1067 45 40	role=button label=Sonntag, 8. November, fruchtbares Fenster, Basaltemperatur actionable=True
+32 1115 45 40	role=button label=Montag, 9. November actionable=True
+81 1115 45 40	role=button label=Dienstag, 10. November, Basaltemperatur actionable=True
+129 1115 45 40	role=button label=Mittwoch, 11. November, Basaltemperatur actionable=True
+178 1115 45 40	role=button label=Donnerstag, 12. November, Basaltemperatur actionable=True
+227 1115 45 40	role=button label=Freitag, 13. November, Basaltemperatur actionable=True
+276 1115 45 40	role=button label=Samstag, 14. November, Basaltemperatur actionable=True
+325 1115 45 40	role=button label=Sonntag, 15. November, Basaltemperatur actionable=True
+32 1163 45 40	role=button label=Montag, 16. November actionable=True
+81 1163 45 40	role=button label=Dienstag, 17. November, Basaltemperatur actionable=True
+129 1163 45 40	role=button label=Mittwoch, 18. November, Basaltemperatur actionable=True
+178 1163 45 40	role=button label=Donnerstag, 19. November, Periode erfasst, Symptome erfasst, Basaltemperatur actionable=True
+227 1163 45 40	role=button label=Freitag, 20. November, Periode erfasst, Symptome erfasst, Basaltemperatur actionable=True
+276 1163 45 40	role=button label=Samstag, 21. November, Periode erfasst, Symptome erfasst actionable=True
+325 1163 45 40	role=button label=Sonntag, 22. November, Periode erfasst, Basaltemperatur actionable=True
+32 1211 45 40	role=button label=Montag, 23. November, Periode erfasst, Basaltemperatur actionable=True
+81 1211 45 40	role=button label=Dienstag, 24. November, Basaltemperatur, Notiz actionable=True
+129 1211 45 40	role=button label=Mittwoch, 25. November, Basaltemperatur actionable=True
+178 1211 45 40	role=button label=Donnerstag, 26. November, Basaltemperatur actionable=True
+227 1211 45 40	role=button label=Freitag, 27. November, Geschlechtsverkehr erfasst, Basaltemperatur actionable=True
+276 1211 45 40	role=button label=Samstag, 28. November, fruchtbares Fenster actionable=True
+325 1211 45 40	role=button label=Sonntag, 29. November, fruchtbares Fenster, Basaltemperatur actionable=True
+32 1259 45 40	role=button label=Heute, Montag, 30. November, fruchtbares Fenster, Basaltemperatur actionable=True
+32 1319 338 235	role=staticText label=Periode, Periode (Prognose), Fruchtbar, Eisprung, Symptome, Geschlechtsverkehr, Weitere Einträge, Heute
+16 1593 370 35	role=staticText label=Phase × Vitalwerte heading=True
+32 1644 338 163	role=staticText label=Schlafdauer, Lutealphase 6,7 Std., Follikelphase 7,3 Std., 34 / 31 Tage, -0,6 Std.
+32 1823 338 163	role=staticText label=Ruhepuls, Lutealphase 63,0 bpm, Follikelphase 60,0 bpm, 30 / 29 Tage, +3,0 bpm
+16 2019 370 35	role=staticText label=Symptome nach Phase heading=True
+32 2077 132 32	role=staticText label=Krämpfe
+172 2080 198 29	role=staticText label=Menstruation: 75 %
+32 2114 338 10	role=other label=Verteilung über Zyklusphasen value=Menstruation: 6, Follikelphase: 0, Eisprung: 0, Lutealphase: 2
+16 2164 370 35	role=staticText label=Was gerade passiert heading=True
+32 2222 338 261	role=staticText label=Tag 12, Follikelphase
+32 2499 105 37	id=sources.cycle role=button label=Quellen und Methode actionable=True
+174 74 53 20	role=staticText label=Zyklus heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+298 62 44 44	id=cycle.info role=button label=Info zu Zyklus actionable=True
+342 62 44 44	id=cycle.home.advancedSettings role=button label=Einstellungen actionable=True
+149 -1644 104 89	text=in 17 Tagen
+160 -1644 35 44	text=in lines=1
+205 -1644 37 44	text=17 lines=1
+149 -1600 104 40	text=Tagen lines=1
+149 -1644 0 0	text=a a
+149 -1644 0 0	text=aa
+149 -1551 104 65	text=Zyklustag 12
+149 -1551 103 29	text=Zyklustag lines=1
+189 -1519 25 32	text=12 lines=1
+149 -1551 0 0	text=a a
+149 -1551 0 0	text=aa
+16 -1361 370 35	text=Vorhersage lines=1
+32 -1303 197 32	text=Nächste Periode lines=1
+32 -1268 251 32	text=15. Dez. bis 19. Dez. lines=1
+32 -1232 241 32	text=Fruchtbares Fenster lines=1
+32 -1198 234 32	text=28. Nov. bis 4. Dez. lines=1
+32 -1161 106 32	text=Eisprung lines=1
+32 -1127 84 32	text=3. Dez. lines=1
+32 -1079 338 93	text=Eine Schätzung. Keine Verhütung, kein medizinischer Rat. lines=3
+58 -970 79 29	text=Quellen lines=1
+16 -897 370 35	text=Kommende Zyklen lines=1
+32 -839 257 32	text=Um den 14. Jan. 2027 lines=1
+32 -804 338 68	text=12. Jan. 2027 bis 16. Jan. 2027 lines=2
+32 -732 253 32	text=Um den 11. Feb. 2027 lines=1
+32 -698 338 68	text=8. Feb. 2027 bis 14. Feb. 2027 lines=2
+32 -625 261 32	text=Um den 11. März 2027 lines=1
+32 -591 338 68	text=7. März 2027 bis 15. März 2027 lines=2
+32 -519 244 32	text=Um den 8. Apr. 2027 lines=1
+32 -484 338 68	text=3. Apr. 2027 bis 13. Apr. 2027 lines=2
+32 -404 338 157	text=Jede Zeile nennt den wahrscheinlichsten ersten Tag und das Zeitfenster, in das er fallen kann. Je weiter voraus, desto breiter das Fenster. lines=5
+16 -207 370 35	text=Deine Zyklen lines=1
+70 -141 90 28	text=Ø Länge lines=1
+95 -110 39 35	text=28 lines=1
+89 -74 51 29	text=Tage lines=1
+218 -141 140 28	text=Schwankung lines=1
+278 -110 19 35	text=2 lines=1
+262 -74 51 29	text=Tage lines=1
+62 -21 105 28	text=Ø Periode lines=1
+105 10 19 35	text=5 lines=1
+89 46 51 29	text=Tage lines=1
+32 95 185 32	text=Regelmäßigkeit lines=1
+32 130 146 32	text=Regelmäßig lines=1
+16 202 370 35	text=Basaltemperatur lines=1
+32 261 28 29	text=°C lines=1
+37 409 46 29	text=36,2 lines=1
+36 360 48 29	text=36,4 lines=1
+38 311 46 29	text=36,6 lines=1
+194 452 84 29	text=23. Nov. lines=1
+16 521 370 35	text=Deine Zyklen lines=1
+32 579 53 29	text=Tage lines=1
+306 615 51 29	text=Ø 28 lines=1
+50 752 15 29	text=0 lines=1
+41 703 24 29	text=10 lines=1
+37 654 28 29	text=20 lines=1
+36 606 29 29	text=30 lines=1
+120 771 74 29	text=7. Sept. lines=1
+225 771 67 29	text=5. Okt. lines=1
+16 839 370 35	text=Kalender lines=1
+102 914 198 32	text=November 2026 lines=1
+32 978 45 29	text=M lines=1
+81 978 45 29	text=D lines=1
+129 978 45 29	text=M lines=1
+178 978 45 29	text=D lines=1
+227 978 45 29	text=F lines=1
+276 978 45 29	text=S lines=1
+325 978 45 29	text=S lines=1
+341 1022 13 24	text=1 lines=1
+48 1070 13 24	text=2 lines=1
+97 1070 13 24	text=3 lines=1
+145 1070 13 24	text=4 lines=1
+194 1070 13 24	text=5 lines=1
+243 1070 13 24	text=6 lines=1
+292 1070 13 24	text=7 lines=1
+341 1070 13 24	text=8 lines=1
+48 1118 13 24	text=9 lines=1
+90 1118 26 24	text=10 lines=1
+139 1118 26 24	text=11 lines=1
+188 1118 26 24	text=12 lines=1
+237 1118 26 24	text=13 lines=1
+286 1118 26 24	text=14 lines=1
+335 1118 26 24	text=15 lines=1
+41 1166 26 24	text=16 lines=1
+90 1166 26 24	text=17 lines=1
+139 1166 26 24	text=18 lines=1
+188 1166 26 24	text=19 lines=1
+237 1166 26 24	text=20 lines=1
+286 1166 26 24	text=21 lines=1
+335 1166 26 24	text=22 lines=1
+41 1214 26 24	text=23 lines=1
+90 1214 26 24	text=24 lines=1
+139 1214 26 24	text=25 lines=1
+188 1214 26 24	text=26 lines=1
+237 1214 26 24	text=27 lines=1
+286 1214 26 24	text=28 lines=1
+335 1214 26 24	text=29 lines=1
+42 1262 26 24	text=30 lines=1
+52 1319 79 29	text=Periode lines=1
+225 1319 145 61	text=Periode (Prognose) lines=2
+52 1387 100 29	text=Fruchtbar lines=1
+225 1387 91 29	text=Eisprung lines=1
+52 1424 112 29	text=Symptome lines=1
+225 1424 145 61	text=Geschlechtsverkehr lines=2
+52 1493 145 61	text=Weitere Einträge lines=2
+225 1493 63 29	text=Heute lines=1
+16 1593 370 35	text=Phase × Vitalwerte lines=1
+32 1644 144 32	text=Schlafdauer lines=1
+32 1678 338 93	text=Lutealphase 6,7 Std., Follikelphase 7,3 Std., 34 / 31 Tage lines=3
+32 1775 108 32	text=-0,6 Std. lines=1
+32 1823 112 32	text=Ruhepuls lines=1
+32 1858 338 93	text=Lutealphase 63,0 bpm, Follikelphase 60,0 bpm, 30 / 29 Tage lines=3
+32 1954 120 32	text=+3,0 bpm lines=1
+16 2019 370 35	text=Symptome nach Phase lines=1
+32 2077 132 32	text=Krämpfe lines=1
+172 2080 198 29	text=Menstruation: 75 % lines=1
+16 2164 370 35	text=Was gerade passiert lines=1
+70 2362 222 29	text=Tag 12, Follikelphase lines=1
+32 2411 338 72	text=Die Energie kehrt zurück. Ein frischer Start. lines=2
+58 2503 79 29	text=Quellen lines=1
+174 74 53 20	text=Zyklus lines=1
+# germanLight
+21 -838 360 360	role=other label=Zyklus value=in 17 Tagen, Zyklustag 12
+16 -454 370 20	role=staticText label=Vorhersage heading=True
+32 -410 338 18	role=staticText label=Nächste Periode, 15. Dez. bis 19. Dez.
+32 -388 338 18	role=staticText label=Fruchtbares Fenster, 28. Nov. bis 4. Dez.
+32 -366 338 18	role=staticText label=Eisprung, 3. Dez.
+32 -332 325 14	id=cycle.prediction.disclaimer role=staticText label=Eine Schätzung. Keine Verhütung, kein medizinischer Rat.
+32 -306 57 22	id=sources.cycle role=button label=Quellen und Methode actionable=True
+16 -243 370 20	role=staticText label=Kommende Zyklen heading=True
+16 -215 370 254	id=cycle.upcoming role=other
+32 -199 338 38	id=cycle.upcoming.row.2 role=staticText label=Um den 14. Jan. 2027, 12. Jan. 2027 bis 16. Jan. 2027
+32 -157 338 38	id=cycle.upcoming.row.3 role=staticText label=Um den 11. Feb. 2027, 8. Feb. 2027 bis 14. Feb. 2027
+32 -115 338 38	id=cycle.upcoming.row.4 role=staticText label=Um den 11. März 2027, 7. März 2027 bis 15. März 2027
+32 -73 338 38	id=cycle.upcoming.row.5 role=staticText label=Um den 8. Apr. 2027, 3. Apr. 2027 bis 13. Apr. 2027
+32 -23 338 46	role=staticText label=Jede Zeile nennt den wahrscheinlichsten ersten Tag und das Zeitfenster, in das er fallen kann. Je weiter voraus, desto breiter das Fenster.
+16 63 370 20	role=staticText label=Deine Zyklen heading=True
+32 115 107 53	role=other label=Ø Länge 28 Tage
+147 115 107 53	role=other label=Schwankung 2 Tage
+263 115 107 53	role=other label=Ø Periode 5 Tage
+32 188 338 18	role=staticText label=Regelmäßigkeit, Regelmäßig
+16 246 370 20	role=staticText label=Basaltemperatur heading=True
+32 290 338 220	role=other label=Basaltemperatur value=Temperaturverlauf; ausgeschlossene Werte sind als Kreuz markiert.
+32 290 15 14	role=staticText label=°C
+37 455 26 14	role=staticText label=36,2
+36 397 26 14	role=staticText label=36,4
+37 338 26 14	role=staticText label=36,6
+181 496 47 14	role=staticText label=23. Nov.
+16 550 370 20	role=staticText label=Deine Zyklen heading=True
+32 594 304 220	role=other label=Deine Zyklen value=Länge der letzten beobachteten Zyklen, vom ältesten zum neuesten.
+32 594 29 14	role=staticText label=Tage
+340 625 28 14	role=staticText label=Ø 28
+44 789 8 14	role=staticText label=0
+39 730 13 14	role=staticText label=10
+36 672 15 14	role=staticText label=20
+36 613 15 14	role=staticText label=30
+116 800 41 14	role=staticText label=7. Sept.
+179 800 48 14	role=staticText label=21. Sept.
+243 800 37 14	role=staticText label=5. Okt.
+16 854 370 20	role=staticText label=Kalender heading=True
+32 898 44 44	role=button label=Voriger Monat actionable=True
+143 911 116 18	role=staticText label=November 2026
+326 898 44 44	role=button label=Nächster Monat actionable=True
+32 958 45 14	role=staticText label=M
+81 958 45 14	role=staticText label=D
+129 958 45 14	role=staticText label=M
+178 958 45 14	role=staticText label=D
+227 958 45 14	role=staticText label=F
+276 958 45 14	role=staticText label=S
+325 958 45 14	role=staticText label=S
+325 984 45 40	role=button label=Sonntag, 1. November, Geschlechtsverkehr erfasst, Basaltemperatur actionable=True
+32 1032 45 40	role=button label=Montag, 2. November, fruchtbares Fenster actionable=True
+81 1032 45 40	role=button label=Dienstag, 3. November, fruchtbares Fenster, Basaltemperatur actionable=True
+129 1032 45 40	role=button label=Mittwoch, 4. November, fruchtbares Fenster, Basaltemperatur actionable=True
+178 1032 45 40	role=button label=Donnerstag, 5. November, fruchtbares Fenster, Basaltemperatur actionable=True
+227 1032 45 40	role=button label=Freitag, 6. November, fruchtbares Fenster, Basaltemperatur actionable=True
+276 1032 45 40	role=button label=Samstag, 7. November, fruchtbares Fenster, Basaltemperatur actionable=True
+325 1032 45 40	role=button label=Sonntag, 8. November, fruchtbares Fenster, Basaltemperatur actionable=True
+32 1080 45 40	role=button label=Montag, 9. November actionable=True
+81 1080 45 40	role=button label=Dienstag, 10. November, Basaltemperatur actionable=True
+129 1080 45 40	role=button label=Mittwoch, 11. November, Basaltemperatur actionable=True
+178 1080 45 40	role=button label=Donnerstag, 12. November, Basaltemperatur actionable=True
+227 1080 45 40	role=button label=Freitag, 13. November, Basaltemperatur actionable=True
+276 1080 45 40	role=button label=Samstag, 14. November, Basaltemperatur actionable=True
+325 1080 45 40	role=button label=Sonntag, 15. November, Basaltemperatur actionable=True
+32 1128 45 40	role=button label=Montag, 16. November actionable=True
+81 1128 45 40	role=button label=Dienstag, 17. November, Basaltemperatur actionable=True
+129 1128 45 40	role=button label=Mittwoch, 18. November, Basaltemperatur actionable=True
+178 1128 45 40	role=button label=Donnerstag, 19. November, Periode erfasst, Symptome erfasst, Basaltemperatur actionable=True
+227 1128 45 40	role=button label=Freitag, 20. November, Periode erfasst, Symptome erfasst, Basaltemperatur actionable=True
+276 1128 45 40	role=button label=Samstag, 21. November, Periode erfasst, Symptome erfasst actionable=True
+325 1128 45 40	role=button label=Sonntag, 22. November, Periode erfasst, Basaltemperatur actionable=True
+32 1176 45 40	role=button label=Montag, 23. November, Periode erfasst, Basaltemperatur actionable=True
+81 1176 45 40	role=button label=Dienstag, 24. November, Basaltemperatur, Notiz actionable=True
+129 1176 45 40	role=button label=Mittwoch, 25. November, Basaltemperatur actionable=True
+178 1176 45 40	role=button label=Donnerstag, 26. November, Basaltemperatur actionable=True
+227 1176 45 40	role=button label=Freitag, 27. November, Geschlechtsverkehr erfasst, Basaltemperatur actionable=True
+276 1176 45 40	role=button label=Samstag, 28. November, fruchtbares Fenster actionable=True
+325 1176 45 40	role=button label=Sonntag, 29. November, fruchtbares Fenster, Basaltemperatur actionable=True
+32 1224 45 40	role=button label=Heute, Montag, 30. November, fruchtbares Fenster, Basaltemperatur actionable=True
+32 1284 338 88	role=staticText label=Periode, Periode (Prognose), Fruchtbar, Eisprung, Symptome, Geschlechtsverkehr, Weitere Einträge, Heute
+16 1412 370 20	role=staticText label=Phase × Vitalwerte heading=True
+32 1448 338 50	role=staticText label=Schlafdauer, Lutealphase 6,7 Std., Follikelphase 7,3 Std., 34 / 31 Tage, -0,6 Std.
+32 1515 338 50	role=staticText label=Ruhepuls, Lutealphase 63,0 bpm, Follikelphase 60,0 bpm, 30 / 29 Tage, +3,0 bpm
+16 1597 370 20	role=staticText label=Symptome nach Phase heading=True
+32 1641 221 18	role=staticText label=Krämpfe
+261 1644 109 14	role=staticText label=Menstruation: 75 %
+32 1663 338 10	role=other label=Verteilung über Zyklusphasen value=Menstruation: 6, Follikelphase: 0, Eisprung: 0, Lutealphase: 2
+16 1713 370 20	role=staticText label=Was gerade passiert heading=True
+32 1757 338 217	role=staticText label=Tag 12, Follikelphase
+32 1990 57 22	id=sources.cycle role=button label=Quellen und Methode actionable=True
+174 74 53 20	role=staticText label=Zyklus heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+298 62 44 44	id=cycle.info role=button label=Info zu Zyklus actionable=True
+342 62 44 44	id=cycle.home.advancedSettings role=button label=Einstellungen actionable=True
+149 -702 104 67	text=in 17 Tagen
+170 -702 27 33	text=in lines=1
+204 -702 28 33	text=17 lines=1
+157 -669 88 33	text=Tagen lines=1
+149 -702 0 0	text=a a
+149 -702 0 0	text=aa
+149 -632 104 18	text=Zyklustag 12
+158 -632 67 18	text=Zyklustag lines=1
+229 -632 15 18	text=12 lines=1
+149 -632 0 0	text=a a
+149 -632 0 0	text=aa
+16 -454 370 20	text=Vorhersage lines=1
+32 -410 117 18	text=Nächste Periode lines=1
+221 -410 149 18	text=15. Dez. bis 19. Dez. lines=1
+32 -388 142 18	text=Fruchtbares Fenster lines=1
+229 -388 141 18	text=28. Nov. bis 4. Dez. lines=1
+32 -366 62 18	text=Eisprung lines=1
+319 -366 51 18	text=3. Dez. lines=1
+32 -332 325 14	text=Eine Schätzung. Keine Verhütung, kein medizinischer Rat. lines=1
+46 -302 43 14	text=Quellen lines=1
+16 -243 370 20	text=Kommende Zyklen lines=1
+32 -199 153 18	text=Um den 14. Jan. 2027 lines=1
+197 -199 173 38	text=12. Jan. 2027 bis 16. Jan. 2027 lines=2
+32 -157 150 18	text=Um den 11. Feb. 2027 lines=1
+194 -157 176 38	text=8. Feb. 2027 bis 14. Feb. 2027 lines=2
+32 -115 155 18	text=Um den 11. März 2027 lines=1
+199 -115 171 38	text=7. März 2027 bis 15. März 2027 lines=2
+32 -73 145 18	text=Um den 8. Apr. 2027 lines=1
+189 -73 181 38	text=3. Apr. 2027 bis 13. Apr. 2027 lines=2
+32 -23 338 46	text=Jede Zeile nennt den wahrscheinlichsten ersten Tag und das Zeitfenster, in das er fallen kann. Je weiter voraus, desto breiter das Fenster. lines=3
+16 63 370 20	text=Deine Zyklen lines=1
+62 115 47 14	text=Ø Länge lines=1
+74 131 23 20	text=28 lines=1
+72 153 27 14	text=Tage lines=1
+164 115 74 14	text=Schwankung lines=1
+195 131 12 20	text=2 lines=1
+187 153 27 14	text=Tage lines=1
+288 115 56 14	text=Ø Periode lines=1
+311 131 12 20	text=5 lines=1
+303 153 27 14	text=Tage lines=1
+32 188 108 18	text=Regelmäßigkeit lines=1
+285 188 85 18	text=Regelmäßig lines=1
+16 246 370 20	text=Basaltemperatur lines=1
+32 290 15 14	text=°C lines=1
+37 455 26 14	text=36,2 lines=1
+36 397 26 14	text=36,4 lines=1
+37 338 26 14	text=36,6 lines=1
+181 496 47 14	text=23. Nov. lines=1
+16 550 370 20	text=Deine Zyklen lines=1
+32 594 29 14	text=Tage lines=1
+340 625 28 14	text=Ø 28 lines=1
+44 789 8 14	text=0 lines=1
+39 730 13 14	text=10 lines=1
+36 672 15 14	text=20 lines=1
+36 613 15 14	text=30 lines=1
+116 800 41 14	text=7. Sept. lines=1
+179 800 48 14	text=21. Sept. lines=1
+243 800 37 14	text=5. Okt. lines=1
+16 854 370 20	text=Kalender lines=1
+143 911 116 18	text=November 2026 lines=1
+32 958 45 14	text=M lines=1
+81 958 45 14	text=D lines=1
+129 958 45 14	text=M lines=1
+178 958 45 14	text=D lines=1
+227 958 45 14	text=F lines=1
+276 958 45 14	text=S lines=1
+325 958 45 14	text=S lines=1
+343 991 10 18	text=1 lines=1
+50 1039 10 18	text=2 lines=1
+98 1039 10 18	text=3 lines=1
+147 1039 10 18	text=4 lines=1
+196 1039 10 18	text=5 lines=1
+245 1039 10 18	text=6 lines=1
+294 1039 10 18	text=7 lines=1
+343 1039 10 18	text=8 lines=1
+50 1087 10 18	text=9 lines=1
+94 1087 19 18	text=10 lines=1
+142 1087 19 18	text=11 lines=1
+191 1087 19 18	text=12 lines=1
+240 1087 19 18	text=13 lines=1
+289 1087 19 18	text=14 lines=1
+338 1087 19 18	text=15 lines=1
+45 1135 19 18	text=16 lines=1
+94 1135 19 18	text=17 lines=1
+142 1135 19 18	text=18 lines=1
+191 1135 19 18	text=19 lines=1
+240 1135 19 18	text=20 lines=1
+289 1135 19 18	text=21 lines=1
+338 1135 19 18	text=22 lines=1
+45 1183 19 18	text=23 lines=1
+94 1183 19 18	text=24 lines=1
+142 1183 19 18	text=25 lines=1
+191 1183 19 18	text=26 lines=1
+240 1183 19 18	text=27 lines=1
+289 1183 19 18	text=28 lines=1
+338 1183 19 18	text=29 lines=1
+45 1231 20 18	text=30 lines=1
+52 1285 43 14	text=Periode lines=1
+225 1285 109 14	text=Periode (Prognose) lines=1
+52 1309 55 14	text=Fruchtbar lines=1
+225 1309 50 14	text=Eisprung lines=1
+52 1333 60 14	text=Symptome lines=1
+225 1333 112 14	text=Geschlechtsverkehr lines=1
+52 1357 92 14	text=Weitere Einträge lines=1
+225 1357 34 14	text=Heute lines=1
+16 1412 370 20	text=Phase × Vitalwerte lines=1
+32 1448 85 18	text=Schlafdauer lines=1
+32 1468 243 30	text=Lutealphase 6,7 Std., Follikelphase 7,3 Std., 34 / 31 Tage lines=2
+307 1464 63 18	text=-0,6 Std. lines=1
+32 1515 65 18	text=Ruhepuls lines=1
+32 1535 237 30	text=Lutealphase 63,0 bpm, Follikelphase 60,0 bpm, 30 / 29 Tage lines=2
+301 1531 69 18	text=+3,0 bpm lines=1
+16 1597 370 20	text=Symptome nach Phase lines=1
+32 1641 221 18	text=Krämpfe lines=1
+261 1644 109 14	text=Menstruation: 75 % lines=1
+16 1713 370 20	text=Was gerade passiert lines=1
+57 1897 122 14	text=Tag 12, Follikelphase lines=1
+32 1931 338 42	text=Die Energie kehrt zurück. Ein frischer Start. lines=2
+46 1994 43 14	text=Quellen lines=1
+174 74 53 20	text=Zyklus lines=1
+# koreanLight
+21 -900 360 360	role=other label=생리 주기 value=17일 후, 주기 12일째
+16 -516 370 25	role=staticText label=예측 heading=True
+32 -468 338 22	role=staticText label=다음 생리, 12월 15일~12월 19일
+32 -442 338 22	role=staticText label=가임기, 11월 28일~12월 4일
+32 -416 338 22	role=staticText label=배란, 12월 3일
+32 -378 259 18	id=cycle.prediction.disclaimer role=staticText label=추정치예요. 피임 수단이나 의학적 조언이 아니에요.
+32 -348 36 26	id=sources.cycle role=button label=출처 및 방법 actionable=True
+16 -282 370 25	role=staticText label=다가오는 주기 heading=True
+16 -249 370 258	id=cycle.upcoming role=other
+32 -233 338 42	id=cycle.upcoming.row.2 role=staticText label=2027년 1월 14일 무렵, 2027년 1월 12일~2027년 1월 16일
+32 -187 338 42	id=cycle.upcoming.row.3 role=staticText label=2027년 2월 11일 무렵, 2027년 2월 8일~2027년 2월 14일
+32 -141 338 42	id=cycle.upcoming.row.4 role=staticText label=2027년 3월 11일 무렵, 2027년 3월 7일~2027년 3월 15일
+32 -95 338 42	id=cycle.upcoming.row.5 role=staticText label=2027년 4월 8일 무렵, 2027년 4월 3일~2027년 4월 13일
+32 -41 338 34	role=staticText label=각 줄은 가장 가능성이 높은 첫날과 그날이 올 수 있는 기간을 보여 줘요. 멀리 내다볼수록 기간이 넓어져요.
+16 33 370 25	role=staticText label=내 주기 heading=True
+32 90 107 60	role=other label=평균 길이 28 일
+147 90 107 60	role=other label=변동성 2 일
+263 90 107 60	role=other label=평균 생리 5 일
+32 170 338 22	role=staticText label=규칙성, 규칙적
+16 232 370 25	role=staticText label=기초 체온 heading=True
+32 281 338 220	role=other label=기초 체온 value=체온 추세예요. 제외된 측정값은 X 표시로 나타나요.
+32 281 15 14	role=staticText label=°C
+37 443 26 14	role=staticText label=36.2
+36 386 26 14	role=staticText label=36.4
+37 328 26 14	role=staticText label=36.6
+153 483 50 18	role=staticText label=11월 22일
+16 541 370 25	role=staticText label=주기 기록 heading=True
+32 589 304 220	role=other label=주기 기록 value=최근 관찰된 주기의 길이로, 오래된 순서부터 최신 순서로 표시해요.
+32 589 11 18	role=staticText label=일
+340 624 28 14	role=staticText label=Ø 28
+44 780 8 14	role=staticText label=0
+39 724 13 14	role=staticText label=10
+36 668 15 14	role=staticText label=20
+36 612 15 14	role=staticText label=30
+112 791 41 18	role=staticText label=9월 6일
+175 791 48 18	role=staticText label=9월 20일
+238 791 46 18	role=staticText label=10월 4일
+16 849 370 25	role=staticText label=캘린더 heading=True
+32 898 44 44	role=button label=이전 달 actionable=True
+160 909 81 22	role=staticText label=2026년 11월
+326 898 44 44	role=button label=다음 달 actionable=True
+32 958 45 18	role=staticText label=월
+81 958 45 18	role=staticText label=화
+129 958 45 18	role=staticText label=수
+178 958 45 18	role=staticText label=목
+227 958 45 18	role=staticText label=금
+276 958 45 18	role=staticText label=토
+325 958 45 18	role=staticText label=일
+325 988 45 40	role=button label=11월 1일 일요일, 성관계 기록됨, 기초 체온 actionable=True
+32 1036 45 40	role=button label=11월 2일 월요일, 가임기 actionable=True
+81 1036 45 40	role=button label=11월 3일 화요일, 가임기, 기초 체온 actionable=True
+129 1036 45 40	role=button label=11월 4일 수요일, 가임기, 기초 체온 actionable=True
+178 1036 45 40	role=button label=11월 5일 목요일, 가임기, 기초 체온 actionable=True
+227 1036 45 40	role=button label=11월 6일 금요일, 가임기, 기초 체온 actionable=True
+276 1036 45 40	role=button label=11월 7일 토요일, 가임기, 기초 체온 actionable=True
+325 1036 45 40	role=button label=11월 8일 일요일, 가임기, 기초 체온 actionable=True
+32 1084 45 40	role=button label=11월 9일 월요일 actionable=True
+81 1084 45 40	role=button label=11월 10일 화요일, 기초 체온 actionable=True
+129 1084 45 40	role=button label=11월 11일 수요일, 기초 체온 actionable=True
+178 1084 45 40	role=button label=11월 12일 목요일, 기초 체온 actionable=True
+227 1084 45 40	role=button label=11월 13일 금요일, 기초 체온 actionable=True
+276 1084 45 40	role=button label=11월 14일 토요일, 기초 체온 actionable=True
+325 1084 45 40	role=button label=11월 15일 일요일, 기초 체온 actionable=True
+32 1132 45 40	role=button label=11월 16일 월요일 actionable=True
+81 1132 45 40	role=button label=11월 17일 화요일, 기초 체온 actionable=True
+129 1132 45 40	role=button label=11월 18일 수요일, 기초 체온 actionable=True
+178 1132 45 40	role=button label=11월 19일 목요일, 생리 기록됨, 증상 기록됨, 기초 체온 actionable=True
+227 1132 45 40	role=button label=11월 20일 금요일, 생리 기록됨, 증상 기록됨, 기초 체온 actionable=True
+276 1132 45 40	role=button label=11월 21일 토요일, 생리 기록됨, 증상 기록됨 actionable=True
+325 1132 45 40	role=button label=11월 22일 일요일, 생리 기록됨, 기초 체온 actionable=True
+32 1180 45 40	role=button label=11월 23일 월요일, 생리 기록됨, 기초 체온 actionable=True
+81 1180 45 40	role=button label=11월 24일 화요일, 기초 체온, 메모 actionable=True
+129 1180 45 40	role=button label=11월 25일 수요일, 기초 체온 actionable=True
+178 1180 45 40	role=button label=11월 26일 목요일, 기초 체온 actionable=True
+227 1180 45 40	role=button label=11월 27일 금요일, 성관계 기록됨, 기초 체온 actionable=True
+276 1180 45 40	role=button label=11월 28일 토요일, 가임기 actionable=True
+325 1180 45 40	role=button label=11월 29일 일요일, 가임기, 기초 체온 actionable=True
+32 1228 45 40	role=button label=오늘, 11월 30일 월요일, 가임기, 기초 체온 actionable=True
+32 1288 338 96	role=staticText label=생리, 생리 (예상), 가임기, 배란, 증상, 성관계, 기타 기록, 오늘
+16 1424 370 25	role=staticText label=단계별 활력 징후 heading=True
+32 1465 338 44	role=staticText label=수면 시간, 황체기 6.7시간, 난포기 7.3시간, 34 / 31일, -0.6시간
+32 1525 338 58	role=staticText label=안정 시 심박수, 황체기 63.0 bpm, 난포기 60.0 bpm, 30 / 29일, +3.0 bpm
+16 1615 370 25	role=staticText label=단계별 증상 heading=True
+32 1663 264 22	role=staticText label=생리통
+304 1667 66 18	role=staticText label=월경기: 75%
+32 1689 338 10	role=other label=주기 단계별 분포 value=월경기: 6, 난포기: 0, 배란기: 0, 황체기: 2
+16 1739 370 25	role=staticText label=지금 몸에서 일어나는 일 heading=True
+32 1788 338 203	role=staticText label=12일째, 난포기
+32 2007 36 26	id=sources.cycle role=button label=출처 및 방법 actionable=True
+167 71 67 25	role=staticText label=생리 주기 heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+298 62 44 44	id=cycle.info role=button label=생리 주기 정보 actionable=True
+342 62 44 44	id=cycle.home.advancedSettings role=button label=주기 설정 actionable=True
+149 -754 104 41	text=17일 후
+157 -754 55 41	text=17일 lines=1
+219 -754 26 41	text=후 lines=1
+149 -754 0 0	text=a a
+149 -754 0 0	text=aa
+149 -709 104 22	text=주기 12일째
+164 -709 28 22	text=주기 lines=1
+196 -709 43 22	text=12일째 lines=1
+149 -709 0 0	text=a a
+149 -709 0 0	text=aa
+16 -516 370 25	text=예측 lines=1
+32 -468 59 22	text=다음 생리 lines=1
+221 -468 149 22	text=12월 15일~12월 19일 lines=1
+32 -442 42 22	text=가임기 lines=1
+230 -442 140 22	text=11월 28일~12월 4일 lines=1
+32 -416 28 22	text=배란 lines=1
+310 -416 60 22	text=12월 3일 lines=1
+32 -378 259 18	text=추정치예요. 피임 수단이나 의학적 조언이 아니에요. lines=1
+46 -344 23 18	text=출처 lines=1
+16 -282 370 25	text=다가오는 주기 lines=1
+32 -233 139 22	text=2027년 1월 14일 무렵 lines=1
+183 -233 187 42	text=2027년 1월 12일~2027년 1월 16일 lines=2
+32 -187 138 22	text=2027년 2월 11일 무렵 lines=1
+182 -187 188 42	text=2027년 2월 8일~2027년 2월 14일 lines=2
+32 -141 138 22	text=2027년 3월 11일 무렵 lines=1
+182 -141 188 42	text=2027년 3월 7일~2027년 3월 15일 lines=2
+32 -95 136 22	text=2027년 4월 8일 무렵 lines=1
+180 -95 190 42	text=2027년 4월 3일~2027년 4월 13일 lines=2
+32 -41 338 34	text=각 줄은 가장 가능성이 높은 첫날과 그날이 올 수 있는 기간을 보여 줘요. 멀리 내다볼수록 기간이 넓어져요. lines=2
+16 33 370 25	text=내 주기 lines=1
+62 90 47 17	text=평균 길이 lines=1
+74 109 23 20	text=28 lines=1
+80 131 11 17	text=일 lines=1
+185 90 33 17	text=변동성 lines=1
+195 109 12 20	text=2 lines=1
+196 131 11 17	text=일 lines=1
+293 90 47 17	text=평균 생리 lines=1
+311 109 12 20	text=5 lines=1
+311 131 11 17	text=일 lines=1
+32 170 42 22	text=규칙성 lines=1
+328 170 42 22	text=규칙적 lines=1
+16 232 370 25	text=기초 체온 lines=1
+32 281 15 14	text=°C lines=1
+37 443 26 14	text=36.2 lines=1
+36 386 26 14	text=36.4 lines=1
+37 328 26 14	text=36.6 lines=1
+153 483 50 18	text=11월 22일 lines=1
+16 541 370 25	text=주기 기록 lines=1
+32 589 11 18	text=일 lines=1
+340 624 28 14	text=Ø 28 lines=1
+44 780 8 14	text=0 lines=1
+39 724 13 14	text=10 lines=1
+36 668 15 14	text=20 lines=1
+36 612 15 14	text=30 lines=1
+112 791 41 18	text=9월 6일 lines=1
+175 791 48 18	text=9월 20일 lines=1
+238 791 46 18	text=10월 4일 lines=1
+16 849 370 25	text=캘린더 lines=1
+160 909 81 22	text=2026년 11월 lines=1
+32 958 45 18	text=월 lines=1
+81 958 45 18	text=화 lines=1
+129 958 45 18	text=수 lines=1
+178 958 45 18	text=목 lines=1
+227 958 45 18	text=금 lines=1
+276 958 45 18	text=토 lines=1
+325 958 45 18	text=일 lines=1
+343 994 10 18	text=1 lines=1
+50 1042 10 18	text=2 lines=1
+98 1042 10 18	text=3 lines=1
+147 1042 10 18	text=4 lines=1
+196 1042 10 18	text=5 lines=1
+245 1042 10 18	text=6 lines=1
+294 1042 10 18	text=7 lines=1
+343 1042 10 18	text=8 lines=1
+50 1090 10 18	text=9 lines=1
+94 1090 19 18	text=10 lines=1
+142 1090 19 18	text=11 lines=1
+191 1090 19 18	text=12 lines=1
+240 1090 19 18	text=13 lines=1
+289 1090 19 18	text=14 lines=1
+338 1090 19 18	text=15 lines=1
+45 1138 19 18	text=16 lines=1
+94 1138 19 18	text=17 lines=1
+142 1138 19 18	text=18 lines=1
+191 1138 19 18	text=19 lines=1
+240 1138 19 18	text=20 lines=1
+289 1138 19 18	text=21 lines=1
+338 1138 19 18	text=22 lines=1
+45 1186 19 18	text=23 lines=1
+94 1186 19 18	text=24 lines=1
+142 1186 19 18	text=25 lines=1
+191 1186 19 18	text=26 lines=1
+240 1186 19 18	text=27 lines=1
+289 1186 19 18	text=28 lines=1
+338 1186 19 18	text=29 lines=1
+45 1234 20 18	text=30 lines=1
+52 1288 23 18	text=생리 lines=1
+225 1288 57 18	text=생리 (예상) lines=1
+52 1314 34 18	text=가임기 lines=1
+225 1314 23 18	text=배란 lines=1
+52 1340 23 18	text=증상 lines=1
+225 1340 34 18	text=성관계 lines=1
+52 1366 48 18	text=기타 기록 lines=1
+225 1366 23 18	text=오늘 lines=1
+16 1424 370 25	text=단계별 활력 징후 lines=1
+32 1466 59 22	text=수면 시간 lines=1
+32 1490 216 18	text=황체기 6.7시간, 난포기 7.3시간, 34 / 31일 lines=1
+311 1476 59 22	text=-0.6시간 lines=1
+32 1525 91 22	text=안정 시 심박수 lines=1
+32 1549 237 34	text=황체기 63.0 bpm, 난포기 60.0 bpm, 30 / 29일 lines=2
+301 1545 69 18	text=+3.0 bpm lines=1
+16 1615 370 25	text=단계별 증상 lines=1
+32 1663 264 22	text=생리통 lines=1
+304 1667 66 18	text=월경기: 75% lines=1
+16 1739 370 25	text=지금 몸에서 일어나는 일 lines=1
+57 1928 76 18	text=12일째, 난포기 lines=1
+32 1966 323 25	text=에너지가 돌아오고 있어요. 새로운 시작이에요. lines=1
+46 2011 23 18	text=출처 lines=1
+167 71 67 25	text=생리 주기 lines=1

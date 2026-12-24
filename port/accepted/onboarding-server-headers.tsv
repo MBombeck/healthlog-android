@@ -1,6 +1,6 @@
 # englishDark
 16 78 44 44	id=onboarding.backButton role=button label=Back actionable=True
-20 130 362 4	id=onboarding.progress role=other label=Server address value=Step 2 of 3
+20 130 362 4	id=onboarding.progress role=other label=Server address value=Step 2 of 7
 20 158 149 33	role=staticText label=Your server
 20 199 362 42	role=staticText label=Enter the address of your self-hosted HealthLog instance.
 32 274 46 14	role=staticText label=Address
@@ -32,11 +32,11 @@
 32 479 338 18	text=Presets lines=1
 32 509 338 38	text=Fills in the header names. Paste the values from your proxy. lines=2
 70 580 129 18	text=Cloudflare Access lines=1
-32 576 0 0	text=Cloudflare Access
+32 576 129 18	text=Cloudflare Access lines=1
 70 640 61 18	text=Pangolin lines=1
-32 636 0 0	text=Pangolin
+32 636 61 18	text=Pangolin lines=1
 70 700 93 18	text=Other header lines=1
-32 696 0 0	text=Other header
+32 696 93 18	text=Other header lines=1
 32 771 338 18	text=Headers lines=1
 96 837 262 20	text=CF-Access-Client-Id lines=1
 44 873 314 20	lines=1
@@ -47,12 +47,12 @@
 32 1043 89 18	text=Show values lines=1
 32 1090 338 62	text=Sent only to your HealthLog server and kept encrypted on this device. Sign-in in the browser (SSO, passkeys) cannot carry them, so your proxy has to let the browser through on its own. lines=4
 143 1233 84 24	text=Continue lines=1
-143 1233 0 0	text=Continue
-143 1233 0 0	text=Continue
-143 1233 0 0	text=Continue
+143 1233 84 24	text=Continue lines=1
+143 1233 84 24	text=Continue lines=1
+143 1233 84 24	text=Continue lines=1
 # germanLargestFont
 16 78 64 44	id=onboarding.backButton role=button label=Zurück actionable=True
-20 130 362 4	id=onboarding.progress role=other label=Server-Adresse value=Schritt 2 von 3
+20 130 362 4	id=onboarding.progress role=other label=Server-Adresse value=Schritt 2 von 7
 20 158 201 45	role=staticText label=Dein Server
 20 211 362 110	role=staticText label=Gib die Adresse deiner selbstgehosteten HealthLog-Instanz ein.
 32 353 84 29	role=staticText label=Adresse
@@ -96,14 +96,14 @@
 32 1447 186 32	text=Werte anzeigen lines=1
 32 1501 338 253	text=Gehen nur an deinen HealthLog-Server und liegen verschlüsselt auf diesem Gerät. Die Anmeldung im Browser (SSO, Passkeys) kann sie nicht mitschicken, dafür muss dein Proxy den Browser selbst durchlassen. lines=8
 127 1825 100 41	text=Weiter lines=1
-127 1825 0 0	text=Weiter
-127 1825 0 0	text=Weiter
+127 1825 100 41	text=Weiter lines=1
+127 1825 100 41	text=Weiter
 127 1825 0 0	text=a a
 127 1825 0 0	text=aa
-127 1825 0 0	text=Weiter
+127 1825 100 41	text=Weiter lines=1
 # germanLight
 16 78 44 44	id=onboarding.backButton role=button label=Zurück actionable=True
-20 130 362 4	id=onboarding.progress role=other label=Server-Adresse value=Schritt 2 von 3
+20 130 362 4	id=onboarding.progress role=other label=Server-Adresse value=Schritt 2 von 7
 20 158 151 33	role=staticText label=Dein Server
 20 199 362 42	role=staticText label=Gib die Adresse deiner selbstgehosteten HealthLog-Instanz ein.
 32 274 46 14	role=staticText label=Adresse
@@ -135,11 +135,11 @@
 32 479 338 18	text=Vorlagen lines=1
 32 509 338 38	text=Trägt die Namen der Header ein. Die Werte kopierst du aus deinem Proxy. lines=2
 70 580 129 18	text=Cloudflare Access lines=1
-32 576 0 0	text=Cloudflare Access
+32 576 129 18	text=Cloudflare Access lines=1
 70 640 61 18	text=Pangolin lines=1
-32 636 0 0	text=Pangolin
+32 636 61 18	text=Pangolin lines=1
 70 700 113 18	text=Anderer Header lines=1
-32 696 0 0	text=Anderer Header
+32 696 113 18	text=Anderer Header lines=1
 32 771 338 18	text=Header lines=1
 96 837 262 20	text=CF-Access-Client-Id lines=1
 44 873 314 20	lines=1
@@ -150,12 +150,12 @@
 32 1043 111 18	text=Werte anzeigen lines=1
 32 1090 338 62	text=Gehen nur an deinen HealthLog-Server und liegen verschlüsselt auf diesem Gerät. Die Anmeldung im Browser (SSO, Passkeys) kann sie nicht mitschicken, dafür muss dein Proxy den Browser selbst durchlassen. lines=4
 155 1233 60 24	text=Weiter lines=1
-155 1233 0 0	text=Weiter
-155 1233 0 0	text=Weiter
-155 1233 0 0	text=Weiter
+155 1233 60 24	text=Weiter lines=1
+155 1233 60 24	text=Weiter lines=1
+155 1233 60 24	text=Weiter lines=1
 # koreanLight
 16 78 44 44	id=onboarding.backButton role=button label=뒤로 actionable=True
-20 130 362 4	id=onboarding.progress role=other label=서버 주소 value=3단계 중 2단계
+20 130 362 4	id=onboarding.progress role=other label=서버 주소 value=7단계 중 2단계
 20 158 85 41	role=staticText label=내 서버
 20 207 362 47	role=staticText label=직접 호스팅하는 HealthLog 인스턴스의 주소를 입력하세요.
 32 286 23 18	role=staticText label=주소
@@ -187,11 +187,11 @@
 32 503 338 22	text=프리셋 lines=1
 32 537 338 42	text=헤더 이름을 채워 줘요. 값은 프록시에서 복사해 붙여 넣으세요. lines=2
 70 613 129 18	text=Cloudflare Access lines=1
-32 609 0 0	text=Cloudflare Access
+32 609 129 18	text=Cloudflare Access lines=1
 70 673 61 18	text=Pangolin lines=1
-32 669 0 0	text=Pangolin
+32 669 61 18	text=Pangolin lines=1
 70 731 59 22	text=기타 헤더 lines=1
-32 729 0 0	text=기타 헤더
+32 729 59 22	text=기타 헤더 lines=1
 32 804 338 22	text=헤더 lines=1
 96 874 262 20	text=CF-Access-Client-Id lines=1
 44 910 314 25	lines=1
@@ -202,6 +202,6 @@
 32 1087 46 22	text=값 표시 lines=1
 32 1136 338 50	text=내 HealthLog 서버로만 전송되고 이 기기에 암호화되어 보관돼요. 브라우저 로그인(SSO, 패스키)에는 이 헤더를 함께 보낼 수 없으므로, 프록시가 브라우저를 따로 통과시켜야 해요. lines=3
 167 1263 37 30	text=계속 lines=1
-167 1263 0 0	text=계속
-167 1263 0 0	text=계속
-167 1263 0 0	text=계속
+167 1263 37 30	text=계속 lines=1
+167 1263 37 30	text=계속 lines=1
+167 1263 37 30	text=계속 lines=1

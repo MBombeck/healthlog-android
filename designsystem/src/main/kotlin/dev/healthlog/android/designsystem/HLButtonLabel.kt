@@ -184,3 +184,5 @@ private fun spinnerTint(variant: HLButton.Variant): Color = when (variant) {
     HLButton.Variant.secondary, HLButton.Variant.ghost -> HLText.primary
     HLButton.Variant.restrained -> HLText.secondary
 }
+
+// omitted: HLSpace.md 0 of 1: the side margin of the three small buttons of HLButtonRow, which comes with its first page

@@ -135,3 +135,5 @@ fun OnboardingExplainRow(symbol: String, title: String, subtitle: String, modifi
         Text(subtitle, font = Font.hlCaption, foregroundStyle = HLText.secondary)
     }
 }
+
+// omitted: HLSpace.xl 2 of 3, font hlFootnote 0 of 1: of the leftover records, see above

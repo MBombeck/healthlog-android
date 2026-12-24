@@ -144,3 +144,5 @@ private fun InsightsMetricScreenState.rangeDelta(settingsUnits: UnitPreferences)
     }
     return MetricRangeDelta(source, store.range)
 }
+
+// inlined: HLLayout.cardGap 0 of 1: the page sets the gap under the chart

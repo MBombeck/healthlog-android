@@ -69,3 +69,5 @@ fun HLLinkButton(
         }
     }
 }
+
+// inlined: font hlFootnote 1 of 3: one icon for the three places it can stand in

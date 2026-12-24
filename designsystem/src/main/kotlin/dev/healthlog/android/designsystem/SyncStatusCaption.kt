@@ -176,3 +176,5 @@ private fun CountingLine(text: String, identifier: String) {
 @Composable
 private fun Line(text: String, identifier: String) =
     Text(text, Modifier.testTag(identifier), HLTextRole.footnote.font.monospacedDigit(), HLTextRole.footnote.color, multilineTextAlignment = TextAlign.Center)
+
+// inlined: font hlCaption 0 of 1: HLTextRole.footnote is the same style

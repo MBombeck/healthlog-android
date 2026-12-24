@@ -49,8 +49,11 @@ LATER = re.compile(r"later (\S+) (\d+): (\S+)")
 # or in another place: only what the line names is excused, every fact of its body still has to be found.
 OMITTED = re.compile(r"//\s*omitted:\s*([^:]+):\s*\S")
 INLINED = re.compile(r"//\s*inlined:\s*([^:]+):\s*\S")
+# A line that means to be one of the two and gives no name or no reason would excuse nothing and tell nobody.
+EXCUSE = re.compile(r"//\s*(?:omitted|inlined)\b(?P<rest>.*)")
+EMPTY_REASON = re.compile(r"(?i)^(todo|tbd|fixme|later|not yet|not needed|n/?a|none|missing|\W*)\.?$")
 # Files the scripts write from running Swift code. Each has a line in generated.tsv.
-GENERATED = ["port/vectors/values/*.json", "tools/vectors/values/*.json", "data/src/test/resources/requests/*.json"]
+GENERATED = ["port/vectors/values/*.json", "tools/vectors/values/*.json", "data/src/test/resources/requests/*.json", "testing/hermetic/*.json"]
 
 
 def read_reference(port=PORT):
@@ -108,6 +111,16 @@ def omitted_names(kotlin):
 
 def inlined_names(kotlin):
     return {name.strip() for match in INLINED.finditer(kotlin) for name in match[1].split(",")}
+
+
+def careless_excuses(root):
+    """`// omitted` and `// inlined` lines without a name or without a reason that says something."""
+    for path in sorted(root.glob("**/src/main/kotlin/**/*.kt")):
+        for number, line in enumerate(path.read_text().splitlines(), 1):
+            if (match := EXCUSE.search(line)) and '"' not in line[: match.start()]:
+                parts = [part.strip() for part in match["rest"].split(":", 2)]
+                if len(parts) < 3 or parts[0] or not parts[1] or EMPTY_REASON.match(parts[2]):
+                    yield f"{path.relative_to(root)}:{number}: say what is left out and why: '// omitted: name: reason'"
 
 
 def read_android_only(root, port=PORT):
@@ -225,7 +238,7 @@ def check(ios, port=PORT, base=None):
     """Returns the list of problems, empty when the map is right."""
     root, reference, rows, problems = port.parent, read_reference(port), read_rows(port), []
     scope, _, unclear = read_scope(ios, port)
-    problems += unclear + unlisted_kotlin(ios, rows, port) + list(stale_values(ios, reference, port))
+    problems += unclear + unlisted_kotlin(ios, rows, port) + list(stale_values(ios, reference, port)) + list(careless_excuses(root))
     problems += settled_without_work(base, port) if base else []
     texts, views = read_texts(ios), source.view_names(path.read_text() for path in (ios / "HealthLog").rglob("*.swift"))
     problems += [f"{path}: no row in map.tsv" for path in scope if path not in rows]

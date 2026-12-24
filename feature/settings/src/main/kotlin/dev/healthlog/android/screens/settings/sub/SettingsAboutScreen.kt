@@ -83,3 +83,4 @@ private fun LinksCard(container: AppContainer) = HLCard(localizedString("Links")
 // omitted: settings_about_licenses, settings.about.licensesLink: the list of the libraries has to be made for Android first; it comes with the settings package and before anybody gets the app
 // inlined: MedicalSourcesScreen: pushed as a route
 // omitted: SettingsLicensesScreen: the list of the Android libraries has to be written before anybody gets the app
+// omitted: role footnote 0 of 1: of the row without a server, see above

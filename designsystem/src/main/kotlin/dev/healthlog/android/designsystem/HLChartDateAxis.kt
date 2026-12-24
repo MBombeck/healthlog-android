@@ -106,3 +106,4 @@ internal object HLChartDateAxis {
     fun zoned(timeZone: ZoneId?): Calendar = Calendar(timeZone ?: HLClock.zone())
 }
 // inlined: hlText: HLChart writes the labels in HLTextRole.chartAxis
+// inlined: role chartAxis 0 of 1: HLChart writes the labels

@@ -130,3 +130,5 @@ fun Modifier.hlChartScrub(selectedDate: Instant?, proxy: HLChartProxy?, onSelect
         }
     }
 }
+
+// inlined: HLSpace.xs 1 of 2: overSelection sets the callout this far above the plot

@@ -223,3 +223,4 @@ internal fun HLPageActions(actions: HLTabHeaderActions) {
 // omitted: hlPageActions: HLPageActions, for the trailing place of HLNavigationPage
 // omitted: item, actions: the bar and the header draw the same symbol
 // inlined: HLPageActionItem: the bar and the header draw the same symbol
+// omitted: font hlTitle3 0 of 1: the size of a foreign control; Share is one of ours

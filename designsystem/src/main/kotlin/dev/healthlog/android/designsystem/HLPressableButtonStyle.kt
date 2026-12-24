@@ -77,3 +77,5 @@ class HLPressableButtonStyle(val hover: Hover = Hover.highlight) : ButtonStyle {
 
 /** `.hlPressable(hover:)` */
 fun hlPressable(hover: HLPressableButtonStyle.Hover = HLPressableButtonStyle.Hover.highlight): ButtonStyle = HLPressableButtonStyle(hover)
+
+// omitted: HLRadius.card 0 of 1: the shape of the pointer effect of iPadOS

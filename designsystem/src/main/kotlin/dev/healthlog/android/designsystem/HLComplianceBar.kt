@@ -55,3 +55,5 @@ fun HLComplianceBar(label: String, rate: Int, modifier: Modifier = Modifier) {
         }
     }
 }
+
+// inlined: HLSpace.sm 0 of 1: the gap of HLLabelAndValue

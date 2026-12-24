@@ -169,3 +169,5 @@ private fun MfaChallengeSheetState.recoveryToggle() = HLLinkButton(
 )
 
 // omitted: passkeySupportedForHost, showWebAuthn, webAuthnButton: security keys are used in the browser, where the server's own page asks for them
+// omitted: HLLayout.pageMargin 1 of 2: around the button of the security key
+// inlined: HLSpace.md 1 of 2, HLRadius.sm 0 of 1: hlFieldPlate

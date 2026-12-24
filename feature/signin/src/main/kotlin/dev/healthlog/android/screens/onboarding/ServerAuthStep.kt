@@ -354,3 +354,6 @@ object RegistrationEmailValidator {
 
     fun isValid(email: String): Boolean = pattern.matches(email.trimmingWhitespacesAndNewlines())
 }
+
+// omitted: HLSpace.xl 12 of 13, font hlCaption 3 of 4, font hlSubhead 3 of 4: the invite and the passkey
+// inlined: HLSpace.sm 4 of 5: the column around the form and its button is one

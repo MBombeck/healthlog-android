@@ -8,11 +8,13 @@ import dev.healthlog.android.repositories.MedicationsRepository
 import dev.healthlog.android.repositories.OutboxQueue
 import dev.healthlog.android.repositories.recordFromReminderReturningReceipt
 import dev.healthlog.android.stores.AppContainer
+import dev.healthlog.android.stores.showOwnDoses
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.HLError
 import dev.healthlog.android.widgetshared.ExternalTakeLog
 import java.util.UUID
 import java.util.concurrent.ConcurrentHashMap
+import kotlinx.coroutines.CancellationException
 
 /**
  * What a button in a reminder does. The dose is stored on the phone first and
@@ -27,8 +29,10 @@ class DoseActions(
     private val reminders: DoseReminders,
     private val notification: DoseNotification,
     private val takes: ExternalTakeLog,
+    /** A page that is open below the shade shows the dose as answered. */
+    private val showOwnDoses: () -> Unit,
 ) {
-    constructor(container: AppContainer, reminders: DoseReminders) : this(container.medicationsRepo, container.outbox, reminders, reminders.notification, container.externalTakeLog)
+    constructor(container: AppContainer, reminders: DoseReminders) : this(container.medicationsRepo, container.outbox, reminders, reminders.notification, container.externalTakeLog, { container.showOwnDoses() })
 
     /** [answerID] belongs to the notification: a second tap on it is the same answer and records nothing more. */
     suspend fun perform(button: DoseNotification.Button, doseKey: String, answerID: String) {
@@ -49,11 +53,14 @@ class DoseActions(
             val source = if (alarm.isCritical) ExternalTakeLog.Source.alarm else ExternalTakeLog.Source.notification
             takes.record(alarm.medicationId, booking.scheduledFor, source, binding)
         }
+        var isStored = false
         fun stored() {
+            isStored = true
             reminders.withdraw(alarm)
             note(ExternalTakeLog.Binding(rowID = null, idempotencyKey = answerID))
             reminders.rearm(ReminderLog.Cause.change)
             reminders.sendSoon()
+            showOwnDoses()
         }
         // The process ended after the dose was stored and before the notification went.
         if (outbox.hasLiveOperation(idempotencyKey = answerID)) return stored()
@@ -75,6 +82,10 @@ class DoseActions(
             takes.forget(answerID)
             reminders.withdraw(alarm)
             notification.showAlreadyTaken(already)
+        } catch (cancellation: CancellationException) {
+            // Its time ran out. What is stored is on its way; anything else can be tapped again.
+            if (!isStored) answering.remove(answerID)
+            throw cancellation
         } catch (error: HLError) {
             // Waiting, it goes out with the next connection. Stored nowhere, the notification still stands and can be tapped again.
             if (!error.shouldPersistToOutbox) {

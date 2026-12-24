@@ -27,6 +27,7 @@ import dev.healthlog.android.util.tryOrNull
 import java.time.Instant
 import java.time.ZoneId
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.filterNotNull
@@ -229,6 +230,9 @@ class LocalReminderFeed internal constructor(private val container: AppContainer
 fun AppContainer.connectLocalReminders(reminders: LocalReminders) {
     localReminders = LocalReminderFeed(this, reminders).also { it.start() }
 }
+
+/** A dose was answered in a notification. The app may be open below it, and nothing else tells its page before the next load. */
+fun AppContainer.showOwnDoses(): Job = Task { medicationsStore.foldResolvedDoseLedger() }
 
 /**
  * What a wake in the background does for the reminders: send what waits, read

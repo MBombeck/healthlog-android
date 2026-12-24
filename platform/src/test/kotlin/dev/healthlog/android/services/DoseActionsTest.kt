@@ -19,11 +19,14 @@ import dev.healthlog.android.widgetshared.ExternalTakeLog
 import java.util.UUID
 import java.util.concurrent.CopyOnWriteArrayList
 import java.util.concurrent.CountDownLatch
-import kotlin.time.Duration.Companion.seconds
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.cancelAndJoin
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.runBlocking
-import kotlinx.coroutines.withTimeoutOrNull
+import kotlinx.coroutines.withTimeout
 import mockwebserver3.Dispatcher
 import mockwebserver3.MockResponse
 import mockwebserver3.MockWebServer
@@ -53,6 +56,13 @@ class DoseActionsTest {
     /** What was in the shade and in the outbox at the moment the server was asked. */
     private val whenAsked = CopyOnWriteArrayList<Pair<Int, Int>>()
     private var isOnline = true
+
+    /** Nothing can be written: the disk is full. */
+    @Volatile
+    private var isFull = false
+
+    @Volatile
+    private var refusedToOpen = 0
 
     /** The server takes the request and never answers. */
     @Volatile
@@ -102,7 +112,11 @@ class DoseActionsTest {
     private val doseKey: String
         get() = "med-1@${world.at("2026-12-23T08:00").epochSecond}"
 
-    private fun actions() = DoseActions(container(), reminders)
+    /** How often an open page was told. */
+    @Volatile
+    private var pages = 0
+
+    private fun actions() = container().let { DoseActions(it.medicationsRepo, it.outbox, reminders, reminders.notification, it.externalTakeLog) { pages += 1 } }
 
     private fun container(): AppContainer {
         val keychain = InMemoryKeychain(
@@ -113,7 +127,13 @@ class DoseActionsTest {
             keychain = keychain,
             defaults = InMemoryUserDefaults(),
             networkPathMonitor = { it(isOnline) },
-            openOutboxStore = { outbox },
+            openOutboxStore = {
+                if (isFull) {
+                    refusedToOpen += 1
+                    error("no space left")
+                }
+                outbox
+            },
             openCache = { SWRCache.makeInMemory(world.context) },
             webAuthenticationDriver = null,
             // The same ledger the reminders read.
@@ -124,16 +144,17 @@ class DoseActionsTest {
     private val takes: List<ExternalTakeLog.Entry>
         get() = ExternalTakeLog(world.closed.resolve(ExternalTakeLog.filename)).read()
 
-    /** Android ends a button after a few seconds, wherever it is. */
-    private suspend fun performCutOff(answer: String) {
-        val actions = actions()
-        val done = withTimeoutOrNull(2.seconds) { actions.perform(DoseNotification.Button.take, doseKey, answer) }
-        assertEquals("the server was not waited for", null, done)
+    /** Android ends a button after a few seconds, wherever it is: here as soon as [isFarEnough], with the server still being waited for. */
+    private suspend fun performCutOff(answer: String, isFarEnough: () -> Boolean) = coroutineScope {
+        val tap = async(Dispatchers.Default) { actions().perform(DoseNotification.Button.take, doseKey, answer) }
+        withTimeout(receiverTime) { while (!isFarEnough()) delay(10) }
+        assertTrue("the server is still waited for", tap.isActive)
+        tap.cancelAndJoin()
     }
 
     /** The receivers work beside the test, and what they load comes back on the main thread. */
     private fun until(what: String, look: () -> Boolean) {
-        val end = System.nanoTime() + 6.seconds.inWholeNanoseconds
+        val end = System.nanoTime() + receiverTime.inWholeNanoseconds
         while (!look()) {
             check(System.nanoTime() < end) { "$what: not in time" }
             shadowOf(Looper.getMainLooper()).idle()
@@ -175,7 +196,7 @@ class DoseActionsTest {
     @Test
     fun `two taps at once are one dose`() = runBlocking {
         val answer = UUID.randomUUID().toString()
-        List(4) { async(kotlinx.coroutines.Dispatchers.Default) { actions().perform(DoseNotification.Button.take, doseKey, answer) } }.awaitAll()
+        List(4) { async(Dispatchers.Default) { actions().perform(DoseNotification.Button.take, doseKey, answer) } }.awaitAll()
         assertEquals(1, sent.size)
     }
 
@@ -190,16 +211,32 @@ class DoseActionsTest {
     fun `without a connection the dose waits in the outbox and the reminder is gone`() = runBlocking {
         isOnline = false
         val answer = UUID.randomUUID().toString()
-        performCutOff(answer)
+        // The last thing that needs no server: a page that is open shows it.
+        performCutOff(answer) { pages == 1 }
         assertEquals(0, sent.size)
         assertWaits(answer)
+    }
+
+    @Test
+    fun `stored nowhere and not sent, the same button works again`() = runBlocking {
+        isOnline = false
+        isFull = true
+        val answer = UUID.randomUUID().toString()
+        performCutOff(answer) { refusedToOpen > 0 }
+        assertEquals("the reminder still stands", 1, world.shown.size)
+        assertTrue("and the dose is open", !world.ledger.contains("med-1", world.at("2026-12-23T08:00")))
+        isOnline = true
+        isFull = false
+        actions().perform(DoseNotification.Button.take, doseKey, answer)
+        assertEquals(1, sent.size)
+        assertEquals(0, world.shown.size)
     }
 
     @Test
     fun `a server that never answers changes nothing about it`() = runBlocking {
         isSilent = true
         val answer = UUID.randomUUID().toString()
-        performCutOff(answer)
+        performCutOff(answer) { world.sends == 1 }
         assertWaits(answer)
     }
 

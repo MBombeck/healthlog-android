@@ -55,6 +55,8 @@ class ReminderTestWorld(private val zone: ZoneId = ZoneId.of("Europe/Berlin")) :
     val log: ReminderLog by lazy { ReminderLog(open.resolve(ReminderLog.filename)) }
     var isUnlocked = true
     val refreshes = mutableListOf<Boolean>()
+
+    @Volatile
     var sends = 0
 
     /** A new one each time, as after the end of the process: everything it knows lies in the files. */

@@ -16,6 +16,7 @@ import dev.healthlog.android.repositories.OutboxStore
 import dev.healthlog.android.repositories.OwnDoseWrite
 import dev.healthlog.android.repositories.PlainOutboxPayloads
 import dev.healthlog.android.repositories.ResolvedSlotsRoute
+import dev.healthlog.android.repositories.noteOwnWrite
 import dev.healthlog.android.services.InMemoryKeychain
 import dev.healthlog.android.services.KeychainKey
 import dev.healthlog.android.util.HLClock
@@ -175,6 +176,16 @@ class LocalRemindersTest {
         container.medicationsStore.markIntakeQuick(container.medicationsStore.derivedTodayIntakes.single().id, IntakeStatus.taken)
         container.localReminders?.settle()
         assertEquals(1, phone.last?.resolved?.size)
+    }
+
+    @Test
+    fun `a dose answered below an open page shows there at once, without the server`() = onMain {
+        val container = container()
+        container.refreshForReminders()
+        container.medicationsRepo.noteOwnWrite("med-1", eight, takenAt = eight, skipped = false, writeKey = "answer-1", awaitsUpload = true)
+        assertEquals(IntakeStatus.pending, container.medicationsStore.todayIntakes.single().status)
+        container.showOwnDoses().join()
+        assertEquals(IntakeStatus.taken, container.medicationsStore.todayIntakes.single().status)
     }
 
     private val windows: List<RecordedRequest>

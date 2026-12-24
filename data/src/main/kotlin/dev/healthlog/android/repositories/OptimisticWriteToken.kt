@@ -21,6 +21,7 @@ internal inline fun <reified Payload> OptimisticWriteBody(payload: Payload, base
 /** The `errorCode` of a conflict, one per route. */
 internal object OptimisticConflictCode {
     const val medicationLayout = "medication_layout_conflict"
+    const val moodTagLayout = "mood_tag_layout_conflict"
 }
 
 internal fun HLError.isOptimisticConflict(code: String): Boolean = this is HLError.Server && status == 409 && this.code == code

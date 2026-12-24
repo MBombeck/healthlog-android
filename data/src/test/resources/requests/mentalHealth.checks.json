@@ -1,0 +1,269 @@
+{
+  "exchanges" : [
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/mental-health/assessments",
+      "query" : [
+        [
+          "limit",
+          "100"
+        ],
+        [
+          "offset",
+          "0"
+        ]
+      ],
+      "response" : {
+        "data" : {
+          "assessments" : [
+            {
+              "createdAt" : "2026-12-22T09:00:01.000Z",
+              "crisisShownAt" : null,
+              "id" : "check-1",
+              "instrument" : "PHQ9",
+              "item9Flagged" : true,
+              "locale" : "en",
+              "severityBand" : "moderate",
+              "source" : "WEB",
+              "takenAt" : "2026-12-22T09:00:00.000Z",
+              "totalScore" : 11,
+              "version" : "1"
+            }
+          ]
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/mental-health/assessments",
+      "query" : [
+        [
+          "limit",
+          "200"
+        ],
+        [
+          "offset",
+          "0"
+        ],
+        [
+          "instrument",
+          "PHQ9"
+        ]
+      ],
+      "response" : {
+        "data" : {
+          "assessments" : [
+            {
+              "createdAt" : "2026-12-22T09:00:01.000Z",
+              "crisisShownAt" : null,
+              "id" : "check-1",
+              "instrument" : "PHQ9",
+              "item9Flagged" : true,
+              "locale" : "en",
+              "severityBand" : "moderate",
+              "source" : "WEB",
+              "takenAt" : "2026-12-22T09:00:00.000Z",
+              "totalScore" : 11,
+              "version" : "1"
+            }
+          ]
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/mental-health/assessments/check-1",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "id" : "check-1",
+          "instrument" : "PHQ9",
+          "items" : [
+            1,
+            1,
+            1,
+            1,
+            1,
+            2,
+            2,
+            1,
+            1
+          ],
+          "itemsUnavailable" : false,
+          "source" : "WEB",
+          "totalScore" : 11
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "externalId" : "00000000-0000-4000-8000-0000000000AA",
+        "functionalDifficulty" : 1,
+        "instrument" : "PHQ9",
+        "items" : [
+          1,
+          1,
+          1,
+          1,
+          1,
+          2,
+          2,
+          1,
+          1
+        ],
+        "locale" : "en-DE",
+        "source" : "IOS"
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/mental-health/assessments",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "actionThreshold" : 10,
+          "assessment" : {
+            "createdAt" : "2026-12-22T09:00:01.000Z",
+            "crisisShownAt" : null,
+            "id" : "check-1",
+            "instrument" : "PHQ9",
+            "item9Flagged" : true,
+            "locale" : "en",
+            "severityBand" : "moderate",
+            "source" : "WEB",
+            "takenAt" : "2026-12-22T09:00:00.000Z",
+            "totalScore" : 11,
+            "version" : "1"
+          },
+          "crisis" : {
+            "emergencyNumber" : "112",
+            "resources" : [
+              {
+                "contacts" : [
+                  "findahelpline.com"
+                ],
+                "id" : "findahelpline"
+              }
+            ]
+          }
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "externalId" : "00000000-0000-4000-8000-0000000000AA",
+        "functionalDifficulty" : 1,
+        "instrument" : "PHQ9",
+        "items" : [
+          1,
+          1,
+          1,
+          1,
+          1,
+          2,
+          2,
+          1,
+          1
+        ],
+        "locale" : "en-DE",
+        "source" : "IOS"
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "00000000-0000-4000-8000-000000000001",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/mental-health/assessments",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "actionThreshold" : 10,
+          "assessment" : {
+            "createdAt" : "2026-12-22T09:00:01.000Z",
+            "crisisShownAt" : null,
+            "id" : "check-1",
+            "instrument" : "PHQ9",
+            "item9Flagged" : true,
+            "locale" : "en",
+            "severityBand" : "moderate",
+            "source" : "WEB",
+            "takenAt" : "2026-12-22T09:00:00.000Z",
+            "totalScore" : 11,
+            "version" : "1"
+          },
+          "crisis" : {
+            "emergencyNumber" : "112",
+            "resources" : [
+              {
+                "contacts" : [
+                  "findahelpline.com"
+                ],
+                "id" : "findahelpline"
+              }
+            ]
+          }
+        },
+        "error" : null
+      },
+      "status" : 200
+    }
+  ],
+  "flow" : "mentalHealth.checks",
+  "moment" : "2026-12-24T01:20:39Z",
+  "said" : [
+    "check-1|PHQ9|11|moderate|true|2026-12-22T09:00:00.000Z",
+    "1",
+    "9",
+    "11|10|112|1"
+  ]
+}

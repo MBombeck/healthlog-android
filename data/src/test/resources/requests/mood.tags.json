@@ -1,0 +1,479 @@
+{
+  "exchanges" : [
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/mood/tags",
+      "query" : [
+        [
+          "include",
+          "hidden,archived,usage"
+        ]
+      ],
+      "response" : {
+        "data" : {
+          "categories" : [
+            {
+              "custom" : true,
+              "icon" : "Leaf",
+              "key" : "custom-group",
+              "label" : "Mine",
+              "labelKey" : null,
+              "tags" : [
+                {
+                  "custom" : true,
+                  "icon" : "Star",
+                  "key" : "custom:abc",
+                  "kind" : "binary",
+                  "label" : "Garden",
+                  "labelKey" : "custom:abc",
+                  "usageCount" : 3
+                }
+              ]
+            }
+          ]
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/mood/tags/layout",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "groupOrder" : [
+            "feelings",
+            "custom"
+          ],
+          "placements" : {
+            "custom" : [
+              "custom:abc"
+            ]
+          },
+          "updatedAt" : "2026-12-20T08:00:00.000Z"
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "categoryKey" : "custom",
+        "icon" : "Star",
+        "label" : "Garden"
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/mood/tags/custom",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "custom" : true,
+          "icon" : "Star",
+          "key" : "custom:abc",
+          "kind" : "binary",
+          "label" : "Garden",
+          "labelKey" : "custom:abc",
+          "usageCount" : 3
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "categoryKey" : "custom",
+        "isActive" : false,
+        "label" : "Garden"
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "PATCH",
+      "path" : "/api/mood/tags/custom/custom:abc",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "custom" : true,
+          "icon" : "Star",
+          "key" : "custom:abc",
+          "kind" : "binary",
+          "label" : "Garden",
+          "labelKey" : "custom:abc",
+          "usageCount" : 3
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "hidden" : true
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "PUT",
+      "path" : "/api/mood/tags/happy/hidden",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "custom" : true,
+          "icon" : "Star",
+          "key" : "custom:abc",
+          "kind" : "binary",
+          "label" : "Garden",
+          "labelKey" : "custom:abc",
+          "usageCount" : 3
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "DELETE",
+      "path" : "/api/mood/tags/custom/custom:abc",
+      "query" : [
+        [
+          "purge",
+          "true"
+        ]
+      ],
+      "response" : {
+        "data" : {
+          "deleted" : true,
+          "key" : "custom-group",
+          "purged" : false,
+          "rehomedCount" : 2
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "icon" : "Leaf",
+        "label" : "Mine"
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/mood/tags/groups",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "custom" : true,
+          "icon" : "Leaf",
+          "key" : "custom-group",
+          "label" : "Mine",
+          "labelKey" : null,
+          "tags" : [
+            {
+              "custom" : true,
+              "icon" : "Star",
+              "key" : "custom:abc",
+              "kind" : "binary",
+              "label" : "Garden",
+              "labelKey" : "custom:abc",
+              "usageCount" : 3
+            }
+          ]
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "icon" : "Leaf",
+        "label" : "Mine"
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "PATCH",
+      "path" : "/api/mood/tags/groups/custom-group",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "custom" : true,
+          "icon" : "Leaf",
+          "key" : "custom-group",
+          "label" : "Mine",
+          "labelKey" : null,
+          "tags" : [
+            {
+              "custom" : true,
+              "icon" : "Star",
+              "key" : "custom:abc",
+              "kind" : "binary",
+              "label" : "Garden",
+              "labelKey" : "custom:abc",
+              "usageCount" : 3
+            }
+          ]
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "DELETE",
+      "path" : "/api/mood/tags/groups/custom-group",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "deleted" : true,
+          "key" : "custom-group",
+          "purged" : false,
+          "rehomedCount" : 2
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/mood/tags/layout",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "groupOrder" : [
+            "feelings",
+            "custom"
+          ],
+          "placements" : {
+            "custom" : [
+              "custom:abc"
+            ]
+          },
+          "updatedAt" : "2026-12-20T08:00:00.000Z"
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "baseUpdatedAt" : "2026-12-20T08:00:00.000Z",
+        "groupOrder" : [
+          "custom",
+          "feelings"
+        ],
+        "placements" : {
+          "custom" : [
+            "custom:abc"
+          ]
+        }
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "PUT",
+      "path" : "/api/mood/tags/layout",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "groupOrder" : [
+            "feelings",
+            "custom"
+          ],
+          "placements" : {
+            "custom" : [
+              "custom:abc"
+            ]
+          },
+          "updatedAt" : "2026-12-20T08:00:00.000Z"
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/mood/tags/layout",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "groupOrder" : [
+            "feelings",
+            "custom"
+          ],
+          "placements" : {
+            "custom" : [
+              "custom:abc"
+            ]
+          },
+          "updatedAt" : "2026-12-20T08:00:00.000Z"
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "baseUpdatedAt" : "2026-12-20T08:00:00.000Z",
+        "groupOrder" : [
+          "feelings",
+          "custom"
+        ],
+        "placements" : {
+          "custom" : [
+            "custom:abc"
+          ]
+        }
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "PUT",
+      "path" : "/api/mood/tags/layout",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "groupOrder" : [
+            "feelings",
+            "custom"
+          ],
+          "placements" : {
+            "custom" : [
+              "custom:abc"
+            ]
+          },
+          "updatedAt" : "2026-12-20T08:00:00.000Z"
+        },
+        "error" : null
+      },
+      "status" : 200
+    }
+  ],
+  "flow" : "mood.tags",
+  "moment" : "2026-12-24T01:20:39Z",
+  "said" : [
+    "custom-group|Mine|true|1|3",
+    "feelings,custom|1|2026-12-20T08:00:00.000Z",
+    "custom:abc",
+    "custom:abc",
+    "custom-group",
+    "custom-group",
+    "2",
+    "2",
+    "1"
+  ]
+}

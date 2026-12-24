@@ -1,0 +1,182 @@
+{
+  "exchanges" : [
+    {
+      "body" : {
+        "id" : "local-1",
+        "mood" : "GUT",
+        "moodLoggedAt" : "2026-12-23T06:00:00Z",
+        "note" : "Coffee with a friend",
+        "source" : "MANUAL",
+        "tagKeys" : [
+          "happy"
+        ],
+        "tags" : [
+          "Sport"
+        ]
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/mood-entries",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "droppedFactorKeys" : null,
+          "droppedTagKeys" : [
+            "gone"
+          ],
+          "id" : "mood-1",
+          "mood" : "GUT",
+          "moodLoggedAt" : "2026-12-23T06:00:00.000Z",
+          "note" : "Coffee with a friend",
+          "ratedFactors" : [
+            {
+              "key" : "factor_stress",
+              "rating" : 2
+            }
+          ],
+          "source" : "WEB",
+          "tagKeys" : [
+            "happy"
+          ],
+          "tags" : [
+            "Sport",
+            "note:old"
+          ]
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "mood" : "SCHLECHT",
+        "moodLoggedAt" : "2026-12-23T06:00:00Z",
+        "note" : null,
+        "ratedFactors" : [
+          {
+            "key" : "factor_stress",
+            "rating" : 4
+          }
+        ],
+        "tagKeys" : [
+          "sad"
+        ],
+        "tags" : [
+
+        ]
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "00000000-0000-4000-8000-000000000001",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "PUT",
+      "path" : "/api/mood-entries/mood-1",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "droppedFactorKeys" : null,
+          "droppedTagKeys" : [
+            "gone"
+          ],
+          "id" : "mood-1",
+          "mood" : "GUT",
+          "moodLoggedAt" : "2026-12-23T06:00:00.000Z",
+          "note" : "Coffee with a friend",
+          "ratedFactors" : [
+            {
+              "key" : "factor_stress",
+              "rating" : 2
+            }
+          ],
+          "source" : "WEB",
+          "tagKeys" : [
+            "happy"
+          ],
+          "tags" : [
+            "Sport",
+            "note:old"
+          ]
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "DELETE",
+      "path" : "/api/mood-entries/mood-1",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "deleted" : true,
+          "key" : "custom-group",
+          "purged" : false,
+          "rehomedCount" : 2
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "ids" : [
+          "mood-1"
+        ]
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/mood-entries/restore",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "restored" : 1
+        },
+        "error" : null
+      },
+      "status" : 200
+    }
+  ],
+  "flow" : "mood.write",
+  "moment" : "2026-12-24T01:20:39Z",
+  "said" : [
+    "mood-1|GUT|Sport|happy|2026-12-23T06:00:00Z|Coffee with a friend|1|1",
+    "mood-1|GUT|Sport|happy|2026-12-23T06:00:00Z|Coffee with a friend|1|1",
+    "1"
+  ]
+}

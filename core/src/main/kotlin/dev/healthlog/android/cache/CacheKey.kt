@@ -69,6 +69,9 @@ sealed class CacheKey(
     data object Allergies : CacheKey("allergies", 60.0)
     data object FamilyHistory : CacheKey("familyHistory", 60.0)
     data object MentalHealthHistory : CacheKey("mentalHealthHistory", 60.0)
+
+    /** Not on iOS, which brings the questionnaires along. Their words change with a release of the server. */
+    data class QuestionnaireWording(val locale: String) : CacheKey("questionnaireWording:$locale", oneDay)
     data object CustomMetrics : CacheKey("customMetrics", 60.0)
 
     /** Under which the row is stored. */

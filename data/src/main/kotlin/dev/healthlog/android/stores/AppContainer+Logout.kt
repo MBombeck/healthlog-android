@@ -1,6 +1,7 @@
 package dev.healthlog.android.stores
 
 import dev.healthlog.android.models.ServerFeatureKeys
+import dev.healthlog.android.models.mentalhealth.QuestionnaireWordingCatalog
 import dev.healthlog.android.repositories.ResolvedSlotsRoute
 import dev.healthlog.android.services.CredentialHostBinding
 import dev.healthlog.android.services.HLLog
@@ -34,6 +35,7 @@ val AppContainer.logoutClearables: List<LogoutClearable>
     get() = listOf(
         medicationsStore, medicationVisibilityStore, insightsTargetsStore, insightsStore, settingsStore, moduleGate, undoCoordinator,
         disclaimerAckStore, onboardingTourStore, mfaEnrollmentGateStore, syncStateStore, alreadyTakenNotice,
+        moodStore, moodRelationsStore, moodTagCatalogStore, moodTagManagementStore, mentalHealthStore, cycleStore,
     )
 
 /** The one wipe, whatever the reason. */
@@ -43,6 +45,8 @@ suspend fun AppContainer.performFullLocalLogout(reason: LogoutReason) {
     // Before the stores: a store that is asked again would paint the stored rows.
     swr.invalidateAll()
     insightsTargetsRepo.invalidateCache()
+    // Holds the names of tags a person made.
+    moodTagCatalogRepo.invalidateCache()
     api.purgeCachedResponses()
     if (reason.clearsOutbox) {
         outbox.clearAll()
@@ -107,6 +111,7 @@ suspend fun AppContainer.reloadEnvironment() {
     ServerFeatureKeys.forget(defaults)
     capabilityFreshness.forget()
     KnownServerVersion.forget(defaults)
+    QuestionnaireWordingCatalog.forget()
     api.setEnvironment(resolved)
 }
 

@@ -1,0 +1,284 @@
+{
+  "exchanges" : [
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/cycle/calendar",
+      "query" : [
+        [
+          "from",
+          "2026-09-24"
+        ],
+        [
+          "to",
+          "2027-06-21"
+        ]
+      ],
+      "response" : {
+        "data" : {
+          "days" : [
+            {
+              "cycleDay" : 11,
+              "date" : "2026-12-22",
+              "flow" : "NONE",
+              "hasSymptoms" : true,
+              "phase" : "FOLLICULAR"
+            }
+          ],
+          "meta" : {
+            "generatedAt" : "2026-12-23T07:59:00.000Z"
+          },
+          "prediction" : null,
+          "profile" : {
+            "cyclesObserved" : 4,
+            "goal" : "GENERAL_HEALTH",
+            "predictionEnabled" : true,
+            "rawChartMode" : false
+          },
+          "projection" : [
+            {
+              "bandEnd" : "2027-02-09",
+              "bandStart" : "2027-02-03",
+              "k" : 2,
+              "start" : "2027-02-06"
+            }
+          ],
+          "projectionState" : "OK",
+          "verdict" : {
+            "cycleLength" : 28,
+            "cycleStartDate" : "2026-12-12",
+            "dayOfCycle" : 12,
+            "daysUntilNext" : 17,
+            "fertileWindow" : {
+              "active" : true,
+              "end" : "2026-12-26",
+              "start" : "2026-12-21"
+            },
+            "phase" : "FOLLICULAR",
+            "spans" : [
+              {
+                "fraction" : 0.17999999999999999,
+                "phase" : "MENSTRUAL"
+              },
+              {
+                "fraction" : 0.81999999999999995,
+                "phase" : "FOLLICULAR"
+              }
+            ],
+            "state" : "IN_CYCLE"
+          }
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/cycle/cycles",
+      "query" : [
+        [
+          "limit",
+          "24"
+        ]
+      ],
+      "response" : {
+        "data" : {
+          "cycles" : [
+            {
+              "endDate" : null,
+              "id" : "cycle-1",
+              "isPredicted" : false,
+              "lengthDays" : null,
+              "ovulationConfirmed" : false,
+              "ovulationDate" : null,
+              "periodEndDate" : "2026-12-16",
+              "startDate" : "2026-12-12",
+              "syncVersion" : 1
+            }
+          ],
+          "stats" : {
+            "avgLengthDays" : 28,
+            "avgPeriodLengthDays" : 5,
+            "lengthVariabilityDays" : 1.6000000000000001,
+            "regularity" : "REGULAR"
+          }
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/cycle/profile",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "cycleTrackingEnabled" : true,
+          "discreetNotifications" : true,
+          "goal" : "GENERAL_HEALTH",
+          "lutealPhaseLength" : 14,
+          "predictionEnabled" : true,
+          "rawChartMode" : false,
+          "secondarySymptom" : "MUCUS",
+          "sensitiveCategoryEncryption" : false,
+          "typicalCycleLength" : 28,
+          "typicalPeriodLength" : null,
+          "updatedAt" : "2026-12-20T08:00:00.000Z"
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/cycle/day-logs",
+      "query" : [
+        [
+          "date",
+          "2026-12-22"
+        ]
+      ],
+      "response" : {
+        "data" : {
+          "basalBodyTempC" : 36.520000000000003,
+          "cervicalMucus" : "STICKY",
+          "contraceptive" : null,
+          "cycleId" : "cycle-1",
+          "date" : "2026-12-22",
+          "flow" : "LIGHT",
+          "id" : "day-1",
+          "intermenstrualBleeding" : false,
+          "note" : "Slept badly",
+          "ovulationTest" : null,
+          "protectedSex" : true,
+          "sexualActivity" : true,
+          "symptoms" : [
+            {
+              "key" : "cramps",
+              "severity" : 2
+            },
+            {
+              "key" : "headache",
+              "severity" : null
+            }
+          ],
+          "temperatureExcluded" : false
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/cycle/symptoms/custom",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "symptoms" : [
+            {
+              "custom" : true,
+              "icon" : null,
+              "isActive" : true,
+              "key" : "custom:warm",
+              "label" : "Warm hands"
+            }
+          ]
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/cycle/insights",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "cyclesObserved" : 4,
+          "headline" : null,
+          "rows" : [
+
+          ],
+          "symptomPatterns" : [
+            {
+              "counts" : {
+                "LUTEAL" : 2,
+                "MENSTRUAL" : 6
+              },
+              "symptomKey" : "cramps",
+              "topPhase" : "MENSTRUAL",
+              "topShare" : 0.75,
+              "total" : 8
+            }
+          ],
+          "windowDays" : 180
+        },
+        "error" : null
+      },
+      "status" : 200
+    }
+  ],
+  "flow" : "cycle.read",
+  "moment" : "2026-12-24T01:20:39Z",
+  "said" : [
+    "1|12|2|2|2026-12-23T07:59:00Z",
+    "2026-12-12|28|1.6",
+    "GENERAL_HEALTH|true|28|MUCUS",
+    "day-1|2|36.52|Slept badly",
+    "Warm hands",
+    "0.75"
+  ]
+}

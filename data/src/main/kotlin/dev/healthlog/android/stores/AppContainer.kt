@@ -10,19 +10,25 @@ import dev.healthlog.android.models.MetricKind
 import dev.healthlog.android.repositories.BloodPressureTimeOfDayRepository
 import dev.healthlog.android.repositories.ChartContextRepository
 import dev.healthlog.android.repositories.CoachReadRepository
+import dev.healthlog.android.repositories.CycleRepository
 import dev.healthlog.android.repositories.DisclaimerAckRepository
 import dev.healthlog.android.repositories.InsightsTargetsRepository
 import dev.healthlog.android.repositories.MeasurementsRepository
 import dev.healthlog.android.repositories.MedicationTherapyLogRepository
 import dev.healthlog.android.repositories.MedicationsRepository
+import dev.healthlog.android.repositories.MentalHealthRepository
 import dev.healthlog.android.repositories.MetricInsightsRepository
 import dev.healthlog.android.repositories.MfaEnrollmentRepository
 import dev.healthlog.android.repositories.ModuleGateRepository
+import dev.healthlog.android.repositories.MoodRelationsRepository
+import dev.healthlog.android.repositories.MoodRepository
+import dev.healthlog.android.repositories.MoodTagCatalogRepository
 import dev.healthlog.android.repositories.OnboardingTourRepository
 import dev.healthlog.android.repositories.OutboxQueue
 import dev.healthlog.android.repositories.OutboxReplayService
 import dev.healthlog.android.repositories.OutboxReplaySessionGate
 import dev.healthlog.android.repositories.OutboxStore
+import dev.healthlog.android.repositories.QuestionnaireWordingRepository
 import dev.healthlog.android.repositories.SettingsRepository
 import dev.healthlog.android.repositories.SyncStateRepository
 import dev.healthlog.android.repositories.attachDeadLetterSink
@@ -34,6 +40,7 @@ import dev.healthlog.android.services.AuthService
 import dev.healthlog.android.services.AuthenticatedSessionLeaseRegistry
 import dev.healthlog.android.services.CertificatePinner
 import dev.healthlog.android.services.ConfiguredServerSnapshot
+import dev.healthlog.android.services.CycleGate
 import dev.healthlog.android.services.DeviceProfile
 import dev.healthlog.android.services.HLLog
 import dev.healthlog.android.services.KeychainKey
@@ -131,6 +138,12 @@ class AppContainer(
     val bloodPressureTimeOfDayRepo = BloodPressureTimeOfDayRepository(api)
     val chartContextRepo = ChartContextRepository(api)
     val coachReadRepo = CoachReadRepository(api)
+    internal val moodRepo = MoodRepository(api = api, outbox = outbox, swr = swr, profileTimeZone = { profileTimeZoneBox.current })
+    internal val moodRelationsRepo = MoodRelationsRepository(api = api, swr = swr)
+    internal val moodTagCatalogRepo = MoodTagCatalogRepository(api)
+    internal val mentalHealthRepo = MentalHealthRepository(api = api, outbox = outbox, swr = swr)
+    internal val questionnaireWordingRepo = QuestionnaireWordingRepository(api = api, swr = swr, serverDefaults = defaults)
+    internal val cycleRepo = CycleRepository(api = api, outbox = outbox, swr = swr)
     internal val insightsTargetsRepo = InsightsTargetsRepository(api = api, swr = swr)
     internal val settingsRepo = SettingsRepository(api)
     internal val moduleGateRepo = ModuleGateRepository(api)
@@ -149,6 +162,9 @@ class AppContainer(
             isHeld = { api.isMfaEnrollmentHeld() },
             refresh = { attemptRefresh() },
         ),
+        moodRepo = moodRepo,
+        mentalHealthRepo = mentalHealthRepo,
+        cycleRepo = cycleRepo,
     )
 
     // MARK: Stores
@@ -177,6 +193,13 @@ class AppContainer(
         authenticatedSessionRegistry = authenticatedSessionRegistry,
         userIDProvider = ownerIDProvider,
     )
+    val moodStore = MoodStore(moodRepo, undoCoordinator)
+    val moodRelationsStore = MoodRelationsStore(moodRelationsRepo)
+    val moodTagCatalogStore = MoodTagCatalogStore(moodTagCatalogRepo)
+    val moodTagManagementStore = MoodTagManagementStore(moodTagCatalogRepo)
+    val mentalHealthStore = MentalHealthStore(mentalHealthRepo, questionnaireWordingRepo, serverDefaults = defaults)
+    val cycleGate = CycleGate(settingsStore, moduleGate)
+    val cycleStore = CycleStore(cycleRepo, cycleGate, backendAvailability)
     val disclaimerAckStore = DisclaimerAckStore(disclaimerAckRepo)
     val onboardingTourStore = OnboardingTourStore(onboardingTourRepo, defaults = defaults)
     val mfaEnrollmentGateStore = MfaEnrollmentGateStore(mfaEnrollmentRepo, hold = MfaEnrollmentHoldControl.live(api), defaults = defaults)
@@ -221,6 +244,7 @@ class AppContainer(
             outboxReplay.attachDeadLetterSink { count -> withContext(Dispatchers.Main) { syncStateStore.noteDeadLettered(count) } }
             outboxReplay.attachDiscardSink { notices -> withContext(Dispatchers.Main) { syncStateStore.noteDiscarded(notices) } }
             outboxReplay.setAlreadyTakenNotifier { already -> withContext(Dispatchers.Main) { alreadyTakenNotice.show(already) } }
+            cycleStore.followBoundaryReplays()
             reachability.setProbe {
                 val outcome = api.probeHealth()
                 serverHealth.record(outcome)
@@ -258,7 +282,7 @@ class AppContainer(
 // omitted: aiCapabilityGate, aiConsentStore, aiProviderRepo, aiProviderStore, allergiesRepo, allergiesStore: each comes with its area
 // omitted: analyticsRepo, avatarRepo, avatarStore, backgroundSync, badgeRefreshCoalescer, celebrationCoordinator: each comes with its area
 // omitted: chartsStore, clinicalLabRecordsStore, coachAboutMeRepo, coachCadenceSuggestionsStore, coachNudgeStore: each comes with its area
-// omitted: customMetricsRepo, customMetricsStore, cycleGate, cycleRepo, cycleStore, dailyBriefingStore: each comes with its area
+// omitted: customMetricsRepo, customMetricsStore, dailyBriefingStore: each comes with its area
 // omitted: dailyStatsForegroundThrottle, dashboardLayoutStore, dashboardRepo, dashboardStore, deepLinks: each comes with its area
 // omitted: deliveryPreferencesStore, diabetesStore, dismissedHintsStore: each comes with its area
 // omitted: doctorReport, doctorReportStore, documentsRepo, documentsStore, ecgHealthSyncStore, ecgSync: each comes with its area
@@ -270,9 +294,9 @@ class AppContainer(
 // omitted: labsRepo, labsStore, legacyStandaloneDefaults, legacyStandaloneStoreBase, liveHealthKitTodayStore: each comes with its area
 // omitted: localDoctorReportStore, measurementCategoriesRepo, measurementReminderRepo, measurementRemindersStore: each comes with its area
 // omitted: measurementsStore, medicationHealthSyncStore, medicationLiveActivityController: each comes with its area
-// omitted: medicationReminderDelivery, mentalHealthRepo, mentalHealthStore: each comes with its area
-// omitted: moodHealthSyncStore, moodRepo, moodStore: each comes with its area
-// omitted: moodTagCatalogRepo, moodTagCatalogStore, moodTagManagementStore, nightscoutIntegrationStore: each comes with its area
+// omitted: medicationReminderDelivery: each comes with its area
+// omitted: moodHealthSyncStore: each comes with its area
+// omitted: nightscoutIntegrationStore: each comes with its area
 // omitted: nightscoutRepo, notificationClearOnLogoutHook, notifications, nutrientDailySync, nutrientReadRepo: each comes with its area
 // omitted: nutrientStore, onDeviceBriefingService, ouraIntegrationStore: each comes with its area
 // omitted: ouraRepo, ownerPartitionCleanup, passkeyManagementStore, passkeyRepo, polarIntegrationStore, polarRepo: each comes with its area

@@ -1,0 +1,281 @@
+{
+  "exchanges" : [
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/mood-entries",
+      "query" : [
+        [
+          "from",
+          "2026-12-01"
+        ],
+        [
+          "to",
+          "2026-12-23"
+        ],
+        [
+          "mood",
+          "GUT"
+        ],
+        [
+          "source",
+          "WEB"
+        ],
+        [
+          "limit",
+          "25"
+        ],
+        [
+          "offset",
+          "25"
+        ],
+        [
+          "sortBy",
+          "moodLoggedAt"
+        ],
+        [
+          "sortDir",
+          "desc"
+        ]
+      ],
+      "response" : {
+        "data" : {
+          "entries" : [
+            {
+              "droppedFactorKeys" : null,
+              "droppedTagKeys" : [
+                "gone"
+              ],
+              "id" : "mood-1",
+              "mood" : "GUT",
+              "moodLoggedAt" : "2026-12-23T06:00:00.000Z",
+              "note" : "Coffee with a friend",
+              "ratedFactors" : [
+                {
+                  "key" : "factor_stress",
+                  "rating" : 2
+                }
+              ],
+              "source" : "WEB",
+              "tagKeys" : [
+                "happy"
+              ],
+              "tags" : [
+                "Sport",
+                "note:old"
+              ]
+            }
+          ],
+          "meta" : {
+            "limit" : 25,
+            "offset" : 25,
+            "total" : 41
+          }
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/mood/analytics",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "entries" : [
+            {
+              "date" : "2026-12-22",
+              "samples" : 2,
+              "score" : 3.5
+            }
+          ],
+          "summary" : {
+            "avg30LastMonth" : 3.1000000000000001,
+            "avg30LastYear" : null,
+            "slope7" : {
+              "direction" : "up",
+              "slope" : 0.10000000000000001
+            },
+            "slope30" : {
+              "direction" : "down",
+              "slope" : -0.02
+            }
+          }
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/mood/insights",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "betterDays" : [
+
+          ],
+          "factorCrosstab" : [
+
+          ],
+          "patterns" : [
+            {
+              "direction" : "higher",
+              "id" : "weekend",
+              "kind" : "weekend",
+              "sampleSize" : {
+                "comparison" : 22,
+                "subject" : 8
+              },
+              "strength" : "moderate",
+              "values" : {
+                "comparison" : 3.3999999999999999,
+                "delta" : 0.59999999999999998,
+                "subject" : 4
+              }
+            }
+          ],
+          "stability" : {
+            "band" : "steady",
+            "days" : 30,
+            "score" : 78,
+            "stdDev" : 0.59999999999999998
+          },
+          "stabilityWindowDays" : 30,
+          "tagInfluence" : {
+            "flat" : [
+
+            ],
+            "structured" : [
+              {
+                "categoryKey" : "feelings",
+                "confidence" : "high",
+                "delta" : 0.90000000000000002,
+                "icon" : "Smile",
+                "labelKey" : "mood.tag.happy",
+                "pValue" : 0.01,
+                "tag" : "happy",
+                "withAvg" : 4.0999999999999996,
+                "withDays" : 12,
+                "withoutAvg" : 3.2000000000000002,
+                "withoutDays" : 20
+              }
+            ]
+          }
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/mood/insights",
+      "query" : [
+        [
+          "days",
+          "30"
+        ]
+      ],
+      "response" : {
+        "data" : {
+          "betterDays" : [
+
+          ],
+          "factorCrosstab" : [
+
+          ],
+          "patterns" : [
+            {
+              "direction" : "higher",
+              "id" : "weekend",
+              "kind" : "weekend",
+              "sampleSize" : {
+                "comparison" : 22,
+                "subject" : 8
+              },
+              "strength" : "moderate",
+              "values" : {
+                "comparison" : 3.3999999999999999,
+                "delta" : 0.59999999999999998,
+                "subject" : 4
+              }
+            }
+          ],
+          "stability" : {
+            "band" : "steady",
+            "days" : 30,
+            "score" : 78,
+            "stdDev" : 0.59999999999999998
+          },
+          "stabilityWindowDays" : 30,
+          "tagInfluence" : {
+            "flat" : [
+
+            ],
+            "structured" : [
+              {
+                "categoryKey" : "feelings",
+                "confidence" : "high",
+                "delta" : 0.90000000000000002,
+                "icon" : "Smile",
+                "labelKey" : "mood.tag.happy",
+                "pValue" : 0.01,
+                "tag" : "happy",
+                "withAvg" : 4.0999999999999996,
+                "withDays" : 12,
+                "withoutAvg" : 3.2000000000000002,
+                "withoutDays" : 20
+              }
+            ]
+          }
+        },
+        "error" : null
+      },
+      "status" : 200
+    }
+  ],
+  "flow" : "mood.read",
+  "moment" : "2026-12-24T01:20:39Z",
+  "said" : [
+    "1|41",
+    "mood-1|GUT|Sport|happy|2026-12-23T06:00:00Z|Coffee with a friend|1|1",
+    "0.1|-0.02|3.1|1",
+    "1|78|1",
+    "30"
+  ]
+}

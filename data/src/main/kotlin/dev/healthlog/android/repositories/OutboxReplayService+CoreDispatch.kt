@@ -134,4 +134,19 @@ internal val HLError.isTransientConnectivity: Boolean
 internal val HLError.is5xxOrRateLimited: Boolean
     get() = (this is HLError.Server && status in 500..599) || this is HLError.RateLimited
 
-// omitted: dispatchCycle, dispatchWorkoutBatch, dispatchCoachAboutMe, dispatchTherapyLog: each comes with its page
+/** The days go through the bulk route, where the same day is the same row. */
+internal suspend fun OutboxReplayService.dispatchCycle(op: OutboxQueue.Operation) {
+    val repo = cycleRepo ?: throw HLError.Unknown("Op-Kind ${op.kind.rawValue}: cycleRepo unwired")
+    when (op.kind) {
+        OutboxKind.logCycleDayLog -> repo.replayLogDayLog(decode<OutboxQueue.Payloads.LogCycleDayLog>(op).write, op.idempotencyKey)
+        OutboxKind.updateCycleDayLog -> {
+            val p = decode<OutboxQueue.Payloads.UpdateCycleDayLog>(op)
+            repo.replayUpdateDayLog(p.id, p.patch, op.idempotencyKey)
+        }
+        OutboxKind.deleteCycleDayLog -> repo.replayDeleteDayLog(decode<OutboxQueue.Payloads.DeleteCycleDayLog>(op).id, op.idempotencyKey)
+        OutboxKind.cyclePeriod -> repo.replayPeriod(decode<OutboxQueue.Payloads.CyclePeriod>(op).request, op.idempotencyKey)
+        else -> Unit
+    }
+}
+
+// omitted: dispatchWorkoutBatch, dispatchCoachAboutMe, dispatchTherapyLog: each comes with its page

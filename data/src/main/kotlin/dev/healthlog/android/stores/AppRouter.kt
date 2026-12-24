@@ -1,6 +1,7 @@
 package dev.healthlog.android.stores
 
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -22,6 +23,17 @@ class AppRouter {
     /** A reminder's dose the list has not taken yet. */
     var pendingMedicationLanding: MedicationReminderLanding? by mutableStateOf(null)
         internal set
+
+    /** Counts the wishes for the sheet that logs a mood, so that a second one opens it again. */
+    var moodQuickEntryRequestCount by mutableIntStateOf(0)
+        private set
+
+    /** On the first page, so that the sheet lies over something a person knows. */
+    fun requestMoodQuickEntry() {
+        selectedTab = TabIdentifier.home
+        homePath.clear()
+        moodQuickEntryRequestCount += 1
+    }
 
     fun openMedicationDetail(detail: MedicationDetailRoute) {
         selectedTab = TabIdentifier.meds
@@ -48,11 +60,11 @@ data class MedicationDetailRoute(val id: String, val focus: Focus = Focus.overvi
 // omitted: consumePendingInviteToken, consumePendingRoute, deepLinkArrivalCount, focusedVisitId: requests to pages outside the proof, with the shell
 // omitted: insightsMetricRequestCount, insightsRootRequestCount, inviteWhileSignedInNoticeCount: requests to pages outside the proof, with the shell
 // omitted: isHiddenFromMedicationsList, isModuleEnabled, isMovingPagesForLayout, kind, measurePrefillRequestCount: requests to pages outside the proof, with the shell
-// omitted: medicationQuickIntakeRequestCount, moduleOffNotice, moodQuickEntryRequestCount: requests to pages outside the proof, with the shell
+// omitted: medicationQuickIntakeRequestCount, moduleOffNotice: requests to pages outside the proof, with the shell
 // omitted: pendingInsightsMetricSlug, pendingInviteToken, pendingMeasurePrefillKind: requests to pages outside the proof, with the shell
 // omitted: pendingRoute, refreshRequestCount, requestAppleHealthImport, requestAppleHealthSettings: requests to pages outside the proof, with the shell
 // omitted: requestCapture, requestInsightsOverview, requestInsightsRoot, requestIntegration, requestMeasure: requests to pages outside the proof, with the shell
-// omitted: requestMedicationQuickIntake, requestMentalWellbeingCheckIn, requestMoodQuickEntry, requestRefresh: requests to pages outside the proof, with the shell
+// omitted: requestMedicationQuickIntake, requestMentalWellbeingCheckIn, requestRefresh: requests to pages outside the proof, with the shell
 // omitted: requestSettingsAssistant, requestSettingsIntegrations, sectionPaths, selectInsightsMetric: requests to pages outside the proof, with the shell
 // omitted: selectInsightsSpecial, shellLayout, shellRequestMarks, showMeasurementList: requests to pages outside the proof, with the shell
 // omitted: symptomQuickEntryRequestCount, timeline: requests to pages outside the proof, with the shell

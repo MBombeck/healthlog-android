@@ -24,6 +24,7 @@ import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.InMemoryUserDefaults
 import dev.healthlog.android.util.ProfileTimeZoneBox
 import dev.healthlog.android.util.iso8601
+import java.io.File
 import java.time.Instant
 import java.time.ZoneId
 import java.util.concurrent.CopyOnWriteArrayList
@@ -48,6 +49,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
+import org.junit.rules.TemporaryFolder
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
@@ -59,6 +61,9 @@ import org.robolectric.annotation.Config
 class LocalRemindersTest {
     @get:Rule
     val server = TestServer()
+
+    @get:Rule
+    val folder = TemporaryFolder()
 
     private val main = Executors.newSingleThreadExecutor().asCoroutineDispatcher()
     private val defaults = InMemoryUserDefaults()
@@ -149,12 +154,14 @@ class LocalRemindersTest {
         else -> Answer.data("{}")
     }
 
-    private fun container() = InMemoryKeychain(
+    /** [files]: where a container keeps what this phone noted. */
+    private fun container(files: File? = null) = InMemoryKeychain(
         mapOf(KeychainKey.serverURL to server.baseURL.toString(), KeychainKey.authToken to "bearer-a", KeychainKey.refreshToken to "refresh-a", KeychainKey.userID to "user-a"),
     ).let { keychain ->
         AppContainer(
             environment = environment(server), keychain = keychain, defaults = defaults, networkPathMonitor = { it(true) },
             openOutboxStore = { OutboxStore.makeInMemory(context, PlainOutboxPayloads()) }, openCache = { SWRCache.makeInMemory(context) }, webAuthenticationDriver = null,
+            filesDirectory = files,
         ).also {
             it.connectLocalReminders(phone)
             it.activateStoredSession()
@@ -187,7 +194,7 @@ class LocalRemindersTest {
 
     @Test
     fun `a dose answered below an open page shows there at once, without the server`() = onMain {
-        val container = container()
+        val container = container(folder.root)
         container.refreshForReminders()
         container.medicationsRepo.noteOwnWrite("med-1", eight, takenAt = eight, skipped = false, writeKey = "answer-1", awaitsUpload = true)
         assertEquals(IntakeStatus.pending, container.medicationsStore.todayIntakes.single().status)

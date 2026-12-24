@@ -62,9 +62,9 @@ class DoseActions(
             reminders.sendSoon()
             showOwnDoses()
         }
-        // The process ended after the dose was stored and before the notification went.
-        if (outbox.hasLiveOperation(idempotencyKey = answerID)) return stored()
         try {
+            // The process ended after the dose was stored and before the notification went.
+            if (outbox.hasLiveOperation(idempotencyKey = answerID)) return stored()
             val receipt = repository.recordFromReminderReturningReceipt(
                 medicationId = alarm.medicationId,
                 scheduledFor = booking.scheduledFor,

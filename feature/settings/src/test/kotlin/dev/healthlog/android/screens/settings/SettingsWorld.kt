@@ -14,10 +14,11 @@ import dev.healthlog.android.services.InMemoryKeychain
 import dev.healthlog.android.services.KeychainKey
 import dev.healthlog.android.stores.AppContainer
 import dev.healthlog.android.util.AppEnvironment
+import dev.healthlog.android.util.Bundle
 import dev.healthlog.android.util.InMemoryUserDefaults
 import dev.healthlog.android.util.UserDefaults
+import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.CopyOnWriteArrayList
-import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
 import okhttp3.Interceptor
 import okhttp3.MediaType.Companion.toMediaType
@@ -33,9 +34,11 @@ data class Asked(val method: String, val path: String, val body: String)
 /**
  * The settings of an invented account. The real container talks to it, only the
  * wire is cut. What [answers] does not name is refused, what [silent] names is
- * not answered while a test runs.
+ * not answered until it is taken out of it.
  */
-class SettingsWorld(private val answers: Map<String, String> = account, private val silent: Set<String> = emptySet()) {
+class SettingsWorld(private val answers: Map<String, String> = account, silent: Set<String> = emptySet()) {
+    val silent: MutableSet<String> = ConcurrentHashMap.newKeySet<String>().apply { addAll(silent) }
+
     val asked = CopyOnWriteArrayList<Asked>()
     val opened = CopyOnWriteArrayList<String>()
 
@@ -43,6 +46,7 @@ class SettingsWorld(private val answers: Map<String, String> = account, private 
         val context = ApplicationProvider.getApplicationContext<Context>()
         val defaults = InMemoryUserDefaults()
         UserDefaults.standard = defaults
+        Bundle.main = shippedBuild
         val keychain = InMemoryKeychain(
             mapOf(
                 KeychainKey.serverURL to "https://health.example.org",
@@ -69,7 +73,9 @@ class SettingsWorld(private val answers: Map<String, String> = account, private 
         val body = request.body?.let { Buffer().also(it::writeTo).readUtf8() }.orEmpty()
         val key = "${request.method} ${request.url.encodedPath}"
         asked += Asked(request.method, request.url.encodedPath, body)
-        if (key in silent) CountDownLatch(1).await(1, TimeUnit.MINUTES)
+        // A test that ends leaves the request alone, and with it the wait.
+        val end = System.nanoTime() + TimeUnit.MINUTES.toNanos(1)
+        while (key in silent && System.nanoTime() < end) Thread.sleep(10)
         val data = answers[key]
         return Response.Builder()
             .request(request)
@@ -95,6 +101,9 @@ class SettingsWorld(private val answers: Map<String, String> = account, private 
     }
 
     companion object {
+        /** What the app says about its own build, as a phone would show it. */
+        val shippedBuild = Bundle("dev.healthlog.app", mapOf("CFBundleShortVersionString" to "1.0.0", "CFBundleVersion" to "100"))
+
         private const val LADDERS = """{"metricPriority":{"steps":["APPLE_HEALTH","WITHINGS","MANUAL"],"weight":["WITHINGS","APPLE_HEALTH","MANUAL"],"sleep":["WHOOP","APPLE_HEALTH"]}}"""
 
         val account: Map<String, String> = mapOf(

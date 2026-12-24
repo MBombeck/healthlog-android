@@ -4,10 +4,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
@@ -32,6 +28,7 @@ import dev.healthlog.android.designsystem.Image
 import dev.healthlog.android.designsystem.Text
 import dev.healthlog.android.designsystem.localizedString
 import dev.healthlog.android.designsystem.relativeTime
+import dev.healthlog.android.designsystem.rememberPageStore
 import dev.healthlog.android.stores.AppContainer
 import dev.healthlog.android.stores.WhoopIntegrationStore
 import dev.healthlog.android.stores.WhoopIntegrationStore.WhoopStage
@@ -43,15 +40,14 @@ import dev.healthlog.android.util.localized
 @Composable
 fun WhoopIntegrationScreen(container: AppContainer, onBack: () -> Unit) {
     val store = container.whoopIntegrationStore
-    var clientId by remember { mutableStateOf("") }
-    var clientSecret by remember { mutableStateOf("") }
+    val draft = rememberPageStore("credentials") { IntegrationDraft() }
     LoadOnReturn { store.loadStatus() }
     val save = if (store.stage != WhoopStage.needsCredentials) {
         HLSheetAction.none
     } else {
-        HLSheetAction.save(isEnabled = clientId.isNotBlank() && clientSecret.isNotBlank() && !store.isWorking) {
-            store.saveCredentials(clientId.trim(), clientSecret.trim())
-            if (store.error == null) clientSecret = ""
+        HLSheetAction.save(isEnabled = draft.name.isNotBlank() && draft.secret.isNotBlank() && !store.isWorking) {
+            store.saveCredentials(draft.name.trim(), draft.secret.trim())
+            if (store.error == null) draft.secret = ""
             false
         }
     }
@@ -64,7 +60,7 @@ fun WhoopIntegrationScreen(container: AppContainer, onBack: () -> Unit) {
                         if (store.stage == WhoopStage.connected) store.status?.health?.let { ConnectionHealthSection(it) }
                         when (store.stage) {
                             WhoopStage.loading -> Unit
-                            WhoopStage.needsCredentials -> CredentialsFields(clientId, { clientId = it }, clientSecret) { clientSecret = it }
+                            WhoopStage.needsCredentials -> CredentialsFields(draft)
                             WhoopStage.needsConnect -> {
                                 HLButton(localizedString("Connect WHOOP"), Modifier.testTag("settings.whoop.connectButton"), systemImage = "link", isLoading = store.isWorking) {
                                     Task { store.connect() }
@@ -102,15 +98,15 @@ private fun statusSubtitle(store: WhoopIntegrationStore): String? = when (store.
 }
 
 @Composable
-private fun CredentialsFields(clientId: String, onClientId: (String) -> Unit, clientSecret: String, onClientSecret: (String) -> Unit) {
+private fun CredentialsFields(draft: IntegrationDraft) {
     Text(
         localizedString(
             "Create a WHOOP developer app at developer.whoop.com, then paste its Client ID and Client Secret here. They are stored encrypted on your server and never on this iPhone.",
         ),
         HLTextRole.rowSubtitle,
     )
-    PlateField(null, clientId, onClientId, PlateKind.plain, Modifier.testTag("settings.whoop.clientIdField"), prompt = localizedString("Client ID"))
-    PlateField(null, clientSecret, onClientSecret, PlateKind.secret, Modifier.testTag("settings.whoop.clientSecretField"), prompt = localizedString("Client Secret"))
+    PlateField(null, draft.name, { draft.name = it }, PlateKind.plain, Modifier.testTag("settings.whoop.clientIdField"), prompt = localizedString("Client ID"))
+    PlateField(null, draft.secret, { draft.secret = it }, PlateKind.secret, Modifier.testTag("settings.whoop.clientSecretField"), prompt = localizedString("Client Secret"))
 }
 
 @Composable

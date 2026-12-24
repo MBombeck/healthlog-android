@@ -6,7 +6,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -32,6 +31,7 @@ import dev.healthlog.android.designsystem.ProgressView
 import dev.healthlog.android.designsystem.ShareLink
 import dev.healthlog.android.designsystem.Text
 import dev.healthlog.android.designsystem.localizedString
+import dev.healthlog.android.designsystem.rememberPageStore
 import dev.healthlog.android.screens.settings.PlateField
 import dev.healthlog.android.screens.settings.PlateKind
 import dev.healthlog.android.screens.settings.StepUpConfirmation
@@ -77,7 +77,11 @@ fun SettingsExportScreen(container: AppContainer, onBack: () -> Unit) = HLNaviga
     }
 }
 
-/** The `@State` the three cards of iOS write out: one run at a time, its file, and what went wrong. */
+/**
+ * The `@State` the three cards of iOS write out: one run at a time, its file,
+ * and what went wrong. Kept with the page, so an export that ends while another
+ * tab is in front still has its file to share.
+ */
 @Stable
 private class ExportRun(private val container: AppContainer) {
     var isWorking by mutableStateOf(false)
@@ -119,14 +123,20 @@ private fun ExportOutcome(run: ExportRun, shareIdentifier: String) {
     run.errorMessage?.let { Text(it, font = Font.hlFootnote, foregroundStyle = StepUpRetry.messageTint(`for` = it)) }
 }
 
+@Stable
+private class FullBackupState(container: AppContainer) {
+    val run = ExportRun(container)
+    var format by mutableStateOf(ExportService.BackupFormat.json)
+}
+
 @Composable
 private fun FullBackupExportCard(container: AppContainer) {
-    val run = remember { ExportRun(container) }
-    var format by remember { mutableStateOf(ExportService.BackupFormat.json) }
-    suspend fun runExport() = run.run { downloadFullBackup(format, elevation = run.stepUp.take()) }
+    val state = rememberPageStore("fullBackup") { FullBackupState(container) }
+    val run = state.run
+    suspend fun runExport() = run.run { downloadFullBackup(state.format, elevation = run.stepUp.take()) }
     HLCard(localizedString("Full backup (JSON / CSV)")) {
         Column(verticalArrangement = Arrangement.spacedBy(HLSpace.md)) {
-            HLAdaptiveSegmentedPicker(localizedString("Format"), ExportService.BackupFormat.entries, format, { format = it }, { it.rawValue.uppercase() })
+            HLAdaptiveSegmentedPicker(localizedString("Format"), ExportService.BackupFormat.entries, state.format, { state.format = it }, { it.rawValue.uppercase() })
             HLButton(
                 localizedString("export.create.button"), Modifier.testTag("export.create.button"), systemImage = "square.and.arrow.down",
                 variant = HLButton.Variant.secondary, isLoading = run.isWorking,
@@ -147,12 +157,13 @@ object EncryptedBackupPassphrase {
     fun isAcceptable(passphrase: String, confirmation: String): Boolean = isLongEnough(passphrase) && matches(passphrase, confirmation)
 }
 
-/** The passphrase never leaves the memory of this page, and no one can look it up later. */
-@Composable
-private fun EncryptedBackupExportCard(container: AppContainer) {
-    val run = remember { ExportRun(container) }
-    var passphrase by remember { mutableStateOf("") }
-    var confirmPassphrase by remember { mutableStateOf("") }
+/** The passphrase never leaves the memory of this page, not even into the state the system saves, and no one can look it up later. */
+@Stable
+private class EncryptedBackupState(container: AppContainer) {
+    val run = ExportRun(container)
+    var passphrase by mutableStateOf("")
+    var confirmPassphrase by mutableStateOf("")
+
     suspend fun runExport() {
         run.run { downloadEncryptedBackup(passphrase, elevation = run.stepUp.take()) }
         if (run.file != null) {
@@ -160,14 +171,22 @@ private fun EncryptedBackupExportCard(container: AppContainer) {
             confirmPassphrase = ""
         }
     }
+}
+
+@Composable
+private fun EncryptedBackupExportCard(container: AppContainer) {
+    val state = rememberPageStore("encryptedBackup") { EncryptedBackupState(container) }
+    val run = state.run
+    val passphrase = state.passphrase
+    val confirmPassphrase = state.confirmPassphrase
     HLCard(localizedString("export.encrypted.title"), subtitle = localizedString("export.encrypted.subtitle"), footer = localizedString("export.encrypted.footer")) {
         Column(verticalArrangement = Arrangement.spacedBy(HLSpace.md)) {
             PlateField(
-                null, passphrase, { passphrase = it }, PlateKind.newPassword, Modifier.testTag("export.encrypted.passphrase"),
+                null, passphrase, { state.passphrase = it }, PlateKind.newPassword, Modifier.testTag("export.encrypted.passphrase"),
                 spoken = null, prompt = localizedString("export.encrypted.passphrase.placeholder"),
             )
             PlateField(
-                null, confirmPassphrase, { confirmPassphrase = it }, PlateKind.newPassword, Modifier.testTag("export.encrypted.confirm"),
+                null, confirmPassphrase, { state.confirmPassphrase = it }, PlateKind.newPassword, Modifier.testTag("export.encrypted.confirm"),
                 spoken = null, prompt = localizedString("export.encrypted.confirm.placeholder"),
             )
             if (passphrase.isNotEmpty() && !EncryptedBackupPassphrase.isLongEnough(passphrase)) {
@@ -180,16 +199,16 @@ private fun EncryptedBackupExportCard(container: AppContainer) {
                 localizedString("export.encrypted.button"), Modifier.testTag("export.encrypted.button"), systemImage = "lock.fill",
                 variant = HLButton.Variant.secondary, isLoading = run.isWorking,
                 enabled = EncryptedBackupPassphrase.isAcceptable(passphrase, confirmation = confirmPassphrase) && !run.isWorking,
-            ) { Task { runExport() } }
+            ) { Task { state.runExport() } }
             ExportOutcome(run, "export.encrypted.share")
         }
     }
-    StepUpConfirmation(container, run.stepUp) { runExport() }
+    StepUpConfirmation(container, run.stepUp) { state.runExport() }
 }
 
 @Composable
 private fun DomainCSVExportCard(container: AppContainer, domain: ExportService.Domain, title: String) {
-    val run = remember { ExportRun(container) }
+    val run = rememberPageStore("csv ${domain.rawValue}") { ExportRun(container) }
     HLCard(title) {
         Column(verticalArrangement = Arrangement.spacedBy(HLSpace.sm)) {
             HLRowButton({ Task { run.run { downloadDomainCSV(domain) } } }, Modifier.testTag("settings.export.csv.${domain.rawValue}"), !run.isWorking) {

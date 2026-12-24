@@ -25,6 +25,7 @@ import dev.healthlog.android.stores.SettingsRoute
 import dev.healthlog.android.testing.capture.CaptureVariant
 import dev.healthlog.android.testing.capture.ScreenCapture
 import dev.healthlog.android.util.AppEnvironment
+import dev.healthlog.android.util.Bundle
 import dev.healthlog.android.util.InMemoryUserDefaults
 import dev.healthlog.android.util.Localized
 import org.junit.Assert.assertEquals
@@ -39,6 +40,7 @@ class MoreCapture(private val variant: CaptureVariant) : ScreenCapture(variant) 
     private fun container(vararg path: Any): AppContainer {
         val context = ApplicationProvider.getApplicationContext<Context>()
         val keychain = InMemoryKeychain(mapOf(KeychainKey.serverURL to "https://health.example.org"))
+        Bundle.main = SettingsWorld.shippedBuild
         return AppContainer(
             environment = AppEnvironment.resolve(keychain),
             keychain = keychain,

@@ -4,10 +4,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
@@ -30,6 +26,7 @@ import dev.healthlog.android.designsystem.Image
 import dev.healthlog.android.designsystem.Text
 import dev.healthlog.android.designsystem.localizedString
 import dev.healthlog.android.designsystem.relativeTime
+import dev.healthlog.android.designsystem.rememberPageStore
 import dev.healthlog.android.models.ConnectionHealth
 import dev.healthlog.android.screens.settings.sub.ConnectedPill
 import dev.healthlog.android.stores.AppContainer
@@ -123,23 +120,22 @@ private fun CredentialsCard(store: OAuthIntegrationCore) = HLCard(localizedStrin
         return@HLCard
     }
     val haptics = LocalHapticFeedback.current
-    var clientId by remember { mutableStateOf("") }
-    var clientSecret by remember { mutableStateOf("") }
+    val draft = rememberPageStore("credentials") { IntegrationDraft() }
     PlateField(
-        null, clientId, { clientId = it }, PlateKind.plain, Modifier.testTag("integration.byo.clientId"), prompt = localizedString("integration.byo.clientId.placeholder"),
+        null, draft.name, { draft.name = it }, PlateKind.plain, Modifier.testTag("integration.byo.clientId"), prompt = localizedString("integration.byo.clientId.placeholder"),
     )
     PlateField(
-        null, clientSecret, { clientSecret = it }, PlateKind.secret, Modifier.testTag("integration.byo.clientSecret"),
+        null, draft.secret, { draft.secret = it }, PlateKind.secret, Modifier.testTag("integration.byo.clientSecret"),
         prompt = localizedString("integration.byo.clientSecret.placeholder"),
     )
     HLButton(
         localizedString("integration.byo.save"), Modifier.testTag("integration.byo.save"), variant = HLButton.Variant.secondary, isLoading = store.isWorking,
-        enabled = clientId.isNotBlank() && clientSecret.isNotBlank() && !store.isWorking,
+        enabled = draft.name.isNotBlank() && draft.secret.isNotBlank() && !store.isWorking,
     ) {
         Task {
-            if (store.saveCredentials(clientId.trimmingWhitespacesAndNewlines(), clientSecret.trimmingWhitespacesAndNewlines())) {
-                clientId = ""
-                clientSecret = ""
+            if (store.saveCredentials(draft.name.trimmingWhitespacesAndNewlines(), draft.secret.trimmingWhitespacesAndNewlines())) {
+                draft.name = ""
+                draft.secret = ""
                 haptics.performHapticFeedback(HapticFeedbackType.Confirm)
             }
         }

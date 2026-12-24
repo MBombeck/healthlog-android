@@ -64,7 +64,6 @@ import androidx.compose.ui.unit.dp
 import dev.healthlog.android.designsystem.Button
 import dev.healthlog.android.designsystem.Font
 import dev.healthlog.android.designsystem.HLAccent
-import dev.healthlog.android.designsystem.HLAdaptiveGrid
 import dev.healthlog.android.designsystem.HLCardLabel
 import dev.healthlog.android.designsystem.HLChip
 import dev.healthlog.android.designsystem.HLColor
@@ -80,6 +79,7 @@ import dev.healthlog.android.designsystem.HLSurface
 import dev.healthlog.android.designsystem.HLText
 import dev.healthlog.android.designsystem.HLTextRole
 import dev.healthlog.android.designsystem.Image
+import dev.healthlog.android.designsystem.LazyVGrid
 import dev.healthlog.android.designsystem.LocalDynamicTypeSize
 import dev.healthlog.android.designsystem.LocalHlSheetStack
 import dev.healthlog.android.designsystem.OnChange
@@ -137,7 +137,7 @@ private fun CategorySection(category: MoodTagCategoryDTO, selectedKeys: Set<Stri
         if (flows) {
             HLFlowLayout(spacing = HLSpace.sm, content = tiles)
         } else {
-            HLAdaptiveGrid(minimumTileWidth = 76.dp, maximumColumns = Int.MAX_VALUE, spacing = HLSpace.sm, content = tiles)
+            LazyVGrid(minimum = 76.dp, spacing = HLSpace.sm, content = tiles)
         }
     }
 }

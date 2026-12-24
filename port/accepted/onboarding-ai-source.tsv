@@ -21,7 +21,7 @@
 20 239 362 298	role=staticText label=HealthLog kann Einschätzungen und einen Coach ergänzen. Wähle, wie: online von deinem Anbieter, mit einem eigenen Schlüssel oder gar nicht. Du kannst das jederzeit in den Einstellungen ändern.
 20 557 362 219	id=aiSourceChoice.none role=button label=Kein Assistent, Keine KI-Funktionen. Deine Daten bleiben Zahlen und Diagramme. actionable=True selected=True
 20 788 362 255	id=aiSourceChoice.online role=button label=Externe KI, Ausführlichere Befunde und Coach über die KI, die dein Server nutzt. Braucht eine Verbindung zum Server. actionable=True
-20 1055 362 291	id=aiSourceChoice.byoKey role=button label=Eigener Schlüssel, Nutze den API-Schlüssel deines eigenen KI-Anbieters. Anfragen gehen direkt von diesem Gerät an deinen Anbieter. actionable=True
+20 1055 362 291	id=aiSourceChoice.byoKey role=button label=Eigener Schlüssel, Nutze den Schlüssel deines eigenen KI-Anbieters. Anfragen gehen direkt von diesem Gerät an deinen Anbieter. actionable=True
 16 724 370 56	id=onboarding.aiSource.continue role=button label=Weiter actionable=True
 16 788 370 44	id=onboarding.aiSource.skip role=button label=Später actionable=True
 20 141 362 90	text=Wähle deinen Assistenten lines=2
@@ -31,7 +31,7 @@
 32 852 136 35	text=Externe KI lines=1
 32 891 338 140	text=Ausführlichere Befunde und Coach über die KI, die dein Server nutzt. Braucht eine Verbindung zum Server. lines=4
 32 1119 233 35	text=Eigener Schlüssel lines=1
-32 1158 338 176	text=Nutze den API-Schlüssel deines eigenen KI-Anbieters. Anfragen gehen direkt von diesem Gerät an deinen Anbieter. lines=5
+32 1158 338 176	text=Nutze den Schlüssel deines eigenen KI-Anbieters. Anfragen gehen direkt von diesem Gerät an deinen Anbieter. lines=5
 151 732 100 41	text=Weiter lines=1
 160 794 81 32	text=Später lines=1
 # germanLight
@@ -39,7 +39,7 @@
 20 182 362 108	role=staticText label=HealthLog kann Einschätzungen und einen Coach ergänzen. Wähle, wie: online von deinem Anbieter, mit einem eigenen Schlüssel oder gar nicht. Du kannst das jederzeit in den Einstellungen ändern.
 20 310 362 106	id=aiSourceChoice.none role=button label=Kein Assistent, Keine KI-Funktionen. Deine Daten bleiben Zahlen und Diagramme. actionable=True selected=True
 20 429 362 126	id=aiSourceChoice.online role=button label=Externe KI, Ausführlichere Befunde und Coach über die KI, die dein Server nutzt. Braucht eine Verbindung zum Server. actionable=True
-20 567 362 126	id=aiSourceChoice.byoKey role=button label=Eigener Schlüssel, Nutze den API-Schlüssel deines eigenen KI-Anbieters. Anfragen gehen direkt von diesem Gerät an deinen Anbieter. actionable=True
+20 567 362 126	id=aiSourceChoice.byoKey role=button label=Eigener Schlüssel, Nutze den Schlüssel deines eigenen KI-Anbieters. Anfragen gehen direkt von diesem Gerät an deinen Anbieter. actionable=True
 16 724 370 56	id=onboarding.aiSource.continue role=button label=Weiter actionable=True
 16 788 370 44	id=onboarding.aiSource.skip role=button label=Später actionable=True
 20 141 337 33	text=Wähle deinen Assistenten lines=1
@@ -49,7 +49,7 @@
 88 441 82 20	text=Externe KI lines=1
 88 465 226 78	text=Ausführlichere Befunde und Coach über die KI, die dein Server nutzt. Braucht eine Verbindung zum Server. lines=4
 88 579 141 20	text=Eigener Schlüssel lines=1
-88 603 226 78	text=Nutze den API-Schlüssel deines eigenen KI-Anbieters. Anfragen gehen direkt von diesem Gerät an deinen Anbieter. lines=4
+88 603 226 78	text=Nutze den Schlüssel deines eigenen KI-Anbieters. Anfragen gehen direkt von diesem Gerät an deinen Anbieter. lines=4
 171 740 60 24	text=Weiter lines=1
 178 801 47 18	text=Später lines=1
 # koreanLight

@@ -8,7 +8,7 @@
 269 299 101 20	role=button label=Source value=All sources actionable=True
 328 347 42 44	role=button label=Apply actionable=True
 148 482 105 20	role=staticText label=Couldn’t load heading=True
-87 511 228 18	role=staticText label=Server error. We're looking into it.
+61 511 281 18	role=staticText label=That didn't work just now. Try again later.
 48 541 306 48	id=async.list.error.retry role=button label=Try again actionable=True
 172 74 58 20	role=staticText label=History heading=True
 16 62 44 44	id=BackButton role=button label=Back actionable=True
@@ -21,7 +21,7 @@
 269 299 84 20	text=All sources lines=1
 328 360 42 18	text=Apply lines=1
 148 482 105 20	text=Couldn’t load lines=1
-87 511 228 18	text=Server error. We're looking into it. lines=1
+61 511 281 18	text=That didn't work just now. Try again later. lines=1
 177 555 74 20	text=Try again lines=1
 172 74 58 20	text=History lines=1
 # germanLargestFont
@@ -34,8 +34,8 @@
 32 387 175 32	role=button label=Quelle value=Alle Quellen actionable=True
 238 436 132 44	role=button label=Anwenden actionable=True
 79 571 245 35	role=staticText label=Konnte nicht laden heading=True
-48 613 306 68	role=staticText label=Server-Fehler. Wir prüfen das.
-48 694 306 48	id=async.list.error.retry role=button label=Erneut versuchen actionable=True
+48 613 306 104	role=staticText label=Das hat gerade nicht geklappt. Versuch es später noch einmal.
+48 730 306 48	id=async.list.error.retry role=button label=Erneut versuchen actionable=True
 172 74 58 20	role=staticText label=Verlauf heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 16 136 370 30	text=Filter lines=1
@@ -47,8 +47,8 @@
 32 387 147 32	text=Alle Quellen lines=1
 238 442 132 32	text=Anwenden lines=1
 79 571 245 35	text=Konnte nicht laden lines=1
-48 613 306 68	text=Server-Fehler. Wir prüfen das. lines=2
-105 700 231 35	text=Erneut versuchen lines=1
+48 613 306 104	text=Das hat gerade nicht geklappt. Versuch es später noch einmal. lines=3
+105 736 231 35	text=Erneut versuchen lines=1
 172 74 58 20	text=Verlauf lines=1
 # germanLight
 16 136 370 15	role=staticText label=Filter heading=True
@@ -60,8 +60,8 @@
 262 299 108 20	role=button label=Quelle value=Alle Quellen actionable=True
 293 347 77 44	role=button label=Anwenden actionable=True
 127 482 147 20	role=staticText label=Konnte nicht laden heading=True
-98 511 205 18	role=staticText label=Server-Fehler. Wir prüfen das.
-48 541 306 48	id=async.list.error.retry role=button label=Erneut versuchen actionable=True
+48 511 306 38	role=staticText label=Das hat gerade nicht geklappt. Versuch es später noch einmal.
+48 561 306 48	id=async.list.error.retry role=button label=Erneut versuchen actionable=True
 172 74 58 20	role=staticText label=Verlauf heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 16 136 370 15	text=Filter lines=1
@@ -73,8 +73,8 @@
 262 299 91 20	text=Alle Quellen lines=1
 293 360 77 18	text=Anwenden lines=1
 127 482 147 20	text=Konnte nicht laden lines=1
-98 511 205 18	text=Server-Fehler. Wir prüfen das. lines=1
-144 555 140 20	text=Erneut versuchen lines=1
+48 511 306 38	text=Das hat gerade nicht geklappt. Versuch es später noch einmal. lines=2
+144 575 140 20	text=Erneut versuchen lines=1
 172 74 58 20	text=Verlauf lines=1
 # koreanLight
 16 136 370 19	role=staticText label=필터 heading=True
@@ -86,7 +86,7 @@
 287 300 83 25	role=button label=출처 value=모든 출처 actionable=True
 342 351 28 44	role=button label=적용 actionable=True
 152 486 98 25	role=staticText label=불러오지 못함 heading=True
-73 519 257 22	role=staticText label=서버 오류가 발생했어요. 확인하고 있어요.
+48 519 305 22	role=staticText label=지금은 되지 않았어요. 나중에 다시 시도해 주세요.
 48 553 306 48	id=async.list.error.retry role=button label=다시 시도 actionable=True
 185 71 32 25	role=staticText label=기록 heading=True
 16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
@@ -99,6 +99,6 @@
 287 300 67 25	text=모든 출처 lines=1
 342 362 28 22	text=적용 lines=1
 152 486 98 25	text=불러오지 못함 lines=1
-73 519 257 22	text=서버 오류가 발생했어요. 확인하고 있어요. lines=1
+48 519 305 22	text=지금은 되지 않았어요. 나중에 다시 시도해 주세요. lines=1
 181 564 67 25	text=다시 시도 lines=1
 185 71 32 25	text=기록 lines=1

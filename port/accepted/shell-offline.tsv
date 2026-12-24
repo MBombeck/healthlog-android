@@ -24,7 +24,7 @@
 163 795 77 53	id=plus.circle role=button label=Add measurement actionable=True
 231 795 77 53	id=sparkles role=button label=Insights actionable=True
 300 795 77 53	id=ellipsis role=button label=More actionable=True selected=True
-12 70 378 20	role=other label=Offline. Showing cached values.
+12 70 378 20	role=other label=Offline. You see the values loaded last.
 16 74 81 41	text=More
 16 74 81 41	text=More lines=1
 16 142 370 15	text=Health & care lines=1
@@ -59,7 +59,7 @@
 70 1026 174 14	text=Workouts from Health Connect lines=1
 70 1066 105 18	text=Measurements lines=1
 70 1086 151 14	text=Every reading, newest first lines=1
-124 73 184 14	text=Offline: showing cached values lines=1
+140 73 153 14	text=Offline: values loaded last lines=1
 # germanLargestFont
 16 74 99 49	role=staticText label=Mehr heading=True
 258 131 64 64	id=more.toolbar.share role=button label=Mit dem Arzt teilen actionable=True
@@ -86,7 +86,7 @@
 163 795 77 53	id=plus.circle role=button label=Messwert erfassen actionable=True
 231 795 77 53	id=sparkles role=button label=Insights actionable=True
 300 795 77 53	id=ellipsis role=button label=Mehr actionable=True selected=True
-12 70 378 61	role=other label=Offline. Es werden zwischengespeicherte Werte angezeigt.
+12 70 378 61	role=other label=Offline. Du siehst die zuletzt geladenen Werte.
 16 74 99 49	text=Mehr
 16 74 99 49	text=Mehr lines=1
 16 219 370 30	text=Gesundheit & Vorsorge lines=1
@@ -121,7 +121,7 @@
 32 2321 301 61	text=Trainings aus Health Connect lines=2
 32 2449 140 32	text=Messungen lines=1
 32 2483 301 61	text=Alle Messwerte, neueste zuerst lines=2
-58 70 332 61	text=Offline: zwischengespeicherte Werte lines=2
+58 70 332 61	text=Offline: zuletzt geladene Werte lines=2
 # germanLight
 16 74 81 41	role=staticText label=Mehr heading=True
 298 74 44 44	id=more.toolbar.share role=button label=Mit dem Arzt teilen actionable=True
@@ -148,7 +148,7 @@
 163 795 77 53	id=plus.circle role=button label=Messwert erfassen actionable=True
 231 795 77 53	id=sparkles role=button label=Insights actionable=True
 300 795 77 53	id=ellipsis role=button label=Mehr actionable=True selected=True
-12 70 378 20	role=other label=Offline. Es werden zwischengespeicherte Werte angezeigt.
+12 70 378 20	role=other label=Offline. Du siehst die zuletzt geladenen Werte.
 16 74 81 41	text=Mehr
 16 74 81 41	text=Mehr lines=1
 16 142 370 15	text=Gesundheit & Vorsorge lines=1
@@ -183,7 +183,7 @@
 70 1032 167 14	text=Trainings aus Health Connect lines=1
 70 1072 82 18	text=Messungen lines=1
 70 1092 176 14	text=Alle Messwerte, neueste zuerst lines=1
-107 73 219 14	text=Offline: zwischengespeicherte Werte lines=1
+124 73 184 14	text=Offline: zuletzt geladene Werte lines=1
 # koreanLight
 16 74 102 50	role=staticText label=더 보기 heading=True
 298 74 44 44	id=more.toolbar.share role=button label=의사와 공유 actionable=True
@@ -210,7 +210,7 @@
 163 795 77 53	id=plus.circle role=button label=측정값 추가 actionable=True
 231 795 77 53	id=sparkles role=button label=인사이트 actionable=True
 300 795 77 53	id=ellipsis role=button label=더 보기 actionable=True selected=True
-12 70 378 20	role=other label=오프라인이에요. 저장된 값을 표시하고 있어요.
+12 70 378 20	role=other label=오프라인이에요. 마지막으로 불러온 값을 보여드려요.
 16 74 102 50	text=더 보기
 16 74 102 50	text=더 보기 lines=1
 16 148 370 19	text=건강 및 관리 lines=1
@@ -245,4 +245,4 @@
 70 1038 125 18	text=Health Connect의 운동 lines=1
 70 1074 28 22	text=측정 lines=1
 70 1098 100 18	text=모든 측정값, 최신순 lines=1
-146 71 141 18	text=오프라인: 저장된 값 표시 중 lines=1
+136 71 160 18	text=오프라인: 마지막으로 불러온 값 lines=1

@@ -74,7 +74,7 @@ class HLPartsTest(private val variant: CaptureVariant) : ScreenCapture(variant) 
             pull("row", 0.8f)
             pull("row", -0.8f)
         }) {
-            HLPage { HlSwipeActions(leading, trailing) { HLRow("Ramipril 5 mg", Modifier.testTag("row")) } }
+            HLPage { HlSwipeActions(leading, trailing) { row -> HLRow("Ramipril 5 mg", row.testTag("row")) } }
         }
         assertEquals(listOf("leading", "trailing"), done)
     }
@@ -82,7 +82,7 @@ class HLPartsTest(private val variant: CaptureVariant) : ScreenCapture(variant) 
     @Test
     fun `a side without an action does not move`() {
         capture("harness-swipe-one-side", before = { pull("row", 0.8f) }) {
-            HLPage { HlSwipeActions(leading = null, trailing = trailing) { HLRow("Ramipril 5 mg", Modifier.testTag("row")) } }
+            HLPage { HlSwipeActions(leading = null, trailing = trailing) { row -> HLRow("Ramipril 5 mg", row.testTag("row")) } }
         }
         assertEquals(emptyList<String>(), done)
     }
@@ -122,6 +122,8 @@ class HLPartsTest(private val variant: CaptureVariant) : ScreenCapture(variant) 
     @Test
     fun `every way to end an access asks the same question once`() {
         capture("harness-access", before = {
+            val spoken = onNodeWithText("Claude").fetchSemanticsNode().config[SemanticsActions.CustomActions].map { it.label }
+            assertEquals("the pulls are actions of the text that is read", 2, spoken.size)
             onNodeWithTag("end").performClick()
             onNodeWithText("Zugriff beenden?").assertIsDisplayed()
             onNodeWithTag(HLConfirmDestructive.cancelIdentifier).performClick()
@@ -131,7 +133,7 @@ class HLPartsTest(private val variant: CaptureVariant) : ScreenCapture(variant) 
             onNodeWithTag(HLConfirmDestructive.confirmIdentifier).performClick()
             waitForIdle()
         }) {
-            HLPage { HLCard(layout = HLCardLayout.rows) { HLAccessRow("Claude", "end", HLDeleteAction.confirmed("Zugriff beenden?") { done += "ended" }, Modifier.testTag("row")) } }
+            HLPage { HLCard(layout = HLCardLayout.rows) { HLAccessRow("Claude", "end", HLDeleteAction.confirmed("Zugriff beenden?") { done += "ended" }, Modifier.testTag("row"), edit = HLRowEdit("Umbenennen") {}) } }
         }
         assertEquals(listOf("ended"), done)
     }
@@ -252,10 +254,13 @@ class HLPartsTest(private val variant: CaptureVariant) : ScreenCapture(variant) 
         val screen = capture("harness-grid") {
             Column(Modifier.width(370.dp)) {
                 HLAdaptiveGrid(HLTileRole.ring) { for (height in listOf(50, 70, 30)) Box(Modifier.testTag("t$height").height(height.dp)) }
+                LazyVGrid(76.dp, Modifier.testTag("adaptive")) { repeat(2) { Box(Modifier.testTag("a$it").height(20.dp)) } }
                 HLAdaptiveGrid(100.dp, 2, Modifier.testTag("capped"), maximumTileWidth = 120.dp) { repeat(2) { Box(Modifier.testTag("c$it").size(10.dp)) } }
             }
         }
         assertEquals("the last row stands under the tallest", 70 + 16.0, screen.frame("t30").y - screen.frame("t50").y, 0.5)
+        assertEquals("a short row of adaptive columns stays at the leading edge", screen.frame("adaptive").x, screen.frame("a0").x, 0.1)
+        assertEquals("in the width of its column", (370 - 3 * 8) / 4.0, screen.frame("a0").width, 1.0)
         val left = screen.frame("c0").x - screen.frame("capped").x
         val right = screen.frame("capped").x + screen.frame("capped").width - screen.frame("c1").x - 120
         assertEquals(left, right, 1.0)

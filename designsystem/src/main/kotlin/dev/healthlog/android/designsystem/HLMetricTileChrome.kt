@@ -31,12 +31,10 @@ fun HLTileHeaderGlyph(systemName: String, modifier: Modifier = Modifier) = Image
     Font.hlIcon(minOf(scaledMetric(HLTileHeaderGlyph.baseSize, relativeTo = Font.TextStyle.caption), HLTileHeaderGlyph.largestSize)), HLText.secondary,
 )
 
-/** The metric title beside the glyph: one line, a little smaller if need be. At the accessibility sizes it wraps instead of being cut. */
+/** The metric title beside the glyph: one line, a little smaller if need be. At the accessibility sizes it wraps instead of being cut, and a word as long as the tile shrinks. */
 @Composable
-fun HLTileTitleLabel(title: String, modifier: Modifier = Modifier) {
-    val wraps = LocalDynamicTypeSize.current.isAccessibilitySize
-    Text(title, HLTextRole.tileLabel, modifier, lineLimit = if (wraps) null else 1, minimumScaleFactor = if (wraps) 1f else 0.8f)
-}
+fun HLTileTitleLabel(title: String, modifier: Modifier = Modifier) =
+    Text(title, HLTextRole.tileLabel, modifier, lineLimit = if (LocalDynamicTypeSize.current.isAccessibilitySize) HLStatTile.labelLineLimitAtTheLargest else 1, minimumScaleFactor = 0.8f)
 
 /**
  * The tile's chart row. [chart] is the small chart of the metric

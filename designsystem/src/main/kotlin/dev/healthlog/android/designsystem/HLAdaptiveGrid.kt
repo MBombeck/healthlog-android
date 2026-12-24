@@ -156,7 +156,7 @@ fun HLAdaptiveGrid(
     spacing: Dp = HLLayout.tileGap,
     avoidsLoneTile: Boolean = false,
     content: @Composable () -> Unit,
-) = Layout(content, modifier, AdaptiveGridPolicy(minimumTileWidth, maximumColumns, evenColumns, maximumTileWidth, spacing, avoidsLoneTile))
+) = Layout(content, modifier, AdaptiveGridPolicy(minimumTileWidth, maximumColumns, evenColumns, maximumTileWidth, spacing, avoidsLoneTile, keepsColumns = false))
 
 /** The grid of a role: its minimum, its most columns (fewer at the accessibility sizes) and its cap, the last row closed where one column fewer closes it. */
 @Composable
@@ -173,6 +173,15 @@ fun HLAdaptiveGrid(
     evenColumns, role.maximumTileWidth, spacing, avoidsLoneTile = true, content,
 )
 
+/**
+ * `LazyVGrid(columns: [GridItem(.adaptive(minimum:))])`: as many columns as fit,
+ * all equally wide. A short row stands at the leading edge in its columns, so
+ * the tiles of one group stand under those of the group above. Not lazy.
+ */
+@Composable
+fun LazyVGrid(minimum: Dp, modifier: Modifier = Modifier, spacing: Dp = HLSpace.sm, content: @Composable () -> Unit) =
+    Layout(content, modifier, AdaptiveGridPolicy(minimum, Int.MAX_VALUE, evenColumns = false, maximumTileWidth = null, spacing, avoidsLoneTile = false, keepsColumns = true))
+
 private data class AdaptiveGridPolicy(
     private val minimumTileWidth: Dp,
     private val maximumColumns: Int,
@@ -180,9 +189,11 @@ private data class AdaptiveGridPolicy(
     private val maximumTileWidth: Dp?,
     private val spacing: Dp,
     private val avoidsLoneTile: Boolean,
+    /** A short row keeps the columns of a full one. */
+    private val keepsColumns: Boolean,
 ) : MeasurePolicy {
     private fun Density.columns(width: Int, itemCount: Int): Int = HLAdaptiveGrid.columns(
-        width.toDp(), itemCount, minimumTileWidth, maximumColumns, spacing, evenColumns, sharesRow = maximumTileWidth == null, avoidsLoneTile = avoidsLoneTile,
+        width.toDp(), itemCount, minimumTileWidth, maximumColumns, spacing, evenColumns, sharesRow = maximumTileWidth == null && !keepsColumns, avoidsLoneTile = avoidsLoneTile,
     )
 
     private fun Density.tile(width: Int, columns: Int): Int = floor(HLAdaptiveGrid.tileWidth(width.toDp(), columns, spacing, maximumTileWidth).toPx() + 0.01f).toInt()
@@ -193,8 +204,8 @@ private data class AdaptiveGridPolicy(
         val gap = spacing.roundToPx()
         val tile = tile(width, columns)
         // A capped row stands centred, a short single row at the width of the tiles it holds.
-        val used = min(columns, max(1, measurables.size))
-        val start = max(0, (width - tile * used - gap * (used - 1)) / 2)
+        val used = if (keepsColumns) columns else min(columns, max(1, measurables.size))
+        val start = if (keepsColumns) 0 else max(0, (width - tile * used - gap * (used - 1)) / 2)
         val rows = measurables.chunked(columns).map { row ->
             // One column: the tile's own height; a row: the tallest one's.
             val height = if (columns > 1) row.maxOf { it.minIntrinsicHeight(tile) } else 0
@@ -211,7 +222,7 @@ private data class AdaptiveGridPolicy(
     }
 
     /** Without a width the grid asks for the maximum columns of minimum tiles. */
-    private val idealWidth: Dp get() = minimumTileWidth * max(1, maximumColumns) + spacing * (max(1, maximumColumns) - 1)
+    private val idealWidth: Dp get() = if (keepsColumns) minimumTileWidth else minimumTileWidth * max(1, maximumColumns) + spacing * (max(1, maximumColumns) - 1)
 
     override fun IntrinsicMeasureScope.maxIntrinsicWidth(measurables: List<IntrinsicMeasurable>, height: Int): Int = idealWidth.roundToPx()
     override fun IntrinsicMeasureScope.minIntrinsicWidth(measurables: List<IntrinsicMeasurable>, height: Int): Int = minimumTileWidth.roundToPx()

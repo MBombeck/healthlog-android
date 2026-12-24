@@ -26,7 +26,6 @@ import androidx.compose.ui.unit.dp
 import dev.healthlog.android.designsystem.Button
 import dev.healthlog.android.designsystem.Font
 import dev.healthlog.android.designsystem.HLAccent
-import dev.healthlog.android.designsystem.HLAdaptiveGrid
 import dev.healthlog.android.designsystem.HLCard
 import dev.healthlog.android.designsystem.HLColor
 import dev.healthlog.android.designsystem.HLFormPicker
@@ -39,6 +38,7 @@ import dev.healthlog.android.designsystem.HLSpace
 import dev.healthlog.android.designsystem.HLText
 import dev.healthlog.android.designsystem.HlFocusOnSettle
 import dev.healthlog.android.designsystem.Image
+import dev.healthlog.android.designsystem.LazyVGrid
 import dev.healthlog.android.designsystem.Text
 import dev.healthlog.android.designsystem.TextField
 import dev.healthlog.android.designsystem.hlFieldPlate
@@ -139,7 +139,7 @@ private fun MoodTagEditSheetState.LabelCard() {
 
 @Composable
 private fun MoodTagEditSheetState.IconCard() = HLCard(localizedString("mood.tags.edit.icon.title")) {
-    HLAdaptiveGrid(minimumTileWidth = 52.dp, maximumColumns = Int.MAX_VALUE, spacing = HLSpace.sm) {
+    LazyVGrid(minimum = 52.dp, spacing = HLSpace.sm) {
         for (icon in MoodTagCatalog.customIconAllowList) {
             key(icon) {
                 val isSelected = selectedIcon == icon
@@ -162,6 +162,6 @@ private fun MoodTagEditSheetState.IconCard() = HLCard(localizedString("mood.tags
 
 // inlined: HLRowTitle: HLFormPicker
 // inlined: seed, seeded, isLabelValid, confirmAction, iconTile, labelFocused: the state is made from the tag
-// inlined: HLSpace.sm 1 of 2: HLAdaptiveGrid sets both gaps with one number
+// inlined: HLSpace.sm 1 of 2: LazyVGrid sets both gaps with one number
 // inlined: HLSpace.md 1 of 2, HLRadius.sm 0 of 1: hlFieldPlate
 // inlined: HLRadius.md 0 of 1: selectableTile in MoodTagPicker.kt

@@ -17,8 +17,8 @@
 32 390 187 14	role=staticText label=Password (at least 12 characters)
 44 420 314 20	role=secureTextField label=Password (at least 12 characters) actionable=True
 32 464 338 69	role=staticText label=This server has no account yet. The first account becomes its admin, so it needs the setup token: the server prints it to its log at every start, or it is the SETUP_TOKEN set in its environment.
-32 542 67 14	role=staticText label=Setup token
-44 576 314 20	id=onboarding.registration.setupToken role=secureTextField label=Setup token actionable=True
+32 542 64 14	role=staticText label=Setup code
+44 576 314 20	id=onboarding.registration.setupToken role=secureTextField label=Setup code actionable=True
 20 640 236 18	role=staticText label=Please enter a valid email address.
 16 674 370 56	id=onboarding.registrationSubmit role=button label=Create account actionable=True
 149 90 104 20	role=staticText label=New account heading=True
@@ -41,9 +41,9 @@
 32 390 187 14	text=Password (at least 12 characters) lines=1
 44 420 314 20	lines=1
 32 464 338 69	text=This server has no account yet. The first account becomes its admin, so it needs the setup token: the server prints it to its log at every start, or it is the SETUP_TOKEN set in its environment. lines=4
-32 542 67 14	text=Setup token lines=1
+32 542 64 14	text=Setup code lines=1
 44 576 314 20	lines=1
-44 576 314 20	text=Setup token lines=1
+44 576 314 20	text=Setup code lines=1
 20 640 236 18	text=Please enter a valid email address. lines=1
 131 691 141 24	text=Create account lines=1
 149 90 104 20	text=New account lines=1

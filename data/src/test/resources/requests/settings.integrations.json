@@ -1,0 +1,643 @@
+{
+  "exchanges" : [
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/integrations/overview",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "items" : [
+            {
+              "group" : "source",
+              "key" : "withings",
+              "lastAt" : "2026-12-23T07:00:00.000Z",
+              "offered" : true,
+              "setUp" : true,
+              "status" : "active"
+            },
+            {
+              "group" : "nobody"
+            },
+            {
+              "group" : "later",
+              "key" : "later",
+              "setUp" : false
+            }
+          ]
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/withings/status",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "connected" : true,
+          "health" : {
+            "action" : "resume",
+            "reason" : "sync_stalled",
+            "state" : "degraded"
+          },
+          "lastSyncedAt" : "2026-12-23T07:00:00.000Z"
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "kind" : "measure"
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/withings/sync",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/integrations/withings/resume",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "resumed" : true
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "DELETE",
+      "path" : "/api/withings/disconnect",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/whoop/status",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "configured" : true,
+          "connected" : true,
+          "scope" : "read:sleep",
+          "tokenExpired" : true
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "clientId" : "id",
+        "clientSecret" : "secret"
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "PUT",
+      "path" : "/api/whoop/credentials",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "fullSync" : false
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/whoop/sync",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/integrations/whoop/test",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "latencyMs" : 12,
+          "ok" : true
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/integrations/whoop/resume",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "resumed" : true
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/whoop/disconnect",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "DELETE",
+      "path" : "/api/whoop/credentials",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/oura/status",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "connected" : true,
+          "lastSuccessAt" : "2026-12-23T07:00:00.000Z"
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/oura/credentials",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "hasCredentials" : true
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "clientId" : "id",
+        "clientSecret" : "secret"
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "PUT",
+      "path" : "/api/oura/credentials",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/oura/sync",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "failed" : false,
+          "imported" : 3,
+          "outcome" : "success"
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/oura/test",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "latencyMs" : 12,
+          "ok" : true
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/oura/disconnect",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "DELETE",
+      "path" : "/api/oura/credentials",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "allowPrivateHost" : true,
+        "token" : "t",
+        "url" : "https://glucose.example.org"
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/nightscout/connect",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/nightscout/status",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "connected" : true,
+          "lastSuccessAt" : "2026-12-23T07:00:00.000Z"
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/nightscout/sync",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "failed" : false,
+          "imported" : 3,
+          "outcome" : "success"
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/nightscout/test",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "latencyMs" : 12,
+          "ok" : true
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/nightscout/disconnect",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+
+        },
+        "error" : null
+      },
+      "status" : 200
+    }
+  ],
+  "flow" : "settings.integrations",
+  "moment" : "2026-12-24T01:59:20Z",
+  "said" : [
+    "withings|true|active|2026-12-23T07:00:00Z|true",
+    "later|false|-|-|false",
+    "true|2026-12-23T07:00:00Z|degraded sync_stalled",
+    "true",
+    "12",
+    "2026-12-23T07:00:00Z|true",
+    "3|true",
+    "true|success|true"
+  ]
+}

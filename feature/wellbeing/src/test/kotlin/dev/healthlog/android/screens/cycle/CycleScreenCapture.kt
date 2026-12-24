@@ -1,5 +1,6 @@
 package dev.healthlog.android.screens.cycle
 
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.ComposeContentTestRule
@@ -45,6 +46,13 @@ class CycleScreenCapture(variant: CaptureVariant) : WellbeingCapture(variant) {
 
     @Test
     fun charts() = page("16-cycle-charts") { onNodeWithTag("cycle.upcoming").performScrollTo() }
+
+    /** One bar in the middle, and no hour under it. */
+    @Test
+    fun oneCycle() = page("16-cycle-one", WellbeingWorld().apply { knownCycles = 2 }) {
+        scrollTo("cycle.history.title")
+        onAllNodes(hasText(":00", substring = true)).assertCountEquals(0)
+    }
 
     @Test
     fun calendar() = page("16-cycle-calendar") { scrollTo("cycle.calendar.title") }

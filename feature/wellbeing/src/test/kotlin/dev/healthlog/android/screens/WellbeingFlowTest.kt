@@ -6,6 +6,10 @@ import android.content.pm.ActivityInfo
 import androidx.activity.ComponentActivity
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.UriHandler
 import androidx.compose.ui.test.hasContentDescription
@@ -18,10 +22,12 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.test.core.app.ApplicationProvider
 import dev.healthlog.android.designsystem.HLEnvironment
+import dev.healthlog.android.designsystem.HLSheetBar
 import dev.healthlog.android.designsystem.Sheet
 import dev.healthlog.android.models.mentalhealth.MentalHealthInstrument
 import dev.healthlog.android.screens.cycle.CycleCalendarGrid
 import dev.healthlog.android.screens.mentalhealth.answer
+import dev.healthlog.android.screens.mood.EditMoodSheet
 import dev.healthlog.android.screens.mood.MoodScreen
 import dev.healthlog.android.stores.MentalHealthStore
 import dev.healthlog.android.stores.WellbeingRoute
@@ -81,6 +87,27 @@ class WellbeingFlowTest : WellbeingTest() {
         assertEquals("PUT /api/mood-entries/mood-new", "${added.method} ${added.path}")
         assertTrue(added.body, """"tagKeys":["happy"]""" in added.body)
         assertFalse(added.body, "ratedFactors" in added.body)
+    }
+
+    /** The scenario of HealthLogTests/Screens/EditMoodSheetRoundTripTests.swift: what nobody touched goes back as it came. */
+    @Test
+    fun `an entry saved without a change keeps its tags, its scores and its note`() {
+        val store = world.container.moodStore
+        val tags = world.container.moodTagCatalogStore
+        var isOpen by mutableStateOf(true)
+        show {
+            LaunchedEffect(Unit) { store.load() }
+            Sheet(store.entries.firstOrNull { it.id == "mood-1" }?.takeIf { isOpen }, onDismiss = {}) { EditMoodSheet(it, store, tags) { isOpen = false } }
+        }
+        compose.waitForTag(HLSheetBar.confirmIdentifier)
+        compose.waitFor { tags.didLoad }
+        compose.onNodeWithTag(HLSheetBar.confirmIdentifier).performClick()
+        compose.waitFor { !isOpen }
+        val saved = writes().single()
+        assertEquals("PUT /api/mood-entries/mood-1", "${saved.method} ${saved.path}")
+        for (part in listOf(""""tagKeys":["slept_well"]""", """"ratedFactors":[{"key":"factor_stress","rating":2}]""", """"note":"Früh raus, lange am Wasser gesessen"""")) {
+            assertTrue(saved.body, part in saved.body)
+        }
     }
 
     @Test

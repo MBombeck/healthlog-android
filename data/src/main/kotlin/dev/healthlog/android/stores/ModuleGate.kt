@@ -100,6 +100,8 @@ class ModuleGate(
     override fun clearOnLogout() {
         modules = null
         moduleAccess = null
+        // It came with the same answer.
+        aiCapabilityGate?.clearOnLogout()
         serverFeatures = null
         reportsAICapabilities = false
         featureMirror.store(null)

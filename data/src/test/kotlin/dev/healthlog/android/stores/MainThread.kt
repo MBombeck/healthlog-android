@@ -1,14 +1,16 @@
 package dev.healthlog.android.stores
 
 import dev.healthlog.android.util.Task
+import java.util.Collections
 import java.util.concurrent.Executors
 import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.asCoroutineDispatcher
 import kotlinx.coroutines.awaitCancellation
-import kotlinx.coroutines.cancelAndJoin
+import kotlinx.coroutines.joinAll
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.setMain
@@ -20,10 +22,15 @@ import org.junit.rules.ExternalResource
 @OptIn(ExperimentalCoroutinesApi::class)
 fun letGoOfMain() {
     // One that has ended no longer names its parent.
-    val running = checkNotNull(Task { awaitCancellation() }.parent)
-    runBlocking { withTimeoutOrNull(5.seconds) { for (job in running.children.toList()) job.cancelAndJoin() } }
+    val running = checkNotNull(Task { awaitCancellation() }.parent).children.toList() - lost
+    running.forEach { it.cancel() }
+    runBlocking { withTimeoutOrNull(1.seconds) { running.joinAll() } }
+    lost += running.filterNot { it.isCompleted }
     Dispatchers.resetMain()
 }
+
+/** Jobs whose thread is gone. They never end, and no later test waits for them again. */
+private val lost: MutableSet<Job> = Collections.synchronizedSet(mutableSetOf())
 
 /** A main thread for the stores of one test. */
 @OptIn(ExperimentalCoroutinesApi::class)

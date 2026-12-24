@@ -264,6 +264,10 @@ func signInFlows() async {
 }
 
 UserDefaults.standard.set("en", forKey: "hl.settings.language")
+if ProcessInfo.processInfo.arguments.contains("--world") {
+    try FixtureWorld.write(to: ProcessInfo.processInfo.arguments[1])
+    exit(0)
+}
 if ProcessInfo.processInfo.arguments.contains("-uitest-auth-journey") { await signInFlows() } else {
     await medicationFlows()
     await bloodPressureFlow()

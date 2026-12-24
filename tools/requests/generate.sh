@@ -2,7 +2,10 @@
 # Writes data/src/test/resources/requests/*.json: what the iOS code asks the
 # server in each flow, in the world of its own UI tests.
 #
-#   tools/requests/generate.sh <iOS checkout at the commit in port/ios-ref>
+#   tools/requests/generate.sh <iOS checkout at the commit in port/ios-ref> [world]
+#
+# With "world" it only writes testing/hermetic/*.json, the answers behind the
+# captures. HL_MOMENT=2026-12-24T08:41:00Z dates them.
 #
 # Needs a Mac with Swift 6, no simulator and about a gigabyte. The checkout is
 # only read. HEAVY may name a command the build runs under.
@@ -16,8 +19,8 @@ cp -R "$here/Package.swift" "$here/Sources" "$build/"
 ios="$(cd "$1" && pwd)"
 ln -s "$ios" "$build/ios"
 for file in "$1"/HealthLog/App/Hermetic*.swift; do
-    sed 's/^\( *\)import Foundation$/\1import Foundation\
-\1@testable import HealthLogCore/' "$file" > "$build/Sources/requests/$(basename "$file")"
+    sed -e 's/^\( *\)import Foundation$/\1import Foundation\
+\1@testable import HealthLogCore/' -e 's/\([^.A-Za-z]\)Date()/\1Date.now/g' "$file" > "$build/Sources/requests/$(basename "$file")"
 done
 # Rows of Apple Health, which have no counterpart here.
 awk '/func seedSkippedRows/ { print $0 "}"; skip = 1; next } skip && /^        }$/ { skip = 0; next } !skip' \
@@ -43,6 +46,13 @@ mkdir -p "$values"
 # Fixed, so a default of the machine does not reach a request.
 export TZ=Europe/Berlin LC_ALL=en_US.UTF-8
 run=".build/debug/requests"
+# The world the captures stand in: the boot of the iOS screenshot sweep.
+world="$here/../../testing/hermetic"
+mkdir -p "$world"
+python3 "$here/questions.py" "$ios" > questions
+"$run" "$world/sweep.json" --world -uitest-hermetic -uitest-phase8 insightsAccessibility -uitest-marketing -uitest-sweep < questions
+python3 "$here/../../port/portmap.py" --ios "$ios" stamp "$world"/*.json
+[ "${2:-}" = world ] && exit
 "$run" "$values" -uitest-hermetic -uitest-marketing -uitest-sweep -uitest-area-meds -uitest-bp-tod
 "$run" "$values" -uitest-auth-journey -uitest-weblogin
 "$run" "$values" -uitest-auth-journey -uitest-mfa-challenge

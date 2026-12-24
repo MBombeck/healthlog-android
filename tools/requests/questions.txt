@@ -1,0 +1,16 @@
+# Reads whose answer depends on their query. Add the lines a new page asks,
+# then run generate.sh; HermeticWorld writes what it could not answer into
+# unanswered.txt beside a capture.
+/api/analytics?slice=summaries
+/api/insights/blood-pressure-status?locale=en
+/api/measurements?limit=400&type=BLOOD_PRESSURE_SYS
+/api/measurements?limit=400&type=BLOOD_PRESSURE_DIA
+/api/measurements/series?kind=bloodPressure&days=1
+/api/measurements/series?kind=bloodPressure&days=7
+/api/measurements/series?kind=bloodPressure&days=30
+/api/measurements/series?kind=bloodPressure&days=90
+/api/measurements/series?kind=bloodPressure&days=180
+/api/measurements/series?kind=bloodPressure&days=365
+/api/analytics/range?type=BLOOD_PRESSURE_SYS&range=30d
+/api/medications/intake?scope=today
+/api/medications/intake?scope=compliance&days=182

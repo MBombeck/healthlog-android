@@ -9,7 +9,7 @@ The Kotlin below is not typed into this page. It is cut out of `testing/src/test
 1. **One Swift file becomes one Kotlin file** with the same name in the matching folder. `MedicationsStore+CRUD.swift` becomes `MedicationsStore+CRUD.kt`. Types, functions, properties and enum cases keep their names, spelling and order, enum cases also keep their lower case.
 2. **Transfer, do not improve.** No renaming, no merging, no shortcut, no "while I am here". Later iOS changes are applied to this code by position. That works only while both sides look alike.
 3. **Read the Swift comments.** They hold the reasons. Carry over the ones that explain behaviour, short, in English.
-4. **Nothing disappears silently.** What a Kotlin file leaves out gets a line `// omitted: name: reason`. What is here under another name or in another place gets `// inlined: name: where`. The two are not the same: `omitted` takes the body of that name out of the comparison, `inlined` only excuses the name, and every fact in the body still has to be found. `port-drift` compares the declared names and the facts of the file, also the private ones: identifiers, texts, paths, curves with their numbers, sizes, the building blocks a view is made of, and feedback, sheets, menus and states by their number. It fails otherwise and prints the name to write.
+4. **Nothing disappears silently.** What a Kotlin file leaves out gets a line `// omitted: name: reason`. What is here under another name or in another place gets `// inlined: name: where`. The two are not the same: `omitted` takes the body of that name out of the comparison, `inlined` only excuses the name, and every fact in the body still has to be found. `port-drift` compares the declared names and the facts of the file, also the private ones: identifiers, texts, paths, curves with their numbers, sizes, the building blocks a view is made of, and feedback, sheets, menus and states by their number. So are measures and text styles with a name: a file that sets `HLSpace.sm` in three places and has it once here reads "HLSpace.sm 1 of 3". It fails otherwise and prints the name to write, and a line without a name or a reason fails as well.
 5. **Where Android has to differ,** write the reason next to the code and in the note column of `port/map.tsv`.
 6. **No Material components, no Apple fonts, no SF Symbols,** no library that contains them. `port/forbidden.py` checks it. Foundation draws everything.
 
@@ -878,11 +878,41 @@ What Swift Charts does on its own is measured, not guessed: `port/vectors/charts
 - **Values from Swift belong to a release.** Every script that writes them calls `portmap.py stamp`. When the reference moves, `check` names the values that were computed from the old source.
 - **Every store** gets `assertClearsEverything`.
 
+### Is it the same app?
+
+Five checks look at the captures of a run. The first needs somebody who has looked, the second the iPhone, the others only our own trees and the Swift source.
+
+| Check | Fails when | What is meant to be so |
+|---|---|---|
+| `accepted.py` | a text, a control or a place differs from the capture somebody has looked at | `accept` takes the new state over |
+| `treediff.py` | an element is missing, extra, in another order, has other words, another role or state, stands more than 2 dp off or breaks into other lines than on the iPhone | a line with its reason in `port/reference/accepted.tsv` |
+| `expected.py` | a text has another size, weight or colour, a button another height, a gap another width than the Swift source says outright | the same list, kind `font`, `color`, `height`, `gap` |
+| `probes.py` | a control does nothing when it is touched, has no words for TalkBack, or something composes in every frame of a motion | `port/probes.tsv`, kind `silent`, `nameless`, `restless`, `unseen` |
+| `shown.py` | an identifier of a ported view is in no accepted capture: a state nobody has looked at | take the capture, or `port/probes.tsv`, kind `unshown` |
+
+`flows.py` names the requests of a transferred repository that no recorded flow sends (kind `unasked`). `wiring.py` runs before the build: a callback with a default that no caller passes, and an `attach…` nobody calls, are controls and results that lead nowhere (`port/probes.tsv`, kind `unwired`).
+
+**The iPhone's side** are the trees in `port/reference`, taken from a capture run of its UI tests; its README describes the form and how a run is taken in. To be compared, a capture of ours has to show the same person at the same moment: `HermeticWorld` in `:testing` answers with the fixtures of the iOS UI tests, and `SweepCapture` in `:app` walks through them under the names of the iOS sweep. A page that is new here gets its line there, named as in `QASweepScreenshotsTest`. What the world cannot answer yet stands in `unanswered.txt` beside the capture; add the path to `tools/requests/questions.txt` and run `tools/requests/generate.sh <checkout> world`.
+
+**The whole app in one table** is in the summary of every CI run: `python3 port/appmap.py --ios <checkout>` prints it, `--german FILE` writes it in German.
+
+### What CI runs
+
+Minutes are limited, and each job counts as a full one. A branch tests the modules it touched and the ones that can feel it (`tools/ci/plan.py`), and draws its captures in German light and English dark only. Everything runs on main: all four variants, every control touched, lint, and at night the release build. **Before a branch is merged, run everything once:**
+
+```
+gh workflow run CI --ref <branch>
+```
+
+Accept the captures of that run, not of a quick one: only it holds the Korean and the large ones. The caches come from main, so a branch that is behind main compiles more than it has to.
+
+A row speaks as the control it is: inside a `Button` nothing merges its own words, the button reads them all. A card with buttons on it takes `containsChildren = true`, which is `.accessibilityElement(children: .contain)`.
+
 ## Before a file is done
 
 1. Every declaration of the Swift file is there or has an `omitted` or `inlined` line.
 2. The two tables at the top were checked against it.
 3. Its tests are transferred, and its rules have values from Swift.
 4. Every `accessibilityIdentifier` is a `testTag`.
-5. All four captures were looked at, next to iOS.
+5. All four captures were looked at, next to iOS, and no state is without one.
 6. `portmap.py done`, then `check`.

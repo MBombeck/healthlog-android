@@ -21,7 +21,8 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 FONT_FAMILIES = {"Inter", "Inter Variable", "Google Sans Flex", "HealthLog Text", "HealthLog Rounded"}
 ALLOWED = re.compile(r"//\s*allowed:\s*\S")
 
-MAIN = r"^(?!testing/).*/src/main/"
+# :core-sync is the code of the separate sync app as it is there, see its README.
+MAIN = r"^(?!testing/|core-sync/).*/src/main/"
 LOGIC = r"^(core|data|platform|feature/\w+)/src/main/"
 # (path pattern, code pattern, message). Matched line by line, comments and strings removed.
 CODE_RULES = [

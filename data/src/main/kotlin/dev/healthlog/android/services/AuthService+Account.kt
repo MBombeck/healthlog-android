@@ -1,7 +1,9 @@
 package dev.healthlog.android.services
 
+import dev.healthlog.android.models.AIProvider
 import dev.healthlog.android.models.AccountDeletionReceipt
 import dev.healthlog.android.models.EmptyPayload
+import dev.healthlog.android.services.ai.BYOProviderID
 import dev.healthlog.android.util.HLError
 import dev.healthlog.android.util.encodeJSON
 import dev.healthlog.android.util.tryOrNull
@@ -36,13 +38,17 @@ suspend fun AuthService.accountDeletionGraceDays(): Int? {
     return tryOrNull { api.send(req) }?.retention?.accountDeletionGraceDays?.takeIf { it >= 0 }
 }
 
+/** Every consent and every "no" to an AI. */
+private val aiConsentKeys: List<String> = AIProvider.entries.flatMap { listOf(AIConsentStore.keyPrefix + it.rawValue, AIConsentStore.declinedKeyPrefix + it.rawValue) } +
+    BYOProviderID.entries.map { AIConsentStore.byoKeyPrefix + it.rawValue } + listOf(AIConsentStore.serverManagedScope, AIConsentStore.serverManagedDeclinedKey)
+
 /** A key that would not go takes all others with it: nothing of a deleted account may stay. */
 internal fun wipeDeletedAccountKeychain(using: KeychainStoring) {
     val keys = listOf(
         KeychainKey.authToken, KeychainKey.refreshToken, KeychainKey.refreshTokenExpiresAt, KeychainKey.refreshTokenExpiryStalled,
         KeychainKey.accessTokenExpiresAt, KeychainKey.credentialHostFingerprint, KeychainKey.userID, KeychainKey.userDisplayName,
         KeychainKey.deviceID, KeychainKey.lastSessionUserID,
-    ) + AIConsentStore.allKeys
+    ) + aiConsentKeys
     val failed = keys.count { tryOrNull { using.remove(it) } == null }
     if (failed == 0) return
     HLLog.security.error("Account-deletion targeted Keychain wipe failed; attempting service-wide fail-closed wipe.")

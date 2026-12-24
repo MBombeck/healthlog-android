@@ -2,8 +2,9 @@ package dev.healthlog.android.screens.settings
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.semantics
 import dev.healthlog.android.designsystem.Font
@@ -19,6 +20,7 @@ import dev.healthlog.android.designsystem.HLTextRole
 import dev.healthlog.android.designsystem.HlBottomBar
 import dev.healthlog.android.designsystem.InteractiveDismissDisabled
 import dev.healthlog.android.designsystem.Label
+import dev.healthlog.android.designsystem.LocalSafeAreaInsets
 import dev.healthlog.android.designsystem.Text
 import dev.healthlog.android.designsystem.localizedString
 import dev.healthlog.android.util.AppLanguage
@@ -36,6 +38,7 @@ fun AIConsentSheet(recipients: List<String>, onAccept: () -> Unit, onDecline: ()
     val names = recipients.filter { it.isNotEmpty() }.ifEmpty { null }?.let { LocaleFormats.current.list(it, AppLanguage.current.formattingLocale) }
     InteractiveDismissDisabled()
     HLSheetScaffold(localizedString("Enable assistant insights"), onClose = onDecline) {
+        val top = LocalSafeAreaInsets.current.calculateTopPadding()
         HlBottomBar(
             bar = {
                 HLButtonPair(
@@ -44,27 +47,32 @@ fun AIConsentSheet(recipients: List<String>, onAccept: () -> Unit, onDecline: ()
                 )
             },
         ) { barHeight ->
-            HLPage {
-                Text(consentCopy(names), font = Font.hlBody, foregroundStyle = HLText.secondary)
-                HLCard {
-                    Column(verticalArrangement = Arrangement.spacedBy(HLSpace.md)) {
-                        HLIconTextRow("lock.shield", localizedString("Your name, email, and device ID are never sent."))
-                        HLIconTextRow("doc.viewfinder", localizedString("consent.documentProcessing.server"))
-                        HLIconTextRow(
-                            "building.2",
-                            if (names != null) {
-                                localizedString("consent.recipients.bullet", names)
-                            } else {
-                                localizedString("Your server receives this data and forwards it to its AI provider under that provider's privacy policy.")
-                            },
-                        )
-                        HLIconTextRow("arrow.uturn.backward", localizedString("You can disable transmission at any time in Settings → Assistant."))
-                    }
-                }
-                LegalDisclosure(names, Modifier.padding(bottom = barHeight))
+            CompositionLocalProvider(LocalSafeAreaInsets provides PaddingValues(top = top, bottom = barHeight)) {
+                Page(names)
             }
         }
     }
+}
+
+@Composable
+private fun Page(names: String?) = HLPage {
+    Text(consentCopy(names), font = Font.hlBody, foregroundStyle = HLText.secondary)
+    HLCard {
+        Column(verticalArrangement = Arrangement.spacedBy(HLSpace.md)) {
+            HLIconTextRow("lock.shield", localizedString("Your name, email, and device ID are never sent."))
+            HLIconTextRow("doc.viewfinder", localizedString("consent.documentProcessing.server"))
+            HLIconTextRow(
+                "building.2",
+                if (names != null) {
+                    localizedString("consent.recipients.bullet", names)
+                } else {
+                    localizedString("Your server receives this data and forwards it to its AI provider under that provider's privacy policy.")
+                },
+            )
+            HLIconTextRow("arrow.uturn.backward", localizedString("You can disable transmission at any time in Settings → Assistant."))
+        }
+    }
+    LegalDisclosure(names)
 }
 
 @Composable
@@ -79,7 +87,7 @@ private fun consentCopy(names: String?): String {
 }
 
 @Composable
-private fun LegalDisclosure(names: String?, modifier: Modifier) = HLCard(modifier = modifier.semantics(mergeDescendants = true) {}) {
+private fun LegalDisclosure(names: String?) = HLCard(modifier = Modifier.semantics(mergeDescendants = true) {}) {
     Column(verticalArrangement = Arrangement.spacedBy(HLSpace.sm)) {
         Label(
             localizedString("consent.legal.leavesDevice"), "iphone.and.arrow.forward", font = Font.hlFootnote.weight(Font.Weight.semibold), foregroundStyle = HLText.primary,

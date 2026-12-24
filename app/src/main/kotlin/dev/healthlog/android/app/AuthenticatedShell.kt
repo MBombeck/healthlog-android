@@ -27,6 +27,7 @@ import dev.healthlog.android.designsystem.HLSettingsActionRow
 import dev.healthlog.android.designsystem.HLSpace
 import dev.healthlog.android.designsystem.HLTextRole
 import dev.healthlog.android.designsystem.HLUndoToastSlot
+import dev.healthlog.android.designsystem.LocalDismiss
 import dev.healthlog.android.designsystem.LocalScrollsToTop
 import dev.healthlog.android.designsystem.NavigationStack
 import dev.healthlog.android.designsystem.OnChange
@@ -60,6 +61,7 @@ import dev.healthlog.android.screens.settings.MoreScreen
 import dev.healthlog.android.screens.settings.WebArea
 import dev.healthlog.android.screens.settings.WebAreaScreen
 import dev.healthlog.android.screens.settings.open
+import dev.healthlog.android.screens.settings.sub.ServerAccessHeadersScreen
 import dev.healthlog.android.services.ServerVersionInfo
 import dev.healthlog.android.services.isAtLeast
 import dev.healthlog.android.stores.AppContainer
@@ -67,6 +69,7 @@ import dev.healthlog.android.stores.AppRouter
 import dev.healthlog.android.stores.AppRouter.TabIdentifier
 import dev.healthlog.android.stores.MedicationDetailRoute
 import dev.healthlog.android.stores.MedicationsStore
+import dev.healthlog.android.stores.SettingsRoute
 import dev.healthlog.android.stores.UndoCoordinator
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.KnownServerVersion
@@ -161,6 +164,7 @@ fun AuthenticatedShell(container: AppContainer) {
         }
     }
     CapturePicker(shell, container)
+    AIConsentHost(container)
 }
 
 @Composable
@@ -232,7 +236,11 @@ private fun TabContent(tab: TabIdentifier, container: AppContainer) {
                 },
                 destination = { if (it is MetricKind) MetricPage(it, container) else MedicationsDestinations(it, container, router.insightsPath) },
             )
-        TabIdentifier.more -> NavigationStack(router.morePath, root = { MoreScreen(container) }, destination = { HlMoreDestinations(it, container) })
+        TabIdentifier.more -> NavigationStack(
+            router.morePath,
+            root = { MoreScreen(container) },
+            destination = { if (it == SettingsRoute.serverAccessHeaders) ServerAccessHeadersScreen(container, LocalDismiss.current) else HlMoreDestinations(it, container) },
+        )
     }
 }
 

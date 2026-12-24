@@ -24,6 +24,8 @@ class ForegroundCoordinator(private val container: AppContainer) {
     fun begin() {
         // Before the pass and outside of it: a dose state that is too old rests until the server has answered.
         Task { container.revalidateDoseStateOnOpen() }
+        // Somebody went to the browser to delete the account: is it gone?
+        Task { container.authStore.reconcilePendingWebDeletion() }
         val previous = pass
         pass = Task {
             previous?.cancelAndJoin()

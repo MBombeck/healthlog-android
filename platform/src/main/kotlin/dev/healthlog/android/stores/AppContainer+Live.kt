@@ -42,5 +42,7 @@ fun makeAppContainer(context: Context, bundle: Bundle): AppContainer {
         webAuthenticationDriver = webAuthenticationDriver(context),
         filesDirectory = SensitiveDataBackupExclusion.prepareDirectory(context),
         deviceProfile = DeviceProfile.current(),
+        whoopConnector = WhoopConnectService(webAuthenticationDriver(context)),
+        lockByDefault = BiometricGate.isAvailable(context),
     )
 }

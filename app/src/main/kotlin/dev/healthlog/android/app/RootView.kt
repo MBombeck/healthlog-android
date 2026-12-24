@@ -97,7 +97,6 @@ object RootView {
 }
 
 /** The one place that decides between the setup, a page that has to be answered first, and the app. */
-@OptIn(ExperimentalComposeUiApi::class)
 @Composable
 fun RootView(container: AppContainer) = CompositionLocalProvider(LocalSyncState provides container.syncStateStore) {
     val foreground = remember(container) { ForegroundCoordinator(container) }
@@ -118,6 +117,12 @@ fun RootView(container: AppContainer) = CompositionLocalProvider(LocalSyncState 
         foreground.begin()
         onPauseOrDispose {}
     }
+    LockedContent(container) { RootContent(container) }
+}
+
+@OptIn(ExperimentalComposeUiApi::class)
+@Composable
+private fun RootContent(container: AppContainer) {
     fun <T> fade(): FiniteAnimationSpec<T> = tween(300, easing = EaseInOut)
     val alpha = hlAnimation(fade<Float>())
     val offset = hlAnimation(fade<IntOffset>())

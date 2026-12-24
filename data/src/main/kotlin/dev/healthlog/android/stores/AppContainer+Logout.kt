@@ -34,6 +34,8 @@ val AppContainer.logoutClearables: List<LogoutClearable>
     get() = listOf(
         medicationsStore, medicationVisibilityStore, insightsTargetsStore, insightsStore, settingsStore, moduleGate, undoCoordinator,
         disclaimerAckStore, onboardingTourStore, mfaEnrollmentGateStore, syncStateStore, alreadyTakenNotice,
+        aiCapabilityGate, aiConsentStore, aiProviderStore, avatarStore, accountSecurityStore, sessionsStore, passkeyManagementStore, sourcePriorityStore,
+        withingsIntegrationStore, whoopIntegrationStore, ouraIntegrationStore, polarIntegrationStore, fitbitIntegrationStore, stravaIntegrationStore, nightscoutIntegrationStore,
     )
 
 /** The one wipe, whatever the reason. */
@@ -55,6 +57,8 @@ suspend fun AppContainer.performFullLocalLogout(reason: LogoutReason) {
     unauthorizedRef.reset()
     if (reason == LogoutReason.accountDeleted) medicationVisibilityStore.wipeSelection()
     logoutClearables.forEach { it.clearOnLogout() }
+    // The files someone exported and shared.
+    ExportStore.removeFiles()
     // The doses noted on this device.
     resolvedDoseLedger.clear()
     SharedAccountPrefs.live.clear()

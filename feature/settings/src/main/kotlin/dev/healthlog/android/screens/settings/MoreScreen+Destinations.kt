@@ -5,7 +5,6 @@ import dev.healthlog.android.designsystem.LocalDismiss
 import dev.healthlog.android.screens.settings.sub.ImportDataScreen
 import dev.healthlog.android.screens.settings.sub.IntegrationRouteDestination
 import dev.healthlog.android.screens.settings.sub.MedicalSourcesScreen
-import dev.healthlog.android.screens.settings.sub.ServerAccessHeadersScreen
 import dev.healthlog.android.screens.settings.sub.SettingsAIScreen
 import dev.healthlog.android.screens.settings.sub.SettingsAboutScreen
 import dev.healthlog.android.screens.settings.sub.SettingsAccountScreen
@@ -58,7 +57,7 @@ private fun SettingsRouteDestination(route: SettingsRoute, container: AppContain
     SettingsRoute.passkeys -> PasskeyManagementScreen(container, onBack)
     SettingsRoute.twoFactor -> TwoFactorManagementScreen(container, onBack)
     SettingsRoute.sessions -> SessionsScreen(container, onBack)
-    SettingsRoute.serverAccessHeaders -> ServerAccessHeadersScreen(container, onBack)
+    SettingsRoute.serverAccessHeaders -> error("the shell opens it: its editor belongs to the sign-in")
     SettingsRoute.sourcePriorityEditor -> SourcePriorityEditorScreen(container, onBack)
     SettingsRoute.importData -> ImportDataScreen(container, onBack)
     SettingsRoute.licenses -> SettingsLicensesScreen(onBack)

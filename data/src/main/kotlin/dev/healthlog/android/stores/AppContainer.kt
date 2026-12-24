@@ -7,6 +7,10 @@ import dev.healthlog.android.cache.CacheInvalidator
 import dev.healthlog.android.cache.SWRCache
 import dev.healthlog.android.cache.SWRCoordinator
 import dev.healthlog.android.models.MetricKind
+import dev.healthlog.android.repositories.AIProviderRepository
+import dev.healthlog.android.repositories.AccountDataResetRepository
+import dev.healthlog.android.repositories.AccountSecurityRepository
+import dev.healthlog.android.repositories.AvatarRepository
 import dev.healthlog.android.repositories.BloodPressureTimeOfDayRepository
 import dev.healthlog.android.repositories.ChartContextRepository
 import dev.healthlog.android.repositories.CoachReadRepository
@@ -18,17 +22,25 @@ import dev.healthlog.android.repositories.MedicationsRepository
 import dev.healthlog.android.repositories.MetricInsightsRepository
 import dev.healthlog.android.repositories.MfaEnrollmentRepository
 import dev.healthlog.android.repositories.ModuleGateRepository
+import dev.healthlog.android.repositories.NightscoutRepository
+import dev.healthlog.android.repositories.OAuthIntegrationRepository
 import dev.healthlog.android.repositories.OnboardingTourRepository
 import dev.healthlog.android.repositories.OutboxQueue
 import dev.healthlog.android.repositories.OutboxReplayService
 import dev.healthlog.android.repositories.OutboxReplaySessionGate
 import dev.healthlog.android.repositories.OutboxStore
+import dev.healthlog.android.repositories.PasskeyRepository
+import dev.healthlog.android.repositories.SessionsRepository
 import dev.healthlog.android.repositories.SettingsRepository
+import dev.healthlog.android.repositories.SourcePriorityRepository
 import dev.healthlog.android.repositories.SyncStateRepository
+import dev.healthlog.android.repositories.WhoopRepository
+import dev.healthlog.android.repositories.WithingsRepository
 import dev.healthlog.android.repositories.attachDeadLetterSink
 import dev.healthlog.android.repositories.attachDiscardSink
 import dev.healthlog.android.repositories.runOnce
 import dev.healthlog.android.repositories.setAlreadyTakenNotifier
+import dev.healthlog.android.services.AIConsentStore
 import dev.healthlog.android.services.APIClient
 import dev.healthlog.android.services.AuthService
 import dev.healthlog.android.services.AuthenticatedSessionLeaseRegistry
@@ -44,6 +56,8 @@ import dev.healthlog.android.services.Reachability
 import dev.healthlog.android.services.RefreshCoordinator
 import dev.healthlog.android.services.RefreshOutcome
 import dev.healthlog.android.services.ServerHealthSignal
+import dev.healthlog.android.services.StepUpElevationService
+import dev.healthlog.android.services.WhoopConnecting
 import dev.healthlog.android.services.isMfaEnrollmentHeld
 import dev.healthlog.android.services.probeHealth
 import dev.healthlog.android.services.setMfaEnrollmentHandler
@@ -76,6 +90,9 @@ class AppContainer(
     filesDirectory: File? = null,
     val deviceProfile: DeviceProfile = DeviceProfile.phone,
     httpClient: OkHttpClient = OkHttpClient(),
+    whoopConnector: WhoopConnecting? = null,
+    /** Whether the lock of the app is on until someone decides. Off on a phone without a lock of its own, which nobody could open again. */
+    lockByDefault: Boolean = true,
 ) {
     /** Read by pages, so it is Compose state. */
     var environment: AppEnvironment by mutableStateOf(environment)
@@ -138,6 +155,9 @@ class AppContainer(
     internal val disclaimerAckRepo = DisclaimerAckRepository(api)
     internal val onboardingTourRepo = OnboardingTourRepository(api)
     internal val mfaEnrollmentRepo = MfaEnrollmentRepository(api)
+    internal val accountSecurityRepo = AccountSecurityRepository(api)
+    val accountDataResetRepo = AccountDataResetRepository(api)
+    internal val sourcePriorityRepo = SourcePriorityRepository(api)
     val outboxReplay = OutboxReplayService(
         outbox = outbox,
         medicationsRepo = medicationsRepo,
@@ -153,13 +173,16 @@ class AppContainer(
 
     // MARK: Stores
 
-    val authStore = AuthStore(auth = auth, keychain = keychain, authenticatedSessionRegistry = authenticatedSessionRegistry)
+    val authStore = AuthStore(auth = auth, keychain = keychain, authenticatedSessionRegistry = authenticatedSessionRegistry, defaults = defaults)
     val backendAvailability = BackendAvailability(authStore = authStore, hasServerAddress = environment.isServerConfigured)
     val appRouter = AppRouter()
     val undoCoordinator = UndoCoordinator()
     val syncStateStore = SyncStateStore(syncStateRepo)
     val alreadyTakenNotice = AlreadyTakenNoticeStore()
-    val moduleGate = ModuleGate(moduleGateRepo)
+    val aiCapabilityGate = AICapabilityGate()
+    val moduleGate = ModuleGate(moduleGateRepo, aiCapabilityGate = aiCapabilityGate)
+    val aiConsentStore = AIConsentStore(keychain = keychain, defaults = defaults)
+    val aiProviderStore = AIProviderStore(AIProviderRepository(api), swr = swr)
     val medicationsStore = MedicationsStore(
         repo = medicationsRepo,
         swr = swr,
@@ -176,7 +199,26 @@ class AppContainer(
         swr = swr,
         authenticatedSessionRegistry = authenticatedSessionRegistry,
         userIDProvider = ownerIDProvider,
+        lockByDefault = lockByDefault,
     )
+    val avatarStore = AvatarStore(AvatarRepository(api), refreshProfile = settingsStore::load)
+    val accountSecurityStore = AccountSecurityStore(accountSecurityRepo, StepUpElevationService(api), adoptSession = auth::adoptRotatedSession)
+    val sessionsStore = SessionsStore(SessionsRepository(api), serverVersion = accountSecurityRepo::serverVersion)
+    val passkeyManagementStore = PasskeyManagementStore(PasskeyRepository(api))
+    val sourcePriorityStore = SourcePriorityStore(sourcePriorityRepo)
+    val withingsIntegrationStore = WithingsIntegrationStore(WithingsRepository(api))
+    val whoopIntegrationStore = WhoopIntegrationStore(
+        repo = WhoopRepository(api),
+        connector = whoopConnector,
+        baseURLProvider = { this.environment.baseURL },
+        authenticatedSessionRegistry = authenticatedSessionRegistry,
+        userIDProvider = ownerIDProvider,
+    )
+    val ouraIntegrationStore = OuraIntegrationStore(OAuthIntegrationRepository(api, OAuthIntegrationRepository.Provider.oura))
+    val polarIntegrationStore = PolarIntegrationStore(OAuthIntegrationRepository(api, OAuthIntegrationRepository.Provider.polar))
+    val fitbitIntegrationStore = FitbitIntegrationStore(OAuthIntegrationRepository(api, OAuthIntegrationRepository.Provider.fitbit))
+    val stravaIntegrationStore = StravaIntegrationStore(OAuthIntegrationRepository(api, OAuthIntegrationRepository.Provider.strava))
+    val nightscoutIntegrationStore = NightscoutIntegrationStore(NightscoutRepository(api))
     val disclaimerAckStore = DisclaimerAckStore(disclaimerAckRepo)
     val onboardingTourStore = OnboardingTourStore(onboardingTourRepo, defaults = defaults)
     val mfaEnrollmentGateStore = MfaEnrollmentGateStore(mfaEnrollmentRepo, hold = MfaEnrollmentHoldControl.live(api), defaults = defaults)
@@ -239,10 +281,10 @@ class AppContainer(
     /**
      * `statusFamilyConsentGate`, from `AppContainer+ChartDetail.swift`: a server
      * that reports what the account may do with AI resolves the consent itself.
-     * An older one leaves it to the app, and the app has no page yet where
-     * someone could agree. So it asks for nothing there.
+     * An older one leaves it to the app, which asks what was agreed to here.
      */
-    private fun statusFamilyConsent(): Boolean = moduleGate.reportsAICapabilities
+    private fun statusFamilyConsent(): Boolean =
+        moduleGate.reportsAICapabilities || aiProviderStore.config?.let { hasRequiredServerAIConsent(it, aiConsentStore) } == true
 
     /** The page of one kind. Every way to it goes through here. */
     fun makeChartDetailStore(kind: MetricKind): ChartDetailStore = ChartDetailStore(
@@ -254,16 +296,16 @@ class AppContainer(
     )
 }
 
-// omitted: accountDataResetRepo, accountSecurityRepo, accountSecurityStore, achievementsRepo, achievementsStore: each comes with its area
-// omitted: aiCapabilityGate, aiConsentStore, aiProviderRepo, aiProviderStore, allergiesRepo, allergiesStore: each comes with its area
-// omitted: analyticsRepo, avatarRepo, avatarStore, backgroundSync, badgeRefreshCoalescer, celebrationCoordinator: each comes with its area
+// omitted: achievementsRepo, achievementsStore, allergiesRepo, allergiesStore: each comes with its area
+// inlined: aiProviderRepo, avatarRepo, sessionsRepo, passkeyRepo, withingsRepo, whoopRepo, ouraRepo, polarRepo, fitbitRepo, stravaRepo, nightscoutRepo: made for their stores, nobody else reads them
+// omitted: analyticsRepo, backgroundSync, badgeRefreshCoalescer, celebrationCoordinator: each comes with its area
 // omitted: chartsStore, clinicalLabRecordsStore, coachAboutMeRepo, coachCadenceSuggestionsStore, coachNudgeStore: each comes with its area
 // omitted: customMetricsRepo, customMetricsStore, cycleGate, cycleRepo, cycleStore, dailyBriefingStore: each comes with its area
 // omitted: dailyStatsForegroundThrottle, dashboardLayoutStore, dashboardRepo, dashboardStore, deepLinks: each comes with its area
 // omitted: deliveryPreferencesStore, diabetesStore, dismissedHintsStore: each comes with its area
 // omitted: doctorReport, doctorReportStore, documentsRepo, documentsStore, ecgHealthSyncStore, ecgSync: each comes with its area
 // omitted: emergencyWalletStore, environmentRepo, environmentStore, familyHistoryRepo, familyHistoryStore: each comes with its area
-// omitted: fitbitIntegrationStore, fitbitRepo, foregroundCheapThrottle, glp1LocalRepo: each comes with its area
+// omitted: foregroundCheapThrottle, glp1LocalRepo: each comes with its area
 // omitted: healthKit, healthKitDailyStatsSync, healthKitHRBucketSync, healthKitUploader, healthScoreStore: each comes with its area
 // omitted: hkReadinessStore, illnessRepo, illnessStore, imagingStore, injectionSitePrefsRepo: each comes with its area
 // omitted: injectionSitePrefsStore, insightsLayoutRepo, insightsLayoutStore, insightsPrefetch: each comes with its area
@@ -272,12 +314,12 @@ class AppContainer(
 // omitted: measurementsStore, medicationHealthSyncStore, medicationLiveActivityController: each comes with its area
 // omitted: medicationReminderDelivery, mentalHealthRepo, mentalHealthStore: each comes with its area
 // omitted: moodHealthSyncStore, moodRepo, moodStore: each comes with its area
-// omitted: moodTagCatalogRepo, moodTagCatalogStore, moodTagManagementStore, nightscoutIntegrationStore: each comes with its area
-// omitted: nightscoutRepo, notificationClearOnLogoutHook, notifications, nutrientDailySync, nutrientReadRepo: each comes with its area
-// omitted: nutrientStore, onDeviceBriefingService, ouraIntegrationStore: each comes with its area
-// omitted: ouraRepo, ownerPartitionCleanup, passkeyManagementStore, passkeyRepo, polarIntegrationStore, polarRepo: each comes with its area
+// omitted: moodTagCatalogRepo, moodTagCatalogStore, moodTagManagementStore: each comes with its area
+// omitted: notificationClearOnLogoutHook, notifications, nutrientDailySync, nutrientReadRepo: each comes with its area
+// omitted: nutrientStore, onDeviceBriefingService: each comes with its area
+// omitted: ownerPartitionCleanup: each comes with its area
 // omitted: pushRelay, reminderPlanning, seizuresStore, serverStatsRepos, serverStatsStores: each comes with its area
-// omitted: sessionEndedNoticeHook, sessionsRepo, sessionsStore, setupStore, sleepInsightsRepo, sleepNightRepo: each comes with its area
-// omitted: smartReminderPhraseService, spotlightCoordinator, stravaIntegrationStore, stravaRepo: each comes with its area
-// omitted: trendObservationsService, watchSession, wellnessCardVisibilityStore, whoopIntegrationStore, whoopRepo: each comes with its area
-// omitted: widgetSnapshotWriter, withingsIntegrationStore, withingsRepo: each comes with its area
+// omitted: sessionEndedNoticeHook, setupStore, sleepInsightsRepo, sleepNightRepo: each comes with its area
+// omitted: smartReminderPhraseService, spotlightCoordinator: each comes with its area
+// omitted: trendObservationsService, watchSession, wellnessCardVisibilityStore: each comes with its area
+// omitted: widgetSnapshotWriter: each comes with its area

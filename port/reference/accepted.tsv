@@ -1,1 +1,6 @@
 capture	variant	kind	what	reason
+16-mood-*	*	color	mood.tags.manage.title	the title of the page, which the bar draws; the card of the same name stands there only when the tags cannot be read
+16-mood-*	*	font	mood.tags.manage.title	the title of the page, which the bar draws; the card of the same name stands there only when the tags cannot be read
+16-cycle-info*	*	font	cycle.insights.title	a heading of the explanation; the heading of the area stands on the page only when the patterns cannot be read
+settings-export*	*	gap	#export.encrypted.passphrase | #export.encrypted.confirm	both names stand on the field inside its plate, which adds 12 above and below
+integration-nightscout*	*	gap	#settings.nightscout.urlField | #settings.nightscout.tokenField	both names stand on the field inside its plate, which adds 12 above and below

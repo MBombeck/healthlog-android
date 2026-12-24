@@ -142,7 +142,11 @@ class Reader:
             for enum in enums:
                 for name, _, expression in tokens.members(swift, enum):
                     self.measures[f"{enum}.{name}"] = expression
-        self.colors = {name: tuple(tuple(rgb) + (round(alpha * 255),) for rgb, alpha in pair) for name, pair in tokens.color_sets(ios).items()}
+        # The captures stand in light and in dark, never in higher contrast.
+        self.colors = {
+            name: tuple(tuple(rgb) + (round(alpha * 255),) for rgb, alpha in (looks[False, False], looks[True, False]))
+            for name, looks in tokens.color_sets(ios).items()
+        }
 
     def measure(self, text):
         """`HLSpace.md`, `12` or `HLSpace.md + 4` as a number, None for anything else."""

@@ -24,5 +24,4 @@ object HLAcknowledgeAlert {
     const val identifier = "hlAcknowledgeAlert.ok"
 }
 
-// inlined: HLAcknowledgeItemAlert, onAcknowledge: the second function, and onDismiss
-// omitted: alert 1 of 2: the one about a value shows the other one
+// inlined: HLAcknowledgeItemAlert, onAcknowledge, alert 1 of 2: the second function

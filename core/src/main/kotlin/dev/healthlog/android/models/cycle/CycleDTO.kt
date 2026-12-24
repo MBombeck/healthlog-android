@@ -57,7 +57,7 @@ enum class CycleCervixFirmness(override val rawValue: String) : RawRepresentable
 
 enum class CycleCervixOpening(override val rawValue: String) : RawRepresentable {
     closed("CLOSED"),
-    open("OPEN"),
+    `open`("OPEN"),
 }
 
 /** The second sign beside the temperature. */

@@ -32,6 +32,7 @@ import dev.healthlog.android.designsystem.HLSettingsActionRow
 import dev.healthlog.android.designsystem.HLSpace
 import dev.healthlog.android.designsystem.HLTextRole
 import dev.healthlog.android.designsystem.HLUndoToastSlot
+import dev.healthlog.android.designsystem.LocalDismiss
 import dev.healthlog.android.designsystem.LocalScrollsToTop
 import dev.healthlog.android.designsystem.NavigationStack
 import dev.healthlog.android.designsystem.OnChange
@@ -76,6 +77,7 @@ import dev.healthlog.android.screens.settings.MoreScreen
 import dev.healthlog.android.screens.settings.WebArea
 import dev.healthlog.android.screens.settings.WebAreaScreen
 import dev.healthlog.android.screens.settings.open
+import dev.healthlog.android.screens.settings.sub.ServerAccessHeadersScreen
 import dev.healthlog.android.services.ServerVersionInfo
 import dev.healthlog.android.services.isAtLeast
 import dev.healthlog.android.stores.AppContainer
@@ -83,6 +85,7 @@ import dev.healthlog.android.stores.AppRouter
 import dev.healthlog.android.stores.AppRouter.TabIdentifier
 import dev.healthlog.android.stores.MedicationDetailRoute
 import dev.healthlog.android.stores.MedicationsStore
+import dev.healthlog.android.stores.SettingsRoute
 import dev.healthlog.android.stores.UndoCoordinator
 import dev.healthlog.android.stores.WellbeingRoute
 import dev.healthlog.android.util.HLClock
@@ -197,6 +200,7 @@ fun AuthenticatedShell(container: AppContainer) {
     // Not over the picker or a form: whoever is entering something is not asked in the middle of it.
     val isEntering = shell.showCapturePicker || shell.showIntakeForm || shell.showMoodQuickEntrySheet || shell.showCycleCaptureSheet
     if (!isEntering) ReminderPermissionFlow(container)
+    AIConsentHost(container)
 }
 
 @Composable
@@ -292,6 +296,7 @@ private fun MorePage(route: Any, container: AppContainer) {
         isHealthRecordRoute(route) -> HealthRecordDestinations(route, container, healthRecordRoutes(container), onBack = { path.pop() })
         route is MedicationDetailRoute -> MedicationsDestinations(route, container, path)
         isWellbeingRoute(route) -> WellbeingPage(route, container, path)
+        route == SettingsRoute.serverAccessHeaders -> ServerAccessHeadersScreen(container, LocalDismiss.current)
         else -> HlMoreDestinations(route, container)
     }
 }

@@ -1,0 +1,309 @@
+package dev.healthlog.android.screens.settings
+
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
+import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.junit4.ComposeContentTestRule
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTextInput
+import dev.healthlog.android.designsystem.HLPage
+import dev.healthlog.android.designsystem.Sheet
+import dev.healthlog.android.models.IntegrationOverview
+import dev.healthlog.android.screens.personalsettings.EditProfileSheet
+import dev.healthlog.android.screens.settings.sub.IntegrationOverviewList
+import dev.healthlog.android.stores.IntegrationRoute
+import dev.healthlog.android.stores.SettingsIntegrationRoute
+import dev.healthlog.android.stores.SettingsRoute
+import dev.healthlog.android.testing.capture.CaptureVariant
+import dev.healthlog.android.testing.capture.CapturedScreen
+import dev.healthlog.android.testing.capture.ScreenCapture
+import dev.healthlog.android.util.decodeJSON
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Assume.assumeTrue
+import org.junit.Test
+
+/** The settings of an account that has something on every page. */
+class SettingsCapture(private val variant: CaptureVariant) : ScreenCapture(variant) {
+    private val world by lazy { SettingsWorld() }
+
+    /** The stores answer on the main thread, which only runs while the test lets it. */
+    private fun ComposeContentTestRule.waitForTag(tag: String) = waitUntil(TIMEOUT) {
+        waitForIdle()
+        onAllNodes(hasTestTag(tag), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
+    }
+
+    /** The page behind [route], once [tag] stands on it. */
+    private fun page(name: String, route: Any, tag: String, then: ComposeContentTestRule.() -> Unit = {}): CapturedScreen =
+        capture(name, before = { waitForTag(tag); then() }) { world.Stack(route) }
+
+    private fun sheet(name: String, tag: String, then: ComposeContentTestRule.() -> Unit = {}, content: @Composable () -> Unit): CapturedScreen =
+        capture(name, before = { waitForTag(tag); then() }) { Sheet(isPresented = true, onDismiss = {}, content = content) }
+
+    @Test
+    fun security() {
+        page("security", SettingsRoute.security, "settings.security.twoFactorManageRow")
+    }
+
+    @Test
+    fun changePassword() {
+        sheet("change-password", "hl.sheet.confirm", then = {
+            onNodeWithTag("hl.sheet.confirm").performClick()
+            waitForTag("security.password.error")
+        }) { ChangePasswordSheet(world.container) }
+    }
+
+    @Test
+    fun twoFactor() {
+        page("two-factor", SettingsRoute.twoFactor, "settings.security.twoFactor.disableRow")
+    }
+
+    @Test
+    fun stepUp() {
+        sheet("step-up", "stepUp.record.sheet") { StepUpConfirmSheet(world.container, onConfirmed = {}) }
+    }
+
+    @Test
+    fun recoveryCodes() {
+        capture("two-factor-recovery") { HLPage { RecoveryCodesView(listOf("7KQ4-MX2P", "R8VD-19TA", "ZP5H-6CWE", "L2NB-Y7GF")) } }
+    }
+
+    @Test
+    fun passkeys() {
+        page("passkeys", SettingsRoute.passkeys, "settings.passkeys.webLink") {
+            waitUntil(TIMEOUT) {
+                waitForIdle()
+                world.container.passkeyManagementStore.passkeys.isNotEmpty()
+            }
+        }
+    }
+
+    @Test
+    fun sessions() {
+        page("sessions", SettingsRoute.sessions, "sessions.row")
+    }
+
+    @Test
+    fun deleteAccount() {
+        sheet("delete-account", DeleteAccountScreen.continueButtonIdentifier) { DeleteAccountScreen(world.container) }
+    }
+
+    @Test
+    fun deleteAccountForGood() {
+        sheet("delete-account-confirm", DeleteAccountScreen.consentToggleIdentifier, then = {
+            onNodeWithTag(DeleteAccountScreen.consentToggleIdentifier).performScrollTo().performClick()
+            onNodeWithTag(DeleteAccountScreen.continueButtonIdentifier).performScrollTo().performClick()
+            waitForTag(DeleteAccountScreen.confirmFieldIdentifier)
+        }) { DeleteAccountScreen(world.container) }
+    }
+
+    @Test
+    fun resetData() {
+        sheet("reset-data", ResetDataScreen.continueButtonIdentifier) { ResetDataScreen(world.container) }
+    }
+
+    @Test
+    fun server() {
+        page("settings-server", SettingsRoute.serverSync, "settings.server.commitRow")
+    }
+
+    @Test
+    fun changeServer() {
+        page("settings-server-change", SettingsRoute.serverSync, "settings.server.changeServerButton") {
+            onNodeWithTag("settings.server.changeServerButton").performScrollTo().performClick()
+            waitForTag("settings.server.changeSheet.urlField")
+        }
+    }
+
+    @Test
+    fun appearance() {
+        page("settings-dashboard", SettingsRoute.dashboard, "settings.dashboard.appearancePicker")
+    }
+
+    @Test
+    fun privacyAndSecurity() {
+        page("settings-advanced", SettingsRoute.advanced, "settings.advanced.biometricLockToggle")
+    }
+
+    @Test
+    fun modules() {
+        page("settings-modules", SettingsRoute.modules, "settings.modules.toggle.mood")
+    }
+
+    @Test
+    fun healthScore() {
+        page("settings-health-score", SettingsRoute.healthScore, "settings.healthScore.pillar.SLEEP") {
+            onNodeWithTag("settings.healthScore.pillar.SLEEP").performScrollTo().performClick()
+            waitForTag("settings.healthScore.comparability")
+        }
+    }
+
+    @Test
+    fun export() {
+        page("settings-export", SettingsRoute.export, "export.create.button")
+    }
+
+    @Test
+    fun importData() {
+        page("import-data", SettingsRoute.importData, "import.pick.button")
+    }
+
+    @Test
+    fun apiTokens() {
+        page("api-tokens", SettingsRoute.apiTokens, "settings.apiTokens.toggleInactive") {
+            onNodeWithTag("settings.apiTokens.toggleInactive").performScrollTo().performClick()
+        }
+    }
+
+    @Test
+    fun mcp() {
+        page("mcp", SettingsRoute.mcp, "settings.mcp.connections.revoke")
+    }
+
+    @Test
+    fun integrations() {
+        page("integrations", SettingsRoute.integrations, "settings.integrations.dawarichRow")
+    }
+
+    @Test
+    fun integrationOverview() {
+        val overview = decodeJSON<IntegrationOverview>(OVERVIEW.encodeToByteArray())
+        capture("integrations-overview") { HLPage { IntegrationOverviewList(overview) {} } }
+    }
+
+    @Test
+    fun oauthIntegration() {
+        page("integration-oauth", SettingsIntegrationRoute(IntegrationRoute.oura), "integration.byo.remove")
+    }
+
+    @Test
+    fun oauthNotConnected() {
+        page("integration-oauth-connect", SettingsIntegrationRoute(IntegrationRoute.polar), "integration.byo.clientId")
+    }
+
+    @Test
+    fun withings() {
+        page("integration-withings", SettingsIntegrationRoute(IntegrationRoute.withings), "integration.health.action")
+    }
+
+    @Test
+    fun whoop() {
+        page("integration-whoop", SettingsIntegrationRoute(IntegrationRoute.whoop), "settings.whoop.clientIdField")
+    }
+
+    @Test
+    fun nightscout() {
+        page("integration-nightscout", SettingsIntegrationRoute(IntegrationRoute.nightscout), "settings.nightscout.connectButton")
+    }
+
+    @Test
+    fun sources() {
+        page("sources", SettingsRoute.sources, "settings.sources.priority.edit")
+    }
+
+    @Test
+    fun sourcePriorityEditor() {
+        page("source-priority-editor", SettingsRoute.sourcePriorityEditor, "BackButton") {
+            waitUntil(TIMEOUT) {
+                waitForIdle()
+                world.container.sourcePriorityStore.ladder != null
+            }
+        }
+    }
+
+    /** The start of the app reads what the account may use; here the test does. */
+    @Test
+    fun assistant() {
+        capture("settings-ai", before = {
+            waitForTag("settings.ai.usage.card")
+            waitForTag("aiProvider.status.configured")
+        }) {
+            LaunchedEffect(Unit) { world.container.moduleGate.load() }
+            world.Stack(SettingsRoute.assistant)
+        }
+    }
+
+    @Test
+    fun assistantProvider() {
+        page("settings-ai-provider", SettingsRoute.assistant, "aiProvider.consentToggle") {
+            onNodeWithTag("aiProvider.consentToggle").performScrollTo()
+        }
+    }
+
+    @Test
+    fun assistantConsent() {
+        sheet("ai-consent", "hl.sheet.close") { AIConsentSheet(listOf("OpenAI"), onAccept = {}, onDecline = {}) }
+    }
+
+    @Test
+    fun licenses() {
+        page("licenses", SettingsRoute.licenses, "settings.licenses.package.okhttp")
+    }
+
+    @Test
+    fun license() {
+        page("license-detail", SettingsRoute.licenses, "settings.licenses.package.haze") {
+            onNodeWithTag("settings.licenses.package.haze").performScrollTo().performClick()
+            waitForTag("settings.licenses.detail.text")
+        }
+    }
+
+    @Test
+    fun aboutSupport() {
+        page("settings-about-support", SettingsRoute.about, "settings.about.copySupportInfo") {
+            onNodeWithTag("settings.about.copySupportInfo").performScrollTo().performClick()
+            waitForTag("settings.about.supportInfoCopied")
+        }
+    }
+
+    @Test
+    fun editProfile() {
+        sheet("edit-profile", "editProfile.displayName") { ProfileSheet() }
+    }
+
+    @Test
+    fun editProfileEnd() {
+        sheet("edit-profile-end", "editProfile.timeZoneRow", then = { onNodeWithTag("editProfile.timeZoneRow").performScrollTo() }) { ProfileSheet() }
+    }
+
+    @Composable
+    private fun ProfileSheet() {
+        val container = remember { world.container }
+        LaunchedEffect(Unit) { container.settingsStore.load() }
+        EditProfileSheet(container)
+    }
+
+    @Test
+    fun `what the profile sends is only what changed`() {
+        assumeTrue(variant == CaptureVariant.englishDark)
+        sheet("edit-profile-save", "editProfile.heightCm", then = {
+            waitUntil(TIMEOUT) {
+                waitForIdle()
+                world.container.settingsStore.profile != null
+            }
+            onNodeWithTag("editProfile.displayName").performTextInput("Kim ")
+            waitUntil(TIMEOUT) {
+                waitForIdle()
+                world.asked.any { it.method == "PATCH" }
+            }
+        }) { ProfileSheet() }
+        val write = world.asked.single { it.method == "PATCH" }
+        assertEquals("/api/user/profile", write.path)
+        assertTrue(write.body, write.body.startsWith("""{"displayName":""") && "heightCm" !in write.body)
+    }
+
+    private companion object {
+        const val TIMEOUT = 10_000L
+        const val OVERVIEW = """{"items":[
+            {"key":"apple-health","group":"source","setUp":true,"status":"active","lastAt":"2026-11-30T08:10:00.000Z","offered":true},
+            {"key":"withings","group":"source","setUp":true,"status":"error","reason":"reauth_required","lastAt":"2026-11-29T08:10:00.000Z","offered":true},
+            {"key":"oura","group":"source","setUp":true,"status":"active","lastAt":"2026-11-29T20:10:00.000Z","offered":true},
+            {"key":"telegram","group":"channel","setUp":true,"status":"off","reason":"switched_off","offered":true},
+            {"key":"polar","group":"source","setUp":false,"offered":true,"setupNote":"own_credentials"},
+            {"key":"garmin","group":"source","setUp":false,"offered":true},
+            {"key":"health-connect-app","group":"source","setUp":false,"offered":true}]}"""
+    }
+}

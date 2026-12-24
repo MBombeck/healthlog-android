@@ -11,6 +11,9 @@ room it takes on iOS:
 * scaled, so a capital letter is as high as San Francisco's;
 * ascent and descent of San Francisco, so a line is as high and its baseline
   sits where it does on iOS;
+* figures of equal width change the digits alone, as in San Francisco. Both
+  fonts also widen the hyphen, the point and the space, and "2026-12-19" falls
+  apart;
 * one file per weight and optical size, only the scripts the app writes.
 
 What is left of the difference is letter spacing, which depends on the size and
@@ -47,8 +50,27 @@ FIGURES = [(0x20, 0x7E), (0xA0, 0x17F), (0x2000, 0x206F), (0x2070, 0x209C), (0x2
 WEIGHTS = {"regular": 400, "medium": 500, "semibold": 600, "bold": 700}
 
 
+def equal_digits_only(font):
+    """Takes everything but 0 to 9 out of "tnum". The feature has a lookup of its own in both fonts."""
+    table, digits = font["GSUB"].table, {font.getBestCmap()[code] for code in range(0x30, 0x3A)}
+    used = {}
+    for record in table.FeatureList.FeatureRecord:
+        for index in record.Feature.LookupListIndex:
+            used.setdefault(index, set()).add(record.FeatureTag)
+    for index, features in used.items():
+        if "tnum" not in features:
+            continue
+        if features != {"tnum"}:
+            sys.exit(f"the lookup of tnum also serves {features}")
+        for subtable in table.LookupList.Lookup[index].SubTable:
+            swaps = getattr(subtable, "ExtSubTable", subtable).mapping
+            for glyph in set(swaps) - digits:
+                del swaps[glyph]
+
+
 def instance(path, axes, scripts):
     font = instancer.instantiateVariableFont(TTFont(path), axes, inplace=True)
+    equal_digits_only(font)
     options = Options()
     # calt turns "->" into an arrow; San Francisco leaves the text alone.
     options.layout_features = ["ccmp", "locl", "mark", "mkmk", "kern", "tnum", "pnum", "case"]

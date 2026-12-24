@@ -135,3 +135,16 @@ feature/wellbeing/src/main/**/screens/mentalhealth/MentalHealthTrendWording.kt: 
 feature/wellbeing/src/main/**/screens/mentalhealth/MentalWellbeingIntro.kt: in iOS since 1.7.3, gets its row when the reference moves
 feature/wellbeing/src/main/**/screens/shared/OnForeground.kt: onChange(of: scenePhase)
 feature/wellbeing/src/main/**/screens/shared/WeekdaySymbols.kt: the weekday symbols of Foundation's Calendar
+core/src/main/**/models/AIProvider.kt: declared in Insight.swift, whose row comes with the coach
+core/src/main/**/models/AccountTimeZonePrompt.kt: new in iOS 1.7.3; its row comes when ios-ref moves
+core/src/main/**/models/ProfilePatch.kt: declared in DashboardRepository.swift, whose row comes with the start page
+core/src/main/**/models/AvatarInitials.kt: the initials of AvatarBadge.swift, whose badge comes with the start page
+data/src/main/**/repositories/AIProviderRepository.kt: declared in DashboardRepository.swift, whose row comes with the start page
+data/src/main/**/stores/SettingsStore+AccountTimeZone.kt: new in iOS 1.7.3; its row comes when ios-ref moves
+data/src/main/**/stores/StoreErrors.kt: the catch blocks every store of iOS ends with
+designsystem/src/main/**/HLFormList.kt: List with one section, made as it scrolls
+designsystem/src/main/**/HLReorderableRows.kt: .onMove
+designsystem/src/main/**/HLSearchField.kt: .searchable
+designsystem/src/main/**/ShareLink.kt: ShareLink
+feature/settings/src/main/**/personalsettings/AccountTimeZoneSection.kt: new in iOS 1.7.3; its row comes when ios-ref moves
+feature/settings/src/main/**/settings/SettingsPush.kt: NavigationLink with a page of its own, on a tab and in a sheet

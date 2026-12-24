@@ -20,6 +20,8 @@ class ModuleGate(
     modules: Map<String, Boolean>? = null,
     moduleAccess: Map<String, ModuleAccessState>? = null,
     private val featureMirror: ServerFeatureMirror = ServerFeatureMirror.shared,
+    /** Filled from the same answer. */
+    private val aiCapabilityGate: AICapabilityGate = AICapabilityGate(),
 ) : LogoutClearable {
     private var modulesState: Map<String, Boolean>? by mutableStateOf(modules)
     var modules: Map<String, Boolean>?
@@ -36,12 +38,8 @@ class ModuleGate(
     var serverFeatures: ServerFeatures? by mutableStateOf(null)
         private set
 
-    /** `AICapabilityGate.reportsCapabilities`. */
-    var reportsAICapabilities by mutableStateOf(false)
-        private set
-
-    /** Filled by the same read. */
-    var aiCapabilityGate: AICapabilityGate? = null
+    val reportsAICapabilities: Boolean
+        get() = aiCapabilityGate.reportsCapabilities
 
     /** Told of every change, with the state before and after. */
     fun observeModules(observer: (Map<String, Boolean>?, Map<String, Boolean>?) -> Unit) {
@@ -127,18 +125,15 @@ class ModuleGate(
         moduleAccess = resolved.moduleAccess
         serverFeatures = resolved.features
         featureMirror.store(resolved.features)
-        reportsAICapabilities = resolved.reportsAICapabilities
-        aiCapabilityGate?.apply(resolved.ai)
+        aiCapabilityGate.apply(resolved.ai)
         MedicationSnooze.record(serverMinutes = resolved.medicationSnoozeMinutes)
     }
 
     override fun clearOnLogout() {
         modules = null
         moduleAccess = null
-        // It came with the same answer.
-        aiCapabilityGate?.clearOnLogout()
         serverFeatures = null
-        reportsAICapabilities = false
+        aiCapabilityGate.clearOnLogout()
         featureMirror.store(null)
     }
 

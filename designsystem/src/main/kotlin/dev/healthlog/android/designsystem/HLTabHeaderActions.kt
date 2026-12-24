@@ -255,5 +255,5 @@ internal fun HLBarSymbol(systemImage: String, filled: Boolean = false) = Box(Mod
 
 // omitted: control: Kind.Share, the only control anyone passes
 // omitted: hlPageActions: HLPageActions, for the trailing place of HLNavigationPage
-// inlined: item, actions: HLPageActions
 // omitted: font hlTitle3 0 of 1: the size of a foreign control; Share is one of ours
+// inlined: symbol: HLBarSymbol

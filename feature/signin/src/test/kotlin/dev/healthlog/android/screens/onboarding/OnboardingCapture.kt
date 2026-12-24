@@ -15,8 +15,10 @@ import androidx.test.core.app.ApplicationProvider
 import dev.healthlog.android.cache.SWRCache
 import dev.healthlog.android.designsystem.HLColor
 import dev.healthlog.android.designsystem.Sheet
+import dev.healthlog.android.models.AccountDeletionReceipt
 import dev.healthlog.android.repositories.OutboxStore
 import dev.healthlog.android.repositories.PlainOutboxPayloads
+import dev.healthlog.android.screens.settings.sub.ServerAccessHeadersScreen
 import dev.healthlog.android.services.ConfiguredServerSnapshot
 import dev.healthlog.android.services.InMemoryKeychain
 import dev.healthlog.android.services.KeychainKey
@@ -87,6 +89,23 @@ class OnboardingCapture(variant: CaptureVariant) : ScreenCapture(variant) {
             waitForIdle()
             onNodeWithTag("serverAccessHeaders.preset.cloudflare", useUnmergedTree = true).performClick()
         }) { OnboardingFlow(remember { container(address = null).apply { onboardingDraft.step = OnboardingStep.serverURL } }) }
+    }
+
+    /** The same rows as a page of the settings, with a check in the bar. */
+    @Test
+    fun settingsAccessHeaders() {
+        capture("access-headers", before = { onNodeWithTag("serverAccessHeaders.preset.pangolin", useUnmergedTree = true).performClick() }) {
+            ServerAccessHeadersScreen(remember { container() }, onBack = {})
+        }
+    }
+
+    /** What a deleted account leaves on the sign-in page. */
+    @Test
+    fun deletionReceipt() {
+        val screen = capture("deletion-receipt") {
+            OnboardingFlow(remember { container().apply { authStore.deletionReceipt = AccountDeletionReceipt(Instant.parse("2027-01-29T09:00:00Z")) } })
+        }
+        assertTrue(screen.elements.any { it.id == "account.deleted.receipt.ok" })
     }
 
     @Test

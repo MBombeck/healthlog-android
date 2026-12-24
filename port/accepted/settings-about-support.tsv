@@ -1,0 +1,211 @@
+# englishDark
+32 -161 338 18	role=staticText label=HealthLog heading=True
+32 -43 338 18	role=staticText label=Version, 0.0.0
+32 -9 338 18	role=staticText label=Build, 0
+32 25 338 18	role=staticText label=Bundle ID, Unknown
+16 75 370 421	id=settings.about.disclaimerCard role=other
+32 91 338 18	role=staticText label=Not a medical device heading=True
+32 121 161 18	role=staticText label=Please read before use.
+32 163 338 58	role=staticText label=HealthLog is not intended to diagnose, treat, or prevent any disease. The app is not a substitute for a medical examination.
+32 237 338 78	role=staticText label=Do not make health decisions based on this app alone. If you have symptoms or questions about your values, consult a physician.
+32 331 338 118	role=staticText label=Trends, insights, and coach responses are derived from the values you record and read from Health Connect. They are descriptive summaries (not a medical assessment) and may be inaccurate due to measurement or input errors.
+32 465 295 14	role=staticText label=In an emergency, call your local emergency number.
+32 528 338 18	role=staticText label=Links heading=True
+32 566 338 44	id=settings.about.privacyLink role=button actionable=True
+32 566 338 44	role=staticText label=Privacy policy
+32 626 338 44	id=settings.about.docsLink role=button actionable=True
+32 626 338 44	role=staticText label=Documentation
+32 686 338 44	id=settings.about.medicalSourcesLink role=button actionable=True
+32 686 338 44	role=staticText label=Medical sources & references
+32 746 338 44	id=settings.about.licensesLink role=button actionable=True
+32 746 338 44	role=staticText label=Licenses
+32 830 338 44	id=settings.about.copySupportInfo role=button actionable=True
+32 830 338 44	role=staticText label=Copy support info
+32 882 237 14	id=settings.about.supportInfoCopied role=staticText label=Copied. Paste it into your support request.
+32 912 338 46	role=staticText label=Copies app and Android version, the server version and the IDs of the last errors, for a support request. No name, email, server address or health values.
+177 74 48 20	role=staticText label=About heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+32 -161 338 18	text=HealthLog lines=1
+32 -43 53 18	text=Version lines=1
+333 -43 37 18	text=0.0.0 lines=1
+32 -9 35 18	text=Build lines=1
+360 -9 10 18	text=0 lines=1
+32 25 68 18	text=Bundle ID lines=1
+302 25 68 18	text=Unknown lines=1
+32 91 338 18	text=Not a medical device lines=1
+32 121 161 18	text=Please read before use. lines=1
+64 163 306 58	text=HealthLog is not intended to diagnose, treat, or prevent any disease. The app is not a substitute for a medical examination. lines=3
+64 237 306 78	text=Do not make health decisions based on this app alone. If you have symptoms or questions about your values, consult a physician. lines=4
+64 331 306 118	text=Trends, insights, and coach responses are derived from the values you record and read from Health Connect. They are descriptive summaries (not a medical assessment) and may be inaccurate due to measurement or input errors. lines=6
+32 465 295 14	text=In an emergency, call your local emergency number. lines=1
+32 528 338 18	text=Links lines=1
+32 579 98 18	text=Privacy policy lines=1
+32 579 0 0	text=Privacy policy
+32 639 107 18	text=Documentation lines=1
+32 639 0 0	text=Documentation
+32 699 209 18	text=Medical sources & references lines=1
+32 699 0 0	text=Medical sources & references
+32 759 63 18	text=Licenses lines=1
+32 759 0 0	text=Licenses
+70 843 126 18	text=Copy support info lines=1
+32 839 0 0	text=Copy support info
+32 882 237 14	text=Copied. Paste it into your support request. lines=1
+32 912 338 46	text=Copies app and Android version, the server version and the IDs of the last errors, for a support request. No name, email, server address or health values. lines=3
+177 74 48 20	text=About lines=1
+# germanLargestFont
+32 -1259 126 32	role=staticText label=HealthLog heading=True
+32 -1127 338 69	role=staticText label=Version, 0.0.0
+32 -1042 338 69	role=staticText label=Build, 0
+32 -957 338 69	role=staticText label=Bundle-ID, Unbekannt
+16 -857 370 1275	id=settings.about.disclaimerCard role=other
+32 -841 338 68	role=staticText label=Kein medizinisches Hilfsmittel heading=True
+32 -760 321 32	role=staticText label=Bitte vor der Nutzung lesen.
+32 -704 338 248	role=staticText label=HealthLog ist nicht für die Diagnose, Behandlung oder Vorbeugung von Krankheiten bestimmt. Die App ersetzt keine medizinische Untersuchung.
+32 -439 338 284	role=staticText label=Triff keine gesundheitlichen Entscheidungen allein auf Basis dieser App. Bei Beschwerden oder Fragen zu deinen Werten wende dich an eine Ärztin oder einen Arzt.
+32 -139 338 464	role=staticText label=Trends, Insights und Coach-Antworten basieren auf deinen erfassten und aus Health Connect gelesenen Werten. Sie sind beschreibende Zusammenfassungen (keine ärztliche Beurteilung) und können durch Mess- oder Eingabefehler ungenau sein.
+32 341 338 61	role=staticText label=Im Notfall wähle den lokalen Notruf.
+32 450 65 32	role=staticText label=Links heading=True
+32 503 338 44	id=settings.about.privacyLink role=button actionable=True
+32 503 338 44	role=staticText label=Datenschutzerklärung
+32 563 338 44	id=settings.about.docsLink role=button actionable=True
+32 563 338 44	role=staticText label=Dokumentation
+32 623 338 68	id=settings.about.medicalSourcesLink role=button actionable=True
+32 623 338 68	role=staticText label=Medizinische Quellen & Referenzen
+32 707 338 44	id=settings.about.licensesLink role=button actionable=True
+32 707 338 44	role=staticText label=Lizenzen
+32 791 338 83	id=settings.about.copySupportInfo role=button actionable=True
+32 791 338 83	role=staticText label=Support-Info kopieren
+32 882 338 61	id=settings.about.supportInfoCopied role=staticText label=Kopiert. Füge sie in deine Support-Anfrage ein.
+32 959 338 221	role=staticText label=Kopiert App- und Android-Version, die Server-Version und die IDs der letzten Fehler für eine Support-Anfrage. Ohne Namen, E-Mail, Serveradresse und Gesundheitswerte.
+182 74 39 20	role=staticText label=Über heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+32 -1259 126 32	text=HealthLog lines=1
+32 -1127 90 32	text=Version lines=1
+32 -1090 66 32	text=0.0.0 lines=1
+32 -1042 60 32	text=Build lines=1
+32 -1006 17 32	text=0 lines=1
+32 -957 121 32	text=Bundle-ID lines=1
+32 -921 135 32	text=Unbekannt lines=1
+32 -841 338 68	text=Kein medizinisches Hilfsmittel lines=2
+32 -760 321 32	text=Bitte vor der Nutzung lesen. lines=1
+64 -704 306 248	text=HealthLog ist nicht für die Diagnose, Behandlung oder Vorbeugung von Krankheiten bestimmt. Die App ersetzt keine medizinische Untersuchung. lines=7
+64 -439 306 284	text=Triff keine gesundheitlichen Entscheidungen allein auf Basis dieser App. Bei Beschwerden oder Fragen zu deinen Werten wende dich an eine Ärztin oder einen Arzt. lines=8
+64 -139 306 464	text=Trends, Insights und Coach-Antworten basieren auf deinen erfassten und aus Health Connect gelesenen Werten. Sie sind beschreibende Zusammenfassungen (keine ärztliche Beurteilung) und können durch Mess- oder Eingabefehler ungenau sein. lines=13
+32 341 338 61	text=Im Notfall wähle den lokalen Notruf. lines=2
+32 450 65 32	text=Links lines=1
+32 509 264 32	text=Datenschutzerklärung lines=1
+32 569 184 32	text=Dokumentation lines=1
+32 623 307 68	text=Medizinische Quellen & Referenzen lines=2
+32 713 106 32	text=Lizenzen lines=1
+32 842 264 32	text=Support-Info kopieren lines=1
+32 882 338 61	text=Kopiert. Füge sie in deine Support-Anfrage ein. lines=2
+32 959 338 221	text=Kopiert App- und Android-Version, die Server-Version und die IDs der letzten Fehler für eine Support-Anfrage. Ohne Namen, E-Mail, Serveradresse und Gesundheitswerte. lines=7
+182 74 39 20	text=Über lines=1
+# germanLight
+32 -181 338 18	role=staticText label=HealthLog heading=True
+32 -63 338 18	role=staticText label=Version, 0.0.0
+32 -29 338 18	role=staticText label=Build, 0
+32 5 338 18	role=staticText label=Bundle-ID, Unbekannt
+16 55 370 441	id=settings.about.disclaimerCard role=other
+32 71 338 18	role=staticText label=Kein medizinisches Hilfsmittel heading=True
+32 101 190 18	role=staticText label=Bitte vor der Nutzung lesen.
+32 143 338 78	role=staticText label=HealthLog ist nicht für die Diagnose, Behandlung oder Vorbeugung von Krankheiten bestimmt. Die App ersetzt keine medizinische Untersuchung.
+32 237 338 78	role=staticText label=Triff keine gesundheitlichen Entscheidungen allein auf Basis dieser App. Bei Beschwerden oder Fragen zu deinen Werten wende dich an eine Ärztin oder einen Arzt.
+32 331 338 118	role=staticText label=Trends, Insights und Coach-Antworten basieren auf deinen erfassten und aus Health Connect gelesenen Werten. Sie sind beschreibende Zusammenfassungen (keine ärztliche Beurteilung) und können durch Mess- oder Eingabefehler ungenau sein.
+32 465 201 14	role=staticText label=Im Notfall wähle den lokalen Notruf.
+32 528 338 18	role=staticText label=Links heading=True
+32 566 338 44	id=settings.about.privacyLink role=button actionable=True
+32 566 338 44	role=staticText label=Datenschutzerklärung
+32 626 338 44	id=settings.about.docsLink role=button actionable=True
+32 626 338 44	role=staticText label=Dokumentation
+32 686 338 44	id=settings.about.medicalSourcesLink role=button actionable=True
+32 686 338 44	role=staticText label=Medizinische Quellen & Referenzen
+32 746 338 44	id=settings.about.licensesLink role=button actionable=True
+32 746 338 44	role=staticText label=Lizenzen
+32 830 338 44	id=settings.about.copySupportInfo role=button actionable=True
+32 830 338 44	role=staticText label=Support-Info kopieren
+32 882 264 14	id=settings.about.supportInfoCopied role=staticText label=Kopiert. Füge sie in deine Support-Anfrage ein.
+32 912 338 46	role=staticText label=Kopiert App- und Android-Version, die Server-Version und die IDs der letzten Fehler für eine Support-Anfrage. Ohne Namen, E-Mail, Serveradresse und Gesundheitswerte.
+182 74 39 20	role=staticText label=Über heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+32 -181 338 18	text=HealthLog lines=1
+32 -63 53 18	text=Version lines=1
+333 -63 37 18	text=0.0.0 lines=1
+32 -29 35 18	text=Build lines=1
+360 -29 10 18	text=0 lines=1
+32 5 70 18	text=Bundle-ID lines=1
+292 5 78 18	text=Unbekannt lines=1
+32 71 338 18	text=Kein medizinisches Hilfsmittel lines=1
+32 101 190 18	text=Bitte vor der Nutzung lesen. lines=1
+64 143 306 78	text=HealthLog ist nicht für die Diagnose, Behandlung oder Vorbeugung von Krankheiten bestimmt. Die App ersetzt keine medizinische Untersuchung. lines=4
+64 237 306 78	text=Triff keine gesundheitlichen Entscheidungen allein auf Basis dieser App. Bei Beschwerden oder Fragen zu deinen Werten wende dich an eine Ärztin oder einen Arzt. lines=4
+64 331 306 118	text=Trends, Insights und Coach-Antworten basieren auf deinen erfassten und aus Health Connect gelesenen Werten. Sie sind beschreibende Zusammenfassungen (keine ärztliche Beurteilung) und können durch Mess- oder Eingabefehler ungenau sein. lines=6
+32 465 201 14	text=Im Notfall wähle den lokalen Notruf. lines=1
+32 528 338 18	text=Links lines=1
+32 579 155 18	text=Datenschutzerklärung lines=1
+32 579 0 0	text=Datenschutzerklärung
+32 639 107 18	text=Dokumentation lines=1
+32 639 0 0	text=Dokumentation
+32 699 248 18	text=Medizinische Quellen & Referenzen lines=1
+32 699 0 0	text=Medizinische Quellen & Referenzen
+32 759 63 18	text=Lizenzen lines=1
+32 759 0 0	text=Lizenzen
+70 843 155 18	text=Support-Info kopieren lines=1
+32 839 0 0	text=Support-Info kopieren
+32 882 264 14	text=Kopiert. Füge sie in deine Support-Anfrage ein. lines=1
+32 912 338 46	text=Kopiert App- und Android-Version, die Server-Version und die IDs der letzten Fehler für eine Support-Anfrage. Ohne Namen, E-Mail, Serveradresse und Gesundheitswerte. lines=3
+182 74 39 20	text=Über lines=1
+# koreanLight
+32 -157 338 18	role=staticText label=HealthLog heading=True
+32 -39 338 22	role=staticText label=버전, 0.0.0
+32 -1 338 18	role=staticText label=Build, 0
+32 33 338 22	role=staticText label=번들 ID, 알 수 없음
+16 87 370 404	id=settings.about.disclaimerCard role=other
+32 103 338 22	role=staticText label=의료기기 아님 heading=True
+32 137 157 22	role=staticText label=사용 전에 꼭 읽어 주세요.
+32 184 338 62	role=staticText label=HealthLog는 질병을 진단, 치료, 예방하기 위한 앱이 아니에요. 이 앱은 의학적 진찰을 대신하지 않아요.
+32 262 338 62	role=staticText label=이 앱만으로 건강 관련 결정을 내리지 마세요. 증상이 있거나 수치에 대해 궁금한 점이 있으면 의사와 상담하세요.
+32 340 338 102	role=staticText label=추세, 인사이트, 코치 답변은 내가 기록한 값과 Health Connect에서 읽어 온 값을 바탕으로 만들어져요. 이는 설명용 요약(의학적 평가 아님)이며, 측정이나 입력 오류로 인해 정확하지 않을 수 있어요.
+32 458 233 18	role=staticText label=응급 상황에서는 지역 응급 번호로 전화하세요.
+32 524 338 22	role=staticText label=링크 heading=True
+32 566 338 44	id=settings.about.privacyLink role=button actionable=True
+32 566 338 44	role=staticText label=개인정보 처리방침
+32 626 338 44	id=settings.about.docsLink role=button actionable=True
+32 626 338 44	role=staticText label=도움말 문서
+32 686 338 44	id=settings.about.medicalSourcesLink role=button actionable=True
+32 686 338 44	role=staticText label=의학 출처 및 참고 문헌
+32 746 338 44	id=settings.about.licensesLink role=button actionable=True
+32 746 338 44	role=staticText label=라이선스
+32 830 338 44	id=settings.about.copySupportInfo role=button actionable=True
+32 830 338 44	role=staticText label=지원 정보 복사
+32 882 200 18	id=settings.about.supportInfoCopied role=staticText label=복사했어요. 지원 요청에 붙여 넣으세요.
+32 916 338 34	role=staticText label=지원 요청을 위해 앱 및 Android 버전, 서버 버전, 최근 오류의 ID를 복사해요. 이름, 이메일, 서버 주소, 건강 수치는 포함되지 않아요.
+185 72 32 25	role=staticText label=정보 heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+32 -157 338 18	text=HealthLog lines=1
+32 -39 28 22	text=버전 lines=1
+333 -36 37 18	text=0.0.0 lines=1
+32 -1 35 18	text=Build lines=1
+360 -1 10 18	text=0 lines=1
+32 33 46 22	text=번들 ID lines=1
+306 33 64 22	text=알 수 없음 lines=1
+32 103 338 22	text=의료기기 아님 lines=1
+32 137 157 22	text=사용 전에 꼭 읽어 주세요. lines=1
+64 184 306 62	text=HealthLog는 질병을 진단, 치료, 예방하기 위한 앱이 아니에요. 이 앱은 의학적 진찰을 대신하지 않아요. lines=3
+64 262 306 62	text=이 앱만으로 건강 관련 결정을 내리지 마세요. 증상이 있거나 수치에 대해 궁금한 점이 있으면 의사와 상담하세요. lines=3
+64 340 306 102	text=추세, 인사이트, 코치 답변은 내가 기록한 값과 Health Connect에서 읽어 온 값을 바탕으로 만들어져요. 이는 설명용 요약(의학적 평가 아님)이며, 측정이나 입력 오류로 인해 정확하지 않을 수 있어요. lines=5
+32 458 233 18	text=응급 상황에서는 지역 응급 번호로 전화하세요. lines=1
+32 524 338 22	text=링크 lines=1
+32 577 114 22	text=개인정보 처리방침 lines=1
+32 577 0 0	text=개인정보 처리방침
+32 637 73 22	text=도움말 문서 lines=1
+32 637 0 0	text=도움말 문서
+32 697 140 22	text=의학 출처 및 참고 문헌 lines=1
+32 697 0 0	text=의학 출처 및 참고 문헌
+32 757 55 22	text=라이선스 lines=1
+32 757 0 0	text=라이선스
+70 841 91 22	text=지원 정보 복사 lines=1
+32 839 0 0	text=지원 정보 복사
+32 882 200 18	text=복사했어요. 지원 요청에 붙여 넣으세요. lines=1
+32 916 338 34	text=지원 요청을 위해 앱 및 Android 버전, 서버 버전, 최근 오류의 ID를 복사해요. 이름, 이메일, 서버 주소, 건강 수치는 포함되지 않아요. lines=2
+185 72 32 25	text=정보 lines=1

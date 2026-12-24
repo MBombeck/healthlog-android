@@ -27,6 +27,7 @@ import dev.healthlog.android.designsystem.RoundedRectangle
 import dev.healthlog.android.designsystem.localizedString
 import dev.healthlog.android.stores.AppContainer
 import dev.healthlog.android.stores.MoreRoute
+import dev.healthlog.android.stores.SettingsRoute
 import dev.healthlog.android.util.Bundle
 import dev.healthlog.android.util.absoluteString
 
@@ -45,6 +46,7 @@ fun SettingsAboutScreen(container: AppContainer, onBack: () -> Unit) = HLNavigat
             HLIconTextRow("function", localizedString("appstore.disclaimer.methodology"))
         }
         LinksCard(container)
+        SupportCard(container)
     }
 }
 
@@ -74,13 +76,15 @@ private fun LinksCard(container: AppContainer) = HLCard(localizedString("Links")
     HLSettingsActionRow(localizedString("settings.about.medicalSources"), HLSettingsActionRow.Presents.push, Modifier.testTag("settings.about.medicalSourcesLink")) {
         container.appRouter.morePath += MoreRoute.medicalSources
     }
+    HLSettingsActionRow(localizedString("settings.about.licenses"), HLSettingsActionRow.Presents.push, Modifier.testTag("settings.about.licensesLink")) {
+        container.appRouter.morePath += SettingsRoute.licenses
+    }
 }
 
-// omitted: supportInfoState, supportCard: the report for the support, with the settings package
+// inlined: supportInfoState, supportCard: SettingsAboutScreen+SupportInfo.kt
 // inlined: privacyPolicyURL, linkRow, buildMetadata, appVersionString, buildNumberString, bundleIdentifierString: read in place
 // omitted: HLRowLayout, hlText, t_not_available_67a9: the row of a link without a server; somebody signed in always has one
 // inlined: unknownValue: read in place; somebody signed in always has a server
-// omitted: settings_about_licenses, settings.about.licensesLink: the list of the libraries has to be made for Android first; it comes with the settings package and before anybody gets the app
 // inlined: MedicalSourcesScreen: pushed as a route
-// omitted: SettingsLicensesScreen: the list of the Android libraries has to be written before anybody gets the app
+// inlined: SettingsLicensesScreen: pushed as a route
 // omitted: role footnote 0 of 1: of the row without a server, see above

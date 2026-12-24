@@ -75,7 +75,7 @@ class AICapabilityGateTests {
     @Test
     fun `the block of an account goes with the account`() {
         val gate = AICapabilityGate(block(AICapabilityKey.coach to closed(AIUnavailableReason.operatorDisabled)))
-        ModuleGate().apply { aiCapabilityGate = gate }.clearOnLogout()
+        ModuleGate(aiCapabilityGate = gate).clearOnLogout()
         assertFalse(gate.reportsCapabilities)
         assertTrue(gate.offersEntryPoint(AICapabilityKey.coach))
     }

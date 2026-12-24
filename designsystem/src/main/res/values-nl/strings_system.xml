@@ -6,4 +6,5 @@
     <string name="calendar_previous_month">Vorige maand</string>
     <string name="calendar_next_month">Volgende maand</string>
     <string name="calendar_choose_month">Kies maand en jaar</string>
+    <string name="search_clear">Wis tekst</string>
 </resources>

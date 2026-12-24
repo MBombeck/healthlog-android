@@ -11,7 +11,8 @@
 # only read. HEAVY may name a command the build runs under.
 set -eu
 here="$(cd "$(dirname "$0")" && pwd)"
-values="$here/../../data/src/test/resources/requests"
+# VALUES writes them somewhere else, to look at a new flow before it replaces anything.
+values="${VALUES:-$here/../../data/src/test/resources/requests}"
 build="$(mktemp -d)"
 trap 'rm -rf "$build"' EXIT
 
@@ -30,7 +31,7 @@ awk '/func seedSkippedRows/ { print $0 "}"; skip = 1; next } skip && /^        }
 mkdir "$build/Sources/requests/stores"
 for file in Stores/MedicationsStore*.swift Stores/MedicationDetailStore*.swift Stores/ChartDetailStore*.swift \
     Stores/MedicationVisibilityStore.swift Stores/MedicationSlotMaterializationGate.swift Stores/UndoCoordinator.swift \
-    Services/AuthenticatedSessionLease.swift Services/MedicationReminderCompletion.swift DesignSystem/HLTimeFormat.swift \
+    Services/AuthenticatedSessionLease.swift Services/MedicationReminderCompletion.swift DesignSystem/HLTimeFormat.swift DesignSystem/HLDateFormat.swift \
     Screens/Charts/MetricChartMath.swift Screens/Medications/MedicationQuickIntakeValues.swift \
     WidgetShared/ExternalTakeLog.swift WidgetShared/MedicationDoseVocabulary.swift; do
     for swift in "$build/ios/HealthLog/"$file; do
@@ -38,6 +39,16 @@ for file in Stores/MedicationsStore*.swift Stores/MedicationDetailStore*.swift S
             | awk '/^(public )?extension AppContainer \{/ { skip = 1 } !skip { print } skip && /^\}$/ { skip = 0 }' \
             > "$build/Sources/requests/stores/$(basename "$swift")"
     done
+done
+
+# Two repositories the core leaves out, because their answers are declared beside a screen.
+for name in Passkey:PasskeyEntry:PasskeyManagementScreen Withings:WithingsStatus:WithingsIntegrationScreen; do
+    repository="${name%%:*}" screen="${name##*:}" answer="${name#*:}" && answer="${answer%%:*}"
+    {
+        echo "import Foundation" && echo "@testable import HealthLogCore"
+        grep -v "^import " "$build/ios/HealthLog/Repositories/${repository}Repository.swift"
+        awk -v start="^public struct $answer:" '$0 ~ start { on = 1 } on { print } on && /^}$/ { exit }' "$build/ios/HealthLog/Screens/Settings/$screen.swift"
+    } > "$build/Sources/requests/stores/${repository}Repository.swift"
 done
 
 cd "$build"
@@ -56,4 +67,4 @@ python3 "$here/../../port/portmap.py" --ios "$ios" stamp "$world"/*.json
 "$run" "$values" -uitest-hermetic -uitest-marketing -uitest-sweep -uitest-area-meds -uitest-bp-tod
 "$run" "$values" -uitest-auth-journey -uitest-weblogin
 "$run" "$values" -uitest-auth-journey -uitest-mfa-challenge
-python3 "$here/../../port/portmap.py" --ios "$ios" stamp "$values"/*.json
+[ -n "${VALUES:-}" ] || python3 "$here/../../port/portmap.py" --ios "$ios" stamp "$values"/*.json

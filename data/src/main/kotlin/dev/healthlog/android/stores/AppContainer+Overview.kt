@@ -37,7 +37,6 @@ import dev.healthlog.android.repositories.SleepInsightsRepository
 import dev.healthlog.android.repositories.SleepNightRepository
 import dev.healthlog.android.repositories.TimelineRepository
 import dev.healthlog.android.repositories.recent
-import dev.healthlog.android.services.AIConsentStore
 import dev.healthlog.android.services.APIClient
 import dev.healthlog.android.services.APIClientProtocol
 import dev.healthlog.android.services.APIRequest
@@ -45,7 +44,6 @@ import dev.healthlog.android.services.AuthenticatedSessionLeaseRegistry
 import dev.healthlog.android.services.DoctorReportService
 import dev.healthlog.android.services.DoctorReportTmpSweeper
 import dev.healthlog.android.services.HealthRecordExporter
-import dev.healthlog.android.services.KeychainStoring
 import dev.healthlog.android.services.ReportFiles
 import dev.healthlog.android.services.ai.CoachServerService
 import dev.healthlog.android.services.personalrecords.PersonalRecordsDerivedSourceLive
@@ -65,13 +63,14 @@ class OverviewArea(
     private val api: APIClient,
     swr: SWRCoordinator,
     outbox: OutboxQueue,
-    keychain: KeychainStoring,
     private val defaults: UserDefaults,
     measurementsRepo: MeasurementsRepository,
     ownerIDProvider: () -> String?,
     authenticatedSessionRegistry: AuthenticatedSessionLeaseRegistry,
     /** The switch of the coach opens and closes its module, and a part of a report goes with its area. */
     private val moduleGate: ModuleGate,
+    /** What the account may do with AI. The module gate fills it. */
+    val aiCapabilityGate: AICapabilityGate,
     /** Whether the person agreed on this phone that the provider of the account may write the briefing. What the server reports about AI does not answer that. */
     briefingConsent: () -> Boolean,
 ) {
@@ -91,9 +90,6 @@ class OverviewArea(
     val doctorReport = DoctorReportService(api)
     val healthRecordExporter = HealthRecordExporter(api)
 
-    /** What the account may do with AI. The module gate fills it. */
-    val aiCapabilityGate = AICapabilityGate()
-    val aiConsentStore = AIConsentStore(keychain, defaults = defaults)
     val dashboardLayoutStore = DashboardLayoutStore(dashboardRepo, swr = swr, defaults = defaults)
     val dashboardStore = DashboardStore(
         dashboardRepo,
@@ -209,7 +205,7 @@ class OverviewArea(
 
     val logoutClearables: List<LogoutClearable>
         get() = listOf(
-            aiCapabilityGate, aiConsentStore, dashboardStore, dashboardLayoutStore, dailyDigestStore, dailyBriefingStore, healthScoreStore,
+            dashboardStore, dashboardLayoutStore, dailyDigestStore, dailyBriefingStore, healthScoreStore,
             dismissedHintsStore, clinicalSignalsStore,
             correlationsDiscoveryStore, derivedInsightsStore, ecgStore, insightsLayoutStore, intradayPulseStore, narrativeStore,
             recoveryInsightsStore, rhythmEventsStore, sleepInsightsStore, coachConversationHistoryStore, coachFactsStore, coachNudgeStore,

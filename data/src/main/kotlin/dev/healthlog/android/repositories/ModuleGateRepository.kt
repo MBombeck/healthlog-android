@@ -9,7 +9,6 @@ import dev.healthlog.android.util.HandWrittenCodable
 import dev.healthlog.android.util.KeyedDecodingContainer
 import dev.healthlog.android.util.tryOrNull
 import kotlinx.serialization.Serializable
-import kotlinx.serialization.json.JsonObject
 
 /** What `GET /api/auth/me` says about the modules and the server. */
 @Serializable(with = AuthMeModules.Serializer::class)
@@ -22,8 +21,7 @@ data class AuthMeModules(
     val features: ServerFeatures? = null,
     /** The account's span for "remind me later". */
     val medicationSnoozeMinutes: Int? = null,
-    /** The server has an [ai] block: it knows what the account may do with AI and resolves the consent. */
-    val reportsAICapabilities: Boolean = false,
+    /** What the account may do with AI. Null on a server that says nothing about it. */
     val ai: AIAccountBlock? = null,
 ) {
     internal object Serializer : HandWrittenCodable<AuthMeModules>("AuthMeModules") {
@@ -33,7 +31,6 @@ data class AuthMeModules(
             updatedAt = c.decodeIfPresent<String>("updatedAt"),
             features = tryOrNull { c.decodeIfPresent<ServerFeatures>("features") },
             medicationSnoozeMinutes = tryOrNull { c.decodeIfPresent<SnoozePrefs>("notificationPrefs") }?.medication?.minutes,
-            reportsAICapabilities = tryOrNull { c.decodeIfPresent<JsonObject>("ai") } != null,
             ai = tryOrNull { c.decodeIfPresent<AIAccountBlock>("ai") },
         )
     }
@@ -77,6 +74,5 @@ class ModuleGateRepository(private val api: APIClientProtocol) {
         api.send(APIRequest.get<AuthMeModules>("/api/auth/me/modules")).updatedAt.also { baseUpdatedAt = it }
 }
 
-// omitted: ai: what the AI block of the account says, with the coach package; that there is one is `reportsAICapabilities`
 // inlined: ModulesPatchDTO, WireKey, intValue, stringValue: a map is its own body here
 // omitted: prefs: `notificationPrefs`, read in one line

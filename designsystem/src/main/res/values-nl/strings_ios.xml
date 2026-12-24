@@ -418,7 +418,7 @@
     <string name="t_couldn_t_start_the_whoop_connection_plea_ec8e">Kan de verbinding met WHOOP niet starten. Probeer het opnieuw.</string>
     <string name="t_count_37ba">Aantal</string>
     <string name="t_create_4759">Aanmaken</string>
-    <string name="t_create_a_whoop_developer_app_at_develope_823e">Maak een WHOOP-ontwikkelaarsapp aan op developer.whoop.com en plak hier de Client-ID en het clientgeheim. Ze worden versleuteld op je server bewaard en nooit op deze iPhone.</string>
+    <string name="t_create_a_whoop_developer_app_at_develope_823e">Maak een WHOOP-ontwikkelaarsapp aan op developer.whoop.com en plak hier de Client-ID en het clientgeheim. Ze worden versleuteld op je server bewaard en nooit op deze telefoon.</string>
     <string name="t_create_new_tag_dc7d">Nieuwe tag aanmaken</string>
     <string name="t_create_token_5d8e">Token aanmaken</string>
     <string name="t_create_your_healthlog_account_on_the_sel_8369">Maak je HealthLog-account aan op de geselecteerde server. Daarna kun je inloggen met een toegangssleutel, e-mail of allebei.</string>
@@ -589,7 +589,7 @@
     <string name="t_external_ai_41e4">Externe AI</string>
     <string name="t_external_assistants_can_connect_with_a_v_132d">Externe assistenten kunnen verbinding maken met geldige inloggegevens.</string>
     <string name="t_fev1_d6f4">FEV1</string>
-    <string name="t_face_id_touch_id_or_device_passcode_are_8ec3">Face ID, Touch ID of de toegangscode van het apparaat zijn niet beschikbaar op dit apparaat. Schakel ze in via Instellingen of log hier uit.</string>
+    <string name="t_face_id_touch_id_or_device_passcode_are_8ec3">Deze telefoon heeft geen schermvergrendeling. Stel er een in via de instellingen van de telefoon of log hier uit.</string>
     <string name="t_falls_b82f">Valpartijen</string>
     <string name="t_fasting_94cc">Nuchter</string>
     <string name="t_fat_mass_1167">Vetmassa</string>
@@ -1050,7 +1050,7 @@
     <string name="t_on_your_worse_days_your_tended_to_run_hi_e94f">Op dagen met een slechtere score voor %1$s lag %2$s meestal hoger.</string>
     <string name="t_on_your_worse_days_your_tended_to_run_lo_843d">Op dagen met een slechtere score voor %1$s lag %2$s meestal lager.</string>
     <string name="t_on_device_e624">Op het apparaat</string>
-    <string name="t_on_device_and_ai_coaching_98ea">Coaching op het apparaat en met AI.</string>
+    <string name="t_on_device_and_ai_coaching_98ea">Coaching met AI.</string>
     <string name="t_on_device_coach_explains_your_data_witho_02bf">Coach op het apparaat die je gegevens uitlegt zonder cloud.</string>
     <string name="t_on_device_intelligence_9593">Intelligentie op het apparaat</string>
     <string name="t_on_device_suggestions_are_not_available_e134">Suggesties op het apparaat zijn niet beschikbaar op dit apparaat.</string>
@@ -1401,7 +1401,7 @@
     <string name="t_sync_with_your_other_devices_is_disrupte_9ac7">De synchronisatie met je andere apparaten is sinds %1$s verstoord. Kijk in HealthLog voordat je een dosis neemt.</string>
     <string name="t_sync_with_your_other_devices_is_disrupte_c077">De synchronisatie met je andere apparaten is verstoord. Kijk in HealthLog voordat je een dosis neemt.</string>
     <string name="t_synced_from_apple_watch_b7d0">Gesynchroniseerd vanaf de Apple Watch</string>
-    <string name="t_synced_via_icloud_keychain_ba95">Gesynchroniseerd via iCloud-sleutelhanger</string>
+    <string name="t_synced_via_icloud_keychain_ba95">Gesynchroniseerd tussen je apparaten</string>
     <string name="t_system_6725">Systeem</string>
     <string name="t_system_settings_1f87">Systeeminstellingen</string>
     <string name="t_system_notice_e37c">Systeemmelding</string>
@@ -1568,7 +1568,7 @@
     <string name="t_visceral_a348">Visceraal</string>
     <string name="t_visceral_fat_a330">Visceraal vet</string>
     <string name="t_vitals_85ff">Vitale functies</string>
-    <string name="t_vitamins_minerals_water_and_caffeine_fro_3a2f">Vitaminen, mineralen, water en cafeïne uit Apple Health.</string>
+    <string name="t_vitamins_minerals_water_and_caffeine_fro_3a2f">Vitaminen, mineralen, water en cafeïne uit Health Connect.</string>
     <string name="t_voice_logging_phrases_automations_728d">Registreren met je stem, zinnen, automatiseringen</string>
     <string name="t_vomiting_f44c">Braken</string>
     <string name="t_vorschlag_laut_rotationsplan_4d60">Suggestie volgens rotatieschema: %1$s</string>
@@ -3825,6 +3825,7 @@
     <string name="integration_overview_brings_email">Herinneringen per e-mail</string>
     <string name="integration_overview_brings_garmin">Slaap, HRV, stress, activiteit</string>
     <string name="t_integration_overview_brings_google_healt_e9d3">Fitbit en Pixel Watch</string>
+    <string name="t_integration_overview_brings_health_conne_b3de">Health Connect, via de Android-app</string>
     <string name="t_integration_overview_brings_health_conne_cc59">Health Connect-export uit WebDAV of Nextcloud</string>
     <string name="integration_overview_brings_nightscout">Continue glucose</string>
     <string name="integration_overview_brings_ntfy">Een ntfy-onderwerp</string>
@@ -5234,7 +5235,7 @@
     <string name="t_ms_f785">ms</string>
     <string name="t_near_peak_d875">bijna maximaal</string>
     <string name="nightscout_allowprivatehost">Privéhost / LAN-host toestaan</string>
-    <string name="nightscout_formintro">Voer de URL van je Nightscout-instantie in en, als die erom vraagt, een API-token. Ze worden versleuteld op je server bewaard en nooit op deze iPhone.</string>
+    <string name="nightscout_formintro">Voer de URL van je Nightscout-instantie in en, als die erom vraagt, een API-token. Ze worden versleuteld op je server bewaard en nooit op deze telefoon.</string>
     <string name="nightscout_tokenplaceholder">API-token (optioneel)</string>
     <string name="nightscout_urlplaceholder">Instantie-URL (https://…)</string>
     <string name="notif_lockscreen_hidename_footer">Herinneringen tonen dan een algemene aanduiding in plaats van de naam van het medicijn.</string>
@@ -6137,9 +6138,9 @@
     <string name="settings_about_medicalsources">Medische bronnen en referenties</string>
     <string name="settings_about_support_copied">Gekopieerd. Plak het in je ondersteuningsverzoek.</string>
     <string name="settings_about_support_copy">Ondersteuningsinfo kopiëren</string>
-    <string name="settings_about_support_footer">Kopieert de app- en iOS-versie, de serverversie en de ID\'s van de laatste fouten, voor een ondersteuningsverzoek. Geen naam, e-mailadres, serveradres of gezondheidswaarden.</string>
+    <string name="settings_about_support_footer">Kopieert de app- en Android-versie, de serverversie en de ID\'s van de laatste fouten, voor een ondersteuningsverzoek. Geen naam, e-mailadres, serveradres of gezondheidswaarden.</string>
     <string name="settings_account_resetdata_rowsubtitle">Je account en inloggen blijven</string>
-    <string name="settings_advanced_biometriclock_description">Vraagt om Face ID of Touch ID telkens als je de app opent of ernaar terugkeert.</string>
+    <string name="settings_advanced_biometriclock_description">Vraagt om vingerafdruk, gezicht of de code van de telefoon telkens als je de app opent of ernaar terugkeert.</string>
     <string name="settings_ai_reasoning_error">De denkdiepte kon niet worden gewijzigd. Probeer het opnieuw.</string>
     <string name="settings_ai_reasoning_explainer">Dieper nadenken betekent preciezere antwoorden en iets langer wachten.</string>
     <string name="settings_ai_reasoning_level_high">Hoog</string>
@@ -6545,7 +6546,7 @@
     <string name="settings_passkeys_rename_save">Opslaan</string>
     <string name="settings_passkeys_rename_title">Naam toegangssleutel wijzigen</string>
     <string name="settings_passkeys_title">Toegangssleutels</string>
-    <string name="settings_passkeys_web_footer">Passkeys voeg je in de browser toe, daarna is Face ID genoeg om in te loggen.</string>
+    <string name="settings_passkeys_web_footer">Passkeys voeg je in de browser toe. Daarna is je vingerafdruk of gezicht daar genoeg om in te loggen.</string>
     <string name="settings_passkeys_web_link">Openen in browser</string>
     <string name="settings_passkeys_web_title">Toegangssleutel toevoegen</string>
     <string name="settings_profile_photo_remove_confirm_title">Foto verwijderen?</string>
@@ -6654,6 +6655,12 @@
     <string name="settings_support_pending_empty">iOS heeft op dit moment geen lokale melding gepland.</string>
     <string name="settings_support_pending_title">ID\'s van geplande meldingen</string>
     <string name="settings_support_title">Supportgegevens</string>
+    <string name="settings_timezone_follow_accept">Overnemen</string>
+    <string name="settings_timezone_follow_decline">Behouden</string>
+    <string name="t_settings_timezone_follow_prompt_95e8">Je apparaat staat nu in de tijdzone %1$s. Moet je account die volgen, zodat herinneringen op de lokale tijd komen?</string>
+    <string name="settings_timezone_footer">Herinneringen, daggrenzen en rapporten volgen deze tijdzone.</string>
+    <string name="settings_timezone_search">Plaats zoeken</string>
+    <string name="settings_timezone_title">Tijdzone</string>
     <string name="settings_time_format_auto">Automatisch</string>
     <string name="settings_time_format_h12">12-uursklok</string>
     <string name="settings_time_format_h24">24-uursklok</string>
@@ -6665,6 +6672,7 @@
     <string name="settings_week_start_monday">Maandag</string>
     <string name="settings_week_start_saturday">Zaterdag</string>
     <string name="settings_week_start_sunday">Zondag</string>
+    <string name="settings_week_start_title">Eerste dag van de week</string>
     <string name="setup_areas_activity">Activiteit en trainingen</string>
     <string name="setup_areas_bloodpressure">Bloeddruk</string>
     <string name="setup_areas_body">Kies er zoveel als je wilt; ze bepalen welke modules aan staan.</string>

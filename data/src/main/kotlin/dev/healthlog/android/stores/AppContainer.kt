@@ -7,7 +7,11 @@ import dev.healthlog.android.cache.CacheInvalidator
 import dev.healthlog.android.cache.SWRCache
 import dev.healthlog.android.cache.SWRCoordinator
 import dev.healthlog.android.models.MetricKind
+import dev.healthlog.android.repositories.AIProviderRepository
+import dev.healthlog.android.repositories.AccountDataResetRepository
+import dev.healthlog.android.repositories.AccountSecurityRepository
 import dev.healthlog.android.repositories.AllergiesRepository
+import dev.healthlog.android.repositories.AvatarRepository
 import dev.healthlog.android.repositories.BloodPressureTimeOfDayRepository
 import dev.healthlog.android.repositories.ChartContextRepository
 import dev.healthlog.android.repositories.CoachReadRepository
@@ -28,6 +32,8 @@ import dev.healthlog.android.repositories.ModuleGateRepository
 import dev.healthlog.android.repositories.MoodRelationsRepository
 import dev.healthlog.android.repositories.MoodRepository
 import dev.healthlog.android.repositories.MoodTagCatalogRepository
+import dev.healthlog.android.repositories.NightscoutRepository
+import dev.healthlog.android.repositories.OAuthIntegrationRepository
 import dev.healthlog.android.repositories.OnboardingTourRepository
 import dev.healthlog.android.repositories.OutboxKind
 import dev.healthlog.android.repositories.OutboxPayloadCiphering
@@ -35,16 +41,22 @@ import dev.healthlog.android.repositories.OutboxQueue
 import dev.healthlog.android.repositories.OutboxReplayService
 import dev.healthlog.android.repositories.OutboxReplaySessionGate
 import dev.healthlog.android.repositories.OutboxStore
+import dev.healthlog.android.repositories.PasskeyRepository
 import dev.healthlog.android.repositories.QuestionnaireWordingRepository
 import dev.healthlog.android.repositories.SeizuresRepository
+import dev.healthlog.android.repositories.SessionsRepository
 import dev.healthlog.android.repositories.SettingsRepository
+import dev.healthlog.android.repositories.SourcePriorityRepository
 import dev.healthlog.android.repositories.SyncStateRepository
 import dev.healthlog.android.repositories.VaccinationsRepository
+import dev.healthlog.android.repositories.WhoopRepository
+import dev.healthlog.android.repositories.WithingsRepository
 import dev.healthlog.android.repositories.attachDeadLetterSink
 import dev.healthlog.android.repositories.attachDiscardSink
 import dev.healthlog.android.repositories.reconcileOwnDoseNotes
 import dev.healthlog.android.repositories.runOnce
 import dev.healthlog.android.repositories.setAlreadyTakenNotifier
+import dev.healthlog.android.services.AIConsentStore
 import dev.healthlog.android.services.APIClient
 import dev.healthlog.android.services.AuthService
 import dev.healthlog.android.services.AuthenticatedSessionLeaseRegistry
@@ -62,6 +74,8 @@ import dev.healthlog.android.services.Reachability
 import dev.healthlog.android.services.RefreshCoordinator
 import dev.healthlog.android.services.RefreshOutcome
 import dev.healthlog.android.services.ServerHealthSignal
+import dev.healthlog.android.services.StepUpElevationService
+import dev.healthlog.android.services.WhoopConnecting
 import dev.healthlog.android.services.isMfaEnrollmentHeld
 import dev.healthlog.android.services.probeHealth
 import dev.healthlog.android.services.setMfaEnrollmentHandler
@@ -97,6 +111,9 @@ class AppContainer(
     fileCipher: OutboxPayloadCiphering? = null,
     val deviceProfile: DeviceProfile = DeviceProfile.phone,
     httpClient: OkHttpClient = OkHttpClient(),
+    whoopConnector: WhoopConnecting? = null,
+    /** Whether the lock of the app is on until someone decides. Off on a phone without a lock of its own, which nobody could open again. */
+    lockByDefault: Boolean = true,
 ) {
     /** Read by pages, so it is Compose state. */
     var environment: AppEnvironment by mutableStateOf(environment)
@@ -169,7 +186,8 @@ class AppContainer(
     internal val onboardingTourRepo = OnboardingTourRepository(api)
     internal val mfaEnrollmentRepo = MfaEnrollmentRepository(api)
     val undoCoordinator = UndoCoordinator()
-    val moduleGate = ModuleGate(moduleGateRepo)
+    val aiCapabilityGate = AICapabilityGate()
+    val moduleGate = ModuleGate(moduleGateRepo, aiCapabilityGate = aiCapabilityGate)
 
     /** Labs, documents, visits, readings, nutrition, workouts and the journals of a GLP-1 medication. */
     val bodyData = BodyDataContainer(
@@ -193,6 +211,9 @@ class AppContainer(
     internal val seizuresRepo = SeizuresRepository(api)
     internal val environmentRepo = EnvironmentRepository(api)
     internal val diabetesRepo = DiabetesRepository(api)
+    internal val accountSecurityRepo = AccountSecurityRepository(api)
+    val accountDataResetRepo = AccountDataResetRepository(api)
+    internal val sourcePriorityRepo = SourcePriorityRepository(api)
     val outboxReplay = OutboxReplayService(
         outbox = outbox,
         medicationsRepo = medicationsRepo,
@@ -220,11 +241,13 @@ class AppContainer(
 
     // MARK: Stores
 
-    val authStore = AuthStore(auth = auth, keychain = keychain, authenticatedSessionRegistry = authenticatedSessionRegistry)
+    val authStore = AuthStore(auth = auth, keychain = keychain, authenticatedSessionRegistry = authenticatedSessionRegistry, defaults = defaults)
     val backendAvailability = BackendAvailability(authStore = authStore, hasServerAddress = environment.isServerConfigured)
     val appRouter = AppRouter()
     val syncStateStore = SyncStateStore(syncStateRepo)
     val alreadyTakenNotice = AlreadyTakenNoticeStore(defaults)
+    val aiConsentStore = AIConsentStore(keychain = keychain, defaults = defaults)
+    val aiProviderStore = AIProviderStore(AIProviderRepository(api), swr = swr)
     val medicationsStore = MedicationsStore(
         repo = medicationsRepo,
         swr = swr,
@@ -242,6 +265,7 @@ class AppContainer(
         swr = swr,
         authenticatedSessionRegistry = authenticatedSessionRegistry,
         userIDProvider = ownerIDProvider,
+        lockByDefault = lockByDefault,
     )
     val allergiesStore = AllergiesStore(allergiesRepo, undo = undoCoordinator)
     val familyHistoryStore = FamilyHistoryStore(familyHistoryRepo, undo = undoCoordinator)
@@ -257,6 +281,24 @@ class AppContainer(
     val mentalHealthStore = MentalHealthStore(mentalHealthRepo, questionnaireWordingRepo, serverDefaults = defaults)
     val cycleGate = CycleGate(settingsStore, moduleGate)
     val cycleStore = CycleStore(cycleRepo, cycleGate, backendAvailability)
+    val avatarStore = AvatarStore(AvatarRepository(api), refreshProfile = settingsStore::load)
+    val accountSecurityStore = AccountSecurityStore(accountSecurityRepo, StepUpElevationService(accountSecurityRepo), adoptSession = auth::adoptRotatedSession)
+    val sessionsStore = SessionsStore(SessionsRepository(api), serverVersion = accountSecurityRepo::serverVersion)
+    val passkeyManagementStore = PasskeyManagementStore(PasskeyRepository(api))
+    val sourcePriorityStore = SourcePriorityStore(sourcePriorityRepo)
+    val withingsIntegrationStore = WithingsIntegrationStore(WithingsRepository(api))
+    val whoopIntegrationStore = WhoopIntegrationStore(
+        repo = WhoopRepository(api),
+        connector = whoopConnector,
+        baseURLProvider = { this.environment.baseURL },
+        authenticatedSessionRegistry = authenticatedSessionRegistry,
+        userIDProvider = ownerIDProvider,
+    )
+    val ouraIntegrationStore = OuraIntegrationStore(OAuthIntegrationRepository(api, OAuthIntegrationRepository.Provider.oura))
+    val polarIntegrationStore = PolarIntegrationStore(OAuthIntegrationRepository(api, OAuthIntegrationRepository.Provider.polar))
+    val fitbitIntegrationStore = FitbitIntegrationStore(OAuthIntegrationRepository(api, OAuthIntegrationRepository.Provider.fitbit))
+    val stravaIntegrationStore = StravaIntegrationStore(OAuthIntegrationRepository(api, OAuthIntegrationRepository.Provider.strava))
+    val nightscoutIntegrationStore = NightscoutIntegrationStore(NightscoutRepository(api))
     val disclaimerAckStore = DisclaimerAckStore(disclaimerAckRepo)
     val onboardingTourStore = OnboardingTourStore(onboardingTourRepo, defaults = defaults)
     val mfaEnrollmentGateStore = MfaEnrollmentGateStore(mfaEnrollmentRepo, hold = MfaEnrollmentHoldControl.live(api), defaults = defaults)
@@ -270,12 +312,12 @@ class AppContainer(
         api = api,
         swr = swr,
         outbox = outbox,
-        keychain = keychain,
         defaults = defaults,
         measurementsRepo = measurementsRepo,
         ownerIDProvider = ownerIDProvider,
         authenticatedSessionRegistry = authenticatedSessionRegistry,
         moduleGate = moduleGate,
+        aiCapabilityGate = aiCapabilityGate,
         briefingConsent = ::briefingConsent,
     )
 
@@ -297,11 +339,10 @@ class AppContainer(
         medicationsRepo.profileTimeZoneProvider = { profileTimeZoneBox.current }
         bodyData.bind(authenticatedSessionRegistry, ownerIDProvider = ownerIDProvider)
         settingsStore.onProfileTimeZoneChange = profileTimeZoneBox::update
-        moduleGate.aiCapabilityGate = overview.aiCapabilityGate
         outboxReplay.insightsLayoutRepo = overview.insightsLayoutRepo
         outboxReplay.coachAboutMeRepo = overview.coachAboutMeRepo
         // A refusal of the server closes what it names in the same moment.
-        background.launch { api.setAIRefusalHandler { refusal -> withContext(Dispatchers.Main) { overview.aiCapabilityGate.applyRefusal(refusal) } } }
+        background.launch { api.setAIRefusalHandler { refusal -> withContext(Dispatchers.Main) { aiCapabilityGate.applyRefusal(refusal) } } }
         // A module the server calls off goes in the same moment.
         background.launch { api.setModuleDisabledHandler { module -> moduleGate.applyDisabled(wireKey = module) } }
         // The first refusal of a session raises the page in the same moment.
@@ -381,19 +422,18 @@ class AppContainer(
     /**
      * `statusFamilyConsentGate`, from `AppContainer+ChartDetail.swift`: a server
      * that reports what the account may do with AI resolves the consent itself.
-     * An older one leaves it to the app, and the app has no page yet where
-     * someone could agree. So it asks for nothing there.
+     * An older one leaves it to the app, which asks what was agreed to here.
      */
-    private fun statusFamilyConsent(): Boolean = moduleGate.reportsAICapabilities
+    private fun statusFamilyConsent(): Boolean =
+        moduleGate.reportsAICapabilities || briefingConsent()
 
     /**
      * The sync gate of `makeInsightsConsentGates`, from `AppContainer+AIConsentGate.swift`:
      * the provider of the account is known, and the person agreed to it on
      * this phone. A server that reports what the account may do with AI does
-     * not answer that, and opens nothing here. Which provider it is comes with
-     * the settings of the account; until then nobody is asked for a briefing.
+     * not answer that, and opens nothing here.
      */
-    private fun briefingConsent(): Boolean = false
+    private fun briefingConsent(): Boolean = aiProviderStore.config?.let { hasRequiredServerAIConsent(it, aiConsentStore) } == true
 
     /** The page of one kind. Every way to it goes through here. */
     fun makeChartDetailStore(kind: MetricKind): ChartDetailStore = ChartDetailStore(
@@ -405,24 +445,21 @@ class AppContainer(
     )
 }
 
-// omitted: accountDataResetRepo, accountSecurityRepo, accountSecurityStore, achievementsRepo, aiProviderRepo: each comes with its area
-// omitted: aiProviderStore, avatarRepo, avatarStore, backgroundSync, badgeRefreshCoalescer, chartsStore: each comes with its area
-// omitted: clinicalLabRecordsStore, dailyStatsForegroundThrottle, deepLinks, deliveryPreferencesStore, ecgHealthSyncStore: each comes with its area
-// omitted: ecgSync, emergencyWalletStore, fitbitIntegrationStore, fitbitRepo, foregroundCheapThrottle, healthKit: each comes with its area
-// omitted: healthKitDailyStatsSync, healthKitHRBucketSync, healthKitUploader, hkReadinessStore, legacyStandaloneDefaults: each comes with its area
-// omitted: legacyStandaloneStoreBase, liveHealthKitTodayStore, localDoctorReportStore, measurementCategoriesRepo: each comes with its area
-// omitted: medicationHealthSyncStore, medicationLiveActivityController, medicationReminderDelivery, moodHealthSyncStore: each comes with its area
-// omitted: nightscoutIntegrationStore, nightscoutRepo, notificationClearOnLogoutHook, notifications, nutrientDailySync: each comes with its area
-// omitted: onDeviceBriefingService, ouraIntegrationStore: each comes with its area
-// omitted: ouraRepo, ownerPartitionCleanup, passkeyManagementStore, passkeyRepo, polarIntegrationStore, polarRepo: each comes with its area
-// omitted: pushRelay, reminderPlanning, sessionEndedNoticeHook, sessionsRepo, sessionsStore, setupStore: each comes with its area
-// omitted: smartReminderPhraseService, spotlightCoordinator, stravaIntegrationStore, stravaRepo, trendObservationsService: each comes with its area
-// omitted: watchSession, wellnessCardVisibilityStore, whoopIntegrationStore, whoopRepo, widgetSnapshotWriter: each comes with its area
-// omitted: withingsIntegrationStore, withingsRepo: each comes with its area
-// inlined: achievementsStore, aiCapabilityGate, aiConsentStore, analyticsRepo, celebrationCoordinator, coachAboutMeRepo: overview
-// inlined: coachCadenceSuggestionsStore, coachNudgeStore, dailyBriefingStore, dashboardLayoutStore, dashboardRepo: overview
-// inlined: dashboardStore, dismissedHintsStore, doctorReport, doctorReportStore, healthScoreStore, insightsLayoutRepo: overview
-// inlined: insightsLayoutStore, serverStatsRepos, serverStatsStores, sleepInsightsRepo, sleepNightRepo: overview
+// omitted: achievementsRepo, backgroundSync, badgeRefreshCoalescer, chartsStore, clinicalLabRecordsStore: each comes with its area
+// omitted: dailyStatsForegroundThrottle, deepLinks, deliveryPreferencesStore, ecgHealthSyncStore, ecgSync: each comes with its area
+// omitted: emergencyWalletStore, foregroundCheapThrottle, healthKit, healthKitDailyStatsSync, healthKitHRBucketSync: each comes with its area
+// omitted: healthKitUploader, hkReadinessStore, legacyStandaloneDefaults, legacyStandaloneStoreBase: each comes with its area
+// omitted: liveHealthKitTodayStore, localDoctorReportStore, measurementCategoriesRepo, medicationHealthSyncStore: each comes with its area
+// omitted: medicationLiveActivityController, medicationReminderDelivery, moodHealthSyncStore, notificationClearOnLogoutHook: each comes with its area
+// omitted: notifications, nutrientDailySync, onDeviceBriefingService, ownerPartitionCleanup, pushRelay, reminderPlanning: each comes with its area
+// omitted: sessionEndedNoticeHook, setupStore, smartReminderPhraseService, spotlightCoordinator, trendObservationsService: each comes with its area
+// omitted: watchSession, wellnessCardVisibilityStore, widgetSnapshotWriter: each comes with its area
+// inlined: aiProviderRepo, avatarRepo, fitbitRepo, nightscoutRepo, ouraRepo, passkeyRepo, polarRepo, sessionsRepo: made for their stores, nobody else reads them
+// inlined: stravaRepo, whoopRepo, withingsRepo: made for their stores, nobody else reads them
+// inlined: achievementsStore, analyticsRepo, celebrationCoordinator, coachAboutMeRepo, coachCadenceSuggestionsStore: overview
+// inlined: coachNudgeStore, dailyBriefingStore, dashboardLayoutStore, dashboardRepo, dashboardStore, dismissedHintsStore: overview
+// inlined: doctorReport, doctorReportStore, healthScoreStore, insightsLayoutRepo, insightsLayoutStore, serverStatsRepos: overview
+// inlined: serverStatsStores, sleepInsightsRepo, sleepNightRepo: overview
 // omitted: customMetricsRepo, customMetricsStore, documentsRepo, documentsStore, glp1LocalRepo, imagingStore: stand in `bodyData`, with extensions of these names
 // omitted: injectionSitePrefsRepo, injectionSitePrefsStore, labsRepo, labsStore, measurementReminderRepo: stand in `bodyData`, with extensions of these names
 // omitted: measurementRemindersStore, measurementsStore, nutrientReadRepo, nutrientStore: stand in `bodyData`, with extensions of these names

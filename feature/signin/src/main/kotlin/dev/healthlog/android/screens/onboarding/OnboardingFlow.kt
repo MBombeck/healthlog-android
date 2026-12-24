@@ -14,10 +14,12 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.runtime.Composable
@@ -172,18 +174,21 @@ fun OnboardingFlow(container: AppContainer, modifier: Modifier = Modifier) {
     Column(modifier.fillMaxSize().background(HLColor.background)) {
         flow.RouteChrome()
         val spring = hlAnimation(swiftUISpring<IntOffset>(response = 0.3, dampingFraction = 0.85))
+        // The note takes the room of the system bar, so the step ends right above it.
+        val hasNote = flow.authStore.deletionReceipt != null
         AnimatedContent(
             targetState = flow.resolvedStep,
-            modifier = Modifier.weight(1f).fillMaxWidth(),
+            modifier = Modifier.weight(1f).fillMaxWidth().then(if (hasNote) Modifier.consumeWindowInsets(WindowInsets.navigationBars) else Modifier),
             // Forwards and back alike, as on iOS: the new step from the right, the old one to the left.
             transitionSpec = { ContentTransform(slideInHorizontally(spring) { it }, slideOutHorizontally(spring) { -it }, sizeTransform = null) },
             label = "step",
         ) { step ->
-            val bottom = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
+            val bottom = if (hasNote) 0.dp else WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
             CompositionLocalProvider(LocalSafeAreaInsets provides PaddingValues(bottom = bottom)) {
                 Box(Modifier.fillMaxSize()) { flow.Step(step, container) }
             }
         }
+        AccountDeletionReceiptNote(flow.authStore, Modifier.navigationBarsPadding())
     }
 }
 
@@ -260,4 +265,3 @@ private fun LoadingHandoffView() = Column(
 // omitted: fallbackDraft: there is always a container
 // omitted: resumePostAuthenticationRouteIfNeeded: onAppear
 // omitted: HealthKitPermissionStep, NotificationsPermissionStep, AISourceStep, AnamnesisStep, BaselineProfileStep: the steps after the sign-in come with their packages
-// omitted: AccountDeletionReceiptNote: deleting the account ends in the browser

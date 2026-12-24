@@ -45,6 +45,11 @@ data/src/test/resources/requests/records.family.json	1.7.0	1cdb382785e3684c	21a4
 data/src/test/resources/requests/seizures.read.json	1.7.0	1cdb382785e3684c	7970755d958d8bab
 data/src/test/resources/requests/seizures.write.json	1.7.0	1cdb382785e3684c	94356b86bf7f5f09
 data/src/test/resources/requests/session.refresh.json	1.7.0	1cdb382785e3684c	22a41217f231355e
+data/src/test/resources/requests/settings.access.json	1.7.0	1cdb382785e3684c	8b007e7f8c5a1c41
+data/src/test/resources/requests/settings.account.json	1.7.0	1cdb382785e3684c	22c50d14ad015ec8
+data/src/test/resources/requests/settings.assistant.json	1.7.0	1cdb382785e3684c	7ce0742b374155e5
+data/src/test/resources/requests/settings.integrations.json	1.7.0	1cdb382785e3684c	38522a030b149bf3
+data/src/test/resources/requests/settings.security.json	1.7.0	1cdb382785e3684c	ac41a852005a4aa4
 data/src/test/resources/requests/signIn.browser.json	1.7.0	1cdb382785e3684c	fb6e0f255ddad931
 data/src/test/resources/requests/signIn.identityProvider.json	1.7.0	1cdb382785e3684c	5af343f16834b986
 data/src/test/resources/requests/signIn.password.json	1.7.0	1cdb382785e3684c	094e1ba18027a7bb
@@ -64,7 +69,7 @@ port/vectors/values/dates.json	1.7.0	1cdb382785e3684c	09481290335735e9
 port/vectors/values/foundation.json	1.7.0	1cdb382785e3684c	8844c11155ddc85c
 port/vectors/values/motion.json	1.7.0	1cdb382785e3684c	3690e788dc384f5e
 port/vectors/values/string-names.json	1.7.0	1cdb382785e3684c	726a3e5ee997aded
-port/vectors/values/texts.json	1.7.0	1cdb382785e3684c	8001919b5f228611
+port/vectors/values/texts.json	1.7.0	1cdb382785e3684c	c89099822d95d304
 port/vectors/values/tokens.json	1.7.0	1cdb382785e3684c	1571d97b9eb1ba59
 tools/vectors/values/bodydata.json	1.7.0	1cdb382785e3684c	a22c89a65dc6193a
 tools/vectors/values/cards.json	1.7.0	1cdb382785e3684c	9df5e45aa53d15e5

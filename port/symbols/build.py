@@ -192,6 +192,130 @@ def forward_to_end(weight):
     return rounded(outside, 90) + rounded(inside, 20) + rounded(bar, stroke / 2), (0, 0, 1000, 1000)
 
 
+def crescent(moon, bite, hole=False):
+    """What is left of the disc `moon` once the disc `bite` is taken away, both as (x, y, radius)."""
+    (mx, my, mr), (bx, by, br) = moon, bite
+    apart = math.dist((mx, my), (bx, by))
+    along = (mr ** 2 - br ** 2 + apart ** 2) / (2 * apart)
+    across = math.sqrt(mr ** 2 - along ** 2)
+    ux, uy = (bx - mx) / apart, (by - my) / apart
+    a, b = ((mx + ux * along + side * uy * across, my + uy * along - side * ux * across) for side in (1, -1))
+    # From one horn around the back of the moon to the other, and along the bite home. `a` is the upper left one.
+    if hole:
+        a, b = b, a
+    back, home = (0, 1) if not hole else (1, 0)
+    return (
+        f"M{a[0]:.0f} {a[1]:.0f}A{mr:.0f} {mr:.0f} 0 1 {back} {b[0]:.0f} {b[1]:.0f}"
+        f"A{br:.0f} {br:.0f} 0 0 {home} {a[0]:.0f} {a[1]:.0f}Z"
+    )
+
+
+def line(points, radius):
+    """Straight strokes from point to point, round at the ends and at the corners."""
+    return "".join(bar(*a, *b, radius) for a, b in zip(points, points[1:]))
+
+
+# The signs of the system that are nothing but strokes: as wide, as high and as heavy as on iOS, in thousandths of the
+# text size. Measured there: the box, and a horizontal cut through one stroke. Material Symbols draws them a third heavier.
+CHEVRON = {400: (480, 850, 128), 500: (500, 870, 163), 600: (520, 890, 191), 700: (540, 910, 224)}
+CHEVRONS = {400: (650, 945, 105), 500: (690, 985, 126), 600: (710, 1012, 141), 700: (740, 1050, 157)}
+CROSS = {400: (780, 124), 500: (790, 155), 600: (790, 176), 700: (810, 203)}
+PLUS = {400: (810, 88), 500: (820, 108), 600: (830, 126), 700: (840, 148)}
+
+
+def radius_of(cut, across, along):
+    """Half the thickness of a stroke that runs `across` by `along` and is `cut` wide when cut level."""
+    return cut * along / math.hypot(across, along) / 2
+
+
+def chevron(direction):
+    def draw(weight, fill):
+        width, height, cut = CHEVRON[weight]
+        r = 50
+        for _ in range(8):
+            r = radius_of(cut, width - 2 * r, height / 2 - r)
+        points = [(width - r, r), (r, height / 2), (width - r, height - r)]
+        turned_to = {
+            "left": lambda x, y: (x, y), "right": lambda x, y: (width - x, y),
+            "up": lambda x, y: (y, x), "down": lambda x, y: (y, width - x),
+        }[direction]
+        box = (0, 0, width, height) if direction in ("left", "right") else (0, 0, height, width)
+        return line([turned_to(x, y) for x, y in points], r), box
+    return draw
+
+
+def chevrons(weight, fill):
+    """One up, one down: the sign of a menu that chooses."""
+    width, height, cut = CHEVRONS[weight]
+    r = 45
+    for _ in range(8):
+        r = radius_of(cut, width / 2 - r, (width / 2 - r) * 1.25)
+    rise = (width / 2 - r) * 1.25
+    up = [(r, r + rise), (width / 2, r), (width - r, r + rise)]
+    return line(up, r) + line([(x, height - y) for x, y in up], r), (0, 0, width, height)
+
+
+def cross(weight, fill):
+    side, cut = CROSS[weight]
+    r = radius_of(cut, 1, 1)
+    return bar(r, r, side - r, side - r, r) + bar(side - r, r, r, side - r, r), (0, 0, side, side)
+
+
+def plus(weight, fill):
+    side, stroke = PLUS[weight]
+    r = stroke / 2
+    return bar(side / 2, r, side / 2, side - r, r) + bar(r, side / 2, side - r, side / 2, r), (0, 0, side, side)
+
+
+def moon_zzz(weight, fill):
+    """A crescent and the three letters of somebody asleep, larger the further they rise."""
+    stroke = 50 + weight // 12
+    moon, bite = (392, 748, 392), (600, 540, 330)
+    path = [crescent(moon, bite)]
+    if not fill:
+        path.append(crescent((moon[0], moon[1], moon[2] - stroke), (bite[0], bite[1], bite[2] + stroke), hole=True))
+    for x, y, size in ((436, 560, 190), (572, 296, 226), (710, 0, 270)):
+        r = size * (0.055 + weight / 11000)
+        left, right, top, bottom = x + r, x + size - r, y + r, y + size - r
+        path.append(line([(left, top), (right, top), (left, bottom), (right, bottom)], r))
+    return "".join(path), (0, 0, 980, 1140)
+
+
+def clock_badge(weight, fill):
+    """A clock that makes room at the lower right for a disc with an exclamation mark."""
+    stroke, r = 50 + weight // 12, 25 + weight / 24
+    cx, cy, radius = 500, 510, 500
+    bx, by, badge, gap = 950, 780, 240, 62
+    # The ring stops where the free space around the disc begins.
+    middle = radius - stroke / 2
+    apart = math.dist((cx, cy), (bx, by))
+    towards = math.atan2(by - cy, bx - cx)
+    open_to = math.acos((middle ** 2 + apart ** 2 - (badge + gap) ** 2) / (2 * middle * apart))
+    start, end = towards + open_to, towards - open_to
+    at = lambda angle, distance: (cx + distance * math.cos(angle), cy + distance * math.sin(angle))
+    (ax, ay), (dx, dy), (ex, ey), (fx, fy) = at(start, radius), at(end, radius), at(end, radius - stroke), at(start, radius - stroke)
+    path = (
+        f"M{ax:.0f} {ay:.0f}A{radius} {radius} 0 1 1 {dx:.0f} {dy:.0f}L{ex:.0f} {ey:.0f}"
+        f"A{radius - stroke} {radius - stroke} 0 1 0 {fx:.0f} {fy:.0f}Z"
+    )
+    path += line([(cx, cy - 290), (cx, cy + 10), (cx + 130, cy + 130)], r)
+    path += circle(bx, by, badge) + circle(bx, by + 118, 30 + weight // 40, hole=True)
+    half_width = 24 + weight // 40
+    # The stroke of the mark is a hole as well, so it runs the other way round.
+    path += f"M{bx - half_width} {by - 130}V{by + 24}A{half_width} {half_width} 0 0 0 {bx + half_width} {by + 24}V{by - 130}A{half_width} {half_width} 0 0 0 {bx - half_width} {by - 130}Z"
+    return path, (0, 10, 1190, 1020)
+
+
+def bolt_heart(weight, fill):
+    """A full heart with a lightning bolt cut out of it."""
+    heart = (
+        "M495 920C468 920 22 640 4 312C-8 128 108 0 262 0C366 0 450 52 495 136C540 52 624 0 728 0"
+        "C882 0 998 128 986 312C968 640 522 920 495 920Z"
+    )
+    bolt = [(560, 176), (330, 500), (478, 500), (430, 754), (662, 422), (514, 422)]
+    return heart + rounded(bolt, 14), (4, 0, 986, 920)
+
+
 # Plain shapes: what Material Symbols lacks, and the few that carry the
 # recognition of the tab bar and the medication card and look different there. Drawn from their idea (a
 # house with a chimney, a capsule beside a tablet, three stars), not from any outline.
@@ -203,6 +327,16 @@ OWN = {
     "own:pills": pills,
     "own:sparkles": lambda weight, fill: sparkles(weight),
     "own:check": lambda weight, fill: check(weight),
+    "own:chevron_left": chevron("left"),
+    "own:chevron_right": chevron("right"),
+    "own:chevron_up": chevron("up"),
+    "own:chevron_down": chevron("down"),
+    "own:chevrons": chevrons,
+    "own:cross": cross,
+    "own:plus": plus,
+    "own:moon_zzz": moon_zzz,
+    "own:clock_badge": clock_badge,
+    "own:bolt_heart": bolt_heart,
     "own:sliders": lambda weight, fill: sliders(weight),
     "own:forward_to_end": lambda weight, fill: forward_to_end(weight),
     "own:ellipsis": lambda weight, fill: ("".join(circle(x, 110, 80 + weight // 20) for x in (110, 500, 890)), (30 - weight // 20, 30 - weight // 20, 970 + weight // 20, 190 + weight // 20)),

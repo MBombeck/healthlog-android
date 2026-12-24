@@ -7,6 +7,7 @@ import dev.healthlog.android.context
 import dev.healthlog.android.environment
 import dev.healthlog.android.keychain
 import dev.healthlog.android.models.AICapabilityKey
+import dev.healthlog.android.models.AIProvider
 import dev.healthlog.android.models.DismissedHint
 import dev.healthlog.android.repositories.OutboxStore
 import dev.healthlog.android.repositories.PlainOutboxPayloads
@@ -81,6 +82,7 @@ class OverviewContainerTest {
 
     private fun answer(request: RecordedRequest): Answer = when (val path = request.url.encodedPath) {
         "/api/auth/me" -> Answer.data("""{"id":"hermetic-user","modules":$modules,"ai":$ai,"dismissedHints":["ai-setup"]}""")
+        "/api/user/ai-provider" -> Answer.data("""{"provider":"OPENAI","aiAvailable":true}""")
         "/api/version" -> Answer.data("""{"version":"1.51.0","features":["account.dismissed-hints"]}""")
         "/api/insights/coach/nudge-status" -> Answer.data("""{"unread":true,"nudgedAt":"2026-12-24T06:00:00.000Z"}""")
         "/api/auth/me/dismissed-hints" ->
@@ -151,6 +153,28 @@ class OverviewContainerTest {
         assertEquals(emptyList<String>(), server.asked.filter { "/api/insights/generate" in it })
         assertFalse(store.isGenerating || store.isLoading)
         assertNull("that is no error", store.error)
+    }
+
+    /** Not the server and not the setting alone: the provider that is set up, and the word given for it here. */
+    @Test
+    fun `agreed to on this phone the briefing is written, and no more once that is taken back`() = onMain {
+        ai = """{"capabilities":{"briefing":{"available":true,"reason":null,"onDeviceAllowed":true}}}"""
+        val container = container()
+        container.moduleGate.load()
+        val store = container.overview.dailyBriefingStore
+        fun written() = count("POST /api/insights/generate")
+        container.aiConsentStore.grant(`for` = AIProvider.anthropic)
+        store.refresh()
+        assertEquals("nobody knows the provider yet", 0, written())
+        container.aiProviderStore.load()
+        store.refresh()
+        assertEquals("agreed to another one", 0, written())
+        container.aiConsentStore.grant(`for` = AIProvider.openai)
+        store.refresh()
+        assertEquals(1, written())
+        container.aiConsentStore.revoke(`for` = AIProvider.openai)
+        store.refresh()
+        assertEquals(1, written())
     }
 
     // MARK: - Coming back

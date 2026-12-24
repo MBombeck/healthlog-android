@@ -499,7 +499,7 @@ private fun AddMedicationSheetState.scheduleSection() = HLCard {
 | `.lineLimit(2)` | `maxLines = 2, overflow = TextOverflow.Ellipsis`, the default cuts letters |
 | `.fixedSize(horizontal: false, vertical: true)` | nothing, text always gets its height |
 | `.minimumScaleFactor(0.7)` | `autoSize = TextAutoSize.StepBased(…)` |
-| `.monospacedDigit()` | `fontFeatureSettings = "tnum"` |
+| `.monospacedDigit()` | `Font.monospacedDigit()`: digits of one width, everything between them as it was |
 | `.contentShape(Rectangle())` | `clickable` before the padding |
 | `struct X: Layout` | `Layout(content) { measurables, constraints -> … }`, the arithmetic carries over |
 | `PreferenceKey` | a callback, or state in the parent that children set |
@@ -531,6 +531,8 @@ private fun AddMedicationSheetState.scheduleSection() = HLCard {
 | `NavigationLink { page }`, `.hlRowLink { page }` | `LocalNavigationPath.current?.add(PushedPage { … })`; read the store inside the page, not before, or it shows what was there when it was pushed |
 | `@State var store` of a page | `rememberPageStore("name") { … }` |
 | `ScrollViewReader`, `.id(…)`, `scrollTo` | `ScrollViewProxy(scrollState)`, `Modifier.scrollAnchor(proxy, id)`, `proxy.scrollTo(id, …)` |
+| `.textSelection(.enabled)` | `TextSelection { Text(…) }`; anywhere else a text may break behind a hyphen, which Android alone would not do |
+| `.textFieldStyle(.roundedBorder)` | `Modifier.testTag(…).hlRoundedBorder()` |
 | the undo slot of the shell | `HLUndoToastSlot(action, …)` |
 | `ScrollView { VStack { … } }` that is no `HLPage` | `ScrollView { … }`: keeps the bars free inside and the keyboard outside |
 | `.interactiveDismissDisabled()` | `InteractiveDismissDisabled()` in the content of the sheet |
@@ -887,11 +889,13 @@ What Swift Charts does on its own is measured, not guessed: `port/vectors/charts
 - **Every flow asks the server for the same things.** `RequestReplayTest` in `:data` runs the flows of `tools/requests` in Kotlin against the answers iOS got and compares method, path, query, headers and body, and what each side read from the answers. A request left out on purpose stands in `port/request-differences.tsv` with its reason and the package that brings it, and nowhere else. A new flow is added on both sides: in `tools/requests/Sources/requests/main.swift`, then `tools/requests/generate.sh`, then in the test. The other tests of `:data` use `TestServer`, a real server on this machine.
 - **A dose goes by its slot.** Taken and skipped are sent with `recordFromReminder` or `logIntake`, never by the id of a row: there the server writes over whatever the row holds, also a dose taken on another phone. `DoseSafetyTest` runs every way to a dose against `DoseServer`, which has the server's rules; a new way gets its line in `ways`. A refusal is told, and the list is read again. A correction or a delete by a row hands in what its page shows (`SeenIntake.shown`), never what something else has read since; what the server holds instead is left alone.
 - **Capture every screen and state:** a class derived from `ScreenCapture`, one line per capture, the name of the iOS capture. It renders German light, English dark, Korean light and German at 200 % on a screen of 402 x 874 dp (beside the last belongs iOS at accessibility1, not at its largest size), and writes the tree with identifiers, texts, roles, frames and line counts next to each picture.
+- **A capture shows no blur.** The renderer of the tests leaves the effect out, an emulator and a phone from Android 12 on draw it. So `ScreenCapture` turns `LocalHLDrawsBlur` off, and a picture shows what Android 9 to 11 show: solid glass and a solid bar. To see the blur look at the pictures of the workflow "Real server".
 - **A capture is accepted once somebody has looked at it.** `port/accepted` holds the trees: `python3 port/accepted.py check` names every text that changed and every element that moved by more than a point and a half, `accept` takes the new state over. Do not accept what you have not seen beside iOS.
 - **A page the iOS repository has a picture of** is laid beside it: `PictureCapture` draws it with the same data on a screen of the same width, `port/picture.py` measures every line and bar in both.
 - **The width of texts** is compared with San Francisco: `port/vectors/texts.sh`, `TextWidthVectorTest`. A picture in docs/screenshots of the iOS repository is 440 points wide, 2.741 pixels to a point.
 - **Values from Swift belong to a release.** Every script that writes them calls `portmap.py stamp`. When the reference moves, `check` names the values that were computed from the old source.
 - **Every store** gets `assertClearsEverything`.
+- **A new library** needs its licence on the page of the settings: `python3 port/licenses.py` writes the list from the version catalogue and the builds, and stops at one whose licence it does not know. CI runs `--check`.
 
 ### Is it the same app?
 

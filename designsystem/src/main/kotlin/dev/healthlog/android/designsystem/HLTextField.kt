@@ -3,7 +3,9 @@ package dev.healthlog.android.designsystem
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.runtime.Composable
@@ -17,6 +19,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.unit.dp
 
 object HLTextField {
     /** An address, the account password, a new one, a code or name typed as it is, or free text. */
@@ -74,3 +77,21 @@ fun HLTextField(
 
 /** `.hlFieldPlate()`: the recessed surface under a field that stands in a card, not in a form row. */
 fun Modifier.hlFieldPlate(): Modifier = clip(RoundedRectangle(HLRadius.sm)).background(HLTextField.plate).padding(HLSpace.md)
+
+/**
+ * `.textFieldStyle(.roundedBorder)`: the frame of the system, which no other
+ * field of the app has. Measured on a `UITextField` of that style: 34 high,
+ * more only for a larger text, corners of 5, the text 7 from the side, a line
+ * of half a point. A `testTag` stands before it, the frame belongs to the field.
+ */
+fun Modifier.hlRoundedBorder(): Modifier = background(RoundedBorderField.fill, RoundedRectangle(5.dp))
+    .strokeBorder({ RoundedBorderField.line }, 0.5.dp, RoundedRectangle(5.dp))
+    .heightIn(min = 34.dp)
+    .wrapContentHeight()
+    .padding(horizontal = 7.dp, vertical = 3.5.dp)
+
+/** Measured in the light. In the dark the system turns both around; nobody has measured that yet. */
+private object RoundedBorderField {
+    val fill: Color get() = SystemColor.systemBackground
+    val line: Color get() = SystemColor.label.opacity(0.2)
+}

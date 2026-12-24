@@ -418,7 +418,7 @@
     <string name="t_couldn_t_start_the_whoop_connection_plea_ec8e">Couldn\'t start the WHOOP connection. Please try again.</string>
     <string name="t_count_37ba">Count</string>
     <string name="t_create_4759">Create</string>
-    <string name="t_create_a_whoop_developer_app_at_develope_823e">Create a WHOOP developer app at developer.whoop.com, then paste its Client ID and Client Secret here. They are stored encrypted on your server and never on this iPhone.</string>
+    <string name="t_create_a_whoop_developer_app_at_develope_823e">Create a WHOOP developer app at developer.whoop.com, then paste its Client ID and Client Secret here. They are stored encrypted on your server and never on this phone.</string>
     <string name="t_create_new_tag_dc7d">Create new tag</string>
     <string name="t_create_token_5d8e">Create token</string>
     <string name="t_create_your_healthlog_account_on_the_sel_8369">Create your HealthLog account on the selected server. You can then sign in with passkey, email, or both.</string>
@@ -589,7 +589,7 @@
     <string name="t_external_ai_41e4">External AI</string>
     <string name="t_external_assistants_can_connect_with_a_v_132d">External assistants can connect with a valid credential.</string>
     <string name="t_fev1_d6f4">FEV1</string>
-    <string name="t_face_id_touch_id_or_device_passcode_are_8ec3">Face ID, Touch ID or device passcode are unavailable on this device. Please enable them in Settings or sign out here.</string>
+    <string name="t_face_id_touch_id_or_device_passcode_are_8ec3">This phone has no screen lock. Please set one up in the settings of the phone or sign out here.</string>
     <string name="t_falls_b82f">Falls</string>
     <string name="t_fasting_94cc">Fasting</string>
     <string name="t_fat_mass_1167">Fat mass</string>
@@ -1050,7 +1050,7 @@
     <string name="t_on_your_worse_days_your_tended_to_run_hi_e94f">On your worse %1$s days, your %2$s tended to run higher.</string>
     <string name="t_on_your_worse_days_your_tended_to_run_lo_843d">On your worse %1$s days, your %2$s tended to run lower.</string>
     <string name="t_on_device_e624">On-device</string>
-    <string name="t_on_device_and_ai_coaching_98ea">On-device and AI coaching.</string>
+    <string name="t_on_device_and_ai_coaching_98ea">AI coaching.</string>
     <string name="t_on_device_coach_explains_your_data_witho_02bf">On-device coach that explains your data without the cloud.</string>
     <string name="t_on_device_intelligence_9593">On-device intelligence</string>
     <string name="t_on_device_suggestions_are_not_available_e134">On-device suggestions are not available on this device.</string>
@@ -1401,7 +1401,7 @@
     <string name="t_sync_with_your_other_devices_is_disrupte_9ac7">Sync with your other devices is disrupted since %1$s. Check HealthLog before taking a dose.</string>
     <string name="t_sync_with_your_other_devices_is_disrupte_c077">Sync with your other devices is disrupted. Check HealthLog before taking a dose.</string>
     <string name="t_synced_from_apple_watch_b7d0">Synced from Apple Watch</string>
-    <string name="t_synced_via_icloud_keychain_ba95">Synced via iCloud Keychain</string>
+    <string name="t_synced_via_icloud_keychain_ba95">Synced between your devices</string>
     <string name="t_system_6725">System</string>
     <string name="t_system_settings_1f87">System Settings</string>
     <string name="t_system_notice_e37c">System notice</string>
@@ -1568,7 +1568,7 @@
     <string name="t_visceral_a348">Visceral</string>
     <string name="t_visceral_fat_a330">Visceral fat</string>
     <string name="t_vitals_85ff">Vitals</string>
-    <string name="t_vitamins_minerals_water_and_caffeine_fro_3a2f">Vitamins, minerals, water and caffeine from Apple Health.</string>
+    <string name="t_vitamins_minerals_water_and_caffeine_fro_3a2f">Vitamins, minerals, water and caffeine from Health Connect.</string>
     <string name="t_voice_logging_phrases_automations_728d">Voice logging, phrases, automations</string>
     <string name="t_vomiting_f44c">Vomiting</string>
     <string name="t_vorschlag_laut_rotationsplan_4d60">Rotation suggestion: %1$s</string>
@@ -3825,6 +3825,7 @@
     <string name="integration_overview_brings_email">Reminders by email</string>
     <string name="integration_overview_brings_garmin">Sleep, HRV, stress, activity</string>
     <string name="t_integration_overview_brings_google_healt_e9d3">Fitbit and Pixel Watch</string>
+    <string name="t_integration_overview_brings_health_conne_b3de">Health Connect, through the Android app</string>
     <string name="t_integration_overview_brings_health_conne_cc59">Health Connect export from WebDAV or Nextcloud</string>
     <string name="integration_overview_brings_nightscout">Continuous glucose</string>
     <string name="integration_overview_brings_ntfy">An ntfy topic</string>
@@ -5234,7 +5235,7 @@
     <string name="t_ms_f785">ms</string>
     <string name="t_near_peak_d875">near peak</string>
     <string name="nightscout_allowprivatehost">Allow a private / LAN host</string>
-    <string name="nightscout_formintro">Enter your Nightscout instance URL and, if it requires one, an API token. They are stored encrypted on your server and never on this iPhone.</string>
+    <string name="nightscout_formintro">Enter your Nightscout instance URL and, if it requires one, an API token. They are stored encrypted on your server and never on this phone.</string>
     <string name="nightscout_tokenplaceholder">API token (optional)</string>
     <string name="nightscout_urlplaceholder">Instance URL (https://…)</string>
     <string name="notif_lockscreen_hidename_footer">Reminders then show a generic label instead of the medication name.</string>
@@ -6137,9 +6138,9 @@
     <string name="settings_about_medicalsources">Medical sources &amp; references</string>
     <string name="settings_about_support_copied">Copied. Paste it into your support request.</string>
     <string name="settings_about_support_copy">Copy support info</string>
-    <string name="settings_about_support_footer">Copies app and iOS version, the server version and the IDs of the last errors, for a support request. No name, email, server address or health values.</string>
+    <string name="settings_about_support_footer">Copies app and Android version, the server version and the IDs of the last errors, for a support request. No name, email, server address or health values.</string>
     <string name="settings_account_resetdata_rowsubtitle">Your account and sign-in stay</string>
-    <string name="settings_advanced_biometriclock_description">Requires Face ID or Touch ID every time you open or return to the app.</string>
+    <string name="settings_advanced_biometriclock_description">Asks for fingerprint, face or the code of the phone every time you open or return to the app.</string>
     <string name="settings_ai_reasoning_error">Couldn\'t change the thinking depth. Please try again.</string>
     <string name="settings_ai_reasoning_explainer">Deeper thinking means more precise answers and a little more waiting.</string>
     <string name="settings_ai_reasoning_level_high">High</string>
@@ -6545,7 +6546,7 @@
     <string name="settings_passkeys_rename_save">Save</string>
     <string name="settings_passkeys_rename_title">Rename passkey</string>
     <string name="settings_passkeys_title">Passkeys</string>
-    <string name="settings_passkeys_web_footer">You add passkeys in the browser, after that Face ID is all you need to sign in.</string>
+    <string name="settings_passkeys_web_footer">You add passkeys in the browser. After that your fingerprint or face is enough to sign in there.</string>
     <string name="settings_passkeys_web_link">Open in browser</string>
     <string name="settings_passkeys_web_title">Add a passkey</string>
     <string name="settings_profile_photo_remove_confirm_title">Remove photo?</string>
@@ -6654,6 +6655,12 @@
     <string name="settings_support_pending_empty">iOS currently has no local notification scheduled.</string>
     <string name="settings_support_pending_title">Scheduled notification IDs</string>
     <string name="settings_support_title">Support details</string>
+    <string name="settings_timezone_follow_accept">Switch</string>
+    <string name="settings_timezone_follow_decline">Keep</string>
+    <string name="t_settings_timezone_follow_prompt_95e8">Your device is in the %1$s time zone. Should your account follow it, so reminders arrive at local time?</string>
+    <string name="settings_timezone_footer">Reminders, day boundaries and reports follow this time zone.</string>
+    <string name="settings_timezone_search">Search places</string>
+    <string name="settings_timezone_title">Time zone</string>
     <string name="settings_time_format_auto">Automatic</string>
     <string name="settings_time_format_h12">12-hour</string>
     <string name="settings_time_format_h24">24-hour</string>
@@ -6665,6 +6672,7 @@
     <string name="settings_week_start_monday">Monday</string>
     <string name="settings_week_start_saturday">Saturday</string>
     <string name="settings_week_start_sunday">Sunday</string>
+    <string name="settings_week_start_title">First day of the week</string>
     <string name="setup_areas_activity">Activity and workouts</string>
     <string name="setup_areas_bloodpressure">Blood pressure</string>
     <string name="setup_areas_body">Pick as many as you like; they decide which modules are on.</string>

@@ -19,6 +19,7 @@ internal fun AppContainer.wireLogoutHooks() {
         }
     }
     authStore.onPostLogoutHook = { performFullLocalLogout(LogoutReason.userInitiated) }
+    authStore.localCleanupHook = { performFullLocalLogout(LogoutReason.accountDeleted) }
     authStore.onSignedInHook = {
         coroutineScope {
             launch {

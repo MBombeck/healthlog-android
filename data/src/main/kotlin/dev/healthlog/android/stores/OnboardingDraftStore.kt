@@ -43,6 +43,12 @@ class OnboardingDraftStore {
     var routeResolution: Job? = null
     var server by mutableStateOf(ServerAddressDraft())
 
+    /** Settings, access headers: what is typed there, while the page is open. */
+    var settingsAccessHeaderRows: List<ServerAddressDraft.Row>? by mutableStateOf(null)
+
+    /** Settings, change server: open while it holds an address. */
+    var changeServerAddress: String? by mutableStateOf(null)
+
     /** Every setup page calls it when it comes up. */
     fun prepareForAppearance(phase: AuthStore.Phase) {
         val orphaned = phase !is AuthStore.Phase.Authenticating && !step.isPreAuthentication
@@ -61,6 +67,8 @@ class OnboardingDraftStore {
         webLoginAvailability = WebLoginAvailability.probing
         inviteToken = null
         server = ServerAddressDraft()
+        settingsAccessHeaderRows = null
+        changeServerAddress = null
     }
 
     companion object {
@@ -82,6 +90,5 @@ data class ServerAddressDraft(
     }
 }
 
-// omitted: settingsAccessHeaderRows, changeServerAddress: drafts of the settings pages
 // omitted: healthKit, notifications, aiSource, anamnesis, baselineProfile, serverSetup: the steps of the setup behind the sign-in, with its own package
 // omitted: setupFlow: the setup behind the sign-in, with its own package

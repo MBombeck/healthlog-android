@@ -34,7 +34,7 @@ import dev.healthlog.android.designsystem.HLEnvironment
 import dev.healthlog.android.designsystem.HLGlassAudit
 import dev.healthlog.android.designsystem.HLMissingSymbols
 import dev.healthlog.android.designsystem.IcuFormats
-import dev.healthlog.android.designsystem.LocalHlDrawsBlur
+import dev.healthlog.android.designsystem.LocalHLDrawsBlur
 import dev.healthlog.android.designsystem.ResourceCatalogue
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.LocaleFormats
@@ -111,27 +111,7 @@ abstract class ScreenCapture(
         before: ComposeContentTestRule.() -> Unit = {},
         content: @Composable () -> Unit,
     ): CapturedScreen {
-        HLClock.hold(moment, zone)
-        TimeZone.setDefault(TimeZone.getTimeZone(zone))
-        compose.activity.enableEdgeToEdge()
-        val window = compose.activity.findViewById<View>(android.R.id.content)
-        ViewCompat.setOnApplyWindowInsetsListener(window) { _, _ -> phoneInsets(window.resources.displayMetrics.density, keyboard) }
-        // The whole window: a view that is only as large as its content cuts off what lies beside it.
-        val browser = object : UriHandler {
-            override fun openUri(uri: String) {
-                openedAddresses += uri
-            }
-        }
-        // The renderer of the tests leaves the blur out, so what is drawn is the solid glass of a phone without it.
-        compose.setContent {
-            CompositionLocalProvider(LocalHlDrawsBlur provides false) {
-                HLEnvironment {
-                    CompositionLocalProvider(LocalUriHandler provides browser) { Box(Modifier.fillMaxSize()) { key(showing) { content() } } }
-                }
-            }
-        }
-        compose.runOnUiThread { ViewCompat.dispatchApplyWindowInsets(window, WindowInsetsCompat.CONSUMED) }
-        compose.waitForIdle()
+        val window = show(moment, zone, content)
         compose.before()
         compose.waitForIdle()
 
@@ -193,6 +173,37 @@ abstract class ScreenCapture(
     /** What ran, and how often, during the [frames] of a motion the test drives itself. For `port/probes.py`, like the rest. */
     protected fun quiet(name: String, frames: Int, runs: Map<String, Int>) =
         write(ScreenProbe(name, frames, runs.filterValues { it >= frames / 2 }, emptyList(), stopped = null))
+
+    /** Shows [content] on the phone of a capture and takes no picture: for a test that only taps its way through. */
+    protected fun drive(content: @Composable () -> Unit, steps: ComposeContentTestRule.() -> Unit) {
+        show(MOMENT, ZONE, content)
+        compose.steps()
+    }
+
+    private fun show(moment: Instant, zone: ZoneId, content: @Composable () -> Unit): View {
+        HLClock.hold(moment, zone)
+        TimeZone.setDefault(TimeZone.getTimeZone(zone))
+        compose.activity.enableEdgeToEdge()
+        val window = compose.activity.findViewById<View>(android.R.id.content)
+        ViewCompat.setOnApplyWindowInsetsListener(window) { _, _ -> phoneInsets(window.resources.displayMetrics.density, keyboard) }
+        // The whole window: a view that is only as large as its content cuts off what lies beside it.
+        val browser = object : UriHandler {
+            override fun openUri(uri: String) {
+                openedAddresses += uri
+            }
+        }
+        // The renderer of the test draws no blur: what cannot blur shows its solid stand-in instead of a sharp page behind a bar.
+        compose.setContent {
+            CompositionLocalProvider(LocalHLDrawsBlur provides false) {
+                HLEnvironment {
+                    CompositionLocalProvider(LocalUriHandler provides browser) { Box(Modifier.fillMaxSize()) { key(showing) { content() } } }
+                }
+            }
+        }
+        compose.runOnUiThread { ViewCompat.dispatchApplyWindowInsets(window, WindowInsetsCompat.CONSUMED) }
+        compose.waitForIdle()
+        return window
+    }
 
     /** Puts a keyboard of [height] dp over the lower edge of the window [view] stands in, 0 takes it away. [view] is the `LocalView` of the content. */
     protected fun showKeyboard(height: Int, view: View) {

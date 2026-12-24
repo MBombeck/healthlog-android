@@ -8,7 +8,6 @@ import dev.healthlog.android.services.CredentialHostBinding
 import dev.healthlog.android.services.HLLog
 import dev.healthlog.android.services.KeychainKey
 import dev.healthlog.android.util.AppEnvironment
-import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.HLError
 import dev.healthlog.android.util.KnownServerVersion
 import dev.healthlog.android.util.SharedAccountPrefs
@@ -42,6 +41,8 @@ val AppContainer.logoutClearables: List<LogoutClearable>
         disclaimerAckStore, onboardingTourStore, mfaEnrollmentGateStore, syncStateStore, alreadyTakenNotice,
         allergiesStore, familyHistoryStore, illnessStore, vaccinationsStore, seizuresStore, environmentStore, diabetesStore,
         moodStore, moodRelationsStore, moodTagCatalogStore, moodTagManagementStore, mentalHealthStore, cycleStore,
+        aiCapabilityGate, aiConsentStore, aiProviderStore, avatarStore, accountSecurityStore, sessionsStore, passkeyManagementStore, sourcePriorityStore,
+        withingsIntegrationStore, whoopIntegrationStore, ouraIntegrationStore, polarIntegrationStore, fitbitIntegrationStore, stravaIntegrationStore, nightscoutIntegrationStore,
     ) + bodyData.logoutClearables + overview.logoutClearables
 
 /** The one wipe, whatever the reason. */
@@ -72,6 +73,8 @@ suspend fun AppContainer.performFullLocalLogout(reason: LogoutReason) {
         tryOrNull { keychain.remove(KeychainKey.localFilesKey) }
     }
     logoutClearables.forEach { it.clearOnLogout() }
+    // The files someone exported and shared.
+    ExportStore.removeFiles()
     // The doses noted on this device.
     resolvedDoseLedger.clear()
     externalTakeLog.clear()

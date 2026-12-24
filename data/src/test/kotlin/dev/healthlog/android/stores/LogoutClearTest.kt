@@ -6,6 +6,9 @@ import dev.healthlog.android.World
 import dev.healthlog.android.cache.SWRCache
 import dev.healthlog.android.cache.SWRCoordinator
 import dev.healthlog.android.context
+import dev.healthlog.android.models.ProfilePatch
+import dev.healthlog.android.models.WeightUnit
+import dev.healthlog.android.models.records.RecordPatchField
 import dev.healthlog.android.repositories.DisclaimerAckRepository
 import dev.healthlog.android.repositories.InsightsTargetsRepository
 import dev.healthlog.android.repositories.MedicationAlreadyTaken
@@ -161,11 +164,14 @@ class LogoutClearTest {
         val moment = HLClock.now()
         assertClearsEverything(
             create = {
-                SettingsStore(SettingsRepository(World(server).api), InMemoryUserDefaults(), coordinator(), registry) { "hermetic-user" }
+                SettingsStore(SettingsRepository(World(server).api), InMemoryUserDefaults(), coordinator(), registry, userIDProvider = { "hermetic-user" })
             },
             fill = {
                 onMain {
                     it.load()
+                    it.weightUnit = WeightUnit.lb
+                    server.answer = { Answer(422, """{"data":null,"error":"refused","details":{"issues":[{"path":"heightCm","code":"too_big"}]}}""") }
+                    it.updateProfile(ProfilePatch(heightCm = RecordPatchField.Set(999)))
                     // Later, without the server: the stored answer and an error.
                     server.answer = { Answer.refusal(422, "user.profile") }
                     HLClock.hold(moment.plusSeconds(3600), HLClock.zone())
@@ -179,7 +185,7 @@ class LogoutClearTest {
             clear = { it.clearOnLogout() },
             kept = mapOf(
                 "isLoading" to running, "onProfileTimeZoneChange" to wiring,
-                "appearance" to "light or dark is a choice for this device, not of the account",
+                "weightUnitOverride" to "a choice for this device, not of the account",
             ),
         )
     }

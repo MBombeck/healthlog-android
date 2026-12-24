@@ -11,6 +11,7 @@ import androidx.test.core.app.ApplicationProvider
 import dev.healthlog.android.cache.SWRCache
 import dev.healthlog.android.designsystem.HLColor
 import dev.healthlog.android.designsystem.TabBarMetrics
+import dev.healthlog.android.designsystem.localizedString
 import dev.healthlog.android.repositories.MedicationAlreadyTaken
 import dev.healthlog.android.repositories.OutboxStore
 import dev.healthlog.android.repositories.PlainOutboxPayloads
@@ -123,6 +124,23 @@ class ShellCapture(variant: CaptureVariant) : ScreenCapture(variant) {
         hold = 600.seconds
         show(MedicationAlreadyTaken(MOMENT.minusSeconds(660), source = "WEB"))
         show(MedicationAlreadyTaken(MOMENT.minusSeconds(60), source = "TELEGRAM"))
+    }
+
+    @Test
+    fun lock() {
+        val screen = capture("app-lock") { RootPrivacyShield(unavailabilityHint = null, onUnlock = {}, onSignOut = {}) }
+        assertTrue(screen.elements.any { it.id == LockOverlay.unlockButtonIdentifier } && screen.elements.any { it.id == LockOverlay.signOutButtonIdentifier })
+    }
+
+    /** The lock of the phone was taken away: nobody can open the app, and it says why. */
+    @Test
+    fun lockWithoutScreenLock() {
+        capture("app-lock-unavailable") {
+            RootPrivacyShield(
+                localizedString("Face ID, Touch ID or device passcode are unavailable on this device. Please enable them in the iPhone Settings or sign out here."),
+                onUnlock = {}, onSignOut = {},
+            )
+        }
     }
 
     @Test

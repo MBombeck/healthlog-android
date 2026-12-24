@@ -3,12 +3,14 @@ package dev.healthlog.android.stores
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import dev.healthlog.android.models.AccountDeletionReceipt
 import dev.healthlog.android.models.User
 import dev.healthlog.android.services.AuthService
 import dev.healthlog.android.services.AuthenticatedSessionLeaseRegistry
 import dev.healthlog.android.services.HLLog
 import dev.healthlog.android.services.KeychainKey
 import dev.healthlog.android.services.KeychainStoring
+import dev.healthlog.android.services.deleteAccount
 import dev.healthlog.android.services.LoginOutcome
 import dev.healthlog.android.services.MfaMethod
 import dev.healthlog.android.services.OidcAuthOutcome
@@ -22,6 +24,7 @@ import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.HLError
 import dev.healthlog.android.util.Task
 import dev.healthlog.android.util.URL
+import dev.healthlog.android.util.UserDefaults
 import dev.healthlog.android.util.localized
 import dev.healthlog.android.util.timeIntervalSince
 import dev.healthlog.android.util.trimmingWhitespacesAndNewlines
@@ -34,6 +37,7 @@ class AuthStore(
     internal val auth: AuthService,
     internal val keychain: KeychainStoring,
     internal val authenticatedSessionRegistry: AuthenticatedSessionLeaseRegistry = AuthenticatedSessionLeaseRegistry(),
+    internal val defaults: UserDefaults = UserDefaults.standard,
 ) {
     private var phaseState: Phase by mutableStateOf(Phase.Unknown)
 
@@ -46,6 +50,7 @@ class AuthStore(
             val currentOwner = sessionOwner(`in` = value)
             if (currentOwner == previousOwner) return
             if (currentOwner != null) {
+                deletionReceipt = null
                 authSessionGeneration += 1
                 activateAuthenticatedSession(ownerID = currentOwner)
             } else {
@@ -54,6 +59,9 @@ class AuthStore(
         }
     var lastError: HLError? by mutableStateOf(null)
         private set
+
+    /** What the server said about the account just deleted, for the sign-in page. The next sign-in clears it. */
+    var deletionReceipt: AccountDeletionReceipt? by mutableStateOf(null)
     var isWorking by mutableStateOf(false)
         private set
 
@@ -292,11 +300,42 @@ class AuthStore(
                 onBeforeRemoteSignOut?.invoke()
                 auth.logout()
                 onPostLogoutHook?.invoke()
+                clearPendingWebDeletion()
                 phase = Phase.Unauthenticated
             }
         } finally {
             finishAuthenticationTransition()
         }
+    }
+
+    /** Deletes the account at the server, then everything of it on this device. Whether it went through. */
+    suspend fun deleteAccount(): Boolean {
+        if (!beginDeletedAccountTransition()) return false
+        try {
+            var ok = false
+            runWorkable {
+                deletionReceipt = auth.deleteAccount()
+                invalidateAuthenticatedSession()
+                localCleanupHook?.invoke()
+                clearPendingWebDeletion()
+                phase = Phase.Unauthenticated
+                ok = true
+            }
+            return ok
+        } finally {
+            finishDeletedAccountTransition()
+        }
+    }
+
+    /** The wipe of the device after the account is gone. */
+    var localCleanupHook: (suspend () -> Unit)? = null
+
+    internal suspend fun runDeletedAccountOwnerCleanup(previousOwner: String?) {
+        onLogoutCleanup?.invoke(previousOwner)
+    }
+
+    internal fun completeDeletedAccountBoundary() {
+        phase = Phase.Unauthenticated
     }
 
     /** The wipe of the device, `AppContainer.performFullLocalLogout`. */
@@ -405,8 +444,7 @@ class AuthStore(
 }
 
 // omitted: verifyMFAWithSecurityKey, loginWithPasskey, normalizePasskeyError: passkeys and security keys are used in the browser
-// omitted: deletionReceipt, deleteAccount, localCleanupHook, runDeletedAccountOwnerCleanup, completeDeletedAccountBoundary: deleting the account, with the settings package
 // omitted: applySharingRecoveryUser, sharingScopeCleanupHook: another person's record, with its own package
-// omitted: defaults, webDeletionClock: the note of an account deleted on the web
+// inlined: webDeletionClock: HLClock
 // omitted: didAttemptUserIDRecovery: repairs an id that iOS 1.1 lost
 // omitted: setPhaseForTesting: tests go through the server

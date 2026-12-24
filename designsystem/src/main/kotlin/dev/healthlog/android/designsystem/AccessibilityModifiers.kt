@@ -13,7 +13,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import dev.chrisbanes.haze.HazeInput
-import dev.chrisbanes.haze.blur.HazeBlurDefaults
 import dev.chrisbanes.haze.blur.HazeBlurStyle
 import dev.chrisbanes.haze.blur.HazeColorEffect
 import dev.chrisbanes.haze.blur.hazeBlur
@@ -61,8 +60,8 @@ object HLSurfaceOpacity {
 fun Modifier.hlMaterialBackground(solidFallback: Color = HLColor.backgroundEleva): Modifier {
     val state = LocalHLGlassState.current
     val isSolid = HLSurfaceOpacity.resolve(LocalAccessibilityReduceTransparency.current) == HLSurfaceOpacity.Resolution.opaque
-    if (state == null || isSolid || !HazeBlurDefaults.isBlurEnabledByDefault()) return background(solidFallback)
-    HLGlassAudit.Marks(state, asSource = false)
+    if (state != null) HLGlassAudit.Marks(state, asSource = false)
+    if (state == null || isSolid || !LocalHLDrawsBlur.current) return background(solidFallback)
     val style = remember(solidFallback) {
         HazeBlurStyle {
             blurRadius(24.dp)

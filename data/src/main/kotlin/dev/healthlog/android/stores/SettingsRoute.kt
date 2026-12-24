@@ -1,19 +1,66 @@
 package dev.healthlog.android.stores
 
-/** A page of the settings on the stack of the More tab. */
+import dev.healthlog.android.util.RawRepresentable
+import dev.healthlog.android.util.fromRawValue
+
+/**
+ * A page of the settings on the stack of the More tab. Swift has the rows of
+ * the hub and the pages behind them as two kinds of value; one is enough here.
+ */
 enum class SettingsRoute {
     root,
 
-    /** Swift: `HubRow.account`, which is a route of its own there. */
+    // The rows of the hub, Swift: `HubRow`.
     account,
-
-    /** Swift: `HubRow.about`. */
+    dashboard,
+    integrations,
+    mcp,
+    apiTokens,
+    sources,
+    assistant,
+    serverSync,
+    export,
+    healthScore,
+    modules,
+    advanced,
     about,
     notifications,
 
     /** When each reminder came. Only here, see `ReminderLog`. */
     reminderLog,
+
+    // The pages behind them.
+    security,
+    passkeys,
+    twoFactor,
+    sessions,
+    serverAccessHeaders,
+    sourcePriorityEditor,
+    importData,
+    licenses,
 }
 
-// omitted: assistant, integrations, appleHealthImport, appleHealthDetail, security, checkups, cycle, serverAccessHeaders, sessions, passkeys, twoFactor, integration, modules: pages that are not in this app yet and open in the browser
-// omitted: IntegrationRoute, withings, whoop, oura, polar, fitbit, strava, nightscout: see above
+/** A service of the account, with a page of its own. */
+enum class IntegrationRoute(override val rawValue: String) : RawRepresentable {
+    withings("withings"),
+    whoop("whoop"),
+    oura("oura"),
+    polar("polar"),
+    fitbit("fitbit"),
+    strava("strava"),
+    nightscout("nightscout"),
+    ;
+
+    companion object {
+        /** The name the server uses. Null for a service without a page here, and for Fitbit, which ends and is never offered. */
+        fun of(source: String): IntegrationRoute? = entries.fromRawValue(source.takeIf { it != fitbit.rawValue })
+    }
+}
+
+/** `SettingsRoute.integration(_:)` */
+data class SettingsIntegrationRoute(val route: IntegrationRoute)
+
+// inlined: integration: SettingsIntegrationRoute
+// omitted: notifications: opens in the browser until its page is there
+// omitted: appleHealthImport, appleHealthDetail: Health Connect and its page come with the sync
+// omitted: checkups, cycle: the browser has them until their packages come

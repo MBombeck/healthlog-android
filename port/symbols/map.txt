@@ -40,14 +40,14 @@ checkmark.circle.fill | check_circle | fill
 checkmark.seal | verified
 checkmark.seal.fill | verified | fill
 checkmark.shield.fill | verified_user | fill
-chevron.backward | chevron_left
-chevron.down | keyboard_arrow_down
-chevron.forward | chevron_right
-chevron.left | chevron_left
+chevron.backward | own:chevron_left
+chevron.down | own:chevron_down
+chevron.forward | own:chevron_right
+chevron.left | own:chevron_left
 chevron.left.forwardslash.chevron.right | code
-chevron.right | chevron_right
-chevron.up | keyboard_arrow_up
-chevron.up.chevron.down | unfold_more
+chevron.right | own:chevron_right
+chevron.up | own:chevron_up
+chevron.up.chevron.down | own:chevrons
 circle | circle
 circle.dashed | own:dashed_circle
 circle.dotted | own:dotted_circle
@@ -55,7 +55,7 @@ circle.fill | circle | fill
 circle.slash | block
 clock | schedule
 clock.arrow.circlepath | history
-clock.badge.exclamationmark | running_with_errors
+clock.badge.exclamationmark | own:clock_badge
 cloud.sun | partly_cloudy_day
 cross.case.fill | medical_services | fill
 diamond.fill | own:rhombus | fill
@@ -104,7 +104,7 @@ humidity.fill | humidity_mid | fill
 info.circle | info
 info.circle.fill | info | fill
 iphone | mobile
-key.fill | key | fill
+key.fill | key_vertical | fill
 leaf | eco
 line.3.horizontal | menu
 line.3.horizontal.decrease | filter_list
@@ -117,8 +117,8 @@ lungs.fill | pulmonology | fill
 minus | remove
 minus.circle.fill | do_not_disturb_on | fill
 moon.fill | dark_mode | fill
-moon.zzz | bedtime
-moon.zzz.fill | bedtime | fill
+moon.zzz | own:moon_zzz
+moon.zzz.fill | own:moon_zzz | fill
 note.text | sticky_note_2
 paintpalette.fill | palette | fill
 paperplane.fill | send | fill
@@ -137,7 +137,7 @@ pills.fill | own:pills | fill
 pin | keep
 pin.slash | keep_off
 play.fill | play_arrow | fill
-plus | add
+plus | own:plus
 plus.circle | add_circle
 plus.circle.fill | add_circle | fill
 powerplug.fill | power | fill
@@ -181,7 +181,7 @@ waveform.path | airwave
 waveform.path.ecg | ecg
 waveform.path.ecg.rectangle | monitor_heart
 wifi.slash | wifi_off
-xmark | close
+xmark | own:cross
 xmark.circle | cancel
 xmark.circle.fill | cancel | fill
 xmark.shield.fill | gpp_bad | fill
@@ -276,3 +276,34 @@ theatermasks | theater_comedy
 thermometer | thermometer
 tree | park
 wineglass | wine_bar
+antenna.radiowaves.left.and.right.slash | sensors_off
+applewatch | watch
+archivebox.fill | inventory_2 | fill
+arrow.up.forward.app.fill | open_in_new
+bolt.heart.fill | own:bolt_heart | fill
+building.2 | apartment
+checkmark.shield | verified_user
+circle.circle.fill | radio_button_checked
+circle.hexagongrid.fill | hive | fill
+doc.badge.plus | note_add
+doc.viewfinder | document_scanner
+drop.circle.fill | water_drop | fill
+envelope.fill | mail | fill
+exclamationmark.octagon.fill | report | fill
+figure.outdoor.cycle | directions_bike
+hand.tap.fill | touch_app | fill
+icloud.and.arrow.down.fill | cloud_download | fill
+iphone.and.arrow.forward | send_to_mobile
+key | key_vertical
+link | link
+list.number | format_list_numbered
+location.circle.fill | location_on | fill
+lock.fill | lock | fill
+lock.shield | shield_lock
+magnifyingglass | search
+network | language
+play.circle | play_circle
+qrcode | qr_code_2
+stopwatch.fill | timer | fill
+tray.full | inbox
+watch.analog | watch

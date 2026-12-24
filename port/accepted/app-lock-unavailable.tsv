@@ -1,0 +1,16 @@
+# englishDark
+0 0 402 874	id=rootPrivacyShield.locked role=other
+0 0 402 874	id=lockOverlay.unlockButton role=button label=Unlock HealthLog. This phone has no screen lock. Please set one up in the settings of the phone or sign out here. actionable=True
+350 62 44 44	id=lockOverlay.signOutButton role=button label=Sign out actionable=True
+# germanLargestFont
+0 0 402 874	id=rootPrivacyShield.locked role=other
+0 0 402 874	id=lockOverlay.unlockButton role=button label=HealthLog entsperren. Dieses Telefon hat keine Displaysperre. Bitte richte in den Einstellungen des Telefons eine ein oder melde dich hier ab. actionable=True
+350 62 44 44	id=lockOverlay.signOutButton role=button label=Abmelden actionable=True
+# germanLight
+0 0 402 874	id=rootPrivacyShield.locked role=other
+0 0 402 874	id=lockOverlay.unlockButton role=button label=HealthLog entsperren. Dieses Telefon hat keine Displaysperre. Bitte richte in den Einstellungen des Telefons eine ein oder melde dich hier ab. actionable=True
+350 62 44 44	id=lockOverlay.signOutButton role=button label=Abmelden actionable=True
+# koreanLight
+0 0 402 874	id=rootPrivacyShield.locked role=other
+0 0 402 874	id=lockOverlay.unlockButton role=button label=HealthLog 잠금 해제. 이 휴대전화에는 화면 잠금이 없어요. 휴대전화 설정에서 화면 잠금을 설정하거나 여기서 로그아웃해 주세요. actionable=True
+350 62 44 44	id=lockOverlay.signOutButton role=button label=로그아웃 actionable=True

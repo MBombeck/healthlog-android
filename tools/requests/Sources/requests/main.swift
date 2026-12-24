@@ -274,6 +274,7 @@ if ProcessInfo.processInfo.arguments.contains("-uitest-auth-journey") { await si
     await accountFlows()
     await healthRecordFlows()
     await wellbeingFlows()
+    await settingsFlows()
     await storeFlows()
     await bodyDataFlows()
     await vaultFlows()

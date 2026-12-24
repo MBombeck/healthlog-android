@@ -1,0 +1,127 @@
+# englishDark
+32 144 338 18	role=staticText label=Source priority heading=True
+32 186 338 87	role=other label=Steps: Apple Health, Withings, Manual
+32 285 338 62	role=other label=Sleep: WHOOP, Apple Health
+32 359 338 87	role=other label=Weight: Withings, Apple Health, Manual
+32 458 338 44	id=settings.sources.priority.edit role=button actionable=True
+32 458 338 44	role=staticText label=Edit order
+142 74 119 20	role=staticText label=Source priority heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+32 144 338 18	text=Source priority lines=1
+32 186 40 18	text=Steps lines=1
+32 208 20 18	text=1. lines=1
+94 208 276 18	text=Apple Health lines=1
+32 231 20 18	text=2. lines=1
+94 231 276 18	text=Withings lines=1
+32 254 20 18	text=3. lines=1
+94 254 276 18	text=Manual lines=1
+32 285 40 18	text=Sleep lines=1
+32 307 20 18	text=1. lines=1
+94 307 276 18	text=WHOOP lines=1
+32 329 20 18	text=2. lines=1
+94 329 276 18	text=Apple Health lines=1
+32 359 50 18	text=Weight lines=1
+32 381 20 18	text=1. lines=1
+94 381 276 18	text=Withings lines=1
+32 404 20 18	text=2. lines=1
+94 404 276 18	text=Apple Health lines=1
+32 427 20 18	text=3. lines=1
+94 427 276 18	text=Manual lines=1
+70 471 69 18	text=Edit order lines=1
+32 467 0 0	text=Edit order
+142 74 119 20	text=Source priority lines=1
+# germanLargestFont
+32 144 204 32	role=staticText label=Quellen-Priorität heading=True
+32 201 338 147	role=other label=Schritte: Apple Health, Withings, Manuell
+32 359 338 105	role=other label=Schlaf: WHOOP, Apple Health
+32 476 338 147	role=other label=Gewicht: Withings, Apple Health, Manuell
+32 635 338 83	id=settings.sources.priority.edit role=button actionable=True
+32 635 338 83	role=staticText label=Reihenfolge bearbeiten
+135 74 132 20	role=staticText label=Quellen-Priorität heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+32 144 204 32	text=Quellen-Priorität lines=1
+32 201 93 32	text=Schritte lines=1
+32 237 25 32	text=1. lines=1
+119 237 251 32	text=Apple Health lines=1
+32 274 25 32	text=2. lines=1
+119 274 251 32	text=Withings lines=1
+32 313 25 32	text=3. lines=1
+119 313 251 32	text=Manuell lines=1
+32 359 76 32	text=Schlaf lines=1
+32 396 25 32	text=1. lines=1
+119 396 251 32	text=WHOOP lines=1
+32 432 25 32	text=2. lines=1
+119 432 251 32	text=Apple Health lines=1
+32 476 99 32	text=Gewicht lines=1
+32 513 25 32	text=1. lines=1
+119 513 251 32	text=Withings lines=1
+32 550 25 32	text=2. lines=1
+119 550 251 32	text=Apple Health lines=1
+32 589 25 32	text=3. lines=1
+119 589 251 32	text=Manuell lines=1
+32 686 276 32	text=Reihenfolge bearbeiten lines=1
+135 74 132 20	text=Quellen-Priorität lines=1
+# germanLight
+32 144 338 18	role=staticText label=Quellen-Priorität heading=True
+32 186 338 87	role=other label=Schritte: Apple Health, Withings, Manuell
+32 285 338 62	role=other label=Schlaf: WHOOP, Apple Health
+32 359 338 87	role=other label=Gewicht: Withings, Apple Health, Manuell
+32 458 338 44	id=settings.sources.priority.edit role=button actionable=True
+32 458 338 44	role=staticText label=Reihenfolge bearbeiten
+135 74 132 20	role=staticText label=Quellen-Priorität heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+32 144 338 18	text=Quellen-Priorität lines=1
+32 186 55 18	text=Schritte lines=1
+32 208 20 18	text=1. lines=1
+94 208 276 18	text=Apple Health lines=1
+32 231 20 18	text=2. lines=1
+94 231 276 18	text=Withings lines=1
+32 254 20 18	text=3. lines=1
+94 254 276 18	text=Manuell lines=1
+32 285 45 18	text=Schlaf lines=1
+32 307 20 18	text=1. lines=1
+94 307 276 18	text=WHOOP lines=1
+32 329 20 18	text=2. lines=1
+94 329 276 18	text=Apple Health lines=1
+32 359 58 18	text=Gewicht lines=1
+32 381 20 18	text=1. lines=1
+94 381 276 18	text=Withings lines=1
+32 404 20 18	text=2. lines=1
+94 404 276 18	text=Apple Health lines=1
+32 427 20 18	text=3. lines=1
+94 427 276 18	text=Manuell lines=1
+70 471 164 18	text=Reihenfolge bearbeiten lines=1
+32 467 0 0	text=Reihenfolge bearbeiten
+135 74 132 20	text=Quellen-Priorität lines=1
+# koreanLight
+32 144 338 22	role=staticText label=소스 우선순위 heading=True
+32 190 338 93	role=other label=걸음 수: Apple Health, Withings, 직접 입력
+32 295 338 66	role=other label=수면: WHOOP, Apple Health
+32 373 338 93	role=other label=체중: Withings, Apple Health, 직접 입력
+32 478 338 44	id=settings.sources.priority.edit role=button actionable=True
+32 478 338 44	role=staticText label=순서 편집
+152 72 98 25	role=staticText label=소스 우선순위 heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+32 144 338 22	text=소스 우선순위 lines=1
+32 190 46 22	text=걸음 수 lines=1
+32 216 20 18	text=1. lines=1
+94 216 276 18	text=Apple Health lines=1
+32 239 20 18	text=2. lines=1
+94 239 276 18	text=Withings lines=1
+32 263 20 18	text=3. lines=1
+94 261 276 22	text=직접 입력 lines=1
+32 295 28 22	text=수면 lines=1
+32 321 20 18	text=1. lines=1
+94 321 276 18	text=WHOOP lines=1
+32 343 20 18	text=2. lines=1
+94 343 276 18	text=Apple Health lines=1
+32 373 28 22	text=체중 lines=1
+32 399 20 18	text=1. lines=1
+94 399 276 18	text=Withings lines=1
+32 422 20 18	text=2. lines=1
+94 422 276 18	text=Apple Health lines=1
+32 446 20 18	text=3. lines=1
+94 444 276 22	text=직접 입력 lines=1
+70 489 59 22	text=순서 편집 lines=1
+32 487 0 0	text=순서 편집
+152 72 98 25	text=소스 우선순위 lines=1

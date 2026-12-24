@@ -81,6 +81,7 @@ jobs:
           python3 port/strings.py --ios .ios --check
           python3 port/swift_tests.py --ios .ios --check
           python3 port/symbols/build.py --check
+          python3 port/licenses.py --check
           python3 port/wiring.py
           CHECKS
 

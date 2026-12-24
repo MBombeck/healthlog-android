@@ -1,0 +1,68 @@
+# englishDark
+32 145 192 18	role=staticText label=Status heading=True
+248 144 122 22	role=other label=Not configured
+32 191 338 46	role=staticText label=Create a WHOOP developer app at developer.whoop.com, then paste its Client ID and Client Secret here. They are stored encrypted on your server and never on this phone.
+44 261 314 20	id=settings.whoop.clientIdField role=textField label=Client ID actionable=True
+44 317 314 20	id=settings.whoop.clientSecretField role=secureTextField label=Client Secret actionable=True
+168 74 65 20	role=staticText label=WHOOP heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+342 62 44 44	id=settings.whoop.saveCredentialsButton role=button label=Save actionable=True
+32 145 192 18	text=Status lines=1
+273 148 88 14	text=Not configured lines=1
+32 191 338 46	text=Create a WHOOP developer app at developer.whoop.com, then paste its Client ID and Client Secret here. They are stored encrypted on your server and never on this phone. lines=3
+44 261 314 20	lines=1
+44 261 314 20	text=Client ID lines=1
+44 317 314 20	lines=1
+44 317 314 20	text=Client Secret lines=1
+168 74 65 20	text=WHOOP lines=1
+# germanLargestFont
+32 144 79 32	role=staticText label=Status heading=True
+32 184 237 37	role=other label=Nicht konfiguriert
+32 245 338 253	role=staticText label=Lege unter developer.whoop.com eine WHOOP-Entwickler-App an und füge hier deren Client-ID und Client-Secret ein. Sie werden verschlüsselt auf deinem Server gespeichert, nie auf diesem Telefon.
+44 522 314 35	id=settings.whoop.clientIdField role=textField label=Client-ID actionable=True
+44 593 314 35	id=settings.whoop.clientSecretField role=secureTextField label=Client-Secret actionable=True
+168 74 65 20	role=staticText label=WHOOP heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+342 62 44 44	id=settings.whoop.saveCredentialsButton role=button label=Speichern actionable=True
+32 144 79 32	text=Status lines=1
+70 188 191 29	text=Nicht konfiguriert lines=1
+32 245 338 253	text=Lege unter developer.whoop.com eine WHOOP-Entwickler-App an und füge hier deren Client-ID und Client-Secret ein. Sie werden verschlüsselt auf deinem Server gespeichert, nie auf diesem Telefon. lines=8
+44 522 314 35	lines=1
+44 522 314 35	text=Client-ID lines=1
+44 593 314 35	lines=1
+44 593 314 35	text=Client-Secret lines=1
+168 74 65 20	text=WHOOP lines=1
+# germanLight
+32 145 177 18	role=staticText label=Status heading=True
+233 144 137 22	role=other label=Nicht konfiguriert
+32 191 338 62	role=staticText label=Lege unter developer.whoop.com eine WHOOP-Entwickler-App an und füge hier deren Client-ID und Client-Secret ein. Sie werden verschlüsselt auf deinem Server gespeichert, nie auf diesem Telefon.
+44 277 314 20	id=settings.whoop.clientIdField role=textField label=Client-ID actionable=True
+44 333 314 20	id=settings.whoop.clientSecretField role=secureTextField label=Client-Secret actionable=True
+168 74 65 20	role=staticText label=WHOOP heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+342 62 44 44	id=settings.whoop.saveCredentialsButton role=button label=Speichern actionable=True
+32 145 177 18	text=Status lines=1
+258 148 104 14	text=Nicht konfiguriert lines=1
+32 191 338 62	text=Lege unter developer.whoop.com eine WHOOP-Entwickler-App an und füge hier deren Client-ID und Client-Secret ein. Sie werden verschlüsselt auf deinem Server gespeichert, nie auf diesem Telefon. lines=4
+44 277 314 20	lines=1
+44 277 314 20	text=Client-ID lines=1
+44 333 314 20	lines=1
+44 333 314 20	text=Client-Secret lines=1
+168 74 65 20	text=WHOOP lines=1
+# koreanLight
+32 144 229 22	role=staticText label=상태 heading=True
+285 144 85 26	role=other label=설정 안 됨
+32 195 338 66	role=staticText label=developer.whoop.com에서 WHOOP 개발자 앱을 만든 뒤, 클라이언트 ID와 클라이언트 시크릿을 여기에 붙여 넣어 주세요. 이 정보는 내 서버에 암호화되어 저장되며 이 휴대전화에는 저장되지 않아요.
+44 285 314 25	id=settings.whoop.clientIdField role=textField label=클라이언트 ID actionable=True
+44 346 314 25	id=settings.whoop.clientSecretField role=secureTextField label=클라이언트 시크릿 actionable=True
+168 74 65 20	role=staticText label=WHOOP heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+342 62 44 44	id=settings.whoop.saveCredentialsButton role=button label=저장 actionable=True
+32 144 229 22	text=상태 lines=1
+310 148 52 18	text=설정 안 됨 lines=1
+32 195 338 66	text=developer.whoop.com에서 WHOOP 개발자 앱을 만든 뒤, 클라이언트 ID와 클라이언트 시크릿을 여기에 붙여 넣어 주세요. 이 정보는 내 서버에 암호화되어 저장되며 이 휴대전화에는 저장되지 않아요. lines=4
+44 285 314 25	lines=1
+44 285 314 25	text=클라이언트 ID lines=1
+44 346 314 25	lines=1
+44 346 314 25	text=클라이언트 시크릿 lines=1
+168 74 65 20	text=WHOOP lines=1

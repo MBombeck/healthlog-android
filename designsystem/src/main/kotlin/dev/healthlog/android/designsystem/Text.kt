@@ -2,6 +2,7 @@ package dev.healthlog.android.designsystem
 
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.text.TextAutoSize
+import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.ReadOnlyComposable
@@ -12,9 +13,12 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.takeOrElse
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.text
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextLayoutResult
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.intl.LocaleList
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -44,6 +48,37 @@ val foregroundStyle: Color
 @Composable
 fun TextEnvironment(font: Font = LocalFont.current, foregroundStyle: Color = LocalForegroundStyle.current, content: @Composable () -> Unit) =
     CompositionLocalProvider(LocalFont provides font, LocalForegroundStyle provides foregroundStyle, content = content)
+
+/** Where a text can be marked and copied, it holds nothing but its own letters. */
+private val LocalTextIsSelectable = compositionLocalOf { false }
+
+/** `.textSelection(.enabled)` */
+@Composable
+fun TextSelection(content: @Composable () -> Unit) =
+    SelectionContainer { CompositionLocalProvider(LocalTextIsSelectable provides true, content = content) }
+
+private val hyphenBetweenLetters = Regex("(?<=\\p{L})-(?=\\p{L})")
+
+/**
+ * This text with leave to break behind each hyphen between two letters. iOS
+ * breaks "Zwei-Faktor-Authentifizierung" there; Android takes it for one word
+ * and breaks it in the middle of the last part.
+ */
+internal fun AnnotatedString.breakingAfterHyphens(): AnnotatedString {
+    val ends = hyphenBetweenLetters.findAll(text).map { it.range.last + 1 }.toList()
+    if (ends.isEmpty()) return this
+    val whole = this
+    return buildAnnotatedString {
+        var start = 0
+        for (end in ends) {
+            append(whole.subSequence(start, end))
+            // A zero-width space.
+            append('\u200B')
+            start = end
+        }
+        append(whole.subSequence(start, whole.length))
+    }
+}
 
 /**
  * SwiftUI's `Text`. The modifiers that only make sense on a text are
@@ -78,9 +113,11 @@ fun Text(
     truncationMode: TextOverflow = TextOverflow.Ellipsis,
 ) {
     val style = font.textStyle(multilineTextAlignment)
+    val shown = if (lineLimit == 1 || LocalTextIsSelectable.current) text else text.breakingAfterHyphens()
     BasicText(
-        text = text,
-        modifier = modifier,
+        text = shown,
+        // Read, found and compared is the text itself.
+        modifier = if (shown === text) modifier else modifier.semantics { this.text = text },
         style = style.copy(color = foregroundStyle),
         onTextLayout = onTextLayout,
         overflow = if (lineLimit == null) TextOverflow.Clip else truncationMode,

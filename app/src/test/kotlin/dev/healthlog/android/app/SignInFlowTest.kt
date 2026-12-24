@@ -19,6 +19,7 @@ import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeUp
+import androidx.lifecycle.Lifecycle
 import androidx.test.core.app.ApplicationProvider
 import dev.healthlog.android.cache.SWRCache
 import dev.healthlog.android.designsystem.HLEnvironment
@@ -32,6 +33,7 @@ import dev.healthlog.android.stores.AppRouter
 import dev.healthlog.android.stores.AuthStore
 import dev.healthlog.android.util.AppEnvironment
 import dev.healthlog.android.util.Bundle
+import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.InMemoryUserDefaults
 import dev.healthlog.android.util.LocaleFormats
 import java.util.concurrent.CopyOnWriteArrayList
@@ -41,6 +43,7 @@ import mockwebserver3.MockWebServer
 import mockwebserver3.RecordedRequest
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
@@ -132,7 +135,7 @@ class SignInFlowTest {
         else -> MockResponse.Builder().code(404).build()
     }
 
-    private fun container(): AppContainer {
+    private fun container(lockByDefault: Boolean): AppContainer {
         val context = ApplicationProvider.getApplicationContext<Context>()
         return AppContainer(
             environment = AppEnvironment.resolve(keychain),
@@ -142,11 +145,12 @@ class SignInFlowTest {
             openOutboxStore = { OutboxStore.makeInMemory(context, PlainOutboxPayloads()) },
             openCache = { SWRCache.makeInMemory(context) },
             webAuthenticationDriver = null,
+            lockByDefault = lockByDefault,
         )
     }
 
-    private fun open(): AppContainer {
-        val container = container()
+    private fun open(lockByDefault: Boolean = true): AppContainer {
+        val container = container(lockByDefault)
         container.activateStoredSession()
         compose.setContent { HLEnvironment { RootView(container) } }
         return container
@@ -270,18 +274,76 @@ class SignInFlowTest {
         assertEquals("bearer-1", keychain.getString(KeychainKey.authToken))
     }
 
-    @Test
-    fun `a stored session opens the app without a sign-in`() {
+    private fun storeSession() {
         acknowledged = true
         for ((key, value) in listOf(
             KeychainKey.serverURL to "http://${server.hostName}:${server.port}", KeychainKey.authToken to "bearer-1",
             KeychainKey.refreshToken to "refresh-1", KeychainKey.userID to "user-1",
         )) keychain.setString(value, key)
-        open()
+    }
+
+    @Test
+    fun `a stored session opens the app without a sign-in`() {
+        storeSession()
+        open(lockByDefault = false)
         waitFor("house")
         assertTrue(compose.onAllNodesWithTag("onboarding.welcome.cta").fetchSemanticsNodes().isEmpty())
         // What Insights and the pages opened most will need is read ahead.
         compose.waitUntil("$asked", 20_000) { "GET /api/insights/comprehensive" in asked && "GET /api/measurements/series" in asked }
+    }
+
+    /** This phone has no lock of its own, so the way out is to sign out. */
+    @Test
+    fun `behind the lock nothing of the app is drawn, and one can sign out`() {
+        storeSession()
+        val container = open()
+        waitFor(RootPrivacyShield.lockedIdentifier)
+        assertTrue(compose.onAllNodesWithTag("house").fetchSemanticsNodes().isEmpty())
+        tap(LockOverlay.signOutButtonIdentifier)
+        tap("logout.confirm.signOut")
+        waitFor("onboarding.welcome.cta")
+        assertEquals(AuthStore.Phase.Unauthenticated, container.authStore.phase)
+        assertNull(keychain.getString(KeychainKey.authToken))
+    }
+
+    /** Decided at the first start: a screen lock taken off the phone later does not open the records, and one that is added later locks nobody out. */
+    @Test
+    fun `the lock stays as it was at the first start`() {
+        assertTrue(container(lockByDefault = true).settingsStore.biometricLockEnabled)
+        assertTrue(container(lockByDefault = false).settingsStore.biometricLockEnabled)
+        for (key in defaults.keys) defaults.removeObject(forKey = key)
+        assertFalse(container(lockByDefault = false).settingsStore.biometricLockEnabled)
+        assertFalse(container(lockByDefault = true).settingsStore.biometricLockEnabled)
+    }
+
+    /** The time out of sight decides, and the lock is there before the page is drawn again. */
+    @Test
+    fun `after more than half a minute away nothing of the app shows before it is unlocked`() {
+        storeSession()
+        val container = open(lockByDefault = false)
+        waitFor("house")
+        container.settingsStore.biometricLockEnabled = true
+        val activity = compose.activityRule.scenario
+        val left = HLClock.now()
+        try {
+            HLClock.hold(left, HLClock.zone())
+            activity.moveToState(Lifecycle.State.CREATED)
+            HLClock.hold(left.plusSeconds(29), HLClock.zone())
+            activity.moveToState(Lifecycle.State.RESUMED)
+            compose.waitForIdle()
+            assertTrue(compose.onAllNodesWithTag(RootPrivacyShield.lockedIdentifier).fetchSemanticsNodes().isEmpty())
+
+            activity.moveToState(Lifecycle.State.CREATED)
+            HLClock.hold(left.plusSeconds(60), HLClock.zone())
+            compose.mainClock.autoAdvance = false
+            activity.moveToState(Lifecycle.State.RESUMED)
+            repeat(4) { compose.mainClock.advanceTimeByFrame() }
+            assertTrue(compose.onAllNodesWithTag("house").fetchSemanticsNodes().isEmpty())
+            assertEquals(1, compose.onAllNodesWithTag(RootPrivacyShield.lockedIdentifier).fetchSemanticsNodes().size)
+        } finally {
+            compose.mainClock.autoAdvance = true
+            HLClock.release()
+        }
     }
 
     @Test

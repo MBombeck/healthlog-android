@@ -14,10 +14,10 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  # Only on this branch: whether everything compiles.
+  # Only on this branch: the tests of what is new here.
   compile:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -33,5 +33,20 @@ jobs:
         with:
           cache-read-only: false
 
-      - name: Compile
-        run: ./gradlew --continue :core:testClasses compileDebugUnitTestKotlin :app:compileDebugKotlin
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.m2/repository/org/robolectric
+          key: robolectric-${{ hashFiles('gradle/libs.versions.toml') }}
+          restore-keys: robolectric-
+
+      - name: Test
+        run: ./gradlew --continue :core:test :data:testDebugUnitTest :feature:wellbeing:testDebugUnitTest :app:testDebugUnitTest :feature:settings:testDebugUnitTest :designsystem:testDebugUnitTest --tests '*HLCycleRingTests' --tests '*HLDeleteActionTests'
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: captures-check
+          path: |
+            **/build/outputs/captures/
+            **/build/test-results/
+          retention-days: 3

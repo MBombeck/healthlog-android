@@ -52,6 +52,7 @@ jobs:
           python3 port/strings.py --ios .ios --check
           python3 port/swift_tests.py --ios .ios --check
           python3 port/symbols/build.py --check
+          python3 port/licenses.py --check
 
   # In two halves, each on its own machine: nobody waits longer than twelve minutes.
   build:

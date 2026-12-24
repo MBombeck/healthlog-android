@@ -54,9 +54,9 @@ data class RecoveryPageLayout(val trends: List<Reading>, val rows: List<Reading>
             calendar: Calendar = Calendar.current,
         ): List<SeriesPoint> {
             val cutoff = calendar.dateByAddingDays(-windowDays, to = now)
-            return from.filter { it.kind == kind && it.recordedAt >= cutoff && it.primaryValue.isFinite() }
+            return from.filter { it.kind == kind && it.recordedAt >= cutoff && it.value.primaryComponent.isFinite() }
                 .sortedBy { it.recordedAt }
-                .map { SeriesPoint(id = it.id, at = it.recordedAt, value = it.primaryValue, secondary = null) }
+                .map { SeriesPoint(id = it.id, at = it.recordedAt, value = it.value.primaryComponent, secondary = null) }
         }
     }
 }

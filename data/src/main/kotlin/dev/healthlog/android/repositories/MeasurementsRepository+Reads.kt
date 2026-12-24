@@ -117,4 +117,5 @@ internal val MetricKind.seriesKindKey: String
     }
 
 // omitted: recentCumulative: steps are read from their series; that comes with the page for steps
-// omitted: state, deriveState: the tiles of the home page
+// omitted: state: nothing asks for one kind alone
+// inlined: deriveState: MeasurementsRepository+TileFallback.kt

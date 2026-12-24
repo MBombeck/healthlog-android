@@ -27,6 +27,8 @@ class GuardsTest {
         "LifeCircumstancesStore" to "the same",
         "MovementStore" to "the same",
         "DayWeatherStore" to "the same",
+        "LabScanStore" to "belongs to the sheet of the scan, and no sheet outlives the sign-out",
+        "CoachChatStore" to "CoachConversationStore.wipe empties its file, which the sign-out waits for",
         "EmergencyProfileStore" to "the same",
         "SymptomDefinitionsStore" to "the same",
         "SeizureTimerStore" to "SeizuresStore empties it",

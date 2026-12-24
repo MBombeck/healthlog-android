@@ -11,8 +11,6 @@ import dev.healthlog.android.models.MetricKindDescriptor.TrendPolarity
 val MetricKindDescriptor.Companion.catalog: Map<MetricKind, MetricKindDescriptor>
     get() = entries
 
-// The kinds of the files not yet transferred (additiveV1100, sourceFixed, clinical, Garmin, Apple Health, events)
-// fall through to the neutral shape of descriptor(kind).
 private val entries: Map<MetricKind, MetricKindDescriptor> by lazy {
     listOf(
         MetricKindDescriptor(
@@ -163,7 +161,8 @@ private val entries: Map<MetricKind, MetricKindDescriptor> by lazy {
             MetricKind.mood, "face.smiling", title = "Mood", unitLabel = "", TrendPolarity.higherIsBetter,
             TileRenderHint.scalar, supportsDrillDown = true, FormatStyle.decimal1, emptyStateCopy = "Log how you're feeling",
         ),
-    ).associateBy { it.kind }
+    ).plus(additiveV1100Descriptors + sourceFixedV1171Descriptors + v125ClinicalDescriptors + auditB4Descriptors + garminDescriptors + readOnlyTypeDescriptors + server144Descriptors + serverHealthTypeDescriptors + server151Descriptors + b3DecoderDescriptors)
+        .associateBy { it.kind }
 }
 
 /** Always answers. A kind without an entry gets a neutral form, so no caller has to deal with a missing one. */

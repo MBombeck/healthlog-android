@@ -2060,6 +2060,11 @@
     <string name="coach_cadencesuggestion_generic">건강검진 알림</string>
     <string name="coach_cadencesuggestion_title">코치 제안</string>
     <string name="coach_composer_listening">듣는 중 …</string>
+    <string name="coach_crisis_call">%1$s에 전화하기</string>
+    <string name="coach_crisis_emergency_body">말씀하신 내용은 응급 상황일 수 있어요. 지금 바로 %1$s에 전화하거나 가까이 있는 사람에게 전화를 부탁하세요. 코치는 이 질문에 답하지 않아요.</string>
+    <string name="coach_crisis_emergency_title">응급 상황일 수 있어요</string>
+    <string name="coach_crisis_suicidality_body">지금 많이 힘든 상황인 것 같아요. 누군가와 이야기하면 도움이 될 수 있어요. 언제든 괜찮아요. 당장 위험한 상황이라면 지금 %1$s로 전화하세요.</string>
+    <string name="coach_crisis_suicidality_title">혼자 견디지 않아도 돼요</string>
     <string name="coach_dictation_hint_micbusy">지금 마이크를 사용 중이에요. 잠시 후 다시 시도해 주세요.</string>
     <string name="coach_dictation_hint_startfailed">받아쓰기를 시작하지 못했어요. 잠시 후 다시 시도하거나 질문을 직접 입력해 주세요.</string>
     <string name="coach_dictation_hint_unavailable">이 기기에 오프라인 음성 인식이 없어서 지금은 받아쓰기를 쓸 수 없어요.</string>
@@ -6247,6 +6252,7 @@
     <string name="settings_cycle_purge_title">생리 주기 데이터 모두 삭제</string>
     <string name="settings_dashboard_asks_alwaysshown">지난 복용과 서버에 관한 질문은 항상 표시됩니다.</string>
     <string name="settings_dashboard_asks_kind_featureoffer">기능</string>
+    <string name="settings_dashboard_asks_kind_sleeprating">수면 평가</string>
     <string name="settings_dashboard_asks_kind_visits">진료</string>
     <string name="settings_dashboard_asks_subtitle">오늘 할 일에 표시할 항목 유형을 선택하세요.</string>
     <string name="settings_dashboard_colorscheme">라이트 또는 다크</string>
@@ -6626,6 +6632,10 @@
     <string name="settings_unitsystem_imperial">야드파운드법</string>
     <string name="settings_unitsystem_metric">미터법</string>
     <string name="settings_unitsystem_title">단위계</string>
+    <string name="settings_week_start_auto">자동</string>
+    <string name="settings_week_start_monday">월요일</string>
+    <string name="settings_week_start_saturday">토요일</string>
+    <string name="settings_week_start_sunday">일요일</string>
     <string name="setup_areas_activity">활동과 운동</string>
     <string name="setup_areas_bloodpressure">혈압</string>
     <string name="setup_areas_body">원하는 만큼 고르세요. 고른 항목에 따라 켜지는 모듈이 정해집니다.</string>
@@ -6802,6 +6812,13 @@
     <string name="sleep_overlay_kind_spo2">SpO₂</string>
     <string name="sleep_overlay_nightvalues">밤 기준</string>
     <string name="t_sleep_overlay_range_5c5f">%1$s~%2$s</string>
+    <string name="sleep_rating_error_futurenight">아직 오지 않은 밤이라 평가할 수 없어요.</string>
+    <string name="sleep_rating_error_savefailed">평가를 저장하지 못했어요. 잠시 후 다시 시도해 주세요.</string>
+    <string name="sleep_rating_level1">매우 나쁨</string>
+    <string name="sleep_rating_level2">나쁨</string>
+    <string name="sleep_rating_level3">보통</string>
+    <string name="sleep_rating_level4">좋음</string>
+    <string name="sleep_rating_level5">매우 좋음</string>
     <string name="sleep_rhythm_error">리듬 데이터를 불러오지 못했어요.</string>
     <string name="sleep_rhythm_section">리듬</string>
     <string name="t_sleep_score_gap_fewnights_6268">%1$s일 밤 필요, 지금까지 %2$s일</string>

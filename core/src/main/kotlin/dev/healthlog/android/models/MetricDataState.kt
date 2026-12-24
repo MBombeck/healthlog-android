@@ -46,22 +46,12 @@ fun MetricDataState.Companion.derive(
     inRange: List<Measurement>,
     sourceFilterApplied: Boolean,
 ): MetricDataState {
-    inRange.filter { it.isDisplayableLatest }.lastMaxByOrNull { it.recordedAt }?.let {
+    inRange.filter { it.isDisplayableLatest }.maxByOrNull { it.recordedAt }?.let {
         return MetricDataState.Ready(latest = it, samples = inRange)
     }
     if (sourceFilterApplied && allSamples.isNotEmpty()) return MetricDataState.Empty(EmptyReason.SourceFiltered)
-    allSamples.filter { it.isDisplayableLatest }.lastMaxByOrNull { it.recordedAt }?.let {
+    allSamples.filter { it.isDisplayableLatest }.maxByOrNull { it.recordedAt }?.let {
         return MetricDataState.Empty(EmptyReason.OutsideRange(latestAt = it.recordedAt))
     }
     return MetricDataState.Empty(EmptyReason.NoData)
-}
-
-/** Swift's `max(by:)` keeps the last of equal ones, Kotlin's `maxByOrNull` the first. */
-internal inline fun <T, R : Comparable<R>> List<T>.lastMaxByOrNull(selector: (T) -> R): T? {
-    var best: T? = null
-    for (element in this) {
-        val held = best
-        if (held == null || selector(element) >= selector(held)) best = element
-    }
-    return best
 }

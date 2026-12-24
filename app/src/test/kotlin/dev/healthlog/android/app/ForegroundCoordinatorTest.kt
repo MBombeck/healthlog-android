@@ -18,6 +18,7 @@ import dev.healthlog.android.util.InMemoryUserDefaults
 import dev.healthlog.android.util.LocaleFormats
 import java.time.Instant
 import java.time.ZoneId
+import java.util.concurrent.CopyOnWriteArrayList
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.Executors
 import java.util.concurrent.TimeUnit
@@ -55,6 +56,7 @@ class ForegroundCoordinatorTest {
     /** Set: requests wait for it, and then nobody answers. */
     @Volatile
     private var tunnel: CountDownLatch? = null
+    private val asked = CopyOnWriteArrayList<String>()
 
     @Before
     fun setUp() {
@@ -63,6 +65,7 @@ class ForegroundCoordinatorTest {
         Bundle.main = Bundle(bundleIdentifier = "dev.healthlog.android.debug", isDebug = true)
         server.dispatcher = object : Dispatcher() {
             override fun dispatch(request: RecordedRequest): MockResponse {
+                asked += "${request.method} ${request.url.encodedPath}"
                 tunnel?.await(30, TimeUnit.SECONDS)
                 val data = when (request.url.encodedPath) {
                     "/api/medications" -> """[{"id":"med-1","name":"Lisinopril","dose":"10 mg","active":true,"schedules":[{"windowStart":"08:00","timesOfDay":["08:00"]}]}]"""
@@ -94,23 +97,38 @@ class ForegroundCoordinatorTest {
         throw AssertionError("Waited in vain: $what")
     }
 
+    private fun container(): AppContainer {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val keychain = InMemoryKeychain(
+            mapOf(
+                KeychainKey.serverURL to "http://${server.hostName}:${server.port}", KeychainKey.authToken to "bearer-1",
+                KeychainKey.refreshToken to "refresh-1", KeychainKey.userID to "user-1",
+            ),
+        )
+        return AppContainer(
+            environment = AppEnvironment.resolve(keychain), keychain = keychain, defaults = InMemoryUserDefaults(), networkPathMonitor = { it(true) },
+            openOutboxStore = { OutboxStore.makeInMemory(context, PlainOutboxPayloads()) }, openCache = { SWRCache.makeInMemory(context) },
+            webAuthenticationDriver = null,
+        ).apply { activateStoredSession() }
+    }
+
+    /** From `ForegroundPassPlan.swift`: every member whose area is here. */
+    @Test
+    fun `coming back asks for the doses, the start page, the day and the coach`() = runBlocking {
+        withContext(Dispatchers.Main) {
+            ForegroundCoordinator(container()).begin()
+            for (path in listOf("medications", "dashboard/summary", "daily/digest", "insights/comprehensive", "insights/coach/nudge-status")) {
+                waitUntil("$path, asked were $asked") { "GET /api/$path" in asked }
+            }
+            assertFalse("nobody agreed to a briefing", asked.any { "/api/insights/generate" in it })
+        }
+    }
+
     @Test
     fun `an old dose state rests until the server answers, and says its age when it does not`() = runBlocking {
         withContext(Dispatchers.Main) {
             HLClock.hold(morning, ZoneId.of("Europe/Berlin"))
-            val context = ApplicationProvider.getApplicationContext<Context>()
-            val keychain = InMemoryKeychain(
-                mapOf(
-                    KeychainKey.serverURL to "http://${server.hostName}:${server.port}", KeychainKey.authToken to "bearer-1",
-                    KeychainKey.refreshToken to "refresh-1", KeychainKey.userID to "user-1",
-                ),
-            )
-            val container = AppContainer(
-                environment = AppEnvironment.resolve(keychain), keychain = keychain, defaults = InMemoryUserDefaults(), networkPathMonitor = { it(true) },
-                openOutboxStore = { OutboxStore.makeInMemory(context, PlainOutboxPayloads()) }, openCache = { SWRCache.makeInMemory(context) },
-                webAuthenticationDriver = null,
-            )
-            container.activateStoredSession()
+            val container = container()
             val store = container.medicationsStore
             store.load()
             waitUntil("the doses are there") { store.todayIntakes.isNotEmpty() && !store.isLoading }

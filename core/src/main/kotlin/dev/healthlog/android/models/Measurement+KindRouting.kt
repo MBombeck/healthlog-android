@@ -2,7 +2,7 @@ package dev.healthlog.android.models
 
 /** The newest reading whose kind has a name here. One of an unknown kind stays in the list and is never the headline. */
 fun Measurement.Companion.latestNamedReading(`in`: List<Measurement>): Measurement? =
-    `in`.filter { !it.kind.isUnknown }.lastMaxByOrNull { it.recordedAt }
+    `in`.filter { !it.kind.isUnknown }.maxByOrNull { it.recordedAt }
 
 /** A day is the sum of its readings, never one of them. */
 val MetricKind.isCumulative: Boolean

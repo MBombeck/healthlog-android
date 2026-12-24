@@ -255,29 +255,62 @@ HealthLog/DesignSystem/Tokens+Motion.swift	261eacc9371b376e	1.7.0	designsystem/s
 HealthLog/DesignSystem/Tokens+Shadow.swift	c467ee7a2452176c	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/Tokens+Shadow.kt	ported	designsystem		
 HealthLog/DesignSystem/Tokens+Surfaces.swift	efc3d98607fcb175	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/Tokens+Surfaces.kt	ported	designsystem		
 HealthLog/DesignSystem/Tokens.swift	426f69faeaafa68d	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/designsystem/Tokens.kt,designsystem/src/main/kotlin/dev/healthlog/android/designsystem/Tokens+Gradients.kt,designsystem/src/main/kotlin/dev/healthlog/android/designsystem/Font.kt	ported	designsystem		
+HealthLog/FHIR/ServerFHIREverythingService.swift	e4179090267cb1e9	1.7.0	data/src/main/kotlin/dev/healthlog/android/fhir/ServerFHIREverythingService.kt	ported	data		
 HealthLog/MedicalSources/MedicalSource.swift	1bcbb9b2df6cc209	1.7.0	core/src/main/kotlin/dev/healthlog/android/medicalsources/MedicalSource.kt	ported	designsystem		
 HealthLog/MedicalSources/MedicalSourceCatalog+Topics.swift	eb87acd6d3500a52	1.7.0	core/src/main/kotlin/dev/healthlog/android/medicalsources/MedicalSourceCatalog+Topics.kt	ported	designsystem		
 HealthLog/MedicalSources/MedicalSourceCatalog.swift	bab9efbac27466a0	1.7.0	core/src/main/kotlin/dev/healthlog/android/medicalsources/MedicalSourceCatalog.kt	ported	designsystem		
 HealthLog/Models/AICapabilities.swift	f9a9515cb9bf163c	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/AICapabilities.kt	ported	core		only what the proof needs, the rest as omitted lines
-HealthLog/Models/AIInsightResponse.swift	11afcff5b78070cb	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/AIInsightResponse.kt	ported	core		only what the proof needs, the rest as omitted lines
+HealthLog/Models/AICoachSettingsDTO.swift	4fee8edbe7a92ed8	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/AICoachSettingsDTO.kt	ported	core		
+HealthLog/Models/AIInsightResponse.swift	11afcff5b78070cb	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/AIInsightResponse.kt	ported	core		
 HealthLog/Models/AIRefusal.swift	7428a04b736669ae	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/AIRefusal.kt	ported	core		
+HealthLog/Models/AIStandingConsent.swift	1ec53094fbf77cfd	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/AIStandingConsent.kt	ported			
+HealthLog/Models/AIUsage.swift	7a1b7e9048abb3c8	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/AIUsage.kt	ported			
 HealthLog/Models/APIEnvelope.swift	93eee66846d18b6f	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/APIEnvelope.kt	ported	core		
 HealthLog/Models/APIRefusalDetail.swift	b063828f04e94d8d	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/APIRefusalDetail.kt	ported	core		
 HealthLog/Models/APIValidationBounds.swift	1025987d833729b4	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/APIValidationBounds.kt	ported	core		
 HealthLog/Models/AccountDeletion.swift	76fd4530311b4663	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/AccountDeletion.kt	ported	core		
+HealthLog/Models/Achievement.swift	77bcda47efc4b17c	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/Achievement.kt	ported			
 HealthLog/Models/AnalyticsRangeTrend.swift	037e4c9f42545738	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/AnalyticsRangeTrend.kt	ported	core		
 HealthLog/Models/Auth/AccountSecurityBodies.swift	eeed1d7b51e71850	1.7.0	core/src/main/kotlin/dev/healthlog/android/services/APIRequest.kt,data/src/main/kotlin/dev/healthlog/android/services/APIClient+CredentialCheck.kt	adapter	data		the headers of a step-up and what counts as one; the bodies of the account pages come with the settings package
 HealthLog/Models/BPDerivedReadout.swift	dc2673eca1d0636d	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/BPDerivedReadout.kt	ported	core		
 HealthLog/Models/BloodPressureTimeOfDay.swift	8cdd22b5db0e0f02	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/BloodPressureTimeOfDay.kt	ported	core		
 HealthLog/Models/ChartContext.swift	1d0a61e05f75b444	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/ChartContext.kt	ported	core		
 HealthLog/Models/ChartContextLayout.swift	736f3780e879e2f8	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/ChartContextLayout.kt	ported	core		
+HealthLog/Models/ClinicalSignalsDTO.swift	0eda7fdf7138ed93	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/ClinicalSignalsDTO.kt	ported			
+HealthLog/Models/CoachAboutMeDTO.swift	ede150755240c7fa	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/CoachAboutMeDTO.kt	ported			
+HealthLog/Models/CoachCadenceSuggestion.swift	54ee61b0ad11e179	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/CoachCadenceSuggestion.kt	ported			
+HealthLog/Models/CoachChatMessage.swift	02fa830098aabb2f	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/CoachChatMessage.kt	ported			
+HealthLog/Models/CoachConversationHistoryDTO.swift	08948740bc5e847e	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/CoachConversationHistoryDTO.kt	ported			
+HealthLog/Models/CoachDefaultWindow.swift	f6da6df32c10e11e	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/CoachDefaultWindow.kt	ported	core		
+HealthLog/Models/CoachFactDTO.swift	33a4137406ebbe22	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/CoachFactDTO.kt	ported			
+HealthLog/Models/CoachInsight.swift	fcb98db8bd057f12	1.7.0		dropped			what the model on the iPhone answers; Android has none
 HealthLog/Models/CoachReadStrip.swift	d1f516b4e156104d	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/CoachReadStrip.kt	ported	charts		
+HealthLog/Models/CoachReasoning.swift	0edfb4679b21ce9e	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/CoachReasoning.kt	ported			
 HealthLog/Models/ComprehensiveDigest.swift	16eecebff592d44d	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/ComprehensiveDigest.kt	ported	core		only what the proof needs, the rest as omitted lines
+HealthLog/Models/CorrelationDiscoveryDTO.swift	13bbbc3bf9496063	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/CorrelationDiscoveryDTO.kt	ported			
+HealthLog/Models/CorrelationPatternDTO.swift	25195cb1f9c7535a	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/CorrelationPatternDTO.kt	ported			
 HealthLog/Models/CustomMetrics/CustomMetricBand.swift	98dac252721dc93b	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/custommetrics/CustomMetricBand.kt	ported	core		
 HealthLog/Models/CustomMetrics/CustomMetricDTO.swift	f6c74b1d1c89da6a	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/custommetrics/CustomMetricDTO.kt	ported	core		
 HealthLog/Models/CustomMetrics/CustomMetricWriteBodies.swift	4c2a8a7472c586f9	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/custommetrics/CustomMetricWriteBodies.kt	ported	core		
+HealthLog/Models/DailyAsk.swift	6d83246c6550a614	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/DailyAsk.kt	ported			
+HealthLog/Models/DailyBriefingRead.swift	6bf77e5a6e181932	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/DailyBriefingRead.kt	ported			
+HealthLog/Models/DailyDigest+TextLanguage.swift	a907b559c2ac7200	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/DailyDigest+TextLanguage.kt	ported			
+HealthLog/Models/DailyDigest.swift	dfca47e46217fbcc	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/DailyDigest.kt	ported			
+HealthLog/Models/DailyMorning.swift	63e3e1786295f059	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/DailyMorning.kt	ported			
 HealthLog/Models/DailyPulseValue.swift	de36352aa7191abd	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/DailyPulseValue.kt	ported	core		
-HealthLog/Models/Dashboard.swift	281f85dc157dd952	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/Dashboard.kt	ported	core		only what the proof needs, the rest as omitted lines
+HealthLog/Models/Dashboard.swift	281f85dc157dd952	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/Dashboard.kt	ported	core		
+HealthLog/Models/DashboardHeroItemKind.swift	3e11ad932c700b61	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/DashboardHeroItemKind.kt	ported			
+HealthLog/Models/DashboardScoreRing.swift	b9a428453eaae068	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/DashboardScoreRing.kt	ported			
+HealthLog/Models/DashboardSnapshotBriefing.swift	f2292c5c01d58d8c	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/DashboardSnapshotBriefing.kt	ported			
+HealthLog/Models/DashboardTileComparison.swift	8f600bf106de678b	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/DashboardTileComparison.kt	ported			
+HealthLog/Models/DashboardWidgetLayout+HeroItems.swift	e372be0f06bf27fc	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/DashboardWidgetLayout+HeroItems.kt	ported			
+HealthLog/Models/DashboardWidgetLayout+ScoreRings.swift	253dfa5a6407bc57	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/DashboardWidgetLayout+ScoreRings.kt	ported			
+HealthLog/Models/DashboardWidgetLayout+TileRow.swift	17eef5b12fae332c	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/DashboardWidgetLayout+TileRow.kt	ported			
+HealthLog/Models/DashboardWidgetLayout+Wire.swift	cbceab102c339ead	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/DashboardWidgetLayout+Wire.kt	ported			
+HealthLog/Models/DashboardWidgetLayout.swift	dc40f9542f6fa04b	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/DashboardWidgetLayout.kt	ported			
+HealthLog/Models/DerivedBatchDTO.swift	1fed2005df4780a7	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/DerivedBatchDTO.kt	ported			
+HealthLog/Models/DerivedMetricDTO.swift	5900db1665fa97e3	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/DerivedMetricDTO.kt	ported			
+HealthLog/Models/DismissedHints.swift	3c3427e4eaf607f1	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/DismissedHints.kt	ported			
 HealthLog/Models/Documents/DeletedDocumentDTO.swift	c09da55239aab936	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/documents/DeletedDocumentDTO.kt	ported	core		
 HealthLog/Models/Documents/DocumentAIRunDTO.swift	dc3b31455e341b66	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/documents/DocumentAIRunDTO.kt	ported	core		
 HealthLog/Models/Documents/DocumentAssistDTO.swift	2f47940dd5ce9859	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/documents/DocumentAssistDTO.kt	ported	core		
@@ -287,19 +320,27 @@ HealthLog/Models/Documents/DocumentFactDTO.swift	327f7876570136a5	1.7.0	core/src
 HealthLog/Models/Documents/DocumentRouteAccess.swift	75e60ca8e6d9caef	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/documents/DocumentRouteAccess.kt	ported	core		
 HealthLog/Models/Documents/DocumentSourceLink.swift	97f18e65be1b23b3	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/documents/DocumentSourceLink.kt	ported	core		
 HealthLog/Models/Documents/DocumentWriteDTO.swift	afbc91b3207bdc0e	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/documents/DocumentWriteDTO.kt	ported	core		transferred from iOS 1.7.3
+HealthLog/Models/EcgDTO.swift	6508b6341c530545	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/EcgDTO.kt	ported			
 HealthLog/Models/Encounter+Notable.swift	89832e3418fc5a28	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/Encounter+Notable.kt	ported	core		
 HealthLog/Models/Encounter+ReportWindow.swift	fa53f7941f6cfbd5	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/Encounter+ReportWindow.kt	ported	core		
 HealthLog/Models/Encounter.swift	4a41d17f774de021	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/Encounter.kt	ported	core		
 HealthLog/Models/EnergyBalanceDTO.swift	7208a2f945fadc93	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/EnergyBalanceDTO.kt	ported	core		
 HealthLog/Models/Glp1Details.swift	6549b97d13fdfa5d	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/Glp1Details.kt	ported	core		
 HealthLog/Models/GlucoseContext.swift	676a9848154e8a5a	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/GlucoseContext.kt	ported	core		without the words of iOS builds before 1.7
-HealthLog/Models/HealthScoreConfig.swift	23cefeb2794a0539	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/HealthScoreConfig.kt	ported	core		only what the proof needs, the rest as omitted lines
+HealthLog/Models/HealthRecordExportRequest.swift	e81f58d1339603f1	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/HealthRecordExportRequest.kt	ported			
+HealthLog/Models/HealthScore.swift	73c4888ee132a87f	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/HealthScore.kt	ported			
+HealthLog/Models/HealthScoreConfig.swift	23cefeb2794a0539	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/HealthScoreConfig.kt	ported	core		
+HealthLog/Models/HealthScorePillarReport.swift	47a424181639a7bf	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/HealthScorePillarReport.kt,data/src/main/kotlin/dev/healthlog/android/repositories/DashboardRepository.kt	ported			
 HealthLog/Models/Imaging/ImagingExam.swift	98698d0b6e0335e9	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/imaging/ImagingExam.kt	ported	core		transferred from iOS 1.7.3
 HealthLog/Models/InjectionSite.swift	4dad766a82bbbe49	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/InjectionSite.kt	ported	core		
+HealthLog/Models/Insight.swift	431b6a0913441cd4	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/Insight.kt,core/src/main/kotlin/dev/healthlog/android/models/AIProvider.kt	ported			
+HealthLog/Models/InsightsLayout.swift	c46fac8f0c80b524	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/InsightsLayout.kt	ported			
+HealthLog/Models/InsightsLayoutSections.swift	be8a85bd31dabfb8	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/InsightsLayoutSections.kt	ported			
 HealthLog/Models/InsightsTargetsDTO.swift	25601f721d20e7d9	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/InsightsTargetsDTO.kt	ported	core		
 HealthLog/Models/IntakeSlotAttribution.swift	af62af9139307ed2	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/IntakeSlotAttribution.kt	ported	core		
 HealthLog/Models/IntakeSource.swift	ba60758d1222cf57	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/IntakeSource.kt	ported	core		
 HealthLog/Models/IntakeStatus+Unknown.swift	51ac3aa9fdf1a5d7	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/IntakeStatus+Unknown.kt	ported	core		
+HealthLog/Models/IntradayPulseDTO.swift	9aa44e12b351261d	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/IntradayPulseDTO.kt	ported			
 HealthLog/Models/Labs/BiomarkerMerge.swift	4aadbe30e01102ea	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/labs/BiomarkerMerge.kt	ported	core		
 HealthLog/Models/Labs/LabUnit.swift	8d11fc0dba0f1f25	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/labs/LabUnit.kt	ported	core		transferred from iOS 1.7.3
 HealthLog/Models/Labs/LabsDTO.swift	6dbbf67396363ddc	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/labs/LabsDTO.kt	ported	core		transferred from iOS 1.7.3
@@ -359,6 +400,11 @@ HealthLog/Models/MedicationSideEffectDTO.swift	b9d929cd504767a9	1.7.0	core/src/m
 HealthLog/Models/MedicationSupplySummary.swift	18dfd9853e1d3ca1	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/MedicationSupplySummary.kt	ported	core		
 HealthLog/Models/MedicationUnitsPerDose.swift	b43b46724345ea0e	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/MedicationUnitsPerDose.kt	ported	core		serverTakesHalves waits for KnownServerVersion
 HealthLog/Models/MedicationWindowStatus.swift	f79eaa48cd3a9050	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/MedicationWindowStatus.kt	ported	core		
+HealthLog/Models/MentalHealth/CrisisResourceFallback.swift	4fcbbf0749720aa5	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/mentalhealth/CrisisResourceFallback.kt	ported			
+HealthLog/Models/MentalHealth/MentalHealthAssessmentDetailDTO.swift	5831a0d5a15ac051	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/mentalhealth/MentalHealthAssessmentDetailDTO.kt	ported			
+HealthLog/Models/MentalHealth/MentalHealthDTO.swift	0a52cffd3dbb2cb8	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/mentalhealth/MentalHealthDTO.kt	ported			
+HealthLog/Models/MentalHealth/MentalHealthInstrument.swift	f3f8d14db80addbe	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/mentalhealth/MentalHealthInstrument.kt	ported			
+HealthLog/Models/MentalHealth/QuestionnaireWording.swift	87ef3e6a9227f4ad	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/mentalhealth/QuestionnaireWording.kt	ported			
 HealthLog/Models/MetricDataState.swift	11306e7957d19523	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/MetricDataState.kt	ported	core		
 HealthLog/Models/MetricKind+ModelFence.swift	abebe928bd4447b6	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/MetricKind+ModelFence.kt	deferred	core		metrics other than blood pressure
 HealthLog/Models/MetricKindDescriptor+AuditB4.swift	0a4b682e46aa1096	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/models/MetricKindDescriptor+AuditB4.kt	deferred	designsystem		metrics other than blood pressure
@@ -377,6 +423,8 @@ HealthLog/Models/MetricSeriesProjection.swift	ccbbdecca7fae9e8	1.7.0	core/src/ma
 HealthLog/Models/MetricValueFormatter.swift	03154e4621f0942f	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/MetricValueFormatter.kt	ported	core		in core; styled is an extension in designsystem, beside the descriptor
 HealthLog/Models/ModuleAccessState.swift	4d745184f4f81e03	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/ModuleAccessState.kt	ported	core		
 HealthLog/Models/ModuleKey.swift	36b70701bc930c94	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/ModuleKey.kt	ported	core		
+HealthLog/Models/Mood.swift	d7951dbde4ec75f7	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/Mood.kt	ported	core		
+HealthLog/Models/NarrativeDTO.swift	02b8f17aa5a00a96	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/NarrativeDTO.kt	ported			
 HealthLog/Models/NotificationChannelStatus.swift	0ed44b5880ef7ec3	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/NotificationChannelStatus.kt	ported	core		
 HealthLog/Models/NotificationPreferences.swift	5daa40a2b80cdded	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/NotificationPreferences.kt	ported	core		
 HealthLog/Models/NutrientBatchDTO.swift	68cc20db5248735f	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/NutrientBatchDTO.kt	ported	core		
@@ -385,16 +433,34 @@ HealthLog/Models/NutrientDisplay.swift	43e3ccda54b25ed4	1.7.0	core/src/main/kotl
 HealthLog/Models/NutrientReadDTO.swift	01a333205d679608	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/NutrientReadDTO.kt	ported	core		
 HealthLog/Models/NutrientServerCatalog.swift	60af60ff546ec0c0	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/NutrientServerCatalog.kt	ported	core		
 HealthLog/Models/NutrientSources.swift	d86f4832930c796b	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/NutrientSources.kt	ported	core		
+HealthLog/Models/PersonalRecord.swift	969462875874c9a8	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/PersonalRecord.kt	ported			
+HealthLog/Models/PersonalRecordDTO.swift	4e8ceffcb0638354	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/PersonalRecordDTO.kt	ported			
 HealthLog/Models/ReadingTimeZone.swift	5f5201adcce963d8	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/ReadingTimeZone.kt	ported	core		
 HealthLog/Models/RecordedNumber.swift	2e4b9ef54fa6069e	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/RecordedNumber.kt	ported	core		transferred from iOS 1.7.3
 HealthLog/Models/Records/RecordPatchField.swift	c066096673aefef2	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/records/RecordPatchField.kt	ported	core		
+HealthLog/Models/RecoveryInsightsDTO.swift	5bf00636e57d75fd	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/RecoveryInsightsDTO.kt	ported			
+HealthLog/Models/RecoveryPageLayout.swift	fb5c4a9da3bc9b30	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/RecoveryPageLayout.kt	ported			
 HealthLog/Models/RelatedLink.swift	18cea3eeba215048	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/RelatedLink.kt	ported	core		
+HealthLog/Models/ReportLeafDisplay.swift	34d18a6d9be10f85	1.7.0	designsystem/src/main/kotlin/dev/healthlog/android/models/ReportLeafDisplay.kt	ported			
+HealthLog/Models/ReportSelection.swift	9d1ef999a87164b0	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/ReportSelection.kt	ported			
+HealthLog/Models/RhythmEventsDTO.swift	fba5de49a3a81d63	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/RhythmEventsDTO.kt	ported			
+HealthLog/Models/SameTimeBaseline.swift	cb53aab656046a6b	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/SameTimeBaseline.kt	ported			
+HealthLog/Models/ScoreDetailWire.swift	aa5823acc9d875cf	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/ScoreDetailWire.kt	ported			
+HealthLog/Models/ServerCapabilities.swift	77a7b1c9ee03ae4b	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/ServerCapabilities.kt	ported			
 HealthLog/Models/ServerFeatureKeys.swift	cfd125a17f00e2c5	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/ServerFeatureKeys.kt	ported	core		
 HealthLog/Models/ServerFeatures.swift	71e4cc0fdad1b9c8	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/ServerFeatures.kt	ported	core		
+HealthLog/Models/ServerMoodLevel+Unknown.swift	0a7cbbd35166d888	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/ServerMoodLevel+Unknown.kt	ported	core		
+HealthLog/Models/ShareLinkDTO.swift	8d1ee2b111b9a52f	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/ShareLinkDTO.kt	ported			
+HealthLog/Models/SleepNightDTO.swift	eef15e73cb4ed901	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/SleepNightDTO.kt	ported			
+HealthLog/Models/SleepNightOverlays.swift	a9dd0798761300d1	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/SleepNightOverlays.kt	ported			
 HealthLog/Models/SleepNightSplit.swift	3df4057c414d8c75	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/SleepNightSplit.kt	ported	core		
+HealthLog/Models/SleepRhythmDTO.swift	baac49bfec7a6a24	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/SleepRhythmDTO.kt	ported			
+HealthLog/Models/SleepStageBreakdownDTO.swift	c1959772b56c1741	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/SleepStageBreakdownDTO.kt	ported			
 HealthLog/Models/SyncStateDTO.swift	eb4ac78f0491fa55	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/SyncStateDTO.kt	ported	core		
 HealthLog/Models/ThresholdMetric+AccountUnit.swift	fb764f85b0342349	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/ThresholdMetric+AccountUnit.kt	ported	core		
-HealthLog/Models/TimelineLab.swift	c76ba3c0f55569b0	1.7.0		deferred	core		the lab marker under a chart: needs the timeline module, which is off until someone switches it on in the settings
+HealthLog/Models/TimelineDay.swift	81a9aa9090b9cba1	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/TimelineDay.kt	ported			
+HealthLog/Models/TimelineLab.swift	c76ba3c0f55569b0	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/TimelineLab.kt	ported	core		
+HealthLog/Models/TimelineRead.swift	2cd7dd406d14ebe2	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/TimelineRead.kt	ported			
 HealthLog/Models/TolerantServerEnum.swift	d7373f20cf16706e	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/TolerantServerEnum.kt,core/src/main/kotlin/dev/healthlog/android/util/KeyedDecodingContainer.kt	ported	core		
 HealthLog/Models/TreatmentSeries.swift	87db22d6d19d2704	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/TreatmentSeries.kt	ported	core		transferred from iOS 1.7.3
 HealthLog/Models/TreatmentSeriesCapability.swift	65d1d16a148d103e	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/TreatmentSeriesCapability.kt	ported	core		
@@ -414,25 +480,44 @@ HealthLog/Models/WorkoutPerformanceDTO.swift	bd104464d420a862	1.7.0	core/src/mai
 HealthLog/Models/WorkoutsSummary.swift	d45c4807cf453e45	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/WorkoutsSummary.kt	ported	core		
 HealthLog/Pharmacokinetics/GLP1DrugCatalog.swift	7a09aae2d83785d4	1.7.0	core/src/main/kotlin/dev/healthlog/android/pharmacokinetics/GLP1DrugCatalog.kt	ported	core		
 HealthLog/Pharmacokinetics/Glp1PK.swift	cd6800592dd3041d	1.7.0	core/src/main/kotlin/dev/healthlog/android/pharmacokinetics/Glp1PK.kt	ported	core		
+HealthLog/Repositories/AICoachSettingsRepository+Reasoning.swift	8aa1add2f888cedb	1.7.0	data/src/main/kotlin/dev/healthlog/android/repositories/AICoachSettingsRepository.kt	ported	data		
+HealthLog/Repositories/AICoachSettingsRepository+Window.swift	2de6f89bca6bd746	1.7.0	data/src/main/kotlin/dev/healthlog/android/repositories/AICoachSettingsRepository+Window.kt	ported	data		
+HealthLog/Repositories/AICoachSettingsRepository.swift	9ba451756bfefa6c	1.7.0	data/src/main/kotlin/dev/healthlog/android/repositories/AICoachSettingsRepository.kt	ported	data		
 HealthLog/Repositories/AIRunsRepository.swift	fd4ad56d6d4deabe	1.7.0	data/src/main/kotlin/dev/healthlog/android/repositories/AIRunsRepository.kt	ported	data		
 HealthLog/Repositories/BloodPressureTimeOfDayRepository.swift	21fb578d8f45e76f	1.7.0	data/src/main/kotlin/dev/healthlog/android/repositories/BloodPressureTimeOfDayRepository.kt	ported	data		
 HealthLog/Repositories/CappedListReader.swift	f39f00aa7ea87073	1.7.0	data/src/main/kotlin/dev/healthlog/android/repositories/CappedListReader.kt	ported	data		transferred from iOS 1.7.3
 HealthLog/Repositories/ChartContextRepository.swift	f86d32844b4bdac5	1.7.0	data/src/main/kotlin/dev/healthlog/android/repositories/ChartContextRepository.kt	ported	data		
+HealthLog/Repositories/ClinicalSignalsRepository.swift	b4b08660884808df	1.7.0	data/src/main/kotlin/dev/healthlog/android/repositories/ClinicalSignalsRepository.kt	ported			
+HealthLog/Repositories/CoachAboutMeRepository.swift	bd6fa42d11f272f3	1.7.0	data/src/main/kotlin/dev/healthlog/android/repositories/CoachAboutMeRepository.kt	ported			
+HealthLog/Repositories/CoachCadenceSuggestionsRepository.swift	f789a9ae402ab420	1.7.0	data/src/main/kotlin/dev/healthlog/android/repositories/CoachCadenceSuggestionsRepository.kt	ported			
+HealthLog/Repositories/CoachConversationHistoryRepository.swift	6295e37a94eaa954	1.7.0	data/src/main/kotlin/dev/healthlog/android/repositories/CoachConversationHistoryRepository.kt	ported			
+HealthLog/Repositories/CoachFactsRepository.swift	cb10b4e717f16003	1.7.0	data/src/main/kotlin/dev/healthlog/android/repositories/CoachFactsRepository.kt	ported			
 HealthLog/Repositories/CoachReadRepository.swift	01c7e11d8f4eb34a	1.7.0	data/src/main/kotlin/dev/healthlog/android/repositories/CoachReadRepository.kt	ported	charts		
+HealthLog/Repositories/ConsentReceiptRepository.swift	6ef81868f7f204da	1.7.0	data/src/main/kotlin/dev/healthlog/android/repositories/ConsentReceiptRepository.kt	ported			
+HealthLog/Repositories/CorrelationsDiscoveryRepository.swift	756eb43166e0136b	1.7.0	data/src/main/kotlin/dev/healthlog/android/repositories/CorrelationsDiscoveryRepository.kt	ported			
 HealthLog/Repositories/CustomMetricsRepository.swift	9c1fbd93326877f0	1.7.0	data/src/main/kotlin/dev/healthlog/android/repositories/CustomMetricsRepository.kt	ported	data		
+HealthLog/Repositories/DailyDigestRepository.swift	b12d2cae3196f83f	1.7.0	data/src/main/kotlin/dev/healthlog/android/repositories/DailyDigestRepository.kt	ported			
+HealthLog/Repositories/DashboardRepository.swift	8ef26627b5d5dd9a	1.7.0	data/src/main/kotlin/dev/healthlog/android/repositories/DashboardRepository.kt	ported			
+HealthLog/Repositories/DerivedMetricsRepository.swift	46d59bf68860b8c2	1.7.0	data/src/main/kotlin/dev/healthlog/android/repositories/DerivedMetricsRepository.kt	ported			
 HealthLog/Repositories/DisclaimerAckRepository.swift	f8e1299c7b5bdf9c	1.7.0	data/src/main/kotlin/dev/healthlog/android/repositories/DisclaimerAckRepository.kt	ported	data		
+HealthLog/Repositories/DismissedHintsRepository.swift	0c8b1010fd6d0e2b	1.7.0	data/src/main/kotlin/dev/healthlog/android/repositories/DismissedHintsRepository.kt	ported			
 HealthLog/Repositories/DocumentsRepository+Assist.swift	c7aa6a4d4a644916	1.7.0	data/src/main/kotlin/dev/healthlog/android/repositories/DocumentsRepository+Assist.kt	ported	data		
 HealthLog/Repositories/DocumentsRepository+Chat.swift	15310468ca89c530	1.7.0	data/src/main/kotlin/dev/healthlog/android/repositories/DocumentsRepository+Chat.kt	ported	data		
 HealthLog/Repositories/DocumentsRepository+LabValues.swift	410decc92407ef4d	1.7.0	data/src/main/kotlin/dev/healthlog/android/repositories/DocumentsRepository+LabValues.kt	ported	data		
 HealthLog/Repositories/DocumentsRepository+Runs.swift	78f2c1977c681027	1.7.0	data/src/main/kotlin/dev/healthlog/android/repositories/DocumentsRepository+Runs.kt	ported	data		
 HealthLog/Repositories/DocumentsRepository+Trash.swift	11b9b03d1e20ce1a	1.7.0	data/src/main/kotlin/dev/healthlog/android/repositories/DocumentsRepository+Trash.kt	ported	data		
 HealthLog/Repositories/DocumentsRepository.swift	8fdf915d2301c392	1.7.0	data/src/main/kotlin/dev/healthlog/android/repositories/DocumentsRepository.kt,core/src/main/kotlin/dev/healthlog/android/models/documents/DocumentAIConsentError.kt	ported	data		
+HealthLog/Repositories/EcgRepository.swift	573387aca24badee	1.7.0	data/src/main/kotlin/dev/healthlog/android/repositories/EcgRepository.kt	ported			
 HealthLog/Repositories/EncountersRepository.swift	c3dba1b8d871e781	1.7.0	data/src/main/kotlin/dev/healthlog/android/repositories/EncountersRepository.kt	ported	data		
 HealthLog/Repositories/EnergyBalanceRepository.swift	70a0e98e9e44d554	1.7.0	data/src/main/kotlin/dev/healthlog/android/repositories/EnergyBalanceRepository.kt	ported	data		
 HealthLog/Repositories/Glp1DoseChangeRepository.swift	60ad055bff63e477	1.7.0	data/src/main/kotlin/dev/healthlog/android/repositories/Glp1DoseChangeRepository.kt	ported	data		
+HealthLog/Repositories/HealthScoreConfigRepository.swift	a58e310b1850284f	1.7.0	data/src/main/kotlin/dev/healthlog/android/repositories/HealthScoreConfigRepository.kt	ported			
 HealthLog/Repositories/ImagingRepository.swift	78df72d4a603f608	1.7.0	data/src/main/kotlin/dev/healthlog/android/repositories/ImagingRepository.kt	ported	data		
 HealthLog/Repositories/InjectionSitePrefsRepository.swift	4f3559c053ef2acc	1.7.0	data/src/main/kotlin/dev/healthlog/android/repositories/InjectionSitePrefsRepository.kt	ported	data		
+HealthLog/Repositories/InsightsLayoutRepository.swift	1d2822a238376d11	1.7.0	data/src/main/kotlin/dev/healthlog/android/repositories/InsightsLayoutRepository.kt	ported			
+HealthLog/Repositories/InsightsRepository+Generate.swift	6b0b2465473509f1	1.7.0	data/src/main/kotlin/dev/healthlog/android/repositories/InsightsRepository+Generate.kt	ported			
 HealthLog/Repositories/InsightsTargetsRepository.swift	e1144b6876f44b2e	1.7.0	data/src/main/kotlin/dev/healthlog/android/repositories/InsightsTargetsRepository.kt	ported	data		
+HealthLog/Repositories/IntradayPulseRepository.swift	235bd173f4b36a20	1.7.0	data/src/main/kotlin/dev/healthlog/android/repositories/IntradayPulseRepository.kt	ported			
 HealthLog/Repositories/LabsOCRRepository.swift	fdfe37c365d180a2	1.7.0	data/src/main/kotlin/dev/healthlog/android/repositories/LabsOCRRepository.kt,core/src/main/kotlin/dev/healthlog/android/models/labs/LabUploadInterrupted.kt,platform/src/main/kotlin/dev/healthlog/android/services/WorkManagerLabUploadGrace.kt	ported	data		
 HealthLog/Repositories/LabsRepository+Merge.swift	d546eddc50acaf48	1.7.0	data/src/main/kotlin/dev/healthlog/android/repositories/LabsRepository+Merge.kt	ported	data		
 HealthLog/Repositories/LabsRepository.swift	6497180ba16172f7	1.7.0	data/src/main/kotlin/dev/healthlog/android/repositories/LabsRepository.kt	ported	data		
@@ -476,6 +561,7 @@ HealthLog/Repositories/MedicationsRepository.swift	8e3b2d848f83bdbc	1.7.0	data/s
 HealthLog/Repositories/MetricInsightsRepository.swift	a46e9948a777814b	1.7.0	data/src/main/kotlin/dev/healthlog/android/repositories/MetricInsightsRepository.kt	ported	data		
 HealthLog/Repositories/MfaEnrollmentRepository.swift	936502fc95712749	1.7.0	data/src/main/kotlin/dev/healthlog/android/repositories/MfaEnrollmentRepository.kt	ported	data		
 HealthLog/Repositories/ModuleGateRepository.swift	32b8fce1312f2e62	1.7.0	data/src/main/kotlin/dev/healthlog/android/repositories/ModuleGateRepository.kt	ported	data		
+HealthLog/Repositories/NarrativeRepository.swift	30b81ab6cec63f49	1.7.0	data/src/main/kotlin/dev/healthlog/android/repositories/NarrativeRepository.kt	ported			
 HealthLog/Repositories/NotificationsRepository.swift	6b5b60f1248e1cd9	1.7.0	data/src/main/kotlin/dev/healthlog/android/repositories/NotificationsRepository.kt	ported	data		
 HealthLog/Repositories/NutrientReadRepository.swift	5eb3ae2cf7935ec2	1.7.0	data/src/main/kotlin/dev/healthlog/android/repositories/NutrientReadRepository.kt	ported	data		
 HealthLog/Repositories/OnboardingTourRepository.swift	cb08a847abe92262	1.7.0	data/src/main/kotlin/dev/healthlog/android/repositories/OnboardingTourRepository.kt	ported	data		
@@ -484,7 +570,7 @@ HealthLog/Repositories/OutboxOperation.swift	b6c47665910aa247	1.7.0	data/src/mai
 HealthLog/Repositories/OutboxPayloadCipher.swift	dec38291605b9b97	1.7.0	platform/src/main/kotlin/dev/healthlog/android/repositories/OutboxPayloadCipher.kt,data/src/main/kotlin/dev/healthlog/android/repositories/OutboxPayloadCiphering.kt	adapter	platform		key comes from the Android Keystore
 HealthLog/Repositories/OutboxQueue+AppleHealthIngest.swift	65a264c03bf01c33	1.7.0	data/src/main/kotlin/dev/healthlog/android/repositories/OutboxQueue+AppleHealthIngest.kt	deferred	data		outbox entries of another area
 HealthLog/Repositories/OutboxQueue+Backlog.swift	ae2107d32b85fbe0	1.7.0	data/src/main/kotlin/dev/healthlog/android/repositories/OutboxQueue+Backlog.kt	ported	data		
-HealthLog/Repositories/OutboxQueue+CoachAboutMe.swift	b0063b6f3c9bb0e3	1.7.0	data/src/main/kotlin/dev/healthlog/android/repositories/OutboxQueue+CoachAboutMe.kt	deferred	data		outbox entries of another area
+HealthLog/Repositories/OutboxQueue+CoachAboutMe.swift	b0063b6f3c9bb0e3	1.7.0	data/src/main/kotlin/dev/healthlog/android/repositories/OutboxQueue+Overview.kt	ported	data		beside the other writes of the area in the queue
 HealthLog/Repositories/OutboxQueue+CustomMetrics.swift	d3ca625b516643fd	1.7.0	data/src/main/kotlin/dev/healthlog/android/repositories/OutboxQueue+CustomMetrics.kt	ported	data		
 HealthLog/Repositories/OutboxQueue+HealthKit.swift	aa1581d67e07dec3	1.7.0	data/src/main/kotlin/dev/healthlog/android/repositories/OutboxQueue+HealthKit.kt	deferred	data		outbox entries of another area
 HealthLog/Repositories/OutboxQueue+HealthKitDeletions.swift	12fcbaebe4f9f856	1.7.0	data/src/main/kotlin/dev/healthlog/android/repositories/OutboxQueue+HealthKitDeletions.kt	deferred	data		outbox entries of another area
@@ -517,9 +603,19 @@ HealthLog/Repositories/OutboxReplayService.swift	fd5b78eaff37aef3	1.7.0	data/src
 HealthLog/Repositories/OutboxStore+Delivery.swift	ea2766fd9edcf7e1	1.7.0	data/src/main/kotlin/dev/healthlog/android/repositories/OutboxStore+Delivery.kt	adapter	data		SwiftData becomes Room
 HealthLog/Repositories/OutboxStore+Held.swift	949d159d264456d1	1.7.0	data/src/main/kotlin/dev/healthlog/android/repositories/OutboxStore+Held.kt	adapter	data		SwiftData becomes Room
 HealthLog/Repositories/OutboxStore.swift	595a1516f10e7c5e	1.7.0	data/src/main/kotlin/dev/healthlog/android/repositories/OutboxStore.kt,data/src/main/kotlin/dev/healthlog/android/repositories/OutboxStoreRecovery.kt	adapter	data		SwiftData becomes Room
+HealthLog/Repositories/PatternsRepository.swift	ed27bb66d6ebfe52	1.7.0	data/src/main/kotlin/dev/healthlog/android/repositories/PatternsRepository.kt	ported			
+HealthLog/Repositories/PersonalRecordsRepository.swift	4c86f7db870c691c	1.7.0	data/src/main/kotlin/dev/healthlog/android/repositories/PersonalRecordsRepository.kt	ported			
 HealthLog/Repositories/RecordSettingsRepository.swift	8b1572e6d87aa2bc	1.7.0	data/src/main/kotlin/dev/healthlog/android/repositories/RecordSettingsRepository.kt	ported	data		
+HealthLog/Repositories/RecoveryInsightsRepository.swift	d6fc7884b6d50453	1.7.0	data/src/main/kotlin/dev/healthlog/android/repositories/RecoveryInsightsRepository.kt	ported			
+HealthLog/Repositories/ReportSelectionRepository.swift	da058cfc15622d28	1.7.0	data/src/main/kotlin/dev/healthlog/android/repositories/ReportSelectionRepository.kt	ported			
+HealthLog/Repositories/RhythmEventsRepository.swift	e3bde5dcd4ebedcc	1.7.0	data/src/main/kotlin/dev/healthlog/android/repositories/RhythmEventsRepository.kt	ported			
+HealthLog/Repositories/ServerCapabilitiesRepository.swift	254e231c9361d680	1.7.0	data/src/main/kotlin/dev/healthlog/android/repositories/ServerCapabilitiesRepository.kt	ported			
 HealthLog/Repositories/SettingsRepository+ServerPrefs.swift	510f8e7faafb69bf	1.7.0	data/src/main/kotlin/dev/healthlog/android/repositories/SettingsRepository.kt	adapter	data		what is read and the language; the writes of the other choices come with the settings package
+HealthLog/Repositories/ShareLinkRepository.swift	eedcada35fa8994b	1.7.0	data/src/main/kotlin/dev/healthlog/android/repositories/ShareLinkRepository.kt	ported			
+HealthLog/Repositories/SleepInsightsRepository.swift	8d3cd6a2d36de8e8	1.7.0	data/src/main/kotlin/dev/healthlog/android/repositories/SleepInsightsRepository.kt	ported			
+HealthLog/Repositories/SleepNightRepository.swift	2a89648a90261609	1.7.0	data/src/main/kotlin/dev/healthlog/android/repositories/SleepNightRepository.kt	ported			
 HealthLog/Repositories/SyncStateRepository.swift	201c2268d1608b82	1.7.0	data/src/main/kotlin/dev/healthlog/android/repositories/SyncStateRepository.kt	ported	data		
+HealthLog/Repositories/TimelineRepository.swift	6ae9b8afff16538f	1.7.0	data/src/main/kotlin/dev/healthlog/android/repositories/TimelineRepository.kt	ported			
 HealthLog/Repositories/TreatmentSeriesRepository.swift	82e8a21fa1741478	1.7.0	data/src/main/kotlin/dev/healthlog/android/repositories/TreatmentSeriesRepository.kt	ported	data		
 HealthLog/Repositories/UserThresholdsRepository.swift	1c411006de62347d	1.7.0	data/src/main/kotlin/dev/healthlog/android/repositories/UserThresholdsRepository.kt	ported	data		
 HealthLog/Repositories/WorkoutRoutesSettingRepository.swift	724a104828f295a8	1.7.0	data/src/main/kotlin/dev/healthlog/android/repositories/WorkoutRoutesSettingRepository.kt	ported	data		
@@ -548,6 +644,8 @@ HealthLog/Screens/Charts/MetricPeriodSummary.swift	413ac3d9224745aa	1.7.0	featur
 HealthLog/Screens/Charts/MetricStatsTable.swift	6ef8149828d63b1f	1.7.0	feature/charts/src/main/kotlin/dev/healthlog/android/screens/charts/MetricStatsTable.kt	deferred	charts		no page of iOS 1.7.0 shows it; the metric page uses HLStatGrid
 HealthLog/Screens/Charts/SelectedPointCallout.swift	c3ed9414a0bfd341	1.7.0	feature/charts/src/main/kotlin/dev/healthlog/android/screens/charts/SelectedPointCallout.kt	dropped	charts		another name for HLSeriesPointCallout, which the chart calls directly
 HealthLog/Screens/Charts/StatsRow.swift	f03a514992deefe8	1.7.0	feature/charts/src/main/kotlin/dev/healthlog/android/screens/charts/StatsRow.kt	ported	charts		
+HealthLog/Screens/Dashboard/DashboardEmptyTilePolicy.swift	c6138273f51862b0	1.7.0	core/src/main/kotlin/dev/healthlog/android/screens/dashboard/DashboardEmptyTilePolicy.kt	ported	core		
+HealthLog/Screens/Dashboard/Tiles/DashboardPulseTileSource.swift	1aac952896aa3c65	1.7.0	core/src/main/kotlin/dev/healthlog/android/screens/dashboard/tiles/DashboardPulseTileSource.kt	ported	core		
 HealthLog/Screens/GLP1/GLP1LocalEntities.swift	e17e66742e82a5fa	1.7.0	data/src/main/kotlin/dev/healthlog/android/screens/glp1/GLP1LocalStore.kt	adapter	data		one sealed file instead of a SwiftData store; its rows are the snapshots
 HealthLog/Screens/GLP1/GLP1LocalRepository.swift	52e180bc8c0831e8	1.7.0	data/src/main/kotlin/dev/healthlog/android/screens/glp1/GLP1LocalRepository.kt	ported	data		
 HealthLog/Screens/GLP1/GLP1LocalStore+PenBackfill.swift	f7739846e337343c	1.7.0	data/src/main/kotlin/dev/healthlog/android/screens/glp1/GLP1LocalStore.kt	adapter	data		one sealed file instead of a SwiftData store
@@ -704,6 +802,20 @@ HealthLog/Screens/Settings/Sub/SettingsAccountScreen.swift	3022ad44250ac8e0	1.7.
 HealthLog/Screens/Settings/Sub/SettingsNotificationsScreen.swift	9489d09da7dacf08	1.7.0	feature/settings/src/main/kotlin/dev/healthlog/android/screens/settings/sub/SettingsNotificationsScreen.kt	ported	settings		
 HealthLog/Screens/Shared/ClockTimeText.swift	e71864f06d30facc	1.7.0	core/src/main/kotlin/dev/healthlog/android/screens/shared/ClockTimeText.kt	ported			
 HealthLog/Screens/Shared/RelatedRecordsSection.swift	bdf42c197ac7945a	1.7.0	feature/medications/src/main/kotlin/dev/healthlog/android/screens/shared/RelatedRecordsSection.kt	ported		25a-med-detail-end	only a medication opens: the other kinds have no page here yet
+HealthLog/Screens/Timeline/TimelineLanes.swift	0c5a6d073b53c965	1.7.0	core/src/main/kotlin/dev/healthlog/android/screens/timeline/TimelineLanes.kt	ported	core		
+HealthLog/Screens/Timeline/TimelineMedications.swift	89de2f17c3f894db	1.7.0	core/src/main/kotlin/dev/healthlog/android/screens/timeline/TimelineMedications.kt	ported	core		
+HealthLog/Screens/Timeline/TimelineSummary.swift	cbb805d8d38d78bd	1.7.0	core/src/main/kotlin/dev/healthlog/android/screens/timeline/TimelineSummary.kt	ported	core		
+HealthLog/Screens/Timeline/TimelineWindow.swift	2d95a7d6cf68ac20	1.7.0	core/src/main/kotlin/dev/healthlog/android/screens/timeline/TimelineWindow.kt	ported	core		
+HealthLog/Services/AI/BYO/BYOProviderID.swift	0cc66a4eb901703a	1.7.0	core/src/main/kotlin/dev/healthlog/android/services/ai/BYOProviderID.kt	ported			
+HealthLog/Services/AI/CoachChatStore.swift	843bbc75033afe6f	1.7.0		deferred			the conversation on the phone; iOS builds the store of the coach anew
+HealthLog/Services/AI/CoachLaunchScope.swift	b5bd43fd0da78bdf	1.7.0	core/src/main/kotlin/dev/healthlog/android/services/ai/CoachLaunchScope.kt	ported			
+HealthLog/Services/AI/CoachMessageIndex.swift	9c8eb588e13ea4ee	1.7.0	core/src/main/kotlin/dev/healthlog/android/services/ai/CoachMessageIndex.kt	ported			
+HealthLog/Services/AI/CoachServerService+ChatRequest.swift	8f615d00e7c52049	1.7.0	data/src/main/kotlin/dev/healthlog/android/services/ai/CoachServerService+ChatRequest.kt	ported			
+HealthLog/Services/AI/CoachServerService+Frames.swift	5a3801fd4fef23c4	1.7.0	data/src/main/kotlin/dev/healthlog/android/services/ai/CoachServerService+Frames.kt	ported			
+HealthLog/Services/AI/CoachServerService+SSEReassembler.swift	b35f65306d93eca0	1.7.0	data/src/main/kotlin/dev/healthlog/android/services/ai/CoachServerService+SSEReassembler.kt	ported			
+HealthLog/Services/AI/CoachServerService.swift	daff063a02c68036	1.7.0	data/src/main/kotlin/dev/healthlog/android/services/ai/CoachServerService.kt	ported			
+HealthLog/Services/AIConsentStore+SessionReset.swift	6b5bc604429af6be	1.7.0	data/src/main/kotlin/dev/healthlog/android/services/AIConsentStore.kt	ported			
+HealthLog/Services/AIConsentStore.swift	0682de83bdece72d	1.7.0	data/src/main/kotlin/dev/healthlog/android/services/AIConsentStore.kt	ported			
 HealthLog/Services/APIClient+AuthMeSnapshot.swift	a0ede0627420e32a	1.7.0	data/src/main/kotlin/dev/healthlog/android/services/APIClient+AuthMeSnapshot.kt	ported	data		
 HealthLog/Services/APIClient+CredentialCheck.swift	dc57320e4616caab	1.7.0	data/src/main/kotlin/dev/healthlog/android/services/APIClient+CredentialCheck.kt	ported	data		
 HealthLog/Services/APIClient+CredentialHost.swift	8fa38c385072ce90	1.7.0	data/src/main/kotlin/dev/healthlog/android/services/APIClient+CredentialHost.kt	ported	data		
@@ -725,13 +837,17 @@ HealthLog/Services/AuthService+WireDTOs.swift	e9c4c5eb59a4f892	1.7.0	data/src/ma
 HealthLog/Services/AuthService.swift	9929a51b959f4b4e	1.7.0	data/src/main/kotlin/dev/healthlog/android/services/AuthService.kt	ported	data		
 HealthLog/Services/AuthenticatedSessionLease.swift	541ea5a992e84ff3	1.7.0	data/src/main/kotlin/dev/healthlog/android/services/AuthenticatedSessionLease.kt	ported	data		
 HealthLog/Services/CertificatePinner.swift	a6ee024f2613f390	1.7.0	data/src/main/kotlin/dev/healthlog/android/services/CertificatePinner.kt	adapter	data		OkHttp CertificatePinner; the shipped build has no pins
+HealthLog/Services/CoachStreamTimeoutPolicy.swift	74907bf550a1ec0a	1.7.0	core/src/main/kotlin/dev/healthlog/android/services/CoachStreamTimeoutPolicy.kt	ported			
 HealthLog/Services/ConfiguredServerSnapshot.swift	c06071a0c2340eac	1.7.0	data/src/main/kotlin/dev/healthlog/android/services/ConfiguredServerSnapshot.kt	ported	data		
 HealthLog/Services/CredentialHostBinding.swift	a74a959fa0220028	1.7.0	data/src/main/kotlin/dev/healthlog/android/services/CredentialHostBinding.kt	ported	data		
 HealthLog/Services/CriticalMedAlarmRouting.swift	c09bb280797d20e3	1.7.0	core/src/main/kotlin/dev/healthlog/android/models/DoseAlarmPlan.kt	adapter	core		AlarmKit repeats by weekday; here a critical dose is one of the planned alarms and is set as an alarm clock
 HealthLog/Services/CriticalMedAlarmService.swift	f028c312f8acfa6c	1.7.0	platform/src/main/kotlin/dev/healthlog/android/services/DoseAlarmScheduler.kt,platform/src/main/kotlin/dev/healthlog/android/services/DoseReminders.kt	adapter	platform		AlarmKit
 HealthLog/Services/DeviceProfile.swift	3903f99bc177664e	1.7.0	data/src/main/kotlin/dev/healthlog/android/services/DeviceProfile.kt,platform/src/main/kotlin/dev/healthlog/android/services/AndroidDeviceProfile.kt	ported	data		
+HealthLog/Services/DoctorReportService.swift	71e28dc22d07195c	1.7.0	data/src/main/kotlin/dev/healthlog/android/services/DoctorReportService.kt	ported			
+HealthLog/Services/DoctorReportTmpSweeper.swift	71ebe18d0b05b897	1.7.0	data/src/main/kotlin/dev/healthlog/android/services/DoctorReportTmpSweeper.kt	ported			
 HealthLog/Services/HealthKitWorkoutDetailService.swift	4e4e3800829720e5	1.7.0	data/src/main/kotlin/dev/healthlog/android/services/HealthKitWorkoutDetailService.kt	ported	data		
 HealthLog/Services/IdempotencyKey.swift	1d9e1786e06377af	1.7.0	core/src/main/kotlin/dev/healthlog/android/services/IdempotencyKey.kt	ported	core		
+HealthLog/Services/InsightsPrefetchService.swift	a44bdbb32244da09	1.7.0	data/src/main/kotlin/dev/healthlog/android/services/InsightsPrefetchService.kt	ported			
 HealthLog/Services/KeychainStore.swift	54e285fe3376d918	1.7.0	core/src/main/kotlin/dev/healthlog/android/services/KeychainStore.kt,platform/src/main/kotlin/dev/healthlog/android/services/AndroidKeychainStore.kt	adapter	core		KeychainStoring stays in core, Android Keystore behind it
 HealthLog/Services/LockScreenPrivacy.swift	2f5b7613738cb849	1.7.0	core/src/main/kotlin/dev/healthlog/android/services/LockScreenPrivacy.kt	ported	core		
 HealthLog/Services/Logger.swift	f99ef17e4d2eac90	1.7.0	core/src/main/kotlin/dev/healthlog/android/services/Logger.kt	adapter	core		no private values inside a message on Android; the sink writes to android.util.Log
@@ -749,6 +865,10 @@ HealthLog/Services/OidcCallback.swift	7dd42024ff2dd2d9	1.7.0	data/src/main/kotli
 HealthLog/Services/OidcPKCE.swift	9453e834da20559c	1.7.0	data/src/main/kotlin/dev/healthlog/android/services/OidcPKCE.kt	ported	data		
 HealthLog/Services/OidcReturnRoute.swift	aa611d76ebbf2094	1.7.0	data/src/main/kotlin/dev/healthlog/android/services/OidcReturnRoute.kt	ported	data		
 HealthLog/Services/OidcStatus.swift	37035bce64d16340	1.7.0	data/src/main/kotlin/dev/healthlog/android/services/OidcStatus.kt	ported	data		
+HealthLog/Services/PDF/ReportLocale+Language.swift	fce41f802285baff	1.7.0	core/src/main/kotlin/dev/healthlog/android/services/pdf/ReportLocale+Language.kt	ported	core		
+HealthLog/Services/PersonalRecords/PersonalRecordsDerivedSourceLive.swift	f16b07dc5d28f1a6	1.7.0	data/src/main/kotlin/dev/healthlog/android/services/personalrecords/PersonalRecordsDerivedSourceLive.kt	ported			
+HealthLog/Services/PersonalRecords/PersonalRecordsSparklineProviderLive.swift	656bbeec0a413cb5	1.7.0	data/src/main/kotlin/dev/healthlog/android/services/personalrecords/PersonalRecordsSparklineProviderLive.kt	ported			
+HealthLog/Services/PersonalRecords/StreakComputer.swift	6c8a73c58c74446a	1.7.0	core/src/main/kotlin/dev/healthlog/android/services/personalrecords/StreakComputer.kt	ported			
 HealthLog/Services/Reachability.swift	932241a650216f58	1.7.0	core/src/main/kotlin/dev/healthlog/android/services/Reachability.kt,platform/src/main/kotlin/dev/healthlog/android/services/AndroidNetworkPathMonitor.kt	adapter	core		ReachabilityProviding stays in core, ConnectivityManager behind it
 HealthLog/Services/RefreshCoordinator.swift	1a44db918f30109a	1.7.0	data/src/main/kotlin/dev/healthlog/android/services/RefreshCoordinator.kt	ported	data		
 HealthLog/Services/RefreshOutcome.swift	4e7e3ca9a9eb2591	1.7.0	data/src/main/kotlin/dev/healthlog/android/services/RefreshOutcome.kt	ported	data		
@@ -759,12 +879,18 @@ HealthLog/Services/Vision/LabReportParser.swift	1db88b8a74b9d531	1.7.0		deferred
 HealthLog/Services/WebAuthenticationSession.swift	c4c2aeff6131d4af	1.7.0	platform/src/main/kotlin/dev/healthlog/android/services/WebAuthenticationSession.kt	adapter	platform		Custom Tabs instead of ASWebAuthenticationSession
 HealthLog/Services/WebLoginFlow.swift	a1a49ca8567cb779	1.7.0	data/src/main/kotlin/dev/healthlog/android/services/WebLoginFlow.kt	ported	data		
 HealthLog/Services/WebLoginRouteProbe.swift	6850a00427340841	1.7.0	data/src/main/kotlin/dev/healthlog/android/services/WebLoginRouteProbe.kt	ported	data		
+HealthLog/Stores/AICapabilityGate.swift	9ddb8483fcfd19e0	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/AICapabilityGate.kt	ported			
+HealthLog/Stores/AICoachSettingsStore.swift	1e2b327b09541523	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/AICoachSettingsStore.kt	ported	data		
+HealthLog/Stores/AchievementsStore.swift	5a1a6492ae95a72b	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/AchievementsStore.kt	ported			
+HealthLog/Stores/AppContainer+AICapabilities.swift	a615d76e031a1b12	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/AppContainer+Overview.kt	ported			
+HealthLog/Stores/AppContainer+AIConsentGate.swift	d4dc17e18879e202	1.7.0		deferred			who agreed to what, with the settings of the account; until then no briefing is asked for, and for the texts under a chart the server decides
 HealthLog/Stores/AppContainer+ChartDetail.swift	1aa167123add0256	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/AppContainer.kt	adapter	data		the one way to the page of a metric; without a consent of the app it is open only for a server that resolves the consent
 HealthLog/Stores/AppContainer+CriticalAlarmScheduler.swift	3bc8cf5910b412d4	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/LocalReminders.kt	adapter	data		one feed for every reminder
 HealthLog/Stores/AppContainer+Foreground.swift	19b678dae63326e3	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/AppContainer+Foreground.kt	ported	data		only what the proof needs, the rest as omitted lines
 HealthLog/Stores/AppContainer+Logout.swift	98536941a70032bc	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/AppContainer+Logout.kt	ported	data		only what the proof needs, the rest as omitted lines
 HealthLog/Stores/AppContainer+LogoutHooks.swift	a47eda91a2063e10	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/AppContainer+LogoutHooks.kt	ported	data		only what the proof needs, the rest as omitted lines
 HealthLog/Stores/AppContainer+MeasurementsMedications.swift	f3ef541d56927d25	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/AppContainer+BodyData.kt	adapter	data		builds the store of the readings; the medications stand in AppContainer
+HealthLog/Stores/AppContainer+Prefetch.swift	e90bdb75493ce854	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/AppContainer+Prefetch.kt	ported			
 HealthLog/Stores/AppContainer+ReminderCompletion.swift	4eb80d9a1cd518e7	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/LocalReminders.kt	adapter	data		one feed for every reminder
 HealthLog/Stores/AppContainer+ReminderTopUp.swift	74bc181faa8be914	1.7.0	platform/src/main/kotlin/dev/healthlog/android/services/ReminderBackground.kt	adapter	platform		WorkManager in place of a wake
 HealthLog/Stores/AppContainer+ServerCapabilities.swift	19dace82a74e87a3	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/AppContainer+ServerCapabilities.kt	ported	data		
@@ -795,6 +921,7 @@ HealthLog/Stores/AuthStore+WebDeletion.swift	38fa90a9f64bf771	1.7.0	data/src/mai
 HealthLog/Stores/AuthStore+WebHandoffLogin.swift	740dc97ba11db75c	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/AuthStore+WebHandoffLogin.kt	ported	data		
 HealthLog/Stores/AuthStore.swift	12dfd7acf210853e	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/AuthStore.kt	ported	data		
 HealthLog/Stores/BackendAvailability.swift	f277b64524821da2	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/BackendAvailability.kt	ported	data		
+HealthLog/Stores/CelebrationCoordinator.swift	87f2fe169304ae05	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/CelebrationCoordinator.kt	ported			
 HealthLog/Stores/ChartDetailStore+LabOverlay.swift	8a5ff3f7f46d8a9e	1.7.0		deferred	data		the lab marker under a chart: needs the timeline module, which is off until someone switches it on in the settings
 HealthLog/Stores/ChartDetailStore+Loading.swift	3255d1e2160dbc65	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/ChartDetailStore+Loading.kt	ported	data		
 HealthLog/Stores/ChartDetailStore+PartOfDay.swift	ecd5472fcac7b6b0	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/ChartDetailStore+PartOfDay.kt	ported	data		
@@ -803,18 +930,42 @@ HealthLog/Stores/ChartDetailStore+Trend.swift	c13aafa946be63ce	1.7.0	data/src/ma
 HealthLog/Stores/ChartDetailStore+Verdicts.swift	355a20ba2ad86827	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/ChartDetailStore+Verdicts.kt	ported	data		
 HealthLog/Stores/ChartDetailStore.swift	e7bee1fdc51ef768	1.7.0	core/src/main/kotlin/dev/healthlog/android/stores/ChartDetailRange.kt,data/src/main/kotlin/dev/healthlog/android/stores/ChartDetailStore.kt	ported	data		Range is ChartDetailRange in core
 HealthLog/Stores/ClinicalLabRecordsStore.swift	969a57a056c90267	1.7.0		deferred	data		lab reports of Apple Health, with the sync module
+HealthLog/Stores/ClinicalSignalsStore.swift	984a6764941321a6	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/ClinicalSignalsStore.kt	ported			
+HealthLog/Stores/CoachCadenceSuggestionsStore.swift	0e963081967b4f11	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/CoachCadenceSuggestionsStore.kt	ported			
+HealthLog/Stores/CoachConversationHistoryStore.swift	f277062379c78bd9	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/CoachConversationHistoryStore.kt	ported			
+HealthLog/Stores/CoachFactsStore.swift	06ce9216d9454881	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/CoachFactsStore.kt	ported			
+HealthLog/Stores/CoachNudgeStore.swift	3ef40e0b7d1d0f67	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/CoachNudgeStore.kt	ported			
+HealthLog/Stores/CorrelationsDiscoveryStore.swift	240d86285f1c68f6	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/CorrelationsDiscoveryStore.kt	ported			
 HealthLog/Stores/CustomMetricsStore.swift	7f645a939c81d3b0	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/CustomMetricsStore.kt	ported	data		
+HealthLog/Stores/DailyBriefingStore.swift	ae90e548828780a4	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/DailyBriefingStore.kt	ported			
+HealthLog/Stores/DailyDigestStore+ToDoHolds.swift	43031b9f6eeffa46	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/DailyDigestStore+ToDoHolds.kt	ported			
+HealthLog/Stores/DailyDigestStore.swift	18063fa6644fda4a	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/DailyDigestStore.kt	ported			
+HealthLog/Stores/DashboardLayoutStore.swift	3db031f9c391080a	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/DashboardLayoutStore.kt	ported	data		
+HealthLog/Stores/DashboardStore+MetricStates.swift	d90fd792bbd0ab88	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/DashboardStore+MetricStates.kt	ported	data		
+HealthLog/Stores/DashboardStore+StateTrace.swift	2e957d8d0a3755e3	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/DashboardStore+StateTrace.kt	ported	data		
+HealthLog/Stores/DashboardStore+TileStateFallbacks.swift	60b79f3de09ec1d3	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/DashboardStore+TileStateFallbacks.kt	ported	data		
+HealthLog/Stores/DashboardStore.swift	98a3326c695c8d0a	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/DashboardStore.kt	ported	data		
+HealthLog/Stores/DerivedInsightsStore.swift	c4e4e68a89c5cb56	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/DerivedInsightsStore.kt	ported			
 HealthLog/Stores/DisclaimerAckStore.swift	84bdda7a3a6e3304	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/DisclaimerAckStore.kt	ported	data		
+HealthLog/Stores/DismissedHintsStore.swift	41dcb58958e1517a	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/DismissedHintsStore.kt	ported			
+HealthLog/Stores/DoctorReportStore.swift	1c12f9cbd559b00d	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/DoctorReportStore.kt	ported	data		
 HealthLog/Stores/DocumentChatStore.swift	dd422ffe3d80a8e8	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/DocumentChatStore.kt	ported	data		
 HealthLog/Stores/DocumentsStore+Assist.swift	04e1e132512a3f5d	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/DocumentsStore+Assist.kt	ported	data		
 HealthLog/Stores/DocumentsStore+Writes.swift	c48d88068c0b7409	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/DocumentsStore+Writes.kt	ported	data		transferred from iOS 1.7.3
 HealthLog/Stores/DocumentsStore.swift	863745d9ab49d4b1	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/DocumentsStore.kt	ported	data		
 HealthLog/Stores/DocumentsTrashStore.swift	54d2a77f4ce0d721	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/DocumentsTrashStore.kt	ported	data		
+HealthLog/Stores/EcgStore.swift	b67a05c0177a02c9	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/EcgStore.kt	ported			
 HealthLog/Stores/ForegroundRefreshThrottle.swift	efa68aa41eb63cd1	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/ForegroundRefreshThrottle.kt	ported	data		
+HealthLog/Stores/HealthScoreConfigStore.swift	f4892425d4ac6894	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/HealthScoreConfigStore.kt	ported			
+HealthLog/Stores/HealthScoreStore+CompositionNotice.swift	40f5325db395adcf	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/HealthScoreStore+CompositionNotice.kt	ported			
+HealthLog/Stores/HealthScoreStore.swift	64c4fbc9a09510ff	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/HealthScoreStore.kt	ported			
 HealthLog/Stores/ImagingStore.swift	c4da444368e1fe05	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/ImagingStore.kt	ported	data		
 HealthLog/Stores/InjectionSitePrefsStore.swift	2fa903295a622698	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/InjectionSitePrefsStore.kt	ported	data		transferred from iOS 1.7.3
+HealthLog/Stores/InsightsLayoutStore.swift	8f5c253a0e380f1d	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/InsightsLayoutStore.kt	ported			
+HealthLog/Stores/InsightsRoute.swift	02811a1c2c946caa	1.7.0		deferred			the way from Insights to the timeline, with their pages
 HealthLog/Stores/InsightsStore.swift	7d3f39a7387b8ef5	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/InsightsStore.kt	ported	data		the digest only, asked for by the page; iOS loads it with the overview
 HealthLog/Stores/InsightsTargetsStore.swift	63a0605be64d871f	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/InsightsTargetsStore.kt	ported	data		
+HealthLog/Stores/IntradayPulseStore.swift	158458f1d6bca1ab	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/IntradayPulseStore.kt	ported			
 HealthLog/Stores/LabScanStore+Server.swift	b456c8e5a99ae94c	1.7.0		deferred	data		rebuilt in the next iOS version; its repository is here
 HealthLog/Stores/LabScanStore.swift	b9fac90a3f33798d	1.7.0		deferred	data		rebuilt in the next iOS version; its repository is here
 HealthLog/Stores/LabsStore+MarkerIndex.swift	9b35c706dc60d07b	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/LabsStore+MarkerIndex.kt	ported	data		
@@ -865,25 +1016,39 @@ HealthLog/Stores/MedicationsStore.swift	c9d6e0f83566deca	1.7.0	data/src/main/kot
 HealthLog/Stores/MfaEnrollmentGateStore.swift	fc590c771d11e453	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/MfaEnrollmentGateStore.kt	ported	data		
 HealthLog/Stores/ModuleGate.swift	6813cc868c981702	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/ModuleGate.kt	ported	data		
 HealthLog/Stores/MoreRoute.swift	e9a732179902bcde	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/MoreRoute.kt	ported	data		
+HealthLog/Stores/NarrativeStore.swift	b238b6ba6f3ef7cc	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/NarrativeStore.kt	ported			
 HealthLog/Stores/NextVisitModel.swift	0d87d5c9d0ffaa9c	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/NextVisitModel.kt	ported	data		
 HealthLog/Stores/NotificationsStore.swift	5d8db06a60569c72	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/NotificationsStore.kt	ported	data		
 HealthLog/Stores/NutrientStore+Sources.swift	77b7fc296249683f	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/NutrientStore+Sources.kt	ported	data		
 HealthLog/Stores/NutrientStore.swift	f7feb3f2229b28b5	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/NutrientStore.kt	ported	data		
 HealthLog/Stores/OnboardingDraftStore.swift	65a3803c4e721836	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/OnboardingDraftStore.kt	ported	data		
 HealthLog/Stores/OnboardingTourStore.swift	74a4d75bc2754a56	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/OnboardingTourStore.kt	ported	data		
+HealthLog/Stores/PersonalRecordsStore.swift	98b031d786a69c55	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/PersonalRecordsStore.kt	ported			
 HealthLog/Stores/PostAuthenticationRouteResolver.swift	1259d32fea70a808	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/PostAuthenticationRouteResolver.kt	ported	data		
+HealthLog/Stores/RecoveryInsightsStore.swift	f82deae5bbae8a96	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/RecoveryInsightsStore.kt	ported			
+HealthLog/Stores/ReportPracticeNameStore.swift	af166ca24a6b7bc7	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/ReportPracticeNameStore.kt	ported			
+HealthLog/Stores/ReportSelectionStore.swift	347508fcdc3f48de	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/ReportSelectionStore.kt	ported			
 HealthLog/Stores/RevalidationGate.swift	b158880e1c34a66d	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/RevalidationGate.kt	ported	data		
+HealthLog/Stores/RhythmEventsStore.swift	7b4c83f426bdeab3	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/RhythmEventsStore.kt	ported			
 HealthLog/Stores/SettingsRoute.swift	15497464d0a2ae37	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/SettingsRoute.kt	ported	data		
 HealthLog/Stores/SettingsStore+ServerPrefs.swift	bef76686aeed33ee	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/SettingsStore.kt	adapter	data		units, zone and language of the account; the choices themselves come with the settings package
 HealthLog/Stores/SettingsStore.swift	e0f17381ee92b484	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/SettingsStore.kt	ported	data		only what the proof needs, the rest as omitted lines
+HealthLog/Stores/ShareLinkStore.swift	6962c430291aac00	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/ShareLinkStore.kt	ported			
+HealthLog/Stores/SleepInsightsStore.swift	5d8af6152b6255c1	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/SleepInsightsStore.kt	ported			
+HealthLog/Stores/StepUpRetry.swift	46f8f324b8828d45	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/StepUpRetry.kt	ported			
 HealthLog/Stores/SyncActivity.swift	5687833772654d17	1.7.0	core/src/main/kotlin/dev/healthlog/android/stores/SyncActivity.kt	ported	designsystem		
 HealthLog/Stores/SyncStateStore.swift	0f8aded858475ac1	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/SyncStateStore.kt,core/src/main/kotlin/dev/healthlog/android/stores/SyncActivity.kt	ported	data		
+HealthLog/Stores/TimelineStore.swift	3fae1ee776428910	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/TimelineStore.kt	ported	data		
 HealthLog/Stores/TreatmentSeriesListModel.swift	cb0ae4bbe3962b0f	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/TreatmentSeriesListModel.kt	ported	data		
 HealthLog/Stores/UndoCoordinator.swift	3f3e61ec35305273	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/UndoCoordinator.kt	ported	data		
+HealthLog/Stores/UnifiedSharingStore+Outputs.swift	4cde4eeed109ecd2	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/UnifiedSharingStore+Outputs.kt,data/src/main/kotlin/dev/healthlog/android/stores/UnifiedSharingStore.kt	ported	data		
+HealthLog/Stores/UnifiedSharingStore+Run.swift	e99307a81b7e35b1	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/UnifiedSharingStore+Run.kt	ported	data		the server makes every file; the report drawn on the iPhone and its FHIR writer have no counterpart
+HealthLog/Stores/UnifiedSharingStore+VisitWindow.swift	0dbd2ae2dc3e2f4f	1.7.0		deferred			the days of a visit as a preset; it comes with the visits, whose ReportWindow it needs
+HealthLog/Stores/UnifiedSharingStore.swift	6e47606f23ca0b8d	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/UnifiedSharingStore.kt	ported	data		
 HealthLog/Stores/UserThresholdsStore.swift	4be2b180e2d56b36	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/UserThresholdsStore.kt	ported	data		
 HealthLog/Stores/WorkoutPageMerge.swift	b851b31335b87ec1	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/WorkoutPageMerge.kt	ported	data		
 HealthLog/Stores/WorkoutsStore.swift	dd41a29564e15825	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/WorkoutsStore.kt	ported	data		transferred from iOS 1.7.3
-HealthLog/Util/AchievementPoints.swift	ac22cbd8742bb4df	1.7.0	core/src/main/kotlin/dev/healthlog/android/util/AchievementPoints.kt	deferred	core		not used by a flow of the proof
+HealthLog/Util/AchievementPoints.swift	ac22cbd8742bb4df	1.7.0	core/src/main/kotlin/dev/healthlog/android/util/AchievementPoints.kt	ported	core		
 HealthLog/Util/AppEnvironment.swift	299de4f0b08295ce	1.7.0	core/src/main/kotlin/dev/healthlog/android/util/AppEnvironment.kt	ported	core		
 HealthLog/Util/AppLanguage.swift	38e7ad3413a86a0a	1.7.0	core/src/main/kotlin/dev/healthlog/android/util/AppLanguage.kt	ported	core		
 HealthLog/Util/CalendarDate.swift	d1557eb8abea8cae	1.7.0	core/src/main/kotlin/dev/healthlog/android/util/CalendarDate.kt	ported	core		the caller names the account zone, no default

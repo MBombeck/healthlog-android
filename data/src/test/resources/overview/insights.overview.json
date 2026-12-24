@@ -1,0 +1,806 @@
+{
+  "exchanges" : [
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/insights/cards",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : [
+          {
+            "body" : "Text",
+            "generatedAt" : "2026-12-22T06:00:00.000Z",
+            "id" : "insight-1",
+            "provider" : "openai",
+            "recommendations" : [
+              {
+                "actionURL" : "healthlog://sleep",
+                "id" : "r1",
+                "label" : "Keep on"
+              },
+              {
+                "id" : "r2",
+                "label" : "Rest"
+              }
+            ],
+            "severity" : "positive",
+            "summary" : "Longer nights",
+            "title" : "Sleep"
+          },
+          {
+            "body" : "Text",
+            "generatedAt" : "2026-12-22T06:00:00.000Z",
+            "id" : "insight-1",
+            "provider" : "openai",
+            "recommendations" : [
+              {
+                "actionURL" : "healthlog://sleep",
+                "id" : "r1",
+                "label" : "Keep on"
+              },
+              {
+                "id" : "r2",
+                "label" : "Rest"
+              }
+            ],
+            "severity" : "info",
+            "summary" : "Longer nights",
+            "title" : "Sleep"
+          }
+        ],
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/insights/comprehensive",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "alerts" : [
+            {
+              "level" : "warning",
+              "message" : "Your BMI of 25.1 is in the overweight range.",
+              "title" : "BMI in overweight range"
+            },
+            {
+              "level" : "success",
+              "message" : "94% compliance over the last 7 days.",
+              "title" : "Excellent compliance: Lisinopril"
+            }
+          ],
+          "bmi" : 25.100000000000001,
+          "bmiClassification" : "overweight",
+          "bpClassification" : "high_normal",
+          "bpMedicationCorrelation" : {
+            "medicationCount" : 2,
+            "n" : 64,
+            "r" : -0.38,
+            "strength" : "schwach"
+          },
+          "bpMedicationScatterData" : [
+            {
+              "continuityPct" : 100,
+              "sysBP" : 128
+            },
+            {
+              "continuityPct" : 50,
+              "sysBP" : 138
+            }
+          ],
+          "bpPctInTarget" : 71,
+          "bpTargets" : {
+            "diaHigh" : 79,
+            "diaLow" : 70,
+            "sysHigh" : 129,
+            "sysLow" : 120
+          },
+          "dataSpanDays" : 92,
+          "hasProvider" : true,
+          "medications" : [
+            {
+              "category" : "BLOOD_PRESSURE",
+              "compliance7" : 94,
+              "compliance30" : 90,
+              "dose" : "5 mg",
+              "id" : "med-1",
+              "missed7" : 0,
+              "name" : "Lisinopril",
+              "skipped7" : 0,
+              "streak" : 5,
+              "taken7" : 7
+            }
+          ],
+          "moodBpCorrelation" : {
+            "n" : 41,
+            "r" : -0.22,
+            "strength" : "schwach"
+          },
+          "moodBpScatterData" : [
+            {
+              "mood" : 4,
+              "sysBP" : 128
+            }
+          ],
+          "moodPulseCorrelation" : {
+            "n" : 38,
+            "r" : 0.12,
+            "strength" : "keine"
+          },
+          "moodPulseScatterData" : [
+            {
+              "mood" : 3,
+              "pulse" : 72
+            }
+          ],
+          "moodSummary" : {
+            "avg7" : 3.7999999999999998,
+            "avg30" : 3.6000000000000001,
+            "count" : 45,
+            "latest" : 4,
+            "mean" : 3.6000000000000001
+          },
+          "moodWeightCorrelation" : null,
+          "moodWeightScatterData" : [
+
+          ],
+          "scatterData" : [
+            {
+              "sysBP" : 132,
+              "weight" : 78.400000000000006
+            },
+            {
+              "sysBP" : 136,
+              "weight" : 79.099999999999994
+            }
+          ],
+          "summaries" : {
+            "BLOOD_PRESSURE_DIA" : {
+              "anomalyCount" : 0,
+              "avg30" : 86,
+              "count" : 92,
+              "latest" : 84
+            },
+            "BLOOD_PRESSURE_SYS" : {
+              "anomalyCount" : 1,
+              "avg30" : 134,
+              "count" : 92,
+              "latest" : 132
+            },
+            "WEIGHT" : {
+              "anomalyCount" : 0,
+              "avg7" : 78.700000000000003,
+              "avg30" : 79.200000000000003,
+              "avg30LastMonth" : 80.099999999999994,
+              "avg30LastYear" : null,
+              "count" : 87,
+              "latest" : 78.400000000000006,
+              "max" : 82.5,
+              "mean" : 79.200000000000003,
+              "min" : 76.099999999999994,
+              "slope7" : {
+                "confidence" : 0.62,
+                "direction" : "down",
+                "slope" : -0.040000000000000001
+              },
+              "slope30" : {
+                "confidence" : 0.40999999999999998,
+                "direction" : "down",
+                "slope" : -0.02
+              },
+              "slope90" : null
+            }
+          },
+          "totalMeasurements" : 247,
+          "weightBpCorrelation" : {
+            "n" : 78,
+            "r" : 0.40999999999999998,
+            "strength" : "moderat"
+          }
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/insights/correlations",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : [
+          {
+            "coefficient" : 0.40000000000000002,
+            "confidence" : 0.80000000000000004,
+            "description" : "d",
+            "id" : "c1",
+            "leftMetric" : "WEIGHT",
+            "narrative" : "n",
+            "pValue" : 0.01,
+            "rightMetric" : "PULSE",
+            "sampleSize" : 30,
+            "strength" : "moderate",
+            "summary" : "s"
+          }
+        ],
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "freeText" : "Thanks",
+        "helpful" : true,
+        "recommendationId" : "rec-1"
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/insights/feedback",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "ok" : true
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/insights/generate",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "hasProvider" : true,
+          "insights" : {
+            "dailyBriefing" : {
+              "keyFindings" : [
+
+              ],
+              "paragraph" : " "
+            },
+            "summary" : "  "
+          },
+          "revalidating" : true
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "force" : true
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/insights/generate",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "cached" : false,
+          "insights" : {
+            "alerts" : [
+              {
+                "level" : "warning",
+                "message" : "Your BMI of 25.1 is in the overweight range.",
+                "title" : "BMI in overweight range"
+              },
+              {
+                "level" : "success",
+                "message" : "94% compliance over the last 7 days.",
+                "title" : "Excellent compliance: Lisinopril"
+              }
+            ],
+            "bmi" : 25.100000000000001,
+            "bmiClassification" : "overweight",
+            "bpClassification" : "high_normal",
+            "bpMedicationCorrelation" : {
+              "medicationCount" : 2,
+              "n" : 64,
+              "r" : -0.38,
+              "strength" : "schwach"
+            },
+            "bpMedicationScatterData" : [
+              {
+                "continuityPct" : 100,
+                "sysBP" : 128
+              },
+              {
+                "continuityPct" : 50,
+                "sysBP" : 138
+              }
+            ],
+            "bpPctInTarget" : 71,
+            "bpTargets" : {
+              "diaHigh" : 79,
+              "diaLow" : 70,
+              "sysHigh" : 129,
+              "sysLow" : 120
+            },
+            "dataSpanDays" : 92,
+            "hasProvider" : true,
+            "medications" : [
+              {
+                "category" : "BLOOD_PRESSURE",
+                "compliance7" : 94,
+                "compliance30" : 90,
+                "dose" : "5 mg",
+                "id" : "med-1",
+                "missed7" : 0,
+                "name" : "Lisinopril",
+                "skipped7" : 0,
+                "streak" : 5,
+                "taken7" : 7
+              }
+            ],
+            "moodBpCorrelation" : {
+              "n" : 41,
+              "r" : -0.22,
+              "strength" : "schwach"
+            },
+            "moodBpScatterData" : [
+              {
+                "mood" : 4,
+                "sysBP" : 128
+              }
+            ],
+            "moodPulseCorrelation" : {
+              "n" : 38,
+              "r" : 0.12,
+              "strength" : "keine"
+            },
+            "moodPulseScatterData" : [
+              {
+                "mood" : 3,
+                "pulse" : 72
+              }
+            ],
+            "moodSummary" : {
+              "avg7" : 3.7999999999999998,
+              "avg30" : 3.6000000000000001,
+              "count" : 45,
+              "latest" : 4,
+              "mean" : 3.6000000000000001
+            },
+            "moodWeightCorrelation" : null,
+            "moodWeightScatterData" : [
+
+            ],
+            "scatterData" : [
+              {
+                "sysBP" : 132,
+                "weight" : 78.400000000000006
+              },
+              {
+                "sysBP" : 136,
+                "weight" : 79.099999999999994
+              }
+            ],
+            "summaries" : {
+              "BLOOD_PRESSURE_DIA" : {
+                "anomalyCount" : 0,
+                "avg30" : 86,
+                "count" : 92,
+                "latest" : 84
+              },
+              "BLOOD_PRESSURE_SYS" : {
+                "anomalyCount" : 1,
+                "avg30" : 134,
+                "count" : 92,
+                "latest" : 132
+              },
+              "WEIGHT" : {
+                "anomalyCount" : 0,
+                "avg7" : 78.700000000000003,
+                "avg30" : 79.200000000000003,
+                "avg30LastMonth" : 80.099999999999994,
+                "avg30LastYear" : null,
+                "count" : 87,
+                "latest" : 78.400000000000006,
+                "max" : 82.5,
+                "mean" : 79.200000000000003,
+                "min" : 76.099999999999994,
+                "slope7" : {
+                  "confidence" : 0.62,
+                  "direction" : "down",
+                  "slope" : -0.040000000000000001
+                },
+                "slope30" : {
+                  "confidence" : 0.40999999999999998,
+                  "direction" : "down",
+                  "slope" : -0.02
+                },
+                "slope90" : null
+              }
+            },
+            "totalMeasurements" : 247,
+            "weightBpCorrelation" : {
+              "n" : 78,
+              "r" : 0.40999999999999998,
+              "strength" : "moderat"
+            }
+          }
+        },
+        "error" : null
+      },
+      "status" : 200
+    }
+  ],
+  "flow" : "insights.overview",
+  "moment" : "2026-12-24T02:22:52Z",
+  "said" : [
+
+  ],
+  "told" : [
+    {
+      "name" : "cards",
+      "told" : {
+        "[0].body" : "Text",
+        "[0].generatedAt" : "2026-12-22T06:00:00Z",
+        "[0].id" : "insight-1",
+        "[0].provider" : "openai",
+        "[0].recommendations[0].actionURL" : "healthlog://sleep",
+        "[0].recommendations[0].id" : "r1",
+        "[0].recommendations[0].label" : "Keep on",
+        "[0].recommendations[1].actionURL" : "nil",
+        "[0].recommendations[1].id" : "r2",
+        "[0].recommendations[1].label" : "Rest",
+        "[0].severity" : "unknown",
+        "[0].summary" : "Longer nights",
+        "[0].title" : "Sleep",
+        "[1].body" : "Text",
+        "[1].generatedAt" : "2026-12-22T06:00:00Z",
+        "[1].id" : "insight-1",
+        "[1].provider" : "openai",
+        "[1].recommendations[0].actionURL" : "healthlog://sleep",
+        "[1].recommendations[0].id" : "r1",
+        "[1].recommendations[0].label" : "Keep on",
+        "[1].recommendations[1].actionURL" : "nil",
+        "[1].recommendations[1].id" : "r2",
+        "[1].recommendations[1].label" : "Rest",
+        "[1].severity" : "info",
+        "[1].summary" : "Longer nights",
+        "[1].title" : "Sleep"
+      }
+    },
+    {
+      "name" : "comprehensive",
+      "told" : {
+        "citations" : "[]",
+        "dailyBriefing" : "nil",
+        "digest.alerts[0].level" : "warning",
+        "digest.alerts[0].message" : "Your BMI of 25.1 is in the overweight range.",
+        "digest.alerts[0].title" : "BMI in overweight range",
+        "digest.alerts[1].level" : "success",
+        "digest.alerts[1].message" : "94% compliance over the last 7 days.",
+        "digest.alerts[1].title" : "Excellent compliance: Lisinopril",
+        "digest.bmi" : "25.1",
+        "digest.bmiClassification" : "overweight",
+        "digest.bpClassification" : "high_normal",
+        "digest.bpMedicationCorrelation.medicationCount" : "2",
+        "digest.bpMedicationCorrelation.n" : "64",
+        "digest.bpMedicationCorrelation.r" : "-0.38",
+        "digest.bpMedicationCorrelation.strength" : "schwach",
+        "digest.bpMedicationScatterData[0].continuityPct" : "100.0",
+        "digest.bpMedicationScatterData[0].sysBP" : "128.0",
+        "digest.bpMedicationScatterData[1].continuityPct" : "50.0",
+        "digest.bpMedicationScatterData[1].sysBP" : "138.0",
+        "digest.bpPctInTarget" : "71",
+        "digest.bpTargets.diaHigh" : "79.0",
+        "digest.bpTargets.diaLow" : "70.0",
+        "digest.bpTargets.sysHigh" : "129.0",
+        "digest.bpTargets.sysLow" : "120.0",
+        "digest.dataSpanDays" : "92",
+        "digest.hasProvider" : "true",
+        "digest.medications[0].category" : "BLOOD_PRESSURE",
+        "digest.medications[0].compliance7" : "94.0",
+        "digest.medications[0].compliance30" : "90.0",
+        "digest.medications[0].dose" : "5 mg",
+        "digest.medications[0].id" : "med-1",
+        "digest.medications[0].missed7" : "0",
+        "digest.medications[0].name" : "Lisinopril",
+        "digest.medications[0].skipped7" : "0",
+        "digest.medications[0].streak" : "5",
+        "digest.medications[0].taken7" : "7",
+        "digest.moodBpCorrelation.n" : "41",
+        "digest.moodBpCorrelation.r" : "-0.22",
+        "digest.moodBpCorrelation.strength" : "schwach",
+        "digest.moodBpScatterData[0].mood" : "4.0",
+        "digest.moodBpScatterData[0].sysBP" : "128.0",
+        "digest.moodPulseCorrelation.n" : "38",
+        "digest.moodPulseCorrelation.r" : "0.12",
+        "digest.moodPulseCorrelation.strength" : "keine",
+        "digest.moodPulseScatterData[0].mood" : "3.0",
+        "digest.moodPulseScatterData[0].pulse" : "72.0",
+        "digest.moodSummary.anomalyCount" : "nil",
+        "digest.moodSummary.avg7" : "3.8",
+        "digest.moodSummary.avg30" : "3.6",
+        "digest.moodSummary.avg30LastMonth" : "nil",
+        "digest.moodSummary.avg30LastYear" : "nil",
+        "digest.moodSummary.count" : "45",
+        "digest.moodSummary.latest" : "4.0",
+        "digest.moodSummary.max" : "nil",
+        "digest.moodSummary.mean" : "3.6",
+        "digest.moodSummary.min" : "nil",
+        "digest.moodSummary.slope7" : "nil",
+        "digest.moodSummary.slope30" : "nil",
+        "digest.moodSummary.slope90" : "nil",
+        "digest.moodWeightCorrelation" : "nil",
+        "digest.moodWeightScatterData" : "[]",
+        "digest.scatterData[0].sysBP" : "132.0",
+        "digest.scatterData[0].weight" : "78.4",
+        "digest.scatterData[1].sysBP" : "136.0",
+        "digest.scatterData[1].weight" : "79.1",
+        "digest.summaries[BLOOD_PRESSURE_DIA].anomalyCount" : "0",
+        "digest.summaries[BLOOD_PRESSURE_DIA].avg7" : "nil",
+        "digest.summaries[BLOOD_PRESSURE_DIA].avg30" : "86.0",
+        "digest.summaries[BLOOD_PRESSURE_DIA].avg30LastMonth" : "nil",
+        "digest.summaries[BLOOD_PRESSURE_DIA].avg30LastYear" : "nil",
+        "digest.summaries[BLOOD_PRESSURE_DIA].count" : "92",
+        "digest.summaries[BLOOD_PRESSURE_DIA].latest" : "84.0",
+        "digest.summaries[BLOOD_PRESSURE_DIA].max" : "nil",
+        "digest.summaries[BLOOD_PRESSURE_DIA].mean" : "nil",
+        "digest.summaries[BLOOD_PRESSURE_DIA].min" : "nil",
+        "digest.summaries[BLOOD_PRESSURE_DIA].slope7" : "nil",
+        "digest.summaries[BLOOD_PRESSURE_DIA].slope30" : "nil",
+        "digest.summaries[BLOOD_PRESSURE_DIA].slope90" : "nil",
+        "digest.summaries[BLOOD_PRESSURE_SYS].anomalyCount" : "1",
+        "digest.summaries[BLOOD_PRESSURE_SYS].avg7" : "nil",
+        "digest.summaries[BLOOD_PRESSURE_SYS].avg30" : "134.0",
+        "digest.summaries[BLOOD_PRESSURE_SYS].avg30LastMonth" : "nil",
+        "digest.summaries[BLOOD_PRESSURE_SYS].avg30LastYear" : "nil",
+        "digest.summaries[BLOOD_PRESSURE_SYS].count" : "92",
+        "digest.summaries[BLOOD_PRESSURE_SYS].latest" : "132.0",
+        "digest.summaries[BLOOD_PRESSURE_SYS].max" : "nil",
+        "digest.summaries[BLOOD_PRESSURE_SYS].mean" : "nil",
+        "digest.summaries[BLOOD_PRESSURE_SYS].min" : "nil",
+        "digest.summaries[BLOOD_PRESSURE_SYS].slope7" : "nil",
+        "digest.summaries[BLOOD_PRESSURE_SYS].slope30" : "nil",
+        "digest.summaries[BLOOD_PRESSURE_SYS].slope90" : "nil",
+        "digest.summaries[WEIGHT].anomalyCount" : "0",
+        "digest.summaries[WEIGHT].avg7" : "78.7",
+        "digest.summaries[WEIGHT].avg30" : "79.2",
+        "digest.summaries[WEIGHT].avg30LastMonth" : "80.1",
+        "digest.summaries[WEIGHT].avg30LastYear" : "nil",
+        "digest.summaries[WEIGHT].count" : "87",
+        "digest.summaries[WEIGHT].latest" : "78.4",
+        "digest.summaries[WEIGHT].max" : "82.5",
+        "digest.summaries[WEIGHT].mean" : "79.2",
+        "digest.summaries[WEIGHT].min" : "76.1",
+        "digest.summaries[WEIGHT].slope7.confidence" : "0.62",
+        "digest.summaries[WEIGHT].slope7.direction" : "down",
+        "digest.summaries[WEIGHT].slope7.slope" : "-0.04",
+        "digest.summaries[WEIGHT].slope30.confidence" : "0.41",
+        "digest.summaries[WEIGHT].slope30.direction" : "down",
+        "digest.summaries[WEIGHT].slope30.slope" : "-0.02",
+        "digest.summaries[WEIGHT].slope90" : "nil",
+        "digest.totalMeasurements" : "247",
+        "digest.weightBpCorrelation.n" : "78",
+        "digest.weightBpCorrelation.r" : "0.41",
+        "digest.weightBpCorrelation.strength" : "moderat",
+        "promptVersion" : "nil",
+        "provider" : "nil",
+        "recommendations" : "[]",
+        "summary" : "nil",
+        "warnings" : "[]"
+      }
+    },
+    {
+      "name" : "correlations",
+      "told" : {
+        "[0].coefficient" : "0.4",
+        "[0].id" : "c1",
+        "[0].leftMetric" : "WEIGHT",
+        "[0].rightMetric" : "PULSE",
+        "[0].sampleSize" : "30"
+      }
+    },
+    {
+      "name" : "feedback",
+      "told" : {
+        "" : "done"
+      }
+    },
+    {
+      "name" : "read",
+      "told" : {
+        "briefingOmittedReason" : "nil",
+        "generationFailed" : "false",
+        "generationFailureClass" : "nil",
+        "hasProvider" : "true",
+        "insights.citations" : "[]",
+        "insights.dailyBriefing.keyFindings" : "[]",
+        "insights.dailyBriefing.paragraph" : " ",
+        "insights.dailyBriefing.signalsOfDay" : "[]",
+        "insights.digest" : "nil",
+        "insights.promptVersion" : "nil",
+        "insights.provider" : "nil",
+        "insights.recommendations" : "[]",
+        "insights.summary" : "  ",
+        "insights.warnings" : "[]",
+        "revalidating" : "true"
+      }
+    },
+    {
+      "name" : "generated",
+      "told" : {
+        "citations" : "[]",
+        "dailyBriefing" : "nil",
+        "digest.alerts[0].level" : "warning",
+        "digest.alerts[0].message" : "Your BMI of 25.1 is in the overweight range.",
+        "digest.alerts[0].title" : "BMI in overweight range",
+        "digest.alerts[1].level" : "success",
+        "digest.alerts[1].message" : "94% compliance over the last 7 days.",
+        "digest.alerts[1].title" : "Excellent compliance: Lisinopril",
+        "digest.bmi" : "25.1",
+        "digest.bmiClassification" : "overweight",
+        "digest.bpClassification" : "high_normal",
+        "digest.bpMedicationCorrelation.medicationCount" : "2",
+        "digest.bpMedicationCorrelation.n" : "64",
+        "digest.bpMedicationCorrelation.r" : "-0.38",
+        "digest.bpMedicationCorrelation.strength" : "schwach",
+        "digest.bpMedicationScatterData[0].continuityPct" : "100.0",
+        "digest.bpMedicationScatterData[0].sysBP" : "128.0",
+        "digest.bpMedicationScatterData[1].continuityPct" : "50.0",
+        "digest.bpMedicationScatterData[1].sysBP" : "138.0",
+        "digest.bpPctInTarget" : "71",
+        "digest.bpTargets.diaHigh" : "79.0",
+        "digest.bpTargets.diaLow" : "70.0",
+        "digest.bpTargets.sysHigh" : "129.0",
+        "digest.bpTargets.sysLow" : "120.0",
+        "digest.dataSpanDays" : "92",
+        "digest.hasProvider" : "true",
+        "digest.medications[0].category" : "BLOOD_PRESSURE",
+        "digest.medications[0].compliance7" : "94.0",
+        "digest.medications[0].compliance30" : "90.0",
+        "digest.medications[0].dose" : "5 mg",
+        "digest.medications[0].id" : "med-1",
+        "digest.medications[0].missed7" : "0",
+        "digest.medications[0].name" : "Lisinopril",
+        "digest.medications[0].skipped7" : "0",
+        "digest.medications[0].streak" : "5",
+        "digest.medications[0].taken7" : "7",
+        "digest.moodBpCorrelation.n" : "41",
+        "digest.moodBpCorrelation.r" : "-0.22",
+        "digest.moodBpCorrelation.strength" : "schwach",
+        "digest.moodBpScatterData[0].mood" : "4.0",
+        "digest.moodBpScatterData[0].sysBP" : "128.0",
+        "digest.moodPulseCorrelation.n" : "38",
+        "digest.moodPulseCorrelation.r" : "0.12",
+        "digest.moodPulseCorrelation.strength" : "keine",
+        "digest.moodPulseScatterData[0].mood" : "3.0",
+        "digest.moodPulseScatterData[0].pulse" : "72.0",
+        "digest.moodSummary.anomalyCount" : "nil",
+        "digest.moodSummary.avg7" : "3.8",
+        "digest.moodSummary.avg30" : "3.6",
+        "digest.moodSummary.avg30LastMonth" : "nil",
+        "digest.moodSummary.avg30LastYear" : "nil",
+        "digest.moodSummary.count" : "45",
+        "digest.moodSummary.latest" : "4.0",
+        "digest.moodSummary.max" : "nil",
+        "digest.moodSummary.mean" : "3.6",
+        "digest.moodSummary.min" : "nil",
+        "digest.moodSummary.slope7" : "nil",
+        "digest.moodSummary.slope30" : "nil",
+        "digest.moodSummary.slope90" : "nil",
+        "digest.moodWeightCorrelation" : "nil",
+        "digest.moodWeightScatterData" : "[]",
+        "digest.scatterData[0].sysBP" : "132.0",
+        "digest.scatterData[0].weight" : "78.4",
+        "digest.scatterData[1].sysBP" : "136.0",
+        "digest.scatterData[1].weight" : "79.1",
+        "digest.summaries[BLOOD_PRESSURE_DIA].anomalyCount" : "0",
+        "digest.summaries[BLOOD_PRESSURE_DIA].avg7" : "nil",
+        "digest.summaries[BLOOD_PRESSURE_DIA].avg30" : "86.0",
+        "digest.summaries[BLOOD_PRESSURE_DIA].avg30LastMonth" : "nil",
+        "digest.summaries[BLOOD_PRESSURE_DIA].avg30LastYear" : "nil",
+        "digest.summaries[BLOOD_PRESSURE_DIA].count" : "92",
+        "digest.summaries[BLOOD_PRESSURE_DIA].latest" : "84.0",
+        "digest.summaries[BLOOD_PRESSURE_DIA].max" : "nil",
+        "digest.summaries[BLOOD_PRESSURE_DIA].mean" : "nil",
+        "digest.summaries[BLOOD_PRESSURE_DIA].min" : "nil",
+        "digest.summaries[BLOOD_PRESSURE_DIA].slope7" : "nil",
+        "digest.summaries[BLOOD_PRESSURE_DIA].slope30" : "nil",
+        "digest.summaries[BLOOD_PRESSURE_DIA].slope90" : "nil",
+        "digest.summaries[BLOOD_PRESSURE_SYS].anomalyCount" : "1",
+        "digest.summaries[BLOOD_PRESSURE_SYS].avg7" : "nil",
+        "digest.summaries[BLOOD_PRESSURE_SYS].avg30" : "134.0",
+        "digest.summaries[BLOOD_PRESSURE_SYS].avg30LastMonth" : "nil",
+        "digest.summaries[BLOOD_PRESSURE_SYS].avg30LastYear" : "nil",
+        "digest.summaries[BLOOD_PRESSURE_SYS].count" : "92",
+        "digest.summaries[BLOOD_PRESSURE_SYS].latest" : "132.0",
+        "digest.summaries[BLOOD_PRESSURE_SYS].max" : "nil",
+        "digest.summaries[BLOOD_PRESSURE_SYS].mean" : "nil",
+        "digest.summaries[BLOOD_PRESSURE_SYS].min" : "nil",
+        "digest.summaries[BLOOD_PRESSURE_SYS].slope7" : "nil",
+        "digest.summaries[BLOOD_PRESSURE_SYS].slope30" : "nil",
+        "digest.summaries[BLOOD_PRESSURE_SYS].slope90" : "nil",
+        "digest.summaries[WEIGHT].anomalyCount" : "0",
+        "digest.summaries[WEIGHT].avg7" : "78.7",
+        "digest.summaries[WEIGHT].avg30" : "79.2",
+        "digest.summaries[WEIGHT].avg30LastMonth" : "80.1",
+        "digest.summaries[WEIGHT].avg30LastYear" : "nil",
+        "digest.summaries[WEIGHT].count" : "87",
+        "digest.summaries[WEIGHT].latest" : "78.4",
+        "digest.summaries[WEIGHT].max" : "82.5",
+        "digest.summaries[WEIGHT].mean" : "79.2",
+        "digest.summaries[WEIGHT].min" : "76.1",
+        "digest.summaries[WEIGHT].slope7.confidence" : "0.62",
+        "digest.summaries[WEIGHT].slope7.direction" : "down",
+        "digest.summaries[WEIGHT].slope7.slope" : "-0.04",
+        "digest.summaries[WEIGHT].slope30.confidence" : "0.41",
+        "digest.summaries[WEIGHT].slope30.direction" : "down",
+        "digest.summaries[WEIGHT].slope30.slope" : "-0.02",
+        "digest.summaries[WEIGHT].slope90" : "nil",
+        "digest.totalMeasurements" : "247",
+        "digest.weightBpCorrelation.n" : "78",
+        "digest.weightBpCorrelation.r" : "0.41",
+        "digest.weightBpCorrelation.strength" : "moderat",
+        "promptVersion" : "nil",
+        "provider" : "nil",
+        "recommendations" : "[]",
+        "summary" : "nil",
+        "warnings" : "[]"
+      }
+    }
+  ]
+}

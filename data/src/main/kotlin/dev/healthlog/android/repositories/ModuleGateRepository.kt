@@ -1,5 +1,6 @@
 package dev.healthlog.android.repositories
 
+import dev.healthlog.android.models.AIAccountBlock
 import dev.healthlog.android.models.ModuleAccessState
 import dev.healthlog.android.models.ServerFeatures
 import dev.healthlog.android.services.APIClientProtocol
@@ -21,8 +22,9 @@ data class AuthMeModules(
     val features: ServerFeatures? = null,
     /** The account's span for "remind me later". */
     val medicationSnoozeMinutes: Int? = null,
-    /** The server has an `ai` block: it knows what the account may do with AI and resolves the consent. What stands in it comes with the coach package. */
+    /** The server has an [ai] block: it knows what the account may do with AI and resolves the consent. */
     val reportsAICapabilities: Boolean = false,
+    val ai: AIAccountBlock? = null,
 ) {
     internal object Serializer : HandWrittenCodable<AuthMeModules>("AuthMeModules") {
         override fun init(c: KeyedDecodingContainer) = AuthMeModules(
@@ -32,6 +34,7 @@ data class AuthMeModules(
             features = tryOrNull { c.decodeIfPresent<ServerFeatures>("features") },
             medicationSnoozeMinutes = tryOrNull { c.decodeIfPresent<SnoozePrefs>("notificationPrefs") }?.medication?.minutes,
             reportsAICapabilities = tryOrNull { c.decodeIfPresent<JsonObject>("ai") } != null,
+            ai = tryOrNull { c.decodeIfPresent<AIAccountBlock>("ai") },
         )
     }
 

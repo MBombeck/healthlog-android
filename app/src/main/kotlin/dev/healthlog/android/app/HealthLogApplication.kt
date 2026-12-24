@@ -6,10 +6,12 @@ import android.content.pm.ApplicationInfo
 import android.os.UserManager
 import dev.healthlog.android.designsystem.IcuFormats
 import dev.healthlog.android.designsystem.ResourceCatalogue
+import dev.healthlog.android.models.descriptor
 import dev.healthlog.android.models.displayName
 import dev.healthlog.android.services.HealthLogHost
 import dev.healthlog.android.services.NotificationChannels
 import dev.healthlog.android.stores.AppContainer
+import dev.healthlog.android.stores.DashboardStore
 import dev.healthlog.android.stores.makeAppContainer
 import dev.healthlog.android.util.Bundle
 import dev.healthlog.android.util.LocaleFormats
@@ -21,6 +23,7 @@ class HealthLogApplication : Application(), HealthLogHost {
     override val container: AppContainer by lazy(LazyThreadSafetyMode.NONE) {
         makeAppContainer(this, bundle()).also {
             it.measurementsRepo.displayName = { kind -> kind.displayName }
+            it.overview.dashboardStore.tileNames = { kind -> DashboardStore.TileNames(title = kind.descriptor.title, unit = kind.descriptor.unitLabel) }
             it.activateStoredSession()
             it.start()
         }

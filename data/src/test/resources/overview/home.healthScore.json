@@ -1,0 +1,415 @@
+{
+  "exchanges" : [
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/dashboard/snapshot",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "briefingStale" : false,
+          "briefingState" : "ready",
+          "healthScore" : {
+            "band" : "yellow",
+            "bandSetter" : "SLEEP",
+            "composition" : [
+              "BLOOD_PRESSURE",
+              "ACTIVITY",
+              "SLEEP",
+              "WELLBEING"
+            ],
+            "confidence" : {
+              "band" : "medium",
+              "score" : 82
+            },
+            "delta" : null,
+            "deltaReason" : "algorithm_changed",
+            "restMode" : {
+              "active" : true,
+              "episodeCount" : 2,
+              "since" : "2026-07-24T06:00:00.000Z"
+            },
+            "returnToBand" : {
+              "daysInside" : 3,
+              "metricType" : "RESTING_HEART_RATE"
+            },
+            "score" : 71,
+            "scoreVersion" : 2,
+            "tension" : {
+              "band" : "yellow",
+              "negative" : [
+                "rhr"
+              ],
+              "positive" : [
+                "hrv"
+              ]
+            }
+          },
+          "scoreRings" : [
+            {
+              "band" : "yellow",
+              "id" : "READINESS",
+              "score" : 63
+            },
+            {
+              "band" : "yellow",
+              "doses" : {
+                "scheduled" : 3,
+                "taken" : 1
+              },
+              "id" : "MED_COMPLIANCE",
+              "score" : 42
+            }
+          ]
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/analytics",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "healthScore" : {
+            "composite" : {
+              "status" : "ok",
+              "value" : {
+                "band" : "green",
+                "composition" : [
+                  "BLOOD_PRESSURE",
+                  "GLYCAEMIA",
+                  "ACTIVITY",
+                  "SLEEP"
+                ],
+                "score" : 78,
+                "weights" : [
+                  {
+                    "id" : "BLOOD_PRESSURE",
+                    "weight" : 0.25
+                  },
+                  {
+                    "id" : "GLYCAEMIA",
+                    "weight" : 0.25
+                  },
+                  {
+                    "id" : "ACTIVITY",
+                    "weight" : 0.25
+                  },
+                  {
+                    "broken" : true
+                  },
+                  {
+                    "id" : "WELLBEING",
+                    "weight" : 0.25
+                  }
+                ]
+              }
+            },
+            "pillars" : [
+              {
+                "id" : "BLOOD_PRESSURE",
+                "result" : {
+                  "status" : "ok",
+                  "value" : {
+                    "score" : 82
+                  }
+                }
+              },
+              {
+                "id" : "GLYCAEMIA",
+                "result" : {
+                  "status" : "ok",
+                  "value" : {
+                    "score" : 90
+                  }
+                }
+              },
+              {
+                "id" : "ACTIVITY",
+                "result" : {
+                  "status" : "ok",
+                  "value" : {
+                    "score" : 64
+                  }
+                }
+              },
+              {
+                "id" : "SLEEP",
+                "result" : {
+                  "status" : "ok",
+                  "value" : {
+                    "score" : 76
+                  }
+                }
+              },
+              {
+                "id" : "WELLBEING",
+                "result" : {
+                  "reason" : "not_tracked",
+                  "status" : "insufficient"
+                }
+              }
+            ]
+          }
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/insights/score-history",
+      "query" : [
+        [
+          "score",
+          "HEALTH_SCORE"
+        ],
+        [
+          "days",
+          "30"
+        ]
+      ],
+      "response" : {
+        "data" : {
+          "band" : null,
+          "days" : 30,
+          "points" : [
+            {
+              "day" : "2026-11-25",
+              "seamBreak" : false,
+              "value" : 69
+            },
+            {
+              "day" : "2026-11-27",
+              "seamBreak" : false,
+              "value" : 71
+            },
+            {
+              "day" : "2026-11-26",
+              "seamBreak" : false,
+              "value" : 70
+            }
+          ],
+          "score" : "HEALTH_SCORE"
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/auth/me/health-score-config",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "excludedPillars" : [
+
+          ],
+          "hasSelection" : true,
+          "pillars" : [
+            "SLEEP",
+            "VO2MAX_NEXT"
+          ],
+          "version" : 3
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "pillars" : [
+          "BLOOD_PRESSURE",
+          "SLEEP",
+          "ACTIVITY"
+        ]
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "PATCH",
+      "path" : "/api/auth/me/health-score-config",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "excludedPillars" : [
+
+          ],
+          "hasSelection" : true,
+          "pillars" : [
+            "BLOOD_PRESSURE",
+            "SLEEP",
+            "ACTIVITY"
+          ],
+          "updatedAt" : "2026-12-23T09:00:00.000Z",
+          "version" : 3
+        },
+        "error" : null
+      },
+      "status" : 200
+    }
+  ],
+  "flow" : "home.healthScore",
+  "moment" : "2026-12-24T02:22:52Z",
+  "said" : [
+
+  ],
+  "told" : [
+    {
+      "name" : "score",
+      "told" : {
+        "band" : "yellow",
+        "bandSetter" : "SLEEP",
+        "bandSetterBand" : "nil",
+        "bandSetterLine" : "nil",
+        "composition[0]" : "BLOOD_PRESSURE",
+        "composition[1]" : "ACTIVITY",
+        "composition[2]" : "SLEEP",
+        "composition[3]" : "WELLBEING",
+        "compositionNotice" : "nil",
+        "confidence.band" : "medium",
+        "confidence.score" : "82",
+        "configured" : "nil",
+        "delta" : "nil",
+        "deltaReason" : "algorithm_changed",
+        "numberBand" : "nil",
+        "pillars" : "nil",
+        "restMode.active" : "true",
+        "restMode.episodeCount" : "2",
+        "restMode.since" : "2026-07-24T06:00:00Z",
+        "score" : "71",
+        "scoreBasis" : "nil",
+        "scoreVersion" : "2",
+        "shortLabel" : "nil",
+        "tension.band" : "yellow",
+        "tension.negative[0]" : "rhr",
+        "tension.positive[0]" : "hrv"
+      }
+    },
+    {
+      "name" : "pillars",
+      "told" : {
+        "pillars[0].activityParts" : "nil",
+        "pillars[0].band" : "nil",
+        "pillars[0].id" : "BLOOD_PRESSURE",
+        "pillars[0].label" : "nil",
+        "pillars[0].reason" : "nil",
+        "pillars[0].reasonText" : "nil",
+        "pillars[0].score" : "82.0",
+        "pillars[0].weight" : "0.25",
+        "pillars[1].activityParts" : "nil",
+        "pillars[1].band" : "nil",
+        "pillars[1].id" : "GLYCAEMIA",
+        "pillars[1].label" : "nil",
+        "pillars[1].reason" : "nil",
+        "pillars[1].reasonText" : "nil",
+        "pillars[1].score" : "90.0",
+        "pillars[1].weight" : "0.25",
+        "pillars[2].activityParts" : "nil",
+        "pillars[2].band" : "nil",
+        "pillars[2].id" : "ACTIVITY",
+        "pillars[2].label" : "nil",
+        "pillars[2].reason" : "nil",
+        "pillars[2].reasonText" : "nil",
+        "pillars[2].score" : "64.0",
+        "pillars[2].weight" : "0.25",
+        "pillars[3].activityParts" : "nil",
+        "pillars[3].band" : "nil",
+        "pillars[3].id" : "SLEEP",
+        "pillars[3].label" : "nil",
+        "pillars[3].reason" : "nil",
+        "pillars[3].reasonText" : "nil",
+        "pillars[3].score" : "76.0",
+        "pillars[3].weight" : "nil",
+        "pillars[4].activityParts" : "nil",
+        "pillars[4].band" : "nil",
+        "pillars[4].id" : "WELLBEING",
+        "pillars[4].label" : "nil",
+        "pillars[4].reason" : "not_tracked",
+        "pillars[4].reasonText" : "nil",
+        "pillars[4].score" : "nil",
+        "pillars[4].weight" : "nil"
+      }
+    },
+    {
+      "name" : "history",
+      "told" : {
+        "[0]" : "69.0",
+        "[1]" : "70.0",
+        "[2]" : "71.0"
+      }
+    },
+    {
+      "name" : "config",
+      "told" : {
+        "changedAt" : "nil",
+        "excludedPillars" : "[]",
+        "hasSelection" : "true",
+        "pillars[0]" : "SLEEP",
+        "pillars[1]" : "VO2MAX_NEXT",
+        "updatedAt" : "nil",
+        "version" : "3"
+      }
+    },
+    {
+      "name" : "chosen",
+      "told" : {
+        "changedAt" : "nil",
+        "excludedPillars" : "[]",
+        "hasSelection" : "true",
+        "pillars[0]" : "BLOOD_PRESSURE",
+        "pillars[1]" : "SLEEP",
+        "pillars[2]" : "ACTIVITY",
+        "updatedAt" : "2026-12-23T09:00:00.000Z",
+        "version" : "3"
+      }
+    }
+  ]
+}

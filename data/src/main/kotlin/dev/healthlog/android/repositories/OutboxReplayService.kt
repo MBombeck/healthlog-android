@@ -43,6 +43,10 @@ class OutboxReplayService(
     internal val customMetricsRepo: CustomMetricsRepository? = null,
     internal val nutrientReadRepo: NutrientReadRepository? = null,
 ) {
+    /** The repositories of the areas whose writes wait here. `AppContainer` hands them in. */
+    internal var insightsLayoutRepo: InsightsLayoutRepository? = null
+    internal var coachAboutMeRepo: CoachAboutMeRepository? = null
+
     internal val isolation = dispatcher.limitedParallelism(1)
     internal val tasks = CoroutineScope(SupervisorJob() + isolation)
 
@@ -98,6 +102,7 @@ class OutboxReplayService(
             OutboxKind.updateCustomMetricEntry, OutboxKind.deleteCustomMetricEntry,
             -> return dispatchCustomMetrics(op)
             OutboxKind.logNutrientWater -> dispatchNutrients(op)
+            OutboxKind.updateInsightsLayout, OutboxKind.coachAboutMeAdopt, OutboxKind.coachAboutMeDismissQuestion -> dispatchOverview(op)
             else -> throw HLError.Unknown("Op-Kind ${op.kind.rawValue} is not replayed by this version")
         }
         return null
@@ -168,6 +173,7 @@ class OutboxReplayService(
 internal val MedicationsRepository.client: APIClientProtocol
     get() = api
 
-// omitted: cycleRepo, workoutsRepo, coachAboutMeRepo, illnessRepo, allergiesRepo, familyHistoryRepo, mentalHealthRepo, MoodMirror, MoodMirrorDelete: each comes with its page
+// omitted: cycleRepo, workoutsRepo, illnessRepo, allergiesRepo, familyHistoryRepo, mentalHealthRepo, MoodMirror: each comes with its page
+// omitted: MoodMirrorDelete: each comes with its page
 // omitted: healthKitDeliverySlot, syncTriggerGate, updatePathDefaults: Apple Health, and the way up from iOS 1.2
 // omitted: decoder, alreadyTakenSlot: hlJson, and `alreadyTakenNotifier`

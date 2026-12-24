@@ -84,3 +84,33 @@ data/src/main/**/cache/MeasurementRecentLimits.kt: new with iOS 1.7.3, gets its 
 data/src/main/**/repositories/VisitsRepository.kt: new with iOS 1.7.3, gets its row when port/ios-ref moves
 data/src/main/**/services/DocumentUploads.kt: keeps a file while it is uploaded; Android may end the app in between
 platform/src/main/**/services/DocumentUploadWorker.kt: takes such an upload up again
+data/src/main/**/services/AIConsentStore+OnDeviceRetirement.kt: new in iOS 1.7.3; its row comes with that release
+core/src/main/**/models/AIEvidenceBlock.kt: new in iOS 1.7.3; its row comes with that release
+data/src/main/**/repositories/AbsentAnswer.kt: a refusal that means "there is none"
+core/src/main/**/services/ai/CrisisGate.kt: new in iOS 1.7.3; its row comes with that release
+core/src/main/**/services/ai/CrisisGate+DutchSpanishKorean.kt: new in iOS 1.7.3; its row comes with that release
+core/src/main/**/services/ai/CrisisGate+EnglishGerman.kt: new in iOS 1.7.3; its row comes with that release
+core/src/main/**/services/ai/CrisisGate+FrenchItalian.kt: new in iOS 1.7.3; its row comes with that release
+core/src/main/**/services/ai/CrisisGate+PortuguesePolish.kt: new in iOS 1.7.3; its row comes with that release
+core/src/main/**/services/ai/CrisisGate+RussianChinese.kt: new in iOS 1.7.3; its row comes with that release
+core/src/main/**/services/ai/CrisisGate+VitalSigns.kt: new in iOS 1.7.3; its row comes with that release
+core/src/main/**/services/ai/CrisisGateNotice.kt: new in iOS 1.7.3; its row comes with that release
+core/src/main/**/util/HLWeekStart.kt: new in iOS 1.7.3; its row comes with that release
+core/src/main/**/models/HRVMeasureRule.kt: new in iOS 1.7.3; its row comes with that release
+core/src/main/**/models/HealthScoreActivityParts.kt: new in iOS 1.7.3; its row comes with that release
+core/src/main/**/models/HeroRingChoice.kt: new in iOS 1.7.3; its row comes with that release
+core/src/main/**/screens/insights/IntradayDays.kt: from day to day under a curve; iOS has it in IntradayPulseMath.swift, with the page
+core/src/main/**/models/IntradayVitalDTO.kt: new in iOS 1.7.3; its row comes with that release
+data/src/main/**/repositories/IntradayVitalRepository.kt: new in iOS 1.7.3; its row comes with that release
+data/src/main/**/stores/IntradayVitalStore.kt: new in iOS 1.7.3; its row comes with that release
+core/src/main/**/util/KeyedDecodingContainer+RawValue.kt: words of an enum and lists that lose one broken element, read by hand
+core/src/main/**/models/mentalhealth/MentalHealthTrendDTO.kt: new in iOS 1.7.3; its row comes with that release
+core/src/main/**/services/ai/OnDeviceHealthText.kt: new in iOS 1.7.3; its row comes with that release
+data/src/main/**/repositories/OutboxReplayService+Overview.kt: and how they are sent again; iOS has them in OutboxReplayService.swift
+core/src/main/**/models/PulseMeasureRule.kt: new in iOS 1.7.3; its row comes with that release
+core/src/main/**/models/SleepNightRating.kt: new in iOS 1.7.3; its row comes with that release
+core/src/main/**/models/SleepNightTimeline.kt: new in iOS 1.7.3; its row comes with that release
+core/src/main/**/util/StringValueSerializer.kt: a Swift enum with a case for the unknown, on the wire
+data/src/main/**/repositories/MeasurementsRepository+TileFallback.kt: new in iOS 1.7.3; its row comes with that release
+data/src/main/**/services/HealthRecordExporter.kt: the package and the FHIR file for a doctor; iOS has them in ExportStore.swift and ExportService.swift, beside the backups of the settings
+data/src/main/**/services/ReportFiles.kt: writes a file where another app can be given it; iOS does it in ExportPersistence.swift, which comes with the settings

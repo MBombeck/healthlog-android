@@ -39,6 +39,9 @@ class ModuleGate(
     var reportsAICapabilities by mutableStateOf(false)
         private set
 
+    /** Filled by the same read. */
+    var aiCapabilityGate: AICapabilityGate? = null
+
     /** Told of every change, with the state before and after. */
     fun observeModules(observer: (Map<String, Boolean>?, Map<String, Boolean>?) -> Unit) {
         modulesObservers += observer
@@ -77,6 +80,11 @@ class ModuleGate(
         moduleAccess = moduleAccess?.minus(wireKey)
     }
 
+    fun applyModuleOptimistic(wireKey: String, enabled: Boolean) {
+        modules = modules.orEmpty() + (wireKey to enabled)
+        moduleAccess = moduleAccess?.plus(wireKey to if (enabled) ModuleAccessState.enabled else ModuleAccessState.disabled)
+    }
+
     /** A failure leaves what is known. */
     suspend fun load() {
         val resolved = tryOrNull { repo?.fetchModuleGateState() } ?: return
@@ -85,12 +93,15 @@ class ModuleGate(
         serverFeatures = resolved.features
         featureMirror.store(resolved.features)
         reportsAICapabilities = resolved.reportsAICapabilities
+        aiCapabilityGate?.apply(resolved.ai)
         MedicationSnooze.record(serverMinutes = resolved.medicationSnoozeMinutes)
     }
 
     override fun clearOnLogout() {
         modules = null
         moduleAccess = null
+        // It came with the same answer.
+        aiCapabilityGate?.clearOnLogout()
         serverFeatures = null
         reportsAICapabilities = false
         featureMirror.store(null)
@@ -101,7 +112,6 @@ class ModuleGate(
     }
 }
 
-// omitted: aiCapabilityGate: what the account may do with AI, with the coach package; whether the server says it is `reportsAICapabilities`
 // omitted: serverFeaturesSink: the uploads of the health data read them, with the sync module
 // omitted: cachedDisabledKinds, cachedDisabledKindsModules: twenty-two lookups need no cache
-// omitted: setEnabled, applyModuleOptimistic, dropAccessEntriesContradicting: switching a module, with the settings package
+// omitted: setEnabled, dropAccessEntriesContradicting: switching a module, with the settings package

@@ -89,9 +89,10 @@ abstract class ReplayTest {
         bySlot: Boolean = false,
         looksAt: String? = null,
         said: (List<String>) -> List<String> = { it },
+        folder: String = "requests",
         run: suspend (World, List<JsonObject>) -> Unit,
     ) = runBlocking {
-        val text = checkNotNull(javaClass.getResource("/requests/$name.json")).readText()
+        val text = checkNotNull(javaClass.getResource("/$folder/$name.json")).readText()
         val recording = Json.parseToJsonElement(text).jsonObject
         val exchanges = recording.getValue("exchanges").jsonArray.map { it.jsonObject }.let { if (bySlot) bySlot(it) else it }
         moment = Instant.parse(recording.getValue("moment").jsonPrimitive.content)
@@ -102,7 +103,13 @@ abstract class ReplayTest {
             if (looks(request)) return@answer Answer.data("""{"events":$looksAt,"meta":{}}""")
             // The world of iOS answers by the address. The same one twice is answered in order.
             val match = synchronized(left) { left.firstOrNull { address(it) == address(request) }?.also { left.remove(it) } }
-            if (match == null) Answer(599) else Answer(match.getValue("status").jsonPrimitive.int, bytes(match.getValue("response")))
+            if (match == null) {
+                Answer(599)
+            } else {
+                val body = bytes(match.getValue("response"))
+                val headers = if (body.startsWith("%PDF")) mapOf("Content-Type" to "application/pdf") else emptyMap()
+                Answer(match.getValue("status").jsonPrimitive.int, body, headers)
+            }
         }
         val world = World(server, signedIn)
         withContext(Dispatchers.Main) { run(world, exchanges) }

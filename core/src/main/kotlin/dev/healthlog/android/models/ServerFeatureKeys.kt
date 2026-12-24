@@ -46,6 +46,22 @@ enum class ServerFeatureKey(override val rawValue: String) : RawRepresentable {
     /** A plain day is taken wherever only the day counts. */
     recordsDateOnlyInput("records.date-only-input"),
     dashboardHeroItemKindsDeclared("dashboard.hero-item-kinds-declared"),
+
+    /** One seizure by its id, also one older than the window of the diary. */
+    seizuresEventRead("seizures.event-read"),
+
+    /** The own word on a night. An older server refuses the kind of its question with a 422. */
+    sleepNightRating("sleep.night-rating"),
+
+    /** As many scores in the row as a person picks. Without it three at most, the health score first. */
+    dashboardHeroRings("dashboard.hero-rings"),
+    treatmentSeriesConditions("care.treatment-series-conditions"),
+
+    /** The day curve of oxygen and variability. */
+    vitalIntraday("insights.vital-intraday"),
+
+    /** The order of the tiles is the saved one alone: nothing is pinned and nothing moves up. */
+    dashboardSavedTileOrder("dashboard.saved-tile-order"),
 }
 
 /** The keys of the last answer, as one text with a line for each. */

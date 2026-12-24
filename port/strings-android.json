@@ -359,6 +359,125 @@
       "es": "Este servidor todavía no puede eliminar entrenamientos sincronizados.",
       "ko": "이 서버는 아직 동기화된 운동을 삭제할 수 없어요.",
       "nl": "Deze server kan gesynchroniseerde trainingen nog niet verwijderen."
+    },
+    "settings.dashboard.asks.kind.sleepRating": {
+      "en": "Sleep rating",
+      "de": "Schlafbewertung",
+      "es": "Valoración del sueño",
+      "ko": "수면 평가",
+      "nl": "Slaapbeoordeling"
+    },
+    "sleep.rating.level5": {
+      "en": "Very good",
+      "de": "Sehr gut",
+      "es": "Muy buena",
+      "ko": "매우 좋음",
+      "nl": "Zeer goed"
+    },
+    "sleep.rating.level4": {
+      "en": "Good",
+      "de": "Gut",
+      "es": "Buena",
+      "ko": "좋음",
+      "nl": "Goed"
+    },
+    "sleep.rating.level3": {
+      "en": "Fair",
+      "de": "Mittelmäßig",
+      "es": "Regular",
+      "ko": "보통",
+      "nl": "Matig"
+    },
+    "sleep.rating.level2": {
+      "en": "Poor",
+      "de": "Schlecht",
+      "es": "Mala",
+      "ko": "나쁨",
+      "nl": "Slecht"
+    },
+    "sleep.rating.level1": {
+      "en": "Very poor",
+      "de": "Sehr schlecht",
+      "es": "Muy mala",
+      "ko": "매우 나쁨",
+      "nl": "Zeer slecht"
+    },
+    "sleep.rating.error.futureNight": {
+      "en": "This night is still ahead and can't be rated yet.",
+      "de": "Diese Nacht liegt noch vor dir und lässt sich noch nicht bewerten.",
+      "es": "Esta noche aún no ha llegado y todavía no se puede valorar.",
+      "ko": "아직 오지 않은 밤이라 평가할 수 없어요.",
+      "nl": "Deze nacht moet nog komen en kan nog niet worden beoordeeld."
+    },
+    "sleep.rating.error.saveFailed": {
+      "en": "The rating couldn't be saved. Try again in a moment.",
+      "de": "Die Bewertung konnte nicht gespeichert werden. Versuch es gleich noch einmal.",
+      "es": "No se pudo guardar la valoración. Inténtalo de nuevo en un momento.",
+      "ko": "평가를 저장하지 못했어요. 잠시 후 다시 시도해 주세요.",
+      "nl": "De beoordeling kon niet worden opgeslagen. Probeer het zo nog eens."
+    },
+    "coach.crisis.emergency.title": {
+      "en": "This may be an emergency",
+      "de": "Das kann ein Notfall sein",
+      "es": "Esto puede ser una emergencia",
+      "ko": "응급 상황일 수 있어요",
+      "nl": "Dit kan een noodgeval zijn"
+    },
+    "coach.crisis.suicidality.title": {
+      "en": "You don't have to go through this alone",
+      "de": "Damit musst du nicht allein bleiben",
+      "es": "No tienes que pasar por esto sin ayuda",
+      "ko": "혼자 견디지 않아도 돼요",
+      "nl": "Je hoeft dit niet alleen te dragen"
+    },
+    "coach.crisis.emergency.body": {
+      "en": "What you describe can be a medical emergency. Please call %@ now, or ask someone near you to call. The Coach does not answer this question.",
+      "de": "Was du beschreibst, kann ein medizinischer Notfall sein. Ruf bitte jetzt %@ an oder bitte jemanden in deiner Nähe, anzurufen. Der Coach beantwortet diese Frage nicht.",
+      "es": "Lo que describes puede ser una emergencia médica. Llama ahora al %@ o pide a alguien cercano que llame. El Coach no responde a esta pregunta.",
+      "ko": "말씀하신 내용은 응급 상황일 수 있어요. 지금 바로 %@에 전화하거나 가까이 있는 사람에게 전화를 부탁하세요. 코치는 이 질문에 답하지 않아요.",
+      "nl": "Wat je beschrijft, kan een medisch noodgeval zijn. Bel nu %@, of vraag iemand bij je om te bellen. De Coach beantwoordt deze vraag niet."
+    },
+    "coach.crisis.suicidality.body": {
+      "en": "It sounds like things are very hard for you right now. Talking to someone can help, at any hour. If you are in immediate danger, call %@ now.",
+      "de": "Es klingt, als ginge es dir gerade sehr schlecht. Mit jemandem zu reden kann helfen, zu jeder Uhrzeit. Wenn du in unmittelbarer Gefahr bist, ruf jetzt %@ an.",
+      "es": "Parece que ahora mismo lo estás pasando muy mal. Hablar con alguien puede ayudar, a cualquier hora. Si estás en peligro inmediato, llama ahora al %@.",
+      "ko": "지금 많이 힘든 상황인 것 같아요. 누군가와 이야기하면 도움이 될 수 있어요. 언제든 괜찮아요. 당장 위험한 상황이라면 지금 %@로 전화하세요.",
+      "nl": "Het klinkt alsof het nu heel zwaar voor je is. Met iemand praten kan helpen, op elk uur van de dag. Ben je in direct gevaar? Bel dan nu %@."
+    },
+    "coach.crisis.call": {
+      "en": "Call %@",
+      "de": "%@ anrufen",
+      "es": "Llamar al %@",
+      "ko": "%@에 전화하기",
+      "nl": "%@ bellen"
+    },
+    "settings.week_start.auto": {
+      "en": "Automatic",
+      "de": "Automatisch",
+      "es": "Automático",
+      "ko": "자동",
+      "nl": "Automatisch"
+    },
+    "settings.week_start.monday": {
+      "en": "Monday",
+      "de": "Montag",
+      "es": "Lunes",
+      "ko": "월요일",
+      "nl": "Maandag"
+    },
+    "settings.week_start.saturday": {
+      "en": "Saturday",
+      "de": "Samstag",
+      "es": "Sábado",
+      "ko": "토요일",
+      "nl": "Zaterdag"
+    },
+    "settings.week_start.sunday": {
+      "en": "Sunday",
+      "de": "Sonntag",
+      "es": "Domingo",
+      "ko": "일요일",
+      "nl": "Zondag"
     }
   },
   "kept": {

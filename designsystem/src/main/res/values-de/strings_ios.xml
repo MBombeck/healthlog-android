@@ -2060,6 +2060,11 @@
     <string name="coach_cadencesuggestion_generic">Eine Vorsorge-Erinnerung</string>
     <string name="coach_cadencesuggestion_title">Coach-Vorschlag</string>
     <string name="coach_composer_listening">Höre zu …</string>
+    <string name="coach_crisis_call">%1$s anrufen</string>
+    <string name="coach_crisis_emergency_body">Was du beschreibst, kann ein medizinischer Notfall sein. Ruf bitte jetzt %1$s an oder bitte jemanden in deiner Nähe, anzurufen. Der Coach beantwortet diese Frage nicht.</string>
+    <string name="coach_crisis_emergency_title">Das kann ein Notfall sein</string>
+    <string name="coach_crisis_suicidality_body">Es klingt, als ginge es dir gerade sehr schlecht. Mit jemandem zu reden kann helfen, zu jeder Uhrzeit. Wenn du in unmittelbarer Gefahr bist, ruf jetzt %1$s an.</string>
+    <string name="coach_crisis_suicidality_title">Damit musst du nicht allein bleiben</string>
     <string name="coach_dictation_hint_micbusy">Das Mikrofon ist gerade belegt. Versuch es gleich noch einmal.</string>
     <string name="coach_dictation_hint_startfailed">Das Diktat ließ sich nicht starten. Versuch es gleich noch einmal oder tipp deine Frage ein.</string>
     <string name="coach_dictation_hint_unavailable">Diktieren geht auf diesem Gerät gerade nicht, weil die Spracherkennung ohne Internet fehlt.</string>
@@ -6247,6 +6252,7 @@
     <string name="settings_cycle_purge_title">Alle Zyklusdaten löschen</string>
     <string name="settings_dashboard_asks_alwaysshown">Überfällige Dosen und Fragen zum Server erscheinen immer.</string>
     <string name="settings_dashboard_asks_kind_featureoffer">Funktionen</string>
+    <string name="settings_dashboard_asks_kind_sleeprating">Schlafbewertung</string>
     <string name="settings_dashboard_asks_kind_visits">Termine</string>
     <string name="settings_dashboard_asks_subtitle">Wähle aus, welche Eintragstypen unter „Heute zu tun“ erscheinen.</string>
     <string name="settings_dashboard_colorscheme">Hell oder dunkel</string>
@@ -6626,6 +6632,10 @@
     <string name="settings_unitsystem_imperial">Imperial</string>
     <string name="settings_unitsystem_metric">Metrisch</string>
     <string name="settings_unitsystem_title">Einheitensystem</string>
+    <string name="settings_week_start_auto">Automatisch</string>
+    <string name="settings_week_start_monday">Montag</string>
+    <string name="settings_week_start_saturday">Samstag</string>
+    <string name="settings_week_start_sunday">Sonntag</string>
     <string name="setup_areas_activity">Aktivität und Training</string>
     <string name="setup_areas_bloodpressure">Blutdruck</string>
     <string name="setup_areas_body">Wähle beliebig viele; sie entscheiden, welche Module eingeschaltet sind.</string>
@@ -6802,6 +6812,13 @@
     <string name="sleep_overlay_kind_spo2">SpO₂</string>
     <string name="sleep_overlay_nightvalues">Für die Nacht</string>
     <string name="t_sleep_overlay_range_5c5f">%1$s bis %2$s</string>
+    <string name="sleep_rating_error_futurenight">Diese Nacht liegt noch vor dir und lässt sich noch nicht bewerten.</string>
+    <string name="sleep_rating_error_savefailed">Die Bewertung konnte nicht gespeichert werden. Versuch es gleich noch einmal.</string>
+    <string name="sleep_rating_level1">Sehr schlecht</string>
+    <string name="sleep_rating_level2">Schlecht</string>
+    <string name="sleep_rating_level3">Mittelmäßig</string>
+    <string name="sleep_rating_level4">Gut</string>
+    <string name="sleep_rating_level5">Sehr gut</string>
     <string name="sleep_rhythm_error">Rhythmus-Daten konnten nicht geladen werden.</string>
     <string name="sleep_rhythm_section">Rhythmus</string>
     <string name="t_sleep_score_gap_fewnights_6268">Braucht %1$s Nächte, bisher %2$s</string>

@@ -35,6 +35,7 @@ class GuardsTest {
         "dev.healthlog.android.models.NutrientReferenceDirection" to "NutrientDailySeriesDTO leaves out a reference it cannot place, a guess would colour it wrongly",
         "dev.healthlog.android.models.NutrientTargetDirection" to "NutrientTargetsDTO leaves out that target alone",
         "dev.healthlog.android.models.NutrientWaterWriteMode" to "only ever sent",
+        "dev.healthlog.android.models.mentalhealth.MentalHealthInstrument" to "a score never passes for one of another questionnaire, as on iOS",
         "dev.healthlog.android.widgetshared.MedicationIntakeOutcome" to "stands in the app's own ledger only",
         "dev.healthlog.android.cache.ReminderLog.Way" to "stands in the app's own log of the reminders only",
         "dev.healthlog.android.cache.ReminderLog.Cause" to "the same",

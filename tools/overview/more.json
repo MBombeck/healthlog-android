@@ -1,0 +1,4195 @@
+{
+ "CoachAboutMeDTO": [
+  {
+   "aboutMe": "Runner",
+   "conditions": null,
+   "allergies": "Pollen",
+   "pendingQuestions": [
+    "Do you smoke?",
+    "How well do you sleep?"
+   ],
+   "updatedAt": "2026-12-20T08:00:00.123Z",
+   "maxChars": 4000,
+   "fieldMaxChars": 500
+  },
+  {
+   "pendingQuestions": [],
+   "maxChars": 4000,
+   "fieldMaxChars": 500
+  },
+  {
+   "aboutMe": "x"
+  }
+ ],
+ "CoachAboutMeAdoptResult": [
+  {
+   "adopted": true,
+   "field": "conditions"
+  },
+  {
+   "adopted": false,
+   "reason": "duplicate"
+  }
+ ],
+ "CoachAboutMeQuestionsResult": [
+  {
+   "questions": [
+    "How well do you sleep?"
+   ]
+  },
+  {}
+ ],
+ "CoachConversationSummaryDTO": [
+  {
+   "id": "conversation-1",
+   "title": "Sleep",
+   "createdAt": "2026-12-20T08:00:00.000Z",
+   "updatedAt": "2026-12-21T08:00:00.000Z",
+   "messageCount": 3
+  },
+  {
+   "id": "c2"
+  },
+  {
+   "title": "no id"
+  }
+ ],
+ "CoachConversationsPageDTO": [
+  {
+   "conversations": [
+    {
+     "id": "conversation-1",
+     "title": "Sleep",
+     "createdAt": "2026-12-20T08:00:00.000Z",
+     "updatedAt": "2026-12-21T08:00:00.000Z",
+     "messageCount": 3
+    },
+    {
+     "id": "c2"
+    }
+   ],
+   "nextCursor": "cursor-1"
+  },
+  {},
+  {
+   "conversations": [
+    {
+     "title": "no id"
+    }
+   ]
+  }
+ ],
+ "CoachConversationMessageDTO": [
+  {
+   "id": "m1",
+   "role": "user",
+   "content": "How did I sleep?",
+   "createdAt": "2026-12-20T08:00:00.000Z"
+  },
+  {
+   "id": "m2",
+   "role": "assistant",
+   "content": "Seven hours."
+  },
+  {
+   "id": "m3",
+   "role": "later",
+   "content": "Later word"
+  },
+  {
+   "id": "m4",
+   "role": "assistant",
+   "content": "  \n"
+  }
+ ],
+ "CoachConversationDetailDTO": [
+  {
+   "id": "conversation-1",
+   "title": "Sleep",
+   "createdAt": "2026-12-20T08:00:00.000Z",
+   "updatedAt": "2026-12-21T08:00:00.000Z",
+   "messageCount": 3,
+   "messages": [
+    {
+     "id": "m1",
+     "role": "user",
+     "content": "How did I sleep?",
+     "createdAt": "2026-12-20T08:00:00.000Z"
+    },
+    {
+     "id": "m2",
+     "role": "assistant",
+     "content": "Seven hours."
+    },
+    {
+     "id": "m3",
+     "role": "later",
+     "content": "Later word"
+    },
+    {
+     "id": "m4",
+     "role": "assistant",
+     "content": "  \n"
+    }
+   ],
+   "summary": "About sleep"
+  },
+  {
+   "id": "c2",
+   "messages": []
+  },
+  {
+   "messages": []
+  }
+ ],
+ "CoachFactDTO": [
+  {
+   "id": "fact-1",
+   "category": "habit",
+   "text": "Runs twice a week",
+   "confidence": 0.8,
+   "createdAt": "2026-12-01T08:00:00.000Z"
+  },
+  {
+   "id": "fact-2",
+   "text": "No category"
+  },
+  {
+   "id": "fact-3"
+  }
+ ],
+ "CoachFactsListResponse": [
+  {
+   "facts": [
+    {
+     "id": "fact-1",
+     "category": "habit",
+     "text": "Runs"
+    }
+   ]
+  },
+  {}
+ ],
+ "CoachFactDeleteResponse": [
+  {
+   "deleted": true
+  },
+  {}
+ ],
+ "CoachFactsClearResponse": [
+  {
+   "cleared": 3
+  },
+  {}
+ ],
+ "CorrelationDiscoveryResponse": [
+  {
+   "discovered": [
+    {
+     "behaviour": "STEPS",
+     "outcome": "SLEEP_DURATION",
+     "n": 60,
+     "r": 0.34,
+     "pValue": 0.004,
+     "qValue": 0.03,
+     "interpretation": "More steps, longer sleep.",
+     "lagDays": 1,
+     "tier": "strong",
+     "shrunkR": 0.31,
+     "nEff": 48.5,
+     "behaviourLabel": "Steps",
+     "outcomeLabel": "Sleep",
+     "patternId": "pattern-1",
+     "canonicalKey": "STEPS>SLEEP_DURATION@1",
+     "dismissed": false
+    },
+    {
+     "behaviour": "ALCOHOL",
+     "outcome": "HRV",
+     "n": 31,
+     "r": -0.52,
+     "pValue": 0.001,
+     "qValue": 0.01,
+     "interpretation": "",
+     "lagDays": 0,
+     "dismissed": true
+    }
+   ],
+   "pairsTested": 120,
+   "fdrQ": 0.05,
+   "minPairs": 21
+  },
+  {
+   "discovered": [],
+   "pairsTested": 0,
+   "fdrQ": 0.05,
+   "minPairs": 21
+  },
+  {
+   "discovered": [
+    {
+     "behaviour": "X"
+    }
+   ],
+   "pairsTested": 1,
+   "fdrQ": 0.05,
+   "minPairs": 21
+  }
+ ],
+ "CorrelationPatternsResponse": [
+  {
+   "patterns": [
+    {
+     "id": "pattern-1",
+     "canonicalKey": "STEPS>SLEEP_DURATION@1",
+     "family": "behaviour",
+     "factorKey": "STEPS",
+     "outcomeKey": "SLEEP_DURATION",
+     "lagDays": 1,
+     "sampleSize": 60,
+     "effectSize": 0.34,
+     "pValue": 0.004,
+     "qValue": 0.03,
+     "evidenceHash": "abc",
+     "lastComputedAt": "2026-12-22T03:00:00.000Z",
+     "dismissedAt": null
+    },
+    {
+     "id": "p2",
+     "canonicalKey": "STEPS>SLEEP_DURATION@1",
+     "family": "later",
+     "factorKey": "STEPS",
+     "outcomeKey": "SLEEP_DURATION",
+     "lagDays": 1,
+     "sampleSize": 60,
+     "effectSize": 0.34,
+     "pValue": 0.004,
+     "qValue": 0.03,
+     "evidenceHash": "abc",
+     "lastComputedAt": "2026-12-22T03:00:00.000Z",
+     "dismissedAt": "2026-12-22T08:00:00.000Z"
+    }
+   ]
+  },
+  {
+   "patterns": []
+  }
+ ],
+ "CorrelationPatternDismissal": [
+  {
+   "id": "pattern-1",
+   "canonicalKey": "k",
+   "dismissed": true,
+   "dismissedAt": "2026-12-23T08:00:00.000Z",
+   "evidenceHash": "abc"
+  }
+ ],
+ "EcgListDTO": [
+  {
+   "recordings": [
+    {
+     "id": "ecg-1",
+     "recordedAt": "2026-12-20T07:12:33.000Z",
+     "durationSeconds": 30,
+     "samplingFrequency": 512.4,
+     "sampleCount": 15360,
+     "averageHeartRate": 61,
+     "lead": "appleWatchSimilarToLeadI",
+     "classification": "sinusRhythm",
+     "source": "APPLE_HEALTH",
+     "hasWaveform": true
+    },
+    {
+     "id": "ecg-2",
+     "recordedAt": "2026-12-10T07:12:33Z",
+     "sampleCount": 0,
+     "classification": "laterWord",
+     "hasWaveform": false
+    }
+   ],
+   "hasRecordings": true
+  },
+  {
+   "recordings": [],
+   "hasRecordings": false
+  }
+ ],
+ "EcgRecordingDTO": [
+  {
+   "id": "ecg-1",
+   "recordedAt": "2026-12-20T07:12:33.000Z",
+   "durationSeconds": 30,
+   "samplingFrequency": 512.4,
+   "sampleCount": 15360,
+   "averageHeartRate": 61,
+   "lead": "appleWatchSimilarToLeadI",
+   "classification": "sinusRhythm",
+   "source": "APPLE_HEALTH",
+   "hasWaveform": true
+  },
+  {
+   "id": "ecg-1",
+   "recordedAt": "2026-12-20T07:12:33.000Z",
+   "durationSeconds": 30,
+   "samplingFrequency": 512.4,
+   "sampleCount": 15360,
+   "averageHeartRate": 61,
+   "lead": "appleWatchSimilarToLeadI",
+   "classification": "atrialFibrillation",
+   "source": "APPLE_HEALTH",
+   "hasWaveform": true
+  },
+  {
+   "id": "ecg-1",
+   "recordedAt": "2026-12-20T07:12:33.000Z",
+   "durationSeconds": 30,
+   "samplingFrequency": 512.4,
+   "sampleCount": 15360,
+   "averageHeartRate": 61,
+   "lead": "appleWatchSimilarToLeadI",
+   "classification": null,
+   "source": "APPLE_HEALTH",
+   "hasWaveform": true
+  },
+  {
+   "id": "ecg-3"
+  }
+ ],
+ "EcgDetailDTO": [
+  {
+   "recordedAt": "2026-12-20T07:12:33.000Z",
+   "durationSeconds": 30,
+   "samplingFrequency": 512,
+   "averageHeartRate": 61,
+   "lead": "I",
+   "classification": "sinusRhythm",
+   "source": "APPLE_HEALTH",
+   "samples": [
+    0.012,
+    -0.4,
+    1.25
+   ],
+   "decimated": true
+  }
+ ],
+ "IntradayPulseDTO": [
+  {
+   "dateKey": "2026-12-20",
+   "timezone": "Europe/Berlin",
+   "bucketMinutes": 10,
+   "series": [
+    {
+     "startMinute": 0,
+     "mean": 54.2,
+     "count": 6,
+     "min": 50.2,
+     "max": 63.7
+    },
+    {
+     "startMinute": 10,
+     "mean": 55,
+     "count": 6,
+     "min": 51,
+     "max": 64.5
+    },
+    {
+     "startMinute": 480,
+     "mean": 81.6,
+     "count": 1
+    }
+   ],
+   "baseline": 58.5,
+   "baselineSource": "resting",
+   "tension": {
+    "startMinute": 840,
+    "endMinute": 900,
+    "partOfDay": "afternoon",
+    "meanHr": 88.4,
+    "baseline": 61,
+    "hrvConfirmed": true
+   },
+   "resolution": "10min"
+  },
+  {
+   "dateKey": "2026-12-20",
+   "timezone": "Europe/Berlin",
+   "bucketMinutes": 10,
+   "series": [
+    {
+     "startMinute": 0,
+     "mean": 54.2,
+     "count": 6,
+     "min": 50.2,
+     "max": 63.7
+    },
+    {
+     "startMinute": 10,
+     "mean": 55,
+     "count": 6,
+     "min": 51,
+     "max": 64.5
+    },
+    {
+     "startMinute": 480,
+     "mean": 81.6,
+     "count": 1
+    }
+   ],
+   "baseline": null,
+   "baselineSource": "none",
+   "tension": null,
+   "resolution": "5min"
+  },
+  {
+   "dateKey": "2026-12-20"
+  }
+ ],
+ "IntradayVitalDTO": [
+  {
+   "dateKey": "2026-12-23",
+   "timezone": "Europe/Berlin",
+   "kind": "spo2",
+   "type": "OXYGEN_SATURATION",
+   "source": "APPLE_HEALTH",
+   "unit": "%",
+   "bucketMinutes": 10,
+   "resolution": "10min",
+   "series": [
+    {
+     "startMinute": 30,
+     "mean": 96.5,
+     "count": 6,
+     "min": 92.5,
+     "max": 106.0
+    }
+   ]
+  },
+  {
+   "dateKey": "2026-12-23",
+   "timezone": "Europe/Berlin",
+   "kind": "hrv",
+   "type": "HRV_RMSSD",
+   "source": "APPLE_HEALTH",
+   "unit": "ms",
+   "bucketMinutes": 10,
+   "resolution": "10min",
+   "series": [
+    {
+     "startMinute": 30,
+     "mean": 96.5,
+     "count": 6,
+     "min": 92.5,
+     "max": 106.0
+    }
+   ]
+  },
+  {
+   "dateKey": "2026-12-20"
+  },
+  {
+   "kind": "hrv"
+  }
+ ],
+ "SleepStageBreakdownDTO": [
+  {
+   "windowDays": 30,
+   "nights": 2,
+   "totalMinutes": 905.4,
+   "stages": {
+    "DEEP": 140,
+    "REM": 180.6,
+    "CORE": 520,
+    "AWAKE": 64,
+    "LATER": 3
+   },
+   "perNight": [
+    {
+     "dayKey": "2026-12-20",
+     "stages": {
+      "DEEP": 70,
+      "REM": 90,
+      "CORE": 260,
+      "AWAKE": 32
+     }
+    },
+    {
+     "dayKey": "2026-12-21",
+     "stages": {}
+    }
+   ]
+  },
+  {
+   "windowDays": 30,
+   "nights": 0,
+   "totalMinutes": 0
+  }
+ ],
+ "SleepRhythmDTO": [
+  {
+   "sleepDebt": {
+    "state": "ready",
+    "debtMinutes": 95,
+    "needMinutes": 480,
+    "nightsCounted": 14,
+    "windowNights": 14,
+    "nightsUntilReady": 0,
+    "source": "OURA"
+   },
+   "chronotype": {
+    "state": "ready",
+    "msfMinutes": 225,
+    "msfScMinutes": 210.4,
+    "band": "intermediate",
+    "socialJetlagMinutes": 45,
+    "freeNightsCounted": 8,
+    "workNightsCounted": 20,
+    "freeNightsUntilReady": 0
+   },
+   "averagePerNight": {
+    "state": "partial",
+    "averageMinutes": 431,
+    "nightsCounted": 5,
+    "nightsUntilReady": 2
+   }
+  },
+  {
+   "sleepDebt": {
+    "state": "later"
+   },
+   "chronotype": null
+  },
+  {}
+ ],
+ "TimelineRead": [
+  {
+   "zoom": "quarter",
+   "range": {
+    "from": "2026-10-01",
+    "to": "2026-12-23",
+    "dataFrom": "2019-03-02"
+   },
+   "lanes": [
+    {
+     "key": "illness",
+     "items": [
+      {
+       "id": "i1",
+       "kind": "episode",
+       "start": "2026-11-20",
+       "end": "2026-11-25",
+       "label": "Flu",
+       "href": "/illness/i1",
+       "open": false
+      },
+      {
+       "id": "i2",
+       "kind": "laterKind",
+       "start": "2026-11-20"
+      }
+     ]
+    },
+    {
+     "key": "laterLane",
+     "items": []
+    },
+    {
+     "key": "medications",
+     "items": [
+      {
+       "id": "m1",
+       "kind": "medication",
+       "start": "2026-01-01",
+       "end": null,
+       "label": "Lisinopril",
+       "sublabel": "10 mg",
+       "href": "/medications/m1"
+      }
+     ]
+    }
+   ],
+   "bucket": "day",
+   "series": [
+    {
+     "key": "WEIGHT",
+     "unit": "kg",
+     "points": [
+      {
+       "at": "2026-12-01",
+       "value": 82.4
+      },
+      {
+       "at": "2026-12-02",
+       "value": 82.1,
+       "min": 81.9,
+       "max": 82.6
+      }
+     ]
+    },
+    {
+     "key": 7
+    }
+   ],
+   "availableSeries": [
+    "WEIGHT",
+    "RESTING_HEART_RATE"
+   ],
+   "availableLabs": [
+    {
+     "key": "marker:ldl",
+     "biomarkerId": "ldl",
+     "name": "LDL",
+     "panel": "Lipids",
+     "unit": "mg/dL"
+    },
+    {
+     "name": "broken"
+    }
+   ],
+   "labSeries": [
+    {
+     "key": "marker:ldl",
+     "biomarkerId": "ldl",
+     "name": "LDL",
+     "panel": "Lipids",
+     "unit": "mg/dL",
+     "band": {
+      "low": null,
+      "high": 115
+     },
+     "points": [
+      {
+       "id": "l1",
+       "date": "2026-11-03",
+       "value": 124.5,
+       "sourceValue": 3.2,
+       "rangeStatus": "above",
+       "referenceLow": 0,
+       "referenceHigh": 115,
+       "report": {
+        "id": "d1",
+        "title": "Lab"
+       }
+      },
+      {
+       "id": "l2",
+       "date": "2026-05-03",
+       "value": 101,
+       "rangeStatus": "later"
+      },
+      {
+       "id": "l3"
+      }
+     ],
+     "excluded": 1
+    }
+   ],
+   "symptomSeries": [],
+   "availableSymptoms": [
+    {
+     "key": "HEADACHE",
+     "label": "Headache"
+    }
+   ]
+  },
+  {
+   "zoom": "later",
+   "bucket": "later",
+   "range": {
+    "from": "2026-01-01",
+    "to": "2026-12-23"
+   },
+   "lanes": [],
+   "series": []
+  },
+  {
+   "lanes": []
+  },
+  {
+   "zoom": "all",
+   "bucket": "month",
+   "range": {
+    "from": "2026-01-01",
+    "to": "2026-12-23",
+    "dataFrom": null
+   },
+   "lanes": [
+    {
+     "key": "life",
+     "items": [
+      {
+       "id": "life-0",
+       "kind": "lifeEvent",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "lifeEvent",
+       "title": "lifeEvent",
+       "name": "lifeEvent",
+       "href": "/x/life-0"
+      },
+      {
+       "id": "life-1",
+       "kind": "travel",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "travel",
+       "title": "travel",
+       "name": "travel",
+       "href": "/x/life-1"
+      },
+      {
+       "id": "life-2",
+       "kind": "episode",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "episode",
+       "title": "episode",
+       "name": "episode",
+       "href": "/x/life-2"
+      },
+      {
+       "id": "life-3",
+       "kind": "chronic",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "chronic",
+       "title": "chronic",
+       "name": "chronic",
+       "href": "/x/life-3"
+      },
+      {
+       "id": "life-4",
+       "kind": "allergy",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "allergy",
+       "title": "allergy",
+       "name": "allergy",
+       "href": "/x/life-4"
+      },
+      {
+       "id": "life-5",
+       "kind": "medication",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "medication",
+       "title": "medication",
+       "name": "medication",
+       "href": "/x/life-5"
+      },
+      {
+       "id": "life-6",
+       "kind": "course",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "course",
+       "title": "course",
+       "name": "course",
+       "href": "/x/life-6"
+      },
+      {
+       "id": "life-7",
+       "kind": "doseChange",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "doseChange",
+       "title": "doseChange",
+       "name": "doseChange",
+       "href": "/x/life-7"
+      },
+      {
+       "id": "life-8",
+       "kind": "pause",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "pause",
+       "title": "pause",
+       "name": "pause",
+       "href": "/x/life-8"
+      },
+      {
+       "id": "life-9",
+       "kind": "vaccination",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "vaccination",
+       "title": "vaccination",
+       "name": "vaccination",
+       "href": "/x/life-9"
+      },
+      {
+       "id": "life-10",
+       "kind": "visit",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "visit",
+       "title": "visit",
+       "name": "visit",
+       "href": "/x/life-10"
+      },
+      {
+       "id": "life-11",
+       "kind": "procedure",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "procedure",
+       "title": "procedure",
+       "name": "procedure",
+       "href": "/x/life-11"
+      },
+      {
+       "id": "life-12",
+       "kind": "labDay",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "labDay",
+       "title": "labDay",
+       "name": "labDay",
+       "href": "/x/life-12"
+      },
+      {
+       "id": "life-13",
+       "kind": "document",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "document",
+       "title": "document",
+       "name": "document",
+       "href": "/x/life-13"
+      },
+      {
+       "id": "life-14",
+       "kind": "cycle",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "cycle",
+       "title": "cycle",
+       "name": "cycle",
+       "href": "/x/life-14"
+      },
+      {
+       "id": "life-15",
+       "kind": "seizureDay",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "seizureDay",
+       "title": "seizureDay",
+       "name": "seizureDay",
+       "href": "/x/life-15"
+      },
+      {
+       "id": "life-16",
+       "kind": "pregnancy",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "pregnancy",
+       "title": "pregnancy",
+       "name": "pregnancy",
+       "href": "/x/life-16"
+      },
+      {
+       "id": "life-17",
+       "kind": "postpartum",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "postpartum",
+       "title": "postpartum",
+       "name": "postpartum",
+       "href": "/x/life-17"
+      },
+      {
+       "id": "life-18",
+       "kind": "laterKind",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "laterKind",
+       "title": "laterKind",
+       "name": "laterKind",
+       "href": "/x/life-18"
+      }
+     ]
+    },
+    {
+     "key": "illness",
+     "items": [
+      {
+       "id": "illness-0",
+       "kind": "lifeEvent",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "lifeEvent",
+       "title": "lifeEvent",
+       "name": "lifeEvent",
+       "href": "/x/illness-0"
+      },
+      {
+       "id": "illness-1",
+       "kind": "travel",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "travel",
+       "title": "travel",
+       "name": "travel",
+       "href": "/x/illness-1"
+      },
+      {
+       "id": "illness-2",
+       "kind": "episode",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "episode",
+       "title": "episode",
+       "name": "episode",
+       "href": "/x/illness-2"
+      },
+      {
+       "id": "illness-3",
+       "kind": "chronic",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "chronic",
+       "title": "chronic",
+       "name": "chronic",
+       "href": "/x/illness-3"
+      },
+      {
+       "id": "illness-4",
+       "kind": "allergy",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "allergy",
+       "title": "allergy",
+       "name": "allergy",
+       "href": "/x/illness-4"
+      },
+      {
+       "id": "illness-5",
+       "kind": "medication",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "medication",
+       "title": "medication",
+       "name": "medication",
+       "href": "/x/illness-5"
+      },
+      {
+       "id": "illness-6",
+       "kind": "course",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "course",
+       "title": "course",
+       "name": "course",
+       "href": "/x/illness-6"
+      },
+      {
+       "id": "illness-7",
+       "kind": "doseChange",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "doseChange",
+       "title": "doseChange",
+       "name": "doseChange",
+       "href": "/x/illness-7"
+      },
+      {
+       "id": "illness-8",
+       "kind": "pause",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "pause",
+       "title": "pause",
+       "name": "pause",
+       "href": "/x/illness-8"
+      },
+      {
+       "id": "illness-9",
+       "kind": "vaccination",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "vaccination",
+       "title": "vaccination",
+       "name": "vaccination",
+       "href": "/x/illness-9"
+      },
+      {
+       "id": "illness-10",
+       "kind": "visit",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "visit",
+       "title": "visit",
+       "name": "visit",
+       "href": "/x/illness-10"
+      },
+      {
+       "id": "illness-11",
+       "kind": "procedure",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "procedure",
+       "title": "procedure",
+       "name": "procedure",
+       "href": "/x/illness-11"
+      },
+      {
+       "id": "illness-12",
+       "kind": "labDay",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "labDay",
+       "title": "labDay",
+       "name": "labDay",
+       "href": "/x/illness-12"
+      },
+      {
+       "id": "illness-13",
+       "kind": "document",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "document",
+       "title": "document",
+       "name": "document",
+       "href": "/x/illness-13"
+      },
+      {
+       "id": "illness-14",
+       "kind": "cycle",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "cycle",
+       "title": "cycle",
+       "name": "cycle",
+       "href": "/x/illness-14"
+      },
+      {
+       "id": "illness-15",
+       "kind": "seizureDay",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "seizureDay",
+       "title": "seizureDay",
+       "name": "seizureDay",
+       "href": "/x/illness-15"
+      },
+      {
+       "id": "illness-16",
+       "kind": "pregnancy",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "pregnancy",
+       "title": "pregnancy",
+       "name": "pregnancy",
+       "href": "/x/illness-16"
+      },
+      {
+       "id": "illness-17",
+       "kind": "postpartum",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "postpartum",
+       "title": "postpartum",
+       "name": "postpartum",
+       "href": "/x/illness-17"
+      },
+      {
+       "id": "illness-18",
+       "kind": "laterKind",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "laterKind",
+       "title": "laterKind",
+       "name": "laterKind",
+       "href": "/x/illness-18"
+      }
+     ]
+    },
+    {
+     "key": "seizures",
+     "items": [
+      {
+       "id": "seizures-0",
+       "kind": "lifeEvent",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "lifeEvent",
+       "title": "lifeEvent",
+       "name": "lifeEvent",
+       "href": "/x/seizures-0"
+      },
+      {
+       "id": "seizures-1",
+       "kind": "travel",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "travel",
+       "title": "travel",
+       "name": "travel",
+       "href": "/x/seizures-1"
+      },
+      {
+       "id": "seizures-2",
+       "kind": "episode",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "episode",
+       "title": "episode",
+       "name": "episode",
+       "href": "/x/seizures-2"
+      },
+      {
+       "id": "seizures-3",
+       "kind": "chronic",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "chronic",
+       "title": "chronic",
+       "name": "chronic",
+       "href": "/x/seizures-3"
+      },
+      {
+       "id": "seizures-4",
+       "kind": "allergy",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "allergy",
+       "title": "allergy",
+       "name": "allergy",
+       "href": "/x/seizures-4"
+      },
+      {
+       "id": "seizures-5",
+       "kind": "medication",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "medication",
+       "title": "medication",
+       "name": "medication",
+       "href": "/x/seizures-5"
+      },
+      {
+       "id": "seizures-6",
+       "kind": "course",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "course",
+       "title": "course",
+       "name": "course",
+       "href": "/x/seizures-6"
+      },
+      {
+       "id": "seizures-7",
+       "kind": "doseChange",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "doseChange",
+       "title": "doseChange",
+       "name": "doseChange",
+       "href": "/x/seizures-7"
+      },
+      {
+       "id": "seizures-8",
+       "kind": "pause",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "pause",
+       "title": "pause",
+       "name": "pause",
+       "href": "/x/seizures-8"
+      },
+      {
+       "id": "seizures-9",
+       "kind": "vaccination",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "vaccination",
+       "title": "vaccination",
+       "name": "vaccination",
+       "href": "/x/seizures-9"
+      },
+      {
+       "id": "seizures-10",
+       "kind": "visit",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "visit",
+       "title": "visit",
+       "name": "visit",
+       "href": "/x/seizures-10"
+      },
+      {
+       "id": "seizures-11",
+       "kind": "procedure",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "procedure",
+       "title": "procedure",
+       "name": "procedure",
+       "href": "/x/seizures-11"
+      },
+      {
+       "id": "seizures-12",
+       "kind": "labDay",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "labDay",
+       "title": "labDay",
+       "name": "labDay",
+       "href": "/x/seizures-12"
+      },
+      {
+       "id": "seizures-13",
+       "kind": "document",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "document",
+       "title": "document",
+       "name": "document",
+       "href": "/x/seizures-13"
+      },
+      {
+       "id": "seizures-14",
+       "kind": "cycle",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "cycle",
+       "title": "cycle",
+       "name": "cycle",
+       "href": "/x/seizures-14"
+      },
+      {
+       "id": "seizures-15",
+       "kind": "seizureDay",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "seizureDay",
+       "title": "seizureDay",
+       "name": "seizureDay",
+       "href": "/x/seizures-15"
+      },
+      {
+       "id": "seizures-16",
+       "kind": "pregnancy",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "pregnancy",
+       "title": "pregnancy",
+       "name": "pregnancy",
+       "href": "/x/seizures-16"
+      },
+      {
+       "id": "seizures-17",
+       "kind": "postpartum",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "postpartum",
+       "title": "postpartum",
+       "name": "postpartum",
+       "href": "/x/seizures-17"
+      },
+      {
+       "id": "seizures-18",
+       "kind": "laterKind",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "laterKind",
+       "title": "laterKind",
+       "name": "laterKind",
+       "href": "/x/seizures-18"
+      }
+     ]
+    },
+    {
+     "key": "allergies",
+     "items": [
+      {
+       "id": "allergies-0",
+       "kind": "lifeEvent",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "lifeEvent",
+       "title": "lifeEvent",
+       "name": "lifeEvent",
+       "href": "/x/allergies-0"
+      },
+      {
+       "id": "allergies-1",
+       "kind": "travel",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "travel",
+       "title": "travel",
+       "name": "travel",
+       "href": "/x/allergies-1"
+      },
+      {
+       "id": "allergies-2",
+       "kind": "episode",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "episode",
+       "title": "episode",
+       "name": "episode",
+       "href": "/x/allergies-2"
+      },
+      {
+       "id": "allergies-3",
+       "kind": "chronic",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "chronic",
+       "title": "chronic",
+       "name": "chronic",
+       "href": "/x/allergies-3"
+      },
+      {
+       "id": "allergies-4",
+       "kind": "allergy",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "allergy",
+       "title": "allergy",
+       "name": "allergy",
+       "href": "/x/allergies-4"
+      },
+      {
+       "id": "allergies-5",
+       "kind": "medication",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "medication",
+       "title": "medication",
+       "name": "medication",
+       "href": "/x/allergies-5"
+      },
+      {
+       "id": "allergies-6",
+       "kind": "course",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "course",
+       "title": "course",
+       "name": "course",
+       "href": "/x/allergies-6"
+      },
+      {
+       "id": "allergies-7",
+       "kind": "doseChange",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "doseChange",
+       "title": "doseChange",
+       "name": "doseChange",
+       "href": "/x/allergies-7"
+      },
+      {
+       "id": "allergies-8",
+       "kind": "pause",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "pause",
+       "title": "pause",
+       "name": "pause",
+       "href": "/x/allergies-8"
+      },
+      {
+       "id": "allergies-9",
+       "kind": "vaccination",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "vaccination",
+       "title": "vaccination",
+       "name": "vaccination",
+       "href": "/x/allergies-9"
+      },
+      {
+       "id": "allergies-10",
+       "kind": "visit",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "visit",
+       "title": "visit",
+       "name": "visit",
+       "href": "/x/allergies-10"
+      },
+      {
+       "id": "allergies-11",
+       "kind": "procedure",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "procedure",
+       "title": "procedure",
+       "name": "procedure",
+       "href": "/x/allergies-11"
+      },
+      {
+       "id": "allergies-12",
+       "kind": "labDay",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "labDay",
+       "title": "labDay",
+       "name": "labDay",
+       "href": "/x/allergies-12"
+      },
+      {
+       "id": "allergies-13",
+       "kind": "document",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "document",
+       "title": "document",
+       "name": "document",
+       "href": "/x/allergies-13"
+      },
+      {
+       "id": "allergies-14",
+       "kind": "cycle",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "cycle",
+       "title": "cycle",
+       "name": "cycle",
+       "href": "/x/allergies-14"
+      },
+      {
+       "id": "allergies-15",
+       "kind": "seizureDay",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "seizureDay",
+       "title": "seizureDay",
+       "name": "seizureDay",
+       "href": "/x/allergies-15"
+      },
+      {
+       "id": "allergies-16",
+       "kind": "pregnancy",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "pregnancy",
+       "title": "pregnancy",
+       "name": "pregnancy",
+       "href": "/x/allergies-16"
+      },
+      {
+       "id": "allergies-17",
+       "kind": "postpartum",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "postpartum",
+       "title": "postpartum",
+       "name": "postpartum",
+       "href": "/x/allergies-17"
+      },
+      {
+       "id": "allergies-18",
+       "kind": "laterKind",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "laterKind",
+       "title": "laterKind",
+       "name": "laterKind",
+       "href": "/x/allergies-18"
+      }
+     ]
+    },
+    {
+     "key": "medications",
+     "items": [
+      {
+       "id": "medications-0",
+       "kind": "lifeEvent",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "lifeEvent",
+       "title": "lifeEvent",
+       "name": "lifeEvent",
+       "href": "/x/medications-0"
+      },
+      {
+       "id": "medications-1",
+       "kind": "travel",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "travel",
+       "title": "travel",
+       "name": "travel",
+       "href": "/x/medications-1"
+      },
+      {
+       "id": "medications-2",
+       "kind": "episode",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "episode",
+       "title": "episode",
+       "name": "episode",
+       "href": "/x/medications-2"
+      },
+      {
+       "id": "medications-3",
+       "kind": "chronic",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "chronic",
+       "title": "chronic",
+       "name": "chronic",
+       "href": "/x/medications-3"
+      },
+      {
+       "id": "medications-4",
+       "kind": "allergy",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "allergy",
+       "title": "allergy",
+       "name": "allergy",
+       "href": "/x/medications-4"
+      },
+      {
+       "id": "medications-5",
+       "kind": "medication",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "medication",
+       "title": "medication",
+       "name": "medication",
+       "href": "/x/medications-5"
+      },
+      {
+       "id": "medications-6",
+       "kind": "course",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "course",
+       "title": "course",
+       "name": "course",
+       "href": "/x/medications-6"
+      },
+      {
+       "id": "medications-7",
+       "kind": "doseChange",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "doseChange",
+       "title": "doseChange",
+       "name": "doseChange",
+       "href": "/x/medications-7"
+      },
+      {
+       "id": "medications-8",
+       "kind": "pause",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "pause",
+       "title": "pause",
+       "name": "pause",
+       "href": "/x/medications-8"
+      },
+      {
+       "id": "medications-9",
+       "kind": "vaccination",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "vaccination",
+       "title": "vaccination",
+       "name": "vaccination",
+       "href": "/x/medications-9"
+      },
+      {
+       "id": "medications-10",
+       "kind": "visit",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "visit",
+       "title": "visit",
+       "name": "visit",
+       "href": "/x/medications-10"
+      },
+      {
+       "id": "medications-11",
+       "kind": "procedure",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "procedure",
+       "title": "procedure",
+       "name": "procedure",
+       "href": "/x/medications-11"
+      },
+      {
+       "id": "medications-12",
+       "kind": "labDay",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "labDay",
+       "title": "labDay",
+       "name": "labDay",
+       "href": "/x/medications-12"
+      },
+      {
+       "id": "medications-13",
+       "kind": "document",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "document",
+       "title": "document",
+       "name": "document",
+       "href": "/x/medications-13"
+      },
+      {
+       "id": "medications-14",
+       "kind": "cycle",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "cycle",
+       "title": "cycle",
+       "name": "cycle",
+       "href": "/x/medications-14"
+      },
+      {
+       "id": "medications-15",
+       "kind": "seizureDay",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "seizureDay",
+       "title": "seizureDay",
+       "name": "seizureDay",
+       "href": "/x/medications-15"
+      },
+      {
+       "id": "medications-16",
+       "kind": "pregnancy",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "pregnancy",
+       "title": "pregnancy",
+       "name": "pregnancy",
+       "href": "/x/medications-16"
+      },
+      {
+       "id": "medications-17",
+       "kind": "postpartum",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "postpartum",
+       "title": "postpartum",
+       "name": "postpartum",
+       "href": "/x/medications-17"
+      },
+      {
+       "id": "medications-18",
+       "kind": "laterKind",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "laterKind",
+       "title": "laterKind",
+       "name": "laterKind",
+       "href": "/x/medications-18"
+      }
+     ]
+    },
+    {
+     "key": "vaccinations",
+     "items": [
+      {
+       "id": "vaccinations-0",
+       "kind": "lifeEvent",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "lifeEvent",
+       "title": "lifeEvent",
+       "name": "lifeEvent",
+       "href": "/x/vaccinations-0"
+      },
+      {
+       "id": "vaccinations-1",
+       "kind": "travel",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "travel",
+       "title": "travel",
+       "name": "travel",
+       "href": "/x/vaccinations-1"
+      },
+      {
+       "id": "vaccinations-2",
+       "kind": "episode",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "episode",
+       "title": "episode",
+       "name": "episode",
+       "href": "/x/vaccinations-2"
+      },
+      {
+       "id": "vaccinations-3",
+       "kind": "chronic",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "chronic",
+       "title": "chronic",
+       "name": "chronic",
+       "href": "/x/vaccinations-3"
+      },
+      {
+       "id": "vaccinations-4",
+       "kind": "allergy",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "allergy",
+       "title": "allergy",
+       "name": "allergy",
+       "href": "/x/vaccinations-4"
+      },
+      {
+       "id": "vaccinations-5",
+       "kind": "medication",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "medication",
+       "title": "medication",
+       "name": "medication",
+       "href": "/x/vaccinations-5"
+      },
+      {
+       "id": "vaccinations-6",
+       "kind": "course",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "course",
+       "title": "course",
+       "name": "course",
+       "href": "/x/vaccinations-6"
+      },
+      {
+       "id": "vaccinations-7",
+       "kind": "doseChange",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "doseChange",
+       "title": "doseChange",
+       "name": "doseChange",
+       "href": "/x/vaccinations-7"
+      },
+      {
+       "id": "vaccinations-8",
+       "kind": "pause",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "pause",
+       "title": "pause",
+       "name": "pause",
+       "href": "/x/vaccinations-8"
+      },
+      {
+       "id": "vaccinations-9",
+       "kind": "vaccination",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "vaccination",
+       "title": "vaccination",
+       "name": "vaccination",
+       "href": "/x/vaccinations-9"
+      },
+      {
+       "id": "vaccinations-10",
+       "kind": "visit",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "visit",
+       "title": "visit",
+       "name": "visit",
+       "href": "/x/vaccinations-10"
+      },
+      {
+       "id": "vaccinations-11",
+       "kind": "procedure",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "procedure",
+       "title": "procedure",
+       "name": "procedure",
+       "href": "/x/vaccinations-11"
+      },
+      {
+       "id": "vaccinations-12",
+       "kind": "labDay",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "labDay",
+       "title": "labDay",
+       "name": "labDay",
+       "href": "/x/vaccinations-12"
+      },
+      {
+       "id": "vaccinations-13",
+       "kind": "document",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "document",
+       "title": "document",
+       "name": "document",
+       "href": "/x/vaccinations-13"
+      },
+      {
+       "id": "vaccinations-14",
+       "kind": "cycle",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "cycle",
+       "title": "cycle",
+       "name": "cycle",
+       "href": "/x/vaccinations-14"
+      },
+      {
+       "id": "vaccinations-15",
+       "kind": "seizureDay",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "seizureDay",
+       "title": "seizureDay",
+       "name": "seizureDay",
+       "href": "/x/vaccinations-15"
+      },
+      {
+       "id": "vaccinations-16",
+       "kind": "pregnancy",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "pregnancy",
+       "title": "pregnancy",
+       "name": "pregnancy",
+       "href": "/x/vaccinations-16"
+      },
+      {
+       "id": "vaccinations-17",
+       "kind": "postpartum",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "postpartum",
+       "title": "postpartum",
+       "name": "postpartum",
+       "href": "/x/vaccinations-17"
+      },
+      {
+       "id": "vaccinations-18",
+       "kind": "laterKind",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "laterKind",
+       "title": "laterKind",
+       "name": "laterKind",
+       "href": "/x/vaccinations-18"
+      }
+     ]
+    },
+    {
+     "key": "visits",
+     "items": [
+      {
+       "id": "visits-0",
+       "kind": "lifeEvent",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "lifeEvent",
+       "title": "lifeEvent",
+       "name": "lifeEvent",
+       "href": "/x/visits-0"
+      },
+      {
+       "id": "visits-1",
+       "kind": "travel",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "travel",
+       "title": "travel",
+       "name": "travel",
+       "href": "/x/visits-1"
+      },
+      {
+       "id": "visits-2",
+       "kind": "episode",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "episode",
+       "title": "episode",
+       "name": "episode",
+       "href": "/x/visits-2"
+      },
+      {
+       "id": "visits-3",
+       "kind": "chronic",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "chronic",
+       "title": "chronic",
+       "name": "chronic",
+       "href": "/x/visits-3"
+      },
+      {
+       "id": "visits-4",
+       "kind": "allergy",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "allergy",
+       "title": "allergy",
+       "name": "allergy",
+       "href": "/x/visits-4"
+      },
+      {
+       "id": "visits-5",
+       "kind": "medication",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "medication",
+       "title": "medication",
+       "name": "medication",
+       "href": "/x/visits-5"
+      },
+      {
+       "id": "visits-6",
+       "kind": "course",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "course",
+       "title": "course",
+       "name": "course",
+       "href": "/x/visits-6"
+      },
+      {
+       "id": "visits-7",
+       "kind": "doseChange",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "doseChange",
+       "title": "doseChange",
+       "name": "doseChange",
+       "href": "/x/visits-7"
+      },
+      {
+       "id": "visits-8",
+       "kind": "pause",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "pause",
+       "title": "pause",
+       "name": "pause",
+       "href": "/x/visits-8"
+      },
+      {
+       "id": "visits-9",
+       "kind": "vaccination",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "vaccination",
+       "title": "vaccination",
+       "name": "vaccination",
+       "href": "/x/visits-9"
+      },
+      {
+       "id": "visits-10",
+       "kind": "visit",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "visit",
+       "title": "visit",
+       "name": "visit",
+       "href": "/x/visits-10"
+      },
+      {
+       "id": "visits-11",
+       "kind": "procedure",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "procedure",
+       "title": "procedure",
+       "name": "procedure",
+       "href": "/x/visits-11"
+      },
+      {
+       "id": "visits-12",
+       "kind": "labDay",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "labDay",
+       "title": "labDay",
+       "name": "labDay",
+       "href": "/x/visits-12"
+      },
+      {
+       "id": "visits-13",
+       "kind": "document",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "document",
+       "title": "document",
+       "name": "document",
+       "href": "/x/visits-13"
+      },
+      {
+       "id": "visits-14",
+       "kind": "cycle",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "cycle",
+       "title": "cycle",
+       "name": "cycle",
+       "href": "/x/visits-14"
+      },
+      {
+       "id": "visits-15",
+       "kind": "seizureDay",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "seizureDay",
+       "title": "seizureDay",
+       "name": "seizureDay",
+       "href": "/x/visits-15"
+      },
+      {
+       "id": "visits-16",
+       "kind": "pregnancy",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "pregnancy",
+       "title": "pregnancy",
+       "name": "pregnancy",
+       "href": "/x/visits-16"
+      },
+      {
+       "id": "visits-17",
+       "kind": "postpartum",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "postpartum",
+       "title": "postpartum",
+       "name": "postpartum",
+       "href": "/x/visits-17"
+      },
+      {
+       "id": "visits-18",
+       "kind": "laterKind",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "laterKind",
+       "title": "laterKind",
+       "name": "laterKind",
+       "href": "/x/visits-18"
+      }
+     ]
+    },
+    {
+     "key": "labs",
+     "items": [
+      {
+       "id": "labs-0",
+       "kind": "lifeEvent",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "lifeEvent",
+       "title": "lifeEvent",
+       "name": "lifeEvent",
+       "href": "/x/labs-0"
+      },
+      {
+       "id": "labs-1",
+       "kind": "travel",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "travel",
+       "title": "travel",
+       "name": "travel",
+       "href": "/x/labs-1"
+      },
+      {
+       "id": "labs-2",
+       "kind": "episode",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "episode",
+       "title": "episode",
+       "name": "episode",
+       "href": "/x/labs-2"
+      },
+      {
+       "id": "labs-3",
+       "kind": "chronic",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "chronic",
+       "title": "chronic",
+       "name": "chronic",
+       "href": "/x/labs-3"
+      },
+      {
+       "id": "labs-4",
+       "kind": "allergy",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "allergy",
+       "title": "allergy",
+       "name": "allergy",
+       "href": "/x/labs-4"
+      },
+      {
+       "id": "labs-5",
+       "kind": "medication",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "medication",
+       "title": "medication",
+       "name": "medication",
+       "href": "/x/labs-5"
+      },
+      {
+       "id": "labs-6",
+       "kind": "course",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "course",
+       "title": "course",
+       "name": "course",
+       "href": "/x/labs-6"
+      },
+      {
+       "id": "labs-7",
+       "kind": "doseChange",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "doseChange",
+       "title": "doseChange",
+       "name": "doseChange",
+       "href": "/x/labs-7"
+      },
+      {
+       "id": "labs-8",
+       "kind": "pause",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "pause",
+       "title": "pause",
+       "name": "pause",
+       "href": "/x/labs-8"
+      },
+      {
+       "id": "labs-9",
+       "kind": "vaccination",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "vaccination",
+       "title": "vaccination",
+       "name": "vaccination",
+       "href": "/x/labs-9"
+      },
+      {
+       "id": "labs-10",
+       "kind": "visit",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "visit",
+       "title": "visit",
+       "name": "visit",
+       "href": "/x/labs-10"
+      },
+      {
+       "id": "labs-11",
+       "kind": "procedure",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "procedure",
+       "title": "procedure",
+       "name": "procedure",
+       "href": "/x/labs-11"
+      },
+      {
+       "id": "labs-12",
+       "kind": "labDay",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "labDay",
+       "title": "labDay",
+       "name": "labDay",
+       "href": "/x/labs-12"
+      },
+      {
+       "id": "labs-13",
+       "kind": "document",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "document",
+       "title": "document",
+       "name": "document",
+       "href": "/x/labs-13"
+      },
+      {
+       "id": "labs-14",
+       "kind": "cycle",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "cycle",
+       "title": "cycle",
+       "name": "cycle",
+       "href": "/x/labs-14"
+      },
+      {
+       "id": "labs-15",
+       "kind": "seizureDay",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "seizureDay",
+       "title": "seizureDay",
+       "name": "seizureDay",
+       "href": "/x/labs-15"
+      },
+      {
+       "id": "labs-16",
+       "kind": "pregnancy",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "pregnancy",
+       "title": "pregnancy",
+       "name": "pregnancy",
+       "href": "/x/labs-16"
+      },
+      {
+       "id": "labs-17",
+       "kind": "postpartum",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "postpartum",
+       "title": "postpartum",
+       "name": "postpartum",
+       "href": "/x/labs-17"
+      },
+      {
+       "id": "labs-18",
+       "kind": "laterKind",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "laterKind",
+       "title": "laterKind",
+       "name": "laterKind",
+       "href": "/x/labs-18"
+      }
+     ]
+    },
+    {
+     "key": "documents",
+     "items": [
+      {
+       "id": "documents-0",
+       "kind": "lifeEvent",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "lifeEvent",
+       "title": "lifeEvent",
+       "name": "lifeEvent",
+       "href": "/x/documents-0"
+      },
+      {
+       "id": "documents-1",
+       "kind": "travel",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "travel",
+       "title": "travel",
+       "name": "travel",
+       "href": "/x/documents-1"
+      },
+      {
+       "id": "documents-2",
+       "kind": "episode",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "episode",
+       "title": "episode",
+       "name": "episode",
+       "href": "/x/documents-2"
+      },
+      {
+       "id": "documents-3",
+       "kind": "chronic",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "chronic",
+       "title": "chronic",
+       "name": "chronic",
+       "href": "/x/documents-3"
+      },
+      {
+       "id": "documents-4",
+       "kind": "allergy",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "allergy",
+       "title": "allergy",
+       "name": "allergy",
+       "href": "/x/documents-4"
+      },
+      {
+       "id": "documents-5",
+       "kind": "medication",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "medication",
+       "title": "medication",
+       "name": "medication",
+       "href": "/x/documents-5"
+      },
+      {
+       "id": "documents-6",
+       "kind": "course",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "course",
+       "title": "course",
+       "name": "course",
+       "href": "/x/documents-6"
+      },
+      {
+       "id": "documents-7",
+       "kind": "doseChange",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "doseChange",
+       "title": "doseChange",
+       "name": "doseChange",
+       "href": "/x/documents-7"
+      },
+      {
+       "id": "documents-8",
+       "kind": "pause",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "pause",
+       "title": "pause",
+       "name": "pause",
+       "href": "/x/documents-8"
+      },
+      {
+       "id": "documents-9",
+       "kind": "vaccination",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "vaccination",
+       "title": "vaccination",
+       "name": "vaccination",
+       "href": "/x/documents-9"
+      },
+      {
+       "id": "documents-10",
+       "kind": "visit",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "visit",
+       "title": "visit",
+       "name": "visit",
+       "href": "/x/documents-10"
+      },
+      {
+       "id": "documents-11",
+       "kind": "procedure",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "procedure",
+       "title": "procedure",
+       "name": "procedure",
+       "href": "/x/documents-11"
+      },
+      {
+       "id": "documents-12",
+       "kind": "labDay",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "labDay",
+       "title": "labDay",
+       "name": "labDay",
+       "href": "/x/documents-12"
+      },
+      {
+       "id": "documents-13",
+       "kind": "document",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "document",
+       "title": "document",
+       "name": "document",
+       "href": "/x/documents-13"
+      },
+      {
+       "id": "documents-14",
+       "kind": "cycle",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "cycle",
+       "title": "cycle",
+       "name": "cycle",
+       "href": "/x/documents-14"
+      },
+      {
+       "id": "documents-15",
+       "kind": "seizureDay",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "seizureDay",
+       "title": "seizureDay",
+       "name": "seizureDay",
+       "href": "/x/documents-15"
+      },
+      {
+       "id": "documents-16",
+       "kind": "pregnancy",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "pregnancy",
+       "title": "pregnancy",
+       "name": "pregnancy",
+       "href": "/x/documents-16"
+      },
+      {
+       "id": "documents-17",
+       "kind": "postpartum",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "postpartum",
+       "title": "postpartum",
+       "name": "postpartum",
+       "href": "/x/documents-17"
+      },
+      {
+       "id": "documents-18",
+       "kind": "laterKind",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "laterKind",
+       "title": "laterKind",
+       "name": "laterKind",
+       "href": "/x/documents-18"
+      }
+     ]
+    },
+    {
+     "key": "cycle",
+     "items": [
+      {
+       "id": "cycle-0",
+       "kind": "lifeEvent",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "lifeEvent",
+       "title": "lifeEvent",
+       "name": "lifeEvent",
+       "href": "/x/cycle-0"
+      },
+      {
+       "id": "cycle-1",
+       "kind": "travel",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "travel",
+       "title": "travel",
+       "name": "travel",
+       "href": "/x/cycle-1"
+      },
+      {
+       "id": "cycle-2",
+       "kind": "episode",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "episode",
+       "title": "episode",
+       "name": "episode",
+       "href": "/x/cycle-2"
+      },
+      {
+       "id": "cycle-3",
+       "kind": "chronic",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "chronic",
+       "title": "chronic",
+       "name": "chronic",
+       "href": "/x/cycle-3"
+      },
+      {
+       "id": "cycle-4",
+       "kind": "allergy",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "allergy",
+       "title": "allergy",
+       "name": "allergy",
+       "href": "/x/cycle-4"
+      },
+      {
+       "id": "cycle-5",
+       "kind": "medication",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "medication",
+       "title": "medication",
+       "name": "medication",
+       "href": "/x/cycle-5"
+      },
+      {
+       "id": "cycle-6",
+       "kind": "course",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "course",
+       "title": "course",
+       "name": "course",
+       "href": "/x/cycle-6"
+      },
+      {
+       "id": "cycle-7",
+       "kind": "doseChange",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "doseChange",
+       "title": "doseChange",
+       "name": "doseChange",
+       "href": "/x/cycle-7"
+      },
+      {
+       "id": "cycle-8",
+       "kind": "pause",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "pause",
+       "title": "pause",
+       "name": "pause",
+       "href": "/x/cycle-8"
+      },
+      {
+       "id": "cycle-9",
+       "kind": "vaccination",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "vaccination",
+       "title": "vaccination",
+       "name": "vaccination",
+       "href": "/x/cycle-9"
+      },
+      {
+       "id": "cycle-10",
+       "kind": "visit",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "visit",
+       "title": "visit",
+       "name": "visit",
+       "href": "/x/cycle-10"
+      },
+      {
+       "id": "cycle-11",
+       "kind": "procedure",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "procedure",
+       "title": "procedure",
+       "name": "procedure",
+       "href": "/x/cycle-11"
+      },
+      {
+       "id": "cycle-12",
+       "kind": "labDay",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "labDay",
+       "title": "labDay",
+       "name": "labDay",
+       "href": "/x/cycle-12"
+      },
+      {
+       "id": "cycle-13",
+       "kind": "document",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "document",
+       "title": "document",
+       "name": "document",
+       "href": "/x/cycle-13"
+      },
+      {
+       "id": "cycle-14",
+       "kind": "cycle",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "cycle",
+       "title": "cycle",
+       "name": "cycle",
+       "href": "/x/cycle-14"
+      },
+      {
+       "id": "cycle-15",
+       "kind": "seizureDay",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "seizureDay",
+       "title": "seizureDay",
+       "name": "seizureDay",
+       "href": "/x/cycle-15"
+      },
+      {
+       "id": "cycle-16",
+       "kind": "pregnancy",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "pregnancy",
+       "title": "pregnancy",
+       "name": "pregnancy",
+       "href": "/x/cycle-16"
+      },
+      {
+       "id": "cycle-17",
+       "kind": "postpartum",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "postpartum",
+       "title": "postpartum",
+       "name": "postpartum",
+       "href": "/x/cycle-17"
+      },
+      {
+       "id": "cycle-18",
+       "kind": "laterKind",
+       "start": "2026-11-20",
+       "date": "2026-11-20",
+       "from": "2026-11-20",
+       "end": null,
+       "to": null,
+       "label": "laterKind",
+       "title": "laterKind",
+       "name": "laterKind",
+       "href": "/x/cycle-18"
+      }
+     ]
+    }
+   ],
+   "series": [
+    {
+     "key": "BLOOD_PRESSURE_SYS",
+     "unit": "mmHg",
+     "label": "Systolic",
+     "points": [
+      {
+       "at": "2026-12-01",
+       "date": "2026-12-01",
+       "t": "2026-12-01",
+       "value": 128.5,
+       "mean": 128.5,
+       "min": 120,
+       "max": 140,
+       "count": 5
+      },
+      {
+       "date": "2026-11-01"
+      }
+     ]
+    }
+   ],
+   "symptomSeries": [
+    {
+     "key": "HEADACHE",
+     "label": "Headache",
+     "name": "Headache",
+     "points": [
+      {
+       "date": "2026-12-01",
+       "value": 2,
+       "count": 1
+      }
+     ]
+    }
+   ],
+   "availableSymptoms": [
+    {
+     "key": "HEADACHE",
+     "label": "Headache",
+     "name": "Headache",
+     "count": 4
+    }
+   ]
+  }
+ ],
+ "RhythmEventsDTO": [
+  {
+   "events": [],
+   "hasEvents": false
+  }
+ ],
+ "ComprehensiveDigest": [
+  {
+   "summaries": {
+    "WEIGHT": {
+     "count": 31,
+     "latest": 82.4,
+     "min": 81,
+     "max": 84.2,
+     "mean": 82.6,
+     "avg7": 82.5,
+     "avg30": 82.9,
+     "slope7": {
+      "slope": -0.02,
+      "direction": "down",
+      "confidence": 0.7
+     },
+     "anomalyCount": 1
+    },
+    "PULSE": {
+     "count": "many"
+    }
+   },
+   "bmi": 26.1,
+   "bmiClassification": "overweight",
+   "bpClassification": {
+    "category": "Hypertension grade 1"
+   },
+   "bpPctInTarget": 71.6,
+   "bpTargets": {
+    "sysLow": 90,
+    "sysHigh": 130,
+    "diaLow": 60,
+    "diaHigh": 85
+   },
+   "weightBpCorrelation": {
+    "r": -0.42,
+    "strength": "moderat",
+    "n": 28
+   },
+   "scatterData": [
+    {
+     "weight": 82.4,
+     "sysBP": 128
+    },
+    {
+     "weight": "x"
+    }
+   ],
+   "bpMedicationCorrelation": {
+    "r": -0.3,
+    "strength": "schwach",
+    "n": 20,
+    "medicationCount": 2
+   },
+   "bpMedicationScatterData": [
+    {
+     "continuityPct": 90,
+     "sysBP": 126
+    }
+   ],
+   "moodSummary": {
+    "count": 12,
+    "latest": 4
+   },
+   "moodBpCorrelation": {
+    "r": -0.42,
+    "strength": "later",
+    "n": 28
+   },
+   "moodBpScatterData": [
+    {
+     "mood": 4,
+     "sysBP": 121
+    }
+   ],
+   "moodWeightCorrelation": {
+    "r": -0.42,
+    "strength": "moderat",
+    "n": 28
+   },
+   "moodWeightScatterData": [
+    {
+     "mood": 3,
+     "weight": 82
+    }
+   ],
+   "moodPulseCorrelation": {
+    "r": 0.1
+   },
+   "moodPulseScatterData": [
+    {
+     "mood": 3,
+     "pulse": 61
+    }
+   ],
+   "medications": [
+    {
+     "id": "med-1",
+     "name": "Lisinopril",
+     "dose": "10 mg",
+     "category": "BLOOD_PRESSURE",
+     "compliance7": 96.4,
+     "compliance30": 91,
+     "streak": 5
+    },
+    {
+     "name": "broken"
+    }
+   ],
+   "alerts": [
+    {
+     "level": "warning",
+     "title": "High",
+     "message": "Above target"
+    },
+    {
+     "level": "later",
+     "title": "x",
+     "message": "y"
+    }
+   ],
+   "hasProvider": true,
+   "dataSpanDays": 410,
+   "totalMeasurements": 2210
+  }
+ ],
+ "Insight": [
+  {
+   "id": "insight-1",
+   "title": "Sleep",
+   "summary": "Longer nights",
+   "body": "Text",
+   "severity": "positive",
+   "recommendations": [
+    {
+     "id": "r1",
+     "label": "Keep on",
+     "actionURL": "healthlog://sleep"
+    },
+    {
+     "id": "r2",
+     "label": "Rest"
+    }
+   ],
+   "generatedAt": "2026-12-22T06:00:00.000Z",
+   "provider": "openai"
+  },
+  {
+   "id": "insight-1",
+   "title": "Sleep",
+   "summary": "Longer nights",
+   "body": "Text",
+   "severity": "info",
+   "recommendations": [
+    {
+     "id": "r1",
+     "label": "Keep on",
+     "actionURL": "healthlog://sleep"
+    },
+    {
+     "id": "r2",
+     "label": "Rest"
+    }
+   ],
+   "generatedAt": "2026-12-22T06:00:00.000Z",
+   "provider": "openai"
+  },
+  {
+   "id": "insight-1",
+   "title": "Sleep",
+   "summary": "Longer nights",
+   "body": "Text",
+   "severity": "warning",
+   "recommendations": [
+    {
+     "id": "r1",
+     "label": "Keep on",
+     "actionURL": "healthlog://sleep"
+    },
+    {
+     "id": "r2",
+     "label": "Rest"
+    }
+   ],
+   "generatedAt": "2026-12-22T06:00:00.000Z",
+   "provider": "openai"
+  },
+  {
+   "id": "insight-1",
+   "title": "Sleep",
+   "summary": "Longer nights",
+   "body": "Text",
+   "severity": "critical",
+   "recommendations": [
+    {
+     "id": "r1",
+     "label": "Keep on",
+     "actionURL": "healthlog://sleep"
+    },
+    {
+     "id": "r2",
+     "label": "Rest"
+    }
+   ],
+   "generatedAt": "2026-12-22T06:00:00.000Z",
+   "provider": "openai"
+  },
+  {
+   "id": "insight-1",
+   "title": "Sleep",
+   "summary": "Longer nights",
+   "body": "Text",
+   "severity": "attention",
+   "recommendations": [
+    {
+     "id": "r1",
+     "label": "Keep on",
+     "actionURL": "healthlog://sleep"
+    },
+    {
+     "id": "r2",
+     "label": "Rest"
+    }
+   ],
+   "generatedAt": "2026-12-22T06:00:00.000Z",
+   "provider": "openai"
+  },
+  {
+   "id": "insight-1",
+   "title": "Sleep",
+   "summary": "Longer nights",
+   "body": "Text",
+   "severity": "later",
+   "recommendations": [
+    {
+     "id": "r1",
+     "label": "Keep on",
+     "actionURL": "healthlog://sleep"
+    },
+    {
+     "id": "r2",
+     "label": "Rest"
+    }
+   ],
+   "generatedAt": "2026-12-22T06:00:00.000Z",
+   "provider": "openai"
+  },
+  {
+   "id": "insight-1",
+   "title": "Sleep",
+   "summary": "Longer nights",
+   "body": "Text",
+   "severity": "good",
+   "recommendations": [
+    {
+     "id": "r1",
+     "label": "Keep on",
+     "actionURL": "healthlog://sleep"
+    },
+    {
+     "id": "r2",
+     "label": "Rest"
+    }
+   ],
+   "generatedAt": "2026-12-22T06:00:00.000Z",
+   "provider": "openai"
+  },
+  {
+   "id": "insight-1",
+   "title": "Sleep",
+   "summary": "Longer nights",
+   "body": "Text",
+   "severity": "watch",
+   "recommendations": [
+    {
+     "id": "r1",
+     "label": "Keep on",
+     "actionURL": "healthlog://sleep"
+    },
+    {
+     "id": "r2",
+     "label": "Rest"
+    }
+   ],
+   "generatedAt": "2026-12-22T06:00:00.000Z",
+   "provider": "openai"
+  },
+  {
+   "id": "insight-1",
+   "title": "Sleep",
+   "summary": "Longer nights",
+   "body": "Text",
+   "severity": "alert",
+   "recommendations": [
+    {
+     "id": "r1",
+     "label": "Keep on",
+     "actionURL": "healthlog://sleep"
+    },
+    {
+     "id": "r2",
+     "label": "Rest"
+    }
+   ],
+   "generatedAt": "2026-12-22T06:00:00.000Z",
+   "provider": "openai"
+  },
+  {
+   "id": "insight-1",
+   "title": "Sleep",
+   "summary": "Longer nights",
+   "body": "Text",
+   "severity": "positive",
+   "generatedAt": "2026-12-22T06:00:00.000Z",
+   "provider": "openai"
+  },
+  {
+   "id": "insight-1",
+   "title": "Sleep",
+   "summary": "Longer nights",
+   "severity": "positive",
+   "recommendations": [
+    {
+     "id": "r1",
+     "label": "Keep on",
+     "actionURL": "healthlog://sleep"
+    },
+    {
+     "id": "r2",
+     "label": "Rest"
+    }
+   ],
+   "generatedAt": "2026-12-22T06:00:00.000Z",
+   "provider": "openai"
+  }
+ ],
+ "InsightRecommendation": [
+  {
+   "id": "r2",
+   "label": "Rest"
+  },
+  {
+   "id": "r"
+  }
+ ],
+ "CorrelationFinding": [
+  {
+   "id": "c1",
+   "leftMetric": "WEIGHT",
+   "rightMetric": "PULSE",
+   "coefficient": 0.4,
+   "sampleSize": 30,
+   "confidence": 0.8,
+   "summary": "s",
+   "description": "d",
+   "strength": "moderate",
+   "narrative": "n",
+   "pValue": 0.01
+  }
+ ],
+ "PersonalRecordDTO": [
+  {
+   "id": "pr-1",
+   "userId": "u",
+   "metricType": "WEIGHT",
+   "metricSlot": null,
+   "direction": "MIN",
+   "value": 80.2,
+   "unit": "kg",
+   "achievedAt": "2026-12-01T07:00:00.000Z",
+   "sourceMeasurementId": "m1",
+   "source": "WITHINGS",
+   "externalId": null,
+   "createdAt": "2026-12-01T07:00:01.000Z",
+   "benchmark": {
+    "low": 70,
+    "high": 85.5,
+    "unit": "kg",
+    "source": "WHO",
+    "sourceLabel": "WHO 2024"
+   }
+  },
+  {
+   "id": "pr-1",
+   "userId": "u",
+   "metricType": "WEIGHT",
+   "metricSlot": null,
+   "direction": "LATER",
+   "value": 80.2,
+   "unit": "kg",
+   "achievedAt": "2026-12-01T07:00:00.000Z",
+   "sourceMeasurementId": "m1",
+   "source": "WITHINGS",
+   "externalId": null,
+   "createdAt": "2026-12-01T07:00:01.000Z",
+   "benchmark": {
+    "low": 70,
+    "high": 85.5,
+    "unit": "kg",
+    "source": "WHO",
+    "sourceLabel": "WHO 2024"
+   }
+  },
+  {
+   "id": "pr-1",
+   "userId": "u",
+   "metricType": "WEIGHT",
+   "metricSlot": null,
+   "direction": "MIN",
+   "value": 80.2,
+   "unit": "kg",
+   "achievedAt": "2026-12-01T07:00:00.000Z",
+   "sourceMeasurementId": "m1",
+   "source": "WITHINGS",
+   "externalId": null,
+   "createdAt": "2026-12-01T07:00:01.000Z",
+   "benchmark": {
+    "low": 90,
+    "high": 85,
+    "unit": "kg",
+    "source": "x",
+    "sourceLabel": "y"
+   }
+  },
+  {
+   "id": "pr-1",
+   "userId": "u",
+   "metricType": "WEIGHT",
+   "metricSlot": null,
+   "direction": "MIN",
+   "value": 80.2,
+   "unit": "kg",
+   "achievedAt": "2026-12-01T07:00:00.000Z",
+   "sourceMeasurementId": "m1",
+   "source": "WITHINGS",
+   "externalId": null,
+   "createdAt": "2026-12-01T07:00:01.000Z",
+   "benchmark": {
+    "low": "x"
+   }
+  },
+  {
+   "id": "pr-1",
+   "userId": "u",
+   "metricSlot": null,
+   "direction": "MIN",
+   "value": 80.2,
+   "unit": "kg",
+   "achievedAt": "2026-12-01T07:00:00.000Z",
+   "sourceMeasurementId": "m1",
+   "source": "WITHINGS",
+   "externalId": null,
+   "createdAt": "2026-12-01T07:00:01.000Z",
+   "benchmark": {
+    "low": 70,
+    "high": 85.5,
+    "unit": "kg",
+    "source": "WHO",
+    "sourceLabel": "WHO 2024"
+   }
+  }
+ ],
+ "TimelineLabRead": [
+  {
+   "availableLabs": [
+    {
+     "key": "marker:ldl",
+     "biomarkerId": "ldl",
+     "name": "LDL",
+     "panel": "Lipids",
+     "unit": "mg/dL"
+    },
+    {
+     "key": "x"
+    }
+   ],
+   "labSeries": [
+    {
+     "key": "marker:ldl",
+     "biomarkerId": "ldl",
+     "name": "LDL",
+     "panel": "Lipids",
+     "unit": "mg/dL",
+     "band": {
+      "low": null,
+      "high": 115
+     },
+     "points": [
+      {
+       "id": "l1",
+       "date": "2026-11-03",
+       "value": 124.5,
+       "sourceValue": 3.2,
+       "rangeStatus": "above",
+       "referenceLow": 0,
+       "referenceHigh": 115,
+       "report": {
+        "id": "d1",
+        "title": "Lab"
+       }
+      },
+      {
+       "id": "l2",
+       "date": "2026-05-03",
+       "value": 101,
+       "rangeStatus": "later"
+      },
+      {
+       "id": "l3"
+      }
+     ],
+     "excluded": 1
+    }
+   ]
+  }
+ ],
+ "CoachReasoningState": [
+  {
+   "level": "high",
+   "preference": "high",
+   "maxLevel": "high",
+   "available": true,
+   "offIsReal": false,
+   "source": "account"
+  },
+  {
+   "level": "later",
+   "preference": "high",
+   "maxLevel": "high",
+   "available": true,
+   "offIsReal": false
+  }
+ ],
+ "AIStandingConsent": [
+  {
+   "status": "given",
+   "since": "2026-11-02T08:00:00.123Z",
+   "recipients": [
+    {
+     "via": "server",
+     "name": "OpenAI"
+    },
+    {
+     "via": "later",
+     "name": "X"
+    },
+    {
+     "name": "no way"
+    }
+   ]
+  },
+  {
+   "status": "needed"
+  },
+  {
+   "status": "later",
+   "since": "nonsense"
+  },
+  {
+   "since": "2026-11-02T08:00:00Z"
+  }
+ ],
+ "DashboardWidgetConfig": [
+  {
+   "id": "weight",
+   "visible": true,
+   "order": 2,
+   "tileVisible": false,
+   "pinned": true
+  },
+  {
+   "id": "weight",
+   "visible": true,
+   "order": 2,
+   "pinned": "x"
+  },
+  {
+   "id": "weight"
+  }
+ ],
+ "DailyAsk": [
+  {
+   "kind": "WEIGHT",
+   "tier": "habit",
+   "itemKey": "ask:weight",
+   "title": "Weigh yourself?",
+   "body": "",
+   "subject": "WEIGHT",
+   "actions": [
+    {
+     "kind": "open",
+     "labelKey": "open",
+     "href": "/measurements/new?type=WEIGHT"
+    },
+    {
+     "href": "x"
+    }
+   ],
+   "learnMore": {
+    "labelKey": "why",
+    "href": "/learn"
+   }
+  },
+  {
+   "itemKey": "a",
+   "title": "t"
+  },
+  {
+   "title": "t"
+  }
+ ],
+ "HealthScore": [
+  {
+   "score": 78,
+   "band": "GREEN",
+   "delta": -2,
+   "confidence": {
+    "score": 80,
+    "band": "high"
+   },
+   "composition": [
+    "SLEEP",
+    "LATER"
+   ],
+   "configured": true,
+   "deltaReason": "composition_changed",
+   "scoreVersion": 3,
+   "bandSetter": "SLEEP",
+   "restMode": {
+    "active": true,
+    "since": "2026-12-20T00:00:00.000Z",
+    "episodeCount": 2
+   },
+   "scoreBasis": {
+    "domains": 4,
+    "recommended": 3,
+    "tier": "later",
+    "physiological": true
+   },
+   "compositionNotice": {
+    "itemKey": "n",
+    "left": [
+     "SLEEP"
+    ],
+    "joined": [],
+    "dismissed": false
+   },
+   "tension": {
+    "band": "yellow",
+    "positive": [
+     "ACTIVITY"
+    ],
+    "negative": [
+     "SLEEP"
+    ]
+   },
+   "bandSetterBand": "yellow",
+   "bandSetterLine": "  ",
+   "pillars": [
+    {
+     "id": "sleep",
+     "label": "Sleep",
+     "value": 71.5,
+     "reason": null,
+     "reasonCode": null,
+     "weight": 0.2,
+     "band": "yellow"
+    },
+    {
+     "label": "x"
+    }
+   ],
+   "numberBand": "green",
+   "shortLabel": "Good"
+  },
+  {
+   "score": 78
+  },
+  {
+   "band": "green"
+  }
+ ],
+ "ScoreDetail": [
+  {
+   "metric": "SLEEP_SCORE",
+   "day": "2026-12-20",
+   "today": "2026-12-23",
+   "score": 81.4,
+   "band": "green",
+   "coverage": {
+    "present": 4,
+    "required": 3
+   },
+   "comparison": {
+    "mean30": 76.2
+   },
+   "withheld": [
+    "REM"
+   ],
+   "components": [
+    {
+     "key": "duration",
+     "value": 84,
+     "weight": 0.4,
+     "observed": {
+      "value": 431,
+      "unit": "min",
+      "asOf": "2026-12-20",
+      "label": "7 h 11 min"
+     },
+     "usual": {
+      "value": 445
+     },
+     "valuesRoute": "/insights/sleep"
+    },
+    {
+     "key": "timing",
+     "value": null
+    },
+    {
+     "value": 3
+    }
+   ],
+   "days": [
+    {
+     "day": "2026-12-19",
+     "value": 77
+    },
+    {
+     "day": "2026-12-20",
+     "value": 81.4
+    },
+    {
+     "day": "x"
+    }
+   ],
+   "method": {
+    "origin": "healthlog",
+    "inputs": [
+     {
+      "key": "duration",
+      "weight": 0.4,
+      "window": {
+       "unit": "day",
+       "count": 30,
+       "against": 90
+      }
+     },
+     {
+      "weight": 1
+     }
+    ],
+    "criteria": [
+     {
+      "band": "green",
+      "range": {
+       "min": 70,
+       "max": 100
+      }
+     },
+     {
+      "band": "red",
+      "range": {
+       "min": 0
+      }
+     }
+    ],
+    "minimum": {
+     "count": 2,
+     "of": 4
+    },
+    "standard": {
+     "name": "AASM",
+     "url": "https://aasm.org"
+    }
+   }
+  },
+  {
+   "day": "2026-12-20"
+  }
+ ],
+ "ScoreDetailEnvelope": [
+  {
+   "detail": {
+    "metric": "SLEEP_SCORE",
+    "day": "2026-12-20",
+    "today": "2026-12-23",
+    "score": 81.4,
+    "band": "green",
+    "coverage": {
+     "present": 4,
+     "required": 3
+    },
+    "comparison": {
+     "mean30": 76.2
+    },
+    "withheld": [
+     "REM"
+    ],
+    "components": [
+     {
+      "key": "duration",
+      "value": 84,
+      "weight": 0.4,
+      "observed": {
+       "value": 431,
+       "unit": "min",
+       "asOf": "2026-12-20",
+       "label": "7 h 11 min"
+      },
+      "usual": {
+       "value": 445
+      },
+      "valuesRoute": "/insights/sleep"
+     },
+     {
+      "key": "timing",
+      "value": null
+     },
+     {
+      "value": 3
+     }
+    ],
+    "days": [
+     {
+      "day": "2026-12-19",
+      "value": 77
+     },
+     {
+      "day": "2026-12-20",
+      "value": 81.4
+     },
+     {
+      "day": "x"
+     }
+    ],
+    "method": {
+     "origin": "healthlog",
+     "inputs": [
+      {
+       "key": "duration",
+       "weight": 0.4,
+       "window": {
+        "unit": "day",
+        "count": 30,
+        "against": 90
+       }
+      },
+      {
+       "weight": 1
+      }
+     ],
+     "criteria": [
+      {
+       "band": "green",
+       "range": {
+        "min": 70,
+        "max": 100
+       }
+      },
+      {
+       "band": "red",
+       "range": {
+        "min": 0
+       }
+      }
+     ],
+     "minimum": {
+      "count": 2,
+      "of": 4
+     },
+     "standard": {
+      "name": "AASM",
+      "url": "https://aasm.org"
+     }
+    }
+   }
+  },
+  {
+   "detail": null
+  }
+ ],
+ "DerivedBatchResponse": [],
+ "RecoveryInsightsDTO": [
+  {
+   "items": [
+    {
+     "id": "recoveryScore",
+     "latest": 71,
+     "average30": 66.5
+    }
+   ],
+   "hrvMeasuresWithReadings": [
+    "hrvRMSSD",
+    "later"
+   ],
+   "serverHRVMeasure": "hrvRMSSD",
+   "serverReportsHRVMeasure": true
+  },
+  {
+   "items": [],
+   "emptyReason": "general",
+   "hrvShowsRMSSD": true
+  },
+  {}
+ ]
+}

@@ -1,0 +1,163 @@
+{
+  "exchanges" : [
+    {
+      "body" : {
+        "locale" : "de",
+        "message" : "How did I sleep?",
+        "prefill" : "How did I sleep?",
+        "scope" : {
+          "sources" : [
+            "sleep",
+            "hrv"
+          ],
+          "window" : "last30days"
+        }
+      },
+      "headers" : {
+        "Accept" : "text/event-stream",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/insights/chat",
+      "query" : [
+
+      ],
+      "response" : "data: {\"type\":\"activity\",\"activity\":{\"id\":\"a1\",\"phase\":\"reading\",\"status\":\"running\",\"label\":\"sleep\"}}\n\ndata: {\"type\":\"token\",\"token\":\"Seven \"}\n\ndata: {\"type\":\"later\",\"token\":\"x\"}\n\ndata: {\"type\":\"token\",\"token\":\"hours.\"}\n\ndata: {\"type\":\"provenance\",\"metricSource\":{\"windows\":[\"last30days\"],\"metrics\":[\"sleep\"],\"counts\":{\"sleep\":28},\"keyValues\":[{\"label\":\"Average\",\"value\":\"7 h\"}]}}\n\ndata: {\"type\":\"suggestion\",\"suggestion\":{\"cadenceId\":\"weight-weekly\",\"measurementType\":\"WEIGHT\",\"label\":\"Weekly\"}}\n\ndata: {\"type\":\"done\",\"conversationId\":\"conversation-1\",\"messageId\":\"message-2\",\"usage\":{\"totalTokens\":812,\"model\":\"m\"}}\n\n",
+      "status" : 200
+    },
+    {
+      "body" : {
+        "conversationId" : "conversation-1",
+        "locale" : "de",
+        "message" : "Yes",
+        "planDecision" : {
+          "accept" : true,
+          "messageId" : "message-1",
+          "planId" : "plan-1"
+        }
+      },
+      "headers" : {
+        "Accept" : "text/event-stream",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/insights/chat",
+      "query" : [
+
+      ],
+      "response" : "data: {\"type\":\"activity\",\"activity\":{\"id\":\"a1\",\"phase\":\"reading\",\"status\":\"running\",\"label\":\"sleep\"}}\n\ndata: {\"type\":\"token\",\"token\":\"Seven \"}\n\ndata: {\"type\":\"later\",\"token\":\"x\"}\n\ndata: {\"type\":\"token\",\"token\":\"hours.\"}\n\ndata: {\"type\":\"provenance\",\"metricSource\":{\"windows\":[\"last30days\"],\"metrics\":[\"sleep\"],\"counts\":{\"sleep\":28},\"keyValues\":[{\"label\":\"Average\",\"value\":\"7 h\"}]}}\n\ndata: {\"type\":\"suggestion\",\"suggestion\":{\"cadenceId\":\"weight-weekly\",\"measurementType\":\"WEIGHT\",\"label\":\"Weekly\"}}\n\ndata: {\"type\":\"done\",\"conversationId\":\"conversation-1\",\"messageId\":\"message-2\",\"usage\":{\"totalTokens\":812,\"model\":\"m\"}}\n\n",
+      "status" : 200
+    },
+    {
+      "body" : {
+        "conversationId" : "conversation-1",
+        "locale" : "en",
+        "memoryDecision" : {
+          "accept" : false,
+          "messageId" : "message-1",
+          "proposalId" : "proposal-1"
+        },
+        "message" : "No"
+      },
+      "headers" : {
+        "Accept" : "text/event-stream",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/insights/chat",
+      "query" : [
+
+      ],
+      "response" : "data: {\"type\":\"activity\",\"activity\":{\"id\":\"a1\",\"phase\":\"reading\",\"status\":\"running\",\"label\":\"sleep\"}}\n\ndata: {\"type\":\"token\",\"token\":\"Seven \"}\n\ndata: {\"type\":\"later\",\"token\":\"x\"}\n\ndata: {\"type\":\"token\",\"token\":\"hours.\"}\n\ndata: {\"type\":\"provenance\",\"metricSource\":{\"windows\":[\"last30days\"],\"metrics\":[\"sleep\"],\"counts\":{\"sleep\":28},\"keyValues\":[{\"label\":\"Average\",\"value\":\"7 h\"}]}}\n\ndata: {\"type\":\"suggestion\",\"suggestion\":{\"cadenceId\":\"weight-weekly\",\"measurementType\":\"WEIGHT\",\"label\":\"Weekly\"}}\n\ndata: {\"type\":\"done\",\"conversationId\":\"conversation-1\",\"messageId\":\"message-2\",\"usage\":{\"totalTokens\":812,\"model\":\"m\"}}\n\n",
+      "status" : 200
+    }
+  ],
+  "flow" : "coach.turn",
+  "moment" : "2026-12-24T02:22:52Z",
+  "said" : [
+
+  ],
+  "told" : [
+    {
+      "name" : "first",
+      "told" : {
+        "conversationId" : "conversation-1",
+        "memoryNote" : "nil",
+        "messageId" : "message-2",
+        "planProposal" : "nil",
+        "provenance.counts[sleep]" : "28",
+        "provenance.keyValues[0].label" : "Average",
+        "provenance.keyValues[0].unit" : "nil",
+        "provenance.keyValues[0].value" : "7 h",
+        "provenance.keyValues[0].window" : "nil",
+        "provenance.metrics[0]" : "sleep",
+        "provenance.windows[0]" : "last30days",
+        "suggestion.cadenceId" : "weight-weekly",
+        "suggestion.label" : "Weekly",
+        "suggestion.measurementType" : "WEIGHT",
+        "text" : "Seven hours.",
+        "usage.model" : "m",
+        "usage.totalTokens" : "812"
+      }
+    },
+    {
+      "name" : "second",
+      "told" : {
+        "conversationId" : "conversation-1",
+        "memoryNote" : "nil",
+        "messageId" : "message-2",
+        "planProposal" : "nil",
+        "provenance.counts[sleep]" : "28",
+        "provenance.keyValues[0].label" : "Average",
+        "provenance.keyValues[0].unit" : "nil",
+        "provenance.keyValues[0].value" : "7 h",
+        "provenance.keyValues[0].window" : "nil",
+        "provenance.metrics[0]" : "sleep",
+        "provenance.windows[0]" : "last30days",
+        "suggestion.cadenceId" : "weight-weekly",
+        "suggestion.label" : "Weekly",
+        "suggestion.measurementType" : "WEIGHT",
+        "text" : "Seven hours.",
+        "usage.model" : "m",
+        "usage.totalTokens" : "812"
+      }
+    },
+    {
+      "name" : "third",
+      "told" : {
+        "conversationId" : "conversation-1",
+        "memoryNote" : "nil",
+        "messageId" : "message-2",
+        "planProposal" : "nil",
+        "provenance.counts[sleep]" : "28",
+        "provenance.keyValues[0].label" : "Average",
+        "provenance.keyValues[0].unit" : "nil",
+        "provenance.keyValues[0].value" : "7 h",
+        "provenance.keyValues[0].window" : "nil",
+        "provenance.metrics[0]" : "sleep",
+        "provenance.windows[0]" : "last30days",
+        "suggestion.cadenceId" : "weight-weekly",
+        "suggestion.label" : "Weekly",
+        "suggestion.measurementType" : "WEIGHT",
+        "text" : "Seven hours.",
+        "usage.model" : "m",
+        "usage.totalTokens" : "812"
+      }
+    }
+  ]
+}

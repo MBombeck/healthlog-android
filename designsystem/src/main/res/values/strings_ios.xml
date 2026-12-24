@@ -2060,6 +2060,11 @@
     <string name="coach_cadencesuggestion_generic">A check-up reminder</string>
     <string name="coach_cadencesuggestion_title">Coach suggestion</string>
     <string name="coach_composer_listening">Listening …</string>
+    <string name="coach_crisis_call">Call %1$s</string>
+    <string name="coach_crisis_emergency_body">What you describe can be a medical emergency. Please call %1$s now, or ask someone near you to call. The Coach does not answer this question.</string>
+    <string name="coach_crisis_emergency_title">This may be an emergency</string>
+    <string name="coach_crisis_suicidality_body">It sounds like things are very hard for you right now. Talking to someone can help, at any hour. If you are in immediate danger, call %1$s now.</string>
+    <string name="coach_crisis_suicidality_title">You don\'t have to go through this alone</string>
     <string name="coach_dictation_hint_micbusy">The microphone is in use right now. Try again in a moment.</string>
     <string name="coach_dictation_hint_startfailed">Dictation couldn\'t start. Try again in a moment, or type your question.</string>
     <string name="coach_dictation_hint_unavailable">Dictation isn\'t available on this device right now because offline speech recognition is missing.</string>
@@ -6247,6 +6252,7 @@
     <string name="settings_cycle_purge_title">Delete all cycle data</string>
     <string name="settings_dashboard_asks_alwaysshown">Overdue doses and questions about the server always show.</string>
     <string name="settings_dashboard_asks_kind_featureoffer">Features</string>
+    <string name="settings_dashboard_asks_kind_sleeprating">Sleep rating</string>
     <string name="settings_dashboard_asks_kind_visits">Visits</string>
     <string name="settings_dashboard_asks_subtitle">Choose which item types can appear in “To do today”.</string>
     <string name="settings_dashboard_colorscheme">Light or dark</string>
@@ -6626,6 +6632,10 @@
     <string name="settings_unitsystem_imperial">Imperial</string>
     <string name="settings_unitsystem_metric">Metric</string>
     <string name="settings_unitsystem_title">Unit system</string>
+    <string name="settings_week_start_auto">Automatic</string>
+    <string name="settings_week_start_monday">Monday</string>
+    <string name="settings_week_start_saturday">Saturday</string>
+    <string name="settings_week_start_sunday">Sunday</string>
     <string name="setup_areas_activity">Activity and workouts</string>
     <string name="setup_areas_bloodpressure">Blood pressure</string>
     <string name="setup_areas_body">Pick as many as you like; they decide which modules are on.</string>
@@ -6802,6 +6812,13 @@
     <string name="sleep_overlay_kind_spo2">SpO₂</string>
     <string name="sleep_overlay_nightvalues">For the night</string>
     <string name="t_sleep_overlay_range_5c5f">%1$s to %2$s</string>
+    <string name="sleep_rating_error_futurenight">This night is still ahead and can\'t be rated yet.</string>
+    <string name="sleep_rating_error_savefailed">The rating couldn\'t be saved. Try again in a moment.</string>
+    <string name="sleep_rating_level1">Very poor</string>
+    <string name="sleep_rating_level2">Poor</string>
+    <string name="sleep_rating_level3">Fair</string>
+    <string name="sleep_rating_level4">Good</string>
+    <string name="sleep_rating_level5">Very good</string>
     <string name="sleep_rhythm_error">Rhythm data could not be loaded.</string>
     <string name="sleep_rhythm_section">Rhythm</string>
     <string name="t_sleep_score_gap_fewnights_6268">Needs %1$s nights, %2$s so far</string>

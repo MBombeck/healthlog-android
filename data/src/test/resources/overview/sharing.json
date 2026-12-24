@@ -1,0 +1,470 @@
+{
+  "exchanges" : [
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/share-links",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "shareLinks" : [
+            {
+              "accessCount" : 0,
+              "active" : true,
+              "allowFhirApi" : false,
+              "createdAt" : "2023-11-14T22:13:20Z",
+              "documentOnly" : false,
+              "expiresAt" : "2023-12-14T22:13:20Z",
+              "id" : "sl_test",
+              "label" : "Dr. Test",
+              "lastAccessAt" : null,
+              "needsReselection" : false,
+              "passphrase" : "AAAA-BBBB-CCCC-DDDD",
+              "protected" : true,
+              "qrUrl" : "https://test.healthlog.local/c/hls_test#k=AAAA-BBBB-CCCC-DDDD",
+              "rangeEnd" : null,
+              "rangeStart" : "2023-08-16T22:13:20Z",
+              "resourceTypes" : [
+
+              ],
+              "revokedAt" : null,
+              "shareUrl" : "https://test.healthlog.local/c/hls_test",
+              "token" : "hls_test"
+            }
+          ]
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "expiresAt" : "2027-01-22T00:00:00.000Z",
+        "label" : "Practice",
+        "rangeEnd" : null,
+        "rangeStart" : "2026-09-24",
+        "selection" : {
+          "leaves" : [
+            "WEIGHT",
+            "MEDICATIONS"
+          ],
+          "v" : 2
+        }
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1",
+        "X-Step-Up" : "proof-1"
+      },
+      "method" : "POST",
+      "path" : "/api/share-links",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "accessCount" : 0,
+          "active" : true,
+          "allowFhirApi" : false,
+          "createdAt" : "2023-11-14T22:13:20Z",
+          "documentOnly" : false,
+          "expiresAt" : "2023-12-14T22:13:20Z",
+          "id" : "link-2",
+          "label" : "Dr. Test",
+          "lastAccessAt" : null,
+          "needsReselection" : false,
+          "passphrase" : "words",
+          "protected" : true,
+          "qrUrl" : "https://healthlog.example/c/token-2#k=words",
+          "rangeEnd" : null,
+          "rangeStart" : "2023-08-16T22:13:20Z",
+          "resourceTypes" : [
+
+          ],
+          "revokedAt" : null,
+          "shareUrl" : "https://healthlog.example/c/token-2",
+          "token" : "token-2"
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "DELETE",
+      "path" : "/api/share-links/link-1",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "ok" : true
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/auth/me/report-selection",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "profile" : {
+            "format" : "pdf",
+            "includeCharts" : true,
+            "leaves" : [
+              "PATIENT_IDENTITY",
+              "WEIGHT",
+              "LAB_RESULTS"
+            ],
+            "rangeDays" : 90,
+            "v" : 2
+          }
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "format" : "fhir",
+        "includeCharts" : false,
+        "leaves" : [
+          "WEIGHT",
+          "MEDICATIONS"
+        ],
+        "rangeDays" : 180,
+        "v" : 2
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "PUT",
+      "path" : "/api/auth/me/report-selection",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "profile" : {
+            "format" : "pdf",
+            "includeCharts" : true,
+            "leaves" : [
+              "PATIENT_IDENTITY",
+              "WEIGHT",
+              "LAB_RESULTS"
+            ],
+            "rangeDays" : 90,
+            "v" : 2
+          }
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/meta/capabilities",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "apiContractVersion" : "1.34.2",
+          "derivedMetricIds" : [
+            "HEALTH_SCORE",
+            "SAME_TIME_BASELINE"
+          ],
+          "fhir" : {
+            "atcSystem" : "http://www.whocc.no/atc",
+            "germanAtcDefaultLocales" : [
+              "de"
+            ],
+            "operations" : [
+              "Patient/$everything"
+            ],
+            "resourceTypes" : [
+              "Patient",
+              "Observation"
+            ],
+            "restBaseUrl" : "/api/fhir",
+            "scopeMintable" : false,
+            "searchParams" : [
+              "_count",
+              "_offset"
+            ],
+            "snomedRoute" : "http://snomed.info/sct"
+          },
+          "ingest" : {
+            "computedScores" : [
+              "RECOVERY_SCORE"
+            ],
+            "eventTypes" : [
+              "IRREGULAR_RHYTHM"
+            ],
+            "quantityTypes" : [
+              {
+                "hk" : "HKQuantityTypeIdentifierBodyMass",
+                "type" : "WEIGHT",
+                "unit" : "kg"
+              }
+            ],
+            "writeAllowlist" : [
+              "APPLE_HEALTH",
+              "MANUAL"
+            ]
+          },
+          "layoutTileIds" : [
+            "trends"
+          ],
+          "metricStatusIds" : [
+            "bp"
+          ],
+          "share" : {
+            "groups" : [
+              "identity",
+              "vitals",
+              "sensitive"
+            ],
+            "leaves" : [
+              "PATIENT_IDENTITY",
+              "WEIGHT",
+              "MOOD",
+              "CYCLE"
+            ],
+            "maxDays" : 90,
+            "reportDownload" : [
+              "fhir",
+              "pdf"
+            ],
+            "selectionVersion" : 2,
+            "supported" : true
+          },
+          "vitalsBaselineTypes" : [
+            "HEART_RATE"
+          ]
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "format" : "pdf",
+        "locale" : "de",
+        "practiceName" : "Practice",
+        "range" : {
+          "days" : 90
+        },
+        "selection" : {
+          "leaves" : [
+            "WEIGHT"
+          ],
+          "v" : 2
+        }
+      },
+      "headers" : {
+        "Accept" : "application/pdf",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/export/health-record",
+      "query" : [
+
+      ],
+      "response" : "%PDF-1.7 a report",
+      "status" : 200
+    }
+  ],
+  "flow" : "sharing",
+  "moment" : "2026-12-24T02:22:52Z",
+  "said" : [
+
+  ],
+  "told" : [
+    {
+      "name" : "links",
+      "told" : {
+        "[0].accessCount" : "0",
+        "[0].active" : "true",
+        "[0].allowFhirApi" : "false",
+        "[0].createdAt" : "2023-11-14T22:13:20Z",
+        "[0].documentOnly" : "false",
+        "[0].expiresAt" : "2023-12-14T22:13:20Z",
+        "[0].id" : "sl_test",
+        "[0].label" : "Dr. Test",
+        "[0].lastAccessAt" : "nil",
+        "[0].needsReselection" : "false",
+        "[0].passphrase" : "AAAA-BBBB-CCCC-DDDD",
+        "[0].protected" : "true",
+        "[0].qrUrl" : "https://test.healthlog.local/c/hls_test#k=AAAA-BBBB-CCCC-DDDD",
+        "[0].rangeEnd" : "nil",
+        "[0].rangeStart" : "2023-08-16T22:13:20Z",
+        "[0].resourceTypes" : "[]",
+        "[0].revokedAt" : "nil",
+        "[0].shareUrl" : "https://test.healthlog.local/c/hls_test",
+        "[0].token" : "hls_test"
+      }
+    },
+    {
+      "name" : "created",
+      "told" : {
+        "accessCount" : "0",
+        "active" : "true",
+        "allowFhirApi" : "false",
+        "createdAt" : "2023-11-14T22:13:20Z",
+        "documentOnly" : "false",
+        "expiresAt" : "2023-12-14T22:13:20Z",
+        "id" : "link-2",
+        "label" : "Dr. Test",
+        "lastAccessAt" : "nil",
+        "needsReselection" : "false",
+        "passphrase" : "words",
+        "protected" : "true",
+        "qrUrl" : "https://healthlog.example/c/token-2#k=words",
+        "rangeEnd" : "nil",
+        "rangeStart" : "2023-08-16T22:13:20Z",
+        "resourceTypes" : "[]",
+        "revokedAt" : "nil",
+        "shareUrl" : "https://healthlog.example/c/token-2",
+        "token" : "token-2"
+      }
+    },
+    {
+      "name" : "revoked",
+      "told" : {
+        "" : "done"
+      }
+    },
+    {
+      "name" : "profile",
+      "told" : {
+        "format" : "pdf",
+        "includeCharts" : "true",
+        "leaves[0]" : "PATIENT_IDENTITY",
+        "leaves[1]" : "WEIGHT",
+        "leaves[2]" : "LAB_RESULTS",
+        "rangeDays" : "90",
+        "v" : "2"
+      }
+    },
+    {
+      "name" : "replaced",
+      "told" : {
+        "format" : "pdf",
+        "includeCharts" : "true",
+        "leaves[0]" : "PATIENT_IDENTITY",
+        "leaves[1]" : "WEIGHT",
+        "leaves[2]" : "LAB_RESULTS",
+        "rangeDays" : "90",
+        "v" : "2"
+      }
+    },
+    {
+      "name" : "capabilities",
+      "told" : {
+        "apiContractVersion" : "1.34.2",
+        "derivedMetricIds[0]" : "HEALTH_SCORE",
+        "derivedMetricIds[1]" : "SAME_TIME_BASELINE",
+        "fhir.atcSystem" : "http://www.whocc.no/atc",
+        "fhir.germanAtcDefaultLocales[0]" : "de",
+        "fhir.operations[0]" : "Patient/$everything",
+        "fhir.resourceTypes[0]" : "Patient",
+        "fhir.resourceTypes[1]" : "Observation",
+        "fhir.restBaseUrl" : "/api/fhir",
+        "fhir.scopeMintable" : "false",
+        "fhir.searchParams[0]" : "_count",
+        "fhir.searchParams[1]" : "_offset",
+        "fhir.snomedRoute" : "http://snomed.info/sct",
+        "ingest.computedScores[0]" : "RECOVERY_SCORE",
+        "ingest.eventTypes[0]" : "IRREGULAR_RHYTHM",
+        "ingest.quantityTypes[0].hk" : "HKQuantityTypeIdentifierBodyMass",
+        "ingest.quantityTypes[0].type" : "WEIGHT",
+        "ingest.quantityTypes[0].unit" : "kg",
+        "ingest.writeAllowlist[0]" : "APPLE_HEALTH",
+        "ingest.writeAllowlist[1]" : "MANUAL",
+        "layoutTileIds[0]" : "trends",
+        "metricStatusIds[0]" : "bp",
+        "share.groupDescriptors[0].declaredSensitive" : "nil",
+        "share.groupDescriptors[0].id" : "identity",
+        "share.groupDescriptors[0].leaves" : "[]",
+        "share.groupDescriptors[1].declaredSensitive" : "nil",
+        "share.groupDescriptors[1].id" : "vitals",
+        "share.groupDescriptors[1].leaves" : "[]",
+        "share.groupDescriptors[2].declaredSensitive" : "nil",
+        "share.groupDescriptors[2].id" : "sensitive",
+        "share.groupDescriptors[2].leaves" : "[]",
+        "share.groups[0]" : "identity",
+        "share.groups[1]" : "vitals",
+        "share.groups[2]" : "sensitive",
+        "share.leaves[0]" : "PATIENT_IDENTITY",
+        "share.leaves[1]" : "WEIGHT",
+        "share.leaves[2]" : "MOOD",
+        "share.leaves[3]" : "CYCLE",
+        "share.maxDays" : "90",
+        "share.reportDownload[0]" : "fhir",
+        "share.reportDownload[1]" : "pdf",
+        "share.selectionVersion" : "2",
+        "share.supported" : "true",
+        "vitalsBaselineTypes[0]" : "HEART_RATE"
+      }
+    },
+    {
+      "name" : "report",
+      "told" : {
+        "" : "17"
+      }
+    }
+  ]
+}

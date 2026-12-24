@@ -62,6 +62,7 @@ These compile, run and are wrong. Go through the list for every file.
 | `Int(text)` | `toInt()` also reads other digits and stops at 32 bits | `text.swiftInt()` |
 | `date(byAdding: .day)` | `plus(24 hours)` is wrong twice a year | `ZonedDateTime.plusDays` |
 | `addingTimeInterval(86400)` | | `Instant.plusSeconds`, it really means seconds |
+| `max(by:)`, `min(by:)` | with several equal ones both keep the first, as `maxByOrNull` and `minByOrNull` do; a `reduce` with `>=` keeps the last | `maxByOrNull { }` |
 | first day of the week | Monday or Sunday by language | `WeekFields.of(locale)` |
 | `String(format: "%.1f", x)` | `"%.1f".format(x)` writes a comma in German | `String.format(Locale.ROOT, …)` |
 | `text.count`, `prefix(n)` | UTF-16 units, an emoji counts double | `BreakIterator.getCharacterInstance()` where a limit counts |

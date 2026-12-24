@@ -2060,6 +2060,11 @@
     <string name="coach_cadencesuggestion_generic">Een controleherinnering</string>
     <string name="coach_cadencesuggestion_title">Suggestie van de coach</string>
     <string name="coach_composer_listening">Luisteren…</string>
+    <string name="coach_crisis_call">%1$s bellen</string>
+    <string name="coach_crisis_emergency_body">Wat je beschrijft, kan een medisch noodgeval zijn. Bel nu %1$s, of vraag iemand bij je om te bellen. De Coach beantwoordt deze vraag niet.</string>
+    <string name="coach_crisis_emergency_title">Dit kan een noodgeval zijn</string>
+    <string name="coach_crisis_suicidality_body">Het klinkt alsof het nu heel zwaar voor je is. Met iemand praten kan helpen, op elk uur van de dag. Ben je in direct gevaar? Bel dan nu %1$s.</string>
+    <string name="coach_crisis_suicidality_title">Je hoeft dit niet alleen te dragen</string>
     <string name="coach_dictation_hint_micbusy">De microfoon is nu in gebruik. Probeer het zo nog eens.</string>
     <string name="coach_dictation_hint_startfailed">Dicteren kon niet starten. Probeer het zo nog eens of typ je vraag.</string>
     <string name="coach_dictation_hint_unavailable">Dicteren lukt op dit apparaat nu niet, omdat spraakherkenning zonder internet ontbreekt.</string>
@@ -6247,6 +6252,7 @@
     <string name="settings_cycle_purge_title">Alle cyclusgegevens verwijderen</string>
     <string name="settings_dashboard_asks_alwaysshown">Te late doses en vragen over de server verschijnen altijd.</string>
     <string name="settings_dashboard_asks_kind_featureoffer">Functies</string>
+    <string name="settings_dashboard_asks_kind_sleeprating">Slaapbeoordeling</string>
     <string name="settings_dashboard_asks_kind_visits">Bezoeken</string>
     <string name="settings_dashboard_asks_subtitle">Kies welke soorten items in “Vandaag te doen” kunnen verschijnen.</string>
     <string name="settings_dashboard_colorscheme">Licht of donker</string>
@@ -6626,6 +6632,10 @@
     <string name="settings_unitsystem_imperial">Imperiaal</string>
     <string name="settings_unitsystem_metric">Metrisch</string>
     <string name="settings_unitsystem_title">Eenhedenstelsel</string>
+    <string name="settings_week_start_auto">Automatisch</string>
+    <string name="settings_week_start_monday">Maandag</string>
+    <string name="settings_week_start_saturday">Zaterdag</string>
+    <string name="settings_week_start_sunday">Zondag</string>
     <string name="setup_areas_activity">Activiteit en trainingen</string>
     <string name="setup_areas_bloodpressure">Bloeddruk</string>
     <string name="setup_areas_body">Kies er zoveel als je wilt; ze bepalen welke modules aan staan.</string>
@@ -6802,6 +6812,13 @@
     <string name="sleep_overlay_kind_spo2">SpO₂</string>
     <string name="sleep_overlay_nightvalues">Voor de nacht</string>
     <string name="t_sleep_overlay_range_5c5f">%1$s tot %2$s</string>
+    <string name="sleep_rating_error_futurenight">Deze nacht moet nog komen en kan nog niet worden beoordeeld.</string>
+    <string name="sleep_rating_error_savefailed">De beoordeling kon niet worden opgeslagen. Probeer het zo nog eens.</string>
+    <string name="sleep_rating_level1">Zeer slecht</string>
+    <string name="sleep_rating_level2">Slecht</string>
+    <string name="sleep_rating_level3">Matig</string>
+    <string name="sleep_rating_level4">Goed</string>
+    <string name="sleep_rating_level5">Zeer goed</string>
     <string name="sleep_rhythm_error">Ritmegegevens kunnen niet worden geladen.</string>
     <string name="sleep_rhythm_section">Ritme</string>
     <string name="t_sleep_score_gap_fewnights_6268">Heeft %1$s nachten nodig, tot nu toe %2$s</string>

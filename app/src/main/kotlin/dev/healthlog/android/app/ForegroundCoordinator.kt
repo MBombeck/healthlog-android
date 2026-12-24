@@ -2,11 +2,14 @@ package dev.healthlog.android.app
 
 import dev.healthlog.android.stores.AppContainer
 import dev.healthlog.android.stores.AuthStore
+import dev.healthlog.android.stores.foregroundDashboardSummary
 import dev.healthlog.android.stores.foregroundDrainOutboxIfReachable
+import dev.healthlog.android.stores.foregroundInsightsWarm
 import dev.healthlog.android.stores.foregroundNetworkRevalidate
 import dev.healthlog.android.stores.noteGivenUpUploads
 import dev.healthlog.android.stores.revalidateDoseStateOnOpen
 import dev.healthlog.android.stores.startMedicationFreshnessCheck
+import dev.healthlog.android.stores.sweepReportFilesOnForeground
 import dev.healthlog.android.stores.sweepSWRCacheOnForeground
 import dev.healthlog.android.util.Task
 import kotlinx.coroutines.Job
@@ -34,11 +37,14 @@ class ForegroundCoordinator(private val container: AppContainer) {
                     container.startMedicationFreshnessCheck()
                     container.medicationsStore.loadOnForeground()
                 }
+                launch { container.foregroundDashboardSummary() }
                 launch { container.foregroundNetworkRevalidate(authenticated = true) }
                 launch { container.foregroundDrainOutboxIfReachable() }
                 launch { container.noteGivenUpUploads(isInFront = true) }
+                launch { container.foregroundInsightsWarm() }
             }
             container.sweepSWRCacheOnForeground()
+            container.sweepReportFilesOnForeground()
         }
     }
 

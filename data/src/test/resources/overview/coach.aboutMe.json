@@ -1,0 +1,266 @@
+{
+  "exchanges" : [
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/coach/about-me",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "aboutMe" : "Runner",
+          "allergies" : "Pollen",
+          "conditions" : null,
+          "fieldMaxChars" : 500,
+          "maxChars" : 4000,
+          "pendingQuestions" : [
+            "Do you smoke?",
+            "How well do you sleep?"
+          ],
+          "updatedAt" : "2026-12-20T08:00:00.123Z"
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "allergies" : "Pollen",
+        "baseUpdatedAt" : "2026-12-20T08:00:00.123Z",
+        "coachFocus" : "Sleep"
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "PUT",
+      "path" : "/api/coach/about-me",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "aboutMe" : "Runner",
+          "allergies" : "Pollen",
+          "coachFocus" : "Sleep",
+          "conditions" : null,
+          "fieldMaxChars" : 500,
+          "maxChars" : 4000,
+          "pendingQuestions" : [
+            "Do you smoke?",
+            "How well do you sleep?"
+          ],
+          "updatedAt" : "2026-12-23T09:00:00.000Z"
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "aboutMe" : "Runner",
+        "allergies" : "Pollen",
+        "baseUpdatedAt" : "2026-12-23T09:00:00.000Z",
+        "coachFocus" : "Sleep",
+        "conditions" : ""
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "PUT",
+      "path" : "/api/coach/about-me",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "aboutMe" : "Runner",
+          "allergies" : "Pollen",
+          "coachFocus" : "Sleep",
+          "conditions" : null,
+          "fieldMaxChars" : 500,
+          "maxChars" : 4000,
+          "pendingQuestions" : [
+            "Do you smoke?",
+            "How well do you sleep?"
+          ],
+          "updatedAt" : "2026-12-23T09:00:00.000Z"
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "answer" : "No",
+        "question" : "Do you smoke?"
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "00000000-0000-4000-8000-000000000001",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/coach/about-me/adopt",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "adopted" : true,
+          "field" : "conditions"
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "answer" : "I work at night"
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "00000000-0000-4000-8000-000000000001",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/coach/about-me/adopt",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "adopted" : true,
+          "field" : "conditions"
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "question" : "Do you smoke?"
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "DELETE",
+      "path" : "/api/coach/about-me/questions",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "questions" : [
+            "How well do you sleep?"
+          ]
+        },
+        "error" : null
+      },
+      "status" : 200
+    }
+  ],
+  "flow" : "coach.aboutMe",
+  "moment" : "2026-12-24T02:22:52Z",
+  "said" : [
+
+  ],
+  "told" : [
+    {
+      "name" : "read",
+      "told" : {
+        "aboutMe" : "Runner",
+        "allergies" : "Pollen",
+        "coachFocus" : "nil",
+        "conditions" : "nil",
+        "fieldMaxChars" : "500",
+        "maxChars" : "4000",
+        "pendingQuestions[0]" : "Do you smoke?",
+        "pendingQuestions[1]" : "How well do you sleep?",
+        "updatedAt" : "2026-12-20T08:00:00.123Z"
+      }
+    },
+    {
+      "name" : "saved",
+      "told" : {
+        "aboutMe" : "Runner",
+        "allergies" : "Pollen",
+        "coachFocus" : "Sleep",
+        "conditions" : "nil",
+        "fieldMaxChars" : "500",
+        "maxChars" : "4000",
+        "pendingQuestions[0]" : "Do you smoke?",
+        "pendingQuestions[1]" : "How well do you sleep?",
+        "updatedAt" : "2026-12-23T09:00:00.000Z"
+      }
+    },
+    {
+      "name" : "updated",
+      "told" : {
+        "aboutMe" : "Runner",
+        "allergies" : "Pollen",
+        "coachFocus" : "Sleep",
+        "conditions" : "nil",
+        "fieldMaxChars" : "500",
+        "maxChars" : "4000",
+        "pendingQuestions[0]" : "Do you smoke?",
+        "pendingQuestions[1]" : "How well do you sleep?",
+        "updatedAt" : "2026-12-23T09:00:00.000Z"
+      }
+    },
+    {
+      "name" : "adopted",
+      "told" : {
+        "adopted" : "true",
+        "field" : "conditions",
+        "reason" : "nil"
+      }
+    },
+    {
+      "name" : "remembered",
+      "told" : {
+        "adopted" : "true",
+        "field" : "conditions",
+        "reason" : "nil"
+      }
+    },
+    {
+      "name" : "dismissed",
+      "told" : {
+        "questions[0]" : "How well do you sleep?"
+      }
+    }
+  ]
+}

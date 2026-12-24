@@ -1,5 +1,6 @@
 package dev.healthlog.android.stores
 
+import dev.healthlog.android.models.ModuleKey
 import dev.healthlog.android.models.ServerFeatureKeys
 import dev.healthlog.android.models.TreatmentSeriesCapability
 import dev.healthlog.android.repositories.ResolvedSlotsRoute
@@ -9,9 +10,11 @@ import dev.healthlog.android.services.ServerVersionInfo
 import dev.healthlog.android.services.fetchServerVersion
 import dev.healthlog.android.util.KnownServerVersion
 import dev.healthlog.android.util.MedicationFreshnessDeadline
+import dev.healthlog.android.util.Task
 import dev.healthlog.android.util.tryOrNull
 import dev.healthlog.android.widgetshared.MedicationCapabilities
 import dev.healthlog.android.widgetshared.MedicationCapability
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.launch
 
@@ -20,8 +23,21 @@ suspend fun AppContainer.foregroundNetworkRevalidate(authenticated: Boolean, for
     if (!authenticated || !foregroundNetworkThrottle.shouldRun(force)) return
     coroutineScope {
         launch { moduleGate.load() }
+        // Written while the app was away: the dot at the coach is lit on the way back.
+        launch { overview.coachNudgeStore.refresh(coachEnabled = moduleGate.isEnabled(ModuleKey.coach), online = true) }
         launch { refreshServerCapabilitiesIfStale() }
+        // Closed on another device, or here without a network.
+        launch { overview.dismissedHintsStore.refresh() }
     }
+}
+
+/** `dashboardSummary` of `ForegroundPassPlan.swift`. In a task of its own: a new pass ends the waiting, not the read. */
+suspend fun AppContainer.foregroundDashboardSummary() = Task { overview.dashboardStore.refresh() }.join()
+
+/** `insightsWarm` of `ForegroundPassPlan.swift`: what the server writes once a day, and the day itself. */
+suspend fun AppContainer.foregroundInsightsWarm() = coroutineScope {
+    launch { overview.reloadDaily() }
+    insightsPrefetch.warmAndAwait()
 }
 
 /** What the server can do, all from one answer. A failure leaves what is known. */
@@ -48,6 +64,11 @@ fun AppContainer.sweepSWRCacheOnForeground(force: Boolean = false) {
         val dropped = swr.foregroundMaintenanceSweep()
         if (dropped > 0) HLLog.cache.info("Foreground SWR cache sweep, dropped=$dropped")
     }
+}
+
+/** A report that was shared yesterday does not stay on the phone. */
+fun AppContainer.sweepReportFilesOnForeground() {
+    background.launch(Dispatchers.IO) { overview.sweepReportFiles() }
 }
 
 /** Asks whether anything changed, where the server can say so. */

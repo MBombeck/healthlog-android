@@ -123,4 +123,5 @@ internal val MetricKind.seriesKindKey: String
         else -> rawValue
     }
 
-// omitted: state, deriveState: the tiles of the home page
+// omitted: state: nothing asks for one kind alone
+// inlined: deriveState: MeasurementsRepository+TileFallback.kt

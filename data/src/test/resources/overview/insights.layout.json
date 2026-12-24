@@ -1,0 +1,432 @@
+{
+  "exchanges" : [
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/insights/layout",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "tiles" : [
+            {
+              "id" : "overview",
+              "order" : 0,
+              "visible" : true
+            },
+            {
+              "id" : "blood-pressure",
+              "order" : 1,
+              "visible" : true
+            },
+            {
+              "id" : "pulse",
+              "order" : 2,
+              "visible" : true
+            },
+            {
+              "id" : "oxygen",
+              "order" : 3,
+              "visible" : false
+            },
+            {
+              "id" : "body-temperature",
+              "order" : 4,
+              "visible" : false
+            },
+            {
+              "id" : "weight",
+              "order" : 5,
+              "visible" : true
+            },
+            {
+              "id" : "active-energy",
+              "order" : 6,
+              "visible" : true
+            },
+            {
+              "id" : "sleep",
+              "order" : 7,
+              "visible" : false
+            },
+            {
+              "id" : "resting-pulse",
+              "order" : 8,
+              "visible" : true
+            },
+            {
+              "id" : "mood",
+              "order" : 9,
+              "visible" : true
+            },
+            {
+              "id" : "medications",
+              "order" : 10,
+              "visible" : true
+            }
+          ],
+          "version" : 1
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "tiles" : [
+          {
+            "id" : "overview",
+            "order" : 0,
+            "visible" : true
+          },
+          {
+            "id" : "blood-pressure",
+            "order" : 1,
+            "visible" : true
+          },
+          {
+            "id" : "pulse",
+            "order" : 2,
+            "visible" : true
+          },
+          {
+            "id" : "oxygen",
+            "order" : 3,
+            "visible" : false
+          },
+          {
+            "id" : "body-temperature",
+            "order" : 4,
+            "visible" : false
+          },
+          {
+            "id" : "weight",
+            "order" : 5,
+            "visible" : true
+          },
+          {
+            "id" : "active-energy",
+            "order" : 6,
+            "visible" : true
+          },
+          {
+            "id" : "sleep",
+            "order" : 7,
+            "visible" : false
+          },
+          {
+            "id" : "resting-pulse",
+            "order" : 8,
+            "visible" : true
+          },
+          {
+            "id" : "mood",
+            "order" : 9,
+            "visible" : true
+          },
+          {
+            "id" : "medications",
+            "order" : 10,
+            "visible" : true
+          }
+        ],
+        "version" : 1
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "00000000-0000-4000-8000-000000000001",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "PUT",
+      "path" : "/api/insights/layout",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "tiles" : [
+            {
+              "id" : "overview",
+              "order" : 0,
+              "visible" : true
+            },
+            {
+              "id" : "blood-pressure",
+              "order" : 1,
+              "visible" : true
+            },
+            {
+              "id" : "pulse",
+              "order" : 2,
+              "visible" : true
+            },
+            {
+              "id" : "oxygen",
+              "order" : 3,
+              "visible" : false
+            },
+            {
+              "id" : "body-temperature",
+              "order" : 4,
+              "visible" : false
+            },
+            {
+              "id" : "weight",
+              "order" : 5,
+              "visible" : true
+            },
+            {
+              "id" : "active-energy",
+              "order" : 6,
+              "visible" : true
+            },
+            {
+              "id" : "sleep",
+              "order" : 7,
+              "visible" : false
+            },
+            {
+              "id" : "resting-pulse",
+              "order" : 8,
+              "visible" : true
+            },
+            {
+              "id" : "mood",
+              "order" : 9,
+              "visible" : true
+            },
+            {
+              "id" : "medications",
+              "order" : 10,
+              "visible" : true
+            }
+          ],
+          "version" : 1
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "DELETE",
+      "path" : "/api/insights/layout",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "tiles" : [
+            {
+              "id" : "overview",
+              "order" : 0,
+              "visible" : true
+            },
+            {
+              "id" : "blood-pressure",
+              "order" : 1,
+              "visible" : true
+            },
+            {
+              "id" : "pulse",
+              "order" : 2,
+              "visible" : true
+            },
+            {
+              "id" : "oxygen",
+              "order" : 3,
+              "visible" : false
+            },
+            {
+              "id" : "body-temperature",
+              "order" : 4,
+              "visible" : false
+            },
+            {
+              "id" : "weight",
+              "order" : 5,
+              "visible" : true
+            },
+            {
+              "id" : "active-energy",
+              "order" : 6,
+              "visible" : true
+            },
+            {
+              "id" : "sleep",
+              "order" : 7,
+              "visible" : false
+            },
+            {
+              "id" : "resting-pulse",
+              "order" : 8,
+              "visible" : true
+            },
+            {
+              "id" : "mood",
+              "order" : 9,
+              "visible" : true
+            },
+            {
+              "id" : "medications",
+              "order" : 10,
+              "visible" : true
+            }
+          ],
+          "version" : 1
+        },
+        "error" : null
+      },
+      "status" : 200
+    }
+  ],
+  "flow" : "insights.layout",
+  "moment" : "2026-12-24T02:22:52Z",
+  "said" : [
+
+  ],
+  "told" : [
+    {
+      "name" : "layout",
+      "told" : {
+        "sections" : "nil",
+        "tiles[0].id" : "overview",
+        "tiles[0].order" : "0",
+        "tiles[0].visible" : "true",
+        "tiles[1].id" : "blood-pressure",
+        "tiles[1].order" : "1",
+        "tiles[1].visible" : "true",
+        "tiles[2].id" : "pulse",
+        "tiles[2].order" : "2",
+        "tiles[2].visible" : "true",
+        "tiles[3].id" : "oxygen",
+        "tiles[3].order" : "3",
+        "tiles[3].visible" : "false",
+        "tiles[4].id" : "body-temperature",
+        "tiles[4].order" : "4",
+        "tiles[4].visible" : "false",
+        "tiles[5].id" : "weight",
+        "tiles[5].order" : "5",
+        "tiles[5].visible" : "true",
+        "tiles[6].id" : "active-energy",
+        "tiles[6].order" : "6",
+        "tiles[6].visible" : "true",
+        "tiles[7].id" : "sleep",
+        "tiles[7].order" : "7",
+        "tiles[7].visible" : "false",
+        "tiles[8].id" : "resting-pulse",
+        "tiles[8].order" : "8",
+        "tiles[8].visible" : "true",
+        "tiles[9].id" : "mood",
+        "tiles[9].order" : "9",
+        "tiles[9].visible" : "true",
+        "tiles[10].id" : "medications",
+        "tiles[10].order" : "10",
+        "tiles[10].visible" : "true",
+        "updatedAt" : "nil",
+        "version" : "1"
+      }
+    },
+    {
+      "name" : "saved",
+      "told" : {
+        "sections" : "nil",
+        "tiles[0].id" : "overview",
+        "tiles[0].order" : "0",
+        "tiles[0].visible" : "true",
+        "tiles[1].id" : "blood-pressure",
+        "tiles[1].order" : "1",
+        "tiles[1].visible" : "true",
+        "tiles[2].id" : "pulse",
+        "tiles[2].order" : "2",
+        "tiles[2].visible" : "true",
+        "tiles[3].id" : "oxygen",
+        "tiles[3].order" : "3",
+        "tiles[3].visible" : "false",
+        "tiles[4].id" : "body-temperature",
+        "tiles[4].order" : "4",
+        "tiles[4].visible" : "false",
+        "tiles[5].id" : "weight",
+        "tiles[5].order" : "5",
+        "tiles[5].visible" : "true",
+        "tiles[6].id" : "active-energy",
+        "tiles[6].order" : "6",
+        "tiles[6].visible" : "true",
+        "tiles[7].id" : "sleep",
+        "tiles[7].order" : "7",
+        "tiles[7].visible" : "false",
+        "tiles[8].id" : "resting-pulse",
+        "tiles[8].order" : "8",
+        "tiles[8].visible" : "true",
+        "tiles[9].id" : "mood",
+        "tiles[9].order" : "9",
+        "tiles[9].visible" : "true",
+        "tiles[10].id" : "medications",
+        "tiles[10].order" : "10",
+        "tiles[10].visible" : "true",
+        "updatedAt" : "nil",
+        "version" : "1"
+      }
+    },
+    {
+      "name" : "reset",
+      "told" : {
+        "sections" : "nil",
+        "tiles[0].id" : "overview",
+        "tiles[0].order" : "0",
+        "tiles[0].visible" : "true",
+        "tiles[1].id" : "blood-pressure",
+        "tiles[1].order" : "1",
+        "tiles[1].visible" : "true",
+        "tiles[2].id" : "pulse",
+        "tiles[2].order" : "2",
+        "tiles[2].visible" : "true",
+        "tiles[3].id" : "oxygen",
+        "tiles[3].order" : "3",
+        "tiles[3].visible" : "false",
+        "tiles[4].id" : "body-temperature",
+        "tiles[4].order" : "4",
+        "tiles[4].visible" : "false",
+        "tiles[5].id" : "weight",
+        "tiles[5].order" : "5",
+        "tiles[5].visible" : "true",
+        "tiles[6].id" : "active-energy",
+        "tiles[6].order" : "6",
+        "tiles[6].visible" : "true",
+        "tiles[7].id" : "sleep",
+        "tiles[7].order" : "7",
+        "tiles[7].visible" : "false",
+        "tiles[8].id" : "resting-pulse",
+        "tiles[8].order" : "8",
+        "tiles[8].visible" : "true",
+        "tiles[9].id" : "mood",
+        "tiles[9].order" : "9",
+        "tiles[9].visible" : "true",
+        "tiles[10].id" : "medications",
+        "tiles[10].order" : "10",
+        "tiles[10].visible" : "true",
+        "updatedAt" : "nil",
+        "version" : "1"
+      }
+    }
+  ]
+}

@@ -1,0 +1,230 @@
+{
+  "exchanges" : [
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/personal-records",
+      "query" : [
+        [
+          "limit",
+          "100"
+        ]
+      ],
+      "response" : {
+        "data" : [
+          {
+            "achievedAt" : "2026-12-01T07:00:00.000Z",
+            "benchmark" : {
+              "high" : 85.5,
+              "low" : 70,
+              "source" : "WHO",
+              "sourceLabel" : "WHO 2024",
+              "unit" : "kg"
+            },
+            "createdAt" : "2026-12-01T07:00:01.000Z",
+            "direction" : "MIN",
+            "externalId" : null,
+            "id" : "pr-1",
+            "metricSlot" : null,
+            "metricType" : "WEIGHT",
+            "source" : "WITHINGS",
+            "sourceMeasurementId" : "m1",
+            "unit" : "kg",
+            "userId" : "u",
+            "value" : 80.200000000000003
+          }
+        ],
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/personal-records",
+      "query" : [
+        [
+          "limit",
+          "20"
+        ],
+        [
+          "metricType",
+          "WEIGHT"
+        ]
+      ],
+      "response" : {
+        "data" : [
+          {
+            "achievedAt" : "2026-12-01T07:00:00.000Z",
+            "benchmark" : {
+              "high" : 85.5,
+              "low" : 70,
+              "source" : "WHO",
+              "sourceLabel" : "WHO 2024",
+              "unit" : "kg"
+            },
+            "createdAt" : "2026-12-01T07:00:01.000Z",
+            "direction" : "MIN",
+            "externalId" : null,
+            "id" : "pr-1",
+            "metricSlot" : null,
+            "metricType" : "WEIGHT",
+            "source" : "WITHINGS",
+            "sourceMeasurementId" : "m1",
+            "unit" : "kg",
+            "userId" : "u",
+            "value" : 80.200000000000003
+          }
+        ],
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/gamification/achievements",
+      "query" : [
+        [
+          "format",
+          "ios"
+        ]
+      ],
+      "response" : {
+        "data" : [
+          {
+            "category" : "vitals",
+            "current" : 21,
+            "description" : "Erfasse 50 Blutdruck-Messungen.",
+            "iconName" : "Heart",
+            "id" : "bp-50",
+            "isHidden" : false,
+            "key" : "bp-50",
+            "points" : 90,
+            "progress" : 0.41999999999999998,
+            "target" : 50,
+            "title" : "Vitalwerte-Profi",
+            "unlocked" : false,
+            "unlockedAt" : null
+          },
+          {
+            "category" : "streak",
+            "description" : "Seven days",
+            "icon" : "flame",
+            "id" : "streak-7",
+            "progress" : 0.40000000000000002,
+            "title" : "A week",
+            "unlocked" : false
+          }
+        ],
+        "error" : null
+      },
+      "status" : 200
+    }
+  ],
+  "flow" : "records",
+  "moment" : "2026-12-24T02:22:52Z",
+  "said" : [
+
+  ],
+  "told" : [
+    {
+      "name" : "all",
+      "told" : {
+        "[0].achievedAt" : "2026-12-01T07:00:00Z",
+        "[0].benchmark.high" : "85.5",
+        "[0].benchmark.low" : "70.0",
+        "[0].benchmark.source" : "WHO",
+        "[0].benchmark.sourceLabel" : "WHO 2024",
+        "[0].benchmark.unit" : "kg",
+        "[0].createdAt" : "2026-12-01T07:00:01Z",
+        "[0].direction" : "MIN",
+        "[0].externalId" : "nil",
+        "[0].id" : "pr-1",
+        "[0].metricSlot" : "nil",
+        "[0].metricType" : "WEIGHT",
+        "[0].source" : "WITHINGS",
+        "[0].sourceMeasurementId" : "m1",
+        "[0].unit" : "kg",
+        "[0].userId" : "u",
+        "[0].value" : "80.2"
+      }
+    },
+    {
+      "name" : "weight",
+      "told" : {
+        "[0].achievedAt" : "2026-12-01T07:00:00Z",
+        "[0].benchmark.high" : "85.5",
+        "[0].benchmark.low" : "70.0",
+        "[0].benchmark.source" : "WHO",
+        "[0].benchmark.sourceLabel" : "WHO 2024",
+        "[0].benchmark.unit" : "kg",
+        "[0].createdAt" : "2026-12-01T07:00:01Z",
+        "[0].direction" : "MIN",
+        "[0].externalId" : "nil",
+        "[0].id" : "pr-1",
+        "[0].metricSlot" : "nil",
+        "[0].metricType" : "WEIGHT",
+        "[0].source" : "WITHINGS",
+        "[0].sourceMeasurementId" : "m1",
+        "[0].unit" : "kg",
+        "[0].userId" : "u",
+        "[0].value" : "80.2"
+      }
+    },
+    {
+      "name" : "achievements",
+      "told" : {
+        "[0].category" : "vitals",
+        "[0].current" : "21.0",
+        "[0].description" : "Erfasse 50 Blutdruck-Messungen.",
+        "[0].format" : "nil",
+        "[0].iconName" : "Heart",
+        "[0].id" : "bp-50",
+        "[0].isHidden" : "false",
+        "[0].key" : "bp-50",
+        "[0].points" : "90",
+        "[0].progress" : "0.42",
+        "[0].target" : "50.0",
+        "[0].title" : "Vitalwerte-Profi",
+        "[0].unlocked" : "false",
+        "[0].unlockedAt" : "nil",
+        "[1].category" : "streak",
+        "[1].current" : "nil",
+        "[1].description" : "Seven days",
+        "[1].format" : "nil",
+        "[1].iconName" : "nil",
+        "[1].id" : "streak-7",
+        "[1].isHidden" : "false",
+        "[1].key" : "streak-7",
+        "[1].points" : "nil",
+        "[1].progress" : "0.4",
+        "[1].target" : "nil",
+        "[1].title" : "A week",
+        "[1].unlocked" : "false",
+        "[1].unlockedAt" : "nil"
+      }
+    }
+  ]
+}

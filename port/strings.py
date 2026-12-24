@@ -101,6 +101,9 @@ def build(ios):
         catalogue["strings"][key] = {"localizations": {language: {"stringUnit": {"value": text}} for language, text in texts.items()}}
     if unknown := set(changed) - set(catalogue["strings"]):
         sys.exit(f"strings-android.json: no such key {sorted(unknown)}")
+    moved = [key for key, texts in changed.items() if texts["ios"] != catalogue["strings"][key]["localizations"]["en"]["stringUnit"]["value"]]
+    if moved:
+        sys.exit(f"strings-android.json: iOS has a new wording for {sorted(moved)}; look at the Android one, then correct \"ios\"")
     languages = sorted({language for entry in catalogue["strings"].values() for language in entry["localizations"]})
     lines, plurals, names = {language: [] for language in languages}, {}, {}
     for key, entry in sorted(catalogue["strings"].items()):
@@ -113,6 +116,8 @@ def build(ios):
                 sys.exit(f"{key!r} has no {language}")
             unit = entry["localizations"][language]
             if key in changed:
+                if language not in changed[key]:
+                    sys.exit(f"strings-android.json: {key!r} has no {language}")
                 unit = {"stringUnit": {"value": changed[key][language]}}
             built[language] = entries(key, unit, arguments_of(key))
         counting = {tuple(by) for _, by in built.values() if by}
@@ -138,7 +143,9 @@ def build(ios):
                     lines[language].append(f'    <plurals name="{name}{suffix}">{items}</plurals>')
     result = {}
     for language in languages:
-        folder = "values" if language == catalogue["sourceLanguage"] else f"values-{language}"
+        # A language with a script needs the longer form: "zh-Hans" is values-b+zh+Hans.
+        qualifier = "b+" + language.replace("-", "+") if "-" in language else language
+        folder = "values" if language == catalogue["sourceLanguage"] else f"values-{qualifier}"
         head = '<?xml version="1.0" encoding="utf-8"?>\n<!-- Written by port/strings.py from Localizable.xcstrings. Do not edit. -->\n'
         result[MODULE / "res" / folder / "strings_ios.xml"] = head + "<resources>\n" + "\n".join(lines[language]) + "\n</resources>\n"
     table = "\n".join(f'    "{name}" to intArrayOf({", ".join(map(str, by))}),' for name, by in plurals.items())

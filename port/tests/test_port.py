@@ -159,6 +159,7 @@ class PortMap(unittest.TestCase):
         self.edit(status="ported", kotlin="Row.kt")
         self.reference("1.7.2")
         self.swift.write_text(SWIFT.replace('"ad_hoc"', '"adhoc"'))
+        self.assertIn("1 row(s) did not change and still name an older iOS; run ack", self.problems())
         portmap.acknowledge(self.ios, self.port)
         self.assertEqual(self.problems(), ["HealthLog/Models/Row.swift: changed since iOS 1.7.0, reference is iOS 1.7.2 (ported)"])
         self.edit(status="deferred", note="later")

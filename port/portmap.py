@@ -223,7 +223,7 @@ def missing_names(swift, kotlin):
 
 def check(ios, port=PORT, base=None):
     """Returns the list of problems, empty when the map is right."""
-    root, reference, rows, problems = port.parent, read_reference(port), read_rows(port), []
+    root, reference, rows, problems, untouched = port.parent, read_reference(port), read_rows(port), [], []
     scope, _, unclear = read_scope(ios, port)
     problems += unclear + unlisted_kotlin(ios, rows, port) + list(stale_values(ios, reference, port))
     problems += settled_without_work(base, port) if base else []
@@ -252,7 +252,7 @@ def check(ios, port=PORT, base=None):
             report(f"changed since iOS {row['ios']}, reference is iOS {reference['version']} ({row['status']})")
             continue
         if row["ios"] != reference["version"]:
-            report(f"unchanged, but the row names iOS {row['ios']}; run ack or done")
+            untouched.append(path)
         if row["status"] not in NEEDS_KOTLIN:
             continue
         absent = [str(k.relative_to(root)) for k in kotlin if not k.is_file()]
@@ -264,6 +264,9 @@ def check(ios, port=PORT, base=None):
             names = missing_names(swift, code) + [fact for fact in facts if fact not in inlined_names(code)]
             if names:
                 report(f"ported without {', '.join(names)}; transfer them, write '// omitted: name: reason', or '// inlined: name: where' for a name whose body is here")
+    # One line, so the files that did change are not buried under it.
+    if untouched:
+        problems.append(f"{len(untouched)} row(s) did not change and still name an older iOS; run ack")
     return problems
 
 

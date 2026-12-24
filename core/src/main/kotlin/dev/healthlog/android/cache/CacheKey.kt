@@ -27,7 +27,7 @@ sealed class CacheKey(
     data class MeasurementSeries(val kind: MetricKind, val days: Int) : CacheKey("measurementSeries:${kind.rawValue}:$days", 30.0)
 
     /** Which kinds have readings at all. A kind only ever gains some. */
-    data object MeasurementAvailability : CacheKey("measurementAvailability", 5.0 * 60)
+    data object MeasurementAvailability : CacheKey("measurementAvailability.v2", 5.0 * 60)
     data object MedicationsList : CacheKey("medicationsList", 60.0)
     data class MedicationsTodayIntakes(val day: String) : CacheKey("medicationsTodayIntakes:$day", 30.0)
     data class MedicationsCompliance(val days: Int) : CacheKey("medicationsCompliance:$days", 5.0 * 60)
@@ -48,11 +48,11 @@ sealed class CacheKey(
     data object InsightsTargets : CacheKey("insightsTargets", 60.0)
     data object AiProviderConfig : CacheKey("aiProviderConfig", 5.0 * 60)
     data class RhythmEvents(val day: String) : CacheKey("rhythmEvents:$day", oneDay)
-    data class DerivedMetric(val metric: String, val day: String) : CacheKey("derivedMetric:$metric:$day", oneDay)
-    data class DerivedBatch(val token: String, val day: String) : CacheKey("derivedBatch:$token:$day", oneDay)
+    /** The server scores a night as soon as it is in, often after the first look of the morning: so not for a day, but for ten minutes. */
+    data class DerivedMetric(val metric: String, val day: String) : CacheKey("derivedMetric:$metric:$day", 10.0 * 60)
+    data class DerivedBatch(val token: String, val day: String) : CacheKey("derivedBatch:$token:$day", 10.0 * 60)
     data class InsightsNarrative(val period: String, val locale: String, val day: String) :
         CacheKey("insightsNarrative:$period:$locale:$day", oneDay)
-    data class InsightsRecovery(val day: String) : CacheKey("insightsRecovery.v2:$day", 5.0 * 60)
     data class InsightsEcg(val day: String) : CacheKey("insightsEcg:$day", oneDay)
     data class InsightsHealthStatus(val day: String) : CacheKey("insightsHealthStatus:$day", oneDay)
     data class InsightsBreathingScreening(val day: String) : CacheKey("insightsBreathingScreening:$day", oneDay)
@@ -79,6 +79,8 @@ sealed class CacheKey(
     val staleAfterWhenEmpty: Double
         get() = when (this) {
             is MeasurementSeries, is DailyBriefing -> 5.0 * 60
+            // Scores that still rest on yesterday are drawn, and asked for again at once.
+            is DerivedMetric, is DerivedBatch -> 0.0
             else -> staleAfter
         }
 
@@ -88,3 +90,5 @@ sealed class CacheKey(
         private const val oneDay = 24.0 * 60 * 60
     }
 }
+
+// omitted: insightsRecovery: gone since iOS 1.7.3, the recovery is built from the summaries of all types

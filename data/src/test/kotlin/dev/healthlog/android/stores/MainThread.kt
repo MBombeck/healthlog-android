@@ -7,6 +7,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.asCoroutineDispatcher
+import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.resetMain
@@ -18,7 +19,8 @@ import org.junit.rules.ExternalResource
 /** What still runs belongs to the test that ends. It would meet the change of the main thread, or the next test. */
 @OptIn(ExperimentalCoroutinesApi::class)
 fun letGoOfMain() {
-    val running = checkNotNull(Task {}.parent)
+    // One that has ended no longer names its parent.
+    val running = checkNotNull(Task { awaitCancellation() }.parent)
     runBlocking { withTimeoutOrNull(5.seconds) { for (job in running.children.toList()) job.cancelAndJoin() } }
     Dispatchers.resetMain()
 }

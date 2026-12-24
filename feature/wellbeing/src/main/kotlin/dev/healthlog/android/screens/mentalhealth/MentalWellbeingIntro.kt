@@ -102,4 +102,5 @@ internal fun MentalWellbeingAttribution(instrument: MentalHealthInstrument) = Co
 }
 
 // inlined: introStem: in the page
-// omitted: easeInOut 0.25, easeInOut 0.2: the page changes as a whole and its new part begins at the top, so nothing glides
+// inlined: easeInOut 0.25: MentalWellbeingScreen.kt, which fades from this page to the questions
+// omitted: easeInOut 0.2: the other text stands in the same place at once

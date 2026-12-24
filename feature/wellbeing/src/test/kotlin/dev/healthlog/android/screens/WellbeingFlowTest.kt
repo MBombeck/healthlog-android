@@ -5,6 +5,9 @@ import android.content.ComponentName
 import android.content.pm.ActivityInfo
 import androidx.activity.ComponentActivity
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.platform.UriHandler
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
@@ -104,6 +107,39 @@ class WellbeingFlowTest : WellbeingTest() {
         compose.onAllNodes(hasText(localized("mentalHealth.abort.confirm.discard"))).onFirst().performClick()
         compose.waitFor { world.container.mentalHealthStore.phase == MentalHealthStore.Phase.choose }
         assertTrue(writes().isEmpty())
+    }
+
+    /** The question that leaves is still under the finger for a moment. */
+    @Test
+    fun `a second tap on an answer does not answer the question after it`() {
+        show { WellbeingStack(world.container, WellbeingRoute.mentalWellbeing) }
+        compose.answer(MentalHealthInstrument.gad7, emptyList())
+        compose.waitForTag("mentalHealth.item.0.option.1")
+        compose.mainClock.autoAdvance = false
+        compose.onNodeWithTag("mentalHealth.item.0.option.1").performClick()
+        compose.mainClock.advanceTimeBy(48)
+        compose.onNodeWithTag("mentalHealth.item.0.option.2").performClick()
+        compose.mainClock.autoAdvance = true
+        compose.waitForTag("mentalHealth.item.1.text")
+        compose.waitForIdle()
+        assertEquals(listOf(1) + List(6) { -1 }, world.container.mentalHealthStore.answers)
+        assertTrue(compose.onAllNodesWithTag("mentalHealth.item.2.text").fetchSemanticsNodes().isEmpty())
+    }
+
+    /** On a tablet nothing opens a telephone number. The page with the numbers must outlive the tap. */
+    @Test
+    fun `a number nothing can call leaves the page as it is`() {
+        world.crisis = """{"emergencyNumber":"911","resources":[{"id":"lifeline988","contacts":["988"]}]}"""
+        val nothingOpens = object : UriHandler {
+            override fun openUri(uri: String) = throw IllegalArgumentException("Can't open $uri.")
+        }
+        show { CompositionLocalProvider(LocalUriHandler provides nothingOpens) { WellbeingStack(world.container, WellbeingRoute.mentalWellbeing) } }
+        compose.answer(MentalHealthInstrument.phq9, List(8) { 0 } + 3)
+        compose.tap("mentalHealth.submit")
+        compose.waitForTag("mentalHealth.crisisCard")
+        compose.onNode(hasText("988")).performScrollTo().performClick()
+        compose.waitForIdle()
+        assertTrue(compose.onAllNodesWithTag("mentalHealth.crisisCard").fetchSemanticsNodes().isNotEmpty())
     }
 
     @Test

@@ -1,6 +1,7 @@
 package dev.healthlog.android.screens.mentalhealth
 
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.SizeTransform
 import androidx.compose.animation.core.EaseInOut
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
@@ -34,6 +35,7 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.intl.LocaleList
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.IntSize
 import dev.healthlog.android.designsystem.Font
 import dev.healthlog.android.designsystem.HLButton
 import dev.healthlog.android.designsystem.HLCard
@@ -118,15 +120,21 @@ fun MentalWellbeingForm(store: MentalHealthStore) {
         }
         val glide = hlAnimation(tween<IntOffset>(250, easing = EaseInOut))
         val fade = hlAnimation(tween<Float>(250, easing = EaseInOut))
+        val grow = hlAnimation(tween<IntSize>(250, easing = EaseInOut))
         AnimatedContent(
             step,
             // On iOS the new question comes from the right and the old one leaves to the left, also on the way back.
-            transitionSpec = { (slideInHorizontally(glide) { it } + fadeIn(fade)) togetherWith (slideOutHorizontally(glide) { -it } + fadeOut(fade)) },
+            transitionSpec = {
+                (slideInHorizontally(glide) { it } + fadeIn(fade)) togetherWith (slideOutHorizontally(glide) { -it } + fadeOut(fade)) using
+                    SizeTransform(clip = false) { _, _ -> grow }
+            },
             label = "question",
         ) { shown ->
             Column(Modifier.fillMaxWidth(), Arrangement.spacedBy(HLSpace.md)) {
                 if (shown < instrument.itemCount) {
                     QuestionStep(store, shown) { value ->
+                        // A second tap still meets the question that is leaving; iOS takes none there, and it would skip the next one.
+                        if (shown != step) return@QuestionStep
                         store.setAnswer(value, at = shown)
                         if (!isLastStep) forward()
                     }

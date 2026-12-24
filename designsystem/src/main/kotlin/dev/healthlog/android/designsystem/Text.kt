@@ -2,6 +2,7 @@ package dev.healthlog.android.designsystem
 
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.text.TextAutoSize
+import androidx.compose.foundation.text.TextAutoSizeLayoutScope
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -22,6 +23,8 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.intl.LocaleList
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.sp
 import kotlin.math.ceil
 import kotlin.math.floor
@@ -127,10 +130,40 @@ fun Text(
         } else {
             // Measured, not counted: from Android 14 on a large size grows less than a small one, so half of 28 sp can be 70 % of its height.
             val smallest = with(LocalDensity.current) { (style.fontSize.toPx() * minimumScaleFactor).toSp() }
-            TextAutoSize.StepBased(minFontSize = smallest, maxFontSize = style.fontSize, stepSize = 0.25.sp)
+            WholeWords(smallest, largest = style.fontSize)
         },
     )
 }
+
+/**
+ * `.minimumScaleFactor(_:)`: the largest size the lines have room for. A word that would lose its last letters to the
+ * next line shrinks as well, where SwiftUI breaks it; "Genesungsabstan" over "d" is no label.
+ */
+internal data class WholeWords(private val smallest: TextUnit, private val largest: TextUnit) : TextAutoSize {
+    private val step = 0.25f
+
+    override fun TextAutoSizeLayoutScope.getFontSize(constraints: Constraints, text: AnnotatedString): TextUnit {
+        val fitting = with(TextAutoSize.StepBased(smallest, largest, step.sp)) { getFontSize(constraints, text) }
+        var size = fitting
+        while (performLayout(constraints, text, size).breaksAWord()) {
+            size = (size.value - step).sp
+            // Broken even at the smallest: then it may as well be read.
+            if (size.value < smallest.value) return fitting
+        }
+        return size
+    }
+}
+
+/** Whether a line ends between two letters. Scripts without spaces between their words may do that. */
+private fun TextLayoutResult.breaksAWord(): Boolean = (0 until lineCount - 1).any { line ->
+    val end = getLineEnd(line)
+    val text = layoutInput.text
+    end in 1 until text.length && text[end - 1].isOfAWord() && text[end].isOfAWord()
+}
+
+private fun Char.isOfAWord(): Boolean = isLetterOrDigit() && Character.UnicodeScript.of(code) !in setOf(
+    Character.UnicodeScript.HAN, Character.UnicodeScript.HANGUL, Character.UnicodeScript.HIRAGANA, Character.UnicodeScript.KATAKANA,
+)
 
 /**
  * A [Text] with something behind or before it. In SwiftUI a text that wraps is as wide as its longest line, in

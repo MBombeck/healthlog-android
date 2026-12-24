@@ -9,6 +9,7 @@ import dev.healthlog.android.repositories.recoverOrDegradeStore
 import dev.healthlog.android.services.AndroidKeychainStore
 import dev.healthlog.android.services.AndroidNetworkPathMonitor
 import dev.healthlog.android.services.DeviceProfile
+import dev.healthlog.android.services.DocumentUploadWorker
 import dev.healthlog.android.services.KeychainKey
 import dev.healthlog.android.services.current
 import dev.healthlog.android.util.AppEnvironment
@@ -41,6 +42,7 @@ fun makeAppContainer(context: Context, bundle: Bundle): AppContainer {
         openCache = { SWRCache.makeWithRecovery(context) },
         webAuthenticationDriver = webAuthenticationDriver(context),
         filesDirectory = SensitiveDataBackupExclusion.prepareDirectory(context),
+        fileCipher = OutboxPayloadCipher(keychain, keyAccount = KeychainKey.localFilesKey),
         deviceProfile = DeviceProfile.current(),
-    )
+    ).also { DocumentUploadWorker.attach(it.bodyData.documentUploads, context) }
 }

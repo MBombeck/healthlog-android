@@ -72,8 +72,8 @@ fun elements(roots: List<SemanticsNode>, density: Float): List<CapturedElement> 
     .map { element(it, density) }
     .filter { it.id != null || it.label != null || it.value != null || it.actionable }
 
-/** Texts below unmerged [roots]. */
-fun texts(roots: List<SemanticsNode>, density: Float): List<CapturedText> = roots.flatMap { it.subtree() }.mapNotNull { node ->
+/** Texts below unmerged [roots]. A form that was measured and left out, see `ViewThatFits`, stands nowhere. */
+fun texts(roots: List<SemanticsNode>, density: Float): List<CapturedText> = roots.flatMap { it.subtree() }.filter { it.layoutInfo.isPlaced }.mapNotNull { node ->
     val text = node[SemanticsProperties.EditableText]?.text ?: node[SemanticsProperties.Text]?.joinToString { it.text }
     text?.let { words ->
         val layouts = node.layouts()

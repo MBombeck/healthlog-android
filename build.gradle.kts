@@ -28,6 +28,9 @@ subprojects {
         maxHeapSize = "3g"
         systemProperty("robolectric.pixelCopyRenderMode", "hardware")
         systemProperty("roborazzi.test.record", "true")
+        // Which of the four variants a capture is drawn in, all if nobody says; and whether every screen is also touched.
+        systemProperty("healthlog.variants", providers.gradleProperty("healthlog.variants").getOrElse(""))
+        systemProperty("healthlog.probes", providers.gradleProperty("healthlog.probes").getOrElse("false"))
         // Expected values the Swift code computed, see port/vectors.
         val vectors = rootDir.resolve("port/vectors/values")
         inputs.dir(vectors).withPathSensitivity(PathSensitivity.RELATIVE)
@@ -36,6 +39,10 @@ subprojects {
         val cores = rootDir.resolve("tools/vectors/values")
         inputs.dir(cores).withPathSensitivity(PathSensitivity.RELATIVE)
         systemProperty("healthlog.vectors.cores", cores.path)
+        // The world of the iOS UI tests, see tools/requests.
+        val hermetic = rootDir.resolve("testing/hermetic")
+        inputs.dir(hermetic).withPathSensitivity(PathSensitivity.RELATIVE)
+        systemProperty("healthlog.hermetic", hermetic.path)
         // Declared, so a result from the build cache brings its captures along.
         outputs.dir(project.layout.buildDirectory.dir("outputs/captures")).withPropertyName("captures")
         testLogging { exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL }

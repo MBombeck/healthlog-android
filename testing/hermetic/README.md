@@ -1,0 +1,1 @@
+The answers of the server in the UI tests of the iOS app, written by the Swift code itself: `tools/requests/generate.sh <iOS checkout> world`. `HermeticWorld` in `:testing` reads them. See tools/requests/README.md.

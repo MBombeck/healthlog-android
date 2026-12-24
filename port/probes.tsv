@@ -1,0 +1,55 @@
+kind	capture	what	reason
+unwired	*	setRefreshHandler	the container passes the same function to the constructor, before the first request
+unwired	*	setAIRefusalHandler	its reader is the gate of the AI capabilities, which comes with the coach package
+unwired	*	setSharingRecoveryHandler	it tells the store of shared access, which comes with the sharing package
+unwired	*	MetricInsightsRepository.statusTextAvailable	reads the AI capabilities of the account, with the coach package; until then the server decides
+unwired	*	InsightsMetricServices.externalAIChosen	the choice of an AI provider lives in the settings of the assistant, which are not here yet
+unwired	*	ActiveMedicationsSection.onEdit	changing a plan opens the form with a medication in it, which comes with the medications package
+unwired	*	MedicationLoggingEmptyStateView.onLogManually	offered by the sheet of the due doses, which comes with the medications package
+unwired	*	HLSheetScaffold.onClose	a block of the design system; the first sheet with something to undo will pass it
+unasked	*	/api/onboarding/disclaimer	SignInFlowTest sends it; a flow beside iOS is still to be recorded
+unasked	*	/api/medications/{id}/side-effects	transferred without a recorded flow; its method, query and body are still to be compared
+unasked	*	/api/medications/{id}/side-effects/{id}	transferred without a recorded flow; its method, query and body are still to be compared
+unasked	*	/api/medications/{id}/inventory/{id}	transferred without a recorded flow; its method, query and body are still to be compared
+unasked	*	/api/medications/{id}/courses/end	transferred without a recorded flow; its method, query and body are still to be compared
+unasked	*	/api/medications/{id}/courses/{id}	transferred without a recorded flow; its method, query and body are still to be compared
+unasked	*	/api/medications/resolved-slots	transferred without a recorded flow; its method, query and body are still to be compared
+unasked	*	/api/insights/metric-status	asked by the pages of other metrics; the flow comes with the first of them
+unasked	*	/api/insights/weight-status	asked by the page of the weight, which is not here yet
+unasked	*	/api/insights/pulse-status	asked by the page of the pulse, which is not here yet
+unasked	*	/api/insights/bmi-status	asked by the page of the weight, which is not here yet
+unasked	*	/api/onboarding/tour	nobody walks the setup here yet; the flow comes with its steps
+unasked	*	/api/auth/me/unit-preference	transferred without a recorded flow; its method, query and body are still to be compared
+unasked	*	/api/auth/me/locale	transferred without a recorded flow; its method, query and body are still to be compared
+unasked	*	/api/auth/me/glucose-unit	transferred without a recorded flow; its method, query and body are still to be compared
+unasked	*	/api/auth/me/devices/{id}	transferred without a recorded flow; its method, query and body are still to be compared
+unasked	*	/api/auth/logout	only sent without a refresh token, which a signed-in phone always has
+unshown	*	learnMore.\(guide.slug)	a state without a capture since the first screens; still to be taken
+unshown	*	insights.bpTimeOfDay.loading	a state without a capture since the first screens; still to be taken
+unshown	*	chart.context.cycle	a state without a capture since the first screens; still to be taken
+unshown	*	chart.context.cycleLegend	a state without a capture since the first screens; still to be taken
+unshown	*	chart.fullscreen.empty	a state without a capture since the first screens; still to be taken
+unshown	*	insights.metric.assessment.failed	a state without a capture since the first screens; still to be taken
+unshown	*	insights.metric.assessment.generated	a state without a capture since the first screens; still to be taken
+unshown	*	medications.recordOnly.badge	a state without a capture since the first screens; still to be taken
+unshown	*	MedicationCard.snoozedUntil	a state without a capture since the first screens; still to be taken
+unshown	*	medications.card.compliance.skeleton.\(medication.id)	a state without a capture since the first screens; still to be taken
+unshown	*	medications.card.compliance.asneeded.\(medicationId)	a state without a capture since the first screens; still to be taken
+unshown	*	medications.course.badge	a state without a capture since the first screens; still to be taken
+unshown	*	med.courses.disabled	a state without a capture since the first screens; still to be taken
+unshown	*	med.courses.retry	a state without a capture since the first screens; still to be taken
+unshown	*	MedicationDetail.menu.\(action.rawValue)	a state without a capture since the first screens; still to be taken
+unshown	*	MedicationDetail.compliance.notApplicable	a state without a capture since the first screens; still to be taken
+unshown	*	med.intake_form.medication	a state without a capture since the first screens; still to be taken
+unshown	*	medications.detail.inventory.runway	a state without a capture since the first screens; still to be taken
+unshown	*	meds.empty.addMedication	a state without a capture since the first screens; still to be taken
+unshown	*	meds.quick.freelog	a state without a capture since the first screens; still to be taken
+unshown	*	medications.deeplink.notFound	a state without a capture since the first screens; still to be taken
+unshown	*	mfa.error	a state without a capture since the first screens; still to be taken
+unshown	*	onboarding.auth.errorBanner	a state without a capture since the first screens; still to be taken
+unshown	*	onboarding.auth.mfaEnrollButton	a state without a capture since the first screens; still to be taken
+unshown	*	onboarding.serverurl.notice	a state without a capture since the first screens; still to be taken
+unshown	*	onboarding.serverURLContinueAnyway	a state without a capture since the first screens; still to be taken
+unshown	*	onboarding.serverURLRetry	a state without a capture since the first screens; still to be taken
+unshown	*	related.retry	a state without a capture since the first screens; still to be taken
+nameless	*	medications.card.compliance.*	the server says "not applicable" and sends a rate of 0 all the same: an empty button without height, on iOS as well

@@ -10,7 +10,14 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.platform.UriHandler
 import androidx.compose.ui.semantics.SemanticsNode
 import androidx.compose.ui.test.ComposeUiTestConfig
 import androidx.compose.ui.test.isRoot
@@ -44,7 +51,9 @@ import kotlinx.serialization.json.Json
 import org.junit.Rule
 import org.junit.rules.ExternalResource
 import org.junit.rules.RuleChain
+import org.junit.rules.TestRule
 import org.junit.runner.RunWith
+import org.junit.runners.model.Statement
 import org.robolectric.ParameterizedRobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
@@ -80,7 +89,14 @@ abstract class ScreenCapture(
     private var keyboard = 0
 
     @get:Rule
-    val rules: RuleChain = RuleChain.outerRule(Phone(variant, size)).around(compose)
+    val rules: RuleChain = RuleChain.outerRule(Phone(variant, size)).around(compose).around(TestRule { test, _ -> Probed(test) })
+
+    /** Every address the screen opened in the browser. */
+    protected val openedAddresses = mutableListOf<String>()
+
+    /** Shows the content from its beginning, as if nobody had been here. */
+    private var showing by mutableIntStateOf(0)
+    private var last: Pair<String, ComposeContentTestRule.() -> Unit>? = null
 
     /**
      * @param moment the time the iOS capture was taken; every clock in the app shows it
@@ -100,7 +116,16 @@ abstract class ScreenCapture(
         val window = compose.activity.findViewById<View>(android.R.id.content)
         ViewCompat.setOnApplyWindowInsetsListener(window) { _, _ -> phoneInsets(window.resources.displayMetrics.density, keyboard) }
         // The whole window: a view that is only as large as its content cuts off what lies beside it.
-        compose.setContent { HLEnvironment { Box(Modifier.fillMaxSize()) { content() } } }
+        val browser = object : UriHandler {
+            override fun openUri(uri: String) {
+                openedAddresses += uri
+            }
+        }
+        compose.setContent {
+            HLEnvironment {
+                CompositionLocalProvider(LocalUriHandler provides browser) { Box(Modifier.fillMaxSize()) { key(showing) { content() } } }
+            }
+        }
         compose.runOnUiThread { ViewCompat.dispatchApplyWindowInsets(window, WindowInsetsCompat.CONSUMED) }
         compose.waitForIdle()
         compose.before()
@@ -125,8 +150,45 @@ abstract class ScreenCapture(
         if (compose.runOnIdle { HLGlassAudit.blind() } > 0) throw AssertionError("$name has glass that looks at nothing: mark the content behind it with hlGlassSource")
         if (HLMissingSymbols.isNotEmpty()) throw AssertionError("not in port/symbols/map.txt: $HLMissingSymbols")
         File(target.path.removeSuffix("png") + "json").writeText(json.encodeToString(CapturedScreen.serializer(), screen) + "\n")
+        last = name to before
         return screen
     }
+
+    /**
+     * After the test, so nothing it asserts is disturbed: does everything on the
+     * screen answer a finger, and does the page stay quiet while it moves? In
+     * one variant, and only where `-Phealthlog.probes=true` asks for it. A probe
+     * never fails a test, `port/probes.py` reads what it wrote.
+     */
+    private inner class Probed(private val test: Statement) : Statement() {
+        override fun evaluate() {
+            test.evaluate()
+            val (name, before) = last ?: return
+            if (variant != CaptureVariant.englishDark || System.getProperty("healthlog.probes") != "true") return
+            val density = compose.activity.resources.displayMetrics.density
+            val prober = ScreenProber(
+                compose, compose.activity, density,
+                showAgain = {
+                    compose.runOnUiThread { showing += 1 }
+                    compose.waitForIdle()
+                    compose.before()
+                    compose.waitForIdle()
+                },
+                opened = { openedAddresses.size },
+            )
+            write(runCatching { prober.run(name) }.getOrElse { ScreenProbe(name, 0, null, emptyList(), stopped = "the probe itself failed: $it") })
+        }
+    }
+
+    private fun write(probe: ScreenProbe) {
+        val target = File("build/outputs/captures/${probe.name}/probe/touch.json")
+        target.parentFile?.mkdirs()
+        target.writeText(json.encodeToString(ScreenProbe.serializer(), probe) + "\n")
+    }
+
+    /** What ran, and how often, during the [frames] of a motion the test drives itself. For `port/probes.py`, like the rest. */
+    protected fun quiet(name: String, frames: Int, runs: Map<String, Int>) =
+        write(ScreenProbe(name, frames, runs.filterValues { it >= frames / 2 }, emptyList(), stopped = null))
 
     /** Puts a keyboard of [height] dp over the lower edge of the window [view] stands in, 0 takes it away. [view] is the `LocalView` of the content. */
     protected fun showKeyboard(height: Int, view: View) {
@@ -154,7 +216,11 @@ abstract class ScreenCapture(
 
         @JvmStatic
         @ParameterizedRobolectricTestRunner.Parameters(name = "{0}")
-        fun variants(): List<Array<Any>> = CaptureVariant.entries.map { arrayOf<Any>(it) }
+        fun variants(): List<Array<Any>> = chosen().map { arrayOf<Any>(it) }
+
+        /** All four, or the ones `-Phealthlog.variants=germanLight,englishDark` names. */
+        private fun chosen(): List<CaptureVariant> =
+            System.getProperty("healthlog.variants").orEmpty().split(",").filter(String::isNotBlank).map(CaptureVariant::valueOf).ifEmpty { CaptureVariant.entries }
     }
 }
 

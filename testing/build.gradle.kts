@@ -23,6 +23,8 @@ dependencies {
     api(libs.compose.ui.test.junit4)
     api(libs.robolectric)
     api(libs.roborazzi)
+    // The world of the iOS UI tests answers below the client.
+    api(libs.okhttp)
     implementation(libs.activity.compose)
 
     testImplementation(libs.navigation3.ui)

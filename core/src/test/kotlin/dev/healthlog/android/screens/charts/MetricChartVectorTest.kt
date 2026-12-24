@@ -7,7 +7,11 @@ import dev.healthlog.android.models.SeriesPoint
 import dev.healthlog.android.models.SeriesReferenceLine
 import dev.healthlog.android.stores.ChartDetailRange
 import dev.healthlog.android.util.Calendar
+import dev.healthlog.android.util.HLWeekStart
+import dev.healthlog.android.util.InMemoryUserDefaults
 import dev.healthlog.android.util.SeriesDayStats
+import dev.healthlog.android.util.SeriesDownsampler
+import dev.healthlog.android.util.bucketFirstDay
 import dev.healthlog.android.util.fromRawValue
 import dev.healthlog.android.util.hlJson
 import kotlinx.serialization.json.JsonArray
@@ -69,5 +73,12 @@ class MetricChartVectorTest {
         val stats = SeriesDayStats(points = row.points(), timeZone = row.zone(), perPoint = row.flag("perPoint"))
         fun list(part: SeriesDayStats.Component?) = part?.let { listOf(it.min, it.max, it.mean, it.median, it.count) }
         mapOf("primary" to list(stats.primary), "secondary" to list(stats.secondary))
+    }
+
+    @Test
+    fun `means of a week, from the day the server names`() = compare("charts", "weeks") { row ->
+        val defaults = InMemoryUserDefaults().also { HLWeekStart.record(weekStart = null, weekStartDay = row.int("iso"), defaults = it) }
+        val means = SeriesDownsampler.aggregate(row.points(), by = SeriesDownsampler.Bucket.week, calendar = Calendar(row.zone()), firstDay = HLWeekStart.bucketFirstDay(defaults))
+        mapOf("starts" to means.map { it.at }, "means" to means.map { it.value })
     }
 }

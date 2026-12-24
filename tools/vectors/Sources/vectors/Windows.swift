@@ -24,6 +24,8 @@ func windowRows() -> [(String, [Row])] {
                 rows.append([
                     "name": name, "medication": text, "zone": zoneName, "now": now,
                     "status": MedicationWindowStatus.reduce(medication: medication, now: now, timeZone: zone(zoneName)).map { "\($0)" },
+                    // An operator with half an hour and an hour and a half.
+                    "strict": MedicationWindowStatus.reduce(medication: medication, now: now, timeZone: zone(zoneName), thresholds: MedicationReminderThresholds(lateMinutes: 30, missedMinutes: 90)).map { "\($0)" },
                     "fallback": MedicationWindowStatus.serverOverdueFallback(medication: medication, now: now).map { "\($0)" },
                 ])
             }

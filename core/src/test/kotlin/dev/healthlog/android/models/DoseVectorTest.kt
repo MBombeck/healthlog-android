@@ -92,6 +92,7 @@ class DoseVectorTest {
         val now = row.instant("now")
         mapOf(
             "status" to MedicationWindowStatus.reduce(medication, now = now, timeZone = row.zone())?.name,
+            "strict" to MedicationWindowStatus.reduce(medication, now = now, timeZone = row.zone(), thresholds = MedicationReminderThresholds(30, 90))?.name,
             "fallback" to MedicationWindowStatus.serverOverdueFallback(medication, now = now)?.name,
         )
     }

@@ -132,6 +132,14 @@ object OwnDoseWrite {
     @Volatile
     var onRecorded: (suspend (Dose) -> Unit)? = null
 
+    /**
+     * A dose announced as recorded was given up by the outbox: it was never
+     * saved and is open again. iOS also says whether the write was to change a
+     * take into a skip; here such a change never waits, so it cannot be given up.
+     */
+    @Volatile
+    var onGivenUp: (suspend (Dose) -> Unit)? = null
+
     /** Null for an extra dose: the planned one is still open. */
     fun dose(medicationId: String, sent: Instant?, pin: Instant?, answered: IntakeAnsweredSlot, skipped: Boolean): Dose? {
         if (answered == IntakeAnsweredSlot.NoSlot) return null

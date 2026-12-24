@@ -32,6 +32,8 @@ data class WorkoutIngestDTO(
     val externalId: String? = null,
     val samples: List<Sample>? = null,
     val route: Route? = null,
+    /** The zones of the health store. Set only while the server lists [WorkoutHeartRateZones.capability]; left out otherwise. */
+    val heartRateZones: WorkoutHeartRateZones? = null,
 ) {
     @Serializable
     data class Sample(val t: WireDate, val hr: Int? = null)

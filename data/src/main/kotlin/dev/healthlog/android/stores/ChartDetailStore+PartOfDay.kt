@@ -23,6 +23,8 @@ data class PartOfDayChart(
     /** Stays up, dimmed, while the next one is read. */
     val series: MeasurementSeries? = null,
     internal val seriesKey: Key? = null,
+    /** When [series] was read. */
+    internal val readAt: Instant? = null,
     /** The server cannot do it. The choice goes for this visit. */
     val isUnsupported: Boolean = false,
 ) {
@@ -55,6 +57,7 @@ suspend fun ChartDetailStore.loadPartOfDay(now: Instant = HLClock.now(), calenda
         partOfDayChart = partOfDayChart.copy(
             series = MeasurementSeries(kind = MetricKind.bloodPressure, points = points, stats = MetricChartMath.statsFor(points)),
             seriesKey = key,
+            readAt = now,
             phase = PartOfDayChart.Phase.loaded,
         )
     } catch (cancellation: CancellationException) {

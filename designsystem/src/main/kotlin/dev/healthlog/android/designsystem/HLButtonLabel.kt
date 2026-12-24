@@ -13,12 +13,14 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
 object HLButtonLabel {
@@ -48,19 +50,26 @@ fun HLButtonLabel(
     systemImage: String? = null,
     variant: HLButton.Variant = HLButton.Variant.primary,
     size: HLButton.Size = HLButton.Size.regular,
+    width: HLButton.Width = HLButton.Width.full,
     isLoading: Boolean = false,
 ) {
+    val rowSize = LocalHlButtonRowSize.current
+    // A button in a small row is the compact form whatever it was given.
+    val size = if (rowSize == HLButtonRowSize.small) HLButton.Size.compact else size
+    // Null keeps the whole width: a full button always, a fitted one on the phone.
+    val widthLimit = if (width == HLButton.Width.fitted) HLLayout.actionWidthLimit(LocalHlPageContentWidth.current, LocalDynamicTypeSize.current) else null
     val isEnabled = LocalIsEnabled.current
-    val onboardingSize = LocalHlButtonOnboardingSize.current
+    val onboardingSize = LocalHlButtonOnboardingSize.current && rowSize != HLButtonRowSize.small
     val shape = RoundedRectangle(HLRadius.md)
     val ink = textForegroundStyle(variant, isEnabled)
     Box(
         modifier
+            .widthIn(max = widthLimit ?: Dp.Unspecified)
             .fillMaxWidth()
             .clip(shape)
             .background(background(variant, isEnabled))
             .strokeBorder(HLText.tertiary.opacity(0.25), 1.dp, shape)
-            .padding(horizontal = HLSpace.lg)
+            .padding(horizontal = if (rowSize == HLButtonRowSize.small) HLSpace.md else HLSpace.lg)
             .heightIn(min = HLButton.height(variant, size, onboardingSize)),
         contentAlignment = Alignment.Center,
     ) {
@@ -184,5 +193,3 @@ private fun spinnerTint(variant: HLButton.Variant): Color = when (variant) {
     HLButton.Variant.secondary, HLButton.Variant.ghost -> HLText.primary
     HLButton.Variant.restrained -> HLText.secondary
 }
-
-// omitted: HLSpace.md 0 of 1: the side margin of the three small buttons of HLButtonRow, which comes with its first page

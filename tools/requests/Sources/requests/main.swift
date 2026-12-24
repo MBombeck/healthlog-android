@@ -329,6 +329,7 @@ if ProcessInfo.processInfo.arguments.contains("-uitest-auth-journey") { await si
     await storeFlows()
     await bodyDataFlows()
     await vaultFlows()
+    await server151Flows()
 }
 for flow in flows {
     let data = try JSONSerialization.data(withJSONObject: flow, options: [.prettyPrinted, .sortedKeys, .withoutEscapingSlashes])

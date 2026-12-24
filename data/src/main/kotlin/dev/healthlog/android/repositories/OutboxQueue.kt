@@ -340,3 +340,6 @@ class OutboxQueue(
 // omitted: bearerToken, authorizationHeader, validatesCredentialGeneration: fields of AuthLease
 // omitted: legacyWrite: a name older rows of iOS have; there are none here
 // omitted: container: the ModelContainer of SwiftData
+// inlined: landedPeerIDs, withDiastolicId: diastolicLanded keeps the id of the second row and writes it into a waiting correction
+// omitted: replacesTake: see MedicationsRepository+WireBodies.kt
+// inlined: replayTrigger: onTurnWaiting

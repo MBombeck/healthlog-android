@@ -1,5 +1,6 @@
 package dev.healthlog.android.screens.glp1
 
+import dev.healthlog.android.models.Medication
 import dev.healthlog.android.models.UnknownServerEnumLog
 import dev.healthlog.android.util.RawRepresentable
 import dev.healthlog.android.util.fromRawValue
@@ -63,6 +64,24 @@ enum class SideEffectKind(override val rawValue: String) : RawRepresentable {
                 cognitive -> listOf(brainFog, dizziness, headache, lowMood, lowEnergy)
                 glp1Specific -> listOf(earlySatiety, gastroparesisLike, dysgeusia, gallbladderDiscomfort)
             }
+
+        companion object {
+            /**
+             * The groups offered for one medication. The server takes every entry
+             * for every one; a tablet is just not asked about its injection site,
+             * and only a GLP-1 medication about what is grouped under that class.
+             */
+            fun offered(`for`: Medication): List<Category> {
+                val isGLP1 = `for`.treatmentClass?.uppercase() == "GLP1"
+                return entries.filter { category ->
+                    when (category) {
+                        injectionSite -> `for`.isInjection
+                        glp1Specific -> isGLP1
+                        gastrointestinal, metabolic, cognitive -> true
+                    }
+                }
+            }
+        }
 
         fun pickerKinds(headacheOffered: Boolean): List<SideEffectKind> = if (headacheOffered) kinds else kinds - headache
     }

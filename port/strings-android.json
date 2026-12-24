@@ -1,5 +1,5 @@
 {
-  "about": "Texts that differ on Android, texts that only Android has, and texts that name Apple and stay. \"ios\" is the English text a wording replaces: when iOS changes it, strings.py asks for a new decision. \"corrected\" holds what a language of iOS says wrong, with the text it replaces: when iOS changes that one, strings.py stops, and the correction goes if iOS is right by then. A choice in braces follows the number before it, for one, few and many. Every other text comes from the iOS catalogue unchanged. strings.py --apple lists what is still undecided.",
+  "about": "Texts that differ on Android, texts that only Android has, and texts that name Apple and stay. \"ios\" is the English text a wording replaces: when iOS changes it, strings.py asks for a new decision. \"corrected\" holds what a language of iOS says wrong, with the text it replaces: when iOS changes that one, strings.py stops, and the correction goes if iOS is right by then. A choice in braces follows the number before it, for one, few and many. \"leaving\" holds texts iOS has dropped and a page here still shows: the page gets the new text when it follows, and strings.py asks for the entry to go with its last caller. Every other text comes from the iOS catalogue unchanged. strings.py --apple lists what is still undecided.",
   "texts": {
     "Apple Health, Withings, WHOOP, Oura": {
       "ios": "Apple Health, Withings, WHOOP, Oura",
@@ -80,26 +80,6 @@
       "nl": "Dagelijkse doelen voor voedingsstoffen zijn de EFSA-referentiewaarden voor volwassenen (Population Reference Intake, Adequate Intake of Upper Level, zoals aangegeven). Gegevens over inname komen uit Health Connect.",
       "ru": "Суточные цели по нутриентам это Диетические референсные значения EFSA для взрослых (популяционное референсное потребление, адекватное потребление или верхний уровень, как указано). Данные о приёме поступают из Health Connect.",
       "zh-Hans": "每日营养素目标是 EFSA 的成人膳食参考值（按标注分别为人群参考摄入量、适宜摄入量或上限）。摄入数据来自 Health Connect。"
-    },
-    "Push notifications active": {
-      "ios": "Push notifications active",
-      "en": "Notifications are on",
-      "de": "Mitteilungen sind an",
-      "es": "Las notificaciones están activadas",
-      "ko": "알림이 켜져 있어요",
-      "nl": "Meldingen staan aan",
-      "ru": "Уведомления включены",
-      "zh-Hans": "通知已开启"
-    },
-    "Push notifications blocked": {
-      "ios": "Push notifications blocked",
-      "en": "Notifications are off",
-      "de": "Mitteilungen sind aus",
-      "es": "Las notificaciones están desactivadas",
-      "ko": "알림이 꺼져 있어요",
-      "nl": "Meldingen staan uit",
-      "ru": "Уведомления выключены",
-      "zh-Hans": "通知已关闭"
     },
     "iOS is not showing banners right now. Re-enable them below.": {
       "ios": "iOS is not showing banners right now. Re-enable them below.",
@@ -380,26 +360,6 @@
       "nl": "Health Connect niet verbonden",
       "ru": "Health Connect не подключён",
       "zh-Hans": "未连接 Health Connect"
-    },
-    "HealthLog can't read your Apple Health data. Tap to connect.": {
-      "ios": "HealthLog can't read your Apple Health data. Tap to connect.",
-      "en": "HealthLog can't read your data in Health Connect. Tap to connect.",
-      "de": "HealthLog kann deine Daten in Health Connect nicht abrufen. Tippe zum Verbinden.",
-      "es": "HealthLog no puede leer tus datos de Health Connect. Toca para conectar.",
-      "ko": "HealthLog가 Health Connect의 데이터를 읽을 수 없어요. 탭해서 연결해 주세요.",
-      "nl": "HealthLog kan je gegevens in Health Connect niet lezen. Tik om te verbinden.",
-      "ru": "HealthLog не может прочитать ваши данные в Health Connect. Коснитесь, чтобы подключить.",
-      "zh-Hans": "HealthLog 无法读取你在 Health Connect 中的数据。轻点以连接。"
-    },
-    "You declined Apple Health. Tap to allow it in iPhone Settings.": {
-      "ios": "You declined Apple Health. Tap to allow it in Settings.",
-      "en": "You declined Health Connect. Tap to allow it in Settings.",
-      "de": "Du hast Health Connect abgelehnt. Tippe, um es in den Einstellungen freizugeben.",
-      "es": "Rechazaste Health Connect. Toca para permitirlo en Ajustes.",
-      "ko": "Health Connect 접근을 거부했어요. 탭해서 설정에서 허용하세요.",
-      "nl": "Je hebt Health Connect geweigerd. Tik om het toe te staan in de instellingen.",
-      "ru": "Вы отклонили доступ к Health Connect. Коснитесь, чтобы разрешить его в настройках.",
-      "zh-Hans": "你拒绝了 Health Connect。轻点以在设置中允许。"
     },
     "Read and write access to vitals": {
       "ios": "Read and write access to vitals",
@@ -1578,6 +1538,80 @@
       "nl": "Health Connect deelt alleen de laatste 30 dagen met HealthLog. Oudere waarden in HealthLog blijven behouden.",
       "ru": "Health Connect передаёт HealthLog только последние 30 дней. Более старые значения в HealthLog сохраняются.",
       "zh-Hans": "Health Connect 只向 HealthLog 提供最近 30 天的数据。HealthLog 中更早的数值会保留。"
+    }
+  },
+  "leaving": {
+    "HealthLog can't read your Apple Health data. Tap to connect.": {
+      "en": "HealthLog can't read your data in Health Connect. Tap to connect.",
+      "de": "HealthLog kann deine Daten in Health Connect nicht abrufen. Tippe zum Verbinden.",
+      "es": "HealthLog no puede leer tus datos de Health Connect. Toca para conectar.",
+      "ko": "HealthLog가 Health Connect의 데이터를 읽을 수 없어요. 탭해서 연결해 주세요.",
+      "nl": "HealthLog kan je gegevens in Health Connect niet lezen. Tik om te verbinden.",
+      "ru": "HealthLog не может прочитать ваши данные в Health Connect. Коснитесь, чтобы подключить.",
+      "zh-Hans": "HealthLog 无法读取你在 Health Connect 中的数据。轻点以连接。"
+    },
+    "Open settings": {
+      "de": "Einstellungen öffnen",
+      "en": "Open settings",
+      "nl": "Open instellingen",
+      "ko": "설정 열기",
+      "es": "Abrir ajustes",
+      "ru": "Открыть настройки",
+      "zh-Hans": "打开设置"
+    },
+    "Revoke": {
+      "de": "Widerrufen",
+      "en": "Revoke",
+      "nl": "Intrekken",
+      "ko": "해지",
+      "es": "Revocar",
+      "ru": "Отозвать",
+      "zh-Hans": "撤销"
+    },
+    "You declined Apple Health. Tap to allow it in iPhone Settings.": {
+      "en": "You declined Health Connect. Tap to allow it in Settings.",
+      "de": "Du hast Health Connect abgelehnt. Tippe, um es in den Einstellungen freizugeben.",
+      "es": "Rechazaste Health Connect. Toca para permitirlo en Ajustes.",
+      "ko": "Health Connect 접근을 거부했어요. 탭해서 설정에서 허용하세요.",
+      "nl": "Je hebt Health Connect geweigerd. Tik om het toe te staan in de instellingen.",
+      "ru": "Вы отклонили доступ к Health Connect. Коснитесь, чтобы разрешить его в настройках.",
+      "zh-Hans": "你拒绝了 Health Connect。轻点以在设置中允许。"
+    },
+    "seizures.plan.webHint": {
+      "de": "Den Notfallplan und das Notfallmedikament legst du im Web fest.",
+      "en": "You set the emergency plan and the rescue medication on the web.",
+      "nl": "Het noodplan en de noodmedicatie stel je in op het web in.",
+      "ko": "응급 계획과 응급약은 웹에서 설정해요.",
+      "es": "El plan de emergencia y la medicación de rescate se configuran en la web.",
+      "ru": "Экстренный план и экстренное лекарство вы задаёте в веб-версии.",
+      "zh-Hans": "急救预案与急救用药在网页上设置。"
+    },
+    "seizures.types.noPlan": {
+      "de": "Kein Notfallplan gespeichert.",
+      "en": "No emergency plan saved.",
+      "nl": "Geen noodplan opgeslagen.",
+      "ko": "저장된 응급 계획이 없어요.",
+      "es": "No hay plan de emergencia guardado.",
+      "ru": "Экстренный план не сохранён.",
+      "zh-Hans": "未保存急救预案。"
+    },
+    "vaccinations.deleteDescription": {
+      "de": "Der Eintrag wird aus deinem Impfpass entfernt. Ein geplanter Auffrischungs-Reminder bleibt bestehen.",
+      "en": "The entry is removed from your record. A planned booster reminder stays.",
+      "nl": "De registratie wordt uit je dossier verwijderd. Een geplande boosterherinnering blijft staan.",
+      "ko": "기록에서 항목이 사라져요. 예정된 추가 접종 알림은 그대로 남아요.",
+      "es": "La entrada se elimina de tu registro. Un recordatorio de refuerzo programado se mantiene.",
+      "ru": "Запись будет удалена из вашей истории. Запланированное напоминание о ревакцинации останется.",
+      "zh-Hans": "该条目将从记录中移除。已安排的加强针提醒会保留。"
+    },
+    "vaccinations.deleteTitle": {
+      "de": "Impfung löschen?",
+      "en": "Delete this vaccination?",
+      "nl": "Deze vaccinatie verwijderen?",
+      "ko": "이 예방접종 기록을 삭제할까요?",
+      "es": "¿Eliminar esta vacuna?",
+      "ru": "Удалить эту вакцинацию?",
+      "zh-Hans": "删除这条接种记录？"
     }
   },
   "kept": {

@@ -84,7 +84,7 @@ class YearOverYearTest {
 
     private fun shows(now: Double, spoken: String) {
         val api = Warm(now)
-        val store = ChartDetailStore(MetricKind.bodyTemperature, MeasurementsRepository(api), MetricInsightsRepository(api), resolveLocale = { "en" })
+        val store = ChartDetailStore(MetricKind.bodyTemperature, MeasurementsRepository(api), MetricInsightsRepository(api))
         compose.setContent {
             LaunchedEffect(Unit) { store.load() }
             HLEnvironment { HeroStrip(store, UnitPreferences.standard.copy(system = HLUnitPreference.imperial)) }

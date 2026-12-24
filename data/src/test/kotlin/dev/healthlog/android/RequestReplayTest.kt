@@ -205,7 +205,7 @@ class RequestReplayTest : ReplayTest() {
         )
         repo.update("med-1", MedicationsRepository.MedicationPatch(name = "Lisinopril", dose = "20 mg"))
         repo.update("med-1", MedicationsRepository.MedicationPatch(active = false))
-        repo.delete("med-1")
+        repo.archive("med-1")
     }
 
     @Test

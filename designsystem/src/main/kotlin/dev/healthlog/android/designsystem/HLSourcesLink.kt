@@ -68,3 +68,4 @@ fun HLSourcesLink(topic: MedicalSourceTopic, modifier: Modifier = Modifier, styl
 
 // inlined: HLSpace.xxs 1 of 2, font hlCaption2 1 of 2: one row for both orders of book and words
 // omitted: HLSpace.md 0 of 1: the reach of the tap area; Android takes taps up to 48 dp around it
+// omitted: hlAnchored: a popover in a regular window of an iPad; here it is the sheet above

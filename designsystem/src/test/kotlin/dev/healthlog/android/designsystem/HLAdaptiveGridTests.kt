@@ -42,8 +42,10 @@ class HLAdaptiveGridTests {
                 if (columns > 1) assertTrue("$width $minimum", (width - HLLayout.tileGap * (columns - 1)) / columns >= minimum)
             }
             val columns = columns(width, 240.dp, 3)
-            assertTrue(HLAdaptiveGrid.tileWidth(width, columns) <= HLLayout.tileMaxWidth)
+            val tile = HLAdaptiveGrid.tileWidth(width, columns)
+            if (columns > 1) assertTrue(tile <= HLLayout.tileMaxWidth) else assertEquals("one column fills", width, tile)
             assertTrue(HLAdaptiveGrid.rowWidth(width, columns) <= width + 0.001.dp)
+            assertEquals("without a cap the row fills its width", width.value, HLAdaptiveGrid.rowWidth(width, columns, maximum = null).value, 0.001f)
         }
     }
 

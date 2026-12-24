@@ -62,7 +62,14 @@ data class SymptomDefinition(
     val sortOrder: Int = 0,
     val isActive: Boolean = true,
     val recent: SymptomRecentUse? = null,
+    /** The name of the icon in the server's list; null for none. */
+    val icon: String? = null,
+    /** The code of a symptom the health store brought in (`FEVER`); null for one the person named. */
+    val code: String? = null,
 ) {
+    val isBuiltIn: Boolean
+        get() = code != null
+
     internal object Serializer : HandWrittenCodable<SymptomDefinition>("SymptomDefinition") {
         override fun init(c: KeyedDecodingContainer) = SymptomDefinition(
             id = c.decodeIfPresent<String>("id") ?: "",
@@ -70,6 +77,8 @@ data class SymptomDefinition(
             sortOrder = c.decodeIfPresent<Int>("sortOrder") ?: 0,
             isActive = c.decodeIfPresent<Boolean>("isActive") ?: true,
             recent = tryOrNull { c.decodeIfPresent<SymptomRecentUse>("recent") },
+            icon = tryOrNull { c.decodeIfPresent<String>("icon") },
+            code = tryOrNull { c.decodeIfPresent<String>("code") },
         )
     }
 }

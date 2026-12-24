@@ -247,6 +247,9 @@ data class SideEffectEntrySnapshot(
     /** The same as [id] for one that only the server has. */
     val serverID: String? = null,
 ) {
+    /** The same entry, now known to the server as [serverID]. */
+    fun mirrored(`as`: String): SideEffectEntrySnapshot = copy(serverID = `as`)
+
     /** Null for a text no version of the app has written. */
     val kind: SideEffectKind?
         get() = SideEffectKind.fromStoredRaw(kindRaw)

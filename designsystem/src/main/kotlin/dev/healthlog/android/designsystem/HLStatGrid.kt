@@ -18,12 +18,27 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import java.util.Locale
 import kotlin.math.max
 import kotlin.math.min
 
 /** One key figure of a statistic: a label over a value, the unit under it. An empty unit draws no line. */
-data class HLStatCell(val label: String, val value: String, val unit: String? = null) {
+data class HLStatCell(
+    val label: String,
+    val value: String,
+    val unit: String? = null,
+    /** One quiet line under the figure, for what belongs to it alone (the usual range under the usual value). */
+    val note: String? = null,
+) {
     val id: String get() = label
+
+    companion object {
+        /** A cell for a number with its unit, written as [HLValueText] writes it. A length of time comes as finished text in [value]. */
+        operator fun invoke(label: String, value: Double, unit: HLUnit, fractionDigits: IntRange? = null, note: String? = null, locale: Locale = Locale.getDefault()): HLStatCell {
+            val parts = HLValueFormat.parts(value, unit, fractionDigits, locale)
+            return HLStatCell(label, parts.number, (parts.leading + parts.trailing).trim(), note)
+        }
+    }
 }
 
 object HLStatGrid {
@@ -35,11 +50,21 @@ object HLStatGrid {
     /** From the accessibility sizes on the cells stand two by two. */
     fun stacks(size: DynamicTypeSize): Boolean = size.isAccessibilitySize
 
-    /** Cells per row at a measured [width]; unmeasured all of them, two from the accessibility sizes on. */
-    fun columns(count: Int, at: DynamicTypeSize, width: Dp? = null): Int {
-        val maximum = max(1, if (stacks(at)) min(2, count) else count)
+    /**
+     * Cells per row at a measured [width]; unmeasured all of them, two from the
+     * accessibility sizes on. Cells that carry a word ([minimum] from
+     * [HLLayout.statCellWideMinWidth] on) need more room there, and from AX3 on
+     * the row to themselves.
+     */
+    fun columns(count: Int, at: DynamicTypeSize, width: Dp? = null, minimum: Dp = HLLayout.statCellMinWidth): Int {
+        val holdsWords = minimum >= HLLayout.statCellWideMinWidth
+        val maximum = if (holdsWords) HLAdaptiveGrid.maximumColumns(max(1, count), at) else max(1, if (stacks(at)) min(2, count) else count)
         if (width == null) return maximum
-        return HLAdaptiveGrid.columns(width, minimum = HLLayout.statCellMinWidth, maximum = maximum, spacing = HLLayout.statCellGap)
+        return HLAdaptiveGrid.columns(
+            width, count,
+            minimum = if (holdsWords && stacks(at)) maxOf(minimum, HLLayout.statCellWideLargeTypeMinWidth) else minimum,
+            maximum = maximum, spacing = HLLayout.statCellGap, avoidsLoneTile = true,
+        )
     }
 
     /** The cells cut into rows of [columns]. */
@@ -55,7 +80,10 @@ object HLStatGrid {
  * series, each under a small heading. The cells of a row share one height.
  */
 @Composable
-fun HLStatGrid(sections: List<HLStatGrid.Section>, modifier: Modifier = Modifier) {
+fun HLStatGrid(sections: List<HLStatGrid.Section>, modifier: Modifier = Modifier) = StatGrid(sections, HLLayout.statCellMinWidth, modifier)
+
+@Composable
+private fun StatGrid(sections: List<HLStatGrid.Section>, minimumCellWidth: Dp, modifier: Modifier) {
     val containerGap = LocalHlContainerGap.current
     val typeSize = LocalDynamicTypeSize.current
     BoxWithConstraints(modifier.fillMaxWidth()) {
@@ -70,17 +98,18 @@ fun HLStatGrid(sections: List<HLStatGrid.Section>, modifier: Modifier = Modifier
                     } else if (index > 0) {
                         Box(Modifier.height(HLLayout.statCellGap))
                     }
-                    StatRows(HLStatGrid.rows(section.cells, HLStatGrid.columns(section.cells.size, typeSize, width)), HLStatGrid.columns(section.cells.size, typeSize, width))
+                    val columns = HLStatGrid.columns(section.cells.size, typeSize, width, minimumCellWidth)
+                    StatRows(HLStatGrid.rows(section.cells, columns), columns)
                 }
             }
         }
     }
 }
 
-/** One row, optionally under a heading. */
+/** One row, optionally under a heading. Cells with a word or a length of time take [HLLayout.statCellWideMinWidth] as [minimumCellWidth]. */
 @Composable
-fun HLStatGrid(cells: List<HLStatCell>, modifier: Modifier = Modifier, title: String? = null) =
-    HLStatGrid(listOf(HLStatGrid.Section(cells, title)), modifier)
+fun HLStatGrid(cells: List<HLStatCell>, modifier: Modifier = Modifier, title: String? = null, minimumCellWidth: Dp = HLLayout.statCellMinWidth) =
+    StatGrid(listOf(HLStatGrid.Section(cells, title)), minimumCellWidth, modifier)
 
 /** Every cell of a row takes the height of the tallest. */
 @Composable
@@ -106,8 +135,8 @@ object HLStatTile {
     /** Lines a value takes: one, or one per part of a length of time written over two lines. */
     fun valueLineLimit(value: String): Int = value.split("\n").size
 
-    /** What is read aloud: label, value, unit. */
-    fun spokenText(cell: HLStatCell): String = listOfNotNull(cell.label, cell.value, cell.unit).filter { it.isNotEmpty() }.joinToString(" ")
+    /** What is read aloud: label, value, unit, note. */
+    fun spokenText(cell: HLStatCell): String = listOfNotNull(cell.label, cell.value, cell.unit, cell.note).filter { it.isNotEmpty() }.joinToString(" ")
 }
 
 /** One cell of [HLStatGrid] on the recessed surface. Up to the accessibility sizes a value shrinks rather than wraps, from there on it wraps. */
@@ -134,6 +163,9 @@ fun HLStatTile(cell: HLStatCell, modifier: Modifier = Modifier) {
         }
         if (!cell.unit.isNullOrEmpty()) {
             Text(cell.unit, HLTextRole.compactUnit, lineLimit = if (wraps) null else 1, minimumScaleFactor = scale, multilineTextAlignment = TextAlign.Center)
+        }
+        if (!cell.note.isNullOrEmpty()) {
+            Text(cell.note, HLTextRole.compactUnit, lineLimit = if (wraps) null else HLStatTile.labelLineLimit, minimumScaleFactor = scale, multilineTextAlignment = TextAlign.Center)
         }
     }
 }

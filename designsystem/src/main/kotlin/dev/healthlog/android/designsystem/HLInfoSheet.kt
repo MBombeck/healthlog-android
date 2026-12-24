@@ -201,7 +201,7 @@ private fun SectionCard(title: String, paragraphs: List<String>) = CardChrome(HL
 
 @Composable
 private fun RowLabel(systemImage: String, title: String, trailing: String) {
-    Row(Modifier.fillMaxWidth().heightIn(min = 44.dp), horizontalArrangement = Arrangement.spacedBy(HLSpace.md), verticalAlignment = Alignment.CenterVertically) {
+    Row(Modifier.fillMaxWidth().heightIn(min = HLHitTarget.minimum), horizontalArrangement = Arrangement.spacedBy(HLSpace.md), verticalAlignment = Alignment.CenterVertically) {
         HlInfoIconColumn(Modifier.clearAndSetSemantics {}) { Image(systemImage, font = Font.hlIcon(HLIconSize.md), foregroundStyle = HLText.secondary) }
         Text(title, HLTextRole.prose, Modifier.weight(1f))
         Image(trailing, Modifier.clearAndSetSemantics {}, Font.hlIcon(HLIconSize.sm), HLText.tertiary)
@@ -225,7 +225,7 @@ fun HLSourceRow(name: String, year: Int?, caveatKey: String?, url: String, modif
             stateDescription = name
         },
     ) {
-        Row(Modifier.fillMaxWidth().heightIn(min = 44.dp), horizontalArrangement = Arrangement.spacedBy(HLSpace.md)) {
+        Row(Modifier.fillMaxWidth().heightIn(min = HLHitTarget.minimum), horizontalArrangement = Arrangement.spacedBy(HLSpace.md)) {
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(HLSpace.xxs)) {
                 Row(horizontalArrangement = Arrangement.spacedBy(HLSpace.xs)) {
                     Text(name, HLTextRole.rowTitle, Modifier.weight(1f, fill = false).alignByBaseline())

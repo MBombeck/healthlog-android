@@ -18,6 +18,8 @@ import dev.healthlog.android.util.nilIfEmpty
 import dev.healthlog.android.util.tryOrNull
 import dev.healthlog.android.util.url
 import dev.healthlog.android.widgetshared.MedicationCapabilities
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.withContext
 
 /** Why the device forgets the account. */
 enum class LogoutReason {
@@ -43,28 +45,30 @@ val AppContainer.logoutClearables: List<LogoutClearable>
     get() = listOf(
         medicationsStore, medicationVisibilityStore, insightsTargetsStore, insightsStore, settingsStore, moduleGate, undoCoordinator,
         disclaimerAckStore, onboardingTourStore, mfaEnrollmentGateStore, syncStateStore, alreadyTakenNotice,
-        allergiesStore, familyHistoryStore, illnessStore, vaccinationsStore, seizuresStore, environmentStore, diabetesStore,
+        allergiesStore, familyHistoryStore, illnessStore, vaccinationsStore, visitsStore, practitionersStore, seizuresStore, environmentStore, diabetesStore,
         moodStore, moodRelationsStore, moodTagCatalogStore, moodTagManagementStore, mentalHealthStore, cycleStore,
         setupStore, coachAboutMeStore,
         aiCapabilityGate, aiConsentStore, aiProviderStore, avatarStore, accountSecurityStore, sessionsStore, passkeyManagementStore, sourcePriorityStore,
         withingsIntegrationStore, whoopIntegrationStore, ouraIntegrationStore, polarIntegrationStore, fitbitIntegrationStore, stravaIntegrationStore, nightscoutIntegrationStore,
     ) + bodyData.logoutClearables + overview.logoutClearables
 
-/** The one wipe, whatever the reason. */
-suspend fun AppContainer.performFullLocalLogout(reason: LogoutReason) {
+/**
+ * The one wipe, whatever the reason. Nothing cuts it short: a refused token may
+ * be found out by a load this very wipe ends, or by a page that goes away with
+ * the session, and half a wipe leaves the rest of the account behind.
+ */
+suspend fun AppContainer.performFullLocalLogout(reason: LogoutReason) = withContext(NonCancellable) { wipeEverything(reason) }
+
+private suspend fun AppContainer.wipeEverything(reason: LogoutReason) {
     // Nothing under way may write any more.
     authenticatedSessionRegistry.invalidate()
     overview.cancelDailyReload()
     healthSync?.sessionEnded()
     // The key to the health data belongs to the account. The same one gets it back with the next sign-in, another one never.
     if (reason.clearsOutbox) healthSync?.disconnect(tellsServer = reason == LogoutReason.switchServer)
-    // Before the stores: a store that is asked again would paint the stored rows.
-    swr.invalidateAll()
-    insightsTargetsRepo.invalidateCache()
-    overview.invalidateCaches()
+    // Before the stores: a store that is asked again would paint the stored rows, and no load of the leaving account writes into one.
+    endReadsAndPurgeCaches()
     overview.sweepReportFiles(all = true)
-    // Holds the names of tags a person made.
-    moodTagCatalogRepo.invalidateCache()
     api.purgeCachedResponses()
     if (reason.clearsOutbox) {
         outbox.clearAll()
@@ -76,6 +80,7 @@ suspend fun AppContainer.performFullLocalLogout(reason: LogoutReason) {
     }
     unauthorizedRef.reset()
     bodyData.wipe(reason)
+    overview.coachConversationStore.wipe()
     if (reason == LogoutReason.accountDeleted) {
         medicationVisibilityStore.wipeSelection()
         tryOrNull { keychain.remove(KeychainKey.localFilesKey) }
@@ -148,8 +153,6 @@ private fun AppContainer.isServerOfSession(typed: URL): Boolean {
 /** From `AppContainer+HealthKitLifecycle.swift`: everything learned about the last server is forgotten. */
 suspend fun AppContainer.reloadEnvironment() {
     val resolved = AppEnvironment.resolve(keychain = keychain)
-    environment = resolved
-    backendAvailability.hasServerAddress = resolved.isServerConfigured
     medicationSlotGate.forget()
     MedicationCapabilities.forget(defaults)
     MedicationReminderThresholds.forget(defaults)
@@ -159,10 +162,31 @@ suspend fun AppContainer.reloadEnvironment() {
     KnownServerVersion.forget(defaults)
     TreatmentSeriesCapability.forget(defaults)
     QuestionnaireWordingCatalog.forget()
+    adopt(resolved)
+}
+
+/**
+ * Reads the address again that the Keystore could not give at the start. True
+ * when there is nothing left to wait for. What was learned about the server
+ * stays: it is the same one.
+ */
+suspend fun AppContainer.resolveSealedEnvironment(): Boolean {
+    if (!environment.isAddressSealed) return true
+    val resolved = AppEnvironment.resolve(keychain = keychain)
+    if (resolved.isAddressSealed) return false
+    adopt(resolved)
+    return true
+}
+
+/** The environment in the three places that hold it. */
+private suspend fun AppContainer.adopt(resolved: AppEnvironment) {
+    environment = resolved
+    backendAvailability.hasServerAddress = !resolved.lacksServerAddress
     api.setEnvironment(resolved)
 }
 
 // omitted: clearsLocalRepos, clearsLegacyStandaloneStore: iOS kept data without a server once; this app never did
 // omitted: drainAuthenticatedSessionWork: work of the steps page, which comes with it; every other task carries a lease
 // inlined: sessionEndedNoticeHook: localReminders says it
-// omitted: wipeCoachChatOnLogout, clearSkipRegister: the chat of the coach and the skipped rows of Apple Health, with those packages
+// inlined: wipeCoachChatOnLogout: the wipe of CoachConversationStore
+// omitted: clearSkipRegister, forgetSensitiveHealthSwitches: the skipped rows and the switches of Apple Health

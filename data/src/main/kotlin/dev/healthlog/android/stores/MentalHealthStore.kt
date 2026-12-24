@@ -341,3 +341,5 @@ class MentalHealthStore(
 // omitted: submitStarted: a signpost for Instruments, a tool of iOS
 // omitted: seedForTesting, applyOfflineResultForTesting: tests answer the request instead
 // inlined: setFunctionalDifficulty: `answerFunctional`; that name is the setter of the property for Java
+// omitted: appleHealth: the copy of a questionnaire in Apple Health; Health Connect has no such record
+// omitted: onSubmitted: asks for a review in the App Store no sooner than after a bad moment; this app asks for none

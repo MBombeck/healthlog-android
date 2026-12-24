@@ -34,11 +34,12 @@ import dev.healthlog.android.designsystem.localizedString
 import dev.healthlog.android.designsystem.rememberDeleteMenuEntry
 import dev.healthlog.android.models.Vaccination
 import dev.healthlog.android.models.VaccinationPermissions
+import dev.healthlog.android.stores.PractitionersStore
 import dev.healthlog.android.stores.VaccinationsStore
 
 /** One dose with everything that is known about it. */
 @Composable
-fun VaccinationDetailScreen(store: VaccinationsStore, doseID: String, permissions: VaccinationPermissions, onBack: () -> Unit) {
+fun VaccinationDetailScreen(store: VaccinationsStore, addressBook: PractitionersStore, doseID: String, permissions: VaccinationPermissions, onBack: () -> Unit) {
     val dose = store.vaccination(id = doseID)
     var showEdit by rememberSaveable { mutableStateOf(false) }
     LaunchedEffect(doseID) { if (!store.hasLoaded) store.load() }
@@ -63,7 +64,7 @@ fun VaccinationDetailScreen(store: VaccinationsStore, doseID: String, permission
             }
         }
     }
-    Sheet(showEdit, { showEdit = false }) { store.vaccination(id = doseID)?.let { VaccinationSheet(store, it) } }
+    Sheet(showEdit, { showEdit = false }) { store.vaccination(id = doseID)?.let { VaccinationSheet(store, addressBook, it) } }
 }
 
 /** Edit and delete in one menu, and none for who may not. */

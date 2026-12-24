@@ -80,7 +80,7 @@ fun ErrorBanner(error: HLError?, modifier: Modifier = Modifier, failureLog: Rece
                 if (errorID != null) {
                     // Small and quiet: the id is for a support conversation. The whole line is the button.
                     Button({ copy(errorID) }) {
-                        Row(Modifier.heightIn(min = 44.dp).alpha(0.9f), horizontalArrangement = Arrangement.spacedBy(HLSpace.xs), verticalAlignment = Alignment.CenterVertically) {
+                        Row(Modifier.heightIn(min = HLHitTarget.minimum).alpha(0.9f), horizontalArrangement = Arrangement.spacedBy(HLSpace.xs), verticalAlignment = Alignment.CenterVertically) {
                             Text(idLabel, font = Font.hlCaption2, foregroundStyle = Color.White)
                             Text(ServerErrorID.short(errorID), font = Font.hlCaption2.monospaced(), foregroundStyle = Color.White)
                             Image(if (copiedID == errorID) "checkmark" else "doc.on.doc", font = Font.hlCaption2, foregroundStyle = Color.White)

@@ -51,6 +51,18 @@ enum class NutrientCode(override val rawValue: String) : RawRepresentable {
     sodium("sodium"),
     potassium("potassium"),
 
+    /**
+     * What a meal of Health Connect or an access token brings beside the codes
+     * above. Only ever read here: named, so a row reads as a word instead of
+     * the code of the server.
+     */
+    alcohol("alcohol"),
+    chloride("chloride"),
+    folicAcid("folic_acid"),
+    transFat("trans_fat"),
+    unsaturatedFat("unsaturated_fat"),
+    energyFromFat("energy_from_fat"),
+
     /** A code of a newer server. Only ever read. */
     unknown("__UNKNOWN__"),
     ;

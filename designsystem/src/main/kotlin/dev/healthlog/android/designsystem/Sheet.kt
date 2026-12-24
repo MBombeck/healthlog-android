@@ -222,6 +222,7 @@ private fun SheetWindow(isClosing: Boolean, onClosed: () -> Unit, content: @Comp
                 CompositionLocalProvider(
                     LocalHLSheetHost provides host,
                     LocalDismiss provides host.dismiss,
+                    LocalHLPushedPageHead provides null,
                     // A sheet starts anew: the bars of the page below do not reach into it.
                     LocalSafeAreaInsets provides PaddingValues(top = host.topInset),
                 ) {

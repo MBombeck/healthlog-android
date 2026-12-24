@@ -6,6 +6,8 @@ import androidx.compose.runtime.setValue
 import java.time.Instant
 import java.util.concurrent.atomic.AtomicInteger
 import kotlin.coroutines.CoroutineContext
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.asContextElement
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.isActive
@@ -143,6 +145,28 @@ class LoadFreshness(private val now: () -> Instant = { HLClock.now() }, private 
             }
             open.add(key)
         } while (networkEpoch != network.count)
+    }
+
+    /** The load that goes on without its view, see [runOutlivingView]. */
+    private var outliving: Pair<String, Job>? = null
+
+    /**
+     * [run] in a task the end of the caller does not reach. A caller that comes
+     * back while the load of [key] still runs waits for that one; one with
+     * another key cancels it, as a changed key of an effect does.
+     */
+    suspend fun runOutlivingView(key: String, within: Double = returnInterval, load: suspend () -> Boolean) {
+        outliving?.let { (runningKey, running) ->
+            if (runningKey == key && !running.isCancelled) {
+                withContext(NonCancellable) { running.join() }
+                return
+            }
+            running.cancel()
+        }
+        val task = OutlivingLoads.shared.start { run(key, within, load) }
+        outliving = key to task
+        withContext(NonCancellable) { task.join() }
+        if (outliving?.second === task) outliving = null
     }
 
     companion object {

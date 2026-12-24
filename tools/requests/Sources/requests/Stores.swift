@@ -228,7 +228,7 @@ private func word(_ outcome: MedicationsStore.WriteOutcome) -> String {
     say("  readings", store.recentInRange.count, store.sourceCountsForRange.map { "\($0.source.rawValue) \($0.count)" }.joined(separator: ","))
     say("  mean", rounded(store.stats?.mean), rounded(store.stats?.min), rounded(store.stats?.max), rounded(store.median), rounded(store.diastolicStats?.mean), rounded(store.diastolicMedian))
     say("  change", rounded(store.rangeChange?.delta), store.rangeChange?.trend?.rawValue ?? "-", store.rangeChange?.sentiment?.rawValue ?? "-", store.rangeChange?.unit ?? "-")
-    say("  assessment", store.findings?.text ?? "-", rounded(store.metricSummary?.mean))
+    say("  summary", rounded(store.metricSummary?.mean))
     switch store.dataState {
     case .unknown: say("  unknown")
     case .loading: say("  loading")
@@ -240,7 +240,7 @@ private func word(_ outcome: MedicationsStore.WriteOutcome) -> String {
 @MainActor private func chart() async {
     await flow("store.bloodPressure", answers: { method, path in path == "/api/measurements" || path == "/api/measurements/series" ? nil : reads(method, path) }) { w in
         let store = ChartDetailStore(
-            kind: .bloodPressure, measurementsRepo: MeasurementsRepository(api: w.api, outbox: w.outbox), insightsRepo: MetricInsightsRepository(api: w.api), resolveLocale: { "en" }
+            kind: .bloodPressure, measurementsRepo: MeasurementsRepository(api: w.api, outbox: w.outbox), insightsRepo: MetricInsightsRepository(api: w.api)
         )
         await store.load()
         sayPage(store, after: "a month")

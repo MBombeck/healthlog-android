@@ -162,8 +162,8 @@ class HealthRecordWorld(
         "/api/symptoms/events" to """{"events":[],"hasMore":false}""",
         "/api/symptoms/definitions" to """{"definitions":[],"limit":30}""",
         "/api/vaccinations" to """{"vaccinations":[]}""",
-        "/api/vaccinations/custom" to """{"vaccines":[]}""",
-        "/api/practitioners" to """{"practitioners":[]}""",
+        "/api/vaccinations/custom" to "[]",
+        "/api/practitioners" to "[]",
         "/api/seizures" to """{"types":[],"settings":{"rule":{"count":2,"windowHours":24},"niceRule":{"count":3,"windowHours":24}},"events":[],"summary":null,"truncated":false}""",
         "/api/anamnesis/life-circumstances" to LifeCircumstancesFixtures.payload(
             LifeCircumstancesFixtures.unanswered, derived = """{"packYears":null,"activityMinutesPerWeek":null,"freeWeekdays":null,"screeningHints":[]}""",
@@ -189,8 +189,8 @@ class HealthRecordWorld(
         "/api/symptoms/events" -> """{"events":[$headache,$coughing],"hasMore":false}"""
         "/api/symptoms/definitions" -> definitions
         "/api/vaccinations" -> vaccinations
-        "/api/vaccinations/custom" -> """{"vaccines":[{"id":"own-1","name":"Reiseimpfung"}]}"""
-        "/api/practitioners" -> """{"practitioners":[{"id":"p1","name":"Dr. Beispiel","specialty":"GENERAL","practice":"Praxis am Markt"}]}"""
+        "/api/vaccinations/custom" -> """[{"id":"own-1","name":"Reiseimpfung"}]"""
+        "/api/practitioners" -> """[{"id":"p1","name":"Dr. Beispiel","specialty":"GENERAL","practice":"Praxis am Markt"}]"""
         "/api/seizures" -> diary
         "/api/seizures/types" -> """{"types":[$seizureType]}"""
         "/api/seizures/events/seizure-1" -> seizureEvent

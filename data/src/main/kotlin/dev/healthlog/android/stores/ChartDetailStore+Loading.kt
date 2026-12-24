@@ -29,20 +29,15 @@ import kotlinx.coroutines.async
 import kotlinx.coroutines.supervisorScope
 import kotlinx.coroutines.withContext
 
-/** Series, readings, assessment and comparison. A newer load takes the place of this one. */
+/** Series, readings and comparison. A newer load takes the place of this one. */
 suspend fun ChartDetailStore.load() {
     val generation = supersedeLoad()
-    val consentOpen = consentGate?.invoke() ?: true
-    findingsConsentClosed = !consentOpen
-    // What was written before the person said no.
-    if (!consentOpen) findings = null
     val currentRange = range
-    val localeTag = resolveLocale()
     val task = Task {
         isLoading = true
         error = null
         try {
-            runFanOut(currentRange, localeTag, consentOpen)
+            runFanOut(currentRange)
         } finally {
             if (loadGeneration == generation) isLoading = false
         }
@@ -51,13 +46,15 @@ suspend fun ChartDetailStore.load() {
     task.join()
 }
 
-private suspend fun ChartDetailStore.runFanOut(currentRange: ChartDetailRange, localeTag: String, consentOpen: Boolean) {
+private suspend fun ChartDetailStore.runFanOut(currentRange: ChartDetailRange) {
     if (dataState is MetricDataState.Unknown) dataState = MetricDataState.Loading
     try {
         if (kind == MetricKind.bmi) {
             runBMIFanOut(currentRange)
             return
         }
+        val startedAt = HLClock.now()
+        val seriesDays = currentRange.rawValue.takeIf { ChartDetailStore.kindSupportsSeries(kind) }
         // The page of readings does not wait for the series, and a failure of one is not the other's.
         supervisorScope {
             val seriesAsync = if (ChartDetailStore.kindSupportsSeries(kind)) {
@@ -65,26 +62,28 @@ private suspend fun ChartDetailStore.runFanOut(currentRange: ChartDetailRange, l
             } else {
                 null
             }
-            val recentLimit = if (currentRange == ChartDetailRange.all) 2000 else 400
+            val recentLimit = ChartDetailStore.recentLimit(`for` = currentRange)
             val recentAsync = async { measurementsRepo.recent(kind, limit = recentLimit) }
+            // Both reads are on the wire; until they land the page shows what the last ones left on the phone.
+            showStoredStateIfEmpty(range = currentRange, limit = recentLimit)
             val raw = seriesAsync?.await()
+            // Without a network the cache answered: its age stands before its values do.
+            noteAge(of = kind, seriesDays = seriesDays, pageLimit = null, startedAt = startedAt, settles = false)
             series = withContext(Dispatchers.Default) { ChartDetailStore.makeSeries(from = raw, rangeDays = currentRange.rawValue) }
             try {
-                applyRecentPage(recentAsync.await(), currentRange, recentLimit)
+                val recent = recentAsync.await()
+                noteAge(of = kind, seriesDays = seriesDays, pageLimit = recentLimit, startedAt = startedAt, settles = false)
+                applyRecentPage(recent, currentRange, recentLimit)
+                noteAge(of = kind, seriesDays = seriesDays, pageLimit = recentLimit, startedAt = startedAt)
             } catch (cancellation: CancellationException) {
                 throw cancellation
             } catch (failure: Exception) {
-                applyRecentPageFailure(failure)
-            }
-        }
-        if (consentOpen) {
-            findings = try {
-                insightsRepo.fetch(kind, locale = localeTag)
-            } catch (cancellation: CancellationException) {
-                throw cancellation
-            } catch (_: Exception) {
-                HLLog.api.warning("MetricInsights fetch failed for ${kind.rawValue}")
-                null
+                if (keepsStoredState(after = failure)) {
+                    HLLog.api.notice("ChartDetail: the page failed, the stored state stays")
+                } else {
+                    applyRecentPageFailure(failure)
+                    noteAge(of = kind, seriesDays = seriesDays, pageLimit = null, startedAt = startedAt)
+                }
             }
         }
         metricSummary = insightsRepo.summary(kind)
@@ -103,7 +102,10 @@ private suspend fun ChartDetailStore.runFanOut(currentRange: ChartDetailRange, l
 private fun ChartDetailStore.cutoff(currentRange: ChartDetailRange): Instant =
     HLClock.now().addingTimeInterval(-currentRange.rawValue * 86_400.0)
 
-private fun ChartDetailStore.applyRecentPage(recent: List<Measurement>, currentRange: ChartDetailRange, limit: Int) {
+/** How many readings the page of a range asks for. */
+internal fun ChartDetailStore.Companion.recentLimit(`for`: ChartDetailRange): Int = if (`for` == ChartDetailRange.all) 2000 else 400
+
+internal fun ChartDetailStore.applyRecentPage(recent: List<Measurement>, currentRange: ChartDetailRange, limit: Int) {
     val cutoff = cutoff(currentRange)
     recentPageCapLimit = if (ChartDetailStore.recentPageIsCut(recent, limit, cutoff)) limit else null
     sourceCountsForRange = ChartDetailStore.computeSourceCounts(measurements = recent, since = cutoff)
@@ -142,6 +144,7 @@ private suspend fun ChartDetailStore.runBMIFanOut(currentRange: ChartDetailRange
     val heightCm = heightCmProvider?.invoke()
     try {
         val weight = measurementsRepo.series(MetricKind.weight, days = currentRange.rawValue)
+        noteAge(of = MetricKind.weight, seriesDays = currentRange.rawValue, pageLimit = null, startedAt = HLClock.now())
         if (heightCm == null || heightCm <= 0 || weight.points.isEmpty()) {
             series = null
             recentInRange = emptyList()

@@ -19,10 +19,11 @@ import dev.healthlog.android.models.NutrientTargetDirection
 import dev.healthlog.android.models.NutrientTargetsPatchDTO
 import dev.healthlog.android.models.NutrientWaterWriteMode
 import dev.healthlog.android.models.ReminderCadence
-import dev.healthlog.android.models.SeriesVisitDraft
 import dev.healthlog.android.models.ThresholdMetric
 import dev.healthlog.android.models.ThresholdRange
 import dev.healthlog.android.models.TreatmentSeriesDraft
+import dev.healthlog.android.models.VisitCreate
+import dev.healthlog.android.models.VisitPatch
 import dev.healthlog.android.models.WorkoutsListLayoutPut
 import dev.healthlog.android.models.WorkoutsSummaryLayout
 import dev.healthlog.android.models.custommetrics.CustomMetricCreate
@@ -61,10 +62,12 @@ import dev.healthlog.android.repositories.MeasurementsRepository
 import dev.healthlog.android.repositories.MedicationTherapyLogRepository
 import dev.healthlog.android.repositories.MedicationsRepository
 import dev.healthlog.android.repositories.NutrientReadRepository
+import dev.healthlog.android.repositories.PractitionersRepository
 import dev.healthlog.android.repositories.RecordSettingsRepository
 import dev.healthlog.android.repositories.SeenIntake
 import dev.healthlog.android.repositories.TreatmentSeriesRepository
 import dev.healthlog.android.repositories.UserThresholdsRepository
+import dev.healthlog.android.repositories.VisitsRepository
 import dev.healthlog.android.repositories.WorkoutRoutesSettingRepository
 import dev.healthlog.android.repositories.WorkoutsRepository
 import dev.healthlog.android.repositories.bulkDelete
@@ -416,10 +419,11 @@ class BodyDataReplayTest : ReplayTest() {
         repo.update("series-1", change.patch(against = series))
         repo.update("series-1", TreatmentSeriesDraft.endBody(ended = true, today = now))
         repo.update("series-1", TreatmentSeriesDraft.endBody(ended = false, today = now))
-        val booked = repo.createVisit(SeriesVisitDraft.of(newIn = "series-1", at = slot, now = now).createBody(kind = series.kind), idempotencyKey = key)
-        val session = SeriesVisitDraft.of(editing = booked).copy(status = "DONE", seriesId = null)
-        repo.updateVisit("visit-1", session.patch(against = booked))
-        for (row in repo.practitioners()) say(row.id, row.displayName ?: "-")
+        // iOS 1.8.0 writes the session of a series as any other visit, and reads the address book in its own repository.
+        val visits = VisitsRepository(w.api)
+        visits.create(VisitCreate(occurredAt = slot, status = "DONE", kind = series.kind, seriesId = "series-1"), idempotencyKey = key)
+        visits.update("visit-1", VisitPatch(status = RecordPatchField.Set("DONE"), seriesId = RecordPatchField.Clear))
+        for (row in PractitionersRepository(w.api).list()) say(row.id, row.reference.displayName ?: "-")
         repo.delete("series-1")
 
         val reminders = MeasurementReminderRepository(w.api)

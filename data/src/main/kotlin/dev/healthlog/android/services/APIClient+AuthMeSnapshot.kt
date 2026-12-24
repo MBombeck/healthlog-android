@@ -63,6 +63,9 @@ class SharedReadFlights {
     internal var generation = 0L
         private set
     private val flights = mutableMapOf<String, Pair<Long, Deferred<Answer>>>()
+
+    /** Every read on the wire, also after a write emptied [flights]. */
+    private val running = mutableSetOf<Deferred<Answer>>()
     private val landed = mutableMapOf<String, Pair<TimeMark, Answer>>()
 
     internal fun recent(key: String): Answer? = landed[key]?.takeIf { it.first.elapsedNow() < holdFor }?.second
@@ -71,9 +74,11 @@ class SharedReadFlights {
 
     internal fun begin(key: String, task: Deferred<Answer>) {
         flights[key] = generation to task
+        running += task
     }
 
-    internal fun finish(key: String, startedIn: Long, answer: Answer?) {
+    internal fun finish(key: String, task: Deferred<Answer>, startedIn: Long, answer: Answer?) {
+        running -= task
         if (flights[key]?.first == startedIn) flights.remove(key)
         if (startedIn != generation || answer == null || answer.second.statusCode !in 200..299) return
         landed[key] = TimeSource.Monotonic.markNow() to answer
@@ -85,8 +90,19 @@ class SharedReadFlights {
         landed.clear()
     }
 
+    /** At the end of the account: the reads themselves end too, those a write already took out of the registry included. */
+    internal fun cancelAll() {
+        running.toList().forEach { it.cancel() }
+        running.clear()
+        invalidate()
+    }
+
     companion object {
-        internal val routes: List<Pair<String, Map<String, String>>> = listOf("/api/analytics" to mapOf("slice" to "summaries"))
+        internal val routes: List<Pair<String, Map<String, String>>> = listOf(
+            "/api/analytics" to mapOf("slice" to "summaries"),
+            // The marks of a chart: the same whole record for every page, asked by the page on screen and by each neighbour.
+            "/api/insights/context" to emptyMap(),
+        )
 
         /** For the two readers of one page. Not a cache. */
         internal val holdFor = 3.seconds
@@ -140,9 +156,9 @@ private suspend fun APIClient.executeJoiningFlight(request: APIRequest<*>): Answ
     val task = ownTask(request)
     sharedReadFlights.begin(key, task)
     return try {
-        task.joined().also { sharedReadFlights.finish(key, startedIn = generation, answer = it) }
+        task.joined().also { sharedReadFlights.finish(key, task, startedIn = generation, answer = it) }
     } catch (error: Exception) {
-        sharedReadFlights.finish(key, startedIn = generation, answer = null)
+        sharedReadFlights.finish(key, task, startedIn = generation, answer = null)
         throw error
     }
 }
@@ -191,3 +207,4 @@ private suspend fun APIClient.authMeSnapshotKey(request: APIRequest<*>): String 
 }
 
 // omitted: data, response: the Pair `Answer`
+// inlined: cancelSharedReads: APIClient, which overrides it

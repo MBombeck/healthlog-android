@@ -29,7 +29,7 @@ class GlucoseLatestUnitTests {
 
     private fun store(seriesUnit: String): ChartDetailStore {
         val api = World(server).api
-        return ChartDetailStore(MetricKind.glucose, MeasurementsRepository(api), MetricInsightsRepository(api), resolveLocale = { "de" }).apply {
+        return ChartDetailStore(MetricKind.glucose, MeasurementsRepository(api), MetricInsightsRepository(api)).apply {
             series = MeasurementSeries(
                 kind = MetricKind.glucose,
                 points = listOf(5.2, 5.6).mapIndexed { index, value -> SeriesPoint(id = "p$index", at = at.plusSeconds((index - 2) * 86_400L), value = value) },

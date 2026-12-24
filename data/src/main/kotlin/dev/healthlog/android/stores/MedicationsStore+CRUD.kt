@@ -56,13 +56,22 @@ suspend fun MedicationsStore.update(id: String, patch: MedicationsRepository.Med
     return write(sessionLease) {
         val updated = repo.update(id, patch)
         sessionLease.requireCurrent()
-        bumpMutationGeneration()
-        medications = if (medications.any { it.id == id }) medications.map { if (it.id == id) updated else it } else medications + updated
+        placeUpdated(updated)
     }
 }
 
-private suspend fun MedicationsStore.write(sessionLease: AuthenticatedSessionLease, change: suspend () -> Unit): WriteOutcome = try {
-    change()
+private fun MedicationsStore.placeUpdated(updated: Medication) {
+    bumpMutationGeneration()
+    medications = if (medications.any { it.id == updated.id }) medications.map { if (it.id == updated.id) updated else it } else medications + updated
+}
+
+/** The row of the server after a write takes the place of the one here, and the reminders are planned anew. */
+internal suspend fun MedicationsStore.adoptUpdated(updated: Medication, sessionLease: AuthenticatedSessionLease) {
+    placeUpdated(updated)
+    writeListThrough(sessionLease)
+}
+
+private suspend fun MedicationsStore.writeListThrough(sessionLease: AuthenticatedSessionLease) {
     swr?.let {
         it.writeThrough(CacheKey.MedicationsList, medications)
         sessionLease.requireCurrent()
@@ -70,6 +79,11 @@ private suspend fun MedicationsStore.write(sessionLease: AuthenticatedSessionLea
         sessionLease.requireCurrent()
     }
     reconcileSpeziSchedulerIfAvailable()
+}
+
+private suspend fun MedicationsStore.write(sessionLease: AuthenticatedSessionLease, change: suspend () -> Unit): WriteOutcome = try {
+    change()
+    writeListThrough(sessionLease)
     WriteOutcome.Success
 } catch (cancellation: CancellationException) {
     throw cancellation
@@ -97,10 +111,16 @@ suspend fun MedicationsStore.archive(id: String, now: Instant = HLClock.now()): 
     }
     reconcileSpeziSchedulerIfAvailable()
     undoCoordinator?.enqueue(message = localized("undo.medication.archived")) {
-        if (sessionLease.isCurrent()) unarchive(id)
+        if (!sessionLease.isCurrent()) return@enqueue
+        // One that still waits on the phone is taken back there, and the row stands as it was; one the server has is reversed.
+        if (repo.withdrawQueuedArchive(id)) {
+            if (sessionLease.isCurrent()) putBack(original, sessionLease)
+        } else {
+            unarchive(id)
+        }
     }
     return try {
-        repo.delete(id)
+        repo.archive(id)
         sessionLease.requireCurrent()
         WriteOutcome.Success
     } catch (cancellation: CancellationException) {
@@ -110,24 +130,35 @@ suspend fun MedicationsStore.archive(id: String, now: Instant = HLClock.now()): 
         val err = failure.asHLError()
         error = err
         if (err.shouldPersistToOutbox) return WriteOutcome.Queued
-        medications = medications.map { if (it.id == id) original else it }
-        swr?.let {
-            it.writeThrough(CacheKey.MedicationsList, medications)
-            if (!authenticatedEffectIsCurrent(sessionLease)) return canceled
-        }
-        reconcileSpeziSchedulerIfAvailable()
+        putBack(original, sessionLease)
+        if (!authenticatedEffectIsCurrent(sessionLease)) return canceled
         undoCoordinator?.dismiss(reason = UndoCoordinator.DismissReason.cancelled)
         WriteOutcome.Failed(err)
     }
 }
 
-suspend fun MedicationsStore.unarchive(id: String): WriteOutcome = update(id, MedicationsRepository.MedicationPatch(active = true))
+/** The row as it stood before an archiving that did not happen, with the reminders it had taken out of the plan. */
+private suspend fun MedicationsStore.putBack(original: Medication, sessionLease: AuthenticatedSessionLease) {
+    bumpMutationGeneration()
+    medications = medications.map { if (it.id == original.id) original else it }
+    swr?.writeThrough(CacheKey.MedicationsList, medications)
+    if (authenticatedEffectIsCurrent(sessionLease)) reconcileSpeziSchedulerIfAvailable()
+}
+
+suspend fun MedicationsStore.unarchive(id: String): WriteOutcome = switchOn(id)
+
+/** An archiving that still waits is taken back first: sent afterwards, it would switch the medication off again. */
+private suspend fun MedicationsStore.switchOn(id: String): WriteOutcome {
+    val sessionLease = captureAuthenticatedSessionLease() ?: return canceled
+    repo.withdrawQueuedArchive(id)
+    if (!authenticatedEffectIsCurrent(sessionLease)) return canceled
+    return update(id, MedicationsRepository.MedicationPatch(active = true))
+}
 
 /** Days in a pause count for nothing. */
 suspend fun MedicationsStore.pauseMedication(id: String): WriteOutcome = update(id, MedicationsRepository.MedicationPatch(active = false))
 
-suspend fun MedicationsStore.reactivateMedication(id: String): WriteOutcome =
-    update(id, MedicationsRepository.MedicationPatch(active = true))
+suspend fun MedicationsStore.reactivateMedication(id: String): WriteOutcome = switchOn(id)
 
 /** The course ends now where the server can do that, else with the day. */
 suspend fun MedicationsStore.endMedication(id: String, on: Instant = HLClock.now()): WriteOutcome {
@@ -227,8 +258,29 @@ internal suspend fun MedicationsStore.markSynthesizedPlaceholderReturningReceipt
     val sessionLease = captureAuthenticatedSessionLease() ?: return SynthesizedMarkReceipt(canceled)
     // A row a fresh answer has replaced between the drawing and the tap: nothing to do.
     val parsed = MedicationsStore.parseSynthesizedPlaceholderID(intakeId) ?: return SynthesizedMarkReceipt(WriteOutcome.Success)
-    // The first tap does the work.
-    if (!beginMark(intakeId)) return SynthesizedMarkReceipt(WriteOutcome.Success)
+    // A second tap that says the same is the outcome of the first one. Another choice waits for it.
+    (claimMark(intakeId, status) as? MarkClaim.Settled)?.let { return SynthesizedMarkReceipt(it.outcome) }
+    var receipt: SynthesizedMarkReceipt? = null
+    try {
+        receipt = if (authenticatedEffectIsCurrent(sessionLease)) {
+            writeSynthesizedPlaceholder(intakeId, parsed, status, now, injectionSite, sessionLease)
+        } else {
+            SynthesizedMarkReceipt(canceled)
+        }
+        return receipt
+    } finally {
+        endMark(intakeId, outcome = receipt?.outcome)
+    }
+}
+
+private suspend fun MedicationsStore.writeSynthesizedPlaceholder(
+    intakeId: String,
+    parsed: SynthesizedPlaceholder,
+    status: IntakeStatus,
+    now: Instant,
+    injectionSite: InjectionSite?,
+    sessionLease: AuthenticatedSessionLease,
+): SynthesizedMarkReceipt {
     val resolvedTakenAt = if (status == IntakeStatus.taken) takeInstant(slot = parsed.scheduledAt, now = now) else null
     // So far ahead the dose is an extra one. Its slot stays open and must not look taken for a moment.
     val leavesSlotOpen = resolvedTakenAt != null && MedicationsStore.isExtraDose(parsed.scheduledAt, resolvedTakenAt)
@@ -298,8 +350,6 @@ internal suspend fun MedicationsStore.markSynthesizedPlaceholderReturningReceipt
         }
         removeOptimisticSynth(intakeId)
         return SynthesizedMarkReceipt(WriteOutcome.Failed(err))
-    } finally {
-        endMark(intakeId)
     }
 }
 

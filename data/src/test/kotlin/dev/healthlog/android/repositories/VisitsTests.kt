@@ -49,7 +49,7 @@ class VisitsTests : StoreTest() {
         assertEquals(
             Visit(
                 id = "enc_next", occurredAt = Instant.parse("2026-12-21T08:30:00Z"), status = "PLANNED", kind = "SPECIALIST",
-                practitioner = Visit.Practitioner(name = "Dr. A", specialty = "Dermatology", practice = "Practice at the market"),
+                practitioner = Visit.Practitioner(id = "p1", name = "Dr. A", specialty = "Dermatology", practice = "Practice at the market"),
                 reason = "Questions:\n- mole on the shoulder\n- cream every day?",
             ),
             next,

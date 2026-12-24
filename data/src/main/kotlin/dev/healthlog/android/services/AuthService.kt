@@ -346,15 +346,15 @@ class AuthService(
             return next.timeIntervalSince(before) < 1
         }
 
-        /** When the session ends for good, once that is less than a week away and the server stopped moving it. */
+        /** When the session ends for good, once that is less than two weeks away and the server stopped moving it. */
         fun sessionEndingSoon(keychain: KeychainStoring, now: Instant = HLClock.now()): Instant? {
             val stored = keychain.getString(KeychainKey.refreshTokenExpiresAt) ?: return null
             if (keychain.getString(KeychainKey.refreshTokenExpiryStalled) != stored) return null
             return iso8601WithFractional(stored)?.takeIf { it > now && it.timeIntervalSince(now) <= sessionEndNoticeLead }
         }
 
-        /** Seven days, in seconds. */
-        internal const val sessionEndNoticeLead = 7.0 * 24 * 60 * 60
+        /** Fourteen days, in seconds. */
+        internal const val sessionEndNoticeLead = 14.0 * 24 * 60 * 60
 
         /** The best name there is: display name, user name, the front of the address. */
         internal fun identityHint(user: User): String? = user.displayName?.trimmedNonEmptyHint

@@ -11,6 +11,9 @@ import dev.healthlog.android.models.IntradayVitalDTO
 import dev.healthlog.android.models.WidgetOrderLookup
 import dev.healthlog.android.repositories.MeasurementsRepository
 import dev.healthlog.android.services.AuthenticatedSessionLeaseRegistry
+import dev.healthlog.android.services.ai.CoachChatStore
+import dev.healthlog.android.services.ai.CoachLaunchScope
+import dev.healthlog.android.services.ai.CoachScopeSource
 import dev.healthlog.android.services.ReachabilityProviding
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.InMemoryUserDefaults
@@ -48,6 +51,7 @@ class OverviewLogoutTest {
         "DismissedHintsStore.isFlushing" to "true only while a request runs, and the one who started it takes it back",
         "DailyBriefingStore.revalidationDelays" to "how long it waits, holds nothing of an account",
         "DashboardLayoutStore.writeGeneration" to "counts the saves; the sign-out counts as well, so a save on its way lands nowhere",
+        "CoachConversationStore.turn" to "counts the turns; the sign-out counts as well, so an answer on its way lands nowhere",
         "TimelineStore.values" to "the lines are a choice of this phone, as on iOS",
         "TimelineStore.hiddenLanes" to "the same",
     )
@@ -72,6 +76,7 @@ class OverviewLogoutTest {
             api = world.api, swr = swr, outbox = world.outbox, defaults = InMemoryUserDefaults(),
             measurementsRepo = MeasurementsRepository(api = world.api, swr = swr), ownerIDProvider = { "hermetic-user" },
             authenticatedSessionRegistry = AuthenticatedSessionLeaseRegistry(), moduleGate = ModuleGate(), aiCapabilityGate = AICapabilityGate(), briefingConsent = { true }, reloadReminders = {},
+            coachChatStore = CoachChatStore(file = null, cipher = null),
         )
     }
 
@@ -140,6 +145,7 @@ class OverviewLogoutTest {
         type == Instant::class.java -> Instant.EPOCH
         type == File::class.java -> File("somebody")
         type == DashboardWidgetLayout::class.java -> DashboardWidgetLayout(widgets = emptyList())
+        type == CoachLaunchScope::class.java -> CoachLaunchScope(CoachScopeSource.weight)
         type == WidgetOrderLookup::class.java -> WidgetOrderLookup(widgets = emptyList())
         type.isEnum -> checkNotNull(type.enumConstants).last()!!
         type.isAssignableFrom(CompletableDeferred::class.java) -> CompletableDeferred(Unit)

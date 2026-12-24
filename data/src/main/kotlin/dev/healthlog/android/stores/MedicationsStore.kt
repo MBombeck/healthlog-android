@@ -104,8 +104,8 @@ class MedicationsStore(
     internal var ownsAuthenticatedSessionRegistry = true
     internal var medicationsFanoutTask: Job? = null
 
-    /** The rows whose mark is under way. A second tap does nothing. */
-    private var inFlightMarkIDs: Set<String> by mutableStateOf(emptySet())
+    /** The marks under way, by the row they are for, see [claimMark]. */
+    internal var runningMarks: Map<String, RunningMark> by mutableStateOf(emptyMap())
     internal var complianceRefreshTask: Job? = null
     internal var inFlightComplianceFetchIDs: Set<String> = emptySet()
     internal var lastComplianceFanoutIDs: Set<String> = emptySet()
@@ -177,18 +177,8 @@ class MedicationsStore(
 
     // MARK: - In-flight mark guard
 
-    fun isMarking(intakeId: String): Boolean = intakeId in inFlightMarkIDs
-
-    /** False when a mark of this row is under way. */
-    internal fun beginMark(intakeId: String): Boolean {
-        if (intakeId in inFlightMarkIDs) return false
-        inFlightMarkIDs = inFlightMarkIDs + intakeId
-        return true
-    }
-
-    internal fun endMark(intakeId: String) {
-        inFlightMarkIDs = inFlightMarkIDs - intakeId
-    }
+    /** True while a mark for this row waits for its answer. The buttons of the row do nothing then. */
+    fun isMarking(intakeId: String): Boolean = intakeId in runningMarks
 
     /** [force] asks the server although a fresh answer is stored. */
     suspend fun load(force: Boolean = false, intent: RefreshIntent = RefreshIntent.system) {
@@ -214,6 +204,7 @@ class MedicationsStore(
 
     private suspend fun load(swr: SWRCoordinator, force: Boolean, intent: RefreshIntent, sessionLease: AuthenticatedSessionLease) {
         val loadGeneration = mutationGeneration
+        val day = accountDayKey
         beginDoseHoldIfUnknown()
         coroutineScope {
             launch {
@@ -223,7 +214,7 @@ class MedicationsStore(
             }
             launch {
                 consumeIntakes(
-                    swr.observe<List<MedicationIntake>>(todayIntakesKey, force, intent) { repo.todayIntakes() }, loadGeneration, sessionLease,
+                    swr.observe<List<MedicationIntake>>(todayIntakesKey, force, intent) { repo.todayIntakes() }, day, loadGeneration, sessionLease,
                 )
             }
             launch {
@@ -241,6 +232,7 @@ class MedicationsStore(
             return
         }
         refreshAllCardComplianceSnapshotsThrottled(sessionLease = sessionLease)
+        settleToday()
     }
 
     /** Without a cache, in tests. */
@@ -248,6 +240,7 @@ class MedicationsStore(
         if (!authenticatedEffectIsCurrent(sessionLease)) return
         isLoading = true
         error = contract.refusal
+        val day = accountDayKey
         try {
             // Each answer counts for itself: one that fails does not take back what came before it.
             supervisorScope {
@@ -264,6 +257,7 @@ class MedicationsStore(
                 val listAsOf = repo.todayListAsOf(matching = fetchedToday)
                 sessionLease.requireCurrent()
                 contract.todayListAsOf = listAsOf
+                contract.todayListDay = day
                 todayIntakes = foldingResolvedDoses(
                     resolvedDoseLedger.read(), into = fetchedToday, asOf = ledgerCutoff(freshAt),
                     listAsOf = listAsOf, reopenings = resolvedDoseLedger.reopenings(),
@@ -344,6 +338,8 @@ class MedicationsStore(
 
     private suspend fun consumeIntakes(
         stream: Flow<SWRState<List<MedicationIntake>>>,
+        /** The day of the account the list was asked for. */
+        day: String,
         loadGeneration: Long,
         sessionLease: AuthenticatedSessionLease,
     ) {
@@ -355,7 +351,7 @@ class MedicationsStore(
                     val listAsOf = repo.todayListAsOf(matching = state.value)
                     if (!authenticatedEffectIsCurrent(sessionLease) || !acceptsCachedTodayIntakes(cachedAt)) return@collect
                     val current = noteCachedTodayIntakes(cachedAt)
-                    applyTodayIntakes(state.value, loadGeneration, asOf = cachedAt, listAsOf = listAsOf, notify = current)
+                    applyTodayIntakes(state.value, loadGeneration, asOf = cachedAt, listAsOf = listAsOf, notify = current, day = day)
                 }
                 is SWRState.Fresh -> {
                     val freshAt = HLClock.now()
@@ -364,9 +360,13 @@ class MedicationsStore(
                     // Counted in any case: the server answered.
                     freshTodayIntakesDeliveries += 1
                     lastFreshTodayIntakesAt = freshAt
-                    if (applyFreshTodayIntakes(state.value, loadGeneration, freshAt, listAsOf)) onIntakesDidChange?.invoke()
+                    if (applyFreshTodayIntakes(state.value, loadGeneration, freshAt, listAsOf, day)) {
+                        onIntakesDidChange?.invoke()
+                    } else {
+                        contract.droppedTodayAnswer = true
+                    }
                 }
-                is SWRState.Failed -> state.lastKnown?.let { applyTodayIntakes(it, loadGeneration) }
+                is SWRState.Failed -> state.lastKnown?.let { applyTodayIntakes(it, loadGeneration, asOf = doseConfirmation.asOf, notify = true, day = day) }
             }
         }
         noteTodayIntakesStreamEnded()
@@ -444,7 +444,7 @@ class MedicationsStore(
         refusedFromQueue = 0
         isLoading = false
         isShowingStaleCache = false
-        inFlightMarkIDs = emptySet()
+        runningMarks.keys.toList().forEach { endMark(it) }
         complianceRefreshTask?.cancel()
         complianceRefreshTask = null
         medicationsFanoutTask?.cancel()

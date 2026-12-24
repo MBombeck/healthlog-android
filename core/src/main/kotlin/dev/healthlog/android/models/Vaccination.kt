@@ -1,5 +1,6 @@
 package dev.healthlog.android.models
 
+import dev.healthlog.android.models.documents.allowsGuardian
 import dev.healthlog.android.models.records.RecordPatchField
 import dev.healthlog.android.models.records.encode
 import dev.healthlog.android.services.ServerVersionInfo
@@ -19,10 +20,29 @@ import kotlinx.serialization.Serializable
 
 /** `GET /api/vaccinations`. A dose that cannot be read drops alone. */
 @Serializable(with = VaccinationList.Serializer::class)
-data class VaccinationList(val vaccinations: List<Vaccination> = emptyList()) {
+data class VaccinationList(
+    val vaccinations: List<Vaccination> = emptyList(),
+    /**
+     * The boosters already planned. Null when the server sent null: the grant
+     * does not reach the reminders. A server without the key reads as none planned.
+     */
+    val renewals: List<VaccinationRenewal>? = emptyList(),
+) {
     internal object Serializer : HandWrittenCodable<VaccinationList>("VaccinationList") {
-        override fun init(c: KeyedDecodingContainer) = VaccinationList(tryOrNull { c.decodeLossyArray<Vaccination>("vaccinations") } ?: emptyList())
-        override fun encode(value: VaccinationList, c: KeyedEncodingContainer) = c.encode(value.vaccinations, "vaccinations")
+        override fun init(c: KeyedDecodingContainer) = VaccinationList(
+            vaccinations = tryOrNull { c.decodeLossyArray<Vaccination>("vaccinations") } ?: emptyList(),
+            renewals = when {
+                !c.contains("renewals") -> emptyList()
+                c.decodeNil("renewals") -> null
+                else -> tryOrNull { c.decodeLossyArray<VaccinationRenewal>("renewals") }
+            },
+        )
+
+        override fun encode(value: VaccinationList, c: KeyedEncodingContainer) {
+            c.encode(value.vaccinations, "vaccinations")
+            // Null stays apart from "none planned" in the cache.
+            if (value.renewals == null) c.encodeNil("renewals") else c.encode(value.renewals, "renewals")
+        }
     }
 }
 
@@ -89,8 +109,15 @@ data class Vaccination(
     }
 
     /** A vaccine the person named themselves. */
-    @Serializable
-    data class CustomVaccineRef(val id: String, val name: String)
+    @Serializable(with = CustomVaccineRefSerializer::class)
+    data class CustomVaccineRef(
+        val id: String,
+        val name: String,
+        /** The antigens it protects against, in the order of the catalogue. */
+        val components: List<String> = emptyList(),
+        val typicalSeriesDoses: Int? = null,
+        val boosterIntervalMonths: Int? = null,
+    )
 
     /** `YYYY-MM-DD`, null when the server sent something unreadable. */
     val dayKey: String?
@@ -98,6 +125,24 @@ data class Vaccination(
 
     /** Noon of the day in the zone of [calendar], for the picker. */
     fun localDay(calendar: Calendar = Calendar.current): Instant? = CalendarDate.localDay(occurredAt, calendar = calendar)
+
+    internal object CustomVaccineRefSerializer : HandWrittenCodable<CustomVaccineRef>("Vaccination.CustomVaccineRef") {
+        override fun init(c: KeyedDecodingContainer) = CustomVaccineRef(
+            id = c.decode<String>("id"),
+            name = c.decode<String>("name"),
+            components = tryOrNull { c.decodeIfPresent<List<String>>("components") } ?: emptyList(),
+            typicalSeriesDoses = tryOrNull { c.decodeIfPresent<Int>("typicalSeriesDoses") },
+            boosterIntervalMonths = tryOrNull { c.decodeIfPresent<Int>("boosterIntervalMonths") },
+        )
+
+        override fun encode(value: CustomVaccineRef, c: KeyedEncodingContainer) {
+            c.encode(value.id, "id")
+            c.encode(value.name, "name")
+            c.encode(value.components, "components")
+            c.encodeIfPresent(value.typicalSeriesDoses, "typicalSeriesDoses")
+            c.encodeIfPresent(value.boosterIntervalMonths, "boosterIntervalMonths")
+        }
+    }
 
     internal object SeriesPositionSerializer : HandWrittenCodable<SeriesPosition>("Vaccination.SeriesPosition") {
         override fun init(c: KeyedDecodingContainer) = SeriesPosition(
@@ -228,6 +273,8 @@ data class VaccinationCreate(
     val site: VaccinationSite? = null,
     val practitionerId: String? = null,
     val note: String? = null,
+    /** Documents of the vault to file against the dose. */
+    val documentIds: List<String>? = null,
     /** The name the server showed, and the day. */
     val lotExpiry: Pair<String, String>? = null,
 ) {
@@ -245,6 +292,7 @@ data class VaccinationCreate(
             c.encodeIfPresent(value.site?.rawValue, "site")
             c.encodeIfPresent(value.practitionerId, "practitionerId")
             c.encodeIfPresent(value.note, "note")
+            c.encodeIfPresent(value.documentIds, "documentIds")
             value.lotExpiry?.let { (key, day) -> c.encode(day, key) }
         }
     }
@@ -263,6 +311,8 @@ data class VaccinationPatch(
     val site: RecordPatchField<String> = RecordPatchField.Unchanged,
     val practitionerId: RecordPatchField<String> = RecordPatchField.Unchanged,
     val note: RecordPatchField<String> = RecordPatchField.Unchanged,
+    /** The whole new list of filed documents; null leaves the links alone. */
+    val documentIds: List<String>? = null,
     val lotExpiryKey: String? = null,
     val lotExpiry: RecordPatchField<String> = RecordPatchField.Unchanged,
 ) {
@@ -291,20 +341,36 @@ data class VaccinationPatch(
             value.site.encode(into = c, forKey = "site")
             value.practitionerId.encode(into = c, forKey = "practitionerId")
             value.note.encode(into = c, forKey = "note")
+            c.encodeIfPresent(value.documentIds, "documentIds")
             value.lotExpiryKey?.let { value.lotExpiry.encode(into = c, forKey = it) }
         }
     }
 }
 
 /** What someone may do in the record of another person. The doses go with the profile. */
-data class VaccinationPermissions(val canAdd: Boolean, val canManage: Boolean) {
+data class VaccinationPermissions(
+    val canAdd: Boolean,
+    val canManage: Boolean,
+    /** The vault can be listed to pick a file. */
+    val canPickDocuments: Boolean = true,
+    /** A file can be uploaded into the vault. */
+    val canUploadDocuments: Boolean = true,
+    /** A booster is a reminder of the measurements; the server refuses it for a grant that does not reach them. */
+    val canPlanBooster: Boolean = true,
+) {
     companion object {
         val owner = VaccinationPermissions(canAdd = true, canManage = true)
 
         fun of(active: AccountAccessEntry?): VaccinationPermissions {
             if (active == null) return owner
             val writes = active.allows(section = AccountAccessSection.profile, write = true)
-            return VaccinationPermissions(canAdd = writes, canManage = writes && active.level == AccountAccessLevel.manage)
+            return VaccinationPermissions(
+                canAdd = writes,
+                canManage = writes && active.level == AccountAccessLevel.manage,
+                canPickDocuments = active.allows(section = AccountAccessSection.documents, write = false),
+                canUploadDocuments = active.allowsGuardian(section = AccountAccessSection.documents),
+                canPlanBooster = writes && active.allows(section = AccountAccessSection.measurements, write = false),
+            )
         }
     }
 }

@@ -7,6 +7,7 @@ import dev.healthlog.android.testing.guards.storesWithoutLogout
 import dev.healthlog.android.util.AppLanguage
 import java.io.File
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -25,6 +26,11 @@ class GuardsTest {
         "AnamnesisFactsStore" to "belongs to its page, and no page outlives the sign-out",
         "LifeCircumstancesStore" to "the same",
         "MovementStore" to "the same",
+        "DayWeatherStore" to "the same",
+        "LabScanStore" to "belongs to the sheet of the scan, and no sheet outlives the sign-out",
+        "CoachChatStore" to "CoachConversationStore.wipe empties its file, which the sign-out waits for",
+        "EmergencyProfileStore" to "the same",
+        "SymptomDefinitionsStore" to "the same",
         "SeizureTimerStore" to "SeizuresStore empties it",
     )
 
@@ -52,6 +58,9 @@ class GuardsTest {
         "dev.healthlog.android.cache.ReminderLog.Way" to "stands in the app's own log of the reminders only",
         "dev.healthlog.android.cache.ReminderLog.Cause" to "the same",
         "dev.healthlog.android.cache.ReminderLog.Outcome" to "the same",
+        "dev.healthlog.android.models.BloodPressureWeek.Part" to "a week whose next step nobody can place says that it could not be read, as on iOS",
+        "dev.healthlog.android.models.BloodPressureWeekStart.FirstDay" to "only ever sent",
+        "dev.healthlog.android.repositories.MedicationIngredientsRepository.Source" to "only ever sent",
         "dev.healthlog.android.models.AnamnesisFactKind" to "AnamnesisFactsPayload leaves out a fact of a kind it does not know",
     ) + lifeAnswers
 
@@ -101,5 +110,23 @@ class GuardsTest {
     fun `the phone offers every language of the app`() {
         val offered = Regex("<locale android:name=\"([^\"]+)\"").findAll(File("src/main/res/xml/locales_config.xml").readText()).map { it.groupValues[1] }.toSet()
         assertEquals(AppLanguage.entries.map { it.rawValue }.toSet(), offered)
+    }
+
+    /**
+     * The totals this phone sent belong to it alone (`SentTotals`): carried to a
+     * new phone, they would let it lower the days another one counted. Neither a
+     * backup nor a device transfer takes anything of the app along.
+     */
+    @Test
+    fun `nothing of the app goes into a backup or to a new phone`() {
+        val manifest = File("src/main/AndroidManifest.xml").readText()
+        assertTrue("android:allowBackup=\"false\"" in manifest)
+        assertTrue("android:dataExtractionRules=\"@xml/data_extraction_rules\"" in manifest)
+        val rules = File("src/main/res/xml/data_extraction_rules.xml").readText()
+        for (section in listOf("cloud-backup", "device-transfer")) {
+            val body = rules.substringAfter("<$section").substringBefore("</$section>")
+            for (domain in listOf("root", "file", "database", "sharedpref", "external")) assertTrue("$section $domain", "<exclude domain=\"$domain\" />" in body)
+            assertFalse(section, "<include" in body)
+        }
     }
 }

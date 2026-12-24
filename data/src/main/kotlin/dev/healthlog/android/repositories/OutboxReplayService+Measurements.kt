@@ -1,6 +1,7 @@
 package dev.healthlog.android.repositories
 
 import dev.healthlog.android.models.Measurement
+import dev.healthlog.android.models.MetricKind
 import dev.healthlog.android.util.HLError
 
 // The readings, the targets and the journals of a medication, from
@@ -22,10 +23,15 @@ internal suspend fun OutboxReplayService.dispatchMeasurements(op: OutboxQueue.Op
         }
         OutboxKind.updateMeasurement -> {
             val p = decode<MeasurementOutboxPayloads.UpdateMeasurement>(op)
+            // The reading may have landed a moment ago, in this very pass.
+            val diastolicId = p.diastolicId ?: outbox.landedDiastolicID(p.id)
+            // Sent without its second row, the change would lose the lower value and still count as delivered. Set aside and told instead.
+            if (p.kind == MetricKind.bloodPressure && p.diastolicValue != null && diastolicId == null) {
+                throw HLError.Server(status = 409, code = "measurement.pairUnknown", message = "Diastolic row unknown")
+            }
             measurementsRepo.replayUpdate(
                 id = resolveEntityId(p.id, op), patch = p.patch, kind = p.kind, idempotencyKey = key,
-                // The reading may have landed a moment ago, in this very pass.
-                diastolicId = p.diastolicId ?: outbox.landedDiastolicID(p.id),
+                diastolicId = diastolicId,
                 diastolicValue = p.diastolicValue, glucoseContext = p.glucoseContext,
             )
         }

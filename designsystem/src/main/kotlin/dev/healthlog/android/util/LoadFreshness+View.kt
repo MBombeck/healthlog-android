@@ -25,6 +25,8 @@ fun HlFreshTask(
     id: Any = 0,
     freshness: LoadFreshness = remember { LoadFreshness() },
     within: Double = LoadFreshness.returnInterval,
+    /** The load goes on when the page is left; coming back waits for it instead of asking again. */
+    outlivesView: Boolean = false,
     action: suspend () -> Boolean,
 ) {
     var networkRetry by remember { mutableIntStateOf(0) }
@@ -33,7 +35,7 @@ fun HlFreshTask(
     LaunchedEffect(id, networkRetry) {
         // Only the load of the current key stands: a key that changed away and back loads again.
         freshness.keepOnly(key)
-        freshness.run(key, within) { current() }
+        if (outlivesView) freshness.runOutlivingView(key, within) { current() } else freshness.run(key, within) { current() }
     }
     // The view stays on screen, so no new appearance would ask again.
     OnChange(NetworkReturn.shared.count) { _, _ -> if (freshness.isOpen(key)) networkRetry += 1 }

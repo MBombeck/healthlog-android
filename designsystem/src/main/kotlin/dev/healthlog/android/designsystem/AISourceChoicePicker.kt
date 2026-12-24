@@ -94,7 +94,7 @@ private fun AISourceCardView(option: AISourceCard, isSelected: Boolean, onSelect
             }
             if (large) ChoiceText(option, Modifier)
             if (option.reason != null) {
-                Column(Modifier.padding(start = if (large) 0.dp else 44.dp + HLSpace.md), Arrangement.spacedBy(HLSpace.xs)) {
+                Column(Modifier.padding(start = if (large) 0.dp else HLHitTarget.minimum + HLSpace.md), Arrangement.spacedBy(HLSpace.xs)) {
                     Text(option.reason, HLTextRole.rowSubtitle)
                     if (option.recovery != null && onRecover != null) {
                         Button(onRecover, Modifier.testTag("aiSourceChoice.${option.id}.recover")) {
@@ -115,7 +115,7 @@ private fun ChoiceText(option: AISourceCard, modifier: Modifier) = Column(modifi
 
 @Composable
 private fun IconChip(symbol: String) = Box(
-    Modifier.size(44.dp).clip(RoundedRectangle(HLRadius.sm)).background(HLText.primary.opacity(0.08)).clearAndSetSemantics {},
+    Modifier.size(HLHitTarget.minimum).clip(RoundedRectangle(HLRadius.sm)).background(HLText.primary.opacity(0.08)).clearAndSetSemantics {},
     Alignment.Center,
 ) { Image(symbol, font = Font.system(22.dp, Font.Weight.semibold), foregroundStyle = HLText.primary) }
 

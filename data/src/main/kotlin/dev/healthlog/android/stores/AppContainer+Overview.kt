@@ -2,11 +2,13 @@ package dev.healthlog.android.stores
 
 import dev.healthlog.android.cache.SWRCoordinator
 import dev.healthlog.android.models.AICapabilityKey
+import dev.healthlog.android.models.CoachChatMessage
 import dev.healthlog.android.models.IntradayVitalDTO
 import dev.healthlog.android.models.imaging.ReportLeafModule
 import dev.healthlog.android.repositories.AICoachSettingsRepository
 import dev.healthlog.android.repositories.AchievementsRepository
 import dev.healthlog.android.repositories.AnalyticsRepository
+import dev.healthlog.android.repositories.BloodPressureWeekRepository
 import dev.healthlog.android.repositories.ClinicalSignalsRepository
 import dev.healthlog.android.repositories.CoachAboutMeRepository
 import dev.healthlog.android.repositories.CoachCadenceSuggestionsRepository
@@ -23,6 +25,7 @@ import dev.healthlog.android.repositories.InsightsLayoutRepository
 import dev.healthlog.android.repositories.InsightsRepository
 import dev.healthlog.android.repositories.IntradayPulseRepository
 import dev.healthlog.android.repositories.IntradayVitalRepository
+import dev.healthlog.android.repositories.LifeEventsRepository
 import dev.healthlog.android.repositories.MeasurementsRepository
 import dev.healthlog.android.repositories.NarrativeRepository
 import dev.healthlog.android.repositories.OutboxQueue
@@ -45,6 +48,8 @@ import dev.healthlog.android.services.DoctorReportService
 import dev.healthlog.android.services.DoctorReportTmpSweeper
 import dev.healthlog.android.services.HealthRecordExporter
 import dev.healthlog.android.services.ReportFiles
+import dev.healthlog.android.services.ai.CoachChatStore
+import dev.healthlog.android.services.ai.CoachConversationStore
 import dev.healthlog.android.services.ai.CoachServerService
 import dev.healthlog.android.services.personalrecords.PersonalRecordsDerivedSourceLive
 import dev.healthlog.android.services.personalrecords.PersonalRecordsSparklineProviderLive
@@ -75,6 +80,8 @@ class OverviewArea(
     briefingConsent: () -> Boolean,
     /** The coach had the server make a reminder to measure. */
     reloadReminders: suspend () -> Unit,
+    /** The open conversation with the coach, over the end of the process. */
+    coachChatStore: CoachChatStore,
 ) {
     val dashboardRepo = DashboardRepository(api)
     val dailyDigestRepo = DailyDigestRepository(api)
@@ -85,6 +92,8 @@ class OverviewArea(
     val sleepInsightsRepo = SleepInsightsRepository(api)
     val intradayVitalRepo = IntradayVitalRepository(api)
     val timelineRepo = TimelineRepository(api)
+    val lifeEventsRepo = LifeEventsRepository(api)
+    val bloodPressureWeekRepo = BloodPressureWeekRepository(api)
     val coachService = CoachServerService(api)
     val coachAboutMeRepo = CoachAboutMeRepository(api = api, outbox = outbox)
     val consentReceiptRepo = ConsentReceiptRepository(api)
@@ -111,13 +120,23 @@ class OverviewArea(
     private val intradayPulseRepo = IntradayPulseRepository(api)
     val intradayPulseStore = IntradayPulseStore(intradayPulseRepo)
     val narrativeStore = NarrativeStore(NarrativeRepository(api, swr = swr))
-    val recoveryInsightsStore = RecoveryInsightsStore(RecoveryInsightsRepository(api, swr = swr), readings = { measurementsRepo.recent(kind = it) })
+    val recoveryInsightsStore = RecoveryInsightsStore(RecoveryInsightsRepository(api, swr = swr))
     val rhythmEventsStore = RhythmEventsStore(RhythmEventsRepository(api, swr = swr))
     val sleepInsightsStore = SleepInsightsStore()
     val coachConversationHistoryStore = CoachConversationHistoryStore(CoachConversationHistoryRepository(api))
     val coachFactsStore = CoachFactsStore(CoachFactsRepository(api))
     val coachNudgeStore = CoachNudgeStore(coachService)
     val coachCadenceSuggestionsStore = CoachCadenceSuggestionsStore(CoachCadenceSuggestionsRepository(api), reloadReminders, defaults = defaults)
+    val coachConversationStore = CoachConversationStore(
+        service = coachService,
+        persistence = coachChatStore,
+        consentGate = briefingConsent,
+        aiCapabilities = aiCapabilityGate.reader,
+        userIDProvider = { ownerIDProvider() ?: CoachChatMessage.signedOutUserID },
+        conversationIDDefaults = defaults,
+        onSuggestion = coachCadenceSuggestionsStore::present,
+    )
+    val wellnessCardVisibilityStore = WellnessCardVisibilityStore(defaults)
     val aiCoachSettingsStore = AICoachSettingsStore(AICoachSettingsRepository(api), defaults = defaults, moduleGate = moduleGate)
     val shareLinkStore = ShareLinkStore(ShareLinkRepository(api), capabilities = serverCapabilitiesRepo)
     val doctorReportStore = DoctorReportStore(doctorReport)
@@ -144,7 +163,9 @@ class OverviewArea(
     fun makeIntradayVitalStore(kind: IntradayVitalDTO.Kind) = IntradayVitalStore(kind = kind, repo = intradayVitalRepo)
 
     /** One for a visit to the page. */
-    fun makeTimelineStore() = TimelineStore(repository = timelineRepo, preferences = TimelinePreferences(defaults))
+    fun makeTimelineStore() = TimelineStore(
+        repository = timelineRepo, preferences = TimelinePreferences(defaults), lifeEvents = TimelineLifeEvents(lifeEventsRepo),
+    )
 
     /** One for a page: each visit begins with the saved profile, and not with what somebody chose last time and did not save. */
     fun makeReportSelectionStore() = ReportSelectionStore(
@@ -211,7 +232,7 @@ class OverviewArea(
             dismissedHintsStore, clinicalSignalsStore,
             correlationsDiscoveryStore, derivedInsightsStore, ecgStore, insightsLayoutStore, intradayPulseStore, narrativeStore,
             recoveryInsightsStore, rhythmEventsStore, sleepInsightsStore, coachConversationHistoryStore, coachFactsStore, coachNudgeStore,
-            coachCadenceSuggestionsStore, aiCoachSettingsStore, shareLinkStore, doctorReportStore, achievementsStore, personalRecordsStore, celebrationCoordinator,
+            coachCadenceSuggestionsStore, coachConversationStore, wellnessCardVisibilityStore, aiCoachSettingsStore, shareLinkStore, doctorReportStore, achievementsStore, personalRecordsStore, celebrationCoordinator,
         )
 }
 

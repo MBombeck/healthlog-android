@@ -9,8 +9,8 @@ import dev.healthlog.sync.api.WireRecord
 import dev.healthlog.sync.api.WireRoutePoint
 import dev.healthlog.sync.health.HealthConnectSource
 import dev.healthlog.sync.health.HealthSource
-import dev.healthlog.sync.health.RecordKind
 import dev.healthlog.sync.health.RecordEncoder
+import dev.healthlog.sync.health.RecordKind
 import dev.healthlog.sync.health.RecordKinds
 import dev.healthlog.sync.health.SourceRecord
 import dev.healthlog.sync.screen.ScreenTimeSource
@@ -22,6 +22,7 @@ import java.time.ZoneId
 import java.time.ZoneOffset
 import java.time.temporal.ChronoUnit
 import java.util.IdentityHashMap
+import kotlinx.coroutines.CancellationException
 import kotlinx.serialization.json.doubleOrNull
 import kotlinx.serialization.json.jsonPrimitive
 
@@ -138,6 +139,9 @@ class SyncEngine(
     private var followed = TypeState()
     private val sentSessions = mutableListOf<SourceRecord>()
 
+    /** The day totals this phone sent, which it names when it sends the day again. */
+    private val sentTotals = SentTotals(store)
+
     /**
      * [history] says whether the user allowed reading further back than 30
      * days; without it Health Connect refuses a read that reaches further, or
@@ -172,8 +176,10 @@ class SyncEngine(
             // does not announce them refuses the unknown key.
             val origin = if (server.takesOrigin) batch else batch.withoutOrigin()
             val detail = if (server.takesDetail) origin else origin.withoutDetail()
-            val answer = send(if (server.takesWorkoutDetail) detail else detail.withoutWorkoutDetail())
+            val known = sentTotals.known(batch)
+            val answer = send(sentTotals.sending(if (server.takesWorkoutDetail) detail else detail.withoutWorkoutDetail(), tells = server.takesReplaces))
             if (answer != null) {
+                sentTotals.settled(batch, known, answer)
                 val each = Tally.each(batch, answer)
                 each.forEach { (_, one) -> runAnswered += one }
                 if (batch.phase == Phase.BACKFILL) each.forEach { (item, one) -> answered[item] = one }
@@ -250,6 +256,7 @@ class SyncEngine(
         for (kind in RecordKinds.all) {
             if (RecordKinds.wanted(kind, server)) continue
             if (store.load(kind.name) != TypeState()) store.save(kind.name, TypeState())
+            HealthConnectSource.dailyMetric(kind)?.let { sentTotals.forget(it.first) }
         }
         // Screen time switched off in HealthLog: once it is on again, the
         // week Android still holds goes out again.
@@ -547,7 +554,8 @@ class SyncEngine(
                 return true
             }
             if (kind.summed) {
-                val days = page.upserts.flatMap { localDays(it.wire, zone) }.toMutableSet()
+                val changed = page.upserts.flatMap { localDays(it.wire, zone) }.toSet()
+                val days = changed.toMutableSet()
                 // A deletion carries only the id, so the day it touched is unknown.
                 if (page.deletions.isNotEmpty()) {
                     recountFrom(kind, st, now)?.let { first ->
@@ -555,7 +563,9 @@ class SyncEngine(
                     }
                 }
                 for (run in contiguousRuns(days)) {
-                    dayTotals(kind, ctx, run.first(), run.last(), clearFrom = run.first()).forEach { ctx.batcher.add(it) }
+                    dayTotals(kind, ctx, run.first(), run.last(), clearFrom = run.first(), ofChanges = true)
+                        .filter { isNews(it, ctx, changed) }
+                        .forEach { ctx.batcher.add(it) }
                 }
             } else {
                 // Deletions first: a record that replaces another at the same
@@ -871,15 +881,55 @@ class SyncEngine(
      * has no total goes out as 0, because a change emptied it. A day the app
      * may not read only looks empty and is never cleared, nor is one from
      * before this phone's history: that total came from another phone.
+     *
+     * A server that [StateResponse.takesReplaces] takes a 0 for every type, but
+     * only as the word of the phone whose total it was. It goes out when the
+     * change log itself reported something ([ofChanges]), never from a history
+     * that is read again, and only for a day this phone sent and that really is
+     * empty ([isEmptied]).
      */
-    private suspend fun dayTotals(kind: RecordKind, ctx: Ctx, from: LocalDate, to: LocalDate, clearFrom: LocalDate?): List<WireAggregate> {
+    private suspend fun dayTotals(
+        kind: RecordKind, ctx: Ctx, from: LocalDate, to: LocalDate, clearFrom: LocalDate?, ofChanges: Boolean = false,
+    ): List<WireAggregate> {
         val totals = source.dailyTotals(kind, from, to)
-        if (clearFrom == null || !kind.clearsEmptyDays) return totals
+        val proves = ctx.server.takesReplaces
+        if (clearFrom == null || if (proves) !ofChanges else !kind.clearsEmptyDays) return totals
         val metric = HealthConnectSource.dailyMetric(kind)?.first ?: return totals
         val own = dayOf(Instant.ofEpochMilli(current(kind).ownStart ?: return totals))
         val readable = if (ctx.history) null else firstWholeDay(clock())
         val first = listOfNotNull(from, clearFrom, own, readable).max()
-        return withEmptyDays(totals, metric, first, to, clock().toString())
+        val filled = withEmptyDays(totals, metric, first, to, clock().toString())
+        return if (proves) totals + filled.drop(totals.size).filter { isEmptied(kind, it) } else filled
+    }
+
+    /**
+     * Whether a day without a total was emptied: this phone sent it one, and
+     * Health Connect has no record left. A day that cannot be read says the same
+     * as an empty one, so a failure means no.
+     */
+    private suspend fun isEmptied(kind: RecordKind, total: WireAggregate): Boolean {
+        val sent = sentTotals.of(total.metric, total.day!!) ?: return false
+        if (sent.possible.all { it == 0.0 }) return false
+        val day = LocalDate.parse(total.day)
+        return try {
+            !source.hasRecords(kind, day.atStartOfDay(zone).toInstant(), day.plusDays(1).atStartOfDay(zone).toInstant())
+        } catch (cancellation: CancellationException) {
+            throw cancellation
+        } catch (_: Exception) {
+            false
+        }
+    }
+
+    /**
+     * A deletion does not say its day, so thirty days are counted again, but
+     * they do not all go out again: only one whose total is another than the one
+     * this phone sent. A day it never sent cannot be lowered by it either.
+     */
+    private suspend fun isNews(total: WireAggregate, ctx: Ctx, changed: Set<LocalDate>): Boolean {
+        val day = total.day ?: return true
+        if (LocalDate.parse(day) in changed) return true
+        val sent = sentTotals.of(total.metric, day) ?: return !ctx.server.takesReplaces
+        return sent.open.isNotEmpty() || sent.confirmed != total.value
     }
 
     private fun dayOf(instant: Instant): LocalDate = instant.atZone(zone).toLocalDate()

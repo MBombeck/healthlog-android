@@ -1,8 +1,12 @@
 package dev.healthlog.android.models
 
+import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.HandWrittenCodable
 import dev.healthlog.android.util.KeyedDecodingContainer
+import dev.healthlog.android.util.ProfileDay
 import dev.healthlog.android.util.RawRepresentable
+import java.time.Instant
+import java.time.ZoneId
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
@@ -16,7 +20,39 @@ data class ChartContext(
     val illnesses: List<ChartContextIllnessSpan> = emptyList(),
     /** Observed ones only, no forecast. */
     val cyclePhases: List<ChartContextCyclePhase> = emptyList(),
+    /**
+     * The days the person's watch sent a hypertension notification. Not part of
+     * the server's answer: the blood pressure page adds them, see [adding].
+     */
+    val hypertensionNotices: List<ChartContextHypertensionNotice> = emptyList(),
 ) {
+    companion object {
+        /**
+         * [to] with the hypertension notifications among
+         * [hypertensionNoticesFrom], each on its day in the zone of the account.
+         * Without any the context stays as it is; a server without the route of
+         * the context still gets the marks.
+         */
+        fun adding(
+            hypertensionNoticesFrom: List<RhythmEventsDTO.Event>,
+            to: ChartContext?,
+            today: Instant = HLClock.now(),
+            timeZone: ZoneId = ProfileDay.timeZone,
+        ): ChartContext? {
+            val notices = hypertensionNoticesFrom.filter { it.type == "HYPERTENSION_EVENT" }
+                .sortedBy { it.occurredAt }
+                .map { ChartContextHypertensionNotice(id = it.id, date = ProfileDay.key(it.occurredAt, timeZone)) }
+            if (notices.isEmpty()) return to
+            return ChartContext(
+                today = to?.today ?: ProfileDay.key(today, timeZone),
+                medications = to?.medications.orEmpty(),
+                illnesses = to?.illnesses.orEmpty(),
+                cyclePhases = to?.cyclePhases.orEmpty(),
+                hypertensionNotices = notices,
+            )
+        }
+    }
+
     internal object Serializer : HandWrittenCodable<ChartContext>("ChartContext") {
         override fun init(c: KeyedDecodingContainer) = ChartContext(
             today = c.decode<String>("today"),
@@ -67,6 +103,13 @@ data class ChartContextMedicationMark(
 /** An acute illness. [end] is included, null while it is open. */
 @Serializable
 data class ChartContextIllnessSpan(val id: String, val start: String, val end: String? = null, val label: String, val href: String)
+
+/** A hypertension notification of the person's watch, on its day. */
+data class ChartContextHypertensionNotice(
+    val id: String,
+    /** `YYYY-MM-DD` in the zone of the account. */
+    val date: String,
+)
 
 /** A phase of an observed cycle. [end] is included. */
 @Serializable

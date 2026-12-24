@@ -127,10 +127,15 @@ class LocalReminderFeed internal constructor(private val container: AppContainer
         store.onIntakesDidChange = ::offer
         // An area that is switched off reminds of nothing.
         container.moduleGate.observeModules { _, _ -> offer() }
-        OwnDoseWrite.onRecorded = {
+        OwnDoseWrite.onRecorded = { dose ->
+            withContext(Dispatchers.Main) { store.showHeldTake(dose) }
             order.withLock { reminders.replan() }
             // The dose may count for another day, so the window is read anew with the next answer.
             beyondTodayReadAt = null
+        }
+        OwnDoseWrite.onGivenUp = { dose ->
+            withContext(Dispatchers.Main) { store.reopenGivenUp(dose) }
+            order.withLock { reminders.replan() }
         }
         val zoneChanged = container.settingsStore.onProfileTimeZoneChange
         container.settingsStore.onProfileTimeZoneChange = {

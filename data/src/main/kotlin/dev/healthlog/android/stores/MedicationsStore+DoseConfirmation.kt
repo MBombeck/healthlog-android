@@ -115,9 +115,10 @@ internal fun MedicationsStore.applyFreshTodayIntakes(
     loadGeneration: Long,
     freshAt: Instant,
     listAsOf: Instant?,
+    day: String,
 ): Boolean {
     val applied = applyTodayIntakes(
-        value, loadGeneration, asOf = MedicationsStore.ledgerCutoff(freshAt), listAsOf = listAsOf, notify = false,
+        value, loadGeneration, asOf = MedicationsStore.ledgerCutoff(freshAt), listAsOf = listAsOf, notify = false, day = day,
     )
     if (applied) noteFreshTodayIntakes(now = freshAt, listAsOf = listAsOf)
     return applied
@@ -141,8 +142,12 @@ internal fun MedicationsStore.applyTodayIntakes(
     asOf: Instant?,
     listAsOf: Instant? = null,
     notify: Boolean,
+    /** The day of the account the list is of. */
+    day: String = accountDayKey,
 ): Boolean {
     if (mutationGeneration != loadGeneration) return false
+    contract.todayListDay = day
+    contract.droppedTodayAnswer = false
     contract.todayListAsOf = listAsOf
     todayIntakes = MedicationsStore.foldingResolvedDoses(
         resolvedDoseLedger.read(), into = value, asOf = asOf, listAsOf = listAsOf, reopenings = resolvedDoseLedger.reopenings(),
@@ -155,6 +160,8 @@ internal fun MedicationsStore.resetDoseConfirmation() {
     contract.doseHold?.cancel()
     contract.doseHold = null
     contract.todayListAsOf = null
+    contract.todayListDay = null
+    contract.droppedTodayAnswer = false
     doseConfirmation = DoseStateConfirmation()
     forgetTodayRead()
 }
@@ -236,7 +243,7 @@ private fun resolved(intake: MedicationIntake, by: ResolvedDose): MedicationInta
 )
 
 /** Open again: no dose, no source, and no version of the row that is gone. */
-private fun reopenedRow(intake: MedicationIntake, now: Instant): MedicationIntake = MedicationIntake(
+internal fun MedicationsStore.Companion.reopenedRow(intake: MedicationIntake, now: Instant): MedicationIntake = MedicationIntake(
     id = intake.id,
     medicationId = intake.medicationId,
     scheduledAt = intake.scheduledAt,
@@ -286,9 +293,9 @@ internal fun MedicationsStore.noteOwnMark(
     )
 }
 
-/** The server says that nothing changed since the last answer. */
+/** The server says that nothing changed since the last answer. That says nothing about today when the list is of another day. */
 internal fun MedicationsStore.noteDoseStateConfirmedBySync(now: Instant = HLClock.now()) {
-    if (captureAuthenticatedSessionLease() == null) return
+    if (captureAuthenticatedSessionLease() == null || hasListOfAnotherDay) return
     doseConfirmation = doseConfirmation.copy(asOf = now, isStale = false)
     if (doseConfirmation.isPending) settleDoseHold(reason = "sync-state", now = now)
 }

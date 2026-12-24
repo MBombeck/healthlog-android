@@ -25,7 +25,6 @@ import dev.healthlog.android.repositories.MeasurementsRepository
 import dev.healthlog.android.repositories.MetricInsightsRepository
 import dev.healthlog.android.repositories.MetricStatusDTO
 import dev.healthlog.android.screens.charts.MetricChartMath
-import dev.healthlog.android.util.AppLanguage
 import dev.healthlog.android.util.HLError
 import java.time.Instant
 import kotlinx.coroutines.Job
@@ -35,9 +34,6 @@ class ChartDetailStore(
     val kind: MetricKind,
     internal val measurementsRepo: MeasurementsRepository,
     internal val insightsRepo: MetricInsightsRepository,
-    internal val resolveLocale: () -> String = { AppLanguage.current.serverCode },
-    /** Null: no question. False: the assessment is not asked for. */
-    internal val consentGate: (() -> Boolean)? = null,
     /** For the body mass index, which is worked out from the weight. */
     internal val heightCmProvider: (() -> Double?)? = null,
     /** The server's latest body mass index. Without one the one worked out from the weight stays. */
@@ -69,16 +65,19 @@ class ChartDetailStore(
 
     var series: MeasurementSeries? by mutableStateOf(null)
         internal set
-    var findings: MetricStatusDTO? by mutableStateOf(null)
-        internal set
-    var findingsConsentClosed by mutableStateOf(false)
-        internal set
     var metricSummary: MetricSummary? by mutableStateOf(null)
         internal set
 
     /** With the window it was read for: another range never shows it. */
     var rangeTrend: WindowTrend? by mutableStateOf(null)
         internal set
+
+    /** When the state on the page was stored, while it is the one of an earlier read, see [showStoredStateIfEmpty]. */
+    var storedStateFrom: Instant? by mutableStateOf(null)
+        internal set
+
+    /** When the answer of the server took the place of a stored state. Null on a page that never showed one, see [pageAgeLine]. */
+    internal var storedStateGaveWayAt: Instant? by mutableStateOf(null)
     var isLoading by mutableStateOf(false)
         internal set
     var error: HLError? by mutableStateOf(null)
@@ -250,8 +249,8 @@ class ChartDetailStore(
         useLogScale = false
         partOfDayChart = PartOfDayChart()
         series = null
-        findings = null
-        findingsConsentClosed = false
+        storedStateFrom = null
+        storedStateGaveWayAt = null
         metricSummary = null
         rangeTrend = null
         isLoading = false

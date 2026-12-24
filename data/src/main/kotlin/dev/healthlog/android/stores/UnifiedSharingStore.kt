@@ -5,6 +5,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import dev.healthlog.android.models.ReportFormat
 import dev.healthlog.android.models.ReportSelection
+import dev.healthlog.android.models.ReportWindow
 import dev.healthlog.android.models.ShareLinkSelectionPolicy
 import dev.healthlog.android.services.pdf.ReportLocale
 import dev.healthlog.android.util.AppLanguage
@@ -73,6 +74,8 @@ class UnifiedSharingStore(
         val selection: ReportSelection,
         /** Null when the field was left empty. */
         val practiceName: String?,
+        /** The days of a visit. Null sends the period. */
+        val window: ReportWindow? = null,
     )
 
     // MARK: - State
@@ -80,6 +83,10 @@ class UnifiedSharingStore(
     /** Null until the person picks one. */
     var outputForm: OutputForm? by mutableStateOf(null)
         private set
+
+    /** The days of a visit instead of the period, see `UnifiedSharingStore+VisitWindow.kt`. */
+    var window: ReportWindow? by mutableStateOf(null)
+        internal set
 
     /** When the link stops working. Not the period it shows. */
     var expiresAt: Instant? by mutableStateOf(null)
@@ -169,6 +176,7 @@ class UnifiedSharingStore(
     @JvmName("chooseOutputForm")
     fun setOutputForm(form: OutputForm) {
         outputForm = form
+        if (!formTakesWindow(form)) window = null
         val allowed = offeredLeaves.toSet()
         val dropped = profile.chosen - allowed
         droppedForForm = dropped.sorted()
@@ -230,6 +238,7 @@ class UnifiedSharingStore(
     /** The profile clears itself. */
     override fun clearOnLogout() {
         outputForm = null
+        window = null
         expiresAt = defaultExpiry()
         linkLabel = ""
         practiceName = ""
@@ -255,6 +264,5 @@ class UnifiedSharingStore(
     }
 }
 
-// omitted: window: the days of a visit instead of a period; it comes with the visits, whose `ReportWindow` it is
 // omitted: artifactSource: every file is the server's here, the phone draws no report and writes no bundle of its own
 // inlined: Unavailability: ReportSelectionStore.Unavailability

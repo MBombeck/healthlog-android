@@ -74,3 +74,4 @@ object MedicationReminderCompletion {
 
 // omitted: completeReminders: silences the requests of Spezi; here the plan is made again without the settled doses, see DoseAlarmPlan
 // omitted: bannerSlots: the notification of this app names its one dose, see DoseActions
+// omitted: wasTaken: tells the watch how a dose was settled

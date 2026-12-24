@@ -51,6 +51,7 @@ import dev.healthlog.android.screens.onboarding.MfaEnrollmentGateSheet
 import dev.healthlog.android.screens.onboarding.OnboardingFlow
 import dev.healthlog.android.screens.onboarding.ServerURLStep
 import dev.healthlog.android.screens.settings.sub.MedicalSourcesScreen
+import dev.healthlog.android.stores.resolveSealedEnvironment
 import dev.healthlog.android.stores.AppContainer
 import dev.healthlog.android.stores.AuthStore
 import dev.healthlog.android.stores.DisclaimerAckStore
@@ -105,6 +106,8 @@ fun RootView(container: AppContainer) = CompositionLocalProvider(LocalSyncState 
     // Above the lock: it takes the pages away while the person is in the browser or in Health Connect, and the answer has to arrive all the same.
     val permissions = rememberOnboardingPermissions(container, lock)
     LaunchedEffect(container) {
+        // The Keystore may have given no answer when the process started.
+        container.resolveSealedEnvironment()
         container.authStore.bootstrap()
         // Without a session every one of these requests would be refused.
         if (container.authStore.phase is AuthStore.Phase.Authenticated) container.warmCachesAfterLaunch()

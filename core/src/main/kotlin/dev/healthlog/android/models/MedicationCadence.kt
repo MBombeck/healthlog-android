@@ -180,6 +180,13 @@ data class ScheduleEntry(
     val unitsPerDose: Double? = null,
     /** What the server made of it. Showing and the supply read this one. */
     val resolvedUnitsPerDose: Double? = null,
+    /**
+     * The rule of the row where [cadence] keeps only part of it ("the 1st and
+     * the 15th" reads as the 1st), else null. Such a rhythm is shown from this
+     * rule and never written anew from [cadence]: the part the app cannot read
+     * would be gone. See `ScheduleEntry+UnreadRule.kt`.
+     */
+    val unreadRule: String? = null,
 ) {
     val effectiveTimes: List<TimeOfDay>
         get() = timesOfDay.ifEmpty { listOf(windowStart) }
@@ -222,6 +229,7 @@ data class ScheduleEntry(
                 doseWindows = dto.doseWindows,
                 unitsPerDose = dto.unitsPerDose,
                 resolvedUnitsPerDose = dto.resolvedUnitsPerDose,
+                unreadRule = unreadRule(of = dto, readAs = cadence),
             )
         }
 

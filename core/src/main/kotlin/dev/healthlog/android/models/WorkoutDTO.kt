@@ -3,6 +3,7 @@ package dev.healthlog.android.models
 import dev.healthlog.android.util.HandWrittenCodable
 import dev.healthlog.android.util.KeyedDecodingContainer
 import dev.healthlog.android.util.WireDate
+import dev.healthlog.android.util.decodeRawIfPresent
 import dev.healthlog.android.util.tryOrNull
 import java.time.Instant
 import kotlinx.serialization.KSerializer
@@ -126,10 +127,12 @@ data class WorkoutZonesDTO(
     val model: String,
     val hrMax: Double?,
     val zones: List<Band>,
+    /** Who set the limits of zones the server got from a health store; null for its own and those of WHOOP. */
+    val source: WorkoutHeartRateZones.Source? = null,
 ) {
     @Serializable
     data class Band(
-        /** 1 to 5. */
+        /** 1 to 5, up to 9 for zones from a health store. */
         val zone: Int,
         val lowBpm: Double? = null,
         val highBpm: Double? = null,
@@ -141,6 +144,7 @@ data class WorkoutZonesDTO(
             model = c.decodeIfPresent<String>("model") ?: "",
             hrMax = c.decodeIfPresent<Double>("hrMax"),
             zones = tryOrNull { c.decodeLossyArray<Band>("zones") }.orEmpty(),
+            source = tryOrNull { c.decodeRawIfPresent<WorkoutHeartRateZones.Source>("source") },
         )
     }
 }

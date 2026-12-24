@@ -66,6 +66,8 @@ data class TypeState(
      * could be read from in the last run; null from a version that did not say.
      */
     val detailTypes: Set<String>? = null,
+    /** Day totals only ([SentTotals]): what this phone sent, by day. */
+    val totals: Map<String, SentTotal> = emptyMap(),
 ) {
     /**
      * Where this phone's own history of the type starts; what the server holds
@@ -118,17 +120,23 @@ class InMemorySyncStore : SyncStore {
 
 private val Context.syncDataStore by preferencesDataStore(name = "sync_state")
 private val Context.followDataStore by preferencesDataStore(name = "workout_follow")
+private val Context.totalsDataStore by preferencesDataStore(name = "sent_totals")
 
 /**
  * DataStore-backed: one JSON value per type, written atomically. A DataStore
  * writes its whole file on every change, and the list of open GPS tracks can
- * hold years of workouts, so it has a file of its own.
+ * hold years of workouts, so it has a file of its own. So have the day totals.
  */
 class DataStoreSyncStore(private val context: Context) : SyncStore {
     private fun key(type: String) = stringPreferencesKey("type:$type")
 
-    private fun file(type: String) =
-        if (type.substringAfterLast('/') == SyncEngine.WORKOUT_FOLLOW_STATE) context.followDataStore else context.syncDataStore
+    private fun file(type: String) = type.substringAfterLast('/').let { name ->
+        when {
+            name == SyncEngine.WORKOUT_FOLLOW_STATE -> context.followDataStore
+            name.startsWith("${SentTotals.STATE}.") -> context.totalsDataStore
+            else -> context.syncDataStore
+        }
+    }
 
     override suspend fun load(type: String): TypeState {
         val raw = file(type).data.first()[key(type)] ?: return TypeState()
@@ -139,7 +147,7 @@ class DataStoreSyncStore(private val context: Context) : SyncStore {
         file(type).edit { it[key(type)] = WireJson.encodeToString(TypeState.serializer(), state) }
     }
 
-    override suspend fun all(): Map<String, TypeState> = states().first() + followed().first()
+    override suspend fun all(): Map<String, TypeState> = states().first() + followed().first() + states(context.totalsDataStore).first()
 
     /** The progress of every type, as it changes. */
     fun states(): Flow<Map<String, TypeState>> = states(context.syncDataStore)
@@ -157,6 +165,7 @@ class DataStoreSyncStore(private val context: Context) : SyncStore {
     override suspend fun clear() {
         context.syncDataStore.edit { it.clear() }
         context.followDataStore.edit { it.clear() }
+        context.totalsDataStore.edit { it.clear() }
     }
 }
 

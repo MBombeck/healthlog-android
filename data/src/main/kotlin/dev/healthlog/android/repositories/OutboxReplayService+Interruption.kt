@@ -21,6 +21,24 @@ internal val OutboxReplayService.Companion.externalIdDedupedKinds: Set<OutboxKin
         OutboxKind.uploadAppleHealthSymptoms, OutboxKind.deleteAppleHealthRecords,
     )
 
+/**
+ * The server knows these by their moment: a second reading or mood of the same
+ * minute, kind and source is refused, never filed twice. The window does not
+ * hold them back. Before, every entry made without a connection carried the
+ * note "unconfirmed" although it had never left the phone, and one older than a
+ * day was set aside unsent.
+ */
+internal val OutboxReplayService.Companion.instantKeyedKinds: Set<OutboxKind>
+    get() = setOf(OutboxKind.createMeasurement, OutboxKind.logMood)
+
+/** Changes that can be queued on a reading or a mood before it lands. */
+internal val OutboxReplayService.Companion.instantKeyedDependentKinds: Set<OutboxKind>
+    get() = setOf(OutboxKind.updateMeasurement, OutboxKind.deleteMeasurement, OutboxKind.updateMood, OutboxKind.deleteMood)
+
+/** Such a row while its entry has not landed. Whatever it met so far, it was not the entry, so "unconfirmed" says nothing about it. */
+internal fun OutboxReplayService.Companion.precedesItsEntry(op: OutboxQueue.Operation): Boolean =
+    op.kind in instantKeyedDependentKinds && remapKey(of = op) != null
+
 /** A refusal of these loses nothing. */
 internal val OutboxReplayService.Companion.deleteKinds: Set<OutboxKind>
     get() = setOf(
@@ -51,13 +69,21 @@ internal fun OutboxReplayService.Companion.unconfirmedSince(lastError: String?):
 
 /** The server may have it and has forgotten its key. */
 private fun isPastResendWindow(op: OutboxQueue.Operation, now: Instant): Boolean {
+    if (op.kind in OutboxReplayService.externalIdDedupedKinds || op.kind in OutboxReplayService.instantKeyedKinds) return false
+    if (OutboxReplayService.precedesItsEntry(op)) return false
     val since = OutboxReplayService.unconfirmedSince(op.lastError) ?: return false
-    return op.kind !in OutboxReplayService.externalIdDedupedKinds && now.timeIntervalSince(since) >= OutboxReplayService.unconfirmedResendWindow
+    return now.timeIntervalSince(since) >= OutboxReplayService.unconfirmedResendWindow
 }
 
-/** Whether a row that rests still goes out by itself. One the server has, or one that is given up, keeps nobody waiting. */
-internal fun OutboxReplayService.keepsItsTurn(op: OutboxQueue.Operation, now: Instant): Boolean =
-    !isDelivered(op) && op.holdReason(maxAttempts) == null && !isPastResendWindow(op, now)
+/**
+ * Whether a row that rests still goes out by itself: its first send runs, or it
+ * sits in a pause between two attempts. One the server has, one that is given
+ * up and one that is gone keep nobody waiting.
+ */
+internal suspend fun OutboxReplayService.keepsItsTurn(op: OutboxQueue.Operation, now: Instant): Boolean {
+    if (outbox.isSending(op.id)) return true
+    return !isDelivered(op) && op.holdReason(maxAttempts) == null && !isPastResendWindow(op, now) && outbox.isReplayable(op.id)
+}
 
 /** The gate before a send. Also ends rows the server has, and those whose window is over. */
 internal suspend fun OutboxReplayService.holdsThisPass(op: OutboxQueue.Operation, now: Instant): Boolean {
@@ -105,3 +131,5 @@ internal suspend fun OutboxReplayService.retainAsDeadLetter(
     settleOwnDose(op, landed = false)
     publishDiscard(OutboxDiscardNotice(op.kind.rawValue, reason))
 }
+
+// inlined: stillHasItsTurn: keepsItsTurn

@@ -327,3 +327,4 @@ class MoodStore(
 // omitted: healthKit, writeMood, deleteMood: Health Connect has no record for a state of mind
 // omitted: tagExtraction, supportsTagSuggestions, suggestTags: suggests tags with the language model of the iPhone, which has no counterpart
 // omitted: replaceEntriesForTesting: tests answer the request instead
+// omitted: hasLoadedEntries: for the widget

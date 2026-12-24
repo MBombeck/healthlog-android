@@ -100,7 +100,10 @@ class MeasurementsStore(
     /** Counts the writes the server has taken. A page with a list of its own loads again. */
     var settledWrites: Long by mutableStateOf(0L)
         internal set
-    private var seriesHydrationTask: Job? = null
+    internal var seriesHydrationTask: Job? = null
+
+    /** Whether anything shows the series of a day total now. Nothing does here: on iOS it is a widget with the steps. */
+    internal var showsSeriesBacked: suspend () -> Boolean = { false }
     private var latestPageMirrorTask: Job? = null
     private var authenticatedSessionRegistry = AuthenticatedSessionLeaseRegistry().apply { activate(ownerID = "_anonymous") }
     private var authenticatedSessionOwnerProvider: () -> String? = { "_anonymous" }
@@ -126,9 +129,8 @@ class MeasurementsStore(
     suspend fun load(limit: Int = 400, force: Boolean = false) {
         val lease = captureAuthenticatedSessionLease() ?: return refuse(StoreEffectDiagnostics.Refusal.leaseUnavailable)
         try {
-            seriesHydrationTask?.cancelAndJoin()
             if (!lease.isCurrent()) return
-            seriesHydrationTask = Task { hydrateSeriesBackedKinds(lease) }
+            refreshSeriesBackedKinds(lease)
             if (swr == null) loadDirect(limit, lease) else loadCached(swr, limit, force, lease)
         } finally {
             // Also when the page went away meanwhile, or it would load for ever. The next account's flag is not ours.
@@ -280,3 +282,4 @@ class MeasurementsStore(
 // omitted: userIDProvider: `bindAuthenticatedSessionRegistry` brings the account along
 // inlined: captureLeaseOrRecordRefusal, admitsPublication, settleLoad: stand in `load`
 // inlined: authenticatedEffectIsCurrent: `lease.isCurrent()`
+// omitted: onSeriesBackedDidChange: feeds the ring of steps on the widget

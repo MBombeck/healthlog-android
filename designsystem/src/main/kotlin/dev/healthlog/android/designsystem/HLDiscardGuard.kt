@@ -30,3 +30,5 @@ fun <Item : Any> HlDiscardQuestion(presenting: Item?, onDismiss: () -> Unit, onD
     cancel = localizedString("form.discard.confirm.keep"),
     action = onDiscard,
 )
+
+// omitted: HLUnsavedChangesKey, defaultValue, reduce: tells a list beside the page on an iPad to ask first

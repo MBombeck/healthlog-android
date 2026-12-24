@@ -38,8 +38,19 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.gestures.detectTapGestures
 import kotlinx.coroutines.launch
 
-/** A further action on the edge of a swipe, further in than the deletion. */
-class HLSwipeAction(val title: String, val systemImage: String, val tint: Color = HLAccent.userBrandTint, val action: () -> Unit)
+/**
+ * What a sideways pull on a row does: its name (for TalkBack and the long-press
+ * menu) and the symbol. [keepsRow]: the row stays after it, see
+ * [HlSwipeActions]. [tint] is the surface of the button behind [HlSwipeDelete].
+ */
+class HLSwipeAction(
+    val title: String,
+    val systemImage: String,
+    val tint: Color = HLAccent.userBrandTint,
+    val keepsRow: Boolean = false,
+    /** `perform` on iOS. */
+    val action: () -> Unit,
+)
 
 /** `.swipeActions` is drawn by the system on iOS; these are taken from its look, not from a number in the source. */
 private object HLSwipeMetrics {
@@ -64,12 +75,27 @@ private object HLOpenSwipe {
 @Composable
 fun HlSwipeDelete(action: HLDeleteAction, also: List<HLSwipeAction> = emptyList(), content: @Composable (row: Modifier) -> Unit) {
     val runner = remember { HLDeleteRunner() }
+    SwipeDelete(action, also, runner, content = content)
+    HLDeleteConfirmation(runner)
+}
+
+/** The swipe without the question, for a row that asks it once for every way to delete. */
+@Composable
+internal fun SwipeDelete(
+    action: HLDeleteAction,
+    also: List<HLSwipeAction>,
+    runner: HLDeleteRunner,
+    /** What a screen reader is offered besides the deletion. */
+    spoken: List<HLSwipeAction> = also,
+    content: @Composable (row: Modifier) -> Unit,
+) {
     val scope = rememberCoroutineScope()
     val haptics = LocalHapticFeedback.current
     val offset = remember { Animatable(0f) }
     var width by remember { mutableIntStateOf(0) }
     var isPastEnd by remember { mutableStateOf(false) }
-    val actions = listOf(HLSwipeAction(action.wordText, action.symbol, HLColor.statusBad) { runner.trigger(action) }) + also
+    val deletes = HLSwipeAction(action.wordText, action.symbol, HLColor.statusBad) { runner.trigger(action) }
+    val actions = listOf(deletes) + also
     val density = LocalDensity.current
     val inset = with(density) { HLLayout.cardInset.toPx() }
     val revealed = with(density) { ((HLSwipeMetrics.width + HLSwipeMetrics.gap) * actions.size + HLSwipeMetrics.gap).toPx() }
@@ -122,7 +148,7 @@ fun HlSwipeDelete(action: HLDeleteAction, also: List<HLSwipeAction> = emptyList(
         Box(Modifier.graphicsLayer { translationX = offset.value }) {
             content(
                 Modifier.semantics {
-                    customActions = actions.map { entry ->
+                    customActions = (listOf(deletes) + spoken).map { entry ->
                         CustomAccessibilityAction(entry.title) {
                             perform(entry)
                             true
@@ -144,7 +170,6 @@ fun HlSwipeDelete(action: HLDeleteAction, also: List<HLSwipeAction> = emptyList(
             }
         }
     }
-    HLDeleteQuestion(runner)
 }
 
 @Composable

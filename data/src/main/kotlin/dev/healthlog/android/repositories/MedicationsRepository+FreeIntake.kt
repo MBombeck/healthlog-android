@@ -71,7 +71,14 @@ suspend fun MedicationsRepository.logIntakeReturningSlot(
         noteTakenElsewhere(medicationId, body.namedSlot, already, writeKey)
         throw already
     } catch (error: HLError) {
-        if (!error.shouldPersistToOutbox) settleOwnDose(writeKey, landed = false)
+        if (error.shouldPersistToOutbox) {
+            // It waits, and resolves its slot while it does, like a dose by its slot.
+            OwnDoseWrite.announce(
+                OwnDoseWrite.dose(medicationId, sent = body.namedSlot, pin = null, answered = IntakeAnsweredSlot.Unstated, skipped = skipped),
+            )
+        } else {
+            ownDoseLedger.settleOwnWrite(writeKey = writeKey, landed = false)
+        }
         throw error
     }
     noteOwnSingleRouteDose(written, body, writeKey)
@@ -119,6 +126,7 @@ suspend fun MedicationsRepository.replayLogIntake(
         return written.intake
     } catch (already: MedicationAlreadyTaken) {
         noteTakenElsewhere(medicationId, body.namedSlot, already, writeKey = idempotencyKey)
+        OwnDoseWrite.announce(OwnDoseWrite.dose(medicationId, sent = body.namedSlot, pin = null, answered = already.slot, skipped = false))
         throw already
     } finally {
         swr?.invalidate(MutationKind.MedicationIntakeChange.affectedKeys)

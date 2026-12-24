@@ -156,6 +156,8 @@ data class LabsOCRCommitRequest(val rows: List<Row>) {
         val referenceText: String?,
         val takenAt: String,
         val biomarkerId: String?,
+        /** False keeps the printed name from becoming another spelling of the chosen marker; left out, the server remembers it. */
+        val rememberAlias: Boolean? = null,
     )
 
     companion object {

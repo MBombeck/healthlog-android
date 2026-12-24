@@ -12,14 +12,15 @@ import dev.healthlog.android.models.AccountAccessSection
 import dev.healthlog.android.models.AccountAccessSections
 import dev.healthlog.android.models.AccountRecordKind
 import dev.healthlog.android.models.EmptyPayload
+import dev.healthlog.android.models.MedicationPhaseConfigRefusal
+import dev.healthlog.android.models.ProfileWriteRefusal
 import dev.healthlog.android.models.User
 import dev.healthlog.android.models.documents.DocumentRouteAccess
 import dev.healthlog.android.models.documents.allowsGuardian
 import dev.healthlog.android.models.documents.isGuardianOfManagedProfile
-import dev.healthlog.android.models.ProfileWriteRefusal
-import dev.healthlog.android.repositories.IntakeWriteRefusal
 import dev.healthlog.android.repositories.APIConditionalReading
 import dev.healthlog.android.repositories.ConditionalAnswer
+import dev.healthlog.android.repositories.IntakeWriteRefusal
 import dev.healthlog.android.repositories.readConditionally
 import dev.healthlog.android.util.APIRetryClock
 import dev.healthlog.android.util.AppEnvironment
@@ -115,10 +116,19 @@ class APIClient(
     override suspend fun <T : Any> send(request: APIRequest<T>): T = withContext(isolation) {
         diagnosing(request) {
             val (data, response) = executeSharingAuthMe(request)
-            recordingFailure(request.method, request.path, response, data) {
-                ensureSuccess(response, data)
-                decodePayload(request, data, status = response.statusCode)
-            }
+            readAnswer(to = request, data, response)
+        }
+    }
+
+    /**
+     * Status, decoding and the note of a failure of one answer. It is decoded
+     * beside the lane of the client: every answer of an opening page used to be
+     * read one after the other, and a small one waited for the long list in front of it.
+     */
+    internal suspend fun <T : Any> readAnswer(to: APIRequest<T>, data: ByteArray, response: HTTPURLResponse): T {
+        recordingFailure(to.method, to.path, response, data) { ensureSuccess(response, data) }
+        return withContext(Dispatchers.Default) {
+            recordingFailure(to.method, to.path, response, data) { decodePayload(to, data, status = response.statusCode) }
         }
     }
 
@@ -188,6 +198,8 @@ class APIClient(
         failureLog.clear()
     }
 
+    override suspend fun cancelSharedReads() = withContext(isolation) { sharedReadFlights.cancelAll() }
+
     // MARK: - Internals
 
     suspend fun setRefreshHandler(handler: suspend () -> RefreshOutcome) = withContext(isolation) { refreshHandler = handler }
@@ -237,12 +249,14 @@ class APIClient(
         val transport = if (request.failFast) authSession else session
         val gatesBulk = BulkUploadGate.covers(request.method, request.path)
         val isWrite = request.method != HTTPMethod.get
+        // Only a write with a body waits a limited time for a network: it goes to the queue of its caller.
+        val connectivityGrace = if (isQueueableWrite(request) && request.body != null) writeGrace else null
         // An attempt that went out and was never answered. Whatever the ones after it met, the server may have the write.
         var mayHaveLanded: HLError? = null
         while (true) {
             attempt += 1
             try {
-                val (data, http) = bulkGated(gatesBulk) { transport.data(urlRequest) }
+                val (data, http) = bulkGated(gatesBulk) { transport.data(urlRequest, connectivityGrace) }
                 if (http.statusCode == 401) {
                     // A wrong code or a wrong password also answers 401. That
                     // says nothing about the session and reaches the caller.
@@ -509,7 +523,8 @@ class APIClient(
         val path = response.url?.path.orEmpty()
         // An occupied slot names the take that holds it.
         IntakeWriteRefusal.throwIfPinHeldByTake(status = response.statusCode, code = meta?.errorCode, body = data)
-        // Two routes name each refused field of a 422. The reminder phases come with their package.
+        // Two routes name each refused field of a 422.
+        MedicationPhaseConfigRefusal.from(path, response.statusCode, body = data)?.let { throw it }
         ProfileWriteRefusal.from(path, response.statusCode, body = data)?.let { throw it }
         APIRefusalDetail.detail(path, response.statusCode, meta, message = msg)?.let { throw it }
         throw HLError.Server(
@@ -540,10 +555,15 @@ class APIClient(
     /** A write cut off while its task goes on was cancelled by nobody. It is not sent again by itself and not forgotten. */
     private suspend fun mapURLError(error: URLError, sending: APIRequest<*>): HLError {
         val mapped = mapURLError(error)
-        val meant = mapped != HLError.Canceled || !currentCoroutineContext().isActive || sending.method == HTTPMethod.get ||
-            sending.failFast || sending.streaming
+        if (!isQueueableWrite(sending)) return mapped
+        // No server within reach, whatever the reason: a write that was never sent waits in the queue, at any age.
+        if (!error.mayHaveLeftTheDevice && error.code != URLError.Code.secureConnectionFailed && error.code != URLError.Code.cancelled) return HLError.Offline
+        val meant = mapped != HLError.Canceled || !currentCoroutineContext().isActive
         return if (meant) mapped else HLError.Network(HLError.Underlying.WriteCancelled)
     }
+
+    /** Any write that is neither a step of the sign-in nor a stream. */
+    private fun isQueueableWrite(request: APIRequest<*>): Boolean = request.method != HTTPMethod.get && !request.failFast && !request.streaming
 
     /** Only the extra headers change, signed in or not. */
     suspend fun setAccessHeaders(stored: List<ServerAccessHeader>) = withContext(isolation) {
@@ -553,6 +573,9 @@ class APIClient(
     companion object {
         /** iOS sends `HealthLog-iOS`. The server tells the two apart in the list of sessions. */
         internal const val userAgentProduct = "HealthLog-Android"
+
+        /** How long a write with a body waits for a network before it goes to the queue of its caller. Seconds. */
+        internal const val writeGrace = 5.0
 
         /** The longest wait inside one request. */
         internal const val inRequestRateLimitCeiling = 60.0
@@ -597,6 +620,8 @@ class APIClient(
                 "/api/anamnesis" to AccountAccessSection.profile,
                 "/api/encounters" to AccountAccessSection.profile,
                 "/api/vaccinations" to AccountAccessSection.profile,
+                // The doctors a visit names.
+                "/api/practitioners" to AccountAccessSection.profile,
                 "/api/illness" to AccountAccessSection.illness,
                 "/api/symptoms" to AccountAccessSection.illness,
                 "/api/mood" to AccountAccessSection.mind,
@@ -617,7 +642,9 @@ class APIClient(
         /** Routes whose need depends on the method or on the guardian. Null for every other. */
         private fun guardedRecordRoute(path: String, method: HTTPMethod): RecordRoute? {
             fun under(prefix: String) = path == prefix || path.startsWith("$prefix/")
-            if (under("/api/record-settings") || under("/api/emergency-card")) return RecordRoute.GuardianRecord
+            if (under("/api/record-settings") || under("/api/emergency-card") || under("/api/anamnesis/emergency")) return RecordRoute.GuardianRecord
+            // The list of symptoms belongs to the owner of the record: a delegate picks from it, defining takes the right to manage.
+            if (method != HTTPMethod.get && under("/api/symptoms/definitions")) return RecordRoute.Manage(AccountAccessSection.illness)
             when (DocumentRouteAccess.need(path, method)) {
                 DocumentRouteAccess.Need.read -> return RecordRoute.Section(AccountAccessSection.documents)
                 DocumentRouteAccess.Need.guardian -> return RecordRoute.Guardian(AccountAccessSection.documents)
@@ -674,3 +701,5 @@ class APIClient(
 // omitted: uploadFile: sends a file from disk, which only the import of an Apple Health export does
 // omitted: disableCookies, purgeStoredCookies: OkHttp keeps no cookies unless told to, and no earlier version did
 // omitted: deletedInHealthLogReason, isDeletedInHealthLog, excludedFromSyncReason, isExcludedFromSync, isFinalSyncRefusal: with the other properties in HLError.kt
+// omitted: batchGzip: packs the two batch routes of Apple Health; the health sync of this app has routes of its own
+// inlined: throwIfIssuesRefusal: the two lines of ensureSuccess

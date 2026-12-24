@@ -28,6 +28,12 @@ interface APIClientProtocol : WebLoginRouteProbing {
 
     /** Removes what a session may have kept of its answers. Part of every sign-out. */
     suspend fun purgeCachedResponses() = Unit
+
+    /**
+     * Ends the reads several callers share. They belong to no caller, so none of
+     * the cancelled ones ends them; only the end of the account does.
+     */
+    suspend fun cancelSharedReads() = Unit
 }
 
 /** Data and `meta` together, also when the data is null. [APIClientProtocol.send] would take that for an error. */

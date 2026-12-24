@@ -197,62 +197,62 @@ HealthLog/WidgetShared/ExternalTakeLog.swift
 # "sync" is the separate sync module, "never" has no counterpart in the first
 # version, "area" goes with the area that needs the file. The first line that
 # matches a file names its package.
-later S0 98: HealthLog/App/*.swift
-later S2 52: HealthLog/Screens/Dashboard/*.swift
-later S2 18: HealthLog/Screens/Timeline/*.swift
+later S0 101: HealthLog/App/*.swift
+later S2 55: HealthLog/Screens/Dashboard/*.swift
+later S2 21: HealthLog/Screens/Timeline/*.swift
 later S3 1: HealthLog/Screens/Capture/*.swift
 later S3 6: HealthLog/Screens/CustomMetrics/*.swift
-later S3 6: HealthLog/Screens/Measure/*.swift
-later S3 12: HealthLog/Screens/Measurements/*.swift
-later S4 32: HealthLog/Screens/Notifications/*.swift
-later S4 12: HealthLog/LiveActivity/*.swift
+later S3 7: HealthLog/Screens/Measure/*.swift
+later S3 13: HealthLog/Screens/Measurements/*.swift
+later S4 31: HealthLog/Screens/Notifications/*.swift
+later S4 15: HealthLog/LiveActivity/*.swift
 later S5 9: HealthLog/Screens/PersonalSettings/*.swift
-later S5 109: HealthLog/Screens/Settings/*.swift
-later S6 106: HealthLog/Screens/Insights/*.swift
-later S7 21: HealthLog/Screens/Documents/*.swift
+later S5 111: HealthLog/Screens/Settings/*.swift
+later S6 114: HealthLog/Screens/Insights/*.swift
+later S7 23: HealthLog/Screens/Documents/*.swift
 later S7 6: HealthLog/Screens/Imaging/*.swift
-later S7 36: HealthLog/Screens/Labs/*.swift
-later S7 3: HealthLog/Services/Vision/*.swift
-later S8 2: HealthLog/Screens/AboutMe/*.swift
-later S8 2: HealthLog/Screens/Environment/*.swift
-later S8 17: HealthLog/Screens/Illness/*.swift
+later S7 37: HealthLog/Screens/Labs/*.swift
+later S7 6: HealthLog/Services/Vision/*.swift
+later S8 4: HealthLog/Screens/AboutMe/*.swift
+later S8 3: HealthLog/Screens/Environment/*.swift
+later S8 19: HealthLog/Screens/Illness/*.swift
 later S8 12: HealthLog/Screens/LifeCircumstances/*.swift
 later S8 5: HealthLog/Screens/Records/*.swift
-later S8 7: HealthLog/Screens/Seizures/*.swift
-later S8 5: HealthLog/Screens/Vaccinations/*.swift
-later S8 3: HealthLog/Screens/Visits/*.swift
-later S9 19: HealthLog/Screens/Cycle/*.swift
-later S9 7: HealthLog/Screens/MentalHealth/*.swift
+later S8 8: HealthLog/Screens/Seizures/*.swift
+later S8 7: HealthLog/Screens/Vaccinations/*.swift
+later S8 11: HealthLog/Screens/Visits/*.swift
+later S9 20: HealthLog/Screens/Cycle/*.swift
+later S9 8: HealthLog/Screens/MentalHealth/*.swift
 later S9 26: HealthLog/Screens/Mood/*.swift
 later S10 2: HealthLog/Pharmacokinetics/*.swift
 later S10 3: HealthLog/Screens/Achievements/*.swift
 later S10 20: HealthLog/Screens/GLP1/*.swift
 later S10 8: HealthLog/Screens/Nutrition/*.swift
 later S10 10: HealthLog/Screens/PersonalRecords/*.swift
-later S10 7: HealthLog/Screens/Workouts/*.swift
+later S10 8: HealthLog/Screens/Workouts/*.swift
 later S10 3: HealthLog/Services/PersonalRecords/*.swift
-later S11 16: HealthLog/Screens/Coach/*.swift
-later S11 57: HealthLog/Services/AI/*.swift
+later S11 18: HealthLog/Screens/Coach/*.swift
+later S11 58: HealthLog/Services/AI/*.swift
 later S12 15: HealthLog/FHIR/*.swift
 later S12 1: HealthLog/Screens/DoctorReport/*.swift
 later S12 6: HealthLog/Screens/Sharing/*.swift
 later S12 11: HealthLog/Services/PDF/*.swift
-later sync 117: HealthLog/Services/HealthKit/*.swift
+later sync 127: HealthLog/Services/HealthKit/*.swift
 later sync 2: HealthLog/Sync/*.swift
 later never 5: HealthLog/EmergencyWallet/*.swift
-later never 20: HealthLog/Intents/*.swift
+later never 22: HealthLog/Intents/*.swift
 later never 20: HealthLog/PushRelay/*.swift
 later never 2: HealthLog/Services/Devices/*.swift
 later never 3: HealthLog/Services/ReviewPrompt/*.swift
 later never 3: HealthLog/Spotlight/*.swift
-later never 6: HealthLog/WatchConnectivity/*.swift
+later never 15: HealthLog/WatchConnectivity/*.swift
 later area 5: HealthLog/Components/*.swift
-later area 321: HealthLog/Models/*.swift
-later area 185: HealthLog/Repositories/*.swift
+later area 338: HealthLog/Models/*.swift
+later area 195: HealthLog/Repositories/*.swift
 later area 8: HealthLog/Screens/Shared/*.swift
-later area 344: HealthLog/Services/*.swift
-later area 291: HealthLog/Stores/*.swift
-later area 23: HealthLog/WidgetShared/*.swift
+later area 363: HealthLog/Services/*.swift
+later area 306: HealthLog/Stores/*.swift
+later area 34: HealthLog/WidgetShared/*.swift
 
 # Labs, documents, imaging, visits, readings, nutrition, workouts and the journals
 # of a GLP-1 medication: everything below their pages
@@ -795,3 +795,66 @@ HealthLog/Stores/CoachAboutMeStore.swift
 HealthLog/Stores/HKReadinessStore.swift
 HealthLog/Stores/SetupFlowModel.swift
 HealthLog/Stores/SetupStore.swift
+
+# What iOS 1.8.0 brought below the pages
+HealthLog/Models/BloodPressureWeek.swift
+HealthLog/Models/DailyMorning+HeroRings.swift
+HealthLog/Models/Glp1Plateau.swift
+HealthLog/Models/LifeEvent.swift
+HealthLog/Models/PractitionerEntry.swift
+HealthLog/Models/Records/EmergencyProfile.swift
+HealthLog/Models/ScheduleEntry+UnreadRule.swift
+HealthLog/Models/SymptomDefinition+Management.swift
+HealthLog/Models/TimelineReadiness.swift
+HealthLog/Models/Vaccination.swift
+HealthLog/Models/VaccinationRecords.swift
+HealthLog/Models/Visit.swift
+HealthLog/Models/VisitQuestions.swift
+HealthLog/Models/VisitWrite.swift
+HealthLog/Models/WorkoutHeartRateZones.swift
+HealthLog/Repositories/BloodPressureWeekRepository.swift
+HealthLog/Repositories/EmergencyProfileRepository.swift
+HealthLog/Repositories/LifeEventsRepository.swift
+HealthLog/Repositories/PractitionersRepository.swift
+HealthLog/Repositories/VaccinationsRepository.swift
+HealthLog/Repositories/VisitsRepository.swift
+HealthLog/Services/CreateAttempt.swift
+HealthLog/Services/ServerLink.swift
+HealthLog/Stores/AppContainer+EndReads.swift
+HealthLog/Stores/DayWeatherStore.swift
+HealthLog/Stores/EmergencyProfileStore.swift
+HealthLog/Stores/PractitionersStore.swift
+HealthLog/Stores/SymptomDefinitionsStore.swift
+HealthLog/Stores/TimelineLifeEvents.swift
+HealthLog/Stores/VaccinationsStore.swift
+HealthLog/Stores/VisitsStore.swift
+HealthLog/Screens/Timeline/TimelineGap.swift
+HealthLog/Services/NotificationGrouping.swift
+HealthLog/Repositories/HealthUploadPauseReason.swift
+HealthLog/Screens/Labs/BiomarkerExplainer.swift
+HealthLog/Screens/Labs/BiomarkerSeedCatalog.swift
+HealthLog/Screens/Labs/LabConversionNote.swift
+HealthLog/Screens/Labs/LabFormField.swift
+HealthLog/Screens/Labs/LabResultEntryMode.swift
+HealthLog/Services/AI/CoachComposer.swift
+HealthLog/Services/AI/CoachConversationStore+CrisisGate.swift
+HealthLog/Services/AI/CoachConversationStore+Helpers.swift
+HealthLog/Services/AI/CoachConversationStore+Reasoning.swift
+HealthLog/Services/AI/CoachConversationStore+Render.swift
+HealthLog/Services/AI/CoachConversationStore+ServerArm.swift
+HealthLog/Services/AI/CoachConversationStore.swift
+HealthLog/Services/AI/MDRSafetyFilter+Dutch.swift
+HealthLog/Services/AI/MDRSafetyFilter+Exemptions.swift
+HealthLog/Services/AI/MDRSafetyFilter+Korean.swift
+HealthLog/Services/AI/MDRSafetyFilter+Russian.swift
+HealthLog/Services/AI/MDRSafetyFilter+Spanish.swift
+HealthLog/Services/AI/MDRSafetyFilter.swift
+HealthLog/Services/FeatureTips.swift
+HealthLog/Services/Vision/LabSpecimen.swift
+HealthLog/Stores/AppContainer+Symptoms.swift
+HealthLog/Stores/AppContainer+WidgetRings.swift
+HealthLog/Stores/AssessmentHealthExport.swift
+HealthLog/Stores/ChartsStore.swift
+HealthLog/Stores/LabScanRow+MarkerUnits.swift
+HealthLog/Stores/SettingsStore+ProfileHeight.swift
+HealthLog/Stores/WellnessCardVisibilityStore.swift

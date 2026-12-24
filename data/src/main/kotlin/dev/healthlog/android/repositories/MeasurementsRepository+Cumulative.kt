@@ -1,6 +1,7 @@
 package dev.healthlog.android.repositories
 
 import dev.healthlog.android.models.Measurement
+import dev.healthlog.android.models.MeasurementSeries
 import dev.healthlog.android.models.MeasurementSource
 import dev.healthlog.android.models.MeasurementValue
 import dev.healthlog.android.models.MetricKind
@@ -11,7 +12,11 @@ import dev.healthlog.android.models.MetricKind
  * weeks.
  */
 internal suspend fun MeasurementsRepository.recentCumulative(kind: MetricKind, limit: Int): List<Measurement> =
-    series(kind = kind, days = MeasurementsRepository.seriesDays(forLimit = limit)).points.map { point ->
+    MeasurementsRepository.measurements(fromCumulative = series(kind = kind, days = MeasurementsRepository.seriesDays(forLimit = limit)), kind = kind)
+
+/** The days of a cumulative series as readings. */
+internal fun MeasurementsRepository.Companion.measurements(fromCumulative: MeasurementSeries, kind: MetricKind): List<Measurement> =
+    fromCumulative.points.map { point ->
         val secondary = point.secondary
         Measurement(
             id = point.id,

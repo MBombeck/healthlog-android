@@ -31,16 +31,29 @@ class MeasurementsStoreSeriesBackedTests : StoreTest() {
     }
 
     @Test
-    fun `steps come from the series and everything else from the page, until the sign-out`() = onMain {
+    fun `the steps come from their series and go with the account`() = onMain {
         val store = loaded()
         assertTrue(store.recent.none { it.kind == MetricKind.steps })
-        val steps = store.samples(forKind = MetricKind.steps)
+        val steps = store.seriesBackedByKind[MetricKind.steps].orEmpty()
         assertEquals(List(5) { "steps-day-$it" }, steps.map { it.id }.sorted())
         assertTrue(steps.all { it.kind == MetricKind.steps })
         assertEquals(5, MetricSeriesProjection.project(steps, MetricKind.steps).size)
-        assertEquals(listOf("w-1"), store.samples(forKind = MetricKind.weight).map { it.id })
         assertNull(store.seriesBackedByKind[MetricKind.weight])
         store.clearOnLogout()
-        assertEquals(0, store.samples(forKind = MetricKind.steps).size)
+        assertNull(store.seriesBackedByKind[MetricKind.steps])
+    }
+
+    @Test
+    fun `a load does not ask for steps nobody shows`() = onMain {
+        val store = loaded()
+        store.seriesHydrationTask?.join()
+        server.requests.clear()
+        store.load(limit = 400, force = true)
+        store.seriesHydrationTask?.join()
+        assertTrue(server.requests.none { "series" in it.url.encodedPath })
+        store.showsSeriesBacked = { true }
+        store.load(limit = 400, force = true)
+        store.seriesHydrationTask?.join()
+        assertEquals(1, server.requests.count { "series" in it.url.encodedPath })
     }
 }

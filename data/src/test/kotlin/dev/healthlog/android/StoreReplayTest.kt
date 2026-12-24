@@ -299,7 +299,7 @@ class StoreReplayTest : ReplayTest() {
         )
         val change = store.rangeChange
         say("  change", rounded(change?.delta), change?.trend?.rawValue ?: "-", change?.sentiment?.rawValue ?: "-", change?.unit ?: "-")
-        say("  assessment", store.findings?.text ?: "-", rounded(store.metricSummary?.mean))
+        say("  summary", rounded(store.metricSummary?.mean))
         when (val state = store.dataState) {
             is MetricDataState.Unknown -> say("  unknown")
             is MetricDataState.Loading -> say("  loading")
@@ -317,7 +317,7 @@ class StoreReplayTest : ReplayTest() {
 
     @Test
     fun `the page of the blood pressure`() = flow("store.bloodPressure") { w, _ ->
-        val store = ChartDetailStore(MetricKind.bloodPressure, MeasurementsRepository(w.api), MetricInsightsRepository(w.api), resolveLocale = { "en" })
+        val store = ChartDetailStore(MetricKind.bloodPressure, MeasurementsRepository(w.api), MetricInsightsRepository(w.api))
         store.load()
         sayPage(store, after = "a month")
         store.range = ChartDetailRange.week

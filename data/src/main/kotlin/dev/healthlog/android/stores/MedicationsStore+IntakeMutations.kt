@@ -14,6 +14,7 @@ import dev.healthlog.android.repositories.historyPage
 import dev.healthlog.android.repositories.recordFromReminderReturningReceipt
 import dev.healthlog.android.repositories.remember
 import dev.healthlog.android.repositories.takeBackOwnDose
+import dev.healthlog.android.services.AuthenticatedSessionLease
 import dev.healthlog.android.services.IdempotencyKey
 import dev.healthlog.android.stores.MedicationsStore.IntakeMarkUndo
 import dev.healthlog.android.stores.MedicationsStore.IntakeTakenBack
@@ -41,17 +42,21 @@ suspend fun MedicationsStore.updateIntake(
 ): WriteOutcome {
     val sessionLease = captureAuthenticatedSessionLease() ?: return canceled
     val optimisticSnapshot = optimisticallyApply(patch, toIntake = eventId)
+    val slotBefore = optimisticSnapshot?.slot ?: shown.scheduledFor
+    val writeKey = IdempotencyKey()
     return try {
-        val updated = repo.updateIntake(medicationId, eventId, patch, shown)
+        val updated = repo.updateIntake(medicationId, eventId, patch, shown, idempotencyKey = writeKey)
         sessionLease.requireCurrent()
         if (todayIntakes.any { it.id == eventId }) {
             bumpMutationGeneration()
             todayIntakes = todayIntakes.map { if (it.id == eventId) updated else it }
             swr?.let {
-                it.writeThrough(todayIntakesKey, todayIntakes)
+                writeTodayThrough(it)
                 sessionLease.requireCurrent()
             }
         }
+        val edit = EditedDose.of(medicationId, eventId, slotAt = slotBefore, patch = patch)
+        if (edit != null) settleEdited(edit, writeKey = writeKey.raw, awaitsUpload = false) else settleMoved(updated, from = slotBefore)
         swr?.let {
             it.invalidate(intakeSiblingKeys)
             sessionLease.requireCurrent()
@@ -141,7 +146,29 @@ private suspend fun MedicationsStore.markPastSlot(
     patch: MedicationsRepository.IntakePatch,
 ): WriteOutcome {
     val sessionLease = captureAuthenticatedSessionLease() ?: return canceled
-    if (!beginMark(eventId)) return WriteOutcome.Success
+    (claimMark(eventId, status) as? MarkClaim.Settled)?.let { return it.outcome }
+    var outcome: WriteOutcome? = null
+    try {
+        outcome = if (authenticatedEffectIsCurrent(sessionLease)) {
+            writePastSlot(medicationId, eventId, status, slot, takenAt, patch, sessionLease)
+        } else {
+            canceled
+        }
+        return outcome
+    } finally {
+        endMark(eventId, outcome = outcome)
+    }
+}
+
+private suspend fun MedicationsStore.writePastSlot(
+    medicationId: String,
+    eventId: String,
+    status: IntakeStatus,
+    slot: Instant,
+    takenAt: Instant,
+    patch: MedicationsRepository.IntakePatch,
+    sessionLease: AuthenticatedSessionLease,
+): WriteOutcome {
     val optimisticSnapshot = optimisticallyApply(patch, toIntake = eventId)
     val marked = SeenIntake(scheduledFor = slot, takenAt = takenAt.takeIf { status == IntakeStatus.taken }, skipped = status == IntakeStatus.skipped)
     val writeKey = IdempotencyKey()
@@ -159,7 +186,7 @@ private suspend fun MedicationsStore.markPastSlot(
             }
             if (!isAnswered) readTodayAfterDelete()
             swr?.let {
-                it.writeThrough(todayIntakesKey, todayIntakes)
+                writeTodayThrough(it)
                 sessionLease.requireCurrent()
             }
         }
@@ -188,8 +215,6 @@ private suspend fun MedicationsStore.markPastSlot(
             readTodayAfterRefusal()
         }
         WriteOutcome.Failed(err)
-    } finally {
-        endMark(eventId)
     }
 }
 

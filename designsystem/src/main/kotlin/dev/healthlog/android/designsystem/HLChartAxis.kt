@@ -56,6 +56,9 @@ internal object HLChartAxis {
 
     // omitted: values, dates: HLChart draws both axes
 
+    /** The words under a tick of the axis over the hours of a day ("06:00", "6:00 AM"). Its ticks are those of the dates, counted in the same zone. */
+    fun hours(date: Instant, zone: ZoneId?): String = HLChartDateAxis.clockLabel(date, zone)
+
     fun valueLabel(number: Double?, label: ((Double) -> String)?): String = when {
         number == null -> ""
         label != null -> label(number)
@@ -117,6 +120,8 @@ fun HLChart(
     height: Dp = HLChartStyle.heightRegular,
     label: ((Double) -> String)? = null,
     timeZone: ZoneId? = null,
+    /** The axis over the hours of a day or a night ([HLChartAxis.hours]): the time of day in the reader's own form. */
+    showsHours: Boolean = false,
     /** What the plot shows while it glides to [dates] and [domain]. The labels are those of the end. */
     shownDates: ClosedRange<Instant> = dates,
     shownDomain: ClosedFloatingPointRange<Double> = domain,
@@ -167,7 +172,7 @@ fun HLChart(
             }
             for (value in ticks) Text(HLChartAxis.valueLabel(value, label), HLTextRole.chartAxis)
             dateTicks.forEachIndexed { index, date ->
-                Box { if (HLChartDateAxis.showsLabel(index, typeSize)) Text(LocaleFormats.current.date(date, format, locale, calendar.timeZone), HLTextRole.chartAxis) }
+                Box { if (HLChartDateAxis.showsLabel(index, typeSize)) Text(if (showsHours) HLChartAxis.hours(date, timeZone) else LocaleFormats.current.date(date, format, locale, calendar.timeZone), HLTextRole.chartAxis) }
             }
         },
         modifier = modifier.fillMaxWidth().height(height),
@@ -269,7 +274,7 @@ fun HLScatterChart(
     unit: String,
     modifier: Modifier = Modifier,
     height: Dp = HLChartStyle.heightRegular,
-    symbolSize: Float = 40f,
+    symbolSize: Float = HLChartStyle.scatterSymbolSize,
     foregroundStyle: Color = HLText.secondary,
 ) {
     val typeSize = LocalDynamicTypeSize.current

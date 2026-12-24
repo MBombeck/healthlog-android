@@ -39,6 +39,9 @@ enum class MedicalSourceID(override val rawValue: String) : RawRepresentable {
     who2000Bmi("who-2000-bmi"),
     whoIdf2006Glucose("who-idf-2006-glucose"),
     escNaspe1996Hrv("esc-naspe-1996-hrv"),
+
+    /** The paper behind the week of blood pressure at home. The server's id is not fixed yet and stands here alone. */
+    esh2021HomeBloodPressure("esh-2021-hbpm-position"),
     benjaminiHochberg1995("benjamini-hochberg-1995"),
     escEas2019Dyslipidaemia("esc-eas-2019-dyslipidaemia"),
     eas2022Lpa("eas-2022-lpa"),
@@ -71,6 +74,7 @@ enum class MedicalSourceID(override val rawValue: String) : RawRepresentable {
     appleIrregularRhythm("apple-irregular-rhythm"),
     appleWalkingSteadiness("apple-walking-steadiness"),
     appleSleepApnea("apple-sleep-apnea"),
+    appleHypertension("apple-hypertension-notifications"),
     studenski2011GaitSpeed("studenski-2011-gait-speed"),
     trinka2015StatusEpilepticus("trinka-2015-status-epilepticus"),
     niceNg217Epilepsies("nice-ng217-epilepsies"),
@@ -86,6 +90,9 @@ sealed interface MedicalSourceTopic {
     data object AiAssistant : MedicalSourceTopic
     data object PulsePressureMAP : MedicalSourceTopic
     data object BloodPressureClassification : MedicalSourceTopic
+
+    /** The value for readings at home beside a week of blood pressure. */
+    data object HomeBloodPressure : MedicalSourceTopic
     data object Bmi : MedicalSourceTopic
     data class DerivedScore(val name: String) : MedicalSourceTopic
     data object HealthStatus : MedicalSourceTopic
@@ -119,6 +126,7 @@ sealed interface MedicalSourceTopic {
             AiAssistant -> "aiAssistant"
             PulsePressureMAP -> "pulsePressureMAP"
             BloodPressureClassification -> "bpClassification"
+            HomeBloodPressure -> "homeBloodPressure"
             Bmi -> "bmi"
             is DerivedScore -> "derived.$name"
             HealthStatus -> "healthStatus"

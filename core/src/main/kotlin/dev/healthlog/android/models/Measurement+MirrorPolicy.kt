@@ -30,5 +30,5 @@ val Measurement.serverMirrorLinkageIDs: List<String>
 val MetricKind.Companion.serverMirrorWritableKinds: Set<MetricKind>
     get() = setOf(
         MetricKind.weight, MetricKind.bloodPressure, MetricKind.glucose, MetricKind.pulse, MetricKind.bodyFat, MetricKind.bodyTemperature,
-        MetricKind.spo2, MetricKind.restingHeartRate, MetricKind.hrv, MetricKind.vo2Max, MetricKind.bmi,
+        MetricKind.spo2, MetricKind.restingHeartRate, MetricKind.hrv, MetricKind.vo2Max, MetricKind.bmi, MetricKind.waistCircumference,
     )

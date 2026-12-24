@@ -66,17 +66,20 @@ fun HLTextField(
         )
         when (kind) {
             HLTextField.Kind.password, HLTextField.Kind.newPassword ->
-                SecureField("", text, onChange, field, Font.hlHeadline, HLText.primary, keyboardOptions = options, keyboardActions = keyboardActions)
+                SecureField("", text, onChange, field, HLTextRole.fieldText.font, HLTextRole.fieldText.color, keyboardOptions = options, keyboardActions = keyboardActions)
             else -> TextField(
-                "", text, onChange, field, Font.hlHeadline, HLText.primary,
+                "", text, onChange, field, HLTextRole.fieldText.font, HLTextRole.fieldText.color,
                 growsVertically = kind == HLTextField.Kind.text, keyboardOptions = options, keyboardActions = keyboardActions,
             )
         }
     }
 }
 
-/** `.hlFieldPlate()`: the recessed surface under a field that stands in a card, not in a form row. */
-fun Modifier.hlFieldPlate(): Modifier = clip(RoundedRectangle(HLRadius.sm)).background(HLTextField.plate).padding(HLSpace.md)
+/** `.hlFieldPlate()`: the recessed surface under a field that stands in a card, not in a form row. What is typed takes [HLTextRole.fieldText]. */
+fun Modifier.hlFieldPlate(): Modifier = hlInsetPanel()
+
+/** `.hlInsetPanel()`: a part inside a card that belongs together, on the surface, with the room and the corner of a field's plate; never a second card. */
+fun Modifier.hlInsetPanel(): Modifier = clip(RoundedRectangle(HLRadius.sm)).background(HLTextField.plate).padding(HLSpace.md)
 
 /**
  * `.textFieldStyle(.roundedBorder)`: the frame of the system, which no other

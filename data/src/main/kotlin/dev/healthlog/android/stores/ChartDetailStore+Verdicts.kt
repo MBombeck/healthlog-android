@@ -20,9 +20,10 @@ fun ChartDetailStore.plotReferenceLines(units: UnitPreferences): List<SeriesRefe
     }
 }
 
-/** What the page says about the change over its range. */
+/** What the page says about the change over its range. None while it shows a stored state: a verdict carries no age of its own, so it waits for the answer. */
 val ChartDetailStore.rangeChange: RangeChange?
     get() {
+        if (storedStateFrom != null) return null
         val current = rangeTrend?.takeIf { it.windowDays == range.rawValue }?.value
         return ChartDetailStore.rangeChange(series = series, rangeTrend = ChartDetailStore.usableRangeTrend(current, kind))
     }

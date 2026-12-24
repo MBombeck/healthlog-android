@@ -57,7 +57,7 @@ class MedicationArchiveTest {
     fun `archiving asks for a change and never for the end of the record`() = runBlocking {
         server.answer = { archived }
         val world = World(server)
-        MedicationsRepository(world.api, world.outbox).delete("med-1")
+        MedicationsRepository(world.api, world.outbox).archive("med-1")
         assertEquals(listOf("""PUT /api/medications/med-1 {"active":false}"""), writes())
         assertEquals(0, world.outbox.pendingCount())
     }
@@ -67,7 +67,7 @@ class MedicationArchiveTest {
         server.answer = { down }
         val world = World(server)
         val repo = MedicationsRepository(world.api, world.outbox)
-        assertTrue(attempt { repo.delete("med-1") }?.shouldPersistToOutbox == true)
+        assertTrue(attempt { repo.archive("med-1") }?.shouldPersistToOutbox == true)
         server.requests.clear()
         server.answer = { archived }
         replay(world, repo).runOnce()

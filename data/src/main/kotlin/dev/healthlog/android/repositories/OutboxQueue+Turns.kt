@@ -27,7 +27,8 @@ internal val OutboxQueue.Operation.targetKeys: Set<String>
     get() = when (kind) {
         OutboxKind.updateMedication, OutboxKind.deleteMedication -> named("medication", "id")
         OutboxKind.updateIntake, OutboxKind.deleteIntake -> named("intake", "eventId")
-        OutboxKind.updateMeasurement, OutboxKind.deleteMeasurement -> named("measurement", "id")
+        OutboxKind.updateMeasurement -> named("measurement", "id") + named("measurement", "diastolicId")
+        OutboxKind.deleteMeasurement -> named("measurement", "id")
         OutboxKind.bulkDeleteMeasurements -> named("measurement", "ids")
         OutboxKind.updateMood, OutboxKind.deleteMood -> named("mood", "id")
         OutboxKind.updateThresholds -> setOf("thresholds")
@@ -47,13 +48,15 @@ internal val OutboxQueue.Operation.targetKeys: Set<String>
         OutboxKind.updateFamilyHistory, OutboxKind.deleteFamilyHistory -> named("familyHistory", "id")
         OutboxKind.updateCustomMetric, OutboxKind.deleteCustomMetric -> named("customMetric", "id")
         OutboxKind.updateCustomMetricEntry, OutboxKind.deleteCustomMetricEntry -> named("customMetricEntry", "entryID")
+        // The start and the end of a period close over one another.
+        OutboxKind.cyclePeriod -> setOf("cyclePeriod")
         // New records.
         OutboxKind.createMeasurement, OutboxKind.logMood, OutboxKind.createMedication, OutboxKind.createMedicationSideEffect,
         OutboxKind.createMedicationInventory, OutboxKind.createLab, OutboxKind.createBiomarker, OutboxKind.createIllnessEpisode,
         OutboxKind.createAllergy, OutboxKind.createFamilyHistory, OutboxKind.createMentalHealthAssessment, OutboxKind.createCustomMetric,
         OutboxKind.createCustomMetricEntry, OutboxKind.logNutrientWater, OutboxKind.createSymptomEvent,
-        // The server finds the slot of a dose and the days of a period.
-        OutboxKind.takeMedication, OutboxKind.logMedicationIntake, OutboxKind.cyclePeriod,
+        // The server finds the slot of a dose.
+        OutboxKind.takeMedication, OutboxKind.logMedicationIntake,
         // An answer to one question each.
         OutboxKind.coachAboutMeAdopt, OutboxKind.coachAboutMeDismissQuestion,
         // Batches of the health data, recognised by the ids of their entries.
@@ -88,6 +91,17 @@ private fun OutboxQueue.Operation.named(record: String, field: String, within: S
 /** Nothing an older change wanted is left after it. "Delete" of a medication is its archive. */
 private val OutboxQueue.Operation.erases: Boolean
     get() = kind in OutboxReplayService.deleteKinds && kind != OutboxKind.deleteMedication
+
+/** The fields a partial change sets; null when the write replaces or removes the whole record. */
+private val OutboxQueue.Operation.changedFields: Set<String>?
+    get() = (tryOrNull { Json.parseToJsonElement(payload.utf8()).jsonObject }?.get("patch") as? JsonObject)?.keys
+
+/** Whether this write, sent after [newer] has landed, would take back something [newer] set. One that sets other fields does not. */
+private fun OutboxQueue.Operation.wouldUndo(newer: OutboxQueue.Operation): Boolean {
+    val mine = changedFields
+    val theirs = newer.changedFields
+    return newer.erases || mine == null || theirs == null || mine.any { it in theirs }
+}
 
 /**
  * True when an older change of the same record is being written right now. A
@@ -140,14 +154,15 @@ internal fun OutboxQueue.endTurn(targets: Set<String>) {
 /**
  * [by] is on the server. An older change of the same record that was given up,
  * or rests until someone sends it again, would only write old values over it.
- * After a deletion none of them has anything left to change.
+ * After a deletion none of them has anything left to change. One that sets
+ * other fields than [by] stays: it takes nothing back.
  */
 internal suspend fun OutboxQueue.dropSuperseded(by: OutboxQueue.Operation) = withContext(isolation) {
     val targets = by.targetKeys
     if (targets.isEmpty()) return@withContext
     val rows = snapshot().filter { !it.delivered && (by.erases || it.holdReason(OutboxReplayService.defaultMaxAttempts) != null) } + deadLetteredOperations()
     val dropped = rows.filter { it.id !in liveSendIDs && it.id !in replaySendIDs && it.isOlder(than = by, of = targets, owner(by)) }
-        .filter { targets.containsAll(it.targetKeys) }.count { tryOrNull { removeUnannounced(it.id) } != null }
+        .filter { targets.containsAll(it.targetKeys) && it.wouldUndo(by) }.count { tryOrNull { removeUnannounced(it.id) } != null }
     if (dropped == 0) return@withContext
     HLLog.outbox.info("$dropped older change(s) of a record dropped, a newer one landed")
     broadcast()

@@ -38,7 +38,13 @@ import okhttp3.RequestBody.Companion.toRequestBody
 import okhttp3.Response
 
 /** `URLError`: what went wrong below HTTP. */
-class URLError(val code: Code, message: String?, val failingURL: URL? = null) : IOException(message) {
+class URLError(
+    val code: Code,
+    message: String?,
+    val failingURL: URL? = null,
+    /** False only when it is certain that nothing of the request went out (`AttemptTrace.mayHaveLeftTheDevice`). */
+    val mayHaveLeftTheDevice: Boolean = true,
+) : IOException(message) {
     enum class Code {
         timedOut,
         notConnectedToInternet,
@@ -91,9 +97,9 @@ class URLSession(
     private val Call.hasDeparted: Boolean
         get() = request().tag(Departure::class.java)?.happened ?: true
 
-    /** The whole answer. Throws [URLError] when none came. */
-    suspend fun data(request: URLRequest): Pair<ByteArray, HTTPURLResponse> {
-        waitForConnectivity(request)
+    /** The whole answer. Throws [URLError] when none came. [connectivityGrace] is the longest wait for a network; null waits as long as the session. */
+    suspend fun data(request: URLRequest, connectivityGrace: Double? = null): Pair<ByteArray, HTTPURLResponse> {
+        waitForConnectivity(request, connectivityGrace)
         var current = request
         repeat(maximumRedirects) {
             val (body, response) = send(current)
@@ -149,10 +155,10 @@ class URLSession(
         override fun close() = response.close()
     }
 
-    private suspend fun waitForConnectivity(request: URLRequest) {
+    private suspend fun waitForConnectivity(request: URLRequest, grace: Double? = null) {
         if (!configuration.waitsForConnectivity || isOnline == null) return
-        withTimeoutOrNull(seconds(configuration.timeoutIntervalForResource).toMillis()) { isOnline.first { it } }
-            ?: throw URLError(URLError.Code.notConnectedToInternet, "no network", request.url)
+        withTimeoutOrNull(seconds(grace ?: configuration.timeoutIntervalForResource).toMillis()) { isOnline.first { it } }
+            ?: throw URLError(URLError.Code.notConnectedToInternet, "no network", request.url, mayHaveLeftTheDevice = false)
     }
 
     /** What a redirect asks for: everything but 307 and 308 turns into a GET without a body. */
@@ -228,7 +234,12 @@ class URLSession(
                 else -> URLError.Code.other
             }
             val neverSent = !departed && (code == URLError.Code.timedOut || code == URLError.Code.networkConnectionLost)
-            return URLError(if (neverSent) URLError.Code.notConnectedToInternet else code, error.message ?: "${error.javaClass.simpleName} ${url.hostName.orEmpty()}", url)
+            return URLError(
+                if (neverSent) URLError.Code.notConnectedToInternet else code,
+                error.message ?: "${error.javaClass.simpleName} ${url.hostName.orEmpty()}",
+                url,
+                mayHaveLeftTheDevice = departed,
+            )
         }
     }
 }

@@ -85,3 +85,4 @@ fun HlSheetPresentation(size: HLSheetSize = HLSheetSize.Form, selection: Present
 }
 
 // omitted: hlSheetContentHeight: a scrolling content reports ScrollState.maxValue plus its viewport, see HLInfoSheet
+// omitted: anchored, popover, requestedSize: a popover at the control that opened it, in a regular window of an iPad; in a compact one it is this sheet

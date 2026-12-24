@@ -64,6 +64,18 @@ enum class ServerFeatureKey(override val rawValue: String) : RawRepresentable {
 
     /** The order of the tiles is the saved one alone: nothing is pinned and nothing moves up. */
     dashboardSavedTileOrder("dashboard.saved-tile-order"),
+
+    /** The practices and specialties the address book already holds, offered while an entry is added. */
+    practitionerSuggestions("practitioners.suggestions"),
+
+    /** Questions on a visit. The name is the app's proposal: no server lists it yet, so the card stays away, see [VisitQuestionsContract]. */
+    encounterQuestions("encounters.questions"),
+
+    /**
+     * The guided week of blood pressure at home, its reminders and its part of
+     * the report. Without the key the pages stay as they were and nothing is asked.
+     */
+    bloodPressureWeek("measurements.bp-home-week"),
 }
 
 /** The keys of the last answer, as one text with a line for each. */

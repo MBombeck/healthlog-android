@@ -18,29 +18,35 @@ data class CycleCustomSymptomDTO(val key: String, val label: String?, val icon: 
 
     /** The names of the server's icons; one it adds later is a tag. */
     val safeSystemImage: String
-        get() = when (icon) {
-            "Activity" -> "figure.run"
-            "Heart" -> "heart"
-            "HeartPulse" -> "waveform.path.ecg"
-            "Brain" -> "brain.head.profile"
-            "Zap" -> "bolt"
-            "Flame" -> "flame"
-            "Snowflake" -> "snowflake"
-            "Droplet" -> "drop"
-            "CircleDot" -> "circle.circle"
-            "BatteryLow" -> "battery.25percent"
-            "MoonStar" -> "moon.stars"
-            "PersonStanding" -> "figure.stand"
-            "Drama" -> "theatermasks"
-            "Frown" -> "face.dashed"
-            "Cookie" -> "birthday.cake"
-            "Soup" -> "takeoutbag.and.cup.and.straw"
-            "Pill" -> "pill"
-            "Thermometer" -> "thermometer.medium"
-            "Stethoscope" -> "stethoscope"
-            "Tag" -> "tag"
-            else -> "tag"
-        }
+        get() = systemImage(forIcon = icon)
+
+    companion object {
+        /** Shared with the symptoms of an illness, which draw from the same list of icons. */
+        fun systemImage(forIcon: String?): String = systemImages[forIcon] ?: "tag"
+
+        private val systemImages: Map<String, String> = mapOf(
+            "Activity" to "figure.run",
+            "Heart" to "heart",
+            "HeartPulse" to "waveform.path.ecg",
+            "Brain" to "brain.head.profile",
+            "Zap" to "bolt",
+            "Flame" to "flame",
+            "Snowflake" to "snowflake",
+            "Droplet" to "drop",
+            "CircleDot" to "circle.circle",
+            "BatteryLow" to "battery.25percent",
+            "MoonStar" to "moon.stars",
+            "PersonStanding" to "figure.stand",
+            "Drama" to "theatermasks",
+            "Frown" to "face.dashed",
+            "Cookie" to "birthday.cake",
+            "Soup" to "takeoutbag.and.cup.and.straw",
+            "Pill" to "pill",
+            "Thermometer" to "thermometer.medium",
+            "Stethoscope" to "stethoscope",
+            "Tag" to "tag",
+        )
+    }
 
     internal object Serializer : HandWrittenCodable<CycleCustomSymptomDTO>("CycleCustomSymptomDTO") {
         override fun init(c: KeyedDecodingContainer) = CycleCustomSymptomDTO(

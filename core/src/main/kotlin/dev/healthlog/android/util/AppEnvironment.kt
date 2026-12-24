@@ -1,6 +1,7 @@
 package dev.healthlog.android.util
 
 import dev.healthlog.android.services.KeychainKey
+import dev.healthlog.android.services.KeychainRead
 import dev.healthlog.android.services.KeychainStoring
 
 class AppEnvironment(
@@ -12,7 +13,19 @@ class AppEnvironment(
     val bundleID: String,
     val appVersion: String,
     val buildNumber: String,
+    /**
+     * The key store could not be read when this was resolved. [baseURL] then
+     * says nothing about whether an address is stored.
+     */
+    val isAddressSealed: Boolean = false,
 ) {
+    /**
+     * Whether the app has to ask for an address: none is stored. "Not readable
+     * yet" is not "none", and asking then would offer to replace one that is there.
+     */
+    val lacksServerAddress: Boolean
+        get() = baseURL == null && !isAddressSealed
+
     val cfAccessClientID: String? = cfAccessClientID?.nilIfEmpty
     val cfAccessClientToken: String? = cfAccessClientToken?.nilIfEmpty
 
@@ -26,7 +39,7 @@ class AppEnvironment(
 
     /** The address and the rest stay, so editing a header is never a change of the host. */
     fun replacingStoredAccessHeaders(stored: List<ServerAccessHeader>): AppEnvironment =
-        AppEnvironment(baseURL, cfAccessClientID, cfAccessClientToken, stored, bundleID, appVersion, buildNumber)
+        AppEnvironment(baseURL, cfAccessClientID, cfAccessClientToken, stored, bundleID, appVersion, buildNumber, isAddressSealed)
 
     sealed class URLValidationError : Exception() {
         data object Empty : URLValidationError() { private fun readResolve(): Any = Empty }
@@ -83,8 +96,19 @@ class AppEnvironment(
             retiredServerHostFingerprints: Set<String> = AppEnvironment.retiredServerHostFingerprints,
         ): AppEnvironment {
             // Proxy headers count with or without a stored address.
-            val bundleEnv = loadFromBundle(bundle).replacingStoredAccessHeaders(ServerAccessHeaders.load(keychain))
-            val trimmed = keychain.getString(KeychainKey.serverURL)?.nilIfEmpty ?: return bundleEnv
+            val bundled = loadFromBundle(bundle)
+            val stored = keychain.readData(KeychainKey.serverURL)
+            val bundleEnv = AppEnvironment(
+                baseURL = bundled.baseURL,
+                cfAccessClientID = bundled.cfAccessClientID,
+                cfAccessClientToken = bundled.cfAccessClientToken,
+                accessHeaders = ServerAccessHeaders.load(keychain),
+                bundleID = bundled.bundleID,
+                appVersion = bundled.appVersion,
+                buildNumber = bundled.buildNumber,
+                isAddressSealed = stored is KeychainRead.Unavailable,
+            )
+            val trimmed = (stored as? KeychainRead.Found)?.data?.utf8()?.nilIfEmpty ?: return bundleEnv
             val overrideURL = url(trimmed) ?: return bundleEnv
             val host = overrideURL.hostName?.lowercase() ?: return bundleEnv
             val fingerprint = hostFingerprint(host)

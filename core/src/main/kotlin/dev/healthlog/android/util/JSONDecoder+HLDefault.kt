@@ -73,3 +73,5 @@ fun hlDayKey(raw: String): Instant? {
 
 // omitted: plain, fractional: two formatter objects in Swift, one parser here
 // omitted: hlDefault: is hlJson, for both directions
+// omitted: fast: the formatters of iOS cost a tenth of a millisecond for every date; `java.time` reads one in a microsecond
+// inlined: instantOrDayKey: `iso8601WithFractionalOrDayKey`

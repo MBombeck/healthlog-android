@@ -3,7 +3,9 @@ package dev.healthlog.android.models.records
 import dev.healthlog.android.util.HandWrittenCodable
 import dev.healthlog.android.util.KeyedDecodingContainer
 import dev.healthlog.android.util.KeyedEncodingContainer
+import dev.healthlog.android.util.RawRepresentable
 import dev.healthlog.android.util.tryOrNull
+import java.time.Instant
 import kotlinx.serialization.Serializable
 
 /** A field of a PATCH: leave the key out, send null to clear it, or send a value. */
@@ -37,6 +39,20 @@ inline fun <reified Value : Any> RecordPatchField<Value>.encode(into: KeyedEncod
     is RecordPatchField.Unchanged -> Unit
     is RecordPatchField.Clear -> into.encodeNil(forKey)
     is RecordPatchField.Set -> into.encode(newValue, forKey)
+}
+
+/** The same for a date, in the form of the wire. */
+fun RecordPatchField<Instant>.encodeDate(into: KeyedEncodingContainer, forKey: String) = when (this) {
+    is RecordPatchField.Unchanged -> Unit
+    is RecordPatchField.Clear -> into.encodeNil(forKey)
+    is RecordPatchField.Set -> into.encodeDate(newValue, forKey)
+}
+
+/** The same for a word of a list. */
+fun RecordPatchField<RawRepresentable>.encodeRaw(into: KeyedEncodingContainer, forKey: String) = when (this) {
+    is RecordPatchField.Unchanged -> Unit
+    is RecordPatchField.Clear -> into.encodeNil(forKey)
+    is RecordPatchField.Set -> into.encode(newValue.rawValue, forKey)
 }
 
 /** The answer of a delete. An empty one reads as "not said". */

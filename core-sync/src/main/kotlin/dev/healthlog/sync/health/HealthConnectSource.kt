@@ -77,6 +77,10 @@ class HealthConnectSource(
         return RecordsPage(response.records.mapNotNull { encode(kind, it) }, response.pageToken?.takeUnless { it.isEmpty() })
     }
 
+    override suspend fun hasRecords(kind: RecordKind, start: Instant, end: Instant): Boolean =
+        client.readRecords(ReadRecordsRequest(recordType = kind.type, timeRangeFilter = TimeRangeFilter.between(start, end), pageSize = 1))
+            .records.isNotEmpty()
+
     override suspend fun earliest(kind: RecordKind): Instant? {
         val response = client.readRecords(
             ReadRecordsRequest(

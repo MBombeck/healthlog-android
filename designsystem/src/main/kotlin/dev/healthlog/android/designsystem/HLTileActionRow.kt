@@ -18,8 +18,13 @@ import androidx.compose.ui.unit.Dp
  * side by side by their sum.
  */
 @Composable
-internal fun HLTileActionRow(modifier: Modifier = Modifier, spacing: Dp = HLSpace.sm, content: @Composable () -> Unit) =
-    Layout(content, modifier, TileActionRowPolicy(spacing))
+internal fun HLTileActionRow(
+    modifier: Modifier = Modifier,
+    spacing: Dp = HLSpace.sm,
+    /** The widest one action grows; null shares the whole width. */
+    maximumItemWidth: Dp? = null,
+    content: @Composable () -> Unit,
+) = Layout(content, modifier, TileActionRowPolicy(spacing, maximumItemWidth))
 
 internal object HLTileActionRow {
     enum class Arrangement { row, column }
@@ -30,17 +35,26 @@ internal object HLTileActionRow {
         val share = (available - spacing * (idealWidths.size - 1)) / idealWidths.size
         return if (idealWidths.max() <= share) Arrangement.row else Arrangement.column
     }
+
+    /** The part of [available] the row takes, from the leading edge: all of it, or as much as the actions fill at their widest. */
+    fun rowWidth(available: Int, count: Int, spacing: Int, maximumItemWidth: Int?): Int =
+        if (maximumItemWidth == null || count <= 0) available else minOf(available, count * maximumItemWidth + (count - 1) * spacing)
+
+    /** The width of one action where they stand stacked. */
+    fun columnWidth(available: Int, maximumItemWidth: Int?): Int = minOf(available, maximumItemWidth ?: available)
 }
 
-private data class TileActionRowPolicy(private val spacing: Dp) : MeasurePolicy {
+private data class TileActionRowPolicy(private val spacing: Dp, private val maximumItemWidth: Dp?) : MeasurePolicy {
     override fun MeasureScope.measure(measurables: List<Measurable>, constraints: Constraints): MeasureResult {
         if (measurables.isEmpty()) return layout(0, 0) {}
         val gap = spacing.roundToPx()
         val ideals = measurables.map { it.maxIntrinsicWidth(Constraints.Infinity) }
         val width = if (constraints.hasBoundedWidth) constraints.maxWidth else ideals.max() * measurables.size + gap * (measurables.size - 1)
-        return when (HLTileActionRow.arrangement(ideals, gap, width)) {
+        val widest = maximumItemWidth?.roundToPx()
+        val used = HLTileActionRow.rowWidth(width, measurables.size, gap, widest)
+        return when (HLTileActionRow.arrangement(ideals, gap, used)) {
             HLTileActionRow.Arrangement.row -> {
-                val share = (width - gap * (measurables.size - 1)) / measurables.size
+                val share = (used - gap * (measurables.size - 1)) / measurables.size
                 val height = measurables.maxOf { it.minIntrinsicHeight(share) }
                 val buttons = measurables.map { it.measure(Constraints(minWidth = share, maxWidth = share, minHeight = height)) }
                 layout(width, buttons.maxOf { it.height }) {
@@ -48,7 +62,7 @@ private data class TileActionRowPolicy(private val spacing: Dp) : MeasurePolicy 
                 }
             }
             HLTileActionRow.Arrangement.column -> {
-                val buttons = measurables.map { it.measure(Constraints.fixedWidth(width)) }
+                val buttons = measurables.map { it.measure(Constraints.fixedWidth(HLTileActionRow.columnWidth(width, widest))) }
                 layout(width, buttons.sumOf { it.height } + gap * (buttons.size - 1)) {
                     var y = 0
                     for (button in buttons) {

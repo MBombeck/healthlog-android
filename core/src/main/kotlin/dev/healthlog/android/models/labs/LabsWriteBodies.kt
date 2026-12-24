@@ -28,6 +28,8 @@ data class LabResultCreate(
     val note: String? = null,
     /** "OCR" for a reading from a scanned report. Null is one entered by hand. */
     val source: String? = null,
+    /** The visit the result is filed against. The server drops one it does not find and still saves the result. */
+    val encounterId: String? = null,
 )
 
 /**

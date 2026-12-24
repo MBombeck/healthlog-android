@@ -176,5 +176,5 @@ fun <T> MenuPicker(
 @Composable
 private fun RowScope.MenuPickerLabel(value: String, font: Font, foregroundStyle: Color, wraps: Boolean) {
     Text(value, Modifier.weight(1f, fill = false).alignByBaseline(), font, foregroundStyle, if (wraps) null else 1, truncationMode = TextOverflow.MiddleEllipsis)
-    Image("chevron.up.chevron.down", Modifier.alignByBaseline().clearAndSetSemantics {}, Font.hlFootnote.weight(Font.Weight.semibold), foregroundStyle)
+    HLMenuSign(Modifier.alignByBaseline(), ink = foregroundStyle)
 }

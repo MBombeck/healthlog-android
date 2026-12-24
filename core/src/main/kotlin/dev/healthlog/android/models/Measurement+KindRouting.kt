@@ -1,8 +1,32 @@
 package dev.healthlog.android.models
 
-/** The newest reading whose kind has a name here. One of an unknown kind stays in the list and is never the headline. */
+import dev.healthlog.android.util.timeIntervalSince
+import java.time.Instant
+import kotlin.math.abs
+
+/** The newest reading whose kind has a name here. One of an unknown kind stays in the list and is never the headline. See [LatestReadingRule]. */
 fun Measurement.Companion.latestNamedReading(`in`: List<Measurement>): Measurement? =
-    `in`.filter { !it.kind.isUnknown }.maxByOrNull { it.recordedAt }
+    LatestReadingRule.pick(`in`, kind = { it.kind }, at = { it.recordedAt })
+
+/**
+ * **Which reading "last recorded" means.**
+ *
+ * The newest one of a kind this app can name. The total of a day (steps and the
+ * others) never counts: the page holds single samples of them, and a sample is
+ * not the day. A pulse taken with a blood pressure is part of it, so the blood
+ * pressure stands.
+ */
+object LatestReadingRule {
+    /** Seconds. A pulse this close to a blood pressure is its own: the server files the cuff's pulse as a row of the reading's time. */
+    const val ownPulseReach = 60.0
+
+    fun <Row> pick(rows: List<Row>, kind: (Row) -> MetricKind, at: (Row) -> Instant): Row? {
+        val newest = rows.filter { !kind(it).isUnknown && !kind(it).isCumulative }.maxByOrNull(at) ?: return null
+        if (kind(newest) != MetricKind.pulse) return newest
+        return rows.filter { kind(it) == MetricKind.bloodPressure && abs(at(it).timeIntervalSince(at(newest))) < ownPulseReach }
+            .maxByOrNull(at) ?: newest
+    }
+}
 
 /** A day is the sum of its readings, never one of them. */
 val MetricKind.isCumulative: Boolean

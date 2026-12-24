@@ -11,10 +11,6 @@ import java.text.BreakIterator
 // What the four forms are asked for with. Null means "do not ask": the scope is
 // not known yet, or the server would refuse it. The page rests its button then.
 
-/** `range` of the export. */
-internal val UnifiedSharingStore.exportRange: HealthRecordExportRequest.Range
-    get() = HealthRecordExportRequest.Range(days = periodDays)
-
 fun UnifiedSharingStore.pdfArguments(locale: String): UnifiedSharingStore.PDFArguments? {
     val selection = resolvedSelection
     if (outputForm != UnifiedSharingStore.OutputForm.pdf || selection == null) return null
@@ -23,6 +19,7 @@ fun UnifiedSharingStore.pdfArguments(locale: String): UnifiedSharingStore.PDFArg
         locale = locale,
         selection = selection,
         practiceName = practiceName.trimmingWhitespacesAndNewlines().ifEmpty { null },
+        window = window,
     )
 }
 
@@ -44,7 +41,7 @@ fun UnifiedSharingStore.shareLinkBody(): CreateShareLinkBody? {
     if (refused) return null
     return CreateShareLinkBody(
         label = trimmed,
-        rangeStart = iso8601(calendar.dateByAddingDays(-periodDays, to = now())),
+        rangeStart = iso8601(windowInterval?.start ?: calendar.dateByAddingDays(-periodDays, to = now())),
         rangeEnd = null,
         expiresAt = iso8601(expiresAt),
         selection = selection,

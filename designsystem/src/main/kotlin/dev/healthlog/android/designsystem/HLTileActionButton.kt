@@ -23,10 +23,10 @@ internal object HLTileAction {
     data class Tokens(val minHeight: Dp, val font: FontToken, val ink: InkToken, val hasFill: Boolean)
 
     enum class FontToken(override val rawValue: String) : RawRepresentable { hlSubhead("hlSubhead") }
-    enum class InkToken(override val rawValue: String) : RawRepresentable { textSecondary("textSecondary") }
+    enum class InkToken(override val rawValue: String) : RawRepresentable { textPrimary("textPrimary") }
 
     /** The one shape of a tile action: 44 high, never larger than a card heading, monochrome, no fill. */
-    val tokens = Tokens(minHeight = 44.dp, font = FontToken.hlSubhead, ink = InkToken.textSecondary, hasFill = false)
+    val tokens = Tokens(minHeight = 44.dp, font = FontToken.hlSubhead, ink = InkToken.textPrimary, hasFill = false)
 
     /** How far a title on one line may shrink before the row stacks. */
     const val titleMinimumScale = 0.85f
@@ -46,12 +46,15 @@ class HLTileActionItem(val title: String, val icon: String? = null, val identifi
 
 /**
  * The quick actions at the foot of an object card: two or three buttons of
- * equal width, stacked when a label would break. [subject] is what they act on,
+ * equal width, stacked when a label would break. From two modules of page
+ * width on each is at most [HLLayout.actionMaxWidth] wide. [subject] is what they act on,
  * for somebody who hears the buttons of several cards; null only where the page
  * shows a single one. iOS 1.7 speaks the title alone.
  */
 @Composable
-fun HLTileActions(items: List<HLTileActionItem>, subject: String?, modifier: Modifier = Modifier, spacing: Dp = HLSpace.sm) = HLTileActionRow(modifier, spacing) {
+fun HLTileActions(items: List<HLTileActionItem>, subject: String?, modifier: Modifier = Modifier, spacing: Dp = HLSpace.sm) = HLTileActionRow(
+    modifier, spacing, HLLayout.actionWidthLimit(LocalHlPageContentWidth.current, LocalDynamicTypeSize.current),
+) {
     for (item in items) {
         val tagged = if (item.identifier != null) Modifier.testTag(item.identifier) else Modifier
         key(item.id) { HLTileActionButton(item.title, tagged, item.icon, spoken = HLTileAction.spoken(item.title, subject), action = item.action) }
@@ -80,17 +83,17 @@ fun HLTileActionButton(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             // The symbol takes the font of the page, as on iOS where none is set for it.
-            if (icon != null) Image(icon, foregroundStyle = HLText.secondary)
+            if (icon != null) Image(icon, foregroundStyle = HLText.primary)
             if (HLTileAction.wrapsTitle(LocalDynamicTypeSize.current)) {
                 Box(Modifier.weight(1f, fill = false).padding(vertical = HLSpace.xs)) {
-                    TextEnvironment(foregroundStyle = HLText.secondary) { HLWholeWordText(title, font = Font.hlSubhead, alignment = Alignment.CenterHorizontally) }
+                    TextEnvironment(foregroundStyle = HLText.primary) { HLWholeWordText(title, font = Font.hlSubhead, alignment = Alignment.CenterHorizontally) }
                 }
             } else {
                 Text(
                     title,
                     Modifier.weight(1f, fill = false),
                     Font.hlSubhead,
-                    HLText.secondary,
+                    HLText.primary,
                     lineLimit = 1,
                     minimumScaleFactor = HLTileAction.titleMinimumScale,
                     multilineTextAlignment = TextAlign.Center,

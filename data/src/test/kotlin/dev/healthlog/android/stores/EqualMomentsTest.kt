@@ -76,7 +76,7 @@ class EqualMomentsTest {
         }
         val api = World(server).api
         withContext(Dispatchers.Main) {
-            val store = ChartDetailStore(MetricKind.weight, MeasurementsRepository(api), MetricInsightsRepository(api), resolveLocale = { "en" })
+            val store = ChartDetailStore(MetricKind.weight, MeasurementsRepository(api), MetricInsightsRepository(api))
             store.load()
             assertEquals("first", store.latestRawMeasurement?.id)
             assertEquals("first", store.dataState.latestMeasurement?.id)

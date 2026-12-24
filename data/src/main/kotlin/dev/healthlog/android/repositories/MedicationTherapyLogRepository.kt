@@ -14,6 +14,10 @@ import dev.healthlog.android.services.IdempotencyKey
 import dev.healthlog.android.util.Calendar
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.iso8601
+import dev.healthlog.android.util.timeIntervalSince
+import dev.healthlog.android.util.tryOrNull
+import java.time.Instant
+import kotlin.math.abs
 import kotlinx.serialization.Serializable
 import okio.ByteString
 
@@ -40,6 +44,23 @@ class MedicationTherapyLogRepository(private val api: APIClientProtocol, private
 
     suspend fun replayCreateSideEffect(medicationID: String, body: MedicationSideEffectCreate, idempotencyKey: String): MedicationSideEffectDTO =
         postSideEffect(medicationID, body, IdempotencyKey(idempotencyKey))
+
+    /**
+     * Takes back an entry that still waits to be sent, so the server never hears
+     * of it. False when none waits, or when it is going out or may already have
+     * arrived.
+     */
+    suspend fun withdrawSideEffect(medicationID: String, entry: String, severity: Int, occurredAt: Instant): Boolean =
+        outbox.withdrawPending(acceptingMaybeLanded = false) { op ->
+            val queued = if (op.kind != OutboxKind.createMedicationSideEffect) {
+                null
+            } else {
+                tryOrNull { OutboxQueue.Payloads.decode<TherapyLogOutboxPayloads.CreateMedicationSideEffect>(op.payload) }
+            }
+            val queuedAt = queued?.body?.occurredAt
+            queuedAt != null && queued.medicationId == medicationID && queued.body.entry == entry && queued.body.severity == severity &&
+                abs(queuedAt.timeIntervalSince(occurredAt)) < 1
+        } is PendingWithdrawal.Withdrawn
 
     suspend fun deleteSideEffect(medicationID: String, logID: String) {
         val key = IdempotencyKey()

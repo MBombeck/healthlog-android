@@ -3,25 +3,45 @@ package dev.healthlog.android.stores
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import dev.healthlog.android.models.CustomVaccineWrite
 import dev.healthlog.android.models.Vaccination
+import dev.healthlog.android.models.VaccinationBoosterPlan
 import dev.healthlog.android.models.VaccinationCreate
+import dev.healthlog.android.models.VaccinationDetail
 import dev.healthlog.android.models.VaccinationLotExpiry
 import dev.healthlog.android.models.VaccinationPatch
+import dev.healthlog.android.models.VaccinationRenewal
+import dev.healthlog.android.models.imaging.ImagingExamDocument
 import dev.healthlog.android.repositories.VaccinationsRepository
 import dev.healthlog.android.services.CreateAttempt
 import dev.healthlog.android.services.HLLog
+import dev.healthlog.android.services.IdempotencyKey
 import dev.healthlog.android.services.ServerVersionInfo
 import dev.healthlog.android.services.isAtLeast
 import dev.healthlog.android.util.HLError
 import dev.healthlog.android.util.KnownServerVersion
 import dev.healthlog.android.util.UserDefaults
 import dev.healthlog.android.util.localized
+import dev.healthlog.android.util.localizedStandardCompare
+import dev.healthlog.android.util.tryOrNull
 import kotlinx.coroutines.CancellationException
 
 /** The doses. A write shows at once and goes back when the server refuses. */
-class VaccinationsStore(private val repository: VaccinationsRepository) : LogoutClearable {
+class VaccinationsStore(private val repository: VaccinationsRepository, private val undo: UndoCoordinator? = null) : LogoutClearable {
     /** The newest first. */
     var vaccinations: List<Vaccination> by mutableStateOf(emptyList())
+        private set
+
+    /** The boosters already planned, null when the grant does not show them. */
+    var renewals: List<VaccinationRenewal>? by mutableStateOf(null)
+        private set
+
+    /** The documents filed against a dose, by its id; a dose without an entry is one whose documents are not known. */
+    var documents: Map<String, List<ImagingExamDocument>> by mutableStateOf(emptyMap())
+        private set
+
+    /** The record's own vaccines, read when the sheet opens. */
+    var customVaccines: List<Vaccination.CustomVaccineRef> by mutableStateOf(emptyList())
         private set
     var isLoading by mutableStateOf(false)
         private set
@@ -39,9 +59,6 @@ class VaccinationsStore(private val repository: VaccinationsRepository) : Logout
 
     val isEmpty: Boolean get() = vaccinations.isEmpty()
 
-    /** For the reads of the form. */
-    val repositoryForSheet: VaccinationsRepository get() = repository
-
     fun vaccination(id: String): Vaccination? = vaccinations.firstOrNull { it.id == id }
 
     fun lotExpiryWriteKey(serverVersion: String? = UserDefaults.standard.string(forKey = KnownServerVersion.defaultsKey)): String? =
@@ -54,7 +71,8 @@ class VaccinationsStore(private val repository: VaccinationsRepository) : Logout
         try {
             val fetched = repository.list(forceRevalidate = forceRevalidate)
             if (started != generation) return
-            vaccinations = sorted(fetched)
+            vaccinations = sorted(fetched.vaccinations)
+            renewals = fetched.renewals
             hasLoaded = true
             isRouteMissing = false
             lastError = null
@@ -76,8 +94,23 @@ class VaccinationsStore(private val repository: VaccinationsRepository) : Logout
         }
     }
 
-    /** [preview] stands in the list until the server has answered. */
-    /** What the server filed. [CreateAttempt.filed] tells whether that was [body] or an earlier try whose answer was lost. */
+    /** Reads the documents of a dose. A failure leaves what is known: the page then shows none and a change does not touch them. */
+    suspend fun loadDocuments(id: String) {
+        val started = generation
+        val detail = tryOrNull { repository.detail(id = id) }
+        if (detail != null && started == generation) adopt(detail)
+    }
+
+    /** Reads the own vaccines; a server without them, or a failed read, keeps the last list. */
+    suspend fun loadCustomVaccines() {
+        val started = generation
+        val fetched = tryOrNull { repository.customVaccines() }
+        if (fetched != null && started == generation) customVaccines = fetched
+    }
+
+    // MARK: - Writes
+
+    /** [preview] stands in the list until the server has answered. What the server filed. [CreateAttempt.filed] tells whether that was [body] or an earlier try whose answer was lost. */
     suspend fun create(body: VaccinationCreate, preview: Vaccination, attempt: CreateAttempt<VaccinationCreate>): Vaccination? {
         val started = generation
         lastError = null
@@ -106,8 +139,10 @@ class VaccinationsStore(private val repository: VaccinationsRepository) : Logout
         return try {
             val updated = repository.update(dose.id, patch)
             if (started != generation) return null
-            upsert(updated)
-            updated
+            adopt(updated)
+            upsert(updated.dose)
+            refreshRenewals()
+            updated.dose
         } catch (cancellation: CancellationException) {
             throw cancellation
         } catch (error: Exception) {
@@ -135,8 +170,93 @@ class VaccinationsStore(private val repository: VaccinationsRepository) : Logout
                 note(error, fallback = "vaccinations.deleteFailed")
                 return false
             }
+            return true
         }
-        return started == generation
+        if (started != generation) return false
+        undo?.enqueue(message = localized("vaccinations.deleted")) { restore(dose, generation = started) }
+        refreshRenewals()
+        return true
+    }
+
+    /** The undo of a deletion: the same dose, with its documents. */
+    private suspend fun restore(dose: Vaccination, generation: Int) {
+        if (generation != this.generation) return
+        lastError = null
+        try {
+            val restored = repository.restore(id = dose.id)
+            if (generation != this.generation) return
+            adopt(restored)
+            upsert(restored.dose)
+            refreshRenewals()
+        } catch (cancellation: CancellationException) {
+            throw cancellation
+        } catch (error: Exception) {
+            if (generation == this.generation) note(error, fallback = "vaccinations.restoreFailed")
+        }
+    }
+
+    // MARK: - Booster
+
+    /** Plans the reminder the form asked for. The dose is saved already, so a failure says that and what to do. */
+    suspend fun planBooster(`for`: Vaccination, plan: VaccinationBoosterPlan): Boolean {
+        val started = generation
+        return try {
+            repository.planBooster(id = `for`.id, plan = plan)
+            if (started != generation) return false
+            load(forceRevalidate = true)
+            true
+        } catch (cancellation: CancellationException) {
+            throw cancellation
+        } catch (error: Exception) {
+            if (started != generation) return false
+            HLLog.ui.error("Vaccination booster failed: $error")
+            lastError = localized("vaccinations.booster.failed")
+            false
+        }
+    }
+
+    /** A changed, deleted or restored dose may move a planned booster on the server; with none planned there is nothing to read again. */
+    private suspend fun refreshRenewals() {
+        if (!renewals.isNullOrEmpty()) load(forceRevalidate = true)
+    }
+
+    // MARK: - Own vaccines
+
+    /** Adds one (without an [id]) or changes one. Null when it is saved, else what the form says. */
+    suspend fun saveCustomVaccine(id: String?, body: CustomVaccineWrite, idempotencyKey: IdempotencyKey): String? {
+        val started = generation
+        return try {
+            val saved = repository.saveCustomVaccine(id = id, body = body, idempotencyKey = idempotencyKey)
+            if (started != generation) return ""
+            customVaccines = (customVaccines.filter { it.id != saved.id } + saved).sortedWith { one, other -> localizedStandardCompare(one.name, other.name) }
+            if (id != null) load(forceRevalidate = true)
+            null
+        } catch (cancellation: CancellationException) {
+            throw cancellation
+        } catch (error: Exception) {
+            customError(error, fallback = "vaccinations.custom.saveFailed")
+        }
+    }
+
+    /** Removes one; its doses keep the name. Null when it is gone. */
+    suspend fun deleteCustomVaccine(vaccine: Vaccination.CustomVaccineRef): String? {
+        val started = generation
+        try {
+            repository.deleteCustomVaccine(id = vaccine.id)
+        } catch (cancellation: CancellationException) {
+            throw cancellation
+        } catch (error: Exception) {
+            if ((error as? HLError.Server)?.status != 404) return customError(error, fallback = "vaccinations.custom.deleteFailed")
+        }
+        if (started != generation) return null
+        customVaccines = customVaccines.filter { it.id != vaccine.id }
+        load(forceRevalidate = true)
+        return null
+    }
+
+    private fun customError(error: Exception, fallback: String): String {
+        HLLog.ui.error("Own vaccine write failed: $error")
+        return VaccinationErrorWording.sentence(error, fallback = fallback)
     }
 
     fun clearError() {
@@ -146,6 +266,9 @@ class VaccinationsStore(private val repository: VaccinationsRepository) : Logout
     override fun clearOnLogout() {
         generation += 1
         vaccinations = emptyList()
+        renewals = null
+        documents = emptyMap()
+        customVaccines = emptyList()
         isLoading = false
         hasLoaded = false
         lastError = null
@@ -154,6 +277,11 @@ class VaccinationsStore(private val repository: VaccinationsRepository) : Logout
 
     private fun remove(id: String) {
         vaccinations = vaccinations.filter { it.id != id }
+    }
+
+    /** Keeps the documents an answer carries. */
+    private fun adopt(detail: VaccinationDetail) {
+        detail.documents?.let { documents = documents + (detail.dose.id to it) }
     }
 
     private fun upsert(dose: Vaccination) {
@@ -177,6 +305,7 @@ object VaccinationErrorWording {
     /** [fallback] is a key of the texts. */
     fun sentence(`for`: Exception, fallback: String): String {
         if (`for` is HLError.Server) {
+            if (`for`.code == "vaccination.custom.name-taken") return localized("vaccinations.custom.nameTaken")
             if (`for`.code == "vaccination.identity-required") return localized("vaccinations.form.identityHint")
             if (VaccinationsRepository.isDoseNotFound(`for`)) return localized("vaccinations.notFound")
             if (`for`.status == 404 || `for`.status == 422 || `for`.status == 409) return localized(fallback)

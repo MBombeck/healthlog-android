@@ -91,7 +91,10 @@ class LabsRepository(
     suspend fun createLab(body: LabResultCreate, idempotencyKey: IdempotencyKey? = null, clientEntityId: String? = null): LabResultDTO {
         val key = idempotencyKey ?: IdempotencyKey()
         return writeAhead(OutboxKind.createLab, LabsOutboxPayloads.CreateLab(body), key, clientEntityId) {
-            api.send(APIRequest.post<LabResultDTO, _>("/api/labs", body, idempotencyKey = key)).also { invalidate(listOf(CacheKey.LabsResults)) }
+            api.send(APIRequest.post<LabResultDTO, _>("/api/labs", body, idempotencyKey = key)).also {
+                // Filed against a visit, it stands among the links of that visit too.
+                invalidate(if (body.encounterId == null) listOf(CacheKey.LabsResults) else listOf(CacheKey.LabsResults, CacheKey.Visits))
+            }
         }
     }
 

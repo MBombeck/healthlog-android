@@ -77,7 +77,12 @@ class OutboxStore internal constructor(database: OutboxDatabase, private val cip
         operations.touchAttempt(id.toString(), lastError?.take(errorLength), HLClock.now().toEpochMilli())
 
     /** The server gave the record its id. Everything waiting for it now names that one. */
-    suspend fun applyEntityRemap(from: String, to: String): Int = operations.remapEntity(from, to)
+    suspend fun applyEntityRemap(from: String, to: String): Int {
+        val rewritten = operations.remapEntity(from, to)
+        // Whatever a change of a reading or a mood met before its entry was there, it was not this entry.
+        if (rewritten > 0) operations.startAnew(to, kinds = OutboxReplayService.instantKeyedDependentKinds.map { it.rawValue })
+        return rewritten
+    }
 
     suspend fun deleteAll() = operations.deleteAll()
 

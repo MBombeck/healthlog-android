@@ -30,12 +30,14 @@ FILES = {
     "Tokens+Surfaces.swift": ["HLSurface", "HLAccent", "HLText"],
     "HLLayout.swift": ["HLLayout"],
 }
-# Points that are no length: parts, counts.
-PLAIN = {"parallaxRate", "parallaxFadeDistance", "parallaxFadeFloor"}
+# Numbers that are no length: Swift Charts counts a point as an area in square points.
+PLAIN = {"pointSymbolSize", "scatterSymbolSize", "latestPointSymbolSize"}
 # Values with a type of their own, transferred by hand.
 BY_HAND = {
     "aiHeroGradient": "a list of colours in Tokens+Gradients.kt",
     "pageInsets": "PaddingValues in HLLayout+Insets.kt",
+    "sidebarWidth": "the sidebar of a wide iPad window, one column here",
+    "sidebarBesideMinimum": "see sidebarWidth",
 }
 # Lines a generated file ends with.
 NOTES = {
@@ -87,7 +89,7 @@ def kotlin_value(enum, name, kind, expression):
         return f"    val {name}: Color get() = {color(expression)}"
     if expression in ("true", "false"):
         return f"    const val {name} = {expression}"
-    if kind == "Double":
+    if kind == "Double" or name in PLAIN:
         return f"    const val {name} = {float(expression)}f"
     if kind == "[CGFloat]":
         return f"    val {name}: List<Dp> = listOf({', '.join(v.strip() + '.dp' for v in expression.strip('[]').split(','))})"
@@ -111,6 +113,8 @@ def token_file(ios, file):
         (r"\bColor\b", "import androidx.compose.ui.graphics.Color"),
         (r"\bDp\b", "import androidx.compose.ui.unit.Dp"),
         (r"\.dp\b", "import androidx.compose.ui.unit.dp"),
+        # Swift writes "2 * pageMargin"; a number times a length is an extension here.
+        (r"\b\d \* \w", "import androidx.compose.ui.unit.times"),
     ) if re.search(word, body)]
     return HEAD.format(file) + "\n".join(imports) + "\n\n" + body + ("\n" + NOTES[file] + "\n" if file in NOTES else "")
 

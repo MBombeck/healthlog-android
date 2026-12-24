@@ -29,6 +29,7 @@ enum class HLTextRole {
     factLabel,
     factValue,
     prose,
+    fieldText,
     note,
     footnote,
     chartAxis,
@@ -63,6 +64,7 @@ val HLTextRole.spec: HLTextRoleSpec
         HLTextRole.factLabel -> HLTextRoleSpec(Font.TextStyle.subheadline, Weight.regular, Tone.secondary)
         HLTextRole.factValue -> HLTextRoleSpec(Font.TextStyle.subheadline, Weight.regular, Tone.primary)
         HLTextRole.prose -> HLTextRoleSpec(Font.TextStyle.subheadline, Weight.regular, Tone.primary)
+        HLTextRole.fieldText -> HLTextRoleSpec(Font.TextStyle.body, Weight.regular, Tone.primary)
         HLTextRole.note -> HLTextRoleSpec(Font.TextStyle.footnote, Weight.regular, Tone.secondary, before = HLSpace.xs)
         HLTextRole.footnote -> HLTextRoleSpec(Font.TextStyle.caption, Weight.regular, Tone.tertiary, before = HLSpace.xs)
         HLTextRole.chartAxis -> HLTextRoleSpec(Font.TextStyle.caption, Weight.regular, Tone.secondary)

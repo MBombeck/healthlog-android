@@ -358,6 +358,11 @@ class Corrections(unittest.TestCase):
         with self.assertRaises(SystemExit):
             strings.correct(catalogue("Менструация"), corrections)
 
+    def test_a_text_ios_dropped_goes_with_its_last_reader(self):
+        # The sheet of a medication reads the first one, nobody the second.
+        self.assertEqual([], list(strings.unread(["med.add.title"])))
+        self.assertEqual(1, len(list(strings.unread(["med.add.title", "a text of no page"]))))
+
 
 if __name__ == "__main__":
     unittest.main()

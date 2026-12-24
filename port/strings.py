@@ -139,10 +139,10 @@ def build(ios):
     android = json.loads((ROOT / "port/strings-android.json").read_text())
     changed = android["texts"]
     correct(catalogue["strings"], android["corrected"])
-    if known := set(android["added"]) & set(catalogue["strings"]):
+    if known := (set(android["added"]) | set(android["leaving"])) & set(catalogue["strings"]):
         sys.exit(f"strings-android.json: iOS has a text for {sorted(known)}")
-    # Texts only Android needs, for example where an area is still missing.
-    for key, texts in android["added"].items():
+    # Texts only Android needs, for example where an area is still missing, and texts of an iOS a page has not left yet.
+    for key, texts in (android["added"] | android["leaving"]).items():
         # A text that counts brings its whole entry along, as the catalogue of iOS writes it.
         catalogue["strings"][key] = {"localizations": {language: text if isinstance(text, dict) else {"stringUnit": {"value": text}} for language, text in texts.items()}}
     if unknown := set(changed) - set(catalogue["strings"]):
@@ -223,6 +223,14 @@ def unknown_keys(keys):
             before = text
 
 
+def unread(keys):
+    """Texts iOS has dropped that no page here reads any more."""
+    code = "\n".join(path.read_text() for path in sorted(ROOT.glob("**/src/main/**/*.kt")))
+    for key in keys:
+        if json.dumps(key, ensure_ascii=False) not in code and not re.search(rf"\.{portmap.string_name(key)}\b", code):
+            yield f"strings-android.json: nothing reads {key!r} any more; take it out of \"leaving\""
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--ios", type=pathlib.Path, required=True)
@@ -237,7 +245,7 @@ def main():
             if APPLE.search(text) and key not in decided["texts"] and key not in decided["kept"]:
                 print(key, "|", " / ".join(re.findall(r'"value": "((?:[^"\\]|\\.)*)"', text)))
         return
-    problems = list(unknown_keys(strings))
+    problems = [*unknown_keys(strings), *unread(json.loads((ROOT / "port/strings-android.json").read_text())["leaving"])]
     for path, text in files.items():
         if path.is_file() and path.read_text() == text:
             continue

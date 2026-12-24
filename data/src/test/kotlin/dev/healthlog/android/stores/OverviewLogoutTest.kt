@@ -75,12 +75,15 @@ class OverviewLogoutTest {
         return OverviewArea(
             api = world.api, swr = swr, outbox = world.outbox, keychain = world.keychain, defaults = InMemoryUserDefaults(),
             measurementsRepo = MeasurementsRepository(api = world.api, swr = swr), ownerIDProvider = { "hermetic-user" },
-            authenticatedSessionRegistry = AuthenticatedSessionLeaseRegistry(), moduleGate = ModuleGate(), aiConsent = { true },
+            authenticatedSessionRegistry = AuthenticatedSessionLeaseRegistry(), moduleGate = ModuleGate(), briefingConsent = { true },
         )
     }
 
     private fun stores(area: OverviewArea): List<LogoutClearable> = area.logoutClearables +
-        listOf(area.makeIntradayVitalStore(IntradayVitalDTO.Kind.spo2), area.makeTimelineStore(), area.makeUnifiedSharingStore())
+        listOf(
+            area.makeIntradayVitalStore(IntradayVitalDTO.Kind.spo2), area.makeTimelineStore(), area.makeUnifiedSharingStore(),
+            area.makeReportSelectionStore(), area.makeReportPracticeNameStore(),
+        )
 
     @Test
     fun `after a logout every store is like a new one`() {

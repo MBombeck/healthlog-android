@@ -35,8 +35,9 @@ class CoachNudgeStore(
         inFlight?.let { return it.join() }
         val task = Task { tryOrNull { fetchStatus() }?.let(::apply) }
         inFlight = task
+        // Not after the `join`: it ends with whoever waits, and a handle left behind would let nobody ask again.
+        task.invokeOnCompletion { if (inFlight === task) inFlight = null }
         task.join()
-        if (inFlight === task) inFlight = null
     }
 
     /** Out as soon as the coach is open. The next refresh lights it again if the server did not hear it. */

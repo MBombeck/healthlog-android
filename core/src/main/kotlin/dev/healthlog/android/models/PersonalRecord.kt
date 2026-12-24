@@ -75,7 +75,8 @@ enum class TimeBucket(override val rawValue: String) : RawRepresentable {
             }
         }
 
-        private val deviceFirstWeekday: Int
+        /** `Calendar.current.firstWeekday` */
+        val deviceFirstWeekday: Int
             get() = WeekFields.of(Locale.getDefault()).firstDayOfWeek.value % 7 + 1
     }
 }

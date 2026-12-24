@@ -147,9 +147,10 @@ class DailyDigestStore(private val repo: DailyDigestRepository, private val defa
                     MorningRead.Failed -> Unit
                 }
             }
+            // Not when the read was called off: then nobody has said anything yet.
+            hasLoadedOnce = true
         } finally {
             isLoading = false
-            hasLoadedOnce = true
         }
     }
 
@@ -211,7 +212,13 @@ class DailyDigestStore(private val repo: DailyDigestRepository, private val defa
     /** The question leaves at once. When [write] says that nothing was written, it comes back and nothing is read. */
     suspend fun settleAsk(itemKey: String, write: suspend () -> Boolean): Boolean {
         heldAskKeys = heldAskKeys + itemKey
-        if (!write()) {
+        val written = try {
+            write()
+        } catch (cancellation: CancellationException) {
+            heldAskKeys = heldAskKeys - itemKey
+            throw cancellation
+        }
+        if (!written) {
             heldAskKeys = heldAskKeys - itemKey
             return false
         }

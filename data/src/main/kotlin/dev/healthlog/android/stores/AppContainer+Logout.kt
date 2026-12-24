@@ -40,6 +40,7 @@ val AppContainer.logoutClearables: List<LogoutClearable>
 suspend fun AppContainer.performFullLocalLogout(reason: LogoutReason) {
     // Nothing under way may write any more.
     authenticatedSessionRegistry.invalidate()
+    overview.cancelDailyReload()
     // Before the stores: a store that is asked again would paint the stored rows.
     swr.invalidateAll()
     insightsTargetsRepo.invalidateCache()

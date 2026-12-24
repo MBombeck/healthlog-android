@@ -3,15 +3,23 @@ package dev.healthlog.android.stores
 import dev.healthlog.android.Answer
 import dev.healthlog.android.TestServer
 import dev.healthlog.android.World
+import dev.healthlog.android.models.MeasurementSeries
 import dev.healthlog.android.models.MetricKind
 import dev.healthlog.android.models.MetricTypeKindResolver
 import dev.healthlog.android.models.PersonalRecordDTO
+import dev.healthlog.android.models.SeriesPoint
 import dev.healthlog.android.models.TimeBucket
 import dev.healthlog.android.repositories.PersonalRecordsRepository
+import dev.healthlog.android.screens.charts.MetricChartMath
+import dev.healthlog.android.services.personalrecords.PersonalRecordsSparklineProviderLive
 import dev.healthlog.android.util.Calendar
+import dev.healthlog.android.util.HLWeekStart
+import dev.healthlog.android.util.InMemoryUserDefaults
+import dev.healthlog.android.util.UserDefaults
 import dev.healthlog.android.util.addingTimeInterval
 import java.time.Instant
 import java.time.ZoneOffset
+import java.util.Locale
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
@@ -96,6 +104,46 @@ class PersonalRecordsStoreEnrichmentTests {
         store.clearOnLogout()
         assertEquals(0, store.enrichedRecords.size)
         assertEquals(TimeBucket.week, store.selectedBucket)
+    }
+
+    /** Older records of one window all weigh the same, so this is what most accounts see. */
+    @Test
+    fun `of several that weigh the same the first is on top`() = runBlocking {
+        val store = makeStore(
+            Derived(listOf(record("older", "HRV", 60.0, daysAgo(900)), record("oldest", "WEIGHT", 80.0, daysAgo(1200)), record("old", "PULSE", 64.0, daysAgo(800)))),
+        )
+        store.load()
+        assertEquals(1, store.enrichedRecords.map { it.impressiveness }.toSet().size)
+        assertEquals("older", store.heroRecord?.id)
+    }
+
+    /** The first of the highest points of the line, as Swift marks it. */
+    @Test
+    fun `the way to a record is marked where it was reached first`() {
+        val points = listOf(1.0, 3.0, 2.0, 3.0).mapIndexed { index, value -> SeriesPoint(id = "p$index", at = daysAgo(10 - index), value = value) }
+        val series = MeasurementSeries(kind = MetricKind.weight, points = points, stats = MetricChartMath.statsFor(points))
+        val slice = PersonalRecordsSparklineProviderLive.slice(series, endingAt = now, windowDays = 30)
+        assertEquals(listOf(1.0, 3.0, 2.0, 3.0), slice.values)
+        assertEquals(1, slice.peakIndex)
+    }
+
+    /** The page passes `Calendar.current`: a week begins where the phone begins it, whatever the account says. */
+    @Test
+    fun `the week of a record is the week of the phone`() = runBlocking {
+        val locale = Locale.getDefault()
+        val defaults = UserDefaults.standard
+        try {
+            Locale.setDefault(Locale.GERMANY)
+            UserDefaults.standard = InMemoryUserDefaults()
+            HLWeekStart.record(HLWeekStart.saturday)
+            // A Sunday, and today is the Tuesday after. The account cuts on the Saturday before both, the phone on the Monday between them.
+            val sunday = record("sunday", "WEIGHT", 78.0, daysAgo(2))
+            assertEquals(TimeBucket.month, enrich(sunday, previous = null).bucket)
+            assertEquals("the default still follows the account", TimeBucket.week, TimeBucket.classify(achievedAt = sunday.achievedAt, now = now, calendar = calendar))
+        } finally {
+            Locale.setDefault(locale)
+            UserDefaults.standard = defaults
+        }
     }
 
     /** The words of the catalogue, one for each language the app speaks. */

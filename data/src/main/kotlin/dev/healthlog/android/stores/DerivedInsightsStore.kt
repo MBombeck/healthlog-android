@@ -12,10 +12,15 @@ import dev.healthlog.android.repositories.DerivedMetricsRepository
 import dev.healthlog.android.util.Task
 import dev.healthlog.android.util.tryOrNull
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.delay
 
 /** The scores and bands at the head of Insights. What is stored of today is drawn at once, and asked for again while it waits for the night. */
-class DerivedInsightsStore(private val repo: DerivedMetricsRepository) : LogoutClearable {
+class DerivedInsightsStore(
+    private val repo: DerivedMetricsRepository,
+    /** Milliseconds. */
+    private val pollDelay: Long = revalidatePollDelay,
+) : LogoutClearable {
     var metrics: List<DerivedMetricDTO> by mutableStateOf(emptyList())
         private set
 
@@ -68,14 +73,15 @@ class DerivedInsightsStore(private val repo: DerivedMetricsRepository) : LogoutC
                 warming = true
                 val previous = revalidateTask
                 revalidateTask = Task {
-                    delay(revalidatePollDelay)
+                    delay(pollDelay)
                     load()
                 }
                 previous?.cancel()
             } else {
                 warming = false
                 revalidatePolls = 0
-                // This may be the very task that asked again: it ends by itself.
+                // Settled: nobody asks again. The task that brought this answer ends by itself.
+                revalidateTask?.takeIf { it !== currentCoroutineContext()[Job] }?.cancel()
                 revalidateTask = null
             }
         } finally {

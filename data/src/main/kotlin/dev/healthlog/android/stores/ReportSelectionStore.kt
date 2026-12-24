@@ -82,6 +82,16 @@ class ReportSelectionStore(
 
     suspend fun reload() {
         phase = Phase.Loading
+        try {
+            read()
+        } catch (cancellation: CancellationException) {
+            // The page went before the answer: the way back asks again, instead of waiting for ever.
+            phase = Phase.Idle
+            throw cancellation
+        }
+    }
+
+    private suspend fun read() {
         val share = try {
             capabilities.fetch().share
         } catch (cancellation: CancellationException) {

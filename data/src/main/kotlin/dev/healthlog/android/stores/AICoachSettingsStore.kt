@@ -20,7 +20,7 @@ import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.booleanOrNull
 
-/** The settings page of the coach. The values belong to the server: a switch moves at once and goes back when the server refuses. */
+/** The settings page of the coach. The values belong to the server: a switch moves at once and goes back when the server refuses, or when nobody waits for its answer any more; after a sign-out nothing goes back. */
 class AICoachSettingsStore(
     private val repo: AICoachSettingsRepository,
     private val defaults: UserDefaults = UserDefaults.standard,
@@ -71,6 +71,7 @@ class AICoachSettingsStore(
             coachDefaultWindow = repo.setCoachDefaultWindow(window) ?: window
             error = null
         } catch (cancellation: CancellationException) {
+            if (isWindowWriteInFlight) coachDefaultWindow = previous
             throw cancellation
         } catch (failure: Exception) {
             coachDefaultWindow = previous
@@ -118,6 +119,7 @@ class AICoachSettingsStore(
             mirrorCoachDisabled(echoed)
             moduleGate?.applyModuleOptimistic(wireKey = ModuleKey.coach.wireKey, enabled = !echoed)
         } catch (cancellation: CancellationException) {
+            if (isCoachWriteInFlight) revertCoachDisabled(to = previous)
             throw cancellation
         } catch (failure: Exception) {
             revertCoachDisabled(to = previous)
@@ -143,6 +145,7 @@ class AICoachSettingsStore(
         try {
             reminderEnabled(repo.setReminderSuggestionsEnabled(enabled))?.let(::mirrorReminder)
         } catch (cancellation: CancellationException) {
+            if (isReminderWriteInFlight) revertReminder(to = previous)
             throw cancellation
         } catch (failure: Exception) {
             revertReminder(to = previous)
@@ -168,6 +171,7 @@ class AICoachSettingsStore(
         try {
             documentsAutoAiRead = repo.setDocumentsAutoAiRead(enabled)
         } catch (cancellation: CancellationException) {
+            if (isDocumentsWriteInFlight) documentsAutoAiRead = previous
             throw cancellation
         } catch (failure: Exception) {
             documentsAutoAiRead = previous
@@ -186,6 +190,7 @@ class AICoachSettingsStore(
         try {
             repo.setInsightsPrivacyMode(mode)
         } catch (cancellation: CancellationException) {
+            if (isInsightsWriteInFlight) insightsPrivacyMode = previous
             throw cancellation
         } catch (failure: Exception) {
             insightsPrivacyMode = previous

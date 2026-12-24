@@ -39,9 +39,10 @@ class SleepInsightsStore : LogoutClearable {
                 if (breakdownResult.succeeded) breakdown = breakdownResult.value
                 loadFailed = !(rhythmResult.succeeded && breakdownResult.succeeded) && rhythm == null && breakdown == null
             }
+            // Not when the page went before the answer: the way back asks again.
+            hasLoaded = true
         } finally {
             isLoading = false
-            hasLoaded = true
         }
     }
 

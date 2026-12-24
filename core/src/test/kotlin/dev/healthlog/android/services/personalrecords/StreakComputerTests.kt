@@ -69,6 +69,10 @@ class StreakComputerTests {
         assertEquals(8400.0 to "p1", best.value to best.sourceMeasurementId)
     }
 
+    /** Two days with the same number: the earlier one is the record. */
+    @Test
+    fun bestDayIsTheFirstOfEqualOnes() = assertEquals(day(1), derive(points(0 to 4000, 1 to 8400, 2 to 8400)).values.first().achievedAt)
+
     @Test
     fun singleDayStreakSuppressed() = assertEquals(setOf("client.steps.best"), derive(points(0 to 12_000, 5 to 11_000)).keys)
 

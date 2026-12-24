@@ -28,9 +28,8 @@ class PersonalRecordsSparklineProviderLive(
             val from = Calendar.current.dateByAddingDays(-windowDays, to = endingAt)
             val values = series.points.filter { it.at in from..endingAt }.sortedBy { it.at }.map { it.value }
             if (values.isEmpty()) return PersonalRecordsSparklineSnapshot.empty
-            // The last of several equal ones, as `max(by:)` finds it.
-            val peak = values.indices.reduce { best, next -> if (values[next] >= values[best]) next else best }
-            return PersonalRecordsSparklineSnapshot(values = values, peakIndex = peak)
+            // The first of several equal ones, as `max(by:)` finds it.
+            return PersonalRecordsSparklineSnapshot(values = values, peakIndex = values.indices.maxByOrNull { values[it] })
         }
     }
 }

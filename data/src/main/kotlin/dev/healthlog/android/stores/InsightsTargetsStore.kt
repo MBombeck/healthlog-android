@@ -36,8 +36,9 @@ class InsightsTargetsStore(private val repo: InsightsTargetsRepository) : Logout
         inFlight?.let { return it.join() }
         val task = Task { performLoad() }
         inFlight = task
+        // Not after the `join`: it ends with the page that waits, and the handle would stay.
+        task.invokeOnCompletion { if (inFlight === task) inFlight = null }
         task.join()
-        if (inFlight === task) inFlight = null
     }
 
     /** Not when they came within [maxAge] seconds: a metric without a target is missing from a new answer too. */

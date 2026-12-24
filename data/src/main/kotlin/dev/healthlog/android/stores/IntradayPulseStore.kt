@@ -57,14 +57,18 @@ class IntradayPulseStore(private val repo: IntradayPulseRepository) : LogoutClea
         try {
             day = repo.fetch(dateKey = selectedDateKey, todayKey = IntradayDays.dayKey(`in`))
             loadFailed = false
+            hasSettledOnce = true
         } catch (cancellation: CancellationException) {
+            // The page went before the answer. iOS stops at a failure with a button then; here the way back asks again.
+            day = null
+            hasSettledOnce = false
             throw cancellation
         } catch (_: Exception) {
             day = null
             loadFailed = true
+            hasSettledOnce = true
         } finally {
             isLoading = false
-            hasSettledOnce = true
         }
     }
 

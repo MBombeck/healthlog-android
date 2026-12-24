@@ -3,6 +3,7 @@ package dev.healthlog.android.stores
 import dev.healthlog.android.cache.SWRCoordinator
 import dev.healthlog.android.models.AICapabilityKey
 import dev.healthlog.android.models.IntradayVitalDTO
+import dev.healthlog.android.models.imaging.ReportLeafModule
 import dev.healthlog.android.repositories.AICoachSettingsRepository
 import dev.healthlog.android.repositories.AchievementsRepository
 import dev.healthlog.android.repositories.AnalyticsRepository
@@ -50,7 +51,9 @@ import dev.healthlog.android.services.ai.CoachServerService
 import dev.healthlog.android.services.personalrecords.PersonalRecordsDerivedSourceLive
 import dev.healthlog.android.services.personalrecords.PersonalRecordsSparklineProviderLive
 import dev.healthlog.android.util.ProfileTimeZoneBox
+import dev.healthlog.android.util.Task
 import dev.healthlog.android.util.UserDefaults
+import kotlinx.coroutines.Job
 import kotlinx.serialization.Serializable
 
 /**
@@ -59,7 +62,7 @@ import kotlinx.serialization.Serializable
  * they stand together, so the container names one of them.
  */
 class OverviewArea(
-    api: APIClient,
+    private val api: APIClient,
     swr: SWRCoordinator,
     outbox: OutboxQueue,
     keychain: KeychainStoring,
@@ -67,10 +70,10 @@ class OverviewArea(
     measurementsRepo: MeasurementsRepository,
     ownerIDProvider: () -> String?,
     authenticatedSessionRegistry: AuthenticatedSessionLeaseRegistry,
-    /** The switch of the coach opens and closes its module. */
-    moduleGate: ModuleGate,
-    /** Whether the server may be asked for what a model writes. */
-    aiConsent: () -> Boolean,
+    /** The switch of the coach opens and closes its module, and a part of a report goes with its area. */
+    private val moduleGate: ModuleGate,
+    /** Whether the person agreed on this phone that the provider of the account may write the briefing. What the server reports about AI does not answer that. */
+    briefingConsent: () -> Boolean,
 ) {
     val dashboardRepo = DashboardRepository(api)
     val dailyDigestRepo = DailyDigestRepository(api)
@@ -119,9 +122,7 @@ class OverviewArea(
     val coachCadenceSuggestionsStore = CoachCadenceSuggestionsStore(CoachCadenceSuggestionsRepository(api), defaults = defaults)
     val aiCoachSettingsStore = AICoachSettingsStore(AICoachSettingsRepository(api), defaults = defaults, moduleGate = moduleGate)
     val shareLinkStore = ShareLinkStore(ShareLinkRepository(api), capabilities = serverCapabilitiesRepo)
-    val reportSelectionStore = ReportSelectionStore(capabilities = serverCapabilitiesRepo, profiles = ReportSelectionRepository(api))
     val doctorReportStore = DoctorReportStore(doctorReport)
-    val reportPracticeNameStore = ReportPracticeNameStore(lastPracticeName = { api.lastReportPracticeName() })
     val achievementsStore = AchievementsStore(AchievementsRepository(api))
     private val personalRecordsRepo = PersonalRecordsRepository(api)
     val personalRecordsStore = PersonalRecordsStore(
@@ -134,7 +135,7 @@ class OverviewArea(
     init {
         // From `AppContainer+AICapabilities.swift`: text of a model is neither asked for nor shown while the account may not have it.
         dailyBriefingStore.briefingAvailable = { aiCapabilityGate.isAvailable(AICapabilityKey.briefing) }
-        dailyBriefingStore.consentGate = aiConsent
+        dailyBriefingStore.consentGate = briefingConsent
         dailyBriefingStore.snapshotFetch = { dashboardRepo.snapshotBriefing() }
         dailyBriefingStore.profileTimeZoneProvider = { ProfileTimeZoneBox.shared.current }
         dashboardStore.profileTimeZoneProvider = { ProfileTimeZoneBox.shared.current }
@@ -147,8 +148,18 @@ class OverviewArea(
     /** One for a visit to the page. */
     fun makeTimelineStore() = TimelineStore(repository = timelineRepo, preferences = TimelinePreferences(defaults))
 
-    /** One for a page. The scope it edits is the saved profile, which every page shares. */
-    fun makeUnifiedSharingStore(form: UnifiedSharingStore.OutputForm? = null) = UnifiedSharingStore(profile = reportSelectionStore, form = form)
+    /** One for a page: each visit begins with the saved profile, and not with what somebody chose last time and did not save. */
+    fun makeReportSelectionStore() = ReportSelectionStore(
+        capabilities = serverCapabilitiesRepo,
+        profiles = ReportSelectionRepository(api),
+        leafShown = { ReportLeafModule.isShown(it, modules = moduleGate.modules) },
+    )
+
+    /** One for a page. The scope it edits is the saved profile. */
+    fun makeUnifiedSharingStore(form: UnifiedSharingStore.OutputForm? = null) = UnifiedSharingStore(profile = makeReportSelectionStore(), form = form)
+
+    /** One for a page: a name typed there lives as long as the field. */
+    fun makeReportPracticeNameStore() = ReportPracticeNameStore(lastPracticeName = { api.lastReportPracticeName() })
 
     /** What the page hands to `produce`. */
     fun outputContext(locale: String, isBackendReachable: Boolean) = OutputContext(
@@ -158,6 +169,25 @@ class OverviewArea(
         locale = locale,
         isBackendReachable = isBackendReachable,
     )
+
+    private var dailyReload: Job? = null
+
+    /**
+     * The day and its briefing, each when it is old enough. In a task of its
+     * own: a new pass ends the waiting, not the read. The sign-out ends the read.
+     */
+    suspend fun reloadDaily() {
+        val task = dailyReload?.takeIf { it.isActive } ?: Task {
+            dailyDigestStore.refreshIfStale()
+            dailyBriefingStore.refreshIfStale()
+        }.also { dailyReload = it }
+        task.join()
+    }
+
+    fun cancelDailyReload() {
+        dailyReload?.cancel()
+        dailyReload = null
+    }
 
     /** Files that were shared. All of them at the sign-out, else what is a day old. */
     fun sweepReportFiles(all: Boolean = false) {
@@ -183,8 +213,7 @@ class OverviewArea(
             dismissedHintsStore, clinicalSignalsStore,
             correlationsDiscoveryStore, derivedInsightsStore, ecgStore, insightsLayoutStore, intradayPulseStore, narrativeStore,
             recoveryInsightsStore, rhythmEventsStore, sleepInsightsStore, coachConversationHistoryStore, coachFactsStore, coachNudgeStore,
-            coachCadenceSuggestionsStore, aiCoachSettingsStore, shareLinkStore, reportSelectionStore, doctorReportStore, reportPracticeNameStore,
-            achievementsStore, personalRecordsStore, celebrationCoordinator,
+            coachCadenceSuggestionsStore, aiCoachSettingsStore, shareLinkStore, doctorReportStore, achievementsStore, personalRecordsStore, celebrationCoordinator,
         )
 }
 

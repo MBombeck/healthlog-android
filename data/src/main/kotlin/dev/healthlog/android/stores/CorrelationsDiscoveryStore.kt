@@ -105,6 +105,8 @@ class CorrelationsDiscoveryStore(private val repo: CorrelationsDiscoveryReposito
             // The stored answer still says the old word.
             repo.invalidateCache()
         } catch (cancellation: CancellationException) {
+            // Not after a sign-out: it empties the list of what is on its way.
+            if (id in pendingIDs) response = snapshot
             throw cancellation
         } catch (failure: Exception) {
             response = snapshot

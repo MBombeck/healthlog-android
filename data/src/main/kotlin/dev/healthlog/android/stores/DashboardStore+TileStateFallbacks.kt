@@ -23,7 +23,7 @@ import kotlin.math.abs
 internal fun DashboardStore.Companion.moodTileState(entries: List<MoodEntry>): MetricDataState {
     val scored = MoodEntry.scored(entries)
     // An entry whose level this app cannot name has no number for the tile and does not hide the one before it.
-    val newest = scored.reduceOrNull { best, next -> if (next.entry.recordedAt >= best.entry.recordedAt) next else best }
+    val newest = scored.maxByOrNull { it.entry.recordedAt }
         ?: return MetricDataState.Empty(EmptyReason.NoData)
     return MetricDataState.Ready(
         latest = Measurement(

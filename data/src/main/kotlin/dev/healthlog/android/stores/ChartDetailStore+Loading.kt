@@ -113,9 +113,9 @@ private fun ChartDetailStore.applyRecentPage(recent: List<Measurement>, currentR
     dataState = MetricDataState.derive(allSamples = recent, inRange = recentInRange, sourceFilterApplied = sourceFilter != null)
 }
 
-/** Swift's `max(by:)` takes the last of equal ones. */
+/** The first of several equal ones, as `max(by:)` finds it. */
 private val List<Measurement>.latest: Measurement?
-    get() = reduceOrNull { best, next -> if (next.recordedAt >= best.recordedAt) next else best }
+    get() = maxByOrNull { it.recordedAt }
 
 /** The points of a good series stand in for the readings. */
 private fun ChartDetailStore.applyRecentPageFailure(failure: Exception) {

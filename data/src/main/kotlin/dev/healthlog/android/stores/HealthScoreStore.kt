@@ -128,8 +128,9 @@ class HealthScoreStore(internal val repo: AnalyticsRepository, internal val swr:
             }
         }
         pillarsInFlight = task
+        // Not after the `join`: it ends with the page that waits, and the handle would stay.
+        task.invokeOnCompletion { if (pillarsInFlight === task) pillarsInFlight = null }
         task.join()
-        if (pillarsInFlight === task) pillarsInFlight = null
     }
 
     /** Answered a moment ago, or failed within the last half minute: a broken route is not asked at every look. */
@@ -149,8 +150,8 @@ class HealthScoreStore(internal val repo: AnalyticsRepository, internal val swr:
             }
         }
         historyInFlight = task
+        task.invokeOnCompletion { if (historyInFlight === task) historyInFlight = null }
         task.join()
-        if (historyInFlight === task) historyInFlight = null
     }
 
     override fun clearOnLogout() {

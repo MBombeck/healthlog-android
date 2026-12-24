@@ -83,9 +83,9 @@ class PersonalRecordsStore(
         revalidationGate.forget()
     }
 
-    /** The last of several equal ones, as `max(by:)` finds it. */
+    /** The first of several equal ones, as `max(by:)` finds it: older records of one window all weigh the same. */
     val heroRecord: PersonalRecord?
-        get() = enrichedRecords.reduceOrNull { best, next -> if (next.impressiveness >= best.impressiveness) next else best }
+        get() = enrichedRecords.maxByOrNull { it.impressiveness }
 
     val visibleRecords: List<PersonalRecord>
         get() = enrichedRecords.filter { selectedBucket.includes(it.bucket) }
@@ -128,7 +128,8 @@ class PersonalRecordsStore(
             calendar: Calendar = Calendar.current,
         ): PersonalRecord {
             val kind = MetricTypeKindResolver.kind(forMetricType = record.metricType)
-            val bucket = TimeBucket.classify(achievedAt = record.achievedAt, now = now, calendar = calendar)
+            // Swift passes `Calendar.current`: the page cuts its weeks like the phone, not like the account.
+            val bucket = TimeBucket.classify(achievedAt = record.achievedAt, now = now, calendar = calendar, firstWeekday = TimeBucket.deviceFirstWeekday)
             val sparkline = kind?.let { provider?.sparkline(`for` = it, endingAt = record.achievedAt) } ?: PersonalRecordsSparklineSnapshot.empty
             return PersonalRecord(
                 id = record.id,

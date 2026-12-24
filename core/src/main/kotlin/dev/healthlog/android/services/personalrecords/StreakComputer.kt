@@ -40,9 +40,9 @@ object StreakComputer {
         .filter { it.value > 0 }
         .sortedBy { it.day }
 
-    /** The last of several equal ones, as `max(by:)` finds it. */
+    /** The first of several equal ones, as `max(by:)` finds it. */
     fun bestDayRecord(dailyTotals: List<DailyTotal>, config: KindConfig, userId: String, now: Instant): PersonalRecordDTO? {
-        val best = dailyTotals.reduceOrNull { best, next -> if (next.value >= best.value) next else best } ?: return null
+        val best = dailyTotals.maxByOrNull { it.value } ?: return null
         return record(
             config, userId, now,
             id = "best", slot = localized("records.bestDay.slot"), value = best.value, unit = config.unit, achievedAt = best.day,

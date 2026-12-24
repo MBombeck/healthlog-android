@@ -58,6 +58,7 @@ import dev.healthlog.android.stores.MfaEnrollmentGateStore
 import dev.healthlog.android.stores.authenticatedRouteOwner
 import dev.healthlog.android.stores.resetNavigationForSignOut
 import dev.healthlog.android.stores.revalidateDoseStateOnOpen
+import dev.healthlog.android.stores.warmCachesAfterLaunch
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.launch
 
@@ -101,7 +102,11 @@ object RootView {
 @Composable
 fun RootView(container: AppContainer) = CompositionLocalProvider(LocalSyncState provides container.syncStateStore) {
     val foreground = remember(container) { ForegroundCoordinator(container) }
-    LaunchedEffect(container) { container.authStore.bootstrap() }
+    LaunchedEffect(container) {
+        container.authStore.bootstrap()
+        // Without a session every one of these requests would be refused.
+        if (container.authStore.phase is AuthStore.Phase.Authenticated) container.warmCachesAfterLaunch()
+    }
     // `.task(id: phaseKey)`
     val phaseKey = container.authStore.phase::class
     OnChange(phaseKey) { _, _ -> foreground.retire() }

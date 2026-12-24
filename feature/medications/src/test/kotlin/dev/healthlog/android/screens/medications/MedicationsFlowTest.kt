@@ -43,7 +43,6 @@ import dev.healthlog.android.util.Localized
 import dev.healthlog.android.util.localized
 import java.time.Instant
 import java.util.Locale
-import java.util.concurrent.CountDownLatch
 import java.util.TimeZone
 import java.util.concurrent.CountDownLatch
 import org.junit.After

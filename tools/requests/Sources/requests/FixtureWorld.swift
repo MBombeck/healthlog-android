@@ -47,7 +47,8 @@ enum FixtureWorld {
     private static func expanded(_ question: String) -> [String] {
         guard let mark = question.range(of: "/{id}") else { return [question] }
         let parent = String(question[..<mark.lowerBound]), rest = String(question[mark.upperBound...])
-        return ids(in: Recorder.json(Data(answer(parent, in: "en").1.utf8))).flatMap { expanded("\(parent)/\($0)\(rest)") }
+        // A page opens one of the first rows. The measurements alone have 1,800.
+        return ids(in: Recorder.json(Data(answer(parent, in: "en").1.utf8))).prefix(12).flatMap { expanded("\(parent)/\($0)\(rest)") }
     }
 
     /// The `id` of every row of the first list an answer holds, at most two levels down.

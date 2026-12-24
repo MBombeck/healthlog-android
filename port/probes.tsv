@@ -67,3 +67,8 @@ silent	sheet-*	*	the gallery shows the blocks, there is no page behind them
 unseen	25a-meds-end	the rest of the screen	its steps open two lists that are open the second time; 25a-meds-top touches the same controls
 unseen	25a-meds-menu	the rest of the screen	a menu lies over the page; 25a-meds-top touches the same controls
 unseen	insights-metric-bloodPressure-sixMonths	the rest of the screen	its steps wait for a period that is chosen the second time; the other captures of the page touch the same controls
+unshown	*	AppleHealthProvenanceBadge	a view whose words are in no capture since the first screens; still to be taken
+unshown	*	IntakeHistoryRow	a view whose words are in no capture since the first screens; still to be taken
+unshown	*	MedicationNoteLine	a view whose words are in no capture since the first screens; still to be taken
+unshown	*	MedicationQuickMarkButton	a view whose words are in no capture since the first screens; still to be taken
+unshown	*	PostAuthenticationRouteSteps	a view whose words are in no capture since the first screens; still to be taken

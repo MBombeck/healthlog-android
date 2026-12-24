@@ -294,6 +294,20 @@ class Shown(unittest.TestCase):
         self.assertFalse(shown.pattern(names[0]).fullmatch("med.take.now"))
 
 
+class Wordless(Folder):
+    def test_a_view_without_an_identifier_is_known_by_its_words(self):
+        port, view = self.root / "port", "HealthLog/Screens/A/Note.swift"
+        self.write(f"ios/{view}", 'struct Note: View { var body: some View { Text("Taken at %lld").padding() } }')
+        self.write("ios/HealthLog/Resources/Localizable.xcstrings", {"strings": {"Taken at %lld": {"localizations": {"de": {"stringUnit": {"value": "Genommen um %lld"}}}}}})
+        self.write("Note.kt", "")
+        self.write("port/ios-ref", "version=1\n")
+        self.write("port/map.tsv", "\t".join(portmap.COLUMNS) + f"\n{view}\tx\t1\tNote.kt\tported\ta\t\t\n")
+        self.write("port/accepted/a.tsv", "# englishDark\n0 0 1 1\ttext=Genommen um 8 lines=1\n# germanLight\n0 0 1 1\ttext=Anders lines=1\n")
+        self.assertEqual(shown.wordless(self.root / "ios", port), [view])
+        self.write("port/accepted/a.tsv", "# germanLight\n0 0 1 1\ttext=Genommen um 8 lines=1\n")
+        self.assertEqual(shown.wordless(self.root / "ios", port), [])
+
+
 class Measures(unittest.TestCase):
     def test_gaps_and_styles_are_counted(self):
         swift = "VStack(spacing: HLSpace.sm) { }.padding(HLSpace.sm).hlText(.note); Spacer(minLength: HLSpace.xl); .font(.hlBody); .font(.hlIcon(HLIconSize.sm))"

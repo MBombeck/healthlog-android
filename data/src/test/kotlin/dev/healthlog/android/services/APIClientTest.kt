@@ -9,10 +9,12 @@ import dev.healthlog.android.stores.UnauthorizedHandlerRef
 import dev.healthlog.android.util.AppEnvironment
 import dev.healthlog.android.util.HLError
 import java.util.concurrent.atomic.AtomicInteger
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeout
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import org.junit.Assert.assertEquals
@@ -62,6 +64,21 @@ class APIClientTest {
         assertEquals("hermetic-user", world.keychain.getString(KeychainKey.userID))
     }
 
+    /** The end of a session is set going and not waited for. The client does one thing at a time, so what is asked of it now comes after that. */
+    private suspend fun World.afterWhatWasSetGoing() {
+        api.selectedAccountID()
+    }
+
+    /** Whoever ends the session stops the requests, this one too. It must not be the one that is waited for. */
+    @Test
+    fun `the request that ends the session does not wait for its end`() = runBlocking {
+        server.answer = { if (it.url.encodedPath == "/api/auth/refresh") Answer.refusal(401, "auth.refresh.invalid") else expired }
+        val never = CompletableDeferred<Unit>()
+        val world = World(server, onUnauthorized = { never.await() })
+        world.api.setRefreshHandler { world.auth.refresh() }
+        assertEquals(HLError.Unauthorized, withTimeout(10_000) { failure { world.api.send(profile) } })
+    }
+
     @Test
     fun `a refresh the server refuses ends the session`() = runBlocking {
         server.answer = { if (it.url.encodedPath == "/api/auth/refresh") Answer.refusal(401, "auth.refresh.invalid") else expired }
@@ -72,6 +89,7 @@ class APIClientTest {
         world.api.setRefreshHandler { world.auth.refresh() }
 
         assertEquals(HLError.Unauthorized, failure { world.api.send(profile) })
+        world.afterWhatWasSetGoing()
         assertEquals(1, ended.get())
         assertEquals(listOf("GET /api/user/profile", "POST /api/auth/refresh"), server.asked)
     }
@@ -84,6 +102,7 @@ class APIClientTest {
         world.api.setRefreshHandler { world.auth.refresh() }
 
         assertEquals(HLError.Unauthorized, failure { world.api.send(profile) })
+        world.afterWhatWasSetGoing()
         assertEquals(0, ended.get())
         assertEquals("bearer-1", bearer(world))
         assertEquals("refresh-1", world.keychain.getString(KeychainKey.refreshToken))

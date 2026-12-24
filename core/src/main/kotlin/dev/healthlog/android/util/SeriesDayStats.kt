@@ -2,7 +2,6 @@ package dev.healthlog.android.util
 
 import dev.healthlog.android.models.SeriesPoint
 import dev.healthlog.android.models.SeriesStats
-import java.time.Instant
 import java.time.ZoneId
 
 /**
@@ -29,11 +28,11 @@ data class SeriesDayStats(
     companion object {
         /** [perPoint] counts every point for itself: a night and a nap of one day are two. */
         operator fun invoke(points: List<SeriesPoint>, timeZone: ZoneId, perPoint: Boolean = false): SeriesDayStats {
-            val calendar = Calendar(timeZone)
-            val primaryByDay = mutableMapOf<Instant, MutableList<Double>>()
-            val secondaryByDay = mutableMapOf<Instant, MutableList<Double>>()
+            val primaryByDay = mutableMapOf<Any, MutableList<Double>>()
+            val secondaryByDay = mutableMapOf<Any, MutableList<Double>>()
             for (point in points) {
-                val day = if (perPoint) point.at else calendar.startOfDay(point.at)
+                // A value of a whole day knows which one, also after it was put on a day of this device.
+                val day = if (perPoint) point.at else point.dayKey ?: ProfileDay.key(point.at, timeZone)
                 if (point.value.isFinite()) primaryByDay.getOrPut(day) { mutableListOf() } += point.value
                 if (point.secondary != null && point.secondary.isFinite()) {
                     secondaryByDay.getOrPut(day) { mutableListOf() } += point.secondary

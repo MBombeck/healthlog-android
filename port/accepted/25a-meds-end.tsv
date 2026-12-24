@@ -5,19 +5,19 @@
 16 -612 370 15	role=staticText label=Active medications heading=True
 16 -589 370 254	id=medications.card.lis role=button label=Lisinopril 10 mg. Blood pressure. 8:00 AM. 30-day compliance: 93 percent, Last intake: today, 8:05 AM, Next intake: tomorrow, 8:00 AM actionable=True heading=True actions=['Record with a different dose…']
 32 -439 338 28	id=medications.card.compliance.lis role=button label=30-day compliance: 93 percent actionable=True
-32 -395 165 44	role=button label=Take actionable=True
-205 -395 165 44	role=button label=Skip actionable=True
+32 -395 165 44	role=button label=Take, Lisinopril 10 mg actionable=True
+205 -395 165 44	role=button label=Skip, Lisinopril 10 mg actionable=True
 16 -319 370 255	id=medications.card.nap role=button label=Naproxen 250 mg. Pain relief. Overdue. 8:00 AM, 8:00 PM. 30-day compliance: 58 percent, Last intake: yesterday, 8:10 PM, Next intake: today, 8:00 AM actionable=True heading=True actions=['Record with a different dose…']
 32 -168 338 28	id=medications.card.compliance.nap role=button label=30-day compliance: 58 percent actionable=True
-32 -124 165 44	role=button label=Take actionable=True
-205 -124 165 44	role=button label=Skip actionable=True
+32 -124 165 44	role=button label=Take, Naproxen 250 mg actionable=True
+205 -124 165 44	role=button label=Skip, Naproxen 250 mg actionable=True
 16 -48 370 254	id=medications.card.tru role=button label=Trulicity 1,5 mg. Diabetes. 10:00 AM. 30-day compliance: 100 percent, Last intake: Mon, Nov 23, 9:05 AM, Next intake: Due actionable=True heading=True actions=['Record with a different dose…']
 32 102 338 28	id=medications.card.compliance.tru role=button label=30-day compliance: 100 percent actionable=True
-32 146 165 44	role=button label=Take actionable=True
-205 146 165 44	role=button label=Skip actionable=True
+32 146 165 44	role=button label=Take, Trulicity 1,5 mg actionable=True
+205 146 165 44	role=button label=Skip, Trulicity 1,5 mg actionable=True
 16 222 370 170	id=medications.card.ibu role=button label=Ibuprofen 400 mg, Last intake: none recorded yet actionable=True heading=True actions=['Record with a different dose…']
 32 316 338 0	id=medications.card.compliance.ibu role=button actionable=True
-32 332 338 44	role=button label=Take actionable=True
+32 332 338 44	role=button label=Take, Ibuprofen 400 mg actionable=True
 16 408 370 167	id=medications.card.vit role=button label=Vitamin D3 1000 IE. Vitamins. Record only, Record only, Last intake: — actionable=True heading=True
 16 599 354 15	role=staticText label=Hidden heading=True
 378 599 8 14	role=staticText label=1 hidden medications
@@ -96,19 +96,19 @@
 16 -1950 370 30	role=staticText label=Aktive Medikamente heading=True
 16 -1912 370 509	id=medications.card.lis role=button label=Lisinopril 10 mg. Blutdrucksenker. 08:00. 30-Tage-Therapietreue: 93 Prozent, Letzte Einnahme: heute, 08:05, Nächste Einnahme: morgen, 08:00 actionable=True heading=True actions=['Mit abweichender Dosis erfassen…']
 32 -1607 338 77	id=medications.card.compliance.lis role=button label=30-Tage-Therapietreue: 93 Prozent actionable=True
-32 -1515 338 44	role=button label=Einnehmen actionable=True
-32 -1463 338 44	role=button label=Überspringen actionable=True
+32 -1515 338 44	role=button label=Einnehmen, Lisinopril 10 mg actionable=True
+32 -1463 338 44	role=button label=Überspringen, Lisinopril 10 mg actionable=True
 16 -1387 370 510	id=medications.card.nap role=button label=Naproxen 250 mg. Schmerzmittel. Überfällig. 08:00, 20:00. 30-Tage-Therapietreue: 58 Prozent, Letzte Einnahme: gestern, 20:10, Nächste Einnahme: heute, 08:00 actionable=True heading=True actions=['Mit abweichender Dosis erfassen…']
 32 -1081 338 77	id=medications.card.compliance.nap role=button label=30-Tage-Therapietreue: 58 Prozent actionable=True
-32 -989 338 44	role=button label=Einnehmen actionable=True
-32 -937 338 44	role=button label=Überspringen actionable=True
+32 -989 338 44	role=button label=Einnehmen, Naproxen 250 mg actionable=True
+32 -937 338 44	role=button label=Überspringen, Naproxen 250 mg actionable=True
 16 -861 370 509	id=medications.card.tru role=button label=Trulicity 1,5 mg. Diabetes. 10:00. 30-Tage-Therapietreue: 100 Prozent, Letzte Einnahme: Mo., 23. Nov., 09:05, Nächste Einnahme: Fällig actionable=True heading=True actions=['Mit abweichender Dosis erfassen…']
 32 -556 338 77	id=medications.card.compliance.tru role=button label=30-Tage-Therapietreue: 100 Prozent actionable=True
-32 -463 338 44	role=button label=Einnehmen actionable=True
-32 -411 338 44	role=button label=Überspringen actionable=True
+32 -463 338 44	role=button label=Einnehmen, Trulicity 1,5 mg actionable=True
+32 -411 338 44	role=button label=Überspringen, Trulicity 1,5 mg actionable=True
 16 -335 370 261	id=medications.card.ibu role=button label=Ibuprofen 400 mg, Letzte Einnahme: noch keine erfasst actionable=True heading=True actions=['Mit abweichender Dosis erfassen…']
 32 -150 338 0	id=medications.card.compliance.ibu role=button actionable=True
-32 -134 338 44	role=button label=Einnehmen actionable=True
+32 -134 338 44	role=button label=Einnehmen, Ibuprofen 400 mg actionable=True
 16 -58 370 287	id=medications.card.vit role=button label=Vitamin D3 1000 IE. Vitamine. Nur dokumentiert, Nur dokumentiert, Letzte Einnahme: — actionable=True heading=True
 16 253 370 30	role=staticText label=Ausgeblendet heading=True
 16 286 15 29	role=staticText label=1 ausgeblendete Medikamente
@@ -208,19 +208,19 @@
 16 -628 370 15	role=staticText label=Aktive Medikamente heading=True
 16 -605 370 254	id=medications.card.lis role=button label=Lisinopril 10 mg. Blutdrucksenker. 08:00. 30-Tage-Therapietreue: 93 Prozent, Letzte Einnahme: heute, 08:05, Nächste Einnahme: morgen, 08:00 actionable=True heading=True actions=['Mit abweichender Dosis erfassen…']
 32 -455 338 28	id=medications.card.compliance.lis role=button label=30-Tage-Therapietreue: 93 Prozent actionable=True
-32 -411 165 44	role=button label=Einnehmen actionable=True
-205 -411 165 44	role=button label=Überspringen actionable=True
+32 -411 165 44	role=button label=Einnehmen, Lisinopril 10 mg actionable=True
+205 -411 165 44	role=button label=Überspringen, Lisinopril 10 mg actionable=True
 16 -335 370 255	id=medications.card.nap role=button label=Naproxen 250 mg. Schmerzmittel. Überfällig. 08:00, 20:00. 30-Tage-Therapietreue: 58 Prozent, Letzte Einnahme: gestern, 20:10, Nächste Einnahme: heute, 08:00 actionable=True heading=True actions=['Mit abweichender Dosis erfassen…']
 32 -184 338 28	id=medications.card.compliance.nap role=button label=30-Tage-Therapietreue: 58 Prozent actionable=True
-32 -140 165 44	role=button label=Einnehmen actionable=True
-205 -140 165 44	role=button label=Überspringen actionable=True
+32 -140 165 44	role=button label=Einnehmen, Naproxen 250 mg actionable=True
+205 -140 165 44	role=button label=Überspringen, Naproxen 250 mg actionable=True
 16 -64 370 254	id=medications.card.tru role=button label=Trulicity 1,5 mg. Diabetes. 10:00. 30-Tage-Therapietreue: 100 Prozent, Letzte Einnahme: Mo., 23. Nov., 09:05, Nächste Einnahme: Fällig actionable=True heading=True actions=['Mit abweichender Dosis erfassen…']
 32 86 338 28	id=medications.card.compliance.tru role=button label=30-Tage-Therapietreue: 100 Prozent actionable=True
-32 130 165 44	role=button label=Einnehmen actionable=True
-205 130 165 44	role=button label=Überspringen actionable=True
+32 130 165 44	role=button label=Einnehmen, Trulicity 1,5 mg actionable=True
+205 130 165 44	role=button label=Überspringen, Trulicity 1,5 mg actionable=True
 16 206 370 170	id=medications.card.ibu role=button label=Ibuprofen 400 mg, Letzte Einnahme: noch keine erfasst actionable=True heading=True actions=['Mit abweichender Dosis erfassen…']
 32 300 338 0	id=medications.card.compliance.ibu role=button actionable=True
-32 316 338 44	role=button label=Einnehmen actionable=True
+32 316 338 44	role=button label=Einnehmen, Ibuprofen 400 mg actionable=True
 16 392 370 167	id=medications.card.vit role=button label=Vitamin D3 1000 IE. Vitamine. Nur dokumentiert, Nur dokumentiert, Letzte Einnahme: — actionable=True heading=True
 16 583 354 15	role=staticText label=Ausgeblendet heading=True
 378 583 8 14	role=staticText label=1 ausgeblendete Medikamente
@@ -299,19 +299,19 @@
 16 -689 370 19	role=staticText label=복용 중인 약 heading=True
 16 -662 370 270	id=medications.card.lis role=button label=Lisinopril 10 mg. 혈압. 오전 8:00. 30일 복약 순응도: 93퍼센트, 마지막 복용: 오늘, 오전 8:05, 다음 복용: 내일, 오전 8:00 actionable=True heading=True actions=['다른 용량으로 기록…']
 32 -500 338 32	id=medications.card.compliance.lis role=button label=30일 복약 순응도: 93퍼센트 actionable=True
-32 -452 165 44	role=button label=복용 actionable=True
-205 -452 165 44	role=button label=건너뛰기 actionable=True
+32 -452 165 44	role=button label=복용, Lisinopril 10 mg actionable=True
+205 -452 165 44	role=button label=건너뛰기, Lisinopril 10 mg actionable=True
 16 -376 370 271	id=medications.card.nap role=button label=Naproxen 250 mg. 진통. 시간 지남. 오전 8:00, 오후 8:00. 30일 복약 순응도: 58퍼센트, 마지막 복용: 어제, 오후 8:10, 다음 복용: 오늘, 오전 8:00 actionable=True heading=True actions=['다른 용량으로 기록…']
 32 -213 338 32	id=medications.card.compliance.nap role=button label=30일 복약 순응도: 58퍼센트 actionable=True
-32 -165 165 44	role=button label=복용 actionable=True
-205 -165 165 44	role=button label=건너뛰기 actionable=True
+32 -165 165 44	role=button label=복용, Naproxen 250 mg actionable=True
+205 -165 165 44	role=button label=건너뛰기, Naproxen 250 mg actionable=True
 16 -89 370 270	id=medications.card.tru role=button label=Trulicity 1,5 mg. 당뇨. 오전 10:00. 30일 복약 순응도: 100퍼센트, 마지막 복용: 11월 23일 (월), 오전 9:05, 다음 복용: 복용 시간 actionable=True heading=True actions=['다른 용량으로 기록…']
 32 73 338 32	id=medications.card.compliance.tru role=button label=30일 복약 순응도: 100퍼센트 actionable=True
-32 121 165 44	role=button label=복용 actionable=True
-205 121 165 44	role=button label=건너뛰기 actionable=True
+32 121 165 44	role=button label=복용, Trulicity 1,5 mg actionable=True
+205 121 165 44	role=button label=건너뛰기, Trulicity 1,5 mg actionable=True
 16 197 370 174	id=medications.card.ibu role=button label=Ibuprofen 400 mg, 마지막 복용: 아직 기록 없음 actionable=True heading=True actions=['다른 용량으로 기록…']
 32 295 338 0	id=medications.card.compliance.ibu role=button actionable=True
-32 311 338 44	role=button label=복용 actionable=True
+32 311 338 44	role=button label=복용, Ibuprofen 400 mg actionable=True
 16 387 370 178	id=medications.card.vit role=button label=Vitamin D3 1000 IE. 비타민. 기록용, 기록용, 마지막 복용: — actionable=True heading=True
 16 589 354 19	role=staticText label=숨김 heading=True
 378 591 8 14	role=staticText label=숨긴 약 1개

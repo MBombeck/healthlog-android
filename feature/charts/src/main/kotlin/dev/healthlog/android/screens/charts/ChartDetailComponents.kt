@@ -104,6 +104,10 @@ object HeroStrip {
     /** The weekday as inside a sentence: "zondag", never "Zondag". */
     fun date(at: Instant): String = LocaleFormats.current.date(at, "EEEEMMMdjm", DeviceLocale.current, HLClock.zone())
 
+    /** A value of a whole day has no time to name. */
+    fun date(point: SeriesPoint): String =
+        if (point.dayKey == null) date(point.at) else LocaleFormats.current.date(point.at, "EEEEMMMd", DeviceLocale.current, HLClock.zone())
+
     /** From the accessibility sizes on the chip stands below the value. */
     fun stacksDeltaChip(size: DynamicTypeSize): Boolean = size.isAccessibilitySize
 
@@ -143,6 +147,7 @@ fun HeroStrip(store: ChartDetailStore, settingsUnits: UnitPreferences, modifier:
                         basis = change.basis,
                         kind = store.kind,
                         symbol = change.symbol,
+                        fractionDigits = MetricValueFormatter.deltaFractionDigits(store.kind, units),
                     )
                 }
             }
@@ -158,7 +163,7 @@ fun HeroStrip(store: ChartDetailStore, settingsUnits: UnitPreferences, modifier:
                     chip?.invoke()
                 }
             }
-            Text(HeroStrip.date(latest.at), HLTextRole.rowSubtitle)
+            Text(HeroStrip.date(latest), HLTextRole.rowSubtitle)
             // omitted: SleepSplitCaption: night and naps of a sleep day, with the sleep page
             if (store.kind == MetricKind.bloodPressure) {
                 BPDerivedReadout.derive(systolic = latest.value, diastolic = latest.secondary)?.let {
@@ -172,8 +177,9 @@ fun HeroStrip(store: ChartDetailStore, settingsUnits: UnitPreferences, modifier:
             store.avg30LastYear?.let { lastYear ->
                 YearOverYearRow(
                     baseline = store.convertSummaryValue(lastYear, units),
-                    delta = store.deltaVsLastYear?.let { store.convertSummaryValue(it, units) },
+                    delta = store.deltaVsLastYear?.let { store.convertSummaryDelta(it, units) },
                     unit = store.summaryDisplayUnit(units),
+                    fractionDigits = MetricValueFormatter.deltaFractionDigits(store.kind, units),
                 )
             }
         }
@@ -229,7 +235,10 @@ object ChartCard {
         if (context == null) return null
         val plotted = store.plotPoints(store.chartCardPoints, units)
         if (plotted.size < 2) return null
-        return ChartContextLayout.resolve(context, window = xDomain(store, plotted), rangeDays = store.range.rawValue, showCycle = ChartContextChoice.showCyclePhases)
+        // In the zone of the axis: the values of whole days stand on the days of this device, see `onDeviceDays`.
+        return ChartContextLayout.resolve(
+            context, window = xDomain(store, plotted), rangeDays = store.range.rawValue, showCycle = ChartContextChoice.showCyclePhases, timeZone = HLClock.zone(),
+        )
     }
 }
 
@@ -361,7 +370,7 @@ internal fun MetricChart(
     val ticks = chartTicks(domain, MetricChartScale.axisValues(domain, kind, useLog = false, isAccessibilitySize = typeSize.isAccessibilitySize), typeSize)
     val selected = selectedDate?.let { date -> HLChartScrubber.nearest(date, plotted) { it.at } }
     val shown = rememberGlide(store, dates, domain)
-    val descriptor = ChartsAccessibility.makeDescriptor(store.chartCardAccessibilitySeries(units), kind, unit)
+    val descriptor = ChartsAccessibility.makeDescriptor(store.chartCardAccessibilitySeries(units), kind, unit, MetricValueFormatter.deltaFractionDigits(kind, units))
     val loading = localizedString("Loading")
     val hint = localizedString("Double-tap to open the chart full screen")
     HLChart(

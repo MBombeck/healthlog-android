@@ -1,6 +1,5 @@
 package dev.healthlog.android.stores
 
-import dev.healthlog.android.models.Cadence
 import dev.healthlog.android.models.InjectionSite
 import dev.healthlog.android.models.IntakeSlotAttribution
 import dev.healthlog.android.models.Medication
@@ -57,7 +56,7 @@ suspend fun MedicationsStore.logIntakeFree(
     }
 }
 
-/** The open slots of a day. Null when the server could not be asked; then the dose is an extra one. */
+/** The open slots of a day. Null when the server could not be asked: that says nothing about the day. */
 suspend fun MedicationsStore.daySlots(medicationId: String, day: Instant): List<IntakeSlotAttribution.DaySlot>? {
     val calendar = Calendar(profileTimeZone)
     val start = calendar.startOfDay(day)
@@ -66,12 +65,19 @@ suspend fun MedicationsStore.daySlots(medicationId: String, day: Instant): List<
     return IntakeSlotAttribution.openDaySlots(ledger.rows)
 }
 
+/** The same for the form, which has to tell "none" from "not known". Nobody waits for it longer than two seconds. */
+suspend fun MedicationsStore.formDaySlots(`for`: Medication, day: Instant): IntakeSlotAttribution.DaySlots {
+    if (!IntakeSlotAttribution.hasPlan(`for`)) return IntakeSlotAttribution.DaySlots.Known(emptyList())
+    val slots = withTimeoutOrNull(2.seconds) { daySlots(medicationId = `for`.id, day = day) } ?: return IntakeSlotAttribution.DaySlots.Unknown
+    return IntakeSlotAttribution.DaySlots.Known(slots)
+}
+
 /**
  * Today's open slots for a tap on Taken without an open row. Null for one taken
  * as needed, and when the read fails or takes longer than two seconds.
  */
 suspend fun MedicationsStore.adHocDaySlots(`for`: Medication, now: Instant = HLClock.now()): List<IntakeSlotAttribution.DaySlot>? {
-    if (`for`.asNeeded || `for`.schedule.entries.none { it.cadence != Cadence.AsNeeded }) return null
+    if (!IntakeSlotAttribution.hasPlan(`for`)) return null
     return withTimeoutOrNull(2.seconds) { daySlots(medicationId = `for`.id, day = now) }
 }
 

@@ -35,6 +35,7 @@ internal fun actionBlocks() {
                     HLTileActionItem(localizedString("med.card.action.taken"), icon = "checkmark") {},
                     HLTileActionItem(localizedString("med.card.action.skipped"), icon = "forward.end") {},
                 ),
+                subject = null,
             )
         }
     }

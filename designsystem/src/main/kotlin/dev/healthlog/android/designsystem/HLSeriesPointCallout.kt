@@ -10,9 +10,14 @@ import dev.healthlog.android.models.unitLabel
 import java.time.Instant
 
 object HLSeriesPointCallout {
-    /** A mean of a day says so and names no time. */
-    fun title(point: SeriesPoint): String =
-        if (isMean(point)) "Ø ${HLDateFormat.weekday(point.at, abbreviated = true)}, ${HLDateFormat.dayMonth(point.at)}" else title(point.at)
+    /** A mean of a day says so. A value of a whole day names no time, also the sum of one. */
+    fun title(point: SeriesPoint): String = when {
+        isMean(point) -> "Ø ${day(point.at)}"
+        point.dayKey != null -> day(point.at)
+        else -> title(point.at)
+    }
+
+    private fun day(at: Instant): String = "${HLDateFormat.weekday(at, abbreviated = true)}, ${HLDateFormat.dayMonth(at)}"
 
     fun isMean(point: SeriesPoint): Boolean = listOf("agg-d", "agg-w", "day:").any { point.id.startsWith(it) }
 

@@ -48,12 +48,18 @@ internal object HLChartAxis {
     /** Ticks a chart asks for at the accessibility sizes. */
     const val accessibilityTickCount = 3
 
+    /**
+     * A tick is a round number, so it is written out: 36.25 and not 36.2. iOS
+     * 1.7 stops at one place and puts the same number at several lines.
+     */
+    val tickFractionDigits = 0..4
+
     // omitted: values, dates: HLChart draws both axes
 
     fun valueLabel(number: Double?, label: ((Double) -> String)?): String = when {
         number == null -> ""
         label != null -> label(number)
-        else -> HLValueFormat.number(number, fractionDigits = 0..1)
+        else -> HLValueFormat.number(number, fractionDigits = tickFractionDigits)
     }
 }
 
@@ -296,7 +302,7 @@ fun HLScatterChart(
             )
             Text(xAxisTitle, font = Font.hlCaption2, foregroundStyle = quiet)
             for (value in rows) Text(HLChartAxis.valueLabel(value, null), HLTextRole.chartAxis)
-            for (value in columns) Text(HLValueFormat.number(value, fractionDigits = 0..1), font = Font.hlCaption2, foregroundStyle = quiet)
+            for (value in columns) Text(HLChartAxis.valueLabel(value, null), font = Font.hlCaption2, foregroundStyle = quiet)
         },
         modifier = modifier.fillMaxWidth().height(height),
     ) { parts, constraints ->

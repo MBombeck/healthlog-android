@@ -5,6 +5,21 @@ import dev.healthlog.android.util.emDashPlaceholder
 import dev.healthlog.android.util.safeServerBPString
 import dev.healthlog.android.util.safeServerIntString
 
+/**
+ * How many places a page shows of a value whose unit names none. iOS 1.7 shows
+ * one of every kind here, though the tile shows the two of its descriptor: a
+ * waist to height of 0.54 read "0.5" beside a limit of 0.5. The descriptor
+ * lives in :designsystem; MetricPrecisionTests holds the two together.
+ */
+val MetricKind.detailFractionDigits: IntRange
+    get() = when (this) {
+        MetricKind.walkingSpeed, MetricKind.walkingStepLength, MetricKind.stairAscentSpeed, MetricKind.stairDescentSpeed,
+        MetricKind.waistToHeight, MetricKind.stateOfMindValence, MetricKind.fev1, MetricKind.fvc,
+        MetricKind.runningSpeed, MetricKind.runningStrideLength, MetricKind.rowingSpeed,
+        -> 0..2
+        else -> 0..1
+    }
+
 /** The one way a reading becomes text, so a tile, a list and a chart show the same number. */
 object MetricValueFormatter {
     enum class GlucoseSourceState {
@@ -23,8 +38,12 @@ object MetricValueFormatter {
         units: UnitPreferences,
         glucose: GlucoseSourceState = GlucoseSourceState.canonical,
     ): String = account(value, kind = kind, units = units, glucose = glucose) {
-        HLNumberFormat.decimalMaximumFractionDigits(it, maximumFractionDigits = 1)
+        HLNumberFormat.decimalMaximumFractionDigits(it, maximumFractionDigits = kind.detailFractionDigits.last)
     }
+
+    /** The places of a change of [kind]: those of its value, and one at most where the unit of the account decides. */
+    fun deltaFractionDigits(kind: MetricKind, units: UnitPreferences): IntRange =
+        if (units.transform(kind).fractionDigits == null) kind.detailFractionDigits else 0..1
 
     /** Converts, then rounds to the places of the unit. Without fixed places [identity] writes the converted number. */
     fun account(

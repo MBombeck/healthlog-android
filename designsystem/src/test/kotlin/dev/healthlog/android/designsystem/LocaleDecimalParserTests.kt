@@ -43,6 +43,32 @@ class LocaleDecimalParserTests {
     @Test
     fun aPointIsReadInGermanToo() = reads("72.4", Locale.GERMANY, 72.4)
 
+    /** A group of thousands never begins with a zero, so the sign behind one is the point. */
+    @Test
+    fun aSignBehindAZeroIsThePoint() {
+        val languages = listOf("de-DE", "en-DE", "es-ES", "it-IT", "nl-NL", "pt-BR", "en-US", "zh-Hans-CN", "de-CH", "fr-FR").map(Locale::forLanguageTag)
+        val typed = mapOf(
+            "0.125" to 0.125, "0,125" to 0.125, "0.014" to 0.014, "0,004" to 0.004, "-0.125" to -0.125, "-0,125" to -0.125,
+            ".125" to 0.125, ",125" to 0.125, "00.125" to 0.125, "0." to 0.0, "0,5" to 0.5,
+        )
+        for (formats in listOf(IcuFormats, before)) {
+            LocaleFormats.current = formats
+            for (locale in languages) {
+                for ((text, value) in typed) reads(text, locale, value)
+                for (text in listOf("0.125.000", "0,125,000", "0.125,5", ".", ",", "-.")) assertNull("$text in $locale", LocaleDecimalParser.parse(text, locale))
+            }
+        }
+    }
+
+    /** The other side of it: what is a group stays one. */
+    @Test
+    fun aGroupOfThousandsStaysOne() {
+        reads("1.000", Locale.GERMANY, 1000.0)
+        reads("1.234,5", Locale.GERMANY, 1234.5)
+        reads("1,000", Locale.US, 1000.0)
+        reads("10.000", Locale.GERMANY, 10000.0)
+    }
+
     /** Seen, and not taken for zero. */
     @Test
     fun noNumber() {

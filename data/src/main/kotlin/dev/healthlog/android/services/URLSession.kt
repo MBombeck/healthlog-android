@@ -30,6 +30,7 @@ import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withTimeoutOrNull
 import okhttp3.Call
 import okhttp3.Callback
+import okhttp3.EventListener
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import okhttp3.OkHttpClient
 import okhttp3.Request
@@ -73,7 +74,22 @@ class URLSession(
         .readTimeout(seconds(configuration.timeoutIntervalForRequest))
         .writeTimeout(seconds(configuration.timeoutIntervalForRequest))
         .callTimeout(seconds(configuration.timeoutIntervalForResource))
+        .eventListenerFactory { call -> call.request().tag(Departure::class.java) ?: EventListener.NONE }
         .build()
+
+    /** Notes whether anything of a request left the device. Only then can the server have it. */
+    private class Departure : EventListener() {
+        @Volatile
+        var happened = false
+            private set
+
+        override fun requestHeadersStart(call: Call) {
+            happened = true
+        }
+    }
+
+    private val Call.hasDeparted: Boolean
+        get() = request().tag(Departure::class.java)?.happened ?: true
 
     /** The whole answer. Throws [URLError] when none came. */
     suspend fun data(request: URLRequest): Pair<ByteArray, HTTPURLResponse> {
@@ -98,7 +114,8 @@ class URLSession(
         val response = suspendCancellableCoroutine<Response> { continuation ->
             continuation.invokeOnCancellation { call.cancel() }
             call.enqueue(object : Callback {
-                override fun onFailure(call: Call, e: IOException) = continuation.resumeWithException(urlError(e, request.url))
+                override fun onFailure(call: Call, e: IOException) =
+                    continuation.resumeWithException(urlError(e, request.url, departed = call.hasDeparted))
 
                 override fun onResponse(call: Call, response: Response) = continuation.resume(response) { _, unread, _ -> unread.close() }
             })
@@ -135,7 +152,7 @@ class URLSession(
     private suspend fun waitForConnectivity(request: URLRequest) {
         if (!configuration.waitsForConnectivity || isOnline == null) return
         withTimeoutOrNull(seconds(configuration.timeoutIntervalForResource).toMillis()) { isOnline.first { it } }
-            ?: throw URLError(URLError.Code.timedOut, "no network", request.url)
+            ?: throw URLError(URLError.Code.notConnectedToInternet, "no network", request.url)
     }
 
     /** What a redirect asks for: everything but 307 and 308 turns into a GET without a body. */
@@ -158,7 +175,7 @@ class URLSession(
     private fun call(request: URLRequest): Call {
         val address = request.url.absoluteString.toHttpUrlOrNull()
             ?: throw URLError(URLError.Code.other, "unsupported address", request.url)
-        val builder = Request.Builder().url(address)
+        val builder = Request.Builder().url(address).tag(Departure::class.java, Departure())
         for ((name, value) in request.allHTTPHeaderFields) builder.header(name, value)
         val body = request.httpBody ?: if (request.httpMethod in setOf("POST", "PUT", "PATCH")) ByteArray(0) else null
         builder.method(request.httpMethod, body?.toRequestBody())
@@ -170,9 +187,8 @@ class URLSession(
     private suspend fun Call.await(request: URLRequest): Pair<ByteArray, HTTPURLResponse> = suspendCancellableCoroutine { continuation ->
         continuation.invokeOnCancellation { cancel() }
         enqueue(object : Callback {
-            override fun onFailure(call: Call, e: IOException) {
-                continuation.resumeWithException(urlError(e, request.url))
-            }
+            override fun onFailure(call: Call, e: IOException) =
+                continuation.resumeWithException(urlError(e, request.url, departed = call.hasDeparted))
 
             override fun onResponse(call: Call, response: Response) {
                 val answer = try {
@@ -194,7 +210,13 @@ class URLSession(
 
         private fun seconds(value: Double): Duration = Duration.ofMillis((value * 1000).toLong())
 
-        internal fun urlError(error: IOException, url: URL, receiving: Boolean = false): URLError {
+        /**
+         * Not [departed]: the time ran out, or the connection broke, before
+         * anything was sent. iOS 1.7 calls that a timeout like an answer that
+         * was lost, and a write that waited for a day was given up as "may
+         * have arrived" without ever having been sent.
+         */
+        internal fun urlError(error: IOException, url: URL, receiving: Boolean = false, departed: Boolean = true): URLError {
             val code = when {
                 error is InterruptedIOException -> URLError.Code.timedOut
                 error is UnknownHostException -> URLError.Code.cannotFindHost
@@ -205,7 +227,8 @@ class URLSession(
                 error.message?.contains(cutOff) == true -> URLError.Code.networkConnectionLost
                 else -> URLError.Code.other
             }
-            return URLError(code, error.message ?: "${error.javaClass.simpleName} ${url.hostName.orEmpty()}", url)
+            val neverSent = !departed && (code == URLError.Code.timedOut || code == URLError.Code.networkConnectionLost)
+            return URLError(if (neverSent) URLError.Code.notConnectedToInternet else code, error.message ?: "${error.javaClass.simpleName} ${url.hostName.orEmpty()}", url)
         }
     }
 }

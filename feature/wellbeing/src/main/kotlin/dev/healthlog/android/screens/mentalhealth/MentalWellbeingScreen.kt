@@ -252,6 +252,7 @@ private fun MentalHealthInstrumentCard(facts: MentalHealthStartFacts, segment: S
                 HLTileActionItem(localizedString("mentalHealth.card.fill"), if (leavesApp) HLRowIndicator.externalSymbol else null, "mentalHealth.choose.$segment", onStart),
                 if (facts.hasHistory) HLTileActionItem(history, identifier = "mentalHealth.history.$segment", action = onOpenHistory) else null,
             ),
+            subject = localizedString(facts.titleKey),
         )
     }
 }

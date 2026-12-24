@@ -7,12 +7,15 @@ import dev.healthlog.android.repositories.ResolvedSlotsRoute
 import dev.healthlog.android.services.CredentialHostBinding
 import dev.healthlog.android.services.HLLog
 import dev.healthlog.android.services.KeychainKey
+import dev.healthlog.android.services.KeychainRead
 import dev.healthlog.android.util.AppEnvironment
 import dev.healthlog.android.util.HLError
 import dev.healthlog.android.util.KnownServerVersion
 import dev.healthlog.android.util.SharedAccountPrefs
 import dev.healthlog.android.util.URL
+import dev.healthlog.android.util.nilIfEmpty
 import dev.healthlog.android.util.tryOrNull
+import dev.healthlog.android.util.url
 import dev.healthlog.android.widgetshared.MedicationCapabilities
 
 /** Why the device forgets the account. */
@@ -109,7 +112,7 @@ suspend fun AppContainer.switchServer(to: URL) {
 
 /** The address step of the sign-in. Another server than before means that nothing of the old one may stay. */
 suspend fun AppContainer.adoptServerAddressFromSignIn(url: URL) {
-    val changesOrigin = CredentialHostBinding.origin(of = environment.baseURL) != CredentialHostBinding.origin(of = url)
+    val changesOrigin = !isServerOfSession(url)
     val holdsAccountState = environment.baseURL != null ||
         listOf(KeychainKey.authToken, KeychainKey.refreshToken, KeychainKey.userID).any { keychain.getString(it) != null }
     if (!changesOrigin || !holdsAccountState) {
@@ -122,6 +125,23 @@ suspend fun AppContainer.adoptServerAddressFromSignIn(url: URL) {
     if (CredentialHostBinding.origin(of = environment.baseURL) != CredentialHostBinding.origin(of = url)) {
         throw HLError.Unknown("server switch deferred")
     }
+}
+
+/**
+ * Whether [typed] is the server the stored session belongs to. The app can be
+ * without an address though the Keystore holds one, when it gave no answer at
+ * the start. iOS 1.7 then takes the same address for another server and throws
+ * the session and every unsent write away.
+ */
+private fun AppContainer.isServerOfSession(typed: URL): Boolean {
+    val origin = CredentialHostBinding.origin(of = typed)
+    environment.baseURL?.let { return CredentialHostBinding.origin(of = it) == origin }
+    val address = keychain.readData(KeychainKey.serverURL)
+    val binding = keychain.readData(KeychainKey.credentialHostFingerprint)
+    // Not "no address" but "no answer": nothing is decided on that.
+    if (address is KeychainRead.Unavailable || binding is KeychainRead.Unavailable) throw HLError.Unknown("stored server address not readable")
+    if (address is KeychainRead.Found) return CredentialHostBinding.origin(of = address.data.utf8().nilIfEmpty?.let { url(it) }) == origin
+    return binding is KeychainRead.Found && binding.data.utf8() == CredentialHostBinding.fingerprint(of = typed)
 }
 
 /** From `AppContainer+HealthKitLifecycle.swift`: everything learned about the last server is forgotten. */

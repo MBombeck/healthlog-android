@@ -144,6 +144,16 @@ class OutboxQueue(
     /** Rows whose first send runs right now. They wait for nothing. */
     internal val liveSendIDs = mutableSetOf<UUID>()
 
+    /** What the first sends of right now change, see [targetKeys]. The same one twice when two change it. */
+    internal val liveTargets = mutableListOf<String>()
+
+    /** Those of them something queued up behind. */
+    internal val waitingTurns = mutableSetOf<String>()
+
+    /** Set by the replay: something waits only for its turn, not for time. */
+    @Volatile
+    internal var onTurnWaiting: (() -> Unit)? = null
+
     /** Rows the replay sends right now. */
     internal val replaySendIDs = mutableSetOf<UUID>()
 

@@ -1,6 +1,7 @@
 package dev.healthlog.android
 
 import dev.healthlog.android.repositories.MedicationsRepository
+import dev.healthlog.android.repositories.OutboxKind
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.InMemoryUserDefaults
 import dev.healthlog.android.util.iso8601
@@ -94,7 +95,7 @@ abstract class ReplayTest {
     ) = runBlocking {
         val text = checkNotNull(javaClass.getResource("/$folder/$name.json")).readText()
         val recording = Json.parseToJsonElement(text).jsonObject
-        val exchanges = recording.getValue("exchanges").jsonArray.map { it.jsonObject }.let { if (bySlot) bySlot(it) else it }
+        val exchanges = recording.getValue("exchanges").jsonArray.map { archived(it.jsonObject) }.let { if (bySlot) bySlot(it) else it }
         moment = Instant.parse(recording.getValue("moment").jsonPrimitive.content)
         HLClock.hold(moment, zone)
         val left = exchanges.toMutableList()
@@ -116,7 +117,8 @@ abstract class ReplayTest {
         world.auth.revokeTask?.join()
         val wanted = exchanges.filter { exchange -> without.keys.none { exchange.getValue("path").jsonPrimitive.content.endsWith(it) } }
         val saidThere = said(recording.getValue("said").jsonArray.map { it.jsonPrimitive.content })
-        assertEquals(saidThere.joinToString("\n"), this@ReplayTest.said.joinToString("\n"))
+        val told = saidThere.joinToString("\n").replace(OutboxKind.deleteMedication.rawValue, OutboxKind.updateMedication.rawValue)
+        assertEquals(told, this@ReplayTest.said.joinToString("\n"))
         assertEquals(wanted.map(::expected).sorted().joinToString("\n"), server.requests.filterNot(::looks).map(::sent).sorted().joinToString("\n"))
         assertEquals("it looked", looksAt != null, server.requests.any(::looks))
     }
@@ -186,6 +188,21 @@ abstract class ReplayTest {
     protected fun capabilities() = InMemoryUserDefaults().also { MedicationCapabilities.record(setOf(MedicationCapability.bulkAlreadyTaken), it) }
 
     protected fun repository(w: World) = MedicationsRepository(w.api, w.outbox, capabilityDefaults = capabilities())
+
+    /** iOS archives with `DELETE`, this app with a change, see port/request-differences.tsv: the one recorded for it is turned into the other. */
+    private fun archived(exchange: JsonObject): JsonObject {
+        val id = medicationPath.matchEntire(exchange.getValue("path").jsonPrimitive.content)?.groupValues?.get(1)
+        if (id == null || exchange.getValue("method").jsonPrimitive.content != "DELETE") return exchange
+        val change = buildMap {
+            put("method", JsonPrimitive("PUT"))
+            put("body", JsonObject(mapOf("active" to JsonPrimitive(false))))
+            put("headers", JsonObject(exchange.getValue("headers").jsonObject + mapOf("Content-Type" to JsonPrimitive("application/json"), "Idempotency-Key" to JsonPrimitive("*"))))
+            if (exchange.getValue("status").jsonPrimitive.int == 200) {
+                put("response", Json.parseToJsonElement("""{"data":{"id":"$id","name":"Archived","dose":"1 mg","active":false,"schedules":[]},"error":null}"""))
+            }
+        }
+        return JsonObject(exchange + change)
+    }
 
     protected fun JsonObject.body(name: String): String = getValue("body").jsonObject.getValue(name).jsonPrimitive.content
 
@@ -273,6 +290,7 @@ abstract class ReplayTest {
 
     protected companion object {
         private val zone: ZoneId = ZoneId.of("Europe/Berlin")
+        private val medicationPath = Regex("/api/medications/([^/]+)")
         const val fixedKey = "00000000-0000-4000-8000-000000000001"
         private val boundary = Regex("(HLDocBoundary|HLLabReport)-[0-9A-F-]{36}")
 

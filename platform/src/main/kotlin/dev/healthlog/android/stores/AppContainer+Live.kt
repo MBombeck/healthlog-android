@@ -6,6 +6,7 @@ import dev.healthlog.android.cache.makeWithRecovery
 import dev.healthlog.android.repositories.OutboxPayloadCipher
 import dev.healthlog.android.repositories.OutboxStore
 import dev.healthlog.android.repositories.recoverOrDegradeStore
+import dev.healthlog.android.services.AccessibilityReadingTime
 import dev.healthlog.android.services.AndroidKeychainStore
 import dev.healthlog.android.services.AndroidNetworkPathMonitor
 import dev.healthlog.android.services.BiometricGate
@@ -52,6 +53,7 @@ fun makeAppContainer(context: Context, bundle: Bundle): AppContainer {
         deviceProfile = DeviceProfile.current(),
         whoopConnector = WhoopConnectService(browser),
         lockByDefault = BiometricGate.isAvailable(context),
+        readingTime = AccessibilityReadingTime(context),
     ).also {
         it.connectLocalReminders(DoseReminders.of(context))
         DocumentUploadWorker.attach(it.bodyData.documentUploads, context)

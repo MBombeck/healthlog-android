@@ -120,6 +120,8 @@ class AppContainer(
     whoopConnector: WhoopConnecting? = null,
     /** Whether the lock of the app is on until someone decides. Off on a phone without a lock of its own, which nobody could open again. */
     lockByDefault: Boolean = true,
+    /** See [UndoCoordinator]. */
+    readingTime: (seconds: Double) -> Double = { it },
 ) {
     /** Read by pages, so it is Compose state. */
     var environment: AppEnvironment by mutableStateOf(environment)
@@ -192,7 +194,7 @@ class AppContainer(
     internal val disclaimerAckRepo = DisclaimerAckRepository(api)
     internal val onboardingTourRepo = OnboardingTourRepository(api)
     internal val mfaEnrollmentRepo = MfaEnrollmentRepository(api)
-    val undoCoordinator = UndoCoordinator()
+    val undoCoordinator = UndoCoordinator(readingTime)
     val aiCapabilityGate = AICapabilityGate()
     val moduleGate = ModuleGate(moduleGateRepo, aiCapabilityGate = aiCapabilityGate)
 

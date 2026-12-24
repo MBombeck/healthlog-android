@@ -13,9 +13,12 @@ import dev.healthlog.android.models.MeasurementSource
 import dev.healthlog.android.models.MetricKind
 import dev.healthlog.android.models.availabilitySummaryKey
 import dev.healthlog.android.models.isCumulative
+import dev.healthlog.android.models.onDeviceDays
 import dev.healthlog.android.models.prefersSeriesForRecent
 import dev.healthlog.android.models.wire
 import dev.healthlog.android.services.APIRequest
+import dev.healthlog.android.util.HLClock
+import dev.healthlog.android.util.ProfileTimeZoneBox
 import dev.healthlog.android.util.tryOrNull
 import kotlinx.coroutines.CancellationException
 
@@ -70,7 +73,10 @@ internal suspend fun MeasurementsRepository.recentKindScoped(
 suspend fun MeasurementsRepository.recentAll(limit: Int = 400): List<Measurement> = recent(limit)
 
 /** [forceRevalidate] asks the server although a fresh answer is stored. */
-suspend fun MeasurementsRepository.series(kind: MetricKind, days: Int, forceRevalidate: Boolean = false): MeasurementSeries {
+suspend fun MeasurementsRepository.series(kind: MetricKind, days: Int, forceRevalidate: Boolean = false): MeasurementSeries =
+    storedSeries(kind, days, forceRevalidate).onDeviceDays(account = ProfileTimeZoneBox.shared.current, device = HLClock.zone())
+
+private suspend fun MeasurementsRepository.storedSeries(kind: MetricKind, days: Int, forceRevalidate: Boolean): MeasurementSeries {
     val cappedDays = MeasurementsRepository.clampDays(days)
     val swr = swr
     // A window no write would clear is not stored.

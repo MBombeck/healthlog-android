@@ -5,16 +5,16 @@
 16 142 408 15	role=staticText label=Active medications heading=True
 16 165 408 220	id=medications.card.lis role=button label=Lisinopril 10 mg. 8:00 AM. 30-day compliance: 100 percent, Last intake: today, 8:05 AM, Next intake: tomorrow, 8:00 AM actionable=True heading=True actions=['Record with a different dose…']
 32 281 376 28	id=medications.card.compliance.lis role=button label=30-day compliance: 100 percent actionable=True
-32 325 184 44	role=button label=Take actionable=True
-224 325 184 44	role=button label=Skip actionable=True
+32 325 184 44	role=button label=Take, Lisinopril 10 mg actionable=True
+224 325 184 44	role=button label=Skip, Lisinopril 10 mg actionable=True
 16 401 408 220	id=medications.card.nap role=button label=Naproxen 250 mg. 8:00 AM, 8:00 PM. 30-day compliance: 97 percent, Last intake: today, 8:05 AM, Next intake: today, 8:00 PM actionable=True heading=True actions=['Record with a different dose…']
 32 517 376 28	id=medications.card.compliance.nap role=button label=30-day compliance: 97 percent actionable=True
-32 561 184 44	role=button label=Take actionable=True
-224 561 184 44	role=button label=Skip actionable=True
+32 561 184 44	role=button label=Take, Naproxen 250 mg actionable=True
+224 561 184 44	role=button label=Skip, Naproxen 250 mg actionable=True
 16 637 408 220	id=medications.card.tru role=button label=Trulicity 1.5 mg. 9:00 AM. 30-day compliance: 100 percent, Last intake: Mon, Nov 23, 9:05 AM, Next intake: tomorrow, 9:00 AM actionable=True heading=True actions=['Record with a different dose…']
 32 753 376 28	id=medications.card.compliance.tru role=button label=30-day compliance: 100 percent actionable=True
-32 797 184 44	role=button label=Take actionable=True
-224 797 184 44	role=button label=Skip actionable=True
+32 797 184 44	role=button label=Take, Trulicity 1.5 mg actionable=True
+224 797 184 44	role=button label=Skip, Trulicity 1.5 mg actionable=True
 25 877 84 53	id=house role=button label=Home actionable=True
 102 877 84 53	id=pills role=button label=Meds actionable=True selected=True
 178 877 84 53	id=plus.circle role=button label=Add measurement actionable=True

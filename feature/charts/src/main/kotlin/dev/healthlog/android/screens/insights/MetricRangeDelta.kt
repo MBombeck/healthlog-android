@@ -34,7 +34,12 @@ import kotlin.math.abs
  * change comes first; only for an old server the drawn points are compared,
  * without a verdict. With nothing to compare there is no line.
  */
-data class MetricRangeDelta(val source: Source, val range: ChartDetailRange) {
+data class MetricRangeDelta(
+    val source: Source,
+    val range: ChartDetailRange,
+    /** As exact as the metric, see `detailFractionDigits`. */
+    val fractionDigits: IntRange = 0..1,
+) {
     sealed interface Source {
         /** From the first to the last day, in the account's unit. */
         data class Server(val delta: Double, val unit: String, val sentiment: TrendSentiment) : Source
@@ -84,17 +89,23 @@ data class MetricRangeDelta(val source: Source, val range: ChartDetailRange) {
             return spoken.spokenClause?.let { "$base, $it" } ?: base
         }
 
-        fun resolve(source: Source): Result? = when (source) {
-            is Source.Server -> resolveServer(source.delta, source.unit, source.sentiment)
+        fun resolve(source: Source, fractionDigits: IntRange = 0..1): Result? = when (source) {
+            is Source.Server -> resolveServer(source.delta, source.unit, source.sentiment, fractionDigits)
             is Source.OwnComparison -> resolve(source.points)
-            is Source.PriorWindow -> resolvePriorWindow(source.delta, source.unit, source.trend)
+            is Source.PriorWindow -> resolvePriorWindow(source.delta, source.unit, source.trend, fractionDigits)
         }
 
-        private fun resolvePriorWindow(delta: Double, unit: String, trend: TrendIndicator): Result? {
+        /** What the text shows, so a change that reads as zero is one. */
+        private fun rounded(delta: Double, fractionDigits: IntRange): Double {
+            val scale = if (fractionDigits.last == 2) 100 else 10
+            return (delta * scale).rounded() / scale
+        }
+
+        private fun resolvePriorWindow(delta: Double, unit: String, trend: TrendIndicator, fractionDigits: IntRange): Result? {
             if (!delta.isFinite() || trend == TrendIndicator.unknown) return null
-            val rounded = (delta * 10).rounded() / 10
+            val rounded = rounded(delta, fractionDigits)
             // The server calls a small change flat.
-            val number = signed(rounded, flat = trend == TrendIndicator.flat || rounded == 0.0)
+            val number = signed(rounded, flat = trend == TrendIndicator.flat || rounded == 0.0, fractionDigits)
             return Result(
                 deltaText = if (unit.isEmpty()) number else "$number $unit",
                 symbol = RangeChange(delta, sentiment = null, basis = RangeChange.Basis.priorWindow, trend = trend).symbol,
@@ -104,10 +115,10 @@ data class MetricRangeDelta(val source: Source, val range: ChartDetailRange) {
             )
         }
 
-        private fun resolveServer(delta: Double, unit: String, sentiment: TrendSentiment): Result? {
+        private fun resolveServer(delta: Double, unit: String, sentiment: TrendSentiment, fractionDigits: IntRange): Result? {
             if (!delta.isFinite()) return null
-            val rounded = (delta * 10).rounded() / 10
-            val number = signed(rounded, flat = rounded == 0.0)
+            val rounded = rounded(delta, fractionDigits)
+            val number = signed(rounded, flat = rounded == 0.0, fractionDigits)
             return Result(
                 deltaText = if (unit.isEmpty()) number else "$number $unit",
                 symbol = if (rounded == 0.0) "minus" else if (rounded > 0) "arrow.up" else "arrow.down",
@@ -120,8 +131,8 @@ data class MetricRangeDelta(val source: Source, val range: ChartDetailRange) {
             )
         }
 
-        private fun signed(rounded: Double, flat: Boolean): String {
-            val magnitude = HLValueFormat.number(abs(rounded), fractionDigits = 0..1)
+        private fun signed(rounded: Double, flat: Boolean, fractionDigits: IntRange): String {
+            val magnitude = HLValueFormat.number(abs(rounded), fractionDigits = fractionDigits)
             return (if (flat) "±" else if (rounded > 0) "+" else "−") + magnitude
         }
 
@@ -155,7 +166,7 @@ data class MetricRangeDelta(val source: Source, val range: ChartDetailRange) {
 /** The body of the view: one line, from the accessibility sizes on two that wrap. */
 @Composable
 fun MetricRangeDelta(delta: MetricRangeDelta, modifier: Modifier = Modifier) {
-    val result = MetricRangeDelta.resolve(delta.source) ?: return
+    val result = MetricRangeDelta.resolve(delta.source, delta.fractionDigits) ?: return
     val wraps = LocalDynamicTypeSize.current.isAccessibilitySize
     val suffix = MetricRangeDelta.suffix(result, delta.range)
     val spoken = MetricRangeDelta.accessibilityText(result, priorLabel = suffix)

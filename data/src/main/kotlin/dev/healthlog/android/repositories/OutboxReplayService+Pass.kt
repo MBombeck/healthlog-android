@@ -53,8 +53,8 @@ private suspend fun OutboxReplayService.runPass(generation: Long) {
     val degraded = serverHealthDegraded?.invoke() ?: false
     val now = clock()
     idRemap.clear()
-    // Records whose earlier write failed in this pass. The later ones wait, or
-    // an edit would arrive before what it edits.
+    // Records whose earlier write failed or rests in this pass. The later ones
+    // wait, or an edit would arrive before what it edits, or before an older one.
     val blockedEntities = mutableSetOf<String>()
     for (op in snapshot) {
         // The watchdog started another pass: this one sends nothing more.
@@ -70,8 +70,15 @@ private suspend fun OutboxReplayService.runPass(generation: Long) {
             HLLog.outbox.warning("Op ${op.kind.rawValue} owner-mismatch, retained for its owner, not transmitted")
             continue
         }
-        if (holdsThisPass(op, now)) continue
-        if (op.clientEntityId != null && op.clientEntityId in blockedEntities) continue
+        val keepsItsTurn = keepsItsTurn(op, now)
+        if (holdsThisPass(op, now)) {
+            if (keepsItsTurn) blockedEntities += op.orderKeys
+            continue
+        }
+        if (op.orderKeys.any { it in blockedEntities }) {
+            blockedEntities += op.orderKeys
+            continue
+        }
         try {
             runPhase = "dispatch ${op.kind.rawValue}"
             val createdServerId = pausingOnRateLimit(op, passStartedAt = now) { dispatchBoundToOwner(op) }
@@ -84,7 +91,7 @@ private suspend fun OutboxReplayService.runPass(generation: Long) {
                 OutboxReplayService.isInterruption(error) -> return onInterrupted(op)
                 !isCurrentRun(generation) -> return onSuperseded(op)
                 error is HLError && error.shouldPersistToOutbox -> {
-                    op.clientEntityId?.let { blockedEntities += it }
+                    blockedEntities += op.orderKeys
                     onRetriableFailure(op, error, degraded, now)
                 }
                 error is OutboxReplayService.UndecodablePayload -> onUndecodablePayload(op, error, now)

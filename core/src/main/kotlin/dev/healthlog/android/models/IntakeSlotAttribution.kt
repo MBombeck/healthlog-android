@@ -28,6 +28,14 @@ sealed interface IntakeSlotAttribution {
     /** A skip without a dose to skip. */
     data object NoSlot : IntakeSlotAttribution
 
+    /**
+     * The doses of that day are not known, so nothing is said about them: the
+     * server finds the slot itself, as it does for every intake without one.
+     * iOS 1.7 takes "not known" for "no dose" and sends an extra dose, and the
+     * planned one stays open.
+     */
+    data object Unresolved : IntakeSlotAttribution
+
     /** A dose time on the day of the chosen time. */
     data class Slot(
         val time: TimeOfDay,
@@ -47,6 +55,13 @@ sealed interface IntakeSlotAttribution {
      */
     data class DaySlot(val instant: Instant, val time: TimeOfDay)
 
+    /** What is known of the open doses of a day. An empty list is an answer, the other two are none. */
+    sealed interface DaySlots {
+        data object Loading : DaySlots
+        data object Unknown : DaySlots
+        data class Known(val slots: List<DaySlot>) : DaySlots
+    }
+
     // MARK: Reading it
 
     /** The slot a dose counts for, on time or late. */
@@ -54,7 +69,7 @@ sealed interface IntakeSlotAttribution {
         get() = when (this) {
             is Counted -> slot
             is Late -> slot
-            is Extra, is Skip, is NoSlot -> null
+            is Extra, is Skip, is NoSlot, is Unresolved -> null
         }
 
     /** The slot the switch "count it for the 08:00 dose" names, if it shows. */
@@ -62,14 +77,14 @@ sealed interface IntakeSlotAttribution {
         get() = when (this) {
             is Late -> slot
             is Extra -> near
-            is Counted, is Skip, is NoSlot -> null
+            is Counted, is Skip, is NoSlot, is Unresolved -> null
         }
 
     val scheduledFor: Instant?
         get() = when (this) {
             is Counted -> slot.instant
             is Skip -> slot.instant
-            is Late, is Extra, is NoSlot -> null
+            is Late, is Extra, is NoSlot, is Unresolved -> null
         }
 
     val forceSlotInstant: Instant?
@@ -91,6 +106,9 @@ sealed interface IntakeSlotAttribution {
         fun slotTimes(of: Medication): List<TimeOfDay> = if (of.asNeeded) emptyList() else slotTimes(of.schedule.entries)
 
         fun offersSkip(medication: Medication): Boolean = slotTimes(medication).isNotEmpty()
+
+        /** Without one every dose is an extra one, and nobody has to be asked. */
+        fun hasPlan(medication: Medication): Boolean = !medication.asNeeded && medication.schedule.entries.any { it.cadence != Cadence.AsNeeded }
 
         // MARK: The rule
 
@@ -153,8 +171,10 @@ sealed interface IntakeSlotAttribution {
             .map { Slot(time = it.time, instant = it.instant, gapMinutes = abs(it.instant.timeIntervalSince(takenAt)) / 60) }
             .minByOrNull { it.gapMinutes }
 
-        fun resolve(takenAt: Instant, daySlots: List<DaySlot>, skipped: Boolean, countNear: Boolean): IntakeSlotAttribution =
-            resolve(nearestSlot(takenAt, daySlots), skipped = skipped, countNear = countNear)
+        fun resolve(takenAt: Instant, daySlots: DaySlots, skipped: Boolean, countNear: Boolean): IntakeSlotAttribution = when (daySlots) {
+            is DaySlots.Known -> resolve(nearestSlot(takenAt, daySlots.slots), skipped = skipped, countNear = countNear)
+            is DaySlots.Loading, is DaySlots.Unknown -> Unresolved
+        }
 
         /** Both ways to the nearest slot end in the same rule. */
         private fun resolve(nearest: Slot?, skipped: Boolean, countNear: Boolean): IntakeSlotAttribution {

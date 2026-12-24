@@ -11,9 +11,11 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasAnyAncestor
+import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isEnabled
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.longClick
 import androidx.compose.ui.test.onAllNodesWithTag
@@ -29,6 +31,9 @@ import dev.healthlog.android.designsystem.HLEnvironment
 import dev.healthlog.android.designsystem.IcuFormats
 import dev.healthlog.android.designsystem.ResourceCatalogue
 import dev.healthlog.android.models.IntakeStatus
+import dev.healthlog.android.models.Medication
+import dev.healthlog.android.models.MedicationSchedule
+import dev.healthlog.android.models.TimeOfDay
 import dev.healthlog.android.stores.MedicationDetailRoute
 import dev.healthlog.android.stores.openMedicationsList
 import dev.healthlog.android.testing.capture.ScreenCapture
@@ -38,10 +43,12 @@ import dev.healthlog.android.util.Localized
 import dev.healthlog.android.util.localized
 import java.time.Instant
 import java.util.Locale
+import java.util.concurrent.CountDownLatch
 import java.util.TimeZone
 import java.util.concurrent.CountDownLatch
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
@@ -99,7 +106,7 @@ class MedicationsFlowTest {
 
     private fun writes() = world.asked.filter { it.method != "GET" }
     private fun onCard(id: String, label: String) =
-        compose.onNode(hasContentDescription(label).and(hasAnyAncestor(hasTestTag("medications.card.$id"))))
+        compose.onNode(hasContentDescription(label, substring = true).and(hasClickAction()).and(hasAnyAncestor(hasTestTag("medications.card.$id"))))
 
     @Test
     fun `taken books the overdue dose, not the one of the evening, and undo gives it back`() {
@@ -118,7 +125,7 @@ class MedicationsFlowTest {
     @Test
     fun `one taken as needed has no skip and is booked for now`() {
         open()
-        compose.onAllNodes(hasContentDescription(localized("med.dose.action.skip")).and(hasAnyAncestor(hasTestTag("medications.card.ibu")))).fetchSemanticsNodes().let { assertEquals(0, it.size) }
+        compose.onAllNodes(hasContentDescription(localized("med.dose.action.skip"), substring = true).and(hasClickAction()).and(hasAnyAncestor(hasTestTag("medications.card.ibu")))).fetchSemanticsNodes().let { assertEquals(0, it.size) }
         onCard("ibu", localized("med.dose.action.take")).performScrollTo().performClick()
         compose.waitFor { writes().isNotEmpty() }
         assertEquals("/api/medications/intake/bulk", writes().single().path)
@@ -139,6 +146,65 @@ class MedicationsFlowTest {
         compose.onAllNodesWithText(localized("med.card.action.deviating_dose")).onFirst().performClick()
         compose.waitForTag("med.intake_form.outcome")
         assertTrue(writes().isEmpty())
+    }
+
+    /** The form over the card of Naproxen, whose 08:00 dose is open at 10:41. */
+    private fun openForm() {
+        open()
+        onCard("nap", localized("med.dose.action.take")).performScrollTo().performTouchInput { longClick() }
+        compose.onAllNodesWithText(localized("med.card.action.deviating_dose")).onFirst().performClick()
+        compose.waitForTag("med.intake_form.save")
+    }
+
+    @Test
+    fun `without the doses of the day the form leaves the slot to the server`() {
+        world.historyIsDown = true
+        openForm()
+        compose.waitFor { world.asked.any { it.path.startsWith("/api/medications/nap/dose-history") } }
+        compose.waitFor { compose.onAllNodes(hasTestTag("med.intake_form.save").and(isEnabled())).fetchSemanticsNodes().isNotEmpty() }
+        assertEquals("no word about an extra dose", 0, compose.onAllNodesWithText(localized("med.intake_form.extra_dose")).fetchSemanticsNodes().size)
+        compose.onNodeWithTag("med.intake_form.save").performClick()
+        compose.waitFor { writes().isNotEmpty() }
+        val write = writes().single()
+        assertEquals("/api/medications/nap/intake", write.path)
+        for (field in listOf("extraDose", "scheduledFor", "forceSlotInstant")) assertFalse("$field in ${write.body}", field in write.body)
+        assertTrue(write.body, "\"skipped\":false" in write.body)
+    }
+
+    @Test
+    fun `nothing is saved before the doses of the day are there`() {
+        val gate = CountDownLatch(1)
+        world.historyGate = gate
+        openForm()
+        compose.onNodeWithTag("med.intake_form.save").assertIsNotEnabled()
+        gate.countDown()
+        compose.waitForTag("med.intake_form.outcome")
+        compose.onNodeWithTag("med.intake_form.save").assertIsEnabled()
+    }
+
+    /** No answer came since 18:12. The card shows it, and whoever hears the card has to know it too. */
+    @Test
+    fun `an old state is heard as old`() {
+        val medication = Medication(id = "ram", name = "Ramipril", dose = "5 mg", schedule = MedicationSchedule(emptyList<TimeOfDay>()), active = true)
+        compose.setContent {
+            HLEnvironment {
+                MedicationCard(
+                    medication, ActiveMedicationDisplayState.aktiv, scheduleSummary = "Daily", compliance = null, lastTakenAt = null, onOpen = {}, onHistory = {},
+                    onComplianceTap = {}, onMarkTaken = {}, onMarkSkipped = {}, onArchive = {}, doseStateAsOfLabel = "As of 18:12",
+                )
+            }
+        }
+        compose.onNode(hasTestTag("medications.card.ram").and(hasContentDescription("As of 18:12", substring = true))).assertExists()
+    }
+
+    /** Six cards with "Take" on each are six different buttons for somebody who hears them. */
+    @Test
+    fun `a button says which medication it is for`() {
+        open()
+        val take = localized("med.dose.action.take")
+        for ((id, name) in listOf("nap" to "Naproxen 250 mg", "tru" to "Trulicity 1,5 mg")) {
+            compose.onNode(hasContentDescription("$take, $name").and(hasAnyAncestor(hasTestTag("medications.card.$id")))).assertExists()
+        }
     }
 
     @Test

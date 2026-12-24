@@ -49,6 +49,7 @@ internal fun OutboxReplayService.onSuperseded(op: OutboxQueue.Operation) =
 /** A failure leaves the marked row, and the next pass ends here again instead of on the wire. */
 internal suspend fun OutboxReplayService.completeDelivery(op: OutboxQueue.Operation) {
     settleOwnDose(op, landed = true)
+    outbox.dropSuperseded(by = op)
     if (tryOrNull { outbox.remove(op.id) } != null) {
         deliveredIDs.remove(op.id)
     } else {

@@ -274,10 +274,12 @@ def write_open(folder, home=reference.HERE):
 
 def sheet(folder, bundle, out, named=None):
     """Both pictures of every pair and what the trees say, the worst first. Stays on this machine."""
-    theirs, named = collections.defaultdict(dict), named or {}
+    theirs, named, heard = collections.defaultdict(dict), named or {}, {}
     for path in bundle.rglob("*.png"):
         place = str(path.parent.relative_to(bundle))
-        if variant := named.get(place) or reference.variant_of(place) or reference.variant_of(path.stem):
+        if place not in heard:
+            heard[place] = f"{reference.language_heard(reference.exchanges(path.parent))} {place}"
+        if variant := named.get(place) or reference.variant_of(place) or reference.variant_of(path.stem) or reference.variant_of(heard[place]):
             theirs[path.stem][variant] = path
     names = {pair.android: pair.ios for pair in read_pairs()}
     compared = {(capture, variant): found for capture, variant, found, _ in compare_all(folder)}

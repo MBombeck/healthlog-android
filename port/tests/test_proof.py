@@ -291,6 +291,19 @@ class TreeDiff(Folder):
         self.android = treediff.captures(self.root)["list"]["germanLight"]
         self.assertEqual(self.found(), [("request", "GET /api/labs"), ("request", "GET /api/me?a=1&b=2")])
 
+    def test_the_pictures_lie_side_by_side(self):
+        self.captures()
+        self.write("app/build/outputs/captures/list/germanLight.png", "ours")
+        self.write("run/iphone/list.png", "theirs")
+        out = self.root / "pairs.html"
+        self.assertEqual(treediff.sheet(self.root, self.root / "run", out), 0)
+        # The folder does not say its language, the requests beside the picture do.
+        self.write("run/iphone/list.tree.json", {"type": "application"})
+        self.write("run/iphone/list.http.jsonl", json.dumps({"at": "2026-12-24T08:00:00Z", "requestHeaders": {"Accept-Language": "de"}}) + "\n")
+        self.assertEqual(treediff.sheet(self.root, self.root / "run", out), 1)
+        self.assertIn('<img src="run/iphone/list.png"><img src="app/build/outputs/captures/list/germanLight.png">', out.read_text())
+        self.assertEqual(treediff.sheet(self.root, self.root / "run", out, {"iphone": "koreanLight"}), 0)
+
     def test_a_part_of_a_longer_page(self):
         names = [e.id for e in treediff.part(self.ios.elements, "card.lis", "add")]
         self.assertEqual(names, ["card.lis", "card.nap"])

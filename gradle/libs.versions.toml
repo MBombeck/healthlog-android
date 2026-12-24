@@ -49,6 +49,7 @@ room-runtime = { module = "androidx.room:room-runtime", version.ref = "room" }
 room-ktx = { module = "androidx.room:room-ktx", version.ref = "room" }
 room-compiler = { module = "androidx.room:room-compiler", version.ref = "room" }
 work-runtime = { module = "androidx.work:work-runtime-ktx", version.ref = "work" }
+work-testing = { module = "androidx.work:work-testing", version.ref = "work" }
 health-connect = { module = "androidx.health.connect:connect-client", version.ref = "healthConnect" }
 glance-appwidget = { module = "androidx.glance:glance-appwidget", version.ref = "glance" }
 browser = { module = "androidx.browser:browser", version.ref = "browser" }

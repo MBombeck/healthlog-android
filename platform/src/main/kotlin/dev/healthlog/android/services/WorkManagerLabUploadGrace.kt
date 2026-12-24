@@ -50,13 +50,15 @@ class LabUploadGraceWorker(context: Context, parameters: WorkerParameters) : Cor
         return Result.success()
     }
 
-    private fun isInFront(): Boolean {
-        val state = RunningAppProcessInfo()
-        ActivityManager.getMyMemoryState(state)
-        return state.importance == RunningAppProcessInfo.IMPORTANCE_FOREGROUND
-    }
-
     internal companion object {
         val holds = ConcurrentHashMap<UUID, Hold>()
+
+        /** A test says it itself. */
+        @Volatile
+        var isInFront: () -> Boolean = {
+            val state = RunningAppProcessInfo()
+            ActivityManager.getMyMemoryState(state)
+            state.importance == RunningAppProcessInfo.IMPORTANCE_FOREGROUND
+        }
     }
 }

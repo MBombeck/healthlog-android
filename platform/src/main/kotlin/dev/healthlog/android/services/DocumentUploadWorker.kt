@@ -19,10 +19,16 @@ import java.util.concurrent.TimeUnit
  * that was started for this.
  */
 class DocumentUploadWorker(context: Context, parameters: WorkerParameters) : CoroutineWorker(context, parameters) {
-    override suspend fun doWork(): Result = if (uploads?.finish() == false) Result.retry() else Result.success()
+    override suspend fun doWork(): Result {
+        if (uploads?.finish() != false) return Result.success()
+        if (later in tags) return Result.retry()
+        retryLater(applicationContext)
+        return Result.success()
+    }
 
     companion object {
-        private const val name = "document-uploads"
+        internal const val name = "document-uploads"
+        internal const val later = "document-uploads-later"
 
         @Volatile
         private var uploads: DocumentUploads? = null
@@ -32,13 +38,26 @@ class DocumentUploadWorker(context: Context, parameters: WorkerParameters) : Cor
             uploads.schedule = { schedule(context.applicationContext) }
         }
 
+        /**
+         * Without a condition. A network without the internet, such as the one
+         * at home with the server in it, never counts as connected for the
+         * system, and the job that keeps the app going would not begin.
+         */
         private fun schedule(context: Context) {
+            // A new upload takes the place of the last job. The new one sees to both.
+            WorkManager.getInstance(context)
+                .enqueueUniqueWork(name, ExistingWorkPolicy.REPLACE, OneTimeWorkRequestBuilder<DocumentUploadWorker>().build())
+        }
+
+        /** With the next network, and with growing pauses. The app sends what is left as well whenever it reaches the server. */
+        private fun retryLater(context: Context) {
             val request = OneTimeWorkRequestBuilder<DocumentUploadWorker>()
+                .addTag(later)
                 .setConstraints(Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build())
                 .setBackoffCriteria(BackoffPolicy.EXPONENTIAL, 1, TimeUnit.MINUTES)
+                .setInitialDelay(1, TimeUnit.MINUTES)
                 .build()
-            // A new upload also ends the wait of one that is to be tried again later. The new job sees to both.
-            WorkManager.getInstance(context).enqueueUniqueWork(name, ExistingWorkPolicy.REPLACE, request)
+            WorkManager.getInstance(context).enqueueUniqueWork(later, ExistingWorkPolicy.REPLACE, request)
         }
     }
 }

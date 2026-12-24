@@ -11,6 +11,7 @@ android {
 // Connect, widgets. Implements interfaces that :core and :data declare.
 dependencies {
     api(project(":data"))
+    implementation(project(":core-sync"))
     implementation(libs.coroutines.android)
     implementation(libs.browser)
     implementation(libs.work.runtime)

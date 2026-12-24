@@ -115,7 +115,7 @@ sealed interface LifeFactWireValue {
         }
     }
 
-    internal object Serializer : KSerializer<LifeFactWireValue> {
+    object Serializer : KSerializer<LifeFactWireValue> {
         override val descriptor = buildClassSerialDescriptor("LifeFactWireValue")
         override fun deserialize(decoder: Decoder): LifeFactWireValue = error("only sent")
 

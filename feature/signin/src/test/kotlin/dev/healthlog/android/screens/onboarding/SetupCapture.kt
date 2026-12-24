@@ -124,7 +124,11 @@ class SetupCapture(variant: CaptureVariant) : ScreenCapture(variant) {
         capture("onboarding-health-connect-laeuft", before = {
             waitForTheOrder(of = container)
             onNodeWithTag("onboarding.healthKit.connect").performClick()
-            waitUntil(10_000) { permissions.asked.isNotEmpty() }
+            waitUntil(10_000) {
+                // The tap is answered by the main thread, which only a look at the page lets run.
+                waitForIdle()
+                permissions.asked.isNotEmpty()
+            }
         }) { Step { HealthKitPermissionStep(container, permissions, onNext = {}, onSkip = {}) } }
         assertEquals(listOf("health allTime"), permissions.asked)
     }

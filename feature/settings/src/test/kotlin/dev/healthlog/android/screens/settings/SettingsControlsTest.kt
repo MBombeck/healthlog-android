@@ -80,7 +80,11 @@ class SettingsControlsTest(private val variant: CaptureVariant) : ScreenCapture(
                     // What stands in the bar has nothing to scroll.
                     runCatching { one.performScrollTo() }
                     settle()
-                    fun trace() = listOf(look(), world.asked.size, world.opened.size, world.container.appRouter.morePath.size, application.peekNextStartedActivity() != null)
+                    // The shell answers the last one with the sheet that asks for the consent.
+                    fun trace() = listOf(
+                        look(), world.asked.size, world.opened.size, world.container.appRouter.morePath.size, application.peekNextStartedActivity() != null,
+                        world.container.aiConsentStore.explicitPromptToken,
+                    )
                     val before = trace()
                     one.performSemanticsAction(SemanticsActions.OnClick)
                     settle()

@@ -210,7 +210,7 @@ fun LogDaySheet(
             if (dayLoad.state == DayLogPrefill.State.failed) DayLogLoadFailedSection { Task { prefill() } }
             saveError?.let { Section { HLFormErrorText(it) } }
         }
-        HlDiscardQuestion(askedDate, onDismiss = { askedDate = null }, onDiscard = ::show)
+        HlDiscardQuestion(askedDate, onDismiss = { askedDate = null }, onDiscard = { show(it) })
     }
 }
 

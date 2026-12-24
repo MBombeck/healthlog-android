@@ -122,8 +122,8 @@ internal suspend fun OutboxQueue.queueUp(op: OutboxQueue.Operation, targets: Set
     if (!persisted) throw HLError.NotPersisted("a write that waits its turn could not be stored")
     val local = op.clientEntityId
     // The creation has landed since, and the page still shows the id from before.
-    val landed = local?.let { landedEntityIDs[it] }
-    if (landed != null) tryOrNull { applyEntityRemap(from = local, to = landed) }
+    val landed = landedEntityIDs[local.orEmpty()]
+    if (local != null && landed != null) tryOrNull { applyEntityRemap(from = local, to = landed) }
     HLLog.outbox.info("Op ${op.kind.rawValue} queued behind an older change of the same record")
     waitingTurns += targets
     broadcast()

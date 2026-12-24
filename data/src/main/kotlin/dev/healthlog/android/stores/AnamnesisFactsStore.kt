@@ -49,14 +49,16 @@ class AnamnesisFactsStore(private val repo: AnamnesisRepository) {
         try {
             payload = repo.facts()
             loadFailed = false
+            didLoad = true
         } catch (cancellation: CancellationException) {
+            // The page was left. iOS notes a failure here; either way "never answered" may not stand there on the way back.
             throw cancellation
         } catch (error: Exception) {
             loadFailed = true
             loadError = AnamnesisFactFailure.from(error).userFacingDescription
+            didLoad = true
         } finally {
             isLoading = false
-            didLoad = true
         }
     }
 

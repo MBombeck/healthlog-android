@@ -31,7 +31,7 @@ class EnvironmentStore(private val repository: EnvironmentRepository) : LogoutCl
     var isDisabled by mutableStateOf(false)
         private set
 
-    /** One read has ended, either way. */
+    /** One read has ended, either way. One that was broken off because the page was left has not. */
     var hasLoaded by mutableStateOf(false)
         private set
     var lastError: String? by mutableStateOf(null)
@@ -56,6 +56,7 @@ class EnvironmentStore(private val repository: EnvironmentRepository) : LogoutCl
             attribution = overview.attributions.ifEmpty { listOf(overview.attribution) }.joinToString("\n")
             isDisabled = false
             lastError = null
+            hasLoaded = true
         } catch (cancellation: CancellationException) {
             throw cancellation
         } catch (error: Exception) {
@@ -65,10 +66,10 @@ class EnvironmentStore(private val repository: EnvironmentRepository) : LogoutCl
             } else {
                 lastError = HLError.userFacingText(error)
             }
+            hasLoaded = true
         } finally {
             isLoading = false
             isReloading = false
-            hasLoaded = true
         }
     }
 

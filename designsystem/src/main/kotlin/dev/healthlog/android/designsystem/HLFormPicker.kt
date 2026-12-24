@@ -47,3 +47,4 @@ fun <Value> HLFormPicker(
 
 // omitted: haptic: MenuPicker ticks
 // inlined: HLSpace.xs 1 of 2, HLSpace.sm 0 of 1, font hlFootnote 0 of 1: MenuPicker and Picker draw the arrows and the row
+// inlined: HLMenuLabel: MenuPicker draws the word and the sign

@@ -94,3 +94,4 @@ internal object SegmentFitProbe : MeasurePolicy {
 // omitted: selectedLabel, values, labels: the options carry their labels here
 // omitted: menuMinimumScale, Menu, size 0.6: MenuPicker cuts its word in the middle or wraps it
 // inlined: HLSpace.xs 0 of 1, font hlFootnote 0 of 1: MenuPicker draws its word and the arrows
+// inlined: HLMenuSign: MenuPicker draws it

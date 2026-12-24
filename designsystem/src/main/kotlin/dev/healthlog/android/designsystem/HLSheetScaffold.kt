@@ -313,3 +313,5 @@ fun HlConfirmBar(action: HLSheetAction, identifier: String = HLSheetBar.confirmI
 
 // omitted: titleText: the title is a parameter here, no view asks for it
 // omitted: hlFormRowSurface: every Section of HLForm has it
+// omitted: closeBeside, besideMenu, column, go, hasCross, sheet: a column beside the page and a popover, both on an iPad only
+// omitted: hasUnsavedChanges: a list beside its page asks for it

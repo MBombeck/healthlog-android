@@ -16,6 +16,8 @@ import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.union
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -292,6 +294,8 @@ fun HlBottomBar(
     bar: @Composable ColumnScope.() -> Unit,
     modifier: Modifier = Modifier,
     page: Color = HLSurface.primary,
+    /** The bar of a page that stands in a centred column ([HLOnboardingPage]): its buttons keep the edges of the content above them. */
+    columnWidth: Dp = Dp.Unspecified,
     content: @Composable (barHeight: Dp) -> Unit,
 ) = HLGlassScope {
     val density = LocalDensity.current
@@ -316,6 +320,9 @@ fun HlBottomBar(
                     .onSizeChanged { height = with(density) { it.height.toDp() } }
                     .background(page)
                     .windowInsetsPadding(WindowInsets.navigationBars.union(WindowInsets.ime).union(WindowInsets(bottom = below)))
+                    .wrapContentWidth()
+                    .widthIn(max = columnWidth)
+                    .fillMaxWidth()
                     .padding(horizontal = HLBottomBarMetrics.horizontalInset, vertical = HLBottomBarMetrics.verticalInset),
                 horizontalAlignment = Alignment.CenterHorizontally,
                 content = bar,

@@ -44,6 +44,15 @@ object HLButton {
     /** Height classes of older call sites. New code passes none. */
     enum class Size { regular, compact, large }
 
+    /** How wide the button stands. The caller names the role, never a number. */
+    enum class Width {
+        /** The whole width it is offered: the action of a sheet or a phone page. */
+        full,
+
+        /** An action in a card or a bottom bar: the whole width on the phone, at most [HLLayout.actionMaxWidth] from two modules of page width on. */
+        fitted,
+    }
+
     /** What keeps a restrained button calm: no fill, no accent, never higher than the tap target. */
     data class RestrainedContract(val hasFill: Boolean, val monochromeLabel: Boolean, val minHeight: Dp)
 
@@ -80,6 +89,7 @@ fun HLButton(
     systemImage: String? = null,
     variant: HLButton.Variant = HLButton.Variant.primary,
     size: HLButton.Size = HLButton.Size.regular,
+    width: HLButton.Width = HLButton.Width.full,
     isLoading: Boolean = false,
     enabled: Boolean = true,
     action: () -> Unit,
@@ -95,7 +105,7 @@ fun HLButton(
         modifier = modifier.semantics { contentDescription = title },
         enabled = enabled,
         style = PressedScaleStyle,
-    ) { HLButtonLabel(title, systemImage = systemImage, variant = variant, size = size, isLoading = isLoading) }
+    ) { HLButtonLabel(title, systemImage = systemImage, variant = variant, size = size, width = width, isLoading = isLoading) }
 }
 
 private val PressedScaleStyle = ButtonStyle { interactionSource ->

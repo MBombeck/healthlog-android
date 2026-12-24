@@ -10,3 +10,11 @@ object AdaptiveWidths {
     /** The window less the page margin on both sides. */
     fun content(width: Dp): Dp = width - 32.dp
 }
+
+/** The widths the module grid is checked at: around every border, from a small phone to an external display. */
+object ModuleWidths {
+    val all: List<Dp> = listOf(
+        320, 440, 466, 540, 600, 615, 616, 637, 669, 680, 712, 744, 781, 802, 858, 919,
+        931, 932, 951, 967, 968, 1024, 1032, 1133, 1247, 1248, 1344, 1376, 1770,
+    ).map { it.dp }
+}

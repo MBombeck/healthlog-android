@@ -3,6 +3,7 @@ package dev.healthlog.android.designsystem
 import dev.healthlog.android.util.Calendar
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.HLWeekStart
+import dev.healthlog.android.util.UserDefaults
 import dev.healthlog.android.util.addingTimeInterval
 import dev.healthlog.android.util.bucketFirstDay
 import dev.healthlog.android.util.timeIntervalSince
@@ -99,10 +100,18 @@ internal object HLChartDateAxis {
     /** From XXL on every other label. */
     fun showsLabel(index: Int, dynamicTypeSize: DynamicTypeSize): Boolean = dynamicTypeSize < DynamicTypeSize.xxLarge || index % 2 == 0
 
+    /** The ticks of the time-of-day axis: the rule of the dates, counted in [timeZone]. */
+    fun clockTicks(range: ClosedRange<Instant>, timeZone: ZoneId?): List<Instant> = ticks(range.start, range.endInclusive, zoned(timeZone))
+
+    /** The words under one tick of the time-of-day axis, in the person's 12 or 24 hour form. */
+    fun clockLabel(date: Instant, timeZone: ZoneId?): String =
+        HLTimeFormat.shortTime(date, locale = HLTimeFormat.current(UserDefaults.standard).formattingLocale, timeZone = timeZone ?: HLClock.zone())
+
     // inlined: marks: HLChart draws them
+    // inlined: clockMarks, HLChartClockAxisLabel: HLChart with showsHours
     // inlined: HLChartDateAxisLabel: HLChart writes the label
     /** The calendar of [timeZone], or of the device. */
     fun zoned(timeZone: ZoneId?): Calendar = Calendar(timeZone ?: HLClock.zone())
 }
 // inlined: hlText: HLChart writes the labels in HLTextRole.chartAxis
-// inlined: role chartAxis 0 of 1: HLChart writes the labels
+// inlined: role chartAxis 0 of 2: HLChart writes the labels

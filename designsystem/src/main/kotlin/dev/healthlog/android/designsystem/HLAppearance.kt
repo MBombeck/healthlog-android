@@ -67,6 +67,7 @@ object SystemColor {
     val separator: Color get() = scheme(0x3C3C43, 0.29, 0x545458, 0.6)
     val systemBackground: Color get() = scheme(0xFFFFFF, 1.0, 0x000000, 1.0)
     val secondarySystemBackground: Color get() = scheme(0xF2F2F7, 1.0, 0x1C1C1E, 1.0)
+    val secondarySystemFill: Color get() = scheme(0x787880, 0.16, 0x787880, 0.32)
     val tertiarySystemFill: Color get() = scheme(0x767680, 0.12, 0x767680, 0.24)
     val systemGray4: Color get() = scheme(0xD1D1D6, 1.0, 0x3A3A3C, 1.0)
     val systemRed: Color get() = scheme(0xFF383C, 1.0, 0xFF4245, 1.0)

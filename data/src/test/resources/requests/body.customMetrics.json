@@ -1,0 +1,340 @@
+{
+  "exchanges" : [
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/custom-metrics",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "customMetrics" : [
+            {
+              "correlationEnabled" : true,
+              "createdAt" : "2026-01-01T00:00:00.000Z",
+              "decimals" : 0,
+              "description" : null,
+              "entryCount" : 7,
+              "id" : "metric-1",
+              "latest" : {
+                "measuredAt" : "2026-12-20T08:00:00.000Z",
+                "unit" : "points",
+                "value" : 2
+              },
+              "name" : "Back pain",
+              "targetHigh" : 3,
+              "targetLow" : 0,
+              "unit" : "points",
+              "updatedAt" : "2026-01-01T00:00:00.000Z"
+            }
+          ]
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/custom-metrics/metric-1",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "correlationEnabled" : true,
+          "createdAt" : "2026-01-01T00:00:00.000Z",
+          "decimals" : 0,
+          "description" : null,
+          "entryCount" : 7,
+          "id" : "metric-1",
+          "latest" : {
+            "measuredAt" : "2026-12-20T08:00:00.000Z",
+            "unit" : "points",
+            "value" : 2
+          },
+          "name" : "Back pain",
+          "targetHigh" : 3,
+          "targetLow" : 0,
+          "unit" : "points",
+          "updatedAt" : "2026-01-01T00:00:00.000Z"
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/custom-metrics/metric-1/entries",
+      "query" : [
+        [
+          "limit",
+          "100"
+        ],
+        [
+          "offset",
+          "0"
+        ],
+        [
+          "sortDir",
+          "desc"
+        ]
+      ],
+      "response" : {
+        "data" : {
+          "entries" : [
+            {
+              "createdAt" : "2026-12-20T08:00:00.000Z",
+              "customMetricId" : "metric-1",
+              "id" : "entry-1",
+              "measuredAt" : "2026-12-20T08:00:00.000Z",
+              "note" : "evening",
+              "unit" : "points",
+              "value" : 2
+            }
+          ],
+          "meta" : {
+            "limit" : 100,
+            "offset" : 0,
+            "total" : 7
+          }
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "correlationEnabled" : true,
+        "decimals" : 0,
+        "description" : "in the evening",
+        "name" : "Back pain",
+        "targetHigh" : 3,
+        "targetLow" : 0,
+        "unit" : "points"
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/custom-metrics",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "correlationEnabled" : true,
+          "createdAt" : "2026-01-01T00:00:00.000Z",
+          "decimals" : 0,
+          "description" : null,
+          "entryCount" : 7,
+          "id" : "metric-1",
+          "latest" : {
+            "measuredAt" : "2026-12-20T08:00:00.000Z",
+            "unit" : "points",
+            "value" : 2
+          },
+          "name" : "Back pain",
+          "targetHigh" : 3,
+          "targetLow" : 0,
+          "unit" : "points",
+          "updatedAt" : "2026-01-01T00:00:00.000Z"
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "correlationEnabled" : false,
+        "decimals" : 1,
+        "description" : null,
+        "name" : "Back",
+        "targetHigh" : 4,
+        "targetLow" : null
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "PATCH",
+      "path" : "/api/custom-metrics/metric-1",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "correlationEnabled" : true,
+          "createdAt" : "2026-01-01T00:00:00.000Z",
+          "decimals" : 0,
+          "description" : null,
+          "entryCount" : 7,
+          "id" : "metric-1",
+          "latest" : {
+            "measuredAt" : "2026-12-20T08:00:00.000Z",
+            "unit" : "points",
+            "value" : 2
+          },
+          "name" : "Back pain",
+          "targetHigh" : 3,
+          "targetLow" : 0,
+          "unit" : "points",
+          "updatedAt" : "2026-01-01T00:00:00.000Z"
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "measuredAt" : "2026-12-20T08:00:00Z",
+        "note" : "evening",
+        "value" : 2
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/custom-metrics/metric-1/entries",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "createdAt" : "2026-12-20T08:00:00.000Z",
+          "customMetricId" : "metric-1",
+          "id" : "entry-1",
+          "measuredAt" : "2026-12-20T08:00:00.000Z",
+          "note" : "evening",
+          "unit" : "points",
+          "value" : 2
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "note" : null,
+        "value" : 3
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "PATCH",
+      "path" : "/api/custom-metrics/metric-1/entries/entry-1",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "createdAt" : "2026-12-20T08:00:00.000Z",
+          "customMetricId" : "metric-1",
+          "id" : "entry-1",
+          "measuredAt" : "2026-12-20T08:00:00.000Z",
+          "note" : "evening",
+          "unit" : "points",
+          "value" : 2
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "DELETE",
+      "path" : "/api/custom-metrics/metric-1/entries/entry-1",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "deleted" : true
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "DELETE",
+      "path" : "/api/custom-metrics/metric-1",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "deleted" : true
+        },
+        "error" : null
+      },
+      "status" : 200
+    }
+  ],
+  "flow" : "body.customMetrics",
+  "moment" : "2026-12-24T01:52:08Z",
+  "said" : [
+    "metric-1|Back pain|3.0|0|2.0|7|true",
+    "7|evening"
+  ]
+}

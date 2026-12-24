@@ -1,0 +1,777 @@
+{
+  "exchanges" : [
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/labs",
+      "query" : [
+        [
+          "limit",
+          "100"
+        ],
+        [
+          "offset",
+          "0"
+        ],
+        [
+          "sortDir",
+          "desc"
+        ]
+      ],
+      "response" : {
+        "data" : {
+          "meta" : {
+            "limit" : 100,
+            "offset" : 0,
+            "total" : 2
+          },
+          "results" : [
+            {
+              "analyte" : "Ferritin",
+              "biomarkerId" : "bio-1",
+              "createdAt" : "2026-12-01T09:00:00.000Z",
+              "hasNote" : true,
+              "id" : "lab-1",
+              "panel" : "Iron",
+              "rangeStatus" : "below",
+              "referenceHigh" : 400,
+              "referenceLow" : 30,
+              "source" : "MANUAL",
+              "takenAt" : "2026-12-01T00:00:00.000Z",
+              "unit" : "µg/L",
+              "updatedAt" : "2026-12-01T09:00:00.000Z",
+              "value" : 21.5
+            },
+            {
+              "id" : "broken"
+            }
+          ]
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/labs",
+      "query" : [
+        [
+          "biomarkerId",
+          "bio-1"
+        ],
+        [
+          "analyte",
+          "Ferritin"
+        ],
+        [
+          "panel",
+          "Iron"
+        ],
+        [
+          "from",
+          "2026-01-01"
+        ],
+        [
+          "to",
+          "2026-12-31"
+        ],
+        [
+          "limit",
+          "50"
+        ],
+        [
+          "offset",
+          "50"
+        ],
+        [
+          "sortDir",
+          "asc"
+        ]
+      ],
+      "response" : {
+        "data" : {
+          "meta" : {
+            "limit" : 100,
+            "offset" : 0,
+            "total" : 2
+          },
+          "results" : [
+            {
+              "analyte" : "Ferritin",
+              "biomarkerId" : "bio-1",
+              "createdAt" : "2026-12-01T09:00:00.000Z",
+              "hasNote" : true,
+              "id" : "lab-1",
+              "panel" : "Iron",
+              "rangeStatus" : "below",
+              "referenceHigh" : 400,
+              "referenceLow" : 30,
+              "source" : "MANUAL",
+              "takenAt" : "2026-12-01T00:00:00.000Z",
+              "unit" : "µg/L",
+              "updatedAt" : "2026-12-01T09:00:00.000Z",
+              "value" : 21.5
+            },
+            {
+              "id" : "broken"
+            }
+          ]
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/labs/overview",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "categories" : [
+            {
+              "counts" : {
+                "above" : 0,
+                "below" : 1,
+                "inRange" : 0,
+                "unknown" : 0
+              },
+              "key" : "iron",
+              "label" : "Iron",
+              "markerKeys" : [
+                "bio-1"
+              ],
+              "status" : "below"
+            }
+          ],
+          "grouped" : true,
+          "markers" : [
+            {
+              "count" : 3,
+              "key" : "bio-1",
+              "latest" : {
+                "analyte" : "Ferritin",
+                "biomarkerId" : "bio-1",
+                "createdAt" : "2026-12-01T09:00:00.000Z",
+                "hasNote" : true,
+                "id" : "lab-1",
+                "panel" : "Iron",
+                "rangeStatus" : "below",
+                "referenceHigh" : 400,
+                "referenceLow" : 30,
+                "source" : "MANUAL",
+                "takenAt" : "2026-12-01T00:00:00.000Z",
+                "unit" : "µg/L",
+                "updatedAt" : "2026-12-01T09:00:00.000Z",
+                "value" : 21.5
+              },
+              "trend" : [
+                20,
+                null,
+                21.5
+              ]
+            }
+          ]
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/settings/module-list-layout",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "lists" : {
+            "labs" : {
+              "groupBy" : "panel",
+              "groupsOpen" : "collapsed"
+            },
+            "workouts" : {
+              "summary" : false,
+              "summaryMeasure" : "load"
+            }
+          }
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/biomarkers",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "biomarkers" : [
+            {
+              "aliases" : [
+                "Ferritin (S)"
+              ],
+              "context" : "fasting",
+              "createdAt" : "2026-01-01T00:00:00.000Z",
+              "hasContext" : true,
+              "hidden" : false,
+              "id" : "bio-1",
+              "lowerBound" : 30,
+              "name" : "Ferritin",
+              "panel" : "Iron",
+              "unit" : "µg/L",
+              "updatedAt" : "2026-01-02T00:00:00.000Z",
+              "upperBound" : 400
+            }
+          ],
+          "customPanels" : [
+            "Iron"
+          ]
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/labs/lab-1",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "analyte" : "Ferritin",
+          "biomarkerId" : "bio-1",
+          "createdAt" : "2026-12-01T09:00:00.000Z",
+          "hasNote" : true,
+          "id" : "lab-1",
+          "note" : "after a cold",
+          "panel" : "Iron",
+          "rangeStatus" : "below",
+          "referenceHigh" : 400,
+          "referenceLow" : 30,
+          "source" : "MANUAL",
+          "takenAt" : "2026-12-01T00:00:00.000Z",
+          "unit" : "µg/L",
+          "updatedAt" : "2026-12-01T09:00:00.000Z",
+          "value" : 21.5
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/biomarkers/bio-1",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "aliases" : [
+            "Ferritin (S)"
+          ],
+          "context" : "fasting",
+          "createdAt" : "2026-01-01T00:00:00.000Z",
+          "hasContext" : true,
+          "hidden" : false,
+          "id" : "bio-1",
+          "lowerBound" : 30,
+          "name" : "Ferritin",
+          "panel" : "Iron",
+          "unit" : "µg/L",
+          "updatedAt" : "2026-01-02T00:00:00.000Z",
+          "upperBound" : 400
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "biomarkerId" : "bio-1",
+        "note" : "after a cold",
+        "takenAt" : "2026-12-01",
+        "value" : 21.5
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "00000000-0000-4000-8000-000000000001",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/labs",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "analyte" : "Ferritin",
+          "biomarkerId" : "bio-1",
+          "createdAt" : "2026-12-01T09:00:00.000Z",
+          "hasNote" : true,
+          "id" : "lab-1",
+          "panel" : "Iron",
+          "rangeStatus" : "below",
+          "referenceHigh" : 400,
+          "referenceLow" : 30,
+          "source" : "MANUAL",
+          "takenAt" : "2026-12-01T00:00:00.000Z",
+          "unit" : "µg/L",
+          "updatedAt" : "2026-12-01T09:00:00.000Z",
+          "value" : 21.5
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "analyte" : "Transferrin",
+        "panel" : "Iron",
+        "referenceHigh" : 3.6000000000000001,
+        "referenceLow" : 2,
+        "source" : "OCR",
+        "takenAt" : "2026-12-01",
+        "unit" : "g/L",
+        "valueText" : "negative"
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/labs",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "analyte" : "Ferritin",
+          "biomarkerId" : "bio-1",
+          "createdAt" : "2026-12-01T09:00:00.000Z",
+          "hasNote" : true,
+          "id" : "lab-1",
+          "panel" : "Iron",
+          "rangeStatus" : "below",
+          "referenceHigh" : 400,
+          "referenceLow" : 30,
+          "source" : "MANUAL",
+          "takenAt" : "2026-12-01T00:00:00.000Z",
+          "unit" : "µg/L",
+          "updatedAt" : "2026-12-01T09:00:00.000Z",
+          "value" : 21.5
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "note" : null,
+        "panel" : null,
+        "referenceLow" : 25,
+        "takenAt" : "2026-12-02",
+        "value" : 22
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "PUT",
+      "path" : "/api/labs/lab-1",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "analyte" : "Ferritin",
+          "biomarkerId" : "bio-1",
+          "createdAt" : "2026-12-01T09:00:00.000Z",
+          "hasNote" : true,
+          "id" : "lab-1",
+          "panel" : "Iron",
+          "rangeStatus" : "below",
+          "referenceHigh" : 400,
+          "referenceLow" : 30,
+          "source" : "MANUAL",
+          "takenAt" : "2026-12-01T00:00:00.000Z",
+          "unit" : "µg/L",
+          "updatedAt" : "2026-12-01T09:00:00.000Z",
+          "value" : 21.5
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "DELETE",
+      "path" : "/api/labs/lab-1",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "deleted" : true
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "ids" : [
+          "lab-1",
+          "lab-2"
+        ]
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/labs/restore",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "restored" : 2
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "context" : "fasting",
+        "lowerBound" : 30,
+        "name" : "Ferritin",
+        "panel" : "Iron",
+        "unit" : "µg/L"
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/biomarkers",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "aliases" : [
+            "Ferritin (S)"
+          ],
+          "context" : "fasting",
+          "createdAt" : "2026-01-01T00:00:00.000Z",
+          "hasContext" : true,
+          "hidden" : false,
+          "id" : "bio-1",
+          "lowerBound" : 30,
+          "name" : "Ferritin",
+          "panel" : "Iron",
+          "unit" : "µg/L",
+          "updatedAt" : "2026-01-02T00:00:00.000Z",
+          "upperBound" : 400
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "aliases" : [
+          "Ferritin (S)"
+        ],
+        "context" : "sober",
+        "hidden" : true,
+        "name" : "Ferritin",
+        "upperBound" : null
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "PUT",
+      "path" : "/api/biomarkers/bio-1",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "aliases" : [
+            "Ferritin (S)"
+          ],
+          "context" : "fasting",
+          "createdAt" : "2026-01-01T00:00:00.000Z",
+          "hasContext" : true,
+          "hidden" : false,
+          "id" : "bio-1",
+          "lowerBound" : 30,
+          "name" : "Ferritin",
+          "panel" : "Iron",
+          "unit" : "µg/L",
+          "updatedAt" : "2026-01-02T00:00:00.000Z",
+          "upperBound" : 400
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "dryRun" : true,
+        "sourceIds" : [
+          "bio-2"
+        ]
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/biomarkers/bio-1/merge",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "adoptedPanel" : null,
+          "aliasesAdded" : [
+            "Ferritin (S)"
+          ],
+          "convertedReadings" : 4,
+          "dryRun" : true,
+          "mergeId" : null,
+          "movedReadings" : 4,
+          "sources" : [
+            {
+              "conversion" : "factor",
+              "id" : "bio-2",
+              "name" : "Ferritin (S)",
+              "readingCount" : 4,
+              "unit" : "ng/mL"
+            }
+          ],
+          "target" : {
+            "aliases" : [
+              "Ferritin (S)"
+            ],
+            "context" : "fasting",
+            "createdAt" : "2026-01-01T00:00:00.000Z",
+            "hasContext" : true,
+            "hidden" : false,
+            "id" : "bio-1",
+            "lowerBound" : 30,
+            "name" : "Ferritin",
+            "panel" : "Iron",
+            "unit" : "µg/L",
+            "updatedAt" : "2026-01-02T00:00:00.000Z",
+            "upperBound" : 400
+          }
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/labs",
+      "query" : [
+        [
+          "biomarkerId",
+          "bio-1"
+        ],
+        [
+          "limit",
+          "500"
+        ],
+        [
+          "offset",
+          "0"
+        ],
+        [
+          "sortDir",
+          "desc"
+        ]
+      ],
+      "response" : {
+        "data" : {
+          "meta" : {
+            "limit" : 100,
+            "offset" : 0,
+            "total" : 2
+          },
+          "results" : [
+            {
+              "analyte" : "Ferritin",
+              "biomarkerId" : "bio-1",
+              "createdAt" : "2026-12-01T09:00:00.000Z",
+              "hasNote" : true,
+              "id" : "lab-1",
+              "panel" : "Iron",
+              "rangeStatus" : "below",
+              "referenceHigh" : 400,
+              "referenceLow" : 30,
+              "source" : "MANUAL",
+              "takenAt" : "2026-12-01T00:00:00.000Z",
+              "unit" : "µg/L",
+              "updatedAt" : "2026-12-01T09:00:00.000Z",
+              "value" : 21.5
+            },
+            {
+              "id" : "broken"
+            }
+          ]
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "DELETE",
+      "path" : "/api/biomarkers/bio-1",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "deleted" : true
+        },
+        "error" : null
+      },
+      "status" : 200
+    }
+  ],
+  "flow" : "body.labs",
+  "moment" : "2026-12-24T01:52:08Z",
+  "said" : [
+    "lab-1|Ferritin|21.5|µg/L|below|2026-12-01T00:00:00.000Z|true",
+    "broken||-1.0||unknown||false",
+    "true|3|1",
+    "__UNKNOWN__|collapsed",
+    "bio-1|Ferritin|30.0|400.0|Ferritin (S)|fasting",
+    "after a cold",
+    "2",
+    "4|__UNKNOWN__|Ferritin (S)",
+    "2"
+  ]
+}

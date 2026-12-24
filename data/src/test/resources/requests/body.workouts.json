@@ -1,0 +1,473 @@
+{
+  "exchanges" : [
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/workouts",
+      "query" : [
+        [
+          "limit",
+          "50"
+        ],
+        [
+          "offset",
+          "0"
+        ]
+      ],
+      "response" : {
+        "data" : {
+          "meta" : {
+            "droppedDuplicates" : 2,
+            "limit" : 50,
+            "offset" : 0,
+            "total" : 61
+          },
+          "sources" : [
+            "APPLE_HEALTH",
+            ""
+          ],
+          "sports" : [
+            {
+              "count" : 40,
+              "sportType" : "RUNNING"
+            },
+            {
+              "count" : 1
+            }
+          ],
+          "workouts" : [
+            {
+              "activeEnergyKcal" : 512,
+              "avgHr" : 148,
+              "distanceM" : 7012.3999999999996,
+              "durationSec" : 2520,
+              "endedAt" : "2026-12-20T07:42:00.000Z",
+              "externalId" : "hk-1",
+              "id" : "workout-1",
+              "maxHr" : 171,
+              "source" : "APPLE_HEALTH",
+              "sportType" : "RUNNING",
+              "startedAt" : "2026-12-20T07:00:00.000Z"
+            }
+          ]
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/workouts",
+      "query" : [
+        [
+          "limit",
+          "20"
+        ],
+        [
+          "offset",
+          "40"
+        ],
+        [
+          "since",
+          "2026-12-23T06:00:00.000Z"
+        ],
+        [
+          "until",
+          "2026-12-23T08:00:00.000Z"
+        ],
+        [
+          "sportType",
+          "RUNNING"
+        ]
+      ],
+      "response" : {
+        "data" : {
+          "meta" : {
+            "droppedDuplicates" : 2,
+            "limit" : 50,
+            "offset" : 0,
+            "total" : 61
+          },
+          "sources" : [
+            "APPLE_HEALTH",
+            ""
+          ],
+          "sports" : [
+            {
+              "count" : 40,
+              "sportType" : "RUNNING"
+            },
+            {
+              "count" : 1
+            }
+          ],
+          "workouts" : [
+            {
+              "activeEnergyKcal" : 512,
+              "avgHr" : 148,
+              "distanceM" : 7012.3999999999996,
+              "durationSec" : 2520,
+              "endedAt" : "2026-12-20T07:42:00.000Z",
+              "externalId" : "hk-1",
+              "id" : "workout-1",
+              "maxHr" : 171,
+              "source" : "APPLE_HEALTH",
+              "sportType" : "RUNNING",
+              "startedAt" : "2026-12-20T07:00:00.000Z"
+            }
+          ]
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/workouts/workout-1",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "activeEnergyKcal" : 512,
+          "avgHr" : 148,
+          "canonicalId" : "workout-1",
+          "distanceM" : 7012.3999999999996,
+          "durationSec" : 2520,
+          "elevationM" : 55.5,
+          "endedAt" : "2026-12-20T07:42:00.000Z",
+          "externalId" : "hk-1",
+          "hrSeries" : {
+            "bucketSec" : 30,
+            "envelope" : true,
+            "points" : [
+              {
+                "max" : 118,
+                "mean" : 101,
+                "min" : 92,
+                "tSec" : 0
+              },
+              {
+                "tSec" : 30
+              }
+            ],
+            "source" : "workout_series"
+          },
+          "id" : "workout-1",
+          "maxHr" : 171,
+          "minHr" : 92,
+          "pauseDurationSec" : 30,
+          "performance" : {
+            "aerobicTrainingEffect" : 3.3999999999999999,
+            "avgPowerW" : 231,
+            "trainingLoad" : "high"
+          },
+          "route" : {
+            "geometry" : {
+              "coordinates" : [
+                [
+                  7.2161999999999997,
+                  51.4818,
+                  96
+                ],
+                [
+                  "broken"
+                ],
+                [
+                  7.2169999999999996,
+                  51.482199999999999
+                ]
+              ],
+              "type" : "LineString"
+            },
+            "sampleTimestamps" : [
+              "2026-12-20T07:00:00Z",
+              {
+                "hr" : 120,
+                "speedMs" : 2.7999999999999998,
+                "t" : "2026-12-20T07:00:05Z"
+              },
+              {
+                "speedMs" : 3
+              }
+            ]
+          },
+          "samples" : {
+            "sampleCount" : 3,
+            "samples" : [
+              {
+                "hr" : 92,
+                "t" : "2026-12-20T07:00:00Z"
+              },
+              {
+                "hr" : 100
+              },
+              {
+                "hr" : 118,
+                "power" : 230,
+                "t" : "2026-12-20T07:00:10Z"
+              }
+            ]
+          },
+          "source" : "APPLE_HEALTH",
+          "splits" : [
+            {
+              "durationSec" : 352,
+              "km" : 1,
+              "paceSecPerKm" : 352
+            }
+          ],
+          "sportContext" : {
+            "avgAvgHr" : 146,
+            "avgDistanceM" : 6800.5,
+            "avgDurationSec" : 2400,
+            "count" : 14
+          },
+          "sportType" : "RUNNING",
+          "startedAt" : "2026-12-20T07:00:00.000Z",
+          "stepCount" : 7420,
+          "zones" : {
+            "hrMax" : 184,
+            "model" : "tanaka",
+            "zones" : [
+              {
+                "highBpm" : 110,
+                "lowBpm" : 92,
+                "seconds" : 120,
+                "zone" : 1
+              },
+              {
+                "highBpm" : null,
+                "lowBpm" : 166,
+                "seconds" : 95.5,
+                "zone" : 5
+              },
+              {
+                "zone" : 2
+              }
+            ]
+          }
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/activity/calendar",
+      "query" : [
+        [
+          "period",
+          "month"
+        ]
+      ],
+      "response" : {
+        "data" : {
+          "available" : {
+            "load" : "yes",
+            "steps" : true
+          },
+          "start" : "2026-12-01",
+          "summary" : {
+            "load" : {
+              "value" : "-"
+            },
+            "steps" : {
+              "change" : 0.17999999999999999,
+              "value" : 180500
+            }
+          }
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/settings/module-list-layout",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "lists" : {
+            "labs" : {
+              "groupBy" : "panel",
+              "groupsOpen" : "collapsed"
+            },
+            "workouts" : {
+              "summary" : false,
+              "summaryMeasure" : "load"
+            }
+          }
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "list" : "workouts",
+        "summary" : true,
+        "version" : 1
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "PUT",
+      "path" : "/api/settings/module-list-layout",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "lists" : {
+            "workouts" : {
+              "summary" : true,
+              "summaryMeasure" : "later_word"
+            }
+          }
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "list" : "workouts",
+        "summaryMeasure" : "load",
+        "version" : 1
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "PUT",
+      "path" : "/api/settings/module-list-layout",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "lists" : {
+            "workouts" : {
+              "summary" : true,
+              "summaryMeasure" : "later_word"
+            }
+          }
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/auth/me/workout-routes",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "storeWorkoutRoutes" : true
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "storeWorkoutRoutes" : false
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "PATCH",
+      "path" : "/api/auth/me/workout-routes",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "storeWorkoutRoutes" : true
+        },
+        "error" : null
+      },
+      "status" : 200
+    }
+  ],
+  "flow" : "body.workouts",
+  "moment" : "2026-12-24T01:52:08Z",
+  "said" : [
+    "61|2|7012.4|1|APPLE_HEALTH",
+    "92.0|7420|2|2|2|1",
+    "2|352|14|3.4|-1.0|true",
+    "2026-12-01|true|false|0.18|-1.0",
+    "false|load",
+    "true|steps",
+    "true"
+  ]
+}

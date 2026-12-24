@@ -26,6 +26,10 @@ private let doseChange = #"{"doseChange":{"id":"dose-1","effectiveFrom":"2026-12
 private let workout = #"{"id":"workout-1","sportType":"RUNNING","startedAt":"2026-12-20T07:00:00.000Z","endedAt":"2026-12-20T07:42:00.000Z","durationSec":2520,"distanceM":7012.4,"activeEnergyKcal":512,"avgHr":148,"maxHr":171,"source":"APPLE_HEALTH","externalId":"hk-1"}"#
 private let workoutDetail = workout.dropLast() + #","minHr":92,"stepCount":7420,"elevationM":55.5,"pauseDurationSec":30,"canonicalId":"workout-1","route":{"geometry":{"type":"LineString","coordinates":[[7.2162,51.4818,96],["broken"],[7.2170,51.4822]]},"sampleTimestamps":["2026-12-20T07:00:00Z",{"t":"2026-12-20T07:00:05Z","speedMs":2.8,"hr":120},{"speedMs":3}]},"samples":{"sampleCount":3,"samples":[{"t":"2026-12-20T07:00:00Z","hr":92},{"hr":100},{"t":"2026-12-20T07:00:10Z","hr":118,"power":230}]},"hrSeries":{"source":"workout_series","bucketSec":30,"envelope":true,"points":[{"tSec":0,"mean":101,"min":92,"max":118},{"tSec":30}]},"zones":{"model":"tanaka","hrMax":184,"zones":[{"zone":1,"lowBpm":92,"highBpm":110,"seconds":120},{"zone":5,"lowBpm":166,"highBpm":null,"seconds":95.5},{"zone":2}]},"splits":[{"km":1,"durationSec":352,"paceSecPerKm":352}],"sportContext":{"count":14,"avgDurationSec":2400,"avgDistanceM":6800.5,"avgAvgHr":146},"performance":{"aerobicTrainingEffect":3.4,"trainingLoad":"high","avgPowerW":231}}"#
 
+private let visit = #"{"id":"visit-1","occurredAt":"2027-01-12T09:30:00.000Z","status":"PLANNED","kind":"THERAPY","practitioner":{"name":"Dr. A","specialty":"PHYSIOTHERAPY","practice":null},"preparation":{"from":"2026-10-01","to":"2027-01-12","basis":"later_rule","since":{"occurredAt":"2026-10-01T08:00:00.000Z","kind":7,"practitionerName":"Dr. A"},"capped":"no"},"series":{"id":"series-1","title":"Back","sessionNumber":3,"plannedSessions":6}}"#
+private let series = #"{"id":"series-1","title":"Back","kind":"THERAPY","plannedSessions":6,"startsOn":"2026-12-01","validUntil":"2027-02-28","endedOn":null,"status":"ACTIVE","sessions":{"done":2,"booked":1,"cancelled":0,"remaining":4},"firstSessionAt":"2026-12-02T09:30:00.000Z","nextSessionAt":"2027-01-12T09:30:00.000Z","prescriber":{"id":"doc-a","name":" ","practice":"Practice A"},"performer":{"name":"nobody"},"condition":{"id":"ep-1","label":"Back pain","redacted":false},"note":"mornings","visits":[\#(visit),{"id":"broken"}]}"#
+private let checkup = #"{"id":"rem-1","label":"Teeth","measurementType":null,"intervalDays":180,"rrule":null,"anchorDate":"2026-01-01T00:00:00.000Z","endsOn":null,"origin":"LATER","notifyHour":9,"location":"Clinic","nextDueAt":"2027-01-01T08:00:00.000Z","lastSatisfiedAt":"2026-07-01T08:00:00.000Z","snoozedUntil":null,"lastSkippedAt":"2026-06-01T08:00:00.000Z","skipCount":1,"enabled":true}"#
+
 private let bodyAnswers: (String, String) -> (Int, String)? = { method, path in
     switch (method, path) {
     case ("GET", "/api/labs"): sent(#"{"results":[\#(lab),{"id":"broken"}],"meta":{"total":2,"limit":100,"offset":0}}"#)
@@ -83,6 +87,20 @@ private let bodyAnswers: (String, String) -> (Int, String)? = { method, path in
     case ("GET", "/api/workouts/workout-1"): sent(String(workoutDetail))
     case ("GET", "/api/activity/calendar"): sent(#"{"start":"2026-12-01","available":{"steps":true,"load":"yes"},"summary":{"steps":{"value":180500,"change":0.18},"load":{"value":"-"}}}"#)
     case (_, "/api/auth/me/workout-routes"): sent(#"{"storeWorkoutRoutes":true}"#)
+    case ("GET", "/api/encounters"): sent(#"{"upcoming":[\#(visit),{"id":"broken"}]}"#)
+    case (_, let p) where p.hasPrefix("/api/encounters"): sent(visit)
+    case ("GET", "/api/day/notable"): sent(#"{"from":"2026-10-01","to":"2026-12-23","anchor":"2026-10-01","observations":[{"date":"2026-12-01","kind":"trend","type":"WEIGHT","since":"2026-11-01","days":30},{"kind":"broken"}],"changes":[{"date":"2026-12-02","kind":"MEDICATION","id":"med-1","title":"Ramipril","count":2}]}"#)
+    case ("GET", "/api/treatment-series"): sent(#"{"series":[\#(series),{"title":"broken"}]}"#)
+    case ("DELETE", let p) where p.hasPrefix("/api/treatment-series"): sent(#"{"deleted":true}"#)
+    case (_, let p) where p.hasPrefix("/api/treatment-series"): sent(series)
+    case ("GET", "/api/practitioners"): sent(#"[{"id":"doc-a","name":"Dr. A","specialty":"PHYSIOTHERAPY","practice":null},{"name":"nobody"}]"#)
+    case ("GET", "/api/measurement-reminders"): sent("[\(checkup)]")
+    case ("DELETE", let p) where p.hasPrefix("/api/measurement-reminders"): (204, "")
+    case ("GET", let p) where p.hasSuffix("/history"): sent(#"{"events":[{"id":"ev-1","kind":"SATISFIED","occurredAt":"2026-07-01T08:00:00.000Z","onTime":true,"source":"later_path","createdAt":"2026-07-01T08:00:01.000Z"}],"meta":{"total":1,"limit":20,"offset":0}}"#)
+    case (_, let p) where p.hasSuffix("/complete"): sent(#"{"completed":false,"reminder":\#(checkup)}"#)
+    case (_, let p) where p.hasSuffix("/skip"): sent(#"{"skipped":true,"reminder":\#(checkup)}"#)
+    case (_, let p) where p.hasSuffix("/snooze"): sent(#"{"reminder":\#(checkup)}"#)
+    case (_, let p) where p.hasPrefix("/api/measurement-reminders"): sent(checkup)
     default: nil
     }
 }
@@ -246,5 +264,55 @@ func bodyDataFlows() async {
         let routes = WorkoutRoutesSettingRepository(api: w.api)
         try await say(routes.fetch().storeWorkoutRoutes)
         _ = try await routes.update(storeWorkoutRoutes: false)
+    }
+    await flow("body.visits", answers: bodyAnswers) { w in
+        let encounters = EncountersRepository(api: w.api)
+        for row in try await encounters.upcoming().upcoming {
+            say(row.id, wire(row.occurredAt), row.status ?? "-", row.practitioner?.specialty ?? "-", row.preparation?.from ?? "-", row.preparation?.since?.kind ?? "-", row.preparation?.capped ?? false)
+            say(row.series?.title ?? "-", row.series?.sessionNumber ?? -1, row.series?.plannedSessions ?? -1)
+        }
+        let notable = try await encounters.notableSinceLastVisit()
+        say(notable.from, notable.observations.count, notable.changes.first?.title ?? "-", notable.changes.first?.count ?? -1)
+        let repo = TreatmentSeriesRepository(api: w.api)
+        for row in try await repo.list() {
+            say(row.id, row.title ?? "-", row.plannedSessions ?? -1, row.isOpen, row.sessions?.remaining ?? -1, wire(row.nextSessionAt), row.prescriber?.displayName ?? "-", row.performer?.id ?? "-", row.condition?.label ?? "-")
+        }
+        let series = try await repo.series(id: "series-1")
+        say(series.visits.count)
+        var draft = TreatmentSeriesDraft(editing: nil, today: now)
+        draft.title = " Back "
+        draft.prescriberId = "doc-a"
+        draft.episodeId = "ep-1"
+        draft.note = " mornings "
+        _ = try await repo.create(draft.createBody())
+        var change = TreatmentSeriesDraft(editing: series, today: now)
+        change.title = "Shoulder"
+        change.plannedSessions = nil
+        change.validUntil = nil
+        change.prescriberId = nil
+        change.note = ""
+        _ = try await repo.update(id: "series-1", change.patch(against: series))
+        _ = try await repo.update(id: "series-1", TreatmentSeriesDraft.endBody(ended: true, today: now))
+        _ = try await repo.update(id: "series-1", TreatmentSeriesDraft.endBody(ended: false, today: now))
+        let booked = try await repo.createVisit(SeriesVisitDraft(newIn: "series-1", at: slot, now: now).createBody(kind: series.kind), idempotencyKey: key)
+        var session = SeriesVisitDraft(editing: booked)
+        session.status = "DONE"
+        session.seriesId = nil
+        _ = try await repo.updateVisit(id: "visit-1", session.patch(against: booked))
+        for row in try await repo.practitioners() { say(row.id, row.displayName ?? "-") }
+        try await repo.delete(id: "series-1")
+
+        let reminders = MeasurementReminderRepository(api: w.api)
+        for row in try await reminders.list() { say(row.id, row.label, row.intervalDays ?? -1, row.origin.rawValue, wire(row.nextDueAt), row.skipCount, row.enabled) }
+        _ = try await reminders.create(MeasurementReminderCreate(label: "Teeth", measurementType: nil, cadence: .interval(180), anchorDate: slot, notifyHour: 9, location: " ", enabled: true))
+        _ = try await reminders.create(MeasurementReminderCreate(label: "Blood", measurementType: "WEIGHT", cadence: .rrule("FREQ=YEARLY"), anchorDate: nil, notifyHour: 8, location: " Clinic ", enabled: false))
+        _ = try await reminders.update(id: "rem-1", patch: MeasurementReminderUpdate(label: "Teeth", intervalDays: .clear, rrule: .set("FREQ=YEARLY"), anchorDate: .set(slot), location: .clear))
+        _ = try await reminders.satisfy(id: "rem-1")
+        try await say(reminders.complete(id: "rem-1").completed)
+        try await say(reminders.skip(id: "rem-1").skipped)
+        _ = try await reminders.snooze(id: "rem-1", until: "2027-01-04")
+        let history = try await reminders.history(id: "rem-1", limit: 20, offset: 0)
+        say(history.meta.total, history.events.first?.kind.wireValue ?? "-", history.events.first?.source.wireValue ?? "-", history.events.first?.onTime ?? false)
+        try await reminders.delete(id: "rem-1")
     }
 }

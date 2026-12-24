@@ -1,0 +1,1226 @@
+{
+  "exchanges" : [
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/encounters",
+      "query" : [
+        [
+          "status",
+          "PLANNED"
+        ],
+        [
+          "limit",
+          "10"
+        ]
+      ],
+      "response" : {
+        "data" : {
+          "upcoming" : [
+            {
+              "id" : "visit-1",
+              "kind" : "THERAPY",
+              "occurredAt" : "2027-01-12T09:30:00.000Z",
+              "practitioner" : {
+                "name" : "Dr. A",
+                "practice" : null,
+                "specialty" : "PHYSIOTHERAPY"
+              },
+              "preparation" : {
+                "basis" : "later_rule",
+                "capped" : "no",
+                "from" : "2026-10-01",
+                "since" : {
+                  "kind" : 7,
+                  "occurredAt" : "2026-10-01T08:00:00.000Z",
+                  "practitionerName" : "Dr. A"
+                },
+                "to" : "2027-01-12"
+              },
+              "series" : {
+                "id" : "series-1",
+                "plannedSessions" : 6,
+                "sessionNumber" : 3,
+                "title" : "Back"
+              },
+              "status" : "PLANNED"
+            },
+            {
+              "id" : "broken"
+            }
+          ]
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/day/notable",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "anchor" : "2026-10-01",
+          "changes" : [
+            {
+              "count" : 2,
+              "date" : "2026-12-02",
+              "id" : "med-1",
+              "kind" : "MEDICATION",
+              "title" : "Ramipril"
+            }
+          ],
+          "from" : "2026-10-01",
+          "observations" : [
+            {
+              "date" : "2026-12-01",
+              "days" : 30,
+              "kind" : "trend",
+              "since" : "2026-11-01",
+              "type" : "WEIGHT"
+            },
+            {
+              "kind" : "broken"
+            }
+          ],
+          "to" : "2026-12-23"
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/treatment-series",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "series" : [
+            {
+              "condition" : {
+                "id" : "ep-1",
+                "label" : "Back pain",
+                "redacted" : false
+              },
+              "endedOn" : null,
+              "firstSessionAt" : "2026-12-02T09:30:00.000Z",
+              "id" : "series-1",
+              "kind" : "THERAPY",
+              "nextSessionAt" : "2027-01-12T09:30:00.000Z",
+              "note" : "mornings",
+              "performer" : {
+                "name" : "nobody"
+              },
+              "plannedSessions" : 6,
+              "prescriber" : {
+                "id" : "doc-a",
+                "name" : " ",
+                "practice" : "Practice A"
+              },
+              "sessions" : {
+                "booked" : 1,
+                "cancelled" : 0,
+                "done" : 2,
+                "remaining" : 4
+              },
+              "startsOn" : "2026-12-01",
+              "status" : "ACTIVE",
+              "title" : "Back",
+              "validUntil" : "2027-02-28",
+              "visits" : [
+                {
+                  "id" : "visit-1",
+                  "kind" : "THERAPY",
+                  "occurredAt" : "2027-01-12T09:30:00.000Z",
+                  "practitioner" : {
+                    "name" : "Dr. A",
+                    "practice" : null,
+                    "specialty" : "PHYSIOTHERAPY"
+                  },
+                  "preparation" : {
+                    "basis" : "later_rule",
+                    "capped" : "no",
+                    "from" : "2026-10-01",
+                    "since" : {
+                      "kind" : 7,
+                      "occurredAt" : "2026-10-01T08:00:00.000Z",
+                      "practitionerName" : "Dr. A"
+                    },
+                    "to" : "2027-01-12"
+                  },
+                  "series" : {
+                    "id" : "series-1",
+                    "plannedSessions" : 6,
+                    "sessionNumber" : 3,
+                    "title" : "Back"
+                  },
+                  "status" : "PLANNED"
+                },
+                {
+                  "id" : "broken"
+                }
+              ]
+            },
+            {
+              "title" : "broken"
+            }
+          ]
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/treatment-series/series-1",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "condition" : {
+            "id" : "ep-1",
+            "label" : "Back pain",
+            "redacted" : false
+          },
+          "endedOn" : null,
+          "firstSessionAt" : "2026-12-02T09:30:00.000Z",
+          "id" : "series-1",
+          "kind" : "THERAPY",
+          "nextSessionAt" : "2027-01-12T09:30:00.000Z",
+          "note" : "mornings",
+          "performer" : {
+            "name" : "nobody"
+          },
+          "plannedSessions" : 6,
+          "prescriber" : {
+            "id" : "doc-a",
+            "name" : " ",
+            "practice" : "Practice A"
+          },
+          "sessions" : {
+            "booked" : 1,
+            "cancelled" : 0,
+            "done" : 2,
+            "remaining" : 4
+          },
+          "startsOn" : "2026-12-01",
+          "status" : "ACTIVE",
+          "title" : "Back",
+          "validUntil" : "2027-02-28",
+          "visits" : [
+            {
+              "id" : "visit-1",
+              "kind" : "THERAPY",
+              "occurredAt" : "2027-01-12T09:30:00.000Z",
+              "practitioner" : {
+                "name" : "Dr. A",
+                "practice" : null,
+                "specialty" : "PHYSIOTHERAPY"
+              },
+              "preparation" : {
+                "basis" : "later_rule",
+                "capped" : "no",
+                "from" : "2026-10-01",
+                "since" : {
+                  "kind" : 7,
+                  "occurredAt" : "2026-10-01T08:00:00.000Z",
+                  "practitionerName" : "Dr. A"
+                },
+                "to" : "2027-01-12"
+              },
+              "series" : {
+                "id" : "series-1",
+                "plannedSessions" : 6,
+                "sessionNumber" : 3,
+                "title" : "Back"
+              },
+              "status" : "PLANNED"
+            },
+            {
+              "id" : "broken"
+            }
+          ]
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "episodeId" : "ep-1",
+        "kind" : "THERAPY",
+        "note" : "mornings",
+        "plannedSessions" : 6,
+        "prescriberId" : "doc-a",
+        "startsOn" : "2026-12-23",
+        "title" : "Back"
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/treatment-series",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "condition" : {
+            "id" : "ep-1",
+            "label" : "Back pain",
+            "redacted" : false
+          },
+          "endedOn" : null,
+          "firstSessionAt" : "2026-12-02T09:30:00.000Z",
+          "id" : "series-1",
+          "kind" : "THERAPY",
+          "nextSessionAt" : "2027-01-12T09:30:00.000Z",
+          "note" : "mornings",
+          "performer" : {
+            "name" : "nobody"
+          },
+          "plannedSessions" : 6,
+          "prescriber" : {
+            "id" : "doc-a",
+            "name" : " ",
+            "practice" : "Practice A"
+          },
+          "sessions" : {
+            "booked" : 1,
+            "cancelled" : 0,
+            "done" : 2,
+            "remaining" : 4
+          },
+          "startsOn" : "2026-12-01",
+          "status" : "ACTIVE",
+          "title" : "Back",
+          "validUntil" : "2027-02-28",
+          "visits" : [
+            {
+              "id" : "visit-1",
+              "kind" : "THERAPY",
+              "occurredAt" : "2027-01-12T09:30:00.000Z",
+              "practitioner" : {
+                "name" : "Dr. A",
+                "practice" : null,
+                "specialty" : "PHYSIOTHERAPY"
+              },
+              "preparation" : {
+                "basis" : "later_rule",
+                "capped" : "no",
+                "from" : "2026-10-01",
+                "since" : {
+                  "kind" : 7,
+                  "occurredAt" : "2026-10-01T08:00:00.000Z",
+                  "practitionerName" : "Dr. A"
+                },
+                "to" : "2027-01-12"
+              },
+              "series" : {
+                "id" : "series-1",
+                "plannedSessions" : 6,
+                "sessionNumber" : 3,
+                "title" : "Back"
+              },
+              "status" : "PLANNED"
+            },
+            {
+              "id" : "broken"
+            }
+          ]
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "note" : null,
+        "plannedSessions" : null,
+        "prescriberId" : null,
+        "title" : "Shoulder",
+        "validUntil" : null
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "PATCH",
+      "path" : "/api/treatment-series/series-1",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "condition" : {
+            "id" : "ep-1",
+            "label" : "Back pain",
+            "redacted" : false
+          },
+          "endedOn" : null,
+          "firstSessionAt" : "2026-12-02T09:30:00.000Z",
+          "id" : "series-1",
+          "kind" : "THERAPY",
+          "nextSessionAt" : "2027-01-12T09:30:00.000Z",
+          "note" : "mornings",
+          "performer" : {
+            "name" : "nobody"
+          },
+          "plannedSessions" : 6,
+          "prescriber" : {
+            "id" : "doc-a",
+            "name" : " ",
+            "practice" : "Practice A"
+          },
+          "sessions" : {
+            "booked" : 1,
+            "cancelled" : 0,
+            "done" : 2,
+            "remaining" : 4
+          },
+          "startsOn" : "2026-12-01",
+          "status" : "ACTIVE",
+          "title" : "Back",
+          "validUntil" : "2027-02-28",
+          "visits" : [
+            {
+              "id" : "visit-1",
+              "kind" : "THERAPY",
+              "occurredAt" : "2027-01-12T09:30:00.000Z",
+              "practitioner" : {
+                "name" : "Dr. A",
+                "practice" : null,
+                "specialty" : "PHYSIOTHERAPY"
+              },
+              "preparation" : {
+                "basis" : "later_rule",
+                "capped" : "no",
+                "from" : "2026-10-01",
+                "since" : {
+                  "kind" : 7,
+                  "occurredAt" : "2026-10-01T08:00:00.000Z",
+                  "practitionerName" : "Dr. A"
+                },
+                "to" : "2027-01-12"
+              },
+              "series" : {
+                "id" : "series-1",
+                "plannedSessions" : 6,
+                "sessionNumber" : 3,
+                "title" : "Back"
+              },
+              "status" : "PLANNED"
+            },
+            {
+              "id" : "broken"
+            }
+          ]
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "endedOn" : "2026-12-23"
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "PATCH",
+      "path" : "/api/treatment-series/series-1",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "condition" : {
+            "id" : "ep-1",
+            "label" : "Back pain",
+            "redacted" : false
+          },
+          "endedOn" : null,
+          "firstSessionAt" : "2026-12-02T09:30:00.000Z",
+          "id" : "series-1",
+          "kind" : "THERAPY",
+          "nextSessionAt" : "2027-01-12T09:30:00.000Z",
+          "note" : "mornings",
+          "performer" : {
+            "name" : "nobody"
+          },
+          "plannedSessions" : 6,
+          "prescriber" : {
+            "id" : "doc-a",
+            "name" : " ",
+            "practice" : "Practice A"
+          },
+          "sessions" : {
+            "booked" : 1,
+            "cancelled" : 0,
+            "done" : 2,
+            "remaining" : 4
+          },
+          "startsOn" : "2026-12-01",
+          "status" : "ACTIVE",
+          "title" : "Back",
+          "validUntil" : "2027-02-28",
+          "visits" : [
+            {
+              "id" : "visit-1",
+              "kind" : "THERAPY",
+              "occurredAt" : "2027-01-12T09:30:00.000Z",
+              "practitioner" : {
+                "name" : "Dr. A",
+                "practice" : null,
+                "specialty" : "PHYSIOTHERAPY"
+              },
+              "preparation" : {
+                "basis" : "later_rule",
+                "capped" : "no",
+                "from" : "2026-10-01",
+                "since" : {
+                  "kind" : 7,
+                  "occurredAt" : "2026-10-01T08:00:00.000Z",
+                  "practitionerName" : "Dr. A"
+                },
+                "to" : "2027-01-12"
+              },
+              "series" : {
+                "id" : "series-1",
+                "plannedSessions" : 6,
+                "sessionNumber" : 3,
+                "title" : "Back"
+              },
+              "status" : "PLANNED"
+            },
+            {
+              "id" : "broken"
+            }
+          ]
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "endedOn" : null
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "PATCH",
+      "path" : "/api/treatment-series/series-1",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "condition" : {
+            "id" : "ep-1",
+            "label" : "Back pain",
+            "redacted" : false
+          },
+          "endedOn" : null,
+          "firstSessionAt" : "2026-12-02T09:30:00.000Z",
+          "id" : "series-1",
+          "kind" : "THERAPY",
+          "nextSessionAt" : "2027-01-12T09:30:00.000Z",
+          "note" : "mornings",
+          "performer" : {
+            "name" : "nobody"
+          },
+          "plannedSessions" : 6,
+          "prescriber" : {
+            "id" : "doc-a",
+            "name" : " ",
+            "practice" : "Practice A"
+          },
+          "sessions" : {
+            "booked" : 1,
+            "cancelled" : 0,
+            "done" : 2,
+            "remaining" : 4
+          },
+          "startsOn" : "2026-12-01",
+          "status" : "ACTIVE",
+          "title" : "Back",
+          "validUntil" : "2027-02-28",
+          "visits" : [
+            {
+              "id" : "visit-1",
+              "kind" : "THERAPY",
+              "occurredAt" : "2027-01-12T09:30:00.000Z",
+              "practitioner" : {
+                "name" : "Dr. A",
+                "practice" : null,
+                "specialty" : "PHYSIOTHERAPY"
+              },
+              "preparation" : {
+                "basis" : "later_rule",
+                "capped" : "no",
+                "from" : "2026-10-01",
+                "since" : {
+                  "kind" : 7,
+                  "occurredAt" : "2026-10-01T08:00:00.000Z",
+                  "practitionerName" : "Dr. A"
+                },
+                "to" : "2027-01-12"
+              },
+              "series" : {
+                "id" : "series-1",
+                "plannedSessions" : 6,
+                "sessionNumber" : 3,
+                "title" : "Back"
+              },
+              "status" : "PLANNED"
+            },
+            {
+              "id" : "broken"
+            }
+          ]
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "kind" : "THERAPY",
+        "occurredAt" : "2026-12-23T06:00:00Z",
+        "seriesId" : "series-1",
+        "status" : "DONE"
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "00000000-0000-4000-8000-000000000001",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/encounters",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "id" : "visit-1",
+          "kind" : "THERAPY",
+          "occurredAt" : "2027-01-12T09:30:00.000Z",
+          "practitioner" : {
+            "name" : "Dr. A",
+            "practice" : null,
+            "specialty" : "PHYSIOTHERAPY"
+          },
+          "preparation" : {
+            "basis" : "later_rule",
+            "capped" : "no",
+            "from" : "2026-10-01",
+            "since" : {
+              "kind" : 7,
+              "occurredAt" : "2026-10-01T08:00:00.000Z",
+              "practitionerName" : "Dr. A"
+            },
+            "to" : "2027-01-12"
+          },
+          "series" : {
+            "id" : "series-1",
+            "plannedSessions" : 6,
+            "sessionNumber" : 3,
+            "title" : "Back"
+          },
+          "status" : "PLANNED"
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "seriesId" : null,
+        "status" : "DONE"
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "PATCH",
+      "path" : "/api/encounters/visit-1",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "id" : "visit-1",
+          "kind" : "THERAPY",
+          "occurredAt" : "2027-01-12T09:30:00.000Z",
+          "practitioner" : {
+            "name" : "Dr. A",
+            "practice" : null,
+            "specialty" : "PHYSIOTHERAPY"
+          },
+          "preparation" : {
+            "basis" : "later_rule",
+            "capped" : "no",
+            "from" : "2026-10-01",
+            "since" : {
+              "kind" : 7,
+              "occurredAt" : "2026-10-01T08:00:00.000Z",
+              "practitionerName" : "Dr. A"
+            },
+            "to" : "2027-01-12"
+          },
+          "series" : {
+            "id" : "series-1",
+            "plannedSessions" : 6,
+            "sessionNumber" : 3,
+            "title" : "Back"
+          },
+          "status" : "PLANNED"
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/practitioners",
+      "query" : [
+        [
+          "limit",
+          "200"
+        ]
+      ],
+      "response" : {
+        "data" : [
+          {
+            "id" : "doc-a",
+            "name" : "Dr. A",
+            "practice" : null,
+            "specialty" : "PHYSIOTHERAPY"
+          },
+          {
+            "name" : "nobody"
+          }
+        ],
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "DELETE",
+      "path" : "/api/treatment-series/series-1",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "deleted" : true
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/measurement-reminders",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : [
+          {
+            "anchorDate" : "2026-01-01T00:00:00.000Z",
+            "enabled" : true,
+            "endsOn" : null,
+            "id" : "rem-1",
+            "intervalDays" : 180,
+            "label" : "Teeth",
+            "lastSatisfiedAt" : "2026-07-01T08:00:00.000Z",
+            "lastSkippedAt" : "2026-06-01T08:00:00.000Z",
+            "location" : "Clinic",
+            "measurementType" : null,
+            "nextDueAt" : "2027-01-01T08:00:00.000Z",
+            "notifyHour" : 9,
+            "origin" : "LATER",
+            "rrule" : null,
+            "skipCount" : 1,
+            "snoozedUntil" : null
+          }
+        ],
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "anchorDate" : "2026-12-23T06:00:00Z",
+        "enabled" : true,
+        "intervalDays" : 180,
+        "label" : "Teeth",
+        "notifyHour" : 9
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/measurement-reminders",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "anchorDate" : "2026-01-01T00:00:00.000Z",
+          "enabled" : true,
+          "endsOn" : null,
+          "id" : "rem-1",
+          "intervalDays" : 180,
+          "label" : "Teeth",
+          "lastSatisfiedAt" : "2026-07-01T08:00:00.000Z",
+          "lastSkippedAt" : "2026-06-01T08:00:00.000Z",
+          "location" : "Clinic",
+          "measurementType" : null,
+          "nextDueAt" : "2027-01-01T08:00:00.000Z",
+          "notifyHour" : 9,
+          "origin" : "LATER",
+          "rrule" : null,
+          "skipCount" : 1,
+          "snoozedUntil" : null
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "enabled" : false,
+        "label" : "Blood",
+        "location" : "Clinic",
+        "measurementType" : "WEIGHT",
+        "notifyHour" : 8,
+        "rrule" : "FREQ=YEARLY"
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/measurement-reminders",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "anchorDate" : "2026-01-01T00:00:00.000Z",
+          "enabled" : true,
+          "endsOn" : null,
+          "id" : "rem-1",
+          "intervalDays" : 180,
+          "label" : "Teeth",
+          "lastSatisfiedAt" : "2026-07-01T08:00:00.000Z",
+          "lastSkippedAt" : "2026-06-01T08:00:00.000Z",
+          "location" : "Clinic",
+          "measurementType" : null,
+          "nextDueAt" : "2027-01-01T08:00:00.000Z",
+          "notifyHour" : 9,
+          "origin" : "LATER",
+          "rrule" : null,
+          "skipCount" : 1,
+          "snoozedUntil" : null
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "anchorDate" : "2026-12-23T06:00:00Z",
+        "intervalDays" : null,
+        "label" : "Teeth",
+        "location" : null,
+        "rrule" : "FREQ=YEARLY"
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "PATCH",
+      "path" : "/api/measurement-reminders/rem-1",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "anchorDate" : "2026-01-01T00:00:00.000Z",
+          "enabled" : true,
+          "endsOn" : null,
+          "id" : "rem-1",
+          "intervalDays" : 180,
+          "label" : "Teeth",
+          "lastSatisfiedAt" : "2026-07-01T08:00:00.000Z",
+          "lastSkippedAt" : "2026-06-01T08:00:00.000Z",
+          "location" : "Clinic",
+          "measurementType" : null,
+          "nextDueAt" : "2027-01-01T08:00:00.000Z",
+          "notifyHour" : 9,
+          "origin" : "LATER",
+          "rrule" : null,
+          "skipCount" : 1,
+          "snoozedUntil" : null
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/measurement-reminders/rem-1/satisfy",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "anchorDate" : "2026-01-01T00:00:00.000Z",
+          "enabled" : true,
+          "endsOn" : null,
+          "id" : "rem-1",
+          "intervalDays" : 180,
+          "label" : "Teeth",
+          "lastSatisfiedAt" : "2026-07-01T08:00:00.000Z",
+          "lastSkippedAt" : "2026-06-01T08:00:00.000Z",
+          "location" : "Clinic",
+          "measurementType" : null,
+          "nextDueAt" : "2027-01-01T08:00:00.000Z",
+          "notifyHour" : 9,
+          "origin" : "LATER",
+          "rrule" : null,
+          "skipCount" : 1,
+          "snoozedUntil" : null
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/measurement-reminders/rem-1/complete",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "completed" : false,
+          "reminder" : {
+            "anchorDate" : "2026-01-01T00:00:00.000Z",
+            "enabled" : true,
+            "endsOn" : null,
+            "id" : "rem-1",
+            "intervalDays" : 180,
+            "label" : "Teeth",
+            "lastSatisfiedAt" : "2026-07-01T08:00:00.000Z",
+            "lastSkippedAt" : "2026-06-01T08:00:00.000Z",
+            "location" : "Clinic",
+            "measurementType" : null,
+            "nextDueAt" : "2027-01-01T08:00:00.000Z",
+            "notifyHour" : 9,
+            "origin" : "LATER",
+            "rrule" : null,
+            "skipCount" : 1,
+            "snoozedUntil" : null
+          }
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/measurement-reminders/rem-1/skip",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "reminder" : {
+            "anchorDate" : "2026-01-01T00:00:00.000Z",
+            "enabled" : true,
+            "endsOn" : null,
+            "id" : "rem-1",
+            "intervalDays" : 180,
+            "label" : "Teeth",
+            "lastSatisfiedAt" : "2026-07-01T08:00:00.000Z",
+            "lastSkippedAt" : "2026-06-01T08:00:00.000Z",
+            "location" : "Clinic",
+            "measurementType" : null,
+            "nextDueAt" : "2027-01-01T08:00:00.000Z",
+            "notifyHour" : 9,
+            "origin" : "LATER",
+            "rrule" : null,
+            "skipCount" : 1,
+            "snoozedUntil" : null
+          },
+          "skipped" : true
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "until" : "2027-01-04"
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/measurement-reminders/rem-1/snooze",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "reminder" : {
+            "anchorDate" : "2026-01-01T00:00:00.000Z",
+            "enabled" : true,
+            "endsOn" : null,
+            "id" : "rem-1",
+            "intervalDays" : 180,
+            "label" : "Teeth",
+            "lastSatisfiedAt" : "2026-07-01T08:00:00.000Z",
+            "lastSkippedAt" : "2026-06-01T08:00:00.000Z",
+            "location" : "Clinic",
+            "measurementType" : null,
+            "nextDueAt" : "2027-01-01T08:00:00.000Z",
+            "notifyHour" : 9,
+            "origin" : "LATER",
+            "rrule" : null,
+            "skipCount" : 1,
+            "snoozedUntil" : null
+          }
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/measurement-reminders/rem-1/history",
+      "query" : [
+        [
+          "limit",
+          "20"
+        ],
+        [
+          "offset",
+          "0"
+        ]
+      ],
+      "response" : {
+        "data" : {
+          "events" : [
+            {
+              "createdAt" : "2026-07-01T08:00:01.000Z",
+              "id" : "ev-1",
+              "kind" : "SATISFIED",
+              "occurredAt" : "2026-07-01T08:00:00.000Z",
+              "onTime" : true,
+              "source" : "later_path"
+            }
+          ],
+          "meta" : {
+            "limit" : 20,
+            "offset" : 0,
+            "total" : 1
+          }
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "DELETE",
+      "path" : "/api/measurement-reminders/rem-1",
+      "query" : [
+
+      ],
+      "response" : null,
+      "status" : 204
+    }
+  ],
+  "flow" : "body.visits",
+  "moment" : "2026-12-24T01:52:08Z",
+  "said" : [
+    "visit-1|2027-01-12T09:30:00Z|PLANNED|PHYSIOTHERAPY|2026-10-01|-|false",
+    "Back|3|6",
+    "2026-10-01|1|Ramipril|2",
+    "series-1|Back|6|true|4|2027-01-12T09:30:00Z|Practice A|-|Back pain",
+    "1",
+    "doc-a|Dr. A",
+    "rem-1|Teeth|180|unknown|2027-01-01T08:00:00Z|1|true",
+    "false",
+    "true",
+    "1|SATISFIED|later_path|true"
+  ]
+}

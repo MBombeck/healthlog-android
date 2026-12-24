@@ -1,0 +1,963 @@
+{
+  "exchanges" : [
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/documents/inbound",
+      "query" : [
+        [
+          "q",
+          "iron"
+        ],
+        [
+          "kind",
+          "LAB_RESULT"
+        ],
+        [
+          "kind",
+          "IMAGING"
+        ],
+        [
+          "episodeId",
+          "ep-1"
+        ],
+        [
+          "year",
+          "2026"
+        ],
+        [
+          "sort",
+          "documentDate"
+        ],
+        [
+          "order",
+          "desc"
+        ],
+        [
+          "limit",
+          "20"
+        ],
+        [
+          "cursor",
+          "c-1"
+        ]
+      ],
+      "response" : {
+        "data" : {
+          "documents" : [
+            {
+              "byteSize" : 120345,
+              "conditionLinks" : [
+                {
+                  "episodeId" : "ep-1",
+                  "name" : "Cold"
+                }
+              ],
+              "createdAt" : "2026-12-02T08:00:00.000Z",
+              "documentDate" : "2026-12-01",
+              "errorReason" : null,
+              "factCount" : 2,
+              "filename" : "scan.pdf",
+              "id" : "doc-1",
+              "kind" : "LAB_RESULT",
+              "mimeType" : "application/pdf",
+              "pendingCount" : 1,
+              "providerType" : null,
+              "reportDate" : null,
+              "servingClass" : "inline",
+              "status" : "STORED",
+              "title" : "Blood count",
+              "updatedAt" : "2026-12-02T08:00:00.000Z"
+            },
+            {
+              "kind" : "IMAGING"
+            }
+          ],
+          "nextCursor" : "next-1"
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/documents/inbound/usage",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "acceptedExtensions" : [
+            "pdf",
+            "jpg"
+          ],
+          "assistAvailable" : true,
+          "contentIndex" : {
+            "enabled" : true,
+            "indexedCount" : 3,
+            "totalCount" : 4
+          },
+          "deletedCount" : 1,
+          "linkedEpisodes" : [
+            {
+              "episodeId" : "ep-1",
+              "name" : "Cold"
+            }
+          ],
+          "maxFileBytes" : 20000000,
+          "quotaBytes" : 5000000000,
+          "usedBytes" : 1000
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/documents/inbound/doc-1",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "document" : {
+            "byteSize" : 120345,
+            "conditionLinks" : [
+              {
+                "episodeId" : "ep-1",
+                "name" : "Cold"
+              }
+            ],
+            "createdAt" : "2026-12-02T08:00:00.000Z",
+            "documentDate" : "2026-12-01",
+            "errorReason" : null,
+            "factCount" : 2,
+            "filename" : "scan.pdf",
+            "id" : "doc-1",
+            "kind" : "LAB_RESULT",
+            "mimeType" : "application/pdf",
+            "pendingCount" : 1,
+            "providerType" : null,
+            "reportDate" : null,
+            "servingClass" : "inline",
+            "status" : "STORED",
+            "title" : "Blood count",
+            "updatedAt" : "2026-12-02T08:00:00.000Z"
+          },
+          "facts" : [
+            {
+              "committedRecordId" : null,
+              "committedRecordType" : null,
+              "confidence" : 0.80000000000000004,
+              "data" : {
+                "name" : "Ferritin",
+                "value" : 21.5
+              },
+              "factType" : "OBSERVATION",
+              "id" : "fact-1",
+              "needsReview" : true,
+              "provenance" : {
+                "confidence" : 0.80000000000000004,
+                "page" : 1,
+                "sourceText" : "Ferritin 21,5"
+              },
+              "status" : "PENDING"
+            }
+          ]
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "title" : "Blood count"
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "PATCH",
+      "path" : "/api/documents/inbound/doc-1",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "document" : {
+            "byteSize" : 120345,
+            "conditionLinks" : [
+              {
+                "episodeId" : "ep-1",
+                "name" : "Cold"
+              }
+            ],
+            "createdAt" : "2026-12-02T08:00:00.000Z",
+            "documentDate" : "2026-12-01",
+            "errorReason" : null,
+            "factCount" : 2,
+            "filename" : "scan.pdf",
+            "id" : "doc-1",
+            "kind" : "LAB_RESULT",
+            "mimeType" : "application/pdf",
+            "pendingCount" : 1,
+            "providerType" : null,
+            "reportDate" : null,
+            "servingClass" : "inline",
+            "status" : "STORED",
+            "title" : "Blood count",
+            "updatedAt" : "2026-12-02T08:00:00.000Z"
+          },
+          "facts" : [
+            {
+              "committedRecordId" : null,
+              "committedRecordType" : null,
+              "confidence" : 0.80000000000000004,
+              "data" : {
+                "name" : "Ferritin",
+                "value" : 21.5
+              },
+              "factType" : "OBSERVATION",
+              "id" : "fact-1",
+              "needsReview" : true,
+              "provenance" : {
+                "confidence" : 0.80000000000000004,
+                "page" : 1,
+                "sourceText" : "Ferritin 21,5"
+              },
+              "status" : "PENDING"
+            }
+          ]
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "title" : null
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "PATCH",
+      "path" : "/api/documents/inbound/doc-1",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "document" : {
+            "byteSize" : 120345,
+            "conditionLinks" : [
+              {
+                "episodeId" : "ep-1",
+                "name" : "Cold"
+              }
+            ],
+            "createdAt" : "2026-12-02T08:00:00.000Z",
+            "documentDate" : "2026-12-01",
+            "errorReason" : null,
+            "factCount" : 2,
+            "filename" : "scan.pdf",
+            "id" : "doc-1",
+            "kind" : "LAB_RESULT",
+            "mimeType" : "application/pdf",
+            "pendingCount" : 1,
+            "providerType" : null,
+            "reportDate" : null,
+            "servingClass" : "inline",
+            "status" : "STORED",
+            "title" : "Blood count",
+            "updatedAt" : "2026-12-02T08:00:00.000Z"
+          },
+          "facts" : [
+            {
+              "committedRecordId" : null,
+              "committedRecordType" : null,
+              "confidence" : 0.80000000000000004,
+              "data" : {
+                "name" : "Ferritin",
+                "value" : 21.5
+              },
+              "factType" : "OBSERVATION",
+              "id" : "fact-1",
+              "needsReview" : true,
+              "provenance" : {
+                "confidence" : 0.80000000000000004,
+                "page" : 1,
+                "sourceText" : "Ferritin 21,5"
+              },
+              "status" : "PENDING"
+            }
+          ]
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "kind" : "IMAGING"
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "PATCH",
+      "path" : "/api/documents/inbound/doc-1",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "document" : {
+            "byteSize" : 120345,
+            "conditionLinks" : [
+              {
+                "episodeId" : "ep-1",
+                "name" : "Cold"
+              }
+            ],
+            "createdAt" : "2026-12-02T08:00:00.000Z",
+            "documentDate" : "2026-12-01",
+            "errorReason" : null,
+            "factCount" : 2,
+            "filename" : "scan.pdf",
+            "id" : "doc-1",
+            "kind" : "LAB_RESULT",
+            "mimeType" : "application/pdf",
+            "pendingCount" : 1,
+            "providerType" : null,
+            "reportDate" : null,
+            "servingClass" : "inline",
+            "status" : "STORED",
+            "title" : "Blood count",
+            "updatedAt" : "2026-12-02T08:00:00.000Z"
+          },
+          "facts" : [
+            {
+              "committedRecordId" : null,
+              "committedRecordType" : null,
+              "confidence" : 0.80000000000000004,
+              "data" : {
+                "name" : "Ferritin",
+                "value" : 21.5
+              },
+              "factType" : "OBSERVATION",
+              "id" : "fact-1",
+              "needsReview" : true,
+              "provenance" : {
+                "confidence" : 0.80000000000000004,
+                "page" : 1,
+                "sourceText" : "Ferritin 21,5"
+              },
+              "status" : "PENDING"
+            }
+          ]
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "documentDate" : "2026-12-01"
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "PATCH",
+      "path" : "/api/documents/inbound/doc-1",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "document" : {
+            "byteSize" : 120345,
+            "conditionLinks" : [
+              {
+                "episodeId" : "ep-1",
+                "name" : "Cold"
+              }
+            ],
+            "createdAt" : "2026-12-02T08:00:00.000Z",
+            "documentDate" : "2026-12-01",
+            "errorReason" : null,
+            "factCount" : 2,
+            "filename" : "scan.pdf",
+            "id" : "doc-1",
+            "kind" : "LAB_RESULT",
+            "mimeType" : "application/pdf",
+            "pendingCount" : 1,
+            "providerType" : null,
+            "reportDate" : null,
+            "servingClass" : "inline",
+            "status" : "STORED",
+            "title" : "Blood count",
+            "updatedAt" : "2026-12-02T08:00:00.000Z"
+          },
+          "facts" : [
+            {
+              "committedRecordId" : null,
+              "committedRecordType" : null,
+              "confidence" : 0.80000000000000004,
+              "data" : {
+                "name" : "Ferritin",
+                "value" : 21.5
+              },
+              "factType" : "OBSERVATION",
+              "id" : "fact-1",
+              "needsReview" : true,
+              "provenance" : {
+                "confidence" : 0.80000000000000004,
+                "page" : 1,
+                "sourceText" : "Ferritin 21,5"
+              },
+              "status" : "PENDING"
+            }
+          ]
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "episodeIds" : [
+          "ep-1"
+        ]
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "PATCH",
+      "path" : "/api/documents/inbound/doc-1",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "document" : {
+            "byteSize" : 120345,
+            "conditionLinks" : [
+              {
+                "episodeId" : "ep-1",
+                "name" : "Cold"
+              }
+            ],
+            "createdAt" : "2026-12-02T08:00:00.000Z",
+            "documentDate" : "2026-12-01",
+            "errorReason" : null,
+            "factCount" : 2,
+            "filename" : "scan.pdf",
+            "id" : "doc-1",
+            "kind" : "LAB_RESULT",
+            "mimeType" : "application/pdf",
+            "pendingCount" : 1,
+            "providerType" : null,
+            "reportDate" : null,
+            "servingClass" : "inline",
+            "status" : "STORED",
+            "title" : "Blood count",
+            "updatedAt" : "2026-12-02T08:00:00.000Z"
+          },
+          "facts" : [
+            {
+              "committedRecordId" : null,
+              "committedRecordType" : null,
+              "confidence" : 0.80000000000000004,
+              "data" : {
+                "name" : "Ferritin",
+                "value" : 21.5
+              },
+              "factType" : "OBSERVATION",
+              "id" : "fact-1",
+              "needsReview" : true,
+              "provenance" : {
+                "confidence" : 0.80000000000000004,
+                "page" : 1,
+                "sourceText" : "Ferritin 21,5"
+              },
+              "status" : "PENDING"
+            }
+          ]
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "DELETE",
+      "path" : "/api/documents/inbound/doc-1",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "discarded" : true
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/documents/inbound/doc-1/restore",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "document" : {
+            "byteSize" : 120345,
+            "conditionLinks" : [
+              {
+                "episodeId" : "ep-1",
+                "name" : "Cold"
+              }
+            ],
+            "createdAt" : "2026-12-02T08:00:00.000Z",
+            "documentDate" : "2026-12-01",
+            "errorReason" : null,
+            "factCount" : 2,
+            "filename" : "scan.pdf",
+            "id" : "doc-1",
+            "kind" : "LAB_RESULT",
+            "mimeType" : "application/pdf",
+            "pendingCount" : 1,
+            "providerType" : null,
+            "reportDate" : null,
+            "servingClass" : "inline",
+            "status" : "STORED",
+            "title" : "Blood count",
+            "updatedAt" : "2026-12-02T08:00:00.000Z"
+          },
+          "facts" : [
+            {
+              "committedRecordId" : null,
+              "committedRecordType" : null,
+              "confidence" : 0.80000000000000004,
+              "data" : {
+                "name" : "Ferritin",
+                "value" : 21.5
+              },
+              "factType" : "OBSERVATION",
+              "id" : "fact-1",
+              "needsReview" : true,
+              "provenance" : {
+                "confidence" : 0.80000000000000004,
+                "page" : 1,
+                "sourceText" : "Ferritin 21,5"
+              },
+              "status" : "PENDING"
+            }
+          ]
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "action" : "linkEpisode",
+        "episodeId" : "ep-1",
+        "ids" : [
+          "doc-1",
+          "doc-2"
+        ]
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/documents/inbound/bulk",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "results" : [
+            {
+              "error" : null,
+              "id" : "doc-1",
+              "ok" : true
+            },
+            {
+              "error" : "not_found",
+              "id" : "doc-2",
+              "ok" : false
+            }
+          ]
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "action" : "setKind",
+        "ids" : [
+          "doc-1"
+        ],
+        "kind" : "REFERRAL"
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/documents/inbound/bulk",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "results" : [
+            {
+              "error" : null,
+              "id" : "doc-1",
+              "ok" : true
+            },
+            {
+              "error" : "not_found",
+              "id" : "doc-2",
+              "ok" : false
+            }
+          ]
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/documents/inbound/deleted",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "documents" : [
+            {
+              "deletedAt" : "2026-12-20T08:00:00.000Z",
+              "filename" : "a.pdf",
+              "id" : "doc-9",
+              "kind" : "later_kind",
+              "purgeAt" : "2027-01-19T08:00:00.000Z",
+              "title" : "Old letter"
+            }
+          ],
+          "graceDays" : 30
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/documents/inbound/doc-9/purge",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "id" : "doc-9",
+          "purged" : true
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/documents/inbound/doc-1/suggest",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "suggestions" : {
+            "documentDate" : "2026-12-01",
+            "kind" : "LAB_RESULT",
+            "title" : "Blood count"
+          }
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/documents/inbound/doc-1/summary",
+      "query" : [
+        [
+          "mode",
+          "summary"
+        ]
+      ],
+      "response" : {
+        "data" : {
+          "summary" : "Iron is low.",
+          "text" : null
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "kind" : "LAB_RESULT",
+        "mode" : "text",
+        "text" : "Ferritin 21,5"
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/documents/inbound/doc-1/summary",
+      "query" : [
+        [
+          "mode",
+          "text"
+        ]
+      ],
+      "response" : {
+        "data" : {
+          "summary" : "Iron is low.",
+          "text" : null
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/documents/inbound/doc-1/chat",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "conversations" : [
+            {
+              "id" : "chat-1",
+              "messageCount" : 2,
+              "title" : "Iron",
+              "updatedAt" : "2026-12-22T08:00:00.000Z"
+            }
+          ]
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/record-settings/documents",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "recordId" : "hermetic-user",
+          "settings" : {
+            "autoAiRead" : true
+          }
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "autoAiRead" : false
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "PATCH",
+      "path" : "/api/record-settings/documents",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "recordId" : "hermetic-user",
+          "settings" : {
+            "autoAiRead" : true
+          }
+        },
+        "error" : null
+      },
+      "status" : 200
+    }
+  ],
+  "flow" : "body.documents",
+  "moment" : "2026-12-24T01:52:08Z",
+  "said" : [
+    "doc-1|LAB_RESULT|Blood count|120345|STORED|1|inline",
+    "|IMAGING|-|0|STORED|0|attachment",
+    "next-1",
+    "1000|5000000000|pdf,jpg|true|3|1",
+    "OBSERVATION|1|2",
+    "true",
+    "doc-1:true,doc-2:false",
+    "OTHER|30",
+    "true",
+    "Blood count|LAB_RESULT|2026-12-01",
+    "Iron is low.",
+    "Iron|2",
+    "true",
+    "true"
+  ]
+}

@@ -4,6 +4,8 @@ import dev.healthlog.android.models.GlucoseContext
 import dev.healthlog.android.models.InjectionSite
 import dev.healthlog.android.models.Measurement
 import dev.healthlog.android.models.MeasurementPatch
+import dev.healthlog.android.models.MeasurementReminderCreate
+import dev.healthlog.android.models.MeasurementReminderUpdate
 import dev.healthlog.android.models.MeasurementSource
 import dev.healthlog.android.models.MeasurementValue
 import dev.healthlog.android.models.MedicationContainerType
@@ -16,8 +18,11 @@ import dev.healthlog.android.models.NutrientPersonalTarget
 import dev.healthlog.android.models.NutrientTargetDirection
 import dev.healthlog.android.models.NutrientTargetsPatchDTO
 import dev.healthlog.android.models.NutrientWaterWriteMode
+import dev.healthlog.android.models.ReminderCadence
+import dev.healthlog.android.models.SeriesVisitDraft
 import dev.healthlog.android.models.ThresholdMetric
 import dev.healthlog.android.models.ThresholdRange
+import dev.healthlog.android.models.TreatmentSeriesDraft
 import dev.healthlog.android.models.WorkoutsListLayoutPut
 import dev.healthlog.android.models.WorkoutsSummaryLayout
 import dev.healthlog.android.models.custommetrics.CustomMetricCreate
@@ -43,6 +48,7 @@ import dev.healthlog.android.repositories.DocumentAIConsentLease
 import dev.healthlog.android.repositories.DocumentAIConsentLeaseProvider
 import dev.healthlog.android.repositories.DocumentListFilter
 import dev.healthlog.android.repositories.DocumentsRepository
+import dev.healthlog.android.repositories.EncountersRepository
 import dev.healthlog.android.repositories.EnergyBalanceRepository
 import dev.healthlog.android.repositories.Glp1DoseChangeCreate
 import dev.healthlog.android.repositories.Glp1DoseChangePatch
@@ -50,11 +56,13 @@ import dev.healthlog.android.repositories.Glp1DoseChangeRepository
 import dev.healthlog.android.repositories.ImagingRepository
 import dev.healthlog.android.repositories.InjectionSitePrefsRepository
 import dev.healthlog.android.repositories.LabsRepository
+import dev.healthlog.android.repositories.MeasurementReminderRepository
 import dev.healthlog.android.repositories.MeasurementsRepository
 import dev.healthlog.android.repositories.MedicationTherapyLogRepository
 import dev.healthlog.android.repositories.MedicationsRepository
 import dev.healthlog.android.repositories.NutrientReadRepository
 import dev.healthlog.android.repositories.RecordSettingsRepository
+import dev.healthlog.android.repositories.TreatmentSeriesRepository
 import dev.healthlog.android.repositories.UserThresholdsRepository
 import dev.healthlog.android.repositories.WorkoutRoutesSettingRepository
 import dev.healthlog.android.repositories.WorkoutsRepository
@@ -375,5 +383,76 @@ class BodyDataReplayTest : ReplayTest() {
         val routes = WorkoutRoutesSettingRepository(w.api)
         say(routes.fetch().storeWorkoutRoutes)
         routes.update(storeWorkoutRoutes = false)
+    }
+
+    @Test
+    fun visits() = flow("body.visits") { w, _ ->
+        val encounters = EncountersRepository(w.api)
+        for (row in encounters.upcoming().upcoming) {
+            say(
+                row.id, wire(row.occurredAt), row.status ?: "-", row.practitioner?.specialty ?: "-", row.preparation?.from ?: "-",
+                row.preparation?.since?.kind ?: "-", row.preparation?.capped ?: false,
+            )
+            say(row.series?.title ?: "-", row.series?.sessionNumber ?: -1, row.series?.plannedSessions ?: -1)
+        }
+        val notable = encounters.notableSinceLastVisit()
+        say(notable.from, notable.observations.size, notable.changes.firstOrNull()?.title ?: "-", notable.changes.firstOrNull()?.count ?: -1)
+        val repo = TreatmentSeriesRepository(w.api)
+        for (row in repo.list()) {
+            say(
+                row.id, row.title ?: "-", row.plannedSessions ?: -1, row.isOpen, row.sessions?.remaining ?: -1,
+                wire(row.nextSessionAt), row.prescriber?.displayName ?: "-", row.performer?.id ?: "-",
+                row.condition?.label ?: "-",
+            )
+        }
+        val series = repo.series("series-1")
+        say(series.visits.size)
+        val draft = TreatmentSeriesDraft.of(today = now).copy(title = " Back ", prescriberId = "doc-a", episodeId = "ep-1", note = " mornings ")
+        repo.create(draft.createBody())
+        val change = TreatmentSeriesDraft.of(editing = series, today = now)
+            .copy(title = "Shoulder", plannedSessions = null, validUntil = null, prescriberId = null, note = "")
+        repo.update("series-1", change.patch(against = series))
+        repo.update("series-1", TreatmentSeriesDraft.endBody(ended = true, today = now))
+        repo.update("series-1", TreatmentSeriesDraft.endBody(ended = false, today = now))
+        val booked = repo.createVisit(SeriesVisitDraft.of(newIn = "series-1", at = slot, now = now).createBody(kind = series.kind), idempotencyKey = key)
+        val session = SeriesVisitDraft.of(editing = booked).copy(status = "DONE", seriesId = null)
+        repo.updateVisit("visit-1", session.patch(against = booked))
+        for (row in repo.practitioners()) say(row.id, row.displayName ?: "-")
+        repo.delete("series-1")
+
+        val reminders = MeasurementReminderRepository(w.api)
+        for (row in reminders.list()) {
+            say(
+                row.id, row.label, row.intervalDays ?: -1, row.origin.rawValue, wire(row.nextDueAt), row.skipCount,
+                row.enabled,
+            )
+        }
+        reminders.create(
+            MeasurementReminderCreate(
+                label = "Teeth", measurementType = null, cadence = ReminderCadence.Interval(180), anchorDate = slot, notifyHour = 9,
+                location = " ", enabled = true,
+            ),
+        )
+        reminders.create(
+            MeasurementReminderCreate(
+                label = "Blood", measurementType = "WEIGHT", cadence = ReminderCadence.Rrule("FREQ=YEARLY"), anchorDate = null, notifyHour = 8,
+                location = " Clinic ", enabled = false,
+            ),
+        )
+        reminders.update(
+            "rem-1",
+            MeasurementReminderUpdate(
+                label = "Teeth", intervalDays = RecordPatchField.Clear, rrule = RecordPatchField.Set("FREQ=YEARLY"),
+                anchorDate = RecordPatchField.Set(slot), location = RecordPatchField.Clear,
+            ),
+        )
+        reminders.satisfy("rem-1")
+        say(reminders.complete("rem-1").completed)
+        say(reminders.skip("rem-1").skipped)
+        reminders.snooze("rem-1", until = "2027-01-04")
+        val history = reminders.history("rem-1", limit = 20, offset = 0)
+        val event = history.events.firstOrNull()
+        say(history.meta.total, event?.kind?.wireValue ?: "-", event?.source?.wireValue ?: "-", event?.onTime ?: false)
+        reminders.delete("rem-1")
     }
 }

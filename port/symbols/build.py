@@ -192,15 +192,44 @@ def forward_to_end(weight):
     return rounded(outside, 90) + rounded(inside, 20) + rounded(bar, stroke / 2), (0, 0, 1000, 1000)
 
 
+def crescent(x, y, radius, bite, reverse=False):
+    """What is left of a circle after another one, `bite` = (x, y, radius), was taken out of it."""
+    bx, by, cut = bite
+    apart = math.dist((x, y), (bx, by))
+    along = (radius ** 2 - cut ** 2 + apart ** 2) / (2 * apart)
+    across = math.sqrt(radius ** 2 - along ** 2)
+    ux, uy = (bx - x) / apart, (by - y) / apart
+    # The two tips: the one the moon starts at, and the one it ends at going round clockwise.
+    ends = [(x + ux * along - side * uy * across, y + uy * along + side * ux * across) for side in (1, -1)]
+    if reverse:
+        ends.reverse()
+    (ax, ay), (ex, ey) = ends
+    way = 0 if reverse else 1
+    return f"M{ax:.0f} {ay:.0f}A{radius:.0f} {radius:.0f} 0 {int(along > 0)} {way} {ex:.0f} {ey:.0f}A{cut:.0f} {cut:.0f} 0 {int(apart < along)} {1 - way} {ax:.0f} {ay:.0f}Z"
+
+
+def moon_asleep(weight, fill):
+    """A crescent that is open to the upper right, and three z that rise out of it."""
+    stroke, half_line = 40 + weight // 12, 12 + weight // 36
+    path = [crescent(400, 600, 400, (640, 420, 370))]
+    if not fill:
+        path.append(crescent(400, 600, 400 - stroke, (640, 420, 370 + stroke), reverse=True))
+    for x, y, side in ((395, 385, 235), (555, 170, 190), (705, 0, 155)):
+        left, top, right, bottom = x + half_line, y + half_line, x + side - half_line, y + side - half_line
+        path += [bar(left, top, right, top, half_line), bar(right, top, left, bottom, half_line), bar(left, bottom, right, bottom, half_line)]
+    return "".join(path), (0, 0, 860, 1000)
+
+
 # Plain shapes: what Material Symbols lacks, and the few that carry the
 # recognition of the tab bar and the medication card and look different there. Drawn from their idea (a
-# house with a chimney, a capsule beside a tablet, three stars), not from any outline.
+# house with a chimney, a capsule beside a tablet, three stars, a moon with three z), not from any outline.
 OWN = {
     "own:dashed_circle": lambda weight, fill: ring(12, 0.62, weight // 6),
     "own:dotted_circle": lambda weight, fill: dots(16, weight // 12),
     "own:rhombus": lambda weight, fill: ("M480 80L880 480L480 880L80 480Z", (80, 80, 880, 880)),
     "own:house": lambda weight, fill: house(weight),
     "own:pills": pills,
+    "own:moon_asleep": moon_asleep,
     "own:sparkles": lambda weight, fill: sparkles(weight),
     "own:check": lambda weight, fill: check(weight),
     "own:sliders": lambda weight, fill: sliders(weight),

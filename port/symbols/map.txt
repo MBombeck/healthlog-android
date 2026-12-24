@@ -154,8 +154,8 @@ minus | remove
 minus.circle.fill | do_not_disturb_on | fill
 moon | dark_mode
 moon.fill | dark_mode | fill
-moon.zzz | bedtime
-moon.zzz.fill | bedtime | fill
+moon.zzz | own:moon_asleep
+moon.zzz.fill | own:moon_asleep | fill
 network | language
 note.text | sticky_note_2
 paintpalette.fill | palette | fill

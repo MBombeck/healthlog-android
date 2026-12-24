@@ -36,6 +36,7 @@ port/vectors/values/motion.json	1.7.0	1cdb382785e3684c	3690e788dc384f5e
 port/vectors/values/string-names.json	1.7.0	1cdb382785e3684c	726a3e5ee997aded
 port/vectors/values/texts.json	1.7.0	1cdb382785e3684c	8001919b5f228611
 port/vectors/values/tokens.json	1.7.0	1cdb382785e3684c	1571d97b9eb1ba59
+testing/hermetic/sweep.json	1.7.0	1cdb382785e3684c	145f51c6ed61b19c
 tools/vectors/values/cards.json	1.7.0	1cdb382785e3684c	9df5e45aa53d15e5
 tools/vectors/values/charts.json	1.7.0	1cdb382785e3684c	8bbbdcd991226a30
 tools/vectors/values/decoders.json	1.7.0	1cdb382785e3684c	d64e75056b10624d

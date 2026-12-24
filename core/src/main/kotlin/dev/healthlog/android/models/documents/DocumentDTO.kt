@@ -54,7 +54,7 @@ enum class DocumentStatus(override val rawValue: String) : RawRepresentable {
 /** Shown in the app or only handed over. The second is the safe one for a word nobody knows. */
 @Serializable(with = DocumentServingClass.Serializer::class)
 enum class DocumentServingClass(override val rawValue: String) : RawRepresentable {
-    inline("inline"),
+    `inline`("inline"),
     attachment("attachment"),
     ;
 

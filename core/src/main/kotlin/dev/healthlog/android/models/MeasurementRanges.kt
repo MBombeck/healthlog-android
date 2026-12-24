@@ -5,6 +5,7 @@ import dev.healthlog.android.util.LocaleDecimalParser
 import dev.healthlog.android.util.LocaleFormats
 import dev.healthlog.android.util.localized
 import dev.healthlog.android.util.trimmingWhitespaces
+import java.util.Locale
 
 /** What can be entered by hand. Wide on purpose: it catches a slip of the finger and judges nobody. */
 object MeasurementRanges {
@@ -59,7 +60,8 @@ object MeasurementRanges {
 
     /** "0,1 bis 600 kg" */
     fun formatRange(range: ClosedFloatingPointRange<Double>, unit: String): String {
-        val text = HLNumberFormat.range(LocaleFormats.current.number(range.start, 0, 2), LocaleFormats.current.number(range.endInclusive, 0, 2))
+        fun written(value: Double) = LocaleFormats.current.number(value, 0, 2, Locale.getDefault())
+        val text = HLNumberFormat.range(written(range.start), written(range.endInclusive))
         return if (unit.isEmpty()) text else "$text $unit"
     }
 

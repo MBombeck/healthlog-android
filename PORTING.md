@@ -26,6 +26,15 @@ python3 port/portmap.py --ios <checkout> check
 
 A Kotlin file without a row is an error too: it has no counterpart in Swift only if `port/android-only.txt` says why.
 
+### Following a release
+
+1. Point `port/ios-ref` at the new release and run `check`. It names every file in scope that came, went or changed, and the numbers in `scope.txt` that no longer fit. A file of a later package is only counted.
+2. Run `strings.py` and `tokens.py`. They stop where iOS does something they do not know, and that is a change to transfer as well: the second pair of colours for more contrast came in this way and in no Swift file.
+3. Transfer each file from three texts side by side: the old Swift, the new Swift, the Kotlin of today. Only the difference is written. What a branch for a later area has transferred already is taken from there word for word.
+4. Settle with `done --base <last commit of the release before>`. Without it a file that changed for the release before counts as changed for this one.
+5. Run every script that writes values from Swift (`tools/vectors`, `tools/requests`, `port/vectors`), then `check`. A stub that no longer compiles there names a dependency that is new.
+6. Look at the captures `accepted.py check` names, and at no others.
+
 A row is `open`, `ported`, `adapter` (same interface, written for Android), `deferred` (a later package) or `dropped` (no counterpart). The last three need a reason. `<checkout>` is the iOS repository at the commit in `port/ios-ref`.
 
 ## Where a file goes
@@ -300,7 +309,7 @@ class MedicationsLoader(private val sessionIsCurrent: () -> Boolean) {
 | `Task.isCancelled` | `currentCoroutineContext().isActive` |
 | `try? await Task.sleep(for:)`, then `guard !Task.isCancelled` | `delay(…)` alone, a cancellation ends the coroutine there |
 | `Task.detached`, `@concurrent` | `withContext(Dispatchers.Default)` |
-| `@TaskLocal` | an element of the `CoroutineContext` |
+| `@TaskLocal` | an element of the `CoroutineContext`; where code that does not suspend reads it, a `ThreadLocal` with `asContextElement`, see `DataChangeEpoch`. `Task { }` takes it along, as in Swift |
 
 ## Codable
 
@@ -532,7 +541,7 @@ private fun AddMedicationSheetState.scheduleSection() = HLCard {
 | the undo slot of the shell | `HLUndoToastSlot(action, …)` |
 | `ScrollView { VStack { … } }` that is no `HLPage` | `ScrollView { … }`: keeps the bars free inside and the keyboard outside |
 | `.interactiveDismissDisabled()` | `InteractiveDismissDisabled()` in the content of the sheet |
-| `.refreshable`, `.hlPullToRefresh` | `HlPullToRefresh(…) { … }` |
+| `.refreshable`, `.hlPullToRefresh`, `.hlRefresh(in:)` | `HlPullToRefresh(…) { … }` |
 | `Chart` with `.hlChartAxes` | `HLChart(…) { proxy -> … }`, see Charts |
 
 Glass needs something behind it: a page, a sheet and the shell are an `HLGlassScope`, and what scrolls under the bars is inside its `HLGlassContent`. `HLNavigationPage`, `HLSheetScaffold` and the shell do that. Glass without it would be plain grey, and a capture fails. `HLSyncStatusFooter` and `HlPullToRefresh` read `LocalSyncState`, as iOS reads the environment.
@@ -541,7 +550,7 @@ A view modifier that wraps its content (`.hlPeriodBar`, `.hlConfirmBar`, `.hlBot
 
 ## Environment
 
-`@Entry var hlContainerGap` is a `compositionLocalOf` called `LocalHlContainerGap`. `dynamicTypeSize`, `accessibilityReduceMotion` and `accessibilityReduceTransparency` come from `HLEnvironment` in `:designsystem`. Stores are not looked up by type: the page passes them down, `@Environment(MedicationsStore.self)` becomes a parameter of the screen.
+`@Entry var hlContainerGap` is a `compositionLocalOf` called `LocalHlContainerGap`. `dynamicTypeSize`, `accessibilityReduceMotion` and `accessibilityReduceTransparency` come from `HLEnvironment` in `:designsystem`. "Increase Contrast" is there too: a colour set with four values answers to it by itself. Stores are not looked up by type: the page passes them down, `@Environment(MedicationsStore.self)` becomes a parameter of the screen.
 
 <!-- example: testing/src/test/kotlin/dev/healthlog/android/porting/ViewExample.kt#environment -->
 ```kotlin

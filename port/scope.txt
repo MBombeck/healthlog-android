@@ -131,6 +131,7 @@ HealthLog/Services/DeviceProfile.swift
 HealthLog/Services/IdempotencyKey.swift
 HealthLog/Services/KeychainStore.swift
 HealthLog/Services/Logger.swift
+HealthLog/Services/MedicationTakeInstant.swift
 HealthLog/Services/ModuleRouteGate.swift
 HealthLog/Services/Oidc*.swift
 HealthLog/Services/Reachability.swift
@@ -170,7 +171,7 @@ HealthLog/Stores/Undo*.swift
 # "sync" is the separate sync module, "never" has no counterpart in the first
 # version, "area" goes with the area that needs the file. The first line that
 # matches a file names its package.
-later S0 97: HealthLog/App/*.swift
+later S0 98: HealthLog/App/*.swift
 later S2 52: HealthLog/Screens/Dashboard/*.swift
 later S2 18: HealthLog/Screens/Timeline/*.swift
 later S3 1: HealthLog/Screens/Capture/*.swift
@@ -179,12 +180,12 @@ later S3 6: HealthLog/Screens/Measure/*.swift
 later S3 12: HealthLog/Screens/Measurements/*.swift
 later S4 32: HealthLog/Screens/Notifications/*.swift
 later S4 12: HealthLog/LiveActivity/*.swift
-later S5 8: HealthLog/Screens/PersonalSettings/*.swift
-later S5 108: HealthLog/Screens/Settings/*.swift
-later S6 104: HealthLog/Screens/Insights/*.swift
-later S7 20: HealthLog/Screens/Documents/*.swift
+later S5 9: HealthLog/Screens/PersonalSettings/*.swift
+later S5 109: HealthLog/Screens/Settings/*.swift
+later S6 106: HealthLog/Screens/Insights/*.swift
+later S7 21: HealthLog/Screens/Documents/*.swift
 later S7 6: HealthLog/Screens/Imaging/*.swift
-later S7 34: HealthLog/Screens/Labs/*.swift
+later S7 36: HealthLog/Screens/Labs/*.swift
 later S7 3: HealthLog/Services/Vision/*.swift
 later S8 2: HealthLog/Screens/AboutMe/*.swift
 later S8 2: HealthLog/Screens/Environment/*.swift
@@ -210,7 +211,7 @@ later S12 15: HealthLog/FHIR/*.swift
 later S12 1: HealthLog/Screens/DoctorReport/*.swift
 later S12 6: HealthLog/Screens/Sharing/*.swift
 later S12 11: HealthLog/Services/PDF/*.swift
-later sync 116: HealthLog/Services/HealthKit/*.swift
+later sync 117: HealthLog/Services/HealthKit/*.swift
 later sync 2: HealthLog/Sync/*.swift
 later never 5: HealthLog/EmergencyWallet/*.swift
 later never 20: HealthLog/Intents/*.swift
@@ -220,9 +221,9 @@ later never 3: HealthLog/Services/ReviewPrompt/*.swift
 later never 3: HealthLog/Spotlight/*.swift
 later never 6: HealthLog/WatchConnectivity/*.swift
 later area 5: HealthLog/Components/*.swift
-later area 315: HealthLog/Models/*.swift
-later area 183: HealthLog/Repositories/*.swift
+later area 321: HealthLog/Models/*.swift
+later area 185: HealthLog/Repositories/*.swift
 later area 8: HealthLog/Screens/Shared/*.swift
-later area 342: HealthLog/Services/*.swift
-later area 286: HealthLog/Stores/*.swift
+later area 344: HealthLog/Services/*.swift
+later area 291: HealthLog/Stores/*.swift
 later area 23: HealthLog/WidgetShared/*.swift

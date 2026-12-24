@@ -48,6 +48,7 @@ HealthLogTests/Core/LogSanitizerTests.swift	HealthLog/Services/Logger.swift	37	o
 HealthLogTests/Core/MeasurementBatchAcceptanceTests.swift	HealthLog/Models/Measurement.swift	21	open
 HealthLogTests/Core/MeasurementBatchAuthenticationLeaseTests.swift	HealthLog/Models/Measurement.swift	4	open
 HealthLogTests/Core/MeasurementBatchUploaderBackoffTests.swift	HealthLog/Models/Measurement.swift	5	open
+HealthLogTests/Core/MeasurementBatchUploaderSlowServerTests.swift	HealthLog/Models/Measurement.swift	7	open
 HealthLogTests/Core/MeasurementBatchUploaderTests.swift	HealthLog/Models/Measurement.swift	4	open
 HealthLogTests/Core/MeasurementCodingTests.swift	HealthLog/Models/Measurement.swift	5	open
 HealthLogTests/Core/MeasurementListWireResponseTolerantTests.swift	HealthLog/Models/MeasurementDTO+ListPage.swift	9	open
@@ -135,7 +136,7 @@ HealthLogTests/Intents/MedicationComplianceQueryIntentTests.swift	HealthLog/Mode
 HealthLogTests/Konto/AccountDeletionGraceTests.swift	HealthLog/Models/AccountDeletion.swift	12	open
 HealthLogTests/Konto/SsoSecondFactorDecodeTests.swift	HealthLog/Models/Auth/AccountSecurityBodies.swift	4	open
 HealthLogTests/LiveActivity/MedicationActivityAttributesTests.swift	HealthLog/Models/Medication.swift	20	open
-HealthLogTests/LiveActivity/MedicationLiveActivityPlanTests.swift	HealthLog/Models/Medication.swift	20	open
+HealthLogTests/LiveActivity/MedicationLiveActivityPlanTests.swift	HealthLog/Models/Medication.swift	23	open
 HealthLogTests/LiveActivity/MedicationLiveActivitySlotTests.swift	HealthLog/Models/Medication.swift	9	open
 HealthLogTests/LiveActivity/MedicationLiveActivityTimeFormatTests.swift	HealthLog/Models/Medication.swift	2	open
 HealthLogTests/LiveActivity/MedicationRemoteIntakeReconcileTests.swift	HealthLog/Models/Medication.swift	3	open
@@ -185,6 +186,7 @@ HealthLogTests/Models/MedicationListLayoutTests.swift	HealthLog/Models/Medicatio
 HealthLogTests/Models/MedicationMEDContractTests.swift	HealthLog/Models/Medication.swift	12	open
 HealthLogTests/Models/MedicationNoteDecodingTests.swift	HealthLog/Models/Medication.swift	3	open
 HealthLogTests/Models/MedicationProvenanceTests.swift	HealthLog/Models/Medication.swift	4	open
+HealthLogTests/Models/MedicationReminderThresholdsTests.swift	HealthLog/Models/MedicationReminderThresholds.swift	7	transferred
 HealthLogTests/Models/MedicationRemindersActiveTests.swift	HealthLog/Models/Medication.swift	9	open
 HealthLogTests/Models/MedicationResolvedDoseWriteContractTests.swift	HealthLog/Models/Medication.swift	7	open
 HealthLogTests/Models/MedicationServerTruthDecodeTests.swift	HealthLog/Models/Medication.swift	4	open
@@ -236,6 +238,7 @@ HealthLogTests/Repositories/InsightsTargetsRepositoryTests.swift	HealthLog/Repos
 HealthLogTests/Repositories/MeasurementAvailabilityTests.swift	HealthLog/Models/Measurement.swift	9	open
 HealthLogTests/Repositories/MeasurementAverage30Tests.swift	HealthLog/Models/Measurement.swift	3	open
 HealthLogTests/Repositories/MeasurementCategoriesRepositoryTests.swift	HealthLog/Models/Measurement.swift	9	open
+HealthLogTests/Repositories/MeasurementRecentLimitsTests.swift	HealthLog/Cache/MeasurementRecentLimits.swift	6	transferred
 HealthLogTests/Repositories/MeasurementReminderRepositoryTests.swift	HealthLog/Models/Measurement.swift	18	open
 HealthLogTests/Repositories/MeasurementSeriesBatchFallbackTests.swift	HealthLog/Models/MeasurementSeries.swift	4	open
 HealthLogTests/Repositories/MeasurementSeriesBatcherTests.swift	HealthLog/Repositories/MeasurementSeriesBatcher.swift	6	open
@@ -336,7 +339,7 @@ HealthLogTests/Screens/Medications/ComplianceBandScreenshotTests.swift	HealthLog
 HealthLogTests/Screens/Medications/MedicationChangeDoseTests.swift	HealthLog/Screens/Medications/MedicationCoursesSection.swift	5	open
 HealthLogTests/Screens/Medications/MedicationDSTCardSlotTests.swift	HealthLog/Models/Medication.swift	6	open
 HealthLogTests/Screens/Medications/MedicationDetailScreenSortTests.swift	HealthLog/Screens/Medications/MedicationDetailScreen.swift	4	open
-HealthLogTests/Screens/Medications/VerlaufGlyphTrackTests.swift	HealthLog/Screens/Medications/MedicationDetailSections.swift	11	open
+HealthLogTests/Screens/Medications/VerlaufGlyphTrackTests.swift	HealthLog/Screens/Medications/MedicationDetailSections.swift	11	transferred
 HealthLogTests/Screens/MedicationsRowSnapshotTests.swift	HealthLog/Models/SyncStateDTO.swift	7	open
 HealthLogTests/Screens/MedicationsScreenEmptyStateTests.swift	HealthLog/Screens/Medications/MedicationsScreen.swift	4	open
 HealthLogTests/Screens/MetricChartContentHelpersTests.swift	HealthLog/Screens/Charts/MetricChartContent.swift	12	open
@@ -350,6 +353,7 @@ HealthLogTests/Screens/StateNavigationFixTests.swift	HealthLog/DesignSystem/HLSt
 HealthLogTests/Screens/SyncStatusCaptionResolveTests.swift	HealthLog/DesignSystem/SyncStatusCaption.swift	13	open
 HealthLogTests/Server150/ChartContextTests.swift	HealthLog/Models/ChartContext.swift	13	open
 HealthLogTests/Server150/MedicationDetail150Tests.swift	HealthLog/Models/Medication.swift	16	transferred
+HealthLogTests/Server151/MeasurementExcludedTests.swift	HealthLog/Models/Measurement.swift	3	open
 HealthLogTests/Services/AI/MedicationExtractionServiceTests.swift	HealthLog/Models/Medication.swift	9	open
 HealthLogTests/Services/AI/TrendObservationCardIntegrationTests.swift	HealthLog/Models/InsightsTargetsDTO.swift	5	open
 HealthLogTests/Services/AI/TrendObservationsServiceTests.swift	HealthLog/Models/InsightsTargetsDTO.swift	23	open
@@ -369,7 +373,7 @@ HealthLogTests/Services/MeasurementBatchInvalidV1391Tests.swift	HealthLog/Models
 HealthLogTests/Services/MeasurementBatchResponseContractTests.swift	HealthLog/Models/Measurement.swift	5	open
 HealthLogTests/Services/MedicationCourseDayReminderTests.swift	HealthLog/Models/Medication+Courses.swift	6	open
 HealthLogTests/Services/MedicationCursorDurabilityTests.swift	HealthLog/Models/Medication.swift	4	open
-HealthLogTests/Services/MedicationReminderCompletionTests.swift	HealthLog/Models/Medication.swift	9	open
+HealthLogTests/Services/MedicationReminderCompletionTests.swift	HealthLog/Models/Medication.swift	10	open
 HealthLogTests/Services/MedicationReminderRedactorTests.swift	HealthLog/Models/Medication.swift	6	open
 HealthLogTests/Services/MedicationReminderReopenTests.swift	HealthLog/Models/Medication.swift	10	open
 HealthLogTests/Services/MedicationReminderRunwayTests.swift	HealthLog/Models/Medication.swift	14	open
@@ -432,7 +436,7 @@ HealthLogTests/Stores/MeasurementRemindersStoreTests.swift	HealthLog/Models/Meas
 HealthLogTests/Stores/MeasurementsAvailabilityArrivalMeasurement.swift	HealthLog/Models/SyncStateDTO.swift	1	open
 HealthLogTests/Stores/MeasurementsAvailabilityRefusalTests.swift	HealthLog/Models/SyncStateDTO.swift	5	open
 HealthLogTests/Stores/MeasurementsStoreBriefingInputTests.swift	HealthLog/Models/SyncStateDTO.swift	3	open
-HealthLogTests/Stores/MeasurementsStoreCelebrationTests.swift	HealthLog/Models/SyncStateDTO.swift	9	open
+HealthLogTests/Stores/MeasurementsStoreCelebrationTests.swift	HealthLog/Models/SyncStateDTO.swift	11	open
 HealthLogTests/Stores/MeasurementsStoreGhostRowH3Tests.swift	HealthLog/Models/SyncStateDTO.swift	1	open
 HealthLogTests/Stores/MeasurementsStoreHealthKitCopyTests.swift	HealthLog/Models/SyncStateDTO.swift	3	open
 HealthLogTests/Stores/MeasurementsStoreHistoricalBackfillTests.swift	HealthLog/Models/SyncStateDTO.swift	7	open
@@ -441,6 +445,7 @@ HealthLogTests/Stores/MeasurementsStoreManualCaptureHKMirrorTests.swift	HealthLo
 HealthLogTests/Stores/MeasurementsStoreMirrorBackfillV3Tests.swift	HealthLog/Models/SyncStateDTO.swift	5	open
 HealthLogTests/Stores/MeasurementsStoreSWRTests.swift	HealthLog/Models/SyncStateDTO.swift	6	open
 HealthLogTests/Stores/MeasurementsStoreSeriesBackedTests.swift	HealthLog/Models/SyncStateDTO.swift	3	open
+HealthLogTests/Stores/MeasurementsStoreSettledWritesTests.swift	HealthLog/Models/SyncStateDTO.swift	5	open
 HealthLogTests/Stores/MeasurementsStoreTests.swift	HealthLog/Models/SyncStateDTO.swift	2	open
 HealthLogTests/Stores/MeasurementsStoreUndoDeleteTests.swift	HealthLog/Models/SyncStateDTO.swift	2	open
 HealthLogTests/Stores/MedicationComplianceBatchTests.swift	HealthLog/Models/MedicationCompliance.swift	2	open
@@ -476,14 +481,14 @@ HealthLogTests/Stores/MedicationsStoreIntakeRetroMutateTests.swift	HealthLog/Sto
 HealthLogTests/Stores/MedicationsStoreLayoutTests.swift	HealthLog/Stores/MedicationsStore.swift	6	open
 HealthLogTests/Stores/MedicationsStoreMarkIntakeClampTests.swift	HealthLog/Stores/MedicationsStore.swift	3	open
 HealthLogTests/Stores/MedicationsStoreMarkIntakeTests.swift	HealthLog/Stores/MedicationsStore.swift	2	open
-HealthLogTests/Stores/MedicationsStoreQuickMarkRetroLogTests.swift	HealthLog/Stores/MedicationsStore.swift	3	open
+HealthLogTests/Stores/MedicationsStoreQuickMarkRetroLogTests.swift	HealthLog/Stores/MedicationsStore.swift	6	open
 HealthLogTests/Stores/MedicationsStoreQuickMarkTests.swift	HealthLog/Stores/MedicationsStore.swift	5	open
 HealthLogTests/Stores/MedicationsStoreQuickSiteForwardTests.swift	HealthLog/Stores/MedicationsStore.swift	4	open
 HealthLogTests/Stores/MedicationsStoreServerComplianceTests.swift	HealthLog/Stores/MedicationsStore.swift	9	open
 HealthLogTests/Stores/MedicationsStoreSynthMarkDebounceTests.swift	HealthLog/Stores/MedicationsStore.swift	3	open
 HealthLogTests/Stores/MedicationsStoreSynthMarkTests.swift	HealthLog/Stores/MedicationsStore.swift	7	open
 HealthLogTests/Stores/MedicationsStoreTimeZoneChangeTests.swift	HealthLog/Stores/MedicationsStore.swift	4	open
-HealthLogTests/Stores/MedicationsStoreUndoMarkTests.swift	HealthLog/Stores/MedicationsStore.swift	4	open
+HealthLogTests/Stores/MedicationsStoreUndoMarkTests.swift	HealthLog/Stores/MedicationsStore.swift	5	transferred
 HealthLogTests/Stores/MedicationsTodayIntakesDayKeyTests.swift	HealthLog/Models/SyncStateDTO.swift	3	open
 HealthLogTests/Stores/ModuleAccessStateTests.swift	HealthLog/Models/ModuleAccessState.swift	20	open
 HealthLogTests/Stores/ModuleGateTests.swift	HealthLog/Stores/ModuleGate.swift	27	open
@@ -496,6 +501,7 @@ HealthLogTests/Stores/SettingsStoreCoachHeroDismissTests.swift	HealthLog/Stores/
 HealthLogTests/Stores/SettingsStoreCycleServerPrefTests.swift	HealthLog/Stores/SettingsStore.swift	7	open
 HealthLogTests/Stores/SettingsStoreGlucoseUnitTests.swift	HealthLog/Stores/SettingsStore.swift	10	open
 HealthLogTests/Stores/SettingsStoreProfileTests.swift	HealthLog/Stores/SettingsStore.swift	7	open
+HealthLogTests/Stores/SettingsStoreSetAccountTimeZoneTests.swift	HealthLog/Stores/SettingsStore.swift	9	open
 HealthLogTests/Stores/SettingsStoreUnitPreferenceTests.swift	HealthLog/Stores/SettingsStore.swift	9	open
 HealthLogTests/Stores/SourcePriorityPassthroughM1Tests.swift	HealthLog/Models/TrendVerdict.swift	3	open
 HealthLogTests/Stores/SourcePriorityStoreTests.swift	HealthLog/Models/TrendVerdict.swift	17	open
@@ -511,6 +517,7 @@ HealthLogTests/Util/AppLanguageRequestLocaleTests.swift	HealthLog/Util/AppLangua
 HealthLogTests/Util/AppLanguageTests.swift	HealthLog/Util/AppLanguage.swift	17	transferred
 HealthLogTests/Util/CalendarDateZoneTests.swift	HealthLog/Util/CalendarDate.swift	17	open
 HealthLogTests/Util/HLNumberFormatTests.swift	HealthLog/Util/HLNumberFormat.swift	3	open
+HealthLogTests/Util/LoadFreshnessOwnBumpsTests.swift	HealthLog/Util/LoadFreshness.swift	5	transferred
 HealthLogTests/Util/LoadFreshnessTests.swift	HealthLog/Util/LoadFreshness.swift	10	open
 HealthLogTests/Util/ObservedDefaultsStringTests.swift	HealthLog/Util/ObservedDefaultsString.swift	4	open
 HealthLogTests/Util/ProfileDayTests.swift	HealthLog/Util/ProfileDay.swift	10	open

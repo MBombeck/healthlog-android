@@ -55,7 +55,7 @@ data class SourcePriorityDTO(
         }
     }
 
-    private companion object {
+    internal companion object {
         val knownMetrics = setOf(
             "steps", "activeEnergy", "walkingRunningDistance", "flightsClimbed", "sleep", "weight", "bloodPressure", "pulse", "bodyFat",
             "bodyTemperature", "spo2", "hrv", "restingHeartRate", "respiratoryRate", "skinTemperature", "vo2Max", "recovery",

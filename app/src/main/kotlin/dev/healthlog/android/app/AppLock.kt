@@ -4,12 +4,13 @@ import android.app.Activity
 import androidx.activity.compose.LocalActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts.StartActivityForResult
-import androidx.compose.animation.AnimatedContent
-import androidx.compose.animation.ContentTransform
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.core.EaseInOut
 import androidx.compose.animation.core.tween
-import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -18,6 +19,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.LocalLifecycleOwner
@@ -61,7 +63,8 @@ internal class AppLock(private val container: AppContainer) {
     }
 
     suspend fun tryUnlock(ask: suspend () -> BiometricGate.Result) {
-        if (unlockInFlight) return
+        // The page of the lock can still be tapped while it fades away.
+        if (unlockInFlight || !locked) return
         unlockInFlight = true
         try {
             locked = ask() != BiometricGate.Result.Success
@@ -94,14 +97,15 @@ internal fun LockedContent(container: AppContainer, content: @Composable () -> U
     LaunchedEffect(lock) { if (lock.locked) unlock() }
     OnChange(container.authStore.phase::class) { _, _ -> if (lock.authPhaseChanged()) unlock() }
     LifecycleEventEffect(Lifecycle.Event.ON_STOP) { lock.scenePhaseChanged(to = ScenePhase.background) }
-    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { if (lock.scenePhaseChanged(to = ScenePhase.active)) unlock() }
+    // Decided before the first picture after a return. iOS covers its window until then, here the page itself would show.
+    LifecycleEventEffect(Lifecycle.Event.ON_START) { if (lock.scenePhaseChanged(to = ScenePhase.active)) unlock() }
     val states = rememberSaveableStateHolder()
     val fade = hlAnimation(tween<Float>(200, easing = EaseInOut))
-    AnimatedContent(lock.locked, transitionSpec = { ContentTransform(fadeIn(fade), fadeOut(fade), sizeTransform = null) }, label = "lock") { isLocked ->
-        if (isLocked) {
+    Box(Modifier.fillMaxSize()) {
+        if (!lock.locked) states.SaveableStateProvider("content", content)
+        // It stands there at once and only fades to show the app: what fades in shows the records behind it.
+        AnimatedVisibility(lock.locked, enter = EnterTransition.None, exit = fadeOut(fade), label = "lock") {
             RootPrivacyShield(rememberUnavailabilityHint(), onUnlock = unlock, onSignOut = signOut::request)
-        } else {
-            states.SaveableStateProvider("content", content)
         }
     }
     HlLogoutConfirmation(signOut) { container.authStore.logout() }

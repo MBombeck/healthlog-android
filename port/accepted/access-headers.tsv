@@ -1,0 +1,157 @@
+# englishDark
+32 144 338 18	role=staticText label=Presets heading=True
+32 174 338 38	role=staticText label=Fills in the header names. Paste the values from your proxy.
+32 232 338 44	id=serverAccessHeaders.preset.cloudflare role=button actionable=True
+32 232 338 44	role=staticText label=Cloudflare Access
+32 292 338 44	id=serverAccessHeaders.preset.pangolin role=button actionable=True
+32 292 338 44	role=staticText label=Pangolin
+32 352 338 44	id=serverAccessHeaders.addCustom role=button actionable=True
+32 352 338 44	role=staticText label=Other header
+32 436 338 18	role=staticText label=Headers heading=True
+44 491 44 44	role=button label=Remove actionable=True
+96 503 262 20	id=serverAccessHeaders.name role=textField label=Name value=P-Access-Token-Id actionable=True
+44 539 314 20	id=serverAccessHeaders.value role=secureTextField label=Value actionable=True
+44 599 44 44	role=button label=Remove actionable=True
+96 611 262 20	id=serverAccessHeaders.name role=textField label=Name value=P-Access-Token actionable=True
+44 647 314 20	id=serverAccessHeaders.value role=secureTextField label=Value actionable=True
+32 695 338 44	role=staticText label=Show values
+309 703 61 28	id=serverAccessHeaders.showValues role=switch value=0 actionable=True
+32 755 338 62	role=staticText label=Sent only to your HealthLog server and kept encrypted on this device. Sign-in in the browser (SSO, passkeys) cannot carry them, so your proxy has to let the browser through on its own.
+137 74 128 20	role=staticText label=Access headers heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+342 62 44 44	id=serverAccessHeaders.save role=button label=Save actionable=True
+32 144 338 18	text=Presets lines=1
+32 174 338 38	text=Fills in the header names. Paste the values from your proxy. lines=2
+70 245 129 18	text=Cloudflare Access lines=1
+32 241 0 0	text=Cloudflare Access
+70 305 61 18	text=Pangolin lines=1
+32 301 0 0	text=Pangolin
+70 365 93 18	text=Other header lines=1
+32 361 0 0	text=Other header
+32 436 338 18	text=Headers lines=1
+96 503 262 20	text=P-Access-Token-Id lines=1
+44 539 314 20	lines=1
+44 539 314 20	text=Value lines=1
+96 611 262 20	text=P-Access-Token lines=1
+44 647 314 20	lines=1
+44 647 314 20	text=Value lines=1
+32 708 89 18	text=Show values lines=1
+32 755 338 62	text=Sent only to your HealthLog server and kept encrypted on this device. Sign-in in the browser (SSO, passkeys) cannot carry them, so your proxy has to let the browser through on its own. lines=4
+137 74 128 20	text=Access headers lines=1
+# germanLargestFont
+32 144 109 32	role=staticText label=Vorlagen heading=True
+32 188 338 104	role=staticText label=Trägt die Namen der Header ein. Die Werte kopierst du aus deinem Proxy.
+32 313 338 83	id=serverAccessHeaders.preset.cloudflare role=button actionable=True
+32 313 338 83	role=staticText label=Cloudflare Access
+32 412 338 83	id=serverAccessHeaders.preset.pangolin role=button actionable=True
+32 412 338 83	role=staticText label=Pangolin
+32 511 338 83	id=serverAccessHeaders.addCustom role=button actionable=True
+32 511 338 83	role=staticText label=Anderer Header
+32 634 90 32	role=staticText label=Header heading=True
+44 703 44 44	role=button label=Entfernen actionable=True
+96 707 262 35	id=serverAccessHeaders.name role=textField label=Name value=P-Access-Token-Id actionable=True
+44 751 314 35	id=serverAccessHeaders.value role=secureTextField label=Wert actionable=True
+44 825 44 44	role=button label=Entfernen actionable=True
+96 830 262 35	id=serverAccessHeaders.name role=textField label=Name value=P-Access-Token actionable=True
+44 873 314 35	id=serverAccessHeaders.value role=secureTextField label=Wert actionable=True
+32 936 338 44	role=staticText label=Werte anzeigen
+309 944 61 28	id=serverAccessHeaders.showValues role=switch value=0 actionable=True
+32 996 338 253	role=staticText label=Gehen nur an deinen HealthLog-Server und liegen verschlüsselt auf diesem Gerät. Die Anmeldung im Browser (SSO, Passkeys) kann sie nicht mitschicken, dafür muss dein Proxy den Browser selbst durchlassen.
+133 74 136 20	role=staticText label=Zugangs-Header heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+342 62 44 44	id=serverAccessHeaders.save role=button label=Speichern actionable=True
+32 144 109 32	text=Vorlagen lines=1
+32 188 338 104	text=Trägt die Namen der Header ein. Die Werte kopierst du aus deinem Proxy. lines=3
+32 364 218 32	text=Cloudflare Access lines=1
+32 463 104 32	text=Pangolin lines=1
+32 562 189 32	text=Anderer Header lines=1
+32 634 90 32	text=Header lines=1
+96 707 262 35	text=P-Access-Token-Id lines=1
+44 751 314 35	lines=1
+44 751 314 35	text=Wert lines=1
+96 830 262 35	text=P-Access-Token lines=1
+44 873 314 35	lines=1
+44 873 314 35	text=Wert lines=1
+32 942 186 32	text=Werte anzeigen lines=1
+32 996 338 253	text=Gehen nur an deinen HealthLog-Server und liegen verschlüsselt auf diesem Gerät. Die Anmeldung im Browser (SSO, Passkeys) kann sie nicht mitschicken, dafür muss dein Proxy den Browser selbst durchlassen. lines=8
+133 74 136 20	text=Zugangs-Header lines=1
+# germanLight
+32 144 338 18	role=staticText label=Vorlagen heading=True
+32 174 338 38	role=staticText label=Trägt die Namen der Header ein. Die Werte kopierst du aus deinem Proxy.
+32 232 338 44	id=serverAccessHeaders.preset.cloudflare role=button actionable=True
+32 232 338 44	role=staticText label=Cloudflare Access
+32 292 338 44	id=serverAccessHeaders.preset.pangolin role=button actionable=True
+32 292 338 44	role=staticText label=Pangolin
+32 352 338 44	id=serverAccessHeaders.addCustom role=button actionable=True
+32 352 338 44	role=staticText label=Anderer Header
+32 436 338 18	role=staticText label=Header heading=True
+44 491 44 44	role=button label=Entfernen actionable=True
+96 503 262 20	id=serverAccessHeaders.name role=textField label=Name value=P-Access-Token-Id actionable=True
+44 539 314 20	id=serverAccessHeaders.value role=secureTextField label=Wert actionable=True
+44 599 44 44	role=button label=Entfernen actionable=True
+96 611 262 20	id=serverAccessHeaders.name role=textField label=Name value=P-Access-Token actionable=True
+44 647 314 20	id=serverAccessHeaders.value role=secureTextField label=Wert actionable=True
+32 695 338 44	role=staticText label=Werte anzeigen
+309 703 61 28	id=serverAccessHeaders.showValues role=switch value=0 actionable=True
+32 755 338 62	role=staticText label=Gehen nur an deinen HealthLog-Server und liegen verschlüsselt auf diesem Gerät. Die Anmeldung im Browser (SSO, Passkeys) kann sie nicht mitschicken, dafür muss dein Proxy den Browser selbst durchlassen.
+133 74 136 20	role=staticText label=Zugangs-Header heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+342 62 44 44	id=serverAccessHeaders.save role=button label=Speichern actionable=True
+32 144 338 18	text=Vorlagen lines=1
+32 174 338 38	text=Trägt die Namen der Header ein. Die Werte kopierst du aus deinem Proxy. lines=2
+70 245 129 18	text=Cloudflare Access lines=1
+32 241 0 0	text=Cloudflare Access
+70 305 61 18	text=Pangolin lines=1
+32 301 0 0	text=Pangolin
+70 365 113 18	text=Anderer Header lines=1
+32 361 0 0	text=Anderer Header
+32 436 338 18	text=Header lines=1
+96 503 262 20	text=P-Access-Token-Id lines=1
+44 539 314 20	lines=1
+44 539 314 20	text=Wert lines=1
+96 611 262 20	text=P-Access-Token lines=1
+44 647 314 20	lines=1
+44 647 314 20	text=Wert lines=1
+32 708 111 18	text=Werte anzeigen lines=1
+32 755 338 62	text=Gehen nur an deinen HealthLog-Server und liegen verschlüsselt auf diesem Gerät. Die Anmeldung im Browser (SSO, Passkeys) kann sie nicht mitschicken, dafür muss dein Proxy den Browser selbst durchlassen. lines=4
+133 74 136 20	text=Zugangs-Header lines=1
+# koreanLight
+32 144 338 22	role=staticText label=프리셋 heading=True
+32 178 338 42	role=staticText label=헤더 이름을 채워 줘요. 값은 프록시에서 복사해 붙여 넣으세요.
+32 240 338 44	id=serverAccessHeaders.preset.cloudflare role=button actionable=True
+32 240 338 44	role=staticText label=Cloudflare Access
+32 300 338 44	id=serverAccessHeaders.preset.pangolin role=button actionable=True
+32 300 338 44	role=staticText label=Pangolin
+32 360 338 44	id=serverAccessHeaders.addCustom role=button actionable=True
+32 360 338 44	role=staticText label=기타 헤더
+32 444 338 22	role=staticText label=헤더 heading=True
+44 503 44 44	role=button label=삭제 actionable=True
+96 515 262 20	id=serverAccessHeaders.name role=textField label=이름 value=P-Access-Token-Id actionable=True
+44 551 314 25	id=serverAccessHeaders.value role=secureTextField label=값 actionable=True
+44 616 44 44	role=button label=삭제 actionable=True
+96 628 262 20	id=serverAccessHeaders.name role=textField label=이름 value=P-Access-Token actionable=True
+44 664 314 25	id=serverAccessHeaders.value role=secureTextField label=값 actionable=True
+32 717 338 44	role=staticText label=값 표시
+309 725 61 28	id=serverAccessHeaders.showValues role=switch value=0 actionable=True
+32 777 338 50	role=staticText label=내 HealthLog 서버로만 전송되고 이 기기에 암호화되어 보관돼요. 브라우저 로그인(SSO, 패스키)에는 이 헤더를 함께 보낼 수 없으므로, 프록시가 브라우저를 따로 통과시켜야 해요.
+168 72 67 25	role=staticText label=접근 헤더 heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+342 62 44 44	id=serverAccessHeaders.save role=button label=저장 actionable=True
+32 144 338 22	text=프리셋 lines=1
+32 178 338 42	text=헤더 이름을 채워 줘요. 값은 프록시에서 복사해 붙여 넣으세요. lines=2
+70 253 129 18	text=Cloudflare Access lines=1
+32 249 0 0	text=Cloudflare Access
+70 313 61 18	text=Pangolin lines=1
+32 309 0 0	text=Pangolin
+70 371 59 22	text=기타 헤더 lines=1
+32 369 0 0	text=기타 헤더
+32 444 338 22	text=헤더 lines=1
+96 515 262 20	text=P-Access-Token-Id lines=1
+44 551 314 25	lines=1
+44 551 314 25	text=값 lines=1
+96 628 262 20	text=P-Access-Token lines=1
+44 664 314 25	lines=1
+44 664 314 25	text=값 lines=1
+32 728 46 22	text=값 표시 lines=1
+32 777 338 50	text=내 HealthLog 서버로만 전송되고 이 기기에 암호화되어 보관돼요. 브라우저 로그인(SSO, 패스키)에는 이 헤더를 함께 보낼 수 없으므로, 프록시가 브라우저를 따로 통과시켜야 해요. lines=3
+168 72 67 25	text=접근 헤더 lines=1

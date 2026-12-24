@@ -877,6 +877,7 @@ What Swift Charts does on its own is measured, not guessed: `port/vectors/charts
 - **The width of texts** is compared with San Francisco: `port/vectors/texts.sh`, `TextWidthVectorTest`. A picture in docs/screenshots of the iOS repository is 440 points wide, 2.741 pixels to a point.
 - **Values from Swift belong to a release.** Every script that writes them calls `portmap.py stamp`. When the reference moves, `check` names the values that were computed from the old source.
 - **Every store** gets `assertClearsEverything`.
+- **A new library** needs its licence on the page of the settings: `python3 port/licenses.py` writes the list from the version catalogue and the builds, and stops at one whose licence it does not know. CI runs `--check`.
 
 ## Before a file is done
 

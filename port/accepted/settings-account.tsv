@@ -23,28 +23,28 @@
 70 417 198 14	text=Removes your account and all data lines=1
 168 74 67 20	text=Account lines=1
 # germanLargestFont
-32 136 338 178	id=settings.account.profileRow role=button actionable=True
-32 136 338 178	role=staticText label=Profil, Anzeigename, Geburtsdatum, Größe, Zeitzone
-32 330 338 146	id=settings.account.securityRow role=button actionable=True
-32 330 338 146	role=staticText label=Sicherheit, Passwort, Passkeys, Zwei-Faktor-Schutz
-32 507 338 146	id=more.row.sign_out role=button actionable=True
-32 507 338 146	role=staticText label=Abmelden, Daten auf dem Server bleiben erhalten
-32 669 338 182	id=settings.account.resetDataRow role=button actionable=True
-32 669 338 182	role=staticText label=Gesundheitsdaten zurücksetzen, Konto und Anmeldung bleiben
-32 867 338 146	id=more.row.delete_account role=button actionable=True
-32 867 338 146	role=staticText label=Konto löschen, Entfernt dein Konto und alle Daten
+32 136 338 146	id=settings.account.profileRow role=button actionable=True
+32 136 338 146	role=staticText label=Profil, Anzeigename, Geburtsdatum, Größe, Zeitzone
+32 298 338 146	id=settings.account.securityRow role=button actionable=True
+32 298 338 146	role=staticText label=Sicherheit, Passwort, Passkeys, Zwei-Faktor-Schutz
+32 475 338 146	id=more.row.sign_out role=button actionable=True
+32 475 338 146	role=staticText label=Abmelden, Daten auf dem Server bleiben erhalten
+32 637 338 150	id=settings.account.resetDataRow role=button actionable=True
+32 637 338 150	role=staticText label=Gesundheitsdaten zurücksetzen, Konto und Anmeldung bleiben
+32 803 338 146	id=more.row.delete_account role=button actionable=True
+32 803 338 146	role=staticText label=Konto löschen, Entfernt dein Konto und alle Daten
 178 74 47 20	role=staticText label=Konto heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 32 187 62 32	text=Profil lines=1
-32 221 301 93	text=Anzeigename, Geburtsdatum, Größe, Zeitzone lines=3
-32 380 121 32	text=Sicherheit lines=1
-32 415 301 61	text=Passwort, Passkeys, Zwei-Faktor-Schutz lines=2
-32 558 122 32	text=Abmelden lines=1
-32 592 338 61	text=Daten auf dem Server bleiben erhalten lines=2
-32 720 301 68	text=Gesundheitsdaten zurücksetzen lines=2
-32 790 301 61	text=Konto und Anmeldung bleiben lines=2
-32 917 171 32	text=Konto löschen lines=1
-32 952 301 61	text=Entfernt dein Konto und alle Daten lines=2
+32 221 307 61	text=Anzeigename, Geburtsdatum, Größe, Zeitzone lines=2
+32 348 121 32	text=Sicherheit lines=1
+32 383 307 61	text=Passwort, Passkeys, Zwei-Faktor-Schutz lines=2
+32 526 122 32	text=Abmelden lines=1
+32 560 338 61	text=Daten auf dem Server bleiben erhalten lines=2
+32 688 338 68	text=Gesundheitsdaten zurücksetzen lines=2
+32 758 312 29	text=Konto und Anmeldung bleiben lines=1
+32 853 171 32	text=Konto löschen lines=1
+32 888 338 61	text=Entfernt dein Konto und alle Daten lines=2
 178 74 47 20	text=Konto lines=1
 # germanLight
 32 136 338 44	id=settings.account.profileRow role=button actionable=True

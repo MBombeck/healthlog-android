@@ -1,0 +1,99 @@
+# englishDark
+16 144 190 20	role=staticText label=Type DELETE to confirm.
+28 192 346 20	id=deleteAccount.confirmField role=textField label=DELETE actionable=True
+16 241 370 48	id=deleteAccount.deleteButton role=button label=Delete account forever actionable=True
+16 297 370 48	role=button label=Back actionable=True
+90 90 223 20	role=staticText label=Delete account permanently heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Close actionable=True
+16 144 190 20	text=Type DELETE to confirm. lines=1
+28 192 346 20	lines=1
+28 192 346 20	text=DELETE lines=1
+125 255 180 20	text=Delete account forever lines=1
+97 254 0 0	text=Delete account forever
+97 254 0 0	text=Delete account forever
+97 254 0 0	text=Delete account forever
+181 311 40 20	text=Back lines=1
+181 311 0 0	text=Back
+181 311 0 0	text=Back
+16 241 0 0	text=Back
+16 241 0 0	text=Back
+16 241 0 0	text=Back
+16 241 0 0	text=Delete account forever
+16 241 0 0	text=Delete account forever
+16 241 0 0	text=Delete account forever
+16 241 0 0	text=Delete account forever
+90 90 223 20	text=Delete account permanently lines=1
+# germanLargestFont
+16 144 370 72	role=staticText label=Tippe LÖSCHEN um zu bestätigen.
+28 244 346 35	id=deleteAccount.confirmField role=textField label=LÖSCHEN actionable=True
+16 307 370 48	id=deleteAccount.deleteButton role=button label=Konto endgültig löschen actionable=True
+16 363 370 48	role=button label=Zurück actionable=True
+85 90 233 20	role=staticText label=Konto unwiderruflich löschen heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Schließen actionable=True
+16 144 370 72	text=Tippe LÖSCHEN um zu bestätigen. lines=2
+28 244 346 35	lines=1
+28 244 346 35	text=LÖSCHEN lines=1
+42 314 318 35	text=Konto endgültig löschen lines=1
+42 314 0 0	text=Konto endgültig löschen
+42 314 0 0	text=Konto endgültig löschen
+42 314 0 0	text=a a
+42 314 0 0	text=aa
+42 314 0 0	text=Konto
+42 314 0 0	text=endgültig
+42 314 0 0	text=löschen
+155 370 93 35	text=Zurück lines=1
+155 370 0 0	text=Zurück
+155 370 0 0	text=a a
+155 370 0 0	text=aa
+155 370 0 0	text=Zurück
+85 90 233 20	text=Konto unwiderruflich löschen lines=1
+# germanLight
+16 144 265 20	role=staticText label=Tippe LÖSCHEN um zu bestätigen.
+28 192 346 20	id=deleteAccount.confirmField role=textField label=LÖSCHEN actionable=True
+16 241 370 48	id=deleteAccount.deleteButton role=button label=Konto endgültig löschen actionable=True
+16 297 370 48	role=button label=Zurück actionable=True
+85 90 233 20	role=staticText label=Konto unwiderruflich löschen heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Schließen actionable=True
+16 144 265 20	text=Tippe LÖSCHEN um zu bestätigen. lines=1
+28 192 346 20	lines=1
+28 192 346 20	text=LÖSCHEN lines=1
+119 255 192 20	text=Konto endgültig löschen lines=1
+91 254 0 0	text=Konto endgültig löschen
+91 254 0 0	text=Konto endgültig löschen
+91 254 0 0	text=Konto endgültig löschen
+173 311 57 20	text=Zurück lines=1
+173 311 0 0	text=Zurück
+173 311 0 0	text=Zurück
+16 241 0 0	text=Zurück
+16 241 0 0	text=Zurück
+16 241 0 0	text=Zurück
+16 241 0 0	text=Konto endgültig löschen
+16 241 0 0	text=Konto endgültig löschen
+16 241 0 0	text=Konto endgültig löschen
+16 241 0 0	text=Konto endgültig löschen
+85 90 233 20	text=Konto unwiderruflich löschen lines=1
+# koreanLight
+16 144 242 25	role=staticText label=확인하려면 삭제을(를) 입력하세요.
+28 197 346 25	id=deleteAccount.confirmField role=textField label=삭제 actionable=True
+16 250 181 48	role=button label=뒤로 actionable=True
+205 250 181 48	id=deleteAccount.deleteButton role=button label=계정 영구 삭제 actionable=True
+150 88 102 25	role=staticText label=계정 영구 삭제 heading=True
+16 78 44 44	id=hl.sheet.close role=button label=닫기 actionable=True
+16 144 242 25	text=확인하려면 삭제을(를) 입력하세요. lines=1
+28 197 346 25	lines=1
+28 197 346 25	text=삭제 lines=1
+91 262 32 25	text=뒤로 lines=1
+91 262 0 0	text=뒤로
+91 262 0 0	text=뒤로
+258 262 102 25	text=계정 영구 삭제 lines=1
+231 262 0 0	text=계정 영구 삭제
+231 262 0 0	text=계정 영구 삭제
+231 262 0 0	text=계정 영구 삭제
+16 250 0 0	text=계정 영구 삭제
+16 250 0 0	text=계정 영구 삭제
+16 250 0 0	text=계정 영구 삭제
+16 250 0 0	text=계정 영구 삭제
+16 250 0 0	text=뒤로
+16 250 0 0	text=뒤로
+16 250 0 0	text=뒤로
+150 88 102 25	text=계정 영구 삭제 lines=1

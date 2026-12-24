@@ -1,0 +1,16 @@
+# englishDark
+0 0 402 874	id=rootPrivacyShield.locked role=other
+0 0 402 874	id=lockOverlay.unlockButton role=button label=Unlock HealthLog actionable=True
+350 62 44 44	id=lockOverlay.signOutButton role=button label=Sign out actionable=True
+# germanLargestFont
+0 0 402 874	id=rootPrivacyShield.locked role=other
+0 0 402 874	id=lockOverlay.unlockButton role=button label=HealthLog entsperren actionable=True
+350 62 44 44	id=lockOverlay.signOutButton role=button label=Abmelden actionable=True
+# germanLight
+0 0 402 874	id=rootPrivacyShield.locked role=other
+0 0 402 874	id=lockOverlay.unlockButton role=button label=HealthLog entsperren actionable=True
+350 62 44 44	id=lockOverlay.signOutButton role=button label=Abmelden actionable=True
+# koreanLight
+0 0 402 874	id=rootPrivacyShield.locked role=other
+0 0 402 874	id=lockOverlay.unlockButton role=button label=HealthLog 잠금 해제 actionable=True
+350 62 44 44	id=lockOverlay.signOutButton role=button label=로그아웃 actionable=True

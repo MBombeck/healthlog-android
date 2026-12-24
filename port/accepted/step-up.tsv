@@ -1,0 +1,64 @@
+# englishDark
+0 62 402 812	id=stepUp.record.sheet role=other
+16 144 370 38	role=staticText label=This hands your health record, or lasting access to it, to someone. Confirm it's you, then it continues.
+16 198 93 14	role=staticText label=6-digit app code
+28 228 346 20	role=textField label=6-digit app code actionable=True
+16 273 370 48	role=button label=Confirm with app code actionable=True
+117 90 168 20	role=staticText label=Confirm your identity heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Close actionable=True
+16 144 370 38	text=This hands your health record, or lasting access to it, to someone. Confirm it's you, then it continues. lines=2
+16 198 93 14	text=6-digit app code lines=1
+28 228 346 20	lines=1
+111 287 179 20	text=Confirm with app code lines=1
+111 287 0 0	text=Confirm with app code
+111 287 0 0	text=Confirm with app code
+117 90 168 20	text=Confirm your identity lines=1
+# germanLargestFont
+0 62 402 812	id=stepUp.record.sheet role=other
+16 144 370 176	role=staticText label=Damit gibst du deine Gesundheitsdaten oder einen dauerhaften Zugang dazu weiter. Bestätige, dass du es bist, dann geht es weiter.
+16 336 218 29	role=staticText label=6-stelliger App-Code
+28 381 346 35	role=textField label=6-stelliger App-Code actionable=True
+16 440 370 48	role=button label=Mit App-Code bestätigen actionable=True
+124 90 153 20	role=staticText label=Identität bestätigen heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Schließen actionable=True
+16 144 370 176	text=Damit gibst du deine Gesundheitsdaten oder einen dauerhaften Zugang dazu weiter. Bestätige, dass du es bist, dann geht es weiter. lines=5
+16 336 218 29	text=6-stelliger App-Code lines=1
+28 381 346 35	lines=1
+35 446 332 35	text=Mit App-Code bestätigen lines=1
+35 450 332 69	text=Mit App-Code bestätigen
+108 450 43 35	text=Mit lines=1
+158 450 137 35	text=App-Code lines=1
+131 485 140 35	text=bestätigen lines=1
+35 450 0 0	text=a a
+35 450 0 0	text=aa
+124 90 153 20	text=Identität bestätigen lines=1
+# germanLight
+0 62 402 812	id=stepUp.record.sheet role=other
+16 144 370 58	role=staticText label=Damit gibst du deine Gesundheitsdaten oder einen dauerhaften Zugang dazu weiter. Bestätige, dass du es bist, dann geht es weiter.
+16 218 118 14	role=staticText label=6-stelliger App-Code
+28 248 346 20	role=textField label=6-stelliger App-Code actionable=True
+16 293 370 48	role=button label=Mit App-Code bestätigen actionable=True
+124 90 153 20	role=staticText label=Identität bestätigen heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Schließen actionable=True
+16 144 370 58	text=Damit gibst du deine Gesundheitsdaten oder einen dauerhaften Zugang dazu weiter. Bestätige, dass du es bist, dann geht es weiter. lines=3
+16 218 118 14	text=6-stelliger App-Code lines=1
+28 248 346 20	lines=1
+101 307 199 20	text=Mit App-Code bestätigen lines=1
+101 307 0 0	text=Mit App-Code bestätigen
+101 307 0 0	text=Mit App-Code bestätigen
+124 90 153 20	text=Identität bestätigen lines=1
+# koreanLight
+0 62 402 812	id=stepUp.record.sheet role=other
+16 144 370 42	role=staticText label=이 작업은 내 건강 기록 또는 기록에 대한 지속적인 접근 권한을 다른 사람에게 넘겨요. 본인 확인 후 계속 진행돼요.
+16 202 96 18	role=staticText label=인증 앱 6자리 코드
+28 236 346 20	role=textField label=인증 앱 6자리 코드 actionable=True
+16 280 370 48	role=button label=인증 앱 코드로 확인 actionable=True
+168 88 67 25	role=staticText label=본인 확인 heading=True
+16 78 44 44	id=hl.sheet.close role=button label=닫기 actionable=True
+16 144 370 42	text=이 작업은 내 건강 기록 또는 기록에 대한 지속적인 접근 권한을 다른 사람에게 넘겨요. 본인 확인 후 계속 진행돼요. lines=2
+16 202 96 18	text=인증 앱 6자리 코드 lines=1
+28 236 346 20	lines=1
+132 292 137 25	text=인증 앱 코드로 확인 lines=1
+132 292 0 0	text=인증 앱 코드로 확인
+132 292 0 0	text=인증 앱 코드로 확인
+168 88 67 25	text=본인 확인 lines=1

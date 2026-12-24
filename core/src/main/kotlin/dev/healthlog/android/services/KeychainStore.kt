@@ -74,6 +74,9 @@ object KeychainKey {
 
     /** The key of the outbox payloads, wiped with the session. */
     const val outboxPayloadKey = "outbox.payload.key"
+
+    /** The key of the files on their way to the server and of the journals the phone keeps. Goes with a deleted account. */
+    const val localFilesKey = "local.files.key"
 }
 
 /** Everything in memory. For tests and captures. */

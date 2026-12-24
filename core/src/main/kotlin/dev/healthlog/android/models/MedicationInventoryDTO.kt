@@ -1,10 +1,13 @@
 package dev.healthlog.android.models
 
+import dev.healthlog.android.models.records.RecordPatchField
 import dev.healthlog.android.services.HLLog
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.HandWrittenCodable
 import dev.healthlog.android.util.KeyedDecodingContainer
+import dev.healthlog.android.util.KeyedEncodingContainer
 import dev.healthlog.android.util.RawRepresentable
+import dev.healthlog.android.util.WireDate
 import dev.healthlog.android.util.addingTimeInterval
 import dev.healthlog.android.util.localized
 import java.time.Instant
@@ -175,5 +178,54 @@ data class MedicationInventoryListDTO(
     data class Meta(val total: Int)
 }
 
-// omitted: MedicationInventoryCreate, MedicationInventoryPatch: the supply editor comes with its own package
-// omitted: markAsFirstUseAt, markAsUsedUp: fields of MedicationInventoryPatch
+@Serializable
+data class MedicationInventoryCreate(
+    val unitsTotal: Double,
+    val containerType: MedicationContainerType? = null,
+    val manufacturer: String? = null,
+    val doseStrength: String? = null,
+    val printedExpiry: WireDate? = null,
+    val purchasedAt: WireDate? = null,
+    val notes: String? = null,
+)
+
+/** A date can be left alone, taken away or set. The other fields are only ever set. */
+@Serializable(with = MedicationInventoryPatch.Serializer::class)
+data class MedicationInventoryPatch(
+    val markAsFirstUseAt: RecordPatchField<Instant> = RecordPatchField.Unchanged,
+    val markAsUsedUp: Boolean? = null,
+    val printedExpiry: RecordPatchField<Instant> = RecordPatchField.Unchanged,
+    /** What is left. The server keeps it within what there was. */
+    val unitsRemaining: Double? = null,
+    val notes: String? = null,
+) {
+    internal object Serializer : HandWrittenCodable<MedicationInventoryPatch>("MedicationInventoryPatch") {
+        override fun init(c: KeyedDecodingContainer) = MedicationInventoryPatch(
+            markAsFirstUseAt = decodeDate(c, "markAsFirstUseAt"),
+            markAsUsedUp = c.decodeIfPresent<Boolean>("markAsUsedUp"),
+            printedExpiry = decodeDate(c, "printedExpiry"),
+            unitsRemaining = c.decodeIfPresent<Double>("unitsRemaining"),
+            notes = c.decodeIfPresent<String>("notes"),
+        )
+
+        override fun encode(value: MedicationInventoryPatch, c: KeyedEncodingContainer) {
+            encodeDate(value.markAsFirstUseAt, c, "markAsFirstUseAt")
+            c.encodeIfPresent(value.markAsUsedUp, "markAsUsedUp")
+            encodeDate(value.printedExpiry, c, "printedExpiry")
+            c.encodeIfPresent(value.unitsRemaining, "unitsRemaining")
+            c.encodeIfPresent(value.notes, "notes")
+        }
+
+        private fun decodeDate(c: KeyedDecodingContainer, key: String): RecordPatchField<Instant> = when {
+            !c.contains(key) -> RecordPatchField.Unchanged
+            c.decodeNil(key) -> RecordPatchField.Clear
+            else -> RecordPatchField.Set(c.decodeDate(key))
+        }
+
+        private fun encodeDate(field: RecordPatchField<Instant>, c: KeyedEncodingContainer, key: String) = when (field) {
+            is RecordPatchField.Unchanged -> Unit
+            is RecordPatchField.Clear -> c.encodeNil(key)
+            is RecordPatchField.Set -> c.encodeDate(field.newValue, key)
+        }
+    }
+}

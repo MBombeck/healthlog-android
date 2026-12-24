@@ -71,6 +71,9 @@ sealed class CacheKey(
     data object MentalHealthHistory : CacheKey("mentalHealthHistory", 60.0)
     data object CustomMetrics : CacheKey("customMetrics", 60.0)
 
+    /** The app writes no visits, so only time, a pull and a sign-out make the row old. */
+    data object Visits : CacheKey("visits", 60.0)
+
     /** Under which the row is stored. */
     val persistentHash: String
         get() = sha256Hex(canonicalString)

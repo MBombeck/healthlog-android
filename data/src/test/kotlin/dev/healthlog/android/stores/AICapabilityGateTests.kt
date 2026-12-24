@@ -9,8 +9,13 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
 
 /** From `AICapabilityGateTests.swift`, without the assistants on the phone, of which there are none here. */
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [36])
 class AICapabilityGateTests {
     private val open = AICapabilityState(available = true, reason = null, onDeviceAllowed = true)
 

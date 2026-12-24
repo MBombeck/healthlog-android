@@ -21,10 +21,12 @@ enum FixtureWorld {
             // What the world says nothing about is an empty list or an empty object.
             if status == 200, body == "[]" { lists.append(question) }
             if status == 200, body == "[]" || body == "{}" { continue }
-            var row: [String: Any] = ["status": status, "body": Recorder.json(Data(body.utf8))]
+            let english = Recorder.json(Data(body.utf8))
+            var row: [String: Any] = ["status": status, "body": english]
             for language in ["de", "ko"] {
-                let translated = answer(question, in: language).1
-                if translated != body { row[language] = Recorder.json(Data(translated.utf8)) }
+                // As content, not as text: the fields come in another order every time.
+                let translated = Recorder.json(Data(answer(question, in: language).1.utf8))
+                if !(translated as AnyObject).isEqual(english as AnyObject) { row[language] = translated }
             }
             answers[question] = row
         }

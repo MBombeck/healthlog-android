@@ -352,7 +352,8 @@ class SettingsCapture(private val variant: CaptureVariant) : ScreenCapture(varia
     @Test
     fun `what the profile sends is only what changed`() {
         assumeTrue(variant == CaptureVariant.englishDark)
-        sheet("edit-profile-save", "editProfile.heightCm", then = {
+        // No picture: the page is on its way to the next state.
+        drive({ Sheet(isPresented = true, onDismiss = {}) { ProfileSheet() } }) {
             waitUntil(TIMEOUT) {
                 waitForIdle()
                 world.container.settingsStore.profile != null
@@ -362,7 +363,7 @@ class SettingsCapture(private val variant: CaptureVariant) : ScreenCapture(varia
                 waitForIdle()
                 world.asked.any { it.method == "PATCH" }
             }
-        }) { ProfileSheet() }
+        }
         val write = world.asked.single { it.method == "PATCH" }
         assertEquals("/api/user/profile", write.path)
         assertTrue(write.body, write.body.startsWith("""{"displayName":""") && "heightCm" !in write.body)

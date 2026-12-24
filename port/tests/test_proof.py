@@ -1,5 +1,7 @@
 import copy
+import gzip
 import json
+import os
 import pathlib
 import struct
 import sys
@@ -65,7 +67,7 @@ class Reference(Folder):
         self.write("run/bundle.json", {"ios": "1.8.0", "width": 402, "height": 874, "moment": "2027-01-10T08:41:00Z"})
         self.write("run/german-light/00-meds-top.json", {"elements": [node("app", "application", children=IPHONE)]})
         self.write("run/german-dark/00-meds-top.json", {"elements": IPHONE})
-        found, unused = reference.take(self.root / "run", target=self.root / "taken")
+        found, unused = reference.take(self.root / "run", target=self.root / "taken", root=self.root)
         self.assertEqual({name: len(screens) for name, screens in found.items()}, {"00-meds-top": 1})
         self.assertIn("german-dark/00-meds-top.json: no variant of ours", unused[0])
         screen = reference.trees(self.root / "taken")["00-meds-top"]["germanLight"]
@@ -75,13 +77,13 @@ class Reference(Folder):
     def test_a_second_language_joins_the_first(self):
         for folder in ("de-light", "en-dark"):
             self.write(f"{folder}/{folder}/a.json", {"width": 402, "height": 874, "elements": IPHONE})
-            reference.take(self.root / folder, target=self.root / "taken")
+            reference.take(self.root / folder, target=self.root / "taken", root=self.root)
         self.assertEqual(set(reference.trees(self.root / "taken")["a"]), {"germanLight", "englishDark"})
 
     def test_the_size_can_come_from_the_picture_and_roles_from_numbers(self):
         self.png("run/en-dark/a.png", 1206, 2622)
         self.write("run/en-dark/a.json", [{"identifier": "x", "elementType": 9, "label": "Take", "frame": [[16, 20], [44, 44]]}, {"type": "StaticText", "label": "Meds", "frame": [16, 80, 60, 20.3]}])
-        found, _ = reference.read(self.root / "run")
+        found = reference.read(self.root / "run")[0]
         screen = found["a"][0]
         self.assertEqual((screen.width, screen.height), (402, 874))
         self.assertEqual([(e.role, e.label, e.frame) for e in screen.elements], [("button", "Take", (16, 20, 44, 44)), ("staticText", "Meds", (16, 80, 60, 20.3))])
@@ -97,14 +99,75 @@ Element subtree:
 """
         self.write("run/en-dark/a.txt", text)
         self.png("run/en-dark/a.png", 1206, 2622)
-        found, unused = reference.read(self.root / "run")
+        found = reference.read(self.root / "run")[0]
         screen = found["a"][0]
         self.assertEqual([(e.role, e.id, e.label, e.selected, e.enabled) for e in screen.elements],
                          [("button", "card.lis", "Lisinopril, it's due", True, True), ("staticText", "", "Below", False, False)])
-        self.assertEqual([e.label for e in screen.texts], ["due", "Below"])
+        self.assertEqual([e.label for e in screen.texts], ["due"])
+
+    def sweep(self, place, name, entries=(), taken="2026-12-24T08:00:30+00:00", width=402):
+        """One picture as `QASweepScreenshotsTest` leaves it with HL_SWEEP_RECORD=1."""
+        cards = [{"type": "button", "id": "card.lis", "label": "Lisinopril", "frame": [16, 120, 370, 174], "disabled": True, "children": [
+                     {"type": "staticText", "label": "Lisinopril", "frame": [32, 130, 80, 20.3]}]},
+                 {"type": "switch", "label": "Remind", "value": "1", "frame": [16, 300, 370, 44], "children": [{"type": "switch", "value": "1", "frame": [320, 306, 63, 28]}]},
+                 {"type": "textField", "id": "note", "value": "A note", "placeholder": "A note", "frame": [16, 350, 370, 44]},
+                 {"type": "type-57", "label": "Day", "frame": [16, 400, 370, 44]}, {"type": "other", "label": "Vertical scroll bar, 2 pages", "value": "0%", "frame": [369, 60, 30, 700]}]
+        page = {"type": "application", "label": "HealthLog", "frame": [0, 0, width, 874], "children": [
+            {"type": "navigationBar", "id": "Medications", "frame": [0, 60, width, 44], "children": [{"type": "staticText", "label": "Medications", "frame": [150, 70, 100, 20]}]},
+            {"type": "scrollView", "frame": [0, 0, width, 874], "children": cards}, {"type": "other", "label": "away", "frame": [-1, -1, 0, 0]}]}
+        path = self.write(f"run/{place}/{name}.tree.json", page)
+        os.utime(path, (reference.seconds(taken),) * 2)
+        if entries:
+            self.write(f"run/{place}/{name}.http.jsonl", "".join(json.dumps(entry) + "\n" for entry in entries))
+
+    @staticmethod
+    def asked(at, path, answer, launch="one", method="GET", language="en", **more):
+        return {"launch": launch, "at": f"2026-12-24T08:{at}Z", "method": method, "path": path, "status": 200, "contentType": "application/json",
+                "requestHeaders": {"Accept-Language": language}, "response": answer, **more}
+
+    def test_the_sweep_of_the_iphone_is_taken_in_as_it_is(self):
+        first = [self.asked("00:01.100", "/api/labs", [], launch="before"), self.asked("00:20.500", "/api/medications", ["old"]),
+                 self.asked("00:21.000", "/api/labs", [1], query="to=2026-12-24T08%3A00%3A21Z&limit=5")]
+        second = [self.asked("01:10.000", "/api/medications/intake", {"id": 1}, method="POST", request={"takenAt": "2026-12-24T08:01:09Z", "id": "a"}),
+                  self.asked("01:11.000", "/api/medications", ["new"]), self.asked("01:12.000", "/api/chat", "data: hi", contentType="text/event-stream")]
+        self.sweep("iphone-dark", "00-meds-top", first)
+        self.sweep("iphone-dark", "00-meds-scroll1", taken="2026-12-24T08:00:33+00:00")
+        self.sweep("iphone-dark", "00-meds-taken", second, taken="2026-12-24T08:01:14+00:00")
+        self.sweep("ipad13-portrait-dark", "00-meds-top", first, width=1032)
+        self.sweep("iphone-ax5", "00-meds-top", [self.asked("00:20.500", "/api/medications", [], language="de")])
+        self.write("app/src/test/kotlin/A.kt", 'sweep("00-meds-top"); sweep("00-meds-taken")')
+        found, unused = reference.take(self.root / "run", version="1.8.0", target=self.root / "taken", root=self.root)
+        self.assertEqual({name: sorted(s.variant for s in screens) for name, screens in found.items()},
+                         {"00-meds-top": ["englishDark", "germanLargestFont"], "00-meds-scroll1": ["englishDark"], "00-meds-taken": ["englishDark"]})
+        self.assertEqual(len(unused), 1)
+        self.assertIn("no phone", unused[0])
+        trees = reference.trees(self.root / "taken")
+        screen, after = trees["00-meds-top"]["englishDark"], trees["00-meds-taken"]["englishDark"]
+        self.assertEqual([(e.role, e.id, e.label, e.value, e.enabled) for e in screen.elements], [
+            ("staticText", "", "Medications", "", True), ("button", "card.lis", "Lisinopril", "", False), ("switch", "", "Remind", "1", True),
+            ("textField", "note", "", "", True), ("map", "", "Day", "", True), ("other", "", "away", "", True)])
+        self.assertEqual((screen.width, screen.height, screen.moment), (402, 874, "2026-12-24T08:00:30Z"))
+        # Only its own start of the app, everything until then, and nothing that differs between two runs.
+        self.assertEqual(screen.requests, ["GET /api/labs?limit=5&to=<time>", "GET /api/medications"])
+        self.assertEqual(trees["00-meds-scroll1"]["englishDark"].requests, screen.requests)
+        self.assertIn('POST /api/medications/intake {"id": "a", "takenAt": "<time>"}', after.requests)
+        self.assertEqual(trees["00-meds-top"]["germanLargestFont"].text_size, "ax5")
+        world = json.loads(gzip.decompress((self.root / "testing/hermetic/captures/00-meds-taken/englishDark.json.gz").read_bytes()))
+        self.assertEqual((world["moment"], world["zone"]), ("2026-12-24T08:01:14Z", "Europe/Berlin"))
+        self.assertEqual(world["answers"]["/api/medications"], {"status": 200, "body": ["new"]})
+        self.assertEqual(world["answers"]["POST /api/medications/intake"]["body"], {"id": 1})
+        self.assertEqual(world["answers"]["/api/chat"], {"status": 200, "body": "data: hi", "type": "text/event-stream"})
+        # No test of ours names it, so its answers stay outside.
+        self.assertFalse((self.root / "testing/hermetic/captures/00-meds-scroll1").exists())
+
+    def test_a_picture_that_lost_its_time_stays_without_requests(self):
+        self.sweep("iphone-dark", "a", [self.asked("00:20.500", "/api/labs", [])], taken="2026-12-25T08:00:00+00:00")
+        self.sweep("iphone-dark", "b", taken="2026-12-25T08:00:00+00:00")
+        found = reference.read(self.root / "run")[0]
+        self.assertEqual((found["a"][0].requests, found["a"][0].moment, found["b"][0].requests), (["GET /api/labs"], "2026-12-24T08:00:20Z", []))
 
     def test_the_table_loses_nothing(self):
-        screen = tree.from_iphone(IPHONE + [node("odd", label="a\tb\\n\nc", selected=True, enabled=False, lines=2)], "a", "germanLight", (402, 874), "2027-01-10T08:41:00Z", "large")
+        screen = tree.from_iphone(IPHONE + [node("odd", label="a\tb\\n\nc", selected=True, enabled=False, lines=2)], "a", "germanLight", (402, 874), "2027-01-10T08:41:00Z", "large", ["GET /api/labs", "POST /api/a {\"b\": \"c\\\\n\"}"])
         self.assertEqual(tree.parsed(tree.written([screen]), "a")["germanLight"], screen)
 
 
@@ -139,9 +202,31 @@ class TreeDiff(Folder):
         self.assertEqual(self.found(), [("y", "card.nap")])
 
     def test_lines_are_counted_from_the_height_of_one(self):
-        self.ios.texts = [tree.Element("staticText", label="Ein langer Satz", frame=(16, 500, 370, 40.7))]
-        self.android.texts = [tree.Element("staticText", label="Ein langer Satz", frame=(16, 500, 370, 61), lines=3)]
+        self.ios.elements.append(tree.Element("staticText", label="Ein langer Satz", frame=(16, 600, 370, 40.7)))
+        self.android.elements.append(tree.Element("staticText", label="Ein langer Satz", frame=(16, 600, 340, 61), lines=3))
         self.assertEqual(self.found(), [("lines", "Ein langer Satz")])
+        # No number of lines is that high: it is a row the iPhone reads as one, and ours is only the words of it.
+        self.ios.elements[-1].frame = (16, 600, 370, 72)
+        self.assertEqual(self.found(), [("height", "Ein langer Satz")])
+
+    def test_the_words_on_a_card_are_looked_for_on_that_card(self):
+        def words(y, lines=0):
+            return tree.Element("staticText", label="mg", frame=(300, y, 20, 20), lines=lines)
+
+        for screen in (self.ios, self.android):
+            screen.elements[1].label, screen.elements[2].value = "Lisinopril, 10 mg", "220 mg"
+        self.ios.texts, self.android.texts = [words(130), words(320)], [words(320, 1), words(130, 1)]
+        self.assertEqual(self.found(), [])
+        self.android.texts[0].frame = (290, 320, 20, 20)
+        self.assertEqual(self.found(), [("x", "mg")])
+
+    def test_two_with_the_same_name_and_one_without(self):
+        banner = {"id": "banner", "role": "other", "label": "Offline", "width": 370, "height": 44}
+        nodes = [node(**banner, y=100), node(**banner, y=200), node(role="slider", y=300), node(**{**banner, "id": "banner", "height": 20}, y=110)]
+        screen = tree.from_iphone(nodes, "a", "germanLight", (402, 874))
+        # The fourth lies in the first: a container hands its name to what is in it.
+        self.assertEqual([e.frame[1] for e in screen.elements], [100, 200, 300])
+        self.assertEqual(treediff.compare(screen, copy.deepcopy(screen))[0], [])
 
     def test_what_is_read_together_is_not_simply_missing(self):
         self.ios.elements.append(tree.Element("staticText", label="Letzte Einnahme"))
@@ -196,6 +281,15 @@ class TreeDiff(Folder):
         self.captures()
         (self.root / "empty").mkdir()
         self.assertEqual(treediff.check(self.root, self.root / "empty")[0], [])
+
+    def test_the_server_is_asked_for_the_same(self):
+        self.ios.requests = ["GET /api/labs", "GET /api/medications"]
+        self.assertEqual(self.found(), [])
+        self.captures()
+        self.write("app/build/outputs/captures/list/probe/asked-germanLight.jsonl", "".join(json.dumps(entry) + "\n" for entry in (
+            {"method": "GET", "path": "/api/medications", "query": None, "request": None}, {"method": "GET", "path": "/api/medications"}, {"method": "GET", "path": "/api/me", "query": "b=2&a=1"})))
+        self.android = treediff.captures(self.root)["list"]["germanLight"]
+        self.assertEqual(self.found(), [("request", "GET /api/labs"), ("request", "GET /api/me?a=1&b=2")])
 
     def test_a_part_of_a_longer_page(self):
         names = [e.id for e in treediff.part(self.ios.elements, "card.lis", "add")]
@@ -259,7 +353,7 @@ class Probes(Folder):
         self.write("app/build/outputs/captures/list/englishDark.json", {"elements": [node("row", actionable=True), node("ok", label="Save", actionable=True)]})
         self.write("app/build/outputs/captures/list/probe/touch.json", {
             "name": "list", "frames": 20, "scroll": {"HLPage (HLPage.kt:9)": 19}, "stopped": None,
-            "touches": [{"what": "ok", "role": "Button", "effect": "none"}, {"what": "row", "role": "Button", "effect": "screen", "restless": {"Sheet (Sheet.kt:4)": 30}}]})
+            "touches": [{"what": "ok", "role": "Button", "effect": "none"}, {"what": "row", "role": "Button", "effect": "screen", "restless": {"Sheet (Sheet.kt:4)": 30, "designsystem.hlAnimation (A.kt:38)": 31}}]})
         self.write("app/build/outputs/captures/motion-row/probe/touch.json", {"name": "motion-row", "frames": 20, "scroll": {"A": 20}, "touches": []})
         found = {(kind, what) for kind, _, what, _ in probes.findings(self.root)}
         self.assertEqual(found, {("nameless", "row"), ("silent", "Button ok"), ("restless", "HLPage (HLPage.kt:9)"), ("restless", "Sheet (Sheet.kt:4)")})

@@ -13,17 +13,18 @@ with the one of the same name, or with the one port/reference/pairs.tsv names.
 
 What counts: which elements there are and in which order, their words, their
 role, whether they can be used, where they stand (2 points, and a shift counts
-once, where it begins) and how many lines a text has. A difference is either
+once, where it begins), how many lines a text has, and what the app has asked
+the server until then. A difference is either
 wrong, or has a line with its reason in port/reference/accepted.tsv. open.tsv
 holds what is known and not yet settled; it may only get shorter.
 """
 
 import bisect
 import collections
-import csv
 import dataclasses
 import fnmatch
 import html
+import json
 import os
 import pathlib
 import sys
@@ -35,7 +36,7 @@ PORT = pathlib.Path(__file__).resolve().parent
 ACCEPTED = PORT / "accepted"
 TOLERANCE = 2.0
 FAR = 8.0
-COLUMNS = {"pairs": ["android", "ios", "from", "to", "note"], "accepted": ["capture", "variant", "kind", "what", "reason"], "open": ["capture", "variant", "kind", "what"]}
+COLUMNS, table = reference.COLUMNS, reference.table
 
 
 @dataclasses.dataclass(frozen=True)
@@ -57,19 +58,6 @@ class Difference:
         return f"{self.kind:8} {self.what[:90]}" + (f"  iPhone {self.ios[:90]!r}, here {self.android[:90]!r}" if self.ios or self.android else "")
 
 
-def table(name, folder=reference.HERE):
-    path = folder / f"{name}.tsv"
-    if not path.is_file():
-        return []
-    lines = [line for line in path.read_text(encoding="utf-8").splitlines() if line and line[0] != "#"]
-    rows = list(csv.DictReader(lines, delimiter="\t", quoting=csv.QUOTE_NONE))
-    if lines and lines[0].split("\t") != COLUMNS[name]:
-        sys.exit(f"{path.name}: the columns are {', '.join(COLUMNS[name])}")
-    if broken := [str(n) for n, line in enumerate(lines, 1) if len(line.split("\t")) != len(COLUMNS[name])]:
-        sys.exit(f"{path.name}: line {', '.join(broken)} has not {len(COLUMNS[name])} columns")
-    return rows
-
-
 def read_pairs(folder=reference.HERE):
     return [Pair(row["android"], row["ios"], row["from"], row["to"]) for row in table("pairs", folder)]
 
@@ -83,13 +71,14 @@ def part(elements, begin, end):
 
 
 def match(theirs, ours):
-    """[(index there, index here)]: by identifier and words, by identifier, by words and role, by words."""
+    """[(index there, index here)]: by identifier and words, by identifier, by words and role, by words, and what has neither by its role."""
     pairs, left_there, left_here = {}, list(range(len(theirs))), list(range(len(ours)))
     ways = (
         lambda e: (e.id, e.label) if e.id else None,
         lambda e: e.id or None,
         lambda e: (e.label, next((n for n, group in enumerate(tree.SAME_ROLE) if e.role in group), e.role)) if e.label else None,
         lambda e: e.label or None,
+        lambda e: None if e.id or e.label else e.role,
     )
     for key in ways:
         waiting = collections.defaultdict(collections.deque)
@@ -102,6 +91,16 @@ def match(theirs, ours):
                 left_there.remove(index)
                 left_here.remove(pairs[index])
     return sorted(pairs.items()), left_there, left_here
+
+
+def words_within(elements, texts):
+    """{index of an element: [index of a text that is a part of it]}: the smallest one that holds and says it."""
+    found = collections.defaultdict(list)
+    for index, text in enumerate(texts):
+        holders = [n for n, e in enumerate(elements) if text.label in e.said and tree.is_within(text.frame, e.frame)]
+        if holders:
+            found[min(holders, key=lambda n: elements[n].frame[2] * elements[n].frame[3])].append(index)
+    return found
 
 
 def out_of_order(pairs):
@@ -122,10 +121,10 @@ def out_of_order(pairs):
     return [pair for index, pair in enumerate(pairs) if index not in kept]
 
 
-def frame_differences(pairs, theirs, ours, is_text, moved=()):
+def frame_differences(pairs, theirs, ours, moved=()):
     """Width, height and place. A block that is too high moves all below it: only the first of them is named.
 
-    `moved` holds (place there, shift) of the blocks, so the words on a block that moved do not count once more.
+    Ours with a number of lines is nothing but a text. `moved` holds (place there, shift) of the blocks, so the words on a block that moved do not count once more.
     """
     shift, moved = 0.0, sorted(moved)
     for there, here in pairs:
@@ -142,11 +141,11 @@ def frame_differences(pairs, theirs, ours, is_text, moved=()):
             yield Difference("y", name, f"{a.frame[1]:g}", f"{b.frame[1]:g}")
             shift = delta[1]
         # Another font is another width; what a text has to keep is its lines.
-        if not is_text and abs(delta[2]) > TOLERANCE:
+        if not b.lines and abs(delta[2]) > TOLERANCE:
             yield Difference("width", name, f"{a.frame[2]:g}", f"{b.frame[2]:g}")
-        lines = a.lines or (max(1, round(a.frame[3] / (b.frame[3] / b.lines))) if b.lines else 0)
-        if is_text and b.lines and lines != b.lines:
-            yield Difference("lines", name, str(lines), str(b.lines))
+        lines = a.frame[3] / (b.frame[3] / b.lines) if b.lines else 0
+        if b.lines and round(lines) != b.lines and abs(lines - round(lines)) < 0.15:
+            yield Difference("lines", name, f"{lines:.0f}", str(b.lines))
         elif abs(delta[3]) > TOLERANCE:
             yield Difference("height", name, f"{a.frame[3]:g}", f"{b.frame[3]:g}")
 
@@ -181,15 +180,19 @@ def compare(ios, android, begin="", end=""):
     for there, here in out_of_order(pairs):
         before = lambda items, index: items[index - 1].name if index else "the top"  # noqa: E731
         found.append(Difference("order", theirs[there].name, f"after {before(theirs, there)}", f"after {before(ours, here)}"))
+    if ios.requests and android.requests and not begin and not end:
+        found += [Difference("request", line, "asks", "does not ask") for line in ios.requests if line not in android.requests]
+        found += [Difference("request", line, "does not ask", "asks") for line in android.requests if line not in ios.requests]
     distances = []
     if has_comparable_frames(ios, android):
-        texts = part(ios.texts, begin, end) if begin or end else ios.texts
-        text_pairs = match(texts, android.texts)[0]
-        solid = [(t, h) for t, h in pairs if theirs[t].role != "staticText"]
-        found += frame_differences(solid, theirs, ours, is_text=False)
-        moved = [(theirs[t].frame[1], ours[h].frame[1] - theirs[t].frame[1]) for t, h in solid if theirs[t].frame[2:] != (0, 0)]
-        found += frame_differences(text_pairs, texts, android.texts, is_text=True, moved=moved)
-        distances = [max(abs(mine - other) for mine, other in zip(ours[h].frame, theirs[t].frame)) for t, h in solid]
+        # "mg" may stand in three rows of a page, so words are only looked for in the element they are a part of.
+        there_within, here_within = words_within(theirs, ios.texts), words_within(ours, android.texts)
+        text_pairs = sorted((there_within[t][a], here_within[h][b]) for t, h in pairs
+                            for a, b in match([ios.texts[n] for n in there_within[t]], [android.texts[n] for n in here_within[h]])[0])
+        found += frame_differences(pairs, theirs, ours)
+        moved = [(theirs[t].frame[1], ours[h].frame[1] - theirs[t].frame[1]) for t, h in pairs if theirs[t].frame[2:] != (0, 0)]
+        found += frame_differences(text_pairs, ios.texts, android.texts, moved)
+        distances = [max(abs(mine - other) for mine, other in zip(ours[h].frame, theirs[t].frame)) for t, h in pairs if not ours[h].lines]
     return list(dict.fromkeys(found)), distances
 
 
@@ -198,7 +201,9 @@ def captures(folder):
     found = collections.defaultdict(dict)
     for path in sorted(pathlib.Path(folder).glob("**/captures/*/*.json")):
         if path.stem in tree.VARIANTS:
-            found[path.parent.name][path.stem] = tree.from_android(tree.load(path))
+            asked = path.parent / "probe" / f"asked-{path.stem}.jsonl"
+            lines = asked.read_text(encoding="utf-8").splitlines() if asked.is_file() else []
+            found[path.parent.name][path.stem] = tree.from_android(tree.load(path), tree.requests(map(json.loads, lines)))
     return found
 
 

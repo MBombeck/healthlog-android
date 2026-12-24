@@ -21,24 +21,23 @@ import dev.healthlog.android.testing.capture.CapturedScreen
 import dev.healthlog.android.testing.capture.HermeticWorld
 import dev.healthlog.android.testing.capture.ScreenCapture
 import dev.healthlog.android.util.AppEnvironment
+import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.InMemoryUserDefaults
 import dev.healthlog.android.util.UserDefaults
 import dev.healthlog.android.util.url
 import kotlinx.coroutines.runBlocking
 import org.junit.Assume.assumeTrue
-import org.junit.Before
 import org.junit.Test
 
 /**
  * The walk of `QASweepScreenshotsTest`, the screenshot sweep of iOS: the whole
  * app in the world of its UI tests, each capture under the name it has there.
- * These are the ones port/treediff.py lays beside the iPhone.
+ * These are the ones port/treediff.py lays beside the iPhone. For a new page:
+ * its line here, then `port/reference.py import` once more, which brings the
+ * answers the iPhone got for the captures named here.
  */
-class SweepCapture(variant: CaptureVariant) : ScreenCapture(variant) {
-    private val world by lazy { HermeticWorld() }
-
-    @Before
-    fun theWorldIsThere() = assumeTrue("written by tools/requests/generate.sh <iOS checkout> world", HermeticWorld.isThere())
+class SweepCapture(private val variant: CaptureVariant) : ScreenCapture(variant) {
+    private lateinit var world: HermeticWorld
 
     private val container: AppContainer by lazy {
         val defaults = InMemoryUserDefaults()
@@ -65,12 +64,15 @@ class SweepCapture(variant: CaptureVariant) : ScreenCapture(variant) {
     }
 
     private fun sweep(name: String, tab: AppRouter.TabIdentifier, before: ComposeContentTestRule.() -> Unit): CapturedScreen {
+        assumeTrue("the answers of the server for $name are not written yet, see HermeticWorld", HermeticWorld.isThere(name, variant))
+        world = HermeticWorld(name, variant)
+        HLClock.hold(world.moment, world.zone)
         container.appRouter.selectedTab = tab
         return capture(name, world.moment, world.zone, before = {
             before()
             until { world.isQuiet() }
             waitForIdle()
-        }) { AuthenticatedShell(container) }.also { world.report(name) }
+        }) { AuthenticatedShell(container) }.also { world.report() }
     }
 
     private fun ComposeContentTestRule.until(condition: () -> Boolean) = waitUntil(TIMEOUT) {

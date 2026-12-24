@@ -1,8 +1,6 @@
 package dev.healthlog.android.stores
 
 import dev.healthlog.android.Answer
-import dev.healthlog.android.TestServer
-import dev.healthlog.android.World
 import dev.healthlog.android.models.Glp1DoseChangeDTO
 import dev.healthlog.android.models.Measurement
 import dev.healthlog.android.models.MeasurementSource
@@ -35,59 +33,26 @@ import dev.healthlog.android.util.InMemoryUserDefaults
 import dev.healthlog.android.util.KnownServerVersion
 import java.io.File
 import java.time.Instant
-import java.util.concurrent.Executors
 import kotlinx.coroutines.CompletableDeferred
-import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.CoroutineStart
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.asCoroutineDispatcher
 import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.runBlocking
-import kotlinx.coroutines.test.resetMain
-import kotlinx.coroutines.test.setMain
-import kotlinx.coroutines.withContext
 import okio.ByteString
 import okio.ByteString.Companion.encodeUtf8
-import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
-import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TemporaryFolder
-import org.junit.runner.RunWith
-import org.robolectric.RobolectricTestRunner
-import org.robolectric.annotation.Config
 
 /** Writing without a network, taking a delete back, and what outlives the end of the app. */
-@OptIn(ExperimentalCoroutinesApi::class)
-@RunWith(RobolectricTestRunner::class)
-@Config(sdk = [36])
-class BodyDataFlowTest {
-    @get:Rule
-    val server = TestServer()
-
+class BodyDataFlowTest : StoreTest() {
     @get:Rule
     val folder = TemporaryFolder()
 
-    private val main = Executors.newSingleThreadExecutor().asCoroutineDispatcher()
-    private val world by lazy { World(server) }
     private val at: Instant = Instant.parse("2026-12-23T08:00:00Z")
-
-    @Before
-    fun useMain() = Dispatchers.setMain(main)
-
-    @After
-    fun releaseMain() {
-        Dispatchers.resetMain()
-        main.close()
-    }
-
-    private fun onMain(body: suspend CoroutineScope.() -> Unit) = runBlocking { withContext(Dispatchers.Main, body) }
 
     private fun version(text: String) = InMemoryUserDefaults(mapOf(KnownServerVersion.defaultsKey to text))
 

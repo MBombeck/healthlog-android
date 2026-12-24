@@ -159,7 +159,7 @@ HealthLogTests/Models/BPDerivedReadoutTests.swift	HealthLog/Models/BPDerivedRead
 HealthLogTests/Models/ComplianceDayRateTests.swift	HealthLog/Models/MedicationCompliance.swift	6	open
 HealthLogTests/Models/ComplianceSnapshotAccessibilityTests.swift	HealthLog/Models/Dashboard.swift	2	open
 HealthLogTests/Models/ComplianceSnapshotV051ATests.swift	HealthLog/Models/Dashboard.swift	3	open
-HealthLogTests/Models/CustomMetricBandTests.swift	HealthLog/Models/CustomMetrics/CustomMetricBand.swift	25	open
+HealthLogTests/Models/CustomMetricBandTests.swift	HealthLog/Models/CustomMetrics/CustomMetricBand.swift	25	transferred
 HealthLogTests/Models/DashboardWidgetLayoutTests.swift	HealthLog/Models/Dashboard.swift	10	open
 HealthLogTests/Models/DocumentSummaryDecodeTests.swift	HealthLog/Models/Documents/DocumentAssistDTO.swift	16	open
 HealthLogTests/Models/GlucoseContextNullabilityWireTests.swift	HealthLog/Models/GlucoseContext.swift	9	open
@@ -209,7 +209,7 @@ HealthLogTests/Models/WorkoutRouteWireTests.swift	HealthLog/Models/WorkoutIngest
 HealthLogTests/Onboarding/WebLoginAvailabilityProbeTests.swift	HealthLog/Screens/Onboarding/AuthStepFormVisibility.swift	10	open
 HealthLogTests/Performance/Phase09SignpostContractTests+Balance.swift	HealthLog/App/ForegroundCoordinator.swift	17	open
 HealthLogTests/Performance/Phase09SignpostContractTests.swift	HealthLog/App/ForegroundCoordinator.swift	2	open
-HealthLogTests/Pharmacokinetics/GLP1DrugCatalogTests.swift	HealthLog/Pharmacokinetics/GLP1DrugCatalog.swift	13	open
+HealthLogTests/Pharmacokinetics/GLP1DrugCatalogTests.swift	HealthLog/Pharmacokinetics/GLP1DrugCatalog.swift	13	transferred
 HealthLogTests/Pharmacokinetics/Glp1PKTests.swift	HealthLog/Pharmacokinetics/Glp1PK.swift	12	open
 HealthLogTests/PushRelay/DeviceMedicationDeliveryTests.swift	HealthLog/Services/AuthService+DeviceRow.swift	6	open
 HealthLogTests/PushRelay/DeviceRegistrationContract149Tests.swift	HealthLog/Services/AuthService+DeviceRow.swift	5	open
@@ -231,7 +231,7 @@ HealthLogTests/Repositories/DashboardHeroItemKindsPutTests.swift	HealthLog/Model
 HealthLogTests/Repositories/DashboardScoreRingsSelectionPutTests.swift	HealthLog/Models/Dashboard.swift	6	open
 HealthLogTests/Repositories/DocumentAIConsentLeaseTests.swift	HealthLog/Repositories/DocumentsRepository.swift	9	open
 HealthLogTests/Repositories/DocumentsRepositoryTests.swift	HealthLog/Repositories/DocumentsRepository.swift	14	open
-HealthLogTests/Repositories/GLP1LocalRepositoryTests.swift	HealthLog/Screens/GLP1/GLP1LocalRepository.swift	27	open
+HealthLogTests/Repositories/GLP1LocalRepositoryTests.swift	HealthLog/Screens/GLP1/GLP1LocalRepository.swift	27	transferred
 HealthLogTests/Repositories/GlucoseContextEditTests.swift	HealthLog/Models/MeasurementDTO+Patch.swift	8	open
 HealthLogTests/Repositories/GlucoseContextIntegrationTests.swift	HealthLog/Models/GlucoseContext.swift	5	open
 HealthLogTests/Repositories/GlucoseContextPatchTests.swift	HealthLog/Models/GlucoseContext.swift	7	open
@@ -362,7 +362,7 @@ HealthLogTests/Screens/Settings/DashboardCustomizationDisplayNameTests.swift	Hea
 HealthLogTests/Screens/Settings/MedicalSourcesScreenTests.swift	HealthLog/Screens/Settings/Sub/MedicalSourcesScreen.swift	1	open
 HealthLogTests/Screens/StateNavigationFixTests.swift	HealthLog/DesignSystem/HLStatusPill.swift	4	open
 HealthLogTests/Screens/SyncStatusCaptionResolveTests.swift	HealthLog/DesignSystem/SyncStatusCaption.swift	13	open
-HealthLogTests/Screens/TitrationCatalogTimelineTests.swift	HealthLog/Screens/GLP1/TitrationCatalogTimeline.swift	12	open
+HealthLogTests/Screens/TitrationCatalogTimelineTests.swift	HealthLog/Screens/GLP1/TitrationCatalogTimeline.swift	12	transferred
 HealthLogTests/Server150/ChartContextTests.swift	HealthLog/Models/ChartContext.swift	13	open
 HealthLogTests/Server150/MedicationDetail150Tests.swift	HealthLog/Models/Medication.swift	16	transferred
 HealthLogTests/Server150/TreatmentSeriesContractTests.swift	HealthLog/Models/TreatmentSeries.swift	15	open
@@ -511,12 +511,12 @@ HealthLogTests/Stores/MedicationsStoreUndoMarkTests.swift	HealthLog/Stores/Medic
 HealthLogTests/Stores/MedicationsTodayIntakesDayKeyTests.swift	HealthLog/Models/SyncStateDTO.swift	3	open
 HealthLogTests/Stores/ModuleAccessStateTests.swift	HealthLog/Models/ModuleAccessState.swift	20	open
 HealthLogTests/Stores/ModuleGateTests.swift	HealthLog/Stores/ModuleGate.swift	27	open
-HealthLogTests/Stores/NextVisitModelTests.swift	HealthLog/Stores/NextVisitModel.swift	9	open
+HealthLogTests/Stores/NextVisitModelTests.swift	HealthLog/Stores/NextVisitModel.swift	9	transferred
 HealthLogTests/Stores/NextVisitWindowTests.swift	HealthLog/Stores/NextVisitModel.swift	12	open
 HealthLogTests/Stores/NutrientStoreProfileDayTests.swift	HealthLog/Stores/NutrientStore.swift	1	open
 HealthLogTests/Stores/OnboardingTourStoreTests.swift	HealthLog/Stores/OnboardingTourStore.swift	15	open
-HealthLogTests/Stores/PenInventoryStoreTests.swift	HealthLog/Screens/GLP1/PenInventoryStore.swift	6	open
-HealthLogTests/Stores/RevalidationGateTests.swift	HealthLog/Stores/RevalidationGate.swift	5	open
+HealthLogTests/Stores/PenInventoryStoreTests.swift	HealthLog/Screens/GLP1/PenInventoryStore.swift	6	transferred
+HealthLogTests/Stores/RevalidationGateTests.swift	HealthLog/Stores/RevalidationGate.swift	5	transferred
 HealthLogTests/Stores/SettingsStoreAccountLanguageTests.swift	HealthLog/Stores/SettingsStore.swift	9	open
 HealthLogTests/Stores/SettingsStoreAccountTimeZoneTests.swift	HealthLog/Stores/SettingsStore.swift	3	open
 HealthLogTests/Stores/SettingsStoreAvatarDependencyTests.swift	HealthLog/Stores/SettingsStore.swift	2	open
@@ -526,7 +526,7 @@ HealthLogTests/Stores/SettingsStoreCycleServerPrefTests.swift	HealthLog/Stores/S
 HealthLogTests/Stores/SettingsStoreGlucoseUnitTests.swift	HealthLog/Stores/SettingsStore.swift	10	open
 HealthLogTests/Stores/SettingsStoreProfileTests.swift	HealthLog/Stores/SettingsStore.swift	7	open
 HealthLogTests/Stores/SettingsStoreUnitPreferenceTests.swift	HealthLog/Stores/SettingsStore.swift	9	open
-HealthLogTests/Stores/SideEffectsLogbookStoreTests.swift	HealthLog/Screens/GLP1/SideEffectsLogbookStore.swift	8	open
+HealthLogTests/Stores/SideEffectsLogbookStoreTests.swift	HealthLog/Screens/GLP1/SideEffectsLogbookStore.swift	8	transferred
 HealthLogTests/Stores/SourcePriorityPassthroughM1Tests.swift	HealthLog/Models/Labs/BiomarkerMerge.swift	3	open
 HealthLogTests/Stores/SourcePriorityStoreTests.swift	HealthLog/Models/Labs/BiomarkerMerge.swift	17	open
 HealthLogTests/Stores/StoreErrorSurfacingTests.swift	HealthLog/Util/EndpointFailureDiagnostics.swift	14	open
@@ -536,9 +536,9 @@ HealthLogTests/Stores/SyncActivityTests.swift	HealthLog/Stores/SyncActivity.swif
 HealthLogTests/Stores/SyncPhaseStateMachineTests.swift	HealthLog/Stores/SyncStateStore.swift	5	open
 HealthLogTests/Stores/SyncStateStoreProgressTests.swift	HealthLog/Stores/SyncStateStore.swift	15	transferred
 HealthLogTests/Stores/SyncTriggerWakePathTests.swift	HealthLog/Util/SyncTriggerContext.swift	5	open
-HealthLogTests/Stores/TitrationLadderStoreTests.swift	HealthLog/Screens/GLP1/TitrationLadderStore.swift	12	open
+HealthLogTests/Stores/TitrationLadderStoreTests.swift	HealthLog/Screens/GLP1/TitrationLadderStore.swift	12	transferred
 HealthLogTests/Stores/UndoCoordinatorTests.swift	HealthLog/Stores/UndoCoordinator.swift	7	open
-HealthLogTests/Stores/WorkoutsStorePagingTests.swift	HealthLog/Stores/WorkoutsStore.swift	15	open
+HealthLogTests/Stores/WorkoutsStorePagingTests.swift	HealthLog/Stores/WorkoutsStore.swift	15	transferred
 HealthLogTests/Util/AppLanguageRequestLocaleTests.swift	HealthLog/Util/AppLanguage.swift	4	open
 HealthLogTests/Util/AppLanguageTests.swift	HealthLog/Util/AppLanguage.swift	15	open
 HealthLogTests/Util/CalendarDateZoneTests.swift	HealthLog/Util/CalendarDate.swift	17	open

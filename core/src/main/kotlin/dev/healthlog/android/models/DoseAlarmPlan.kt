@@ -115,7 +115,8 @@ object DoseAlarmPlan {
                 ringsAt = next.at,
                 closesAt = next.graceUntil,
                 isCritical = isCritical,
-                isServerSlot = next.at == context.serverNextDueAt,
+                // Only where the engine takes the server's time. A daily dose may happen to fall on it: 14:00 in Berlin is 08:00 in New York.
+                isServerSlot = next.at == context.serverNextDueAt && MedicationRecurrenceEngine.isSingleSlotCadence(entry.cadence, oneShot = context.oneShot),
             )
             if (!isSettled(alarm)) found += alarm
             after = next.at

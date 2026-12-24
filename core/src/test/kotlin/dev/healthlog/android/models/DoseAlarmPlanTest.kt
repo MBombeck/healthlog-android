@@ -116,6 +116,20 @@ class DoseAlarmPlanTest {
         assertEquals(null, alarm.booking(newYork, berlin).pin)
     }
 
+    /** 14:00 in Berlin is 08:00 in New York. The server's next dose is the afternoon, and the morning still has to be booked. */
+    @Test
+    fun `a daily dose that falls on the server's next one by chance is not it`() {
+        val newYork = ZoneId.of("America/New_York")
+        val daily = medication("a", times = arrayOf(morning, TimeOfDay(14, 0), evening)) { it.copy(nextDueAt = at("2026-12-23T14:00")) }
+        val now = at("2026-12-23T12:30")
+        val first = DoseAlarmPlan.plan(listOf(daily), now, newYork, berlin).first()
+        assertEquals("2026-12-23T14:00", clock(first.occurrence))
+        assertFalse(first.isServerSlot)
+        assertEquals("the slot of the morning", at("2026-12-23T08:00"), first.booking(newYork, berlin).pin)
+        val afterwards = DoseAlarmPlan.plan(listOf(daily), now, newYork, berlin, resolved = listOf(ResolvedSlot("a", first.booking(newYork, berlin).scheduledFor)))
+        assertEquals("the afternoon still rings, at 14:00 there", "2026-12-23T20:00", clock(afterwards.first().occurrence))
+    }
+
     @Test
     fun `one hint at a time, the one to settle first`() {
         val flags = listOf(true, false)

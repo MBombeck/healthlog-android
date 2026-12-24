@@ -47,7 +47,7 @@ object MedicationRecurrenceEngine {
     }
 
     /** Whether one reminder ahead is planned for it instead of a repeating one. */
-    private fun isSingleSlotCadence(cadence: Cadence, oneShot: Boolean): Boolean {
+    internal fun isSingleSlotCadence(cadence: Cadence, oneShot: Boolean): Boolean {
         if (oneShot) return true
         return when (cadence) {
             is Cadence.Rolling, is Cadence.OneShot, is Cadence.Monthly, is Cadence.EveryNMonths, is Cadence.Yearly, is Cadence.Cyclic -> true

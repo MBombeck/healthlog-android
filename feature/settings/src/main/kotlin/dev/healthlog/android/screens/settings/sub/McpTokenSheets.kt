@@ -4,6 +4,7 @@ import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
 import android.os.PersistableBundle
+import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.runtime.Composable
@@ -20,6 +21,9 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.KeyboardCapitalization
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleOwner
+import androidx.lifecycle.withResumed
 import dev.healthlog.android.designsystem.Font
 import dev.healthlog.android.designsystem.HLAdaptiveSegmentedPicker
 import dev.healthlog.android.designsystem.HLCard
@@ -98,6 +102,7 @@ fun McpTokenMintSheet(container: AppContainer, store: McpStore) {
 fun McpTokenRevealSheet(fresh: ApiTokenMintResponse) {
     val context = LocalContext.current
     val haptics = LocalHapticFeedback.current
+    val lifecycle = (LocalActivity.current as? LifecycleOwner)?.lifecycle
     var didCopy by remember { mutableStateOf(false) }
     HLSheetScaffold(localizedString("Your new token"), action = HLSheetAction.done()) {
         HLPage {
@@ -105,7 +110,7 @@ fun McpTokenRevealSheet(fresh: ApiTokenMintResponse) {
                 HLIdentifierText(fresh.token, Modifier.fillMaxWidth().testTag("settings.mcp.reveal.token"), style = Font.TextStyle.footnote, monospaced = true)
                 HLRowButton(
                     {
-                        copySensitive(context, fresh.token)
+                        copySensitive(context, lifecycle, fresh.token)
                         haptics.performHapticFeedback(HapticFeedbackType.Confirm)
                         didCopy = true
                         Task {
@@ -123,17 +128,23 @@ fun McpTokenRevealSheet(fresh: ApiTokenMintResponse) {
 
 /**
  * A secret on the clipboard: the system does not show it in its preview, and it
- * goes after two minutes. Who is not in front may not look at the clipboard;
- * then the system clears it, an hour later.
+ * goes after two minutes. An app that is not in front may not look at the
+ * clipboard, it seems empty to it. Then the secret goes with the return, unless
+ * something else was copied since.
+ *
+ * @param lifecycle of the window; the page may be gone long before
  */
-internal fun copySensitive(context: Context, text: String) {
+internal fun copySensitive(context: Context, lifecycle: Lifecycle?, text: String) {
     val clipboard = context.getSystemService(ClipboardManager::class.java) ?: return
     val clip = ClipData.newPlainText(SENSITIVE_LABEL, text)
     clip.description.extras = PersistableBundle().apply { putBoolean(EXTRA_IS_SENSITIVE, true) }
     clipboard.setPrimaryClip(clip)
     Task {
         delay(120_000)
-        if (clipboard.primaryClipDescription?.label == SENSITIVE_LABEL) clipboard.clearPrimaryClip()
+        lifecycle?.withResumed {}
+        // The clipboard opens with the focus of the window, a moment after the return.
+        delay(500)
+        if (clipboard.primaryClipDescription?.label?.toString() == SENSITIVE_LABEL) clipboard.clearPrimaryClip()
     }
 }
 

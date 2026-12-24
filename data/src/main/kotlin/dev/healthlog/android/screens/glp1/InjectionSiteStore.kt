@@ -5,6 +5,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import dev.healthlog.android.models.InjectionSite
 import dev.healthlog.android.models.PaginatedIntakeEvent
+import dev.healthlog.android.repositories.SeenIntake
 import dev.healthlog.android.repositories.isInjectionSiteDisallowed
 import dev.healthlog.android.stores.LogoutClearable
 import dev.healthlog.android.stores.asHLError
@@ -68,7 +69,7 @@ class InjectionSiteStore(val medicationID: String, private val repo: GLP1LocalRe
     /** Null takes it away. */
     suspend fun setSiteOnLastInjection(site: InjectionSite?): Boolean {
         val intake = lastInjection ?: return false
-        return write(site = site, intakeID = intake.id)
+        return write(site = site, intake = intake)
     }
 
     val offers: List<InjectionSiteOfferMatcher.Offer>
@@ -80,7 +81,8 @@ class InjectionSiteStore(val medicationID: String, private val repo: GLP1LocalRe
 
     /** Once the server has it, the one on the phone goes. */
     suspend fun apply(offer: InjectionSiteOfferMatcher.Offer): Boolean {
-        val written = write(site = offer.site, intakeID = offer.intakeID)
+        val intake = serverIntakes.firstOrNull { it.id == offer.intakeID } ?: return false
+        val written = write(site = offer.site, intake = intake)
         if (written) {
             tryOrNull { repo.deleteSite(id = offer.localID) }
             localSites = localSites.filter { it.id != offer.localID }
@@ -105,14 +107,14 @@ class InjectionSiteStore(val medicationID: String, private val repo: GLP1LocalRe
     }
 
     /** One that waits in the outbox counts as done. */
-    private suspend fun write(site: InjectionSite?, intakeID: String): Boolean {
+    private suspend fun write(site: InjectionSite?, intake: PaginatedIntakeEvent): Boolean {
         val server = repo.doseChangeServer
         if (server == null || isSaving) return false
         isSaving = true
         error = null
         notice = null
         try {
-            server.setInjectionSite(medicationID = medicationID, intakeID = intakeID, site = site)
+            server.setInjectionSite(medicationID = medicationID, intakeID = intake.id, site = site, shown = SeenIntake.shown(intake))
         } catch (cancellation: CancellationException) {
             throw cancellation
         } catch (failure: Exception) {
@@ -128,7 +130,7 @@ class InjectionSiteStore(val medicationID: String, private val repo: GLP1LocalRe
         } finally {
             isSaving = false
         }
-        serverIntakes = serverIntakes.map { if (it.id == intakeID) it.copy(injectionSite = site?.serverRawValue) else it }
+        serverIntakes = serverIntakes.map { if (it.id == intake.id) it.copy(injectionSite = site?.serverRawValue) else it }
         return true
     }
 

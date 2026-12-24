@@ -33,7 +33,7 @@ fun HlConfirmDestructive(
     title,
     isPresented,
     onDismiss,
-    listOf(AlertButton(confirm, ButtonRole.destructive, confirmIdentifier, action), AlertButton(cancel, ButtonRole.cancel, cancelIdentifier, onCancel)),
+    listOf(AlertButton(confirm, ButtonRole.destructive, confirmIdentifier, action = action), AlertButton(cancel, ButtonRole.cancel, cancelIdentifier, action = onCancel)),
     message,
 )
 

@@ -62,6 +62,7 @@ import dev.healthlog.android.repositories.MedicationTherapyLogRepository
 import dev.healthlog.android.repositories.MedicationsRepository
 import dev.healthlog.android.repositories.NutrientReadRepository
 import dev.healthlog.android.repositories.RecordSettingsRepository
+import dev.healthlog.android.repositories.SeenIntake
 import dev.healthlog.android.repositories.TreatmentSeriesRepository
 import dev.healthlog.android.repositories.UserThresholdsRepository
 import dev.healthlog.android.repositories.WorkoutRoutesSettingRepository
@@ -321,8 +322,9 @@ class BodyDataReplayTest : ReplayTest() {
         )
         steps.delete("med-1", doseChangeID = "dose-1")
         steps.deleteByClientId("med-1", clientId = "step-1")
-        steps.setInjectionSite("med-1", intakeID = "intake-1", site = InjectionSite.thighLeft)
-        steps.setInjectionSite("med-1", intakeID = "intake-1", site = null)
+        val shown = SeenIntake(scheduledFor = slot, takenAt = slot)
+        steps.setInjectionSite("med-1", intakeID = "intake-1", site = InjectionSite.thighLeft, shown = shown)
+        steps.setInjectionSite("med-1", intakeID = "intake-1", site = null, shown = shown)
         val prefs = InjectionSitePrefsRepository(w.api)
         say(prefs.fetch().joinToString(",") { it.rawValue })
         prefs.update(listOf(InjectionSite.armLeft, InjectionSite.abdomenLeftUpper))

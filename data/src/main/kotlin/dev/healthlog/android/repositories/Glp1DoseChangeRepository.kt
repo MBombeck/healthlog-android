@@ -56,10 +56,13 @@ class Glp1DoseChangeRepository(
 
     // MARK: - Site of a recorded dose
 
-    /** Null takes it away. Waits in the outbox like every change of a dose, except for a site the medication does not allow. */
-    suspend fun setInjectionSite(medicationID: String, intakeID: String, site: InjectionSite?): MedicationIntake {
+    /**
+     * Null takes it away. Waits in the outbox like every change of a dose, except for a site the medication does not allow.
+     * [shown] is the dose as the page has it, see [SeenIntake]; iOS writes by the id alone.
+     */
+    suspend fun setInjectionSite(medicationID: String, intakeID: String, site: InjectionSite?, shown: SeenIntake): MedicationIntake {
         val medications = medications ?: throw HLError.ServerNotConfigured
-        return medications.updateIntake(medicationId = medicationID, eventId = intakeID, patch = sitePatch(site))
+        return medications.updateIntake(medicationId = medicationID, eventId = intakeID, patch = sitePatch(site), shown = shown)
     }
 
     companion object {

@@ -24,7 +24,7 @@ import androidx.compose.ui.window.DialogProperties
 import androidx.compose.ui.window.DialogWindowProvider
 
 /** One answer of an [Alert]. */
-class AlertButton(val title: String, val role: ButtonRole? = null, val identifier: String? = null, val action: () -> Unit = {}, val enabled: Boolean = true)
+class AlertButton(val title: String, val role: ButtonRole? = null, val identifier: String? = null, val enabled: Boolean = true, val action: () -> Unit = {})
 
 /**
  * `.alert(_:isPresented:actions:message:)`: a card in the middle of the screen,

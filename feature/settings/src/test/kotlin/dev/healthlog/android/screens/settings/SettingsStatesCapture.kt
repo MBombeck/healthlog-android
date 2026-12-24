@@ -38,6 +38,7 @@ import dev.healthlog.android.stores.SettingsIntegrationRoute
 import dev.healthlog.android.stores.SettingsRoute
 import dev.healthlog.android.testing.capture.CaptureVariant
 import dev.healthlog.android.testing.capture.ScreenCapture
+import dev.healthlog.android.testing.capture.settle
 import dev.healthlog.android.util.KnownServerVersion
 import dev.healthlog.android.util.localized
 import java.io.File
@@ -86,11 +87,11 @@ class SettingsStatesCapture(private val variant: CaptureVariant) : ScreenCapture
     }
 
     private fun page(name: String, route: Any, world: SettingsWorld, before: ComposeContentTestRule.() -> Unit) {
-        capture(name, before = { before(); settle() }) { world.Stack(route) }
+        capture(name, before = before) { world.Stack(route) }
     }
 
     private fun sheet(name: String, before: ComposeContentTestRule.() -> Unit, content: @Composable () -> Unit) {
-        capture(name, before = { before(); settle() }) { Sheet(isPresented = true, onDismiss = {}, content = content) }
+        capture(name, before = before) { Sheet(isPresented = true, onDismiss = {}, content = content) }
     }
 
     private fun world(vararg answers: Pair<String, String>) = SettingsWorld(SettingsWorld.account + answers)

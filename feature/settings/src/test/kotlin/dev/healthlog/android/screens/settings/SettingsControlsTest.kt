@@ -22,6 +22,8 @@ import dev.healthlog.android.stores.SettingsIntegrationRoute
 import dev.healthlog.android.stores.SettingsRoute
 import dev.healthlog.android.testing.capture.CaptureVariant
 import dev.healthlog.android.testing.capture.ScreenCapture
+import dev.healthlog.android.testing.capture.look
+import dev.healthlog.android.testing.capture.settle
 import org.junit.Assert.assertEquals
 import org.junit.Assume.assumeTrue
 import org.junit.Test

@@ -1,4 +1,4 @@
-package dev.healthlog.android.screens.settings
+package dev.healthlog.android.testing.capture
 
 import androidx.compose.ui.semantics.SemanticsNode
 import androidx.compose.ui.semantics.SemanticsProperties
@@ -7,8 +7,8 @@ import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.junit4.ComposeContentTestRule
 
-/** The answers come on another thread, so the page counts as quiet once it has looked the same three times. A tap before that can miss what an answer moves. */
-internal fun ComposeContentTestRule.settle() {
+/** The answers come on another thread, so the page counts as quiet once it has looked the same three times. A tap before that can miss what an answer moves, and a picture shows the page on its way. */
+fun ComposeContentTestRule.settle() {
     var last = ""
     var same = 0
     repeat(100) {
@@ -22,7 +22,7 @@ internal fun ComposeContentTestRule.settle() {
 }
 
 /** Everything a person would see change, as one text. */
-internal fun ComposeContentTestRule.look(): String = buildString {
+fun ComposeContentTestRule.look(): String = buildString {
     fun walk(node: SemanticsNode) {
         for (property in shown) append(node.config.getOrNull(property)).append('|')
         append(node.boundsInRoot).append('\n')

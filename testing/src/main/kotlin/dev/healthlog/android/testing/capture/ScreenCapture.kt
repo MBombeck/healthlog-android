@@ -113,7 +113,7 @@ abstract class ScreenCapture(
     ): CapturedScreen {
         val window = show(moment, zone, content)
         compose.before()
-        compose.waitForIdle()
+        compose.settle()
 
         val density = window.resources.displayMetrics.density
         val screen = CapturedScreen(

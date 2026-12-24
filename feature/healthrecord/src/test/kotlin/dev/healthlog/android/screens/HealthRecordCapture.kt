@@ -14,6 +14,7 @@ import dev.healthlog.android.designsystem.PushedPage
 import dev.healthlog.android.testing.capture.CaptureVariant
 import dev.healthlog.android.testing.capture.CapturedScreen
 import dev.healthlog.android.testing.capture.ScreenCapture
+import dev.healthlog.android.testing.capture.settle
 import org.junit.After
 
 /** A capture with a [HealthRecordWorld] behind it. */
@@ -75,12 +76,14 @@ internal fun ComposeContentTestRule.waitForText(text: String) = waitFor { onAllN
 /** Something in the bar or in a menu, which does not scroll. */
 internal fun ComposeContentTestRule.press(tag: String) {
     waitForTag(tag)
+    settle()
     onAllNodesWithTag(tag).onFirst().performClick()
     waitForIdle()
 }
 
 internal fun ComposeContentTestRule.show(tag: String) {
     waitForTag(tag)
+    settle()
     onAllNodesWithTag(tag).onFirst().performScrollTo()
     waitForIdle()
 }
@@ -93,6 +96,7 @@ internal fun ComposeContentTestRule.tap(tag: String) {
 
 internal fun ComposeContentTestRule.scrollToText(text: String) {
     waitForText(text)
+    settle()
     onAllNodesWithText(text, substring = true).onFirst().performScrollTo()
     waitForIdle()
 }

@@ -44,10 +44,10 @@ class SettingsCapture(private val variant: CaptureVariant) : ScreenCapture(varia
 
     /** The page behind [route], once [tag] stands on it. */
     private fun page(name: String, route: Any, tag: String, then: ComposeContentTestRule.() -> Unit = {}): CapturedScreen =
-        capture(name, before = { waitForTag(tag); then(); settle() }) { world.Stack(route) }
+        capture(name, before = { waitForTag(tag); then() }) { world.Stack(route) }
 
     private fun sheet(name: String, tag: String, then: ComposeContentTestRule.() -> Unit = {}, content: @Composable () -> Unit): CapturedScreen =
-        capture(name, before = { waitForTag(tag); then(); settle() }) { Sheet(isPresented = true, onDismiss = {}, content = content) }
+        capture(name, before = { waitForTag(tag); then() }) { Sheet(isPresented = true, onDismiss = {}, content = content) }
 
     @Test
     fun security() {

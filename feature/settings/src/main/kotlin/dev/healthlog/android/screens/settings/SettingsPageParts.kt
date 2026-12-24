@@ -18,8 +18,6 @@ import androidx.compose.ui.semantics.contentType
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.input.PasswordVisualTransformation
-import androidx.compose.ui.text.input.VisualTransformation
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
@@ -31,6 +29,7 @@ import dev.healthlog.android.designsystem.HLText
 import dev.healthlog.android.designsystem.HLTextRole
 import dev.healthlog.android.designsystem.HlPullToRefresh
 import dev.healthlog.android.designsystem.ProgressView
+import dev.healthlog.android.designsystem.SecureField
 import dev.healthlog.android.designsystem.Text
 import dev.healthlog.android.designsystem.TextField
 import dev.healthlog.android.designsystem.hlFieldPlate
@@ -75,32 +74,31 @@ internal fun PlateField(
     prompt: String = "",
 ) = Column(Modifier.fillMaxWidth(), Arrangement.spacedBy(HLSpace.xs)) {
     if (label != null) Text(label, labelRole)
-    val isSecret = kind == PlateKind.password || kind == PlateKind.newPassword || kind == PlateKind.secret
-    TextField(
-        prompt, text, onChange,
-        Modifier.hlFieldPlate().then(modifier).semantics {
-            spoken?.let { contentDescription = it }
-            when (kind) {
-                PlateKind.password -> contentType = ContentType.Password
-                PlateKind.newPassword -> contentType = ContentType.NewPassword
-                PlateKind.code -> contentType = ContentType.SmsOtpCode
-                PlateKind.plain, PlateKind.url, PlateKind.secret -> Unit
-            }
+    val field = Modifier.hlFieldPlate().then(modifier).semantics {
+        spoken?.let { contentDescription = it }
+        when (kind) {
+            PlateKind.password -> contentType = ContentType.Password
+            PlateKind.newPassword -> contentType = ContentType.NewPassword
+            PlateKind.code -> contentType = ContentType.SmsOtpCode
+            PlateKind.plain, PlateKind.url, PlateKind.secret -> Unit
+        }
+    }
+    val keyboard = KeyboardOptions(
+        capitalization = KeyboardCapitalization.None,
+        autoCorrectEnabled = false,
+        keyboardType = when (kind) {
+            PlateKind.password, PlateKind.newPassword, PlateKind.secret -> KeyboardType.Password
+            PlateKind.url -> KeyboardType.Uri
+            PlateKind.code -> KeyboardType.Number
+            PlateKind.plain -> KeyboardType.Text
         },
-        Font.hlBody, HLText.primary, enabled = enabled,
-        keyboardOptions = KeyboardOptions(
-            capitalization = KeyboardCapitalization.None,
-            autoCorrectEnabled = false,
-            keyboardType = when (kind) {
-                PlateKind.password, PlateKind.newPassword, PlateKind.secret -> KeyboardType.Password
-                PlateKind.url -> KeyboardType.Uri
-                PlateKind.code -> KeyboardType.Number
-                PlateKind.plain -> KeyboardType.Text
-            },
-        ),
-        keyboardActions = keyboardActions,
-        visualTransformation = if (isSecret) PasswordVisualTransformation() else VisualTransformation.None,
     )
+    when (kind) {
+        PlateKind.password, PlateKind.newPassword, PlateKind.secret ->
+            SecureField(prompt, text, onChange, field, Font.hlBody, HLText.primary, enabled = enabled, keyboardOptions = keyboard, keyboardActions = keyboardActions)
+        PlateKind.plain, PlateKind.url, PlateKind.code ->
+            TextField(prompt, text, onChange, field, Font.hlBody, HLText.primary, enabled = enabled, keyboardOptions = keyboard, keyboardActions = keyboardActions)
+    }
 }
 
 /** `Text(error).font(.hlCaption).foregroundStyle(HLColor.statusBad)` under what went wrong. */

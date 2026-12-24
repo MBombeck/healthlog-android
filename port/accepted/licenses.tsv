@@ -1,0 +1,422 @@
+# englishDark
+0 0 402 874	id=settings.licenses role=other
+32 144 338 18	role=staticText label=HealthLog heading=True
+32 182 338 38	role=staticText label=HealthLog is licensed under the PolyForm Noncommercial License 1.0.0.
+32 224 291 15	role=staticText label=Required Notice: Copyright (c) 2026 MBombeck
+32 256 338 44	id=settings.licenses.appLicenseLink role=button actionable=True
+32 256 338 44	role=staticText label=License terms
+32 316 338 44	id=settings.licenses.sourceCodeLink role=button actionable=True
+32 316 338 44	role=staticText label=Source code
+16 384 370 1306	id=settings.licenses.packages role=other
+32 400 338 18	role=staticText label=Open-source packages heading=True
+32 438 338 44	id=settings.licenses.package.androidx-activity role=button actionable=True
+32 438 338 44	role=staticText label=AndroidX Activity, Apache-2.0, 1.13.1
+32 498 338 44	id=settings.licenses.package.androidx-browser role=button actionable=True
+32 498 338 44	role=staticText label=AndroidX Browser, Apache-2.0, 1.10.0
+32 558 338 44	id=settings.licenses.package.androidx-core role=button actionable=True
+32 558 338 44	role=staticText label=AndroidX Core, Apache-2.0, 1.17.0
+32 618 338 44	id=settings.licenses.package.androidx-glance role=button actionable=True
+32 618 338 44	role=staticText label=AndroidX Glance, Apache-2.0, 1.2.0
+32 678 338 44	id=settings.licenses.package.androidx-health-connect role=button actionable=True
+32 678 338 44	role=staticText label=AndroidX Health Connect, Apache-2.0, 1.1.0
+32 738 338 44	id=settings.licenses.package.androidx-lifecycle role=button actionable=True
+32 738 338 44	role=staticText label=AndroidX Lifecycle, Apache-2.0, 2.11.1
+32 798 338 44	id=settings.licenses.package.androidx-navigation-3 role=button actionable=True
+32 798 338 44	role=staticText label=AndroidX Navigation 3, Apache-2.0, 1.2.2
+32 858 338 44	id=settings.licenses.package.androidx-room role=button actionable=True
+32 858 338 44	role=staticText label=AndroidX Room, Apache-2.0, 2.8.5
+32 918 338 44	id=settings.licenses.package.androidx-workmanager role=button actionable=True
+32 918 338 44	role=staticText label=AndroidX WorkManager, Apache-2.0, 2.12.0
+32 978 338 44	id=settings.licenses.package.google-sans-flex role=button actionable=True
+32 978 338 44	role=staticText label=Google Sans Flex, OFL-1.1
+32 1038 338 44	id=settings.licenses.package.haze role=button actionable=True
+32 1038 338 44	role=staticText label=Haze, Apache-2.0, 2.3.0
+32 1098 338 44	id=settings.licenses.package.inter role=button actionable=True
+32 1098 338 44	role=staticText label=Inter, OFL-1.1
+32 1158 338 44	id=settings.licenses.package.jetpack-compose role=button actionable=True
+32 1158 338 44	role=staticText label=Jetpack Compose, Apache-2.0, 2026.12.00
+32 1218 338 44	id=settings.licenses.package.kotlin role=button actionable=True
+32 1218 338 44	role=staticText label=Kotlin, Apache-2.0, 2.4.21
+32 1278 338 44	id=settings.licenses.package.kotlinx-coroutines role=button actionable=True
+32 1278 338 44	role=staticText label=kotlinx.coroutines, Apache-2.0, 1.11.0
+32 1338 338 44	id=settings.licenses.package.kotlinx-serialization role=button actionable=True
+32 1338 338 44	role=staticText label=kotlinx.serialization, Apache-2.0, 1.13.0
+32 1398 338 44	id=settings.licenses.package.material-symbols role=button actionable=True
+32 1398 338 44	role=staticText label=Material Symbols, Apache-2.0
+32 1458 338 44	id=settings.licenses.package.okhttp role=button actionable=True
+32 1458 338 44	role=staticText label=OkHttp, Apache-2.0, 5.5.1
+32 1518 338 44	id=settings.licenses.package.okio role=button actionable=True
+32 1518 338 44	role=staticText label=Okio, Apache-2.0, 3.18.1
+32 1578 338 44	id=settings.licenses.package.protocol-buffers role=button actionable=True
+32 1578 338 44	role=staticText label=Protocol Buffers, BSD-3-Clause
+32 1638 338 44	id=settings.licenses.package.zxing role=button actionable=True
+32 1638 338 44	role=staticText label=ZXing, Apache-2.0, 3.5.3
+166 74 71 20	role=staticText label=Licenses heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+32 144 338 18	text=HealthLog lines=1
+32 182 338 38	text=HealthLog is licensed under the PolyForm Noncommercial License 1.0.0. lines=2
+32 224 291 15	text=Required Notice: Copyright (c) 2026 MBombeck lines=1
+32 269 99 18	text=License terms lines=1
+32 269 0 0	text=License terms
+32 329 89 18	text=Source code lines=1
+32 329 0 0	text=Source code
+32 400 338 18	text=Open-source packages lines=1
+32 443 123 18	text=AndroidX Activity lines=1
+32 463 100 14	text=Apache-2.0, 1.13.1 lines=1
+32 503 128 18	text=AndroidX Browser lines=1
+32 523 103 14	text=Apache-2.0, 1.10.0 lines=1
+32 563 104 18	text=AndroidX Core lines=1
+32 583 101 14	text=Apache-2.0, 1.17.0 lines=1
+32 623 119 18	text=AndroidX Glance lines=1
+32 643 99 14	text=Apache-2.0, 1.2.0 lines=1
+32 683 179 18	text=AndroidX Health Connect lines=1
+32 703 96 14	text=Apache-2.0, 1.1.0 lines=1
+32 743 133 18	text=AndroidX Lifecycle lines=1
+32 763 100 14	text=Apache-2.0, 2.11.1 lines=1
+32 803 158 18	text=AndroidX Navigation 3 lines=1
+32 823 99 14	text=Apache-2.0, 1.2.2 lines=1
+32 863 110 18	text=AndroidX Room lines=1
+32 883 101 14	text=Apache-2.0, 2.8.5 lines=1
+32 923 169 18	text=AndroidX WorkManager lines=1
+32 943 105 14	text=Apache-2.0, 2.12.0 lines=1
+32 983 122 18	text=Google Sans Flex lines=1
+32 1003 41 14	text=OFL-1.1 lines=1
+32 1043 36 18	text=Haze lines=1
+32 1063 101 14	text=Apache-2.0, 2.3.0 lines=1
+32 1103 33 18	text=Inter lines=1
+32 1123 41 14	text=OFL-1.1 lines=1
+32 1163 128 18	text=Jetpack Compose lines=1
+32 1183 135 14	text=Apache-2.0, 2026.12.00 lines=1
+32 1223 40 18	text=Kotlin lines=1
+32 1243 107 14	text=Apache-2.0, 2.4.21 lines=1
+32 1283 125 18	text=kotlinx.coroutines lines=1
+32 1303 101 14	text=Apache-2.0, 1.11.0 lines=1
+32 1343 135 18	text=kotlinx.serialization lines=1
+32 1363 103 14	text=Apache-2.0, 1.13.0 lines=1
+32 1403 122 18	text=Material Symbols lines=1
+32 1423 66 14	text=Apache-2.0 lines=1
+32 1463 50 18	text=OkHttp lines=1
+32 1483 97 14	text=Apache-2.0, 5.5.1 lines=1
+32 1523 32 18	text=Okio lines=1
+32 1543 102 14	text=Apache-2.0, 3.18.1 lines=1
+32 1583 114 18	text=Protocol Buffers lines=1
+32 1603 81 14	text=BSD-3-Clause lines=1
+32 1643 42 18	text=ZXing lines=1
+32 1663 101 14	text=Apache-2.0, 3.5.3 lines=1
+166 74 71 20	text=Licenses lines=1
+# germanLargestFont
+0 0 402 874	id=settings.licenses role=other
+32 144 126 32	role=staticText label=HealthLog heading=True
+32 197 338 104	role=staticText label=HealthLog steht unter der PolyForm Noncommercial License 1.0.0.
+32 305 338 64	role=staticText label=Required Notice: Copyright (c) 2026 MBombeck
+32 385 338 44	id=settings.licenses.appLicenseLink role=button actionable=True
+32 385 338 44	role=staticText label=Lizenzbedingungen
+32 445 338 44	id=settings.licenses.sourceCodeLink role=button actionable=True
+32 445 338 44	role=staticText label=Quellcode
+16 513 370 1720	id=settings.licenses.packages role=other
+32 529 260 32	role=staticText label=Open-Source-Pakete heading=True
+32 582 338 63	id=settings.licenses.package.androidx-activity role=button actionable=True
+32 582 338 63	role=staticText label=AndroidX Activity, Apache-2.0, 1.13.1
+32 661 338 63	id=settings.licenses.package.androidx-browser role=button actionable=True
+32 661 338 63	role=staticText label=AndroidX Browser, Apache-2.0, 1.10.0
+32 740 338 63	id=settings.licenses.package.androidx-core role=button actionable=True
+32 740 338 63	role=staticText label=AndroidX Core, Apache-2.0, 1.17.0
+32 819 338 63	id=settings.licenses.package.androidx-glance role=button actionable=True
+32 819 338 63	role=staticText label=AndroidX Glance, Apache-2.0, 1.2.0
+32 898 338 63	id=settings.licenses.package.androidx-health-connect role=button actionable=True
+32 898 338 63	role=staticText label=AndroidX Health Connect, Apache-2.0, 1.1.0
+32 977 338 63	id=settings.licenses.package.androidx-lifecycle role=button actionable=True
+32 977 338 63	role=staticText label=AndroidX Lifecycle, Apache-2.0, 2.11.1
+32 1056 338 63	id=settings.licenses.package.androidx-navigation-3 role=button actionable=True
+32 1056 338 63	role=staticText label=AndroidX Navigation 3, Apache-2.0, 1.2.2
+32 1135 338 63	id=settings.licenses.package.androidx-room role=button actionable=True
+32 1135 338 63	role=staticText label=AndroidX Room, Apache-2.0, 2.8.5
+32 1214 338 63	id=settings.licenses.package.androidx-workmanager role=button actionable=True
+32 1214 338 63	role=staticText label=AndroidX WorkManager, Apache-2.0, 2.12.0
+32 1293 338 63	id=settings.licenses.package.google-sans-flex role=button actionable=True
+32 1293 338 63	role=staticText label=Google Sans Flex, OFL-1.1
+32 1372 338 63	id=settings.licenses.package.haze role=button actionable=True
+32 1372 338 63	role=staticText label=Haze, Apache-2.0, 2.3.0
+32 1451 338 63	id=settings.licenses.package.inter role=button actionable=True
+32 1451 338 63	role=staticText label=Inter, OFL-1.1
+32 1530 338 63	id=settings.licenses.package.jetpack-compose role=button actionable=True
+32 1530 338 63	role=staticText label=Jetpack Compose, Apache-2.0, 2026.12.00
+32 1609 338 63	id=settings.licenses.package.kotlin role=button actionable=True
+32 1609 338 63	role=staticText label=Kotlin, Apache-2.0, 2.4.21
+32 1688 338 63	id=settings.licenses.package.kotlinx-coroutines role=button actionable=True
+32 1688 338 63	role=staticText label=kotlinx.coroutines, Apache-2.0, 1.11.0
+32 1767 338 63	id=settings.licenses.package.kotlinx-serialization role=button actionable=True
+32 1767 338 63	role=staticText label=kotlinx.serialization, Apache-2.0, 1.13.0
+32 1846 338 63	id=settings.licenses.package.material-symbols role=button actionable=True
+32 1846 338 63	role=staticText label=Material Symbols, Apache-2.0
+32 1925 338 63	id=settings.licenses.package.okhttp role=button actionable=True
+32 1925 338 63	role=staticText label=OkHttp, Apache-2.0, 5.5.1
+32 2004 338 63	id=settings.licenses.package.okio role=button actionable=True
+32 2004 338 63	role=staticText label=Okio, Apache-2.0, 3.18.1
+32 2083 338 63	id=settings.licenses.package.protocol-buffers role=button actionable=True
+32 2083 338 63	role=staticText label=Protocol Buffers, BSD-3-Clause
+32 2162 338 63	id=settings.licenses.package.zxing role=button actionable=True
+32 2162 338 63	role=staticText label=ZXing, Apache-2.0, 3.5.3
+165 74 71 20	role=staticText label=Lizenzen heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+32 144 126 32	text=HealthLog lines=1
+32 197 338 104	text=HealthLog steht unter der PolyForm Noncommercial License 1.0.0. lines=3
+32 305 338 64	text=Required Notice: Copyright (c) 2026 MBombeck lines=2
+32 391 235 32	text=Lizenzbedingungen lines=1
+32 451 122 32	text=Quellcode lines=1
+32 529 260 32	text=Open-Source-Pakete lines=1
+32 582 210 32	text=AndroidX Activity lines=1
+32 616 178 29	text=Apache-2.0, 1.13.1 lines=1
+32 661 217 32	text=AndroidX Browser lines=1
+32 695 186 29	text=Apache-2.0, 1.10.0 lines=1
+32 740 176 32	text=AndroidX Core lines=1
+32 774 181 29	text=Apache-2.0, 1.17.0 lines=1
+32 819 203 32	text=AndroidX Glance lines=1
+32 853 179 29	text=Apache-2.0, 1.2.0 lines=1
+32 898 305 32	text=AndroidX Health Connect lines=1
+32 932 172 29	text=Apache-2.0, 1.1.0 lines=1
+32 977 225 32	text=AndroidX Lifecycle lines=1
+32 1011 178 29	text=Apache-2.0, 2.11.1 lines=1
+32 1056 269 32	text=AndroidX Navigation 3 lines=1
+32 1090 179 29	text=Apache-2.0, 1.2.2 lines=1
+32 1135 188 32	text=AndroidX Room lines=1
+32 1169 182 29	text=Apache-2.0, 2.8.5 lines=1
+32 1214 287 32	text=AndroidX WorkManager lines=1
+32 1248 190 29	text=Apache-2.0, 2.12.0 lines=1
+32 1293 207 32	text=Google Sans Flex lines=1
+32 1327 73 29	text=OFL-1.1 lines=1
+32 1372 61 32	text=Haze lines=1
+32 1406 183 29	text=Apache-2.0, 2.3.0 lines=1
+32 1451 54 32	text=Inter lines=1
+32 1485 73 29	text=OFL-1.1 lines=1
+32 1530 218 32	text=Jetpack Compose lines=1
+32 1564 245 29	text=Apache-2.0, 2026.12.00 lines=1
+32 1609 68 32	text=Kotlin lines=1
+32 1643 192 29	text=Apache-2.0, 2.4.21 lines=1
+32 1688 212 32	text=kotlinx.coroutines lines=1
+32 1722 181 29	text=Apache-2.0, 1.11.0 lines=1
+32 1767 228 32	text=kotlinx.serialization lines=1
+32 1801 186 29	text=Apache-2.0, 1.13.0 lines=1
+32 1846 207 32	text=Material Symbols lines=1
+32 1880 122 29	text=Apache-2.0 lines=1
+32 1925 86 32	text=OkHttp lines=1
+32 1959 175 29	text=Apache-2.0, 5.5.1 lines=1
+32 2004 56 32	text=Okio lines=1
+32 2038 183 29	text=Apache-2.0, 3.18.1 lines=1
+32 2083 193 32	text=Protocol Buffers lines=1
+32 2117 151 29	text=BSD-3-Clause lines=1
+32 2162 71 32	text=ZXing lines=1
+32 2196 183 29	text=Apache-2.0, 3.5.3 lines=1
+165 74 71 20	text=Lizenzen lines=1
+# germanLight
+0 0 402 874	id=settings.licenses role=other
+32 144 338 18	role=staticText label=HealthLog heading=True
+32 182 338 38	role=staticText label=HealthLog steht unter der PolyForm Noncommercial License 1.0.0.
+32 224 291 15	role=staticText label=Required Notice: Copyright (c) 2026 MBombeck
+32 256 338 44	id=settings.licenses.appLicenseLink role=button actionable=True
+32 256 338 44	role=staticText label=Lizenzbedingungen
+32 316 338 44	id=settings.licenses.sourceCodeLink role=button actionable=True
+32 316 338 44	role=staticText label=Quellcode
+16 384 370 1306	id=settings.licenses.packages role=other
+32 400 338 18	role=staticText label=Open-Source-Pakete heading=True
+32 438 338 44	id=settings.licenses.package.androidx-activity role=button actionable=True
+32 438 338 44	role=staticText label=AndroidX Activity, Apache-2.0, 1.13.1
+32 498 338 44	id=settings.licenses.package.androidx-browser role=button actionable=True
+32 498 338 44	role=staticText label=AndroidX Browser, Apache-2.0, 1.10.0
+32 558 338 44	id=settings.licenses.package.androidx-core role=button actionable=True
+32 558 338 44	role=staticText label=AndroidX Core, Apache-2.0, 1.17.0
+32 618 338 44	id=settings.licenses.package.androidx-glance role=button actionable=True
+32 618 338 44	role=staticText label=AndroidX Glance, Apache-2.0, 1.2.0
+32 678 338 44	id=settings.licenses.package.androidx-health-connect role=button actionable=True
+32 678 338 44	role=staticText label=AndroidX Health Connect, Apache-2.0, 1.1.0
+32 738 338 44	id=settings.licenses.package.androidx-lifecycle role=button actionable=True
+32 738 338 44	role=staticText label=AndroidX Lifecycle, Apache-2.0, 2.11.1
+32 798 338 44	id=settings.licenses.package.androidx-navigation-3 role=button actionable=True
+32 798 338 44	role=staticText label=AndroidX Navigation 3, Apache-2.0, 1.2.2
+32 858 338 44	id=settings.licenses.package.androidx-room role=button actionable=True
+32 858 338 44	role=staticText label=AndroidX Room, Apache-2.0, 2.8.5
+32 918 338 44	id=settings.licenses.package.androidx-workmanager role=button actionable=True
+32 918 338 44	role=staticText label=AndroidX WorkManager, Apache-2.0, 2.12.0
+32 978 338 44	id=settings.licenses.package.google-sans-flex role=button actionable=True
+32 978 338 44	role=staticText label=Google Sans Flex, OFL-1.1
+32 1038 338 44	id=settings.licenses.package.haze role=button actionable=True
+32 1038 338 44	role=staticText label=Haze, Apache-2.0, 2.3.0
+32 1098 338 44	id=settings.licenses.package.inter role=button actionable=True
+32 1098 338 44	role=staticText label=Inter, OFL-1.1
+32 1158 338 44	id=settings.licenses.package.jetpack-compose role=button actionable=True
+32 1158 338 44	role=staticText label=Jetpack Compose, Apache-2.0, 2026.12.00
+32 1218 338 44	id=settings.licenses.package.kotlin role=button actionable=True
+32 1218 338 44	role=staticText label=Kotlin, Apache-2.0, 2.4.21
+32 1278 338 44	id=settings.licenses.package.kotlinx-coroutines role=button actionable=True
+32 1278 338 44	role=staticText label=kotlinx.coroutines, Apache-2.0, 1.11.0
+32 1338 338 44	id=settings.licenses.package.kotlinx-serialization role=button actionable=True
+32 1338 338 44	role=staticText label=kotlinx.serialization, Apache-2.0, 1.13.0
+32 1398 338 44	id=settings.licenses.package.material-symbols role=button actionable=True
+32 1398 338 44	role=staticText label=Material Symbols, Apache-2.0
+32 1458 338 44	id=settings.licenses.package.okhttp role=button actionable=True
+32 1458 338 44	role=staticText label=OkHttp, Apache-2.0, 5.5.1
+32 1518 338 44	id=settings.licenses.package.okio role=button actionable=True
+32 1518 338 44	role=staticText label=Okio, Apache-2.0, 3.18.1
+32 1578 338 44	id=settings.licenses.package.protocol-buffers role=button actionable=True
+32 1578 338 44	role=staticText label=Protocol Buffers, BSD-3-Clause
+32 1638 338 44	id=settings.licenses.package.zxing role=button actionable=True
+32 1638 338 44	role=staticText label=ZXing, Apache-2.0, 3.5.3
+165 74 71 20	role=staticText label=Lizenzen heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+32 144 338 18	text=HealthLog lines=1
+32 182 338 38	text=HealthLog steht unter der PolyForm Noncommercial License 1.0.0. lines=2
+32 224 291 15	text=Required Notice: Copyright (c) 2026 MBombeck lines=1
+32 269 138 18	text=Lizenzbedingungen lines=1
+32 269 0 0	text=Lizenzbedingungen
+32 329 71 18	text=Quellcode lines=1
+32 329 0 0	text=Quellcode
+32 400 338 18	text=Open-Source-Pakete lines=1
+32 443 123 18	text=AndroidX Activity lines=1
+32 463 100 14	text=Apache-2.0, 1.13.1 lines=1
+32 503 128 18	text=AndroidX Browser lines=1
+32 523 103 14	text=Apache-2.0, 1.10.0 lines=1
+32 563 104 18	text=AndroidX Core lines=1
+32 583 101 14	text=Apache-2.0, 1.17.0 lines=1
+32 623 119 18	text=AndroidX Glance lines=1
+32 643 99 14	text=Apache-2.0, 1.2.0 lines=1
+32 683 179 18	text=AndroidX Health Connect lines=1
+32 703 96 14	text=Apache-2.0, 1.1.0 lines=1
+32 743 133 18	text=AndroidX Lifecycle lines=1
+32 763 100 14	text=Apache-2.0, 2.11.1 lines=1
+32 803 158 18	text=AndroidX Navigation 3 lines=1
+32 823 99 14	text=Apache-2.0, 1.2.2 lines=1
+32 863 110 18	text=AndroidX Room lines=1
+32 883 101 14	text=Apache-2.0, 2.8.5 lines=1
+32 923 169 18	text=AndroidX WorkManager lines=1
+32 943 105 14	text=Apache-2.0, 2.12.0 lines=1
+32 983 122 18	text=Google Sans Flex lines=1
+32 1003 41 14	text=OFL-1.1 lines=1
+32 1043 36 18	text=Haze lines=1
+32 1063 101 14	text=Apache-2.0, 2.3.0 lines=1
+32 1103 33 18	text=Inter lines=1
+32 1123 41 14	text=OFL-1.1 lines=1
+32 1163 128 18	text=Jetpack Compose lines=1
+32 1183 135 14	text=Apache-2.0, 2026.12.00 lines=1
+32 1223 40 18	text=Kotlin lines=1
+32 1243 107 14	text=Apache-2.0, 2.4.21 lines=1
+32 1283 125 18	text=kotlinx.coroutines lines=1
+32 1303 101 14	text=Apache-2.0, 1.11.0 lines=1
+32 1343 135 18	text=kotlinx.serialization lines=1
+32 1363 103 14	text=Apache-2.0, 1.13.0 lines=1
+32 1403 122 18	text=Material Symbols lines=1
+32 1423 66 14	text=Apache-2.0 lines=1
+32 1463 50 18	text=OkHttp lines=1
+32 1483 97 14	text=Apache-2.0, 5.5.1 lines=1
+32 1523 32 18	text=Okio lines=1
+32 1543 102 14	text=Apache-2.0, 3.18.1 lines=1
+32 1583 114 18	text=Protocol Buffers lines=1
+32 1603 81 14	text=BSD-3-Clause lines=1
+32 1643 42 18	text=ZXing lines=1
+32 1663 101 14	text=Apache-2.0, 3.5.3 lines=1
+165 74 71 20	text=Lizenzen lines=1
+# koreanLight
+0 0 402 874	id=settings.licenses role=other
+32 144 338 18	role=staticText label=HealthLog heading=True
+32 182 338 42	role=staticText label=HealthLog는 PolyForm Noncommercial License 1.0.0에 따라 배포됩니다.
+32 228 291 15	role=staticText label=Required Notice: Copyright (c) 2026 MBombeck
+32 260 338 44	id=settings.licenses.appLicenseLink role=button actionable=True
+32 260 338 44	role=staticText label=라이선스 조항
+32 320 338 44	id=settings.licenses.sourceCodeLink role=button actionable=True
+32 320 338 44	role=staticText label=소스 코드
+16 388 370 1310	id=settings.licenses.packages role=other
+32 404 338 22	role=staticText label=오픈 소스 패키지 heading=True
+32 446 338 44	id=settings.licenses.package.androidx-activity role=button actionable=True
+32 446 338 44	role=staticText label=AndroidX Activity, Apache-2.0, 1.13.1
+32 506 338 44	id=settings.licenses.package.androidx-browser role=button actionable=True
+32 506 338 44	role=staticText label=AndroidX Browser, Apache-2.0, 1.10.0
+32 566 338 44	id=settings.licenses.package.androidx-core role=button actionable=True
+32 566 338 44	role=staticText label=AndroidX Core, Apache-2.0, 1.17.0
+32 626 338 44	id=settings.licenses.package.androidx-glance role=button actionable=True
+32 626 338 44	role=staticText label=AndroidX Glance, Apache-2.0, 1.2.0
+32 686 338 44	id=settings.licenses.package.androidx-health-connect role=button actionable=True
+32 686 338 44	role=staticText label=AndroidX Health Connect, Apache-2.0, 1.1.0
+32 746 338 44	id=settings.licenses.package.androidx-lifecycle role=button actionable=True
+32 746 338 44	role=staticText label=AndroidX Lifecycle, Apache-2.0, 2.11.1
+32 806 338 44	id=settings.licenses.package.androidx-navigation-3 role=button actionable=True
+32 806 338 44	role=staticText label=AndroidX Navigation 3, Apache-2.0, 1.2.2
+32 866 338 44	id=settings.licenses.package.androidx-room role=button actionable=True
+32 866 338 44	role=staticText label=AndroidX Room, Apache-2.0, 2.8.5
+32 926 338 44	id=settings.licenses.package.androidx-workmanager role=button actionable=True
+32 926 338 44	role=staticText label=AndroidX WorkManager, Apache-2.0, 2.12.0
+32 986 338 44	id=settings.licenses.package.google-sans-flex role=button actionable=True
+32 986 338 44	role=staticText label=Google Sans Flex, OFL-1.1
+32 1046 338 44	id=settings.licenses.package.haze role=button actionable=True
+32 1046 338 44	role=staticText label=Haze, Apache-2.0, 2.3.0
+32 1106 338 44	id=settings.licenses.package.inter role=button actionable=True
+32 1106 338 44	role=staticText label=Inter, OFL-1.1
+32 1166 338 44	id=settings.licenses.package.jetpack-compose role=button actionable=True
+32 1166 338 44	role=staticText label=Jetpack Compose, Apache-2.0, 2026.12.00
+32 1226 338 44	id=settings.licenses.package.kotlin role=button actionable=True
+32 1226 338 44	role=staticText label=Kotlin, Apache-2.0, 2.4.21
+32 1286 338 44	id=settings.licenses.package.kotlinx-coroutines role=button actionable=True
+32 1286 338 44	role=staticText label=kotlinx.coroutines, Apache-2.0, 1.11.0
+32 1346 338 44	id=settings.licenses.package.kotlinx-serialization role=button actionable=True
+32 1346 338 44	role=staticText label=kotlinx.serialization, Apache-2.0, 1.13.0
+32 1406 338 44	id=settings.licenses.package.material-symbols role=button actionable=True
+32 1406 338 44	role=staticText label=Material Symbols, Apache-2.0
+32 1466 338 44	id=settings.licenses.package.okhttp role=button actionable=True
+32 1466 338 44	role=staticText label=OkHttp, Apache-2.0, 5.5.1
+32 1526 338 44	id=settings.licenses.package.okio role=button actionable=True
+32 1526 338 44	role=staticText label=Okio, Apache-2.0, 3.18.1
+32 1586 338 44	id=settings.licenses.package.protocol-buffers role=button actionable=True
+32 1586 338 44	role=staticText label=Protocol Buffers, BSD-3-Clause
+32 1646 338 44	id=settings.licenses.package.zxing role=button actionable=True
+32 1646 338 44	role=staticText label=ZXing, Apache-2.0, 3.5.3
+170 72 63 25	role=staticText label=라이선스 heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+32 144 338 18	text=HealthLog lines=1
+32 182 338 42	text=HealthLog는 PolyForm Noncommercial License 1.0.0에 따라 배포됩니다. lines=2
+32 228 291 15	text=Required Notice: Copyright (c) 2026 MBombeck lines=1
+32 271 87 22	text=라이선스 조항 lines=1
+32 271 0 0	text=라이선스 조항
+32 331 59 22	text=소스 코드 lines=1
+32 331 0 0	text=소스 코드
+32 404 338 22	text=오픈 소스 패키지 lines=1
+32 451 123 18	text=AndroidX Activity lines=1
+32 471 100 14	text=Apache-2.0, 1.13.1 lines=1
+32 511 128 18	text=AndroidX Browser lines=1
+32 531 103 14	text=Apache-2.0, 1.10.0 lines=1
+32 571 104 18	text=AndroidX Core lines=1
+32 591 101 14	text=Apache-2.0, 1.17.0 lines=1
+32 631 119 18	text=AndroidX Glance lines=1
+32 651 99 14	text=Apache-2.0, 1.2.0 lines=1
+32 691 179 18	text=AndroidX Health Connect lines=1
+32 711 96 14	text=Apache-2.0, 1.1.0 lines=1
+32 751 133 18	text=AndroidX Lifecycle lines=1
+32 771 100 14	text=Apache-2.0, 2.11.1 lines=1
+32 811 158 18	text=AndroidX Navigation 3 lines=1
+32 831 99 14	text=Apache-2.0, 1.2.2 lines=1
+32 871 110 18	text=AndroidX Room lines=1
+32 891 101 14	text=Apache-2.0, 2.8.5 lines=1
+32 931 169 18	text=AndroidX WorkManager lines=1
+32 951 105 14	text=Apache-2.0, 2.12.0 lines=1
+32 991 122 18	text=Google Sans Flex lines=1
+32 1011 41 14	text=OFL-1.1 lines=1
+32 1051 36 18	text=Haze lines=1
+32 1071 101 14	text=Apache-2.0, 2.3.0 lines=1
+32 1111 33 18	text=Inter lines=1
+32 1131 41 14	text=OFL-1.1 lines=1
+32 1171 128 18	text=Jetpack Compose lines=1
+32 1191 135 14	text=Apache-2.0, 2026.12.00 lines=1
+32 1231 40 18	text=Kotlin lines=1
+32 1251 107 14	text=Apache-2.0, 2.4.21 lines=1
+32 1291 125 18	text=kotlinx.coroutines lines=1
+32 1311 101 14	text=Apache-2.0, 1.11.0 lines=1
+32 1351 135 18	text=kotlinx.serialization lines=1
+32 1371 103 14	text=Apache-2.0, 1.13.0 lines=1
+32 1411 122 18	text=Material Symbols lines=1
+32 1431 66 14	text=Apache-2.0 lines=1
+32 1471 50 18	text=OkHttp lines=1
+32 1491 97 14	text=Apache-2.0, 5.5.1 lines=1
+32 1531 32 18	text=Okio lines=1
+32 1551 102 14	text=Apache-2.0, 3.18.1 lines=1
+32 1591 114 18	text=Protocol Buffers lines=1
+32 1611 81 14	text=BSD-3-Clause lines=1
+32 1651 42 18	text=ZXing lines=1
+32 1671 101 14	text=Apache-2.0, 3.5.3 lines=1
+170 72 63 25	text=라이선스 lines=1

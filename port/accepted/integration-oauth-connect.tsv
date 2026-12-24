@@ -1,0 +1,122 @@
+# englishDark
+32 145 195 18	role=staticText label=Status heading=True
+251 144 119 22	role=other label=Not connected
+32 191 338 48	role=button label=Connect Polar actionable=True
+32 255 338 30	role=staticText label=You sign in with the provider in your browser, HealthLog never sees your password.
+32 333 338 18	role=staticText label=Your own credentials heading=True
+32 363 338 38	role=staticText label=Store your own OAuth client ID and secret to connect on your own instance.
+44 437 314 20	id=integration.byo.clientId role=textField label=Client ID actionable=True
+44 498 314 20	id=integration.byo.clientSecret role=secureTextField label=Client secret actionable=True
+32 546 338 48	id=integration.byo.save role=button label=Save credentials actionable=True
+180 74 41 20	role=staticText label=Polar heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+32 145 195 18	text=Status lines=1
+276 148 86 14	text=Not connected lines=1
+160 205 112 20	text=Connect Polar lines=1
+130 204 0 0	text=Connect Polar
+130 204 0 0	text=Connect Polar
+130 204 0 0	text=Connect Polar
+32 255 338 30	text=You sign in with the provider in your browser, HealthLog never sees your password. lines=2
+32 333 338 18	text=Your own credentials lines=1
+32 363 338 38	text=Store your own OAuth client ID and secret to connect on your own instance. lines=2
+44 437 314 20	lines=1
+44 437 314 20	text=Client ID lines=1
+44 498 314 20	lines=1
+44 498 314 20	text=Client secret lines=1
+136 560 131 20	text=Save credentials lines=1
+136 560 0 0	text=Save credentials
+136 560 0 0	text=Save credentials
+180 74 41 20	text=Polar lines=1
+# germanLargestFont
+32 144 79 32	role=staticText label=Status heading=True
+32 184 228 37	role=other label=Nicht verbunden
+32 245 338 48	role=button label=Polar verbinden actionable=True
+32 309 338 93	role=staticText label=Du meldest dich im Browser beim Anbieter an, dein Passwort sieht HealthLog nie.
+32 450 267 32	role=staticText label=Eigene Zugangsdaten heading=True
+32 494 338 176	role=staticText label=Hinterlege deine eigene OAuth-Client-ID und dein Secret, um auf deiner eigenen Instanz zu verbinden.
+44 707 314 35	id=integration.byo.clientId role=textField label=Client-ID actionable=True
+44 782 314 35	id=integration.byo.clientSecret role=secureTextField label=Client-Secret actionable=True
+32 844 338 77	id=integration.byo.save role=button label=Zugangsdaten speichern actionable=True
+180 74 41 20	role=staticText label=Polar heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+32 144 79 32	text=Status lines=1
+70 188 181 29	text=Nicht verbunden lines=1
+121 252 205 35	text=Polar verbinden lines=1
+76 251 0 0	text=Polar verbinden
+76 251 0 0	text=Polar verbinden
+76 251 0 0	text=a a
+76 251 0 0	text=aa
+76 251 0 0	text=Polar
+76 251 0 0	text=verbinden
+32 309 338 93	text=Du meldest dich im Browser beim Anbieter an, dein Passwort sieht HealthLog nie. lines=3
+32 450 267 32	text=Eigene Zugangsdaten lines=1
+32 494 338 176	text=Hinterlege deine eigene OAuth-Client-ID und dein Secret, um auf deiner eigenen Instanz zu verbinden. lines=5
+44 707 314 35	lines=1
+44 707 314 35	text=Client-ID lines=1
+44 782 314 35	lines=1
+44 782 314 35	text=Client-Secret lines=1
+48 848 306 69	text=Zugangsdaten speichern
+106 848 190 35	text=Zugangsdaten lines=1
+136 883 130 35	text=speichern lines=1
+48 848 0 0	text=a a
+48 848 0 0	text=aa
+48 844 0 0	text=Zugangsdaten speichern
+180 74 41 20	text=Polar lines=1
+# germanLight
+32 145 183 18	role=staticText label=Status heading=True
+239 144 131 22	role=other label=Nicht verbunden
+32 191 338 48	role=button label=Polar verbinden actionable=True
+32 255 338 30	role=staticText label=Du meldest dich im Browser beim Anbieter an, dein Passwort sieht HealthLog nie.
+32 333 338 18	role=staticText label=Eigene Zugangsdaten heading=True
+32 363 338 58	role=staticText label=Hinterlege deine eigene OAuth-Client-ID und dein Secret, um auf deiner eigenen Instanz zu verbinden.
+44 457 314 20	id=integration.byo.clientId role=textField label=Client-ID actionable=True
+44 518 314 20	id=integration.byo.clientSecret role=secureTextField label=Client-Secret actionable=True
+32 566 338 48	id=integration.byo.save role=button label=Zugangsdaten speichern actionable=True
+180 74 41 20	role=staticText label=Polar heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+32 145 183 18	text=Status lines=1
+264 148 98 14	text=Nicht verbunden lines=1
+153 205 125 20	text=Polar verbinden lines=1
+123 204 0 0	text=Polar verbinden
+123 204 0 0	text=Polar verbinden
+123 204 0 0	text=Polar verbinden
+32 255 338 30	text=Du meldest dich im Browser beim Anbieter an, dein Passwort sieht HealthLog nie. lines=2
+32 333 338 18	text=Eigene Zugangsdaten lines=1
+32 363 338 58	text=Hinterlege deine eigene OAuth-Client-ID und dein Secret, um auf deiner eigenen Instanz zu verbinden. lines=3
+44 457 314 20	lines=1
+44 457 314 20	text=Client-ID lines=1
+44 518 314 20	lines=1
+44 518 314 20	text=Client-Secret lines=1
+102 580 198 20	text=Zugangsdaten speichern lines=1
+102 580 0 0	text=Zugangsdaten speichern
+102 580 0 0	text=Zugangsdaten speichern
+180 74 41 20	text=Polar lines=1
+# koreanLight
+32 144 244 22	role=staticText label=상태 heading=True
+300 144 70 26	role=other label=확인 중
+32 195 338 48	role=button label=Polar 연결 actionable=True
+32 259 338 34	role=staticText label=브라우저에서 서비스 제공자에 로그인해요. HealthLog는 내 비밀번호를 절대 볼 수 없어요.
+32 341 338 22	role=staticText label=내 자격 증명 heading=True
+32 375 338 42	role=staticText label=내 OAuth 클라이언트 ID와 시크릿을 저장해 내 인스턴스에서 연결해요.
+44 453 314 25	id=integration.byo.clientId role=textField label=클라이언트 ID actionable=True
+44 518 314 25	id=integration.byo.clientSecret role=secureTextField label=클라이언트 시크릿 actionable=True
+32 571 338 48	id=integration.byo.save role=button label=자격 증명 저장 actionable=True
+180 74 41 20	role=staticText label=Polar heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+32 144 244 22	text=상태 lines=1
+325 148 37 18	text=확인 중 lines=1
+178 206 76 25	text=Polar 연결 lines=1
+148 206 0 0	text=Polar 연결
+148 206 0 0	text=Polar 연결
+148 206 0 0	text=Polar 연결
+32 259 338 34	text=브라우저에서 서비스 제공자에 로그인해요. HealthLog는 내 비밀번호를 절대 볼 수 없어요. lines=2
+32 341 338 22	text=내 자격 증명 lines=1
+32 375 338 42	text=내 OAuth 클라이언트 ID와 시크릿을 저장해 내 인스턴스에서 연결해요. lines=2
+44 453 314 25	lines=1
+44 453 314 25	text=클라이언트 ID lines=1
+44 518 314 25	lines=1
+44 518 314 25	text=클라이언트 시크릿 lines=1
+150 583 102 25	text=자격 증명 저장 lines=1
+150 583 0 0	text=자격 증명 저장
+150 583 0 0	text=자격 증명 저장
+180 74 41 20	text=Polar lines=1

@@ -113,7 +113,7 @@ class SettingsWorld(private val answers: Map<String, String> = account) {
             "GET /api/fitbit/status" to """{"connected":false}""",
             "GET /api/nightscout/status" to """{"connected":false}""",
             "GET /api/integrations/status" to """{"integrations":[{"integration":"dawarich","connected":true,"health":{"state":"ok","reason":"data_arriving"}}],"fitbitRemovalNotice":true}""",
-            "GET /api/user/ai-provider" to """{"provider":"OPENAI","model":"gpt-5","hasOpenaiKey":true,"openaiKeyPreview":"…f7a1","aiAvailable":true,"managedBy":"user"}""",
+            "GET /api/user/ai-provider" to """{"provider":"OPENAI","model":"gpt-5","hasAnthropicKey":false,"hasOpenaiKey":true,"hasLocalKey":false,"openaiKeyPreview":"…f7a1","aiAvailable":true,"managedBy":"user"}""",
         )
     }
 }

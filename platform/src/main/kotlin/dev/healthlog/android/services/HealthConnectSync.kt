@@ -319,6 +319,7 @@ class HealthConnectSync private constructor(private val context: Context) : Heal
         private const val ownerKey = "hl.healthsync.owner"
         private const val deviceKey = "hl.healthsync.deviceId"
 
+        @SuppressLint("StaticFieldLeak") // Holds the application, which lives as long as the process.
         private var shared: HealthConnectSync? = null
 
         /** Called when the process starts: a run of the background finds it then. */

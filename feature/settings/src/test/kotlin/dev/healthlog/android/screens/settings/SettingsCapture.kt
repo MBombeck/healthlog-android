@@ -214,14 +214,21 @@ class SettingsCapture(private val variant: CaptureVariant) : ScreenCapture(varia
         }
     }
 
+    /** The start of the app reads what the account may use; here the test does. */
     @Test
     fun assistant() {
-        page("settings-ai", SettingsRoute.assistant, "aiProvider.status.configured")
+        capture("settings-ai", before = {
+            waitForTag("settings.ai.usage.card")
+            waitForTag("aiProvider.status.configured")
+        }) {
+            LaunchedEffect(Unit) { world.container.moduleGate.load() }
+            world.Stack(SettingsRoute.assistant)
+        }
     }
 
     @Test
     fun assistantProvider() {
-        page("settings-ai-provider", SettingsRoute.assistant, "aiProvider.row.openai") {
+        page("settings-ai-provider", SettingsRoute.assistant, "aiProvider.consentToggle") {
             onNodeWithTag("aiProvider.consentToggle").performScrollTo()
         }
     }

@@ -1,7 +1,6 @@
 package dev.healthlog.android.screens.settings.sub
 
 import android.content.ClipData
-import android.content.ClipDescription
 import android.content.ClipboardManager
 import android.content.Context
 import android.os.PersistableBundle
@@ -130,7 +129,7 @@ fun McpTokenRevealSheet(fresh: ApiTokenMintResponse) {
 internal fun copySensitive(context: Context, text: String) {
     val clipboard = context.getSystemService(ClipboardManager::class.java) ?: return
     val clip = ClipData.newPlainText(SENSITIVE_LABEL, text)
-    clip.description.extras = PersistableBundle().apply { putBoolean(ClipDescription.EXTRA_IS_SENSITIVE, true) }
+    clip.description.extras = PersistableBundle().apply { putBoolean(EXTRA_IS_SENSITIVE, true) }
     clipboard.setPrimaryClip(clip)
     Task {
         delay(120_000)
@@ -139,5 +138,8 @@ internal fun copySensitive(context: Context, text: String) {
 }
 
 private const val SENSITIVE_LABEL = "HealthLog"
+
+/** `ClipDescription.EXTRA_IS_SENSITIVE`, which has its name only from Android 13 on; before, the keyboards read it all the same. */
+private const val EXTRA_IS_SENSITIVE = "android.content.extra.IS_SENSITIVE"
 
 // inlined: mint, trimmedName, scopeExplanation, copy, haptic: the parts above

@@ -15,6 +15,11 @@ data/src/test/resources/requests/medication.edit.json	1.7.0	1cdb382785e3684c	bbb
 data/src/test/resources/requests/medications.detail.json	1.7.0	1cdb382785e3684c	bfdb2ad7b52e21d8
 data/src/test/resources/requests/medications.list.json	1.7.0	1cdb382785e3684c	d47c04b34cc64137
 data/src/test/resources/requests/session.refresh.json	1.7.0	1cdb382785e3684c	22a41217f231355e
+data/src/test/resources/requests/settings.access.json	1.7.0	1cdb382785e3684c	8b007e7f8c5a1c41
+data/src/test/resources/requests/settings.account.json	1.7.0	1cdb382785e3684c	22c50d14ad015ec8
+data/src/test/resources/requests/settings.assistant.json	1.7.0	1cdb382785e3684c	7ce0742b374155e5
+data/src/test/resources/requests/settings.integrations.json	1.7.0	1cdb382785e3684c	38522a030b149bf3
+data/src/test/resources/requests/settings.security.json	1.7.0	1cdb382785e3684c	0ffd989768e346cd
 data/src/test/resources/requests/setup.anamnesis.json	1.7.0	1cdb382785e3684c	a8e732f02741dd2a
 data/src/test/resources/requests/setup.walk.json	1.7.0	1cdb382785e3684c	2789da7c264ef9ca
 data/src/test/resources/requests/signIn.browser.json	1.7.0	1cdb382785e3684c	fb6e0f255ddad931

@@ -66,18 +66,6 @@ class OnboardingCapture(variant: CaptureVariant) : ScreenCapture(variant) {
         assertTrue(screen.elements.any { it.id == "onboarding.progress" })
     }
 
-    /** After the account was deleted the sign-in says until when it can come back. */
-    @Test
-    fun deletedAccount() {
-        val screen = capture("onboarding-konto-geloescht") {
-            OnboardingFlow(
-                remember { container(address = null).apply { authStore.deletionReceipt = AccountDeletionReceipt(Instant.parse("2026-12-30T10:00:00Z")) } },
-                FakeOnboardingPermissions(),
-            )
-        }
-        assertTrue(screen.elements.any { it.id == "account.deleted.receipt.ok" })
-    }
-
     @Test
     fun serverAddress() {
         capture("onboarding-server-address") {
@@ -115,7 +103,10 @@ class OnboardingCapture(variant: CaptureVariant) : ScreenCapture(variant) {
     @Test
     fun deletionReceipt() {
         val screen = capture("deletion-receipt") {
-            OnboardingFlow(remember { container().apply { authStore.deletionReceipt = AccountDeletionReceipt(Instant.parse("2027-01-29T09:00:00Z")) } })
+            OnboardingFlow(
+                remember { container().apply { authStore.deletionReceipt = AccountDeletionReceipt(Instant.parse("2027-01-29T09:00:00Z")) } },
+                FakeOnboardingPermissions(),
+            )
         }
         assertTrue(screen.elements.any { it.id == "account.deleted.receipt.ok" })
     }

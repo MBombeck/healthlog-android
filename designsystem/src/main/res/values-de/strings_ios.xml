@@ -3822,6 +3822,7 @@
     <string name="integration_overview_brings_email">Erinnerungen per E-Mail</string>
     <string name="integration_overview_brings_garmin">Schlaf, HRV, Stress, Aktivität</string>
     <string name="t_integration_overview_brings_google_healt_e9d3">Fitbit und Pixel Watch</string>
+    <string name="t_integration_overview_brings_health_conne_b3de">Health Connect über die Android-App</string>
     <string name="t_integration_overview_brings_health_conne_cc59">Health-Connect-Export aus WebDAV oder Nextcloud</string>
     <string name="integration_overview_brings_nightscout">Kontinuierliche Glukose</string>
     <string name="integration_overview_brings_ntfy">Ein ntfy-Thema</string>

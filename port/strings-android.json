@@ -576,6 +576,13 @@
       "es": "Si no abres HealthLog durante unos meses, Android le quita los permisos. Desactívalo para esta app.",
       "ko": "몇 달 동안 HealthLog를 열지 않으면 Android가 권한을 회수해요. 이 앱에서는 그 기능을 꺼 주세요.",
       "nl": "Open je HealthLog een paar maanden niet, dan trekt Android de machtigingen in. Zet dat uit voor deze app."
+    },
+    "integration.overview.brings.health-connect-app": {
+      "en": "Health Connect, through the Android app",
+      "de": "Health Connect über die Android-App",
+      "es": "Health Connect, con la app de Android",
+      "ko": "Android 앱을 통한 Health Connect",
+      "nl": "Health Connect, via de Android-app"
     }
   },
   "kept": {

@@ -1,0 +1,385 @@
+{
+  "exchanges" : [
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/user/ai-provider",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "aiAvailable" : true,
+          "hasAnthropicKey" : false,
+          "hasLocalKey" : false,
+          "hasOpenaiKey" : true,
+          "model" : "gpt-5",
+          "openaiKeyPreview" : "f7a1",
+          "provider" : "OPENAI"
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "baseUrl" : "http://10.0.0.2:11434",
+        "model" : null,
+        "provider" : "LOCAL"
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "PATCH",
+      "path" : "/api/user/ai-provider",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "updated" : true
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/user/ai-provider",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "aiAvailable" : true,
+          "hasAnthropicKey" : false,
+          "hasLocalKey" : false,
+          "hasOpenaiKey" : true,
+          "model" : "gpt-5",
+          "openaiKeyPreview" : "f7a1",
+          "provider" : "OPENAI"
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "openaiKey" : null
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "PATCH",
+      "path" : "/api/user/ai-provider",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "updated" : true
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/user/ai-provider",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "aiAvailable" : true,
+          "hasAnthropicKey" : false,
+          "hasLocalKey" : false,
+          "hasOpenaiKey" : true,
+          "model" : "gpt-5",
+          "openaiKeyPreview" : "f7a1",
+          "provider" : "OPENAI"
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "level" : "frugal"
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "PUT",
+      "path" : "/api/auth/me/ai-usage",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "level" : "frugal",
+          "options" : [
+            {
+              "allowed" : true,
+              "estimatedTokensPerDay" : 4000,
+              "level" : "frugal"
+            },
+            {
+              "level" : "later"
+            }
+          ],
+          "preference" : "frugal",
+          "source" : "user"
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "level" : null
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "PUT",
+      "path" : "/api/auth/me/ai-usage",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "level" : "frugal",
+          "options" : [
+            {
+              "allowed" : true,
+              "estimatedTokensPerDay" : 4000,
+              "level" : "frugal"
+            },
+            {
+              "level" : "later"
+            }
+          ],
+          "preference" : "frugal",
+          "source" : "user"
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/auth/me/coach-prefs",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "reasoning" : "low",
+          "tone" : "warm",
+          "updatedAt" : "2026-12-20T08:00:00.000Z"
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "baseUpdatedAt" : "2026-12-20T08:00:00.000Z",
+        "reasoning" : "medium",
+        "tone" : "warm"
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "PUT",
+      "path" : "/api/auth/me/coach-prefs",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "reasoning" : "low",
+          "tone" : "warm",
+          "updatedAt" : "2026-12-20T08:00:00.000Z"
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/auth/me",
+      "query" : [
+
+      ],
+      "response" : {
+        "avatarUrl" : "/api/user/avatar/hermetic-user?v=1",
+        "createdAt" : "2024-01-01T00:00:00.000Z",
+        "disclaimerAcknowledgedAt" : "2024-01-01T00:00:00.000Z",
+        "displayName" : "Emma Weber",
+        "email" : "hermetic@uitest.local",
+        "id" : "hermetic-user",
+        "moodReminderEnabled" : false,
+        "onboardingTourCompleted" : true,
+        "unitPreference" : "metric",
+        "username" : "hermetic"
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/consent/ai/latest",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "ai_full" : null
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "artefact" : "seen",
+        "confirm" : true,
+        "kind" : "ai_full",
+        "signedAt" : "2026-12-24T01:59:22Z"
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/consent/ai",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "id" : "r1",
+          "receipt" : {
+            "id" : "r1",
+            "kind" : "ai_full",
+            "signedAt" : "2026-12-23T08:00:00.000Z"
+          }
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "DELETE",
+      "path" : "/api/consent/ai/latest",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+
+        },
+        "error" : null
+      },
+      "status" : 200
+    }
+  ],
+  "flow" : "settings.assistant",
+  "moment" : "2026-12-24T01:59:20Z",
+  "said" : [
+    "openai|true|f7a1",
+    "frugal|1",
+    "recorded"
+  ]
+}

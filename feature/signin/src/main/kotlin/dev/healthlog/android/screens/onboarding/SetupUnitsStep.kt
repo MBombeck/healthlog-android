@@ -42,7 +42,7 @@ object SetupUnitsStep {
         HLUnitPreference.entries.fromRawValue(answered) ?: if (measuresMetric(locale)) HLUnitPreference.metric else HLUnitPreference.imperial
 
     /** `Locale.measurementSystem == .metric`. The United Kingdom has a system of its own there. The setting of the phone in the language tag comes first. */
-    private fun measuresMetric(locale: Locale): Boolean = when (locale.getUnicodeLocaleType("ms")) {
+    private fun measuresMetric(locale: Locale): Boolean = when (locale.getUnicodeLocaleType("ms").orEmpty()) {
         "metric" -> true
         "ussystem", "uksystem" -> false
         else -> locale.country !in setOf("US", "LR", "MM", "GB")

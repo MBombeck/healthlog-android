@@ -1,5 +1,6 @@
 package dev.healthlog.sync
 
+import android.annotation.SuppressLint
 import android.app.Notification
 import android.app.PendingIntent
 import android.content.Context
@@ -183,6 +184,7 @@ class SyncHost(private val context: Context, val environment: SyncEnvironment) {
         /** How the server names this phone. */
         val deviceModel: String get() = "${Build.MANUFACTURER} ${Build.MODEL}".take(128)
 
+        @SuppressLint("StaticFieldLeak") // Holds the application, which lives as long as the process.
         @Volatile
         private var current: SyncHost? = null
 

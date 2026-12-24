@@ -44,6 +44,7 @@ import dev.healthlog.android.models.auth.WebAuthnKeyName
 import dev.healthlog.android.services.ConsumableElevation
 import dev.healthlog.android.stores.AccountSecurityStore
 import dev.healthlog.android.stores.AppContainer
+import dev.healthlog.android.stores.offeredProofMethods
 import dev.healthlog.android.util.Task
 import dev.healthlog.android.util.iso8601WithFractional
 
@@ -94,6 +95,7 @@ fun TotpEnableSheet(container: AppContainer) {
             when (step) {
                 TotpStep.verifySetup -> StepUpArmPicker(
                     container, requiresFresh = MfaManagementOperation.totpSetup.requiresFreshFactor(accountHasSecondFactor = store.hasSecondFactor), hasTotp = false,
+                    proofMethods = store.offeredProofMethods,
                 ) { elevation ->
                     store.beginTotpSetup(elevation)
                     if (store.pendingTotpSetup != null) step = TotpStep.scan

@@ -30,6 +30,7 @@ import dev.healthlog.android.services.ConsumableElevation
 import dev.healthlog.android.stores.AccountSecurityStore
 import dev.healthlog.android.stores.AppContainer
 import dev.healthlog.android.stores.StepUpArms
+import dev.healthlog.android.stores.offeredProofMethods
 import dev.healthlog.android.util.HLError
 import dev.healthlog.android.util.Task
 import dev.healthlog.android.util.localized
@@ -116,15 +117,23 @@ private fun SecurityKeyRows(key: MfaStatus.SecurityKey, rename: () -> Unit, remo
     )
 }
 
-/** For one of the changes to the second factor. */
+/**
+ * For one of the changes to the second factor. iOS leaves the list of the
+ * account aside, since it always has the passkey to offer. Here an account
+ * without a password would stand before a field it cannot fill.
+ */
 @Composable
 fun StepUpArmPicker(container: AppContainer, operation: MfaManagementOperation, hasTotp: Boolean, onElevation: suspend (ConsumableElevation) -> Unit) =
-    StepUpArmPicker(container, requiresFresh = operation.requiresFreshFactor, hasTotp = hasTotp, onElevation = onElevation)
+    StepUpArmPicker(
+        container, requiresFresh = operation.requiresFreshFactor, hasTotp = hasTotp, proofMethods = container.accountSecurityStore.offeredProofMethods, onElevation = onElevation,
+    )
 
 /**
  * The ways to prove who holds the phone: a code of the authenticator, or the
  * password where that is enough. A passkey is offered on iOS as well; here it
- * lives in the browser, so where nothing else is left the row leads there.
+ * lives in the browser, so where nothing else is left the row leads there. It
+ * also stands under the password alone when the server does not say what the
+ * account has: the password may be the one thing missing.
  */
 @Composable
 fun StepUpArmPicker(
@@ -184,6 +193,7 @@ fun StepUpArmPicker(
             enabled = !busy && password.isNotEmpty(),
         ) { mint { store.mintPassword(password = password) } }
     }
+    if (arms.password && !arms.totp && proofMethods == null) WebSecurityRow(container, "settings.security.twoFactor.stepUp.webLink")
     localError?.let { RedLine(it) }
 }
 

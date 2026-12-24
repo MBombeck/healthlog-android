@@ -124,6 +124,17 @@ class SettingsStatesCapture(private val variant: CaptureVariant) : ScreenCapture
         }) { ProfileSheet(world) }
     }
 
+    /** The word in the bar once the server has taken the change. */
+    @Test
+    fun editProfileSaved() {
+        val world = world("PATCH /api/user/profile" to SettingsWorld.account.getValue("GET /api/user/profile"))
+        sheet("edit-profile-saved", before = {
+            until { world.container.settingsStore.profile != null }
+            onNodeWithTag("editProfile.displayName").performTextReplacement("Robin")
+            waitForTag("editProfile.savedCue")
+        }) { ProfileSheet(world) }
+    }
+
     @Test
     fun timeZonePicker() {
         val world = world()
@@ -190,6 +201,31 @@ class SettingsStatesCapture(private val variant: CaptureVariant) : ScreenCapture
     fun twoFactorOff() {
         val world = world(MFA to NO_FACTOR)
         page("two-factor-off", SettingsRoute.twoFactor, world) { until { world.container.accountSecurityStore.twoFactor is AccountSecurityStore.TwoFactorState.Loaded } }
+    }
+
+    /** An account that signs in with a passkey alone has nothing the app can ask for: the way leads to the browser, not to a password it does not have. */
+    @Test
+    fun twoFactorWithoutPassword() {
+        val world = world(MFA to NO_PASSWORD)
+        sheet("two-factor-no-password", before = {
+            waitForTag("settings.security.twoFactor.stepUp.webLink")
+            assertEquals("no field that cannot be filled", 0, onAllNodes(hasSetTextAction()).fetchSemanticsNodes().size)
+        }) {
+            LaunchedEffect(Unit) { world.container.accountSecurityStore.loadTwoFactor() }
+            if (world.container.accountSecurityStore.twoFactor is AccountSecurityStore.TwoFactorState.Loaded) TotpEnableSheet(world.container)
+        }
+    }
+
+    @Test
+    fun securityKeyRenameWithoutPassword() {
+        val world = world(MFA to NO_PASSWORD)
+        sheet("security-key-rename-no-password", before = {
+            waitForTag("settings.security.twoFactor.stepUp.webLink")
+            assertEquals("the name is the only field", 1, onAllNodes(hasSetTextAction()).fetchSemanticsNodes().size)
+        }) {
+            LaunchedEffect(Unit) { world.container.accountSecurityStore.loadTwoFactor() }
+            if (world.container.accountSecurityStore.twoFactor is AccountSecurityStore.TwoFactorState.Loaded) SecurityKeyRenameSheet(world.container, securityKey)
+        }
     }
 
     @Test
@@ -396,6 +432,7 @@ class SettingsStatesCapture(private val variant: CaptureVariant) : ScreenCapture
         const val TOTP_SETUP = "/api/auth/me/mfa/totp/setup"
         const val TOTP_CONFIRM = "/api/auth/me/mfa/totp/confirm"
         const val NO_FACTOR = """{"totp":{"enabled":false},"recoveryCodesRemaining":0,"webauthn":[],"passkeyNudgeDismissed":true}"""
+        const val NO_PASSWORD = """{"totp":{"enabled":false},"recoveryCodesRemaining":0,"webauthn":[],"passkeyNudgeDismissed":true,"proofMethods":["passkey"]}"""
         const val REJECTED = """{"username":"robin","displayName":"Robin Example","rejectedFields":[{"path":"heightCm","code":"too_big","message":"no"}]}"""
         val IMPORT = "POST /api/import/csv" to """{"inserted":40,"updated":3,"skipped":2,"total":45,"dryRun":true,"rows":[]}"""
         val securityKey = MfaStatus.SecurityKey(id = "k1", name = "Blue key", createdAt = "2026-08-02T10:00:00.000Z")

@@ -10,6 +10,7 @@ import dev.healthlog.android.designsystem.HLTabHeaderAction
 import dev.healthlog.android.designsystem.HLTabHeaderActions
 import dev.healthlog.android.designsystem.localizedString
 import dev.healthlog.android.models.MetricKind
+import dev.healthlog.android.models.MetricValueFormatter
 import dev.healthlog.android.models.SeriesStats
 import dev.healthlog.android.models.TrendIndicator
 import dev.healthlog.android.models.TrendSentiment
@@ -142,5 +143,5 @@ private fun InsightsMetricScreenState.rangeDelta(settingsUnits: UnitPreferences)
         )
         RangeChange.Basis.priorHalf -> MetricRangeDelta.Source.OwnComparison(store.displaySeries?.points?.ifEmpty { null } ?: return null)
     }
-    return MetricRangeDelta(source, store.range)
+    return MetricRangeDelta(source, store.range, MetricValueFormatter.deltaFractionDigits(store.kind, units))
 }

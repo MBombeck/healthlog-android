@@ -3,6 +3,7 @@
 # by a row of map.tsv, or a change of its Swift file would go unnoticed.
 
 testing/src/main/**/*.kt: test support
+core/src/main/**/models/MeasurementSeries+DeviceDays.kt: a value of a day on a phone in another zone than the account; iOS 1.7 shows it a day early
 core/src/main/**/util/Bundle.kt: what stands in the Info.plist
 core/src/main/**/util/Calendar.kt: Foundation's Calendar as far as the app uses it
 core/src/main/**/util/DeviceLocale.kt: Locale.current with the 24-hour switch, which Android keeps apart

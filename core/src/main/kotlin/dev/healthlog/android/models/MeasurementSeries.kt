@@ -9,6 +9,7 @@ import dev.healthlog.android.util.WireDate
 import dev.healthlog.android.util.fromRawValue
 import dev.healthlog.android.util.tryOrNull
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.Transient
 
 @Serializable
 data class MeasurementListResponse(val measurements: List<Measurement>, val meta: ListMeta? = null) {
@@ -82,6 +83,8 @@ data class SeriesPoint(
     val value: Double,
     /** The diastolic half of a blood pressure. */
     val secondary: Double? = null,
+    /** `YYYY-MM-DD` of the account when the value is one of a whole day, see [onDeviceDays]. Never on the wire. */
+    @Transient val dayKey: String? = null,
 )
 
 @Serializable

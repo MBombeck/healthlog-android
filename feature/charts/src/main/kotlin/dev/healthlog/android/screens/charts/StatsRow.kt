@@ -38,9 +38,7 @@ data class StatsRow(
     private fun format(value: Double): String {
         val kind = kind ?: return HLValueFormat.number(value, fractionDigits = 0..1)
         MetricDurationFormat.cell(value, kind = kind)?.let { return it }
-        return MetricValueFormatter.account(value, kind, units, MetricValueFormatter.GlucoseSourceState.seriesPreConvertedGlucose) {
-            HLValueFormat.number(it, fractionDigits = 0..1)
-        }
+        return MetricValueFormatter.formatScalar(value, kind, units, MetricValueFormatter.GlucoseSourceState.seriesPreConvertedGlucose)
     }
 
     companion object {

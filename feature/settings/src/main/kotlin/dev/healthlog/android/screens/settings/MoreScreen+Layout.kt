@@ -25,6 +25,8 @@ object MoreScreen {
         val imagingRow = Row("imaging", "viewfinder", "imaging.title", "settings.modules.imaging.subtitle")
         val illnessRow = Row("illness", "heart.text.square", "illness.journal.title", "more.illness.subtitle")
         val seizuresRow = Row("seizures", "bolt.circle", "seizures.title", "seizures.more.subtitle")
+        val visitsRow = Row("visits", "calendar.badge.clock", "visits.title", "visits.more.subtitle")
+        val vaccinationsRow = Row("vaccinations", "syringe", "vaccinations.title", "vaccinations.more.subtitle")
         val documentsRow = Row("documents", "doc.text.magnifyingglass", "documents.list.title", "more.documents.subtitle")
         val nutritionRow = Row("nutrition", "leaf", "nutrients.list.title", "more.nutrients.subtitle")
         val environmentRow = Row("environment", "cloud.sun", "environment.list.title", "more.environment.subtitle")
@@ -39,11 +41,12 @@ object MoreScreen {
 
         val recordsRows: List<Row> = listOf(timelineRow, achievementsRow, workoutsRow, measurementsRow)
         val clinicalRows: List<Row> = listOf(
-            aboutMeRow, vorsorgeRow, medicalSourcesRow, labsRow, imagingRow, illnessRow, seizuresRow, documentsRow, mentalWellbeingRow,
+            aboutMeRow, vorsorgeRow, medicalSourcesRow, labsRow, imagingRow, visitsRow, illnessRow, seizuresRow, vaccinationsRow, documentsRow,
+            mentalWellbeingRow,
         )
         val renderedRows: List<Row> = listOf(
-            aboutMeRow, vorsorgeRow, medicalSourcesRow, labsRow, imagingRow, illnessRow, seizuresRow, documentsRow, mentalWellbeingRow,
-            nutritionRow, environmentRow, timelineRow, achievementsRow, workoutsRow, measurementsRow, signOutRow, deleteAccountRow,
+            aboutMeRow, vorsorgeRow, medicalSourcesRow, labsRow, imagingRow, visitsRow, illnessRow, seizuresRow, vaccinationsRow, documentsRow,
+            mentalWellbeingRow, nutritionRow, environmentRow, timelineRow, achievementsRow, workoutsRow, measurementsRow, signOutRow, deleteAccountRow,
         )
     }
 }

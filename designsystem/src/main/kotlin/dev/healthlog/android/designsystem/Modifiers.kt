@@ -23,7 +23,7 @@ internal fun Modifier.verticalPadding(top: Dp, bottom: Dp): Modifier = layout { 
  * `.fixedSize(horizontal: true, vertical: false)`: as wide as the content
  * wants to be on one line, whatever room it is offered.
  */
-internal fun Modifier.fixedWidth(): Modifier = layout { measurable, constraints ->
+fun Modifier.fixedWidth(): Modifier = layout { measurable, constraints ->
     val width = measurable.maxIntrinsicWidth(constraints.maxHeight)
     val content = measurable.measure(Constraints(minWidth = width, maxWidth = width, minHeight = 0, maxHeight = constraints.maxHeight))
     layout(content.width, content.height) { content.place(0, 0) }

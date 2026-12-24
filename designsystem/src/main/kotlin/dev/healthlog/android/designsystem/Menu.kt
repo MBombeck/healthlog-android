@@ -85,6 +85,7 @@ class MenuContent {
         val isSelected: Boolean?,
         val enabled: Boolean,
         val identifier: String?,
+        val subtitle: String?,
         val action: () -> Unit,
     ) : Item
 
@@ -93,7 +94,7 @@ class MenuContent {
 
     internal val items = mutableListOf<Item>()
 
-    /** [isSelected] is for an entry of a choice: the chosen one carries the check. */
+    /** [isSelected] is for an entry of a choice: the chosen one carries the check. [subtitle] is a second text in its label, a quieter line under the title. */
     fun Button(
         title: String,
         systemImage: String? = null,
@@ -101,9 +102,10 @@ class MenuContent {
         isSelected: Boolean? = null,
         enabled: Boolean = true,
         identifier: String? = null,
+        subtitle: String? = null,
         action: () -> Unit,
     ) {
-        items += Entry(title, systemImage, role, isSelected, enabled, identifier, action)
+        items += Entry(title, systemImage, role, isSelected, enabled, identifier, subtitle, action)
     }
 
     fun Divider() {
@@ -353,7 +355,10 @@ private fun MenuRow(entry: MenuContent.Entry, hasLeading: Boolean, action: () ->
                     if (symbol != null) Image(symbol, font = Font.hlBody, foregroundStyle = color)
                 }
             }
-            Text(entry.title, Modifier.weight(1f), Font.hlBody, color)
+            Column(Modifier.weight(1f)) {
+                Text(entry.title, font = Font.hlBody, foregroundStyle = color)
+                if (entry.subtitle != null) Text(entry.subtitle, font = Font.hlSubhead, foregroundStyle = SystemColor.secondaryLabel)
+            }
         }
     }
 }

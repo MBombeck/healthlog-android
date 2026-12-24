@@ -16,11 +16,13 @@ import dev.healthlog.android.designsystem.localizedString
 import dev.healthlog.android.models.ModuleKey
 import dev.healthlog.android.models.ServerFeatureKey
 import dev.healthlog.android.models.ServerFeatureKeys
+import dev.healthlog.android.repositories.SeizuresModule
 import dev.healthlog.android.services.ServerVersionInfo
 import dev.healthlog.android.services.isAtLeast
 import dev.healthlog.android.stores.AppContainer
 import dev.healthlog.android.stores.MoreRoute
 import dev.healthlog.android.stores.SettingsRoute
+import dev.healthlog.android.stores.VaccinationsAvailability
 import dev.healthlog.android.util.KnownServerVersion
 import dev.healthlog.android.util.observed
 
@@ -70,17 +72,26 @@ private fun ClinicalSectionRows(container: AppContainer) {
     val openURL = LocalUriHandler.current
     val server = container.configuredServer
     val gate = container.moduleGate
-    MoreRow(MoreScreen.Layout.aboutMeRow) { openURL.open(WebArea.profile, server) }
+    MoreRow(MoreScreen.Layout.aboutMeRow, HLSettingsActionRow.Presents.push) { container.appRouter.morePath += MoreRoute.aboutMe }
     if (gate.isEnabled(ModuleKey.labs)) MoreRow(MoreScreen.Layout.labsRow) { openURL.open(WebArea.labs, server) }
     if (MoreScreen.isImagingAvailable(gate.modules, featureKeys = ServerFeatureKeys.observed.value)) {
         MoreRow(MoreScreen.Layout.imagingRow) { openURL.open(WebArea.imaging, server) }
     }
-    if (gate.isEnabled(ModuleKey.illness)) MoreRow(MoreScreen.Layout.illnessRow) { openURL.open(WebArea.illness, server) }
+    // The visits are being built anew on iOS; until then they open in the browser.
+    if (MoreScreen.areVisitsAvailable(serverVersion = KnownServerVersion.observed.value)) MoreRow(MoreScreen.Layout.visitsRow) { openURL.open(WebArea.visits, server) }
+    if (gate.isEnabled(ModuleKey.illness)) MoreRow(MoreScreen.Layout.illnessRow, HLSettingsActionRow.Presents.push) { container.appRouter.morePath += MoreRoute.illness }
     // Off until the server says on.
-    if (gate.modules?.get(ModuleKey.seizures.wireKey) == true) MoreRow(MoreScreen.Layout.seizuresRow) { openURL.open(WebArea.seizures, server) }
+    if (SeizuresModule.isAvailable(gate.modules)) MoreRow(MoreScreen.Layout.seizuresRow, HLSettingsActionRow.Presents.push) { container.appRouter.morePath += MoreRoute.seizures }
+    if (
+        VaccinationsAvailability.isAvailable(
+            moduleEnabled = gate.isEnabled(ModuleKey.vaccinations), serverVersion = KnownServerVersion.observed.value, routeMissing = container.vaccinationsStore.isRouteMissing,
+        )
+    ) {
+        MoreRow(MoreScreen.Layout.vaccinationsRow, HLSettingsActionRow.Presents.push) { container.appRouter.morePath += MoreRoute.vaccinations }
+    }
     if (gate.isEnabled(ModuleKey.inboundDocuments)) MoreRow(MoreScreen.Layout.documentsRow) { openURL.open(WebArea.documents, server) }
     if (gate.isEnabled(ModuleKey.nutrients)) MoreRow(MoreScreen.Layout.nutritionRow) { openURL.open(WebArea.nutrients, server) }
-    if (gate.isEnabled(ModuleKey.environment)) MoreRow(MoreScreen.Layout.environmentRow) { openURL.open(WebArea.environment, server) }
+    if (gate.isEnabled(ModuleKey.environment)) MoreRow(MoreScreen.Layout.environmentRow, HLSettingsActionRow.Presents.push) { container.appRouter.morePath += MoreRoute.environment }
     if (gate.isEnabled(ModuleKey.mentalHealth)) MoreRow(MoreScreen.Layout.mentalWellbeingRow) { openURL.open(WebArea.mentalWellbeing, server) }
     MoreRow(MoreScreen.Layout.vorsorgeRow) { openURL.open(WebArea.checkups, server) }
     MoreRow(MoreScreen.Layout.medicalSourcesRow, HLSettingsActionRow.Presents.push) { container.appRouter.morePath += MoreRoute.medicalSources }
@@ -97,6 +108,10 @@ private fun MoreRow(row: MoreScreen.Layout.Row, presents: HLSettingsActionRow.Pr
 /** From `TimelineRepository.swift`: an unknown version counts as new enough. */
 @Suppress("UnusedReceiverParameter")
 internal fun MoreScreen.isTimelineAvailable(serverVersion: String?): Boolean = serverVersion == null || ServerVersionInfo(serverVersion).isAtLeast("1.42.0")
+
+/** From `VisitsStore.swift`: an unknown version counts as new enough. */
+@Suppress("UnusedReceiverParameter")
+internal fun MoreScreen.areVisitsAvailable(serverVersion: String?): Boolean = serverVersion == null || ServerVersionInfo(serverVersion).isAtLeast("1.37.2")
 
 /** From `ImagingExam.swift`: the server names the area, and the module is not off. */
 @Suppress("UnusedReceiverParameter")

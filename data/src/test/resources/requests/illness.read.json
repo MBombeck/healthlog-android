@@ -1,0 +1,349 @@
+{
+  "exchanges" : [
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/illness/episodes",
+      "query" : [
+        [
+          "limit",
+          "100"
+        ],
+        [
+          "includeResolved",
+          "true"
+        ]
+      ],
+      "response" : {
+        "data" : [
+          {
+            "createdAt" : "2026-12-18T08:00:00.000Z",
+            "id" : "episode-1",
+            "label" : "Cold",
+            "lifecycle" : "ACUTE",
+            "note" : "Since the weekend",
+            "onsetAt" : "2026-12-18T08:00:00.000Z",
+            "parentConditionId" : null,
+            "related" : [
+              {
+                "date" : "2026-12-18T00:00:00.000Z",
+                "id" : "med-1",
+                "kind" : "medication",
+                "label" : "Naproxen"
+              },
+              {
+                "id" : "x",
+                "kind" : "laterWord"
+              }
+            ],
+            "resolvedAt" : null,
+            "type" : "INFECTION",
+            "updatedAt" : "2026-12-18T08:00:00.000Z"
+          }
+        ],
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/illness/episodes/episode-1",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "createdAt" : "2026-12-18T08:00:00.000Z",
+          "id" : "episode-1",
+          "label" : "Cold",
+          "lifecycle" : "ACUTE",
+          "note" : "Since the weekend",
+          "onsetAt" : "2026-12-18T08:00:00.000Z",
+          "parentConditionId" : null,
+          "related" : [
+            {
+              "date" : "2026-12-18T00:00:00.000Z",
+              "id" : "med-1",
+              "kind" : "medication",
+              "label" : "Naproxen"
+            },
+            {
+              "id" : "x",
+              "kind" : "laterWord"
+            }
+          ],
+          "resolvedAt" : null,
+          "type" : "INFECTION",
+          "updatedAt" : "2026-12-18T08:00:00.000Z"
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/illness/episodes/episode-1/day-logs",
+      "query" : [
+        [
+          "limit",
+          "200"
+        ],
+        [
+          "offset",
+          "0"
+        ]
+      ],
+      "response" : {
+        "data" : {
+          "dayLogs" : [
+            {
+              "date" : "2026-12-22",
+              "episodeId" : "episode-1",
+              "feverC" : 38.399999999999999,
+              "functionalImpact" : 2,
+              "id" : "log-1",
+              "note" : "Slept badly",
+              "symptoms" : [
+                {
+                  "key" : "cough",
+                  "severity" : 2
+                },
+                {
+                  "key" : "fatigue",
+                  "severity" : 0
+                }
+              ],
+              "updatedAt" : "2026-12-22T20:00:00.000Z"
+            }
+          ],
+          "meta" : {
+            "limit" : 200,
+            "offset" : 0,
+            "total" : 1
+          }
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/illness/episodes/episode-1/day-logs",
+      "query" : [
+        [
+          "date",
+          "2026-12-22"
+        ]
+      ],
+      "response" : {
+        "data" : {
+          "dayLogs" : [
+            {
+              "date" : "2026-12-22",
+              "episodeId" : "episode-1",
+              "feverC" : 38.399999999999999,
+              "functionalImpact" : 2,
+              "id" : "log-1",
+              "note" : "Slept badly",
+              "symptoms" : [
+                {
+                  "key" : "cough",
+                  "severity" : 2
+                },
+                {
+                  "key" : "fatigue",
+                  "severity" : 0
+                }
+              ],
+              "updatedAt" : "2026-12-22T20:00:00.000Z"
+            }
+          ],
+          "meta" : {
+            "limit" : 200,
+            "offset" : 0,
+            "total" : 1
+          }
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/illness/episodes/episode-1/correlation",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "status" : "ok",
+          "value" : {
+            "feltBetterDay" : "2026-12-20",
+            "gapDriverType" : "RESTING_HEART_RATE",
+            "nadir" : [
+
+            ],
+            "preOnset" : [
+              {
+                "adverse" : true,
+                "baselineCenter" : 48,
+                "day" : "2026-12-17",
+                "deviationSd" : -1.6000000000000001,
+                "direction" : "below",
+                "type" : "HRV",
+                "value" : 31
+              }
+            ],
+            "recoveryGapDays" : 3.5,
+            "redFlags" : [
+              {
+                "days" : 4,
+                "reason" : "sustained_fever",
+                "startDay" : "2026-12-18",
+                "type" : "BODY_TEMPERATURE",
+                "worstValue" : 39.200000000000003
+              }
+            ],
+            "returns" : [
+              {
+                "gapDays" : 2,
+                "returnedDay" : "2026-12-22",
+                "type" : "RESTING_HEART_RATE"
+              }
+            ],
+            "sleepContext" : {
+              "baselineMeanMinutes" : 440,
+              "deltaMinutes" : -42,
+              "episodeMeanMinutes" : 398,
+              "nightsCounted" : 4
+            }
+          }
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/illness/insights",
+      "query" : [
+        [
+          "includeRecoveryGap",
+          "true"
+        ],
+        [
+          "windowDays",
+          "365"
+        ]
+      ],
+      "response" : {
+        "data" : {
+          "byMonth" : {
+            "2026-12" : 1
+          },
+          "byType" : {
+            "INFECTION" : 4
+          },
+          "episodeCount" : 4,
+          "gapSampleSize" : 3,
+          "resolvedCount" : 3,
+          "typicalRecoveryGapDays" : 2.5,
+          "windowDays" : 365
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/illness/insights",
+      "query" : [
+        [
+          "includeRecoveryGap",
+          "false"
+        ]
+      ],
+      "response" : {
+        "data" : {
+          "byMonth" : {
+            "2026-12" : 1
+          },
+          "byType" : {
+            "INFECTION" : 4
+          },
+          "episodeCount" : 4,
+          "gapSampleSize" : 3,
+          "resolvedCount" : 3,
+          "typicalRecoveryGapDays" : 2.5,
+          "windowDays" : 365
+        },
+        "error" : null
+      },
+      "status" : 200
+    }
+  ],
+  "flow" : "illness.read",
+  "moment" : "2026-12-24T02:33:23Z",
+  "said" : [
+    "episode-1|Cold|INFECTION|ACUTE|2026-12-18T08:00:00.000Z|-|Since the weekend|true|1",
+    "episode-1|Cold|INFECTION|ACUTE|2026-12-18T08:00:00.000Z|-|Since the weekend|true|1",
+    "2026-12-22|2|38.4|cough:2,fatigue:0|Slept badly",
+    "ok|3.5|1|below|2026-12-22",
+    "4|3|2.5|1|1"
+  ]
+}

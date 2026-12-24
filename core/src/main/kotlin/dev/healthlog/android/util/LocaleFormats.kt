@@ -39,6 +39,9 @@ interface LocaleFormats {
     /** "7 Stunden", "30 Sekunden": the same in full words. */
     fun wideDuration(amount: Int, unit: DurationUnit, locale: Locale): String
 
+    /** `TimeZone.localizedName(for: .generic)`: "Central European Time". Null where the device has no name. */
+    fun genericZoneName(zone: ZoneId, locale: Locale): String? = null
+
     /** A number written as [locale] writes it, null for anything else. A sign that parts the thousands has to stand where it belongs. */
     fun parseNumber(text: String, locale: Locale): Double?
 

@@ -114,3 +114,12 @@ core/src/main/**/util/StringValueSerializer.kt: a Swift enum with a case for the
 data/src/main/**/repositories/MeasurementsRepository+TileFallback.kt: new in iOS 1.7.3; its row comes with that release
 data/src/main/**/services/HealthRecordExporter.kt: the package and the FHIR file for a doctor; iOS has them in ExportStore.swift and ExportService.swift, beside the backups of the settings
 data/src/main/**/services/ReportFiles.kt: writes a file where another app can be given it; iOS does it in ExportPersistence.swift, which comes with the settings
+designsystem/src/main/**/DeviceRegion.kt: the country the phone is in; a language with a region is no answer to that here
+core/src/main/**/models/LenientDecoding.kt: `try?` before a field, and a list that skips what it cannot read
+core/src/main/**/models/Vaccination.kt: new in iOS 1.7.3, gets its row when the reference moves
+core/src/main/**/models/DayWeather.kt: new in iOS 1.7.3, gets its row when the reference moves
+data/src/main/**/repositories/VaccinationsRepository.kt: new in iOS 1.7.3, gets its row when the reference moves
+data/src/main/**/stores/VaccinationsStore.kt: new in iOS 1.7.3, gets its row when the reference moves
+feature/healthrecord/src/main/**/screens/vaccinations/*.kt: new in iOS 1.7.3, gets its rows when the reference moves
+feature/healthrecord/src/main/**/screens/HealthRecordRoutes.kt: the pages of the record on a stack, and its ways into other modules
+feature/healthrecord/src/main/**/screens/shared/FormHelpers.kt: two lines the forms of the record share

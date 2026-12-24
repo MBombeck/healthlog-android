@@ -41,6 +41,12 @@ class PushedPage(val content: @Composable () -> Unit) {
 /** The path of the stack around a page. Adding pushes, removing the last one goes back. Null outside of a stack. */
 val LocalNavigationPath = compositionLocalOf<SnapshotStateList<Any>?> { null }
 
+/**
+ * Whether the page this is read on lies on top of its stack. One that is on its way out, or gone while its request was
+ * still running, must not take the page along that came after it.
+ */
+internal val LocalIsTopPage = compositionLocalOf<() -> Boolean> { { true } }
+
 /** One page back. Does nothing at the root. */
 fun SnapshotStateList<Any>.pop() {
     if (isNotEmpty()) removeAt(lastIndex)
@@ -81,8 +87,10 @@ fun NavigationStack(path: SnapshotStateList<Any>, modifier: Modifier = Modifier,
             predictivePopTransitionSpec = { NavigationMotion.pop(LinearEasing) },
             entryProvider = { entry ->
                 NavEntry(entry, contentKey = "${entry.height} ${entry.route}") {
+                    // Equal and not the same, as the key of the entry has it. A page without a route has one of its own.
+                    val isTop = { path.size == entry.height && (entry.route === Root || path.last() == entry.route) }
                     // `dismiss()` of a page. A second tap during its way out must not take the page below along.
-                    CompositionLocalProvider(LocalDismiss provides { if (path.size == entry.height) path.pop() }) {
+                    CompositionLocalProvider(LocalIsTopPage provides isTop, LocalDismiss provides { if (isTop()) path.pop() }) {
                         when (val route = entry.route) {
                             Root -> currentRoot()
                             is PushedPage -> route.content()

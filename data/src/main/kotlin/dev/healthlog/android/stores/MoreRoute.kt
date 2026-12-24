@@ -6,6 +6,8 @@ enum class MoreRoute {
     aboutMe,
     labs,
     imaging,
+    visits,
+    vaccinations,
     illness,
     seizures,
     documents,

@@ -1,12 +1,16 @@
 package dev.healthlog.android.designsystem
 
 import android.content.Intent
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
@@ -211,16 +215,42 @@ object HLPageActions {
         actions.items.filter { it.role != HLTabHeaderAction.Role.add } to actions.items.lastOrNull { it.role == HLTabHeaderAction.Role.add }
 }
 
-/** `.hlPageActions(_:)`: the actions of a pushed page at the trailing edge of its bar, in the same order as in a tab header. */
+/**
+ * `.hlPageActions(_:)`: the actions of a pushed page at the trailing edge of its bar, in the same order as in a tab
+ * header. Side by side on one surface: the system puts the glass around everything that stands at one edge.
+ */
 @Composable
 internal fun HLPageActions(actions: HLTabHeaderActions) {
+    if (actions.items.isEmpty()) return
     val (group, primary) = HLPageActions.split(actions)
-    if (group.isNotEmpty()) HLTabHeaderGlassGroup { for (item in group) key(item.id) { HeaderSymbol(item) } }
-    if (primary != null) HLTabHeaderGlassGroup { HeaderSymbol(primary) }
+    Row(Modifier.hlGlassEffect(), verticalAlignment = Alignment.CenterVertically) {
+        for (item in group + listOfNotNull(primary)) key(item.id) { HLPageActionItem(item) }
+    }
+}
+
+/** One symbol in the bar of a pushed page. The system draws it, so it has the ink and the size of the back arrow, at every text size. */
+@Composable
+private fun HLPageActionItem(item: HLTabHeaderAction) {
+    val modifier = Modifier.hlOptionalIdentifier(item.identifier).spoken(item.label, item.isSelected)
+    val symbol = @Composable { HLBarSymbol(item.systemImage, filled = item.isSelected) }
+    when (val kind = item.kind) {
+        is HLTabHeaderAction.Kind.Button -> Button(kind.action, modifier) { symbol() }
+        is HLTabHeaderAction.Kind.Menu -> Menu(kind.content, modifier) { symbol() }
+        is HLTabHeaderAction.Kind.Info -> HLInfoButton(kind.content, item.identifier ?: kind.content.identifier)
+        is HLTabHeaderAction.Kind.Share -> {
+            val share = rememberShare()
+            Button({ share(kind.text) }, modifier) { symbol() }
+        }
+    }
+}
+
+/** A symbol in the bar of the system, in the middle of its 44 pt. */
+@Composable
+internal fun HLBarSymbol(systemImage: String, filled: Boolean = false) = Box(Modifier.size(HLLayout.iconButton), contentAlignment = Alignment.Center) {
+    Image(systemImage, font = NavigationBarMetrics.symbol, foregroundStyle = SystemColor.label, filled = filled)
 }
 
 // omitted: control: Kind.Share, the only control anyone passes
 // omitted: hlPageActions: HLPageActions, for the trailing place of HLNavigationPage
-// omitted: item, actions: the bar and the header draw the same symbol
-// inlined: HLPageActionItem: the bar and the header draw the same symbol
+// inlined: item, actions: HLPageActions
 // omitted: font hlTitle3 0 of 1: the size of a foreign control; Share is one of ours

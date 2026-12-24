@@ -46,6 +46,7 @@ enum class OutboxKind(override val rawValue: String) : RawRepresentable {
     restoreIllnessEpisode("restoreIllnessEpisode"),
     resolveIllnessEpisode("resolveIllnessEpisode"),
     upsertIllnessDayLog("upsertIllnessDayLog"),
+    createSymptomEvent("createSymptomEvent"),
     createAllergy("createAllergy"),
     updateAllergy("updateAllergy"),
     deleteAllergy("deleteAllergy"),

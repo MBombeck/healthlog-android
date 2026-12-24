@@ -39,6 +39,7 @@ val AppContainer.logoutClearables: List<LogoutClearable>
     get() = listOf(
         medicationsStore, medicationVisibilityStore, insightsTargetsStore, insightsStore, settingsStore, moduleGate, undoCoordinator,
         disclaimerAckStore, onboardingTourStore, mfaEnrollmentGateStore, syncStateStore, alreadyTakenNotice,
+        allergiesStore, familyHistoryStore, illnessStore, vaccinationsStore, seizuresStore, environmentStore, diabetesStore,
     ) + bodyData.logoutClearables + overview.logoutClearables
 
 /** The one wipe, whatever the reason. */

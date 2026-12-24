@@ -20,7 +20,17 @@ class GuardsTest {
         "OutboxStore" to "unsent writes wait for their owner; OutboxQueue.clearAll empties it when nobody will come back",
         "GLP1LocalStore" to "the journals wait for their owner; BodyDataContainer.wipe deletes them with the account",
         "AndroidKeychainStore" to "AuthService takes the credentials out; the id of the device stays",
+        "AnamnesisFactsStore" to "belongs to its page, and no page outlives the sign-out",
+        "LifeCircumstancesStore" to "the same",
+        "MovementStore" to "the same",
+        "SeizureTimerStore" to "SeizuresStore empties it",
     )
+
+    /** The answers about life circumstances: one nobody can read is left out or says so, and never passes for another, as on iOS. */
+    private val lifeAnswers = listOf(
+        "LifeSectionKey", "LifeFactKind", "LifeTobaccoProduct", "LifeWorkSituation", "LifeWorkPhysicalNature", "LifeWorkExposure", "LifeDietPattern", "LifeDietSpecific",
+        "LifeLatestCaffeine", "LifeHealthGoal", "LifeWeekday", "LifeDerived.PackYears.Status", "LifeDerived.ScreeningHint.HintID", "LifeDerived.ScreeningHint.Status",
+    ).associate { "dev.healthlog.android.models.lifecircumstances.$it" to "stands above" }
 
     /** Enums that may throw on a new value, each with its reason. */
     private val mayThrow = mapOf(
@@ -40,7 +50,8 @@ class GuardsTest {
         "dev.healthlog.android.cache.ReminderLog.Way" to "stands in the app's own log of the reminders only",
         "dev.healthlog.android.cache.ReminderLog.Cause" to "the same",
         "dev.healthlog.android.cache.ReminderLog.Outcome" to "the same",
-    )
+        "dev.healthlog.android.models.AnamnesisFactKind" to "AnamnesisFactsPayload leaves out a fact of a kind it does not know",
+    ) + lifeAnswers
 
     @Test
     fun `account-wipe, every store takes part in the logout`() =

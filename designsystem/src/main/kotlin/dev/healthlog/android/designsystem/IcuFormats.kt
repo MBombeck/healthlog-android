@@ -7,10 +7,13 @@ import android.icu.text.DecimalFormat
 import android.icu.text.ListFormatter
 import android.icu.text.MeasureFormat
 import android.icu.text.NumberFormat
+import android.icu.text.TimeZoneFormat
 import android.icu.util.Measure
 import android.icu.util.MeasureUnit
 import android.icu.util.TimeZone
+import android.icu.util.ULocale
 import android.os.Build
+import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.LocaleFormats
 import java.text.ParsePosition
 import java.time.Instant
@@ -118,6 +121,11 @@ object IcuFormats : LocaleFormats {
         }
         return measure(amount, unit, locale, MeasureFormat.FormatWidth.SHORT)
     }
+
+    override fun genericZoneName(zone: ZoneId, locale: Locale): String? =
+        TimeZoneFormat.getInstance(ULocale.forLocale(locale))
+            .format(TimeZoneFormat.Style.GENERIC_LONG, TimeZone.getTimeZone(zone.id), HLClock.now().toEpochMilli())
+            ?.ifEmpty { null }
 
     override fun wideDuration(amount: Int, unit: LocaleFormats.DurationUnit, locale: Locale): String =
         measure(amount, unit, locale, MeasureFormat.FormatWidth.WIDE)

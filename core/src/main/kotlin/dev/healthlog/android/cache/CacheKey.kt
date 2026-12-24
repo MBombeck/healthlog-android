@@ -68,6 +68,7 @@ sealed class CacheKey(
     data object Biomarkers : CacheKey("biomarkers", 5.0 * 60)
     data object Allergies : CacheKey("allergies", 60.0)
     data object FamilyHistory : CacheKey("familyHistory", 60.0)
+    data object Vaccinations : CacheKey("vaccinations", 60.0)
     data object MentalHealthHistory : CacheKey("mentalHealthHistory", 60.0)
     data object CustomMetrics : CacheKey("customMetrics", 60.0)
 

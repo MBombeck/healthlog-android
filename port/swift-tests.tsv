@@ -11,6 +11,7 @@ HealthLogTests/Cache/SWRCacheTests.swift	HealthLog/Cache/SWRCache.swift	18	open
 HealthLogTests/Cache/SWRCacheUpdatePathTests.swift	HealthLog/Cache/SWRCache.swift	4	open
 HealthLogTests/Cache/SWRCoordinatorRefreshContractTests.swift	HealthLog/Cache/SWRCoordinator.swift	4	open
 HealthLogTests/Cache/SWRCoordinatorTests.swift	HealthLog/Cache/SWRCoordinator.swift	16	open
+HealthLogTests/Catchup/SymptomUsageTests.swift	HealthLog/Models/SymptomUsage.swift	5	transferred
 HealthLogTests/Contracts/DateOnlyInputContractTests.swift	HealthLog/Util/DateOnlyInput.swift	10	open
 HealthLogTests/Contracts/TrendVerdictSourcesTests.swift	HealthLog/Models/TrendVerdict.swift	17	open
 HealthLogTests/Core/AIInsightResponseDecodingTests.swift	HealthLog/Models/AIInsightResponse.swift	12	open
@@ -89,6 +90,8 @@ HealthLogTests/Daily/DailyDigestSignalLineTests.swift	HealthLog/Models/DailyDige
 HealthLogTests/Daily/DailyDigestTests.swift	HealthLog/Models/DailyDigest.swift	14	open
 HealthLogTests/DesignSystem/ComplianceBandTests.swift	HealthLog/DesignSystem/ComplianceBand.swift	8	transferred
 HealthLogTests/DesignSystem/HLAdaptiveGridTests.swift	HealthLog/DesignSystem/HLAdaptiveGrid.swift	11	transferred
+HealthLogTests/DesignSystem/HLAdaptiveSegmentedPickerTests.swift	HealthLog/DesignSystem/HLAdaptiveSegmentedPicker.swift	3	open
+HealthLogTests/DesignSystem/HLAdaptiveStackContractTests.swift	HealthLog/DesignSystem/HLAdaptiveStack.swift	6	open
 HealthLogTests/DesignSystem/HLButtonContractTests.swift	HealthLog/DesignSystem/HLButton.swift	13	open
 HealthLogTests/DesignSystem/HLButtonPairContractTests.swift	HealthLog/DesignSystem/HLButtonPair.swift	3	open
 HealthLogTests/DesignSystem/HLButtonRestrainedContractTests.swift	HealthLog/DesignSystem/HLButton.swift	3	open
@@ -162,6 +165,7 @@ HealthLogTests/Models/AICoachSettingsDTOTests.swift	HealthLog/Models/AICoachSett
 HealthLogTests/Models/AIUsageLevelContractTests.swift	HealthLog/Models/AIUsage.swift	8	open
 HealthLogTests/Models/AccountAccessUnknownSectionTests.swift	HealthLog/Models/User.swift	4	open
 HealthLogTests/Models/AchievementDecodingTests.swift	HealthLog/Models/Achievement.swift	9	open
+HealthLogTests/Models/AnamnesisFactTests.swift	HealthLog/Models/AnamnesisFact.swift	14	transferred
 HealthLogTests/Models/AuthNotificationPrefsPayloadTests.swift	HealthLog/Models/NotificationPreferences.swift	4	open
 HealthLogTests/Models/BPDerivedReadoutTests.swift	HealthLog/Models/BPDerivedReadout.swift	6	open
 HealthLogTests/Models/CoachChatMessageTests.swift	HealthLog/Models/CoachChatMessage.swift	7	open
@@ -171,12 +175,16 @@ HealthLogTests/Models/ComplianceSnapshotV051ATests.swift	HealthLog/Models/Dashbo
 HealthLogTests/Models/CustomMetricBandTests.swift	HealthLog/Models/CustomMetrics/CustomMetricBand.swift	25	transferred
 HealthLogTests/Models/DashboardWidgetLayoutTests.swift	HealthLog/Models/DashboardWidgetLayout.swift	10	open
 HealthLogTests/Models/DocumentSummaryDecodeTests.swift	HealthLog/Models/Documents/DocumentAssistDTO.swift	16	open
+HealthLogTests/Models/EnvironmentContextDTOTests.swift	HealthLog/Models/Environment/EnvironmentContextDTO.swift	8	transferred
 HealthLogTests/Models/GlucoseContextNullabilityWireTests.swift	HealthLog/Models/GlucoseContext.swift	9	open
 HealthLogTests/Models/HealthScoreBasisTests.swift	HealthLog/Models/HealthScore.swift	5	open
 HealthLogTests/Models/InjectionSiteTrackingTests.swift	HealthLog/Models/InjectionSite.swift	13	open
 HealthLogTests/Models/InsightsLayoutBughunt6Tests.swift	HealthLog/Models/InsightsLayout.swift	1	open
 HealthLogTests/Models/InsightsLayoutSectionsTests.swift	HealthLog/Models/InsightsLayoutSections.swift	12	open
 HealthLogTests/Models/InsightsLayoutTests.swift	HealthLog/Models/InsightsLayout.swift	26	open
+HealthLogTests/Models/LifeAuditCDecodingTests.swift	HealthLog/Models/LifeCircumstances/LifeAuditC.swift	8	transferred
+HealthLogTests/Models/LifeCircumstancesDecodingTests.swift	HealthLog/Models/LifeCircumstances/LifeCircumstances.swift	7	transferred
+HealthLogTests/Models/LifeSectionDraftTests.swift	HealthLog/Models/LifeCircumstances/LifeSectionDraft.swift	9	transferred
 HealthLogTests/Models/MeasurementDecoderBuild3Tests.swift	HealthLog/Models/Measurement.swift	18	open
 HealthLogTests/Models/MeasurementReminderPatchTests.swift	HealthLog/Models/NotificationPreferences.swift	13	open
 HealthLogTests/Models/MeasurementReminderRowDecodeTests.swift	HealthLog/Models/MeasurementReminderRow.swift	14	open
@@ -238,6 +246,7 @@ HealthLogTests/PushRelay/PushRelayRoundThreeTests.swift	HealthLog/DesignSystem/H
 HealthLogTests/PushRelay/PushRelayStartTokenResendTests.swift	HealthLog/DesignSystem/HLSettingsRow.swift	5	open
 HealthLogTests/Repositories/AICapabilitiesContractTests.swift	HealthLog/Models/AICapabilities.swift	9	open
 HealthLogTests/Repositories/AICoachSettingsRepositoryCoachPrefsTests.swift	HealthLog/Repositories/AICoachSettingsRepository.swift	8	open
+HealthLogTests/Repositories/AnamnesisRepositoryTests.swift	HealthLog/Repositories/AnamnesisRepository.swift	15	transferred
 HealthLogTests/Repositories/BloodPressureTimeOfDayTests.swift	HealthLog/Models/BloodPressureTimeOfDay.swift	13	transferred
 HealthLogTests/Repositories/CacheInvalidationMediumsTests.swift	HealthLog/DesignSystem/HLAdaptiveGrid.swift	3	open
 HealthLogTests/Repositories/ClinicalSignalsRepositoryTests.swift	HealthLog/Repositories/ClinicalSignalsRepository.swift	10	open
@@ -251,9 +260,11 @@ HealthLogTests/Repositories/DashboardHeroItemKindsHeaderTests.swift	HealthLog/Mo
 HealthLogTests/Repositories/DashboardHeroItemKindsPutTests.swift	HealthLog/Models/DashboardHeroItemKind.swift	12	open
 HealthLogTests/Repositories/DashboardScoreRingsSelectionPutTests.swift	HealthLog/Models/DashboardScoreRing.swift	6	open
 HealthLogTests/Repositories/DerivedMetricsRepositoryTests.swift	HealthLog/Repositories/DerivedMetricsRepository.swift	21	open
+HealthLogTests/Repositories/DiabetesRepositoryTests.swift	HealthLog/Repositories/DiabetesRepository.swift	3	transferred
 HealthLogTests/Repositories/DocumentAIConsentLeaseTests.swift	HealthLog/Repositories/DocumentsRepository.swift	9	transferred
 HealthLogTests/Repositories/DocumentsRepositoryTests.swift	HealthLog/Repositories/DocumentsRepository.swift	14	transferred
 HealthLogTests/Repositories/EcgRepositoryTests.swift	HealthLog/Repositories/EcgRepository.swift	18	open
+HealthLogTests/Repositories/EnvironmentRepositoryTests.swift	HealthLog/Repositories/EnvironmentRepository.swift	5	transferred
 HealthLogTests/Repositories/GLP1LocalRepositoryTests.swift	HealthLog/Screens/GLP1/GLP1LocalRepository.swift	27	transferred
 HealthLogTests/Repositories/GlucoseContextEditTests.swift	HealthLog/Models/MeasurementDTO+Patch.swift	8	transferred
 HealthLogTests/Repositories/GlucoseContextIntegrationTests.swift	HealthLog/Models/GlucoseContext.swift	5	open
@@ -262,6 +273,7 @@ HealthLogTests/Repositories/GlucoseContextRoundTripTests.swift	HealthLog/Models/
 HealthLogTests/Repositories/HealthScoreConfigRouteTests.swift	HealthLog/Models/HealthScoreConfig.swift	10	open
 HealthLogTests/Repositories/HealthScoreV2SnapshotTests.swift	HealthLog/Models/HealthScore.swift	7	open
 HealthLogTests/Repositories/IdempotencyKeyPersistenceTests.swift	HealthLog/Services/IdempotencyKey.swift	7	open
+HealthLogTests/Repositories/IllnessRepositoryTests.swift	HealthLog/Repositories/IllnessRepository.swift	24	transferred
 HealthLogTests/Repositories/InsightsCardsDecodeTests.swift	HealthLog/Models/Insight.swift	2	open
 HealthLogTests/Repositories/InsightsGenerateRateLimitTests.swift	HealthLog/Models/Insight.swift	6	open
 HealthLogTests/Repositories/InsightsLayoutRepositoryTests.swift	HealthLog/Repositories/InsightsLayoutRepository.swift	12	open
@@ -299,6 +311,7 @@ HealthLogTests/Repositories/MoodTagIconMappingTests.swift	HealthLog/Models/Mood.
 HealthLogTests/Repositories/MoodTagManagementRepositoryTests.swift	HealthLog/Models/Mood.swift	7	open
 HealthLogTests/Repositories/MoodTagUsageCountTests.swift	HealthLog/Models/Mood.swift	3	open
 HealthLogTests/Repositories/MoodUpdatePutMethodTests.swift	HealthLog/Models/Mood.swift	2	open
+HealthLogTests/Repositories/MovementTests.swift	HealthLog/Models/Movement.swift	32	transferred
 HealthLogTests/Repositories/NarrativeRepositoryTests.swift	HealthLog/Repositories/NarrativeRepository.swift	11	open
 HealthLogTests/Repositories/NutrientReadRepositoryTests.swift	HealthLog/Repositories/NutrientReadRepository.swift	7	transferred
 HealthLogTests/Repositories/OptimisticWriteTokenTests.swift	HealthLog/Repositories/OptimisticWriteToken.swift	10	open
@@ -315,12 +328,14 @@ HealthLogTests/Repositories/ServerCapabilitiesRepositoryTests.swift	HealthLog/Re
 HealthLogTests/Repositories/SettingsRepositoryServerPrefsTests.swift	HealthLog/Repositories/DashboardRepository.swift	5	open
 HealthLogTests/Repositories/ShareLinkRepositoryTests.swift	HealthLog/Repositories/ShareLinkRepository.swift	21	open
 HealthLogTests/Repositories/SleepNightRepositoryTests.swift	HealthLog/Repositories/SleepNightRepository.swift	8	open
+HealthLogTests/Repositories/SymptomEventsTests.swift	HealthLog/Models/SymptomEvent.swift	18	transferred
 HealthLogTests/Repositories/SyncStateRepositoryTests.swift	HealthLog/Repositories/SyncStateRepository.swift	5	open
 HealthLogTests/Repositories/UserThresholdsEffectiveM2Tests.swift	HealthLog/Models/User.swift	3	open
 HealthLogTests/Repositories/UserThresholdsRepositoryTests.swift	HealthLog/Repositories/UserThresholdsRepository.swift	7	transferred
 HealthLogTests/Repositories/WorkoutsRepositoryTests.swift	HealthLog/Repositories/WorkoutsRepository.swift	12	transferred
 HealthLogTests/Resources/Phase8LocalizationKeysTests.swift	HealthLog/App/ForegroundCoordinator.swift	3	open
 HealthLogTests/Resources/Phase8PrivacyDeltaTests.swift	HealthLog/App/ForegroundCoordinator.swift	3	open
+HealthLogTests/Screens/AboutMeScreenTests.swift	HealthLog/Screens/AboutMe/AboutMeScreen.swift	5	transferred
 HealthLogTests/Screens/ActiveMedicationRowTests.swift	HealthLog/Screens/Medications/ActiveMedicationRow.swift	9	open
 HealthLogTests/Screens/AddMedicationSheetTests.swift	HealthLog/Screens/Medications/AddMedicationSheet.swift	39	transferred
 HealthLogTests/Screens/AssessmentCardStateTests.swift	HealthLog/Screens/Insights/Sub/AssessmentCard.swift	8	open
@@ -342,6 +357,7 @@ HealthLogTests/Screens/DashboardEmptyTilePolicyColdLaunchTests.swift	HealthLog/S
 HealthLogTests/Screens/DashboardEmptyTilePolicyTests.swift	HealthLog/Screens/Dashboard/DashboardEmptyTilePolicy.swift	21	transferred
 HealthLogTests/Screens/DashboardEmptyTilePolicyTriggerPathTests.swift	HealthLog/Screens/Dashboard/DashboardEmptyTilePolicy.swift	21	open
 HealthLogTests/Screens/DashboardInsightCardTitleTests.swift	HealthLog/Models/Dashboard.swift	2	open
+HealthLogTests/Screens/DayLogPrefillTests.swift	HealthLog/Screens/Illness/DayLogPrefill.swift	4	transferred
 HealthLogTests/Screens/DeviatingDoseFastPathTests.swift	HealthLog/Screens/Medications/ActiveMedicationRow.swift	5	open
 HealthLogTests/Screens/FormFixTests.swift	HealthLog/DesignSystem/HLBadge.swift	6	open
 HealthLogTests/Screens/FormInputFormattingTests.swift	HealthLog/DesignSystem/HLBadge.swift	12	open
@@ -349,6 +365,7 @@ HealthLogTests/Screens/HealthScoreConfiguredProvenanceTests.swift	HealthLog/Mode
 HealthLogTests/Screens/HealthScoreDeltaNarrativeTests.swift	HealthLog/Models/HealthScore.swift	12	open
 HealthLogTests/Screens/HealthScoreTileStateTests.swift	HealthLog/Models/HealthScore.swift	7	open
 HealthLogTests/Screens/HeroStripValueLayoutTests.swift	HealthLog/Screens/Charts/ChartDetailComponents.swift	2	open
+HealthLogTests/Screens/IllnessPresentationTests.swift	HealthLog/Screens/Illness/IllnessPresentation.swift	4	transferred
 HealthLogTests/Screens/InjectionSitesPlacementTests.swift	HealthLog/Models/InjectionSite.swift	2	open
 HealthLogTests/Screens/Insights/InsightsDataSlotModuleGateTests.swift	HealthLog/Models/Insight.swift	12	open
 HealthLogTests/Screens/Insights/InsightsDeepLinkEmptySpecialTests.swift	HealthLog/Models/Insight.swift	5	open
@@ -422,6 +439,7 @@ HealthLogTests/Screens/NotificationChannelMatrixTests.swift	HealthLog/Models/Not
 HealthLogTests/Screens/NotificationEventPriorityTests.swift	HealthLog/Screens/Notifications/NotificationsScreen.swift	5	open
 HealthLogTests/Screens/OnboardingPermissionOutcomeTests.swift	HealthLog/Screens/Onboarding/OnboardingPermissionOutcome.swift	12	open
 HealthLogTests/Screens/PersonalRecordsEnglishCopyTests.swift	HealthLog/Models/PersonalRecord.swift	5	open
+HealthLogTests/Screens/Records/RecordsDateFormatTests.swift	HealthLog/Screens/Records/RecordsPresentation.swift	2	transferred
 HealthLogTests/Screens/RecoveryPageLayoutTests.swift	HealthLog/Models/RecoveryPageLayout.swift	5	open
 HealthLogTests/Screens/RegistrationEmailValidatorTests.swift	HealthLog/Screens/Onboarding/ServerAuthStep.swift	8	open
 HealthLogTests/Screens/ScheduleTimeRowIdentityTests.swift	HealthLog/Screens/Medications/AddMedicationSheet.swift	2	open
@@ -487,6 +505,7 @@ HealthLogTests/Stores/AICapabilityGateTests.swift	HealthLog/Stores/AICapabilityG
 HealthLogTests/Stores/AICoachSettingsStoreTests.swift	HealthLog/Stores/AICoachSettingsStore.swift	13	transferred
 HealthLogTests/Stores/AchievementsPointsTests.swift	HealthLog/Models/Achievement.swift	7	open
 HealthLogTests/Stores/AchievementsStorePointsTests.swift	HealthLog/Stores/AchievementsStore.swift	4	open
+HealthLogTests/Stores/AnamnesisFactsStoreTests.swift	HealthLog/Stores/AnamnesisFactsStore.swift	11	transferred
 HealthLogTests/Stores/AppContainerAppleHealthTempSweepTests.swift	HealthLog/Stores/AppContainer.swift	2	open
 HealthLogTests/Stores/AppContainerCompositionTests.swift	HealthLog/Stores/AppContainer.swift	12	open
 HealthLogTests/Stores/AppRouterNavigationTests.swift	HealthLog/Stores/AppRouter.swift	26	open
@@ -525,16 +544,21 @@ HealthLogTests/Stores/DocumentChatStoreTests.swift	HealthLog/Stores/DocumentChat
 HealthLogTests/Stores/DocumentsStoreRaceTests.swift	HealthLog/Stores/DocumentsStore.swift	6	transferred
 HealthLogTests/Stores/DocumentsStoreTests.swift	HealthLog/Stores/DocumentsStore.swift	7	transferred
 HealthLogTests/Stores/EcgStoreTests.swift	HealthLog/Stores/EcgStore.swift	12	open
+HealthLogTests/Stores/EnvironmentStoreTests.swift	HealthLog/Stores/EnvironmentStore.swift	4	transferred
 HealthLogTests/Stores/ForegroundRefreshThrottleTests.swift	HealthLog/Stores/ForegroundRefreshThrottle.swift	5	open
 HealthLogTests/Stores/HealthScoreCompositionNoticeDismissTests.swift	HealthLog/Models/HealthScore.swift	2	open
 HealthLogTests/Stores/HealthScoreConfigStoreTests.swift	HealthLog/Stores/HealthScoreConfigStore.swift	11	open
 HealthLogTests/Stores/HealthScoreStoreTests.swift	HealthLog/Stores/HealthScoreStore.swift	7	open
+HealthLogTests/Stores/IllnessStoreTests.swift	HealthLog/Stores/IllnessStore.swift	12	transferred
 HealthLogTests/Stores/InjectionSiteStoreTests.swift	HealthLog/Screens/GLP1/InjectionSiteStore.swift	6	transferred
 HealthLogTests/Stores/InsightsStoreSkeletonGateTests.swift	HealthLog/Stores/InsightsStore.swift	5	open
 HealthLogTests/Stores/IntakeHistoryEditTests.swift	HealthLog/Models/MedicationDoseHistory.swift	6	open
 HealthLogTests/Stores/IntakeTakenBackTests.swift	HealthLog/Stores/MedicationsStore+DeleteTruth.swift	10	open
 HealthLogTests/Stores/IntradayPulseStoreTests.swift	HealthLog/Stores/IntradayPulseStore.swift	7	open
 HealthLogTests/Stores/LabsStoreTests.swift	HealthLog/Stores/LabsStore.swift	14	transferred
+HealthLogTests/Stores/LifeAuditCFlowTests.swift	HealthLog/Models/LifeCircumstances/LifeAuditC.swift	9	transferred
+HealthLogTests/Stores/LifeAuditCLegacyPatternTests.swift	HealthLog/Models/LifeCircumstances/LifeAuditC.swift	6	transferred
+HealthLogTests/Stores/LifeCircumstancesStoreTests.swift	HealthLog/Stores/LifeCircumstancesStore.swift	11	transferred
 HealthLogTests/Stores/LockOverlayTests.swift	HealthLog/App/RootView.swift	4	open
 HealthLogTests/Stores/MeasurementBackdatingTests.swift	HealthLog/Models/Measurement.swift	5	open
 HealthLogTests/Stores/MeasurementReminderActionLedgerTests.swift	HealthLog/Stores/MeasurementRemindersStore.swift	14	transferred
@@ -597,6 +621,7 @@ HealthLogTests/Stores/MedicationsStoreUndoMarkTests.swift	HealthLog/Stores/Medic
 HealthLogTests/Stores/MedicationsTodayIntakesDayKeyTests.swift	HealthLog/Models/SyncStateDTO.swift	3	open
 HealthLogTests/Stores/ModuleAccessStateTests.swift	HealthLog/Models/ModuleAccessState.swift	20	open
 HealthLogTests/Stores/ModuleGateTests.swift	HealthLog/Stores/ModuleGate.swift	27	open
+HealthLogTests/Stores/ModuleOptInPresentationTests.swift	HealthLog/Stores/ModuleOptInPresentation.swift	7	open
 HealthLogTests/Stores/MoodReminderPrefsReconcileTests.swift	HealthLog/Models/Mood.swift	2	open
 HealthLogTests/Stores/MoodServerV1397ContractTests.swift	HealthLog/Models/Mood.swift	6	open
 HealthLogTests/Stores/NarrativeStoreOverviewLoadTests.swift	HealthLog/Stores/NarrativeStore.swift	3	open

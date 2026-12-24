@@ -1,0 +1,58 @@
+{
+  "exchanges" : [
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/auth/me/diabetes",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "hasDiabetes" : true
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "hasDiabetes" : true
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "PATCH",
+      "path" : "/api/auth/me/diabetes",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "hasDiabetes" : true
+        },
+        "error" : null
+      },
+      "status" : 200
+    }
+  ],
+  "flow" : "records.diabetes",
+  "moment" : "2026-12-24T02:33:23Z",
+  "said" : [
+    "true",
+    "true"
+  ]
+}

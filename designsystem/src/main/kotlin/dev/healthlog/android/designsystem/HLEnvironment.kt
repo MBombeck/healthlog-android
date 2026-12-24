@@ -18,7 +18,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.platform.UriHandler
 import androidx.compose.ui.unit.sp
+import dev.healthlog.android.services.HLLog
 import dev.healthlog.android.stores.SyncStateReading
 
 /** `\.isEnabled`: `.disabled(true)` on a container reaches every control in it. */
@@ -62,12 +65,28 @@ fun HLEnvironment(preferredColorScheme: ColorScheme? = null, content: @Composabl
     // Before the content below is composed, so it never sees the other scheme's colours.
     val colorScheme = preferredColorScheme ?: if (isSystemInDarkTheme()) ColorScheme.dark else ColorScheme.light
     if (HLAppearance.colorScheme != colorScheme) HLAppearance.colorScheme = colorScheme
+    val uriHandler = LocalUriHandler.current
     CompositionLocalProvider(
+        LocalUriHandler provides remember(uriHandler) { LenientUriHandler(uriHandler) },
         LocalOverscrollFactory provides rememberRubberBandOverscrollFactory(),
         LocalDynamicTypeSize provides DynamicTypeSize.of(bodySize = with(LocalDensity.current) { BODY_SIZE.sp.toDp().value }),
         LocalAccessibilityReduceMotion provides reduceMotion,
         content = content,
     )
+}
+
+/**
+ * A link that no app of the device opens does nothing, as on an iPad without a
+ * phone. Compose throws there, and a number to call must never end the app.
+ */
+internal class LenientUriHandler(private val system: UriHandler) : UriHandler {
+    override fun openUri(uri: String) {
+        try {
+            system.openUri(uri)
+        } catch (_: IllegalArgumentException) {
+            HLLog.ui.debug("No app opens this link")
+        }
+    }
 }
 
 private fun ContentResolver.removesAnimations(): Boolean =

@@ -22,6 +22,9 @@ class OutboxReplayService(
     internal val medicationsRepo: MedicationsRepository,
     /** The account that is signed in now. Rows of another one stay where they are. */
     internal val currentUserProvider: () -> String?,
+    internal val allergiesRepo: AllergiesRepository? = null,
+    internal val familyHistoryRepo: FamilyHistoryRepository? = null,
+    internal val illnessRepo: IllnessRepository? = null,
     internal val maxAttempts: Int = defaultMaxAttempts,
     /** Seconds. A write is given up only when it was stuck for a week. */
     internal val deadLetterMinAge: Double = 7.0 * 24 * 60 * 60,
@@ -103,6 +106,12 @@ class OutboxReplayService(
             -> return dispatchCustomMetrics(op)
             OutboxKind.logNutrientWater -> dispatchNutrients(op)
             OutboxKind.updateInsightsLayout, OutboxKind.coachAboutMeAdopt, OutboxKind.coachAboutMeDismissQuestion -> dispatchOverview(op)
+            OutboxKind.createAllergy, OutboxKind.updateAllergy, OutboxKind.deleteAllergy,
+            OutboxKind.createFamilyHistory, OutboxKind.updateFamilyHistory, OutboxKind.deleteFamilyHistory,
+            -> return dispatchRecords(op)
+            OutboxKind.createIllnessEpisode, OutboxKind.updateIllnessEpisode, OutboxKind.deleteIllnessEpisode, OutboxKind.restoreIllnessEpisode,
+            OutboxKind.resolveIllnessEpisode, OutboxKind.upsertIllnessDayLog, OutboxKind.createSymptomEvent,
+            -> dispatchIllness(op)
             else -> throw HLError.Unknown("Op-Kind ${op.kind.rawValue} is not replayed by this version")
         }
         return null
@@ -173,7 +182,6 @@ class OutboxReplayService(
 internal val MedicationsRepository.client: APIClientProtocol
     get() = api
 
-// omitted: cycleRepo, workoutsRepo, illnessRepo, allergiesRepo, familyHistoryRepo, mentalHealthRepo, MoodMirror: each comes with its page
-// omitted: MoodMirrorDelete: each comes with its page
+// omitted: cycleRepo, workoutsRepo, mentalHealthRepo, MoodMirror, MoodMirrorDelete: each comes with its page
 // omitted: healthKitDeliverySlot, syncTriggerGate, updatePathDefaults: Apple Health, and the way up from iOS 1.2
 // omitted: decoder, alreadyTakenSlot: hlJson, and `alreadyTakenNotifier`

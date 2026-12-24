@@ -54,6 +54,7 @@ import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.setProgress
 import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.semantics.testTag
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
@@ -286,12 +287,22 @@ private fun MonthPages(
 
 /** The month and the year on wheels, in the order the language writes them. Beyond the range the wheels go back to its edge. */
 @Composable
-private fun MonthWheels(month: YearMonth, first: YearMonth, last: YearMonth, locale: Locale, onChange: (YearMonth) -> Unit) {
+fun MonthWheels(
+    month: YearMonth,
+    first: YearMonth,
+    last: YearMonth,
+    locale: Locale,
+    /** What each wheel is called when it is read aloud. */
+    monthName: String? = null,
+    yearName: String? = null,
+    identifier: String? = null,
+    onChange: (YearMonth) -> Unit,
+) {
     fun written(of: YearMonth, skeleton: String) = LocaleFormats.current.date(of.atDay(1).atStartOfDay(utc).toInstant(), skeleton, locale, utc)
     val months = remember(locale) { (1..12).map { written(YearMonth.of(2026, it), "LLLL") } }
     val years = remember(locale, first, last) { (first.year..last.year).map { written(YearMonth.of(it, 1), "y") } }
-    val monthWheel = @Composable { Wheel(months, month.monthValue - 1, 140.dp) { onChange(month.withMonth(it + 1).coerceIn(first, last)) } }
-    val yearWheel = @Composable { Wheel(years, month.year - first.year, 100.dp) { onChange(month.withYear(first.year + it).coerceIn(first, last)) } }
+    val monthWheel = @Composable { Wheel(months, month.monthValue - 1, 140.dp, monthName, identifier?.let { "$it.month" }) { onChange(month.withMonth(it + 1).coerceIn(first, last)) } }
+    val yearWheel = @Composable { Wheel(years, month.year - first.year, 100.dp, yearName, identifier?.let { "$it.year" }) { onChange(month.withYear(first.year + it).coerceIn(first, last)) } }
     Wheels(Modifier.fillMaxWidth()) {
         if (locale.language == "ko") {
             yearWheel()
@@ -377,7 +388,7 @@ private fun Wheels(modifier: Modifier, wheels: @Composable () -> Unit) {
  * a time the form does not take rolls back.
  */
 @Composable
-private fun Wheel(values: List<String>, selected: Int, width: Dp = 72.dp, onSelect: (Int) -> Unit) {
+private fun Wheel(values: List<String>, selected: Int, width: Dp = 72.dp, name: String? = null, identifier: String? = null, onSelect: (Int) -> Unit) {
     val state = rememberLazyListState(initialFirstVisibleItemIndex = selected)
     val haptics = LocalHapticFeedback.current
     val select by rememberUpdatedState(onSelect)
@@ -403,6 +414,8 @@ private fun Wheel(values: List<String>, selected: Int, width: Dp = 72.dp, onSele
     Box(Modifier.width(width).height(ROW * 5), contentAlignment = Alignment.Center) {
         LazyColumn(
             Modifier.fillMaxWidth().height(ROW * 5).clearAndSetSemantics {
+                if (name != null) contentDescription = name
+                if (identifier != null) testTag = identifier
                 stateDescription = values[selected]
                 progressBarRangeInfo = ProgressBarRangeInfo(selected.toFloat(), 0f..values.lastIndex.toFloat(), values.size - 2)
                 setProgress {

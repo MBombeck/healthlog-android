@@ -57,7 +57,7 @@ fun HLLinkButton(
             verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
         ) {
             if (systemImage != null && !follows) icon(systemImage)
-            Text(
+            HuggingText(
                 title,
                 Modifier.weight(1f, fill = false),
                 Font.hlSubhead.weight(Font.Weight.semibold),

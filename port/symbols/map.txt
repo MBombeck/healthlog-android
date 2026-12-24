@@ -185,3 +185,29 @@ xmark | close
 xmark.circle | cancel
 xmark.circle.fill | cancel | fill
 xmark.shield.fill | gpp_bad | fill
+allergens | allergy
+battery.25 | battery_2_bar
+bed.double.fill | bed | fill
+briefcase.fill | work | fill
+calendar.badge.clock | calendar_clock
+clock.arrow.2.circlepath | update
+cross.case | medical_services
+cross.vial | medication_liquid
+drop | water_drop
+figure.2.and.child.holdinghands | family_restroom
+flame | local_fire_department
+humidity | humidity_mid
+list.bullet | format_list_bulleted
+list.bullet.clipboard | assignment
+lock.slash | no_encryption
+megaphone | campaign
+phone.fill | call | fill
+questionmark.folder | unknown_document
+shield.lefthalf.filled | security
+smoke.fill | smoking_rooms | fill
+target | target
+timer | timer
+tray.and.arrow.up | outbox
+wifi.exclamationmark | android_wifi_3_bar_alert
+wind | air
+wineglass.fill | wine_bar | fill

@@ -116,9 +116,10 @@ fun <T> Picker(
     label: @Composable (T) -> String,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
+    detail: (T) -> String? = { null },
 ) = Row(modifier.fillMaxWidth(), Arrangement.SpaceBetween, Alignment.CenterVertically) {
     HLRowTitle(title)
-    Box(Modifier.weight(1f, fill = false).padding(start = HLSpace.lg)) { MenuPicker(title, options, selection, onSelect, label, enabled = enabled) }
+    Box(Modifier.weight(1f, fill = false).padding(start = HLSpace.lg)) { MenuPicker(title, options, selection, onSelect, label, enabled = enabled, detail = detail) }
 }
 
 /**
@@ -139,6 +140,8 @@ fun <T> MenuPicker(
     foregroundStyle: Color = HLText.primary,
     /** The system's picker keeps its value on one line and cuts it in the middle. */
     wraps: Boolean = false,
+    /** A second line of a choice, only in the menu. */
+    detail: (T) -> String? = { null },
 ) {
     val haptics = LocalHapticFeedback.current
     val value = label(selection)
@@ -146,7 +149,7 @@ fun <T> MenuPicker(
     Menu(
         content = {
             options.forEachIndexed { index, option ->
-                Button(titles[index], isSelected = option == selection) {
+                Button(titles[index], isSelected = option == selection, subtitle = detail(option)) {
                     if (option != selection) haptics.performHapticFeedback(HapticFeedbackType.SegmentTick)
                     onSelect(option)
                 }
@@ -154,7 +157,7 @@ fun <T> MenuPicker(
         },
         modifier = modifier.semantics {
             contentDescription = title
-            stateDescription = value
+            stateDescription = listOfNotNull(value, detail(selection)).joinToString(", ")
         },
         enabled = enabled,
     ) {

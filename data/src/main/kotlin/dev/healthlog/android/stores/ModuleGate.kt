@@ -12,6 +12,7 @@ import dev.healthlog.android.models.ServerFeatures
 import dev.healthlog.android.repositories.MedicationSnooze
 import dev.healthlog.android.repositories.ModuleGateRepository
 import dev.healthlog.android.util.tryOrNull
+import kotlinx.coroutines.CancellationException
 
 /** Which areas are on. The server decides; until it has answered, all of them are. */
 class ModuleGate(
@@ -80,6 +81,40 @@ class ModuleGate(
         moduleAccess = moduleAccess?.minus(wireKey)
     }
 
+    /** Switches a module for the account. It counts at once and goes back when the server refuses. */
+    suspend fun setEnabled(key: ModuleKey, enabled: Boolean): Boolean = key.isUserToggleable && setEnabled(wireKey = key.wireKey, enabled = enabled)
+
+    suspend fun setEnabled(wireKey: String, enabled: Boolean): Boolean {
+        val repo = repo ?: return false
+        // The cycle and the coach have a switch of their own.
+        if (ModuleKey.delegated.any { it.wireKey == wireKey }) return false
+        val previous = modules
+        val previousAccess = moduleAccess
+        applyModuleOptimistic(wireKey, enabled)
+        try {
+            val confirmed = repo.updateModules(mapOf(wireKey to enabled))
+            modules = confirmed
+            dropAccessEntriesContradicting(confirmed)
+            return true
+        } catch (cancellation: CancellationException) {
+            throw cancellation
+        } catch (_: Exception) {
+            modules = previous
+            moduleAccess = previousAccess
+            return false
+        }
+    }
+
+    /** A reason that contradicts the new flag is an old one. */
+    private fun dropAccessEntriesContradicting(booleans: Map<String, Boolean>) {
+        val access = moduleAccess ?: return
+        val kept = access.filter { (wireKey, state) ->
+            val on = booleans[wireKey]
+            (on == null || on == state.impliesEnabled).also { agrees -> if (!agrees) ModuleAccessDisagreementLog.note(wireKey = wireKey, enabled = on == true, state = state) }
+        }
+        if (kept.size != access.size) moduleAccess = kept
+    }
+
     fun applyModuleOptimistic(wireKey: String, enabled: Boolean) {
         modules = modules.orEmpty() + (wireKey to enabled)
         moduleAccess = moduleAccess?.plus(wireKey to if (enabled) ModuleAccessState.enabled else ModuleAccessState.disabled)
@@ -114,4 +149,3 @@ class ModuleGate(
 
 // omitted: serverFeaturesSink: the uploads of the health data read them, with the sync module
 // omitted: cachedDisabledKinds, cachedDisabledKindsModules: twenty-two lookups need no cache
-// omitted: setEnabled, dropAccessEntriesContradicting: switching a module, with the settings package

@@ -17,6 +17,7 @@ dependencyResolutionManagement {
 rootProject.name = "healthlog-android"
 
 include(":core")
+include(":core-sync")
 include(":data")
 include(":designsystem")
 include(":platform")

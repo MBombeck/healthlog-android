@@ -1,0 +1,11 @@
+# core-sync
+
+The sync from Health Connect to the server, taken over from HealthLog Sync (`MBombeck/healthlog-android-sync`, Apache-2.0, see `LICENSE`) at commit `5c5310559990b008b26a7f697b4ce557dd7cc21f`. The plan is one module both apps use, kept in that repository and bound in here as a submodule. Until it is split off there, this copy stands in for it. Fix a fault there first and take it over here, so it is not fixed twice.
+
+What differs from the original:
+
+- `SyncHost` instead of the `Application` of the sync app. The app around the sync answers in `SyncEnvironment` what the module does not know: the HTTP client with the headers of a proxy, the start of the history, the notifications.
+- `SyncWorker` waits while the separate app is installed, tells the app after every run, runs in the foreground from the background as well once the app is exempt from the battery saving, and its notification can stop it.
+- `StateResponse.readFrom` cuts the history to what the person chose.
+- Screen time is the variant without it (`src/play` there): access to the usage of other apps belongs to the separate app.
+- No screens, no texts.

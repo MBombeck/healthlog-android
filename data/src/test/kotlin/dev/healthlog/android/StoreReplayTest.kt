@@ -240,7 +240,7 @@ class StoreReplayTest : ReplayTest() {
         val repo = MedicationsRepository(w.api, w.outbox)
         val medication = repo.list().first()
         val store = MedicationDetailStore(
-            medication = medication, repo = repo, therapyRepo = MedicationTherapyLogRepository(w.api), profileTimeZoneProvider = { berlin },
+            medication = medication, repo = repo, therapyRepo = MedicationTherapyLogRepository(w.api, w.outbox), profileTimeZoneProvider = { berlin },
         )
         store.load()
         say(word(store.error), store.isLoading, store.intakes.size, store.hasMoreIntakes, store.hasSettledComplianceLoad)

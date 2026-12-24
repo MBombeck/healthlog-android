@@ -269,6 +269,7 @@ if ProcessInfo.processInfo.arguments.contains("-uitest-auth-journey") { await si
     await bloodPressureFlow()
     await accountFlows()
     await storeFlows()
+    await bodyDataFlows()
 }
 for flow in flows {
     let data = try JSONSerialization.data(withJSONObject: flow, options: [.prettyPrinted, .sortedKeys, .withoutEscapingSlashes])

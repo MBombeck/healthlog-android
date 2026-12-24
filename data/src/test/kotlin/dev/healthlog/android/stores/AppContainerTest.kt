@@ -206,8 +206,10 @@ class AppContainerTest {
     @Test
     fun `every store of the container is on the list of the sign-out`() {
         val container = container(keychain(server))
-        val held = AppContainer::class.java.declaredFields.filter { LogoutClearable::class.java.isAssignableFrom(it.type) }
-            .map { it.isAccessible = true; it.get(container) as LogoutClearable }
+        val held = listOf(container, container.bodyData).flatMap { holder ->
+            holder.javaClass.declaredFields.filter { LogoutClearable::class.java.isAssignableFrom(it.type) }
+                .map { it.isAccessible = true; it.get(holder) as LogoutClearable }
+        }.distinct()
         assertTrue("$held", held.size >= 12)
         assertEquals(held.map { it.javaClass.simpleName }.sorted(), container.logoutClearables.map { it.javaClass.simpleName }.sorted())
     }

@@ -123,8 +123,8 @@ fun MentalWellbeingScreen(
         title = localizedString(if (phase == MentalHealthStore.Phase.choose) "more.mentalWellbeing.title" else MentalWellbeingScreen.instrumentTitleKey(store.activeInstrument)),
         close = when (phase) {
             MentalHealthStore.Phase.choose -> null
-            MentalHealthStore.Phase.form -> HLPageClose(HLControlWord.cancel.text, "mentalHealth.abort", leave)
-            MentalHealthStore.Phase.result -> HLPageClose(HLControlWord.close.text, "mentalHealth.result.done", leave)
+            MentalHealthStore.Phase.form -> HLPageClose(HLControlWord.cancel.text, "mentalHealth.abort", action = leave)
+            MentalHealthStore.Phase.result -> HLPageClose(HLControlWord.close.text, "mentalHealth.result.done", action = leave)
         },
     ) {
         HlPullToRefresh({ store.load() }) {

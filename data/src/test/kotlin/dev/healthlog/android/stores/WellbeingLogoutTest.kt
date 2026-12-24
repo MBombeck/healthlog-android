@@ -222,7 +222,7 @@ class WellbeingLogoutTest {
                     override suspend fun isCurrentlyOnline() = true
                 }
                 val cache = SWRCoordinator(SWRCache.makeInMemory(context), online)
-                val settings = SettingsStore(SettingsRepository(world.api), InMemoryUserDefaults(), cache, AuthenticatedSessionLeaseRegistry()) { "hermetic-user" }
+                val settings = SettingsStore(SettingsRepository(world.api), InMemoryUserDefaults(), cache, AuthenticatedSessionLeaseRegistry(), userIDProvider = { "hermetic-user" })
                 val gate = ModuleGate(ModuleGateRepository(world.api))
                 gate.apply(mapOf("cycle" to true))
                 CycleStore(CycleRepository(world.api, world.outbox), CycleGate(settings, gate))

@@ -70,7 +70,7 @@ abstract class WellbeingStoreTest {
     protected fun cycleRepository(swr: SWRCoordinator? = null) = CycleRepository(world.api, world.outbox, swr)
 
     protected fun cycleStore(repository: CycleRepository = cycleRepository(), isOn: Boolean = true): CycleStore {
-        val settings = SettingsStore(SettingsRepository(world.api), InMemoryUserDefaults(), cache(), AuthenticatedSessionLeaseRegistry()) { "hermetic-user" }
+        val settings = SettingsStore(SettingsRepository(world.api), InMemoryUserDefaults(), cache(), AuthenticatedSessionLeaseRegistry(), userIDProvider = { "hermetic-user" })
         val modules = ModuleGate(ModuleGateRepository(world.api)).apply { apply(mapOf("cycle" to isOn)) }
         return CycleStore(repository, CycleGate(settings, modules))
     }

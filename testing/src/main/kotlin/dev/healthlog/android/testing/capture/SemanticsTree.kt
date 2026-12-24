@@ -1,6 +1,8 @@
 package dev.healthlog.android.testing.capture
 
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.isSpecified
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.semantics.ProgressBarRangeInfo
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsNode
@@ -48,8 +50,17 @@ data class CapturedElement(
     @EncodeDefault(EncodeDefault.Mode.NEVER) val actions: List<String> = emptyList(),
 )
 
+/** [size] in sp, [weight] and [color] are what the text was laid out with, for port/expected.py. */
+@OptIn(ExperimentalSerializationApi::class)
 @Serializable
-data class CapturedText(val text: String, val frame: Frame, val lines: Int)
+data class CapturedText(
+    val text: String,
+    val frame: Frame,
+    val lines: Int,
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val size: Double? = null,
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val weight: Int? = null,
+    @EncodeDefault(EncodeDefault.Mode.NEVER) val color: String? = null,
+)
 
 /** In dp from the top left corner of the screen, to a tenth. */
 @Serializable
@@ -64,7 +75,16 @@ fun elements(roots: List<SemanticsNode>, density: Float): List<CapturedElement> 
 /** Texts below unmerged [roots]. */
 fun texts(roots: List<SemanticsNode>, density: Float): List<CapturedText> = roots.flatMap { it.subtree() }.mapNotNull { node ->
     val text = node[SemanticsProperties.EditableText]?.text ?: node[SemanticsProperties.Text]?.joinToString { it.text }
-    text?.let { CapturedText(it, node.frame(density), node.lineCount()) }
+    text?.let { words ->
+        val layouts = node.layouts()
+        val style = layouts.firstOrNull()?.layoutInput?.style
+        CapturedText(
+            words, node.frame(density), layouts.sumOf { it.lineCount },
+            size = style?.fontSize?.takeIf { it.isSp }?.value?.toDouble(),
+            weight = style?.fontWeight?.weight,
+            color = style?.color?.takeIf { it.isSpecified }?.let { "%08X".format(it.toArgb()) },
+        )
+    }
 }
 
 private fun element(node: SemanticsNode, density: Float): CapturedElement {
@@ -115,11 +135,8 @@ private fun SemanticsNode.value(): String? = this[SemanticsProperties.StateDescr
     }
     ?: this[SemanticsProperties.ProgressBarRangeInfo]?.takeIf { it != ProgressBarRangeInfo.Indeterminate }?.current?.toString()
 
-private fun SemanticsNode.lineCount(): Int {
-    val results = mutableListOf<TextLayoutResult>()
-    this[SemanticsActions.GetTextLayoutResult]?.action?.invoke(results)
-    return results.sumOf { it.lineCount }
-}
+private fun SemanticsNode.layouts(): List<TextLayoutResult> =
+    mutableListOf<TextLayoutResult>().also { this[SemanticsActions.GetTextLayoutResult]?.action?.invoke(it) }
 
 private fun SemanticsNode.frame(density: Float): Frame {
     fun dp(pixels: Float) = (pixels / density * 10).roundToInt() / 10.0

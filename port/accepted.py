@@ -1,14 +1,17 @@
 #!/usr/bin/env python3
 """Holds every capture against the one somebody looked at.
 
-    accepted.py check [DIR]     what CI runs after the tests: names every text, control and place that changed
-    accepted.py accept [DIR]    the captures below DIR are the new state. Look at the pictures first
+    accepted.py check [DIR] [--partly]    what CI runs after the tests: names every text, control and place that
+                                          changed. A run that drew only a part says so with --partly
+    accepted.py accept [DIR]              the captures below DIR are the new state. Look at the pictures first
 
 DIR holds the `build/outputs/captures` of the modules: this checkout after a
 test run, or the unpacked "captures-..." artifacts of a CI run. port/accepted has one
 file per capture with what its tree says: place and size in dp, then identifier,
 role, texts and states, for each of the four variants. A picture is not compared,
-the tree says what moved, and it reads in a pull request.
+the tree says what moved, and it reads in a pull request. `accept` leaves the
+variants and captures alone that DIR does not hold; the file of a capture that
+is gone is deleted by hand.
 """
 
 import collections
@@ -23,12 +26,14 @@ MOVING = re.compile(r"(motion|reduced|keyboard|example|harness|sheet-test|add-me
 # A place may round differently on another machine.
 TOLERANCE = 1.5
 FRAME = ("x", "y", "width", "height")
+# The place is compared by itself, the style of a text by expected.py with the Swift source.
+NOT_COMPARED = {"frame", "size", "weight", "color"}
 
 
 def line(element):
     frame = element.get("frame") or {}
     place = " ".join(str(round(frame.get(key, 0))) for key in FRAME)
-    rest = [f"{key}={value}" for key, value in element.items() if key != "frame" and value not in (None, False, "", [])]
+    rest = [f"{key}={value}" for key, value in element.items() if key not in NOT_COMPARED and value not in (None, False, "", [])]
     return place + "\t" + " ".join(rest).replace("\t", " ").replace("\n", "\\n")
 
 
@@ -77,16 +82,19 @@ def differences(before, now):
     return out + [f"- {words}  at {' '.join(map(str, p))}" for words, rest in places.items() for p in rest]
 
 
-def check(root, accepted=ACCEPTED):
+def check(root, accepted=ACCEPTED, partly=False):
     captures, problems = read_captures(root), []
     files = {path.stem: parsed(path.read_text()) for path in accepted.glob("*.tsv")}
-    for name in sorted(files.keys() - captures.keys()):
-        problems.append(f"{name}: accepted, but no longer captured")
+    for name in sorted(files.keys() - captures.keys()) if not partly else ():
+        problems.append(f"{name}: accepted, but no longer captured; delete port/accepted/{name}.tsv")
     for name, variants in sorted(captures.items()):
         if name not in files:
             problems.append(f"{name}: nobody has accepted it")
             continue
-        for variant in sorted(variants.keys() | files[name].keys()):
+        for variant in sorted(variants if partly else variants.keys() | files[name].keys()):
+            if variant not in files[name]:
+                problems.append(f"{name}/{variant}: nobody has accepted it")
+                continue
             found = differences(files[name].get(variant, []), variants.get(variant, []))
             if found:
                 more = [f"    and {len(found) - 12} more"] if len(found) > 12 else []
@@ -99,22 +107,22 @@ def accept(root, accepted=ACCEPTED):
     if not captures:
         sys.exit(f"no captures below {root}")
     accepted.mkdir(exist_ok=True)
-    for path in accepted.glob("*.tsv"):
-        if path.stem not in captures:
-            path.unlink()
     for name, variants in captures.items():
-        (accepted / f"{name}.tsv").write_text(written(variants))
+        path = accepted / f"{name}.tsv"
+        known = parsed(path.read_text()) if path.is_file() else {}
+        path.write_text(written(known | variants))
     return len(captures)
 
 
 if __name__ == "__main__":
-    if len(sys.argv) not in (2, 3) or sys.argv[1] not in ("check", "accept"):
+    arguments = [argument for argument in sys.argv[1:] if argument != "--partly"]
+    if len(arguments) not in (1, 2) or arguments[0] not in ("check", "accept"):
         sys.exit(__doc__)
-    folder = sys.argv[2] if len(sys.argv) == 3 else ACCEPTED.parent.parent
-    if sys.argv[1] == "accept":
+    folder = arguments[1] if len(arguments) == 2 else ACCEPTED.parent.parent
+    if arguments[0] == "accept":
         print(f"{accept(folder)} captures accepted")
     else:
-        found = check(folder)
+        found = check(folder, partly="--partly" in sys.argv)
         print("\n".join(found))
         print(f"{len(found)} capture(s) differ from the accepted ones. Look at the artifact, then: accepted.py accept DIR" if found else "every capture is as accepted")
         sys.exit(bool(found))

@@ -121,8 +121,8 @@ info.circle | info
 info.circle.fill | info | fill
 iphone | mobile
 iphone.and.arrow.forward | send_to_mobile
-key | key
-key.fill | key | fill
+key | key_vertical
+key.fill | key_vertical | fill
 leaf | eco
 line.3.horizontal | menu
 line.3.horizontal.decrease | filter_list

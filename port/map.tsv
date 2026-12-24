@@ -740,7 +740,7 @@ HealthLog/Util/Int+SafeServer.swift	5584591c898fbdad	1.7.0	core/src/main/kotlin/
 HealthLog/Util/JSONDecoder+HLDefault.swift	62a6ba440241ef21	1.7.0	core/src/main/kotlin/dev/healthlog/android/util/JSONDecoder+HLDefault.kt	ported	core		
 HealthLog/Util/LTTB.swift	7fc86151ef033ab2	1.7.0	core/src/main/kotlin/dev/healthlog/android/util/LTTB.kt	ported	core		
 HealthLog/Util/LoadFreshness.swift	83e61ba931f7f425	1.7.0	core/src/main/kotlin/dev/healthlog/android/util/LoadFreshness.kt,designsystem/src/main/kotlin/dev/healthlog/android/util/LoadFreshness+View.kt	ported	core		
-HealthLog/Util/LocaleDecimalParser.swift	9b8810554f8b73ac	1.7.0	core/src/main/kotlin/dev/healthlog/android/util/LocaleDecimalParser.kt	deferred	core		reads typed numbers; the number field that calls it is deferred
+HealthLog/Util/LocaleDecimalParser.swift	9b8810554f8b73ac	1.7.0	core/src/main/kotlin/dev/healthlog/android/util/LocaleDecimalParser.kt	ported	core		a sign behind a leading zero is the point; iOS 1.7.0 reads 0.125 as 125 in German
 HealthLog/Util/MedicationFreshnessDeadline.swift	389bb6d1ecaa4eab	1.7.0	data/src/main/kotlin/dev/healthlog/android/util/MedicationFreshnessDeadline.kt	ported	core		in data, where its repository is
 HealthLog/Util/ObservedDefaultsString.swift	ea019e22df91191f	1.7.0	core/src/main/kotlin/dev/healthlog/android/util/ObservedDefaultsString.kt	adapter	core		UserDefaults is the interface of the same name in core
 HealthLog/Util/OwnedReloadWait.swift	87800cd33c42a392	1.7.0	core/src/main/kotlin/dev/healthlog/android/util/OwnedReloadWait.kt	ported	core		

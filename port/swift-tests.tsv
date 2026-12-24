@@ -499,6 +499,7 @@ HealthLogTests/Util/AppLanguageTests.swift	HealthLog/Util/AppLanguage.swift	15	o
 HealthLogTests/Util/CalendarDateZoneTests.swift	HealthLog/Util/CalendarDate.swift	17	open
 HealthLogTests/Util/HLNumberFormatTests.swift	HealthLog/Util/HLNumberFormat.swift	3	open
 HealthLogTests/Util/LoadFreshnessTests.swift	HealthLog/Util/LoadFreshness.swift	10	open
+HealthLogTests/Util/LocaleDecimalParserTests.swift	HealthLog/Util/LocaleDecimalParser.swift	5	transferred
 HealthLogTests/Util/ObservedDefaultsStringTests.swift	HealthLog/Util/ObservedDefaultsString.swift	4	open
 HealthLogTests/Util/ProfileDayTests.swift	HealthLog/Util/ProfileDay.swift	10	open
 HealthLogTests/Util/ProfileTimeZoneSeedTests.swift	HealthLog/Models/InsightsTargetsDTO.swift	9	open

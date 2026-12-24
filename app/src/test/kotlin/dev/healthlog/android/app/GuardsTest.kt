@@ -4,6 +4,7 @@ import dev.healthlog.android.stores.LogoutClearable
 import dev.healthlog.android.testing.guards.compiledClasses
 import dev.healthlog.android.testing.guards.intolerantEnums
 import dev.healthlog.android.testing.guards.storesWithoutLogout
+import dev.healthlog.android.util.AppLanguage
 import java.io.File
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -74,5 +75,12 @@ class GuardsTest {
         val activity = File("src/main/kotlin/dev/healthlog/android/app/MainActivity.kt").readText()
         assertTrue("from Android 13 on", "setRecentsScreenshotEnabled(false)" in activity)
         assertTrue("before that", "addFlags(WindowManager.LayoutParams.FLAG_SECURE)" in activity)
+    }
+
+    /** The language of the app alone is chosen in the settings of the phone, which only offer what this list names. */
+    @Test
+    fun `the phone offers every language of the app`() {
+        val offered = Regex("<locale android:name=\"([^\"]+)\"").findAll(File("src/main/res/xml/locales_config.xml").readText()).map { it.groupValues[1] }.toSet()
+        assertEquals(AppLanguage.entries.map { it.rawValue }.toSet(), offered)
     }
 }

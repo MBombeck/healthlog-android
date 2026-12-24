@@ -6,4 +6,5 @@
     <string name="calendar_previous_month">이전 달</string>
     <string name="calendar_next_month">다음 달</string>
     <string name="calendar_choose_month">월과 연도 선택</string>
+    <string name="search_clear">텍스트 지우기</string>
 </resources>

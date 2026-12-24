@@ -68,6 +68,9 @@ internal object UnmeasuredMotion {
     /** The capsule under the chosen segment. */
     fun segment(): SpringSpec<Dp> = swiftUISnappy(duration = 0.3)
 
+    /** A row of a list that is swiped aside, opens or closes. In pixels. */
+    fun swipe(): SpringSpec<Float> = swiftUISpring(response = 0.35, dampingFraction = 0.9, visibilityThreshold = 0.5f)
+
     /** How far a plain button dims under the finger. It also dims at once, where iOS may take a moment. */
     const val plainButtonOpacity = 0.75f
 

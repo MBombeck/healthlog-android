@@ -319,3 +319,27 @@ speaker.wave.3.fill | volume_up | fill
 square.grid.2x2 | grid_view
 stop.circle | stop_circle
 touchid | fingerprint
+arrow.clockwise.heart | cardio_load
+arrow.down.heart | heart_minus
+arrow.up.and.down | swap_vert
+arrow.up.heart | heart_plus
+bandage.fill | healing | fill
+battery.75percent | battery_horiz_075
+bolt.heart | ecg_heart
+chart.bar | bar_chart
+divide | own:divide
+drop.halffull | humidity_mid
+ear.trianglebadge.exclamationmark | hearing
+figure.fall | falling
+figure.roll | accessible_forward
+figure.rower | rowing
+figure.run.circle | run_circle
+figure.stand.line.dotted.figure.stand | social_distance
+gauge.with.dots.needle.50percent | speed
+hand.raised.fill | front_hand | fill
+hourglass | hourglass_empty
+moon.stars.fill | moon_stars | fill
+questionmark.square.dashed | indeterminate_question_box
+ruler.fill | straighten | fill
+shoeprints.fill | footprint | fill
+thermometer.variable | device_thermostat

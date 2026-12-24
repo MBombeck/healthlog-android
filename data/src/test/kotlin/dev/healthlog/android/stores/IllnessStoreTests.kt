@@ -68,7 +68,7 @@ class IllnessStoreTests {
         }
 
     @Test
-    fun `a deletion that fails puts the row back`() = onStore(episode("a"), other = { method, _ -> if (method == "DELETE") Answer(500, """{"data":null,"error":"boom"}""") else null }) { store ->
+    fun `a deletion that is refused puts the row back`() = onStore(episode("a"), other = { method, _ -> if (method == "DELETE") Answer(422, """{"data":null,"error":"boom"}""") else null }) { store ->
         store.load()
         store.deleteEpisode(store.episodes.single(), undoMessage = "removed")
         assertEquals(listOf("a"), store.episodes.map { it.id })

@@ -1,8 +1,10 @@
 package dev.healthlog.android.stores
 
+import dev.healthlog.android.Answer
 import dev.healthlog.android.models.Glp1DoseChangeDTO
 import dev.healthlog.android.pharmacokinetics.GLP1DrugCatalog
 import dev.healthlog.android.pharmacokinetics.GLP1DrugCatalog.DrugID
+import dev.healthlog.android.repositories.Glp1DoseChangeRepository
 import dev.healthlog.android.screens.glp1.GLP1LocalRepository
 import dev.healthlog.android.screens.glp1.GLP1LocalStore
 import dev.healthlog.android.screens.glp1.TitrationLadderEntry.Source
@@ -61,6 +63,17 @@ class TitrationLadderStoreTests : StoreTest() {
         store.add(effectiveFrom = late, doseMg = 7.5, note = "here")
         store.load(listOf(step("srv1", late, 5.0)))
         assertEquals(listOf(7.5 to Source.local), store.line())
+    }
+
+    /** A step the web wrote in units. iOS 1.7 sends every correction in milligrams. */
+    @Test
+    fun `a corrected step keeps its unit`() = onMain {
+        server.answer = { Answer.data("""{"doseChange":{"id":"srv1","effectiveFrom":"2027-01-15T08:00:00.000Z","doseValue":12,"doseUnit":"IE"}}""") }
+        val store = TitrationLadderStore("med-1", catalogDrug = null, repo = GLP1LocalRepository(GLP1LocalStore(file = null, cipher = null), Glp1DoseChangeRepository(world.api)))
+        store.load(listOf(Glp1DoseChangeDTO(id = "srv1", effectiveFrom = late, doseValue = 10.0, doseUnit = "IE")))
+        assertNull(store.update(id = "srv1", effectiveFrom = late, doseMg = 12.0, note = null))
+        val sent = server.requests.last { it.method == "PATCH" }.body?.utf8().orEmpty()
+        assertTrue(sent, "\"doseUnit\":\"IE\"" in sent)
     }
 
     @Test

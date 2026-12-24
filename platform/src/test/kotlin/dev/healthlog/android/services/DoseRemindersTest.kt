@@ -1,0 +1,458 @@
+package dev.healthlog.android.services
+
+import android.app.AlarmManager
+import android.app.Notification
+import android.os.Build
+import android.provider.Settings
+import androidx.work.ListenableWorker
+import dev.healthlog.android.cache.ReminderLog.Cause
+import dev.healthlog.android.cache.ReminderLog.Outcome
+import dev.healthlog.android.cache.ReminderLog.Way
+import dev.healthlog.android.models.Cadence
+import dev.healthlog.android.models.MedicationSchedule
+import dev.healthlog.android.models.ReminderAccess
+import dev.healthlog.android.models.TimeOfDay
+import dev.healthlog.android.models.Weekday
+import dev.healthlog.android.services.MedicationReminderCompletion.ResolvedSlot
+import dev.healthlog.android.stores.LowStockRunwayPrefStore
+import dev.healthlog.android.stores.ReminderSnapshot
+import dev.healthlog.android.util.HLClock
+import dev.healthlog.android.widgetshared.MedicationIntakeOutcome
+import dev.healthlog.android.widgetshared.ResolvedDose
+import java.time.ZoneId
+import kotlinx.coroutines.runBlocking
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Assume.assumeTrue
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+import org.robolectric.shadows.ShadowAlarmManager
+
+/** What rings, what stands in the shade and what is written down, on the oldest and the newest Android. */
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [28, 36], application = ReminderTestApplication::class)
+class DoseRemindersTest {
+    @get:Rule
+    val world = ReminderTestWorld()
+
+    private val twoDays = listOf("2026-12-23T08:00", "2026-12-23T20:00", "2026-12-24T08:00", "2026-12-24T20:00")
+
+    @Test
+    fun `every dose of two days stands, on time and also while the phone sleeps`() {
+        world.load(world.process(), world.medication())
+        assertEquals(twoDays, world.set)
+        assertTrue(world.alarms.scheduledAlarms.all { it.isAllowWhileIdle() && it.getType() == AlarmManager.RTC_WAKEUP })
+        assertEquals(listOf(true), world.refreshes)
+    }
+
+    @Test
+    fun `two medications at the same time are one alarm and two notifications`() {
+        val reminders = world.process()
+        world.load(reminders, world.medication("a"), world.medication("b"))
+        assertEquals(twoDays, world.set)
+        world.now("2026-12-23T08:00")
+        world.process().rearm(Cause.alarm)
+        assertEquals(2, world.shown.size)
+    }
+
+    @Test
+    fun `a critical dose is an alarm clock and rings until somebody answers`() {
+        world.load(world.process(), world.medication(times = intArrayOf(8)) { it.copy(criticalAlarmEnabled = true) })
+        assertTrue(world.alarms.scheduledAlarms.all { it.getAlarmClockInfo() != null })
+        world.now("2026-12-23T08:00")
+        world.process().rearm(Cause.alarm)
+        val shown = world.shown.single()
+        assertEquals(NotificationChannels.criticalDose.id, shown.channelId)
+        assertTrue(shown.flags and Notification.FLAG_INSISTENT != 0)
+        assertEquals(Notification.CATEGORY_ALARM, shown.category)
+        assertEquals(Way.alarmClock, world.log.read().single().way)
+    }
+
+    @Test
+    fun `without the right the phone rings when it sees fit, and with it on time again`() {
+        assumeTrue(Build.VERSION.SDK_INT >= Build.VERSION_CODES.S)
+        world.load(world.process(), world.medication())
+        // Taking the right away deletes the alarms and ends the process, and says nothing.
+        world.loseAlarms()
+        ShadowAlarmManager.setCanScheduleExactAlarms(false)
+        assertEquals(emptyList<String>(), world.set)
+        world.process().rearm(Cause.refresh)
+        assertEquals("the hourly refresh heals it", twoDays, world.set)
+        world.now("2026-12-23T08:20")
+        world.process().rearm(Cause.alarm)
+        assertEquals(Way.inexact, world.log.read().single().way)
+        assertEquals(1200.0, world.log.read().single().deviation, 0.0)
+        ShadowAlarmManager.setCanScheduleExactAlarms(true)
+        world.process().rearm(Cause.access)
+        world.now("2026-12-23T20:00")
+        world.process().rearm(Cause.alarm)
+        assertEquals(Way.exact, world.log.read().last().way)
+    }
+
+    @Test
+    fun `a restart and an update leave the same alarms`() {
+        world.load(world.process(), world.medication())
+        for (cause in listOf(Cause.boot, Cause.update)) {
+            world.loseAlarms()
+            world.process().rearm(cause)
+            assertEquals("$cause", twoDays, world.set)
+        }
+    }
+
+    @Test
+    fun `a dose rings once, with name, dose and three buttons`() {
+        world.load(world.process(), world.medication())
+        world.now("2026-12-23T08:00")
+        world.process().rearm(Cause.alarm)
+        val shown = world.shown.single()
+        assertEquals("Secretin", shown.extras.getString(Notification.EXTRA_TITLE))
+        assertEquals("10 mg", shown.extras.getString(Notification.EXTRA_TEXT))
+        assertEquals(3, shown.actions.size)
+        assertEquals(Notification.VISIBILITY_PRIVATE, shown.visibility)
+        assertEquals("nothing of it on a phone that hides what is private", "Medication reminder", shown.publicVersion.extras.getString(Notification.EXTRA_TITLE))
+        assertNotNull(shown.contentIntent)
+        // Whatever comes next does not ring for it again.
+        for (cause in Cause.entries) world.process().rearm(cause)
+        assertEquals(listOf(Outcome.shown), world.outcomes)
+        assertEquals("the plan goes on", "2026-12-25T08:00", world.set.last())
+    }
+
+    @Test
+    fun `a clock that is set back rings for no dose twice, one set forward for none too few`() {
+        world.load(world.process(), world.medication())
+        world.now("2026-12-23T08:00")
+        world.process().rearm(Cause.alarm)
+        world.now("2026-12-23T07:30")
+        world.process().rearm(Cause.clock)
+        assertFalse("2026-12-23T08:00" in world.set)
+        world.now("2026-12-23T08:00")
+        world.process().rearm(Cause.alarm)
+        assertEquals(1, world.log.read().size)
+        // Over the evening dose, by a quarter of an hour.
+        world.now("2026-12-23T20:15")
+        world.process().rearm(Cause.clock)
+        assertEquals(2, world.shown.size)
+        assertEquals(listOf(Outcome.shown, Outcome.shown), world.outcomes)
+    }
+
+    @Test
+    fun `a clock that was a day ahead costs no dose once it is right again`() {
+        world.load(world.process(), world.medication())
+        world.now("2026-12-24T08:00")
+        world.process().rearm(Cause.clock)
+        world.now("2026-12-23T07:00")
+        world.process().rearm(Cause.clock)
+        assertEquals(twoDays, world.set)
+        assertEquals("what rang on the wrong clock is forgotten, and its buttons would do nothing", 0, world.shown.size)
+    }
+
+    @Test
+    fun `a restart and an update empty the shade, and what nobody answered stands there again`() {
+        world.load(world.process(), world.medication("a"), world.medication("b") { it.copy(criticalAlarmEnabled = true) }, world.medication("c"))
+        world.now("2026-12-23T08:00")
+        world.process().rearm(Cause.alarm)
+        world.swipeAway(world.doseKey("2026-12-23T08:00", "c"))
+        world.process().rearm(Cause.refresh)
+        val empty = listOf<Pair<Cause, () -> Unit>>(Cause.boot to world::restart, Cause.update to world::updateApp, Cause.launch to world::restart)
+        for ((index, cause) in empty.withIndex()) {
+            cause.second()
+            assertEquals(0, world.shown.size)
+            world.now("2026-12-23T08:1$index")
+            world.process().rearm(cause.first)
+            assertEquals("${cause.first}: not the one somebody wiped away", setOf("a", "b"), world.tags.map { it.substringBefore("@") }.toSet())
+            for (shown in world.shown) {
+                val isCritical = shown.channelId == NotificationChannels.criticalDose.id
+                assertEquals("a critical one goes on ringing", isCritical, shown.flags and Notification.FLAG_INSISTENT != 0)
+                assertEquals("the other made its noise", !isCritical, shown.groupAlertBehavior == Notification.GROUP_ALERT_SUMMARY)
+            }
+        }
+        world.restart()
+        world.now("2026-12-23T19:00")
+        world.process().rearm(Cause.boot)
+        assertEquals("the iPhone still has it as well", 2, world.shown.size)
+        assertTrue("its time is over, it only stands", world.shown.none { it.flags and Notification.FLAG_INSISTENT != 0 })
+        assertEquals("each rang once", 3, world.log.read().size)
+        // Answered elsewhere while the phone was off.
+        world.restart()
+        world.load(world.process(), world.medication("a"), resolved = listOf(ResolvedSlot("a", world.at("2026-12-23T08:00"))))
+        assertEquals(0, world.shown.size)
+    }
+
+    @Test
+    fun `a reminder that still stands is never forgotten, one that is gone is after two days`() {
+        val weekly = Cadence.Weekdays(setOf(Weekday.wed))
+        val medication = world.medication { it.copy(schedule = MedicationSchedule(entries = it.schedule.entries.map { entry -> entry.copy(cadence = weekly, timesOfDay = listOf(TimeOfDay(8, 0))) })) }
+        world.load(world.process(), medication)
+        world.now("2026-12-23T08:00")
+        world.process().rearm(Cause.alarm)
+        val doseKey = world.doseKey("2026-12-23T08:00")
+        world.now("2026-12-25T17:00")
+        world.process().rearm(Cause.refresh)
+        assertEquals(1, world.shown.size)
+        assertNotNull("its buttons work", world.process().rung(doseKey))
+        assertEquals(listOf(doseKey), runBlocking { world.process().openDoses() }.map { it.doseKey }.filter { it == doseKey })
+        world.load(world.process(), medication, resolved = listOf(ResolvedSlot("med-1", world.at("2026-12-23T08:00"))))
+        assertEquals("and it goes when the dose was recorded elsewhere", 0, world.shown.size)
+        world.process().rearm(Cause.refresh)
+        assertNull(world.process().rung(doseKey))
+    }
+
+    @Test
+    fun `last night's dose is asked for after midnight and goes with the answer of the window`() {
+        val medication = world.medication(times = intArrayOf(22))
+        world.load(world.process(), medication)
+        world.now("2026-12-23T22:00")
+        world.process().rearm(Cause.alarm)
+        world.now("2026-12-24T00:20")
+        // The list of the new day knows nothing of it.
+        world.load(world.process(), medication)
+        assertEquals(1, world.shown.size)
+        assertTrue(world.doseKey("2026-12-23T22:00") in runBlocking { world.process().openDoses() }.map { it.doseKey })
+        val beyond = listOf(ResolvedSlot("med-1", world.at("2026-12-23T22:00")))
+        runBlocking { world.process().update(ReminderSnapshot("user-1", ZoneId.of("Europe/Berlin"), listOf(medication), emptyList(), HLClock.now(), resolvedBeyondToday = beyond)) }
+        assertEquals(0, world.shown.size)
+        assertFalse(world.doseKey("2026-12-23T22:00") in runBlocking { world.process().openDoses() }.map { it.doseKey })
+    }
+
+    @Test
+    fun `another zone moves the alarms, the dose stays at eight on the clock`() {
+        world.load(world.process(), world.medication(times = intArrayOf(8)))
+        val newYork = ZoneId.of("America/New_York")
+        HLClock.hold(world.at("2026-12-23T07:00"), newYork)
+        world.process().rearm(Cause.timeZone)
+        assertEquals("eight in New York is fourteen in Berlin", listOf("2026-12-23T14:00", "2026-12-24T14:00"), world.set)
+    }
+
+    @Test
+    fun `both nights on which the clocks change`() {
+        for ((before, expected) in listOf(
+            "2026-03-28T21:00" to listOf("2026-03-29T03:30", "2026-03-30T02:30"), "2026-10-24T21:00" to listOf("2026-10-25T02:30", "2026-10-26T02:30"),
+        )) {
+            world.now(before)
+            world.load(world.process(), world.medication { it.copy(schedule = world.daily(TimeOfDay(2, 30))) })
+            assertEquals(expected, world.set)
+        }
+    }
+
+    @Test
+    fun `a phone that was off rings late, and for a dose that is over not at all`() {
+        world.load(world.process(), world.medication())
+        world.now("2026-12-23T09:30")
+        world.process().rearm(Cause.boot)
+        assertEquals("the dose is open for two hours", listOf("Secretin"), world.titles)
+        world.now("2026-12-24T07:00")
+        world.process().rearm(Cause.boot)
+        assertEquals(listOf(Outcome.shown, Outcome.missed), world.outcomes)
+        assertEquals(1, world.shown.size)
+    }
+
+    @Test
+    fun `a dose recorded elsewhere takes its notification and its alarm along`() {
+        val reminders = world.process()
+        world.load(reminders, world.medication())
+        world.now("2026-12-23T08:00")
+        reminders.rearm(Cause.alarm)
+        assertEquals(1, world.shown.size)
+        world.load(world.process(), world.medication(), resolved = listOf(ResolvedSlot("med-1", world.at("2026-12-23T08:00")), ResolvedSlot("med-1", world.at("2026-12-23T20:00"))))
+        assertEquals(emptyList<String>(), world.titles)
+        assertFalse("2026-12-23T20:00" in world.set)
+        // Undone on the web: it is open again and rings.
+        world.load(world.process(), world.medication())
+        assertTrue("2026-12-23T20:00" in world.set)
+    }
+
+    @Test
+    fun `a weekly dose taken early stays silent also for a process that has not asked yet`() {
+        val weekly = world.medication { it.copy(schedule = world.daily(TimeOfDay(9, 0))) }
+        val beyond = listOf(ResolvedSlot("med-1", world.at("2026-12-24T09:00")))
+        runBlocking { world.process().update(ReminderSnapshot("user-1", ZoneId.of("Europe/Berlin"), listOf(weekly), emptyList(), HLClock.now(), resolvedBeyondToday = beyond)) }
+        assertEquals(listOf("2026-12-23T09:00"), world.set)
+        world.load(world.process(), weekly)
+        assertEquals("the window is unknown to it, not empty", listOf("2026-12-23T09:00"), world.set)
+    }
+
+    @Test
+    fun `a dose taken here counts before the server has said a word`() {
+        world.load(world.process(), world.medication())
+        world.now("2026-12-23T19:00")
+        world.ledger.record(ResolvedDose("med-1", slotAt = world.at("2026-12-23T20:00"), takenAt = HLClock.now(), outcome = MedicationIntakeOutcome.taken, origin = ResolvedDose.ownWriteOrigin))
+        runBlocking { world.process().replan() }
+        assertFalse("2026-12-23T20:00" in world.set)
+    }
+
+    @Test
+    fun `later means later, also after a restart, and by the span of the account`() {
+        val reminders = world.process()
+        world.load(reminders, world.medication())
+        world.now("2026-12-23T08:00")
+        reminders.rearm(Cause.alarm)
+        world.now("2026-12-23T08:05")
+        val alarm = checkNotNull(reminders.rung("med-1@${world.at("2026-12-23T08:00").epochSecond}"))
+        reminders.snooze(alarm)
+        assertEquals(emptyList<String>(), world.titles)
+        assertEquals("2026-12-23T08:35", world.set.first())
+        world.loseAlarms()
+        world.process().rearm(Cause.boot)
+        assertEquals("2026-12-23T08:35", world.set.first())
+        world.now("2026-12-23T08:35")
+        world.process().rearm(Cause.alarm)
+        assertEquals(listOf("Secretin"), world.titles)
+        assertTrue(world.log.read().last().isSnoozed)
+        assertEquals("a later ring is the same dose", alarm.doseKey, checkNotNull(reminders.rung(alarm.doseKey)).doseKey)
+    }
+
+    @Test
+    fun `before the first unlock it only says that something is due, and afterwards what`() {
+        world.load(world.process(), world.medication { it.copy(criticalAlarmEnabled = true) })
+        for (file in checkNotNull(world.open.listFiles())) {
+            val text = file.readText()
+            assertFalse(file.name, "Secretin" in text || "10 mg" in text || "med-1" in text || "user-1" in text)
+        }
+        assertEquals("two fields and no third", setOf("at", "id"), LockedReminder.serializer().descriptor.let { type -> (0 until type.elementsCount).map(type::getElementName).toSet() })
+
+        world.isUnlocked = false
+        world.loseAlarms()
+        world.now("2026-12-23T07:50")
+        world.process().rearm(Cause.lockedBoot)
+        assertEquals("the same moments", twoDays, world.set)
+        world.now("2026-12-23T08:00")
+        world.process().rearm(Cause.alarm)
+        val neutral = world.shown.single()
+        assertEquals("android.reminders.locked.title", neutral.extras.getString(Notification.EXTRA_TITLE))
+        assertNull(neutral.actions)
+        world.process().rearm(Cause.alarm)
+        assertEquals("once", 1, world.log.read().size)
+
+        world.isUnlocked = true
+        world.now("2026-12-23T08:10")
+        world.process().rearm(Cause.boot)
+        assertEquals("the right one in its place", 3, world.shown.single().actions.size)
+        assertEquals("it made its noise already", Notification.GROUP_ALERT_SUMMARY, world.shown.single().groupAlertBehavior)
+        assertEquals(listOf(Outcome.shownLocked), world.outcomes)
+    }
+
+    @Test
+    fun `no name and no dose where the person wants none`() {
+        LockScreenPrivacy.setHideMedicationName(true)
+        world.load(world.process(), world.medication("a"), world.medication("b") { it.copy(criticalAlarmEnabled = true) })
+        world.now("2026-12-23T08:00")
+        world.process().rearm(Cause.alarm)
+        assertEquals(setOf("Medication reminder", "alarm.med.title"), world.titles.toSet())
+        assertFalse(world.shown.any { "Secretin" in it.extras.toString() || "10 mg" in it.extras.toString() })
+        NotificationContentPrivacy.set(true)
+        world.now("2026-12-23T20:00")
+        world.process().rearm(Cause.alarm)
+        assertTrue("notif.privacy.neutral.title" in world.titles)
+    }
+
+    @Test
+    fun `with notifications off nothing appears, and the log says why`() {
+        world.load(world.process(), world.medication())
+        world.switchNotifications(false)
+        world.now("2026-12-23T08:00")
+        world.process().rearm(Cause.alarm)
+        assertEquals(listOf(Outcome.blocked), world.outcomes)
+        assertEquals("the alarms stay for the day they are on again", 4, world.set.size)
+    }
+
+    @Test
+    fun `one kind of notification switched off is noticed, in the log and on the page`() {
+        val normal = world.medication("a", times = intArrayOf(8))
+        val critical = world.medication("b", times = intArrayOf(8)) { it.copy(criticalAlarmEnabled = true) }
+        world.load(world.process(), normal)
+        assertNull(world.process().access().obstacle)
+        world.switchOff(NotificationChannels.criticalDose)
+        assertNull("nobody uses it", world.process().access().obstacle)
+        val reminders = world.process()
+        reminders.access()
+        world.load(reminders, normal, critical)
+        assertEquals(ReminderAccess.Obstacle.dosesOff, reminders.access().obstacle)
+        assertFalse(reminders.access().delivers)
+        fun page() = reminders.fix(ReminderAccess.Obstacle.dosesOff).getStringExtra(Settings.EXTRA_CHANNEL_ID)
+        assertEquals(NotificationChannels.criticalDose.id, page())
+        world.now("2026-12-23T08:00")
+        world.process().rearm(Cause.alarm)
+        assertEquals(mapOf(false to Outcome.shown, true to Outcome.blocked), world.log.read().associate { it.isCritical to it.outcome })
+        world.switchOff(NotificationChannels.dose)
+        assertEquals(NotificationChannels.dose.id, page())
+        world.now("2026-12-24T08:00")
+        world.process().rearm(Cause.alarm)
+        assertEquals(listOf(Outcome.blocked, Outcome.blocked), world.outcomes.takeLast(2))
+    }
+
+    @Test
+    fun `hiding the names takes them out of the shade as well`() {
+        world.load(world.process(), world.medication())
+        world.now("2026-12-23T08:00")
+        world.process().rearm(Cause.alarm)
+        LockScreenPrivacy.setHideMedicationName(true)
+        runBlocking { world.process().wordingChanged() }
+        assertEquals(listOf("Medication reminder"), world.titles)
+        world.swipeAway(world.doseKey("2026-12-23T08:00"))
+        LockScreenPrivacy.setHideMedicationName(false)
+        runBlocking { world.process().wordingChanged() }
+        assertEquals("nothing comes back by it", 0, world.shown.size)
+    }
+
+    @Test
+    fun `the job tries again until it knows that the answer has arrived`() {
+        val send = setOf(WorkManagerReminders.send)
+        assertEquals(ListenableWorker.Result.success(), refreshOutcome(true, send))
+        for (unknown in listOf(false, null)) assertEquals("$unknown", ListenableWorker.Result.retry(), refreshOutcome(unknown, send))
+        assertEquals("the hour comes by itself", ListenableWorker.Result.success(), refreshOutcome(null, setOf(WorkManagerReminders.refresh)))
+    }
+
+    @Test
+    fun `with the account goes everything, and another account finds nothing`() {
+        val reminders = world.process()
+        world.load(reminders, world.medication())
+        world.now("2026-12-23T08:00")
+        reminders.rearm(Cause.alarm)
+        runBlocking { reminders.clear() }
+        assertEquals(emptyList<String>(), world.set)
+        assertEquals(0, world.shown.size)
+        assertEquals(emptyList<String>(), world.files.map { it.name })
+        assertEquals(false, world.refreshes.last())
+        world.process().rearm(Cause.boot)
+        assertEquals("a restart brings nothing back", emptyList<String>(), world.set)
+
+        world.load(reminders, world.medication("mine"), owner = "user-1")
+        world.load(reminders, world.medication("yours", times = intArrayOf(12)), owner = "user-2")
+        assertEquals(listOf("2026-12-23T12:00", "2026-12-24T12:00"), world.set)
+        runBlocking { reminders.sayThatTheSessionEnded() }
+        assertEquals("session.ended.notification.title", world.titles.single())
+    }
+
+    @Test
+    fun `a supply that runs low is said once, and again after it was filled up`() {
+        LowStockRunwayPrefStore.setDays(7)
+        fun load(days: Int) = world.load(world.process(), world.medication { it.copy(runwayDays = days) })
+        load(20)
+        assertEquals(0, world.shown.size)
+        load(6)
+        assertEquals(NotificationChannels.lowSupply.id, world.shown.single().channelId)
+        load(5)
+        assertEquals(1, world.shown.size)
+        load(40)
+        assertEquals("gone with the reason for it", 0, world.shown.size)
+        load(6)
+        assertEquals(1, world.shown.size)
+    }
+
+    @Test
+    fun `the log can be passed on as it is`() {
+        world.load(world.process(), world.medication())
+        world.now("2026-12-23T08:00")
+        world.process().rearm(Cause.alarm)
+        val text = runBlocking { world.process().logText() }
+        assertTrue(text, "2026-12-23T07:00:00Z | 2026-12-23T07:00:00Z | 0 s | exact | alarm | shown" in text)
+        assertTrue(text, "on time true" in text)
+        assertFalse(text, "Secretin" in text || "med-1" in text || "user-1" in text)
+    }
+}

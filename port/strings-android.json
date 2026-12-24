@@ -56,6 +56,76 @@
       "es": "Los objetivos diarios de nutrientes son los valores dietéticos de referencia de la EFSA para adultos (ingesta de referencia poblacional, ingesta adecuada o nivel máximo, según se indique). Los datos de ingesta proceden de Health Connect.",
       "ko": "하루 영양소 목표는 EFSA의 성인 식이 참고값(표시된 대로 인구 기준 섭취량, 충분 섭취량 또는 상한 섭취량)이에요. 섭취 데이터는 Health Connect에서 가져와요.",
       "nl": "Dagelijkse doelen voor voedingsstoffen zijn de EFSA-referentiewaarden voor volwassenen (Population Reference Intake, Adequate Intake of Upper Level, zoals aangegeven). Gegevens over inname komen uit Health Connect."
+    },
+    "Push notifications active": {
+      "en": "Notifications are on",
+      "de": "Mitteilungen sind an",
+      "es": "Las notificaciones están activadas",
+      "ko": "알림이 켜져 있어요",
+      "nl": "Meldingen staan aan"
+    },
+    "Push notifications blocked": {
+      "en": "Notifications are off",
+      "de": "Mitteilungen sind aus",
+      "es": "Las notificaciones están desactivadas",
+      "ko": "알림이 꺼져 있어요",
+      "nl": "Meldingen staan uit"
+    },
+    "iOS is not showing banners right now. Re-enable them below.": {
+      "en": "Android shows nothing from HealthLog right now.",
+      "de": "Android zeigt gerade nichts von HealthLog.",
+      "es": "Android no muestra nada de HealthLog en este momento.",
+      "ko": "지금은 Android가 HealthLog 알림을 표시하지 않아요.",
+      "nl": "Android toont nu niets van HealthLog."
+    },
+    "iOS will ask you the first time.": {
+      "en": "Android will ask you.",
+      "de": "Android fragt dich noch.",
+      "es": "Android te preguntará.",
+      "ko": "Android가 허용 여부를 물어봐요.",
+      "nl": "Android vraagt het je nog."
+    },
+    "HealthLog can remind you of your medications and alert you when a value looks off. You can change this in Settings at any time.": {
+      "en": "HealthLog can remind you of your medications. You can change this in Settings at any time.",
+      "de": "HealthLog kann dich an deine Medikamente erinnern. Du kannst das jederzeit in den Einstellungen ändern.",
+      "es": "HealthLog puede recordarte tus medicamentos. Puedes cambiarlo en Ajustes en cualquier momento.",
+      "ko": "HealthLog가 약 복용을 알려 드릴 수 있어요. 설정에서 언제든지 바꿀 수 있어요.",
+      "nl": "HealthLog kan je aan je medicijnen herinneren. Je kunt dit altijd wijzigen in Instellingen."
+    },
+    "onboarding.permission.notifications.declined": {
+      "en": "Notifications are off. Without them there are no medication reminders.",
+      "de": "Mitteilungen sind aus. Ohne sie gibt es keine Medikamenten-Erinnerungen.",
+      "es": "Las notificaciones están desactivadas. Sin ellas no hay recordatorios de medicación.",
+      "ko": "알림이 꺼져 있어요. 알림이 없으면 복용 알림도 받을 수 없어요.",
+      "nl": "Meldingen staan uit. Zonder meldingen zijn er geen medicatieherinneringen."
+    },
+    "notifications.test.footer": {
+      "en": "Shows on this phone how a reminder arrives. Nothing is sent.",
+      "de": "Zeigt auf diesem Telefon, wie eine Erinnerung ankommt. Es wird nichts gesendet.",
+      "es": "Muestra en este teléfono cómo llega un recordatorio. No se envía nada.",
+      "ko": "이 휴대폰에서 알림이 어떻게 오는지 보여 줘요. 아무것도 전송되지 않아요.",
+      "nl": "Laat op deze telefoon zien hoe een herinnering aankomt. Er wordt niets verstuurd."
+    },
+    "notif.lockscreen.hideName.footer": {
+      "en": "Reminders then show a generic label instead of the medication name.",
+      "de": "Erinnerungen zeigen dann eine allgemeine Bezeichnung statt des Medikamentennamens.",
+      "es": "Los recordatorios muestran entonces una etiqueta genérica en lugar del nombre del medicamento.",
+      "ko": "그러면 알림에 약 이름 대신 일반적인 문구가 표시돼요.",
+      "nl": "Herinneringen tonen dan een algemene aanduiding in plaats van de naam van het medicijn."
+    },
+    "notif.privacy.hideContent.description": {
+      "en": "Notifications show a neutral text only. No medication names or readings end up in the phone's notification history.",
+      "de": "Mitteilungen zeigen nur einen neutralen Text. Weder Medikamente noch Werte landen im Benachrichtigungsverlauf des Telefons.",
+      "es": "Las notificaciones solo muestran un texto neutro. Ni medicamentos ni valores quedan en el historial de notificaciones del teléfono.",
+      "ko": "알림에는 중립적인 문구만 표시돼요. 약 이름이나 측정값이 휴대폰의 알림 기록에 남지 않아요.",
+      "nl": "Meldingen tonen alleen een neutrale tekst. Medicijnnamen of waarden komen niet in de meldingsgeschiedenis van de telefoon."
+    },
+    "med.snooze.settings.footer": {
+      "en": "Applies to every medication, on the notification, the alarm and in the app.",
+      "de": "Gilt für jedes Medikament, in der Mitteilung, beim Alarm und in der App.",
+      "es": "Se aplica a todos los medicamentos, en la notificación, la alarma y la app.",
+      "ko": "모든 약에 적용돼요. 알림, 알람, 앱에서 모두 같아요.",
+      "nl": "Geldt voor elk medicijn, in de melding, bij het alarm en in de app."
     }
   },
   "added": {
@@ -65,6 +135,167 @@
       "es": "Aún no está en la app de Android",
       "ko": "Android 앱에는 아직 없습니다",
       "nl": "Nog niet in de Android-app"
+    },
+    "android.reminders.channel.critical": {
+      "en": "Critical medication alarm",
+      "de": "Kritischer Medikamentenalarm",
+      "es": "Alarma crítica de medicación",
+      "ko": "중요 복용 알람",
+      "nl": "Kritiek medicatiealarm"
+    },
+    "android.reminders.channel.notices": {
+      "en": "Notices",
+      "de": "Hinweise",
+      "es": "Avisos",
+      "ko": "안내",
+      "nl": "Mededelingen"
+    },
+    "android.reminders.locked.title": {
+      "en": "Time for your medication",
+      "de": "Zeit für deine Einnahme",
+      "es": "Hora de tu medicación",
+      "ko": "약 먹을 시간이에요",
+      "nl": "Tijd voor je medicatie"
+    },
+    "android.reminders.obstacle.notifications": {
+      "en": "Notifications are off. No reminder will appear.",
+      "de": "Mitteilungen sind aus. Es erscheint keine Erinnerung.",
+      "es": "Las notificaciones están desactivadas. No aparecerá ningún recordatorio.",
+      "ko": "알림이 꺼져 있어요. 복용 알림이 표시되지 않아요.",
+      "nl": "Meldingen staan uit. Er verschijnt geen herinnering."
+    },
+    "android.reminders.obstacle.doses": {
+      "en": "Medication reminders are switched off in the system settings.",
+      "de": "Die Medikamenten-Erinnerung ist in den Systemeinstellungen ausgeschaltet.",
+      "es": "Los recordatorios de medicación están desactivados en los ajustes del sistema.",
+      "ko": "시스템 설정에서 복용 알림이 꺼져 있어요.",
+      "nl": "Medicatieherinneringen staan uit in de systeeminstellingen."
+    },
+    "android.reminders.obstacle.battery": {
+      "en": "The battery use of HealthLog is restricted. Reminders may not come.",
+      "de": "Der Akkuverbrauch von HealthLog ist eingeschränkt. Erinnerungen können ausbleiben.",
+      "es": "El uso de batería de HealthLog está restringido. Es posible que los recordatorios no lleguen.",
+      "ko": "HealthLog의 배터리 사용이 제한되어 있어요. 알림이 오지 않을 수 있어요.",
+      "nl": "Het batterijgebruik van HealthLog is beperkt. Herinneringen kunnen uitblijven."
+    },
+    "android.reminders.obstacle.onTime": {
+      "en": "Reminders may come late or not at all.",
+      "de": "Erinnerungen können zu spät kommen oder ausfallen.",
+      "es": "Los recordatorios pueden llegar tarde o no llegar.",
+      "ko": "알림이 늦거나 오지 않을 수 있어요.",
+      "nl": "Herinneringen kunnen te laat komen of uitblijven."
+    },
+    "android.reminders.onTime.title": {
+      "en": "Reminders on time",
+      "de": "Pünktlich erinnern",
+      "es": "Recordatorios puntuales",
+      "ko": "제시간에 알림",
+      "nl": "Op tijd herinneren"
+    },
+    "android.reminders.onTime.text": {
+      "en": "To save battery, Android holds apps back. Allow HealthLog to remind you at the exact minute, also while the phone sleeps.",
+      "de": "Um Akku zu sparen, bremst Android Apps aus. Erlaube HealthLog, auf die Minute zu erinnern, auch wenn das Telefon schläft.",
+      "es": "Para ahorrar batería, Android frena las apps. Permite que HealthLog te avise en el minuto exacto, también con el teléfono en reposo.",
+      "ko": "배터리를 아끼기 위해 Android는 앱을 제한해요. 휴대폰이 잠자기 상태일 때도 HealthLog가 정확한 시각에 알릴 수 있도록 허용해 주세요.",
+      "nl": "Om batterij te sparen houdt Android apps tegen. Sta HealthLog toe je op de minuut te herinneren, ook als de telefoon slaapt."
+    },
+    "android.reminders.channels.web": {
+      "en": "Telegram, ntfy, webhook, e-mail",
+      "de": "Telegram, ntfy, Webhook, E-Mail",
+      "es": "Telegram, ntfy, webhook, correo",
+      "ko": "Telegram, ntfy, 웹훅, 이메일",
+      "nl": "Telegram, ntfy, webhook, e-mail"
+    },
+    "android.reminders.log.title": {
+      "en": "Reminder log",
+      "de": "Erinnerungsprotokoll",
+      "es": "Registro de recordatorios",
+      "ko": "알림 기록",
+      "nl": "Herinneringenlogboek"
+    },
+    "android.reminders.log.footer": {
+      "en": "Not proven on every phone yet. The log stays on this device and names no medication.",
+      "de": "Noch nicht auf allen Geräten geprüft. Das Protokoll bleibt auf diesem Gerät und nennt keine Medikamente.",
+      "es": "Aún no comprobado en todos los teléfonos. El registro se queda en este dispositivo y no nombra medicamentos.",
+      "ko": "아직 모든 기기에서 확인되지 않았어요. 기록은 이 기기에만 남고 약 이름은 포함되지 않아요.",
+      "nl": "Nog niet op elke telefoon getest. Het logboek blijft op dit apparaat en noemt geen medicijnen."
+    },
+    "android.reminders.log.next": {
+      "en": "Next reminder",
+      "de": "Nächste Erinnerung",
+      "es": "Próximo recordatorio",
+      "ko": "다음 알림",
+      "nl": "Volgende herinnering"
+    },
+    "android.reminders.log.share": {
+      "en": "Share log",
+      "de": "Protokoll teilen",
+      "es": "Compartir registro",
+      "ko": "기록 공유",
+      "nl": "Logboek delen"
+    },
+    "android.reminders.log.empty": {
+      "en": "No reminder yet",
+      "de": "Noch keine Erinnerung",
+      "es": "Aún no hay recordatorios",
+      "ko": "아직 알림이 없어요",
+      "nl": "Nog geen herinnering"
+    },
+    "android.reminders.log.seconds": {
+      "en": "+%1$@ s",
+      "de": "+%1$@ Sek.",
+      "es": "+%1$@ s",
+      "ko": "+%1$@초",
+      "nl": "+%1$@ s"
+    },
+    "android.reminders.log.minutes": {
+      "en": "+%1$@ min",
+      "de": "+%1$@ Min.",
+      "es": "+%1$@ min",
+      "ko": "+%1$@분",
+      "nl": "+%1$@ min"
+    },
+    "android.reminders.log.shown": {
+      "en": "Reminded",
+      "de": "Erinnert",
+      "es": "Recordado",
+      "ko": "알림 표시됨",
+      "nl": "Herinnerd"
+    },
+    "android.reminders.log.shownInexact": {
+      "en": "Reminded, without the right to be on time",
+      "de": "Erinnert, ohne Freigabe für pünktliche Alarme",
+      "es": "Recordado, sin permiso para ser puntual",
+      "ko": "알림 표시됨, 정시 알림 권한 없음",
+      "nl": "Herinnerd, zonder toestemming om op tijd te zijn"
+    },
+    "android.reminders.log.shownLocked": {
+      "en": "Reminded before the first unlock",
+      "de": "Erinnert vor dem ersten Entsperren",
+      "es": "Recordado antes del primer desbloqueo",
+      "ko": "첫 잠금 해제 전 알림 표시됨",
+      "nl": "Herinnerd voor de eerste ontgrendeling"
+    },
+    "android.reminders.log.settled": {
+      "en": "Already recorded, no reminder",
+      "de": "Schon erfasst, keine Erinnerung",
+      "es": "Ya registrada, sin recordatorio",
+      "ko": "이미 기록됨, 알림 없음",
+      "nl": "Al vastgelegd, geen herinnering"
+    },
+    "android.reminders.log.missed": {
+      "en": "Missed, the phone could not remind in time",
+      "de": "Ausgefallen, das Telefon konnte nicht rechtzeitig erinnern",
+      "es": "Perdido, el teléfono no pudo avisar a tiempo",
+      "ko": "누락됨, 휴대폰이 제때 알리지 못했어요",
+      "nl": "Gemist, de telefoon kon niet op tijd herinneren"
+    },
+    "android.reminders.log.blocked": {
+      "en": "Notifications were off",
+      "de": "Mitteilungen waren aus",
+      "es": "Las notificaciones estaban desactivadas",
+      "ko": "알림이 꺼져 있었어요",
+      "nl": "Meldingen stonden uit"
     }
   },
   "kept": {

@@ -859,6 +859,18 @@ fun FactRow(label: String, value: String) {
 }
 ```
 
+## Reminders
+
+iOS plans with Spezi and AlarmKit, and none of it has a counterpart. Here one function does it all: `DoseReminders.rearm(cause)` rings what is due, withdraws what is settled and sets every alarm of the next two days anew. Whatever could cost an alarm calls it, and nothing else touches `AlarmManager`.
+
+- A store tells the reminders nothing by itself. `LocalReminderFeed` listens to the medications and today's doses and hands them over.
+- A notification stands until its dose is answered. `DoseReminderStore.rung` remembers it for as long, and puts it back when a restart or an update emptied the shade.
+- An answer counts on this phone in the moment it is stored. Nothing the phone has to know waits for the server: Android ends a receiver after ten seconds.
+- Which doses ring stands in `DoseAlarmPlan` in `:core`, without a phone, and is held against values from Swift.
+- A new kind of notification gets an entry in `NotificationChannels`. Its sound and urgency are final once it has shipped.
+- `ReminderLog` and `LockedReminderStore` lie open before the first unlock. No name, no dose and no id of an account goes in there.
+- `tools/emulator/reminders.py` has one case for everything a phone does to an alarm. A new cause gets a new case.
+
 ## Charts
 
 Swift Charts has no counterpart. The scale, the reference lines and the rules around them (`MetricChartScale`, `MetricChartMath`) are plain Kotlin and are checked against Swift values. The marks are drawn on one `Canvas`: `LineMark` with `.monotone` is a monotone cubic path, `.linear` a polyline. Axis labels are texts, so they appear in the tree.

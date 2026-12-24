@@ -59,6 +59,7 @@ import dev.healthlog.android.screens.medications.MedicationIntakeForm
 import dev.healthlog.android.screens.medications.MedicationsDestinations
 import dev.healthlog.android.screens.medications.MedicationsScreen
 import dev.healthlog.android.screens.medications.QuickMarkQueuedBanner
+import dev.healthlog.android.screens.notifications.ReminderAccessNotice
 import dev.healthlog.android.screens.settings.HlMoreDestinations
 import dev.healthlog.android.screens.settings.MoreScreen
 import dev.healthlog.android.screens.settings.WebArea
@@ -172,6 +173,8 @@ fun AuthenticatedShell(container: AppContainer) {
         onPauseOrDispose { container.alreadyTakenNotice.isVisible = false }
     }
     CapturePicker(shell, container)
+    // Not over the picker or a form: whoever is entering something is not asked in the middle of it.
+    if (!shell.showCapturePicker && !shell.showIntakeForm) ReminderPermissionFlow(container)
 }
 
 @Composable
@@ -230,7 +233,7 @@ private fun TabContent(tab: TabIdentifier, container: AppContainer) {
         TabIdentifier.home, TabIdentifier.measure ->
             NavigationStack(router.homePath, root = { WebAreaScreen(localizedString("Home"), "house", WebArea.home, server) }, destination = none)
         TabIdentifier.meds ->
-            NavigationStack(router.medsPath, root = { MedicationsScreen(container) }, destination = { MedicationsDestinations(it, container) })
+            NavigationStack(router.medsPath, root = { MedicationsScreen(container, notice = { ReminderAccessNotice(container) }) }, destination = { MedicationsDestinations(it, container) })
         TabIdentifier.insights ->
             NavigationStack(
                 router.insightsPath,

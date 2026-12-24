@@ -1,5 +1,6 @@
 package dev.healthlog.android.app
 
+import android.content.Intent
 import android.content.res.Configuration
 import android.graphics.Color
 import android.os.Build
@@ -15,8 +16,11 @@ import dev.healthlog.android.designsystem.ColorScheme
 import dev.healthlog.android.designsystem.HLEnvironment
 import dev.healthlog.android.designsystem.OrientationPolicy
 import dev.healthlog.android.designsystem.hourSwitch
+import dev.healthlog.android.services.DoseNotification
 import dev.healthlog.android.stores.AppearanceMode
+import dev.healthlog.android.stores.openMedicationsList
 import dev.healthlog.android.util.DeviceLocale
+import dev.healthlog.android.util.Task
 
 /** The one window. Everything in it is drawn by [RootView]. */
 class MainActivity : ComponentActivity() {
@@ -26,6 +30,8 @@ class MainActivity : ComponentActivity() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) setRecentsScreenshotEnabled(false)
         DeviceLocale.uses24HourClock = hourSwitch()
         val container = (application as HealthLogApplication).container
+        openReminder(intent)
+        Task { container.localReminders?.reminders?.appOpened() }
         setContent {
             // `.preferredColorScheme(settings.appearance.colorScheme)`
             val preferred = container.settingsStore.appearance.colorScheme
@@ -38,6 +44,18 @@ class MainActivity : ComponentActivity() {
             }
             HLEnvironment(preferred) { RootView(container) }
         }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        openReminder(intent)
+    }
+
+    /** A tap on a reminder leads to its dose, where the card has the same buttons. */
+    private fun openReminder(intent: Intent?) {
+        val landing = DoseNotification.landing(intent) ?: return
+        val container = (application as HealthLogApplication).container
+        container.appRouter.openMedicationsList(landing.medicationID, landing.slot, container.medicationVisibilityStore::isHidden)
     }
 
     override fun onConfigurationChanged(newConfig: Configuration) {

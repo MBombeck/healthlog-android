@@ -70,6 +70,11 @@ data class SeenIntake(
 
         fun shown(intake: MedicationDoseHistoryRow.Intake): SeenIntake =
             SeenIntake(intake.scheduledFor, intake.takenAt, intake.skipped, intake.autoRecorded, readAt = Instant.EPOCH)
+
+        /** A dose of today's list. */
+        fun shown(intake: MedicationIntake): SeenIntake = SeenIntake(
+            intake.scheduledAt, intake.takenAt, skipped = intake.status == IntakeStatus.skipped, syncVersion = intake.syncVersion, readAt = Instant.EPOCH,
+        )
     }
 }
 

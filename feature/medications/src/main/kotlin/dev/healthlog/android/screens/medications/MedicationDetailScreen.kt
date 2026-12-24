@@ -122,7 +122,7 @@ fun MedicationDetailScreen(
     // A dose that waited was refused: the page still shows it as done.
     OnChange(state.medicationsStore.refusedFromQueue) { _, _ -> Task { state.reloadHistory() } }
     // omitted: loadGLP1Journals, GLP1DetailStack, InjectionSitePicker, MDRGatedDrugLevelSection: the journals, the body map and the drug level of a GLP-1 medication have their own package
-    // omitted: reconcileLowSupplyAlert: the alert on this device comes with the reminders
+    // inlined: reconcileLowSupplyAlert: the reminders do it with every change of the list
 
     HLNavigationPage(onBack, title = store.medication.name, actions = state.lifecycleMenu()) {
         val bannerError = state.lifecycleError ?: state.refusal ?: store.error

@@ -1,7 +1,7 @@
 request	flow	until	reason
 GET /api/medications/{id}/efficacy	the page of a medication	the package of the effect of a medication	the section "Effect" is not here yet; the request fills nothing else
-GET /api/medications/{id}/phase-config	the page of a medication	the reminder package	the phases of a reminder are only adjusted there, and this app sets no reminder
-GET /api/medications/resolved-slots	after a dose of another day	the reminder package	iOS silences the reminders of the other day with it; the page of the medication is loaded again either way
+GET /api/medications/{id}/phase-config	the page of a medication	the sheet that adjusts the phases	nothing else reads them; which doses ring stands in the medication itself
+GET /api/medications/resolved-slots	after a dose of another day	never	silences the reminders of the other day; here LocalReminderFeed asks for it when the list is loaded again, and in this flow nobody listens
 POST /api/medications/intake, taken and skipped	a dose with a row, from a card or the queue	iOS sends them by the slot	the server writes over whatever the row holds by then, also a dose taken elsewhere; this app sends POST /api/medications/intake/bulk with the slot, where it answers alreadyTaken
 POST /api/medications/intake, pending	the undo of a dose with a row	port/ios-ref moves to 1.7.3	the server answers 422; the undo deletes the row, as iOS 1.7.3 does
 PUT /api/medications/{id}/intake/{eventId}, taken and skipped	an open or skipped dose of the history	iOS sends them by the slot	the row may hold a dose by then; it goes by the slot at its planned time. A dose the page shows as taken is still called skipped by its row, and never later

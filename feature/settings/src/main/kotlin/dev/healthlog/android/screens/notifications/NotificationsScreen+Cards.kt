@@ -1,0 +1,183 @@
+package dev.healthlog.android.screens.notifications
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
+import dev.healthlog.android.designsystem.Font
+import dev.healthlog.android.designsystem.HLCard
+import dev.healthlog.android.designsystem.HLCardLayout
+import dev.healthlog.android.designsystem.HLFormPicker
+import dev.healthlog.android.designsystem.HLLayout
+import dev.healthlog.android.designsystem.HLRow
+import dev.healthlog.android.designsystem.HLRowTitle
+import dev.healthlog.android.designsystem.HLSettingsActionRow
+import dev.healthlog.android.designsystem.HLSettingsToggleRow
+import dev.healthlog.android.designsystem.HLSpace
+import dev.healthlog.android.designsystem.HLText
+import dev.healthlog.android.designsystem.Image
+import dev.healthlog.android.designsystem.Stepper
+import dev.healthlog.android.designsystem.Text
+import dev.healthlog.android.designsystem.localizedString
+import dev.healthlog.android.models.ReminderAccess
+import dev.healthlog.android.models.medicationLowStockRunwayMax
+import dev.healthlog.android.models.medicationLowStockRunwayMin
+import dev.healthlog.android.repositories.MedicationSnooze
+import dev.healthlog.android.services.LockScreenPrivacy
+import dev.healthlog.android.services.NotificationContentPrivacy
+import dev.healthlog.android.util.Task
+import dev.healthlog.android.util.localized
+
+/** Whether notifications come, and what else keeps a reminder from being on time. */
+@Composable
+internal fun NotificationsScreenState.SystemPermissionCard() {
+    val reminders = reminders ?: return
+    val context = LocalContext.current
+    val access = rememberReminderAccess(reminders)
+    // The answer of the question comes without leaving the app, so the card asks once more.
+    var isRefused by remember { mutableStateOf(false) }
+    val fix = rememberReminderFix(reminders, onAnswer = { isRefused = !it })
+    val status = when {
+        access.showsNotifications -> NotificationsSystemStatus.authorized
+        reminders.asksForNotifications && !isRefused -> NotificationsSystemStatus.notDetermined
+        else -> NotificationsSystemStatus.denied
+    }
+    HLCard(localizedString("Device permission")) {
+        HLRow(
+            title = status.title,
+            detail = status.subtitle,
+            leading = { Image(status.symbol, foregroundStyle = if (status == NotificationsSystemStatus.authorized) HLText.primary else HLText.secondary) },
+        )
+        when (status) {
+            NotificationsSystemStatus.notDetermined -> HLSettingsActionRow(
+                localizedString("Enable notifications"), HLSettingsActionRow.Presents.confirm,
+                Modifier.testTag("notifications.systemPermission.request"), icon = "bell.fill",
+            ) { fix(ReminderAccess.Obstacle.notificationsOff) }
+            NotificationsSystemStatus.denied -> HLSettingsActionRow(
+                localizedString("Enable in Settings"), HLSettingsActionRow.Presents.external,
+                Modifier.testTag("notifications.systemPermission.openSettings"), icon = "gear",
+            ) { context.startActivity(reminders.notificationSettings()) }
+            NotificationsSystemStatus.authorized -> {
+                val obstacle = access.obstacle
+                if (obstacle != null) {
+                    HLSettingsActionRow(
+                        obstacle.wayOut, HLSettingsActionRow.Presents.external, Modifier.testTag("notifications.reminders.fix"),
+                        icon = "clock", subtitle = obstacle.text,
+                    ) { fix(obstacle) }
+                }
+            }
+        }
+    }
+}
+
+/** One span for every "remind me later". Only where the server keeps it. */
+@Composable
+internal fun NotificationsScreenState.SnoozeCard() {
+    val minutes = store.snoozeMinutes ?: return
+    HLCard(localizedString("med.snooze.settings.title"), footer = localizedString("med.snooze.settings.footer")) {
+        HLFormPicker(
+            localizedString("med.snooze.settings.label"), minutes,
+            onSelect = { Task { store.setSnoozeMinutes(it) } },
+            options = snoozeChoices(including = minutes),
+            modifier = Modifier.testTag("NotificationsScreen.snoozeMinutes"),
+        ) { snoozeMinutesLabel(it) }
+    }
+}
+
+/** The spans to choose from, and the account's own when the web set another. */
+internal fun snoozeChoices(including: Int): List<Int> = (MedicationSnooze.choices + including).distinct().sorted()
+
+internal fun snoozeMinutesLabel(minutes: Int): String = localized("med.snooze.settings.minutes", minutes)
+
+/** From how many days of supply on the app warns. */
+@Composable
+internal fun NotificationsScreenState.LowStockCard() {
+    val days = store.lowStockRunwayDays
+    fun save(value: Int?) = Task {
+        lowStockInFlight = true
+        try {
+            store.setLowStockRunwayDays(value)
+        } finally {
+            lowStockInFlight = false
+        }
+    }
+    HLCard(localizedString("med.lowstock.title")) {
+        HLSettingsToggleRow(
+            localizedString("med.lowstock.toggle.label"), description = null, isOn = days != null,
+            onChange = { save(if (it) lowStockDaysSelection else null) },
+            isBusy = lowStockInFlight, isEnabled = !lowStockInFlight, accessibilityID = "NotificationsScreen.lowStockToggle",
+        )
+        if (days != null) {
+            Stepper(
+                days, medicationLowStockRunwayMin..medicationLowStockRunwayMax,
+                onChange = {
+                    lowStockDaysSelection = it
+                    if (!lowStockInFlight) save(it)
+                },
+                Modifier.heightIn(min = HLLayout.rowMinHeight).testTag("NotificationsScreen.lowStockThreshold"),
+            ) {
+                Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(HLSpace.sm), Alignment.CenterVertically) {
+                    HLRowTitle(localizedString("med.lowstock.threshold.label"), Modifier.weight(1f))
+                    Text(localizedString("med.lowstock.threshold.value", days), font = Font.hlSubhead.monospacedDigit(), foregroundStyle = HLText.secondary)
+                }
+            }
+        }
+    }
+}
+
+/** What somebody can read on the phone without unlocking it. A choice for this phone. */
+@Composable
+internal fun NotificationsScreenState.LockScreenPrivacyCard() = HLCard(
+    localizedString("notif.lockscreen.privacy.title"), footer = localizedString("notif.lockscreen.hideName.footer"),
+) {
+    HLSettingsToggleRow(
+        localizedString("notif.lockscreen.hideName.label"), description = null, isOn = hideMedicationNameOnLockScreen,
+        onChange = {
+            hideMedicationNameOnLockScreen = it
+            LockScreenPrivacy.setHideMedicationName(it)
+            applyLockScreenPrivacyChange()
+        },
+        accessibilityID = "NotificationsScreen.hideMedicationNameToggle",
+    )
+    HLSettingsToggleRow(
+        localizedString("notif.privacy.hideContent.label"), description = localizedString("notif.privacy.hideContent.description"), isOn = hideNotificationContent,
+        onChange = {
+            hideNotificationContent = it
+            NotificationContentPrivacy.set(it)
+            applyLockScreenPrivacyChange()
+        },
+        accessibilityID = "NotificationsScreen.hideNotificationContentToggle",
+    )
+}
+
+/** A name is read when a notification appears. What stands in the shade already is said anew. */
+private fun NotificationsScreenState.applyLockScreenPrivacyChange() {
+    Task { reminders?.wordingChanged() }
+}
+
+/** Whether what the server sends may carry figures. Only where it knows the setting. */
+@Composable
+internal fun NotificationsScreenState.NotificationContentCard() {
+    val detailed = store.notificationContentDetailed ?: return
+    HLCard(localizedString("notifications.content.title"), layout = HLCardLayout.rows) {
+        HLSettingsToggleRow(
+            localizedString("notifications.content.toggle"), description = localizedString("notifications.content.footer"), isOn = detailed,
+            onChange = { Task { store.setNotificationContentDetailed(it) } }, accessibilityID = "NotificationsScreen.contentDetailToggle",
+        )
+    }
+}
+
+// omitted: moodReminderCard, moodReminderTimeBinding, moodReminderInFlight, moodReminderHourSelection: the evening reminder comes with the mood area; the web has the switch
+// omitted: measurementReminderCard, measurementReminderInFlight: silences the push of the iPhone; the list of the check-ups is in the browser
+// omitted: outOfRangeNudgeCard, outOfRangeNudgeEnabled: the hint on a value out of its range comes with the entry of values
+// inlined: requestSystemAuthorization: rememberReminderFix asks the system
+// inlined: hlText: HLRow draws the two lines

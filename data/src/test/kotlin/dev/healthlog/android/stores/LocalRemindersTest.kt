@@ -1,0 +1,288 @@
+package dev.healthlog.android.stores
+
+import android.content.Intent
+import dev.healthlog.android.Answer
+import dev.healthlog.android.TestServer
+import dev.healthlog.android.cache.ReminderLog
+import dev.healthlog.android.cache.SWRCache
+import dev.healthlog.android.context
+import dev.healthlog.android.environment
+import dev.healthlog.android.models.DoseAlarm
+import dev.healthlog.android.models.IntakeStatus
+import dev.healthlog.android.models.ReminderAccess
+import dev.healthlog.android.repositories.MedicationAlreadyTaken
+import dev.healthlog.android.repositories.OutboxKind
+import dev.healthlog.android.repositories.OutboxQueue
+import dev.healthlog.android.repositories.OutboxStore
+import dev.healthlog.android.repositories.OwnDoseWrite
+import dev.healthlog.android.repositories.PlainOutboxPayloads
+import dev.healthlog.android.repositories.ResolvedSlotsRoute
+import dev.healthlog.android.repositories.noteOwnWrite
+import dev.healthlog.android.services.InMemoryKeychain
+import dev.healthlog.android.services.KeychainKey
+import dev.healthlog.android.util.HLClock
+import dev.healthlog.android.util.InMemoryUserDefaults
+import dev.healthlog.android.util.ProfileTimeZoneBox
+import dev.healthlog.android.util.iso8601
+import java.time.Instant
+import java.time.ZoneId
+import java.util.concurrent.CopyOnWriteArrayList
+import java.util.concurrent.Executors
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.asCoroutineDispatcher
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.test.resetMain
+import kotlinx.coroutines.test.setMain
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeout
+import mockwebserver3.RecordedRequest
+import okio.ByteString.Companion.encodeUtf8
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Before
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+
+/** What reaches the alarms from the stores, and that nothing of an account is left with them. */
+@OptIn(ExperimentalCoroutinesApi::class)
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [36])
+class LocalRemindersTest {
+    @get:Rule
+    val server = TestServer()
+
+    private val main = Executors.newSingleThreadExecutor().asCoroutineDispatcher()
+    private val defaults = InMemoryUserDefaults()
+    private val phone = Phone()
+
+    @Volatile
+    private var status = "pending"
+    private val eight: Instant = HLClock.now().atZone(ZoneId.of("UTC")).toLocalDate().atTime(8, 0).toInstant(java.time.ZoneOffset.UTC)
+
+    private val lastNight: Instant = eight.minusSeconds(10 * 60 * 60)
+
+    private class Phone : LocalReminders {
+        /** In the order it was told. */
+        val told = CopyOnWriteArrayList<String>()
+
+        @Volatile
+        var last: ReminderSnapshot? = null
+
+        override suspend fun update(snapshot: ReminderSnapshot) {
+            told += "update"
+            last = snapshot
+        }
+
+        /** Holds the next [replan] until it is completed. */
+        @Volatile
+        var gate: CompletableDeferred<Unit>? = null
+
+        @Volatile
+        var open = emptyList<DoseAlarm>()
+
+        override suspend fun replan() {
+            told += "replan"
+            gate?.await()
+        }
+
+        override suspend fun openDoses() = open
+        override suspend fun wordingChanged() = Unit
+
+        override suspend fun clear() {
+            told += "clear"
+            last = null
+        }
+
+        override suspend fun sayThatTheSessionEnded() {
+            told += "ended"
+        }
+
+        var showsNotices = true
+        override fun sayAlreadyTaken(already: MedicationAlreadyTaken): Boolean {
+            told += "already"
+            return showsNotices
+        }
+
+        override suspend fun appOpened() = Unit
+        override fun access() = ReminderAccess(showsNotifications = true, showsDoses = true, ringsOnTime = true, isBatteryRestricted = false)
+        override val asksForNotifications = false
+        override fun fix(obstacle: ReminderAccess.Obstacle) = Intent()
+        override fun notificationSettings() = Intent()
+        override suspend fun accessChanged() = Unit
+        override suspend fun next(): Instant? = null
+        override suspend fun logEntries() = emptyList<ReminderLog.Entry>()
+        override suspend fun logText() = ""
+        override fun showTest() = Unit
+    }
+
+    @Before
+    fun start() {
+        Dispatchers.setMain(main)
+        ProfileTimeZoneBox.shared = ProfileTimeZoneBox(InMemoryUserDefaults(mapOf("hl.profile.timeZoneIdentifier" to "UTC")))
+        server.answer = ::answer
+    }
+
+    @After
+    fun stop() {
+        Dispatchers.resetMain()
+        main.close()
+    }
+
+    private fun answer(request: RecordedRequest): Answer = when (request.url.encodedPath) {
+        "/api/medications" -> Answer.data("""[{"id":"med-1","name":"Lisinopril","dose":"10 mg","active":true,"schedules":[{"windowStart":"08:00","windowEnd":"09:00","timesOfDay":["08:00"],"rrule":"FREQ=DAILY"}]}]""")
+        "/api/medications/intake" -> if (request.method == "POST") {
+            Answer.data("""{"id":"intake-1","medicationId":"med-1","scheduledFor":"${iso8601(eight)}","takenAt":"${iso8601(eight)}","status":"taken"}""")
+        } else {
+            Answer.data("""[{"id":"intake-1","medicationId":"med-1","scheduledAt":"${iso8601(eight)}","status":"$status"}]""")
+        }
+        "/api/medications/resolved-slots" -> Answer.data("""{"medications":[{"medicationId":"med-1","slots":[{"slotInstant":"${iso8601(lastNight)}","state":"taken"}]}]}""")
+        "/api/medications/intake/bulk" -> Answer.data("""{"entries":[{"index":0,"status":"inserted","id":"row-1"}]}""")
+        else -> Answer.data("{}")
+    }
+
+    private fun container() = InMemoryKeychain(
+        mapOf(KeychainKey.serverURL to server.baseURL.toString(), KeychainKey.authToken to "bearer-a", KeychainKey.refreshToken to "refresh-a", KeychainKey.userID to "user-a"),
+    ).let { keychain ->
+        AppContainer(
+            environment = environment(server), keychain = keychain, defaults = defaults, networkPathMonitor = { it(true) },
+            openOutboxStore = { OutboxStore.makeInMemory(context, PlainOutboxPayloads()) }, openCache = { SWRCache.makeInMemory(context) }, webAuthenticationDriver = null,
+        ).also {
+            it.connectLocalReminders(phone)
+            it.activateStoredSession()
+        }
+    }
+
+    private fun onMain(body: suspend CoroutineScope.() -> Unit) = runBlocking { withContext(Dispatchers.Main, body) }
+
+    @Test
+    fun `the plan and what is settled, also when it was recorded elsewhere`() = onMain {
+        val container = container()
+        container.refreshForReminders()
+        assertEquals(listOf("med-1"), phone.last?.medications?.map { it.id })
+        assertEquals("user-a", phone.last?.ownerID)
+        assertEquals(emptyList<Any>(), phone.last?.resolved)
+        // The pill box was faster.
+        status = "taken"
+        container.refreshForReminders()
+        assertEquals(listOf(eight), phone.last?.resolved?.map { it.scheduledAt })
+    }
+
+    @Test
+    fun `a dose marked in the app reaches them at once`() = onMain {
+        val container = container()
+        container.refreshForReminders()
+        container.medicationsStore.markIntakeQuick(container.medicationsStore.derivedTodayIntakes.single().id, IntakeStatus.taken)
+        container.localReminders?.settle()
+        assertEquals(1, phone.last?.resolved?.size)
+    }
+
+    @Test
+    fun `a dose answered below an open page shows there at once, without the server`() = onMain {
+        val container = container()
+        container.refreshForReminders()
+        container.medicationsRepo.noteOwnWrite("med-1", eight, takenAt = eight, skipped = false, writeKey = "answer-1", awaitsUpload = true)
+        assertEquals(IntakeStatus.pending, container.medicationsStore.todayIntakes.single().status)
+        container.showOwnDoses().join()
+        assertEquals(IntakeStatus.taken, container.medicationsStore.todayIntakes.single().status)
+    }
+
+    @Test
+    fun `a waiting dose somebody else had recorded is said by a notification, or by the shell where there is none`() = onMain {
+        val container = container()
+        container.start()
+        while (container.outboxReplay.alreadyTakenNotifier == null) delay(5)
+        val already = MedicationAlreadyTaken(takenAt = eight, source = "WEB")
+        container.outboxReplay.alreadyTakenNotifier?.invoke(already)
+        assertEquals(1, phone.told.count { it == "already" })
+        assertEquals("said once", null, container.alreadyTakenNotice.current)
+        phone.showsNotices = false
+        container.outboxReplay.alreadyTakenNotifier?.invoke(already)
+        assertEquals(already, container.alreadyTakenNotice.current)
+    }
+
+    private val windows: List<RecordedRequest>
+        get() = server.requests.filter { it.url.encodedPath == "/api/medications/resolved-slots" }
+
+    private fun rang(at: Instant) = DoseAlarm("med-1", occurrence = at, ringsAt = at, closesAt = at.plusSeconds(3600))
+
+    @Test
+    fun `last night's dose is looked for once today's list no longer has it, also with a daily plan`() = onMain {
+        ResolvedSlotsRoute.record(listOf(ResolvedSlotsRoute.featureKey), defaults)
+        val container = container()
+        container.refreshForReminders()
+        assertEquals("today's list says it all", 0, windows.size)
+        phone.open = listOf(rang(lastNight))
+        container.refreshForReminders()
+        assertEquals(listOf(lastNight), phone.last?.resolvedBeyondToday?.map { it.scheduledAt })
+        assertEquals(null, windows.last().url.queryParameter("from"))
+    }
+
+    @Test
+    fun `one that has stood for days is looked for where it lies`() = onMain {
+        ResolvedSlotsRoute.record(listOf(ResolvedSlotsRoute.featureKey), defaults)
+        val container = container()
+        phone.open = listOf(rang(lastNight.minusSeconds(3 * 24 * 60 * 60)))
+        container.refreshForReminders()
+        assertTrue(Instant.parse(windows.last().url.queryParameter("from")) < lastNight.minusSeconds(2 * 24 * 60 * 60))
+    }
+
+    @Test
+    fun `a change that is taken back at once keeps nobody waiting`() = onMain {
+        status = "taken"
+        val container = container()
+        container.refreshForReminders()
+        val store = container.medicationsStore
+        val taken = store.todayIntakes
+        val hold = CompletableDeferred<Unit>()
+        phone.gate = hold
+        val replan = launch { OwnDoseWrite.onRecorded?.invoke(OwnDoseWrite.Dose("med-1", listOf(eight), taken = true)) }
+        while ("replan" !in phone.told) delay(5)
+        store.todayIntakes = emptyList()
+        store.onIntakesDidChange?.invoke()
+        store.todayIntakes = taken
+        store.onIntakesDidChange?.invoke()
+        hold.complete(Unit)
+        replan.join()
+        withTimeout(5_000) { container.localReminders?.settle() }
+        assertEquals(listOf(eight), phone.last?.resolved?.map { it.scheduledAt })
+    }
+
+    @Test
+    fun `only what this account can send is waited for`() = onMain {
+        val container = container()
+        fun row(owner: String?, error: String? = null) =
+            OutboxQueue.Operation(kind = OutboxKind.takeMedication, payload = "{}".encodeUtf8(), ownerUserID = owner, lastError = error)
+        container.outbox.enqueue(row("somebody-else"))
+        container.outbox.enqueue(row("user-a", error = "parked:not_stored status=422"))
+        assertTrue(container.refreshForReminders())
+    }
+
+    @Test
+    fun `an area that is switched off reminds of nothing`() = onMain {
+        val container = container()
+        container.refreshForReminders()
+        container.moduleGate.applyDisabled(wireKey = "medications")
+        container.localReminders?.settle()
+        assertEquals(emptyList<Any>(), phone.last?.medications)
+    }
+
+    @Test
+    fun `a sign-out takes them all, and only an ended session says so`() = onMain {
+        val container = container()
+        container.refreshForReminders()
+        container.performFullLocalLogout(LogoutReason.userInitiated)
+        assertEquals("clear", phone.told.last())
+        assertTrue(phone.last == null)
+        container.performFullLocalLogout(LogoutReason.tokenExpired)
+        assertEquals(listOf("clear", "ended"), phone.told.takeLast(2))
+    }
+}

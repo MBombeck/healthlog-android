@@ -1,0 +1,157 @@
+package dev.healthlog.android.models
+
+import dev.healthlog.android.services.MedicationReminderCompletion.ResolvedSlot
+import dev.healthlog.android.widgetshared.MedicationIntakeOutcome
+import dev.healthlog.android.widgetshared.ResolvedDose
+import java.time.Instant
+import java.time.LocalDateTime
+import java.time.ZoneId
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+/** What the values from Swift do not hold: several medications, asking again, and the rules only Android has. */
+class DoseAlarmPlanTest {
+    private val berlin = ZoneId.of("Europe/Berlin")
+
+    private fun at(text: String): Instant = LocalDateTime.parse(text).atZone(berlin).toInstant()
+    private fun clock(at: Instant): String = at.atZone(berlin).toLocalDateTime().toString()
+
+    private fun medication(id: String, cadence: Cadence = Cadence.Daily, vararg times: TimeOfDay, change: (Medication) -> Medication = { it }) = change(
+        Medication(
+            id = id, name = "Name of $id", dose = "10 mg",
+            schedule = MedicationSchedule(entries = listOf(ScheduleEntry(cadence = cadence, timesOfDay = times.toList(), windowStart = times.first()))),
+            startsOn = Instant.parse("2026-01-01T00:00:00Z"),
+        ),
+    )
+
+    private fun plan(medications: List<Medication>, now: Instant, resolved: List<ResolvedSlot> = emptyList(), snoozes: List<DoseSnooze> = emptyList()) =
+        DoseAlarmPlan.plan(medications, now, deviceTimeZone = berlin, accountTimeZone = berlin, resolved = resolved, snoozes = snoozes)
+
+    private val morning = TimeOfDay(8, 0)
+    private val evening = TimeOfDay(20, 0)
+
+    @Test
+    fun `in order of time, a critical one as such`() {
+        val alarms = plan(
+            listOf(medication("b", times = arrayOf(morning, evening)), medication("a", times = arrayOf(morning)) { it.copy(criticalAlarmEnabled = true) }),
+            now = at("2026-12-23T07:00"),
+        )
+        assertEquals(
+            listOf("a 2026-12-23T08:00", "b 2026-12-23T08:00", "b 2026-12-23T20:00", "a 2026-12-24T08:00", "b 2026-12-24T08:00", "b 2026-12-24T20:00"),
+            alarms.map { "${it.medicationId} ${clock(it.ringsAt)}" },
+        )
+        assertEquals(setOf("a"), alarms.filter { it.isCritical }.map { it.medicationId }.toSet())
+    }
+
+    @Test
+    fun `the night the clocks go forward has a dose at half past two, once`() {
+        val alarms = plan(listOf(medication("a", times = arrayOf(TimeOfDay(2, 30)))), now = at("2026-03-28T20:00"))
+        assertEquals(listOf("2026-03-29T03:30", "2026-03-30T02:30"), alarms.map { clock(it.occurrence) })
+    }
+
+    @Test
+    fun `the night the clocks go back has it once, not twice`() {
+        val alarms = plan(listOf(medication("a", times = arrayOf(TimeOfDay(2, 30)))), now = at("2026-10-24T20:00"))
+        assertEquals(listOf("2026-10-25T02:30", "2026-10-26T02:30"), alarms.map { clock(it.occurrence) })
+    }
+
+    @Test
+    fun `two entries that mean the same minute ring once`() {
+        val entry = ScheduleEntry(cadence = Cadence.Daily, timesOfDay = listOf(morning), windowStart = morning)
+        val twice = medication("a", times = arrayOf(morning)) { it.copy(schedule = MedicationSchedule(entries = listOf(entry, entry))) }
+        assertEquals(1, plan(listOf(twice), now = at("2026-12-23T07:00")).count { clock(it.occurrence) == "2026-12-23T08:00" })
+    }
+
+    @Test
+    fun `asked again it rings again, unless it was taken meanwhile`() {
+        val now = at("2026-12-23T08:05")
+        val medications = listOf(medication("a", times = arrayOf(morning)))
+        val rang = DoseAlarm("a", occurrence = at("2026-12-23T08:00"), ringsAt = at("2026-12-23T08:00"), closesAt = at("2026-12-23T09:00"))
+        val snoozes = listOf(DoseSnooze(rang, until = at("2026-12-23T08:35")))
+        val again = plan(medications, now, snoozes = snoozes).first()
+        assertTrue(again.isSnoozed)
+        assertEquals("2026-12-23T08:35", clock(again.ringsAt))
+        assertEquals("it still is the dose of eight", "2026-12-23T08:00", clock(again.occurrence))
+        val taken = plan(medications, now, resolved = listOf(ResolvedSlot("a", at("2026-12-23T08:00"))), snoozes = snoozes)
+        assertEquals("2026-12-24T08:00", clock(taken.first().ringsAt))
+        assertEquals("not for a medication that is gone", emptyList<DoseAlarm>(), plan(emptyList(), now, snoozes = snoozes))
+    }
+
+    @Test
+    fun `a weekly dose already stands five days ahead`() {
+        val alarms = plan(listOf(medication("a", Cadence.Weekdays(setOf(Weekday.mon)), morning)), now = at("2026-12-23T07:00"))
+        assertEquals(listOf("2026-12-28T08:00"), alarms.map { clock(it.occurrence) })
+    }
+
+    @Test
+    fun `never more alarms than Android allows, and the next ones stay`() {
+        val many = (1..60).map { medication("m$it", times = arrayOf(morning, TimeOfDay(12, 0), evening)) }
+        val alarms = plan(many, now = at("2026-12-23T07:00"))
+        assertEquals(DoseAlarmPlan.limit, alarms.size)
+        assertEquals(60, alarms.count { clock(it.ringsAt) == "2026-12-23T08:00" })
+    }
+
+    @Test
+    fun `a dose taken here moves a plan that counts from it, without the server`() {
+        val rolling = medication("a", Cadence.Rolling(intervalDays = 2), morning) { it.copy(lastTakenAt = at("2026-12-20T08:00")) }
+        val now = at("2026-12-22T08:10")
+        assertEquals("the old one lies behind", emptyList<DoseAlarm>(), plan(listOf(rolling), now))
+        val taken = ResolvedDose("a", slotAt = at("2026-12-22T08:00"), takenAt = at("2026-12-22T08:05"), outcome = MedicationIntakeOutcome.taken)
+        val moved = DoseAlarmPlan.applyingOwnTakes(listOf(rolling), listOf(taken))
+        assertEquals("2026-12-24T08:00", clock(plan(moved, now).single().occurrence))
+        val skipped = taken.copy(outcome = MedicationIntakeOutcome.skipped)
+        assertEquals("a skip moves nothing", listOf(rolling), DoseAlarmPlan.applyingOwnTakes(listOf(rolling), listOf(skipped)))
+    }
+
+    @Test
+    fun `the server's own time is booked as it stands, wherever the phone is`() {
+        val next = Instant.parse("2026-12-24T07:00:00Z")
+        val rolling = medication("a", Cadence.Rolling(intervalDays = 7), morning) { it.copy(nextDueAt = next) }
+        val newYork = ZoneId.of("America/New_York")
+        val alarm = DoseAlarmPlan.plan(listOf(rolling), Instant.parse("2026-12-23T07:00:00Z"), newYork, berlin).first()
+        assertTrue(alarm.isServerSlot)
+        assertEquals(next, alarm.booking(newYork, berlin).scheduledFor)
+        assertEquals(null, alarm.booking(newYork, berlin).pin)
+    }
+
+    /** 14:00 in Berlin is 08:00 in New York. The server's next dose is the afternoon, and the morning still has to be booked. */
+    @Test
+    fun `a daily dose that falls on the server's next one by chance is not it`() {
+        val newYork = ZoneId.of("America/New_York")
+        val daily = medication("a", times = arrayOf(morning, TimeOfDay(14, 0), evening)) { it.copy(nextDueAt = at("2026-12-23T14:00")) }
+        val now = at("2026-12-23T12:30")
+        val first = DoseAlarmPlan.plan(listOf(daily), now, newYork, berlin).first()
+        assertEquals("2026-12-23T14:00", clock(first.occurrence))
+        assertFalse(first.isServerSlot)
+        assertEquals("the slot of the morning", at("2026-12-23T08:00"), first.booking(newYork, berlin).pin)
+        val afterwards = DoseAlarmPlan.plan(listOf(daily), now, newYork, berlin, resolved = listOf(ResolvedSlot("a", first.booking(newYork, berlin).scheduledFor)))
+        assertEquals("the afternoon still rings, at 14:00 there", "2026-12-23T20:00", clock(afterwards.first().occurrence))
+    }
+
+    @Test
+    fun `one hint at a time, the one to settle first`() {
+        val flags = listOf(true, false)
+        val found = mutableMapOf<ReminderAccess.Obstacle?, Int>()
+        for (shows in flags) for (doses in flags) for (onTime in flags) for (restricted in flags) {
+            val access = ReminderAccess(showsNotifications = shows, showsDoses = doses, ringsOnTime = onTime, isBatteryRestricted = restricted)
+            val expected = when {
+                !shows -> ReminderAccess.Obstacle.notificationsOff
+                !doses -> ReminderAccess.Obstacle.dosesOff
+                restricted -> ReminderAccess.Obstacle.batteryRestricted
+                !onTime -> ReminderAccess.Obstacle.notOnTime
+                else -> null
+            }
+            assertEquals("$access", expected, access.obstacle)
+            assertEquals(shows && doses, access.delivers)
+            found.merge(access.obstacle, 1, Int::plus)
+        }
+        assertEquals(mapOf(ReminderAccess.Obstacle.notificationsOff to 8, ReminderAccess.Obstacle.dosesOff to 4, ReminderAccess.Obstacle.batteryRestricted to 2, ReminderAccess.Obstacle.notOnTime to 1, null to 1), found)
+        val critical = ReminderAccess(showsNotifications = true, showsDoses = true, ringsOnTime = true, isBatteryRestricted = false, showsCriticalDoses = false)
+        assertEquals(ReminderAccess.Obstacle.dosesOff, critical.obstacle)
+        assertFalse(critical.delivers)
+        assertFalse(MedicationReminderDeliveryPolicy.hasReminderTimes(medication("a", Cadence.AsNeeded, morning)))
+        assertTrue(MedicationReminderDeliveryPolicy.hasReminderTimes(medication("a", times = arrayOf(morning))))
+    }
+}

@@ -9,7 +9,11 @@ enum class SettingsRoute {
 
     /** Swift: `HubRow.about`. */
     about,
+    notifications,
+
+    /** When each reminder came. Only here, see `ReminderLog`. */
+    reminderLog,
 }
 
-// omitted: notifications, assistant, integrations, appleHealthImport, appleHealthDetail, security, checkups, cycle, serverAccessHeaders, sessions, passkeys, twoFactor, integration, modules: pages that are not in this app yet and open in the browser
+// omitted: assistant, integrations, appleHealthImport, appleHealthDetail, security, checkups, cycle, serverAccessHeaders, sessions, passkeys, twoFactor, integration, modules: pages that are not in this app yet and open in the browser
 // omitted: IntegrationRoute, withings, whoop, oura, polar, fitbit, strava, nightscout: see above

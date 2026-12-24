@@ -1,0 +1,62 @@
+# englishDark
+28 515 226 33	role=staticText label=Enable reminders
+28 561 346 64	role=staticText label=HealthLog can remind you of your medications. You can change this in Settings at any time.
+44 657 314 34	role=staticText label=Medication reminders, Banner at the scheduled time
+28 738 346 56	id=onboarding.notifications.allow role=button label=Allow actionable=True
+28 802 346 44	id=onboarding.notifications.skip role=button label=Later actionable=True
+28 515 226 33	text=Enable reminders lines=1
+28 561 346 64	text=HealthLog can remind you of your medications. You can change this in Settings at any time. lines=3
+82 657 154 18	text=Medication reminders lines=1
+82 677 165 14	text=Banner at the scheduled time lines=1
+191 754 51 24	text=Allow lines=1
+160 754 0 0	text=Allow
+160 754 0 0	text=Allow
+160 754 0 0	text=Allow
+183 815 37 18	text=Later lines=1
+# germanLargestFont
+20 140 362 90	role=staticText label=Erinnerungen aktivieren
+20 242 362 148	role=staticText label=HealthLog kann dich an deine Medikamente erinnern. Du kannst das jederzeit in den Einstellungen ändern.
+36 422 330 131	role=staticText label=Medikamenten-Erinnerung, Banner zur eingestellten Zeit
+20 746 362 56	id=onboarding.notifications.allow role=button label=Erlauben actionable=True
+20 810 362 44	id=onboarding.notifications.skip role=button label=Später actionable=True
+20 140 362 90	text=Erinnerungen aktivieren lines=2
+20 242 362 148	text=HealthLog kann dich an deine Medikamente erinnern. Du kannst das jederzeit in den Einstellungen ändern. lines=4
+95 422 271 68	text=Medikamenten-Erinnerung lines=2
+95 492 271 61	text=Banner zur eingestellten Zeit lines=2
+157 754 135 41	text=Erlauben lines=1
+110 753 0 0	text=Erlauben
+110 753 0 0	text=Erlauben
+110 753 0 0	text=a a
+110 753 0 0	text=aa
+110 753 0 0	text=Erlauben
+160 816 81 32	text=Später lines=1
+# germanLight
+28 515 311 33	role=staticText label=Erinnerungen aktivieren
+28 561 346 64	role=staticText label=HealthLog kann dich an deine Medikamente erinnern. Du kannst das jederzeit in den Einstellungen ändern.
+44 657 314 34	role=staticText label=Medikamenten-Erinnerung, Banner zur eingestellten Zeit
+28 738 346 56	id=onboarding.notifications.allow role=button label=Erlauben actionable=True
+28 802 346 44	id=onboarding.notifications.skip role=button label=Später actionable=True
+28 515 311 33	text=Erinnerungen aktivieren lines=1
+28 561 346 64	text=HealthLog kann dich an deine Medikamente erinnern. Du kannst das jederzeit in den Einstellungen ändern. lines=3
+82 657 188 18	text=Medikamenten-Erinnerung lines=1
+82 677 161 14	text=Banner zur eingestellten Zeit lines=1
+176 754 82 24	text=Erlauben lines=1
+145 754 0 0	text=Erlauben
+145 754 0 0	text=Erlauben
+145 754 0 0	text=Erlauben
+178 815 47 18	text=Später lines=1
+# koreanLight
+28 515 111 41	role=staticText label=알림 켜기
+28 569 346 47	role=staticText label=HealthLog가 약 복용을 알려 드릴 수 있어요. 설정에서 언제든지 바꿀 수 있어요.
+44 648 314 42	role=staticText label=복약 알림, 예정된 시간에 배너로 알려 드려요
+28 738 346 56	id=onboarding.notifications.allow role=button label=허용 actionable=True
+28 802 346 44	id=onboarding.notifications.skip role=button label=나중에 actionable=True
+28 515 111 41	text=알림 켜기 lines=1
+28 569 346 47	text=HealthLog가 약 복용을 알려 드릴 수 있어요. 설정에서 언제든지 바꿀 수 있어요. lines=2
+82 648 59 22	text=복약 알림 lines=1
+82 672 171 18	text=예정된 시간에 배너로 알려 드려요 lines=1
+198 751 37 30	text=허용 lines=1
+167 751 0 0	text=허용
+167 751 0 0	text=허용
+167 751 0 0	text=허용
+180 813 42 22	text=나중에 lines=1

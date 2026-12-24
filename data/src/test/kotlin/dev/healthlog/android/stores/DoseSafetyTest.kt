@@ -21,8 +21,10 @@ import dev.healthlog.android.repositories.SeenIntake
 import dev.healthlog.android.repositories.attachDiscardSink
 import dev.healthlog.android.repositories.reconcileOwnDoseNotes
 import dev.healthlog.android.repositories.recordFromReminder
+import dev.healthlog.android.repositories.recordFromReminderReturningReceipt
 import dev.healthlog.android.repositories.runOnce
 import dev.healthlog.android.repositories.setAlreadyTakenNotifier
+import dev.healthlog.android.services.IdempotencyKey
 import dev.healthlog.android.services.ReachabilityProviding
 import dev.healthlog.android.services.ServerVersionInfo
 import dev.healthlog.android.stores.MedicationsStore.WriteOutcome
@@ -32,6 +34,7 @@ import dev.healthlog.android.util.HLError
 import dev.healthlog.android.util.InMemoryUserDefaults
 import dev.healthlog.android.util.KnownServerVersion
 import dev.healthlog.android.util.LocaleFormats
+import dev.healthlog.android.widgetshared.ExternalTakeLog
 import dev.healthlog.android.widgetshared.MedicationCapabilities
 import dev.healthlog.android.widgetshared.ResolvedDoseLedger
 import java.io.File
@@ -182,6 +185,9 @@ class DoseSafetyTest {
         val world = World(server)
         val ledger = ResolvedDoseLedger(folder.root.resolve("${UUID.randomUUID()}.json"))
         val undo = UndoCoordinator()
+
+        /** The doses taken from a notification. */
+        val external = ExternalTakeLog(folder.root.resolve("${UUID.randomUUID()}-takes.json"))
         val told = mutableListOf<MedicationAlreadyTaken>()
         val givenUp = mutableListOf<OutboxDiscardNotice>()
         private val defaults = InMemoryUserDefaults().also {
@@ -198,7 +204,7 @@ class DoseSafetyTest {
         fun repository(ledger: ResolvedDoseLedger) =
             MedicationsRepository(world.api, world.outbox, SWRCoordinator(SWRCache.makeInMemory(context), Online), ledger, defaults)
 
-        fun pages(repo: MedicationsRepository, ledger: ResolvedDoseLedger) = MedicationsStore(repo, repo.swr, undo, ledger, defaults).also {
+        fun pages(repo: MedicationsRepository, ledger: ResolvedDoseLedger) = MedicationsStore(repo, repo.swr, undo, ledger, defaults, external).also {
             it.profileTimeZoneProvider = { berlin }
             // The server lists every dose of the day.
             it.derivedIntakeSynthesisEnabledProvider = { false }
@@ -884,6 +890,26 @@ class DoseSafetyTest {
         assertEquals("the dose stands", corrected, doses.at(morning)?.takenAt)
         assertEquals("told", IntakeUndoPrecondition.changedSinceSeenCode, (phone.store.error as? HLError.Server)?.code)
         assertEquals("not shown as open", IntakeStatus.taken, phone.row(morning).status)
+    }
+
+    @Test
+    fun `a dose from a notification can be taken back, and stands when somebody has corrected it since`() = onMain {
+        for (isCorrected in listOf(false, true)) {
+            begin()
+            val phone = Phone().open()
+            val key = IdempotencyKey()
+            val receipt = phone.repo.recordFromReminderReturningReceipt("med-1", morning, IntakeStatus.taken, takenAt = now, idempotencyKey = key)
+            val binding = ExternalTakeLog.Binding.forCommit(error = null, receipt, idempotencyKey = key.raw)
+            phone.external.record("med-1", morning, ExternalTakeLog.Source.notification, binding, now = now)
+            phone.store.load(force = true)
+            phone.store.offerUndoForExternalTake(now)
+            assertNotNull("offered", phone.undo.current)
+            val corrected = morning.plusSeconds(60)
+            if (isCorrected) doses.changedElsewhere(checkNotNull(doses.at(morning)).id, takenAt = corrected)
+            phone.undo.performUndo()
+            assertEquals("corrected $isCorrected", isCorrected, checkNotNull(doses.at(morning)).holdsAnswer)
+            if (isCorrected) assertEquals(corrected, doses.at(morning)?.takenAt) else assertEquals("pending", phone.shows(morning))
+        }
     }
 
     @Test

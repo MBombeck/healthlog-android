@@ -23,6 +23,7 @@ bandage | healing
 bell | notifications
 bell.badge.fill | notifications_unread | fill
 bell.fill | notifications | fill
+bell.slash | notifications_off
 bolt.circle | offline_bolt
 book | menu_book
 books.vertical | newsstand
@@ -65,6 +66,7 @@ drop.fill | water_drop | fill
 ellipsis | own:ellipsis
 envelope.badge.person.crop.fill | contact_mail | fill
 exclamationmark.circle | error
+exclamationmark.circle.fill | error | fill
 exclamationmark.shield.fill | gpp_maybe | fill
 exclamationmark.triangle | warning
 exclamationmark.triangle.fill | warning | fill
@@ -85,6 +87,7 @@ flag.checkered | sports_score
 flame.fill | local_fire_department | fill
 forward.end | own:forward_to_end
 function | function
+gear | settings
 gearshape | settings
 globe | language
 hand.raised | front_hand
@@ -118,6 +121,8 @@ moon.zzz | bedtime
 moon.zzz.fill | bedtime | fill
 note.text | sticky_note_2
 paintpalette.fill | palette | fill
+paperplane.fill | send | fill
+pause.circle.fill | pause_circle | fill
 pause.fill | pause | fill
 pencil | edit
 pencil.tip | ink_pen
@@ -179,3 +184,4 @@ wifi.slash | wifi_off
 xmark | close
 xmark.circle | cancel
 xmark.circle.fill | cancel | fill
+xmark.shield.fill | gpp_bad | fill

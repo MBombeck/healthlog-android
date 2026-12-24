@@ -13,12 +13,12 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 
 /**
- * Doses that waited had been recorded elsewhere. iOS says so with a quiet
- * notification each, which stays until somebody has read it; those come with
- * the reminder package, and until then the shell shows the same two lines. One
- * after the other, each for its own time, and that time runs only while
- * somebody can see it: the connection often comes back with the app in a
- * pocket. What nobody has seen yet outlives the process.
+ * Doses that waited had been recorded elsewhere. As on iOS a quiet
+ * notification says so, which stays until somebody has read it; the shell shows
+ * the same two lines where the phone allows none. One after the other, each for
+ * its own time, and that time runs only while somebody can see it: the
+ * connection often comes back with the app in a pocket. What nobody has seen
+ * yet outlives the process.
  */
 class AlreadyTakenNoticeStore(
     private val defaults: UserDefaults = UserDefaults.standard,

@@ -20,7 +20,7 @@ core/src/main/**/util/URL.kt: URL and URLComponents
 core/src/main/**/util/URLRequest.kt: URLRequest
 core/src/main/**/util/UserDefaults.kt: UserDefaults
 platform/src/main/**/util/SharedPreferencesUserDefaults.kt: UserDefaults on the phone
-data/src/main/**/stores/AlreadyTakenNoticeStore.kt: says in the app what iOS says with a notification, one after the other and only while somebody can see it, until there are notifications
+data/src/main/**/stores/AlreadyTakenNoticeStore.kt: says in the app what iOS says with a notification, one after the other and only while somebody can see it, where the phone shows no notification
 data/src/main/**/repositories/MedicationsRepository+SeenIntakes.kt: a late correction or delete goes out only while the row is what the page showed; iOS sends it either way
 data/src/main/**/stores/MedicationsStore+RealIntakeMark.kt: from iOS 1.7.3, by the slot instead of the row; its line in map.tsv comes when port/ios-ref moves there
 core/src/main/**/services/MedicationTakeInstant.kt: from iOS 1.7.3; its line in map.tsv comes when port/ios-ref moves there
@@ -58,4 +58,22 @@ designsystem/src/main/**/Stepper.kt: Stepper
 designsystem/src/main/**/Text.kt: Text
 designsystem/src/main/**/TextField.kt: TextField and SecureField
 designsystem/src/main/**/ViewThatFits.kt: ViewThatFits
+core/src/main/**/models/DoseAlarmPlan.kt: which alarms have to stand; iOS leaves that to Spezi and AlarmKit
+core/src/main/**/models/ReminderAccess.kt: what the phone allows the reminders, which on Android is more than one switch
+data/src/main/**/cache/DoseReminderStore.kt: what an alarm needs when nothing else runs
+data/src/main/**/cache/ReminderLog.kt: when each reminder came, for whoever measures a phone
+data/src/main/**/stores/LocalReminders.kt: hands the stores' state to the alarms; iOS joins the same in several files of AppContainer
+data/src/main/**/stores/LowStockRunwayPrefStore.kt: stands in a file of the mood reminder on iOS
+platform/src/main/**/services/DoseActions.kt: take, later and skip in a notification
+platform/src/main/**/services/DoseAlarmScheduler.kt: AlarmManager
+platform/src/main/**/services/DoseNotification.kt: what a notification looks like
+platform/src/main/**/services/DoseReminderReceivers.kt: BroadcastReceiver
+platform/src/main/**/services/DoseReminders.kt: rings, withdraws and sets anew
+platform/src/main/**/services/HealthLogHost.kt: the application, as a receiver sees it
+platform/src/main/**/services/LockedReminderStore.kt: the next rings before the first unlock
+platform/src/main/**/services/LowSupplyAlert.kt: the local warning of a low supply
+platform/src/main/**/services/NotificationChannels.kt: the channels, which iOS does not have
+platform/src/main/**/services/ReminderAccessReader.kt: the rights and the pages of the system
+platform/src/main/**/services/ReminderBackground.kt: WorkManager
+app/src/main/**/app/ReminderPermissionFlow.kt: asks for two rights where iOS asks for one, and when
 designsystem/src/main/**/designsystem/SteadyDialog.kt: the window of a sheet, an alert and a menu, which outlives a change of the text size

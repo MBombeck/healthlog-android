@@ -84,7 +84,11 @@ fun MedicationsDestinations(route: Any, container: AppContainer, path: SnapshotS
  * folded. The stack around it and the undo at the foot are the shell's.
  */
 @Composable
-fun MedicationsScreen(container: AppContainer) {
+fun MedicationsScreen(
+    container: AppContainer,
+    /** What keeps the reminders from coming, above the cards. `CriticalAlarmFailureBanner` stands there on iOS. */
+    notice: @Composable () -> Unit = {},
+) {
     val store = container.medicationsStore
     val visibility = container.medicationVisibilityStore
     val path = container.appRouter.medsPath
@@ -129,6 +133,7 @@ fun MedicationsScreen(container: AppContainer) {
                             HLEmptyState(icon = "pills", title = localizedString("No medications yet"), modifier = Modifier.testTag("medications.empty"))
                         },
                     ) {
+                        notice()
                         val hiddenIDs = visibility.hiddenIDs
                         val hidden = store.hiddenActiveMedications(hiding = hiddenIDs)
                         ActiveMedicationsSection(
@@ -229,7 +234,7 @@ private fun markAdHoc(store: MedicationsStore, medication: Medication, status: I
 
 // omitted: MedicationQuickInterstitial, QuickSiteCapture, injectionSite, IntakeSiteCaptureSheet: the choice of the injection site comes with its sheet
 // omitted: EditMedicationSheet: a plan is changed in the browser until the form can be opened with one
-// omitted: CriticalAlarmFailureBanner: says that an alarm could not be set; this app sets none before the reminder package
+// omitted: CriticalAlarmFailureBanner: says that an alarm could not be set; on Android one obstacle stands before every alarm, and `notice` names it
 // omitted: PushRelayDegradedLine: there is no relay on Android
 // omitted: sheet 3 of 4: the two that are missing are those of the editor and of the injection site; the third one here is the dose that differs
 // omitted: font hlTitle2 0 of 3: the page without a container, which there always is

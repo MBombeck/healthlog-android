@@ -57,6 +57,6 @@ object OnboardingFlowRoute {
         RouteProgress(step = `for`, route = activeRoute(setupScope))
 }
 
-// omitted: includesHealthKit, firstPostAuthenticationStep, deviceLocalSetupState, notificationPermissionIsOpen: the permission pages come with the reminders and with Health Connect
+// omitted: includesHealthKit, firstPostAuthenticationStep, deviceLocalSetupState, notificationPermissionIsOpen: the page of Health Connect comes with it, and reminders are asked for with the first medication that has some
 // omitted: initialStep: stands in OnboardingDraftStore
 // omitted: healthKit, notifications, aiSource, anamnesis, baselineProfile, serverSetup: the setup behind the sign-in, with its own package

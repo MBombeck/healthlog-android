@@ -268,6 +268,7 @@ if ProcessInfo.processInfo.arguments.contains("-uitest-auth-journey") { await si
     await medicationFlows()
     await bloodPressureFlow()
     await accountFlows()
+    await wellbeingFlows()
     await storeFlows()
 }
 for flow in flows {

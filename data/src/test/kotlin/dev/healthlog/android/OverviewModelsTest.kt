@@ -252,8 +252,10 @@ class OverviewModelsTest {
         is JsonPrimitive -> if (element.isString) "\"${element.content}\"" else element.content.toDoubleOrNull()?.toString() ?: element.content
     }
 
-    /** iOS writes these for its own cache or not at all; here nothing writes them. */
-    private val onlyRead = emptySet<String>()
+    /** iOS can write these and never does. Here they have no way of being written, so nobody stores one by mistake. */
+    private val onlyRead = setOf(
+        "Achievement", "DailyAsk", "DailyDigest", "DailyPriorityItem", "DashboardSnapshotBriefing", "SleepNightDTO", "SleepNightOverlays", "SleepSession",
+    )
 
     @Suppress("UNCHECKED_CAST")
     private val models: Map<String, KSerializer<Any>> = mapOf(

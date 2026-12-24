@@ -7,17 +7,13 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.semantics.SemanticsActions
-import androidx.compose.ui.semantics.SemanticsNode
 import androidx.compose.ui.semantics.SemanticsProperties
-import androidx.compose.ui.semantics.SemanticsPropertyKey
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.isEnabled
-import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.isSelected
-import androidx.compose.ui.test.junit4.ComposeContentTestRule
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.test.core.app.ApplicationProvider
@@ -95,35 +91,8 @@ class SettingsControlsTest(private val variant: CaptureVariant) : ScreenCapture(
         assertEquals(emptyList<String>(), idle)
     }
 
-    /** The answers come on another thread, so the page counts as quiet once it has looked the same three times. */
-    private fun ComposeContentTestRule.settle() {
-        var last = ""
-        var same = 0
-        repeat(100) {
-            waitForIdle()
-            val now = look()
-            same = if (now == last) same + 1 else 0
-            if (same == 2) return
-            last = now
-            Thread.sleep(20)
-        }
-    }
-
-    private fun ComposeContentTestRule.look(): String = buildString {
-        fun walk(node: SemanticsNode) {
-            for (property in shown) append(node.config.getOrNull(property)).append('|')
-            append(node.boundsInRoot).append('\n')
-            for (child in node.children) walk(child)
-        }
-        for (root in onAllNodes(isRoot()).fetchSemanticsNodes()) walk(root)
-    }
-
     private companion object {
         /** A field only takes the cursor, and the choice that is made already stays. The way back leads off the page the test stands on. */
         val control = hasClickAction() and isEnabled() and !hasSetTextAction() and !isSelected() and !hasTestTag("BackButton")
-        val shown: List<SemanticsPropertyKey<*>> = listOf(
-            SemanticsProperties.TestTag, SemanticsProperties.Text, SemanticsProperties.EditableText, SemanticsProperties.ContentDescription,
-            SemanticsProperties.StateDescription, SemanticsProperties.ToggleableState, SemanticsProperties.Selected,
-        )
     }
 }

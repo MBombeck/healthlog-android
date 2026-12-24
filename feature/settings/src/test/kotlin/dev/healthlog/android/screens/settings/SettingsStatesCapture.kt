@@ -63,6 +63,7 @@ class SettingsStatesCapture(private val variant: CaptureVariant) : ScreenCapture
 
     private fun ComposeContentTestRule.tapTag(tag: String) {
         waitForTag(tag)
+        settle()
         onNodeWithTag(tag).performScrollTo().performClick()
     }
 
@@ -73,12 +74,14 @@ class SettingsStatesCapture(private val variant: CaptureVariant) : ScreenCapture
 
     private fun ComposeContentTestRule.tap(word: String) {
         waitFor(button(word))
+        settle()
         onNode(button(word)).performScrollTo().performClick()
     }
 
     /** The same word may stand on the page as well: the question lies above it. */
     private fun ComposeContentTestRule.answer(word: String) {
         waitFor(button(word))
+        settle()
         onAllNodes(button(word)).onLast().performClick()
     }
 

@@ -4052,6 +4052,8 @@
     <string name="labs_refusal_unit_notfinite">Deze waarde kan niet worden omgerekend. Controleer het getal.</string>
     <string name="labs_refusal_unit_unknownanalyte">De server kan deze marker niet naar een andere eenheid omrekenen. Voer de waarde in de eenheid van de marker in.</string>
     <string name="labs_refusal_unit_unknownunit">De server kent deze eenheid niet. Controleer de spelling of voer de waarde in de eenheid van de marker in.</string>
+    <string name="labs_refusal_unitlocked">Deze marker heeft al meetwaarden, dus de eenheid kan niet worden gewijzigd. De opgeslagen waarden zouden zonder omrekening in de nieuwe eenheid worden getoond.</string>
+    <string name="labs_refusal_unitunset">Deze marker heeft waarden zonder eenheid. Stel eerst de eenheid van de marker in en sla de waarde daarna opnieuw op.</string>
     <string name="labs_row_a11y">%1$s, %2$s, %3$s</string>
     <string name="labs_save_failed">Opslaan is mislukt. Probeer het opnieuw.</string>
     <string name="labs_scan_capture">Scannen met camera</string>
@@ -4092,6 +4094,12 @@
     <string name="labs_unit_none">Geen eenheid</string>
     <string name="labs_unit_nonehint">Voor een verhouding of index zoals INR of cholesterol/HDL.</string>
     <string name="labs_unit_placeholder">bijv. mg/L</string>
+    <string name="t_labs_units_duplicate_6e34">%1$s staat al in de lijst.</string>
+    <string name="labs_units_duplicate_unnamed">Een eenheid staat twee keer in de lijst.</string>
+    <string name="t_labs_units_factorline_1ecb">1 %1$s = %2$s %3$s</string>
+    <string name="labs_units_markerunitunset">Stel eerst de eenheid van deze marker in. De factoren gaan daarvan uit.</string>
+    <string name="t_labs_units_sameasmarker_80a3">%1$s is al de eenheid van deze marker.</string>
+    <string name="labs_units_sameasmarker_unnamed">Een van deze eenheden is al de eenheid van deze marker.</string>
     <string name="t_last_7_days_2163">afgelopen 7 dagen</string>
     <string name="t_learn_guide_beyond_the_scale_1489">Meer dan de weegschaal: gewicht, BMI en lichaamssamenstelling</string>
     <string name="t_learn_guide_blood_oxygen_spo2_11bd">Wat zuurstofsaturatie je vertelt (en wat niet)</string>
@@ -7288,6 +7296,7 @@
     <string name="workout_stat_maxheartrate">Max. hartslag</string>
     <string name="t_workouts_count_partial_6dca">%1$s van %2$s trainingen</string>
     <string name="t_workouts_count_partial_a11y_9716">%1$s van %2$s trainingen geladen</string>
+    <string name="workouts_delete_unsupported">Deze server kan gesynchroniseerde trainingen nog niet verwijderen.</string>
     <string name="t_workouts_detail_route_a11y_85ce">Routekaart, %1$s gps-punten.</string>
     <string name="workouts_detail_source_title">Bron</string>
     <string name="workouts_filter_all">Alle sporten</string>

@@ -4052,6 +4052,8 @@
     <string name="labs_refusal_unit_notfinite">This value can\'t be converted. Check the number.</string>
     <string name="labs_refusal_unit_unknownanalyte">The server can\'t convert this marker into another unit. Enter the value in the marker\'s unit.</string>
     <string name="labs_refusal_unit_unknownunit">The server doesn\'t know this unit. Check the spelling or enter the value in the marker\'s unit.</string>
+    <string name="labs_refusal_unitlocked">This marker already has readings, so its unit can\'t be changed. The stored values would be shown in the new unit without being converted.</string>
+    <string name="labs_refusal_unitunset">This marker has values saved without a unit. Set the marker\'s unit first, then save the value again.</string>
     <string name="labs_row_a11y">%1$s, %2$s, %3$s</string>
     <string name="labs_save_failed">Couldn\'t save. Please try again.</string>
     <string name="labs_scan_capture">Scan with camera</string>
@@ -4092,6 +4094,12 @@
     <string name="labs_unit_none">No unit</string>
     <string name="labs_unit_nonehint">For a ratio or an index such as INR or cholesterol/HDL.</string>
     <string name="labs_unit_placeholder">e.g. mg/L</string>
+    <string name="t_labs_units_duplicate_6e34">%1$s is already on the list.</string>
+    <string name="labs_units_duplicate_unnamed">A unit is on the list twice.</string>
+    <string name="t_labs_units_factorline_1ecb">1 %1$s = %2$s %3$s</string>
+    <string name="labs_units_markerunitunset">Set this marker\'s unit first. The factors are counted in it.</string>
+    <string name="t_labs_units_sameasmarker_80a3">%1$s is already the unit of this marker.</string>
+    <string name="labs_units_sameasmarker_unnamed">One of these units is already the unit of this marker.</string>
     <string name="t_last_7_days_2163">last 7 days</string>
     <string name="t_learn_guide_beyond_the_scale_1489">Beyond the scale: weight, BMI and body composition</string>
     <string name="t_learn_guide_blood_oxygen_spo2_11bd">What blood oxygen tells you (and what it doesn\'t)</string>
@@ -7288,6 +7296,7 @@
     <string name="workout_stat_maxheartrate">Max heart rate</string>
     <string name="t_workouts_count_partial_6dca">%1$s of %2$s workouts</string>
     <string name="t_workouts_count_partial_a11y_9716">%1$s of %2$s workouts loaded</string>
+    <string name="workouts_delete_unsupported">This server can\'t delete synced workouts yet.</string>
     <string name="t_workouts_detail_route_a11y_85ce">Route map, %1$s GPS points.</string>
     <string name="workouts_detail_source_title">Source</string>
     <string name="workouts_filter_all">All sports</string>

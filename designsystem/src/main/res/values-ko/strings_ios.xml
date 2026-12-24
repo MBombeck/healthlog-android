@@ -4052,6 +4052,8 @@
     <string name="labs_refusal_unit_notfinite">이 값은 변환할 수 없어요. 숫자를 확인해 주세요.</string>
     <string name="labs_refusal_unit_unknownanalyte">서버가 이 검사 항목을 다른 단위로 변환할 수 없어요. 검사 항목의 단위로 값을 입력해 주세요.</string>
     <string name="labs_refusal_unit_unknownunit">서버가 이 단위를 알지 못해요. 철자를 확인하거나 검사 항목의 단위로 값을 입력해 주세요.</string>
+    <string name="labs_refusal_unitlocked">이 지표에는 이미 기록된 값이 있어서 단위를 바꿀 수 없어요. 저장된 값이 변환되지 않은 채 새 단위로 표시되기 때문이에요.</string>
+    <string name="labs_refusal_unitunset">이 지표에는 단위 없이 저장된 값이 있어요. 먼저 지표의 단위를 설정한 다음 값을 다시 저장하세요.</string>
     <string name="labs_row_a11y">%1$s, %2$s, %3$s</string>
     <string name="labs_save_failed">저장하지 못했어요. 다시 시도해 주세요.</string>
     <string name="labs_scan_capture">카메라로 스캔</string>
@@ -4092,6 +4094,12 @@
     <string name="labs_unit_none">단위 없음</string>
     <string name="labs_unit_nonehint">INR이나 콜레스테롤/HDL 같은 비율 또는 지수에 사용해요.</string>
     <string name="labs_unit_placeholder">예: mg/L</string>
+    <string name="t_labs_units_duplicate_6e34">%1$s은(는) 이미 목록에 있어요.</string>
+    <string name="labs_units_duplicate_unnamed">같은 단위가 목록에 두 번 있어요.</string>
+    <string name="t_labs_units_factorline_1ecb">1 %1$s = %2$s %3$s</string>
+    <string name="labs_units_markerunitunset">먼저 이 검사 항목의 단위를 정해 주세요. 계수는 그 단위를 기준으로 해요.</string>
+    <string name="t_labs_units_sameasmarker_80a3">%1$s은(는) 이미 이 검사 항목의 단위예요.</string>
+    <string name="labs_units_sameasmarker_unnamed">이 단위 중 하나가 이미 이 검사 항목의 단위예요.</string>
     <string name="t_last_7_days_2163">최근 7일</string>
     <string name="t_learn_guide_beyond_the_scale_1489">체중계 너머: 체중, BMI, 체성분</string>
     <string name="t_learn_guide_blood_oxygen_spo2_11bd">혈중 산소가 알려 주는 것 (그리고 알려 주지 않는 것)</string>
@@ -7288,6 +7296,7 @@
     <string name="workout_stat_maxheartrate">최대 심박수</string>
     <string name="t_workouts_count_partial_6dca">운동 %2$s개 중 %1$s개</string>
     <string name="t_workouts_count_partial_a11y_9716">운동 %2$s개 중 %1$s개 불러옴</string>
+    <string name="workouts_delete_unsupported">이 서버는 아직 동기화된 운동을 삭제할 수 없어요.</string>
     <string name="t_workouts_detail_route_a11y_85ce">경로 지도, GPS 지점 %1$s개.</string>
     <string name="workouts_detail_source_title">출처</string>
     <string name="workouts_filter_all">전체 종목</string>

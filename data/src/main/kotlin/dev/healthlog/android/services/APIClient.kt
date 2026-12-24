@@ -93,6 +93,9 @@ class APIClient(
     /** For a sign-in someone waits for. */
     internal val authSession = URLSession(base, URLSessionConfiguration(15.0, 20.0, waitsForConnectivity = false), isOnline = null)
 
+    /** For an answer that comes piece by piece: two minutes without a word, ten in all. */
+    internal val streamingSession = URLSession(base, URLSessionConfiguration(120.0, 600.0, waitsForConnectivity = false), isOnline = null)
+
     private var onAIRefusal: (suspend (AIRefusal) -> Unit)? = null
     private var onModuleDisabled: (suspend (String) -> Unit)? = null
     internal val mfaEnrollmentHold = MfaEnrollmentHoldState()
@@ -167,6 +170,8 @@ class APIClient(
             data to response
         }
     }
+
+    override suspend fun streamLines(request: APIRequest<ByteArray>): Flow<String> = withContext(isolation) { openLines(request) }
 
     override suspend fun probeWebLoginRoute(codeChallenge: String): WebLoginRouteStatus = probeWebLogin(codeChallenge)
 
@@ -310,7 +315,7 @@ class APIClient(
     }
 
     /** What one request may still spend after a 401: one refresh, and one try with a bearer that changed meanwhile. */
-    private class UnauthorizedBudget(
+    internal class UnauthorizedBudget(
         /** The account when the request was first built. A new bearer counts only for the same one. */
         val userID: String?,
     ) {
@@ -322,7 +327,7 @@ class APIClient(
     }
 
     /** The request to send again, or null to give up. */
-    private suspend fun retryAfterUnauthorized(request: APIRequest<*>, urlRequest: URLRequest, budget: UnauthorizedBudget): URLRequest? {
+    internal suspend fun retryAfterUnauthorized(request: APIRequest<*>, urlRequest: URLRequest, budget: UnauthorizedBudget): URLRequest? {
         // Someone else signed in meanwhile. This 401 answers the old bearer:
         // the body must not go to the new account, and the new session is fine.
         if (RequestOwnerBinding.canonical(keychain.getString(KeychainKey.userID)) != RequestOwnerBinding.canonical(budget.userID) &&
@@ -635,7 +640,6 @@ class APIClient(
     }
 }
 
-// omitted: streamLines, streamingSession: the chat of the coach, which comes with its own package
 // omitted: uploadFile: comes with documents
 // omitted: disableCookies, purgeStoredCookies: OkHttp keeps no cookies unless told to, and no earlier version did
 // omitted: deletedInHealthLogReason, isDeletedInHealthLog: with the other properties in HLError.kt

@@ -35,6 +35,12 @@ class OutboxReplayService(
     internal val sessionGate: OutboxReplaySessionGate? = null,
     internal val pause: suspend (seconds: Double) -> Unit = { kotlinx.coroutines.delay((it * 1000).toLong()) },
     dispatcher: CoroutineDispatcher = Dispatchers.Default,
+    internal val measurementsRepo: MeasurementsRepository? = null,
+    internal val userThresholdsRepo: UserThresholdsRepository? = null,
+    internal val therapyLogRepo: MedicationTherapyLogRepository? = null,
+    internal val labsRepo: LabsRepository? = null,
+    internal val customMetricsRepo: CustomMetricsRepository? = null,
+    internal val nutrientReadRepo: NutrientReadRepository? = null,
 ) {
     internal val isolation = dispatcher.limitedParallelism(1)
     internal val tasks = CoroutineScope(SupervisorJob() + isolation)
@@ -71,13 +77,26 @@ class OutboxReplayService(
         return payloadId
     }
 
-    /** The id the server gave a created record, for the kinds others can wait for. None of them is here yet. */
+    /** The id the server gave a created record, for the kinds others can wait for. */
     internal suspend fun dispatch(op: OutboxQueue.Operation): String? {
         when (op.kind) {
             OutboxKind.takeMedication -> dispatchCreatePath(op)
             OutboxKind.createMedication, OutboxKind.updateMedication, OutboxKind.deleteMedication, OutboxKind.updateIntake,
             OutboxKind.deleteIntake, OutboxKind.logMedicationIntake,
             -> dispatchMedications(op)
+            OutboxKind.createMeasurement, OutboxKind.updateMeasurement, OutboxKind.deleteMeasurement, OutboxKind.bulkDeleteMeasurements,
+            -> return dispatchMeasurements(op)
+            OutboxKind.updateThresholds -> dispatchThresholds(op)
+            OutboxKind.createMedicationSideEffect, OutboxKind.deleteMedicationSideEffect, OutboxKind.createMedicationInventory,
+            OutboxKind.updateMedicationInventory, OutboxKind.deleteMedicationInventory,
+            -> dispatchTherapyLog(op)
+            OutboxKind.createLab, OutboxKind.updateLab, OutboxKind.deleteLab, OutboxKind.restoreLabs, OutboxKind.createBiomarker,
+            OutboxKind.updateBiomarker, OutboxKind.deleteBiomarker,
+            -> return dispatchLabs(op)
+            OutboxKind.createCustomMetric, OutboxKind.updateCustomMetric, OutboxKind.deleteCustomMetric, OutboxKind.createCustomMetricEntry,
+            OutboxKind.updateCustomMetricEntry, OutboxKind.deleteCustomMetricEntry,
+            -> return dispatchCustomMetrics(op)
+            OutboxKind.logNutrientWater -> dispatchNutrients(op)
             else -> throw HLError.Unknown("Op-Kind ${op.kind.rawValue} is not replayed by this version")
         }
         return null
@@ -124,7 +143,7 @@ class OutboxReplayService(
         }
     }
 
-    private inline fun <reified T> decode(op: OutboxQueue.Operation): T = try {
+    internal inline fun <reified T> decode(op: OutboxQueue.Operation): T = try {
         OutboxQueue.Payloads.decode(op.payload)
     } catch (error: IllegalArgumentException) {
         // SerializationException is one. Tells our own payload from an answer of the server.
@@ -141,6 +160,6 @@ class OutboxReplayService(
 internal val MedicationsRepository.client: APIClientProtocol
     get() = api
 
-// omitted: measurementsRepo, therapyLogRepo, cycleRepo, workoutsRepo, coachAboutMeRepo, labsRepo, illnessRepo, allergiesRepo, familyHistoryRepo, mentalHealthRepo, customMetricsRepo, nutrientReadRepo, MoodMirror, MoodMirrorDelete: each comes with its page
+// omitted: cycleRepo, workoutsRepo, coachAboutMeRepo, illnessRepo, allergiesRepo, familyHistoryRepo, mentalHealthRepo, MoodMirror, MoodMirrorDelete: each comes with its page
 // omitted: healthKitDeliverySlot, syncTriggerGate, updatePathDefaults: Apple Health, and the way up from iOS 1.2
 // omitted: decoder, alreadyTakenSlot: hlJson, and `alreadyTakenNotifier`

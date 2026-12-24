@@ -1,0 +1,81 @@
+package dev.healthlog.android.repositories
+
+import dev.healthlog.android.models.Measurement
+import dev.healthlog.android.models.MeasurementPatch
+import dev.healthlog.android.models.MeasurementValue
+import dev.healthlog.android.models.MetricKind
+import dev.healthlog.android.util.HLError
+import dev.healthlog.android.util.tryOrNull
+
+// A reading taken without a connection stands in the list under an id only this
+// phone knows. Deleting it takes the waiting row back, editing it rewrites that
+// row. When it is on its way right now, the delete or the edit waits behind it
+// and goes to the id the server gave it.
+
+internal suspend fun MeasurementsRepository.deleteProvisional(localID: String) {
+    when (writes.withdrawPending(acceptingMaybeLanded = false) { isCreate(it, of = localID) }) {
+        is PendingWithdrawal.Withdrawn -> Unit
+        is PendingWithdrawal.GoingOut -> {
+            val payload = OutboxQueue.Payloads.encode(MeasurementOutboxPayloads.DeleteMeasurement(localID))
+            writes.enqueueDependent(OutboxQueue.Operation(kind = OutboxKind.deleteMeasurement, payload = payload), on = localID)
+        }
+        // It landed meanwhile, or it never got anywhere and there is nothing to delete.
+        is PendingWithdrawal.Absent -> writes.landedServerID(forEntity = localID)?.let { delete(id = it) }
+    }
+}
+
+/** Answers with the reading as it stands now. */
+internal suspend fun MeasurementsRepository.updateProvisional(localID: String, patch: MeasurementPatch, kind: MetricKind): Measurement {
+    val outcome = writes.rewritePending({ isCreate(it, of = localID) }) { op ->
+        waitingReading(op)?.let { OutboxQueue.Payloads.encode(it.applyingCreatePatch(patch)) }
+    }
+    return when (outcome) {
+        is PendingRewrite.Rewritten -> OutboxQueue.Payloads.decode<Measurement>(outcome.payload)
+        is PendingRewrite.Absent -> {
+            val serverID = writes.landedServerID(forEntity = localID)
+                ?: throw HLError.Server(status = 404, code = "measurement.notFound", message = "Not a stored measurement")
+            update(id = serverID, patch = patch, kind = kind)
+        }
+        is PendingRewrite.GoingOut -> {
+            val payload = MeasurementOutboxPayloads.UpdateMeasurement(
+                id = localID, patch = patch, kind = kind, diastolicValue = patch.diastolic, glucoseContext = patch.glucoseContext,
+            )
+            writes.enqueueDependent(
+                OutboxQueue.Operation(kind = OutboxKind.updateMeasurement, payload = OutboxQueue.Payloads.encode(payload)), on = localID,
+            )
+            val original = writes.snapshot().firstOrNull { isCreate(it, of = localID) }?.let(::waitingReading) ?: throw HLError.Offline
+            original.applyingCreatePatch(patch)
+        }
+    }
+}
+
+/** Takes back a delete that has not left the phone. */
+suspend fun MeasurementsRepository.withdrawQueuedDelete(ids: List<String>): PendingWithdrawal = writes.withdrawPending { op ->
+    when (op.kind) {
+        OutboxKind.deleteMeasurement ->
+            tryOrNull { OutboxQueue.Payloads.decode<MeasurementOutboxPayloads.DeleteMeasurement>(op.payload) }?.let { listOf(it.id) == ids } ?: false
+        OutboxKind.bulkDeleteMeasurements ->
+            tryOrNull { OutboxQueue.Payloads.decode<MeasurementOutboxPayloads.BulkDeleteMeasurements>(op.payload) }
+                ?.let { it.ids.toSet() == ids.toSet() } ?: false
+        else -> false
+    }
+}
+
+private fun isCreate(op: OutboxQueue.Operation, of: String): Boolean = op.kind == OutboxKind.createMeasurement && op.clientEntityId == of
+
+private fun waitingReading(op: OutboxQueue.Operation): Measurement? = tryOrNull { OutboxQueue.Payloads.decode<Measurement>(op.payload) }
+
+/** What the patch has wins, the rest stays. */
+internal fun Measurement.applyingCreatePatch(patch: MeasurementPatch): Measurement {
+    val current = value
+    return copy(
+        recordedAt = patch.measuredAt ?: recordedAt,
+        value = when (current) {
+            is MeasurementValue.BloodPressure ->
+                MeasurementValue.BloodPressure(systolic = patch.value ?: current.systolic, diastolic = patch.diastolic ?: current.diastolic)
+            is MeasurementValue.Scalar -> MeasurementValue.Scalar(patch.value ?: current.value)
+        },
+        note = patch.notes ?: note,
+        glucoseContext = if (kind == MetricKind.glucose) patch.glucoseContext ?: glucoseContext else glucoseContext,
+    )
+}

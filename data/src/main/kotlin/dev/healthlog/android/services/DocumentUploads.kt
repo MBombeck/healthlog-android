@@ -1,0 +1,195 @@
+package dev.healthlog.android.services
+
+import dev.healthlog.android.models.documents.DocumentKind
+import dev.healthlog.android.models.documents.DocumentUploadDraft
+import dev.healthlog.android.models.documents.DocumentUploadDuplicate
+import dev.healthlog.android.models.documents.DocumentUploadError
+import dev.healthlog.android.repositories.DocumentsRepository
+import dev.healthlog.android.repositories.OutboxPayloadCiphering
+import dev.healthlog.android.repositories.OutboxPayloadCiphering.CipherError
+import dev.healthlog.android.util.HLClock
+import dev.healthlog.android.util.HLError
+import dev.healthlog.android.util.WireDate
+import dev.healthlog.android.util.decodeJSON
+import dev.healthlog.android.util.encodeJSON
+import dev.healthlog.android.util.timeIntervalSince
+import dev.healthlog.android.util.tryOrNull
+import java.io.File
+import java.util.UUID
+import java.util.concurrent.ConcurrentHashMap
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.withContext
+import kotlinx.serialization.Serializable
+import okio.Buffer
+import okio.ByteString
+import okio.ByteString.Companion.toByteString
+
+/**
+ * Keeps a file while it is on its way into the vault, sealed like the outbox.
+ * Android may end an app that is not in front, and with it an upload; the job
+ * [schedule] starts then takes it up again, under the key of the first attempt,
+ * so the server stores it once. iOS has no such thing: an upload that breaks
+ * off there is repeated by hand. What a person sees fail is repeated by hand
+ * here too and not kept.
+ */
+class DocumentUploads(
+    private val repository: DocumentsRepository,
+    /** Null: nothing is kept. */
+    private val directory: File?,
+    private val cipher: OutboxPayloadCiphering?,
+    private val currentOwner: () -> String?,
+    private val dispatcher: CoroutineDispatcher = Dispatchers.IO,
+) {
+    /** Asks the system for a job that calls [resume] once there is a network. */
+    var schedule: (() -> Unit)? = null
+
+    /** A file that was kept is given up: the server refused it, or a week went by. */
+    var onGivenUp: (suspend () -> Unit)? = null
+
+    /** Under way in this process. The job leaves them alone. */
+    private val active: MutableSet<String> = ConcurrentHashMap.newKeySet()
+
+    @Serializable
+    private data class Header(
+        val owner: String,
+        val key: String,
+        val keptAt: WireDate,
+        val filename: String,
+        val mimeType: String,
+        val title: String?,
+        val kind: DocumentKind?,
+        val documentDate: String?,
+        val episodeIds: List<String>,
+        val defersAIRead: Boolean,
+    )
+
+    /** Runs [send] with the key of this upload. The file is kept until it ends, one way or the other. */
+    suspend fun <Outcome> keeping(draft: DocumentUploadDraft, send: suspend (IdempotencyKey) -> Outcome): Outcome {
+        val key = IdempotencyKey()
+        val name = keep(draft, key)
+        try {
+            return send(key)
+        } finally {
+            withContext(NonCancellable) { if (name != null) forget(name) }
+        }
+    }
+
+    /** Null when it could not be kept. The upload goes on without it. */
+    private suspend fun keep(draft: DocumentUploadDraft, key: IdempotencyKey): String? = withContext(dispatcher) {
+        val folder = directory ?: return@withContext null
+        val seal = cipher ?: return@withContext null
+        val owner = currentOwner() ?: return@withContext null
+        val name = "${UUID.randomUUID()}$suffix"
+        val header = encodeJSON(
+            Header(
+                owner, key.raw, HLClock.now(), draft.filename, draft.mimeType, draft.title, draft.kind, draft.documentDate, draft.episodeIds,
+                draft.defersAIRead,
+            ),
+        )
+        active += name
+        val written = tryOrNull {
+            folder.mkdirs()
+            val plain = Buffer().writeInt(header.size).write(header).write(draft.data).readByteString()
+            // Under another name first: half a file is never found.
+            val part = File(folder, "$name.part")
+            part.writeBytes(seal.encrypt(plain).toByteArray())
+            check(part.renameTo(File(folder, name)))
+        }
+        if (written == null) {
+            active -= name
+            HLLog.storage.warning("Document upload not kept, it goes on without")
+            return@withContext null
+        }
+        schedule?.invoke()
+        name
+    }
+
+    private suspend fun forget(name: String) = withContext(dispatcher) {
+        directory?.let { File(it, name).delete() }
+        active -= name
+    }
+
+    private enum class Outcome { settled, later, notOurs }
+
+    /** Sends what an earlier process left behind. False when something is still left for later. What belongs to another account waits for its sign-in. */
+    suspend fun resume(): Boolean {
+        val names = withContext(dispatcher) { directory?.list()?.filter { it.endsWith(suffix) } }.orEmpty()
+        var isDone = true
+        for (name in names) {
+            if (!active.add(name)) {
+                isDone = false
+                continue
+            }
+            var outcome = Outcome.later
+            try {
+                outcome = send(name)
+            } finally {
+                withContext(NonCancellable) { if (outcome == Outcome.settled) forget(name) else active -= name }
+            }
+            if (outcome == Outcome.later) isDone = false
+        }
+        return isDone
+    }
+
+    private suspend fun send(name: String): Outcome {
+        val (header, data) = try {
+            withContext(dispatcher) { open(File(checkNotNull(directory), name)) }
+        } catch (cancellation: CancellationException) {
+            throw cancellation
+        } catch (error: Exception) {
+            // No answer about the key is not "no key".
+            return if (error is CipherError.KeyUnavailable) Outcome.later else Outcome.settled
+        }
+        // Nobody else's file is sent, and nobody else's thrown away.
+        if (header.owner != currentOwner()) return Outcome.notOurs
+        if (HLClock.now().timeIntervalSince(header.keptAt) > longestWait) return giveUp()
+        val draft = DocumentUploadDraft(
+            data, header.filename, header.mimeType, header.title, header.kind, header.documentDate, header.episodeIds, header.defersAIRead,
+        )
+        return try {
+            withContext(RequestOwnerBinding(header.owner)) { repository.upload(draft, usage = null, idempotencyKey = IdempotencyKey(header.key)) }
+            Outcome.settled
+        } catch (cancellation: CancellationException) {
+            throw cancellation
+        } catch (_: DocumentUploadDuplicate) {
+            Outcome.settled
+        } catch (error: Exception) {
+            when (error) {
+                is DocumentUploadError.FileTooLarge, is DocumentUploadError.QuotaExceeded, is DocumentUploadError.UnsupportedType -> giveUp()
+                is HLError -> if (DocumentsRepository.isModuleDisabled(error)) giveUp() else Outcome.later
+                else -> Outcome.later
+            }
+        }
+    }
+
+    private suspend fun giveUp(): Outcome {
+        HLLog.storage.warning("Document upload given up")
+        onGivenUp?.invoke()
+        return Outcome.settled
+    }
+
+    private fun open(file: File): Pair<Header, ByteString> {
+        val plain = Buffer().write(checkNotNull(cipher).decrypt(file.readBytes().toByteString()))
+        val header = decodeJSON<Header>(plain.readByteArray(plain.readInt().toLong()))
+        return header to plain.readByteString()
+    }
+
+    /** Signed out: nothing of the account stays. */
+    suspend fun clear() = withContext(dispatcher) {
+        directory?.listFiles()?.forEach { it.delete() }
+        Unit
+    }
+
+    companion object {
+        private const val suffix = ".upload"
+
+        /** What a file that was given up is called among the writes that were. */
+        const val discardKind = "uploadDocument"
+
+        /** Seconds. The same week the outbox gives a write. */
+        private const val longestWait = 7.0 * 24 * 60 * 60
+    }
+}

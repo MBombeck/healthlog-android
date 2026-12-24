@@ -1,7 +1,9 @@
 package dev.healthlog.android.repositories
 
 import dev.healthlog.android.cache.CacheKey
+import dev.healthlog.android.cache.MeasurementRecentLimits
 import dev.healthlog.android.cache.MeasurementSeriesWindows
+import dev.healthlog.android.cache.SWRCoordinator
 import dev.healthlog.android.models.Measurement
 import dev.healthlog.android.models.MeasurementAggregator
 import dev.healthlog.android.models.MeasurementAvailabilityDTO
@@ -11,21 +13,26 @@ import dev.healthlog.android.models.MeasurementSource
 import dev.healthlog.android.models.MetricKind
 import dev.healthlog.android.models.availabilitySummaryKey
 import dev.healthlog.android.models.isCumulative
+import dev.healthlog.android.models.prefersSeriesForRecent
 import dev.healthlog.android.models.wire
 import dev.healthlog.android.services.APIRequest
 import dev.healthlog.android.util.tryOrNull
 import kotlinx.coroutines.CancellationException
 
 suspend fun MeasurementsRepository.recent(limit: Int = 50): List<Measurement> =
-    swr?.fetchCachingFirst(CacheKey.MeasurementsRecent(limit)) { fetchRecentDirect(limit) } ?: fetchRecentDirect(limit)
+    listCache(limit)?.fetchCachingFirst(CacheKey.MeasurementsRecent(limit)) { fetchRecentDirect(limit) } ?: fetchRecentDirect(limit)
 
-private suspend fun MeasurementsRepository.fetchRecentDirect(limit: Int): List<Measurement> {
+/** Only a length a write clears again is stored, see [MeasurementRecentLimits]. */
+internal fun MeasurementsRepository.listCache(limit: Int): SWRCoordinator? = swr?.takeIf { MeasurementRecentLimits.isCached(limit) }
+
+internal suspend fun MeasurementsRepository.fetchRecentDirect(limit: Int): List<Measurement> {
     val response = api.send(APIRequest.get<MeasurementListWireResponse>("/api/measurements", query = listOf("limit" to "$limit")))
     return MeasurementAggregator.mergeBloodPressure(response.measurements)
 }
 
 /** The newest readings of one kind. Blood pressure is two rows on the wire and one here. */
 suspend fun MeasurementsRepository.recent(kind: MetricKind, limit: Int = 400): List<Measurement> {
+    if (kind.prefersSeriesForRecent) return recentCumulative(kind, limit)
     if (kind == MetricKind.bloodPressure) return recentBloodPressurePairScoped(limit)
     val typeKey = kind.availabilitySummaryKey
     // A kind that adds up over the day is asked for by day: the server sums it.
@@ -50,7 +57,7 @@ internal suspend fun MeasurementsRepository.recentKindScoped(
     var cacheType = if (groupByDay) "$typeKey:day" else typeKey
     if (sourceEq != null) cacheType += ":src:${sourceEq.wire.rawValue}"
     val rows = try {
-        swr?.fetchCachingFirst(CacheKey.MeasurementsRecentKind(cacheType, limit), fetch = fetch) ?: fetch()
+        listCache(limit)?.fetchCachingFirst(CacheKey.MeasurementsRecentKind(cacheType, limit), fetch = fetch) ?: fetch()
     } catch (cancellation: CancellationException) {
         throw cancellation
     } catch (_: Exception) {
@@ -116,5 +123,4 @@ internal val MetricKind.seriesKindKey: String
         else -> rawValue
     }
 
-// omitted: recentCumulative: steps are read from their series; that comes with the page for steps
 // omitted: state, deriveState: the tiles of the home page

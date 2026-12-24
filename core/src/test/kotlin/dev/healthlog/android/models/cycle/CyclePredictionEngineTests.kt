@@ -116,7 +116,7 @@ class CyclePredictionEngineTests {
         )
         val factors = Engine.adherenceFactors(
             lastStart = start,
-            estimatedLength = 28,
+            estimatedLength = 28.0,
             dayLogs = logs,
             today = start,
             tuning = Engine.Tuning.default
@@ -133,7 +133,7 @@ class CyclePredictionEngineTests {
         val start = "2024-01-01"
         val factors = Engine.adherenceFactors(
             lastStart = start,
-            estimatedLength = 28,
+            estimatedLength = 28.0,
             dayLogs = emptyList(),
             today = start,
             tuning = Engine.Tuning.default

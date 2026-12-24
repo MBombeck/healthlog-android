@@ -6,6 +6,7 @@ import dev.healthlog.android.World
 import dev.healthlog.android.cache.SWRCache
 import dev.healthlog.android.cache.SWRCoordinator
 import dev.healthlog.android.context
+import dev.healthlog.android.designsystem.IcuFormats
 import dev.healthlog.android.repositories.CycleRepository
 import dev.healthlog.android.repositories.ModuleGateRepository
 import dev.healthlog.android.repositories.SettingsRepository
@@ -14,6 +15,7 @@ import dev.healthlog.android.services.CycleGate
 import dev.healthlog.android.services.ReachabilityProviding
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.InMemoryUserDefaults
+import dev.healthlog.android.util.LocaleFormats
 import java.time.Instant
 import java.time.ZoneId
 import java.util.concurrent.Executors
@@ -42,17 +44,20 @@ abstract class WellbeingStoreTest {
     val server = TestServer()
 
     private val main = Executors.newSingleThreadExecutor().asCoroutineDispatcher()
+    private val formats = LocaleFormats.current
     protected val world by lazy { World(server) }
 
     @Before
     fun useMain() {
         Dispatchers.setMain(main)
+        LocaleFormats.current = IcuFormats
         HLClock.hold(now, ZoneId.of("Europe/Berlin"))
     }
 
     @After
     fun releaseMain() {
         HLClock.release()
+        LocaleFormats.current = formats
         Dispatchers.resetMain()
         main.close()
     }

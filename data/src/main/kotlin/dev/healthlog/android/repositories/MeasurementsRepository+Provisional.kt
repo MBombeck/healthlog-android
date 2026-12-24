@@ -35,11 +35,11 @@ internal suspend fun MeasurementsRepository.updateProvisional(localID: String, p
         is PendingRewrite.Absent -> {
             val serverID = writes.landedServerID(forEntity = localID)
                 ?: throw HLError.Server(status = 404, code = "measurement.notFound", message = "Not a stored measurement")
-            update(id = serverID, patch = patch, kind = kind, diastolicId = writes.landedServerID(forEntity = diastolicKey(localID)))
+            update(id = serverID, patch = patch, kind = kind, diastolicId = writes.landedDiastolicID(localID))
         }
         is PendingRewrite.GoingOut -> {
             val payload = MeasurementOutboxPayloads.UpdateMeasurement(
-                id = localID, patch = patch, kind = kind, diastolicId = writes.landedServerID(forEntity = diastolicKey(localID)), diastolicValue = patch.diastolic, glucoseContext = patch.glucoseContext,
+                id = localID, patch = patch, kind = kind, diastolicId = writes.landedDiastolicID(localID), diastolicValue = patch.diastolic, glucoseContext = patch.glucoseContext,
             )
             writes.enqueueDependent(
                 OutboxQueue.Operation(kind = OutboxKind.updateMeasurement, payload = OutboxQueue.Payloads.encode(payload)), on = localID,
@@ -61,6 +61,9 @@ suspend fun MeasurementsRepository.withdrawQueuedDelete(ids: List<String>): Pend
         else -> false
     }
 }
+
+/** The id the server gave the lower value of a reading this phone had named [localID]. */
+internal suspend fun OutboxQueue.landedDiastolicID(localID: String): String? = landedServerID(forEntity = diastolicKey(localID))
 
 /** Where the id of the lower value stands. The reading itself goes by that of the upper one. */
 private fun diastolicKey(localID: String): String = "$localID/diastolic"

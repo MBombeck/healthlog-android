@@ -32,7 +32,9 @@ class OutboxRecordsTests : RecordRepositoryTest() {
             currentUserProvider = { "hermetic-user" }, pause = {},
         ).runOnce()
         assertEquals(0, world.outbox.pendingCount())
-        assertEquals(key, server.requests.single().headers["Idempotency-Key"])
+        val sent = server.requests.single()
+        // As on iOS a deletion has none: twice is as good as once.
+        assertEquals(key.takeIf { sent.method != "DELETE" }, sent.headers["Idempotency-Key"])
     }
 
     @Test

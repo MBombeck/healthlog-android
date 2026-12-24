@@ -256,9 +256,16 @@ class DoseSafetyTest {
             } while (server.requests.size != asked || store.isLoading)
         }
 
+        private suspend fun quiet() {
+            do delay(20) while (replay.isRunning)
+        }
+
         suspend fun sendWhatWaits() {
+            // A pass the queue asked for by itself may be the one that does the work.
+            quiet()
             now = now.plusSeconds(120)
             replay.runOnce()
+            quiet()
             store.load(force = true)
         }
 

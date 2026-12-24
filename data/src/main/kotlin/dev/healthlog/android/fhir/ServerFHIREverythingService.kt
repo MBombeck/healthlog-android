@@ -8,12 +8,15 @@ import dev.healthlog.android.util.queryItems
 import dev.healthlog.android.util.stringValue
 import dev.healthlog.android.util.swiftInt
 import dev.healthlog.android.util.url
+import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
+import kotlinx.serialization.json.JsonNull
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.JsonUnquotedLiteral
 
 /**
  * The record as FHIR, `GET /api/fhir/Patient/$everything`, page by page and put
@@ -89,10 +92,12 @@ class ServerFHIREverythingService(private val api: APIClientProtocol) {
                 .mapNotNull { (name, value) -> value?.let { name to it } }.ifEmpty { null }
         }
 
+        @OptIn(ExperimentalSerializationApi::class)
         private fun sorted(element: JsonElement): JsonElement = when (element) {
             is JsonObject -> JsonObject(element.toSortedMap().mapValues { sorted(it.value) })
             is JsonArray -> JsonArray(element.map(::sorted))
-            is JsonPrimitive -> element
+            // Written as a number it would lose its last zero, and 1.10 says how exactly somebody measured.
+            is JsonPrimitive -> if (element.isString || element is JsonNull) element else JsonUnquotedLiteral(element.content)
         }
     }
 }

@@ -23,7 +23,9 @@ internal suspend fun OutboxReplayService.dispatchMeasurements(op: OutboxQueue.Op
         OutboxKind.updateMeasurement -> {
             val p = decode<MeasurementOutboxPayloads.UpdateMeasurement>(op)
             measurementsRepo.replayUpdate(
-                id = resolveEntityId(p.id, op), patch = p.patch, kind = p.kind, idempotencyKey = key, diastolicId = p.diastolicId,
+                id = resolveEntityId(p.id, op), patch = p.patch, kind = p.kind, idempotencyKey = key,
+                // The reading may have landed a moment ago, in this very pass.
+                diastolicId = p.diastolicId ?: outbox.landedDiastolicID(p.id),
                 diastolicValue = p.diastolicValue, glucoseContext = p.glucoseContext,
             )
         }

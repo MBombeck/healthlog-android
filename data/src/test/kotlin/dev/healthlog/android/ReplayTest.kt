@@ -105,7 +105,7 @@ abstract class ReplayTest {
             // The world of iOS answers by the address. The same one twice is answered in order.
             val match = synchronized(left) { left.firstOrNull { address(it) == address(request) }?.also { left.remove(it) } }
             if (match == null) {
-                Answer(599)
+                Answer(599, """{"data":null,"error":"not in the recording: ${address(request)}"}""")
             } else {
                 val body = bytes(match.getValue("response"))
                 val headers = if (body.startsWith("%PDF")) mapOf("Content-Type" to "application/pdf") else emptyMap()

@@ -45,10 +45,6 @@ class OverviewLogoutTest {
     /** What stays, with the reason. */
     private val kept = mapOf(
         "CoachCadenceSuggestionsStore.dismissedIDs" to "the answers are about the phone, as on iOS",
-        "AIConsentStore.revision" to "counts the changes, the wipe itself is one",
-        "AIConsentStore.explicitPromptToken" to "counts how often somebody asked for the question",
-        "AIConsentStore.lastCheckedProvider" to "which one was asked about last, as on iOS",
-        "AIConsentStore.lastResult" to "the same",
         "DismissedHintsStore.isFlushing" to "true only while a request runs, and the one who started it takes it back",
         "DailyBriefingStore.revalidationDelays" to "how long it waits, holds nothing of an account",
         "DashboardLayoutStore.writeGeneration" to "counts the saves; the sign-out counts as well, so a save on its way lands nowhere",

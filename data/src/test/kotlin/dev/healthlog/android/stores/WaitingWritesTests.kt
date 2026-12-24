@@ -255,7 +255,7 @@ class WaitingWritesTests : StoreTest() {
         goOffline()
         assertNull(store.add(manufacturer = "Mounjaro", doseStrength = "5 mg", dispensedAt = bought, firstUsedAt = bought.plusSeconds(3600), notes = null))
         val row = """{"id":"box-1","medicationId":"med-1","manufacturer":"Mounjaro","doseStrength":"5 mg","containerType":"PEN","state":"ACTIVE","unitsTotal":4,"unitsRemaining":4,"purchasedAt":"2026-11-20T08:00:00.000Z",$stamps}"""
-        server.answer = { Answer.data(if (it.method == "GET") """{"items":[$row]}""" else row) }
+        server.answer = { Answer.data(if (it.method == "GET") """{"items":[$row],"meta":{"total":1}}""" else row) }
         server.requests.clear()
         store.load()
         assertEquals(1, store.pens.size)

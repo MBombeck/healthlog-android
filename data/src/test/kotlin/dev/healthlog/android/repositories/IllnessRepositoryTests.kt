@@ -226,7 +226,7 @@ class IllnessRepositoryTests : RecordRepositoryTest() {
     fun `an ongoing condition has no end, and that is not the area being off`() = runBlocking<Unit> {
         server.answer = { Answer(422, """{"data":null,"error":"Ongoing condition cannot be resolved","errorCode":"illness.episode.chronic-no-resolve"}""") }
         val refused = checkNotNull(failure { repository.resolveEpisode("e1") })
-        assertEquals(listOf("POST /api/illness/episodes/e1/resolve"), server.asked)
+        assertEquals(listOf("PATCH /api/illness/episodes/e1/resolve"), server.asked)
         assertTrue("$refused", IllnessRepository.isChronicNoResolve(refused))
         assertFalse(IllnessRepository.isIllnessDisabled(refused))
     }

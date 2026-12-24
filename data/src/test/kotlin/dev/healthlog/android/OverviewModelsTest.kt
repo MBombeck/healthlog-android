@@ -195,6 +195,11 @@ class OverviewModelsTest {
 
     private fun told(row: JsonObject): Map<String, String> = row.getValue("told").jsonObject.mapValues { it.value.jsonPrimitive.content }
 
+    /** An answer without an id gets one made up on each side, another one every time. */
+    private fun withoutOwnIds(text: String, json: JsonElement): String = ownId.replace(text) { if (it.value in json.toString()) it.value else "an id of its own" }
+
+    private val ownId = Regex("[0-9A-F]{8}(-[0-9A-F]{4}){3}-[0-9A-F]{12}")
+
     @Test
     fun `every field of every model`() {
         val wrong = cases("models").flatMap { row ->
@@ -204,7 +209,7 @@ class OverviewModelsTest {
             val lines = when {
                 "told" !in row -> if (value == null) emptyList() else listOf("iOS refuses it")
                 value == null -> listOf("refused here")
-                else -> differences(told(row), tell(value))
+                else -> differences(told(row).mapValues { withoutOwnIds(it.value, json) }, tell(value).mapValues { withoutOwnIds(it.value, json) })
             }
             lines.map { "$type.$it" to json }
         }
@@ -220,9 +225,10 @@ class OverviewModelsTest {
             when {
                 value == null || type in onlyRead -> emptyList()
                 else -> {
-                    val here = tryOrNull { hlJson.encodeToJsonElement(models.getValue(type), value) }
-                    if (here != null && canonical(here) == canonical(row.getValue("written"))) emptyList()
-                    else listOf("$type: iOS ${canonical(row.getValue("written"))}, here ${here?.let(::canonical)}" to row.getValue("json"))
+                    val json = row.getValue("json")
+                    val here = tryOrNull { hlJson.encodeToJsonElement(models.getValue(type), value) }?.let { withoutOwnIds(canonical(it), json) }
+                    val there = withoutOwnIds(canonical(row.getValue("written")), json)
+                    if (here == there) emptyList() else listOf("$type: iOS $there, here $here" to json)
                 }
             }
         }

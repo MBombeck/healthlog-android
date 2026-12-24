@@ -12,6 +12,7 @@ internal fun MedicalSourceCatalog.ids(topic: MedicalSourceTopic): List<MedicalSo
         MedicalSourceTopic.AiAssistant -> listOf(MedicalSourceID.esh2023Hypertension, MedicalSourceID.ada2024Glycemic, MedicalSourceID.who2020PhysicalActivity, MedicalSourceID.aasm2015AdultSleep, MedicalSourceID.who2011Waist, MedicalSourceID.escEas2019Dyslipidaemia)
         MedicalSourceTopic.PulsePressureMAP -> listOf(MedicalSourceID.statpearlsPulsePressure, MedicalSourceID.statpearlsMap)
         MedicalSourceTopic.BloodPressureClassification -> listOf(MedicalSourceID.esh2023Hypertension, MedicalSourceID.esc2024Bp, MedicalSourceID.accAha2017Bp)
+        MedicalSourceTopic.HomeBloodPressure -> listOf(MedicalSourceID.esh2021HomeBloodPressure, MedicalSourceID.esh2023Hypertension)
         MedicalSourceTopic.Bmi -> listOf(MedicalSourceID.who2000Bmi, MedicalSourceID.who2011Waist)
         is MedicalSourceTopic.DerivedScore -> derivedScoreSources(topic.name)
         MedicalSourceTopic.HealthStatus -> emptyList()
@@ -68,6 +69,7 @@ fun MedicalSourceCatalog.sourcesForMetric(kind: MetricKind): List<MedicalSourceI
         MetricKind.walkingSteadiness, MetricKind.falls, MetricKind.stairAscentSpeed, MetricKind.stairDescentSpeed -> listOf(MedicalSourceID.appleWalkingSteadiness)
         MetricKind.walkingSpeed, MetricKind.walkingAsymmetry, MetricKind.walkingDoubleSupport, MetricKind.walkingStepLength -> listOf(MedicalSourceID.studenski2011GaitSpeed, MedicalSourceID.appleWalkingSteadiness)
         MetricKind.breathingDisturbances -> listOf(MedicalSourceID.appleSleepApnea)
+        MetricKind.hypertensionEvent -> listOf(MedicalSourceID.appleHypertension)
         MetricKind.boneMass -> listOf(MedicalSourceID.icrp89ReferenceMan)
         MetricKind.timeInDaylight -> listOf(MedicalSourceID.who2020PhysicalActivity)
         MetricKind.exerciseMinutes, MetricKind.standMinutes, MetricKind.standHours -> listOf(MedicalSourceID.who2020PhysicalActivity)
@@ -130,10 +132,16 @@ private fun personalRecordSources(kind: MetricKind): List<MedicalSourceID> =
 fun MedicalSourceCatalog.methodologyKey(topic: MedicalSourceTopic): String? =
     when (topic) {
         MedicalSourceTopic.Correlations -> "sources.method.correlations"
-        is MedicalSourceTopic.Metric -> if (sourcesForMetric(topic.kind).isEmpty()) null else "sources.method.metricExplainer"
+        is MedicalSourceTopic.Metric -> when {
+            // The notification has no typical range the text about a metric could mean.
+            topic.kind == MetricKind.hypertensionEvent -> "sources.method.hypertensionNotification"
+            sourcesForMetric(topic.kind).isEmpty() -> null
+            else -> "sources.method.metricExplainer"
+        }
         MedicalSourceTopic.AiAssistant -> "sources.method.aiAssistant"
         MedicalSourceTopic.PulsePressureMAP -> "sources.method.pulsePressureMAP"
         MedicalSourceTopic.BloodPressureClassification -> "sources.method.bpClassification"
+        MedicalSourceTopic.HomeBloodPressure -> null
         MedicalSourceTopic.Bmi -> "sources.method.bmi"
         is MedicalSourceTopic.DerivedScore -> "sources.method.derivedScores"
         MedicalSourceTopic.HealthStatus -> "sources.method.healthStatus"
@@ -174,6 +182,7 @@ val MedicalSourceCatalog.allMethodologyKeys: List<Pair<String, String>>
         "sources.methodTitle.sleepRhythm" to "sources.method.sleepRhythm",
         "sources.methodTitle.breathing" to "sources.method.breathing",
         "sources.methodTitle.ecgRhythm" to "sources.method.ecgRhythm",
+        "sources.methodTitle.hypertensionNotification" to "sources.method.hypertensionNotification",
         "sources.methodTitle.medicationCompliance" to "sources.method.medicationCompliance",
         "sources.methodTitle.glp1PK" to "sources.method.glp1PK",
         "sources.methodTitle.titration" to "sources.method.titration",

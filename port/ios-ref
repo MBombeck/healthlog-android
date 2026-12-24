@@ -1,6 +1,6 @@
 # The iOS release this app corresponds to. Read by port/portmap.py and by CI.
-version=1.7.3
-commit=c5bd51495b97c558112546c95258f9f5786700e1
+version=1.8.0
+commit=42dd18d9a
 repository=MBombeck/healthlog-iOS
 # The first pass is complete: from now on a row that is still "open" fails the build.
 first_pass_complete=true

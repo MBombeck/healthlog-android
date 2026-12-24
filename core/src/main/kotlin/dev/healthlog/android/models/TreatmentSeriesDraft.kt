@@ -41,6 +41,15 @@ data class TreatmentSeriesDraft(
         else -> this
     }
 
+    /**
+     * An entry left the address book: both people let go of it, except where the
+     * series already names it, see [PractitionerEntry.choice].
+     */
+    fun forgettingPractitioner(id: String, editing: TreatmentSeriesDTO?): TreatmentSeriesDraft = copy(
+        prescriberId = PractitionerEntry.choice(prescriberId, afterDeleting = id, original = editing?.prescriber?.id),
+        performerId = PractitionerEntry.choice(performerId, afterDeleting = id, original = editing?.performer?.id),
+    )
+
     /** The conditions go as a set or as one, never as both. */
     fun createBody(calendar: Calendar = Calendar.current, multipleConditions: Boolean = false): TreatmentSeriesWrite {
         val trimmedNote = note.trimmingWhitespacesAndNewlines()
@@ -125,34 +134,5 @@ data class TreatmentSeriesDraft(
     }
 }
 
-/** A session: when it is, how it went and which series it belongs to. */
-data class SeriesVisitDraft(val occurredAt: Instant, val status: String, val seriesId: String?) {
-    fun createBody(kind: String?) = SeriesVisitCreate(occurredAt = occurredAt, status = status, kind = kind, seriesId = seriesId)
-
-    fun patch(against: EncounterDTO): SeriesVisitUpdate {
-        val before = of(editing = against)
-        return SeriesVisitUpdate(
-            occurredAt = if (occurredAt != before.occurredAt) RecordPatchField.Set(occurredAt) else RecordPatchField.Unchanged,
-            status = if (status != before.status) RecordPatchField.Set(status) else RecordPatchField.Unchanged,
-            seriesId = when (seriesId) {
-                before.seriesId -> RecordPatchField.Unchanged
-                null -> RecordPatchField.Clear
-                else -> RecordPatchField.Set(seriesId)
-            },
-        )
-    }
-
-    companion object {
-        /** In the order of the web. */
-        val statuses = listOf("PLANNED", "DONE", "CANCELLED", "NO_SHOW")
-
-        /** Booked when it lies ahead, done otherwise. */
-        fun of(newIn: String?, at: Instant = HLClock.now(), now: Instant = HLClock.now()) =
-            SeriesVisitDraft(occurredAt = at, status = if (at > now) "PLANNED" else "DONE", seriesId = newIn)
-
-        fun of(editing: EncounterDTO) =
-            SeriesVisitDraft(occurredAt = editing.occurredAt, status = editing.status ?: "DONE", seriesId = editing.series?.id)
-    }
-}
-
 // inlined: toggleCondition: `togglingCondition`, a draft is a value here
+// inlined: forgetPractitioner: `forgettingPractitioner`, the same

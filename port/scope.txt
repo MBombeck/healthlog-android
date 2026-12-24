@@ -795,3 +795,20 @@ HealthLog/Stores/CoachAboutMeStore.swift
 HealthLog/Stores/HKReadinessStore.swift
 HealthLog/Stores/SetupFlowModel.swift
 HealthLog/Stores/SetupStore.swift
+
+# What iOS 1.8.0 brought below the pages
+HealthLog/Models/BloodPressureWeek.swift
+HealthLog/Models/DailyMorning+HeroRings.swift
+HealthLog/Models/Glp1Plateau.swift
+HealthLog/Models/LifeEvent.swift
+HealthLog/Models/PractitionerEntry.swift
+HealthLog/Models/Records/EmergencyProfile.swift
+HealthLog/Models/ScheduleEntry+UnreadRule.swift
+HealthLog/Models/SymptomDefinition+Management.swift
+HealthLog/Models/TimelineReadiness.swift
+HealthLog/Models/Vaccination.swift
+HealthLog/Models/VaccinationRecords.swift
+HealthLog/Models/Visit.swift
+HealthLog/Models/VisitQuestions.swift
+HealthLog/Models/VisitWrite.swift
+HealthLog/Models/WorkoutHeartRateZones.swift

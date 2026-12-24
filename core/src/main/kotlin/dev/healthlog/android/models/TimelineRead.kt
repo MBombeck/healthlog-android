@@ -122,6 +122,8 @@ data class TimelineItem(
     val sub: String? = null,
     /** Shared by the items of one medication. */
     val group: String? = null,
+    /** How exactly the dates are known: a life event may name a month or a year only. Everything else is dated to the day. */
+    val precision: LifeEventPrecision = LifeEventPrecision.day,
 ) {
     val isSpan: Boolean
         get() = open || (end != null && end != start)
@@ -137,6 +139,7 @@ data class TimelineItem(
             label = c.tryDecode<String>("label") ?: "",
             sub = c.tryDecode<String>("sub"),
             group = c.tryDecode<String>("group"),
+            precision = LifeEventPrecision.entries.fromRawValue(c.tryDecode<String>("precision")) ?: LifeEventPrecision.day,
         )
     }
 }

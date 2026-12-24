@@ -27,6 +27,11 @@ fun NutrientCode.Companion.tolerant(raw: String): NutrientCode = NutrientCodeSer
 val NutrientCode.Companion.serverCases: List<NutrientCode>
     get() = NutrientCode.entries.filter { it != NutrientCode.unknown }
 
-/** Whether a health store may send it. */
+/** Whether the app may send it. The rest comes only from a supplement, a meal of Health Connect or an access token. */
 val NutrientCode.isSyncable: Boolean
-    get() = this != NutrientCode.dha && this != NutrientCode.epa && this != NutrientCode.unknown
+    get() = when (this) {
+        NutrientCode.dha, NutrientCode.epa, NutrientCode.alcohol, NutrientCode.chloride, NutrientCode.folicAcid, NutrientCode.transFat,
+        NutrientCode.unsaturatedFat, NutrientCode.energyFromFat, NutrientCode.unknown,
+        -> false
+        else -> true
+    }

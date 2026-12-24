@@ -48,6 +48,19 @@ object LabUnit {
     fun offersNoUnit(current: String? = null, defaults: UserDefaults = UserDefaults.standard): Boolean =
         isUnity(current) || KnownServerVersion.isAtLeast(noUnitMinimumServerVersion, defaults = defaults)
 
+    /**
+     * Two spellings of one unit, as the server reads them: spaces, the micro sign
+     * and the case of the litre aside ("mg/dl" is "mg/dL"). Any other case
+     * counts: "mIU/L" is not "MIU/L", and "g/L" is not the "G/L" of a blood count.
+     */
+    fun sameSpelling(lhs: String, rhs: String): Boolean {
+        fun fold(unit: String): String = unit.filterNot { it.isWhitespace() }.replace('\u03BC', '\u00B5')
+            .replace(perLitre) { "/${it.groupValues[1].lowercase(Locale.ROOT)}L" }
+        return fold(lhs) == fold(rhs)
+    }
+
+    private val perLitre = Regex("/([dDmM\u00B5]?)[lL]$")
+
     // MARK: The unit of a marker
 
     /** The first server where a marker made from a result in words can take a unit later. */

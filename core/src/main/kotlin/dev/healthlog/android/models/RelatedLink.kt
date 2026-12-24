@@ -35,11 +35,11 @@ data class RelatedLink(
         vaccination("vaccination"),
         ;
 
-        /** A visit and a vaccination have no page of their own. */
+        /** Kinds whose row opens a page. A vaccination's does not yet, so it stands as a plain row. */
         val opensInApp: Boolean
             get() = when (this) {
-                labResult, document, conditionEpisode, medication -> true
-                encounter, vaccination -> false
+                labResult, document, conditionEpisode, medication, encounter -> true
+                vaccination -> false
             }
 
         val icon: String

@@ -140,6 +140,11 @@ data class SeizureTypeWrite(
     val ilaeType: SeizureIlaeType? = null,
     val usualDurationSec: RecordPatchField<Int> = RecordPatchField.Unchanged,
     val archived: Boolean? = null,
+    val rescuePlan: RecordPatchField<String> = RecordPatchField.Unchanged,
+    val rescueMedicationId: RecordPatchField<String> = RecordPatchField.Unchanged,
+    val rescueDoseAmount: RecordPatchField<Double> = RecordPatchField.Unchanged,
+    val rescueDoseUnit: RecordPatchField<String> = RecordPatchField.Unchanged,
+    val rescueRoute: RecordPatchField<SeizureRescueRoute> = RecordPatchField.Unchanged,
 ) {
     companion object {
         const val labelMax = 40
@@ -153,6 +158,11 @@ data class SeizureTypeWrite(
             c.encodeIfPresent(value.ilaeType, "ilaeType")
             value.usualDurationSec.encode(into = c, forKey = "usualDurationSec")
             c.encodeIfPresent(value.archived, "archived")
+            value.rescuePlan.encode(into = c, forKey = "rescuePlan")
+            value.rescueMedicationId.encode(into = c, forKey = "rescueMedicationId")
+            value.rescueDoseAmount.encode(into = c, forKey = "rescueDoseAmount")
+            value.rescueDoseUnit.encode(into = c, forKey = "rescueDoseUnit")
+            value.rescueRoute.encode(into = c, forKey = "rescueRoute")
         }
     }
 }

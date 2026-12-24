@@ -40,6 +40,13 @@ data class DailyAsk(
         serverSetup("server_setup"),
         emergencyWallet("emergency_wallet"),
         sleepRating("sleep_rating"),
+
+        /**
+         * The week of blood pressure, offered once after a hypertension notice of
+         * the watch. A consent: "Yes" opens the sheet that starts it, "No" is the
+         * server's to keep.
+         */
+        bloodPressureWeekOffer("bp_week_offer"),
     }
 
     val kindToken: Kind?

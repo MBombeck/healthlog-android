@@ -49,6 +49,12 @@ object ChartContextLayout {
             areas += ChartContextMarks.Span(id = span.id, range = range)
             anchors += ChartContextMarks.Anchor(at = range.start, entry = ChartContextMarks.Entry.Illness(span))
         }
+        for (notice in context.hypertensionNotices) {
+            val day = days.span(from = notice.date, through = notice.date) ?: continue
+            val at = day.start.addingTimeInterval(day.endInclusive.timeIntervalSince(day.start) / 2)
+            lines += ChartContextMarks.Line(id = notice.id, at = at)
+            anchors += ChartContextMarks.Anchor(at = at, entry = ChartContextMarks.Entry.HypertensionNotice(notice))
+        }
         val phases = mutableListOf<ChartContextMarks.PhaseSpan>()
         var hasCycle = false
         if (rangeDays <= cycleMaximumDays) {
@@ -111,7 +117,7 @@ data class ChartContextMarks(
     /** Whether the window holds cycle phases at all: then the switch shows. */
     val hasCycle: Boolean,
 ) {
-    /** One dashed line per medication mark, in the middle of its day. */
+    /** One dashed line per medication mark or notification of the watch, in the middle of its day. */
     data class Line(val id: String, val at: Instant)
 
     /** One faint wash per illness. */
@@ -124,15 +130,20 @@ data class ChartContextMarks(
     sealed interface Entry {
         data class Medication(val mark: ChartContextMedicationMark) : Entry
         data class Illness(val span: ChartContextIllnessSpan) : Entry
+        data class HypertensionNotice(val notice: ChartContextHypertensionNotice) : Entry
 
         val id: String
             get() = when (this) {
                 is Medication -> "medication:${mark.id}"
                 is Illness -> "illness:${span.id}"
+                is HypertensionNotice -> "hypertension:${notice.id}"
             }
 
         val isIllness: Boolean
             get() = this is Illness
+
+        val isHypertensionNotice: Boolean
+            get() = this is HypertensionNotice
     }
 
     /** A mark a person can open. */
@@ -187,6 +198,7 @@ object ChartContextWording {
             }
         }
         is ChartContextMarks.Entry.Medication -> medicationText(entry.mark)
+        is ChartContextMarks.Entry.HypertensionNotice -> localized("Hypertension notification")
     }
 
     private fun medicationText(mark: ChartContextMedicationMark): String {
@@ -206,10 +218,11 @@ object ChartContextWording {
         }
     }
 
-    /** The day a mark names: of a medication its day, of an illness the first one. */
+    /** The day a mark names: its own, of an illness the first one. */
     fun day(entry: ChartContextMarks.Entry): String = when (entry) {
         is ChartContextMarks.Entry.Medication -> entry.mark.date
         is ChartContextMarks.Entry.Illness -> entry.span.start
+        is ChartContextMarks.Entry.HypertensionNotice -> entry.notice.date
     }
 
     /** The key as a date, read at its anchor in UTC, so no zone moves it. The key itself when it is none. */
@@ -227,6 +240,8 @@ object ChartContextWording {
         val (href, label) = when (`for`) {
             is ChartContextMarks.Entry.Medication -> `for`.mark.href to `for`.mark.name
             is ChartContextMarks.Entry.Illness -> `for`.span.href to `for`.span.label
+            // The sentence beside it says all there is; no record behind it.
+            is ChartContextMarks.Entry.HypertensionNotice -> return null
         }
         val (kind, id) = target(href) ?: return null
         return RelatedLink(kind = kind, recordID = id, label = label, date = day(`for`))

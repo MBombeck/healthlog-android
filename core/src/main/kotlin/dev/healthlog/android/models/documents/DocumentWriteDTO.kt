@@ -219,5 +219,9 @@ data class DocumentUploadPreset(val kind: DocumentKind?, val documentDate: Strin
 
         /** No model reads pictures of an exam by itself. */
         fun imaging(day: String?): DocumentUploadPreset = DocumentUploadPreset(kind = DocumentKind.imaging, documentDate = day, defersAIRead = true)
+
+        /** A page of the vaccination card, on the day of the dose. */
+        fun vaccination(day: String?): DocumentUploadPreset =
+            DocumentUploadPreset(kind = DocumentKind.vaccination, documentDate = day, defersAIRead = false)
     }
 }

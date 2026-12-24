@@ -178,6 +178,13 @@ data class EncounterSeriesRef(
             sessionNumber = tryOrNull { c.decodeIfPresent<Int>("sessionNumber") },
             plannedSessions = tryOrNull { c.decodeIfPresent<Int>("plannedSessions") },
         )
+
+        override fun encode(value: EncounterSeriesRef, c: KeyedEncodingContainer) {
+            c.encode(value.id, "id")
+            c.encodeIfPresent(value.title, "title")
+            c.encodeIfPresent(value.sessionNumber, "sessionNumber")
+            c.encodeIfPresent(value.plannedSessions, "plannedSessions")
+        }
     }
 }
 
@@ -233,35 +240,6 @@ data class TreatmentSeriesWrite(
             value.episodeId.encode(into = c, forKey = "episodeId")
             value.episodeIds.encode(into = c, forKey = "episodeIds")
             value.note.encode(into = c, forKey = "note")
-        }
-    }
-}
-
-/** `POST /api/encounters`. [seriesId] only for a server that knows series: an older one refuses the key. */
-@Serializable
-data class SeriesVisitCreate(val occurredAt: WireDate, val status: String, val kind: String? = null, val seriesId: String? = null)
-
-/** `PATCH /api/encounters/{id}`. Clearing [seriesId] takes the visit out of its series. */
-@Serializable(with = SeriesVisitUpdate.Serializer::class)
-data class SeriesVisitUpdate(
-    val occurredAt: RecordPatchField<Instant> = RecordPatchField.Unchanged,
-    val status: RecordPatchField<String> = RecordPatchField.Unchanged,
-    val seriesId: RecordPatchField<String> = RecordPatchField.Unchanged,
-) {
-    val isEmpty: Boolean
-        get() = this == SeriesVisitUpdate()
-
-    internal object Serializer : HandWrittenCodable<SeriesVisitUpdate>("SeriesVisitUpdate") {
-        override fun init(c: KeyedDecodingContainer): SeriesVisitUpdate = throw SerializationException("SeriesVisitUpdate is only written")
-
-        override fun encode(value: SeriesVisitUpdate, c: KeyedEncodingContainer) {
-            when (val at = value.occurredAt) {
-                is RecordPatchField.Unchanged -> Unit
-                is RecordPatchField.Clear -> c.encodeNil("occurredAt")
-                is RecordPatchField.Set -> c.encodeDate(at.newValue, "occurredAt")
-            }
-            value.status.encode(into = c, forKey = "status")
-            value.seriesId.encode(into = c, forKey = "seriesId")
         }
     }
 }

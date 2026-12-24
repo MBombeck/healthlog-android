@@ -65,6 +65,13 @@ object LabsRefusal {
         else -> localized("labs.refusal.unit.general")
     }
 
+    /** The sentence for a row the commit of a scan left out. A repeat needs none: the row carries its badge. */
+    fun skippedSentence(reason: String): String? = when (reason) {
+        "unit_mismatch" -> unitMismatchSentence(reason = "")
+        "unknown_biomarker" -> localized("labs.refusal.merged")
+        else -> null
+    }
+
     fun isMarkerUnitUnset(error: Throwable): Boolean = (error as? HLError.Server)?.code == unitUnset
 
     /** The marker whose unit is missing: the linked one, else the one the typed name stands for, as the server finds it. */

@@ -154,7 +154,9 @@ fun HLCycleRing(
             Modifier.width((side - inset * 2).coerceAtLeast(0.dp)).padding(horizontal = HLSpace.sm),
             Arrangement.spacedBy(HLSpace.xs), Alignment.CenterHorizontally,
         ) {
-            HLWholeWordText(model.centerTitle, Modifier.fillMaxWidth(), Font.hlMetric(Font.TextStyle.title), Alignment.CenterHorizontally)
+            TextEnvironment(foregroundStyle = HLText.primary) {
+                HLWholeWordText(model.centerTitle, Modifier.fillMaxWidth(), Font.hlMetric(Font.TextStyle.title), Alignment.CenterHorizontally)
+            }
             TextEnvironment(foregroundStyle = HLText.secondary) {
                 HLWholeWordText(model.centerSubtitle, Modifier.fillMaxWidth(), Font.hlSubhead, Alignment.CenterHorizontally)
             }

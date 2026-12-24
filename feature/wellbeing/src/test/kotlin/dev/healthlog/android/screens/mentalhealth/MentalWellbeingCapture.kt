@@ -102,7 +102,7 @@ class MentalWellbeingCapture(variant: CaptureVariant) : WellbeingCapture(variant
     fun result() = page("16w-who5-result") {
         answer(MentalHealthInstrument.who5, listOf(2, 2, 1, 3, 2))
         tap("mentalHealth.submit")
-        waitForTag("mentalHealth.result.totalScore")
+        waitForTag("mentalHealth.result.disclaimer")
     }
 
     @Test

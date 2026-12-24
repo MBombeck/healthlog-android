@@ -125,7 +125,7 @@ class WellbeingLogoutTest {
 
     @Test
     fun moodTagCatalogStore() {
-        server.answer = { Answer.data("""{"categories":[{"key":"mine","labelKey":null,"label":"Mine","icon":"Leaf","custom":true,"tags":[]}]}""") }
+        server.answer = { Answer.data("""{"categories":[{"key":"mine","labelKey":null,"icon":"Leaf","tags":[{"key":"custom:a","label":"Garden","custom":true}]}]}""") }
         assertClearsEverything(
             create = { MoodTagCatalogStore(MoodTagCatalogRepository(World(server).api)) },
             fill = { onMain { it.load() } },

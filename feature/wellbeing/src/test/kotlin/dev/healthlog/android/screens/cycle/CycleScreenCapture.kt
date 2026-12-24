@@ -52,7 +52,7 @@ class CycleScreenCapture(variant: CaptureVariant) : WellbeingCapture(variant) {
     @Test
     fun end() = page("16-cycle-end") { world ->
         waitFor { world.container.cycleStore.insights != null }
-        scrollTo("cycle.explain.title")
+        scrollTo("cycle.explain.follicular.body")
     }
 
     @Test

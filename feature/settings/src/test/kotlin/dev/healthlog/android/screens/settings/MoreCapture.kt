@@ -22,6 +22,7 @@ import dev.healthlog.android.services.KeychainKey
 import dev.healthlog.android.stores.AppContainer
 import dev.healthlog.android.stores.MoreRoute
 import dev.healthlog.android.stores.SettingsRoute
+import dev.healthlog.android.stores.WellbeingRoute
 import dev.healthlog.android.testing.capture.CaptureVariant
 import dev.healthlog.android.testing.capture.ScreenCapture
 import dev.healthlog.android.util.AppEnvironment
@@ -57,7 +58,11 @@ class MoreCapture(private val variant: CaptureVariant) : ScreenCapture(variant) 
                 opened += uri
             }
         },
-    ) { NavigationStack(container.appRouter.morePath, root = { MoreScreen(container) }, destination = { HlMoreDestinations(it, container) }) }
+    ) { NavigationStack(container.appRouter.morePath, root = { MoreScreen(container) }, destination = {
+            // Their pages are in a module of their own, the shell knows both.
+            if (it !is WellbeingRoute) HlMoreDestinations(it, container)
+        })
+    }
 
     @Test
     fun more() {
@@ -110,7 +115,8 @@ class MoreCapture(private val variant: CaptureVariant) : ScreenCapture(variant) 
     @Test
     fun `every row of the list leads somewhere`() {
         assumeTrue(variant == CaptureVariant.englishDark)
-        val container = container()
+        val container = container().apply { moduleGate.apply(mapOf("cycle" to true)) }
+        val native = mapOf(MoreScreen.Layout.cycleRow to WellbeingRoute.cycle, MoreScreen.Layout.mentalWellbeingRow to WellbeingRoute.mentalWellbeing)
         capture("more-rows", before = {
             for (row in MoreScreen.Layout.clinicalRows + MoreScreen.Layout.recordsRows) {
                 // These two stand only where the server names them.
@@ -118,7 +124,11 @@ class MoreCapture(private val variant: CaptureVariant) : ScreenCapture(variant) 
                 val before = opened.size
                 onNodeWithTag(row.accessibilityIdentifier).performScrollTo().performClick()
                 waitForIdle()
-                assertEquals(row.id, before + 1, opened.size)
+                val page = native[row]
+                assertEquals(row.id, if (page == null) before + 1 else before, opened.size)
+                if (page != null) assertEquals(listOf<Any>(page), container.appRouter.morePath.toList())
+                runOnIdle { container.appRouter.morePath.clear() }
+                waitForIdle()
             }
             onNodeWithTag(MoreScreen.Layout.gearToolbarAccessibilityIdentifier).performScrollTo().performClick()
             waitForIdle()

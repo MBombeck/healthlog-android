@@ -102,6 +102,12 @@ def shade():
     return shell(f"dumpsys notification --noredact | grep -A60 'pkg={APP}'")
 
 
+def insistent():
+    """Whether a critical dose repeats its sound. FLAG_INSISTENT is 4; older versions write the number, newer ones the word."""
+    flags = re.search(r"channel=dose\.critical\.v1.*?flags=(\S+)", shade())
+    return flags and ("INSISTENT" in flags[1] or int(flags[1], 16) & 4)
+
+
 # MARK: - What a person does
 
 
@@ -268,6 +274,35 @@ def doze():
     return f"{seconds(entry):.0f} s after its time"
 
 
+@case("D2 a sleeping phone rings without the right as well")
+def doze_without_right():
+    fresh(exact=False)
+    at = set_medication(5)[0]
+    assert set(alarms().values()) == {"inexact"}, alarms()
+    shell("input keyevent KEYCODE_SLEEP; dumpsys battery unplug; dumpsys deviceidle enable")
+    assert "idle" in shell("dumpsys deviceidle force-idle").lower()
+    # Android may take its time with such an alarm, ten minutes at least.
+    skip_to(at + 15 * 60)
+    entry = rang(1, 120)[0]
+    settle([entry], way="inexact", outcome="shown")
+    return f"{seconds(entry):.0f} s after its time, woken by {entry['cause']}"
+
+
+@case("D3 three doses in the strictest standby bucket without the right, as it turns out")
+def bucket_without_right():
+    """Google's page and the source of Android disagree about it, so this one writes down what happens."""
+    fresh(exact=False)
+    moments = set_medication(5, 45, 85)
+    shell(f"dumpsys battery unplug; am set-standby-bucket {APP} restricted")
+    for at in moments:
+        skip_to(at + 15 * 60)
+        time.sleep(45)
+        shell(f"am set-standby-bucket {APP} restricted")
+    entries = log()
+    said = ", ".join(f"{seconds(entry):.0f} s by {entry['cause']}" for entry in entries)
+    return f"{len(entries)} of {len(moments)} came: {said}"
+
+
 @case("D3 three doses in the strictest standby bucket")
 def bucket():
     fresh()
@@ -282,7 +317,7 @@ def bucket():
     return ", ".join(f"{seconds(entry):.0f} s" for entry in entries)
 
 
-@case("D2 and D5 the right is taken away, the hourly job sets the alarms anew, and the phone still rings")
+@case("D5 the right is taken away, the hourly job sets the alarms anew, and the phone still rings")
 def without_right():
     fresh()
     shell("logcat -c")
@@ -326,6 +361,19 @@ def restart():
     return f"{len(before)} alarms"
 
 
+@case("D6 a critical dose nobody answered rings on after an update and after a restart")
+def unanswered():
+    fresh()
+    skip_to(set_medication(5, critical=True)[0] - 15)
+    rang(1, 90)
+    subprocess.run(["adb", "install", "-r", APK], check=True, capture_output=True)
+    until("after the update", lambda: NAME in shade(), 60)
+    restart_phone()
+    until("after the restart", lambda: NAME in shade(), 120)
+    assert insistent(), "it only stands"
+    assert len(log()) == 1, log()
+
+
 @case("D7 a phone nobody has unlocked since its start says that something is due, and not what")
 def locked():
     fresh()
@@ -365,6 +413,7 @@ def answer():
     shell("cmd statusbar expand-notifications")
     said = take()
     until("the notification goes", lambda: NAME not in shade(), 30)
+    until("the dose counts as taken on the phone", lambda: '"awaitsUpload":true' in shell(f"cat {FILES}/resolved-doses.json"), 10)
     shell("cmd statusbar collapse; cmd connectivity airplane-mode disable")
     assert not Server.taken, "nothing can have arrived"
     until("the server has it", lambda: Server.taken, 150)
@@ -456,11 +505,9 @@ def critical():
     assert set(alarms().values()) == {"clock"}, alarms()
     skip_to(moments[0] - 15)
     settle(rang(1, 90), way="alarmClock", outcome="shown", isCritical=True)
-    text = shade()
-    # FLAG_INSISTENT is 4. Older versions write the number, newer ones the word.
-    flags = re.search(r"channel=dose\.critical\.v1.*?flags=(\S+)", text)
-    assert flags, text[:1500]
-    assert "INSISTENT" in flags[1] or int(flags[1], 16) & 4, flags[1]
+    assert insistent(), shade()[:1500]
+    # The player of the system, with or without a loudspeaker.
+    until("the alarm sounds", lambda: re.search(r"state:started .*USAGE_ALARM", shell("dumpsys audio")), 20)
 
 
 print("\n".join(f"{state:7} {name}: {said}" for name, state, said in results))

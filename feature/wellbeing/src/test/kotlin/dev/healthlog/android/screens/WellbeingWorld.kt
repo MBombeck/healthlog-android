@@ -196,9 +196,9 @@ class WellbeingWorld(mode: Mode = Mode.filled, private val handsOutQuestions: Bo
     /** The picker does not get what is hidden or archived. */
     private fun tagCatalog(forManagement: Boolean) = """{"categories":[
         {"key":"feelings","labelKey":"mood.tagCategory.feelings","icon":"Smile","custom":false,"tags":[
-            ${tag("happy", "mood.tag.happy", "Smile")},${tag("relaxed", "mood.tag.relaxed", "Leaf")},${tag("tired", "mood.tag.tired", "Moon")},${tag("sad", "mood.tag.sad", "Frown")}]},
+            ${tag("happy", "mood.tag.happy", "Smile")},${tag("relaxed", "mood.tag.relaxed", "Leaf")},${tag("tired", "mood.tag.tired", "Moon")}${if (forManagement) "," + tag("sad", "mood.tag.sad", "Frown", """"hidden":true""") else ""}]},
         {"key":"sleep","labelKey":"mood.tagCategory.sleep","icon":"Moon","custom":false,"tags":[
-            ${tag("slept_well", "mood.tag.sleptWell", "MoonStar")}${if (forManagement) "," + tag("slept_poorly", "mood.tag.sleptPoorly", "Moon", """"hidden":true""") else ""}]},
+            ${tag("slept_well", "mood.tag.sleptWell", "MoonStar")},${tag("slept_poorly", "mood.tag.sleptPoorly", "Moon")}]},
         {"key":"factors","labelKey":"mood.tagCategory.factors","icon":"SlidersHorizontal","custom":false,"tags":[
             ${factor("factor_sleep_quality", "factorSleepQuality", "MoonStar", inverse = false)},${factor("factor_stress", "factorStress", "Zap", inverse = true)}]},
         {"key":"custom","labelKey":"mood.tagCategory.custom","icon":"Tag","custom":false,"tags":[

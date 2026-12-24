@@ -43,12 +43,14 @@ class MoodScreenCapture(variant: CaptureVariant) : WellbeingCapture(variant) {
         before(world)
     }
 
-    private fun history(name: String, mode: WellbeingWorld.Mode = WellbeingWorld.Mode.filled, before: ComposeContentTestRule.(WellbeingWorld) -> Unit = {}) =
-        screen(name, WellbeingWorld(mode), content = {
+    private fun history(name: String, mode: WellbeingWorld.Mode = WellbeingWorld.Mode.filled, before: ComposeContentTestRule.(WellbeingWorld) -> Unit = {}) {
+        val page: @Composable (WellbeingWorld) -> Unit = {
             // The page before it has read the tags.
             LaunchedEffect(Unit) { it.container.moodTagCatalogStore.load() }
             WellbeingStack(it.container, WellbeingRoute.moodHistory)
-        }, before)
+        }
+        screen(name, WellbeingWorld(mode), page, before)
+    }
 
     @Test
     fun faces() = sheet("01-mood-sheet") {}

@@ -2,3 +2,5 @@ request	flow	until	reason
 GET /api/medications/{id}/efficacy	the page of a medication	the package of the effect of a medication	the section "Effect" is not here yet; the request fills nothing else
 GET /api/medications/{id}/phase-config	the page of a medication	the reminder package	the phases of a reminder are only adjusted there, and this app sets no reminder
 GET /api/medications/resolved-slots	after a dose of another day	the reminder package	iOS silences the reminders of the other day with it; the page of the medication is loaded again either way
+GET /api/measurement-reminders	the page of the self-checks	the reminders of the preventive care	"next due" on the card of a questionnaire; nothing else there reads it
+GET /api/mental-health/wording	the page of the self-checks, only here	stays	iOS brings the questions along; this app may not, so it asks the server that offers them

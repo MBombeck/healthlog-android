@@ -1,6 +1,14 @@
 package dev.healthlog.android.screens.mentalhealth
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.core.EaseInOut
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -44,6 +52,7 @@ import dev.healthlog.android.designsystem.HlConfirmDestructive
 import dev.healthlog.android.designsystem.HlPullToRefresh
 import dev.healthlog.android.designsystem.ProgressView
 import dev.healthlog.android.designsystem.Text
+import dev.healthlog.android.designsystem.hlAnimation
 import dev.healthlog.android.designsystem.localizedString
 import dev.healthlog.android.models.mentalhealth.MentalHealthAssessmentDTO
 import dev.healthlog.android.models.mentalhealth.MentalHealthInstrument
@@ -58,6 +67,12 @@ import java.time.Instant
 object MentalWellbeingScreen {
     /** The name of a questionnaire. */
     fun instrumentTitleKey(instrument: MentalHealthInstrument): String = "mentalHealth.instrument.${instrument.keySegment}"
+
+    /** What fills the page. */
+    internal data class Step(val phase: MentalHealthStore.Phase, val isOnIntro: Boolean) {
+        /** The questions fade in over the page before them. Every other step takes its place at once. */
+        fun fades(to: Step): Boolean = isOnIntro && to.phase == phase && !to.isOnIntro
+    }
 }
 
 /** The pages behind [MentalWellbeingScreen], for the stack it lies on. */
@@ -98,15 +113,22 @@ fun MentalWellbeingScreen(
         },
     ) {
         HlPullToRefresh({ store.load() }) {
+            val fade = hlAnimation(tween<Float>(250, easing = EaseInOut))
             // Each step begins at its top.
-            key(phase, store.isOnIntro) {
+            AnimatedContent(
+                MentalWellbeingScreen.Step(phase, store.isOnIntro),
+                transitionSpec = {
+                    if (initialState.fades(to = targetState)) fadeIn(fade) togetherWith fadeOut(fade) using null else EnterTransition.None togetherWith ExitTransition.None using null
+                },
+                label = "step",
+            ) { step ->
                 HLPage {
-                    when (phase) {
+                    when (step.phase) {
                         MentalHealthStore.Phase.choose -> {
                             ChooseSection(store, openHistory, onFillInBrowser)
                             HLSyncStatusFooter(screenLoading = store.isLoading)
                         }
-                        MentalHealthStore.Phase.form -> WithWording(store) { if (store.isOnIntro) MentalWellbeingIntro(store) else MentalWellbeingForm(store) }
+                        MentalHealthStore.Phase.form -> WithWording(store) { if (step.isOnIntro) MentalWellbeingIntro(store) else MentalWellbeingForm(store) }
                         MentalHealthStore.Phase.result -> MentalWellbeingResult(store, openHistory)
                     }
                 }

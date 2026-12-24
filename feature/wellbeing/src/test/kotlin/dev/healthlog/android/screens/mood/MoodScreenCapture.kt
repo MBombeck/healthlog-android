@@ -49,7 +49,8 @@ class MoodScreenCapture(variant: CaptureVariant) : WellbeingCapture(variant) {
             LaunchedEffect(Unit) { it.container.moodTagCatalogStore.load() }
             WellbeingStack(it.container, WellbeingRoute.moodHistory)
         }
-        screen(name, WellbeingWorld(mode), page, before)
+        // The session is there before the server goes quiet.
+        screen(name, WellbeingWorld().also { it.mode = mode }, page, before)
     }
 
     @Test
@@ -104,6 +105,9 @@ class MoodScreenCapture(variant: CaptureVariant) : WellbeingCapture(variant) {
 
     @Test
     fun historyEmpty() = history("16-mood-history-empty", WellbeingWorld.Mode.empty) { waitForText(localized("No entries")) }
+
+    @Test
+    fun historyLoading() = history("16-mood-history-loading", WellbeingWorld.Mode.silent) { world -> waitFor { world.asked.any { it.path.startsWith("/api/mood-entries") } } }
 
     @Test
     fun historyError() = history("16-mood-history-error", WellbeingWorld.Mode.broken) { waitForTag("async.list.error.retry") }

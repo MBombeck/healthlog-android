@@ -231,20 +231,24 @@ class MentalHealthStore(
             externalId = UUID.randomUUID().toString().uppercase(),
         )
         try {
-            val response = repository.submit(body)
-            applyServerResult(response, shownWording)
-            dropAnswers()
-            phase = Phase.result
-            load()
-        } catch (failure: Exception) {
-            val waits = (failure as? HLError)?.shouldPersistToOutbox == true
-            if (waits || localFlag) {
-                applyOfflineResult(instrument, items, item9Flagged = localFlag, wording = shownWording)
+            try {
+                val response = repository.submit(body)
+                applyServerResult(response, shownWording)
                 dropAnswers()
                 phase = Phase.result
+            } catch (failure: Exception) {
+                val waits = (failure as? HLError)?.shouldPersistToOutbox == true
+                if (waits || localFlag) {
+                    applyOfflineResult(instrument, items, item9Flagged = localFlag, wording = shownWording)
+                    dropAnswers()
+                    phase = Phase.result
+                }
+                if (failure is CancellationException) throw failure
+                if (!waits) applyError(failure)
+                return
             }
-            if (failure is CancellationException) throw failure
-            if (!waits) applyError(failure)
+            // Not inside: a history that is cut short must not turn the answer of the server into one of this phone.
+            load()
         } finally {
             isSubmitting = false
         }

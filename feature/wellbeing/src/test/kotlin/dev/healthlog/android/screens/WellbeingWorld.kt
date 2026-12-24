@@ -219,11 +219,24 @@ class WellbeingWorld(mode: Mode = Mode.filled, private val handsOutQuestions: Bo
         "WHO5" to check("who-1", "WHO5", 64, "good", "2026-11-30"),
     )
 
+    /** What was sent last, so that the history and the trend know it, as on a server. */
+    @Volatile
+    private var newest: Triple<String, String, Int>? = null
+
     private fun checks(instrument: String?): String {
-        val rows = history.filter { instrument == null || it.first == instrument }.joinToString(",") { it.second }
+        val sent = newest
+        val rows = (listOfNotNull(sent?.let { it.first to it.second }) + history).filter { instrument == null || it.first == instrument }.joinToString(",") { it.second }
         fun point(score: Int, day: String) = """{"score":$score,"takenAt":"${day}T08:00:00.000Z"}"""
-        return """{"assessments":[$rows],"trends":[{"instrument":"PHQ9","n":3,"threshold":5,"first":${point(13, "2026-09-14")},"previous":${point(8, "2026-10-19")},
-            "latest":${point(11, "2026-11-16")},"changeFromPrevious":3,"changeFromFirst":-2,"sincePrevious":"withinThreshold","sinceFirst":"withinThreshold"}]}"""
+        fun trend(n: Int, previous: Pair<Int, String>, latest: Pair<Int, String>): String {
+            fun verdict(change: Int) = if (change <= -5) "improved" else if (change >= 5) "worsened" else "within_threshold"
+            val sincePrevious = latest.first - previous.first
+            val sinceFirst = latest.first - 13
+            return """{"instrument":"PHQ9","n":$n,"threshold":5,"first":${point(13, "2026-09-14")},"previous":${point(previous.first, previous.second)},"latest":${point(latest.first, latest.second)},
+                "changeFromPrevious":$sincePrevious,"changeFromFirst":$sinceFirst,"sincePrevious":"${verdict(sincePrevious)}","sinceFirst":"${verdict(sinceFirst)}"}"""
+        }
+        val known = 11 to "2026-11-16"
+        val trend = if (sent?.first == "PHQ9") trend(4, previous = known, latest = sent.third to "2026-11-30") else trend(3, previous = 8 to "2026-10-19", latest = known)
+        return """{"assessments":[$rows],"trends":[$trend]}"""
     }
 
     private fun submitted(body: String): String {
@@ -236,7 +249,9 @@ class WellbeingWorld(mode: Mode = Mode.filled, private val handsOutQuestions: Bo
             "SCI" -> if (total > 16) "aboveThreshold" else "belowThreshold"
             else -> if (total >= 10) "moderate" else "mild"
         }
-        return """{"assessment":${check("new", instrument, total, band, "2026-11-30", flagged)},"actionThreshold":${if (instrument == "WHO5") 50 else 10},"crisis":${crisis.takeIf { flagged }}}"""
+        val check = check("new", instrument, total, band, "2026-11-30", flagged)
+        newest = Triple(instrument, check, total)
+        return """{"assessment":$check,"actionThreshold":${if (instrument == "WHO5") 50 else 10},"crisis":${crisis.takeIf { flagged }}}"""
     }
 
     /** Invented sentences of about the length of the real ones. */

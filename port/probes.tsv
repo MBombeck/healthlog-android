@@ -89,3 +89,38 @@ unasked	*	/api/integrations/fitbit-removal-notice/dismiss	transferred without a 
 unasked	*	/api/auth/me/timezone	transferred without a recorded flow; its method, query and body are still to be compared
 unasked	*	/api/settings/account	transferred without a recorded flow; its method, query and body are still to be compared
 unasked	*	/api/settings/privacy-summary	transferred without a recorded flow; its method, query and body are still to be compared
+silent	app-lock*	Button lockOverlay.*	the capture shows the lock alone; AppLock in the root view takes both answers
+silent	health-connect-banner	Button healthkitConnectBanner.*	the capture shows the notice alone; the shell opens what it asks for
+silent	health-sync-*	Button home.healthSync.*	the capture shows the notices alone; the shell opens what they ask for
+silent	about-me*	Button aboutMe.*	both rows leave to another area; about-me-doors counts that they do
+silent	allergy-new	Button allergies.toolbar.add	the sheet it opens is open already
+silent	seizure-type	Button seizures.types.row	the sheet it opens is open already
+silent	mcp-create	Button settings.mcp.tokens.create	the sheet it opens is open already
+silent	16-mental-history-help	Button mentalHealth.history.resources	the sheet it opens is open already
+silent	16-mood-backdate	Button Today	today is the day that is chosen already
+silent	*	Button async.list.error.retry	asks again and is refused again, so the page looks the same
+silent	*	Button BackButton	the first page of its stack or shown without one, so there is nothing to go back to; the pages above it touch the same button
+silent	seizures-timer-unsaved	Button seizures.quick.stop	asks again and is refused again, so the page looks the same
+silent	ai-consent	Button *	the capture shows the sheet alone; AuthenticatedShell+AIConsent takes both answers
+silent	health-connect-*	*	the capture shows the cards alone; the page around them connects, stops and switches
+silent	integrations-overview*	Button settings.integrations.overview.*	the capture shows the list alone; SettingsControlsTest touches its rows on the page
+silent	integration-whoop-expired	Button settings.whoop.reconnectButton	leaves the app through the browser of the sign-in, which the capture has not
+silent	reminder-obstacles	Button medications.reminders.fix	the capture shows the cards alone; NotificationsScreen opens the settings of the phone
+silent	settings-ai-provider	Switch aiProvider.consentToggle	asks for the consent, whose sheet the shell shows; SettingsControlsTest counts the question
+silent	settings-export-ready	Button settings.export.full.share	shares a file through the provider of the app, which a module on its own has not
+silent	setup-card*	Button setup*	the capture shows the card alone; SetupCardTests and SetupFlowTests follow its rows
+silent	setup-card-show-again	Button settings.account.showSetupCardRow	the capture shows the row alone; the page of the account asks the server
+silent	setup-areas	Button setup.flow.close	the capture shows the step alone; the shell closes the walk
+silent	onboarding-*	Button onboarding.*	the capture shows the step alone; the flow behind it goes on
+silent	reminder-*	Button onboarding.*	the capture shows the step alone; the shell closes its sheet
+silent	16-mood-page-empty	Button insights.mood.empty.log	the sheet for a mood is opened by the shell
+unseen	about-me-doors	the rest of the screen	its steps count the ways out, and the second walk counts them twice; about-me touches the same controls
+unseen	life-notice	the rest of the screen	its notice is dismissed for good by the first walk; life touches the same controls
+unseen	symptom-new	the rest of the screen	its steps choose what is chosen the second time; symptom-quick touches the same controls
+unseen	25a-med-detail-refused	the rest of the screen	the dose its steps take is settled the second time; 25a-med-detail-top touches the same controls
+unseen	16-mental-*	the rest of the screen	its steps give answers that are given the second time; WellbeingFlowTest walks through the questions
+unseen	16w-sci-form	the rest of the screen	its steps give answers that are given the second time; WellbeingFlowTest walks through the questions
+unseen	16-mood-*	the rest of the screen	its steps wait for a state that is gone the second time; 16-mood-page and 16-mood-tags touch the same controls
+restless	*	screens.settings.WebAreaScreen*	stands in for an area that is not here yet and measures what its cards leave; it goes with the last of them
+restless	seizures-timer-nowhere	designsystem.SheetWindow*	the sheet takes the height of its words, which come in while it opens
+restless	16-mood-page-loading	designsystem.*	the grey shapes shimmer while the page waits

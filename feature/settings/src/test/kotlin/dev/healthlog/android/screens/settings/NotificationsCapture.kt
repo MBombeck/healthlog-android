@@ -4,6 +4,7 @@ import android.content.Context
 import android.content.Intent
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
+import androidx.compose.ui.test.junit4.ComposeContentTestRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
@@ -70,6 +71,19 @@ class NotificationsCapture(variant: CaptureVariant) : ScreenCapture(variant) {
 
     private val all = ReminderAccess(showsNotifications = true, showsDoses = true, ringsOnTime = true, isBatteryRestricted = false)
 
+    private val saidBefore = NotificationPreferencesPayload(
+        channels = listOf(
+            NotificationChannel(id = "c1", type = "TELEGRAM", label = "Telegram", enabled = true, globallyEnabled = true),
+            NotificationChannel(id = "c2", type = "NTFY", label = "ntfy", enabled = false, globallyEnabled = false),
+        ),
+        preferences = listOf(NotificationPreference("c1", "MEDICATION_LOW_STOCK", enabled = false)),
+        eventTypes = listOf("MEDICATION_REMINDER", "MEDICATION_LOW_STOCK", "MEASUREMENT_ANOMALY", "SECURITY_ALERT"),
+    )
+
+    /** Until then the card of the events may still say that it loads. */
+    private fun ComposeContentTestRule.waitForTheCache() =
+        waitUntil(10_000) { onAllNodesWithTag("notifications.channel.c1.state").fetchSemanticsNodes().isNotEmpty() }
+
     /** Offline, with what the server said before in the cache. */
     private fun container(phone: LocalReminders, vararg path: Any): AppContainer {
         val context = ApplicationProvider.getApplicationContext<Context>()
@@ -82,6 +96,7 @@ class NotificationsCapture(variant: CaptureVariant) : ScreenCapture(variant) {
             environment = AppEnvironment.resolve(keychain), keychain = keychain, defaults = defaults, networkPathMonitor = { it(false) },
             openOutboxStore = { OutboxStore.makeInMemory(context, PlainOutboxPayloads()) }, openCache = { SWRCache.makeInMemory(context) }, webAuthenticationDriver = null,
         ).apply {
+            runBlocking { swr.writeThrough(CacheKey.NotificationsPreferences, saidBefore) }
             connectLocalReminders(phone)
             appRouter.morePath.addAll(path)
         }
@@ -92,14 +107,16 @@ class NotificationsCapture(variant: CaptureVariant) : ScreenCapture(variant) {
 
     @Test
     fun notifications() {
-        val screen = capture("settings-notifications") { More(remember { container(Phone(all), SettingsRoute.root, SettingsRoute.notifications) }) }
+        val screen = capture("settings-notifications", before = { waitForTheCache() }) { More(remember { container(Phone(all), SettingsRoute.root, SettingsRoute.notifications) }) }
         assertTrue(screen.elements.any { it.id == "NotificationsScreen.lowStockThreshold" } && screen.elements.any { it.id == "NotificationsScreen.snoozeMinutes" })
+        assertTrue(screen.elements.any { it.id == "notifications.event.c1.MEDICATION_REMINDER" })
     }
 
     @Test
     fun notificationsEnd() {
         val phone = Phone(all)
         capture("settings-notifications-end", before = {
+            waitForTheCache()
             onNodeWithTag("notifications.test").performScrollTo().performClick()
             onNodeWithTag("notifications.systemSettings").performScrollTo()
         }) { More(remember { container(phone, SettingsRoute.root, SettingsRoute.notifications) }) }
@@ -108,29 +125,8 @@ class NotificationsCapture(variant: CaptureVariant) : ScreenCapture(variant) {
 
     @Test
     fun notificationsOff() {
-        val screen = capture("settings-notifications-off") { More(remember { container(Phone(all.copy(showsNotifications = false)), SettingsRoute.root, SettingsRoute.notifications) }) }
+        val screen = capture("settings-notifications-off", before = { waitForTheCache() }) { More(remember { container(Phone(all.copy(showsNotifications = false)), SettingsRoute.root, SettingsRoute.notifications) }) }
         assertTrue(screen.elements.any { it.id == "notifications.systemPermission.request" })
-    }
-
-    /** What the server said last time, read without a connection. */
-    @Test
-    fun channels() {
-        val events = listOf("MEDICATION_REMINDER", "MEDICATION_LOW_STOCK", "MEASUREMENT_ANOMALY", "SECURITY_ALERT")
-        val payload = NotificationPreferencesPayload(
-            channels = listOf(
-                NotificationChannel(id = "c1", type = "TELEGRAM", label = "Telegram", enabled = true, globallyEnabled = true),
-                NotificationChannel(id = "c2", type = "NTFY", label = "ntfy", enabled = false, globallyEnabled = false),
-            ),
-            preferences = listOf(NotificationPreference("c1", "MEDICATION_LOW_STOCK", enabled = false)), eventTypes = events,
-        )
-        val screen = capture("settings-notifications-channels", before = {
-            waitUntil(10_000) { onAllNodesWithTag("notifications.channel.c1.state").fetchSemanticsNodes().isNotEmpty() }
-        }) {
-            More(remember {
-                container(Phone(all), SettingsRoute.root, SettingsRoute.notifications).also { runBlocking { it.swr.writeThrough(CacheKey.NotificationsPreferences, payload) } }
-            })
-        }
-        assertTrue(screen.elements.any { it.id == "notifications.event.c1.MEDICATION_REMINDER" })
     }
 
     @Test

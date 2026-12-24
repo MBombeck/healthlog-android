@@ -17,6 +17,8 @@ import java.util.Locale
 import java.util.UUID
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.withContext
 
 /**
  * The conversation about one document. There is one per document: the newest is
@@ -123,7 +125,8 @@ class DocumentChatStore(internal val repository: DocumentsRepository, internal v
         try {
             val task = Task { drive(message) }
             turnTask = task
-            task.join()
+            // As `task.value`: the turn goes on without whoever asked, and until it ends [cancel] has to reach it.
+            withContext(NonCancellable) { task.join() }
         } finally {
             isResponding = false
             turnTask = null

@@ -1,6 +1,7 @@
 package dev.healthlog.android.repositories
 
 import dev.healthlog.android.cache.SWRCoordinator
+import dev.healthlog.android.models.MetricKind
 import dev.healthlog.android.services.APIClientProtocol
 import dev.healthlog.android.util.HLError
 import dev.healthlog.android.util.ProfileDay
@@ -18,6 +19,9 @@ class MeasurementsRepository(
     /** The start page is stored by the day of the account. */
     internal val profileTimeZone: () -> ZoneId = { ProfileDay.timeZone },
 ) {
+    /** `MetricKind.displayName`, for a sentence with the name of a kind. It stands beside the colours of the kinds, so the app hands it in. */
+    var displayName: (MetricKind) -> String = { it.rawValue }
+
     internal val writes: OutboxQueue
         get() = outbox ?: throw HLError.ServerNotConfigured
 

@@ -6,6 +6,13 @@ import dev.healthlog.android.repositories.DocumentAIConsentLease
 import dev.healthlog.android.repositories.DocumentAIConsentLeaseProvider
 import dev.healthlog.android.repositories.DocumentsRepository
 import dev.healthlog.android.stores.DocumentChatStore.ErrorState
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.TimeUnit
+import kotlin.time.Duration.Companion.seconds
+import kotlinx.coroutines.CoroutineStart
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeout
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -87,6 +94,31 @@ class DocumentChatStoreTests : StoreTest() {
         assertEquals("c-1", store.conversationId)
         assertEquals(listOf("What is my CRP?", "5.4 mg/l."), store.messages.map { it.text })
         assertTrue(store.didLoadHistory)
+    }
+
+    @Test
+    fun `who leaves during an answer can still end it, and until then there is no second one`() = onMain {
+        val goesOn = CountDownLatch(1)
+        server.answer = {
+            goesOn.await(20, TimeUnit.SECONDS)
+            stream("""{"type":"token","token":"Late"}""", """{"type":"done","conversationId":"c-1","messageId":"m-1"}""")
+        }
+        val store = store()
+        val page = launch(start = CoroutineStart.UNDISPATCHED) { store.send("Hello") }
+        withTimeout(10.seconds) { while (server.asked.isEmpty()) delay(5) }
+        page.cancel()
+        delay(50)
+        assertTrue(store.isResponding)
+        store.send("And another thing")
+        assertEquals(1, server.asked.size)
+
+        store.cancel()
+        withTimeout(10.seconds) { page.join() }
+        goesOn.countDown()
+        assertFalse(store.isResponding)
+        assertNull(store.errorState)
+        assertEquals("", store.streamingText)
+        assertEquals(listOf("Hello"), store.messages.map { it.text })
     }
 
     @Test

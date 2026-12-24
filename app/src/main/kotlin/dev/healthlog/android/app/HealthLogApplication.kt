@@ -4,6 +4,7 @@ import android.app.Application
 import android.content.pm.ApplicationInfo
 import dev.healthlog.android.designsystem.IcuFormats
 import dev.healthlog.android.designsystem.ResourceCatalogue
+import dev.healthlog.android.models.displayName
 import dev.healthlog.android.stores.AppContainer
 import dev.healthlog.android.stores.makeAppContainer
 import dev.healthlog.android.util.Bundle
@@ -20,6 +21,7 @@ class HealthLogApplication : Application() {
         LocaleFormats.current = IcuFormats
         Localized.catalogue = ResourceCatalogue { resources }
         container = makeAppContainer(this, bundle())
+        container.measurementsRepo.displayName = { it.displayName }
         container.activateStoredSession()
         container.start()
     }

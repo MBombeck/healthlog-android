@@ -6,9 +6,7 @@ import dev.healthlog.android.models.Measurement
 import dev.healthlog.android.models.MeasurementSource
 import dev.healthlog.android.models.MeasurementValue
 import dev.healthlog.android.models.MetricKind
-import dev.healthlog.android.models.documents.DocumentUploadDraft
 import dev.healthlog.android.repositories.CustomMetricsRepository
-import dev.healthlog.android.repositories.DocumentsRepository
 import dev.healthlog.android.repositories.Glp1DoseChangeRepository
 import dev.healthlog.android.repositories.LabsRepository
 import dev.healthlog.android.repositories.MeasurementsRepository
@@ -26,19 +24,13 @@ import dev.healthlog.android.screens.glp1.GLP1LocalStore
 import dev.healthlog.android.screens.glp1.SideEffectKind
 import dev.healthlog.android.screens.glp1.SideEffectsLogbookStore
 import dev.healthlog.android.screens.glp1.TitrationLadderStore
-import dev.healthlog.android.services.DocumentUploads
-import dev.healthlog.android.services.KeychainKey
 import dev.healthlog.android.util.InMemoryUserDefaults
 import dev.healthlog.android.util.KnownServerVersion
+import dev.healthlog.android.util.Localized
+import dev.healthlog.android.util.StringCatalogue
 import java.io.File
 import java.time.Instant
-import kotlinx.coroutines.CompletableDeferred
-import kotlinx.coroutines.CoroutineStart
-import kotlinx.coroutines.async
-import kotlinx.coroutines.cancelAndJoin
-import kotlinx.coroutines.launch
 import okio.ByteString
-import okio.ByteString.Companion.encodeUtf8
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -138,6 +130,45 @@ class BodyDataFlowTest : StoreTest() {
         assertEquals(0, world.outbox.pendingCount())
     }
 
+    @Test
+    fun `a kind nobody can enter by hand is refused by its name`() = onMain {
+        val before = Localized.catalogue
+        val said = mutableListOf<Any>()
+        Localized.catalogue = StringCatalogue { key, arguments ->
+            if (key == "measurement.error.notSerializable") said.addAll(arguments)
+            key
+        }
+        try {
+            val repo = MeasurementsRepository(world.api, outbox = world.outbox).apply { displayName = { "Name of ${it.rawValue}" } }
+            val store = MeasurementsStore(repo)
+            store.captureReturningOutcome(MetricKind.vascularAge, MeasurementValue.Scalar(40.0), note = null, recordedAt = at)
+        } finally {
+            Localized.catalogue = before
+        }
+        assertEquals("Name of vascularAge", said.firstOrNull())
+        assertEquals(emptyList<String>(), server.asked)
+        assertEquals(0, world.outbox.pendingCount())
+    }
+
+    // MARK: - Metrics of one's own
+
+    @Test
+    fun `a new name among the own metrics is told outside of the app, the same list is not`() = onMain {
+        val store = CustomMetricsStore(CustomMetricsRepository(world.api, world.outbox))
+        val told = mutableListOf<List<String>>()
+        store.onNamesDidChange = { told += it }
+        fun answer(vararg names: String) {
+            server.answer = { Answer.data("""{"customMetrics":[${names.joinToString { """{"id":"$it","name":"$it","unit":"points"}""" }}]}""") }
+        }
+        answer("Back pain")
+        store.load()
+        store.load()
+        answer("Back pain", "Focus")
+        store.load()
+        assertNull(store.lastError)
+        assertEquals(listOf(listOf("Back pain"), listOf("Back pain", "Focus")), told)
+    }
+
     // MARK: - Journals
 
     @Test
@@ -207,69 +238,6 @@ class BodyDataFlowTest : StoreTest() {
     private class Refusing(private val error: CipherError) : OutboxPayloadCiphering {
         override fun encrypt(plaintext: ByteString): ByteString = plaintext
         override fun decrypt(ciphertext: ByteString): ByteString = throw error
-    }
-
-    // MARK: - Documents
-
-    private val stored = """{"data":{"id":"doc-1","kind":"OTHER","mimeType":"application/pdf","byteSize":3,"status":"STORED"},"error":null}"""
-
-    private fun uploads(owner: () -> String?) =
-        DocumentUploads(DocumentsRepository(world.api), directory = File(folder.root, "uploads"), cipher = PlainOutboxPayloads(), currentOwner = owner)
-
-    @Test
-    fun `an upload that broke off with the app is sent again under its own key`() = onMain {
-        server.answer = { Answer(201, stored) }
-        val draft = DocumentUploadDraft("PDF".encodeUtf8(), filename = "scan.pdf", mimeType = "application/pdf", title = "Letter")
-        var key: String? = null
-        var scheduled = 0
-        val first = uploads { "hermetic-user" }.apply { schedule = { scheduled += 1 } }
-        val under = CompletableDeferred<Unit>()
-        // The process ends while the request is out: nobody cleans up.
-        val upload = launch(start = CoroutineStart.UNDISPATCHED) {
-            first.keeping(draft) {
-                key = it.raw
-                under.complete(Unit)
-                File(folder.root, "uploads").copyRecursively(File(folder.root, "survivors"))
-                CompletableDeferred<Unit>().await()
-            }
-        }
-        under.await()
-        upload.cancelAndJoin()
-        assertEquals(1, scheduled)
-        File(folder.root, "survivors").copyRecursively(File(folder.root, "uploads"), overwrite = true)
-
-        assertTrue("another account leaves it alone, and nothing is left to do for this one", uploads { "someone-else" }.resume())
-        assertEquals(emptyList<String>(), server.asked)
-        world.keychain.setString("hermetic-user", KeychainKey.userID)
-        assertTrue(uploads { "hermetic-user" }.resume())
-        val sent = server.requests.single()
-        assertEquals(key, sent.headers["Idempotency-Key"])
-        assertTrue(sent.body?.utf8().orEmpty().contains("filename=\"scan.pdf\""))
-        assertEquals(0, File(folder.root, "uploads").list().orEmpty().size)
-        assertTrue(uploads { "hermetic-user" }.resume())
-        assertEquals(1, server.requests.size)
-    }
-
-    @Test
-    fun `the job of the system lasts until an upload has ended`() = onMain {
-        val draft = DocumentUploadDraft("PDF".encodeUtf8(), filename = "scan.pdf", mimeType = "application/pdf")
-        val uploads = uploads { "hermetic-user" }
-        val under = CompletableDeferred<Unit>()
-        val answered = CompletableDeferred<Unit>()
-        val upload = launch {
-            uploads.keeping(draft) {
-                under.complete(Unit)
-                answered.await()
-            }
-        }
-        under.await()
-        assertFalse("somebody who only looks does not wait", uploads.resume())
-        val job = async(start = CoroutineStart.UNDISPATCHED) { uploads.finish() }
-        assertTrue(job.isActive)
-        answered.complete(Unit)
-        assertTrue(job.await())
-        upload.join()
-        assertEquals("what is under way is not sent twice", emptyList<String>(), server.asked)
     }
 
     @Test

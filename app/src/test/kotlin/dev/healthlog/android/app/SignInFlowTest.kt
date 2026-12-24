@@ -132,7 +132,7 @@ class SignInFlowTest {
         else -> MockResponse.Builder().code(404).build()
     }
 
-    private fun container(): AppContainer {
+    private fun container(lockByDefault: Boolean): AppContainer {
         val context = ApplicationProvider.getApplicationContext<Context>()
         return AppContainer(
             environment = AppEnvironment.resolve(keychain),
@@ -142,11 +142,12 @@ class SignInFlowTest {
             openOutboxStore = { OutboxStore.makeInMemory(context, PlainOutboxPayloads()) },
             openCache = { SWRCache.makeInMemory(context) },
             webAuthenticationDriver = null,
+            lockByDefault = lockByDefault,
         )
     }
 
-    private fun open(): AppContainer {
-        val container = container()
+    private fun open(lockByDefault: Boolean = true): AppContainer {
+        val container = container(lockByDefault)
         container.activateStoredSession()
         compose.setContent { HLEnvironment { RootView(container) } }
         return container
@@ -270,16 +271,34 @@ class SignInFlowTest {
         assertEquals("bearer-1", keychain.getString(KeychainKey.authToken))
     }
 
-    @Test
-    fun `a stored session opens the app without a sign-in`() {
+    private fun storeSession() {
         acknowledged = true
         for ((key, value) in listOf(
             KeychainKey.serverURL to "http://${server.hostName}:${server.port}", KeychainKey.authToken to "bearer-1",
             KeychainKey.refreshToken to "refresh-1", KeychainKey.userID to "user-1",
         )) keychain.setString(value, key)
-        open()
+    }
+
+    @Test
+    fun `a stored session opens the app without a sign-in`() {
+        storeSession()
+        open(lockByDefault = false)
         waitFor("house")
         assertTrue(compose.onAllNodesWithTag("onboarding.welcome.cta").fetchSemanticsNodes().isEmpty())
+    }
+
+    /** This phone has no lock of its own, so the way out is to sign out. */
+    @Test
+    fun `behind the lock nothing of the app is drawn, and one can sign out`() {
+        storeSession()
+        val container = open()
+        waitFor(RootPrivacyShield.lockedIdentifier)
+        assertTrue(compose.onAllNodesWithTag("house").fetchSemanticsNodes().isEmpty())
+        tap(LockOverlay.signOutButtonIdentifier)
+        tap("logout.confirm.signOut")
+        waitFor("onboarding.welcome.cta")
+        assertEquals(AuthStore.Phase.Unauthenticated, container.authStore.phase)
+        assertNull(keychain.getString(KeychainKey.authToken))
     }
 
     @Test

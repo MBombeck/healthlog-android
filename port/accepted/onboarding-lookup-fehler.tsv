@@ -1,8 +1,8 @@
 # englishDark
-55 417 293 20	role=staticText label=We couldn't check your setup status. heading=True
+41 417 321 20	role=staticText label=We couldn't check how far your setup is. heading=True
 36 446 330 58	role=staticText label=Without that answer we don't know whether you already finished setting up, and we won't guess. Your data is untouched.
 41 516 320 48	id=onboarding.route.retry role=button label=Try again actionable=True
-55 417 293 20	text=We couldn't check your setup status. lines=1
+41 417 321 20	text=We couldn't check how far your setup is. lines=1
 36 446 330 58	text=Without that answer we don't know whether you already finished setting up, and we won't guess. Your data is untouched. lines=3
 164 530 74 20	text=Try again lines=1
 # germanLargestFont

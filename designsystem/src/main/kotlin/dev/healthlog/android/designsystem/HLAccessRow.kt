@@ -54,9 +54,9 @@ fun HLAccessRow(
         isEnabled = !isEnding,
         leading = edit?.let { HLSwipeAction(it.title, HLRowEdit.symbol, keepsRow = true, action = it.perform) },
         trailing = revoke?.let { HLSwipeAction(it.wordText, it.symbol, keepsRow = true) { runner.trigger(it) } },
-    ) {
+    ) { actions ->
         Row(modifier, Arrangement.spacedBy(HLSpace.xs), Alignment.CenterVertically) {
-            HLRowLayout(title, Modifier.weight(1f), subtitle = detail, configuration = HLAccessRow.configuration, trailing = status?.let { { it.Badge() } })
+            HLRowLayout(title, actions.weight(1f), subtitle = detail, configuration = HLAccessRow.configuration, trailing = status?.let { { it.Badge() } })
             // The sign ends on the card's inner edge like every row value; the room of its hit area reaches past it.
             val sign = Modifier.reachingPast(HLSpace.md)
             when {

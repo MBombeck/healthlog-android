@@ -24,7 +24,6 @@ unasked	*	/api/auth/logout	only sent without a refresh token, which a signed-in 
 unshown	*	insights.bpTimeOfDay.loading	a state without a capture since the first screens; still to be taken
 unshown	*	chart.context.cycle	a state without a capture since the first screens; still to be taken
 unshown	*	chart.context.cycleLegend	a state without a capture since the first screens; still to be taken
-unshown	*	chart.fullscreen.empty	a state without a capture since the first screens; still to be taken
 unshown	*	insights.metric.assessment.failed	a state without a capture since the first screens; still to be taken
 unshown	*	insights.metric.assessment.generated	a state without a capture since the first screens; still to be taken
 unshown	*	medications.recordOnly.badge	a state without a capture since the first screens; still to be taken
@@ -33,7 +32,6 @@ unshown	*	medications.card.compliance.skeleton.\(medication.id)	a state without 
 unshown	*	medications.card.compliance.asneeded.\(medicationId)	a state without a capture since the first screens; still to be taken
 unshown	*	medications.course.badge	a state without a capture since the first screens; still to be taken
 unshown	*	med.courses.disabled	a state without a capture since the first screens; still to be taken
-unshown	*	med.courses.retry	a state without a capture since the first screens; still to be taken
 unshown	*	MedicationDetail.menu.\(action.rawValue)	a state without a capture since the first screens; still to be taken
 unshown	*	MedicationDetail.compliance.notApplicable	a state without a capture since the first screens; still to be taken
 unshown	*	med.intake_form.medication	a state without a capture since the first screens; still to be taken
@@ -47,7 +45,6 @@ unshown	*	onboarding.auth.mfaEnrollButton	a state without a capture since the fi
 unshown	*	onboarding.serverurl.notice	a state without a capture since the first screens; still to be taken
 unshown	*	onboarding.serverURLContinueAnyway	a state without a capture since the first screens; still to be taken
 unshown	*	onboarding.serverURLRetry	a state without a capture since the first screens; still to be taken
-unshown	*	related.retry	a state without a capture since the first screens; still to be taken
 nameless	*	medications.card.compliance.*	the server says "not applicable" and sends a rate of 0 all the same: an empty button without height, on iOS as well
 silent	mfa-enrollment-gate	Button mfaEnroll.recheckButton	the capture shows the gate alone; the root view behind it asks the server again
 silent	onboarding-server-headers	Button serverAccessHeaders.preset.cloudflare	the capture has added its names already, and a preset is not added twice, as on iOS
@@ -124,9 +121,7 @@ unshown	*	cycle.home.verdictUnavailable	a state the invented answers of the capt
 unshown	*	environment.movement.loading	stands there for a moment only; no picture of it was looked at yet
 unshown	*	environment.movement.noData	a state the invented answers of the captures do not lead to; no picture of it was looked at yet
 unshown	*	environment.movement.dayEmpty	a state the invented answers of the captures do not lead to; no picture of it was looked at yet
-unshown	*	daylog.loadFailed.retry	shows only after a request fails or finds nothing; no picture of it was looked at yet
 unshown	*	symptoms.disabled	a state the invented answers of the captures do not lead to; no picture of it was looked at yet
-unshown	*	symptoms.retry	shows only after a request fails or finds nothing; no picture of it was looked at yet
 unshown	*	symptoms.row.doseOffset	a state the invented answers of the captures do not lead to; no picture of it was looked at yet
 unshown	*	illness.toolbar.insights	an entry of a menu, which the capture shows closed; the probes touch it
 unshown	*	symptoms.edit.filter	a state the invented answers of the captures do not lead to; no picture of it was looked at yet

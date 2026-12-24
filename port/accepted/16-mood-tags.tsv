@@ -10,11 +10,11 @@
 32 364 338 85	role=slider label=Stress value=not rated actionable=True
 32 460 72 15	role=staticText label=Feelings heading=True
 32 484 78 84	role=button label=Feelings: happy actionable=True
-119 484 78 84	role=button label=Feelings: relaxed actionable=True
+118 484 78 84	role=button label=Feelings: relaxed actionable=True
 205 484 78 84	role=button label=Feelings: tired actionable=True
 32 584 54 17	role=staticText label=Sleep heading=True
 32 609 78 84	role=button label=Sleep: slept well actionable=True
-119 609 78 84	role=button label=Sleep: slept poorly actionable=True
+118 609 78 84	role=button label=Sleep: slept poorly actionable=True
 32 709 69 17	role=staticText label=Custom heading=True
 32 734 78 84	role=button label=Custom: Garten actionable=True
 32 830 338 44	id=mood.annotate.manageTags role=button label=Manage tags actionable=True
@@ -96,7 +96,7 @@
 51 460 52 15	text=Feelings lines=1
 54 522 34 14	text=happy lines=1
 137 522 41 14	text=relaxed lines=1
-232 522 25 14	text=tired lines=1
+231 522 25 14	text=tired lines=1
 51 585 35 15	text=Sleep lines=1
 45 647 52 14	text=slept well lines=1
 125 647 65 14	text=slept poorly lines=1
@@ -320,11 +320,11 @@
 32 364 338 85	role=slider label=Stress value=nicht bewertet actionable=True
 32 460 68 15	role=staticText label=Gefühle heading=True
 32 484 78 84	role=button label=Gefühle: glücklich actionable=True
-119 484 78 84	role=button label=Gefühle: entspannt actionable=True
+118 484 78 84	role=button label=Gefühle: entspannt actionable=True
 205 484 78 84	role=button label=Gefühle: müde actionable=True
 32 584 59 17	role=staticText label=Schlaf heading=True
 32 609 78 84	role=button label=Schlaf: gut geschlafen actionable=True
-119 609 78 84	role=button label=Schlaf: schlecht geschlafen actionable=True
+118 609 78 84	role=button label=Schlaf: schlecht geschlafen actionable=True
 32 709 64 17	role=staticText label=Eigene heading=True
 32 734 78 84	role=button label=Eigene: Garten actionable=True
 32 830 338 44	id=mood.annotate.manageTags role=button label=Tags verwalten actionable=True
@@ -406,10 +406,10 @@
 51 460 49 15	text=Gefühle lines=1
 47 522 49 14	text=glücklich lines=1
 130 522 55 14	text=entspannt lines=1
-229 522 31 14	text=müde lines=1
+228 522 31 14	text=müde lines=1
 51 585 39 15	text=Schlaf lines=1
 36 647 70 30	text=gut geschlafen lines=2
-123 647 70 30	text=schlecht geschlafen lines=2
+122 647 70 30	text=schlecht geschlafen lines=2
 54 710 42 15	text=Eigene lines=1
 53 772 37 14	text=Garten lines=1
 53 843 109 18	text=Tags verwalten lines=1
@@ -475,11 +475,11 @@
 32 352 338 90	role=slider label=스트레스 value=평가 안 함 actionable=True
 32 454 43 19	role=staticText label=감정 heading=True
 32 481 78 84	role=button label=감정: 행복함 actionable=True
-119 481 78 84	role=button label=감정: 느긋함 actionable=True
+118 481 78 84	role=button label=감정: 느긋함 actionable=True
 205 481 78 84	role=button label=감정: 피곤함 actionable=True
 32 581 43 19	role=staticText label=수면 heading=True
 32 607 78 84	role=button label=수면: 숙면 actionable=True
-119 607 78 84	role=button label=수면: 잠 설침 actionable=True
+118 607 78 84	role=button label=수면: 잠 설침 actionable=True
 32 707 73 19	role=staticText label=직접 추가 heading=True
 32 734 78 84	role=button label=직접 추가: Garten actionable=True
 32 830 338 44	id=mood.annotate.manageTags role=button label=태그 관리 actionable=True
@@ -560,11 +560,11 @@
 349 426 21 16	text=좋음 lines=1
 51 454 24 19	text=감정 lines=1
 55 519 33 17	text=행복함 lines=1
-142 519 33 17	text=느긋함 lines=1
+141 519 33 17	text=느긋함 lines=1
 228 519 33 17	text=피곤함 lines=1
 51 581 24 19	text=수면 lines=1
-61 645 22 17	text=숙면 lines=1
-140 645 36 17	text=잠 설침 lines=1
+60 645 22 17	text=숙면 lines=1
+139 645 36 17	text=잠 설침 lines=1
 54 707 51 19	text=직접 추가 lines=1
 53 772 37 14	text=Garten lines=1
 53 841 59 22	text=태그 관리 lines=1

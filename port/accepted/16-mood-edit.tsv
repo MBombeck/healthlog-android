@@ -11,11 +11,11 @@
 16 541 370 15	role=staticText label=Tags heading=True
 32 574 72 15	role=staticText label=Feelings heading=True
 32 597 78 84	role=button label=Feelings: happy actionable=True selected=True
-119 597 78 84	role=button label=Feelings: relaxed actionable=True
+118 597 78 84	role=button label=Feelings: relaxed actionable=True
 205 597 78 84	role=button label=Feelings: tired actionable=True
 32 697 54 17	role=staticText label=Sleep heading=True
 32 723 78 84	role=button label=Sleep: slept well actionable=True
-119 723 78 84	role=button label=Sleep: slept poorly actionable=True
+118 723 78 84	role=button label=Sleep: slept poorly actionable=True
 32 823 69 17	role=staticText label=Custom heading=True
 32 848 78 84	role=button label=Custom: Garten actionable=True
 16 966 370 15	role=staticText label=Time heading=True
@@ -43,7 +43,7 @@
 51 574 52 15	text=Feelings lines=1
 54 635 34 14	text=happy lines=1
 137 635 41 14	text=relaxed lines=1
-232 635 25 14	text=tired lines=1
+231 635 25 14	text=tired lines=1
 51 698 35 15	text=Sleep lines=1
 45 761 52 14	text=slept well lines=1
 125 761 65 14	text=slept poorly lines=1
@@ -137,11 +137,11 @@
 16 541 370 15	role=staticText label=Tags heading=True
 32 574 68 15	role=staticText label=Gefühle heading=True
 32 597 78 84	role=button label=Gefühle: glücklich actionable=True selected=True
-119 597 78 84	role=button label=Gefühle: entspannt actionable=True
+118 597 78 84	role=button label=Gefühle: entspannt actionable=True
 205 597 78 84	role=button label=Gefühle: müde actionable=True
 32 697 59 17	role=staticText label=Schlaf heading=True
 32 723 78 84	role=button label=Schlaf: gut geschlafen actionable=True
-119 723 78 84	role=button label=Schlaf: schlecht geschlafen actionable=True
+118 723 78 84	role=button label=Schlaf: schlecht geschlafen actionable=True
 32 823 64 17	role=staticText label=Eigene heading=True
 32 848 78 84	role=button label=Eigene: Garten actionable=True
 16 966 370 15	role=staticText label=Zeit heading=True
@@ -169,10 +169,10 @@
 51 574 49 15	text=Gefühle lines=1
 47 635 49 14	text=glücklich lines=1
 130 635 55 14	text=entspannt lines=1
-229 635 31 14	text=müde lines=1
+228 635 31 14	text=müde lines=1
 51 698 39 15	text=Schlaf lines=1
 36 761 70 30	text=gut geschlafen lines=2
-123 761 70 30	text=schlecht geschlafen lines=2
+122 761 70 30	text=schlecht geschlafen lines=2
 54 824 42 15	text=Eigene lines=1
 53 886 37 14	text=Garten lines=1
 16 966 370 15	text=Zeit lines=1
@@ -200,11 +200,11 @@
 16 564 370 19	role=staticText label=태그 heading=True
 32 601 43 19	role=staticText label=감정 heading=True
 32 627 78 84	role=button label=감정: 행복함 actionable=True selected=True
-119 627 78 84	role=button label=감정: 느긋함 actionable=True
+118 627 78 84	role=button label=감정: 느긋함 actionable=True
 205 627 78 84	role=button label=감정: 피곤함 actionable=True
 32 727 43 19	role=staticText label=수면 heading=True
 32 754 78 84	role=button label=수면: 숙면 actionable=True
-119 754 78 84	role=button label=수면: 잠 설침 actionable=True
+118 754 78 84	role=button label=수면: 잠 설침 actionable=True
 32 854 73 19	role=staticText label=직접 추가 heading=True
 32 881 78 84	role=button label=직접 추가: Garten actionable=True
 16 999 370 19	role=staticText label=시간 heading=True
@@ -231,11 +231,11 @@
 16 564 370 19	text=태그 lines=1
 51 601 24 19	text=감정 lines=1
 55 665 33 17	text=행복함 lines=1
-142 665 33 17	text=느긋함 lines=1
+141 665 33 17	text=느긋함 lines=1
 228 665 33 17	text=피곤함 lines=1
 51 727 24 19	text=수면 lines=1
-61 792 22 17	text=숙면 lines=1
-140 792 36 17	text=잠 설침 lines=1
+60 792 22 17	text=숙면 lines=1
+139 792 36 17	text=잠 설침 lines=1
 54 854 51 19	text=직접 추가 lines=1
 53 919 37 14	text=Garten lines=1
 16 999 370 19	text=시간 lines=1

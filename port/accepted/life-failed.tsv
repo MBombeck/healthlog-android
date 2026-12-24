@@ -2,47 +2,47 @@
 0 0 402 874	id=life.screen role=other
 16 297 370 206	id=life.loadFailed role=other
 32 358 338 42	role=staticText label=Your life circumstances could not be loaded. heading=True
-87 408 228 18	role=staticText label=Server error. We're looking into it.
+61 408 281 18	role=staticText label=That didn't work just now. Try again later.
 41 438 320 48	id=life.retry role=button label=Try again actionable=True
 126 74 150 20	role=staticText label=Life circumstances heading=True
 16 62 44 44	id=BackButton role=button label=Back actionable=True
 32 358 338 42	text=Your life circumstances could not be loaded. lines=2
-87 408 228 18	text=Server error. We're looking into it. lines=1
+61 408 281 18	text=That didn't work just now. Try again later. lines=1
 177 452 74 20	text=Try again lines=1
 126 74 150 20	text=Life circumstances lines=1
 # germanLargestFont
 0 0 402 874	id=life.screen role=other
-16 238 370 324	id=life.loadFailed role=other
-32 299 338 110	role=staticText label=Deine Lebensumstände konnten nicht geladen werden. heading=True
-32 417 338 68	role=staticText label=Server-Fehler. Wir prüfen das.
-41 497 320 48	id=life.retry role=button label=Erneut versuchen actionable=True
+16 220 370 360	id=life.loadFailed role=other
+32 281 338 110	role=staticText label=Deine Lebensumstände konnten nicht geladen werden. heading=True
+32 399 338 104	role=staticText label=Das hat gerade nicht geklappt. Versuch es später noch einmal.
+41 515 320 48	id=life.retry role=button label=Erneut versuchen actionable=True
 133 74 137 20	role=staticText label=Lebensumstände heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
-32 299 338 110	text=Deine Lebensumstände konnten nicht geladen werden. lines=3
-32 417 338 68	text=Server-Fehler. Wir prüfen das. lines=2
-105 504 231 35	text=Erneut versuchen lines=1
+32 281 338 110	text=Deine Lebensumstände konnten nicht geladen werden. lines=3
+32 399 338 104	text=Das hat gerade nicht geklappt. Versuch es später noch einmal. lines=3
+105 522 231 35	text=Erneut versuchen lines=1
 133 74 137 20	text=Lebensumstände lines=1
 # germanLight
 0 0 402 874	id=life.screen role=other
-16 297 370 206	id=life.loadFailed role=other
-32 358 338 42	role=staticText label=Deine Lebensumstände konnten nicht geladen werden. heading=True
-98 408 205 18	role=staticText label=Server-Fehler. Wir prüfen das.
-41 438 320 48	id=life.retry role=button label=Erneut versuchen actionable=True
+16 287 370 226	id=life.loadFailed role=other
+32 348 338 42	role=staticText label=Deine Lebensumstände konnten nicht geladen werden. heading=True
+32 398 338 38	role=staticText label=Das hat gerade nicht geklappt. Versuch es später noch einmal.
+41 448 320 48	id=life.retry role=button label=Erneut versuchen actionable=True
 133 74 137 20	role=staticText label=Lebensumstände heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
-32 358 338 42	text=Deine Lebensumstände konnten nicht geladen werden. lines=2
-98 408 205 18	text=Server-Fehler. Wir prüfen das. lines=1
-144 452 140 20	text=Erneut versuchen lines=1
+32 348 338 42	text=Deine Lebensumstände konnten nicht geladen werden. lines=2
+32 398 338 38	text=Das hat gerade nicht geklappt. Versuch es später noch einmal. lines=2
+144 462 140 20	text=Erneut versuchen lines=1
 133 74 137 20	text=Lebensumstände lines=1
 # koreanLight
 0 0 402 874	id=life.screen role=other
 16 303 370 192	id=life.loadFailed role=other
 91 365 220 25	role=staticText label=생활 환경을 불러오지 못했어요. heading=True
-73 398 257 22	role=staticText label=서버 오류가 발생했어요. 확인하고 있어요.
+48 398 305 22	role=staticText label=지금은 되지 않았어요. 나중에 다시 시도해 주세요.
 41 432 320 48	id=life.retry role=button label=다시 시도 actionable=True
 167 71 67 25	role=staticText label=생활 환경 heading=True
 16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
 91 365 220 25	text=생활 환경을 불러오지 못했어요. lines=1
-73 398 257 22	text=서버 오류가 발생했어요. 확인하고 있어요. lines=1
+48 398 305 22	text=지금은 되지 않았어요. 나중에 다시 시도해 주세요. lines=1
 181 443 67 25	text=다시 시도 lines=1
 167 71 67 25	text=생활 환경 lines=1

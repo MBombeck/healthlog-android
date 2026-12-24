@@ -2,87 +2,87 @@
 20 130 362 4	id=onboarding.progress role=other label=Welcome value=Step 1 of 7
 107 278 188 82	role=staticText label=Your health.\nYour pace.
 20 372 362 42	role=staticText label=Values, medications, mood: in one place, at your pace.
-20 430 362 78	id=onboarding.welcome.serverRequired role=staticText label=Next, connect HealthLog to your own server. It powers sync, the assistant, your health score and the doctor report. Your health data stays under your control.
-20 524 362 34	role=staticText label=Log your vitals, Blood pressure, weight, glucose, pulse: fast and painless.
-20 570 362 34	role=staticText label=Medication adherence, Reminders, heatmap, target ranges.
-20 617 362 34	role=staticText label=Your data stays yours, On your own server, never on someone else's cloud.
+20 430 362 38	id=onboarding.welcome.serverRequired role=staticText label=Next, connect HealthLog to your own server. Your health data stays under your control.
+20 484 362 34	role=staticText label=Log your vitals, Blood pressure, weight, glucose, pulse: fast and painless.
+20 530 362 34	role=staticText label=Medication adherence, Reminders, heatmap, target ranges.
+20 577 362 34	role=staticText label=Your data stays yours, On your own server, never on someone else's cloud.
 16 698 370 56	id=onboarding.welcome.cta role=button label=Get started actionable=True
 32 778 286 46	id=account.deleted.receipt role=staticText label=Your account is locked and will be deleted for good on Jan 29, 2027. Until then an admin can undo the deletion.
 326 779 44 44	id=account.deleted.receipt.ok role=button label=Close actionable=True
 107 278 188 82	text=Your health.\nYour pace. lines=2
 20 372 362 42	text=Values, medications, mood: in one place, at your pace. lines=2
-20 430 362 78	text=Next, connect HealthLog to your own server. It powers sync, the assistant, your health score and the doctor report. Your health data stays under your control. lines=4
-58 524 103 18	text=Log your vitals lines=1
-58 544 323 14	text=Blood pressure, weight, glucose, pulse: fast and painless. lines=1
-58 570 158 18	text=Medication adherence lines=1
-58 590 201 14	text=Reminders, heatmap, target ranges. lines=1
-58 617 152 18	text=Your data stays yours lines=1
-58 637 297 14	text=On your own server, never on someone else's cloud. lines=1
+20 430 362 38	text=Next, connect HealthLog to your own server. Your health data stays under your control. lines=2
+58 484 103 18	text=Log your vitals lines=1
+58 504 323 14	text=Blood pressure, weight, glucose, pulse: fast and painless. lines=1
+58 530 158 18	text=Medication adherence lines=1
+58 550 201 14	text=Reminders, heatmap, target ranges. lines=1
+58 577 152 18	text=Your data stays yours lines=1
+58 597 297 14	text=On your own server, never on someone else's cloud. lines=1
 133 714 104 24	text=Get started lines=1
 32 778 286 46	text=Your account is locked and will be deleted for good on Jan 29, 2027. Until then an admin can undo the deletion. lines=3
 # germanLargestFont
 20 130 362 4	id=onboarding.progress role=other label=Willkommen value=Schritt 1 von 7
 27 278 349 100	role=staticText label=Deine Gesundheit.\nDein Tempo.
 20 390 362 110	role=staticText label=Werte, Medikamente, Stimmung: an einer Stelle, in deinem Rhythmus.
-20 516 362 284	id=onboarding.welcome.serverRequired role=staticText label=Gleich verbindest du HealthLog mit deinem eigenen Server. Über ihn laufen Sync, der Assistent, dein Gesundheitsscore und der Arztbericht. Deine Gesundheitsdaten bleiben unter deiner Kontrolle.
-20 816 362 127	role=staticText label=Vitalwerte erfassen, Blutdruck, Gewicht, Glukose, Puls: schnell und schmerzfrei.
-20 955 362 131	role=staticText label=Medikamenten-Therapietreue, Erinnerungen, Heatmap, Zielbereiche.
-20 1098 362 95	role=staticText label=Deine Daten gehören dir, Auf deinem eigenen Server, nie auf einer fremden Cloud.
+20 516 362 176	id=onboarding.welcome.serverRequired role=staticText label=Gleich verbindest du HealthLog mit deinem eigenen Server. Deine Gesundheitsdaten bleiben unter deiner Kontrolle.
+20 708 362 127	role=staticText label=Vitalwerte erfassen, Blutdruck, Gewicht, Glukose, Puls: schnell und schmerzfrei.
+20 847 362 131	role=staticText label=Medikamenten-Therapietreue, Erinnerungen, Heatmap, Zielbereiche.
+20 990 362 95	role=staticText label=Deine Daten gehören dir, Auf deinem eigenen Server, nie auf einer fremden Cloud.
 16 555 370 56	id=onboarding.welcome.cta role=button label=Loslegen actionable=True
 32 635 266 189	id=account.deleted.receipt role=staticText label=Dein Konto ist gesperrt und wird am 29. Jan. 2027 endgültig gelöscht. Bis dahin kann ein Admin die Löschung rückgängig machen.
 306 698 64 64	id=account.deleted.receipt.ok role=button label=Schließen actionable=True
 27 278 349 100	text=Deine Gesundheit.\nDein Tempo. lines=2
 20 390 362 110	text=Werte, Medikamente, Stimmung: an einer Stelle, in deinem Rhythmus. lines=3
-20 516 362 284	text=Gleich verbindest du HealthLog mit deinem eigenen Server. Über ihn laufen Sync, der Assistent, dein Gesundheitsscore und der Arztbericht. Deine Gesundheitsdaten bleiben unter deiner Kontrolle. lines=8
-79 816 231 32	text=Vitalwerte erfassen lines=1
-79 851 303 93	text=Blutdruck, Gewicht, Glukose, Puls: schnell und schmerzfrei. lines=3
-79 955 303 68	text=Medikamenten-Therapietreue lines=2
-79 1026 303 61	text=Erinnerungen, Heatmap, Zielbereiche. lines=2
-79 1098 289 32	text=Deine Daten gehören dir lines=1
-79 1133 303 61	text=Auf deinem eigenen Server, nie auf einer fremden Cloud. lines=2
+20 516 362 176	text=Gleich verbindest du HealthLog mit deinem eigenen Server. Deine Gesundheitsdaten bleiben unter deiner Kontrolle. lines=5
+79 708 231 32	text=Vitalwerte erfassen lines=1
+79 743 303 93	text=Blutdruck, Gewicht, Glukose, Puls: schnell und schmerzfrei. lines=3
+79 847 303 68	text=Medikamenten-Therapietreue lines=2
+79 918 303 61	text=Erinnerungen, Heatmap, Zielbereiche. lines=2
+79 990 289 32	text=Deine Daten gehören dir lines=1
+79 1025 303 61	text=Auf deinem eigenen Server, nie auf einer fremden Cloud. lines=2
 107 563 139 41	text=Loslegen lines=1
 32 635 266 189	text=Dein Konto ist gesperrt und wird am 29. Jan. 2027 endgültig gelöscht. Bis dahin kann ein Admin die Löschung rückgängig machen. lines=6
 # germanLight
 20 130 362 4	id=onboarding.progress role=other label=Willkommen value=Schritt 1 von 7
 56 278 289 82	role=staticText label=Deine Gesundheit.\nDein Tempo.
 20 372 362 42	role=staticText label=Werte, Medikamente, Stimmung: an einer Stelle, in deinem Rhythmus.
-20 430 362 78	id=onboarding.welcome.serverRequired role=staticText label=Gleich verbindest du HealthLog mit deinem eigenen Server. Über ihn laufen Sync, der Assistent, dein Gesundheitsscore und der Arztbericht. Deine Gesundheitsdaten bleiben unter deiner Kontrolle.
-20 524 362 50	role=staticText label=Vitalwerte erfassen, Blutdruck, Gewicht, Glukose, Puls: schnell und schmerzfrei.
-20 586 362 34	role=staticText label=Medikamenten-Therapietreue, Erinnerungen, Heatmap, Zielbereiche.
-20 633 362 34	role=staticText label=Deine Daten gehören dir, Auf deinem eigenen Server, nie auf einer fremden Cloud.
+20 430 362 58	id=onboarding.welcome.serverRequired role=staticText label=Gleich verbindest du HealthLog mit deinem eigenen Server. Deine Gesundheitsdaten bleiben unter deiner Kontrolle.
+20 504 362 50	role=staticText label=Vitalwerte erfassen, Blutdruck, Gewicht, Glukose, Puls: schnell und schmerzfrei.
+20 566 362 34	role=staticText label=Medikamenten-Therapietreue, Erinnerungen, Heatmap, Zielbereiche.
+20 613 362 34	role=staticText label=Deine Daten gehören dir, Auf deinem eigenen Server, nie auf einer fremden Cloud.
 16 698 370 56	id=onboarding.welcome.cta role=button label=Loslegen actionable=True
 32 778 286 46	id=account.deleted.receipt role=staticText label=Dein Konto ist gesperrt und wird am 29. Jan. 2027 endgültig gelöscht. Bis dahin kann ein Admin die Löschung rückgängig machen.
 326 779 44 44	id=account.deleted.receipt.ok role=button label=Schließen actionable=True
 56 278 289 82	text=Deine Gesundheit.\nDein Tempo. lines=2
 20 372 362 42	text=Werte, Medikamente, Stimmung: an einer Stelle, in deinem Rhythmus. lines=2
-20 430 362 78	text=Gleich verbindest du HealthLog mit deinem eigenen Server. Über ihn laufen Sync, der Assistent, dein Gesundheitsscore und der Arztbericht. Deine Gesundheitsdaten bleiben unter deiner Kontrolle. lines=4
-58 524 138 18	text=Vitalwerte erfassen lines=1
-58 544 324 30	text=Blutdruck, Gewicht, Glukose, Puls: schnell und schmerzfrei. lines=2
-58 586 210 18	text=Medikamenten-Therapietreue lines=1
-58 606 213 14	text=Erinnerungen, Heatmap, Zielbereiche. lines=1
-58 633 171 18	text=Deine Daten gehören dir lines=1
-58 653 321 14	text=Auf deinem eigenen Server, nie auf einer fremden Cloud. lines=1
+20 430 362 58	text=Gleich verbindest du HealthLog mit deinem eigenen Server. Deine Gesundheitsdaten bleiben unter deiner Kontrolle. lines=3
+58 504 138 18	text=Vitalwerte erfassen lines=1
+58 524 324 30	text=Blutdruck, Gewicht, Glukose, Puls: schnell und schmerzfrei. lines=2
+58 566 210 18	text=Medikamenten-Therapietreue lines=1
+58 586 213 14	text=Erinnerungen, Heatmap, Zielbereiche. lines=1
+58 613 171 18	text=Deine Daten gehören dir lines=1
+58 633 321 14	text=Auf deinem eigenen Server, nie auf einer fremden Cloud. lines=1
 143 714 84 24	text=Loslegen lines=1
 32 778 286 46	text=Dein Konto ist gesperrt und wird am 29. Jan. 2027 endgültig gelöscht. Bis dahin kann ein Admin die Löschung rückgängig machen. lines=3
 # koreanLight
 20 130 362 4	id=onboarding.progress role=other label=환영 value=7단계 중 1단계
 129 278 144 91	role=staticText label=나의 건강.\n나의 속도.
 65 381 273 25	role=staticText label=측정값, 약, 기분: 한곳에서 내 속도대로.
-20 422 362 62	id=onboarding.welcome.serverRequired role=staticText label=다음으로 HealthLog를 내 서버에 연결하세요. 서버가 동기화, 어시스턴트, 건강 점수, 진료용 리포트를 지원해요. 건강 데이터는 내가 관리해요.
-20 500 362 42	role=staticText label=바이탈 기록, 혈압, 체중, 혈당, 맥박: 빠르고 간편하게.
-20 554 362 42	role=staticText label=복약 순응도, 알림, 히트맵, 목표 범위.
-20 608 362 42	role=staticText label=내 데이터는 내 것, 다른 누군가의 클라우드가 아닌 내 서버에.
+20 422 362 42	id=onboarding.welcome.serverRequired role=staticText label=이제 HealthLog를 내 서버에 연결해요. 건강 데이터는 계속 내가 관리해요.
+20 480 362 42	role=staticText label=바이탈 기록, 혈압, 체중, 혈당, 맥박: 빠르고 간편하게.
+20 534 362 42	role=staticText label=복약 순응도, 알림, 히트맵, 목표 범위.
+20 588 362 42	role=staticText label=내 데이터는 내 것, 다른 누군가의 클라우드가 아닌 내 서버에.
 16 700 370 56	id=onboarding.welcome.cta role=button label=시작하기 actionable=True
 32 785 286 34	id=account.deleted.receipt role=staticText label=계정이 잠겼고 2027년 1월 29일에 완전히 삭제돼요. 그때까지는 관리자가 삭제를 취소할 수 있어요.
 326 780 44 44	id=account.deleted.receipt.ok role=button label=닫기 actionable=True
 129 278 144 91	text=나의 건강.\n나의 속도. lines=2
 65 381 273 25	text=측정값, 약, 기분: 한곳에서 내 속도대로. lines=1
-20 422 362 62	text=다음으로 HealthLog를 내 서버에 연결하세요. 서버가 동기화, 어시스턴트, 건강 점수, 진료용 리포트를 지원해요. 건강 데이터는 내가 관리해요. lines=3
-58 500 73 22	text=바이탈 기록 lines=1
-58 524 203 18	text=혈압, 체중, 혈당, 맥박: 빠르고 간편하게. lines=1
-58 554 73 22	text=복약 순응도 lines=1
-58 578 122 18	text=알림, 히트맵, 목표 범위. lines=1
-58 608 109 22	text=내 데이터는 내 것 lines=1
-58 632 211 18	text=다른 누군가의 클라우드가 아닌 내 서버에. lines=1
+20 422 362 42	text=이제 HealthLog를 내 서버에 연결해요. 건강 데이터는 계속 내가 관리해요. lines=2
+58 480 73 22	text=바이탈 기록 lines=1
+58 504 203 18	text=혈압, 체중, 혈당, 맥박: 빠르고 간편하게. lines=1
+58 534 73 22	text=복약 순응도 lines=1
+58 558 122 18	text=알림, 히트맵, 목표 범위. lines=1
+58 588 109 22	text=내 데이터는 내 것 lines=1
+58 612 211 18	text=다른 누군가의 클라우드가 아닌 내 서버에. lines=1
 148 713 75 30	text=시작하기 lines=1
 32 785 286 34	text=계정이 잠겼고 2027년 1월 29일에 완전히 삭제돼요. 그때까지는 관리자가 삭제를 취소할 수 있어요. lines=2

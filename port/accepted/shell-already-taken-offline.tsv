@@ -9,12 +9,12 @@
 163 795 77 53	id=plus.circle role=button label=Add measurement actionable=True
 231 795 77 53	id=sparkles role=button label=Insights actionable=True
 300 795 77 53	id=ellipsis role=button label=More actionable=True
-12 70 378 20	role=other label=Offline. Showing cached values.
+12 70 378 20	role=other label=Offline. You see the values loaded last.
 0 98 402 96	id=med.alreadyTaken.notice role=staticText label=Already taken, Already taken at 10:30 AM (web)
 16 74 193 41	text=Medications
 16 74 193 41	text=Medications lines=1
 125 421 152 20	text=No medications yet lines=1
-124 73 184 14	text=Offline: showing cached values lines=1
+140 73 153 14	text=Offline: values loaded last lines=1
 32 122 98 18	text=Already taken lines=1
 32 156 183 14	text=Already taken at 10:30 AM (web) lines=1
 # germanLargestFont
@@ -28,12 +28,12 @@
 163 795 77 53	id=plus.circle role=button label=Messwert erfassen actionable=True
 231 795 77 53	id=sparkles role=button label=Insights actionable=True
 300 795 77 53	id=ellipsis role=button label=Mehr actionable=True
-12 70 378 61	role=other label=Offline. Es werden zwischengespeicherte Werte angezeigt.
+12 70 378 61	role=other label=Offline. Du siehst die zuletzt geladenen Werte.
 0 139 402 157	id=med.alreadyTaken.notice role=staticText label=Bereits genommen, Bereits um 10:30 genommen (Web)
 16 74 259 49	text=Medikamente
 16 74 259 49	text=Medikamente lines=1
 35 491 332 35	text=Noch keine Medikamente lines=1
-58 70 332 61	text=Offline: zwischengespeicherte Werte lines=2
+58 70 332 61	text=Offline: zuletzt geladene Werte lines=2
 32 163 225 32	text=Bereits genommen lines=1
 32 211 338 61	text=Bereits um 10:30 genommen (Web) lines=2
 # germanLight
@@ -47,12 +47,12 @@
 163 795 77 53	id=plus.circle role=button label=Messwert erfassen actionable=True
 231 795 77 53	id=sparkles role=button label=Insights actionable=True
 300 795 77 53	id=ellipsis role=button label=Mehr actionable=True
-12 70 378 20	role=other label=Offline. Es werden zwischengespeicherte Werte angezeigt.
+12 70 378 20	role=other label=Offline. Du siehst die zuletzt geladenen Werte.
 0 98 402 96	id=med.alreadyTaken.notice role=staticText label=Bereits genommen, Bereits um 10:30 genommen (Web)
 16 74 214 41	text=Medikamente
 16 74 214 41	text=Medikamente lines=1
 101 421 201 20	text=Noch keine Medikamente lines=1
-107 73 219 14	text=Offline: zwischengespeicherte Werte lines=1
+124 73 184 14	text=Offline: zuletzt geladene Werte lines=1
 32 122 132 18	text=Bereits genommen lines=1
 32 156 198 14	text=Bereits um 10:30 genommen (Web) lines=1
 # koreanLight
@@ -66,11 +66,11 @@
 163 795 77 53	id=plus.circle role=button label=측정값 추가 actionable=True
 231 795 77 53	id=sparkles role=button label=인사이트 actionable=True
 300 795 77 53	id=ellipsis role=button label=더 보기 actionable=True
-12 70 378 20	role=other label=오프라인이에요. 저장된 값을 표시하고 있어요.
+12 70 378 20	role=other label=오프라인이에요. 마지막으로 불러온 값을 보여드려요.
 0 98 402 104	id=med.alreadyTaken.notice role=staticText label=이미 복용함, 오전 10:30에 이미 복용함 (웹)
 16 74 63 50	text=복약
 16 74 63 50	text=복약 lines=1
 142 424 118 25	text=아직 약이 없어요 lines=1
-146 71 141 18	text=오프라인: 저장된 값 표시 중 lines=1
+136 71 160 18	text=오프라인: 마지막으로 불러온 값 lines=1
 32 122 73 22	text=이미 복용함 lines=1
 32 160 154 18	text=오전 10:30에 이미 복용함 (웹) lines=1

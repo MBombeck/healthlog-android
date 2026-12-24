@@ -549,6 +549,33 @@ private fun AddMedicationSheetState.scheduleSection() = HLCard {
 | `.refreshable`, `.hlPullToRefresh`, `.hlRefresh(in:)` | `HlPullToRefresh(…) { … }` |
 | `Chart` with `.hlChartAxes` | `HLChart(…) { proxy -> … }`, see Charts |
 
+The blocks of iOS 1.8.0 keep their names. These have another form here:
+
+| SwiftUI | `:designsystem` |
+|---|---|
+| `HLPage(width: .surface)`, `HLPage(columns: .pair)` | the same; `\.hlPageContentWidth` is `LocalHlPageContentWidth` |
+| `LazyVGrid(columns: [GridItem(.adaptive(minimum: 76))])` | `LazyVGrid(minimum = 76.dp) { … }`: a short row stays at the leading edge. `HLAdaptiveGrid` centres one of capped tiles |
+| `.hlPageColumn(.leading)` in an `HLPageFlow` | `HlPageColumn(HLPageColumnSide.leading) { … }` |
+| `HLScoreRing(…).frame(width: 96, height: 96)`, `HLRing` | `HLScoreRing(fraction, side = 96.dp, …)`: a ring is told its side |
+| `.hlPushedPageHead("Pulse")` with the actions in its `HLTabHeader` | `HLNavigationPage(onBack, pushedHead = title, actions = …)`, the `HLTabHeader` below without actions |
+| `.hlRowActions(delete:edit:share:)`, `.hlSwipeActions`, `.hlSwipeToDismiss` | `HlRowActions(…) { row -> }`, `HlSwipeActions`, `HlSwipeToDismiss`: `row` goes on the element that is read; `\.hlSwipeIsActive` is `LocalHlSwipeIsActive` |
+| `HLOnboardingPage { } bar: { }`, `.hlOnboardingTitle()` | `HLOnboardingPage(bar = { … }) { … }`, `HLOnboardingTitle(…)` |
+| `.hlChartScrub(…, onPick:)`, `\.hlChartTap`, `HLChartAxis.hours(_:)` | `Modifier.hlChartScrub(…, onPick = …)`, `LocalHlChartTap`, `HLChart(showsHours = true)` |
+| `.hlInsetPanel()`, `.hlFieldPlate()` | the same on `Modifier`; what is typed takes `HLTextRole.fieldText` |
+| `HLSyncActivityGlyph(now:action:)`, `HLTileSparkline(kind:)` | the caller hands in what they read there: `slotGlyph(now)` of the store, the chart of the metric |
+
+What iOS puts beside a page, for an iPad and an open Duo, becomes what the same line does on an iPhone:
+
+| SwiftUI | Here |
+|---|---|
+| `HLListDetail(kind:) { list } detail: { … }`, `HLPaneSelection`, `.hlPaneRow`, `.hlHoldsPane` | the list alone, a tap pushes the page |
+| `.hlBeside(item:)`, `\.hlCloseBeside`, `HLBesideMenu` | `Sheet(item, onDismiss) { … }` |
+| `.hlAnchored(…)`, `.settings(isPresented:content:)` | `Sheet(…)` in the page, the action only sets its state |
+| `.hlSubpageTitle("…")` | `title` of `HLNavigationPage` |
+| `\.hlIsDetailColumn`, `\.hlFillsColumn`, `HLPageSizeHold`, `.hlDropHint`, `.hlKeepsScrollPlace` | nothing |
+
+Each of them gets its `omitted` line in the file of the screen.
+
 Glass needs something behind it: a page, a sheet and the shell are an `HLGlassScope`, and what scrolls under the bars is inside its `HLGlassContent`. `HLNavigationPage`, `HLSheetScaffold` and the shell do that. Glass without it would be plain grey, and a capture fails. `HLSyncStatusFooter` and `HlPullToRefresh` read `LocalSyncState`, as iOS reads the environment.
 
 A view modifier that wraps its content (`.hlPeriodBar`, `.hlConfirmBar`, `.hlBottomBar`) is a composable with an upper case first letter: `HlPeriodBar(…) { … }`.
@@ -823,7 +850,7 @@ A date for the server is `iso8601(instant)`: whole seconds, as `JSONEncoder` wri
 
 ## Texts, symbols, fonts
 
-- **Texts** come from the iOS string catalogue as Android resources in `:designsystem`. The name of a key: `python3 port/portmap.py string-name "Archive medication?"` prints `t_archive_medication_f9ec`; dotted keys only change the dots, `med.add.title` is `med_add_title`. Screens write `stringResource(R.string.med_add_title)`, `:core` and `:data` write `localized("med.add.title")`. Never type a translation. Where a language of iOS says something wrong, the right words stand under `corrected` in `port/strings-android.json` with the ones they replace; when iOS changes those, `strings.py` stops and the correction is looked at again.
+- **Texts** come from the iOS string catalogue as Android resources in `:designsystem`. The name of a key: `python3 port/portmap.py string-name "Archive medication?"` prints `t_archive_medication_f9ec`; dotted keys only change the dots, `med.add.title` is `med_add_title`. Screens write `stringResource(R.string.med_add_title)`, `:core` and `:data` write `localized("med.add.title")`. Never type a translation. Where a language of iOS says something wrong, the right words stand under `corrected` in `port/strings-android.json` with the ones they replace; when iOS changes those, `strings.py` stops and the correction is looked at again. A text iOS has dropped while a page here still shows it stands under `leaving`; it goes with the page that reads it last, and `strings.py` says when.
 - **Symbols** keep their Apple name in the code, as a key: `systemImage` returns `"bell"`. A table maps the names to Material Symbols Rounded. No shape is traced from an SF Symbol. Where Material Symbols has nothing near, or a symbol carries the recognition of a page, `port/symbols/build.py` draws a plain shape of its own from the idea.
 - **Fonts** are Inter for text and Google Sans Flex for rounded figures. Text styles come from `HLTextRole`, sizes in `sp`.
 

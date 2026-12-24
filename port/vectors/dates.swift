@@ -13,6 +13,7 @@ let forms: [(String, Date.FormatStyle)] = [
     ("EEEEMMMd", Date.FormatStyle().weekday(.wide).day().month()), ("yMMMM", Date.FormatStyle().month(.wide).year()),
     ("yyMMM", Date.FormatStyle().month(.abbreviated).year(.twoDigits)), ("jm", Date.FormatStyle().hour().minute()),
     ("MMMdjm", Date.FormatStyle().day().month(.abbreviated).hour().minute()),
+    ("EEEEMMMdjm", Date.FormatStyle().weekday(.wide).day().month().hour().minute()),
 ]
 var rows: [Row] = []
 for identifier in ["de_DE", "en_US", "en_GB", "en_CA", "es_ES", "ko_KR", "nl_NL"] {
@@ -24,7 +25,7 @@ for identifier in ["de_DE", "en_US", "en_GB", "en_CA", "es_ES", "ko_KR", "nl_NL"
         }
         // The clock the account asks for, against the one of the language (HLDateFormat.dateTimeLocale).
         for (suffix, cycle) in [("hm", .oneToTwelve), ("Hm", .zeroToTwentyThree)] as [(String, Locale.HourCycle)] {
-            for (skeleton, form) in forms where skeleton.hasPrefix("y") && skeleton.hasSuffix("jm") {
+            for (skeleton, form) in forms where skeleton.hasSuffix("djm") && skeleton != "MMMdjm" {
                 var components = Locale.Components(locale: Locale(identifier: identifier))
                 components.hourCycle = cycle
                 var form = form.locale(Locale(components: components))

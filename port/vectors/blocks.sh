@@ -21,8 +21,11 @@ blocks="
     HLTextRole HLTileActionButton HLTileActionRow HLTimeFormat HLToggleStyle HLToolbarPriority HLValueFormat 
     HLValueText HLWholeWordText HLZoomTransition LiquidGlass Tokens Tokens+Charts Tokens+Layout Tokens+Motion 
     Tokens+Shadow Tokens+Surfaces 
+    HLAccessRow HLAnchored HLBeside HLBlockState HLChartLegend HLCompactActionPair HLHeatmapGrid 
+    HLHomeCard HLListDetail HLListDetailKind HLMenuLabel HLReadingHero HLRing HLRowActions HLScoreBand HLScoreRing 
+    HLScoreRingLockup HLSleepRatingFaces HLSubpageTitle HLSwipeToDismiss 
 "
-set -- "$ios/Util/HLNumberFormat.swift" "$ios/Util/AppLanguage.swift" "$ios/Services/Logger.swift" blocks-stubs.swift blocks.swift
+set -- "$ios/Util/HLNumberFormat.swift" "$ios/Util/AppLanguage.swift" "$ios/Util/HLWeekStart.swift" "$ios/Services/Logger.swift" "$ios/Models/SleepNightRating.swift" blocks-stubs.swift blocks.swift
 for name in $blocks; do set -- "$@" "$ios/DesignSystem/$name.swift"; done
 
 app="$build/Blocks.app/Contents"

@@ -73,6 +73,35 @@ private var blocks: [(name: String, width: CGFloat?, view: AnyView)] {
         at(row, "cardLabel", HLCardLabel(verbatim: "Verlauf")),
         at(nil, "deleteIcon", HLDeleteButton(form: .icon, action: .undoable {})),
         at(row, "deleteRow", HLDeleteButton(form: .row, action: .undoable {})),
+        at(row, "statGrid.words", HLStatGrid(cells: [
+            HLStatCell(label: "Zeit im Bett", value: "7 Std. 48 Min."), HLStatCell(label: "Schlafenszeit", value: "23:12"),
+            HLStatCell(label: "Wach", value: "24 Min."), HLStatCell(label: "Üblich", value: "4.200", unit: "Schritte", note: "3.100 bis 5.200"),
+        ], minimumCellWidth: HLLayout.statCellWideMinWidth)),
+        at(row, "homeCard", HLHomeCardStack(verbatim: "Heute zu tun") { HLHomeRowLabels(title: "Ramipril 5 mg", meta: "Fällig seit 08:00") }),
+        at(nil, "compactPair", HLCompactActionPair(primaryTitle: "Nehmen", secondaryTitle: "Später", onPrimary: {}, onSecondary: {})),
+        at(row, "compactPair.shared", HLCompactActionPair(primaryTitle: "Nehmen", secondaryTitle: nil, sharesWidth: true, onPrimary: {}, onSecondary: {})),
+        at(row, "buttonRow.small", HLButtonRow(size: .small) { ForEach([250, 500, 750], id: \.self) { amount in HLButton(t("+\(amount) ml"), variant: .secondary) {} } }),
+        at(nil, "scoreRing", HLScoreRingLockup(fraction: 0.84, value: "84", tone: .band(.good), accessibilityLabel: "84")),
+        at(page, "readingHero", HLReadingHero(number: "128/82", unit: "mmHg", date: t("Montag, 30. Nov., 10:41"), status: { HLBadge("Im Bereich", tone: .success) })),
+        at(page, "readingHero.empty", HLReadingHero(number: nil, unit: "mmHg", date: t("Noch kein Wert"))),
+        at(nil, "menuLabel", HLMenuLabel(t("Weihnachten"))),
+        at(165, "menuLabel.wraps", HLMenuLabel(t("Wirkung: Anfall abgeschwächt"))),
+        at(row, "legend", HLChartLegend([
+            .init(.line(HLChartTints.series), t("Verlauf")), .init(.dashed(HLChartTints.seriesMid), t("Dosis geändert")),
+            .init(.area(HLChartTints.seriesLow), t("Tiefschlaf")), .init(.point(HLColor.statusWarn), t("Neuester Wert")),
+        ])),
+        at(row, "legend.columns", HLChartLegend([
+            .init(.line(HLChartTints.series), t("Periode")), .init(.area(HLChartTints.seriesMid), t("Fruchtbar")), .init(.point(HLChartTints.series), t("Eisprung")),
+        ], arrangement: .columns(2))),
+        at(row, "legend.rows", HLChartLegend([.init(.area(HLChartTints.series), t("Tief"), value: t("1 Std. 12 Min.")), .init(.area(HLChartTints.seriesLow), t("Kern"), value: t("4 Std. 3 Min."))], arrangement: .rows)),
+        at(nil, "legend.scale", HLChartScaleLegend(low: t("Schlecht"), high: t("Sehr gut"), colors: [HLChartTints.seriesLow, HLChartTints.seriesMid, HLChartTints.series])),
+        at(row, "heatmap.quarter", HLHeatmapGrid(weeks: 12, firstWeekday: 2) { _, _ in HLHeatmapEmptyMark() }),
+        at(row, "heatmap.year", HLHeatmapGrid(weeks: 53, firstWeekday: 2) { _, _ in HLHeatmapEmptyMark() }),
+        at(row, "accessRow", HLAccessRow(title: t("Claude"), detail: t("health:read, erstellt 12.11.2026, zuletzt benutzt 20.12.2026"), status: HLRowStatus("Darf auch schreiben", icon: "square.and.pencil", tone: .warning), identifier: "x", revoke: .undoable {})),
+        at(row, "accessRow.ended", HLAccessRow(title: t("Alter Schlüssel"), detail: t("erstellt 03.02.2026"), identifier: "x", revoke: nil)),
+        at(row, "blockLoading.rows", HLBlockLoading(rows: 2)),
+        at(row, "blockFailure", HLBlockFailure {}),
+        at(row, "sleepFaces", HLSleepRatingFaces(selection: nil) { _ in }),
     ]
 }
 

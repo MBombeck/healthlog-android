@@ -319,3 +319,104 @@ speaker.wave.3.fill | volume_up | fill
 square.grid.2x2 | grid_view
 stop.circle | stop_circle
 touchid | fingerprint
+# For the pages that come with iOS 1.8.0.
+alarm | alarm
+arrow.clockwise.heart | cardiology
+arrow.down.doc | file_download
+arrow.down.heart | heart_minus
+arrow.left.arrow.right | swap_horiz
+arrow.triangle.merge | merge
+arrow.up.and.down | height
+arrow.up.circle | arrow_circle_up
+arrow.up.doc | upload_file
+arrow.up.doc.fill | upload_file | fill
+arrow.up.forward.circle | arrow_circle_right
+arrow.up.heart | heart_plus
+bandage.fill | healing | fill
+battery.75percent | battery_horiz_075
+bell.badge | notifications_unread
+bolt.heart | own:bolt_heart
+bubble.left.and.bubble.right | forum
+bubble.left.and.text.bubble.right | chat
+camera.fill | photo_camera | fill
+chart.bar | bar_chart
+chart.bar.fill | bar_chart | fill
+chart.line.downtrend.xyaxis | trending_down
+circle.grid.cross | drag_pan
+circle.lefthalf.filled | contrast
+clock.badge | more_time
+curlybraces | data_object
+divide | percent
+doc | draft
+doc.richtext | article
+dot.radiowaves.left.and.right | sensors
+dot.radiowaves.up.forward | cell_tower
+drop.halffull | humidity_mid
+ear.trianglebadge.exclamationmark | hearing_disabled
+envelope | mail
+envelope.badge | mark_email_unread
+equal | equal
+exclamationmark.arrow.triangle.2.circlepath | sync_problem
+exclamationmark.icloud | cloud_alert
+figure.badminton | badminton
+figure.basketball | sports_basketball
+figure.cross.training | exercise
+figure.elliptical | steps
+figure.fall | falling
+figure.golf | sports_golf
+figure.hiking | hiking
+figure.mind.and.body | self_improvement
+figure.mixed.cardio | cardio_load
+figure.outdoor.soccer | sports_soccer
+figure.pilates | sports_gymnastics
+figure.pool.swim | pool
+figure.roll | accessible_forward
+figure.rower | rowing
+figure.run.circle | sprint
+figure.stand.line.dotted.figure.stand | social_distance
+figure.strengthtraining.traditional | fitness_center
+figure.tennis | sports_tennis
+figure.yoga | sports_martial_arts
+flag.fill | flag | fill
+flame.circle.fill | local_fire_department | fill
+folder.badge.plus | create_new_folder
+forward.circle | arrow_circle_right
+gauge.with.dots.needle.50percent | speed
+hand.raised.fill | back_hand | fill
+hourglass | hourglass_empty
+icloud.slash | cloud_off
+line.3.horizontal.decrease.circle.fill | filter_list
+lock | lock
+medal | military_tech
+message | chat_bubble
+mic.fill | mic | fill
+mic.slash.fill | mic_off | fill
+moon.stars.fill | bedtime | fill
+paperplane | send
+person.2.slash | group_off
+person.3 | groups
+photo | image
+photo.fill | image | fill
+photo.on.rectangle | photo_library
+pill.fill | pill | fill
+pin.fill | keep | fill
+qrcode.viewfinder | qr_code_scanner
+questionmark.square.dashed | quiz
+rectangle.badge.minus | bookmark_remove
+rectangle.badge.plus | bookmark_add
+rectangle.landscape.rotate | screen_rotation
+ruler.fill | straighten | fill
+safari | open_in_browser
+shield.slash | remove_moderator
+shoeprints.fill | footprint | fill
+sparkles.rectangle.stack | animated_images
+stairs | stairs_2
+star.circle.fill | stars | fill
+sum | functions
+text.alignleft | notes
+text.magnifyingglass | manage_search
+text.viewfinder | document_scanner
+thermometer.variable | thermometer
+tray.and.arrow.down.fill | inbox | fill
+wallet.pass | wallet
+waveform | graphic_eq

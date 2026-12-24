@@ -30,7 +30,10 @@ import androidx.compose.ui.input.pointer.util.VelocityTracker
 import androidx.compose.ui.input.pointer.util.addPointerInputChange
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.customActions
+import androidx.compose.ui.semantics.semantics
 import kotlin.math.abs
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
@@ -101,7 +104,8 @@ val LocalHlSwipeIsActive = compositionLocalOf { false }
  * finger to either side, past half its width or on a quick flick it leaves and
  * [onDismiss] runs; short of that it springs back. Under it a quiet symbol
  * shows while it is pulled. The same is offered as a named action and in the
- * long-press menu. With animations turned off the card does not move, it fades.
+ * long-press menu: [content] puts the modifier it is given on the element that
+ * is read. With animations turned off the card does not move, it fades.
  */
 @Composable
 fun HlSwipeToDismiss(
@@ -109,7 +113,7 @@ fun HlSwipeToDismiss(
     title: String = localizedString("Hide"),
     systemImage: String = HLSwipeToDismiss.symbol,
     onDismiss: () -> Unit,
-    content: @Composable () -> Unit,
+    content: @Composable (card: Modifier) -> Unit,
 ) {
     val action = HLSwipeAction(title, systemImage, action = onDismiss)
     HlSwipeActions(leading = action, trailing = action, isEnabled = isEnabled, content = content)
@@ -121,8 +125,8 @@ fun HlSwipeToDismiss(
  * an action does not move. Same rules as [HlSwipeToDismiss].
  */
 @Composable
-fun HlSwipeActions(leading: HLSwipeAction?, trailing: HLSwipeAction?, isEnabled: Boolean = true, content: @Composable () -> Unit) {
-    if (!isEnabled || (leading == null && trailing == null)) return content()
+fun HlSwipeActions(leading: HLSwipeAction?, trailing: HLSwipeAction?, isEnabled: Boolean = true, content: @Composable (row: Modifier) -> Unit) {
+    if (!isEnabled || (leading == null && trailing == null)) return content(Modifier)
     val scope = rememberCoroutineScope()
     val pull = remember { HLSwipePull(scope) }
     val reduceMotion = LocalAccessibilityReduceMotion.current
@@ -138,7 +142,15 @@ fun HlSwipeActions(leading: HLSwipeAction?, trailing: HLSwipeAction?, isEnabled:
     val isActive by remember { derivedStateOf { pull.isActive } }
     val toRight by remember { derivedStateOf { pull.offset >= 0 } }
     OnChange(pull.isPastThreshold) { _, past -> if (past) haptics.performHapticFeedback(HapticFeedbackType.GestureThresholdActivate) }
-    ContextMenu({ for (action in named) Button(action.title, action.systemImage, action = action.action) }, isEnabled = !isActive) {
+    val spoken = Modifier.semantics {
+        customActions = named.map { entry ->
+            CustomAccessibilityAction(entry.title) {
+                entry.action()
+                true
+            }
+        }
+    }
+    ContextMenu(speaksEntries = false, { for (action in named) Button(action.title, action.systemImage, action = action.action) }, isEnabled = !isActive) {
         Box(
             Modifier
                 .fillMaxWidth()
@@ -197,7 +209,7 @@ fun HlSwipeActions(leading: HLSwipeAction?, trailing: HLSwipeAction?, isEnabled:
                     // With animations turned off the pull shows as fading, not as travel.
                     alpha = pull.presence * if (reduceMotion) 1f - 0.5f * HLSwipeToDismiss.symbolOpacity(pull.offset, pull.width) else 1f
                 },
-            ) { CompositionLocalProvider(LocalHlSwipeIsActive provides isActive, content = content) }
+            ) { CompositionLocalProvider(LocalHlSwipeIsActive provides isActive) { content(spoken) } }
         }
     }
 }

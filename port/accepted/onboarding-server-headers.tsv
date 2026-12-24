@@ -2,99 +2,99 @@
 16 78 44 44	id=onboarding.backButton role=button label=Back actionable=True
 20 130 362 4	id=onboarding.progress role=other label=Server address value=Step 2 of 7
 20 158 149 33	role=staticText label=Your server
-20 199 362 42	role=staticText label=Enter the address of your self-hosted HealthLog instance.
-32 274 46 14	role=staticText label=Address
-44 308 314 20	id=onboarding.serverCustom role=textField label=e.g. myserver.example.com actionable=True
-32 348 338 30	role=staticText label=https:// is added automatically. Self-signed certificates are currently not supported.
-16 407 370 44	id=onboarding.serverURLAccessHeaders role=button label=Advanced value=Expanded actionable=True
-32 479 338 18	role=staticText label=Presets heading=True
-32 509 338 38	role=staticText label=Fills in the header names. Paste the values from your proxy.
-32 567 338 44	id=serverAccessHeaders.preset.cloudflare role=button label=Cloudflare Access actionable=True
-32 627 338 44	id=serverAccessHeaders.preset.pangolin role=button label=Pangolin actionable=True
-32 687 338 44	id=serverAccessHeaders.addCustom role=button label=Other header actionable=True
-32 771 338 18	role=staticText label=Headers heading=True
-44 825 44 44	role=button label=Remove actionable=True
-96 837 262 20	id=serverAccessHeaders.name role=textField label=Name value=CF-Access-Client-Id actionable=True
-44 873 314 20	id=serverAccessHeaders.value role=secureTextField label=Value actionable=True
-44 934 44 44	role=button label=Remove actionable=True
-96 946 262 20	id=serverAccessHeaders.name role=textField label=Name value=CF-Access-Client-Secret actionable=True
-44 982 314 20	id=serverAccessHeaders.value role=secureTextField label=Value actionable=True
-32 1030 338 44	id=serverAccessHeaders.showValues role=switch label=Show values value=0 actionable=True
-32 1090 338 62	role=staticText label=Sent only to your HealthLog server and kept encrypted on this device. Sign-in in the browser (SSO, passkeys) cannot carry them, so your proxy has to let the browser through on its own.
-20 1216 362 56	id=onboarding.serverURLContinue role=button label=Continue actionable=True
+20 199 350 20	role=staticText label=Enter the address where your HealthLog runs.
+32 252 46 14	role=staticText label=Address
+44 286 314 20	id=onboarding.serverCustom role=textField label=e.g. myserver.example.com actionable=True
+32 326 338 30	role=staticText label=https:// is added automatically. Self-signed certificates are currently not supported.
+16 385 370 44	id=onboarding.serverURLAccessHeaders role=button label=Advanced value=Expanded actionable=True
+32 457 338 18	role=staticText label=Presets heading=True
+32 487 338 38	role=staticText label=Fills in the header names. Paste the values from your proxy.
+32 545 338 44	id=serverAccessHeaders.preset.cloudflare role=button label=Cloudflare Access actionable=True
+32 605 338 44	id=serverAccessHeaders.preset.pangolin role=button label=Pangolin actionable=True
+32 665 338 44	id=serverAccessHeaders.addCustom role=button label=Other header actionable=True
+32 749 338 18	role=staticText label=Headers heading=True
+44 803 44 44	role=button label=Remove actionable=True
+96 815 262 20	id=serverAccessHeaders.name role=textField label=Name value=CF-Access-Client-Id actionable=True
+44 851 314 20	id=serverAccessHeaders.value role=secureTextField label=Value actionable=True
+44 912 44 44	role=button label=Remove actionable=True
+96 924 262 20	id=serverAccessHeaders.name role=textField label=Name value=CF-Access-Client-Secret actionable=True
+44 960 314 20	id=serverAccessHeaders.value role=secureTextField label=Value actionable=True
+32 1008 338 44	id=serverAccessHeaders.showValues role=switch label=Show values value=0 actionable=True
+32 1068 338 62	role=staticText label=Sent only to your HealthLog server and kept encrypted on this device. Sign-in in the browser (SSO, passkeys) cannot carry them, so your proxy has to let the browser through on its own.
+20 1194 362 56	id=onboarding.serverURLContinue role=button label=Continue actionable=True
 20 158 149 33	text=Your server lines=1
-20 199 362 42	text=Enter the address of your self-hosted HealthLog instance. lines=2
-32 274 46 14	text=Address lines=1
-44 308 314 20	lines=1
-44 308 314 20	text=e.g. myserver.example.com lines=1
-32 348 338 30	text=https:// is added automatically. Self-signed certificates are currently not supported. lines=2
-155 420 73 18	text=Advanced lines=1
-32 479 338 18	text=Presets lines=1
-32 509 338 38	text=Fills in the header names. Paste the values from your proxy. lines=2
-70 580 129 18	text=Cloudflare Access lines=1
-70 640 61 18	text=Pangolin lines=1
-70 700 93 18	text=Other header lines=1
-32 771 338 18	text=Headers lines=1
-96 837 262 20	text=CF-Access-Client-Id lines=1
-44 873 314 20	lines=1
-44 873 314 20	text=Value lines=1
-96 946 262 20	text=CF-Access-Client-Secret lines=1
-44 982 314 20	lines=1
-44 982 314 20	text=Value lines=1
-32 1043 89 18	text=Show values lines=1
-32 1090 338 62	text=Sent only to your HealthLog server and kept encrypted on this device. Sign-in in the browser (SSO, passkeys) cannot carry them, so your proxy has to let the browser through on its own. lines=4
-143 1233 84 24	text=Continue lines=1
+20 199 350 20	text=Enter the address where your HealthLog runs. lines=1
+32 252 46 14	text=Address lines=1
+44 286 314 20	lines=1
+44 286 314 20	text=e.g. myserver.example.com lines=1
+32 326 338 30	text=https:// is added automatically. Self-signed certificates are currently not supported. lines=2
+155 398 73 18	text=Advanced lines=1
+32 457 338 18	text=Presets lines=1
+32 487 338 38	text=Fills in the header names. Paste the values from your proxy. lines=2
+70 558 129 18	text=Cloudflare Access lines=1
+70 618 61 18	text=Pangolin lines=1
+70 678 93 18	text=Other header lines=1
+32 749 338 18	text=Headers lines=1
+96 815 262 20	text=CF-Access-Client-Id lines=1
+44 851 314 20	lines=1
+44 851 314 20	text=Value lines=1
+96 924 262 20	text=CF-Access-Client-Secret lines=1
+44 960 314 20	lines=1
+44 960 314 20	text=Value lines=1
+32 1021 89 18	text=Show values lines=1
+32 1068 338 62	text=Sent only to your HealthLog server and kept encrypted on this device. Sign-in in the browser (SSO, passkeys) cannot carry them, so your proxy has to let the browser through on its own. lines=4
+143 1211 84 24	text=Continue lines=1
 # germanLargestFont
 16 78 64 44	id=onboarding.backButton role=button label=Zurück actionable=True
 20 130 362 4	id=onboarding.progress role=other label=Server-Adresse value=Schritt 2 von 7
 20 158 201 45	role=staticText label=Dein Server
-20 211 362 110	role=staticText label=Gib die Adresse deiner selbstgehosteten HealthLog-Instanz ein.
-32 353 84 29	role=staticText label=Adresse
-44 401 314 35	id=onboarding.serverCustom role=textField label=z.B. meinserver.example.com actionable=True
-32 456 338 93	role=staticText label=https:// wird automatisch ergänzt. Self-Signed-Zertifikate aktuell nicht unterstützt.
-16 577 370 44	id=onboarding.serverURLAccessHeaders role=button label=Erweitert value=Ausgeklappt actionable=True
-32 649 109 32	role=staticText label=Vorlagen heading=True
-32 693 338 104	role=staticText label=Trägt die Namen der Header ein. Die Werte kopierst du aus deinem Proxy.
-32 818 338 83	id=serverAccessHeaders.preset.cloudflare role=button label=Cloudflare Access actionable=True
-32 917 338 83	id=serverAccessHeaders.preset.pangolin role=button label=Pangolin actionable=True
-32 1016 338 83	id=serverAccessHeaders.addCustom role=button label=Anderer Header actionable=True
-32 1139 90 32	role=staticText label=Header heading=True
-44 1207 44 44	role=button label=Entfernen actionable=True
-96 1212 262 35	id=serverAccessHeaders.name role=textField label=Name value=CF-Access-Client-Id actionable=True
-44 1255 314 35	id=serverAccessHeaders.value role=secureTextField label=Wert actionable=True
-44 1330 44 44	role=button label=Entfernen actionable=True
-96 1335 262 35	id=serverAccessHeaders.name role=textField label=Name value=CF-Access-Client-Secret actionable=True
-44 1378 314 35	id=serverAccessHeaders.value role=secureTextField label=Wert actionable=True
-32 1441 338 44	id=serverAccessHeaders.showValues role=switch label=Werte anzeigen value=0 actionable=True
-32 1501 338 253	role=staticText label=Gehen nur an deinen HealthLog-Server und liegen verschlüsselt auf diesem Gerät. Die Anmeldung im Browser (SSO, Passkeys) kann sie nicht mitschicken, dafür muss dein Proxy den Browser selbst durchlassen.
-20 1817 362 56	id=onboarding.serverURLContinue role=button label=Weiter actionable=True
+20 211 362 72	role=staticText label=Gib die Adresse ein, unter der dein HealthLog läuft.
+32 315 84 29	role=staticText label=Adresse
+44 364 314 35	id=onboarding.serverCustom role=textField label=z.B. meinserver.example.com actionable=True
+32 418 338 93	role=staticText label=https:// wird automatisch ergänzt. Self-Signed-Zertifikate aktuell nicht unterstützt.
+16 539 370 44	id=onboarding.serverURLAccessHeaders role=button label=Erweitert value=Ausgeklappt actionable=True
+32 611 109 32	role=staticText label=Vorlagen heading=True
+32 655 338 104	role=staticText label=Trägt die Namen der Header ein. Die Werte kopierst du aus deinem Proxy.
+32 780 338 83	id=serverAccessHeaders.preset.cloudflare role=button label=Cloudflare Access actionable=True
+32 879 338 83	id=serverAccessHeaders.preset.pangolin role=button label=Pangolin actionable=True
+32 978 338 83	id=serverAccessHeaders.addCustom role=button label=Anderer Header actionable=True
+32 1101 90 32	role=staticText label=Header heading=True
+44 1170 44 44	role=button label=Entfernen actionable=True
+96 1174 262 35	id=serverAccessHeaders.name role=textField label=Name value=CF-Access-Client-Id actionable=True
+44 1218 314 35	id=serverAccessHeaders.value role=secureTextField label=Wert actionable=True
+44 1292 44 44	role=button label=Entfernen actionable=True
+96 1297 262 35	id=serverAccessHeaders.name role=textField label=Name value=CF-Access-Client-Secret actionable=True
+44 1340 314 35	id=serverAccessHeaders.value role=secureTextField label=Wert actionable=True
+32 1403 338 44	id=serverAccessHeaders.showValues role=switch label=Werte anzeigen value=0 actionable=True
+32 1463 338 253	role=staticText label=Gehen nur an deinen HealthLog-Server und liegen verschlüsselt auf diesem Gerät. Die Anmeldung im Browser (SSO, Passkeys) kann sie nicht mitschicken, dafür muss dein Proxy den Browser selbst durchlassen.
+20 1780 362 56	id=onboarding.serverURLContinue role=button label=Weiter actionable=True
 20 158 201 45	text=Dein Server lines=1
-20 211 362 110	text=Gib die Adresse deiner selbstgehosteten HealthLog-Instanz ein. lines=3
-32 353 84 29	text=Adresse lines=1
-44 401 314 35	lines=1
-44 401 314 35	text=z.B. meinserver.example.com lines=1
-32 456 338 93	text=https:// wird automatisch ergänzt. Self-Signed-Zertifikate aktuell nicht unterstützt. lines=3
-129 583 112 32	text=Erweitert lines=1
-32 649 109 32	text=Vorlagen lines=1
-32 693 338 104	text=Trägt die Namen der Header ein. Die Werte kopierst du aus deinem Proxy. lines=3
-32 868 218 32	text=Cloudflare Access lines=1
-32 967 104 32	text=Pangolin lines=1
-32 1066 189 32	text=Anderer Header lines=1
-32 1139 90 32	text=Header lines=1
-96 1212 262 35	text=CF-Access-Client-Id lines=1
-44 1255 314 35	lines=1
-44 1255 314 35	text=Wert lines=1
-96 1335 262 35	text=CF-Access-Client-Secret lines=1
-44 1378 314 35	lines=1
-44 1378 314 35	text=Wert lines=1
-32 1447 186 32	text=Werte anzeigen lines=1
-32 1501 338 253	text=Gehen nur an deinen HealthLog-Server und liegen verschlüsselt auf diesem Gerät. Die Anmeldung im Browser (SSO, Passkeys) kann sie nicht mitschicken, dafür muss dein Proxy den Browser selbst durchlassen. lines=8
-127 1825 100 41	text=Weiter lines=1
+20 211 362 72	text=Gib die Adresse ein, unter der dein HealthLog läuft. lines=2
+32 315 84 29	text=Adresse lines=1
+44 364 314 35	lines=1
+44 364 314 35	text=z.B. meinserver.example.com lines=1
+32 418 338 93	text=https:// wird automatisch ergänzt. Self-Signed-Zertifikate aktuell nicht unterstützt. lines=3
+129 545 112 32	text=Erweitert lines=1
+32 611 109 32	text=Vorlagen lines=1
+32 655 338 104	text=Trägt die Namen der Header ein. Die Werte kopierst du aus deinem Proxy. lines=3
+32 831 218 32	text=Cloudflare Access lines=1
+32 930 104 32	text=Pangolin lines=1
+32 1029 189 32	text=Anderer Header lines=1
+32 1101 90 32	text=Header lines=1
+96 1174 262 35	text=CF-Access-Client-Id lines=1
+44 1218 314 35	lines=1
+44 1218 314 35	text=Wert lines=1
+96 1297 262 35	text=CF-Access-Client-Secret lines=1
+44 1340 314 35	lines=1
+44 1340 314 35	text=Wert lines=1
+32 1409 186 32	text=Werte anzeigen lines=1
+32 1463 338 253	text=Gehen nur an deinen HealthLog-Server und liegen verschlüsselt auf diesem Gerät. Die Anmeldung im Browser (SSO, Passkeys) kann sie nicht mitschicken, dafür muss dein Proxy den Browser selbst durchlassen. lines=8
+127 1787 100 41	text=Weiter lines=1
 # germanLight
 16 78 44 44	id=onboarding.backButton role=button label=Zurück actionable=True
 20 130 362 4	id=onboarding.progress role=other label=Server-Adresse value=Schritt 2 von 7
 20 158 151 33	role=staticText label=Dein Server
-20 199 362 42	role=staticText label=Gib die Adresse deiner selbstgehosteten HealthLog-Instanz ein.
+20 199 362 42	role=staticText label=Gib die Adresse ein, unter der dein HealthLog läuft.
 32 274 46 14	role=staticText label=Adresse
 44 308 314 20	id=onboarding.serverCustom role=textField label=z.B. meinserver.example.com actionable=True
 32 348 338 30	role=staticText label=https:// wird automatisch ergänzt. Self-Signed-Zertifikate aktuell nicht unterstützt.
@@ -115,7 +115,7 @@
 32 1090 338 62	role=staticText label=Gehen nur an deinen HealthLog-Server und liegen verschlüsselt auf diesem Gerät. Die Anmeldung im Browser (SSO, Passkeys) kann sie nicht mitschicken, dafür muss dein Proxy den Browser selbst durchlassen.
 20 1216 362 56	id=onboarding.serverURLContinue role=button label=Weiter actionable=True
 20 158 151 33	text=Dein Server lines=1
-20 199 362 42	text=Gib die Adresse deiner selbstgehosteten HealthLog-Instanz ein. lines=2
+20 199 362 42	text=Gib die Adresse ein, unter der dein HealthLog läuft. lines=2
 32 274 46 14	text=Adresse lines=1
 44 308 314 20	lines=1
 44 308 314 20	text=z.B. meinserver.example.com lines=1
@@ -140,45 +140,45 @@
 16 78 44 44	id=onboarding.backButton role=button label=뒤로 actionable=True
 20 130 362 4	id=onboarding.progress role=other label=서버 주소 value=7단계 중 2단계
 20 158 85 41	role=staticText label=내 서버
-20 207 362 47	role=staticText label=직접 호스팅하는 HealthLog 인스턴스의 주소를 입력하세요.
-32 286 23 18	role=staticText label=주소
-44 324 314 25	id=onboarding.serverCustom role=textField label=예: myserver.example.com actionable=True
-32 369 338 34	role=staticText label=https://는 자동으로 붙어요. 자체 서명 인증서는 현재 지원하지 않아요.
-16 431 370 44	id=onboarding.serverURLAccessHeaders role=button label=고급 value=펼침 actionable=True
-32 503 338 22	role=staticText label=프리셋 heading=True
-32 537 338 42	role=staticText label=헤더 이름을 채워 줘요. 값은 프록시에서 복사해 붙여 넣으세요.
-32 600 338 44	id=serverAccessHeaders.preset.cloudflare role=button label=Cloudflare Access actionable=True
-32 660 338 44	id=serverAccessHeaders.preset.pangolin role=button label=Pangolin actionable=True
-32 720 338 44	id=serverAccessHeaders.addCustom role=button label=기타 헤더 actionable=True
-32 804 338 22	role=staticText label=헤더 heading=True
-44 862 44 44	role=button label=삭제 actionable=True
-96 874 262 20	id=serverAccessHeaders.name role=textField label=이름 value=CF-Access-Client-Id actionable=True
-44 910 314 25	id=serverAccessHeaders.value role=secureTextField label=값 actionable=True
-44 975 44 44	role=button label=삭제 actionable=True
-96 987 262 20	id=serverAccessHeaders.name role=textField label=이름 value=CF-Access-Client-Secret actionable=True
-44 1023 314 25	id=serverAccessHeaders.value role=secureTextField label=값 actionable=True
-32 1076 338 44	id=serverAccessHeaders.showValues role=switch label=값 표시 value=0 actionable=True
-32 1136 338 50	role=staticText label=내 HealthLog 서버로만 전송되고 이 기기에 암호화되어 보관돼요. 브라우저 로그인(SSO, 패스키)에는 이 헤더를 함께 보낼 수 없으므로, 프록시가 브라우저를 따로 통과시켜야 해요.
-20 1250 362 56	id=onboarding.serverURLContinue role=button label=계속 actionable=True
+20 207 318 25	role=staticText label=내 HealthLog가 실행되는 주소를 입력하세요.
+32 264 23 18	role=staticText label=주소
+44 302 314 25	id=onboarding.serverCustom role=textField label=예: myserver.example.com actionable=True
+32 347 338 34	role=staticText label=https://는 자동으로 붙어요. 자체 서명 인증서는 현재 지원하지 않아요.
+16 409 370 44	id=onboarding.serverURLAccessHeaders role=button label=고급 value=펼침 actionable=True
+32 481 338 22	role=staticText label=프리셋 heading=True
+32 515 338 42	role=staticText label=헤더 이름을 채워 줘요. 값은 프록시에서 복사해 붙여 넣으세요.
+32 578 338 44	id=serverAccessHeaders.preset.cloudflare role=button label=Cloudflare Access actionable=True
+32 638 338 44	id=serverAccessHeaders.preset.pangolin role=button label=Pangolin actionable=True
+32 698 338 44	id=serverAccessHeaders.addCustom role=button label=기타 헤더 actionable=True
+32 782 338 22	role=staticText label=헤더 heading=True
+44 840 44 44	role=button label=삭제 actionable=True
+96 852 262 20	id=serverAccessHeaders.name role=textField label=이름 value=CF-Access-Client-Id actionable=True
+44 888 314 25	id=serverAccessHeaders.value role=secureTextField label=값 actionable=True
+44 953 44 44	role=button label=삭제 actionable=True
+96 965 262 20	id=serverAccessHeaders.name role=textField label=이름 value=CF-Access-Client-Secret actionable=True
+44 1001 314 25	id=serverAccessHeaders.value role=secureTextField label=값 actionable=True
+32 1054 338 44	id=serverAccessHeaders.showValues role=switch label=값 표시 value=0 actionable=True
+32 1114 338 50	role=staticText label=내 HealthLog 서버로만 전송되고 이 기기에 암호화되어 보관돼요. 브라우저 로그인(SSO, 패스키)에는 이 헤더를 함께 보낼 수 없으므로, 프록시가 브라우저를 따로 통과시켜야 해요.
+20 1228 362 56	id=onboarding.serverURLContinue role=button label=계속 actionable=True
 20 158 85 41	text=내 서버 lines=1
-20 207 362 47	text=직접 호스팅하는 HealthLog 인스턴스의 주소를 입력하세요. lines=2
-32 286 23 18	text=주소 lines=1
-44 324 314 25	lines=1
-44 324 314 25	text=예: myserver.example.com lines=1
-32 369 338 34	text=https://는 자동으로 붙어요. 자체 서명 인증서는 현재 지원하지 않아요. lines=2
-178 442 28 22	text=고급 lines=1
-32 503 338 22	text=프리셋 lines=1
-32 537 338 42	text=헤더 이름을 채워 줘요. 값은 프록시에서 복사해 붙여 넣으세요. lines=2
-70 613 129 18	text=Cloudflare Access lines=1
-70 673 61 18	text=Pangolin lines=1
-70 731 59 22	text=기타 헤더 lines=1
-32 804 338 22	text=헤더 lines=1
-96 874 262 20	text=CF-Access-Client-Id lines=1
-44 910 314 25	lines=1
-44 910 314 25	text=값 lines=1
-96 987 262 20	text=CF-Access-Client-Secret lines=1
-44 1023 314 25	lines=1
-44 1023 314 25	text=값 lines=1
-32 1087 46 22	text=값 표시 lines=1
-32 1136 338 50	text=내 HealthLog 서버로만 전송되고 이 기기에 암호화되어 보관돼요. 브라우저 로그인(SSO, 패스키)에는 이 헤더를 함께 보낼 수 없으므로, 프록시가 브라우저를 따로 통과시켜야 해요. lines=3
-167 1263 37 30	text=계속 lines=1
+20 207 318 25	text=내 HealthLog가 실행되는 주소를 입력하세요. lines=1
+32 264 23 18	text=주소 lines=1
+44 302 314 25	lines=1
+44 302 314 25	text=예: myserver.example.com lines=1
+32 347 338 34	text=https://는 자동으로 붙어요. 자체 서명 인증서는 현재 지원하지 않아요. lines=2
+178 420 28 22	text=고급 lines=1
+32 481 338 22	text=프리셋 lines=1
+32 515 338 42	text=헤더 이름을 채워 줘요. 값은 프록시에서 복사해 붙여 넣으세요. lines=2
+70 591 129 18	text=Cloudflare Access lines=1
+70 651 61 18	text=Pangolin lines=1
+70 709 59 22	text=기타 헤더 lines=1
+32 782 338 22	text=헤더 lines=1
+96 852 262 20	text=CF-Access-Client-Id lines=1
+44 888 314 25	lines=1
+44 888 314 25	text=값 lines=1
+96 965 262 20	text=CF-Access-Client-Secret lines=1
+44 1001 314 25	lines=1
+44 1001 314 25	text=값 lines=1
+32 1065 46 22	text=값 표시 lines=1
+32 1114 338 50	text=내 HealthLog 서버로만 전송되고 이 기기에 암호화되어 보관돼요. 브라우저 로그인(SSO, 패스키)에는 이 헤더를 함께 보낼 수 없으므로, 프록시가 브라우저를 따로 통과시켜야 해요. lines=3
+167 1241 37 30	text=계속 lines=1

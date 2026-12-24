@@ -94,7 +94,7 @@ object HLReadingHeroStyle {
      * passes for this year's.
      */
     fun dateText(date: Instant, hasTime: Boolean = true, now: Instant = HLClock.now(), calendar: Calendar = Calendar.current, defaults: UserDefaults = UserDefaults.standard): String =
-        HLDateFormat.current(defaults).spelledDateTime(date, "EEEEdMMM", hasTime, now, calendar, defaults)
+        HLDateFormat.current(defaults).spelledDateTime(date, "EEEEMMMd", hasTime, now, calendar, defaults)
 
     /** Number and unit as they are read, null without a number. */
     fun spoken(number: String?, unit: String?): String? = when {

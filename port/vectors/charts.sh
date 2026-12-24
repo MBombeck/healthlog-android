@@ -16,7 +16,7 @@ trap 'rm -rf "$build"' EXIT
     echo '}'
 } > "$build/MetricKind.swift"
 blocks="$(sed -n '/^blocks="/,/^"/p' blocks.sh | sed '1d;$d')"
-set -- "$ios/Util/HLNumberFormat.swift" "$ios/Util/AppLanguage.swift" "$ios/Services/Logger.swift" blocks-stubs.swift charts.swift "$build/MetricKind.swift" \
+set -- "$ios/Util/HLNumberFormat.swift" "$ios/Util/AppLanguage.swift" "$ios/Util/HLWeekStart.swift" "$ios/Services/Logger.swift" blocks-stubs.swift charts.swift "$build/MetricKind.swift" \
     "$ios/Screens/Charts/MetricChartContent.swift" "$ios/Screens/Charts/MetricChartReferenceLines.swift"
 for name in $blocks HLChartScrubber HLChartAxis HLChartReferenceLines HLChartDateAxis; do set -- "$@" "$ios/DesignSystem/$name.swift"; done
 

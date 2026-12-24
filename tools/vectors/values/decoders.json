@@ -253,6 +253,8 @@
 {"event":false,"family":null,"kind":"runningGroundContactTime","type":"RUNNING_GROUND_CONTACT_TIME","unit":"ms"},
 {"event":false,"family":null,"kind":"cyclingDistance","type":"CYCLING_DISTANCE","unit":"m"},
 {"event":false,"family":null,"kind":"rowingDistance","type":"ROWING_DISTANCE","unit":"m"},
+{"event":false,"family":null,"kind":"wheelchairPushes","type":"WHEELCHAIR_PUSHES","unit":""},
+{"event":false,"family":null,"kind":"wheelchairDistance","type":"WHEELCHAIR_DISTANCE","unit":"m"},
 {"event":false,"family":null,"kind":"rowingSpeed","type":"ROWING_SPEED","unit":"m/s"},
 {"event":false,"family":null,"kind":"physicalEffort","type":"PHYSICAL_EFFORT","unit":"kcal/kg/h"},
 {"event":false,"family":null,"kind":"workoutEffortScore","type":"WORKOUT_EFFORT_SCORE","unit":""},

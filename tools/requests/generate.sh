@@ -15,7 +15,7 @@ trap 'rm -rf "$build"' EXIT
 cp -R "$here/Package.swift" "$here/Sources" "$build/"
 ios="$(cd "$1" && pwd)"
 ln -s "$ios" "$build/ios"
-for file in "$1"/HealthLog/App/Hermetic*.swift "$1"/HealthLog/App/FixtureSwitches.swift; do
+for file in "$1"/HealthLog/App/Hermetic*.swift "$1"/HealthLog/App/Fixture*.swift; do
     sed 's/^\( *\)import Foundation$/\1import Foundation\
 \1@testable import HealthLogCore/' "$file" > "$build/Sources/requests/$(basename "$file")"
 done

@@ -10,6 +10,25 @@
         "X-Device-Id" : "device-1"
       },
       "method" : "GET",
+      "path" : "/api/settings/reminder-thresholds",
+      "query" : [
+
+      ],
+      "response" : {
+
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
       "path" : "/api/medications/layout",
       "query" : [
 
@@ -140,21 +159,21 @@
           {
             "id" : "intake-1",
             "medicationId" : "med-1",
-            "scheduledAt" : "2026-12-23T07:00:00.000Z",
+            "scheduledAt" : "2026-12-24T07:00:00.000Z",
             "status" : "taken",
-            "takenAt" : "2026-12-23T07:00:00.000Z"
+            "takenAt" : "2026-12-24T07:00:00.000Z"
           },
           {
             "id" : "intake-2",
             "medicationId" : "med-1",
-            "scheduledAt" : "2026-12-23T19:00:00.000Z",
+            "scheduledAt" : "2026-12-24T19:00:00.000Z",
             "status" : "pending",
             "takenAt" : null
           },
           {
             "id" : "intake-3",
             "medicationId" : "med-2",
-            "scheduledAt" : "2026-12-23T11:00:00.000Z",
+            "scheduledAt" : "2026-12-24T11:00:00.000Z",
             "status" : "pending",
             "takenAt" : null
           }
@@ -185,21 +204,21 @@
           {
             "id" : "intake-1",
             "medicationId" : "med-1",
-            "scheduledAt" : "2026-12-23T07:00:00.000Z",
+            "scheduledAt" : "2026-12-24T07:00:00.000Z",
             "status" : "taken",
-            "takenAt" : "2026-12-23T07:00:00.000Z"
+            "takenAt" : "2026-12-24T07:00:00.000Z"
           },
           {
             "id" : "intake-2",
             "medicationId" : "med-1",
-            "scheduledAt" : "2026-12-23T19:00:00.000Z",
+            "scheduledAt" : "2026-12-24T19:00:00.000Z",
             "status" : "pending",
             "takenAt" : null
           },
           {
             "id" : "intake-3",
             "medicationId" : "med-2",
-            "scheduledAt" : "2026-12-23T11:00:00.000Z",
+            "scheduledAt" : "2026-12-24T11:00:00.000Z",
             "status" : "pending",
             "takenAt" : null
           }
@@ -439,7 +458,7 @@
     }
   ],
   "flow" : "store.list",
-  "moment" : "2026-12-23T18:00:00Z",
+  "moment" : "2026-12-24T12:18:54Z",
   "said" : [
     "success",
     "after|added|-",

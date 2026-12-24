@@ -10,6 +10,7 @@ import androidx.compose.ui.graphics.Outline
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.addOutline
+import androidx.compose.ui.graphics.drawOutline
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.unit.Density
@@ -102,6 +103,12 @@ fun Modifier.strokeBorder(brush: Brush, lineWidth: Dp, shape: Shape): Modifier =
         drawContent()
         clipPath(path) { drawPath(path, brush, style = stroke) }
     }
+}
+
+/** `background(_:in:)` for a colour that changes while it is drawn. */
+fun Modifier.background(color: () -> Color, shape: Shape): Modifier = drawWithCache {
+    val outline = shape.createOutline(size, layoutDirection, this)
+    onDrawBehind { drawOutline(outline, color()) }
 }
 
 /** The same for a colour that changes while it is drawn. */

@@ -65,8 +65,8 @@ internal object UnmeasuredMotion {
     fun knob(): SpringSpec<Dp> = swiftUISpring(response = 0.3, dampingFraction = 0.85)
     fun track(): SpringSpec<Color> = swiftUISmooth(duration = 0.25)
 
-    /** The capsule under the chosen segment. */
-    fun segment(): SpringSpec<Dp> = swiftUISnappy(duration = 0.3)
+    /** The capsule under the chosen segment, counted in segments. */
+    fun segment(): SpringSpec<Float> = swiftUISnappy(duration = 0.3, visibilityThreshold = 0.001f)
 
     /** A row of a list that is swiped aside, opens or closes. In pixels. */
     fun swipe(): SpringSpec<Float> = swiftUISpring(response = 0.35, dampingFraction = 0.9, visibilityThreshold = 0.5f)

@@ -5,7 +5,6 @@ import androidx.compose.animation.core.EaseInOut
 import androidx.compose.animation.core.EaseOut
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
-import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.awaitHorizontalTouchSlopOrCancellation
@@ -87,6 +86,7 @@ import dev.healthlog.android.designsystem.OnChange
 import dev.healthlog.android.designsystem.RoundedRectangle
 import dev.healthlog.android.designsystem.Text
 import dev.healthlog.android.designsystem.TextField
+import dev.healthlog.android.designsystem.background
 import dev.healthlog.android.designsystem.hlAnimation
 import dev.healthlog.android.designsystem.hlFieldPlate
 import dev.healthlog.android.designsystem.localizedString
@@ -149,7 +149,7 @@ internal fun Modifier.selectableTile(selected: Boolean): Modifier {
     val fill by animateColorAsState(if (selected) HLAccent.userBrandTint.opacity(0.14) else HLSurface.tertiary, change, label = "tile")
     val edge by animateColorAsState(if (selected) HLAccent.userBrandTint else HLText.tertiary.opacity(0.18), change, label = "edge")
     val shape = RoundedRectangle(HLRadius.md)
-    return background(fill, shape).strokeBorder({ edge }, if (selected) 1.5.dp else 1.dp, shape)
+    return background({ fill }, shape).strokeBorder({ edge }, if (selected) 1.5.dp else 1.dp, shape)
 }
 
 /** The symbol over the name. In one ink: chosen it is darker and has an edge. */

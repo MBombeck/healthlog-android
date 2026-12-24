@@ -27,7 +27,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.scale
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
@@ -318,7 +318,13 @@ private fun MoodScreenState.Face(value: Int) {
     val scale by animateFloatAsState(if (lastTappedScore == value) 1.08f else 1f, hlAnimation(swiftUISpring(response = 0.3, dampingFraction = 0.6)), label = "face")
     val confirmed = confirmsFace(value, savedScore = annotatingEntry?.score)
     Box(Modifier.size(56.dp)) {
-        MoodImage(value, Modifier.fillMaxSize().scale(scale))
+        MoodImage(
+            value,
+            Modifier.fillMaxSize().graphicsLayer {
+                scaleX = scale
+                scaleY = scale
+            },
+        )
         Box(Modifier.align(Alignment.BottomEnd).offset(HLSpace.xs, HLSpace.xs), Alignment.Center) {
             if (confirmed) Box(Modifier.matchParentSize().padding(HLSpace.xxs).background(HLSurface.primary, Circle))
             HLConfirmGlyph(confirmed, font = Font.hlIcon(HLIconSize.lg), foregroundStyle = HLColor.statusOK)

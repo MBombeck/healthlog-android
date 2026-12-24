@@ -1,20 +1,16 @@
 package dev.healthlog.android.designsystem
 
-import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.runtime.Composable
@@ -26,6 +22,7 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
@@ -33,8 +30,9 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
+import kotlin.math.roundToInt
 
 /**
  * `Picker { }.pickerStyle(.segmented)`: the choices side by side on a track of
@@ -53,29 +51,26 @@ fun <T> SegmentedPicker(
 ) {
     val haptics = LocalHapticFeedback.current
     val isEnabled = enabled && LocalIsEnabled.current
-    BoxWithConstraints(
-        modifier.fillMaxWidth().alpha(if (isEnabled) 1f else 0.5f).height(32.dp).background(SystemColor.tertiarySystemFill, Capsule).selectableGroup(),
-    ) {
-        val segment = maxWidth / options.size.coerceAtLeast(1)
-        val lens by animateDpAsState(segment * options.indexOf(selection).coerceAtLeast(0), hlAnimation(UnmeasuredMotion.segment()), label = "segment")
-        if (selection in options) {
+    val chosen = options.indexOf(selection)
+    // Counted in segments: how wide one is, only the layout knows.
+    val lens by animateFloatAsState(chosen.coerceAtLeast(0).toFloat(), hlAnimation(UnmeasuredMotion.segment()), label = "segment")
+    Layout(
+        content = {
             Box(
-                Modifier
-                    .offset { IntOffset(lens.roundToPx(), 0) }
-                    .size(segment, 32.dp)
-                    .padding(2.dp)
-                    .hlShadow(ShadowToken(Color.Black.opacity(0.08), radius = 3.dp, x = 0.dp, y = 1.dp), Capsule)
-                    .background(if (HLAppearance.colorScheme == ColorScheme.dark) Color(hex = 0x636366) else Color.White, Capsule),
+                if (chosen < 0) {
+                    Modifier
+                } else {
+                    Modifier
+                        .padding(2.dp)
+                        .hlShadow(ShadowToken(Color.Black.opacity(0.08), radius = 3.dp, x = 0.dp, y = 1.dp), Capsule)
+                        .background(if (HLAppearance.colorScheme == ColorScheme.dark) Color(hex = 0x636366) else Color.White, Capsule)
+                },
             )
-        }
-        Row(Modifier.fillMaxWidth()) {
             for (option in options) {
                 val spoken = spokenLabel(option)
                 val isSelected = option == selection
                 Box(
                     Modifier
-                        .width(segment)
-                        .fillMaxHeight()
                         .selectable(
                             selected = isSelected,
                             interactionSource = remember { MutableInteractionSource() },
@@ -102,6 +97,13 @@ fun <T> SegmentedPicker(
                     )
                 }
             }
+        },
+        modifier.fillMaxWidth().alpha(if (isEnabled) 1f else 0.5f).height(32.dp).background(SystemColor.tertiarySystemFill, Capsule).selectableGroup(),
+    ) { measurables, constraints ->
+        val segment = constraints.maxWidth / options.size.coerceAtLeast(1).toFloat()
+        val placeables = measurables.map { it.measure(Constraints.fixed(segment.roundToInt(), constraints.maxHeight)) }
+        layout(constraints.maxWidth, constraints.maxHeight) {
+            placeables.forEachIndexed { index, it -> it.place(if (index == 0) (segment * lens).roundToInt() else (index - 1) * segment.roundToInt(), 0) }
         }
     }
 }

@@ -67,4 +67,5 @@ suspend fun AppContainer.revalidateDoseStateOnOpen() {
 }
 
 // omitted: shouldRunForegroundCheapMembers, beginForegroundCheapMembers, restoreForegroundCheapThrottle: the pass over every area of the app, with the shell
-// omitted: wireCacheSweepHook, wireMedicationReconcileHook, wireMoodReminderBackgroundRearm: what a wake in the background does, with the sync and the reminder packages
+// omitted: wireCacheSweepHook, wireMoodReminderBackgroundRearm: what a wake in the background does, with the sync and the mood reminder
+// inlined: wireMedicationReconcileHook: the hourly job calls refreshForReminders

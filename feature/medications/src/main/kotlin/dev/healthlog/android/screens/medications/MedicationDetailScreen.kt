@@ -99,7 +99,7 @@ fun MedicationDetailScreen(
     LaunchedEffect(Unit) { store.load() }
     LaunchedEffect(store.medication.id) { state.loadRelated() }
     // omitted: loadGLP1Journals, GLP1DetailStack, InjectionSitePicker, MDRGatedDrugLevelSection: the journals, the body map and the drug level of a GLP-1 medication have their own package
-    // omitted: reconcileLowSupplyAlert: the alert on this device comes with the reminders
+    // inlined: reconcileLowSupplyAlert: the reminders do it with every change of the list
 
     HLNavigationPage(onBack, title = store.medication.name, actions = state.lifecycleMenu()) {
         val bannerError = state.lifecycleError ?: store.error

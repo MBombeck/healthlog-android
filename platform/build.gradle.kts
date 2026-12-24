@@ -1,5 +1,6 @@
 plugins {
     alias(libs.plugins.android.library)
+    alias(libs.plugins.kotlin.serialization)
 }
 
 android {
@@ -17,4 +18,5 @@ dependencies {
     implementation(libs.glance.appwidget)
 
     testImplementation(project(":testing"))
+    testImplementation(libs.okhttp.mockwebserver)
 }

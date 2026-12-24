@@ -3,6 +3,13 @@
 
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 
+    <!-- Reminders. Asked for when the first one is wanted, never at the start. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- One question instead of a way through the settings. The build for Google Play goes without, see app/src/play. -->
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+
     <!-- Finds the browser that opens the sign-in page. -->
     <queries>
         <intent>
@@ -11,6 +18,32 @@
     </queries>
 
     <application>
+        <!-- A dose is due. Also before the phone was unlocked for the first time. -->
+        <receiver
+            android:name="dev.healthlog.android.services.DoseAlarmReceiver"
+            android:directBootAware="true"
+            android:exported="false" />
+
+        <!-- All that makes the alarms be set anew. -->
+        <receiver
+            android:name="dev.healthlog.android.services.ReminderRestoreReceiver"
+            android:directBootAware="true"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.LOCKED_BOOT_COMPLETED" />
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <action android:name="android.app.action.SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- Take, later and skip in a notification. -->
+        <receiver
+            android:name="dev.healthlog.android.services.DoseActionReceiver"
+            android:exported="false" />
+
         <!-- Below the browser page. Shows nothing. -->
         <activity
             android:name="dev.healthlog.android.services.WebAuthenticationActivity"

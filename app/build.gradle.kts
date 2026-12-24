@@ -29,6 +29,11 @@ android {
         debug {
             applicationIdSuffix = ".debug"
         }
+        // The release without what Google Play does not allow, see src/play.
+        create("play") {
+            initWith(getByName("release"))
+            matchingFallbacks += "release"
+        }
     }
 
     compileOptions {

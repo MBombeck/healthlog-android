@@ -1,0 +1,468 @@
+#!/usr/bin/env python3
+"""Puts a phone to sleep, restarts it and turns its clock, and looks whether the reminders come.
+
+    reminders.py APPLICATION_ID APK FOLDER [CASES]
+
+Runs against an emulator image that allows `adb root`. The debug build brings a
+page that sets a medication without a server (ReminderLabActivity). What
+happened is read from the app's own log of the reminders and from `dumpsys`, so
+the log is tested along with the alarms. CASES is a pattern such as `D6|D7`,
+all of them without it. A case that fails does not stop the
+ones after it.
+"""
+
+import http.server
+import json
+import pathlib
+import re
+import subprocess
+import sys
+import threading
+import time
+import traceback
+import uuid
+from xml.etree import ElementTree
+
+import drive
+
+APP, APK, OUT = sys.argv[1], sys.argv[2], pathlib.Path(sys.argv[3])
+FILES = f"/data/user/0/{APP}/no_backup/HealthLog"
+OPEN = f"/data/user_de/0/{APP}/no_backup/Reminders"
+ONLY = re.compile(rf"\b({sys.argv[4]})\b" if sys.argv[4:] and sys.argv[4] else "")
+NAME = "Secretin"
+PORT = 8080
+results = []
+
+
+def shell(command, check=False):
+    done = subprocess.run(["adb", "shell", command], capture_output=True, text=True, timeout=120)
+    if check and done.returncode:
+        raise AssertionError(f"{command}: {done.stdout}{done.stderr}")
+    return done.stdout.replace("\r", "")
+
+
+def until(what, look, seconds, every=2):
+    end = time.monotonic() + seconds
+    while time.monotonic() < end:
+        if found := look():
+            return found
+        time.sleep(every)
+    raise AssertionError(f"{what}: not within {seconds} s")
+
+
+def boot():
+    subprocess.run(["adb", "wait-for-device"], timeout=180)
+    until("boot", lambda: shell("getprop sys.boot_completed").strip() == "1", 180)
+    subprocess.run(["adb", "root"], capture_output=True, timeout=60)
+    subprocess.run(["adb", "wait-for-device"], timeout=60)
+
+
+def restart_phone():
+    """As with the power button. `adb reboot` cuts the phone off, and it forgets what was allowed in the last half hour."""
+    shell("svc power reboot")
+    time.sleep(15)
+    boot()
+
+
+# MARK: - What the phone says
+
+
+def clock():
+    return int(shell("date +%s").strip())
+
+
+def on_the_clock(at):
+    return shell(f"date -d @{at} +%H:%M").strip()
+
+
+def log():
+    text = shell(f"cat {OPEN}/reminder-log.json 2>/dev/null")
+    return json.loads(text) if text.strip() else []
+
+
+def seconds(entry):
+    parse = lambda text: time.mktime(time.strptime(text, "%Y-%m-%dT%H:%M:%SZ"))
+    return parse(entry["rang"]) - parse(entry["planned"])
+
+
+def alarms():
+    """The moments the system holds for the app, in milliseconds, with the way each is set."""
+    dump = shell("dumpsys alarm")
+    found = {}
+    for block in re.split(r"\n\s+(?=(?:RTC|ELAPSED)\w* #\d+: Alarm\{)", dump):
+        if "DOSE_ALARM" not in block or APP not in block:
+            continue
+        at = re.search(r"origWhen[= ](\d{13}|[\d\-]+ [\d:.]+)", block)
+        way = "clock" if "Alarm clock:" in block else "exact" if re.search(r"window=0\b", block) else "inexact"
+        found[at[1] if at else block[:80]] = way
+    return found
+
+
+def shade():
+    return shell(f"dumpsys notification --noredact | grep -A60 'pkg={APP}'")
+
+
+# MARK: - What a person does
+
+
+def set_medication(*after, critical=False, server=False):
+    """Doses that many minutes from now, on the full minute. Answers their moments."""
+    now = clock()
+    moments = [(now // 60 + minutes) * 60 for minutes in after]
+    times = ",".join(on_the_clock(at) for at in moments)
+    extras = f"--es times {times}" + (" --ez critical true" if critical else "") + (f" --es server http://10.0.2.2:{PORT}" if server else "")
+    shell(f"am start -W -n {APP}/dev.healthlog.android.app.ReminderLabActivity {extras}", check=True)
+    until("the alarms stand", lambda: len(alarms()) >= len(set(moments)), 20)
+    shell("input keyevent KEYCODE_HOME")
+    return moments
+
+
+def windows():
+    """The shade is a window of the system and not the one `drive.screen` looks at."""
+    said = shell("uiautomator dump --windows /sdcard/windows.xml")
+    try:
+        return list(ElementTree.fromstring(shell("cat /sdcard/windows.xml")).iter("node"))
+    except ElementTree.ParseError:
+        print("the windows cannot be read:", said)
+        return []
+
+
+def take():
+    """A tap on the first button of the reminder. Not every image lets the tree of the shade be read; there the tap goes as the broadcast it is."""
+    seen = []
+    for _ in range(5):
+        seen = windows()
+        for node in seen:
+            if (node.get("text") or node.get("content-desc") or "").strip().lower() == "take":
+                drive.tap(node)
+                return "tapped"
+        time.sleep(2)
+    print("in the shade:", [n.get("text") for n in seen if n.get("text")])
+    key = re.search(rf"pkg={re.escape(APP)} .*? tag=(\S+) ", shell("dumpsys notification --noredact"))[1]
+    shell(f"am broadcast -a dev.healthlog.android.DOSE_TAKE -n {APP}/dev.healthlog.android.services.DoseActionReceiver --es doseKey '{key}' --es answerID {uuid.uuid4()}", check=True)
+    return "sent as a broadcast"
+
+
+def wake():
+    shell("input keyevent KEYCODE_WAKEUP; wm dismiss-keyguard")
+    time.sleep(2)
+
+
+def skip_to(at):
+    """The clock, not the wait: an alarm of the wall clock follows it."""
+    shell(f"cmd alarm set-time {int(at) * 1000}", check=True)
+
+
+def run_jobs():
+    """What Android does with a job on its own: within the hour, and later for an app nobody opens."""
+    listed = shell(f"dumpsys jobscheduler {APP}")
+    jobs = re.findall(rf"JOB (?:(\S+):|#)u\d+a\d+/(\d+): \S+ (?:@\S+@)?{re.escape(APP)}/", listed)
+    assert jobs, "no job of the app: " + listed[:300]
+    for space, job in dict.fromkeys(jobs):
+        print("the job:", shell(f"cmd jobscheduler run -f {f'-n {space}' if space else ''} {APP} {job} 2>&1").strip())
+
+
+def unlock(pin):
+    """Until it is: after a start the lock screen needs its time before it takes a key."""
+    def unlocked():
+        shell("input keyevent KEYCODE_WAKEUP; wm dismiss-keyguard; sleep 2; input text " + pin + "; input keyevent KEYCODE_ENTER; sleep 2")
+        return "RUNNING_UNLOCKED" in shell("am get-started-user-state 0")
+
+    until("the phone is unlocked", unlocked, 90)
+
+
+def permission():
+    return shell(f"dumpsys package {APP} | grep -i 'POST_NOTIFICATIONS: '").strip()
+
+
+def fresh(notifications=True, exact=True):
+    wake()
+    shell("dumpsys deviceidle unforce; dumpsys battery reset; cmd connectivity airplane-mode disable; settings put global auto_time 0; settings put global auto_time_zone 0")
+    shell(f"pm clear {APP}", check=True)
+    shell(f"dumpsys deviceidle whitelist -{APP}")
+    shell(f"am set-standby-bucket {APP} active")
+    if notifications:
+        # With the mark of an answer: what nobody answered Android may take back at the next start.
+        shell(f"pm grant {APP} android.permission.POST_NOTIFICATIONS; pm set-permission-flags {APP} android.permission.POST_NOTIFICATIONS user-set", check=True)
+    shell(f"appops set {APP} SCHEDULE_EXACT_ALARM {'allow' if exact else 'deny'}")
+    time.sleep(1)
+
+
+def rang(count, seconds_to_wait):
+    return until(f"{count} reminder(s)", lambda: (entries := log()) and len(entries) >= count and entries, seconds_to_wait)
+
+
+def settle(entries, **expected):
+    for entry in entries:
+        for key, value in expected.items():
+            assert entry.get(key) == value, f"{key} is {entry.get(key)}, not {value}: {entry}"
+
+
+def case(name):
+    def run(body):
+        if not ONLY.search(name):
+            return
+        begin = time.monotonic()
+        try:
+            said = body() or ""
+            results.append((name, "ok", said))
+        except Exception as error:  # noqa: BLE001 - every case has to be tried
+            traceback.print_exc()
+            results.append((name, "FAILED", str(error).replace("\n", " ")[:600]))
+            (OUT / f"{len(results)}-alarms.txt").write_text(shell(f"dumpsys alarm | grep -B2 -A12 {APP}"))
+            (OUT / f"{len(results)}-log.txt").write_text(json.dumps(log(), indent=1) + shell(f"logcat -d -t 4000 | grep -E ' WM-|AndroidRuntime|HealthLog|{APP}' | grep -v WindowManager | tail -150"))
+            subprocess.run(f"adb exec-out screencap -p > '{OUT}/{len(results)}.png'", shell=True)
+        print(f"{results[-1][1]:7} {name} ({time.monotonic() - begin:.0f} s) {results[-1][2]}", flush=True)
+
+    return run
+
+
+# MARK: - The server of a dose
+
+
+class Server(http.server.BaseHTTPRequestHandler):
+    taken = []
+
+    def answer(self, data):
+        body = json.dumps({"data": data, "error": None}).encode()
+        self.send_response(200)
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def do_POST(self):
+        body = self.rfile.read(int(self.headers.get("Content-Length", 0)))
+        if self.path.endswith("/intake/bulk"):
+            Server.taken.append(json.loads(body))
+            return self.answer({"entries": [{"index": 0, "status": "inserted", "id": "row-1"}]})
+        self.answer({})
+
+    def do_GET(self):
+        self.answer([] if self.path.startswith("/api/medications/intake") else {})
+
+    def log_message(self, *arguments):
+        pass
+
+
+threading.Thread(target=http.server.ThreadingHTTPServer(("0.0.0.0", PORT), Server).serve_forever, daemon=True).start()
+OUT.mkdir(parents=True, exist_ok=True)
+boot()
+subprocess.run(["adb", "install", "-r", APK], check=True, capture_output=True)
+shell("settings put system time_12_24 24; settings put global stay_on_while_plugged_in 0; settings put system screen_off_timeout 1800000")
+
+
+# MARK: - The cases
+
+
+@case("D1 a sleeping phone rings within a minute")
+def doze():
+    fresh()
+    set_medication(2)
+    shell("input keyevent KEYCODE_SLEEP; dumpsys battery unplug; dumpsys deviceidle enable")
+    assert "idle" in shell("dumpsys deviceidle force-idle").lower()
+    entry = rang(1, 200)[0]
+    settle([entry], way="exact", cause="alarm", outcome="shown")
+    assert seconds(entry) < 60, entry
+    assert NAME in shade()
+    return f"{seconds(entry):.0f} s after its time"
+
+
+@case("D3 three doses in the strictest standby bucket")
+def bucket():
+    fresh()
+    moments = set_medication(2, 12, 22)
+    shell(f"dumpsys battery unplug; am set-standby-bucket {APP} restricted")
+    for number, at in enumerate(moments, 1):
+        skip_to(at - 15)
+        entries = rang(number, 90)
+        shell(f"am set-standby-bucket {APP} restricted")
+    settle(entries, way="exact", outcome="shown")
+    assert max(map(seconds, entries)) < 60, entries
+    return ", ".join(f"{seconds(entry):.0f} s" for entry in entries)
+
+
+@case("D2 and D5 the right is taken away, the hourly job sets the alarms anew, and the phone still rings")
+def without_right():
+    fresh()
+    shell("logcat -c")
+    moments = set_medication(100)
+    until("the first run of the job", lambda: "Worker result SUCCESS" in shell("logcat -d -s WM-WorkerWrapper | grep ReminderRefreshWorker"), 90)
+    # WorkManager runs it again only when its hour is over, whatever the system says.
+    skip_to(clock() + 65 * 60)
+    time.sleep(5)
+    shell(f"appops set {APP} SCHEDULE_EXACT_ALARM deny")
+    until("Android deletes the alarms", lambda: not alarms(), 20)
+    run_jobs()
+    until("the alarms are back", alarms, 90)
+    assert set(alarms().values()) == {"inexact"}, alarms()
+    # Such an alarm has a window. Once that is over it has to have rung.
+    skip_to(moments[0] + 40 * 60)
+    entry = rang(1, 120)[0]
+    settle([entry], way="inexact", outcome="shown")
+    return f"{seconds(entry):.0f} s after its time"
+
+
+@case("D4 the exemption from the battery saving alone is enough to be on time")
+def exempt():
+    fresh(exact=False)
+    shell(f"dumpsys deviceidle whitelist +{APP}")
+    skip_to(set_medication(5)[0] - 15)
+    entry = rang(1, 90)[0]
+    settle([entry], way="exact", outcome="shown")
+    assert seconds(entry) < 60, entry
+    return f"{seconds(entry):.0f} s after its time"
+
+
+@case("D6 and D8 the same alarms after an update and after a restart")
+def restart():
+    fresh()
+    set_medication(30, 90)
+    before = alarms()
+    subprocess.run(["adb", "install", "-r", APK], check=True, capture_output=True)
+    until("after the update", lambda: alarms() == before, 60)
+    restart_phone()
+    until("after the restart", lambda: alarms() == before, 120)
+    return f"{len(before)} alarms"
+
+
+@case("D7 a phone nobody has unlocked since its start says that something is due, and not what")
+def locked():
+    fresh()
+    shell("locksettings set-pin 1379", check=True)
+    try:
+        moments = set_medication(15)
+        restart_phone()
+        assert "RUNNING_LOCKED" in shell("dumpsys user | grep -m1 -A6 'UserInfo{0'") + shell("am get-started-user-state 0"), "the phone is not locked"
+        until("the alarm stands before the first unlock", alarms, 90)
+        skip_to(moments[0] - 15)
+        entry = rang(1, 90)[0]
+        assert entry["outcome"] == "shownLocked", f"{entry} {permission()}"
+        # An emulator is busy after its start, a minute more is its own.
+        assert seconds(entry) < 120, entry
+        text = shell("dumpsys notification --noredact")
+        assert APP in text and NAME not in text and "10 mg" not in text, "the notification names the medication"
+        assert NAME not in shell(f"cat {OPEN}/*")
+        unlock("1379")
+        until("the right one in its place", lambda: NAME in shade(), 60)
+        assert len(log()) == 1, log()
+        return f"{seconds(entry):.0f} s after its time, {len(moments)} dose"
+    finally:
+        shell("locksettings clear --old 1379")
+
+
+@case("D9 the process is gone, the answer without a network waits, and arrives once")
+def answer():
+    fresh()
+    Server.taken.clear()
+    moments = set_medication(5, server=True)
+    shell(f"am kill {APP}")
+    skip_to(moments[0] - 15)
+    rang(1, 90)
+    shell("cmd connectivity airplane-mode enable")
+    shell(f"am kill {APP}")
+    wake()
+    shell("cmd statusbar expand-notifications")
+    said = take()
+    until("the notification goes", lambda: NAME not in shade(), 30)
+    shell("cmd statusbar collapse; cmd connectivity airplane-mode disable")
+    assert not Server.taken, "nothing can have arrived"
+    until("the server has it", lambda: Server.taken, 150)
+    time.sleep(15)
+    keys = {entry["idempotencyKey"] for body in Server.taken for entry in body["entries"]}
+    assert len(keys) == 1, Server.taken
+    return f"{said}, sent {len(Server.taken)} time(s) under one key"
+
+
+@case("D10 the clock is turned back and forward, no dose twice and none missing")
+def turned_clock():
+    fresh()
+    moments = set_medication(5, 65)
+    skip_to(moments[0] - 15)
+    rang(1, 90)
+    skip_to(moments[0] - 600)
+    time.sleep(5)
+    skip_to(moments[0] - 5)
+    time.sleep(10)
+    assert len(log()) == 1, log()
+    # Past the second dose, by two minutes.
+    skip_to(moments[1] + 120)
+    entries = rang(2, 40)
+    settle(entries, outcome="shown")
+    return f"{len(entries)} doses, {len(entries)} reminders"
+
+
+def night(zone, before, at, expected):
+    """`before` and `at` are moments in UTC; the dose is planned for half past two on the clock."""
+    fresh()
+    shell(f"cmd alarm set-timezone {zone}")
+    utc = lambda text: int(subprocess.run(["date", "-u", "-d", text, "+%s"], capture_output=True, text=True, check=True).stdout)
+    skip_to(utc(before))
+    shell(f"am start -W -n {APP}/dev.healthlog.android.app.ReminderLabActivity --es times 02:30", check=True)
+    until("the alarms stand", alarms, 20)
+    shell("input keyevent KEYCODE_HOME")
+    skip_to(utc(at) - 20)
+    entries = rang(1, 90)
+    assert entries[0]["planned"] == expected and seconds(entries[0]) < 60, entries
+    skip_to(utc(at) + 7200)
+    time.sleep(10)
+    assert len(log()) == 1, log()
+    return expected
+
+
+@case("D10 the night the clocks go forward")
+def spring():
+    return night("Europe/Berlin", "2027-03-27 20:00", "2027-03-28 01:30", "2027-03-28T01:30:00Z")
+
+
+@case("D10 the night the clocks go back")
+def autumn():
+    return night("Europe/Berlin", "2027-10-30 20:00", "2027-10-31 01:30", "2027-10-31T01:30:00Z")
+
+
+@case("D10 another time zone, the dose stays at its time on the clock")
+def other_zone():
+    fresh()
+    shell("cmd alarm set-timezone Europe/Berlin")
+    set_medication(60)
+    before = alarms()
+    shell("cmd alarm set-timezone Europe/London")
+    until("the alarms move", lambda: alarms() and alarms() != before, 40)
+    return f"{sorted(before)[0]} became {sorted(alarms())[0]}"
+
+
+@case("D12 stopped by force, the alarms stand again when the app is opened")
+def forced():
+    fresh()
+    set_medication(30, 90)
+    before = alarms()
+    shell(f"am force-stop {APP}")
+    until("Android deletes the alarms", lambda: not alarms(), 20)
+    shell(f"am start -W -n {APP}/dev.healthlog.android.app.MainActivity", check=True)
+    until("the alarms are back", lambda: alarms() == before, 40)
+
+
+@case("D14 without notifications nothing breaks, and the log says so")
+def blocked():
+    fresh(notifications=False)
+    skip_to(set_medication(5)[0] - 15)
+    settle(rang(1, 90), outcome="blocked")
+
+
+@case("D15 a critical dose is an alarm clock and sounds as one")
+def critical():
+    fresh()
+    moments = set_medication(5, critical=True)
+    assert set(alarms().values()) == {"clock"}, alarms()
+    skip_to(moments[0] - 15)
+    settle(rang(1, 90), way="alarmClock", outcome="shown", isCritical=True)
+    text = shade()
+    # FLAG_INSISTENT is 4. Older versions write the number, newer ones the word.
+    flags = re.search(r"channel=dose\.critical\.v1.*?flags=(\S+)", text)
+    assert flags, text[:1500]
+    assert "INSISTENT" in flags[1] or int(flags[1], 16) & 4, flags[1]
+
+
+print("\n".join(f"{state:7} {name}: {said}" for name, state, said in results))
+(OUT / "results.md").write_text("| | |\n|---|---|\n" + "".join(f"| {name} | {state} {said} |\n" for name, state, said in results))
+sys.exit(any(state != "ok" for _, state, _ in results))

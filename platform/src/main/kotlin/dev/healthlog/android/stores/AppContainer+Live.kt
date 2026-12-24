@@ -9,6 +9,7 @@ import dev.healthlog.android.repositories.recoverOrDegradeStore
 import dev.healthlog.android.services.AndroidKeychainStore
 import dev.healthlog.android.services.AndroidNetworkPathMonitor
 import dev.healthlog.android.services.DeviceProfile
+import dev.healthlog.android.services.DoseReminders
 import dev.healthlog.android.services.KeychainKey
 import dev.healthlog.android.services.current
 import dev.healthlog.android.util.AppEnvironment
@@ -42,5 +43,5 @@ fun makeAppContainer(context: Context, bundle: Bundle): AppContainer {
         webAuthenticationDriver = webAuthenticationDriver(context),
         filesDirectory = SensitiveDataBackupExclusion.prepareDirectory(context),
         deviceProfile = DeviceProfile.current(),
-    )
+    ).also { it.connectLocalReminders(DoseReminders.of(context)) }
 }

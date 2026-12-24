@@ -1,0 +1,105 @@
+name: Reminders
+
+# The alarms on a real Android: asleep, restarted, out of battery favour, with
+# the clock turned. At night when main has moved, and by hand before a release.
+on:
+  schedule:
+    - cron: "47 2 * * *"
+  workflow_dispatch:
+    inputs:
+      api:
+        description: API level of the emulator
+        default: "34"
+      cases:
+        description: Only these, as in D6|D7
+
+permissions:
+  contents: read
+
+concurrency:
+  group: reminders-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # A night without a change costs no emulator.
+  moved:
+    runs-on: ubuntu-latest
+    outputs:
+      moved: ${{ steps.look.outputs.moved }}
+    steps:
+      - id: look
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" != schedule ]; then echo moved=true >> "$GITHUB_OUTPUT"; exit 0; fi
+          at=$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq .commit.committer.date)
+          [ $(( $(date +%s) - $(date -d "$at" +%s) )) -lt 90000 ] && echo moved=true >> "$GITHUB_OUTPUT" || echo moved=false >> "$GITHUB_OUTPUT"
+
+  battery:
+    needs: moved
+    if: needs.moved.outputs.moved == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      API: ${{ inputs.api || '34' }}
+      CASES: ${{ inputs.cases }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+        with:
+          cache-read-only: true
+
+      # The build for Google Play is only looked at: what it may ask for stands in its manifest.
+      - name: Build the app
+        run: |
+          ./gradlew :app:assembleDebug :app:processPlayMainManifest
+          manifest=$(find app/build/intermediates/merged_manifest/play -name AndroidManifest.xml | head -1)
+          grep -q SCHEDULE_EXACT_ALARM "$manifest"
+          ! grep -q -E 'REQUEST_IGNORE_BATTERY_OPTIMIZATIONS|USE_EXACT_ALARM|USE_FULL_SCREEN_INTENT|ACCESS_BACKGROUND_LOCATION' "$manifest"
+
+      - name: Allow the emulator to use KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Start the emulator
+        run: |
+          export ANDROID_AVD_HOME="$HOME/.android/avd"; mkdir -p "$ANDROID_AVD_HOME"
+          export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
+          IMAGE="system-images;android-$API;default;x86_64"
+          yes | sdkmanager --install emulator platform-tools "$IMAGE" > /dev/null
+          echo no | avdmanager create avd -n phone -k "$IMAGE" -d pixel_7
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/.ghcup
+          nohup emulator -avd phone -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect > emulator.log 2>&1 &
+          for _ in $(seq 150); do
+            [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && break
+            kill -0 $! || break
+            sleep 2
+          done
+          [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1 ] || { tail -40 emulator.log; exit 1; }
+          echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
+
+      - name: Try what a phone does to an alarm
+        run: |
+          ID=$(sed -n 's/^healthlog.applicationId=//p' gradle.properties).debug
+          python3 tools/emulator/reminders.py "$ID" app/build/outputs/apk/debug/app-debug.apk reminders "$CASES"
+
+      - name: Summary
+        if: always()
+        run: cat reminders/results.md >> "$GITHUB_STEP_SUMMARY" || true
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: reminders-${{ env.API }}
+          path: reminders/
+          retention-days: 7

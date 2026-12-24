@@ -145,9 +145,11 @@ jobs:
       - name: Run the test
         run: |
           mkdir -p pictures
-          adb install -r app/build/outputs/apk/debug/app-debug.apk
+          # The reminders ask for two rights with the first medication. They are given here, reminders.yml looks at the rest.
+          adb install -r -g app/build/outputs/apk/debug/app-debug.apk
           adb install -r app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
           ID=$(sed -n 's/^healthlog.applicationId=//p' gradle.properties).debug
+          adb shell appops set "$ID" SCHEDULE_EXACT_ALARM allow
           adb shell settings put global window_animation_scale 1
           # What was on the screen before something went wrong.
           (while sleep 4; do timeout 10 adb exec-out screencap -p > pictures/step.png && mv pictures/step.png "pictures/step-$(( SECONDS / 4 % 40 )).png"; done) & WATCH=$!
@@ -167,7 +169,8 @@ jobs:
           adb push tls/ca.pem "/data/misc/user/0/cacerts-added/$HASH.0"
           adb shell "chown -R system:system /data/misc/user/0/cacerts-added; chmod 755 /data/misc/user/0/cacerts-added; chmod 644 /data/misc/user/0/cacerts-added/$HASH.0; restorecon -R /data/misc/user/0/cacerts-added"
           adb logcat -b all -c
-          adb install -r app-release.apk
+          adb install -r -g app-release.apk
+          adb shell appops set "$ID" SCHEDULE_EXACT_ALARM allow
           adb shell am start -W -n "$ID/dev.healthlog.android.app.MainActivity"
           python3 tools/emulator/drive.py sign-in https://10.0.2.2:3443 tester@example.org 'correct horse battery'
           tools/emulator/measure.sh "$ID" pictures

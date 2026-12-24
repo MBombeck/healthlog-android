@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A capsule, drawn for the status bar: one colour, the system tints it. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M4.6,11.7 L11.7,4.6 A5.4,5.4 0 0 1 19.4,12.3 L15.9,15.8 L8.1,8.2 Z" />
+    <path
+        android:fillColor="#B3FFFFFF"
+        android:pathData="M7.2,9.1 L14.9,16.8 L12.3,19.4 A5.4,5.4 0 0 1 4.6,11.7 Z" />
+</vector>

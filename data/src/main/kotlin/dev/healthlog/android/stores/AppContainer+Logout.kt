@@ -27,6 +27,10 @@ enum class LogoutReason {
     /** Then the unsent writes have nobody to go to. Otherwise they wait for the same account. */
     val clearsOutbox: Boolean
         get() = this == accountDeleted || this == switchServer
+
+    /** The person did nothing and has to hear that the reminders pause. */
+    val announcesSessionEnd: Boolean
+        get() = this == tokenExpired
 }
 
 /** Everything that holds something of the account. A store that is missing here is a leak. */
@@ -57,6 +61,10 @@ suspend fun AppContainer.performFullLocalLogout(reason: LogoutReason) {
     logoutClearables.forEach { it.clearOnLogout() }
     // The doses noted on this device.
     resolvedDoseLedger.clear()
+    externalTakeLog.clear()
+    LowStockRunwayPrefStore.clearOnLogout()
+    localReminders?.clear()
+    if (reason.announcesSessionEnd) localReminders?.sayThatTheSessionEnded()
     SharedAccountPrefs.live.clear()
     appRouter.resetNavigationForSignOut()
 }
@@ -112,5 +120,5 @@ suspend fun AppContainer.reloadEnvironment() {
 
 // omitted: clearsLocalRepos, clearsLegacyStandaloneStore: iOS kept data without a server once; this app never did
 // omitted: drainAuthenticatedSessionWork: work of the steps page, which comes with it; every other task carries a lease
-// omitted: announcesSessionEnd, sessionEndedNoticeHook: the notice on the lock screen, with the notifications
+// inlined: sessionEndedNoticeHook: localReminders says it
 // omitted: wipeCoachChatOnLogout, clearSkipRegister: the chat of the coach and the skipped rows of Apple Health, with those packages

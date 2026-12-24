@@ -20,11 +20,15 @@ sed -n '/sources: \[/,/^            \]/p' "$1/Package.swift" | sed -n 's/^ *"\(.
 cat >> core/sources <<'LIST'
 ios/DesignSystem/HLTimeFormat.swift
 ios/DesignSystem/HLValueFormat.swift
+ios/Models/MedicationReminderDelivery.swift
+ios/Models/MedicationReminderRunway.swift
 ios/Screens/Charts/MetricChartMath.swift
 ios/Screens/Medications/CadenceFormModel.swift
 ios/Screens/Medications/ActiveMedicationsSection+AdHocResolution.swift
 ios/Screens/Medications/MedicationCadenceLogic.swift
 ios/Screens/Medications/MedicationLowStockTrigger.swift
+ios/Services/MedicationReminderCompletion.swift
+ios/Services/MedicationReminderSlot.swift
 ios/WidgetShared/MedicationDoseVocabulary.swift
 cut
 LIST

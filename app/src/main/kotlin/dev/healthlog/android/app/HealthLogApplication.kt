@@ -1,9 +1,13 @@
 package dev.healthlog.android.app
 
+import android.app.Activity
 import android.app.Application
 import android.content.pm.ApplicationInfo
+import android.os.UserManager
 import dev.healthlog.android.designsystem.IcuFormats
 import dev.healthlog.android.designsystem.ResourceCatalogue
+import dev.healthlog.android.services.HealthLogHost
+import dev.healthlog.android.services.NotificationChannels
 import dev.healthlog.android.stores.AppContainer
 import dev.healthlog.android.stores.makeAppContainer
 import dev.healthlog.android.util.Bundle
@@ -11,17 +15,24 @@ import dev.healthlog.android.util.LocaleFormats
 import dev.healthlog.android.util.Localized
 
 /** `HealthLogApp.init`: hands the modules without Android what they need of it and builds the container, before anything is shown. */
-class HealthLogApplication : Application() {
-    lateinit var container: AppContainer
-        private set
+class HealthLogApplication : Application(), HealthLogHost {
+    /** Built at the first call, on the main thread. */
+    override val container: AppContainer by lazy(LazyThreadSafetyMode.NONE) {
+        makeAppContainer(this, bundle()).also {
+            it.activateStoredSession()
+            it.start()
+        }
+    }
+
+    override val mainActivity: Class<out Activity> = MainActivity::class.java
 
     override fun onCreate() {
         super.onCreate()
         LocaleFormats.current = IcuFormats
         Localized.catalogue = ResourceCatalogue { resources }
-        container = makeAppContainer(this, bundle())
-        container.activateStoredSession()
-        container.start()
+        NotificationChannels.create(this)
+        // A reminder may start the process before the phone was ever unlocked. The keys and the databases are closed then.
+        if (getSystemService(UserManager::class.java).isUserUnlocked) container
     }
 
     /** What stands in the Info.plist on iOS. */

@@ -51,6 +51,7 @@ import dev.healthlog.android.util.AppEnvironment
 import dev.healthlog.android.util.Bundle
 import dev.healthlog.android.util.ProfileTimeZoneBox
 import dev.healthlog.android.util.UserDefaults
+import dev.healthlog.android.widgetshared.ExternalTakeLog
 import dev.healthlog.android.widgetshared.ResolvedDoseLedger
 import java.io.File
 import kotlin.time.Duration.Companion.seconds
@@ -115,6 +116,9 @@ class AppContainer(
     /** The doses resolved on this device. The repository writes it, the store reads it. */
     internal val resolvedDoseLedger = ResolvedDoseLedger(url = filesDirectory?.resolve(ResolvedDoseLedger.filename))
 
+    /** The doses taken while the app was not on the screen. A notification writes it, the store offers the undo. */
+    val externalTakeLog = ExternalTakeLog(url = filesDirectory?.resolve(ExternalTakeLog.filename))
+
     // MARK: Repositories
 
     val measurementsRepo = MeasurementsRepository(api = api, swr = swr)
@@ -166,6 +170,7 @@ class AppContainer(
         undoCoordinator = undoCoordinator,
         resolvedDoseLedger = resolvedDoseLedger,
         capabilityDefaults = defaults,
+        externalTakeLog = externalTakeLog,
     )
     val medicationVisibilityStore = MedicationVisibilityStore(defaults = defaults, ownerIDProvider = ownerIDProvider)
     val insightsTargetsStore = InsightsTargetsStore(insightsTargetsRepo)
@@ -180,6 +185,10 @@ class AppContainer(
     val disclaimerAckStore = DisclaimerAckStore(disclaimerAckRepo)
     val onboardingTourStore = OnboardingTourStore(onboardingTourRepo, defaults = defaults)
     val mfaEnrollmentGateStore = MfaEnrollmentGateStore(mfaEnrollmentRepo, hold = MfaEnrollmentHoldControl.live(api), defaults = defaults)
+
+    /** Set by `connectLocalReminders`. Null in a test that has no phone. */
+    var localReminders: LocalReminderFeed? = null
+        internal set
 
     /** For what runs as long as the app and draws nothing. */
     internal val background = CoroutineScope(SupervisorJob() + Dispatchers.Default)

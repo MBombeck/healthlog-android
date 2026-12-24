@@ -31,6 +31,7 @@ import dev.healthlog.android.util.Task
 import dev.healthlog.android.util.UserDefaults
 import dev.healthlog.android.util.addingTimeInterval
 import dev.healthlog.android.util.timeIntervalSince
+import dev.healthlog.android.widgetshared.ExternalTakeLog
 import dev.healthlog.android.widgetshared.ResolvedDoseLedger
 import java.time.Instant
 import java.time.ZoneId
@@ -53,6 +54,8 @@ class MedicationsStore(
     /** The doses resolved on this device, shared with everything that shows one. */
     internal val resolvedDoseLedger: ResolvedDoseLedger = ResolvedDoseLedger(url = null),
     capabilityDefaults: UserDefaults = UserDefaults.standard,
+    /** The doses taken from a notification. */
+    internal val externalTakeLog: ExternalTakeLog = ExternalTakeLog(url = null),
 ) : LogoutClearable {
     var medications: List<Medication> by mutableStateOf(emptyList())
         internal set
@@ -128,6 +131,7 @@ class MedicationsStore(
             if (foregroundRevalidationGeneration != generation) return@Task
             if (freshTodayIntakesDeliveries != deliveriesBefore) lastForegroundLoadAt = now
             foregroundRevalidationTask = null
+            offerUndoForExternalTake()
         }.also { foregroundRevalidationTask = it }
     }
 
@@ -323,7 +327,7 @@ class MedicationsStore(
 
     /**
      * The name is the one of iOS, which plans with Spezi. Here it tells
-     * [onMedicationsDidChange], where the reminder package plans.
+     * [onMedicationsDidChange], where LocalReminderFeed plans.
      */
     internal fun reconcileSpeziSchedulerIfAvailable() {
         onMedicationsDidChange?.invoke(medications)
@@ -577,9 +581,9 @@ class MedicationsStore(
 /** As the pages show a failure. */
 internal fun Exception.asHLError(): HLError = this as? HLError ?: HLError.Unknown(toString())
 
-// omitted: criticalAlarmFailureIDs, criticalAlarmFailureNames, criticalAlarmEnabledProvider, reconcileCriticalAlarms: alarms, with the reminder package
-// omitted: beyondToday, beyondTodayLedger, localPlanningGate: read by the reminder planners only, with the reminder package
-// omitted: externalTakeLog: doses taken from a notification or a widget, with those packages
+// omitted: criticalAlarmFailureIDs, criticalAlarmFailureNames: one obstacle stands before every alarm here, see ReminderAccess
+// omitted: criticalAlarmEnabledProvider, reconcileCriticalAlarms: a critical dose is one of the planned alarms, see DoseAlarmPlan
+// omitted: beyondToday, beyondTodayLedger, localPlanningGate: LocalReminderFeed holds what only the reminders read
 // omitted: onMedicationsListSettled: the search index of iOS
 // omitted: _testForceSet, _testSetCriticalAlarmFailureIDs: tests go through the server
-// omitted: wakeRemovesOnly: what a wake in the background may do to reminders, with that package
+// omitted: wakeRemovesOnly: a wake in the background makes the whole plan anew

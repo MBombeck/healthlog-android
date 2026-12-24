@@ -22,4 +22,4 @@ fun MedicationReminderSettingsSection(medication: Medication, currentDose: Compl
         // omitted: loadPhases, canAdjust, sheet, med_reminders_adjust, med.reminders.adjust: "Adjust" and what it reads come with the sheet of the reminder phases
     }
 }
-// omitted: MedicationReminderPhasesSheet, HLButton: adjusting the phases comes with the reminder package
+// omitted: MedicationReminderPhasesSheet, HLButton: adjusting the phases comes with the editor of the plan

@@ -1,0 +1,368 @@
+# englishDark
+32 144 338 18	role=staticText label=Device permission heading=True
+32 186 338 44	role=staticText label=Notifications are on
+32 278 338 18	role=staticText label=Channels heading=True
+32 321 338 44	id=notifications.channel.c1.state role=staticText label=Active
+32 381 338 44	id=notifications.channel.c2.state role=staticText label=Not enabled.
+32 465 338 44	id=notifications.channels.web role=button actionable=True
+32 465 338 44	role=staticText label=Telegram, ntfy, webhook, e-mail
+32 549 338 18	role=staticText label=Remind me later heading=True
+32 591 338 44	id=NotificationsScreen.snoozeMinutes role=other
+32 604 132 18	role=staticText label=Remind again after
+301 603 69 20	role=button label=Remind again after value=30 min actionable=True
+32 651 338 30	role=staticText label=Applies to every medication, on the notification, the alarm and in the app.
+32 729 338 18	role=staticText label=Low-supply alert heading=True
+32 772 338 44	role=staticText label=Low-supply alert
+309 780 61 28	id=NotificationsScreen.lowStockToggle role=switch value=1 actionable=True
+32 832 338 44	id=NotificationsScreen.lowStockThreshold role=other
+32 845 182 18	role=staticText label=Warn at
+222 845 46 18	role=staticText label=7 days
+276 838 47 32	role=button label=Decrement actionable=True
+323 838 47 32	role=button label=Increment actionable=True
+32 924 338 18	role=staticText label=Events: Telegram heading=True
+32 966 338 44	id=notifications.event.c1.MEDICATION_REMINDER role=switch label=Medication reminder value=1 actionable=True
+32 1026 338 44	id=notifications.event.c1.MEDICATION_LOW_STOCK role=switch label=Medication stock low value=0 actionable=True
+32 1086 338 50	id=notifications.event.c1.MEASUREMENT_ANOMALY role=switch label=Notable value, When a value shifts and stays there. At most once a week. value=1 actionable=True
+32 1152 338 44	id=notifications.event.c1.SECURITY_ALERT role=switch label=New sign-in value=1 actionable=True
+32 1244 338 18	role=staticText label=Events: ntfy heading=True
+32 1287 338 44	id=notifications.event.c2.MEDICATION_REMINDER role=switch label=Medication reminder value=1 actionable=True
+32 1347 338 44	id=notifications.event.c2.MEDICATION_LOW_STOCK role=switch label=Medication stock low value=1 actionable=True
+32 1407 338 50	id=notifications.event.c2.MEASUREMENT_ANOMALY role=switch label=Notable value, When a value shifts and stays there. At most once a week. value=1 actionable=True
+32 1473 338 44	id=notifications.event.c2.SECURITY_ALERT role=switch label=New sign-in value=1 actionable=True
+32 1565 338 18	role=staticText label=Lock screen privacy heading=True
+32 1607 338 44	role=staticText label=Hide medication name
+309 1615 61 28	id=NotificationsScreen.hideMedicationNameToggle role=switch value=0 actionable=True
+32 1667 338 76	role=staticText label=Notifications show a neutral text only. No medication names or readings end up in the phone's notification history.
+32 1667 338 44	role=staticText label=Hide content in notifications
+309 1675 61 28	id=NotificationsScreen.hideNotificationContentToggle role=switch value=0 actionable=True
+32 1760 338 30	role=staticText label=Reminders then show a generic label instead of the medication name.
+32 1838 338 18	role=staticText label=Diagnostics heading=True
+32 1880 338 44	id=notifications.test role=button actionable=True
+32 1880 338 44	role=staticText label=Send test notification
+32 1940 338 44	id=notifications.diagnostics.entry role=button actionable=True
+32 1940 338 44	role=staticText label=Reminder log
+32 2000 338 30	role=staticText label=Shows on this phone how a reminder arrives. Nothing is sent.
+32 2079 338 18	role=staticText label=System Settings heading=True
+32 2117 338 44	id=notifications.systemSettings role=button actionable=True
+32 2117 338 44	role=staticText label=Open System Settings
+150 74 102 20	role=staticText label=Notifications heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+32 144 338 18	text=Device permission lines=1
+62 199 138 18	text=Notifications are on lines=1
+32 278 338 18	text=Channels lines=1
+32 334 66 18	text=Telegram lines=1
+333 335 37 14	text=Active lines=1
+32 394 28 18	text=ntfy lines=1
+296 395 74 14	text=Not enabled. lines=1
+70 478 227 18	text=Telegram, ntfy, webhook, e-mail lines=1
+32 474 0 0	text=Telegram, ntfy, webhook, e-mail
+32 549 338 18	text=Remind me later lines=1
+32 604 132 18	text=Remind again after lines=1
+301 603 53 20	text=30 min lines=1
+32 651 338 30	text=Applies to every medication, on the notification, the alarm and in the app. lines=2
+32 729 338 18	text=Low-supply alert lines=1
+32 785 119 18	text=Low-supply alert lines=1
+32 845 182 18	text=Warn at lines=1
+222 845 46 18	text=7 days lines=1
+32 924 338 18	text=Events: Telegram lines=1
+32 979 146 18	text=Medication reminder lines=1
+32 1039 149 18	text=Medication stock low lines=1
+32 1086 97 18	text=Notable value lines=1
+32 1106 269 30	text=When a value shifts and stays there. At most once a week. lines=2
+32 1165 85 18	text=New sign-in lines=1
+32 1244 338 18	text=Events: ntfy lines=1
+32 1300 146 18	text=Medication reminder lines=1
+32 1360 149 18	text=Medication stock low lines=1
+32 1407 97 18	text=Notable value lines=1
+32 1427 269 30	text=When a value shifts and stays there. At most once a week. lines=2
+32 1486 85 18	text=New sign-in lines=1
+32 1565 338 18	text=Lock screen privacy lines=1
+32 1620 158 18	text=Hide medication name lines=1
+32 1680 197 18	text=Hide content in notifications lines=1
+32 1713 338 30	text=Notifications show a neutral text only. No medication names or readings end up in the phone's notification history. lines=2
+32 1760 338 30	text=Reminders then show a generic label instead of the medication name. lines=2
+32 1838 338 18	text=Diagnostics lines=1
+70 1893 150 18	text=Send test notification lines=1
+32 1889 0 0	text=Send test notification
+70 1953 93 18	text=Reminder log lines=1
+32 1949 0 0	text=Reminder log
+32 2000 338 30	text=Shows on this phone how a reminder arrives. Nothing is sent. lines=2
+32 2079 338 18	text=System Settings lines=1
+70 2130 156 18	text=Open System Settings lines=1
+32 2126 0 0	text=Open System Settings
+150 74 102 20	text=Notifications lines=1
+# germanLargestFont
+32 144 246 32	role=staticText label=Geräteberechtigung heading=True
+32 201 338 70	role=staticText label=Mitteilungen sind an
+32 318 84 32	role=staticText label=Kanäle heading=True
+32 375 338 65	id=notifications.channel.c1.state role=staticText label=Aktiv
+32 456 338 65	id=notifications.channel.c2.state role=staticText label=Nicht freigeschaltet.
+32 561 338 119	id=notifications.channels.web role=button actionable=True
+32 561 338 119	role=staticText label=Telegram, ntfy, Webhook, E-Mail
+32 720 190 32	role=staticText label=Später erinnern heading=True
+32 777 338 69	id=NotificationsScreen.snoozeMinutes role=other
+32 777 257 32	role=staticText label=Wieder erinnern nach
+32 813 120 32	role=button label=Wieder erinnern nach value=30 Min. actionable=True
+32 861 338 93	role=staticText label=Gilt für jedes Medikament, in der Mitteilung, beim Alarm und in der App.
+32 1002 223 32	role=staticText label=Bestandswarnung heading=True
+32 1059 338 44	role=staticText label=Bestandswarnung
+309 1067 61 28	id=NotificationsScreen.lowStockToggle role=switch value=1 actionable=True
+32 1119 338 44	id=NotificationsScreen.lowStockThreshold role=other
+32 1125 147 32	role=staticText label=Warnen ab
+187 1125 81 32	role=staticText label=7 Tage
+276 1125 47 32	role=button label=Verringern actionable=True
+323 1125 47 32	role=button label=Erhöhen actionable=True
+32 1211 253 32	role=staticText label=Ereignisse: Telegram heading=True
+32 1267 338 68	id=notifications.event.c1.MEDICATION_REMINDER role=switch label=Medikamenten-Erinnerung value=1 actionable=True
+32 1352 338 68	id=notifications.event.c1.MEDICATION_LOW_STOCK role=switch label=Medikamentenvorrat niedrig value=0 actionable=True
+32 1436 338 159	id=notifications.event.c1.MEASUREMENT_ANOMALY role=switch label=Auffälliger Wert, Wenn sich ein Wert dauerhaft verschiebt. Höchstens einmal pro Woche. value=1 actionable=True
+32 1611 338 44	id=notifications.event.c1.SECURITY_ALERT role=switch label=Neue Anmeldung value=1 actionable=True
+32 1703 188 32	role=staticText label=Ereignisse: ntfy heading=True
+32 1760 338 68	id=notifications.event.c2.MEDICATION_REMINDER role=switch label=Medikamenten-Erinnerung value=1 actionable=True
+32 1844 338 68	id=notifications.event.c2.MEDICATION_LOW_STOCK role=switch label=Medikamentenvorrat niedrig value=1 actionable=True
+32 1928 338 159	id=notifications.event.c2.MEASUREMENT_ANOMALY role=switch label=Auffälliger Wert, Wenn sich ein Wert dauerhaft verschiebt. Höchstens einmal pro Woche. value=1 actionable=True
+32 2103 338 44	id=notifications.event.c2.SECURITY_ALERT role=switch label=Neue Anmeldung value=1 actionable=True
+32 2195 338 68	role=staticText label=Sperrbildschirm-Privatsphäre heading=True
+32 2288 338 68	role=staticText label=Medikamentenname verbergen
+309 2308 61 28	id=NotificationsScreen.hideMedicationNameToggle role=switch value=0 actionable=True
+32 2372 338 259	role=staticText label=Mitteilungen zeigen nur einen neutralen Text. Weder Medikamente noch Werte landen im Benachrichtigungsverlauf des Telefons.
+32 2372 338 68	role=staticText label=Inhalt in Mitteilungen ausblenden
+309 2392 61 28	id=NotificationsScreen.hideNotificationContentToggle role=switch value=0 actionable=True
+32 2647 338 93	role=staticText label=Erinnerungen zeigen dann eine allgemeine Bezeichnung statt des Medikamentennamens.
+32 2788 115 32	role=staticText label=Diagnose heading=True
+32 2845 338 83	id=notifications.test role=button actionable=True
+32 2845 338 83	role=staticText label=Test-Mitteilung senden
+32 2944 338 83	id=notifications.diagnostics.entry role=button actionable=True
+32 2944 338 83	role=staticText label=Erinnerungsprotokoll
+32 3043 338 93	role=staticText label=Zeigt auf diesem Telefon, wie eine Erinnerung ankommt. Es wird nichts gesendet.
+32 3183 270 32	role=staticText label=System-Einstellungen heading=True
+32 3236 338 119	id=notifications.systemSettings role=button actionable=True
+32 3236 338 119	role=staticText label=System-Einstellungen öffnen
+151 74 99 20	role=staticText label=Mitteilungen heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+32 144 246 32	text=Geräteberechtigung lines=1
+32 238 241 32	text=Mitteilungen sind an lines=1
+32 318 84 32	text=Kanäle lines=1
+32 375 110 32	text=Telegram lines=1
+62 411 54 29	text=Aktiv lines=1
+32 456 47 32	text=ntfy lines=1
+32 492 215 29	text=Nicht freigeschaltet. lines=1
+32 612 301 68	text=Telegram, ntfy, Webhook, E-Mail lines=2
+32 720 190 32	text=Später erinnern lines=1
+32 777 257 32	text=Wieder erinnern nach lines=1
+32 813 92 32	text=30 Min. lines=1
+32 861 338 93	text=Gilt für jedes Medikament, in der Mitteilung, beim Alarm und in der App. lines=3
+32 1002 223 32	text=Bestandswarnung lines=1
+32 1065 217 32	text=Bestandswarnung lines=1
+32 1125 147 32	text=Warnen ab lines=1
+187 1125 81 32	text=7 Tage lines=1
+32 1211 253 32	text=Ereignisse: Telegram lines=1
+32 1267 269 68	text=Medikamenten-Erinnerung lines=2
+32 1352 269 68	text=Medikamentenvorrat niedrig lines=2
+32 1436 185 32	text=Auffälliger Wert lines=1
+32 1470 269 125	text=Wenn sich ein Wert dauerhaft verschiebt. Höchstens einmal pro Woche. lines=4
+32 1617 208 32	text=Neue Anmeldung lines=1
+32 1703 188 32	text=Ereignisse: ntfy lines=1
+32 1760 269 68	text=Medikamenten-Erinnerung lines=2
+32 1844 269 68	text=Medikamentenvorrat niedrig lines=2
+32 1928 185 32	text=Auffälliger Wert lines=1
+32 1963 269 125	text=Wenn sich ein Wert dauerhaft verschiebt. Höchstens einmal pro Woche. lines=4
+32 2109 208 32	text=Neue Anmeldung lines=1
+32 2195 338 68	text=Sperrbildschirm-Privatsphäre lines=2
+32 2288 265 68	text=Medikamentenname verbergen lines=2
+32 2372 265 68	text=Inhalt in Mitteilungen ausblenden lines=2
+32 2443 338 189	text=Mitteilungen zeigen nur einen neutralen Text. Weder Medikamente noch Werte landen im Benachrichtigungsverlauf des Telefons. lines=6
+32 2647 338 93	text=Erinnerungen zeigen dann eine allgemeine Bezeichnung statt des Medikamentennamens. lines=3
+32 2788 115 32	text=Diagnose lines=1
+32 2895 275 32	text=Test-Mitteilung senden lines=1
+32 2994 248 32	text=Erinnerungsprotokoll lines=1
+32 3043 338 93	text=Zeigt auf diesem Telefon, wie eine Erinnerung ankommt. Es wird nichts gesendet. lines=3
+32 3183 270 32	text=System-Einstellungen lines=1
+32 3287 301 68	text=System-Einstellungen öffnen lines=2
+151 74 99 20	text=Mitteilungen lines=1
+# germanLight
+32 144 338 18	role=staticText label=Geräteberechtigung heading=True
+32 186 338 44	role=staticText label=Mitteilungen sind an
+32 278 338 18	role=staticText label=Kanäle heading=True
+32 321 338 44	id=notifications.channel.c1.state role=staticText label=Aktiv
+32 381 338 44	id=notifications.channel.c2.state role=staticText label=Nicht freigeschaltet.
+32 465 338 44	id=notifications.channels.web role=button actionable=True
+32 465 338 44	role=staticText label=Telegram, ntfy, Webhook, E-Mail
+32 549 338 18	role=staticText label=Später erinnern heading=True
+32 591 338 44	id=NotificationsScreen.snoozeMinutes role=other
+32 604 153 18	role=staticText label=Wieder erinnern nach
+296 603 74 20	role=button label=Wieder erinnern nach value=30 Min. actionable=True
+32 651 338 30	role=staticText label=Gilt für jedes Medikament, in der Mitteilung, beim Alarm und in der App.
+32 729 338 18	role=staticText label=Bestandswarnung heading=True
+32 772 338 44	role=staticText label=Bestandswarnung
+309 780 61 28	id=NotificationsScreen.lowStockToggle role=switch value=1 actionable=True
+32 832 338 44	id=NotificationsScreen.lowStockThreshold role=other
+32 845 180 18	role=staticText label=Warnen ab
+220 845 47 18	role=staticText label=7 Tage
+276 838 47 32	role=button label=Verringern actionable=True
+323 838 47 32	role=button label=Erhöhen actionable=True
+32 924 338 18	role=staticText label=Ereignisse: Telegram heading=True
+32 966 338 44	id=notifications.event.c1.MEDICATION_REMINDER role=switch label=Medikamenten-Erinnerung value=1 actionable=True
+32 1026 338 44	id=notifications.event.c1.MEDICATION_LOW_STOCK role=switch label=Medikamentenvorrat niedrig value=0 actionable=True
+32 1086 338 50	id=notifications.event.c1.MEASUREMENT_ANOMALY role=switch label=Auffälliger Wert, Wenn sich ein Wert dauerhaft verschiebt. Höchstens einmal pro Woche. value=1 actionable=True
+32 1152 338 44	id=notifications.event.c1.SECURITY_ALERT role=switch label=Neue Anmeldung value=1 actionable=True
+32 1244 338 18	role=staticText label=Ereignisse: ntfy heading=True
+32 1287 338 44	id=notifications.event.c2.MEDICATION_REMINDER role=switch label=Medikamenten-Erinnerung value=1 actionable=True
+32 1347 338 44	id=notifications.event.c2.MEDICATION_LOW_STOCK role=switch label=Medikamentenvorrat niedrig value=1 actionable=True
+32 1407 338 50	id=notifications.event.c2.MEASUREMENT_ANOMALY role=switch label=Auffälliger Wert, Wenn sich ein Wert dauerhaft verschiebt. Höchstens einmal pro Woche. value=1 actionable=True
+32 1473 338 44	id=notifications.event.c2.SECURITY_ALERT role=switch label=Neue Anmeldung value=1 actionable=True
+32 1565 338 18	role=staticText label=Sperrbildschirm-Privatsphäre heading=True
+32 1607 338 44	role=staticText label=Medikamentenname verbergen
+309 1615 61 28	id=NotificationsScreen.hideMedicationNameToggle role=switch value=0 actionable=True
+32 1667 338 92	role=staticText label=Mitteilungen zeigen nur einen neutralen Text. Weder Medikamente noch Werte landen im Benachrichtigungsverlauf des Telefons.
+32 1667 338 44	role=staticText label=Inhalt in Mitteilungen ausblenden
+309 1675 61 28	id=NotificationsScreen.hideNotificationContentToggle role=switch value=0 actionable=True
+32 1776 338 30	role=staticText label=Erinnerungen zeigen dann eine allgemeine Bezeichnung statt des Medikamentennamens.
+32 1854 338 18	role=staticText label=Diagnose heading=True
+32 1896 338 44	id=notifications.test role=button actionable=True
+32 1896 338 44	role=staticText label=Test-Mitteilung senden
+32 1956 338 44	id=notifications.diagnostics.entry role=button actionable=True
+32 1956 338 44	role=staticText label=Erinnerungsprotokoll
+32 2016 338 30	role=staticText label=Zeigt auf diesem Telefon, wie eine Erinnerung ankommt. Es wird nichts gesendet.
+32 2095 338 18	role=staticText label=System-Einstellungen heading=True
+32 2133 338 44	id=notifications.systemSettings role=button actionable=True
+32 2133 338 44	role=staticText label=System-Einstellungen öffnen
+151 74 99 20	role=staticText label=Mitteilungen heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+32 144 338 18	text=Geräteberechtigung lines=1
+62 199 142 18	text=Mitteilungen sind an lines=1
+32 278 338 18	text=Kanäle lines=1
+32 334 66 18	text=Telegram lines=1
+340 335 30 14	text=Aktiv lines=1
+32 394 28 18	text=ntfy lines=1
+252 395 118 14	text=Nicht freigeschaltet. lines=1
+70 478 229 18	text=Telegram, ntfy, Webhook, E-Mail lines=1
+32 474 0 0	text=Telegram, ntfy, Webhook, E-Mail
+32 549 338 18	text=Später erinnern lines=1
+32 604 153 18	text=Wieder erinnern nach lines=1
+296 603 58 20	text=30 Min. lines=1
+32 651 338 30	text=Gilt für jedes Medikament, in der Mitteilung, beim Alarm und in der App. lines=2
+32 729 338 18	text=Bestandswarnung lines=1
+32 785 127 18	text=Bestandswarnung lines=1
+32 845 180 18	text=Warnen ab lines=1
+220 845 47 18	text=7 Tage lines=1
+32 924 338 18	text=Ereignisse: Telegram lines=1
+32 979 188 18	text=Medikamenten-Erinnerung lines=1
+32 1039 199 18	text=Medikamentenvorrat niedrig lines=1
+32 1086 111 18	text=Auffälliger Wert lines=1
+32 1106 269 30	text=Wenn sich ein Wert dauerhaft verschiebt. Höchstens einmal pro Woche. lines=2
+32 1165 122 18	text=Neue Anmeldung lines=1
+32 1244 338 18	text=Ereignisse: ntfy lines=1
+32 1300 188 18	text=Medikamenten-Erinnerung lines=1
+32 1360 199 18	text=Medikamentenvorrat niedrig lines=1
+32 1407 111 18	text=Auffälliger Wert lines=1
+32 1427 269 30	text=Wenn sich ein Wert dauerhaft verschiebt. Höchstens einmal pro Woche. lines=2
+32 1486 122 18	text=Neue Anmeldung lines=1
+32 1565 338 18	text=Sperrbildschirm-Privatsphäre lines=1
+32 1620 220 18	text=Medikamentenname verbergen lines=1
+32 1680 233 18	text=Inhalt in Mitteilungen ausblenden lines=1
+32 1713 338 46	text=Mitteilungen zeigen nur einen neutralen Text. Weder Medikamente noch Werte landen im Benachrichtigungsverlauf des Telefons. lines=3
+32 1776 338 30	text=Erinnerungen zeigen dann eine allgemeine Bezeichnung statt des Medikamentennamens. lines=2
+32 1854 338 18	text=Diagnose lines=1
+70 1909 162 18	text=Test-Mitteilung senden lines=1
+32 1905 0 0	text=Test-Mitteilung senden
+70 1969 146 18	text=Erinnerungsprotokoll lines=1
+32 1965 0 0	text=Erinnerungsprotokoll
+32 2016 338 30	text=Zeigt auf diesem Telefon, wie eine Erinnerung ankommt. Es wird nichts gesendet. lines=2
+32 2095 338 18	text=System-Einstellungen lines=1
+70 2146 203 18	text=System-Einstellungen öffnen lines=1
+32 2142 0 0	text=System-Einstellungen öffnen
+151 74 99 20	text=Mitteilungen lines=1
+# koreanLight
+32 144 338 22	role=staticText label=기기 권한 heading=True
+32 190 338 44	role=staticText label=알림이 켜져 있어요
+32 282 338 22	role=staticText label=채널 heading=True
+32 329 338 44	id=notifications.channel.c1.state role=staticText label=활성
+32 389 338 44	id=notifications.channel.c2.state role=staticText label=사용 안 함.
+32 473 338 44	id=notifications.channels.web role=button actionable=True
+32 473 338 44	role=staticText label=Telegram, ntfy, 웹훅, 이메일
+32 557 338 22	role=staticText label=나중에 알림 heading=True
+32 603 338 44	id=NotificationsScreen.snoozeMinutes role=other
+32 614 87 22	role=staticText label=다시 알림까지
+317 613 53 25	role=button label=다시 알림까지 value=30분 actionable=True
+32 663 262 18	role=staticText label=모든 약에 적용돼요. 알림, 알람, 앱에서 모두 같아요.
+32 729 338 22	role=staticText label=재고 부족 알림 heading=True
+32 775 338 44	role=staticText label=재고 부족 알림
+309 783 61 28	id=NotificationsScreen.lowStockToggle role=switch value=1 actionable=True
+32 835 338 44	id=NotificationsScreen.lowStockThreshold role=other
+32 846 204 22	role=staticText label=알림 기준
+244 846 23 22	role=staticText label=7일
+276 841 47 32	role=button label=감소 actionable=True
+323 841 47 32	role=button label=증가 actionable=True
+32 927 338 22	role=staticText label=이벤트: Telegram heading=True
+32 974 338 44	id=notifications.event.c1.MEDICATION_REMINDER role=switch label=복약 알림 value=1 actionable=True
+32 1034 338 44	id=notifications.event.c1.MEDICATION_LOW_STOCK role=switch label=약 재고 부족 value=0 actionable=True
+32 1094 338 44	id=notifications.event.c1.MEASUREMENT_ANOMALY role=switch label=눈에 띄는 값, 값이 계속 달라질 때 알려 줘요. 일주일에 한 번까지. value=1 actionable=True
+32 1154 338 44	id=notifications.event.c1.SECURITY_ALERT role=switch label=새 로그인 value=1 actionable=True
+32 1246 338 22	role=staticText label=이벤트: ntfy heading=True
+32 1292 338 44	id=notifications.event.c2.MEDICATION_REMINDER role=switch label=복약 알림 value=1 actionable=True
+32 1352 338 44	id=notifications.event.c2.MEDICATION_LOW_STOCK role=switch label=약 재고 부족 value=1 actionable=True
+32 1412 338 44	id=notifications.event.c2.MEASUREMENT_ANOMALY role=switch label=눈에 띄는 값, 값이 계속 달라질 때 알려 줘요. 일주일에 한 번까지. value=1 actionable=True
+32 1472 338 44	id=notifications.event.c2.SECURITY_ALERT role=switch label=새 로그인 value=1 actionable=True
+32 1564 338 22	role=staticText label=잠금 화면 개인정보 보호 heading=True
+32 1610 338 44	role=staticText label=약 이름 숨기기
+309 1618 61 28	id=NotificationsScreen.hideMedicationNameToggle role=switch value=0 actionable=True
+32 1670 338 80	role=staticText label=알림에는 중립적인 문구만 표시돼요. 약 이름이나 측정값이 휴대폰의 알림 기록에 남지 않아요.
+32 1670 338 44	role=staticText label=알림 내용 숨기기
+309 1678 61 28	id=NotificationsScreen.hideNotificationContentToggle role=switch value=0 actionable=True
+32 1766 274 18	role=staticText label=그러면 알림에 약 이름 대신 일반적인 문구가 표시돼요.
+32 1832 338 22	role=staticText label=진단 heading=True
+32 1879 338 44	id=notifications.test role=button actionable=True
+32 1879 338 44	role=staticText label=테스트 알림 보내기
+32 1939 338 44	id=notifications.diagnostics.entry role=button actionable=True
+32 1939 338 44	role=staticText label=알림 기록
+32 1999 338 34	role=staticText label=이 휴대폰에서 알림이 어떻게 오는지 보여 줘요. 아무것도 전송되지 않아요.
+32 2081 338 22	role=staticText label=시스템 설정 heading=True
+32 2123 338 44	id=notifications.systemSettings role=button actionable=True
+32 2123 338 44	role=staticText label=시스템 설정 열기
+185 72 32 25	role=staticText label=알림 heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+32 144 338 22	text=기기 권한 lines=1
+62 201 118 22	text=알림이 켜져 있어요 lines=1
+32 282 338 22	text=채널 lines=1
+32 342 66 18	text=Telegram lines=1
+347 342 23 18	text=활성 lines=1
+32 402 28 18	text=ntfy lines=1
+315 402 55 18	text=사용 안 함. lines=1
+70 484 187 22	text=Telegram, ntfy, 웹훅, 이메일 lines=1
+32 482 0 0	text=Telegram, ntfy, 웹훅, 이메일
+32 557 338 22	text=나중에 알림 lines=1
+32 614 87 22	text=다시 알림까지 lines=1
+317 613 36 25	text=30분 lines=1
+32 663 262 18	text=모든 약에 적용돼요. 알림, 알람, 앱에서 모두 같아요. lines=1
+32 729 338 22	text=재고 부족 알림 lines=1
+32 786 91 22	text=재고 부족 알림 lines=1
+32 846 204 22	text=알림 기준 lines=1
+244 846 23 22	text=7일 lines=1
+32 927 338 22	text=이벤트: Telegram lines=1
+32 985 59 22	text=복약 알림 lines=1
+32 1045 77 22	text=약 재고 부족 lines=1
+32 1095 77 22	text=눈에 띄는 값 lines=1
+32 1119 258 18	text=값이 계속 달라질 때 알려 줘요. 일주일에 한 번까지. lines=1
+32 1165 59 22	text=새 로그인 lines=1
+32 1246 338 22	text=이벤트: ntfy lines=1
+32 1303 59 22	text=복약 알림 lines=1
+32 1363 77 22	text=약 재고 부족 lines=1
+32 1413 77 22	text=눈에 띄는 값 lines=1
+32 1437 258 18	text=값이 계속 달라질 때 알려 줘요. 일주일에 한 번까지. lines=1
+32 1483 59 22	text=새 로그인 lines=1
+32 1564 338 22	text=잠금 화면 개인정보 보호 lines=1
+32 1621 91 22	text=약 이름 숨기기 lines=1
+32 1681 105 22	text=알림 내용 숨기기 lines=1
+32 1716 338 34	text=알림에는 중립적인 문구만 표시돼요. 약 이름이나 측정값이 휴대폰의 알림 기록에 남지 않아요. lines=2
+32 1766 274 18	text=그러면 알림에 약 이름 대신 일반적인 문구가 표시돼요. lines=1
+32 1832 338 22	text=진단 lines=1
+70 1890 118 22	text=테스트 알림 보내기 lines=1
+32 1888 0 0	text=테스트 알림 보내기
+70 1950 59 22	text=알림 기록 lines=1
+32 1948 0 0	text=알림 기록
+32 1999 338 34	text=이 휴대폰에서 알림이 어떻게 오는지 보여 줘요. 아무것도 전송되지 않아요. lines=2
+32 2081 338 22	text=시스템 설정 lines=1
+70 2134 105 22	text=시스템 설정 열기 lines=1
+32 2132 0 0	text=시스템 설정 열기
+185 72 32 25	text=알림 lines=1

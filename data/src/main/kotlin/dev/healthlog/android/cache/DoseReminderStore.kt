@@ -1,0 +1,63 @@
+package dev.healthlog.android.cache
+
+import dev.healthlog.android.models.DoseAlarm
+import dev.healthlog.android.models.DoseSnooze
+import dev.healthlog.android.models.Medication
+import dev.healthlog.android.services.MedicationReminderCompletion.ResolvedSlot
+import dev.healthlog.android.stores.LogoutClearable
+import dev.healthlog.android.util.WireDate
+import dev.healthlog.android.util.hlJson
+import dev.healthlog.android.util.tryOrNull
+import java.io.File
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.decodeFromString
+import kotlinx.serialization.encodeToString
+
+/**
+ * What the reminders need when nothing else runs: the medications as the
+ * server last had them, what is settled, and which alarms stand. An alarm that
+ * wakes the app reads this file and nothing else, no network and no database.
+ */
+class DoseReminderStore(private val url: File) : LogoutClearable {
+    @Serializable
+    data class State(
+        val ownerID: String? = null,
+        /** The zone of the account, as text. */
+        val accountTimeZone: String? = null,
+        val medications: List<Medication> = emptyList(),
+        val resolved: List<ResolvedSlot> = emptyList(),
+        /** When [resolved] was read. What was noted here later outweighs it. */
+        val resolvedAt: WireDate? = null,
+        /** On the days around today, from the server's window. */
+        val resolvedBeyondToday: List<ResolvedSlot> = emptyList(),
+        val snoozes: List<DoseSnooze> = emptyList(),
+        val armed: List<Armed> = emptyList(),
+        /** The doses that rang and may still stand in the shade. */
+        val rung: List<Rung> = emptyList(),
+        /** By medication, the days of supply it was last warned at. */
+        val lowSupply: Map<String, Int> = emptyMap(),
+    )
+
+    @Serializable
+    data class Armed(
+        val alarm: DoseAlarm,
+        /** The random id under which the alarm of this moment is set. */
+        val id: String,
+        val way: ReminderLog.Way,
+    )
+
+    @Serializable
+    data class Rung(val alarm: DoseAlarm, val at: WireDate)
+
+    fun read(): State = tryOrNull { hlJson.decodeFromString<State>(url.readText()) } ?: State()
+
+    fun write(state: State): Boolean = writeWhole(hlJson.encodeToString(state), to = url)
+
+    override fun clearOnLogout() {
+        url.delete()
+    }
+
+    companion object {
+        const val filename = "dose-reminders.json"
+    }
+}

@@ -22,9 +22,10 @@ import dev.healthlog.android.designsystem.HLRowIndicator
 import dev.healthlog.android.designsystem.HLSpace
 import dev.healthlog.android.designsystem.HLText
 import dev.healthlog.android.designsystem.HLTextRole
+import dev.healthlog.android.designsystem.SystemColor
 import dev.healthlog.android.designsystem.Text
 import dev.healthlog.android.designsystem.TextField
-import dev.healthlog.android.designsystem.hlFieldPlate
+import dev.healthlog.android.designsystem.hlRoundedBorder
 import dev.healthlog.android.designsystem.localizedString
 import dev.healthlog.android.models.DeleteConfirmationPhrase
 
@@ -66,7 +67,7 @@ internal fun DeletionSteps.TypeConfirmStep(
     val required = localizedString("DELETE")
     Text(localizedString("Type %@ to confirm.", required), font = Font.hlBody, foregroundStyle = HLText.primary)
     TextField(
-        required, typedConfirmation, { typedConfirmation = it }, Modifier.hlFieldPlate().testTag(fieldIdentifier), Font.hlBody, HLText.primary,
+        required, typedConfirmation, { typedConfirmation = it }, Modifier.testTag(fieldIdentifier).hlRoundedBorder(), Font.hlBody, SystemColor.label,
         enabled = !isWorking, keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Characters, autoCorrectEnabled = false),
     )
     HLButtonPair(

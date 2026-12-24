@@ -7,6 +7,7 @@ import dev.healthlog.android.models.imaging.ReportLeafModule
 import dev.healthlog.android.repositories.AICoachSettingsRepository
 import dev.healthlog.android.repositories.AchievementsRepository
 import dev.healthlog.android.repositories.AnalyticsRepository
+import dev.healthlog.android.repositories.BloodPressureWeekRepository
 import dev.healthlog.android.repositories.ClinicalSignalsRepository
 import dev.healthlog.android.repositories.CoachAboutMeRepository
 import dev.healthlog.android.repositories.CoachCadenceSuggestionsRepository
@@ -23,6 +24,7 @@ import dev.healthlog.android.repositories.InsightsLayoutRepository
 import dev.healthlog.android.repositories.InsightsRepository
 import dev.healthlog.android.repositories.IntradayPulseRepository
 import dev.healthlog.android.repositories.IntradayVitalRepository
+import dev.healthlog.android.repositories.LifeEventsRepository
 import dev.healthlog.android.repositories.MeasurementsRepository
 import dev.healthlog.android.repositories.NarrativeRepository
 import dev.healthlog.android.repositories.OutboxQueue
@@ -85,6 +87,8 @@ class OverviewArea(
     val sleepInsightsRepo = SleepInsightsRepository(api)
     val intradayVitalRepo = IntradayVitalRepository(api)
     val timelineRepo = TimelineRepository(api)
+    val lifeEventsRepo = LifeEventsRepository(api)
+    val bloodPressureWeekRepo = BloodPressureWeekRepository(api)
     val coachService = CoachServerService(api)
     val coachAboutMeRepo = CoachAboutMeRepository(api = api, outbox = outbox)
     val consentReceiptRepo = ConsentReceiptRepository(api)
@@ -144,7 +148,9 @@ class OverviewArea(
     fun makeIntradayVitalStore(kind: IntradayVitalDTO.Kind) = IntradayVitalStore(kind = kind, repo = intradayVitalRepo)
 
     /** One for a visit to the page. */
-    fun makeTimelineStore() = TimelineStore(repository = timelineRepo, preferences = TimelinePreferences(defaults))
+    fun makeTimelineStore() = TimelineStore(
+        repository = timelineRepo, preferences = TimelinePreferences(defaults), lifeEvents = TimelineLifeEvents(lifeEventsRepo),
+    )
 
     /** One for a page: each visit begins with the saved profile, and not with what somebody chose last time and did not save. */
     fun makeReportSelectionStore() = ReportSelectionStore(

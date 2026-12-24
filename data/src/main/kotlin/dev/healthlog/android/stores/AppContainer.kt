@@ -20,12 +20,15 @@ import dev.healthlog.android.repositories.CoachReadRepository
 import dev.healthlog.android.repositories.CycleRepository
 import dev.healthlog.android.repositories.DiabetesRepository
 import dev.healthlog.android.repositories.DisclaimerAckRepository
+import dev.healthlog.android.repositories.EmergencyProfileRepository
 import dev.healthlog.android.repositories.EnvironmentRepository
 import dev.healthlog.android.repositories.FamilyHistoryRepository
 import dev.healthlog.android.repositories.IllnessRepository
 import dev.healthlog.android.repositories.InsightsTargetsRepository
 import dev.healthlog.android.repositories.MeasurementCategoriesRepository
 import dev.healthlog.android.repositories.MeasurementsRepository
+import dev.healthlog.android.repositories.MedicationIngredientsRepository
+import dev.healthlog.android.repositories.MedicationPhaseConfigRepository
 import dev.healthlog.android.repositories.MedicationTherapyLogRepository
 import dev.healthlog.android.repositories.MedicationsRepository
 import dev.healthlog.android.repositories.MentalHealthRepository
@@ -45,6 +48,7 @@ import dev.healthlog.android.repositories.OutboxReplayService
 import dev.healthlog.android.repositories.OutboxReplaySessionGate
 import dev.healthlog.android.repositories.OutboxStore
 import dev.healthlog.android.repositories.PasskeyRepository
+import dev.healthlog.android.repositories.PractitionersRepository
 import dev.healthlog.android.repositories.QuestionnaireWordingRepository
 import dev.healthlog.android.repositories.SeizuresRepository
 import dev.healthlog.android.repositories.SessionsRepository
@@ -220,6 +224,9 @@ class AppContainer(
     internal val seizuresRepo = SeizuresRepository(api)
     internal val environmentRepo = EnvironmentRepository(api)
     internal val diabetesRepo = DiabetesRepository(api)
+    val emergencyProfileRepo = EmergencyProfileRepository(api)
+    val medicationPhaseConfigRepo = MedicationPhaseConfigRepository(api)
+    val medicationIngredientsRepo = MedicationIngredientsRepository(api, bodyData.aiRunsRepo)
     val setupRepo: SetupTransport = SetupRepository(api)
     val measurementCategoriesRepo = MeasurementCategoriesRepository(api)
     internal val accountSecurityRepo = AccountSecurityRepository(api)
@@ -253,7 +260,7 @@ class AppContainer(
     // MARK: Stores
 
     val authStore = AuthStore(auth = auth, keychain = keychain, authenticatedSessionRegistry = authenticatedSessionRegistry, defaults = defaults)
-    val backendAvailability = BackendAvailability(authStore = authStore, hasServerAddress = environment.isServerConfigured)
+    val backendAvailability = BackendAvailability(authStore = authStore, hasServerAddress = !environment.lacksServerAddress)
     val appRouter = AppRouter()
     val syncStateStore = SyncStateStore(syncStateRepo)
     val alreadyTakenNotice = AlreadyTakenNoticeStore(defaults)
@@ -281,7 +288,11 @@ class AppContainer(
     val allergiesStore = AllergiesStore(allergiesRepo, undo = undoCoordinator)
     val familyHistoryStore = FamilyHistoryStore(familyHistoryRepo, undo = undoCoordinator)
     val illnessStore = IllnessStore(illnessRepo, undo = undoCoordinator)
-    val vaccinationsStore = VaccinationsStore(vaccinationsRepo)
+    val vaccinationsStore = VaccinationsStore(vaccinationsRepo, undo = undoCoordinator)
+
+    /** Read when its page opens, never at the start. */
+    val visitsStore = VisitsStore(bodyData.visitsRepo, undo = undoCoordinator)
+    val practitionersStore = PractitionersStore(PractitionersRepository(api, swr), defaults = defaults)
     val seizuresStore = SeizuresStore(seizuresRepo, directory = filesDirectory)
     val environmentStore = EnvironmentStore(environmentRepo)
     val diabetesStore = DiabetesStore(diabetesRepo)
@@ -443,14 +454,6 @@ class AppContainer(
     /** One at a time, however many requests met the dead token. */
     private suspend fun attemptRefresh(): RefreshOutcome = refreshCoordinator.attemptRefresh()
 
-    /**
-     * `statusFamilyConsentGate`, from `AppContainer+ChartDetail.swift`: a server
-     * that reports what the account may do with AI resolves the consent itself.
-     * An older one leaves it to the app, which asks what was agreed to here.
-     */
-    private fun statusFamilyConsent(): Boolean =
-        serverResolvesAIConsent() || briefingConsent()
-
     private fun serverResolvesAIConsent(): Boolean = aiCapabilityGate.reader.reportsCapabilities
 
     /** While the account may not have it the server sends none, and what this phone kept of it is not shown either. */
@@ -486,7 +489,7 @@ class AppContainer(
 // omitted: medicationReminderDelivery, moodHealthSyncStore, notificationClearOnLogoutHook, notifications, nutrientDailySync: each comes with its area
 // omitted: onDeviceBriefingService, ownerPartitionCleanup, pushRelay, reminderPlanning, sessionEndedNoticeHook: each comes with its area
 // omitted: smartReminderPhraseService, spotlightCoordinator, trendObservationsService, watchSession: each comes with its area
-// omitted: visitsStore, nutritionMealImporter, makeHealthKitDeliverySink: each comes with its area
+// omitted: nutritionMealImporter, makeHealthKitDeliverySink: each comes with its area
 // omitted: wellnessCardVisibilityStore, widgetSnapshotWriter: each comes with its area
 // inlined: healthKit, healthKitDailyStatsSync, healthKitHRBucketSync, healthKitUploader, hkReadinessStore: healthSync
 // inlined: aiProviderRepo, avatarRepo, fitbitRepo, nightscoutRepo, ouraRepo, passkeyRepo, polarRepo, sessionsRepo: made for their stores, nobody else reads them

@@ -49,10 +49,12 @@ class TimelinePreferences(private val defaults: UserDefaults = UserDefaults.stan
 class TimelineStore(
     private val preferences: TimelinePreferences = TimelinePreferences(),
     private val todayProvider: () -> Int = { TimelineStore.today(at = HLClock.now()) },
+    /** The life events of the person and the hints on empty lanes. */
+    val lifeEvents: TimelineLifeEvents? = null,
     private val fetch: suspend (zoom: TimelineZoom, from: String?, to: String?, values: List<String>) -> TimelineRead,
 ) : LogoutClearable {
-    constructor(repository: TimelineRepository, preferences: TimelinePreferences = TimelinePreferences()) :
-        this(preferences, fetch = { zoom, from, to, values -> repository.fetchTimeline(zoom = zoom, from = from, to = to, values = values) })
+    constructor(repository: TimelineRepository, preferences: TimelinePreferences = TimelinePreferences(), lifeEvents: TimelineLifeEvents? = null) :
+        this(preferences, lifeEvents = lifeEvents, fetch = { zoom, from, to, values -> repository.fetchTimeline(zoom = zoom, from = from, to = to, values = values) })
 
     sealed interface Phase {
         data object Idle : Phase

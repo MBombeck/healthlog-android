@@ -6,10 +6,7 @@ private fun survivesDataReset(clearable: LogoutClearable): Boolean =
 
 /** After the server deleted the data: everything this device still holds of it goes too, the unsent writes included. */
 suspend fun AppContainer.wipeLocalDataAfterServerReset() {
-    swr.invalidateAll()
-    insightsTargetsRepo.invalidateCache()
-    overview.invalidateCaches()
-    moodTagCatalogRepo.invalidateCache()
+    endReadsAndPurgeCaches()
     api.purgeCachedResponses()
     outbox.clearAll()
     // A file that still waits would come back into the empty record.

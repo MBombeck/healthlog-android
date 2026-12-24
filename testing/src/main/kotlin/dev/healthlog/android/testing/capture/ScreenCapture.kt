@@ -10,6 +10,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.SemanticsNode
 import androidx.compose.ui.test.ComposeUiTestConfig
@@ -27,6 +28,7 @@ import dev.healthlog.android.designsystem.HLEnvironment
 import dev.healthlog.android.designsystem.HLGlassAudit
 import dev.healthlog.android.designsystem.HLMissingSymbols
 import dev.healthlog.android.designsystem.IcuFormats
+import dev.healthlog.android.designsystem.LocalHLDrawsBlur
 import dev.healthlog.android.designsystem.ResourceCatalogue
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.LocaleFormats
@@ -133,7 +135,8 @@ abstract class ScreenCapture(
         val window = compose.activity.findViewById<View>(android.R.id.content)
         ViewCompat.setOnApplyWindowInsetsListener(window) { _, _ -> phoneInsets(window.resources.displayMetrics.density, keyboard) }
         // The whole window: a view that is only as large as its content cuts off what lies beside it.
-        compose.setContent { HLEnvironment { Box(Modifier.fillMaxSize()) { content() } } }
+        // The renderer of the test draws no blur: what cannot blur shows its solid stand-in instead of a sharp page behind a bar.
+        compose.setContent { CompositionLocalProvider(LocalHLDrawsBlur provides false) { HLEnvironment { Box(Modifier.fillMaxSize()) { content() } } } }
         compose.runOnUiThread { ViewCompat.dispatchApplyWindowInsets(window, WindowInsetsCompat.CONSUMED) }
         compose.waitForIdle()
         return window

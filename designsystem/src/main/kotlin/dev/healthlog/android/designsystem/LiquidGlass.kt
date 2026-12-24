@@ -9,7 +9,9 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
@@ -23,6 +25,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
@@ -61,6 +64,13 @@ import java.util.WeakHashMap
  * page's own colour behind it, for example inside the scrolling content.
  */
 internal val LocalHLGlassState = compositionLocalOf<HazeState?> { null }
+
+/**
+ * Whether the window blurs what lies behind a bar: from Android 12 on. A
+ * capture says no, because its renderer leaves the effect out and would show
+ * the page sharp through every bar. It then shows what Android 9 to 11 show.
+ */
+val LocalHLDrawsBlur = staticCompositionLocalOf { HazeBlurDefaults.isBlurEnabledByDefault() }
 
 /** A layer of content with glass controls above it. */
 @Composable
@@ -123,8 +133,9 @@ fun Modifier.hlGlassBackground(cornerRadius: Dp = HLRadius.card, fallback: Color
 /**
  * Glass on a floating control, a capsule unless a [cornerRadius] is named.
  * [interactionSource] makes it answer a touch, `.interactive()`; only for
- * controls that are tapped. Devices without the effect (below Android 13) get
- * Haze's own simpler drawing.
+ * controls that are tapped. Android 12 gets Haze's own simpler drawing; where
+ * nothing can be blurred the control is solid, in the colour glass has over the
+ * page.
  */
 @Composable
 fun Modifier.hlGlassEffect(
@@ -137,6 +148,7 @@ fun Modifier.hlGlassEffect(
     if (HLSurfaceOpacity.resolve(LocalAccessibilityReduceTransparency.current) == HLSurfaceOpacity.Resolution.opaque) return background(fallback, shape)
     val state = LocalHLGlassState.current ?: return hlGlassOnPage(shape)
     HLGlassAudit.Marks(state, asSource = false)
+    if (!LocalHLDrawsBlur.current) return hlGlassOnPage(shape)
     val dark = HLAppearance.colorScheme == ColorScheme.dark
     val page = HLSurface.primary
     val style = remember(cornerRadius, dark, page) {
@@ -169,8 +181,9 @@ private object GlassEdge {
 }
 
 /**
- * Glass over nothing but the colour of the page: what it shows is that colour,
- * a little lighter, with the thin rim that glass has. Drawn, not rendered.
+ * Glass over nothing but the colour of the page, and glass on a device that
+ * cannot blur: it shows that colour, a little lighter, with the thin rim that
+ * glass has. Drawn, not rendered.
  */
 @Composable
 private fun Modifier.hlGlassOnPage(shape: Shape): Modifier {
@@ -214,13 +227,13 @@ internal enum class HLScrollEdge { top, bottom }
 internal fun Modifier.hlScrollEdge(edge: HLScrollEdge, solid: Float, page: Color = HLSurface.primary): Modifier {
     val state = LocalHLGlassState.current
     val isGlass = HLSurfaceOpacity.resolve(LocalAccessibilityReduceTransparency.current) == HLSurfaceOpacity.Resolution.glass
-    if (state == null || !isGlass || !HazeBlurDefaults.isBlurEnabledByDefault()) {
+    if (state != null) HLGlassAudit.Marks(state, asSource = false)
+    if (state == null || !isGlass || !LocalHLDrawsBlur.current) {
         return drawBehind {
             val clear = page.opacity(0.0)
             drawRect(if (edge == HLScrollEdge.top) Brush.verticalGradient(0f to page, solid to page, 1f to clear) else Brush.verticalGradient(0f to clear, 1f - solid to page, 1f to page))
         }
     }
-    HLGlassAudit.Marks(state, asSource = false)
     val style = remember(edge, page) {
         HazeBlurStyle {
             blurRadius(HLScrollEdgeMetrics.radius)
@@ -249,13 +262,19 @@ object HLBottomBarMetrics {
     /** The page margin, so the bar's buttons line up with the cards. */
     val horizontalInset: Dp = HLLayout.pageMargin
     val verticalInset: Dp = HLSpace.sm
+
+    /** How far above the bar the page begins to fade. */
+    internal val edge: Dp = HLSpace.lg
 }
 
 /**
  * `.hlBottomBar { }`: content with a bar pinned under it (buttons, an input
- * line). The content scrolls behind the bar under the soft scroll edge iOS
- * draws there; the bar has no colour of its own. [page] is the one it stands
- * on. [content] gets the room the bar takes, to leave it free below its last
+ * line). The content loses its outline above the bar, the soft scroll edge iOS
+ * draws there. Behind the buttons stands the colour of the [page]: a button in
+ * an outline has no surface of its own and the filled one lets a tenth of what
+ * is behind it through, so on a consent the text of the page would stand in
+ * the words of the buttons wherever a phone blurs less than an iPhone.
+ * [content] gets the room the bar takes, to leave it free below its last
  * element.
  */
 @Composable
@@ -273,15 +292,24 @@ fun HlBottomBar(
         Box(Modifier.fillMaxSize().hlGlassSource().background(page)) {
             CompositionLocalProvider(LocalHLGlassState provides null) { content(height) }
         }
-        Column(
-            Modifier
-                .fillMaxWidth()
-                .onSizeChanged { height = with(density) { it.height.toDp() } }
-                .hlScrollEdge(HLScrollEdge.bottom, solid = 0.75f, page = page)
-                .windowInsetsPadding(WindowInsets.navigationBars.union(WindowInsets.ime).union(WindowInsets(bottom = below)))
-                .padding(horizontal = HLBottomBarMetrics.horizontalInset, vertical = HLBottomBarMetrics.verticalInset),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            content = bar,
-        )
+        Column(Modifier.fillMaxWidth()) {
+            Spacer(
+                Modifier
+                    .fillMaxWidth()
+                    .height(HLBottomBarMetrics.edge)
+                    .hlScrollEdge(HLScrollEdge.bottom, solid = 0f, page = page)
+                    .background(Brush.verticalGradient(listOf(page.opacity(0.0), page))),
+            )
+            Column(
+                Modifier
+                    .fillMaxWidth()
+                    .onSizeChanged { height = with(density) { it.height.toDp() } }
+                    .background(page)
+                    .windowInsetsPadding(WindowInsets.navigationBars.union(WindowInsets.ime).union(WindowInsets(bottom = below)))
+                    .padding(horizontal = HLBottomBarMetrics.horizontalInset, vertical = HLBottomBarMetrics.verticalInset),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                content = bar,
+            )
+        }
     }
 }

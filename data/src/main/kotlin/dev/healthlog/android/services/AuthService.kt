@@ -267,6 +267,12 @@ class AuthService(
      */
     suspend fun invalidateAndWipeSessionCredentials(): String? = withContext(isolation) { wipeSessionCredentials() }
 
+    /** Everything of the deleted account that lies in the Keychain, in one turn. */
+    internal suspend fun invalidateAndWipeDeletedAccountCredentials() = withContext(isolation) {
+        credentialPersistenceGeneration += 1
+        wipeDeletedAccountKeychain(using = keychain)
+    }
+
     private fun wipeSessionCredentials(): String? {
         val previousUserID = keychain.getString(KeychainKey.userID)
         if (previousUserID != null) tryOrNull { keychain.setString(previousUserID, KeychainKey.lastSessionUserID) }
@@ -345,6 +351,5 @@ class AuthService(
 }
 
 // omitted: passkeyLogin, mfaWebauthnVerify: a passkey needs a build that the domain of the server names; the browser signs in with one
-// omitted: invalidateAndWipeDeletedAccountCredentials: deleting the account comes with the settings package
 // omitted: rotatedSessionAdopter: a method reference does it
 // omitted: withTimeout: the time limit of the passkey sign-in

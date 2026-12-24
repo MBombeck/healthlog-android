@@ -22,6 +22,9 @@ internal inline fun <reified Payload> OptimisticWriteBody(payload: Payload, base
 internal object OptimisticConflictCode {
     const val medicationLayout = "medication_layout_conflict"
     const val notificationPrefs = "notification_prefs_conflict"
+    const val modules = "modules_conflict"
+    const val healthScoreConfig = "health_score_config_conflict"
+    const val coachPrefs = "coach_prefs_conflict"
 }
 
 internal fun HLError.isOptimisticConflict(code: String): Boolean = this is HLError.Server && status == 409 && this.code == code
@@ -60,5 +63,5 @@ private fun conflictGiveUp(conflictCode: String, stop: String): HLError {
 }
 
 // omitted: OptimisticRetryStop: its two words stand where it stops
-// omitted: coachPrefs, modules, aboutMe, dashboardLayout, insightsLayout, moodTagLayout, healthScoreConfig: each comes with its area
+// omitted: aboutMe, dashboardLayout, insightsLayout, moodTagLayout: each comes with its area
 // omitted: invalidBaseToken, isInvalidBaseToken: a token is never sent as null, see OptimisticWriteBody

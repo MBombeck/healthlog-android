@@ -296,6 +296,83 @@
       "es": "Las notificaciones estaban desactivadas",
       "ko": "알림이 꺼져 있었어요",
       "nl": "Meldingen stonden uit"
+    },
+    "settings.week_start.title": {
+      "en": "First day of the week",
+      "de": "Erster Tag der Woche",
+      "es": "Primer día de la semana",
+      "ko": "한 주의 시작 요일",
+      "nl": "Eerste dag van de week"
+    },
+    "settings.week_start.auto": {
+      "en": "Automatic",
+      "de": "Automatisch",
+      "es": "Automático",
+      "ko": "자동",
+      "nl": "Automatisch"
+    },
+    "settings.week_start.monday": {
+      "en": "Monday",
+      "de": "Montag",
+      "es": "Lunes",
+      "ko": "월요일",
+      "nl": "Maandag"
+    },
+    "settings.week_start.saturday": {
+      "en": "Saturday",
+      "de": "Samstag",
+      "es": "Sábado",
+      "ko": "토요일",
+      "nl": "Zaterdag"
+    },
+    "settings.week_start.sunday": {
+      "en": "Sunday",
+      "de": "Sonntag",
+      "es": "Domingo",
+      "ko": "일요일",
+      "nl": "Zondag"
+    },
+    "settings.timeZone.title": {
+      "en": "Time zone",
+      "de": "Zeitzone",
+      "es": "Zona horaria",
+      "ko": "시간대",
+      "nl": "Tijdzone"
+    },
+    "settings.timeZone.footer": {
+      "en": "Reminders, day boundaries and reports follow this time zone.",
+      "de": "Erinnerungen, Tagesgrenzen und Berichte folgen dieser Zeitzone.",
+      "es": "Los recordatorios, el cambio de día y los informes siguen esta zona horaria.",
+      "ko": "알림, 하루의 경계와 보고서는 이 시간대를 따릅니다.",
+      "nl": "Herinneringen, daggrenzen en rapporten volgen deze tijdzone."
+    },
+    "settings.timeZone.search": {
+      "en": "Search places",
+      "de": "Ort suchen",
+      "es": "Buscar lugar",
+      "ko": "장소 검색",
+      "nl": "Plaats zoeken"
+    },
+    "settings.timeZone.follow.prompt %@": {
+      "en": "Your device is in the %@ time zone. Should your account follow it, so reminders arrive at local time?",
+      "de": "Dein Gerät ist gerade in der Zeitzone %@. Soll dein Konto ihr folgen, damit Erinnerungen zur Ortszeit kommen?",
+      "es": "Tu dispositivo está en la zona horaria de %@. ¿Quieres que tu cuenta la siga para que los recordatorios lleguen a la hora local?",
+      "ko": "기기가 지금 %@ 시간대에 있습니다. 알림이 현지 시간에 오도록 계정도 이 시간대로 바꿀까요?",
+      "nl": "Je apparaat staat nu in de tijdzone %@. Moet je account die volgen, zodat herinneringen op de lokale tijd komen?"
+    },
+    "settings.timeZone.follow.accept": {
+      "en": "Switch",
+      "de": "Übernehmen",
+      "es": "Cambiar",
+      "ko": "변경",
+      "nl": "Overnemen"
+    },
+    "settings.timeZone.follow.decline": {
+      "en": "Keep",
+      "de": "Beibehalten",
+      "es": "Mantener",
+      "ko": "유지",
+      "nl": "Behouden"
     }
   },
   "kept": {

@@ -6,4 +6,5 @@
     <string name="calendar_previous_month">Vorheriger Monat</string>
     <string name="calendar_next_month">Nächster Monat</string>
     <string name="calendar_choose_month">Monat und Jahr wählen</string>
+    <string name="search_clear">Text löschen</string>
 </resources>

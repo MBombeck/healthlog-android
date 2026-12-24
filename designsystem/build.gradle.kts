@@ -23,6 +23,8 @@ dependencies {
     api(libs.navigation3.ui)
     api(libs.lifecycle.viewmodel.compose)
     implementation(libs.lifecycle.viewmodel.navigation3)
+    implementation(libs.androidx.core)
+    implementation(libs.zxing.core)
 
     testImplementation(project(":testing"))
 }

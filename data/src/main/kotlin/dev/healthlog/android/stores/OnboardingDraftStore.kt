@@ -60,6 +60,12 @@ class OnboardingDraftStore {
     var setupFlow: SetupFlowModel? by mutableStateOf(null)
     var server by mutableStateOf(ServerAddressDraft())
 
+    /** Settings, access headers: what is typed there, while the page is open. */
+    var settingsAccessHeaderRows: List<ServerAddressDraft.Row>? by mutableStateOf(null)
+
+    /** Settings, change server: open while it holds an address. */
+    var changeServerAddress: String? by mutableStateOf(null)
+
     /** Every setup page calls it when it comes up. */
     fun prepareForAppearance(phase: AuthStore.Phase) {
         val orphaned = phase !is AuthStore.Phase.Authenticating && !step.isPreAuthentication
@@ -79,6 +85,8 @@ class OnboardingDraftStore {
         inviteToken = null
         setupFlow = null
         server = ServerAddressDraft()
+        settingsAccessHeaderRows = null
+        changeServerAddress = null
     }
 
     companion object {
@@ -100,4 +108,3 @@ data class ServerAddressDraft(
     }
 }
 
-// omitted: settingsAccessHeaderRows, changeServerAddress: drafts of the settings pages

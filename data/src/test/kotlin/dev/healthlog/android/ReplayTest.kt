@@ -137,10 +137,18 @@ abstract class ReplayTest {
 
     private fun sent(request: RecordedRequest): String {
         val headers = request.headers.map { (name, value) -> name.lowercase() to value }.filter { it.first !in transport }
-            .map { (name, value) -> name to if (name == "idempotency-key" && value != fixedKey && value.isNotEmpty()) "*" else value }
+            .map { (name, value) -> name to if (name == "idempotency-key" && value != fixedKey && value.isNotEmpty()) "*" else withoutBoundary(value) }
         val body = request.body?.utf8().orEmpty()
-        return line(address(request), headers, if (body.isEmpty()) JsonNull else Json.parseToJsonElement(body))
+        val sent = when {
+            body.isEmpty() -> JsonNull
+            body.startsWith("--") -> JsonPrimitive(withoutBoundary(body))
+            else -> Json.parseToJsonElement(body)
+        }
+        return line(address(request), headers, sent)
     }
+
+    /** The line between the parts of an upload is random. */
+    private fun withoutBoundary(text: String): String = text.replace(boundary, "$1-*")
 
     private fun line(address: String, headers: List<Pair<String, String>>, body: JsonElement): String =
         "$address\n    ${headers.sortedBy { it.first }.joinToString { "${it.first}: ${it.second}" }}\n    ${canonical(body)}"
@@ -177,6 +185,7 @@ abstract class ReplayTest {
     protected companion object {
         private val zone: ZoneId = ZoneId.of("Europe/Berlin")
         const val fixedKey = "00000000-0000-4000-8000-000000000001"
+        private val boundary = Regex("(HLDocBoundary|HLLabReport)-[0-9A-F-]{36}")
 
         /** What the connection adds. Which app is calling differs on purpose, see `APIClientTest`. */
         private val transport = setOf("host", "connection", "accept-encoding", "content-length", "user-agent")

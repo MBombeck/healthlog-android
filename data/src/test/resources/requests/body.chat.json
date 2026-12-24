@@ -1,0 +1,258 @@
+{
+  "exchanges" : [
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/documents/inbound/doc-1/chat",
+      "query" : [
+        [
+          "conversationId",
+          "chat-1"
+        ]
+      ],
+      "response" : {
+        "data" : {
+          "id" : "chat-1",
+          "messages" : [
+            {
+              "content" : "What about iron?",
+              "createdAt" : "2026-12-22T08:00:00.000Z",
+              "id" : "m-1",
+              "role" : "user"
+            },
+            {
+              "content" : "It is low.",
+              "id" : "m-2",
+              "role" : "later"
+            }
+          ],
+          "title" : "Iron"
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "locale" : "en",
+        "message" : "What about iron?"
+      },
+      "headers" : {
+        "Accept" : "text/event-stream",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer lease-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/documents/inbound/doc-1/chat",
+      "query" : [
+
+      ],
+      "response" : ": hello\n\ndata: {\"type\":\"token\",\"token\":\"Iron \"}\n\nevent: message\ndata: {\"type\":\"token\",\ndata: \"token\":\"is low.\"}\n\ndata: {\"type\":\"later\"}\n\ndata: {\"type\":\"done\",\"conversationId\":\"chat-1\",\"messageId\":\"m-2\"}\n\n",
+      "status" : 200
+    },
+    {
+      "body" : {
+        "conversationId" : "chat-1",
+        "locale" : "en",
+        "message" : "What about iron?"
+      },
+      "headers" : {
+        "Accept" : "text/event-stream",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer lease-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/documents/inbound/doc-1/chat",
+      "query" : [
+
+      ],
+      "response" : "data: {\"type\":\"token\",\"token\":\"Iron\"}\n\ndata: {\"type\":\"error\",\"code\":\"documents.chat.budgetExceeded\"}\n\n",
+      "status" : 200
+    },
+    {
+      "body" : {
+        "conversationId" : "chat-1",
+        "locale" : "en",
+        "message" : "What about iron?"
+      },
+      "headers" : {
+        "Accept" : "text/event-stream",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer lease-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/documents/inbound/doc-1/chat",
+      "query" : [
+
+      ],
+      "response" : "data: {\"type\":\"error\",\"message\":\"the provider gave up\"}\n\n",
+      "status" : 200
+    },
+    {
+      "body" : {
+        "conversationId" : "chat-1",
+        "locale" : "en",
+        "message" : "What about iron?"
+      },
+      "headers" : {
+        "Accept" : "text/event-stream",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer lease-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/documents/inbound/doc-1/chat",
+      "query" : [
+
+      ],
+      "response" : "data: {\"type\":\"done\"}\n\n",
+      "status" : 200
+    },
+    {
+      "body" : {
+        "conversationId" : "chat-1",
+        "locale" : "en",
+        "message" : "What about iron?"
+      },
+      "headers" : {
+        "Accept" : "text/event-stream",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer lease-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/documents/inbound/doc-1/chat",
+      "query" : [
+
+      ],
+      "response" : "nothing in here\n",
+      "status" : 200
+    },
+    {
+      "body" : {
+        "conversationId" : "chat-1",
+        "locale" : "en",
+        "message" : "What about iron?"
+      },
+      "headers" : {
+        "Accept" : "text/event-stream",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer lease-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/documents/inbound/doc-1/chat",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : null,
+        "error" : "refused",
+        "meta" : {
+          "errorCode" : "documents.inbound.notIndexed"
+        }
+      },
+      "status" : 422
+    },
+    {
+      "body" : {
+        "conversationId" : "chat-1",
+        "locale" : "en",
+        "message" : "What about iron?"
+      },
+      "headers" : {
+        "Accept" : "text/event-stream",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer lease-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/documents/inbound/doc-1/chat",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : null,
+        "error" : "refused",
+        "meta" : {
+          "errorCode" : "consent.ai.required"
+        }
+      },
+      "status" : 403
+    },
+    {
+      "body" : {
+        "conversationId" : "chat-1",
+        "locale" : "en",
+        "message" : "What about iron?"
+      },
+      "headers" : {
+        "Accept" : "text/event-stream",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer lease-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/documents/inbound/doc-1/chat",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : null,
+        "error" : "refused",
+        "meta" : {
+          "errorCode" : "assistant.disabled.documents"
+        }
+      },
+      "status" : 403
+    }
+  ],
+  "flow" : "body.chat",
+  "moment" : "2026-12-24T10:13:56Z",
+  "said" : [
+    "m-1|user|What about iron?",
+    "m-2|assistant|It is low.",
+    "[Iron ][is low.]|chat-1 m-2",
+    "[Iron]|-|limit reached",
+    "|-|provider the provider gave up",
+    "|- -|empty reply",
+    "|-|no frames",
+    "|-|not indexed",
+    "|-|consent required",
+    "|-|switched off"
+  ]
+}

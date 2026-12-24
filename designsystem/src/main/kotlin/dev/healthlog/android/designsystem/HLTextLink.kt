@@ -36,7 +36,7 @@ private fun TextLink(title: String, external: Boolean, modifier: Modifier, font:
     val semibold = font.weight(Font.Weight.semibold)
     Button(action, modifier) {
         Row(horizontalArrangement = Arrangement.spacedBy(HLSpace.xxs), verticalAlignment = Alignment.CenterVertically) {
-            Text(title, Modifier.weight(1f, fill = false).alignByBaseline(), semibold, HLText.secondary)
+            HuggingText(title, Modifier.weight(1f, fill = false).alignByBaseline(), semibold, HLText.secondary)
             // .imageScale(.small)
             if (external) Image(HLTextLink.externalSymbol, Modifier.alignByBaseline().clearAndSetSemantics {}, semibold, HLText.secondary, imageScale = 0.8f)
         }

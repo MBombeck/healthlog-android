@@ -17,13 +17,25 @@ enum class ColorScheme { light, dark }
 object HLAppearance {
     var colorScheme by mutableStateOf(ColorScheme.light)
         internal set
+
+    /** "Increase Contrast" of iOS, the contrast above the standard one in the settings of Android 14 and later. */
+    var increasesContrast by mutableStateOf(false)
+        internal set
 }
 
 /** A colour set of the asset catalogue. */
-internal class HLColorAsset(private val light: Color, private val dark: Color) {
-    val color: Color get() = if (HLAppearance.colorScheme == ColorScheme.dark) dark else light
+internal class HLColorAsset(
+    private val light: Color,
+    private val dark: Color,
+    private val lightContrast: Color = light,
+    private val darkContrast: Color = dark,
+) {
+    val color: Color get() = resolve(HLAppearance.colorScheme)
 
-    fun resolve(scheme: ColorScheme): Color = if (scheme == ColorScheme.dark) dark else light
+    fun resolve(scheme: ColorScheme): Color = when (scheme) {
+        ColorScheme.light -> if (HLAppearance.increasesContrast) lightContrast else light
+        ColorScheme.dark -> if (HLAppearance.increasesContrast) darkContrast else dark
+    }
 }
 
 /** `Color(hex:)` */

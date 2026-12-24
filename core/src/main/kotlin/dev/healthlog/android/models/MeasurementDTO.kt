@@ -137,6 +137,7 @@ enum class ServerMeasurementType(override val rawValue: String) : RawRepresentab
     sleepEfficiency("SLEEP_EFFICIENCY"),
     sleepConsistency("SLEEP_CONSISTENCY"),
     sleepNeed("SLEEP_NEED"),
+    sleepDebt("SLEEP_DEBT"),
     energyExpenditureKJ("ENERGY_EXPENDITURE_KJ"),
     resilience("RESILIENCE"),
     irregularRhythmNotification("IRREGULAR_RHYTHM_NOTIFICATION"),
@@ -171,6 +172,8 @@ enum class ServerMeasurementType(override val rawValue: String) : RawRepresentab
     runningGroundContactTime("RUNNING_GROUND_CONTACT_TIME"),
     cyclingDistance("CYCLING_DISTANCE"),
     rowingDistance("ROWING_DISTANCE"),
+    wheelchairPushes("WHEELCHAIR_PUSHES"),
+    wheelchairDistance("WHEELCHAIR_DISTANCE"),
     rowingSpeed("ROWING_SPEED"),
     physicalEffort("PHYSICAL_EFFORT"),
     workoutEffortScore("WORKOUT_EFFORT_SCORE"),
@@ -179,6 +182,12 @@ enum class ServerMeasurementType(override val rawValue: String) : RawRepresentab
     lowCardioFitnessEvent("LOW_CARDIO_FITNESS_EVENT"),
     bleedingAfterMenopause("BLEEDING_AFTER_MENOPAUSE"),
     menopausalState("MENOPAUSAL_STATE"),
+    extracellularWater("EXTRACELLULAR_WATER"),
+    intracellularWater("INTRACELLULAR_WATER"),
+    nerveResponseScore("NERVE_RESPONSE_SCORE"),
+    moderateActivityMinutes("MODERATE_ACTIVITY_MINUTES"),
+    vigorousActivityMinutes("VIGOROUS_ACTIVITY_MINUTES"),
+    sleepQualitySelf("SLEEP_QUALITY_SELF"),
 
     /** A type newer than this app. Never sent. */
     unknown("__UNKNOWN__"),
@@ -257,6 +266,7 @@ enum class ServerMeasurementType(override val rawValue: String) : RawRepresentab
             sleepEfficiency -> MetricKind.sleepEfficiency
             sleepConsistency -> MetricKind.sleepConsistency
             sleepNeed -> MetricKind.sleepNeed
+            sleepDebt -> MetricKind.sleepDebt
             energyExpenditureKJ -> MetricKind.energyExpenditureKJ
             resilience -> MetricKind.resilience
             irregularRhythmNotification -> MetricKind.irregularRhythmNotification
@@ -291,6 +301,8 @@ enum class ServerMeasurementType(override val rawValue: String) : RawRepresentab
             runningGroundContactTime -> MetricKind.runningGroundContactTime
             cyclingDistance -> MetricKind.cyclingDistance
             rowingDistance -> MetricKind.rowingDistance
+            wheelchairPushes -> MetricKind.wheelchairPushes
+            wheelchairDistance -> MetricKind.wheelchairDistance
             rowingSpeed -> MetricKind.rowingSpeed
             physicalEffort -> MetricKind.physicalEffort
             workoutEffortScore -> MetricKind.workoutEffortScore
@@ -299,6 +311,12 @@ enum class ServerMeasurementType(override val rawValue: String) : RawRepresentab
             lowCardioFitnessEvent -> MetricKind.lowCardioFitnessEvent
             bleedingAfterMenopause -> MetricKind.bleedingAfterMenopause
             menopausalState -> MetricKind.menopausalState
+            extracellularWater -> MetricKind.extracellularWater
+            intracellularWater -> MetricKind.intracellularWater
+            nerveResponseScore -> MetricKind.nerveResponseScore
+            moderateActivityMinutes -> MetricKind.moderateActivityMinutes
+            vigorousActivityMinutes -> MetricKind.vigorousActivityMinutes
+            sleepQualitySelf -> MetricKind.sleepQualitySelf
             unknown -> MetricKind.unknown
         }
 

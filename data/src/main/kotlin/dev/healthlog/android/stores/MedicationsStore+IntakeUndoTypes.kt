@@ -22,6 +22,8 @@ import dev.healthlog.android.widgetshared.MedicationDoseWords
 import java.time.Instant
 import kotlin.math.abs
 
+// inlined: ownWriteKey: idempotencyKey of IntakeMarkUndo, which a mark of a row carries as well
+
 /** Marks a dose and offers to take it back. */
 suspend fun MedicationsStore.markIntakeQuickUndoable(
     intakeId: String,

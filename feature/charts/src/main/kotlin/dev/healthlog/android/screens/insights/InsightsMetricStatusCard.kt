@@ -72,7 +72,7 @@ fun InsightsMetricStatusCard(descriptor: InsightsMetricStatusCard.Descriptor, mo
         Column(verticalArrangement = Arrangement.spacedBy(HLSpace.sm)) {
             headerRow(descriptor)
             if (descriptor.chipLabel != null && descriptor.chipCaption != null) {
-                Text(descriptor.chipCaption, font = Font.hlCaption2, foregroundStyle = HLText.tertiary)
+                Text(descriptor.chipCaption, font = Font.hlCaption2, foregroundStyle = HLText.secondary)
             }
             if (descriptor.headlineValue != null) {
                 HLFactRow(

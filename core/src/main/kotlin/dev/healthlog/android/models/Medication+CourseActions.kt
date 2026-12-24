@@ -16,6 +16,17 @@ val Medication.offersEndCourse: Boolean
 val Medication.offersCourseStart: Boolean
     get() = active && canStartCourse == true
 
+/**
+ * "Active" as every reader means it: the switch is on and the course has not ended. An upcoming course stays active, and so
+ * does one of a server that says nothing about courses. [Medication.active] itself is the switch: pausing and editing use it.
+ */
+val Medication.countsAsActive: Boolean
+    get() = active && courseStatus != MedicationCourseStatus.ended
+
+/** Ended, whatever the switch says. Then there is nothing left to pause or to resume. */
+val Medication.courseHasEnded: Boolean
+    get() = courseStatus == MedicationCourseStatus.ended
+
 /** From the moment of the end on nothing is due, whatever an old flag says. */
 val Medication.hasEndedCourseNow: Boolean
     get() = endedAt != null

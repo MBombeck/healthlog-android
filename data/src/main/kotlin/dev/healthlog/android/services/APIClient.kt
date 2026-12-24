@@ -74,6 +74,8 @@ class APIClient(
     private var refreshHandler: (suspend () -> RefreshOutcome)? = null,
     internal val failureLog: RecentFailureLog = RecentFailureLog.shared,
     private val retryClock: APIRetryClock = APIRetryClock.live,
+    /** The areas that are off. Every request is held against them before it goes out. */
+    val moduleRoutes: ModuleRouteGate = ModuleRouteGate(),
     dispatcher: CoroutineDispatcher = Dispatchers.Default,
 ) : APIClientProtocol,
     APIConditionalReading {
@@ -225,8 +227,8 @@ class APIClient(
     }
 
     internal suspend fun execute(request: APIRequest<*>): Pair<ByteArray, HTTPURLResponse> {
-        // Nothing goes out that the server refuses until the account has a second factor.
-        refuseWhileMfaEnrollmentHeld(request.path, request.method, request.body)
+        // Nothing goes out that the server refuses until the account has a second factor, and nothing for an area that is off.
+        refuseBeforeSending(request.path, request.method, request.body)
         var urlRequest = buildURLRequest(request)
         var attempt = 0
         val maxRetries = request.maxRetries
@@ -487,12 +489,15 @@ class APIClient(
         if (response.statusCode == 409 && reportsIdempotentReplayInFlight(response)) throw HLError.IdempotencyReplayInFlight
         val envelope = envelope(data)
         val meta = envelope?.meta
+        if (response.statusCode == 409 && isBatchConflictInFlight(response, code = meta?.errorCode ?: envelope?.errorCode)) {
+            throw HLError.IdempotencyReplayInFlight
+        }
         noteMfaEnrollmentRefusal(response.statusCode, errorCode = meta?.errorCode, url = response.url)
-        val module = meta?.module
-        if (response.statusCode == 403 && (meta?.errorCode == "module.disabled" || meta?.errorCode == "illness.disabled") && !module.isNullOrEmpty()) {
+        val module = if (response.statusCode == 403) disabledModule(errorCode = meta?.errorCode, module = meta?.module) else null
+        if (module != null) {
             onModuleDisabled?.let { handler -> Task { handler(module) } }
             // It may also name an AI capability; the page then says why.
-            AIRefusal.moduleRefusal(meta)?.let { refusal -> onAIRefusal?.let { handler -> Task { handler(refusal) } } }
+            meta?.let { AIRefusal.moduleRefusal(it) }?.let { refusal -> onAIRefusal?.let { handler -> Task { handler(refusal) } } }
             throw HLError.ModuleDisabled(module)
         }
         AIRefusal.from(response.statusCode, meta, topLevelCode = envelope?.errorCode)?.let { refusal ->
@@ -648,16 +653,24 @@ class APIClient(
         internal fun reportsIdempotentReplayInFlight(response: HTTPURLResponse): Boolean =
             response.value(forHTTPHeaderField = idempotentReplayHeader)?.trimmingWhitespacesAndNewlines()?.lowercase() == "false"
 
-        /** Swift: `HLError.refusalCode`. A `410` whose reason says that the person deleted the entry carries it in the code. */
+        /** On the batch of readings the same also comes as a bare conflict without the header. Only one marked as a replay keeps its own meaning. */
+        internal fun isBatchConflictInFlight(response: HTTPURLResponse, code: String?): Boolean {
+            // `MeasurementBatchInvalid.routeSuffix`, a file of the sync.
+            if (response.url?.path?.endsWith("/api/measurements/batch") != true || code != null && code != "http.conflict") return false
+            return response.value(forHTTPHeaderField = idempotentReplayHeader)?.trimmingWhitespacesAndNewlines()?.lowercase() != "true"
+        }
+
+        /** Swift: `HLError.refusalCode`. A `410` whose reason says that the entry is settled for good carries it in the code. */
         internal fun refusalCode(status: Int, meta: APIEnvelopeMeta?, fallback: String?): String? {
             val code = meta?.errorCode ?: fallback
-            if (status != 410 || meta?.reason != HLError.deletedInHealthLogReason) return code
-            if (code != null && code.endsWith(".${HLError.deletedInHealthLogReason}")) return code
-            return HLError.deletedInHealthLogReason
+            val reason = meta?.reason
+            if (status != 410 || reason != HLError.deletedInHealthLogReason && reason != HLError.excludedFromSyncReason) return code
+            return if (code != null && (code == reason || code.endsWith(".$reason"))) code else reason
         }
     }
 }
 
+// omitted: guarded: the demonstration keeps every request on the device; it has its own package
 // omitted: uploadFile: sends a file from disk, which only the import of an Apple Health export does
 // omitted: disableCookies, purgeStoredCookies: OkHttp keeps no cookies unless told to, and no earlier version did
-// omitted: deletedInHealthLogReason, isDeletedInHealthLog: with the other properties in HLError.kt
+// omitted: deletedInHealthLogReason, isDeletedInHealthLog, excludedFromSyncReason, isExcludedFromSync, isFinalSyncRefusal: with the other properties in HLError.kt

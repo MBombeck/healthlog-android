@@ -5,8 +5,8 @@ import dev.healthlog.android.designsystem.HLTimeFormat
 import dev.healthlog.android.models.Cadence
 import dev.healthlog.android.models.ComplianceCurrentDose
 import dev.healthlog.android.models.Medication
-import dev.healthlog.android.models.MedicationCourseStatus
 import dev.healthlog.android.models.MedicationSchedule
+import dev.healthlog.android.models.countsAsActive
 import dev.healthlog.android.models.hasEndedCourseNow
 import dev.healthlog.android.models.tracksIntake
 import dev.healthlog.android.util.HLClock
@@ -49,7 +49,7 @@ object MedicationReminderWords {
 
     /** Null where the section is absent: as needed, a record, paused or ended, no time at all. */
     fun summary(`for`: Medication, currentDose: ComplianceCurrentDose?): Summary? {
-        if (`for`.asNeeded || !`for`.tracksIntake || !`for`.active || `for`.hasEndedCourseNow || `for`.courseStatus == MedicationCourseStatus.ended) return null
+        if (`for`.asNeeded || !`for`.tracksIntake || !`for`.countsAsActive || `for`.hasEndedCourseNow) return null
         val times = slotMinutes(`for`.schedule).distinct().sorted()
         if (times.isEmpty()) return null
         if (`for`.autoMarkTaken == true) return Summary.AutoRecorded

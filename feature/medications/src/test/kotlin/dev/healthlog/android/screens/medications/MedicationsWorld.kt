@@ -10,6 +10,7 @@ import dev.healthlog.android.repositories.OutboxStore
 import dev.healthlog.android.repositories.PlainOutboxPayloads
 import dev.healthlog.android.services.InMemoryKeychain
 import dev.healthlog.android.services.KeychainKey
+import dev.healthlog.android.services.NetworkPath
 import dev.healthlog.android.stores.AppContainer
 import dev.healthlog.android.util.AppEnvironment
 import dev.healthlog.android.util.InMemoryUserDefaults
@@ -52,7 +53,7 @@ data class Asked(val method: String, val path: String, val body: String)
  * the wire is cut.
  */
 class MedicationsWorld(mode: Mode = Mode.filled) {
-    enum class Mode { filled, empty, broken, silent, olderServer }
+    enum class Mode { filled, empty, broken, silent, olderServer, courses }
 
     @Volatile
     var mode = mode
@@ -87,7 +88,7 @@ class MedicationsWorld(mode: Mode = Mode.filled) {
                 ),
             ),
             defaults = defaults,
-            networkPathMonitor = { it(true) },
+            networkPathMonitor = { it(NetworkPath(true)) },
             openOutboxStore = { OutboxStore.makeInMemory(ApplicationProvider.getApplicationContext(), PlainOutboxPayloads()) },
             openCache = { SWRCache.makeInMemory(ApplicationProvider.getApplicationContext()) },
             webAuthenticationDriver = null,
@@ -152,7 +153,7 @@ class MedicationsWorld(mode: Mode = Mode.filled) {
     private fun read(path: String, scope: String?): Pair<Int, String> {
         val data = when {
             mode == Mode.empty -> if (path == "/api/medications/layout") """{"version":1,"order":[]}""" else "[]"
-            path == "/api/medications" -> medications
+            path == "/api/medications" -> if (mode == Mode.courses) courseStates else medications
             path == "/api/medications/layout" -> """{"version":1,"order":["lis","nap","tru","ibu","vit"],"updatedAt":"2026-11-01T08:00:00Z"}"""
             path == "/api/medications/intake" -> if (scope == "today") today else "[]"
             path == "/api/medications/compliance" -> complianceSummary
@@ -194,6 +195,16 @@ class MedicationsWorld(mode: Mode = Mode.filled) {
         medication("ibu", "Ibuprofen", "400 mg", """"asNeeded":true,"schedules":[]"""),
         medication("vit", "Vitamin D3", "1000 IE", """"category":"VITAMIN","trackIntake":false,"schedules":[{"scheduleType":"SCHEDULED","rrule":"FREQ=DAILY","timesOfDay":["09:00"],"windowStart":"09:00"}]"""),
         medication("hid", "Magnesium", "300 mg", """"category":"SUPPLEMENT","schedules":[{"scheduleType":"SCHEDULED","rrule":"FREQ=DAILY","timesOfDay":["21:00"],"windowStart":"21:00"}]"""),
+        medication("old", "Amoxicillin", "500 mg", """"schedules":[],"pausedAt":"2026-09-02T08:00:00Z"""", active = false),
+    ).joinToString(",", "[", "]")
+
+    /** Mirrored without a plan, ended with its switch still on, and paused. */
+    private val courseStates = listOf(
+        medication("mir", "Ramipril", "5 mg", """"category":"BLOOD_PRESSURE","externalSource":"APPLE_HEALTH","schedules":[]"""),
+        medication(
+            "end", "Doxycyclin", "100 mg", """"startsOn":"2026-11-02","endsOn":"2026-11-09","courseStatus":"ENDED","courseCount":1,
+            "schedules":[{"scheduleType":"SCHEDULED","rrule":"FREQ=DAILY","timesOfDay":["08:00"],"windowStart":"08:00"}]""",
+        ),
         medication("old", "Amoxicillin", "500 mg", """"schedules":[],"pausedAt":"2026-09-02T08:00:00Z"""", active = false),
     ).joinToString(",", "[", "]")
 

@@ -33,6 +33,7 @@ import dev.healthlog.android.services.HealthSync
 import dev.healthlog.android.services.HealthSyncProgress
 import dev.healthlog.android.services.InMemoryKeychain
 import dev.healthlog.android.services.KeychainKey
+import dev.healthlog.android.services.NetworkPath
 import dev.healthlog.android.services.ServerVersionInfo
 import dev.healthlog.android.stores.AppContainer
 import dev.healthlog.android.stores.AppRouter
@@ -147,7 +148,7 @@ class HealthConnectionTest {
             environment = AppEnvironment.resolve(keychain),
             keychain = keychain,
             defaults = defaults,
-            networkPathMonitor = { it(true) },
+            networkPathMonitor = { it(NetworkPath(true)) },
             openOutboxStore = { OutboxStore.makeInMemory(context, PlainOutboxPayloads()) },
             openCache = { SWRCache.makeInMemory(context) },
             webAuthenticationDriver = null,

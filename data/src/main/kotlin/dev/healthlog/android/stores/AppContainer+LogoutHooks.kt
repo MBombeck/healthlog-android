@@ -40,4 +40,6 @@ internal fun AppContainer.wireLogoutHooks() {
 
 // omitted: authenticatedSessionBoundaryHooks: AuthStore opens and closes the session itself
 // omitted: OwnerPartitionCleanup, Work, install, run: `setOnLogoutCleanup`, for the anchors of the health data
+// omitted: restoreHealthSyncSwitchesAfterSignIn: the switches of the health data an account had on, with the sync module
+// omitted: onDemoEnd, endDemo: the demonstration, with its own package
 // omitted: wireReplayAfterSignIn: stands in `onSignedInHook` above

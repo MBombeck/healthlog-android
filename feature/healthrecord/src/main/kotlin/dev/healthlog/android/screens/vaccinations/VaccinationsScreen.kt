@@ -132,3 +132,5 @@ fun VaccinationRow(dose: Vaccination, modifier: Modifier = Modifier) = HLRow(
 // omitted: SectionRootHeader: the heading of a page that is a tab of a side bar
 // inlined: hlSectionRootTitle, VaccinationRoute: the title of the page, and the page itself on the stack
 // inlined: ErrorState: HLAsyncListScreen draws the failed state
+// omitted: HLRowButton: chooses the dose beside its list, on a window wide enough for two
+// inlined: hlDeleteConfirmation: HLDeleteAction.confirmed asks at the row

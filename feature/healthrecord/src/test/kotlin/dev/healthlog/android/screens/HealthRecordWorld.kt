@@ -15,6 +15,7 @@ import dev.healthlog.android.repositories.OutboxStore
 import dev.healthlog.android.repositories.PlainOutboxPayloads
 import dev.healthlog.android.services.InMemoryKeychain
 import dev.healthlog.android.services.KeychainKey
+import dev.healthlog.android.services.NetworkPath
 import dev.healthlog.android.services.ServerVersionInfo
 import dev.healthlog.android.stores.AppContainer
 import dev.healthlog.android.util.AppEnvironment
@@ -100,7 +101,7 @@ class HealthRecordWorld(
                 ),
             ),
             defaults = defaults,
-            networkPathMonitor = { it(true) },
+            networkPathMonitor = { it(NetworkPath(true)) },
             openOutboxStore = { OutboxStore.makeInMemory(ApplicationProvider.getApplicationContext(), PlainOutboxPayloads()) },
             openCache = { SWRCache.makeInMemory(ApplicationProvider.getApplicationContext()) },
             webAuthenticationDriver = null,

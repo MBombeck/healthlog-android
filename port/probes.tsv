@@ -79,3 +79,4 @@ restless	insights-metric-*	designsystem.HLChart*	a line glides to its new points
 restless	insights-metric-*	designsystem.hlChartScrub*	a line glides to its new points by composing the chart with those of each frame; to be drawn instead when the metric pages of the next iOS version are transferred
 restless	insights-metric-*	designsystem.Text (*	a line glides to its new points by composing the chart with those of each frame; to be drawn instead when the metric pages of the next iOS version are transferred
 restless	*	screens.medications.MedicationLandingScroll*	it only asks how high the banner is, and draws nothing
+unwired	*	MedicationCoursesSection.onChangeDose	it opens the form with a medication in it, which comes with the medications package; without it the row stays hidden

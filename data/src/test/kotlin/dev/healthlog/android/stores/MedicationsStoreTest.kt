@@ -164,6 +164,7 @@ class MedicationsStoreTest {
         undo.performUndo()
         assertEquals("the row goes, the server cannot be told to open it", "DELETE /api/medications/med-1/intake/intake-1", server.asked.last { !it.startsWith("GET") })
         assertNull(undo.current)
+        assertEquals(listOf("POST", "DELETE"), server.requests.map { it.method }.filter { it != "GET" })
         assertEquals(listOf(IntakeStatus.pending), store.todayIntakes.map { it.status })
     }
 }

@@ -63,8 +63,10 @@ enum class ModuleKey(override val rawValue: String) : RawRepresentable {
         val optIn: Set<ModuleKey> = setOf(mcp, nutrients, timeline, seizures)
 
         /** A server older than the module does not name these. Absent then means "has none", not "on". */
-        val offeredOnlyWhenNamed: Set<ModuleKey> = setOf(timeline, seizures, imaging)
-        val withoutAppSurface: Set<ModuleKey> = setOf(vaccinations)
+        val offeredOnlyWhenNamed: Set<ModuleKey> = setOf(timeline, seizures, imaging, vaccinations)
+
+        /** Their switch is on the web. None at the moment. */
+        val withoutAppSurface: Set<ModuleKey> = emptySet()
 
         /** Null for a key this app does not know. */
         fun from(wireKey: String): ModuleKey? = entries.fromRawValue(wireKey)

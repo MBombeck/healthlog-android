@@ -7,7 +7,6 @@ import dev.healthlog.android.models.MedicationIntake
 import dev.healthlog.android.models.tracksIntake
 import dev.healthlog.android.repositories.IntakeUndoPrecondition
 import dev.healthlog.android.repositories.IntakeWriteRefusal
-import dev.healthlog.android.repositories.MedicationAlreadyTaken
 import dev.healthlog.android.repositories.MedicationsRepository
 import dev.healthlog.android.repositories.SeenIntake
 import dev.healthlog.android.repositories.historyPage

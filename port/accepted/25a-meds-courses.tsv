@@ -1,0 +1,132 @@
+# englishDark
+16 74 193 41	role=staticText label=Medications heading=True
+298 74 44 44	id=medications.header.customizeButton role=button label=Customize actionable=True
+342 74 44 44	id=medications.header.addButton role=button label=Add medication actionable=True
+16 142 370 15	role=staticText label=Active medications heading=True
+16 165 370 239	id=medications.card.mir role=button label=Ramipril 5 mg. Blood pressure. 30-day compliance: 93 percent, From Apple Health, Last intake: —, Next intake: — actionable=True heading=True
+16 428 354 15	role=staticText label=Archived heading=True
+378 428 8 14	role=staticText label=2 archived entries
+16 451 370 44	role=button actionable=True
+16 451 370 44	role=staticText label=Collapse list
+16 511 370 44	role=staticText label=Doxycyclin, Ended
+342 511 44 44	id=medications.archived.open.end role=button label=Open Doxycyclin actionable=True
+16 567 370 44	role=staticText label=Amoxicillin, 500 mg
+342 567 44 44	id=medications.archived.restore.old role=button label=Restore Amoxicillin actionable=True
+16 74 193 41	text=Medications
+16 74 193 41	text=Medications lines=1
+16 142 370 15	text=Active medications lines=1
+32 184 290 20	text=Ramipril 5 mg lines=1
+57 233 109 14	text=From Apple Health lines=1
+40 268 89 14	text=Blood pressure lines=1
+32 264 0 0	text=Blood pressure
+32 298 77 18	text=Last intake lines=1
+355 298 15 18	text=— lines=1
+32 320 80 18	text=Next intake lines=1
+355 320 15 18	text=— lines=1
+32 350 338 38	text=Apple Health doesn't share the schedule. Set it up once in HealthLog to track adherence. lines=2
+16 428 354 15	text=Archived lines=1
+378 428 8 14	text=2 lines=1
+16 464 86 18	text=Collapse list lines=1
+16 516 76 18	text=Doxycyclin lines=1
+16 536 36 14	text=Ended lines=1
+16 572 76 18	text=Amoxicillin lines=1
+16 592 44 14	text=500 mg lines=1
+# germanLargestFont
+16 -140 259 49	role=staticText label=Medikamente heading=True
+258 -83 64 64	id=medications.header.customizeButton role=button label=Anpassen actionable=True
+322 -83 64 64	id=medications.header.addButton role=button label=Medikament hinzufügen actionable=True
+16 5 370 30	role=staticText label=Aktive Medikamente heading=True
+16 43 370 546	id=medications.card.mir role=button label=Ramipril 5 mg. Blutdrucksenker. 30-Tage-Therapietreue: 93 Prozent, aus Apple Health, Letzte Einnahme: —, Nächste Einnahme: — actionable=True heading=True
+16 613 370 30	role=staticText label=Archiviert heading=True
+16 646 15 29	role=staticText label=2 archivierte Einträge
+16 683 370 44	role=button actionable=True
+16 683 370 44	role=staticText label=Liste zuklappen
+16 743 370 131	role=staticText label=Doxycyclin, Beendet
+16 810 64 64	id=medications.archived.open.end role=button label=Doxycyclin öffnen actionable=True
+16 886 370 131	role=staticText label=Amoxicillin, 500 mg
+16 953 64 64	id=medications.archived.restore.old role=button label=Amoxicillin wiederherstellen actionable=True
+16 -140 259 49	text=Medikamente
+16 -140 259 49	text=Medikamente lines=1
+16 5 370 30	text=Aktive Medikamente lines=1
+32 59 179 35	text=Ramipril 5 mg lines=1
+70 154 185 29	text=aus Apple Health lines=1
+40 202 179 29	text=Blutdrucksenker lines=1
+32 198 0 0	text=Blutdrucksenker
+32 247 200 32	text=Letzte Einnahme lines=1
+32 281 26 32	text=— lines=1
+32 318 225 32	text=Nächste Einnahme lines=1
+32 352 26 32	text=— lines=1
+32 396 338 176	text=Apple Health gibt den Zeitplan nicht weiter. Richte ihn einmal in HealthLog ein, damit die Einnahmetreue erfasst wird. lines=5
+16 613 370 30	text=Archiviert lines=1
+16 646 15 29	text=2 lines=1
+16 689 188 32	text=Liste zuklappen lines=1
+16 743 130 32	text=Doxycyclin lines=1
+16 777 87 29	text=Beendet lines=1
+16 886 130 32	text=Amoxicillin lines=1
+16 920 82 29	text=500 mg lines=1
+# germanLight
+16 74 214 41	role=staticText label=Medikamente heading=True
+298 74 44 44	id=medications.header.customizeButton role=button label=Anpassen actionable=True
+342 74 44 44	id=medications.header.addButton role=button label=Medikament hinzufügen actionable=True
+16 142 370 15	role=staticText label=Aktive Medikamente heading=True
+16 165 370 259	id=medications.card.mir role=button label=Ramipril 5 mg. Blutdrucksenker. 30-Tage-Therapietreue: 93 Prozent, aus Apple Health, Letzte Einnahme: —, Nächste Einnahme: — actionable=True heading=True
+16 448 354 15	role=staticText label=Archiviert heading=True
+378 448 8 14	role=staticText label=2 archivierte Einträge
+16 471 370 44	role=button actionable=True
+16 471 370 44	role=staticText label=Liste zuklappen
+16 531 370 44	role=staticText label=Doxycyclin, Beendet
+342 531 44 44	id=medications.archived.open.end role=button label=Doxycyclin öffnen actionable=True
+16 587 370 44	role=staticText label=Amoxicillin, 500 mg
+342 587 44 44	id=medications.archived.restore.old role=button label=Amoxicillin wiederherstellen actionable=True
+16 74 214 41	text=Medikamente
+16 74 214 41	text=Medikamente lines=1
+16 142 370 15	text=Aktive Medikamente lines=1
+32 184 290 20	text=Ramipril 5 mg lines=1
+57 233 100 14	text=aus Apple Health lines=1
+40 268 97 14	text=Blutdrucksenker lines=1
+32 264 0 0	text=Blutdrucksenker
+32 298 117 18	text=Letzte Einnahme lines=1
+355 298 15 18	text=— lines=1
+32 320 131 18	text=Nächste Einnahme lines=1
+355 320 15 18	text=— lines=1
+32 350 338 58	text=Apple Health gibt den Zeitplan nicht weiter. Richte ihn einmal in HealthLog ein, damit die Einnahmetreue erfasst wird. lines=3
+16 448 354 15	text=Archiviert lines=1
+378 448 8 14	text=2 lines=1
+16 484 111 18	text=Liste zuklappen lines=1
+16 536 76 18	text=Doxycyclin lines=1
+16 556 47 14	text=Beendet lines=1
+16 592 76 18	text=Amoxicillin lines=1
+16 612 44 14	text=500 mg lines=1
+# koreanLight
+16 74 63 50	role=staticText label=복약 heading=True
+298 74 44 44	id=medications.header.customizeButton role=button label=사용자화 actionable=True
+342 74 44 44	id=medications.header.addButton role=button label=약 추가 actionable=True
+16 148 370 19	role=staticText label=복용 중인 약 heading=True
+16 174 370 278	id=medications.card.mir role=button label=Ramipril 5 mg. 혈압. 30일 복약 순응도: 93퍼센트, Apple Health에서 가져옴, 마지막 복용: —, 다음 복용: — actionable=True heading=True
+16 476 354 19	role=staticText label=보관됨 heading=True
+378 478 8 14	role=staticText label=보관한 항목 2개
+16 503 370 44	role=button actionable=True
+16 503 370 44	role=staticText label=목록 접기
+16 563 370 44	role=staticText label=Doxycyclin, 종료
+342 563 44 44	id=medications.archived.open.end role=button label=Doxycyclin 열기 actionable=True
+16 619 370 44	role=staticText label=Amoxicillin, 500 mg
+342 619 44 44	id=medications.archived.restore.old role=button label=Amoxicillin 복원 actionable=True
+16 74 63 50	text=복약
+16 74 63 50	text=복약 lines=1
+16 148 370 19	text=복용 중인 약 lines=1
+32 193 290 20	text=Ramipril 5 mg lines=1
+57 242 136 18	text=Apple Health에서 가져옴 lines=1
+40 280 23 18	text=혈압 lines=1
+32 276 0 0	text=혈압
+32 314 73 22	text=마지막 복용 lines=1
+355 317 15 18	text=— lines=1
+32 340 59 22	text=다음 복용 lines=1
+355 343 15 18	text=— lines=1
+32 374 338 62	text=Apple Health는 복용 일정을 공유하지 않습니다. HealthLog에서 한 번 설정하면 복약 순응도를 기록할 수 있습니다. lines=3
+16 476 354 19	text=보관됨 lines=1
+378 478 8 14	text=2 lines=1
+16 514 59 22	text=목록 접기 lines=1
+16 566 76 18	text=Doxycyclin lines=1
+16 586 23 18	text=종료 lines=1
+16 624 76 18	text=Amoxicillin lines=1
+16 644 44 14	text=500 mg lines=1

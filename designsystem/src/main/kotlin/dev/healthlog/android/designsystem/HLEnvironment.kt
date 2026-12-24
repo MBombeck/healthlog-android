@@ -1,7 +1,10 @@
 package dev.healthlog.android.designsystem
 
+import android.app.UiModeManager
 import android.content.ContentResolver
+import android.content.Context
 import android.database.ContentObserver
+import android.os.Build
 import android.os.Handler
 import android.os.Looper
 import android.provider.Settings
@@ -62,6 +65,7 @@ fun HLEnvironment(preferredColorScheme: ColorScheme? = null, content: @Composabl
         resolver.registerContentObserver(Settings.Global.getUriFor(Settings.Global.ANIMATOR_DURATION_SCALE), false, observer)
         onDispose { resolver.unregisterContentObserver(observer) }
     }
+    FollowsContrast(LocalContext.current)
     // Before the content below is composed, so it never sees the other scheme's colours.
     val colorScheme = preferredColorScheme ?: if (isSystemInDarkTheme()) ColorScheme.dark else ColorScheme.light
     if (HLAppearance.colorScheme != colorScheme) HLAppearance.colorScheme = colorScheme
@@ -85,6 +89,20 @@ internal class LenientUriHandler(private val system: UriHandler) : UriHandler {
             system.openUri(uri)
         } catch (_: IllegalArgumentException) {
             HLLog.ui.debug("No app opens this link")
+        }
+    }
+}
+
+@Composable
+private fun FollowsContrast(context: Context) {
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+        DisposableEffect(context) {
+            val settings = context.getSystemService(UiModeManager::class.java)
+            // Medium is 0.5, high is 1. iOS has the one switch.
+            val listener = UiModeManager.ContrastChangeListener { HLAppearance.increasesContrast = it >= 0.5f }
+            HLAppearance.increasesContrast = settings.contrast >= 0.5f
+            settings.addContrastChangeListener(context.mainExecutor, listener)
+            onDispose { settings.removeContrastChangeListener(listener) }
         }
     }
 }

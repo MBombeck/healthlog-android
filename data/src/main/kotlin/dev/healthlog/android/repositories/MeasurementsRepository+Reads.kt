@@ -28,6 +28,9 @@ suspend fun MeasurementsRepository.recent(limit: Int = 50): List<Measurement> =
 /** Only a length a write clears again is stored, see [MeasurementRecentLimits]. */
 internal fun MeasurementsRepository.listCache(limit: Int): SWRCoordinator? = swr?.takeIf { MeasurementRecentLimits.isCached(limit) }
 
+/** Only a length a write clears again is stored, see [MeasurementRecentLimits]. */
+internal fun MeasurementsRepository.listCache(limit: Int): SWRCoordinator? = swr?.takeIf { MeasurementRecentLimits.isCached(limit) }
+
 internal suspend fun MeasurementsRepository.fetchRecentDirect(limit: Int): List<Measurement> {
     val response = api.send(APIRequest.get<MeasurementListWireResponse>("/api/measurements", query = listOf("limit" to "$limit")))
     return MeasurementAggregator.mergeBloodPressure(response.measurements)
@@ -103,7 +106,7 @@ private suspend fun MeasurementsRepository.availabilitySummaries(): MeasurementA
     swr?.fetchCachingFirst(CacheKey.MeasurementAvailability) { fetchAvailabilityDirect() } ?: fetchAvailabilityDirect()
 
 private suspend fun MeasurementsRepository.fetchAvailabilityDirect(): MeasurementAvailabilityDTO =
-    api.send(APIRequest.get<MeasurementAvailabilityDTO>("/api/analytics", query = listOf("slice" to "summaries")))
+    api.send(MeasurementAvailabilityDTO.request)
 
 internal fun MeasurementsRepository.Companion.kinds(withDataIn: MeasurementAvailabilityDTO): Set<MetricKind> =
     MetricKind.entries.filter { kind -> (kind.availabilitySummaryKey?.let { withDataIn.summaries[it] }?.count ?: 0) > 0 }.toSet()

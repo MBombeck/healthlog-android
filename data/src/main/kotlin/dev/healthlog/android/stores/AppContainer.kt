@@ -363,6 +363,10 @@ class AppContainer(
         outboxReplay.coachAboutMeRepo = overview.coachAboutMeRepo
         // A refusal of the server closes what it names in the same moment.
         background.launch { api.setAIRefusalHandler { refusal -> withContext(Dispatchers.Main) { aiCapabilityGate.applyRefusal(refusal) } } }
+        // Every change of the areas reaches the requests in the same moment: one that is on again is asked for at once.
+        // omitted: launchModuleMap: the areas of the last session, for a start before the account has answered; the copy comes with the widgets
+        api.moduleRoutes.update(modules = moduleGate.modules)
+        moduleGate.observeModules { _, new -> api.moduleRoutes.update(modules = new) }
         // A module the server calls off goes in the same moment.
         background.launch { api.setModuleDisabledHandler { module -> moduleGate.applyDisabled(wireKey = module) } }
         // The first refusal of a session raises the page in the same moment.
@@ -467,6 +471,12 @@ class AppContainer(
         insightsRepo = metricInsightsRepo,
         consentGate = ::statusFamilyConsent,
         heightCmProvider = { settingsStore.profile?.heightCm },
+        // The latest one is the server's. Only the page of the body mass index asks.
+        serverBMIProvider = if (kind == MetricKind.bmi) {
+            { ChartDetailStore.serverBMILatest(targets = insightsTargetsStore.response) }
+        } else {
+            null
+        },
     )
 }
 
@@ -477,6 +487,7 @@ class AppContainer(
 // omitted: medicationReminderDelivery, moodHealthSyncStore, notificationClearOnLogoutHook, notifications, nutrientDailySync: each comes with its area
 // omitted: onDeviceBriefingService, ownerPartitionCleanup, pushRelay, reminderPlanning, sessionEndedNoticeHook: each comes with its area
 // omitted: smartReminderPhraseService, spotlightCoordinator, trendObservationsService, watchSession: each comes with its area
+// omitted: visitsStore, nutritionMealImporter, makeHealthKitDeliverySink: each comes with its area
 // omitted: wellnessCardVisibilityStore, widgetSnapshotWriter: each comes with its area
 // inlined: healthKit, healthKitDailyStatsSync, healthKitHRBucketSync, healthKitUploader, hkReadinessStore: healthSync
 // inlined: aiProviderRepo, avatarRepo, fitbitRepo, nightscoutRepo, ouraRepo, passkeyRepo, polarRepo, sessionsRepo: made for their stores, nobody else reads them

@@ -15,6 +15,19 @@ internal fun SWRCoordinator.bumpWriteGeneration(key: CacheKey) {
     writeGenerations[key.persistentHash] = writeGeneration(key) + 1
     // A write is newer than whatever a fetch brought.
     landed.remove(key.persistentHash)
+    fetchedAt.remove(key.persistentHash)
+}
+
+/**
+ * A row another reader fetched since this one looked. Looking takes time, and a fetch that began and ended meanwhile
+ * was neither on its way nor seen: the same question went to the server twice within moments. Null when nothing newer
+ * than [than] came, when it is old again, or when a write came after it.
+ */
+internal suspend fun <T : Any> SWRCoordinator.fresherRow(key: CacheKey, serializer: KSerializer<T>, than: Instant?): T? {
+    landedRow<T>(key)?.let { return it.value }
+    val at = fetchedAt[key.persistentHash] ?: return null
+    if (than != null && at <= than) return null
+    return cache().read(key, serializer)?.takeUnless { it.isStale(per = key) }?.value
 }
 
 /**
@@ -55,6 +68,7 @@ internal suspend fun <T : Any> SWRCoordinator.fetchAndWriteThrough(
         return fresh
     }
     landed[key.persistentHash] = LandedValue(schedulePersist(key, payload, epoch), fresh, HLClock.now())
+    fetchedAt[key.persistentHash] = HLClock.now()
     return fresh
 }
 

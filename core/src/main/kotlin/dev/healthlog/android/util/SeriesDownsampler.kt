@@ -18,9 +18,14 @@ object SeriesDownsampler {
         else -> if (pointCount > 1500) Bucket.week else Bucket.day
     }
 
-    fun aggregate(points: List<SeriesPoint>, by: Bucket, calendar: Calendar = Calendar(HLClock.zone())): List<SeriesPoint> {
+    fun aggregate(
+        points: List<SeriesPoint>,
+        by: Bucket,
+        calendar: Calendar = Calendar(HLClock.zone()),
+        firstDay: DayOfWeek = HLWeekStart.bucketFirstDay(),
+    ): List<SeriesPoint> {
         val prefix = if (by == Bucket.day) "agg-d" else "agg-w"
-        return points.groupBy { bucketStart(it.at, by, calendar) }.toSortedMap().map { (key, bucketPoints) ->
+        return points.groupBy { bucketStart(it.at, by, calendar, firstDay) }.toSortedMap().map { (key, bucketPoints) ->
             val secondaries = bucketPoints.mapNotNull { it.secondary }
             SeriesPoint(
                 id = "$prefix-${key.epochSecond}",
@@ -40,10 +45,16 @@ object SeriesDownsampler {
         return aggregate(points, by = bucket, calendar = calendar)
     }
 
-    /** A week begins where the language of the device begins it. */
-    private fun bucketStart(of: Instant, bucket: Bucket, calendar: Calendar): Instant {
+    private fun bucketStart(of: Instant, bucket: Bucket, calendar: Calendar, firstDay: DayOfWeek): Instant {
         if (bucket == Bucket.day) return calendar.startOfDay(of)
-        val firstWeekday: DayOfWeek = WeekFields.of(Locale.getDefault()).firstDayOfWeek
-        return calendar.day(of).with(TemporalAdjusters.previousOrSame(firstWeekday)).atStartOfDay(calendar.timeZone).toInstant()
+        return calendar.day(of).with(TemporalAdjusters.previousOrSame(firstDay)).atStartOfDay(calendar.timeZone).toInstant()
     }
 }
+
+/**
+ * `HLWeekStart.bucketCalendar` in Swift: the day a week of a chart begins with
+ * is the one the server cuts its weeks at. A server that does not say so
+ * leaves it to the language of the device.
+ */
+fun HLWeekStart.Companion.bucketFirstDay(defaults: UserDefaults = UserDefaults.standard): DayOfWeek =
+    bucketFirstWeekday(defaults)?.let { DayOfWeek.of((it + 5) % 7 + 1) } ?: WeekFields.of(Locale.getDefault()).firstDayOfWeek

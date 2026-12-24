@@ -14,6 +14,7 @@ import examples  # noqa: E402
 import forbidden  # noqa: E402
 import portmap  # noqa: E402
 import source  # noqa: E402
+import strings  # noqa: E402
 
 SWIFT = '''// A comment
 public struct Row: Codable {
@@ -159,6 +160,7 @@ class PortMap(unittest.TestCase):
         self.edit(status="ported", kotlin="Row.kt")
         self.reference("1.7.2")
         self.swift.write_text(SWIFT.replace('"ad_hoc"', '"adhoc"'))
+        self.assertIn("1 row(s) did not change and still name an older iOS; run ack", self.problems())
         portmap.acknowledge(self.ios, self.port)
         self.assertEqual(self.problems(), ["HealthLog/Models/Row.swift: changed since iOS 1.7.0, reference is iOS 1.7.2 (ported)"])
         self.edit(status="deferred", note="later")
@@ -229,6 +231,10 @@ class PortMap(unittest.TestCase):
         portmap.settle(self.ios, [path], self.port, status="ported", base="main", unchanged="the raw value is not used")
         self.assertEqual(portmap.check(self.ios, self.port, base="main"), [])
         self.assertIn("iOS 1.7.2 needs no change here: the raw value is not used", portmap.read_rows(self.port)[path]["note"])
+        # The branch goes on to the next release, which leaves this file alone: the reason still stands.
+        self.reference("1.7.3")
+        portmap.acknowledge(self.ios, self.port)
+        self.assertEqual(portmap.check(self.ios, self.port, base="main"), [])
 
     def test_values_of_another_release_are_stale(self):
         values = self.port / "vectors/values"
@@ -328,6 +334,29 @@ class Examples(unittest.TestCase):
         text = "// region a\n    one\n    // region b\n    two\n    // endregion\n// endregion\n"
         self.assertEqual(examples.region(text, "a"), "one\ntwo")
         self.assertEqual(examples.region(text, "b"), "two")
+
+
+
+class Corrections(unittest.TestCase):
+    def test_a_choice_follows_the_number_before_it(self):
+        unit = strings.corrected("Из %1$@ за {последний|последние|последние} %2$lld {день|дня|дней}")
+        (_, forms), = strings.entries("insights.provenance %@ %lld", unit, 2)[0]
+        self.assertEqual(strings.entries("insights.provenance %@ %lld", unit, 2)[1], [2])
+        self.assertEqual(forms["one"], "Из %1$s за последний %2$s день")
+        self.assertEqual(forms["many"], "Из %1$s за последние %2$s дней")
+        self.assertEqual(forms["other"], forms["few"])
+        self.assertEqual(strings.corrected("%lld {seizure is|seizures are} listed")["variations"]["plural"]["one"], {"stringUnit": {"value": "%lld seizure is listed"}})
+
+    def test_a_correction_ends_when_ios_says_something_else(self):
+        def catalogue(text):
+            return {"a": {"localizations": {"ru": {"stringUnit": {"state": "translated", "value": text}}}}}
+
+        corrections = {"a": {"why": "wrong", "ru": {"ios": "Период", "text": "Менструация"}}}
+        texts = catalogue("Период")
+        strings.correct(texts, corrections)
+        self.assertEqual(texts["a"]["localizations"]["ru"], {"stringUnit": {"value": "Менструация"}})
+        with self.assertRaises(SystemExit):
+            strings.correct(catalogue("Менструация"), corrections)
 
 
 if __name__ == "__main__":

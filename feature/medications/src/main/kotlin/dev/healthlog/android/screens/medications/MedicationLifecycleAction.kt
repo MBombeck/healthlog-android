@@ -1,6 +1,7 @@
 package dev.healthlog.android.screens.medications
 
 import dev.healthlog.android.models.Medication
+import dev.healthlog.android.models.courseHasEnded
 import dev.healthlog.android.models.offersCourseStart
 import dev.healthlog.android.models.offersEndCourse
 import dev.healthlog.android.models.serverEndsCourseNow
@@ -55,8 +56,9 @@ enum class MedicationLifecycleAction(override val rawValue: String) : RawReprese
     }
 
     companion object {
-        /** In the order they are shown. */
+        /** In the order they are shown. After an end there is nothing to pause or resume; a new course may still begin. */
         fun offered(`for`: Medication): List<MedicationLifecycleAction> {
+            if (`for`.courseHasEnded) return if (`for`.offersCourseStart) listOf(start) else emptyList()
             if (!`for`.active) return listOf(reactivate)
             return buildList {
                 add(pause)

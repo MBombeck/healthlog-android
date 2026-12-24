@@ -58,7 +58,9 @@ import dev.healthlog.android.models.ComplianceNotApplicableReason
 import dev.healthlog.android.models.Medication
 import dev.healthlog.android.models.MedicationWindowStatus
 import dev.healthlog.android.models.allowsManualDoseLogging
+import dev.healthlog.android.models.countsAsActive
 import dev.healthlog.android.models.isAppleHealthMirrored
+import dev.healthlog.android.models.needsScheduleFromAppleHealth
 import dev.healthlog.android.models.tracksIntake
 import dev.healthlog.android.stores.MedicationsStore
 import dev.healthlog.android.util.Calendar
@@ -123,7 +125,7 @@ fun MedicationCard(
     val nextDose = MedicationCard.computeNextDose(medication, profileTimeZone, now)
     val cardActions = MedicationCardActions.resolve(medication, now)
     val categoryLabel = MedicationCard.categoryPillLabel(medication.category, medication.categoryLabel)
-    val isActionable = medication.active && medication.allowsManualDoseLogging
+    val isActionable = medication.countsAsActive && medication.allowsManualDoseLogging
     val spoken = MedicationCard.accessibilityCardLabel(medication, displayState, scheduleSummary, compliance, categoryLabel, status, doseStateAsOfLabel)
     val hint = localizedString("medications.row.detail_hint")
     val menu = cardMenu(cardActions.contextMenu, onHistory, onEdit, onHide, onArchive)
@@ -147,7 +149,7 @@ fun MedicationCard(
             HLObjectCard(
                 MedicationCard.titleLine(medication),
                 Modifier
-                    .alpha(if (medication.active) 1f else 0.6f)
+                    .alpha(if (medication.countsAsActive) 1f else 0.6f)
                     // One sweep of light around the card: silver for taken, dark orange for skipped.
                     .hlBorderBeam(state.skipBeamTrigger, HLRadius.card, tint = HLColor.skipBeam)
                     .hlBorderBeam(state.beamTrigger, HLRadius.card),
@@ -263,6 +265,8 @@ fun MedicationCard.nextValueTint(windowStatus: MedicationWindowStatus?): Color =
 private fun ComplianceSlot(medication: Medication, compliance: MedicationsStore.ComplianceCardSnapshot?, onComplianceTap: () -> Unit) {
     when {
         !medication.tracksIntake || compliance?.notApplicableReason == ComplianceNotApplicableReason.intakeNotTracked -> Unit
+        // No plan came with it. The place says so instead of "As needed".
+        medication.needsScheduleFromAppleHealth -> AppleHealthScheduleHint(medication.id)
         compliance == null -> ComplianceSkeleton(medication.id)
         compliance.rate30 != null -> ComplianceBlock(medication.id, compliance, onComplianceTap)
         !compliance.serverUnavailable -> ComplianceSlotNote(medication.id)

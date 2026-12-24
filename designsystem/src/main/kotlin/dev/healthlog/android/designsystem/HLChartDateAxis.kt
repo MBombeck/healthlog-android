@@ -2,13 +2,14 @@ package dev.healthlog.android.designsystem
 
 import dev.healthlog.android.util.Calendar
 import dev.healthlog.android.util.HLClock
+import dev.healthlog.android.util.HLWeekStart
 import dev.healthlog.android.util.addingTimeInterval
+import dev.healthlog.android.util.bucketFirstDay
 import dev.healthlog.android.util.timeIntervalSince
 import java.time.Instant
 import java.time.ZoneId
 import java.time.temporal.ChronoUnit
-import java.time.temporal.WeekFields
-import java.util.Locale
+import java.time.temporal.TemporalAdjusters
 
 /** Where the dates of a time axis stand: on whole hours, days, weeks, months or years, a few of them, clear of both edges. */
 internal object HLChartDateAxis {
@@ -89,13 +90,11 @@ internal object HLChartDateAxis {
             Component.minute -> local.truncatedTo(ChronoUnit.MINUTES).minusMinutes(local.minute.toLong() % step.value).toInstant()
             Component.hour -> local.truncatedTo(ChronoUnit.HOURS).minusHours(local.hour.toLong() % step.value).toInstant()
             Component.day -> calendar.startOfDay(onOrBefore)
-            Component.weekOfYear -> day.with(WeekFields.of(Locale.getDefault()).dayOfWeek(), 1).atStartOfDay(zone).toInstant()
+            Component.weekOfYear -> day.with(TemporalAdjusters.previousOrSame(HLWeekStart.bucketFirstDay())).atStartOfDay(zone).toInstant()
             Component.month -> day.withDayOfMonth(1).minusMonths((day.monthValue - 1L) % step.value).atStartOfDay(zone).toInstant()
             Component.year -> day.withDayOfYear(1).minusYears(day.year.toLong() % step.value).atStartOfDay(zone).toInstant()
         }
     }
-
-    // omitted: labelAnchor: every label is centred under its tick, as marks(for:) does on iOS
 
     /** From XXL on every other label. */
     fun showsLabel(index: Int, dynamicTypeSize: DynamicTypeSize): Boolean = dynamicTypeSize < DynamicTypeSize.xxLarge || index % 2 == 0

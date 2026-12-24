@@ -23,6 +23,7 @@ import dev.healthlog.android.services.ConfiguredServerSnapshot
 import dev.healthlog.android.services.InMemoryKeychain
 import dev.healthlog.android.services.KeychainKey
 import dev.healthlog.android.services.MfaMethod
+import dev.healthlog.android.services.NetworkPath
 import dev.healthlog.android.services.OidcStatus
 import dev.healthlog.android.stores.AppContainer
 import dev.healthlog.android.stores.AuthStore
@@ -48,7 +49,7 @@ class OnboardingCapture(variant: CaptureVariant) : ScreenCapture(variant) {
             environment = AppEnvironment.resolve(keychain),
             keychain = keychain,
             defaults = InMemoryUserDefaults(),
-            networkPathMonitor = { it(true) },
+            networkPathMonitor = { it(NetworkPath(true)) },
             openOutboxStore = { OutboxStore.makeInMemory(context, PlainOutboxPayloads()) },
             openCache = { SWRCache.makeInMemory(context) },
             webAuthenticationDriver = null,

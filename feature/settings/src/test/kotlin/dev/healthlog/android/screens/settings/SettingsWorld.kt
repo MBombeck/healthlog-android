@@ -12,6 +12,7 @@ import dev.healthlog.android.repositories.OutboxStore
 import dev.healthlog.android.repositories.PlainOutboxPayloads
 import dev.healthlog.android.services.InMemoryKeychain
 import dev.healthlog.android.services.KeychainKey
+import dev.healthlog.android.services.NetworkPath
 import dev.healthlog.android.stores.AppContainer
 import dev.healthlog.android.util.AppEnvironment
 import dev.healthlog.android.util.Bundle
@@ -60,7 +61,7 @@ class SettingsWorld(private val answers: Map<String, String> = account, silent: 
             environment = AppEnvironment.resolve(keychain),
             keychain = keychain,
             defaults = defaults,
-            networkPathMonitor = { it(true) },
+            networkPathMonitor = { it(NetworkPath(true)) },
             openOutboxStore = { OutboxStore.makeInMemory(context, PlainOutboxPayloads()) },
             openCache = { SWRCache.makeInMemory(context) },
             webAuthenticationDriver = null,

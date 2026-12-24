@@ -60,7 +60,12 @@ enum class TimeBucket(override val rawValue: String) : RawRepresentable {
      * Whether a day falls into this window. Asked of the day itself: a week can
      * begin in the old year, and iOS 1.7 shows its December under "This year".
      */
-    fun includes(achievedAt: Instant, now: Instant, calendar: Calendar = Calendar.current, firstWeekday: Int = deviceFirstWeekday): Boolean {
+    fun includes(
+        achievedAt: Instant,
+        now: Instant,
+        calendar: Calendar = Calendar.current,
+        firstWeekday: Int = HLWeekStart.bucketFirstWeekday() ?: deviceFirstWeekday,
+    ): Boolean {
         val day = calendar.day(achievedAt)
         val today = calendar.day(now)
         return when (this) {

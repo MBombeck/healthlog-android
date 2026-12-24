@@ -166,6 +166,14 @@ sealed class HLError : Exception(null, null, false, false) {
         get() = this is Server && status == 410 && code != null &&
             (code == deletedInHealthLogReason || code.endsWith(".$deletedInHealthLogReason"))
 
+    /** `410` for a metric, or a span of it, the person keeps out of the sync. */
+    val isExcludedFromSync: Boolean
+        get() = this is Server && status == 410 && code != null && (code == excludedFromSyncReason || code.endsWith(".$excludedFromSyncReason"))
+
+    /** Settled for good: sending the entry again gets the same answer. */
+    val isFinalSyncRefusal: Boolean
+        get() = isDeletedInHealthLog || isExcludedFromSync
+
     companion object {
         const val encryptionKeyMismatchCode = "encryption.key_mismatch"
 
@@ -174,6 +182,7 @@ sealed class HLError : Exception(null, null, false, false) {
         const val medicationIntakeNotTrackedReason = "intake_not_tracked"
 
         const val deletedInHealthLogReason = "deleted_in_healthlog"
+        const val excludedFromSyncReason = "excluded"
 
         /** The session a write belongs to is no longer the signed-in one. Names neither owner nor token. */
         val authenticatedSessionChanged: HLError = Network(Underlying.Other("authenticated session changed"))

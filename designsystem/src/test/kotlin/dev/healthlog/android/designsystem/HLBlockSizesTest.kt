@@ -64,6 +64,9 @@ class HLBlockSizesTest(private val variant: CaptureVariant) : ScreenCapture(vari
         at(row, "row.history") { HLHistoryRow("Heute, 08:15", "128/82 mmHg", detail = "Apple Health") },
         at(row, "row.drill") { HLDrillRow("Alle Messungen anzeigen", count = 248) },
         at(row, "row.fact") { HLFactRow("Letzte Einnahme", "heute, 08:05") },
+        at(row, "row.fact.wraps") { HLFactRow("Praxis", "Gemeinschaftspraxis Dr. med. Brandt") },
+        at(row, "row.fact.stacks") { HLFactRow("Praxis oder Arzt", "Gemeinschaftspraxis Dr. med. Brandt-Lindemann und Kollegen") },
+        at(row, "row.fact.detail") { HLFactRow("Arzt", "Dr. Brandt", detail = "Praxis am Markt") },
         at(row, "row.facts") {
             HLFactGroup {
                 HLFactRow("Vorrat", "24 Stück")
@@ -180,8 +183,8 @@ class HLBlockSizesTest(private val variant: CaptureVariant) : ScreenCapture(vari
      * miss that much for every line of text it stacks.
      */
     private fun height(name: String): Double = 1.34 * when (name) {
-        "alarmBanner", "emptyState", "featureDisabled", "statGrid", "statGrid.long" -> 3
-        "card.rows", "row.facts", "row.long", "rowValue.status", "button.long", "row.iconText" -> 2
+        "alarmBanner", "emptyState", "featureDisabled", "statGrid", "statGrid.long", "row.fact.stacks" -> 3
+        "card.rows", "row.facts", "row.long", "rowValue.status", "button.long", "row.iconText", "row.fact.detail" -> 2
         else -> 1
     }
 }

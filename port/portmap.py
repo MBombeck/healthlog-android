@@ -195,6 +195,9 @@ def stale_values(ios, reference, port=PORT):
                 yield f"{name}: changed by hand after it was generated"
 
 
+NO_CHANGE = re.compile(r"iOS \S+ needs no change here: ")
+
+
 def excuse(version):
     return f"iOS {version} needs no change here: "
 
@@ -208,12 +211,14 @@ def unchanged_since(base, names, root):
 
 def settled_without_work(base, port=PORT):
     """Rows with a new checksum since `base` whose Kotlin files are the old ones."""
-    root, reference = port.parent, read_reference(port)
+    root = port.parent
     text = subprocess.run(["git", "-C", str(root), "show", f"{base}:{(port / 'map.tsv').relative_to(root)}"], check=True, capture_output=True, text=True).stdout
-    before = {cells[0]: cells[1] for cells in (line.split("\t") for line in text.splitlines()[1:])}
+    before = {cells[0]: cells for cells in (line.split("\t") for line in text.splitlines()[1:])}
     for path, row in read_rows(port).items():
-        if row["status"] in NEEDS_KOTLIN and before.get(path, row["checksum"]) != row["checksum"] \
-                and excuse(reference["version"]) not in row["note"] and unchanged_since(base, row["kotlin"].split(","), root):
+        _, checksum, *_, note = before.get(path, [path, row["checksum"], ""])
+        # A reason counts when it is new. It may be of a release in between, when a branch follows two at once.
+        excused = len(NO_CHANGE.findall(row["note"])) > len(NO_CHANGE.findall(note))
+        if row["status"] in NEEDS_KOTLIN and checksum != row["checksum"] and not excused and unchanged_since(base, row["kotlin"].split(","), root):
             yield f"{path}: settled for iOS {row['ios']}, but its Kotlin files did not change; transfer the change or run done --unchanged REASON"
 
 
@@ -236,7 +241,7 @@ def missing_names(swift, kotlin):
 
 def check(ios, port=PORT, base=None):
     """Returns the list of problems, empty when the map is right."""
-    root, reference, rows, problems = port.parent, read_reference(port), read_rows(port), []
+    root, reference, rows, problems, untouched = port.parent, read_reference(port), read_rows(port), [], []
     scope, _, unclear = read_scope(ios, port)
     problems += unclear + unlisted_kotlin(ios, rows, port) + list(stale_values(ios, reference, port)) + list(careless_excuses(root))
     problems += settled_without_work(base, port) if base else []
@@ -265,7 +270,7 @@ def check(ios, port=PORT, base=None):
             report(f"changed since iOS {row['ios']}, reference is iOS {reference['version']} ({row['status']})")
             continue
         if row["ios"] != reference["version"]:
-            report(f"unchanged, but the row names iOS {row['ios']}; run ack or done")
+            untouched.append(path)
         if row["status"] not in NEEDS_KOTLIN:
             continue
         absent = [str(k.relative_to(root)) for k in kotlin if not k.is_file()]
@@ -277,6 +282,9 @@ def check(ios, port=PORT, base=None):
             names = missing_names(swift, code) + [fact for fact in facts if fact not in inlined_names(code)]
             if names:
                 report(f"ported without {', '.join(names)}; transfer them, write '// omitted: name: reason', or '// inlined: name: where' for a name whose body is here")
+    # One line, so the files that did change are not buried under it.
+    if untouched:
+        problems.append(f"{len(untouched)} row(s) did not change and still name an older iOS; run ack")
     return problems
 
 

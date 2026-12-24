@@ -26,6 +26,7 @@ import dev.healthlog.android.designsystem.ComplianceBand
 import dev.healthlog.android.designsystem.Font
 import dev.healthlog.android.designsystem.HLCard
 import dev.healthlog.android.designsystem.HLColor
+import dev.healthlog.android.designsystem.HLDisclosureChevron
 import dev.healthlog.android.designsystem.HLEmptyNote
 import dev.healthlog.android.designsystem.HLIconSize
 import dev.healthlog.android.designsystem.HLLinkButton
@@ -144,14 +145,7 @@ private fun KpiRow(state: MedicationDetailStore.ComplianceKPIState, isExpanded: 
             )
             if (caption != null) Text(caption, font = HLTextRole.rowSubtitle.font.monospacedDigit(), foregroundStyle = HLTextRole.rowSubtitle.color)
         }
-        if (isExpanded != null) {
-            Image(
-                if (isExpanded) "chevron.up" else "chevron.down",
-                Modifier.alignByBaseline().clearAndSetSemantics {},
-                Font.hlIcon(HLIconSize.sm),
-                HLText.tertiary,
-            )
-        }
+        if (isExpanded != null) HLDisclosureChevron(Modifier.alignByBaseline(), expanded = isExpanded)
     }
 }
 
@@ -241,29 +235,28 @@ private fun CalendarGrid(glyphs: List<MedicationDetailStore.VerlaufGlyph>) =
 
 @Composable
 private fun Legend() = Row(Modifier.fillMaxWidth().clearAndSetSemantics {}, horizontalArrangement = Arrangement.spacedBy(HLSpace.md)) {
-    LegendEntry(HLColor.statusOK, localizedString("med.verlauf.legend.on_time"))
-    LegendEntry(HLColor.statusWarn, localizedString("med.verlauf.legend.late"))
-    LegendEntry(HLColor.statusBad, localizedString("med.verlauf.legend.missed"))
+    LegendEntry(MedicationDetailStore.VerlaufGlyph.onTime, localizedString("med.verlauf.legend.on_time"))
+    LegendEntry(MedicationDetailStore.VerlaufGlyph.late, localizedString("med.verlauf.legend.late"))
+    LegendEntry(MedicationDetailStore.VerlaufGlyph.missed, localizedString("med.verlauf.legend.missed"))
 }
 
 /** The shape tells the states apart as well, not only the colour. */
 @Composable
 private fun GlyphDot(glyph: MedicationDetailStore.VerlaufGlyph, modifier: Modifier) = Box(modifier.height(18.dp), contentAlignment = Alignment.Center) {
     Image(
-        when (glyph) {
-            MedicationDetailStore.VerlaufGlyph.onTime -> "circle.fill"
-            MedicationDetailStore.VerlaufGlyph.late -> "circle.dashed"
-            MedicationDetailStore.VerlaufGlyph.missed -> "xmark.circle.fill"
-            MedicationDetailStore.VerlaufGlyph.noSchedule -> "minus"
-        },
+        ComplianceStatusPalette.symbol(ComplianceStatusPalette.status(glyph)),
         font = Font.hlIcon(HLIconSize.sm, Font.Weight.regular),
         foregroundStyle = VerlaufGlyphTrack.statusColor(glyph),
     )
 }
 
 @Composable
-private fun LegendEntry(color: Color, label: String) =
+private fun LegendEntry(glyph: MedicationDetailStore.VerlaufGlyph, label: String) =
     Row(horizontalArrangement = Arrangement.spacedBy(HLSpace.xs), verticalAlignment = Alignment.CenterVertically) {
-        Image("circle.fill", font = Font.hlIcon(HLIconSize.xs, Font.Weight.regular), foregroundStyle = color)
+        Image(
+            ComplianceStatusPalette.symbol(ComplianceStatusPalette.status(glyph)),
+            font = Font.hlIcon(HLIconSize.xs, Font.Weight.regular),
+            foregroundStyle = VerlaufGlyphTrack.statusColor(glyph),
+        )
         Text(label, HLTextRole.footnote)
     }

@@ -146,3 +146,5 @@ private fun typicalGapDriverText(type: String?): String? {
     val label = IllnessVitalLabel.label(type)
     return localizedString("illness.insights.typicalGap.driver", if (AppLanguage.current == AppLanguage.de) label else IllnessInsightsScreen.midSentence(label))
 }
+
+// inlined: hlRefresh: HlPullToRefresh

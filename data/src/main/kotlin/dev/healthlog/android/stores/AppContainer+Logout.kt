@@ -1,5 +1,6 @@
 package dev.healthlog.android.stores
 
+import dev.healthlog.android.models.MedicationReminderThresholds
 import dev.healthlog.android.models.ServerFeatureKeys
 import dev.healthlog.android.models.TreatmentSeriesCapability
 import dev.healthlog.android.models.mentalhealth.QuestionnaireWordingCatalog
@@ -151,6 +152,7 @@ suspend fun AppContainer.reloadEnvironment() {
     backendAvailability.hasServerAddress = resolved.isServerConfigured
     medicationSlotGate.forget()
     MedicationCapabilities.forget(defaults)
+    MedicationReminderThresholds.forget(defaults)
     ResolvedSlotsRoute.forget(defaults)
     ServerFeatureKeys.forget(defaults)
     capabilityFreshness.forget()

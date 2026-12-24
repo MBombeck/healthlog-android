@@ -50,11 +50,13 @@ enum class ServerFeatureKey(override val rawValue: String) : RawRepresentable {
     /** One seizure by its id, also one older than the window of the diary. */
     seizuresEventRead("seizures.event-read"),
 
-    /** The own word on a night. An older server refuses the kind of its question with a 422. */
+    /** The person's own rating of a night. Without the key the app shows and names none of it. */
     sleepNightRating("sleep.night-rating"),
 
-    /** As many scores in the row as a person picks. Without it three at most, the health score first. */
+    /** The scores of the start page as the person chose them, and as many. */
     dashboardHeroRings("dashboard.hero-rings"),
+
+    /** A series of treatments may belong to several conditions. */
     treatmentSeriesConditions("care.treatment-series-conditions"),
 
     /** The day curve of oxygen and variability. */

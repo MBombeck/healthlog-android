@@ -234,7 +234,7 @@ class MedicationsStore(
                     sessionLease,
                 )
             }
-            launch { fetchListLayout(sessionLease) }
+            launch { fetchListLayoutAndThresholds(sessionLease) }
         }
         if (!authenticatedEffectIsCurrent(sessionLease)) {
             StoreEffectDiagnostics.recordRefusal(StoreEffectDiagnostics.Refusal.leaseRetired, StoreEffectDiagnostics.Store.medications)

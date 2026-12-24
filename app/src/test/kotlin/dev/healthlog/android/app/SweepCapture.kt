@@ -14,6 +14,7 @@ import dev.healthlog.android.repositories.OutboxStore
 import dev.healthlog.android.repositories.PlainOutboxPayloads
 import dev.healthlog.android.services.InMemoryKeychain
 import dev.healthlog.android.services.KeychainKey
+import dev.healthlog.android.services.NetworkPath
 import dev.healthlog.android.stores.AppContainer
 import dev.healthlog.android.stores.AppRouter
 import dev.healthlog.android.testing.capture.CaptureVariant
@@ -55,7 +56,7 @@ class SweepCapture(private val variant: CaptureVariant) : ScreenCapture(variant)
                 ),
             ),
             defaults = defaults,
-            networkPathMonitor = { it(true) },
+            networkPathMonitor = { it(NetworkPath(true)) },
             openOutboxStore = { OutboxStore.makeInMemory(ApplicationProvider.getApplicationContext(), PlainOutboxPayloads()) },
             openCache = { SWRCache.makeInMemory(ApplicationProvider.getApplicationContext()) },
             webAuthenticationDriver = null,

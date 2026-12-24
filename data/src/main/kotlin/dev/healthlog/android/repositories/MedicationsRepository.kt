@@ -9,6 +9,7 @@ import dev.healthlog.android.models.Medication
 import dev.healthlog.android.models.MedicationDoseHistoryEnvelope
 import dev.healthlog.android.models.MedicationIntake
 import dev.healthlog.android.models.MedicationIntakeWireDTO
+import dev.healthlog.android.models.MedicationListLayout
 import dev.healthlog.android.models.MedicationScheduleDTO
 import dev.healthlog.android.models.MedicationWireDTO
 import dev.healthlog.android.models.PaginatedIntakeEnvelope
@@ -32,6 +33,7 @@ import java.time.Instant
 import java.time.ZoneId
 import java.util.concurrent.ConcurrentHashMap
 import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.serialization.Serializable
 
@@ -61,6 +63,16 @@ class MedicationsRepository(
     /** `updatedAt` of the order last read or written. */
     @Volatile
     internal var listLayoutToken: String? = null
+
+    /** The order that last came, and when. */
+    @Volatile
+    internal var listLayoutHeld: HeldListLayout? = null
+
+    /** The read of it that is on its way. */
+    internal var listLayoutInFlight: Deferred<MedicationListLayout>? = null
+
+    /** When [refreshReminderThresholds] last asked. */
+    internal var reminderThresholdsAskedAt: Instant? = null
 
     private suspend fun invalidateAfterIntakeReplay() {
         swr?.invalidate(MutationKind.MedicationIntakeChange.affectedKeys)
@@ -525,7 +537,6 @@ class MedicationsRepository(
 }
 
 // omitted: encoder: is hlJson
-// omitted: listLayoutToken, listLayoutInFlight: the order of the list comes with its own package
 // inlined: injectionSite: goes out with the dose by its slot, see BulkIntakeEntry
 // omitted: deleteMedication: `DELETE` erases the doses with the medication; the archive is a change, see delete
 // omitted: useCapabilitySuite: a test hands in its own UserDefaults

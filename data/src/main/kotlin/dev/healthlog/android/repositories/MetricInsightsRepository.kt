@@ -3,6 +3,7 @@ package dev.healthlog.android.repositories
 import dev.healthlog.android.cache.BerlinDayKey
 import dev.healthlog.android.cache.CacheKey
 import dev.healthlog.android.cache.SWRCoordinator
+import dev.healthlog.android.models.AIEvidenceBlock
 import dev.healthlog.android.models.AIInsightResponse
 import dev.healthlog.android.models.AnalyticsRangeTrend
 import dev.healthlog.android.models.MetricKind
@@ -14,6 +15,7 @@ import dev.healthlog.android.util.HLError
 import dev.healthlog.android.util.HandWrittenCodable
 import dev.healthlog.android.util.KeyedDecodingContainer
 import dev.healthlog.android.util.KeyedEncodingContainer
+import dev.healthlog.android.util.KnownServerVersion
 import dev.healthlog.android.util.ProfileTimeZoneBox
 import dev.healthlog.android.util.trimmingWhitespacesAndNewlines
 import dev.healthlog.android.util.tryOrNull
@@ -127,11 +129,18 @@ class MetricInsightsRepository(
         /** Four metrics have a route of their own, the others share one. */
         internal fun statusRequest(metric: MetricKind, locale: String): APIRequest<MetricStatusDTO>? {
             dedicatedStatusPathTable[metric]?.let { return APIRequest.get<MetricStatusDTO>(it, query = listOf("locale" to locale)) }
-            metricStatusIDTable[metric]?.let {
+            (metricStatusIDTable[metric] ?: hrvRMSSDStatusID(metric))?.let {
                 return APIRequest.get<MetricStatusDTO>("/api/insights/metric-status", query = listOf("metric" to it, "locale" to locale))
             }
             return null
         }
+
+        /** The first server that writes its one text about the variability on the measure the account has. */
+        internal const val hrvRMSSDAssessmentMinimumServerVersion = "1.50.1"
+
+        /** An older server writes it about SDNN. The RMSSD page then shows none rather than one about the other measure. */
+        private fun hrvRMSSDStatusID(metric: MetricKind): String? =
+            metricStatusIDTable[MetricKind.hrv].takeIf { metric == MetricKind.hrvRMSSD && KnownServerVersion.isAtLeast(hrvRMSSDAssessmentMinimumServerVersion) }
 
         private val dedicatedStatusPathTable: Map<MetricKind, String> = mapOf(
             MetricKind.bloodPressure to "/api/insights/blood-pressure-status",
@@ -218,7 +227,8 @@ data class MetricStatusDTO(
     internal object Serializer : HandWrittenCodable<MetricStatusDTO>("MetricStatusDTO") {
         override fun init(c: KeyedDecodingContainer) = MetricStatusDTO(
             hasProvider = tryOrNull { c.decodeIfPresent<Boolean>("hasProvider") } ?: true,
-            text = tryOrNull { c.decodeIfPresent<String>("text") },
+            // Written by a model, like the briefing.
+            text = AIEvidenceBlock.stripped(tryOrNull { c.decodeIfPresent<String>("text") }),
             cached = tryOrNull { c.decodeIfPresent<Boolean>("cached") } ?: false,
             updatedAt = tryOrNull { c.decodeDateIfPresent("updatedAt") },
             preparing = tryOrNull { c.decodeIfPresent<Boolean>("preparing") } ?: false,

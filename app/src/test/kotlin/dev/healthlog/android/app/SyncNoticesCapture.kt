@@ -22,6 +22,7 @@ import dev.healthlog.android.repositories.PlainOutboxPayloads
 import dev.healthlog.android.services.HealthSync
 import dev.healthlog.android.services.HealthSyncProgress
 import dev.healthlog.android.services.InMemoryKeychain
+import dev.healthlog.android.services.NetworkPath
 import dev.healthlog.android.stores.AppContainer
 import dev.healthlog.android.testing.capture.CaptureVariant
 import dev.healthlog.android.testing.capture.ScreenCapture
@@ -42,7 +43,7 @@ class SyncNoticesCapture(variant: CaptureVariant) : ScreenCapture(variant) {
         val context = ApplicationProvider.getApplicationContext<Context>()
         val keychain = InMemoryKeychain()
         val container = AppContainer(
-            environment = AppEnvironment.resolve(keychain), keychain = keychain, defaults = InMemoryUserDefaults(), networkPathMonitor = { it(true) },
+            environment = AppEnvironment.resolve(keychain), keychain = keychain, defaults = InMemoryUserDefaults(), networkPathMonitor = { it(NetworkPath(true)) },
             openOutboxStore = { OutboxStore.makeInMemory(context, PlainOutboxPayloads()) }, openCache = { SWRCache.makeInMemory(context) }, webAuthenticationDriver = null,
         )
         val screen = capture("first-sync-banner", before = {

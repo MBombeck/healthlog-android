@@ -99,7 +99,7 @@ fun YearOverYearRow(baseline: Double, delta: Double?, unit: String, fractionDigi
         modifier.fillMaxWidth().padding(top = HLSpace.xxs).clearAndSetSemantics { contentDescription = spoken },
         horizontalArrangement = Arrangement.spacedBy(HLSpace.xs),
     ) {
-        Text(localizedString("1 year ago"), Modifier.alignByBaseline(), Font.hlCaption, HLText.tertiary)
+        Text(localizedString("1 year ago"), Modifier.alignByBaseline(), Font.hlCaption, HLText.secondary)
         Text(baselineText, Modifier.alignByBaseline(), Font.hlCaption.weight(Font.Weight.semibold).monospacedDigit(), HLText.secondary)
         if (delta != null) Text(YearOverYearRow.signed(delta, unit, fractionDigits), Modifier.alignByBaseline(), Font.hlCaption.monospacedDigit(), HLText.secondary)
     }

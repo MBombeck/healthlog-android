@@ -20,6 +20,7 @@ import dev.healthlog.android.repositories.ResolvedSlotsRoute
 import dev.healthlog.android.repositories.noteOwnWrite
 import dev.healthlog.android.services.InMemoryKeychain
 import dev.healthlog.android.services.KeychainKey
+import dev.healthlog.android.services.NetworkPath
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.InMemoryUserDefaults
 import dev.healthlog.android.util.ProfileTimeZoneBox
@@ -159,7 +160,7 @@ class LocalRemindersTest {
         mapOf(KeychainKey.serverURL to server.baseURL.toString(), KeychainKey.authToken to "bearer-a", KeychainKey.refreshToken to "refresh-a", KeychainKey.userID to "user-a"),
     ).let { keychain ->
         AppContainer(
-            environment = environment(server), keychain = keychain, defaults = defaults, networkPathMonitor = { it(true) },
+            environment = environment(server), keychain = keychain, defaults = defaults, networkPathMonitor = { it(NetworkPath(true)) },
             openOutboxStore = { OutboxStore.makeInMemory(context, PlainOutboxPayloads()) }, openCache = { SWRCache.makeInMemory(context) }, webAuthenticationDriver = null,
             filesDirectory = files,
         ).also {

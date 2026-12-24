@@ -22,9 +22,12 @@ interface ReachabilityProviding {
     suspend fun confirmedReachable(): Boolean = isCurrentlyOnline()
 }
 
-/** What `NWPathMonitor` is on iOS: tells [onUpdate] whether there is a network, now and after each change. */
+/** What `NWPath` is on iOS: whether there is a network, and which one. */
+data class NetworkPath(val isSatisfied: Boolean, val network: String? = null)
+
+/** What `NWPathMonitor` is on iOS: tells [onUpdate] the path, now and after each change. */
 fun interface NetworkPathMonitor {
-    fun start(onUpdate: (online: Boolean) -> Unit)
+    fun start(onUpdate: (path: NetworkPath) -> Unit)
 }
 
 /** An actor in Swift. */
@@ -45,6 +48,9 @@ class Reachability(
     private var lastProbeResult: Boolean? = null
     private var lastProbeAt: Instant? = null
 
+    /** What the monitor said last. */
+    private var lastPath: NetworkPath? = null
+
     /** A second caller joins the probe on its way instead of sending its own. */
     private var probeInFlight: Deferred<Boolean>? = null
 
@@ -56,11 +62,14 @@ class Reachability(
         monitor.start(::update)
     }
 
-    private fun update(online: Boolean) {
-        currentlyOnline.value = online
+    private fun update(path: NetworkPath) {
+        currentlyOnline.value = path.isSatisfied
         // A change of the interface ends what the last probe said.
-        lastProbeResult = null
-        lastProbeAt = null
+        if (invalidatesVerdict(previous = lastPath, next = path)) {
+            lastProbeResult = null
+            lastProbeAt = null
+        }
+        lastPath = path
     }
 
     override val isOnlineStream: Flow<Boolean>
@@ -99,5 +108,13 @@ class Reachability(
             lastProbeAt = clock()
         }
         result && currentlyOnline.value
+    }
+
+    companion object {
+        /**
+         * The first word of the monitor only names the network the app already runs on, and often comes just after the
+         * first probe of a start; the same word twice is no change either.
+         */
+        fun <Path> invalidatesVerdict(previous: Path?, next: Path): Boolean = previous != null && previous != next
     }
 }

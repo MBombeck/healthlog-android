@@ -38,19 +38,19 @@
     <plurals name="t_messages_b8bd"><item quantity="other">메시지 %1$s개</item></plurals>
     <string name="t_of_points_earned_5de5">%2$s 포인트 중 %1$s 포인트 획득</string>
     <string name="t_of_5_97e9">%1$s / 5</string>
-    <string name="t_of_your_vitals_are_outside_their_usual_r_1a5a">오늘 생체 지표 %1$s개가 평소 범위를 벗어났어요.</string>
+    <plurals name="t_of_your_vitals_are_outside_their_usual_r_1a5a"><item quantity="other">오늘 생체 지표 %1$s개가 평소 범위를 벗어났어요.</item></plurals>
     <string name="t_over_1609">%1$s에 %2$s</string>
-    <string name="t_percent_aa3a">%1$s퍼센트</string>
-    <string name="t_percent_of_measurements_in_range_cac0">측정값의 %1$s퍼센트가 범위 내</string>
-    <string name="t_percent_of_measurements_in_range_over_6830">%2$s 동안 측정값의 %1$s퍼센트가 범위 내</string>
-    <string name="t_percent_progress_478a">진행률 %1$s퍼센트</string>
+    <plurals name="t_percent_aa3a"><item quantity="other">%1$s퍼센트</item></plurals>
+    <plurals name="t_percent_of_measurements_in_range_cac0"><item quantity="other">측정값의 %1$s퍼센트가 범위 내</item></plurals>
+    <plurals name="t_percent_of_measurements_in_range_over_6830"><item quantity="other">%2$s 동안 측정값의 %1$s퍼센트가 범위 내</item></plurals>
+    <plurals name="t_percent_progress_478a"><item quantity="other">진행률 %1$s퍼센트</item></plurals>
     <plurals name="t_points_3d31"><item quantity="other">%1$s 포인트</item></plurals>
     <string name="t_still_open_fff6">%1$s개 미완료</string>
     <plurals name="t_values_c7f6"><item quantity="other">값 %1$s개</item></plurals>
     <string name="t_visible_silent_77bf">표시 %1$s개, 무음 %2$s개</string>
     <plurals name="t_weeks_62b4"><item quantity="other">%1$s주</item></plurals>
-    <string name="t_yr_above_your_age_e9e8">실제 나이보다 %1$s세 많음</string>
-    <string name="t_yr_below_your_age_55c7">실제 나이보다 %1$s세 적음</string>
+    <plurals name="t_yr_above_your_age_e9e8"><item quantity="other">실제 나이보다 %1$s세 많음</item></plurals>
+    <plurals name="t_yr_below_your_age_55c7"><item quantity="other">실제 나이보다 %1$s세 적음</item></plurals>
     <string name="t_day_streak_b115">%1$s일 연속 기록</string>
     <string name="t_cca5">%1$s시간 %2$s분</string>
     <string name="t_ce04">+%1$s</string>
@@ -206,7 +206,7 @@
     <string name="t_balanced_for_you_ef69">나에게 맞춘 균형</string>
     <string name="t_base_url_https_736b">기본 URL (https)</string>
     <plurals name="t_based_on_days_2a94"><item quantity="other">%1$s일 기준</item></plurals>
-    <string name="t_based_on_days_r_1fa5">%1$s일 기준, r = %2$s (%3$s)</string>
+    <plurals name="t_based_on_days_r_1fa5"><item quantity="other">%1$s일 기준, r = %2$s (%3$s)</item></plurals>
     <string name="t_baseline_cc9e">기준값</string>
     <string name="t_basketball_3530">농구</string>
     <string name="t_bedtime_57f8">취침 전</string>
@@ -272,9 +272,9 @@
     <string name="t_cardio_d671">유산소 운동</string>
     <string name="t_cardio_fitness_2026">심폐 체력</string>
     <string name="t_cardio_fitness_needs_an_outdoor_workout_d119">심폐 체력을 측정하려면 야외 운동이 필요해요</string>
-    <string name="t_cardio_fitness_of_someone_yr_younger_8e17">약 %1$s세 젊은 사람의 심폐 체력</string>
+    <plurals name="t_cardio_fitness_of_someone_yr_younger_8e17"><item quantity="other">약 %1$s세 젊은 사람의 심폐 체력</item></plurals>
     <string name="t_cardio_fitness_typical_for_your_age_0709">나이에 맞는 일반적인 심폐 체력</string>
-    <string name="t_cardio_fitness_yr_above_your_age_8cdb">심폐 체력 나이가 실제 나이보다 약 %1$s세 많음</string>
+    <plurals name="t_cardio_fitness_yr_above_your_age_8cdb"><item quantity="other">심폐 체력 나이가 실제 나이보다 약 %1$s세 많음</item></plurals>
     <string name="t_cardio_load_b89f">심폐 부하</string>
     <string name="t_cardio_recovery_6ae4">심박 회복</string>
     <string name="t_category_292c">분류</string>
@@ -343,6 +343,7 @@
     <string name="t_connect_a_wearable_to_see_your_recovery_a5c3">웨어러블을 연결하면 회복 점수를 볼 수 있어요</string>
     <string name="t_connect_a_wearable_to_see_your_resilienc_5d71">웨어러블을 연결하면 회복 탄력성을 볼 수 있어요</string>
     <string name="t_connect_a_wearable_to_see_your_sleep_con_0324">웨어러블을 연결하면 수면 규칙성을 볼 수 있어요</string>
+    <string name="t_connect_a_wearable_to_see_your_sleep_deb_0f3d">웨어러블을 연결하면 수면 부채를 볼 수 있어요</string>
     <string name="t_connect_a_wearable_to_see_your_sleep_eff_3188">웨어러블을 연결하면 수면 효율을 볼 수 있어요</string>
     <string name="t_connect_a_wearable_to_see_your_sleep_nee_a174">웨어러블을 연결하면 필요 수면 시간을 볼 수 있어요</string>
     <string name="t_connect_a_wearable_to_see_your_sleep_per_86ee">웨어러블을 연결하면 수면 성과를 볼 수 있어요</string>
@@ -574,7 +575,7 @@
     <string name="t_estimated_workout_effort_66cc">추정 운동 강도 점수</string>
     <string name="t_events_8d14">이벤트</string>
     <string name="t_events_0fff">이벤트: %1$s</string>
-    <string name="t_every_weeks_b1b3">%1$s주마다</string>
+    <plurals name="t_every_weeks_b1b3"><item quantity="other">%1$s주마다</item></plurals>
     <string name="t_every_metric_returns_to_its_original_ord_f687">모든 지표가 원래 순서(Apple Health, Withings, 직접 입력 순)로 돌아가요.</string>
     <string name="t_every_metric_returns_to_its_recommended_813b">모든 지표가 권장 기본 순서로 돌아가요.</string>
     <string name="t_every_reading_newest_first_5411">모든 측정값, 최신순</string>
@@ -588,6 +589,7 @@
     <string name="t_export_3664">내보내기</string>
     <string name="t_external_ai_41e4">외부 AI</string>
     <string name="t_external_assistants_can_connect_with_a_v_132d">유효한 자격 증명이 있으면 외부 어시스턴트가 연결할 수 있어요.</string>
+    <string name="t_extracellular_water_071b">세포외 수분</string>
     <string name="t_fev1_d6f4">FEV1</string>
     <string name="t_face_id_touch_id_or_device_passcode_are_8ec3">이 휴대전화에는 화면 잠금이 없어요. 휴대전화 설정에서 화면 잠금을 설정하거나 여기서 로그아웃해 주세요.</string>
     <string name="t_falls_b82f">낙상</string>
@@ -619,7 +621,7 @@
     <string name="t_format_2f34">형식</string>
     <string name="t_four_pillars_blood_pressure_on_target_we_e42b">네 가지 항목: 목표 범위 내 혈압, 체중 추세, 기분 안정성, 복약 순응도. 빠진 항목의 비중은 있는 항목에 비율대로 다시 나눠요. 그래서 점수는 실제로 측정한 것에 대해 절대 속이지 않아요.</string>
     <string name="t_from_2181">시작</string>
-    <string name="t_from_relationships_checked_these_are_ass_a7ee">%1$s개의 관계를 확인한 결과예요. 인과관계가 아니라 연관성이에요.</string>
+    <plurals name="t_from_relationships_checked_these_are_ass_a7ee"><item quantity="other">%1$s개의 관계를 확인한 결과예요. 인과관계가 아니라 연관성이에요.</item></plurals>
     <string name="t_from_the_server_today_e239">오늘 기준으로 불러옴</string>
     <string name="t_from_your_whoop_recovery_descriptive_not_98a9">WHOOP 회복 점수를 바탕으로 해요. 설명용이며 임상적인 회복 지표가 아니에요.</string>
     <string name="t_full_backup_json_csv_b178">전체 백업 (JSON / CSV)</string>
@@ -751,6 +753,7 @@
     <string name="t_insurer_id_ik_a909">보험사 ID (IK)</string>
     <string name="t_intake_rate_805b" formatted="false">복용률 (%)</string>
     <string name="t_integrations_0905">연동</string>
+    <string name="t_intracellular_water_51ed">세포내 수분</string>
     <string name="t_irregular_rhythm_1d15">불규칙 리듬</string>
     <string name="t_irregular_rhythm_notification_7bb9">불규칙 심장 리듬 알림</string>
     <string name="t_is_there_a_link_between_my_mood_and_my_b_cfc0">내 기분과 혈압 사이에 관련이 있나요?</string>
@@ -901,10 +904,11 @@
     <string name="t_model_optional_default_de91">모델 (선택, 기본값 %1$s)</string>
     <string name="t_model_is_preparing_095e">모델 준비 중</string>
     <string name="t_moderate_5c42">보통</string>
+    <string name="t_moderate_activity_036e">보통 활동</string>
     <string name="t_modules_76c8">모듈</string>
     <string name="t_month_310c">월</string>
     <string name="t_mood_780f">기분</string>
-    <string name="t_mood_on_days_with_without_difference_bas_5066">%2$s 있는 날 기분 %1$s, 없는 날 %3$s. 차이 %4$s, 각각 %5$s일 기준. 신뢰도 %6$s.</string>
+    <plurals name="t_mood_on_days_with_without_difference_bas_5066"><item quantity="other">%2$s 있는 날 기분 %1$s, 없는 날 %3$s. 차이 %4$s, 각각 %5$s일 기준. 신뢰도 %6$s.</item></plurals>
     <string name="t_mood_achievements_8cfd">기분 및 업적</string>
     <string name="t_mood_1_5_e953">기분 (1~5)</string>
     <string name="t_mood_csv_f9c9">기분 (CSV)</string>
@@ -929,6 +933,7 @@
     <string name="t_mysterious_achievement_discover_it_acca">숨겨진 업적이에요. 찾아보세요</string>
     <string name="t_name_dcd1">이름</string>
     <string name="t_nausea_d6be">메스꺼움</string>
+    <string name="t_nerve_response_score_6048">신경 반응 점수</string>
     <string name="t_network_error_connecting_to_apple_push_d64c">Apple Push 연결 중 네트워크 오류가 발생했어요.</string>
     <string name="t_neutral_1c6a">중립</string>
     <string name="t_never_used_24d3">사용한 적 없음</string>
@@ -1046,7 +1051,7 @@
     <string name="t_older_0328">이전</string>
     <string name="t_on_1300">켜짐</string>
     <string name="t_on_device_no_cloud_no_recording_of_the_c_2b49">기기에서 실행: 클라우드를 쓰지 않고, 현재 세션이 끝나면 대화를 기록하지 않아요.</string>
-    <string name="t_on_worse_days_your_averaged_on_better_da_036d">%1$s이(가) 나쁜 날에는 %2$s 평균이 %3$s, 좋은 날에는 %4$s였어요. 각각 %5$s일 기준. 신뢰도 %6$s.</string>
+    <plurals name="t_on_worse_days_your_averaged_on_better_da_036d"><item quantity="other">%1$s이(가) 나쁜 날에는 %2$s 평균이 %3$s, 좋은 날에는 %4$s였어요. 각각 %5$s일 기준. 신뢰도 %6$s.</item></plurals>
     <string name="t_on_your_worse_days_your_tended_to_run_hi_e94f">%1$s이(가) 나쁜 날에는 %2$s이(가) 더 높은 경향이 있었어요.</string>
     <string name="t_on_your_worse_days_your_tended_to_run_lo_843d">%1$s이(가) 나쁜 날에는 %2$s이(가) 더 낮은 경향이 있었어요.</string>
     <string name="t_on_device_e624">기기 내</string>
@@ -1328,6 +1333,7 @@
     <string name="t_sleep_d466">수면</string>
     <string name="t_sleep_condition_indicator_7e11">Sleep Condition Indicator (SCI)</string>
     <string name="t_sleep_consistency_b80b">수면 규칙성</string>
+    <string name="t_sleep_debt_519f">수면 부채</string>
     <string name="t_sleep_disturbances_7073">수면 방해</string>
     <string name="t_sleep_duration_e504">수면 시간</string>
     <string name="t_sleep_efficiency_9a32">수면 효율</string>
@@ -1565,6 +1571,7 @@
     <string name="t_very_bad_6d42">매우 나쁨</string>
     <string name="t_very_good_06a2">매우 좋음</string>
     <string name="t_very_steady_a4f0">매우 안정적</string>
+    <string name="t_vigorous_activity_f63b">격렬한 활동</string>
     <string name="t_visceral_a348">내장지방</string>
     <string name="t_visceral_fat_a330">내장지방</string>
     <string name="t_vitals_85ff">바이탈</string>
@@ -1636,6 +1643,8 @@
     <string name="t_what_you_write_here_is_sent_to_your_heal_8116">여기에 쓴 내용은 HealthLog 서버로 전송되어 암호화된 상태로 저장되고, 코치 어시스턴트와 공유돼요.</string>
     <string name="t_what_your_blood_pressure_pattern_suggest_689b">내 혈압 패턴으로 추정한 혈관 나이를 실제 나이와 비교한 값이에요.</string>
     <string name="t_what_your_cardio_fitness_vo_max_suggests_45eb">내 심폐 체력(VO₂max)으로 추정한 신체 나이를 실제 나이와 비교한 값이에요.</string>
+    <string name="t_wheelchair_distance_7e12">휠체어 이동 거리</string>
+    <string name="t_wheelchair_pushes_ad18">휠체어 밀기 횟수</string>
     <string name="t_when_cf9c">언제</string>
     <string name="t_when_the_reading_was_taken_6d4d">측정한 시각.</string>
     <string name="t_when_the_value_was_measured_leave_empty_8a44">값을 측정한 시점이에요. 비워 두면 지금 시각으로 기록돼요.</string>
@@ -1708,6 +1717,7 @@
     <string name="t_your_provider_is_temporarily_unavailable_80ae">제공자를 일시적으로 사용할 수 없어요. 나중에 다시 시도해 주세요.</string>
     <string name="t_your_provider_quota_is_used_up_check_you_5b92">제공자 할당량을 모두 사용했어요. 계정을 확인해 주세요.</string>
     <string name="t_your_provider_receives_this_data_and_han_1fb9">제공자가 이 데이터를 받아 자체 개인정보 처리방침에 따라 처리해요.</string>
+    <string name="t_your_pulse_in_beats_per_minute_if_your_m_8b62">기기에 표시되면 분당 맥박 수를 입력하세요.</string>
     <string name="t_your_saved_report_selection_returned_no_7140">저장된 리포트 선택 항목에 데이터가 없어서 서버 번들이 비어 있어요.</string>
     <string name="t_your_server_doesn_t_have_an_assistant_pr_1f10">서버에 아직 어시스턴트 제공자가 설정되어 있지 않아요. 아래에서 설정하거나 서버 운영자에게 추가를 요청해 주세요.</string>
     <string name="t_your_server_forwards_them_to_its_configu_e6da">서버는 이를 설정된 AI 제공자에게 전달해 개인 인사이트를 생성해요.</string>
@@ -1721,7 +1731,7 @@
     <plurals name="t_you_ve_taken_of_doses_today_cae5"><item quantity="other">오늘 %2$s회 중 %1$s회 복용했어요.</item></plurals>
     <plurals name="t_you_ve_taken_all_of_today_s_doses_43f4"><item quantity="other">오늘 복용할 %1$s회를 모두 복용했어요.</item></plurals>
     <string name="aboutme_body_age">나이</string>
-    <string name="aboutme_body_agevalue">%1$s세</string>
+    <plurals name="aboutme_body_agevalue"><item quantity="other">%1$s세</item></plurals>
     <string name="aboutme_body_dateofbirth">생년월일</string>
     <string name="aboutme_body_editinprofile">프로필에서 편집</string>
     <string name="aboutme_body_footer">체중은 측정값에서 가져와요.</string>
@@ -1744,13 +1754,14 @@
     <string name="account_deletionpending_signin_nodate">이 계정은 삭제 예정이라 잠겨 있어요. 삭제가 끝나기 전까지는 관리자가 취소할 수 있어요.</string>
     <string name="achievement_a11y_prefix">업적</string>
     <string name="t_achievement_share_nopoints_b814">🏆 HealthLog: “%1$s” 업적을 달성했어요.</string>
-    <string name="t_achievement_share_withpoints_d647">🏆 HealthLog: “%1$s” 업적을 달성했어요(+%2$s포인트).</string>
+    <plurals name="t_achievement_share_withpoints_d647"><item quantity="other">🏆 HealthLog: “%1$s” 업적을 달성했어요(+%2$s포인트).</item></plurals>
     <string name="achievements_title">업적</string>
     <string name="t_active_energy_4320">활동 에너지</string>
     <string name="admin_pushrelay_enable">켜기</string>
     <string name="admin_pushrelay_question_body">App Store 앱을 위한 종단간 암호화 알림으로, 릴레이는 알림이 언제 보내지는지만 봅니다.</string>
     <string name="admin_pushrelay_question_no">아니요</string>
     <string name="admin_pushrelay_question_yes">예</string>
+    <string name="ai_ondeviceretired_note">기기 내 모델은 건강 질문에 사용하지 않아요. 외부 AI나 내 키를 선택하세요.</string>
     <string name="ai_reason_usagelevel">현재 AI 사용량 수준에서는 사용할 수 없어요.</string>
     <string name="aiconsent_toggle_footer">이 동의는 언제든지 철회할 수 있어요.</string>
     <string name="aiprovider_anthropic_keyhint">API 키는 Anthropic 콘솔에서 만들어요:</string>
@@ -1950,6 +1961,7 @@
     <string name="biomarker_editor_seed_none">직접 정의</string>
     <string name="biomarker_editor_seed_section">템플릿</string>
     <string name="biomarker_editor_unit">단위</string>
+    <string name="biomarker_editor_unit_lockedhint">이 지표에 기록된 값이 있으면 단위는 그대로 유지돼요. 그렇지 않으면 저장된 값이 변환되지 않은 채 새 단위로 표시돼요.</string>
     <string name="biomarker_editor_unit_waitsforserver">이 지표에는 아직 단위가 없습니다. 서버가 업데이트되면 단위를 지정할 수 있습니다. 이름 변경은 지금 바로 할 수 있습니다.</string>
     <string name="biomarker_empty_subtitle">바이오마커를 한 번 정의하면 여러 결과에서 단위와 참고 범위를 재사용할 수 있어요.</string>
     <string name="biomarker_empty_title">아직 바이오마커가 없어요</string>
@@ -2016,7 +2028,7 @@
     <string name="chart_axis_scale_linear">선형</string>
     <string name="chart_axis_scale_logarithmic">로그</string>
     <string name="chart_axis_y_label">Y축</string>
-    <string name="t_chart_card_rawcapped_5a26">최근 측정값 %1$s개만 보여 줘요. 이 기간의 이전 값은 그리지 않아요.</string>
+    <plurals name="t_chart_card_rawcapped_5a26"><item quantity="other">최근 측정값 %1$s개만 보여 줘요. 이 기간의 이전 값은 그리지 않아요.</item></plurals>
     <string name="t_chart_hero_change_firsttolastday_a11y_5cb3">기간 첫날부터 마지막 날까지의 변화: %1$s %2$s</string>
     <string name="t_chart_hero_change_systolic_2d1e">수축기 %1$s</string>
     <string name="chart_insufficient_onepoint">측정값이 하나 더 있으면 여기에 추세가 표시돼요.</string>
@@ -2081,6 +2093,7 @@
     <string name="coach_crisis_call">%1$s에 전화하기</string>
     <string name="coach_crisis_emergency_body">말씀하신 내용은 응급 상황일 수 있어요. 지금 바로 %1$s에 전화하거나 가까이 있는 사람에게 전화를 부탁하세요. 코치는 이 질문에 답하지 않아요.</string>
     <string name="coach_crisis_emergency_title">응급 상황일 수 있어요</string>
+    <string name="coach_crisis_guardrail_body">기기 내 AI는 이 질문에 답할 수 없어요. 의학적인 질문은 의사와 상의해 보세요. 응급 상황이라면 %1$s에 전화하세요.</string>
     <string name="coach_crisis_suicidality_body">지금 많이 힘든 상황인 것 같아요. 누군가와 이야기하면 도움이 될 수 있어요. 언제든 괜찮아요. 당장 위험한 상황이라면 지금 %1$s로 전화하세요.</string>
     <string name="coach_crisis_suicidality_title">혼자 견디지 않아도 돼요</string>
     <string name="coach_dictation_hint_micbusy">지금 마이크를 사용 중이에요. 잠시 후 다시 시도해 주세요.</string>
@@ -2092,6 +2105,8 @@
     <string name="coach_error_providerunreachable">지금은 AI 제공업체에 연결할 수 없어요. 설정 &gt; 어시스턴트에서 확인해 주세요.</string>
     <string name="coach_error_reasoningonly">모델이 생각만 하고 답변을 쓰지 않았어요. 다시 시도하거나 AI 설정에서 다른 모델을 선택해 주세요.</string>
     <string name="coach_filtered_refusal">의학적 조언처럼 읽혀서 이 답변을 보류했어요. 어시스턴트는 의학적 조언을 하지 않아요. 질문 자체는 괜찮아요. 내 값이 무엇을 보여 주는지 물어보거나, 의사와 상담해 보세요.</string>
+    <string name="coach_guardrail_askexternal">대신 외부 AI에게 물어보기</string>
+    <string name="coach_noassistant_title">설정된 어시스턴트가 없어요</string>
     <string name="coach_onboarding_title">기기 내 코치 알아보기</string>
     <string name="coach_proposal_accept">수락</string>
     <string name="coach_proposal_dismiss">닫기</string>
@@ -2493,6 +2508,7 @@
     <string name="daily_action_logdose">복용</string>
     <string name="daily_action_open">열기</string>
     <string name="daily_action_opensource">열기</string>
+    <string name="daily_action_rate">평가</string>
     <string name="daily_action_reconnect">다시 연결</string>
     <string name="daily_action_reconnectshort">다시 연결</string>
     <string name="daily_action_setup">설정</string>
@@ -2575,9 +2591,25 @@
     <string name="deleteaccount_stepup_body">계정이 2단계 인증으로 보호되어 있어서 삭제는 브라우저에서 확인해야 해요. 계정과 모든 데이터는 그곳에서 삭제돼요.</string>
     <string name="deleteaccount_stepup_openbutton">웹 삭제 페이지 열기</string>
     <string name="deleteaccount_stepup_title">웹에서 삭제 마치기</string>
+    <string name="demo_banner">데모 데이터</string>
+    <string name="demo_consent_note">데모: 예시 텍스트이며 아무것도 전송되지 않아요.</string>
+    <string name="demo_end">데모 종료</string>
+    <string name="demo_more_body">가상의 계정을 보고 있어요. 모든 데이터는 이 기기에만 있고 데모를 종료하면 지워져요.</string>
+    <string name="demo_more_title">데모</string>
+    <string name="demo_unavailable_message">이 기능을 사용하려면 자신의 서버를 연결하세요.</string>
+    <string name="demo_unavailable_title">데모에서는 사용할 수 없어요</string>
     <string name="devices_add_supported_title">지원 기기:</string>
-    <string name="devices_dualwrite_footnote">페어링한 기기의 측정값은 내 계정과 Apple Health에 자동으로 저장돼요.</string>
+    <string name="devices_dualwrite_footnote">페어링한 기기의 측정값은 내 계정과 Apple Health에 자동으로 저장돼요. 다른 혈압계는 전용 앱과 Apple Health를 거쳐 HealthLog로 들어와요.</string>
     <string name="devices_supported_omron">Omron 혈압계</string>
+    <string name="devices_vendorapp_brands">예: OMRON connect, Withings, Beurer HealthManager Pro. Apple Health에 혈압을 기록하는 앱이라면 모두 돼요.</string>
+    <string name="devices_vendorapp_healthlink">Apple Health 접근</string>
+    <string name="devices_vendorapp_row_subtitle">Omron, Withings, Beurer 등, Apple Health를 통해</string>
+    <string name="devices_vendorapp_row_title">제조사 앱이 있는 모든 혈압계</string>
+    <string name="devices_vendorapp_step_measure">혈압계와 전용 앱으로 측정하세요.</string>
+    <string name="devices_vendorapp_step_pickup">HealthLog가 Apple Health에서 측정값을 가져와요.</string>
+    <string name="devices_vendorapp_step_write">그 앱에서 Apple Health에 혈압 쓰기를 허용하세요.</string>
+    <string name="devices_vendorapp_steps_title">측정값이 들어오는 방법</string>
+    <string name="devices_vendorapp_title">제조사 앱</string>
     <string name="disclaimer_ack_consult_title">확실하지 않으면 의사에게 물어보세요</string>
     <string name="disclaimer_ack_cta">확인</string>
     <string name="disclaimer_ack_intro_body">HealthLog는 개인 기록 도구이며 임상 평가나 진단이 아니에요. 걱정되는 점이 있으면 이 앱이 아니라 의사와 상담하세요. 한 번 읽어 주세요. 설정 &gt; 정보에서 언제든 다시 볼 수 있어요.</string>
@@ -2638,6 +2670,7 @@
     <string name="documents_detail_download">다운로드</string>
     <string name="documents_detail_downloaderror">문서를 다운로드하지 못했어요.</string>
     <string name="documents_detail_extractincomplete">문서의 일부를 끝까지 읽지 못해 일부 값이 빠져 있을 수 있어요. 문서와 대조해 확인해 주세요.</string>
+    <string name="documents_detail_imagingexams">영상 검사</string>
     <string name="documents_detail_kindlabel">종류</string>
     <plurals name="documents_detail_labvalueslink"><item quantity="other">검사 결과 %1$s개 보기</item></plurals>
     <string name="documents_detail_linkcondition">연결</string>
@@ -2736,9 +2769,9 @@
     <string name="documents_trash_removeson_part">%1$s에 영구 삭제</string>
     <string name="documents_trash_restore">복구</string>
     <string name="documents_trash_restoreduplicate">같은 문서가 이미 저장되어 있어서 이 사본은 복구할 수 없어요.</string>
-    <string name="documents_trash_subtitle">삭제한 문서는 %1$s일 동안 여기 남아 있다가 완전히 삭제돼요.</string>
+    <plurals name="documents_trash_subtitle"><item quantity="other">삭제한 문서는 %1$s일 동안 여기 남아 있다가 완전히 삭제돼요.</item></plurals>
     <string name="documents_trash_title">최근 삭제됨</string>
-    <string name="documents_trash_truncated">최근에 삭제한 문서 %1$s개를 표시해요. 그보다 오래된 문서는 목록에 없어요.</string>
+    <plurals name="documents_trash_truncated"><item quantity="other">최근에 삭제한 문서 %1$s개를 표시해요. 그보다 오래된 문서는 목록에 없어요.</item></plurals>
     <string name="documents_upload_browse">파일 선택</string>
     <string name="documents_upload_heading">문서 추가</string>
     <string name="documents_upload_partial">파일 %2$s개 중 %1$s개를 추가했어요.</string>
@@ -2788,7 +2821,7 @@
     <string name="environment_coverage_section">날씨 데이터</string>
     <string name="environment_empty_subtitle">웹 설정에서 기본 위치를 지정하면 날씨 데이터가 기록돼요.</string>
     <string name="environment_empty_title">아직 환경 데이터가 없어요</string>
-    <string name="t_environment_fetchfailed_many_8bc3">최근 백그라운드 날씨 업데이트 %1$s번이 실패했어요. 마지막 실패: %2$s.</string>
+    <plurals name="t_environment_fetchfailed_many_8bc3"><item quantity="other">최근 백그라운드 날씨 업데이트 %1$s번이 실패했어요. 마지막 실패: %2$s.</item></plurals>
     <string name="t_environment_fetchfailed_one_5b7a">마지막 백그라운드 날씨 업데이트가 실패했어요 (%1$s).</string>
     <string name="environment_home_section">기본 위치</string>
     <string name="t_environment_home_since_597b">%1$s부터 사용 중</string>
@@ -3007,6 +3040,7 @@
     <string name="health_permissions_type_distancecycling">사이클링 거리</string>
     <string name="health_permissions_type_distancerowing">로잉 거리</string>
     <string name="health_permissions_type_distancewalkingrunning">걷기 + 달리기 거리</string>
+    <string name="health_permissions_type_distancewheelchair">휠체어 이동 거리</string>
     <string name="health_permissions_type_doublesupport">이중 지지 시간</string>
     <string name="health_permissions_type_electrocardiogram">심전도</string>
     <string name="health_permissions_type_environmentalaudio">주변 소리 레벨</string>
@@ -3042,6 +3076,7 @@
     <string name="health_permissions_type_physicaleffort">신체 활동 강도</string>
     <string name="health_permissions_type_pregnancytest">임신 테스트 결과</string>
     <string name="health_permissions_type_progesteronetest">프로게스테론 테스트 결과</string>
+    <string name="health_permissions_type_pushcount">휠체어 밀기 횟수</string>
     <string name="health_permissions_type_respiratoryrate">호흡수</string>
     <string name="health_permissions_type_restingheartrate">안정 시 심박수</string>
     <string name="health_permissions_type_rowingspeed">로잉 속도</string>
@@ -3452,7 +3487,7 @@
     <string name="t_insights_correlation_headline_overnight_0824">밤사이 %1$s이(가) 많으면 그날 밤 %2$s도 많은 경향이 있어요</string>
     <string name="t_insights_correlation_headline_sameday_le_c0ee">그날과 전날 %1$s이(가) 많으면 %2$s이(가) 적은 경향이 있어요</string>
     <string name="t_insights_correlation_headline_sameday_mo_3df4">그날과 전날 %1$s이(가) 많으면 %2$s도 많은 경향이 있어요</string>
-    <string name="t_insights_correlation_statline_notier_f46c">%1$s일 기준, r = %2$s</string>
+    <plurals name="t_insights_correlation_statline_notier_f46c"><item quantity="other">%1$s일 기준, r = %2$s</item></plurals>
     <string name="insights_correlations_detail_openmetric">%1$s 열기</string>
     <string name="insights_correlations_followup">자세히 보기</string>
     <string name="insights_correlations_loadfailed">내 데이터 속 관계를 불러오지 못했어요.</string>
@@ -3527,27 +3562,32 @@
     <string name="t_insights_healthscore_tension_18ec">컨디션 신호가 엇갈려요. 좋은 쪽: %1$s. 부담이 큰 쪽: %2$s.</string>
     <string name="insights_healthscore_whatis_body">건강 점수는 혈압, 혈당, 활동, 수면, 허리둘레, 웰빙, 체력, 혈중 지질 등 최대 8개 항목을 종합합니다. 데이터가 충분한 항목만 반영됩니다. 빠진 항목은 추정하지 않고 제외합니다.</string>
     <string name="insights_healthscore_whatis_title">건강 점수란?</string>
+    <string name="insights_hrv_othermeasure_subtitle">다른 측정 방식, 별도 차트</string>
     <string name="t_insights_intraday_a11y_b6ed">%2$s 사이 측정값 %1$s개.</string>
     <string name="t_insights_intraday_a11y_withbaseline_b4ad">%2$s 사이 측정값 %1$s개. 안정 시 기준 %3$s bpm.</string>
     <string name="insights_intraday_baseline">안정 시</string>
     <string name="insights_intraday_caption">하루 동안의 심박수를 10분 단위로 평균 낸 값이에요.</string>
-    <string name="t_insights_intraday_coverage_many_8a60">%2$s시간 동안 측정값 %1$s개 기준.</string>
+    <plurals name="t_insights_intraday_coverage_many_8a60"><item quantity="other">%2$s시간 동안 측정값 %1$s개 기준.</item></plurals>
     <string name="t_insights_intraday_coverage_one_cc25">%1$s시간 동안 측정값 1개 기준.</string>
     <string name="insights_intraday_empty">이날은 심박수 측정값이 부족해서 아직 흐름을 보여줄 수 없어요.</string>
     <string name="insights_intraday_hourlynote">이날의 시간별 평균을 보여주고 있어요. 최근 날짜는 10분 단위 상세 데이터를 모두 보여줘요.</string>
     <string name="insights_intraday_loadfailed">불러오지 못했어요. 탭해서 다시 시도하세요.</string>
     <string name="insights_intraday_nextday">다음 날짜</string>
     <string name="insights_intraday_previousday">이전 날짜</string>
+    <string name="insights_intraday_series_hrvrmssd">심박변이도 (RMSSD)</string>
+    <string name="insights_intraday_series_hrvsdnn">심박변이도 (SDNN)</string>
     <string name="insights_intraday_tension_afternoon">오늘 오후 안정 시 심박수가 높은 상태가 한동안 이어졌어요. 긴장했을 수도 있어요.</string>
     <string name="insights_intraday_tension_evening">오늘 저녁 안정 시 심박수가 높은 상태가 한동안 이어졌어요. 긴장했을 수도 있어요.</string>
     <string name="insights_intraday_tension_morning">오늘 아침 안정 시 심박수가 높은 상태가 한동안 이어졌어요. 긴장했을 수도 있어요.</string>
     <string name="insights_intraday_tension_night">밤사이 안정 시 심박수가 높은 상태가 한동안 이어졌어요. 긴장했을 수도 있어요.</string>
     <string name="insights_intraday_title">내 하루의 흐름</string>
     <string name="insights_intraday_today">오늘</string>
+    <string name="insights_intraday_vital_empty_hrv">이날은 심박변이도 측정값이 부족해서 아직 흐름을 보여줄 수 없어요.</string>
+    <string name="insights_intraday_vital_empty_spo2">이날은 산소포화도 측정값이 부족해서 아직 흐름을 보여줄 수 없어요.</string>
     <string name="insights_laboverlay_choose">검사 결과 표시</string>
     <string name="t_insights_laboverlay_empty_876a">이 기간에 %1$s 측정값이 없어요.</string>
     <string name="insights_laboverlay_error">검사 결과를 불러오지 못했어요.</string>
-    <string name="t_insights_laboverlay_excluded_310c">다른 단위로 기록된 측정값 %1$s개는 차트에 표시하지 않아요.</string>
+    <plurals name="t_insights_laboverlay_excluded_310c"><item quantity="other">다른 단위로 기록된 측정값 %1$s개는 차트에 표시하지 않아요.</item></plurals>
     <string name="insights_laboverlay_excluded_one">다른 단위로 기록된 측정값 1개는 차트에 표시하지 않아요.</string>
     <string name="insights_laboverlay_nomarkers">아직 숫자로 된 검사 결과 없음</string>
     <string name="insights_laboverlay_none">없음</string>
@@ -3615,7 +3655,7 @@
     <string name="insights_overview_review_month">이번 달</string>
     <string name="insights_overview_review_title">돌아보기</string>
     <string name="insights_overview_review_week">이번 주</string>
-    <string name="t_insights_provenance_1b1c">최근 %2$s일 동안의 %1$s 기준</string>
+    <plurals name="t_insights_provenance_1b1c"><item quantity="other">최근 %2$s일 동안의 %1$s 기준</item></plurals>
     <string name="t_insights_provenance_recovery_device_188e">%1$s에서 가져옴</string>
     <string name="insights_provenance_recovery_hrv">심박변이도로 추정함</string>
     <string name="insights_provenance_recovery_whoop">WHOOP 회복 점수에서 가져옴</string>
@@ -3651,7 +3691,7 @@
     <string name="insights_sametimebaseline_typical">평소</string>
     <string name="t_insights_score_laston_7033">%2$s 마지막 값 %1$s</string>
     <string name="t_insights_score_valuesfrom_444e">%1$s 값</string>
-    <string name="t_insights_scoredetail_bars_summary_c1c2">일별 값 %1$s개, 선택한 날 강조</string>
+    <plurals name="t_insights_scoredetail_bars_summary_c1c2"><item quantity="other">일별 값 %1$s개, 선택한 날 강조</item></plurals>
     <string name="t_insights_scoredetail_coverage_bf03">%2$s개 중 %1$s개 값</string>
     <string name="t_insights_scoredetail_fastingglucose_56ef">공복 혈당: %1$s%2$s</string>
     <string name="insights_scoredetail_method">계산</string>
@@ -3663,6 +3703,7 @@
     <string name="t_insights_scoredetail_method_range_728c">%1$s~%2$s</string>
     <string name="insights_scoredetail_nofactors">이 날의 세부 값이 없습니다.</string>
     <string name="t_insights_scoredetail_pernight_c62f">하룻밤 %1$s</string>
+    <string name="t_insights_scoredetail_perweek_425a">%1$s/주</string>
     <string name="insights_scoredetail_rangeall">전체</string>
     <string name="t_insights_scoredetail_reading_6a13">%1$s, 평소 %2$s</string>
     <string name="t_insights_scoredetail_sleepscorevalue_c596">수면 점수 %1$s</string>
@@ -3675,10 +3716,10 @@
     <string name="t_insights_scoredetail_window_5286">%1$s일</string>
     <string name="t_insights_scoredetail_window_days_9fdd">%1$s 일</string>
     <string name="insights_scoredetail_window_lastday">최근 하루</string>
-    <string name="t_insights_scoredetail_window_lastdayagain_7518">최근 하루와 %1$s 일 비교</string>
+    <plurals name="t_insights_scoredetail_window_lastdayagain_7518"><item quantity="other">최근 하루와 %1$s 일 비교</item></plurals>
     <string name="insights_scoredetail_window_lastnight">지난밤</string>
-    <string name="t_insights_scoredetail_window_lastnightaga_5801">지난밤과 %1$s 박 비교</string>
-    <string name="t_insights_scoredetail_window_nights_671f">%1$s 박</string>
+    <plurals name="t_insights_scoredetail_window_lastnightaga_5801"><item quantity="other">지난밤과 %1$s 박 비교</item></plurals>
+    <plurals name="t_insights_scoredetail_window_nights_671f"><item quantity="other">%1$s 박</item></plurals>
     <string name="insights_scoredetail_windowpicker">기간</string>
     <string name="t_insights_scores_cycledayof_58c3">%2$s일 중 %1$s일째</string>
     <string name="insights_scores_devicenofactors">이 값은 기기에서 계산된 그대로 들어와요. 개별 요인은 제공되지 않아요.</string>
@@ -3901,6 +3942,8 @@
     <string name="integration_test_failed">테스트에 실패했어요</string>
     <string name="integration_test_ok">연결 정상</string>
     <string name="integration_test_ok_latency">연결됨 (%1$s ms)</string>
+    <string name="intents_bp_loggedwithpulse">%4$s에 혈압 %1$s/%2$s mmHg와 맥박 %3$s bpm을 기록했어요.</string>
+    <string name="intents_bp_pulsenotsaved">혈압 %1$s/%2$s mmHg를 기록했어요. 맥박은 저장하지 못했어요. 앱에서 추가해 주세요.</string>
     <string name="intents_diditake_nonescheduled">%1$s은(는) 오늘 일정에 없어요.</string>
     <string name="intents_diditake_notyet">아니요, 오늘은 아직 %1$s을(를) 복용하지 않았어요.</string>
     <string name="intents_diditake_taken">네, 오늘 이미 %1$s을(를) 복용했어요.</string>
@@ -3954,6 +3997,7 @@
     <string name="labs_add_saveandnext">저장 후 다음 값</string>
     <string name="labs_add_saveandnext_footer">채취 날짜는 그대로 유지돼요.</string>
     <plurals name="t_labs_add_saveandnext_saved_3b07"><item quantity="other">값 %1$s개 저장됨</item></plurals>
+    <string name="labs_add_setmarkerunit">지표 단위 설정</string>
     <string name="labs_add_sheettitle">결과 추가</string>
     <string name="labs_add_takenat">채취 시각</string>
     <string name="labs_add_title">결과 추가</string>
@@ -3971,6 +4015,8 @@
     <string name="labs_catalog_apob">아포지단백 B (ApoB)</string>
     <string name="labs_catalog_ast">AST (GOT)</string>
     <string name="labs_catalog_creatinine">크레아티닌</string>
+    <string name="t_labs_catalog_cylinder_left_0e1e">원주 도수, 왼쪽 눈</string>
+    <string name="t_labs_catalog_cylinder_right_782e">원주 도수, 오른쪽 눈</string>
     <string name="labs_catalog_egfr">eGFR</string>
     <string name="t_labs_catalog_fasting_glucose_b8f3">공복혈당</string>
     <string name="t_labs_catalog_fasting_insulin_0a19">공복 인슐린</string>
@@ -3981,6 +4027,18 @@
     <string name="labs_catalog_ggt">GGT</string>
     <string name="labs_catalog_hba1c">HbA1c</string>
     <string name="labs_catalog_hdl">HDL 콜레스테롤</string>
+    <string name="t_labs_catalog_hearing_1000_left_5f15">청력 역치 1000 Hz, 왼쪽 귀</string>
+    <string name="t_labs_catalog_hearing_1000_right_575d">청력 역치 1000 Hz, 오른쪽 귀</string>
+    <string name="t_labs_catalog_hearing_2000_left_50bf">청력 역치 2000 Hz, 왼쪽 귀</string>
+    <string name="t_labs_catalog_hearing_2000_right_a237">청력 역치 2000 Hz, 오른쪽 귀</string>
+    <string name="t_labs_catalog_hearing_250_left_86fc">청력 역치 250 Hz, 왼쪽 귀</string>
+    <string name="t_labs_catalog_hearing_250_right_3e5a">청력 역치 250 Hz, 오른쪽 귀</string>
+    <string name="t_labs_catalog_hearing_4000_left_6e78">청력 역치 4000 Hz, 왼쪽 귀</string>
+    <string name="t_labs_catalog_hearing_4000_right_532b">청력 역치 4000 Hz, 오른쪽 귀</string>
+    <string name="t_labs_catalog_hearing_500_left_fdac">청력 역치 500 Hz, 왼쪽 귀</string>
+    <string name="t_labs_catalog_hearing_500_right_72ac">청력 역치 500 Hz, 오른쪽 귀</string>
+    <string name="t_labs_catalog_hearing_8000_left_afad">청력 역치 8000 Hz, 왼쪽 귀</string>
+    <string name="t_labs_catalog_hearing_8000_right_3d05">청력 역치 8000 Hz, 오른쪽 귀</string>
     <string name="labs_catalog_hematocrit">헤마토크릿</string>
     <string name="labs_catalog_hemoglobin">헤모글로빈</string>
     <string name="t_labs_catalog_hs_crp_656f">hs-CRP</string>
@@ -3991,20 +4049,26 @@
     <string name="labs_catalog_panel_coagulation">응고</string>
     <string name="labs_catalog_panel_electrolytes">전해질</string>
     <string name="labs_catalog_panel_glucose">당대사</string>
+    <string name="labs_catalog_panel_hearing">청력 검사</string>
     <string name="labs_catalog_panel_inflammation">염증</string>
     <string name="labs_catalog_panel_iron">철분</string>
     <string name="labs_catalog_panel_lipids">지질</string>
     <string name="labs_catalog_panel_liver">간</string>
     <string name="labs_catalog_panel_renal">신장</string>
     <string name="labs_catalog_panel_thyroid">갑상선</string>
+    <string name="labs_catalog_panel_vision">시력 검사</string>
     <string name="labs_catalog_panel_vitamins">비타민</string>
     <string name="labs_catalog_platelets">혈소판</string>
     <string name="labs_catalog_potassium">칼륨</string>
     <string name="labs_catalog_sodium">나트륨</string>
+    <string name="t_labs_catalog_sphere_left_dfca">구면 도수, 왼쪽 눈</string>
+    <string name="t_labs_catalog_sphere_right_b623">구면 도수, 오른쪽 눈</string>
     <string name="t_labs_catalog_total_cholesterol_8644">총콜레스테롤</string>
     <string name="t_labs_catalog_transferrin_saturation_3588">트랜스페린 포화도</string>
     <string name="labs_catalog_triglycerides">중성지방</string>
     <string name="labs_catalog_tsh">TSH</string>
+    <string name="t_labs_catalog_visual_acuity_left_97b4">시력, 왼쪽 눈</string>
+    <string name="t_labs_catalog_visual_acuity_right_e63f">시력, 오른쪽 눈</string>
     <string name="t_labs_catalog_vitamin_b12_833c">비타민 B12</string>
     <string name="t_labs_catalog_vitamin_d_6ce7">비타민 D (25-OH)</string>
     <string name="labs_catalog_wbc">백혈구</string>
@@ -4132,6 +4196,7 @@
     <string name="labs_scan_library">보관함에서 선택</string>
     <string name="labs_scan_processing">검사 결과지 읽는 중…</string>
     <string name="labs_scan_retake">다시 촬영</string>
+    <string name="t_labs_scan_review_addunit_b116">%2$s에 %1$s 추가</string>
     <string name="labs_scan_review_analyte">검사 항목 이름</string>
     <string name="labs_scan_review_batchdate">결과지 날짜</string>
     <string name="labs_scan_review_footer">텍스트 인식이 값을 잘못 읽을 수 있으니 저장하기 전에 측정값을 하나씩 확인하세요. 저장하지 않을 행은 끄세요.</string>
@@ -4139,6 +4204,7 @@
     <string name="labs_scan_review_include">이 측정값 저장</string>
     <string name="labs_scan_review_qualitative">정성 결과</string>
     <string name="t_labs_scan_review_selected_34dc">측정값 %2$s개 중 %1$s개 선택됨</string>
+    <string name="t_labs_scan_review_storedas_3682">%1$s(으)로 저장돼요</string>
     <string name="labs_scan_reviewtitle">값 확인</string>
     <string name="labs_scan_save">저장</string>
     <plurals name="t_labs_scan_saved_613a"><item quantity="other">측정값 %1$s개를 저장했어요</item></plurals>
@@ -4155,12 +4221,20 @@
     <string name="labs_unit_none">단위 없음</string>
     <string name="labs_unit_nonehint">INR이나 콜레스테롤/HDL 같은 비율 또는 지수에 사용해요.</string>
     <string name="labs_unit_placeholder">예: mg/L</string>
+    <string name="labs_units_add">단위 추가</string>
     <string name="t_labs_units_duplicate_6e34">%1$s은(는) 이미 목록에 있어요.</string>
     <string name="labs_units_duplicate_unnamed">같은 단위가 목록에 두 번 있어요.</string>
+    <string name="labs_units_edit">단위 편집</string>
+    <string name="labs_units_factorlabel">계수</string>
     <string name="t_labs_units_factorline_1ecb">1 %1$s = %2$s %3$s</string>
+    <string name="t_labs_units_header_db2f">이 단위로 입력한 값은 %1$s(으)로 환산되어 저장돼요.</string>
     <string name="labs_units_markerunitunset">먼저 이 검사 항목의 단위를 정해 주세요. 계수는 그 단위를 기준으로 해요.</string>
     <string name="t_labs_units_sameasmarker_80a3">%1$s은(는) 이미 이 검사 항목의 단위예요.</string>
     <string name="labs_units_sameasmarker_unnamed">이 단위 중 하나가 이미 이 검사 항목의 단위예요.</string>
+    <string name="labs_units_saveerror">단위를 저장하지 못했어요. 다시 시도해 주세요.</string>
+    <string name="labs_units_title">다른 단위</string>
+    <string name="labs_units_unitlabel">단위</string>
+    <string name="labs_units_unitplaceholder">예: mil/mm3</string>
     <string name="t_last_7_days_2163">최근 7일</string>
     <string name="t_learn_guide_beyond_the_scale_1489">체중계 너머: 체중, BMI, 체성분</string>
     <string name="t_learn_guide_blood_oxygen_spo2_11bd">혈중 산소가 알려 주는 것 (그리고 알려 주지 않는 것)</string>
@@ -4216,7 +4290,7 @@
     <string name="life_auditc_saved">답변을 저장했어요</string>
     <string name="life_auditc_start">문항에 답하기</string>
     <string name="life_auditc_submit">답변 저장</string>
-    <string name="t_life_derived_activityminutes_8290">주당 %1$s분.</string>
+    <plurals name="t_life_derived_activityminutes_8290"><item quantity="other">주당 %1$s분.</item></plurals>
     <string name="life_derived_belowwho">WHO 권장량인 주당 150분보다 적어요.</string>
     <string name="life_derived_freedaysdefault">응답이 없으면 토요일과 일요일을 쉬는 날로 봐요.</string>
     <string name="life_derived_measuredsteps">측정된 걸음 수가 우선이고, 이 응답은 맥락을 더해요.</string>
@@ -4372,6 +4446,7 @@
     <string name="measurement_source_unknown">알 수 없는 출처</string>
     <plurals name="t_measurements_bucket_a11y_a95b"><item quantity="other">%1$s, 평균 %2$s %3$s, 항목 %4$s개, 최소 %5$s, 최대 %6$s</item></plurals>
     <string name="measurements_bulkdelete_confirm_message">선택한 항목이 기록에서 삭제돼요.</string>
+    <string name="measurements_empty_bp_vendorhint">Apple Health에 기록하는 앱이 있는 혈압계도 여기에 표시돼요.</string>
     <string name="measurements_list_daterange_clear">기간 지우기</string>
     <string name="measurements_list_daterange_clearbound">이 날짜 지우기</string>
     <string name="measurements_list_daterange_from">시작</string>
@@ -4432,6 +4507,7 @@
     <string name="measurements_typerecoveryscoreoura">Oura Readiness</string>
     <string name="measurements_typerecoveryscorepolar">Polar Nightly Recharge</string>
     <string name="measurements_typerecoveryscorewhoop">WHOOP Recovery</string>
+    <string name="measurements_typesleepqualityself">수면의 질 (직접 평가)</string>
     <string name="measurements_typesleepscoregarmin">Garmin 수면 점수</string>
     <string name="measurements_typesleepscoreoura">Oura 수면 점수</string>
     <string name="measurements_typesleepscorewithings">Withings 수면 점수</string>
@@ -4458,15 +4534,15 @@
     <string name="med_card_action_history_a11y">복용 기록 열기</string>
     <string name="med_card_action_skipped">건너뜀</string>
     <string name="med_card_action_taken">복용함</string>
-    <string name="med_card_compliance_a11y">%1$s: %2$s퍼센트</string>
+    <plurals name="med_card_compliance_a11y"><item quantity="other">%1$s: %2$s퍼센트</item></plurals>
     <string name="med_card_compliance_as_needed">필요시</string>
     <string name="med_card_compliance_tap_hint">90일 복약 순응도 기록을 열어요</string>
-    <string name="med_card_compliance_window_label">%1$s일 복약 순응도</string>
+    <plurals name="med_card_compliance_window_label"><item quantity="other">%1$s일 복약 순응도</item></plurals>
     <string name="med_card_schedule_daily_last_label">마지막 복용</string>
     <string name="med_card_schedule_daily_next_label">다음 복용</string>
     <string name="med_card_schedule_last_none">아직 기록 없음</string>
     <string name="med_card_schedule_value_unset">—</string>
-    <string name="med_compliance_a11y_taken">복약 순응도 %1$s퍼센트: %3$s회 중 %2$s회 복용.</string>
+    <plurals name="med_compliance_a11y_taken"><item quantity="other">복약 순응도 %1$s퍼센트: %3$s회 중 %2$s회 복용.</item></plurals>
     <string name="med_compliance_caption_taken">%2$s회 중 %1$s회 복용</string>
     <string name="med_compliance_history_hint">두 번 탭하면 복용 기록을 보이거나 숨겨요</string>
     <string name="med_compliance_loading">복약 순응도 불러오는 중 …</string>
@@ -4545,7 +4621,9 @@
     <string name="med_form_note_placeholder">예: 아침 식사 30분 전</string>
     <string name="t_med_form_time_label_2304">시각 %1$s</string>
     <string name="med_form_unitsperdose_label">1회 복용 단위 수</string>
-    <string name="t_med_heatmap_a11y_cell_98c6">%1$s: %2$s퍼센트, %3$s</string>
+    <plurals name="t_med_heatmap_a11y_cell_98c6"><item quantity="other">%1$s: %2$s퍼센트, %3$s</item></plurals>
+    <string name="med_heatmap_legend_partial">일부</string>
+    <string name="med_heatmap_legend_taken">복용함</string>
     <string name="med_heatmap_status_missed">놓침</string>
     <string name="med_heatmap_status_none">복용 없음</string>
     <string name="med_heatmap_status_partial">일부 복용</string>
@@ -4750,7 +4828,7 @@
     <string name="med_treatmentclass_generic">일반</string>
     <string name="med_undo_changed_since_seen">이 복용 기록은 그사이 다른 기기에서 변경되어 아무것도 되돌리지 않았어요.</string>
     <string name="med_undo_invalid_precondition">이 복용 기록을 되돌리지 못했어요. 목록을 새로 고친 뒤 다시 시도해 주세요.</string>
-    <string name="med_verlauf_a11y">최근 %1$s일 동안의 복용 기록이에요.</string>
+    <plurals name="med_verlauf_a11y"><item quantity="other">최근 %1$s일 동안의 복용 기록이에요.</item></plurals>
     <string name="med_verlauf_history_show_less">간단히 보기</string>
     <string name="med_verlauf_history_show_more">더 보기</string>
     <string name="med_verlauf_legend_late">늦음</string>
@@ -4761,7 +4839,7 @@
     <string name="med_wirkung_adherence_title">복약 순응도</string>
     <string name="med_wirkung_autocorrelationcaveat">하루 값이 전날 값에 크게 좌우되므로, 이 비교는 보이는 것보다 불확실해요.</string>
     <string name="med_wirkung_axis_date">날짜</string>
-    <string name="med_wirkung_beforeafter_counts">시작 전 측정값 %1$s개와 시작 이후 %2$s개를 기준으로 해요.</string>
+    <plurals name="med_wirkung_beforeafter_counts"><item quantity="other">시작 전 측정값 %1$s개와 시작 이후 %2$s개를 기준으로 해요.</item></plurals>
     <string name="med_wirkung_beforeafter_meanafter">시작 이후 평균</string>
     <string name="med_wirkung_beforeafter_meanbefore">시작 전 평균</string>
     <string name="med_wirkung_beforeafter_needafter">아직 시작 이후 측정값이 부족해요. 비교하려면 시작 전후로 약 %1$s주가 필요해요.</string>
@@ -4794,6 +4872,9 @@
     <string name="medication_titration_plan_a11y_past">완료</string>
     <string name="medication_titration_plan_title">지금까지의 증량 단계</string>
     <string name="medications_applehealth_provenance">Apple Health에서 가져옴</string>
+    <string name="medications_applehealth_schedulehint">Apple Health는 복용 일정을 공유하지 않습니다. HealthLog에서 한 번 설정하면 복약 순응도를 기록할 수 있습니다.</string>
+    <string name="medications_applehealth_schedulehint_setup">일정 설정</string>
+    <string name="t_medications_archived_open_a11y_b04f">%1$s 열기</string>
     <string name="t_medications_archived_relative_c9bb">%1$s 보관됨</string>
     <string name="medications_categoryallergy">알레르기</string>
     <string name="medications_categoryantibiotic">항생제</string>
@@ -4856,6 +4937,7 @@
     <string name="medications_composition_loadfailed">성분을 불러오지 못했어요.</string>
     <string name="medications_composition_perunitnote">정제 또는 캡슐 1개 기준이며, 복용한 용량마다 그날의 미량영양소에 더해져요.</string>
     <string name="medications_composition_title">성분</string>
+    <string name="medications_course_changedose">용량 변경</string>
     <string name="medications_course_ended_badge">종료</string>
     <string name="t_medications_course_upcoming_badge_20cb">%1$s 시작</string>
     <string name="medications_deeplink_notfound_reason">보관되었거나 삭제되었을 수 있어요.</string>
@@ -4978,10 +5060,8 @@
     <string name="mentalhealth_instrumentsub_sci">수면 점검, 8문항</string>
     <string name="mentalhealth_instrumentsub_who5">웰빙 점검, 5문항</string>
     <string name="mentalhealth_lastresult">최근 검사</string>
-    <string name="mentalhealth_lastscore">최근 결과</string>
     <string name="mentalhealth_moodlink">기분 기록 보기</string>
     <string name="mentalhealth_next">다음</string>
-    <string name="mentalhealth_opendetail">자세히 보기</string>
     <string name="mentalhealth_optinnote">선택 사항이며 비공개예요. 개별 답변은 암호화되고, AI 코치와 내보내기에서 제외되며, 절대 공유되지 않아요.</string>
     <string name="mentalhealth_progress">{total}개 중 {current}번째</string>
     <string name="t_mentalhealth_progress_3969">%2$s문항 중 %1$s번째</string>
@@ -4992,14 +5072,13 @@
     <string name="mentalhealth_result_takeanother">다른 점검 하기</string>
     <string name="mentalhealth_result_title">내 결과</string>
     <string name="mentalhealth_result_totallabel">총점</string>
-    <string name="mentalhealth_start">시작</string>
     <string name="mentalhealth_submit">결과 보기</string>
     <string name="mentalhealth_submitting">저장 중…</string>
     <plurals name="t_mentalhealth_trend_sincefirst_0032"><item quantity="other">%1$s 첫 체크인 이후: %2$s%3$s 점.</item></plurals>
     <plurals name="t_mentalhealth_trend_sinceprevious_b9cd"><item quantity="other">%1$s 이전 체크인 이후: %2$s%3$s 점.</item></plurals>
-    <string name="t_mentalhealth_trend_verdict_improved_250c">연구에서 의미 있다고 보는 %1$s점 변화에 도달했고, 좋아지는 방향입니다.</string>
-    <string name="t_mentalhealth_trend_verdict_withinthresho_973e">연구에서 의미 있다고 보는 %1$s점 변화보다 작습니다.</string>
-    <string name="t_mentalhealth_trend_verdict_worsened_841e">연구에서 의미 있다고 보는 %1$s점 변화에 도달했고, 덜 좋은 방향입니다.</string>
+    <plurals name="t_mentalhealth_trend_verdict_improved_250c"><item quantity="other">연구에서 의미 있다고 보는 %1$s점 변화에 도달했고, 좋아지는 방향입니다.</item></plurals>
+    <plurals name="t_mentalhealth_trend_verdict_withinthresho_973e"><item quantity="other">연구에서 의미 있다고 보는 %1$s점 변화보다 작습니다.</item></plurals>
+    <plurals name="t_mentalhealth_trend_verdict_worsened_841e"><item quantity="other">연구에서 의미 있다고 보는 %1$s점 변화에 도달했고, 덜 좋은 방향입니다.</item></plurals>
     <string name="mentalhealth_wording_historyunvalidated">과학적으로 검증되지 않은 번역으로 답함</string>
     <string name="mentalhealth_wording_originalnote">질문은 검증된 원문 그대로입니다.</string>
     <string name="mentalhealth_wording_resultunvalidated">과학적으로 검증되지 않은 번역으로 답했어요. 결과는 참고용으로만 봐 주세요.</string>
@@ -5054,7 +5133,7 @@
     <string name="mood_list_showfewer">간단히 보기</string>
     <string name="mood_list_showmore">더 보기</string>
     <string name="t_mood_patterns_bestweekday_3015">%1$s이(가) 가장 기분 좋은 요일인 경향이 있어요 (다른 요일 %3$s 대비 %2$s).</string>
-    <string name="t_mood_patterns_days_f5b9">%1$s일 및 %2$s일</string>
+    <plurals name="t_mood_patterns_days_f5b9"><item quantity="other">%1$s일 및 %2$s일</item></plurals>
     <string name="t_mood_patterns_delayedtaghigher_e646">“%1$s” 다음 날에는 기분이 더 좋은 경향이 있어요 (그 외 %3$s 대비 %2$s).</string>
     <string name="t_mood_patterns_delayedtaglower_fad8">“%1$s” 다음 날에는 기분이 더 낮은 경향이 있어요 (그 외 %3$s 대비 %2$s).</string>
     <string name="t_mood_patterns_multipleentrieshigher_a7bb">하루에 두 번 이상 기록한 날에는 기분이 더 좋은 경향이 있어요 (한 번만 기록한 날 %2$s 대비 %1$s).</string>
@@ -5081,7 +5160,7 @@
     <string name="mood_source_notification">알림</string>
     <string name="mood_stability_band_unknown">분류되지 않음</string>
     <string name="mood_stability_band_veryvariable">변동 매우 큼</string>
-    <string name="mood_stability_caption">%2$s일 동안 %1$s</string>
+    <plurals name="mood_stability_caption"><item quantity="other">%2$s일 동안 %1$s</item></plurals>
     <string name="mood_tag_alcohol">술</string>
     <string name="mood_tag_alone">혼자</string>
     <string name="mood_tag_angry">화남</string>
@@ -5340,6 +5419,8 @@
     <string name="notifications_telegram_chatid">채팅 ID</string>
     <string name="notifications_telegram_chatidplaceholder">예: 987654321</string>
     <string name="notifications_telegram_enable">Telegram 사용</string>
+    <string name="notifications_telegram_error_invalidtoken">Telegram이 봇 토큰을 받아들이지 않으니 BotFather에서 확인하세요.</string>
+    <string name="notifications_telegram_sendonly">보내기 전용: 답장을 받으려면 공개 주소가 필요합니다</string>
     <string name="notifications_telegram_title">Telegram</string>
     <string name="notifications_telegram_token">봇 토큰</string>
     <string name="notifications_telegram_tokenplaceholder">123456:ABC-DEF…</string>
@@ -5373,20 +5454,20 @@
     <string name="nutrients_detail_section_personaltarget">나의 목표</string>
     <string name="nutrients_detail_section_reference">기준값</string>
     <string name="nutrients_detail_section_today">오늘</string>
-    <string name="t_nutrients_detail_section_window_8e21">최근 %1$s일</string>
+    <plurals name="t_nutrients_detail_section_window_8e21"><item quantity="other">최근 %1$s일</item></plurals>
     <string name="t_nutrients_energybalance_dayline_a811">%1$s kcal 섭취, %2$s kcal 소모</string>
     <string name="t_nutrients_energybalance_estimated_0880">이 중 %1$s일은 측정값이 없어 휴식 에너지를 체중, 키, 나이, 성별로 추정했어요(Mifflin-St Jeor).</string>
     <string name="nutrients_energybalance_estimated_one">이 중 하루는 측정값이 없어 휴식 에너지를 체중, 키, 나이, 성별로 추정했어요(Mifflin-St Jeor).</string>
     <string name="nutrients_energybalance_loaderror">에너지 균형을 불러오지 못했어요.</string>
-    <string name="t_nutrients_energybalance_meanmeta_200a">%1$s일 평균: 섭취량에서 휴식 및 활동 에너지를 뺀 값이에요.</string>
+    <plurals name="t_nutrients_energybalance_meanmeta_200a"><item quantity="other">%1$s일 평균: 섭취량에서 휴식 및 활동 에너지를 뺀 값이에요.</item></plurals>
     <string name="nutrients_energybalance_meanmeta_one">하루 평균: 섭취량에서 휴식 및 활동 에너지를 뺀 값이에요.</string>
-    <string name="t_nutrients_energybalance_means_cdf6">%1$s일 동안 평균 %2$s kcal 섭취, %3$s kcal 소모.</string>
+    <plurals name="t_nutrients_energybalance_means_cdf6"><item quantity="other">%1$s일 동안 평균 %2$s kcal 섭취, %3$s kcal 소모.</item></plurals>
     <string name="t_nutrients_energybalance_means_one_5a7c">하루 동안 %1$s kcal 섭취, %2$s kcal 소모.</string>
     <string name="nutrients_energybalance_needsexpenditure">섭취량은 있지만 같은 날 활동 에너지가 들어오지 않아 아직 보여 줄 균형이 없어요.</string>
     <string name="nutrients_energybalance_needsprofile">섭취량은 있지만 휴식 에너지가 들어오지 않았어요. 프로필에 키, 생년월일, 성별을 추가하고 체중을 기록하면 균형이 추정돼요.</string>
     <string name="t_nutrients_energybalance_perday_52c1">하루 %1$s</string>
     <string name="nutrients_energybalance_restingestimated">휴식 에너지 추정</string>
-    <string name="t_nutrients_energybalance_row_mean_622c">하루 기준, %1$s일 평균</string>
+    <plurals name="t_nutrients_energybalance_row_mean_622c"><item quantity="other">하루 기준, %1$s일 평균</item></plurals>
     <string name="nutrients_energybalance_row_mean_one">하루 기준, 1일</string>
     <string name="nutrients_energybalance_row_none">아직 균형 없음</string>
     <string name="nutrients_energybalance_row_trend">하루 기준, 최근 7일</string>
@@ -5581,6 +5662,8 @@
     <string name="onboarding_serverurl_savefailed">URL을 저장하지 못했어요: %1$s</string>
     <string name="onboarding_serverurl_subtitle">직접 호스팅하는 HealthLog 인스턴스의 주소를 입력하세요.</string>
     <string name="onboarding_serverurl_title">내 서버</string>
+    <string name="onboarding_serverurl_trydemo">서버 없이 체험하기</string>
+    <string name="onboarding_serverurl_trydemo_failed">데모를 시작하지 못했어요. 다시 시도해 주세요.</string>
     <string name="onboarding_sso_error_denied">액세스가 거부되어 로그인이 취소됐어요.</string>
     <string name="onboarding_sso_error_disabled">이 서버에서는 통합 로그인(SSO)이 활성화되어 있지 않아요.</string>
     <string name="onboarding_sso_error_emailunverified">ID 공급자에서 이메일 주소가 인증되지 않았어요.</string>
@@ -5688,7 +5771,7 @@
     <string name="range_label_week">W</string>
     <string name="range_label_year">년</string>
     <string name="range_separator_to">~</string>
-    <string name="t_rangeband_share30days_80b4">최근 30일 중 %1$s퍼센트가 목표 범위 안</string>
+    <plurals name="t_rangeband_share30days_80b4"><item quantity="other">최근 30일 중 %1$s퍼센트가 목표 범위 안</item></plurals>
     <string name="t_rating_1128">등급</string>
     <string name="t_records_a11y_change_917f">변화: %1$s.</string>
     <string name="records_a11y_newrecord">새 기록.</string>
@@ -6029,7 +6112,7 @@
     <string name="t_seizures_summary_recorded_7c1e">%1$s 이후 기록된 발작</string>
     <string name="seizures_summary_seizuredays">발작이 있었던 날</string>
     <string name="seizures_summary_sincelast">마지막으로 기록된 발작 이후 일수</string>
-    <string name="t_seizures_summary_suspected_abb8">의심 발작 %1$s건은 목록에는 있지만 집계에서 제외돼요.</string>
+    <plurals name="t_seizures_summary_suspected_abb8"><item quantity="other">의심 발작 %1$s건은 목록에는 있지만 집계에서 제외돼요.</item></plurals>
     <string name="seizures_summary_title">기록</string>
     <string name="seizures_summary_undercount">기록된 발작이며 실제보다 적을 가능성이 높고, 특히 수면 중 발작이 그래요.</string>
     <string name="seizures_title">발작 일지</string>
@@ -6071,6 +6154,7 @@
     <string name="series_add">새 치료 과정</string>
     <string name="series_addsession">회차 추가</string>
     <string name="series_condition">질환</string>
+    <string name="series_conditionnotfound">이 질환은 더 이상 없습니다. 다른 질환을 선택하거나 선택하지 마세요.</string>
     <string name="series_createtitle">새 치료 과정</string>
     <string name="series_deletedescription">진료 기록은 남습니다. 묶음만 해제됩니다.</string>
     <string name="series_deletefailed">치료 과정을 삭제하지 못했습니다.</string>
@@ -6115,7 +6199,6 @@
     <string name="series_sessionsheading">회차</string>
     <string name="series_status_active">진행 중</string>
     <string name="series_status_completed">완료</string>
-    <string name="series_status_expired">만료</string>
     <string name="series_status_planned">시작 전</string>
     <string name="series_untitled">치료 과정</string>
     <string name="t_series_validuntil_2582">%1$s까지 유효</string>
@@ -6306,7 +6389,9 @@
     <string name="settings_dashboard_colorscheme">라이트 또는 다크</string>
     <string name="settings_dashboard_heroitems_sheettitle">오늘의 하이라이트</string>
     <string name="settings_dashboard_heroitems_subtitle">\'살펴볼 만한 항목\'에 표시할 항목</string>
+    <string name="settings_dashboard_herorings_onhome">홈에 표시</string>
     <string name="settings_dashboard_herorings_subtitle">인사이트에 최대 3개</string>
+    <string name="settings_dashboard_herorings_subtitlehome">홈에 원하는 순서로</string>
     <string name="settings_dashboard_scorerowvisible">점수 표시</string>
     <string name="settings_dashboard_todaycardvisible">상단 카드 표시</string>
     <string name="settings_date_format_auto">자동</string>
@@ -6808,7 +6893,7 @@
     <string name="sidebar_section_findings">검사 결과</string>
     <string name="t_sleep_duration_3aa8">수면 시간</string>
     <string name="t_sleep_efficiency_5a1c">수면 효율</string>
-    <string name="t_sleep_average_caption_7282">%1$s일 밤 평균 수면</string>
+    <plurals name="t_sleep_average_caption_7282"><item quantity="other">%1$s일 밤 평균 수면</item></plurals>
     <plurals name="t_sleep_average_learning_1ff6"><item quantity="other">수면 패턴을 파악하는 중이에요: 지금까지 %1$s일 밤, 신뢰할 만한 평균까지 %2$s일 밤 더 필요해요.</item></plurals>
     <string name="sleep_average_title">하룻밤 평균</string>
     <string name="sleep_chronotype_band_early">아침형</string>
@@ -6830,8 +6915,8 @@
     <string name="sleep_composition_nostages">아직 수면 단계 데이터가 없어요. 연결된 소스에서 데이터를 보내면 여기에 수면 단계가 표시돼요.</string>
     <string name="t_sleep_composition_percent_8020">%1$s%%</string>
     <string name="sleep_composition_section">수면 단계 구성</string>
-    <string name="t_sleep_debt_caption_5602">최근 %1$s일 밤 동안 쌓인 부족분</string>
-    <string name="t_sleep_debt_clearcaption_790f">최근 %1$s일 밤 동안 부족한 수면 없음</string>
+    <plurals name="t_sleep_debt_caption_5602"><item quantity="other">최근 %1$s일 밤 동안 쌓인 부족분</item></plurals>
+    <plurals name="t_sleep_debt_clearcaption_790f"><item quantity="other">최근 %1$s일 밤 동안 부족한 수면 없음</item></plurals>
     <string name="sleep_debt_clearvalue">부족 없음</string>
     <string name="sleep_debt_computedinfo">HealthLog 자체 추정치예요. 최근 며칠 밤의 필요 수면에서 실제 수면을 뺀 값을 누적한 것이며, 보충 수면을 하면 줄어들어요. 자체 필요 수면 모델을 쓰는 웨어러블 기기의 수면 부채 수치와 다를 수 있어요.</string>
     <plurals name="t_sleep_debt_learning_543d"><item quantity="other">수면 패턴을 파악하는 중이에요: 지금까지 %1$s일 밤, 신뢰할 만한 누적값까지 %2$s일 밤 더 필요해요.</item></plurals>
@@ -6840,11 +6925,12 @@
     <string name="t_sleep_duration_hm_2ba1">%1$s시간 %2$s분</string>
     <string name="t_sleep_duration_m_336e">%1$s분</string>
     <string name="sleep_hypnogram_a11y">밤사이 수면 단계 그래프</string>
+    <plurals name="t_sleep_hypnogram_a11y_awakenings_5664"><item quantity="other">깸 %1$s회</item></plurals>
     <string name="sleep_hypnogram_a11y_axis_stage">수면 단계</string>
     <string name="sleep_hypnogram_a11y_axis_time">시간</string>
     <string name="t_sleep_hypnogram_a11y_segment_a0d1">%1$s, %2$s부터 %3$s까지</string>
     <string name="sleep_hypnogram_a11y_series">수면 단계</string>
-    <string name="t_sleep_hypnogram_a11y_summary_8654">%2$s부터 %3$s까지 수면 단계 %1$s개</string>
+    <plurals name="t_sleep_hypnogram_a11y_summary_8654"><item quantity="other">%2$s부터 %3$s까지 수면 단계 %1$s개</item></plurals>
     <string name="sleep_hypnogram_empty">이 밤의 수면 데이터가 없어요.</string>
     <string name="sleep_hypnogram_entry_subtitle">지난밤 수면 단계 그래프</string>
     <string name="sleep_hypnogram_entry_title">수면 단계 보기</string>
@@ -6853,6 +6939,7 @@
     <string name="sleep_hypnogram_nosegments">이 밤의 수면 단계 세부 정보가 없어요.</string>
     <string name="sleep_hypnogram_section">수면 단계 그래프</string>
     <string name="sleep_hypnogram_summaryonly">이 소스는 수면 단계별 합계만 제공하고, 밤사이 시간대 정보는 없어요.</string>
+    <string name="t_sleep_hypnogram_timelinesource_e580">%1$s의 흐름</string>
     <string name="sleep_hypnogram_title">수면 단계</string>
     <string name="t_sleep_hypnogram_zone_540d">%1$s 현지 시간 기준</string>
     <string name="sleep_naps_section">낮잠</string>
@@ -6869,6 +6956,8 @@
     <string name="t_sleep_overlay_range_5c5f">%1$s~%2$s</string>
     <string name="sleep_rating_error_futurenight">아직 오지 않은 밤이라 평가할 수 없어요.</string>
     <string name="sleep_rating_error_savefailed">평가를 저장하지 못했어요. 잠시 후 다시 시도해 주세요.</string>
+    <string name="sleep_rating_label">수면의 질</string>
+    <string name="sleep_rating_lastnight">지난밤</string>
     <string name="sleep_rating_level1">매우 나쁨</string>
     <string name="sleep_rating_level2">나쁨</string>
     <string name="sleep_rating_level3">보통</string>
@@ -7232,7 +7321,7 @@
     <string name="t_timeline_selection_range_b249">%1$s~%2$s</string>
     <string name="t_timeline_selection_since_490d">%1$s부터</string>
     <string name="t_timeline_selection_week_7db2">%1$s 주</string>
-    <string name="t_timeline_symptoms_days_dda6">%1$s일 평균</string>
+    <plurals name="t_timeline_symptoms_days_dda6"><item quantity="other">%1$s일 평균</item></plurals>
     <string name="timeline_symptoms_daysone">1일</string>
     <string name="t_timeline_symptoms_hidden_6c83">%1$s (숨김)</string>
     <string name="timeline_symptoms_unnamed">증상</string>
@@ -7269,7 +7358,7 @@
     <string name="undo_medication_taken_elsewhere">방금 복용함으로 기록했어요</string>
     <string name="undo_mood_logged">기분을 기록했어요</string>
     <string name="undo_mood_removed">기분 기록을 삭제했어요</string>
-    <string name="undo_toast_a11y_label">%1$s. %2$s초 동안 실행 취소할 수 있어요.</string>
+    <plurals name="undo_toast_a11y_label"><item quantity="other">%1$s. %2$s초 동안 실행 취소할 수 있어요.</item></plurals>
     <string name="unit_hours_short">시간</string>
     <string name="t_unknown_b23a">알 수 없음</string>
     <string name="vaccinations_catalog_cholera">콜레라</string>
@@ -7355,9 +7444,14 @@
     <string name="visit_form_kind">종류</string>
     <string name="visit_form_savefailed">진료를 저장하지 못했어요.</string>
     <string name="visit_form_status">상태</string>
+    <string name="visit_kind_acute">급성 진료</string>
+    <string name="visit_kind_emergency">응급</string>
+    <string name="visit_kind_hospital">병원</string>
     <string name="visit_kind_other">기타 진료</string>
     <string name="visit_kind_preventive">예방 검진</string>
+    <string name="visit_kind_procedure">시술 또는 수술</string>
     <string name="visit_kind_routine">정기 진료</string>
+    <string name="visit_kind_specialist">전문의 진료</string>
     <string name="visit_kind_therapy">치료 세션</string>
     <string name="visit_next_loadfailed">다음 예약을 불러오지 못했어요.</string>
     <string name="visit_next_notable_title">그 이후 눈에 띈 점</string>
@@ -7390,8 +7484,20 @@
     <string name="visit_status_done">방문함</string>
     <string name="visit_status_noshow">불참</string>
     <string name="visit_status_planned">예정</string>
+    <string name="visits_empty">아직 기록한 진료가 없어요</string>
+    <string name="visits_empty_message">진료는 브라우저의 HealthLog에서 추가해요.</string>
+    <string name="visits_field_date">날짜와 시간</string>
+    <string name="visits_field_doctor">의사</string>
+    <string name="visits_field_outcome">결과</string>
+    <string name="visits_field_practice">병원</string>
+    <string name="visits_field_reason">사유</string>
+    <string name="visits_field_specialty">진료과</string>
     <string name="visits_more_subtitle">예정된 진료와 지난 진료</string>
+    <string name="visits_notfound">이 진료 기록이 더 이상 없어요.</string>
+    <string name="visits_past">지난 기록</string>
     <string name="visits_title">진료</string>
+    <string name="visits_unavailable">여기서는 진료 기록을 볼 수 없어요.</string>
+    <string name="visits_upcoming">예정</string>
     <string name="vorsorge_action_skip">건너뛰기</string>
     <string name="vorsorge_action_snooze">미루기</string>
     <string name="vorsorge_action_snooze_confirm">미루기 확인</string>
@@ -7402,9 +7508,9 @@
     <plurals name="vorsorge_card_cadence_everyndays"><item quantity="other">%1$s일마다</item></plurals>
     <string name="vorsorge_card_checkin">점검 시작</string>
     <string name="vorsorge_card_disabled">사용 안 함</string>
-    <string name="vorsorge_card_due_indays">%1$s일 후</string>
+    <plurals name="vorsorge_card_due_indays"><item quantity="other">%1$s일 후</item></plurals>
     <string name="vorsorge_card_due_none">예정일 없음</string>
-    <string name="vorsorge_card_due_overdue">%1$s일 지남</string>
+    <plurals name="vorsorge_card_due_overdue"><item quantity="other">%1$s일 지남</item></plurals>
     <string name="vorsorge_card_due_overdueyesterday">어제부터 지남</string>
     <string name="vorsorge_card_due_today">오늘 예정</string>
     <string name="vorsorge_card_due_tomorrow">내일 예정</string>
@@ -7447,7 +7553,7 @@
     <string name="widget_latest_measurement_empty">아직 측정값 없음</string>
     <string name="widget_latest_measurement_header">측정</string>
     <string name="t_widget_metric_empty_2329">%1$s 기록이 아직 없습니다</string>
-    <string name="t_widget_metric_trend_a11y_7513">기록이 있는 %1$s일의 추이</string>
+    <plurals name="t_widget_metric_trend_a11y_7513"><item quantity="other">기록이 있는 %1$s일의 추이</item></plurals>
     <string name="t_workout_hr_a11y_summary_0fed">심박수, 데이터 %1$s개, %2$s~%3$s bpm.</string>
     <string name="workout_hr_a11y_unavailable">심박수 데이터 없음</string>
     <string name="t_workout_hr_chart_summary_1ea4">심박수 값 %1$s개, 평균 %2$s bpm</string>
@@ -7473,6 +7579,9 @@
     <string name="workout_stat_maxheartrate">최대 심박수</string>
     <string name="t_workouts_count_partial_6dca">운동 %2$s개 중 %1$s개</string>
     <string name="t_workouts_count_partial_a11y_9716">운동 %2$s개 중 %1$s개 불러옴</string>
+    <string name="workouts_delete_message">이 운동이 영구적으로 삭제되며, 이후 동기화로도 다시 돌아오지 않습니다.</string>
+    <string name="workouts_delete_message_applehealth">이 운동이 영구적으로 삭제되며, 이후 동기화로도 다시 돌아오지 않습니다. Apple Health에는 그대로 남아 있어요.</string>
+    <string name="workouts_delete_title">이 운동을 삭제할까요?</string>
     <string name="workouts_delete_unsupported">이 서버는 아직 동기화된 운동을 삭제할 수 없어요.</string>
     <string name="t_workouts_detail_route_a11y_85ce">경로 지도, GPS 지점 %1$s개.</string>
     <string name="workouts_detail_source_title">출처</string>

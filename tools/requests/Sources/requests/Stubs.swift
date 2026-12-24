@@ -7,7 +7,7 @@ enum HKReadinessStore { static func clearPersisted(for _: String) {} }
 enum HealthKitUpdateNotice { static func disarm() {} }
 enum HLPushRelayKeys { static let host = "" }
 extension AppLanguage {
-    func pick<V>(de: V, en: V, nl _: V, ko: V, es _: V) -> V { switch FixtureWorld.language { case "de": de; case "ko": ko; default: en } }
+    func pick<V>(de: V, en: V, nl _: V, ko: V, es _: V, ru _: V, zh _: V? = nil) -> V { switch FixtureWorld.language { case "de": de; case "ko": ko; default: en } }
 }
 
 /// What the stores call on the container: alarms and reminders, of which there are none here.

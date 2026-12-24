@@ -1,0 +1,14 @@
+# germanLight
+0 830 402 44	id=hl.periodBar role=other label=Zeitraum auswählen
+0 830 67 44	role=button label=Tag actionable=True
+67 830 67 44	role=button label=Woche actionable=True selected=True
+134 830 67 44	role=button label=Monat actionable=True
+201 830 67 44	role=button label=6 Monate actionable=True
+268 830 67 44	role=button label=Jahr actionable=True
+335 830 67 44	role=button label=Alle Daten actionable=True
+29 843 10 18	text=T lines=1
+93 843 15 18	text=W lines=1
+161 843 14 18	text=M lines=1
+223 843 23 18	text=6M lines=1
+297 843 9 18	text=J lines=1
+355 843 27 18	text=Alle lines=1

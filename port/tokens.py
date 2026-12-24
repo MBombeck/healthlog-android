@@ -120,19 +120,21 @@ def channel(value):
 
 
 def color_sets(ios):
-    """{name: (light, dark)} as ARGB."""
+    """{name: {(dark, high contrast): ARGB}}."""
     sets = {}
     for path in sorted((ios / "HealthLog/Resources/Assets.xcassets").rglob("*.colorset/Contents.json")):
         values = {}
         for entry in json.loads(path.read_text())["colors"]:
-            looks = [a["value"] for a in entry.get("appearances", [])]
+            looks = {(a["appearance"], a["value"]) for a in entry.get("appearances", [])}
             c = entry["color"]
-            if c["color-space"] != "srgb" or len(looks) > 1 or (looks and looks != ["dark"]):
+            if c["color-space"] != "srgb" or looks - {("luminosity", "dark"), ("contrast", "high")}:
                 sys.exit(f"{path}: an appearance or colour space this script does not know")
             p = c["components"]
             # Android keeps alpha as a byte in a colour literal, iOS as a fraction: the fraction is kept.
-            values["dark" if looks else "light"] = ([channel(p[k]) for k in ("red", "green", "blue")], float(p["alpha"]))
-        sets[path.parent.name.removesuffix(".colorset")] = (values["light"], values.get("dark", values["light"]))
+            values[("luminosity", "dark") in looks, ("contrast", "high") in looks] = ([channel(p[k]) for k in ("red", "green", "blue")], float(p["alpha"]))
+        # What a set leaves out is as without the higher contrast, and that as in light.
+        values.setdefault((True, False), values[False, False])
+        sets[path.parent.name.removesuffix(".colorset")] = values
     return sets
 
 
@@ -141,7 +143,8 @@ def asset_file(ios):
         rgb, alpha = value
         return "Color(hex = 0x{:02X}{:02X}{:02X}{})".format(*rgb, "" if alpha == 1 else f", alpha = {alpha:g}")
 
-    lines = [f"    val {name} = HLColorAsset(light = {literal(light)}, dark = {literal(dark)})" for name, (light, dark) in color_sets(ios).items()]
+    names = {(False, False): "light", (True, False): "dark", (False, True): "lightContrast", (True, True): "darkContrast"}
+    lines = [f"    val {name} = HLColorAsset({', '.join(f'{names[look]} = {literal(values[look])}' for look in names if look in values)})" for name, values in color_sets(ios).items()]
     return HEAD.format("Assets.xcassets") + "internal object HLColorAssets {\n" + "\n".join(lines) + "\n}\n"
 
 

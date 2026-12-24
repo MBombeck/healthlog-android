@@ -19,6 +19,7 @@ import dev.healthlog.android.services.FakeHealthSync
 import dev.healthlog.android.services.HealthSync
 import dev.healthlog.android.services.HealthSyncProgress
 import dev.healthlog.android.services.InMemoryKeychain
+import dev.healthlog.android.services.NetworkPath
 import dev.healthlog.android.services.ServerVersionInfo
 import dev.healthlog.android.testing.guards.assertClearsEverything
 import dev.healthlog.android.util.HLError
@@ -176,7 +177,7 @@ class SetupLogoutClearTest {
         environment = environment(server),
         keychain = dev.healthlog.android.keychain(server),
         defaults = InMemoryUserDefaults(),
-        networkPathMonitor = { it(true) },
+        networkPathMonitor = { it(NetworkPath(true)) },
         openOutboxStore = { OutboxStore.makeInMemory(context, PlainOutboxPayloads()) },
         openCache = { SWRCache.makeInMemory(context) },
         webAuthenticationDriver = null,

@@ -21,7 +21,7 @@ private val mainActor = CoroutineScope(SupervisorJob() + Dispatchers.Main)
  * For `.task { }` and `.task(id:)` use `LaunchedEffect`, which does end with the page.
  */
 @Suppress("FunctionName")
-fun Task(operation: suspend CoroutineScope.() -> Unit): Job = mainActor.launch(block = operation)
+fun Task(operation: suspend CoroutineScope.() -> Unit): Job = mainActor.launch(DataChangeEpoch.taskLocals(), block = operation)
 
 /**
  * Swift's `try?`. Lets a cancellation through: swallowing it would keep a

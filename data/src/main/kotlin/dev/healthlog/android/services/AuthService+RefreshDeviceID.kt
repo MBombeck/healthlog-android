@@ -1,8 +1,10 @@
 package dev.healthlog.android.services
 
 import dev.healthlog.android.util.tryOrNull
+import dev.healthlog.android.util.value
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.milliseconds
+import kotlinx.coroutines.async
 import kotlinx.coroutines.delay
 
 internal const val refreshDeviceIDAttempts = 3
@@ -48,4 +50,29 @@ internal suspend fun AuthService.adoptWinnerOfRefreshRace(
     if (rotated()) return RefreshOutcome.refreshed
     HLLog.auth.notice("Refresh superseded; the winner's pair is not stored yet, session kept.")
     return RefreshOutcome.transient
+}
+
+/** A fixed name, never data. */
+internal const val refreshLeaseName = "auth.refresh"
+
+/**
+ * The refresh in a task of its own, so whoever gives up waiting does not throw
+ * the answer away: with it would go the only token that still works. Without a
+ * lease nothing is sent. The session stays, and the next 401 tries again.
+ */
+internal suspend fun AuthService.leasedRefresh(
+    req: APIRequest<NativeLoginResponse>,
+    sentRefreshToken: String,
+    generation: Long,
+): RefreshOutcome {
+    val leased = tryOrNull {
+        refreshLease.withLease(named = refreshLeaseName) {
+            tasks.async { sendRefresh(req, sentRefreshToken, generation) }.value()
+        }
+    }
+    if (leased == null) {
+        HLLog.auth.notice("Refresh deferred: no background execution time was granted.")
+        return RefreshOutcome.transient
+    }
+    return leased
 }

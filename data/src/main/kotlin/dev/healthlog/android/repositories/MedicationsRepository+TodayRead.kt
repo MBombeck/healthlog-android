@@ -95,10 +95,12 @@ suspend fun MedicationsRepository.todayListAsOf(matching: List<MedicationIntake>
     todayRead.asOf.takeIf { todayRead.intakes == matching }
 }
 
-/** The next account asks without a condition, and its pages have shown nothing yet. */
+/** The next account asks without a condition, its pages have shown nothing yet, and it never sees the order of the last one. */
 suspend fun MedicationsRepository.forgetTodayRead() = withContext(isolation) {
     todayRead = TodayReadMemory()
     seenIntakes.clear()
+    listLayoutHeld = null
+    reminderThresholdsAskedAt = null
 }
 
 internal fun MedicationsRepository.Companion.asOf(of: HTTPURLResponse): Instant? =

@@ -3,37 +3,44 @@ package dev.healthlog.android.models
 import dev.healthlog.android.util.trimmingWhitespacesAndNewlines
 
 /**
- * The list of numbers the coach cites closes a reply between two markers. It
- * is for the server, which draws it as a strip; no prose shows it.
+ * The coach closes a reply with the numbers it cited, for the server alone:
+ *
+ *     ---KEYVALUES---
+ *     Steps: 4200 [steps/day] (last 7 days)
+ *     ---END---
+ *
+ * Texts written before the server took the block out of every answer are still
+ * stored, so it goes wherever a text of the server is read. Without the closing
+ * marker it runs to the end; a stray marker goes too. A text that was nothing
+ * else reads as empty, which every caller already takes for "no text".
  */
 object AIEvidenceBlock {
-    const val openMarker = "---KEYVALUES---"
-    const val closeMarker = "---END---"
+    internal const val openMarker = "---KEYVALUES---"
+    internal const val closeMarker = "---END---"
 
-    /** [text] without any such block. A text without a marker comes back as it is. */
+    /** Without a marker the text comes back as it is. */
     fun stripped(text: String): String {
         if (openMarker !in text && closeMarker !in text) return text
         var rest = text
         val kept = StringBuilder()
         while (openMarker in rest) {
             kept.append(rest.substringBefore(openMarker))
-            val afterOpen = rest.substringAfter(openMarker)
-            // The answer ended inside the block.
-            rest = if (closeMarker in afterOpen) afterOpen.substringAfter(closeMarker) else ""
+            rest = rest.substringAfter(openMarker).substringAfter(closeMarker, missingDelimiterValue = "")
         }
         kept.append(rest)
         // A closing marker without its opening one.
         return tidy(kept.toString().replace(closeMarker, ""))
     }
 
-    fun strippedOrNull(text: String?): String? = text?.let(::stripped)
+    @JvmName("strippedOrNull")
+    fun stripped(text: String?): String? = text?.let { stripped(it) }
 
-    /** One blank line where the block left several, none at the ends. */
+    /** Folds the empty lines a block leaves behind. */
     private fun tidy(text: String): String {
         val lines = mutableListOf<String>()
         var previousBlank = false
         for (line in text.split('\n')) {
-            val blank = line.all { it.isWhitespace() }
+            val blank = line.isBlank()
             if (blank && previousBlank) continue
             lines += line
             previousBlank = blank

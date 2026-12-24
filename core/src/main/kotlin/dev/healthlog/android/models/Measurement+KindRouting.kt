@@ -9,7 +9,7 @@ val MetricKind.isCumulative: Boolean
     get() = when (this) {
         MetricKind.steps, MetricKind.activeEnergy, MetricKind.flightsClimbed, MetricKind.distanceWalkingRunning, MetricKind.timeInDaylight,
         MetricKind.exerciseMinutes, MetricKind.standMinutes, MetricKind.standHours, MetricKind.mindfulMinutes,
-        MetricKind.basalEnergy, MetricKind.cyclingDistance, MetricKind.rowingDistance,
+        MetricKind.basalEnergy, MetricKind.cyclingDistance, MetricKind.rowingDistance, MetricKind.wheelchairPushes, MetricKind.wheelchairDistance,
         -> true
         else -> false
     }
@@ -99,6 +99,7 @@ private val availabilityKeyTable: Map<MetricKind, String> = mapOf(
     MetricKind.sleepEfficiency to "SLEEP_EFFICIENCY",
     MetricKind.sleepConsistency to "SLEEP_CONSISTENCY",
     MetricKind.sleepNeed to "SLEEP_NEED",
+    MetricKind.sleepDebt to "SLEEP_DEBT",
     MetricKind.energyExpenditureKJ to "ENERGY_EXPENDITURE_KJ",
     MetricKind.resilience to "RESILIENCE",
     MetricKind.irregularRhythmNotification to "IRREGULAR_RHYTHM_NOTIFICATION",
@@ -134,6 +135,8 @@ private val availabilityKeyTable: Map<MetricKind, String> = mapOf(
     MetricKind.runningGroundContactTime to "RUNNING_GROUND_CONTACT_TIME",
     MetricKind.cyclingDistance to "CYCLING_DISTANCE",
     MetricKind.rowingDistance to "ROWING_DISTANCE",
+    MetricKind.wheelchairPushes to "WHEELCHAIR_PUSHES",
+    MetricKind.wheelchairDistance to "WHEELCHAIR_DISTANCE",
     MetricKind.rowingSpeed to "ROWING_SPEED",
     MetricKind.physicalEffort to "PHYSICAL_EFFORT",
     MetricKind.workoutEffortScore to "WORKOUT_EFFORT_SCORE",
@@ -142,4 +145,12 @@ private val availabilityKeyTable: Map<MetricKind, String> = mapOf(
     MetricKind.lowCardioFitnessEvent to "LOW_CARDIO_FITNESS_EVENT",
     MetricKind.bleedingAfterMenopause to "BLEEDING_AFTER_MENOPAUSE",
     MetricKind.menopausalState to "MENOPAUSAL_STATE",
+    // Server 1.51.
+    MetricKind.extracellularWater to "EXTRACELLULAR_WATER",
+    MetricKind.intracellularWater to "INTRACELLULAR_WATER",
+    MetricKind.nerveResponseScore to "NERVE_RESPONSE_SCORE",
+    MetricKind.moderateActivityMinutes to "MODERATE_ACTIVITY_MINUTES",
+    MetricKind.vigorousActivityMinutes to "VIGOROUS_ACTIVITY_MINUTES",
+    // Written by the rating of a night, not measured.
+    MetricKind.sleepQualitySelf to "SLEEP_QUALITY_SELF",
 )

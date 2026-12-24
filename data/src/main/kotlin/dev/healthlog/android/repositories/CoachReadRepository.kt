@@ -14,8 +14,10 @@ class CoachReadRepository(private val api: APIClientProtocol) {
     companion object {
         /** The server's name for the metrics whose page has the line. Kinds whose stored unit is not the shown one are left out. */
         fun metric(`for`: MetricKind): String? = when (`for`) {
-            MetricKind.weight, MetricKind.bloodPressure, MetricKind.pulse, MetricKind.restingHeartRate, MetricKind.hrv, MetricKind.glucose ->
-                `for`.availabilitySummaryKey
+            MetricKind.weight, MetricKind.bloodPressure, MetricKind.pulse, MetricKind.restingHeartRate, MetricKind.glucose,
+            // Both ways of measuring it: the page shows the one of the account, and its usual range is of that one.
+            MetricKind.hrv, MetricKind.hrvRMSSD,
+            -> `for`.availabilitySummaryKey
             else -> null
         }
     }

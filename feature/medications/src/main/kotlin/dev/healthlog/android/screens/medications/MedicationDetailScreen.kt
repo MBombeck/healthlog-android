@@ -173,6 +173,7 @@ private fun Sections(state: MedicationDetailScreenState, isHistoryExpanded: Bool
         profileTimeZone = state.medicationsStore.profileTimeZone,
         latestHistoryTake = MedicationHeroSection.latestTake(store.doseHistory?.rows, store.intakes),
         currentDose = display?.currentDose,
+        // omitted: onSetUpSchedule, setUpSchedule: the way to the plan comes with the editor
     )
     MedicationDetailDoseActions(store.medication, state.medicationsStore, display, onTap = state::dismissRefusal)
     MedicationReminderSettingsSection(store.medication, display?.currentDose, state.medicationsStore.profileTimeZone)
@@ -228,6 +229,7 @@ private fun Sections(state: MedicationDetailScreenState, isHistoryExpanded: Bool
     }
     store.details?.inventory?.let { InventorySection(it) }
     doseChangeNote(store.details)?.let { NotesSection(it) }
+    // omitted: changeDose: "Change dose" comes with the editor it opens
     MedicationCoursesSection(store.medication, state.container)
     // omitted: MedicationCompositionSection: what a supplement contains is edited and shown in its own package
     RelatedRecordsLoadedSection(state.related) { link ->
@@ -281,3 +283,4 @@ private fun doseChangeNote(details: Glp1DetailsDTO?): String? = details?.doseCha
 // omitted: composition: what a supplement contains, with its own package
 // omitted: sheet: the two sheets of the page are those editors
 // omitted: ErrorBanner: HlErrorBannerOverlay draws it and keeps its room free
+// inlined: hlRefresh: HlPullToRefresh around the page

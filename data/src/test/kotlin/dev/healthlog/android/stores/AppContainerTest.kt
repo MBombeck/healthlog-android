@@ -22,6 +22,7 @@ import dev.healthlog.android.services.KeychainKey
 import dev.healthlog.android.services.KeychainRead
 import dev.healthlog.android.services.KeychainStoring
 import dev.healthlog.android.services.MfaMethod
+import dev.healthlog.android.services.NetworkPath
 import dev.healthlog.android.services.OidcAuthOutcome
 import dev.healthlog.android.services.OidcAuthenticating
 import dev.healthlog.android.services.OidcPKCE
@@ -144,7 +145,7 @@ class AppContainerTest {
         environment = environment(server),
         keychain = keychain,
         defaults = defaults,
-        networkPathMonitor = { onUpdate -> onUpdate(true) },
+        networkPathMonitor = { onUpdate -> onUpdate(NetworkPath(true)) },
         openOutboxStore = { rows },
         openCache = { shelf },
         webAuthenticationDriver = browser,
@@ -459,7 +460,7 @@ class AppContainerTest {
         environment = AppEnvironment(baseURL = null, bundleID = "dev.healthlog.app", appVersion = "1.7.0", buildNumber = "1"),
         keychain = keychain,
         defaults = defaults,
-        networkPathMonitor = { onUpdate -> onUpdate(true) },
+        networkPathMonitor = { onUpdate -> onUpdate(NetworkPath(true)) },
         openOutboxStore = { rows },
         openCache = { shelf },
         webAuthenticationDriver = null,

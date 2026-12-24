@@ -78,5 +78,20 @@ func chartRows() -> [(String, [Row])] {
             }
         }
     }
-    return [("domains", domains), ("steps", steps), ("values", values), ("periods", periods), ("dayStats", days)]
+
+    // Midnight does not exist on the day the clocks of Havana go on.
+    var weeks: [Row] = []
+    let stored = UserDefaults(suiteName: "dev.healthlog.vectors")!
+    for zoneName in ["Europe/Berlin", "America/Havana", "Pacific/Auckland"] {
+        for last in [day, instant("2026-03-12T09:00:00Z")] {
+            for iso in [1, 6, 7] {
+                HLWeekStart.record(weekStart: nil, weekStartDay: iso, defaults: stored)
+                let points = (0 ..< 24).map { SeriesPoint(id: "\($0)", at: last.addingTimeInterval(Double($0) * -19.5 * 3600), value: 60 + Double(dice.roll(400)) / 10, secondary: nil) }
+                let means = SeriesDownsampler.aggregate(points, by: .week, calendar: HLWeekStart.bucketCalendar(calendar(zoneName), defaults: stored))
+                weeks.append(["zone": zoneName, "iso": iso, "points": encoded(points), "starts": means.map(\.at), "means": means.map(\.value)])
+            }
+        }
+    }
+    HLWeekStart.forget(defaults: stored)
+    return [("domains", domains), ("steps", steps), ("values", values), ("periods", periods), ("dayStats", days), ("weeks", weeks)]
 }

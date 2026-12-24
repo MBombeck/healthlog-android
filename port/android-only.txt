@@ -24,9 +24,7 @@ platform/src/main/**/services/AccessibilityReadingTime.kt: what the system recom
 platform/src/main/**/util/SharedPreferencesUserDefaults.kt: UserDefaults on the phone
 data/src/main/**/stores/AlreadyTakenNoticeStore.kt: says in the app what iOS says with a notification, one after the other and only while somebody can see it, where the phone shows no notification
 data/src/main/**/repositories/MedicationsRepository+SeenIntakes.kt: a late correction or delete goes out only while the row is what the page showed; iOS sends it either way
-data/src/main/**/stores/MedicationsStore+RealIntakeMark.kt: from iOS 1.7.3, by the slot instead of the row; its line in map.tsv comes when port/ios-ref moves there
 data/src/main/**/services/CreateAttempt.kt: from iOS 1.8; its line in map.tsv comes when port/ios-ref moves there
-core/src/main/**/services/MedicationTakeInstant.kt: from iOS 1.7.3; its line in map.tsv comes when port/ios-ref moves there
 data/src/main/**/repositories/OutboxQueue+Turns.kt: two changes of one record keep their order; in iOS 1.7 a waiting older one writes over a newer one
 designsystem/src/main/**/Alert.kt: .alert
 designsystem/src/main/**/AppleRegions.kt: how iOS writes clocks and numbers per region
@@ -81,76 +79,35 @@ platform/src/main/**/services/ReminderAccessReader.kt: the rights and the pages 
 platform/src/main/**/services/ReminderBackground.kt: WorkManager
 app/src/main/**/app/ReminderPermissionFlow.kt: asks for two rights where iOS asks for one, and when
 designsystem/src/main/**/designsystem/SteadyDialog.kt: the window of a sheet, an alert and a menu, which outlives a change of the text size
-core/src/main/**/models/Visit.kt: new with iOS 1.7.3, gets its row when port/ios-ref moves
-core/src/main/**/models/documents/DocumentImagingLink.kt: new with iOS 1.7.3, gets its row when port/ios-ref moves
-core/src/main/**/models/labs/BiomarkerUnitFactor.kt: new with iOS 1.7.3, gets its row when port/ios-ref moves
-data/src/main/**/cache/MeasurementRecentLimits.kt: new with iOS 1.7.3, gets its row when port/ios-ref moves
-data/src/main/**/repositories/VisitsRepository.kt: new with iOS 1.7.3, gets its row when port/ios-ref moves
 data/src/main/**/services/DocumentUploads.kt: keeps a file while it is uploaded; Android may end the app in between
 platform/src/main/**/services/DocumentUploadWorker.kt: takes such an upload up again
-data/src/main/**/services/AIConsentStore+OnDeviceRetirement.kt: new in iOS 1.7.3; its row comes with that release
-core/src/main/**/models/AIEvidenceBlock.kt: new in iOS 1.7.3; its row comes with that release
 data/src/main/**/repositories/AbsentAnswer.kt: a refusal that means "there is none"
-core/src/main/**/services/ai/CrisisGate.kt: new in iOS 1.7.3; its row comes with that release
-core/src/main/**/services/ai/CrisisGate+DutchSpanishKorean.kt: new in iOS 1.7.3; its row comes with that release
-core/src/main/**/services/ai/CrisisGate+EnglishGerman.kt: new in iOS 1.7.3; its row comes with that release
-core/src/main/**/services/ai/CrisisGate+FrenchItalian.kt: new in iOS 1.7.3; its row comes with that release
-core/src/main/**/services/ai/CrisisGate+PortuguesePolish.kt: new in iOS 1.7.3; its row comes with that release
-core/src/main/**/services/ai/CrisisGate+RussianChinese.kt: new in iOS 1.7.3; its row comes with that release
-core/src/main/**/services/ai/CrisisGate+VitalSigns.kt: new in iOS 1.7.3; its row comes with that release
-core/src/main/**/services/ai/CrisisGateNotice.kt: new in iOS 1.7.3; its row comes with that release
-core/src/main/**/util/HLWeekStart.kt: new in iOS 1.7.3; its row comes with that release
-core/src/main/**/models/HRVMeasureRule.kt: new in iOS 1.7.3; its row comes with that release
-core/src/main/**/models/HealthScoreActivityParts.kt: new in iOS 1.7.3; its row comes with that release
-core/src/main/**/models/HeroRingChoice.kt: new in iOS 1.7.3; its row comes with that release
 core/src/main/**/screens/insights/IntradayDays.kt: from day to day under a curve; iOS has it in IntradayPulseMath.swift, with the page
-core/src/main/**/models/IntradayVitalDTO.kt: new in iOS 1.7.3; its row comes with that release
-data/src/main/**/repositories/IntradayVitalRepository.kt: new in iOS 1.7.3; its row comes with that release
-data/src/main/**/stores/IntradayVitalStore.kt: new in iOS 1.7.3; its row comes with that release
 core/src/main/**/util/KeyedDecodingContainer+RawValue.kt: words of an enum and lists that lose one broken element, read by hand
-core/src/main/**/models/mentalhealth/MentalHealthTrendDTO.kt: new in iOS 1.7.3; its row comes with that release
-core/src/main/**/services/ai/OnDeviceHealthText.kt: new in iOS 1.7.3; its row comes with that release
 data/src/main/**/repositories/OutboxReplayService+Overview.kt: and how they are sent again; iOS has them in OutboxReplayService.swift
-core/src/main/**/models/PulseMeasureRule.kt: new in iOS 1.7.3; its row comes with that release
-core/src/main/**/models/SleepNightRating.kt: new in iOS 1.7.3; its row comes with that release
-core/src/main/**/models/SleepNightTimeline.kt: new in iOS 1.7.3; its row comes with that release
 core/src/main/**/util/StringValueSerializer.kt: a Swift enum with a case for the unknown, on the wire
-data/src/main/**/repositories/MeasurementsRepository+TileFallback.kt: new in iOS 1.7.3; its row comes with that release
 data/src/main/**/services/HealthRecordExporter.kt: the package and the FHIR file for a doctor; iOS has them in ExportStore.swift and ExportService.swift, beside the backups of the settings
 data/src/main/**/services/ReportFiles.kt: writes a file where another app can be given it; iOS does it in ExportPersistence.swift, which comes with the settings
 designsystem/src/main/**/DeviceRegion.kt: the country the phone is in; a language with a region is no answer to that here
 core/src/main/**/models/LenientDecoding.kt: `try?` before a field, and a list that skips what it cannot read
-core/src/main/**/models/Vaccination.kt: new in iOS 1.7.3, gets its row when the reference moves
-core/src/main/**/models/DayWeather.kt: new in iOS 1.7.3, gets its row when the reference moves
-data/src/main/**/repositories/VaccinationsRepository.kt: new in iOS 1.7.3, gets its row when the reference moves
-data/src/main/**/stores/VaccinationsStore.kt: new in iOS 1.7.3, gets its row when the reference moves
-feature/healthrecord/src/main/**/screens/vaccinations/*.kt: new in iOS 1.7.3, gets its rows when the reference moves
 feature/healthrecord/src/main/**/screens/HealthRecordRoutes.kt: the pages of the record on a stack, and its ways into other modules
 feature/healthrecord/src/main/**/screens/shared/FormHelpers.kt: two lines the forms of the record share
-core/src/main/**/screens/mentalhealth/MentalHealthHistoryPage.kt: in iOS since 1.7.3, gets its row when the reference moves
 data/src/main/**/repositories/QuestionnaireWordingRepository.kt: iOS has the questionnaires in its bundle, this app asks the server for them
-data/src/main/**/stores/MentalHealthStore+Result.kt: in iOS since 1.7.3, gets its row when the reference moves
 data/src/main/**/stores/WellbeingRoute.kt: the routes of the pages iOS pushes by a flag
 designsystem/src/main/**/MoodImage.kt: the pictures of the mood from the asset catalogue
 feature/wellbeing/src/main/**/screens/WellbeingDestinations.kt: navigationDestination of the pages of this module
 feature/wellbeing/src/main/**/screens/cycle/CycleDayPrefill.kt: DayLogPrefill from Screens/Illness; its row belongs to the module of the illness journal, which this one cannot see
-feature/wellbeing/src/main/**/screens/mentalhealth/MentalHealthHistoryPage.kt: in iOS since 1.7.3, gets its row when the reference moves
-feature/wellbeing/src/main/**/screens/mentalhealth/MentalHealthTrendWording.kt: in iOS since 1.7.3, gets its row when the reference moves
-feature/wellbeing/src/main/**/screens/mentalhealth/MentalWellbeingIntro.kt: in iOS since 1.7.3, gets its row when the reference moves
 feature/wellbeing/src/main/**/screens/shared/OnForeground.kt: onChange(of: scenePhase)
 feature/wellbeing/src/main/**/screens/shared/WeekdaySymbols.kt: the weekday symbols of Foundation's Calendar
 core/src/main/**/models/AIProvider.kt: declared in Insight.swift, whose row comes with the coach
-core/src/main/**/models/AccountTimeZonePrompt.kt: new in iOS 1.7.3; its row comes when ios-ref moves
 core/src/main/**/models/ProfilePatch.kt: declared in DashboardRepository.swift, whose row comes with the start page
 core/src/main/**/models/AvatarInitials.kt: the initials of AvatarBadge.swift, whose badge comes with the start page
 data/src/main/**/repositories/AIProviderRepository.kt: declared in DashboardRepository.swift, whose row comes with the start page
-data/src/main/**/stores/SettingsStore+AccountTimeZone.kt: new in iOS 1.7.3; its row comes when ios-ref moves
 data/src/main/**/stores/StoreErrors.kt: the catch blocks every store of iOS ends with
 designsystem/src/main/**/HLFormList.kt: List with one section, made as it scrolls
 designsystem/src/main/**/HLReorderableRows.kt: .onMove
 designsystem/src/main/**/HLSearchField.kt: .searchable
 designsystem/src/main/**/ShareLink.kt: ShareLink
-feature/settings/src/main/**/personalsettings/AccountTimeZoneSection.kt: new in iOS 1.7.3; its row comes when ios-ref moves
 feature/settings/src/main/**/settings/SettingsPush.kt: NavigationLink with a page of its own, on a tab and in a sheet
 core-sync/src/main/**/*.kt: Health Connect to the server, taken over from the separate sync app, see core-sync/README.md
 app/src/main/**/HealthSyncNotice.kt: what keeps the health data from coming; on iOS the system decides when an app may run

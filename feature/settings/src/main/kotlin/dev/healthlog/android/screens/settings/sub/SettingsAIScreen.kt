@@ -109,3 +109,4 @@ private fun carryThroughOnlineIntent(container: AppContainer) {
 // omitted: handleRecover, openAppleIntelligenceSettings, openAssistantSettings, onDeviceAvailability, localLLMService, scenePhase, showsOnDeviceRetiredNotice, ai_ondeviceretired_note, settings.ai.onDeviceRetired, hlText: no assistant answers on the phone itself
 // omitted: byoKeyEntryModel, ensureBYOKeyEntryModel, BYOKeyEntryCard, BYOKeyEntryModel, makeBYOKeyEntryModel, aiBYOKeyIntentPending: a key of one's own is used by the coach alone and comes with it
 // omitted: SettingsCoachScreen: the settings of the coach open in the browser until the coach is here
+// omitted: role prose 0 of 1: the notice that the assistant on the phone is gone

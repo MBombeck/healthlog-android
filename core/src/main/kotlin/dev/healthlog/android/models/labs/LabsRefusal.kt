@@ -13,10 +13,10 @@ object LabsRefusal {
     const val mergeUnitMismatch = "labs.biomarker.merge.unitMismatch"
     const val mergeInvalid = "labs.biomarker.merge.invalid"
 
-    /** The unit of a marker with numbers cannot change. */
+    /** The readings of a marker lock its unit. One without a unit is never locked. */
     const val unitLocked = "biomarkers.unit.locked"
 
-    /** A reading for a marker that has numbers but no unit: the person sets the unit first and saves again. */
+    /** A reading for a marker without a unit that already holds numbers: first the unit of the marker, then the reading. */
     const val unitUnset = "labs.unit.unset"
 
     /** Further units need a unit of the marker to point into. */

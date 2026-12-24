@@ -85,8 +85,8 @@ internal suspend fun OutboxReplayService.onNonRetriable(op: OutboxQueue.Operatio
         onAlreadyTaken(op, error)
         return false
     }
-    // The person deleted this entry in HealthLog. Nobody's failure.
-    if ((error as? HLError)?.isDeletedInHealthLog == true) {
+    // The person deleted this entry in HealthLog, or keeps its metric out of the sync. Nobody's failure.
+    if ((error as? HLError)?.isFinalSyncRefusal == true) {
         HLLog.outbox.info("Op ${op.kind.rawValue} deleted in HealthLog, row dropped")
         tryOrNull { outbox.remove(op.id) }
         return false

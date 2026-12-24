@@ -78,6 +78,8 @@ data class MedicationWireDTO(
     val trackInjectionSites: Boolean? = null,
     /** Empty or absent allows all eight. */
     val allowedInjectionSites: List<String>? = null,
+    /** What the server offers after all exclusions. Unlike the list above, empty means nothing; null is an older server. */
+    val offeredInjectionSites: List<String>? = null,
     /** `APPLE_HEALTH` for a medication mirrored from an iPhone. */
     val externalSource: String? = null,
     val externalId: String? = null,
@@ -121,6 +123,8 @@ data class Medication(
     val criticalAlarmEnabled: Boolean? = null,
     val trackInjectionSites: Boolean = false,
     val allowedInjectionSites: List<InjectionSite> = emptyList(),
+    /** The server's own answer. When it is there, nothing else decides. Read through the function of the same name. */
+    val offeredInjectionSites: List<InjectionSite>? = null,
     val externalSource: String? = null,
     val externalId: String? = null,
     val pausedAt: WireDate? = null,
@@ -157,9 +161,14 @@ data class Medication(
     /** Whether a dose taken asks for the place of the injection. */
     val injectionSiteCaptureEnabled: Boolean
         get() {
+            offeredInjectionSites?.let { return it.isNotEmpty() }
             if (!isInjection) return false
             return treatmentClass?.uppercase() == "GLP1" || trackInjectionSites
         }
+
+    /** What the picker offers: the server's answer, or worked out here for an older one. */
+    fun offeredInjectionSites(globalExcluded: List<InjectionSite>): List<InjectionSite> =
+        offeredInjectionSites ?: InjectionSiteEffectiveSet.effective(allowed = allowedInjectionSites, globalExcluded = globalExcluded)
 
     val effectiveUnitsPerDose: Double
         get() = unitsPerDose?.takeIf { it > 0 } ?: 1.0

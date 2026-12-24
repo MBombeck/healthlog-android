@@ -7,8 +7,8 @@ private let languages = ["de_DE", "de_AT", "de_CH", "en_US", "en_GB", "es_ES", "
 /// Each language of the interface with every region it pairs with: English on a phone in Germany is `en_DE`.
 private let regions = Locale.availableIdentifiers.filter { name in
     let parts = name.split(separator: "_")
-    return parts.count == 2 && ["de", "en", "nl", "ko", "es"].contains(parts[0]) && parts[1].count == 2
-}.sorted() + ["de", "en", "nl", "ko", "es"]
+    return parts.count == 2 && ["de", "en", "nl", "ko", "es", "ru"].contains(parts[0]) && parts[1].count == 2
+}.sorted() + ["de", "en", "nl", "ko", "es", "ru", "zh_CN"]
 
 private let accounts: [(String, UnitPreferences)] = [
     ("metric", .standard),

@@ -8,6 +8,7 @@ import dev.healthlog.android.repositories.OutboxStore
 import dev.healthlog.android.repositories.PlainOutboxPayloads
 import dev.healthlog.android.services.InMemoryKeychain
 import dev.healthlog.android.services.KeychainKey
+import dev.healthlog.android.services.NetworkPath
 import dev.healthlog.android.stores.AppContainer
 import dev.healthlog.android.stores.ExportStore
 import dev.healthlog.android.stores.doseStateAsOfLabel
@@ -115,7 +116,7 @@ class ForegroundCoordinatorTest {
             ),
         )
         return AppContainer(
-            environment = AppEnvironment.resolve(keychain), keychain = keychain, defaults = InMemoryUserDefaults(), networkPathMonitor = { it(true) },
+            environment = AppEnvironment.resolve(keychain), keychain = keychain, defaults = InMemoryUserDefaults(), networkPathMonitor = { it(NetworkPath(true)) },
             openOutboxStore = { OutboxStore.makeInMemory(context, PlainOutboxPayloads()) }, openCache = { SWRCache.makeInMemory(context) },
             webAuthenticationDriver = null,
         ).apply { activateStoredSession() }
@@ -188,7 +189,7 @@ class ForegroundCoordinatorTest {
             val fresh = File(directory, "healthlog-mood-2026-12-23.csv").apply { writeText("a") }
             try {
                 val container = AppContainer(
-                    environment = AppEnvironment.resolve(InMemoryKeychain()), keychain = InMemoryKeychain(), defaults = InMemoryUserDefaults(), networkPathMonitor = { it(true) },
+                    environment = AppEnvironment.resolve(InMemoryKeychain()), keychain = InMemoryKeychain(), defaults = InMemoryUserDefaults(), networkPathMonitor = { it(NetworkPath(true)) },
                     openOutboxStore = { OutboxStore.makeInMemory(context, PlainOutboxPayloads()) }, openCache = { SWRCache.makeInMemory(context) },
                     webAuthenticationDriver = null,
                 )

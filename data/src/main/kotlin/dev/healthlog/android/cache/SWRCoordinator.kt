@@ -80,12 +80,18 @@ class SWRCoordinator(
     /** Fetched, handed on, but not written yet. */
     internal val landed = mutableMapOf<String, LandedValue>()
 
+    /** When a fetch of a key last brought something. Only the moment, never the value. */
+    internal val fetchedAt = mutableMapOf<String, Instant>()
+
+    /** The row a caller saw before it asked, and since when it stands there; null when there was none. */
+    private class Seen(val updatedAt: Instant?)
+
     /** The keys this very call is already fetching. To wait for one of them would be to wait for oneself. */
     private class KeysOnStack(val keys: Set<String>) : AbstractCoroutineContextElement(Key) {
         companion object Key : CoroutineContext.Key<KeysOnStack>
     }
 
-    private suspend fun cache(): SWRCache = cacheState.value()
+    internal suspend fun cache(): SWRCache = cacheState.value()
 
     internal suspend fun write(key: CacheKey, payload: ByteArray) = cache().write(key, payload)
 
@@ -120,7 +126,7 @@ class SWRCoordinator(
             return@flow
         }
         val state = try {
-            SWRState.Fresh(withContext(isolation) { revalidateSingleFlight(key, serializer, intent, fetch) })
+            SWRState.Fresh(withContext(isolation) { revalidateSingleFlight(key, serializer, intent, seen(cached, forceRevalidate), fetch) })
         } catch (cancellation: CancellationException) {
             throw cancellation
         } catch (error: Exception) {
@@ -143,12 +149,22 @@ class SWRCoordinator(
         return Cached(value, raw.updatedAt)
     }
 
+    private fun seen(cached: Cached<*>?, forceRevalidate: Boolean): Seen? = if (forceRevalidate) null else Seen(cached?.updatedAt)
+
+    /** [servesRowFresherThan] is null for a caller that insists. Any other is content with what someone else fetched since. */
     private suspend fun <T : Any> revalidateSingleFlight(
         key: CacheKey,
         serializer: KSerializer<T>,
         intent: RefreshIntent = RefreshIntent.system,
+        servesRowFresherThan: Seen? = null,
         fetch: suspend () -> T,
     ): T {
+        if (servesRowFresherThan != null) {
+            fresherRow(key, serializer, than = servesRowFresherThan.updatedAt)?.let { row ->
+                logRefresh(mode = "served", key)
+                return row
+            }
+        }
         val hash = key.persistentHash
         // Before the fetch, so a sign-out during it is noticed.
         val epoch = sessionEpoch
@@ -198,6 +214,7 @@ class SWRCoordinator(
     /** Stores a value the app itself changed. */
     suspend fun <T : Any> writeThrough(key: CacheKey, serializer: KSerializer<T>, value: T) = withContext(isolation) {
         bumpWriteGeneration(key)
+        detachInflight(listOf(key))
         settlePendingWrites(listOf(key))
         tryOrNull { cache().write(key, payload = hlJson.encodeToString(serializer, value).encodeToByteArray()) }
             ?: HLLog.cache.warning("Cache writeThrough failed for ${key.canonicalString}")
@@ -220,7 +237,7 @@ class SWRCoordinator(
         val cached = landedRow<T>(key) ?: cache().read(key, serializer)
         if (!forceRevalidate && cached != null && !cached.isStale(per = key)) return@withContext cached.value
         if (cached != null && !reachability.isCurrentlyOnline()) return@withContext cached.value
-        revalidateSingleFlight(key, serializer, fetch = fetch)
+        revalidateSingleFlight(key, serializer, servesRowFresherThan = seen(cached, forceRevalidate), fetch = fetch)
     }
 
     suspend inline fun <reified T : Any> fetchCachingFirst(
@@ -233,8 +250,19 @@ class SWRCoordinator(
         // A view that just loaded loads again after a change.
         DataChangeEpoch.bump()
         keys.forEach(::bumpWriteGeneration)
+        detachInflight(keys)
         settlePendingWrites(keys)
         tryOrNull { cache().invalidate(keys) } ?: HLLog.cache.warning("Cache invalidate failed")
+    }
+
+    /**
+     * Who reads after a write never joins a request from before it: that one
+     * answers with the old state. It goes on for those who wait for it already,
+     * and the count of the writes keeps it off the shelf.
+     */
+    private fun detachInflight(keys: List<CacheKey>) {
+        keys.forEach { inflight.remove(it.persistentHash) }
+        inflightCount.value = inflight.size
     }
 
     /**
@@ -246,6 +274,7 @@ class SWRCoordinator(
         // The session ends before the rows go.
         sessionEpoch += 1
         landed.clear()
+        fetchedAt.clear()
         inflight.values.forEach { it.cancel() }
         inflight.clear()
         inflightCount.value = 0

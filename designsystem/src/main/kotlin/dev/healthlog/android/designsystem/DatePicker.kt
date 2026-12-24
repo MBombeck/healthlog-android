@@ -22,6 +22,7 @@ import androidx.compose.foundation.pager.PagerState
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -83,6 +84,9 @@ import kotlin.math.abs
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.launch
+
+/** The first day of `\.calendar`, where somebody has named one. Null: the language decides. */
+val LocalCalendarFirstDay = compositionLocalOf<DayOfWeek?> { null }
 
 /** `DatePickerComponents` */
 enum class DatePickerComponent { date, hourAndMinute }
@@ -250,7 +254,7 @@ private fun CalendarMonth(
     var choosesMonth by remember { mutableStateOf(false) }
     val turning = rememberCoroutineScope()
     val chooseMonth = stringResource(R.string.calendar_choose_month)
-    val firstDay = WeekFields.of(locale).firstDayOfWeek
+    val firstDay = LocalCalendarFirstDay.current ?: WeekFields.of(locale).firstDayOfWeek
     Column(modifier, verticalArrangement = Arrangement.spacedBy(HLSpace.sm)) {
         Row(Modifier.heightIn(min = HLHitTarget.minimum), verticalAlignment = Alignment.CenterVertically) {
             Button({ choosesMonth = !choosesMonth }, Modifier.semantics { onClick(chooseMonth, null) }) {
@@ -340,7 +344,7 @@ fun MonthWheels(
     val monthWheel = @Composable { Wheel(months, month.monthValue - 1, 140.dp, monthName, identifier?.let { "$it.month" }) { onChange(month.withMonth(it + 1).coerceIn(first, last)) } }
     val yearWheel = @Composable { Wheel(years, month.year - first.year, 100.dp, yearName, identifier?.let { "$it.year" }) { onChange(month.withYear(first.year + it).coerceIn(first, last)) } }
     Wheels(Modifier.fillMaxWidth()) {
-        if (locale.language == "ko") {
+        if (locale.language == "ko" || locale.language == "zh") {
             yearWheel()
             monthWheel()
         } else {

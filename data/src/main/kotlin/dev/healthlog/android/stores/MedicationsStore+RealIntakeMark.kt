@@ -31,6 +31,9 @@ import kotlinx.coroutines.CancellationException
 // the slot, as a dose without a row always did, and a dose somebody took
 // meanwhile stays and is told.
 
+// inlined: markUndoRePosts: undoMarkOnOpenRow, where only a skip is written again
+// inlined: withdrawQueuedTake: takeBackOwnDose in MedicationsRepository+SeenIntakes
+
 /** What a mark left: the key it went out under, and the row the server answered with. */
 internal data class RealIntakeMarkReceipt(
     val outcome: WriteOutcome,

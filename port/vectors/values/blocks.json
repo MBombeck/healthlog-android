@@ -139,6 +139,21 @@
     "room" : 338,
     "width" : 338
   },
+  "row.fact.detail" : {
+    "height" : 34,
+    "room" : 338,
+    "width" : 338
+  },
+  "row.fact.stacks" : {
+    "height" : 60,
+    "room" : 338,
+    "width" : 338
+  },
+  "row.fact.wraps" : {
+    "height" : 19,
+    "room" : 338,
+    "width" : 338
+  },
   "row.facts" : {
     "height" : 42,
     "room" : 338,

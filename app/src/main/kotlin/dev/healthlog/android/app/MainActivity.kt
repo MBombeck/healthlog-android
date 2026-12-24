@@ -42,7 +42,7 @@ class MainActivity : ComponentActivity() {
                 enableEdgeToEdge(style, style)
                 onDispose {}
             }
-            HLEnvironment(preferred) { RootView(container) }
+            HLEnvironment(preferred) { WeekStartCalendarModifier { RootView(container) } }
         }
     }
 

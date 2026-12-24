@@ -31,6 +31,7 @@ import dev.healthlog.android.screens.settings.WebArea
 import dev.healthlog.android.screens.settings.WebAreaScreen
 import dev.healthlog.android.services.InMemoryKeychain
 import dev.healthlog.android.services.KeychainKey
+import dev.healthlog.android.services.NetworkPath
 import dev.healthlog.android.stores.AppContainer
 import dev.healthlog.android.stores.SetupFlowModel
 import dev.healthlog.android.stores.SetupStore
@@ -74,7 +75,7 @@ class SetupCapture(variant: CaptureVariant) : ScreenCapture(variant) {
             environment = AppEnvironment.resolve(keychain),
             keychain = keychain,
             defaults = InMemoryUserDefaults(),
-            networkPathMonitor = { it(true) },
+            networkPathMonitor = { it(NetworkPath(true)) },
             openOutboxStore = { OutboxStore.makeInMemory(context, PlainOutboxPayloads()) },
             openCache = { SWRCache.makeInMemory(context) },
             webAuthenticationDriver = null,

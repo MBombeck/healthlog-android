@@ -17,6 +17,7 @@ import dev.healthlog.android.repositories.OutboxStore
 import dev.healthlog.android.repositories.PlainOutboxPayloads
 import dev.healthlog.android.services.InMemoryKeychain
 import dev.healthlog.android.services.KeychainKey
+import dev.healthlog.android.services.NetworkPath
 import dev.healthlog.android.stores.AppContainer
 import dev.healthlog.android.stores.AppRouter
 import dev.healthlog.android.testing.capture.CaptureVariant
@@ -39,7 +40,7 @@ class ShellCapture(variant: CaptureVariant) : ScreenCapture(variant) {
             keychain = keychain,
             // The first sync is over, see SyncNoticesCapture for it.
             defaults = InMemoryUserDefaults(mapOf(FirstLoginSyncBanner.completedDefaultsKey to true)),
-            networkPathMonitor = { it(online) },
+            networkPathMonitor = { it(NetworkPath(online)) },
             openOutboxStore = { OutboxStore.makeInMemory(context, PlainOutboxPayloads()) },
             openCache = { SWRCache.makeInMemory(context) },
             webAuthenticationDriver = null,

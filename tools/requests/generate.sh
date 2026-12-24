@@ -19,19 +19,19 @@ trap 'rm -rf "$build"' EXIT
 cp -R "$here/Package.swift" "$here/Sources" "$build/"
 ios="$(cd "$1" && pwd)"
 ln -s "$ios" "$build/ios"
-for file in "$1"/HealthLog/App/Hermetic*.swift; do
+for file in "$1"/HealthLog/App/Hermetic*.swift "$1"/HealthLog/App/Fixture*.swift; do
     sed -e 's/^\( *\)import Foundation$/\1import Foundation\
 \1@testable import HealthLogCore/' -e 's/\([^.A-Za-z]\)Date()/\1Date.now/g' "$file" > "$build/Sources/requests/$(basename "$file")"
 done
 # Rows of Apple Health, which have no counterpart here.
-awk '/func seedSkippedRows/ { print $0 "}"; skip = 1; next } skip && /^        }$/ { skip = 0; next } !skip' \
+awk '/func seedSkippedRows/ { match($0, /^ */); end = substr($0, 1, RLENGTH) "}"; print $0 "}"; skip = 1; next } skip && $0 == end { skip = 0; next } !skip' \
     "$build/Sources/requests/HermeticFixtures+Sweep.swift" > "$build/sweep" && mv "$build/sweep" "$build/Sources/requests/HermeticFixtures+Sweep.swift"
 
 # The stores are not part of HealthLogCore. What they need of the container is in Stubs.swift.
 mkdir "$build/Sources/requests/stores"
 for file in Stores/MedicationsStore*.swift Stores/MedicationDetailStore*.swift Stores/ChartDetailStore*.swift \
     Stores/MedicationVisibilityStore.swift Stores/MedicationSlotMaterializationGate.swift Stores/UndoCoordinator.swift \
-    Services/AuthenticatedSessionLease.swift Services/MedicationReminderCompletion.swift DesignSystem/HLTimeFormat.swift DesignSystem/HLDateFormat.swift \
+    Services/AuthenticatedSessionLease.swift Services/MedicationReminderCompletion.swift Services/MedicationTakeInstant.swift DesignSystem/HLTimeFormat.swift DesignSystem/HLDateFormat.swift \
     Screens/Charts/MetricChartMath.swift Screens/Medications/MedicationQuickIntakeValues.swift \
     WidgetShared/ExternalTakeLog.swift WidgetShared/MedicationDoseVocabulary.swift; do
     for swift in "$build/ios/HealthLog/"$file; do

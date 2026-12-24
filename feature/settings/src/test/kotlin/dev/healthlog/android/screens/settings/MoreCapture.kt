@@ -18,6 +18,7 @@ import dev.healthlog.android.repositories.PlainOutboxPayloads
 import dev.healthlog.android.screens.settings.sub.MedicalSourcesGroup
 import dev.healthlog.android.services.InMemoryKeychain
 import dev.healthlog.android.services.KeychainKey
+import dev.healthlog.android.services.NetworkPath
 import dev.healthlog.android.stores.AppContainer
 import dev.healthlog.android.stores.MoreRoute
 import dev.healthlog.android.stores.SettingsRoute
@@ -45,7 +46,7 @@ class MoreCapture(private val variant: CaptureVariant) : ScreenCapture(variant) 
             environment = AppEnvironment.resolve(keychain),
             keychain = keychain,
             defaults = InMemoryUserDefaults(),
-            networkPathMonitor = { it(false) },
+            networkPathMonitor = { it(NetworkPath(false)) },
             openOutboxStore = { OutboxStore.makeInMemory(context, PlainOutboxPayloads()) },
             openCache = { SWRCache.makeInMemory(context) },
             webAuthenticationDriver = null,

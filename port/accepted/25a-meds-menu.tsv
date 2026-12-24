@@ -21,10 +21,12 @@
 16 1163 370 167	id=medications.card.vit role=button label=Vitamin D3 1000 IE. Vitamins. Record only, Record only, Last intake: — actionable=True heading=True
 16 1353 354 15	role=staticText label=Hidden heading=True
 378 1354 8 14	role=staticText label=1 hidden medications
-16 1377 370 44	role=button label=Expand list actionable=True
+16 1377 370 44	role=button actionable=True
+16 1377 370 44	role=staticText label=Expand list
 16 1445 354 15	role=staticText label=Archived heading=True
 378 1445 8 14	role=staticText label=1 archived entries
-16 1468 370 44	role=button label=Expand list actionable=True
+16 1468 370 44	role=button actionable=True
+16 1468 370 44	role=staticText label=Expand list
 16 436 250 44	role=button label=Open intake history actionable=True
 16 480 250 44	role=button label=Hide actionable=True
 16 524 250 44	role=button label=Archive actionable=True
@@ -78,10 +80,10 @@
 355 1295 15 18	text=— lines=1
 16 1353 354 15	text=Hidden lines=1
 378 1354 8 14	text=1 lines=1
-16 1390 360 18	text=Expand list lines=1
+16 1390 77 18	text=Expand list lines=1
 16 1445 354 15	text=Archived lines=1
 378 1445 8 14	text=1 lines=1
-16 1481 360 18	text=Expand list lines=1
+16 1481 77 18	text=Expand list lines=1
 29 182 290 20	text=Lisinopril 10 mg lines=1
 37 232 89 14	text=Blood pressure lines=1
 29 228 0 0	text=Blood pressure
@@ -119,10 +121,12 @@
 16 2111 370 287	id=medications.card.vit role=button label=Vitamin D3 1000 IE. Vitamine. Nur dokumentiert, Nur dokumentiert, Letzte Einnahme: — actionable=True heading=True
 16 2421 370 30	role=staticText label=Ausgeblendet heading=True
 16 2455 15 29	role=staticText label=1 ausgeblendete Medikamente
-16 2492 370 44	role=button label=Liste aufklappen actionable=True
+16 2492 370 44	role=button actionable=True
+16 2492 370 44	role=staticText label=Liste aufklappen
 16 2560 370 30	role=staticText label=Archiviert heading=True
 16 2593 15 29	role=staticText label=1 archivierte Einträge
-16 2630 370 44	role=button label=Liste aufklappen actionable=True
+16 2630 370 44	role=button actionable=True
+16 2630 370 44	role=staticText label=Liste aufklappen
 16 634 250 88	role=button label=Einnahmeverlauf öffnen actionable=True
 16 722 250 51	role=button label=Ausblenden actionable=True
 16 773 250 51	role=button label=Archivieren actionable=True
@@ -197,10 +201,10 @@
 32 2349 26 32	text=— lines=1
 16 2421 370 30	text=Ausgeblendet lines=1
 16 2455 15 29	text=1 lines=1
-16 2498 351 32	text=Liste aufklappen lines=1
+16 2498 197 32	text=Liste aufklappen lines=1
 16 2560 370 30	text=Archiviert lines=1
 16 2593 15 29	text=1 lines=1
-16 2636 351 32	text=Liste aufklappen lines=1
+16 2636 197 32	text=Liste aufklappen lines=1
 29 120 203 35	text=Lisinopril 10 mg lines=1
 37 216 179 29	text=Blutdrucksenker lines=1
 29 212 0 0	text=Blutdrucksenker
@@ -244,10 +248,12 @@
 16 1163 370 167	id=medications.card.vit role=button label=Vitamin D3 1000 IE. Vitamine. Nur dokumentiert, Nur dokumentiert, Letzte Einnahme: — actionable=True heading=True
 16 1353 354 15	role=staticText label=Ausgeblendet heading=True
 378 1354 8 14	role=staticText label=1 ausgeblendete Medikamente
-16 1377 370 44	role=button label=Liste aufklappen actionable=True
+16 1377 370 44	role=button actionable=True
+16 1377 370 44	role=staticText label=Liste aufklappen
 16 1445 354 15	role=staticText label=Archiviert heading=True
 378 1445 8 14	role=staticText label=1 archivierte Einträge
-16 1468 370 44	role=button label=Liste aufklappen actionable=True
+16 1468 370 44	role=button actionable=True
+16 1468 370 44	role=staticText label=Liste aufklappen
 16 436 250 44	role=button label=Einnahmeverlauf öffnen actionable=True
 16 480 250 44	role=button label=Ausblenden actionable=True
 16 524 250 44	role=button label=Archivieren actionable=True
@@ -301,10 +307,10 @@
 355 1295 15 18	text=— lines=1
 16 1353 354 15	text=Ausgeblendet lines=1
 378 1354 8 14	text=1 lines=1
-16 1390 360 18	text=Liste aufklappen lines=1
+16 1390 117 18	text=Liste aufklappen lines=1
 16 1445 354 15	text=Archiviert lines=1
 378 1445 8 14	text=1 lines=1
-16 1481 360 18	text=Liste aufklappen lines=1
+16 1481 117 18	text=Liste aufklappen lines=1
 29 182 290 20	text=Lisinopril 10 mg lines=1
 37 232 97 14	text=Blutdrucksenker lines=1
 29 228 0 0	text=Blutdrucksenker
@@ -342,10 +348,12 @@
 16 1223 370 178	id=medications.card.vit role=button label=Vitamin D3 1000 IE. 비타민. 기록용, 기록용, 마지막 복용: — actionable=True heading=True
 16 1425 354 19	role=staticText label=숨김 heading=True
 378 1427 8 14	role=staticText label=숨긴 약 1개
-16 1452 370 44	role=button label=목록 펼치기 actionable=True
+16 1452 370 44	role=button actionable=True
+16 1452 370 44	role=staticText label=목록 펼치기
 16 1520 354 19	role=staticText label=보관됨 heading=True
 378 1522 8 14	role=staticText label=보관한 항목 1개
-16 1547 370 44	role=button label=목록 펼치기 actionable=True
+16 1547 370 44	role=button actionable=True
+16 1547 370 44	role=staticText label=목록 펼치기
 16 460 250 44	role=button label=복용 기록 열기 actionable=True
 16 504 250 44	role=button label=숨기기 actionable=True
 16 548 250 44	role=button label=보관 actionable=True
@@ -399,10 +407,10 @@
 355 1366 15 18	text=— lines=1
 16 1425 354 19	text=숨김 lines=1
 378 1427 8 14	text=1 lines=1
-16 1463 360 22	text=목록 펼치기 lines=1
+16 1463 73 22	text=목록 펼치기 lines=1
 16 1520 354 19	text=보관됨 lines=1
 378 1522 8 14	text=1 lines=1
-16 1558 360 22	text=목록 펼치기 lines=1
+16 1558 73 22	text=목록 펼치기 lines=1
 29 191 290 20	text=Lisinopril 10 mg lines=1
 37 241 23 18	text=혈압 lines=1
 29 237 0 0	text=혈압

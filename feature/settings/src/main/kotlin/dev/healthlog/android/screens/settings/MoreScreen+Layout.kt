@@ -24,6 +24,8 @@ object MoreScreen {
         val measurementsRow = Row("measurements", "list.bullet.rectangle", "Measurements", "Every reading, newest first")
         val labsRow = Row("labs", "testtube.2", "labs.list.title", "more.labs.subtitle")
         val imagingRow = Row("imaging", "viewfinder", "imaging.title", "settings.modules.imaging.subtitle")
+        val visitsRow = Row("visits", "calendar.badge.clock", "visits.title", "visits.more.subtitle")
+        val vaccinationsRow = Row("vaccinations", "syringe", "vaccinations.title", "vaccinations.more.subtitle")
         val illnessRow = Row("illness", "heart.text.square", "illness.journal.title", "more.illness.subtitle")
         val seizuresRow = Row("seizures", "bolt.circle", "seizures.title", "seizures.more.subtitle")
         val visitsRow = Row("visits", "calendar.badge.clock", "visits.title", "visits.more.subtitle")

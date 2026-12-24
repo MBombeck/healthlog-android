@@ -4,6 +4,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Outline
 import androidx.compose.ui.graphics.Path
@@ -92,6 +93,16 @@ val Circle: Shape = CircleShape
 
 /** `.overlay { shape.strokeBorder(color, lineWidth:) }`: a line inside the edge of the shape, over the content. */
 fun Modifier.strokeBorder(color: Color, lineWidth: Dp, shape: Shape): Modifier = strokeBorder({ color }, lineWidth, shape)
+
+/** The same for a gradient. */
+fun Modifier.strokeBorder(brush: Brush, lineWidth: Dp, shape: Shape): Modifier = drawWithCache {
+    val path = Path().apply { addOutline(shape.createOutline(size, layoutDirection, this@drawWithCache)) }
+    val stroke = Stroke(width = lineWidth.toPx() * 2)
+    onDrawWithContent {
+        drawContent()
+        clipPath(path) { drawPath(path, brush, style = stroke) }
+    }
+}
 
 /** The same for a colour that changes while it is drawn. */
 fun Modifier.strokeBorder(color: () -> Color, lineWidth: Dp, shape: Shape): Modifier = drawWithCache {

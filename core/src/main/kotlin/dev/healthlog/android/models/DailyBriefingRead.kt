@@ -70,7 +70,7 @@ data class DailyBriefingRead(
     companion object {
         /** The one rule for "the card can show it": the paragraph of the briefing, else the summary; a blank text is nothing. */
         fun renderableText(briefing: DailyBriefing?, summary: String?): String? =
-            listOf(briefing?.paragraph, AIEvidenceBlock.strippedOrNull(summary))
+            listOf(briefing?.paragraph, AIEvidenceBlock.stripped(summary))
                 .firstNotNullOfOrNull { it?.trimmingWhitespacesAndNewlines()?.ifEmpty { null } }
     }
 }

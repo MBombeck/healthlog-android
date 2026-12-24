@@ -101,6 +101,9 @@ enum class MetricKind(override val rawValue: String) : RawRepresentable {
     /** Minutes, unlike [sleep]. */
     sleepNeed("sleepNeed"),
 
+    /** Minutes. What a device reports for one main sleep; it shows under all values only. */
+    sleepDebt("sleepDebt"),
+
     /** Kilojoules on the wire; [activeEnergy] is in kilocalories. */
     energyExpenditureKJ("energyExpenditureKJ"),
     resilience("resilience"),
@@ -138,6 +141,8 @@ enum class MetricKind(override val rawValue: String) : RawRepresentable {
     cyclingDistance("cyclingDistance"),
     rowingDistance("rowingDistance"),
     rowingSpeed("rowingSpeed"),
+    wheelchairPushes("wheelchairPushes"),
+    wheelchairDistance("wheelchairDistance"),
     physicalEffort("physicalEffort"),
     workoutEffortScore("workoutEffortScore"),
     estimatedWorkoutEffortScore("estimatedWorkoutEffortScore"),
@@ -145,6 +150,18 @@ enum class MetricKind(override val rawValue: String) : RawRepresentable {
     lowCardioFitnessEvent("lowCardioFitnessEvent"),
     bleedingAfterMenopause("bleedingAfterMenopause"),
     menopausalState("menopausalState"),
+
+    // Server 1.51: the Body Scan of Withings and the intensity minutes of Garmin, both a day total.
+    extracellularWater("extracellularWater"),
+    intracellularWater("intracellularWater"),
+
+    /** 0 to 100. */
+    nerveResponseScore("nerveResponseScore"),
+    moderateActivityMinutes("moderateActivityMinutes"),
+    vigorousActivityMinutes("vigorousActivityMinutes"),
+
+    /** The person's own rating of a night, 1 very poor to 5 very good. */
+    sleepQualitySelf("sleepQualitySelf"),
 
     /** Only on the start page. No measurement, no row on the wire. */
     mood("mood"),
@@ -171,7 +188,7 @@ enum class MetricKind(override val rawValue: String) : RawRepresentable {
     /** The unit the server stores. */
     val unit: String
         get() = when (this) {
-            weight, bodyWater, boneMass, fatFreeMass, leanBodyMass, muscleMass, fatMass, gripStrength -> "kg"
+            weight, bodyWater, boneMass, fatFreeMass, leanBodyMass, muscleMass, fatMass, gripStrength, extracellularWater, intracellularWater -> "kg"
             bloodPressure -> "mmHg"
             pulse, restingHeartRate, walkingHeartRate, cardioRecovery, averageHeartRate, maxHeartRate -> "bpm"
             glucose -> "mg/dL"
@@ -186,17 +203,19 @@ enum class MetricKind(override val rawValue: String) : RawRepresentable {
             lowHeartRateEvent, walkingSteadinessEvent, breathingDisturbanceEvent, audioExposureEvent, mood, bodyBattery,
             stressLevel, trainingReadiness, acuteTrainingLoad, stateOfMindValence, workoutEffortScore,
             estimatedWorkoutEffortScore, hypertensionEvent, lowCardioFitnessEvent, bleedingAfterMenopause, menopausalState,
-            unknown,
+            nerveResponseScore, sleepQualitySelf, wheelchairPushes, unknown,
             -> ""
             hrv, hrvRMSSD, runningGroundContactTime -> "ms"
             vo2Max -> "mL/kg·min"
             walkingSpeed, pulseWaveVelocity, stairAscentSpeed, stairDescentSpeed, runningSpeed, rowingSpeed -> "m/s"
-            walkingStepLength, distanceWalkingRunning, sixMinuteWalk, runningStrideLength, cyclingDistance, rowingDistance -> "m"
+            walkingStepLength, distanceWalkingRunning, sixMinuteWalk, runningStrideLength, cyclingDistance, rowingDistance, wheelchairDistance -> "m"
             bmi -> "kg/m²"
             respiratoryRate -> "br/min"
             audioExposureEnvironment, audioExposureHeadphone -> "dBA"
             activeEnergy, basalEnergy -> "kcal"
-            timeInDaylight, sleepNeed, exerciseMinutes, standMinutes, mindfulMinutes -> "min"
+            timeInDaylight, sleepNeed, sleepDebt, exerciseMinutes, standMinutes, mindfulMinutes, moderateActivityMinutes,
+            vigorousActivityMinutes,
+            -> "min"
             vascularAge -> "years"
             waistCircumference, runningVerticalOscillation -> "cm"
             energyExpenditureKJ -> "kJ"

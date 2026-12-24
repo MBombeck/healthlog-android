@@ -103,3 +103,4 @@ private fun AccountTimeZonePicker(settings: SettingsStore) {
 }
 
 // inlined: AccountTimeZonePickerScreen, title, zoneName: AccountTimeZonePicker, ReadingTimeZone.placeName
+// inlined: HLRowTitle: HLSettingsActionRow writes the title of its row

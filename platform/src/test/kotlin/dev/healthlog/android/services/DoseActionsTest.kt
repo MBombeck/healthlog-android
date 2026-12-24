@@ -132,7 +132,7 @@ class DoseActionsTest {
             environment = AppEnvironment.resolve(keychain),
             keychain = keychain,
             defaults = InMemoryUserDefaults().also { MedicationCapabilities.record(capabilities, it) },
-            networkPathMonitor = { it(isOnline) },
+            networkPathMonitor = { it(NetworkPath(isOnline)) },
             openOutboxStore = {
                 if (isFull) {
                     refusedToOpen += 1

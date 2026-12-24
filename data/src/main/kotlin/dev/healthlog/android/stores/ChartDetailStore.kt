@@ -40,6 +40,8 @@ class ChartDetailStore(
     internal val consentGate: (() -> Boolean)? = null,
     /** For the body mass index, which is worked out from the weight. */
     internal val heightCmProvider: (() -> Double?)? = null,
+    /** The server's latest body mass index. Without one the one worked out from the weight stays. */
+    internal val serverBMIProvider: (() -> ServerLatestReading?)? = null,
 ) : LogoutClearable {
     // MARK: - Inputs
 
@@ -92,6 +94,9 @@ class ChartDetailStore(
     /** The last reading of all, whatever the range. */
     var latestRawMeasurement: Measurement? by mutableStateOf(null)
         internal set
+
+    /** True when it was made of the points of the series, which come in the unit of the account. A reading is mg/dL. */
+    internal var latestRawIsInSeriesUnit by mutableStateOf(false)
     var sourceCountsForRange: List<SourceCount> by mutableStateOf(emptyList())
         internal set
 
@@ -198,7 +203,11 @@ class ChartDetailStore(
         get() = chartPoints(series = displaySeries, recent = recentInRange)
 
     val latestPoint: SeriesPoint?
-        get() = latestRawMeasurement?.takeIf { kind != MetricKind.steps }?.asLatestSeriesPoint ?: displaySeries?.points?.lastOrNull()
+        get() {
+            if (kind == MetricKind.bmi) bmiLatestPoint(server = serverBMIProvider?.invoke(), derived = latestRawMeasurement)?.let { return it }
+            val point = latestRawMeasurement?.takeIf { kind != MetricKind.steps }?.asLatestSeriesPoint ?: return displaySeries?.points?.lastOrNull()
+            return if (latestRawIsInSeriesUnit) point else inSeriesUnit(point, kind, seriesUnit = series?.unit)
+        }
 
     /** For servers that send no change. The page reads [rangeChange]. */
     val deltaVsPriorWindow: Double?
@@ -251,11 +260,19 @@ class ChartDetailStore(
         recentInRange = emptyList()
         recentPageCapLimit = null
         latestRawMeasurement = null
+        latestRawIsInSeriesUnit = false
         sourceCountsForRange = emptyList()
         queryKeyVersion = 0
     }
 
     companion object {
+        /** Glucose is the one kind the server converts in a series, and the page reads the last value in the unit of it. */
+        fun inSeriesUnit(point: SeriesPoint, kind: MetricKind, seriesUnit: String?): SeriesPoint {
+            val unit = GlucoseUnit.of(serverToken = seriesUnit)
+            if (kind.unitFamily != UnitFamily.glucose || unit == null || unit == GlucoseUnit.mgdL) return point
+            return point.copy(value = UnitPreferences.standard.copy(glucose = unit).displayValue(point.value, kind = kind))
+        }
+
         fun median(of: List<Double>): Double? {
             if (of.isEmpty()) return null
             val sorted = of.sorted()

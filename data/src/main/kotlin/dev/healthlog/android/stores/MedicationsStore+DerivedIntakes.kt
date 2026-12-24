@@ -6,6 +6,7 @@ import dev.healthlog.android.models.Medication
 import dev.healthlog.android.models.MedicationIntake
 import dev.healthlog.android.models.MedicationRecurrenceEngine
 import dev.healthlog.android.models.ScheduleEntry
+import dev.healthlog.android.models.countsAsActive
 import dev.healthlog.android.models.excludingUntrackedMedications
 import dev.healthlog.android.models.offersIntakeActions
 import dev.healthlog.android.util.Calendar
@@ -58,7 +59,7 @@ fun MedicationsStore.Companion.deriveTodayIntakes(
         .filter { it.scheduledAt >= startOfToday && it.scheduledAt < endOfToday }
     val dedupWindow = 5.0 * 60
     val synthesised = mutableListOf<MedicationIntake>()
-    for (medication in medications.filter { it.active && it.offersIntakeActions }) {
+    for (medication in medications.filter { it.countsAsActive && it.offersIntakeActions }) {
         val context = MedicationRecurrenceEngine.Context(medication = medication, timeZone = calendar.timeZone, now = now)
         // Two entries of one plan can mean the same minute, which is one dose.
         val instantByMinute = mutableMapOf<Instant, Instant>()
@@ -131,10 +132,10 @@ private fun synthesisableInstants(
 /** Swift: `Date.distantPast`. */
 private val distantPast: Instant = Instant.parse("0001-01-01T00:00:00Z")
 
-/** In the saved order. */
+/** Not archived and not ended, in the saved order. */
 val MedicationsStore.activeMedications: List<Medication>
-    get() = listLayout.applied(to = medications.filter { it.active }) { it.id }
+    get() = listLayout.applied(to = medications.filter { it.countsAsActive }) { it.id }
 
-/** The last one first. */
+/** Archived or ended, the last one first. */
 val MedicationsStore.archivedMedications: List<Medication>
-    get() = medications.filter { !it.active }.sortedByDescending { it.archivedAt ?: distantPast }
+    get() = medications.filter { !it.countsAsActive }.sortedByDescending { it.archivedAt ?: distantPast }

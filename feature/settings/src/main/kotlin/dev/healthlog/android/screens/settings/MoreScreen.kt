@@ -120,6 +120,16 @@ internal fun MoreScreen.areVisitsAvailable(serverVersion: String?): Boolean = se
 internal fun MoreScreen.isImagingAvailable(modules: Map<String, Boolean>?, featureKeys: String?): Boolean =
     ServerFeatureKeys.isOpen(ServerFeatureKey.recordsImaging, stored = featureKeys) && modules?.get(ModuleKey.imaging.wireKey) != false
 
+/** `VisitsAvailability`, from `VisitsStore.swift`. Whether the route answers is noticed by the page, which is the browser's. */
+@Suppress("UnusedReceiverParameter")
+internal fun MoreScreen.isVisitsAvailable(serverVersion: String?): Boolean = serverVersion == null || ServerVersionInfo(serverVersion).isAtLeast("1.37.2")
+
+/** `VaccinationsAvailability`, from `VaccinationsStore.swift`. */
+@Suppress("UnusedReceiverParameter")
+internal fun MoreScreen.isVaccinationsAvailable(moduleEnabled: Boolean, serverVersion: String?): Boolean =
+    moduleEnabled && (serverVersion == null || ServerVersionInfo(serverVersion).isAtLeast("1.38.0"))
+
+// omitted: DemoEndSection: the way out of the demonstration, with its package
 // omitted: listsRow: a wide window moves rows into its side bar, there is none here
 // omitted: serverVersion: read in place
 // inlined: HLSettingsRow, hlMoreDestinations, hlTabHeaderListRow: MoreRow draws the rows, the shell hands the destinations to the stack, and the header stands in the page

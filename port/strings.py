@@ -25,6 +25,10 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 MODULE = ROOT / "designsystem/src/main"
 CATALOGUE = "HealthLog/Resources/Localizable.xcstrings"
 PLURALS = MODULE / "kotlin/dev/healthlog/android/designsystem/LocalizedPlurals.kt"
+# The forms Android wants to see where iOS leaves one out because it reads like the last one.
+QUANTITIES = {language: ("one", "other") for language in ("de", "en", "nl")} | {"es": ("one", "many", "other"), "ru": ("one", "few", "many", "other")}
+# "%lld {день|дня|дней}" in a correction: the forms for one, few and many, or for one and other.
+CHOICE = re.compile(r"\{([^{}]*\|[^{}]*)\}")
 SPECIFIER = re.compile(r"%(?:(\d+)\$)?(?:(lld|ld|d|@)|(\.\d+f)|#@(\w+)@)|%(arg)\b|%%|%")
 APPLE = re.compile(
     r"Apple|iPhone|iPad|Siri|Face ?ID|Touch ?ID|App Store|iCloud|Wallet|Shortcuts|Kurzbefehl|\biOS\b|\bWatch\b|TestFlight|Health[ -]App", re.I)
@@ -63,13 +67,53 @@ def quote(text):
     return f'"{text}"' if text != text.strip(" ") or "  " in text else text
 
 
+def shown(unit):
+    """What a unit of the catalogue says, without the state of its translation."""
+    if isinstance(unit, dict) and set(unit) == {"stringUnit"}:
+        return shown(unit["stringUnit"])
+    if isinstance(unit, dict):
+        return unit["value"] if set(unit) <= {"state", "value"} else {name: shown(value) for name, value in unit.items()}
+    return unit
+
+
+def corrected(text):
+    """A corrected text as a unit of the catalogue. Its choices follow the number before the last of them."""
+    choices = list(CHOICE.finditer(text))
+    if not choices:
+        return {"stringUnit": {"value": text}}
+    values = [m for m in SPECIFIER.finditer(text) if m[2] or m[3]]
+    before = max(i for i, m in enumerate(values) if m[2] and m[2] != "@" and m.end() <= choices[-1].start())
+    forms = zip(*(m[1].split("|") for m in choices), strict=True)
+    names = ("one", "few", "many") if choices[0][1].count("|") == 2 else ("one", "other")
+    plural = {}
+    for name, form in zip(names, forms, strict=True):
+        words = iter(form)
+        plural[name] = {"stringUnit": {"value": CHOICE.sub(lambda _: next(words), text)}}
+    # Android asks for "other" too; Russian takes it for fractions, which read like "few".
+    plural.setdefault("other", plural.get("few"))
+    return {"variations": {"plural": plural}, "argument": int(values[before][1] or before + 1)}
+
+
+def correct(catalogue, corrections):
+    """Puts right what a language of iOS says wrong, and stops when iOS says something else by now."""
+    for key, languages in corrections.items():
+        if key not in catalogue:
+            sys.exit(f"strings-android.json: no such key {key!r}")
+        for language, correction in languages.items():
+            if language == "why":
+                continue
+            if shown(catalogue[key]["localizations"][language]) != correction["ios"]:
+                sys.exit(f"strings-android.json: iOS has another text for {key!r} in {language}; if it is right now, remove the correction")
+            catalogue[key]["localizations"][language] = correction.get("unit") or corrected(correction["text"])
+
+
 def entries(key, unit, count):
     """[(suffix, {quantity: text} or text)] and the arguments that choose a plural form."""
     if "variations" in unit:
         forms = {quantity: form["stringUnit"]["value"] for quantity, form in unit["variations"]["plural"].items()}
         numbers = [i for i, m in enumerate((m for m in SPECIFIER.finditer(key) if m[2] or m[3]), 1) if m[2] != "@"]
         # A dotted key does not name its values; its text does.
-        argument = numbers[0] if numbers else 1
+        argument = unit.get("argument") or (numbers[0] if numbers else 1)
         total = max(count, *(arguments_of(form) for form in forms.values()), 1)
         return [("", {q: convert(form, total) for q, form in forms.items()})], [argument]
     substitutions = unit.get("substitutions", {})
@@ -94,6 +138,7 @@ def build(ios):
     catalogue = json.loads((ios / CATALOGUE).read_text())
     android = json.loads((ROOT / "port/strings-android.json").read_text())
     changed = android["texts"]
+    correct(catalogue["strings"], android["corrected"])
     if known := set(android["added"]) & set(catalogue["strings"]):
         sys.exit(f"strings-android.json: iOS has a text for {sorted(known)}")
     # Texts only Android needs, for example where an area is still missing.
@@ -102,6 +147,9 @@ def build(ios):
         catalogue["strings"][key] = {"localizations": {language: text if isinstance(text, dict) else {"stringUnit": {"value": text}} for language, text in texts.items()}}
     if unknown := set(changed) - set(catalogue["strings"]):
         sys.exit(f"strings-android.json: no such key {sorted(unknown)}")
+    moved = [key for key, texts in changed.items() if texts["ios"] != catalogue["strings"][key]["localizations"]["en"]["stringUnit"]["value"]]
+    if moved:
+        sys.exit(f"strings-android.json: iOS has a new wording for {sorted(moved)}; look at the Android one, then correct \"ios\"")
     languages = sorted({language for entry in catalogue["strings"].values() for language in entry["localizations"]})
     lines, plurals, names = {language: [] for language in languages}, {}, {}
     for key, entry in sorted(catalogue["strings"].items()):
@@ -114,6 +162,8 @@ def build(ios):
                 sys.exit(f"{key!r} has no {language}")
             unit = entry["localizations"][language]
             if key in changed:
+                if language not in changed[key]:
+                    sys.exit(f"strings-android.json: {key!r} has no {language}")
                 unit = {"stringUnit": {"value": changed[key][language]}}
             built[language] = entries(key, unit, arguments_of(key))
         counting = {tuple(by) for _, by in built.values() if by}
@@ -135,11 +185,19 @@ def build(ios):
                     plain = ' formatted="false"' if "%" in value and not re.search(r"%\d+\$s", value) else ""
                     lines[language].append(f'    <string name="{name}{suffix}"{plain}>{quote(value)}</string>')
                 else:
+                    value = {q: value["other"] for q in QUANTITIES.get(language, ()) if q not in value} | value
                     items = "".join(f'<item quantity="{q}">{quote(t)}</item>' for q, t in value.items())
                     lines[language].append(f'    <plurals name="{name}{suffix}">{items}</plurals>')
+    # Two states of a dose with one word say the opposite of what happened.
+    for language in languages:
+        words = {key: shown(entry["localizations"][language]) for key, entry in catalogue["strings"].items() if key in ("med.dose.state.missed", "med.dose.state.skipped", "med.dose.state.taken")}
+        if len({json.dumps(word, ensure_ascii=False).lower() for word in words.values()}) < len(words):
+            sys.exit(f"{language}: one word for two states of a dose, {words}")
     result = {}
     for language in languages:
-        folder = "values" if language == catalogue["sourceLanguage"] else f"values-{language}"
+        # A language with a script needs the longer form: "zh-Hans" is values-b+zh+Hans.
+        qualifier = "b+" + language.replace("-", "+") if "-" in language else language
+        folder = "values" if language == catalogue["sourceLanguage"] else f"values-{qualifier}"
         head = '<?xml version="1.0" encoding="utf-8"?>\n<!-- Written by port/strings.py from Localizable.xcstrings. Do not edit. -->\n'
         result[MODULE / "res" / folder / "strings_ios.xml"] = head + "<resources>\n" + "\n".join(lines[language]) + "\n</resources>\n"
     table = "\n".join(f'    "{name}" to intArrayOf({", ".join(map(str, by))}),' for name, by in plurals.items())

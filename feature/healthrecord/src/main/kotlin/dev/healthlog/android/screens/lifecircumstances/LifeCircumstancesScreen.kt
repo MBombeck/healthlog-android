@@ -102,3 +102,5 @@ private fun Notice(text: String, identifier: String, action: @Composable () -> U
     Text(text, Modifier.weight(1f), Font.hlFootnote, HLText.primary)
     action()
 }
+
+// inlined: hlRefresh: HlPullToRefresh

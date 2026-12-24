@@ -11,6 +11,7 @@ import dev.healthlog.android.models.AIProvider
 import dev.healthlog.android.models.DismissedHint
 import dev.healthlog.android.repositories.OutboxStore
 import dev.healthlog.android.repositories.PlainOutboxPayloads
+import dev.healthlog.android.services.NetworkPath
 import dev.healthlog.android.util.InMemoryUserDefaults
 import dev.healthlog.android.util.ProfileTimeZoneBox
 import dev.healthlog.android.util.UserDefaults
@@ -118,7 +119,7 @@ class OverviewContainerTest {
         environment = environment(server),
         keychain = keychain(server),
         defaults = defaults,
-        networkPathMonitor = { onUpdate -> onUpdate(true) },
+        networkPathMonitor = { onUpdate -> onUpdate(NetworkPath(true)) },
         openOutboxStore = { rows },
         openCache = { shelf },
         webAuthenticationDriver = null,

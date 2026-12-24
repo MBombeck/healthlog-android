@@ -1,7 +1,6 @@
 package dev.healthlog.android.cache
 
 import dev.healthlog.android.models.MetricKind
-import dev.healthlog.android.models.availabilitySummaryKey
 import dev.healthlog.android.util.AppLanguage
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.ProfileDay
@@ -27,12 +26,12 @@ sealed interface MutationKind {
         return when (this) {
             is MeasurementChange -> listOf(CacheKey.MeasurementsRecent(limit = 50)) + MeasurementSeriesWindows.keys(kind) + listOf(
                 CacheKey.MeasurementAvailability,
-                CacheKey.MeasurementsRecentKind(type = kind.availabilitySummaryKey ?: kind.rawValue, limit = 400),
                 dashboardSummaryKey,
                 CacheKey.HealthScore,
                 CacheKey.InsightsComprehensive,
                 CacheKey.InsightsCards,
-            ) + AppLanguage.entries.map { CacheKey.MetricInsights(kind, locale = it.serverCode) }
+            ) + AppLanguage.entries.map { CacheKey.MetricInsights(kind, locale = it.serverCode) } +
+                MeasurementRecentLimits.recentPageKeys + MeasurementRecentLimits.kindScopedKeys(`for` = kind)
             is MoodEntryChange -> listOf(
                 CacheKey.MoodEntries(days = 7),
                 CacheKey.MoodEntries(days = 30),

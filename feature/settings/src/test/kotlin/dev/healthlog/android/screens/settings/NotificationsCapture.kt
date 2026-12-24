@@ -29,6 +29,7 @@ import dev.healthlog.android.screens.notifications.ObstacleCard
 import dev.healthlog.android.screens.notifications.visibleChannels
 import dev.healthlog.android.services.InMemoryKeychain
 import dev.healthlog.android.services.KeychainKey
+import dev.healthlog.android.services.NetworkPath
 import dev.healthlog.android.stores.AppContainer
 import dev.healthlog.android.stores.LocalReminders
 import dev.healthlog.android.stores.LowStockRunwayPrefStore
@@ -98,7 +99,7 @@ class NotificationsCapture(variant: CaptureVariant) : ScreenCapture(variant) {
         MedicationCapabilities.record(setOf(MedicationCapability.snoozeSetting), defaults = defaults)
         val keychain = InMemoryKeychain(mapOf(KeychainKey.serverURL to "https://health.example.org"))
         return AppContainer(
-            environment = AppEnvironment.resolve(keychain), keychain = keychain, defaults = defaults, networkPathMonitor = { it(false) },
+            environment = AppEnvironment.resolve(keychain), keychain = keychain, defaults = defaults, networkPathMonitor = { it(NetworkPath(false)) },
             openOutboxStore = { OutboxStore.makeInMemory(context, PlainOutboxPayloads()) }, openCache = { SWRCache.makeInMemory(context) }, webAuthenticationDriver = null,
         ).apply {
             runBlocking { swr.writeThrough(CacheKey.NotificationsPreferences, saidBefore) }

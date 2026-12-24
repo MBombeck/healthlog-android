@@ -3,6 +3,8 @@ package dev.healthlog.android.services
 import dev.healthlog.android.models.AuthSession
 import dev.healthlog.android.models.EmptyPayload
 import dev.healthlog.android.models.User
+import dev.healthlog.android.repositories.BackgroundExecutionLeasing
+import dev.healthlog.android.repositories.UnconditionalBackgroundExecutionLease
 import dev.healthlog.android.util.AppEnvironment
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.HLError
@@ -44,10 +46,12 @@ sealed interface LoginOutcome {
 class AuthService(
     internal val api: APIClientProtocol,
     internal val keychain: KeychainStoring,
+    /** Time around a refresh. The server spends the token with the call: an app stopped before the new pair is stored is signed out by the next one. */
+    internal val refreshLease: BackgroundExecutionLeasing = UnconditionalBackgroundExecutionLease(),
     dispatcher: CoroutineDispatcher = Dispatchers.Default,
 ) {
     internal val isolation = dispatcher.limitedParallelism(1)
-    private val tasks = CoroutineScope(SupervisorJob() + dispatcher)
+    internal val tasks = CoroutineScope(SupervisorJob() + dispatcher)
 
     /** Counts the ends of sessions. A refresh that began before one must not store what it brings. */
     internal var credentialPersistenceGeneration = 0L
@@ -187,10 +191,19 @@ class AuthService(
         // Never repeated: the token is good once.
         val deviceID = deviceIDForRefresh() ?: return@withContext RefreshOutcome.transient
         val req = refreshRequest(body = encodeJSON(RefreshBody(refreshToken)), deviceID = deviceID)
+        leasedRefresh(req, sentRefreshToken = refreshToken, generation = capturedPersistenceGeneration)
+    }
+
+    /** The call, what its answer means and the writing of the new pair, with nothing in between. Runs inside of [leasedRefresh]. */
+    internal suspend fun sendRefresh(
+        req: APIRequest<NativeLoginResponse>,
+        sentRefreshToken: String,
+        generation: Long,
+    ): RefreshOutcome = withContext(isolation) {
         try {
             val issuer = credentialIssuer()
             val session = api.send(req).asAuthSession()
-            if (capturedPersistenceGeneration != credentialPersistenceGeneration) {
+            if (generation != credentialPersistenceGeneration) {
                 HLLog.auth.notice("Refresh response discarded after account-boundary invalidation.")
                 return@withContext RefreshOutcome.transient
             }
@@ -200,7 +213,7 @@ class AuthService(
             throw cancellation
         } catch (error: Exception) {
             val outcome = if (RefreshOutcome.isSuperseded(error)) {
-                adoptWinnerOfRefreshRace(sentRefreshToken = refreshToken, generation = capturedPersistenceGeneration)
+                adoptWinnerOfRefreshRace(sentRefreshToken = sentRefreshToken, generation = generation)
             } else {
                 RefreshOutcome.classify(error)
             }

@@ -19,6 +19,19 @@ enum class AppLanguage(override val rawValue: String) : RawRepresentable {
     val serverCode: String
         get() = rawValue
 
+    /**
+     * The `locale` of a chat. An older server refuses a language it does not
+     * know there; without the field it finds the one of the reader itself. A
+     * version nobody knows counts as too old.
+     */
+    fun chatServerCode(serverAcceptsEveryLanguage: Boolean): String? = when (this) {
+        de, en -> rawValue
+        nl, ko, es -> serverCode.takeIf { serverAcceptsEveryLanguage }
+    }
+
+    fun chatServerCode(defaults: UserDefaults = UserDefaults.standard): String? =
+        chatServerCode(serverAcceptsEveryLanguage = KnownServerVersion.isAtLeast(chatAllLanguagesMinimumServerVersion, defaults = defaults))
+
     /** The `Accept-Language` of every request. */
     val acceptLanguageHeader: String
         get() = rawValue
@@ -68,6 +81,8 @@ enum class AppLanguage(override val rawValue: String) : RawRepresentable {
         }
 
     companion object {
+        internal const val chatAllLanguagesMinimumServerVersion = "1.46.2"
+
         /** Tests only. */
         @Volatile
         internal var pinned: AppLanguage? = null
@@ -94,4 +109,3 @@ enum class AppLanguage(override val rawValue: String) : RawRepresentable {
 }
 
 // omitted: pinnedPreferredLanguage: a test pins `Locale.getDefault()` instead
-// omitted: chatServerCode, chatAllLanguagesMinimumServerVersion: the bodies of the chat, which comes with the coach package

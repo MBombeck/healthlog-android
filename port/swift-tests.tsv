@@ -451,7 +451,7 @@ HealthLogTests/Stores/LabsStoreTests.swift	HealthLog/Stores/LabsStore.swift	14	o
 HealthLogTests/Stores/LockOverlayTests.swift	HealthLog/App/RootView.swift	4	open
 HealthLogTests/Stores/MeasurementBackdatingTests.swift	HealthLog/Models/Measurement.swift	5	open
 HealthLogTests/Stores/MeasurementBatchUploaderNotifierTests.swift	HealthLog/Models/Measurement.swift	5	open
-HealthLogTests/Stores/MeasurementReminderActionLedgerTests.swift	HealthLog/Stores/MeasurementRemindersStore.swift	14	open
+HealthLogTests/Stores/MeasurementReminderActionLedgerTests.swift	HealthLog/Stores/MeasurementRemindersStore.swift	14	transferred
 HealthLogTests/Stores/MeasurementRemindersStoreTests.swift	HealthLog/Stores/MeasurementRemindersStore.swift	7	open
 HealthLogTests/Stores/MeasurementsAvailabilityArrivalMeasurement.swift	HealthLog/Models/SyncStateDTO.swift	1	open
 HealthLogTests/Stores/MeasurementsAvailabilityRefusalTests.swift	HealthLog/Models/SyncStateDTO.swift	5	open

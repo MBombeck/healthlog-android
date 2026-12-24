@@ -1,6 +1,9 @@
 package dev.healthlog.android.designsystem
 
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.layout.IntrinsicMeasurable
@@ -40,7 +43,11 @@ fun <T> HLAdaptiveSegmentedPicker(
                 SegmentedPicker(options, selection, onSelect, label, Modifier.semantics { contentDescription = title })
             }
         },
-        { MenuPicker(title, options, selection, onSelect, label, wraps = wraps) },
+        {
+            Box(Modifier.heightIn(min = HLHitTarget.minimum), contentAlignment = Alignment.CenterStart) {
+                MenuPicker(title, options, selection, onSelect, label, wraps = wraps)
+            }
+        },
     ),
 )
 
@@ -86,3 +93,4 @@ internal object SegmentFitProbe : MeasurePolicy {
 
 // omitted: selectedLabel, values, labels: the options carry their labels here
 // omitted: menuMinimumScale, Menu, size 0.6: MenuPicker cuts its word in the middle or wraps it
+// inlined: HLSpace.xs 0 of 1, font hlFootnote 0 of 1: MenuPicker draws its word and the arrows

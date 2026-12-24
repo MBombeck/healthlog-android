@@ -72,3 +72,12 @@ unshown	*	IntakeHistoryRow	a view whose words are in no capture since the first 
 unshown	*	MedicationNoteLine	a view whose words are in no capture since the first screens; still to be taken
 unshown	*	MedicationQuickMarkButton	a view whose words are in no capture since the first screens; still to be taken
 unshown	*	PostAuthenticationRouteSteps	a view whose words are in no capture since the first screens; still to be taken
+restless	insights-metric-*	screens.charts.*	a line glides to its new points by composing the chart with those of each frame; to be drawn instead when the metric pages of the next iOS version are transferred
+restless	insights-metric-*	designsystem.HLChart*	a line glides to its new points by composing the chart with those of each frame; to be drawn instead when the metric pages of the next iOS version are transferred
+restless	insights-metric-*	designsystem.hlChartScrub*	a line glides to its new points by composing the chart with those of each frame; to be drawn instead when the metric pages of the next iOS version are transferred
+restless	insights-metric-*	designsystem.Text (*	a line glides to its new points by composing the chart with those of each frame; to be drawn instead when the metric pages of the next iOS version are transferred
+restless	insights-metric-*	designsystem.textStyle*	a line glides to its new points by composing the chart with those of each frame; to be drawn instead when the metric pages of the next iOS version are transferred
+restless	insights-metric-*	designsystem.localizedString*	a line glides to its new points by composing the chart with those of each frame; to be drawn instead when the metric pages of the next iOS version are transferred
+restless	insights-metric-*	designsystem.hlAnimation*	a line glides to its new points by composing the chart with those of each frame; to be drawn instead when the metric pages of the next iOS version are transferred
+restless	*	screens.medications.MedicationLandingScroll*	it only asks how high the banner is, and draws nothing
+restless	insights-metric-*	designsystem.<get-*	a line glides to its new points by composing the chart with those of each frame; to be drawn instead when the metric pages of the next iOS version are transferred

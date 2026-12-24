@@ -1,6 +1,7 @@
 package dev.healthlog.android.stores
 
 import dev.healthlog.android.models.ServerFeatureKeys
+import dev.healthlog.android.models.TreatmentSeriesCapability
 import dev.healthlog.android.repositories.ResolvedSlotsRoute
 import dev.healthlog.android.services.CredentialHostBinding
 import dev.healthlog.android.services.HLLog
@@ -111,6 +112,7 @@ suspend fun AppContainer.reloadEnvironment() {
     ServerFeatureKeys.forget(defaults)
     capabilityFreshness.forget()
     KnownServerVersion.forget(defaults)
+    TreatmentSeriesCapability.forget(defaults)
     api.setEnvironment(resolved)
 }
 

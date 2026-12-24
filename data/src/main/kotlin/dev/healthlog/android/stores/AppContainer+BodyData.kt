@@ -19,6 +19,7 @@ import dev.healthlog.android.repositories.NutrientReadRepository
 import dev.healthlog.android.repositories.OutboxPayloadCiphering
 import dev.healthlog.android.repositories.OutboxQueue
 import dev.healthlog.android.repositories.RecordSettingsRepository
+import dev.healthlog.android.repositories.TreatmentSeriesRepository
 import dev.healthlog.android.repositories.UserThresholdsRepository
 import dev.healthlog.android.repositories.VisitsRepository
 import dev.healthlog.android.repositories.WorkoutRoutesSettingRepository
@@ -66,6 +67,7 @@ class BodyDataContainer internal constructor(
     val recordSettingsRepo = RecordSettingsRepository(api)
     val visitsRepo = VisitsRepository(api = api, swr = swr)
     val encountersRepo = EncountersRepository(api)
+    val treatmentSeriesRepo = TreatmentSeriesRepository(api, defaults)
     val measurementReminderRepo = MeasurementReminderRepository(api)
     val customMetricsRepo = CustomMetricsRepository(api = api, outbox = outbox, swr = swr)
     val userThresholdsRepo = UserThresholdsRepository(api = api, outbox = outbox)

@@ -219,6 +219,10 @@ class EditProfileState(internal val settings: SettingsStore) {
 
         fun isInsurancePath(path: String): Boolean = path == "insuranceNumber" || path == "insuranceNumberCountry" || path == "insuranceGroupNumber"
 
+        /** Silent until someone typed: an empty name is no mistake of the person who just opened the page. */
+        fun displayNameFooterError(displayName: String, hasUserEdited: Boolean): String? =
+            if (hasUserEdited) EditProfileFormValidator.displayNameError(`for` = displayName) else null
+
         /** These say what was wrong right under their field; the others are listed at the end of the page. */
         fun showsRejectionAtField(path: String): Boolean = isInsurancePath(path) || path == "dateOfBirth"
 

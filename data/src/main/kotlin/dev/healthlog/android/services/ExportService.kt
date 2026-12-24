@@ -7,7 +7,6 @@ import dev.healthlog.android.util.RawRepresentable
 import dev.healthlog.android.util.encodeJSON
 import dev.healthlog.android.util.percentDecode
 import dev.healthlog.android.util.trimmingWhitespaces
-import java.time.LocalDate
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.builtins.ByteArraySerializer
 

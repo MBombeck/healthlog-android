@@ -1,5 +1,5 @@
 test	belongs to	cases	status
-HealthLogTests/App/AppLockClockTests.swift	HealthLog/App/AppLockClock.swift	9	open
+HealthLogTests/App/AppLockClockTests.swift	HealthLog/App/AppLockClock.swift	9	transferred
 HealthLogTests/App/ForegroundCoordinatorTests.swift	HealthLog/App/ForegroundCoordinator.swift	5	open
 HealthLogTests/App/HLSceneDelegateTests.swift	HealthLog/App/HLSceneDelegate.swift	6	open
 HealthLogTests/App/LaunchSessionActivationTests.swift	HealthLog/App/HealthLogApp+LaunchSession.swift	22	open
@@ -316,9 +316,9 @@ HealthLogTests/Screens/DashboardInsightCardTitleTests.swift	HealthLog/Models/Das
 HealthLogTests/Screens/DashboardMetricsSectionStateTests.swift	HealthLog/Models/Dashboard.swift	4	open
 HealthLogTests/Screens/DashboardParallaxTests.swift	HealthLog/Models/Dashboard.swift	7	open
 HealthLogTests/Screens/DashboardSyncStatusRenderTests.swift	HealthLog/Models/Dashboard.swift	9	open
-HealthLogTests/Screens/DeleteConfirmationPhraseTests.swift	HealthLog/Screens/Settings/DeleteConfirmationPhrase.swift	3	open
+HealthLogTests/Screens/DeleteConfirmationPhraseTests.swift	HealthLog/Screens/Settings/DeleteConfirmationPhrase.swift	3	transferred
 HealthLogTests/Screens/DeviatingDoseFastPathTests.swift	HealthLog/Screens/Medications/ActiveMedicationRow.swift	5	open
-HealthLogTests/Screens/EditProfileScreenValidationTests.swift	HealthLog/Screens/PersonalSettings/EditProfileScreen.swift	9	open
+HealthLogTests/Screens/EditProfileScreenValidationTests.swift	HealthLog/Screens/PersonalSettings/EditProfileScreen.swift	9	transferred
 HealthLogTests/Screens/FormFixTests.swift	HealthLog/DesignSystem/HLBadge.swift	6	open
 HealthLogTests/Screens/FormInputFormattingTests.swift	HealthLog/DesignSystem/HLBadge.swift	12	open
 HealthLogTests/Screens/FormSaveGateTests.swift	HealthLog/DesignSystem/HLBadge.swift	3	open
@@ -333,7 +333,7 @@ HealthLogTests/Screens/Insights/MetricRangeDeltaTests.swift	HealthLog/Screens/In
 HealthLogTests/Screens/Insights/MoodSheetSizingTests.swift	HealthLog/Models/NotificationPreferences.swift	4	open
 HealthLogTests/Screens/Insights/TrendChipSteadyGlyphTests.swift	HealthLog/Models/InsightsTargetsDTO.swift	1	open
 HealthLogTests/Screens/IntakeHistoryRowTests.swift	HealthLog/Screens/Medications/IntakeHistoryRow.swift	6	open
-HealthLogTests/Screens/IntegrationConnectedStateTests.swift	HealthLog/Screens/Settings/Sub/SettingsIntegrationsScreen.swift	7	open
+HealthLogTests/Screens/IntegrationConnectedStateTests.swift	HealthLog/Screens/Settings/Sub/SettingsIntegrationsScreen.swift	7	transferred
 HealthLogTests/Screens/LogoutConfirmationPolicyTests+CallSites.swift	HealthLog/DesignSystem/LogoutConfirmationModifier.swift	1	open
 HealthLogTests/Screens/LogoutConfirmationPolicyTests.swift	HealthLog/DesignSystem/LogoutConfirmationModifier.swift	4	open
 HealthLogTests/Screens/MeasurementBucketingTests.swift	HealthLog/Models/Measurement.swift	8	open
@@ -396,10 +396,10 @@ HealthLogTests/Screens/ScreenLoadStateTests.swift	HealthLog/Models/SetupState.sw
 HealthLogTests/Screens/ServerAuthStepTests.swift	HealthLog/Screens/Onboarding/ServerAuthStep.swift	8	open
 HealthLogTests/Screens/Settings/DashboardCustomizationDisplayNameTests.swift	HealthLog/Models/Dashboard.swift	4	open
 HealthLogTests/Screens/Settings/MedicalSourcesScreenTests.swift	HealthLog/Screens/Settings/Sub/MedicalSourcesScreen.swift	1	open
-HealthLogTests/Screens/Settings/SettingsLicensesScreenTests.swift	HealthLog/Screens/Settings/Sub/SettingsLicensesScreen.swift	9	open
+HealthLogTests/Screens/Settings/SettingsLicensesScreenTests.swift	HealthLog/Screens/Settings/Sub/SettingsLicensesScreen.swift	9	transferred
 HealthLogTests/Screens/Settings/SettingsServerScreenTests.swift	HealthLog/Screens/Settings/Sub/SettingsServerScreen.swift	7	open
 HealthLogTests/Screens/StateNavigationFixTests.swift	HealthLog/DesignSystem/HLStatusPill.swift	4	open
-HealthLogTests/Screens/SupportInfoReportTests.swift	HealthLog/Screens/Settings/Sub/SupportInfoReport.swift	5	open
+HealthLogTests/Screens/SupportInfoReportTests.swift	HealthLog/Screens/Settings/Sub/SupportInfoReport.swift	5	transferred
 HealthLogTests/Screens/SyncStatusCaptionResolveTests.swift	HealthLog/DesignSystem/SyncStatusCaption.swift	13	open
 HealthLogTests/Server150/ChartContextTests.swift	HealthLog/Models/ChartContext.swift	13	open
 HealthLogTests/Server150/IntegrationOverviewTests.swift	HealthLog/Models/IntegrationOverview.swift	13	open

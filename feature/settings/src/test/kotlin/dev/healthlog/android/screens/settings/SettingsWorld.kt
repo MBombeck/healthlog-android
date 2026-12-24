@@ -1,0 +1,119 @@
+package dev.healthlog.android.screens.settings
+
+import android.content.Context
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.platform.UriHandler
+import androidx.test.core.app.ApplicationProvider
+import dev.healthlog.android.cache.SWRCache
+import dev.healthlog.android.designsystem.NavigationStack
+import dev.healthlog.android.repositories.OutboxStore
+import dev.healthlog.android.repositories.PlainOutboxPayloads
+import dev.healthlog.android.services.InMemoryKeychain
+import dev.healthlog.android.services.KeychainKey
+import dev.healthlog.android.stores.AppContainer
+import dev.healthlog.android.util.AppEnvironment
+import dev.healthlog.android.util.InMemoryUserDefaults
+import dev.healthlog.android.util.UserDefaults
+import java.util.concurrent.CopyOnWriteArrayList
+import okhttp3.Interceptor
+import okhttp3.MediaType.Companion.toMediaType
+import okhttp3.OkHttpClient
+import okhttp3.Protocol
+import okhttp3.Response
+import okhttp3.ResponseBody.Companion.toResponseBody
+import okio.Buffer
+
+/** One request the app sent. */
+data class Asked(val method: String, val path: String, val body: String)
+
+/** The settings of an invented account. The real container talks to it, only the wire is cut. What [answers] does not name is refused. */
+class SettingsWorld(private val answers: Map<String, String> = account) {
+    val asked = CopyOnWriteArrayList<Asked>()
+    val opened = CopyOnWriteArrayList<String>()
+
+    val container: AppContainer = run {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val defaults = InMemoryUserDefaults()
+        UserDefaults.standard = defaults
+        val keychain = InMemoryKeychain(
+            mapOf(
+                KeychainKey.serverURL to "https://health.example.org",
+                KeychainKey.deviceID to "device-1",
+                KeychainKey.authToken to "bearer-1",
+                KeychainKey.refreshToken to "refresh-1",
+                KeychainKey.userID to "user-1",
+            ),
+        )
+        AppContainer(
+            environment = AppEnvironment.resolve(keychain),
+            keychain = keychain,
+            defaults = defaults,
+            networkPathMonitor = { it(true) },
+            openOutboxStore = { OutboxStore.makeInMemory(context, PlainOutboxPayloads()) },
+            openCache = { SWRCache.makeInMemory(context) },
+            webAuthenticationDriver = null,
+            httpClient = OkHttpClient.Builder().addInterceptor(::answer).build(),
+        ).apply { activateStoredSession() }
+    }
+
+    private fun answer(chain: Interceptor.Chain): Response {
+        val request = chain.request()
+        val body = request.body?.let { Buffer().also(it::writeTo).readUtf8() }.orEmpty()
+        val key = "${request.method} ${request.url.encodedPath}"
+        asked += Asked(request.method, request.url.encodedPath, body)
+        val data = answers[key]
+        return Response.Builder()
+            .request(request)
+            .protocol(Protocol.HTTP_1_1)
+            .code(if (data != null) 200 else 422)
+            .message("")
+            .body((data?.let { """{"data":$it,"error":null}""" } ?: """{"data":null,"error":"refused","meta":{"errorCode":"test.refused"}}""").toResponseBody("application/json".toMediaType()))
+            .build()
+    }
+
+    /** The stack of the More tab with [path] on it. */
+    @Composable
+    fun Stack(vararg path: Any) {
+        val router = container.appRouter
+        if (router.morePath.isEmpty()) router.morePath.addAll(path)
+        CompositionLocalProvider(
+            LocalUriHandler provides object : UriHandler {
+                override fun openUri(uri: String) {
+                    opened += uri
+                }
+            },
+        ) { NavigationStack(router.morePath, root = {}, destination = { HlMoreDestinations(it, container) }) }
+    }
+
+    companion object {
+        private const val LADDERS = """{"metricPriority":{"steps":["APPLE_HEALTH","WITHINGS","MANUAL"],"weight":["WITHINGS","APPLE_HEALTH","MANUAL"],"sleep":["WHOOP","APPLE_HEALTH"]}}"""
+
+        val account: Map<String, String> = mapOf(
+            "GET /api/version" to """{"version":"1.51.0","buildSha":"d06ce36","builtAt":"2026-12-19T09:00:00Z","features":[]}""",
+            "GET /api/user/profile" to """{"username":"robin","displayName":"Robin Example","email":"robin@example.org","dateOfBirth":"1984-05-17","gender":"OTHER","heightCm":178,"locale":"en","timezone":"Europe/Berlin","timeFormat":"AUTO","dateFormat":"AUTO","fullName":"Robin Example","insurerName":"Example Health","insuranceNumber":"A123456780","insurerIkNumber":"101575519"}""",
+            "GET /api/auth/me" to """{"unitPreference":"metric","glucoseUnit":"mg/dL","timezone":"Europe/Berlin","modules":{"mood":true,"labs":true,"nutrients":false,"mcp":true,"timeline":true},"moduleAccess":{"imaging":"unavailable"},"coachReasoning":{"level":"low","preference":"low","maxLevel":"medium","available":true,"offIsReal":true},"ai":{"capabilities":{"coach":{"available":true,"onDeviceAllowed":false}},"usage":{"level":"standard","preference":"standard","source":"user","options":[{"level":"frugal","allowed":true,"estimatedTokensPerDay":4000},{"level":"standard","allowed":true,"estimatedTokensPerDay":21000},{"level":"full","allowed":false}],"measuredTokensPerDay":18200,"measuredDays":7}}}""",
+            "GET /api/auth/me/mfa" to """{"totp":{"enabled":true},"recoveryCodesRemaining":7,"webauthn":[{"id":"k1","name":"Blue key","createdAt":"2026-08-02T10:00:00.000Z"}],"passkeyNudgeDismissed":true,"proofMethods":["totp","password"]}""",
+            "GET /api/auth/passkeys" to """[{"id":"p1","name":"Laptop","credentialDeviceType":"multiDevice","createdAt":"2026-06-01T10:00:00.000Z","lastUsedAt":"2026-11-28T07:00:00.000Z"},{"id":"p2","credentialDeviceType":"singleDevice","createdAt":"2026-10-11T10:00:00.000Z"}]""",
+            "GET /api/auth/me/sessions" to """{"sessions":[{"id":"s1","device":"HealthLog for Android","location":"Bochum, Germany","ipMasked":"203.0.113.x","lastActiveAt":"2026-11-30T09:20:00.000Z","createdAt":"2026-11-20T09:00:00.000Z","isCurrent":true},{"id":"s2","device":"Firefox on Linux","ipMasked":"198.51.100.x","createdAt":"2026-11-02T09:00:00.000Z"}]}""",
+            "GET /api/tokens" to """[{"id":"t1","name":"Kitchen display","permissions":["health:read"],"createdAt":"2026-09-01T10:00:00.000Z","lastUsedAt":"2026-11-29T10:00:00.000Z"},{"id":"t2","name":"Old script","permissions":["health:read","health:write"],"createdAt":"2026-02-01T10:00:00.000Z","revoked":true}]""",
+            "GET /api/mcp/connections" to """[{"id":"c1","clientName":"Desk assistant","scope":"health:read health:write","createdAt":"2026-10-01T10:00:00.000Z","lastUsedAt":"2026-11-30T08:00:00.000Z"}]""",
+            "GET /api/mcp/tokens" to """[{"id":"m1","name":"My health dashboard","permissions":["health:read"],"createdAt":"2026-11-01T10:00:00.000Z"}]""",
+            "GET /api/auth/me/health-score-config" to """{"pillars":["BLOOD_PRESSURE","ACTIVITY","SLEEP","WELLBEING"],"excludedPillars":["GLYCAEMIA","ADIPOSITY","LIPIDS"],"hasSelection":true,"version":2,"updatedAt":"2026-11-01T10:00:00.000Z"}""",
+            "GET /api/auth/me/source-priority" to LADDERS,
+            "PUT /api/auth/me/source-priority" to LADDERS,
+            "GET /api/withings/status" to """{"connected":true,"configured":true,"lastSyncedAt":"2026-11-30T08:10:00.000Z","health":{"state":"action_required","reason":"reauth_required","since":"2026-11-29T20:00:00.000Z","action":"reconnect"}}""",
+            "GET /api/whoop/status" to """{"connected":false,"configured":false}""",
+            "GET /api/oura/status" to """{"connected":true,"configured":true,"lastSyncedAt":"2026-11-30T08:30:00.000Z","health":{"state":"limited","reason":"plan_limited","unavailable":[{"item":"HRV","cause":"plan"},{"item":"SpO2","cause":"plan"}]}}""",
+            "GET /api/oura/credentials" to """{"hasCredentials":true}""",
+            "GET /api/polar/status" to """{"connected":false,"configured":true}""",
+            "GET /api/polar/credentials" to """{"hasCredentials":false}""",
+            "GET /api/strava/status" to """{"connected":false,"configured":true}""",
+            "GET /api/fitbit/status" to """{"connected":false}""",
+            "GET /api/nightscout/status" to """{"connected":false}""",
+            "GET /api/integrations/status" to """{"integrations":[{"integration":"dawarich","connected":true,"health":{"state":"ok","reason":"data_arriving"}}],"fitbitRemovalNotice":true}""",
+            "GET /api/user/ai-provider" to """{"provider":"OPENAI","model":"gpt-5","hasOpenaiKey":true,"openaiKeyPreview":"…f7a1","aiAvailable":true,"managedBy":"user"}""",
+        )
+    }
+}

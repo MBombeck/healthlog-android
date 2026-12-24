@@ -23,7 +23,6 @@ import dev.healthlog.android.designsystem.HlFocusOnSettle
 import dev.healthlog.android.designsystem.Text
 import dev.healthlog.android.designsystem.localizedString
 import dev.healthlog.android.models.auth.ChangePasswordValidation
-import dev.healthlog.android.stores.AccountSecurityStore
 import dev.healthlog.android.stores.AppContainer
 import dev.healthlog.android.stores.ChangePasswordOutcome
 

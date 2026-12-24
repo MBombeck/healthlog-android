@@ -47,13 +47,13 @@ internal class AppLock(private val container: AppContainer) {
         val locks = clock.authPhaseChanged(to = phase, lockEnabled = lockEnabled)
         if (locks) locked = true
         // Nobody is signed in: there is nothing to lock, and the sign-in must be there.
-        if (phase !is AuthStore.Phase.Authenticated) locked = false
+        if (!phase.isUnlockEligible) locked = false
         return locks
     }
 
     /** Whether the phone has to ask now. */
     fun scenePhaseChanged(to: ScenePhase): Boolean {
-        val eligible = phase is AuthStore.Phase.Authenticated
+        val eligible = phase.isUnlockEligible
         if (to == ScenePhase.active && !(eligible && lockEnabled)) locked = false
         val locks = clock.scenePhaseChanged(to, now = HLClock.now(), eligible = eligible, lockEnabled = lockEnabled, lockBusy = locked || unlockInFlight)
         if (locks) locked = true

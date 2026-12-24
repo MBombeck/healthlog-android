@@ -43,7 +43,9 @@ private class ViewThatFitsPolicy(private val choose: (Int) -> Unit) : MeasurePol
         if (measurables.isEmpty()) return layout(constraints.minWidth, constraints.minHeight) {}
         val index = fitting(measurables, constraints.maxWidth)
         choose(index)
-        val form = measurables[index].measure(constraints)
+        // All are measured though one is placed. A form that was shown before and is left out now asks to be measured
+        // again and again within one frame, and the app stands still.
+        val form = measurables.map { it.measure(constraints) }[index]
         return layout(form.width, form.height) { form.place(0, 0) }
     }
 

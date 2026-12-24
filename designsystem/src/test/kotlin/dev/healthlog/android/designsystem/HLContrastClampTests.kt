@@ -11,6 +11,20 @@ class HLContrastClampTests {
     @After
     fun light() {
         HLAppearance.colorScheme = ColorScheme.light
+        HLAppearance.increasesContrast = false
+    }
+
+    /** The second pair of values of a colour set, from iOS 1.7.3 on. */
+    @Test
+    fun `with more contrast the quiet texts and the colours of a state are stronger`() {
+        for (scheme in ColorScheme.entries) {
+            HLAppearance.colorScheme = scheme
+            HLAppearance.increasesContrast = false
+            val (secondary, tertiary) = HLText.secondary.alpha to HLText.tertiary.alpha
+            HLAppearance.increasesContrast = true
+            assertTrue("$scheme", HLText.secondary.alpha > secondary && HLText.tertiary.alpha > tertiary)
+        }
+        assertEquals(listOf(Color(hex = 0x7D2B29), Color(hex = 0xFF9999)), ColorScheme.entries.map { HLColorAssets.StatusBad.resolve(it) })
     }
 
     private fun ratioAgainstCanvas(scheme: ColorScheme, candidate: () -> Color): Double {

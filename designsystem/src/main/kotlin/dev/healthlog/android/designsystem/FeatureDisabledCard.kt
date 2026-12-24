@@ -25,7 +25,7 @@ fun FeatureDisabledCard(modifier: Modifier = Modifier, variant: FeatureDisabledC
             Image("moon.zzz", Modifier.clearAndSetSemantics {}, font.weight(Font.Weight.regular), HLText.tertiary)
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(HLSpace.xxs)) {
                 Text(localizedString("feature_disabled.title"), font = Font.hlHeadline, foregroundStyle = HLText.secondary)
-                if (reason != null) Text(reason, font = Font.hlSubhead, foregroundStyle = HLText.tertiary)
+                if (reason != null) Text(reason, font = Font.hlSubhead, foregroundStyle = HLText.secondary)
             }
         }
     }

@@ -22,6 +22,7 @@ import androidx.compose.foundation.pager.PagerState
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -81,6 +82,9 @@ import kotlin.math.abs
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.launch
+
+/** The first day of `\.calendar`, where somebody has named one. Null: the language decides. */
+val LocalCalendarFirstDay = compositionLocalOf<DayOfWeek?> { null }
 
 /** `DatePickerComponents` */
 enum class DatePickerComponent { date, hourAndMinute }
@@ -213,7 +217,7 @@ private fun CalendarMonth(selected: LocalDate, earliest: LocalDate?, latest: Loc
     var choosesMonth by remember { mutableStateOf(false) }
     val turning = rememberCoroutineScope()
     val chooseMonth = stringResource(R.string.calendar_choose_month)
-    val firstDay = WeekFields.of(locale).firstDayOfWeek
+    val firstDay = LocalCalendarFirstDay.current ?: WeekFields.of(locale).firstDayOfWeek
     Column(Modifier.width(320.dp).padding(HLSpace.lg), verticalArrangement = Arrangement.spacedBy(HLSpace.sm)) {
         Row(Modifier.heightIn(min = HLHitTarget.minimum), verticalAlignment = Alignment.CenterVertically) {
             Button({ choosesMonth = !choosesMonth }, Modifier.semantics { onClick(chooseMonth, null) }) {

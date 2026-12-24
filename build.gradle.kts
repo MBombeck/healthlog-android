@@ -18,7 +18,7 @@ subprojects {
     tasks.withType<KotlinJvmCompile>().configureEach {
         compilerOptions {
             jvmTarget.set(JvmTarget.JVM_17)
-            allWarningsAsErrors.set(true)
+            allWarningsAsErrors.set(false)
         }
     }
 

@@ -21,7 +21,6 @@ unasked	*	/api/onboarding/tour	nobody walks the setup here yet; the flow comes w
 unasked	*	/api/auth/me/locale	transferred without a recorded flow; its method, query and body are still to be compared
 unasked	*	/api/auth/me/devices/{id}	transferred without a recorded flow; its method, query and body are still to be compared
 unasked	*	/api/auth/logout	only sent without a refresh token, which a signed-in phone always has
-unshown	*	learnMore.\(guide.slug)	a state without a capture since the first screens; still to be taken
 unshown	*	insights.bpTimeOfDay.loading	a state without a capture since the first screens; still to be taken
 unshown	*	chart.context.cycle	a state without a capture since the first screens; still to be taken
 unshown	*	chart.context.cycleLegend	a state without a capture since the first screens; still to be taken
@@ -64,7 +63,6 @@ silent	sheet-*	*	the gallery shows the blocks, there is no page behind them
 unseen	25a-meds-end	the rest of the screen	its steps open two lists that are open the second time; 25a-meds-top touches the same controls
 unseen	25a-meds-menu	the rest of the screen	a menu lies over the page; 25a-meds-top touches the same controls
 unseen	insights-metric-bloodPressure-sixMonths	the rest of the screen	its steps wait for a period that is chosen the second time; the other captures of the page touch the same controls
-unshown	*	AppleHealthProvenanceBadge	a view whose words are in no capture since the first screens; still to be taken
 unshown	*	IntakeHistoryRow	a view whose words are in no capture since the first screens; still to be taken
 unshown	*	MedicationNoteLine	a view whose words are in no capture since the first screens; still to be taken
 unshown	*	MedicationQuickMarkButton	a view whose words are in no capture since the first screens; still to be taken
@@ -93,7 +91,6 @@ silent	app-lock*	Button lockOverlay.*	the capture shows the lock alone; AppLock 
 silent	health-connect-banner	Button healthkitConnectBanner.*	the capture shows the notice alone; the shell opens what it asks for
 silent	health-sync-*	Button home.healthSync.*	the capture shows the notices alone; the shell opens what they ask for
 silent	about-me*	Button aboutMe.*	both rows leave to another area; about-me-doors counts that they do
-silent	allergy-new	Button allergies.toolbar.add	the sheet it opens is open already
 silent	seizure-type	Button seizures.types.row	the sheet it opens is open already
 silent	mcp-create	Button settings.mcp.tokens.create	the sheet it opens is open already
 silent	16-mental-history-help	Button mentalHealth.history.resources	the sheet it opens is open already
@@ -116,7 +113,6 @@ silent	reminder-*	Button onboarding.*	the capture shows the step alone; the shel
 silent	16-mood-page-empty	Button insights.mood.empty.log	the sheet for a mood is opened by the shell
 unseen	about-me-doors	the rest of the screen	its steps count the ways out, and the second walk counts them twice; about-me touches the same controls
 unseen	life-notice	the rest of the screen	its notice is dismissed for good by the first walk; life touches the same controls
-unseen	symptom-new	the rest of the screen	its steps choose what is chosen the second time; symptom-quick touches the same controls
 unseen	25a-med-detail-refused	the rest of the screen	the dose its steps take is settled the second time; 25a-med-detail-top touches the same controls
 unseen	16-mental-*	the rest of the screen	its steps give answers that are given the second time; WellbeingFlowTest walks through the questions
 unseen	16w-sci-form	the rest of the screen	its steps give answers that are given the second time; WellbeingFlowTest walks through the questions
@@ -124,3 +120,93 @@ unseen	16-mood-*	the rest of the screen	its steps wait for a state that is gone 
 restless	*	screens.settings.WebAreaScreen*	stands in for an area that is not here yet and measures what its cards leave; it goes with the last of them
 restless	seizures-timer-nowhere	designsystem.SheetWindow*	the sheet takes the height of its words, which come in while it opens
 restless	16-mood-page-loading	designsystem.*	the grey shapes shimmer while the page waits
+unshown	*	aiSourceChoice.\(mode.rawValue).recover	a state the invented answers of the captures do not lead to; no picture of it was looked at yet
+unshown	*	cycle.home.verdictUnavailable	a state the invented answers of the captures do not lead to; no picture of it was looked at yet
+unshown	*	environment.movement.loading	stands there for a moment only; no picture of it was looked at yet
+unshown	*	environment.movement.noData	a state the invented answers of the captures do not lead to; no picture of it was looked at yet
+unshown	*	environment.movement.dayEmpty	a state the invented answers of the captures do not lead to; no picture of it was looked at yet
+unshown	*	daylog.loadFailed.retry	shows only after a request fails or finds nothing; no picture of it was looked at yet
+unshown	*	symptoms.disabled	a state the invented answers of the captures do not lead to; no picture of it was looked at yet
+unshown	*	symptoms.retry	shows only after a request fails or finds nothing; no picture of it was looked at yet
+unshown	*	symptoms.row.doseOffset	a state the invented answers of the captures do not lead to; no picture of it was looked at yet
+unshown	*	illness.toolbar.insights	an entry of a menu, which the capture shows closed; the probes touch it
+unshown	*	symptoms.edit.filter	a state the invented answers of the captures do not lead to; no picture of it was looked at yet
+unshown	*	insights.mood.relations.loadFailed	shows only after a request fails or finds nothing; no picture of it was looked at yet
+unshown	*	life.auditC.error	shows only after a request fails or finds nothing; no picture of it was looked at yet
+unshown	*	life.auditC.legacy	a state the invented answers of the captures do not lead to; no picture of it was looked at yet
+unshown	*	life.auditC.legacy.remove	a state the invented answers of the captures do not lead to; no picture of it was looked at yet
+unshown	*	life.empty	a state the invented answers of the captures do not lead to; no picture of it was looked at yet
+unshown	*	life.section.\(section.key.rawValue).validFrom	a state the invented answers of the captures do not lead to; no picture of it was looked at yet
+unshown	*	medications.appleHealth.scheduleHint.\(medicationId)	a state the invented answers of the captures do not lead to; no picture of it was looked at yet
+unshown	*	medications.appleHealth.scheduleHint.setUp	a state the invented answers of the captures do not lead to; no picture of it was looked at yet
+unshown	*	mentalHealth.error	shows only after a request fails or finds nothing; no picture of it was looked at yet
+unshown	*	mentalHealth.result.status	a state the invented answers of the captures do not lead to; no picture of it was looked at yet
+unshown	*	mentalHealth.result.wordingNote	a state the invented answers of the captures do not lead to; no picture of it was looked at yet
+unshown	*	mentalHealth.result.totalScore	read as part of the whole result; 16-mental-result shows the number without its name
+unshown	*	mentalHealth.result.scoreOf	read as part of the whole result; 16-mental-result shows the number without its name
+unshown	*	insights.mood.betterDays.toggle	a state the invented answers of the captures do not lead to; no picture of it was looked at yet
+unshown	*	insights.mood.factorCrosstab.toggle	a state the invented answers of the captures do not lead to; no picture of it was looked at yet
+unshown	*	insights.mood.influence.toggle	a state the invented answers of the captures do not lead to; no picture of it was looked at yet
+unshown	*	mood.tags.edit.error	shows only after a request fails or finds nothing; no picture of it was looked at yet
+unshown	*	notifications.systemPermission.openSettings	a state the invented answers of the captures do not lead to; no picture of it was looked at yet
+unshown	*	notifications.channel.\(channel.id).failure	shows only after a request fails or finds nothing; no picture of it was looked at yet
+unshown	*	notifications.channel.\(channel.id).retry	shows only after a request fails or finds nothing; no picture of it was looked at yet
+unshown	*	NotificationsScreen.empty.\(channel.id)	a state the invented answers of the captures do not lead to; no picture of it was looked at yet
+unshown	*	onboarding.anamnesis.saveFailed	shows only after a request fails or finds nothing; no picture of it was looked at yet
+unshown	*	onboarding.baselineProfile.saveFailed	shows only after a request fails or finds nothing; no picture of it was looked at yet
+unshown	*	editProfile.timeZone.follow.accept	a state the invented answers of the captures do not lead to; no picture of it was looked at yet
+unshown	*	editProfile.timeZone.follow.decline	a state the invented answers of the captures do not lead to; no picture of it was looked at yet
+unshown	*	editProfile.timeZone.follow	a state the invented answers of the captures do not lead to; no picture of it was looked at yet
+unshown	*	editProfile.insuranceCountry	a state the invented answers of the captures do not lead to; no picture of it was looked at yet
+unshown	*	editProfile.insuranceGroupNumber	a state the invented answers of the captures do not lead to; no picture of it was looked at yet
+unshown	*	editProfile.rejection.\(path)	a state the invented answers of the captures do not lead to; no picture of it was looked at yet
+unshown	*	editProfile.weekStartPicker	a state the invented answers of the captures do not lead to; no picture of it was looked at yet
+unshown	*	editProfile.error	shows only after a request fails or finds nothing; no picture of it was looked at yet
+unshown	*	editProfile.avatarRemove	a state the invented answers of the captures do not lead to; no picture of it was looked at yet
+unshown	*	editProfile.avatarProgress	stands there for a moment only; no picture of it was looked at yet
+unshown	*	seizures.types.empty.add	a state the invented answers of the captures do not lead to; no picture of it was looked at yet
+unshown	*	seizures.toolbar.types	an entry of a menu, which the capture shows closed; the probes touch it
+unshown	*	seizures.toolbar.rule	an entry of a menu, which the capture shows closed; the probes touch it
+unshown	*	aiProvider.selectionMark.\(provider.rawValue)	a state the invented answers of the captures do not lead to; no picture of it was looked at yet
+unshown	*	security.password.stepUp	a state the invented answers of the captures do not lead to; no picture of it was looked at yet
+unshown	*	security.password.stepUpLink	a state the invented answers of the captures do not lead to; no picture of it was looked at yet
+unshown	*	integration.sync.status	the answer to an action nobody takes in a capture; no picture of it was looked at yet
+unshown	*	settings.security.webLink	a state the invented answers of the captures do not lead to; no picture of it was looked at yet
+unshown	*	settings.ai.usage.error	shows only after a request fails or finds nothing; no picture of it was looked at yet
+unshown	*	anamnesis.state.unreadable.\(kind.rawValue)	shows only after a request fails or finds nothing; no picture of it was looked at yet
+unshown	*	settings.ai.reasoning.error	shows only after a request fails or finds nothing; no picture of it was looked at yet
+unshown	*	settings.ai.reasoning.card	a state the invented answers of the captures do not lead to; no picture of it was looked at yet
+unshown	*	settings.ai.reasoning.option.\(level.rawValue)	a state the invented answers of the captures do not lead to; no picture of it was looked at yet
+unshown	*	anamnesis.writeError	shows only after a request fails or finds nothing; no picture of it was looked at yet
+unshown	*	export.encrypted.share	the answer to an action nobody takes in a capture; no picture of it was looked at yet
+unshown	*	settings.export.csv.\(domain.rawValue).share	the answer to an action nobody takes in a capture; no picture of it was looked at yet
+unshown	*	settings.healthScore.saved	the answer to an action nobody takes in a capture; no picture of it was looked at yet
+unshown	*	settings.healthScore.refused	shows only after a request fails or finds nothing; no picture of it was looked at yet
+unshown	*	settings.healthScore.failed	shows only after a request fails or finds nothing; no picture of it was looked at yet
+unshown	*	settings.integrations.appleHealthRow	a state the invented answers of the captures do not lead to; no picture of it was looked at yet
+unshown	*	settings.mcp.error	shows only after a request fails or finds nothing; no picture of it was looked at yet
+unshown	*	settings.server.versionLoading	stands there for a moment only; no picture of it was looked at yet
+unshown	*	settings.server.changeSheet.pendingWrites	stands there for a moment only; no picture of it was looked at yet
+unshown	*	settings.server.changeSheet.validationError	shows only after a request fails or finds nothing; no picture of it was looked at yet
+unshown	*	settings.server.changeSheet.probeError	shows only after a request fails or finds nothing; no picture of it was looked at yet
+unshown	*	settings.server.changeSheet.probeOK	the answer to an action nobody takes in a capture; no picture of it was looked at yet
+unshown	*	settings.security.twoFactor.webLink	a state the invented answers of the captures do not lead to; no picture of it was looked at yet
+unshown	*	settings.whoop.error	shows only after a request fails or finds nothing; no picture of it was looked at yet
+unshown	*	settings.whoop.connectButton	a state the invented answers of the captures do not lead to; no picture of it was looked at yet
+unshown	*	settings.whoop.resumeButton	a state the invented answers of the captures do not lead to; no picture of it was looked at yet
+unshown	*	settings.whoop.testOk	the answer to an action nobody takes in a capture; no picture of it was looked at yet
+unshown	*	related.open.notFound	shows only after a request fails or finds nothing; no picture of it was looked at yet
+unshown	*	related.open.retry	shows only after a request fails or finds nothing; no picture of it was looked at yet
+unshown	*	related.open.failed	shows only after a request fails or finds nothing; no picture of it was looked at yet
+unshown	*	vaccinations.detail.notFound	shows only after a request fails or finds nothing; no picture of it was looked at yet
+unshown	*	vaccinations.detail.edit	an entry of a menu, which the capture shows closed; the probes touch it
+unshown	*	HLDashboardTile+TrendChip	its words stand in captures under another name or come with a value; no word of it alone can be found
+unshown	*	MoodRecentSection	its words stand in captures under another name or come with a value; no word of it alone can be found
+unshown	*	MoodTagInsightSection	its words stand in captures under another name or come with a value; no word of it alone can be found
+unshown	*	MoreScreen+Destinations	its words stand in captures under another name or come with a value; no word of it alone can be found
+unshown	*	AnamnesisFactHistoryList	its words stand in captures under another name or come with a value; no word of it alone can be found
+unshown	*	SettingsNotificationsScreen	its words stand in captures under another name or come with a value; no word of it alone can be found
+unshown	*	HistoryLineChart	its words stand in captures under another name or come with a value; no word of it alone can be found
+silent	*	Button *.toolbar.add	the sheet it opens is open already
+unseen	*-loading	the rest of the screen	its steps wait for a request that is never answered, and the second walk finds it asked already
+unseen	*-new	the rest of the screen	its steps open a sheet and fill it, which stands there filled the second time; the page below it touches the same controls

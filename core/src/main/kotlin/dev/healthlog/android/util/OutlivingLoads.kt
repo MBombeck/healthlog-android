@@ -55,9 +55,11 @@ class OutlivingLoads {
     suspend fun settle(within: Long = 1_000) {
         val own = current.get()
         val deadline = System.nanoTime() + within * 1_000_000
-        while (running.keys.any { it != own } && System.nanoTime() < deadline) {
-            // The caller's own end does not cut the wait short.
-            withContext(NonCancellable + Dispatchers.Default) { delay(5) }
+        // A sign-out from within a load runs in a task that was just cancelled itself; its wait and what follows must go on.
+        withContext(NonCancellable) {
+            while (running.keys.any { it != own } && System.nanoTime() < deadline) {
+                withContext(Dispatchers.Default) { delay(5) }
+            }
         }
     }
 

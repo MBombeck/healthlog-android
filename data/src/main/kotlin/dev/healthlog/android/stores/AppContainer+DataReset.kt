@@ -1,11 +1,16 @@
 package dev.healthlog.android.stores
 
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.withContext
+
 /** The account stays, so what belongs to it and not to its data stays with it. */
 private fun survivesDataReset(clearable: LogoutClearable): Boolean =
     clearable is DisclaimerAckStore || clearable is MfaEnrollmentGateStore || clearable is SessionsStore
 
-/** After the server deleted the data: everything this device still holds of it goes too, the unsent writes included. */
-suspend fun AppContainer.wipeLocalDataAfterServerReset() {
+/** After the server deleted the data: everything this device still holds of it goes too, the unsent writes included. To the end, as at a sign-out. */
+suspend fun AppContainer.wipeLocalDataAfterServerReset() = withContext(NonCancellable) { wipeData() }
+
+private suspend fun AppContainer.wipeData() {
     endReadsAndPurgeCaches()
     api.purgeCachedResponses()
     outbox.clearAll()

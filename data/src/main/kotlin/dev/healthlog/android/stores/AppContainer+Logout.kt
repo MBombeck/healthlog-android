@@ -18,6 +18,8 @@ import dev.healthlog.android.util.nilIfEmpty
 import dev.healthlog.android.util.tryOrNull
 import dev.healthlog.android.util.url
 import dev.healthlog.android.widgetshared.MedicationCapabilities
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.withContext
 
 /** Why the device forgets the account. */
 enum class LogoutReason {
@@ -50,8 +52,14 @@ val AppContainer.logoutClearables: List<LogoutClearable>
         withingsIntegrationStore, whoopIntegrationStore, ouraIntegrationStore, polarIntegrationStore, fitbitIntegrationStore, stravaIntegrationStore, nightscoutIntegrationStore,
     ) + bodyData.logoutClearables + overview.logoutClearables
 
-/** The one wipe, whatever the reason. */
-suspend fun AppContainer.performFullLocalLogout(reason: LogoutReason) {
+/**
+ * The one wipe, whatever the reason. Nothing cuts it short: a refused token may
+ * be found out by a load this very wipe ends, or by a page that goes away with
+ * the session, and half a wipe leaves the rest of the account behind.
+ */
+suspend fun AppContainer.performFullLocalLogout(reason: LogoutReason) = withContext(NonCancellable) { wipeEverything(reason) }
+
+private suspend fun AppContainer.wipeEverything(reason: LogoutReason) {
     // Nothing under way may write any more.
     authenticatedSessionRegistry.invalidate()
     overview.cancelDailyReload()

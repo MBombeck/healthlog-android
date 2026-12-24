@@ -30,6 +30,7 @@ import dev.healthlog.android.util.AppEnvironment
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.HLError
 import dev.healthlog.android.util.InMemoryUserDefaults
+import dev.healthlog.android.util.OutlivingLoads
 import dev.healthlog.android.util.ProfileTimeZoneBox
 import dev.healthlog.android.util.URL
 import dev.healthlog.android.util.absoluteString
@@ -425,8 +426,8 @@ class AppContainerTest {
     // MARK: - The address could not be read at the start
 
     /** As the app is built when the Keystore gives no answer: no address, though the session is there. */
-    private fun containerWithoutAddress(keychain: KeychainStoring) = AppContainer(
-        environment = AppEnvironment(baseURL = null, bundleID = "dev.healthlog.app", appVersion = "1.7.0", buildNumber = "1"),
+    private fun containerWithoutAddress(keychain: KeychainStoring, isSealed: Boolean = false) = AppContainer(
+        environment = AppEnvironment(baseURL = null, bundleID = "dev.healthlog.app", appVersion = "1.7.0", buildNumber = "1", isAddressSealed = isSealed),
         keychain = keychain,
         defaults = defaults,
         networkPathMonitor = { onUpdate -> onUpdate(NetworkPath(true)) },
@@ -493,6 +494,40 @@ class AppContainerTest {
         assertTrue("$error", error != null)
         assertEquals(1, container.outbox.pendingCount())
         assertEquals("bearer-1", inner.getString(KeychainKey.authToken))
+    }
+
+    /** The phone has not been unlocked since it started: the address is there and cannot be read. */
+    @Test
+    fun `an address the Keystore holds back is read again and not asked for`() = onMain {
+        val inner = keychain(server)
+        var isSealed = true
+        val sealed = object : KeychainStoring by inner {
+            override fun getData(forKey: String) = if (isSealed) null else inner.getData(forKey)
+            override fun getString(forKey: String) = if (isSealed) null else inner.getString(forKey)
+            override fun readData(forKey: String) = if (isSealed) KeychainRead.Unavailable("locked") else inner.readData(forKey)
+        }
+        val container = containerWithoutAddress(sealed, isSealed = true)
+        assertTrue("it is there, it could not be read", container.backendAvailability.hasServerAddress)
+        assertFalse(container.resolveSealedEnvironment())
+        assertNull(container.environment.baseURL)
+        isSealed = false
+        assertTrue(container.resolveSealedEnvironment())
+        assertEquals(server.baseURL, container.environment.baseURL)
+        assertFalse(container.environment.isAddressSealed)
+        assertTrue(container.backendAvailability.hasServerAddress)
+    }
+
+    /** A load that outlives its page finds the token refused. The wipe ends that load, and must not end with it. */
+    @Test
+    fun `a wipe begun by a load it ends goes through`() = onMain {
+        val container = container(keychain(server))
+        container.authStore.bootstrap()
+        container.loadEverything()
+        assertTrue(container.medicationsStore.medications.isNotEmpty())
+        OutlivingLoads.shared.start { container.performFullLocalLogout(LogoutReason.tokenExpired) }.join()
+        assertEquals(emptyList<Any>(), container.medicationsStore.medications)
+        assertEquals(0, shelf.rowCount())
+        assertTrue(OutlivingLoads.shared.isIdle)
     }
 
     @Test

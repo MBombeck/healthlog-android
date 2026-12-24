@@ -1,7 +1,9 @@
 package dev.healthlog.android.stores
 
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.referentialEqualityPolicy
 import androidx.compose.runtime.setValue
 import dev.healthlog.android.cache.CacheKey
 import dev.healthlog.android.cache.MedicationDayKey
@@ -17,6 +19,7 @@ import dev.healthlog.android.models.MedicationComplianceSummaryEntry
 import dev.healthlog.android.models.MedicationIntake
 import dev.healthlog.android.models.MedicationListLayout
 import dev.healthlog.android.repositories.MedicationsRepository
+import dev.healthlog.android.repositories.SeenIntake
 import dev.healthlog.android.repositories.compliance
 import dev.healthlog.android.repositories.complianceSummary
 import dev.healthlog.android.repositories.todayListAsOf
@@ -74,7 +77,13 @@ class MedicationsStore(
         internal set
     var isLoading by mutableStateOf(false)
         private set
-    var error: HLError? by mutableStateOf(null)
+
+    /** The same refusal once more is a new one: a page that has shown the first has to show the second. */
+    var error: HLError? by mutableStateOf<HLError?>(null, referentialEqualityPolicy())
+        internal set
+
+    /** Counts the refusals of writes that waited. An open page of a medication watches it. */
+    var refusedFromQueue by mutableIntStateOf(0)
         internal set
     var isShowingStaleCache by mutableStateOf(false)
         private set
@@ -234,7 +243,7 @@ class MedicationsStore(
     private suspend fun loadDirect(sessionLease: AuthenticatedSessionLease) {
         if (!authenticatedEffectIsCurrent(sessionLease)) return
         isLoading = true
-        error = null
+        error = contract.refusal
         try {
             // Each answer counts for itself: one that fails does not take back what came before it.
             supervisorScope {
@@ -288,7 +297,7 @@ class MedicationsStore(
             when (state) {
                 is SWRState.Empty -> {
                     isLoading = true
-                    error = null
+                    error = contract.refusal
                 }
                 is SWRState.Cached -> {
                     isLoading = false
@@ -298,7 +307,7 @@ class MedicationsStore(
                 }
                 is SWRState.Fresh -> {
                     isLoading = false
-                    error = null
+                    error = contract.refusal
                     if (superseded) return@collect
                     show(state.value, isStale = false)
                     reconcileSpeziSchedulerIfAvailable()
@@ -428,6 +437,7 @@ class MedicationsStore(
         complianceCardSnapshots = emptyMap()
         failedComplianceFetchIDs = emptySet()
         error = null
+        refusedFromQueue = 0
         isLoading = false
         isShowingStaleCache = false
         inFlightMarkIDs = emptySet()
@@ -540,6 +550,12 @@ class MedicationsStore(
         /** The undo names the dose by it and removes no other one. */
         val idempotencyKey: String? = null,
         val syncVersion: Int? = null,
+        /** The row a mark of a row was answered with. A dose the server put on another slot has another one. */
+        val serverRowID: String? = null,
+        /** For a dose that waits: false when it certainly never left this device. */
+        val mayHaveLanded: Boolean = true,
+        /** What the mark said. The undo takes back that and nothing somebody has put in its place. */
+        val sent: SeenIntake,
     ) {
         sealed interface Kind {
             data class RealIntake(val snapshot: MedicationIntake) : Kind
@@ -560,6 +576,9 @@ class MedicationsStore(
         val queuedOperationID: UUID? = null,
         val idempotencyKey: String? = null,
         val syncVersion: Int? = null,
+        val mayHaveLanded: Boolean = true,
+        /** What went out. Null when nothing did. */
+        val sent: SeenIntake? = null,
     )
 
     companion object {

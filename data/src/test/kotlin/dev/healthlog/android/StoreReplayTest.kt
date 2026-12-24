@@ -13,6 +13,8 @@ import dev.healthlog.android.repositories.MeasurementsRepository
 import dev.healthlog.android.repositories.MedicationTherapyLogRepository
 import dev.healthlog.android.repositories.MedicationsRepository
 import dev.healthlog.android.repositories.MetricInsightsRepository
+import dev.healthlog.android.repositories.SeenIntake
+import dev.healthlog.android.repositories.remember
 import dev.healthlog.android.services.ReachabilityProviding
 import dev.healthlog.android.stores.ChartDetailRange
 import dev.healthlog.android.stores.ChartDetailStore
@@ -51,7 +53,6 @@ import dev.healthlog.android.stores.update
 import dev.healthlog.android.stores.verlaufGlyphs
 import dev.healthlog.android.util.Calendar
 import dev.healthlog.android.util.HLError
-import dev.healthlog.android.util.InMemoryUserDefaults
 import dev.healthlog.android.util.LocaleFormats
 import dev.healthlog.android.util.rounded
 import dev.healthlog.android.util.swiftDescription
@@ -105,7 +106,7 @@ class StoreReplayTest : ReplayTest() {
         val swr = SWRCoordinator(SWRCache.makeInMemory(context), Online)
         val undo = UndoCoordinator()
         val ledger = ResolvedDoseLedger(url = folder.root.resolve("ledger.json"))
-        val defaults = InMemoryUserDefaults()
+        val defaults = capabilities()
         val repo = MedicationsRepository(w.api, w.outbox, swr = swr, ownDoseLedger = ledger, capabilityDefaults = defaults)
         val store = MedicationsStore(repo, swr, undo, resolvedDoseLedger = ledger, capabilityDefaults = defaults)
         store.profileTimeZoneProvider = { berlin }
@@ -144,7 +145,7 @@ class StoreReplayTest : ReplayTest() {
     }
 
     @Test
-    fun `taking, skipping and undoing doses`() = flow("store.doses") { w, _ ->
+    fun `taking, skipping and undoing doses`() = flow("store.doses", bySlot = true, said = ::skippedAsSent) { w, _ ->
         val (store, undo) = makeStore(w)
         store.load()
         store.awaitAuthenticatedSessionQuiescence()
@@ -171,7 +172,22 @@ class StoreReplayTest : ReplayTest() {
     @Test
     fun `writes the server never answers`() = writesThatFail("store.unreachable")
 
-    private fun writesThatFail(name: String) = flow(name) { w, _ ->
+    /** The stub of iOS answers the skip with a dose that was taken. An answer by the slot names no outcome, so here the page shows what was sent. */
+    private fun skippedAsSent(lines: List<String>): List<String> {
+        var isAfterTheSkip = false
+        return lines.map { line ->
+            if (line.startsWith("after|")) isAfterTheSkip = line.startsWith("after|skipped") || line.startsWith("after|taken without a row")
+            when {
+                !isAfterTheSkip -> line
+                line.startsWith("  dose|intake-3|") -> "  dose|intake-3|med-2|skipped|2026-12-23T11:00:00Z|-"
+                line == "  today|4|2|2|med-1,med-3" -> "  today|4|1|2|med-1,med-3"
+                line == "  today|4|3|1|med-1" -> "  today|4|2|1|med-1"
+                else -> line
+            }
+        }
+    }
+
+    private fun writesThatFail(name: String) = flow(name, bySlot = true) { w, _ ->
         val (store, undo) = makeStore(w)
         store.load()
         store.awaitAuthenticatedSessionQuiescence()
@@ -206,20 +222,25 @@ class StoreReplayTest : ReplayTest() {
     private fun at(hour: Int): Instant = moment.atZone(berlin).toLocalDate().atTime(hour, 0).atZone(berlin).toInstant()
 
     @Test
-    fun `doses and medications corrected afterwards`() = flow("store.corrections") { w, _ ->
+    fun `doses and medications corrected afterwards`() = flow(
+        "store.corrections", looksAt = """[{"id":"intake-1","scheduledFor":"2026-12-23T07:00:00.000Z","takenAt":"2026-12-23T08:00:00.000Z","skipped":false}]""",
+    ) { w, _ ->
         val (store, _) = makeStore(w)
         store.load()
+        store.repo.remember("intake-1", SeenIntake(scheduledFor = at(8), takenAt = at(8)))
+        // The page shows what the last answer said.
+        fun shown() = store.repo.seenIntakes.getValue("intake-1")
         sayToday(store, after = "load")
-        say(word(store.editIntakeTakenAt("med-1", "intake-1", takenAt = at(9), now = moment)))
+        say(word(store.editIntakeTakenAt("med-1", "intake-1", takenAt = at(9), shown = shown(), now = moment)))
         sayToday(store, after = "another time")
-        say(word(store.editIntakeTakenAt("med-1", "intake-1", takenAt = moment.plusSeconds(2 * 86_400), now = moment)))
+        say(word(store.editIntakeTakenAt("med-1", "intake-1", takenAt = moment.plusSeconds(2 * 86_400), shown = shown(), now = moment)))
         sayToday(store, after = "a time to come")
-        say(word(store.markIntakeRetroactively("med-1", "intake-1", IntakeStatus.skipped, scheduledAt = at(8), now = moment)))
+        say(word(store.markIntakeRetroactively("med-1", "intake-1", IntakeStatus.skipped, scheduledAt = at(8), shown = shown(), now = moment)))
         sayToday(store, after = "skipped after all")
-        say(word(store.pinIntakeToSlot("med-1", "intake-1", slotInstant = at(20))))
-        say(word(store.unpinIntake("med-1", "intake-1")))
+        say(word(store.pinIntakeToSlot("med-1", "intake-1", slotInstant = at(20), shown = shown())))
+        say(word(store.unpinIntake("med-1", "intake-1", shown = shown())))
         sayToday(store, after = "pinned and unpinned")
-        say(word(store.deleteIntake("med-1", "intake-1")))
+        say(word(store.deleteIntake("med-1", "intake-1", shown = shown())))
         sayToday(store, after = "deleted")
         say(word(store.logIntakeFree("med-2", takenAt = at(10), skipped = false, doseTaken = "500 mg")))
         sayToday(store, after = "entered by hand")

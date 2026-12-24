@@ -108,13 +108,13 @@ fun ActiveMedicationsSection(
     }
 }
 
-/** Only a dose with a row has an id the store can hold; one without a row is on its way for too short a time to show. */
-private fun isMarking(store: MedicationsStore, medication: Medication, todayIntakes: List<MedicationIntake>): Boolean {
-    val pending = todayIntakes
-        .filter { it.medicationId == medication.id && it.status == IntakeStatus.pending }
-        .minByOrNull { it.scheduledAt } ?: return false
-    return store.isMarking(pending.id)
-}
+/**
+ * While any dose of the medication is on its way. iOS asks only about the
+ * earliest open one; but the tap has just settled that, so the buttons already
+ * stand for the next dose, and a second tap would take it.
+ */
+private fun isMarking(store: MedicationsStore, medication: Medication, todayIntakes: List<MedicationIntake>): Boolean =
+    todayIntakes.any { it.medicationId == medication.id && store.isMarking(it.id) }
 
 private fun dispatchMark(
     medication: Medication,

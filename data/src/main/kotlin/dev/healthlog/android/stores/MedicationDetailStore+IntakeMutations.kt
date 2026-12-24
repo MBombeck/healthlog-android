@@ -20,6 +20,7 @@ fun MedicationDetailStore.applyOptimisticTimeEdit(eventId: String, takenAt: Inst
 
 private fun MedicationDetailStore.replace(eventId: String, patch: (PaginatedIntakeEvent) -> PaginatedIntakeEvent): PaginatedIntakeEvent? {
     val original = intakes.firstOrNull { it.id == eventId } ?: return null
+    intakesGeneration += 1
     intakes = intakes.map { if (it.id == eventId) patch(it) else it }
     return original
 }
@@ -36,6 +37,7 @@ fun MedicationDetailStore.applyOptimisticDelete(eventId: String): DeletedIntake?
     val index = intakes.indexOfFirst { it.id == eventId }
     if (index < 0) return null
     val event = intakes[index]
+    intakesGeneration += 1
     intakes = intakes.filterIndexed { position, _ -> position != index }
     return DeletedIntake(event, index)
 }

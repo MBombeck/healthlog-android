@@ -58,13 +58,23 @@ class MedicationsWorld(mode: Mode = Mode.filled) {
     var mode = mode
     val asked = CopyOnWriteArrayList<Asked>()
 
+    /** Set: the morning dose of Naproxen was taken at 10:30 from there, and the server answers every write to it with that. */
+    @Volatile
+    var takenElsewhereVia: String? = null
+
+    /** Set: a write is not answered before it opens. */
+    @Volatile
+    var writeGate: CountDownLatch? = null
+
     private val never = CountDownLatch(1)
     private val taken = CopyOnWriteArrayList<String>()
     private val defaults = InMemoryUserDefaults()
 
     val container: AppContainer = run {
         UserDefaults.standard = defaults
-        MedicationCapabilities.record(setOf(MedicationCapability.doseState, MedicationCapability.currentDoseOpenSlot), defaults)
+        MedicationCapabilities.record(
+            setOf(MedicationCapability.doseState, MedicationCapability.currentDoseOpenSlot, MedicationCapability.bulkAlreadyTaken), defaults,
+        )
         AppContainer(
             environment = AppEnvironment(baseURL = checkNotNull(url("https://healthlog.test")), bundleID = "dev.healthlog.app", appVersion = "1.7.0", buildNumber = "1"),
             keychain = InMemoryKeychain(
@@ -101,7 +111,10 @@ class MedicationsWorld(mode: Mode = Mode.filled) {
         if (mode == Mode.silent) never.await()
         val (status, answer) = when {
             mode == Mode.broken -> 500 to """{"data":null,"error":"down"}"""
-            request.method != "GET" -> write(request.method, path, body)
+            request.method != "GET" -> {
+                writeGate?.await()
+                write(request.method, path, body)
+            }
             else -> read(path, request.url.queryParameter("scope"))
         }
         return Response.Builder().request(request).protocol(Protocol.HTTP_1_1).code(status).message("answer")
@@ -109,14 +122,20 @@ class MedicationsWorld(mode: Mode = Mode.filled) {
     }
 
     private fun write(method: String, path: String, body: String): Pair<Int, String> {
-        if ("t-nap-1" in body) if (""""status":"taken"""" in body) taken += "nap" else taken -= "nap"
-        val id = if ("t-nap-1" in body) "t-nap-1" else "row-1"
-        val takenAt = if (""""status":"pending"""" in body) "null" else "\"2026-11-30T09:41:00Z\""
-        val row = """{"id":"$id","medicationId":"nap","scheduledFor":"2026-11-30T07:00:00Z","takenAt":$takenAt,"skipped":false}"""
+        takenElsewhereVia?.let { via ->
+            taken += "nap"
+            val slot = body.substringAfter("\"scheduledFor\":\"").substringBefore('"')
+            return 200 to """{"data":{"entries":[{"index":0,"status":"alreadyTaken","id":"t-nap-1","takenAt":"$elsewhere","takenVia":"$via","slotInstant":"$slot"}]},"error":null}"""
+        }
+        val isMorning = """"medicationId":"nap","scheduledFor":"2026-11-30T07:00:00Z"""" in body
+        if (isMorning) taken += "nap"
+        if (method == "DELETE" && path.endsWith("/t-nap-1")) taken -= "nap"
+        val id = if (isMorning) "t-nap-1" else "row-1"
+        val row = """{"id":"$id","medicationId":"nap","scheduledFor":"2026-11-30T07:00:00Z","takenAt":"2026-11-30T09:41:00Z","skipped":false}"""
         return when {
             path == "/api/medications/layout" -> 200 to """{"data":{"version":1,"order":["nap","lis"],"updatedAt":"2026-11-30T09:42:00Z"},"error":null}"""
             method == "DELETE" -> 200 to """{"data":{"deleted":true},"error":null}"""
-            path.endsWith("/bulk") -> 200 to """{"data":{"entries":[{"index":0,"status":"inserted","intake":{"id":"row-1","syncVersion":2}}]},"error":null}"""
+            path.endsWith("/bulk") -> 200 to """{"data":{"entries":[{"index":0,"status":"inserted","intake":{"id":"$id","syncVersion":2}}]},"error":null}"""
             else -> 200 to """{"data":$row,"error":null}"""
         }
     }
@@ -179,7 +198,9 @@ class MedicationsWorld(mode: Mode = Mode.filled) {
         {"id":"t-nap-2","medicationId":"nap","scheduledAt":"2026-11-30T19:00:00Z","status":"pending","takenAt":null,"state":"upcoming","dueAt":"2026-11-30T18:00:00Z","overdueSince":"2026-11-30T20:00:00Z","missedAfter":"2026-12-01T01:00:00Z"},
         {"id":"t-tru","medicationId":"tru","scheduledAt":"2026-11-30T09:00:00Z","status":"pending","takenAt":null,"state":"due","dueAt":"2026-11-30T08:00:00Z","overdueSince":"2026-11-30T11:00:00Z","missedAfter":"2026-12-02T09:00:00Z"}
         ]"""
-    private val napTaken = """{"id":"t-nap-1","medicationId":"nap","scheduledAt":"2026-11-30T07:00:00Z","status":"taken","takenAt":"2026-11-30T09:41:00Z","state":"taken","takenLate":true}"""
+    private val elsewhere = "2026-11-30T09:30:00Z"
+    private val napTaken
+        get() = """{"id":"t-nap-1","medicationId":"nap","scheduledAt":"2026-11-30T07:00:00Z","status":"taken","takenAt":"${if (takenElsewhereVia == null) "2026-11-30T09:41:00Z" else elsewhere}","takenVia":"${takenElsewhereVia ?: "APP"}","state":"taken","takenLate":true}"""
 
     private fun window(rate: Int, taken: Int, missed: Int) = """{"totalExpected":${taken + missed},"taken":$taken,"skipped":0,"missed":$missed,"rate":$rate,"streak":4}"""
     private fun display(rate: Int, missed: Int, dose: String) =

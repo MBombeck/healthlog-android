@@ -4,7 +4,6 @@ import dev.healthlog.android.cache.MutationKind
 import dev.healthlog.android.cache.SWRCoordinator
 import dev.healthlog.android.models.ComplianceDay
 import dev.healthlog.android.models.Glp1DetailsDTO
-import dev.healthlog.android.models.InjectionSite
 import dev.healthlog.android.models.IntakeStatus
 import dev.healthlog.android.models.Medication
 import dev.healthlog.android.models.MedicationDoseHistoryEnvelope
@@ -20,6 +19,7 @@ import dev.healthlog.android.services.EmptyResponse
 import dev.healthlog.android.services.HTTPMethod
 import dev.healthlog.android.services.IdempotencyKey
 import dev.healthlog.android.util.HLClock
+import dev.healthlog.android.util.HLError
 import dev.healthlog.android.util.HandWrittenCodable
 import dev.healthlog.android.util.KeyedDecodingContainer
 import dev.healthlog.android.util.KeyedEncodingContainer
@@ -29,9 +29,10 @@ import dev.healthlog.android.util.addingTimeInterval
 import dev.healthlog.android.util.iso8601
 import dev.healthlog.android.widgetshared.ResolvedDoseLedger
 import java.time.Instant
+import java.time.ZoneId
+import java.util.concurrent.ConcurrentHashMap
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
 import kotlinx.serialization.Serializable
 
 /** Everything about medications and doses on the server. Writes go through the outbox. An actor in Swift. */
@@ -50,6 +51,12 @@ class MedicationsRepository(
 
     /** The last list of today with its `ETag`. */
     internal var todayRead = TodayReadMemory()
+
+    /** What the pages last showed of the rows of a history, by their ids. */
+    internal val seenIntakes = ConcurrentHashMap<String, SeenIntake>()
+
+    /** The zone the times of a plan are meant in, for [lookBeforeWriting]. */
+    var profileTimeZoneProvider: () -> ZoneId = { HLClock.zone() }
 
     /** `updatedAt` of the order last read or written. */
     @Volatile
@@ -75,12 +82,8 @@ class MedicationsRepository(
         api.send(APIRequest.get<Glp1DetailsDTO>("/api/medications/$medicationID/glp1"))
 
     /** One page of the history, the newest first. */
-    suspend fun intakeHistory(medicationID: String, limit: Int = 20, offset: Int = 0): PaginatedIntakeEnvelope = api.send(
-        APIRequest.get<PaginatedIntakeEnvelope>(
-            "/api/medications/$medicationID/intake",
-            query = listOf("limit" to "$limit", "offset" to "$offset", "sortBy" to "scheduledFor", "sortDir" to "desc"),
-        ),
-    )
+    suspend fun intakeHistory(medicationID: String, limit: Int = 20, offset: Int = 0): PaginatedIntakeEnvelope =
+        historyPage(medicationID, limit, offset).also { page -> page.events.forEach { remember(it) } }
 
     /** Every planned dose and what became of it. The percentage of the server is counted from the same rows. */
     suspend fun doseHistory(
@@ -96,23 +99,30 @@ class MedicationsRepository(
                 "/api/medications/$medicationID/dose-history",
                 query = listOf("from" to iso8601(resolvedFrom), "to" to iso8601(resolvedTo)),
             ),
-        )
+        ).also { ledger -> ledger.rows.forEach { remember(it) } }
     }
 
-    /** One key for the write, whether it goes out now, again, or from the outbox. */
+    /**
+     * "Remind me later", the one answer to a dose that names its row. One key
+     * for the write, whether it goes out now, again, or from the outbox.
+     *
+     * iOS sends taken and skipped this way too. The server then writes over
+     * whatever the row holds: a skip erases a dose somebody took elsewhere, a
+     * second "taken" moves its time, and neither is told. By the slot,
+     * [recordFromReminder], it refuses both with `alreadyTaken`. So this way is
+     * closed for them, here and in the replay.
+     */
     suspend fun record(
         intake: String,
         status: IntakeStatus,
         takenAt: Instant = HLClock.now(),
-        injectionSite: InjectionSite? = null,
         idempotencyKey: IdempotencyKey = IdempotencyKey(),
     ): MedicationIntake {
+        if (status == IntakeStatus.taken || status == IntakeStatus.skipped) throw IntakeWriteRefusal.byRowID
         val body = IntakeUpdate(
             intakeId = intake,
             status = status.writableRawValue,
             takenAt = takenAt,
-            // A site belongs to a dose that was taken.
-            injectionSite = if (status == IntakeStatus.taken) injectionSite?.serverRawValue else null,
             snoozedUntil = if (status == IntakeStatus.snoozed) takenAt.addingTimeInterval(MedicationSnooze.interval) else null,
         )
         val op = OutboxQueue.Operation(
@@ -168,29 +178,93 @@ class MedicationsRepository(
 
     // MARK: - Intake retro-mutate
 
-    /** Puts a recorded dose right: its time, taken or skipped, its slot, its site. */
-    suspend fun updateIntake(medicationId: String, eventId: String, patch: IntakePatch): MedicationIntake {
+    /**
+     * Puts a recorded dose right: its time, taken or skipped, its slot, its site.
+     * The row has to be the one the page [shown] shows, see [SeenIntake].
+     */
+    suspend fun updateIntake(medicationId: String, eventId: String, patch: IntakePatch, shown: SeenIntake): MedicationIntake {
         val idempotencyKey = IdempotencyKey()
-        val payload = OutboxQueue.Payloads.encode(OutboxQueue.Payloads.UpdateIntake(medicationId, eventId, patch))
+        val seen = standing(eventId, shown)
+        suspend fun send(): MedicationIntake {
+            // A skip takes a dose out of the record, so for it no reading is recent enough.
+            val looksFirst = patch.skipped == true || !seen.isRecent()
+            if (looksFirst && !stillNeeds(patch, medicationId, eventId, seen)) {
+                return seen.applying(patch).asIntake(eventId, medicationId)
+            }
+            return putIntake(medicationId, eventId, patch, idempotencyKey)
+        }
+        // A skip by the id of a row takes a dose out of the record. The person says so now or not at all: it never waits.
+        if (patch.skipped == true) {
+            return try {
+                send()
+            } catch (error: HLError) {
+                throw if (error.shouldPersistToOutbox) HLError.NotPersisted(error.toString()) else error
+            }
+        }
+        val payload = OutboxQueue.Payloads.encode(OutboxQueue.Payloads.UpdateIntake(medicationId, eventId, patch, seen))
         val op = OutboxQueue.Operation(kind = OutboxKind.updateIntake, payload = payload, idempotencyKey = idempotencyKey.raw)
-        return outbox.writeAhead(op) { putIntake(medicationId, eventId, patch, idempotencyKey) }
+        return try {
+            outbox.writeAhead(op) { send() }
+        } catch (error: HLError) {
+            // It waits, and the page shows it. The next correction starts from there.
+            if (error.shouldPersistToOutbox) seenIntakes[eventId] = seen.applying(patch)
+            throw error
+        }
     }
 
-    suspend fun replayUpdateIntake(medicationId: String, eventId: String, patch: IntakePatch, idempotencyKey: String): MedicationIntake =
-        putIntake(medicationId, eventId, patch, IdempotencyKey(idempotencyKey)).also { invalidateAfterIntakeReplay() }
+    suspend fun replayUpdateIntake(
+        medicationId: String,
+        eventId: String,
+        patch: IntakePatch,
+        seen: SeenIntake? = null,
+        idempotencyKey: String,
+    ): MedicationIntake {
+        if (patch.skipped == true) throw IntakeWriteRefusal.byRowID
+        // Queued without what the page showed, nobody can say whether the row is still that one.
+        if (seen == null && (patch.skipped != null || patch.takenAt !is PatchField.Absent)) {
+            throw HLError.WriteConflictUnresolved(IntakeUndoPrecondition.changedSinceSeenCode)
+        }
+        val intake = if (seen != null && !stillNeeds(patch, medicationId, eventId, seen)) {
+            seen.applying(patch).asIntake(eventId, medicationId)
+        } else {
+            putIntake(medicationId, eventId, patch, IdempotencyKey(idempotencyKey))
+        }
+        invalidateAfterIntakeReplay()
+        return intake
+    }
 
-    /** [expected] is the row the person saw. The server deletes no other one. */
-    suspend fun deleteIntake(medicationId: String, eventId: String, expected: IntakeUndoPrecondition? = null) {
+    /**
+     * [shown] is the row the person saw, or what their own tap had put there.
+     * No other one is deleted. An undo names the version and the key of the
+     * answer as [expected]; without them it is the version of the page.
+     */
+    suspend fun deleteIntake(medicationId: String, eventId: String, shown: SeenIntake, expected: IntakeUndoPrecondition? = null) {
         val idempotencyKey = IdempotencyKey()
+        val seen = standing(eventId, shown)
+        val condition = expected ?: IntakeUndoPrecondition.of(syncVersion = seen.syncVersion, idempotencyKey = null)
         val payload = OutboxQueue.Payloads.encode(
-            OutboxQueue.Payloads.DeleteIntake(medicationId, eventId, expected?.syncVersion, expected?.idempotencyKey),
+            OutboxQueue.Payloads.DeleteIntake(medicationId, eventId, condition?.syncVersion, condition?.idempotencyKey, seen),
         )
         val op = OutboxQueue.Operation(kind = OutboxKind.deleteIntake, payload = payload, idempotencyKey = idempotencyKey.raw)
-        outbox.writeAhead(op) { deleteIntakeRequest(medicationId, eventId, expected, idempotencyKey) }
+        outbox.writeAhead(op) { deleteAsSeen(medicationId, eventId, condition, seen, late = !seen.isRecent(), idempotencyKey) }
     }
 
-    suspend fun replayDeleteIntake(medicationId: String, eventId: String, expected: IntakeUndoPrecondition? = null, idempotencyKey: String) {
-        deleteIntakeRequest(medicationId, eventId, expected, IdempotencyKey(idempotencyKey))
+    /** Without the id of a row it is the undo of a dose whose answer was lost, see [takeBackOwnDose]. */
+    suspend fun replayDeleteIntake(
+        medicationId: String,
+        eventId: String,
+        expected: IntakeUndoPrecondition? = null,
+        seen: SeenIntake? = null,
+        idempotencyKey: String,
+    ) {
+        // Queued without what it deletes, nobody can say whether the row is still that one.
+        if (seen == null) throw IntakeUndoPrecondition.changedSinceSeenNotice
+        val writeKey = expected?.idempotencyKey
+        if (eventId.isEmpty() && writeKey != null) {
+            deleteByKey(medicationId, writeKey, seen, IdempotencyKey(idempotencyKey))
+        } else {
+            deleteAsSeen(medicationId, eventId, expected, seen, late = true, IdempotencyKey(idempotencyKey))
+        }
         invalidateAfterIntakeReplay()
     }
 
@@ -209,9 +283,9 @@ class MedicationsRepository(
     private suspend fun putIntake(medicationId: String, eventId: String, patch: IntakePatch, idempotencyKey: IdempotencyKey): MedicationIntake =
         api.send(
             APIRequest.put<MedicationIntakeWireDTO, _>("/api/medications/$medicationId/intake/$eventId", patch, idempotencyKey = idempotencyKey),
-        ).toDomain()
+        ).also { remember(it, insteadOf = eventId) }.toDomain()
 
-    private suspend fun deleteIntakeRequest(
+    internal suspend fun deleteIntakeRequest(
         medicationId: String,
         eventId: String,
         expected: IntakeUndoPrecondition?,
@@ -235,7 +309,6 @@ class MedicationsRepository(
         val intakeId: String,
         val status: String,
         val takenAt: WireDate,
-        val injectionSite: String? = null,
         /** Only with `snoozed`. */
         val snoozedUntil: WireDate? = null,
     )
@@ -432,7 +505,7 @@ class MedicationsRepository(
     @Serializable
     data class BulkIntakeEntry(
         val medicationId: String,
-        val scheduledFor: WireDate? = null,
+        val scheduledFor: SlotDate? = null,
         val takenAt: WireDate? = null,
         val skipped: Boolean,
         /** The row itself is unique by it, so a second attempt finds the first. */
@@ -453,4 +526,5 @@ class MedicationsRepository(
 
 // omitted: encoder: is hlJson
 // omitted: listLayoutToken, listLayoutInFlight: the order of the list comes with its own package
+// inlined: injectionSite: goes out with the dose by its slot, see BulkIntakeEntry
 // omitted: useCapabilitySuite: a test hands in its own UserDefaults

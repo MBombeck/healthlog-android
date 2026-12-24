@@ -1,5 +1,6 @@
 package dev.healthlog.android.stores
 
+import dev.healthlog.android.repositories.reconcileOwnDoseNotes
 import dev.healthlog.android.repositories.runAfterSignIn
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.coroutineScope
@@ -20,7 +21,11 @@ internal fun AppContainer.wireLogoutHooks() {
     authStore.onPostLogoutHook = { performFullLocalLogout(LogoutReason.userInitiated) }
     authStore.onSignedInHook = {
         coroutineScope {
-            launch { outboxReplay.runAfterSignIn() }
+            launch {
+                // The doses that waited over the sign-out show as settled again before they go.
+                medicationsRepo.reconcileOwnDoseNotes(owner = ownerIDProvider())
+                outboxReplay.runAfterSignIn()
+            }
             launch { refreshServerCapabilitiesAfterSignIn() }
         }
     }

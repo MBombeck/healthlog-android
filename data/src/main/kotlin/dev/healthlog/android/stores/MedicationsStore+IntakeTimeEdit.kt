@@ -3,6 +3,7 @@ package dev.healthlog.android.stores
 import dev.healthlog.android.models.IntakeStatus
 import dev.healthlog.android.models.MedicationIntake
 import dev.healthlog.android.repositories.MedicationsRepository
+import dev.healthlog.android.repositories.SeenIntake
 import dev.healthlog.android.stores.MedicationsStore.WriteOutcome
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.addingTimeInterval
@@ -17,6 +18,7 @@ suspend fun MedicationsStore.editIntakeTakenAt(
     medicationId: String,
     eventId: String,
     takenAt: Instant,
+    shown: SeenIntake,
     now: Instant = HLClock.now(),
 ): WriteOutcome {
     if (takenAt > now.addingTimeInterval(MedicationsStore.takenAtFutureSkew) ||
@@ -27,7 +29,7 @@ suspend fun MedicationsStore.editIntakeTakenAt(
         return WriteOutcome.Failed(err)
     }
     return updateIntake(
-        medicationId, eventId, MedicationsRepository.IntakePatch(takenAt = MedicationsRepository.PatchField.Value(takenAt)),
+        medicationId, eventId, MedicationsRepository.IntakePatch(takenAt = MedicationsRepository.PatchField.Value(takenAt)), shown,
     )
 }
 

@@ -1,6 +1,8 @@
 package dev.healthlog.android.stores
 
+import dev.healthlog.android.models.IntakeStatus
 import dev.healthlog.android.models.ServerSyncStateDTO
+import dev.healthlog.android.util.HLError
 import dev.healthlog.android.util.UserDefaults
 import java.time.Instant
 import kotlinx.coroutines.Job
@@ -15,7 +17,15 @@ internal class MedicationContractState(val capabilityDefaults: UserDefaults) {
 
     /** The server's moment of the rows on screen. Null for stored ones. */
     var todayListAsOf: Instant? = null
+
+    /** The last tap on "Taken" or "Skipped" that was carried out, see `repeatedTap`. */
+    var lastQuickMark: QuickMark? = null
+
+    /** Why a dose was refused, while the list is read again because of it. A load that lands takes every other error away. */
+    var refusal: HLError? = null
 }
+
+internal data class QuickMark(val medicationId: String, val intakeId: String, val status: IntakeStatus, val at: Instant)
 
 /** A difference in any of them means that something changed. */
 data class MedicationFreshnessStamp(
@@ -47,6 +57,8 @@ internal fun MedicationsStore.resetFreshness() {
     contract.freshnessCheck?.cancel()
     contract.freshnessCheck = null
     contract.loadedStamp = null
+    contract.lastQuickMark = null
+    contract.refusal = null
 }
 
 /** Reads the medications again when the server has something newer. A failed reload is tried again by the next check. */

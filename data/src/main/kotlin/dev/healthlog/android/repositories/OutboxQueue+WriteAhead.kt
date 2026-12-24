@@ -33,10 +33,14 @@ internal val takeKinds: Set<OutboxKind> = setOf(OutboxKind.takeMedication, Outbo
  *
  * Done: the row goes. No answer or no connection: it stays, and the caller gets
  * the error it can tell apart by `shouldPersistToOutbox`. Refused: it goes.
+ *
+ * [onPersisted] runs between the two, once the row is safe. A notification may
+ * go from then on and not before.
  */
 suspend fun <Result> OutboxQueue.writeAhead(
     op: OutboxQueue.Operation,
     now: Instant = HLClock.now(),
+    onPersisted: suspend () -> Unit = {},
     send: suspend () -> Result,
 ): Result = withContext(isolation) {
     liveSendIDs.add(op.id)
@@ -55,6 +59,7 @@ suspend fun <Result> OutboxQueue.writeAhead(
             false
         }
         try {
+            if (persisted) onPersisted()
             val result = send()
             if (persisted) withContext(NonCancellable) { settleLanded(op.id, seenAtStart) }
             result
@@ -85,7 +90,7 @@ private suspend fun OutboxQueue.settleFailed(
         return
     }
     if (op.kind in takeKinds && keepsRow(cancelledBy = error)) {
-        HLLog.outbox.info("Write-ahead send cancelled, row kept for replay")
+        HLLog.outbox.info("Write-ahead send without an end, row kept for replay")
         broadcast()
         return
     }
@@ -93,8 +98,13 @@ private suspend fun OutboxQueue.settleFailed(
     if (broadcastGeneration != seenAtStart) broadcast()
 }
 
-/** Cancelled with its task. A refusal or an unreadable answer is something else. */
-internal fun keepsRow(cancelledBy: Throwable): Boolean = cancelledBy is CancellationException || cancelledBy == HLError.Canceled
+/**
+ * Cancelled with its task, or answered with something nobody can read: the
+ * server may have the dose. Its key makes a second send the same dose. iOS drops
+ * the row on an unreadable answer, and the dose then shows as open.
+ */
+internal fun keepsRow(cancelledBy: Throwable): Boolean =
+    cancelledBy is CancellationException || cancelledBy == HLError.Canceled || cancelledBy is HLError.Decoding
 
 private fun mayHaveLeftTheDevice(error: HLError, kind: OutboxKind): Boolean =
     error == HLError.Network(HLError.Underlying.WriteCancelled) || OutboxReplayService.mayHaveLanded(error, kind)

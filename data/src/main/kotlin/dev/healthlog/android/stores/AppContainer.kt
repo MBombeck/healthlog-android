@@ -19,6 +19,7 @@ import dev.healthlog.android.repositories.MetricInsightsRepository
 import dev.healthlog.android.repositories.MfaEnrollmentRepository
 import dev.healthlog.android.repositories.ModuleGateRepository
 import dev.healthlog.android.repositories.OnboardingTourRepository
+import dev.healthlog.android.repositories.OutboxKind
 import dev.healthlog.android.repositories.OutboxQueue
 import dev.healthlog.android.repositories.OutboxReplayService
 import dev.healthlog.android.repositories.OutboxReplaySessionGate
@@ -27,6 +28,7 @@ import dev.healthlog.android.repositories.SettingsRepository
 import dev.healthlog.android.repositories.SyncStateRepository
 import dev.healthlog.android.repositories.attachDeadLetterSink
 import dev.healthlog.android.repositories.attachDiscardSink
+import dev.healthlog.android.repositories.reconcileOwnDoseNotes
 import dev.healthlog.android.repositories.runOnce
 import dev.healthlog.android.repositories.setAlreadyTakenNotifier
 import dev.healthlog.android.services.APIClient
@@ -158,7 +160,7 @@ class AppContainer(
     val appRouter = AppRouter()
     val undoCoordinator = UndoCoordinator()
     val syncStateStore = SyncStateStore(syncStateRepo)
-    val alreadyTakenNotice = AlreadyTakenNoticeStore()
+    val alreadyTakenNotice = AlreadyTakenNoticeStore(defaults)
     val moduleGate = ModuleGate(moduleGateRepo)
     val medicationsStore = MedicationsStore(
         repo = medicationsRepo,
@@ -190,6 +192,7 @@ class AppContainer(
         medicationsStore.bindAuthenticatedSessionRegistry(authenticatedSessionRegistry, ownerIDProvider = ownerIDProvider)
         medicationsStore.derivedIntakeSynthesisEnabledProvider = { medicationSlotGate.synthesisEnabled }
         medicationsStore.profileTimeZoneProvider = { profileTimeZoneBox.current }
+        medicationsRepo.profileTimeZoneProvider = { profileTimeZoneBox.current }
         settingsStore.onProfileTimeZoneChange = profileTimeZoneBox::update
         // A module the server calls off goes in the same moment.
         background.launch { api.setModuleDisabledHandler { module -> moduleGate.applyDisabled(wireKey = module) } }
@@ -218,20 +221,44 @@ class AppContainer(
         syncStateStore.bindRevalidations(swr)
         replayLoopTask = background.launch {
             // The sinks before anything can be sent: a write that is given up is never gone without a word.
-            outboxReplay.attachDeadLetterSink { count -> withContext(Dispatchers.Main) { syncStateStore.noteDeadLettered(count) } }
-            outboxReplay.attachDiscardSink { notices -> withContext(Dispatchers.Main) { syncStateStore.noteDiscarded(notices) } }
-            outboxReplay.setAlreadyTakenNotifier { already -> withContext(Dispatchers.Main) { alreadyTakenNotice.show(already) } }
+            outboxReplay.attachDeadLetterSink { count ->
+                withContext(Dispatchers.Main) {
+                    syncStateStore.noteDeadLettered(count)
+                    medicationsStore.readAfterQueueRefusal()
+                }
+            }
+            // What was given up still shows as done. The doses are read again, or a dose nobody recorded would pass for taken.
+            outboxReplay.attachDiscardSink { notices ->
+                withContext(Dispatchers.Main) {
+                    syncStateStore.noteDiscarded(notices)
+                    if (notices.any { it.kind in doseKinds }) medicationsStore.readAfterQueueRefusal()
+                }
+            }
+            outboxReplay.setAlreadyTakenNotifier { already ->
+                withContext(Dispatchers.Main) {
+                    alreadyTakenNotice.show(already)
+                    medicationsStore.readAfterQueueRefusal()
+                }
+            }
             reachability.setProbe {
                 val outcome = api.probeHealth()
                 serverHealth.record(outcome)
                 outcome.reachable
             }
             outbox.prepareStore()
+            // Before anything is sent and before a dose that waits can show as open.
+            medicationsRepo.reconcileOwnDoseNotes(owner = ownerIDProvider())
+            withContext(Dispatchers.Main) { medicationsStore.foldResolvedDoseLedger() }
             reachability.isOnlineStream.collect { online ->
                 if (online && reachability.confirmedReachable()) outboxReplay.runOnce()
             }
         }
     }
+
+    /** The writes a page of the medications shows as done before they are. */
+    private val doseKinds = setOf(
+        OutboxKind.takeMedication, OutboxKind.logMedicationIntake, OutboxKind.updateIntake, OutboxKind.deleteIntake,
+    ).map { it.rawValue }
 
     /** One at a time, however many requests met the dead token. */
     private suspend fun attemptRefresh(): RefreshOutcome = refreshCoordinator.attemptRefresh()

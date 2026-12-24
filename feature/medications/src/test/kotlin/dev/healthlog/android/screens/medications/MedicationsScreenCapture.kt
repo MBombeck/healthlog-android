@@ -82,6 +82,17 @@ class MedicationsScreenCapture(variant: CaptureVariant) : ScreenCapture(variant)
         waitFor { world.container.medicationsStore.error != null }
     }
 
+    /** Somebody took the dose before: the reason stands at the top, and the row shows the first dose. */
+    @Test
+    fun listRefused() = list("25a-meds-refused") { world ->
+        world.takenElsewhereVia = "WEB"
+        onNode(hasContentDescription(localized("med.dose.action.take")).and(hasAnyAncestor(hasTestTag("medications.card.nap"))))
+            .performScrollTo().performClick()
+        waitForTag("hl.errorBanner")
+        waitFor { !world.container.medicationsStore.isLoading }
+        onNodeWithTag("medications.header.addButton").performScrollTo()
+    }
+
     @Test
     fun customize() = list("16-meds-customize") {
         onNodeWithTag("medications.header.customizeButton").performClick()
@@ -102,6 +113,14 @@ class MedicationsScreenCapture(variant: CaptureVariant) : ScreenCapture(variant)
 
     @Test
     fun detailDue() = page("25a-med-detail-due", "nap")
+
+    @Test
+    fun detailRefused() = page("25a-med-detail-refused", "nap") { world ->
+        world.takenElsewhereVia = "WEB"
+        onNodeWithTag("MedicationDetail.dose.skip").performScrollTo().performClick()
+        waitForTag("hl.errorBanner")
+        waitFor { !world.container.medicationsStore.isLoading }
+    }
 
     @Test
     fun detailHistory() = page("25a-med-detail-history", focus = MedicationDetailRoute.Focus.compliance) {

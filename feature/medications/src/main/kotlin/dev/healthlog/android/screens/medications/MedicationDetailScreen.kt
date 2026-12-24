@@ -20,6 +20,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.referentialEqualityPolicy
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -36,6 +37,7 @@ import dev.healthlog.android.designsystem.HlPullToRefresh
 import dev.healthlog.android.designsystem.LocalAccessibilityReduceMotion
 import dev.healthlog.android.designsystem.LocalNavigationPath
 import dev.healthlog.android.designsystem.LocalSafeAreaInsets
+import dev.healthlog.android.designsystem.OnChange
 import dev.healthlog.android.designsystem.ScrollViewProxy
 import dev.healthlog.android.designsystem.hlAnimation
 import dev.healthlog.android.designsystem.rememberPageStore
@@ -71,6 +73,22 @@ class MedicationDetailScreenState(medication: Medication, internal val container
     internal var lifecycleError: HLError? by mutableStateOf(null)
     internal var isRunningLifecycle by mutableStateOf(false)
     internal var queuedBannerShownAt: Instant? by mutableStateOf(null)
+
+    /** Of the errors of the list only what came while this page was open and is not read yet belongs here. */
+    private var readError: HLError? by mutableStateOf<HLError?>(container.medicationsStore.error, referentialEqualityPolicy())
+
+    /**
+     * Why a dose, a correction or an undo was refused. iOS shows this page only
+     * its own errors, and a refused mark there jumps back without a word. That
+     * something waits for the connection says the other banner.
+     */
+    internal val refusal: HLError?
+        get() = medicationsStore.error?.takeIf { it !== readError && !it.shouldPersistToOutbox }
+
+    /** The next tap, or the person's own reload: what stands there has been read. */
+    internal fun dismissRefusal() {
+        readError = medicationsStore.error
+    }
 }
 
 /**
@@ -94,19 +112,25 @@ fun MedicationDetailScreen(
     var didApplyFocus by rememberSaveable { mutableStateOf(false) }
     val scrollState = rememberScrollState()
     val scroll = remember(scrollState) { ScrollViewProxy(scrollState) }
-    val retry: () -> Unit = { Task { store.load() } }
+    val retry: () -> Unit = {
+        state.dismissRefusal()
+        Task { store.load() }
+    }
 
     LaunchedEffect(Unit) { store.load() }
     LaunchedEffect(store.medication.id) { state.loadRelated() }
+    // A dose that waited was refused: the page still shows it as done.
+    OnChange(state.medicationsStore.refusedFromQueue) { _, _ -> Task { state.reloadHistory() } }
     // omitted: loadGLP1Journals, GLP1DetailStack, InjectionSitePicker, MDRGatedDrugLevelSection: the journals, the body map and the drug level of a GLP-1 medication have their own package
     // omitted: reconcileLowSupplyAlert: the alert on this device comes with the reminders
 
     HLNavigationPage(onBack, title = store.medication.name, actions = state.lifecycleMenu()) {
-        val bannerError = state.lifecycleError ?: store.error
+        val bannerError = state.lifecycleError ?: state.refusal ?: store.error
         HlErrorBannerOverlay(bannerError, retry = retry) {
             // The delete in the menu of an entry asks here.
             HlDeleteConfirmation {
                 HlPullToRefresh({
+                    state.dismissRefusal()
                     store.load()
                     state.related.reload()
                 }) {
@@ -150,7 +174,7 @@ private fun Sections(state: MedicationDetailScreenState, isHistoryExpanded: Bool
         latestHistoryTake = MedicationHeroSection.latestTake(store.doseHistory?.rows, store.intakes),
         currentDose = display?.currentDose,
     )
-    MedicationDetailDoseActions(store.medication, state.medicationsStore, display)
+    MedicationDetailDoseActions(store.medication, state.medicationsStore, display, onTap = state::dismissRefusal)
     MedicationReminderSettingsSection(store.medication, display?.currentDose, state.medicationsStore.profileTimeZone)
     ComplianceKPISection(store.complianceKPIState(), verlaufAnchor, isHistoryExpanded, onToggleHistory)
     // Reached by a tap on the number, so it does not show before.

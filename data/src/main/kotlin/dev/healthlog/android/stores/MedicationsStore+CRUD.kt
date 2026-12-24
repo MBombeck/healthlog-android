@@ -11,8 +11,10 @@ import dev.healthlog.android.models.carryingCategoryLabel
 import dev.healthlog.android.models.endingCourse
 import dev.healthlog.android.models.offersCourseStart
 import dev.healthlog.android.models.serverEndsCourseNow
+import dev.healthlog.android.repositories.IntakeWriteRefusal
 import dev.healthlog.android.repositories.MedicationAlreadyTaken
 import dev.healthlog.android.repositories.MedicationsRepository
+import dev.healthlog.android.repositories.SeenIntake
 import dev.healthlog.android.repositories.endCourse
 import dev.healthlog.android.repositories.listLayout
 import dev.healthlog.android.repositories.recordFromReminderReturningReceipt
@@ -25,7 +27,6 @@ import dev.healthlog.android.stores.MedicationsStore.WriteOutcome
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.HLError
 import dev.healthlog.android.util.ProfileDay
-import dev.healthlog.android.util.Task
 import dev.healthlog.android.util.localized
 import dev.healthlog.android.util.tryOrNull
 import java.time.Instant
@@ -228,19 +229,21 @@ internal suspend fun MedicationsStore.markSynthesizedPlaceholderReturningReceipt
     val parsed = MedicationsStore.parseSynthesizedPlaceholderID(intakeId) ?: return SynthesizedMarkReceipt(WriteOutcome.Success)
     // The first tap does the work.
     if (!beginMark(intakeId)) return SynthesizedMarkReceipt(WriteOutcome.Success)
-    val resolvedTakenAt = if (status == IntakeStatus.taken) minOf(parsed.scheduledAt, now) else null
+    val resolvedTakenAt = if (status == IntakeStatus.taken) takeInstant(slot = parsed.scheduledAt, now = now) else null
+    // So far ahead the dose is an extra one. Its slot stays open and must not look taken for a moment.
+    val leavesSlotOpen = resolvedTakenAt != null && MedicationsStore.isExtraDose(parsed.scheduledAt, resolvedTakenAt)
+    val optimistic = MedicationIntake(
+        id = intakeId,
+        medicationId = parsed.medicationId,
+        scheduledAt = parsed.scheduledAt,
+        takenAt = resolvedTakenAt,
+        status = status,
+    )
     val operationID = UUID.randomUUID()
     val idempotencyKey = IdempotencyKey()
+    val sent = SeenIntake(scheduledFor = parsed.scheduledAt, takenAt = resolvedTakenAt, skipped = status == IntakeStatus.skipped)
     try {
-        appendOrReplaceOptimisticSynth(
-            MedicationIntake(
-                id = intakeId,
-                medicationId = parsed.medicationId,
-                scheduledAt = parsed.scheduledAt,
-                takenAt = resolvedTakenAt,
-                status = status,
-            ),
-        )
+        if (!leavesSlotOpen) appendOrReplaceOptimisticSynth(optimistic)
         val written = repo.recordFromReminderReturningReceipt(
             medicationId = parsed.medicationId,
             scheduledFor = parsed.scheduledAt,
@@ -253,30 +256,45 @@ internal suspend fun MedicationsStore.markSynthesizedPlaceholderReturningReceipt
         sessionLease.requireCurrent()
         invalidateAfterSynthMark(sessionLease)
         sessionLease.requireCurrent()
-        complianceRefreshTask?.cancel()
-        complianceRefreshTask = Task { refreshCardComplianceSnapshot(parsed.medicationId, sessionLease) }
+        // The planned dose is open again when the answer puts this one on another slot, or on none.
+        val isPlanned = !MedicationsStore.isTapMoment(parsed.scheduledAt, now)
+        if (isPlanned && (leavesSlotOpen || !MedicationsStore.answers(written?.slot, parsed.scheduledAt))) {
+            removeOptimisticSynth(intakeId)
+            readTodayAfterDelete()
+        }
+        scheduleComplianceRefresh(parsed.medicationId, sessionLease)
         return SynthesizedMarkReceipt(
             outcome = WriteOutcome.Success,
             serverEventID = written?.rowID,
             idempotencyKey = idempotencyKey.raw,
             syncVersion = written?.syncVersion,
+            sent = sent,
         )
     } catch (already: MedicationAlreadyTaken) {
-        // Taken elsewhere. Nothing was written, so there is nothing to undo.
+        // Taken elsewhere. Nothing was written, so there is nothing to undo, and the slot shows that dose. iOS shows it open until the next load.
         if (!authenticatedEffectIsCurrent(sessionLease)) return SynthesizedMarkReceipt(canceled)
-        removeOptimisticSynth(intakeId)
         error = already.notice
+        if (MedicationsStore.answers(already.slot, parsed.scheduledAt)) {
+            settleRefusedMark(intakeId, optimistic, already)
+        } else {
+            // That dose is on another slot, or on none. This one is as open as before.
+            removeOptimisticSynth(intakeId)
+            readTodayAfterRefusal()
+        }
         invalidateAfterSynthMark(sessionLease)
         return SynthesizedMarkReceipt(WriteOutcome.Failed(already.notice))
     } catch (cancellation: CancellationException) {
         throw cancellation
     } catch (failure: Exception) {
         if (!authenticatedEffectIsCurrent(sessionLease)) return SynthesizedMarkReceipt(canceled)
-        val err = failure.asHLError()
+        val err = IntakeWriteRefusal.explained(failure.asHLError())
         error = err
         if (err.shouldPersistToOutbox) {
             // The outbox sends it. The row it makes carries this key.
-            return SynthesizedMarkReceipt(WriteOutcome.Queued, queuedOperationID = operationID, idempotencyKey = idempotencyKey.raw)
+            return SynthesizedMarkReceipt(
+                WriteOutcome.Queued, queuedOperationID = operationID, idempotencyKey = idempotencyKey.raw, mayHaveLanded = !err.neverLeftTheDevice,
+                sent = sent,
+            )
         }
         removeOptimisticSynth(intakeId)
         return SynthesizedMarkReceipt(WriteOutcome.Failed(err))

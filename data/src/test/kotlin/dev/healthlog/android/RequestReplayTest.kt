@@ -20,6 +20,7 @@ import dev.healthlog.android.repositories.MedicationsRepository
 import dev.healthlog.android.repositories.MedicationsRepository.IntakePatch
 import dev.healthlog.android.repositories.MedicationsRepository.PatchField
 import dev.healthlog.android.repositories.MetricInsightsRepository
+import dev.healthlog.android.repositories.SeenIntake
 import dev.healthlog.android.repositories.SettingsRepository
 import dev.healthlog.android.repositories.SyncStateRepository
 import dev.healthlog.android.repositories.availableKinds
@@ -32,6 +33,7 @@ import dev.healthlog.android.repositories.logIntakeReturningSlot
 import dev.healthlog.android.repositories.medication
 import dev.healthlog.android.repositories.recent
 import dev.healthlog.android.repositories.recordFromReminderReturningReceipt
+import dev.healthlog.android.repositories.remember
 import dev.healthlog.android.repositories.series
 import dev.healthlog.android.services.IdempotencyKey
 import dev.healthlog.android.services.KeychainKey
@@ -66,7 +68,7 @@ class RequestReplayTest : ReplayTest() {
 
     @Test
     fun `the list of medications`() = flow("medications.list") { w, _ ->
-        val repo = MedicationsRepository(w.api, w.outbox)
+        val repo = repository(w)
         for (row in repo.list()) say(row.id, row.name, row.dose, row.active, row.tracksIntake, row.schedule.entries.size)
         for (row in repo.todayIntakes()) say(row.id, row.medicationId, row.status.rawValue, wire(row.scheduledAt), wire(row.takenAt))
         tryOrNull { repo.compliance(days = CacheKey.complianceWindowDays) }
@@ -77,7 +79,7 @@ class RequestReplayTest : ReplayTest() {
 
     @Test
     fun `one medication`() = flow("medications.detail") { w, _ ->
-        val repo = MedicationsRepository(w.api, w.outbox)
+        val repo = repository(w)
         val id = repo.list().first().id
         val glp1 = repo.glp1Details(medicationID = id)
         val change = glp1.doseChanges.first()
@@ -107,39 +109,40 @@ class RequestReplayTest : ReplayTest() {
     }
 
     @Test
-    fun `a dose taken`() = flow("intake.take") { w, _ ->
-        MedicationsRepository(w.api, w.outbox)
-            .record("intake-1", IntakeStatus.taken, takenAt = slot, injectionSite = InjectionSite.abdomenLeftUpper, idempotencyKey = key)
-    }
+    fun `a dose taken`() = flow("intake.take", bySlot = true) { w, _ -> answerBySlot(w, IntakeStatus.taken, takenAt = slot) }
 
     @Test
-    fun `a dose skipped`() = flow("intake.skip") { w, _ ->
-        MedicationsRepository(w.api, w.outbox)
-            .record("intake-1", IntakeStatus.skipped, takenAt = now, injectionSite = InjectionSite.abdomenLeftUpper, idempotencyKey = key)
+    fun `a dose skipped`() = flow("intake.skip", bySlot = true) { w, _ -> answerBySlot(w, IntakeStatus.skipped, takenAt = now) }
+
+    private suspend fun answerBySlot(w: World, status: IntakeStatus, takenAt: Instant) {
+        repository(w).recordFromReminderReturningReceipt(
+            "med-1", scheduledFor = slot, status = status, takenAt = takenAt, injectionSite = InjectionSite.abdomenLeftUpper,
+            operationID = operation, idempotencyKey = key,
+        )
     }
 
     @Test
     fun `a dose for later`() = flow("intake.snooze") { w, _ ->
-        MedicationsRepository(w.api, w.outbox).record("intake-1", IntakeStatus.snoozed, takenAt = now, idempotencyKey = key)
+        repository(w).record("intake-1", IntakeStatus.snoozed, takenAt = now, idempotencyKey = key)
     }
 
     @Test
     fun `a dose taken that has no row`() = flow("intake.takeWithoutRow") { w, _ ->
-        MedicationsRepository(w.api, w.outbox).recordFromReminderReturningReceipt(
+        repository(w).recordFromReminderReturningReceipt(
             "med-1", scheduledFor = slot, status = IntakeStatus.taken, takenAt = slot, operationID = operation, idempotencyKey = key,
         )
     }
 
     @Test
     fun `a dose skipped that has no row`() = flow("intake.skipWithoutRow") { w, _ ->
-        MedicationsRepository(w.api, w.outbox).recordFromReminderReturningReceipt(
+        repository(w).recordFromReminderReturningReceipt(
             "med-1", scheduledFor = slot, status = IntakeStatus.skipped, takenAt = now, operationID = operation, idempotencyKey = key,
         )
     }
 
     @Test
     fun `a dose two hours early`() = flow("intake.takeEarly") { w, _ ->
-        MedicationsRepository(w.api, w.outbox).recordFromReminderReturningReceipt(
+        repository(w).recordFromReminderReturningReceipt(
             "med-1", scheduledFor = now.addingTimeInterval(2.0 * 3600), status = IntakeStatus.taken, takenAt = now,
             operationID = operation, idempotencyKey = key,
         )
@@ -147,7 +150,7 @@ class RequestReplayTest : ReplayTest() {
 
     @Test
     fun `a dose nine hours early`() = flow("intake.takeFarAhead") { w, _ ->
-        MedicationsRepository(w.api, w.outbox).recordFromReminderReturningReceipt(
+        repository(w).recordFromReminderReturningReceipt(
             "med-1", scheduledFor = now.addingTimeInterval(9.0 * 3600), status = IntakeStatus.taken, takenAt = now,
             operationID = operation, idempotencyKey = key,
         )
@@ -155,15 +158,18 @@ class RequestReplayTest : ReplayTest() {
 
     @Test
     fun `a dose entered by hand`() = flow("intake.logFree") { w, _ ->
-        val repo = MedicationsRepository(w.api, w.outbox)
+        val repo = repository(w)
         repo.logIntakeReturningSlot("med-1", slot, slot, skipped = false, doseTaken = " 5 mg ", operationID = operation, idempotencyKey = key)
         repo.logIntakeReturningSlot("med-1", null, now, skipped = false, extraDose = true, operationID = operation, idempotencyKey = key)
         repo.logIntakeReturningSlot("med-1", slot, null, skipped = true, operationID = operation, idempotencyKey = key)
     }
 
     @Test
-    fun `a dose corrected`() = flow("intake.correct") { w, _ ->
-        val repo = MedicationsRepository(w.api, w.outbox)
+    fun `a dose corrected`() = flow("intake.correct", looksAt = """[{"id":"intake-1","scheduledFor":"$slot","takenAt":"$slot","skipped":false}]""") { w, _ ->
+        val repo = repository(w)
+        repo.remember("intake-1", SeenIntake(slot))
+        // The page shows what the last answer said.
+        fun shown() = repo.seenIntakes.getValue("intake-1")
         for (
             patch in listOf(
                 IntakePatch(status = "taken", takenAt = slot, skipped = false),
@@ -173,14 +179,14 @@ class RequestReplayTest : ReplayTest() {
                 IntakePatch(forceSlotInstant = PatchField.Null),
             )
         ) {
-            repo.updateIntake("med-1", "intake-1", patch)
+            repo.updateIntake("med-1", "intake-1", patch, shown())
         }
-        repo.deleteIntake("med-1", "intake-1")
+        repo.deleteIntake("med-1", "intake-1", shown())
     }
 
     @Test
     fun `a medication added, changed, archived and deleted`() = flow("medication.edit") { w, _ ->
-        val repo = MedicationsRepository(w.api, w.outbox)
+        val repo = repository(w)
         val schedule = MedicationScheduleDTO(
             windowStart = "08:00", windowEnd = "09:00", label = "morning", dose = "10 mg", timesOfDay = listOf("08:00"),
         )

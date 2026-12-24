@@ -17,6 +17,7 @@ fun MedicationsStore.offerUndoForDeletedIntake(event: PaginatedIntakeEvent, medi
             takenAt = restore.takenAt,
             skipped = restore.skipped,
             scheduledFor = event.scheduledFor,
+            doseTaken = event.doseTaken,
             injectionSite = event.injectionSite?.let { InjectionSite.fromServerRawValue(it) },
         )
         afterRestore()

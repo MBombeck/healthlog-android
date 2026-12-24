@@ -61,6 +61,8 @@ fun MedicationDetailDoseActions(
     store: MedicationsStore,
     /** Its `currentDose` names the dose the buttons act on. Null before it is read. */
     complianceDisplay: ComplianceDisplay? = null,
+    /** The page takes away what the last tap was refused for. */
+    onTap: () -> Unit = {},
 ) {
     if (!MedicationDetailDoseActions.offersActions(medication)) return
     var takePulse by remember { mutableIntStateOf(0) }
@@ -80,6 +82,7 @@ fun MedicationDetailDoseActions(
     fun run(dose: MedicationIntake, status: IntakeStatus) {
         if (isWorking) return
         isWorking = true
+        onTap()
         Task {
             if (status == IntakeStatus.snoozed) store.markIntakeQuick(dose.id, IntakeStatus.snoozed) else store.markIntakeQuickUndoable(dose.id, status)
             isWorking = false

@@ -71,7 +71,7 @@
     "med.ledger.provenance.apple_health": "names where a dose came from; the account may also be used on an iPhone",
     "medications.appleHealth.provenance": "names where a medication came from",
     "med.already_taken.source.apple_health": "names where a dose was recorded",
-    "med.already_taken.source.iphone": "names the device a dose was recorded on",
+    "med.already_taken.source.iphone": "not shown: the server writes the same word for an iPhone and for an Android phone, so a dose taken with an app names no source",
     "Apple Health": "names a source of data"
   }
 }

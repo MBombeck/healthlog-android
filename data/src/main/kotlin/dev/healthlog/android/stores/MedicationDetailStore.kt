@@ -42,6 +42,9 @@ class MedicationDetailStore(
         private set
     var intakes: List<PaginatedIntakeEvent> by mutableStateOf(emptyList())
         internal set
+
+    /** Every change of the person moves it on. */
+    internal var intakesGeneration = 0L
     var intakesMeta: PaginatedIntakeMeta? by mutableStateOf(null)
         private set
     var isLoading by mutableStateOf(false)
@@ -135,6 +138,29 @@ class MedicationDetailStore(
     /** After every correction: the server decides which slot a dose belongs to. */
     suspend fun reloadDoseHistory() {
         tryOrNull { repo.doseHistory(medicationID = medication.id) }?.let { doseHistory = it }
+    }
+
+    /**
+     * After a mark and after a refusal: the row may have another id now, and a
+     * server without the dose history shows nothing but these. As much as is
+     * shown is read, in one piece. Dropped when the person changed a row
+     * meanwhile: it is older than that, and the change reads again.
+     */
+    suspend fun reloadIntakes() {
+        val generation = intakesGeneration
+        val shown = intakes.size
+        var rows = emptyList<PaginatedIntakeEvent>()
+        do {
+            val page = tryOrNull { repo.intakeHistory(medicationID = medication.id, limit = reloadPageSize, offset = rows.size) } ?: return
+            rows = rows + page.events
+            val isLast = page.events.size < reloadPageSize
+            if (isLast || rows.size >= shown) {
+                if (generation != intakesGeneration) return
+                intakes = rows
+                intakesMeta = page.meta
+                hasMoreIntakes = !isLast
+            }
+        } while (!isLast && rows.size < shown)
     }
 
     /** Only the same medication, edited. */
@@ -235,6 +261,9 @@ class MedicationDetailStore(
 
     companion object {
         private const val intakesPageSize = 30
+
+        /** The most the server answers at once is 500. */
+        private const val reloadPageSize = 200
 
         /** 2400 doses. A wrong total must not go on for ever. */
         private const val maxDrainPages = 80

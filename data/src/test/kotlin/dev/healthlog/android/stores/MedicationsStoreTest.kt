@@ -10,6 +10,8 @@ import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.HLError
 import dev.healthlog.android.util.InMemoryUserDefaults
 import dev.healthlog.android.util.LocaleFormats
+import dev.healthlog.android.widgetshared.MedicationCapabilities
+import dev.healthlog.android.widgetshared.MedicationCapability
 import java.time.Instant
 import java.time.ZoneId
 import java.util.concurrent.Executors
@@ -46,7 +48,7 @@ class MedicationsStoreTest {
 
     private val main = Executors.newSingleThreadExecutor().asCoroutineDispatcher()
     private val now: Instant = Instant.parse("2026-12-23T08:00:00Z")
-    private var write: () -> Answer = { row(taken = true) }
+    private var write: () -> Answer = { saved }
 
     @Before
     fun prepare() {
@@ -71,16 +73,15 @@ class MedicationsStoreTest {
         main.close()
     }
 
-    /** A row as a write answers it. The list of today names the slot and the state differently. */
-    private fun row(taken: Boolean) = Answer.data(
-        """{"id":"intake-1","medicationId":"med-1","scheduledFor":"2026-12-23T07:00:00.000Z","takenAt":${if (taken) "\"2026-12-23T08:00:00.000Z\"" else "null"}}""",
-    )
+    /** What a dose is answered with. It names the row and the slot, and leaves the rest to the next list. */
+    private val saved = Answer.data("""{"entries":[{"index":0,"status":"updated","id":"intake-1","slotInstant":"2026-12-23T07:00:00.000Z"}]}""")
 
     private fun onMain(body: suspend CoroutineScope.() -> Unit) = runBlocking { withContext(Dispatchers.Main, body) }
 
     private fun store(undo: UndoCoordinator? = null): MedicationsStore {
         val world = World(server)
-        return MedicationsStore(MedicationsRepository(world.api, world.outbox), undoCoordinator = undo, capabilityDefaults = InMemoryUserDefaults())
+        val defaults = InMemoryUserDefaults().also { MedicationCapabilities.record(setOf(MedicationCapability.bulkAlreadyTaken), it) }
+        return MedicationsStore(MedicationsRepository(world.api, world.outbox, capabilityDefaults = defaults), undoCoordinator = undo, capabilityDefaults = defaults)
     }
 
     @Test
@@ -90,7 +91,7 @@ class MedicationsStoreTest {
         assertEquals(listOf(IntakeStatus.pending), store.todayIntakes.map { it.status })
 
         val gate = CompletableDeferred<Unit>()
-        write = { runBlocking { gate.await() }.let { row(taken = true) } }
+        write = { runBlocking { gate.await() }.let { saved } }
         val writing = async { store.markIntakeQuick("intake-1", IntakeStatus.taken, now) }
         while (server.requests.none { it.method == "POST" }) delay(10)
         assertEquals(listOf(IntakeStatus.taken), store.todayIntakes.map { it.status })
@@ -129,8 +130,9 @@ class MedicationsStoreTest {
         store.load()
         store.markIntakeQuickUndoable("intake-1", IntakeStatus.taken, now)
         assertNotNull(undo.current)
-        write = { row(taken = false) }
+        write = { Answer.data("""{"deleted":true}""") }
         undo.performUndo()
+        assertEquals("the row goes, the server cannot be told to open it", "DELETE /api/medications/med-1/intake/intake-1", server.asked.last { !it.startsWith("GET") })
         assertNull(undo.current)
         assertEquals(listOf(IntakeStatus.pending), store.todayIntakes.map { it.status })
     }

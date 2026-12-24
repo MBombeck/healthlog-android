@@ -11,6 +11,7 @@ import androidx.test.core.app.ApplicationProvider
 import dev.healthlog.android.cache.SWRCache
 import dev.healthlog.android.designsystem.HLColor
 import dev.healthlog.android.designsystem.TabBarMetrics
+import dev.healthlog.android.repositories.MedicationAlreadyTaken
 import dev.healthlog.android.repositories.OutboxStore
 import dev.healthlog.android.repositories.PlainOutboxPayloads
 import dev.healthlog.android.services.InMemoryKeychain
@@ -21,6 +22,8 @@ import dev.healthlog.android.testing.capture.CaptureVariant
 import dev.healthlog.android.testing.capture.ScreenCapture
 import dev.healthlog.android.util.AppEnvironment
 import dev.healthlog.android.util.InMemoryUserDefaults
+import dev.healthlog.android.util.localized
+import kotlin.time.Duration.Companion.seconds
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -91,6 +94,35 @@ class ShellCapture(variant: CaptureVariant) : ScreenCapture(variant) {
         capture("shell-offline") {
             AuthenticatedShell(remember { container(online = false).apply { backendAvailability.start(reachability) } })
         }
+    }
+
+    /** Doses that waited had been taken elsewhere. Alone, over the medications, and below the line that says there is no connection. */
+    @Test
+    fun alreadyTaken() {
+        capture("shell-already-taken") { AuthenticatedShell(remember { container(tab = AppRouter.TabIdentifier.meds).also(::tellTwice) }) }
+    }
+
+    @Test
+    fun alreadyTakenOffline() {
+        val screen = capture("shell-already-taken-offline") {
+            AuthenticatedShell(
+                remember {
+                    container(online = false, tab = AppRouter.TabIdentifier.meds).apply {
+                        backendAvailability.start(reachability)
+                        tellTwice(this)
+                    }
+                },
+            )
+        }
+        val notice = screen.elements.single { it.id == "med.alreadyTaken.notice" }.frame
+        val offline = screen.elements.first { it.label == localized("Offline. Showing cached values.") }.frame
+        assertTrue("$offline, $notice", notice.y >= offline.y + offline.height - 0.5)
+    }
+
+    private fun tellTwice(container: AppContainer) = with(container.alreadyTakenNotice) {
+        hold = 600.seconds
+        show(MedicationAlreadyTaken(MOMENT.minusSeconds(660), source = "WEB"))
+        show(MedicationAlreadyTaken(MOMENT.minusSeconds(60), source = "TELEGRAM"))
     }
 
     @Test

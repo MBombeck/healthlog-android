@@ -25,10 +25,12 @@ import kotlinx.coroutines.asCoroutineDispatcher
 import kotlinx.coroutines.async
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.setMain
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.serialization.builtins.serializer
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -140,6 +142,17 @@ class SyncStateStoreProgressTests {
         outbox.remove(rows[1].id)
         waitUntil("none waits") { store.pendingOutboxCount == 0 }
         assertTrue(store.showsDrainConfirmation)
+    }
+
+    /** A write in the moment somebody begins to listen. Read first and listened to then, it was missed until the next one. */
+    @Test
+    fun `a write while a listener arrives is not missed`() = onMain {
+        val outbox = World(server).outbox
+        repeat(60) { round ->
+            val heard = async(Dispatchers.Default) { outbox.changes.first { it.size == round + 1 } }
+            outbox.enqueue(OutboxQueue.Operation(kind = OutboxKind.deleteMedication, payload = OutboxQueue.Payloads.encode(OutboxQueue.Payloads.DeleteMedication("med-$round"))))
+            assertEquals("round $round", round + 1, withTimeoutOrNull(5_000) { heard.await() }?.size)
+        }
     }
 
     @Test

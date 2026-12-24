@@ -21,6 +21,9 @@ core/src/main/**/util/URLRequest.kt: URLRequest
 core/src/main/**/util/UserDefaults.kt: UserDefaults
 platform/src/main/**/util/SharedPreferencesUserDefaults.kt: UserDefaults on the phone
 data/src/main/**/stores/AlreadyTakenNoticeStore.kt: says in the app what iOS says with a notification, until there are notifications
+data/src/main/**/repositories/MedicationsRepository+SeenIntakes.kt: a late correction or delete goes out only while the row is what the page showed; iOS sends it either way
+data/src/main/**/stores/MedicationsStore+RealIntakeMark.kt: from iOS 1.7.3, by the slot instead of the row; its line in map.tsv comes when port/ios-ref moves there
+core/src/main/**/services/MedicationTakeInstant.kt: from iOS 1.7.3; its line in map.tsv comes when port/ios-ref moves there
 designsystem/src/main/**/Alert.kt: .alert
 designsystem/src/main/**/AppleRegions.kt: how iOS writes clocks and numbers per region
 designsystem/src/main/**/Button.kt: Button

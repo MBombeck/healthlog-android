@@ -79,7 +79,7 @@ class SymptomBatchLogTests {
         assertEquals(3, outcome.queued)
         val rows = world.outbox.snapshot()
         assertTrue("$rows", rows.size == 3 && rows.all { it.kind == OutboxKind.createSymptomEvent })
-        val stored = rows.map { OutboxQueue.Payloads.decode<OutboxQueue.Payloads.CreateSymptomEvent>(it.payload).body }
+        val stored = rows.map { OutboxQueue.Payloads.decode<IllnessOutboxPayloads.CreateSymptomEvent>(it.payload).body }
         assertEquals(bodies.toSet(), stored.toSet())
         val first = keys()
 

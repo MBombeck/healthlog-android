@@ -110,7 +110,7 @@ data class VaccinationDraft(
             catalogSlug = slug,
             customVaccine = customId?.let { own -> customVaccines.firstOrNull { it.id == own } ?: of?.customVaccine?.takeIf { it.id == own } },
             customVaccineId = customId,
-            series = if (unchangedSeries) of?.series.orEmpty() else emptyList(),
+            series = if (unchangedSeries) of.series else emptyList(),
             practitioner = practitionerId?.let { person -> practitioners.firstOrNull { it.id == person } ?: of?.practitioner?.takeIf { it.id == person } },
             note = cleaned(note),
             lotExpiry = expiry,

@@ -106,6 +106,6 @@ private fun carryThroughOnlineIntent(container: AppContainer) {
 // inlined: sourceCard, coachCard, displayedMode, handleModePick, carryThroughOnlineIntentIfNeeded, didCarryThroughOnlineIntent, offeredOptions: the parts above
 // inlined: refresh, refreshTick, haptic, hlRefresh: SettingsRefresh
 // inlined: hlConfirmBar: on iOS the section sets it, here the page that has the bar
-// omitted: handleRecover, openAppleIntelligenceSettings, openAssistantSettings, onDeviceAvailability, localLLMService, scenePhase, showsOnDeviceRetiredNotice, ai_ondeviceretired_note, settings.ai.onDeviceRetired: no assistant answers on the phone itself
+// omitted: handleRecover, openAppleIntelligenceSettings, openAssistantSettings, onDeviceAvailability, localLLMService, scenePhase, showsOnDeviceRetiredNotice, ai_ondeviceretired_note, settings.ai.onDeviceRetired, hlText: no assistant answers on the phone itself
 // omitted: byoKeyEntryModel, ensureBYOKeyEntryModel, BYOKeyEntryCard, BYOKeyEntryModel, makeBYOKeyEntryModel, aiBYOKeyIntentPending: a key of one's own is used by the coach alone and comes with it
 // omitted: SettingsCoachScreen: the settings of the coach open in the browser until the coach is here

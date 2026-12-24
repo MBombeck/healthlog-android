@@ -1,0 +1,403 @@
+package dev.healthlog.android.screens.settings
+
+import android.content.Context
+import android.net.Uri
+import androidx.activity.compose.LocalActivityResultRegistryOwner
+import androidx.activity.result.ActivityResultRegistry
+import androidx.activity.result.ActivityResultRegistryOwner
+import androidx.activity.result.contract.ActivityResultContract
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.junit4.ComposeContentTestRule
+import androidx.compose.ui.test.onLast
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.performTextReplacement
+import androidx.core.app.ActivityOptionsCompat
+import androidx.test.core.app.ApplicationProvider
+import dev.healthlog.android.designsystem.Sheet
+import dev.healthlog.android.models.ApiTokenMintResponse
+import dev.healthlog.android.models.auth.MfaStatus
+import dev.healthlog.android.screens.personalsettings.EditProfileSheet
+import dev.healthlog.android.screens.settings.sub.McpTokenRevealSheet
+import dev.healthlog.android.stores.AccountSecurityStore
+import dev.healthlog.android.stores.IntegrationRoute
+import dev.healthlog.android.stores.SettingsIntegrationRoute
+import dev.healthlog.android.stores.SettingsRoute
+import dev.healthlog.android.testing.capture.CaptureVariant
+import dev.healthlog.android.testing.capture.ScreenCapture
+import dev.healthlog.android.util.localized
+import java.io.File
+import java.time.Instant
+import org.junit.Assert.assertEquals
+import org.junit.Assume.assumeTrue
+import org.junit.Test
+
+/**
+ * The settings when there is nothing to show, when the server refuses or has
+ * not answered yet, and the steps behind their buttons. The pages of an account
+ * that has something everywhere are in [SettingsCapture].
+ */
+class SettingsStatesCapture(private val variant: CaptureVariant) : ScreenCapture(variant) {
+    /** The stores answer on the main thread, which only runs while the test lets it. */
+    private fun ComposeContentTestRule.until(condition: () -> Boolean) = waitUntil(TIMEOUT) {
+        waitForIdle()
+        condition()
+    }
+
+    private fun ComposeContentTestRule.waitForTag(tag: String) =
+        until { onAllNodes(hasTestTag(tag), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty() }
+
+    private fun ComposeContentTestRule.tapTag(tag: String) {
+        waitForTag(tag)
+        onNodeWithTag(tag).performScrollTo().performClick()
+    }
+
+    private fun ComposeContentTestRule.waitFor(what: SemanticsMatcher) = until { onAllNodes(what).fetchSemanticsNodes().isNotEmpty() }
+
+    /** A button without an identifier, known by its word as on iOS. */
+    private fun button(word: String): SemanticsMatcher = hasClickAction() and (hasText(localized(word)) or hasContentDescription(localized(word)))
+
+    private fun ComposeContentTestRule.tap(word: String) {
+        waitFor(button(word))
+        onNode(button(word)).performScrollTo().performClick()
+    }
+
+    /** The same word may stand on the page as well: the question lies above it. */
+    private fun ComposeContentTestRule.answer(word: String) {
+        waitFor(button(word))
+        onAllNodes(button(word)).onLast().performClick()
+    }
+
+    private fun page(name: String, route: Any, world: SettingsWorld, before: ComposeContentTestRule.() -> Unit) {
+        capture(name, before = before) { world.Stack(route) }
+    }
+
+    private fun sheet(name: String, before: ComposeContentTestRule.() -> Unit, content: @Composable () -> Unit) {
+        capture(name, before = before) { Sheet(isPresented = true, onDismiss = {}, content = content) }
+    }
+
+    private fun world(vararg answers: Pair<String, String>) = SettingsWorld(SettingsWorld.account + answers)
+
+    private fun worldWithout(vararg requests: String) = SettingsWorld(SettingsWorld.account - requests.toSet())
+
+    // MARK: - Root and profile
+
+    @Test
+    fun profileRefused() = page("settings-refused", SettingsRoute.root, worldWithout("GET /api/user/profile")) { waitForTag("hl.errorBanner") }
+
+    @Composable
+    private fun ProfileSheet(world: SettingsWorld) {
+        LaunchedEffect(Unit) { world.container.settingsStore.load() }
+        EditProfileSheet(world.container)
+    }
+
+    @Test
+    fun editProfileInvalid() {
+        val world = world()
+        sheet("edit-profile-invalid", before = {
+            until { world.container.settingsStore.profile != null }
+            onNodeWithTag("editProfile.heightCm").performScrollTo().performTextReplacement("900")
+        }) { ProfileSheet(world) }
+        assertEquals("a value the form refuses is not sent", emptyList<Asked>(), world.asked.filter { it.method == "PATCH" })
+    }
+
+    /** The server kept the old height. The page says which field, and why. */
+    @Test
+    fun editProfileRejected() {
+        val world = world("PATCH /api/user/profile" to REJECTED)
+        sheet("edit-profile-rejected", before = {
+            until { world.container.settingsStore.profile != null }
+            onNodeWithTag("editProfile.heightCm").performScrollTo().performTextReplacement("240")
+            waitForTag("profile.rejectedFields")
+            onNodeWithTag("profile.rejectedFields").performScrollTo()
+        }) { ProfileSheet(world) }
+    }
+
+    @Test
+    fun timeZonePicker() {
+        val world = world()
+        sheet("edit-profile-time-zone", before = {
+            until { world.container.settingsStore.profile != null }
+            tapTag("editProfile.timeZoneRow")
+            waitForTag("editProfile.timeZonePicker")
+        }) { ProfileSheet(world) }
+    }
+
+    // MARK: - Deleting
+
+    /** The server deleted nothing, so the person is still signed in and is told so. */
+    @Test
+    fun deleteAccountRefused() {
+        val world = world()
+        sheet("delete-account-refused", before = {
+            confirmDeletion(DeleteAccountScreen.consentToggleIdentifier, DeleteAccountScreen.continueButtonIdentifier, DeleteAccountScreen.confirmFieldIdentifier)
+            tapTag(DeleteAccountScreen.deleteButtonIdentifier)
+            until { world.container.authStore.lastError != null }
+        }) { DeleteAccountScreen(world.container) }
+    }
+
+    @Test
+    fun resetDataDone() {
+        val world = world("DELETE /api/settings/data" to """{"deleted":true,"restorableUntil":"2026-12-30T09:00:00.000Z"}""")
+        sheet("reset-data-done", before = {
+            confirmDeletion(ResetDataScreen.consentToggleIdentifier, ResetDataScreen.continueButtonIdentifier, ResetDataScreen.confirmFieldIdentifier)
+            tapTag(ResetDataScreen.resetButtonIdentifier)
+            waitForTag(ResetDataScreen.doneButtonIdentifier)
+        }) { ResetDataScreen(world.container) }
+    }
+
+    private fun ComposeContentTestRule.confirmDeletion(consent: String, proceed: String, field: String) {
+        tapTag(consent)
+        tapTag(proceed)
+        waitForTag(field)
+        onNodeWithTag(field).performTextInput(localized("DELETE"))
+    }
+
+    // MARK: - Security
+
+    @Test
+    fun securityLoading() = page("security-loading", SettingsRoute.security, SettingsWorld(silent = setOf(MFA))) { waitForTag("settings.security.twoFactorNote") }
+
+    @Test
+    fun securityRefused() {
+        val world = worldWithout(MFA)
+        page("security-refused", SettingsRoute.security, world) { until { world.container.accountSecurityStore.twoFactor is AccountSecurityStore.TwoFactorState.Failed } }
+    }
+
+    @Test
+    fun changePasswordDone() {
+        val world = world("POST /api/auth/password" to "{}")
+        sheet("change-password-done", before = {
+            waitFor(hasSetTextAction())
+            for ((index, typed) in listOf("the old words", "the new words", "the new words").withIndex()) onAllNodes(hasSetTextAction())[index].performTextInput(typed)
+            onNodeWithTag("hl.sheet.confirm").performClick()
+            waitForTag("security.password.success")
+        }) { ChangePasswordSheet(world.container) }
+    }
+
+    @Test
+    fun twoFactorOff() {
+        val world = world(MFA to NO_FACTOR)
+        page("two-factor-off", SettingsRoute.twoFactor, world) { until { world.container.accountSecurityStore.twoFactor is AccountSecurityStore.TwoFactorState.Loaded } }
+    }
+
+    @Test
+    fun twoFactorScan() {
+        val world = enrolling()
+        sheet("two-factor-scan", before = {
+            prove()
+            until { world.container.accountSecurityStore.pendingTotpSetup != null }
+        }) { TotpEnableSheet(world.container) }
+    }
+
+    /** The proof for the first step is spent by it, so the second one asks again. */
+    @Test
+    fun `an authenticator is set up with one proof for each step`() {
+        assumeTrue(variant == CaptureVariant.englishDark)
+        val world = enrolling()
+        sheet("two-factor-on", before = {
+            prove()
+            waitFor(button("settings.security.twoFactor.enrol.continue"))
+            onNode(hasSetTextAction()).performTextInput("123456")
+            tap("settings.security.twoFactor.enrol.continue")
+            prove()
+            waitFor(button("settings.security.twoFactor.done"))
+        }) { TotpEnableSheet(world.container) }
+        assertEquals(listOf(STEP_UP, TOTP_SETUP, STEP_UP, TOTP_CONFIRM), world.asked.filter { it.method == "POST" }.map { it.path })
+        assertEquals("""{"code":"123456"}""", world.asked.last { it.path == TOTP_CONFIRM }.body)
+    }
+
+    private fun enrolling() = world(
+        MFA to NO_FACTOR,
+        "POST $STEP_UP" to """{"elevation":"proof-1","expiresAt":"2026-11-30T09:46:00.000Z","expiresInSeconds":300,"method":"totp","satisfiesFreshFactor":false}""",
+        "POST $TOTP_SETUP" to """{"otpauthUri":"otpauth://totp/HealthLog:robin?issuer=HealthLog","totpSecret":"EXAM PLEE XAMP LE"}""",
+        "POST $TOTP_CONFIRM" to """{"enabled":true,"recoveryCodes":["7KQ4-MX2P","R8VD-19TA"],"recoveryCodesRemaining":2}""",
+    )
+
+    /** An account without a second factor proves itself with its password. */
+    private fun ComposeContentTestRule.prove() {
+        waitFor(hasContentDescription(localized("settings.security.twoFactor.stepUp.passwordLabel")))
+        onNode(hasSetTextAction()).performTextInput("the old words")
+        tap("settings.security.twoFactor.stepUp.passwordSubmit")
+    }
+
+    @Test
+    fun twoFactorDisable() = securitySheet("two-factor-disable") { DisableTotpSheet(it.container) }
+
+    @Test
+    fun securityKeyRename() = securitySheet("security-key-rename") { SecurityKeyRenameSheet(it.container, securityKey) }
+
+    @Test
+    fun securityKeyRemove() = securitySheet("security-key-remove") { DeleteSecurityKeySheet(it.container, securityKey) }
+
+    private fun securitySheet(name: String, content: @Composable (SettingsWorld) -> Unit) {
+        val world = world()
+        sheet(name, before = { until { world.container.accountSecurityStore.isTotpEnabled } }) {
+            LaunchedEffect(Unit) { world.container.accountSecurityStore.loadTwoFactor() }
+            content(world)
+        }
+    }
+
+    @Test
+    fun passkeysEmpty() {
+        val world = world("GET /api/auth/passkeys" to "[]")
+        page("passkeys-empty", SettingsRoute.passkeys, world) {
+            until { world.asked.any { it.path == "/api/auth/passkeys" } && !world.container.passkeyManagementStore.isLoading }
+        }
+    }
+
+    @Test
+    fun sessionsEmpty() = page("sessions-empty", SettingsRoute.sessions, world("GET /api/auth/me/sessions" to """{"sessions":[]}""")) { waitForTag("sessions.emptyState") }
+
+    @Test
+    fun sessionsRefused() {
+        val world = worldWithout("GET /api/auth/me/sessions")
+        page("sessions-refused", SettingsRoute.sessions, world) { until { world.container.sessionsStore.error != null } }
+    }
+
+    @Test
+    fun sessionsEnded() {
+        val world = world("DELETE /api/auth/me/sessions" to """{"sessionsRevoked":2,"accessTokensRevoked":1,"connectorsRevoked":0,"shareLinksRevoked":0}""")
+        page("sessions-ended", SettingsRoute.sessions, world) {
+            tapTag("sessions.signOutAllButton")
+            answer("sessions.signOutAll.confirmAction")
+            until { world.container.sessionsStore.lastRevokedOthersCount != null }
+        }
+        assertEquals(1, world.asked.count { it.method == "DELETE" })
+    }
+
+    // MARK: - Tokens and assistants
+
+    @Test
+    fun apiTokensEmpty() = page("api-tokens-empty", SettingsRoute.apiTokens, world("GET /api/tokens" to "[]")) { waitForTag("settings.apiTokens.empty") }
+
+    @Test
+    fun apiTokensRefused() = page("api-tokens-refused", SettingsRoute.apiTokens, worldWithout("GET /api/tokens")) { waitForTag("settings.apiTokens.error") }
+
+    @Test
+    fun mcpEmpty() = page("mcp-empty", SettingsRoute.mcp, world("GET /api/mcp/connections" to "[]", "GET /api/mcp/tokens" to "[]")) { waitForTag("settings.mcp.tokens.empty") }
+
+    @Test
+    fun mcpCreate() = page("mcp-create", SettingsRoute.mcp, world()) {
+        tapTag("settings.mcp.tokens.create")
+        waitForTag("settings.mcp.mint.name")
+        onNodeWithTag("settings.mcp.mint.name").performTextInput("Kitchen display")
+    }
+
+    @Test
+    fun mcpToken() = sheet("mcp-token", before = { waitForTag("settings.mcp.reveal.token") }) {
+        McpTokenRevealSheet(ApiTokenMintResponse("example-only-shown-once", "Kitchen display", Instant.parse("2027-01-01T00:00:00Z")))
+    }
+
+    // MARK: - Data
+
+    @Test
+    fun importPreview() = importPage("import-preview", world(IMPORT)) { waitForTag("import.commit.button") }
+
+    @Test
+    fun importDone() = importPage("import-done", world(IMPORT)) {
+        tapTag("import.commit.button")
+        waitForTag("import.another.button")
+    }
+
+    @Test
+    fun importRefused() = importPage("import-refused", world()) { waitForTag("import.pick.button") }
+
+    private fun importPage(name: String, world: SettingsWorld, then: ComposeContentTestRule.() -> Unit) {
+        capture(name, before = {
+            tapTag("import.pick.button")
+            until { world.asked.any { it.path == "/api/import/csv" } }
+            then()
+        }) { PickedFile { world.Stack(SettingsRoute.importData) } }
+    }
+
+    /** In the place of the file picker of the system: it gives back a file at once. */
+    @Composable
+    private fun PickedFile(content: @Composable () -> Unit) {
+        val owner = remember {
+            val file = File(ApplicationProvider.getApplicationContext<Context>().cacheDir, "readings.csv").apply { writeText("type,value,unit,measuredAt\n") }
+            object : ActivityResultRegistryOwner {
+                override val activityResultRegistry: ActivityResultRegistry = object : ActivityResultRegistry() {
+                    override fun <I, O> onLaunch(requestCode: Int, contract: ActivityResultContract<I, O>, input: I, options: ActivityOptionsCompat?) {
+                        dispatchResult(requestCode, Uri.fromFile(file))
+                    }
+                }
+            }
+        }
+        CompositionLocalProvider(LocalActivityResultRegistryOwner provides owner, content = content)
+    }
+
+    @Test
+    fun exportReady() = page("settings-export-ready", SettingsRoute.export, world("GET /api/export" to "{}")) {
+        tapTag("export.create.button")
+        waitForTag("settings.export.full.share")
+    }
+
+    @Test
+    fun exportPassphrase() = page("settings-export-passphrase", SettingsRoute.export, world()) {
+        waitForTag("export.encrypted.passphrase")
+        onNodeWithTag("export.encrypted.passphrase").performScrollTo().performTextInput("too short")
+        onNodeWithTag("export.encrypted.confirm").performScrollTo().performTextInput("another")
+        waitForTag("export.encrypted.tooShort")
+    }
+
+    @Test
+    fun serverRefused() = page("settings-server-refused", SettingsRoute.serverSync, worldWithout("GET /api/version")) { waitForTag("settings.server.versionError") }
+
+    @Test
+    fun healthScoreRefused() =
+        page("settings-health-score-refused", SettingsRoute.healthScore, worldWithout("GET /api/auth/me/health-score-config")) {
+            waitFor(hasText(localized("Couldn't load which pillars count.")))
+        }
+
+    @Test
+    fun sourcesEmpty() =
+        page("sources-empty", SettingsRoute.sources, world("GET /api/auth/me/source-priority" to """{"metricPriority":{}}""")) { waitForTag("settings.sources.priority.empty") }
+
+    // MARK: - Integrations
+
+    @Test
+    fun withingsRefused() =
+        page("integration-withings-refused", SettingsIntegrationRoute(IntegrationRoute.withings), worldWithout("GET /api/withings/status")) { waitForTag("settings.withings.error") }
+
+    @Test
+    fun whoopConnected() {
+        val world = world("GET /api/whoop/status" to """{"connected":true,"configured":true,"lastSyncedAt":"2026-11-30T08:30:00.000Z"}""")
+        page("integration-whoop-connected", SettingsIntegrationRoute(IntegrationRoute.whoop), world) { waitForTag("settings.whoop.syncButton") }
+    }
+
+    @Test
+    fun whoopExpired() {
+        val world = world("GET /api/whoop/status" to """{"connected":true,"configured":true,"tokenExpired":true}""")
+        page("integration-whoop-expired", SettingsIntegrationRoute(IntegrationRoute.whoop), world) { waitForTag("settings.whoop.reconnectButton") }
+    }
+
+    @Test
+    fun nightscoutConnected() {
+        val world = world("GET /api/nightscout/status" to """{"connected":true,"lastSyncedAt":"2026-11-30T08:30:00.000Z"}""")
+        page("integration-nightscout-connected", SettingsIntegrationRoute(IntegrationRoute.nightscout), world) { waitForTag("settings.nightscout.testButton") }
+    }
+
+    private companion object {
+        const val TIMEOUT = 10_000L
+        const val MFA = "GET /api/auth/me/mfa"
+        const val STEP_UP = "/api/auth/step-up"
+        const val TOTP_SETUP = "/api/auth/me/mfa/totp/setup"
+        const val TOTP_CONFIRM = "/api/auth/me/mfa/totp/confirm"
+        const val NO_FACTOR = """{"totp":{"enabled":false},"recoveryCodesRemaining":0,"webauthn":[],"passkeyNudgeDismissed":true}"""
+        const val REJECTED = """{"username":"robin","displayName":"Robin Example","rejectedFields":[{"path":"heightCm","code":"too_big","message":"no"}]}"""
+        val IMPORT = "POST /api/import/csv" to """{"inserted":40,"updated":3,"skipped":2,"total":45,"dryRun":true,"rows":[]}"""
+        val securityKey = MfaStatus.SecurityKey(id = "k1", name = "Blue key", createdAt = "2026-08-02T10:00:00.000Z")
+    }
+}

@@ -94,15 +94,7 @@ abstract class ScreenCapture(
         before: ComposeContentTestRule.() -> Unit = {},
         content: @Composable () -> Unit,
     ): CapturedScreen {
-        HLClock.hold(moment, zone)
-        TimeZone.setDefault(TimeZone.getTimeZone(zone))
-        compose.activity.enableEdgeToEdge()
-        val window = compose.activity.findViewById<View>(android.R.id.content)
-        ViewCompat.setOnApplyWindowInsetsListener(window) { _, _ -> phoneInsets(window.resources.displayMetrics.density, keyboard) }
-        // The whole window: a view that is only as large as its content cuts off what lies beside it.
-        compose.setContent { HLEnvironment { Box(Modifier.fillMaxSize()) { content() } } }
-        compose.runOnUiThread { ViewCompat.dispatchApplyWindowInsets(window, WindowInsetsCompat.CONSUMED) }
-        compose.waitForIdle()
+        val window = show(moment, zone, content)
         compose.before()
         compose.waitForIdle()
 
@@ -126,6 +118,25 @@ abstract class ScreenCapture(
         if (HLMissingSymbols.isNotEmpty()) throw AssertionError("not in port/symbols/map.txt: $HLMissingSymbols")
         File(target.path.removeSuffix("png") + "json").writeText(json.encodeToString(CapturedScreen.serializer(), screen) + "\n")
         return screen
+    }
+
+    /** Shows [content] on the phone of a capture and takes no picture: for a test that only taps its way through. */
+    protected fun drive(content: @Composable () -> Unit, steps: ComposeContentTestRule.() -> Unit) {
+        show(MOMENT, ZONE, content)
+        compose.steps()
+    }
+
+    private fun show(moment: Instant, zone: ZoneId, content: @Composable () -> Unit): View {
+        HLClock.hold(moment, zone)
+        TimeZone.setDefault(TimeZone.getTimeZone(zone))
+        compose.activity.enableEdgeToEdge()
+        val window = compose.activity.findViewById<View>(android.R.id.content)
+        ViewCompat.setOnApplyWindowInsetsListener(window) { _, _ -> phoneInsets(window.resources.displayMetrics.density, keyboard) }
+        // The whole window: a view that is only as large as its content cuts off what lies beside it.
+        compose.setContent { HLEnvironment { Box(Modifier.fillMaxSize()) { content() } } }
+        compose.runOnUiThread { ViewCompat.dispatchApplyWindowInsets(window, WindowInsetsCompat.CONSUMED) }
+        compose.waitForIdle()
+        return window
     }
 
     /** Puts a keyboard of [height] dp over the lower edge of the window [view] stands in, 0 takes it away. [view] is the `LocalView` of the content. */

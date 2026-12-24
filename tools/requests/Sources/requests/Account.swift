@@ -8,7 +8,7 @@ private let ladders = #"{"steps":["APPLE_HEALTH","MANUAL"],"metricPriority":{"st
 private let settingsAnswers: (String, String) -> (Int, String)? = { method, path in
     switch (method, path) {
     case ("GET", "/api/auth/me/sessions"):
-        sent(#"{"sessions":[{"id":"s1","device":"Firefox","ipMasked":"203.0.113.x","location":"Bochum","lastActiveAt":"2026-12-22T08:00:00.000Z","createdAt":"2026-12-01T08:00:00.000Z","isCurrent":true},{"id":"s2","device":"Phone","createdAt":"2026-12-01T08:00:00.000Z"}]}"#)
+        sent(#"{"sessions":[{"id":"s1","device":"Firefox","ipMasked":"203.0.113.x","location":"Leipzig","lastActiveAt":"2026-12-22T08:00:00.000Z","createdAt":"2026-12-01T08:00:00.000Z","isCurrent":true},{"id":"s2","device":"Phone","createdAt":"2026-12-01T08:00:00.000Z"}]}"#)
     case ("DELETE", "/api/auth/me/sessions"):
         sent(#"{"sessionsRevoked":2,"accessTokensRevoked":1,"connectorsRevoked":0,"shareLinksRevoked":0,"grantsKept":[{"id":"g1","account":{"username":"kim","displayName":" Kim "}},{"nobody":true}]}"#)
     case ("GET", "/api/auth/passkeys"):

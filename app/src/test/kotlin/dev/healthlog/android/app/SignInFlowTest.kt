@@ -19,6 +19,7 @@ import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeUp
+import androidx.lifecycle.Lifecycle
 import androidx.test.core.app.ApplicationProvider
 import dev.healthlog.android.cache.SWRCache
 import dev.healthlog.android.designsystem.HLEnvironment
@@ -32,6 +33,7 @@ import dev.healthlog.android.stores.AppRouter
 import dev.healthlog.android.stores.AuthStore
 import dev.healthlog.android.util.AppEnvironment
 import dev.healthlog.android.util.Bundle
+import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.InMemoryUserDefaults
 import dev.healthlog.android.util.LocaleFormats
 import java.util.concurrent.CopyOnWriteArrayList
@@ -299,6 +301,36 @@ class SignInFlowTest {
         waitFor("onboarding.welcome.cta")
         assertEquals(AuthStore.Phase.Unauthenticated, container.authStore.phase)
         assertNull(keychain.getString(KeychainKey.authToken))
+    }
+
+    /** The time out of sight decides, and the lock is there before the page is drawn again. */
+    @Test
+    fun `after more than half a minute away nothing of the app shows before it is unlocked`() {
+        storeSession()
+        val container = open(lockByDefault = false)
+        waitFor("house")
+        container.settingsStore.biometricLockEnabled = true
+        val activity = compose.activityRule.scenario
+        val left = HLClock.now()
+        try {
+            HLClock.hold(left, HLClock.zone())
+            activity.moveToState(Lifecycle.State.CREATED)
+            HLClock.hold(left.plusSeconds(29), HLClock.zone())
+            activity.moveToState(Lifecycle.State.RESUMED)
+            compose.waitForIdle()
+            assertTrue(compose.onAllNodesWithTag(RootPrivacyShield.lockedIdentifier).fetchSemanticsNodes().isEmpty())
+
+            activity.moveToState(Lifecycle.State.CREATED)
+            HLClock.hold(left.plusSeconds(60), HLClock.zone())
+            compose.mainClock.autoAdvance = false
+            activity.moveToState(Lifecycle.State.RESUMED)
+            repeat(4) { compose.mainClock.advanceTimeByFrame() }
+            assertTrue(compose.onAllNodesWithTag("house").fetchSemanticsNodes().isEmpty())
+            assertEquals(1, compose.onAllNodesWithTag(RootPrivacyShield.lockedIdentifier).fetchSemanticsNodes().size)
+        } finally {
+            compose.mainClock.autoAdvance = true
+            HLClock.release()
+        }
     }
 
     @Test

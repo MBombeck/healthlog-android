@@ -24,7 +24,7 @@
               "ipMasked" : "203.0.113.x",
               "isCurrent" : true,
               "lastActiveAt" : "2026-12-22T08:00:00.000Z",
-              "location" : "Bochum"
+              "location" : "Leipzig"
             },
             {
               "createdAt" : "2026-12-01T08:00:00.000Z",
@@ -505,7 +505,7 @@
   "flow" : "settings.security",
   "moment" : "2026-12-24T01:44:27Z",
   "said" : [
-    "s1|Firefox|Bochum, 203.0.113.x|2026-12-22T08:00:00Z|true",
+    "s1|Firefox|Leipzig, 203.0.113.x|2026-12-22T08:00:00Z|true",
     "s2|Phone|-|2026-12-01T08:00:00Z|false",
     "2|0|Kim",
     "p1|Laptop|multiDevice|2026-12-01T08:00:00Z|-",

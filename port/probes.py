@@ -28,6 +28,8 @@ PORT = pathlib.Path(__file__).resolve().parent
 COLUMNS = ["kind", "capture", "what", "reason"]
 # The other kinds in the list belong to wiring.py, shown.py and flows.py.
 KINDS = ("silent", "nameless", "restless", "unseen")
+# These only ask what holds where they are called: the caller runs again, and it is named beside them.
+ASKING = re.compile(r"designsystem\.(hlAnimation|localizedString|textStyle|<get-)")
 # These hold one moment of a movement, or test the capture itself.
 OF_THE_TESTS = re.compile(r"(motion|reduced|keyboard|example|harness|sheet-test|add-medication-test)")
 
@@ -57,6 +59,10 @@ def nameless(screen):
             yield element.get("id") or f"{element['role']} at {frame['x']:g} {frame['y']:g}, {frame['width']:g} x {frame['height']:g}"
 
 
+def callers(runs):
+    return {what: count for what, count in runs.items() if not ASKING.match(what)} or runs
+
+
 def findings(folder):
     """[(kind, capture, what, detail)]"""
     for path in sorted(pathlib.Path(folder).glob("**/captures/*/englishDark.json")):
@@ -68,7 +74,7 @@ def findings(folder):
         if OF_THE_TESTS.match(name) and not name.startswith("motion-quiet"):
             continue
         probe = json.loads(path.read_text(encoding="utf-8"))
-        for what, runs in (probe.get("scroll") or {}).items():
+        for what, runs in callers(probe.get("scroll") or {}).items():
             yield "restless", name, what, f"ran in {runs} of {probe['frames']} frames of one motion"
         for touch in probe["touches"]:
             what = f"{touch['role']} {touch['what']}"
@@ -76,7 +82,7 @@ def findings(folder):
                 yield "silent", name, what, "nothing happened"
             elif touch["effect"].startswith("failed"):
                 yield "silent", name, what, touch["effect"]
-            for where, runs in touch.get("restless", {}).items():
+            for where, runs in callers(touch.get("restless", {})).items():
                 yield "restless", name, where, f"ran in {runs} frames after a touch on {what}"
         if probe.get("stopped"):
             yield "unseen", name, "the rest of the screen", probe["stopped"]

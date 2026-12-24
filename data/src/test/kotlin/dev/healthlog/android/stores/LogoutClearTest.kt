@@ -164,7 +164,7 @@ class LogoutClearTest {
         val moment = HLClock.now()
         assertClearsEverything(
             create = {
-                SettingsStore(SettingsRepository(World(server).api), InMemoryUserDefaults(), coordinator(), registry) { "hermetic-user" }
+                SettingsStore(SettingsRepository(World(server).api), InMemoryUserDefaults(), coordinator(), registry, userIDProvider = { "hermetic-user" })
             },
             fill = {
                 onMain {

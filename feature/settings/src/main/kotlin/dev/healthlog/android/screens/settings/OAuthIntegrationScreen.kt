@@ -44,7 +44,7 @@ fun OAuthIntegrationScreen(displayName: String, store: OAuthIntegrationCore, con
         store.loadStatus()
         store.loadCredentialsStatus()
     }
-    LoadOnReturn(load)
+    LoadOnReturn(load = load)
     HLNavigationPage(onBack, title = displayName) {
         SettingsRefresh(load) {
             HLPage {

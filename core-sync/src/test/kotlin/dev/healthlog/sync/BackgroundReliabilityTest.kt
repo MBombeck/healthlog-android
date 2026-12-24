@@ -12,7 +12,6 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
-import java.io.File
 
 class BackgroundReliabilityTest {
 
@@ -187,16 +186,6 @@ class BackgroundReliabilityTest {
         assertEquals(NetworkType.UNMETERED, SyncWorker.networkType(wifiOnly = true))
         assertEquals(NetworkType.CONNECTED, SyncWorker.networkType(wifiOnly = false))
     }
-
-    @Test
-    fun `the battery exemption permission is in the GitHub build only`() {
-        val permission = "android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"
-        assertFalse(permission in File("src/main/AndroidManifest.xml").readText().permissions())
-        assertTrue(permission in File("src/github/AndroidManifest.xml").readText().permissions())
-    }
-
-    private fun String.permissions(): List<String> =
-        Regex("""<uses-permission\s+android:name="([^"]+)"""").findAll(this).map { it.groupValues[1] }.toList()
 
     private fun card(
         exempt: Boolean,

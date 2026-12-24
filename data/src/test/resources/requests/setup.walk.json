@@ -1,0 +1,610 @@
+{
+  "exchanges" : [
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/setup",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "instance" : null,
+          "offers" : {
+            "ai" : true,
+            "relay" : "undecided"
+          },
+          "person" : {
+            "cardDismissed" : false,
+            "cardShown" : true,
+            "currentStep" : "units",
+            "firstRunOwed" : true,
+            "planned" : true,
+            "segments" : [
+              {
+                "id" : "you",
+                "screens" : [
+                  {
+                    "id" : "who",
+                    "status" : "done"
+                  },
+                  {
+                    "id" : "areas",
+                    "status" : "done"
+                  },
+                  {
+                    "id" : "units",
+                    "status" : "pending"
+                  },
+                  {
+                    "id" : "laterScreen",
+                    "status" : "laterWord"
+                  }
+                ]
+              },
+              {
+                "id" : "sources",
+                "screens" : [
+                  {
+                    "id" : "sources",
+                    "status" : "pending"
+                  }
+                ]
+              }
+            ],
+            "status" : "pending",
+            "tasks" : [
+              {
+                "count" : null,
+                "deadline" : null,
+                "id" : "resume",
+                "status" : "todo",
+                "value" : null
+              },
+              {
+                "count" : null,
+                "deadline" : "2026-12-31T22:59:59.000Z",
+                "deadlineDate" : "2026-12-31",
+                "deadlineTimeZone" : "Europe/Berlin",
+                "id" : "second-factor",
+                "status" : "warning",
+                "value" : null
+              },
+              {
+                "status" : "todo"
+              },
+              {
+                "count" : {
+                  "done" : 1,
+                  "total" : 3
+                },
+                "deadline" : null,
+                "id" : "source",
+                "status" : "todo",
+                "value" : "laterWord"
+              }
+            ]
+          }
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/auth/me",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "id" : "hermetic-user",
+          "onboarding" : {
+            "needs" : {
+              "areas" : [
+                "glucose",
+                "sleep"
+              ],
+              "recordTarget" : "me",
+              "units" : {
+                "glucoseUnit" : "mg/dL",
+                "unitPreference" : "metric"
+              }
+            }
+          }
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "recordTarget" : "me",
+        "step" : "who"
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "PATCH",
+      "path" : "/api/onboarding/answers",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "onboarding" : {
+            "needs" : {
+              "areas" : [
+                "glucose",
+                "sleep"
+              ],
+              "recordTarget" : "me",
+              "units" : {
+                "glucoseUnit" : "mg/dL",
+                "unitPreference" : "metric"
+              }
+            }
+          }
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "areas" : [
+          "glucose",
+          "sleep"
+        ],
+        "step" : "areas"
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "PATCH",
+      "path" : "/api/onboarding/answers",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "onboarding" : {
+            "needs" : {
+              "areas" : [
+                "glucose",
+                "sleep"
+              ],
+              "recordTarget" : "me",
+              "units" : {
+                "glucoseUnit" : "mg/dL",
+                "unitPreference" : "metric"
+              }
+            }
+          }
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "step" : "units",
+        "units" : {
+          "glucoseUnit" : "mg/dL",
+          "timezone" : "Europe/Berlin",
+          "unitPreference" : "metric"
+        }
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "PATCH",
+      "path" : "/api/onboarding/answers",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "onboarding" : {
+            "needs" : {
+              "areas" : [
+                "glucose",
+                "sleep"
+              ],
+              "recordTarget" : "me",
+              "units" : {
+                "glucoseUnit" : "mg/dL",
+                "unitPreference" : "metric"
+              }
+            }
+          }
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "step" : "units",
+        "units" : {
+          "timezone" : "Europe/Berlin",
+          "unitPreference" : "metric"
+        }
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "PATCH",
+      "path" : "/api/onboarding/answers",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "onboarding" : {
+            "needs" : {
+              "areas" : [
+                "glucose",
+                "sleep"
+              ],
+              "recordTarget" : "me",
+              "units" : {
+                "glucoseUnit" : "mg/dL",
+                "unitPreference" : "metric"
+              }
+            }
+          }
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "status" : "skipped",
+        "step" : "sources"
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "PATCH",
+      "path" : "/api/onboarding/answers",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "onboarding" : {
+            "needs" : {
+              "areas" : [
+                "glucose",
+                "sleep"
+              ],
+              "recordTarget" : "me",
+              "units" : {
+                "glucoseUnit" : "mg/dL",
+                "unitPreference" : "metric"
+              }
+            }
+          }
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "step" : "reminders"
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "PATCH",
+      "path" : "/api/onboarding/answers",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "onboarding" : {
+            "needs" : {
+              "areas" : [
+                "glucose",
+                "sleep"
+              ],
+              "recordTarget" : "me",
+              "units" : {
+                "glucoseUnit" : "mg/dL",
+                "unitPreference" : "metric"
+              }
+            }
+          }
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "step" : "ai"
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "PATCH",
+      "path" : "/api/onboarding/answers",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "onboarding" : {
+            "needs" : {
+              "areas" : [
+                "glucose",
+                "sleep"
+              ],
+              "recordTarget" : "me",
+              "units" : {
+                "glucoseUnit" : "mg/dL",
+                "unitPreference" : "metric"
+              }
+            }
+          }
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "step" : "confirm"
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "PATCH",
+      "path" : "/api/onboarding/answers",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "onboarding" : {
+            "needs" : {
+              "areas" : [
+                "glucose",
+                "sleep"
+              ],
+              "recordTarget" : "me",
+              "units" : {
+                "glucoseUnit" : "mg/dL",
+                "unitPreference" : "metric"
+              }
+            }
+          }
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "cardDismissed" : true
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "PATCH",
+      "path" : "/api/setup",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "instance" : null,
+          "offers" : {
+            "ai" : true,
+            "relay" : "undecided"
+          },
+          "person" : {
+            "cardDismissed" : false,
+            "cardShown" : true,
+            "currentStep" : "units",
+            "firstRunOwed" : true,
+            "planned" : true,
+            "segments" : [
+              {
+                "id" : "you",
+                "screens" : [
+                  {
+                    "id" : "who",
+                    "status" : "done"
+                  },
+                  {
+                    "id" : "areas",
+                    "status" : "done"
+                  },
+                  {
+                    "id" : "units",
+                    "status" : "pending"
+                  },
+                  {
+                    "id" : "laterScreen",
+                    "status" : "laterWord"
+                  }
+                ]
+              },
+              {
+                "id" : "sources",
+                "screens" : [
+                  {
+                    "id" : "sources",
+                    "status" : "pending"
+                  }
+                ]
+              }
+            ],
+            "status" : "pending",
+            "tasks" : [
+              {
+                "count" : null,
+                "deadline" : null,
+                "id" : "resume",
+                "status" : "todo",
+                "value" : null
+              },
+              {
+                "count" : null,
+                "deadline" : "2026-12-31T22:59:59.000Z",
+                "deadlineDate" : "2026-12-31",
+                "deadlineTimeZone" : "Europe/Berlin",
+                "id" : "second-factor",
+                "status" : "warning",
+                "value" : null
+              },
+              {
+                "status" : "todo"
+              },
+              {
+                "count" : {
+                  "done" : 1,
+                  "total" : 3
+                },
+                "deadline" : null,
+                "id" : "source",
+                "status" : "todo",
+                "value" : "laterWord"
+              }
+            ]
+          }
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/measurement-categories",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "assignments" : {
+            "PULSE" : "vitals",
+            "WEIGHT" : "body"
+          },
+          "categories" : [
+            {
+              "id" : "body",
+              "labelKey" : "categories.body",
+              "order" : 1
+            },
+            {
+              "id" : "vitals",
+              "labelKey" : "categories.vitals",
+              "order" : 0
+            }
+          ],
+          "version" : 2
+        },
+        "error" : null
+      },
+      "status" : 200
+    }
+  ],
+  "flow" : "setup.walk",
+  "moment" : "2026-12-24T01:18:51Z",
+  "said" : [
+    "pending|units|true|true",
+    "who|done",
+    "areas|done",
+    "units|pending",
+    "laterScreen|unknown",
+    "sources|pending",
+    "resume|todo|-|-|-|-1",
+    "second-factor|warning|-|2026-12-31T22:59:59Z|2026-12-31|-1",
+    "source|todo|laterWord|-|-|3",
+    "undecided|true",
+    "me|glucose,sleep|mg/dL",
+    "vitals,body|body"
+  ]
+}

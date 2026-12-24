@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
@@ -90,6 +91,8 @@ import dev.healthlog.android.screens.settings.sub.ServerAccessHeadersScreen
 import dev.healthlog.android.services.HealthSyncProgress
 import dev.healthlog.android.services.ServerVersionInfo
 import dev.healthlog.android.services.isAtLeast
+import dev.healthlog.android.stores.ShellQuickRequest
+import dev.healthlog.android.stores.consumeShellRequests
 import dev.healthlog.android.stores.AppContainer
 import dev.healthlog.android.stores.AppRouter
 import dev.healthlog.android.stores.AppRouter.TabIdentifier
@@ -463,7 +466,18 @@ private fun CapturePicker(shell: AuthenticatedShellState, container: AppContaine
             CapturePickerSheet.CaptureAction.measurement -> webArea(action)?.let { openURL.open(it, container.configuredServer) }
         }
     }
-    OnChange(shell.router.moodQuickEntryRequestCount) { _, _ -> shell.showMoodQuickEntrySheet = true }
+    // Picked up when they are made and when the shell comes back: behind the lock it is off the screen and would miss them.
+    val router = shell.router
+    LaunchedEffect(router.moodQuickEntryRequestCount, router.medicationQuickIntakeRequestCount, router.measurePrefillRequestCount) {
+        for (request in router.consumeShellRequests()) {
+            when (request) {
+                ShellQuickRequest.Mood -> shell.showMoodQuickEntrySheet = true
+                ShellQuickRequest.MedicationQuickIntake -> shell.showIntakeForm = true
+                // The form of a reading comes with its page; until then the browser has it.
+                is ShellQuickRequest.MeasurePrefill -> webArea(CapturePickerSheet.CaptureAction.measurement)?.let { openURL.open(it, container.configuredServer) }
+            }
+        }
+    }
     Sheet(shell.showCapturePicker, onDismiss = { shell.showCapturePicker = false }) {
         CapturePickerSheet(
             showsCycleRow = container.cycleGate.isCycleTrackingAvailable,

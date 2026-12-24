@@ -75,7 +75,7 @@ class VaccinationsTests : HealthRecordTest() {
         assertEquals("Arm einen Tag schmerzhaft.\nSonst gut.", flu.note)
         assertNull("a server before 1.51 has no such field", flu.lotExpiryKey)
         assertNull("an unknown place reads as none", old.site)
-        assertEquals(Vaccination.CustomVaccineRef(id = "cv1", name = "Mein Reiseimpfstoff"), old.customVaccine)
+        assertEquals(Vaccination.CustomVaccineRef(id = "cv1", name = "Mein Reiseimpfstoff", components = listOf("typhoid")), old.customVaccine)
         assertEquals(2 to 3, old.doseNumber to old.seriesDoses)
         assertEquals("1987-05-02", old.dayKey)
         for (raw in listOf("{}", """{"vaccinations":[]}""", """{"vaccinations":null,"renewals":"x"}""")) {

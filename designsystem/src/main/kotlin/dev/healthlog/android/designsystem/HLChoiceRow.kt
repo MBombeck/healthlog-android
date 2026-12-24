@@ -52,6 +52,8 @@ fun HLChoiceRow(
     isSelected: Boolean,
     mode: HLChoiceRow.Mode = HLChoiceRow.Mode.single,
     enabled: Boolean = true,
+    /** See [HLRow]. */
+    wraps: Boolean = false,
     action: () -> Unit,
 ) {
     val haptics = LocalHapticFeedback.current
@@ -63,7 +65,7 @@ fun HLChoiceRow(
             title = title,
             subtitle = detail,
             indicator = HLRowIndicator.Hidden,
-            configuration = HLChoiceRow.configuration,
+            configuration = HLChoiceRow.configuration.copy(limitsLines = !wraps),
             leading = when {
                 leads -> {
                     { Mark(mode, isSelected) }

@@ -115,6 +115,7 @@ private fun TaskRow(row: SetupTaskPresentation, onOpen: (SetupTaskPresentation) 
         value = if (SetupCard.showsValueAsText(row.tone)) row.value else null,
         status = SetupCard.status(row),
         accessory = HLRowAccessory.Chevron,
+        wraps = true,
         leading = { HLRowGlyph(row.symbol) },
     )
 }

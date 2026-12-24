@@ -7,6 +7,10 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
@@ -14,6 +18,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import dev.healthlog.android.designsystem.Font
 import dev.healthlog.android.designsystem.HLButton
+import dev.healthlog.android.designsystem.HLHeadingLine
 import dev.healthlog.android.designsystem.HLIconSize
 import dev.healthlog.android.designsystem.HLLayout
 import dev.healthlog.android.designsystem.HLLinkButton
@@ -22,6 +27,7 @@ import dev.healthlog.android.designsystem.HLText
 import dev.healthlog.android.designsystem.HLTextRole
 import dev.healthlog.android.designsystem.HlBottomBar
 import dev.healthlog.android.designsystem.Image
+import dev.healthlog.android.designsystem.LocalDynamicTypeSize
 import dev.healthlog.android.designsystem.LocalSafeAreaInsets
 import dev.healthlog.android.designsystem.Text
 import dev.healthlog.android.designsystem.localizedString
@@ -55,10 +61,26 @@ internal fun SetupStepScaffold(
         HLPage(Modifier.scrollDismissesKeyboard()) {
             Column(Modifier.fillMaxWidth(), Arrangement.spacedBy(HLLayout.rowGap)) {
                 Image(symbol, font = Font.hlIcon(HLIconSize.display), foregroundStyle = HLText.primary)
-                Text(title, HLTextRole.pageTitle, Modifier.semantics { heading() })
+                Question(title)
                 Text(message, HLTextRole.pageSubtitle)
             }
             content?.invoke()
         }
     }
+}
+
+/** On one line while it fits, a little smaller if need be. iOS cuts a longer one, and here it is the question. */
+@Composable
+private fun Question(title: String) {
+    val size = LocalDynamicTypeSize.current
+    var isCut by remember(title, size) { mutableStateOf(false) }
+    Text(
+        title,
+        Modifier.semantics { heading() },
+        HLTextRole.pageTitle.font,
+        HLTextRole.pageTitle.color,
+        lineLimit = if (isCut) null else HLHeadingLine.lineLimit(size),
+        minimumScaleFactor = HLHeadingLine.scale(at = size),
+        onTextLayout = { if (it.isLineEllipsized(it.lineCount - 1)) isCut = true },
+    )
 }

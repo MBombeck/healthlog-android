@@ -73,6 +73,8 @@ fun HLRow(
     accessory: HLRowAccessory = HLRowAccessory.None,
     /** A drill row's count is a fact, not a reading. */
     valueEmphasis: HLRowValue.Emphasis = HLRowValue.Emphasis.reading,
+    /** A task or a question is read to its end, a name in a list may be cut. iOS cuts both. */
+    wraps: Boolean = false,
     leading: (@Composable () -> Unit)? = null,
 ) = HLRowLayout(
     title = title,
@@ -83,7 +85,7 @@ fun HLRow(
     configuration = if (accessory is HLRowAccessory.Toggle) {
         HLRowConfiguration(trailingFit = HLRowConfiguration.TrailingFit.intrinsic, keepsValueLine = false)
     } else {
-        HLRowConfiguration.standard
+        HLRowConfiguration.standard.copy(limitsLines = !wraps)
     },
     leading = leading,
     trailing = when {

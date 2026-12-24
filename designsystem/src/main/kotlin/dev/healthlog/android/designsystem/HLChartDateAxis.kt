@@ -95,8 +95,6 @@ internal object HLChartDateAxis {
         }
     }
 
-    // omitted: labelAnchor: every label is centred under its tick, as marks(for:) does on iOS
-
     /** From XXL on every other label. */
     fun showsLabel(index: Int, dynamicTypeSize: DynamicTypeSize): Boolean = dynamicTypeSize < DynamicTypeSize.xxLarge || index % 2 == 0
 

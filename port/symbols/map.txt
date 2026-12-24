@@ -28,6 +28,7 @@ book | menu_book
 books.vertical | newsstand
 brain.head.profile | psychology
 calendar | calendar_month
+calendar.badge.clock | calendar_clock
 calendar.day.timeline.left | view_timeline
 camera.viewfinder | center_focus_weak
 chart.bar.xaxis | bar_chart

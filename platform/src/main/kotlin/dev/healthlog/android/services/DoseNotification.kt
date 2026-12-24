@@ -41,10 +41,14 @@ class DoseNotification(private val context: Context) {
     private fun channel(alarm: DoseAlarm): NotificationChannels = if (alarm.isCritical) NotificationChannels.criticalDose else NotificationChannels.dose
 
     /** [quietly] after the neutral one rang already, or when a refused dose is offered again. */
-    fun show(alarm: DoseAlarm, medication: Medication, quietly: Boolean = false) = notifications.notify(alarm.doseKey, doseID, build(alarm, medication, quietly))
+    /** [reason]: why an answer did not count, for one that comes back. */
+    fun show(alarm: DoseAlarm, medication: Medication, quietly: Boolean = false, reason: String? = null) =
+        notifications.notify(alarm.doseKey, doseID, build(alarm, medication, quietly, reason))
 
-    internal fun build(alarm: DoseAlarm, medication: Medication, quietly: Boolean = false): Notification {
-        val text = NotificationContentPrivacy.apply(named(alarm, medication), NotificationContentPrivacy.Kind.reminder)
+    internal fun build(alarm: DoseAlarm, medication: Medication, quietly: Boolean = false, reason: String? = null): Notification {
+        val dose = NotificationContentPrivacy.apply(named(alarm, medication), NotificationContentPrivacy.Kind.reminder)
+        // The words are the server's and could name what the person wants hidden.
+        val text = if (reason == null || NotificationContentPrivacy.isOn()) dose else dose.copy(body = listOf(dose.body, reason).filter { it.isNotEmpty() }.joinToString("\n"))
         val channel = channel(alarm)
         val builder = builder(channel, text)
             .setWhen(alarm.occurrence.toEpochMilli())

@@ -98,7 +98,7 @@ class DoseActions(
                 takes.forget(answerID)
                 if (error !is HLError.NotPersisted) {
                     HLLog.notifications.error("A dose from a reminder was refused: ${error.logLabel}")
-                    reminders.showAgain(alarm)
+                    reminders.showAgain(alarm, reason = error.userFacingDescription)
                 }
             }
         }

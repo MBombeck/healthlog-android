@@ -1,5 +1,6 @@
 package dev.healthlog.android.services
 
+import android.app.Notification
 import android.content.Intent
 import android.os.Looper
 import androidx.test.core.app.ApplicationProvider
@@ -336,6 +337,8 @@ class DoseActionsTest {
         status = 422
         actions().perform(DoseNotification.Button.take, doseKey, UUID.randomUUID().toString())
         assertEquals("the reminder is back", listOf("Secretin"), world.titles)
+        val said = world.shown.single().extras.getCharSequence(Notification.EXTRA_TEXT).toString()
+        assertTrue("and says why: $said", said.endsWith("refused"))
         assertEquals(0, waiting().size)
         assertTrue(!world.ledger.contains("med-1", world.at("2026-12-23T08:00")))
         assertEquals(0, takes.size)

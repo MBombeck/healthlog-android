@@ -246,9 +246,9 @@ class DoseReminders(
     fun sendSoon() = background.sendSoon()
 
     /** The dose was refused and is as open as before. */
-    fun showAgain(alarm: DoseAlarm) {
+    fun showAgain(alarm: DoseAlarm, reason: String? = null) {
         val medication = synchronized(lock) { Known(store.read()).medication(alarm) } ?: return
-        notification.show(alarm, medication, quietly = true)
+        notification.show(alarm, medication, quietly = true, reason)
     }
 
     /** Later, by the span the account has set. A second tap on another ring of the same dose replaces the first. */

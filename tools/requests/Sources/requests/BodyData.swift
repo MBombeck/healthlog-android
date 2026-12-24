@@ -294,12 +294,16 @@ func bodyDataFlows() async {
         _ = try await repo.update(id: "series-1", change.patch(against: series))
         _ = try await repo.update(id: "series-1", TreatmentSeriesDraft.endBody(ended: true, today: now))
         _ = try await repo.update(id: "series-1", TreatmentSeriesDraft.endBody(ended: false, today: now))
-        let booked = try await repo.createVisit(SeriesVisitDraft(newIn: "series-1", at: slot, now: now).createBody(kind: series.kind), idempotencyKey: key)
-        var session = SeriesVisitDraft(editing: booked)
-        session.status = "DONE"
-        session.seriesId = nil
-        _ = try await repo.updateVisit(id: "visit-1", session.patch(against: booked))
-        for row in try await repo.practitioners() { say(row.id, row.displayName ?? "-") }
+        let visits = VisitsRepository(api: w.api)
+        var session = VisitCreate(occurredAt: slot, status: "DONE")
+        session.kind = series.kind
+        session.seriesId = "series-1"
+        _ = try await visits.create(session, idempotencyKey: key)
+        var ended = VisitPatch()
+        ended.status = .set("DONE")
+        ended.seriesId = .clear
+        _ = try await visits.update(id: "visit-1", ended)
+        for row in try await PractitionersRepository(api: w.api).list() { say(row.id, row.reference.displayName ?? "-") }
         try await repo.delete(id: "series-1")
 
         let reminders = MeasurementReminderRepository(api: w.api)

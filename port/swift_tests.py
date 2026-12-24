@@ -4,7 +4,8 @@
     swift_tests.py --ios <checkout> --write   writes swift-tests.tsv
     swift_tests.py --ios <checkout> --check   fails when the list is not true
 
-A test belongs to the file whose name or type its own name begins with. The
+A test belongs to the file whose name or type its own name begins with, looked
+for in the whole app: one of a file that is not here yet is not listed. The
 status is counted, not claimed: "transferred" only when a Kotlin test file has
 the same name. Everything else is "open", with the number of its cases.
 """
@@ -22,19 +23,21 @@ SUFFIX = re.compile(r"(?:Unit|Contract|Regression|Snapshot|Guard)?Tests?$")
 
 
 def listing(ios, port=PORT):
+    rows = csv.DictReader((port / "map.tsv").open(encoding="utf-8"), delimiter="\t")
+    done = {row["swift"] for row in rows if row["status"] in ("ported", "adapter")}
     owners = {}
-    for row in csv.DictReader((port / "map.tsv").open(encoding="utf-8"), delimiter="\t"):
-        if row["status"] in ("ported", "adapter"):
-            source = ios / row["swift"]
-            for name in [source.stem, *TYPE.findall(source.read_text(encoding="utf-8"))]:
-                owners.setdefault(name, row["swift"])
+    # The files that are here first: a name that stands in two files belongs to the one that is here.
+    sources = {source.relative_to(ios).as_posix(): source for source in sorted((ios / "HealthLog").rglob("*.swift"))}
+    for path in sorted(sources, key=lambda path: path not in done):
+        for name in [sources[path].stem, *TYPE.findall(sources[path].read_text(encoding="utf-8"))]:
+            owners.setdefault(name, path)
     here = {file.stem for file in port.parent.glob("**/src/*est/**/*.kt")}
     lines = ["test\tbelongs to\tcases\tstatus"]
     for test in sorted((ios / "HealthLogTests").rglob("*.swift")):
         name = SUFFIX.sub("", test.stem)
         owner = max((known for known in owners if name.startswith(known)), key=len, default=None)
         cases = len(CASE.findall(test.read_text(encoding="utf-8")))
-        if owner and cases:
+        if owner and owners[owner] in done and cases:
             status = "transferred" if test.stem in here else "open"
             lines.append(f"{test.relative_to(ios).as_posix()}\t{owners[owner]}\t{cases}\t{status}")
     return "\n".join(lines) + "\n"

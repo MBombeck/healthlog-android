@@ -3,6 +3,9 @@ package dev.healthlog.android.stores
 import dev.healthlog.android.Answer
 import dev.healthlog.android.TestServer
 import dev.healthlog.android.World
+import dev.healthlog.android.cache.SWRCache
+import dev.healthlog.android.cache.SWRCoordinator
+import dev.healthlog.android.context
 import dev.healthlog.android.models.cycle.CyclePeriodAction
 import dev.healthlog.android.models.cycle.CyclePeriodRequest
 import dev.healthlog.android.models.mentalhealth.MentalHealthInstrument
@@ -15,7 +18,9 @@ import dev.healthlog.android.repositories.MoodRepository
 import dev.healthlog.android.repositories.MoodTagCatalogRepository
 import dev.healthlog.android.repositories.QuestionnaireWordingRepository
 import dev.healthlog.android.repositories.SettingsRepository
+import dev.healthlog.android.services.AuthenticatedSessionLeaseRegistry
 import dev.healthlog.android.services.CycleGate
+import dev.healthlog.android.services.ReachabilityProviding
 import dev.healthlog.android.testing.guards.assertClearsEverything
 import dev.healthlog.android.util.AppLanguage
 import dev.healthlog.android.util.HLClock
@@ -27,6 +32,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.asCoroutineDispatcher
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.setMain
@@ -211,7 +217,12 @@ class WellbeingLogoutTest {
         assertClearsEverything(
             create = {
                 val world = World(server)
-                val settings = SettingsStore(SettingsRepository(world.api), InMemoryUserDefaults())
+                val online = object : ReachabilityProviding {
+                    override val isOnlineStream = MutableStateFlow(true)
+                    override suspend fun isCurrentlyOnline() = true
+                }
+                val cache = SWRCoordinator(SWRCache.makeInMemory(context), online)
+                val settings = SettingsStore(SettingsRepository(world.api), InMemoryUserDefaults(), cache, AuthenticatedSessionLeaseRegistry()) { "hermetic-user" }
                 val gate = ModuleGate(ModuleGateRepository(world.api))
                 gate.apply(mapOf("cycle" to true))
                 CycleStore(CycleRepository(world.api, world.outbox), CycleGate(settings, gate))

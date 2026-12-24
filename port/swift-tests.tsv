@@ -447,7 +447,7 @@ HealthLogTests/Stores/InjectionSiteStoreTests.swift	HealthLog/Screens/GLP1/Injec
 HealthLogTests/Stores/InsightsStoreSkeletonGateTests.swift	HealthLog/Stores/InsightsStore.swift	5	open
 HealthLogTests/Stores/IntakeHistoryEditTests.swift	HealthLog/Models/MedicationDoseHistory.swift	6	open
 HealthLogTests/Stores/IntakeTakenBackTests.swift	HealthLog/Stores/MedicationsStore+DeleteTruth.swift	10	open
-HealthLogTests/Stores/LabsStoreTests.swift	HealthLog/Stores/LabsStore.swift	14	open
+HealthLogTests/Stores/LabsStoreTests.swift	HealthLog/Stores/LabsStore.swift	14	transferred
 HealthLogTests/Stores/LockOverlayTests.swift	HealthLog/App/RootView.swift	4	open
 HealthLogTests/Stores/MeasurementBackdatingTests.swift	HealthLog/Models/Measurement.swift	5	open
 HealthLogTests/Stores/MeasurementBatchUploaderNotifierTests.swift	HealthLog/Models/Measurement.swift	5	open

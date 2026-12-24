@@ -11,7 +11,11 @@ internal fun AppContainer.wireLogoutHooks() {
     unauthorizedRef.set {
         // Called by a request, on whatever thread it runs. The stores live on the main one.
         withContext(Dispatchers.Main) {
-            if (!authStore.shouldBeginUnauthorizedTeardown()) return@withContext
+            if (!authStore.shouldBeginUnauthorizedTeardown()) {
+                // A late answer to a session that is over. The next session has to be able to end.
+                unauthorizedRef.reset()
+                return@withContext
+            }
             performFullLocalLogout(LogoutReason.tokenExpired)
             // Last, so no sign-in page is there before the wipe is done.
             authStore.handleUnauthorized()

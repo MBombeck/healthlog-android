@@ -49,6 +49,7 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.isActive
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import okhttp3.OkHttpClient
 
@@ -372,7 +373,9 @@ class APIClient(
                 RefreshOutcome.authFailure -> Unit
             }
         }
-        onUnauthorized?.invoke()
+        // Only set going, never waited for. The sign-out stops every request under way, this one too: waited for here,
+        // it stopped itself half way, and the app stayed signed in with a session nobody accepts. iOS 1.7 waits.
+        onUnauthorized?.let { ended -> tasks.launch { ended() } }
         return false
     }
 

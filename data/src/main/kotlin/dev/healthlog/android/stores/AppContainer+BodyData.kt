@@ -117,6 +117,14 @@ class BodyDataContainer internal constructor(
     val injectionSitePrefsStore = InjectionSitePrefsStore(injectionSitePrefsRepo)
     val measurementRemindersStore = MeasurementRemindersStore(measurementReminderRepo, swr = swr)
 
+    /**
+     * Two more moments need this list, and their pages bring them. Another
+     * record on the screen (`performSharingScopeCleanup`): [measurementsStore],
+     * [labsStore], [customMetricsStore], [imagingStore] and [documentsStore],
+     * then [documentUploads] takes up what waits for that record. All data
+     * deleted on the server (`AppContainer+DataReset.swift`): every store, and
+     * [DocumentUploads.clear], or a kept file would come back.
+     */
     internal val logoutClearables: List<LogoutClearable>
         get() = listOf(
             labsStore, documentsStore, imagingStore, measurementsStore, userThresholdsStore, customMetricsStore, nutrientStore, workoutsStore,

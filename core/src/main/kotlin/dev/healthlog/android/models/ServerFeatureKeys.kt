@@ -46,6 +46,9 @@ enum class ServerFeatureKey(override val rawValue: String) : RawRepresentable {
     /** A plain day is taken wherever only the day counts. */
     recordsDateOnlyInput("records.date-only-input"),
     dashboardHeroItemKindsDeclared("dashboard.hero-item-kinds-declared"),
+
+    /** One seizure by its id, however old it is. */
+    seizuresEventRead("seizures.event-read"),
 }
 
 /** The keys of the last answer, as one text with a line for each. */

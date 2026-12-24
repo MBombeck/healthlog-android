@@ -21,6 +21,9 @@ class OutboxReplayService(
     internal val medicationsRepo: MedicationsRepository,
     /** The account that is signed in now. Rows of another one stay where they are. */
     internal val currentUserProvider: () -> String?,
+    internal val allergiesRepo: AllergiesRepository? = null,
+    internal val familyHistoryRepo: FamilyHistoryRepository? = null,
+    internal val illnessRepo: IllnessRepository? = null,
     internal val maxAttempts: Int = defaultMaxAttempts,
     /** Seconds. A write is given up only when it was stuck for a week. */
     internal val deadLetterMinAge: Double = 7.0 * 24 * 60 * 60,
@@ -71,13 +74,19 @@ class OutboxReplayService(
         return payloadId
     }
 
-    /** The id the server gave a created record, for the kinds others can wait for. None of them is here yet. */
+    /** The id the server gave a created record, for the kinds others can wait for. */
     internal suspend fun dispatch(op: OutboxQueue.Operation): String? {
         when (op.kind) {
             OutboxKind.takeMedication -> dispatchCreatePath(op)
             OutboxKind.createMedication, OutboxKind.updateMedication, OutboxKind.deleteMedication, OutboxKind.updateIntake,
             OutboxKind.deleteIntake, OutboxKind.logMedicationIntake,
             -> dispatchMedications(op)
+            OutboxKind.createAllergy, OutboxKind.updateAllergy, OutboxKind.deleteAllergy,
+            OutboxKind.createFamilyHistory, OutboxKind.updateFamilyHistory, OutboxKind.deleteFamilyHistory,
+            -> return dispatchRecords(op)
+            OutboxKind.createIllnessEpisode, OutboxKind.updateIllnessEpisode, OutboxKind.deleteIllnessEpisode, OutboxKind.restoreIllnessEpisode,
+            OutboxKind.resolveIllnessEpisode, OutboxKind.upsertIllnessDayLog, OutboxKind.createSymptomEvent,
+            -> dispatchIllness(op)
             else -> throw HLError.Unknown("Op-Kind ${op.kind.rawValue} is not replayed by this version")
         }
         return null
@@ -124,7 +133,7 @@ class OutboxReplayService(
         }
     }
 
-    private inline fun <reified T> decode(op: OutboxQueue.Operation): T = try {
+    internal inline fun <reified T> decode(op: OutboxQueue.Operation): T = try {
         OutboxQueue.Payloads.decode(op.payload)
     } catch (error: IllegalArgumentException) {
         // SerializationException is one. Tells our own payload from an answer of the server.
@@ -141,6 +150,6 @@ class OutboxReplayService(
 internal val MedicationsRepository.client: APIClientProtocol
     get() = api
 
-// omitted: measurementsRepo, therapyLogRepo, cycleRepo, workoutsRepo, coachAboutMeRepo, labsRepo, illnessRepo, allergiesRepo, familyHistoryRepo, mentalHealthRepo, customMetricsRepo, nutrientReadRepo, MoodMirror, MoodMirrorDelete: each comes with its page
+// omitted: measurementsRepo, therapyLogRepo, cycleRepo, workoutsRepo, coachAboutMeRepo, labsRepo, mentalHealthRepo, customMetricsRepo, nutrientReadRepo, MoodMirror, MoodMirrorDelete: each comes with its page
 // omitted: healthKitDeliverySlot, syncTriggerGate, updatePathDefaults: Apple Health, and the way up from iOS 1.2
 // omitted: decoder, alreadyTakenSlot: hlJson, and `alreadyTakenNotifier`

@@ -811,7 +811,7 @@ HealthLogTests/Stores/MoodStoreUndoLogTests.swift	HealthLog/Stores/MoodStore.swi
 HealthLogTests/Stores/MoodTagManagementStoreTests.swift	HealthLog/Stores/MoodTagManagementStore.swift	2	transferred
 HealthLogTests/Stores/NarrativeStoreOverviewLoadTests.swift	HealthLog/Stores/NarrativeStore.swift	3	open
 HealthLogTests/Stores/NextVisitModelTests.swift	HealthLog/Stores/NextVisitModel.swift	9	transferred
-HealthLogTests/Stores/NextVisitWindowTests.swift	HealthLog/Stores/NextVisitModel.swift	12	transferred
+HealthLogTests/Stores/NextVisitWindowTests.swift	HealthLog/Stores/NextVisitModel.swift	12	open
 HealthLogTests/Stores/NotificationsStoreStatusTests.swift	HealthLog/Stores/NotificationsStore.swift	5	open
 HealthLogTests/Stores/NotificationsStoreTests.swift	HealthLog/Stores/NotificationsStore.swift	3	open
 HealthLogTests/Stores/NutrientStoreProfileDayTests.swift	HealthLog/Stores/NutrientStore.swift	1	open

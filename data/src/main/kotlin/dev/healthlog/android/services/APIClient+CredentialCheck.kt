@@ -1,5 +1,6 @@
 package dev.healthlog.android.services
 
+import dev.healthlog.android.util.HLError
 import dev.healthlog.android.util.jsonObject
 import dev.healthlog.android.util.stringValue
 import kotlinx.serialization.json.JsonObject
@@ -44,4 +45,17 @@ object SecurityStepUp {
     fun isProofFamily(code: String?): Boolean = code != null && proofFamilyPrefixes.any { code.startsWith(it) }
 
     fun isProofRefusal(body: ByteArray): Boolean = isProofFamily(APIClient.errorCode(body))
+
+    private const val errorCodePrefix = "auth.stepup"
+    private const val mfaNotEnrolledCode = "auth.stepup.mfa_not_enrolled"
+
+    fun isRequired(error: HLError): Boolean = error is HLError.Server && error.status == 401 && error.code?.startsWith(errorCodePrefix) == true
+
+    fun isMfaNotEnrolled(error: HLError): Boolean = error is HLError.Server && error.status == 401 && error.code == mfaNotEnrolledCode
+
+    /** The server spent the proof although it refused. Any other failure leaves it good. */
+    fun consumesElevation(error: Throwable): Boolean = error is HLError && isRequired(error)
+
+    /** Whether a new proof would help. An account without a second factor cannot give one. */
+    fun asksForProof(error: Throwable): Boolean = error is HLError.Server && isProofFamily(error.code) && error.code != mfaNotEnrolledCode
 }

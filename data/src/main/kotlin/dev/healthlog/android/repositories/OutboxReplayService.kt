@@ -36,6 +36,10 @@ class OutboxReplayService(
     internal val pause: suspend (seconds: Double) -> Unit = { kotlinx.coroutines.delay((it * 1000).toLong()) },
     dispatcher: CoroutineDispatcher = Dispatchers.Default,
 ) {
+    /** The repositories of the areas whose writes wait here. `AppContainer` hands them in. */
+    internal var insightsLayoutRepo: InsightsLayoutRepository? = null
+    internal var coachAboutMeRepo: CoachAboutMeRepository? = null
+
     internal val isolation = dispatcher.limitedParallelism(1)
     internal val tasks = CoroutineScope(SupervisorJob() + isolation)
 
@@ -78,6 +82,7 @@ class OutboxReplayService(
             OutboxKind.createMedication, OutboxKind.updateMedication, OutboxKind.deleteMedication, OutboxKind.updateIntake,
             OutboxKind.deleteIntake, OutboxKind.logMedicationIntake,
             -> dispatchMedications(op)
+            OutboxKind.updateInsightsLayout, OutboxKind.coachAboutMeAdopt, OutboxKind.coachAboutMeDismissQuestion -> dispatchOverview(op)
             else -> throw HLError.Unknown("Op-Kind ${op.kind.rawValue} is not replayed by this version")
         }
         return null
@@ -124,7 +129,7 @@ class OutboxReplayService(
         }
     }
 
-    private inline fun <reified T> decode(op: OutboxQueue.Operation): T = try {
+    internal inline fun <reified T> decode(op: OutboxQueue.Operation): T = try {
         OutboxQueue.Payloads.decode(op.payload)
     } catch (error: IllegalArgumentException) {
         // SerializationException is one. Tells our own payload from an answer of the server.
@@ -141,6 +146,6 @@ class OutboxReplayService(
 internal val MedicationsRepository.client: APIClientProtocol
     get() = api
 
-// omitted: measurementsRepo, therapyLogRepo, cycleRepo, workoutsRepo, coachAboutMeRepo, labsRepo, illnessRepo, allergiesRepo, familyHistoryRepo, mentalHealthRepo, customMetricsRepo, nutrientReadRepo, MoodMirror, MoodMirrorDelete: each comes with its page
+// omitted: measurementsRepo, therapyLogRepo, cycleRepo, workoutsRepo, labsRepo, illnessRepo, allergiesRepo, familyHistoryRepo, mentalHealthRepo, customMetricsRepo, nutrientReadRepo, MoodMirror, MoodMirrorDelete: each comes with its page
 // omitted: healthKitDeliverySlot, syncTriggerGate, updatePathDefaults: Apple Health, and the way up from iOS 1.2
 // omitted: decoder, alreadyTakenSlot: hlJson, and `alreadyTakenNotifier`

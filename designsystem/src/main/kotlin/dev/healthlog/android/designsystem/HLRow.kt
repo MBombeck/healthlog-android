@@ -100,4 +100,4 @@ fun HLRow(
 /** A data row as one button: the whole row takes the tap and gives the press feedback of every tappable surface. */
 @Composable
 fun HLRowButton(action: () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true, label: @Composable () -> Unit) =
-    Button(action, modifier, enabled, HLPressableButtonStyle.hlRow, label)
+    Button(action, modifier, enabled, HLPressableButtonStyle.hlRow, label = label)

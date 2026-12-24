@@ -32,7 +32,7 @@ A Kotlin file without a row is an error too: it has no counterpart in Swift only
 2. Run `strings.py` and `tokens.py`. They stop where iOS does something they do not know, and that is a change to transfer as well: the second pair of colours for more contrast came in this way and in no Swift file.
 3. Transfer each file from three texts side by side: the old Swift, the new Swift, the Kotlin of today. Only the difference is written. What a branch for a later area has transferred already is taken from there word for word.
 4. Settle with `done --base <last commit of the release before>`. Without it a file that changed for the release before counts as changed for this one.
-5. Run every script that writes values from Swift (`tools/vectors`, `tools/requests`, `port/vectors`), then `check`. A stub that no longer compiles there names a dependency that is new.
+5. Run `tools/values.sh <checkout>`: every value from Swift, computed again. Then `check`. A stub that no longer compiles there names a dependency that is new.
 6. Look at the captures `accepted.py check` names, and at no others.
 
 A row is `open`, `ported`, `adapter` (same interface, written for Android), `deferred` (a later package) or `dropped` (no counterpart). The last three need a reason. `<checkout>` is the iOS repository at the commit in `port/ios-ref`.

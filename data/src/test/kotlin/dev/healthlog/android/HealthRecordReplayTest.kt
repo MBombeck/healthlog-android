@@ -205,7 +205,7 @@ class HealthRecordReplayTest : ReplayTest() {
         val type = diary.activeTypes.firstOrNull()
         say(diary.types.size, type?.displayName ?: "-", type?.alert?.source?.rawValue ?: "-", diary.settings.rule.count, diary.truncated)
         say(diary.summary?.seizures ?: -1, diary.summary?.streak?.longestFreeDays ?: -1, diary.summary?.clusteredEventIDs?.size ?: -1)
-        say(repo.diary(from = slot, to = moment).events.size)
+        say(repo.diary(from = slot, to = slot.plusSeconds(7200)).events.size)
         say(repo.types().size, repo.settings().rule.windowHours)
     }
 

@@ -3,6 +3,7 @@ package dev.healthlog.android.designsystem
 import android.icu.number.NumberFormatter
 import android.icu.number.Precision
 import android.icu.text.DateFormat
+import android.icu.text.ListFormatter
 import android.icu.text.MeasureFormat
 import android.icu.text.NumberFormat
 import android.icu.util.Measure
@@ -10,6 +11,7 @@ import android.icu.util.MeasureUnit
 import android.icu.util.TimeZone
 import android.os.Build
 import dev.healthlog.android.util.LocaleFormats
+import java.text.ParsePosition
 import java.time.Instant
 import java.time.ZoneId
 import java.util.Date
@@ -54,6 +56,15 @@ object IcuFormats : LocaleFormats {
         }.format(value)
         return AppleSpelling.number(if (signed && value > 0 && text.any { it in '1'..'9' }) "+$text" else text, locale)
     }
+
+    /** `NumberFormatter` of Foundation reads strictly: "72.4" is no number in German. */
+    override fun parseNumber(text: String, locale: Locale): Double? {
+        val format = NumberFormat.getNumberInstance(AppleRegions.numbers(locale)).apply { isParseStrict = true }
+        val position = ParsePosition(0)
+        return format.parse(text, position)?.toDouble()?.takeIf { position.index == text.length }
+    }
+
+    override fun list(items: List<String>, locale: Locale): String = ListFormatter.getInstance(locale).format(items)
 
     override fun onePercent(locale: Locale): String = NumberFormat.getPercentInstance(AppleRegions.percent(locale)).format(0.01)
 

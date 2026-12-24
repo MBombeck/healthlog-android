@@ -17,6 +17,8 @@ import dev.healthlog.android.util.AppEnvironment
 import dev.healthlog.android.util.InMemoryUserDefaults
 import dev.healthlog.android.util.UserDefaults
 import java.util.concurrent.CopyOnWriteArrayList
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.TimeUnit
 import okhttp3.Interceptor
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
@@ -28,8 +30,12 @@ import okio.Buffer
 /** One request the app sent. */
 data class Asked(val method: String, val path: String, val body: String)
 
-/** The settings of an invented account. The real container talks to it, only the wire is cut. What [answers] does not name is refused. */
-class SettingsWorld(private val answers: Map<String, String> = account) {
+/**
+ * The settings of an invented account. The real container talks to it, only the
+ * wire is cut. What [answers] does not name is refused, what [silent] names is
+ * not answered while a test runs.
+ */
+class SettingsWorld(private val answers: Map<String, String> = account, private val silent: Set<String> = emptySet()) {
     val asked = CopyOnWriteArrayList<Asked>()
     val opened = CopyOnWriteArrayList<String>()
 
@@ -63,6 +69,7 @@ class SettingsWorld(private val answers: Map<String, String> = account) {
         val body = request.body?.let { Buffer().also(it::writeTo).readUtf8() }.orEmpty()
         val key = "${request.method} ${request.url.encodedPath}"
         asked += Asked(request.method, request.url.encodedPath, body)
+        if (key in silent) CountDownLatch(1).await(1, TimeUnit.MINUTES)
         val data = answers[key]
         return Response.Builder()
             .request(request)
@@ -96,7 +103,7 @@ class SettingsWorld(private val answers: Map<String, String> = account) {
             "GET /api/auth/me" to """{"unitPreference":"metric","glucoseUnit":"mg/dL","timezone":"Europe/Berlin","modules":{"mood":true,"labs":true,"nutrients":false,"mcp":true,"timeline":true},"moduleAccess":{"imaging":"unavailable"},"coachReasoning":{"level":"low","preference":"low","maxLevel":"medium","available":true,"offIsReal":true},"ai":{"capabilities":{"coach":{"available":true,"onDeviceAllowed":false}},"usage":{"level":"standard","preference":"standard","source":"user","options":[{"level":"frugal","allowed":true,"estimatedTokensPerDay":4000},{"level":"standard","allowed":true,"estimatedTokensPerDay":21000},{"level":"full","allowed":false}],"measuredTokensPerDay":18200,"measuredDays":7}}}""",
             "GET /api/auth/me/mfa" to """{"totp":{"enabled":true},"recoveryCodesRemaining":7,"webauthn":[{"id":"k1","name":"Blue key","createdAt":"2026-08-02T10:00:00.000Z"}],"passkeyNudgeDismissed":true,"proofMethods":["totp","password"]}""",
             "GET /api/auth/passkeys" to """[{"id":"p1","name":"Laptop","credentialDeviceType":"multiDevice","createdAt":"2026-06-01T10:00:00.000Z","lastUsedAt":"2026-11-28T07:00:00.000Z"},{"id":"p2","credentialDeviceType":"singleDevice","createdAt":"2026-10-11T10:00:00.000Z"}]""",
-            "GET /api/auth/me/sessions" to """{"sessions":[{"id":"s1","device":"HealthLog for Android","location":"Bochum, Germany","ipMasked":"203.0.113.x","lastActiveAt":"2026-11-30T09:20:00.000Z","createdAt":"2026-11-20T09:00:00.000Z","isCurrent":true},{"id":"s2","device":"Firefox on Linux","ipMasked":"198.51.100.x","createdAt":"2026-11-02T09:00:00.000Z"}]}""",
+            "GET /api/auth/me/sessions" to """{"sessions":[{"id":"s1","device":"HealthLog for Android","location":"Leipzig, Germany","ipMasked":"203.0.113.x","lastActiveAt":"2026-11-30T09:20:00.000Z","createdAt":"2026-11-20T09:00:00.000Z","isCurrent":true},{"id":"s2","device":"Firefox on Linux","ipMasked":"198.51.100.x","createdAt":"2026-11-02T09:00:00.000Z"}]}""",
             "GET /api/tokens" to """[{"id":"t1","name":"Kitchen display","permissions":["health:read"],"createdAt":"2026-09-01T10:00:00.000Z","lastUsedAt":"2026-11-29T10:00:00.000Z"},{"id":"t2","name":"Old script","permissions":["health:read","health:write"],"createdAt":"2026-02-01T10:00:00.000Z","revoked":true}]""",
             "GET /api/mcp/connections" to """[{"id":"c1","clientName":"Desk assistant","scope":"health:read health:write","createdAt":"2026-10-01T10:00:00.000Z","lastUsedAt":"2026-11-30T08:00:00.000Z"}]""",
             "GET /api/mcp/tokens" to """[{"id":"m1","name":"My health dashboard","permissions":["health:read"],"createdAt":"2026-11-01T10:00:00.000Z"}]""",

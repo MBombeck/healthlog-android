@@ -29,6 +29,8 @@ data class EncounterDTO(
     val practitioner: Practitioner? = null,
     /** Only on a booked visit. */
     val preparation: EncounterPreparation? = null,
+    /** The series it is a session of. */
+    val series: EncounterSeriesRef? = null,
 ) {
     @Serializable
     data class Practitioner(val name: String? = null, val specialty: String? = null, val practice: String? = null)
@@ -41,6 +43,7 @@ data class EncounterDTO(
             kind = tryOrNull { c.decodeIfPresent<String>("kind") },
             practitioner = tryOrNull { c.decodeIfPresent<Practitioner>("practitioner") },
             preparation = tryOrNull { c.decodeIfPresent<EncounterPreparation>("preparation") },
+            series = tryOrNull { c.decodeIfPresent<EncounterSeriesRef>("series") },
         )
     }
 }
@@ -101,4 +104,3 @@ data class EncounterPreparation(
 }
 
 // omitted: Lenient, value: `decodeLossyArray` skips what it cannot read
-// omitted: series: the series of treatments, with the page of visits

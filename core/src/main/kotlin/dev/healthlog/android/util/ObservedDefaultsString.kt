@@ -4,6 +4,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import dev.healthlog.android.models.ServerFeatureKeys
+import dev.healthlog.android.models.TreatmentSeriesCapability
 
 /** One string of the user defaults as a value a view can watch. */
 class ObservedDefaultsString(private val key: String, private val defaults: UserDefaults = UserDefaults.standard) {
@@ -32,5 +33,11 @@ private val serverVersion by lazy { ObservedDefaultsString(key = KnownServerVers
 /** The remembered server version, for views. */
 val KnownServerVersion.observed: ObservedDefaultsString
     get() = serverVersion
+
+private val treatmentSeries by lazy { ObservedDefaultsString(key = TreatmentSeriesCapability.defaultsKey) }
+
+/** Whether the server has series of treatments, for views. */
+val TreatmentSeriesCapability.observed: ObservedDefaultsString
+    get() = treatmentSeries
 
 // omitted: token: the observer is registered in `init` and lives as long as the process

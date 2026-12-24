@@ -29,7 +29,7 @@ data class ReportWindow private constructor(val from: String, val to: String) {
 
         private val dayKey = Regex("\\d{4}-\\d{2}-\\d{2}")
 
-        private fun day(key: String): LocalDate? = if (dayKey.matches(key)) tryOrNull { LocalDate.parse(key) } else null
+        internal fun day(key: String): LocalDate? = if (dayKey.matches(key)) tryOrNull { LocalDate.parse(key) } else null
     }
 }
 

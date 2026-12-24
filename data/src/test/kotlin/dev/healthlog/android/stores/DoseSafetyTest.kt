@@ -647,6 +647,8 @@ class DoseSafetyTest {
     fun `before an old server gets a dose the app looks as far back as the slot, and sends nothing when it cannot`() = onMain {
         for (knows in listOf(true, false)) for ((name, way) in allWays) {
             val what = "$name, knows the server $knows"
+            // Every way begins at half past ten: once noon has opened, a dose taken then is the one of noon.
+            now = start
             begin(features = emptySet())
             val phone = Phone(knowsTheServer = knows).open()
             // More doses since than one page of the history holds.

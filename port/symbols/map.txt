@@ -335,11 +335,11 @@ arrow.up.heart | heart_plus
 bandage.fill | healing | fill
 battery.75percent | battery_horiz_075
 bell.badge | notifications_unread
-bolt.heart | own:bolt_heart
+bolt.heart | ecg_heart
 bubble.left.and.bubble.right | forum
 bubble.left.and.text.bubble.right | chat
 camera.fill | photo_camera | fill
-chart.bar | bar_chart
+chart.bar | leaderboard
 chart.bar.fill | bar_chart | fill
 chart.line.downtrend.xyaxis | trending_down
 circle.grid.cross | drag_pan

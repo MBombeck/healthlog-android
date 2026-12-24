@@ -93,10 +93,12 @@ class SettingsWorld(private val answers: Map<String, String> = account, silent: 
     fun Stack(vararg path: Any) {
         val router = container.appRouter
         if (router.morePath.isEmpty()) router.morePath.addAll(path)
+        val outside = LocalUriHandler.current
         CompositionLocalProvider(
             LocalUriHandler provides object : UriHandler {
                 override fun openUri(uri: String) {
                     opened += uri
+                    outside.openUri(uri)
                 }
             },
         ) { NavigationStack(router.morePath, root = {}, destination = { if (it !in ofTheShell) HlMoreDestinations(it, container) }) }

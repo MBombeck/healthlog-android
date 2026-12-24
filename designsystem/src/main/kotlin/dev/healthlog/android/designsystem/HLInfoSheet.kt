@@ -112,6 +112,12 @@ class HLSheetStack {
 
     internal val pages = mutableStateListOf<Page>()
 
+    /**
+     * Whether a page lies over the content of the sheet. The content stays below
+     * it here; on iOS it goes, and its `.task` runs once more when it is back.
+     */
+    val isCovered: Boolean get() = pages.isNotEmpty()
+
     fun push(title: String, content: @Composable () -> Unit) {
         pages += Page(title, content)
     }

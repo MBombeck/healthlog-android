@@ -174,7 +174,11 @@ fun MoodHistoryScreen(store: MoodStore, catalog: MoodTagCatalogStore, onBack: ()
                         key(bucket.month) { MonthSection(bucket, catalog, onEdit = { editing = it }) { if (store.delete(it)) model.load(reset = true) } }
                     }
                     if (model.hasMore) {
-                        Section { HLLoadMoreRow(hasMore = true, isLoading = model.isLoading, trigger = HLLoadMoreRow.Trigger.onAppear) { Task { model.load(reset = false) } } }
+                        Section {
+                            HLLoadMoreRow(hasMore = true, isLoading = model.isLoading, trigger = HLLoadMoreRow.Trigger.onAppear, rows = model.historyEntries.size) {
+                                Task { model.load(reset = false) }
+                            }
+                        }
                     }
                 }
             }

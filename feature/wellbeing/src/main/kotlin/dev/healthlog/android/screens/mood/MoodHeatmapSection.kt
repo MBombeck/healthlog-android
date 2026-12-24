@@ -29,8 +29,8 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
@@ -150,7 +150,8 @@ fun MoodHeatmapSection(dailyAverages: List<MoodDailyAverage>, onSelectDay: ((Ins
     LaunchedEffect(Unit) { appeared = true }
     val opacity by animateFloatAsState(if (appeared) 1f else 0f, hlAnimation(tween(250, easing = EaseInOut)), label = "appear")
     MoodSectionGap(after = HLSpace.sm) {
-        Column(Modifier.fillMaxWidth().alpha(if (LocalAccessibilityReduceMotion.current) 1f else opacity), Arrangement.spacedBy(HLSpace.sm)) {
+        val isStill = LocalAccessibilityReduceMotion.current
+        Column(Modifier.fillMaxWidth().graphicsLayer { alpha = if (isStill) 1f else opacity }, Arrangement.spacedBy(HLSpace.sm)) {
             HLSectionHeader(localizedString("Mood calendar"), rank = HLSectionRank.area) {
                 MoodHeatmapSection.meanLabel(dailyAverages)?.let {
                     Text(it, font = HLTextRole.rowSubtitle.font.monospacedDigit(), foregroundStyle = HLTextRole.rowSubtitle.color)

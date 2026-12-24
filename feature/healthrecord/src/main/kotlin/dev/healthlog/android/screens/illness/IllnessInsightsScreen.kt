@@ -126,13 +126,13 @@ private fun SummaryCard(insights: IllnessInsightsDTO) = HLCard(localizedString("
 @Composable
 private fun ByTypeCard(insights: IllnessInsightsDTO) = HLCard(localizedString("illness.insights.byType.title"), layout = HLCardLayout.rows) {
     val pairs = insights.byType.entries.sortedWith(compareByDescending<Map.Entry<String, Int>> { it.value }.thenBy { it.key })
-    for ((key, count) in pairs) key(key) { HLRow(typeLabel(key), value = HLNumberFormat.decimal(count.toDouble(), fractionDigits = 0)) }
+    for ((type, count) in pairs) key(type) { HLRow(typeLabel(type), value = HLNumberFormat.decimal(count.toDouble(), fractionDigits = 0)) }
 }
 
 @Composable
 private fun ByMonthCard(insights: IllnessInsightsDTO) = HLCard(localizedString("illness.insights.byMonth.title"), layout = HLCardLayout.rows) {
-    for ((key, count) in insights.byMonth.entries.sortedByDescending { it.key }) {
-        key(key) { HLRow(IllnessInsightsScreen.monthLabel(key), value = HLNumberFormat.decimal(count.toDouble(), fractionDigits = 0)) }
+    for ((month, count) in insights.byMonth.entries.sortedByDescending { it.key }) {
+        key(month) { HLRow(IllnessInsightsScreen.monthLabel(month), value = HLNumberFormat.decimal(count.toDouble(), fractionDigits = 0)) }
     }
 }
 

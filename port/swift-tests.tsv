@@ -163,7 +163,7 @@ HealthLogTests/Models/DashboardWidgetLayoutTests.swift	HealthLog/Models/Dashboar
 HealthLogTests/Models/EnvironmentContextDTOTests.swift	HealthLog/Models/Environment/EnvironmentContextDTO.swift	8	open
 HealthLogTests/Models/GlucoseContextNullabilityWireTests.swift	HealthLog/Models/GlucoseContext.swift	9	open
 HealthLogTests/Models/InjectionSiteTrackingTests.swift	HealthLog/Models/InjectionSite.swift	13	open
-HealthLogTests/Models/LifeAuditCDecodingTests.swift	HealthLog/Models/LifeCircumstances/LifeAuditC.swift	8	open
+HealthLogTests/Models/LifeAuditCDecodingTests.swift	HealthLog/Models/LifeCircumstances/LifeAuditC.swift	8	transferred
 HealthLogTests/Models/LifeCircumstancesDecodingTests.swift	HealthLog/Models/LifeCircumstances/LifeCircumstances.swift	7	transferred
 HealthLogTests/Models/LifeSectionDraftTests.swift	HealthLog/Models/LifeCircumstances/LifeSectionDraft.swift	9	transferred
 HealthLogTests/Models/MeasurementDecoderBuild3Tests.swift	HealthLog/Models/Measurement.swift	18	open
@@ -398,7 +398,7 @@ HealthLogTests/Services/TrendObservationPromptCanonicalNumberTests.swift	HealthL
 HealthLogTests/Services/Vision/MedicationDraftHeuristicTests.swift	HealthLog/Models/Medication.swift	21	open
 HealthLogTests/Services/Vision/MedicationOCRServiceTests.swift	HealthLog/Models/Medication.swift	13	open
 HealthLogTests/Services/WebAuthenticationSessionSeamTests.swift	HealthLog/Services/WebAuthenticationSession.swift	2	open
-HealthLogTests/Stores/AnamnesisFactsStoreTests.swift	HealthLog/Stores/AnamnesisFactsStore.swift	11	open
+HealthLogTests/Stores/AnamnesisFactsStoreTests.swift	HealthLog/Stores/AnamnesisFactsStore.swift	11	transferred
 HealthLogTests/Stores/AppContainerAppleHealthTempSweepTests.swift	HealthLog/Stores/AppContainer.swift	2	open
 HealthLogTests/Stores/AppContainerCompositionTests.swift	HealthLog/Stores/AppContainer.swift	12	open
 HealthLogTests/Stores/AppRouterNavigationTests.swift	HealthLog/Stores/AppRouter.swift	26	open

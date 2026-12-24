@@ -131,7 +131,7 @@ class WellbeingFlowTest : WellbeingTest() {
     fun `a number nothing can call leaves the page as it is`() {
         world.crisis = """{"emergencyNumber":"911","resources":[{"id":"lifeline988","contacts":["988"]}]}"""
         val nothingOpens = object : UriHandler {
-            override fun openUri(uri: String) = throw IllegalArgumentException("Can't open $uri.")
+            override fun openUri(uri: String): Unit = throw IllegalArgumentException("Can't open $uri.")
         }
         show { CompositionLocalProvider(LocalUriHandler provides nothingOpens) { WellbeingStack(world.container, WellbeingRoute.mentalWellbeing) } }
         compose.answer(MentalHealthInstrument.phq9, List(8) { 0 } + 3)

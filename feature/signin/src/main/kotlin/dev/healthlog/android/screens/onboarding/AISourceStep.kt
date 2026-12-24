@@ -100,3 +100,4 @@ private val AISourceOption.card: AISourceCard
 // omitted: scenePhase, localLLMService: no assistant answers on the phone itself
 // omitted: appeared, entranceOffset, cardAnimation: entrance in WelcomeStep.kt
 // inlined: header, applyDefaultSelection, commit, onlineFollowUpNote, byoKeyFollowUpNote, offeredOptions: the page above
+// inlined: onboarding.aiSource.continue, onboarding.aiSource.skip: SetupQuestionPage puts them together

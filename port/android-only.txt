@@ -74,3 +74,15 @@ platform/src/main/**/services/ReminderAccessReader.kt: the rights and the pages 
 platform/src/main/**/services/ReminderBackground.kt: WorkManager
 app/src/main/**/app/ReminderPermissionFlow.kt: asks for two rights where iOS asks for one, and when
 designsystem/src/main/**/designsystem/SteadyDialog.kt: the window of a sheet, an alert and a menu, which outlives a change of the text size
+core-sync/src/main/**/*.kt: Health Connect to the server, taken over from the separate sync app, see core-sync/README.md
+app/src/main/**/HealthSyncNotice.kt: what keeps the health data from coming; on iOS the system decides when an app may run
+app/src/main/**/PhoneOnboardingPermissions.kt: the questions only a page of Android can ask
+data/src/main/**/services/DeviceRows.kt: the phones of the account, for the one that replaces the separate sync app
+data/src/main/**/services/HealthSync.kt: Health Connect as the pages see it
+data/src/main/**/stores/AppContainer+HealthSync.kt: joins it to the container
+data/src/main/**/stores/AppRouter+PushPaths.kt: opens a page of the settings from anywhere
+data/src/main/**/stores/HealthAccessRequest.kt: from the tap on "Connect" to the first run
+feature/signin/src/main/**/OnboardingPermissions.kt: the questions of the setup that only the system can ask
+platform/src/main/**/services/HealthConnectSync.kt: Health Connect behind HealthSync
+platform/src/main/**/services/HealthPrivacyActivity.kt: Health Connect asks for a page about privacy
+platform/src/main/**/services/HealthSyncNotification.kt: what the sync says outside of the app

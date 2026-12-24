@@ -41,8 +41,9 @@ A row is `open`, `ported`, `adapter` (same interface, written for Android), `def
 | `Screens/Settings` | `:feature:settings` | `screens.settings` |
 | `App`, `Screens/Capture` | `:app` | `app`, `screens.capture` |
 | Keychain, browser sign-in, notifications, background, health data | `:platform` | `services` |
+| nothing: Health Connect to the server, the code of the separate sync app | `:core-sync` | `dev.healthlog.sync` |
 
-`port/map.tsv` names the target of every file. Dependencies point one way: `:core`, then `:data` and `:designsystem`, then `:platform` and the features, then `:app`. `:core` has no Android import. If a protocol and its implementation sit in one Swift file, the protocol goes to `:core` and the implementation to `:platform`. `internal` in Swift spans the whole app; where that crosses a module here, it becomes `public`.
+`port/map.tsv` names the target of every file. Dependencies point one way: `:core`, then `:data` and `:designsystem`, then `:platform` and the features, then `:app`. `:core-sync` stands beside them and only `:platform` reads it. `:feature:signin` may read `:feature:settings`, because the setup asks for fields of the profile; the other way is closed. `:core` has no Android import. If a protocol and its implementation sit in one Swift file, the protocol goes to `:core` and the implementation to `:platform`. `internal` in Swift spans the whole app; where that crosses a module here, it becomes `public`.
 
 ## Same look, different effect
 

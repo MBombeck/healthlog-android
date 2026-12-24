@@ -55,12 +55,12 @@ import okhttp3.OkHttpClient
  * server and the words of this app. A run can start the process, so this one
  * needs no container: what a run asks for lies in the keychain and the defaults.
  */
-class HealthConnectSync private constructor(private val context: Context) : HealthSync, SyncEnvironment {
+class HealthConnectSync private constructor(private val context: Context) : HealthSync {
     // Both files are closed until the phone was unlocked once.
     private val keychain by lazy { AndroidKeychainStore(context) }
     private val defaults: UserDefaults by lazy { SharedPreferencesUserDefaults(context) }
     private val notification = HealthSyncNotification(context)
-    private val host = SyncHost(context, environment = this)
+    private val host = SyncHost(context, environment = Environment())
     private var api: APIClientProtocol? = null
     private var browser: OidcAuthenticating? = null
 
@@ -102,7 +102,7 @@ class HealthConnectSync private constructor(private val context: Context) : Heal
         }
         val link = PairingLink.parse(answer.absoluteString)
         // A link of another server could send the values of this phone to somebody else.
-        if (link == null || HealthLogApi.parseServer(link.server, allowHttp = allowsHttp) != server) return HealthSync.Connection.failed
+        if (link == null || HealthLogApi.parseServer(link.server, allowHttp = plainHttp) != server) return HealthSync.Connection.failed
         return when (val result = host.pair(server.toString(), link.code)) {
             is SyncHost.PairResult.Ok -> {
                 defaults.set(ownerID, forKey = ownerKey)
@@ -164,7 +164,7 @@ class HealthConnectSync private constructor(private val context: Context) : Heal
         return RecordKinds.chosen(host.appState.status.first().usefulTypes, off = emptySet()).filter { RecordKinds.isAvailable(it, features) }
     }
 
-    private fun server() = AppEnvironment.resolve(keychain = keychain).baseURL?.let { HealthLogApi.parseServer(it.absoluteString, allowHttp = allowsHttp) }
+    private fun server() = AppEnvironment.resolve(keychain = keychain).baseURL?.let { HealthLogApi.parseServer(it.absoluteString, allowHttp = plainHttp) }
 
     // MARK: - The separate sync app
 
@@ -263,49 +263,49 @@ class HealthConnectSync private constructor(private val context: Context) : Heal
     private val hibernates: Boolean
         get() = Build.VERSION.SDK_INT >= Build.VERSION_CODES.R && !context.packageManager.isAutoRevokeWhitelisted
 
-    // MARK: - SyncEnvironment
+    /** What a run asks of the app around it. */
+    private inner class Environment : SyncEnvironment {
+        override val appVersion: String
+            get() = context.packageManager.getPackageInfo(context.packageName, 0).versionName.orEmpty()
 
-    override val appVersion: String
-        get() = context.packageManager.getPackageInfo(context.packageName, 0).versionName.orEmpty()
+        override val allowsHttp: Boolean = plainHttp
 
-    /** Only ever for the server this app itself talks to, and the sign-in decided about that one. */
-    override val allowsHttp: Boolean = true
+        override fun httpClient(): OkHttpClient {
+            val headers = AppEnvironment.resolve(keychain = keychain).accessHeaders
+            if (headers.isEmpty()) return HealthLogApi.defaultClient()
+            return HealthLogApi.defaultClient().newBuilder().addNetworkInterceptor { chain ->
+                val request = chain.request()
+                val asked = chain.call().request().url
+                // A redirect that leads elsewhere does not get them.
+                if (request.url.scheme != asked.scheme || request.url.host != asked.host || request.url.port != asked.port) return@addNetworkInterceptor chain.proceed(request)
+                chain.proceed(headers.fold(request.newBuilder()) { builder, header -> builder.header(header.name, header.value) }.build())
+            }.build()
+        }
 
-    override fun httpClient(): OkHttpClient {
-        val headers = AppEnvironment.resolve(keychain = keychain).accessHeaders
-        if (headers.isEmpty()) return HealthLogApi.defaultClient()
-        return HealthLogApi.defaultClient().newBuilder().addNetworkInterceptor { chain ->
-            val request = chain.request()
-            val asked = chain.call().request().url
-            // A redirect that leads elsewhere does not get them.
-            if (request.url.scheme != asked.scheme || request.url.host != asked.host || request.url.port != asked.port) return@addNetworkInterceptor chain.proceed(request)
-            chain.proceed(headers.fold(request.newBuilder()) { builder, header -> builder.header(header.name, header.value) }.build())
-        }.build()
+        /** Only for the account that connected the phone, and only while it is signed in. */
+        override fun mayRun(): Boolean {
+            val owner = defaults.string(forKey = ownerKey) ?: return false
+            return owner == keychain.getString(forKey = KeychainKey.userID) && !isSyncAppInstalled()
+        }
+
+        override fun historyFrom(): Instant? {
+            val window = HealthKitBackfillWindowStorage.load(defaults.string(forKey = ownerKey), defaults = defaults) ?: HealthKitBackfillWindow.default
+            return if (window == HealthKitBackfillWindow.allTime) null else window.lowerBound()
+        }
+
+        /** Whoever takes back "Alarms & reminders" deletes the alarms, and nothing tells the app. Every run sets them anew. */
+        override suspend fun afterRun() {
+            DoseReminders.of(context).rearm(ReminderLog.Cause.refresh)
+        }
+
+        override fun progressNotification(stop: PendingIntent): Notification = notification.progress(stop)
+
+        override fun showProblem(code: String) {
+            progressProblem(code)?.let(notification::show)
+        }
+
+        override fun clearProblem() = notification.withdraw()
     }
-
-    /** Only for the account that connected the phone, and only while it is signed in. */
-    override fun mayRun(): Boolean {
-        val owner = defaults.string(forKey = ownerKey) ?: return false
-        return owner == keychain.getString(forKey = KeychainKey.userID) && !isSyncAppInstalled()
-    }
-
-    override fun historyFrom(): Instant? {
-        val window = HealthKitBackfillWindowStorage.load(defaults.string(forKey = ownerKey), defaults = defaults) ?: HealthKitBackfillWindow.default
-        return if (window == HealthKitBackfillWindow.allTime) null else window.lowerBound()
-    }
-
-    /** Whoever takes back "Alarms & reminders" deletes the alarms, and nothing tells the app. Every run sets them anew. */
-    override suspend fun afterRun() {
-        DoseReminders.of(context).rearm(ReminderLog.Cause.refresh)
-    }
-
-    override fun progressNotification(stop: PendingIntent): Notification = notification.progress(stop)
-
-    override fun showProblem(code: String) {
-        progressProblem(code)?.let(notification::show)
-    }
-
-    override fun clearProblem() = notification.withdraw()
 
     companion object {
         /** The app this one takes over from. */
@@ -313,6 +313,9 @@ class HealthConnectSync private constructor(private val context: Context) : Heal
 
         /** The page of the server where a phone is connected, down to its section. */
         private const val connectPath = "/settings/integrations#health-connect-app"
+
+        /** Only ever for the server this app itself talks to, and the sign-in decided about that one. */
+        private const val plainHttp = true
         private const val ownerKey = "hl.healthsync.owner"
         private const val deviceKey = "hl.healthsync.deviceId"
 

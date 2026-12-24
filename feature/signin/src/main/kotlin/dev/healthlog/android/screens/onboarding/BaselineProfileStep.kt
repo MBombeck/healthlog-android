@@ -195,3 +195,4 @@ private fun Field(label: String, prompt: String, text: String, onChange: (String
 // omitted: hydrated, prepareStore: the fields start with what the profile holds
 // omitted: appeared, entranceOffset, cardAnimation: entrance in WelcomeStep.kt
 // inlined: header, card, saveThenContinue, defaultBirthDate: SetupQuestionPage and the state above
+// inlined: onboarding.baselineProfile.continue, onboarding.baselineProfile.skip: SetupQuestionPage puts them together

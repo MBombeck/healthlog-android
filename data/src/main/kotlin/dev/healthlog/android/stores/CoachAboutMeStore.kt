@@ -133,6 +133,6 @@ class CoachAboutMeStore(private val repository: CoachAboutMeRepository) : Logout
     }
 }
 
-// omitted: inFlightQuestions, QuestionActionOutcome, questionOutcome, adoptQuestion, dismissQuestion, remember, refreshAfterAction: the questions of the coach, with its page
+// omitted: adopted, dismissed, inFlightQuestions, QuestionActionOutcome, questionOutcome, adoptQuestion, dismissQuestion, remember, refreshAfterAction: the questions of the coach, with its page
 // omitted: clearPHIOnLogout: clearOnLogout is the one way
 // omitted: seedLoadedStateForTesting: the tests answer the request

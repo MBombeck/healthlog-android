@@ -6,7 +6,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Test
 
 /** How far back the first import reads. Cases of `HealthKitBackfillWindowTests`. */
-class HealthKitBackfillWindowTest {
+class HealthKitBackfillWindowTests {
     private val now = Instant.parse("2024-05-14T08:00:00Z")
     private val utc = ZoneId.of("UTC")
 

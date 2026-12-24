@@ -19,7 +19,7 @@ import org.robolectric.annotation.Config
 /** What a person tells the coach, written without overwriting what changed elsewhere. Cases of `CoachAboutMeConflictTests`. */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [36])
-class CoachAboutMeStoreTest {
+class CoachAboutMeConflictTests {
     @get:Rule
     val server = TestServer()
 

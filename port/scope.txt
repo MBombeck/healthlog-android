@@ -184,6 +184,25 @@ HealthLog/Stores/AppContainer+ReminderTopUp.swift
 HealthLog/Stores/NotificationsStore.swift
 HealthLog/WidgetShared/ExternalTakeLog.swift
 
+# The setup behind the sign-in, and Health Connect
+HealthLog/Models/CoachAboutMeDTO.swift
+HealthLog/Models/HealthKitBackfillWindow.swift
+HealthLog/Models/Records/AllergyDTO.swift
+HealthLog/Models/Records/FamilyHistoryDTO.swift
+HealthLog/Models/Setup*.swift
+HealthLog/Repositories/AllergiesRepository.swift
+HealthLog/Repositories/CappedListReader.swift
+HealthLog/Repositories/CoachAboutMeRepository.swift
+HealthLog/Repositories/FamilyHistoryRepository.swift
+HealthLog/Repositories/SetupRepository.swift
+HealthLog/Services/HealthKit/HealthKitAvailabilityPolicy.swift
+HealthLog/Services/HealthKitBackfillWindowStore.swift
+HealthLog/Stores/AllergiesStore.swift
+HealthLog/Stores/CoachAboutMeStore.swift
+HealthLog/Stores/HKReadinessStore.swift
+HealthLog/Stores/SetupFlowModel.swift
+HealthLog/Stores/SetupStore.swift
+
 # Everything else, so that a Swift file nobody has thought of is an error and
 # not a gap: "later PACKAGE COUNT: PATTERN". The count is that of all files the
 # pattern matches, with a row or without; it only changes with the iOS release.

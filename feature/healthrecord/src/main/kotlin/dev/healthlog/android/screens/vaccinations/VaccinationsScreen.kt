@@ -10,7 +10,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.semantics.semantics
 import dev.healthlog.android.designsystem.HLAsyncListPhase
 import dev.healthlog.android.designsystem.HLAsyncListScreen
 import dev.healthlog.android.designsystem.HLAsyncListSkeletonRows
@@ -120,11 +119,11 @@ private fun DoseRow(dose: Vaccination, store: VaccinationsStore, canManage: Bool
     )
 }
 
-/** The vaccine over the day and its place in the series. */
+/** The vaccine over the day and its place in the series. The link around it reads them as one. */
 @Composable
 fun VaccinationRow(dose: Vaccination, modifier: Modifier = Modifier) = HLRow(
     VaccinationsPresentation.title(dose),
-    modifier.semantics(mergeDescendants = true) {},
+    modifier,
     detail = VaccinationsPresentation.detail(dose),
     leading = { HLRowGlyph(VaccinationsPresentation.symbol) },
 )

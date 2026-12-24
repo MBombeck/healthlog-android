@@ -9,7 +9,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.semantics.semantics
 import dev.healthlog.android.designsystem.HLAsyncListPhase
 import dev.healthlog.android.designsystem.HLAsyncListScreen
 import dev.healthlog.android.designsystem.HLDateFormat
@@ -149,17 +148,16 @@ private fun EventsSection(store: SeizuresStore, open: (SeizureEventDTO) -> Unit,
                 HlSwipeDelete(
                     HLDeleteAction.confirmed(title = localizedString("seizures.sheet.deleteTitle"), message = localizedString("seizures.sheet.deleteBody")) { store.delete(event) },
                     also = listOf(HLSwipeAction(localizedString("seizures.detail.edit"), "pencil") { edit(event) }),
-                ) { row -> HlRowLink({ open(event) }, row) { SeizureEventRow(event, diary, clustered = event.id in clustered) } }
+                ) { row -> HlRowLink({ open(event) }, row.testTag("seizures.list.row")) { SeizureEventRow(event, diary, clustered = event.id in clustered) } }
             }
         }
     }
 }
 
-/** The type, when and how long, and one quiet word. */
+/** The type, when and how long, and one quiet word. The link around it reads them as one. */
 @Composable
 fun SeizureEventRow(event: SeizureEventDTO, diary: SeizureDiaryDTO?, clustered: Boolean = false) = HLRow(
     SeizurePresentation.typeName(of = event, `in` = diary),
-    Modifier.semantics(mergeDescendants = true) {}.testTag("seizures.list.row"),
     detail = SeizurePresentation.detail(event),
     status = SeizurePresentation.status(event, clustered = clustered)?.let { HLRowStatus(it) },
     leading = { HLRowGlyph(SeizureSymbols.module) },

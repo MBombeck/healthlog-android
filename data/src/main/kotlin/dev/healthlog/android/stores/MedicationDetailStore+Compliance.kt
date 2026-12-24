@@ -81,4 +81,4 @@ private fun glyph(forDay: List<PaginatedIntakeEvent>, now: Instant): VerlaufGlyp
     return if (allInTime) VerlaufGlyph.onTime else VerlaufGlyph.late
 }
 
-// omitted: parseHeadlineDose: feeds the drug level, with its own package
+// omitted: parseHeadlineDose: with the drug level in `MedicationDetailStore+PK.kt`

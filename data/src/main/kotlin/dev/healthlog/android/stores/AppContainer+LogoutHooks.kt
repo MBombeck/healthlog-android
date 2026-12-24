@@ -21,6 +21,7 @@ internal fun AppContainer.wireLogoutHooks() {
     authStore.onSignedInHook = {
         coroutineScope {
             launch { outboxReplay.runAfterSignIn() }
+            launch { bodyData.documentUploads.resume() }
             launch { refreshServerCapabilitiesAfterSignIn() }
         }
     }

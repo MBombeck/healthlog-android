@@ -49,5 +49,8 @@ class TestServer : ExternalResource() {
         server.start()
     }
 
+    /** Nobody listens at its address any more. */
+    fun stop() = server.close()
+
     override fun after() = server.close()
 }

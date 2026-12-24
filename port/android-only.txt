@@ -79,7 +79,6 @@ core/src/main/**/util/KeyedDecodingContainer+RawValue.kt: words of an enum and l
 core/src/main/**/models/labs/LabRangeStatus.kt: stands in LabsDTO.swift on iOS, with the labs
 core/src/main/**/models/mentalhealth/MentalHealthTrendDTO.kt: new in iOS 1.7.3; its row comes with that release
 core/src/main/**/services/ai/OnDeviceHealthText.kt: new in iOS 1.7.3; its row comes with that release
-data/src/main/**/repositories/OutboxQueue+Overview.kt: the writes of this area in the queue; iOS has them in OutboxQueue.swift
 data/src/main/**/repositories/OutboxReplayService+Overview.kt: and how they are sent again; iOS has them in OutboxReplayService.swift
 core/src/main/**/models/PulseMeasureRule.kt: new in iOS 1.7.3; its row comes with that release
 core/src/main/**/models/SleepNightRating.kt: new in iOS 1.7.3; its row comes with that release

@@ -161,6 +161,15 @@ class PersonalRecordsStoreEnrichmentTests {
         }
     }
 
+    /** The Friday after New Year: Monday is of this week, and of the old year. iOS 1.7 shows it under "This year". */
+    @Test
+    fun `a week that began in december does not take it into the new year`() {
+        val friday = Instant.parse("2027-01-01T12:00:00Z")
+        val monday = Instant.parse("2026-12-28T12:00:00Z")
+        val shown = TimeBucket.entries.filter { it.includes(achievedAt = monday, now = friday, calendar = calendar, firstWeekday = 2) }
+        assertEquals(listOf(TimeBucket.week, TimeBucket.allTime), shown)
+    }
+
     @Test
     fun timeBucketInclusion() {
         for (window in TimeBucket.entries) for (record in TimeBucket.entries) assertEquals("$window $record", record <= window, window.includes(record))

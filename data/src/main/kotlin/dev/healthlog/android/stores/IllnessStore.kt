@@ -10,9 +10,16 @@ import dev.healthlog.android.models.illness.IllnessEpisodeCreate
 import dev.healthlog.android.models.illness.IllnessEpisodeDTO
 import dev.healthlog.android.models.illness.IllnessEpisodePatch
 import dev.healthlog.android.models.illness.IllnessInsightsDTO
+import dev.healthlog.android.models.illness.IllnessLifecycle
 import dev.healthlog.android.repositories.IllnessRepository
+import dev.healthlog.android.repositories.OutboxQueue
+import dev.healthlog.android.repositories.isProvisionalEntityID
+import dev.healthlog.android.repositories.isWaitingInQueue
 import dev.healthlog.android.services.HLLog
+import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.HLError
+import dev.healthlog.android.util.iso8601
+import java.util.UUID
 import kotlinx.coroutines.CancellationException
 
 /** What the page of an episode says about its logged days. */
@@ -77,6 +84,10 @@ class IllnessStore(private val repository: IllnessRepository, private val undo: 
     val resolvedEpisodes: List<IllnessEpisodeDTO>
         get() = episodes.filter { !it.isActive }
 
+    /** Those another record can point to: the server has to know them. */
+    val linkableEpisodes: List<IllnessEpisodeDTO>
+        get() = episodes.filterNot { OutboxQueue.isProvisionalEntityID(it.id) }
+
     suspend fun load(includeResolved: Boolean = true) {
         if (isReloading) return
         isReloading = true
@@ -134,11 +145,14 @@ class IllnessStore(private val repository: IllnessRepository, private val undo: 
         correlation = null
         // First empty, so no row of another episode ever stands here.
         dayLogsByDate = emptyMap()
+        dayLogTimelineState = IllnessDayLogTimelineState.Empty
         loadDayLogs(episodeId = episode.id)
         loadCorrelation(episodeId = episode.id)
     }
 
     suspend fun loadDayLogs(episodeId: String) {
+        // The server does not know this episode yet: what was logged stands here and nowhere else.
+        if (OutboxQueue.isProvisionalEntityID(episodeId)) return
         dayLogsByDate = emptyMap()
         dayLogTimelineState = IllnessDayLogTimelineState.Loading
         try {
@@ -156,6 +170,7 @@ class IllnessStore(private val repository: IllnessRepository, private val undo: 
 
     /** Without findings the section is not there, whatever the reason. */
     suspend fun loadCorrelation(episodeId: String) {
+        if (OutboxQueue.isProvisionalEntityID(episodeId)) return
         isLoadingCorrelation = true
         try {
             correlation = repository.correlation(episodeId = episodeId)
@@ -168,17 +183,24 @@ class IllnessStore(private val repository: IllnessRepository, private val undo: 
         }
     }
 
-    suspend fun dayLog(episodeId: String, date: String): IllnessDayLogDTO? = repository.dayLog(episodeId = episodeId, date = date)
+    suspend fun dayLog(episodeId: String, date: String): IllnessDayLogDTO? =
+        if (OutboxQueue.isProvisionalEntityID(episodeId)) dayLogsByDate[date] else repository.dayLog(episodeId = episodeId, date = date)
 
+    /**
+     * The new episode, also when it only waits for the network. iOS 1.7 calls that
+     * a failure and keeps the sheet open: every further tap made one more of it.
+     */
     suspend fun createEpisode(body: IllnessEpisodeCreate): IllnessEpisodeDTO? {
         lastError = null
+        val clientEntityId = optimisticID()
         return try {
-            val created = repository.createEpisode(body)
+            val created = repository.createEpisode(body, clientEntityId = clientEntityId)
             load()
             created
         } catch (cancellation: CancellationException) {
             throw cancellation
         } catch (error: Exception) {
+            if (error.isWaitingInQueue) return optimisticEpisode(body, clientEntityId).also { episodes = listOf(it) + episodes }
             applyError(error)
             null
         }
@@ -194,9 +216,17 @@ class IllnessStore(private val repository: IllnessRepository, private val undo: 
         } catch (cancellation: CancellationException) {
             throw cancellation
         } catch (error: Exception) {
+            if (error.isWaitingInQueue) return showChange(id) { it.applying(patch) }
             applyError(error)
             false
         }
+    }
+
+    /** What waits is shown as it will be. */
+    private fun showChange(id: String, change: (IllnessEpisodeDTO) -> IllnessEpisodeDTO): Boolean {
+        episodes = episodes.map { if (it.id == id) change(it) else it }
+        selectedEpisode = selectedEpisode?.let { if (it.id == id) change(it) else it }
+        return true
     }
 
     suspend fun resolveEpisode(id: String, resolvedAt: String? = null): Boolean {
@@ -210,33 +240,37 @@ class IllnessStore(private val repository: IllnessRepository, private val undo: 
         } catch (cancellation: CancellationException) {
             throw cancellation
         } catch (error: Exception) {
+            if (error.isWaitingInQueue) return showChange(id) { it.copy(resolvedAt = resolvedAt ?: iso8601(HLClock.now())) }
             applyError(error)
             false
         }
     }
 
-    /** Gone at once, with the way back. A deletion that failed puts the row back, also when it waits in the outbox: the page then says so. */
+    /** Gone at once, with the way back. A refused deletion puts the row back; one that waits stands, where iOS 1.7 puts the row back and deletes it later. */
     suspend fun deleteEpisode(episode: IllnessEpisodeDTO, undoMessage: String) {
         lastError = null
         val index = episodes.indexOfFirst { it.id == episode.id }
         if (index < 0) return
         val removed = episodes[index]
         episodes = episodes.filterIndexed { at, _ -> at != index }
-        undo?.enqueue(message = undoMessage) { restore(removed) }
+        undo?.enqueue(message = undoMessage) { restore(removed, index) }
         try {
             repository.deleteEpisode(episode.id)
         } catch (cancellation: CancellationException) {
             throw cancellation
         } catch (error: Exception) {
-            if (episodes.none { it.id == removed.id }) {
-                episodes = episodes.toMutableList().apply { add(minOf(index, size), removed) }
-            }
+            if (error.isWaitingInQueue) return
+            putBack(removed, index)
             undo?.dismiss(reason = UndoCoordinator.DismissReason.cancelled)
             applyError(error)
         }
     }
 
-    private suspend fun restore(episode: IllnessEpisodeDTO) {
+    private fun putBack(episode: IllnessEpisodeDTO, index: Int) {
+        if (episodes.none { it.id == episode.id }) episodes = episodes.toMutableList().apply { add(minOf(index, size), episode) }
+    }
+
+    private suspend fun restore(episode: IllnessEpisodeDTO, index: Int) {
         lastError = null
         try {
             repository.restore(episode.id)
@@ -244,6 +278,7 @@ class IllnessStore(private val repository: IllnessRepository, private val undo: 
         } catch (cancellation: CancellationException) {
             throw cancellation
         } catch (error: Exception) {
+            if (error.isWaitingInQueue) return putBack(episode, index)
             applyError(error)
         }
     }
@@ -251,17 +286,39 @@ class IllnessStore(private val repository: IllnessRepository, private val undo: 
     suspend fun upsertDayLog(episodeId: String, body: IllnessDayLogUpsert): Boolean {
         lastError = null
         return try {
-            val stored = repository.upsertDayLog(episodeId = episodeId, body)
-            dayLogsByDate = dayLogsByDate + (stored.date to stored)
-            dayLogTimelineState = IllnessDayLogTimelineState.Loaded(sortedDayLogs())
+            show(repository.upsertDayLog(episodeId = episodeId, body))
             true
         } catch (cancellation: CancellationException) {
             throw cancellation
         } catch (error: Exception) {
+            if (error.isWaitingInQueue) {
+                show(optimisticDayLog(episodeId, body))
+                return true
+            }
             applyError(error)
             false
         }
     }
+
+    private fun show(dayLog: IllnessDayLogDTO) {
+        dayLogsByDate = dayLogsByDate + (dayLog.date to dayLog)
+        dayLogTimelineState = IllnessDayLogTimelineState.Loaded(sortedDayLogs())
+    }
+
+    private fun optimisticID(): String = "optimistic-${UUID.randomUUID().toString().uppercase()}"
+
+    private fun optimisticEpisode(from: IllnessEpisodeCreate, id: String): IllnessEpisodeDTO {
+        val now = iso8601(HLClock.now())
+        return IllnessEpisodeDTO(
+            id = id, label = from.label, type = from.type, lifecycle = from.lifecycle ?: IllnessLifecycle.acute, onsetAt = from.onsetAt ?: now,
+            resolvedAt = from.resolvedAt, parentConditionId = from.parentConditionId, note = from.note, createdAt = now, updatedAt = now,
+        )
+    }
+
+    private fun optimisticDayLog(episodeId: String, from: IllnessDayLogUpsert): IllnessDayLogDTO = IllnessDayLogDTO(
+        id = dayLogsByDate[from.date]?.id ?: optimisticID(), episodeId = episodeId, date = from.date, functionalImpact = from.functionalImpact,
+        feverC = from.feverC, symptoms = from.symptoms, note = from.note, updatedAt = iso8601(HLClock.now()),
+    )
 
     override fun clearOnLogout() {
         clearContent()
@@ -300,4 +357,16 @@ class IllnessStore(private val repository: IllnessRepository, private val undo: 
         lastError = HLError.userFacingText(error)
     }
 }
+
+/** What the server makes of the patch: the last three are cleared by null. */
+private fun IllnessEpisodeDTO.applying(patch: IllnessEpisodePatch): IllnessEpisodeDTO = copy(
+    label = patch.label ?: label,
+    type = patch.type ?: type,
+    lifecycle = patch.lifecycle ?: lifecycle,
+    onsetAt = patch.onsetAt ?: onsetAt,
+    resolvedAt = patch.resolvedAt,
+    parentConditionId = patch.parentConditionId,
+    note = patch.note,
+    updatedAt = iso8601(HLClock.now()),
+)
 // omitted: seedForTesting: the tests answer the requests

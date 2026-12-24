@@ -18,8 +18,10 @@ import dev.healthlog.android.util.iso8601
 import java.util.UUID
 import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.withContext
 
 /** The allergies of the account. */
 class AllergiesStore(private val repository: AllergiesRepository, private val undo: UndoCoordinator? = null) : LogoutClearable {
@@ -96,18 +98,20 @@ class AllergiesStore(private val repository: AllergiesRepository, private val un
         }
     }
 
-    /** The row goes at once, the request only when nobody took it back. */
+    /**
+     * The row goes at once and the deletion into the queue, the request only when
+     * nobody took it back. iOS 1.7 keeps the deletion in memory for those seconds:
+     * the record is back when the app is closed meanwhile.
+     */
     fun delete(record: AllergyDTO, undoMessage: String) {
         val index = records.indexOfFirst { it.id == record.id }
         if (index < 0) return
         records = records.filterIndexed { at, _ -> at != index }
         lastError = null
         pendingDeletes[record.id]?.cancel()
-        pendingDeletes[record.id] = Task {
-            delay(deleteUndoWindow.seconds)
-            commitDelete(record, originalIndex = index)
-        }
-        undo?.enqueue(message = undoMessage, ttl = deleteUndoWindow) { cancelPendingDelete(record, originalIndex = index) }
+        // As long as "Undo" stands, which is longer for somebody who needs more time to read it.
+        val window = undo?.enqueue(message = undoMessage, ttl = deleteUndoWindow) { cancelPendingDelete(record, originalIndex = index) }?.ttl ?: deleteUndoWindow
+        pendingDeletes[record.id] = Task { commitDelete(record, originalIndex = index, window) }
     }
 
     /** Nothing has reached the server yet. */
@@ -116,10 +120,15 @@ class AllergiesStore(private val repository: AllergiesRepository, private val un
         putBack(record, originalIndex)
     }
 
-    private suspend fun commitDelete(record: AllergyDTO, originalIndex: Int) {
-        pendingDeletes.remove(record.id)
+    private suspend fun commitDelete(record: AllergyDTO, originalIndex: Int, window: Double) {
         try {
-            repository.delete(record.id)
+            repository.delete(record.id) {
+                // The queue has a thread of its own, the list of a page does not.
+                withContext(Dispatchers.Main) {
+                    delay(window.seconds)
+                    pendingDeletes.remove(record.id)
+                }
+            }
         } catch (cancellation: CancellationException) {
             throw cancellation
         } catch (error: Exception) {

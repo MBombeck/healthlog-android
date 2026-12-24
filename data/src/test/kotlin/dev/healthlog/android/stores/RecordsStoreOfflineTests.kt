@@ -13,6 +13,8 @@ import dev.healthlog.android.models.records.RecordPatchField
 import dev.healthlog.android.repositories.AllergiesRepository
 import dev.healthlog.android.repositories.FamilyHistoryRepository
 import dev.healthlog.android.repositories.OutboxKind
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.withTimeoutOrNull
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
@@ -58,6 +60,71 @@ class RecordsStoreOfflineTests {
         assertTrue(store.update("allergy-1", AllergyPatch(status = RecordPatchField.Set(AllergyStatus.resolved))))
         assertNull(store.lastError)
         assertWaiting(OutboxKind.updateAllergy)
+    }
+
+    private val stamps = """"createdAt":"2026-11-01T08:00:00.000Z","updatedAt":"2026-11-01T08:00:00.000Z""""
+
+    /** Both lists with one record each, and a server that deletes. */
+    private suspend fun lists(undo: UndoCoordinator): Pair<AllergiesStore, FamilyHistoryStore> {
+        server.answer = {
+            when {
+                it.method == "DELETE" -> Answer.data("""{"deleted":true}""")
+                it.url.encodedPath == "/api/allergies" ->
+                    Answer.data("""[{"id":"a","substance":"Penicillin","category":"MEDICATION","type":"ALLERGY","status":"ACTIVE",$stamps}]""")
+                else -> Answer.data("""[{"id":"f","relationship":"MOTHER","condition":"Hypertension",$stamps}]""")
+            }
+        }
+        val allergies = AllergiesStore(AllergiesRepository(world.api, world.outbox), undo)
+        val family = FamilyHistoryStore(FamilyHistoryRepository(world.api, world.outbox), undo)
+        allergies.load()
+        family.load()
+        return allergies to family
+    }
+
+    private fun deletions() = server.asked.filter { it.startsWith("DELETE") }
+
+    private suspend fun until(what: String, holds: suspend () -> Boolean) = assertNotNull(
+        what,
+        withTimeoutOrNull(10_000) {
+            while (!holds()) delay(20)
+            true
+        },
+    )
+
+    /** Closing the app within the seconds of "Undo" must not bring the record back. */
+    @Test
+    fun `a deletion is in the queue before its undo has passed`() = main.run {
+        val (allergies, family) = lists(UndoCoordinator())
+        allergies.delete(allergies.records.single(), undoMessage = "removed")
+        family.delete(family.records.single(), undoMessage = "removed")
+        until("both wait") { world.outbox.snapshot().map { it.kind }.toSet() == setOf(OutboxKind.deleteAllergy, OutboxKind.deleteFamilyHistory) }
+        assertEquals("nothing is sent yet", emptyList<String>(), deletions())
+    }
+
+    @Test
+    fun `taken back it leaves neither a request nor a row in the queue`() = main.run {
+        val undo = UndoCoordinator()
+        val (allergies, _) = lists(undo)
+        allergies.delete(allergies.records.single(), undoMessage = "removed")
+        until("it waits") { world.outbox.snapshot().isNotEmpty() }
+        undo.performUndo()
+        assertEquals(listOf("a"), allergies.records.map { it.id })
+        until("the queue is empty") { world.outbox.snapshot().isEmpty() }
+        assertEquals(emptyList<String>(), deletions())
+    }
+
+    /** The notice stands longer for somebody who hears it. Until it goes, "Undo" has to mean something. */
+    @Test
+    fun `a deletion waits as long as its undo stands`() = main.run {
+        val undo = UndoCoordinator(readingTime = { it + 2 })
+        val (allergies, family) = lists(undo)
+        family.delete(family.records.single(), undoMessage = "removed")
+        allergies.delete(allergies.records.single(), undoMessage = "removed")
+        delay(6_000)
+        assertEquals("the notice still stands", "removed", undo.current?.message)
+        assertEquals(emptyList<String>(), deletions())
+        until("both are sent") { deletions().toSet() == setOf("DELETE /api/allergies/a", "DELETE /api/family-history/f") }
+        until("the queue is empty") { world.outbox.snapshot().isEmpty() }
     }
 
     @Test

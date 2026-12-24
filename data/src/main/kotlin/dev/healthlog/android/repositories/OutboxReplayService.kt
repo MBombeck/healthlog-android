@@ -126,7 +126,7 @@ class OutboxReplayService(
             -> return dispatchRecords(op)
             OutboxKind.createIllnessEpisode, OutboxKind.updateIllnessEpisode, OutboxKind.deleteIllnessEpisode, OutboxKind.restoreIllnessEpisode,
             OutboxKind.resolveIllnessEpisode, OutboxKind.upsertIllnessDayLog, OutboxKind.createSymptomEvent,
-            -> dispatchIllness(op)
+            -> return dispatchIllness(op)
             OutboxKind.logMood, OutboxKind.updateMood, OutboxKind.deleteMood -> return dispatchMood(op)
             OutboxKind.logCycleDayLog, OutboxKind.updateCycleDayLog, OutboxKind.deleteCycleDayLog, OutboxKind.cyclePeriod -> dispatchCycle(op)
             OutboxKind.createMentalHealthAssessment -> dispatchMentalHealth(op)

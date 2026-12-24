@@ -12,6 +12,7 @@ import dev.healthlog.android.models.MeasurementReminderHistoryPage
 import dev.healthlog.android.models.MeasurementReminderRow
 import dev.healthlog.android.models.MeasurementReminderUpdate
 import dev.healthlog.android.repositories.MeasurementReminderRepository
+import dev.healthlog.android.services.CreateAttempt
 import dev.healthlog.android.util.HLError
 import dev.healthlog.android.util.RawRepresentable
 import kotlinx.coroutines.CancellationException
@@ -85,7 +86,8 @@ class MeasurementRemindersStore(private val repo: MeasurementReminderRepository,
 
     // MARK: - Mutations
 
-    suspend fun create(body: MeasurementReminderCreate): Boolean = changeAndReload { repo.create(body) }
+    suspend fun create(body: MeasurementReminderCreate, attempt: CreateAttempt<MeasurementReminderCreate>): Boolean =
+        changeAndReload { attempt.send(body) { sent, key -> repo.create(sent, idempotencyKey = key) } }
 
     /** An edit that changed nothing sends nothing: an older server would move an overdue check-up on. */
     suspend fun update(id: String, patch: MeasurementReminderUpdate): Boolean {

@@ -8,8 +8,8 @@ import dev.healthlog.android.models.VaccinationCreate
 import dev.healthlog.android.models.VaccinationLotExpiry
 import dev.healthlog.android.models.VaccinationPatch
 import dev.healthlog.android.repositories.VaccinationsRepository
+import dev.healthlog.android.services.CreateAttempt
 import dev.healthlog.android.services.HLLog
-import dev.healthlog.android.services.IdempotencyKey
 import dev.healthlog.android.services.ServerVersionInfo
 import dev.healthlog.android.services.isAtLeast
 import dev.healthlog.android.util.HLError
@@ -77,12 +77,13 @@ class VaccinationsStore(private val repository: VaccinationsRepository) : Logout
     }
 
     /** [preview] stands in the list until the server has answered. */
-    suspend fun create(body: VaccinationCreate, preview: Vaccination, idempotencyKey: IdempotencyKey): Vaccination? {
+    /** What the server filed. [CreateAttempt.filed] tells whether that was [body] or an earlier try whose answer was lost. */
+    suspend fun create(body: VaccinationCreate, preview: Vaccination, attempt: CreateAttempt<VaccinationCreate>): Vaccination? {
         val started = generation
         lastError = null
         upsert(preview)
         return try {
-            val created = repository.create(body, idempotencyKey = idempotencyKey)
+            val created = attempt.send(body) { sent, key -> repository.create(sent, idempotencyKey = key) }
             if (started != generation) return null
             remove(preview.id)
             upsert(created)

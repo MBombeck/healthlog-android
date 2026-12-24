@@ -14,14 +14,14 @@ import java.time.Instant
 import java.util.UUID
 import kotlinx.coroutines.CancellationException
 
-/** True only when the server has it. One that waits in the outbox stands on the page and says so there. */
+/** True also for one that waits in the outbox: it is saved. iOS 1.7 says no, and the reading is typed a second time. */
 suspend fun MeasurementsStore.capture(
     kind: MetricKind,
     value: MeasurementValue,
     note: String?,
     glucoseContext: GlucoseContext? = null,
     recordedAt: Instant = HLClock.now(),
-): Boolean = captureReturningOutcome(kind, value, note, glucoseContext, recordedAt) == WriteOutcome.Success
+): Boolean = captureReturningOutcome(kind, value, note, glucoseContext, recordedAt) !is WriteOutcome.Failed
 
 suspend fun MeasurementsStore.captureReturningOutcome(
     kind: MetricKind,
@@ -31,7 +31,7 @@ suspend fun MeasurementsStore.captureReturningOutcome(
     recordedAt: Instant = HLClock.now(),
 ): WriteOutcome = commit(kind, value, note, glucoseContext, recordedAt).first
 
-/** The row of the server, so the receipt can take exactly that one back. Null for one that waits or failed. */
+/** The row that is kept, so the receipt can take exactly that one back: of the server, or the one that waits. Null when nothing is. */
 suspend fun MeasurementsStore.captureReturningSaved(
     kind: MetricKind,
     value: MeasurementValue,
@@ -80,8 +80,8 @@ private suspend fun MeasurementsStore.commit(
     } catch (failure: Exception) {
         if (!lease.isCurrent()) return gone
         val mapped = failure.asHLError()
+        if (mapped.shouldPersistToOutbox) return WriteOutcome.Queued to local
         error = mapped
-        if (mapped.shouldPersistToOutbox) return WriteOutcome.Queued to null
         recent = recent.filter { it.id != local.id }
         return WriteOutcome.Failed(mapped) to null
     }

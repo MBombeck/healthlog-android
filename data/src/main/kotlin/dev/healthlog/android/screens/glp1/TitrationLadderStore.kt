@@ -138,11 +138,13 @@ class TitrationLadderStore(val medicationID: String, val catalogDrug: GLP1DrugCa
     suspend fun update(id: String, effectiveFrom: Instant, doseMg: Double, note: String?): HLError? {
         val server = server
         try {
-            if (server != null && serverChanges.any { it.id == id }) {
+            val stored = serverChanges.firstOrNull { it.id == id }
+            if (server != null && stored != null) {
                 val patch = Glp1DoseChangePatch(
                     effectiveFrom = effectiveFrom,
                     doseValue = maxOf(0.0, minOf(doseMg, Glp1DoseChangeUploadPlan.maxDose)),
-                    doseUnit = "mg",
+                    // The step may be in units, entered on the web. iOS 1.7 makes milligrams of them.
+                    doseUnit = stored.doseUnit.ifEmpty { "mg" },
                     // Every field is sent, and an emptied note clears it.
                     note = note?.let { PatchField.Value(it.prefixCharacters(Glp1DoseChangeUploadPlan.maxNoteLength)) } ?: PatchField.Null,
                 )

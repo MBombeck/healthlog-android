@@ -25,6 +25,7 @@ import dev.healthlog.android.models.cycle.CycleVerdictSnapshot
 import dev.healthlog.android.models.cycle.MenstrualCycleDTO
 import dev.healthlog.android.models.records.RecordPatchField
 import dev.healthlog.android.repositories.CycleRepository
+import dev.healthlog.android.repositories.isWaitingInQueue
 import dev.healthlog.android.services.CycleGate
 import dev.healthlog.android.services.LogSanitizer
 import dev.healthlog.android.util.HLClock
@@ -203,7 +204,8 @@ class CycleStore(
         } catch (cancellation: CancellationException) {
             throw cancellation
         } catch (error: Exception) {
-            if ((error as? HLError)?.shouldPersistToOutbox != true || existingID != null) {
+            // A change of a day waits in the queue like a new one. iOS 1.7 calls it lost and sends it later.
+            if (!error.isWaitingInQueue) {
                 if (periodStored) load()
                 note(error)
                 return false

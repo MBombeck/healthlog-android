@@ -46,20 +46,21 @@ class IllnessRepository(private val api: APIClientProtocol, private val outbox: 
         return api.send(APIRequest.get<IllnessInsightsDTO>("/api/illness/insights", query = query))
     }
 
-    suspend fun createEpisode(body: IllnessEpisodeCreate): IllnessEpisodeDTO {
+    /** [clientEntityId] is the id the page shows until the server gives one. What is done to the episode meanwhile finds it by that. */
+    suspend fun createEpisode(body: IllnessEpisodeCreate, clientEntityId: String? = null): IllnessEpisodeDTO {
         val key = IdempotencyKey()
-        return writeAhead(OutboxKind.createIllnessEpisode, IllnessOutboxPayloads.CreateIllnessEpisode(body), key) {
+        return writeAhead(OutboxKind.createIllnessEpisode, IllnessOutboxPayloads.CreateIllnessEpisode(body), key, clientEntityId) {
             api.send(APIRequest.post<IllnessEpisodeDTO, _>("/api/illness/episodes", body, idempotencyKey = key))
         }
     }
 
-    suspend fun replayCreateEpisode(body: IllnessEpisodeCreate, idempotencyKey: String) {
-        api.send(APIRequest.post<IllnessEpisodeDTO, _>("/api/illness/episodes", body, idempotencyKey = IdempotencyKey(idempotencyKey)))
-    }
+    /** With the id the server gave, so what waits for the episode finds it. */
+    suspend fun replayCreateEpisode(body: IllnessEpisodeCreate, idempotencyKey: String): String =
+        api.send(APIRequest.post<IllnessEpisodeDTO, _>("/api/illness/episodes", body, idempotencyKey = IdempotencyKey(idempotencyKey))).id
 
     suspend fun updateEpisode(id: String, patch: IllnessEpisodePatch): IllnessEpisodeDTO {
         val key = IdempotencyKey()
-        return writeAhead(OutboxKind.updateIllnessEpisode, IllnessOutboxPayloads.UpdateIllnessEpisode(id, patch), key) {
+        return writeAhead(OutboxKind.updateIllnessEpisode, IllnessOutboxPayloads.UpdateIllnessEpisode(id, patch), key, clientEntityId = id) {
             api.send(APIRequest.patch<IllnessEpisodeDTO, _>("/api/illness/episodes/$id", patch, idempotencyKey = key))
         }
     }
@@ -71,7 +72,7 @@ class IllnessRepository(private val api: APIClientProtocol, private val outbox: 
     /** Soft: the same episode comes back with [restore]. */
     suspend fun deleteEpisode(id: String): Boolean {
         val key = IdempotencyKey()
-        return writeAhead(OutboxKind.deleteIllnessEpisode, IllnessOutboxPayloads.DeleteIllnessEpisode(id), key) {
+        return writeAhead(OutboxKind.deleteIllnessEpisode, IllnessOutboxPayloads.DeleteIllnessEpisode(id), key, clientEntityId = id) {
             api.send(APIRequest.delete<DeleteIllnessEpisodeResult>("/api/illness/episodes/$id", idempotencyKey = key)).deleted
         }
     }
@@ -82,7 +83,7 @@ class IllnessRepository(private val api: APIClientProtocol, private val outbox: 
 
     suspend fun restore(id: String): IllnessEpisodeDTO {
         val key = IdempotencyKey()
-        return writeAhead(OutboxKind.restoreIllnessEpisode, IllnessOutboxPayloads.RestoreIllnessEpisode(id), key) {
+        return writeAhead(OutboxKind.restoreIllnessEpisode, IllnessOutboxPayloads.RestoreIllnessEpisode(id), key, clientEntityId = id) {
             api.send(APIRequest.post<IllnessEpisodeDTO, _>("/api/illness/episodes/$id/restore", EmptyPayload(), idempotencyKey = key))
         }
     }
@@ -93,7 +94,7 @@ class IllnessRepository(private val api: APIClientProtocol, private val outbox: 
 
     suspend fun resolveEpisode(id: String, resolvedAt: String? = null): IllnessEpisodeDTO {
         val key = IdempotencyKey()
-        return writeAhead(OutboxKind.resolveIllnessEpisode, IllnessOutboxPayloads.ResolveIllnessEpisode(id, resolvedAt), key) {
+        return writeAhead(OutboxKind.resolveIllnessEpisode, IllnessOutboxPayloads.ResolveIllnessEpisode(id, resolvedAt), key, clientEntityId = id) {
             api.send(APIRequest.patch<IllnessEpisodeDTO, _>("/api/illness/episodes/$id/resolve", IllnessResolveBody(resolvedAt), idempotencyKey = key))
         }
     }
@@ -109,7 +110,7 @@ class IllnessRepository(private val api: APIClientProtocol, private val outbox: 
     /** One log for each day: a second write of the same day takes its place. */
     suspend fun upsertDayLog(episodeId: String, body: IllnessDayLogUpsert): IllnessDayLogDTO {
         val key = IdempotencyKey()
-        return writeAhead(OutboxKind.upsertIllnessDayLog, IllnessOutboxPayloads.UpsertIllnessDayLog(episodeId, body), key) {
+        return writeAhead(OutboxKind.upsertIllnessDayLog, IllnessOutboxPayloads.UpsertIllnessDayLog(episodeId, body), key, clientEntityId = episodeId) {
             api.send(APIRequest.post<IllnessDayLogDTO, _>("/api/illness/episodes/$episodeId/day-logs", body, idempotencyKey = key))
         }
     }
@@ -126,9 +127,10 @@ class IllnessRepository(private val api: APIClientProtocol, private val outbox: 
         kind: OutboxKind,
         payload: Payload,
         key: IdempotencyKey,
+        clientEntityId: String? = null,
         noinline send: suspend () -> Result,
     ): Result = outbox.writeAhead(
-        OutboxQueue.Operation(kind = kind, payload = OutboxQueue.Payloads.encode(payload), idempotencyKey = key.raw),
+        OutboxQueue.Operation(kind = kind, payload = OutboxQueue.Payloads.encode(payload), idempotencyKey = key.raw, clientEntityId = clientEntityId),
         send = send,
     )
 

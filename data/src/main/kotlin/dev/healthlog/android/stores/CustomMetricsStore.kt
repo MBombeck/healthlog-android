@@ -9,6 +9,7 @@ import dev.healthlog.android.models.custommetrics.CustomMetricEntryCreate
 import dev.healthlog.android.models.custommetrics.CustomMetricEntryDTO
 import dev.healthlog.android.models.custommetrics.CustomMetricEntryPatch
 import dev.healthlog.android.models.custommetrics.CustomMetricPatch
+import dev.healthlog.android.models.records.over
 import dev.healthlog.android.repositories.CustomMetricsRepository
 import dev.healthlog.android.services.HLLog
 import dev.healthlog.android.util.HLClock
@@ -118,14 +119,16 @@ class CustomMetricsStore(private val repository: CustomMetricsRepository, privat
     suspend fun createMetric(body: CustomMetricCreate): Boolean {
         lastError = null
         lastErrorWasDuplicateName = false
+        // Made up here and sent along with the waiting row: a value logged for the metric meanwhile finds the real one by it.
+        val clientEntityId = optimisticID()
         return write(
             onQueued = {
-                metrics = (metrics + optimisticMetric(from = body)).sortedWith(compareBy(localizedCaseInsensitiveOrder()) { it.name })
+                metrics = (metrics + optimisticMetric(from = body, id = clientEntityId)).sortedWith(compareBy(localizedCaseInsensitiveOrder()) { it.name })
                 lastError = null
                 true
             },
         ) {
-            repository.createMetric(body)
+            repository.createMetric(body, clientEntityId = clientEntityId)
             load()
         }
     }
@@ -133,7 +136,12 @@ class CustomMetricsStore(private val repository: CustomMetricsRepository, privat
     suspend fun updateMetric(id: String, patch: CustomMetricPatch): Boolean {
         lastError = null
         lastErrorWasDuplicateName = false
-        return write {
+        return write(
+            onQueued = {
+                metrics = metrics.map { if (it.id == id) it.applying(patch) else it }
+                true
+            },
+        ) {
             repository.updateMetric(id, patch)
             load()
         }
@@ -168,10 +176,7 @@ class CustomMetricsStore(private val repository: CustomMetricsRepository, privat
         metrics = metrics.filterIndexed { position, _ -> position != index }
         undo?.enqueue(message = undoMessage) { reviveMetric(removed) }
         write(
-            onQueued = {
-                applyError(it)
-                true
-            },
+            onQueued = { true },
             onRefused = {
                 if (metric(id) == null) metrics = metrics.toMutableList().apply { add(minOf(index, size), removed) }
                 undo?.dismiss(reason = UndoCoordinator.DismissReason.cancelled)
@@ -191,9 +196,10 @@ class CustomMetricsStore(private val repository: CustomMetricsRepository, privat
 
     suspend fun createEntry(metricID: String, body: CustomMetricEntryCreate): Boolean {
         lastError = null
+        val clientEntryID = optimisticID()
         return write(
             onQueued = {
-                val optimistic = optimisticEntry(from = body, metricID = metricID, unit = metric(id = metricID)?.unit.orEmpty())
+                val optimistic = optimisticEntry(from = body, id = clientEntryID, metricID = metricID, unit = metric(id = metricID)?.unit.orEmpty())
                 val rows = (listOf(optimistic) + entries(`for` = metricID)).sortedByDescending { it.measuredAt }
                 entriesByMetric = entriesByMetric + (metricID to rows)
                 entryTotalByMetric = entryTotalByMetric + (metricID to (entryTotalByMetric[metricID] ?: 0) + 1)
@@ -201,7 +207,7 @@ class CustomMetricsStore(private val repository: CustomMetricsRepository, privat
                 true
             },
         ) {
-            repository.createEntry(metricID, body)
+            repository.createEntry(metricID, body, clientEntryID = clientEntryID)
             loadEntries(metricID)
             load()
         }
@@ -209,7 +215,12 @@ class CustomMetricsStore(private val repository: CustomMetricsRepository, privat
 
     suspend fun updateEntry(metricID: String, entryID: String, patch: CustomMetricEntryPatch): Boolean {
         lastError = null
-        return write {
+        return write(
+            onQueued = {
+                entriesByMetric = entriesByMetric + (metricID to entries(`for` = metricID).map { if (it.id == entryID) it.applying(patch) else it })
+                true
+            },
+        ) {
             repository.updateEntry(metricID, entryID, patch)
             loadEntries(metricID)
             load()
@@ -223,10 +234,7 @@ class CustomMetricsStore(private val repository: CustomMetricsRepository, privat
         entriesByMetric = entriesByMetric + (metricID to previous.filter { it.id != entryID })
         entryTotalByMetric = entryTotalByMetric + (metricID to maxOf(0, (entryTotalByMetric[metricID] ?: 0) - 1))
         return write(
-            onQueued = {
-                applyError(it)
-                true
-            },
+            onQueued = { true },
             onRefused = {
                 entriesByMetric = entriesByMetric + (metricID to previous)
                 entryTotalByMetric = entryTotalByMetric + (metricID to previous.size)
@@ -255,17 +263,17 @@ class CustomMetricsStore(private val repository: CustomMetricsRepository, privat
     /** The replay finds what waits for it by the beginning of its id. */
     private fun optimisticID(): String = "optimistic-${UUID.randomUUID().toString().uppercase(Locale.ROOT)}"
 
-    private fun optimisticMetric(from: CustomMetricCreate): CustomMetricDTO {
+    private fun optimisticMetric(from: CustomMetricCreate, id: String): CustomMetricDTO {
         val now = iso8601(HLClock.now())
         return CustomMetricDTO(
-            id = optimisticID(), name = from.name, unit = from.unit, targetLow = from.targetLow, targetHigh = from.targetHigh,
+            id = id, name = from.name, unit = from.unit, targetLow = from.targetLow, targetHigh = from.targetHigh,
             decimals = from.decimals, description = from.description, correlationEnabled = from.correlationEnabled, createdAt = now,
             updatedAt = now, latest = null, entryCount = 0,
         )
     }
 
-    private fun optimisticEntry(from: CustomMetricEntryCreate, metricID: String, unit: String): CustomMetricEntryDTO = CustomMetricEntryDTO(
-        id = optimisticID(), customMetricId = metricID, value = from.value, unit = unit, measuredAt = from.measuredAt, note = from.note,
+    private fun optimisticEntry(from: CustomMetricEntryCreate, id: String, metricID: String, unit: String): CustomMetricEntryDTO = CustomMetricEntryDTO(
+        id = id, customMetricId = metricID, value = from.value, unit = unit, measuredAt = from.measuredAt, note = from.note,
         createdAt = iso8601(HLClock.now()),
     )
 
@@ -279,6 +287,21 @@ class CustomMetricsStore(private val repository: CustomMetricsRepository, privat
         const val entriesPageSize = CustomMetricsRepository.entriesPageCap
     }
 }
+
+// What waits is shown as it will be. iOS 1.7 leaves the old value and tells a failure.
+
+private fun CustomMetricDTO.applying(patch: CustomMetricPatch): CustomMetricDTO = copy(
+    name = patch.name ?: name,
+    unit = patch.unit ?: unit,
+    targetLow = patch.targetLow.over(targetLow),
+    targetHigh = patch.targetHigh.over(targetHigh),
+    decimals = patch.decimals.over(decimals),
+    description = patch.description.over(description),
+    correlationEnabled = patch.correlationEnabled ?: correlationEnabled,
+)
+
+private fun CustomMetricEntryDTO.applying(patch: CustomMetricEntryPatch): CustomMetricEntryDTO =
+    copy(value = patch.value ?: value, measuredAt = patch.measuredAt ?: measuredAt, note = patch.note.over(note))
 
 // inlined: HealthLogAppShortcuts, updateAppShortcutParameters: `onNamesDidChange`, for the shortcuts of the system, which come later
 // omitted: seedForTesting: a test fills the store over the network

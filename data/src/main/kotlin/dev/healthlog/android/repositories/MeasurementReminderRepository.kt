@@ -12,13 +12,16 @@ import dev.healthlog.android.models.MeasurementReminderUpdate
 import dev.healthlog.android.services.APIClientProtocol
 import dev.healthlog.android.services.APIRequest
 import dev.healthlog.android.services.HTTPMethod
+import dev.healthlog.android.services.IdempotencyKey
 
 /** The reminders of check-ups. Nothing here waits in the outbox: whoever changes one looks at it and hears that it failed. */
 class MeasurementReminderRepository(private val api: APIClientProtocol) {
     /** What is due first stands first. */
     suspend fun list(): List<MeasurementReminderRow> = api.send(APIRequest.get<List<MeasurementReminderRow>>(basePath))
 
-    suspend fun create(body: MeasurementReminderCreate): MeasurementReminderRow = api.send(APIRequest.post<MeasurementReminderRow, _>(basePath, body))
+    /** [idempotencyKey] stays the same over every try of one form: with a new one each time a lost answer makes two reminders. */
+    suspend fun create(body: MeasurementReminderCreate, idempotencyKey: IdempotencyKey): MeasurementReminderRow =
+        api.send(APIRequest.post<MeasurementReminderRow, _>(basePath, body, idempotencyKey = idempotencyKey))
 
     suspend fun update(id: String, patch: MeasurementReminderUpdate): MeasurementReminderRow =
         api.send(APIRequest.patch<MeasurementReminderRow, _>("$basePath/$id", patch))

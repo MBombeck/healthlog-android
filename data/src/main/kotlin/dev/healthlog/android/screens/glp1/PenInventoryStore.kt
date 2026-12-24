@@ -43,7 +43,7 @@ class PenInventoryStore(
         try {
             pens = repo.pens(medicationID = medicationID)
             // Without a connection the ones of the phone stand.
-            tryOrNull { serverRepo?.inventory(medicationID = medicationID) }?.let { backfill(from = it) }
+            if (serverRepo != null) tryOrNull { serverRepo.inventory(medicationID = medicationID) }?.let { backfill(from = it, serverRepo) }
         } catch (cancellation: CancellationException) {
             throw cancellation
         } catch (failure: Exception) {
@@ -143,9 +143,18 @@ class PenInventoryStore(
     // MARK: - Server back-fill
 
     /** A pen that was opened or used up on the web is the same pen here. */
-    private suspend fun backfill(from: List<MedicationInventoryItemDTO>) {
+    private suspend fun backfill(from: List<MedicationInventoryItemDTO>, serverRepo: MedicationTherapyLogRepository) {
         var changed = false
+        val known = pens.mapNotNullTo(mutableSetOf()) { it.serverID }
+        // Entered without a connection. The queue has sent them since, and nobody told the phone their id: iOS 1.7 shows them twice then.
+        val waiting = pens.filter { it.serverID == null }.toMutableList()
         for (row in from) {
+            val own = if (row.id in known) null else waiting.firstOrNull { isSamePen(it, row) }
+            if (own != null) {
+                waiting -= own
+                tryOrNull { repo.setPenServerID(localID = own.id, serverID = row.id) } ?: continue
+                catchUp(own, row, serverRepo)
+            }
             val detail = penDetail(from = row) ?: continue
             val dispensedAt = InventorySanity.validDate(row.purchasedAt) ?: InventorySanity.validDate(row.createdAt)
                 ?: InventorySanity.validDate(row.firstUseAt) ?: HLClock.now()
@@ -156,14 +165,23 @@ class PenInventoryStore(
                     manufacturer = detail.manufacturer,
                     doseStrength = detail.doseStrength,
                     dispensedAt = dispensedAt,
-                    firstUsedAt = InventorySanity.validDate(row.firstUseAt),
-                    finishedAt = if (row.state == "USED_UP") InventorySanity.validDate(row.updatedAt) ?: HLClock.now() else null,
+                    firstUsedAt = InventorySanity.validDate(row.firstUseAt) ?: own?.firstUsedAt,
+                    finishedAt = if (row.state == "USED_UP") InventorySanity.validDate(row.updatedAt) ?: HLClock.now() else own?.finishedAt,
                     notes = row.notes,
                 )
             }
             if (written != null) changed = true
         }
         if (changed) tryOrNull { repo.pens(medicationID = medicationID) }?.let { pens = it }
+    }
+
+    /** What happened to a pen while the server did not know it: opened, or used up already. */
+    private suspend fun catchUp(own: PenInventoryEntrySnapshot, row: MedicationInventoryItemDTO, serverRepo: MedicationTherapyLogRepository) {
+        val firstUsedAt = own.firstUsedAt
+        if (firstUsedAt != null && row.firstUseAt == null) syncFirstUse(serverRepo, itemID = row.id, firstUsedAt = firstUsedAt)
+        if (own.isFinished && row.state != "USED_UP") {
+            tryOrNull { orQueued { serverRepo.updateInventoryItem(medicationID, itemID = row.id, patch = MedicationInventoryPatch(markAsUsedUp = true)) } }
+        }
     }
 
     // MARK: - Derived data
@@ -191,6 +209,11 @@ class PenInventoryStore(
 
         /** The server read what was entered and refused it for good. */
         fun isFinalRejection(error: Throwable): Boolean = error is HLError.Server && (error.status == 400 || error.status == 422)
+
+        /** The server keeps whole seconds. */
+        private fun isSamePen(own: PenInventoryEntrySnapshot, row: MedicationInventoryItemDTO): Boolean =
+            penDetail(from = row) == PenDetail(own.manufacturer.trimmingWhitespacesAndNewlines(), own.doseStrength.trimmingWhitespacesAndNewlines()) &&
+                row.purchasedAt?.epochSecond == own.dispensedAt.epochSecond
 
         /** Null for a container that is no pen. A blank card would be made up. */
         fun penDetail(from: MedicationInventoryItemDTO): PenDetail? {

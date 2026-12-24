@@ -18,6 +18,7 @@ import dev.healthlog.android.models.labs.LabResultPatch
 import dev.healthlog.android.models.labs.LabsListLayout
 import dev.healthlog.android.models.labs.LabsRefusal
 import dev.healthlog.android.repositories.LabsRepository
+import dev.healthlog.android.repositories.isWaitingInQueue
 import dev.healthlog.android.repositories.markerHistory
 import dev.healthlog.android.repositories.mergeBiomarkers
 import dev.healthlog.android.services.AuthenticatedSessionLease
@@ -213,8 +214,9 @@ class LabsStore(internal val repository: LabsRepository, private val undo: UndoC
     suspend fun createLab(body: LabResultCreate, idempotencyKey: IdempotencyKey? = null, reloadAfterCreate: Boolean = true): Boolean {
         val sessionLease = captureAuthenticatedSessionLease() ?: return false
         lastError = null
+        val clientEntityId = optimisticID()
         return try {
-            repository.createLab(body, idempotencyKey = idempotencyKey)
+            repository.createLab(body, idempotencyKey = idempotencyKey, clientEntityId = clientEntityId)
             sessionLease.requireCurrent()
             if (reloadAfterCreate) load()
             sessionLease.requireCurrent()
@@ -224,7 +226,7 @@ class LabsStore(internal val repository: LabsRepository, private val undo: UndoC
         } catch (error: Exception) {
             if (!sessionLease.isCurrent()) return false
             if (error is HLError && error.shouldPersistToOutbox) {
-                labs = listOf(optimisticLab(from = body)) + labs
+                labs = listOf(optimisticLab(from = body, id = clientEntityId)) + labs
                 total += 1
                 lastError = null
                 return true
@@ -234,14 +236,17 @@ class LabsStore(internal val repository: LabsRepository, private val undo: UndoC
         }
     }
 
-    suspend fun updateLab(id: String, patch: LabResultPatch): Boolean = write {
+    suspend fun updateLab(id: String, patch: LabResultPatch): Boolean = write(onQueued = { labs = labs.map { if (it.id == id) it.applying(patch) else it } }) {
         repository.updateLab(id, patch)
         it.requireCurrent()
         load()
     }
 
-    /** One write and what follows it. A failure is said in [lastError]. */
-    private suspend fun write(onFailure: (Exception) -> Unit = {}, change: suspend (AuthenticatedSessionLease) -> Unit): Boolean {
+    /**
+     * One write and what follows it. A refusal is said in [lastError]. One that
+     * waits in the outbox is saved: iOS 1.7 tells a failure, and the same change is made again.
+     */
+    private suspend fun write(onQueued: () -> Unit = {}, onFailure: (Exception) -> Unit = {}, change: suspend (AuthenticatedSessionLease) -> Unit): Boolean {
         val sessionLease = captureAuthenticatedSessionLease() ?: return false
         lastError = null
         return try {
@@ -251,10 +256,13 @@ class LabsStore(internal val repository: LabsRepository, private val undo: UndoC
         } catch (cancellation: CancellationException) {
             throw cancellation
         } catch (error: Exception) {
-            if (sessionLease.isCurrent()) {
-                onFailure(error)
-                applyError(error)
+            if (!sessionLease.isCurrent()) return false
+            if (error.isWaitingInQueue) {
+                onQueued()
+                return true
             }
+            onFailure(error)
+            applyError(error)
             false
         }
     }
@@ -283,7 +291,8 @@ class LabsStore(internal val repository: LabsRepository, private val undo: UndoC
             throw cancellation
         } catch (error: Exception) {
             if (!sessionLease.isCurrent()) return
-            if (error is HLError && error.shouldPersistToOutbox) return applyError(error)
+            // It waits: gone for the person, and later for the server.
+            if (error.isWaitingInQueue) return
             if (labs.none { it.id == id }) {
                 labs = labs.toMutableList().apply { add(minOf(index, size), removed) }.sortedByDescending { it.takenAt }
                 total += 1
@@ -324,8 +333,9 @@ class LabsStore(internal val repository: LabsRepository, private val undo: UndoC
     suspend fun createBiomarker(body: BiomarkerCreate): Boolean {
         val sessionLease = captureAuthenticatedSessionLease() ?: return false
         lastError = null
+        val clientEntityId = optimisticID()
         return try {
-            repository.createBiomarker(body)
+            repository.createBiomarker(body, clientEntityId = clientEntityId)
             sessionLease.requireCurrent()
             reloadBiomarkers()
             sessionLease.requireCurrent()
@@ -335,7 +345,7 @@ class LabsStore(internal val repository: LabsRepository, private val undo: UndoC
         } catch (error: Exception) {
             if (!sessionLease.isCurrent()) return false
             if (error is HLError && error.shouldPersistToOutbox) {
-                biomarkers = listOf(optimisticBiomarker(from = body)) + biomarkers
+                biomarkers = listOf(optimisticBiomarker(from = body, id = clientEntityId)) + biomarkers
                 lastError = null
                 return true
             }
@@ -352,7 +362,7 @@ class LabsStore(internal val repository: LabsRepository, private val undo: UndoC
     }
 
     /** The server deletes the marker with all of its readings. */
-    suspend fun deleteBiomarker(id: String): Boolean = write(onFailure = { noteMergedMarker(it, oldId = id) }) {
+    suspend fun deleteBiomarker(id: String): Boolean = write(onQueued = { biomarkers = biomarkers.filter { it.id != id } }, onFailure = { noteMergedMarker(it, oldId = id) }) {
         repository.deleteBiomarker(id)
         it.requireCurrent()
         load()

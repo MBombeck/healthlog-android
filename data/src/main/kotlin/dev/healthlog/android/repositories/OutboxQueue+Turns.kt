@@ -65,7 +65,15 @@ internal val OutboxQueue.Operation.targetKeys: Set<String>
 
 /** What keeps a row behind another: the records it changes, and the one it waits for. */
 internal val OutboxQueue.Operation.orderKeys: Set<String>
-    get() = targetKeys + setOfNotNull(clientEntityId)
+    get() = targetKeys + setOfNotNull(clientEntityId) + newEntryID
+
+/** A new value of a custom metric has two names: the metric it waits for stands in the column, its own one only in here. */
+private val OutboxQueue.Operation.newEntryID: Set<String>
+    get() = if (kind != OutboxKind.createCustomMetricEntry) {
+        emptySet()
+    } else {
+        setOfNotNull(tryOrNull { OutboxQueue.Payloads.decode<CustomMetricOutboxPayloads.CreateCustomMetricEntry>(payload) }?.entryID)
+    }
 
 /** By the names in the stored payload: most kinds have no type here before their page comes. */
 private fun OutboxQueue.Operation.named(record: String, field: String, within: String? = null): Set<String> {
@@ -99,17 +107,26 @@ internal suspend fun OutboxQueue.isBehindWaiting(op: OutboxQueue.Operation, targ
     return waiting.any { it.isOlder(than = op, of = targets, owner(op)) }
 }
 
+/**
+ * A change of a record only this phone knows, whose own creation still waits.
+ * There is no such address on the server: iOS 1.7 asks for it all the same, is
+ * told 404 and loses the change. Here it follows the creation, and the replay
+ * gives it the id the server chose.
+ */
+internal val OutboxQueue.Operation.isAboutUnsentRecord: Boolean
+    get() = clientEntityId?.let { OutboxQueue.isProvisionalEntityID(it) } == true &&
+        (targetKeys.isNotEmpty() || kind == OutboxKind.createCustomMetricEntry)
+
 /** Behind the older one, and never past it. The replay sends both, and is told when this turn ends. */
-internal suspend fun OutboxQueue.queueUp(op: OutboxQueue.Operation, targets: Set<String>): HLError {
-    try {
-        enqueue(op)
-    } catch (cancellation: CancellationException) {
-        throw cancellation
-    } catch (error: Exception) {
-        throw HLError.NotPersisted(error.toString())
-    }
+internal suspend fun OutboxQueue.queueUp(op: OutboxQueue.Operation, targets: Set<String>, persisted: Boolean): HLError {
+    if (!persisted) throw HLError.NotPersisted("a write that waits its turn could not be stored")
+    val local = op.clientEntityId
+    // The creation has landed since, and the page still shows the id from before.
+    val landed = local?.let { landedEntityIDs[it] }
+    if (landed != null) tryOrNull { applyEntityRemap(from = local, to = landed) }
     HLLog.outbox.info("Op ${op.kind.rawValue} queued behind an older change of the same record")
     waitingTurns += targets
+    broadcast()
     return HLError.Network(HLError.Underlying.Other("behind an older change of the same record"))
 }
 

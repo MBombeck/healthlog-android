@@ -145,21 +145,21 @@ class LabsRepository(
     // MARK: - Biomarker writes
 
     /** A name that is there already answers 409, see [isDuplicateName]. */
-    suspend fun createBiomarker(body: BiomarkerCreate): BiomarkerDTO {
+    suspend fun createBiomarker(body: BiomarkerCreate, clientEntityId: String? = null): BiomarkerDTO {
         val key = IdempotencyKey()
-        return writeAhead(OutboxKind.createBiomarker, LabsOutboxPayloads.CreateBiomarker(body), key) {
+        return writeAhead(OutboxKind.createBiomarker, LabsOutboxPayloads.CreateBiomarker(body), key, clientEntityId) {
             api.send(APIRequest.post<BiomarkerDTO, _>("/api/biomarkers", body, idempotencyKey = key)).also { invalidate(listOf(CacheKey.Biomarkers)) }
         }
     }
 
-    suspend fun replayCreateBiomarker(body: BiomarkerCreate, idempotencyKey: String) {
-        api.send(APIRequest.post<BiomarkerDTO, _>("/api/biomarkers", body, idempotencyKey = IdempotencyKey(idempotencyKey)))
-    }
+    /** With the id the server gave, so what waits for the marker finds it. */
+    suspend fun replayCreateBiomarker(body: BiomarkerCreate, idempotencyKey: String): String =
+        api.send(APIRequest.post<BiomarkerDTO, _>("/api/biomarkers", body, idempotencyKey = IdempotencyKey(idempotencyKey))).id
 
     /** The server takes name, unit and range of a reading from here, so both lists are read again. */
     suspend fun updateBiomarker(id: String, patch: BiomarkerPatch): BiomarkerDTO {
         val key = IdempotencyKey()
-        return writeAhead(OutboxKind.updateBiomarker, LabsOutboxPayloads.UpdateBiomarker(id, patch), key) {
+        return writeAhead(OutboxKind.updateBiomarker, LabsOutboxPayloads.UpdateBiomarker(id, patch), key, clientEntityId = id) {
             api.send(APIRequest.put<BiomarkerDTO, _>("/api/biomarkers/$id", patch, idempotencyKey = key))
                 .also { invalidate(listOf(CacheKey.Biomarkers, CacheKey.LabsResults)) }
         }
@@ -171,7 +171,7 @@ class LabsRepository(
 
     suspend fun deleteBiomarker(id: String) {
         val key = IdempotencyKey()
-        writeAhead(OutboxKind.deleteBiomarker, LabsOutboxPayloads.DeleteBiomarker(id), key) {
+        writeAhead(OutboxKind.deleteBiomarker, LabsOutboxPayloads.DeleteBiomarker(id), key, clientEntityId = id) {
             api.send(APIRequest.delete<DeletedFlagResponse>("/api/biomarkers/$id", idempotencyKey = key))
             invalidate(listOf(CacheKey.Biomarkers, CacheKey.LabsResults))
         }

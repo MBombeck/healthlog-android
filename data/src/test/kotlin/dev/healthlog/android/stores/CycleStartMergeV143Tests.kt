@@ -11,6 +11,7 @@ import dev.healthlog.android.models.cycle.CyclePeriodRequest
 import dev.healthlog.android.models.cycle.CycleRestoredStart
 import dev.healthlog.android.models.cycle.CycleStartNotice
 import dev.healthlog.android.models.records.RecordPatchField
+import dev.healthlog.android.repositories.OutboxKind
 import dev.healthlog.android.util.hlJson
 import java.util.Locale
 import org.junit.Assert.assertEquals
@@ -45,6 +46,16 @@ class CycleStartMergeV143Tests : WellbeingStoreTest() {
         assertTrue("GET /api/cycle/calendar" in server.asked.drop(2))
         store.dismissStartNotice()
         assertNull(store.startNotice)
+    }
+
+    /** iOS 1.7 calls a changed day lost while it waits, and a new one saved. */
+    @Test
+    fun aChangedDayWithoutAServerIsSavedAndWaits() = onMain {
+        answerCycle { _, _ -> Answer(503) }
+        val store = cycleStore()
+        assertTrue(store.commitCapture(dayLog = day, period = null, existingID = "d1", patch = CycleDayLogPatch(flow = RecordPatchField.Set(CycleFlowLevel.light))))
+        assertNull(store.lastError)
+        assertEquals(listOf(OutboxKind.updateCycleDayLog), world.outbox.snapshot().map { it.kind })
     }
 
     @Test

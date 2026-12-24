@@ -49,9 +49,9 @@ class CustomMetricsRepository(
     // MARK: - Metric-definition writes
 
     /** A name that is in use answers 409. One that was deleted brings its metric back, history and all. */
-    suspend fun createMetric(body: CustomMetricCreate): CustomMetricDTO {
+    suspend fun createMetric(body: CustomMetricCreate, clientEntityId: String? = null): CustomMetricDTO {
         val key = IdempotencyKey()
-        return writeAhead(OutboxKind.createCustomMetric, CustomMetricOutboxPayloads.CreateCustomMetric(body), key) {
+        return writeAhead(OutboxKind.createCustomMetric, CustomMetricOutboxPayloads.CreateCustomMetric(body), key, clientEntityId) {
             api.send(APIRequest.post<CustomMetricDTO, _>("/api/custom-metrics", body, idempotencyKey = key)).also { invalidate() }
         }
     }
@@ -85,18 +85,19 @@ class CustomMetricsRepository(
 
     // MARK: - Entry writes
 
-    suspend fun createEntry(metricID: String, body: CustomMetricEntryCreate): CustomMetricEntryDTO {
+    suspend fun createEntry(metricID: String, body: CustomMetricEntryCreate, clientEntryID: String? = null): CustomMetricEntryDTO {
         val key = IdempotencyKey()
-        val payload = CustomMetricOutboxPayloads.CreateCustomMetricEntry(metricID, body)
+        val payload = CustomMetricOutboxPayloads.CreateCustomMetricEntry(metricID, body, entryID = clientEntryID)
         return writeAhead(OutboxKind.createCustomMetricEntry, payload, key, clientEntityId = metricID) {
             api.send(APIRequest.post<CustomMetricEntryDTO, _>("/api/custom-metrics/$metricID/entries", body, idempotencyKey = key))
                 .also { invalidate() }
         }
     }
 
-    suspend fun replayCreateEntry(metricID: String, body: CustomMetricEntryCreate, idempotencyKey: String) {
+    /** With the id the server gave, so what waits for the value finds it. */
+    suspend fun replayCreateEntry(metricID: String, body: CustomMetricEntryCreate, idempotencyKey: String): String {
         val path = "/api/custom-metrics/$metricID/entries"
-        api.send(APIRequest.post<CustomMetricEntryDTO, _>(path, body, idempotencyKey = IdempotencyKey(idempotencyKey)))
+        return api.send(APIRequest.post<CustomMetricEntryDTO, _>(path, body, idempotencyKey = IdempotencyKey(idempotencyKey))).id
     }
 
     suspend fun updateEntry(metricID: String, entryID: String, patch: CustomMetricEntryPatch): CustomMetricEntryDTO {

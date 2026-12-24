@@ -27,15 +27,15 @@ internal suspend fun OutboxReplayService.dispatchLabs(op: OutboxQueue.Operation)
         }
         OutboxKind.createBiomarker -> {
             val p = decode<LabsOutboxPayloads.CreateBiomarker>(op)
-            labsRepo.replayCreateBiomarker(p.body, idempotencyKey = key)
+            return labsRepo.replayCreateBiomarker(p.body, idempotencyKey = key)
         }
         OutboxKind.updateBiomarker -> {
             val p = decode<LabsOutboxPayloads.UpdateBiomarker>(op)
-            labsRepo.replayUpdateBiomarker(id = p.id, p.patch, idempotencyKey = key)
+            labsRepo.replayUpdateBiomarker(id = resolveEntityId(p.id, op), p.patch, idempotencyKey = key)
         }
         OutboxKind.deleteBiomarker -> {
             val p = decode<LabsOutboxPayloads.DeleteBiomarker>(op)
-            labsRepo.replayDeleteBiomarker(id = p.id, idempotencyKey = key)
+            labsRepo.replayDeleteBiomarker(id = resolveEntityId(p.id, op), idempotencyKey = key)
         }
         else -> Unit
     }

@@ -46,6 +46,18 @@ class MoodStoreUndoLogTests : WellbeingStoreTest() {
         assertEquals(asked, server.asked.size)
     }
 
+    /** iOS 1.7 says "could not save" and sends the change later all the same. */
+    @Test
+    fun aChangeWithoutAServerIsSavedAndWaits() = onMain {
+        server.answer = { Answer.data(entry) }
+        val saved = checkNotNull(store.logUndoable(score = 4))
+        server.answer = { Answer(503) }
+        assertTrue(store.update(saved, score = 2, tags = emptyList(), recordedAt = saved.recordedAt, note = "Tired"))
+        assertNull(store.error)
+        assertEquals(2 to "Tired", store.entries.single().let { it.score to it.note })
+        assertEquals(listOf(OutboxKind.updateMood), world.outbox.snapshot().map { it.kind })
+    }
+
     @Test
     fun acceptedWriteReturnsTheServerRow() = onMain {
         server.answer = { Answer.data(entry) }

@@ -16,7 +16,7 @@ import dev.healthlog.android.repositories.FamilyHistoryRepository
 import dev.healthlog.android.repositories.IllnessRepository
 import dev.healthlog.android.repositories.SeizuresRepository
 import dev.healthlog.android.repositories.VaccinationsRepository
-import dev.healthlog.android.services.IdempotencyKey
+import dev.healthlog.android.services.CreateAttempt
 import dev.healthlog.android.testing.guards.assertClearsEverything
 import java.io.File
 import java.time.Instant
@@ -137,7 +137,7 @@ class HealthRecordLogoutTest {
             fill = {
                 main.run {
                     it.load()
-                    it.create(VaccinationCreate(occurredAt = "2026-11-01"), preview = Vaccination(id = "pending", occurredAt = "2026-11-01"), idempotencyKey = IdempotencyKey())
+                    it.create(VaccinationCreate(occurredAt = "2026-11-01"), preview = Vaccination(id = "pending", occurredAt = "2026-11-01"), attempt = CreateAttempt())
                 }
             },
             clear = { it.clearOnLogout() },

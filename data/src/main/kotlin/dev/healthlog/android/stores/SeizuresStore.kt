@@ -20,6 +20,7 @@ import dev.healthlog.android.models.seizures.SeizureRescueEffect
 import dev.healthlog.android.models.seizures.SeizureTypeDTO
 import dev.healthlog.android.models.seizures.SeizureTypeWrite
 import dev.healthlog.android.repositories.SeizuresRepository
+import dev.healthlog.android.services.CreateAttempt
 import dev.healthlog.android.services.HLLog
 import dev.healthlog.android.services.IdempotencyKey
 import dev.healthlog.android.util.HLClock
@@ -274,7 +275,9 @@ class SeizuresStore internal constructor(
         lastRecorded = null
     }
 
-    suspend fun create(write: SeizureEventWrite, idempotencyKey: IdempotencyKey): SeizureEventDTO? = mutate { repository.createEvent(write, idempotencyKey = idempotencyKey) }
+    /** What the server filed. [CreateAttempt.filed] tells whether that was [write] or an earlier try whose answer was lost. */
+    suspend fun create(write: SeizureEventWrite, attempt: CreateAttempt<SeizureEventWrite>): SeizureEventDTO? =
+        mutate { attempt.send(write) { sent, key -> repository.createEvent(sent, idempotencyKey = key) } }
 
     suspend fun update(id: String, write: SeizureEventWrite): SeizureEventDTO? = mutate { repository.updateEvent(id, write) }
 
@@ -307,8 +310,9 @@ class SeizuresStore internal constructor(
         }
     }
 
-    suspend fun addRescueDose(eventId: String, body: SeizureRescueDoseCreate, idempotencyKey: IdempotencyKey): SeizureRescueDoseDTO? =
-        mutate { repository.addRescueDose(eventId, body, idempotencyKey = idempotencyKey) }
+    /** As [create]. */
+    suspend fun addRescueDose(eventId: String, body: SeizureRescueDoseCreate, attempt: CreateAttempt<SeizureRescueDoseCreate>): SeizureRescueDoseDTO? =
+        mutate { attempt.send(body) { sent, key -> repository.addRescueDose(eventId, sent, idempotencyKey = key) } }
 
     suspend fun setRescueEffect(effect: SeizureRescueEffect, dose: SeizureRescueDoseDTO): Boolean =
         mutate { repository.updateRescueDose(dose.eventId, dose.id, SeizureRescueDosePatch(effect = effect)) } != null

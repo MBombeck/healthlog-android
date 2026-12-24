@@ -47,3 +47,10 @@ data class DeleteRecordResult(val deleted: Boolean) {
             DeleteRecordResult(deleted = tryOrNull { c.decodeIfPresent<Boolean>("deleted") } ?: false)
     }
 }
+
+/** What a record shows once this patch has reached the server. */
+fun <Value : Any> RecordPatchField<Value>.over(current: Value?): Value? = when (this) {
+    is RecordPatchField.Unchanged -> current
+    is RecordPatchField.Clear -> null
+    is RecordPatchField.Set -> newValue
+}

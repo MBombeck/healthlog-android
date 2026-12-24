@@ -57,7 +57,10 @@ suspend fun MeasurementsRepository.create(measurement: Measurement, idempotencyK
         postMeasurement(measurement, idempotencyKey).also { invalidateAfterWrite(measurement.kind) }
     }
     // What was queued meanwhile about this reading follows it.
-    if (entity != null) tryOrNull { writes.applyEntityRemap(from = entity, to = saved.id) }
+    if (entity != null) {
+        writes.diastolicLanded(entity, serverID = saved.bloodPressureDiastolicId)
+        tryOrNull { writes.applyEntityRemap(from = entity, to = saved.id) }
+    }
     return saved
 }
 

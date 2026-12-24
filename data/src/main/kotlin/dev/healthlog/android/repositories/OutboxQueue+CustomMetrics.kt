@@ -19,7 +19,12 @@ object CustomMetricOutboxPayloads {
 
     /** [metricID] may be one the app made up, when the metric waits as well. */
     @Serializable
-    data class CreateCustomMetricEntry(val metricID: String, val body: CustomMetricEntryCreate)
+    data class CreateCustomMetricEntry(
+        val metricID: String,
+        val body: CustomMetricEntryCreate,
+        /** What the page calls the value until the server has a name for it. The column of the row names the metric. */
+        val entryID: String? = null,
+    )
 
     @Serializable
     data class UpdateCustomMetricEntry(val metricID: String, val entryID: String, val patch: CustomMetricEntryPatch)

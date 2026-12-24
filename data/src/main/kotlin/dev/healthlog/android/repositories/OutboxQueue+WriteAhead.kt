@@ -40,8 +40,9 @@ suspend fun <Result> OutboxQueue.writeAhead(
     op: OutboxQueue.Operation,
     now: Instant = HLClock.now(),
     onPersisted: suspend () -> Unit = {},
+    hold: suspend () -> Unit = {},
     send: suspend () -> Result,
-): Result = when (val delivery = deliver(op, now, onPersisted, send)) {
+): Result = when (val delivery = deliver(op, now, onPersisted, hold, send)) {
     is WriteDelivery.Landed -> delivery.value
     is WriteDelivery.Queued -> throw delivery.reason
 }
@@ -50,32 +51,32 @@ suspend fun <Result> OutboxQueue.writeAhead(
  * Stores the write, then sends it. There is no moment in which it is neither
  * stored nor on the server.
  *
- * Done: the row goes. No answer, no connection, or an older change of the same
- * record still waits: it stays. Refused, or not even stored: it throws.
+ * Done: the row goes. No answer, no connection, an older change of the same
+ * record still waits, or the server does not know the record yet: it stays.
+ * Refused, or not even stored: it throws.
  *
  * [onPersisted] runs between the two, once the row is safe. A notification may
- * go from then on and not before.
+ * go from then on and not before. [hold] keeps it back after that, for the
+ * seconds in which somebody can still say no: cancelled there, it never was.
  */
 suspend fun <Result> OutboxQueue.deliver(
     op: OutboxQueue.Operation,
     now: Instant = HLClock.now(),
     onPersisted: suspend () -> Unit = {},
+    hold: suspend () -> Unit = {},
     send: suspend () -> Result,
 ): WriteDelivery<Result> = withContext(isolation) {
     val targets = op.targetKeys
     val isBehindLive = beginTurn(op, targets)
     try {
-        if (isBehindLive || isBehindWaiting(op, targets)) {
-            val reason = queueUp(op, targets)
-            onPersisted()
-            return@withContext WriteDelivery.Queued(reason)
-        }
+        val waitsItsTurn = isBehindLive || op.isAboutUnsentRecord || isBehindWaiting(op, targets)
         liveSendIDs.add(op.id)
-        val heldToWindow = op.kind !in resendSafeAtAnyAge
+        val heldToWindow = !waitsItsTurn && op.kind !in resendSafeAtAnyAge
         val row = if (heldToWindow) op.copy(lastError = OutboxReplayService.unconfirmedMarker(op, now)) else op
         val seenAtStart = broadcastGeneration
         val persisted = try {
-            enqueueUnannounced(row)
+            // Cancelled in the middle, a row could stay behind that nobody takes away again.
+            withContext(NonCancellable) { enqueueUnannounced(row) }
             true
         } catch (cancellation: CancellationException) {
             throw cancellation
@@ -86,6 +87,8 @@ suspend fun <Result> OutboxQueue.deliver(
         }
         try {
             if (persisted) onPersisted()
+            hold()
+            if (waitsItsTurn) return@withContext WriteDelivery.Queued(queueUp(op, targets, persisted))
             val result = send()
             withContext(NonCancellable) {
                 if (persisted) settleLanded(op.id, seenAtStart)
@@ -160,3 +163,7 @@ internal suspend fun OutboxQueue.isReplayable(id: UUID): Boolean = withContext(i
 }
 
 // omitted: recoverOrDegradeStore: in OutboxStoreRecovery.kt
+
+/** Thrown by a write that is stored and goes out later. Saved, as far as the person is concerned. */
+val Throwable.isWaitingInQueue: Boolean
+    get() = this is HLError && shouldPersistToOutbox

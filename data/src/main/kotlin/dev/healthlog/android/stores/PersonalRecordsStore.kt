@@ -88,7 +88,7 @@ class PersonalRecordsStore(
         get() = enrichedRecords.maxByOrNull { it.impressiveness }
 
     val visibleRecords: List<PersonalRecord>
-        get() = enrichedRecords.filter { selectedBucket.includes(it.bucket) }
+        get() = clock().let { now -> enrichedRecords.filter { selectedBucket.includes(achievedAt = it.base.achievedAt, now = now) } }
 
     /** Told by the word in their name, which every language keeps. */
     val streakRecords: List<PersonalRecord>

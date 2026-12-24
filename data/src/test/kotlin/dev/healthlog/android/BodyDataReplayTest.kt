@@ -434,12 +434,14 @@ class BodyDataReplayTest : ReplayTest() {
                 label = "Teeth", measurementType = null, cadence = ReminderCadence.Interval(180), anchorDate = slot, notifyHour = 9,
                 location = " ", enabled = true,
             ),
+            IdempotencyKey(),
         )
         reminders.create(
             MeasurementReminderCreate(
                 label = "Blood", measurementType = "WEIGHT", cadence = ReminderCadence.Rrule("FREQ=YEARLY"), anchorDate = null, notifyHour = 8,
                 location = " Clinic ", enabled = false,
             ),
+            IdempotencyKey(),
         )
         reminders.update(
             "rem-1",

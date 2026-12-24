@@ -57,9 +57,10 @@ class FamilyHistoryRepository(
         api.send(APIRequest.patch<FamilyHistoryEntryDTO, _>("/api/family-history/$id", patch, idempotencyKey = IdempotencyKey(idempotencyKey)))
     }
 
-    suspend fun delete(id: String): Boolean {
+    /** Stored at once, sent after [hold]. Cancelled while it holds, it never was. */
+    suspend fun delete(id: String, hold: suspend () -> Unit = {}): Boolean {
         val key = IdempotencyKey()
-        return writeAhead(OutboxKind.deleteFamilyHistory, RecordsPayloads.DeleteFamilyHistory(id), key, clientEntityId = id) {
+        return writeAhead(OutboxKind.deleteFamilyHistory, RecordsPayloads.DeleteFamilyHistory(id), key, clientEntityId = id, hold = hold) {
             val deleted = api.send(APIRequest.delete<DeleteRecordResult>("/api/family-history/$id", idempotencyKey = key)).deleted
             invalidate(listOf(CacheKey.FamilyHistory))
             deleted
@@ -79,9 +80,11 @@ class FamilyHistoryRepository(
         payload: Payload,
         key: IdempotencyKey,
         clientEntityId: String? = null,
+        noinline hold: suspend () -> Unit = {},
         noinline send: suspend () -> Result,
     ): Result = outbox.writeAhead(
         OutboxQueue.Operation(kind = kind, payload = OutboxQueue.Payloads.encode(payload), idempotencyKey = key.raw, clientEntityId = clientEntityId),
+        hold = hold,
         send = send,
     )
 

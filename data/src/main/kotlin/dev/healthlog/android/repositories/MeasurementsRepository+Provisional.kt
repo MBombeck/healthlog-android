@@ -6,6 +6,7 @@ import dev.healthlog.android.models.MeasurementValue
 import dev.healthlog.android.models.MetricKind
 import dev.healthlog.android.util.HLError
 import dev.healthlog.android.util.tryOrNull
+import kotlinx.coroutines.withContext
 
 // A reading taken without a connection stands in the list under an id only this
 // phone knows. Deleting it takes the waiting row back, editing it rewrites that
@@ -34,11 +35,11 @@ internal suspend fun MeasurementsRepository.updateProvisional(localID: String, p
         is PendingRewrite.Absent -> {
             val serverID = writes.landedServerID(forEntity = localID)
                 ?: throw HLError.Server(status = 404, code = "measurement.notFound", message = "Not a stored measurement")
-            update(id = serverID, patch = patch, kind = kind)
+            update(id = serverID, patch = patch, kind = kind, diastolicId = writes.landedServerID(forEntity = diastolicKey(localID)))
         }
         is PendingRewrite.GoingOut -> {
             val payload = MeasurementOutboxPayloads.UpdateMeasurement(
-                id = localID, patch = patch, kind = kind, diastolicValue = patch.diastolic, glucoseContext = patch.glucoseContext,
+                id = localID, patch = patch, kind = kind, diastolicId = writes.landedServerID(forEntity = diastolicKey(localID)), diastolicValue = patch.diastolic, glucoseContext = patch.glucoseContext,
             )
             writes.enqueueDependent(
                 OutboxQueue.Operation(kind = OutboxKind.updateMeasurement, payload = OutboxQueue.Payloads.encode(payload)), on = localID,
@@ -58,6 +59,25 @@ suspend fun MeasurementsRepository.withdrawQueuedDelete(ids: List<String>): Pend
             tryOrNull { OutboxQueue.Payloads.decode<MeasurementOutboxPayloads.BulkDeleteMeasurements>(op.payload) }
                 ?.let { it.ids.toSet() == ids.toSet() } ?: false
         else -> false
+    }
+}
+
+/** Where the id of the lower value stands. The reading itself goes by that of the upper one. */
+private fun diastolicKey(localID: String): String = "$localID/diastolic"
+
+/**
+ * A blood pressure is two rows on the server. The correction that waits for it
+ * learns both ids: iOS 1.7 hands on the one of the upper value alone, and the
+ * corrected lower one is never written.
+ */
+internal suspend fun OutboxQueue.diastolicLanded(localID: String, serverID: String?) = withContext(isolation) {
+    if (serverID == null) return@withContext
+    landedEntityIDs[diastolicKey(localID)] = serverID
+    for (op in snapshot().filter { it.kind == OutboxKind.updateMeasurement && !it.delivered }) {
+        val change = tryOrNull { OutboxQueue.Payloads.decode<MeasurementOutboxPayloads.UpdateMeasurement>(op.payload) } ?: continue
+        if (change.id == localID && change.diastolicId == null) {
+            tryOrNull { resolvedStore().replacePayload(op.id, OutboxQueue.Payloads.encode(change.copy(diastolicId = serverID))) }
+        }
     }
 }
 

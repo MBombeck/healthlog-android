@@ -6,6 +6,7 @@ import dev.healthlog.android.models.MeasurementReminderEventKind
 import dev.healthlog.android.models.MeasurementReminderEventSource
 import dev.healthlog.android.models.MeasurementReminderRow
 import dev.healthlog.android.models.MeasurementReminderUpdate
+import dev.healthlog.android.services.IdempotencyKey
 import dev.healthlog.android.stores.StoreTest
 import dev.healthlog.android.thrownBy
 import dev.healthlog.android.util.HLError
@@ -45,8 +46,9 @@ class MeasurementReminderRepositoryTests : StoreTest() {
         assertEquals(listOf(MeasurementReminderRow.Origin.vorsorge, MeasurementReminderRow.Origin.coach), rows.map { it.origin })
 
         server.answer = { Answer(201, """{"data":${row("new-1")}}""") }
-        val new = repo.create(MeasurementReminderCreate(label = "Annual blood test", measurementType = "WEIGHT", intervalDays = 30))
+        val new = repo.create(MeasurementReminderCreate(label = "Annual blood test", measurementType = "WEIGHT", intervalDays = 30), IdempotencyKey("key-1"))
         assertEquals("new-1", new.id)
+        assertEquals("the same over every try of one form", "key-1", server.requests.last().headers["Idempotency-Key"])
 
         server.answer = { Answer.data(row("r1")) }
         repo.update(id = "r1", patch = MeasurementReminderUpdate(enabled = false))

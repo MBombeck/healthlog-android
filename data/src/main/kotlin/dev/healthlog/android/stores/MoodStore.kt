@@ -15,6 +15,7 @@ import dev.healthlog.android.repositories.MoodRepository
 import dev.healthlog.android.repositories.OutboxQueue
 import dev.healthlog.android.repositories.PendingWithdrawal
 import dev.healthlog.android.repositories.isProvisionalEntityID
+import dev.healthlog.android.repositories.isWaitingInQueue
 import dev.healthlog.android.repositories.restore
 import dev.healthlog.android.repositories.withdrawQueuedDelete
 import dev.healthlog.android.services.HLLog
@@ -197,10 +198,10 @@ class MoodStore(
             onEntriesDidChange?.invoke()
             return true
         } catch (failure: Exception) {
-            if ((failure as? HLError)?.shouldPersistToOutbox != true) {
-                publish(snapshot)
-                onEntriesDidChange?.invoke()
-            }
+            // It waits, and the entry says what it will be. iOS 1.7 tells a failure.
+            if (failure.isWaitingInQueue) return true
+            publish(snapshot)
+            onEntriesDidChange?.invoke()
             if (failure is CancellationException) throw failure
             error = failure.asHLError()
             return false

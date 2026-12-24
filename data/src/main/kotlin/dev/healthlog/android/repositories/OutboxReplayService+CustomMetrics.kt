@@ -21,15 +21,19 @@ internal suspend fun OutboxReplayService.dispatchCustomMetrics(op: OutboxQueue.O
         }
         OutboxKind.createCustomMetricEntry -> {
             val p = decode<CustomMetricOutboxPayloads.CreateCustomMetricEntry>(op)
-            customMetricsRepo.replayCreateEntry(metricID = resolveEntityId(p.metricID, op), p.body, idempotencyKey = key)
+            val created = customMetricsRepo.replayCreateEntry(metricID = resolveEntityId(p.metricID, op), p.body, idempotencyKey = key)
+            p.entryID?.let {
+                idRemap[it] = created
+                outbox.applyEntityRemap(from = it, to = created)
+            }
         }
         OutboxKind.updateCustomMetricEntry -> {
             val p = decode<CustomMetricOutboxPayloads.UpdateCustomMetricEntry>(op)
-            customMetricsRepo.replayUpdateEntry(metricID = resolveEntityId(p.metricID, op), entryID = p.entryID, p.patch, idempotencyKey = key)
+            customMetricsRepo.replayUpdateEntry(metricID = resolveEntityId(p.metricID, op), entryID = resolveEntityId(p.entryID, op), p.patch, idempotencyKey = key)
         }
         OutboxKind.deleteCustomMetricEntry -> {
             val p = decode<CustomMetricOutboxPayloads.DeleteCustomMetricEntry>(op)
-            customMetricsRepo.replayDeleteEntry(metricID = resolveEntityId(p.metricID, op), entryID = p.entryID, idempotencyKey = key)
+            customMetricsRepo.replayDeleteEntry(metricID = resolveEntityId(p.metricID, op), entryID = resolveEntityId(p.entryID, op), idempotencyKey = key)
         }
         else -> Unit
     }

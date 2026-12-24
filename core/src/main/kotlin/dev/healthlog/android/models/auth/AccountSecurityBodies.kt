@@ -4,7 +4,7 @@ import dev.healthlog.android.util.HandWrittenCodable
 import dev.healthlog.android.util.KeyedDecodingContainer
 import dev.healthlog.android.util.KeyedEncodingContainer
 import dev.healthlog.android.util.RawRepresentable
-import dev.healthlog.android.util.swiftPrefix
+import dev.healthlog.android.util.prefixCharacters
 import dev.healthlog.android.util.trimmingWhitespacesAndNewlines
 import kotlinx.serialization.Serializable
 
@@ -29,7 +29,7 @@ data class PasskeyRenameBody(val name: String)
 /** The server trims and takes 1 to 64 characters; so does the form. */
 object WebAuthnKeyName {
     const val maxLength = 64
-    fun normalized(raw: String): String = raw.trimmingWhitespacesAndNewlines().swiftPrefix(maxLength)
+    fun normalized(raw: String): String = raw.trimmingWhitespacesAndNewlines().prefixCharacters(maxLength)
     fun isValid(raw: String): Boolean = normalized(raw).isNotEmpty()
 }
 

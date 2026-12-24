@@ -4,8 +4,8 @@ import dev.healthlog.android.util.DeviceLocale
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.LocaleFormats
 import dev.healthlog.android.util.UserDefaults
+import dev.healthlog.android.util.folded
 import dev.healthlog.android.util.trimmingWhitespacesAndNewlines
-import java.text.Normalizer
 import java.time.Instant
 import java.time.ZoneId
 import java.util.Locale
@@ -38,13 +38,11 @@ object AccountTimeZonePrompt {
 
     /** By the name of the place and by the name of the zone in the reader's language. */
     fun filter(zones: List<String>, query: String, locale: Locale = DeviceLocale.current): List<String> {
-        val needle = folded(query.trimmingWhitespacesAndNewlines())
+        val needle = query.trimmingWhitespacesAndNewlines().folded()
         if (needle.isEmpty()) return zones
         return zones.filter { identifier ->
             val name = LocaleFormats.current.genericZoneName(ZoneId.of(identifier), locale).orEmpty()
-            needle in folded(identifier.replace('_', ' ')) || needle in folded(name)
+            needle in identifier.replace('_', ' ').folded() || needle in name.folded()
         }
     }
-
-    private fun folded(text: String): String = Normalizer.normalize(text, Normalizer.Form.NFD).replace(Regex("\\p{Mn}+"), "").lowercase(Locale.ROOT)
 }

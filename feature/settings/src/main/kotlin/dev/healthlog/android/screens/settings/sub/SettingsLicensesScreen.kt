@@ -4,7 +4,6 @@ import android.content.Context
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
@@ -30,6 +29,7 @@ import dev.healthlog.android.designsystem.LocalDismiss
 import dev.healthlog.android.designsystem.LocalNavigationPath
 import dev.healthlog.android.designsystem.PushedPage
 import dev.healthlog.android.designsystem.Text
+import dev.healthlog.android.designsystem.TextSelection
 import dev.healthlog.android.designsystem.localizedString
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -61,7 +61,7 @@ private fun AppCard() = HLCard("HealthLog", layout = HLCardLayout.rows) {
     val openURL = LocalUriHandler.current
     Column(verticalArrangement = Arrangement.spacedBy(HLSpace.xs)) {
         Text(localizedString("settings.licenses.appLicense"), HLTextRole.prose)
-        SelectionContainer { Text(HealthLogAppLicense.requiredNotice, HLTextRole.note) }
+        TextSelection { Text(HealthLogAppLicense.requiredNotice, HLTextRole.note) }
     }
     HLSettingsActionRow(localizedString("settings.licenses.licenseTerms"), HLSettingsActionRow.Presents.external, Modifier.testTag("settings.licenses.appLicenseLink")) {
         openURL.openUri(HealthLogAppLicense.licenseURL)
@@ -91,7 +91,7 @@ fun SettingsLicenseDetailScreen(item: ThirdPartyLicense, onBack: () -> Unit) = H
 
 @Composable
 private fun TextCard(title: String, text: String, identifier: String) = HLCard(title, Modifier.testTag(identifier)) {
-    SelectionContainer { Text(text, HLTextRole.prose, Modifier.fillMaxWidth()) }
+    TextSelection { Text(text, HLTextRole.prose, Modifier.fillMaxWidth()) }
 }
 
 private suspend fun asset(context: Context, name: String): ByteArray = withContext(Dispatchers.IO) { context.assets.open(name).use { it.readBytes() } }

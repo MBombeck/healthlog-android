@@ -1,7 +1,6 @@
 package dev.healthlog.android.designsystem
 
 import android.content.ClipData
-import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
@@ -47,7 +46,7 @@ fun HLIdentifierText(
 ) {
     val clipboard = LocalClipboard.current
     CompositionLocalProvider(LocalClipboard provides remember(clipboard) { WithoutMarks(clipboard) }) {
-        SelectionContainer {
+        TextSelection {
             Text(
                 HLIdentifierText.breakable(identifier),
                 modifier.semantics { contentDescription = identifier },

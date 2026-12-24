@@ -5,8 +5,8 @@ import dev.healthlog.android.models.MeasurementValue
 import dev.healthlog.android.models.MetricKind
 import dev.healthlog.android.repositories.CoachReadRepository
 import dev.healthlog.android.repositories.MetricInsightsRepository
+import dev.healthlog.android.services.ServerVersionInfo
 import dev.healthlog.android.util.KnownServerVersion
-import dev.healthlog.android.util.ServerVersionInfo
 import dev.healthlog.android.util.UserDefaults
 import java.time.Instant
 import org.junit.After

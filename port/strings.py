@@ -25,6 +25,8 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 MODULE = ROOT / "designsystem/src/main"
 CATALOGUE = "HealthLog/Resources/Localizable.xcstrings"
 PLURALS = MODULE / "kotlin/dev/healthlog/android/designsystem/LocalizedPlurals.kt"
+# The forms Android wants to see where iOS leaves one out because it reads like the last one.
+QUANTITIES = {language: ("one", "other") for language in ("de", "en", "es", "nl")} | {"ru": ("one", "few", "many", "other")}
 SPECIFIER = re.compile(r"%(?:(\d+)\$)?(?:(lld|ld|d|@)|(\.\d+f)|#@(\w+)@)|%(arg)\b|%%|%")
 APPLE = re.compile(
     r"Apple|iPhone|iPad|Siri|Face ?ID|Touch ?ID|App Store|iCloud|Wallet|Shortcuts|Kurzbefehl|\biOS\b|\bWatch\b|TestFlight|Health[ -]App", re.I)
@@ -139,6 +141,7 @@ def build(ios):
                     plain = ' formatted="false"' if "%" in value and not re.search(r"%\d+\$s", value) else ""
                     lines[language].append(f'    <string name="{name}{suffix}"{plain}>{quote(value)}</string>')
                 else:
+                    value = {q: value["other"] for q in QUANTITIES.get(language, ()) if q not in value} | value
                     items = "".join(f'<item quantity="{q}">{quote(t)}</item>' for q, t in value.items())
                     lines[language].append(f'    <plurals name="{name}{suffix}">{items}</plurals>')
     result = {}

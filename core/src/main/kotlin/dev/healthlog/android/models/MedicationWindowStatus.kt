@@ -40,7 +40,7 @@ enum class MedicationWindowStatus {
             lateMinutes: Int = defaultLateMinutes,
             missedMinutes: Int = defaultMissedMinutes,
         ): MedicationWindowStatus? {
-            if (!medication.active) return null
+            if (!medication.countsAsActive) return null
 
             val calendar = Calendar(timeZone)
 
@@ -125,7 +125,7 @@ enum class MedicationWindowStatus {
          * ask [reduce] first.
          */
         fun serverOverdueFallback(medication: Medication, now: Instant = HLClock.now()): MedicationWindowStatus? {
-            if (!medication.active || !medication.hasOpenOverdueDose) return null
+            if (!medication.countsAsActive || !medication.hasOpenOverdueDose) return null
             val due = medication.nextDueAt ?: return null
             return if (due <= now) late else null
         }

@@ -15,12 +15,12 @@ trap 'rm -rf "$build"' EXIT
 cp -R "$here/Package.swift" "$here/Sources" "$build/"
 ios="$(cd "$1" && pwd)"
 ln -s "$ios" "$build/ios"
-for file in "$1"/HealthLog/App/Hermetic*.swift; do
+for file in "$1"/HealthLog/App/Hermetic*.swift "$1"/HealthLog/App/FixtureSwitches.swift; do
     sed 's/^\( *\)import Foundation$/\1import Foundation\
 \1@testable import HealthLogCore/' "$file" > "$build/Sources/requests/$(basename "$file")"
 done
 # Rows of Apple Health, which have no counterpart here.
-awk '/func seedSkippedRows/ { print $0 "}"; skip = 1; next } skip && /^        }$/ { skip = 0; next } !skip' \
+awk '/func seedSkippedRows/ { match($0, /^ */); end = substr($0, 1, RLENGTH) "}"; print $0 "}"; skip = 1; next } skip && $0 == end { skip = 0; next } !skip' \
     "$build/Sources/requests/HermeticFixtures+Sweep.swift" > "$build/sweep" && mv "$build/sweep" "$build/Sources/requests/HermeticFixtures+Sweep.swift"
 
 # The stores are not part of HealthLogCore. What they need of the container is in Stubs.swift.

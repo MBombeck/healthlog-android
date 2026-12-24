@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Words of controls that iOS brings itself, so they are not in its catalogue of texts. -->
+<resources>
+    <string name="stepper_increment">增加</string>
+    <string name="stepper_decrement">减少</string>
+    <string name="calendar_previous_month">上个月</string>
+    <string name="calendar_next_month">下个月</string>
+    <string name="calendar_choose_month">选择年份和月份</string>
+</resources>

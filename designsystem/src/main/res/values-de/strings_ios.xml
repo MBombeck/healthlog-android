@@ -6817,7 +6817,7 @@
     <string name="t_sleep_duration_hm_2ba1">%1$s Std. %2$s Min.</string>
     <string name="t_sleep_duration_m_336e">%1$s Min.</string>
     <string name="sleep_hypnogram_a11y">Hypnogramm der Schlafphasen über die Nacht</string>
-    <plurals name="t_sleep_hypnogram_a11y_awakenings_5664"><item quantity="other">%1$s× wach</item></plurals>
+    <plurals name="t_sleep_hypnogram_a11y_awakenings_5664"><item quantity="one">%1$s× wach</item><item quantity="other">%1$s× wach</item></plurals>
     <string name="sleep_hypnogram_a11y_axis_stage">Schlafphase</string>
     <string name="sleep_hypnogram_a11y_axis_time">Uhrzeit</string>
     <string name="t_sleep_hypnogram_a11y_segment_a0d1">%1$s, %2$s bis %3$s</string>

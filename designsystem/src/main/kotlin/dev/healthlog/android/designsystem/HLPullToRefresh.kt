@@ -111,7 +111,7 @@ fun HlPullToRefresh(
     }
     Box(modifier) {
         CompositionLocalProvider(LocalOverscrollFactory provides factory, content = content)
-        val top = with(density) { LocalSafeAreaInsets.current.calculateTopPadding().toPx() }
+        val insets = LocalSafeAreaInsets.current
         // The distance changes with every frame of a pull. What is composed asks only for what follows from it.
         val shown by remember {
             derivedStateOf {
@@ -127,7 +127,7 @@ fun HlPullToRefresh(
             Modifier
                 .fillMaxWidth()
                 .height(HLPullToRefreshModifier.indicatorHeight)
-                .offset { IntOffset(0, (top - band + min(pullDistance, band + 12.dp.toPx())).roundToInt()) }
+                .offset { IntOffset(0, (insets.calculateTopPadding().toPx() - band + min(pullDistance, band + 12.dp.toPx())).roundToInt()) }
                 .clearAndSetSemantics {},
             contentAlignment = Alignment.Center,
         ) {

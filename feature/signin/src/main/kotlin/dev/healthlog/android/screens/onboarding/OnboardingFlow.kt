@@ -23,10 +23,10 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
@@ -65,6 +65,7 @@ import dev.healthlog.android.stores.fetchOidcStatus
 import dev.healthlog.android.stores.fetchRegistrationStatus
 import dev.healthlog.android.stores.webLoginAvailability
 import dev.healthlog.android.util.Task
+import kotlin.math.roundToInt
 
 /** What `OnboardingFlow` does. Its state is the draft of the container. */
 internal class OnboardingFlowModel(private val container: AppContainer) {
@@ -220,7 +221,7 @@ private fun OnboardingFlowModel.RouteChrome() = Column(Modifier.statusBarsPaddin
 
 @Composable
 private fun ProgressIndicator(progress: RouteProgress) {
-    val fraction by animateFloatAsState(
+    val fraction = animateFloatAsState(
         progress.fraction.toFloat(), hlAnimation(swiftUISpring(response = 0.3, dampingFraction = 0.85, visibilityThreshold = 0.001f)), label = "progress",
     )
     Box(
@@ -231,7 +232,14 @@ private fun ProgressIndicator(progress: RouteProgress) {
                 stateDescription = progress.value
             },
     ) {
-        Box(Modifier.fillMaxWidth(fraction.coerceIn(0f, 1f)).fillMaxHeight().background(HLText.primary, Capsule))
+        // The width is read in the layout, so the bar grows without a composition.
+        Box(
+            Modifier.layout { measurable, constraints ->
+                val width = (constraints.maxWidth * fraction.value.coerceIn(0f, 1f)).roundToInt() // allowed: a width in pixels
+                val bar = measurable.measure(constraints.copy(minWidth = width, maxWidth = width))
+                layout(bar.width, bar.height) { bar.place(0, 0) }
+            }.fillMaxHeight().background(HLText.primary, Capsule),
+        )
     }
 }
 

@@ -12,12 +12,14 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -38,6 +40,8 @@ import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.semantics.testTag
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import dev.healthlog.android.util.HLError
 import dev.healthlog.android.util.RecentFailureLog
@@ -136,7 +140,10 @@ fun HlErrorBannerOverlay(error: HLError?, modifier: Modifier = Modifier, retry: 
     var last by remember { mutableStateOf(error) }
     if (error != null) last = error
     Box(modifier.fillMaxSize()) {
-        SafeArea(top = outer + bannerHeight, content = content)
+        SafeArea {
+            val insets = LocalSafeAreaInsets.current
+            CompositionLocalProvider(LocalSafeAreaInsets provides remember(insets) { RoomBelowBanner(insets) { bannerHeight } }, content = content)
+        }
         AnimatedVisibility(
             visible = error != null,
             modifier = Modifier.padding(top = outer).onSizeChanged { bannerHeight = with(density) { it.height.toDp() } },
@@ -144,6 +151,17 @@ fun HlErrorBannerOverlay(error: HLError?, modifier: Modifier = Modifier, retry: 
             exit = fadeOut(hlAnimation(tween(300, easing = EaseInOut))) + shrinkVertically(hlAnimation(tween(300, easing = EaseInOut))),
         ) { ErrorBanner(last, Modifier.padding(bottom = HLSpace.sm), retry = retry) }
     }
+}
+
+/**
+ * [insets] and the height the [banner] has right now. Asked in the layout, so a
+ * banner that slides in pushes the page down and composes nothing of it.
+ */
+private class RoomBelowBanner(private val insets: PaddingValues, private val banner: () -> Dp) : PaddingValues {
+    override fun calculateLeftPadding(layoutDirection: LayoutDirection): Dp = insets.calculateLeftPadding(layoutDirection)
+    override fun calculateTopPadding(): Dp = insets.calculateTopPadding() + banner()
+    override fun calculateRightPadding(layoutDirection: LayoutDirection): Dp = insets.calculateRightPadding(layoutDirection)
+    override fun calculateBottomPadding(): Dp = insets.calculateBottomPadding()
 }
 
 // omitted: hlReserveErrorBannerSpace: HlErrorBannerOverlay keeps the room itself, so no page has to add it

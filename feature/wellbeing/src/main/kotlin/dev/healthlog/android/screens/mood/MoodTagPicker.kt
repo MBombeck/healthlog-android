@@ -82,6 +82,7 @@ import dev.healthlog.android.designsystem.HLText
 import dev.healthlog.android.designsystem.HLTextRole
 import dev.healthlog.android.designsystem.Image
 import dev.healthlog.android.designsystem.LocalDynamicTypeSize
+import dev.healthlog.android.designsystem.LocalHlSheetStack
 import dev.healthlog.android.designsystem.OnChange
 import dev.healthlog.android.designsystem.RoundedRectangle
 import dev.healthlog.android.designsystem.Text
@@ -102,7 +103,9 @@ import dev.healthlog.android.util.trimmingWhitespacesAndNewlines
 /** The tags as tiles, one section for each group: several can be chosen. The rated factors have sliders of their own. */
 @Composable
 fun MoodTagPicker(catalogStore: MoodTagCatalogStore, selectedKeys: Set<String>, onChange: (Set<String>) -> Unit, modifier: Modifier = Modifier) {
-    LaunchedEffect(Unit) { catalogStore.load() }
+    // Again when the page that manages the tags has gone: what was made there can be chosen at once.
+    val isCovered = LocalHlSheetStack.current?.isCovered == true
+    LaunchedEffect(isCovered) { if (!isCovered) catalogStore.load() }
     Column(modifier.fillMaxWidth(), Arrangement.spacedBy(HLLayout.cardGap)) {
         // A group with rated factors only has no tile.
         for (category in catalogStore.catalog.categories.filter { it.tags.any(::isVisibleBinary) }) {
@@ -181,6 +184,19 @@ fun MoodTagTile(tag: MoodTagDTO, categoryLabel: String, selected: Boolean, modif
     }
 }
 
+internal object MoodRatedFactorRow {
+    /**
+     * Where a screen reader wants the slider. Of two states it asks for a
+     * twentieth more or less, which would round back to the one there is, so
+     * there the direction counts.
+     */
+    fun spokenPosition(target: Double, from: Double, twoState: Boolean): Double = when {
+        !twoState || target == from -> target
+        target > from -> 1.0
+        else -> 0.0
+    }
+}
+
 /**
  * A rated factor on a slider from bad to good. Untouched it stands in the
  * middle, pale, and is not sent.
@@ -201,7 +217,7 @@ fun MoodRatedFactorRow(factor: MoodTagDTO, rating: Int?, onChange: (Int) -> Unit
             stateDescription = spoken
             // Up is always better, whichever way the factor counts.
             progressBarRangeInfo = ProgressBarRangeInfo(position.toFloat(), 0f..1f, steps = maxOf(factor.scaleMax - factor.scaleMin - 1, 0))
-            setProgress { commit(it.toDouble()); true }
+            setProgress { commit(MoodRatedFactorRow.spokenPosition(it.toDouble(), from = position, isTwoState)); true }
         },
         Arrangement.spacedBy(HLSpace.xs),
     ) {

@@ -58,9 +58,10 @@ fun MoodTrendChart(series: MoodTrendSeries, modifier: Modifier = Modifier) {
         unit = "",
         modifier = modifier.accessibilityChartDescriptor(chartDescriptor(daily)),
         label = MoodTrendChart::axisLabel,
-        underlay = { proxy -> with(mean) { Labels(proxy) } },
         overlay = { proxy ->
             Box(Modifier.fillMaxSize().hlChartScrub(selectedDate, proxy, { selectedDate = it }) { announcement(it, daily) }) {
+                // On its own surface over the curves: it stands where they end.
+                with(mean) { Labels(proxy) }
                 if (selected != null) {
                     with(HLChartScrubber) {
                         HLScrubCallout(

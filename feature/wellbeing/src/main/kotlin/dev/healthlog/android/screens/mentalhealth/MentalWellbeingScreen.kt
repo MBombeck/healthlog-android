@@ -20,6 +20,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -56,11 +57,13 @@ import dev.healthlog.android.designsystem.hlAnimation
 import dev.healthlog.android.designsystem.localizedString
 import dev.healthlog.android.models.mentalhealth.MentalHealthAssessmentDTO
 import dev.healthlog.android.models.mentalhealth.MentalHealthInstrument
+import dev.healthlog.android.screens.shared.OnForeground
 import dev.healthlog.android.stores.MentalHealthStore
 import dev.healthlog.android.stores.activeWording
 import dev.healthlog.android.util.Calendar
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.ProfileDay
+import dev.healthlog.android.util.Task
 import dev.healthlog.android.util.localized
 import java.time.Instant
 
@@ -100,7 +103,19 @@ fun MentalWellbeingScreen(
         store.beginDetail(instrument)
         onOpenHistory(MentalHealthHistoryRoute(instrument))
     }
-    LaunchedEffect(Unit) { store.load() }
+    // The check-in was in the browser: what is kept here does not know it.
+    var wasInBrowser by rememberSaveable { mutableStateOf(false) }
+    suspend fun load() {
+        val asksAgain = wasInBrowser
+        wasInBrowser = false
+        if (asksAgain) store.reload() else store.load()
+    }
+    LaunchedEffect(Unit) { load() }
+    OnForeground { if (wasInBrowser) Task { load() } }
+    val fillInBrowser = {
+        wasInBrowser = true
+        onFillInBrowser()
+    }
     // Back leaves the step the page is in, like the cross.
     BackHandler(enabled = phase != MentalHealthStore.Phase.choose) { leave() }
     HLNavigationPage(
@@ -125,7 +140,7 @@ fun MentalWellbeingScreen(
                 HLPage {
                     when (step.phase) {
                         MentalHealthStore.Phase.choose -> {
-                            ChooseSection(store, openHistory, onFillInBrowser)
+                            ChooseSection(store, openHistory, fillInBrowser)
                             HLSyncStatusFooter(screenLoading = store.isLoading)
                         }
                         MentalHealthStore.Phase.form -> WithWording(store) { if (step.isOnIntro) MentalWellbeingIntro(store) else MentalWellbeingForm(store) }
@@ -166,15 +181,15 @@ private fun WithWording(store: MentalHealthStore, content: @Composable () -> Uni
 
 @Composable
 private fun ChooseSection(store: MentalHealthStore, onOpenHistory: (MentalHealthInstrument) -> Unit, onFillInBrowser: () -> Unit) {
-    HLSectionHeader(localizedString("mentalHealth.choosePrompt"), rank = HLSectionRank.area)
-    if (store.history.isEmpty() && store.isLoading) {
-        val spoken = localizedString("mentalHealth.history.chartTitle")
-        Box(Modifier.fillMaxWidth().heightIn(min = 160.dp), Alignment.Center) { ProgressView(Modifier.semantics { contentDescription = spoken }) }
-    } else if (store.history.isEmpty() && store.lastError != null) {
-        HLErrorState(retry = { store.load() }, message = localizedString("mentalHealth.historyLoadErrorHint"))
-    } else {
-        // The cards stand a little closer than those of other pages.
-        Column(Modifier.fillMaxWidth(), Arrangement.spacedBy(HLSpace.md)) {
+    // The heading and the cards stand a little closer than those of other pages.
+    Column(Modifier.fillMaxWidth(), Arrangement.spacedBy(HLSpace.md)) {
+        HLSectionHeader(localizedString("mentalHealth.choosePrompt"), rank = HLSectionRank.area)
+        if (store.history.isEmpty() && store.isLoading) {
+            val spoken = localizedString("mentalHealth.history.chartTitle")
+            Box(Modifier.fillMaxWidth().heightIn(min = 160.dp), Alignment.Center) { ProgressView(Modifier.semantics { contentDescription = spoken }) }
+        } else if (store.history.isEmpty() && store.lastError != null) {
+            HLErrorState(retry = { store.load() }, message = localizedString("mentalHealth.historyLoadErrorHint"))
+        } else {
             for (instrument in MentalHealthInstrument.entries) {
                 key(instrument) {
                     MentalHealthInstrumentCard(

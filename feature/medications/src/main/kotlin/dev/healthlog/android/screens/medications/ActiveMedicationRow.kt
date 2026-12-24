@@ -423,7 +423,7 @@ private fun accessibilityCategoryStatusLabel(category: String?, windowStatus: Me
 /** Label and value, one under the other at the largest sizes, so the time of the dose is never cut. */
 @Composable
 private fun ScheduleLine(line: MedicationCardSchedule.Line, valueTint: Color = HLText.primary) =
-    HLFactRow(line.label, line.value, Modifier.clearAndSetSemantics { contentDescription = "${line.label}: ${line.value}" }, valueTint)
+    HLFactRow(line.label, line.value, Modifier.clearAndSetSemantics { contentDescription = "${line.label}: ${line.value}" }, valueTint = valueTint)
 
 // MARK: - Window-status pill subview
 

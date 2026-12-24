@@ -41,6 +41,10 @@ class MoodStore(
     var error: HLError? by mutableStateOf(null)
         private set
 
+    /** The server has answered once. Until then no entries say nothing. */
+    var didLoad by mutableStateOf(false)
+        private set
+
     /** What the server left out of the last write, for the page to say. */
     var lastWriteDroppedKeys: List<String> by mutableStateOf(emptyList())
         private set
@@ -83,6 +87,7 @@ class MoodStore(
             publish(repo.recent(days = 365))
             onEntriesDidChange?.invoke()
             revalidationGate.markLoaded()
+            didLoad = true
         } catch (cancellation: CancellationException) {
             throw cancellation
         } catch (failure: Exception) {
@@ -110,6 +115,7 @@ class MoodStore(
         error = null
         lastWriteDroppedKeys = emptyList()
         isLoading = false
+        didLoad = false
         revalidationGate.forget()
         onEntriesDidChange?.invoke()
         analysisCache.removeAll()

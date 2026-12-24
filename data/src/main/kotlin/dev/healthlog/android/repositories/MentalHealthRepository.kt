@@ -35,6 +35,11 @@ class MentalHealthRepository(
         return swr?.fetchCachingFirst(CacheKey.MentalHealthHistory) { networkFetch() } ?: networkFetch()
     }
 
+    /** The next read asks the server. */
+    suspend fun forgetHistory() {
+        swr?.invalidate(listOf(CacheKey.MentalHealthHistory))
+    }
+
     /** Reads on while the server says that it cut the list. */
     private suspend fun readWhole(query: List<Pair<String, String>>): MentalHealthHistorySnapshot {
         val (rows, first) = CappedListReader.readAllPagesKeepingFirst(api, "/api/mental-health/assessments", query) { page: MentalHealthHistoryResponse ->

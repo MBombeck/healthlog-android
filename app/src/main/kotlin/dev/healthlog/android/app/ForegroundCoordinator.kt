@@ -16,7 +16,7 @@ import kotlinx.coroutines.launch
  * What happens each time the app comes back to the front, in one pass. A new
  * pass ends the one before, and so does a change of the account. The members of
  * iOS that belong to areas this app does not have yet are left out; each comes
- * with its package.
+ * with its package. The gate of the cycle needs none: it is read, not kept.
  */
 class ForegroundCoordinator(private val container: AppContainer) {
     private var pass: Job? = null
@@ -35,6 +35,8 @@ class ForegroundCoordinator(private val container: AppContainer) {
                 }
                 launch { container.foregroundNetworkRevalidate(authenticated = true) }
                 launch { container.foregroundDrainOutboxIfReachable() }
+                // Once a minute at most. Yesterday's mood must not stand there as today's.
+                launch { container.moodStore.revalidateIfStale() }
             }
             container.sweepSWRCacheOnForeground()
         }

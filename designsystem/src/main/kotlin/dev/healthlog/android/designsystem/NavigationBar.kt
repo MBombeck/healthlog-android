@@ -74,7 +74,7 @@ internal fun BarButton(
     action: () -> Unit,
 ) {
     val tagged = if (identifier != null) modifier.testTag(identifier) else modifier
-    Button(action, tagged.semantics { contentDescription = label }, enabled) {
+    Button(action, tagged.semantics { contentDescription = label }, enabled, SystemButtonStyle) {
         val isEnabled = LocalIsEnabled.current
         val surface = when {
             style == BarButtonStyle.glass -> Modifier.hlGlassEffect()

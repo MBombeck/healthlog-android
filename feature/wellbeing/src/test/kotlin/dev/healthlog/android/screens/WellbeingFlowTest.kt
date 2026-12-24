@@ -20,8 +20,10 @@ import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.lifecycle.Lifecycle
 import androidx.test.core.app.ApplicationProvider
 import dev.healthlog.android.designsystem.HLEnvironment
+import dev.healthlog.android.designsystem.HLLayout
 import dev.healthlog.android.designsystem.HLSheetBar
 import dev.healthlog.android.designsystem.Sheet
 import dev.healthlog.android.models.mentalhealth.MentalHealthInstrument
@@ -32,7 +34,9 @@ import dev.healthlog.android.screens.mood.MoodScreen
 import dev.healthlog.android.stores.MentalHealthStore
 import dev.healthlog.android.stores.WellbeingRoute
 import dev.healthlog.android.testing.capture.ScreenCapture
+import dev.healthlog.android.util.Task
 import dev.healthlog.android.util.localized
+import java.util.Locale
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -179,6 +183,84 @@ class WellbeingFlowTest : WellbeingTest() {
         assertEquals(MentalHealthStore.Phase.choose, quiet.container.mentalHealthStore.phase)
         assertTrue(quiet.asked.none { "wording" in it.path })
         quiet.close()
+    }
+
+    private fun leaveAndReturn() {
+        compose.activityRule.scenario.moveToState(Lifecycle.State.STARTED)
+        compose.activityRule.scenario.moveToState(Lifecycle.State.RESUMED)
+        compose.waitForIdle()
+    }
+
+    @Test
+    fun `back from the browser the server says what was filled in there`() {
+        val quiet = WellbeingWorld(handsOutQuestions = false)
+        fun asked() = quiet.asked.count { it.path.startsWith("/api/mental-health/assessments") }
+        show { WellbeingStack(quiet.container, WellbeingRoute.mentalWellbeing) }
+        compose.waitForTag("mentalHealth.history.phq9")
+        val before = asked()
+        // A look at another app is no check-in.
+        leaveAndReturn()
+        assertEquals(before, asked())
+        compose.tap("mentalHealth.choose.phq9")
+        leaveAndReturn()
+        compose.waitFor { asked() == before + 1 }
+        leaveAndReturn()
+        assertEquals(before + 1, asked())
+        quiet.close()
+    }
+
+    /** `VStack(spacing: 12)` with a header that takes 8 of the 16 back it knows of the page. */
+    @Test
+    fun `the first questionnaire stands right under its heading`() {
+        show { WellbeingStack(world.container, WellbeingRoute.mentalWellbeing) }
+        compose.waitForTag("mentalHealth.card.phq9")
+        val heading = compose.onNode(hasText(localized("mentalHealth.choosePrompt"))).fetchSemanticsNode().boundsInRoot.bottom
+        val name = compose.onNodeWithTag("mentalHealth.card.phq9").fetchSemanticsNode().boundsInRoot.top
+        with(compose.density) { assertEquals(4f, (name - heading).toDp().value - HLLayout.cardInset.value, 1f) }
+    }
+
+    @Test
+    fun `the English original fades in over the translation`() {
+        Locale.setDefault(Locale.GERMANY)
+        show { WellbeingStack(world.container, WellbeingRoute.mentalWellbeing) }
+        compose.answer(MentalHealthInstrument.sci, emptyList())
+        compose.waitForTag("mentalHealth.item.0.text")
+        compose.onNodeWithTag("mentalHealth.wording.toggle").performScrollTo()
+        compose.mainClock.autoAdvance = false
+        compose.onNodeWithTag("mentalHealth.wording.toggle").performClick()
+        compose.mainClock.advanceTimeBy(100)
+        assertEquals(2, compose.onAllNodesWithTag("mentalHealth.item.0.text").fetchSemanticsNodes().size)
+        compose.mainClock.autoAdvance = true
+        compose.waitForIdle()
+        assertEquals(1, compose.onAllNodesWithTag("mentalHealth.item.0.text").fetchSemanticsNodes().size)
+        assertTrue(world.container.mentalHealthStore.showsEnglishOriginal)
+    }
+
+    @Test
+    fun `a tag made on the page over the sheet can be chosen when that page is gone`() {
+        val management = world.container.moodTagManagementStore
+        with(world.container) { show { Sheet(true, onDismiss = {}) { MoodScreen(moodStore, moodTagCatalogStore, moodTagManagementStore) } } }
+        compose.waitForTag("mood.face.4")
+        compose.waitFor { !world.container.moodStore.isLoading }
+        compose.tap("mood.face.4")
+        compose.tap("mood.annotate.manageTags")
+        compose.waitFor { management.didLoad }
+        compose.runOnIdle { Task { management.createCustom(label = "Angeln", icon = "Tag", categoryKey = "custom") } }
+        compose.waitFor { management.customTags.any { it.localizedLabel == "Angeln" } }
+        compose.onNodeWithTag("BackButton").performClick()
+        val tile = hasContentDescription(localized("%@: %@", localized("mood.tagCategory.custom"), "Angeln"))
+        compose.waitFor { compose.onAllNodes(tile).fetchSemanticsNodes().isNotEmpty() }
+    }
+
+    @Test
+    fun `a mood page that could not load says so and tries again`() {
+        world.mode = WellbeingWorld.Mode.broken
+        show { WellbeingStack(world.container, WellbeingRoute.mood) }
+        compose.waitForTag("async.list.error.retry")
+        assertTrue(compose.onAllNodesWithTag("insights.mood.empty").fetchSemanticsNodes().isEmpty())
+        world.mode = WellbeingWorld.Mode.filled
+        compose.tap("async.list.error.retry")
+        compose.waitForTag("insights.mood.showAll")
     }
 
     @Test

@@ -2,6 +2,7 @@ package dev.healthlog.android.screens.mentalhealth
 
 import androidx.compose.ui.test.junit4.ComposeContentTestRule
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import dev.healthlog.android.models.mentalhealth.MentalHealthInstrument
 import dev.healthlog.android.screens.WellbeingCapture
@@ -10,8 +11,10 @@ import dev.healthlog.android.screens.WellbeingWorld
 import dev.healthlog.android.screens.tap
 import dev.healthlog.android.screens.waitFor
 import dev.healthlog.android.screens.waitForTag
+import dev.healthlog.android.screens.waitForText
 import dev.healthlog.android.stores.WellbeingRoute
 import dev.healthlog.android.testing.capture.CaptureVariant
+import dev.healthlog.android.util.localized
 import org.junit.Test
 
 /** Answers a check-in with [values], question by question, from the page before it. */
@@ -85,6 +88,15 @@ class MentalWellbeingCapture(variant: CaptureVariant) : WellbeingCapture(variant
     fun formFunctional() = page("16-mental-form-functional") {
         answer(phq9, List(9) { 1 })
         waitForTag("mentalHealth.submit")
+    }
+
+    /** The cross asks before answers are lost. */
+    @Test
+    fun abort() = page("16-mental-abort") {
+        answer(phq9, listOf(1, 2))
+        waitForTag("mentalHealth.item.2.text")
+        onNodeWithTag("mentalHealth.abort").performClick()
+        waitForText(localized("mentalHealth.abort.confirm.title"))
     }
 
     /** The ninth question was answered: where help is stands above everything. */

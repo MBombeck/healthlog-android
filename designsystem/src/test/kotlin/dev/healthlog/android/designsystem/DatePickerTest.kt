@@ -56,6 +56,24 @@ class DatePickerTest(private val variant: CaptureVariant) : ScreenCapture(varian
         assertEquals(MOMENT, chosen)
     }
 
+    /** `.datePickerStyle(.graphical)`: the days reach from one margin to the other, and the time has its word at the leading edge. */
+    @Test
+    fun `an open month takes the width of the page`() {
+        val screen = capture("harness-open-month") {
+            Box(Modifier.fillMaxSize().padding(horizontal = 16.dp, vertical = 80.dp)) { GraphicalDatePicker(chosen, { chosen = it }, latest = MOMENT, zone = ZONE) }
+        }
+        // The months beside it are laid out already, outside of the window.
+        val days = screen.texts.filter { it.text.toIntOrNull() in 1..30 && it.frame.x in 0.0..screen.width.toDouble() }
+        // Seven columns: the middle of the first and of the last is half a column from the margin.
+        val column = (screen.width - 32) / 7.0
+        assertEquals(16 + column / 2, days.minOf { it.frame.x + it.frame.width / 2 }, 2.0)
+        assertEquals(screen.width - 16 - column / 2, days.maxOf { it.frame.x + it.frame.width / 2 }, 2.0)
+        val time = screen.elements.single { it.label == "Uhrzeit" }.frame
+        assertEquals(screen.width - 16.0, time.x + time.width, 1.0)
+        val word = screen.texts.single { it.text == "Uhrzeit" }.frame
+        assertEquals(16.0, word.x, 1.0)
+    }
+
     @Test
     fun `the title leads to a month that is years away`() {
         picker("date-picker-month", DatePickerComponent.date) {

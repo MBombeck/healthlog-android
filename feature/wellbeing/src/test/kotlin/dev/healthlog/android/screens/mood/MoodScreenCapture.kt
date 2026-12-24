@@ -2,6 +2,7 @@ package dev.healthlog.android.screens.mood
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.ComposeContentTestRule
 import androidx.compose.ui.test.onFirst
@@ -85,8 +86,30 @@ class MoodScreenCapture(variant: CaptureVariant) : WellbeingCapture(variant) {
         waitForTag("mood.tags.edit.label.field")
     }
 
+    /** A mood of another day: the month stands open, two weeks of it can be chosen. */
+    @Test
+    fun backdate() = sheet("16-mood-backdate") {
+        onNode(hasContentDescription(localized("Pick date"))).performClick()
+        waitForText(localized("Backdate entry"))
+    }
+
+    @Test
+    fun newGroup() = sheet("16-mood-group-edit") { world ->
+        tap("mood.face.4")
+        tap("mood.annotate.manageTags")
+        waitFor { world.container.moodTagManagementStore.didLoad }
+        onAllNodes(hasText(localized("mood.tags.manage.group.add"))).onFirst().performScrollTo().performClick()
+        waitForText(localized("mood.tags.manage.group.create"))
+    }
+
     @Test
     fun page() = filledPage("16-mood-page")
+
+    @Test
+    fun pageLoading() = page("16-mood-page-loading", WellbeingWorld().apply { mode = WellbeingWorld.Mode.silent }) { waitForTag("insights.mood.loading") }
+
+    @Test
+    fun pageError() = page("16-mood-page-error", WellbeingWorld(WellbeingWorld.Mode.broken)) { waitForTag("async.list.error.retry") }
 
     @Test
     fun pagePatterns() = filledPage("16-mood-page-patterns") { onNodeWithTag("mood.patterns").performScrollTo() }

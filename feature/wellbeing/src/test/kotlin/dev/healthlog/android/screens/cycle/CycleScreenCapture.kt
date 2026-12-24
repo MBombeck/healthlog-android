@@ -9,11 +9,15 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import dev.healthlog.android.models.cycle.CycleCalendarWindow
+import dev.healthlog.android.models.cycle.CyclePeriodAction
+import dev.healthlog.android.models.cycle.CyclePeriodRequest
 import dev.healthlog.android.models.cycle.CyclePredictionProvenance
 import dev.healthlog.android.screens.WellbeingCapture
 import dev.healthlog.android.screens.WellbeingStack
 import dev.healthlog.android.screens.WellbeingWorld
 import dev.healthlog.android.screens.waitFor
+import dev.healthlog.android.screens.waitForTag
+import dev.healthlog.android.screens.waitForText
 import dev.healthlog.android.stores.WellbeingRoute
 import dev.healthlog.android.testing.capture.CaptureVariant
 import dev.healthlog.android.util.HLClock
@@ -99,6 +103,24 @@ class CycleScreenCapture(variant: CaptureVariant) : WellbeingCapture(variant) {
     fun dayOwnSymptoms() = page("16-cycle-capture-custom") {
         openDay(it)
         scrollTo("cycle.capture.fertility.header")
+    }
+
+    @Test
+    fun ownSymptom() = page("16-cycle-own-symptom") {
+        openDay(it)
+        scrollTo("cycle.custom.create.button")
+        onAllNodes(hasText(localized("cycle.custom.create.button"))).onFirst().performClick()
+        waitForText(localized("cycle.custom.create.title"))
+    }
+
+    /** Two starts close together became one; the line over the calendar says which. */
+    @Test
+    fun mergedStart() = page("16-cycle-merged", WellbeingWorld().apply { absorbedStart = "2026-11-19" }) { world ->
+        val store = world.container.cycleStore
+        val start = CyclePeriodRequest(CyclePeriodAction.start, date = "2026-11-30", loggedAt = "2026-11-30T08:41:00Z", externalId = "cycle-period:start:2026-11-30")
+        runOnIdle { Task { store.setPeriod(start) } }
+        waitForTag("cycle.startNotice")
+        onNodeWithTag("cycle.startNotice").performScrollTo()
     }
 
     @Test

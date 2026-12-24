@@ -3,6 +3,8 @@ import SwiftUI
 
 enum ModuleAccessState { case notGranted; var offReason: String { "" } }
 enum KnownServerVersion { static func isAtLeast(_: String, defaults _: UserDefaults) -> Bool { true } }
+enum HealthScoreBand { case green, yellow, red }
+enum HLError: Error { case server(Int, code: String?, message: String?), refusedWithReason(code: String, message: String?) }
 @MainActor @Observable final class AppRouter { var deepLinkArrivalCount = 0 }
 
 struct HLInfoContent {
@@ -31,3 +33,4 @@ extension EnvironmentValues {
 }
 
 extension View { func hlSheetStack() -> some View { self } }
+extension View { func matchedTileGeometry(id _: String, in _: Namespace.ID?) -> some View { self } }

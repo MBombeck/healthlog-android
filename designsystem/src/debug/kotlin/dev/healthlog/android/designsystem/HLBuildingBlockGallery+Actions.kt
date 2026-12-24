@@ -21,7 +21,8 @@ import dev.healthlog.android.util.RecentFailure
 import dev.healthlog.android.util.RecentFailureLog
 
 // Swift: HLActionBlockGallery, a page of its own. Here its sections are pages of HLBuildingBlockGallery.
-// omitted: launchArgument, HLActionBlockGallery, single, multiple, filterOn, sourceURL: the choices and the composer are not transferred yet
+// inlined: draft: readings, with the composer
+// omitted: launchArgument, HLActionBlockGallery, single, multiple, filterOn, sourceURL: the choices are not transferred yet
 
 @Composable
 internal fun actionBlocks() {
@@ -29,7 +30,7 @@ internal fun actionBlocks() {
     HLSectionHeader("Schnellaktionen einer Objektkarte")
     HLCard {
         Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(HLSpace.md)) {
-            Text("Lisinopril 5 mg", font = Font.hlHeadline, foregroundStyle = HLText.primary)
+            Text("Ramipril 5 mg", font = Font.hlHeadline, foregroundStyle = HLText.primary)
             HLTileActions(
                 listOf(
                     HLTileActionItem(localizedString("med.card.action.taken"), icon = "checkmark") {},
@@ -105,7 +106,7 @@ internal fun banners() {
     ErrorBanner(HLError.Server(500, code = null, message = ""), failureLog = failed, retry = {})
     ErrorBanner(HLError.Offline)
     HLSectionHeader("Laute Erinnerungen")
-    CriticalAlarmFailureBanner(listOf("Lisinopril", "Metformin")) {}
+    CriticalAlarmFailureBanner(listOf("Ramipril", "Metformin")) {}
     HLSectionHeader("Abgeschalteter Bereich")
     FeatureDisabledCard(reason = "Die KI-Auswertung ist auf diesem Server ausgeschaltet.")
     HLSectionHeader("Abgleich")

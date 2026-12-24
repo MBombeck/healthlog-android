@@ -64,9 +64,16 @@ object HLBuildingBlockGallery {
         failed("Fehler", { failed() }),
         header("Kopf und Statistik", { chartHeader() }),
         chart("Diagramm", { chartCard() }),
+        parts("Kleinteile", { parts() }),
+        accesses("Zugriffe", { accesses() }),
+        heatmaps("Kalender und Legenden", { heatmaps() }),
+        rings("Ringe", { rings() }),
+        tiles("Kacheln und Karten", { tileHeads() }),
+        readings("Werte und Texte", { readings() }),
     }
     // omitted: Specimen, plain, id, action: the two sheets are pages of HLSheetGallery
-    // omitted: identifiers, rings, tileHeads, tile, pairLayout: their blocks are not transferred yet
+    // omitted: identifiers: its block is not transferred yet
+    // omitted: pairLayout: HLAdaptiveGrid of the metric role
 }
 
 /** One page of the gallery in the frame of a pushed page. */

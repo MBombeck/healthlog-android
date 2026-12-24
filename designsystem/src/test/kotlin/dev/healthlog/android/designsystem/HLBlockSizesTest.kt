@@ -130,6 +130,63 @@ class HLBlockSizesTest(private val variant: CaptureVariant) : ScreenCapture(vari
         at(row, "cardLabel") { HLCardLabel("Verlauf") },
         at(null, "deleteIcon") { HLDeleteButton(HLDeleteButton.Form.icon, HLDeleteAction.undoable {}) },
         at(row, "deleteRow") { HLDeleteButton(HLDeleteButton.Form.row, HLDeleteAction.undoable {}) },
+        at(row, "statGrid.words") {
+            HLStatGrid(
+                listOf(
+                    HLStatCell("Zeit im Bett", "7 Std. 48 Min."), HLStatCell("Schlafenszeit", "23:12"),
+                    HLStatCell("Wach", "24 Min."), HLStatCell("Üblich", "4.200", "Schritte", "3.100 bis 5.200"),
+                ),
+                minimumCellWidth = HLLayout.statCellWideMinWidth,
+            )
+        },
+        at(row, "homeCard") { HLHomeCardStack("Heute zu tun") { HLHomeRowLabels("Ramipril 5 mg", "Fällig seit 08:00") } },
+        at(null, "compactPair") { HLCompactActionPair("Nehmen", "Später", {}, {}) },
+        at(row, "compactPair.shared") { HLCompactActionPair("Nehmen", null, {}, {}, sharesWidth = true) },
+        at(row, "buttonRow.small") {
+            HLButtonRow(size = HLButtonRowSize.small) { for (amount in listOf(250, 500, 750)) HLButton("+$amount ml", variant = HLButton.Variant.secondary) {} }
+        },
+        at(null, "scoreRing") { HLScoreRingLockup(0.84, "84", HLScoreRingTone.Band(HLScoreBand.good), "84") },
+        at(page, "readingHero") {
+            HLReadingHero("128/82", unit = "mmHg", date = "Montag, 30. Nov., 10:41", status = { HLBadge("Im Bereich", tone = HLBadge.Tone.success) })
+        },
+        at(page, "readingHero.empty") { HLReadingHero(null, unit = "mmHg", date = "Noch kein Wert") },
+        at(null, "menuLabel") { HLMenuLabel("Weihnachten") },
+        at(165.dp, "menuLabel.wraps") { HLMenuLabel("Wirkung: Anfall abgeschwächt") },
+        at(row, "legend") {
+            HLChartLegend(
+                listOf(
+                    HLChartLegend.Item(HLChartLegend.Mark.Line(HLChartTints.series), "Verlauf"),
+                    HLChartLegend.Item(HLChartLegend.Mark.Dashed(HLChartTints.seriesMid), "Dosis geändert"),
+                    HLChartLegend.Item(HLChartLegend.Mark.Area(HLChartTints.seriesLow), "Tiefschlaf"),
+                    HLChartLegend.Item(HLChartLegend.Mark.Point(HLColor.statusWarn), "Neuester Wert"),
+                ),
+            )
+        },
+        at(row, "legend.columns") {
+            HLChartLegend(
+                listOf("Periode", "Fruchtbar", "Eisprung").map { HLChartLegend.Item(HLChartLegend.Mark.Area(HLChartTints.series), it) },
+                arrangement = HLChartLegend.Arrangement.Columns(2),
+            )
+        },
+        at(row, "legend.rows") {
+            HLChartLegend(
+                listOf("Tief" to "1 Std. 12 Min.", "Kern" to "4 Std. 3 Min.").map { (label, value) -> HLChartLegend.Item(HLChartLegend.Mark.Area(HLChartTints.series), label, value) },
+                arrangement = HLChartLegend.Arrangement.Rows,
+            )
+        },
+        at(null, "legend.scale") { HLChartScaleLegend("Schlecht", "Sehr gut", listOf(HLChartTints.seriesLow, HLChartTints.seriesMid, HLChartTints.series)) },
+        at(row, "heatmap.quarter") { HLHeatmapGrid(12, firstWeekday = 2) { _, _ -> HLHeatmapEmptyMark() } },
+        at(row, "heatmap.year") { HLHeatmapGrid(53, firstWeekday = 2) { _, _ -> HLHeatmapEmptyMark() } },
+        at(row, "accessRow") {
+            HLAccessRow(
+                "Claude", "x", HLDeleteAction.undoable {}, detail = "health:read, erstellt 12.11.2026, zuletzt benutzt 20.12.2026",
+                status = HLRowStatus("Darf auch schreiben", "square.and.pencil", HLBadge.Tone.warning),
+            )
+        },
+        at(row, "accessRow.ended") { HLAccessRow("Alter Schlüssel", "x", revoke = null, detail = "erstellt 03.02.2026") },
+        at(row, "blockLoading.rows") { HLBlockLoading(rows = 2) },
+        at(row, "blockFailure") { HLBlockFailure {} },
+        at(row, "sleepFaces") { HLSleepRatingFaces(null) {} },
     )
 
     @Test

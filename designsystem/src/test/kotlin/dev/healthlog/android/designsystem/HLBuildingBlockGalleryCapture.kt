@@ -87,6 +87,30 @@ class HLBuildingBlockGalleryCapture(variant: CaptureVariant) : ScreenCapture(var
 
     @Test fun chartEnd() = end(HLBuildingBlockGallery.Page.chart)
 
+    @Test fun parts() = page(HLBuildingBlockGallery.Page.parts)
+
+    @Test fun partsEnd() = end(HLBuildingBlockGallery.Page.parts)
+
+    @Test fun accesses() = page(HLBuildingBlockGallery.Page.accesses)
+
+    @Test fun accessesEnd() = end(HLBuildingBlockGallery.Page.accesses)
+
+    @Test fun heatmaps() = page(HLBuildingBlockGallery.Page.heatmaps)
+
+    @Test fun heatmapsEnd() = end(HLBuildingBlockGallery.Page.heatmaps)
+
+    @Test fun rings() = page(HLBuildingBlockGallery.Page.rings)
+
+    @Test fun ringsEnd() = end(HLBuildingBlockGallery.Page.rings)
+
+    @Test fun tiles() = page(HLBuildingBlockGallery.Page.tiles)
+
+    @Test fun tilesEnd() = end(HLBuildingBlockGallery.Page.tiles)
+
+    @Test fun readings() = page(HLBuildingBlockGallery.Page.readings)
+
+    @Test fun readingsEnd() = end(HLBuildingBlockGallery.Page.readings)
+
     @Test fun plainSheet() = sheet(HLSheetGallery.Page.plain)
 
     @Test fun actionSheet() = sheet(HLSheetGallery.Page.action)

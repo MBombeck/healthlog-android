@@ -1643,6 +1643,8 @@
     <string name="t_what_you_write_here_is_sent_to_your_heal_8116">Lo que escribas aquí se envía a tu servidor de HealthLog, se guarda cifrado y se comparte con el asistente Coach.</string>
     <string name="t_what_your_blood_pressure_pattern_suggest_689b">Qué edad sugiere tu patrón de presión arterial para tus arterias, en comparación con tu edad real.</string>
     <string name="t_what_your_cardio_fitness_vo_max_suggests_45eb">Qué edad sugiere tu forma cardiovascular (VO₂ máx) para tu cuerpo, en comparación con tu edad real.</string>
+    <string name="t_wheelchair_distance_7e12">Distancia en silla de ruedas</string>
+    <string name="t_wheelchair_pushes_ad18">Impulsos en silla de ruedas</string>
     <string name="t_when_cf9c">Cuándo</string>
     <string name="t_when_the_reading_was_taken_6d4d">Cuándo se tomó la medición.</string>
     <string name="t_when_the_value_was_measured_leave_empty_8a44">Cuándo se midió el valor. Déjalo vacío para ahora.</string>
@@ -1715,6 +1717,7 @@
     <string name="t_your_provider_is_temporarily_unavailable_80ae">Tu proveedor no está disponible temporalmente. Inténtalo más tarde.</string>
     <string name="t_your_provider_quota_is_used_up_check_you_5b92">La cuota de tu proveedor se ha agotado. Revisa tu cuenta.</string>
     <string name="t_your_provider_receives_this_data_and_han_1fb9">Tu proveedor recibe estos datos y los trata según su propia política de privacidad.</string>
+    <string name="t_your_pulse_in_beats_per_minute_if_your_m_8b62">Tu pulso en latidos por minuto, si tu tensiómetro lo muestra.</string>
     <string name="t_your_saved_report_selection_returned_no_7140">La selección de informe que guardaste no devolvió datos, así que el paquete del servidor está vacío.</string>
     <string name="t_your_server_doesn_t_have_an_assistant_pr_1f10">Tu servidor todavía no tiene configurado ningún proveedor de asistente. Configura uno abajo o pide al administrador de tu servidor que añada uno.</string>
     <string name="t_your_server_forwards_them_to_its_configu_e6da">Tu servidor los envía al proveedor de IA que tiene configurado para generar información personal.</string>
@@ -2555,8 +2558,17 @@
     <string name="demo_unavailable_message">Conecta tu propio servidor para usar esto.</string>
     <string name="demo_unavailable_title">No disponible en la demo</string>
     <string name="devices_add_supported_title">Compatible con:</string>
-    <string name="devices_dualwrite_footnote">Las mediciones de los dispositivos vinculados llegan automáticamente a tu cuenta y a Apple Health.</string>
+    <string name="devices_dualwrite_footnote">Las mediciones de los dispositivos vinculados llegan automáticamente a tu cuenta y a Apple Health. Cualquier otro tensiómetro llega a HealthLog a través de su propia app y Apple Health.</string>
     <string name="devices_supported_omron">Tensiómetros Omron</string>
+    <string name="devices_vendorapp_brands">Por ejemplo OMRON connect, Withings o Beurer HealthManager Pro. Funciona cualquier app que escriba la presión arterial en Apple Health.</string>
+    <string name="devices_vendorapp_healthlink">Acceso a Apple Health</string>
+    <string name="devices_vendorapp_row_subtitle">Omron, Withings, Beurer y otros, a través de Apple Health</string>
+    <string name="devices_vendorapp_row_title">Cualquier tensiómetro con app del fabricante</string>
+    <string name="devices_vendorapp_step_measure">Mide con tu tensiómetro y su propia app.</string>
+    <string name="devices_vendorapp_step_pickup">HealthLog recoge las mediciones de Apple Health.</string>
+    <string name="devices_vendorapp_step_write">En esa app, permite escribir la presión arterial en Apple Health.</string>
+    <string name="devices_vendorapp_steps_title">Así llegan tus mediciones</string>
+    <string name="devices_vendorapp_title">App del fabricante</string>
     <string name="disclaimer_ack_consult_title">Ante la duda, consulta a un médico</string>
     <string name="disclaimer_ack_cta">Entendido</string>
     <string name="disclaimer_ack_intro_body">HealthLog es una herramienta privada de seguimiento, no una evaluación clínica ni un diagnóstico. Si algo te preocupa, habla con tu médico, no con esta app. Léelo una vez; siempre puedes volver a encontrarlo en Ajustes &gt; Acerca de.</string>
@@ -2617,6 +2629,7 @@
     <string name="documents_detail_download">Descargar</string>
     <string name="documents_detail_downloaderror">No se pudo descargar el documento.</string>
     <string name="documents_detail_extractincomplete">Una parte del documento no se leyó por completo, así que pueden faltar valores. Compruébalos con el documento.</string>
+    <string name="documents_detail_imagingexams">Estudios de imagen</string>
     <string name="documents_detail_kindlabel">Tipo</string>
     <plurals name="documents_detail_labvalueslink"><item quantity="many">Ver %1$s resultados de laboratorio</item><item quantity="one">Ver %1$s resultado de laboratorio</item><item quantity="other">Ver %1$s resultados de laboratorio</item></plurals>
     <string name="documents_detail_linkcondition">Vincular</string>
@@ -2788,6 +2801,20 @@
     <string name="environment_movement_travelday">Día de viaje</string>
     <string name="environment_movement_travelday_yes">Sí</string>
     <string name="environment_travel_section">Viajes</string>
+    <string name="t_environment_weather_flag_highpollen_a30d">Mucho polen: %1$s</string>
+    <string name="environment_weather_flag_hotnight">Noche cálida</string>
+    <string name="environment_weather_flag_verypoorair">Aire muy malo</string>
+    <string name="environment_weather_high">Máxima diurna</string>
+    <string name="environment_weather_low">Mínima nocturna</string>
+    <string name="environment_weather_pollen_alder">aliso</string>
+    <string name="environment_weather_pollen_birch">abedul</string>
+    <string name="environment_weather_pollen_grass">gramíneas</string>
+    <string name="environment_weather_pollen_mugwort">artemisa</string>
+    <string name="environment_weather_pollen_olive">olivo</string>
+    <string name="environment_weather_pollen_ragweed">ambrosía</string>
+    <string name="environment_weather_precipitation">Precipitación</string>
+    <string name="environment_weather_pressureswing">Variación de presión</string>
+    <string name="environment_weather_section">Tiempo</string>
     <string name="error_banner_decoding">No se pudieron leer los datos.</string>
     <string name="error_banner_timeout">La conexión tardó demasiado.</string>
     <string name="error_banner_unknown">Algo ha salido mal.</string>
@@ -2972,6 +2999,7 @@
     <string name="health_permissions_type_distancecycling">Distancia en bici</string>
     <string name="health_permissions_type_distancerowing">Distancia remando</string>
     <string name="health_permissions_type_distancewalkingrunning">Distancia a pie + corriendo</string>
+    <string name="health_permissions_type_distancewheelchair">Distancia en silla de ruedas</string>
     <string name="health_permissions_type_doublesupport">Tiempo de doble apoyo</string>
     <string name="health_permissions_type_electrocardiogram">ECG</string>
     <string name="health_permissions_type_environmentalaudio">Niveles de sonido ambiental</string>
@@ -3007,6 +3035,7 @@
     <string name="health_permissions_type_physicaleffort">Esfuerzo físico</string>
     <string name="health_permissions_type_pregnancytest">Resultado de prueba de embarazo</string>
     <string name="health_permissions_type_progesteronetest">Resultado de prueba de progesterona</string>
+    <string name="health_permissions_type_pushcount">Impulsos en silla de ruedas</string>
     <string name="health_permissions_type_respiratoryrate">Frecuencia respiratoria</string>
     <string name="health_permissions_type_restingheartrate">Frecuencia cardiaca en reposo</string>
     <string name="health_permissions_type_rowingspeed">Velocidad remando</string>
@@ -3504,12 +3533,16 @@
     <string name="insights_intraday_loadfailed">No se pudo cargar. Toca para reintentar.</string>
     <string name="insights_intraday_nextday">Día siguiente</string>
     <string name="insights_intraday_previousday">Día anterior</string>
+    <string name="insights_intraday_series_hrvrmssd">VFC (RMSSD)</string>
+    <string name="insights_intraday_series_hrvsdnn">VFC (SDNN)</string>
     <string name="insights_intraday_tension_afternoon">Un tramo elevado en reposo esta tarde; posiblemente algo de tensión.</string>
     <string name="insights_intraday_tension_evening">Un tramo elevado en reposo al anochecer; posiblemente algo de tensión.</string>
     <string name="insights_intraday_tension_morning">Un tramo elevado en reposo esta mañana; posiblemente algo de tensión.</string>
     <string name="insights_intraday_tension_night">Un tramo elevado en reposo por la noche; posiblemente algo de tensión.</string>
     <string name="insights_intraday_title">La forma de tu día</string>
     <string name="insights_intraday_today">Hoy</string>
+    <string name="insights_intraday_vital_empty_hrv">Aún no hay suficientes lecturas de VFC para este día para mostrar su forma.</string>
+    <string name="insights_intraday_vital_empty_spo2">Aún no hay suficientes lecturas de oxígeno en sangre para este día para mostrar su forma.</string>
     <string name="insights_laboverlay_choose">Mostrar resultado de laboratorio</string>
     <string name="t_insights_laboverlay_empty_876a">No hay ninguna medición de %1$s en este periodo.</string>
     <string name="insights_laboverlay_error">No se pudo cargar el resultado de laboratorio.</string>
@@ -3629,6 +3662,7 @@
     <string name="t_insights_scoredetail_method_range_728c">%1$s a %2$s</string>
     <string name="insights_scoredetail_nofactors">No hay valores parciales para este día.</string>
     <string name="t_insights_scoredetail_pernight_c62f">%1$s por noche</string>
+    <string name="t_insights_scoredetail_perweek_425a">%1$s/semana</string>
     <string name="insights_scoredetail_rangeall">Todo</string>
     <string name="t_insights_scoredetail_reading_6a13">%1$s, habitual %2$s</string>
     <string name="t_insights_scoredetail_sleepscorevalue_c596">Puntuación de sueño %1$s</string>
@@ -3809,6 +3843,7 @@
     <string name="integration_overview_brings_email">Recordatorios por correo</string>
     <string name="integration_overview_brings_garmin">Sueño, VFC, estrés, actividad</string>
     <string name="t_integration_overview_brings_google_healt_e9d3">Fitbit y Pixel Watch</string>
+    <string name="t_integration_overview_brings_health_conne_b3de">Health Connect, con la app de Android</string>
     <string name="t_integration_overview_brings_health_conne_cc59">Exportación de Health Connect desde WebDAV o Nextcloud</string>
     <string name="integration_overview_brings_nightscout">Glucosa continua</string>
     <string name="integration_overview_brings_ntfy">Un tema de ntfy</string>
@@ -3866,6 +3901,8 @@
     <string name="integration_test_failed">Prueba fallida</string>
     <string name="integration_test_ok">Conexión correcta</string>
     <string name="integration_test_ok_latency">Conectado (%1$s ms)</string>
+    <string name="intents_bp_loggedwithpulse">Presión arterial de %1$s/%2$s mmHg y pulso de %3$s bpm registrados a las %4$s.</string>
+    <string name="intents_bp_pulsenotsaved">Presión arterial de %1$s/%2$s mmHg registrada. No se pudo guardar el pulso, añádelo en la app.</string>
     <string name="intents_diditake_nonescheduled">%1$s no está programado para hoy.</string>
     <string name="intents_diditake_notyet">No, todavía no has tomado %1$s hoy.</string>
     <string name="intents_diditake_taken">Sí, ya has tomado %1$s hoy.</string>
@@ -4118,6 +4155,7 @@
     <string name="labs_scan_library">Elegir de la fototeca</string>
     <string name="labs_scan_processing">Leyendo el informe de laboratorio…</string>
     <string name="labs_scan_retake">Hacer una foto nueva</string>
+    <string name="t_labs_scan_review_addunit_b116">Añadir %1$s a %2$s</string>
     <string name="labs_scan_review_analyte">Nombre del resultado de laboratorio</string>
     <string name="labs_scan_review_batchdate">Fecha del informe</string>
     <string name="labs_scan_review_footer">Revisa cada valor antes de guardar, ya que el reconocimiento de texto puede leer mal los valores. Desactiva las filas que no quieras guardar.</string>
@@ -4125,6 +4163,7 @@
     <string name="labs_scan_review_include">Guardar este valor</string>
     <string name="labs_scan_review_qualitative">Resultado cualitativo</string>
     <string name="t_labs_scan_review_selected_34dc">%1$s de %2$s valores seleccionados</string>
+    <string name="t_labs_scan_review_storedas_3682">Se guarda como %1$s</string>
     <string name="labs_scan_reviewtitle">Revisar valores</string>
     <string name="labs_scan_save">Guardar</string>
     <plurals name="t_labs_scan_saved_613a"><item quantity="many">%1$s valores guardados</item><item quantity="one">%1$s valor guardado</item><item quantity="other">%1$s valores guardados</item></plurals>
@@ -4141,6 +4180,20 @@
     <string name="labs_unit_none">Sin unidad</string>
     <string name="labs_unit_nonehint">Para un cociente o un índice como el INR o colesterol/HDL.</string>
     <string name="labs_unit_placeholder">p. ej. mg/L</string>
+    <string name="labs_units_add">Añadir unidad</string>
+    <string name="t_labs_units_duplicate_6e34">%1$s ya está en la lista.</string>
+    <string name="labs_units_duplicate_unnamed">Una unidad aparece dos veces en la lista.</string>
+    <string name="labs_units_edit">Editar unidades</string>
+    <string name="labs_units_factorlabel">Factor de conversión</string>
+    <string name="t_labs_units_factorline_1ecb">1 %1$s = %2$s %3$s</string>
+    <string name="t_labs_units_header_db2f">Los valores en una de estas unidades se guardan convertidos a %1$s.</string>
+    <string name="labs_units_markerunitunset">Primero indica la unidad de este marcador. Los factores se refieren a ella.</string>
+    <string name="t_labs_units_sameasmarker_80a3">%1$s ya es la unidad de este marcador.</string>
+    <string name="labs_units_sameasmarker_unnamed">Una de estas unidades ya es la unidad de este marcador.</string>
+    <string name="labs_units_saveerror">No se pudieron guardar las unidades. Inténtalo de nuevo.</string>
+    <string name="labs_units_title">Otras unidades</string>
+    <string name="labs_units_unitlabel">Unidad</string>
+    <string name="labs_units_unitplaceholder">p. ej. mil/mm3</string>
     <string name="t_last_7_days_2163">últimos 7 días</string>
     <string name="t_learn_guide_beyond_the_scale_1489">Más allá de la báscula: peso, IMC y composición corporal</string>
     <string name="t_learn_guide_blood_oxygen_spo2_11bd">Lo que te dice el oxígeno en sangre (y lo que no)</string>
@@ -4352,6 +4405,7 @@
     <string name="measurement_source_unknown">Fuente desconocida</string>
     <plurals name="t_measurements_bucket_a11y_a95b"><item quantity="many">%1$s, media %2$s %3$s, %4$s registros, mín. %5$s, máx. %6$s</item><item quantity="one">%1$s, media %2$s %3$s, %4$s registro, mín. %5$s, máx. %6$s</item><item quantity="other">%1$s, media %2$s %3$s, %4$s registros, mín. %5$s, máx. %6$s</item></plurals>
     <string name="measurements_bulkdelete_confirm_message">Los registros seleccionados se eliminarán de tu historial.</string>
+    <string name="measurements_empty_bp_vendorhint">También aparece aquí cualquier tensiómetro cuya app escriba en Apple Health.</string>
     <string name="measurements_list_daterange_clear">Borrar rango de fechas</string>
     <string name="measurements_list_daterange_clearbound">Borrar esta fecha</string>
     <string name="measurements_list_daterange_from">Desde</string>
@@ -4527,6 +4581,8 @@
     <string name="t_med_form_time_label_2304">Hora %1$s</string>
     <string name="med_form_unitsperdose_label">Unidades por dosis</string>
     <string name="t_med_heatmap_a11y_cell_98c6">%1$s: %2$s por ciento, %3$s</string>
+    <string name="med_heatmap_legend_partial">En parte</string>
+    <string name="med_heatmap_legend_taken">Tomada</string>
     <string name="med_heatmap_status_missed">perdida</string>
     <string name="med_heatmap_status_none">sin dosis</string>
     <string name="med_heatmap_status_partial">tomada en parte</string>
@@ -6661,6 +6717,12 @@
     <string name="settings_support_pending_empty">iOS no tiene ahora ninguna notificación local programada.</string>
     <string name="settings_support_pending_title">ID de notificaciones programadas</string>
     <string name="settings_support_title">Detalles de soporte</string>
+    <string name="settings_timezone_follow_accept">Cambiar</string>
+    <string name="settings_timezone_follow_decline">Mantener</string>
+    <string name="t_settings_timezone_follow_prompt_95e8">Tu dispositivo está en la zona horaria de %1$s. ¿Quieres que tu cuenta la siga para que los recordatorios lleguen a la hora local?</string>
+    <string name="settings_timezone_footer">Los recordatorios, el cambio de día y los informes siguen esta zona horaria.</string>
+    <string name="settings_timezone_search">Buscar lugar</string>
+    <string name="settings_timezone_title">Zona horaria</string>
     <string name="settings_time_format_auto">Automático</string>
     <string name="settings_time_format_h12">12 horas</string>
     <string name="settings_time_format_h24">24 horas</string>
@@ -6668,6 +6730,11 @@
     <string name="settings_unitsystem_imperial">Imperial</string>
     <string name="settings_unitsystem_metric">Métrico</string>
     <string name="settings_unitsystem_title">Sistema de unidades</string>
+    <string name="settings_week_start_auto">Automático</string>
+    <string name="settings_week_start_monday">Lunes</string>
+    <string name="settings_week_start_saturday">Sábado</string>
+    <string name="settings_week_start_sunday">Domingo</string>
+    <string name="settings_week_start_title">Primer día de la semana</string>
     <string name="setup_areas_activity">Actividad y entrenamientos</string>
     <string name="setup_areas_bloodpressure">Presión arterial</string>
     <string name="setup_areas_body">Elige tantas como quieras; deciden qué módulos están activados.</string>
@@ -7471,6 +7538,10 @@
     <string name="workout_stat_maxheartrate">FC máxima</string>
     <string name="t_workouts_count_partial_6dca">%1$s de %2$s entrenamientos</string>
     <string name="t_workouts_count_partial_a11y_9716">%1$s de %2$s entrenamientos cargados</string>
+    <string name="workouts_delete_message">Este entrenamiento se eliminará de forma definitiva y una sincronización posterior no lo traerá de vuelta.</string>
+    <string name="workouts_delete_message_applehealth">Este entrenamiento se eliminará de forma definitiva y una sincronización posterior no lo traerá de vuelta. Se queda en Apple Health.</string>
+    <string name="workouts_delete_title">¿Eliminar este entrenamiento?</string>
+    <string name="workouts_delete_unsupported">Este servidor todavía no puede eliminar entrenamientos sincronizados.</string>
     <string name="t_workouts_detail_route_a11y_85ce">Mapa de la ruta, %1$s puntos GPS.</string>
     <string name="workouts_detail_source_title">Fuente</string>
     <string name="workouts_filter_all">Todos los deportes</string>

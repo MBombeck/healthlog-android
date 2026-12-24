@@ -19,14 +19,14 @@
     <string name="t_vs_last_month_92f2">%1$s 对比上个月</string>
     <string name="t_51e9">%1$s，%2$sx</string>
     <string name="t_29b7">%1$s，%2$s</string>
-    <plurals name="t_entries_eb60"><item quantity="other">%1$s, %2$s entries</item></plurals>
+    <plurals name="t_entries_eb60"><item quantity="other">%1$s，%2$s 条记录</item></plurals>
     <string name="t_based_on_days_confidence_f146">%1$s，基于 %2$s 天。%3$s 置信度。</string>
     <string name="t_5fa0">%1$s。</string>
     <string name="t_e7cf">%1$s。%2$s</string>
     <string name="t_b030">%1$s/%2$s</string>
     <string name="t_201b">%1$s：%2$s</string>
     <string name="t_reached_on_de12">%1$s：%2$s，达成于 %3$s。%4$s</string>
-    <plurals name="t_last_measurement_days_ago_a06b"><item quantity="other">%1$s: Last measurement %2$s days ago</item></plurals>
+    <plurals name="t_last_measurement_days_ago_a06b"><item quantity="other">%1$s：最近一次测量在 %2$s 天前</item></plurals>
     <string name="t_no_data_yet_186c">%1$s：暂无数据</string>
     <string name="t_no_entry_f200">%1$s：无记录</string>
     <plurals name="t_pens_b19b"><item quantity="other">%1$s 支</item></plurals>
@@ -1643,6 +1643,8 @@
     <string name="t_what_you_write_here_is_sent_to_your_heal_8116">你在此写的内容会发送到你的 HealthLog 服务器，加密存储，并与教练助手共享。</string>
     <string name="t_what_your_blood_pressure_pattern_suggest_689b">你的血压规律提示你的动脉年龄，与你实际年龄相比。</string>
     <string name="t_what_your_cardio_fitness_vo_max_suggests_45eb">你的心肺体能（VO₂max）提示你身体的年龄，与你实际年龄相比。</string>
+    <string name="t_wheelchair_distance_7e12">Wheelchair distance</string>
+    <string name="t_wheelchair_pushes_ad18">Wheelchair pushes</string>
     <string name="t_when_cf9c">时间</string>
     <string name="t_when_the_reading_was_taken_6d4d">读数的采集时间。</string>
     <string name="t_when_the_value_was_measured_leave_empty_8a44">数值的测量时间。可暂时留空。</string>
@@ -1715,6 +1717,7 @@
     <string name="t_your_provider_is_temporarily_unavailable_80ae">你的提供方暂时不可用，请稍后再试。</string>
     <string name="t_your_provider_quota_is_used_up_check_you_5b92">你的提供方额度已用完，请检查账户。</string>
     <string name="t_your_provider_receives_this_data_and_han_1fb9">你的提供方接收这些数据，并按其自身的隐私政策处理。</string>
+    <string name="t_your_pulse_in_beats_per_minute_if_your_m_8b62">如果你的血压计显示脉搏，请填写每分钟心跳次数。</string>
     <string name="t_your_saved_report_selection_returned_no_7140">你保存的报告选择没有返回数据，因此服务器端档案为空。</string>
     <string name="t_your_server_doesn_t_have_an_assistant_pr_1f10">你的服务器尚未配置助手提供方。请在下方配置，或请服务器运营方添加。</string>
     <string name="t_your_server_forwards_them_to_its_configu_e6da">你的服务器会把它们转发给已配置的 AI 提供方以生成个人洞察。</string>
@@ -2134,7 +2137,7 @@
     <string name="control_save">保存</string>
     <string name="correlations_bpmedication_loweronintakedays">在你记录了服药的日子里，血压读数略低。这是把你自己的不同日子作比较，无法说明是否由药物造成。</string>
     <string name="correlations_bpmedication_nodifference">你在服药日与其他日子的读数看起来差不多。这是你自己日子的比较，并非关于药物的结论。</string>
-    <plurals name="t_correlations_chip_8155"><item quantity="other">%1$s, %2$s days</item></plurals>
+    <plurals name="t_correlations_chip_8155"><item quantity="other">%1$s，%2$s 天</item></plurals>
     <string name="correlations_disclaimer">是关联，不是因果。</string>
     <string name="correlations_strength_none">无</string>
     <string name="custommetric_action_add">新建指标</string>
@@ -2555,8 +2558,17 @@
     <string name="demo_unavailable_message">连接你自己的服务器即可使用。</string>
     <string name="demo_unavailable_title">演示中不可用</string>
     <string name="devices_add_supported_title">支持：</string>
-    <string name="devices_dualwrite_footnote">已配对设备的读数会自动进入你的账户和 Apple Health。</string>
+    <string name="devices_dualwrite_footnote">已配对设备的读数会自动进入你的账户和 Apple Health。其他血压计可通过其自带 App 和 Apple Health 进入 HealthLog。</string>
     <string name="devices_supported_omron">Omron 血压计</string>
+    <string name="devices_vendorapp_brands">例如 OMRON connect、Withings 或 Beurer HealthManager Pro。任何会把血压写入 Apple Health 的 App 都可以。</string>
+    <string name="devices_vendorapp_healthlink">Apple Health 访问权限</string>
+    <string name="devices_vendorapp_row_subtitle">Omron、Withings、Beurer 等，通过 Apple Health</string>
+    <string name="devices_vendorapp_row_title">任何带厂商 App 的血压计</string>
+    <string name="devices_vendorapp_step_measure">用你的血压计及其自带的 App 测量。</string>
+    <string name="devices_vendorapp_step_pickup">HealthLog 会从 Apple Health 读取这些读数。</string>
+    <string name="devices_vendorapp_step_write">在该 App 中允许将血压写入 Apple Health。</string>
+    <string name="devices_vendorapp_steps_title">读数如何来到这里</string>
+    <string name="devices_vendorapp_title">厂商 App</string>
     <string name="disclaimer_ack_consult_title">有疑问时，请问医生</string>
     <string name="disclaimer_ack_cta">我了解</string>
     <string name="disclaimer_ack_intro_body">HealthLog 是私人的记录工具，不是临床评估或诊断。如果你感到担忧，请与医生沟通，而不是依赖本应用。请阅读一次；之后可在“设置 &gt; 关于”中再次查看。</string>
@@ -2617,6 +2629,7 @@
     <string name="documents_detail_download">下载</string>
     <string name="documents_detail_downloaderror">无法下载该文档。</string>
     <string name="documents_detail_extractincomplete">文档的一部分未被完整读取，某些数值可能缺失。请对照文档核对。</string>
+    <string name="documents_detail_imagingexams">Imaging exams</string>
     <string name="documents_detail_kindlabel">类型</string>
     <plurals name="documents_detail_labvalueslink"><item quantity="other">查看 %1$s 个化验结果</item></plurals>
     <string name="documents_detail_linkcondition">链接</string>
@@ -2788,6 +2801,20 @@
     <string name="environment_movement_travelday">出行日</string>
     <string name="environment_movement_travelday_yes">是</string>
     <string name="environment_travel_section">出行</string>
+    <string name="t_environment_weather_flag_highpollen_a30d">High pollen: %1$s</string>
+    <string name="environment_weather_flag_hotnight">Warm night</string>
+    <string name="environment_weather_flag_verypoorair">Very poor air</string>
+    <string name="environment_weather_high">Daytime high</string>
+    <string name="environment_weather_low">Overnight low</string>
+    <string name="environment_weather_pollen_alder">alder</string>
+    <string name="environment_weather_pollen_birch">birch</string>
+    <string name="environment_weather_pollen_grass">grass</string>
+    <string name="environment_weather_pollen_mugwort">mugwort</string>
+    <string name="environment_weather_pollen_olive">olive</string>
+    <string name="environment_weather_pollen_ragweed">ragweed</string>
+    <string name="environment_weather_precipitation">Precipitation</string>
+    <string name="environment_weather_pressureswing">Pressure swing</string>
+    <string name="environment_weather_section">Weather</string>
     <string name="error_banner_decoding">无法读取数据。</string>
     <string name="error_banner_timeout">连接超时。</string>
     <string name="error_banner_unknown">出了问题</string>
@@ -2972,6 +2999,7 @@
     <string name="health_permissions_type_distancecycling">骑行距离</string>
     <string name="health_permissions_type_distancerowing">划船距离</string>
     <string name="health_permissions_type_distancewalkingrunning">步行与跑步距离</string>
+    <string name="health_permissions_type_distancewheelchair">Wheelchair Distance</string>
     <string name="health_permissions_type_doublesupport">双支撑时间</string>
     <string name="health_permissions_type_electrocardiogram">心电图</string>
     <string name="health_permissions_type_environmentalaudio">环境声级</string>
@@ -3007,6 +3035,7 @@
     <string name="health_permissions_type_physicaleffort">体力负荷</string>
     <string name="health_permissions_type_pregnancytest">妊娠检测结果</string>
     <string name="health_permissions_type_progesteronetest">孕酮检测结果</string>
+    <string name="health_permissions_type_pushcount">Wheelchair Pushes</string>
     <string name="health_permissions_type_respiratoryrate">呼吸频率</string>
     <string name="health_permissions_type_restingheartrate">静息心率</string>
     <string name="health_permissions_type_rowingspeed">划船速度</string>
@@ -3504,12 +3533,16 @@
     <string name="insights_intraday_loadfailed">无法加载，点击重试。</string>
     <string name="insights_intraday_nextday">后一天</string>
     <string name="insights_intraday_previousday">前一天</string>
+    <string name="insights_intraday_series_hrvrmssd">HRV (RMSSD)</string>
+    <string name="insights_intraday_series_hrvsdnn">HRV (SDNN)</string>
     <string name="insights_intraday_tension_afternoon">今天下午有一段持续的静息偏高，可能有些紧张。</string>
     <string name="insights_intraday_tension_evening">今天傍晚有一段持续的静息偏高，可能有些紧张。</string>
     <string name="insights_intraday_tension_morning">今天上午有一段持续的静息偏高，可能有些紧张。</string>
     <string name="insights_intraday_tension_night">夜间有一段持续的静息偏高，可能有些紧张。</string>
     <string name="insights_intraday_title">你一天的曲线</string>
     <string name="insights_intraday_today">今天</string>
+    <string name="insights_intraday_vital_empty_hrv">Not enough HRV readings for this day to show its shape yet.</string>
+    <string name="insights_intraday_vital_empty_spo2">Not enough blood oxygen readings for this day to show its shape yet.</string>
     <string name="insights_laboverlay_choose">显示化验结果</string>
     <string name="t_insights_laboverlay_empty_876a">该时段没有 %1$s 读数。</string>
     <string name="insights_laboverlay_error">无法加载该化验结果。</string>
@@ -3629,6 +3662,7 @@
     <string name="t_insights_scoredetail_method_range_728c">%1$s 至 %2$s</string>
     <string name="insights_scoredetail_nofactors">这一天没有分项。</string>
     <string name="t_insights_scoredetail_pernight_c62f">每晚 %1$s</string>
+    <string name="t_insights_scoredetail_perweek_425a">%1$s/week</string>
     <string name="insights_scoredetail_rangeall">全部</string>
     <string name="t_insights_scoredetail_reading_6a13">%1$s，通常 %2$s</string>
     <string name="t_insights_scoredetail_sleepscorevalue_c596">睡眠评分 %1$s</string>
@@ -3809,6 +3843,7 @@
     <string name="integration_overview_brings_email">邮件提醒</string>
     <string name="integration_overview_brings_garmin">睡眠、HRV、压力、活动</string>
     <string name="t_integration_overview_brings_google_healt_e9d3">Fitbit 与 Pixel Watch</string>
+    <string name="t_integration_overview_brings_health_conne_b3de">Health Connect，经由 Android 应用</string>
     <string name="t_integration_overview_brings_health_conne_cc59">从 WebDAV 或 Nextcloud 导入 Health Connect</string>
     <string name="integration_overview_brings_nightscout">连续血糖</string>
     <string name="integration_overview_brings_ntfy">一个 ntfy 主题</string>
@@ -3866,6 +3901,8 @@
     <string name="integration_test_failed">测试失败</string>
     <string name="integration_test_ok">连接正常</string>
     <string name="integration_test_ok_latency">已连接（%1$s 毫秒）</string>
+    <string name="intents_bp_loggedwithpulse">已记录 %4$s 的血压 %1$s/%2$s mmHg 和脉搏 %3$s bpm。</string>
+    <string name="intents_bp_pulsenotsaved">已记录血压 %1$s/%2$s mmHg。脉搏未能保存，请在 App 中补充。</string>
     <string name="intents_diditake_nonescheduled">%1$s 今天没有排期。</string>
     <string name="intents_diditake_notyet">还没有，你今天还没服过 %1$s。</string>
     <string name="intents_diditake_taken">是的，你今天已经服过 %1$s。</string>
@@ -4118,6 +4155,7 @@
     <string name="labs_scan_library">从相册选择</string>
     <string name="labs_scan_processing">正在识别化验报告……</string>
     <string name="labs_scan_retake">重新拍照</string>
+    <string name="t_labs_scan_review_addunit_b116">Add %1$s to %2$s</string>
     <string name="labs_scan_review_analyte">化验结果名称</string>
     <string name="labs_scan_review_batchdate">报告日期</string>
     <string name="labs_scan_review_footer">保存前请逐条核对，文字识别可能读错数值。不需要保存的行可以关闭。</string>
@@ -4125,6 +4163,7 @@
     <string name="labs_scan_review_include">保存该读数</string>
     <string name="labs_scan_review_qualitative">定性结果</string>
     <string name="t_labs_scan_review_selected_34dc">已选择 %1$s / %2$s 条读数</string>
+    <string name="t_labs_scan_review_storedas_3682">Saved as %1$s</string>
     <string name="labs_scan_reviewtitle">核对数值</string>
     <string name="labs_scan_save">保存</string>
     <plurals name="t_labs_scan_saved_613a"><item quantity="other">已保存 %1$s 个读数</item></plurals>
@@ -4141,6 +4180,20 @@
     <string name="labs_unit_none">无单位</string>
     <string name="labs_unit_nonehint">用于比值或指数，例如 INR 或胆固醇/HDL。</string>
     <string name="labs_unit_placeholder">例如 mg/L</string>
+    <string name="labs_units_add">Add unit</string>
+    <string name="t_labs_units_duplicate_6e34">%1$s is already on the list.</string>
+    <string name="labs_units_duplicate_unnamed">A unit is on the list twice.</string>
+    <string name="labs_units_edit">Edit units</string>
+    <string name="labs_units_factorlabel">Factor</string>
+    <string name="t_labs_units_factorline_1ecb">1 %1$s = %2$s %3$s</string>
+    <string name="t_labs_units_header_db2f">Values entered in one of these units are saved converted into %1$s.</string>
+    <string name="labs_units_markerunitunset">Set this marker\'s unit first. The factors are counted in it.</string>
+    <string name="t_labs_units_sameasmarker_80a3">%1$s is already the unit of this marker.</string>
+    <string name="labs_units_sameasmarker_unnamed">One of these units is already the unit of this marker.</string>
+    <string name="labs_units_saveerror">The units could not be saved. Try again.</string>
+    <string name="labs_units_title">Other units</string>
+    <string name="labs_units_unitlabel">Unit</string>
+    <string name="labs_units_unitplaceholder">e.g. mil/mm3</string>
     <string name="t_last_7_days_2163">最近 7天</string>
     <string name="t_learn_guide_beyond_the_scale_1489">不止体重秤：体重、BMI 与身体构成</string>
     <string name="t_learn_guide_blood_oxygen_spo2_11bd">血氧能告诉你什么（以及不能告诉你什么）</string>
@@ -4350,8 +4403,9 @@
     <string name="measurement_source_computed">计算得出</string>
     <string name="measurement_source_external">外部</string>
     <string name="measurement_source_unknown">未知来源</string>
-    <plurals name="t_measurements_bucket_a11y_a95b"><item quantity="other">%1$s, average %2$s %3$s, %4$s entries, min %5$s, max %6$s</item></plurals>
+    <plurals name="t_measurements_bucket_a11y_a95b"><item quantity="other">%1$s，平均 %2$s %3$s，共 %4$s 条记录，最小 %5$s，最大 %6$s</item></plurals>
     <string name="measurements_bulkdelete_confirm_message">所选记录将从历史中移除。</string>
+    <string name="measurements_empty_bp_vendorhint">任何其 App 会写入 Apple Health 的血压计，读数也会显示在这里。</string>
     <string name="measurements_list_daterange_clear">清除日期范围</string>
     <string name="measurements_list_daterange_clearbound">清除该日期</string>
     <string name="measurements_list_daterange_from">起始</string>
@@ -4527,6 +4581,8 @@
     <string name="t_med_form_time_label_2304">时间 %1$s</string>
     <string name="med_form_unitsperdose_label">每剂单位数</string>
     <string name="t_med_heatmap_a11y_cell_98c6">%1$s：%2$s%%，%3$s</string>
+    <string name="med_heatmap_legend_partial">部分</string>
+    <string name="med_heatmap_legend_taken">已服用</string>
     <string name="med_heatmap_status_missed">漏服</string>
     <string name="med_heatmap_status_none">无剂量</string>
     <string name="med_heatmap_status_partial">部分已服</string>
@@ -4625,7 +4681,7 @@
     <string name="med_lifecycle_reactivate">重新启用</string>
     <string name="med_lifecycle_section">治疗状态</string>
     <string name="med_lifecycle_start">开始新疗程</string>
-    <plurals name="med_lowstock_push_body"><item quantity="other">%1$s lasts ≈ %2$s more days. Time to restock.</item></plurals>
+    <plurals name="med_lowstock_push_body"><item quantity="other">%1$s 还可维持约 %2$s 天。该补货了。</item></plurals>
     <string name="med_lowstock_push_body_hidden">你有一种药品库存不足。该补货了。</string>
     <string name="med_lowstock_push_title">库存不足</string>
     <string name="med_lowstock_threshold_label">预警阈值</string>
@@ -5706,7 +5762,7 @@
     <string name="records_milestone_monthstreak">连续整月</string>
     <string name="records_milestone_weekstreak">连续整周</string>
     <string name="records_milestones_header">里程碑</string>
-    <plurals name="t_records_streak_slot_38fb"><item quantity="other">Longest streak ≥ %1$s (%2$s days)</item></plurals>
+    <plurals name="t_records_streak_slot_38fb"><item quantity="other">最长连续 ≥ %1$s（%2$s 天）</item></plurals>
     <string name="records_streak_unit">天</string>
     <string name="records_streaks_header">连续记录</string>
     <string name="records_title">个人纪录</string>
@@ -6661,6 +6717,12 @@
     <string name="settings_support_pending_empty">iOS 目前没有已排期的本地通知。</string>
     <string name="settings_support_pending_title">已排期通知 ID</string>
     <string name="settings_support_title">支持详情</string>
+    <string name="settings_timezone_follow_accept">切换</string>
+    <string name="settings_timezone_follow_decline">保持</string>
+    <string name="t_settings_timezone_follow_prompt_95e8">你的设备当前位于 %1$s 时区。要让账户跟随它，使提醒按当地时间到达吗？</string>
+    <string name="settings_timezone_footer">提醒、每日分界和报告都按此时区计算。</string>
+    <string name="settings_timezone_search">搜索地点</string>
+    <string name="settings_timezone_title">时区</string>
     <string name="settings_time_format_auto">自动</string>
     <string name="settings_time_format_h12">12小时制</string>
     <string name="settings_time_format_h24">24小时制</string>
@@ -6668,6 +6730,11 @@
     <string name="settings_unitsystem_imperial">英制</string>
     <string name="settings_unitsystem_metric">指标</string>
     <string name="settings_unitsystem_title">单位制</string>
+    <string name="settings_week_start_auto">Automatic</string>
+    <string name="settings_week_start_monday">Monday</string>
+    <string name="settings_week_start_saturday">Saturday</string>
+    <string name="settings_week_start_sunday">Sunday</string>
+    <string name="settings_week_start_title">First day of the week</string>
     <string name="setup_areas_activity">活动与训练</string>
     <string name="setup_areas_bloodpressure">血压</string>
     <string name="setup_areas_body">可多选；它们决定开启哪些模块。</string>
@@ -6786,7 +6853,7 @@
     <string name="t_sleep_duration_3aa8">睡眠时长</string>
     <string name="t_sleep_efficiency_5a1c">睡眠效率</string>
     <string name="t_sleep_average_caption_7282">%1$s 夜的平均睡眠</string>
-    <plurals name="t_sleep_average_learning_1ff6"><item quantity="other">Still learning your sleep: %1$s nights so far, %2$s more for a reliable average.</item></plurals>
+    <plurals name="t_sleep_average_learning_1ff6"><item quantity="other">还在了解你的睡眠：目前 %1$s 晚，还需 %2$s 晚才能得到可靠平均。</item></plurals>
     <string name="sleep_average_title">每晚平均</string>
     <string name="sleep_chronotype_band_early">晨型</string>
     <string name="sleep_chronotype_band_extremeearly">强晨型</string>
@@ -6811,7 +6878,7 @@
     <string name="t_sleep_debt_clearcaption_790f">最近 %1$s 夜没有未结缺口</string>
     <string name="sleep_debt_clearvalue">已补齐</string>
     <string name="sleep_debt_computedinfo">这是 HealthLog 自己的估算：近期夜间“需求减睡眠”的滚动余额，由补觉来偿还。它可能与你穿戴设备自带的睡眠债数值不同，后者使用自己的需求模型。</string>
-    <plurals name="t_sleep_debt_learning_543d"><item quantity="other">Still learning your sleep: %1$s nights so far, %2$s more to read a reliable balance.</item></plurals>
+    <plurals name="t_sleep_debt_learning_543d"><item quantity="other">还在了解你的睡眠：目前 %1$s 晚，还需 %2$s 晚才能得出可靠余额。</item></plurals>
     <string name="sleep_debt_title">睡眠债</string>
     <string name="t_sleep_debt_value_0710">缺 %1$s</string>
     <string name="t_sleep_duration_hm_2ba1">%1$s 小时 %2$s 分</string>
@@ -7471,6 +7538,10 @@
     <string name="workout_stat_maxheartrate">最大心率</string>
     <string name="t_workouts_count_partial_6dca">%1$s / %2$s 次训练</string>
     <string name="t_workouts_count_partial_a11y_9716">已加载 %1$s / %2$s 次训练</string>
+    <string name="workouts_delete_message">This workout will be removed for good, and a later sync will not bring it back.</string>
+    <string name="workouts_delete_message_applehealth">This workout will be removed for good, and a later sync will not bring it back. It stays in Apple Health.</string>
+    <string name="workouts_delete_title">Delete this workout?</string>
+    <string name="workouts_delete_unsupported">This server can\'t delete synced workouts yet.</string>
     <string name="t_workouts_detail_route_a11y_85ce">路线图，%1$s 个 GPS 点。</string>
     <string name="workouts_detail_source_title">来源</string>
     <string name="workouts_filter_all">全部运动</string>

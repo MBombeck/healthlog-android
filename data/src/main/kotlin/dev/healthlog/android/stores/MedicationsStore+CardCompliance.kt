@@ -1,6 +1,7 @@
 package dev.healthlog.android.stores
 
 import dev.healthlog.android.models.Medication
+import dev.healthlog.android.models.countsAsActive
 import dev.healthlog.android.models.tracksIntake
 import dev.healthlog.android.services.AuthenticatedSessionLease
 import dev.healthlog.android.stores.MedicationsStore.ComplianceCardSnapshot
@@ -32,7 +33,7 @@ suspend fun MedicationsStore.refreshAllCardComplianceSnapshots() {
 
 internal suspend fun MedicationsStore.refreshAllCardComplianceSnapshots(sessionLease: AuthenticatedSessionLease) {
     if (!authenticatedEffectIsCurrent(sessionLease)) return
-    val active = medications.filter { it.active && it.tracksIntake }.map { it.id }
+    val active = medications.filter { it.countsAsActive && it.tracksIntake }.map { it.id }
     if (active.isEmpty()) return
     // One request for all; what it leaves out is asked for one by one.
     val covered = refreshCardComplianceViaBatch(sessionLease)
@@ -56,7 +57,7 @@ internal suspend fun MedicationsStore.refreshAllCardComplianceSnapshotsThrottled
     sessionLease: AuthenticatedSessionLease,
 ) {
     if (!authenticatedEffectIsCurrent(sessionLease)) return
-    val active = medications.filter { it.active && it.tracksIntake }.map { it.id }.toSet()
+    val active = medications.filter { it.countsAsActive && it.tracksIntake }.map { it.id }.toSet()
     val last = lastComplianceFanoutAt
     if (active == lastComplianceFanoutIDs && last != null && now.timeIntervalSince(last) < MedicationsStore.complianceFanoutThrottle) return
     lastComplianceFanoutIDs = active

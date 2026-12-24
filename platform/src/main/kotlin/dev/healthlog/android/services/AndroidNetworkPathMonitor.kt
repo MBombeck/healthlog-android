@@ -8,11 +8,12 @@ import android.net.Network
 class AndroidNetworkPathMonitor(context: Context) : NetworkPathMonitor {
     private val connectivity = context.applicationContext.getSystemService(ConnectivityManager::class.java)
 
-    override fun start(onUpdate: (online: Boolean) -> Unit) {
-        onUpdate(connectivity.activeNetwork != null)
+    override fun start(onUpdate: (path: NetworkPath) -> Unit) {
+        val active = connectivity.activeNetwork
+        onUpdate(NetworkPath(active != null, active?.toString()))
         connectivity.registerDefaultNetworkCallback(object : ConnectivityManager.NetworkCallback() {
-            override fun onAvailable(network: Network) = onUpdate(true)
-            override fun onLost(network: Network) = onUpdate(false)
+            override fun onAvailable(network: Network) = onUpdate(NetworkPath(true, network.toString()))
+            override fun onLost(network: Network) = onUpdate(NetworkPath(false))
         })
     }
 }

@@ -71,8 +71,9 @@ class ModuleGate(
         this.moduleAccess = moduleAccess
     }
 
-    /** The server refused a request because the module is off. Why is not known. */
+    /** The server refused a request because the module is off. Why is not known. One that is off already keeps its reason. */
     fun applyDisabled(wireKey: String) {
+        if (modules?.get(wireKey) == false) return
         modules = modules.orEmpty() + (wireKey to false)
         moduleAccess = moduleAccess?.minus(wireKey)
     }

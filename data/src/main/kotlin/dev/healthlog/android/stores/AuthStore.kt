@@ -404,6 +404,7 @@ class AuthStore(
     }
 }
 
+// omitted: endDemoInstead: signing out of the demonstration ends it; it has its own package
 // omitted: verifyMFAWithSecurityKey, loginWithPasskey, normalizePasskeyError: passkeys and security keys are used in the browser
 // omitted: deletionReceipt, deleteAccount, localCleanupHook, runDeletedAccountOwnerCleanup, completeDeletedAccountBoundary: deleting the account, with the settings package
 // omitted: applySharingRecoveryUser, sharingScopeCleanupHook: another person's record, with its own package

@@ -95,8 +95,11 @@ suspend fun MedicationsRepository.todayListAsOf(matching: List<MedicationIntake>
     todayRead.asOf.takeIf { todayRead.intakes == matching }
 }
 
-/** The next account asks without a condition. */
-suspend fun MedicationsRepository.forgetTodayRead() = withContext(isolation) { todayRead = TodayReadMemory() }
+/** The next account asks without a condition, and never sees the order of the last one. */
+suspend fun MedicationsRepository.forgetTodayRead() = withContext(isolation) {
+    todayRead = TodayReadMemory()
+    listLayoutHeld = null
+}
 
 internal fun MedicationsRepository.Companion.asOf(of: HTTPURLResponse): Instant? =
     MedicationIntakeRecordedPush.date(of.value(forHTTPHeaderField = todayAsOfHeader))

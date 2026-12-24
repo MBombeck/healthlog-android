@@ -25,4 +25,5 @@ data class ComplianceSnapshot(val scheduledToday: Int, val takenToday: Int)
 // omitted: Greeting, SkipUnknown, compliance, date, deliversTrendWindow, direction, displayValue, greeting: fields and helpers of the home page, with its package
 // omitted: hasDisplayableBloodPressureSnapshot, hasSchedule, highlightInsight, id, kind, lastUpdated, latestValue: fields and helpers of the home page, with its package
 // omitted: metric, metrics, ratio, resolve, ringAccessibilityLabel, salutation, secondaryValue, sparkline, title: fields and helpers of the home page, with its package
+// omitted: pulseMeasure: which rate the pulse card carries, with the home page
 // omitted: titleKey, trendSentiment, trendWindowDays, unit, unitKey, updatedAt: fields and helpers of the home page, with its package

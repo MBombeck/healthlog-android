@@ -6,6 +6,7 @@ import dev.healthlog.android.models.IntakeStatus
 import dev.healthlog.android.models.Medication
 import dev.healthlog.android.models.MedicationIntake
 import dev.healthlog.android.models.allowsManualDoseLogging
+import dev.healthlog.android.models.countsAsActive
 import dev.healthlog.android.models.tracksIntake
 import dev.healthlog.android.services.MedicationServerResolvedSlots
 import dev.healthlog.android.util.UserDefaults
@@ -23,7 +24,7 @@ import kotlin.math.abs
 object MedicationDetailDoseActions {
     /** Not without a plan, for a record, a mirrored one, one that is logged by itself, and a paused one. */
     fun offersActions(medication: Medication): Boolean =
-        medication.active && medication.tracksIntake && medication.allowsManualDoseLogging && !medication.asNeeded && medication.autoMarkTaken != true
+        medication.countsAsActive && medication.tracksIntake && medication.allowsManualDoseLogging && !medication.asNeeded && medication.autoMarkTaken != true
 
     /** Today's doses in the order of their slots. */
     fun todayDoses(medicationId: String, todayIntakes: List<MedicationIntake>): List<MedicationIntake> =

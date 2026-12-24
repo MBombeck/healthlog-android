@@ -9,6 +9,7 @@ import dev.healthlog.android.repositories.OutboxStore
 import dev.healthlog.android.repositories.PlainOutboxPayloads
 import dev.healthlog.android.services.InMemoryKeychain
 import dev.healthlog.android.services.KeychainKey
+import dev.healthlog.android.services.NetworkPath
 import dev.healthlog.android.stores.AppContainer
 import dev.healthlog.android.testing.capture.ScreenCapture
 import dev.healthlog.android.util.AppEnvironment
@@ -52,7 +53,7 @@ class BloodPressureWorld(private val readings: Readings = Readings.many, private
                 mapOf(KeychainKey.serverURL to server, KeychainKey.deviceID to "device-1", KeychainKey.authToken to "token", KeychainKey.userID to "user"),
             ),
             defaults = InMemoryUserDefaults(),
-            networkPathMonitor = { onUpdate -> onUpdate(true) },
+            networkPathMonitor = { onUpdate -> onUpdate(NetworkPath(true)) },
             openOutboxStore = { rows },
             openCache = { shelf },
             webAuthenticationDriver = null,

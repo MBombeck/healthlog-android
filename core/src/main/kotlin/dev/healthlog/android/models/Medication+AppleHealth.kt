@@ -8,4 +8,11 @@ val Medication.isAppleHealthMirrored: Boolean
 val Medication.allowsManualDoseLogging: Boolean
     get() = !isAppleHealthMirrored && offersIntakeActions
 
+/**
+ * Mirrored and taken on a plan, but without one here: the health data of an iPhone names the medication and its doses,
+ * never the schedule. Its adherence is not measured until the plan is set up once. It is not "as needed" and is never called that.
+ */
+val Medication.needsScheduleFromAppleHealth: Boolean
+    get() = isAppleHealthMirrored && !asNeeded && !oneShot && tracksIntake && schedule.entries.isEmpty()
+
 // omitted: withAppleHealthProvenance: the upload of the medications of an iPhone

@@ -40,6 +40,8 @@ class ChartDetailStore(
     internal val consentGate: (() -> Boolean)? = null,
     /** For the body mass index, which is worked out from the weight. */
     internal val heightCmProvider: (() -> Double?)? = null,
+    /** The server's latest body mass index. Without one the one worked out from the weight stays. */
+    internal val serverBMIProvider: (() -> ServerLatestReading?)? = null,
 ) : LogoutClearable {
     // MARK: - Inputs
 
@@ -195,7 +197,10 @@ class ChartDetailStore(
         get() = chartPoints(series = displaySeries, recent = recentInRange)
 
     val latestPoint: SeriesPoint?
-        get() = latestRawMeasurement?.takeIf { kind != MetricKind.steps }?.asLatestSeriesPoint ?: displaySeries?.points?.lastOrNull()
+        get() {
+            if (kind == MetricKind.bmi) bmiLatestPoint(server = serverBMIProvider?.invoke(), derived = latestRawMeasurement)?.let { return it }
+            return latestRawMeasurement?.takeIf { kind != MetricKind.steps }?.asLatestSeriesPoint ?: displaySeries?.points?.lastOrNull()
+        }
 
     /** For servers that send no change. The page reads [rangeChange]. */
     val deltaVsPriorWindow: Double?

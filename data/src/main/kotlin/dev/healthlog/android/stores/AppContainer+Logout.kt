@@ -113,4 +113,5 @@ suspend fun AppContainer.reloadEnvironment() {
 // omitted: clearsLocalRepos, clearsLegacyStandaloneStore: iOS kept data without a server once; this app never did
 // omitted: drainAuthenticatedSessionWork: work of the steps page, which comes with it; every other task carries a lease
 // omitted: announcesSessionEnd, sessionEndedNoticeHook: the notice on the lock screen, with the notifications
+// omitted: forgetRememberedChoice: the switches of the health data an account had on, with the sync module
 // omitted: wipeCoachChatOnLogout, clearSkipRegister: the chat of the coach and the skipped rows of Apple Health, with those packages

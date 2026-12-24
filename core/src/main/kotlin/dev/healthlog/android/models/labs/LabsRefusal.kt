@@ -11,6 +11,12 @@ object LabsRefusal {
     const val mergeUnitMismatch = "labs.biomarker.merge.unitMismatch"
     const val mergeInvalid = "labs.biomarker.merge.invalid"
 
+    /** The readings of a marker lock its unit. One without a unit is never locked. */
+    const val unitLocked = "biomarkers.unit.locked"
+
+    /** A reading for a marker without a unit that already holds numbers: first the unit of the marker, then the reading. */
+    const val unitUnset = "labs.unit.unset"
+
     /** Null for anything else; the caller then keeps its general text. */
     fun sentence(error: Throwable): String? = when (error) {
         is HLError.RefusedWithReason -> when (error.code) {
@@ -22,6 +28,8 @@ object LabsRefusal {
         is HLError.Server -> when (error.code) {
             mergeUnitMismatch -> localized("labs.refusal.mergeUnitMismatch")
             mergeInvalid -> localized("labs.refusal.mergeInvalid")
+            unitLocked -> localized("labs.refusal.unitLocked")
+            unitUnset -> localized("labs.refusal.unitUnset")
             else -> null
         }
         else -> null
@@ -34,6 +42,10 @@ object LabsRefusal {
         else -> localized("labs.refusal.unit.general")
     }
 
+    /** What helps is the unit of the marker. */
+    fun isMarkerUnitUnset(error: Throwable): Boolean = (error as? HLError.Server)?.code == unitUnset
+
+    // omitted: markerNeedingUnit: the marker of the reading, with the form that enters one
     /** The marker another one was merged into. */
     fun mergedTarget(of: Throwable): String? = (of as? HLError.RefusedWithReason)?.takeIf { it.code == markerNotFound }?.reason
 }

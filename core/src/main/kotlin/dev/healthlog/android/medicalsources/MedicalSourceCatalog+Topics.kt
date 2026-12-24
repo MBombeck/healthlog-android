@@ -55,7 +55,7 @@ fun MedicalSourceCatalog.sourcesForMetric(kind: MetricKind): List<MedicalSourceI
         MetricKind.waistCircumference, MetricKind.waistToHeight -> listOf(MedicalSourceID.who2011Waist)
         MetricKind.steps, MetricKind.distanceWalkingRunning -> listOf(MedicalSourceID.stepsSaintMaurice2020, MedicalSourceID.tudorLocke2011Steps, MedicalSourceID.who2020PhysicalActivity)
         MetricKind.activeEnergy, MetricKind.flightsClimbed, MetricKind.energyExpenditureKJ -> listOf(MedicalSourceID.who2020PhysicalActivity)
-        MetricKind.sleep, MetricKind.sleepScore, MetricKind.sleepEfficiency, MetricKind.sleepConsistency, MetricKind.sleepNeed, MetricKind.sleepPerformance, MetricKind.sleepDisturbanceCount -> listOf(MedicalSourceID.aasm2015AdultSleep, MedicalSourceID.hirshkowitz2015NsfSleep, MedicalSourceID.cdc2024Sleep)
+        MetricKind.sleep, MetricKind.sleepScore, MetricKind.sleepEfficiency, MetricKind.sleepConsistency, MetricKind.sleepNeed, MetricKind.sleepDebt, MetricKind.sleepPerformance, MetricKind.sleepDisturbanceCount -> listOf(MedicalSourceID.aasm2015AdultSleep, MedicalSourceID.hirshkowitz2015NsfSleep, MedicalSourceID.cdc2024Sleep)
         MetricKind.pulseWaveVelocity, MetricKind.vascularAge -> listOf(MedicalSourceID.escEsh2018Pwv)
         MetricKind.phq9Score -> listOf(MedicalSourceID.kroenke2001Phq9)
         MetricKind.gad7Score -> listOf(MedicalSourceID.spitzer2006Gad7)

@@ -91,6 +91,36 @@ class SWRCoordinatorTest {
         assertEquals(1, asked.get())
     }
 
+    /** `SWRFresherRowTests`: the second one looked before the first one asked, and asks after it was answered. */
+    @Test
+    fun `a row someone else fetched meanwhile answers, unless the caller insists`() = runBlocking {
+        val asked = AtomicInteger()
+        val fetch: suspend () -> List<String> = { listOf("${asked.incrementAndGet()}") }
+        var other: (suspend () -> Unit)? = null
+        // The network is asked for between the look and the question.
+        val slow = object : ReachabilityProviding {
+            override val isOnlineStream: Flow<Boolean> = MutableStateFlow(true)
+            override suspend fun isCurrentlyOnline(): Boolean {
+                val between = other
+                other = null
+                between?.invoke()
+                return true
+            }
+        }
+        val swr = SWRCoordinator(shelf, slow)
+        assertEquals(listOf("1"), swr.fetchCachingFirst<List<String>>(key, fetch = fetch))
+        swr.drainPendingWrites()
+
+        HLClock.hold(now.plusSeconds(61), zone)
+        other = { swr.fetchCachingFirst<List<String>>(key, forceRevalidate = true, fetch = fetch) }
+        assertEquals("served by the other one", listOf("2"), swr.fetchCachingFirst<List<String>>(key, fetch = fetch))
+        swr.drainPendingWrites()
+
+        HLClock.hold(now.plusSeconds(200), zone)
+        other = { swr.fetchCachingFirst<List<String>>(key, forceRevalidate = true, fetch = fetch) }
+        assertEquals("insists", listOf("4"), swr.fetchCachingFirst<List<String>>(key, forceRevalidate = true, fetch = fetch))
+    }
+
     @Test
     fun `what was asked for one account is not stored for the next`() = runBlocking {
         val asked = CompletableDeferred<Unit>()

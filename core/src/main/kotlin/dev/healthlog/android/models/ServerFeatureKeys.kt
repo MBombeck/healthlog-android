@@ -46,6 +46,18 @@ enum class ServerFeatureKey(override val rawValue: String) : RawRepresentable {
     /** A plain day is taken wherever only the day counts. */
     recordsDateOnlyInput("records.date-only-input"),
     dashboardHeroItemKindsDeclared("dashboard.hero-item-kinds-declared"),
+
+    /** One seizure by its id, also one older than the window of the diary. */
+    seizuresEventRead("seizures.event-read"),
+
+    /** The person's own rating of a night. Without the key the app shows and names none of it. */
+    sleepNightRating("sleep.night-rating"),
+
+    /** The scores of the start page as the person chose them, and as many. */
+    dashboardHeroRings("dashboard.hero-rings"),
+
+    /** A series of treatments may belong to several conditions. */
+    treatmentSeriesConditions("care.treatment-series-conditions"),
 }
 
 /** The keys of the last answer, as one text with a line for each. */

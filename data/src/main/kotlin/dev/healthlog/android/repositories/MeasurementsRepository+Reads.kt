@@ -90,7 +90,7 @@ private suspend fun MeasurementsRepository.availabilitySummaries(): MeasurementA
     swr?.fetchCachingFirst(CacheKey.MeasurementAvailability) { fetchAvailabilityDirect() } ?: fetchAvailabilityDirect()
 
 private suspend fun MeasurementsRepository.fetchAvailabilityDirect(): MeasurementAvailabilityDTO =
-    api.send(APIRequest.get<MeasurementAvailabilityDTO>("/api/analytics", query = listOf("slice" to "summaries")))
+    api.send(MeasurementAvailabilityDTO.request)
 
 internal fun MeasurementsRepository.Companion.kinds(withDataIn: MeasurementAvailabilityDTO): Set<MetricKind> =
     MetricKind.entries.filter { kind -> (kind.availabilitySummaryKey?.let { withDataIn.summaries[it] }?.count ?: 0) > 0 }.toSet()

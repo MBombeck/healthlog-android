@@ -191,6 +191,10 @@ class AppContainer(
         medicationsStore.derivedIntakeSynthesisEnabledProvider = { medicationSlotGate.synthesisEnabled }
         medicationsStore.profileTimeZoneProvider = { profileTimeZoneBox.current }
         settingsStore.onProfileTimeZoneChange = profileTimeZoneBox::update
+        // Every change of the areas reaches the requests in the same moment: one that is on again is asked for at once.
+        // omitted: launchModuleMap: the areas of the last session, for a start before the account has answered; the copy comes with the widgets
+        api.moduleRoutes.update(modules = moduleGate.modules)
+        moduleGate.observeModules { _, new -> api.moduleRoutes.update(modules = new) }
         // A module the server calls off goes in the same moment.
         background.launch { api.setModuleDisabledHandler { module -> moduleGate.applyDisabled(wireKey = module) } }
         // The first refusal of a session raises the page in the same moment.
@@ -251,6 +255,12 @@ class AppContainer(
         insightsRepo = metricInsightsRepo,
         consentGate = ::statusFamilyConsent,
         heightCmProvider = { settingsStore.profile?.heightCm },
+        // The latest one is the server's. Only the page of the body mass index asks.
+        serverBMIProvider = if (kind == MetricKind.bmi) {
+            { ChartDetailStore.serverBMILatest(targets = insightsTargetsStore.response) }
+        } else {
+            null
+        },
     )
 }
 
@@ -280,4 +290,5 @@ class AppContainer(
 // omitted: sessionEndedNoticeHook, sessionsRepo, sessionsStore, setupStore, sleepInsightsRepo, sleepNightRepo: each comes with its area
 // omitted: smartReminderPhraseService, spotlightCoordinator, stravaIntegrationStore, stravaRepo: each comes with its area
 // omitted: trendObservationsService, watchSession, wellnessCardVisibilityStore, whoopIntegrationStore, whoopRepo: each comes with its area
+// omitted: visitsStore, vaccinationsStore, nutritionMealImporter, makeHealthKitDeliverySink: each comes with its area
 // omitted: widgetSnapshotWriter, withingsIntegrationStore, withingsRepo: each comes with its area

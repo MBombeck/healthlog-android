@@ -99,6 +99,7 @@ private val availabilityKeyTable: Map<MetricKind, String> = mapOf(
     MetricKind.sleepEfficiency to "SLEEP_EFFICIENCY",
     MetricKind.sleepConsistency to "SLEEP_CONSISTENCY",
     MetricKind.sleepNeed to "SLEEP_NEED",
+    MetricKind.sleepDebt to "SLEEP_DEBT",
     MetricKind.energyExpenditureKJ to "ENERGY_EXPENDITURE_KJ",
     MetricKind.resilience to "RESILIENCE",
     MetricKind.irregularRhythmNotification to "IRREGULAR_RHYTHM_NOTIFICATION",
@@ -142,4 +143,12 @@ private val availabilityKeyTable: Map<MetricKind, String> = mapOf(
     MetricKind.lowCardioFitnessEvent to "LOW_CARDIO_FITNESS_EVENT",
     MetricKind.bleedingAfterMenopause to "BLEEDING_AFTER_MENOPAUSE",
     MetricKind.menopausalState to "MENOPAUSAL_STATE",
+    // Server 1.51.
+    MetricKind.extracellularWater to "EXTRACELLULAR_WATER",
+    MetricKind.intracellularWater to "INTRACELLULAR_WATER",
+    MetricKind.nerveResponseScore to "NERVE_RESPONSE_SCORE",
+    MetricKind.moderateActivityMinutes to "MODERATE_ACTIVITY_MINUTES",
+    MetricKind.vigorousActivityMinutes to "VIGOROUS_ACTIVITY_MINUTES",
+    // Written by the rating of a night, not measured.
+    MetricKind.sleepQualitySelf to "SLEEP_QUALITY_SELF",
 )

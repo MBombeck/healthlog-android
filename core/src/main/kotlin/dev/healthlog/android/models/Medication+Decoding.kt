@@ -58,6 +58,8 @@ fun MedicationWireDTO.toDomain(): Medication {
 
 private fun MedicationWireDTO.foldServerFields(into: Medication): Medication = into.copy(
     categoryLabel = categoryLabel,
+    // One this app cannot name cannot be drawn either, so it is not offered.
+    offeredInjectionSites = offeredInjectionSites?.mapNotNull { InjectionSite.parse(it) },
     // Doses recorded by themselves and an ended course remind nobody.
     remindersActive = if (autoMarkTaken == true || endedAt != null) false else remindersActive,
     endedAt = endedAt,

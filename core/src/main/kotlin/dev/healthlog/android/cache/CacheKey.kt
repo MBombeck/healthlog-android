@@ -26,8 +26,11 @@ sealed class CacheKey(
     data class MeasurementsRecentKind(val type: String, val limit: Int) : CacheKey("measurementsRecentKind:$type:$limit", 45.0)
     data class MeasurementSeries(val kind: MetricKind, val days: Int) : CacheKey("measurementSeries:${kind.rawValue}:$days", 30.0)
 
-    /** Which kinds have readings at all. A kind only ever gains some. */
-    data object MeasurementAvailability : CacheKey("measurementAvailability", 5.0 * 60)
+    /**
+     * The summaries of every kind: how many readings, the latest one, the averages. One row for everyone who reads
+     * them, so Insights asks once. `v2`: a row without the latest value must not be served.
+     */
+    data object MeasurementAvailability : CacheKey("measurementAvailability.v2", 5.0 * 60)
     data object MedicationsList : CacheKey("medicationsList", 60.0)
     data class MedicationsTodayIntakes(val day: String) : CacheKey("medicationsTodayIntakes:$day", 30.0)
     data class MedicationsCompliance(val days: Int) : CacheKey("medicationsCompliance:$days", 5.0 * 60)
@@ -48,11 +51,12 @@ sealed class CacheKey(
     data object InsightsTargets : CacheKey("insightsTargets", 60.0)
     data object AiProviderConfig : CacheKey("aiProviderConfig", 5.0 * 60)
     data class RhythmEvents(val day: String) : CacheKey("rhythmEvents:$day", oneDay)
-    data class DerivedMetric(val metric: String, val day: String) : CacheKey("derivedMetric:$metric:$day", oneDay)
-    data class DerivedBatch(val token: String, val day: String) : CacheKey("derivedBatch:$token:$day", oneDay)
+
+    /** The server scores a night when it arrives, often after the grid was first read that morning. So minutes, not a day. */
+    data class DerivedMetric(val metric: String, val day: String) : CacheKey("derivedMetric:$metric:$day", 10.0 * 60)
+    data class DerivedBatch(val token: String, val day: String) : CacheKey("derivedBatch:$token:$day", 10.0 * 60)
     data class InsightsNarrative(val period: String, val locale: String, val day: String) :
         CacheKey("insightsNarrative:$period:$locale:$day", oneDay)
-    data class InsightsRecovery(val day: String) : CacheKey("insightsRecovery.v2:$day", 5.0 * 60)
     data class InsightsEcg(val day: String) : CacheKey("insightsEcg:$day", oneDay)
     data class InsightsHealthStatus(val day: String) : CacheKey("insightsHealthStatus:$day", oneDay)
     data class InsightsBreathingScreening(val day: String) : CacheKey("insightsBreathingScreening:$day", oneDay)
@@ -71,14 +75,22 @@ sealed class CacheKey(
     data object MentalHealthHistory : CacheKey("mentalHealthHistory", 60.0)
     data object CustomMetrics : CacheKey("customMetrics", 60.0)
 
+    /** Read when the page opens, never at launch. */
+    data object Visits : CacheKey("visits", 60.0)
+    data object Vaccinations : CacheKey("vaccinations", 60.0)
+
     /** Under which the row is stored. */
     val persistentHash: String
         get() = sha256Hex(canonicalString)
 
-    /** A metric without readings is not asked for every 30 seconds, an unusable briefing not only tomorrow. */
+    /**
+     * A metric without readings is not asked for every 30 seconds, an unusable briefing not only tomorrow. Scores that
+     * still wait for the night are old at once; the stored ones show while the next answer is on its way.
+     */
     val staleAfterWhenEmpty: Double
         get() = when (this) {
             is MeasurementSeries, is DailyBriefing -> 5.0 * 60
+            is DerivedMetric, is DerivedBatch -> 0.0
             else -> staleAfter
         }
 

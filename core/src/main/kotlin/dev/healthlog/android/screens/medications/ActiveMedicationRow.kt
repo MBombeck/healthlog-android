@@ -4,6 +4,8 @@ import dev.healthlog.android.models.Medication
 import dev.healthlog.android.models.MedicationRecurrenceEngine
 import dev.healthlog.android.models.MedicationWindowStatus
 import dev.healthlog.android.models.allowsManualDoseLogging
+import dev.healthlog.android.models.countsAsActive
+import dev.healthlog.android.models.courseHasEnded
 import dev.healthlog.android.util.localized
 import java.time.Instant
 import java.time.ZoneId
@@ -77,7 +79,7 @@ object MedicationCard {
     }
 }
 
-/** The state of a medication as a badge. Today the server only tells active from archived. */
+/** The state of a medication as a badge. */
 enum class ActiveMedicationDisplayState {
     aktiv,
     pausiert,
@@ -93,7 +95,12 @@ enum class ActiveMedicationDisplayState {
         }
 
     companion object {
-        fun from(medication: Medication): ActiveMedicationDisplayState = if (medication.active) aktiv else beendet
+        /** An ended course reads "Ended" whatever the switch says; only one that has not ended can be paused. */
+        fun from(medication: Medication): ActiveMedicationDisplayState = when {
+            medication.courseHasEnded -> beendet
+            medication.active -> aktiv
+            else -> pausiert
+        }
     }
 }
 
@@ -114,7 +121,7 @@ data class MedicationCardActions(
     companion object {
         fun resolve(medication: Medication, now: Instant): MedicationCardActions {
             // An archived one has no button to press, and the doses of a mirrored one come from the health store alone.
-            val canLogByHand = medication.active && medication.allowsManualDoseLogging
+            val canLogByHand = medication.countsAsActive && medication.allowsManualDoseLogging
             return MedicationCardActions(
                 deviatingDose = if (canLogByHand) DeviatingDose(medication.id, now) else null,
                 contextMenu = ContextMenuItem.entries,

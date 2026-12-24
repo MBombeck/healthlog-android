@@ -12,6 +12,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
@@ -19,7 +20,8 @@ import androidx.compose.ui.text.style.TextAlign
 
 /**
  * `TextField(_:text:)`: the text alone, without a frame. The [prompt] stands in
- * the empty field and is also what the field is called.
+ * the empty field and is also what the field is called. A sentence begins with a
+ * capital, as in SwiftUI, unless [keyboardOptions] say something else.
  */
 @Suppress("DEPRECATION") // The successor keeps the text itself; a SwiftUI field and every form here own it as a value.
 @Composable
@@ -47,7 +49,7 @@ fun TextField(
         modifier = modifier.fillMaxWidth().semantics { if (prompt.isNotEmpty()) contentDescription = prompt },
         enabled = enabled && LocalIsEnabled.current,
         textStyle = font.textStyle(multilineTextAlignment).copy(color = foregroundStyle),
-        keyboardOptions = keyboardOptions,
+        keyboardOptions = keyboardOptions.capitalized(),
         keyboardActions = keyboardActions,
         singleLine = !growsVertically,
         minLines = if (growsVertically) minLines else 1,
@@ -64,6 +66,13 @@ fun TextField(
             }
         },
     )
+}
+
+/** `.textInputAutocapitalization` of a field that says nothing is `.sentences`. Only where words are typed, not numbers or addresses. */
+internal fun KeyboardOptions.capitalized(): KeyboardOptions {
+    val writesWords = keyboardType == KeyboardType.Unspecified || keyboardType == KeyboardType.Text
+    if (!writesWords || capitalization != KeyboardCapitalization.Unspecified) return this
+    return copy(capitalization = KeyboardCapitalization.Sentences, autoCorrectEnabled = autoCorrectEnabled)
 }
 
 /** `SecureField(_:text:)`: dots instead of letters, and nothing for the keyboard to learn from. */

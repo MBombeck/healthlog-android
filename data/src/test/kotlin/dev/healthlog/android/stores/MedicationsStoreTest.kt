@@ -4,6 +4,8 @@ import dev.healthlog.android.Answer
 import dev.healthlog.android.TestServer
 import dev.healthlog.android.World
 import dev.healthlog.android.designsystem.IcuFormats
+import dev.healthlog.android.models.IntakeFormWrite
+import dev.healthlog.android.models.IntakeSlotAttribution
 import dev.healthlog.android.models.IntakeStatus
 import dev.healthlog.android.repositories.MedicationsRepository
 import dev.healthlog.android.util.HLClock
@@ -26,6 +28,7 @@ import kotlinx.coroutines.test.setMain
 import kotlinx.coroutines.withContext
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -120,6 +123,33 @@ class MedicationsStoreTest {
         assertEquals(listOf(IntakeStatus.taken), store.todayIntakes.map { it.status })
         // As on iOS the page knows both: it is noted, and the server was not there.
         assertTrue("${store.error}", store.error?.shouldPersistToOutbox == true)
+    }
+
+    /** The history of the doses cannot be read without a server. That says nothing about the day, and the dose must not become an extra one. */
+    @Test
+    fun `a dose from the form without a connection leaves its slot open to the server`() = onMain {
+        val world = World(server)
+        val store = MedicationsStore(MedicationsRepository(world.api, world.outbox), capabilityDefaults = InMemoryUserDefaults())
+        val answers = server.answer
+        server.answer = {
+            if (it.url.encodedPath == "/api/medications") {
+                Answer.data(
+                    """[{"id":"med-1","name":"Lisinopril","dose":"10 mg","active":true,
+                    "schedules":[{"scheduleType":"SCHEDULED","rrule":"FREQ=DAILY","timesOfDay":["08:00"],"windowStart":"08:00"}]}]""",
+                )
+            } else {
+                answers(it)
+            }
+        }
+        store.load()
+        server.answer = { Answer(503) }
+        val slots = store.formDaySlots(store.medications.single(), day = now)
+        assertEquals(IntakeSlotAttribution.DaySlots.Unknown, slots)
+        val attribution = IntakeSlotAttribution.resolve(takenAt = now, daySlots = slots, skipped = false, countNear = true)
+        val write = IntakeFormWrite(attribution, now, skipped = false, dose = "10 mg", configuredDose = "10 mg")
+        store.logIntakeFree("med-1", now, skipped = false, scheduledFor = write.scheduledFor, forceSlotInstant = write.forceSlotInstant, extraDose = write.extraDose)
+        val row = world.outbox.snapshot().single().payload.utf8()
+        for (field in listOf("extraDose", "scheduledFor", "forceSlotInstant")) assertFalse("$field in $row", field in row)
     }
 
     @Test

@@ -53,19 +53,9 @@ enum class WebArea(internal val path: String) {
     timeline("/timeline"),
     profile("/profile"),
     shareWithDoctor("/settings/sharing"),
-    settingsAccount("/settings/account"),
-    settingsSecurity("/settings/security"),
     settingsNotifications("/settings/notifications"),
     settingsLayout("/settings/layout"),
-    settingsIntegrations("/settings/integrations"),
-    settingsMcp("/settings/mcp"),
-    settingsApi("/settings/api"),
-    settingsSources("/settings/sources"),
-    settingsAi("/settings/ai"),
-    settingsExport("/settings/export"),
-    settingsScore("/settings/score"),
-    settingsModules("/settings/modules"),
-    settingsAdvanced("/settings/advanced"),
+    settingsCoach("/settings/ai"),
     ;
 
     /** Null while there is no server. */

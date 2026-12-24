@@ -1,0 +1,172 @@
+{
+  "packages": [
+    {
+      "identity": "androidx-activity",
+      "name": "AndroidX Activity",
+      "version": "1.13.1",
+      "license": "Apache-2.0",
+      "source": "https://android.googlesource.com/platform/frameworks/support",
+      "text": "licenses/material-symbols-Apache-2.0.txt"
+    },
+    {
+      "identity": "androidx-browser",
+      "name": "AndroidX Browser",
+      "version": "1.10.0",
+      "license": "Apache-2.0",
+      "source": "https://android.googlesource.com/platform/frameworks/support",
+      "text": "licenses/material-symbols-Apache-2.0.txt"
+    },
+    {
+      "identity": "androidx-core",
+      "name": "AndroidX Core",
+      "version": "1.17.0",
+      "license": "Apache-2.0",
+      "source": "https://android.googlesource.com/platform/frameworks/support",
+      "text": "licenses/material-symbols-Apache-2.0.txt"
+    },
+    {
+      "identity": "androidx-glance",
+      "name": "AndroidX Glance",
+      "version": "1.2.0",
+      "license": "Apache-2.0",
+      "source": "https://android.googlesource.com/platform/frameworks/support",
+      "text": "licenses/material-symbols-Apache-2.0.txt"
+    },
+    {
+      "identity": "androidx-health-connect",
+      "name": "AndroidX Health Connect",
+      "version": "1.1.0",
+      "license": "Apache-2.0",
+      "source": "https://android.googlesource.com/platform/frameworks/support",
+      "text": "licenses/material-symbols-Apache-2.0.txt"
+    },
+    {
+      "identity": "androidx-lifecycle",
+      "name": "AndroidX Lifecycle",
+      "version": "2.11.1",
+      "license": "Apache-2.0",
+      "source": "https://android.googlesource.com/platform/frameworks/support",
+      "text": "licenses/material-symbols-Apache-2.0.txt"
+    },
+    {
+      "identity": "androidx-navigation-3",
+      "name": "AndroidX Navigation 3",
+      "version": "1.2.2",
+      "license": "Apache-2.0",
+      "source": "https://android.googlesource.com/platform/frameworks/support",
+      "text": "licenses/material-symbols-Apache-2.0.txt"
+    },
+    {
+      "identity": "androidx-room",
+      "name": "AndroidX Room",
+      "version": "2.8.5",
+      "license": "Apache-2.0",
+      "source": "https://android.googlesource.com/platform/frameworks/support",
+      "text": "licenses/material-symbols-Apache-2.0.txt"
+    },
+    {
+      "identity": "androidx-workmanager",
+      "name": "AndroidX WorkManager",
+      "version": "2.12.0",
+      "license": "Apache-2.0",
+      "source": "https://android.googlesource.com/platform/frameworks/support",
+      "text": "licenses/material-symbols-Apache-2.0.txt"
+    },
+    {
+      "identity": "google-sans-flex",
+      "name": "Google Sans Flex",
+      "version": "",
+      "license": "OFL-1.1",
+      "source": "https://github.com/googlefonts/googlesans-flex",
+      "text": "licenses/google-sans-flex-OFL.txt"
+    },
+    {
+      "identity": "haze",
+      "name": "Haze",
+      "version": "2.3.0",
+      "license": "Apache-2.0",
+      "source": "https://github.com/chrisbanes/haze",
+      "text": "licenses/material-symbols-Apache-2.0.txt"
+    },
+    {
+      "identity": "inter",
+      "name": "Inter",
+      "version": "",
+      "license": "OFL-1.1",
+      "source": "https://github.com/rsms/inter",
+      "text": "licenses/inter-OFL.txt"
+    },
+    {
+      "identity": "jetpack-compose",
+      "name": "Jetpack Compose",
+      "version": "2026.12.00",
+      "license": "Apache-2.0",
+      "source": "https://android.googlesource.com/platform/frameworks/support",
+      "text": "licenses/material-symbols-Apache-2.0.txt"
+    },
+    {
+      "identity": "kotlin",
+      "name": "Kotlin",
+      "version": "2.4.21",
+      "license": "Apache-2.0",
+      "source": "https://github.com/JetBrains/kotlin",
+      "text": "licenses/material-symbols-Apache-2.0.txt"
+    },
+    {
+      "identity": "kotlinx-coroutines",
+      "name": "kotlinx.coroutines",
+      "version": "1.11.0",
+      "license": "Apache-2.0",
+      "source": "https://github.com/Kotlin/kotlinx.coroutines",
+      "text": "licenses/material-symbols-Apache-2.0.txt"
+    },
+    {
+      "identity": "kotlinx-serialization",
+      "name": "kotlinx.serialization",
+      "version": "1.13.0",
+      "license": "Apache-2.0",
+      "source": "https://github.com/Kotlin/kotlinx.serialization",
+      "text": "licenses/material-symbols-Apache-2.0.txt"
+    },
+    {
+      "identity": "material-symbols",
+      "name": "Material Symbols",
+      "version": "",
+      "license": "Apache-2.0",
+      "source": "https://github.com/google/material-design-icons",
+      "text": "licenses/material-symbols-Apache-2.0.txt"
+    },
+    {
+      "identity": "okhttp",
+      "name": "OkHttp",
+      "version": "5.5.1",
+      "license": "Apache-2.0",
+      "source": "https://github.com/square/okhttp",
+      "text": "licenses/material-symbols-Apache-2.0.txt"
+    },
+    {
+      "identity": "okio",
+      "name": "Okio",
+      "version": "3.18.1",
+      "license": "Apache-2.0",
+      "source": "https://github.com/square/okio",
+      "text": "licenses/material-symbols-Apache-2.0.txt"
+    },
+    {
+      "identity": "protocol-buffers",
+      "name": "Protocol Buffers",
+      "version": "",
+      "license": "BSD-3-Clause",
+      "source": "https://github.com/protocolbuffers/protobuf",
+      "text": "licenses/protobuf-BSD-3-Clause.txt"
+    },
+    {
+      "identity": "zxing",
+      "name": "ZXing",
+      "version": "3.5.3",
+      "license": "Apache-2.0",
+      "source": "https://github.com/zxing/zxing",
+      "text": "licenses/material-symbols-Apache-2.0.txt"
+    }
+  ]
+}

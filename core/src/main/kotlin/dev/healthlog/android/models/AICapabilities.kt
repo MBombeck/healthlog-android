@@ -4,6 +4,9 @@ import dev.healthlog.android.util.HandWrittenCodable
 import dev.healthlog.android.util.KeyedDecodingContainer
 import dev.healthlog.android.util.KeyedEncodingContainer
 import dev.healthlog.android.util.RawRepresentable
+import dev.healthlog.android.util.decodeLossyMap
+import dev.healthlog.android.util.fromRawValue
+import dev.healthlog.android.util.tryDecode
 import dev.healthlog.android.util.tryOrNull
 import kotlinx.serialization.Serializable
 
@@ -102,6 +105,94 @@ data class AICapabilityState(
     }
 }
 
-// omitted: AIProviderManagedBy, AIProviderState, AIAccountBlock, AICapabilityReading, LegacyAICapabilities, AICapabilityCell: no page of the proof offers an AI action; they come with the coach package
-// omitted: user, local, server, configured, managedBy, canConfigure, capabilities, provider, usage, consent, replacingUsage, state, reportsCapabilities, store, resolved, accountReported: members of the types above
-// omitted: intValue, stringValue: keys of a map, which are strings here
+/** Who set the provider up. */
+@Serializable(with = AIProviderManagedBy.Serializer::class)
+enum class AIProviderManagedBy(override val rawValue: String) : RawRepresentable {
+    user("user"),
+    local("local"),
+    server("server"),
+    unknown("__UNKNOWN__"),
+    ;
+
+    object Serializer : TolerantServerEnum<AIProviderManagedBy>(entries, unknownFallback = unknown, wireVocabulary = "AI provider managedBy")
+}
+
+@Serializable(with = AIProviderState.Serializer::class)
+data class AIProviderState(val configured: Boolean, val managedBy: AIProviderManagedBy?, val canConfigure: Boolean) {
+    internal object Serializer : HandWrittenCodable<AIProviderState>("AIProviderState") {
+        override fun init(c: KeyedDecodingContainer) = AIProviderState(
+            configured = c.tryDecode<Boolean>("configured") ?: false,
+            managedBy = c.tryDecode<AIProviderManagedBy>("managedBy"),
+            canConfigure = c.tryDecode<Boolean>("canConfigure") ?: false,
+        )
+    }
+}
+
+/** The block `ai` of `GET /api/auth/me`. */
+@Serializable(with = AIAccountBlock.Serializer::class)
+data class AIAccountBlock(
+    val capabilities: Map<AICapabilityKey, AICapabilityState>,
+    val provider: AIProviderState? = null,
+    /** Null on a server without levels: then there is nothing to set. */
+    val usage: AIUsageState? = null,
+    val consent: AIStandingConsent? = null,
+) {
+    fun replacingUsage(next: AIUsageState): AIAccountBlock = copy(usage = next)
+
+    /** The server names every ability it has. One that is missing is not there. */
+    fun state(key: AICapabilityKey): AICapabilityState = capabilities[key] ?: AICapabilityState.absent
+
+    /** An ability this app does not know is skipped, a broken one drops alone. */
+    internal object Serializer : HandWrittenCodable<AIAccountBlock>("AIAccountBlock") {
+        override fun init(c: KeyedDecodingContainer) = AIAccountBlock(
+            capabilities = c.decodeLossyMap<AICapabilityState>("capabilities").orEmpty().mapNotNull { (word, state) ->
+                val key = AICapabilityKey.entries.fromRawValue(word)
+                if (key == null) UnknownServerEnumLog.noteFirstSighting(of = word, vocabulary = "AI capability key", consequence = "skipped")
+                key?.let { it to state }
+            }.toMap(),
+            provider = c.tryDecode<AIProviderState>("provider"),
+            usage = c.tryDecode<AIUsageState>("usage"),
+            consent = c.tryDecode<AIStandingConsent>("consent"),
+        )
+    }
+}
+
+/** What work outside of a page asks before it starts. */
+interface AICapabilityReading {
+    fun state(key: AICapabilityKey): AICapabilityState
+
+    /** The server works the consent out itself. */
+    val reportsCapabilities: Boolean
+        get() = false
+
+    fun isAvailable(key: AICapabilityKey): Boolean = state(key).isAvailable
+    fun allowsOnDevice(key: AICapabilityKey): Boolean = state(key).allowsOnDevice
+}
+
+/** As if the server had no block. For tests. */
+class LegacyAICapabilities : AICapabilityReading {
+    override fun state(key: AICapabilityKey): AICapabilityState = AICapabilityState.legacy
+}
+
+/** The answer of `AICapabilityGate`, readable from any thread. */
+class AICapabilityCell : AICapabilityReading {
+    private data class Content(val resolved: Map<AICapabilityKey, AICapabilityState>?, val accountReported: Boolean)
+
+    @Volatile
+    private var content = Content(resolved = null, accountReported = false)
+
+    /** Null: the server has no block. */
+    fun store(next: Map<AICapabilityKey, AICapabilityState>?, reportsCapabilities: Boolean = false) {
+        content = Content(resolved = next, accountReported = reportsCapabilities && next != null)
+    }
+
+    override val reportsCapabilities: Boolean
+        get() = content.accountReported
+
+    override fun state(key: AICapabilityKey): AICapabilityState {
+        val resolved = content.resolved ?: return AICapabilityState.legacy
+        return resolved[key] ?: AICapabilityState.absent
+    }
+}
+
+// inlined: intValue, stringValue: the keys of a map are strings here

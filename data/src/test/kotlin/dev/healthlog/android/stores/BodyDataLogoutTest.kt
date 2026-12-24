@@ -111,7 +111,7 @@ class BodyDataLogoutTest {
     fun userThresholdsStore() = check { UserThresholdsStore(UserThresholdsRepository(world.api, world.outbox)) }
 
     @Test
-    fun customMetricsStore() = check { CustomMetricsStore(CustomMetricsRepository(world.api, world.outbox)) }
+    fun customMetricsStore() = check(kept = mapOf("onNamesDidChange" to wiring)) { CustomMetricsStore(CustomMetricsRepository(world.api, world.outbox)) }
 
     @Test
     fun nutrientStore() =

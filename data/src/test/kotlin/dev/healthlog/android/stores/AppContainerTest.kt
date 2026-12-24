@@ -8,9 +8,11 @@ import dev.healthlog.android.environment
 import dev.healthlog.android.keychain
 import dev.healthlog.android.models.IntakeStatus
 import dev.healthlog.android.models.MetricKind
+import dev.healthlog.android.models.documents.DocumentUploadDraft
 import dev.healthlog.android.repositories.OutboxStore
 import dev.healthlog.android.repositories.PlainOutboxPayloads
 import dev.healthlog.android.repositories.runOnce
+import dev.healthlog.android.services.DocumentUploads
 import dev.healthlog.android.services.InMemoryKeychain
 import dev.healthlog.android.services.KeychainKey
 import dev.healthlog.android.services.MfaMethod
@@ -25,6 +27,7 @@ import dev.healthlog.android.util.URL
 import dev.healthlog.android.util.absoluteString
 import dev.healthlog.android.util.queryItems
 import dev.healthlog.android.util.url
+import java.io.File
 import java.util.concurrent.Executors
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -39,6 +42,7 @@ import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import mockwebserver3.RecordedRequest
+import okio.ByteString.Companion.encodeUtf8
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -47,6 +51,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
+import org.junit.rules.TemporaryFolder
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
@@ -61,6 +66,9 @@ class AppContainerTest {
 
     @get:Rule
     val otherServer = TestServer()
+
+    @get:Rule
+    val folder = TemporaryFolder()
 
     private val main = Executors.newSingleThreadExecutor().asCoroutineDispatcher()
     private val defaults = InMemoryUserDefaults()
@@ -114,7 +122,7 @@ class AppContainerTest {
         """{"token":"bearer-$who","refreshToken":"refresh-$who","user":{"id":"user-$who","username":"user-$who","displayName":"Person $who"}}""",
     )
 
-    private fun container(keychain: InMemoryKeychain, browser: OidcAuthenticating? = null) = AppContainer(
+    private fun container(keychain: InMemoryKeychain, browser: OidcAuthenticating? = null, files: File? = null) = AppContainer(
         environment = environment(server),
         keychain = keychain,
         defaults = defaults,
@@ -122,6 +130,8 @@ class AppContainerTest {
         openOutboxStore = { rows },
         openCache = { shelf },
         webAuthenticationDriver = browser,
+        filesDirectory = files,
+        fileCipher = PlainOutboxPayloads(),
     )
 
     private fun onMain(body: suspend CoroutineScope.() -> Unit) = runBlocking { withContext(Dispatchers.Main, body) }
@@ -230,6 +240,31 @@ class AppContainerTest {
         assertEquals(SyncAttention.FailedWrites(1), container.syncStateStore.attention(HLClock.now()))
         assertFalse(container.syncStateStore.showsDrainConfirmation)
         assertTrue("told by the shell", container.outboxReplay.alreadyTakenNotifier != null)
+    }
+
+    @Test
+    fun `a document given up while nobody looked is told at the next opening, once`() = onMain {
+        val files = folder.root
+        val keychain = keychain(server)
+        val survivors = folder.newFolder("survivors")
+        val draft = DocumentUploadDraft("PDF".encodeUtf8(), filename = "scan.pdf", mimeType = "application/pdf")
+        container(keychain, files = files).bodyData.documentUploads.keeping(draft) { File(files, "uploads").copyRecursively(survivors) }
+        survivors.copyRecursively(File(files, "uploads"), overwrite = true)
+
+        val answers = server.answer
+        server.answer = { if (it.url.encodedPath.startsWith("/api/documents")) Answer(422) else answers(it) }
+        // A process the system started for the job. No page is ever there.
+        assertTrue(container(keychain, files = files).bodyData.documentUploads.resume())
+        assertEquals(1, server.asked.count { it == "POST /api/documents/inbound" })
+
+        val opened = container(keychain, files = files)
+        opened.noteGivenUpUploads(isInFront = true)
+        assertEquals(listOf(DocumentUploads.discardKind), opened.syncStateStore.discardedWrites.map { it.kind })
+        assertEquals(SyncAttention.FailedWrites(1), opened.syncStateStore.attention(HLClock.now()))
+        opened.noteGivenUpUploads(isInFront = true)
+        val again = container(keychain, files = files)
+        again.noteGivenUpUploads(isInFront = true)
+        assertEquals(1 to 0, opened.syncStateStore.discardedWrites.size to again.syncStateStore.discardedWrites.size)
     }
 
     @Test

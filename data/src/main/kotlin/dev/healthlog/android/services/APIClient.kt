@@ -424,14 +424,19 @@ class APIClient(
         return req
     }
 
-    private fun applySelectedAccount(to: URLRequest, request: APIRequest<*>) {
+    private suspend fun applySelectedAccount(to: URLRequest, request: APIRequest<*>) {
         val header = "X-HealthLog-Account"
         if (request.extraHeaders.keys.any { it.equals(header, ignoreCase = true) }) {
             throw HLError.Server(403, "sharing.client.selector_not_centralized", "Account selector must be applied by APIClient")
         }
-        val selectedAccount = selectedAccount ?: return
+        val meant = currentCoroutineContext()[RequestRecordBinding]
+        val selectedAccount = selectedAccount
+        if (selectedAccount == null && meant == null) return
         val route = recordRoute(request.path, request.method)
         if (route == RecordRoute.Actor) return
+        // Asked whenever the request is rebuilt, like the owner.
+        if (meant != null && meant.record != selectedAccount?.accountId) throw HLError.authenticatedSessionChanged
+        if (selectedAccount == null) return
         if (!route.admits(selectedAccount, request.method)) throw localSharingDenial()
         to.setValue(selectedAccount.accountId, forHTTPHeaderField = header)
     }

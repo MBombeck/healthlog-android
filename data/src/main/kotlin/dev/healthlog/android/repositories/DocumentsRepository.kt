@@ -217,10 +217,12 @@ class DocumentsRepository(
             idempotencyKey = idempotencyKey,
             maxRetries = 0,
         )
+        var answered: Int? = null
         try {
             val (data, response) = api.download(req)
+            answered = response.statusCode
             val envelope = decodeJSON<UploadEnvelope>(data)
-            val document = envelope.data ?: throw DocumentUploadError.Generic("upload: empty document in response")
+            val document = envelope.data ?: throw DocumentUploadError.Generic("upload: empty document in response", status = answered)
             return DocumentUploadOutcome(document, isDuplicate = envelope.meta?.duplicate == true || response.statusCode == 200)
         } catch (cancellation: CancellationException) {
             throw cancellation
@@ -235,7 +237,7 @@ class DocumentsRepository(
                 error is HLError.Server -> mapServerUploadError(status = error.status, draft = draft, usage = usage)
                 // The store has its own answer to these two.
                 isModuleDisabled(error) || error == HLError.Unauthorized -> error
-                else -> DocumentUploadError.Generic(LogSanitizer.redact(error.toString()))
+                else -> DocumentUploadError.Generic(LogSanitizer.redact(error.toString()), status = answered)
             }
         }
     }
@@ -301,7 +303,7 @@ class DocumentsRepository(
             }
             415 -> DocumentUploadError.UnsupportedType
             429 -> DocumentUploadError.RateLimited
-            else -> DocumentUploadError.Generic("HTTP $status")
+            else -> DocumentUploadError.Generic("HTTP $status", status = status)
         }
 
         fun multipartBody(draft: DocumentUploadDraft, boundary: String): ByteArray = MultipartForm(boundary).apply {

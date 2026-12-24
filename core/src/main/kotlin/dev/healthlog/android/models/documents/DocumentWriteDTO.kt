@@ -201,7 +201,9 @@ sealed class DocumentUploadError : Exception() {
     data class QuotaExceeded(val quotaBytes: Long, val usedBytes: Long) : DocumentUploadError()
     data object UnsupportedType : DocumentUploadError() { private fun readResolve(): Any = UnsupportedType }
     data object RateLimited : DocumentUploadError() { private fun readResolve(): Any = RateLimited }
-    data class Generic(val detail: String) : DocumentUploadError()
+
+    /** [status] is what the server answered with. Null: it never answered. A file that was kept is sent again or not by it. */
+    data class Generic(val detail: String, val status: Int? = null) : DocumentUploadError()
 }
 
 /** How a picked file is filed: by the server, or as part of an imaging exam on its day. */

@@ -18,6 +18,7 @@ import dev.healthlog.android.repositories.MeasurementsRepository
 import dev.healthlog.android.repositories.MedicationsRepository
 import dev.healthlog.android.repositories.NoLabUploadGrace
 import dev.healthlog.android.repositories.NutrientReadRepository
+import dev.healthlog.android.repositories.OutboxDiscardNotice
 import dev.healthlog.android.repositories.OutboxPayloadCiphering
 import dev.healthlog.android.repositories.OutboxQueue
 import dev.healthlog.android.repositories.RecordSettingsRepository
@@ -35,6 +36,8 @@ import dev.healthlog.android.services.HLLog
 import dev.healthlog.android.util.UserDefaults
 import java.io.File
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 /**
  * The part of the container that holds what is measured and written down: labs,
@@ -54,6 +57,7 @@ class BodyDataContainer internal constructor(
     filesDirectory: File?,
     fileCipher: OutboxPayloadCiphering?,
     ownerIDProvider: () -> String?,
+    selectedRecord: suspend () -> String?,
 ) {
     /** Set by the settings of AI. Until somebody agreed, no document goes to a model. */
     var documentAIConsent: DocumentAIConsentLeaseProvider = DocumentAIConsentLeaseProvider.denied
@@ -95,6 +99,7 @@ class BodyDataContainer internal constructor(
         directory = filesDirectory?.resolve("uploads"),
         cipher = fileCipher,
         currentOwner = ownerIDProvider,
+        selectedRecord = selectedRecord,
     )
 
     // MARK: Stores
@@ -136,6 +141,13 @@ class BodyDataContainer internal constructor(
             HLLog.storage.error("logout GLP-1 local-repo wipe failed, data of the last account may linger: ${error.javaClass.simpleName}")
         }
     }
+}
+
+/** Says which documents were given up. See [DocumentUploads.takeGivenUp]. */
+suspend fun AppContainer.noteGivenUpUploads(isInFront: Boolean) {
+    val names = bodyData.documentUploads.takeGivenUp(isInFront)
+    val notice = OutboxDiscardNotice(kind = DocumentUploads.discardKind, reason = OutboxDiscardNotice.Reason.serverRejected)
+    withContext(Dispatchers.Main) { syncStateStore.noteDiscarded(names.map { notice }) }
 }
 
 val AppContainer.labsStore: LabsStore get() = bodyData.labsStore

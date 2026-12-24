@@ -17,4 +17,5 @@ dependencies {
     implementation(libs.glance.appwidget)
 
     testImplementation(project(":testing"))
+    testImplementation(libs.work.testing)
 }

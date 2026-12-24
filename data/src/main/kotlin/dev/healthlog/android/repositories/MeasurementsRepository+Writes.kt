@@ -192,7 +192,7 @@ private fun MeasurementsRepository.commonKeys(): List<CacheKey> = MeasurementRec
 private suspend fun MeasurementsRepository.postMeasurement(measurement: Measurement, idempotencyKey: IdempotencyKey): Measurement {
     val rows = measurement.toCreateDTOs()
     // No page offers such a kind. This is for one that would before it can be sent.
-    if (rows.isEmpty()) throw HLError.Unknown(localized("measurement.error.notSerializable", measurement.kind.rawValue))
+    if (rows.isEmpty()) throw HLError.Unknown(localized("measurement.error.notSerializable", displayName(measurement.kind)))
     // The server remembers an answer by key and path and never by the body, so each half has a key of its own.
     val wires = rows.mapIndexed { index, row ->
         api.send(APIRequest.post<MeasurementWireDTO, _>("/api/measurements", row, idempotencyKey = idempotencyKey.part(index)))

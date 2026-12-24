@@ -45,6 +45,9 @@ class CustomMetricsStore(private val repository: CustomMetricsRepository, privat
         private set
     private var isReloading = false
 
+    /** The names changed, and with them what can be said or tapped outside of the app: "Log <metric> in HealthLog". */
+    var onNamesDidChange: ((List<String>) -> Unit)? = null
+
     // MARK: - Reads
 
     suspend fun load() {
@@ -52,7 +55,11 @@ class CustomMetricsStore(private val repository: CustomMetricsRepository, privat
         isReloading = true
         isLoading = true
         try {
-            metrics = repository.customMetrics().customMetrics
+            val response = repository.customMetrics()
+            val names = response.customMetrics.map { it.name }
+            val namesChanged = names != metrics.map { it.name }
+            metrics = response.customMetrics
+            if (namesChanged) onNamesDidChange?.invoke(names)
             lastError = null
             lastErrorWasDuplicateName = false
         } catch (cancellation: CancellationException) {
@@ -273,4 +280,5 @@ class CustomMetricsStore(private val repository: CustomMetricsRepository, privat
     }
 }
 
+// inlined: HealthLogAppShortcuts, updateAppShortcutParameters: `onNamesDidChange`, for the shortcuts of the system, which come later
 // omitted: seedForTesting: a test fills the store over the network

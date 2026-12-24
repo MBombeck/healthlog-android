@@ -28,6 +28,7 @@ import java.time.Instant
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.cancelAndJoin
+import kotlinx.coroutines.flow.takeWhile
 
 /**
  * What the store writes into the health store of the phone. The sync module
@@ -140,11 +141,10 @@ class MeasurementsStore(
 
     private suspend fun loadCached(swr: SWRCoordinator, limit: Int, force: Boolean, lease: AuthenticatedSessionLease) {
         val loadGeneration = mutationGeneration
-        swr.observe<List<Measurement>>(CacheKey.MeasurementsRecent(limit), forceRevalidate = force) { repo.fetchRecentDirect(limit) }.collect { state ->
-            if (!lease.isCurrent()) {
-                refuse(StoreEffectDiagnostics.Refusal.leaseRetired)
-                return@collect
-            }
+        val stream = swr.observe<List<Measurement>>(CacheKey.MeasurementsRecent(limit), forceRevalidate = force) { repo.fetchRecentDirect(limit) }
+        stream.takeWhile {
+            lease.isCurrent().also { current -> if (!current) refuse(StoreEffectDiagnostics.Refusal.leaseRetired) }
+        }.collect { state ->
             when (state) {
                 is SWRState.Empty -> {
                     isLoading = true
@@ -162,7 +162,12 @@ class MeasurementsStore(
                     if (applied) mirror(state.value, lease)
                 }
                 is SWRState.Failed -> {
-                    state.lastKnown?.let { applyCachedRecent(it, loadGeneration) }
+                    val lastKnown = state.lastKnown
+                    // [lastUpdatedAt] stays: nothing newer came.
+                    if (lastKnown != null && mutationGeneration == loadGeneration) {
+                        recent = lastKnown
+                        isShowingStaleCache = true
+                    }
                     isLoading = false
                     error = state.error
                 }

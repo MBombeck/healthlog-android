@@ -285,7 +285,7 @@ class LabsStore(internal val repository: LabsRepository, private val undo: UndoC
             if (!sessionLease.isCurrent()) return
             if (error is HLError && error.shouldPersistToOutbox) return applyError(error)
             if (labs.none { it.id == id }) {
-                labs = (labs + removed).sortedByDescending { it.takenAt }
+                labs = labs.toMutableList().apply { add(minOf(index, size), removed) }.sortedByDescending { it.takenAt }
                 total += 1
             }
             pendingRestoreIDs = pendingRestoreIDs.filter { it != id }

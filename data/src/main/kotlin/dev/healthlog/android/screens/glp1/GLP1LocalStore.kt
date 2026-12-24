@@ -14,6 +14,7 @@ import java.io.File
 import java.io.IOException
 import java.security.GeneralSecurityException
 import java.time.Instant
+import java.util.Locale
 import java.util.UUID
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
@@ -175,7 +176,7 @@ class GLP1LocalStore(
     ) = update { held ->
         val known = held.pens.firstOrNull { it.serverID == serverID }
         val row = PenInventoryEntrySnapshot(
-            id = known?.id ?: UUID.randomUUID().toString(),
+            id = known?.id ?: UUID.randomUUID().toString().uppercase(Locale.ROOT),
             medicationID = medicationID,
             manufacturer = manufacturer,
             doseStrength = doseStrength,

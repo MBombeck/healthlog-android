@@ -182,8 +182,8 @@ class HLBlockSizesTest(private val variant: CaptureVariant) : ScreenCapture(vari
      * miss that much for every line of text it stacks.
      */
     private fun height(name: String): Double = 1.34 * when (name) {
-        "alarmBanner", "emptyState", "featureDisabled", "statGrid", "statGrid.long" -> 3
-        "card.rows", "row.facts", "row.long", "rowValue.status", "button.long", "row.iconText" -> 2
+        "alarmBanner", "emptyState", "featureDisabled", "statGrid", "statGrid.long", "row.fact.stacks" -> 3
+        "card.rows", "row.facts", "row.long", "rowValue.status", "button.long", "row.iconText", "row.fact.detail" -> 2
         else -> 1
     }
 }

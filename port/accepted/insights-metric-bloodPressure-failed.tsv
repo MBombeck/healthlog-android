@@ -11,8 +11,7 @@
 16 596 370 106	id=insights.bpTimeOfDay.failed role=other
 32 612 321 18	role=staticText label=The time-of-day averages could not be loaded.
 32 638 338 48	id=insights.bpTimeOfDay.retry role=button label=Try again actionable=True
-32 726 338 44	role=button actionable=True
-32 726 338 44	role=staticText label=Show all measurements, No entries
+32 726 338 44	role=button label=Show all measurements, No entries actionable=True
 16 132 370 38	id=hl.errorBanner role=other label=Error value=Server error. We're looking into it. actions=['Try again']
 45 788 312 44	id=hl.periodBar role=other label=Select time range
 45 788 52 44	role=button label=Day actionable=True
@@ -59,8 +58,7 @@
 16 894 370 192	id=insights.bpTimeOfDay.failed role=other
 32 910 338 104	role=staticText label=Die Werte nach Tageszeit konnten nicht geladen werden.
 32 1023 338 48	id=insights.bpTimeOfDay.retry role=button label=Erneut versuchen actionable=True
-32 1111 338 99	role=button actionable=True
-32 1111 338 99	role=staticText label=Alle Messungen anzeigen, Keine Einträge
+32 1111 338 99	role=button label=Alle Messungen anzeigen, Keine Einträge actionable=True
 16 132 370 129	id=hl.errorBanner role=other label=Fehler value=Server-Fehler. Wir prüfen das. actions=['Erneut versuchen']
 147 789 107 35	role=button label=Zeitraum value=Monat actionable=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
@@ -102,8 +100,7 @@
 16 596 370 126	id=insights.bpTimeOfDay.failed role=other
 32 612 338 38	role=staticText label=Die Werte nach Tageszeit konnten nicht geladen werden.
 32 658 338 48	id=insights.bpTimeOfDay.retry role=button label=Erneut versuchen actionable=True
-32 746 338 44	role=button actionable=True
-32 746 338 44	role=staticText label=Alle Messungen anzeigen, Keine Einträge
+32 746 338 44	role=button label=Alle Messungen anzeigen, Keine Einträge actionable=True
 16 132 370 38	id=hl.errorBanner role=other label=Fehler value=Server-Fehler. Wir prüfen das. actions=['Erneut versuchen']
 45 788 312 44	id=hl.periodBar role=other label=Zeitraum auswählen
 45 788 52 44	role=button label=Tag actionable=True
@@ -150,8 +147,7 @@
 16 618 370 110	id=insights.bpTimeOfDay.failed role=other
 32 634 221 22	role=staticText label=시간대별 평균을 불러오지 못했어요.
 32 664 338 48	id=insights.bpTimeOfDay.retry role=button label=다시 시도 actionable=True
-32 752 338 44	role=button actionable=True
-32 752 338 44	role=staticText label=모든 측정값 보기, 기록 없음
+32 752 338 44	role=button label=모든 측정값 보기, 기록 없음 actionable=True
 16 132 370 42	id=hl.errorBanner role=other label=오류 value=서버 오류가 발생했어요. 확인하고 있어요. actions=['다시 시도']
 45 788 312 44	id=hl.periodBar role=other label=기간 선택
 45 788 52 44	role=button label=일 actionable=True

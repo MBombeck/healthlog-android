@@ -2,16 +2,13 @@
 32 172 338 20	role=textField label=e.g. Ozempic actionable=True
 32 232 338 20	role=textField label=e.g. 1.0 mg actionable=True
 16 288 370 15	role=staticText label=Intake tracking heading=True
-32 319 338 76	role=staticText label=Kept as a record: nothing falls due, no reminders, no adherence.
-32 319 338 44	role=staticText label=Track intake
-309 327 61 28	id=med.edit.trackIntake role=switch value=0 actionable=True
+32 319 338 76	id=med.edit.trackIntake role=switch label=Track intake, Kept as a record: nothing falls due, no reminders, no adherence. value=0 actionable=True
 16 428 370 15	role=staticText label=Schedule heading=True
 32 472 72 18	role=staticText label=How often
 277 471 93 20	role=button label=How often value=Every day actionable=True
 16 535 370 15	role=staticText label=Reminder times heading=True
 32 571 88 34	role=button label=Time 1 value=8:00 AM actionable=True
-32 626 338 44	role=button actionable=True
-32 626 338 44	role=staticText label=Add time
+32 626 338 44	role=button label=Add time actionable=True
 16 702 370 15	role=staticText label=Course window heading=True
 32 747 64 18	role=staticText label=Starts on
 242 739 128 34	role=button label=Nov 30, 2026 actionable=True
@@ -44,16 +41,13 @@
 32 183 338 35	role=textField label=z. B. Ozempic actionable=True
 32 264 338 35	role=textField label=z. B. 1,0 mg actionable=True
 16 331 370 30	role=staticText label=Einnahme-Erfassung heading=True
-32 376 338 139	role=staticText label=Nur dokumentiert: nichts wird fällig, keine Erinnerungen, keine Therapietreue.
-32 376 338 44	role=staticText label=Einnahmen erfassen
-309 384 61 28	id=med.edit.trackIntake role=switch value=0 actionable=True
+32 376 338 139	id=med.edit.trackIntake role=switch label=Einnahmen erfassen, Nur dokumentiert: nichts wird fällig, keine Erinnerungen, keine Therapietreue. value=0 actionable=True
 16 547 370 30	role=staticText label=Zeitplan heading=True
 32 599 85 32	role=staticText label=Wie oft
 252 597 118 35	role=button label=Wie oft value=Täglich actionable=True
 16 669 370 30	role=staticText label=Erinnerungszeiten heading=True
 32 715 100 43	role=button label=Zeit 1 value=08:00 actionable=True
-32 774 338 83	role=button actionable=True
-32 774 338 83	role=staticText label=Zeit hinzufügen
+32 774 338 83	role=button label=Zeit hinzufügen actionable=True
 16 889 370 30	role=staticText label=Behandlungszeitraum heading=True
 32 935 136 32	role=staticText label=Beginnt am
 32 971 200 43	role=button label=30. Nov. 2026 actionable=True
@@ -85,16 +79,13 @@
 32 172 338 20	role=textField label=z. B. Ozempic actionable=True
 32 232 338 20	role=textField label=z. B. 1,0 mg actionable=True
 16 288 370 15	role=staticText label=Einnahme-Erfassung heading=True
-32 319 338 76	role=staticText label=Nur dokumentiert: nichts wird fällig, keine Erinnerungen, keine Therapietreue.
-32 319 338 44	role=staticText label=Einnahmen erfassen
-309 327 61 28	id=med.edit.trackIntake role=switch value=0 actionable=True
+32 319 338 76	id=med.edit.trackIntake role=switch label=Einnahmen erfassen, Nur dokumentiert: nichts wird fällig, keine Erinnerungen, keine Therapietreue. value=0 actionable=True
 16 428 370 15	role=staticText label=Zeitplan heading=True
 32 472 51 18	role=staticText label=Wie oft
 298 471 72 20	role=button label=Wie oft value=Täglich actionable=True
 16 535 370 15	role=staticText label=Erinnerungszeiten heading=True
 32 571 70 34	role=button label=Zeit 1 value=08:00 actionable=True
-32 626 338 44	role=button actionable=True
-32 626 338 44	role=staticText label=Zeit hinzufügen
+32 626 338 44	role=button label=Zeit hinzufügen actionable=True
 16 702 370 15	role=staticText label=Behandlungszeitraum heading=True
 32 747 80 18	role=staticText label=Beginnt am
 238 739 132 34	role=button label=30. Nov. 2026 actionable=True
@@ -127,16 +118,13 @@
 32 172 338 25	role=textField label=예: Ozempic actionable=True
 32 233 338 25	role=textField label=예: 1.0 mg actionable=True
 16 290 370 19	role=staticText label=복용 추적 heading=True
-32 325 338 64	role=staticText label=기록용으로만 보관해요: 복용 예정, 알림, 복약 순응도가 없어요.
-32 325 338 44	role=staticText label=복용 추적
-309 333 61 28	id=med.edit.trackIntake role=switch value=0 actionable=True
+32 325 338 64	id=med.edit.trackIntake role=switch label=복용 추적, 기록용으로만 보관해요: 복용 예정, 알림, 복약 순응도가 없어요. value=0 actionable=True
 16 421 370 19	role=staticText label=일정 heading=True
 32 466 28 22	role=staticText label=빈도
 322 465 48 25	role=button label=빈도 value=매일 actionable=True
 16 531 370 19	role=staticText label=알림 시각 heading=True
 32 571 95 34	role=button label=시각 1 value=오전 8:00 actionable=True
-32 626 338 44	role=button actionable=True
-32 626 338 44	role=staticText label=시각 추가
+32 626 338 44	role=button label=시각 추가 actionable=True
 16 702 370 19	role=staticText label=복용 기간 heading=True
 32 748 42 22	role=staticText label=시작일
 217 742 153 34	role=button label=2026년 11월 30일 actionable=True

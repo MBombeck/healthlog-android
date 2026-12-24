@@ -26,6 +26,8 @@ import sys
 
 PORT = pathlib.Path(__file__).resolve().parent
 COLUMNS = ["kind", "capture", "what", "reason"]
+# The other kinds in the list belong to wiring.py, shown.py and flows.py.
+KINDS = ("silent", "nameless", "restless", "unseen")
 # These hold one moment of a movement, or test the capture itself.
 OF_THE_TESTS = re.compile(r"(motion|reduced|keyboard|example|harness|sheet-test|add-medication-test)")
 
@@ -67,7 +69,7 @@ def findings(folder):
             continue
         probe = json.loads(path.read_text(encoding="utf-8"))
         for what, runs in (probe.get("scroll") or {}).items():
-            yield "restless", name, what, f"ran {runs} times in {probe['frames']} frames of one motion"
+            yield "restless", name, what, f"ran in {runs} of {probe['frames']} frames of one motion"
         for touch in probe["touches"]:
             what = f"{touch['role']} {touch['what']}"
             if touch["effect"] == "none":
@@ -75,12 +77,13 @@ def findings(folder):
             elif touch["effect"].startswith("failed"):
                 yield "silent", name, what, touch["effect"]
             for where, runs in touch.get("restless", {}).items():
-                yield "restless", name, where, f"ran {runs} times after a touch on {what}"
+                yield "restless", name, where, f"ran in {runs} frames after a touch on {what}"
         if probe.get("stopped"):
             yield "unseen", name, "the rest of the screen", probe["stopped"]
 
 
 def check(folder, exceptions):
+    exceptions = [row for row in exceptions if row["kind"] in KINDS]
     found, used, wrong = list(findings(folder)), set(), collections.OrderedDict()
     for kind, capture, what, detail in found:
         hits = [n for n, row in enumerate(exceptions) if row["kind"] == kind and fnmatch.fnmatchcase(capture, row["capture"])
@@ -88,14 +91,14 @@ def check(folder, exceptions):
         used.update(hits)
         if not hits:
             wrong.setdefault((kind, what, detail if kind != "restless" else ""), []).append(capture)
-    lines = [f"{kind}: {what}: {detail or 'runs again and again while something moves'} ({places[0]}{f' and {len(places) - 1} more' if len(places) > 1 else ''})"
+    lines = [f"{kind}: {what}: {detail or 'runs again in every other frame while something moves'} ({places[0]}{f' and {len(places) - 1} more' if len(places) > 1 else ''})"
              for (kind, what, detail), places in wrong.items()]
     # Whether a line is still needed only a run with every module and every probe can say.
     touched = len(list(pathlib.Path(folder).glob("**/captures/*/probe/touch.json")))
     stale = [f"probes.tsv: {row['kind']} {row['capture']} {row['what']}: no longer needed, take the line out"
              for n, row in enumerate(exceptions) if n not in used and (row["kind"] == "nameless" or touched > 100)]
     counts = collections.Counter(kind for kind, *_ in found)
-    return lines + stale, f"{touched} screens touched, " + ", ".join(f"{counts[kind]} {kind}" for kind in ("silent", "nameless", "restless", "unseen"))
+    return lines + stale, f"{touched} screens touched, " + ", ".join(f"{counts[kind]} {kind}" for kind in KINDS)
 
 
 def main():

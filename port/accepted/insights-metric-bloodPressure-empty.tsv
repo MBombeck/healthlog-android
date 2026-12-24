@@ -6,8 +6,7 @@
 16 314 370 86	id=insights.bpTimeOfDay role=other
 16 322 370 20	role=staticText label=By time of day heading=True
 32 366 338 18	id=insights.bpTimeOfDay.empty role=staticText label=No complete readings in this range.
-32 424 338 44	role=button actionable=True
-32 424 338 44	role=staticText label=Show all measurements, No entries
+32 424 338 44	role=button label=Show all measurements, No entries actionable=True
 45 788 312 44	id=hl.periodBar role=other label=Select time range
 45 788 52 44	role=button label=Day actionable=True
 97 788 52 44	role=button label=Week actionable=True
@@ -38,8 +37,7 @@
 16 405 370 187	id=insights.bpTimeOfDay role=other
 16 413 370 35	role=staticText label=Nach Tageszeit heading=True
 32 472 338 104	id=insights.bpTimeOfDay.empty role=staticText label=Keine vollständigen Messungen in diesem Zeitraum.
-32 616 338 99	role=button actionable=True
-32 616 338 99	role=staticText label=Alle Messungen anzeigen, Keine Einträge
+32 616 338 99	role=button label=Alle Messungen anzeigen, Keine Einträge actionable=True
 147 789 107 35	role=button label=Zeitraum value=Monat actionable=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 16 128 184 49	text=Blutdruck
@@ -59,8 +57,7 @@
 16 314 370 106	id=insights.bpTimeOfDay role=other
 16 322 370 20	role=staticText label=Nach Tageszeit heading=True
 32 366 338 38	id=insights.bpTimeOfDay.empty role=staticText label=Keine vollständigen Messungen in diesem Zeitraum.
-32 444 338 44	role=button actionable=True
-32 444 338 44	role=staticText label=Alle Messungen anzeigen, Keine Einträge
+32 444 338 44	role=button label=Alle Messungen anzeigen, Keine Einträge actionable=True
 45 788 312 44	id=hl.periodBar role=other label=Zeitraum auswählen
 45 788 52 44	role=button label=Tag actionable=True
 97 788 52 44	role=button label=Woche actionable=True
@@ -91,8 +88,7 @@
 16 324 370 95	id=insights.bpTimeOfDay role=other
 16 332 370 25	role=staticText label=시간대별 heading=True
 32 380 338 22	id=insights.bpTimeOfDay.empty role=staticText label=이 기간에 완전한 측정값이 없어요.
-32 442 338 44	role=button actionable=True
-32 442 338 44	role=staticText label=모든 측정값 보기, 기록 없음
+32 442 338 44	role=button label=모든 측정값 보기, 기록 없음 actionable=True
 45 788 312 44	id=hl.periodBar role=other label=기간 선택
 45 788 52 44	role=button label=일 actionable=True
 97 788 52 44	role=button label=주 actionable=True

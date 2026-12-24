@@ -53,3 +53,17 @@ unshown	*	onboarding.serverURLContinueAnyway	a state without a capture since the
 unshown	*	onboarding.serverURLRetry	a state without a capture since the first screens; still to be taken
 unshown	*	related.retry	a state without a capture since the first screens; still to be taken
 nameless	*	medications.card.compliance.*	the server says "not applicable" and sends a rate of 0 all the same: an empty button without height, on iOS as well
+silent	mfa-enrollment-gate	Button mfaEnroll.recheckButton	the capture shows the gate alone; the root view behind it asks the server again
+silent	onboarding-server-headers	Button serverAccessHeaders.preset.cloudflare	the capture has added its names already, and a preset is not added twice, as on iOS
+silent	disclaimer-ack	Button disclaimer.ack.*	the capture shows the notice alone; SignInFlowTest walks through both ways out of it
+silent	onboarding-trust-boundary	Button onboarding.trustboundary.*	the capture shows the question alone; the step behind it takes the answer
+silent	onboarding-lookup-fehler	Button onboarding.route.retry	the capture shows the step alone; the flow behind it asks again
+silent	onboarding-auth-password	Button onboarding.changeServerCTA	the capture shows the step alone; the flow behind it goes back to the address
+silent	insights-metric-bloodPressure*	Button Show all measurements*	the capture shows the page without its tab; shell-blood-pressure touches the row in the app
+silent	insights-metric-bloodPressure*	Button chart.context.open	the capture shows the page without its tab, which opens the record
+silent	insights-metric-bloodPressure*	Button BackButton	the capture shows the page without the stack it is pushed on
+silent	blocks-*	*	the gallery shows the blocks, there is no page behind them
+silent	sheet-*	*	the gallery shows the blocks, there is no page behind them
+unseen	25a-meds-end	the rest of the screen	its steps open two lists that are open the second time; 25a-meds-top touches the same controls
+unseen	25a-meds-menu	the rest of the screen	a menu lies over the page; 25a-meds-top touches the same controls
+unseen	insights-metric-bloodPressure-sixMonths	the rest of the screen	its steps wait for a period that is chosen the second time; the other captures of the page touch the same controls

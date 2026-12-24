@@ -1,8 +1,7 @@
 # englishDark
 32 152 338 44	role=staticText label=Systolisch, 128 mmHg
 32 212 338 44	role=staticText label=Diastolisch, 82 mmHg
-32 288 338 44	role=button actionable=True
-32 288 338 44	role=staticText label=Token anlegen
+32 288 338 44	role=button label=Token anlegen actionable=True
 32 348 44 44	role=button label=Remove actionable=True
 84 348 286 44	role=staticText label=08:00
 123 90 156 20	role=staticText label=Blutdruck eintragen heading=True
@@ -27,8 +26,7 @@
 # germanLargestFont
 32 152 338 71	role=staticText label=Systolisch, 128 mmHg
 32 239 338 71	role=staticText label=Diastolisch, 82 mmHg
-32 342 338 83	role=button actionable=True
-32 342 338 83	role=staticText label=Token anlegen
+32 342 338 83	role=button label=Token anlegen actionable=True
 32 441 44 44	role=button label=Entfernen actionable=True
 84 441 286 44	role=staticText label=08:00
 123 90 156 20	role=staticText label=Blutdruck eintragen heading=True
@@ -52,8 +50,7 @@
 # germanLight
 32 152 338 44	role=staticText label=Systolisch, 128 mmHg
 32 212 338 44	role=staticText label=Diastolisch, 82 mmHg
-32 288 338 44	role=button actionable=True
-32 288 338 44	role=staticText label=Token anlegen
+32 288 338 44	role=button label=Token anlegen actionable=True
 32 348 44 44	role=button label=Entfernen actionable=True
 84 348 286 44	role=staticText label=08:00
 123 90 156 20	role=staticText label=Blutdruck eintragen heading=True
@@ -78,8 +75,7 @@
 # koreanLight
 32 152 338 44	role=staticText label=Systolisch, 128 mmHg
 32 212 338 44	role=staticText label=Diastolisch, 82 mmHg
-32 288 338 44	role=button actionable=True
-32 288 338 44	role=staticText label=Token anlegen
+32 288 338 44	role=button label=Token anlegen actionable=True
 32 348 44 44	role=button label=삭제 actionable=True
 84 348 286 44	role=staticText label=08:00
 123 90 156 20	role=staticText label=Blutdruck eintragen heading=True

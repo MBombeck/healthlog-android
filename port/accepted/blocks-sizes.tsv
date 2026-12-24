@@ -33,8 +33,7 @@
 0 670 338 44	id=size.row.settings role=other
 0 670 338 44	role=staticText label=Server, Version, 1.50.2
 0 714 338 44	id=size.row.action role=other
-0 714 338 44	role=button actionable=True
-0 714 338 44	role=staticText label=Datenschutzerklärung
+0 714 338 44	role=button label=Datenschutzerklärung actionable=True
 0 758 338 38	id=size.row.iconText role=other
 0 758 338 38	role=staticText label=Die Erinnerung kommt zur geplanten Zeit und bleibt, bis du sie beantwortest.
 0 796 53 18	id=size.value.row role=other

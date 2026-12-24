@@ -9,12 +9,9 @@
 16 407 370 44	id=onboarding.serverURLAccessHeaders role=button label=Advanced value=Expanded actionable=True
 32 479 338 18	role=staticText label=Presets heading=True
 32 509 338 38	role=staticText label=Fills in the header names. Paste the values from your proxy.
-32 567 338 44	id=serverAccessHeaders.preset.cloudflare role=button actionable=True
-32 567 338 44	role=staticText label=Cloudflare Access
-32 627 338 44	id=serverAccessHeaders.preset.pangolin role=button actionable=True
-32 627 338 44	role=staticText label=Pangolin
-32 687 338 44	id=serverAccessHeaders.addCustom role=button actionable=True
-32 687 338 44	role=staticText label=Other header
+32 567 338 44	id=serverAccessHeaders.preset.cloudflare role=button label=Cloudflare Access actionable=True
+32 627 338 44	id=serverAccessHeaders.preset.pangolin role=button label=Pangolin actionable=True
+32 687 338 44	id=serverAccessHeaders.addCustom role=button label=Other header actionable=True
 32 771 338 18	role=staticText label=Headers heading=True
 44 825 44 44	role=button label=Remove actionable=True
 96 837 262 20	id=serverAccessHeaders.name role=textField label=Name value=CF-Access-Client-Id actionable=True
@@ -22,8 +19,7 @@
 44 934 44 44	role=button label=Remove actionable=True
 96 946 262 20	id=serverAccessHeaders.name role=textField label=Name value=CF-Access-Client-Secret actionable=True
 44 982 314 20	id=serverAccessHeaders.value role=secureTextField label=Value actionable=True
-32 1030 338 44	role=staticText label=Show values
-309 1038 61 28	id=serverAccessHeaders.showValues role=switch value=0 actionable=True
+32 1030 338 44	id=serverAccessHeaders.showValues role=switch label=Show values value=0 actionable=True
 32 1090 338 62	role=staticText label=Sent only to your HealthLog server and kept encrypted on this device. Sign-in in the browser (SSO, passkeys) cannot carry them, so your proxy has to let the browser through on its own.
 20 1216 362 56	id=onboarding.serverURLContinue role=button label=Continue actionable=True
 20 158 149 33	text=Your server lines=1
@@ -65,12 +61,9 @@
 16 577 370 44	id=onboarding.serverURLAccessHeaders role=button label=Erweitert value=Ausgeklappt actionable=True
 32 649 109 32	role=staticText label=Vorlagen heading=True
 32 693 338 104	role=staticText label=Trägt die Namen der Header ein. Die Werte kopierst du aus deinem Proxy.
-32 818 338 83	id=serverAccessHeaders.preset.cloudflare role=button actionable=True
-32 818 338 83	role=staticText label=Cloudflare Access
-32 917 338 83	id=serverAccessHeaders.preset.pangolin role=button actionable=True
-32 917 338 83	role=staticText label=Pangolin
-32 1016 338 83	id=serverAccessHeaders.addCustom role=button actionable=True
-32 1016 338 83	role=staticText label=Anderer Header
+32 818 338 83	id=serverAccessHeaders.preset.cloudflare role=button label=Cloudflare Access actionable=True
+32 917 338 83	id=serverAccessHeaders.preset.pangolin role=button label=Pangolin actionable=True
+32 1016 338 83	id=serverAccessHeaders.addCustom role=button label=Anderer Header actionable=True
 32 1139 90 32	role=staticText label=Header heading=True
 44 1207 44 44	role=button label=Entfernen actionable=True
 96 1212 262 35	id=serverAccessHeaders.name role=textField label=Name value=CF-Access-Client-Id actionable=True
@@ -78,8 +71,7 @@
 44 1330 44 44	role=button label=Entfernen actionable=True
 96 1335 262 35	id=serverAccessHeaders.name role=textField label=Name value=CF-Access-Client-Secret actionable=True
 44 1378 314 35	id=serverAccessHeaders.value role=secureTextField label=Wert actionable=True
-32 1441 338 44	role=staticText label=Werte anzeigen
-309 1449 61 28	id=serverAccessHeaders.showValues role=switch value=0 actionable=True
+32 1441 338 44	id=serverAccessHeaders.showValues role=switch label=Werte anzeigen value=0 actionable=True
 32 1501 338 253	role=staticText label=Gehen nur an deinen HealthLog-Server und liegen verschlüsselt auf diesem Gerät. Die Anmeldung im Browser (SSO, Passkeys) kann sie nicht mitschicken, dafür muss dein Proxy den Browser selbst durchlassen.
 20 1817 362 56	id=onboarding.serverURLContinue role=button label=Weiter actionable=True
 20 158 201 45	text=Dein Server lines=1
@@ -120,12 +112,9 @@
 16 407 370 44	id=onboarding.serverURLAccessHeaders role=button label=Erweitert value=Ausgeklappt actionable=True
 32 479 338 18	role=staticText label=Vorlagen heading=True
 32 509 338 38	role=staticText label=Trägt die Namen der Header ein. Die Werte kopierst du aus deinem Proxy.
-32 567 338 44	id=serverAccessHeaders.preset.cloudflare role=button actionable=True
-32 567 338 44	role=staticText label=Cloudflare Access
-32 627 338 44	id=serverAccessHeaders.preset.pangolin role=button actionable=True
-32 627 338 44	role=staticText label=Pangolin
-32 687 338 44	id=serverAccessHeaders.addCustom role=button actionable=True
-32 687 338 44	role=staticText label=Anderer Header
+32 567 338 44	id=serverAccessHeaders.preset.cloudflare role=button label=Cloudflare Access actionable=True
+32 627 338 44	id=serverAccessHeaders.preset.pangolin role=button label=Pangolin actionable=True
+32 687 338 44	id=serverAccessHeaders.addCustom role=button label=Anderer Header actionable=True
 32 771 338 18	role=staticText label=Header heading=True
 44 825 44 44	role=button label=Entfernen actionable=True
 96 837 262 20	id=serverAccessHeaders.name role=textField label=Name value=CF-Access-Client-Id actionable=True
@@ -133,8 +122,7 @@
 44 934 44 44	role=button label=Entfernen actionable=True
 96 946 262 20	id=serverAccessHeaders.name role=textField label=Name value=CF-Access-Client-Secret actionable=True
 44 982 314 20	id=serverAccessHeaders.value role=secureTextField label=Wert actionable=True
-32 1030 338 44	role=staticText label=Werte anzeigen
-309 1038 61 28	id=serverAccessHeaders.showValues role=switch value=0 actionable=True
+32 1030 338 44	id=serverAccessHeaders.showValues role=switch label=Werte anzeigen value=0 actionable=True
 32 1090 338 62	role=staticText label=Gehen nur an deinen HealthLog-Server und liegen verschlüsselt auf diesem Gerät. Die Anmeldung im Browser (SSO, Passkeys) kann sie nicht mitschicken, dafür muss dein Proxy den Browser selbst durchlassen.
 20 1216 362 56	id=onboarding.serverURLContinue role=button label=Weiter actionable=True
 20 158 151 33	text=Dein Server lines=1
@@ -176,12 +164,9 @@
 16 431 370 44	id=onboarding.serverURLAccessHeaders role=button label=고급 value=펼침 actionable=True
 32 503 338 22	role=staticText label=프리셋 heading=True
 32 537 338 42	role=staticText label=헤더 이름을 채워 줘요. 값은 프록시에서 복사해 붙여 넣으세요.
-32 600 338 44	id=serverAccessHeaders.preset.cloudflare role=button actionable=True
-32 600 338 44	role=staticText label=Cloudflare Access
-32 660 338 44	id=serverAccessHeaders.preset.pangolin role=button actionable=True
-32 660 338 44	role=staticText label=Pangolin
-32 720 338 44	id=serverAccessHeaders.addCustom role=button actionable=True
-32 720 338 44	role=staticText label=기타 헤더
+32 600 338 44	id=serverAccessHeaders.preset.cloudflare role=button label=Cloudflare Access actionable=True
+32 660 338 44	id=serverAccessHeaders.preset.pangolin role=button label=Pangolin actionable=True
+32 720 338 44	id=serverAccessHeaders.addCustom role=button label=기타 헤더 actionable=True
 32 804 338 22	role=staticText label=헤더 heading=True
 44 862 44 44	role=button label=삭제 actionable=True
 96 874 262 20	id=serverAccessHeaders.name role=textField label=이름 value=CF-Access-Client-Id actionable=True
@@ -189,8 +174,7 @@
 44 975 44 44	role=button label=삭제 actionable=True
 96 987 262 20	id=serverAccessHeaders.name role=textField label=이름 value=CF-Access-Client-Secret actionable=True
 44 1023 314 25	id=serverAccessHeaders.value role=secureTextField label=값 actionable=True
-32 1076 338 44	role=staticText label=값 표시
-309 1084 61 28	id=serverAccessHeaders.showValues role=switch value=0 actionable=True
+32 1076 338 44	id=serverAccessHeaders.showValues role=switch label=값 표시 value=0 actionable=True
 32 1136 338 50	role=staticText label=내 HealthLog 서버로만 전송되고 이 기기에 암호화되어 보관돼요. 브라우저 로그인(SSO, 패스키)에는 이 헤더를 함께 보낼 수 없으므로, 프록시가 브라우저를 따로 통과시켜야 해요.
 20 1250 362 56	id=onboarding.serverURLContinue role=button label=계속 actionable=True
 20 158 85 41	text=내 서버 lines=1

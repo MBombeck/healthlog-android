@@ -9,8 +9,7 @@
 16 643 370 64	role=staticText label=Do not make health decisions based on this app alone. If you have symptoms or questions about your values, consult a physician.
 32 743 338 18	role=staticText label=Where our reference values come from heading=True
 32 786 338 58	role=staticText label=Every range, score and explanation in HealthLog is cited. You can read the sources now or later under More > Medical sources.
-32 852 338 44	id=disclaimer.ack.sourcesLink role=button actionable=True
-32 852 338 44	role=staticText label=View sources
+32 852 338 44	id=disclaimer.ack.sourcesLink role=button label=View sources actionable=True
 16 932 370 14	role=staticText label=In an emergency, call your local emergency number.
 16 776 370 56	id=disclaimer.ack.confirm role=button label=I understand actionable=True
 138 74 127 20	role=staticText label=Before you start heading=True
@@ -42,8 +41,7 @@
 16 1478 370 261	role=staticText label=Triff keine gesundheitlichen Entscheidungen allein auf Basis dieser App. Bei Beschwerden oder Fragen zu deinen Werten wende dich an eine Ärztin oder einen Arzt.
 32 1775 338 68	role=staticText label=Woher unsere Referenzwerte kommen heading=True
 32 1867 338 212	role=staticText label=Jeder Bereich, Score und jede Erklärung in HealthLog ist belegt. Du kannst die Quellen jetzt lesen oder später unter Mehr > Medizinische Quellen.
-32 2088 338 70	id=disclaimer.ack.sourcesLink role=button actionable=True
-32 2088 338 70	role=staticText label=Quellen ansehen
+32 2088 338 70	id=disclaimer.ack.sourcesLink role=button label=Quellen ansehen actionable=True
 16 2193 370 29	role=staticText label=Im Notfall wähle den lokalen Notruf.
 16 776 370 56	id=disclaimer.ack.confirm role=button label=Verstanden actionable=True
 133 74 137 20	role=staticText label=Bevor du loslegst heading=True
@@ -77,8 +75,7 @@
 16 709 370 86	role=staticText label=Triff keine gesundheitlichen Entscheidungen allein auf Basis dieser App. Bei Beschwerden oder Fragen zu deinen Werten wende dich an eine Ärztin oder einen Arzt.
 32 831 338 18	role=staticText label=Woher unsere Referenzwerte kommen heading=True
 32 874 338 78	role=staticText label=Jeder Bereich, Score und jede Erklärung in HealthLog ist belegt. Du kannst die Quellen jetzt lesen oder später unter Mehr > Medizinische Quellen.
-32 960 338 44	id=disclaimer.ack.sourcesLink role=button actionable=True
-32 960 338 44	role=staticText label=Quellen ansehen
+32 960 338 44	id=disclaimer.ack.sourcesLink role=button label=Quellen ansehen actionable=True
 16 1040 370 14	role=staticText label=Im Notfall wähle den lokalen Notruf.
 16 776 370 56	id=disclaimer.ack.confirm role=button label=Verstanden actionable=True
 133 74 137 20	role=staticText label=Bevor du loslegst heading=True
@@ -110,8 +107,7 @@
 16 584 370 69	role=staticText label=이 앱만으로 건강 관련 결정을 내리지 마세요. 증상이 있거나 수치에 대해 궁금한 점이 있으면 의사와 상담하세요.
 32 689 338 22	role=staticText label=참고 값의 출처 heading=True
 32 735 338 62	role=staticText label=HealthLog의 모든 범위, 점수, 설명에는 출처가 있어요. 출처는 지금 보거나 나중에 더 보기 > 의학 출처에서 볼 수 있어요.
-32 805 338 44	id=disclaimer.ack.sourcesLink role=button actionable=True
-32 805 338 44	role=staticText label=출처 보기
+32 805 338 44	id=disclaimer.ack.sourcesLink role=button label=출처 보기 actionable=True
 16 885 370 18	role=staticText label=응급 상황에서는 지역 응급 번호로 전화하세요.
 16 776 370 56	id=disclaimer.ack.confirm role=button label=확인 actionable=True
 152 72 98 25	role=staticText label=시작하기 전에 heading=True

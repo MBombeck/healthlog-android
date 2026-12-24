@@ -24,8 +24,7 @@
 32 1 338 44	role=staticText label=Unscheduled
 32 61 338 44	role=staticText label=Missed
 32 121 338 44	role=staticText label=Skipped
-32 181 338 44	id=med.history.showAll role=button actionable=True
-32 181 338 44	role=staticText label=Show all entries, 7 entries in the period
+32 181 338 44	id=med.history.showAll role=button label=Show all entries, 7 entries in the period actionable=True
 16 257 370 20	role=staticText label=Supply heading=True
 16 285 370 180	id=medications.detail.inventory role=other
 32 293 338 44	role=staticText label=9 of 30 doses left, Plus 4 units in expired containers
@@ -38,8 +37,7 @@
 32 644 338 44	id=med.courses.row.c1 role=button label=Jan 10, 2025 to Dec 20, 2025, Ended on Dec 20, 2025 at 6:30 PM actionable=True
 32 696 338 48	id=med.courses.start role=button label=Start a new treatment actionable=True
 32 792 338 18	role=staticText label=Related heading=True
-32 830 338 44	id=related.row.medication role=button actionable=True
-32 830 338 44	role=staticText label=Medication, Naproxen, May 11, 2026
+32 830 338 44	id=related.row.medication role=button label=Medication, Naproxen, May 11, 2026 actionable=True
 32 890 338 44	id=related.row.encounter role=staticText label=Visit, Hausarzt, Nov 3, 2026
 165 74 73 20	role=staticText label=Lisinopril heading=True
 16 62 44 44	id=BackButton role=button label=Back actionable=True
@@ -138,8 +136,7 @@
 32 -712 338 162	role=staticText label=Außerplanmäßig
 32 -534 338 65	role=staticText label=Verpasst
 32 -453 338 96	role=staticText label=Übersprungen
-32 -342 338 63	id=med.history.showAll role=button actionable=True
-32 -342 338 63	role=staticText label=Alle Einträge anzeigen, 7 Einträge im Zeitraum
+32 -342 338 63	id=med.history.showAll role=button label=Alle Einträge anzeigen, 7 Einträge im Zeitraum actionable=True
 16 -247 370 35	role=staticText label=Bestand heading=True
 16 -204 370 448	id=medications.detail.inventory role=other
 32 -196 338 133	role=staticText label=9 von 30 Dosen übrig, Dazu 4 Einheiten in abgelaufenen Packungen
@@ -152,8 +149,7 @@
 32 456 338 131	id=med.courses.row.c1 role=button label=10. Jan. 2025 bis 20. Dez. 2025, Beendet am 20. Dez. 2025 um 18:30 actionable=True
 32 595 338 77	id=med.courses.start role=button label=Neue Behandlung starten actionable=True
 32 720 121 32	role=staticText label=Verknüpft heading=True
-32 773 338 101	id=related.row.medication role=button actionable=True
-32 773 338 101	role=staticText label=Medikament, Naproxen, 11. Mai 2026
+32 773 338 101	id=related.row.medication role=button label=Medikament, Naproxen, 11. Mai 2026 actionable=True
 32 890 338 101	id=related.row.encounter role=staticText label=Termin, Hausarzt, 3. Nov. 2026
 165 74 73 20	role=staticText label=Lisinopril heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
@@ -256,8 +252,7 @@
 32 -5 338 50	role=staticText label=Außerplanmäßig
 32 61 338 44	role=staticText label=Verpasst
 32 121 338 44	role=staticText label=Übersprungen
-32 181 338 44	id=med.history.showAll role=button actionable=True
-32 181 338 44	role=staticText label=Alle Einträge anzeigen, 7 Einträge im Zeitraum
+32 181 338 44	id=med.history.showAll role=button label=Alle Einträge anzeigen, 7 Einträge im Zeitraum actionable=True
 16 257 370 20	role=staticText label=Bestand heading=True
 16 285 370 180	id=medications.detail.inventory role=other
 32 293 338 44	role=staticText label=9 von 30 Dosen übrig, Dazu 4 Einheiten in abgelaufenen Packungen
@@ -270,8 +265,7 @@
 32 644 338 44	id=med.courses.row.c1 role=button label=10. Jan. 2025 bis 20. Dez. 2025, Beendet am 20. Dez. 2025 um 18:30 actionable=True
 32 696 338 48	id=med.courses.start role=button label=Neue Behandlung starten actionable=True
 32 792 338 18	role=staticText label=Verknüpft heading=True
-32 830 338 44	id=related.row.medication role=button actionable=True
-32 830 338 44	role=staticText label=Medikament, Naproxen, 11. Mai 2026
+32 830 338 44	id=related.row.medication role=button label=Medikament, Naproxen, 11. Mai 2026 actionable=True
 32 890 338 44	id=related.row.encounter role=staticText label=Termin, Hausarzt, 3. Nov. 2026
 165 74 73 20	role=staticText label=Lisinopril heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
@@ -370,8 +364,7 @@
 32 -11 338 44	role=staticText label=일정 외
 32 49 338 44	role=staticText label=놓침
 32 109 338 44	role=staticText label=건너뜀
-32 169 338 44	id=med.history.showAll role=button actionable=True
-32 169 338 44	role=staticText label=모든 기록 보기, 기간 내 기록 7개
+32 169 338 44	id=med.history.showAll role=button label=모든 기록 보기, 기간 내 기록 7개 actionable=True
 16 245 370 25	role=staticText label=재고 heading=True
 16 277 370 180	id=medications.detail.inventory role=other
 32 285 338 44	role=staticText label=30회분 중 9회분 남음, 그 외 유효기간이 지난 용기에 4단위
@@ -384,8 +377,7 @@
 32 640 338 44	id=med.courses.row.c1 role=button label=2025년 1월 10일부터 2025년 12월 20일까지, 2025년 12월 20일 오후 6:30에 종료됨 actionable=True
 32 692 338 48	id=med.courses.start role=button label=새 복용 기간 시작 actionable=True
 32 788 338 22	role=staticText label=관련 항목 heading=True
-32 830 338 44	id=related.row.medication role=button actionable=True
-32 830 338 44	role=staticText label=약, Naproxen, 2026년 5월 11일
+32 830 338 44	id=related.row.medication role=button label=약, Naproxen, 2026년 5월 11일 actionable=True
 32 890 338 44	id=related.row.encounter role=staticText label=진료, Hausarzt, 2026년 11월 3일
 165 74 73 20	role=staticText label=Lisinopril heading=True
 16 62 44 44	id=BackButton role=button label=뒤로 actionable=True

@@ -8,7 +8,8 @@
 No picture of the iPhone is needed for this. A `Text("key")` with a role or a
 font names its size, weight and colour; `.frame(minHeight: 44)` in front of an
 identifier names a height; `VStack(spacing: 12)` around two things that can be
-found again names a gap. What is computed on the iPhone (a style that comes from
+found again names a gap. A word that also stands elsewhere is only wrong when no
+capture shows it as its source says. What is computed on the iPhone (a style that comes from
 outside, a text with a condition) says nothing here and is left to treediff.py.
 Only files that are ported count. A difference that is meant has a line in
 port/reference/accepted.tsv, with the kind "font", "color", "height" or "gap"
@@ -34,6 +35,8 @@ WEIGHTS = {"ultraLight": 100, "thin": 200, "light": 300, "regular": 400, "medium
 # Only these two show the sizes as they are written: the others are scaled or in a script with widths of its own.
 PLAIN = {"germanLight": "de", "englishDark": "en"}
 SLACK = 0.6
+# The gallery of the blocks and the tests of the captures show words that belong to no screen.
+OF_NO_SCREEN = re.compile(r"(blocks|sheet|harness|example|motion|reduced|keyboard|refresh|date-picker|add-medication-test)")
 # What a building block sets its words in: (label of the argument, the modifiers its Swift file puts on the text).
 ROW_TITLE = [("font", ".hlSubhead.weight(.medium)"), ("foregroundStyle", "HLText.primary")]
 BLOCKS = {
@@ -230,6 +233,8 @@ class Reader:
             title, modifiers = self.title(call)
             if title:
                 size, weight, color = self.style(modifiers, (None, None, None))
+                if re.search(r"\.destructive\b|[tT]int", call.arguments):
+                    color = None
                 found.append(Expectation("font", where, title, (size, weight)))
                 found.append(Expectation("color", where, title, color or ()))
             if identifier := self.identifier(call):
@@ -284,8 +289,13 @@ def close(one, other):
     return all(abs(a - b) <= 2 for a, b in zip(one, other))
 
 
-def problems_in(screen, variant, reader, found):
-    """(kind, what, expected, found, where) of one capture. `screen` is the JSON beside the picture."""
+def problems_in(screen, variant, reader, found, fitting=None):
+    """(kind, what, expected, found, where) of one capture. `screen` is the JSON beside the picture.
+
+    `fitting` collects what was found as expected. A word also stands elsewhere, as the title of the bar or on a
+    button, so a text is only wrong when no capture shows it in the style its source names.
+    """
+    fitting = set() if fitting is None else fitting
     language, look, by_text = PLAIN[variant], variant == "englishDark", collections.defaultdict(list)
     for entry in screen["texts"]:
         by_text[tree.words(entry["text"])].append(entry)
@@ -305,39 +315,50 @@ def problems_in(screen, variant, reader, found):
             values = [e.value for e in said]
             for entry in entries:
                 if kind == "font" and "size" in entry and all(None not in v for v in values):
-                    if not any(abs(entry["size"] - size) < 0.3 and entry["weight"] == weight for size, weight in values):
-                        yield kind, what, " or ".join(f"{s:g}/{w}" for s, w in dict.fromkeys(values)), f"{entry['size']:g}/{entry['weight']}", where
+                    if any(abs(entry["size"] - size) < 0.3 and entry.get("weight", 400) == weight for size, weight in values):
+                        fitting.add((kind, what, variant))
+                    else:
+                        yield kind, what, " or ".join(f"{s:g}/{w}" for s, w in dict.fromkeys(values)), f"{entry['size']:g}/{entry.get('weight', 400)}", where
                 if kind == "color" and "color" in entry and all(values):
-                    if not any(close(shade(entry["color"]), pair[look]) for pair in values):
+                    if any(close(shade(entry["color"]), pair[look]) for pair in values):
+                        fitting.add((kind, what, variant))
+                    else:
                         yield kind, what, " or ".join("%02X%02X%02X/%d" % pair[look] for pair in dict.fromkeys(values)), entry["color"], where
         elif kind == "height":
             for frame in frames(f"#{what}"):
                 height = frame["height"]
-                if not any(height >= least - SLACK if label == "minHeight" else abs(height - least) <= SLACK for label, least in (e.value for e in said)):
+                if any(height >= least - SLACK if label == "minHeight" else abs(height - least) <= SLACK for label, least in (e.value for e in said)):
+                    fitting.add((kind, what, variant))
+                else:
                     yield kind, what, " or ".join(f"{label} {least:g}" for label, least in dict.fromkeys(e.value for e in said)), f"{height:g}", where
         else:
             above, below = (frames(name) for name in what.split(" | "))
             # Shown twice, nobody can say which belongs to which.
             if len(above) == len(below) == 1:
                 gap = below[0]["y"] - above[0]["y"] - above[0]["height"]
-                if not any(abs(gap - e.value[0]) <= SLACK for e in said):
+                if any(abs(gap - e.value[0]) <= SLACK for e in said):
+                    fitting.add((kind, what, variant))
+                else:
                     yield kind, what, " or ".join(f"{e.value[0]:g}" for e in said), f"{gap:.1f}", where
 
 
 def check(ios, folder, port=portmap.PORT):
     reader, found = read(ios, port)
-    accepted, wrong, looked = treediff.table("accepted"), collections.defaultdict(list), 0
+    accepted, wrong, looked, fitting = treediff.table("accepted"), collections.defaultdict(list), 0, set()
     for path in sorted(pathlib.Path(folder).glob("**/captures/*/*.json")):
-        if path.stem not in PLAIN:
+        if path.stem not in PLAIN or OF_NO_SCREEN.match(path.parent.name):
             continue
         looked += 1
-        for kind, what, expected, here, where in problems_in(tree.load(path), path.stem, reader, found):
+        for kind, what, expected, here, where in problems_in(tree.load(path), path.stem, reader, found, fitting):
             if not any(treediff.fits(row, path.parent.name, path.stem, treediff.Difference(kind, what)) for row in accepted):
                 wrong[kind, what, expected, here, where].append(f"{path.parent.name}/{path.stem}")
     lines = [f"{where}: {kind} of {what!r}: {expected} in Swift, {here} here ({places[0]}{f' and {len(places) - 1} more' if len(places) > 1 else ''})"
-             for (kind, what, expected, here, where), places in sorted(wrong.items(), key=str)]
+             for (kind, what, expected, here, where), places in sorted(wrong.items(), key=str)
+             if kind in ("height", "gap") or not any((kind, what, place.rsplit("/", 1)[1]) in fitting for place in places)]
     counts = collections.Counter(kind for kind, _ in found)
-    return lines, f"{looked} captures held against {', '.join(f'{n} {kind}s' for kind, n in counts.items())} of the Swift source, {len(lines)} differ"
+    seen = collections.Counter(kind for kind, _ in {(kind, what) for kind, what, _ in fitting})
+    return lines, (f"{looked} captures held against {', '.join(f'{n} {kind}s' for kind, n in counts.items())} of the Swift source: "
+                   f"{', '.join(f'{n} {kind}s' for kind, n in sorted(seen.items()))} stand as it says, {len(lines)} differ")
 
 
 def main():

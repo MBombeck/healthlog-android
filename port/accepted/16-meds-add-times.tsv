@@ -2,8 +2,7 @@
 32 -67 338 20	role=textField label=e.g. Ozempic actionable=True
 32 -7 338 20	role=textField label=e.g. 1.0 mg actionable=True
 16 49 370 15	role=staticText label=Intake tracking heading=True
-32 80 338 44	role=staticText label=Track intake
-309 88 61 28	id=med.edit.trackIntake role=switch value=1 actionable=True
+32 80 338 44	id=med.edit.trackIntake role=switch label=Track intake value=1 actionable=True
 16 156 370 15	role=staticText label=Schedule heading=True
 32 200 72 18	role=staticText label=How often
 277 199 93 20	role=button label=How often value=Every day actionable=True
@@ -14,8 +13,7 @@
 84 360 94 34	role=button label=Time 2 value=12:00 PM actionable=True
 32 415 44 44	role=button label=Remove time actionable=True
 84 420 88 34	role=button label=Time 3 value=8:30 PM actionable=True
-32 475 338 44	role=button actionable=True
-32 475 338 44	role=staticText label=Add time
+32 475 338 44	role=button label=Add time actionable=True
 16 551 370 15	role=staticText label=Course window heading=True
 32 595 64 18	role=staticText label=Starts on
 255 587 115 34	role=button label=Dec 1, 2026 actionable=True
@@ -55,8 +53,7 @@
 32 -314 338 35	role=textField label=z. B. Ozempic actionable=True
 32 -233 338 35	role=textField label=z. B. 1,0 mg actionable=True
 16 -166 370 30	role=staticText label=Einnahme-Erfassung heading=True
-32 -121 338 44	role=staticText label=Einnahmen erfassen
-309 -113 61 28	id=med.edit.trackIntake role=switch value=1 actionable=True
+32 -121 338 44	id=med.edit.trackIntake role=switch label=Einnahmen erfassen value=1 actionable=True
 16 -45 370 30	role=staticText label=Zeitplan heading=True
 32 7 85 32	role=staticText label=Wie oft
 252 6 118 35	role=button label=Wie oft value=Täglich actionable=True
@@ -67,8 +64,7 @@
 84 183 92 43	role=button label=Zeit 2 value=12:00 actionable=True
 32 243 44 44	role=button label=Zeit entfernen actionable=True
 84 243 99 43	role=button label=Zeit 3 value=20:30 actionable=True
-32 303 338 83	role=button actionable=True
-32 303 338 83	role=staticText label=Zeit hinzufügen
+32 303 338 83	role=button label=Zeit hinzufügen actionable=True
 16 418 370 30	role=staticText label=Behandlungszeitraum heading=True
 32 463 136 32	role=staticText label=Beginnt am
 32 500 177 43	role=button label=1. Dez. 2026 actionable=True
@@ -107,8 +103,7 @@
 32 -67 338 20	role=textField label=z. B. Ozempic actionable=True
 32 -7 338 20	role=textField label=z. B. 1,0 mg actionable=True
 16 49 370 15	role=staticText label=Einnahme-Erfassung heading=True
-32 80 338 44	role=staticText label=Einnahmen erfassen
-309 88 61 28	id=med.edit.trackIntake role=switch value=1 actionable=True
+32 80 338 44	id=med.edit.trackIntake role=switch label=Einnahmen erfassen value=1 actionable=True
 16 156 370 15	role=staticText label=Zeitplan heading=True
 32 200 51 18	role=staticText label=Wie oft
 298 199 72 20	role=button label=Wie oft value=Täglich actionable=True
@@ -119,8 +114,7 @@
 84 360 66 34	role=button label=Zeit 2 value=12:00 actionable=True
 32 415 44 44	role=button label=Zeit entfernen actionable=True
 84 420 69 34	role=button label=Zeit 3 value=20:30 actionable=True
-32 475 338 44	role=button actionable=True
-32 475 338 44	role=staticText label=Zeit hinzufügen
+32 475 338 44	role=button label=Zeit hinzufügen actionable=True
 16 551 370 15	role=staticText label=Behandlungszeitraum heading=True
 32 595 80 18	role=staticText label=Beginnt am
 251 587 119 34	role=button label=1. Dez. 2026 actionable=True
@@ -160,8 +154,7 @@
 32 -83 338 25	role=textField label=예: Ozempic actionable=True
 32 -22 338 25	role=textField label=예: 1.0 mg actionable=True
 16 35 370 19	role=staticText label=복용 추적 heading=True
-32 70 338 44	role=staticText label=복용 추적
-309 78 61 28	id=med.edit.trackIntake role=switch value=1 actionable=True
+32 70 338 44	id=med.edit.trackIntake role=switch label=복용 추적 value=1 actionable=True
 16 146 370 19	role=staticText label=일정 heading=True
 32 192 28 22	role=staticText label=빈도
 322 190 48 25	role=button label=빈도 value=매일 actionable=True
@@ -172,8 +165,7 @@
 84 356 101 34	role=button label=시각 2 value=오후 12:00 actionable=True
 32 411 44 44	role=button label=시각 삭제 actionable=True
 84 416 95 34	role=button label=시각 3 value=오후 8:30 actionable=True
-32 471 338 44	role=button actionable=True
-32 471 338 44	role=staticText label=시각 추가
+32 471 338 44	role=button label=시각 추가 actionable=True
 16 547 370 19	role=staticText label=복용 기간 heading=True
 32 593 42 22	role=staticText label=시작일
 227 587 143 34	role=button label=2026년 12월 1일 actionable=True

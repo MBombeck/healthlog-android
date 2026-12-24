@@ -13,7 +13,10 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 
 /** The one "Undo" of the app. A new one takes the place of the last, whose deletion then stands. */
-class UndoCoordinator : LogoutClearable {
+class UndoCoordinator(
+    /** How long something that goes by itself has to stay for this person, for the seconds it would stay. iOS 1.7 gives everybody five. */
+    private val readingTime: (seconds: Double) -> Double = { it },
+) : LogoutClearable {
     enum class DismissReason { undone, expired, userDismissed, cancelled }
 
     class Action(
@@ -34,11 +37,12 @@ class UndoCoordinator : LogoutClearable {
 
     fun enqueue(message: String, ttl: Double = 5.0, undo: suspend () -> Unit): Action {
         expirationTask?.cancel()
-        val action = Action(UUID.randomUUID(), message, ttl, HLClock.now().addingTimeInterval(ttl), undo)
+        val stays = maxOf(ttl, readingTime(ttl))
+        val action = Action(UUID.randomUUID(), message, stays, HLClock.now().addingTimeInterval(stays), undo)
         current = action
         lastDismissReason = null
         expirationTask = Task {
-            delay(ttl.seconds)
+            delay(stays.seconds)
             if (current?.id != action.id) return@Task
             current = null
             lastDismissReason = DismissReason.expired

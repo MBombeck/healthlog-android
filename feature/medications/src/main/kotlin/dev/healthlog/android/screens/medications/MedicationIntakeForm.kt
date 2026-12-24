@@ -43,7 +43,7 @@ import dev.healthlog.android.models.Medication
 import dev.healthlog.android.models.countsAsActive
 import dev.healthlog.android.models.offersIntakeActions
 import dev.healthlog.android.stores.MedicationsStore
-import dev.healthlog.android.stores.daySlots
+import dev.healthlog.android.stores.formDaySlots
 import dev.healthlog.android.stores.logIntakeFree
 import dev.healthlog.android.stores.takenAtMaxAge
 import dev.healthlog.android.util.HLClock
@@ -76,7 +76,8 @@ object MedicationIntakeForm {
             val near = `for`.near
             if (near == null) localized("med.intake_form.extra_dose") else localized("med.intake_form.extra_dose_not_for", clock(near))
         }
-        IntakeSlotAttribution.NoSlot -> null
+        // Not known is not said to be an extra dose.
+        IntakeSlotAttribution.NoSlot, IntakeSlotAttribution.Unresolved -> null
     }
 
     internal fun capped(dose: String): String {
@@ -102,18 +103,30 @@ private class IntakeFormState(val store: MedicationsStore, val preselectedMedica
     var saveTick by mutableIntStateOf(0)
     var saveErrorTick by mutableIntStateOf(0)
 
-    /** The open doses of the chosen day as the server lists them. Null while asked, and when it could not be. */
-    var daySlots: List<IntakeSlotAttribution.DaySlot>? by mutableStateOf(null)
+    /** The open doses of a day as the server lists them, with the medication and the day they were asked for. */
+    private var answered: Pair<Any, IntakeSlotAttribution.DaySlots>? by mutableStateOf(null)
+    val day: Instant get() = MedicationDueRule.calendar(store.profileTimeZone).startOfDay(takenAt)
+
+    /** Those of the chosen day. What was read for another one says nothing about it. */
+    val daySlots: IntakeSlotAttribution.DaySlots
+        get() = answered?.takeIf { it.first == selectedMedicationID to day }?.second ?: IntakeSlotAttribution.DaySlots.Loading
 
     /** Not a record, and not one the server offers no intake for today. */
     val candidates: List<Medication> get() = store.medications.filter { it.countsAsActive && it.offersIntakeActions }
     val medication: Medication? get() = candidates.firstOrNull { it.id == selectedMedicationID }
 
     /** A day without an open dose has none to skip. */
-    val canSkip: Boolean get() = !daySlots.isNullOrEmpty()
-    val isSkipped: Boolean get() = canSkip && outcome == MedicationIntakeForm.Outcome.skipped
+    val canSkip: Boolean get() = (daySlots as? IntakeSlotAttribution.DaySlots.Known)?.slots?.isNotEmpty() == true
+
+    /** The person's word, also while the doses of the day are not known. iOS 1.7 then takes it for a dose taken. */
+    val isSkipped: Boolean get() = outcome == MedicationIntakeForm.Outcome.skipped
     val attribution: IntakeSlotAttribution
-        get() = IntakeSlotAttribution.resolve(takenAt = takenAt, daySlots = daySlots.orEmpty(), skipped = isSkipped, countNear = countNear)
+        get() = IntakeSlotAttribution.resolve(takenAt = takenAt, daySlots = daySlots, skipped = isSkipped, countNear = countNear)
+
+    /** Not before the doses of the day are read or given up on, and a skip only with the dose it skips. */
+    val canSave: Boolean
+        get() = medication != null && !isSaving && daySlots != IntakeSlotAttribution.DaySlots.Loading &&
+            (!isSkipped || attribution is IntakeSlotAttribution.Skip)
     val configuredDose: String get() = medication?.let { IntakeSlotAttribution.configuredDose(it, attribution) }.orEmpty()
     val isDirty: Boolean get() = outcome != MedicationIntakeForm.Outcome.taken || doseOverride != null || !countNear
     val emptyState: MedicationLoggingEmptyState?
@@ -127,10 +140,18 @@ private class IntakeFormState(val store: MedicationsStore, val preselectedMedica
         }
     }
 
+    suspend fun loadDaySlots() {
+        val medication = medication ?: return
+        val asked: Any = selectedMedicationID to day
+        val slots = store.formDaySlots(medication, day = takenAt)
+        answered = asked to slots
+        if (slots == IntakeSlotAttribution.DaySlots.Known(emptyList())) outcome = MedicationIntakeForm.Outcome.taken
+    }
+
     /** True when a sheet of its own may close. */
     suspend fun save(onDone: (MedicationsStore.WriteOutcome) -> Unit): Boolean {
         val medication = medication ?: return false
-        if (isSaving) return false
+        if (!canSave) return false
         isSaving = true
         try {
             saveError = null
@@ -177,7 +198,7 @@ fun MedicationIntakeForm(
     val action = if (state.emptyState != null) {
         HLSheetAction.none
     } else {
-        HLSheetAction.confirm(word, isEnabled = state.medication != null && !state.isSaving) { state.save(onDone) }
+        HLSheetAction.confirm(word, isEnabled = state.canSave) { state.save(onDone) }
     }
     when (presentation) {
         MedicationIntakeForm.Presentation.sheet ->
@@ -196,13 +217,7 @@ private fun IntakeFormState.Content() {
     OnChange(saveErrorTick) { _, _ -> haptics.performHapticFeedback(HapticFeedbackType.Reject) }
     LaunchedEffect(Unit) { seedSelection() }
     OnChange(selectedMedicationID) { _, _ -> doseOverride = null }
-    val day = MedicationDueRule.calendar(store.profileTimeZone).startOfDay(takenAt)
-    LaunchedEffect(selectedMedicationID, day) {
-        if (selectedMedicationID.isEmpty()) return@LaunchedEffect
-        daySlots = null
-        daySlots = store.daySlots(selectedMedicationID, day = takenAt)
-        if (!canSkip) outcome = MedicationIntakeForm.Outcome.taken
-    }
+    LaunchedEffect(selectedMedicationID, day) { loadDaySlots() }
     val empty = emptyState
     if (empty != null) {
         MedicationLoggingEmptyStateView(empty, store)
@@ -210,7 +225,7 @@ private fun IntakeFormState.Content() {
     }
     HLForm {
         MedicationSection()
-        if (canSkip) OutcomeSection()
+        if (canSkip || isSkipped) OutcomeSection()
         TimeSection()
         if (!isSkipped) {
             DoseSection()

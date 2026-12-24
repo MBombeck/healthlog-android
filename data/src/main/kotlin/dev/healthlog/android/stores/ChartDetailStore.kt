@@ -193,6 +193,9 @@ class ChartDetailStore(
     /** The summary is stored units for every kind, glucose too. */
     fun convertSummaryValue(value: Double, units: UnitPreferences): Double = effectiveUnits(units).displayValue(value, kind = kind)
 
+    /** A difference of two of them: without the 32 of a temperature. iOS 1.7 shows a tenth of a degree more as "+32.2 °F". */
+    fun convertSummaryDelta(delta: Double, units: UnitPreferences): Double = effectiveUnits(units).displayDelta(delta, kind = kind)
+
     fun summaryDisplayUnit(units: UnitPreferences): String = effectiveUnits(units).transform(kind).suffix ?: displayUnit
 
     /** Without a series: the readings themselves. */

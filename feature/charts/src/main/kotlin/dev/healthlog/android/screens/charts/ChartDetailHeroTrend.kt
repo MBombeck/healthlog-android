@@ -29,17 +29,24 @@ object HeroDeltaChip {
         TrendSentiment.neutral, TrendSentiment.unknown, null -> HLBadge.Tone.neutral
     }
 
-    fun label(delta: Double, unit: String, kind: MetricKind?): String {
+    /** As exact as the value beside it, see `detailFractionDigits`. */
+    fun label(delta: Double, unit: String, kind: MetricKind?, fractionDigits: IntRange = 0..1): String {
         if (kind != null) MetricDurationFormat.text(abs(delta), kind = kind)?.let { return it }
-        val amount = "${HLValueFormat.number(abs(delta), fractionDigits = 0..1)} $unit"
+        val amount = "${HLValueFormat.number(abs(delta), fractionDigits = fractionDigits)} $unit"
         // The change of a pressure is the systolic one: the pill names it.
         return if (kind == MetricKind.bloodPressure) localized("chart.hero.change.systolic %@", amount) else amount
     }
 
     fun symbol(`for`: Double): String = if (`for` > 0) "arrow.up" else if (`for` < 0) "arrow.down" else "minus"
 
-    fun accessibilityLabel(delta: Double, unit: String, sentiment: TrendSentiment?, basis: RangeChange.Basis?): String {
-        val number = HLValueFormat.number(delta, fractionDigits = 0..1)
+    fun accessibilityLabel(
+        delta: Double,
+        unit: String,
+        sentiment: TrendSentiment?,
+        basis: RangeChange.Basis?,
+        fractionDigits: IntRange = 0..1,
+    ): String {
+        val number = HLValueFormat.number(delta, fractionDigits = fractionDigits)
         val base = when (basis) {
             RangeChange.Basis.firstToLastDay -> localized("chart.hero.change.firstToLastDay.a11y %@ %@", number, unit)
             RangeChange.Basis.priorHalf, RangeChange.Basis.priorWindow, null -> localized("Delta to the previous period: %@ %@", number, unit)
@@ -59,10 +66,11 @@ fun HeroDeltaChip(
     basis: RangeChange.Basis? = null,
     kind: MetricKind? = null,
     symbol: String? = null,
+    fractionDigits: IntRange = 0..1,
 ) {
-    val spoken = HeroDeltaChip.accessibilityLabel(delta, unit, sentiment, basis)
+    val spoken = HeroDeltaChip.accessibilityLabel(delta, unit, sentiment, basis, fractionDigits)
     HLBadge(
-        HeroDeltaChip.label(delta, unit, kind),
+        HeroDeltaChip.label(delta, unit, kind, fractionDigits),
         modifier.clearAndSetSemantics { contentDescription = spoken },
         icon = symbol ?: HeroDeltaChip.symbol(delta),
         tone = HeroDeltaChip.tone(sentiment),
@@ -70,8 +78,8 @@ fun HeroDeltaChip(
 }
 
 object YearOverYearRow {
-    fun signed(delta: Double, unit: String): String {
-        val number = HLValueFormat.number(abs(delta), fractionDigits = 0..1)
+    fun signed(delta: Double, unit: String, fractionDigits: IntRange): String {
+        val number = HLValueFormat.number(abs(delta), fractionDigits = fractionDigits)
         val sign = if (delta > 0) "+" else if (delta < 0) "−" else "±"
         return if (unit.isEmpty()) sign + number else "$sign$number $unit"
     }
@@ -79,13 +87,13 @@ object YearOverYearRow {
 
 /** "1 year ago", with the change since. Both from the server. */
 @Composable
-fun YearOverYearRow(baseline: Double, delta: Double?, unit: String, modifier: Modifier = Modifier) {
-    val value = HLValueFormat.number(baseline, fractionDigits = 0..1)
+fun YearOverYearRow(baseline: Double, delta: Double?, unit: String, fractionDigits: IntRange, modifier: Modifier = Modifier) {
+    val value = HLValueFormat.number(baseline, fractionDigits = fractionDigits)
     val baselineText = if (unit.isEmpty()) value else "$value $unit"
     val spoken = if (delta == null) {
         localizedString("1 year ago: %@", baselineText)
     } else {
-        localizedString("1 year ago: %@, change %@ %@", baselineText, HLValueFormat.number(delta, fractionDigits = 0..1), unit)
+        localizedString("1 year ago: %@, change %@ %@", baselineText, HLValueFormat.number(delta, fractionDigits = fractionDigits), unit)
     }
     Row(
         modifier.fillMaxWidth().padding(top = HLSpace.xxs).clearAndSetSemantics { contentDescription = spoken },
@@ -93,6 +101,6 @@ fun YearOverYearRow(baseline: Double, delta: Double?, unit: String, modifier: Mo
     ) {
         Text(localizedString("1 year ago"), Modifier.alignByBaseline(), Font.hlCaption, HLText.secondary)
         Text(baselineText, Modifier.alignByBaseline(), Font.hlCaption.weight(Font.Weight.semibold).monospacedDigit(), HLText.secondary)
-        if (delta != null) Text(YearOverYearRow.signed(delta, unit), Modifier.alignByBaseline(), Font.hlCaption.monospacedDigit(), HLText.secondary)
+        if (delta != null) Text(YearOverYearRow.signed(delta, unit, fractionDigits), Modifier.alignByBaseline(), Font.hlCaption.monospacedDigit(), HLText.secondary)
     }
 }

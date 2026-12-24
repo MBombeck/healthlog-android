@@ -6,6 +6,7 @@ import dev.healthlog.android.cache.makeWithRecovery
 import dev.healthlog.android.repositories.OutboxPayloadCipher
 import dev.healthlog.android.repositories.OutboxStore
 import dev.healthlog.android.repositories.recoverOrDegradeStore
+import dev.healthlog.android.services.AccessibilityReadingTime
 import dev.healthlog.android.services.AndroidKeychainStore
 import dev.healthlog.android.services.AndroidNetworkPathMonitor
 import dev.healthlog.android.services.DeviceProfile
@@ -42,5 +43,6 @@ fun makeAppContainer(context: Context, bundle: Bundle): AppContainer {
         webAuthenticationDriver = webAuthenticationDriver(context),
         filesDirectory = SensitiveDataBackupExclusion.prepareDirectory(context),
         deviceProfile = DeviceProfile.current(),
+        readingTime = AccessibilityReadingTime(context),
     )
 }

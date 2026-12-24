@@ -9,6 +9,7 @@ import dev.healthlog.android.models.MetricValueFormatter
 import dev.healthlog.android.models.UnitPreferences
 import dev.healthlog.android.models.WeightUnit
 import dev.healthlog.android.models.canonicalValue
+import dev.healthlog.android.models.detailFractionDigits
 import dev.healthlog.android.models.displayDelta
 import dev.healthlog.android.models.displayValue
 import dev.healthlog.android.models.transform
@@ -163,12 +164,16 @@ class CoreFormatVectorTest {
             else -> {
                 val kind = MetricKind.entries.fromRawValue(row.text("kind"))!!
                 val value = row.number("value")
-                mapOf(
-                    "label" to units.unitLabel(kind),
+                val texts = mapOf(
                     "text" to MetricValueFormatter.formatScalar(value, kind = kind, units = units),
                     "series" to MetricValueFormatter.formatScalar(
                         value, kind = kind, units = units, glucose = MetricValueFormatter.GlucoseSourceState.seriesPreConvertedGlucose,
                     ),
+                )
+                // iOS cuts the second place of a metric that has two, see `detailFractionDigits` and MetricPrecisionTests.
+                val cutOnIOS = kind.detailFractionDigits.last == 2 && units.transform(kind).fractionDigits == null
+                (if (cutOnIOS) emptyMap() else texts) + mapOf(
+                    "label" to units.unitLabel(kind),
                     "displayed" to units.displayValue(value, kind = kind),
                     "delta" to units.displayDelta(value, kind = kind),
                     "back" to units.canonicalValue(fromDisplayed = value, kind = kind),

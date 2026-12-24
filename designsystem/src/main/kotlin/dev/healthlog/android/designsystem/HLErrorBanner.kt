@@ -98,7 +98,7 @@ fun ErrorBanner(error: HLError?, modifier: Modifier = Modifier, failureLog: Rece
                 errorID?.let { CustomAccessibilityAction(copyID) { copy(it); true } },
             )
         }
-        .background(HLColor.statusBad, RoundedRectangle(HLRadius.md))
+        .background(HLColor.statusBadFill, RoundedRectangle(HLRadius.md))
         .padding(horizontal = HLSpace.md, vertical = HLSpace.sm)
     if (stacked) {
         Column(surface, verticalArrangement = Arrangement.spacedBy(HLSpace.sm)) {
@@ -107,7 +107,7 @@ fun ErrorBanner(error: HLError?, modifier: Modifier = Modifier, failureLog: Rece
                 Button(retry) {
                     // As wide as the banner and rounded, so it grows with its words.
                     Box(
-                        Modifier.fillMaxWidth().background(Color.White.opacity(0.18), RoundedRectangle(HLRadius.sm)).heightIn(min = HLHitTarget.minimum)
+                        Modifier.fillMaxWidth().background(BannerRetryFill, RoundedRectangle(HLRadius.sm)).heightIn(min = HLHitTarget.minimum)
                             .padding(horizontal = HLSpace.sm, vertical = HLSpace.xs),
                         contentAlignment = Alignment.Center,
                     ) { Text(tryAgain, font = Font.hlCaption.weight(Font.Weight.semibold), foregroundStyle = Color.White, multilineTextAlignment = TextAlign.Center) }

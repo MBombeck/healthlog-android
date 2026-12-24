@@ -126,7 +126,7 @@ fun MedicationCard(
     val cardActions = MedicationCardActions.resolve(medication, now)
     val categoryLabel = MedicationCard.categoryPillLabel(medication.category, medication.categoryLabel)
     val isActionable = medication.countsAsActive && medication.allowsManualDoseLogging
-    val spoken = MedicationCard.accessibilityCardLabel(medication, displayState, scheduleSummary, compliance, categoryLabel, status)
+    val spoken = MedicationCard.accessibilityCardLabel(medication, displayState, scheduleSummary, compliance, categoryLabel, status, doseStateAsOfLabel)
     val hint = localizedString("medications.row.detail_hint")
     val menu = cardMenu(cardActions.contextMenu, onHistory, onEdit, onHide, onArchive)
 
@@ -338,7 +338,7 @@ private fun ActionButtons(
         onMarkSkipped()
     }
     DeviatingDoseAffordance(deviatingDose.takeUnless { isResting }, onDeviatingDose, Modifier.padding(top = HLSpace.xs).alpha(if (isResting) 0.5f else 1f)) {
-        Disabled(isResting) { HLTileActions(if (MedicationCard.offersSkip(medication)) listOf(take, skip) else listOf(take), spacing = HLSpace.sm) }
+        Disabled(isResting) { HLTileActions(if (MedicationCard.offersSkip(medication)) listOf(take, skip) else listOf(take), subject = MedicationCard.titleLine(medication), spacing = HLSpace.sm) }
     }
 }
 
@@ -351,9 +351,10 @@ private fun MedicationCard.accessibilityCardLabel(
     compliance: MedicationsStore.ComplianceCardSnapshot?,
     categoryLabel: String?,
     windowStatus: MedicationWindowStatus?,
+    asOfLabel: String?,
 ): String = buildList {
     add(titleLine(medication))
-    add(accessibilityCategoryStatusLabel(categoryLabel, windowStatus))
+    add(accessibilityCategoryStatusLabel(categoryLabel, windowStatus, asOfLabel))
     if (!medication.tracksIntake) add(localized("medications.recordOnly.badge"))
     MedicationCourseBadge.resolve(medication)?.let { add(it.title) }
     add(scheduleSummary)
@@ -414,12 +415,13 @@ private fun MedicationCategoryStatusRow(categoryLabel: String?, windowStatus: Me
     )
 }
 
-private fun accessibilityCategoryStatusLabel(category: String?, windowStatus: MedicationWindowStatus?): String {
+/** With the age of the state: iOS 1.7 shows it and says nothing of it, so an old state sounded like the one of now. */
+private fun accessibilityCategoryStatusLabel(category: String?, windowStatus: MedicationWindowStatus?, asOfLabel: String?): String {
     val status = when (windowStatus) {
         MedicationWindowStatus.late, MedicationWindowStatus.veryLate -> MedicationDosePhase.overdue.title
         MedicationWindowStatus.inWindow, null -> null
     }
-    return listOfNotNull(category, status).joinToString(". ")
+    return listOfNotNull(category, status, asOfLabel).joinToString(". ")
 }
 
 // MARK: - Schedule line subview

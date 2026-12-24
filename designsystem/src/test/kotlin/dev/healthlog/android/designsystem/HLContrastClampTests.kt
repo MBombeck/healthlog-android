@@ -1,6 +1,7 @@
 package dev.healthlog.android.designsystem
 
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.compositeOver
 import kotlin.math.abs
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -54,6 +55,18 @@ class HLContrastClampTests {
         assertEquals(1.0, HLContrastClamp.contrastRatio(Color.White, Color.White), 0.01)
         assertEquals(4.5, HLContrastClamp.wcagAATextRatio, 0.0)
         assertEquals(3.0, HLContrastClamp.wcagAAUIRatio, 0.0)
+    }
+
+    /** The banners write white on the colour of a failure, and their button lies on top of it. */
+    @Test
+    fun `white words are readable on a banner in both appearances`() {
+        for (scheme in ColorScheme.entries) {
+            HLAppearance.colorScheme = scheme
+            val fill = HLColor.statusBadFill
+            assertTrue("$scheme", HLContrastClamp.contrastRatio(Color.White, fill) >= HLContrastClamp.wcagAATextRatio)
+            val button = BannerRetryFill.compositeOver(fill)
+            assertTrue("button on $scheme", HLContrastClamp.contrastRatio(Color.White, button) >= HLContrastClamp.wcagAATextRatio)
+        }
     }
 
     @Test

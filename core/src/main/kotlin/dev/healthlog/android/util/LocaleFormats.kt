@@ -1,6 +1,8 @@
 package dev.healthlog.android.util
 
+import java.text.DecimalFormat
 import java.text.NumberFormat
+import java.text.ParsePosition
 import java.time.Instant
 import java.time.ZoneId
 import java.util.Locale
@@ -36,6 +38,9 @@ interface LocaleFormats {
 
     /** "7 Stunden", "30 Sekunden": the same in full words. */
     fun wideDuration(amount: Int, unit: DurationUnit, locale: Locale): String
+
+    /** A number written as [locale] writes it, null for anything else. A sign that parts the thousands has to stand where it belongs. */
+    fun parseNumber(text: String, locale: Locale): Double?
 
     enum class DurationUnit { hours, minutes, seconds }
 
@@ -73,6 +78,18 @@ private object JdkFormats : LocaleFormats {
     override fun duration(amount: Int, unit: LocaleFormats.DurationUnit, locale: Locale): String = needsIcu()
 
     override fun wideDuration(amount: Int, unit: LocaleFormats.DurationUnit, locale: Locale): String = needsIcu()
+
+    override fun parseNumber(text: String, locale: Locale): Double? {
+        val format = NumberFormat.getNumberInstance(locale) as DecimalFormat
+        val point = format.decimalFormatSymbols.decimalSeparator
+        val parts = format.decimalFormatSymbols.groupingSeparator
+        // The Swiss apostrophe, as it is typed.
+        val typed = if (parts == '\u2019') text.replace('\'', parts) else text
+        val whole = typed.substringBefore(point).split(parts)
+        if (whole.size > 1 && (whole.first().trimStart('-').length !in 1..3 || whole.drop(1).any { it.length != 3 })) return null
+        val position = ParsePosition(0)
+        return format.parse(typed, position)?.toDouble()?.takeIf { position.index == typed.length }
+    }
 
     private fun needsIcu(): Nothing = error("Dates need ICU. Install IcuFormats, or run this test with Robolectric.")
 }

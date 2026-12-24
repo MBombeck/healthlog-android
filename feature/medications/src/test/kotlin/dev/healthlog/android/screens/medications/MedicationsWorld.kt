@@ -91,6 +91,14 @@ class MedicationsWorld(mode: Mode = Mode.filled) {
         runBlocking { container.authStore.bootstrap() }
     }
 
+    /** Set: the history of the doses is not answered before it opens. */
+    @Volatile
+    var historyGate: CountDownLatch? = null
+
+    /** Set: the history of the doses cannot be read. */
+    @Volatile
+    var historyIsDown = false
+
     /** Lets the requests of [Mode.silent] go. */
     fun close() = never.countDown()
 
@@ -100,8 +108,9 @@ class MedicationsWorld(mode: Mode = Mode.filled) {
         val path = request.url.encodedPath
         asked += Asked(request.method, path + (request.url.encodedQuery?.let { "?$it" } ?: ""), body)
         if (mode == Mode.silent) never.await()
+        if (path.endsWith("/dose-history")) historyGate?.await()
         val (status, answer) = when {
-            mode == Mode.broken -> 500 to """{"data":null,"error":"down"}"""
+            mode == Mode.broken || (historyIsDown && path.endsWith("/dose-history")) -> 500 to """{"data":null,"error":"down"}"""
             request.method != "GET" -> write(request.method, path, body)
             else -> read(path, request.url.queryParameter("scope"))
         }

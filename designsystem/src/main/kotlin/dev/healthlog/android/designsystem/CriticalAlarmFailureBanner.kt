@@ -34,7 +34,7 @@ fun CriticalAlarmFailureBanner(medicationNames: List<String>, modifier: Modifier
                 stateDescription = body
                 customActions = listOf(CustomAccessibilityAction(retry) { onRetry(); true })
             }
-            .background(HLColor.statusBad, RoundedRectangle(HLRadius.md))
+            .background(HLColor.statusBadFill, RoundedRectangle(HLRadius.md))
             .padding(horizontal = HLSpace.md, vertical = HLSpace.sm),
         horizontalArrangement = Arrangement.spacedBy(HLSpace.sm),
     ) {
@@ -49,11 +49,21 @@ fun CriticalAlarmFailureBanner(medicationNames: List<String>, modifier: Modifier
     }
 }
 
+/**
+ * The surface of a failure under white words, the same in both appearances.
+ * `statusBad` is a colour for words and gets lighter in the dark; iOS 1.7 fills
+ * the banner with it, and white on that has a contrast of 3.1 to 1.
+ */
+internal val HLColor.statusBadFill: Color get() = HLColorAssets.StatusBad.resolve(ColorScheme.light)
+
+/** Darker than the banner. iOS 1.7 lightens it, and the white words on it lose their contrast. */
+internal val BannerRetryFill: Color = Color.Black.opacity(0.18)
+
 /** The capsule of a banner's button. */
 @Composable
 internal fun BannerRetryLabel(title: String) = Text(
     title,
-    Modifier.background(Color.White.opacity(0.18), Capsule).padding(horizontal = HLSpace.sm, vertical = HLSpace.xs),
+    Modifier.background(BannerRetryFill, Capsule).padding(horizontal = HLSpace.sm, vertical = HLSpace.xs),
     Font.hlCaption.weight(Font.Weight.semibold),
     Color.White,
 )

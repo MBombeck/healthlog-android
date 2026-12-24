@@ -8,16 +8,22 @@ import dev.healthlog.android.environment
 import dev.healthlog.android.keychain
 import dev.healthlog.android.models.IntakeStatus
 import dev.healthlog.android.models.MetricKind
+import dev.healthlog.android.repositories.OutboxKind
+import dev.healthlog.android.repositories.OutboxQueue
 import dev.healthlog.android.repositories.OutboxStore
 import dev.healthlog.android.repositories.PlainOutboxPayloads
 import dev.healthlog.android.repositories.runOnce
+import dev.healthlog.android.services.CredentialHostBinding
 import dev.healthlog.android.services.InMemoryKeychain
 import dev.healthlog.android.services.KeychainKey
+import dev.healthlog.android.services.KeychainRead
+import dev.healthlog.android.services.KeychainStoring
 import dev.healthlog.android.services.MfaMethod
 import dev.healthlog.android.services.NetworkPath
 import dev.healthlog.android.services.OidcAuthOutcome
 import dev.healthlog.android.services.OidcAuthenticating
 import dev.healthlog.android.services.OidcPKCE
+import dev.healthlog.android.util.AppEnvironment
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.HLError
 import dev.healthlog.android.util.InMemoryUserDefaults
@@ -313,6 +319,104 @@ class AppContainerTest {
         assertNull(keychain.getString(KeychainKey.authToken))
         assertNull(keychain.getString(KeychainKey.refreshToken))
         assertEquals(0, shelf.rowCount())
+    }
+
+    /**
+     * The list of medications comes through the cache, and the sign-out stops
+     * what is fetched for it. Without a refresh token nothing is asked before
+     * the end, so the request for the list itself is the one that reports it:
+     * it must not be stopped half way through the sign-out it started.
+     */
+    @Test
+    fun `a session that ends under a stored list is taken down as well`() = onMain {
+        val keychain = keychain(server, signedIn = false)
+        val container = container(keychain)
+        val answers = server.answer
+        for (who in listOf("a", "b")) {
+            server.answer = answers
+            container.signIn(who)
+            container.loadEverything()
+            keychain.remove(KeychainKey.refreshToken)
+            server.answer = { if (it.url.encodedPath == "/api/medications") Answer.refusal(401, "auth.token.expired") else answers(it) }
+            container.medicationsStore.load(force = true)
+            waitUntil("the sign-in page after $who") { container.authStore.phase is AuthStore.Phase.Unauthenticated }
+            assertNull(keychain.getString(KeychainKey.authToken))
+            assertTrue(container.medicationsStore.medications.isEmpty())
+            assertEquals(0, shelf.rowCount())
+        }
+    }
+
+    // MARK: - The address could not be read at the start
+
+    /** As the app is built when the Keystore gives no answer: no address, though the session is there. */
+    private fun containerWithoutAddress(keychain: KeychainStoring) = AppContainer(
+        environment = AppEnvironment(baseURL = null, bundleID = "dev.healthlog.app", appVersion = "1.7.0", buildNumber = "1"),
+        keychain = keychain,
+        defaults = defaults,
+        networkPathMonitor = { onUpdate -> onUpdate(true) },
+        openOutboxStore = { rows },
+        openCache = { shelf },
+        webAuthenticationDriver = null,
+    )
+
+    private suspend fun AppContainer.leaveOneWaiting() =
+        outbox.enqueue(OutboxQueue.Operation(kind = OutboxKind.updateMedication, payload = OutboxQueue.Payloads.encode(OutboxQueue.Payloads.DeleteMedication("med-1"))))
+
+    @Test
+    fun `the same address typed again keeps the session and what waits`() = onMain {
+        val keychain = keychain(server)
+        val container = containerWithoutAddress(keychain)
+        container.leaveOneWaiting()
+        container.adoptServerAddressFromSignIn(server.baseURL)
+        assertEquals(1, container.outbox.pendingCount())
+        assertEquals("bearer-1", keychain.getString(KeychainKey.authToken))
+        assertEquals(server.baseURL, container.environment.baseURL)
+    }
+
+    @Test
+    fun `without a stored address the session itself says which server it belongs to`() = onMain {
+        val keychain = keychain(server)
+        keychain.remove(KeychainKey.serverURL)
+        keychain.setString(checkNotNull(CredentialHostBinding.fingerprint(server.baseURL)), KeychainKey.credentialHostFingerprint)
+        val container = containerWithoutAddress(keychain)
+        container.leaveOneWaiting()
+        container.adoptServerAddressFromSignIn(server.baseURL)
+        assertEquals(1, container.outbox.pendingCount())
+        assertEquals("bearer-1", keychain.getString(KeychainKey.authToken))
+    }
+
+    @Test
+    fun `another address is still another server`() = onMain {
+        val keychain = keychain(server)
+        val container = containerWithoutAddress(keychain)
+        container.leaveOneWaiting()
+        container.adoptServerAddressFromSignIn(otherServer.baseURL)
+        assertEquals(0, container.outbox.pendingCount())
+        assertNull(keychain.getString(KeychainKey.authToken))
+        assertEquals(otherServer.baseURL, container.environment.baseURL)
+    }
+
+    /** The Keystore gives no answer: whose session it is cannot be known, so nothing is thrown away. */
+    @Test
+    fun `an address that cannot be compared throws nothing away`() = onMain {
+        val inner = keychain(server)
+        val sealed = object : KeychainStoring by inner {
+            override fun getData(forKey: String) = if (forKey == KeychainKey.serverURL) null else inner.getData(forKey)
+            override fun getString(forKey: String) = if (forKey == KeychainKey.serverURL) null else inner.getString(forKey)
+            override fun readData(forKey: String) =
+                if (forKey == KeychainKey.serverURL) KeychainRead.Unavailable("no answer") else inner.readData(forKey)
+        }
+        val container = containerWithoutAddress(sealed)
+        container.leaveOneWaiting()
+        val error = try {
+            container.adoptServerAddressFromSignIn(server.baseURL)
+            null
+        } catch (error: HLError) {
+            error
+        }
+        assertTrue("$error", error != null)
+        assertEquals(1, container.outbox.pendingCount())
+        assertEquals("bearer-1", inner.getString(KeychainKey.authToken))
     }
 
     @Test

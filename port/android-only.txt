@@ -3,6 +3,7 @@
 # by a row of map.tsv, or a change of its Swift file would go unnoticed.
 
 testing/src/main/**/*.kt: test support
+core/src/main/**/models/MeasurementSeries+DeviceDays.kt: a value of a day on a phone in another zone than the account; iOS 1.7 shows it a day early
 core/src/main/**/util/Bundle.kt: what stands in the Info.plist
 core/src/main/**/util/Calendar.kt: Foundation's Calendar as far as the app uses it
 core/src/main/**/util/DeviceLocale.kt: Locale.current with the 24-hour switch, which Android keeps apart
@@ -19,7 +20,9 @@ core/src/main/**/util/TaskValue.kt: TaskLocal
 core/src/main/**/util/URL.kt: URL and URLComponents
 core/src/main/**/util/URLRequest.kt: URLRequest
 core/src/main/**/util/UserDefaults.kt: UserDefaults
+platform/src/main/**/services/AccessibilityReadingTime.kt: what the system recommends for something that goes by itself
 platform/src/main/**/util/SharedPreferencesUserDefaults.kt: UserDefaults on the phone
+data/src/main/**/repositories/OutboxQueue+Turns.kt: two changes of one record keep their order; in iOS 1.7 a waiting older one writes over a newer one
 data/src/main/**/stores/AlreadyTakenNoticeStore.kt: says in the app what iOS says with a notification, until there are notifications
 designsystem/src/main/**/Alert.kt: .alert
 designsystem/src/main/**/AppleRegions.kt: how iOS writes clocks and numbers per region

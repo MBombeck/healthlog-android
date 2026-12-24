@@ -181,6 +181,7 @@ class DailyDigestStore(private val repo: DailyDigestRepository, private val defa
 
     suspend fun coachCheckinLetGo(planId: String) = runCoachAction { repo.coachCheckinLetGo(planId) }
 
+    @JvmName("storeToDoHolds")
     fun setToDoHolds(holds: Map<String, Instant>) {
         toDoHolds = holds
         val stored = if (holds.isEmpty()) null else encodeJSON(holds.mapValues { it.value.toEpochMilli() }).decodeToString()

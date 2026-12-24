@@ -93,7 +93,7 @@ class OverviewLogoutTest {
             (value as MutableState<Any?>).value = other(value.value)
             return true
         }
-        if (value is MutableMap<*, *> && Modifier.isFinal(field.modifiers) && value.javaClass == LinkedHashMap::class.java) {
+        if (value is LinkedHashMap<*, *> && Modifier.isFinal(field.modifiers)) {
             (value as MutableMap<Any, Any>)["somebody"] = Job()
             return true
         }

@@ -39,6 +39,7 @@ class InsightsLayoutStore(
     val sections: List<InsightsLayoutSection>
         get() = layout.resolvedSections
 
+    @JvmName("storeMoodHalfOrder")
     fun setMoodHalfOrder(order: List<String>) {
         moodHalfOrder = order.filter { it == "MOOD_SCORE" || it == "MOOD_STABILITY" }
         defaults.set(moodHalfOrder, forKey = moodHalfOrderKey)

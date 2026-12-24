@@ -651,6 +651,8 @@ private fun MedicationDetail(route: MedicationsRoute.Detail, router: AppRouter) 
 
 An area this app does not have yet is an entry of `WebArea` in `:feature:settings`: its row or tab opens the page of the person's own server in the browser. When the screen comes, its entry goes. No control leads nowhere.
 
+The lock of the app takes every page out of the composition, also while a page waits for another app: thirty seconds in the browser are enough. What asks the phone or the browser and goes on afterwards is therefore registered above the lock, in `RootView`, together with what the page shows of it (`PhoneOnboardingPermissions`), and waits with `front()` before it asks the next question.
+
 Back is the system's gesture. The round button at the top left calls the same `onBack`. A page with unsaved input uses `BackHandler` where iOS uses `hlDiscardGuard`.
 
 ## Sheets

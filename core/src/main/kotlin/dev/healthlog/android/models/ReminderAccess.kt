@@ -13,6 +13,8 @@ data class ReminderAccess(
     val ringsOnTime: Boolean,
     /** "Restricted" in the battery settings of the app. Then almost no alarm comes through. */
     val isBatteryRestricted: Boolean,
+    /** The same as [showsDoses] for critical ones, which have a kind of their own. True as well while there is none. */
+    val showsCriticalDoses: Boolean = true,
 ) {
     /** What stands in the way, the one to settle first. Never more than one at a time. */
     enum class Obstacle { notificationsOff, dosesOff, batteryRestricted, notOnTime }
@@ -20,7 +22,7 @@ data class ReminderAccess(
     val obstacle: Obstacle?
         get() = when {
             !showsNotifications -> Obstacle.notificationsOff
-            !showsDoses -> Obstacle.dosesOff
+            !showsDoses || !showsCriticalDoses -> Obstacle.dosesOff
             isBatteryRestricted -> Obstacle.batteryRestricted
             !ringsOnTime -> Obstacle.notOnTime
             else -> null
@@ -28,5 +30,5 @@ data class ReminderAccess(
 
     /** A reminder is shown, on time or not. */
     val delivers: Boolean
-        get() = showsNotifications && showsDoses
+        get() = showsNotifications && showsDoses && showsCriticalDoses
 }

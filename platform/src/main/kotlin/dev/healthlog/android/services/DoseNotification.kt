@@ -7,6 +7,7 @@ import android.content.Context
 import android.content.Intent
 import android.graphics.drawable.Icon
 import android.net.Uri
+import android.provider.Settings
 import android.service.notification.StatusBarNotification
 import dev.healthlog.android.models.DoseAlarm
 import dev.healthlog.android.models.Medication
@@ -28,15 +29,23 @@ class DoseNotification(private val context: Context) {
         skip("dev.healthlog.android.DOSE_SKIP"),
     }
 
-    val isAllowed: Boolean
-        get() = notifications.areNotificationsEnabled()
+    /** Whether the phone shows a notification of this kind. It drops what somebody switched off without a word. */
+    fun isAllowed(channel: NotificationChannels): Boolean = notifications.areNotificationsEnabled() && !channel.isOff(context)
+
+    fun isAllowed(alarm: DoseAlarm): Boolean = isAllowed(channel(alarm))
+
+    /** Another one after every start of the phone and every update of the app: both empty the shade. */
+    val shadeID: String
+        get() = "${Settings.Global.getInt(context.contentResolver, Settings.Global.BOOT_COUNT, 0)}.${context.packageManager.getPackageInfo(context.packageName, 0).lastUpdateTime}"
+
+    private fun channel(alarm: DoseAlarm): NotificationChannels = if (alarm.isCritical) NotificationChannels.criticalDose else NotificationChannels.dose
 
     /** [quietly] after the neutral one rang already, or when a refused dose is offered again. */
     fun show(alarm: DoseAlarm, medication: Medication, quietly: Boolean = false) = notifications.notify(alarm.doseKey, doseID, build(alarm, medication, quietly))
 
     internal fun build(alarm: DoseAlarm, medication: Medication, quietly: Boolean = false): Notification {
         val text = NotificationContentPrivacy.apply(named(alarm, medication), NotificationContentPrivacy.Kind.reminder)
-        val channel = if (alarm.isCritical) NotificationChannels.criticalDose else NotificationChannels.dose
+        val channel = channel(alarm)
         val builder = builder(channel, text)
             .setWhen(alarm.occurrence.toEpochMilli())
             .setShowWhen(true)

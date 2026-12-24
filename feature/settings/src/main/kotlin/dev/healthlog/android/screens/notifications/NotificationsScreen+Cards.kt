@@ -144,6 +144,7 @@ internal fun NotificationsScreenState.LockScreenPrivacyCard() = HLCard(
         onChange = {
             hideMedicationNameOnLockScreen = it
             LockScreenPrivacy.setHideMedicationName(it)
+            applyLockScreenPrivacyChange()
         },
         accessibilityID = "NotificationsScreen.hideMedicationNameToggle",
     )
@@ -152,9 +153,15 @@ internal fun NotificationsScreenState.LockScreenPrivacyCard() = HLCard(
         onChange = {
             hideNotificationContent = it
             NotificationContentPrivacy.set(it)
+            applyLockScreenPrivacyChange()
         },
         accessibilityID = "NotificationsScreen.hideNotificationContentToggle",
     )
+}
+
+/** A name is read when a notification appears. What stands in the shade already is said anew. */
+private fun NotificationsScreenState.applyLockScreenPrivacyChange() {
+    Task { reminders?.wordingChanged() }
 }
 
 /** Whether what the server sends may carry figures. Only where it knows the setting. */
@@ -173,5 +180,4 @@ internal fun NotificationsScreenState.NotificationContentCard() {
 // omitted: measurementReminderCard, measurementReminderInFlight: silences the push of the iPhone; the list of the check-ups is in the browser
 // omitted: outOfRangeNudgeCard, outOfRangeNudgeEnabled: the hint on a value out of its range comes with the entry of values
 // inlined: requestSystemAuthorization: rememberReminderFix asks the system
-// omitted: applyLockScreenPrivacyChange: a name is read when a notification appears, so nothing has to be planned again
 // inlined: hlText: HLRow draws the two lines

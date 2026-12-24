@@ -3,18 +3,25 @@ package dev.healthlog.android.stores
 import android.content.Intent
 import dev.healthlog.android.cache.ReminderLog
 import dev.healthlog.android.models.Cadence
+import dev.healthlog.android.models.DoseAlarm
 import dev.healthlog.android.models.Medication
 import dev.healthlog.android.models.MedicationReminderDeliveryPolicy
 import dev.healthlog.android.models.ModuleKey
 import dev.healthlog.android.models.ReminderAccess
+import dev.healthlog.android.repositories.OutboxReplayService
 import dev.healthlog.android.repositories.OwnDoseWrite
 import dev.healthlog.android.repositories.ResolvedSlotsRoute
+import dev.healthlog.android.repositories.belongs
+import dev.healthlog.android.repositories.defaultMaxAttempts
+import dev.healthlog.android.repositories.holdReason
 import dev.healthlog.android.repositories.resolvedSlots
 import dev.healthlog.android.repositories.runOnce
 import dev.healthlog.android.services.MedicationReminderCompletion
 import dev.healthlog.android.services.MedicationReminderCompletion.ResolvedSlot
+import dev.healthlog.android.util.Calendar
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.Task
+import dev.healthlog.android.util.addingTimeInterval
 import dev.healthlog.android.util.timeIntervalSince
 import dev.healthlog.android.util.tryOrNull
 import java.time.Instant
@@ -48,6 +55,12 @@ interface LocalReminders {
 
     /** A dose was settled on this phone: what is planned for it goes. */
     suspend fun replan()
+
+    /** What rang and still stands unanswered, and what is about to ring. */
+    suspend fun openDoses(): List<DoseAlarm>
+
+    /** The person chose anew what a notification may name: what stands in the shade says it that way. */
+    suspend fun wordingChanged()
 
     /** The account leaves, and everything of it. */
     suspend fun clear()
@@ -123,6 +136,8 @@ class LocalReminderFeed internal constructor(private val container: AppContainer
             offered.filterNotNull().collect {
                 order.withLock {
                     val newest = offered.value ?: return@withLock
+                    // One state may come twice in a row, and a StateFlow keeps the first of two that are equal.
+                    applied.value = null
                     reminders.update(newest)
                     applied.value = newest
                 }
@@ -150,15 +165,22 @@ class LocalReminderFeed internal constructor(private val container: AppContainer
     /**
      * A weekly dose taken on Saturday that the server counts for Sunday stands
      * in no list of today. Its reminder would ring for a dose already taken.
+     * Nor does a dose of last night once midnight has passed, whatever its plan:
+     * today's list begins with the day, and its reminder would stand on.
      */
     internal suspend fun refreshBeyondToday(now: Instant = HLClock.now()) {
         val store = container.medicationsStore
         val readAt = beyondTodayReadAt
         if (readAt != null && now.timeIntervalSince(readAt) < windowThrottle) return
-        val due = store.medications.filter(::needsResolvedWindow)
+        val zone = store.profileTimeZone
+        val today = Calendar(zone).startOfDay(now)
+        val earlier = reminders.openDoses().map { it.medicationId to it.booking(accountTimeZone = zone).scheduledFor }.filter { (_, slot) -> slot < today }
+        val due = store.medications.filter { medication -> needsResolvedWindow(medication) || earlier.any { (id, _) -> id == medication.id } }
         if (due.isEmpty() || !ResolvedSlotsRoute.isOpen(container.defaults)) return
         val lease = store.captureAuthenticatedSessionLease() ?: return
-        val window = tryOrNull { container.medicationsRepo.resolvedSlots() } ?: return
+        // The server looks two days back by itself, and ten days in all.
+        val from = earlier.minOfOrNull { (_, slot) -> slot }?.takeIf { it < now.addingTimeInterval(-windowBack) }?.let { maxOf(it, now.addingTimeInterval(-windowSpan)) }
+        val window = tryOrNull { container.medicationsRepo.resolvedSlots(from) } ?: return
         if (!lease.isCurrent()) return
         beyondTodayReadAt = now
         val slots = due.flatMap { medication -> window.resolvedSlots(of = medication.id).map { ResolvedSlot(medication.id, it) } }
@@ -169,7 +191,7 @@ class LocalReminderFeed internal constructor(private val container: AppContainer
 
     /** Until the reminders have what the stores know now. */
     suspend fun settle() {
-        combine(offered, applied) { newest, done -> newest == null || newest === done }.first { it }
+        combine(offered, applied) { newest, done -> newest == null || newest == done }.first { it }
     }
 
     internal suspend fun clear() {
@@ -184,6 +206,12 @@ class LocalReminderFeed internal constructor(private val container: AppContainer
     internal companion object {
         /** Seconds. Loads within it use the last reading. */
         const val windowThrottle = 5.0 * 60
+
+        /** Seconds. A little less than the two days of the server, whose clock may differ. */
+        private const val windowBack = 47.0 * 60 * 60
+
+        /** Seconds, nine days: what lies ahead of now has to fit in as well. */
+        private const val windowSpan = 9.0 * 24 * 60 * 60
 
         /** A daily dose lands in today's list, every other one may count for another day. */
         fun needsResolvedWindow(medication: Medication): Boolean =
@@ -215,5 +243,7 @@ suspend fun AppContainer.refreshForReminders(): Boolean = withContext(Dispatcher
         localReminders?.refreshBeyondToday()
         localReminders?.settle()
     }
-    outbox.pendingCount() == 0
+    // Not the rows of another account, and none that is held back: nobody here can send them. One under way still waits.
+    val account = ownerIDProvider()
+    outbox.snapshot().none { it.belongs(to = account) && it.holdReason(OutboxReplayService.defaultMaxAttempts) == null }
 }

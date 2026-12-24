@@ -92,9 +92,6 @@ class DoseActionReceiver : BroadcastReceiver() {
         val doseKey = intent.getStringExtra(DoseNotification.doseKeyExtra) ?: return
         val answerID = intent.getStringExtra(DoseNotification.answerIDExtra) ?: return
         val container = context.openContainer() ?: return
-        val background = WorkManagerReminders(context.applicationContext)
-        // First, so the answer goes out even when the time of this receiver runs out in between.
-        if (button != DoseNotification.Button.snooze) background.sendSoon()
         finishing { DoseActions(container, DoseReminders.of(context)).perform(button, doseKey, answerID) }
     }
 }

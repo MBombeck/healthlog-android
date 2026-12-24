@@ -1,5 +1,8 @@
 package dev.healthlog.android.services
 
+import android.content.Intent
+import android.os.Looper
+import androidx.test.core.app.ApplicationProvider
 import dev.healthlog.android.cache.ReminderLog.Cause
 import dev.healthlog.android.cache.SWRCache
 import dev.healthlog.android.models.DoseAlarm
@@ -12,12 +15,15 @@ import dev.healthlog.android.util.AppEnvironment
 import dev.healthlog.android.util.Bundle
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.InMemoryUserDefaults
-import dev.healthlog.android.widgetshared.ResolvedDoseLedger
+import dev.healthlog.android.widgetshared.ExternalTakeLog
 import java.util.UUID
 import java.util.concurrent.CopyOnWriteArrayList
+import java.util.concurrent.CountDownLatch
+import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withTimeoutOrNull
 import mockwebserver3.Dispatcher
 import mockwebserver3.MockResponse
 import mockwebserver3.MockWebServer
@@ -31,6 +37,7 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 
 /** The buttons of a reminder against a real server on this machine: stored first, then gone from the shade, then sent. */
@@ -47,6 +54,11 @@ class DoseActionsTest {
     private val whenAsked = CopyOnWriteArrayList<Pair<Int, Int>>()
     private var isOnline = true
 
+    /** The server takes the request and never answers. */
+    @Volatile
+    private var isSilent = false
+    private val silence = CountDownLatch(1)
+
     @Volatile
     private var entry = """{"index":0,"status":"inserted","id":"row-1"}"""
 
@@ -61,6 +73,10 @@ class DoseActionsTest {
         outbox = OutboxStore.makeInMemory(world.context, PlainOutboxPayloads())
         server.dispatcher = object : Dispatcher() {
             override fun dispatch(request: RecordedRequest): MockResponse {
+                if (isSilent) {
+                    silence.await()
+                    return MockResponse.Builder().code(503).build()
+                }
                 sent += request.body?.utf8().orEmpty()
                 whenAsked += world.shown.size to runBlocking { outbox.snapshot().size }
                 val body = if (status == 200) """{"data":{"processed":1,"entries":[$entry]},"error":null}""" else """{"data":null,"error":"refused","meta":{"errorCode":"x"}}"""
@@ -77,18 +93,22 @@ class DoseActionsTest {
 
     @After
     fun stop() {
+        silence.countDown()
         server.close()
+        DoseReminders.shared = null
         Bundle.main = Bundle()
     }
 
     private val doseKey: String
         get() = "med-1@${world.at("2026-12-23T08:00").epochSecond}"
 
-    private fun actions(): DoseActions {
+    private fun actions() = DoseActions(container(), reminders)
+
+    private fun container(): AppContainer {
         val keychain = InMemoryKeychain(
             mapOf(KeychainKey.serverURL to "http://${server.hostName}:${server.port}", KeychainKey.authToken to "bearer-1", KeychainKey.userID to "user-1"),
         )
-        val container = AppContainer(
+        return AppContainer(
             environment = AppEnvironment.resolve(keychain),
             keychain = keychain,
             defaults = InMemoryUserDefaults(),
@@ -99,7 +119,41 @@ class DoseActionsTest {
             // The same ledger the reminders read.
             filesDirectory = world.closed,
         )
-        return DoseActions(container, reminders)
+    }
+
+    private val takes: List<ExternalTakeLog.Entry>
+        get() = ExternalTakeLog(world.closed.resolve(ExternalTakeLog.filename)).read()
+
+    /** Android ends a button after a few seconds, wherever it is. */
+    private suspend fun performCutOff(answer: String) {
+        val actions = actions()
+        val done = withTimeoutOrNull(2.seconds) { actions.perform(DoseNotification.Button.take, doseKey, answer) }
+        assertEquals("the server was not waited for", null, done)
+    }
+
+    /** The receivers work beside the test, and what they load comes back on the main thread. */
+    private fun until(what: String, look: () -> Boolean) {
+        val end = System.nanoTime() + 6.seconds.inWholeNanoseconds
+        while (!look()) {
+            check(System.nanoTime() < end) { "$what: not in time" }
+            shadowOf(Looper.getMainLooper()).idle()
+            Thread.sleep(20)
+        }
+    }
+
+    /** What has to hold as soon as the dose is stored, whatever the server does. */
+    private fun assertWaits(answer: String) {
+        assertEquals(0, world.shown.size)
+        val row = waiting().single()
+        assertEquals(OutboxKind.takeMedication.rawValue, row.kindRaw)
+        assertEquals("the key it will be sent under is the one of this notification", answer, row.idempotencyKey)
+        assertTrue("it counts as taken here", world.ledger.contains("med-1", world.at("2026-12-23T08:00")))
+        assertEquals("the app offers to undo it", listOf<String?>(answer), takes.map { it.idempotencyKey })
+        assertEquals("a job sends it", 1, world.sends)
+        for (cause in Cause.entries) world.process().rearm(cause)
+        world.restart()
+        world.process().rearm(Cause.boot)
+        assertEquals("and does not ring again", 0, world.shown.size)
     }
 
     private fun waiting() = runBlocking { outbox.snapshot() }
@@ -136,15 +190,53 @@ class DoseActionsTest {
     fun `without a connection the dose waits in the outbox and the reminder is gone`() = runBlocking {
         isOnline = false
         val answer = UUID.randomUUID().toString()
-        actions().perform(DoseNotification.Button.take, doseKey, answer)
+        performCutOff(answer)
         assertEquals(0, sent.size)
+        assertWaits(answer)
+    }
+
+    @Test
+    fun `a server that never answers changes nothing about it`() = runBlocking {
+        isSilent = true
+        val answer = UUID.randomUUID().toString()
+        performCutOff(answer)
+        assertWaits(answer)
+    }
+
+    @Test
+    fun `the button itself is done before Android ends it, with nobody to talk to`() {
+        isOnline = false
+        ApplicationProvider.getApplicationContext<ReminderTestApplication>().opened = container()
+        DoseReminders.shared = reminders
+        val answer = UUID.randomUUID().toString()
+        val tap = Intent(DoseNotification.Button.take.action).putExtra(DoseNotification.doseKeyExtra, doseKey).putExtra(DoseNotification.answerIDExtra, answer)
+        DoseActionReceiver().onReceive(world.context, tap)
+        until("the job that sends it") { world.sends == 1 }
+        assertWaits(answer)
+    }
+
+    @Test
+    fun `an alarm and a restart come through their receivers`() {
+        isOnline = false
+        ApplicationProvider.getApplicationContext<ReminderTestApplication>().opened = container()
+        DoseReminders.shared = reminders
+        world.now("2026-12-23T20:00")
+        DoseAlarmReceiver().onReceive(world.context, DoseAlarmScheduler.intent(world.context, "any"))
+        until("the evening dose") { world.shown.size == 2 }
+        assertEquals(Cause.alarm, world.log.read().last().cause)
+        world.restart()
+        ReminderRestoreReceiver().onReceive(world.context, Intent(Intent.ACTION_BOOT_COMPLETED))
+        until("both again") { world.shown.size == 2 && world.set.isNotEmpty() }
+    }
+
+    @Test
+    fun `an answer on the third day counts as well`() = runBlocking {
+        world.now("2026-12-25T17:00")
+        reminders.rearm(Cause.refresh)
+        assertEquals(1, world.shown.size)
+        actions().perform(DoseNotification.Button.take, doseKey, UUID.randomUUID().toString())
+        assertEquals(1, sent.size)
         assertEquals(0, world.shown.size)
-        val row = waiting().single()
-        assertEquals(OutboxKind.takeMedication.rawValue, row.kindRaw)
-        assertEquals("the key it will be sent under is the one of this notification", answer, row.idempotencyKey)
-        assertTrue("it counts as taken here", world.ledger.contains("med-1", world.at("2026-12-23T08:00")))
-        for (cause in Cause.entries) world.process().rearm(cause)
-        assertEquals("and does not ring again", 0, world.shown.size)
     }
 
     @Test
@@ -176,6 +268,8 @@ class DoseActionsTest {
         actions().perform(DoseNotification.Button.take, doseKey, UUID.randomUUID().toString())
         assertEquals(listOf("med.already_taken.title"), world.titles)
         assertEquals(0, waiting().size)
+        assertTrue("that dose settles it", world.ledger.contains("med-1", world.at("2026-12-23T08:00")))
+        assertEquals("and it is not ours to undo", 0, takes.size)
     }
 
     @Test
@@ -185,6 +279,10 @@ class DoseActionsTest {
         assertEquals("the reminder is back", listOf("Secretin"), world.titles)
         assertEquals(0, waiting().size)
         assertTrue(!world.ledger.contains("med-1", world.at("2026-12-23T08:00")))
+        assertEquals(0, takes.size)
+        world.restart()
+        world.process().rearm(Cause.boot)
+        assertEquals("also after a restart", listOf("Secretin"), world.titles)
     }
 
     @Test

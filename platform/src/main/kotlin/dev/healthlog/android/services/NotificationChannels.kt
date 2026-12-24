@@ -24,6 +24,10 @@ enum class NotificationChannels(val id: String, private val title: String, priva
     notices("notices.v1", "android.reminders.channel.notices", NotificationManager.IMPORTANCE_DEFAULT),
     ;
 
+    /** Switched off in the settings of the system. */
+    fun isOff(context: Context): Boolean =
+        context.getSystemService(NotificationManager::class.java).getNotificationChannel(id)?.importance == NotificationManager.IMPORTANCE_NONE
+
     private fun build(): NotificationChannel = NotificationChannel(id, localized(title), importance).also { channel ->
         channel.enableVibration(importance >= NotificationManager.IMPORTANCE_DEFAULT)
         if (this != criticalDose) return@also

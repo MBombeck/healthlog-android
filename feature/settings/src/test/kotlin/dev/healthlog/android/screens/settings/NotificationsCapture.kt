@@ -15,6 +15,7 @@ import dev.healthlog.android.cache.ReminderLog
 import dev.healthlog.android.cache.SWRCache
 import dev.healthlog.android.designsystem.HLPage
 import dev.healthlog.android.designsystem.NavigationStack
+import dev.healthlog.android.models.DoseAlarm
 import dev.healthlog.android.models.NotificationChannel
 import dev.healthlog.android.models.NotificationPreference
 import dev.healthlog.android.models.NotificationPreferencesPayload
@@ -53,6 +54,8 @@ class NotificationsCapture(variant: CaptureVariant) : ScreenCapture(variant) {
         var tested = 0
         override suspend fun update(snapshot: ReminderSnapshot) = Unit
         override suspend fun replan() = Unit
+        override suspend fun openDoses() = emptyList<DoseAlarm>()
+        override suspend fun wordingChanged() = Unit
         override suspend fun clear() = Unit
         override suspend fun sayThatTheSessionEnded() = Unit
         override suspend fun appOpened() = Unit

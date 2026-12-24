@@ -7,10 +7,15 @@ import dev.healthlog.android.cache.ReminderLog
 import dev.healthlog.android.cache.SWRCache
 import dev.healthlog.android.context
 import dev.healthlog.android.environment
+import dev.healthlog.android.models.DoseAlarm
 import dev.healthlog.android.models.IntakeStatus
 import dev.healthlog.android.models.ReminderAccess
+import dev.healthlog.android.repositories.OutboxKind
+import dev.healthlog.android.repositories.OutboxQueue
 import dev.healthlog.android.repositories.OutboxStore
+import dev.healthlog.android.repositories.OwnDoseWrite
 import dev.healthlog.android.repositories.PlainOutboxPayloads
+import dev.healthlog.android.repositories.ResolvedSlotsRoute
 import dev.healthlog.android.services.InMemoryKeychain
 import dev.healthlog.android.services.KeychainKey
 import dev.healthlog.android.util.HLClock
@@ -21,15 +26,20 @@ import java.time.Instant
 import java.time.ZoneId
 import java.util.concurrent.CopyOnWriteArrayList
 import java.util.concurrent.Executors
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.asCoroutineDispatcher
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.setMain
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeout
 import mockwebserver3.RecordedRequest
+import okio.ByteString.Companion.encodeUtf8
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -56,6 +66,8 @@ class LocalRemindersTest {
     private var status = "pending"
     private val eight: Instant = HLClock.now().atZone(ZoneId.of("UTC")).toLocalDate().atTime(8, 0).toInstant(java.time.ZoneOffset.UTC)
 
+    private val lastNight: Instant = eight.minusSeconds(10 * 60 * 60)
+
     private class Phone : LocalReminders {
         /** In the order it was told. */
         val told = CopyOnWriteArrayList<String>()
@@ -68,9 +80,20 @@ class LocalRemindersTest {
             last = snapshot
         }
 
+        /** Holds the next [replan] until it is completed. */
+        @Volatile
+        var gate: CompletableDeferred<Unit>? = null
+
+        @Volatile
+        var open = emptyList<DoseAlarm>()
+
         override suspend fun replan() {
             told += "replan"
+            gate?.await()
         }
+
+        override suspend fun openDoses() = open
+        override suspend fun wordingChanged() = Unit
 
         override suspend fun clear() {
             told += "clear"
@@ -113,6 +136,7 @@ class LocalRemindersTest {
         } else {
             Answer.data("""[{"id":"intake-1","medicationId":"med-1","scheduledAt":"${iso8601(eight)}","status":"$status"}]""")
         }
+        "/api/medications/resolved-slots" -> Answer.data("""{"medications":[{"medicationId":"med-1","slots":[{"slotInstant":"${iso8601(lastNight)}","state":"taken"}]}]}""")
         "/api/medications/intake/bulk" -> Answer.data("""{"entries":[{"index":0,"status":"inserted","id":"row-1"}]}""")
         else -> Answer.data("{}")
     }
@@ -151,6 +175,63 @@ class LocalRemindersTest {
         container.medicationsStore.markIntakeQuick(container.medicationsStore.derivedTodayIntakes.single().id, IntakeStatus.taken)
         container.localReminders?.settle()
         assertEquals(1, phone.last?.resolved?.size)
+    }
+
+    private val windows: List<RecordedRequest>
+        get() = server.requests.filter { it.url.encodedPath == "/api/medications/resolved-slots" }
+
+    private fun rang(at: Instant) = DoseAlarm("med-1", occurrence = at, ringsAt = at, closesAt = at.plusSeconds(3600))
+
+    @Test
+    fun `last night's dose is looked for once today's list no longer has it, also with a daily plan`() = onMain {
+        ResolvedSlotsRoute.record(listOf(ResolvedSlotsRoute.featureKey), defaults)
+        val container = container()
+        container.refreshForReminders()
+        assertEquals("today's list says it all", 0, windows.size)
+        phone.open = listOf(rang(lastNight))
+        container.refreshForReminders()
+        assertEquals(listOf(lastNight), phone.last?.resolvedBeyondToday?.map { it.scheduledAt })
+        assertEquals(null, windows.last().url.queryParameter("from"))
+    }
+
+    @Test
+    fun `one that has stood for days is looked for where it lies`() = onMain {
+        ResolvedSlotsRoute.record(listOf(ResolvedSlotsRoute.featureKey), defaults)
+        val container = container()
+        phone.open = listOf(rang(lastNight.minusSeconds(3 * 24 * 60 * 60)))
+        container.refreshForReminders()
+        assertTrue(Instant.parse(windows.last().url.queryParameter("from")) < lastNight.minusSeconds(2 * 24 * 60 * 60))
+    }
+
+    @Test
+    fun `a change that is taken back at once keeps nobody waiting`() = onMain {
+        status = "taken"
+        val container = container()
+        container.refreshForReminders()
+        val store = container.medicationsStore
+        val taken = store.todayIntakes
+        val hold = CompletableDeferred<Unit>()
+        phone.gate = hold
+        val replan = launch { OwnDoseWrite.onRecorded?.invoke(OwnDoseWrite.Dose("med-1", listOf(eight), taken = true)) }
+        while ("replan" !in phone.told) delay(5)
+        store.todayIntakes = emptyList()
+        store.onIntakesDidChange?.invoke()
+        store.todayIntakes = taken
+        store.onIntakesDidChange?.invoke()
+        hold.complete(Unit)
+        replan.join()
+        withTimeout(5_000) { container.localReminders?.settle() }
+        assertEquals(listOf(eight), phone.last?.resolved?.map { it.scheduledAt })
+    }
+
+    @Test
+    fun `only what this account can send is waited for`() = onMain {
+        val container = container()
+        fun row(owner: String?, error: String? = null) =
+            OutboxQueue.Operation(kind = OutboxKind.takeMedication, payload = "{}".encodeUtf8(), ownerUserID = owner, lastError = error)
+        container.outbox.enqueue(row("somebody-else"))
+        container.outbox.enqueue(row("user-a", error = "parked:not_stored status=422"))
+        assertTrue(container.refreshForReminders())
     }
 
     @Test

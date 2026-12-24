@@ -148,6 +148,9 @@ class DoseAlarmPlanTest {
             found.merge(access.obstacle, 1, Int::plus)
         }
         assertEquals(mapOf(ReminderAccess.Obstacle.notificationsOff to 8, ReminderAccess.Obstacle.dosesOff to 4, ReminderAccess.Obstacle.batteryRestricted to 2, ReminderAccess.Obstacle.notOnTime to 1, null to 1), found)
+        val critical = ReminderAccess(showsNotifications = true, showsDoses = true, ringsOnTime = true, isBatteryRestricted = false, showsCriticalDoses = false)
+        assertEquals(ReminderAccess.Obstacle.dosesOff, critical.obstacle)
+        assertFalse(critical.delivers)
         assertFalse(MedicationReminderDeliveryPolicy.hasReminderTimes(medication("a", Cadence.AsNeeded, morning)))
         assertTrue(MedicationReminderDeliveryPolicy.hasReminderTimes(medication("a", times = arrayOf(morning))))
     }

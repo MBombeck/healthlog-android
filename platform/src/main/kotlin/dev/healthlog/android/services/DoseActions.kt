@@ -6,7 +6,6 @@ import dev.healthlog.android.models.IntakeStatus
 import dev.healthlog.android.repositories.MedicationAlreadyTaken
 import dev.healthlog.android.repositories.MedicationsRepository
 import dev.healthlog.android.repositories.OutboxQueue
-import dev.healthlog.android.repositories.ReminderIntakeReceipt
 import dev.healthlog.android.repositories.recordFromReminderReturningReceipt
 import dev.healthlog.android.stores.AppContainer
 import dev.healthlog.android.util.HLClock
@@ -16,9 +15,11 @@ import java.util.UUID
 import java.util.concurrent.ConcurrentHashMap
 
 /**
- * What a button in a reminder does. The dose is stored on the phone first,
- * then the notification goes, then it is sent. Ended anywhere in between, the
- * dose is either still in the shade or on its way, and never neither.
+ * What a button in a reminder does. The dose is stored on the phone first and
+ * counts as answered here, then the notification goes, then it is sent. Ended
+ * anywhere in between, the dose is either still in the shade or on its way, and
+ * never neither. The server may take longer than Android lets a button work, so
+ * nothing this phone has to know waits for it.
  */
 class DoseActions(
     private val repository: MedicationsRepository,
@@ -41,15 +42,21 @@ class DoseActions(
 
     private suspend fun record(alarm: DoseAlarm, status: IntakeStatus, answerID: String) {
         if (!answering.add(answerID)) return
-        // The process ended after the dose was stored and before the notification went.
-        if (outbox.hasLiveOperation(idempotencyKey = answerID)) return reminders.withdraw(alarm)
         val booking = alarm.booking()
         /** The next time the app opens it offers to take it back. */
-        fun note(error: HLError?, receipt: ReminderIntakeReceipt?) {
+        fun note(binding: ExternalTakeLog.Binding?) {
             if (status != IntakeStatus.taken) return
             val source = if (alarm.isCritical) ExternalTakeLog.Source.alarm else ExternalTakeLog.Source.notification
-            takes.record(alarm.medicationId, booking.scheduledFor, source, ExternalTakeLog.Binding.forCommit(error, receipt, answerID))
+            takes.record(alarm.medicationId, booking.scheduledFor, source, binding)
         }
+        fun stored() {
+            reminders.withdraw(alarm)
+            note(ExternalTakeLog.Binding(rowID = null, idempotencyKey = answerID))
+            reminders.rearm(ReminderLog.Cause.change)
+            reminders.sendSoon()
+        }
+        // The process ended after the dose was stored and before the notification went.
+        if (outbox.hasLiveOperation(idempotencyKey = answerID)) return stored()
         try {
             val receipt = repository.recordFromReminderReturningReceipt(
                 medicationId = alarm.medicationId,
@@ -59,19 +66,20 @@ class DoseActions(
                 forceSlotInstant = booking.pin,
                 operationID = UUID.fromString(answerID),
                 idempotencyKey = IdempotencyKey(answerID),
-                onPersisted = { reminders.withdraw(alarm) },
+                onPersisted = { stored() },
             )
-            note(error = null, receipt = receipt)
+            note(ExternalTakeLog.Binding.forCommit(error = null, receipt, answerID))
             // The phone could not store it, but the server has it.
             reminders.withdraw(alarm)
         } catch (already: MedicationAlreadyTaken) {
+            takes.forget(answerID)
             reminders.withdraw(alarm)
             notification.showAlreadyTaken(already)
         } catch (error: HLError) {
-            note(error, receipt = null)
             // Waiting, it goes out with the next connection. Stored nowhere, the notification still stands and can be tapped again.
             if (!error.shouldPersistToOutbox) {
                 answering.remove(answerID)
+                takes.forget(answerID)
                 if (error !is HLError.NotPersisted) {
                     HLLog.notifications.error("A dose from a reminder was refused: ${error.logLabel}")
                     reminders.showAgain(alarm)

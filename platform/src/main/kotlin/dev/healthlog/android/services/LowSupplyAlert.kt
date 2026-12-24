@@ -24,7 +24,7 @@ object LowSupplyAlert {
             when {
                 !shouldAlert(days, last) -> medication.id to checkNotNull(last)
                 // Not said, so it is said once notifications are on.
-                !notification.isAllowed -> null
+                !notification.isAllowed(NotificationChannels.lowSupply) -> null
                 else -> {
                     notification.showLowSupply(medication, days)
                     medication.id to days

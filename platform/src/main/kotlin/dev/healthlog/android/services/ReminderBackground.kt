@@ -1,13 +1,16 @@
 package dev.healthlog.android.services
 
 import android.content.Context
+import android.os.Build
 import androidx.work.BackoffPolicy
 import androidx.work.Constraints
 import androidx.work.CoroutineWorker
 import androidx.work.ExistingPeriodicWorkPolicy
 import androidx.work.ExistingWorkPolicy
+import androidx.work.ListenableWorker
 import androidx.work.NetworkType
 import androidx.work.OneTimeWorkRequestBuilder
+import androidx.work.OutOfQuotaPolicy
 import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
 import androidx.work.WorkerParameters
@@ -25,9 +28,13 @@ interface ReminderBackground {
     /** While there is something to remind of. */
     fun keepRefreshing(isNeeded: Boolean)
 
+    /** An answer lies in the outbox. */
+    fun sendSoon()
+
     companion object {
         val none = object : ReminderBackground {
             override fun keepRefreshing(isNeeded: Boolean) = Unit
+            override fun sendSoon() = Unit
         }
     }
 }
@@ -48,14 +55,14 @@ class WorkManagerReminders(private val context: Context) : ReminderBackground {
         manager.enqueueUniquePeriodicWork(refresh, ExistingPeriodicWorkPolicy.KEEP, PeriodicWorkRequestBuilder<ReminderRefreshWorker>(1, TimeUnit.HOURS).build())
     }
 
-    /** An answer from a notification that found no server. With the next connection it goes. */
-    fun sendSoon() {
+    /** With the next connection, and ahead of what can wait. The button itself sends as well, and while it does the job comes back later. */
+    override fun sendSoon() {
         val request = OneTimeWorkRequestBuilder<ReminderRefreshWorker>()
             .setConstraints(Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build())
-            // The button itself sends first.
-            .setInitialDelay(15, TimeUnit.SECONDS)
             .setBackoffCriteria(BackoffPolicy.EXPONENTIAL, 30, TimeUnit.SECONDS)
             .addTag(send)
+            // Before Android 12 this would show a notification of its own.
+            .apply { if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) setExpedited(OutOfQuotaPolicy.RUN_AS_NON_EXPEDITED_WORK_REQUEST) }
             .build()
         WorkManager.getInstance(context).enqueueUniqueWork(send, ExistingWorkPolicy.REPLACE, request)
     }
@@ -73,7 +80,10 @@ class ReminderRefreshWorker(context: Context, parameters: WorkerParameters) : Co
         val isDone = tryOrNull { withTimeoutOrNull(4.minutes) { container?.refreshForReminders() } }
         // In any case, whatever the server said.
         DoseReminders.of(applicationContext).rearm(ReminderLog.Cause.refresh)
-        // Only the answer that waits asks for another try; the hour comes by itself.
-        return if (isDone == false && WorkManagerReminders.send in tags) Result.retry() else Result.success()
+        return refreshOutcome(isDone, tags)
     }
 }
+
+/** Only the answer that waits asks for another try; the hour comes by itself. Null: nobody knows, the time ran out or something failed. */
+internal fun refreshOutcome(isDone: Boolean?, tags: Set<String>): ListenableWorker.Result =
+    if (isDone != true && WorkManagerReminders.send in tags) ListenableWorker.Result.retry() else ListenableWorker.Result.success()

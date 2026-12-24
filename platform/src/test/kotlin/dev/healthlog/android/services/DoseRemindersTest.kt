@@ -3,10 +3,16 @@ package dev.healthlog.android.services
 import android.app.AlarmManager
 import android.app.Notification
 import android.os.Build
+import android.provider.Settings
+import androidx.work.ListenableWorker
 import dev.healthlog.android.cache.ReminderLog.Cause
 import dev.healthlog.android.cache.ReminderLog.Outcome
 import dev.healthlog.android.cache.ReminderLog.Way
+import dev.healthlog.android.models.Cadence
+import dev.healthlog.android.models.MedicationSchedule
+import dev.healthlog.android.models.ReminderAccess
 import dev.healthlog.android.models.TimeOfDay
+import dev.healthlog.android.models.Weekday
 import dev.healthlog.android.services.MedicationReminderCompletion.ResolvedSlot
 import dev.healthlog.android.stores.LowStockRunwayPrefStore
 import dev.healthlog.android.stores.ReminderSnapshot
@@ -143,6 +149,75 @@ class DoseRemindersTest {
         world.now("2026-12-23T07:00")
         world.process().rearm(Cause.clock)
         assertEquals(twoDays, world.set)
+        assertEquals("what rang on the wrong clock is forgotten, and its buttons would do nothing", 0, world.shown.size)
+    }
+
+    @Test
+    fun `a restart and an update empty the shade, and what nobody answered stands there again`() {
+        world.load(world.process(), world.medication("a"), world.medication("b") { it.copy(criticalAlarmEnabled = true) }, world.medication("c"))
+        world.now("2026-12-23T08:00")
+        world.process().rearm(Cause.alarm)
+        world.swipeAway(world.doseKey("2026-12-23T08:00", "c"))
+        world.process().rearm(Cause.refresh)
+        val empty = listOf<Pair<Cause, () -> Unit>>(Cause.boot to world::restart, Cause.update to world::updateApp, Cause.launch to world::restart)
+        for ((index, cause) in empty.withIndex()) {
+            cause.second()
+            assertEquals(0, world.shown.size)
+            world.now("2026-12-23T08:1$index")
+            world.process().rearm(cause.first)
+            assertEquals("${cause.first}: not the one somebody wiped away", setOf("a", "b"), world.tags.map { it.substringBefore("@") }.toSet())
+            for (shown in world.shown) {
+                val isCritical = shown.channelId == NotificationChannels.criticalDose.id
+                assertEquals("a critical one goes on ringing", isCritical, shown.flags and Notification.FLAG_INSISTENT != 0)
+                assertEquals("the other made its noise", !isCritical, shown.groupAlertBehavior == Notification.GROUP_ALERT_SUMMARY)
+            }
+        }
+        world.restart()
+        world.now("2026-12-23T19:00")
+        world.process().rearm(Cause.boot)
+        assertEquals("the iPhone still has it as well", 2, world.shown.size)
+        assertTrue("its time is over, it only stands", world.shown.none { it.flags and Notification.FLAG_INSISTENT != 0 })
+        assertEquals("each rang once", 3, world.log.read().size)
+        // Answered elsewhere while the phone was off.
+        world.restart()
+        world.load(world.process(), world.medication("a"), resolved = listOf(ResolvedSlot("a", world.at("2026-12-23T08:00"))))
+        assertEquals(0, world.shown.size)
+    }
+
+    @Test
+    fun `a reminder that still stands is never forgotten, one that is gone is after two days`() {
+        val weekly = Cadence.Weekdays(setOf(Weekday.wed))
+        val medication = world.medication { it.copy(schedule = MedicationSchedule(entries = it.schedule.entries.map { entry -> entry.copy(cadence = weekly, timesOfDay = listOf(TimeOfDay(8, 0))) })) }
+        world.load(world.process(), medication)
+        world.now("2026-12-23T08:00")
+        world.process().rearm(Cause.alarm)
+        val doseKey = world.doseKey("2026-12-23T08:00")
+        world.now("2026-12-25T17:00")
+        world.process().rearm(Cause.refresh)
+        assertEquals(1, world.shown.size)
+        assertNotNull("its buttons work", world.process().rung(doseKey))
+        assertEquals(listOf(doseKey), runBlocking { world.process().openDoses() }.map { it.doseKey }.filter { it == doseKey })
+        world.load(world.process(), medication, resolved = listOf(ResolvedSlot("med-1", world.at("2026-12-23T08:00"))))
+        assertEquals("and it goes when the dose was recorded elsewhere", 0, world.shown.size)
+        world.process().rearm(Cause.refresh)
+        assertNull(world.process().rung(doseKey))
+    }
+
+    @Test
+    fun `last night's dose is asked for after midnight and goes with the answer of the window`() {
+        val medication = world.medication(times = intArrayOf(22))
+        world.load(world.process(), medication)
+        world.now("2026-12-23T22:00")
+        world.process().rearm(Cause.alarm)
+        world.now("2026-12-24T00:20")
+        // The list of the new day knows nothing of it.
+        world.load(world.process(), medication)
+        assertEquals(1, world.shown.size)
+        assertTrue(world.doseKey("2026-12-23T22:00") in runBlocking { world.process().openDoses() }.map { it.doseKey })
+        val beyond = listOf(ResolvedSlot("med-1", world.at("2026-12-23T22:00")))
+        runBlocking { world.process().update(ReminderSnapshot("user-1", ZoneId.of("Europe/Berlin"), listOf(medication), emptyList(), HLClock.now(), resolvedBeyondToday = beyond)) }
+        assertEquals(0, world.shown.size)
+        assertFalse(world.doseKey("2026-12-23T22:00") in runBlocking { world.process().openDoses() }.map { it.doseKey })
     }
 
     @Test
@@ -284,6 +359,53 @@ class DoseRemindersTest {
         world.process().rearm(Cause.alarm)
         assertEquals(listOf(Outcome.blocked), world.outcomes)
         assertEquals("the alarms stay for the day they are on again", 4, world.set.size)
+    }
+
+    @Test
+    fun `one kind of notification switched off is noticed, in the log and on the page`() {
+        val normal = world.medication("a", times = intArrayOf(8))
+        val critical = world.medication("b", times = intArrayOf(8)) { it.copy(criticalAlarmEnabled = true) }
+        world.load(world.process(), normal)
+        assertNull(world.process().access().obstacle)
+        world.switchOff(NotificationChannels.criticalDose)
+        assertNull("nobody uses it", world.process().access().obstacle)
+        val reminders = world.process()
+        reminders.access()
+        world.load(reminders, normal, critical)
+        assertEquals(ReminderAccess.Obstacle.dosesOff, reminders.access().obstacle)
+        assertFalse(reminders.access().delivers)
+        fun page() = reminders.fix(ReminderAccess.Obstacle.dosesOff).getStringExtra(Settings.EXTRA_CHANNEL_ID)
+        assertEquals(NotificationChannels.criticalDose.id, page())
+        world.now("2026-12-23T08:00")
+        world.process().rearm(Cause.alarm)
+        assertEquals(mapOf(false to Outcome.shown, true to Outcome.blocked), world.log.read().associate { it.isCritical to it.outcome })
+        world.switchOff(NotificationChannels.dose)
+        assertEquals(NotificationChannels.dose.id, page())
+        world.now("2026-12-24T08:00")
+        world.process().rearm(Cause.alarm)
+        assertEquals(listOf(Outcome.blocked, Outcome.blocked), world.outcomes.takeLast(2))
+    }
+
+    @Test
+    fun `hiding the names takes them out of the shade as well`() {
+        world.load(world.process(), world.medication())
+        world.now("2026-12-23T08:00")
+        world.process().rearm(Cause.alarm)
+        LockScreenPrivacy.setHideMedicationName(true)
+        runBlocking { world.process().wordingChanged() }
+        assertEquals(listOf("Medication reminder"), world.titles)
+        world.swipeAway(world.doseKey("2026-12-23T08:00"))
+        LockScreenPrivacy.setHideMedicationName(false)
+        runBlocking { world.process().wordingChanged() }
+        assertEquals("nothing comes back by it", 0, world.shown.size)
+    }
+
+    @Test
+    fun `the job tries again until it knows that the answer has arrived`() {
+        val send = setOf(WorkManagerReminders.send)
+        assertEquals(ListenableWorker.Result.success(), refreshOutcome(true, send))
+        for (unknown in listOf(false, null)) assertEquals("$unknown", ListenableWorker.Result.retry(), refreshOutcome(unknown, send))
+        assertEquals("the hour comes by itself", ListenableWorker.Result.success(), refreshOutcome(null, setOf(WorkManagerReminders.refresh)))
     }
 
     @Test

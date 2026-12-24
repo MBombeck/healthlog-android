@@ -60,10 +60,28 @@ class DoseReminders(
         val known = Known(before)
         val ringing = before.armed.filter { it.alarm.ringsAt <= now.plusSeconds(1) }
         val rang = ringing.mapNotNull { ring(it, known, cause, now) }
-        // What stands in the shade and was answered elsewhere goes.
-        // What rang far ahead of now did so on a clock that was wrong. The dose is still to come.
-        val rung = (before.rung + rang).filter { it.at > now.addingTimeInterval(-rungKeptFor) && it.at <= now.addingTimeInterval(sameDoseWithin) }
-        rung.filter { known.isSettled(it.alarm) || known.medication(it.alarm) == null }.forEach { notification.withdraw(it.alarm) }
+        val shade = notification.shadeID
+        val shown = notification.shown()
+        // A restart and an update empty the shade without a word. What somebody wiped away stays away.
+        val wasEmptied = before.shade != null && before.shade != shade
+        fun stood(rung: Rung) = rung.alarm.doseKey in shown || rung in rang && rung.stands || wasEmptied && rung.stands
+        val (remembered, gone) = (before.rung + rang).partition {
+            // What rang far ahead of now did so on a clock that was wrong. The dose is still to come.
+            it.at <= now.addingTimeInterval(sameDoseWithin) && (it.at > now.addingTimeInterval(-rungKeptFor) || stood(it))
+        }
+        // The buttons of a notification this phone no longer knows would do nothing.
+        gone.filter { past -> remembered.none { it.alarm.doseKey == past.alarm.doseKey } }.forEach { notification.withdraw(it.alarm) }
+        val rung = remembered.map { it.copy(stands = known.isOpen(it.alarm) && stood(it)) }
+        for ((doseKey, last) in rung.associateBy { it.alarm.doseKey }) {
+            val medication = known.medication(last.alarm)
+            when {
+                // Answered elsewhere, or there is nothing to remind of any more.
+                medication == null || known.isSettled(last.alarm) -> notification.withdraw(last.alarm)
+                // A critical dose goes on ringing while it is due. Everything else made its noise before.
+                wasEmptied && last.stands && doseKey !in shown && rang.none { it.alarm.doseKey == doseKey } ->
+                    notification.show(last.alarm, medication, quietly = !last.alarm.isCritical || now >= last.alarm.closesAt)
+            }
+        }
         notification.withdrawLocked()
 
         val snoozes = before.snoozes.filter { it.until > now && !known.isSettled(it.alarm) }
@@ -76,11 +94,12 @@ class DoseReminders(
         val kept = moments.mapTo(mutableSetOf()) { it.id }
         // Written before anything is set: an alarm the file does not know would ring for nothing.
         val armed = moments.flatMap { moment -> moment.doses.map { Armed(it, moment.id, ReminderLog.Way.inexact) } }
-        store.write(before.copy(armed = armed, rung = rung, snoozes = snoozes))
+        val after = before.copy(armed = armed, rung = rung, snoozes = snoozes, shade = shade)
+        store.write(after)
         locked.write(moments.map { LockedReminder(it.at, it.id) })
         before.armed.map { it.id }.distinct().filter { it !in kept }.forEach(scheduler::cancel)
         val ways = moments.associate { it.id to scheduler.set(it.id, it.at, isCritical = it.doses.any(DoseAlarm::isCritical)) }
-        store.write(before.copy(armed = armed.map { it.copy(way = ways.getValue(it.id)) }, rung = rung, snoozes = snoozes))
+        store.write(after.copy(armed = armed.map { it.copy(way = ways.getValue(it.id)) }))
     }
 
     private data class Moment(val at: Instant, val id: String, val doses: List<DoseAlarm>)
@@ -93,14 +112,14 @@ class DoseReminders(
         val outcome = when {
             medication == null || known.isSettled(alarm) -> ReminderLog.Outcome.settled
             now > maxOf(alarm.closesAt, alarm.ringsAt.addingTimeInterval(lateRing)) -> ReminderLog.Outcome.missed
-            !notification.isAllowed -> ReminderLog.Outcome.blocked
+            !notification.isAllowed(alarm) -> ReminderLog.Outcome.blocked
             else -> ReminderLog.Outcome.shown
         }
         // The neutral one has been noted already, and it made the noise.
         if (!rangLocked) note(alarm.ringsAt, now, armed.way, cause, outcome, alarm)
         if (medication == null || outcome == ReminderLog.Outcome.settled) return null
         if (outcome == ReminderLog.Outcome.shown) notification.show(alarm, medication, quietly = rangLocked)
-        return Rung(alarm, now)
+        return Rung(alarm, now, stands = outcome == ReminderLog.Outcome.shown)
     }
 
     /** Nobody has unlocked the phone since it started. Only the moments are known. */
@@ -112,7 +131,7 @@ class DoseReminders(
             val isLate = now > reminder.at.addingTimeInterval(lateRing)
             val outcome = when {
                 isLate -> ReminderLog.Outcome.missed
-                !notification.isAllowed -> ReminderLog.Outcome.blocked
+                !notification.isAllowed(NotificationChannels.dose) -> ReminderLog.Outcome.blocked
                 else -> ReminderLog.Outcome.shownLocked
             }
             // One that came too late is left to the first unlock, which knows how long the dose stays open.
@@ -142,6 +161,9 @@ class DoseReminders(
             medications.firstOrNull { it.id == alarm.medicationId && MedicationReminderDeliveryPolicy.plansLocalReminder(it) }
 
         fun isSettled(alarm: DoseAlarm): Boolean = DoseAlarmPlan.isResolved(alarm, resolved, HLClock.zone(), accountTimeZone)
+
+        /** Somebody still has to answer it. */
+        fun isOpen(alarm: DoseAlarm): Boolean = !isSettled(alarm) && medication(alarm) != null
     }
 
     // MARK: - From the app
@@ -160,6 +182,7 @@ class DoseReminders(
                     lowSupply = LowSupplyAlert.reconcile(snapshot.medications, before.lowSupply, notification),
                 ),
             )
+            remindsCritically = null
             rearm(ReminderLog.Cause.change)
         }
         background.keepRefreshing(snapshot.medications.isNotEmpty())
@@ -169,6 +192,25 @@ class DoseReminders(
     private fun needed(medication: Medication): Medication = medication.copy(note = null, related = null, ingredients = null)
 
     override suspend fun replan() = withContext(Dispatchers.Default) { rearm(ReminderLog.Cause.change) }
+
+    override suspend fun openDoses(): List<DoseAlarm> = withContext(Dispatchers.Default) {
+        synchronized(lock) {
+            val state = store.read()
+            (state.rung.filter { it.stands }.map { it.alarm } + state.armed.map { it.alarm }).filter(Known(state)::isOpen)
+        }
+    }
+
+    override suspend fun wordingChanged() = withContext(Dispatchers.Default) {
+        synchronized(lock) {
+            val state = store.read()
+            val known = Known(state)
+            val shown = notification.shown()
+            for ((doseKey, last) in state.rung.associateBy { it.alarm.doseKey }) {
+                val medication = known.medication(last.alarm)
+                if (doseKey in shown && medication != null && !known.isSettled(last.alarm)) notification.show(last.alarm, medication, quietly = true)
+            }
+        }
+    }
 
     override suspend fun appOpened() = withContext(Dispatchers.Default) { rearm(ReminderLog.Cause.launch) }
 
@@ -186,6 +228,7 @@ class DoseReminders(
         store.clearOnLogout()
         locked.clearOnLogout()
         log.clear()
+        remindsCritically = null
     }
 
     // MARK: - From a button
@@ -194,6 +237,9 @@ class DoseReminders(
     fun rung(doseKey: String): DoseAlarm? = synchronized(lock) { store.read().rung.lastOrNull { it.alarm.doseKey == doseKey }?.alarm }
 
     fun withdraw(alarm: DoseAlarm) = notification.withdraw(alarm)
+
+    /** The answer lies in the outbox. Whatever becomes of this process, a job sends it. */
+    fun sendSoon() = background.sendSoon()
 
     /** The dose was refused and is as open as before. */
     fun showAgain(alarm: DoseAlarm) {
@@ -214,7 +260,12 @@ class DoseReminders(
 
     private val reader = ReminderAccessReader(context)
 
-    override fun access(): ReminderAccess = reader.read()
+    /** Asked by a page on the main thread, so the file is read once. Null: it may have changed. */
+    @Volatile
+    private var remindsCritically: Boolean? = null
+
+    override fun access(): ReminderAccess =
+        reader.read(remindsCritically ?: store.read().medications.any { it.criticalAlarmEnabled == true }.also { remindsCritically = it })
 
     override val asksForNotifications: Boolean
         get() = reader.asksForNotifications
@@ -242,7 +293,7 @@ class DoseReminders(
         /** Seconds a clock may go back over a dose that rang and still mean the same dose. */
         internal const val sameDoseWithin = 2.0 * 60 * 60
 
-        /** Seconds. As long as a notification may stand and still be taken back. */
+        /** Seconds a dose that rang is remembered after its notification is gone, so it does not ring again. While one stands it is never forgotten. */
         internal const val rungKeptFor = 48.0 * 60 * 60
 
         /** An alarm, a button and the app may come at the same time, and they share the files. */
@@ -250,7 +301,7 @@ class DoseReminders(
 
         @SuppressLint("StaticFieldLeak") // Holds the application, which lives as long as the process.
         @Volatile
-        private var shared: DoseReminders? = null
+        internal var shared: DoseReminders? = null
 
         /** Needs no container, and so no key and no database: an alarm rings with what lies in the files. */
         fun of(context: Context): DoseReminders = shared ?: synchronized(lock) {

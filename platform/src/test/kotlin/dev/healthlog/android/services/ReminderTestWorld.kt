@@ -6,6 +6,7 @@ import android.app.Application
 import android.app.Notification
 import android.app.NotificationManager
 import android.content.Context
+import android.provider.Settings
 import androidx.test.core.app.ApplicationProvider
 import dev.healthlog.android.cache.DoseReminderStore
 import dev.healthlog.android.cache.ReminderLog
@@ -34,10 +35,11 @@ import org.junit.rules.TemporaryFolder
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.shadows.ShadowAlarmManager
 
-/** Stands in for the application. Nothing in here asks for the container. */
+/** Stands in for the application. A reminder rings without the container, so only a test of the receivers brings one. */
 class ReminderTestApplication : Application(), HealthLogHost {
+    var opened: AppContainer? = null
     override val container: AppContainer
-        get() = error("a reminder rings without the container")
+        get() = opened ?: error("a reminder rings without the container")
     override val mainActivity: Class<out Activity> = Activity::class.java
 }
 
@@ -53,6 +55,7 @@ class ReminderTestWorld(private val zone: ZoneId = ZoneId.of("Europe/Berlin")) :
     val log: ReminderLog by lazy { ReminderLog(open.resolve(ReminderLog.filename)) }
     var isUnlocked = true
     val refreshes = mutableListOf<Boolean>()
+    var sends = 0
 
     /** A new one each time, as after the end of the process: everything it knows lies in the files. */
     fun process() = DoseReminders(
@@ -64,6 +67,10 @@ class ReminderTestWorld(private val zone: ZoneId = ZoneId.of("Europe/Berlin")) :
         background = object : ReminderBackground {
             override fun keepRefreshing(isNeeded: Boolean) {
                 refreshes += isNeeded
+            }
+
+            override fun sendSoon() {
+                sends += 1
             }
         },
         isUnlocked = { isUnlocked },
@@ -113,6 +120,27 @@ class ReminderTestWorld(private val zone: ZoneId = ZoneId.of("Europe/Berlin")) :
         } while (next != null)
     }
 
+    /** As the phone does it: no alarm and no notification is left, and nobody says so. */
+    fun restart() {
+        loseAlarms()
+        notifications.cancelAll()
+        val resolver = context.contentResolver
+        Settings.Global.putInt(resolver, Settings.Global.BOOT_COUNT, Settings.Global.getInt(resolver, Settings.Global.BOOT_COUNT, 0) + 1)
+    }
+
+    fun updateApp() {
+        loseAlarms()
+        notifications.cancelAll()
+        shadowOf(context.packageManager).getInternalMutablePackageInfo(context.packageName).lastUpdateTime += 1
+    }
+
+    fun swipeAway(doseKey: String) {
+        val shown = notifications.activeNotifications.single { it.tag == doseKey }
+        notifications.cancel(shown.tag, shown.id)
+    }
+
+    fun doseKey(at: String, id: String = "med-1") = "$id@${this.at(at).epochSecond}"
+
     /** The moments that stand. */
     val set: List<String>
         get() = alarms.scheduledAlarms.map { clock(Instant.ofEpochMilli(it.getTriggerAtMs())) }.sorted()
@@ -122,6 +150,9 @@ class ReminderTestWorld(private val zone: ZoneId = ZoneId.of("Europe/Berlin")) :
     val shown: List<Notification>
         get() = notifications.activeNotifications.map { it.notification }
 
+    val tags: List<String>
+        get() = notifications.activeNotifications.mapNotNull { it.tag }
+
     val titles: List<String>
         get() = shown.map { it.extras.getString(Notification.EXTRA_TITLE).orEmpty() }
 
@@ -129,4 +160,10 @@ class ReminderTestWorld(private val zone: ZoneId = ZoneId.of("Europe/Berlin")) :
         get() = log.read().map { it.outcome }
 
     fun switchNotifications(on: Boolean) = shadowOf(notifications).setNotificationsEnabled(on)
+
+    /** What somebody does in the settings of the system. */
+    fun switchOff(channel: NotificationChannels) {
+        checkNotNull(notifications.getNotificationChannel(channel.id)).importance = NotificationManager.IMPORTANCE_NONE
+        check(channel.isOff(context)) { "the channel stays on" }
+    }
 }

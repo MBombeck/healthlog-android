@@ -36,6 +36,8 @@ class DoseReminderStore(private val url: File) : LogoutClearable {
         val rung: List<Rung> = emptyList(),
         /** By medication, the days of supply it was last warned at. */
         val lowSupply: Map<String, Int> = emptyMap(),
+        /** The shade [rung] was compared with. Another one is empty. */
+        val shade: String? = null,
     )
 
     @Serializable
@@ -47,7 +49,12 @@ class DoseReminderStore(private val url: File) : LogoutClearable {
     )
 
     @Serializable
-    data class Rung(val alarm: DoseAlarm, val at: WireDate)
+    data class Rung(
+        val alarm: DoseAlarm,
+        val at: WireDate,
+        /** Its notification stood in the shade when the phone last looked. */
+        val stands: Boolean = false,
+    )
 
     fun read(): State = tryOrNull { hlJson.decodeFromString<State>(url.readText()) } ?: State()
 

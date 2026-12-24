@@ -4,6 +4,7 @@ import dev.healthlog.android.services.APIRequest
 import dev.healthlog.android.util.HandWrittenCodable
 import dev.healthlog.android.util.KeyedDecodingContainer
 import dev.healthlog.android.util.UserDefaults
+import dev.healthlog.android.util.iso8601
 import dev.healthlog.android.util.tryOrNull
 import java.time.Instant
 import kotlinx.serialization.Serializable
@@ -73,9 +74,9 @@ data class ResolvedSlotsWindow(val medications: List<MedicationSlots>) {
     }
 }
 
-/** From two days ago to eight days ahead, the server's own window. */
-suspend fun MedicationsRepository.resolvedSlots(): ResolvedSlotsWindow =
-    api.send(APIRequest.get<ResolvedSlotsWindow>("/api/medications/resolved-slots"))
+/** From two days ago to eight days ahead, the server's own window. Ten days from [from] on where it is named. */
+suspend fun MedicationsRepository.resolvedSlots(from: Instant? = null): ResolvedSlotsWindow =
+    api.send(APIRequest.get<ResolvedSlotsWindow>("/api/medications/resolved-slots", query = listOfNotNull(from?.let { "from" to iso8601(it) })))
 
 // omitted: Tolerant: `decodeLossyArray` does it
 // omitted: value: `decodeLossyArray` does it

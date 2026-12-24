@@ -81,6 +81,13 @@ class ExternalTakeLog(private val url: File?) {
         offer
     }
 
+    /** The server refused it, or somebody else was first: there is nothing to undo. */
+    fun forget(idempotencyKey: String) = synchronized(lock) {
+        val entries = read()
+        val kept = entries.filter { it.idempotencyKey != idempotencyKey }
+        if (kept != entries) write(kept)
+    }
+
     fun clear() {
         url?.delete()
     }

@@ -17,11 +17,13 @@ import dev.healthlog.android.models.ReminderAccess
 class ReminderAccessReader(private val context: Context) {
     private val notifications = context.getSystemService(NotificationManager::class.java)
 
-    fun read(): ReminderAccess = ReminderAccess(
+    /** [remindsCritically]: a critical dose uses a kind of notification of its own, which matters only while there is one. */
+    fun read(remindsCritically: Boolean = false): ReminderAccess = ReminderAccess(
         showsNotifications = notifications.areNotificationsEnabled(),
-        showsDoses = notifications.getNotificationChannel(NotificationChannels.dose.id)?.importance != NotificationManager.IMPORTANCE_NONE,
+        showsDoses = !NotificationChannels.dose.isOff(context),
         ringsOnTime = DoseAlarmScheduler(context).canBeExact,
         isBatteryRestricted = context.getSystemService(ActivityManager::class.java).isBackgroundRestricted,
+        showsCriticalDoses = !remindsCritically || !NotificationChannels.criticalDose.isOff(context),
     )
 
     /** Whether the system still has a question to show. From Android 13 on, and only until it was answered with no twice. */
@@ -40,7 +42,7 @@ class ReminderAccessReader(private val context: Context) {
         ReminderAccess.Obstacle.notificationsOff -> notificationSettings()
         ReminderAccess.Obstacle.dosesOff -> Intent(Settings.ACTION_CHANNEL_NOTIFICATION_SETTINGS)
             .putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName)
-            .putExtra(Settings.EXTRA_CHANNEL_ID, NotificationChannels.dose.id)
+            .putExtra(Settings.EXTRA_CHANNEL_ID, (if (NotificationChannels.dose.isOff(context)) NotificationChannels.dose else NotificationChannels.criticalDose).id)
         ReminderAccess.Obstacle.batteryRestricted -> Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, page)
         ReminderAccess.Obstacle.notOnTime ->
             if (mayAskForExemption) {
@@ -58,12 +60,12 @@ class ReminderAccessReader(private val context: Context) {
 
     /** The first lines of the log, so whoever reads it knows the phone. Nothing in it names the person. */
     fun about(): List<String> {
-        val access = read()
+        val access = read(remindsCritically = true)
         val exempt = context.getSystemService(PowerManager::class.java).isIgnoringBatteryOptimizations(context.packageName)
         val version = context.packageManager.getPackageInfo(context.packageName, 0).versionName
         return listOf(
             "HealthLog $version, ${Build.MANUFACTURER} ${Build.MODEL}, Android ${Build.VERSION.RELEASE} (${Build.VERSION.SDK_INT})",
-            "notifications ${access.showsNotifications}, doses ${access.showsDoses}, on time ${access.ringsOnTime}, " +
+            "notifications ${access.showsNotifications}, doses ${access.showsDoses}, critical ${access.showsCriticalDoses}, on time ${access.ringsOnTime}, " +
                 "battery exempt $exempt, battery restricted ${access.isBatteryRestricted}",
         )
     }

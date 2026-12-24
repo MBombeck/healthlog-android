@@ -35,7 +35,7 @@ import okhttp3.ResponseBody.Companion.toResponseBody
  * [unanswered]. The path belongs into tools/requests/questions.txt then.
  */
 class HermeticWorld(name: String = "sweep") {
-    private val world = Json.parseToJsonElement(File(checkNotNull(System.getProperty("healthlog.hermetic")), "$name.json").readText()).jsonObject
+    private val world = Json.parseToJsonElement(file(name).readText()).jsonObject
     private val answers: Map<String, JsonObject> = world.getValue("answers").jsonObject.entries.associate { (question, answer) -> sorted(question) to answer.jsonObject }
     private val lists: Set<String> = world.getValue("lists").jsonArray.map { it.jsonPrimitive.content }.toSet()
 
@@ -97,5 +97,12 @@ class HermeticWorld(name: String = "sweep") {
     private fun sorted(question: String): String {
         val (path, query) = question.split("?", limit = 2).let { it[0] to it.getOrNull(1) }
         return if (query == null) path else "$path?${query.split("&").sorted().joinToString("&")}"
+    }
+
+    companion object {
+        private fun file(name: String) = File(checkNotNull(System.getProperty("healthlog.hermetic")), "$name.json")
+
+        /** Whether the answers have been written yet: `tools/requests/generate.sh <iOS checkout> world`. */
+        fun isThere(name: String = "sweep"): Boolean = file(name).isFile
     }
 }

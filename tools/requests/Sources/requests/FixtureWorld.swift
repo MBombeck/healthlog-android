@@ -59,6 +59,6 @@ enum FixtureWorld {
 }
 
 extension Date {
-    /// Shadows Foundation's in the fixtures, which are compiled into this program.
-    static var now: Date { FixtureWorld.moment ?? Date(timeIntervalSinceNow: 0) }
+    /// Shadows Foundation's in the fixtures, which are compiled into this program. Public, for the default arguments of the stores.
+    public static var now: Date { FixtureWorld.moment ?? Date(timeIntervalSinceNow: 0) }
 }

@@ -2,6 +2,7 @@ package dev.healthlog.android.services
 
 import android.content.Intent
 import androidx.activity.result.contract.ActivityResultContract
+import dev.healthlog.android.util.localized
 import java.time.Instant
 import kotlinx.coroutines.flow.Flow
 
@@ -76,6 +77,30 @@ interface HealthSync {
 
     val progress: Flow<HealthSyncProgress>
 
+    /** Reads and sends now, with what is still missing of the history. */
+    suspend fun syncNow()
+
+    /** Ends the run at work. The next hourly one goes on from there. */
+    suspend fun stop()
+
+    /** What somebody can switch on and off, as far as this server takes it. Nothing while the phone is not connected. */
+    suspend fun groups(): List<Group>
+
+    /** Switched off, nothing of it goes out any more. Switched on, it is read once Health Connect was asked, see `HealthAccessRequest`. */
+    suspend fun setGroup(kind: Group.Kind, isOn: Boolean)
+
+    /** Swift: `limitedHistoryStart`. Whoever does not allow the older data shares the last 30 days, whatever start was chosen. */
+    suspend fun isHistoryLimited(): Boolean
+
+    data class Group(
+        val kind: Kind,
+        val isOn: Boolean,
+        /** Health Connect lets some of it be read. */
+        val isAllowed: Boolean,
+    ) {
+        enum class Kind { activity, body, sleep, nutrition, cycle }
+    }
+
     // MARK: The separate sync app
 
     /** HealthLog Sync is on this phone. Two apps would send the same values. */
@@ -117,6 +142,11 @@ interface HealthSync {
         val canWait: Boolean
             get() = this != blocked
     }
+
+    companion object {
+        /** In the `features` of `GET /api/version` of a server that takes health data from a phone. */
+        const val serverFeature = "health-connect.sync"
+    }
 }
 
 /** Where the sync stands. */
@@ -143,5 +173,16 @@ data class HealthSyncProgress(
         noBackground,
         healthConnectMissing,
         appTooOld,
+        ;
+
+        /** What to say about it, on a page and in a notification. */
+        val message: String
+            get() = when (this) {
+                disconnected -> localized("android.health.problem.disconnected")
+                notAllowed -> localized("android.health.problem.notAllowed")
+                noBackground -> localized("android.health.problem.noBackground")
+                healthConnectMissing -> localized("android.health.problem.healthConnect")
+                appTooOld -> localized("android.health.problem.appTooOld")
+            }
     }
 }

@@ -36,6 +36,9 @@ enum class SettingsRoute {
     sessions,
     serverAccessHeaders,
     sourcePriorityEditor,
+
+    /** Health Connect. The shell opens it: only a page of the app can put the questions to the phone. */
+    appleHealthDetail,
     importData,
     licenses,
 }
@@ -61,5 +64,5 @@ enum class IntegrationRoute(override val rawValue: String) : RawRepresentable {
 data class SettingsIntegrationRoute(val route: IntegrationRoute)
 
 // inlined: integration: SettingsIntegrationRoute
-// omitted: appleHealthImport, appleHealthDetail: Health Connect and its page come with the sync
+// omitted: appleHealthImport: the file an iPhone exports is read by the server, in the browser
 // omitted: checkups, cycle: the browser has them until their packages come

@@ -3,6 +3,8 @@ package dev.healthlog.android.services
 import dev.healthlog.android.services.HealthSyncProgress.Problem
 import dev.healthlog.sync.Status
 import dev.healthlog.sync.SyncError
+import dev.healthlog.sync.api.VersionInfo
+import dev.healthlog.sync.health.DataGroup
 import dev.healthlog.sync.sync.Work
 import java.time.Instant
 import org.junit.Assert.assertEquals
@@ -30,6 +32,22 @@ class HealthConnectSyncTest {
         val none = HealthConnectSync.reading(status.copy(paired = false), Work())
         assertFalse(none.isConnected || none.isFirstImport)
         assertTrue(HealthConnectSync.reading(status, Work(startsNow = true)).isRunning)
+    }
+
+    @Test
+    fun `one switch moves one group and leaves the rest as it was`() {
+        val all = DataGroup.entries.toSet()
+        val withoutSleep = HealthConnectSync.switched(all, all, HealthSync.Group.Kind.sleep, isOn = false)
+        assertEquals(all - DataGroup.SLEEP, withoutSleep)
+        assertEquals(all, HealthConnectSync.switched(withoutSleep, all, HealthSync.Group.Kind.sleep, isOn = true))
+        // What this server does not take cannot be switched on.
+        assertEquals(emptySet<DataGroup>(), HealthConnectSync.switched(emptySet(), all - DataGroup.CYCLE, HealthSync.Group.Kind.cycle, isOn = true))
+        assertEquals("every group has a name of its own", all.size, all.map { HealthConnectSync.kind(it) }.toSet().size)
+    }
+
+    @Test
+    fun `the app and the sync ask the server for the same ability`() {
+        assertEquals(VersionInfo.SYNC_FEATURE, HealthSync.serverFeature)
     }
 
     @Test

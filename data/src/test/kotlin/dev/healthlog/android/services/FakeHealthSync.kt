@@ -62,6 +62,22 @@ class FakeHealthSync : HealthSync {
     }
 
     override val progress: Flow<HealthSyncProgress> = MutableStateFlow(HealthSyncProgress())
+
+    override suspend fun syncNow() {
+        calls += "sync"
+    }
+
+    override suspend fun stop() {
+        calls += "stop"
+    }
+
+    override suspend fun groups(): List<HealthSync.Group> = emptyList()
+    override suspend fun isHistoryLimited() = false
+
+    override suspend fun setGroup(kind: HealthSync.Group.Kind, isOn: Boolean) {
+        calls += "$kind=$isOn"
+    }
+
     override fun isSyncAppInstalled() = hasSyncApp
     override fun removeSyncAppPage() = Intent("remove")
 

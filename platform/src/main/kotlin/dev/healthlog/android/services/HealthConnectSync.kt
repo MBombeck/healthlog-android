@@ -30,6 +30,7 @@ import dev.healthlog.sync.SyncHost
 import dev.healthlog.sync.api.HealthLogApi
 import dev.healthlog.sync.api.PairingLink
 import dev.healthlog.sync.api.VersionInfo
+import dev.healthlog.sync.health.DataGroup
 import dev.healthlog.sync.health.HealthConnectGate
 import dev.healthlog.sync.health.Readiness
 import dev.healthlog.sync.health.RecordKind
@@ -121,7 +122,8 @@ class HealthConnectSync private constructor(private val context: Context) : Heal
             HLLog.api.warning("health sync: the server does not say what it takes, $problem")
             return null
         }
-        return RecordKinds.permissions(offered().filter { includingCycle || !it.group.sensitive })
+        val off = off(includingCycle)
+        return RecordKinds.permissions(offered().filter { it.group !in off })
     }
 
     override val permissionContract: ActivityResultContract<Set<String>, Set<String>> = PermissionController.createRequestPermissionResultContract()
@@ -134,7 +136,38 @@ class HealthConnectSync private constructor(private val context: Context) : Heal
 
     override suspend fun begin(includingCycle: Boolean) {
         val offered = offered()
-        host.choose(offered, on = offered.map { it.group }.filter { includingCycle || !it.sensitive }.toSet())
+        host.choose(offered, on = offered.map { it.group }.toSet() - off(includingCycle))
+    }
+
+    /** What stays away: at first the cycle, unless the account keeps one. Whoever has chosen since keeps that choice when Health Connect is asked anew. */
+    private suspend fun off(includingCycle: Boolean): Set<DataGroup> {
+        val status = host.appState.status.first()
+        return if (status.agreed) status.groupsOff else DataGroup.entries.filter { it.sensitive && !includingCycle }.toSet()
+    }
+
+    override suspend fun syncNow() = SyncWorker.syncNow(context)
+
+    override suspend fun stop() = SyncWorker.stop(context)
+
+    override suspend fun groups(): List<HealthSync.Group> {
+        val status = host.appState.status.first()
+        if (!status.paired || !status.agreed || readiness() != HealthSync.Readiness.ready) return emptyList()
+        val granted = grantedPermissions()
+        return offered().groupBy { it.group }.map { (group, kinds) ->
+            HealthSync.Group(kind(group), isOn = group !in status.groupsOff, isAllowed = RecordKinds.anyAllowed(granted, kinds))
+        }
+    }
+
+    override suspend fun isHistoryLimited(): Boolean {
+        val granted = if (readiness() == HealthSync.Readiness.ready) grantedPermissions() else return false
+        return readsAnything(granted) && RecordKinds.HISTORY !in granted
+    }
+
+    override suspend fun setGroup(kind: HealthSync.Group.Kind, isOn: Boolean) {
+        val offered = offered()
+        val all = offered.map { it.group }.toSet()
+        val on = switched(all - host.appState.status.first().groupsOff, all, kind, isOn)
+        if (isOn) host.appState.agree(all, on) else host.choose(offered, on)
     }
 
     override suspend fun sessionBegan(ownerID: String) {
@@ -338,6 +371,20 @@ class HealthConnectSync private constructor(private val context: Context) : Heal
                 HealthSyncProgress.Problem.healthConnectMissing
             SyncError.APP_TOO_OLD -> HealthSyncProgress.Problem.appTooOld
             else -> null
+        }
+
+        internal fun kind(group: DataGroup): HealthSync.Group.Kind = when (group) {
+            DataGroup.ACTIVITY -> HealthSync.Group.Kind.activity
+            DataGroup.BODY -> HealthSync.Group.Kind.body
+            DataGroup.SLEEP -> HealthSync.Group.Kind.sleep
+            DataGroup.NUTRITION -> HealthSync.Group.Kind.nutrition
+            DataGroup.CYCLE -> HealthSync.Group.Kind.cycle
+        }
+
+        /** The groups that are on after [which] was switched, of [all] there are. */
+        internal fun switched(on: Set<DataGroup>, all: Set<DataGroup>, which: HealthSync.Group.Kind, isOn: Boolean): Set<DataGroup> {
+            val meant = all.filter { kind(it) == which }.toSet()
+            return if (isOn) on + meant else on - meant
         }
 
         internal fun reading(status: Status, work: Work) = HealthSyncProgress(

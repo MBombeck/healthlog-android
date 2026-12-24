@@ -27,8 +27,8 @@ internal class HealthSyncNotification(private val context: Context) {
         Notification.Builder(context, NotificationChannels.notices.id)
             .setSmallIcon(R.drawable.ic_notification)
             .setContentTitle(localized("android.health.problem.title"))
-            .setContentText(text(problem))
-            .setStyle(Notification.BigTextStyle().bigText(text(problem)))
+            .setContentText(problem.message)
+            .setStyle(Notification.BigTextStyle().bigText(problem.message))
             .setContentIntent(DoseNotification.openApp(context))
             .setAutoCancel(true)
             .build(),
@@ -36,16 +36,8 @@ internal class HealthSyncNotification(private val context: Context) {
 
     fun withdraw() = notifications.cancel(tag, problemID)
 
-    companion object {
-        private const val tag = "health-sync"
-        private const val problemID = 2
-
-        fun text(problem: HealthSyncProgress.Problem): String = when (problem) {
-            HealthSyncProgress.Problem.disconnected -> localized("android.health.problem.disconnected")
-            HealthSyncProgress.Problem.notAllowed -> localized("android.health.problem.notAllowed")
-            HealthSyncProgress.Problem.noBackground -> localized("android.health.problem.noBackground")
-            HealthSyncProgress.Problem.healthConnectMissing -> localized("android.health.problem.healthConnect")
-            HealthSyncProgress.Problem.appTooOld -> localized("android.health.problem.appTooOld")
-        }
+    private companion object {
+        const val tag = "health-sync"
+        const val problemID = 2
     }
 }

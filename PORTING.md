@@ -885,26 +885,29 @@ Five checks look at the captures of a run. The first needs somebody who has look
 | Check | Fails when | What is meant to be so |
 |---|---|---|
 | `accepted.py` | a text, a control or a place differs from the capture somebody has looked at | `accept` takes the new state over |
-| `treediff.py` | an element is missing, extra, in another order, has other words, another role or state, stands more than 2 dp off or breaks into other lines than on the iPhone | a line with its reason in `port/reference/accepted.tsv` |
+| `treediff.py` | an element is missing, extra, in another order, has other words, another role or state, stands more than 2 dp off or breaks into other lines than on the iPhone, or the app has asked its server for something else | a line with its reason in `port/reference/accepted.tsv` |
 | `expected.py` | a text has another size, weight or colour, a button another height, a gap another width than the Swift source says outright | the same list, kind `font`, `color`, `height`, `gap` |
 | `probes.py` | a control does nothing when it is touched, has no words for TalkBack, or something composes in every frame of a motion | `port/probes.tsv`, kind `silent`, `nameless`, `restless`, `unseen` |
 | `shown.py` | an identifier of a ported view is in no accepted capture: a state nobody has looked at | take the capture, or `port/probes.tsv`, kind `unshown` |
 
 `flows.py` names the requests of a transferred repository that no recorded flow sends (kind `unasked`). `wiring.py` runs before the build: a callback with a default that no caller passes, and an `attach…` nobody calls, are controls and results that lead nowhere (`port/probes.tsv`, kind `unwired`).
 
-**The iPhone's side** are the trees in `port/reference`, taken from a capture run of its UI tests; its README describes the form and how a run is taken in. To be compared, a capture of ours has to show the same person at the same moment: `HermeticWorld` in `:testing` answers with the fixtures of the iOS UI tests, and `SweepCapture` in `:app` walks through them under the names of the iOS sweep. A page that is new here gets its line there, named as in `QASweepScreenshotsTest`. What the world cannot answer yet stands in `unanswered.txt` beside the capture; add the path to `tools/requests/questions.txt` and run `tools/requests/generate.sh <checkout> world`.
+**The iPhone's side** are the trees in `port/reference`, taken from a recorded sweep of its UI tests; its README describes the form and how a run is taken in. To be compared, a capture of ours has to show the same person at the same moment: `HermeticWorld` in `:testing` gives the answers the iPhone got before its picture was taken, and until there is such a recording those of the iOS fixtures. `SweepCapture` in `:app` walks through that world under the names of the iOS sweep. A page that is new here gets its line there, named as in `QASweepScreenshotsTest`, and then `reference.py import` runs once more. What nobody could answer stands in `probe/unanswered.txt` beside the capture; add the path to `tools/requests/questions.txt` and run `tools/requests/generate.sh <checkout> world`.
 
 **The whole app in one table** is in the summary of every CI run: `python3 port/appmap.py --ios <checkout>` prints it, `--german FILE` writes it in German.
 
 ### What CI runs
 
-Minutes are limited, and each job counts as a full one. A branch tests the modules it touched and the ones that can feel it (`tools/ci/plan.py`), and draws its captures in German light and English dark only. Everything runs on main: all four variants, every control touched, lint, and at night the release build. **Before a branch is merged, run everything once:**
+The repository has 2,000 minutes a month, and each job counts as a full one. In December 2026 two days used them up. So the size of a run is a choice:
 
-```
-gh workflow run CI --ref <branch>
-```
+| Run | What it does | Minutes |
+|---|---|---|
+| `gh workflow run CI --ref <branch> -f what=compile`, every push to a draft | the guards, then compiles what the branch touched, with its tests | about 5 |
+| `gh workflow run CI --ref <branch>`, every push to a pull request | tests the modules the branch touched and the ones that can feel it (`tools/ci/plan.py`), captures in German light and English dark | 2 to 14 |
+| `gh workflow run CI --ref <branch> -f what=everything` | all modules, all four variants, every control touched, lint | about 23 |
+| every push to main | the same | about 23 |
 
-Accept the captures of that run, not of a quick one: only it holds the Korean and the large ones. The caches come from main, so a branch that is behind main compiles more than it has to.
+A branch compiles until it does, then becomes a pull request, and runs everything once before it is merged. Accept the captures of that run, not of a quick one: only it holds the Korean and the large ones. The guards need no machine at all, `python3 -m unittest discover -s port/tests` and `python3 port/portmap.py --ios <checkout> check` answer in seconds. The caches come from main, so a branch that is behind main compiles more than it has to. The shrunk release is built at night.
 
 A row speaks as the control it is: inside a `Button` nothing merges its own words, the button reads them all. A card with buttons on it takes `containsChildren = true`, which is `.accessibilityElement(children: .contain)`.
 

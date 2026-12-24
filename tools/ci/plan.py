@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """Decides what a run of CI has to build and test.
 
-    plan.py [--base REF] [--full]    prints key=value lines for $GITHUB_OUTPUT
+    plan.py WHAT [--base REF]    prints key=value lines for $GITHUB_OUTPUT
 
-A branch is tested where it changed something and where that change can be felt:
-the modules it touches, the ones that depend on them, and the app. It draws its
-captures in two variants. Everything, in all four variants and with every
-control touched, runs on main, and on a branch by hand before it is merged:
-`gh workflow run CI --ref <branch>`.
+compile       only compiles, with the tests, what a branch changed and what can feel it
+touched       tests that as well: the modules a branch touches, the ones that depend on them, and the app.
+              Captures are drawn in two of the four variants
+everything    every module, all four variants, every control touched. This is what main runs, and a branch
+              once before it is merged
 """
 
 import argparse
@@ -73,7 +73,9 @@ def affected(changed, root=ROOT):
     return found | ({":app"} if found and ":app" in folders else set())
 
 
-def task(module):
+def task(module, compile_only=False):
+    if compile_only:
+        return ":core:compileTestKotlin" if module == ":core" else f"{module}:compileDebugUnitTestKotlin"
     return ":core:test" if module == ":core" else f"{module}:testDebugUnitTest"
 
 
@@ -88,15 +90,21 @@ def parts(names, one_machine=False):
     return [{"part": f"half-{n}", "tasks": " ".join(map(task, sorted(half)))} for n, half in enumerate(halves, 1)]
 
 
-def plan(changed, full, root=ROOT):
+def plan(changed, what, root=ROOT):
+    full = what == "everything"
     names = affected(changed, root) if not full else set(modules(root))
-    if not names and any(JUDGES.match(path) for path in changed):
+    if what == "touched" and not names and any(JUDGES.match(path) for path in changed):
         # The same questions as on main, so the same answers from its cache.
         full, names = True, set(modules(root))
+    if what == "compile":
+        split = [{"part": "compile", "tasks": " ".join(task(name, compile_only=True) for name in sorted(names))}] if names else []
+    else:
+        split = parts(names, one_machine=full)
     # Main fills the cache every branch reads, and one machine fills one cache.
     return {
         "build": "true" if names else "false",
-        "matrix": json.dumps({"include": parts(names, one_machine=full)}),
+        "matrix": json.dumps({"include": split}),
+        "tests": "false" if what == "compile" else "true",
         "variants": "" if full else QUICK,
         "probes": "true" if full else "false",
         "full": "true" if full else "false",
@@ -105,13 +113,13 @@ def plan(changed, full, root=ROOT):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("what", choices=["compile", "touched", "everything"])
     parser.add_argument("--base")
-    parser.add_argument("--full", action="store_true")
     options = parser.parse_args()
     changed = []
     if options.base:
         changed = subprocess.run(["git", "-C", str(ROOT), "diff", "--name-only", options.base], check=True, capture_output=True, text=True).stdout.split("\n")
-    for key, value in plan([path for path in changed if path], options.full or not options.base).items():
+    for key, value in plan([path for path in changed if path], options.what if options.base else "everything").items():
         print(f"{key}={value}")
 
 

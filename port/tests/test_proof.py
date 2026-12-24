@@ -459,14 +459,24 @@ class Plan(Folder):
         self.assertEqual(self.affected("gradle/libs.versions.toml"), everything)
 
     def test_a_branch_is_quick_and_main_is_whole(self):
-        branch = plan.plan(["feature/a/src/main/kotlin/A.kt"], full=False, root=self.root)
+        branch = plan.plan(["feature/a/src/main/kotlin/A.kt"], "touched", root=self.root)
         self.assertEqual((branch["variants"], branch["probes"], branch["build"]), (plan.QUICK, "false", "true"))
         self.assertEqual(json.loads(branch["matrix"])["include"], [{"part": "all", "tasks": ":app:testDebugUnitTest :feature:a:testDebugUnitTest"}])
-        self.assertEqual(plan.plan(["README.md"], full=False, root=self.root)["build"], "false")
+        self.assertEqual(plan.plan(["README.md"], "touched", root=self.root)["build"], "false")
         # Only a list changed: the same questions as on main, answered from its cache.
-        judged = plan.plan(["port/accepted/list.tsv"], full=False, root=self.root)
+        judged = plan.plan(["port/accepted/list.tsv"], "touched", root=self.root)
         self.assertEqual((judged["variants"], judged["full"]), ("", "true"))
         self.assertIn(":core:test", json.loads(judged["matrix"])["include"][0]["tasks"])
+
+    def test_a_draft_only_compiles(self):
+        draft = plan.plan(["core/src/main/kotlin/A.kt"], "compile", root=self.root)
+        self.assertEqual((draft["tests"], draft["full"], draft["probes"]), ("false", "false", "false"))
+        tasks = json.loads(draft["matrix"])["include"][0]["tasks"].split()
+        self.assertEqual(len(tasks), 6)
+        self.assertIn(":core:compileTestKotlin", tasks)
+        self.assertIn(":feature:a:compileDebugUnitTestKotlin", tasks)
+        self.assertEqual(plan.plan(["port/accepted/list.tsv"], "compile", root=self.root)["build"], "false")
+        self.assertEqual(plan.plan([], "everything", root=self.root)["tests"], "true")
 
     def test_two_machines_share_what_takes_long(self):
         names = [f":m{n}" for n in range(30)]

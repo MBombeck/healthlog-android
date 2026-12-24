@@ -1,13 +1,24 @@
 name: CI
 
-# Minutes are counted, each job rounded up. So a branch tests what it touched, in
-# two of the four variants, and everything runs on main. Before a branch is
-# merged, everything once by hand: gh workflow run CI --ref <branch>
+# Minutes are counted, each job rounded up, and the month has 2,000 of them. So a
+# draft only compiles, a pull request tests what it touched, in two of the four
+# variants, and everything runs on main. By hand, on a branch:
+#
+#   gh workflow run CI --ref <branch> -f what=compile      about 5 minutes
+#   gh workflow run CI --ref <branch>                      what the branch touched
+#   gh workflow run CI --ref <branch> -f what=everything   about 23, once before it is merged
 on:
   push:
     branches: [main]
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
   workflow_dispatch:
+    inputs:
+      what:
+        description: What to build
+        type: choice
+        default: touched
+        options: [compile, touched, everything]
 
 permissions:
   contents: read
@@ -29,14 +40,20 @@ jobs:
       variants: ${{ steps.plan.outputs.variants }}
       probes: ${{ steps.plan.outputs.probes }}
       full: ${{ steps.plan.outputs.full }}
+      tests: ${{ steps.plan.outputs.tests }}
     env:
-      # A pull request is checked as its merge, whose first parent is main.
-      BASE: ${{ github.event_name == 'pull_request' && '--base HEAD^1' || '' }}
+      WHAT: ${{ inputs.what || github.event.pull_request.draft && 'compile' || 'touched' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-          fetch-depth: 2
+          # All of it, a few megabytes: where the branch left main is part of the question.
+          fetch-depth: 0
+
+      # On main there is nothing to compare with, and everything is built.
+      - name: Where the branch left main
+        if: github.ref != 'refs/heads/main'
+        run: echo "BASE=--base $(git merge-base origin/main HEAD)" >> "$GITHUB_ENV"
 
       - name: Read the iOS reference
         id: ios
@@ -73,7 +90,7 @@ jobs:
         run: |
           set -o pipefail
           # shellcheck disable=SC2086
-          python3 tools/ci/plan.py $BASE | tee -a "$GITHUB_OUTPUT"
+          python3 tools/ci/plan.py "$WHAT" $BASE | tee -a "$GITHUB_OUTPUT"
 
       - name: The app in one table
         run: python3 port/appmap.py --ios .ios >> "$GITHUB_STEP_SUMMARY"
@@ -112,18 +129,18 @@ jobs:
           restore-keys: robolectric-
 
       # --continue: one push reports everything that is wrong.
-      - name: Test
+      - name: Build and test
         run: >-
           ./gradlew --continue ${{ matrix.tasks }}
           "-Phealthlog.variants=${{ needs.guards.outputs.variants }}" "-Phealthlog.probes=${{ needs.guards.outputs.probes }}"
 
       - name: Read the iOS reference
         id: ios
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && needs.guards.outputs.tests == 'true' }}
         run: grep -E '^(commit|repository)=' port/ios-ref >> "$GITHUB_OUTPUT"
 
       - name: Fetch the iOS source
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && needs.guards.outputs.tests == 'true' }}
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: ${{ steps.ios.outputs.repository }}
@@ -133,7 +150,7 @@ jobs:
           persist-credentials: false
 
       - name: Judge the captures
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && needs.guards.outputs.tests == 'true' }}
         env:
           PARTLY: ${{ needs.guards.outputs.full != 'true' && '--partly' || '' }}
         run: |
@@ -148,7 +165,7 @@ jobs:
           CHECKS
 
       - name: Upload captures
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && needs.guards.outputs.tests == 'true' }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: captures-${{ matrix.part }}

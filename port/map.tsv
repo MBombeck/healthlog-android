@@ -4,10 +4,10 @@ HealthLog/App/AppLockClock.swift	a40676d6e1ac31db	1.7.3	app/src/main/kotlin/dev/
 HealthLog/App/AuthenticatedShell+AIConsent.swift	8623e112b46fc2f6	1.7.3	app/src/main/kotlin/dev/healthlog/android/app/AuthenticatedShell+AIConsent.kt,data/src/main/kotlin/dev/healthlog/android/stores/AppContainer+AIConsentGate.kt	ported	app	ai-consent	
 HealthLog/App/AuthenticatedShell+Capture.swift	aaf6f9c1bbf4bdbd	1.7.3	app/src/main/kotlin/dev/healthlog/android/app/AuthenticatedShell.kt	adapter	app	capture-picker	the picker; the sheets behind it come with their areas; iOS 1.7.3 needs no change here: the sheet of the assistant and the question about the relay wait for a clear stage; both sheets are not here
 HealthLog/App/AuthenticatedShell+CaptureButton.swift	faa6dbe6df8ed075	1.7.3		dropped	app		the entry of a wide window; the phone has the tab
-HealthLog/App/AuthenticatedShell+Commands.swift	7b66d982d9643838	1.7.3		dropped	app		menu bar of a wide window, first version has one column
+HealthLog/App/AuthenticatedShell+Commands.swift	66741970ee92c97e	1.8.0		dropped	app		menu bar of a wide window, first version has one column
 HealthLog/App/AuthenticatedShell+PushRelay.swift	5d3ef2865245a708	1.7.3		dropped	app		no relay on Android
 HealthLog/App/AuthenticatedShell+Sidebar.swift	9bf6cfe91284fbab	1.7.3		dropped	app		side bar of a wide window, first version has one column
-HealthLog/App/AuthenticatedShell+SplitView.swift	d96d941d09ebe9e7	1.7.3		dropped	app		side bar of a wide window, first version has one column
+HealthLog/App/AuthenticatedShell+SplitView.swift	499ab66360423c68	1.8.0		dropped	app		side bar of a wide window, first version has one column
 HealthLog/App/AuthenticatedShell.swift	34ed21d2646beb93	1.8.0	app/src/main/kotlin/dev/healthlog/android/app/AuthenticatedShell.kt,designsystem/src/main/kotlin/dev/healthlog/android/designsystem/TabView.kt,designsystem/src/main/kotlin/dev/healthlog/android/designsystem/NavigationStack.kt	adapter	app	shell-home,shell-more	the bar, the page change and the stacks are the system's on iOS and drawn here; iOS 1.7.2 needs no change here: the demonstration has its own package, and the side bar of a wide window with its areas does not exist; iOS 1.7.3 needs no change here: the sheet of the assistant and the question about the relay wait for a clear stage; both sheets are not here
 HealthLog/App/DemoBanner.swift	5d56fd73905834b3	1.7.3		deferred	app		the demonstration without a server has its own package
 HealthLog/App/DemoNotice.swift	3e73d2d0dc5fc73e	1.7.3		deferred	app		the demonstration without a server has its own package
@@ -21,8 +21,8 @@ HealthLog/App/DetachedHealthSyncRunner.swift	629124f3cc113974	1.7.3		deferred	ap
 HealthLog/App/FeatureFlags.swift	b399dc3a59b31ead	1.7.3		deferred	app		no area of the proof reads one
 HealthLog/App/FirstFrameSignal.swift	999d94cd431f1de6	1.7.3		dropped	app		the outbox opens on its own here and needs no word from the first frame
 HealthLog/App/FirstLoginSyncBanner.swift	ea460c24419130fe	1.7.3	app/src/main/kotlin/dev/healthlog/android/app/FirstLoginSyncBanner.kt	ported	app	first-sync-banner	also shows as long as the history of Health Connect comes in, with what is left of it; waits for the first contact with the server instead of the start page
-HealthLog/App/FixtureRouter.swift	6fb470520d46bb93	1.7.3		dropped	app		rows of the invented world of the tests; tools/requests runs them
-HealthLog/App/FixtureSwitches.swift	38364c1c136ff62f	1.7.3		dropped	app		rows of the invented world of the tests; tools/requests runs them
+HealthLog/App/FixtureRouter.swift	5228e6247322d7f0	1.8.0		dropped	app		rows of the invented world of the tests; tools/requests runs them
+HealthLog/App/FixtureSwitches.swift	131b6b1c0619cb6d	1.8.0		dropped	app		rows of the invented world of the tests; tools/requests runs them
 HealthLog/App/ForegroundCoordinator.swift	7154801c4d548ad8	1.7.3	app/src/main/kotlin/dev/healthlog/android/app/ForegroundCoordinator.kt	adapter	app		one pass at a time, without deadlines per member; iOS 1.7.2 needs no change here: the receipts of the push relay; there is no relay on Android
 HealthLog/App/ForegroundPassPlan.swift	0289dfca1fdc81dc	1.7.3	app/src/main/kotlin/dev/healthlog/android/app/ForegroundCoordinator.kt	adapter	app		the members whose areas exist; iOS 1.7.2 needs no change here: the receipts of the push relay; there is no relay on Android
 HealthLog/App/FreshInstallGuard.swift	55ca4dbec6d9c54c	1.7.3		dropped	app		the Keychain of iOS outlives the app; Android removes everything with it
@@ -35,12 +35,14 @@ HealthLog/App/HermeticFixtures+AreaMeds.swift	027a507fbb089825	1.7.3		dropped	ap
 HealthLog/App/HermeticFixtures+AreaMedsDetail.swift	e04a1560f552e4ac	1.7.3		dropped	app		the test world of iOS; tests here use a server on the machine
 HealthLog/App/HermeticFixtures+AreaNotifications.swift	90aa1e60269d5630	1.7.3		dropped	app		the test world of iOS; tests here use a server on the machine
 HealthLog/App/HermeticFixtures+BloodPressureTimeOfDay.swift	a182dbd132163fb1	1.7.3		dropped	app		the test world of iOS; tests here use a server on the machine
+HealthLog/App/HermeticFixtures+BloodPressureWeek.swift	85caec0373854b13	1.8.0		dropped	app		the test world of iOS; tests here use a server on the machine
 HealthLog/App/HermeticFixtures+CaptureReceipt.swift	44f15cc0cc7c34b9	1.7.3		dropped	app		the test world of iOS; tests here use a server on the machine
-HealthLog/App/HermeticFixtures+CatchupA.swift	49365b98d06bf1d1	1.7.3		dropped	app		the test world of iOS; tests here use a server on the machine
+HealthLog/App/HermeticFixtures+CatchupA.swift	1bb07a24009193a4	1.8.0		dropped	app		the test world of iOS; tests here use a server on the machine
 HealthLog/App/HermeticFixtures+CatchupB.swift	971f061d66d801ed	1.7.3		dropped	app		the test world of iOS; tests here use a server on the machine
 HealthLog/App/HermeticFixtures+Citations.swift	daefb0e0096e966c	1.7.3		dropped	app		the test world of iOS; tests here use a server on the machine
 HealthLog/App/HermeticFixtures+CoachR.swift	15f5632a4cda130c	1.7.3		dropped	app		the test world of iOS; tests here use a server on the machine
-HealthLog/App/HermeticFixtures+DocsTrash.swift	84a02ac57b3b1644	1.7.3		dropped	app		the test world of iOS; tests here use a server on the machine
+HealthLog/App/HermeticFixtures+CustomMetric.swift	319515b28e86c2b0	1.8.0		dropped	app		the test world of iOS; tests here use a server on the machine
+HealthLog/App/HermeticFixtures+DocsTrash.swift	b2e7f0116fd599d0	1.8.0		dropped	app		the test world of iOS; tests here use a server on the machine
 HealthLog/App/HermeticFixtures+HeroRings.swift	f7cf0dfaac85049f	1.7.3		dropped	app		rows of the invented world of the tests; tools/requests runs them
 HealthLog/App/HermeticFixtures+HomeD.swift	d647061ad8c24d5f	1.7.3		dropped	app		the test world of iOS; tests here use a server on the machine
 HealthLog/App/HermeticFixtures+Imaging.swift	e6cf11d2ebb4ddc4	1.7.3		dropped	app		the test world of iOS; tests here use a server on the machine
@@ -53,7 +55,7 @@ HealthLog/App/HermeticFixtures+LabOCR.swift	2bc0529670bc373b	1.7.3		dropped	app	
 HealthLog/App/HermeticFixtures+Life.swift	2652701926b04c3e	1.7.3		dropped	app		the test world of iOS; tests here use a server on the machine
 HealthLog/App/HermeticFixtures+LifeAuditC.swift	5a803ba94e1581b6	1.7.3		dropped	app		the test world of iOS; tests here use a server on the machine
 HealthLog/App/HermeticFixtures+Marketing.swift	c0c02f8fc6910340	1.7.3		dropped	app		the test world of iOS; tests here use a server on the machine
-HealthLog/App/HermeticFixtures+MedPlus.swift	04577d47700b48f9	1.7.3		dropped	app		the test world of iOS; tests here use a server on the machine
+HealthLog/App/HermeticFixtures+MedPlus.swift	8700413c0ba65fda	1.8.0		dropped	app		the test world of iOS; tests here use a server on the machine
 HealthLog/App/HermeticFixtures+Movement.swift	4a94877bb0b5128a	1.7.3		dropped	app		the test world of iOS; tests here use a server on the machine
 HealthLog/App/HermeticFixtures+Recovery.swift	07d6e30af4f54f20	1.7.3		dropped	app		the test world of iOS; tests here use a server on the machine
 HealthLog/App/HermeticFixtures+Related.swift	f91855f0a5f87bb5	1.7.3		dropped	app		the test world of iOS; tests here use a server on the machine
@@ -66,22 +68,23 @@ HealthLog/App/HermeticFixtures+Server150Pack.swift	0b9ef2bdf1357af3	1.7.3		dropp
 HealthLog/App/HermeticFixtures+SleepRating.swift	4572696195c4076b	1.7.3		dropped	app		rows of the invented world of the tests; tools/requests runs them
 HealthLog/App/HermeticFixtures+Supp.swift	8c2019b413d26f98	1.7.3		dropped	app		the test world of iOS; tests here use a server on the machine
 HealthLog/App/HermeticFixtures+SuppEdit.swift	aad4d48884f5eb05	1.7.3		dropped	app		the test world of iOS; tests here use a server on the machine
-HealthLog/App/HermeticFixtures+Sweep.swift	c0e7845467f29585	1.7.3		dropped	app		the test world of iOS; tests here use a server on the machine
-HealthLog/App/HermeticFixtures+SweepRecords.swift	45130afee55bb065	1.7.3		dropped	app		the test world of iOS; tests here use a server on the machine
-HealthLog/App/HermeticFixtures+SweepWorld.swift	760677471f1cbae5	1.7.3		dropped	app		the test world of iOS; tests here use a server on the machine
-HealthLog/App/HermeticFixtures+Symptom.swift	c8ee8926f9885f16	1.7.3		dropped	app		the test world of iOS; tests here use a server on the machine
+HealthLog/App/HermeticFixtures+Sweep.swift	178a54657e008544	1.8.0		dropped	app		the test world of iOS; tests here use a server on the machine
+HealthLog/App/HermeticFixtures+SweepRecords.swift	99c618ada983ad7e	1.8.0		dropped	app		the test world of iOS; tests here use a server on the machine
+HealthLog/App/HermeticFixtures+SweepWorld.swift	76483b4634508c87	1.8.0		dropped	app		the test world of iOS; tests here use a server on the machine
+HealthLog/App/HermeticFixtures+Symptom.swift	6902c7f956f1a51e	1.8.0		dropped	app		the test world of iOS; tests here use a server on the machine
 HealthLog/App/HermeticFixtures+TileRow.swift	72ee73d6ef328715	1.7.3		dropped	app		the test world of iOS; tests here use a server on the machine
-HealthLog/App/HermeticFixtures+Timeline.swift	edb91f92e23f722c	1.7.3		dropped	app		the test world of iOS; tests here use a server on the machine
+HealthLog/App/HermeticFixtures+Timeline.swift	f3b61863e0c68020	1.8.0		dropped	app		the test world of iOS; tests here use a server on the machine
 HealthLog/App/HermeticFixtures+TodayHero.swift	5c384da7b34b4795	1.7.3		dropped	app		the test world of iOS; tests here use a server on the machine
 HealthLog/App/HermeticFixtures+Units.swift	ef9de773e04e91e1	1.7.3		dropped	app		the test world of iOS; tests here use a server on the machine
-HealthLog/App/HermeticFixtures+Vaccinations.swift	97774a98644f66c9	1.7.3		dropped	app		rows of the invented world of the tests; tools/requests runs them
+HealthLog/App/HermeticFixtures+Vaccinations.swift	cc7d77cbd9e5908c	1.8.0		dropped	app		rows of the invented world of the tests; tools/requests runs them
 HealthLog/App/HermeticFixtures+Verdicts.swift	36b1cc2afd2d6dc7	1.7.3		dropped	app		the test world of iOS; tests here use a server on the machine
-HealthLog/App/HermeticFixtures+Visit.swift	62b81370683802b1	1.7.3		dropped	app		the test world of iOS; tests here use a server on the machine
-HealthLog/App/HermeticFixtures+Visits.swift	8816786a69ae9bbe	1.7.3		dropped	app		rows of the invented world of the tests; tools/requests runs them
-HealthLog/App/HermeticFixtures+WO17.swift	57c088dbc52a93ed	1.7.3		dropped	app		the test world of iOS; tests here use a server on the machine
+HealthLog/App/HermeticFixtures+Visit.swift	00d965bc4e3599f4	1.8.0		dropped	app		the test world of iOS; tests here use a server on the machine
+HealthLog/App/HermeticFixtures+Visits.swift	effef8267a4fa3f6	1.8.0		dropped	app		rows of the invented world of the tests; tools/requests runs them
+HealthLog/App/HermeticFixtures+WO17.swift	e9ffc68d034e6511	1.8.0		dropped	app		the test world of iOS; tests here use a server on the machine
 HealthLog/App/HermeticFixtures+Workouts150.swift	e03bdad321aaa29d	1.7.3		dropped	app		the test world of iOS; tests here use a server on the machine
-HealthLog/App/HermeticFixtures.swift	6c4524f5c2f5276a	1.7.3		dropped	app		the test world of iOS; tests here use a server on the machine
-HealthLog/App/HermeticUITestSupport.swift	9072243d60ae072c	1.7.3		dropped	app		the test world of iOS; tests here use a server on the machine
+HealthLog/App/HermeticFixtures.swift	e89792e949d6308c	1.8.0		dropped	app		the test world of iOS; tests here use a server on the machine
+HealthLog/App/HermeticRecorder.swift	d51e224fd7010dc2	1.8.0		dropped	app		the test world of iOS; tests here use a server on the machine
+HealthLog/App/HermeticUITestSupport.swift	a36278a86ffcbc0b	1.8.0		dropped	app		the test world of iOS; tests here use a server on the machine
 HealthLog/App/HitchProbe.swift	bddf62490089cd10	1.7.3		dropped	app		a measurement of iOS UI tests
 HealthLog/App/InheritedSessionRevoker.swift	f5f95f68789561b6	1.7.3		dropped	app		the Keychain of iOS outlives the app; Android removes everything with it
 HealthLog/App/ModuleOffBanner.swift	597f47ae15b752cf	1.7.3		deferred	app		comes with the links into the app
@@ -674,10 +677,10 @@ HealthLog/Repositories/LifeCircumstancesRepository+AuditC.swift	5398f9199329d0f7
 HealthLog/Repositories/LifeCircumstancesRepository.swift	74b417906fb4cdb1	1.7.3	data/src/main/kotlin/dev/healthlog/android/repositories/LifeCircumstancesRepository.kt	ported	data		
 HealthLog/Repositories/LifeEventsRepository.swift	10902581862a0f66	1.8.0	data/src/main/kotlin/dev/healthlog/android/repositories/LifeEventsRepository.kt	ported	data		
 HealthLog/Repositories/McpRepository.swift	873ab61e2544e554	1.7.3	data/src/main/kotlin/dev/healthlog/android/repositories/McpRepository.kt	ported	data		
-HealthLog/Repositories/MeasurementBatchAcceptance.swift	cb9889fff866cd30	1.7.3		deferred	data		batches of the health store, with the sync module
+HealthLog/Repositories/MeasurementBatchAcceptance.swift	b9cf8c57baa3afd1	1.8.0		dropped	core-sync		batches of Apple Health; the sync of Health Connect has a route and answers of its own (Tally, RefusalBrake)
 HealthLog/Repositories/MeasurementBatchInvalid.swift	f8c7df5a207ba1f6	1.7.3		deferred	data		batches of the health store, with the sync module
 HealthLog/Repositories/MeasurementBatchUploader+AppleHealthIngest.swift	73b24b22663c577e	1.7.3		deferred	data		batches of the health store, with the sync module
-HealthLog/Repositories/MeasurementBatchUploader.swift	c3f694f3622d3278	1.7.3		deferred	data		batches of the health store, with the sync module
+HealthLog/Repositories/MeasurementBatchUploader.swift	9d7dc32202494cd1	1.8.0		dropped	core-sync		batches of Apple Health; the sync of Health Connect has a route of its own (SyncEngine, SyncWorker)
 HealthLog/Repositories/MeasurementCategoriesRepository.swift	cd2f166546eff57c	1.7.3	data/src/main/kotlin/dev/healthlog/android/repositories/MeasurementCategoriesRepository.kt	ported	data		
 HealthLog/Repositories/MeasurementReminderRepository.swift	ff5d85ee051113f2	1.7.3	data/src/main/kotlin/dev/healthlog/android/repositories/MeasurementReminderRepository.kt	ported	data		the key is handed in and stays the same over every try
 HealthLog/Repositories/MeasurementSeriesBatcher.swift	ea421a65eea9f2d4	1.7.3	data/src/main/kotlin/dev/healthlog/android/repositories/MeasurementSeriesBatcher.kt	ported	data		
@@ -1266,7 +1269,7 @@ HealthLog/Services/KeychainStore.swift	54e285fe3376d918	1.7.3	core/src/main/kotl
 HealthLog/Services/LockScreenPrivacy.swift	2f5b7613738cb849	1.7.3	core/src/main/kotlin/dev/healthlog/android/services/LockScreenPrivacy.kt	ported	core		
 HealthLog/Services/Logger.swift	f99ef17e4d2eac90	1.7.3	core/src/main/kotlin/dev/healthlog/android/services/Logger.kt	adapter	core		no private values inside a message on Android; the sink writes to android.util.Log
 HealthLog/Services/MedicationReminderCompletion.swift	aa2c5dcc0c3e51f0	1.8.0	core/src/main/kotlin/dev/healthlog/android/services/MedicationReminderCompletion.kt	ported	core		
-HealthLog/Services/MedicationReminderReopen.swift	df30a1fd4afdeb74	1.7.3		dropped	core		puts a request of Spezi back; the plan is made anew, so a dose that opens again is in it
+HealthLog/Services/MedicationReminderReopen.swift	289140cdf40d343f	1.8.0		dropped	core		puts a request of Spezi back; the plan is made anew, so a dose that opens again is in it
 HealthLog/Services/MedicationReminderSlot.swift	e1ca15527073d536	1.7.3	core/src/main/kotlin/dev/healthlog/android/services/MedicationReminderSlot.kt	ported	core		
 HealthLog/Services/MedicationTakeInstant.swift	17031f3a948e8c6e	1.7.3	core/src/main/kotlin/dev/healthlog/android/services/MedicationTakeInstant.kt	ported	core		
 HealthLog/Services/ModuleRouteGate.swift	2adcea5c7f6d9f19	1.7.3	data/src/main/kotlin/dev/healthlog/android/services/ModuleRouteGate.kt	ported	data		
@@ -1277,7 +1280,7 @@ HealthLog/Services/NotificationService+Categories.swift	9c07752f43fd2e8b	1.7.3	p
 HealthLog/Services/NotificationService+Handler.swift	01dc6a526d1e6aa0	1.8.0	platform/src/main/kotlin/dev/healthlog/android/services/DoseActions.kt,platform/src/main/kotlin/dev/healthlog/android/services/DoseReminderReceivers.kt	adapter	platform		a button starts a receiver instead of a delegate
 HealthLog/Services/NotificationService+LowSupply.swift	8db777b6bede19c9	1.8.0	platform/src/main/kotlin/dev/healthlog/android/services/LowSupplyAlert.kt	adapter	platform		looks at every medication with each answer, not only when its page opens
 HealthLog/Services/NotificationService+ResolvedReminders.swift	1c3e5c076e2354d2	1.8.0	platform/src/main/kotlin/dev/healthlog/android/services/DoseReminders.kt,platform/src/main/kotlin/dev/healthlog/android/services/DoseNotification.kt	adapter	platform		withdraws by the tag of the dose
-HealthLog/Services/NutrientDailySyncCoordinator.swift	8db237f777da1a8d	1.7.3		deferred	data		the daily totals of the health store, with the sync module
+HealthLog/Services/NutrientDailySyncCoordinator.swift	c6fcc413e793df89	1.8.0		dropped	core-sync		daily totals of Apple Health. Its rule stands in SyncEngine: an account that has its history never gets thirty days of totals again, a deletion sends only the days that changed, and a phone that knows part of a day takes nothing away (SentTotals)
 HealthLog/Services/OidcAuthService.swift	36a22190306de8a7	1.7.3	data/src/main/kotlin/dev/healthlog/android/services/OidcAuthService.kt,platform/src/main/kotlin/dev/healthlog/android/services/OidcAuthService.kt	adapter	platform		Custom Tabs instead of ASWebAuthenticationSession
 HealthLog/Services/OidcCallback.swift	7dd42024ff2dd2d9	1.7.3	data/src/main/kotlin/dev/healthlog/android/services/OidcCallback.kt	ported	data		
 HealthLog/Services/OidcPKCE.swift	9453e834da20559c	1.7.3	data/src/main/kotlin/dev/healthlog/android/services/OidcPKCE.kt	ported	data		

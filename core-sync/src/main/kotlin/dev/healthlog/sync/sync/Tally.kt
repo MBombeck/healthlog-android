@@ -14,8 +14,8 @@ data class Tally(val stored: Long = 0, val skipped: Map<String, Long> = emptyMap
     )
 
     companion object {
-        private val STORED = setOf("inserted", "updated", "unchanged")
-        private val NOT_STORED = setOf("skipped", "rejected")
+        internal val STORED = setOf("inserted", "updated", "unchanged")
+        internal val NOT_STORED = setOf("skipped", "rejected")
 
         /**
          * The server's answer to each item of [batch], as the item the batch

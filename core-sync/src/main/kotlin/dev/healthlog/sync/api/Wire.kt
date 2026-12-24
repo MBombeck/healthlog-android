@@ -132,12 +132,16 @@ data class StateResponse(
     /** An exercise session may carry `totals`, `samples` and `route`. */
     val takesWorkoutDetail: Boolean get() = WORKOUT_DETAIL in capabilities
 
+    /** A day total may say which number of this phone it stands in for ([WireAggregate.replaces]). */
+    val takesReplaces: Boolean get() = DAY_TOTAL_REPLACES in capabilities
+
     /** GPS tracks sent are kept, so they are worth fetching, and worth asking the user for. */
     val takesRoutes: Boolean get() = takesWorkoutDetail && storesRoutes == true
 
     companion object {
         const val RECORD_ORIGIN = "record-origin"
         const val RECORD_DETAIL = "record-detail"
+        const val DAY_TOTAL_REPLACES = "day-total-replaces"
         const val GZIP = "gzip"
         const val WORKOUT_DETAIL = "workout-detail"
     }
@@ -296,6 +300,11 @@ data class WireAggregate(
     val value: Double? = null,
     /** A total computed earlier than the stored one is answered `stale`. */
     val computedAt: String? = null,
+    /**
+     * Day totals: what this phone sent for the day before ([dev.healthlog.sync.sync.SentTotals]),
+     * a JSON null when it never did. Left out for a server that does not know it.
+     */
+    val replaces: JsonElement? = null,
     /** The local hour, `YYYY-MM-DDTHH`. */
     val hour: String? = null,
     val zoneOffsetSeconds: Int? = null,
@@ -314,6 +323,9 @@ data class WireAggregate(
     val appLevel: Boolean? = null,
     val apps: List<WireApp>? = null,
 ) {
+    /** The sum of a whole local day, not a day of phone use and not an hour. */
+    val isDayTotal: Boolean get() = day != null && value != null
+
     companion object {
         const val STEPS = "STEPS_COUNT_TOTAL"
         const val ACTIVE_CALORIES = "ACTIVE_CALORIES_TOTAL"

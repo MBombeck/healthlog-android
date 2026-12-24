@@ -13,6 +13,7 @@ arrow.clockwise | refresh
 arrow.clockwise.circle | change_circle
 arrow.counterclockwise | replay
 arrow.down | arrow_downward
+arrow.down.circle | arrow_circle_down
 arrow.forward | arrow_forward
 arrow.right | arrow_forward
 arrow.triangle.2.circlepath | sync
@@ -208,6 +209,7 @@ square.stack.3d.up | layers
 star | star
 star.fill | star | fill
 stethoscope | stethoscope
+stop.circle | stop_circle
 stop.fill | stop | fill
 stopwatch.fill | timer | fill
 sun.max.fill | light_mode | fill

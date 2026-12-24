@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -41,12 +42,16 @@ import dev.healthlog.android.stores.LifeCircumstancesStore
 import dev.healthlog.android.util.Calendar
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.Task
+import java.time.Instant
 
 /** One section: a row that says when it was last confirmed, and unfolds into its questions. */
 @Suppress("DEPRECATION") // announceForAccessibility: that something was saved or removed stands nowhere a live region could be
 @Composable
 internal fun LifeSectionCard(section: LifeSection, payload: LifeCircumstances, store: LifeCircumstancesStore, canSave: Boolean) {
     var isExpanded by rememberSaveable { mutableStateOf(false) }
+    // Both outlive the fold: a day that was picked is not lost when the section is closed over it.
+    val showsAdvanced = rememberSaveable { mutableStateOf(false) }
+    val validFrom = remember { mutableStateOf(HLClock.now()) }
     val view = LocalView.current
     // As long as the page, so an answer is not lost when the section is folded.
     val auditCModel = remember { AuditCModel(announce = view::announceForAccessibility) }
@@ -63,16 +68,24 @@ internal fun LifeSectionCard(section: LifeSection, payload: LifeCircumstances, s
         }
         LifeFold(isExpanded) {
             Column(Modifier.fillMaxWidth().padding(vertical = HLSpace.md), Arrangement.spacedBy(HLSpace.md)) {
-                ExpandedBody(section, payload, store, canSave, auditCModel)
+                ExpandedBody(section, payload, store, canSave, auditCModel, showsAdvanced, validFrom)
             }
         }
     }
 }
 
 @Composable
-private fun ExpandedBody(section: LifeSection, payload: LifeCircumstances, store: LifeCircumstancesStore, canSave: Boolean, auditCModel: AuditCModel) {
+private fun ExpandedBody(
+    section: LifeSection,
+    payload: LifeCircumstances,
+    store: LifeCircumstancesStore,
+    canSave: Boolean,
+    auditCModel: AuditCModel,
+    advanced: MutableState<Boolean>,
+    validFrom: MutableState<Instant>,
+) {
     val identifier = "life.section.${section.key.rawValue}"
-    var showsAdvanced by rememberSaveable { mutableStateOf(false) }
+    var showsAdvanced by advanced
     if (section.reviewDue) {
         Column(verticalArrangement = Arrangement.spacedBy(HLSpace.xs)) {
             LifeDerivedLine(localizedString("life.review.question"))
@@ -92,15 +105,19 @@ private fun ExpandedBody(section: LifeSection, payload: LifeCircumstances, store
             }
         }
     }
-    if (section.key.kinds.isNotEmpty()) SaveRows(section, store, canSave, identifier)
-    HLLinkButton(localizedString("Advanced"), Modifier.testTag("$identifier.advanced"), isExpanded = showsAdvanced) { showsAdvanced = !showsAdvanced }
-    LifeFold(showsAdvanced) { AISwitches(section, payload, store, canSave) }
+    if (section.key.kinds.isNotEmpty()) SaveRows(section, store, canSave, identifier, validFrom)
+    Column(Modifier.fillMaxWidth()) {
+        HLLinkButton(localizedString("Advanced"), Modifier.testTag("$identifier.advanced"), isExpanded = showsAdvanced) { showsAdvanced = !showsAdvanced }
+        LifeFold(showsAdvanced, duration = 0.25) {
+            Column(Modifier.fillMaxWidth().padding(top = HLSpace.md), Arrangement.spacedBy(HLSpace.md)) { AISwitches(section, payload, store, canSave) }
+        }
+    }
 }
 
 /** Since when the answers hold, from when the new ones shall, and the save. */
 @Composable
-private fun SaveRows(section: LifeSection, store: LifeCircumstancesStore, canSave: Boolean, identifier: String) {
-    var validFrom by remember { mutableStateOf(HLClock.now()) }
+private fun SaveRows(section: LifeSection, store: LifeCircumstancesStore, canSave: Boolean, identifier: String, picked: MutableState<Instant>) {
+    var validFrom by picked
     val hasChanges = store.hasChanges(section.key)
     section.validSince?.let { since ->
         LifeAdaptiveRow(localizedString("life.validSince"), Modifier.semantics(mergeDescendants = true) {}) {

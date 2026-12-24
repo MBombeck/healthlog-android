@@ -7,9 +7,11 @@ import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -26,6 +28,7 @@ import dev.healthlog.android.designsystem.HLDateFormat
 import dev.healthlog.android.designsystem.HLLinkButton
 import dev.healthlog.android.designsystem.HLRowButton
 import dev.healthlog.android.designsystem.HLRowValue
+import dev.healthlog.android.designsystem.HLSpace
 import dev.healthlog.android.designsystem.HLText
 import dev.healthlog.android.designsystem.MonthWheels
 import dev.healthlog.android.designsystem.Text
@@ -76,22 +79,29 @@ internal fun LifeMonthPickerRow(
     LifeFold(isExpanded) {
         val now = LifeMonthPickerRow.thisMonth
         val shown = value ?: now
-        MonthWheels(
-            YearMonth.of(shown.year, shown.month), YearMonth.of(earliestYear, 1), YearMonth.of(now.year, now.month), LocalConfiguration.current.locales[0],
-        ) { onChange(LifeMonthPickerRow.clamped(year = it.year, month = it.monthValue)) }
-        HLLinkButton(localizedString("life.noAnswer"), Modifier.testTag("$identifier.clear")) {
-            onChange(null)
-            isExpanded = false
+        Column(Modifier.fillMaxWidth().padding(top = HLSpace.xs), Arrangement.spacedBy(HLSpace.xs)) {
+            MonthWheels(
+                YearMonth.of(shown.year, shown.month), YearMonth.of(earliestYear, 1), YearMonth.of(now.year, now.month), LocalConfiguration.current.locales[0],
+                monthName = localizedString("life.month"), yearName = localizedString("life.year"), identifier = identifier,
+            ) { onChange(LifeMonthPickerRow.clamped(year = it.year, month = it.monthValue)) }
+            HLLinkButton(localizedString("life.noAnswer"), Modifier.testTag("$identifier.clear")) {
+                onChange(null)
+                isExpanded = false
+            }
         }
     }
 }
 
 /** `withHLAnimation(.easeInOut(duration: 0.2))` around something that unfolds. */
 @Composable
-internal fun LifeFold(isOpen: Boolean, content: @Composable ColumnScope.() -> Unit) = AnimatedVisibility(
-    isOpen,
-    enter = fadeIn(hlAnimation(tween(200, easing = EaseInOut))) + expandVertically(hlAnimation(tween(200, easing = EaseInOut))),
-    exit = fadeOut(hlAnimation(tween(200, easing = EaseInOut))) + shrinkVertically(hlAnimation(tween(200, easing = EaseInOut))),
-) { Column(Modifier.fillMaxWidth(), content = content) }
+internal fun LifeFold(isOpen: Boolean, duration: Double = 0.2, content: @Composable ColumnScope.() -> Unit) {
+    val millis = (duration * 1000).toInt()
+    AnimatedVisibility(
+        isOpen,
+        enter = fadeIn(hlAnimation(tween(millis, easing = EaseInOut))) + expandVertically(hlAnimation(tween(millis, easing = EaseInOut))),
+        exit = fadeOut(hlAnimation(tween(millis, easing = EaseInOut))) + shrinkVertically(hlAnimation(tween(millis, easing = EaseInOut))),
+    ) { Column(Modifier.fillMaxWidth(), content = content) }
+}
 // inlined: wheels, monthBinding, yearBinding, monthName: MonthWheels
-// inlined: size 160, life_month, life_year: the wheels of the calendar, which are as high as they need and say what stands on them
+// inlined: easeInOut 0.2: LifeFold, whose duration that is
+// inlined: size 160: the wheels of the calendar are as high as they need

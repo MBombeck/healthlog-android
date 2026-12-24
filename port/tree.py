@@ -189,13 +189,18 @@ def from_android(screen, requests=()):
     return Screen(screen["name"], screen["variant"], screen["width"], screen["height"], screen["moment"], elements, texts, requests=list(requests))
 
 
+def whole(text):
+    """The recorder of iOS writes 1 where the app has sent 1.0."""
+    return int(float(text)) if float(text).is_integer() else float(text)
+
+
 def request(entry):
     """`GET /api/labs?limit=5 {body}`, the same on both sides and at any time."""
     query = "&".join("=".join(pair) for pair in sorted(urllib.parse.parse_qsl(entry.get("query") or "", keep_blank_values=True)))
     body = entry.get("request")
     line = f"{entry['method']} {entry['path']}" + (f"?{query}" if query else "")
     if body not in (None, ""):
-        line += " " + (body if isinstance(body, str) else json.dumps(body, ensure_ascii=False, sort_keys=True))
+        line += " " + (body if isinstance(body, str) else json.dumps(json.loads(json.dumps(body), parse_float=whole), ensure_ascii=False, sort_keys=True))
     for pattern, stand_in in VOLATILE:
         line = pattern.sub(stand_in, line)
     return words(line)

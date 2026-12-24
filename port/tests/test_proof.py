@@ -291,6 +291,12 @@ class TreeDiff(Folder):
         self.android = treediff.captures(self.root)["list"]["germanLight"]
         self.assertEqual(self.found(), [("request", "GET /api/labs"), ("request", "GET /api/me?a=1&b=2")])
 
+    def test_the_same_number_written_in_another_way(self):
+        there = {"method": "POST", "path": "/api/labs", "query": "from=2026-12-24T08%3A00%3A21Z&limit=5", "request": {"value": 1, "other": 36.600000000000001, "note": "é"}}
+        here = {"method": "POST", "path": "/api/labs", "query": "limit=5&from=2026-12-24T08:00:24.120Z", "request": {"note": "é", "other": 36.6, "value": 1.0}}
+        self.assertEqual(tree.request(there), tree.request(here))
+        self.assertEqual(tree.request(here), 'POST /api/labs?from=<time>&limit=5 {"note": "é", "other": 36.6, "value": 1}')
+
     def test_the_pictures_lie_side_by_side(self):
         self.captures()
         self.write("app/build/outputs/captures/list/germanLight.png", "ours")

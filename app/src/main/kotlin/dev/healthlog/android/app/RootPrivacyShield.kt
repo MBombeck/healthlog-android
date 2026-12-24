@@ -116,3 +116,4 @@ fun HeartMarkView(modifier: Modifier = Modifier) = Image(
 // omitted: shotArgument, shotReason, assetName: pictures come from tests here
 // inlined: resolution, shield, t_healthlog_2e40: LockedContent draws the page or the app
 // omitted: Resolution, pad, phone: see PrivacyCoverPolicy
+// inlined: HLHitTarget.minimum 1 of 2: size sets both sides

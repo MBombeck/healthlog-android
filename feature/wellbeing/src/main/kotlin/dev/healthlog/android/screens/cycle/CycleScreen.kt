@@ -218,3 +218,4 @@ private fun CalendarSection(store: CycleStore, days: List<CalendarDayDTO>, month
 // inlined: hlRefresh, CycleSyncFooter, monthTitle: HlPullToRefresh, HLSyncStatusFooter and HLDateFormat.monthYear
 // inlined: heroSection, verdictAsOfCaption, provenanceCaption, pageActions, info, calendarSection, upcomingContent, monthHeader, ringModel, currentPhase, shiftMonth, captureSheet, advancedSettingsSheet, reloadAfterCapture, section, content: in the page and its parts
 // omitted: SectionRootHeader, hlSectionRootTitle: the sidebar of a wide window; the first version has one column everywhere
+// inlined: role footnote 1 of 2: HeroNote draws both lines

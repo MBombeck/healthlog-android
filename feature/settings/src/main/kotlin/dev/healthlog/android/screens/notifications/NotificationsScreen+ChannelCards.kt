@@ -235,3 +235,4 @@ internal fun NotificationsScreenState.resolveChannelState(channel: NotificationC
 // inlined: openSystemSettings: SystemSettingsCard and rememberReminderFix
 // omitted: assertForegroundDelegateInstalled: Android shows a notification also while the app is in front
 // omitted: notifications_channel_state_inactive, notifications_channel_state_autodisabled, notifications_channel_state_paused: read aloud in place of the state; the line itself is read here
+// omitted: HLSpace.xxs 1 of 2, role rowSubtitle 1 of 2: the line that names the kind of test; there is one test

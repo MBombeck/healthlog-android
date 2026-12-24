@@ -203,3 +203,6 @@ fun StepUpArmPicker(
 // inlined: arms: the first line of StepUpArmPicker
 // omitted: mintPasskey, settings_security_twofactor_stepup_passkey, settings_security_twofactor_stepup_freshonweb: a passkey is used in the browser, see AccountSecurityBodies.kt; the sentence beside it goes with it
 // inlined: settings_security_web_manage: WebSecurityRow
+// inlined: HLSpace.md 1 of 3, HLSpace.xs 1 of 2, HLRadius.sm 0 of 1: PlateField is the field for the code and for the password
+// inlined: font hlCaption 1 of 4: RedLine and the label of PlateField, whose role is this style
+// omitted: role footnote 1 of 2: beside the passkey, which is used in the browser

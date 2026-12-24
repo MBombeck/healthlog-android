@@ -336,3 +336,5 @@ private fun MoodScreenState.DatePickerSheet() = HLSheetScaffold(localizedString(
 // omitted: HLChip, HLIconButton, mood_annotate_suggest, mood_annotate_suggest_hint, annotateSuggestions, isSuggesting, runAnnotateSuggest, acceptSuggestion, supportsTagSuggestions: suggestions of the model on the device, which Android has no counterpart for
 // omitted: annotateNoteFocused: nothing puts the focus into the note on iOS either
 // inlined: annotateDetent, sheetDetent, allowedDateRange: in the scaffold and in the picker
+// inlined: HLLayout.cardGap 1 of 2: the page around the faces has this gap
+// inlined: HLSpace.md 5 of 6, HLRadius.sm 0 of 1: hlFieldPlate is the plate under the note

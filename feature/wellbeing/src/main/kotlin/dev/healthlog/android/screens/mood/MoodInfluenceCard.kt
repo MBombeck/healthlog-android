@@ -150,3 +150,4 @@ internal fun MoodConfidencePill(confidence: MoodConfidence) = HLBadge(MoodConfid
 // inlined: allRows, visibleRows, symbol: in the card
 // inlined: insights.mood.influence.toggle: made from the identifier of the card
 // omitted: size 22: gone in iOS 1.7.3, the symbol stands in the column of HLRowGlyph
+// omitted: role factLabel 0 of 1: gone in iOS 1.7.3

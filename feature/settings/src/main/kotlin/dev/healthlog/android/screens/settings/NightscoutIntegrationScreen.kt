@@ -86,3 +86,4 @@ private fun ConnectForm(store: NightscoutIntegrationStore) = Column(verticalArra
 // inlined: checkmark.circle.fill, xmark.circle.fill, integration_test_ok, integration_test_ok_latency, integration_test_failed, connected, not_connected, checking, HLStatusPill, SecureField: TestResultRow, ConnectedPill and PlateField
 // omitted: DemoNotice, intercept: the public demo refuses a connection itself; the notice before it comes with the demo
 // inlined: hlSecretEntry, t_connected_2296, t_not_connected_0303, t_checking_0dfe: PlateField and ConnectedPill
+// inlined: role prose 1 of 2: one text in TestResultRow, with the time or without

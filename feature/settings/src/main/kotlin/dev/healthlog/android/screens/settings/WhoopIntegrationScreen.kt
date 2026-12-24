@@ -174,3 +174,5 @@ private fun mappedErrorMessage(error: HLError): String = when ((error as? HLErro
 // inlined: liveBody, connectionCard, connectionBody, stageContent, saveCredentialsAction, canSaveCredentials, saveCredentials, connectActions, connectedActions, rateLimitedParkedNotice, testOkRow, testOkText, detailRow, credentialsFields, removeCredentialsRow: the parts above
 // inlined: refresh, haptic, hlRefresh, SecureField: SettingsRefresh, PlateField
 // inlined: hlSecretEntry: PlateField
+// inlined: HLSpace.md 1 of 3: the buttons stand in the column of the card, which has the same gap
+// inlined: HLIconSize.sm 1 of 2: Notice draws both lines

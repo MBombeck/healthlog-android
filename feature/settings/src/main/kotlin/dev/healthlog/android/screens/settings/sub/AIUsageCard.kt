@@ -85,3 +85,4 @@ object AIUsagePresentation {
 
 // inlined: optionRow: the card
 // inlined: setAIUsage, applyUsage, settingsRepo, aiCapabilityGate, moduleGate, load: AppContainer.chooseAIUsage
+// inlined: font hlCaption 0 of 1: RedLine

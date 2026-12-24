@@ -251,3 +251,5 @@ private suspend fun decode(context: Context, uri: Uri): Bitmap? = withContext(Di
 // inlined: avatarSection, handlePickedAvatar, loadBaseline, scheduleCommit, commitNow, commitProfile, buildPatch, signalSaved, formState, sameDay, minBirthDate, defaultBirthDate, ProfileFormState: the parts above and EditProfileState.kt
 // inlined: displayNameValidationError: IdentitySection
 // inlined: featureKeys: EditProfileState.offersInsuranceCountry
+// inlined: HLSpace.xs 3 of 4: the foot of a Section has this gap
+// inlined: font hlSubhead 1 of 2: one text says Change photo or Add photo

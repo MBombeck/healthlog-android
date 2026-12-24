@@ -181,3 +181,4 @@ internal fun NotificationsScreenState.NotificationContentCard() {
 // omitted: outOfRangeNudgeCard, outOfRangeNudgeEnabled: the hint on a value out of its range comes with the entry of values
 // inlined: requestSystemAuthorization: rememberReminderFix asks the system
 // inlined: hlText: HLRow draws the two lines
+// inlined: HLSpace.xxs 0 of 1, role rowSubtitle 0 of 1, font hlSubhead 1 of 2: HLRow draws the state and the line under it

@@ -258,3 +258,4 @@ private fun Legend() = Row(Modifier.padding(top = HLSpace.xxs), Arrangement.spac
 
 // inlined: twelveWeekGrid, yearGrid, weekdayLabel, yearDay, yearCell, cell, header, legend, bucketByDay, weekdayLabels, calendarWeekdayLabels, effectiveMode, cellSpacing: one grid with other measures
 // inlined: size 0.4: the ring of an empty day is 0.5 wide in both grids, a tenth of a point nobody can see
+// inlined: HLSpace.xs 2 of 3: one grid draws the weeks and the year

@@ -106,3 +106,4 @@ private fun ProgressRow(label: String) = Row(horizontalArrangement = Arrangement
 private val allowedContentTypes = arrayOf("text/csv", "text/comma-separated-values", "application/csv", "text/plain", "application/vnd.ms-excel")
 
 // inlined: actionCard, pickButton, commitButtons, importAnotherButton, previewSummary, doneSummary, countRow, messageRow, progressRow, Tone, ok, bad, handlePick, content: the parts above
+// inlined: HLSpace.md 3 of 5: the counts stand in the column of the card, which has the same gap

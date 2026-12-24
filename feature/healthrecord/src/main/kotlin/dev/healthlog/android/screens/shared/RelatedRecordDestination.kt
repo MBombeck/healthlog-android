@@ -103,3 +103,4 @@ fun RelatedRecordDestination(link: RelatedLink, container: AppContainer, routes:
 }
 // omitted: lab, document, LabResultDTO, LabResultDetailScreen, DocumentDetailScreen: with the lab values and the documents
 // inlined: medication, MedicationDetailScreen: HealthRecordRoutes opens its page by the id, and that page reads it
+// omitted: HLSpace.lg 0 of 1: the page has a margin of its own

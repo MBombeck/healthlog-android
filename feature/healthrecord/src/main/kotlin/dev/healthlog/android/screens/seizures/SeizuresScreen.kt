@@ -190,3 +190,4 @@ private fun SummaryRow(title: String, value: Int) = HLRow(title, value = HLNumbe
 // inlined: hlSectionRootTitle: the title of the page
 // inlined: new, edit, rule: `New`, `Edit` and `Rule`, cases of an interface
 // inlined: HLAsyncListSkeletonRows: what HLAsyncListScreen shows while it loads
+// inlined: HLSpace.xs 0 of 1: the foot of a Section has this gap

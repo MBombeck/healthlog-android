@@ -102,3 +102,4 @@ private fun ScoreBlock(result: MentalHealthStore.Result) = HLAdaptiveStack { row
 // inlined: scoreBlock, resultCard, considerKey: in the card
 // inlined: HLSourcesLink, mentalhealth_attribution_preface: MentalWellbeingIntro.kt, where iOS 1.7.3 has them
 // omitted: mentalhealth_result_takeanother, mentalHealth.result.takeAnother: gone in iOS 1.7.3
+// omitted: role footnote 0 of 1: gone in iOS 1.7.3

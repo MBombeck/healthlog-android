@@ -255,3 +255,5 @@ internal fun MentalHealthOptionPicker(
 // inlined: HLLinkButton, easeInOut 0.2, mentalhealth_wording_showtranslation, mentalhealth_wording_showoriginal, mentalHealth.wording.toggle: MentalWellbeingIntro.kt, where iOS 1.7.3 has them
 // inlined: mentalhealth_wording_unvalidatednote, mentalhealth_wording_originalnote, mentalhealth_disclaimer, mentalHealth.wording.unvalidatedNote, mentalHealth.wording.originalNote, mentalHealth.form.disclaimer: MentalWellbeingIntro.kt, where iOS 1.7.3 has them
 // omitted: t_mentalhealth_progress_3969: gone in iOS 1.7.3
+// inlined: HLSpace.md 1 of 2: one column holds the question and the step that is not counted
+// omitted: role pageSubtitle 0 of 1, role footnote 0 of 1, role objectName 0 of 2, font hlCaption 0 of 1: gone in iOS 1.7.3, where a question is the largest text of its page

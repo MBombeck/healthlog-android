@@ -70,3 +70,5 @@ internal fun MoodFactorCrosstabRowView(row: FactorMetricCrosstabRow, resolvedLab
 // omitted: higherOnLowDays: nothing reads it on iOS
 // inlined: visibleRows, expanded, symbol, HLCard, HLRowGlyph, MoodShowMoreLink, hlText, insights.mood.factorCrosstab.toggle: RelationsCard and RelationRow in MoodInfluenceCard.kt
 // omitted: size 22: gone in iOS 1.7.3, the symbol stands in the column of HLRowGlyph
+// inlined: HLSpace.md 0 of 1, HLSpace.sm 0 of 2, HLSpace.hair 0 of 1, role prose 0 of 1, role footnote 0 of 1: RelationsCard and RelationRow in MoodInfluenceCard.kt
+// omitted: role factLabel 0 of 1: gone in iOS 1.7.3

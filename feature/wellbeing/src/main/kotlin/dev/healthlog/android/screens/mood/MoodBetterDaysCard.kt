@@ -87,3 +87,5 @@ internal fun MoodBetterDayRowView(factor: BetterDayFactor, resolvedLabel: String
     }
 // inlined: visibleFactors, expanded, HLCard, HLRowGlyph, MoodShowMoreLink, hlText, insights.mood.betterDays.toggle: RelationsCard and RelationRow in MoodInfluenceCard.kt
 // omitted: size 22: gone in iOS 1.7.3, the symbol stands in the column of HLRowGlyph
+// inlined: HLSpace.md 0 of 1, HLSpace.sm 0 of 2, role prose 0 of 1: RelationsCard and RelationRow in MoodInfluenceCard.kt
+// omitted: role factLabel 0 of 1: gone in iOS 1.7.3

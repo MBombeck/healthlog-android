@@ -86,3 +86,5 @@ private fun Outcome(container: AppContainer, outcome: ChangePasswordOutcome) = w
 private fun Refusal(message: String) = RedLine(message, Modifier.testTag("security.password.error"), Font.hlSubhead)
 
 // inlined: HLSettingsActionRow: WebSecurityRow
+// inlined: HLSpace.md 1 of 2, HLRadius.sm 0 of 1: hlFieldPlate in PlateField
+// inlined: font hlSubhead 1 of 2: Refusal says the words of the app and those of the server

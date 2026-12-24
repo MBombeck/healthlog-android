@@ -253,3 +253,5 @@ object SecurityKeyDateFormat {
 }
 
 // inlined: HLButtonLabel, hlPressable, size 200: the share button above
+// inlined: HLSpace.md 4 of 6, font hlBody 2 of 3: PlateField is the field for a code and for a name
+// inlined: font hlCaption 1 of 4: RedLine says every refusal

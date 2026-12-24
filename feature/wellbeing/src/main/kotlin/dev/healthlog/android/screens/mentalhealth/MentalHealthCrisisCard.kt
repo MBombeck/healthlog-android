@@ -86,3 +86,4 @@ private fun ResourceRow(resource: CrisisResource) = Column(Modifier.fillMaxWidth
 }
 
 // inlined: ifDangerText, contactView, resourceRow: in the card
+// inlined: HLSpace.md 1 of 2: the rows stand in the column of the card, which has the same gap

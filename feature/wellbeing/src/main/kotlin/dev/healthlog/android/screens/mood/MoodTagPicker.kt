@@ -332,3 +332,4 @@ private fun message(result: MoodFreeTextTagRules.InsertResult?): String? = when 
 // inlined: reduceMotion, size 44: hlAnimation and HLHitTarget.minimum
 // inlined: adjust, dragIsHorizontal, slider: setProgress for a screen reader, and the slop of the gesture decides the direction
 // omitted: focused: nothing puts the focus into the field on iOS either
+// inlined: HLSpace.md 0 of 1, HLRadius.sm 0 of 1: hlFieldPlate is the plate under the field

@@ -70,3 +70,4 @@ private fun ConnectionBody(container: AppContainer) = Column(verticalArrangement
 // inlined: WithingsStatus, configured, lastSyncedAt, connectedAt, tokenRefreshFailed, tokenExpiresAt, scope, health: models/WithingsStatus.kt in :core
 // omitted: DemoNotice, intercept: the public demo refuses a connection itself; the notice before it comes with the demo
 // inlined: t_connected_2296, t_not_connected_0303, t_checking_0dfe, /api/withings/connect: ConnectedPill and openConnect
+// inlined: font hlCaption 0 of 1: RedLine

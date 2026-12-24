@@ -271,3 +271,4 @@ private fun Head(facts: MentalHealthStartFacts) = Column(Modifier.fillMaxWidth()
 // inlined: MentalHealthHistoryRowContent, band, detail, score, short, MentalHealthHistoryChart, MentalHealthDetailHistoryRow, HistoryLineChart, HLRowButton, MentalHealthCrisisCard, HLHistoryRow, hlSheetPresentation, sheet, size 180, mentalhealth_lastresult, mentalhealth_wording_historyunvalidated, mentalHealth.history.resources: MentalHealthHistoryPage.kt, where iOS 1.7.3 has them
 // omitted: MentalHealthInstrumentDetail, showsCloseButton, size, HLButton, HLSheetScaffold, mentalhealth_lastscore, vorsorge_card_opendetail_hint, mentalhealth_start, mentalHealth.detail.start: gone in iOS 1.7.3, the history is a page of its own there
 // inlined: hlRefresh: HlPullToRefresh
+// omitted: HLLayout.actionMaxWidth 0 of 1: gone in iOS 1.7.3

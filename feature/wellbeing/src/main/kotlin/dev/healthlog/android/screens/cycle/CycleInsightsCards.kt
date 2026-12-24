@@ -211,3 +211,4 @@ internal object CycleInsightFormatting {
 
 // inlined: symptomLabel, topPhaseLabel, distributionValue, phaseLabel, palette: CycleInsightFormatting
 // inlined: hlContainerGap: the cards stand in the page itself, whose gap it is
+// inlined: HLLayout.cardGap 0 of 2: the cards stand on the page itself, which has this gap

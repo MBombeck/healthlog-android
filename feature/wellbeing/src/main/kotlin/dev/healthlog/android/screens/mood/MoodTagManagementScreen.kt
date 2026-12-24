@@ -300,3 +300,4 @@ private fun MoodTagGroupEditSheet(group: MoodTagCategoryDTO?, store: MoodTagMana
 // omitted: menu: the groups a tag can move to stand in the same menu under their heading
 // inlined: HLIconButton, HLRowTitle: HLIconMenuButton and HLFormPicker
 // inlined: loadErrorCard, mutationErrorCard: in the page
+// inlined: HLSpace.md 2 of 4, HLSpace.sm 1 of 3: ManagedRow is the row of a group, of a tag and of an archived one

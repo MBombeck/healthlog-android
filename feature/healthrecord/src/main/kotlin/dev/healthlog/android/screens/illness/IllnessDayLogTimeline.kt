@@ -67,3 +67,5 @@ private fun feverLabel(fever: Double, units: UnitPreferences): String {
     val value = HLValueFormat.number(units.displayValue(fever, MetricKind.bodyTemperature), fractionDigits = 0..1)
     return localizedString("illness.daylog.fever.value %@ %@", value, units.unitLabel(MetricKind.bodyTemperature))
 }
+
+// inlined: HLSpace.sm 2 of 3: the column around the cases, which has one element in each

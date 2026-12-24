@@ -227,3 +227,4 @@ private fun DomainCSVExportCard(container: AppContainer, domain: ExportService.D
 // inlined: ImportDataScreen, hlPressable, hlSecretEntry: a route, HLButton and PlateField
 // omitted: UnifiedSharingScreen: the page for a doctor opens in the browser until the sharing package comes
 // omitted: waveform.path.ecg, face.smiling, pills: iOS hands the three cards an icon that none of them draws
+// inlined: font hlFootnote 2 of 4: one line says what went wrong with a file, whichever card it belongs to

@@ -162,3 +162,6 @@ private fun MoodTagEditSheetState.IconCard() = HLCard(localizedString("mood.tags
 
 // inlined: HLRowTitle: HLFormPicker
 // inlined: seed, seeded, isLabelValid, confirmAction, iconTile, labelFocused: the state is made from the tag
+// inlined: HLSpace.sm 1 of 2: HLAdaptiveGrid sets both gaps with one number
+// inlined: HLSpace.md 1 of 2, HLRadius.sm 0 of 1: hlFieldPlate
+// inlined: HLRadius.md 0 of 1: selectableTile in MoodTagPicker.kt

@@ -96,3 +96,4 @@ internal fun RankText(rank: Int) =
 // inlined: priorityLadderCard, priorityRow, HLButtonLabel, ProgressView: the parts above
 // inlined: SourcePriorityEditorScreen: pushed as a route, HlMoreDestinations opens it
 // inlined: hlPressable: HLButton
+// inlined: HLSpace.xs 1 of 2: the name and its sources stand in one column, both gaps are the same

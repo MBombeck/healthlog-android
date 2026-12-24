@@ -196,3 +196,4 @@ private fun EditMoodSheetState.MoodPickerButton(value: Int, stacked: Boolean, mo
 
 // inlined: prefill, ratedFactorsPayload, catalogOrderedSelection: the state is made from the entry, the rest is in `save`
 // omitted: haptic, suggestions, isSuggesting, suggestionError, acceptPulse, suggestTagsButton, suggestionsPanel, suggestionFallbackRow, suggestionFallbackMessage, runSuggest, accept: suggestions of the model on the device, which Android has no counterpart for
+// omitted: HLSpace.sm 1 of 2: around the button that suggests tags; no model answers on the phone itself

@@ -141,3 +141,4 @@ private fun HistoryDisclosure(kind: AnamnesisFactKind, history: List<AnamnesisFa
     }
 }
 // inlined: currentStateRow, valueChoices, choiceRow, removeRow, historyDisclosure, validityLine: the parts of the card
+// inlined: HLSpace.xs 3 of 4: one column holds each state of an answer

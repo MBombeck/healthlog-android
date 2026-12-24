@@ -263,3 +263,5 @@ private fun AIConsentToggleCard(provider: AIProvider, consentStore: AIConsentSto
 // inlined: apiKeyFieldIdentifier: providerKeyFieldIdentifier
 // inlined: hlConfirmBar: SettingsAIScreen puts saveAction into its bar
 // inlined: hlSecretEntry: PlateField
+// inlined: HLLayout.cardGap 0 of 1: the cards stand on the page itself, which has this gap
+// inlined: HLSpace.md 4 of 5: the arrow stands in the middle of the column of the numbers, with nothing beside it

@@ -102,3 +102,4 @@ private fun StackingRow(label: @Composable () -> Unit, field: @Composable () -> 
 
 // inlined: insuranceCountryRow, insuranceNumberRow, insuranceGroupNumberRow, stackingRow, Picker: the parts above
 // inlined: offersInsuranceCountry, insuranceValidationError, applyInsuranceDiff, insuranceDiff, isInsurancePath, showsRejectionAtField, capitalizes, numberLabel, countryOptions, InsuranceCountryOptionsCache, rejectionText, HLFormErrorText, hlText, editProfile.rejection.: EditProfileState.kt and EditProfileScreen.kt
+// inlined: HLSpace.xs 2 of 3, role rowSubtitle 0 of 1: IdentifierRow is the row of both numbers, and RejectionText takes the font of the role

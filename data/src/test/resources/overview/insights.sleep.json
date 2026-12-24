@@ -198,86 +198,34 @@
       ],
       "response" : {
         "data" : {
-          "healthScore" : {
-            "composite" : {
-              "status" : "ok",
-              "value" : {
-                "band" : "green",
-                "composition" : [
-                  "BLOOD_PRESSURE",
-                  "GLYCAEMIA",
-                  "ACTIVITY",
-                  "SLEEP"
-                ],
-                "score" : 78,
-                "weights" : [
-                  {
-                    "id" : "BLOOD_PRESSURE",
-                    "weight" : 0.25
-                  },
-                  {
-                    "id" : "GLYCAEMIA",
-                    "weight" : 0.25
-                  },
-                  {
-                    "id" : "ACTIVITY",
-                    "weight" : 0.25
-                  },
-                  {
-                    "broken" : true
-                  },
-                  {
-                    "id" : "WELLBEING",
-                    "weight" : 0.25
-                  }
-                ]
+          "sleepStages" : {
+            "nights" : 2,
+            "perNight" : [
+              {
+                "dayKey" : "2026-12-20",
+                "stages" : {
+                  "AWAKE" : 32,
+                  "CORE" : 260,
+                  "DEEP" : 70,
+                  "REM" : 90
+                }
+              },
+              {
+                "dayKey" : "2026-12-21",
+                "stages" : {
+
+                }
               }
+            ],
+            "stages" : {
+              "AWAKE" : 64,
+              "CORE" : 520,
+              "DEEP" : 140,
+              "LATER" : 3,
+              "REM" : 180.59999999999999
             },
-            "pillars" : [
-              {
-                "id" : "BLOOD_PRESSURE",
-                "result" : {
-                  "status" : "ok",
-                  "value" : {
-                    "score" : 82
-                  }
-                }
-              },
-              {
-                "id" : "GLYCAEMIA",
-                "result" : {
-                  "status" : "ok",
-                  "value" : {
-                    "score" : 90
-                  }
-                }
-              },
-              {
-                "id" : "ACTIVITY",
-                "result" : {
-                  "status" : "ok",
-                  "value" : {
-                    "score" : 64
-                  }
-                }
-              },
-              {
-                "id" : "SLEEP",
-                "result" : {
-                  "status" : "ok",
-                  "value" : {
-                    "score" : 76
-                  }
-                }
-              },
-              {
-                "id" : "WELLBEING",
-                "result" : {
-                  "reason" : "not_tracked",
-                  "status" : "insufficient"
-                }
-              }
-            ]
+            "totalMinutes" : 905.39999999999998,
+            "windowDays" : 30
           }
         },
         "error" : null
@@ -286,7 +234,7 @@
     }
   ],
   "flow" : "insights.sleep",
-  "moment" : "2026-12-24T01:56:24Z",
+  "moment" : "2026-12-24T02:22:52Z",
   "said" : [
 
   ],
@@ -389,7 +337,20 @@
     {
       "name" : "stages",
       "told" : {
-        "" : "nil"
+        "nights" : "2",
+        "perNight[0].dayKey" : "2026-12-20",
+        "perNight[0].stages[AWAKE]" : "32",
+        "perNight[0].stages[CORE]" : "260",
+        "perNight[0].stages[DEEP]" : "70",
+        "perNight[0].stages[REM]" : "90",
+        "perNight[1].dayKey" : "2026-12-21",
+        "perNight[1].stages" : "[]",
+        "stages[AWAKE]" : "64",
+        "stages[CORE]" : "520",
+        "stages[DEEP]" : "140",
+        "stages[REM]" : "181",
+        "totalMinutes" : "905",
+        "windowDays" : "30"
       }
     }
   ]

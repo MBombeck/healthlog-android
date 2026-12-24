@@ -3967,5 +3967,229 @@
   {
    "band": "green"
   }
+ ],
+ "ScoreDetail": [
+  {
+   "metric": "SLEEP_SCORE",
+   "day": "2026-12-20",
+   "today": "2026-12-23",
+   "score": 81.4,
+   "band": "green",
+   "coverage": {
+    "present": 4,
+    "required": 3
+   },
+   "comparison": {
+    "mean30": 76.2
+   },
+   "withheld": [
+    "REM"
+   ],
+   "components": [
+    {
+     "key": "duration",
+     "value": 84,
+     "weight": 0.4,
+     "observed": {
+      "value": 431,
+      "unit": "min",
+      "asOf": "2026-12-20",
+      "label": "7 h 11 min"
+     },
+     "usual": {
+      "value": 445
+     },
+     "valuesRoute": "/insights/sleep"
+    },
+    {
+     "key": "timing",
+     "value": null
+    },
+    {
+     "value": 3
+    }
+   ],
+   "days": [
+    {
+     "day": "2026-12-19",
+     "value": 77
+    },
+    {
+     "day": "2026-12-20",
+     "value": 81.4
+    },
+    {
+     "day": "x"
+    }
+   ],
+   "method": {
+    "origin": "healthlog",
+    "inputs": [
+     {
+      "key": "duration",
+      "weight": 0.4,
+      "window": {
+       "unit": "day",
+       "count": 30,
+       "against": 90
+      }
+     },
+     {
+      "weight": 1
+     }
+    ],
+    "criteria": [
+     {
+      "band": "green",
+      "range": {
+       "min": 70,
+       "max": 100
+      }
+     },
+     {
+      "band": "red",
+      "range": {
+       "min": 0
+      }
+     }
+    ],
+    "minimum": {
+     "count": 2,
+     "of": 4
+    },
+    "standard": {
+     "name": "AASM",
+     "url": "https://aasm.org"
+    }
+   }
+  },
+  {
+   "day": "2026-12-20"
+  }
+ ],
+ "ScoreDetailEnvelope": [
+  {
+   "detail": {
+    "metric": "SLEEP_SCORE",
+    "day": "2026-12-20",
+    "today": "2026-12-23",
+    "score": 81.4,
+    "band": "green",
+    "coverage": {
+     "present": 4,
+     "required": 3
+    },
+    "comparison": {
+     "mean30": 76.2
+    },
+    "withheld": [
+     "REM"
+    ],
+    "components": [
+     {
+      "key": "duration",
+      "value": 84,
+      "weight": 0.4,
+      "observed": {
+       "value": 431,
+       "unit": "min",
+       "asOf": "2026-12-20",
+       "label": "7 h 11 min"
+      },
+      "usual": {
+       "value": 445
+      },
+      "valuesRoute": "/insights/sleep"
+     },
+     {
+      "key": "timing",
+      "value": null
+     },
+     {
+      "value": 3
+     }
+    ],
+    "days": [
+     {
+      "day": "2026-12-19",
+      "value": 77
+     },
+     {
+      "day": "2026-12-20",
+      "value": 81.4
+     },
+     {
+      "day": "x"
+     }
+    ],
+    "method": {
+     "origin": "healthlog",
+     "inputs": [
+      {
+       "key": "duration",
+       "weight": 0.4,
+       "window": {
+        "unit": "day",
+        "count": 30,
+        "against": 90
+       }
+      },
+      {
+       "weight": 1
+      }
+     ],
+     "criteria": [
+      {
+       "band": "green",
+       "range": {
+        "min": 70,
+        "max": 100
+       }
+      },
+      {
+       "band": "red",
+       "range": {
+        "min": 0
+       }
+      }
+     ],
+     "minimum": {
+      "count": 2,
+      "of": 4
+     },
+     "standard": {
+      "name": "AASM",
+      "url": "https://aasm.org"
+     }
+    }
+   }
+  },
+  {
+   "detail": null
+  }
+ ],
+ "DerivedBatchResponse": [],
+ "RecoveryInsightsDTO": [
+  {
+   "items": [
+    {
+     "id": "recoveryScore",
+     "latest": 71,
+     "average30": 66.5
+    }
+   ],
+   "hrvMeasuresWithReadings": [
+    "hrvRMSSD",
+    "later"
+   ],
+   "serverHRVMeasure": "hrvRMSSD",
+   "serverReportsHRVMeasure": true
+  },
+  {
+   "items": [],
+   "emptyReason": "general",
+   "hrvShowsRMSSD": true
+  },
+  {}
  ]
 }

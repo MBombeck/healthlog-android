@@ -121,86 +121,271 @@
       ],
       "response" : {
         "data" : {
-          "healthScore" : {
-            "composite" : {
-              "status" : "ok",
-              "value" : {
-                "band" : "green",
-                "composition" : [
-                  "BLOOD_PRESSURE",
-                  "GLYCAEMIA",
-                  "ACTIVITY",
-                  "SLEEP"
-                ],
-                "score" : 78,
-                "weights" : [
-                  {
-                    "id" : "BLOOD_PRESSURE",
-                    "weight" : 0.25
-                  },
-                  {
-                    "id" : "GLYCAEMIA",
-                    "weight" : 0.25
-                  },
-                  {
-                    "id" : "ACTIVITY",
-                    "weight" : 0.25
-                  },
-                  {
-                    "broken" : true
-                  },
-                  {
-                    "id" : "WELLBEING",
-                    "weight" : 0.25
-                  }
-                ]
-              }
+          "summaries" : {
+            "ACUTE_TRAINING_LOAD" : {
+              "avg7" : 43.200000000000003,
+              "avg30" : 42.100000000000001,
+              "count" : 28,
+              "lastSeenAt" : "2026-12-23T05:00:00.000Z",
+              "latest" : 41.5,
+              "latestAt" : "2026-12-23T05:00:00.000Z",
+              "max" : 61,
+              "mean" : 42.799999999999997,
+              "min" : 30
             },
-            "pillars" : [
-              {
-                "id" : "BLOOD_PRESSURE",
-                "result" : {
-                  "status" : "ok",
-                  "value" : {
-                    "score" : 82
-                  }
-                }
-              },
-              {
-                "id" : "GLYCAEMIA",
-                "result" : {
-                  "status" : "ok",
-                  "value" : {
-                    "score" : 90
-                  }
-                }
-              },
-              {
-                "id" : "ACTIVITY",
-                "result" : {
-                  "status" : "ok",
-                  "value" : {
-                    "score" : 64
-                  }
-                }
-              },
-              {
-                "id" : "SLEEP",
-                "result" : {
-                  "status" : "ok",
-                  "value" : {
-                    "score" : 76
-                  }
-                }
-              },
-              {
-                "id" : "WELLBEING",
-                "result" : {
-                  "reason" : "not_tracked",
-                  "status" : "insufficient"
-                }
-              }
-            ]
+            "ANS_CHARGE" : {
+              "avg7" : 43.200000000000003,
+              "avg30" : 42.100000000000001,
+              "count" : 28,
+              "lastSeenAt" : "2026-12-23T05:00:00.000Z",
+              "latest" : 41.5,
+              "latestAt" : "2026-12-23T05:00:00.000Z",
+              "max" : 61,
+              "mean" : 42.799999999999997,
+              "min" : 30
+            },
+            "AVERAGE_HEART_RATE" : {
+              "avg7" : 43.200000000000003,
+              "avg30" : 42.100000000000001,
+              "count" : 28,
+              "lastSeenAt" : "2026-12-23T05:00:00.000Z",
+              "latest" : 41.5,
+              "latestAt" : "2026-12-23T05:00:00.000Z",
+              "max" : 61,
+              "mean" : 42.799999999999997,
+              "min" : 30
+            },
+            "BODY_BATTERY" : {
+              "avg7" : 43.200000000000003,
+              "avg30" : 42.100000000000001,
+              "count" : 28,
+              "lastSeenAt" : "2026-12-23T05:00:00.000Z",
+              "latest" : 41.5,
+              "latestAt" : "2026-12-23T05:00:00.000Z",
+              "max" : 61,
+              "mean" : 42.799999999999997,
+              "min" : 30
+            },
+            "CARDIO_LOAD" : {
+              "avg7" : 43.200000000000003,
+              "avg30" : 42.100000000000001,
+              "count" : 28,
+              "lastSeenAt" : "2026-12-23T05:00:00.000Z",
+              "latest" : 41.5,
+              "latestAt" : "2026-12-23T05:00:00.000Z",
+              "max" : 61,
+              "mean" : 42.799999999999997,
+              "min" : 30
+            },
+            "DAY_STRAIN" : {
+              "avg7" : 43.200000000000003,
+              "avg30" : 42.100000000000001,
+              "count" : 28,
+              "lastSeenAt" : "2026-12-23T05:00:00.000Z",
+              "latest" : 41.5,
+              "latestAt" : "2026-12-23T05:00:00.000Z",
+              "max" : 61,
+              "mean" : 42.799999999999997,
+              "min" : 30
+            },
+            "ENERGY_EXPENDITURE_KJ" : {
+              "avg7" : 43.200000000000003,
+              "avg30" : 42.100000000000001,
+              "count" : 28,
+              "lastSeenAt" : "2026-12-23T05:00:00.000Z",
+              "latest" : 41.5,
+              "latestAt" : "2026-12-23T05:00:00.000Z",
+              "max" : 61,
+              "mean" : 42.799999999999997,
+              "min" : 30
+            },
+            "HEART_RATE_VARIABILITY" : {
+              "avg7" : 43.200000000000003,
+              "avg30" : 42.100000000000001,
+              "count" : 28,
+              "lastSeenAt" : "2026-12-23T05:00:00.000Z",
+              "latest" : 41.5,
+              "latestAt" : "2026-12-23T05:00:00.000Z",
+              "max" : 61,
+              "mean" : 42.799999999999997,
+              "min" : 30
+            },
+            "HRV_RMSSD" : {
+              "avg7" : 43.200000000000003,
+              "avg30" : 42.100000000000001,
+              "count" : 28,
+              "lastSeenAt" : "2026-12-23T05:00:00.000Z",
+              "latest" : 41.5,
+              "latestAt" : "2026-12-23T05:00:00.000Z",
+              "max" : 61,
+              "mean" : 42.799999999999997,
+              "min" : 30
+            },
+            "MAX_HEART_RATE" : {
+              "avg7" : 43.200000000000003,
+              "avg30" : 42.100000000000001,
+              "count" : 28,
+              "lastSeenAt" : "2026-12-23T05:00:00.000Z",
+              "latest" : 41.5,
+              "latestAt" : "2026-12-23T05:00:00.000Z",
+              "max" : 61,
+              "mean" : 42.799999999999997,
+              "min" : 30
+            },
+            "OXYGEN_SATURATION" : {
+              "avg7" : 43.200000000000003,
+              "avg30" : 42.100000000000001,
+              "count" : 28,
+              "lastSeenAt" : "2026-12-23T05:00:00.000Z",
+              "latest" : 41.5,
+              "latestAt" : "2026-12-23T05:00:00.000Z",
+              "max" : 61,
+              "mean" : 42.799999999999997,
+              "min" : 30
+            },
+            "READINESS" : {
+              "avg7" : 43.200000000000003,
+              "avg30" : 42.100000000000001,
+              "count" : 28,
+              "lastSeenAt" : "2026-12-23T05:00:00.000Z",
+              "latest" : 41.5,
+              "latestAt" : "2026-12-23T05:00:00.000Z",
+              "max" : 61,
+              "mean" : 42.799999999999997,
+              "min" : 30
+            },
+            "RECOVERY_SCORE" : {
+              "avg7" : 43.200000000000003,
+              "avg30" : 42.100000000000001,
+              "count" : 28,
+              "lastSeenAt" : "2026-12-23T05:00:00.000Z",
+              "latest" : 41.5,
+              "latestAt" : "2026-12-23T05:00:00.000Z",
+              "max" : 61,
+              "mean" : 42.799999999999997,
+              "min" : 30
+            },
+            "RESPIRATORY_RATE" : {
+              "avg7" : 43.200000000000003,
+              "avg30" : 42.100000000000001,
+              "count" : 28,
+              "lastSeenAt" : "2026-12-23T05:00:00.000Z",
+              "latest" : 41.5,
+              "latestAt" : "2026-12-23T05:00:00.000Z",
+              "max" : 61,
+              "mean" : 42.799999999999997,
+              "min" : 30
+            },
+            "RESTING_HEART_RATE" : {
+              "avg7" : 43.200000000000003,
+              "avg30" : 42.100000000000001,
+              "count" : 28,
+              "lastSeenAt" : "2026-12-23T05:00:00.000Z",
+              "latest" : 41.5,
+              "latestAt" : "2026-12-23T05:00:00.000Z",
+              "max" : 61,
+              "mean" : 42.799999999999997,
+              "min" : 30
+            },
+            "SKIN_TEMPERATURE" : {
+              "avg7" : 43.200000000000003,
+              "avg30" : 42.100000000000001,
+              "count" : 28,
+              "lastSeenAt" : "2026-12-23T05:00:00.000Z",
+              "latest" : 41.5,
+              "latestAt" : "2026-12-23T05:00:00.000Z",
+              "max" : 61,
+              "mean" : 42.799999999999997,
+              "min" : 30
+            },
+            "SKIN_TEMPERATURE_DEVIATION" : {
+              "avg7" : 43.200000000000003,
+              "avg30" : 42.100000000000001,
+              "count" : 28,
+              "lastSeenAt" : "2026-12-23T05:00:00.000Z",
+              "latest" : 41.5,
+              "latestAt" : "2026-12-23T05:00:00.000Z",
+              "max" : 61,
+              "mean" : 42.799999999999997,
+              "min" : 30
+            },
+            "SLEEP_SCORE" : {
+              "avg7" : 43.200000000000003,
+              "avg30" : 42.100000000000001,
+              "count" : 28,
+              "lastSeenAt" : "2026-12-23T05:00:00.000Z",
+              "latest" : 41.5,
+              "latestAt" : "2026-12-23T05:00:00.000Z",
+              "max" : 61,
+              "mean" : 42.799999999999997,
+              "min" : 30
+            },
+            "STRAIN_SCORE" : {
+              "avg7" : 43.200000000000003,
+              "avg30" : 42.100000000000001,
+              "count" : 28,
+              "lastSeenAt" : "2026-12-23T05:00:00.000Z",
+              "latest" : 41.5,
+              "latestAt" : "2026-12-23T05:00:00.000Z",
+              "max" : 61,
+              "mean" : 42.799999999999997,
+              "min" : 30
+            },
+            "STRESS_LEVEL" : {
+              "avg7" : 43.200000000000003,
+              "avg30" : 42.100000000000001,
+              "count" : 28,
+              "lastSeenAt" : "2026-12-23T05:00:00.000Z",
+              "latest" : 41.5,
+              "latestAt" : "2026-12-23T05:00:00.000Z",
+              "max" : 61,
+              "mean" : 42.799999999999997,
+              "min" : 30
+            },
+            "STRESS_SCORE" : {
+              "avg7" : 43.200000000000003,
+              "avg30" : 42.100000000000001,
+              "count" : 28,
+              "lastSeenAt" : "2026-12-23T05:00:00.000Z",
+              "latest" : 41.5,
+              "latestAt" : "2026-12-23T05:00:00.000Z",
+              "max" : 61,
+              "mean" : 42.799999999999997,
+              "min" : 30
+            },
+            "TRAINING_READINESS" : {
+              "avg7" : 43.200000000000003,
+              "avg30" : 42.100000000000001,
+              "count" : 28,
+              "lastSeenAt" : "2026-12-23T05:00:00.000Z",
+              "latest" : 41.5,
+              "latestAt" : "2026-12-23T05:00:00.000Z",
+              "max" : 61,
+              "mean" : 42.799999999999997,
+              "min" : 30
+            },
+            "WORKOUT_STRAIN" : {
+              "avg7" : 43.200000000000003,
+              "avg30" : 42.100000000000001,
+              "count" : 28,
+              "lastSeenAt" : "2026-12-23T05:00:00.000Z",
+              "latest" : 41.5,
+              "latestAt" : "2026-12-23T05:00:00.000Z",
+              "max" : 61,
+              "mean" : 42.799999999999997,
+              "min" : 30
+            },
+            "WRIST_TEMPERATURE" : {
+              "avg7" : 43.200000000000003,
+              "avg30" : 42.100000000000001,
+              "count" : 28,
+              "lastSeenAt" : "2026-12-23T05:00:00.000Z",
+              "latest" : 41.5,
+              "latestAt" : "2026-12-23T05:00:00.000Z",
+              "max" : 61,
+              "mean" : 42.799999999999997,
+              "min" : 30
+            }
           }
         },
         "error" : null
@@ -346,7 +531,7 @@
     }
   ],
   "flow" : "insights.reads",
-  "moment" : "2026-12-24T01:56:24Z",
+  "moment" : "2026-12-24T02:22:52Z",
   "said" : [
 
   ],
@@ -403,7 +588,47 @@
     {
       "name" : "recovery",
       "told" : {
-        "" : "failed"
+        "emptyReason" : "general",
+        "hrvMeasuresWithReadings[0]" : "hrvRMSSD",
+        "hrvMeasuresWithReadings[1]" : "heartRateVariability",
+        "items[0].average30" : "42.1",
+        "items[0].id" : "RECOVERY_SCORE",
+        "items[0].latest" : "41.5",
+        "items[1].average30" : "42.1",
+        "items[1].id" : "ANS_CHARGE",
+        "items[1].latest" : "41.5",
+        "items[2].average30" : "42.1",
+        "items[2].id" : "BODY_BATTERY",
+        "items[2].latest" : "41.5",
+        "items[3].average30" : "42.1",
+        "items[3].id" : "TRAINING_READINESS",
+        "items[3].latest" : "41.5",
+        "items[4].average30" : "42.1",
+        "items[4].id" : "STRESS_LEVEL",
+        "items[4].latest" : "41.5",
+        "items[5].average30" : "42.1",
+        "items[5].id" : "DAY_STRAIN",
+        "items[5].latest" : "41.5",
+        "items[6].average30" : "42.1",
+        "items[6].id" : "WORKOUT_STRAIN",
+        "items[6].latest" : "41.5",
+        "items[7].average30" : "42.1",
+        "items[7].id" : "CARDIO_LOAD",
+        "items[7].latest" : "41.5",
+        "items[8].average30" : "42.1",
+        "items[8].id" : "ACUTE_TRAINING_LOAD",
+        "items[8].latest" : "41.5",
+        "items[9].average30" : "42.1",
+        "items[9].id" : "AVERAGE_HEART_RATE",
+        "items[9].latest" : "41.5",
+        "items[10].average30" : "42.1",
+        "items[10].id" : "MAX_HEART_RATE",
+        "items[10].latest" : "41.5",
+        "items[11].average30" : "42.1",
+        "items[11].id" : "ENERGY_EXPENDITURE_KJ",
+        "items[11].latest" : "41.5",
+        "serverHRVMeasure" : "nil",
+        "serverReportsHRVMeasure" : "false"
       }
     },
     {

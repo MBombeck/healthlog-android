@@ -79,16 +79,16 @@ class OverviewLogoutTest {
     private fun fields(store: Any): List<Field> = store.javaClass.declaredFields
         .filter { !Modifier.isStatic(it.modifiers) && !it.isSynthetic }.onEach { it.isAccessible = true }
 
-    private fun read(field: Field, store: Any): Any? = when (val value = field.get(store)) {
-        is MutableState<*> -> value.value
-        is Map<*, *> -> value.toMap()
-        else -> value
+    private fun read(field: Field, store: Any): Any? {
+        val value: Any? = field.get(store)
+        if (value is MutableState<*>) return value.value
+        return if (value is Map<*, *>) value.toMap() else value
     }
 
     /** False for what the container hands in, and for what is never written again. */
     @Suppress("UNCHECKED_CAST")
     private fun fill(field: Field, store: Any): Boolean {
-        val value = field.get(store)
+        val value: Any? = field.get(store)
         if (value is MutableState<*>) {
             (value as MutableState<Any?>).value = other(value.value)
             return true
@@ -118,7 +118,7 @@ class OverviewLogoutTest {
         type == Int::class.java -> (value as Int) + 1
         type == String::class.java -> "somebody"
         type == Instant::class.java -> Instant.EPOCH
-        type.isEnum -> type.enumConstants.last()
+        type.isEnum -> checkNotNull(type.enumConstants).last()!!
         type.isAssignableFrom(CompletableDeferred::class.java) -> CompletableDeferred(Unit)
         List::class.java.isAssignableFrom(type) || Set::class.java.isAssignableFrom(type) || Map::class.java.isAssignableFrom(type) -> other(value ?: emptyList<Any>())
         else -> error("nothing to fill a ${type.simpleName} with")

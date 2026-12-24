@@ -31,6 +31,100 @@
             "presentInputs" : 3,
             "requiredInputs" : 2
           },
+          "detail" : {
+            "band" : "green",
+            "comparison" : {
+              "mean30" : 76.200000000000003
+            },
+            "components" : [
+              {
+                "key" : "duration",
+                "observed" : {
+                  "asOf" : "2026-12-20",
+                  "label" : "7 h 11 min",
+                  "unit" : "min",
+                  "value" : 431
+                },
+                "usual" : {
+                  "value" : 445
+                },
+                "value" : 84,
+                "valuesRoute" : "/insights/sleep",
+                "weight" : 0.40000000000000002
+              },
+              {
+                "key" : "timing",
+                "value" : null
+              },
+              {
+                "value" : 3
+              }
+            ],
+            "coverage" : {
+              "present" : 4,
+              "required" : 3
+            },
+            "day" : "2026-12-20",
+            "days" : [
+              {
+                "day" : "2026-12-19",
+                "value" : 77
+              },
+              {
+                "day" : "2026-12-20",
+                "value" : 81.400000000000006
+              },
+              {
+                "day" : "x"
+              }
+            ],
+            "method" : {
+              "criteria" : [
+                {
+                  "band" : "green",
+                  "range" : {
+                    "max" : 100,
+                    "min" : 70
+                  }
+                },
+                {
+                  "band" : "red",
+                  "range" : {
+                    "min" : 0
+                  }
+                }
+              ],
+              "inputs" : [
+                {
+                  "key" : "duration",
+                  "weight" : 0.40000000000000002,
+                  "window" : {
+                    "against" : 90,
+                    "count" : 30,
+                    "unit" : "day"
+                  }
+                },
+                {
+                  "weight" : 1
+                }
+              ],
+              "minimum" : {
+                "count" : 2,
+                "of" : 4
+              },
+              "origin" : "healthlog",
+              "standard" : {
+                "name" : "AASM",
+                "url" : "https://aasm.org"
+              }
+            },
+            "metric" : "SLEEP_SCORE",
+            "score" : 81.400000000000006,
+            "today" : "2026-12-23",
+            "withheld" : [
+              "REM"
+            ]
+          },
           "metric" : "COINCIDENT_DEVIATION",
           "provenance" : {
             "computedAt" : "2026-06-04T08:00:00+02:00",
@@ -120,7 +214,32 @@
       "response" : {
         "data" : {
           "metrics" : {
+            "BROKEN" : {
+              "metric" : "BROKEN"
+            },
+            "READINESS" : {
+              "coverage" : {
+                "historyDays" : 14,
+                "missing" : [
 
+                ],
+                "presentInputs" : 3,
+                "requiredInputs" : 3
+              },
+              "metric" : "READINESS",
+              "provenance" : {
+                "computedAt" : "2026-11-25T06:00:00.000Z",
+                "inputs" : [
+                  "HRV"
+                ],
+                "source" : "rollup",
+                "windowDays" : 28
+              },
+              "status" : "ok",
+              "value" : {
+                "score" : 72
+              }
+            }
           }
         },
         "error" : null
@@ -161,6 +280,100 @@
             ],
             "presentInputs" : 3,
             "requiredInputs" : 2
+          },
+          "detail" : {
+            "band" : "green",
+            "comparison" : {
+              "mean30" : 76.200000000000003
+            },
+            "components" : [
+              {
+                "key" : "duration",
+                "observed" : {
+                  "asOf" : "2026-12-20",
+                  "label" : "7 h 11 min",
+                  "unit" : "min",
+                  "value" : 431
+                },
+                "usual" : {
+                  "value" : 445
+                },
+                "value" : 84,
+                "valuesRoute" : "/insights/sleep",
+                "weight" : 0.40000000000000002
+              },
+              {
+                "key" : "timing",
+                "value" : null
+              },
+              {
+                "value" : 3
+              }
+            ],
+            "coverage" : {
+              "present" : 4,
+              "required" : 3
+            },
+            "day" : "2026-12-20",
+            "days" : [
+              {
+                "day" : "2026-12-19",
+                "value" : 77
+              },
+              {
+                "day" : "2026-12-20",
+                "value" : 81.400000000000006
+              },
+              {
+                "day" : "x"
+              }
+            ],
+            "method" : {
+              "criteria" : [
+                {
+                  "band" : "green",
+                  "range" : {
+                    "max" : 100,
+                    "min" : 70
+                  }
+                },
+                {
+                  "band" : "red",
+                  "range" : {
+                    "min" : 0
+                  }
+                }
+              ],
+              "inputs" : [
+                {
+                  "key" : "duration",
+                  "weight" : 0.40000000000000002,
+                  "window" : {
+                    "against" : 90,
+                    "count" : 30,
+                    "unit" : "day"
+                  }
+                },
+                {
+                  "weight" : 1
+                }
+              ],
+              "minimum" : {
+                "count" : 2,
+                "of" : 4
+              },
+              "origin" : "healthlog",
+              "standard" : {
+                "name" : "AASM",
+                "url" : "https://aasm.org"
+              }
+            },
+            "metric" : "SLEEP_SCORE",
+            "score" : 81.400000000000006,
+            "today" : "2026-12-23",
+            "withheld" : [
+              "REM"
+            ]
           },
           "metric" : "COINCIDENT_DEVIATION",
           "provenance" : {
@@ -265,6 +478,100 @@
             ],
             "presentInputs" : 3,
             "requiredInputs" : 2
+          },
+          "detail" : {
+            "band" : "green",
+            "comparison" : {
+              "mean30" : 76.200000000000003
+            },
+            "components" : [
+              {
+                "key" : "duration",
+                "observed" : {
+                  "asOf" : "2026-12-20",
+                  "label" : "7 h 11 min",
+                  "unit" : "min",
+                  "value" : 431
+                },
+                "usual" : {
+                  "value" : 445
+                },
+                "value" : 84,
+                "valuesRoute" : "/insights/sleep",
+                "weight" : 0.40000000000000002
+              },
+              {
+                "key" : "timing",
+                "value" : null
+              },
+              {
+                "value" : 3
+              }
+            ],
+            "coverage" : {
+              "present" : 4,
+              "required" : 3
+            },
+            "day" : "2026-12-20",
+            "days" : [
+              {
+                "day" : "2026-12-19",
+                "value" : 77
+              },
+              {
+                "day" : "2026-12-20",
+                "value" : 81.400000000000006
+              },
+              {
+                "day" : "x"
+              }
+            ],
+            "method" : {
+              "criteria" : [
+                {
+                  "band" : "green",
+                  "range" : {
+                    "max" : 100,
+                    "min" : 70
+                  }
+                },
+                {
+                  "band" : "red",
+                  "range" : {
+                    "min" : 0
+                  }
+                }
+              ],
+              "inputs" : [
+                {
+                  "key" : "duration",
+                  "weight" : 0.40000000000000002,
+                  "window" : {
+                    "against" : 90,
+                    "count" : 30,
+                    "unit" : "day"
+                  }
+                },
+                {
+                  "weight" : 1
+                }
+              ],
+              "minimum" : {
+                "count" : 2,
+                "of" : 4
+              },
+              "origin" : "healthlog",
+              "standard" : {
+                "name" : "AASM",
+                "url" : "https://aasm.org"
+              }
+            },
+            "metric" : "SLEEP_SCORE",
+            "score" : 81.400000000000006,
+            "today" : "2026-12-23",
+            "withheld" : [
+              "REM"
+            ]
           },
           "metric" : "COINCIDENT_DEVIATION",
           "provenance" : {
@@ -385,7 +692,7 @@
     }
   ],
   "flow" : "insights.derived",
-  "moment" : "2026-12-24T01:56:24Z",
+  "moment" : "2026-12-24T02:22:52Z",
   "said" : [
 
   ],
@@ -495,7 +802,69 @@
     {
       "name" : "batch",
       "told" : {
-        "" : "[]"
+        "[0].assessment" : "nil",
+        "[0].confidence" : "nil",
+        "[0].coverage.historyDays" : "14",
+        "[0].coverage.missing" : "[]",
+        "[0].coverage.presentInputs" : "3",
+        "[0].coverage.requiredInputs" : "3",
+        "[0].metric" : "READINESS",
+        "[0].provenance.computedAt" : "2026-11-25T06:00:00Z",
+        "[0].provenance.inputs[0]" : "HRV",
+        "[0].provenance.source" : "rollup",
+        "[0].provenance.windowDays" : "28",
+        "[0].reason" : "nil",
+        "[0].revalidating" : "nil",
+        "[0].shortLabel" : "nil",
+        "[0].status" : "ok",
+        "[0].value.asOfDay" : "nil",
+        "[0].value.asOfHour" : "nil",
+        "[0].value.band" : "nil",
+        "[0].value.baselineDays" : "nil",
+        "[0].value.baselineHigh" : "nil",
+        "[0].value.baselineLow" : "nil",
+        "[0].value.center" : "nil",
+        "[0].value.components" : "nil",
+        "[0].value.contributing" : "nil",
+        "[0].value.dateKey" : "nil",
+        "[0].value.dayRangeReached" : "nil",
+        "[0].value.delta" : "nil",
+        "[0].value.deltaYears" : "nil",
+        "[0].value.device" : "nil",
+        "[0].value.deviceSource" : "nil",
+        "[0].value.fired" : "nil",
+        "[0].value.fitnessAgeDeltaYears" : "nil",
+        "[0].value.fresh" : "nil",
+        "[0].value.high" : "nil",
+        "[0].value.illnessExplained" : "nil",
+        "[0].value.low" : "nil",
+        "[0].value.mode" : "nil",
+        "[0].value.night" : "nil",
+        "[0].value.origin" : "nil",
+        "[0].value.percentOfTypical" : "nil",
+        "[0].value.referenceBand" : "nil",
+        "[0].value.rhythmMinNights" : "nil",
+        "[0].value.rhythmNights" : "nil",
+        "[0].value.score" : "72.0",
+        "[0].value.series" : "nil",
+        "[0].value.shortLabel" : "nil",
+        "[0].value.source" : "nil",
+        "[0].value.subScores" : "nil",
+        "[0].value.timezone" : "nil",
+        "[0].value.todayCurve" : "nil",
+        "[0].value.todayValue" : "nil",
+        "[0].value.trendDelta" : "nil",
+        "[0].value.type" : "nil",
+        "[0].value.typicalCurve" : "nil",
+        "[0].value.typicalHigh" : "nil",
+        "[0].value.typicalLow" : "nil",
+        "[0].value.typicalValue" : "nil",
+        "[0].value.unit" : "nil",
+        "[0].value.updatedAt" : "nil",
+        "[0].value.vascularAge" : "nil",
+        "[0].value.vitals" : "nil",
+        "[0].value.vo2Max" : "nil",
+        "[0].value.windowDays" : "nil"
       }
     },
     {
@@ -603,7 +972,47 @@
     {
       "name" : "detail",
       "told" : {
-        "" : "nil"
+        "band" : "green",
+        "components[0].key" : "duration",
+        "components[0].observed.asOf" : "2026-12-20",
+        "components[0].observed.label" : "7 h 11 min",
+        "components[0].observed.unit" : "min",
+        "components[0].observed.value" : "431.0",
+        "components[0].usual" : "445.0",
+        "components[0].value" : "84.0",
+        "components[0].valuesRoute" : "/insights/sleep",
+        "components[0].weight" : "0.4",
+        "components[1].key" : "timing",
+        "components[1].observed" : "nil",
+        "components[1].usual" : "nil",
+        "components[1].value" : "nil",
+        "components[1].valuesRoute" : "nil",
+        "components[1].weight" : "nil",
+        "day" : "2026-12-20",
+        "days[0].day" : "2026-12-19",
+        "days[0].value" : "77.0",
+        "days[1].day" : "2026-12-20",
+        "days[1].value" : "81.4",
+        "mean30" : "76.2",
+        "method.criteria[0].band" : "green",
+        "method.criteria[0].max" : "100.0",
+        "method.criteria[0].min" : "70.0",
+        "method.inputs[0].key" : "duration",
+        "method.inputs[0].weight" : "0.4",
+        "method.inputs[0].window.against" : "90",
+        "method.inputs[0].window.count" : "30",
+        "method.inputs[0].window.unit" : "day",
+        "method.minimum.count" : "2",
+        "method.minimum.of" : "4",
+        "method.origin" : "healthlog",
+        "method.standard.name" : "AASM",
+        "method.standard.url" : "https://aasm.org",
+        "metric" : "SLEEP_SCORE",
+        "present" : "4",
+        "required" : "3",
+        "score" : "81.4",
+        "today" : "2026-12-23",
+        "withheld[0]" : "REM"
       }
     },
     {

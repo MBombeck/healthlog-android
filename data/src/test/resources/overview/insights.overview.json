@@ -237,42 +237,21 @@
 
       ],
       "response" : {
-        "data" : {
-          "discovered" : [
-            {
-              "behaviour" : "STEPS",
-              "behaviourLabel" : "Steps",
-              "canonicalKey" : "STEPS>SLEEP_DURATION@1",
-              "dismissed" : false,
-              "interpretation" : "More steps, longer sleep.",
-              "lagDays" : 1,
-              "n" : 60,
-              "nEff" : 48.5,
-              "outcome" : "SLEEP_DURATION",
-              "outcomeLabel" : "Sleep",
-              "patternId" : "pattern-1",
-              "pValue" : 0.0040000000000000001,
-              "qValue" : 0.029999999999999999,
-              "r" : 0.34000000000000002,
-              "shrunkR" : 0.31,
-              "tier" : "strong"
-            },
-            {
-              "behaviour" : "ALCOHOL",
-              "dismissed" : true,
-              "interpretation" : "",
-              "lagDays" : 0,
-              "n" : 31,
-              "outcome" : "HRV",
-              "pValue" : 0.001,
-              "qValue" : 0.01,
-              "r" : -0.52000000000000002
-            }
-          ],
-          "fdrQ" : 0.050000000000000003,
-          "minPairs" : 21,
-          "pairsTested" : 120
-        },
+        "data" : [
+          {
+            "coefficient" : 0.40000000000000002,
+            "confidence" : 0.80000000000000004,
+            "description" : "d",
+            "id" : "c1",
+            "leftMetric" : "WEIGHT",
+            "narrative" : "n",
+            "pValue" : 0.01,
+            "rightMetric" : "PULSE",
+            "sampleSize" : 30,
+            "strength" : "moderate",
+            "summary" : "s"
+          }
+        ],
         "error" : null
       },
       "status" : 200
@@ -507,7 +486,7 @@
     }
   ],
   "flow" : "insights.overview",
-  "moment" : "2026-12-24T01:56:24Z",
+  "moment" : "2026-12-24T02:22:52Z",
   "said" : [
 
   ],
@@ -668,7 +647,11 @@
     {
       "name" : "correlations",
       "told" : {
-        "" : "failed"
+        "[0].coefficient" : "0.4",
+        "[0].id" : "c1",
+        "[0].leftMetric" : "WEIGHT",
+        "[0].rightMetric" : "PULSE",
+        "[0].sampleSize" : "30"
       }
     },
     {

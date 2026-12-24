@@ -10,11 +10,13 @@ import dev.healthlog.android.repositories.EnergyBalanceRepository
 import dev.healthlog.android.repositories.Glp1DoseChangeRepository
 import dev.healthlog.android.repositories.ImagingRepository
 import dev.healthlog.android.repositories.InjectionSitePrefsRepository
+import dev.healthlog.android.repositories.LabUploadGraceProviding
 import dev.healthlog.android.repositories.LabsOCRRepository
 import dev.healthlog.android.repositories.LabsRepository
 import dev.healthlog.android.repositories.MeasurementReminderRepository
 import dev.healthlog.android.repositories.MeasurementsRepository
 import dev.healthlog.android.repositories.MedicationsRepository
+import dev.healthlog.android.repositories.NoLabUploadGrace
 import dev.healthlog.android.repositories.NutrientReadRepository
 import dev.healthlog.android.repositories.OutboxPayloadCiphering
 import dev.healthlog.android.repositories.OutboxQueue
@@ -57,11 +59,17 @@ class BodyDataContainer internal constructor(
     var documentAIConsent: DocumentAIConsentLeaseProvider = DocumentAIConsentLeaseProvider.denied
     private val consent = DocumentAIConsentLeaseProvider { documentAIConsent.currentLease() }
 
+    /** Keeps the app going while a lab report is sent. :platform sets the one that does. */
+    var labUploadGrace: LabUploadGraceProviding = NoLabUploadGrace
+    private val uploadGrace = object : LabUploadGraceProviding {
+        override suspend fun begin(name: String, onExpiry: () -> Unit) = labUploadGrace.begin(name, onExpiry)
+    }
+
     // MARK: Repositories
 
     val labsRepo = LabsRepository(api = api, outbox = outbox, swr = swr)
     val aiRunsRepo = AIRunsRepository(api)
-    val labsOCRRepo = LabsOCRRepository(api = api, consent = consent, runs = aiRunsRepo)
+    val labsOCRRepo = LabsOCRRepository(api = api, consent = consent, runs = aiRunsRepo, uploadGrace = uploadGrace)
     val documentsRepo = DocumentsRepository(api = api, externalAIConsent = consent)
     val imagingRepo = ImagingRepository(api)
     val recordSettingsRepo = RecordSettingsRepository(api)

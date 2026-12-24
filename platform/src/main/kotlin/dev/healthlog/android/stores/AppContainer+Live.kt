@@ -11,6 +11,7 @@ import dev.healthlog.android.services.AndroidNetworkPathMonitor
 import dev.healthlog.android.services.DeviceProfile
 import dev.healthlog.android.services.DocumentUploadWorker
 import dev.healthlog.android.services.KeychainKey
+import dev.healthlog.android.services.WorkManagerLabUploadGrace
 import dev.healthlog.android.services.current
 import dev.healthlog.android.util.AppEnvironment
 import dev.healthlog.android.util.Bundle
@@ -44,5 +45,8 @@ fun makeAppContainer(context: Context, bundle: Bundle): AppContainer {
         filesDirectory = SensitiveDataBackupExclusion.prepareDirectory(context),
         fileCipher = OutboxPayloadCipher(keychain, keyAccount = KeychainKey.localFilesKey),
         deviceProfile = DeviceProfile.current(),
-    ).also { DocumentUploadWorker.attach(it.bodyData.documentUploads, context) }
+    ).also {
+        DocumentUploadWorker.attach(it.bodyData.documentUploads, context)
+        it.bodyData.labUploadGrace = WorkManagerLabUploadGrace(context.applicationContext)
+    }
 }

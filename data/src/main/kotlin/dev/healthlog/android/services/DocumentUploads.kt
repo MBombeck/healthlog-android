@@ -16,11 +16,14 @@ import dev.healthlog.android.util.timeIntervalSince
 import dev.healthlog.android.util.tryOrNull
 import java.io.File
 import java.util.UUID
-import java.util.concurrent.ConcurrentHashMap
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.getAndUpdate
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.Serializable
 import okio.Buffer
@@ -43,14 +46,19 @@ class DocumentUploads(
     private val currentOwner: () -> String?,
     private val dispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) {
-    /** Asks the system for a job that calls [resume] once there is a network. */
+    /** Asks the system for a job that calls [finish] as soon as there is a network. */
     var schedule: (() -> Unit)? = null
 
     /** A file that was kept is given up: the server refused it, or a week went by. */
     var onGivenUp: (suspend () -> Unit)? = null
 
-    /** Under way in this process. The job leaves them alone. */
-    private val active: MutableSet<String> = ConcurrentHashMap.newKeySet()
+    /** Under way in this process. [resume] leaves them alone. */
+    private val active = MutableStateFlow(emptySet<String>())
+
+    /** False when it is under way already. */
+    private fun begin(name: String): Boolean = name !in active.getAndUpdate { it + name }
+
+    private fun end(name: String) = active.update { it - name }
 
     @Serializable
     private data class Header(
@@ -89,7 +97,7 @@ class DocumentUploads(
                 draft.defersAIRead,
             ),
         )
-        active += name
+        begin(name)
         val written = tryOrNull {
             folder.mkdirs()
             val plain = Buffer().writeInt(header.size).write(header).write(draft.data).readByteString()
@@ -99,7 +107,7 @@ class DocumentUploads(
             check(part.renameTo(File(folder, name)))
         }
         if (written == null) {
-            active -= name
+            end(name)
             HLLog.storage.warning("Document upload not kept, it goes on without")
             return@withContext null
         }
@@ -109,7 +117,18 @@ class DocumentUploads(
 
     private suspend fun forget(name: String) = withContext(dispatcher) {
         directory?.let { File(it, name).delete() }
-        active -= name
+        end(name)
+    }
+
+    /**
+     * For the job of the system. Android freezes an app soon after it was left,
+     * and its connections with it, but not while a job of the app runs. So the
+     * job first waits for what is under way here, and then takes up what an
+     * earlier process left behind.
+     */
+    suspend fun finish(): Boolean {
+        active.first { it.isEmpty() }
+        return resume()
     }
 
     private enum class Outcome { settled, later, notOurs }
@@ -119,7 +138,7 @@ class DocumentUploads(
         val names = withContext(dispatcher) { directory?.list()?.filter { it.endsWith(suffix) } }.orEmpty()
         var isDone = true
         for (name in names) {
-            if (!active.add(name)) {
+            if (!begin(name)) {
                 isDone = false
                 continue
             }
@@ -127,7 +146,7 @@ class DocumentUploads(
             try {
                 outcome = send(name)
             } finally {
-                withContext(NonCancellable) { if (outcome == Outcome.settled) forget(name) else active -= name }
+                withContext(NonCancellable) { if (outcome == Outcome.settled) forget(name) else end(name) }
             }
             if (outcome == Outcome.later) isDone = false
         }

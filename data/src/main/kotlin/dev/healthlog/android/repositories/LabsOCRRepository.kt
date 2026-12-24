@@ -147,9 +147,10 @@ internal class LabUploadOnce {
         get() = taken.get()
 }
 
-/** Android does not put an app to sleep the moment it is left. The upload goes on without asking. */
+/** Nobody grants time, as in a test. The app has `WorkManagerLabUploadGrace`. */
 object NoLabUploadGrace : LabUploadGraceProviding {
     override suspend fun begin(name: String, onExpiry: () -> Unit): suspend () -> Unit = {}
 }
 
-// omitted: UIKitLabUploadGrace, Box, ended, identifier: the background task of UIApplication
+// inlined: UIKitLabUploadGrace: `WorkManagerLabUploadGrace`, a job of the system instead of a background task
+// omitted: Box, identifier: parts of that background task

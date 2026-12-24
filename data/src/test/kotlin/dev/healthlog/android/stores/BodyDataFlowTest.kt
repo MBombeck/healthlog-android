@@ -34,6 +34,7 @@ import java.io.File
 import java.time.Instant
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineStart
+import kotlinx.coroutines.async
 import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.launch
 import okio.ByteString
@@ -247,6 +248,28 @@ class BodyDataFlowTest : StoreTest() {
         assertEquals(0, File(folder.root, "uploads").list().orEmpty().size)
         assertTrue(uploads { "hermetic-user" }.resume())
         assertEquals(1, server.requests.size)
+    }
+
+    @Test
+    fun `the job of the system lasts until an upload has ended`() = onMain {
+        val draft = DocumentUploadDraft("PDF".encodeUtf8(), filename = "scan.pdf", mimeType = "application/pdf")
+        val uploads = uploads { "hermetic-user" }
+        val under = CompletableDeferred<Unit>()
+        val answered = CompletableDeferred<Unit>()
+        val upload = launch {
+            uploads.keeping(draft) {
+                under.complete(Unit)
+                answered.await()
+            }
+        }
+        under.await()
+        assertFalse("somebody who only looks does not wait", uploads.resume())
+        val job = async(start = CoroutineStart.UNDISPATCHED) { uploads.finish() }
+        assertTrue(job.isActive)
+        answered.complete(Unit)
+        assertTrue(job.await())
+        upload.join()
+        assertEquals("what is under way is not sent twice", emptyList<String>(), server.asked)
     }
 
     @Test

@@ -12,13 +12,14 @@ import androidx.work.WorkerParameters
 import java.util.concurrent.TimeUnit
 
 /**
- * Takes up an upload that broke off when Android ended the app. It is asked for
- * with every upload and begins a few minutes later: by then most of them are
- * done and it finds nothing. The app builds its container before any worker
- * runs, so [uploads] is there also in a process that was started for this.
+ * Sees every upload through. It is asked for with each one and runs beside it,
+ * so the app goes on although it was left. If Android ends the app all the
+ * same, the job is started again and sends what was left behind. The app builds
+ * its container before any worker runs, so [uploads] is there also in a process
+ * that was started for this.
  */
 class DocumentUploadWorker(context: Context, parameters: WorkerParameters) : CoroutineWorker(context, parameters) {
-    override suspend fun doWork(): Result = if (uploads?.resume() == false) Result.retry() else Result.success()
+    override suspend fun doWork(): Result = if (uploads?.finish() == false) Result.retry() else Result.success()
 
     companion object {
         private const val name = "document-uploads"
@@ -34,10 +35,9 @@ class DocumentUploadWorker(context: Context, parameters: WorkerParameters) : Cor
         private fun schedule(context: Context) {
             val request = OneTimeWorkRequestBuilder<DocumentUploadWorker>()
                 .setConstraints(Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build())
-                .setInitialDelay(5, TimeUnit.MINUTES)
                 .setBackoffCriteria(BackoffPolicy.EXPONENTIAL, 1, TimeUnit.MINUTES)
                 .build()
-            // A new upload starts the wait anew: the job has to come after the last of them.
+            // A new upload also ends the wait of one that is to be tried again later. The new job sees to both.
             WorkManager.getInstance(context).enqueueUniqueWork(name, ExistingWorkPolicy.REPLACE, request)
         }
     }

@@ -431,7 +431,7 @@ HealthLog/Repositories/Glp1DoseChangeRepository.swift	60ad055bff63e477	1.7.0	dat
 HealthLog/Repositories/ImagingRepository.swift	78df72d4a603f608	1.7.0	data/src/main/kotlin/dev/healthlog/android/repositories/ImagingRepository.kt	ported	data		
 HealthLog/Repositories/InjectionSitePrefsRepository.swift	4f3559c053ef2acc	1.7.0	data/src/main/kotlin/dev/healthlog/android/repositories/InjectionSitePrefsRepository.kt	ported	data		
 HealthLog/Repositories/InsightsTargetsRepository.swift	e1144b6876f44b2e	1.7.0	data/src/main/kotlin/dev/healthlog/android/repositories/InsightsTargetsRepository.kt	ported	data		
-HealthLog/Repositories/LabsOCRRepository.swift	fdfe37c365d180a2	1.7.0	data/src/main/kotlin/dev/healthlog/android/repositories/LabsOCRRepository.kt,core/src/main/kotlin/dev/healthlog/android/models/labs/LabUploadInterrupted.kt	ported	data		
+HealthLog/Repositories/LabsOCRRepository.swift	fdfe37c365d180a2	1.7.0	data/src/main/kotlin/dev/healthlog/android/repositories/LabsOCRRepository.kt,core/src/main/kotlin/dev/healthlog/android/models/labs/LabUploadInterrupted.kt,platform/src/main/kotlin/dev/healthlog/android/services/WorkManagerLabUploadGrace.kt	ported	data		
 HealthLog/Repositories/LabsRepository+Merge.swift	d546eddc50acaf48	1.7.0	data/src/main/kotlin/dev/healthlog/android/repositories/LabsRepository+Merge.kt	ported	data		
 HealthLog/Repositories/LabsRepository.swift	6497180ba16172f7	1.7.0	data/src/main/kotlin/dev/healthlog/android/repositories/LabsRepository.kt	ported	data		
 HealthLog/Repositories/MeasurementBatchAcceptance.swift	0e2b785c4f655bdf	1.7.0		deferred	data		batches of the health store, with the sync module

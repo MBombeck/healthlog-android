@@ -254,4 +254,3 @@ private fun LoadingHandoffView() = Column(
 // omitted: fallbackDraft: there is always a container
 // omitted: resumePostAuthenticationRouteIfNeeded: onAppear
 // omitted: HealthKitPermissionStep, NotificationsPermissionStep, AISourceStep, AnamnesisStep, BaselineProfileStep: the steps after the sign-in come with their packages
-// omitted: AccountDeletionReceiptNote: deleting the account ends in the browser

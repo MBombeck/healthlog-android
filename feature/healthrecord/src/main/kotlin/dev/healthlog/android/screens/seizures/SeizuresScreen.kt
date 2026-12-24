@@ -130,7 +130,7 @@ private fun LoadedRows(store: SeizuresStore, onSheet: (SeizureSheet) -> Unit, sh
     store.diary?.let { diary -> diary.summary?.let { SeizureSummarySection(it, diary.settings.rule) } }
     EventsSection(store, open, edit = { onSheet(SeizureSheet.Edit(it)) })
     // Older ones on a tap, 90 days at a time, never by scrolling.
-    if (store.canLoadOlder) HLLoadMoreRow(hasMore = true, isLoading = store.isLoadingOlder) { Task { store.loadOlder() } }
+    if (store.canLoadOlder) HLLoadMoreRow(hasMore = true, isLoading = store.isLoadingOlder, Modifier.testTag("seizures.list.loadOlder")) { Task { store.loadOlder() } }
     Section(footer = { HLSyncStatusFooter(screenLoading = store.isLoading) }) {}
 }
 

@@ -41,6 +41,7 @@ import dev.healthlog.android.designsystem.HLTimeFormat
 import dev.healthlog.android.designsystem.Image
 import dev.healthlog.android.designsystem.RoundedRectangle
 import dev.healthlog.android.designsystem.Text
+import dev.healthlog.android.designsystem.fixedWidth
 import dev.healthlog.android.designsystem.localizedString
 import dev.healthlog.android.medicalsources.MedicalSourceTopic
 import dev.healthlog.android.models.seizures.SeizureAlertThreshold
@@ -169,9 +170,8 @@ private fun Controls(store: SeizuresStore, runningType: SeizureTypeDTO?) {
 @Composable
 private fun RecordedLine(recorded: SeizureEventDTO, onAddDetails: (SeizureEventDTO) -> Unit) {
     HLAdaptiveStack(spacing = HLSpace.sm) { row ->
-        val half = row?.run { Modifier.weight(1f) } ?: Modifier
-        Text(localizedString("seizures.quick.recordedLine %@", SeizurePresentation.duration(recorded.durationSec)), HLTextRole.rowTitle, half)
-        HLButton(localizedString("seizures.quick.addDetails"), half.testTag("seizures.quick.addDetails"), variant = HLButton.Variant.secondary) { onAddDetails(recorded) }
+        Text(localizedString("seizures.quick.recordedLine %@", SeizurePresentation.duration(recorded.durationSec)), HLTextRole.rowTitle, row?.run { Modifier.weight(1f) } ?: Modifier)
+        HLButton(localizedString("seizures.quick.addDetails"), Modifier.fixedWidth().testTag("seizures.quick.addDetails"), variant = HLButton.Variant.secondary) { onAddDetails(recorded) }
     }
 }
 

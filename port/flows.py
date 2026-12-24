@@ -26,7 +26,7 @@ SENDS = re.compile(r"HealthLog/(Repositories/|Services/AuthService)")
 
 
 def asked(root):
-    return {exchange["path"] for path in (root / "data/src/test/resources/requests").glob("*.json") for exchange in json.loads(path.read_text(encoding="utf-8"))["exchanges"]}
+    return {exchange["path"] for path in (root / "data/src/test/resources").glob("*/*.json") for exchange in json.loads(path.read_text(encoding="utf-8")).get("exchanges", ())}
 
 
 def unasked(ios, port=portmap.PORT):

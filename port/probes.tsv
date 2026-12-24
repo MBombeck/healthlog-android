@@ -10,9 +10,6 @@ unwired	*	AISourceChoicePicker.onRecover	the way out of a choice that cannot be 
 unwired	*	HLSyncBanner.action	nobody passes it on iOS 1.7.3 either; the block is transferred whole
 unwired	*	LogDaySheet.onSaved	nobody passes it on iOS either; the page reads the store
 unasked	*	/api/onboarding/disclaimer	SignInFlowTest sends it; a flow beside iOS is still to be recorded
-unasked	*	/api/medications/{id}/side-effects	transferred without a recorded flow; its method, query and body are still to be compared
-unasked	*	/api/medications/{id}/side-effects/{id}	transferred without a recorded flow; its method, query and body are still to be compared
-unasked	*	/api/medications/{id}/inventory/{id}	transferred without a recorded flow; its method, query and body are still to be compared
 unasked	*	/api/medications/{id}/courses/end	transferred without a recorded flow; its method, query and body are still to be compared
 unasked	*	/api/medications/{id}/courses/{id}	transferred without a recorded flow; its method, query and body are still to be compared
 unasked	*	/api/medications/resolved-slots	transferred without a recorded flow; its method, query and body are still to be compared
@@ -21,9 +18,7 @@ unasked	*	/api/insights/weight-status	asked by the page of the weight, which is 
 unasked	*	/api/insights/pulse-status	asked by the page of the pulse, which is not here yet
 unasked	*	/api/insights/bmi-status	asked by the page of the weight, which is not here yet
 unasked	*	/api/onboarding/tour	nobody walks the setup here yet; the flow comes with its steps
-unasked	*	/api/auth/me/unit-preference	transferred without a recorded flow; its method, query and body are still to be compared
 unasked	*	/api/auth/me/locale	transferred without a recorded flow; its method, query and body are still to be compared
-unasked	*	/api/auth/me/glucose-unit	transferred without a recorded flow; its method, query and body are still to be compared
 unasked	*	/api/auth/me/devices/{id}	transferred without a recorded flow; its method, query and body are still to be compared
 unasked	*	/api/auth/logout	only sent without a refresh token, which a signed-in phone always has
 unshown	*	learnMore.\(guide.slug)	a state without a capture since the first screens; still to be taken
@@ -80,3 +75,17 @@ restless	insights-metric-*	designsystem.hlChartScrub*	a line glides to its new p
 restless	insights-metric-*	designsystem.Text (*	a line glides to its new points by composing the chart with those of each frame; to be drawn instead when the metric pages of the next iOS version are transferred
 restless	*	screens.medications.MedicationLandingScroll*	it only asks how high the banner is, and draws nothing
 unwired	*	MedicationCoursesSection.onChangeDose	it opens the form with a medication in it, which comes with the medications package; without it the row stays hidden
+unasked	*	/api/auth/me/documents-auto-ai-read	AICoachSettingsStoreTests sends it; a flow beside iOS is still to be recorded
+unasked	*	/api/insights/settings	AICoachSettingsStoreTests sends it; a flow beside iOS is still to be recorded
+unasked	*	/api/auth/me/disable-coach	AICoachSettingsStoreTests sends it; a flow beside iOS is still to be recorded
+unasked	*	/api/notifications/preferences	NotificationsStoreTest sends it; a flow beside iOS is still to be recorded
+unasked	*	/api/auth/me/notification-prefs	NotificationsStoreTest sends it; a flow beside iOS is still to be recorded
+unasked	*	/api/notifications/status	NotificationsStoreTest sends it; a flow beside iOS is still to be recorded
+unasked	*	/api/vaccinations	VaccinationsTests sends it; iOS has the requests only since 1.7.3, a flow beside it is still to be recorded
+unasked	*	/api/vaccinations/custom	iOS has the requests only since 1.7.3; its method, query and body are still to be compared
+unasked	*	/api/user/avatar	transferred without a recorded flow; its method, query and body are still to be compared
+unasked	*	/api/integrations/status	transferred without a recorded flow; its method, query and body are still to be compared
+unasked	*	/api/integrations/fitbit-removal-notice/dismiss	transferred without a recorded flow; its method, query and body are still to be compared
+unasked	*	/api/auth/me/timezone	transferred without a recorded flow; its method, query and body are still to be compared
+unasked	*	/api/settings/account	transferred without a recorded flow; its method, query and body are still to be compared
+unasked	*	/api/settings/privacy-summary	transferred without a recorded flow; its method, query and body are still to be compared

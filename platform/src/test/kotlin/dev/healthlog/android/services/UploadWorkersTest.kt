@@ -57,7 +57,7 @@ class UploadWorkersTest {
     /** A server nobody reaches. */
     private object NoServer : APIClientProtocol {
         override suspend fun <T : Any> send(request: APIRequest<T>): T = throw HLError.Offline
-        override suspend fun sendVoid(request: APIRequest<EmptyPayload>) = throw HLError.Offline
+        override suspend fun sendVoid(request: APIRequest<EmptyPayload>): Unit = throw HLError.Offline
         override suspend fun download(request: APIRequest<ByteArray>): Pair<ByteArray, HTTPURLResponse> = throw HLError.Offline
     }
 

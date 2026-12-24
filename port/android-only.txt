@@ -20,6 +20,7 @@ core/src/main/**/util/TaskValue.kt: TaskLocal
 core/src/main/**/util/URL.kt: URL and URLComponents
 core/src/main/**/util/URLRequest.kt: URLRequest
 core/src/main/**/util/UserDefaults.kt: UserDefaults
+platform/src/main/**/services/AccessibilityReadingTime.kt: what the system recommends for something that goes by itself
 platform/src/main/**/util/SharedPreferencesUserDefaults.kt: UserDefaults on the phone
 data/src/main/**/repositories/OutboxQueue+Turns.kt: two changes of one record keep their order; in iOS 1.7 a waiting older one writes over a newer one
 data/src/main/**/stores/AlreadyTakenNoticeStore.kt: says in the app what iOS says with a notification, until there are notifications

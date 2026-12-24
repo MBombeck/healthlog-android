@@ -33,6 +33,9 @@ internal object HLTileAction {
 
     /** Whether a title wraps between its words instead of shrinking on one line. */
     fun wrapsTitle(at: DynamicTypeSize): Boolean = at.isAccessibilitySize
+
+    /** "Take, Ramipril 5 mg": the button is heard alone, without the card around it. */
+    fun spoken(title: String, subject: String?): String = if (subject == null) title else "$title, $subject"
 }
 
 /** One quick action at the foot of an object card. */
@@ -41,19 +44,32 @@ class HLTileActionItem(val title: String, val icon: String? = null, val identifi
 }
 // omitted: Item: HLTileActionItem, since the namespace is internal and screens build items
 
-/** The quick actions at the foot of an object card: two or three buttons of equal width, stacked when a label would break. */
+/**
+ * The quick actions at the foot of an object card: two or three buttons of
+ * equal width, stacked when a label would break. [subject] is what they act on,
+ * for somebody who hears the buttons of several cards; null only where the page
+ * shows a single one. iOS 1.7 speaks the title alone.
+ */
 @Composable
-fun HLTileActions(items: List<HLTileActionItem>, modifier: Modifier = Modifier, spacing: Dp = HLSpace.sm) = HLTileActionRow(modifier, spacing) {
+fun HLTileActions(items: List<HLTileActionItem>, subject: String?, modifier: Modifier = Modifier, spacing: Dp = HLSpace.sm) = HLTileActionRow(modifier, spacing) {
     for (item in items) {
-        key(item.id) { HLTileActionButton(item.title, if (item.identifier != null) Modifier.testTag(item.identifier) else Modifier, item.icon, action = item.action) }
+        val tagged = if (item.identifier != null) Modifier.testTag(item.identifier) else Modifier
+        key(item.id) { HLTileActionButton(item.title, tagged, item.icon, spoken = HLTileAction.spoken(item.title, subject), action = item.action) }
     }
 }
 
 /** The quiet action inside a tile that must not out-shout the tile it belongs to. */
 @Composable
-fun HLTileActionButton(title: String, modifier: Modifier = Modifier, icon: String? = null, enabled: Boolean = true, action: () -> Unit) {
+fun HLTileActionButton(
+    title: String,
+    modifier: Modifier = Modifier,
+    icon: String? = null,
+    enabled: Boolean = true,
+    spoken: String = title,
+    action: () -> Unit,
+) {
     val shape = RoundedRectangle(HLRadius.md)
-    Button(action, modifier.semantics { contentDescription = title }, enabled) {
+    Button(action, modifier.semantics { contentDescription = spoken }, enabled) {
         Row(
             Modifier
                 .fillMaxWidth()

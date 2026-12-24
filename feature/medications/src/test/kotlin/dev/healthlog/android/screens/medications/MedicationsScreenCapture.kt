@@ -1,6 +1,7 @@
 package dev.healthlog.android.screens.medications
 
 import androidx.compose.ui.test.hasAnyAncestor
+import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
@@ -90,7 +91,7 @@ class MedicationsScreenCapture(variant: CaptureVariant) : ScreenCapture(variant)
 
     @Test
     fun intakeForm() = list("16-meds-quick-form") {
-        onNode(hasContentDescription(localized("med.dose.action.take")).and(hasAnyAncestor(hasTestTag("medications.card.nap"))))
+        onNode(hasContentDescription(localized("med.dose.action.take"), substring = true).and(hasClickAction()).and(hasAnyAncestor(hasTestTag("medications.card.nap"))))
             .performScrollTo().performTouchInput { longClick() }
         onNode(hasText(localized("med.card.action.deviating_dose"))).performClick()
         waitForTag("med.intake_form.dose")

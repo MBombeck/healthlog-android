@@ -104,6 +104,7 @@ fun MedicationDetailDoseActions(
                                 run(dose, IntakeStatus.skipped)
                             },
                         ),
+                        subject = null,
                         Modifier.alpha(if (unconfirmed) 0.5f else 1f),
                     )
                     if (MedicationDetailDoseActions.canSnooze(dose)) {

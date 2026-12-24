@@ -114,6 +114,7 @@ class HLBlockSizesTest(private val variant: CaptureVariant) : ScreenCapture(vari
                     HLTileActionItem(localizedString("med.card.action.taken"), icon = "checkmark") {},
                     HLTileActionItem(localizedString("med.card.action.skipped"), icon = "forward.end") {},
                 ),
+                subject = null,
             )
         },
         at(page, "linkButton") { HLLinkButton("Den Coach fragen", systemImage = "sparkles", alignment = HLLinkButton.Alignment.leading) {} },

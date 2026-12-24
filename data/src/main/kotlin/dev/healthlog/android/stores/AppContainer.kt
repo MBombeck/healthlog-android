@@ -76,6 +76,8 @@ class AppContainer(
     filesDirectory: File? = null,
     val deviceProfile: DeviceProfile = DeviceProfile.phone,
     httpClient: OkHttpClient = OkHttpClient(),
+    /** See [UndoCoordinator]. */
+    readingTime: (seconds: Double) -> Double = { it },
 ) {
     /** Read by pages, so it is Compose state. */
     var environment: AppEnvironment by mutableStateOf(environment)
@@ -156,7 +158,7 @@ class AppContainer(
     val authStore = AuthStore(auth = auth, keychain = keychain, authenticatedSessionRegistry = authenticatedSessionRegistry)
     val backendAvailability = BackendAvailability(authStore = authStore, hasServerAddress = environment.isServerConfigured)
     val appRouter = AppRouter()
-    val undoCoordinator = UndoCoordinator()
+    val undoCoordinator = UndoCoordinator(readingTime)
     val syncStateStore = SyncStateStore(syncStateRepo)
     val alreadyTakenNotice = AlreadyTakenNoticeStore()
     val moduleGate = ModuleGate(moduleGateRepo)

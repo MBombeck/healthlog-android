@@ -7,7 +7,11 @@ import androidx.compose.ui.unit.dp
 
 object HLChartStyle {
     val lineWidth: Dp = 2.dp
-    val pointSize: Dp = 6.dp
+    val secondaryLineWidth: Dp = 1.dp
+    val denseLineWidth: Dp = 1.5.dp
+    const val pointSymbolSize = 20.0f
+    const val scatterSymbolSize = 40.0f
+    const val latestPointSymbolSize = 55.0f
     val heightCompact: Dp = 36.dp
     val heightRegular: Dp = 220.dp
 }
@@ -25,6 +29,7 @@ object HLChartGrid {
     val lineWidth: Dp = 0.5.dp
     const val labelOpacity = 0.4f
     val thresholdDash: List<Dp> = listOf(4.dp, 3.dp)
+    val contextDash: List<Dp> = listOf(2.dp, 3.dp)
     val thresholdWidth: Dp = 1.5.dp
     val tileSeriesWidth: Dp = HLChartStyle.lineWidth
 }

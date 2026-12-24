@@ -23,6 +23,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
@@ -30,6 +31,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import kotlin.math.max
 
 /** Measures of the bars the system draws on iOS. */
 internal object NavigationBarMetrics {
@@ -114,32 +116,60 @@ internal fun NavigationBar(
 ) {
     val top = topInset + rowTop
     val height = top + NavigationBarMetrics.row + NavigationBarMetrics.below
-    Box(
+    BarRow(
         modifier
             .fillMaxWidth()
             .height(height)
             // Without a blur the page's colour stands down to the lower edge of the title.
             .hlScrollEdge(HLScrollEdge.top, solid = (top + NavigationBarMetrics.row * 0.75f) / height)
             .padding(start = HLLayout.pageMargin, top = top, end = HLLayout.pageMargin, bottom = NavigationBarMetrics.below),
-    ) {
-        if (title != null) {
-            // The title keeps 17 pt at every text size and stands in the middle of the bar, clear of a button on each side.
-            Text(
-                title,
-                Modifier
-                    .align(Alignment.Center)
-                    .padding(horizontal = HLLayout.iconButton + HLSpace.sm)
-                    .semantics { heading() },
-                Font.system(17.dp, Font.Weight.semibold),
-                SystemColor.label,
-                lineLimit = 1,
-                multilineTextAlignment = TextAlign.Center,
-            )
-        }
-        Row(Modifier.fillMaxWidth().align(Alignment.Center), Arrangement.SpaceBetween, Alignment.CenterVertically) {
-            Box { leading?.invoke() }
+        title = {
+            // The title keeps 17 pt at every text size.
+            if (title != null) {
+                Text(
+                    title,
+                    Modifier.semantics { heading() },
+                    Font.system(17.dp, Font.Weight.semibold),
+                    SystemColor.label,
+                    lineLimit = 1,
+                    multilineTextAlignment = TextAlign.Center,
+                )
+            }
+        },
+        leading = { leading?.invoke() },
+        trailing = {
             Row(horizontalArrangement = Arrangement.spacedBy(HLSpace.sm), verticalAlignment = Alignment.CenterVertically) { trailing?.invoke() }
-        }
+        },
+    )
+}
+
+/**
+ * The title stands in the middle of the bar, clear of a button on each side.
+ * Where the buttons take more than that, it moves aside, and only then it loses
+ * its end.
+ */
+@Composable
+private fun BarRow(modifier: Modifier, title: @Composable () -> Unit, leading: @Composable () -> Unit, trailing: @Composable () -> Unit) = Layout(
+    {
+        Box { title() }
+        Box { leading() }
+        Box { trailing() }
+    },
+    modifier,
+) { (text, start, end), constraints ->
+    val loose = constraints.copy(minWidth = 0, minHeight = 0)
+    val first = start.measure(loose)
+    val last = end.measure(loose)
+    val button = HLLayout.iconButton.roundToPx()
+    val gap = HLSpace.sm.roundToPx()
+    val from = max(first.width, button) + gap
+    val to = constraints.maxWidth - max(last.width, button) - gap
+    val middle = text.measure(loose.copy(maxWidth = max(0, to - from)))
+    layout(constraints.maxWidth, constraints.maxHeight) {
+        fun centred(height: Int) = (constraints.maxHeight - height) / 2
+        middle.placeRelative(((constraints.maxWidth - middle.width) / 2).coerceIn(from, max(from, to - middle.width)), centred(middle.height))
+        first.placeRelative(0, centred(first.height))
+        last.placeRelative(constraints.maxWidth - last.width, centred(last.height))
     }
 }
 

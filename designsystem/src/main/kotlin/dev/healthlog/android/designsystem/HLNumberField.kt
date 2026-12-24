@@ -25,6 +25,7 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.error
@@ -133,7 +134,7 @@ fun HLNumberField(
     /** Shown in the empty field as "e.g. 30". */
     example: Double? = null,
 ) {
-    val locale = Locale.getDefault()
+    val locale = LocalConfiguration.current.locales[0]
     fun entry(text: String) = HLNumberEntry.state(text, stored = value, range, fractionDigits, locale)
     var text by rememberSaveable { mutableStateOf(HLNumberEntry.text(value, fractionDigits, locale)) }
     var isFocused by remember { mutableStateOf(false) }

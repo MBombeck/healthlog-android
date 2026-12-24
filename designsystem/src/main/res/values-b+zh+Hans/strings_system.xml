@@ -6,4 +6,5 @@
     <string name="calendar_previous_month">上个月</string>
     <string name="calendar_next_month">下个月</string>
     <string name="calendar_choose_month">选择年份和月份</string>
+    <string name="search_clear">清除文本</string>
 </resources>

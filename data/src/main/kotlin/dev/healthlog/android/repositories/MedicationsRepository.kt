@@ -19,6 +19,7 @@ import dev.healthlog.android.services.EmptyResponse
 import dev.healthlog.android.services.HTTPMethod
 import dev.healthlog.android.services.IdempotencyKey
 import dev.healthlog.android.util.HLClock
+import dev.healthlog.android.util.HLError
 import dev.healthlog.android.util.HandWrittenCodable
 import dev.healthlog.android.util.KeyedDecodingContainer
 import dev.healthlog.android.util.KeyedEncodingContainer
@@ -31,7 +32,6 @@ import java.time.Instant
 import java.util.concurrent.ConcurrentHashMap
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
 import kotlinx.serialization.Serializable
 
 /** Everything about medications and doses on the server. Writes go through the outbox. An actor in Swift. */

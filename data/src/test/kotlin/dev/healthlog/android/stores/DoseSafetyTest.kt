@@ -38,11 +38,13 @@ import java.time.Duration
 import java.time.Instant
 import java.time.ZoneId
 import java.util.UUID
+import java.util.concurrent.CountDownLatch
 import java.util.concurrent.Executors
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.asCoroutineDispatcher
+import kotlinx.coroutines.async
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.runBlocking
@@ -526,6 +528,33 @@ class DoseSafetyTest {
             assertEquals("$id, down $isDownAfterwards", "pending", phone.shows(morning))
             assertEquals(emptyList<OutboxKind>(), phone.waiting())
         }
+    }
+
+    @Test
+    fun `undo while the queue is sending the dose takes back that very dose`() = onMain {
+        val phone = Phone().open()
+        isDown = true
+        phone.store.markIntakeQuickUndoable(phone.row(morning).id, IntakeStatus.taken, now)
+        isDown = false
+        now = now.plusSeconds(120)
+        val arrived = CountDownLatch(1)
+        val answered = CountDownLatch(1)
+        whenAsked = {
+            if (it.method == "POST") {
+                arrived.countDown()
+                answered.await()
+            }
+        }
+        val pass = async { phone.replay.runOnce() }
+        while (arrived.count > 0) delay(10)
+        val undoing = async { phone.undo.performUndo() }
+        delay(300)
+        answered.countDown()
+        pass.await()
+        undoing.await()
+        assertFalse(checkNotNull(doses.at(morning)).holdsAnswer)
+        assertEquals("pending", phone.shows(morning))
+        assertEquals(emptyList<OutboxKind>(), phone.waiting())
     }
 
     @Test

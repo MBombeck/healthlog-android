@@ -230,6 +230,10 @@ class PortMap(unittest.TestCase):
         portmap.settle(self.ios, [path], self.port, status="ported", base="main", unchanged="the raw value is not used")
         self.assertEqual(portmap.check(self.ios, self.port, base="main"), [])
         self.assertIn("iOS 1.7.2 needs no change here: the raw value is not used", portmap.read_rows(self.port)[path]["note"])
+        # The branch goes on to the next release, which leaves this file alone: the reason still stands.
+        self.reference("1.7.3")
+        portmap.acknowledge(self.ios, self.port)
+        self.assertEqual(portmap.check(self.ios, self.port, base="main"), [])
 
     def test_values_of_another_release_are_stale(self):
         values = self.port / "vectors/values"

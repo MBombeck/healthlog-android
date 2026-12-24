@@ -182,6 +182,9 @@ def stale_values(ios, reference, port=PORT):
                 yield f"{name}: changed by hand after it was generated"
 
 
+EXCUSE = re.compile(r"iOS \S+ needs no change here: ")
+
+
 def excuse(version):
     return f"iOS {version} needs no change here: "
 
@@ -195,12 +198,14 @@ def unchanged_since(base, names, root):
 
 def settled_without_work(base, port=PORT):
     """Rows with a new checksum since `base` whose Kotlin files are the old ones."""
-    root, reference = port.parent, read_reference(port)
+    root = port.parent
     text = subprocess.run(["git", "-C", str(root), "show", f"{base}:{(port / 'map.tsv').relative_to(root)}"], check=True, capture_output=True, text=True).stdout
-    before = {cells[0]: cells[1] for cells in (line.split("\t") for line in text.splitlines()[1:])}
+    before = {cells[0]: cells for cells in (line.split("\t") for line in text.splitlines()[1:])}
     for path, row in read_rows(port).items():
-        if row["status"] in NEEDS_KOTLIN and before.get(path, row["checksum"]) != row["checksum"] \
-                and excuse(reference["version"]) not in row["note"] and unchanged_since(base, row["kotlin"].split(","), root):
+        _, checksum, *_, note = before.get(path, [path, row["checksum"], ""])
+        # A reason counts when it is new. It may be of a release in between, when a branch follows two at once.
+        excused = len(EXCUSE.findall(row["note"])) > len(EXCUSE.findall(note))
+        if row["status"] in NEEDS_KOTLIN and checksum != row["checksum"] and not excused and unchanged_since(base, row["kotlin"].split(","), root):
             yield f"{path}: settled for iOS {row['ios']}, but its Kotlin files did not change; transfer the change or run done --unchanged REASON"
 
 

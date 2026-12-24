@@ -21,11 +21,21 @@ fun interface ButtonStyle {
     fun modifier(interactionSource: InteractionSource): Modifier
 }
 
-/** `.buttonStyle(.plain)`: the label dims a little under the finger. */
-val PlainButtonStyle = ButtonStyle { interactionSource ->
+/** `.buttonStyle(.plain)`: the label dims a little under the finger, and to half while the button takes no tap. */
+val PlainButtonStyle = ButtonStyle { pressedLabel(it) }
+
+/** For a button of a system control, which draws for itself how it looks while it takes no tap. */
+internal val SystemButtonStyle = ButtonStyle { pressedLabel(it) }
+
+@Suppress("ModifierFactoryExtensionFunction") // What a style is made of, see there.
+@Composable
+private fun pressedLabel(interactionSource: InteractionSource): Modifier {
     val isPressed by interactionSource.collectIsPressedAsState()
-    Modifier.alpha(if (isPressed) UnmeasuredMotion.plainButtonOpacity else 1f)
+    return Modifier.alpha(if (isPressed) UnmeasuredMotion.plainButtonOpacity else 1f)
 }
+
+/** Measured on the two arrows of a stepper in a picture of the iPhone, 0.51. */
+private const val DISABLED_OPACITY = 0.5f
 
 /**
  * SwiftUI's `Button(action:label:)`, without any look of its own. The button is
@@ -45,7 +55,8 @@ fun Button(
     Box(
         modifier
             .clickable(interactionSource, indication = null, enabled = isEnabled, role = Role.Button, onClick = action)
-            .then(style.modifier(interactionSource)),
+            .then(style.modifier(interactionSource))
+            .then(if (!isEnabled && style === PlainButtonStyle) Modifier.alpha(DISABLED_OPACITY) else Modifier),
         contentAlignment = Alignment.Center,
         propagateMinConstraints = true,
     ) { CompositionLocalProvider(LocalIsEnabled provides isEnabled, content = label) }

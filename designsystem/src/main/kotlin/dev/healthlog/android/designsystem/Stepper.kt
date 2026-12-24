@@ -43,6 +43,7 @@ private fun StepButton(symbol: String, label: String, enabled: Boolean, action: 
     action,
     Modifier.semantics { contentDescription = label }.repeatsWhileHeld(enabled, action),
     enabled,
+    SystemButtonStyle,
 ) {
     Box(Modifier.width(46.5.dp).height(32.dp).alpha(if (enabled) 1f else 0.35f), contentAlignment = Alignment.Center) {
         Image(symbol, font = Font.system(17.dp, Font.Weight.medium), foregroundStyle = SystemColor.label)

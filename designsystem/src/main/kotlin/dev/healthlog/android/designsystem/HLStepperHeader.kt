@@ -53,7 +53,7 @@ fun HLStepperHeader(
     Row(modifier.fillMaxWidth(), Arrangement.spacedBy(HLSpace.xs), Alignment.CenterVertically) {
         Chevron(HLStepperHeader.Direction.previous)
         Column(Modifier.weight(1f).semantics(mergeDescendants = true) { heading() }, Arrangement.spacedBy(HLSpace.xxs), Alignment.CenterHorizontally) {
-            HLWholeWordText(title, Modifier.fillMaxWidth(), Font.hlHeadline, Alignment.CenterHorizontally)
+            TextEnvironment(foregroundStyle = HLText.primary) { HLWholeWordText(title, Modifier.fillMaxWidth(), Font.hlHeadline, Alignment.CenterHorizontally) }
             if (subtitle != null) Text(subtitle, HLTextRole.note, multilineTextAlignment = TextAlign.Center)
         }
         Chevron(HLStepperHeader.Direction.next)

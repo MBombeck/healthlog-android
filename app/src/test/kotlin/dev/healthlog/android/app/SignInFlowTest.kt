@@ -280,6 +280,8 @@ class SignInFlowTest {
         open()
         waitFor("house")
         assertTrue(compose.onAllNodesWithTag("onboarding.welcome.cta").fetchSemanticsNodes().isEmpty())
+        // What Insights and the pages opened most will need is read ahead.
+        compose.waitUntil("$asked", 20_000) { "GET /api/insights/comprehensive" in asked && "GET /api/measurements/series" in asked }
     }
 
     @Test

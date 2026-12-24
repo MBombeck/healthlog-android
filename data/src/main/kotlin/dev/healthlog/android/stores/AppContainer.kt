@@ -36,6 +36,7 @@ import dev.healthlog.android.services.CertificatePinner
 import dev.healthlog.android.services.ConfiguredServerSnapshot
 import dev.healthlog.android.services.DeviceProfile
 import dev.healthlog.android.services.HLLog
+import dev.healthlog.android.services.InsightsPrefetchService
 import dev.healthlog.android.services.KeychainKey
 import dev.healthlog.android.services.KeychainStoring
 import dev.healthlog.android.services.NetworkPathMonitor
@@ -192,7 +193,13 @@ class AppContainer(
         ownerIDProvider = ownerIDProvider,
         authenticatedSessionRegistry = authenticatedSessionRegistry,
         moduleGate = moduleGate,
-        aiConsent = ::statusFamilyConsent,
+        briefingConsent = ::briefingConsent,
+    )
+
+    /** Reads what the server writes once a day, before anybody opens Insights. */
+    val insightsPrefetch = InsightsPrefetchService(
+        metricInsightsRepo = metricInsightsRepo,
+        shouldWarm = { withContext(Dispatchers.Main) { backendAvailability.isReachable } },
     )
 
     /** For what runs as long as the app and draws nothing. */
@@ -263,6 +270,15 @@ class AppContainer(
      */
     private fun statusFamilyConsent(): Boolean = moduleGate.reportsAICapabilities
 
+    /**
+     * The sync gate of `makeInsightsConsentGates`, from `AppContainer+AIConsentGate.swift`:
+     * the provider of the account is known, and the person agreed to it on
+     * this phone. A server that reports what the account may do with AI does
+     * not answer that, and opens nothing here. Which provider it is comes with
+     * the settings of the account; until then nobody is asked for a briefing.
+     */
+    private fun briefingConsent(): Boolean = false
+
     /** The page of one kind. Every way to it goes through here. */
     fun makeChartDetailStore(kind: MetricKind): ChartDetailStore = ChartDetailStore(
         kind = kind,
@@ -285,7 +301,7 @@ class AppContainer(
 // omitted: fitbitIntegrationStore, fitbitRepo, foregroundCheapThrottle, glp1LocalRepo: each comes with its area
 // omitted: healthKit, healthKitDailyStatsSync, healthKitHRBucketSync, healthKitUploader: each comes with its area
 // omitted: hkReadinessStore, illnessRepo, illnessStore, imagingStore, injectionSitePrefsRepo: each comes with its area
-// omitted: injectionSitePrefsStore, insightsPrefetch: each comes with its area
+// omitted: injectionSitePrefsStore: each comes with its area
 // omitted: labsRepo, labsStore, legacyStandaloneDefaults, legacyStandaloneStoreBase, liveHealthKitTodayStore: each comes with its area
 // omitted: localDoctorReportStore, measurementCategoriesRepo, measurementReminderRepo, measurementRemindersStore: each comes with its area
 // omitted: measurementsStore, medicationHealthSyncStore, medicationLiveActivityController: each comes with its area

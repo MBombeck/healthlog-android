@@ -77,6 +77,7 @@ data/src/main/**/repositories/IntradayVitalRepository.kt: new in iOS 1.7.3; its 
 data/src/main/**/stores/IntradayVitalStore.kt: new in iOS 1.7.3; its row comes with that release
 core/src/main/**/util/KeyedDecodingContainer+RawValue.kt: words of an enum and lists that lose one broken element, read by hand
 core/src/main/**/models/labs/LabRangeStatus.kt: stands in LabsDTO.swift on iOS, with the labs
+core/src/main/**/models/imaging/ReportLeafModule.kt: stands in ImagingExam.swift on iOS, with the images
 core/src/main/**/models/mentalhealth/MentalHealthTrendDTO.kt: new in iOS 1.7.3; its row comes with that release
 core/src/main/**/services/ai/OnDeviceHealthText.kt: new in iOS 1.7.3; its row comes with that release
 data/src/main/**/repositories/OutboxReplayService+Overview.kt: and how they are sent again; iOS has them in OutboxReplayService.swift

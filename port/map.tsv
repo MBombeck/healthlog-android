@@ -463,7 +463,7 @@ HealthLog/Repositories/MeasurementsRepository+AppleHealthIngest.swift	031e77ddfd
 HealthLog/Repositories/MeasurementsRepository+BloodPressure.swift	6b87358b8a0c2fac	1.7.0	data/src/main/kotlin/dev/healthlog/android/repositories/MeasurementsRepository+BloodPressure.kt	ported	data		
 HealthLog/Repositories/MeasurementsRepository+BulkDelete.swift	65cd4c34e9c4577d	1.7.0		deferred	data		deleting many readings, with the page of a metric's list
 HealthLog/Repositories/MeasurementsRepository+Cumulative.swift	804ea2165aed5340	1.7.0		deferred	data		daily sums of steps and the like, with the page for them
-HealthLog/Repositories/MeasurementsRepository+DailyPulse.swift	84ad1eda3943ebfd	1.7.0		deferred	data		pulse per day, with the home page
+HealthLog/Repositories/MeasurementsRepository+DailyPulse.swift	84ad1eda3943ebfd	1.7.0		deferred	data		pulse per day, only for the report the phone draws itself; here the server writes it
 HealthLog/Repositories/MeasurementsRepository+HistoricalBackfill.swift	fbf21dfd35d9a711	1.7.0		deferred	data		the first import of a health store, with the sync module
 HealthLog/Repositories/MeasurementsRepository+ListPaging.swift	dacb36664456c897	1.7.0	data/src/main/kotlin/dev/healthlog/android/repositories/MeasurementsRepository+ListPaging.kt	ported	data		
 HealthLog/Repositories/MeasurementsRepository+PartOfDay.swift	480f695d00d69cd2	1.7.0	data/src/main/kotlin/dev/healthlog/android/repositories/MeasurementsRepository+PartOfDay.kt	ported	data		
@@ -744,6 +744,7 @@ HealthLog/Services/DeviceProfile.swift	3903f99bc177664e	1.7.0	data/src/main/kotl
 HealthLog/Services/DoctorReportService.swift	71e28dc22d07195c	1.7.0	data/src/main/kotlin/dev/healthlog/android/services/DoctorReportService.kt	ported			
 HealthLog/Services/DoctorReportTmpSweeper.swift	71ebe18d0b05b897	1.7.0	data/src/main/kotlin/dev/healthlog/android/services/DoctorReportTmpSweeper.kt	ported			
 HealthLog/Services/IdempotencyKey.swift	1d9e1786e06377af	1.7.0	core/src/main/kotlin/dev/healthlog/android/services/IdempotencyKey.kt	ported	core		
+HealthLog/Services/InsightsPrefetchService.swift	a44bdbb32244da09	1.7.0	data/src/main/kotlin/dev/healthlog/android/services/InsightsPrefetchService.kt	ported			
 HealthLog/Services/KeychainStore.swift	54e285fe3376d918	1.7.0	core/src/main/kotlin/dev/healthlog/android/services/KeychainStore.kt,platform/src/main/kotlin/dev/healthlog/android/services/AndroidKeychainStore.kt	adapter	core		KeychainStoring stays in core, Android Keystore behind it
 HealthLog/Services/Logger.swift	f99ef17e4d2eac90	1.7.0	core/src/main/kotlin/dev/healthlog/android/services/Logger.kt	adapter	core		no private values inside a message on Android; the sink writes to android.util.Log
 HealthLog/Services/OidcAuthService.swift	36a22190306de8a7	1.7.0	data/src/main/kotlin/dev/healthlog/android/services/OidcAuthService.kt,platform/src/main/kotlin/dev/healthlog/android/services/OidcAuthService.kt	adapter	platform		Custom Tabs instead of ASWebAuthenticationSession
@@ -767,11 +768,12 @@ HealthLog/Stores/AICapabilityGate.swift	9ddb8483fcfd19e0	1.7.0	data/src/main/kot
 HealthLog/Stores/AICoachSettingsStore.swift	1e2b327b09541523	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/AICoachSettingsStore.kt	ported	data		
 HealthLog/Stores/AchievementsStore.swift	5a1a6492ae95a72b	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/AchievementsStore.kt	ported			
 HealthLog/Stores/AppContainer+AICapabilities.swift	a615d76e031a1b12	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/AppContainer+Overview.kt	ported			
-HealthLog/Stores/AppContainer+AIConsentGate.swift	d4dc17e18879e202	1.7.0		deferred			who agreed to what, with the page of the coach; until then the server alone decides
+HealthLog/Stores/AppContainer+AIConsentGate.swift	d4dc17e18879e202	1.7.0		deferred			who agreed to what, with the settings of the account; until then no briefing is asked for, and for the texts under a chart the server decides
 HealthLog/Stores/AppContainer+ChartDetail.swift	1aa167123add0256	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/AppContainer.kt	adapter	data		the one way to the page of a metric; without a consent of the app it is open only for a server that resolves the consent
 HealthLog/Stores/AppContainer+Foreground.swift	19b678dae63326e3	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/AppContainer+Foreground.kt	ported	data		only what the proof needs, the rest as omitted lines
 HealthLog/Stores/AppContainer+Logout.swift	98536941a70032bc	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/AppContainer+Logout.kt	ported	data		only what the proof needs, the rest as omitted lines
 HealthLog/Stores/AppContainer+LogoutHooks.swift	a47eda91a2063e10	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/AppContainer+LogoutHooks.kt	ported	data		only what the proof needs, the rest as omitted lines
+HealthLog/Stores/AppContainer+Prefetch.swift	e90bdb75493ce854	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/AppContainer+Prefetch.kt	ported			
 HealthLog/Stores/AppContainer+ServerCapabilities.swift	19dace82a74e87a3	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/AppContainer+ServerCapabilities.kt	ported	data		
 HealthLog/Stores/AppContainer+UnauthorizedHandlerRef.swift	76ac257f11928f72	1.7.0	data/src/main/kotlin/dev/healthlog/android/stores/AppContainer+UnauthorizedHandlerRef.kt	ported	data		
 HealthLog/Stores/AppContainer+WebAuthenticationDriver.swift	07a5bf07de08a41e	1.7.0	platform/src/main/kotlin/dev/healthlog/android/stores/AppContainer+WebAuthenticationDriver.kt	adapter	platform		Custom Tabs instead of ASWebAuthenticationSession

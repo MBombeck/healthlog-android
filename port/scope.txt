@@ -283,6 +283,8 @@ HealthLog/Stores/AICapabilityGate.swift
 HealthLog/Stores/AICoachSettingsStore.swift
 HealthLog/Stores/AchievementsStore.swift
 HealthLog/Stores/AppContainer+AICapabilities.swift
+HealthLog/Stores/AppContainer+Prefetch.swift
+HealthLog/Services/InsightsPrefetchService.swift
 HealthLog/Stores/AppContainer+AIConsentGate.swift
 HealthLog/Stores/CelebrationCoordinator.swift
 HealthLog/Stores/ClinicalSignalsStore.swift

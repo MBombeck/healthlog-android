@@ -1,14 +1,17 @@
 package dev.healthlog.android.screens.illness
 
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import dev.healthlog.android.designsystem.Button
+import dev.healthlog.android.designsystem.HLAccent
 import dev.healthlog.android.designsystem.HLControlWord
 import dev.healthlog.android.designsystem.HLFormErrorText
-import dev.healthlog.android.designsystem.HLSettingsActionRow
+import dev.healthlog.android.designsystem.Label
 import dev.healthlog.android.designsystem.Section
 import dev.healthlog.android.designsystem.localizedString
 import kotlinx.coroutines.CancellationException
@@ -57,6 +60,9 @@ class DayLogPrefill {
 @Composable
 fun DayLogLoadFailedSection(retry: () -> Unit) = Section {
     HLFormErrorText(localizedString("daylog.loadFailed"))
-    HLSettingsActionRow(HLControlWord.retry.text, HLSettingsActionRow.Presents.confirm, Modifier.testTag("daylog.loadFailed.retry"), icon = "arrow.clockwise", action = retry)
+    // `Button(_:systemImage:)` in a form: symbol and words in the tint of the app.
+    Button(retry, Modifier.fillMaxWidth().testTag("daylog.loadFailed.retry")) {
+        Label(HLControlWord.retry.text, "arrow.clockwise", foregroundStyle = HLAccent.userBrandTint)
+    }
 }
 // inlined: row: `Found`, a case beside a value of the same name

@@ -104,9 +104,11 @@ private fun CurrentState(kind: AnamnesisFactKind, state: AnamnesisFactState, isP
             Row(
                 Modifier.fillMaxWidth().testTag("anamnesis.state.recorded.${kind.rawValue}"), Arrangement.spacedBy(HLSpace.sm), Alignment.CenterVertically,
             ) {
-                HLRowTitle(localizedString(kind.labelKey(state.value)), Modifier.weight(1f, fill = false))
-                state.revision.provenance.labelKey?.let {
-                    HLBadge(localizedString(it), tone = if (state.revision.isCorrection) HLBadge.Tone.info else HLBadge.Tone.neutral)
+                Row(Modifier.weight(1f), Arrangement.spacedBy(HLSpace.sm), Alignment.CenterVertically) {
+                    HLRowTitle(localizedString(kind.labelKey(state.value)), Modifier.weight(1f, fill = false))
+                    state.revision.provenance.labelKey?.let {
+                        HLBadge(localizedString(it), tone = if (state.revision.isCorrection) HLBadge.Tone.info else HLBadge.Tone.neutral)
+                    }
                 }
                 if (isPending) ProgressView(controlSize = ControlSize.small)
             }

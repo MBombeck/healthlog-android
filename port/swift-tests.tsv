@@ -327,7 +327,7 @@ HealthLogTests/Screens/FormInputFormattingTests.swift	HealthLog/DesignSystem/HLB
 HealthLogTests/Screens/FormSaveGateTests.swift	HealthLog/DesignSystem/HLBadge.swift	3	open
 HealthLogTests/Screens/HealthScoreConfiguredProvenanceTests.swift	HealthLog/Models/HealthScoreConfig.swift	8	open
 HealthLogTests/Screens/HeroStripValueLayoutTests.swift	HealthLog/Screens/Charts/ChartDetailComponents.swift	2	open
-HealthLogTests/Screens/HistoryLineChartTests.swift	HealthLog/Screens/Shared/HistoryLineChart.swift	4	open
+HealthLogTests/Screens/HistoryLineChartTests.swift	HealthLog/Screens/Shared/HistoryLineChart.swift	4	transferred
 HealthLogTests/Screens/InjectionSitesPlacementTests.swift	HealthLog/Models/InjectionSite.swift	2	open
 HealthLogTests/Screens/Insights/InsightsMetricColumnsTests.swift	HealthLog/Screens/Insights/InsightsMetricScreen+Columns.swift	5	open
 HealthLogTests/Screens/Insights/InsightsMetricStatusCardTests.swift	HealthLog/Screens/Insights/Sub/InsightsMetricStatusCard.swift	20	open
@@ -381,11 +381,11 @@ HealthLogTests/Screens/Mood/MoodPatternsV143Tests.swift	HealthLog/Models/MoodPat
 HealthLogTests/Screens/Mood/MoodRecentEditRoundTripTests.swift	HealthLog/Models/Mood.swift	2	open
 HealthLogTests/Screens/Mood/MoodRelationsViewResolverTests.swift	HealthLog/Models/Mood.swift	5	open
 HealthLogTests/Screens/Mood/MoodServerAnalyticsTests.swift	HealthLog/Models/Mood.swift	8	open
-HealthLogTests/Screens/Mood/MoodStabilityCopyTests.swift	HealthLog/Models/MoodStability.swift	3	open
+HealthLogTests/Screens/Mood/MoodStabilityCopyTests.swift	HealthLog/Models/MoodStability.swift	3	transferred
 HealthLogTests/Screens/Mood/MoodTagInsightTests.swift	HealthLog/Models/Mood.swift	3	open
-HealthLogTests/Screens/Mood/MoodTrendChartTests.swift	HealthLog/Screens/Mood/MoodTrendChart.swift	6	open
+HealthLogTests/Screens/Mood/MoodTrendChartTests.swift	HealthLog/Screens/Mood/MoodTrendChart.swift	6	transferred
 HealthLogTests/Screens/MoodRatedFactorsTests.swift	HealthLog/Models/Mood.swift	21	transferred
-HealthLogTests/Screens/MoodScreenStateTests.swift	HealthLog/Screens/Mood/MoodScreen.swift	20	open
+HealthLogTests/Screens/MoodScreenStateTests.swift	HealthLog/Screens/Mood/MoodScreen.swift	20	transferred
 HealthLogTests/Screens/MoodVerdictGlyphTests.swift	HealthLog/Models/Mood.swift	3	open
 HealthLogTests/Screens/MoreScreenLayoutTests.swift	HealthLog/Screens/Settings/MoreScreen.swift	33	open
 HealthLogTests/Screens/RegistrationEmailValidatorTests.swift	HealthLog/Screens/Onboarding/ServerAuthStep.swift	8	open
@@ -565,7 +565,7 @@ HealthLogTests/Stores/MoodReminderPrefsReconcileTests.swift	HealthLog/Models/Moo
 HealthLogTests/Stores/MoodServerV1397ContractTests.swift	HealthLog/Models/Mood.swift	6	open
 HealthLogTests/Stores/MoodStabilityWindowTests.swift	HealthLog/Models/MoodStability.swift	3	open
 HealthLogTests/Stores/MoodStoreTagSuggestionsTests.swift	HealthLog/Stores/MoodStore.swift	6	open
-HealthLogTests/Stores/MoodStoreTodayCountTests.swift	HealthLog/Stores/MoodStore.swift	2	open
+HealthLogTests/Stores/MoodStoreTodayCountTests.swift	HealthLog/Stores/MoodStore.swift	2	transferred
 HealthLogTests/Stores/MoodStoreUndoLogTests.swift	HealthLog/Stores/MoodStore.swift	2	transferred
 HealthLogTests/Stores/MoodTagManagementStoreTests.swift	HealthLog/Stores/MoodTagManagementStore.swift	2	transferred
 HealthLogTests/Stores/OnboardingTourStoreTests.swift	HealthLog/Stores/OnboardingTourStore.swift	15	open

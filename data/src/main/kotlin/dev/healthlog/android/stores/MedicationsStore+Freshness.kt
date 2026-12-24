@@ -18,6 +18,12 @@ internal class MedicationContractState(val capabilityDefaults: UserDefaults) {
     /** The server's moment of the rows on screen. Null for stored ones. */
     var todayListAsOf: Instant? = null
 
+    /** The day of the account the rows of today were read for; null before the first list, see [hasListOfToday]. */
+    var todayListDay: String? = null
+
+    /** A mark outran the answer for today, which was dropped. */
+    var droppedTodayAnswer = false
+
     /** The last tap on "Taken" or "Skipped" that was carried out, see `repeatedTap`. */
     var lastQuickMark: QuickMark? = null
 
@@ -63,7 +69,9 @@ internal fun MedicationsStore.resetFreshness() {
 
 /** Reads the medications again when the server has something newer. A failed reload is tried again by the next check. */
 internal suspend fun MedicationsStore.reconcileFreshness(serverStamp: MedicationFreshnessStamp?) {
-    if (!MedicationsStore.freshnessNeedsReload(serverStamp, contract.loadedStamp)) {
+    // After midnight the same stamp still means another day.
+    val isOfAnotherDay = serverStamp != null && hasListOfAnotherDay
+    if (!isOfAnotherDay && !MedicationsStore.freshnessNeedsReload(serverStamp, contract.loadedStamp)) {
         if (serverStamp != null) noteDoseStateConfirmedBySync()
         return
     }
@@ -74,3 +82,4 @@ internal suspend fun MedicationsStore.reconcileFreshness(serverStamp: Medication
 }
 
 // `checkMedicationFreshness`, `startMedicationFreshnessCheck` and `revalidateDoseStateOnOpen` of `AppContainer` stand beside it.
+// omitted: dayBefore, doseDays, adoptedDoseDays: the dose of yesterday evening, see MedicationsStore+TodayList.kt

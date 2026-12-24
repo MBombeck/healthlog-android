@@ -2,12 +2,37 @@ package dev.healthlog.android.cache
 
 import dev.healthlog.android.services.HLLog
 import dev.healthlog.android.util.HLClock
+import dev.healthlog.android.util.HLError
 import dev.healthlog.android.util.hlJson
 import dev.healthlog.android.util.tryOrNull
 import java.time.Instant
 import java.util.UUID
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import kotlinx.serialization.KSerializer
+
+/** When the row a read of [key] answers from was written; null for none. A fetched value may still be on its way to the shelf. */
+suspend fun SWRCoordinator.writtenAt(key: CacheKey): Instant? = withContext(isolation) {
+    val row = cache().readPayload(key)?.updatedAt
+    listOfNotNull(row, landed[key.persistentHash]?.at, fetchedAt[key.persistentHash]).maxOrNull()
+}
+
+/**
+ * The moment the last value of [key] speaks for: when its request left, whoever
+ * sent it, and for a row an earlier process left when it was written. A fresh
+ * value may come from a row or from a request that was already on its way, so it
+ * can be older than the question of the reader.
+ */
+suspend fun SWRCoordinator.askedAt(key: CacheKey): Instant? =
+    withContext(isolation) { requestedAt[key.persistentHash] ?: cache().readPayload(key)?.updatedAt }
+
+/** Throws once `invalidateAll` ended the session [epoch] stands for. */
+internal fun SWRCoordinator.requireSession(epoch: Int, key: CacheKey) {
+    if (epoch == sessionEpoch) return
+    HLLog.cache.notice("SWR read ended for ${key.canonicalString} (stale session)")
+    throw HLError.Canceled
+}
 
 internal fun SWRCoordinator.writeGeneration(key: CacheKey): Int = writeGenerations[key.persistentHash] ?: 0
 
@@ -27,7 +52,7 @@ internal suspend fun <T : Any> SWRCoordinator.fresherRow(key: CacheKey, serializ
     landedRow<T>(key)?.let { return it.value }
     val at = fetchedAt[key.persistentHash] ?: return null
     if (than != null && at <= than) return null
-    return cache().read(key, serializer)?.takeUnless { it.isStale(per = key) }?.value
+    return storedRow(key, serializer)?.takeUnless { it.isStale(per = key) }?.value
 }
 
 /**
@@ -51,15 +76,22 @@ internal suspend fun <T : Any> SWRCoordinator.fetchAndWriteThrough(
     fetch: suspend () -> T,
 ): T {
     val generation = writeGeneration(key)
-    val fresh = fetch()
+    // Neither the value nor the failure of a session that ended meanwhile reaches the caller: the
+    // stores were cleared, and one that still took it would show the data of one account to the next.
+    val askedAt = HLClock.now()
+    val fresh = try {
+        fetch()
+    } catch (cancellation: CancellationException) {
+        throw cancellation
+    } catch (error: Exception) {
+        requireSession(epoch, key)
+        throw error
+    }
+    requireSession(epoch, key)
+    requestedAt[key.persistentHash] = askedAt
     // Someone wrote the key meanwhile. The caller gets the value, the shelf keeps the newer one.
     if (generation != writeGeneration(key)) {
         HLLog.cache.notice("SWR persist skipped for ${key.canonicalString}: key written during revalidation")
-        return fresh
-    }
-    // The session ended meanwhile.
-    if (epoch != sessionEpoch) {
-        HLLog.cache.notice("SWR write-through dropped post-invalidate for ${key.canonicalString} (stale session)")
         return fresh
     }
     val payload = tryOrNull { hlJson.encodeToString(serializer, fresh).encodeToByteArray() }

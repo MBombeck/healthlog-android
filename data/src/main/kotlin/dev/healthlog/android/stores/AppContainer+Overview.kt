@@ -111,7 +111,7 @@ class OverviewArea(
     private val intradayPulseRepo = IntradayPulseRepository(api)
     val intradayPulseStore = IntradayPulseStore(intradayPulseRepo)
     val narrativeStore = NarrativeStore(NarrativeRepository(api, swr = swr))
-    val recoveryInsightsStore = RecoveryInsightsStore(RecoveryInsightsRepository(api, swr = swr), readings = { measurementsRepo.recent(kind = it) })
+    val recoveryInsightsStore = RecoveryInsightsStore(RecoveryInsightsRepository(api, swr = swr))
     val rhythmEventsStore = RhythmEventsStore(RhythmEventsRepository(api, swr = swr))
     val sleepInsightsStore = SleepInsightsStore()
     val coachConversationHistoryStore = CoachConversationHistoryStore(CoachConversationHistoryRepository(api))

@@ -104,7 +104,7 @@ class OutboxOrderTest {
         val world = World(server)
         val repo = MedicationsRepository(world.api, world.outbox)
         val service = replay(world, repo)
-        attempt { repo.delete("med-1") }
+        attempt { repo.archive("med-1") }
         server.answer = keeps
         attempt { repo.update("med-1", MedicationsRepository.MedicationPatch(active = true)) }
         service.settle(world)

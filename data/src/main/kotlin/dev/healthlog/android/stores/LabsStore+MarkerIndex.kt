@@ -166,5 +166,47 @@ internal class LabsMarkerMemo {
     var builds = 0
 }
 
+
+/**
+ * Which marker of the list a single reading belongs to, so the list by time
+ * leads to the same history as the list by type. Made once for each drawing of
+ * the list, then one look for each row.
+ */
+class LabReadingMarkers(entries: List<MarkerIndexEntry>) {
+    private val byBiomarker = mutableMapOf<String, String>()
+    private val byUnlinkedAnalyte = mutableMapOf<String, String>()
+    private val byAnalyte = mutableMapOf<String, String>()
+
+    init {
+        for (entry in entries) {
+            val analyte = entry.analyte.lowercase()
+            if (entry.biomarkerId != null) byBiomarker.putIfAbsent(entry.biomarkerId, entry.id) else byUnlinkedAnalyte.putIfAbsent(analyte, entry.id)
+            byAnalyte.putIfAbsent(analyte, entry.id)
+        }
+    }
+
+    /**
+     * Its marker of the catalogue, else the one of the same name without a link,
+     * else any of that name. Null for a reading without a name or of a marker the
+     * list does not hold.
+     */
+    fun entryID(`for`: LabResultDTO): String? {
+        `for`.biomarkerId?.let { byBiomarker[it] }?.let { return it }
+        val analyte = `for`.analyte.lowercase()
+        if (analyte.isEmpty()) return null
+        return byUnlinkedAnalyte[analyte] ?: byAnalyte[analyte]
+    }
+
+    /**
+     * The reading the list by time marks beside the history of [markerID]: the
+     * one that was tapped while it still belongs to that marker, else its newest.
+     */
+    fun highlightedReading(tapped: String?, markerID: String?, rows: List<LabResultDTO>): String? {
+        if (markerID == null) return null
+        if (tapped != null && rows.firstOrNull { it.id == tapped }?.let(::entryID) == markerID) return tapped
+        return rows.firstOrNull { entryID(it) == markerID }?.id
+    }
+}
+
 // omitted: resolvedEntry: the marker beside the list on a wide window, with the page
 // inlined: List: LabsMarkerMemo.MarkerList, the name is Kotlin's own

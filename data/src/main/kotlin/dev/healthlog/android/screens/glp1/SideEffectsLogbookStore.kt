@@ -11,8 +11,10 @@ import dev.healthlog.android.stores.asHLError
 import dev.healthlog.android.util.Calendar
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.HLError
+import dev.healthlog.android.util.timeIntervalSince
 import dev.healthlog.android.util.tryOrNull
 import java.time.Instant
+import kotlin.math.abs
 import kotlinx.coroutines.CancellationException
 
 /** The logbook of side effects. On the phone first, and on the server as well. Null for [serverRepo] keeps it here. */
@@ -36,7 +38,7 @@ class SideEffectsLogbookStore(
         try {
             entries = repo.sideEffects(medicationID = medicationID, sinceDays = windowDays)
             if (serverRepo != null) {
-                entries = reconcile(local = entries, remote = serverRepo.sideEffects(medicationID = medicationID, sinceDays = windowDays))
+                entries = reconcile(loaded = entries, remote = serverRepo.sideEffects(medicationID = medicationID, sinceDays = windowDays))
             }
         } catch (cancellation: CancellationException) {
             throw cancellation
@@ -86,10 +88,24 @@ class SideEffectsLogbookStore(
         error = null
         return try {
             // Before the row goes, and with it what it is called there.
-            val serverID = tryOrNull { repo.sideEffectServerID(localID = id) }
+            val removed = entries.firstOrNull { it.id == id }
+            val serverID = serverID(ofEntry = id, loaded = removed)
             repo.deleteSideEffect(id = id)
             entries = entries.filter { it.id != id }
-            if (serverRepo != null && serverID != null) orQueued { serverRepo.deleteSideEffect(medicationID = medicationID, logID = serverID) }
+            if (serverRepo != null && serverID != null) {
+                try {
+                    orQueued { serverRepo.deleteSideEffect(medicationID = medicationID, logID = serverID) }
+                } catch (cancellation: CancellationException) {
+                    throw cancellation
+                } catch (failure: Exception) {
+                    // Another phone was first: what was asked for is done.
+                    if ((failure as? HLError.Server)?.status != 404) {
+                        // The server still has it: gone from the list it would only come back with the next load.
+                        removed?.let { entries = (entries + it).sortedByDescending { row -> row.loggedAt } }
+                        throw failure
+                    }
+                }
+            }
             true
         } catch (cancellation: CancellationException) {
             throw cancellation
@@ -99,9 +115,41 @@ class SideEffectsLogbookStore(
         }
     }
 
-    /** What only the server has comes along, written on the web or on another phone. */
-    private fun reconcile(local: List<SideEffectEntrySnapshot>, remote: List<MedicationSideEffectDTO>): List<SideEffectEntrySnapshot> {
-        val known = local.mapNotNull { it.serverID }.toSet()
+    /**
+     * The server's id of an entry about to be deleted: the one kept with its row
+     * on the phone, else that of the loaded row (one from the web is only in
+     * memory). An entry logged without a connection has neither: while it waits
+     * it is taken back, afterwards the server is asked for it.
+     */
+    private suspend fun serverID(ofEntry: String, loaded: SideEffectEntrySnapshot?): String? {
+        tryOrNull { repo.sideEffectServerID(localID = ofEntry) }?.let { return it }
+        loaded?.serverID?.let { return it }
+        val entry = loaded?.kind?.serverEntry
+        if (serverRepo == null || loaded == null || entry == null) return null
+        val withdrawn = serverRepo.withdrawSideEffect(
+            medicationID = medicationID, entry = entry, severity = loaded.likertSeverity, occurredAt = loaded.loggedAt,
+        )
+        if (withdrawn) return null
+        val known = entries.mapNotNull { it.serverID }.toSet()
+        val remote = tryOrNull { serverRepo.sideEffects(medicationID = medicationID, sinceDays = windowDays) }
+        return remote?.firstOrNull { it.id !in known && isSame(it, `as` = loaded) }?.id
+    }
+
+    /** The server's copy of an entry this phone logged: same symptom, same severity, same time (the wire keeps whole seconds). */
+    private fun isSame(row: MedicationSideEffectDTO, `as`: SideEffectEntrySnapshot): Boolean =
+        row.entry == `as`.kind?.serverEntry && row.severity.coerceIn(1, 5) == `as`.likertSeverity &&
+            abs(row.occurredAt.timeIntervalSince(`as`.loggedAt)) < 1
+
+    /** What only the server has comes along, written on the web or on another phone. One of ours that landed later learns its id there. */
+    private suspend fun reconcile(loaded: List<SideEffectEntrySnapshot>, remote: List<MedicationSideEffectDTO>): List<SideEffectEntrySnapshot> {
+        val known = loaded.mapNotNull { it.serverID }.toMutableSet()
+        val local = loaded.map { entry ->
+            val row = if (entry.serverID != null) null else remote.firstOrNull { it.id !in known && isSame(it, `as` = entry) }
+            if (row == null) return@map entry
+            known += row.id
+            tryOrNull { repo.setSideEffectServerID(localID = entry.id, serverID = row.id) }
+            entry.mirrored(`as` = row.id)
+        }
         val added = remote.filter { it.id !in known }.map { row ->
             SideEffectEntrySnapshot(
                 id = row.id,

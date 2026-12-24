@@ -66,6 +66,7 @@ suspend fun MedicationsRepository.recordFromReminderReturningReceipt(
         throw HLError.Server(422, "medications.intake.status_not_writable", "Only taken or skipped reminder dispositions can be recorded.")
     }
     val isTaken = status == IntakeStatus.taken
+    if (!isTaken) requireNoKnownTake(medicationId, slotAt = scheduledFor)
     var pin = forceSlotInstant
     if (isTaken) {
         when (val route = aheadSlotPolicy.route(slot = scheduledFor, takenAt = takenAt, callerPin = forceSlotInstant)) {
@@ -225,8 +226,13 @@ suspend fun MedicationsRepository.reconcileOwnDoseNotes(owner: String?) {
     }
 }
 
-/** The outbox is done with a dose: landed it stays resolved, given up it is open again. */
-fun MedicationsRepository.settleOwnDose(writeKey: String, landed: Boolean) = ownDoseLedger.settleOwnWrite(writeKey = writeKey, landed = landed)
+/** The outbox is done with a dose: landed it stays resolved, given up it is open again. A key without a note changes nothing. */
+suspend fun MedicationsRepository.settleOwnDose(writeKey: String, landed: Boolean) {
+    val noted = ownDoseLedger.read().firstOrNull { it.writeKey == writeKey }
+    ownDoseLedger.settleOwnWrite(writeKey = writeKey, landed = landed)
+    if (noted == null || landed) return
+    OwnDoseWrite.onGivenUp?.invoke(OwnDoseWrite.Dose(medicationId = noted.medicationId, slots = listOf(noted.slotAt), taken = noted.wasTaken))
+}
 
 /**
  * iOS ends quietly when somebody was first. But whoever tapped "Taken" without a
@@ -240,6 +246,8 @@ suspend fun MedicationsRepository.replayReminderIntake(entry: MedicationsReposit
         noteOwnDose(entry, answered = receipt?.slot ?: IntakeAnsweredSlot.Unstated, writeKey = idempotencyKey, awaitsUpload = false)
     } catch (already: MedicationAlreadyTaken) {
         noteTakenElsewhere(entry.medicationId, entry.forceSlotInstant ?: entry.scheduledFor, already, writeKey = idempotencyKey)
+        // The rows that still say "skipped" show that dose now, and nothing rings for it.
+        OwnDoseWrite.announce(OwnDoseWrite.dose(entry.medicationId, sent = entry.scheduledFor, pin = null, answered = already.slot, skipped = false))
         throw already
     } finally {
         swr?.invalidate(MutationKind.MedicationIntakeChange.affectedKeys)
@@ -269,7 +277,7 @@ internal suspend fun MedicationsRepository.lookBeforeWriting(
     skipped: Boolean,
     writeKey: String,
 ): Instant? {
-    if (refusesByItself) return null
+    if (serverKeepsTakesOverSkips) return null
     // Without a slot the time decides alone. A newer server keeps such a dose apart, so only one known to be old is asked about it.
     val around = slot ?: (takenAt ?: HLClock.now()).takeIf { capabilityDefaults.contains(KnownServerVersion.defaultsKey) } ?: return null
     var isBesideAnother = false
@@ -301,7 +309,8 @@ private suspend fun MedicationsRepository.plannedTimes(medicationId: String): Se
     list().firstOrNull { it.id == medicationId && !it.asNeeded }?.schedule?.entries.orEmpty()
         .filter { it.cadence != Cadence.AsNeeded }.flatMap { it.effectiveTimes }.toSet()
 
-private val MedicationsRepository.refusesByItself: Boolean
+/** The bulk and the single route answer `alreadyTaken` to a skip of a taken slot. */
+internal val MedicationsRepository.serverKeepsTakesOverSkips: Boolean
     get() = MedicationCapabilities.isOpen(MedicationCapability.bulkAlreadyTaken, capabilityDefaults)
 
 /**
@@ -324,7 +333,7 @@ internal suspend fun MedicationsRepository.refuseStraySkip(medicationId: String,
         is IntakeAnsweredSlot.NoSlot -> return
         // An older server does not say.
         is IntakeAnsweredSlot.Unstated ->
-            if (refusesByItself) return else tryOrNull { currentRow(medicationId, around = named) { it.id == rowID } }?.scheduledFor ?: return
+            if (serverKeepsTakesOverSkips) return else tryOrNull { currentRow(medicationId, around = named) { it.id == rowID } }?.scheduledFor ?: return
     }
     if (abs(landed.timeIntervalSince(named)) < 60) return
     // The page showed that dose as skipped already: nothing has changed there.

@@ -59,6 +59,8 @@ class DocumentChatStore(internal val repository: DocumentsRepository, internal v
         }
     }
 
+    /** What stands in the field and was not sent. Here and not in the page: a turned phone draws the sheet anew. */
+    var draft by mutableStateOf("")
     var messages: List<Turn> by mutableStateOf(emptyList())
         internal set
 
@@ -80,9 +82,19 @@ class DocumentChatStore(internal val repository: DocumentsRepository, internal v
     val isEmpty: Boolean
         get() = messages.isEmpty() && streamingText.isEmpty() && !isResponding
 
-    /** Once. A failure says nothing: the sheet is empty and can be used. */
+    /**
+     * Once. A failure says nothing: the sheet is empty and can be used. The read
+     * runs in a task of its own: the page that asked for it may be drawn anew,
+     * and the next one waits for the same read.
+     */
     suspend fun loadHistory() {
-        if (didLoadHistory || isLoadingHistory) return
+        val task = historyTask ?: Task { readHistory() }.also { historyTask = it }
+        task.join()
+    }
+
+    private var historyTask: Job? = null
+
+    private suspend fun readHistory() {
         isLoadingHistory = true
         try {
             val newest = repository.chatHistory(id = documentId).conversations.firstOrNull() ?: return

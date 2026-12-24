@@ -53,19 +53,40 @@ internal suspend fun MedicationsStore.markRealIntake(
     injectionSite: InjectionSite? = null,
 ): RealIntakeMarkReceipt {
     val sessionLease = captureAuthenticatedSessionLease() ?: return RealIntakeMarkReceipt(WriteOutcome.Failed(HLError.Canceled))
-    if (!beginMark(intakeId)) return RealIntakeMarkReceipt(WriteOutcome.Success)
+    // A second tap that says the same is the outcome of the first one. Another choice waits for it.
+    (claimMark(intakeId, status) as? MarkClaim.Settled)?.let { return RealIntakeMarkReceipt(it.outcome) }
+    var receipt: RealIntakeMarkReceipt? = null
     try {
-        // A reload took the row away meanwhile: nothing to do.
-        val original = todayIntakes.firstOrNull { it.id == intakeId } ?: return RealIntakeMarkReceipt(WriteOutcome.Success)
-        return when (status) {
-            IntakeStatus.snoozed -> snooze(original, now, sessionLease)
-            // Already what the tap asks for.
-            original.status -> RealIntakeMarkReceipt(WriteOutcome.Success)
-            IntakeStatus.taken, IntakeStatus.skipped -> answer(original, status, now, injectionSite, sessionLease)
-            IntakeStatus.pending, IntakeStatus.missed, IntakeStatus.unknown -> RealIntakeMarkReceipt(rejectReadOnlyIntakeMutation())
+        receipt = if (authenticatedEffectIsCurrent(sessionLease)) {
+            writeRealIntake(intakeId, status, now, injectionSite, sessionLease)
+        } else {
+            RealIntakeMarkReceipt(WriteOutcome.Failed(HLError.Canceled))
         }
+        return receipt
     } finally {
-        endMark(intakeId)
+        endMark(intakeId, outcome = receipt?.outcome)
+    }
+}
+
+private suspend fun MedicationsStore.writeRealIntake(
+    intakeId: String,
+    status: IntakeStatus,
+    now: Instant,
+    injectionSite: InjectionSite?,
+    sessionLease: AuthenticatedSessionLease,
+): RealIntakeMarkReceipt {
+    // A reload took the row away meanwhile: nothing to do.
+    val original = todayIntakes.firstOrNull { it.id == intakeId } ?: return RealIntakeMarkReceipt(WriteOutcome.Success)
+    // A row that shows the dose as taken is changed by somebody who sees it. One that is only behind is not.
+    if ((status == IntakeStatus.skipped || status == IntakeStatus.snoozed) && original.status != IntakeStatus.taken) {
+        refusedLateMark(original, status)?.let { return RealIntakeMarkReceipt(WriteOutcome.Failed(it.notice)) }
+    }
+    return when (status) {
+        IntakeStatus.snoozed -> snooze(original, now, sessionLease)
+        // Already what the tap asks for.
+        original.status -> RealIntakeMarkReceipt(WriteOutcome.Success)
+        IntakeStatus.taken, IntakeStatus.skipped -> answer(original, status, now, injectionSite, sessionLease)
+        IntakeStatus.pending, IntakeStatus.missed, IntakeStatus.unknown -> RealIntakeMarkReceipt(rejectReadOnlyIntakeMutation())
     }
 }
 
@@ -101,7 +122,7 @@ private suspend fun MedicationsStore.answer(
         val settled = if (isAnswered) marked.asSaved(receipt, writeKey) else original
         todayIntakes = todayIntakes.map { if (it.id == original.id) settled else it }
         swr?.let {
-            it.writeThrough(todayIntakesKey, todayIntakes)
+            writeTodayThrough(it)
             sessionLease.requireCurrent()
             it.invalidate(intakeSiblingKeys)
             sessionLease.requireCurrent()
@@ -135,7 +156,7 @@ private suspend fun MedicationsStore.snooze(original: MedicationIntake, now: Ins
         noteOwnMark(original, IntakeStatus.snoozed, now, writeKey.raw, awaitsUpload = false)
         todayIntakes = todayIntakes.map { if (it.id == original.id) saved else it }
         swr?.let {
-            it.writeThrough(todayIntakesKey, todayIntakes)
+            writeTodayThrough(it)
             sessionLease.requireCurrent()
             it.invalidate(intakeSiblingKeys)
             sessionLease.requireCurrent()

@@ -72,6 +72,9 @@ private suspend fun OutboxReplayService.runPass(generation: Long) {
         }
         val keepsItsTurn = keepsItsTurn(op, now)
         if (holdsThisPass(op, now)) {
+            // A creation that waits, for whatever reason, holds back what was queued on its own id:
+            // sent first, a change meets a 404 and is lost.
+            blockedEntities += setOfNotNull(OutboxReplayService.remapKey(of = op))
             if (keepsItsTurn) blockedEntities += op.orderKeys
             continue
         }

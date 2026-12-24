@@ -80,6 +80,9 @@ internal suspend fun OutboxQueue.beginReplaySend(id: UUID): Boolean = withContex
     true
 }
 
+/** Whether the first send of the row runs in this process. */
+internal suspend fun OutboxQueue.isSending(id: UUID): Boolean = withContext(isolation) { id in liveSendIDs }
+
 internal suspend fun OutboxQueue.endReplaySend(id: UUID) = withContext(isolation) { replaySendIDs.remove(id) }
 
 suspend fun OutboxQueue.landedServerID(forEntity: String): String? = withContext(isolation) { landedEntityIDs[forEntity] }

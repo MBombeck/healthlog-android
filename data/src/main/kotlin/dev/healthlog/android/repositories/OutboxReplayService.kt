@@ -192,7 +192,7 @@ class OutboxReplayService(
             }
             OutboxKind.deleteMedication -> {
                 val p = decode<OutboxQueue.Payloads.DeleteMedication>(op)
-                medicationsRepo.replayDelete(id = p.id, idempotencyKey = op.idempotencyKey)
+                medicationsRepo.replayArchive(id = p.id, idempotencyKey = op.idempotencyKey)
             }
             OutboxKind.updateIntake -> {
                 val p = decode<OutboxQueue.Payloads.UpdateIntake>(op)

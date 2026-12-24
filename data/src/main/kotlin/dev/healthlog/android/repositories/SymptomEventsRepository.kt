@@ -1,7 +1,9 @@
 package dev.healthlog.android.repositories
 
 import dev.healthlog.android.models.SymptomDefinition
+import dev.healthlog.android.models.SymptomDefinitionCreate
 import dev.healthlog.android.models.SymptomDefinitionList
+import dev.healthlog.android.models.SymptomDefinitionPatch
 import dev.healthlog.android.models.SymptomEvent
 import dev.healthlog.android.models.SymptomEventCreate
 import dev.healthlog.android.models.SymptomEventPage
@@ -10,6 +12,7 @@ import dev.healthlog.android.models.SymptomUsage
 import dev.healthlog.android.services.APIClientProtocol
 import dev.healthlog.android.services.APIRequest
 import dev.healthlog.android.services.EmptyResponse
+import dev.healthlog.android.services.HTTPMethod
 import dev.healthlog.android.services.IdempotencyKey
 import dev.healthlog.android.util.HLError
 import kotlinx.coroutines.CancellationException
@@ -43,6 +46,22 @@ class SymptomEventsRepository(
     /** With the hidden ones: an old occurrence still needs its name. */
     suspend fun definitions(): List<SymptomDefinition> =
         api.send(APIRequest.get<SymptomDefinitionList>(definitionsPath, query = listOf("includeHidden" to "true"))).definitions
+
+    /** No outbox, like every change here: the new symptom is picked right away and needs the id of the server. */
+    suspend fun createDefinition(body: SymptomDefinitionCreate): SymptomDefinition = api.send(APIRequest.post<SymptomDefinition, _>(definitionsPath, body))
+
+    suspend fun updateDefinition(id: String, patch: SymptomDefinitionPatch) {
+        api.send(APIRequest.patch<SymptomDefinition, _>("$definitionsPath/$id", patch))
+    }
+
+    /** Deletes the symptom and every occurrence of it; hiding is a change. */
+    suspend fun deleteDefinition(id: String) {
+        api.send(
+            APIRequest<EmptyResponse>(
+                method = HTTPMethod.delete, path = "$definitionsPath/$id", query = listOf("purge" to "true"), idempotencyKey = IdempotencyKey(),
+            ),
+        )
+    }
 
     suspend fun create(body: SymptomEventCreate): SymptomEvent {
         val key = IdempotencyKey()
@@ -104,6 +123,9 @@ class SymptomEventsRepository(
 
         /** The chosen episode did not run at that time. */
         fun isEpisodeNotOpen(error: Throwable): Boolean = error is HLError.Server && error.status == 422 && error.code == "symptoms.episode.notOpen"
+
+        /** No further symptom of one's own can be shown. */
+        fun isDefinitionLimit(error: Throwable): Boolean = error is HLError.Server && error.code == "symptoms.definition.limitReached"
 
         fun isGone(error: Throwable): Boolean = error is HLError.Server && error.status == 404
     }

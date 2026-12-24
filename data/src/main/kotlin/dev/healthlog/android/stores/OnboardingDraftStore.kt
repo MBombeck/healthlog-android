@@ -4,7 +4,9 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import dev.healthlog.android.services.OidcStatus
+import dev.healthlog.android.services.ServerLink
 import dev.healthlog.android.util.ServerAccessHeader
+import dev.healthlog.android.util.URL
 import java.util.UUID
 import kotlinx.coroutines.Job
 
@@ -54,6 +56,9 @@ class OnboardingDraftStore {
 
     /** Secret. */
     var inviteToken: String? by mutableStateOf(null)
+
+    /** The invite this store took from a pasted or scanned link, to tell it from one that came another way. */
+    private var linkedInvite: String? = null
     var routeResolution: Job? = null
 
     /** The walk through the server's setup, so a page that is built again comes back to the place it left. */
@@ -75,6 +80,18 @@ class OnboardingDraftStore {
         if (step == OnboardingStep.done || orphaned) resetOnboarding()
     }
 
+    /**
+     * The person confirmed the address. The invite of a pasted or scanned link opens
+     * the registration only if this is the server the link named. One that came
+     * another way names no server and is left alone.
+     */
+    fun applyLinkedInvite(confirmed: URL) {
+        // The invite of an earlier link does not move on to another server.
+        if (linkedInvite != null && inviteToken == linkedInvite) inviteToken = null
+        linkedInvite = server.link?.inviteToken(forConfirmed = confirmed)
+        linkedInvite?.let { inviteToken = it }
+    }
+
     fun resetOnboarding() {
         routeResolution?.cancel()
         routeResolution = null
@@ -86,6 +103,7 @@ class OnboardingDraftStore {
         oidcStatus = OidcStatus.unknown
         webLoginAvailability = WebLoginAvailability.probing
         inviteToken = null
+        linkedInvite = null
         setupFlow = null
         server = ServerAddressDraft()
         settingsAccessHeaderRows = null
@@ -104,6 +122,8 @@ data class ServerAddressDraft(
     val headerRows: List<Row> = emptyList(),
     /** Filled once from what is stored. After that the person's text counts. */
     val isSeeded: Boolean = false,
+    /** The last pasted or scanned link. The token of its invite is a secret: in memory only, like everything here. */
+    val link: ServerLink? = null,
 ) {
     /** Swift: `ServerAccessHeadersEditor.Row`. */
     data class Row(val name: String, val value: String, val id: UUID = UUID.randomUUID()) {

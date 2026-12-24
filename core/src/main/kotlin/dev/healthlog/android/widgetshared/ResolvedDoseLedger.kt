@@ -176,7 +176,7 @@ class ResolvedDoseLedger(private val url: File?) {
         const val listInstantFilename = "$filename.asof"
 
         /** Seconds. */
-        internal const val maxAge = 36.0 * 60 * 60
+        const val maxAge = 36.0 * 60 * 60
 
         private val locks = ConcurrentHashMap<String, Any>()
 

@@ -51,8 +51,11 @@ class DailyDigestStore(private val repo: DailyDigestRepository, private val defa
     var now: () -> Instant = { HLClock.now() }
 
     /** A server that does not list it is never asked for a morning. */
+    /** Whether the server lists the week of blood pressure. An offer without the key would open a sheet whose save must fail. */
+    var bloodPressureWeekOffered: () -> Boolean = { ServerFeatureKeys.isOpen(ServerFeatureKey.bloodPressureWeek) }
     var morningOffered: () -> Boolean = { ServerFeatureKeys.isOpen(ServerFeatureKey.dailyMorning) }
-    private var loadedDayKey: String? = null
+    var loadedDayKey: String? = null
+        private set
     private var lastLoadedAt: Instant? = null
     private var reloadAfterFlight = false
 
@@ -207,7 +210,9 @@ class DailyDigestStore(private val repo: DailyDigestRepository, private val defa
 
     /** In the order of the server, without what was just answered. */
     val shownAsks: List<DailyAsk>
-        get() = digest?.asks.orEmpty().filter { it.itemKey !in heldAskKeys }
+        get() = digest?.asks.orEmpty().filter {
+            it.itemKey !in heldAskKeys && (it.kindToken != DailyAsk.Kind.bloodPressureWeekOffer || bloodPressureWeekOffered())
+        }
 
     /** The question leaves at once. When [write] says that nothing was written, it comes back and nothing is read. */
     suspend fun settleAsk(itemKey: String, write: suspend () -> Boolean): Boolean {

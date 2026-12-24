@@ -12,14 +12,15 @@ import dev.healthlog.android.models.AccountAccessSection
 import dev.healthlog.android.models.AccountAccessSections
 import dev.healthlog.android.models.AccountRecordKind
 import dev.healthlog.android.models.EmptyPayload
+import dev.healthlog.android.models.MedicationPhaseConfigRefusal
+import dev.healthlog.android.models.ProfileWriteRefusal
 import dev.healthlog.android.models.User
 import dev.healthlog.android.models.documents.DocumentRouteAccess
 import dev.healthlog.android.models.documents.allowsGuardian
 import dev.healthlog.android.models.documents.isGuardianOfManagedProfile
-import dev.healthlog.android.models.ProfileWriteRefusal
-import dev.healthlog.android.repositories.IntakeWriteRefusal
 import dev.healthlog.android.repositories.APIConditionalReading
 import dev.healthlog.android.repositories.ConditionalAnswer
+import dev.healthlog.android.repositories.IntakeWriteRefusal
 import dev.healthlog.android.repositories.readConditionally
 import dev.healthlog.android.util.APIRetryClock
 import dev.healthlog.android.util.AppEnvironment
@@ -509,7 +510,8 @@ class APIClient(
         val path = response.url?.path.orEmpty()
         // An occupied slot names the take that holds it.
         IntakeWriteRefusal.throwIfPinHeldByTake(status = response.statusCode, code = meta?.errorCode, body = data)
-        // Two routes name each refused field of a 422. The reminder phases come with their package.
+        // Two routes name each refused field of a 422.
+        MedicationPhaseConfigRefusal.from(path, response.statusCode, body = data)?.let { throw it }
         ProfileWriteRefusal.from(path, response.statusCode, body = data)?.let { throw it }
         APIRefusalDetail.detail(path, response.statusCode, meta, message = msg)?.let { throw it }
         throw HLError.Server(

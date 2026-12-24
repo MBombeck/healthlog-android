@@ -92,7 +92,7 @@ internal suspend fun MedicationsStore.finishIntakeTakenBack(
     onIntakesDidChange?.invoke()
     swr?.let {
         // Written and not cleared: a cleared list flashes empty.
-        if (gone.isNotEmpty()) it.writeThrough(todayIntakesKey, todayIntakes)
+        if (gone.isNotEmpty()) writeTodayThrough(it)
         if (!authenticatedEffectIsCurrent(sessionLease)) return
         it.invalidate(intakeSiblingKeys)
         if (!authenticatedEffectIsCurrent(sessionLease)) return

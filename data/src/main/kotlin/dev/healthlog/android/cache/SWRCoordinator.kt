@@ -64,7 +64,8 @@ class SWRCoordinator(
     private val inflight = mutableMapOf<String, Deferred<Any>>()
     private val inflightCount = MutableStateFlow(0)
 
-    /** Counts the ends of sessions. What was fetched under an earlier one is not written. */
+    /** Counts the ends of sessions. What was fetched under an earlier one is neither written nor handed on. */
+    @Volatile
     internal var sessionEpoch = 0
         private set
 
@@ -82,6 +83,9 @@ class SWRCoordinator(
 
     /** When a fetch of a key last brought something. Only the moment, never the value. */
     internal val fetchedAt = mutableMapOf<String, Instant>()
+
+    /** When the request behind the last value of a key left, see [askedAt]. Only the moment; the first answer of the next account replaces it. */
+    internal val requestedAt = mutableMapOf<String, Instant>()
 
     /** The row a caller saw before it asked, and since when it stands there; null when there was none. */
     private class Seen(val updatedAt: Instant?)
@@ -118,7 +122,10 @@ class SWRCoordinator(
         intent: RefreshIntent = RefreshIntent.system,
         fetch: suspend () -> T,
     ): Flow<SWRState<T>> = flow {
+        val epoch = sessionEpoch
         val cached = withContext(isolation) { landedRow<T>(key) } ?: storedRow(key, serializer)
+        // The row belongs to a session that ended while it was read.
+        if (sessionEpoch != epoch) return@flow
         emit(if (cached == null) SWRState.Empty else SWRState.Cached(cached.value, HLClock.now().timeIntervalSince(cached.updatedAt)))
         if (cached != null && !reachability.isCurrentlyOnline()) return@flow
         if (!forceRevalidate && cached != null && !cached.isStale(per = key)) {
@@ -126,10 +133,12 @@ class SWRCoordinator(
             return@flow
         }
         val state = try {
-            SWRState.Fresh(withContext(isolation) { revalidateSingleFlight(key, serializer, intent, seen(cached, forceRevalidate), fetch) })
+            SWRState.Fresh(withContext(isolation) { revalidateSingleFlight(key, serializer, epoch, intent, seen(cached, forceRevalidate), fetch) })
         } catch (cancellation: CancellationException) {
             throw cancellation
         } catch (error: Exception) {
+            // After a sign-out neither the failure nor the last known value of the account before goes into a cleared store.
+            if (sessionEpoch != epoch) return@flow
             SWRState.Failed(error as? HLError ?: HLError.Unknown(error.toString()), lastKnown = cached?.value)
         }
         emit(state)
@@ -143,7 +152,7 @@ class SWRCoordinator(
     ): Flow<SWRState<T>> = observe(key, serializer<T>(), forceRevalidate, intent, fetch)
 
     /** Decoding a year of readings takes a while. It does not hold up the others. */
-    private suspend fun <T : Any> storedRow(key: CacheKey, serializer: KSerializer<T>): Cached<T>? {
+    internal suspend fun <T : Any> storedRow(key: CacheKey, serializer: KSerializer<T>): Cached<T>? {
         val raw = withContext(isolation) { cache().readPayload(key) } ?: return null
         val value = withContext(Dispatchers.Default) { SWRCache.decodePayload(raw.value, key, serializer) } ?: return null
         return Cached(value, raw.updatedAt)
@@ -155,10 +164,13 @@ class SWRCoordinator(
     private suspend fun <T : Any> revalidateSingleFlight(
         key: CacheKey,
         serializer: KSerializer<T>,
+        epoch: Int,
         intent: RefreshIntent = RefreshIntent.system,
         servesRowFresherThan: Seen? = null,
         fetch: suspend () -> T,
     ): T {
+        // The caller's session, taken when it started: one that ended while the caller looked at its row asks the server for nothing.
+        requireSession(epoch, key)
         if (servesRowFresherThan != null) {
             fresherRow(key, serializer, than = servesRowFresherThan.updatedAt)?.let { row ->
                 logRefresh(mode = "served", key)
@@ -166,8 +178,6 @@ class SWRCoordinator(
             }
         }
         val hash = key.persistentHash
-        // Before the fetch, so a sign-out during it is noticed.
-        val epoch = sessionEpoch
         val onStack = currentCoroutineContext()[KeysOnStack]?.keys.orEmpty()
         if (hash in onStack) return fetchAndWriteThrough(key, serializer, epoch, fetch)
         val existing = inflight[hash]
@@ -222,8 +232,11 @@ class SWRCoordinator(
 
     suspend inline fun <reified T : Any> writeThrough(key: CacheKey, value: T) = writeThrough(key, serializer<T>(), value)
 
-    /** Only what is stored. Asks nobody. */
-    suspend fun <T : Any> peek(key: CacheKey, serializer: KSerializer<T>): Cached<T>? = withContext(isolation) { cache().read(key, serializer) }
+    /** Only what is stored. Asks nobody. Null after a sign-out while the row was read: it belongs to the account before. */
+    suspend fun <T : Any> peek(key: CacheKey, serializer: KSerializer<T>): Cached<T>? = withContext(isolation) {
+        val epoch = sessionEpoch
+        storedRow(key, serializer).takeIf { epoch == sessionEpoch }
+    }
 
     suspend inline fun <reified T : Any> peek(key: CacheKey): Cached<T>? = peek(key, serializer<T>())
 
@@ -234,10 +247,14 @@ class SWRCoordinator(
         forceRevalidate: Boolean = false,
         fetch: suspend () -> T,
     ): T = withContext(isolation) {
-        val cached = landedRow<T>(key) ?: cache().read(key, serializer)
+        val epoch = sessionEpoch
+        val cached = landedRow<T>(key) ?: storedRow(key, serializer)
+        requireSession(epoch, key)
         if (!forceRevalidate && cached != null && !cached.isStale(per = key)) return@withContext cached.value
-        if (cached != null && !reachability.isCurrentlyOnline()) return@withContext cached.value
-        revalidateSingleFlight(key, serializer, servesRowFresherThan = seen(cached, forceRevalidate), fetch = fetch)
+        val isOnline = reachability.isCurrentlyOnline()
+        requireSession(epoch, key)
+        if (cached != null && !isOnline) return@withContext cached.value
+        revalidateSingleFlight(key, serializer, epoch, servesRowFresherThan = seen(cached, forceRevalidate), fetch = fetch)
     }
 
     suspend inline fun <reified T : Any> fetchCachingFirst(

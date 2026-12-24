@@ -28,6 +28,7 @@ import dev.healthlog.android.util.UserDefaults
 import dev.healthlog.android.util.WireDate
 import dev.healthlog.android.util.addingTimeInterval
 import dev.healthlog.android.util.iso8601
+import dev.healthlog.android.util.tryOrNull
 import dev.healthlog.android.widgetshared.ResolvedDoseLedger
 import java.time.Instant
 import java.time.ZoneId
@@ -176,18 +177,30 @@ class MedicationsRepository(
     suspend fun replayUpdate(id: String, patch: MedicationPatch, idempotencyKey: String): Medication =
         putMedication(id, patch, IdempotencyKey(idempotencyKey)).also { invalidateAfterMedicationReplay() }
 
+    /** Switches the medication off and keeps its history. `DELETE` would erase it with every dose ever recorded for it. */
+    suspend fun archive(id: String): Medication = update(id, archivePatch)
+
     /**
-     * To the archive, as `unarchive` brings it back. iOS 1.7 sends `DELETE`
-     * here and takes it for the same; the server erases the medication with
-     * every dose ever recorded for it.
+     * Takes back an archiving still in the queue. True when it never left the
+     * device. One without an answer is taken back too, or it would go out again
+     * after the restore; the answer is then false, because the server may have it
+     * and needs the restore.
      */
-    suspend fun delete(id: String) {
-        update(id, archived)
+    suspend fun withdrawQueuedArchive(id: String): Boolean {
+        val outcome = outbox.withdrawPending { op ->
+            when (op.kind) {
+                OutboxKind.updateMedication ->
+                    tryOrNull { OutboxQueue.Payloads.decode<OutboxQueue.Payloads.UpdateMedication>(op.payload) }?.let { it.id == id && it.patch.isArchive } ?: false
+                OutboxKind.deleteMedication -> tryOrNull { OutboxQueue.Payloads.decode<OutboxQueue.Payloads.DeleteMedication>(op.payload) }?.id == id
+                else -> false
+            }
+        }
+        return outcome == PendingWithdrawal.Withdrawn(mayHaveLanded = false)
     }
 
     /** A deletion an earlier build left in the queue meant the archive as well. */
-    suspend fun replayDelete(id: String, idempotencyKey: String) {
-        replayUpdate(id, archived, idempotencyKey)
+    suspend fun replayArchive(id: String, idempotencyKey: String) {
+        replayUpdate(id, archivePatch, idempotencyKey)
     }
 
     // MARK: - Intake retro-mutate
@@ -196,8 +209,13 @@ class MedicationsRepository(
      * Puts a recorded dose right: its time, taken or skipped, its slot, its site.
      * The row has to be the one the page [shown] shows, see [SeenIntake].
      */
-    suspend fun updateIntake(medicationId: String, eventId: String, patch: IntakePatch, shown: SeenIntake): MedicationIntake {
-        val idempotencyKey = IdempotencyKey()
+    suspend fun updateIntake(
+        medicationId: String,
+        eventId: String,
+        patch: IntakePatch,
+        shown: SeenIntake,
+        idempotencyKey: IdempotencyKey = IdempotencyKey(),
+    ): MedicationIntake {
         val seen = standing(eventId, shown)
         suspend fun send(): MedicationIntake {
             // A skip takes a dose out of the record, so for it no reading is recent enough.
@@ -402,6 +420,10 @@ class MedicationsRepository(
         val clearsEndsOn: Boolean = false,
         val clearsDosesPerUnit: Boolean = false,
     ) {
+        /** Whether this only switches the medication off, see [archive]. */
+        internal val isArchive: Boolean
+            get() = this == archivePatch
+
         internal object Serializer : HandWrittenCodable<MedicationPatch>("MedicationPatch") {
             override fun init(c: KeyedDecodingContainer) = MedicationPatch(
                 name = c.decodeIfPresent<String>("name"),
@@ -532,7 +554,8 @@ class MedicationsRepository(
         /** The longest span the server answers. */
         const val doseHistoryMaxWindowDays = 366
 
-        private val archived = MedicationPatch(active = false)
+        /** What archiving writes. */
+        internal val archivePatch = MedicationPatch(active = false)
     }
 }
 

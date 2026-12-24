@@ -173,9 +173,10 @@ private suspend fun MedicationsStore.intakeIsGoneFromToday(
     bumpMutationGeneration()
     forgetTake(takenBack, slotAt = takenBack.slotAt)
     todayIntakes = fresh
+    contract.todayListDay = accountDayKey
     onIntakesDidChange?.invoke()
     swr?.let {
-        it.writeThrough(todayIntakesKey, todayIntakes)
+        writeTodayThrough(it)
         if (authenticatedEffectIsCurrent(sessionLease)) it.invalidate(intakeSiblingKeys)
     }
     return true

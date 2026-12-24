@@ -60,6 +60,13 @@ internal interface OutboxOperationDao {
     @Query("UPDATE outbox_operations SET clientEntityId = :to WHERE clientEntityId = :from")
     suspend fun remapEntity(from: String, to: String): Int
 
+    /** All attempts again, and nothing noted. */
+    @Query(
+        "UPDATE outbox_operations SET attempts = 0, lastAttemptAt = NULL, lastError = NULL " +
+            "WHERE clientEntityId = :entity AND deadLettered = 0 AND kindRaw IN (:kinds)",
+    )
+    suspend fun startAnew(entity: String, kinds: List<String>)
+
     @Query("DELETE FROM outbox_operations")
     suspend fun deleteAll()
 

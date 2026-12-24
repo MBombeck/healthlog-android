@@ -57,6 +57,10 @@ class IllnessStore(private val repository: IllnessRepository, private val undo: 
 
     /** Counts the requests, so an older answer never takes the place of a newer one. */
     private var insightsRequest = 0
+
+    /** The same for the two reads of the selected episode: the end of an old one, its cancellation included, says nothing about the episode on screen. */
+    private var dayLogsRequest = 0
+    private var correlationRequest = 0
     var dayLogTimelineState: IllnessDayLogTimelineState by mutableStateOf(IllnessDayLogTimelineState.Empty)
         private set
     var isLoading by mutableStateOf(false)
@@ -74,6 +78,19 @@ class IllnessStore(private val repository: IllnessRepository, private val undo: 
     var lastErrorWasChronicNoResolve by mutableStateOf(false)
         private set
     private var isReloading = false
+
+    /**
+     * Whether an illness that is not chronic is open, from a fresh read that
+     * leaves the state of the store alone. Null when the list could not be read;
+     * false while the module is off.
+     */
+    suspend fun hasOpenNonChronicEpisode(): Boolean? = try {
+        repository.episodes(includeResolved = false).any { it.isActive && it.lifecycle != IllnessLifecycle.chronicOngoing }
+    } catch (cancellation: CancellationException) {
+        throw cancellation
+    } catch (error: Exception) {
+        if (IllnessRepository.isIllnessDisabled(error)) false else null
+    }
 
     val hasActiveEpisode: Boolean
         get() = episodes.any { it.isActive }
@@ -147,6 +164,7 @@ class IllnessStore(private val repository: IllnessRepository, private val undo: 
         dayLogsByDate = emptyMap()
         dayLogTimelineState = IllnessDayLogTimelineState.Empty
         loadDayLogs(episodeId = episode.id)
+        if (selectedEpisode?.id != episode.id) return
         loadCorrelation(episodeId = episode.id)
     }
 
@@ -155,13 +173,18 @@ class IllnessStore(private val repository: IllnessRepository, private val undo: 
         if (OutboxQueue.isProvisionalEntityID(episodeId)) return
         dayLogsByDate = emptyMap()
         dayLogTimelineState = IllnessDayLogTimelineState.Loading
+        dayLogsRequest += 1
+        val request = dayLogsRequest
         try {
-            dayLogsByDate = repository.dayLogs(episodeId = episodeId).dayLogs.associateBy { it.date }
+            val list = repository.dayLogs(episodeId = episodeId)
+            if (request != dayLogsRequest) return
+            dayLogsByDate = list.dayLogs.associateBy { it.date }
             val sorted = sortedDayLogs()
             dayLogTimelineState = if (sorted.isEmpty()) IllnessDayLogTimelineState.Empty else IllnessDayLogTimelineState.Loaded(sorted)
         } catch (cancellation: CancellationException) {
             throw cancellation
         } catch (error: Exception) {
+            if (request != dayLogsRequest || error is HLError.Canceled) return
             if (IllnessRepository.isIllnessDisabled(error)) applyError(error) else dayLogTimelineState = IllnessDayLogTimelineState.Error
         }
     }
@@ -172,14 +195,19 @@ class IllnessStore(private val repository: IllnessRepository, private val undo: 
     suspend fun loadCorrelation(episodeId: String) {
         if (OutboxQueue.isProvisionalEntityID(episodeId)) return
         isLoadingCorrelation = true
+        correlationRequest += 1
+        val request = correlationRequest
         try {
-            correlation = repository.correlation(episodeId = episodeId)
+            val answer = repository.correlation(episodeId = episodeId)
+            if (request != correlationRequest) return
+            correlation = answer
         } catch (cancellation: CancellationException) {
             throw cancellation
         } catch (error: Exception) {
+            if (request != correlationRequest || error is HLError.Canceled) return
             if (IllnessRepository.isIllnessDisabled(error)) applyError(error) else correlation = null
         } finally {
-            isLoadingCorrelation = false
+            if (request == correlationRequest) isLoadingCorrelation = false
         }
     }
 
@@ -322,6 +350,8 @@ class IllnessStore(private val repository: IllnessRepository, private val undo: 
 
     override fun clearOnLogout() {
         clearContent()
+        dayLogsRequest += 1
+        correlationRequest += 1
         // iOS leaves the state of the summary; the next account would read it as its own.
         insightsRequest += 1
         isLoadingInsights = false

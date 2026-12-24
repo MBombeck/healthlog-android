@@ -469,7 +469,6 @@ class AppContainer(
         kind = kind,
         measurementsRepo = measurementsRepo,
         insightsRepo = metricInsightsRepo,
-        consentGate = ::statusFamilyConsent,
         heightCmProvider = { settingsStore.profile?.heightCm },
         // The latest one is the server's. Only the page of the body mass index asks.
         serverBMIProvider = if (kind == MetricKind.bmi) {

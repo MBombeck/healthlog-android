@@ -14,6 +14,7 @@ import examples  # noqa: E402
 import forbidden  # noqa: E402
 import portmap  # noqa: E402
 import source  # noqa: E402
+import strings  # noqa: E402
 
 SWIFT = '''// A comment
 public struct Row: Codable {
@@ -333,6 +334,29 @@ class Examples(unittest.TestCase):
         text = "// region a\n    one\n    // region b\n    two\n    // endregion\n// endregion\n"
         self.assertEqual(examples.region(text, "a"), "one\ntwo")
         self.assertEqual(examples.region(text, "b"), "two")
+
+
+
+class Corrections(unittest.TestCase):
+    def test_a_choice_follows_the_number_before_it(self):
+        unit = strings.corrected("Из %1$@ за {последний|последние|последние} %2$lld {день|дня|дней}")
+        (_, forms), = strings.entries("insights.provenance %@ %lld", unit, 2)[0]
+        self.assertEqual(strings.entries("insights.provenance %@ %lld", unit, 2)[1], [2])
+        self.assertEqual(forms["one"], "Из %1$s за последний %2$s день")
+        self.assertEqual(forms["many"], "Из %1$s за последние %2$s дней")
+        self.assertEqual(forms["other"], forms["few"])
+        self.assertEqual(strings.corrected("%lld {seizure is|seizures are} listed")["variations"]["plural"]["one"], {"stringUnit": {"value": "%lld seizure is listed"}})
+
+    def test_a_correction_ends_when_ios_says_something_else(self):
+        def catalogue(text):
+            return {"a": {"localizations": {"ru": {"stringUnit": {"state": "translated", "value": text}}}}}
+
+        corrections = {"a": {"why": "wrong", "ru": {"ios": "Период", "text": "Менструация"}}}
+        texts = catalogue("Период")
+        strings.correct(texts, corrections)
+        self.assertEqual(texts["a"]["localizations"]["ru"], {"stringUnit": {"value": "Менструация"}})
+        with self.assertRaises(SystemExit):
+            strings.correct(catalogue("Менструация"), corrections)
 
 
 if __name__ == "__main__":

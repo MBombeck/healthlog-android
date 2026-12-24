@@ -38,19 +38,19 @@
     <plurals name="t_messages_b8bd"><item quantity="one">1 bericht</item><item quantity="other">%1$s berichten</item></plurals>
     <string name="t_of_points_earned_5de5">%1$s van %2$s punten behaald</string>
     <string name="t_of_5_97e9">%1$s van 5</string>
-    <string name="t_of_your_vitals_are_outside_their_usual_r_1a5a">%1$s van je vitale waarden liggen vandaag buiten hun gebruikelijke bereik.</string>
+    <plurals name="t_of_your_vitals_are_outside_their_usual_r_1a5a"><item quantity="one">%1$s van je vitale waarden liggen vandaag buiten hun gebruikelijke bereik.</item><item quantity="other">%1$s van je vitale waarden liggen vandaag buiten hun gebruikelijke bereik.</item></plurals>
     <string name="t_over_1609">%1$s boven %2$s</string>
-    <string name="t_percent_aa3a">%1$s procent</string>
-    <string name="t_percent_of_measurements_in_range_cac0">%1$s procent van de metingen binnen bereik</string>
-    <string name="t_percent_of_measurements_in_range_over_6830">%1$s procent van de metingen binnen bereik over %2$s</string>
-    <string name="t_percent_progress_478a">%1$s procent voortgang</string>
+    <plurals name="t_percent_aa3a"><item quantity="one">%1$s procent</item><item quantity="other">%1$s procent</item></plurals>
+    <plurals name="t_percent_of_measurements_in_range_cac0"><item quantity="one">%1$s procent van de metingen binnen bereik</item><item quantity="other">%1$s procent van de metingen binnen bereik</item></plurals>
+    <plurals name="t_percent_of_measurements_in_range_over_6830"><item quantity="one">%1$s procent van de metingen binnen bereik over %2$s</item><item quantity="other">%1$s procent van de metingen binnen bereik over %2$s</item></plurals>
+    <plurals name="t_percent_progress_478a"><item quantity="one">%1$s procent voortgang</item><item quantity="other">%1$s procent voortgang</item></plurals>
     <plurals name="t_points_3d31"><item quantity="one">%1$s punt</item><item quantity="other">%1$s punten</item></plurals>
     <string name="t_still_open_fff6">%1$s nog open</string>
     <plurals name="t_values_c7f6"><item quantity="one">%1$s waarde</item><item quantity="other">%1$s waarden</item></plurals>
     <string name="t_visible_silent_77bf">%1$s zichtbaar, %2$s stil</string>
     <plurals name="t_weeks_62b4"><item quantity="one">%1$s week</item><item quantity="other">%1$s weken</item></plurals>
-    <string name="t_yr_above_your_age_e9e8">%1$s jr boven je leeftijd</string>
-    <string name="t_yr_below_your_age_55c7">%1$s jr onder je leeftijd</string>
+    <plurals name="t_yr_above_your_age_e9e8"><item quantity="one">%1$s jr boven je leeftijd</item><item quantity="other">%1$s jr boven je leeftijd</item></plurals>
+    <plurals name="t_yr_below_your_age_55c7"><item quantity="one">%1$s jr onder je leeftijd</item><item quantity="other">%1$s jr onder je leeftijd</item></plurals>
     <string name="t_day_streak_b115">Reeks van %1$s dagen</string>
     <string name="t_cca5">%1$s u %2$s min</string>
     <string name="t_ce04">+%1$s</string>
@@ -206,7 +206,7 @@
     <string name="t_balanced_for_you_ef69">Voor jou in balans</string>
     <string name="t_base_url_https_736b">Basis-URL (https)</string>
     <plurals name="t_based_on_days_2a94"><item quantity="one">Gebaseerd op %1$s dag</item><item quantity="other">Gebaseerd op %1$s dagen</item></plurals>
-    <string name="t_based_on_days_r_1fa5">Gebaseerd op %1$s dagen, r = %2$s (%3$s)</string>
+    <plurals name="t_based_on_days_r_1fa5"><item quantity="one">Gebaseerd op %1$s dagen, r = %2$s (%3$s)</item><item quantity="other">Gebaseerd op %1$s dagen, r = %2$s (%3$s)</item></plurals>
     <string name="t_baseline_cc9e">Uitgangswaarde</string>
     <string name="t_basketball_3530">Basketbal</string>
     <string name="t_bedtime_57f8">Bedtijd</string>
@@ -272,9 +272,9 @@
     <string name="t_cardio_d671">Cardio</string>
     <string name="t_cardio_fitness_2026">Cardiofitheid</string>
     <string name="t_cardio_fitness_needs_an_outdoor_workout_d119">Cardiofitness vereist een training buiten</string>
-    <string name="t_cardio_fitness_of_someone_yr_younger_8e17">Cardiofitness van iemand die ~%1$s jr jonger is</string>
+    <plurals name="t_cardio_fitness_of_someone_yr_younger_8e17"><item quantity="one">Cardiofitness van iemand die ~%1$s jr jonger is</item><item quantity="other">Cardiofitness van iemand die ~%1$s jr jonger is</item></plurals>
     <string name="t_cardio_fitness_typical_for_your_age_0709">Cardiofitness typisch voor je leeftijd</string>
-    <string name="t_cardio_fitness_yr_above_your_age_8cdb">Cardiofitness ~%1$s jr boven je leeftijd</string>
+    <plurals name="t_cardio_fitness_yr_above_your_age_8cdb"><item quantity="one">Cardiofitness ~%1$s jr boven je leeftijd</item><item quantity="other">Cardiofitness ~%1$s jr boven je leeftijd</item></plurals>
     <string name="t_cardio_load_b89f">Cardiobelasting</string>
     <string name="t_cardio_recovery_6ae4">Hartslagherstel</string>
     <string name="t_category_292c">Categorie</string>
@@ -575,7 +575,7 @@
     <string name="t_estimated_workout_effort_66cc">Geschatte trainingsinspanning</string>
     <string name="t_events_8d14">Gebeurtenissen</string>
     <string name="t_events_0fff">Gebeurtenissen: %1$s</string>
-    <string name="t_every_weeks_b1b3">Elke %1$s weken</string>
+    <plurals name="t_every_weeks_b1b3"><item quantity="one">Elke %1$s weken</item><item quantity="other">Elke %1$s weken</item></plurals>
     <string name="t_every_metric_returns_to_its_original_ord_f687">Elke meetwaarde krijgt weer de oorspronkelijke volgorde: Apple Health, dan Withings, dan handmatig.</string>
     <string name="t_every_metric_returns_to_its_recommended_813b">Elke meetwaarde krijgt weer de aanbevolen standaardvolgorde.</string>
     <string name="t_every_reading_newest_first_5411">Elke meting, nieuwste eerst</string>
@@ -621,7 +621,7 @@
     <string name="t_format_2f34">Formaat</string>
     <string name="t_four_pillars_blood_pressure_on_target_we_e42b">Vier pijlers: bloeddruk binnen doel, gewichtstrend, stabiliteit van stemming en therapietrouw. Ontbrekende pijlers worden naar verhouding over de aanwezige verdeeld, zodat de score nooit iets anders zegt dan wat echt is gemeten.</string>
     <string name="t_from_2181">Van</string>
-    <string name="t_from_relationships_checked_these_are_ass_a7ee">Uit %1$s onderzochte relaties. Dit zijn verbanden, geen oorzaken.</string>
+    <plurals name="t_from_relationships_checked_these_are_ass_a7ee"><item quantity="one">Uit %1$s onderzochte relaties. Dit zijn verbanden, geen oorzaken.</item><item quantity="other">Uit %1$s onderzochte relaties. Dit zijn verbanden, geen oorzaken.</item></plurals>
     <string name="t_from_the_server_today_e239">Voor vandaag geladen</string>
     <string name="t_from_your_whoop_recovery_descriptive_not_98a9">Op basis van je WHOOP-herstel. Beschrijvend, geen klinische maat voor herstel.</string>
     <string name="t_full_backup_json_csv_b178">Volledige reservekopie (JSON / CSV)</string>
@@ -908,7 +908,7 @@
     <string name="t_modules_76c8">Modules</string>
     <string name="t_month_310c">Maand</string>
     <string name="t_mood_780f">Stemming</string>
-    <string name="t_mood_on_days_with_without_difference_bas_5066">Stemming %1$s op dagen met %2$s, %3$s zonder. %4$s verschil, gebaseerd op %5$s dagen per kant. Betrouwbaarheid: %6$s.</string>
+    <plurals name="t_mood_on_days_with_without_difference_bas_5066"><item quantity="one">Stemming %1$s op dagen met %2$s, %3$s zonder. %4$s verschil, gebaseerd op %5$s dagen per kant. Betrouwbaarheid: %6$s.</item><item quantity="other">Stemming %1$s op dagen met %2$s, %3$s zonder. %4$s verschil, gebaseerd op %5$s dagen per kant. Betrouwbaarheid: %6$s.</item></plurals>
     <string name="t_mood_achievements_8cfd">Stemming en prestaties</string>
     <string name="t_mood_1_5_e953">Stemming (1 tot 5)</string>
     <string name="t_mood_csv_f9c9">Stemming (CSV)</string>
@@ -1051,7 +1051,7 @@
     <string name="t_older_0328">Ouder</string>
     <string name="t_on_1300">Aan</string>
     <string name="t_on_device_no_cloud_no_recording_of_the_c_2b49">Op het apparaat: geen cloud, het gesprek wordt niet bewaard na de huidige sessie.</string>
-    <string name="t_on_worse_days_your_averaged_on_better_da_036d">Op dagen met een slechtere score voor %1$s lag %2$s gemiddeld op %3$s, op betere dagen op %4$s. Gebaseerd op telkens %5$s dagen. Betrouwbaarheid: %6$s.</string>
+    <plurals name="t_on_worse_days_your_averaged_on_better_da_036d"><item quantity="one">Op dagen met een slechtere score voor %1$s lag %2$s gemiddeld op %3$s, op betere dagen op %4$s. Gebaseerd op telkens %5$s dagen. Betrouwbaarheid: %6$s.</item><item quantity="other">Op dagen met een slechtere score voor %1$s lag %2$s gemiddeld op %3$s, op betere dagen op %4$s. Gebaseerd op telkens %5$s dagen. Betrouwbaarheid: %6$s.</item></plurals>
     <string name="t_on_your_worse_days_your_tended_to_run_hi_e94f">Op dagen met een slechtere score voor %1$s lag %2$s meestal hoger.</string>
     <string name="t_on_your_worse_days_your_tended_to_run_lo_843d">Op dagen met een slechtere score voor %1$s lag %2$s meestal lager.</string>
     <string name="t_on_device_e624">Op het apparaat</string>
@@ -1731,7 +1731,7 @@
     <plurals name="t_you_ve_taken_of_doses_today_cae5"><item quantity="one">Je hebt vandaag %1$s van de %2$s dosis ingenomen.</item><item quantity="other">Je hebt vandaag %1$s van de %2$s doses ingenomen.</item></plurals>
     <plurals name="t_you_ve_taken_all_of_today_s_doses_43f4"><item quantity="one">Je hebt de %1$s dosis van vandaag ingenomen.</item><item quantity="other">Je hebt alle %1$s doses van vandaag ingenomen.</item></plurals>
     <string name="aboutme_body_age">Leeftijd</string>
-    <string name="aboutme_body_agevalue">%1$s jaar</string>
+    <plurals name="aboutme_body_agevalue"><item quantity="one">%1$s jaar</item><item quantity="other">%1$s jaar</item></plurals>
     <string name="aboutme_body_dateofbirth">Geboortedatum</string>
     <string name="aboutme_body_editinprofile">Bewerken in profiel</string>
     <string name="aboutme_body_footer">Je gewicht komt uit je metingen.</string>
@@ -1754,7 +1754,7 @@
     <string name="account_deletionpending_signin_nodate">Dit account staat gepland voor verwijdering en is vergrendeld. Een beheerder kan het verwijderen ongedaan maken tot het is afgerond.</string>
     <string name="achievement_a11y_prefix">Prestatie</string>
     <string name="t_achievement_share_nopoints_b814">🏆 HealthLog: ik heb “%1$s” behaald.</string>
-    <string name="t_achievement_share_withpoints_d647">🏆 HealthLog: ik heb “%1$s” behaald (+%2$s punten).</string>
+    <plurals name="t_achievement_share_withpoints_d647"><item quantity="one">🏆 HealthLog: ik heb “%1$s” behaald (+%2$s punten).</item><item quantity="other">🏆 HealthLog: ik heb “%1$s” behaald (+%2$s punten).</item></plurals>
     <string name="achievements_title">Prestaties</string>
     <string name="t_active_energy_4320">actieve energie</string>
     <string name="admin_pushrelay_enable">Aanzetten</string>
@@ -1987,7 +1987,7 @@
     <string name="chart_axis_scale_linear">Lineair</string>
     <string name="chart_axis_scale_logarithmic">Logaritmisch</string>
     <string name="chart_axis_y_label">Y-as</string>
-    <string name="t_chart_card_rawcapped_5a26">Je ziet de %1$s nieuwste waarden, oudere uit deze periode staan hier niet.</string>
+    <plurals name="t_chart_card_rawcapped_5a26"><item quantity="one">Je ziet de %1$s nieuwste waarden, oudere uit deze periode staan hier niet.</item><item quantity="other">Je ziet de %1$s nieuwste waarden, oudere uit deze periode staan hier niet.</item></plurals>
     <string name="t_chart_hero_change_firsttolastday_a11y_5cb3">Verandering van de eerste tot de laatste dag in de periode: %1$s %2$s</string>
     <string name="t_chart_hero_change_systolic_2d1e">Sys. %1$s</string>
     <string name="chart_insufficient_onepoint">Nog één meting, dan verschijnt hier het verloop.</string>
@@ -2728,9 +2728,9 @@
     <string name="documents_trash_removeson_part">wordt op %1$s definitief verwijderd</string>
     <string name="documents_trash_restore">Herstellen</string>
     <string name="documents_trash_restoreduplicate">Er is al een identiek document opgeslagen, dus deze kopie kan niet worden hersteld.</string>
-    <string name="documents_trash_subtitle">Verwijderde documenten blijven hier %1$s dagen en worden daarna definitief verwijderd.</string>
+    <plurals name="documents_trash_subtitle"><item quantity="one">Verwijderde documenten blijven hier %1$s dagen en worden daarna definitief verwijderd.</item><item quantity="other">Verwijderde documenten blijven hier %1$s dagen en worden daarna definitief verwijderd.</item></plurals>
     <string name="documents_trash_title">Recent verwijderd</string>
-    <string name="documents_trash_truncated">Je ziet de %1$s laatst verwijderde documenten, oudere staan hier niet.</string>
+    <plurals name="documents_trash_truncated"><item quantity="one">Je ziet de %1$s laatst verwijderde documenten, oudere staan hier niet.</item><item quantity="other">Je ziet de %1$s laatst verwijderde documenten, oudere staan hier niet.</item></plurals>
     <string name="documents_upload_browse">Kies een bestand</string>
     <string name="documents_upload_heading">Document toevoegen</string>
     <string name="documents_upload_partial">%1$s van %2$s bestanden toegevoegd.</string>
@@ -2780,7 +2780,7 @@
     <string name="environment_coverage_section">Weergegevens</string>
     <string name="environment_empty_subtitle">Stel in de webinstellingen een thuislocatie in, zodat weergegevens worden vastgelegd.</string>
     <string name="environment_empty_title">Nog geen omgevingsgegevens</string>
-    <string name="t_environment_fetchfailed_many_8bc3">De laatste %1$s weerupdates op de achtergrond zijn mislukt, het laatst %2$s.</string>
+    <plurals name="t_environment_fetchfailed_many_8bc3"><item quantity="one">De laatste %1$s weerupdates op de achtergrond zijn mislukt, het laatst %2$s.</item><item quantity="other">De laatste %1$s weerupdates op de achtergrond zijn mislukt, het laatst %2$s.</item></plurals>
     <string name="t_environment_fetchfailed_one_5b7a">De laatste weerupdate op de achtergrond is mislukt (%1$s).</string>
     <string name="environment_home_section">Thuislocatie</string>
     <string name="t_environment_home_since_597b">Actief sinds %1$s</string>
@@ -3446,7 +3446,7 @@
     <string name="t_insights_correlation_headline_overnight_0824">Meer %1$s \'s nachts gaat vaak samen met meer %2$s die nacht</string>
     <string name="t_insights_correlation_headline_sameday_le_c0ee">Meer %1$s op de dag en de dag ervoor gaat vaak samen met minder %2$s</string>
     <string name="t_insights_correlation_headline_sameday_mo_3df4">Meer %1$s op de dag en de dag ervoor gaat vaak samen met meer %2$s</string>
-    <string name="t_insights_correlation_statline_notier_f46c">Op basis van %1$s dagen, r = %2$s</string>
+    <plurals name="t_insights_correlation_statline_notier_f46c"><item quantity="one">Op basis van %1$s dagen, r = %2$s</item><item quantity="other">Op basis van %1$s dagen, r = %2$s</item></plurals>
     <string name="insights_correlations_detail_openmetric">%1$s openen</string>
     <string name="insights_correlations_followup">Toon details</string>
     <string name="insights_correlations_loadfailed">De verbanden in je gegevens konden niet worden geladen.</string>
@@ -3526,7 +3526,7 @@
     <string name="t_insights_intraday_a11y_withbaseline_b4ad">%1$s metingen tussen %2$s. Rustreferentie %3$s bpm.</string>
     <string name="insights_intraday_baseline">Rust</string>
     <string name="insights_intraday_caption">Je hartslag gedurende de dag, gemiddeld per 10 minuten.</string>
-    <string name="t_insights_intraday_coverage_many_8a60">Gebaseerd op %1$s metingen verspreid over %2$s u.</string>
+    <plurals name="t_insights_intraday_coverage_many_8a60"><item quantity="one">Gebaseerd op %1$s metingen verspreid over %2$s u.</item><item quantity="other">Gebaseerd op %1$s metingen verspreid over %2$s u.</item></plurals>
     <string name="t_insights_intraday_coverage_one_cc25">Gebaseerd op 1 meting verspreid over %1$s u.</string>
     <string name="insights_intraday_empty">Nog niet genoeg hartslagmetingen voor deze dag om het verloop te tonen.</string>
     <string name="insights_intraday_hourlynote">Je ziet het uurgemiddelde van deze dag. Recente dagen tonen de volledige details per 10 minuten.</string>
@@ -3546,7 +3546,7 @@
     <string name="insights_laboverlay_choose">Labuitslag tonen</string>
     <string name="t_insights_laboverlay_empty_876a">Geen waarde voor %1$s in deze periode.</string>
     <string name="insights_laboverlay_error">De labuitslag kon niet worden geladen.</string>
-    <string name="t_insights_laboverlay_excluded_310c">%1$s waarden in een andere eenheid zijn niet ingetekend.</string>
+    <plurals name="t_insights_laboverlay_excluded_310c"><item quantity="one">%1$s waarden in een andere eenheid zijn niet ingetekend.</item><item quantity="other">%1$s waarden in een andere eenheid zijn niet ingetekend.</item></plurals>
     <string name="insights_laboverlay_excluded_one">1 waarde in een andere eenheid is niet ingetekend.</string>
     <string name="insights_laboverlay_nomarkers">Nog geen labuitslagen met een getal</string>
     <string name="insights_laboverlay_none">Geen</string>
@@ -3614,7 +3614,7 @@
     <string name="insights_overview_review_month">Deze maand</string>
     <string name="insights_overview_review_title">Terugblik</string>
     <string name="insights_overview_review_week">Deze week</string>
-    <string name="t_insights_provenance_1b1c">Uit %1$s van de afgelopen %2$s dagen</string>
+    <plurals name="t_insights_provenance_1b1c"><item quantity="one">Uit %1$s van de afgelopen %2$s dagen</item><item quantity="other">Uit %1$s van de afgelopen %2$s dagen</item></plurals>
     <string name="t_insights_provenance_recovery_device_188e">overgenomen uit %1$s</string>
     <string name="insights_provenance_recovery_hrv">geschat op basis van je hartslagvariabiliteit</string>
     <string name="insights_provenance_recovery_whoop">overgenomen van je WHOOP-herstelscore</string>
@@ -3650,7 +3650,7 @@
     <string name="insights_sametimebaseline_typical">Gebruikelijk</string>
     <string name="t_insights_score_laston_7033">Laatst %1$s op %2$s</string>
     <string name="t_insights_score_valuesfrom_444e">Waarden van %1$s</string>
-    <string name="t_insights_scoredetail_bars_summary_c1c2">%1$s dagwaarden, de gekozen dag gemarkeerd</string>
+    <plurals name="t_insights_scoredetail_bars_summary_c1c2"><item quantity="one">%1$s dagwaarden, de gekozen dag gemarkeerd</item><item quantity="other">%1$s dagwaarden, de gekozen dag gemarkeerd</item></plurals>
     <string name="t_insights_scoredetail_coverage_bf03">%1$s van %2$s waarden</string>
     <string name="t_insights_scoredetail_fastingglucose_56ef">Nuchtere glucose: %1$s %2$s</string>
     <string name="insights_scoredetail_method">Berekening</string>
@@ -3675,10 +3675,10 @@
     <string name="t_insights_scoredetail_window_5286">%1$s d</string>
     <string name="t_insights_scoredetail_window_days_9fdd">%1$s dagen</string>
     <string name="insights_scoredetail_window_lastday">Laatste dag</string>
-    <string name="t_insights_scoredetail_window_lastdayagain_7518">Laatste dag tegen %1$s dagen</string>
+    <plurals name="t_insights_scoredetail_window_lastdayagain_7518"><item quantity="one">Laatste dag tegen %1$s dagen</item><item quantity="other">Laatste dag tegen %1$s dagen</item></plurals>
     <string name="insights_scoredetail_window_lastnight">Afgelopen nacht</string>
-    <string name="t_insights_scoredetail_window_lastnightaga_5801">Afgelopen nacht tegen %1$s nachten</string>
-    <string name="t_insights_scoredetail_window_nights_671f">%1$s nachten</string>
+    <plurals name="t_insights_scoredetail_window_lastnightaga_5801"><item quantity="one">Afgelopen nacht tegen %1$s nachten</item><item quantity="other">Afgelopen nacht tegen %1$s nachten</item></plurals>
+    <plurals name="t_insights_scoredetail_window_nights_671f"><item quantity="one">%1$s nachten</item><item quantity="other">%1$s nachten</item></plurals>
     <string name="insights_scoredetail_windowpicker">Periode</string>
     <string name="t_insights_scores_cycledayof_58c3">Dag %1$s van %2$s</string>
     <string name="insights_scores_devicenofactors">Deze waarde komt kant-en-klaar van je apparaat. Losse factoren levert het niet mee.</string>
@@ -4249,7 +4249,7 @@
     <string name="life_auditc_saved">Antwoorden opgeslagen</string>
     <string name="life_auditc_start">Vragen beantwoorden</string>
     <string name="life_auditc_submit">Antwoorden opslaan</string>
-    <string name="t_life_derived_activityminutes_8290">%1$s minuten per week.</string>
+    <plurals name="t_life_derived_activityminutes_8290"><item quantity="one">%1$s minuten per week.</item><item quantity="other">%1$s minuten per week.</item></plurals>
     <string name="life_derived_belowwho">Dat is minder dan het WHO-advies van 150 minuten per week.</string>
     <string name="life_derived_freedaysdefault">Zonder antwoord gelden zaterdag en zondag als vrije dagen.</string>
     <string name="life_derived_measuredsteps">Je gemeten stappen gaan voor; dit antwoord geeft extra context.</string>
@@ -4493,15 +4493,15 @@
     <string name="med_card_action_history_a11y">Innamegeschiedenis openen</string>
     <string name="med_card_action_skipped">Overgeslagen</string>
     <string name="med_card_action_taken">Ingenomen</string>
-    <string name="med_card_compliance_a11y">%1$s: %2$s procent</string>
+    <plurals name="med_card_compliance_a11y"><item quantity="one">%1$s: %2$s procent</item><item quantity="other">%1$s: %2$s procent</item></plurals>
     <string name="med_card_compliance_as_needed">Zo nodig</string>
     <string name="med_card_compliance_tap_hint">Opent het verloop van je therapietrouw over 90 dagen</string>
-    <string name="med_card_compliance_window_label">Therapietrouw over %1$s dagen</string>
+    <plurals name="med_card_compliance_window_label"><item quantity="one">Therapietrouw over %1$s dagen</item><item quantity="other">Therapietrouw over %1$s dagen</item></plurals>
     <string name="med_card_schedule_daily_last_label">Laatste inname</string>
     <string name="med_card_schedule_daily_next_label">Volgende inname</string>
     <string name="med_card_schedule_last_none">nog niets vastgelegd</string>
     <string name="med_card_schedule_value_unset">—</string>
-    <string name="med_compliance_a11y_taken">Therapietrouw %1$s procent: %2$s van %3$s doses ingenomen.</string>
+    <plurals name="med_compliance_a11y_taken"><item quantity="one">Therapietrouw %1$s procent: %2$s van %3$s doses ingenomen.</item><item quantity="other">Therapietrouw %1$s procent: %2$s van %3$s doses ingenomen.</item></plurals>
     <string name="med_compliance_caption_taken">%1$s van %2$s ingenomen</string>
     <string name="med_compliance_history_hint">Tik twee keer om de innamegeschiedenis te tonen of te verbergen</string>
     <string name="med_compliance_loading">Therapietrouw laden…</string>
@@ -4580,7 +4580,7 @@
     <string name="med_form_note_placeholder">bijv. 30 minuten voor het ontbijt</string>
     <string name="t_med_form_time_label_2304">Tijdstip %1$s</string>
     <string name="med_form_unitsperdose_label">Eenheden per dosis</string>
-    <string name="t_med_heatmap_a11y_cell_98c6">%1$s: %2$s procent, %3$s</string>
+    <plurals name="t_med_heatmap_a11y_cell_98c6"><item quantity="one">%1$s: %2$s procent, %3$s</item><item quantity="other">%1$s: %2$s procent, %3$s</item></plurals>
     <string name="med_heatmap_legend_partial">Gedeeltelijk</string>
     <string name="med_heatmap_legend_taken">Ingenomen</string>
     <string name="med_heatmap_status_missed">gemist</string>
@@ -4787,7 +4787,7 @@
     <string name="med_treatmentclass_generic">Algemeen</string>
     <string name="med_undo_changed_since_seen">Deze dosis is intussen op een ander apparaat gewijzigd, daarom is er niets ongedaan gemaakt.</string>
     <string name="med_undo_invalid_precondition">Deze dosis kon niet ongedaan worden gemaakt. Laad de lijst opnieuw en probeer het nog eens.</string>
-    <string name="med_verlauf_a11y">Innamegeschiedenis van de afgelopen %1$s dagen.</string>
+    <plurals name="med_verlauf_a11y"><item quantity="one">Innamegeschiedenis van de afgelopen %1$s dagen.</item><item quantity="other">Innamegeschiedenis van de afgelopen %1$s dagen.</item></plurals>
     <string name="med_verlauf_history_show_less">Minder tonen</string>
     <string name="med_verlauf_history_show_more">Meer tonen</string>
     <string name="med_verlauf_legend_late">Te laat</string>
@@ -4798,7 +4798,7 @@
     <string name="med_wirkung_adherence_title">Therapietrouw</string>
     <string name="med_wirkung_autocorrelationcaveat">De dagwaarden hangen sterk af van de vorige dag, dus de vergelijking is minder zeker dan ze lijkt.</string>
     <string name="med_wirkung_axis_date">Datum</string>
-    <string name="med_wirkung_beforeafter_counts">Gebaseerd op %1$s metingen ervoor en %2$s sindsdien.</string>
+    <plurals name="med_wirkung_beforeafter_counts"><item quantity="one">Gebaseerd op %1$s metingen ervoor en %2$s sindsdien.</item><item quantity="other">Gebaseerd op %1$s metingen ervoor en %2$s sindsdien.</item></plurals>
     <string name="med_wirkung_beforeafter_meanafter">Ø sindsdien</string>
     <string name="med_wirkung_beforeafter_meanbefore">Ø ervoor</string>
     <string name="med_wirkung_beforeafter_needafter">Nog niet genoeg metingen sinds de start. Om te kunnen vergelijken zijn er ongeveer %1$s weken ervoor en erna nodig.</string>
@@ -5035,9 +5035,9 @@
     <string name="mentalhealth_submitting">Opslaan…</string>
     <plurals name="t_mentalhealth_trend_sincefirst_0032"><item quantity="one">Sinds je eerste check-in op %1$s: %2$s%3$s punt.</item><item quantity="other">Sinds je eerste check-in op %1$s: %2$s%3$s punten.</item></plurals>
     <plurals name="t_mentalhealth_trend_sinceprevious_b9cd"><item quantity="one">Sinds je vorige check-in op %1$s: %2$s%3$s punt.</item><item quantity="other">Sinds je vorige check-in op %1$s: %2$s%3$s punten.</item></plurals>
-    <string name="t_mentalhealth_trend_verdict_improved_250c">Dat bereikt de verandering van %1$s punten die studies als betekenisvol zien, in de betere richting.</string>
-    <string name="t_mentalhealth_trend_verdict_withinthresho_973e">Dat is minder dan de verandering van %1$s punten die studies als betekenisvol zien.</string>
-    <string name="t_mentalhealth_trend_verdict_worsened_841e">Dat bereikt de verandering van %1$s punten die studies als betekenisvol zien, in de minder goede richting.</string>
+    <plurals name="t_mentalhealth_trend_verdict_improved_250c"><item quantity="one">Dat bereikt de verandering van %1$s punten die studies als betekenisvol zien, in de betere richting.</item><item quantity="other">Dat bereikt de verandering van %1$s punten die studies als betekenisvol zien, in de betere richting.</item></plurals>
+    <plurals name="t_mentalhealth_trend_verdict_withinthresho_973e"><item quantity="one">Dat is minder dan de verandering van %1$s punten die studies als betekenisvol zien.</item><item quantity="other">Dat is minder dan de verandering van %1$s punten die studies als betekenisvol zien.</item></plurals>
+    <plurals name="t_mentalhealth_trend_verdict_worsened_841e"><item quantity="one">Dat bereikt de verandering van %1$s punten die studies als betekenisvol zien, in de minder goede richting.</item><item quantity="other">Dat bereikt de verandering van %1$s punten die studies als betekenisvol zien, in de minder goede richting.</item></plurals>
     <string name="mentalhealth_wording_historyunvalidated">Beantwoord in een niet wetenschappelijk gevalideerde vertaling</string>
     <string name="mentalhealth_wording_originalnote">De vragen staan in de gevalideerde oorspronkelijke formulering.</string>
     <string name="mentalhealth_wording_resultunvalidated">Beantwoord in een vertaling die niet wetenschappelijk gevalideerd is; zie de uitkomst als een indicatie.</string>
@@ -5092,7 +5092,7 @@
     <string name="mood_list_showfewer">Minder tonen</string>
     <string name="mood_list_showmore">Meer tonen</string>
     <string name="t_mood_patterns_bestweekday_3015">%1$s is meestal je beste dag (%2$s tegenover %3$s op de andere dagen).</string>
-    <string name="t_mood_patterns_days_f5b9">%1$s en %2$s dagen</string>
+    <plurals name="t_mood_patterns_days_f5b9"><item quantity="one">%1$s en %2$s dagen</item><item quantity="other">%1$s en %2$s dagen</item></plurals>
     <string name="t_mood_patterns_delayedtaghigher_e646">De dag na ‘%1$s’ is je stemming meestal beter (%2$s tegenover %3$s anders).</string>
     <string name="t_mood_patterns_delayedtaglower_fad8">De dag na ‘%1$s’ is je stemming meestal minder goed (%2$s tegenover %3$s anders).</string>
     <string name="t_mood_patterns_multipleentrieshigher_a7bb">Op dagen dat je meer dan eens iets vastlegt, is je stemming meestal beter (%1$s tegenover %2$s op dagen met één registratie).</string>
@@ -5119,7 +5119,7 @@
     <string name="mood_source_notification">Melding</string>
     <string name="mood_stability_band_unknown">Niet ingedeeld</string>
     <string name="mood_stability_band_veryvariable">Zeer wisselend</string>
-    <string name="mood_stability_caption">%1$s over %2$s dagen</string>
+    <plurals name="mood_stability_caption"><item quantity="one">%1$s over %2$s dagen</item><item quantity="other">%1$s over %2$s dagen</item></plurals>
     <string name="mood_tag_alcohol">alcohol</string>
     <string name="mood_tag_alone">alleen</string>
     <string name="mood_tag_angry">boos</string>
@@ -5413,20 +5413,20 @@
     <string name="nutrients_detail_section_personaltarget">Jouw doel</string>
     <string name="nutrients_detail_section_reference">Referentiewaarde</string>
     <string name="nutrients_detail_section_today">Vandaag</string>
-    <string name="t_nutrients_detail_section_window_8e21">Afgelopen %1$s dagen</string>
+    <plurals name="t_nutrients_detail_section_window_8e21"><item quantity="one">Afgelopen %1$s dagen</item><item quantity="other">Afgelopen %1$s dagen</item></plurals>
     <string name="t_nutrients_energybalance_dayline_a811">%1$s kcal gegeten, %2$s kcal verbruikt</string>
     <string name="t_nutrients_energybalance_estimated_0880">Op %1$s van deze dagen is de rustenergie een schatting uit gewicht, lengte, leeftijd en geslacht (Mifflin-St Jeor), omdat er geen meting binnenkwam.</string>
     <string name="nutrients_energybalance_estimated_one">Op één van deze dagen is de rustenergie een schatting uit gewicht, lengte, leeftijd en geslacht (Mifflin-St Jeor), omdat er geen meting binnenkwam.</string>
     <string name="nutrients_energybalance_loaderror">De energiebalans kon niet worden geladen.</string>
-    <string name="t_nutrients_energybalance_meanmeta_200a">Gemiddelde over %1$s dagen: wat je at min rust- en actieve energie.</string>
+    <plurals name="t_nutrients_energybalance_meanmeta_200a"><item quantity="one">Gemiddelde over %1$s dagen: wat je at min rust- en actieve energie.</item><item quantity="other">Gemiddelde over %1$s dagen: wat je at min rust- en actieve energie.</item></plurals>
     <string name="nutrients_energybalance_meanmeta_one">Gemiddelde over één dag: wat je at min rust- en actieve energie.</string>
-    <string name="t_nutrients_energybalance_means_cdf6">Over %1$s dagen gemiddeld %2$s kcal gegeten en %3$s kcal verbruikt.</string>
+    <plurals name="t_nutrients_energybalance_means_cdf6"><item quantity="one">Over %1$s dagen gemiddeld %2$s kcal gegeten en %3$s kcal verbruikt.</item><item quantity="other">Over %1$s dagen gemiddeld %2$s kcal gegeten en %3$s kcal verbruikt.</item></plurals>
     <string name="t_nutrients_energybalance_means_one_5a7c">Op één dag %1$s kcal gegeten en %2$s kcal verbruikt.</string>
     <string name="nutrients_energybalance_needsexpenditure">Je inname is er, maar op dezelfde dagen kwam geen actieve energie binnen, dus er is nog geen balans.</string>
     <string name="nutrients_energybalance_needsprofile">Je inname is er, maar er kwam geen rustenergie binnen. Vul lengte, geboortedatum en geslacht in je profiel in, met een gewichtsmeting, en de balans wordt geschat.</string>
     <string name="t_nutrients_energybalance_perday_52c1">%1$s per dag</string>
     <string name="nutrients_energybalance_restingestimated">Rustenergie geschat</string>
-    <string name="t_nutrients_energybalance_row_mean_622c">Per dag, gemiddelde van %1$s dagen</string>
+    <plurals name="t_nutrients_energybalance_row_mean_622c"><item quantity="one">Per dag, gemiddelde van %1$s dagen</item><item quantity="other">Per dag, gemiddelde van %1$s dagen</item></plurals>
     <string name="nutrients_energybalance_row_mean_one">Per dag, uit één dag</string>
     <string name="nutrients_energybalance_row_none">Nog geen balans</string>
     <string name="nutrients_energybalance_row_trend">Per dag, laatste zeven dagen</string>
@@ -5730,7 +5730,7 @@
     <string name="range_label_week">W</string>
     <string name="range_label_year">J</string>
     <string name="range_separator_to">tot</string>
-    <string name="t_rangeband_share30days_80b4">%1$s procent van de afgelopen 30 dagen binnen het doelbereik</string>
+    <plurals name="t_rangeband_share30days_80b4"><item quantity="one">%1$s procent van de afgelopen 30 dagen binnen het doelbereik</item><item quantity="other">%1$s procent van de afgelopen 30 dagen binnen het doelbereik</item></plurals>
     <string name="t_rating_1128">niveau</string>
     <string name="t_records_a11y_change_917f">Verandering: %1$s.</string>
     <string name="records_a11y_newrecord">Nieuw record.</string>
@@ -6071,7 +6071,7 @@
     <string name="t_seizures_summary_recorded_7c1e">Vastgelegde aanvallen sinds %1$s</string>
     <string name="seizures_summary_seizuredays">Dagen met een aanval</string>
     <string name="seizures_summary_sincelast">Dagen sinds de laatste vastgelegde aanval</string>
-    <string name="t_seizures_summary_suspected_abb8">%1$s vermoedelijke aanvallen staan in de lijst maar worden niet meegeteld.</string>
+    <plurals name="t_seizures_summary_suspected_abb8"><item quantity="one">%1$s vermoedelijke aanval staat in de lijst maar wordt niet meegeteld.</item><item quantity="other">%1$s vermoedelijke aanvallen staan in de lijst maar worden niet meegeteld.</item></plurals>
     <string name="seizures_summary_title">Vastgelegd</string>
     <string name="seizures_summary_undercount">Vastgelegde aanvallen, waarschijnlijk een onderschatting, vooral bij aanvallen vanuit de slaap.</string>
     <string name="seizures_title">Aanvalsdagboek</string>
@@ -6852,7 +6852,7 @@
     <string name="sidebar_section_findings">Uitslagen</string>
     <string name="t_sleep_duration_3aa8">slaapduur</string>
     <string name="t_sleep_efficiency_5a1c">slaapefficiëntie</string>
-    <string name="t_sleep_average_caption_7282">Gemiddelde slaap over %1$s nachten</string>
+    <plurals name="t_sleep_average_caption_7282"><item quantity="one">Gemiddelde slaap over %1$s nachten</item><item quantity="other">Gemiddelde slaap over %1$s nachten</item></plurals>
     <plurals name="t_sleep_average_learning_1ff6"><item quantity="one">Je slaap wordt nog in kaart gebracht: tot nu toe %1$s nacht, nog %2$s nodig voor een betrouwbaar gemiddelde.</item><item quantity="other">Je slaap wordt nog in kaart gebracht: tot nu toe %1$s nachten, nog %2$s nodig voor een betrouwbaar gemiddelde.</item></plurals>
     <string name="sleep_average_title">Gemiddeld per nacht</string>
     <string name="sleep_chronotype_band_early">Ochtendtype</string>
@@ -6874,8 +6874,8 @@
     <string name="sleep_composition_nostages">Nog geen gegevens over slaapfasen. Slaapfasen verschijnen hier zodra een gekoppelde bron ze levert.</string>
     <string name="t_sleep_composition_percent_8020">%1$s%%</string>
     <string name="sleep_composition_section">Verdeling van fasen</string>
-    <string name="t_sleep_debt_caption_5602">Openstaand saldo over de afgelopen %1$s nachten</string>
-    <string name="t_sleep_debt_clearcaption_790f">Geen openstaand tekort over de afgelopen %1$s nachten</string>
+    <plurals name="t_sleep_debt_caption_5602"><item quantity="one">Openstaand saldo over de afgelopen %1$s nachten</item><item quantity="other">Openstaand saldo over de afgelopen %1$s nachten</item></plurals>
+    <plurals name="t_sleep_debt_clearcaption_790f"><item quantity="one">Geen openstaand tekort over de afgelopen %1$s nachten</item><item quantity="other">Geen openstaand tekort over de afgelopen %1$s nachten</item></plurals>
     <string name="sleep_debt_clearvalue">Helemaal ingehaald</string>
     <string name="sleep_debt_computedinfo">Dit is een eigen schatting van HealthLog: een doorlopend saldo van slaapbehoefte min slaap over de afgelopen nachten, dat afneemt als je slaap inhaalt. Het kan afwijken van het slaaptekort dat een wearable zelf toont, omdat die een eigen behoeftemodel gebruikt.</string>
     <plurals name="t_sleep_debt_learning_543d"><item quantity="one">Je slaap wordt nog in kaart gebracht: tot nu toe %1$s nacht, nog %2$s nodig voor een betrouwbaar saldo.</item><item quantity="other">Je slaap wordt nog in kaart gebracht: tot nu toe %1$s nachten, nog %2$s nodig voor een betrouwbaar saldo.</item></plurals>
@@ -6889,7 +6889,7 @@
     <string name="sleep_hypnogram_a11y_axis_time">Tijd</string>
     <string name="t_sleep_hypnogram_a11y_segment_a0d1">%1$s, %2$s tot %3$s</string>
     <string name="sleep_hypnogram_a11y_series">Slaapfasen</string>
-    <string name="t_sleep_hypnogram_a11y_summary_8654">%1$s slaapfasen van %2$s tot %3$s</string>
+    <plurals name="t_sleep_hypnogram_a11y_summary_8654"><item quantity="one">%1$s slaapfasen van %2$s tot %3$s</item><item quantity="other">%1$s slaapfasen van %2$s tot %3$s</item></plurals>
     <string name="sleep_hypnogram_empty">Geen slaapgegevens voor deze nacht.</string>
     <string name="sleep_hypnogram_entry_subtitle">Hypnogram van afgelopen nacht</string>
     <string name="sleep_hypnogram_entry_title">Slaapfasen bekijken</string>
@@ -7280,7 +7280,7 @@
     <string name="t_timeline_selection_range_b249">%1$s tot %2$s</string>
     <string name="t_timeline_selection_since_490d">sinds %1$s</string>
     <string name="t_timeline_selection_week_7db2">Week van %1$s</string>
-    <string name="t_timeline_symptoms_days_dda6">gem. van %1$s dagen</string>
+    <plurals name="t_timeline_symptoms_days_dda6"><item quantity="one">gem. van %1$s dagen</item><item quantity="other">gem. van %1$s dagen</item></plurals>
     <string name="timeline_symptoms_daysone">op 1 dag</string>
     <string name="t_timeline_symptoms_hidden_6c83">%1$s (verborgen)</string>
     <string name="timeline_symptoms_unnamed">Symptoom</string>
@@ -7317,7 +7317,7 @@
     <string name="undo_medication_taken_elsewhere">Zojuist als ingenomen geregistreerd</string>
     <string name="undo_mood_logged">Stemming vastgelegd</string>
     <string name="undo_mood_removed">Stemmingsregistratie verwijderd</string>
-    <string name="undo_toast_a11y_label">%1$s. Ongedaan maken is %2$s seconden mogelijk.</string>
+    <plurals name="undo_toast_a11y_label"><item quantity="one">%1$s. Ongedaan maken is %2$s seconden mogelijk.</item><item quantity="other">%1$s. Ongedaan maken is %2$s seconden mogelijk.</item></plurals>
     <string name="unit_hours_short">u</string>
     <string name="t_unknown_b23a">onbekend</string>
     <string name="vaccinations_catalog_cholera">Cholera</string>
@@ -7467,9 +7467,9 @@
     <plurals name="vorsorge_card_cadence_everyndays"><item quantity="one">Elke dag</item><item quantity="other">Elke %1$s dagen</item></plurals>
     <string name="vorsorge_card_checkin">Check-in starten</string>
     <string name="vorsorge_card_disabled">Uitgeschakeld</string>
-    <string name="vorsorge_card_due_indays">Over %1$s dagen</string>
+    <plurals name="vorsorge_card_due_indays"><item quantity="one">Over %1$s dagen</item><item quantity="other">Over %1$s dagen</item></plurals>
     <string name="vorsorge_card_due_none">Geen datum</string>
-    <string name="vorsorge_card_due_overdue">%1$s dagen te laat</string>
+    <plurals name="vorsorge_card_due_overdue"><item quantity="one">%1$s dagen te laat</item><item quantity="other">%1$s dagen te laat</item></plurals>
     <string name="vorsorge_card_due_overdueyesterday">Sinds gisteren te laat</string>
     <string name="vorsorge_card_due_today">Vandaag gepland</string>
     <string name="vorsorge_card_due_tomorrow">Morgen gepland</string>
@@ -7512,7 +7512,7 @@
     <string name="widget_latest_measurement_empty">Nog geen meting</string>
     <string name="widget_latest_measurement_header">Meting</string>
     <string name="t_widget_metric_empty_2329">Nog geen waarde voor %1$s</string>
-    <string name="t_widget_metric_trend_a11y_7513">Verloop over %1$s meetdagen</string>
+    <plurals name="t_widget_metric_trend_a11y_7513"><item quantity="one">Verloop over %1$s meetdagen</item><item quantity="other">Verloop over %1$s meetdagen</item></plurals>
     <string name="t_workout_hr_a11y_summary_0fed">Hartslag, %1$s meetpunten, van %2$s tot %3$s bpm.</string>
     <string name="workout_hr_a11y_unavailable">Hartslag niet beschikbaar</string>
     <string name="t_workout_hr_chart_summary_1ea4">%1$s hartslagwaarden, gem. %2$s bpm</string>

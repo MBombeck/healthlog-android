@@ -1,5 +1,5 @@
 {
-  "about": "Texts that differ on Android, texts that only Android has, and texts that name Apple and stay. \"ios\" is the English text a wording replaces: when iOS changes it, strings.py asks for a new decision. Every other text comes from the iOS catalogue unchanged. strings.py --apple lists what is still undecided.",
+  "about": "Texts that differ on Android, texts that only Android has, and texts that name Apple and stay. \"ios\" is the English text a wording replaces: when iOS changes it, strings.py asks for a new decision. \"corrected\" holds what a language of iOS says wrong, with the text it replaces: when iOS changes that one, strings.py stops, and the correction goes if iOS is right by then. A choice in braces follows the number before it, for one, few and many. Every other text comes from the iOS catalogue unchanged. strings.py --apple lists what is still undecided.",
   "texts": {
     "Apple Health, Withings, WHOOP, Oura": {
       "ios": "Apple Health, Withings, WHOOP, Oura",
@@ -80,6 +80,794 @@
       "nl": "Dagelijkse doelen voor voedingsstoffen zijn de EFSA-referentiewaarden voor volwassenen (Population Reference Intake, Adequate Intake of Upper Level, zoals aangegeven). Gegevens over inname komen uit Health Connect.",
       "ru": "Суточные цели по нутриентам это Диетические референсные значения EFSA для взрослых (популяционное референсное потребление, адекватное потребление или верхний уровень, как указано). Данные о приёме поступают из Health Connect.",
       "zh-Hans": "每日营养素目标是 EFSA 的成人膳食参考值（按标注分别为人群参考摄入量、适宜摄入量或上限）。摄入数据来自 Health Connect。"
+    }
+  },
+  "corrected": {
+    "%lld of your vitals are outside their usual range today.": {
+      "why": "the noun does not follow the number",
+      "ru": {
+        "ios": "Сегодня %lld показателей вне вашего обычного диапазона.",
+        "text": "Сегодня %lld {показатель|показателя|показателей} вне вашего обычного диапазона."
+      }
+    },
+    "%lld percent": {
+      "why": "the noun does not follow the number",
+      "ru": {
+        "ios": "%lld процентов",
+        "text": "%lld {процент|процента|процентов}"
+      }
+    },
+    "%lld percent of measurements in range": {
+      "why": "the noun does not follow the number",
+      "ru": {
+        "ios": "%lld процентов измерений в пределах нормы",
+        "text": "%lld {процент|процента|процентов} измерений в пределах нормы"
+      }
+    },
+    "%lld percent of measurements in range over %@": {
+      "why": "the noun does not follow the number",
+      "ru": {
+        "ios": "%1$lld процентов измерений в пределах нормы за %2$@",
+        "text": "%1$lld {процент|процента|процентов} измерений в пределах нормы за %2$@"
+      }
+    },
+    "%lld percent progress": {
+      "why": "the noun does not follow the number",
+      "ru": {
+        "ios": "Прогресс: %lld процентов",
+        "text": "Прогресс: %lld {процент|процента|процентов}"
+      }
+    },
+    "%lld yr above your age": {
+      "why": "the noun does not follow the number",
+      "ru": {
+        "ios": "На %lld лет выше вашего возраста",
+        "text": "На %lld {год|года|лет} выше вашего возраста"
+      }
+    },
+    "%lld yr below your age": {
+      "why": "the noun does not follow the number",
+      "ru": {
+        "ios": "На %lld лет ниже вашего возраста",
+        "text": "На %lld {год|года|лет} ниже вашего возраста"
+      }
+    },
+    "Based on %lld days · r = %@ (%@)": {
+      "why": "the noun does not follow the number",
+      "ru": {
+        "ios": "На основе %1$lld дней, r = %2$@ (%3$@)",
+        "text": "На основе %1$lld {дня|дней|дней}, r = %2$@ (%3$@)"
+      }
+    },
+    "Cardio fitness of someone ~%lld yr younger": {
+      "why": "the noun does not follow the number",
+      "ru": {
+        "ios": "Кардиоформа человека примерно на %lld лет моложе",
+        "text": "Кардиоформа человека примерно на %lld {год|года|лет} моложе"
+      }
+    },
+    "Cardio fitness ~%lld yr above your age": {
+      "why": "the noun does not follow the number",
+      "ru": {
+        "ios": "Кардиоформа примерно на %lld лет выше вашего возраста",
+        "text": "Кардиоформа примерно на %lld {год|года|лет} выше вашего возраста"
+      }
+    },
+    "Delete %lld measurements?": {
+      "why": "the form for one also stands for 21 and 31, so it needs the number",
+      "ru": {
+        "ios": {
+          "variations": {
+            "plural": {
+              "one": "Удалить это измерение?",
+              "few": "Удалить %lld измерения?",
+              "many": "Удалить %lld измерений?",
+              "other": "Удалить %lld измерения?"
+            }
+          }
+        },
+        "text": "Удалить %lld {измерение|измерения|измерений}?"
+      }
+    },
+    "Every %d weeks": {
+      "why": "the noun does not follow the number",
+      "ru": {
+        "ios": "Каждые %d недель",
+        "text": "{Каждую|Каждые|Каждые} %d {неделю|недели|недель}"
+      }
+    },
+    "From %lld relationships checked. These are associations, not causes.": {
+      "why": "the noun does not follow the number",
+      "ru": {
+        "ios": "По %lld проверенным связям. Это ассоциации, а не причины.",
+        "text": "По %lld {проверенной связи|проверенным связям|проверенным связям}. Это ассоциации, а не причины."
+      }
+    },
+    "Mood %@ on days with %@, %@ without. %@ difference, based on %lld days each side. %@ confidence.": {
+      "why": "the noun does not follow the number",
+      "ru": {
+        "ios": "Настроение %1$@ в дни с %2$@, %3$@ без. Разница %4$@, по %5$lld дней с каждой стороны. Уверенность: %6$@.",
+        "text": "Настроение %1$@ в дни с %2$@, %3$@ без. Разница %4$@, по %5$lld {дню|дня|дней} с каждой стороны. Уверенность: %6$@."
+      }
+    },
+    "No missed intakes in your history.": {
+      "why": "the same word as for a dose skipped on purpose; the server says it this way",
+      "ru": {
+        "ios": "В вашей истории нет пропущенных приёмов.",
+        "text": "В вашей истории нет непринятых доз."
+      }
+    },
+    "On worse %@ days your %@ averaged %@; on better days %@. Based on %lld days each side. %@ confidence.": {
+      "why": "the noun does not follow the number",
+      "ru": {
+        "ios": "В худшие дни (%1$@) ваш показатель %2$@ в среднем составлял %3$@; в лучшие дни %4$@. На основе %5$lld дней с каждой стороны. Уверенность: %6$@.",
+        "text": "В худшие дни (%1$@) ваш показатель %2$@ в среднем составлял %3$@; в лучшие дни %4$@. На основе %5$lld {дня|дней|дней} с каждой стороны. Уверенность: %6$@."
+      }
+    },
+    "aboutMe.body.ageValue": {
+      "why": "the noun does not follow the number",
+      "ru": {
+        "ios": "%lld лет",
+        "text": "%lld {год|года|лет}"
+      }
+    },
+    "achievement.share.withPoints %@ %lld": {
+      "why": "the noun does not follow the number",
+      "ru": {
+        "ios": "🏆 HealthLog: я открыл достижение «%1$@» (+%2$lld баллов).",
+        "text": "🏆 HealthLog: я открыл достижение «%1$@» (+%2$lld {балл|балла|баллов})."
+      }
+    },
+    "chart.card.rawCapped %lld": {
+      "why": "the noun does not follow the number",
+      "ru": {
+        "ios": "Показаны последние %lld измерений, более старые в этом диапазоне не отрисованы.",
+        "text": "{Показано последнее|Показаны последние|Показаны последние} %lld {измерение|измерения|измерений}, более старые в этом диапазоне не отрисованы."
+      }
+    },
+    "cycle.capture.period.header": {
+      "why": "says a span of time, not a menstruation",
+      "ru": {
+        "ios": "Период",
+        "text": "Менструация"
+      },
+      "zh-Hans": {
+        "ios": "周期",
+        "text": "经期"
+      }
+    },
+    "cycle.history.period": {
+      "why": "says a span of time, not a menstruation",
+      "ru": {
+        "ios": "Период",
+        "text": "Менструация"
+      },
+      "zh-Hans": {
+        "ios": "周期",
+        "text": "经期"
+      }
+    },
+    "cycle.legend.period": {
+      "why": "says a span of time, not a menstruation",
+      "ru": {
+        "ios": "Период",
+        "text": "Менструация"
+      },
+      "zh-Hans": {
+        "ios": "周期",
+        "text": "经期"
+      }
+    },
+    "documents.trash.subtitle": {
+      "why": "the noun does not follow the number",
+      "ru": {
+        "ios": "Удалённые документы остаются здесь %lld дней, затем удаляются навсегда.",
+        "text": "Удалённые документы остаются здесь %lld {день|дня|дней}, затем удаляются навсегда."
+      }
+    },
+    "documents.trash.truncated": {
+      "why": "the noun does not follow the number",
+      "ru": {
+        "ios": "Показаны %lld последних удалённых документов, более старые не перечислены.",
+        "text": "{Показан последний удалённый|Показаны последние удалённые|Показаны последние удалённые} %lld {документ|документа|документов}, более старые не перечислены."
+      }
+    },
+    "environment.fetchFailed.many %lld %@": {
+      "why": "the noun does not follow the number",
+      "ru": {
+        "ios": "Последние %1$lld фоновых обновления погоды не удались, последнее: %2$@.",
+        "text": "{Последнее|Последние|Последние} %1$lld {фоновое обновление|фоновых обновления|фоновых обновлений} погоды {не удалось|не удались|не удались}, последнее: %2$@."
+      }
+    },
+    "insights.correlation.statLine.noTier %lld %@": {
+      "why": "the noun does not follow the number",
+      "ru": {
+        "ios": "На основе %1$lld дней, r = %2$@",
+        "text": "На основе %1$lld {дня|дней|дней}, r = %2$@"
+      }
+    },
+    "insights.intraday.coverage.many %lld %lld": {
+      "why": "the noun does not follow the number",
+      "ru": {
+        "ios": "На основе %1$lld измерений за %2$lld ч.",
+        "text": "На основе %1$lld {измерения|измерений|измерений} за %2$lld ч."
+      }
+    },
+    "insights.labOverlay.excluded %lld": {
+      "why": "the noun does not follow the number",
+      "ru": {
+        "ios": "В другой единице, не на графике: %lld значений.",
+        "text": "В другой единице, не на графике: %lld {значение|значения|значений}."
+      }
+    },
+    "insights.provenance %@ %lld": {
+      "why": "the noun does not follow the number",
+      "ru": {
+        "ios": "Из %1$@ за последние %2$lld дней",
+        "text": "Из %1$@ за {последний|последние|последние} %2$lld {день|дня|дней}"
+      }
+    },
+    "insights.provenance.window %lld": {
+      "why": "the form for one also stands for 21 and 31, so it needs the number",
+      "ru": {
+        "ios": {
+          "variations": {
+            "plural": {
+              "one": "За последний день",
+              "few": "За последние %lld дня",
+              "many": "За последние %lld дней",
+              "other": "За последние %lld дней"
+            }
+          }
+        },
+        "text": "За {последний|последние|последние} %lld {день|дня|дней}"
+      }
+    },
+    "insights.scoreDetail.bars.summary %lld": {
+      "why": "the noun does not follow the number",
+      "ru": {
+        "ios": "%lld значений по дням, выбранный день выделен",
+        "text": "%lld {значение|значения|значений} по дням, выбранный день выделен"
+      }
+    },
+    "insights.scoreDetail.window.lastDayAgainst %lld": {
+      "why": "the noun does not follow the number",
+      "ru": {
+        "ios": "Последний день против %lld дней",
+        "text": "Последний день против %lld {дня|дней|дней}"
+      }
+    },
+    "insights.scoreDetail.window.lastNightAgainst %lld": {
+      "why": "the noun does not follow the number",
+      "ru": {
+        "ios": "Прошлая ночь против %lld ночей",
+        "text": "Прошлая ночь против %lld {ночи|ночей|ночей}"
+      }
+    },
+    "insights.scoreDetail.window.nights %lld": {
+      "why": "the noun does not follow the number",
+      "ru": {
+        "ios": "%lld ночей",
+        "text": "%lld {ночь|ночи|ночей}"
+      }
+    },
+    "labs.catalog.fasting-glucose": {
+      "why": "without \"fasting\" the range beside it is wrong",
+      "ru": {
+        "ios": "Глюкоза",
+        "text": "Глюкоза натощак"
+      }
+    },
+    "labs.catalog.fasting-insulin": {
+      "why": "without \"fasting\" the range beside it is wrong",
+      "ru": {
+        "ios": "Инсулин",
+        "text": "Инсулин натощак"
+      }
+    },
+    "labs.catalog.hs-crp": {
+      "why": "a CRP that is not the sensitive one has another range",
+      "ru": {
+        "ios": "СРБ (С-реактивный белок)",
+        "text": "вч-СРБ (высокочувствительный)"
+      }
+    },
+    "life.derived.activityMinutes %lld": {
+      "why": "the noun does not follow the number",
+      "ru": {
+        "ios": "%lld минут в неделю.",
+        "text": "%lld {минута|минуты|минут} в неделю."
+      }
+    },
+    "med.card.compliance.a11y": {
+      "why": "the noun does not follow the number",
+      "ru": {
+        "ios": "%1$@: %2$lld процентов",
+        "text": "%1$@: %2$lld {процент|процента|процентов}"
+      }
+    },
+    "med.card.compliance.window.label": {
+      "why": "the noun does not follow the number",
+      "ru": {
+        "ios": "Приём за %lld дней",
+        "text": "Приём за %lld {день|дня|дней}"
+      }
+    },
+    "med.compliance.a11y.taken": {
+      "why": "the noun does not follow the number",
+      "ru": {
+        "ios": "Приверженность %1$lld процентов: принято %2$lld из %3$lld доз.",
+        "text": "Приверженность %1$lld {процент|процента|процентов}: принято %2$lld из %3$lld доз."
+      }
+    },
+    "med.compliance.missed.none %lld": {
+      "why": "the same word as for a dose skipped on purpose; the server says it this way",
+      "ru": {
+        "ios": {
+          "stringUnit": "За %#@days@ вы не пропустили ни одной дозы.",
+          "substitutions": {
+            "days": {
+              "variations": {
+                "plural": {
+                  "one": "%arg день",
+                  "few": "%arg дня",
+                  "many": "%arg дней",
+                  "other": "%arg дня"
+                }
+              },
+              "argNum": 1,
+              "formatSpecifier": "lld"
+            }
+          }
+        },
+        "unit": {
+          "stringUnit": {
+            "value": "За %#@days@ нет ни одной непринятой дозы."
+          },
+          "substitutions": {
+            "days": {
+              "argNum": 1,
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "value": "%arg день"
+                    }
+                  },
+                  "few": {
+                    "stringUnit": {
+                      "value": "%arg дня"
+                    }
+                  },
+                  "many": {
+                    "stringUnit": {
+                      "value": "%arg дней"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "value": "%arg дня"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "med.compliance.missed.some %lld %lld": {
+      "why": "the same word as for a dose skipped on purpose; the server says it this way",
+      "ru": {
+        "ios": {
+          "stringUnit": "За %#@days@ вы пропустили %#@count@.",
+          "substitutions": {
+            "count": {
+              "variations": {
+                "plural": {
+                  "one": "одна доза",
+                  "few": "%arg дозы",
+                  "many": "%arg доз",
+                  "other": "%arg дозы"
+                }
+              },
+              "argNum": 2,
+              "formatSpecifier": "lld"
+            },
+            "days": {
+              "variations": {
+                "plural": {
+                  "one": "%arg день",
+                  "few": "%arg дня",
+                  "many": "%arg дней",
+                  "other": "%arg дня"
+                }
+              },
+              "argNum": 1,
+              "formatSpecifier": "lld"
+            }
+          }
+        },
+        "unit": {
+          "stringUnit": {
+            "value": "За %#@days@ %#@count@."
+          },
+          "substitutions": {
+            "days": {
+              "argNum": 1,
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "value": "%arg день"
+                    }
+                  },
+                  "few": {
+                    "stringUnit": {
+                      "value": "%arg дня"
+                    }
+                  },
+                  "many": {
+                    "stringUnit": {
+                      "value": "%arg дней"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "value": "%arg дня"
+                    }
+                  }
+                }
+              }
+            },
+            "count": {
+              "argNum": 2,
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "value": "не принята %arg доза"
+                    }
+                  },
+                  "few": {
+                    "stringUnit": {
+                      "value": "не приняты %arg дозы"
+                    }
+                  },
+                  "many": {
+                    "stringUnit": {
+                      "value": "не принято %arg доз"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "value": "не принято %arg дозы"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "med.dose.state.missed": {
+      "why": "the same word as for a dose skipped on purpose; the server says it this way",
+      "ru": {
+        "ios": "Пропущено",
+        "text": "Не принято"
+      }
+    },
+    "med.heatmap.a11y.cell %@ %lld %@": {
+      "why": "the noun does not follow the number",
+      "ru": {
+        "ios": "%1$@: %2$lld процентов, %3$@",
+        "text": "%1$@: %2$lld {процент|процента|процентов}, %3$@"
+      }
+    },
+    "med.heatmap.status.missed": {
+      "why": "the same word as for a dose skipped on purpose; the server says it this way",
+      "ru": {
+        "ios": "Пропущено",
+        "text": "Не принято"
+      }
+    },
+    "med.lifecycle.footer.active": {
+      "why": "the same word as for a dose skipped on purpose; the server says it this way",
+      "ru": {
+        "ios": "Пропущенные из-за паузы дозы не считаются пропущенными.",
+        "text": "Дозы во время паузы не считаются непринятыми."
+      }
+    },
+    "med.phases.description": {
+      "why": "the same word as for a dose skipped on purpose; the server says it this way",
+      "ru": {
+        "ios": "Когда приходит каждое напоминание и когда доза считается пропущенной.",
+        "text": "Когда приходит каждое напоминание и когда доза считается непринятой."
+      }
+    },
+    "med.phases.missed": {
+      "why": "the same word as for a dose skipped on purpose; the server says it this way",
+      "ru": {
+        "ios": "Пропущено",
+        "text": "Не принято"
+      }
+    },
+    "med.phases.missed.hint": {
+      "why": "the same word as for a dose skipped on purpose; the server says it this way",
+      "ru": {
+        "ios": "Через столько после конца окна доза считается пропущенной.",
+        "text": "Через столько после конца окна доза считается непринятой."
+      }
+    },
+    "med.reminders.current": {
+      "why": "the same word as for a dose skipped on purpose; the server says it this way",
+      "ru": {
+        "ios": "Текущая доза %1$@: приём с %2$@, просрочена с %3$@, пропущена с %4$@.",
+        "text": "Текущая доза %1$@: приём с %2$@, просрочена с %3$@, считается непринятой с %4$@."
+      }
+    },
+    "med.verlauf.a11y": {
+      "why": "the noun does not follow the number",
+      "ru": {
+        "ios": "История приёмов за последние %lld дней.",
+        "text": "История приёмов за {последний|последние|последние} %lld {день|дня|дней}."
+      }
+    },
+    "med.verlauf.legend.missed": {
+      "why": "the same word as for a dose skipped on purpose; the server says it this way",
+      "ru": {
+        "ios": "Пропущено",
+        "text": "Не принято"
+      }
+    },
+    "med.wirkung.beforeAfter.counts": {
+      "why": "the noun does not follow the number",
+      "ru": {
+        "ios": "На основе %1$lld измерений до и %2$lld после.",
+        "text": "На основе %1$lld {измерения|измерений|измерений} до и %2$lld после."
+      }
+    },
+    "mentalHealth.trend.verdict.improved %lld": {
+      "why": "the noun does not follow the number",
+      "ru": {
+        "ios": "Это достигает изменения в %lld баллов, которое исследования считают значимым, в лучшую сторону.",
+        "text": "Это достигает изменения в %lld {балл|балла|баллов}, которое исследования считают значимым, в лучшую сторону."
+      }
+    },
+    "mentalHealth.trend.verdict.withinThreshold %lld": {
+      "why": "the noun does not follow the number",
+      "ru": {
+        "ios": "Это меньше изменения в %lld баллов, которое исследования считают значимым.",
+        "text": "Это меньше изменения в %lld {балл|балла|баллов}, которое исследования считают значимым."
+      }
+    },
+    "mentalHealth.trend.verdict.worsened %lld": {
+      "why": "the noun does not follow the number",
+      "ru": {
+        "ios": "Это достигает изменения в %lld баллов, которое исследования считают значимым, в менее хорошую сторону.",
+        "text": "Это достигает изменения в %lld {балл|балла|баллов}, которое исследования считают значимым, в менее хорошую сторону."
+      }
+    },
+    "mood.patterns.days %lld %lld": {
+      "why": "the noun does not follow the number",
+      "ru": {
+        "ios": "%1$lld и %2$lld дней",
+        "text": "%1$lld и %2$lld {день|дня|дней}"
+      }
+    },
+    "mood.stability.caption": {
+      "why": "the noun does not follow the number",
+      "ru": {
+        "ios": "%1$@ за %2$lld дней",
+        "text": "%1$@ за %2$lld {день|дня|дней}"
+      }
+    },
+    "nutrients.detail.section.window %lld": {
+      "why": "the noun does not follow the number",
+      "ru": {
+        "ios": "Последние %lld дней",
+        "text": "{Последний|Последние|Последние} %lld {день|дня|дней}"
+      }
+    },
+    "nutrients.energyBalance.meanMeta %lld": {
+      "why": "the noun does not follow the number",
+      "ru": {
+        "ios": "Среднее за %lld дней: съеденное минус энергия в покое и активная энергия.",
+        "text": "Среднее за %lld {день|дня|дней}: съеденное минус энергия в покое и активная энергия."
+      }
+    },
+    "nutrients.energyBalance.means %lld %@ %@": {
+      "why": "the noun does not follow the number",
+      "ru": {
+        "ios": "За %1$lld дней в среднем съедено %2$@ ккал и израсходовано %3$@ ккал.",
+        "text": "За %1$lld {день|дня|дней} в среднем съедено %2$@ ккал и израсходовано %3$@ ккал."
+      }
+    },
+    "nutrients.energyBalance.row.mean %lld": {
+      "why": "the noun does not follow the number",
+      "ru": {
+        "ios": "День, среднее за %lld дней",
+        "text": "День, среднее за %lld {день|дня|дней}"
+      }
+    },
+    "nutrients.list.empty.window %lld": {
+      "why": "the form for one also stands for 21 and 31, so it needs the number",
+      "ru": {
+        "ios": {
+          "variations": {
+            "plural": {
+              "one": "Проверен последний день.",
+              "few": "Проверены последние %lld дня.",
+              "many": "Проверены последние %lld дней.",
+              "other": "Проверены последние %lld дня."
+            }
+          }
+        },
+        "text": "{Проверен последний|Проверены последние|Проверены последние} %lld {день|дня|дней}."
+      }
+    },
+    "rangeBand.share30Days %lld": {
+      "why": "the noun does not follow the number",
+      "ru": {
+        "ios": "В целевом диапазоне %lld процентов последних 30 дней",
+        "text": "В целевом диапазоне %lld {процент|процента|процентов} последних 30 дней"
+      }
+    },
+    "reminders.schedule.everyNDays": {
+      "why": "the form for one also stands for 21 and 31, so it needs the number",
+      "ru": {
+        "ios": {
+          "variations": {
+            "plural": {
+              "one": "Каждый день",
+              "few": "Каждые %d дня",
+              "many": "Каждые %d дней",
+              "other": "Каждые %d дня"
+            }
+          }
+        },
+        "text": "{Каждый|Каждые|Каждые} %d {день|дня|дней}"
+      }
+    },
+    "seizures.summary.suspected %lld": {
+      "why": "the noun does not follow the number",
+      "ru": {
+        "ios": "Указано %lld предполагаемых приступов, но они не учтены.",
+        "text": "{Указан|Указано|Указано} %lld {предполагаемый приступ|предполагаемых приступа|предполагаемых приступов}, но {он не учтён|они не учтены|они не учтены}."
+      },
+      "en": {
+        "ios": "%lld suspected seizures are listed but not counted.",
+        "text": "%lld suspected {seizure is|seizures are} listed but not counted."
+      },
+      "de": {
+        "ios": "%lld Verdachtsfälle sind aufgeführt, aber nicht mitgezählt.",
+        "text": "%lld {Verdachtsfall ist|Verdachtsfälle sind} aufgeführt, aber nicht mitgezählt."
+      },
+      "es": {
+        "ios": "%lld crisis sospechosas aparecen en la lista pero no se cuentan.",
+        "text": "%lld crisis {sospechosa aparece|sospechosas aparecen} en la lista pero no se {cuenta|cuentan}."
+      },
+      "nl": {
+        "ios": "%lld vermoedelijke aanvallen staan in de lijst maar worden niet meegeteld.",
+        "text": "%lld vermoedelijke {aanval staat|aanvallen staan} in de lijst maar {wordt|worden} niet meegeteld."
+      }
+    },
+    "seizures.trigger.MENSTRUATION": {
+      "why": "says a span of time, not a menstruation",
+      "ru": {
+        "ios": "Период",
+        "text": "Менструация"
+      }
+    },
+    "seizures.trigger.MISSED_DOSE": {
+      "why": "the same word as for a dose skipped on purpose; the server says it this way",
+      "ru": {
+        "ios": "Пропущенная доза",
+        "text": "Непринятая доза"
+      }
+    },
+    "setup.card.showDone %lld": {
+      "why": "the form for one also stands for 21 and 31, so it needs the number",
+      "ru": {
+        "ios": {
+          "stringUnit": "%#@count@",
+          "substitutions": {
+            "count": {
+              "variations": {
+                "plural": {
+                  "one": "Показать выполненное",
+                  "few": "Показать %arg выполненных",
+                  "many": "Показать %arg выполненных",
+                  "other": "Показать %arg выполненных"
+                }
+              },
+              "argNum": 1,
+              "formatSpecifier": "lld"
+            }
+          }
+        },
+        "text": "Показать %lld {выполненное|выполненных|выполненных}"
+      }
+    },
+    "sleep.average.caption %lld": {
+      "why": "the noun does not follow the number",
+      "ru": {
+        "ios": "Средний сон за %lld ночей",
+        "text": "Средний сон за %lld {ночь|ночи|ночей}"
+      }
+    },
+    "sleep.debt.caption %lld": {
+      "why": "the noun does not follow the number",
+      "ru": {
+        "ios": "Непогашенный баланс за последние %lld ночей",
+        "text": "Непогашенный баланс за {последнюю|последние|последние} %lld {ночь|ночи|ночей}"
+      }
+    },
+    "sleep.debt.clearCaption %lld": {
+      "why": "the noun does not follow the number",
+      "ru": {
+        "ios": "За последние %lld ночей недосыпа нет",
+        "text": "За {последнюю|последние|последние} %lld {ночь|ночи|ночей} недосыпа нет"
+      }
+    },
+    "sleep.hypnogram.a11y.summary %lld %@ %@": {
+      "why": "the noun does not follow the number",
+      "ru": {
+        "ios": "%1$lld фаз сна с %2$@ до %3$@",
+        "text": "%1$lld {фаза|фазы|фаз} сна с %2$@ до %3$@"
+      }
+    },
+    "timeline.symptoms.days %lld": {
+      "why": "the noun does not follow the number",
+      "ru": {
+        "ios": "среднее по %lld дням",
+        "text": "среднее по %lld {дню|дням|дням}"
+      }
+    },
+    "undo.toast.a11y.label": {
+      "why": "the noun does not follow the number",
+      "ru": {
+        "ios": "%1$@. Отмена доступна %2$d секунд.",
+        "text": "%1$@. Отмена доступна %2$d {секунду|секунды|секунд}."
+      }
+    },
+    "vorsorge.card.cadence.everyNDays": {
+      "why": "the form for one also stands for 21 and 31, so it needs the number",
+      "ru": {
+        "ios": {
+          "variations": {
+            "plural": {
+              "one": "Каждый день",
+              "few": "Каждые %d дня",
+              "many": "Каждые %d дней",
+              "other": "Каждые %d дня"
+            }
+          }
+        },
+        "text": "{Каждый|Каждые|Каждые} %d {день|дня|дней}"
+      }
+    },
+    "vorsorge.card.due.inDays": {
+      "why": "the noun does not follow the number",
+      "ru": {
+        "ios": "через %d дней",
+        "text": "через %d {день|дня|дней}"
+      }
+    },
+    "vorsorge.card.due.overdue": {
+      "why": "the noun does not follow the number",
+      "ru": {
+        "ios": "Просрочено на %d дней",
+        "text": "Просрочено на %d {день|дня|дней}"
+      }
+    },
+    "widget.metric.trend.a11y %lld": {
+      "why": "the noun does not follow the number",
+      "ru": {
+        "ios": "Тренд за %lld дней с измерениями",
+        "text": "Тренд за %lld {день|дня|дней} с измерениями"
+      }
     }
   },
   "added": {

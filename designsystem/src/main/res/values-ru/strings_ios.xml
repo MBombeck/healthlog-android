@@ -38,19 +38,19 @@
     <plurals name="t_messages_b8bd"><item quantity="one">%1$s сообщение</item><item quantity="few">%1$s сообщения</item><item quantity="many">%1$s сообщений</item><item quantity="other">%1$s сообщения</item></plurals>
     <string name="t_of_points_earned_5de5">Набрано %1$s из %2$s баллов</string>
     <string name="t_of_5_97e9">%1$s из 5</string>
-    <string name="t_of_your_vitals_are_outside_their_usual_r_1a5a">Сегодня %1$s показателей вне вашего обычного диапазона.</string>
+    <plurals name="t_of_your_vitals_are_outside_their_usual_r_1a5a"><item quantity="one">Сегодня %1$s показатель вне вашего обычного диапазона.</item><item quantity="few">Сегодня %1$s показателя вне вашего обычного диапазона.</item><item quantity="many">Сегодня %1$s показателей вне вашего обычного диапазона.</item><item quantity="other">Сегодня %1$s показателя вне вашего обычного диапазона.</item></plurals>
     <string name="t_over_1609">%1$s из %2$s</string>
-    <string name="t_percent_aa3a">%1$s процентов</string>
-    <string name="t_percent_of_measurements_in_range_cac0">%1$s процентов измерений в пределах нормы</string>
-    <string name="t_percent_of_measurements_in_range_over_6830">%1$s процентов измерений в пределах нормы за %2$s</string>
-    <string name="t_percent_progress_478a">Прогресс: %1$s процентов</string>
+    <plurals name="t_percent_aa3a"><item quantity="one">%1$s процент</item><item quantity="few">%1$s процента</item><item quantity="many">%1$s процентов</item><item quantity="other">%1$s процента</item></plurals>
+    <plurals name="t_percent_of_measurements_in_range_cac0"><item quantity="one">%1$s процент измерений в пределах нормы</item><item quantity="few">%1$s процента измерений в пределах нормы</item><item quantity="many">%1$s процентов измерений в пределах нормы</item><item quantity="other">%1$s процента измерений в пределах нормы</item></plurals>
+    <plurals name="t_percent_of_measurements_in_range_over_6830"><item quantity="one">%1$s процент измерений в пределах нормы за %2$s</item><item quantity="few">%1$s процента измерений в пределах нормы за %2$s</item><item quantity="many">%1$s процентов измерений в пределах нормы за %2$s</item><item quantity="other">%1$s процента измерений в пределах нормы за %2$s</item></plurals>
+    <plurals name="t_percent_progress_478a"><item quantity="one">Прогресс: %1$s процент</item><item quantity="few">Прогресс: %1$s процента</item><item quantity="many">Прогресс: %1$s процентов</item><item quantity="other">Прогресс: %1$s процента</item></plurals>
     <plurals name="t_points_3d31"><item quantity="one">%1$s балл</item><item quantity="few">%1$s балла</item><item quantity="many">%1$s баллов</item><item quantity="other">%1$s балла</item></plurals>
     <string name="t_still_open_fff6">Открыто: %1$s</string>
     <plurals name="t_values_c7f6"><item quantity="one">%1$s значение</item><item quantity="few">%1$s значения</item><item quantity="many">%1$s значений</item><item quantity="other">%1$s значения</item></plurals>
     <string name="t_visible_silent_77bf">%1$s видимых, %2$s тихих</string>
     <plurals name="t_weeks_62b4"><item quantity="one">%1$s неделя</item><item quantity="few">%1$s недели</item><item quantity="many">%1$s недель</item><item quantity="other">%1$s недели</item></plurals>
-    <string name="t_yr_above_your_age_e9e8">На %1$s лет выше вашего возраста</string>
-    <string name="t_yr_below_your_age_55c7">На %1$s лет ниже вашего возраста</string>
+    <plurals name="t_yr_above_your_age_e9e8"><item quantity="one">На %1$s год выше вашего возраста</item><item quantity="few">На %1$s года выше вашего возраста</item><item quantity="many">На %1$s лет выше вашего возраста</item><item quantity="other">На %1$s года выше вашего возраста</item></plurals>
+    <plurals name="t_yr_below_your_age_55c7"><item quantity="one">На %1$s год ниже вашего возраста</item><item quantity="few">На %1$s года ниже вашего возраста</item><item quantity="many">На %1$s лет ниже вашего возраста</item><item quantity="other">На %1$s года ниже вашего возраста</item></plurals>
     <string name="t_day_streak_b115">Серия: %1$s дн.</string>
     <string name="t_cca5">%1$s ч %2$s мин</string>
     <string name="t_ce04">+%1$s</string>
@@ -206,7 +206,7 @@
     <string name="t_balanced_for_you_ef69">Сбалансировано для вас</string>
     <string name="t_base_url_https_736b">Базовый URL (https)</string>
     <plurals name="t_based_on_days_2a94"><item quantity="one">На основе %1$s дня</item><item quantity="few">На основе %1$s дней</item><item quantity="many">На основе %1$s дней</item><item quantity="other">На основе %1$s дня</item></plurals>
-    <string name="t_based_on_days_r_1fa5">На основе %1$s дней, r = %2$s (%3$s)</string>
+    <plurals name="t_based_on_days_r_1fa5"><item quantity="one">На основе %1$s дня, r = %2$s (%3$s)</item><item quantity="few">На основе %1$s дней, r = %2$s (%3$s)</item><item quantity="many">На основе %1$s дней, r = %2$s (%3$s)</item><item quantity="other">На основе %1$s дней, r = %2$s (%3$s)</item></plurals>
     <string name="t_baseline_cc9e">Базовый уровень</string>
     <string name="t_basketball_3530">Баскетбол</string>
     <string name="t_bedtime_57f8">Перед сном</string>
@@ -272,9 +272,9 @@
     <string name="t_cardio_d671">Кардио</string>
     <string name="t_cardio_fitness_2026">Кардио-фитнес</string>
     <string name="t_cardio_fitness_needs_an_outdoor_workout_d119">Для кардиовыносливости нужна тренировка на улице</string>
-    <string name="t_cardio_fitness_of_someone_yr_younger_8e17">Кардиоформа человека примерно на %1$s лет моложе</string>
+    <plurals name="t_cardio_fitness_of_someone_yr_younger_8e17"><item quantity="one">Кардиоформа человека примерно на %1$s год моложе</item><item quantity="few">Кардиоформа человека примерно на %1$s года моложе</item><item quantity="many">Кардиоформа человека примерно на %1$s лет моложе</item><item quantity="other">Кардиоформа человека примерно на %1$s года моложе</item></plurals>
     <string name="t_cardio_fitness_typical_for_your_age_0709">Кардиоформа, типичная для вашего возраста</string>
-    <string name="t_cardio_fitness_yr_above_your_age_8cdb">Кардиоформа примерно на %1$s лет выше вашего возраста</string>
+    <plurals name="t_cardio_fitness_yr_above_your_age_8cdb"><item quantity="one">Кардиоформа примерно на %1$s год выше вашего возраста</item><item quantity="few">Кардиоформа примерно на %1$s года выше вашего возраста</item><item quantity="many">Кардиоформа примерно на %1$s лет выше вашего возраста</item><item quantity="other">Кардиоформа примерно на %1$s года выше вашего возраста</item></plurals>
     <string name="t_cardio_load_b89f">Кардионагрузка</string>
     <string name="t_cardio_recovery_6ae4">Кардиовосстановление</string>
     <string name="t_category_292c">Категория</string>
@@ -470,7 +470,7 @@
     <string name="t_declined_by_the_user_be9c">Отклонено пользователем</string>
     <string name="t_delete_e2d0">Удалить</string>
     <plurals name="t_delete_entries_a426"><item quantity="one">Удалить %1$s запись</item><item quantity="few">Удалить %1$s записи</item><item quantity="many">Удалить %1$s записей</item><item quantity="other">Удалить %1$s записи</item></plurals>
-    <plurals name="t_delete_measurements_64c0"><item quantity="one">Удалить это измерение?</item><item quantity="few">Удалить %1$s измерения?</item><item quantity="many">Удалить %1$s измерений?</item><item quantity="other">Удалить %1$s измерения?</item></plurals>
+    <plurals name="t_delete_measurements_64c0"><item quantity="one">Удалить %1$s измерение?</item><item quantity="few">Удалить %1$s измерения?</item><item quantity="many">Удалить %1$s измерений?</item><item quantity="other">Удалить %1$s измерения?</item></plurals>
     <string name="t_delete_account_a2e2">Удалить аккаунт</string>
     <string name="t_delete_account_forever_ec53">Удалить аккаунт навсегда</string>
     <string name="t_delete_account_permanently_eab4">Удалить аккаунт безвозвратно</string>
@@ -575,7 +575,7 @@
     <string name="t_estimated_workout_effort_66cc">Расчётная оценка нагрузки</string>
     <string name="t_events_8d14">События</string>
     <string name="t_events_0fff">События: %1$s</string>
-    <string name="t_every_weeks_b1b3">Каждые %1$s недель</string>
+    <plurals name="t_every_weeks_b1b3"><item quantity="one">Каждую %1$s неделю</item><item quantity="few">Каждые %1$s недели</item><item quantity="many">Каждые %1$s недель</item><item quantity="other">Каждые %1$s недели</item></plurals>
     <string name="t_every_metric_returns_to_its_original_ord_f687">Каждый показатель возвращается к исходному порядку: Apple Health, затем Withings, затем вручную.</string>
     <string name="t_every_metric_returns_to_its_recommended_813b">Каждый показатель возвращается к рекомендуемому порядку по умолчанию.</string>
     <string name="t_every_reading_newest_first_5411">Все измерения, сначала новые</string>
@@ -621,7 +621,7 @@
     <string name="t_format_2f34">Формат</string>
     <string name="t_four_pillars_blood_pressure_on_target_we_e42b">Четыре опоры: АД в целевом диапазоне, динамика веса, стабильность настроения, соблюдение приёма лекарств. Отсутствующие опоры распределяются пропорционально между имеющимися, поэтому балл никогда не врёт о том, что действительно измерялось.</string>
     <string name="t_from_2181">С</string>
-    <string name="t_from_relationships_checked_these_are_ass_a7ee">По %1$s проверенным связям. Это ассоциации, а не причины.</string>
+    <plurals name="t_from_relationships_checked_these_are_ass_a7ee"><item quantity="one">По %1$s проверенной связи. Это ассоциации, а не причины.</item><item quantity="few">По %1$s проверенным связям. Это ассоциации, а не причины.</item><item quantity="many">По %1$s проверенным связям. Это ассоциации, а не причины.</item><item quantity="other">По %1$s проверенным связям. Это ассоциации, а не причины.</item></plurals>
     <string name="t_from_the_server_today_e239">Загружено на сегодня</string>
     <string name="t_from_your_whoop_recovery_descriptive_not_98a9">По вашему WHOOP Recovery. Описательный показатель, а не клиническая мера восстановления.</string>
     <string name="t_full_backup_json_csv_b178">Полная резервная копия (JSON / CSV)</string>
@@ -908,7 +908,7 @@
     <string name="t_modules_76c8">Модули</string>
     <string name="t_month_310c">Месяц</string>
     <string name="t_mood_780f">Настроение</string>
-    <string name="t_mood_on_days_with_without_difference_bas_5066">Настроение %1$s в дни с %2$s, %3$s без. Разница %4$s, по %5$s дней с каждой стороны. Уверенность: %6$s.</string>
+    <plurals name="t_mood_on_days_with_without_difference_bas_5066"><item quantity="one">Настроение %1$s в дни с %2$s, %3$s без. Разница %4$s, по %5$s дню с каждой стороны. Уверенность: %6$s.</item><item quantity="few">Настроение %1$s в дни с %2$s, %3$s без. Разница %4$s, по %5$s дня с каждой стороны. Уверенность: %6$s.</item><item quantity="many">Настроение %1$s в дни с %2$s, %3$s без. Разница %4$s, по %5$s дней с каждой стороны. Уверенность: %6$s.</item><item quantity="other">Настроение %1$s в дни с %2$s, %3$s без. Разница %4$s, по %5$s дня с каждой стороны. Уверенность: %6$s.</item></plurals>
     <string name="t_mood_achievements_8cfd">Настроение и достижения</string>
     <string name="t_mood_1_5_e953">Настроение (1-5)</string>
     <string name="t_mood_csv_f9c9">Настроение (CSV)</string>
@@ -993,7 +993,7 @@
     <string name="t_no_measurements_yet_3906">Измерений пока нет</string>
     <string name="t_no_medication_detected_in_the_photo_try_f44c">На фото не распознано лекарство. Сделайте более чёткий снимок или введите данные вручную.</string>
     <string name="t_no_medications_yet_d49b">Лекарств пока нет</string>
-    <string name="t_no_missed_intakes_in_your_history_4d0f">В вашей истории нет пропущенных приёмов.</string>
+    <string name="t_no_missed_intakes_in_your_history_4d0f">В вашей истории нет непринятых доз.</string>
     <string name="t_no_notifications_recorded_0a65">Уведомления не записаны</string>
     <string name="t_no_personal_records_yet_384b">Личных рекордов пока нет</string>
     <string name="t_no_previous_week_a35a">Нет предыдущей недели</string>
@@ -1051,7 +1051,7 @@
     <string name="t_older_0328">Раньше</string>
     <string name="t_on_1300">В</string>
     <string name="t_on_device_no_cloud_no_recording_of_the_c_2b49">На устройстве: без облака, разговор не сохраняется после текущего сеанса.</string>
-    <string name="t_on_worse_days_your_averaged_on_better_da_036d">В худшие дни (%1$s) ваш показатель %2$s в среднем составлял %3$s; в лучшие дни %4$s. На основе %5$s дней с каждой стороны. Уверенность: %6$s.</string>
+    <plurals name="t_on_worse_days_your_averaged_on_better_da_036d"><item quantity="one">В худшие дни (%1$s) ваш показатель %2$s в среднем составлял %3$s; в лучшие дни %4$s. На основе %5$s дня с каждой стороны. Уверенность: %6$s.</item><item quantity="few">В худшие дни (%1$s) ваш показатель %2$s в среднем составлял %3$s; в лучшие дни %4$s. На основе %5$s дней с каждой стороны. Уверенность: %6$s.</item><item quantity="many">В худшие дни (%1$s) ваш показатель %2$s в среднем составлял %3$s; в лучшие дни %4$s. На основе %5$s дней с каждой стороны. Уверенность: %6$s.</item><item quantity="other">В худшие дни (%1$s) ваш показатель %2$s в среднем составлял %3$s; в лучшие дни %4$s. На основе %5$s дней с каждой стороны. Уверенность: %6$s.</item></plurals>
     <string name="t_on_your_worse_days_your_tended_to_run_hi_e94f">В ваши худшие дни (%1$s) показатель %2$s обычно был выше.</string>
     <string name="t_on_your_worse_days_your_tended_to_run_lo_843d">В ваши худшие дни (%1$s) показатель %2$s обычно был ниже.</string>
     <string name="t_on_device_e624">На устройстве</string>
@@ -1731,7 +1731,7 @@
     <plurals name="t_you_ve_taken_of_doses_today_cae5"><item quantity="one">Сегодня вы приняли %1$s из %2$s дозы.</item><item quantity="few">Сегодня вы приняли %1$s из %2$s доз.</item><item quantity="many">Сегодня вы приняли %1$s из %2$s доз.</item><item quantity="other">Сегодня вы приняли %1$s из %2$s дозы.</item></plurals>
     <plurals name="t_you_ve_taken_all_of_today_s_doses_43f4"><item quantity="one">Вы приняли сегодня %1$s дозу.</item><item quantity="few">Вы приняли все %1$s дозы на сегодня.</item><item quantity="many">Вы приняли все %1$s доз на сегодня.</item><item quantity="other">Вы приняли все %1$s дозы на сегодня.</item></plurals>
     <string name="aboutme_body_age">Возраст</string>
-    <string name="aboutme_body_agevalue">%1$s лет</string>
+    <plurals name="aboutme_body_agevalue"><item quantity="one">%1$s год</item><item quantity="few">%1$s года</item><item quantity="many">%1$s лет</item><item quantity="other">%1$s года</item></plurals>
     <string name="aboutme_body_dateofbirth">Дата рождения</string>
     <string name="aboutme_body_editinprofile">Изменить в профиле</string>
     <string name="aboutme_body_footer">Вес берётся из ваших измерений.</string>
@@ -1754,7 +1754,7 @@
     <string name="account_deletionpending_signin_nodate">Эта учётная запись запланирована к удалению и заблокирована. Администратор может отменить удаление до его завершения.</string>
     <string name="achievement_a11y_prefix">Достижение</string>
     <string name="t_achievement_share_nopoints_b814">🏆 HealthLog: я открыл достижение «%1$s».</string>
-    <string name="t_achievement_share_withpoints_d647">🏆 HealthLog: я открыл достижение «%1$s» (+%2$s баллов).</string>
+    <plurals name="t_achievement_share_withpoints_d647"><item quantity="one">🏆 HealthLog: я открыл достижение «%1$s» (+%2$s балл).</item><item quantity="few">🏆 HealthLog: я открыл достижение «%1$s» (+%2$s балла).</item><item quantity="many">🏆 HealthLog: я открыл достижение «%1$s» (+%2$s баллов).</item><item quantity="other">🏆 HealthLog: я открыл достижение «%1$s» (+%2$s балла).</item></plurals>
     <string name="achievements_title">Достижения</string>
     <string name="t_active_energy_4320">Активная энергия</string>
     <string name="admin_pushrelay_enable">Включить</string>
@@ -1987,7 +1987,7 @@
     <string name="chart_axis_scale_linear">Линейная</string>
     <string name="chart_axis_scale_logarithmic">Логарифмическая</string>
     <string name="chart_axis_y_label">Ось Y</string>
-    <string name="t_chart_card_rawcapped_5a26">Показаны последние %1$s измерений, более старые в этом диапазоне не отрисованы.</string>
+    <plurals name="t_chart_card_rawcapped_5a26"><item quantity="one">Показано последнее %1$s измерение, более старые в этом диапазоне не отрисованы.</item><item quantity="few">Показаны последние %1$s измерения, более старые в этом диапазоне не отрисованы.</item><item quantity="many">Показаны последние %1$s измерений, более старые в этом диапазоне не отрисованы.</item><item quantity="other">Показаны последние %1$s измерения, более старые в этом диапазоне не отрисованы.</item></plurals>
     <string name="t_chart_hero_change_firsttolastday_a11y_5cb3">Изменение от первого до последнего дня в диапазоне: %1$s %2$s</string>
     <string name="t_chart_hero_change_systolic_2d1e">Сист. %1$s</string>
     <string name="chart_insufficient_onepoint">Ещё одно измерение, и тренд появится здесь.</string>
@@ -2252,7 +2252,7 @@
     <string name="cycle_capture_option_notset">Не записано</string>
     <string name="cycle_capture_ovulation_label">Тест на овуляцию</string>
     <string name="cycle_capture_period_end">Менструация закончилась</string>
-    <string name="cycle_capture_period_header">Период</string>
+    <string name="cycle_capture_period_header">Менструация</string>
     <string name="cycle_capture_period_none">без изменений</string>
     <string name="cycle_capture_period_start">Менструация началась</string>
     <string name="cycle_capture_pregnancytest_label">Тест на беременность</string>
@@ -2310,7 +2310,7 @@
     <string name="cycle_history_axis_days">дней</string>
     <string name="cycle_history_days_value">Дней: %1$s</string>
     <string name="cycle_history_ovulation_confirmed">Подтверждённая овуляция</string>
-    <string name="cycle_history_period">Период</string>
+    <string name="cycle_history_period">Менструация</string>
     <string name="cycle_history_series">Длина цикла</string>
     <string name="cycle_history_title">Ваши циклы</string>
     <string name="cycle_home_center_cycleday">День цикла %1$s</string>
@@ -2368,7 +2368,7 @@
     <string name="cycle_legend_intercourse">Половой акт</string>
     <string name="cycle_legend_otherentries">Другие записи</string>
     <string name="cycle_legend_ovulation">Овуляция</string>
-    <string name="cycle_legend_period">Период</string>
+    <string name="cycle_legend_period">Менструация</string>
     <string name="cycle_legend_predictedperiod">Месячные (прогноз)</string>
     <string name="cycle_legend_symptoms">Симптомы</string>
     <string name="cycle_legend_today">Сегодня</string>
@@ -2728,9 +2728,9 @@
     <string name="documents_trash_removeson_part">будет удалён окончательно %1$s</string>
     <string name="documents_trash_restore">Восстановить</string>
     <string name="documents_trash_restoreduplicate">Идентичный документ уже сохранён, поэтому эту копию нельзя восстановить.</string>
-    <string name="documents_trash_subtitle">Удалённые документы остаются здесь %1$s дней, затем удаляются навсегда.</string>
+    <plurals name="documents_trash_subtitle"><item quantity="one">Удалённые документы остаются здесь %1$s день, затем удаляются навсегда.</item><item quantity="few">Удалённые документы остаются здесь %1$s дня, затем удаляются навсегда.</item><item quantity="many">Удалённые документы остаются здесь %1$s дней, затем удаляются навсегда.</item><item quantity="other">Удалённые документы остаются здесь %1$s дня, затем удаляются навсегда.</item></plurals>
     <string name="documents_trash_title">Недавно удалённые</string>
-    <string name="documents_trash_truncated">Показаны %1$s последних удалённых документов, более старые не перечислены.</string>
+    <plurals name="documents_trash_truncated"><item quantity="one">Показан последний удалённый %1$s документ, более старые не перечислены.</item><item quantity="few">Показаны последние удалённые %1$s документа, более старые не перечислены.</item><item quantity="many">Показаны последние удалённые %1$s документов, более старые не перечислены.</item><item quantity="other">Показаны последние удалённые %1$s документа, более старые не перечислены.</item></plurals>
     <string name="documents_upload_browse">Выбрать файл</string>
     <string name="documents_upload_heading">Добавить документ</string>
     <string name="documents_upload_partial">Добавлено файлов: %1$s из %2$s.</string>
@@ -2780,7 +2780,7 @@
     <string name="environment_coverage_section">Данные о погоде</string>
     <string name="environment_empty_subtitle">Укажите домашнее местоположение в настройках веб-интерфейса, чтобы данные о погоде записывались.</string>
     <string name="environment_empty_title">Данных об окружающей среде пока нет</string>
-    <string name="t_environment_fetchfailed_many_8bc3">Последние %1$s фоновых обновления погоды не удались, последнее: %2$s.</string>
+    <plurals name="t_environment_fetchfailed_many_8bc3"><item quantity="one">Последнее %1$s фоновое обновление погоды не удалось, последнее: %2$s.</item><item quantity="few">Последние %1$s фоновых обновления погоды не удались, последнее: %2$s.</item><item quantity="many">Последние %1$s фоновых обновлений погоды не удались, последнее: %2$s.</item><item quantity="other">Последние %1$s фоновых обновления погоды не удались, последнее: %2$s.</item></plurals>
     <string name="t_environment_fetchfailed_one_5b7a">Последнее фоновое обновление погоды не удалось (%1$s).</string>
     <string name="environment_home_section">Домашнее местоположение</string>
     <string name="t_environment_home_since_597b">Активно с %1$s</string>
@@ -3446,7 +3446,7 @@
     <string name="t_insights_correlation_headline_overnight_0824">Больше %1$s за ночь обычно связано с большим %2$s в ту ночь</string>
     <string name="t_insights_correlation_headline_sameday_le_c0ee">Больше %1$s в течение дня и накануне обычно связано с меньшим %2$s</string>
     <string name="t_insights_correlation_headline_sameday_mo_3df4">Больше %1$s в течение дня и накануне обычно связано с большим %2$s</string>
-    <string name="t_insights_correlation_statline_notier_f46c">На основе %1$s дней, r = %2$s</string>
+    <plurals name="t_insights_correlation_statline_notier_f46c"><item quantity="one">На основе %1$s дня, r = %2$s</item><item quantity="few">На основе %1$s дней, r = %2$s</item><item quantity="many">На основе %1$s дней, r = %2$s</item><item quantity="other">На основе %1$s дней, r = %2$s</item></plurals>
     <string name="insights_correlations_detail_openmetric">Открыть %1$s</string>
     <string name="insights_correlations_followup">Подробнее</string>
     <string name="insights_correlations_loadfailed">Не удалось загрузить связи в ваших данных.</string>
@@ -3526,7 +3526,7 @@
     <string name="t_insights_intraday_a11y_withbaseline_b4ad">Измерений: %1$s, период: %2$s. Референс в покое: %3$s уд/мин.</string>
     <string name="insights_intraday_baseline">В покое</string>
     <string name="insights_intraday_caption">Ваша ЧСС в течение дня, усреднённая по 10-минутным интервалам.</string>
-    <string name="t_insights_intraday_coverage_many_8a60">На основе %1$s измерений за %2$s ч.</string>
+    <plurals name="t_insights_intraday_coverage_many_8a60"><item quantity="one">На основе %1$s измерения за %2$s ч.</item><item quantity="few">На основе %1$s измерений за %2$s ч.</item><item quantity="many">На основе %1$s измерений за %2$s ч.</item><item quantity="other">На основе %1$s измерений за %2$s ч.</item></plurals>
     <string name="t_insights_intraday_coverage_one_cc25">На основе 1 измерения за %1$s ч.</string>
     <string name="insights_intraday_empty">Пока недостаточно измерений ЧСС за этот день, чтобы показать его форму.</string>
     <string name="insights_intraday_hourlynote">Показано среднее по часам за этот день. Для недавних дней доступна полная детализация по 10 минутам.</string>
@@ -3546,7 +3546,7 @@
     <string name="insights_laboverlay_choose">Показать результат анализа</string>
     <string name="t_insights_laboverlay_empty_876a">Нет значений %1$s за этот период.</string>
     <string name="insights_laboverlay_error">Не удалось загрузить результат анализа.</string>
-    <string name="t_insights_laboverlay_excluded_310c">В другой единице, не на графике: %1$s значений.</string>
+    <plurals name="t_insights_laboverlay_excluded_310c"><item quantity="one">В другой единице, не на графике: %1$s значение.</item><item quantity="few">В другой единице, не на графике: %1$s значения.</item><item quantity="many">В другой единице, не на графике: %1$s значений.</item><item quantity="other">В другой единице, не на графике: %1$s значения.</item></plurals>
     <string name="insights_laboverlay_excluded_one">1 значение в другой единице не отображается.</string>
     <string name="insights_laboverlay_nomarkers">Числовых результатов анализов пока нет</string>
     <string name="insights_laboverlay_none">Нет</string>
@@ -3614,7 +3614,7 @@
     <string name="insights_overview_review_month">В этом месяце</string>
     <string name="insights_overview_review_title">На рассмотрении</string>
     <string name="insights_overview_review_week">На этой неделе</string>
-    <string name="t_insights_provenance_1b1c">Из %1$s за последние %2$s дней</string>
+    <plurals name="t_insights_provenance_1b1c"><item quantity="one">Из %1$s за последний %2$s день</item><item quantity="few">Из %1$s за последние %2$s дня</item><item quantity="many">Из %1$s за последние %2$s дней</item><item quantity="other">Из %1$s за последние %2$s дня</item></plurals>
     <string name="t_insights_provenance_recovery_device_188e">взято из %1$s</string>
     <string name="insights_provenance_recovery_hrv">оценено по вариабельности сердечного ритма</string>
     <string name="insights_provenance_recovery_whoop">взято из вашего WHOOP Recovery</string>
@@ -3623,7 +3623,7 @@
     <string name="insights_provenance_source_month">месячные значения</string>
     <string name="insights_provenance_source_week">недельные значения</string>
     <string name="insights_provenance_source_year">годовые значения</string>
-    <plurals name="t_insights_provenance_window_050e"><item quantity="one">За последний день</item><item quantity="few">За последние %1$s дня</item><item quantity="many">За последние %1$s дней</item><item quantity="other">За последние %1$s дней</item></plurals>
+    <plurals name="t_insights_provenance_window_050e"><item quantity="one">За последний %1$s день</item><item quantity="few">За последние %1$s дня</item><item quantity="many">За последние %1$s дней</item><item quantity="other">За последние %1$s дня</item></plurals>
     <string name="t_insights_recovery_device_caveat_3621">Из %1$s. Описательно, это не клинический показатель восстановления.</string>
     <string name="t_insights_recovery_device_whatis_8f87">Насколько хорошо ваш организм восстановился, напрямую из %1$s.</string>
     <string name="insights_recovery_method">Ночная оценка восстановления от 0 до 100, собранная из вашей HRV, ЧСС в покое и сна относительно вашей собственной базовой линии. Чем выше, тем лучше восстановление. Рассчитывается раз в ночь и здесь только читается, на лету не пересчитывается.</string>
@@ -3650,7 +3650,7 @@
     <string name="insights_sametimebaseline_typical">Обычно</string>
     <string name="t_insights_score_laston_7033">Последний %1$s: %2$s</string>
     <string name="t_insights_score_valuesfrom_444e">Значения за %1$s</string>
-    <string name="t_insights_scoredetail_bars_summary_c1c2">%1$s значений по дням, выбранный день выделен</string>
+    <plurals name="t_insights_scoredetail_bars_summary_c1c2"><item quantity="one">%1$s значение по дням, выбранный день выделен</item><item quantity="few">%1$s значения по дням, выбранный день выделен</item><item quantity="many">%1$s значений по дням, выбранный день выделен</item><item quantity="other">%1$s значения по дням, выбранный день выделен</item></plurals>
     <string name="t_insights_scoredetail_coverage_bf03">%1$s из %2$s значений</string>
     <string name="t_insights_scoredetail_fastingglucose_56ef">Глюкоза натощак: %1$s %2$s</string>
     <string name="insights_scoredetail_method">Расчёт</string>
@@ -3675,10 +3675,10 @@
     <string name="t_insights_scoredetail_window_5286">%1$s дн.</string>
     <string name="t_insights_scoredetail_window_days_9fdd">Дней: %1$s</string>
     <string name="insights_scoredetail_window_lastday">Последний день</string>
-    <string name="t_insights_scoredetail_window_lastdayagain_7518">Последний день против %1$s дней</string>
+    <plurals name="t_insights_scoredetail_window_lastdayagain_7518"><item quantity="one">Последний день против %1$s дня</item><item quantity="few">Последний день против %1$s дней</item><item quantity="many">Последний день против %1$s дней</item><item quantity="other">Последний день против %1$s дней</item></plurals>
     <string name="insights_scoredetail_window_lastnight">Прошлая ночь</string>
-    <string name="t_insights_scoredetail_window_lastnightaga_5801">Прошлая ночь против %1$s ночей</string>
-    <string name="t_insights_scoredetail_window_nights_671f">%1$s ночей</string>
+    <plurals name="t_insights_scoredetail_window_lastnightaga_5801"><item quantity="one">Прошлая ночь против %1$s ночи</item><item quantity="few">Прошлая ночь против %1$s ночей</item><item quantity="many">Прошлая ночь против %1$s ночей</item><item quantity="other">Прошлая ночь против %1$s ночей</item></plurals>
+    <plurals name="t_insights_scoredetail_window_nights_671f"><item quantity="one">%1$s ночь</item><item quantity="few">%1$s ночи</item><item quantity="many">%1$s ночей</item><item quantity="other">%1$s ночи</item></plurals>
     <string name="insights_scoredetail_windowpicker">Период</string>
     <string name="t_insights_scores_cycledayof_58c3">День %1$s из %2$s</string>
     <string name="insights_scores_devicenofactors">Это значение приходит от вашего устройства в готовом виде. Отдельные факторы оно не сообщает.</string>
@@ -3977,8 +3977,8 @@
     <string name="t_labs_catalog_cylinder_left_0e1e">Cylinder, left eye</string>
     <string name="t_labs_catalog_cylinder_right_782e">Cylinder, right eye</string>
     <string name="labs_catalog_egfr">Клубочковая фильтрация CKD-EPI креатинин</string>
-    <string name="t_labs_catalog_fasting_glucose_b8f3">Глюкоза</string>
-    <string name="t_labs_catalog_fasting_insulin_0a19">Инсулин</string>
+    <string name="t_labs_catalog_fasting_glucose_b8f3">Глюкоза натощак</string>
+    <string name="t_labs_catalog_fasting_insulin_0a19">Инсулин натощак</string>
     <string name="labs_catalog_ferritin">Ферритин</string>
     <string name="labs_catalog_folate">Фолиевая кислота</string>
     <string name="labs_catalog_ft3">T3 свободный</string>
@@ -4000,7 +4000,7 @@
     <string name="t_labs_catalog_hearing_8000_right_3d05">Hearing threshold 8000 Hz, right ear</string>
     <string name="labs_catalog_hematocrit">Гематокрит</string>
     <string name="labs_catalog_hemoglobin">Гемоглобин</string>
-    <string name="t_labs_catalog_hs_crp_656f">СРБ (С-реактивный белок)</string>
+    <string name="t_labs_catalog_hs_crp_656f">вч-СРБ (высокочувствительный)</string>
     <string name="labs_catalog_ldl">Холестерин ЛПНП</string>
     <string name="t_labs_catalog_lp_a_b189">Липопротеин (а)</string>
     <string name="t_labs_catalog_omega_3_index_184a">Индекс омега-3</string>
@@ -4249,7 +4249,7 @@
     <string name="life_auditc_saved">Ответы сохранены</string>
     <string name="life_auditc_start">Ответить на вопросы</string>
     <string name="life_auditc_submit">Сохранить ответы</string>
-    <string name="t_life_derived_activityminutes_8290">%1$s минут в неделю.</string>
+    <plurals name="t_life_derived_activityminutes_8290"><item quantity="one">%1$s минута в неделю.</item><item quantity="few">%1$s минуты в неделю.</item><item quantity="many">%1$s минут в неделю.</item><item quantity="other">%1$s минуты в неделю.</item></plurals>
     <string name="life_derived_belowwho">Это ниже рекомендации ВОЗ в 150 минут в неделю.</string>
     <string name="life_derived_freedaysdefault">Без ответа суббота и воскресенье считаются свободными днями.</string>
     <string name="life_derived_measuredsteps">Измеренные шаги важнее; этот ответ добавляет контекст.</string>
@@ -4493,22 +4493,22 @@
     <string name="med_card_action_history_a11y">Открыть историю приёма</string>
     <string name="med_card_action_skipped">Пропущено</string>
     <string name="med_card_action_taken">Принято</string>
-    <string name="med_card_compliance_a11y">%1$s: %2$s процентов</string>
+    <plurals name="med_card_compliance_a11y"><item quantity="one">%1$s: %2$s процент</item><item quantity="few">%1$s: %2$s процента</item><item quantity="many">%1$s: %2$s процентов</item><item quantity="other">%1$s: %2$s процента</item></plurals>
     <string name="med_card_compliance_as_needed">По потребности</string>
     <string name="med_card_compliance_tap_hint">Открывает историю приёма за 90 дней</string>
-    <string name="med_card_compliance_window_label">Приём за %1$s дней</string>
+    <plurals name="med_card_compliance_window_label"><item quantity="one">Приём за %1$s день</item><item quantity="few">Приём за %1$s дня</item><item quantity="many">Приём за %1$s дней</item><item quantity="other">Приём за %1$s дня</item></plurals>
     <string name="med_card_schedule_daily_last_label">Последний приём</string>
     <string name="med_card_schedule_daily_next_label">Следующий приём</string>
     <string name="med_card_schedule_last_none">пока нет записей</string>
     <string name="med_card_schedule_value_unset">—</string>
-    <string name="med_compliance_a11y_taken">Приверженность %1$s процентов: принято %2$s из %3$s доз.</string>
+    <plurals name="med_compliance_a11y_taken"><item quantity="one">Приверженность %1$s процент: принято %2$s из %3$s доз.</item><item quantity="few">Приверженность %1$s процента: принято %2$s из %3$s доз.</item><item quantity="many">Приверженность %1$s процентов: принято %2$s из %3$s доз.</item><item quantity="other">Приверженность %1$s процента: принято %2$s из %3$s доз.</item></plurals>
     <string name="med_compliance_caption_taken">%1$s из %2$s принято</string>
     <string name="med_compliance_history_hint">Двойное касание, чтобы показать или скрыть историю приёма</string>
     <string name="med_compliance_loading">Загрузка приёма …</string>
-    <plurals name="t_med_compliance_missed_none_36b4"><item quantity="one">За %1$s день вы не пропустили ни одной дозы.</item><item quantity="few">За %1$s дня вы не пропустили ни одной дозы.</item><item quantity="many">За %1$s дней вы не пропустили ни одной дозы.</item><item quantity="other">За %1$s дня вы не пропустили ни одной дозы.</item></plurals>
-    <string name="t_med_compliance_missed_some_33ea">За %1$s вы пропустили %2$s.</string>
+    <plurals name="t_med_compliance_missed_none_36b4"><item quantity="one">За %1$s день нет ни одной непринятой дозы.</item><item quantity="few">За %1$s дня нет ни одной непринятой дозы.</item><item quantity="many">За %1$s дней нет ни одной непринятой дозы.</item><item quantity="other">За %1$s дня нет ни одной непринятой дозы.</item></plurals>
+    <string name="t_med_compliance_missed_some_33ea">За %1$s %2$s.</string>
     <plurals name="t_med_compliance_missed_some_33ea_1"><item quantity="one">%1$s день</item><item quantity="few">%1$s дня</item><item quantity="many">%1$s дней</item><item quantity="other">%1$s дня</item></plurals>
-    <plurals name="t_med_compliance_missed_some_33ea_2"><item quantity="one">одна доза</item><item quantity="few">%2$s дозы</item><item quantity="many">%2$s доз</item><item quantity="other">%2$s дозы</item></plurals>
+    <plurals name="t_med_compliance_missed_some_33ea_2"><item quantity="one">не принята %2$s доза</item><item quantity="few">не приняты %2$s дозы</item><item quantity="many">не принято %2$s доз</item><item quantity="other">не принято %2$s дозы</item></plurals>
     <string name="med_compliance_notapplicable">Не применимо. В HealthLog нет расписания приёма.</string>
     <string name="med_compliance_section_header">Приём за 30 дней</string>
     <string name="t_med_compliance_section_header_days_3d4f">Приверженность за %1$s дн.</string>
@@ -4544,7 +4544,7 @@
     <string name="med_dose_action_undo">Отменить</string>
     <string name="med_dose_form_title">Записать приём</string>
     <string name="med_dose_state_due">Срок</string>
-    <string name="med_dose_state_missed">Пропущено</string>
+    <string name="med_dose_state_missed">Не принято</string>
     <string name="med_dose_state_missed_still_counts">Если принять сейчас, это всё равно засчитается, как опоздание.</string>
     <string name="med_dose_state_overdue">Просрочено</string>
     <string name="med_dose_state_pending">Ожидается</string>
@@ -4580,10 +4580,10 @@
     <string name="med_form_note_placeholder">например, за 30 минут до завтрака</string>
     <string name="t_med_form_time_label_2304">Время %1$s</string>
     <string name="med_form_unitsperdose_label">Единиц на дозу</string>
-    <string name="t_med_heatmap_a11y_cell_98c6">%1$s: %2$s процентов, %3$s</string>
+    <plurals name="t_med_heatmap_a11y_cell_98c6"><item quantity="one">%1$s: %2$s процент, %3$s</item><item quantity="few">%1$s: %2$s процента, %3$s</item><item quantity="many">%1$s: %2$s процентов, %3$s</item><item quantity="other">%1$s: %2$s процента, %3$s</item></plurals>
     <string name="med_heatmap_legend_partial">Частично</string>
     <string name="med_heatmap_legend_taken">Принято</string>
-    <string name="med_heatmap_status_missed">Пропущено</string>
+    <string name="med_heatmap_status_missed">Не принято</string>
     <string name="med_heatmap_status_none">нет дозы</string>
     <string name="med_heatmap_status_partial">принято частично</string>
     <string name="med_heatmap_status_taken">Принято</string>
@@ -4675,7 +4675,7 @@
     <string name="med_lifecycle_end_confirm_message">С сегодняшнего дня дозы больше не будут запланированы. Дату окончания можно изменить позже в расписании.</string>
     <string name="med_lifecycle_end_confirm_message_now">С этого момента дозы не назначаются и напоминания не приходят, включая сегодняшний день. Уже принятые сегодня дозы по-прежнему учитываются.</string>
     <string name="med_lifecycle_end_confirm_title">Завершить курс лечения?</string>
-    <string name="med_lifecycle_footer_active">Пропущенные из-за паузы дозы не считаются пропущенными.</string>
+    <string name="med_lifecycle_footer_active">Дозы во время паузы не считаются непринятыми.</string>
     <string name="med_lifecycle_pause">Пауза</string>
     <string name="med_lifecycle_paused_label">На паузе с</string>
     <string name="med_lifecycle_reactivate">Возобновить</string>
@@ -4690,15 +4690,15 @@
     <string name="med_lowstock_toggle_label">Оповещение о низком запасе</string>
     <string name="t_med_note_accessibility_e6ce">Примечание: %1$s</string>
     <string name="med_note_label">Заметка</string>
-    <string name="med_phases_description">Когда приходит каждое напоминание и когда доза считается пропущенной.</string>
+    <string name="med_phases_description">Когда приходит каждое напоминание и когда доза считается непринятой.</string>
     <string name="med_phases_due">Срок</string>
     <string name="med_phases_due_hint">Первое напоминание, за столько до конца окна напоминания.</string>
     <string name="med_phases_error_load">Не удалось загрузить время напоминаний.</string>
     <string name="med_phases_error_range">%1$s: используйте значение от %2$s до %3$s.</string>
     <string name="med_phases_error_rangeall">Используйте значения от %1$s до %2$s.</string>
     <string name="med_phases_error_save">Не удалось сохранить фазы напоминаний.</string>
-    <string name="med_phases_missed">Пропущено</string>
-    <string name="med_phases_missed_hint">Через столько после конца окна доза считается пропущенной.</string>
+    <string name="med_phases_missed">Не принято</string>
+    <string name="med_phases_missed_hint">Через столько после конца окна доза считается непринятой.</string>
     <string name="med_phases_mode">Измеряется в</string>
     <string name="med_phases_mode_minutes">Минуты</string>
     <string name="med_phases_mode_percent" formatted="false">% окна</string>
@@ -4713,7 +4713,7 @@
     <string name="med_phases_value">Значение</string>
     <string name="med_reminders_adjust">Скорректировать</string>
     <string name="med_reminders_autorecorded">Дозы записываются автоматически, поэтому напоминания не отправляются.</string>
-    <string name="med_reminders_current">Текущая доза %1$s: приём с %2$s, просрочена с %3$s, пропущена с %4$s.</string>
+    <string name="med_reminders_current">Текущая доза %1$s: приём с %2$s, просрочена с %3$s, считается непринятой с %4$s.</string>
     <string name="med_reminders_off">Напоминания для этого лекарства выключены.</string>
     <string name="med_reminders_times_many">Напоминания о дозах в %1$s.</string>
     <string name="med_reminders_times_one">Напоминание о дозе в %1$s.</string>
@@ -4787,18 +4787,18 @@
     <string name="med_treatmentclass_generic">Общее</string>
     <string name="med_undo_changed_since_seen">Тем временем эту дозу изменили на другом устройстве, поэтому отмена не выполнена.</string>
     <string name="med_undo_invalid_precondition">Эту дозу не удалось отменить. Обновите список и попробуйте снова.</string>
-    <string name="med_verlauf_a11y">История приёмов за последние %1$s дней.</string>
+    <plurals name="med_verlauf_a11y"><item quantity="one">История приёмов за последний %1$s день.</item><item quantity="few">История приёмов за последние %1$s дня.</item><item quantity="many">История приёмов за последние %1$s дней.</item><item quantity="other">История приёмов за последние %1$s дня.</item></plurals>
     <string name="med_verlauf_history_show_less">Показать меньше</string>
     <string name="med_verlauf_history_show_more">Показать больше</string>
     <string name="med_verlauf_legend_late">с опозданием</string>
-    <string name="med_verlauf_legend_missed">Пропущено</string>
+    <string name="med_verlauf_legend_missed">Не принято</string>
     <string name="med_verlauf_legend_on_time">вовремя</string>
     <string name="med_verlauf_section_header">История за 90 дней</string>
     <string name="med_wirkung_adherence_caption">Принято доз: %1$s из %2$s</string>
     <string name="med_wirkung_adherence_title">Приверженность</string>
     <string name="med_wirkung_autocorrelationcaveat">Дневные значения сильно переносятся со дня на день, поэтому сравнение менее надёжно, чем кажется.</string>
     <string name="med_wirkung_axis_date">Дата</string>
-    <string name="med_wirkung_beforeafter_counts">На основе %1$s измерений до и %2$s после.</string>
+    <plurals name="med_wirkung_beforeafter_counts"><item quantity="one">На основе %1$s измерения до и %2$s после.</item><item quantity="few">На основе %1$s измерений до и %2$s после.</item><item quantity="many">На основе %1$s измерений до и %2$s после.</item><item quantity="other">На основе %1$s измерений до и %2$s после.</item></plurals>
     <string name="med_wirkung_beforeafter_meanafter">Среднее с</string>
     <string name="med_wirkung_beforeafter_meanbefore">Среднее до</string>
     <string name="med_wirkung_beforeafter_needafter">Пока недостаточно измерений после начала. Для сравнения нужно около %1$s недель до и после.</string>
@@ -5035,9 +5035,9 @@
     <string name="mentalhealth_submitting">Сохранение…</string>
     <plurals name="t_mentalhealth_trend_sincefirst_0032"><item quantity="one">С вашего первого опросника %1$s: %2$s%3$s балл.</item><item quantity="few">С вашего первого опросника %1$s: %2$s%3$s балла.</item><item quantity="many">С вашего первого опросника %1$s: %2$s%3$s баллов.</item><item quantity="other">С вашего первого опросника %1$s: %2$s%3$s балла.</item></plurals>
     <plurals name="t_mentalhealth_trend_sinceprevious_b9cd"><item quantity="one">С вашего предыдущего опросника %1$s: %2$s%3$s балл.</item><item quantity="few">С вашего предыдущего опросника %1$s: %2$s%3$s балла.</item><item quantity="many">С вашего предыдущего опросника %1$s: %2$s%3$s баллов.</item><item quantity="other">С вашего предыдущего опросника %1$s: %2$s%3$s балла.</item></plurals>
-    <string name="t_mentalhealth_trend_verdict_improved_250c">Это достигает изменения в %1$s баллов, которое исследования считают значимым, в лучшую сторону.</string>
-    <string name="t_mentalhealth_trend_verdict_withinthresho_973e">Это меньше изменения в %1$s баллов, которое исследования считают значимым.</string>
-    <string name="t_mentalhealth_trend_verdict_worsened_841e">Это достигает изменения в %1$s баллов, которое исследования считают значимым, в менее хорошую сторону.</string>
+    <plurals name="t_mentalhealth_trend_verdict_improved_250c"><item quantity="one">Это достигает изменения в %1$s балл, которое исследования считают значимым, в лучшую сторону.</item><item quantity="few">Это достигает изменения в %1$s балла, которое исследования считают значимым, в лучшую сторону.</item><item quantity="many">Это достигает изменения в %1$s баллов, которое исследования считают значимым, в лучшую сторону.</item><item quantity="other">Это достигает изменения в %1$s балла, которое исследования считают значимым, в лучшую сторону.</item></plurals>
+    <plurals name="t_mentalhealth_trend_verdict_withinthresho_973e"><item quantity="one">Это меньше изменения в %1$s балл, которое исследования считают значимым.</item><item quantity="few">Это меньше изменения в %1$s балла, которое исследования считают значимым.</item><item quantity="many">Это меньше изменения в %1$s баллов, которое исследования считают значимым.</item><item quantity="other">Это меньше изменения в %1$s балла, которое исследования считают значимым.</item></plurals>
+    <plurals name="t_mentalhealth_trend_verdict_worsened_841e"><item quantity="one">Это достигает изменения в %1$s балл, которое исследования считают значимым, в менее хорошую сторону.</item><item quantity="few">Это достигает изменения в %1$s балла, которое исследования считают значимым, в менее хорошую сторону.</item><item quantity="many">Это достигает изменения в %1$s баллов, которое исследования считают значимым, в менее хорошую сторону.</item><item quantity="other">Это достигает изменения в %1$s балла, которое исследования считают значимым, в менее хорошую сторону.</item></plurals>
     <string name="mentalhealth_wording_historyunvalidated">Ответы даны в переводе, не прошедшем научную валидацию</string>
     <string name="mentalhealth_wording_originalnote">Вопросы сохраняют свою проверенную оригинальную формулировку.</string>
     <string name="mentalhealth_wording_resultunvalidated">Ответы даны в переводе, не прошедшем научную валидацию; воспринимайте результат как ориентир.</string>
@@ -5092,7 +5092,7 @@
     <string name="mood_list_showfewer">Показать меньше</string>
     <string name="mood_list_showmore">Показать больше</string>
     <string name="t_mood_patterns_bestweekday_3015">%1$s обычно ваш лучший день (%2$s против %3$s в остальные дни).</string>
-    <string name="t_mood_patterns_days_f5b9">%1$s и %2$s дней</string>
+    <plurals name="t_mood_patterns_days_f5b9"><item quantity="one">%1$s и %2$s день</item><item quantity="few">%1$s и %2$s дня</item><item quantity="many">%1$s и %2$s дней</item><item quantity="other">%1$s и %2$s дня</item></plurals>
     <string name="t_mood_patterns_delayedtaghigher_e646">На следующий день после «%1$s» ваше настроение обычно выше (%2$s против %3$s в остальные дни).</string>
     <string name="t_mood_patterns_delayedtaglower_fad8">На следующий день после «%1$s» ваше настроение обычно ниже (%2$s против %3$s в остальные дни).</string>
     <string name="t_mood_patterns_multipleentrieshigher_a7bb">В дни, когда вы записываете больше одного раза, ваше настроение обычно выше (%1$s против %2$s в дни с одной записью).</string>
@@ -5119,7 +5119,7 @@
     <string name="mood_source_notification">Уведомление</string>
     <string name="mood_stability_band_unknown">Не классифицировано</string>
     <string name="mood_stability_band_veryvariable">Очень изменчивое</string>
-    <string name="mood_stability_caption">%1$s за %2$s дней</string>
+    <plurals name="mood_stability_caption"><item quantity="one">%1$s за %2$s день</item><item quantity="few">%1$s за %2$s дня</item><item quantity="many">%1$s за %2$s дней</item><item quantity="other">%1$s за %2$s дня</item></plurals>
     <string name="mood_tag_alcohol">алкоголь</string>
     <string name="mood_tag_alone">один</string>
     <string name="mood_tag_angry">злость</string>
@@ -5413,20 +5413,20 @@
     <string name="nutrients_detail_section_personaltarget">Ваша цель</string>
     <string name="nutrients_detail_section_reference">Справочное значение</string>
     <string name="nutrients_detail_section_today">Сегодня</string>
-    <string name="t_nutrients_detail_section_window_8e21">Последние %1$s дней</string>
+    <plurals name="t_nutrients_detail_section_window_8e21"><item quantity="one">Последний %1$s день</item><item quantity="few">Последние %1$s дня</item><item quantity="many">Последние %1$s дней</item><item quantity="other">Последние %1$s дня</item></plurals>
     <string name="t_nutrients_energybalance_dayline_a811">%1$s ккал съедено, %2$s ккал израсходовано</string>
     <string name="t_nutrients_energybalance_estimated_0880">В %1$s из этих дней энергия в покое рассчитана по вашему весу, росту, возрасту и полу (Mifflin-St Jeor), потому что данные не поступили.</string>
     <string name="nutrients_energybalance_estimated_one">В один из этих дней энергия в покое рассчитана по вашему весу, росту, возрасту и полу (Mifflin-St Jeor), потому что данные не поступили.</string>
     <string name="nutrients_energybalance_loaderror">Не удалось загрузить энергетический баланс.</string>
-    <string name="t_nutrients_energybalance_meanmeta_200a">Среднее за %1$s дней: съеденное минус энергия в покое и активная энергия.</string>
+    <plurals name="t_nutrients_energybalance_meanmeta_200a"><item quantity="one">Среднее за %1$s день: съеденное минус энергия в покое и активная энергия.</item><item quantity="few">Среднее за %1$s дня: съеденное минус энергия в покое и активная энергия.</item><item quantity="many">Среднее за %1$s дней: съеденное минус энергия в покое и активная энергия.</item><item quantity="other">Среднее за %1$s дня: съеденное минус энергия в покое и активная энергия.</item></plurals>
     <string name="nutrients_energybalance_meanmeta_one">Среднее за один день: съеденное минус энергия в покое и активная энергия.</string>
-    <string name="t_nutrients_energybalance_means_cdf6">За %1$s дней в среднем съедено %2$s ккал и израсходовано %3$s ккал.</string>
+    <plurals name="t_nutrients_energybalance_means_cdf6"><item quantity="one">За %1$s день в среднем съедено %2$s ккал и израсходовано %3$s ккал.</item><item quantity="few">За %1$s дня в среднем съедено %2$s ккал и израсходовано %3$s ккал.</item><item quantity="many">За %1$s дней в среднем съедено %2$s ккал и израсходовано %3$s ккал.</item><item quantity="other">За %1$s дня в среднем съедено %2$s ккал и израсходовано %3$s ккал.</item></plurals>
     <string name="t_nutrients_energybalance_means_one_5a7c">За один день съедено %1$s ккал и израсходовано %2$s ккал.</string>
     <string name="nutrients_energybalance_needsexpenditure">Ваш приём пищи здесь, но активная энергия за те же дни не поступила, поэтому баланса пока нет.</string>
     <string name="nutrients_energybalance_needsprofile">Ваш приём пищи здесь, но энергия в покое не поступила. Добавьте в профиль рост, дату рождения и пол, а также измерение веса, и баланс будет рассчитан.</string>
     <string name="t_nutrients_energybalance_perday_52c1">%1$s в день</string>
     <string name="nutrients_energybalance_restingestimated">Энергия в покое рассчитана</string>
-    <string name="t_nutrients_energybalance_row_mean_622c">День, среднее за %1$s дней</string>
+    <plurals name="t_nutrients_energybalance_row_mean_622c"><item quantity="one">День, среднее за %1$s день</item><item quantity="few">День, среднее за %1$s дня</item><item quantity="many">День, среднее за %1$s дней</item><item quantity="other">День, среднее за %1$s дня</item></plurals>
     <string name="nutrients_energybalance_row_mean_one">День, за один день</string>
     <string name="nutrients_energybalance_row_none">Баланса пока нет</string>
     <string name="nutrients_energybalance_row_trend">День, последние семь дней</string>
@@ -5439,7 +5439,7 @@
     <string name="nutrients_list_empty_moduleoff_title">Нутриенты выключены</string>
     <string name="nutrients_list_empty_subtitle">Как только в Apple Health появятся данные о витаминах, минералах или воде, ваши суточные итоги появятся здесь.</string>
     <string name="nutrients_list_empty_title">Данных о нутриентах пока нет</string>
-    <plurals name="t_nutrients_list_empty_window_9e77"><item quantity="one">Проверен последний день.</item><item quantity="few">Проверены последние %1$s дня.</item><item quantity="many">Проверены последние %1$s дней.</item><item quantity="other">Проверены последние %1$s дня.</item></plurals>
+    <plurals name="t_nutrients_list_empty_window_9e77"><item quantity="one">Проверен последний %1$s день.</item><item quantity="few">Проверены последние %1$s дня.</item><item quantity="many">Проверены последние %1$s дней.</item><item quantity="other">Проверены последние %1$s дня.</item></plurals>
     <string name="nutrients_list_section_today">итоги по дням</string>
     <string name="nutrients_list_title">Питание</string>
     <string name="nutrients_names_biotin">Биотин (B7)</string>
@@ -5730,7 +5730,7 @@
     <string name="range_label_week">W</string>
     <string name="range_label_year">Y</string>
     <string name="range_separator_to">до</string>
-    <string name="t_rangeband_share30days_80b4">В целевом диапазоне %1$s процентов последних 30 дней</string>
+    <plurals name="t_rangeband_share30days_80b4"><item quantity="one">В целевом диапазоне %1$s процент последних 30 дней</item><item quantity="few">В целевом диапазоне %1$s процента последних 30 дней</item><item quantity="many">В целевом диапазоне %1$s процентов последних 30 дней</item><item quantity="other">В целевом диапазоне %1$s процента последних 30 дней</item></plurals>
     <string name="t_rating_1128">рейтинг</string>
     <string name="t_records_a11y_change_917f">Изменение: %1$s.</string>
     <string name="records_a11y_newrecord">Новый рекорд.</string>
@@ -5835,7 +5835,7 @@
     <string name="reminders_endson_label">Заканчивается %1$s</string>
     <string name="reminders_manage_entry">Управление напоминаниями</string>
     <string name="reminders_manage_title">Профилактика</string>
-    <plurals name="reminders_schedule_everyndays"><item quantity="one">Каждый день</item><item quantity="few">Каждые %1$s дня</item><item quantity="many">Каждые %1$s дней</item><item quantity="other">Каждые %1$s дня</item></plurals>
+    <plurals name="reminders_schedule_everyndays"><item quantity="one">Каждый %1$s день</item><item quantity="few">Каждые %1$s дня</item><item quantity="many">Каждые %1$s дней</item><item quantity="other">Каждые %1$s дня</item></plurals>
     <string name="report_leaf_allergies">Аллергии и непереносимости</string>
     <string name="report_leaf_anamnesis">Профиль здоровья</string>
     <string name="report_leaf_cycle">Менструальный цикл</string>
@@ -6071,7 +6071,7 @@
     <string name="t_seizures_summary_recorded_7c1e">Записанные приступы с %1$s</string>
     <string name="seizures_summary_seizuredays">Дни с приступом</string>
     <string name="seizures_summary_sincelast">Дней с последнего записанного приступа</string>
-    <string name="t_seizures_summary_suspected_abb8">Указано %1$s предполагаемых приступов, но они не учтены.</string>
+    <plurals name="t_seizures_summary_suspected_abb8"><item quantity="one">Указан %1$s предполагаемый приступ, но он не учтён.</item><item quantity="few">Указано %1$s предполагаемых приступа, но они не учтены.</item><item quantity="many">Указано %1$s предполагаемых приступов, но они не учтены.</item><item quantity="other">Указано %1$s предполагаемых приступа, но они не учтены.</item></plurals>
     <string name="seizures_summary_title">Записано</string>
     <string name="seizures_summary_undercount">Записанные приступы, вероятно, неполны, особенно приступы во сне.</string>
     <string name="seizures_title">Дневник приступов</string>
@@ -6079,8 +6079,8 @@
     <string name="seizures_trigger_fever">Температура</string>
     <string name="seizures_trigger_flashing_lights">Мерцающий свет</string>
     <string name="seizures_trigger_illness">Заболевания</string>
-    <string name="seizures_trigger_menstruation">Период</string>
-    <string name="seizures_trigger_missed_dose">Пропущенная доза</string>
+    <string name="seizures_trigger_menstruation">Менструация</string>
+    <string name="seizures_trigger_missed_dose">Непринятая доза</string>
     <string name="seizures_trigger_none_identified">Не выявлено</string>
     <string name="seizures_trigger_other">Другое</string>
     <string name="seizures_trigger_sleep_deprivation">Недостаток сна</string>
@@ -6754,7 +6754,7 @@
     <string name="setup_card_showagain">Снова показывать карточку настройки</string>
     <string name="setup_card_showagain_detail">Она показывается на главной странице, пока что-то не завершено.</string>
     <string name="setup_card_showagain_failed">Не сработало. Попробуйте снова.</string>
-    <plurals name="t_setup_card_showdone_243d"><item quantity="one">Показать выполненное</item><item quantity="few">Показать %1$s выполненных</item><item quantity="many">Показать %1$s выполненных</item><item quantity="other">Показать %1$s выполненных</item></plurals>
+    <plurals name="t_setup_card_showdone_243d"><item quantity="one">Показать %1$s выполненное</item><item quantity="few">Показать %1$s выполненных</item><item quantity="many">Показать %1$s выполненных</item><item quantity="other">Показать %1$s выполненных</item></plurals>
     <string name="setup_card_title">Завершите настройку</string>
     <string name="setup_flow_failed">Не удалось сохранить. Попробуйте ещё раз.</string>
     <string name="setup_flow_later">Завершить позже</string>
@@ -6852,7 +6852,7 @@
     <string name="sidebar_section_findings">Находки</string>
     <string name="t_sleep_duration_3aa8">длительность сна</string>
     <string name="t_sleep_efficiency_5a1c">Эффективность сна</string>
-    <string name="t_sleep_average_caption_7282">Средний сон за %1$s ночей</string>
+    <plurals name="t_sleep_average_caption_7282"><item quantity="one">Средний сон за %1$s ночь</item><item quantity="few">Средний сон за %1$s ночи</item><item quantity="many">Средний сон за %1$s ночей</item><item quantity="other">Средний сон за %1$s ночи</item></plurals>
     <plurals name="t_sleep_average_learning_1ff6"><item quantity="one">Ещё изучаем ваш сон: пока %1$s ночь, нужно ещё %2$s для надёжного среднего.</item><item quantity="few">Ещё изучаем ваш сон: пока %1$s ночи, нужно ещё %2$s для надёжного среднего.</item><item quantity="many">Ещё изучаем ваш сон: пока %1$s ночей, нужно ещё %2$s для надёжного среднего.</item><item quantity="other">Ещё изучаем ваш сон: пока %1$s ночи, нужно ещё %2$s для надёжного среднего.</item></plurals>
     <string name="sleep_average_title">В среднем за ночь</string>
     <string name="sleep_chronotype_band_early">Утренний тип</string>
@@ -6874,8 +6874,8 @@
     <string name="sleep_composition_nostages">Пока нет данных о фазах. Фазы сна появятся здесь, как только подключённый источник их передаст.</string>
     <string name="t_sleep_composition_percent_8020">%1$s%%</string>
     <string name="sleep_composition_section">Состав фаз</string>
-    <string name="t_sleep_debt_caption_5602">Непогашенный баланс за последние %1$s ночей</string>
-    <string name="t_sleep_debt_clearcaption_790f">За последние %1$s ночей недосыпа нет</string>
+    <plurals name="t_sleep_debt_caption_5602"><item quantity="one">Непогашенный баланс за последнюю %1$s ночь</item><item quantity="few">Непогашенный баланс за последние %1$s ночи</item><item quantity="many">Непогашенный баланс за последние %1$s ночей</item><item quantity="other">Непогашенный баланс за последние %1$s ночи</item></plurals>
+    <plurals name="t_sleep_debt_clearcaption_790f"><item quantity="one">За последнюю %1$s ночь недосыпа нет</item><item quantity="few">За последние %1$s ночи недосыпа нет</item><item quantity="many">За последние %1$s ночей недосыпа нет</item><item quantity="other">За последние %1$s ночи недосыпа нет</item></plurals>
     <string name="sleep_debt_clearvalue">Всё восполнено</string>
     <string name="sleep_debt_computedinfo">Это собственная оценка HealthLog: скользящий баланс потребности минус сон за последние ночи, который погашается досыпанием. Она может отличаться от собственного показателя дефицита сна носимого устройства, которое использует свою модель потребности.</string>
     <plurals name="t_sleep_debt_learning_543d"><item quantity="one">Ещё изучаем ваш сон: пока %1$s ночь, нужно ещё %2$s для надёжного баланса.</item><item quantity="few">Ещё изучаем ваш сон: пока %1$s ночи, нужно ещё %2$s для надёжного баланса.</item><item quantity="many">Ещё изучаем ваш сон: пока %1$s ночей, нужно ещё %2$s для надёжного баланса.</item><item quantity="other">Ещё изучаем ваш сон: пока %1$s ночи, нужно ещё %2$s для надёжного баланса.</item></plurals>
@@ -6889,7 +6889,7 @@
     <string name="sleep_hypnogram_a11y_axis_time">Время</string>
     <string name="t_sleep_hypnogram_a11y_segment_a0d1">%1$s, с %2$s до %3$s</string>
     <string name="sleep_hypnogram_a11y_series">Фазы сна</string>
-    <string name="t_sleep_hypnogram_a11y_summary_8654">%1$s фаз сна с %2$s до %3$s</string>
+    <plurals name="t_sleep_hypnogram_a11y_summary_8654"><item quantity="one">%1$s фаза сна с %2$s до %3$s</item><item quantity="few">%1$s фазы сна с %2$s до %3$s</item><item quantity="many">%1$s фаз сна с %2$s до %3$s</item><item quantity="other">%1$s фазы сна с %2$s до %3$s</item></plurals>
     <string name="sleep_hypnogram_empty">Нет данных о сне за эту ночь.</string>
     <string name="sleep_hypnogram_entry_subtitle">Гипнограмма прошлой ночи</string>
     <string name="sleep_hypnogram_entry_title">Показать фазы сна</string>
@@ -7280,7 +7280,7 @@
     <string name="t_timeline_selection_range_b249">с %1$s по %2$s</string>
     <string name="t_timeline_selection_since_490d">С %1$s</string>
     <string name="t_timeline_selection_week_7db2">Неделя с %1$s</string>
-    <string name="t_timeline_symptoms_days_dda6">среднее по %1$s дням</string>
+    <plurals name="t_timeline_symptoms_days_dda6"><item quantity="one">среднее по %1$s дню</item><item quantity="few">среднее по %1$s дням</item><item quantity="many">среднее по %1$s дням</item><item quantity="other">среднее по %1$s дням</item></plurals>
     <string name="timeline_symptoms_daysone">за 1 день</string>
     <string name="t_timeline_symptoms_hidden_6c83">%1$s (скрыт)</string>
     <string name="timeline_symptoms_unnamed">Симптом</string>
@@ -7317,7 +7317,7 @@
     <string name="undo_medication_taken_elsewhere">Только что отмечено как принятое</string>
     <string name="undo_mood_logged">Настроение записано</string>
     <string name="undo_mood_removed">Запись настроения удалена</string>
-    <string name="undo_toast_a11y_label">%1$s. Отмена доступна %2$s секунд.</string>
+    <plurals name="undo_toast_a11y_label"><item quantity="one">%1$s. Отмена доступна %2$s секунду.</item><item quantity="few">%1$s. Отмена доступна %2$s секунды.</item><item quantity="many">%1$s. Отмена доступна %2$s секунд.</item><item quantity="other">%1$s. Отмена доступна %2$s секунды.</item></plurals>
     <string name="unit_hours_short">ч</string>
     <string name="t_unknown_b23a">Неизвестно</string>
     <string name="vaccinations_catalog_cholera">Холера</string>
@@ -7464,12 +7464,12 @@
     <string name="vorsorge_card_action_skip">Пропустить</string>
     <string name="vorsorge_card_action_snooze">Отложить</string>
     <string name="vorsorge_card_cadence_custom">Своё расписание</string>
-    <plurals name="vorsorge_card_cadence_everyndays"><item quantity="one">Каждый день</item><item quantity="few">Каждые %1$s дня</item><item quantity="many">Каждые %1$s дней</item><item quantity="other">Каждые %1$s дня</item></plurals>
+    <plurals name="vorsorge_card_cadence_everyndays"><item quantity="one">Каждый %1$s день</item><item quantity="few">Каждые %1$s дня</item><item quantity="many">Каждые %1$s дней</item><item quantity="other">Каждые %1$s дня</item></plurals>
     <string name="vorsorge_card_checkin">Начать проверку</string>
     <string name="vorsorge_card_disabled">Выключено</string>
-    <string name="vorsorge_card_due_indays">через %1$s дней</string>
+    <plurals name="vorsorge_card_due_indays"><item quantity="one">через %1$s день</item><item quantity="few">через %1$s дня</item><item quantity="many">через %1$s дней</item><item quantity="other">через %1$s дня</item></plurals>
     <string name="vorsorge_card_due_none">Без срока</string>
-    <string name="vorsorge_card_due_overdue">Просрочено на %1$s дней</string>
+    <plurals name="vorsorge_card_due_overdue"><item quantity="one">Просрочено на %1$s день</item><item quantity="few">Просрочено на %1$s дня</item><item quantity="many">Просрочено на %1$s дней</item><item quantity="other">Просрочено на %1$s дня</item></plurals>
     <string name="vorsorge_card_due_overdueyesterday">Просрочено со вчера</string>
     <string name="vorsorge_card_due_today">Срок сегодня</string>
     <string name="vorsorge_card_due_tomorrow">Срок завтра</string>
@@ -7512,7 +7512,7 @@
     <string name="widget_latest_measurement_empty">Измерений пока нет</string>
     <string name="widget_latest_measurement_header">Измерение</string>
     <string name="t_widget_metric_empty_2329">Измерений пока нет: %1$s</string>
-    <string name="t_widget_metric_trend_a11y_7513">Тренд за %1$s дней с измерениями</string>
+    <plurals name="t_widget_metric_trend_a11y_7513"><item quantity="one">Тренд за %1$s день с измерениями</item><item quantity="few">Тренд за %1$s дня с измерениями</item><item quantity="many">Тренд за %1$s дней с измерениями</item><item quantity="other">Тренд за %1$s дня с измерениями</item></plurals>
     <string name="t_workout_hr_a11y_summary_0fed">ЧСС, точек данных: %1$s, от %2$s до %3$s уд/мин.</string>
     <string name="workout_hr_a11y_unavailable">ЧСС недоступна</string>
     <string name="t_workout_hr_chart_summary_1ea4">Значений ЧСС: %1$s, средняя %2$s уд/мин</string>

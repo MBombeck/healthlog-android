@@ -38,19 +38,19 @@
     <plurals name="t_messages_b8bd"><item quantity="other">%1$s 条消息</item></plurals>
     <string name="t_of_points_earned_5de5">已获得 %1$s / %2$s 分</string>
     <string name="t_of_5_97e9">%1$s / 5</string>
-    <string name="t_of_your_vitals_are_outside_their_usual_r_1a5a">你今天有 %1$s 项体征超出常见范围。</string>
+    <plurals name="t_of_your_vitals_are_outside_their_usual_r_1a5a"><item quantity="other">你今天有 %1$s 项体征超出常见范围。</item></plurals>
     <string name="t_over_1609">%1$s / %2$s</string>
-    <string name="t_percent_aa3a">%1$s%%</string>
-    <string name="t_percent_of_measurements_in_range_cac0">%1$s%% 的测量在范围内</string>
-    <string name="t_percent_of_measurements_in_range_over_6830">%1$s%% 的测量在 %2$s 内处于范围</string>
-    <string name="t_percent_progress_478a">进度 %1$s%%</string>
+    <plurals name="t_percent_aa3a"><item quantity="other">%1$s%%</item></plurals>
+    <plurals name="t_percent_of_measurements_in_range_cac0"><item quantity="other">%1$s%% 的测量在范围内</item></plurals>
+    <plurals name="t_percent_of_measurements_in_range_over_6830"><item quantity="other">%1$s%% 的测量在 %2$s 内处于范围</item></plurals>
+    <plurals name="t_percent_progress_478a"><item quantity="other">进度 %1$s%%</item></plurals>
     <plurals name="t_points_3d31"><item quantity="other">%1$s 分</item></plurals>
     <string name="t_still_open_fff6">%1$s 项仍未处理</string>
     <plurals name="t_values_c7f6"><item quantity="other">%1$s 个数值</item></plurals>
     <string name="t_visible_silent_77bf">%1$s 可见，%2$s 静默</string>
     <plurals name="t_weeks_62b4"><item quantity="other">%1$s 周</item></plurals>
-    <string name="t_yr_above_your_age_e9e8">比你的年龄大 %1$s 岁</string>
-    <string name="t_yr_below_your_age_55c7">比你的年龄小 %1$s 岁</string>
+    <plurals name="t_yr_above_your_age_e9e8"><item quantity="other">比你的年龄大 %1$s 岁</item></plurals>
+    <plurals name="t_yr_below_your_age_55c7"><item quantity="other">比你的年龄小 %1$s 岁</item></plurals>
     <string name="t_day_streak_b115">连续 %1$s 天</string>
     <string name="t_cca5">%1$s 小时 %2$s 分</string>
     <string name="t_ce04">+%1$s</string>
@@ -206,7 +206,7 @@
     <string name="t_balanced_for_you_ef69">对你而言均衡</string>
     <string name="t_base_url_https_736b">基础 URL（https）</string>
     <plurals name="t_based_on_days_2a94"><item quantity="other">基于 %1$s 天</item></plurals>
-    <string name="t_based_on_days_r_1fa5">基于 %1$s 天，r = %2$s（%3$s）</string>
+    <plurals name="t_based_on_days_r_1fa5"><item quantity="other">基于 %1$s 天，r = %2$s（%3$s）</item></plurals>
     <string name="t_baseline_cc9e">基线</string>
     <string name="t_basketball_3530">篮球</string>
     <string name="t_bedtime_57f8">睡前</string>
@@ -272,9 +272,9 @@
     <string name="t_cardio_d671">有氧</string>
     <string name="t_cardio_fitness_2026">心肺体能</string>
     <string name="t_cardio_fitness_needs_an_outdoor_workout_d119">心肺体能需要一次户外训练</string>
-    <string name="t_cardio_fitness_of_someone_yr_younger_8e17">心肺体能相当于年轻约 %1$s 岁的人</string>
+    <plurals name="t_cardio_fitness_of_someone_yr_younger_8e17"><item quantity="other">心肺体能相当于年轻约 %1$s 岁的人</item></plurals>
     <string name="t_cardio_fitness_typical_for_your_age_0709">心肺适能处于你年龄的典型水平</string>
-    <string name="t_cardio_fitness_yr_above_your_age_8cdb">心肺体能比你的年龄高约 %1$s 岁</string>
+    <plurals name="t_cardio_fitness_yr_above_your_age_8cdb"><item quantity="other">心肺体能比你的年龄高约 %1$s 岁</item></plurals>
     <string name="t_cardio_load_b89f">心肺负荷</string>
     <string name="t_cardio_recovery_6ae4">心肺恢复</string>
     <string name="t_category_292c">类别</string>
@@ -575,7 +575,7 @@
     <string name="t_estimated_workout_effort_66cc">估算训练努力度</string>
     <string name="t_events_8d14">事件</string>
     <string name="t_events_0fff">事件：%1$s</string>
-    <string name="t_every_weeks_b1b3">每 %1$s 周</string>
+    <plurals name="t_every_weeks_b1b3"><item quantity="other">每 %1$s 周</item></plurals>
     <string name="t_every_metric_returns_to_its_original_ord_f687">每个指标恢复原始顺序：Apple Health、Withings、手动。</string>
     <string name="t_every_metric_returns_to_its_recommended_813b">每个指标恢复推荐的默认顺序。</string>
     <string name="t_every_reading_newest_first_5411">每条读数，最新在前</string>
@@ -621,7 +621,7 @@
     <string name="t_format_2f34">格式</string>
     <string name="t_four_pillars_blood_pressure_on_target_we_e42b">四个支柱：血压达标、体重趋势、心情稳定、用药依从性。缺失的支柱会按现有支柱比例重新分配，因此评分不会对实际测量内容说谎。</string>
     <string name="t_from_2181">起始</string>
-    <string name="t_from_relationships_checked_these_are_ass_a7ee">已检查 %1$s 组关系。这些是关联，不是因果。</string>
+    <plurals name="t_from_relationships_checked_these_are_ass_a7ee"><item quantity="other">已检查 %1$s 组关系。这些是关联，不是因果。</item></plurals>
     <string name="t_from_the_server_today_e239">今日已加载</string>
     <string name="t_from_your_whoop_recovery_descriptive_not_98a9">取自你的 WHOOP 恢复数据。描述性指标，不是临床恢复指标。</string>
     <string name="t_full_backup_json_csv_b178">完整备份（JSON / CSV）</string>
@@ -908,7 +908,7 @@
     <string name="t_modules_76c8">模块</string>
     <string name="t_month_310c">月</string>
     <string name="t_mood_780f">心情</string>
-    <string name="t_mood_on_days_with_without_difference_bas_5066">有%1$s的日子心情为 %2$s，没有时为 %3$s。差异 %4$s，两侧各基于 %5$s 天。%6$s 置信度。</string>
+    <plurals name="t_mood_on_days_with_without_difference_bas_5066"><item quantity="other">有%1$s的日子心情为 %2$s，没有时为 %3$s。差异 %4$s，两侧各基于 %5$s 天。%6$s 置信度。</item></plurals>
     <string name="t_mood_achievements_8cfd">心情与成就</string>
     <string name="t_mood_1_5_e953">心情（1 到 5）</string>
     <string name="t_mood_csv_f9c9">心情（CSV）</string>
@@ -1051,7 +1051,7 @@
     <string name="t_older_0328">更早</string>
     <string name="t_on_1300">开</string>
     <string name="t_on_device_no_cloud_no_recording_of_the_c_2b49">端侧运行：不上云，除当前会话外不记录对话。</string>
-    <string name="t_on_worse_days_your_averaged_on_better_da_036d">在较差的 %1$s 日子里，你的 %2$s 平均为 %3$s；较好的日子为 %4$s。两侧各基于 %5$s 天。%6$s 置信度。</string>
+    <plurals name="t_on_worse_days_your_averaged_on_better_da_036d"><item quantity="other">在较差的 %1$s 日子里，你的 %2$s 平均为 %3$s；较好的日子为 %4$s。两侧各基于 %5$s 天。%6$s 置信度。</item></plurals>
     <string name="t_on_your_worse_days_your_tended_to_run_hi_e94f">在较差的 %1$s 日子里，你的 %2$s 往往偏高。</string>
     <string name="t_on_your_worse_days_your_tended_to_run_lo_843d">在较差的 %1$s 日子里，你的 %2$s 往往偏低。</string>
     <string name="t_on_device_e624">端侧</string>
@@ -1731,7 +1731,7 @@
     <plurals name="t_you_ve_taken_of_doses_today_cae5"><item quantity="other">你今天已服 %1$s / %2$s 剂。</item></plurals>
     <plurals name="t_you_ve_taken_all_of_today_s_doses_43f4"><item quantity="other">你今天已服完 %1$s 剂。</item></plurals>
     <string name="aboutme_body_age">年龄</string>
-    <string name="aboutme_body_agevalue">%1$s 岁</string>
+    <plurals name="aboutme_body_agevalue"><item quantity="other">%1$s 岁</item></plurals>
     <string name="aboutme_body_dateofbirth">出生日期</string>
     <string name="aboutme_body_editinprofile">在个人资料中编辑</string>
     <string name="aboutme_body_footer">体重来自你的测量记录。</string>
@@ -1754,7 +1754,7 @@
     <string name="account_deletionpending_signin_nodate">该账户已被安排删除并处于锁定状态。管理员可在删除完成前撤销。</string>
     <string name="achievement_a11y_prefix">成就</string>
     <string name="t_achievement_share_nopoints_b814">🏆 HealthLog：我解锁了“%1$s”。</string>
-    <string name="t_achievement_share_withpoints_d647">🏆 HealthLog：我解锁了“%1$s”（+%2$s 分）。</string>
+    <plurals name="t_achievement_share_withpoints_d647"><item quantity="other">🏆 HealthLog：我解锁了“%1$s”（+%2$s 分）。</item></plurals>
     <string name="achievements_title">成就</string>
     <string name="t_active_energy_4320">活动能量</string>
     <string name="admin_pushrelay_enable">开启</string>
@@ -1987,7 +1987,7 @@
     <string name="chart_axis_scale_linear">线性</string>
     <string name="chart_axis_scale_logarithmic">对数</string>
     <string name="chart_axis_y_label">Y 轴</string>
-    <string name="t_chart_card_rawcapped_5a26">仅显示最近 %1$s 条读数，该范围内较早的未绘制。</string>
+    <plurals name="t_chart_card_rawcapped_5a26"><item quantity="other">仅显示最近 %1$s 条读数，该范围内较早的未绘制。</item></plurals>
     <string name="t_chart_hero_change_firsttolastday_a11y_5cb3">从范围内第一天到最后一天的变化：%1$s %2$s</string>
     <string name="t_chart_hero_change_systolic_2d1e">收缩压 %1$s</string>
     <string name="chart_insufficient_onepoint">再有一条读数，趋势就会显示在这里。</string>
@@ -2252,7 +2252,7 @@
     <string name="cycle_capture_option_notset">未记录</string>
     <string name="cycle_capture_ovulation_label">排卵试纸</string>
     <string name="cycle_capture_period_end">经期结束</string>
-    <string name="cycle_capture_period_header">周期</string>
+    <string name="cycle_capture_period_header">经期</string>
     <string name="cycle_capture_period_none">无变化</string>
     <string name="cycle_capture_period_start">经期开始</string>
     <string name="cycle_capture_pregnancytest_label">验孕</string>
@@ -2310,7 +2310,7 @@
     <string name="cycle_history_axis_days">天</string>
     <string name="cycle_history_days_value">%1$s 天</string>
     <string name="cycle_history_ovulation_confirmed">已确认排卵</string>
-    <string name="cycle_history_period">周期</string>
+    <string name="cycle_history_period">经期</string>
     <string name="cycle_history_series">周期长度</string>
     <string name="cycle_history_title">你的周期</string>
     <string name="cycle_home_center_cycleday">周期第 %1$s 天</string>
@@ -2368,7 +2368,7 @@
     <string name="cycle_legend_intercourse">性行为</string>
     <string name="cycle_legend_otherentries">其他记录</string>
     <string name="cycle_legend_ovulation">排卵</string>
-    <string name="cycle_legend_period">周期</string>
+    <string name="cycle_legend_period">经期</string>
     <string name="cycle_legend_predictedperiod">经期（预测）</string>
     <string name="cycle_legend_symptoms">症状</string>
     <string name="cycle_legend_today">今天</string>
@@ -2728,9 +2728,9 @@
     <string name="documents_trash_removeson_part">将于 %1$s 永久移除</string>
     <string name="documents_trash_restore">恢复</string>
     <string name="documents_trash_restoreduplicate">已存有一份完全相同的文档，因此无法恢复这一份。</string>
-    <string name="documents_trash_subtitle">已删除的文档会在此保留 %1$s 天，之后永久移除。</string>
+    <plurals name="documents_trash_subtitle"><item quantity="other">已删除的文档会在此保留 %1$s 天，之后永久移除。</item></plurals>
     <string name="documents_trash_title">最近删除</string>
-    <string name="documents_trash_truncated">仅显示最近删除的 %1$s 份文档，较早的未列出。</string>
+    <plurals name="documents_trash_truncated"><item quantity="other">仅显示最近删除的 %1$s 份文档，较早的未列出。</item></plurals>
     <string name="documents_upload_browse">选择文件</string>
     <string name="documents_upload_heading">添加文档</string>
     <string name="documents_upload_partial">已添加 %1$s / %2$s 个文件。</string>
@@ -2780,7 +2780,7 @@
     <string name="environment_coverage_section">天气数据</string>
     <string name="environment_empty_subtitle">请在网页设置中设定家庭位置，天气数据才会被记录。</string>
     <string name="environment_empty_title">还没有环境数据</string>
-    <string name="t_environment_fetchfailed_many_8bc3">最近 %1$s 次后台天气更新失败，最近一次在 %2$s。</string>
+    <plurals name="t_environment_fetchfailed_many_8bc3"><item quantity="other">最近 %1$s 次后台天气更新失败，最近一次在 %2$s。</item></plurals>
     <string name="t_environment_fetchfailed_one_5b7a">最近一次后台天气更新失败（%1$s）。</string>
     <string name="environment_home_section">家庭位置</string>
     <string name="t_environment_home_since_597b">自 %1$s 起启用</string>
@@ -3446,7 +3446,7 @@
     <string name="t_insights_correlation_headline_overnight_0824">夜间 %1$s 更多往往伴随当晚更多的 %2$s</string>
     <string name="t_insights_correlation_headline_sameday_le_c0ee">当天及前一天的 %1$s 更多往往伴随更少的 %2$s</string>
     <string name="t_insights_correlation_headline_sameday_mo_3df4">当天及前一天的 %1$s 更多往往伴随更多的 %2$s</string>
-    <string name="t_insights_correlation_statline_notier_f46c">基于 %1$s 天，r = %2$s</string>
+    <plurals name="t_insights_correlation_statline_notier_f46c"><item quantity="other">基于 %1$s 天，r = %2$s</item></plurals>
     <string name="insights_correlations_detail_openmetric">打开 %1$s</string>
     <string name="insights_correlations_followup">查看详情</string>
     <string name="insights_correlations_loadfailed">无法加载你数据中的关联。</string>
@@ -3526,7 +3526,7 @@
     <string name="t_insights_intraday_a11y_withbaseline_b4ad">%1$s 条读数，介于 %2$s。静息参考 %3$s bpm。</string>
     <string name="insights_intraday_baseline">静息</string>
     <string name="insights_intraday_caption">你一天中的心率，按 10 分钟取平均。</string>
-    <string name="t_insights_intraday_coverage_many_8a60">依据 %2$s 小时内的 %1$s 条读数。</string>
+    <plurals name="t_insights_intraday_coverage_many_8a60"><item quantity="other">依据 %2$s 小时内的 %1$s 条读数。</item></plurals>
     <string name="t_insights_intraday_coverage_one_cc25">依据 %1$s 小时内的 1 条读数。</string>
     <string name="insights_intraday_empty">这一天的心率读数还不足以显示其走势。</string>
     <string name="insights_intraday_hourlynote">这一天显示的是每小时平均；最近几天显示完整的 10 分钟明细。</string>
@@ -3546,7 +3546,7 @@
     <string name="insights_laboverlay_choose">显示化验结果</string>
     <string name="t_insights_laboverlay_empty_876a">该时段没有 %1$s 读数。</string>
     <string name="insights_laboverlay_error">无法加载该化验结果。</string>
-    <string name="t_insights_laboverlay_excluded_310c">有 %1$s 条使用其他单位的读数未绘制。</string>
+    <plurals name="t_insights_laboverlay_excluded_310c"><item quantity="other">有 %1$s 条使用其他单位的读数未绘制。</item></plurals>
     <string name="insights_laboverlay_excluded_one">有 1 个使用其他单位的读数未绘制。</string>
     <string name="insights_laboverlay_nomarkers">还没有数值型化验结果</string>
     <string name="insights_laboverlay_none">无</string>
@@ -3614,7 +3614,7 @@
     <string name="insights_overview_review_month">本月</string>
     <string name="insights_overview_review_title">回顾中</string>
     <string name="insights_overview_review_week">本周</string>
-    <string name="t_insights_provenance_1b1c">来自 %1$s，最近 %2$s 天</string>
+    <plurals name="t_insights_provenance_1b1c"><item quantity="other">来自 %1$s，最近 %2$s 天</item></plurals>
     <string name="t_insights_provenance_recovery_device_188e">取自 %1$s</string>
     <string name="insights_provenance_recovery_hrv">依据你的心率变异性估算</string>
     <string name="insights_provenance_recovery_whoop">取自你的 WHOOP 恢复数据</string>
@@ -3650,7 +3650,7 @@
     <string name="insights_sametimebaseline_typical">平常</string>
     <string name="t_insights_score_laston_7033">上次 %1$s 于 %2$s</string>
     <string name="t_insights_score_valuesfrom_444e">数值来自 %1$s</string>
-    <string name="t_insights_scoredetail_bars_summary_c1c2">%1$s 个每日数值，选中日高亮</string>
+    <plurals name="t_insights_scoredetail_bars_summary_c1c2"><item quantity="other">%1$s 个每日数值，选中日高亮</item></plurals>
     <string name="t_insights_scoredetail_coverage_bf03">%1$s / %2$s 个数值</string>
     <string name="t_insights_scoredetail_fastingglucose_56ef">空腹血糖：%1$s %2$s</string>
     <string name="insights_scoredetail_method">计算</string>
@@ -3675,10 +3675,10 @@
     <string name="t_insights_scoredetail_window_5286">%1$s 天</string>
     <string name="t_insights_scoredetail_window_days_9fdd">%1$s 天</string>
     <string name="insights_scoredetail_window_lastday">最新一天</string>
-    <string name="t_insights_scoredetail_window_lastdayagain_7518">最新一天对比 %1$s 天</string>
+    <plurals name="t_insights_scoredetail_window_lastdayagain_7518"><item quantity="other">最新一天对比 %1$s 天</item></plurals>
     <string name="insights_scoredetail_window_lastnight">昨夜</string>
-    <string name="t_insights_scoredetail_window_lastnightaga_5801">昨夜对比 %1$s 夜</string>
-    <string name="t_insights_scoredetail_window_nights_671f">%1$s 夜</string>
+    <plurals name="t_insights_scoredetail_window_lastnightaga_5801"><item quantity="other">昨夜对比 %1$s 夜</item></plurals>
+    <plurals name="t_insights_scoredetail_window_nights_671f"><item quantity="other">%1$s 夜</item></plurals>
     <string name="insights_scoredetail_windowpicker">时段</string>
     <string name="t_insights_scores_cycledayof_58c3">第 %1$s / %2$s 天</string>
     <string name="insights_scores_devicenofactors">该数值由设备直接给出，不报告各个分项。</string>
@@ -4249,7 +4249,7 @@
     <string name="life_auditc_saved">回答已保存</string>
     <string name="life_auditc_start">回答问题</string>
     <string name="life_auditc_submit">保存回答</string>
-    <string name="t_life_derived_activityminutes_8290">每周 %1$s 分钟。</string>
+    <plurals name="t_life_derived_activityminutes_8290"><item quantity="other">每周 %1$s 分钟。</item></plurals>
     <string name="life_derived_belowwho">这低于 WHO 建议的每周 150 分钟。</string>
     <string name="life_derived_freedaysdefault">未作答时，周六与周日按自由日计算。</string>
     <string name="life_derived_measuredsteps">你实测的步数优先；此回答只提供背景。</string>
@@ -4493,15 +4493,15 @@
     <string name="med_card_action_history_a11y">打开发药历史</string>
     <string name="med_card_action_skipped">已跳过</string>
     <string name="med_card_action_taken">已服用</string>
-    <string name="med_card_compliance_a11y">%1$s：%2$s%%</string>
+    <plurals name="med_card_compliance_a11y"><item quantity="other">%1$s：%2$s%%</item></plurals>
     <string name="med_card_compliance_as_needed">按需</string>
     <string name="med_card_compliance_tap_hint">打开 90 天依从性轨迹</string>
-    <string name="med_card_compliance_window_label">%1$s 天依从性</string>
+    <plurals name="med_card_compliance_window_label"><item quantity="other">%1$s 天依从性</item></plurals>
     <string name="med_card_schedule_daily_last_label">上次服药：</string>
     <string name="med_card_schedule_daily_next_label">下次服药：</string>
     <string name="med_card_schedule_last_none">还没有记录</string>
     <string name="med_card_schedule_value_unset">—</string>
-    <string name="med_compliance_a11y_taken">依从性 %1$s%%：已服 %2$s / %3$s 剂。</string>
+    <plurals name="med_compliance_a11y_taken"><item quantity="other">依从性 %1$s%%：已服 %2$s / %3$s 剂。</item></plurals>
     <string name="med_compliance_caption_taken">已服 %1$s / %2$s</string>
     <string name="med_compliance_history_hint">双击显示或隐藏服药历史</string>
     <string name="med_compliance_loading">正在加载依从性……</string>
@@ -4580,7 +4580,7 @@
     <string name="med_form_note_placeholder">例如 早餐前 30 分钟</string>
     <string name="t_med_form_time_label_2304">时间 %1$s</string>
     <string name="med_form_unitsperdose_label">每剂单位数</string>
-    <string name="t_med_heatmap_a11y_cell_98c6">%1$s：%2$s%%，%3$s</string>
+    <plurals name="t_med_heatmap_a11y_cell_98c6"><item quantity="other">%1$s：%2$s%%，%3$s</item></plurals>
     <string name="med_heatmap_legend_partial">部分</string>
     <string name="med_heatmap_legend_taken">已服用</string>
     <string name="med_heatmap_status_missed">漏服</string>
@@ -4787,7 +4787,7 @@
     <string name="med_treatmentclass_generic">综合</string>
     <string name="med_undo_changed_since_seen">该剂量期间已在另一台设备上更改，因此未撤销任何内容。</string>
     <string name="med_undo_invalid_precondition">无法撤销该剂量。请重新加载列表后重试。</string>
-    <string name="med_verlauf_a11y">最近 %1$s 天的服药历史。</string>
+    <plurals name="med_verlauf_a11y"><item quantity="other">最近 %1$s 天的服药历史。</item></plurals>
     <string name="med_verlauf_history_show_less">收起</string>
     <string name="med_verlauf_history_show_more">显示更多</string>
     <string name="med_verlauf_legend_late">迟服</string>
@@ -4798,7 +4798,7 @@
     <string name="med_wirkung_adherence_title">依从性</string>
     <string name="med_wirkung_autocorrelationcaveat">每日数值在相邻两天之间延续性很强，因此这项对比没有看起来那么确定。</string>
     <string name="med_wirkung_axis_date">日期</string>
-    <string name="med_wirkung_beforeafter_counts">依据开始前 %1$s 条与开始后 %2$s 条读数。</string>
+    <plurals name="med_wirkung_beforeafter_counts"><item quantity="other">依据开始前 %1$s 条与开始后 %2$s 条读数。</item></plurals>
     <string name="med_wirkung_beforeafter_meanafter">此后平均</string>
     <string name="med_wirkung_beforeafter_meanbefore">此前平均</string>
     <string name="med_wirkung_beforeafter_needafter">开始后的读数还不够。前后各约需 %1$s 周才能对比。</string>
@@ -5035,9 +5035,9 @@
     <string name="mentalhealth_submitting">正在保存……</string>
     <plurals name="t_mentalhealth_trend_sincefirst_0032"><item quantity="other">与你首次于 %1$s 的自评相比：%2$s%3$s 分。</item></plurals>
     <plurals name="t_mentalhealth_trend_sinceprevious_b9cd"><item quantity="other">与你上次于 %1$s 的自评相比：%2$s%3$s 分。</item></plurals>
-    <string name="t_mentalhealth_trend_verdict_improved_250c">这达到了研究中被视为有意义的 %1$s分变化，方向是变好。</string>
-    <string name="t_mentalhealth_trend_verdict_withinthresho_973e">这小于研究中被视为有意义的 %1$s分变化。</string>
-    <string name="t_mentalhealth_trend_verdict_worsened_841e">这达到了研究中被视为有意义的 %1$s分变化，方向是变差。</string>
+    <plurals name="t_mentalhealth_trend_verdict_improved_250c"><item quantity="other">这达到了研究中被视为有意义的 %1$s分变化，方向是变好。</item></plurals>
+    <plurals name="t_mentalhealth_trend_verdict_withinthresho_973e"><item quantity="other">这小于研究中被视为有意义的 %1$s分变化。</item></plurals>
+    <plurals name="t_mentalhealth_trend_verdict_worsened_841e"><item quantity="other">这达到了研究中被视为有意义的 %1$s分变化，方向是变差。</item></plurals>
     <string name="mentalhealth_wording_historyunvalidated">以尚未经过科学验证的译文作答</string>
     <string name="mentalhealth_wording_originalnote">问题保持其经过验证的原始措辞。</string>
     <string name="mentalhealth_wording_resultunvalidated">以尚未经过科学验证的译文作答；请将结果视为参考。</string>
@@ -5092,7 +5092,7 @@
     <string name="mood_list_showfewer">收起</string>
     <string name="mood_list_showmore">显示更多</string>
     <string name="t_mood_patterns_bestweekday_3015">%1$s 往往是你的最佳日子（%2$s，其他日子为 %3$s）。</string>
-    <string name="t_mood_patterns_days_f5b9">%1$s 与 %2$s 天</string>
+    <plurals name="t_mood_patterns_days_f5b9"><item quantity="other">%1$s 与 %2$s 天</item></plurals>
     <string name="t_mood_patterns_delayedtaghigher_e646">在“%1$s”的第二天，你的心情往往更高（%2$s，其他时候为 %3$s）。</string>
     <string name="t_mood_patterns_delayedtaglower_fad8">在“%1$s”的第二天，你的心情往往更低（%2$s，其他时候为 %3$s）。</string>
     <string name="t_mood_patterns_multipleentrieshigher_a7bb">在记录不止一次的日子，你的心情往往更高（%1$s，单次记录日为 %2$s）。</string>
@@ -5119,7 +5119,7 @@
     <string name="mood_source_notification">通知</string>
     <string name="mood_stability_band_unknown">未分类</string>
     <string name="mood_stability_band_veryvariable">波动很大</string>
-    <string name="mood_stability_caption">%1$s，跨 %2$s 天</string>
+    <plurals name="mood_stability_caption"><item quantity="other">%1$s，跨 %2$s 天</item></plurals>
     <string name="mood_tag_alcohol">喝酒</string>
     <string name="mood_tag_alone">独处</string>
     <string name="mood_tag_angry">生气</string>
@@ -5413,20 +5413,20 @@
     <string name="nutrients_detail_section_personaltarget">你的目标</string>
     <string name="nutrients_detail_section_reference">参考值</string>
     <string name="nutrients_detail_section_today">今天</string>
-    <string name="t_nutrients_detail_section_window_8e21">最近 %1$s 天</string>
+    <plurals name="t_nutrients_detail_section_window_8e21"><item quantity="other">最近 %1$s 天</item></plurals>
     <string name="t_nutrients_energybalance_dayline_a811">摄入 %1$s 千卡，消耗 %2$s 千卡</string>
     <string name="t_nutrients_energybalance_estimated_0880">其中有 %1$s 天的静息能量是按你的体重、身高、年龄与性别估算的（Mifflin-St Jeor），因为没有读数到达。</string>
     <string name="nutrients_energybalance_estimated_one">其中一天的静息能量是按你的体重、身高、年龄与性别估算的（Mifflin-St Jeor），因为没有读数到达。</string>
     <string name="nutrients_energybalance_loaderror">无法加载能量平衡。</string>
-    <string name="t_nutrients_energybalance_meanmeta_200a">%1$s 天的平均：摄入减去静息与活动能量。</string>
+    <plurals name="t_nutrients_energybalance_meanmeta_200a"><item quantity="other">%1$s 天的平均：摄入减去静息与活动能量。</item></plurals>
     <string name="nutrients_energybalance_meanmeta_one">单日平均：摄入减去静息与活动能量。</string>
-    <string name="t_nutrients_energybalance_means_cdf6">%1$s 天内，平均摄入 %2$s 千卡，消耗 %3$s 千卡。</string>
+    <plurals name="t_nutrients_energybalance_means_cdf6"><item quantity="other">%1$s 天内，平均摄入 %2$s 千卡，消耗 %3$s 千卡。</item></plurals>
     <string name="t_nutrients_energybalance_means_one_5a7c">单日摄入 %1$s 千卡，消耗 %2$s 千卡。</string>
     <string name="nutrients_energybalance_needsexpenditure">你的摄入在这里，但同期没有活动能量到达，因此暂时无法显示平衡。</string>
     <string name="nutrients_energybalance_needsprofile">你的摄入在这里，但没有静息能量。在资料中填写身高、出生日期与性别，并有一次体重读数，即可估算平衡。</string>
     <string name="t_nutrients_energybalance_perday_52c1">每天 %1$s</string>
     <string name="nutrients_energybalance_restingestimated">静息能量为估算值</string>
-    <string name="t_nutrients_energybalance_row_mean_622c">一天，%1$s 天的平均</string>
+    <plurals name="t_nutrients_energybalance_row_mean_622c"><item quantity="other">一天，%1$s 天的平均</item></plurals>
     <string name="nutrients_energybalance_row_mean_one">一天，来自单日</string>
     <string name="nutrients_energybalance_row_none">还没有平衡</string>
     <string name="nutrients_energybalance_row_trend">一天，最近七天</string>
@@ -5730,7 +5730,7 @@
     <string name="range_label_week">周</string>
     <string name="range_label_year">年</string>
     <string name="range_separator_to">至</string>
-    <string name="t_rangeband_share30days_80b4">最近 30 天中有 %1$s%% 在目标范围内</string>
+    <plurals name="t_rangeband_share30days_80b4"><item quantity="other">最近 30 天中有 %1$s%% 在目标范围内</item></plurals>
     <string name="t_rating_1128">等级</string>
     <string name="t_records_a11y_change_917f">变化：%1$s。</string>
     <string name="records_a11y_newrecord">新纪录。</string>
@@ -6071,7 +6071,7 @@
     <string name="t_seizures_summary_recorded_7c1e">自 %1$s 起记录的发作</string>
     <string name="seizures_summary_seizuredays">有发作的天数</string>
     <string name="seizures_summary_sincelast">距上次记录发作的天数</string>
-    <string name="t_seizures_summary_suspected_abb8">已列出 %1$s 次疑似发作，但未计入统计。</string>
+    <plurals name="t_seizures_summary_suspected_abb8"><item quantity="other">已列出 %1$s 次疑似发作，但未计入统计。</item></plurals>
     <string name="seizures_summary_title">已记录</string>
     <string name="seizures_summary_undercount">已记录的发作，可能偏少，尤其是睡眠中的发作。</string>
     <string name="seizures_title">发作日记</string>
@@ -6852,7 +6852,7 @@
     <string name="sidebar_section_findings">发现</string>
     <string name="t_sleep_duration_3aa8">睡眠时长</string>
     <string name="t_sleep_efficiency_5a1c">睡眠效率</string>
-    <string name="t_sleep_average_caption_7282">%1$s 夜的平均睡眠</string>
+    <plurals name="t_sleep_average_caption_7282"><item quantity="other">%1$s 夜的平均睡眠</item></plurals>
     <plurals name="t_sleep_average_learning_1ff6"><item quantity="other">还在了解你的睡眠：目前 %1$s 晚，还需 %2$s 晚才能得到可靠平均。</item></plurals>
     <string name="sleep_average_title">每晚平均</string>
     <string name="sleep_chronotype_band_early">晨型</string>
@@ -6874,8 +6874,8 @@
     <string name="sleep_composition_nostages">还没有阶段数据。已连接的来源一提供，睡眠阶段就会出现在这里。</string>
     <string name="t_sleep_composition_percent_8020">%1$s%%</string>
     <string name="sleep_composition_section">阶段构成</string>
-    <string name="t_sleep_debt_caption_5602">最近 %1$s 夜的未结余额</string>
-    <string name="t_sleep_debt_clearcaption_790f">最近 %1$s 夜没有未结缺口</string>
+    <plurals name="t_sleep_debt_caption_5602"><item quantity="other">最近 %1$s 夜的未结余额</item></plurals>
+    <plurals name="t_sleep_debt_clearcaption_790f"><item quantity="other">最近 %1$s 夜没有未结缺口</item></plurals>
     <string name="sleep_debt_clearvalue">已补齐</string>
     <string name="sleep_debt_computedinfo">这是 HealthLog 自己的估算：近期夜间“需求减睡眠”的滚动余额，由补觉来偿还。它可能与你穿戴设备自带的睡眠债数值不同，后者使用自己的需求模型。</string>
     <plurals name="t_sleep_debt_learning_543d"><item quantity="other">还在了解你的睡眠：目前 %1$s 晚，还需 %2$s 晚才能得出可靠余额。</item></plurals>
@@ -6889,7 +6889,7 @@
     <string name="sleep_hypnogram_a11y_axis_time">时间</string>
     <string name="t_sleep_hypnogram_a11y_segment_a0d1">%1$s，%2$s 至 %3$s</string>
     <string name="sleep_hypnogram_a11y_series">睡眠阶段</string>
-    <string name="t_sleep_hypnogram_a11y_summary_8654">%1$s 个睡眠阶段，从 %2$s 到 %3$s</string>
+    <plurals name="t_sleep_hypnogram_a11y_summary_8654"><item quantity="other">%1$s 个睡眠阶段，从 %2$s 到 %3$s</item></plurals>
     <string name="sleep_hypnogram_empty">这一夜没有睡眠数据。</string>
     <string name="sleep_hypnogram_entry_subtitle">昨晚的睡眠图</string>
     <string name="sleep_hypnogram_entry_title">查看睡眠阶段</string>
@@ -7280,7 +7280,7 @@
     <string name="t_timeline_selection_range_b249">%1$s 至 %2$s</string>
     <string name="t_timeline_selection_since_490d">自 %1$s 起</string>
     <string name="t_timeline_selection_week_7db2">%1$s 所在周</string>
-    <string name="t_timeline_symptoms_days_dda6">%1$s 天的平均</string>
+    <plurals name="t_timeline_symptoms_days_dda6"><item quantity="other">%1$s 天的平均</item></plurals>
     <string name="timeline_symptoms_daysone">单日</string>
     <string name="t_timeline_symptoms_hidden_6c83">%1$s（已隐藏）</string>
     <string name="timeline_symptoms_unnamed">症状</string>
@@ -7317,7 +7317,7 @@
     <string name="undo_medication_taken_elsewhere">刚刚被记录为已服</string>
     <string name="undo_mood_logged">心情已记录</string>
     <string name="undo_mood_removed">心情记录已移除</string>
-    <string name="undo_toast_a11y_label">%1$s。可在 %2$s 秒内撤销。</string>
+    <plurals name="undo_toast_a11y_label"><item quantity="other">%1$s。可在 %2$s 秒内撤销。</item></plurals>
     <string name="unit_hours_short">h</string>
     <string name="t_unknown_b23a">未知</string>
     <string name="vaccinations_catalog_cholera">霍乱</string>
@@ -7467,9 +7467,9 @@
     <plurals name="vorsorge_card_cadence_everyndays"><item quantity="other">每 %1$s 天</item></plurals>
     <string name="vorsorge_card_checkin">开始自评</string>
     <string name="vorsorge_card_disabled">已禁用</string>
-    <string name="vorsorge_card_due_indays">%1$s 天后</string>
+    <plurals name="vorsorge_card_due_indays"><item quantity="other">%1$s 天后</item></plurals>
     <string name="vorsorge_card_due_none">无到期日</string>
-    <string name="vorsorge_card_due_overdue">已超期 %1$s 天</string>
+    <plurals name="vorsorge_card_due_overdue"><item quantity="other">已超期 %1$s 天</item></plurals>
     <string name="vorsorge_card_due_overdueyesterday">自昨天起已逾期</string>
     <string name="vorsorge_card_due_today">今天到期</string>
     <string name="vorsorge_card_due_tomorrow">明天到期</string>
@@ -7512,7 +7512,7 @@
     <string name="widget_latest_measurement_empty">还没有读数</string>
     <string name="widget_latest_measurement_header">测量</string>
     <string name="t_widget_metric_empty_2329">还没有 %1$s 的读数</string>
-    <string name="t_widget_metric_trend_a11y_7513">有读数的 %1$s 天趋势</string>
+    <plurals name="t_widget_metric_trend_a11y_7513"><item quantity="other">有读数的 %1$s 天趋势</item></plurals>
     <string name="t_workout_hr_a11y_summary_0fed">心率，%1$s 个数据点，从 %2$s 到 %3$s bpm。</string>
     <string name="workout_hr_a11y_unavailable">心率不可用</string>
     <string name="t_workout_hr_chart_summary_1ea4">%1$s 个心率值，平均 %2$s bpm</string>

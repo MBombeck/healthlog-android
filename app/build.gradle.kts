@@ -51,8 +51,6 @@ android {
         warningsAsErrors = true
         // Dependabot reports new versions.
         disable += setOf("GradleDependency", "NewerVersionAvailable", "AndroidGradlePluginVersion", "OldTargetApi")
-        // Seven Russian texts of iOS 1.7.2 leave the number out of a form that also counts 21 and 31. The catalogue is iOS's to correct.
-        disable += "ImpliedQuantity"
         // Subviews keep the lower case names they have in Swift.
         disable += "ComposableNaming"
         // The first parameter of a Swift initialiser stays the first here, also when it has a default.

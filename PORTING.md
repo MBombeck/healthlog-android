@@ -816,7 +816,7 @@ A date for the server is `iso8601(instant)`: whole seconds, as `JSONEncoder` wri
 
 ## Texts, symbols, fonts
 
-- **Texts** come from the iOS string catalogue as Android resources in `:designsystem`. The name of a key: `python3 port/portmap.py string-name "Archive medication?"` prints `t_archive_medication_f9ec`; dotted keys only change the dots, `med.add.title` is `med_add_title`. Screens write `stringResource(R.string.med_add_title)`, `:core` and `:data` write `localized("med.add.title")`. Never type a translation.
+- **Texts** come from the iOS string catalogue as Android resources in `:designsystem`. The name of a key: `python3 port/portmap.py string-name "Archive medication?"` prints `t_archive_medication_f9ec`; dotted keys only change the dots, `med.add.title` is `med_add_title`. Screens write `stringResource(R.string.med_add_title)`, `:core` and `:data` write `localized("med.add.title")`. Never type a translation. Where a language of iOS says something wrong, the right words stand under `corrected` in `port/strings-android.json` with the ones they replace; when iOS changes those, `strings.py` stops and the correction is looked at again.
 - **Symbols** keep their Apple name in the code, as a key: `systemImage` returns `"bell"`. A table maps the names to Material Symbols Rounded. No shape is traced from an SF Symbol. Where Material Symbols has nothing near, or a symbol carries the recognition of a page, `port/symbols/build.py` draws a plain shape of its own from the idea.
 - **Fonts** are Inter for text and Google Sans Flex for rounded figures. Text styles come from `HLTextRole`, sizes in `sp`.
 

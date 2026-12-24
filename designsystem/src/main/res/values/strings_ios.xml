@@ -38,19 +38,19 @@
     <plurals name="t_messages_b8bd"><item quantity="one">1 message</item><item quantity="other">%1$s messages</item></plurals>
     <string name="t_of_points_earned_5de5">%1$s of %2$s points earned</string>
     <string name="t_of_5_97e9">%1$s of 5</string>
-    <string name="t_of_your_vitals_are_outside_their_usual_r_1a5a">%1$s of your vitals are outside their usual range today.</string>
+    <plurals name="t_of_your_vitals_are_outside_their_usual_r_1a5a"><item quantity="one">%1$s of your vitals are outside their usual range today.</item><item quantity="other">%1$s of your vitals are outside their usual range today.</item></plurals>
     <string name="t_over_1609">%1$s over %2$s</string>
-    <string name="t_percent_aa3a">%1$s percent</string>
-    <string name="t_percent_of_measurements_in_range_cac0">%1$s percent of measurements in range</string>
-    <string name="t_percent_of_measurements_in_range_over_6830">%1$s percent of measurements in range over %2$s</string>
-    <string name="t_percent_progress_478a">%1$s percent progress</string>
+    <plurals name="t_percent_aa3a"><item quantity="one">%1$s percent</item><item quantity="other">%1$s percent</item></plurals>
+    <plurals name="t_percent_of_measurements_in_range_cac0"><item quantity="one">%1$s percent of measurements in range</item><item quantity="other">%1$s percent of measurements in range</item></plurals>
+    <plurals name="t_percent_of_measurements_in_range_over_6830"><item quantity="one">%1$s percent of measurements in range over %2$s</item><item quantity="other">%1$s percent of measurements in range over %2$s</item></plurals>
+    <plurals name="t_percent_progress_478a"><item quantity="one">%1$s percent progress</item><item quantity="other">%1$s percent progress</item></plurals>
     <plurals name="t_points_3d31"><item quantity="one">%1$s point</item><item quantity="other">%1$s points</item></plurals>
     <string name="t_still_open_fff6">%1$s still open</string>
     <plurals name="t_values_c7f6"><item quantity="one">%1$s value</item><item quantity="other">%1$s values</item></plurals>
     <string name="t_visible_silent_77bf">%1$s visible, %2$s silent</string>
     <plurals name="t_weeks_62b4"><item quantity="one">%1$s week</item><item quantity="other">%1$s weeks</item></plurals>
-    <string name="t_yr_above_your_age_e9e8">%1$s yr above your age</string>
-    <string name="t_yr_below_your_age_55c7">%1$s yr below your age</string>
+    <plurals name="t_yr_above_your_age_e9e8"><item quantity="one">%1$s yr above your age</item><item quantity="other">%1$s yr above your age</item></plurals>
+    <plurals name="t_yr_below_your_age_55c7"><item quantity="one">%1$s yr below your age</item><item quantity="other">%1$s yr below your age</item></plurals>
     <string name="t_day_streak_b115">%1$s-day streak</string>
     <string name="t_cca5">%1$sh %2$sm</string>
     <string name="t_ce04">+%1$s</string>
@@ -206,7 +206,7 @@
     <string name="t_balanced_for_you_ef69">Balanced for you</string>
     <string name="t_base_url_https_736b">Base URL (https)</string>
     <plurals name="t_based_on_days_2a94"><item quantity="one">Based on %1$s day</item><item quantity="other">Based on %1$s days</item></plurals>
-    <string name="t_based_on_days_r_1fa5">Based on %1$s days, r = %2$s (%3$s)</string>
+    <plurals name="t_based_on_days_r_1fa5"><item quantity="one">Based on %1$s days, r = %2$s (%3$s)</item><item quantity="other">Based on %1$s days, r = %2$s (%3$s)</item></plurals>
     <string name="t_baseline_cc9e">Baseline</string>
     <string name="t_basketball_3530">Basketball</string>
     <string name="t_bedtime_57f8">Bedtime</string>
@@ -272,9 +272,9 @@
     <string name="t_cardio_d671">Cardio</string>
     <string name="t_cardio_fitness_2026">Cardio fitness</string>
     <string name="t_cardio_fitness_needs_an_outdoor_workout_d119">Cardio fitness needs an outdoor workout</string>
-    <string name="t_cardio_fitness_of_someone_yr_younger_8e17">Cardio fitness of someone ~%1$s yr younger</string>
+    <plurals name="t_cardio_fitness_of_someone_yr_younger_8e17"><item quantity="one">Cardio fitness of someone ~%1$s yr younger</item><item quantity="other">Cardio fitness of someone ~%1$s yr younger</item></plurals>
     <string name="t_cardio_fitness_typical_for_your_age_0709">Cardio fitness typical for your age</string>
-    <string name="t_cardio_fitness_yr_above_your_age_8cdb">Cardio fitness ~%1$s yr above your age</string>
+    <plurals name="t_cardio_fitness_yr_above_your_age_8cdb"><item quantity="one">Cardio fitness ~%1$s yr above your age</item><item quantity="other">Cardio fitness ~%1$s yr above your age</item></plurals>
     <string name="t_cardio_load_b89f">Cardio load</string>
     <string name="t_cardio_recovery_6ae4">Cardio recovery</string>
     <string name="t_category_292c">Category</string>
@@ -575,7 +575,7 @@
     <string name="t_estimated_workout_effort_66cc">Estimated workout effort</string>
     <string name="t_events_8d14">Events</string>
     <string name="t_events_0fff">Events: %1$s</string>
-    <string name="t_every_weeks_b1b3">Every %1$s weeks</string>
+    <plurals name="t_every_weeks_b1b3"><item quantity="one">Every %1$s weeks</item><item quantity="other">Every %1$s weeks</item></plurals>
     <string name="t_every_metric_returns_to_its_original_ord_f687">Every metric returns to its original order: Apple Health, then Withings, then manual.</string>
     <string name="t_every_metric_returns_to_its_recommended_813b">Every metric returns to its recommended default order.</string>
     <string name="t_every_reading_newest_first_5411">Every reading, newest first</string>
@@ -621,7 +621,7 @@
     <string name="t_format_2f34">Format</string>
     <string name="t_four_pillars_blood_pressure_on_target_we_e42b">Four pillars: blood pressure on target, weight trend, mood stability, medication compliance. Missing pillars are redistributed proportionally across the ones present, so the score never lies about what was actually measured.</string>
     <string name="t_from_2181">From</string>
-    <string name="t_from_relationships_checked_these_are_ass_a7ee">From %1$s relationships checked. These are associations, not causes.</string>
+    <plurals name="t_from_relationships_checked_these_are_ass_a7ee"><item quantity="one">From %1$s relationships checked. These are associations, not causes.</item><item quantity="other">From %1$s relationships checked. These are associations, not causes.</item></plurals>
     <string name="t_from_the_server_today_e239">Loaded for today</string>
     <string name="t_from_your_whoop_recovery_descriptive_not_98a9">From your WHOOP recovery. Descriptive, not a clinical recovery measure.</string>
     <string name="t_full_backup_json_csv_b178">Full backup (JSON / CSV)</string>
@@ -908,7 +908,7 @@
     <string name="t_modules_76c8">Modules</string>
     <string name="t_month_310c">Month</string>
     <string name="t_mood_780f">Mood</string>
-    <string name="t_mood_on_days_with_without_difference_bas_5066">Mood %1$s on days with %2$s, %3$s without. %4$s difference, based on %5$s days each side. %6$s confidence.</string>
+    <plurals name="t_mood_on_days_with_without_difference_bas_5066"><item quantity="one">Mood %1$s on days with %2$s, %3$s without. %4$s difference, based on %5$s days each side. %6$s confidence.</item><item quantity="other">Mood %1$s on days with %2$s, %3$s without. %4$s difference, based on %5$s days each side. %6$s confidence.</item></plurals>
     <string name="t_mood_achievements_8cfd">Mood &amp; achievements</string>
     <string name="t_mood_1_5_e953">Mood (1 to 5)</string>
     <string name="t_mood_csv_f9c9">Mood (CSV)</string>
@@ -1051,7 +1051,7 @@
     <string name="t_older_0328">Older</string>
     <string name="t_on_1300">On</string>
     <string name="t_on_device_no_cloud_no_recording_of_the_c_2b49">On device: no cloud, no recording of the conversation beyond the current session.</string>
-    <string name="t_on_worse_days_your_averaged_on_better_da_036d">On worse %1$s days your %2$s averaged %3$s; on better days %4$s. Based on %5$s days each side. %6$s confidence.</string>
+    <plurals name="t_on_worse_days_your_averaged_on_better_da_036d"><item quantity="one">On worse %1$s days your %2$s averaged %3$s; on better days %4$s. Based on %5$s days each side. %6$s confidence.</item><item quantity="other">On worse %1$s days your %2$s averaged %3$s; on better days %4$s. Based on %5$s days each side. %6$s confidence.</item></plurals>
     <string name="t_on_your_worse_days_your_tended_to_run_hi_e94f">On your worse %1$s days, your %2$s tended to run higher.</string>
     <string name="t_on_your_worse_days_your_tended_to_run_lo_843d">On your worse %1$s days, your %2$s tended to run lower.</string>
     <string name="t_on_device_e624">On-device</string>
@@ -1731,7 +1731,7 @@
     <plurals name="t_you_ve_taken_of_doses_today_cae5"><item quantity="one">You’ve taken %1$s of %2$s dose today.</item><item quantity="other">You’ve taken %1$s of %2$s doses today.</item></plurals>
     <plurals name="t_you_ve_taken_all_of_today_s_doses_43f4"><item quantity="one">You’ve taken today’s %1$s dose.</item><item quantity="other">You’ve taken all %1$s of today’s doses.</item></plurals>
     <string name="aboutme_body_age">Age</string>
-    <string name="aboutme_body_agevalue">%1$s years</string>
+    <plurals name="aboutme_body_agevalue"><item quantity="one">%1$s years</item><item quantity="other">%1$s years</item></plurals>
     <string name="aboutme_body_dateofbirth">Date of birth</string>
     <string name="aboutme_body_editinprofile">Edit in profile</string>
     <string name="aboutme_body_footer">Weight comes from your measurements.</string>
@@ -1754,7 +1754,7 @@
     <string name="account_deletionpending_signin_nodate">This account is scheduled for deletion and is locked. An admin can undo the deletion until it completes.</string>
     <string name="achievement_a11y_prefix">Achievement</string>
     <string name="t_achievement_share_nopoints_b814">🏆 HealthLog: I unlocked “%1$s”.</string>
-    <string name="t_achievement_share_withpoints_d647">🏆 HealthLog: I unlocked “%1$s” (+%2$s points).</string>
+    <plurals name="t_achievement_share_withpoints_d647"><item quantity="one">🏆 HealthLog: I unlocked “%1$s” (+%2$s points).</item><item quantity="other">🏆 HealthLog: I unlocked “%1$s” (+%2$s points).</item></plurals>
     <string name="achievements_title">Achievements</string>
     <string name="t_active_energy_4320">active energy</string>
     <string name="admin_pushrelay_enable">Turn on</string>
@@ -1987,7 +1987,7 @@
     <string name="chart_axis_scale_linear">Linear</string>
     <string name="chart_axis_scale_logarithmic">Logarithmic</string>
     <string name="chart_axis_y_label">Y-axis</string>
-    <string name="t_chart_card_rawcapped_5a26">Showing the %1$s most recent readings, older ones in this range are not drawn.</string>
+    <plurals name="t_chart_card_rawcapped_5a26"><item quantity="one">Showing the %1$s most recent readings, older ones in this range are not drawn.</item><item quantity="other">Showing the %1$s most recent readings, older ones in this range are not drawn.</item></plurals>
     <string name="t_chart_hero_change_firsttolastday_a11y_5cb3">Change from the first to the last day in range: %1$s %2$s</string>
     <string name="t_chart_hero_change_systolic_2d1e">Sys. %1$s</string>
     <string name="chart_insufficient_onepoint">One more reading and the trend appears here.</string>
@@ -2728,9 +2728,9 @@
     <string name="documents_trash_removeson_part">removed for good on %1$s</string>
     <string name="documents_trash_restore">Restore</string>
     <string name="documents_trash_restoreduplicate">An identical document is already stored, so this copy cannot be restored.</string>
-    <string name="documents_trash_subtitle">Deleted documents stay here for %1$s days, then they are removed for good.</string>
+    <plurals name="documents_trash_subtitle"><item quantity="one">Deleted documents stay here for %1$s days, then they are removed for good.</item><item quantity="other">Deleted documents stay here for %1$s days, then they are removed for good.</item></plurals>
     <string name="documents_trash_title">Recently deleted</string>
-    <string name="documents_trash_truncated">Showing the %1$s most recently deleted documents, older ones are not listed.</string>
+    <plurals name="documents_trash_truncated"><item quantity="one">Showing the %1$s most recently deleted documents, older ones are not listed.</item><item quantity="other">Showing the %1$s most recently deleted documents, older ones are not listed.</item></plurals>
     <string name="documents_upload_browse">Choose a file</string>
     <string name="documents_upload_heading">Add a document</string>
     <string name="documents_upload_partial">%1$s of %2$s files added.</string>
@@ -2780,7 +2780,7 @@
     <string name="environment_coverage_section">Weather data</string>
     <string name="environment_empty_subtitle">Set a home location in the web settings so weather data gets recorded.</string>
     <string name="environment_empty_title">No environment data yet</string>
-    <string name="t_environment_fetchfailed_many_8bc3">The last %1$s background weather updates failed, most recently %2$s.</string>
+    <plurals name="t_environment_fetchfailed_many_8bc3"><item quantity="one">The last %1$s background weather updates failed, most recently %2$s.</item><item quantity="other">The last %1$s background weather updates failed, most recently %2$s.</item></plurals>
     <string name="t_environment_fetchfailed_one_5b7a">The last background weather update failed (%1$s).</string>
     <string name="environment_home_section">Home location</string>
     <string name="t_environment_home_since_597b">Active since %1$s</string>
@@ -3446,7 +3446,7 @@
     <string name="t_insights_correlation_headline_overnight_0824">More %1$s overnight tends to go with more %2$s that night</string>
     <string name="t_insights_correlation_headline_sameday_le_c0ee">More %1$s on the day and the day before tends to go with less %2$s</string>
     <string name="t_insights_correlation_headline_sameday_mo_3df4">More %1$s on the day and the day before tends to go with more %2$s</string>
-    <string name="t_insights_correlation_statline_notier_f46c">Based on %1$s days, r = %2$s</string>
+    <plurals name="t_insights_correlation_statline_notier_f46c"><item quantity="one">Based on %1$s days, r = %2$s</item><item quantity="other">Based on %1$s days, r = %2$s</item></plurals>
     <string name="insights_correlations_detail_openmetric">Open %1$s</string>
     <string name="insights_correlations_followup">See details</string>
     <string name="insights_correlations_loadfailed">The relationships in your data could not be loaded.</string>
@@ -3526,7 +3526,7 @@
     <string name="t_insights_intraday_a11y_withbaseline_b4ad">%1$s readings between %2$s. Resting reference %3$s bpm.</string>
     <string name="insights_intraday_baseline">Resting</string>
     <string name="insights_intraday_caption">Your heart rate through the day, averaged in 10-minute steps.</string>
-    <string name="t_insights_intraday_coverage_many_8a60">Based on %1$s readings across %2$s h.</string>
+    <plurals name="t_insights_intraday_coverage_many_8a60"><item quantity="one">Based on %1$s readings across %2$s h.</item><item quantity="other">Based on %1$s readings across %2$s h.</item></plurals>
     <string name="t_insights_intraday_coverage_one_cc25">Based on 1 reading across %1$s h.</string>
     <string name="insights_intraday_empty">Not enough heart-rate readings for this day to show its shape yet.</string>
     <string name="insights_intraday_hourlynote">Showing this day\'s hourly average. Recent days show the full 10-minute detail.</string>
@@ -3546,7 +3546,7 @@
     <string name="insights_laboverlay_choose">Show lab result</string>
     <string name="t_insights_laboverlay_empty_876a">No %1$s reading in this period.</string>
     <string name="insights_laboverlay_error">The lab result could not be loaded.</string>
-    <string name="t_insights_laboverlay_excluded_310c">%1$s readings in another unit are not drawn.</string>
+    <plurals name="t_insights_laboverlay_excluded_310c"><item quantity="one">%1$s readings in another unit are not drawn.</item><item quantity="other">%1$s readings in another unit are not drawn.</item></plurals>
     <string name="insights_laboverlay_excluded_one">1 reading in another unit is not drawn.</string>
     <string name="insights_laboverlay_nomarkers">No numeric lab results yet</string>
     <string name="insights_laboverlay_none">None</string>
@@ -3614,7 +3614,7 @@
     <string name="insights_overview_review_month">This month</string>
     <string name="insights_overview_review_title">In review</string>
     <string name="insights_overview_review_week">This week</string>
-    <string name="t_insights_provenance_1b1c">From %1$s over the last %2$s days</string>
+    <plurals name="t_insights_provenance_1b1c"><item quantity="one">From %1$s over the last %2$s days</item><item quantity="other">From %1$s over the last %2$s days</item></plurals>
     <string name="t_insights_provenance_recovery_device_188e">taken from %1$s</string>
     <string name="insights_provenance_recovery_hrv">estimated from your heart-rate variability</string>
     <string name="insights_provenance_recovery_whoop">taken from your WHOOP recovery</string>
@@ -3650,7 +3650,7 @@
     <string name="insights_sametimebaseline_typical">Typical</string>
     <string name="t_insights_score_laston_7033">Last %1$s on %2$s</string>
     <string name="t_insights_score_valuesfrom_444e">Values from %1$s</string>
-    <string name="t_insights_scoredetail_bars_summary_c1c2">%1$s daily values, the picked day highlighted</string>
+    <plurals name="t_insights_scoredetail_bars_summary_c1c2"><item quantity="one">%1$s daily values, the picked day highlighted</item><item quantity="other">%1$s daily values, the picked day highlighted</item></plurals>
     <string name="t_insights_scoredetail_coverage_bf03">%1$s of %2$s values</string>
     <string name="t_insights_scoredetail_fastingglucose_56ef">Fasting glucose: %1$s %2$s</string>
     <string name="insights_scoredetail_method">Calculation</string>
@@ -3675,10 +3675,10 @@
     <string name="t_insights_scoredetail_window_5286">%1$s d</string>
     <string name="t_insights_scoredetail_window_days_9fdd">%1$s days</string>
     <string name="insights_scoredetail_window_lastday">Latest day</string>
-    <string name="t_insights_scoredetail_window_lastdayagain_7518">Latest day against %1$s days</string>
+    <plurals name="t_insights_scoredetail_window_lastdayagain_7518"><item quantity="one">Latest day against %1$s days</item><item quantity="other">Latest day against %1$s days</item></plurals>
     <string name="insights_scoredetail_window_lastnight">Last night</string>
-    <string name="t_insights_scoredetail_window_lastnightaga_5801">Last night against %1$s nights</string>
-    <string name="t_insights_scoredetail_window_nights_671f">%1$s nights</string>
+    <plurals name="t_insights_scoredetail_window_lastnightaga_5801"><item quantity="one">Last night against %1$s nights</item><item quantity="other">Last night against %1$s nights</item></plurals>
+    <plurals name="t_insights_scoredetail_window_nights_671f"><item quantity="one">%1$s nights</item><item quantity="other">%1$s nights</item></plurals>
     <string name="insights_scoredetail_windowpicker">Period</string>
     <string name="t_insights_scores_cycledayof_58c3">Day %1$s of %2$s</string>
     <string name="insights_scores_devicenofactors">This value comes ready-made from your device. It does not report individual factors.</string>
@@ -4249,7 +4249,7 @@
     <string name="life_auditc_saved">Answers saved</string>
     <string name="life_auditc_start">Answer the questions</string>
     <string name="life_auditc_submit">Save answers</string>
-    <string name="t_life_derived_activityminutes_8290">%1$s minutes a week.</string>
+    <plurals name="t_life_derived_activityminutes_8290"><item quantity="one">%1$s minutes a week.</item><item quantity="other">%1$s minutes a week.</item></plurals>
     <string name="life_derived_belowwho">That is below the WHO recommendation of 150 minutes a week.</string>
     <string name="life_derived_freedaysdefault">Without an answer, Saturday and Sunday count as free days.</string>
     <string name="life_derived_measuredsteps">Your measured steps come first; this answer adds context.</string>
@@ -4493,15 +4493,15 @@
     <string name="med_card_action_history_a11y">Open intake history</string>
     <string name="med_card_action_skipped">Skipped</string>
     <string name="med_card_action_taken">Taken</string>
-    <string name="med_card_compliance_a11y">%1$s: %2$s percent</string>
+    <plurals name="med_card_compliance_a11y"><item quantity="one">%1$s: %2$s percent</item><item quantity="other">%1$s: %2$s percent</item></plurals>
     <string name="med_card_compliance_as_needed">As needed</string>
     <string name="med_card_compliance_tap_hint">Opens the 90-day adherence track</string>
-    <string name="med_card_compliance_window_label">%1$s-day compliance</string>
+    <plurals name="med_card_compliance_window_label"><item quantity="one">%1$s-day compliance</item><item quantity="other">%1$s-day compliance</item></plurals>
     <string name="med_card_schedule_daily_last_label">Last intake</string>
     <string name="med_card_schedule_daily_next_label">Next intake</string>
     <string name="med_card_schedule_last_none">none recorded yet</string>
     <string name="med_card_schedule_value_unset">—</string>
-    <string name="med_compliance_a11y_taken">Compliance %1$s percent: %2$s of %3$s doses taken.</string>
+    <plurals name="med_compliance_a11y_taken"><item quantity="one">Compliance %1$s percent: %2$s of %3$s doses taken.</item><item quantity="other">Compliance %1$s percent: %2$s of %3$s doses taken.</item></plurals>
     <string name="med_compliance_caption_taken">%1$s of %2$s taken</string>
     <string name="med_compliance_history_hint">Double tap to show or hide intake history</string>
     <string name="med_compliance_loading">Loading compliance …</string>
@@ -4580,7 +4580,7 @@
     <string name="med_form_note_placeholder">e.g. 30 minutes before breakfast</string>
     <string name="t_med_form_time_label_2304">Time %1$s</string>
     <string name="med_form_unitsperdose_label">Units per dose</string>
-    <string name="t_med_heatmap_a11y_cell_98c6">%1$s: %2$s percent, %3$s</string>
+    <plurals name="t_med_heatmap_a11y_cell_98c6"><item quantity="one">%1$s: %2$s percent, %3$s</item><item quantity="other">%1$s: %2$s percent, %3$s</item></plurals>
     <string name="med_heatmap_legend_partial">Partly</string>
     <string name="med_heatmap_legend_taken">Taken</string>
     <string name="med_heatmap_status_missed">missed</string>
@@ -4787,7 +4787,7 @@
     <string name="med_treatmentclass_generic">General</string>
     <string name="med_undo_changed_since_seen">This dose was changed on another device in the meantime, so nothing was undone.</string>
     <string name="med_undo_invalid_precondition">This dose could not be undone. Reload the list and try again.</string>
-    <string name="med_verlauf_a11y">Intake history for the last %1$s days.</string>
+    <plurals name="med_verlauf_a11y"><item quantity="one">Intake history for the last %1$s days.</item><item quantity="other">Intake history for the last %1$s days.</item></plurals>
     <string name="med_verlauf_history_show_less">Show fewer</string>
     <string name="med_verlauf_history_show_more">Show more</string>
     <string name="med_verlauf_legend_late">Late</string>
@@ -4798,7 +4798,7 @@
     <string name="med_wirkung_adherence_title">Adherence</string>
     <string name="med_wirkung_autocorrelationcaveat">The daily values carry over strongly from one day to the next, so the comparison is less certain than it looks.</string>
     <string name="med_wirkung_axis_date">Date</string>
-    <string name="med_wirkung_beforeafter_counts">Based on %1$s readings before and %2$s since.</string>
+    <plurals name="med_wirkung_beforeafter_counts"><item quantity="one">Based on %1$s readings before and %2$s since.</item><item quantity="other">Based on %1$s readings before and %2$s since.</item></plurals>
     <string name="med_wirkung_beforeafter_meanafter">Ø since</string>
     <string name="med_wirkung_beforeafter_meanbefore">Ø before</string>
     <string name="med_wirkung_beforeafter_needafter">Not enough readings since the start yet. About %1$s weeks are needed before and after to compare.</string>
@@ -5035,9 +5035,9 @@
     <string name="mentalhealth_submitting">Saving…</string>
     <plurals name="t_mentalhealth_trend_sincefirst_0032"><item quantity="one">Since your first check-in on %1$s: %2$s%3$s point.</item><item quantity="other">Since your first check-in on %1$s: %2$s%3$s points.</item></plurals>
     <plurals name="t_mentalhealth_trend_sinceprevious_b9cd"><item quantity="one">Since your previous check-in on %1$s: %2$s%3$s point.</item><item quantity="other">Since your previous check-in on %1$s: %2$s%3$s points.</item></plurals>
-    <string name="t_mentalhealth_trend_verdict_improved_250c">That reaches the %1$s-point change studies treat as meaningful, in the better direction.</string>
-    <string name="t_mentalhealth_trend_verdict_withinthresho_973e">That is smaller than the %1$s-point change studies treat as meaningful.</string>
-    <string name="t_mentalhealth_trend_verdict_worsened_841e">That reaches the %1$s-point change studies treat as meaningful, in the less good direction.</string>
+    <plurals name="t_mentalhealth_trend_verdict_improved_250c"><item quantity="one">That reaches the %1$s-point change studies treat as meaningful, in the better direction.</item><item quantity="other">That reaches the %1$s-point change studies treat as meaningful, in the better direction.</item></plurals>
+    <plurals name="t_mentalhealth_trend_verdict_withinthresho_973e"><item quantity="one">That is smaller than the %1$s-point change studies treat as meaningful.</item><item quantity="other">That is smaller than the %1$s-point change studies treat as meaningful.</item></plurals>
+    <plurals name="t_mentalhealth_trend_verdict_worsened_841e"><item quantity="one">That reaches the %1$s-point change studies treat as meaningful, in the less good direction.</item><item quantity="other">That reaches the %1$s-point change studies treat as meaningful, in the less good direction.</item></plurals>
     <string name="mentalhealth_wording_historyunvalidated">Answered in a translation that has not been scientifically validated</string>
     <string name="mentalhealth_wording_originalnote">The questions keep their validated original wording.</string>
     <string name="mentalhealth_wording_resultunvalidated">Answered in a translation that has not been scientifically validated; treat the result as orientation.</string>
@@ -5092,7 +5092,7 @@
     <string name="mood_list_showfewer">Show fewer</string>
     <string name="mood_list_showmore">Show more</string>
     <string name="t_mood_patterns_bestweekday_3015">%1$s tends to be your best day (%2$s against %3$s on the other days).</string>
-    <string name="t_mood_patterns_days_f5b9">%1$s and %2$s days</string>
+    <plurals name="t_mood_patterns_days_f5b9"><item quantity="one">%1$s and %2$s days</item><item quantity="other">%1$s and %2$s days</item></plurals>
     <string name="t_mood_patterns_delayedtaghigher_e646">The day after “%1$s”, your mood tends to be higher (%2$s against %3$s otherwise).</string>
     <string name="t_mood_patterns_delayedtaglower_fad8">The day after “%1$s”, your mood tends to be lower (%2$s against %3$s otherwise).</string>
     <string name="t_mood_patterns_multipleentrieshigher_a7bb">On days you log more than once, your mood tends to be higher (%1$s against %2$s on single-entry days).</string>
@@ -5119,7 +5119,7 @@
     <string name="mood_source_notification">Notification</string>
     <string name="mood_stability_band_unknown">Not classified</string>
     <string name="mood_stability_band_veryvariable">Very variable</string>
-    <string name="mood_stability_caption">%1$s over %2$s days</string>
+    <plurals name="mood_stability_caption"><item quantity="one">%1$s over %2$s days</item><item quantity="other">%1$s over %2$s days</item></plurals>
     <string name="mood_tag_alcohol">alcohol</string>
     <string name="mood_tag_alone">alone</string>
     <string name="mood_tag_angry">angry</string>
@@ -5413,20 +5413,20 @@
     <string name="nutrients_detail_section_personaltarget">Your target</string>
     <string name="nutrients_detail_section_reference">Reference value</string>
     <string name="nutrients_detail_section_today">Today</string>
-    <string name="t_nutrients_detail_section_window_8e21">Last %1$s days</string>
+    <plurals name="t_nutrients_detail_section_window_8e21"><item quantity="one">Last %1$s days</item><item quantity="other">Last %1$s days</item></plurals>
     <string name="t_nutrients_energybalance_dayline_a811">%1$s kcal eaten, %2$s kcal used</string>
     <string name="t_nutrients_energybalance_estimated_0880">On %1$s of these days resting energy is an estimate from your weight, height, age and sex (Mifflin-St Jeor), because no reading arrived.</string>
     <string name="nutrients_energybalance_estimated_one">On one of these days resting energy is an estimate from your weight, height, age and sex (Mifflin-St Jeor), because no reading arrived.</string>
     <string name="nutrients_energybalance_loaderror">The energy balance could not be loaded.</string>
-    <string name="t_nutrients_energybalance_meanmeta_200a">Average over %1$s days: what you ate minus resting and active energy.</string>
+    <plurals name="t_nutrients_energybalance_meanmeta_200a"><item quantity="one">Average over %1$s days: what you ate minus resting and active energy.</item><item quantity="other">Average over %1$s days: what you ate minus resting and active energy.</item></plurals>
     <string name="nutrients_energybalance_meanmeta_one">Average over one day: what you ate minus resting and active energy.</string>
-    <string name="t_nutrients_energybalance_means_cdf6">Over %1$s days, on average %2$s kcal eaten and %3$s kcal used.</string>
+    <plurals name="t_nutrients_energybalance_means_cdf6"><item quantity="one">Over %1$s days, on average %2$s kcal eaten and %3$s kcal used.</item><item quantity="other">Over %1$s days, on average %2$s kcal eaten and %3$s kcal used.</item></plurals>
     <string name="t_nutrients_energybalance_means_one_5a7c">On one day, %1$s kcal eaten and %2$s kcal used.</string>
     <string name="nutrients_energybalance_needsexpenditure">Your intake is here, but no active energy arrived on the same days, so there is no balance to show yet.</string>
     <string name="nutrients_energybalance_needsprofile">Your intake is here, but no resting energy arrived. Add your height, date of birth and sex to your profile, with a weight reading, and the balance is estimated.</string>
     <string name="t_nutrients_energybalance_perday_52c1">%1$s a day</string>
     <string name="nutrients_energybalance_restingestimated">Resting energy estimated</string>
-    <string name="t_nutrients_energybalance_row_mean_622c">A day, average of %1$s days</string>
+    <plurals name="t_nutrients_energybalance_row_mean_622c"><item quantity="one">A day, average of %1$s days</item><item quantity="other">A day, average of %1$s days</item></plurals>
     <string name="nutrients_energybalance_row_mean_one">A day, from one day</string>
     <string name="nutrients_energybalance_row_none">No balance yet</string>
     <string name="nutrients_energybalance_row_trend">A day, last seven days</string>
@@ -5730,7 +5730,7 @@
     <string name="range_label_week">W</string>
     <string name="range_label_year">Y</string>
     <string name="range_separator_to">to</string>
-    <string name="t_rangeband_share30days_80b4">%1$s percent of the last 30 days in target range</string>
+    <plurals name="t_rangeband_share30days_80b4"><item quantity="one">%1$s percent of the last 30 days in target range</item><item quantity="other">%1$s percent of the last 30 days in target range</item></plurals>
     <string name="t_rating_1128">rating</string>
     <string name="t_records_a11y_change_917f">Change: %1$s.</string>
     <string name="records_a11y_newrecord">New record.</string>
@@ -6071,7 +6071,7 @@
     <string name="t_seizures_summary_recorded_7c1e">Recorded seizures since %1$s</string>
     <string name="seizures_summary_seizuredays">Days with a seizure</string>
     <string name="seizures_summary_sincelast">Days since the last recorded seizure</string>
-    <string name="t_seizures_summary_suspected_abb8">%1$s suspected seizures are listed but not counted.</string>
+    <plurals name="t_seizures_summary_suspected_abb8"><item quantity="one">%1$s suspected seizure is listed but not counted.</item><item quantity="other">%1$s suspected seizures are listed but not counted.</item></plurals>
     <string name="seizures_summary_title">Recorded</string>
     <string name="seizures_summary_undercount">Recorded seizures, likely an undercount, especially for seizures from sleep.</string>
     <string name="seizures_title">Seizure diary</string>
@@ -6852,7 +6852,7 @@
     <string name="sidebar_section_findings">Findings</string>
     <string name="t_sleep_duration_3aa8">sleep duration</string>
     <string name="t_sleep_efficiency_5a1c">sleep efficiency</string>
-    <string name="t_sleep_average_caption_7282">Mean sleep across %1$s nights</string>
+    <plurals name="t_sleep_average_caption_7282"><item quantity="one">Mean sleep across %1$s nights</item><item quantity="other">Mean sleep across %1$s nights</item></plurals>
     <plurals name="t_sleep_average_learning_1ff6"><item quantity="one">Still learning your sleep: %1$s night so far, %2$s more for a reliable average.</item><item quantity="other">Still learning your sleep: %1$s nights so far, %2$s more for a reliable average.</item></plurals>
     <string name="sleep_average_title">Average per night</string>
     <string name="sleep_chronotype_band_early">Morning type</string>
@@ -6874,8 +6874,8 @@
     <string name="sleep_composition_nostages">No stage data yet. Sleep stages appear here as soon as a connected source delivers them.</string>
     <string name="t_sleep_composition_percent_8020">%1$s%%</string>
     <string name="sleep_composition_section">Stage composition</string>
-    <string name="t_sleep_debt_caption_5602">Outstanding balance over the last %1$s nights</string>
-    <string name="t_sleep_debt_clearcaption_790f">No outstanding shortfall over the last %1$s nights</string>
+    <plurals name="t_sleep_debt_caption_5602"><item quantity="one">Outstanding balance over the last %1$s nights</item><item quantity="other">Outstanding balance over the last %1$s nights</item></plurals>
+    <plurals name="t_sleep_debt_clearcaption_790f"><item quantity="one">No outstanding shortfall over the last %1$s nights</item><item quantity="other">No outstanding shortfall over the last %1$s nights</item></plurals>
     <string name="sleep_debt_clearvalue">All caught up</string>
     <string name="sleep_debt_computedinfo">This is HealthLog\'s own estimate: a rolling balance of need minus sleep over recent nights, with catch-up sleep paying it down. It can differ from a wearable\'s native sleep-debt figure, which uses its own need model.</string>
     <plurals name="t_sleep_debt_learning_543d"><item quantity="one">Still learning your sleep: %1$s night so far, %2$s more to read a reliable balance.</item><item quantity="other">Still learning your sleep: %1$s nights so far, %2$s more to read a reliable balance.</item></plurals>
@@ -6889,7 +6889,7 @@
     <string name="sleep_hypnogram_a11y_axis_time">Time</string>
     <string name="t_sleep_hypnogram_a11y_segment_a0d1">%1$s, %2$s to %3$s</string>
     <string name="sleep_hypnogram_a11y_series">Sleep stages</string>
-    <string name="t_sleep_hypnogram_a11y_summary_8654">%1$s sleep stages from %2$s to %3$s</string>
+    <plurals name="t_sleep_hypnogram_a11y_summary_8654"><item quantity="one">%1$s sleep stages from %2$s to %3$s</item><item quantity="other">%1$s sleep stages from %2$s to %3$s</item></plurals>
     <string name="sleep_hypnogram_empty">No sleep data for this night.</string>
     <string name="sleep_hypnogram_entry_subtitle">Hypnogram of last night</string>
     <string name="sleep_hypnogram_entry_title">View sleep stages</string>
@@ -7280,7 +7280,7 @@
     <string name="t_timeline_selection_range_b249">%1$s to %2$s</string>
     <string name="t_timeline_selection_since_490d">since %1$s</string>
     <string name="t_timeline_selection_week_7db2">Week of %1$s</string>
-    <string name="t_timeline_symptoms_days_dda6">avg of %1$s days</string>
+    <plurals name="t_timeline_symptoms_days_dda6"><item quantity="one">avg of %1$s days</item><item quantity="other">avg of %1$s days</item></plurals>
     <string name="timeline_symptoms_daysone">on 1 day</string>
     <string name="t_timeline_symptoms_hidden_6c83">%1$s (hidden)</string>
     <string name="timeline_symptoms_unnamed">Symptom</string>
@@ -7317,7 +7317,7 @@
     <string name="undo_medication_taken_elsewhere">Just logged as taken</string>
     <string name="undo_mood_logged">Mood logged</string>
     <string name="undo_mood_removed">Mood entry removed</string>
-    <string name="undo_toast_a11y_label">%1$s. Undo available for %2$s seconds.</string>
+    <plurals name="undo_toast_a11y_label"><item quantity="one">%1$s. Undo available for %2$s seconds.</item><item quantity="other">%1$s. Undo available for %2$s seconds.</item></plurals>
     <string name="unit_hours_short">h</string>
     <string name="t_unknown_b23a">unknown</string>
     <string name="vaccinations_catalog_cholera">Cholera</string>
@@ -7467,9 +7467,9 @@
     <plurals name="vorsorge_card_cadence_everyndays"><item quantity="one">Every day</item><item quantity="other">Every %1$s days</item></plurals>
     <string name="vorsorge_card_checkin">Start check-in</string>
     <string name="vorsorge_card_disabled">Disabled</string>
-    <string name="vorsorge_card_due_indays">In %1$s days</string>
+    <plurals name="vorsorge_card_due_indays"><item quantity="one">In %1$s days</item><item quantity="other">In %1$s days</item></plurals>
     <string name="vorsorge_card_due_none">No due date</string>
-    <string name="vorsorge_card_due_overdue">Overdue by %1$s days</string>
+    <plurals name="vorsorge_card_due_overdue"><item quantity="one">Overdue by %1$s days</item><item quantity="other">Overdue by %1$s days</item></plurals>
     <string name="vorsorge_card_due_overdueyesterday">Overdue since yesterday</string>
     <string name="vorsorge_card_due_today">Due today</string>
     <string name="vorsorge_card_due_tomorrow">Due tomorrow</string>
@@ -7512,7 +7512,7 @@
     <string name="widget_latest_measurement_empty">No reading yet</string>
     <string name="widget_latest_measurement_header">Measurement</string>
     <string name="t_widget_metric_empty_2329">No reading yet for %1$s</string>
-    <string name="t_widget_metric_trend_a11y_7513">Trend over %1$s days with readings</string>
+    <plurals name="t_widget_metric_trend_a11y_7513"><item quantity="one">Trend over %1$s days with readings</item><item quantity="other">Trend over %1$s days with readings</item></plurals>
     <string name="t_workout_hr_a11y_summary_0fed">Heart rate, %1$s data points, from %2$s to %3$s bpm.</string>
     <string name="workout_hr_a11y_unavailable">Heart rate not available</string>
     <string name="t_workout_hr_chart_summary_1ea4">%1$s heart rate values, avg %2$s bpm</string>

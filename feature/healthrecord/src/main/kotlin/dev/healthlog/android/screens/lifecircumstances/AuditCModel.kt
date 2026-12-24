@@ -18,8 +18,11 @@ import java.time.ZoneId
 import java.util.UUID
 import kotlinx.coroutines.CancellationException
 
-/** The questionnaire while it is filled in, and the removals of earlier entries. [announce] says a sentence through the screen reader. */
-class AuditCModel(private val announce: (String) -> Unit = {}) {
+/** The questionnaire while it is filled in, and the removals of earlier entries. */
+class AuditCModel {
+    /** Says a sentence through the screen reader. The page sets it while it is there, the model outlives it. */
+    var announce: (String) -> Unit = {}
+
     var isFormOpen by mutableStateOf(false)
 
     /** The points of each question, null while it is open. */

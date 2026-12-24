@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.runtime.Composable
@@ -117,6 +118,8 @@ internal fun LifeNumberRow(label: String, range: IntRange, value: Int?, onChange
     var text by remember { mutableStateOf(value?.toString() ?: "") }
     var focused by remember { mutableStateOf(false) }
     OnChange(value) { _, new -> if (!focused) text = new?.toString() ?: "" }
+    // Beside a label, which goes first and takes all it can, the field has its least width; alone on its line its largest.
+    val width = if (LocalDynamicTypeSize.current.isAccessibilitySize) Modifier.widthIn(min = 72.dp, max = 140.dp) else Modifier.width(72.dp)
     LifeAdaptiveRow(label) {
         TextField(
             localizedString("life.noAnswer"), text,
@@ -124,8 +127,7 @@ internal fun LifeNumberRow(label: String, range: IntRange, value: Int?, onChange
                 text = new
                 onChange(new.filter { it.isDigit() }.swiftInt()?.coerceIn(range))
             },
-            Modifier
-                .widthIn(min = 72.dp, max = 140.dp)
+            width
                 .onFocusChanged {
                     if (focused && !it.isFocused) text = value?.toString() ?: ""
                     focused = it.isFocused

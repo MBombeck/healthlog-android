@@ -96,7 +96,7 @@ private fun Loaded(payload: LifeCircumstances, store: LifeCircumstancesStore) = 
 private fun Notice(text: String, identifier: String, action: @Composable () -> Unit) = Row(
     Modifier.fillMaxWidth().hlCardSurface().padding(horizontal = HLSpace.md).testTag(identifier),
     Arrangement.spacedBy(HLSpace.sm),
-    Alignment.CenterVertically,
+    Alignment.Top,
 ) {
     Image("exclamationmark.circle", Modifier.clearAndSetSemantics {}, foregroundStyle = HLText.secondary)
     Text(text, Modifier.weight(1f), Font.hlFootnote, HLText.primary)

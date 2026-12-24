@@ -5,10 +5,10 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -33,6 +33,7 @@ import dev.healthlog.android.designsystem.HLSettingsIconChip
 import dev.healthlog.android.designsystem.HLSettingsToggleRow
 import dev.healthlog.android.designsystem.HLSpace
 import dev.healthlog.android.designsystem.localizedString
+import dev.healthlog.android.designsystem.rememberPageStore
 import dev.healthlog.android.models.lifecircumstances.LifeCircumstances
 import dev.healthlog.android.models.lifecircumstances.LifeFactValue
 import dev.healthlog.android.models.lifecircumstances.LifeSection
@@ -51,10 +52,14 @@ internal fun LifeSectionCard(section: LifeSection, payload: LifeCircumstances, s
     var isExpanded by rememberSaveable { mutableStateOf(false) }
     // Both outlive the fold: a day that was picked is not lost when the section is closed over it.
     val showsAdvanced = rememberSaveable { mutableStateOf(false) }
-    val validFrom = remember { mutableStateOf(HLClock.now()) }
+    val validFrom = rememberPageStore("life.validFrom.${section.key.rawValue}") { mutableStateOf(HLClock.now()) }
     val view = LocalView.current
-    // As long as the page, so an answer is not lost when the section is folded.
-    val auditCModel = remember { AuditCModel(announce = view::announceForAccessibility) }
+    // As long as the page, also while another tab is in front: the answers, and the identity a second try of the same entry needs.
+    val auditCModel = rememberPageStore("life.auditC.${section.key.rawValue}") { AuditCModel() }
+    DisposableEffect(auditCModel, view) {
+        auditCModel.announce = view::announceForAccessibility
+        onDispose { auditCModel.announce = {} }
+    }
     val folded = localizedString(if (isExpanded) "Expanded" else "Collapsed")
     Column(Modifier.fillMaxWidth().testTag("life.section.${section.key.rawValue}")) {
         HLRowButton({ isExpanded = !isExpanded }, Modifier.testTag("life.section.${section.key.rawValue}.header").semantics { stateDescription = folded }) {
@@ -67,12 +72,18 @@ internal fun LifeSectionCard(section: LifeSection, payload: LifeCircumstances, s
             )
         }
         LifeFold(isExpanded) {
-            Column(Modifier.fillMaxWidth().padding(vertical = HLSpace.md), Arrangement.spacedBy(HLSpace.md)) {
+            Column(Modifier.fillMaxWidth().padding(vertical = HLSpace.md), Arrangement.spacedBy(elementGap)) {
                 ExpandedBody(section, payload, store, canSave, auditCModel, showsAdvanced, validFrom)
             }
         }
     }
 }
+
+/**
+ * Between two elements of an open section: the 12 of the stack and 12 more. iOS puts the space under the section on a
+ * list of views, and SwiftUI gives it to every one of them.
+ */
+private val elementGap = HLSpace.md * 2
 
 @Composable
 private fun ExpandedBody(
@@ -98,18 +109,16 @@ private fun ExpandedBody(
     if (section.facts.any { it.value == LifeFactValue.Unreadable }) LifeDerivedLine(localizedString("life.unreadable"), secondary = true)
     if (section.facts.any { it.value == LifeFactValue.Unsupported }) LifeDerivedLine(localizedString("life.unsupported"), secondary = true)
     Disabled(!canSave || store.savingSection != null) {
-        Column(Modifier.fillMaxWidth(), Arrangement.spacedBy(HLSpace.md)) {
-            LifeSectionFields(section, payload.derived, store.draft(section.key) ?: LifeSectionDraft(section), { store.drafts[section.key] = it }) {
-                val auditC = payload.auditC
-                if (section.key == LifeSectionKey.alcohol && auditC != null) AuditCSection(auditC, store, auditCModel)
-            }
+        LifeSectionFields(section, payload.derived, store.draft(section.key) ?: LifeSectionDraft(section), { store.drafts[section.key] = it }) {
+            val auditC = payload.auditC
+            if (section.key == LifeSectionKey.alcohol && auditC != null) AuditCSection(auditC, store, auditCModel)
         }
     }
     if (section.key.kinds.isNotEmpty()) SaveRows(section, store, canSave, identifier, validFrom)
     Column(Modifier.fillMaxWidth()) {
         HLLinkButton(localizedString("Advanced"), Modifier.testTag("$identifier.advanced"), isExpanded = showsAdvanced) { showsAdvanced = !showsAdvanced }
         LifeFold(showsAdvanced, duration = 0.25) {
-            Column(Modifier.fillMaxWidth().padding(top = HLSpace.md), Arrangement.spacedBy(HLSpace.md)) { AISwitches(section, payload, store, canSave) }
+            Column(Modifier.fillMaxWidth().padding(top = elementGap), Arrangement.spacedBy(elementGap)) { AISwitches(section, payload, store, canSave) }
         }
     }
 }

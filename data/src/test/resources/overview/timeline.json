@@ -1,0 +1,446 @@
+{
+  "exchanges" : [
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/timeline",
+      "query" : [
+        [
+          "zoom",
+          "quarter"
+        ],
+        [
+          "values",
+          "WEIGHT,RESTING_HEART_RATE"
+        ]
+      ],
+      "response" : {
+        "data" : {
+          "availableLabs" : [
+            {
+              "biomarkerId" : "ldl",
+              "key" : "marker:ldl",
+              "name" : "LDL",
+              "panel" : "Lipids",
+              "unit" : "mg/dL"
+            },
+            {
+              "name" : "broken"
+            }
+          ],
+          "availableSeries" : [
+            "WEIGHT",
+            "RESTING_HEART_RATE"
+          ],
+          "availableSymptoms" : [
+            {
+              "key" : "HEADACHE",
+              "label" : "Headache"
+            }
+          ],
+          "bucket" : "day",
+          "labSeries" : [
+            {
+              "band" : {
+                "high" : 115,
+                "low" : null
+              },
+              "biomarkerId" : "ldl",
+              "excluded" : 1,
+              "key" : "marker:ldl",
+              "name" : "LDL",
+              "panel" : "Lipids",
+              "points" : [
+                {
+                  "date" : "2026-11-03",
+                  "id" : "l1",
+                  "rangeStatus" : "above",
+                  "referenceHigh" : 115,
+                  "referenceLow" : 0,
+                  "report" : {
+                    "id" : "d1",
+                    "title" : "Lab"
+                  },
+                  "sourceValue" : 3.2000000000000002,
+                  "value" : 124.5
+                },
+                {
+                  "date" : "2026-05-03",
+                  "id" : "l2",
+                  "rangeStatus" : "later",
+                  "value" : 101
+                },
+                {
+                  "id" : "l3"
+                }
+              ],
+              "unit" : "mg/dL"
+            }
+          ],
+          "lanes" : [
+            {
+              "items" : [
+                {
+                  "end" : "2026-11-25",
+                  "href" : "/illness/i1",
+                  "id" : "i1",
+                  "kind" : "episode",
+                  "label" : "Flu",
+                  "open" : false,
+                  "start" : "2026-11-20"
+                },
+                {
+                  "id" : "i2",
+                  "kind" : "laterKind",
+                  "start" : "2026-11-20"
+                }
+              ],
+              "key" : "illness"
+            },
+            {
+              "items" : [
+
+              ],
+              "key" : "laterLane"
+            },
+            {
+              "items" : [
+                {
+                  "end" : null,
+                  "href" : "/medications/m1",
+                  "id" : "m1",
+                  "kind" : "medication",
+                  "label" : "Lisinopril",
+                  "start" : "2026-01-01",
+                  "sublabel" : "10 mg"
+                }
+              ],
+              "key" : "medications"
+            }
+          ],
+          "range" : {
+            "dataFrom" : "2019-03-02",
+            "from" : "2026-10-01",
+            "to" : "2026-12-23"
+          },
+          "series" : [
+            {
+              "key" : "WEIGHT",
+              "points" : [
+                {
+                  "at" : "2026-12-01",
+                  "value" : 82.400000000000006
+                },
+                {
+                  "at" : "2026-12-02",
+                  "max" : 82.599999999999994,
+                  "min" : 81.900000000000006,
+                  "value" : 82.099999999999994
+                }
+              ],
+              "unit" : "kg"
+            },
+            {
+              "key" : 7
+            }
+          ],
+          "symptomSeries" : [
+
+          ],
+          "zoom" : "quarter"
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/timeline",
+      "query" : [
+        [
+          "zoom",
+          "range"
+        ],
+        [
+          "from",
+          "2026-10-01"
+        ],
+        [
+          "to",
+          "2026-12-23"
+        ]
+      ],
+      "response" : {
+        "data" : {
+          "availableLabs" : [
+            {
+              "biomarkerId" : "ldl",
+              "key" : "marker:ldl",
+              "name" : "LDL",
+              "panel" : "Lipids",
+              "unit" : "mg/dL"
+            },
+            {
+              "name" : "broken"
+            }
+          ],
+          "availableSeries" : [
+            "WEIGHT",
+            "RESTING_HEART_RATE"
+          ],
+          "availableSymptoms" : [
+            {
+              "key" : "HEADACHE",
+              "label" : "Headache"
+            }
+          ],
+          "bucket" : "day",
+          "labSeries" : [
+            {
+              "band" : {
+                "high" : 115,
+                "low" : null
+              },
+              "biomarkerId" : "ldl",
+              "excluded" : 1,
+              "key" : "marker:ldl",
+              "name" : "LDL",
+              "panel" : "Lipids",
+              "points" : [
+                {
+                  "date" : "2026-11-03",
+                  "id" : "l1",
+                  "rangeStatus" : "above",
+                  "referenceHigh" : 115,
+                  "referenceLow" : 0,
+                  "report" : {
+                    "id" : "d1",
+                    "title" : "Lab"
+                  },
+                  "sourceValue" : 3.2000000000000002,
+                  "value" : 124.5
+                },
+                {
+                  "date" : "2026-05-03",
+                  "id" : "l2",
+                  "rangeStatus" : "later",
+                  "value" : 101
+                },
+                {
+                  "id" : "l3"
+                }
+              ],
+              "unit" : "mg/dL"
+            }
+          ],
+          "lanes" : [
+            {
+              "items" : [
+                {
+                  "end" : "2026-11-25",
+                  "href" : "/illness/i1",
+                  "id" : "i1",
+                  "kind" : "episode",
+                  "label" : "Flu",
+                  "open" : false,
+                  "start" : "2026-11-20"
+                },
+                {
+                  "id" : "i2",
+                  "kind" : "laterKind",
+                  "start" : "2026-11-20"
+                }
+              ],
+              "key" : "illness"
+            },
+            {
+              "items" : [
+
+              ],
+              "key" : "laterLane"
+            },
+            {
+              "items" : [
+                {
+                  "end" : null,
+                  "href" : "/medications/m1",
+                  "id" : "m1",
+                  "kind" : "medication",
+                  "label" : "Lisinopril",
+                  "start" : "2026-01-01",
+                  "sublabel" : "10 mg"
+                }
+              ],
+              "key" : "medications"
+            }
+          ],
+          "range" : {
+            "dataFrom" : "2019-03-02",
+            "from" : "2026-10-01",
+            "to" : "2026-12-23"
+          },
+          "series" : [
+            {
+              "key" : "WEIGHT",
+              "points" : [
+                {
+                  "at" : "2026-12-01",
+                  "value" : 82.400000000000006
+                },
+                {
+                  "at" : "2026-12-02",
+                  "max" : 82.599999999999994,
+                  "min" : 81.900000000000006,
+                  "value" : 82.099999999999994
+                }
+              ],
+              "unit" : "kg"
+            },
+            {
+              "key" : 7
+            }
+          ],
+          "symptomSeries" : [
+
+          ],
+          "zoom" : "quarter"
+        },
+        "error" : null
+      },
+      "status" : 200
+    }
+  ],
+  "flow" : "timeline",
+  "moment" : "2026-12-24T01:56:24Z",
+  "said" : [
+
+  ],
+  "told" : [
+    {
+      "name" : "timeline",
+      "told" : {
+        "availableLabs[0].biomarkerId" : "ldl",
+        "availableLabs[0].key" : "marker:ldl",
+        "availableLabs[0].name" : "LDL",
+        "availableLabs[0].panel" : "Lipids",
+        "availableLabs[0].unit" : "mg/dL",
+        "availableSeries[0]" : "WEIGHT",
+        "availableSeries[1]" : "RESTING_HEART_RATE",
+        "availableSymptoms" : "[]",
+        "bucket" : "day",
+        "labSeries[0].band.high" : "115.0",
+        "labSeries[0].band.low" : "nil",
+        "labSeries[0].biomarkerId" : "ldl",
+        "labSeries[0].excluded" : "1",
+        "labSeries[0].key" : "marker:ldl",
+        "labSeries[0].name" : "LDL",
+        "labSeries[0].panel" : "Lipids",
+        "labSeries[0].points[0].date" : "2026-11-03",
+        "labSeries[0].points[0].id" : "l1",
+        "labSeries[0].points[0].rangeStatus" : "above",
+        "labSeries[0].points[0].referenceHigh" : "115.0",
+        "labSeries[0].points[0].referenceLow" : "0.0",
+        "labSeries[0].points[0].report.id" : "d1",
+        "labSeries[0].points[0].report.title" : "Lab",
+        "labSeries[0].points[0].sourceValue" : "3.2",
+        "labSeries[0].points[0].value" : "124.5",
+        "labSeries[0].points[1].date" : "2026-05-03",
+        "labSeries[0].points[1].id" : "l2",
+        "labSeries[0].points[1].rangeStatus" : "unknown",
+        "labSeries[0].points[1].referenceHigh" : "nil",
+        "labSeries[0].points[1].referenceLow" : "nil",
+        "labSeries[0].points[1].report" : "nil",
+        "labSeries[0].points[1].sourceValue" : "nil",
+        "labSeries[0].points[1].value" : "101.0",
+        "labSeries[0].unit" : "mg/dL",
+        "lanes[0].items[0].end" : "2026-11-25",
+        "lanes[0].items[0].group" : "nil",
+        "lanes[0].items[0].id" : "i1",
+        "lanes[0].items[0].kind" : "episode",
+        "lanes[0].items[0].label" : "Flu",
+        "lanes[0].items[0].open" : "false",
+        "lanes[0].items[0].start" : "2026-11-20",
+        "lanes[0].items[0].startKnown" : "true",
+        "lanes[0].items[0].sub" : "nil",
+        "lanes[0].items[1].end" : "nil",
+        "lanes[0].items[1].group" : "nil",
+        "lanes[0].items[1].id" : "i2",
+        "lanes[0].items[1].kind" : "other",
+        "lanes[0].items[1].label" : "",
+        "lanes[0].items[1].open" : "false",
+        "lanes[0].items[1].start" : "2026-11-20",
+        "lanes[0].items[1].startKnown" : "true",
+        "lanes[0].items[1].sub" : "nil",
+        "lanes[0].key" : "illness",
+        "lanes[1].items[0].end" : "nil",
+        "lanes[1].items[0].group" : "nil",
+        "lanes[1].items[0].id" : "m1",
+        "lanes[1].items[0].kind" : "medication",
+        "lanes[1].items[0].label" : "Lisinopril",
+        "lanes[1].items[0].open" : "false",
+        "lanes[1].items[0].start" : "2026-01-01",
+        "lanes[1].items[0].startKnown" : "true",
+        "lanes[1].items[0].sub" : "nil",
+        "lanes[1].key" : "medications",
+        "range.dataFrom" : "2019-03-02",
+        "range.from" : "2026-10-01",
+        "range.to" : "2026-12-23",
+        "series[0].key" : "WEIGHT",
+        "series[0].points" : "[]",
+        "series[0].unit" : "kg",
+        "symptomSeries" : "[]",
+        "zoom" : "quarter"
+      }
+    },
+    {
+      "name" : "labs",
+      "told" : {
+        "availableLabs[0].biomarkerId" : "ldl",
+        "availableLabs[0].key" : "marker:ldl",
+        "availableLabs[0].name" : "LDL",
+        "availableLabs[0].panel" : "Lipids",
+        "availableLabs[0].unit" : "mg/dL",
+        "labSeries[0].band.high" : "115.0",
+        "labSeries[0].band.low" : "nil",
+        "labSeries[0].biomarkerId" : "ldl",
+        "labSeries[0].excluded" : "1",
+        "labSeries[0].key" : "marker:ldl",
+        "labSeries[0].name" : "LDL",
+        "labSeries[0].panel" : "Lipids",
+        "labSeries[0].points[0].date" : "2026-11-03",
+        "labSeries[0].points[0].id" : "l1",
+        "labSeries[0].points[0].rangeStatus" : "above",
+        "labSeries[0].points[0].referenceHigh" : "115.0",
+        "labSeries[0].points[0].referenceLow" : "0.0",
+        "labSeries[0].points[0].report.id" : "d1",
+        "labSeries[0].points[0].report.title" : "Lab",
+        "labSeries[0].points[0].sourceValue" : "3.2",
+        "labSeries[0].points[0].value" : "124.5",
+        "labSeries[0].points[1].date" : "2026-05-03",
+        "labSeries[0].points[1].id" : "l2",
+        "labSeries[0].points[1].rangeStatus" : "unknown",
+        "labSeries[0].points[1].referenceHigh" : "nil",
+        "labSeries[0].points[1].referenceLow" : "nil",
+        "labSeries[0].points[1].report" : "nil",
+        "labSeries[0].points[1].sourceValue" : "nil",
+        "labSeries[0].points[1].value" : "101.0",
+        "labSeries[0].unit" : "mg/dL"
+      }
+    }
+  ]
+}

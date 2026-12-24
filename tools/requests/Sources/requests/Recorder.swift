@@ -36,7 +36,7 @@ final class Recorder: URLProtocol, @unchecked Sendable {
                 body: Self.json(body), status: status, response: Self.json(data)
             ))
         }
-        let response = HTTPURLResponse(url: url, statusCode: status, httpVersion: "HTTP/1.1", headerFields: ["Content-Type": "application/json"])!
+        let response = HTTPURLResponse(url: url, statusCode: status, httpVersion: "HTTP/1.1", headerFields: ["Content-Type": data.starts(with: Data("%PDF".utf8)) ? "application/pdf" : "application/json"])!
         client?.urlProtocol(self, didReceive: response, cacheStoragePolicy: .notAllowed)
         client?.urlProtocol(self, didLoad: data)
         client?.urlProtocolDidFinishLoading(self)

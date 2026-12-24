@@ -1,1 +1,2197 @@
-{}
+{
+ "GET /api/daily/digest": {
+  "generatedAt": "2026-11-26T07:00:00Z",
+  "line": "A calm day.",
+  "phase": "final",
+  "score": {
+   "band": "green",
+   "delta": 2,
+   "steadyWeeks": 3,
+   "value": 78
+  },
+  "sleepPending": false,
+  "today": [
+   {
+    "href": "/insights/sleep",
+    "kind": "sleep",
+    "label": "Sleep",
+    "value": "7 h 20 min, close to your usual"
+   },
+   {
+    "href": "/cycle",
+    "kind": "cycle",
+    "label": "Cycle",
+    "moduleKey": "cycle",
+    "value": "Day 12"
+   },
+   {
+    "href": "/medications",
+    "kind": "medications",
+    "label": "Medications",
+    "moduleKey": "medications",
+    "value": "3 of 5 taken"
+   },
+   {
+    "href": "/insights",
+    "kind": "vitals",
+    "label": "Vitals",
+    "value": "3 in range"
+   }
+  ],
+  "worthALook": [
+   {
+    "actions": [
+     {
+      "href": "/medications",
+      "intent": "dose.log",
+      "labelKey": "daily.action.logDose"
+     }
+    ],
+    "body": "Lisinopril is due today.",
+    "kind": "dose_window",
+    "moduleKey": "medications",
+    "status": "warning",
+    "title": "Medication due"
+   },
+   {
+    "actions": [
+     {
+      "href": null,
+      "intent": "coach.checkin.keep:plan_1",
+      "labelKey": "daily.action.keep"
+     },
+     {
+      "href": null,
+      "intent": "coach.checkin.letGo:plan_1",
+      "labelKey": "daily.action.letGo"
+     }
+    ],
+    "body": "Day 5 of 14.",
+    "kind": "coach_checkin",
+    "status": "info",
+    "title": "Still on your walking plan?"
+   },
+   {
+    "actions": [],
+    "body": "",
+    "itemKey": "milestone:30d",
+    "kind": "milestone",
+    "status": "success",
+    "title": "30 days logged"
+   }
+  ]
+ },
+ "GET /api/daily/morning": {
+  "cards": [],
+  "generatedAt": "2026-11-27T07:00:00.000Z",
+  "heroRings": {
+   "choices": [
+    "HEALTH_SCORE",
+    "SLEEP_SCORE",
+    "READINESS",
+    "RECOVERY_SCORE",
+    "MED_COMPLIANCE",
+    "CYCLE",
+    "FUTURE_RING"
+   ],
+   "chosen": [
+    "CYCLE",
+    "HEALTH_SCORE",
+    "MED_COMPLIANCE",
+    "READINESS",
+    "RECOVERY_SCORE",
+    "SLEEP_SCORE"
+   ],
+   "shown": [
+    "CYCLE",
+    "HEALTH_SCORE",
+    "MED_COMPLIANCE",
+    "READINESS",
+    "RECOVERY_SCORE"
+   ]
+  },
+  "lead": {
+   "key": "in_range",
+   "language": "en",
+   "rank": 8,
+   "text": "Everything is in range."
+  },
+  "scores": {
+   "cycle": {
+    "cycle": {
+     "day": 12,
+     "nextStart": "2026-12-14",
+     "phase": "FOLLICULAR"
+    },
+    "href": "/cycle",
+    "line": "Day 12",
+    "ring": {
+     "asOfDay": "2026-11-27",
+     "band": null,
+     "fresh": true,
+     "score": 43
+    },
+    "shortLabel": "Cycle"
+   },
+   "medications": {
+    "href": "/medications",
+    "line": "2/3",
+    "ring": {
+     "asOfDay": "2026-11-27",
+     "band": "yellow",
+     "fresh": true,
+     "score": 67
+    },
+    "shortLabel": "Medications"
+   },
+   "readiness": {
+    "href": "/insights/scores/readiness",
+    "line": null,
+    "ring": {
+     "asOfDay": "2026-11-27",
+     "band": "green",
+     "fresh": true,
+     "score": 71
+    },
+    "shortLabel": "Readiness"
+   },
+   "recovery": {
+    "href": "/insights/scores/recovery",
+    "line": "WHOOP",
+    "ring": {
+     "asOfDay": "2026-11-27",
+     "band": null,
+     "fresh": true,
+     "score": 58
+    },
+    "shortLabel": "Recovery"
+   },
+   "sleep": {
+    "href": "/insights/scores/sleep",
+    "line": "6 h 05 min asleep",
+    "ring": {
+     "asOfDay": "2026-11-27",
+     "band": "yellow",
+     "fresh": true,
+     "score": 64
+    },
+    "shortLabel": "Sleep"
+   }
+  }
+ },
+ "POST /api/daily/digest/dismiss": {
+  "dismissed": true
+ },
+ "PATCH /api/coach/plans/plan-1": {
+  "id": "plan-1"
+ },
+ "GET /api/dashboard/summary": {
+  "compliance": {
+   "scheduledToday": 0,
+   "takenToday": 0
+  },
+  "greeting": {
+   "date": "2026-05-14T08:00:00.000Z",
+   "salutation": "Hi"
+  },
+  "highlightInsight": null,
+  "lastUpdated": null,
+  "metrics": [
+   {
+    "id": "mood1",
+    "kind": "mood",
+    "latestValue": 4.2,
+    "sparkline": [
+     3,
+     4,
+     4.2
+    ],
+    "title": "Stimmung",
+    "trend": "up",
+    "unit": ""
+   },
+   {
+    "id": "w1",
+    "kind": "weight",
+    "latestValue": 78,
+    "sparkline": [],
+    "title": "Gewicht",
+    "trend": "unknown",
+    "unit": "kg"
+   },
+   {
+    "id": "bmi1",
+    "kind": "bmi",
+    "latestValue": 24.5,
+    "sparkline": [
+     24,
+     24.5
+    ],
+    "title": "BMI",
+    "trend": "flat",
+    "unit": "kg/m²"
+   }
+  ]
+ },
+ "GET /api/dashboard/snapshot": {
+  "briefingStale": false,
+  "briefingState": "ready",
+  "healthScore": {
+   "band": "yellow",
+   "bandSetter": "SLEEP",
+   "composition": [
+    "BLOOD_PRESSURE",
+    "ACTIVITY",
+    "SLEEP",
+    "WELLBEING"
+   ],
+   "confidence": {
+    "band": "medium",
+    "score": 82
+   },
+   "delta": null,
+   "deltaReason": "algorithm_changed",
+   "restMode": {
+    "active": true,
+    "episodeCount": 2,
+    "since": "2026-07-24T06:00:00.000Z"
+   },
+   "returnToBand": {
+    "daysInside": 3,
+    "metricType": "RESTING_HEART_RATE"
+   },
+   "score": 71,
+   "scoreVersion": 2,
+   "tension": {
+    "band": "yellow",
+    "negative": [
+     "rhr"
+    ],
+    "positive": [
+     "hrv"
+    ]
+   }
+  },
+  "scoreRings": [
+   {
+    "band": "yellow",
+    "id": "READINESS",
+    "score": 63
+   },
+   {
+    "band": "yellow",
+    "doses": {
+     "scheduled": 3,
+     "taken": 1
+    },
+    "id": "MED_COMPLIANCE",
+    "score": 42
+   }
+  ]
+ },
+ "GET /api/dashboard/widgets": {
+  "chartOverlayPrefs": {},
+  "comparisonBaseline": "none",
+  "version": 1,
+  "widgets": [
+   {
+    "id": "weight",
+    "order": 0,
+    "tileVisible": true,
+    "visible": true
+   },
+   {
+    "id": "bp",
+    "order": 1,
+    "tileVisible": true,
+    "visible": true
+   },
+   {
+    "id": "pulse",
+    "order": 2,
+    "tileVisible": true,
+    "visible": true
+   },
+   {
+    "id": "bodyFat",
+    "order": 3,
+    "tileVisible": true,
+    "visible": true
+   },
+   {
+    "id": "mood",
+    "order": 4,
+    "tileVisible": true,
+    "visible": true
+   },
+   {
+    "id": "bpInTarget",
+    "order": 5,
+    "tileVisible": true,
+    "visible": true
+   },
+   {
+    "id": "medications",
+    "order": 6,
+    "tileVisible": true,
+    "visible": true
+   },
+   {
+    "id": "sleep",
+    "order": 7,
+    "tileVisible": false,
+    "visible": false
+   },
+   {
+    "id": "steps",
+    "order": 8,
+    "tileVisible": false,
+    "visible": false
+   },
+   {
+    "id": "glucose",
+    "order": 9,
+    "tileVisible": false,
+    "visible": false
+   },
+   {
+    "id": "totalBodyWater",
+    "order": 10,
+    "tileVisible": false,
+    "visible": false
+   },
+   {
+    "id": "boneMass",
+    "order": 11,
+    "tileVisible": false,
+    "visible": false
+   },
+   {
+    "id": "oxygenSaturation",
+    "order": 12,
+    "tileVisible": false,
+    "visible": false
+   },
+   {
+    "id": "achievements",
+    "order": 13,
+    "tileVisible": false,
+    "visible": true
+   },
+   {
+    "id": "vo2Max",
+    "order": 14,
+    "tileVisible": false,
+    "visible": false
+   }
+  ]
+ },
+ "PUT /api/dashboard/widgets": {
+  "chartOverlayPrefs": {},
+  "comparisonBaseline": "none",
+  "version": 1,
+  "widgets": [
+   {
+    "id": "weight",
+    "order": 0,
+    "tileVisible": true,
+    "visible": true
+   },
+   {
+    "id": "bp",
+    "order": 1,
+    "tileVisible": true,
+    "visible": true
+   },
+   {
+    "id": "pulse",
+    "order": 2,
+    "tileVisible": true,
+    "visible": true
+   },
+   {
+    "id": "bodyFat",
+    "order": 3,
+    "tileVisible": true,
+    "visible": true
+   },
+   {
+    "id": "mood",
+    "order": 4,
+    "tileVisible": true,
+    "visible": true
+   },
+   {
+    "id": "bpInTarget",
+    "order": 5,
+    "tileVisible": true,
+    "visible": true
+   },
+   {
+    "id": "medications",
+    "order": 6,
+    "tileVisible": true,
+    "visible": true
+   },
+   {
+    "id": "sleep",
+    "order": 7,
+    "tileVisible": false,
+    "visible": false
+   },
+   {
+    "id": "steps",
+    "order": 8,
+    "tileVisible": false,
+    "visible": false
+   },
+   {
+    "id": "glucose",
+    "order": 9,
+    "tileVisible": false,
+    "visible": false
+   },
+   {
+    "id": "totalBodyWater",
+    "order": 10,
+    "tileVisible": false,
+    "visible": false
+   },
+   {
+    "id": "boneMass",
+    "order": 11,
+    "tileVisible": false,
+    "visible": false
+   },
+   {
+    "id": "oxygenSaturation",
+    "order": 12,
+    "tileVisible": false,
+    "visible": false
+   },
+   {
+    "id": "achievements",
+    "order": 13,
+    "tileVisible": false,
+    "visible": true
+   },
+   {
+    "id": "vo2Max",
+    "order": 14,
+    "tileVisible": false,
+    "visible": false
+   }
+  ],
+  "updatedAt": "2026-12-23T09:00:00.000Z"
+ },
+ "DELETE /api/dashboard/widgets": {
+  "chartOverlayPrefs": {},
+  "comparisonBaseline": "none",
+  "version": 1,
+  "widgets": [
+   {
+    "id": "weight",
+    "order": 0,
+    "tileVisible": true,
+    "visible": true
+   },
+   {
+    "id": "bp",
+    "order": 1,
+    "tileVisible": true,
+    "visible": true
+   },
+   {
+    "id": "pulse",
+    "order": 2,
+    "tileVisible": true,
+    "visible": true
+   },
+   {
+    "id": "bodyFat",
+    "order": 3,
+    "tileVisible": true,
+    "visible": true
+   },
+   {
+    "id": "mood",
+    "order": 4,
+    "tileVisible": true,
+    "visible": true
+   },
+   {
+    "id": "bpInTarget",
+    "order": 5,
+    "tileVisible": true,
+    "visible": true
+   },
+   {
+    "id": "medications",
+    "order": 6,
+    "tileVisible": true,
+    "visible": true
+   },
+   {
+    "id": "sleep",
+    "order": 7,
+    "tileVisible": false,
+    "visible": false
+   },
+   {
+    "id": "steps",
+    "order": 8,
+    "tileVisible": false,
+    "visible": false
+   },
+   {
+    "id": "glucose",
+    "order": 9,
+    "tileVisible": false,
+    "visible": false
+   },
+   {
+    "id": "totalBodyWater",
+    "order": 10,
+    "tileVisible": false,
+    "visible": false
+   },
+   {
+    "id": "boneMass",
+    "order": 11,
+    "tileVisible": false,
+    "visible": false
+   },
+   {
+    "id": "oxygenSaturation",
+    "order": 12,
+    "tileVisible": false,
+    "visible": false
+   },
+   {
+    "id": "achievements",
+    "order": 13,
+    "tileVisible": false,
+    "visible": true
+   },
+   {
+    "id": "vo2Max",
+    "order": 14,
+    "tileVisible": false,
+    "visible": false
+   }
+  ],
+  "updatedAt": "2026-12-23T10:00:00.000Z"
+ },
+ "GET /api/analytics": {
+  "healthScore": {
+   "composite": {
+    "status": "ok",
+    "value": {
+     "band": "green",
+     "composition": [
+      "BLOOD_PRESSURE",
+      "GLYCAEMIA",
+      "ACTIVITY",
+      "SLEEP"
+     ],
+     "score": 78,
+     "weights": [
+      {
+       "id": "BLOOD_PRESSURE",
+       "weight": 0.25
+      },
+      {
+       "id": "GLYCAEMIA",
+       "weight": 0.25
+      },
+      {
+       "id": "ACTIVITY",
+       "weight": 0.25
+      },
+      {
+       "broken": true
+      },
+      {
+       "id": "WELLBEING",
+       "weight": 0.25
+      }
+     ]
+    }
+   },
+   "pillars": [
+    {
+     "id": "BLOOD_PRESSURE",
+     "result": {
+      "status": "ok",
+      "value": {
+       "score": 82
+      }
+     }
+    },
+    {
+     "id": "GLYCAEMIA",
+     "result": {
+      "status": "ok",
+      "value": {
+       "score": 90
+      }
+     }
+    },
+    {
+     "id": "ACTIVITY",
+     "result": {
+      "status": "ok",
+      "value": {
+       "score": 64
+      }
+     }
+    },
+    {
+     "id": "SLEEP",
+     "result": {
+      "status": "ok",
+      "value": {
+       "score": 76
+      }
+     }
+    },
+    {
+     "id": "WELLBEING",
+     "result": {
+      "reason": "not_tracked",
+      "status": "insufficient"
+     }
+    }
+   ]
+  }
+ },
+ "insights.reads GET /api/analytics": {
+  "summaries": {}
+ },
+ "insights.sleep GET /api/analytics": {
+  "sleepStages": {
+   "windowDays": 30,
+   "nights": 2,
+   "totalMinutes": 905.4,
+   "stages": {
+    "DEEP": 140,
+    "REM": 180.6,
+    "CORE": 520,
+    "AWAKE": 64,
+    "LATER": 3
+   },
+   "perNight": [
+    {
+     "dayKey": "2026-12-20",
+     "stages": {
+      "DEEP": 70,
+      "REM": 90,
+      "CORE": 260,
+      "AWAKE": 32
+     }
+    },
+    {
+     "dayKey": "2026-12-21",
+     "stages": {}
+    }
+   ]
+  }
+ },
+ "insights.overview GET /api/insights/correlations": [
+  {
+   "id": "c1",
+   "leftMetric": "WEIGHT",
+   "rightMetric": "PULSE",
+   "coefficient": 0.4,
+   "sampleSize": 30,
+   "confidence": 0.8,
+   "summary": "s",
+   "description": "d",
+   "strength": "moderate",
+   "narrative": "n",
+   "pValue": 0.01
+  }
+ ],
+ "GET /api/insights/score-history": {
+  "band": null,
+  "days": 30,
+  "points": [
+   {
+    "day": "2026-11-25",
+    "seamBreak": false,
+    "value": 69
+   },
+   {
+    "day": "2026-11-27",
+    "seamBreak": false,
+    "value": 71
+   },
+   {
+    "day": "2026-11-26",
+    "seamBreak": false,
+    "value": 70
+   }
+  ],
+  "score": "HEALTH_SCORE"
+ },
+ "GET /api/auth/me/health-score-config": {
+  "excludedPillars": [],
+  "hasSelection": true,
+  "pillars": [
+   "SLEEP",
+   "VO2MAX_NEXT"
+  ],
+  "version": 3
+ },
+ "PATCH /api/auth/me/health-score-config": {
+  "excludedPillars": [],
+  "hasSelection": true,
+  "pillars": [
+   "BLOOD_PRESSURE",
+   "SLEEP",
+   "ACTIVITY"
+  ],
+  "version": 3,
+  "updatedAt": "2026-12-23T09:00:00.000Z"
+ },
+ "GET /api/auth/me": {
+  "dismissedHints": [
+   "labs.scan",
+   "home.widgets"
+  ]
+ },
+ "PATCH /api/auth/me/dismissed-hints": {
+  "dismissedHints": [
+   "home.widgets"
+  ]
+ },
+ "GET /api/insights/cards": [
+  {
+   "id": "insight-1",
+   "title": "Sleep",
+   "summary": "Longer nights",
+   "body": "Text",
+   "severity": "positive",
+   "recommendations": [
+    {
+     "id": "r1",
+     "label": "Keep on",
+     "actionURL": "healthlog://sleep"
+    },
+    {
+     "id": "r2",
+     "label": "Rest"
+    }
+   ],
+   "generatedAt": "2026-12-22T06:00:00.000Z",
+   "provider": "openai"
+  },
+  {
+   "id": "insight-1",
+   "title": "Sleep",
+   "summary": "Longer nights",
+   "body": "Text",
+   "severity": "info",
+   "recommendations": [
+    {
+     "id": "r1",
+     "label": "Keep on",
+     "actionURL": "healthlog://sleep"
+    },
+    {
+     "id": "r2",
+     "label": "Rest"
+    }
+   ],
+   "generatedAt": "2026-12-22T06:00:00.000Z",
+   "provider": "openai"
+  }
+ ],
+ "GET /api/insights/comprehensive": {
+  "alerts": [
+   {
+    "level": "warning",
+    "message": "Your BMI of 25.1 is in the overweight range.",
+    "title": "BMI in overweight range"
+   },
+   {
+    "level": "success",
+    "message": "94% compliance over the last 7 days.",
+    "title": "Excellent compliance: Lisinopril"
+   }
+  ],
+  "bmi": 25.1,
+  "bmiClassification": "overweight",
+  "bpClassification": "high_normal",
+  "bpMedicationCorrelation": {
+   "medicationCount": 2,
+   "n": 64,
+   "r": -0.38,
+   "strength": "schwach"
+  },
+  "bpMedicationScatterData": [
+   {
+    "continuityPct": 100,
+    "sysBP": 128
+   },
+   {
+    "continuityPct": 50,
+    "sysBP": 138
+   }
+  ],
+  "bpPctInTarget": 71,
+  "bpTargets": {
+   "diaHigh": 79,
+   "diaLow": 70,
+   "sysHigh": 129,
+   "sysLow": 120
+  },
+  "dataSpanDays": 92,
+  "hasProvider": true,
+  "medications": [
+   {
+    "category": "BLOOD_PRESSURE",
+    "compliance7": 94,
+    "compliance30": 90,
+    "dose": "5 mg",
+    "id": "med-1",
+    "missed7": 0,
+    "name": "Lisinopril",
+    "skipped7": 0,
+    "streak": 5,
+    "taken7": 7
+   }
+  ],
+  "moodBpCorrelation": {
+   "n": 41,
+   "r": -0.22,
+   "strength": "schwach"
+  },
+  "moodBpScatterData": [
+   {
+    "mood": 4,
+    "sysBP": 128
+   }
+  ],
+  "moodPulseCorrelation": {
+   "n": 38,
+   "r": 0.12,
+   "strength": "keine"
+  },
+  "moodPulseScatterData": [
+   {
+    "mood": 3,
+    "pulse": 72
+   }
+  ],
+  "moodSummary": {
+   "avg7": 3.8,
+   "avg30": 3.6,
+   "count": 45,
+   "latest": 4,
+   "mean": 3.6
+  },
+  "moodWeightCorrelation": null,
+  "moodWeightScatterData": [],
+  "scatterData": [
+   {
+    "sysBP": 132,
+    "weight": 78.4
+   },
+   {
+    "sysBP": 136,
+    "weight": 79.1
+   }
+  ],
+  "summaries": {
+   "BLOOD_PRESSURE_DIA": {
+    "anomalyCount": 0,
+    "avg30": 86,
+    "count": 92,
+    "latest": 84
+   },
+   "BLOOD_PRESSURE_SYS": {
+    "anomalyCount": 1,
+    "avg30": 134,
+    "count": 92,
+    "latest": 132
+   },
+   "WEIGHT": {
+    "anomalyCount": 0,
+    "avg7": 78.7,
+    "avg30": 79.2,
+    "avg30LastMonth": 80.1,
+    "avg30LastYear": null,
+    "count": 87,
+    "latest": 78.4,
+    "max": 82.5,
+    "mean": 79.2,
+    "min": 76.1,
+    "slope7": {
+     "confidence": 0.62,
+     "direction": "down",
+     "slope": -0.04
+    },
+    "slope30": {
+     "confidence": 0.41,
+     "direction": "down",
+     "slope": -0.02
+    },
+    "slope90": null
+   }
+  },
+  "totalMeasurements": 247,
+  "weightBpCorrelation": {
+   "n": 78,
+   "r": 0.41,
+   "strength": "moderat"
+  }
+ },
+ "GET /api/insights/correlations": {
+  "discovered": [
+   {
+    "behaviour": "STEPS",
+    "outcome": "SLEEP_DURATION",
+    "n": 60,
+    "r": 0.34,
+    "pValue": 0.004,
+    "qValue": 0.03,
+    "interpretation": "More steps, longer sleep.",
+    "lagDays": 1,
+    "tier": "strong",
+    "shrunkR": 0.31,
+    "nEff": 48.5,
+    "behaviourLabel": "Steps",
+    "outcomeLabel": "Sleep",
+    "patternId": "pattern-1",
+    "canonicalKey": "STEPS>SLEEP_DURATION@1",
+    "dismissed": false
+   },
+   {
+    "behaviour": "ALCOHOL",
+    "outcome": "HRV",
+    "n": 31,
+    "r": -0.52,
+    "pValue": 0.001,
+    "qValue": 0.01,
+    "interpretation": "",
+    "lagDays": 0,
+    "dismissed": true
+   }
+  ],
+  "pairsTested": 120,
+  "fdrQ": 0.05,
+  "minPairs": 21
+ },
+ "POST /api/insights/feedback": {
+  "ok": true
+ },
+ "GET /api/insights/generate": {
+  "hasProvider": true,
+  "insights": {
+   "dailyBriefing": {
+    "keyFindings": [],
+    "paragraph": " "
+   },
+   "summary": "  "
+  },
+  "revalidating": true
+ },
+ "POST /api/insights/generate": {
+  "insights": {
+   "alerts": [
+    {
+     "level": "warning",
+     "message": "Your BMI of 25.1 is in the overweight range.",
+     "title": "BMI in overweight range"
+    },
+    {
+     "level": "success",
+     "message": "94% compliance over the last 7 days.",
+     "title": "Excellent compliance: Lisinopril"
+    }
+   ],
+   "bmi": 25.1,
+   "bmiClassification": "overweight",
+   "bpClassification": "high_normal",
+   "bpMedicationCorrelation": {
+    "medicationCount": 2,
+    "n": 64,
+    "r": -0.38,
+    "strength": "schwach"
+   },
+   "bpMedicationScatterData": [
+    {
+     "continuityPct": 100,
+     "sysBP": 128
+    },
+    {
+     "continuityPct": 50,
+     "sysBP": 138
+    }
+   ],
+   "bpPctInTarget": 71,
+   "bpTargets": {
+    "diaHigh": 79,
+    "diaLow": 70,
+    "sysHigh": 129,
+    "sysLow": 120
+   },
+   "dataSpanDays": 92,
+   "hasProvider": true,
+   "medications": [
+    {
+     "category": "BLOOD_PRESSURE",
+     "compliance7": 94,
+     "compliance30": 90,
+     "dose": "5 mg",
+     "id": "med-1",
+     "missed7": 0,
+     "name": "Lisinopril",
+     "skipped7": 0,
+     "streak": 5,
+     "taken7": 7
+    }
+   ],
+   "moodBpCorrelation": {
+    "n": 41,
+    "r": -0.22,
+    "strength": "schwach"
+   },
+   "moodBpScatterData": [
+    {
+     "mood": 4,
+     "sysBP": 128
+    }
+   ],
+   "moodPulseCorrelation": {
+    "n": 38,
+    "r": 0.12,
+    "strength": "keine"
+   },
+   "moodPulseScatterData": [
+    {
+     "mood": 3,
+     "pulse": 72
+    }
+   ],
+   "moodSummary": {
+    "avg7": 3.8,
+    "avg30": 3.6,
+    "count": 45,
+    "latest": 4,
+    "mean": 3.6
+   },
+   "moodWeightCorrelation": null,
+   "moodWeightScatterData": [],
+   "scatterData": [
+    {
+     "sysBP": 132,
+     "weight": 78.4
+    },
+    {
+     "sysBP": 136,
+     "weight": 79.1
+    }
+   ],
+   "summaries": {
+    "BLOOD_PRESSURE_DIA": {
+     "anomalyCount": 0,
+     "avg30": 86,
+     "count": 92,
+     "latest": 84
+    },
+    "BLOOD_PRESSURE_SYS": {
+     "anomalyCount": 1,
+     "avg30": 134,
+     "count": 92,
+     "latest": 132
+    },
+    "WEIGHT": {
+     "anomalyCount": 0,
+     "avg7": 78.7,
+     "avg30": 79.2,
+     "avg30LastMonth": 80.1,
+     "avg30LastYear": null,
+     "count": 87,
+     "latest": 78.4,
+     "max": 82.5,
+     "mean": 79.2,
+     "min": 76.1,
+     "slope7": {
+      "confidence": 0.62,
+      "direction": "down",
+      "slope": -0.04
+     },
+     "slope30": {
+      "confidence": 0.41,
+      "direction": "down",
+      "slope": -0.02
+     },
+     "slope90": null
+    }
+   },
+   "totalMeasurements": 247,
+   "weightBpCorrelation": {
+    "n": 78,
+    "r": 0.41,
+    "strength": "moderat"
+   }
+  },
+  "cached": false
+ },
+ "GET /api/insights/layout": {
+  "tiles": [
+   {
+    "id": "overview",
+    "order": 0,
+    "visible": true
+   },
+   {
+    "id": "blood-pressure",
+    "order": 1,
+    "visible": true
+   },
+   {
+    "id": "pulse",
+    "order": 2,
+    "visible": true
+   },
+   {
+    "id": "oxygen",
+    "order": 3,
+    "visible": false
+   },
+   {
+    "id": "body-temperature",
+    "order": 4,
+    "visible": false
+   },
+   {
+    "id": "weight",
+    "order": 5,
+    "visible": true
+   },
+   {
+    "id": "active-energy",
+    "order": 6,
+    "visible": true
+   },
+   {
+    "id": "sleep",
+    "order": 7,
+    "visible": false
+   },
+   {
+    "id": "resting-pulse",
+    "order": 8,
+    "visible": true
+   },
+   {
+    "id": "mood",
+    "order": 9,
+    "visible": true
+   },
+   {
+    "id": "medications",
+    "order": 10,
+    "visible": true
+   }
+  ],
+  "version": 1
+ },
+ "PUT /api/insights/layout": {
+  "tiles": [
+   {
+    "id": "overview",
+    "order": 0,
+    "visible": true
+   },
+   {
+    "id": "blood-pressure",
+    "order": 1,
+    "visible": true
+   },
+   {
+    "id": "pulse",
+    "order": 2,
+    "visible": true
+   },
+   {
+    "id": "oxygen",
+    "order": 3,
+    "visible": false
+   },
+   {
+    "id": "body-temperature",
+    "order": 4,
+    "visible": false
+   },
+   {
+    "id": "weight",
+    "order": 5,
+    "visible": true
+   },
+   {
+    "id": "active-energy",
+    "order": 6,
+    "visible": true
+   },
+   {
+    "id": "sleep",
+    "order": 7,
+    "visible": false
+   },
+   {
+    "id": "resting-pulse",
+    "order": 8,
+    "visible": true
+   },
+   {
+    "id": "mood",
+    "order": 9,
+    "visible": true
+   },
+   {
+    "id": "medications",
+    "order": 10,
+    "visible": true
+   }
+  ],
+  "version": 1
+ },
+ "DELETE /api/insights/layout": {
+  "tiles": [
+   {
+    "id": "overview",
+    "order": 0,
+    "visible": true
+   },
+   {
+    "id": "blood-pressure",
+    "order": 1,
+    "visible": true
+   },
+   {
+    "id": "pulse",
+    "order": 2,
+    "visible": true
+   },
+   {
+    "id": "oxygen",
+    "order": 3,
+    "visible": false
+   },
+   {
+    "id": "body-temperature",
+    "order": 4,
+    "visible": false
+   },
+   {
+    "id": "weight",
+    "order": 5,
+    "visible": true
+   },
+   {
+    "id": "active-energy",
+    "order": 6,
+    "visible": true
+   },
+   {
+    "id": "sleep",
+    "order": 7,
+    "visible": false
+   },
+   {
+    "id": "resting-pulse",
+    "order": 8,
+    "visible": true
+   },
+   {
+    "id": "mood",
+    "order": 9,
+    "visible": true
+   },
+   {
+    "id": "medications",
+    "order": 10,
+    "visible": true
+   }
+  ],
+  "version": 1
+ },
+ "GET /api/insights/health-status": {
+  "deviations": [
+   {
+    "basis": "sameHours",
+    "center": 5.6,
+    "direction": "above",
+    "high": 6.9,
+    "low": 4.8,
+    "type": "BLOOD_GLUCOSE",
+    "value": 7.9
+   },
+   {
+    "center": 64,
+    "direction": "above",
+    "high": 74,
+    "low": 56,
+    "type": "PULSE",
+    "value": 92
+   },
+   {
+    "basis": 3,
+    "center": 78,
+    "direction": "above",
+    "high": 79,
+    "low": 77,
+    "type": "WEIGHT",
+    "value": 80
+   }
+  ],
+  "present": true,
+  "shifts": []
+ },
+ "GET /api/insights/breathing-screening": {
+  "classification": "elevated",
+  "eventCount": 2,
+  "generatedAt": "2026-06-28T06:00:00.000Z",
+  "nights": 21,
+  "present": true,
+  "recentMeanIndex": 3.4,
+  "trend": "up"
+ },
+ "GET /api/insights/labs-changes": {
+  "changes": [
+   {
+    "analyte": "HbA1c",
+    "delta": -0.3,
+    "direction": "down",
+    "latest": 5.6,
+    "previous": 5.9,
+    "status": "in-range",
+    "unit": "%"
+   },
+   {
+    "analyte": "LDL",
+    "delta": 12,
+    "direction": "up",
+    "latest": 130,
+    "previous": 118,
+    "status": "above",
+    "unit": "mg/dL"
+   }
+  ],
+  "generatedAt": "2026-06-28T06:00:00.000Z",
+  "latestDate": "2026-06-20",
+  "present": true,
+  "previousDate": "2026-01-05"
+ },
+ "GET /api/insights/patterns": {
+  "patterns": [
+   {
+    "id": "pattern-1",
+    "canonicalKey": "STEPS>SLEEP_DURATION@1",
+    "family": "behaviour",
+    "factorKey": "STEPS",
+    "outcomeKey": "SLEEP_DURATION",
+    "lagDays": 1,
+    "sampleSize": 60,
+    "effectSize": 0.34,
+    "pValue": 0.004,
+    "qValue": 0.03,
+    "evidenceHash": "abc",
+    "lastComputedAt": "2026-12-22T03:00:00.000Z",
+    "dismissedAt": null
+   },
+   {
+    "id": "p2",
+    "canonicalKey": "STEPS>SLEEP_DURATION@1",
+    "family": "later",
+    "factorKey": "STEPS",
+    "outcomeKey": "SLEEP_DURATION",
+    "lagDays": 1,
+    "sampleSize": 60,
+    "effectSize": 0.34,
+    "pValue": 0.004,
+    "qValue": 0.03,
+    "evidenceHash": "abc",
+    "lastComputedAt": "2026-12-22T03:00:00.000Z",
+    "dismissedAt": "2026-12-22T08:00:00.000Z"
+   }
+  ]
+ },
+ "PATCH /api/insights/patterns/pattern-1": {
+  "id": "pattern-1",
+  "canonicalKey": "k",
+  "dismissed": true,
+  "dismissedAt": "2026-12-23T08:00:00.000Z",
+  "evidenceHash": "abc"
+ },
+ "GET /api/insights/ecg": {
+  "recordings": [
+   {
+    "id": "ecg-1",
+    "recordedAt": "2026-12-20T07:12:33.000Z",
+    "durationSeconds": 30,
+    "samplingFrequency": 512.4,
+    "sampleCount": 15360,
+    "averageHeartRate": 61,
+    "lead": "appleWatchSimilarToLeadI",
+    "classification": "sinusRhythm",
+    "source": "APPLE_HEALTH",
+    "hasWaveform": true
+   },
+   {
+    "id": "ecg-2",
+    "recordedAt": "2026-12-10T07:12:33Z",
+    "sampleCount": 0,
+    "classification": "laterWord",
+    "hasWaveform": false
+   }
+  ],
+  "hasRecordings": true
+ },
+ "GET /api/insights/ecg/ecg-1": {
+  "recordedAt": "2026-12-20T07:12:33.000Z",
+  "durationSeconds": 30,
+  "samplingFrequency": 512,
+  "averageHeartRate": 61,
+  "lead": "I",
+  "classification": "sinusRhythm",
+  "source": "APPLE_HEALTH",
+  "samples": [
+   0.012,
+   -0.4,
+   1.25
+  ],
+  "decimated": true
+ },
+ "GET /api/insights/rhythm-events": {
+  "events": [],
+  "hasEvents": false
+ },
+ "GET /api/measurements/availability": {
+  "summaries": {}
+ },
+ "GET /api/insights/narrative": {
+  "ai": {
+   "available": false,
+   "onDeviceAllowed": false,
+   "reason": "operator_disabled"
+  },
+  "locale": "de",
+  "narrative": null,
+  "period": "week",
+  "revalidating": false
+ },
+ "GET /api/sleep/night": {
+  "data": {
+   "main": {
+    "asleepMinutes": 441.00000000000006,
+    "awakeMinutes": 6.5,
+    "awakenings": 1,
+    "end": "2026-06-11T04:40:10Z",
+    "inBedMinutes": 12.5,
+    "night": "2026-06-11",
+    "segments": [
+     {
+      "end": "2026-06-10T21:12:40Z",
+      "minutes": 13,
+      "stage": "IN_BED",
+      "start": "2026-06-10T21:00:10Z"
+     },
+     {
+      "end": "2026-06-10T22:43:10Z",
+      "minutes": 91,
+      "stage": "CORE",
+      "start": "2026-06-10T21:12:40Z"
+     },
+     {
+      "end": "2026-06-10T23:31:25Z",
+      "minutes": 48,
+      "stage": "DEEP",
+      "start": "2026-06-10T22:43:10Z"
+     },
+     {
+      "end": "2026-06-11T00:36:55Z",
+      "minutes": 66,
+      "stage": "CORE",
+      "start": "2026-06-10T23:31:25Z"
+     },
+     {
+      "end": "2026-06-11T01:22:10Z",
+      "minutes": 45,
+      "stage": "REM",
+      "start": "2026-06-11T00:36:55Z"
+     },
+     {
+      "end": "2026-06-11T01:28:40Z",
+      "minutes": 7,
+      "stage": "AWAKE",
+      "start": "2026-06-11T01:22:10Z"
+     },
+     {
+      "end": "2026-06-11T02:58:10Z",
+      "minutes": 90,
+      "stage": "CORE",
+      "start": "2026-06-11T01:28:40Z"
+     },
+     {
+      "end": "2026-06-11T03:26:25Z",
+      "minutes": 28,
+      "stage": "DEEP",
+      "start": "2026-06-11T02:58:10Z"
+     },
+     {
+      "end": "2026-06-11T04:12:55Z",
+      "minutes": 47,
+      "stage": "REM",
+      "start": "2026-06-11T03:26:25Z"
+     },
+     {
+      "end": "2026-06-11T04:40:10Z",
+      "minutes": 27,
+      "stage": "CORE",
+      "start": "2026-06-11T04:12:55Z"
+     }
+    ],
+    "source": "APPLE_HEALTH",
+    "stages": {
+     "AWAKE": 6.5,
+     "CORE": 272.74999999999994,
+     "DEEP": 76.5,
+     "IN_BED": 12.5,
+     "REM": 91.75
+    },
+    "start": "2026-06-10T21:00:10Z"
+   },
+   "naps": [],
+   "night": "2026-06-11"
+  }
+ },
+ "PUT /api/sleep/rating": {
+  "ok": true
+ },
+ "GET /api/sleep/rhythm": {
+  "sleepDebt": {
+   "state": "ready",
+   "debtMinutes": 95,
+   "needMinutes": 480,
+   "nightsCounted": 14,
+   "windowNights": 14,
+   "nightsUntilReady": 0,
+   "source": "OURA"
+  },
+  "chronotype": {
+   "state": "ready",
+   "msfMinutes": 225,
+   "msfScMinutes": 210.4,
+   "band": "intermediate",
+   "socialJetlagMinutes": 45,
+   "freeNightsCounted": 8,
+   "workNightsCounted": 20,
+   "freeNightsUntilReady": 0
+  },
+  "averagePerNight": {
+   "state": "partial",
+   "averageMinutes": 431,
+   "nightsCounted": 5,
+   "nightsUntilReady": 2
+  }
+ },
+ "GET /api/timeline": {
+  "zoom": "quarter",
+  "range": {
+   "from": "2026-10-01",
+   "to": "2026-12-23",
+   "dataFrom": "2019-03-02"
+  },
+  "lanes": [
+   {
+    "key": "illness",
+    "items": [
+     {
+      "id": "i1",
+      "kind": "episode",
+      "start": "2026-11-20",
+      "end": "2026-11-25",
+      "label": "Flu",
+      "href": "/illness/i1",
+      "open": false
+     },
+     {
+      "id": "i2",
+      "kind": "laterKind",
+      "start": "2026-11-20"
+     }
+    ]
+   },
+   {
+    "key": "laterLane",
+    "items": []
+   },
+   {
+    "key": "medications",
+    "items": [
+     {
+      "id": "m1",
+      "kind": "medication",
+      "start": "2026-01-01",
+      "end": null,
+      "label": "Lisinopril",
+      "sublabel": "10 mg",
+      "href": "/medications/m1"
+     }
+    ]
+   }
+  ],
+  "bucket": "day",
+  "series": [
+   {
+    "key": "WEIGHT",
+    "unit": "kg",
+    "points": [
+     {
+      "at": "2026-12-01",
+      "value": 82.4
+     },
+     {
+      "at": "2026-12-02",
+      "value": 82.1,
+      "min": 81.9,
+      "max": 82.6
+     }
+    ]
+   },
+   {
+    "key": 7
+   }
+  ],
+  "availableSeries": [
+   "WEIGHT",
+   "RESTING_HEART_RATE"
+  ],
+  "availableLabs": [
+   {
+    "key": "marker:ldl",
+    "biomarkerId": "ldl",
+    "name": "LDL",
+    "panel": "Lipids",
+    "unit": "mg/dL"
+   },
+   {
+    "name": "broken"
+   }
+  ],
+  "labSeries": [
+   {
+    "key": "marker:ldl",
+    "biomarkerId": "ldl",
+    "name": "LDL",
+    "panel": "Lipids",
+    "unit": "mg/dL",
+    "band": {
+     "low": null,
+     "high": 115
+    },
+    "points": [
+     {
+      "id": "l1",
+      "date": "2026-11-03",
+      "value": 124.5,
+      "sourceValue": 3.2,
+      "rangeStatus": "above",
+      "referenceLow": 0,
+      "referenceHigh": 115,
+      "report": {
+       "id": "d1",
+       "title": "Lab"
+      }
+     },
+     {
+      "id": "l2",
+      "date": "2026-05-03",
+      "value": 101,
+      "rangeStatus": "later"
+     },
+     {
+      "id": "l3"
+     }
+    ],
+    "excluded": 1
+   }
+  ],
+  "symptomSeries": [],
+  "availableSymptoms": [
+   {
+    "key": "HEADACHE",
+    "label": "Headache"
+   }
+  ]
+ },
+ "GET /api/coach/about-me": {
+  "aboutMe": "Runner",
+  "conditions": null,
+  "allergies": "Pollen",
+  "pendingQuestions": [
+   "Do you smoke?",
+   "How well do you sleep?"
+  ],
+  "updatedAt": "2026-12-20T08:00:00.123Z",
+  "maxChars": 4000,
+  "fieldMaxChars": 500
+ },
+ "PUT /api/coach/about-me": {
+  "aboutMe": "Runner",
+  "conditions": null,
+  "allergies": "Pollen",
+  "pendingQuestions": [
+   "Do you smoke?",
+   "How well do you sleep?"
+  ],
+  "updatedAt": "2026-12-23T09:00:00.000Z",
+  "maxChars": 4000,
+  "fieldMaxChars": 500,
+  "coachFocus": "Sleep"
+ },
+ "POST /api/coach/about-me/adopt": {
+  "adopted": true,
+  "field": "conditions"
+ },
+ "DELETE /api/coach/about-me/questions": {
+  "questions": [
+   "How well do you sleep?"
+  ]
+ },
+ "GET /api/insights/chat": {
+  "conversations": [
+   {
+    "id": "conversation-1",
+    "title": "Sleep",
+    "createdAt": "2026-12-20T08:00:00.000Z",
+    "updatedAt": "2026-12-21T08:00:00.000Z",
+    "messageCount": 3
+   },
+   {
+    "id": "c2"
+   }
+  ],
+  "nextCursor": "cursor-1"
+ },
+ "GET /api/insights/chat/conversation-1": {
+  "id": "conversation-1",
+  "title": "Sleep",
+  "createdAt": "2026-12-20T08:00:00.000Z",
+  "updatedAt": "2026-12-21T08:00:00.000Z",
+  "messageCount": 3,
+  "messages": [
+   {
+    "id": "m1",
+    "role": "user",
+    "content": "How did I sleep?",
+    "createdAt": "2026-12-20T08:00:00.000Z"
+   },
+   {
+    "id": "m2",
+    "role": "assistant",
+    "content": "Seven hours."
+   },
+   {
+    "id": "m3",
+    "role": "later",
+    "content": "Later word"
+   },
+   {
+    "id": "m4",
+    "role": "assistant",
+    "content": "  \n"
+   }
+  ],
+  "summary": "About sleep"
+ },
+ "DELETE /api/insights/chat/conversation-1": {
+  "deleted": true
+ },
+ "GET /api/insights/coach/facts": {
+  "facts": [
+   {
+    "id": "fact-1",
+    "category": "habit",
+    "text": "Runs"
+   }
+  ]
+ },
+ "DELETE /api/insights/coach/facts/fact-1": {
+  "deleted": true
+ },
+ "DELETE /api/insights/coach/facts": {
+  "cleared": 3
+ },
+ "POST /api/coach/reminder-suggestions": {
+  "accepted": true
+ },
+ "GET /api/insights/coach/nudge-status": {
+  "unread": true,
+  "nudgedAt": "2026-12-22T18:00:00.000Z"
+ },
+ "POST /api/insights/coach/seen": {
+  "ok": true
+ },
+ "POST /api/insights/chat": "data: {\"type\":\"activity\",\"activity\":{\"id\":\"a1\",\"phase\":\"reading\",\"status\":\"running\",\"label\":\"sleep\"}}\n\ndata: {\"type\":\"token\",\"token\":\"Seven \"}\n\ndata: {\"type\":\"later\",\"token\":\"x\"}\n\ndata: {\"type\":\"token\",\"token\":\"hours.\"}\n\ndata: {\"type\":\"provenance\",\"metricSource\":{\"windows\":[\"last30days\"],\"metrics\":[\"sleep\"],\"counts\":{\"sleep\":28},\"keyValues\":[{\"label\":\"Average\",\"value\":\"7 h\"}]}}\n\ndata: {\"type\":\"suggestion\",\"suggestion\":{\"cadenceId\":\"weight-weekly\",\"measurementType\":\"WEIGHT\",\"label\":\"Weekly\"}}\n\ndata: {\"type\":\"done\",\"conversationId\":\"conversation-1\",\"messageId\":\"message-2\",\"usage\":{\"totalTokens\":812,\"model\":\"m\"}}\n\n",
+ "GET /api/consent/ai/latest": {
+  "ai_full": {
+   "id": "receipt-1",
+   "kind": "ai_full",
+   "signedAt": "2026-11-02T08:00:00.000Z",
+   "revokedAt": "2026-12-01T08:00:00.000Z"
+  },
+  "ai_coach": null
+ },
+ "POST /api/consent/ai": {
+  "id": "receipt-2",
+  "receipt": {
+   "id": "receipt-2",
+   "kind": "ai_full",
+   "signedAt": "2026-12-23T08:00:00.000Z"
+  }
+ },
+ "DELETE /api/consent/ai/latest": {
+  "ok": true
+ },
+ "GET /api/share-links": {
+  "shareLinks": [
+   {
+    "accessCount": 0,
+    "active": true,
+    "allowFhirApi": false,
+    "createdAt": "2023-11-14T22:13:20Z",
+    "documentOnly": false,
+    "expiresAt": "2023-12-14T22:13:20Z",
+    "id": "sl_test",
+    "label": "Dr. Test",
+    "lastAccessAt": null,
+    "needsReselection": false,
+    "passphrase": "AAAA-BBBB-CCCC-DDDD",
+    "protected": true,
+    "qrUrl": "https://test.healthlog.local/c/hls_test#k=AAAA-BBBB-CCCC-DDDD",
+    "rangeEnd": null,
+    "rangeStart": "2023-08-16T22:13:20Z",
+    "resourceTypes": [],
+    "revokedAt": null,
+    "shareUrl": "https://test.healthlog.local/c/hls_test",
+    "token": "hls_test"
+   }
+  ]
+ },
+ "POST /api/share-links": {
+  "accessCount": 0,
+  "active": true,
+  "allowFhirApi": false,
+  "createdAt": "2023-11-14T22:13:20Z",
+  "documentOnly": false,
+  "expiresAt": "2023-12-14T22:13:20Z",
+  "id": "link-2",
+  "label": "Dr. Test",
+  "lastAccessAt": null,
+  "needsReselection": false,
+  "passphrase": "words",
+  "protected": true,
+  "qrUrl": "https://healthlog.example/c/token-2#k=words",
+  "rangeEnd": null,
+  "rangeStart": "2023-08-16T22:13:20Z",
+  "resourceTypes": [],
+  "revokedAt": null,
+  "shareUrl": "https://healthlog.example/c/token-2",
+  "token": "token-2"
+ },
+ "DELETE /api/share-links/link-1": {
+  "ok": true
+ },
+ "GET /api/auth/me/report-selection": {
+  "profile": {
+   "format": "pdf",
+   "includeCharts": true,
+   "leaves": [
+    "PATIENT_IDENTITY",
+    "WEIGHT",
+    "LAB_RESULTS"
+   ],
+   "rangeDays": 90,
+   "v": 2
+  }
+ },
+ "PUT /api/auth/me/report-selection": {
+  "profile": {
+   "format": "pdf",
+   "includeCharts": true,
+   "leaves": [
+    "PATIENT_IDENTITY",
+    "WEIGHT",
+    "LAB_RESULTS"
+   ],
+   "rangeDays": 90,
+   "v": 2
+  }
+ },
+ "GET /api/meta/capabilities": {
+  "apiContractVersion": "1.34.2",
+  "derivedMetricIds": [
+   "HEALTH_SCORE",
+   "SAME_TIME_BASELINE"
+  ],
+  "fhir": {
+   "atcSystem": "http://www.whocc.no/atc",
+   "germanAtcDefaultLocales": [
+    "de"
+   ],
+   "operations": [
+    "Patient/$everything"
+   ],
+   "resourceTypes": [
+    "Patient",
+    "Observation"
+   ],
+   "restBaseUrl": "/api/fhir",
+   "scopeMintable": false,
+   "searchParams": [
+    "_count",
+    "_offset"
+   ],
+   "snomedRoute": "http://snomed.info/sct"
+  },
+  "ingest": {
+   "computedScores": [
+    "RECOVERY_SCORE"
+   ],
+   "eventTypes": [
+    "IRREGULAR_RHYTHM"
+   ],
+   "quantityTypes": [
+    {
+     "hk": "HKQuantityTypeIdentifierBodyMass",
+     "type": "WEIGHT",
+     "unit": "kg"
+    }
+   ],
+   "writeAllowlist": [
+    "APPLE_HEALTH",
+    "MANUAL"
+   ]
+  },
+  "layoutTileIds": [
+   "trends"
+  ],
+  "metricStatusIds": [
+   "bp"
+  ],
+  "share": {
+   "groups": [
+    "identity",
+    "vitals",
+    "sensitive"
+   ],
+   "leaves": [
+    "PATIENT_IDENTITY",
+    "WEIGHT",
+    "MOOD",
+    "CYCLE"
+   ],
+   "maxDays": 90,
+   "reportDownload": [
+    "fhir",
+    "pdf"
+   ],
+   "selectionVersion": 2,
+   "supported": true
+  },
+  "vitalsBaselineTypes": [
+   "HEART_RATE"
+  ]
+ },
+ "POST /api/export/health-record": "%PDF-1.7 a report",
+ "GET /api/personal-records": [
+  {
+   "achievedAt": "2026-12-01T07:00:00.000Z",
+   "benchmark": {
+    "high": 85.5,
+    "low": 70,
+    "source": "WHO",
+    "sourceLabel": "WHO 2024",
+    "unit": "kg"
+   },
+   "createdAt": "2026-12-01T07:00:01.000Z",
+   "direction": "MIN",
+   "externalId": null,
+   "id": "pr-1",
+   "metricSlot": null,
+   "metricType": "WEIGHT",
+   "source": "WITHINGS",
+   "sourceMeasurementId": "m1",
+   "unit": "kg",
+   "userId": "u",
+   "value": 80.2
+  }
+ ],
+ "GET /api/gamification/achievements": [
+  {
+   "category": "vitals",
+   "current": 21,
+   "description": "Erfasse 50 Blutdruck-Messungen.",
+   "iconName": "Heart",
+   "id": "bp-50",
+   "isHidden": false,
+   "key": "bp-50",
+   "points": 90,
+   "progress": 0.42,
+   "target": 50,
+   "title": "Vitalwerte-Profi",
+   "unlocked": false,
+   "unlockedAt": null
+  },
+  {
+   "id": "streak-7",
+   "title": "A week",
+   "description": "Seven days",
+   "icon": "flame",
+   "category": "streak",
+   "unlocked": false,
+   "progress": 0.4
+  }
+ ],
+ "GET /api/insights/derived/batch": {
+  "metrics": {}
+ },
+ "GET /api/insights/derived": {
+  "confidence": {
+   "band": "high",
+   "score": 80
+  },
+  "coverage": {
+   "historyDays": 30,
+   "missing": [],
+   "presentInputs": 3,
+   "requiredInputs": 2
+  },
+  "metric": "COINCIDENT_DEVIATION",
+  "provenance": {
+   "computedAt": "2026-06-04T08:00:00+02:00",
+   "inputs": [
+    "RESTING_HEART_RATE"
+   ],
+   "source": "DAY",
+   "windowDays": 30
+  },
+  "reason": null,
+  "status": "ok",
+  "value": {
+   "contributing": [
+    {
+     "center": 60,
+     "direction": "above",
+     "high": 66,
+     "low": 54,
+     "outside": true,
+     "type": "RESTING_HEART_RATE",
+     "value": 72
+    },
+    {
+     "center": 14,
+     "direction": "above",
+     "high": 16,
+     "low": 12,
+     "outside": true,
+     "type": "RESPIRATORY_RATE",
+     "value": 18
+    }
+   ],
+   "day": "2026-06-04",
+   "fired": true,
+   "vitals": [
+    {
+     "center": 60,
+     "direction": "above",
+     "high": 66,
+     "low": 54,
+     "outside": true,
+     "type": "RESTING_HEART_RATE",
+     "value": 72
+    },
+    {
+     "center": 14,
+     "direction": "above",
+     "high": 16,
+     "low": 12,
+     "outside": true,
+     "type": "RESPIRATORY_RATE",
+     "value": 18
+    },
+    {
+     "center": 97,
+     "direction": "in",
+     "high": 99,
+     "low": 95,
+     "outside": false,
+     "type": "OXYGEN_SATURATION",
+     "value": 97
+    }
+   ]
+  }
+ },
+ "GET /api/insights/intraday": {
+  "dateKey": "2026-12-23",
+  "timezone": "Europe/Berlin",
+  "kind": "spo2",
+  "type": "OXYGEN_SATURATION",
+  "source": "APPLE_HEALTH",
+  "unit": "%",
+  "bucketMinutes": 10,
+  "resolution": "10min",
+  "series": [
+   {
+    "startMinute": 30,
+    "mean": 96.5,
+    "count": 6,
+    "min": 92.5,
+    "max": 106.0
+   }
+  ]
+ },
+ "GET /api/insights/pulse/intraday": {
+  "dateKey": "2026-12-20",
+  "timezone": "Europe/Berlin",
+  "bucketMinutes": 10,
+  "series": [
+   {
+    "startMinute": 0,
+    "mean": 54.2,
+    "count": 6,
+    "min": 50.2,
+    "max": 63.7
+   },
+   {
+    "startMinute": 10,
+    "mean": 55,
+    "count": 6,
+    "min": 51,
+    "max": 64.5
+   },
+   {
+    "startMinute": 480,
+    "mean": 81.6,
+    "count": 1
+   }
+  ],
+  "baseline": 58.5,
+  "baselineSource": "resting",
+  "tension": {
+   "startMinute": 840,
+   "endMinute": 900,
+   "partOfDay": "afternoon",
+   "meanHr": 88.4,
+   "baseline": 61,
+   "hrvConfirmed": true
+  },
+  "resolution": "10min"
+ }
+}

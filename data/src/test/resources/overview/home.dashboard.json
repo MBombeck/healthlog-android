@@ -1,0 +1,1033 @@
+{
+  "exchanges" : [
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/dashboard/summary",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "compliance" : {
+            "scheduledToday" : 0,
+            "takenToday" : 0
+          },
+          "greeting" : {
+            "date" : "2026-05-14T08:00:00.000Z",
+            "salutation" : "Hi"
+          },
+          "highlightInsight" : null,
+          "lastUpdated" : null,
+          "metrics" : [
+            {
+              "id" : "mood1",
+              "kind" : "mood",
+              "latestValue" : 4.2000000000000002,
+              "sparkline" : [
+                3,
+                4,
+                4.2000000000000002
+              ],
+              "title" : "Stimmung",
+              "trend" : "up",
+              "unit" : ""
+            },
+            {
+              "id" : "w1",
+              "kind" : "weight",
+              "latestValue" : 78,
+              "sparkline" : [
+
+              ],
+              "title" : "Gewicht",
+              "trend" : "unknown",
+              "unit" : "kg"
+            },
+            {
+              "id" : "bmi1",
+              "kind" : "bmi",
+              "latestValue" : 24.5,
+              "sparkline" : [
+                24,
+                24.5
+              ],
+              "title" : "BMI",
+              "trend" : "flat",
+              "unit" : "kg/m²"
+            }
+          ]
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/dashboard/snapshot",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "briefingStale" : false,
+          "briefingState" : "ready",
+          "healthScore" : {
+            "band" : "yellow",
+            "bandSetter" : "SLEEP",
+            "composition" : [
+              "BLOOD_PRESSURE",
+              "ACTIVITY",
+              "SLEEP",
+              "WELLBEING"
+            ],
+            "confidence" : {
+              "band" : "medium",
+              "score" : 82
+            },
+            "delta" : null,
+            "deltaReason" : "algorithm_changed",
+            "restMode" : {
+              "active" : true,
+              "episodeCount" : 2,
+              "since" : "2026-07-24T06:00:00.000Z"
+            },
+            "returnToBand" : {
+              "daysInside" : 3,
+              "metricType" : "RESTING_HEART_RATE"
+            },
+            "score" : 71,
+            "scoreVersion" : 2,
+            "tension" : {
+              "band" : "yellow",
+              "negative" : [
+                "rhr"
+              ],
+              "positive" : [
+                "hrv"
+              ]
+            }
+          },
+          "scoreRings" : [
+            {
+              "band" : "yellow",
+              "id" : "READINESS",
+              "score" : 63
+            },
+            {
+              "band" : "yellow",
+              "doses" : {
+                "scheduled" : 3,
+                "taken" : 1
+              },
+              "id" : "MED_COMPLIANCE",
+              "score" : 42
+            }
+          ]
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/dashboard/widgets",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "chartOverlayPrefs" : {
+
+          },
+          "comparisonBaseline" : "none",
+          "version" : 1,
+          "widgets" : [
+            {
+              "id" : "weight",
+              "order" : 0,
+              "tileVisible" : true,
+              "visible" : true
+            },
+            {
+              "id" : "bp",
+              "order" : 1,
+              "tileVisible" : true,
+              "visible" : true
+            },
+            {
+              "id" : "pulse",
+              "order" : 2,
+              "tileVisible" : true,
+              "visible" : true
+            },
+            {
+              "id" : "bodyFat",
+              "order" : 3,
+              "tileVisible" : true,
+              "visible" : true
+            },
+            {
+              "id" : "mood",
+              "order" : 4,
+              "tileVisible" : true,
+              "visible" : true
+            },
+            {
+              "id" : "bpInTarget",
+              "order" : 5,
+              "tileVisible" : true,
+              "visible" : true
+            },
+            {
+              "id" : "medications",
+              "order" : 6,
+              "tileVisible" : true,
+              "visible" : true
+            },
+            {
+              "id" : "sleep",
+              "order" : 7,
+              "tileVisible" : false,
+              "visible" : false
+            },
+            {
+              "id" : "steps",
+              "order" : 8,
+              "tileVisible" : false,
+              "visible" : false
+            },
+            {
+              "id" : "glucose",
+              "order" : 9,
+              "tileVisible" : false,
+              "visible" : false
+            },
+            {
+              "id" : "totalBodyWater",
+              "order" : 10,
+              "tileVisible" : false,
+              "visible" : false
+            },
+            {
+              "id" : "boneMass",
+              "order" : 11,
+              "tileVisible" : false,
+              "visible" : false
+            },
+            {
+              "id" : "oxygenSaturation",
+              "order" : 12,
+              "tileVisible" : false,
+              "visible" : false
+            },
+            {
+              "id" : "achievements",
+              "order" : 13,
+              "tileVisible" : false,
+              "visible" : true
+            },
+            {
+              "id" : "vo2Max",
+              "order" : 14,
+              "tileVisible" : false,
+              "visible" : false
+            }
+          ]
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/dashboard/widgets",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "chartOverlayPrefs" : {
+
+          },
+          "comparisonBaseline" : "none",
+          "version" : 1,
+          "widgets" : [
+            {
+              "id" : "weight",
+              "order" : 0,
+              "tileVisible" : true,
+              "visible" : true
+            },
+            {
+              "id" : "bp",
+              "order" : 1,
+              "tileVisible" : true,
+              "visible" : true
+            },
+            {
+              "id" : "pulse",
+              "order" : 2,
+              "tileVisible" : true,
+              "visible" : true
+            },
+            {
+              "id" : "bodyFat",
+              "order" : 3,
+              "tileVisible" : true,
+              "visible" : true
+            },
+            {
+              "id" : "mood",
+              "order" : 4,
+              "tileVisible" : true,
+              "visible" : true
+            },
+            {
+              "id" : "bpInTarget",
+              "order" : 5,
+              "tileVisible" : true,
+              "visible" : true
+            },
+            {
+              "id" : "medications",
+              "order" : 6,
+              "tileVisible" : true,
+              "visible" : true
+            },
+            {
+              "id" : "sleep",
+              "order" : 7,
+              "tileVisible" : false,
+              "visible" : false
+            },
+            {
+              "id" : "steps",
+              "order" : 8,
+              "tileVisible" : false,
+              "visible" : false
+            },
+            {
+              "id" : "glucose",
+              "order" : 9,
+              "tileVisible" : false,
+              "visible" : false
+            },
+            {
+              "id" : "totalBodyWater",
+              "order" : 10,
+              "tileVisible" : false,
+              "visible" : false
+            },
+            {
+              "id" : "boneMass",
+              "order" : 11,
+              "tileVisible" : false,
+              "visible" : false
+            },
+            {
+              "id" : "oxygenSaturation",
+              "order" : 12,
+              "tileVisible" : false,
+              "visible" : false
+            },
+            {
+              "id" : "achievements",
+              "order" : 13,
+              "tileVisible" : false,
+              "visible" : true
+            },
+            {
+              "id" : "vo2Max",
+              "order" : 14,
+              "tileVisible" : false,
+              "visible" : false
+            }
+          ]
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "version" : 1,
+        "widgets" : [
+          {
+            "id" : "weight",
+            "order" : 0,
+            "tileVisible" : true,
+            "visible" : true
+          },
+          {
+            "id" : "bp",
+            "order" : 1,
+            "tileVisible" : true,
+            "visible" : true
+          },
+          {
+            "id" : "pulse",
+            "order" : 2,
+            "tileVisible" : true,
+            "visible" : true
+          },
+          {
+            "id" : "bodyFat",
+            "order" : 3,
+            "tileVisible" : true,
+            "visible" : true
+          },
+          {
+            "id" : "mood",
+            "order" : 4,
+            "tileVisible" : true,
+            "visible" : true
+          },
+          {
+            "id" : "bpInTarget",
+            "order" : 5,
+            "tileVisible" : true,
+            "visible" : true
+          },
+          {
+            "id" : "medications",
+            "order" : 6,
+            "tileVisible" : true,
+            "visible" : true
+          },
+          {
+            "id" : "sleep",
+            "order" : 7,
+            "tileVisible" : false,
+            "visible" : false
+          },
+          {
+            "id" : "steps",
+            "order" : 8,
+            "tileVisible" : false,
+            "visible" : false
+          },
+          {
+            "id" : "glucose",
+            "order" : 9,
+            "tileVisible" : false,
+            "visible" : false
+          },
+          {
+            "id" : "totalBodyWater",
+            "order" : 10,
+            "tileVisible" : false,
+            "visible" : false
+          },
+          {
+            "id" : "boneMass",
+            "order" : 11,
+            "tileVisible" : false,
+            "visible" : false
+          },
+          {
+            "id" : "oxygenSaturation",
+            "order" : 12,
+            "tileVisible" : false,
+            "visible" : false
+          },
+          {
+            "id" : "achievements",
+            "order" : 13,
+            "tileVisible" : false,
+            "visible" : true
+          },
+          {
+            "id" : "vo2Max",
+            "order" : 14,
+            "tileVisible" : false,
+            "visible" : false
+          }
+        ]
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1",
+        "X-HealthLog-Hero-Item-Kinds" : "coach_checkin,dose_window,preventive_care,sync_issue,milestone,ecg_new_recording,tension_window,same_time_baseline,upcoming_visit,feature_offer,sleep_rating"
+      },
+      "method" : "PUT",
+      "path" : "/api/dashboard/widgets",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "chartOverlayPrefs" : {
+
+          },
+          "comparisonBaseline" : "none",
+          "updatedAt" : "2026-12-23T09:00:00.000Z",
+          "version" : 1,
+          "widgets" : [
+            {
+              "id" : "weight",
+              "order" : 0,
+              "tileVisible" : true,
+              "visible" : true
+            },
+            {
+              "id" : "bp",
+              "order" : 1,
+              "tileVisible" : true,
+              "visible" : true
+            },
+            {
+              "id" : "pulse",
+              "order" : 2,
+              "tileVisible" : true,
+              "visible" : true
+            },
+            {
+              "id" : "bodyFat",
+              "order" : 3,
+              "tileVisible" : true,
+              "visible" : true
+            },
+            {
+              "id" : "mood",
+              "order" : 4,
+              "tileVisible" : true,
+              "visible" : true
+            },
+            {
+              "id" : "bpInTarget",
+              "order" : 5,
+              "tileVisible" : true,
+              "visible" : true
+            },
+            {
+              "id" : "medications",
+              "order" : 6,
+              "tileVisible" : true,
+              "visible" : true
+            },
+            {
+              "id" : "sleep",
+              "order" : 7,
+              "tileVisible" : false,
+              "visible" : false
+            },
+            {
+              "id" : "steps",
+              "order" : 8,
+              "tileVisible" : false,
+              "visible" : false
+            },
+            {
+              "id" : "glucose",
+              "order" : 9,
+              "tileVisible" : false,
+              "visible" : false
+            },
+            {
+              "id" : "totalBodyWater",
+              "order" : 10,
+              "tileVisible" : false,
+              "visible" : false
+            },
+            {
+              "id" : "boneMass",
+              "order" : 11,
+              "tileVisible" : false,
+              "visible" : false
+            },
+            {
+              "id" : "oxygenSaturation",
+              "order" : 12,
+              "tileVisible" : false,
+              "visible" : false
+            },
+            {
+              "id" : "achievements",
+              "order" : 13,
+              "tileVisible" : false,
+              "visible" : true
+            },
+            {
+              "id" : "vo2Max",
+              "order" : 14,
+              "tileVisible" : false,
+              "visible" : false
+            }
+          ]
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "DELETE",
+      "path" : "/api/dashboard/widgets",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "chartOverlayPrefs" : {
+
+          },
+          "comparisonBaseline" : "none",
+          "updatedAt" : "2026-12-23T10:00:00.000Z",
+          "version" : 1,
+          "widgets" : [
+            {
+              "id" : "weight",
+              "order" : 0,
+              "tileVisible" : true,
+              "visible" : true
+            },
+            {
+              "id" : "bp",
+              "order" : 1,
+              "tileVisible" : true,
+              "visible" : true
+            },
+            {
+              "id" : "pulse",
+              "order" : 2,
+              "tileVisible" : true,
+              "visible" : true
+            },
+            {
+              "id" : "bodyFat",
+              "order" : 3,
+              "tileVisible" : true,
+              "visible" : true
+            },
+            {
+              "id" : "mood",
+              "order" : 4,
+              "tileVisible" : true,
+              "visible" : true
+            },
+            {
+              "id" : "bpInTarget",
+              "order" : 5,
+              "tileVisible" : true,
+              "visible" : true
+            },
+            {
+              "id" : "medications",
+              "order" : 6,
+              "tileVisible" : true,
+              "visible" : true
+            },
+            {
+              "id" : "sleep",
+              "order" : 7,
+              "tileVisible" : false,
+              "visible" : false
+            },
+            {
+              "id" : "steps",
+              "order" : 8,
+              "tileVisible" : false,
+              "visible" : false
+            },
+            {
+              "id" : "glucose",
+              "order" : 9,
+              "tileVisible" : false,
+              "visible" : false
+            },
+            {
+              "id" : "totalBodyWater",
+              "order" : 10,
+              "tileVisible" : false,
+              "visible" : false
+            },
+            {
+              "id" : "boneMass",
+              "order" : 11,
+              "tileVisible" : false,
+              "visible" : false
+            },
+            {
+              "id" : "oxygenSaturation",
+              "order" : 12,
+              "tileVisible" : false,
+              "visible" : false
+            },
+            {
+              "id" : "achievements",
+              "order" : 13,
+              "tileVisible" : false,
+              "visible" : true
+            },
+            {
+              "id" : "vo2Max",
+              "order" : 14,
+              "tileVisible" : false,
+              "visible" : false
+            }
+          ]
+        },
+        "error" : null
+      },
+      "status" : 200
+    }
+  ],
+  "flow" : "home.dashboard",
+  "moment" : "2026-12-24T01:56:24Z",
+  "said" : [
+
+  ],
+  "told" : [
+    {
+      "name" : "summary",
+      "told" : {
+        "compliance.scheduledToday" : "0",
+        "compliance.takenToday" : "0",
+        "greeting.date" : "2026-05-14T08:00:00Z",
+        "greeting.salutation" : "Hi",
+        "highlightInsight" : "nil",
+        "lastUpdated" : "nil",
+        "metrics[0].deliversTrendWindow" : "false",
+        "metrics[0].direction" : "nil",
+        "metrics[0].id" : "mood1",
+        "metrics[0].kind" : "mood",
+        "metrics[0].latestValue" : "4.2",
+        "metrics[0].pulseMeasure" : "nil",
+        "metrics[0].secondaryValue" : "nil",
+        "metrics[0].sparkline[0]" : "3.0",
+        "metrics[0].sparkline[1]" : "4.0",
+        "metrics[0].sparkline[2]" : "4.2",
+        "metrics[0].title" : "Stimmung",
+        "metrics[0].titleKey" : "nil",
+        "metrics[0].trend" : "up",
+        "metrics[0].trendSentiment" : "nil",
+        "metrics[0].trendWindowDays" : "nil",
+        "metrics[0].unit" : "",
+        "metrics[0].unitKey" : "nil",
+        "metrics[0].updatedAt" : "nil",
+        "metrics[1].deliversTrendWindow" : "false",
+        "metrics[1].direction" : "nil",
+        "metrics[1].id" : "w1",
+        "metrics[1].kind" : "weight",
+        "metrics[1].latestValue" : "78.0",
+        "metrics[1].pulseMeasure" : "nil",
+        "metrics[1].secondaryValue" : "nil",
+        "metrics[1].sparkline" : "[]",
+        "metrics[1].title" : "Gewicht",
+        "metrics[1].titleKey" : "nil",
+        "metrics[1].trend" : "unknown",
+        "metrics[1].trendSentiment" : "nil",
+        "metrics[1].trendWindowDays" : "nil",
+        "metrics[1].unit" : "kg",
+        "metrics[1].unitKey" : "nil",
+        "metrics[1].updatedAt" : "nil",
+        "metrics[2].deliversTrendWindow" : "false",
+        "metrics[2].direction" : "nil",
+        "metrics[2].id" : "bmi1",
+        "metrics[2].kind" : "bodyMassIndex",
+        "metrics[2].latestValue" : "24.5",
+        "metrics[2].pulseMeasure" : "nil",
+        "metrics[2].secondaryValue" : "nil",
+        "metrics[2].sparkline[0]" : "24.0",
+        "metrics[2].sparkline[1]" : "24.5",
+        "metrics[2].title" : "BMI",
+        "metrics[2].titleKey" : "nil",
+        "metrics[2].trend" : "flat",
+        "metrics[2].trendSentiment" : "nil",
+        "metrics[2].trendWindowDays" : "nil",
+        "metrics[2].unit" : "kg/m²",
+        "metrics[2].unitKey" : "nil",
+        "metrics[2].updatedAt" : "nil"
+      }
+    },
+    {
+      "name" : "snapshot",
+      "told" : {
+        "briefing" : "nil",
+        "briefingAi" : "nil",
+        "briefingStale" : "false",
+        "briefingState" : "ready",
+        "briefingUpdatedAt" : "nil",
+        "directions" : "[]",
+        "healthScore.band" : "yellow",
+        "healthScore.bandSetter" : "SLEEP",
+        "healthScore.bandSetterBand" : "nil",
+        "healthScore.bandSetterLine" : "nil",
+        "healthScore.composition[0]" : "BLOOD_PRESSURE",
+        "healthScore.composition[1]" : "ACTIVITY",
+        "healthScore.composition[2]" : "SLEEP",
+        "healthScore.composition[3]" : "WELLBEING",
+        "healthScore.compositionNotice" : "nil",
+        "healthScore.confidence.band" : "medium",
+        "healthScore.confidence.score" : "82",
+        "healthScore.configured" : "nil",
+        "healthScore.delta" : "nil",
+        "healthScore.deltaReason" : "algorithm_changed",
+        "healthScore.numberBand" : "nil",
+        "healthScore.pillars" : "nil",
+        "healthScore.restMode.active" : "true",
+        "healthScore.restMode.episodeCount" : "2",
+        "healthScore.restMode.since" : "2026-07-24T06:00:00Z",
+        "healthScore.score" : "71",
+        "healthScore.scoreBasis" : "nil",
+        "healthScore.scoreVersion" : "2",
+        "healthScore.shortLabel" : "nil",
+        "healthScore.tension.band" : "yellow",
+        "healthScore.tension.negative[0]" : "rhr",
+        "healthScore.tension.positive[0]" : "hrv",
+        "rollupsWarming" : "false",
+        "scheduledTodayAt" : "nil",
+        "scoreRings[0].asOfDay" : "nil",
+        "scoreRings[0].band" : "yellow",
+        "scoreRings[0].doses" : "nil",
+        "scoreRings[0].fresh" : "nil",
+        "scoreRings[0].id" : "READINESS",
+        "scoreRings[0].score" : "63",
+        "scoreRings[0].source" : "nil",
+        "scoreRings[1].asOfDay" : "nil",
+        "scoreRings[1].band" : "yellow",
+        "scoreRings[1].doses.scheduled" : "3",
+        "scoreRings[1].doses.taken" : "1",
+        "scoreRings[1].fresh" : "nil",
+        "scoreRings[1].id" : "MED_COMPLIANCE",
+        "scoreRings[1].score" : "42",
+        "scoreRings[1].source" : "nil",
+        "tileAttention" : "[]",
+        "tileComparison" : "[]",
+        "tileOrder" : "nil",
+        "weightTrend.direction" : "up-bad",
+        "weightTrend.targetPosition" : "nil"
+      }
+    },
+    {
+      "name" : "layout",
+      "told" : {
+        "enabledHeroItemKinds" : "nil",
+        "heroRingOrder" : "nil",
+        "selectedScoreRings" : "nil",
+        "tilesExpanded" : "nil",
+        "todayCardVisible" : "nil",
+        "updatedAt" : "nil",
+        "version" : "1",
+        "widgets[0].id" : "weight",
+        "widgets[0].order" : "0",
+        "widgets[0].pinned" : "nil",
+        "widgets[0].tileVisible" : "true",
+        "widgets[0].visible" : "true",
+        "widgets[1].id" : "bp",
+        "widgets[1].order" : "1",
+        "widgets[1].pinned" : "nil",
+        "widgets[1].tileVisible" : "true",
+        "widgets[1].visible" : "true",
+        "widgets[2].id" : "pulse",
+        "widgets[2].order" : "2",
+        "widgets[2].pinned" : "nil",
+        "widgets[2].tileVisible" : "true",
+        "widgets[2].visible" : "true",
+        "widgets[3].id" : "bodyFat",
+        "widgets[3].order" : "3",
+        "widgets[3].pinned" : "nil",
+        "widgets[3].tileVisible" : "true",
+        "widgets[3].visible" : "true",
+        "widgets[4].id" : "mood",
+        "widgets[4].order" : "4",
+        "widgets[4].pinned" : "nil",
+        "widgets[4].tileVisible" : "true",
+        "widgets[4].visible" : "true",
+        "widgets[5].id" : "bpInTarget",
+        "widgets[5].order" : "5",
+        "widgets[5].pinned" : "nil",
+        "widgets[5].tileVisible" : "true",
+        "widgets[5].visible" : "true",
+        "widgets[6].id" : "medications",
+        "widgets[6].order" : "6",
+        "widgets[6].pinned" : "nil",
+        "widgets[6].tileVisible" : "true",
+        "widgets[6].visible" : "true",
+        "widgets[7].id" : "sleep",
+        "widgets[7].order" : "7",
+        "widgets[7].pinned" : "nil",
+        "widgets[7].tileVisible" : "false",
+        "widgets[7].visible" : "false",
+        "widgets[8].id" : "steps",
+        "widgets[8].order" : "8",
+        "widgets[8].pinned" : "nil",
+        "widgets[8].tileVisible" : "false",
+        "widgets[8].visible" : "false",
+        "widgets[9].id" : "glucose",
+        "widgets[9].order" : "9",
+        "widgets[9].pinned" : "nil",
+        "widgets[9].tileVisible" : "false",
+        "widgets[9].visible" : "false",
+        "widgets[10].id" : "totalBodyWater",
+        "widgets[10].order" : "10",
+        "widgets[10].pinned" : "nil",
+        "widgets[10].tileVisible" : "false",
+        "widgets[10].visible" : "false",
+        "widgets[11].id" : "boneMass",
+        "widgets[11].order" : "11",
+        "widgets[11].pinned" : "nil",
+        "widgets[11].tileVisible" : "false",
+        "widgets[11].visible" : "false",
+        "widgets[12].id" : "oxygenSaturation",
+        "widgets[12].order" : "12",
+        "widgets[12].pinned" : "nil",
+        "widgets[12].tileVisible" : "false",
+        "widgets[12].visible" : "false",
+        "widgets[13].id" : "achievements",
+        "widgets[13].order" : "13",
+        "widgets[13].pinned" : "nil",
+        "widgets[13].tileVisible" : "false",
+        "widgets[13].visible" : "true",
+        "widgets[14].id" : "vo2Max",
+        "widgets[14].order" : "14",
+        "widgets[14].pinned" : "nil",
+        "widgets[14].tileVisible" : "false",
+        "widgets[14].visible" : "false"
+      }
+    },
+    {
+      "name" : "saved",
+      "told" : {
+        "enabledHeroItemKinds" : "nil",
+        "heroRingOrder" : "nil",
+        "selectedScoreRings" : "nil",
+        "tilesExpanded" : "nil",
+        "todayCardVisible" : "nil",
+        "updatedAt" : "2026-12-23T09:00:00.000Z",
+        "version" : "1",
+        "widgets[0].id" : "weight",
+        "widgets[0].order" : "0",
+        "widgets[0].pinned" : "nil",
+        "widgets[0].tileVisible" : "true",
+        "widgets[0].visible" : "true",
+        "widgets[1].id" : "bp",
+        "widgets[1].order" : "1",
+        "widgets[1].pinned" : "nil",
+        "widgets[1].tileVisible" : "true",
+        "widgets[1].visible" : "true",
+        "widgets[2].id" : "pulse",
+        "widgets[2].order" : "2",
+        "widgets[2].pinned" : "nil",
+        "widgets[2].tileVisible" : "true",
+        "widgets[2].visible" : "true",
+        "widgets[3].id" : "bodyFat",
+        "widgets[3].order" : "3",
+        "widgets[3].pinned" : "nil",
+        "widgets[3].tileVisible" : "true",
+        "widgets[3].visible" : "true",
+        "widgets[4].id" : "mood",
+        "widgets[4].order" : "4",
+        "widgets[4].pinned" : "nil",
+        "widgets[4].tileVisible" : "true",
+        "widgets[4].visible" : "true",
+        "widgets[5].id" : "bpInTarget",
+        "widgets[5].order" : "5",
+        "widgets[5].pinned" : "nil",
+        "widgets[5].tileVisible" : "true",
+        "widgets[5].visible" : "true",
+        "widgets[6].id" : "medications",
+        "widgets[6].order" : "6",
+        "widgets[6].pinned" : "nil",
+        "widgets[6].tileVisible" : "true",
+        "widgets[6].visible" : "true",
+        "widgets[7].id" : "sleep",
+        "widgets[7].order" : "7",
+        "widgets[7].pinned" : "nil",
+        "widgets[7].tileVisible" : "false",
+        "widgets[7].visible" : "false",
+        "widgets[8].id" : "steps",
+        "widgets[8].order" : "8",
+        "widgets[8].pinned" : "nil",
+        "widgets[8].tileVisible" : "false",
+        "widgets[8].visible" : "false",
+        "widgets[9].id" : "glucose",
+        "widgets[9].order" : "9",
+        "widgets[9].pinned" : "nil",
+        "widgets[9].tileVisible" : "false",
+        "widgets[9].visible" : "false",
+        "widgets[10].id" : "totalBodyWater",
+        "widgets[10].order" : "10",
+        "widgets[10].pinned" : "nil",
+        "widgets[10].tileVisible" : "false",
+        "widgets[10].visible" : "false",
+        "widgets[11].id" : "boneMass",
+        "widgets[11].order" : "11",
+        "widgets[11].pinned" : "nil",
+        "widgets[11].tileVisible" : "false",
+        "widgets[11].visible" : "false",
+        "widgets[12].id" : "oxygenSaturation",
+        "widgets[12].order" : "12",
+        "widgets[12].pinned" : "nil",
+        "widgets[12].tileVisible" : "false",
+        "widgets[12].visible" : "false",
+        "widgets[13].id" : "achievements",
+        "widgets[13].order" : "13",
+        "widgets[13].pinned" : "nil",
+        "widgets[13].tileVisible" : "false",
+        "widgets[13].visible" : "true",
+        "widgets[14].id" : "vo2Max",
+        "widgets[14].order" : "14",
+        "widgets[14].pinned" : "nil",
+        "widgets[14].tileVisible" : "false",
+        "widgets[14].visible" : "false"
+      }
+    },
+    {
+      "name" : "reset",
+      "told" : {
+        "" : "done"
+      }
+    },
+    {
+      "name" : "token",
+      "told" : {
+        "" : "2026-12-23T10:00:00.000Z"
+      }
+    }
+  ]
+}

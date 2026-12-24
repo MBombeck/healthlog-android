@@ -15,6 +15,12 @@ LITERAL = re.compile(r'#*"""\n(.*?)\n\s*"""#*', re.S)
 LINE = re.compile(r'#"(\{.*?\}|\[.*?\])"#')
 LARGEST = 12_000
 
+
+
+def refuse(word):
+    raise ValueError(word)  # NaN is no JSON
+
+
 ios, types = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2]).read_text().split()
 found, seen = [], set()
 for path in sorted((ios / "HealthLogTests").rglob("*.swift")):
@@ -24,7 +30,8 @@ for path in sorted((ios / "HealthLogTests").rglob("*.swift")):
         continue
     for literal in LITERAL.findall(text) + LINE.findall(text):
         try:
-            value = json.loads(literal)
+            value = json.loads(literal, parse_constant=refuse)
+            json.dumps(value, allow_nan=False)  # 1e999 is infinite here
         except ValueError:
             continue  # holds a placeholder, or is no JSON
         for part in [value] + ([value["data"]] if isinstance(value, dict) and value.get("data") is not None else []):

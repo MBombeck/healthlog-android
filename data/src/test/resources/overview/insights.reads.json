@@ -1,0 +1,469 @@
+{
+  "exchanges" : [
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/insights/ecg",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "hasRecordings" : true,
+          "recordings" : [
+            {
+              "averageHeartRate" : 61,
+              "classification" : "sinusRhythm",
+              "durationSeconds" : 30,
+              "hasWaveform" : true,
+              "id" : "ecg-1",
+              "lead" : "appleWatchSimilarToLeadI",
+              "recordedAt" : "2026-12-20T07:12:33.000Z",
+              "sampleCount" : 15360,
+              "samplingFrequency" : 512.39999999999998,
+              "source" : "APPLE_HEALTH"
+            },
+            {
+              "classification" : "laterWord",
+              "hasWaveform" : false,
+              "id" : "ecg-2",
+              "recordedAt" : "2026-12-10T07:12:33Z",
+              "sampleCount" : 0
+            }
+          ]
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/insights/ecg/ecg-1",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "averageHeartRate" : 61,
+          "classification" : "sinusRhythm",
+          "decimated" : true,
+          "durationSeconds" : 30,
+          "lead" : "I",
+          "recordedAt" : "2026-12-20T07:12:33.000Z",
+          "samples" : [
+            0.012,
+            -0.40000000000000002,
+            1.25
+          ],
+          "samplingFrequency" : 512,
+          "source" : "APPLE_HEALTH"
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/insights/rhythm-events",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "events" : [
+
+          ],
+          "hasEvents" : false
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/analytics",
+      "query" : [
+        [
+          "slice",
+          "summaries"
+        ]
+      ],
+      "response" : {
+        "data" : {
+          "healthScore" : {
+            "composite" : {
+              "status" : "ok",
+              "value" : {
+                "band" : "green",
+                "composition" : [
+                  "BLOOD_PRESSURE",
+                  "GLYCAEMIA",
+                  "ACTIVITY",
+                  "SLEEP"
+                ],
+                "score" : 78,
+                "weights" : [
+                  {
+                    "id" : "BLOOD_PRESSURE",
+                    "weight" : 0.25
+                  },
+                  {
+                    "id" : "GLYCAEMIA",
+                    "weight" : 0.25
+                  },
+                  {
+                    "id" : "ACTIVITY",
+                    "weight" : 0.25
+                  },
+                  {
+                    "broken" : true
+                  },
+                  {
+                    "id" : "WELLBEING",
+                    "weight" : 0.25
+                  }
+                ]
+              }
+            },
+            "pillars" : [
+              {
+                "id" : "BLOOD_PRESSURE",
+                "result" : {
+                  "status" : "ok",
+                  "value" : {
+                    "score" : 82
+                  }
+                }
+              },
+              {
+                "id" : "GLYCAEMIA",
+                "result" : {
+                  "status" : "ok",
+                  "value" : {
+                    "score" : 90
+                  }
+                }
+              },
+              {
+                "id" : "ACTIVITY",
+                "result" : {
+                  "status" : "ok",
+                  "value" : {
+                    "score" : 64
+                  }
+                }
+              },
+              {
+                "id" : "SLEEP",
+                "result" : {
+                  "status" : "ok",
+                  "value" : {
+                    "score" : 76
+                  }
+                }
+              },
+              {
+                "id" : "WELLBEING",
+                "result" : {
+                  "reason" : "not_tracked",
+                  "status" : "insufficient"
+                }
+              }
+            ]
+          }
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/insights/narrative",
+      "query" : [
+        [
+          "period",
+          "week"
+        ],
+        [
+          "locale",
+          "de"
+        ]
+      ],
+      "response" : {
+        "data" : {
+          "ai" : {
+            "available" : false,
+            "onDeviceAllowed" : false,
+            "reason" : "operator_disabled"
+          },
+          "locale" : "de",
+          "narrative" : null,
+          "period" : "week",
+          "revalidating" : false
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/insights/pulse/intraday",
+      "query" : [
+        [
+          "date",
+          "2026-12-20"
+        ]
+      ],
+      "response" : {
+        "data" : {
+          "baseline" : 58.5,
+          "baselineSource" : "resting",
+          "bucketMinutes" : 10,
+          "dateKey" : "2026-12-20",
+          "resolution" : "10min",
+          "series" : [
+            {
+              "count" : 6,
+              "max" : 63.700000000000003,
+              "mean" : 54.200000000000003,
+              "min" : 50.200000000000003,
+              "startMinute" : 0
+            },
+            {
+              "count" : 6,
+              "max" : 64.5,
+              "mean" : 55,
+              "min" : 51,
+              "startMinute" : 10
+            },
+            {
+              "count" : 1,
+              "mean" : 81.599999999999994,
+              "startMinute" : 480
+            }
+          ],
+          "tension" : {
+            "baseline" : 61,
+            "endMinute" : 900,
+            "hrvConfirmed" : true,
+            "meanHr" : 88.400000000000006,
+            "partOfDay" : "afternoon",
+            "startMinute" : 840
+          },
+          "timezone" : "Europe/Berlin"
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/insights/intraday",
+      "query" : [
+        [
+          "kind",
+          "spo2"
+        ]
+      ],
+      "response" : {
+        "data" : {
+          "bucketMinutes" : 10,
+          "dateKey" : "2026-12-23",
+          "kind" : "spo2",
+          "resolution" : "10min",
+          "series" : [
+            {
+              "count" : 6,
+              "max" : 106,
+              "mean" : 96.5,
+              "min" : 92.5,
+              "startMinute" : 30
+            }
+          ],
+          "source" : "APPLE_HEALTH",
+          "timezone" : "Europe/Berlin",
+          "type" : "OXYGEN_SATURATION",
+          "unit" : "%"
+        },
+        "error" : null
+      },
+      "status" : 200
+    }
+  ],
+  "flow" : "insights.reads",
+  "moment" : "2026-12-24T01:56:24Z",
+  "said" : [
+
+  ],
+  "told" : [
+    {
+      "name" : "ecg",
+      "told" : {
+        "hasRecordings" : "true",
+        "recordings[0].averageHeartRate" : "61.0",
+        "recordings[0].classification" : "sinusRhythm",
+        "recordings[0].durationSeconds" : "30.0",
+        "recordings[0].hasWaveform" : "true",
+        "recordings[0].id" : "ecg-1",
+        "recordings[0].lead" : "appleWatchSimilarToLeadI",
+        "recordings[0].recordedAt" : "2026-12-20T07:12:33Z",
+        "recordings[0].sampleCount" : "15360",
+        "recordings[0].samplingFrequency" : "512.4",
+        "recordings[0].source" : "APPLE_HEALTH",
+        "recordings[1].averageHeartRate" : "nil",
+        "recordings[1].classification" : "laterWord",
+        "recordings[1].durationSeconds" : "nil",
+        "recordings[1].hasWaveform" : "false",
+        "recordings[1].id" : "ecg-2",
+        "recordings[1].lead" : "nil",
+        "recordings[1].recordedAt" : "2026-12-10T07:12:33Z",
+        "recordings[1].sampleCount" : "0",
+        "recordings[1].samplingFrequency" : "nil",
+        "recordings[1].source" : "nil"
+      }
+    },
+    {
+      "name" : "ecgDetail",
+      "told" : {
+        "averageHeartRate" : "61.0",
+        "classification" : "sinusRhythm",
+        "decimated" : "true",
+        "durationSeconds" : "30.0",
+        "lead" : "I",
+        "recordedAt" : "2026-12-20T07:12:33Z",
+        "samples[0]" : "0.012",
+        "samples[1]" : "-0.4",
+        "samples[2]" : "1.25",
+        "samplingFrequency" : "512.0",
+        "source" : "APPLE_HEALTH"
+      }
+    },
+    {
+      "name" : "rhythm",
+      "told" : {
+        "events" : "[]",
+        "hasEvents" : "false"
+      }
+    },
+    {
+      "name" : "recovery",
+      "told" : {
+        "" : "failed"
+      }
+    },
+    {
+      "name" : "narrative",
+      "told" : {
+        "locale" : "de",
+        "narrative" : "nil",
+        "period" : "week",
+        "revalidating" : "false"
+      }
+    },
+    {
+      "name" : "pulseDay",
+      "told" : {
+        "baseline" : "58.5",
+        "baselineSource" : "resting",
+        "bucketMinutes" : "10",
+        "dateKey" : "2026-12-20",
+        "resolution" : "10min",
+        "series[0].count" : "6",
+        "series[0].max" : "63.7",
+        "series[0].mean" : "54.2",
+        "series[0].min" : "50.2",
+        "series[0].startMinute" : "0",
+        "series[1].count" : "6",
+        "series[1].max" : "64.5",
+        "series[1].mean" : "55.0",
+        "series[1].min" : "51.0",
+        "series[1].startMinute" : "10",
+        "series[2].count" : "1",
+        "series[2].max" : "nil",
+        "series[2].mean" : "81.6",
+        "series[2].min" : "nil",
+        "series[2].startMinute" : "480",
+        "tension.baseline" : "61.0",
+        "tension.endMinute" : "900",
+        "tension.hrvConfirmed" : "true",
+        "tension.meanHr" : "88.4",
+        "tension.partOfDay" : "afternoon",
+        "tension.startMinute" : "840",
+        "timezone" : "Europe/Berlin"
+      }
+    },
+    {
+      "name" : "vitalDay",
+      "told" : {
+        "bucketMinutes" : "10",
+        "dateKey" : "2026-12-23",
+        "kind" : "spo2",
+        "resolution" : "10min",
+        "series[0].count" : "6",
+        "series[0].max" : "106.0",
+        "series[0].mean" : "96.5",
+        "series[0].min" : "92.5",
+        "series[0].startMinute" : "30",
+        "source" : "APPLE_HEALTH",
+        "timezone" : "Europe/Berlin",
+        "type" : "OXYGEN_SATURATION",
+        "unit" : "%"
+      }
+    }
+  ]
+}

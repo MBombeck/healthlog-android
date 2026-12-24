@@ -1,0 +1,396 @@
+{
+  "exchanges" : [
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/sleep/night",
+      "query" : [
+        [
+          "date",
+          "2026-12-22"
+        ]
+      ],
+      "response" : {
+        "data" : {
+          "data" : {
+            "main" : {
+              "asleepMinutes" : 441.00000000000006,
+              "awakeMinutes" : 6.5,
+              "awakenings" : 1,
+              "end" : "2026-06-11T04:40:10Z",
+              "inBedMinutes" : 12.5,
+              "night" : "2026-06-11",
+              "segments" : [
+                {
+                  "end" : "2026-06-10T21:12:40Z",
+                  "minutes" : 13,
+                  "stage" : "IN_BED",
+                  "start" : "2026-06-10T21:00:10Z"
+                },
+                {
+                  "end" : "2026-06-10T22:43:10Z",
+                  "minutes" : 91,
+                  "stage" : "CORE",
+                  "start" : "2026-06-10T21:12:40Z"
+                },
+                {
+                  "end" : "2026-06-10T23:31:25Z",
+                  "minutes" : 48,
+                  "stage" : "DEEP",
+                  "start" : "2026-06-10T22:43:10Z"
+                },
+                {
+                  "end" : "2026-06-11T00:36:55Z",
+                  "minutes" : 66,
+                  "stage" : "CORE",
+                  "start" : "2026-06-10T23:31:25Z"
+                },
+                {
+                  "end" : "2026-06-11T01:22:10Z",
+                  "minutes" : 45,
+                  "stage" : "REM",
+                  "start" : "2026-06-11T00:36:55Z"
+                },
+                {
+                  "end" : "2026-06-11T01:28:40Z",
+                  "minutes" : 7,
+                  "stage" : "AWAKE",
+                  "start" : "2026-06-11T01:22:10Z"
+                },
+                {
+                  "end" : "2026-06-11T02:58:10Z",
+                  "minutes" : 90,
+                  "stage" : "CORE",
+                  "start" : "2026-06-11T01:28:40Z"
+                },
+                {
+                  "end" : "2026-06-11T03:26:25Z",
+                  "minutes" : 28,
+                  "stage" : "DEEP",
+                  "start" : "2026-06-11T02:58:10Z"
+                },
+                {
+                  "end" : "2026-06-11T04:12:55Z",
+                  "minutes" : 47,
+                  "stage" : "REM",
+                  "start" : "2026-06-11T03:26:25Z"
+                },
+                {
+                  "end" : "2026-06-11T04:40:10Z",
+                  "minutes" : 27,
+                  "stage" : "CORE",
+                  "start" : "2026-06-11T04:12:55Z"
+                }
+              ],
+              "source" : "APPLE_HEALTH",
+              "stages" : {
+                "AWAKE" : 6.5,
+                "CORE" : 272.74999999999994,
+                "DEEP" : 76.5,
+                "IN_BED" : 12.5,
+                "REM" : 91.75
+              },
+              "start" : "2026-06-10T21:00:10Z"
+            },
+            "naps" : [
+
+            ],
+            "night" : "2026-06-11"
+          }
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "date" : "2026-12-22",
+        "rating" : 4
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "PUT",
+      "path" : "/api/sleep/rating",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "ok" : true
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/sleep/rhythm",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "averagePerNight" : {
+            "averageMinutes" : 431,
+            "nightsCounted" : 5,
+            "nightsUntilReady" : 2,
+            "state" : "partial"
+          },
+          "chronotype" : {
+            "band" : "intermediate",
+            "freeNightsCounted" : 8,
+            "freeNightsUntilReady" : 0,
+            "msfMinutes" : 225,
+            "msfScMinutes" : 210.40000000000001,
+            "socialJetlagMinutes" : 45,
+            "state" : "ready",
+            "workNightsCounted" : 20
+          },
+          "sleepDebt" : {
+            "debtMinutes" : 95,
+            "needMinutes" : 480,
+            "nightsCounted" : 14,
+            "nightsUntilReady" : 0,
+            "source" : "OURA",
+            "state" : "ready",
+            "windowNights" : 14
+          }
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/analytics",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "healthScore" : {
+            "composite" : {
+              "status" : "ok",
+              "value" : {
+                "band" : "green",
+                "composition" : [
+                  "BLOOD_PRESSURE",
+                  "GLYCAEMIA",
+                  "ACTIVITY",
+                  "SLEEP"
+                ],
+                "score" : 78,
+                "weights" : [
+                  {
+                    "id" : "BLOOD_PRESSURE",
+                    "weight" : 0.25
+                  },
+                  {
+                    "id" : "GLYCAEMIA",
+                    "weight" : 0.25
+                  },
+                  {
+                    "id" : "ACTIVITY",
+                    "weight" : 0.25
+                  },
+                  {
+                    "broken" : true
+                  },
+                  {
+                    "id" : "WELLBEING",
+                    "weight" : 0.25
+                  }
+                ]
+              }
+            },
+            "pillars" : [
+              {
+                "id" : "BLOOD_PRESSURE",
+                "result" : {
+                  "status" : "ok",
+                  "value" : {
+                    "score" : 82
+                  }
+                }
+              },
+              {
+                "id" : "GLYCAEMIA",
+                "result" : {
+                  "status" : "ok",
+                  "value" : {
+                    "score" : 90
+                  }
+                }
+              },
+              {
+                "id" : "ACTIVITY",
+                "result" : {
+                  "status" : "ok",
+                  "value" : {
+                    "score" : 64
+                  }
+                }
+              },
+              {
+                "id" : "SLEEP",
+                "result" : {
+                  "status" : "ok",
+                  "value" : {
+                    "score" : 76
+                  }
+                }
+              },
+              {
+                "id" : "WELLBEING",
+                "result" : {
+                  "reason" : "not_tracked",
+                  "status" : "insufficient"
+                }
+              }
+            ]
+          }
+        },
+        "error" : null
+      },
+      "status" : 200
+    }
+  ],
+  "flow" : "insights.sleep",
+  "moment" : "2026-12-24T01:56:24Z",
+  "said" : [
+
+  ],
+  "told" : [
+    {
+      "name" : "night",
+      "told" : {
+        "main.asleepMinutes" : "441",
+        "main.awakeMinutes" : "7",
+        "main.awakenings" : "1",
+        "main.end" : "2026-06-11T04:40:10Z",
+        "main.inBedMinutes" : "13",
+        "main.night" : "2026-06-11T00:00:00Z",
+        "main.reconstructed" : "false",
+        "main.segments[0].end" : "2026-06-10T21:12:40Z",
+        "main.segments[0].minutes" : "13",
+        "main.segments[0].stage" : "IN_BED",
+        "main.segments[0].start" : "2026-06-10T21:00:10Z",
+        "main.segments[1].end" : "2026-06-10T22:43:10Z",
+        "main.segments[1].minutes" : "91",
+        "main.segments[1].stage" : "CORE",
+        "main.segments[1].start" : "2026-06-10T21:12:40Z",
+        "main.segments[2].end" : "2026-06-10T23:31:25Z",
+        "main.segments[2].minutes" : "48",
+        "main.segments[2].stage" : "DEEP",
+        "main.segments[2].start" : "2026-06-10T22:43:10Z",
+        "main.segments[3].end" : "2026-06-11T00:36:55Z",
+        "main.segments[3].minutes" : "66",
+        "main.segments[3].stage" : "CORE",
+        "main.segments[3].start" : "2026-06-10T23:31:25Z",
+        "main.segments[4].end" : "2026-06-11T01:22:10Z",
+        "main.segments[4].minutes" : "45",
+        "main.segments[4].stage" : "REM",
+        "main.segments[4].start" : "2026-06-11T00:36:55Z",
+        "main.segments[5].end" : "2026-06-11T01:28:40Z",
+        "main.segments[5].minutes" : "7",
+        "main.segments[5].stage" : "AWAKE",
+        "main.segments[5].start" : "2026-06-11T01:22:10Z",
+        "main.segments[6].end" : "2026-06-11T02:58:10Z",
+        "main.segments[6].minutes" : "90",
+        "main.segments[6].stage" : "CORE",
+        "main.segments[6].start" : "2026-06-11T01:28:40Z",
+        "main.segments[7].end" : "2026-06-11T03:26:25Z",
+        "main.segments[7].minutes" : "28",
+        "main.segments[7].stage" : "DEEP",
+        "main.segments[7].start" : "2026-06-11T02:58:10Z",
+        "main.segments[8].end" : "2026-06-11T04:12:55Z",
+        "main.segments[8].minutes" : "47",
+        "main.segments[8].stage" : "REM",
+        "main.segments[8].start" : "2026-06-11T03:26:25Z",
+        "main.segments[9].end" : "2026-06-11T04:40:10Z",
+        "main.segments[9].minutes" : "27",
+        "main.segments[9].stage" : "CORE",
+        "main.segments[9].start" : "2026-06-11T04:12:55Z",
+        "main.source" : "APPLE_HEALTH",
+        "main.sourceDiscrepancy" : "nil",
+        "main.stages[AWAKE]" : "7",
+        "main.stages[CORE]" : "273",
+        "main.stages[DEEP]" : "77",
+        "main.stages[IN_BED]" : "13",
+        "main.stages[REM]" : "92",
+        "main.start" : "2026-06-10T21:00:10Z",
+        "main.timeline" : "nil",
+        "main.timeZone" : "nil",
+        "naps" : "[]",
+        "overlays" : "nil",
+        "rating" : "nil"
+      }
+    },
+    {
+      "name" : "rate",
+      "told" : {
+        "" : "replaced"
+      }
+    },
+    {
+      "name" : "rhythm",
+      "told" : {
+        "averagePerNight.averageMinutes" : "431",
+        "averagePerNight.nightsCounted" : "5",
+        "averagePerNight.nightsUntilReady" : "2",
+        "averagePerNight.state" : "partial",
+        "chronotype.band" : "intermediate",
+        "chronotype.freeNightsCounted" : "8",
+        "chronotype.freeNightsUntilReady" : "0",
+        "chronotype.msfMinutes" : "225",
+        "chronotype.msfScMinutes" : "210",
+        "chronotype.socialJetlagMinutes" : "45",
+        "chronotype.state" : "ready",
+        "chronotype.workNightsCounted" : "20",
+        "sleepDebt.debtMinutes" : "95",
+        "sleepDebt.needMinutes" : "480",
+        "sleepDebt.nightsCounted" : "14",
+        "sleepDebt.nightsUntilReady" : "0",
+        "sleepDebt.source" : "OURA",
+        "sleepDebt.state" : "ready",
+        "sleepDebt.windowNights" : "14"
+      }
+    },
+    {
+      "name" : "stages",
+      "told" : {
+        "" : "nil"
+      }
+    }
+  ]
+}

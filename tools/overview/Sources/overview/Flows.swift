@@ -24,7 +24,7 @@ final class World {
     }
 }
 
-/// The answers of one flow, by method and path: the examples of `answers.json`.
+/// `answers.json`: by method and path, with the name of the flow before it where two flows want another answer.
 nonisolated(unsafe) var answers: [String: Any] = [:]
 nonisolated(unsafe) var told: [[String: Any]] = []
 nonisolated(unsafe) var flows: [[String: Any]] = []
@@ -45,7 +45,7 @@ func flow(_ name: String, _ run: (World) async throws -> Void) async throws {
     Recorder.exchanges = []
     told = []
     Recorder.answers = { method, path in
-        guard let answer = answers["\(method) \(path)"] else {
+        guard let answer = answers["\(name) \(method) \(path)"] ?? answers["\(method) \(path)"] else {
             FileHandle.standardError.write(Data("\(name): no answer for \(method) \(path)\n".utf8))
             return (599, "")
         }
@@ -57,7 +57,8 @@ func flow(_ name: String, _ run: (World) async throws -> Void) async throws {
     }
     let world = try World()
     await world.outbox.useCipher(OutboxPayloadCipher(keychain: world.keychain))
-    try await run(world)
+    // What came before a failure is written all the same.
+    do { try await run(world) } catch { FileHandle.standardError.write(Data("\(name): \(error)\n".utf8)) }
     let exchanges = Recorder.exchanges.map { e -> [String: Any] in
         ["method": e.method, "path": e.path, "query": e.query, "headers": e.headers, "body": e.body, "status": e.status, "response": e.response]
     }

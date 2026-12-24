@@ -1,0 +1,621 @@
+{
+  "exchanges" : [
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/insights/derived",
+      "query" : [
+        [
+          "metric",
+          "READINESS"
+        ]
+      ],
+      "response" : {
+        "data" : {
+          "confidence" : {
+            "band" : "high",
+            "score" : 80
+          },
+          "coverage" : {
+            "historyDays" : 30,
+            "missing" : [
+
+            ],
+            "presentInputs" : 3,
+            "requiredInputs" : 2
+          },
+          "metric" : "COINCIDENT_DEVIATION",
+          "provenance" : {
+            "computedAt" : "2026-06-04T08:00:00+02:00",
+            "inputs" : [
+              "RESTING_HEART_RATE"
+            ],
+            "source" : "DAY",
+            "windowDays" : 30
+          },
+          "reason" : null,
+          "status" : "ok",
+          "value" : {
+            "contributing" : [
+              {
+                "center" : 60,
+                "direction" : "above",
+                "high" : 66,
+                "low" : 54,
+                "outside" : true,
+                "type" : "RESTING_HEART_RATE",
+                "value" : 72
+              },
+              {
+                "center" : 14,
+                "direction" : "above",
+                "high" : 16,
+                "low" : 12,
+                "outside" : true,
+                "type" : "RESPIRATORY_RATE",
+                "value" : 18
+              }
+            ],
+            "day" : "2026-06-04",
+            "fired" : true,
+            "vitals" : [
+              {
+                "center" : 60,
+                "direction" : "above",
+                "high" : 66,
+                "low" : 54,
+                "outside" : true,
+                "type" : "RESTING_HEART_RATE",
+                "value" : 72
+              },
+              {
+                "center" : 14,
+                "direction" : "above",
+                "high" : 16,
+                "low" : 12,
+                "outside" : true,
+                "type" : "RESPIRATORY_RATE",
+                "value" : 18
+              },
+              {
+                "center" : 97,
+                "direction" : "in",
+                "high" : 99,
+                "low" : 95,
+                "outside" : false,
+                "type" : "OXYGEN_SATURATION",
+                "value" : 97
+              }
+            ]
+          }
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/insights/derived/batch",
+      "query" : [
+        [
+          "metrics",
+          "READINESS,SLEEP_SCORE"
+        ]
+      ],
+      "response" : {
+        "data" : {
+          "metrics" : {
+
+          }
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/insights/derived",
+      "query" : [
+        [
+          "metric",
+          "SAME_TIME_BASELINE"
+        ],
+        [
+          "type",
+          "ACTIVITY_STEPS"
+        ]
+      ],
+      "response" : {
+        "data" : {
+          "confidence" : {
+            "band" : "high",
+            "score" : 80
+          },
+          "coverage" : {
+            "historyDays" : 30,
+            "missing" : [
+
+            ],
+            "presentInputs" : 3,
+            "requiredInputs" : 2
+          },
+          "metric" : "COINCIDENT_DEVIATION",
+          "provenance" : {
+            "computedAt" : "2026-06-04T08:00:00+02:00",
+            "inputs" : [
+              "RESTING_HEART_RATE"
+            ],
+            "source" : "DAY",
+            "windowDays" : 30
+          },
+          "reason" : null,
+          "status" : "ok",
+          "value" : {
+            "contributing" : [
+              {
+                "center" : 60,
+                "direction" : "above",
+                "high" : 66,
+                "low" : 54,
+                "outside" : true,
+                "type" : "RESTING_HEART_RATE",
+                "value" : 72
+              },
+              {
+                "center" : 14,
+                "direction" : "above",
+                "high" : 16,
+                "low" : 12,
+                "outside" : true,
+                "type" : "RESPIRATORY_RATE",
+                "value" : 18
+              }
+            ],
+            "day" : "2026-06-04",
+            "fired" : true,
+            "vitals" : [
+              {
+                "center" : 60,
+                "direction" : "above",
+                "high" : 66,
+                "low" : 54,
+                "outside" : true,
+                "type" : "RESTING_HEART_RATE",
+                "value" : 72
+              },
+              {
+                "center" : 14,
+                "direction" : "above",
+                "high" : 16,
+                "low" : 12,
+                "outside" : true,
+                "type" : "RESPIRATORY_RATE",
+                "value" : 18
+              },
+              {
+                "center" : 97,
+                "direction" : "in",
+                "high" : 99,
+                "low" : 95,
+                "outside" : false,
+                "type" : "OXYGEN_SATURATION",
+                "value" : 97
+              }
+            ]
+          }
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/insights/derived",
+      "query" : [
+        [
+          "metric",
+          "SLEEP_SCORE"
+        ],
+        [
+          "day",
+          "2026-12-20"
+        ]
+      ],
+      "response" : {
+        "data" : {
+          "confidence" : {
+            "band" : "high",
+            "score" : 80
+          },
+          "coverage" : {
+            "historyDays" : 30,
+            "missing" : [
+
+            ],
+            "presentInputs" : 3,
+            "requiredInputs" : 2
+          },
+          "metric" : "COINCIDENT_DEVIATION",
+          "provenance" : {
+            "computedAt" : "2026-06-04T08:00:00+02:00",
+            "inputs" : [
+              "RESTING_HEART_RATE"
+            ],
+            "source" : "DAY",
+            "windowDays" : 30
+          },
+          "reason" : null,
+          "status" : "ok",
+          "value" : {
+            "contributing" : [
+              {
+                "center" : 60,
+                "direction" : "above",
+                "high" : 66,
+                "low" : 54,
+                "outside" : true,
+                "type" : "RESTING_HEART_RATE",
+                "value" : 72
+              },
+              {
+                "center" : 14,
+                "direction" : "above",
+                "high" : 16,
+                "low" : 12,
+                "outside" : true,
+                "type" : "RESPIRATORY_RATE",
+                "value" : 18
+              }
+            ],
+            "day" : "2026-06-04",
+            "fired" : true,
+            "vitals" : [
+              {
+                "center" : 60,
+                "direction" : "above",
+                "high" : 66,
+                "low" : 54,
+                "outside" : true,
+                "type" : "RESTING_HEART_RATE",
+                "value" : 72
+              },
+              {
+                "center" : 14,
+                "direction" : "above",
+                "high" : 16,
+                "low" : 12,
+                "outside" : true,
+                "type" : "RESPIRATORY_RATE",
+                "value" : 18
+              },
+              {
+                "center" : 97,
+                "direction" : "in",
+                "high" : 99,
+                "low" : 95,
+                "outside" : false,
+                "type" : "OXYGEN_SATURATION",
+                "value" : 97
+              }
+            ]
+          }
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/insights/score-history",
+      "query" : [
+        [
+          "score",
+          "SLEEP_SCORE"
+        ],
+        [
+          "days",
+          "30"
+        ]
+      ],
+      "response" : {
+        "data" : {
+          "band" : null,
+          "days" : 30,
+          "points" : [
+            {
+              "day" : "2026-11-25",
+              "seamBreak" : false,
+              "value" : 69
+            },
+            {
+              "day" : "2026-11-27",
+              "seamBreak" : false,
+              "value" : 71
+            },
+            {
+              "day" : "2026-11-26",
+              "seamBreak" : false,
+              "value" : 70
+            }
+          ],
+          "score" : "HEALTH_SCORE"
+        },
+        "error" : null
+      },
+      "status" : 200
+    }
+  ],
+  "flow" : "insights.derived",
+  "moment" : "2026-12-24T01:56:24Z",
+  "said" : [
+
+  ],
+  "told" : [
+    {
+      "name" : "single",
+      "told" : {
+        "assessment" : "nil",
+        "confidence.band" : "high",
+        "confidence.score" : "80",
+        "coverage.historyDays" : "30",
+        "coverage.missing" : "[]",
+        "coverage.presentInputs" : "3",
+        "coverage.requiredInputs" : "2",
+        "metric" : "COINCIDENT_DEVIATION",
+        "provenance.computedAt" : "2026-06-04T06:00:00Z",
+        "provenance.inputs[0]" : "RESTING_HEART_RATE",
+        "provenance.source" : "DAY",
+        "provenance.windowDays" : "30",
+        "reason" : "nil",
+        "revalidating" : "nil",
+        "shortLabel" : "nil",
+        "status" : "ok",
+        "value.asOfDay" : "nil",
+        "value.asOfHour" : "nil",
+        "value.band" : "nil",
+        "value.baselineDays" : "nil",
+        "value.baselineHigh" : "nil",
+        "value.baselineLow" : "nil",
+        "value.center" : "nil",
+        "value.components" : "nil",
+        "value.contributing[0].center" : "60.0",
+        "value.contributing[0].direction" : "above",
+        "value.contributing[0].high" : "66.0",
+        "value.contributing[0].low" : "54.0",
+        "value.contributing[0].outside" : "true",
+        "value.contributing[0].type" : "RESTING_HEART_RATE",
+        "value.contributing[0].value" : "72.0",
+        "value.contributing[1].center" : "14.0",
+        "value.contributing[1].direction" : "above",
+        "value.contributing[1].high" : "16.0",
+        "value.contributing[1].low" : "12.0",
+        "value.contributing[1].outside" : "true",
+        "value.contributing[1].type" : "RESPIRATORY_RATE",
+        "value.contributing[1].value" : "18.0",
+        "value.dateKey" : "nil",
+        "value.dayRangeReached" : "nil",
+        "value.delta" : "nil",
+        "value.deltaYears" : "nil",
+        "value.device" : "nil",
+        "value.deviceSource" : "nil",
+        "value.fired" : "true",
+        "value.fitnessAgeDeltaYears" : "nil",
+        "value.fresh" : "nil",
+        "value.high" : "nil",
+        "value.illnessExplained" : "nil",
+        "value.low" : "nil",
+        "value.mode" : "nil",
+        "value.night" : "nil",
+        "value.origin" : "nil",
+        "value.percentOfTypical" : "nil",
+        "value.referenceBand" : "nil",
+        "value.rhythmMinNights" : "nil",
+        "value.rhythmNights" : "nil",
+        "value.score" : "nil",
+        "value.series" : "nil",
+        "value.shortLabel" : "nil",
+        "value.source" : "nil",
+        "value.subScores" : "nil",
+        "value.timezone" : "nil",
+        "value.todayCurve" : "nil",
+        "value.todayValue" : "nil",
+        "value.trendDelta" : "nil",
+        "value.type" : "nil",
+        "value.typicalCurve" : "nil",
+        "value.typicalHigh" : "nil",
+        "value.typicalLow" : "nil",
+        "value.typicalValue" : "nil",
+        "value.unit" : "nil",
+        "value.updatedAt" : "nil",
+        "value.vascularAge" : "nil",
+        "value.vitals[0].center" : "60.0",
+        "value.vitals[0].direction" : "above",
+        "value.vitals[0].high" : "66.0",
+        "value.vitals[0].low" : "54.0",
+        "value.vitals[0].outside" : "true",
+        "value.vitals[0].type" : "RESTING_HEART_RATE",
+        "value.vitals[0].value" : "72.0",
+        "value.vitals[1].center" : "14.0",
+        "value.vitals[1].direction" : "above",
+        "value.vitals[1].high" : "16.0",
+        "value.vitals[1].low" : "12.0",
+        "value.vitals[1].outside" : "true",
+        "value.vitals[1].type" : "RESPIRATORY_RATE",
+        "value.vitals[1].value" : "18.0",
+        "value.vitals[2].center" : "97.0",
+        "value.vitals[2].direction" : "in",
+        "value.vitals[2].high" : "99.0",
+        "value.vitals[2].low" : "95.0",
+        "value.vitals[2].outside" : "false",
+        "value.vitals[2].type" : "OXYGEN_SATURATION",
+        "value.vitals[2].value" : "97.0",
+        "value.vo2Max" : "nil",
+        "value.windowDays" : "nil"
+      }
+    },
+    {
+      "name" : "batch",
+      "told" : {
+        "" : "[]"
+      }
+    },
+    {
+      "name" : "sameTime",
+      "told" : {
+        "assessment" : "nil",
+        "confidence.band" : "high",
+        "confidence.score" : "80",
+        "coverage.historyDays" : "30",
+        "coverage.missing" : "[]",
+        "coverage.presentInputs" : "3",
+        "coverage.requiredInputs" : "2",
+        "metric" : "COINCIDENT_DEVIATION",
+        "provenance.computedAt" : "2026-06-04T06:00:00Z",
+        "provenance.inputs[0]" : "RESTING_HEART_RATE",
+        "provenance.source" : "DAY",
+        "provenance.windowDays" : "30",
+        "reason" : "nil",
+        "revalidating" : "nil",
+        "shortLabel" : "nil",
+        "status" : "ok",
+        "value.asOfDay" : "nil",
+        "value.asOfHour" : "nil",
+        "value.band" : "nil",
+        "value.baselineDays" : "nil",
+        "value.baselineHigh" : "nil",
+        "value.baselineLow" : "nil",
+        "value.center" : "nil",
+        "value.components" : "nil",
+        "value.contributing[0].center" : "60.0",
+        "value.contributing[0].direction" : "above",
+        "value.contributing[0].high" : "66.0",
+        "value.contributing[0].low" : "54.0",
+        "value.contributing[0].outside" : "true",
+        "value.contributing[0].type" : "RESTING_HEART_RATE",
+        "value.contributing[0].value" : "72.0",
+        "value.contributing[1].center" : "14.0",
+        "value.contributing[1].direction" : "above",
+        "value.contributing[1].high" : "16.0",
+        "value.contributing[1].low" : "12.0",
+        "value.contributing[1].outside" : "true",
+        "value.contributing[1].type" : "RESPIRATORY_RATE",
+        "value.contributing[1].value" : "18.0",
+        "value.dateKey" : "nil",
+        "value.dayRangeReached" : "nil",
+        "value.delta" : "nil",
+        "value.deltaYears" : "nil",
+        "value.device" : "nil",
+        "value.deviceSource" : "nil",
+        "value.fired" : "true",
+        "value.fitnessAgeDeltaYears" : "nil",
+        "value.fresh" : "nil",
+        "value.high" : "nil",
+        "value.illnessExplained" : "nil",
+        "value.low" : "nil",
+        "value.mode" : "nil",
+        "value.night" : "nil",
+        "value.origin" : "nil",
+        "value.percentOfTypical" : "nil",
+        "value.referenceBand" : "nil",
+        "value.rhythmMinNights" : "nil",
+        "value.rhythmNights" : "nil",
+        "value.score" : "nil",
+        "value.series" : "nil",
+        "value.shortLabel" : "nil",
+        "value.source" : "nil",
+        "value.subScores" : "nil",
+        "value.timezone" : "nil",
+        "value.todayCurve" : "nil",
+        "value.todayValue" : "nil",
+        "value.trendDelta" : "nil",
+        "value.type" : "nil",
+        "value.typicalCurve" : "nil",
+        "value.typicalHigh" : "nil",
+        "value.typicalLow" : "nil",
+        "value.typicalValue" : "nil",
+        "value.unit" : "nil",
+        "value.updatedAt" : "nil",
+        "value.vascularAge" : "nil",
+        "value.vitals[0].center" : "60.0",
+        "value.vitals[0].direction" : "above",
+        "value.vitals[0].high" : "66.0",
+        "value.vitals[0].low" : "54.0",
+        "value.vitals[0].outside" : "true",
+        "value.vitals[0].type" : "RESTING_HEART_RATE",
+        "value.vitals[0].value" : "72.0",
+        "value.vitals[1].center" : "14.0",
+        "value.vitals[1].direction" : "above",
+        "value.vitals[1].high" : "16.0",
+        "value.vitals[1].low" : "12.0",
+        "value.vitals[1].outside" : "true",
+        "value.vitals[1].type" : "RESPIRATORY_RATE",
+        "value.vitals[1].value" : "18.0",
+        "value.vitals[2].center" : "97.0",
+        "value.vitals[2].direction" : "in",
+        "value.vitals[2].high" : "99.0",
+        "value.vitals[2].low" : "95.0",
+        "value.vitals[2].outside" : "false",
+        "value.vitals[2].type" : "OXYGEN_SATURATION",
+        "value.vitals[2].value" : "97.0",
+        "value.vo2Max" : "nil",
+        "value.windowDays" : "nil"
+      }
+    },
+    {
+      "name" : "detail",
+      "told" : {
+        "" : "nil"
+      }
+    },
+    {
+      "name" : "history",
+      "told" : {
+        "[0].day" : "2026-11-25",
+        "[0].value" : "69.0",
+        "[1].day" : "2026-11-26",
+        "[1].value" : "70.0",
+        "[2].day" : "2026-11-27",
+        "[2].value" : "71.0"
+      }
+    }
+  ]
+}

@@ -1,0 +1,481 @@
+{
+  "exchanges" : [
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1",
+        "X-HealthLog-Hero-Item-Kinds" : "coach_checkin,dose_window,preventive_care,sync_issue,milestone,ecg_new_recording,tension_window,same_time_baseline,upcoming_visit,feature_offer,sleep_rating"
+      },
+      "method" : "GET",
+      "path" : "/api/daily/digest",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "generatedAt" : "2026-11-26T07:00:00Z",
+          "line" : "A calm day.",
+          "phase" : "final",
+          "score" : {
+            "band" : "green",
+            "delta" : 2,
+            "steadyWeeks" : 3,
+            "value" : 78
+          },
+          "sleepPending" : false,
+          "today" : [
+            {
+              "href" : "/insights/sleep",
+              "kind" : "sleep",
+              "label" : "Sleep",
+              "value" : "7 h 20 min, close to your usual"
+            },
+            {
+              "href" : "/cycle",
+              "kind" : "cycle",
+              "label" : "Cycle",
+              "moduleKey" : "cycle",
+              "value" : "Day 12"
+            },
+            {
+              "href" : "/medications",
+              "kind" : "medications",
+              "label" : "Medications",
+              "moduleKey" : "medications",
+              "value" : "3 of 5 taken"
+            },
+            {
+              "href" : "/insights",
+              "kind" : "vitals",
+              "label" : "Vitals",
+              "value" : "3 in range"
+            }
+          ],
+          "worthALook" : [
+            {
+              "actions" : [
+                {
+                  "href" : "/medications",
+                  "intent" : "dose.log",
+                  "labelKey" : "daily.action.logDose"
+                }
+              ],
+              "body" : "Lisinopril is due today.",
+              "kind" : "dose_window",
+              "moduleKey" : "medications",
+              "status" : "warning",
+              "title" : "Medication due"
+            },
+            {
+              "actions" : [
+                {
+                  "href" : null,
+                  "intent" : "coach.checkin.keep:plan_1",
+                  "labelKey" : "daily.action.keep"
+                },
+                {
+                  "href" : null,
+                  "intent" : "coach.checkin.letGo:plan_1",
+                  "labelKey" : "daily.action.letGo"
+                }
+              ],
+              "body" : "Day 5 of 14.",
+              "kind" : "coach_checkin",
+              "status" : "info",
+              "title" : "Still on your walking plan?"
+            },
+            {
+              "actions" : [
+
+              ],
+              "body" : "",
+              "itemKey" : "milestone:30d",
+              "kind" : "milestone",
+              "status" : "success",
+              "title" : "30 days logged"
+            }
+          ]
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/daily/morning",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "cards" : [
+
+          ],
+          "generatedAt" : "2026-11-27T07:00:00.000Z",
+          "heroRings" : {
+            "choices" : [
+              "HEALTH_SCORE",
+              "SLEEP_SCORE",
+              "READINESS",
+              "RECOVERY_SCORE",
+              "MED_COMPLIANCE",
+              "CYCLE",
+              "FUTURE_RING"
+            ],
+            "chosen" : [
+              "CYCLE",
+              "HEALTH_SCORE",
+              "MED_COMPLIANCE",
+              "READINESS",
+              "RECOVERY_SCORE",
+              "SLEEP_SCORE"
+            ],
+            "shown" : [
+              "CYCLE",
+              "HEALTH_SCORE",
+              "MED_COMPLIANCE",
+              "READINESS",
+              "RECOVERY_SCORE"
+            ]
+          },
+          "lead" : {
+            "key" : "in_range",
+            "language" : "en",
+            "rank" : 8,
+            "text" : "Everything is in range."
+          },
+          "scores" : {
+            "cycle" : {
+              "cycle" : {
+                "day" : 12,
+                "nextStart" : "2026-12-14",
+                "phase" : "FOLLICULAR"
+              },
+              "href" : "/cycle",
+              "line" : "Day 12",
+              "ring" : {
+                "asOfDay" : "2026-11-27",
+                "band" : null,
+                "fresh" : true,
+                "score" : 43
+              },
+              "shortLabel" : "Cycle"
+            },
+            "medications" : {
+              "href" : "/medications",
+              "line" : "2/3",
+              "ring" : {
+                "asOfDay" : "2026-11-27",
+                "band" : "yellow",
+                "fresh" : true,
+                "score" : 67
+              },
+              "shortLabel" : "Medications"
+            },
+            "readiness" : {
+              "href" : "/insights/scores/readiness",
+              "line" : null,
+              "ring" : {
+                "asOfDay" : "2026-11-27",
+                "band" : "green",
+                "fresh" : true,
+                "score" : 71
+              },
+              "shortLabel" : "Readiness"
+            },
+            "recovery" : {
+              "href" : "/insights/scores/recovery",
+              "line" : "WHOOP",
+              "ring" : {
+                "asOfDay" : "2026-11-27",
+                "band" : null,
+                "fresh" : true,
+                "score" : 58
+              },
+              "shortLabel" : "Recovery"
+            },
+            "sleep" : {
+              "href" : "/insights/scores/sleep",
+              "line" : "6 h 05 min asleep",
+              "ring" : {
+                "asOfDay" : "2026-11-27",
+                "band" : "yellow",
+                "fresh" : true,
+                "score" : 64
+              },
+              "shortLabel" : "Sleep"
+            }
+          }
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "itemKey" : "illness:episode-1"
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/daily/digest/dismiss",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "dismissed" : true
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "reviewDate" : "2026-12-31T01:56:24Z",
+        "status" : "active"
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "PATCH",
+      "path" : "/api/coach/plans/plan-1",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "id" : "plan-1"
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "status" : "abandoned"
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "PATCH",
+      "path" : "/api/coach/plans/plan-1",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "id" : "plan-1"
+        },
+        "error" : null
+      },
+      "status" : 200
+    }
+  ],
+  "flow" : "home.digest",
+  "moment" : "2026-12-24T01:56:24Z",
+  "said" : [
+
+  ],
+  "told" : [
+    {
+      "name" : "digest",
+      "told" : {
+        "ai" : "nil",
+        "asks" : "[]",
+        "briefingLead" : "nil",
+        "deliversLead" : "false",
+        "deliversSignalLine" : "false",
+        "generatedAt" : "2026-11-26T07:00:00Z",
+        "languages" : "nil",
+        "line" : "A calm day.",
+        "phase" : "final",
+        "resolvedLead" : "nil",
+        "restMode" : "nil",
+        "score.band" : "green",
+        "score.bandSetter" : "nil",
+        "score.bandSetterBand" : "nil",
+        "score.bandSetterLine" : "nil",
+        "score.configured" : "nil",
+        "score.delta" : "2.0",
+        "score.numberBand" : "nil",
+        "score.shortLabel" : "nil",
+        "score.steadyAtLeast" : "nil",
+        "score.steadyWeeks" : "3",
+        "score.value" : "78.0",
+        "signalLine" : "nil",
+        "sleepPending" : "false",
+        "today[0].href" : "/insights/sleep",
+        "today[0].kind" : "sleep",
+        "today[0].label" : "Sleep",
+        "today[0].moduleKey" : "nil",
+        "today[0].value" : "7 h 20 min, close to your usual",
+        "today[1].href" : "/cycle",
+        "today[1].kind" : "cycle",
+        "today[1].label" : "Cycle",
+        "today[1].moduleKey" : "cycle",
+        "today[1].value" : "Day 12",
+        "today[2].href" : "/medications",
+        "today[2].kind" : "medications",
+        "today[2].label" : "Medications",
+        "today[2].moduleKey" : "medications",
+        "today[2].value" : "3 of 5 taken",
+        "today[3].href" : "/insights",
+        "today[3].kind" : "vitals",
+        "today[3].label" : "Vitals",
+        "today[3].moduleKey" : "nil",
+        "today[3].value" : "3 in range",
+        "topSignal" : "nil",
+        "worthALook[0].actions[0].href" : "/medications",
+        "worthALook[0].actions[0].intent" : "dose.log",
+        "worthALook[0].actions[0].labelKey" : "daily.action.logDose",
+        "worthALook[0].body" : "Lisinopril is due today.",
+        "worthALook[0].itemKey" : "nil",
+        "worthALook[0].kind" : "dose_window",
+        "worthALook[0].moduleKey" : "medications",
+        "worthALook[0].status" : "warning",
+        "worthALook[0].title" : "Medication due",
+        "worthALook[1].actions[0].href" : "nil",
+        "worthALook[1].actions[0].intent" : "coach.checkin.keep:plan_1",
+        "worthALook[1].actions[0].labelKey" : "daily.action.keep",
+        "worthALook[1].actions[1].href" : "nil",
+        "worthALook[1].actions[1].intent" : "coach.checkin.letGo:plan_1",
+        "worthALook[1].actions[1].labelKey" : "daily.action.letGo",
+        "worthALook[1].body" : "Day 5 of 14.",
+        "worthALook[1].itemKey" : "nil",
+        "worthALook[1].kind" : "coach_checkin",
+        "worthALook[1].moduleKey" : "nil",
+        "worthALook[1].status" : "info",
+        "worthALook[1].title" : "Still on your walking plan?",
+        "worthALook[2].actions" : "[]",
+        "worthALook[2].body" : "",
+        "worthALook[2].itemKey" : "milestone:30d",
+        "worthALook[2].kind" : "milestone",
+        "worthALook[2].moduleKey" : "nil",
+        "worthALook[2].status" : "success",
+        "worthALook[2].title" : "30 days logged"
+      }
+    },
+    {
+      "name" : "morning",
+      "told" : {
+        "cards" : "[]",
+        "generatedAt" : "2026-11-27T07:00:00.000Z",
+        "heroRings.choices[0]" : "HEALTH_SCORE",
+        "heroRings.choices[1]" : "SLEEP_SCORE",
+        "heroRings.choices[2]" : "READINESS",
+        "heroRings.choices[3]" : "RECOVERY_SCORE",
+        "heroRings.choices[4]" : "MED_COMPLIANCE",
+        "heroRings.choices[5]" : "CYCLE",
+        "heroRings.choices[6]" : "FUTURE_RING",
+        "heroRings.chosen[0]" : "CYCLE",
+        "heroRings.chosen[1]" : "HEALTH_SCORE",
+        "heroRings.chosen[2]" : "MED_COMPLIANCE",
+        "heroRings.chosen[3]" : "READINESS",
+        "heroRings.chosen[4]" : "RECOVERY_SCORE",
+        "heroRings.chosen[5]" : "SLEEP_SCORE",
+        "heroRings.shown[0]" : "CYCLE",
+        "heroRings.shown[1]" : "HEALTH_SCORE",
+        "heroRings.shown[2]" : "MED_COMPLIANCE",
+        "heroRings.shown[3]" : "READINESS",
+        "heroRings.shown[4]" : "RECOVERY_SCORE",
+        "lead.key" : "in_range",
+        "lead.language" : "en",
+        "lead.rank" : "8",
+        "lead.text" : "Everything is in range.",
+        "scores.cycle.cycle.day" : "12",
+        "scores.cycle.cycle.nextStart" : "2026-12-14",
+        "scores.cycle.cycle.phase" : "FOLLICULAR",
+        "scores.cycle.href" : "/cycle",
+        "scores.cycle.line" : "Day 12",
+        "scores.cycle.ring.asOfDay" : "2026-11-27",
+        "scores.cycle.ring.band" : "nil",
+        "scores.cycle.ring.fresh" : "true",
+        "scores.cycle.ring.score" : "43",
+        "scores.cycle.shortLabel" : "Cycle",
+        "scores.medications.cycle" : "nil",
+        "scores.medications.href" : "/medications",
+        "scores.medications.line" : "2/3",
+        "scores.medications.ring.asOfDay" : "2026-11-27",
+        "scores.medications.ring.band" : "yellow",
+        "scores.medications.ring.fresh" : "true",
+        "scores.medications.ring.score" : "67",
+        "scores.medications.shortLabel" : "Medications",
+        "scores.readiness.cycle" : "nil",
+        "scores.readiness.href" : "/insights/scores/readiness",
+        "scores.readiness.line" : "nil",
+        "scores.readiness.ring.asOfDay" : "2026-11-27",
+        "scores.readiness.ring.band" : "green",
+        "scores.readiness.ring.fresh" : "true",
+        "scores.readiness.ring.score" : "71",
+        "scores.readiness.shortLabel" : "Readiness",
+        "scores.recovery.cycle" : "nil",
+        "scores.recovery.href" : "/insights/scores/recovery",
+        "scores.recovery.line" : "WHOOP",
+        "scores.recovery.ring.asOfDay" : "2026-11-27",
+        "scores.recovery.ring.band" : "nil",
+        "scores.recovery.ring.fresh" : "true",
+        "scores.recovery.ring.score" : "58",
+        "scores.recovery.shortLabel" : "Recovery",
+        "scores.sleep.cycle" : "nil",
+        "scores.sleep.href" : "/insights/scores/sleep",
+        "scores.sleep.line" : "6 h 05 min asleep",
+        "scores.sleep.ring.asOfDay" : "2026-11-27",
+        "scores.sleep.ring.band" : "yellow",
+        "scores.sleep.ring.fresh" : "true",
+        "scores.sleep.ring.score" : "64",
+        "scores.sleep.shortLabel" : "Sleep",
+        "toDo" : "nil"
+      }
+    },
+    {
+      "name" : "dismiss",
+      "told" : {
+        "" : "done"
+      }
+    },
+    {
+      "name" : "keep",
+      "told" : {
+        "" : "done"
+      }
+    },
+    {
+      "name" : "letGo",
+      "told" : {
+        "" : "done"
+      }
+    }
+  ]
+}

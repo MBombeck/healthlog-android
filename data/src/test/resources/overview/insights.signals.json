@@ -1,0 +1,420 @@
+{
+  "exchanges" : [
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/insights/health-status",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "deviations" : [
+            {
+              "basis" : "sameHours",
+              "center" : 5.5999999999999996,
+              "direction" : "above",
+              "high" : 6.9000000000000004,
+              "low" : 4.7999999999999998,
+              "type" : "BLOOD_GLUCOSE",
+              "value" : 7.9000000000000004
+            },
+            {
+              "center" : 64,
+              "direction" : "above",
+              "high" : 74,
+              "low" : 56,
+              "type" : "PULSE",
+              "value" : 92
+            },
+            {
+              "basis" : 3,
+              "center" : 78,
+              "direction" : "above",
+              "high" : 79,
+              "low" : 77,
+              "type" : "WEIGHT",
+              "value" : 80
+            }
+          ],
+          "present" : true,
+          "shifts" : [
+
+          ]
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/insights/breathing-screening",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "classification" : "elevated",
+          "eventCount" : 2,
+          "generatedAt" : "2026-06-28T06:00:00.000Z",
+          "nights" : 21,
+          "present" : true,
+          "recentMeanIndex" : 3.3999999999999999,
+          "trend" : "up"
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/insights/labs-changes",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "changes" : [
+            {
+              "analyte" : "HbA1c",
+              "delta" : -0.29999999999999999,
+              "direction" : "down",
+              "latest" : 5.5999999999999996,
+              "previous" : 5.9000000000000004,
+              "status" : "in-range",
+              "unit" : "%"
+            },
+            {
+              "analyte" : "LDL",
+              "delta" : 12,
+              "direction" : "up",
+              "latest" : 130,
+              "previous" : 118,
+              "status" : "above",
+              "unit" : "mg/dL"
+            }
+          ],
+          "generatedAt" : "2026-06-28T06:00:00.000Z",
+          "latestDate" : "2026-06-20",
+          "present" : true,
+          "previousDate" : "2026-01-05"
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/insights/correlations",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "discovered" : [
+            {
+              "behaviour" : "STEPS",
+              "behaviourLabel" : "Steps",
+              "canonicalKey" : "STEPS>SLEEP_DURATION@1",
+              "dismissed" : false,
+              "interpretation" : "More steps, longer sleep.",
+              "lagDays" : 1,
+              "n" : 60,
+              "nEff" : 48.5,
+              "outcome" : "SLEEP_DURATION",
+              "outcomeLabel" : "Sleep",
+              "patternId" : "pattern-1",
+              "pValue" : 0.0040000000000000001,
+              "qValue" : 0.029999999999999999,
+              "r" : 0.34000000000000002,
+              "shrunkR" : 0.31,
+              "tier" : "strong"
+            },
+            {
+              "behaviour" : "ALCOHOL",
+              "dismissed" : true,
+              "interpretation" : "",
+              "lagDays" : 0,
+              "n" : 31,
+              "outcome" : "HRV",
+              "pValue" : 0.001,
+              "qValue" : 0.01,
+              "r" : -0.52000000000000002
+            }
+          ],
+          "fdrQ" : 0.050000000000000003,
+          "minPairs" : 21,
+          "pairsTested" : 120
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/insights/patterns",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "patterns" : [
+            {
+              "canonicalKey" : "STEPS>SLEEP_DURATION@1",
+              "dismissedAt" : null,
+              "effectSize" : 0.34000000000000002,
+              "evidenceHash" : "abc",
+              "factorKey" : "STEPS",
+              "family" : "behaviour",
+              "id" : "pattern-1",
+              "lagDays" : 1,
+              "lastComputedAt" : "2026-12-22T03:00:00.000Z",
+              "outcomeKey" : "SLEEP_DURATION",
+              "pValue" : 0.0040000000000000001,
+              "qValue" : 0.029999999999999999,
+              "sampleSize" : 60
+            },
+            {
+              "canonicalKey" : "STEPS>SLEEP_DURATION@1",
+              "dismissedAt" : "2026-12-22T08:00:00.000Z",
+              "effectSize" : 0.34000000000000002,
+              "evidenceHash" : "abc",
+              "factorKey" : "STEPS",
+              "family" : "later",
+              "id" : "p2",
+              "lagDays" : 1,
+              "lastComputedAt" : "2026-12-22T03:00:00.000Z",
+              "outcomeKey" : "SLEEP_DURATION",
+              "pValue" : 0.0040000000000000001,
+              "qValue" : 0.029999999999999999,
+              "sampleSize" : 60
+            }
+          ]
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "dismissed" : true
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "PATCH",
+      "path" : "/api/insights/patterns/pattern-1",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "canonicalKey" : "k",
+          "dismissed" : true,
+          "dismissedAt" : "2026-12-23T08:00:00.000Z",
+          "evidenceHash" : "abc",
+          "id" : "pattern-1"
+        },
+        "error" : null
+      },
+      "status" : 200
+    }
+  ],
+  "flow" : "insights.signals",
+  "moment" : "2026-12-24T01:56:24Z",
+  "said" : [
+
+  ],
+  "told" : [
+    {
+      "name" : "health",
+      "told" : {
+        "deviations[0].basis" : "sameHours",
+        "deviations[0].center" : "5.6",
+        "deviations[0].direction" : "above",
+        "deviations[0].high" : "6.9",
+        "deviations[0].low" : "4.8",
+        "deviations[0].type" : "BLOOD_GLUCOSE",
+        "deviations[0].value" : "7.9",
+        "deviations[1].basis" : "nil",
+        "deviations[1].center" : "64.0",
+        "deviations[1].direction" : "above",
+        "deviations[1].high" : "74.0",
+        "deviations[1].low" : "56.0",
+        "deviations[1].type" : "PULSE",
+        "deviations[1].value" : "92.0",
+        "deviations[2].basis" : "nil",
+        "deviations[2].center" : "78.0",
+        "deviations[2].direction" : "above",
+        "deviations[2].high" : "79.0",
+        "deviations[2].low" : "77.0",
+        "deviations[2].type" : "WEIGHT",
+        "deviations[2].value" : "80.0",
+        "generatedAt" : "nil",
+        "present" : "true",
+        "shifts" : "[]"
+      }
+    },
+    {
+      "name" : "breathing",
+      "told" : {
+        "classification" : "elevated",
+        "eventCount" : "2",
+        "generatedAt" : "2026-06-28T06:00:00Z",
+        "nights" : "21",
+        "present" : "true",
+        "recentMeanIndex" : "3.4",
+        "trend" : "up"
+      }
+    },
+    {
+      "name" : "labs",
+      "told" : {
+        "changes[0].analyte" : "HbA1c",
+        "changes[0].delta" : "-0.3",
+        "changes[0].direction" : "down",
+        "changes[0].latest" : "5.6",
+        "changes[0].previous" : "5.9",
+        "changes[0].status" : "in-range",
+        "changes[0].unit" : "%",
+        "changes[1].analyte" : "LDL",
+        "changes[1].delta" : "12.0",
+        "changes[1].direction" : "up",
+        "changes[1].latest" : "130.0",
+        "changes[1].previous" : "118.0",
+        "changes[1].status" : "above",
+        "changes[1].unit" : "mg/dL",
+        "generatedAt" : "2026-06-28T06:00:00Z",
+        "latestDate" : "2026-06-20",
+        "present" : "true",
+        "previousDate" : "2026-01-05"
+      }
+    },
+    {
+      "name" : "correlations",
+      "told" : {
+        "discovered[0].behaviour" : "STEPS",
+        "discovered[0].behaviourLabel" : "Steps",
+        "discovered[0].canonicalKey" : "STEPS>SLEEP_DURATION@1",
+        "discovered[0].dismissed" : "false",
+        "discovered[0].interpretation" : "More steps, longer sleep.",
+        "discovered[0].lagDays" : "1",
+        "discovered[0].n" : "60",
+        "discovered[0].nEff" : "48.5",
+        "discovered[0].outcome" : "SLEEP_DURATION",
+        "discovered[0].outcomeLabel" : "Sleep",
+        "discovered[0].patternId" : "pattern-1",
+        "discovered[0].pValue" : "0.004",
+        "discovered[0].qValue" : "0.03",
+        "discovered[0].r" : "0.34",
+        "discovered[0].shrunkR" : "0.31",
+        "discovered[0].tier" : "strong",
+        "discovered[1].behaviour" : "ALCOHOL",
+        "discovered[1].behaviourLabel" : "nil",
+        "discovered[1].canonicalKey" : "nil",
+        "discovered[1].dismissed" : "true",
+        "discovered[1].interpretation" : "",
+        "discovered[1].lagDays" : "0",
+        "discovered[1].n" : "31",
+        "discovered[1].nEff" : "nil",
+        "discovered[1].outcome" : "HRV",
+        "discovered[1].outcomeLabel" : "nil",
+        "discovered[1].patternId" : "nil",
+        "discovered[1].pValue" : "0.001",
+        "discovered[1].qValue" : "0.01",
+        "discovered[1].r" : "-0.52",
+        "discovered[1].shrunkR" : "nil",
+        "discovered[1].tier" : "nil",
+        "fdrQ" : "0.05",
+        "minPairs" : "21",
+        "pairsTested" : "120"
+      }
+    },
+    {
+      "name" : "patterns",
+      "told" : {
+        "[0].canonicalKey" : "STEPS>SLEEP_DURATION@1",
+        "[0].dismissedAt" : "nil",
+        "[0].effectSize" : "0.34",
+        "[0].evidenceHash" : "abc",
+        "[0].factorKey" : "STEPS",
+        "[0].family" : "behaviour",
+        "[0].id" : "pattern-1",
+        "[0].lagDays" : "1",
+        "[0].lastComputedAt" : "2026-12-22T03:00:00Z",
+        "[0].outcomeKey" : "SLEEP_DURATION",
+        "[0].pValue" : "0.004",
+        "[0].qValue" : "0.03",
+        "[0].sampleSize" : "60",
+        "[1].canonicalKey" : "STEPS>SLEEP_DURATION@1",
+        "[1].dismissedAt" : "2026-12-22T08:00:00Z",
+        "[1].effectSize" : "0.34",
+        "[1].evidenceHash" : "abc",
+        "[1].factorKey" : "STEPS",
+        "[1].family" : "later",
+        "[1].id" : "p2",
+        "[1].lagDays" : "1",
+        "[1].lastComputedAt" : "2026-12-22T03:00:00Z",
+        "[1].outcomeKey" : "SLEEP_DURATION",
+        "[1].pValue" : "0.004",
+        "[1].qValue" : "0.03",
+        "[1].sampleSize" : "60"
+      }
+    },
+    {
+      "name" : "dismissed",
+      "told" : {
+        "canonicalKey" : "k",
+        "dismissed" : "true",
+        "dismissedAt" : "2026-12-23T08:00:00Z",
+        "evidenceHash" : "abc",
+        "id" : "pattern-1"
+      }
+    }
+  ]
+}

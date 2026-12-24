@@ -1,0 +1,408 @@
+{
+  "exchanges" : [
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/insights/chat",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "conversations" : [
+            {
+              "createdAt" : "2026-12-20T08:00:00.000Z",
+              "id" : "conversation-1",
+              "messageCount" : 3,
+              "title" : "Sleep",
+              "updatedAt" : "2026-12-21T08:00:00.000Z"
+            },
+            {
+              "id" : "c2"
+            }
+          ],
+          "nextCursor" : "cursor-1"
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/insights/chat",
+      "query" : [
+        [
+          "cursor",
+          "cursor-1"
+        ],
+        [
+          "limit",
+          "20"
+        ]
+      ],
+      "response" : {
+        "data" : {
+          "conversations" : [
+            {
+              "createdAt" : "2026-12-20T08:00:00.000Z",
+              "id" : "conversation-1",
+              "messageCount" : 3,
+              "title" : "Sleep",
+              "updatedAt" : "2026-12-21T08:00:00.000Z"
+            },
+            {
+              "id" : "c2"
+            }
+          ],
+          "nextCursor" : "cursor-1"
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/insights/chat/conversation-1",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "createdAt" : "2026-12-20T08:00:00.000Z",
+          "id" : "conversation-1",
+          "messageCount" : 3,
+          "messages" : [
+            {
+              "content" : "How did I sleep?",
+              "createdAt" : "2026-12-20T08:00:00.000Z",
+              "id" : "m1",
+              "role" : "user"
+            },
+            {
+              "content" : "Seven hours.",
+              "id" : "m2",
+              "role" : "assistant"
+            },
+            {
+              "content" : "Later word",
+              "id" : "m3",
+              "role" : "later"
+            },
+            {
+              "content" : "  \n",
+              "id" : "m4",
+              "role" : "assistant"
+            }
+          ],
+          "summary" : "About sleep",
+          "title" : "Sleep",
+          "updatedAt" : "2026-12-21T08:00:00.000Z"
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "DELETE",
+      "path" : "/api/insights/chat/conversation-1",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "deleted" : true
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/insights/coach/facts",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "facts" : [
+            {
+              "category" : "habit",
+              "id" : "fact-1",
+              "text" : "Runs"
+            }
+          ]
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "DELETE",
+      "path" : "/api/insights/coach/facts/fact-1",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "deleted" : true
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "DELETE",
+      "path" : "/api/insights/coach/facts",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "cleared" : 3
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "action" : "accept",
+        "cadenceId" : "weight-weekly"
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/coach/reminder-suggestions",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "accepted" : true
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/insights/coach/nudge-status",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "nudgedAt" : "2026-12-22T18:00:00.000Z",
+          "unread" : true
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/insights/coach/seen",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "ok" : true
+        },
+        "error" : null
+      },
+      "status" : 200
+    }
+  ],
+  "flow" : "coach.history",
+  "moment" : "2026-12-24T01:56:24Z",
+  "said" : [
+
+  ],
+  "told" : [
+    {
+      "name" : "list",
+      "told" : {
+        "conversations[0].createdAt" : "2026-12-20T08:00:00.000Z",
+        "conversations[0].id" : "conversation-1",
+        "conversations[0].messageCount" : "3",
+        "conversations[0].title" : "Sleep",
+        "conversations[0].updatedAt" : "2026-12-21T08:00:00.000Z",
+        "conversations[1].createdAt" : "",
+        "conversations[1].id" : "c2",
+        "conversations[1].messageCount" : "0",
+        "conversations[1].title" : "",
+        "conversations[1].updatedAt" : "",
+        "nextCursor" : "cursor-1"
+      }
+    },
+    {
+      "name" : "more",
+      "told" : {
+        "conversations[0].createdAt" : "2026-12-20T08:00:00.000Z",
+        "conversations[0].id" : "conversation-1",
+        "conversations[0].messageCount" : "3",
+        "conversations[0].title" : "Sleep",
+        "conversations[0].updatedAt" : "2026-12-21T08:00:00.000Z",
+        "conversations[1].createdAt" : "",
+        "conversations[1].id" : "c2",
+        "conversations[1].messageCount" : "0",
+        "conversations[1].title" : "",
+        "conversations[1].updatedAt" : "",
+        "nextCursor" : "cursor-1"
+      }
+    },
+    {
+      "name" : "detail",
+      "told" : {
+        "createdAt" : "2026-12-20T08:00:00.000Z",
+        "id" : "conversation-1",
+        "messageCount" : "3",
+        "messages[0].content" : "How did I sleep?",
+        "messages[0].createdAt" : "2026-12-20T08:00:00.000Z",
+        "messages[0].id" : "m1",
+        "messages[0].role" : "user",
+        "messages[1].content" : "Seven hours.",
+        "messages[1].createdAt" : "",
+        "messages[1].id" : "m2",
+        "messages[1].role" : "assistant",
+        "messages[2].content" : "Later word",
+        "messages[2].createdAt" : "",
+        "messages[2].id" : "m3",
+        "messages[2].role" : "assistant",
+        "summary" : "About sleep",
+        "title" : "Sleep",
+        "updatedAt" : "2026-12-21T08:00:00.000Z"
+      }
+    },
+    {
+      "name" : "delete",
+      "told" : {
+        "" : "done"
+      }
+    },
+    {
+      "name" : "facts",
+      "told" : {
+        "[0].category" : "habit",
+        "[0].confidence" : "0.0",
+        "[0].createdAt" : "",
+        "[0].id" : "fact-1",
+        "[0].text" : "Runs"
+      }
+    },
+    {
+      "name" : "forget",
+      "told" : {
+        "" : "true"
+      }
+    },
+    {
+      "name" : "forgetAll",
+      "told" : {
+        "" : "3"
+      }
+    },
+    {
+      "name" : "accept",
+      "told" : {
+        "" : "done"
+      }
+    },
+    {
+      "name" : "nudge",
+      "told" : {
+        "nudgedAt" : "2026-12-22T18:00:00Z",
+        "unread" : "true"
+      }
+    },
+    {
+      "name" : "seen",
+      "told" : {
+        "" : "done"
+      }
+    }
+  ]
+}

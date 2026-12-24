@@ -88,7 +88,13 @@ abstract class ReplayTest {
         server.answer = { request ->
             // The world of iOS answers by the address. The same one twice is answered in order.
             val match = synchronized(left) { left.firstOrNull { address(it) == address(request) }?.also { left.remove(it) } }
-            if (match == null) Answer(599) else Answer(match.getValue("status").jsonPrimitive.int, bytes(match.getValue("response")))
+            if (match == null) {
+                Answer(599)
+            } else {
+                val body = bytes(match.getValue("response"))
+                val headers = if (body.startsWith("%PDF")) mapOf("Content-Type" to "application/pdf") else emptyMap()
+                Answer(match.getValue("status").jsonPrimitive.int, body, headers)
+            }
         }
         val world = World(server, signedIn)
         withContext(Dispatchers.Main) { run(world, exchanges) }

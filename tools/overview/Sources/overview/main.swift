@@ -8,10 +8,16 @@ func write(_ value: Any, to path: String) throws {
     try (data + Data("\n".utf8)).write(to: URL(fileURLWithPath: path))
 }
 
+/// One case a line: there are many.
+func list(_ cases: [[String: Any]], to path: String) throws {
+    let lines = try cases.map { String(decoding: try JSONSerialization.data(withJSONObject: $0, options: [.sortedKeys, .withoutEscapingSlashes]), as: UTF8.self) }
+    try ("{\"cases\":[\n" + lines.joined(separator: ",\n") + "\n]}\n").write(toFile: path, atomically: true, encoding: .utf8)
+}
+
 UserDefaults.standard.set("en", forKey: "hl.settings.language")
 answers = try JSONSerialization.jsonObject(with: Data(contentsOf: URL(fileURLWithPath: arguments[3]))) as! [String: Any]
-try write(["cases": decoded(from: arguments[1])], to: arguments[4] + "/models.json")
-try write(["cases": crisis(from: arguments[2])], to: arguments[4] + "/crisis.json")
+try list(decoded(from: arguments[1]), to: arguments[4] + "/models.json")
+try list(crisis(from: arguments[2]), to: arguments[4] + "/crisis.json")
 try await homeFlows()
 try await insightsFlows()
 try await coachFlows()

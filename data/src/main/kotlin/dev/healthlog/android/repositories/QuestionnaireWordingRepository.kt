@@ -25,13 +25,15 @@ class QuestionnaireWordingRepository(
     val isOffered: Boolean
         get() = KnownServerVersion.hasCapability(capability, serverDefaults)
 
-    /** The text of the person's language, and the English original beside it. True when both are there. */
+    /**
+     * The text of the person's language, and the English original beside it. True when there is one to show. Both are
+     * shown at once: the page that waits is satisfied by the first, and stops the read of the second with its wait.
+     */
     suspend fun load(language: AppLanguage): Boolean {
         if (!isOffered) return false
-        for (wanted in listOf(language, AppLanguage.en).distinct()) {
-            if (QuestionnaireWordingCatalog.has(wanted)) continue
-            tryOrNull { fetch(wanted) }?.let { QuestionnaireWordingCatalog.adopt(it, wanted) }
-        }
+        val missing = listOf(language, AppLanguage.en).distinct().filterNot(QuestionnaireWordingCatalog::has)
+        val read = missing.mapNotNull { wanted -> tryOrNull { fetch(wanted) }?.let { wanted to it } }
+        for ((wanted, file) in read) QuestionnaireWordingCatalog.adopt(file, wanted)
         return QuestionnaireWordingCatalog.has(language) || QuestionnaireWordingCatalog.has(AppLanguage.en)
     }
 

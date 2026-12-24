@@ -48,6 +48,18 @@ class QuestionnaireWordingRepositoryTest : WellbeingStoreTest() {
         assertEquals("item en", item(AppLanguage.en))
     }
 
+    /** The page waits only until there are words. Shown before the original is read, the translation would stop that read, and the switch to it led to a page that waits. */
+    @Test
+    fun `nothing is shown before both are read`() = onMain {
+        var shownEarly = false
+        server.answer = {
+            shownEarly = shownEarly || QuestionnaireWordingCatalog.has(AppLanguage.de) || QuestionnaireWordingCatalog.has(AppLanguage.en)
+            file(checkNotNull(it.url.queryParameter("locale")))
+        }
+        assertTrue(QuestionnaireWordingRepository(world.api, serverDefaults = offering).load(AppLanguage.de))
+        assertFalse(shownEarly)
+    }
+
     @Test
     fun `an answer in another language is not taken for the one that was asked for`() = onMain {
         server.answer = { file("en") }

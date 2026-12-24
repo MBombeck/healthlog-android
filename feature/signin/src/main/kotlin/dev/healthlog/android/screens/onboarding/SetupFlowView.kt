@@ -26,8 +26,8 @@ import dev.healthlog.android.designsystem.OnChange
 import dev.healthlog.android.designsystem.Text
 import dev.healthlog.android.designsystem.localizedString
 import dev.healthlog.android.models.ProfilePatch
-import dev.healthlog.android.models.RecordPatchField
 import dev.healthlog.android.models.SetupAnswer
+import dev.healthlog.android.models.records.RecordPatchField
 import dev.healthlog.android.stores.AppContainer
 import dev.healthlog.android.stores.SetupFlowModel
 import dev.healthlog.android.util.Task
@@ -77,13 +77,13 @@ fun SetupFlowView(
             )
         }
         Box(Modifier.weight(1f).fillMaxWidth(), Alignment.Center) {
-            if (screen != null) key(screen) { model.Step(screen, container, permissions) } else HLInlineProgress()
+            if (screen != null) key(screen) { model.Step(screen, container, permissions, isFirstRun = onClose == null) } else HLInlineProgress()
         }
     }
 }
 
 @Composable
-private fun SetupFlowModel.Step(screen: SetupFlowPlan.NativeScreen, container: AppContainer, permissions: OnboardingPermissions) = when (screen) {
+private fun SetupFlowModel.Step(screen: SetupFlowPlan.NativeScreen, container: AppContainer, permissions: OnboardingPermissions, isFirstRun: Boolean) = when (screen) {
     SetupFlowPlan.NativeScreen.who -> SetupWhoStep(answered = ledger.needs.recordTarget, isWorking = isWorking) { send(SetupAnswer.Who(recordTarget = it)) }
     SetupFlowPlan.NativeScreen.areas -> SetupAreasStep(
         answered = ledger.needs.areas,
@@ -116,6 +116,8 @@ private fun SetupFlowModel.Step(screen: SetupFlowPlan.NativeScreen, container: A
         container,
         onNext = { send(SetupAnswer.Ai) },
         onSkip = { send(SetupAnswer.Skipped(step = screen.rawValue)) },
+        // From the card the app is open and knows the assistant of the server, on the first run it does not yet.
+        providerConfigured = !isFirstRun,
     )
 }
 

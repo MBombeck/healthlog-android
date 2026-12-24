@@ -12,9 +12,9 @@ import dev.healthlog.android.designsystem.HLSheetSize
 import dev.healthlog.android.designsystem.HlSheetPresentation
 import dev.healthlog.android.designsystem.Sheet
 import dev.healthlog.android.models.SetupState
-import dev.healthlog.android.repositories.SetupRepository
 import dev.healthlog.android.stores.AppContainer
 import dev.healthlog.android.stores.SetupFlowModel
+import dev.healthlog.android.stores.onboardingIncludesHealthKitStep
 import dev.healthlog.android.util.Task
 
 object SetupCardHost {
@@ -38,7 +38,7 @@ fun SetupCardHost(
 ) {
     val store = container.setupStore
     val person = store.card ?: return
-    val includesHealthKit = container.healthKitAvailability.onboardingIncludesHealthKitStep
+    val includesHealthKit = container.onboardingIncludesHealthKitStep
     var flow by remember { mutableStateOf<SetupFlowModel?>(null) }
     fun close() {
         flow = null
@@ -46,7 +46,7 @@ fun SetupCardHost(
     }
     fun resume() {
         val state = store.state ?: return
-        val model = SetupFlowModel(transport = SetupRepository(container.api), includesHealthKit = includesHealthKit)
+        val model = SetupFlowModel(transport = container.setupRepo, includesHealthKit = includesHealthKit)
         Task { if (model.begin(state = state, owesDeviceScreens = false)) flow = model }
     }
     val performer = SetupTaskPerformer(onResumeFlow = ::resume, openWeb = openWeb, openPage = openPage)

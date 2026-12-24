@@ -28,10 +28,12 @@ import dev.healthlog.android.designsystem.Text
 import dev.healthlog.android.designsystem.TextField
 import dev.healthlog.android.designsystem.Toggle
 import dev.healthlog.android.designsystem.localizedString
-import dev.healthlog.android.models.GenderOption
 import dev.healthlog.android.models.ProfilePatch
 import dev.healthlog.android.models.UserProfile
+import dev.healthlog.android.models.records.RecordPatchField
 import dev.healthlog.android.stores.AppContainer
+import dev.healthlog.android.screens.personalsettings.GenderOption
+import dev.healthlog.android.screens.personalsettings.ProfileRejectedFieldsNotice
 import dev.healthlog.android.stores.SettingsStore
 import dev.healthlog.android.util.Calendar
 import dev.healthlog.android.util.CalendarDate
@@ -82,7 +84,7 @@ internal class BaselineProfileStepState(private val store: SettingsStore) {
         profile?.dateOfBirth?.let { CalendarDate.birthDay(ofStored = it, accountTimeZone = store.resolvedProfileTimeZone) }
             ?: HLClock.now().atZone(HLClock.zone()).minusYears(30).toInstant(),
     )
-    var gender by mutableStateOf(GenderOption.of(serverValue = profile?.gender))
+    var gender by mutableStateOf(GenderOption(serverValue = profile?.gender))
     var isSaving by mutableStateOf(false)
         private set
     var saveFailed by mutableStateOf(false)
@@ -99,17 +101,17 @@ internal class BaselineProfileStepState(private val store: SettingsStore) {
         invalidHeight = false
         var patch = ProfilePatch()
         val trimmedName = displayName.trimmingWhitespacesAndNewlines()
-        if (trimmedName.isNotEmpty()) patch = patch.copy(displayName = ProfilePatch.set(trimmedName))
+        if (trimmedName.isNotEmpty()) patch = patch.copy(displayName = RecordPatchField.Set(trimmedName))
         when (val entry = BaselineProfileStep.validateHeight(heightCm)) {
             BaselineProfileStep.HeightEntry.Blank -> Unit
-            is BaselineProfileStep.HeightEntry.Valid -> patch = patch.copy(heightCm = ProfilePatch.set(entry.centimetres))
+            is BaselineProfileStep.HeightEntry.Valid -> patch = patch.copy(heightCm = RecordPatchField.Set(entry.centimetres))
             BaselineProfileStep.HeightEntry.Invalid -> {
                 invalidHeight = true
                 return false
             }
         }
-        if (hasDateOfBirth) patch = patch.copy(dateOfBirth = ProfilePatch.set(dateOfBirth))
-        gender.serverValue?.let { patch = patch.copy(gender = ProfilePatch.set(it)) }
+        if (hasDateOfBirth) patch = patch.copy(dateOfBirth = RecordPatchField.Set(dateOfBirth))
+        gender.serverValue?.let { patch = patch.copy(gender = RecordPatchField.Set(it)) }
         if (patch.isEmpty) return true
         isSaving = true
         val ok = store.updateProfile(patch)

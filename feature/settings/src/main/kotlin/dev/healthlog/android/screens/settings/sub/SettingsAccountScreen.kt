@@ -13,10 +13,12 @@ import dev.healthlog.android.designsystem.HLSettingsActionRow
 import dev.healthlog.android.designsystem.HlLogoutConfirmation
 import dev.healthlog.android.designsystem.LogoutConfirmationState
 import dev.healthlog.android.designsystem.localizedString
+import dev.healthlog.android.screens.onboarding.SetupCardShowAgainRow
 import dev.healthlog.android.screens.settings.MoreScreen
 import dev.healthlog.android.screens.settings.WebArea
 import dev.healthlog.android.screens.settings.open
 import dev.healthlog.android.stores.AppContainer
+import dev.healthlog.android.util.Task
 
 /** The account itself, and under it what ends it: signing out first, deleting last. */
 @Composable
@@ -35,6 +37,10 @@ fun SettingsAccountScreen(container: AppContainer, onBack: () -> Unit) {
                     localizedString("settings.security.title"), HLSettingsActionRow.Presents.external, Modifier.testTag("settings.account.securityRow"),
                     icon = "lock.shield.fill", subtitle = localizedString("settings.security.subtitle"),
                 ) { openURL.open(WebArea.settingsSecurity, server) }
+                val setup = container.setupStore
+                if (setup.canShowCardAgain) {
+                    SetupCardShowAgainRow(isWorking = setup.isDismissing, failed = setup.dismissFailure != null) { Task { setup.setCardDismissed(false) } }
+                }
             }
             HLCard(layout = HLCardLayout.rows) {
                 val signOut = MoreScreen.Layout.signOutRow
@@ -61,7 +67,7 @@ fun SettingsAccountScreen(container: AppContainer, onBack: () -> Unit) {
 
 // omitted: sheet, t_delete_account_a2e2, resetdata_navtitle, showDeleteConfirmation, showResetDataConfirmation, showEditProfile: these pages open in the browser until they are transferred
 // omitted: routesByValue, showsIrreversibleActions: for the sheet of the start page, which is not there yet
-// omitted: showSetupCardRow: the setup card comes with the start page
+// inlined: showSetupCardRow: SetupCardShowAgainRow
 // omitted: securityRow: the parts above, in the same order
 // inlined: accountCard, lifecycleCard, profileRow, signOutRow, resetDataRow, deleteAccountRow: the parts above, in the same order
 // omitted: HLSheetScaffold, DeleteAccountScreen, ResetDataScreen, EditProfileSheet: open in the browser until the settings package comes

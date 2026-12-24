@@ -1,11 +1,15 @@
 package dev.healthlog.android.screens.settings
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -78,18 +82,30 @@ fun UriHandler.open(area: WebArea, server: ConfiguredServerSnapshot) {
 
 /** The root of a tab whose area is still missing: the title it will have, and the way into the browser. */
 @Composable
-fun WebAreaScreen(title: String, icon: String, area: WebArea, server: ConfiguredServerSnapshot, pages: (@Composable () -> Unit)? = null) = HLNavigationPage(onBack = null) {
+fun WebAreaScreen(
+    title: String,
+    icon: String,
+    area: WebArea,
+    server: ConfiguredServerSnapshot,
+    /** Cards of the area that are here already. */
+    cards: (@Composable () -> Unit)? = null,
+    pages: (@Composable () -> Unit)? = null,
+) = HLNavigationPage(onBack = null) {
     val openURL = LocalUriHandler.current
-    Column(Modifier.fillMaxSize().hlScreenBackground().padding(LocalSafeAreaInsets.current), horizontalAlignment = Alignment.CenterHorizontally) {
-        Column(Modifier.padding(HLLayout.pageInsets).widthIn(max = HLLayout.readableWidth).fillMaxWidth(), Arrangement.spacedBy(HLPage.spacing)) {
-            HLTabHeader(title)
-            if (pages != null) HLCard(layout = HLCardLayout.rows) { pages() }
-        }
-        HLEmptyState(icon, localizedString("android.area.web.title"), Modifier.weight(1f)) {
-            HLButton(
-                localizedString("settings.passkeys.web.link"), Modifier.testTag("webArea.open"), systemImage = HLRowIndicator.externalSymbol,
-                variant = HLButton.Variant.secondary,
-            ) { openURL.open(area, server) }
+    BoxWithConstraints(Modifier.fillMaxSize().hlScreenBackground().padding(LocalSafeAreaInsets.current)) {
+        val height = maxHeight
+        Column(Modifier.verticalScroll(rememberScrollState()).heightIn(min = height).fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+            Column(Modifier.padding(HLLayout.pageInsets).widthIn(max = HLLayout.readableWidth).fillMaxWidth(), Arrangement.spacedBy(HLPage.spacing)) {
+                HLTabHeader(title)
+                cards?.invoke()
+                if (pages != null) HLCard(layout = HLCardLayout.rows) { pages() }
+            }
+            HLEmptyState(icon, localizedString("android.area.web.title"), Modifier.weight(1f)) {
+                HLButton(
+                    localizedString("settings.passkeys.web.link"), Modifier.testTag("webArea.open"), systemImage = HLRowIndicator.externalSymbol,
+                    variant = HLButton.Variant.secondary,
+                ) { openURL.open(area, server) }
+            }
         }
     }
 }

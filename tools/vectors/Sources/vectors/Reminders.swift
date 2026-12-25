@@ -22,7 +22,7 @@ func reminderRows() -> [(String, [Row])] {
                     "device": device, "account": account, "at": at,
                     "scheduledFor": booking.scheduledFor, "pin": booking.pin,
                     "takenAt": booking.takenAt(now: at.addingTimeInterval(90 * 60)), "takenEarly": booking.takenAt(now: at.addingTimeInterval(-90 * 60)),
-                    "accountSlot": MedicationReminderSlot.accountSlot(deliveredAt: at, deviceTimeZone: zone(device), accountTimeZone: zone(account)),
+                    "rings": MedicationReminderClock(account: zone(account), device: zone(device)).rings(for: at),
                 ])
                 for offset in [-360, -5, 0, 4, 6, 60, 360] {
                     let slot = MedicationReminderCompletion.ResolvedSlot(medicationId: "m1", scheduledAt: at.addingTimeInterval(Double(offset) * 60))
@@ -64,11 +64,18 @@ func reminderRows() -> [(String, [Row])] {
                     medicationId: "m1",
                     scheduledAt: calendar(account).date(bySettingHour: 8, minute: 0, second: 0, of: CalendarDate.localDay(night, calendar: calendar(account))!)!
                 )]
-                alarms.append([
-                    "plan": name, "medication": text, "device": device, "account": account, "now": now, "slot": slots[0].scheduledAt,
-                    "reminds": MedicationReminderDeliveryPolicy.plansLocalReminder(for: medication),
-                    "rings": rings(medication, now: now, device: zone(device), account: zone(account), settled: slots),
-                ])
+                // Living there, and landed there from the zone of the account an hour before.
+                for landed in device == account ? [false] : [false, true] {
+                    let travels = landed ? [MedicationReminderClock.Travel(at: now.addingTimeInterval(-3600), from: zone(account))] : []
+                    let clock = MedicationReminderClock(account: zone(account), device: zone(device), travels: travels)
+                    let doses = doses(medication, now: now, clock: clock, settled: slots)
+                    alarms.append([
+                        "plan": name, "medication": text, "device": device, "account": account, "now": now, "slot": slots[0].scheduledAt,
+                        "landed": travels.first?.at,
+                        "reminds": MedicationReminderDeliveryPolicy.plansLocalReminder(for: medication),
+                        "rings": doses.map(\.rings), "slots": doses.map(\.slot),
+                    ])
+                }
             }
         }
     }
@@ -76,23 +83,24 @@ func reminderRows() -> [(String, [Row])] {
 }
 
 /// The doses of the next 48 hours by the iOS engine, and the next one in any case.
-private func rings(
-    _ medication: Medication, now: Date, device: TimeZone, account: TimeZone, settled: [MedicationReminderCompletion.ResolvedSlot]
-) -> [Date] {
+private func doses(
+    _ medication: Medication, now: Date, clock: MedicationReminderClock, settled: [MedicationReminderCompletion.ResolvedSlot]
+) -> [MedicationReminderClock.Dose] {
     guard MedicationReminderDeliveryPolicy.plansLocalReminder(for: medication) else { return [] }
-    let context = MedicationRecurrenceEngine.Context(medication: medication, timeZone: device, now: now)
+    let context = MedicationRecurrenceEngine.Context(medication: medication, timeZone: clock.account, now: now)
     let end = now.addingTimeInterval(48 * 3600)
-    var found: [Date] = []
+    var found: [MedicationReminderClock.Dose] = []
     for entry in medication.schedule.entries {
-        var after = now, own: [Date] = []
+        var after = now, own: [MedicationReminderClock.Dose] = []
         for _ in 0 ..< 400 {
-            guard let next = MedicationRecurrenceEngine.nextOccurrence(after: after, entry: entry, context: context)?.at, next <= end || own.isEmpty else { break }
+            guard let next = clock.nextDose(after: after, entry: entry, context: context, now: now), next.rings <= end || own.isEmpty else { break }
             if !MedicationReminderCompletion.occurrenceIsResolved(
-                medicationId: medication.id, start: next, slots: settled, deviceTimeZone: device, accountTimeZone: account
+                medicationId: medication.id, start: next.rings, plannedSlot: next.slot, slots: settled,
+                deviceTimeZone: clock.device, accountTimeZone: clock.account
             ) { own.append(next) }
-            after = next
+            after = next.rings
         }
         found += own
     }
-    return found.sorted()
+    return found.sorted { $0.rings < $1.rings }
 }

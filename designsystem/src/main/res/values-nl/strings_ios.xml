@@ -38,7 +38,7 @@
     <plurals name="t_messages_b8bd"><item quantity="one">1 bericht</item><item quantity="other">%1$s berichten</item></plurals>
     <string name="t_of_points_earned_5de5">%1$s van %2$s punten behaald</string>
     <string name="t_of_5_97e9">%1$s van 5</string>
-    <plurals name="t_of_your_vitals_are_outside_their_usual_r_1a5a"><item quantity="one">%1$s van je vitale waarden liggen vandaag buiten hun gebruikelijke bereik.</item><item quantity="other">%1$s van je vitale waarden liggen vandaag buiten hun gebruikelijke bereik.</item></plurals>
+    <plurals name="t_of_your_vitals_are_outside_their_usual_r_1a5a"><item quantity="one">%1$s van je vitale waarden ligt vandaag buiten het gebruikelijke bereik.</item><item quantity="other">%1$s van je vitale waarden liggen vandaag buiten hun gebruikelijke bereik.</item></plurals>
     <string name="t_over_1609">%1$s boven %2$s</string>
     <plurals name="t_percent_aa3a"><item quantity="one">%1$s procent</item><item quantity="other">%1$s procent</item></plurals>
     <plurals name="t_percent_of_measurements_in_range_cac0"><item quantity="one">%1$s procent van de metingen binnen bereik</item><item quantity="other">%1$s procent van de metingen binnen bereik</item></plurals>
@@ -115,7 +115,6 @@
     <string name="t_account_7e1b">Account</string>
     <string name="t_achievement_2935">Prestatie</string>
     <string name="t_achievements_74cf">Prestaties</string>
-    <string name="t_activate_pairing_mode_on_the_device_3dd9">Zet het apparaat in de koppelmodus.</string>
     <string name="t_active_9234">Actief</string>
     <string name="t_active_energy_a30f">Actieve energie</string>
     <string name="t_active_links_19c3">Actieve links</string>
@@ -124,7 +123,6 @@
     <string name="t_activity_38da">Activiteit</string>
     <string name="t_acute_training_load_f590">Acute trainingsbelasting</string>
     <string name="t_add_custom_tag_eed1">Eigen tag toevoegen</string>
-    <string name="t_add_device_419d">Apparaat toevoegen</string>
     <string name="t_add_measurement_cab0">Meting toevoegen</string>
     <string name="t_add_medication_50f2">Medicijn toevoegen</string>
     <string name="t_add_new_passkey_e40a">Nieuwe toegangssleutel toevoegen</string>
@@ -450,7 +448,6 @@
     <string name="t_dashboard_67b6">Overzicht</string>
     <string name="t_data_devices_f571">Gegevens en apparaten</string>
     <string name="t_data_source_548c">Gegevensbron</string>
-    <string name="t_data_sources_a22b">Gegevensbronnen</string>
     <string name="t_date_99c4">Datum</string>
     <string name="t_date_time_2459">Datum en tijd</string>
     <string name="t_date_of_birth_eb4c">Geboortedatum</string>
@@ -489,7 +486,6 @@
     <string name="t_device_health_notifications_a488">Gezondheidsmeldingen van je apparaat</string>
     <string name="t_device_permission_7254">Apparaattoestemming</string>
     <string name="t_device_unknown_reinstall_the_app_or_regi_8c4e">Dit apparaat is niet bekend. Installeer HealthLog er opnieuw op.</string>
-    <string name="t_devices_4ba5">Apparaten</string>
     <string name="t_diagnostics_268f">Diagnose</string>
     <string name="t_diarrhea_bc1b">Diarree</string>
     <string name="t_diastolic_5901">Diastolisch</string>
@@ -519,9 +515,7 @@
     <string name="t_double_support_272b">Dubbele steun</string>
     <string name="t_double_tap_for_details_and_to_share_d442">Tik dubbel voor details en om te delen.</string>
     <string name="t_double_tap_for_the_breakdown_f11c">Tik dubbel voor de uitsplitsing</string>
-    <string name="t_double_tap_to_clear_the_filter_41fb">Tik dubbel om het filter te wissen</string>
     <string name="t_double_tap_to_edit_ab2c">Tik dubbel om te bewerken</string>
-    <string name="t_double_tap_to_filter_by_this_source_5adb">Tik dubbel om op deze bron te filteren</string>
     <string name="t_double_tap_to_hide_the_entries_bde6">Tik dubbel om de registraties te verbergen</string>
     <string name="t_double_tap_to_open_8177">Tik dubbel om te openen</string>
     <string name="t_double_tap_to_open_detail_view_a4b0">Tik dubbel om de detailweergave te openen</string>
@@ -620,7 +614,7 @@
     <string name="t_format_2f34">Formaat</string>
     <string name="t_four_pillars_blood_pressure_on_target_we_e42b">Vier pijlers: bloeddruk binnen doel, gewichtstrend, stabiliteit van stemming en therapietrouw. Ontbrekende pijlers worden naar verhouding over de aanwezige verdeeld, zodat de score nooit iets anders zegt dan wat echt is gemeten.</string>
     <string name="t_from_2181">Van</string>
-    <plurals name="t_from_relationships_checked_these_are_ass_a7ee"><item quantity="one">Uit %1$s onderzochte relaties. Dit zijn verbanden, geen oorzaken.</item><item quantity="other">Uit %1$s onderzochte relaties. Dit zijn verbanden, geen oorzaken.</item></plurals>
+    <plurals name="t_from_relationships_checked_these_are_ass_a7ee"><item quantity="one">Uit %1$s onderzochte relatie. Dit zijn verbanden, geen oorzaken.</item><item quantity="other">Uit %1$s onderzochte relaties. Dit zijn verbanden, geen oorzaken.</item></plurals>
     <string name="t_from_the_server_today_e239">Voor vandaag geladen</string>
     <string name="t_from_your_whoop_recovery_descriptive_not_98a9">Op basis van je WHOOP-herstel. Beschrijvend, geen klinische maat voor herstel.</string>
     <string name="t_full_backup_json_csv_b178">Volledige reservekopie (JSON / CSV)</string>
@@ -904,7 +898,7 @@
     <string name="t_modules_76c8">Modules</string>
     <string name="t_month_310c">Maand</string>
     <string name="t_mood_780f">Stemming</string>
-    <plurals name="t_mood_on_days_with_without_difference_bas_5066"><item quantity="one">Stemming %1$s op dagen met %2$s, %3$s zonder. %4$s verschil, gebaseerd op %5$s dagen per kant. Betrouwbaarheid: %6$s.</item><item quantity="other">Stemming %1$s op dagen met %2$s, %3$s zonder. %4$s verschil, gebaseerd op %5$s dagen per kant. Betrouwbaarheid: %6$s.</item></plurals>
+    <plurals name="t_mood_on_days_with_without_difference_bas_5066"><item quantity="one">Stemming %1$s op dagen met %2$s, %3$s zonder. %4$s verschil, gebaseerd op %5$s dag per kant. Betrouwbaarheid: %6$s.</item><item quantity="other">Stemming %1$s op dagen met %2$s, %3$s zonder. %4$s verschil, gebaseerd op %5$s dagen per kant. Betrouwbaarheid: %6$s.</item></plurals>
     <string name="t_mood_achievements_8cfd">Stemming en prestaties</string>
     <string name="t_mood_1_5_e953">Stemming (1 tot 5)</string>
     <string name="t_mood_csv_f9c9">Stemming (CSV)</string>
@@ -968,7 +962,6 @@
     <string name="t_no_data_3b41">Geen gegevens</string>
     <string name="t_no_data_yet_e2e1">Nog geen gegevens</string>
     <string name="t_no_delivery_yet_1266">Nog niet afgeleverd</string>
-    <string name="t_no_devices_paired_yet_8177">Nog geen apparaten gekoppeld.</string>
     <string name="t_no_dose_is_due_right_now_ce3d">Er is nu geen dosis aan de beurt.</string>
     <string name="t_no_entries_02ee">Geen registraties</string>
     <string name="t_no_entries_yet_84c6">Nog geen registraties</string>
@@ -1045,7 +1038,7 @@
     <string name="t_older_0328">Ouder</string>
     <string name="t_on_1300">Aan</string>
     <string name="t_on_device_no_cloud_no_recording_of_the_c_2b49">Op het apparaat: geen cloud, het gesprek wordt niet bewaard na de huidige sessie.</string>
-    <plurals name="t_on_worse_days_your_averaged_on_better_da_036d"><item quantity="one">Op dagen met een slechtere score voor %1$s lag %2$s gemiddeld op %3$s, op betere dagen op %4$s. Gebaseerd op telkens %5$s dagen. Betrouwbaarheid: %6$s.</item><item quantity="other">Op dagen met een slechtere score voor %1$s lag %2$s gemiddeld op %3$s, op betere dagen op %4$s. Gebaseerd op telkens %5$s dagen. Betrouwbaarheid: %6$s.</item></plurals>
+    <plurals name="t_on_worse_days_your_averaged_on_better_da_036d"><item quantity="one">Op dagen met een slechtere score voor %1$s lag %2$s gemiddeld op %3$s, op betere dagen op %4$s. Gebaseerd op telkens %5$s dag. Betrouwbaarheid: %6$s.</item><item quantity="other">Op dagen met een slechtere score voor %1$s lag %2$s gemiddeld op %3$s, op betere dagen op %4$s. Gebaseerd op telkens %5$s dagen. Betrouwbaarheid: %6$s.</item></plurals>
     <string name="t_on_your_worse_days_your_tended_to_run_hi_e94f">Op dagen met een slechtere score voor %1$s lag %2$s meestal hoger.</string>
     <string name="t_on_your_worse_days_your_tended_to_run_lo_843d">Op dagen met een slechtere score voor %1$s lag %2$s meestal lager.</string>
     <string name="t_on_device_e624">Op het apparaat</string>
@@ -1092,8 +1085,6 @@
     <string name="t_pwv_250c">PWV</string>
     <string name="t_pain_b94d">Pijn (0-10)</string>
     <string name="t_pain_level_d831">Pijnniveau</string>
-    <string name="t_paired_devices_f72c">Gekoppelde apparaten</string>
-    <string name="t_paired_devices_add_new_feaa">Gekoppelde apparaten, nieuwe toevoegen</string>
     <string name="t_pangolin_b05d">Pangolin</string>
     <string name="t_partially_connected_type_s_missing_d1f7">Gedeeltelijk verbonden, %1$s type(n) ontbreken</string>
     <string name="t_passkey_904c">Toegangssleutel</string>
@@ -1127,7 +1118,6 @@
     <string name="t_pinned_f20c">Vastgezet</string>
     <string name="t_plan_fa8e">Plan</string>
     <string name="t_please_check_the_insurance_number_0cc7">Controleer het verzekeringsnummer.</string>
-    <string name="t_please_enter_a_display_name_8540">Voer een weergavenaam in.</string>
     <string name="t_please_enter_a_number_3d1c">Voer een getal in.</string>
     <string name="t_please_enter_a_server_address_ae4c">Voer een serveradres in.</string>
     <string name="t_please_enter_a_whole_number_bef3">Voer een heel getal in.</string>
@@ -1729,6 +1719,8 @@
     <string name="aboutme_body_height">Lengte</string>
     <string name="aboutme_body_heightvalue">%1$s cm</string>
     <string name="t_aboutme_body_heightvalue_imperial_f69c">%1$s ft %2$s in</string>
+    <plurals name="t_aboutme_body_heightvalue_imperial_f69c_1"><item quantity="one">%1$s</item><item quantity="other">%1$s</item></plurals>
+    <plurals name="t_aboutme_body_heightvalue_imperial_f69c_2"><item quantity="one">%2$s</item><item quantity="other">%2$s</item></plurals>
     <string name="aboutme_body_sex">Biologisch geslacht</string>
     <string name="aboutme_body_title">Lichaamsgegevens</string>
     <string name="aboutme_body_weight">Gewicht</string>
@@ -1745,7 +1737,7 @@
     <string name="account_deletionpending_signin_nodate">Dit account staat gepland voor verwijdering en is vergrendeld. Een beheerder kan het verwijderen ongedaan maken tot het is afgerond.</string>
     <string name="achievement_a11y_prefix">Prestatie</string>
     <string name="t_achievement_share_nopoints_b814">🏆 HealthLog: ik heb “%1$s” behaald.</string>
-    <plurals name="t_achievement_share_withpoints_d647"><item quantity="one">🏆 HealthLog: ik heb “%1$s” behaald (+%2$s punten).</item><item quantity="other">🏆 HealthLog: ik heb “%1$s” behaald (+%2$s punten).</item></plurals>
+    <plurals name="t_achievement_share_withpoints_d647"><item quantity="one">🏆 HealthLog: ik heb “%1$s” behaald (+%2$s punt).</item><item quantity="other">🏆 HealthLog: ik heb “%1$s” behaald (+%2$s punten).</item></plurals>
     <string name="achievements_title">Prestaties</string>
     <string name="t_active_energy_4320">actieve energie</string>
     <string name="admin_pushrelay_enable">Aanzetten</string>
@@ -2003,16 +1995,17 @@
     <string name="bpweek_readings">Losse metingen</string>
     <string name="bpweek_reason_cuffless">Zonder manchet, telt niet mee</string>
     <string name="bpweek_reason_dayone">Eerste dag, telt niet mee</string>
-    <string name="bpweek_reason_duplicate">Dubbel aanwezig, telt niet mee</string>
+    <string name="bpweek_reason_duplicate">Hier telt een andere bron</string>
     <string name="bpweek_reason_extra">Extra meting, telt niet mee</string>
     <string name="bpweek_reason_other">Telt niet mee</string>
-    <string name="bpweek_reason_outsidepair">Te ver uit elkaar, telt niet mee</string>
+    <string name="bpweek_reason_outsidepair">Zonder passende tweede meting, telt niet mee</string>
     <string name="bpweek_reason_tooclose">Te snel na elkaar, telt niet mee</string>
+    <string name="bpweek_reason_waiting">Wacht op de tweede meting</string>
     <string name="bpweek_reference">Referentie thuis</string>
     <string name="bpweek_reminders">Twee keer per dag herinneren</string>
     <string name="bpweek_second">Tweede meting over ongeveer een minuut</string>
     <string name="bpweek_slot_complete">beide metingen</string>
-    <string name="bpweek_slot_missed">overgeslagen</string>
+    <string name="bpweek_slot_missed">niet beide metingen</string>
     <string name="bpweek_slot_one">één meting</string>
     <string name="bpweek_slot_open">nu aan de beurt</string>
     <string name="bpweek_slot_upcoming">komt nog</string>
@@ -2021,6 +2014,7 @@
     <string name="bpweek_title">Bloeddrukweek</string>
     <string name="bpweek_tomorrow">Morgen</string>
     <string name="t_bpweek_toofew_255b">Voor een gemiddelde zijn minstens %1$s metingen nodig.</string>
+    <string name="t_bpweek_toofew_parts_fda0">Voor een gemiddelde zijn \'s ochtends en \'s avonds elk minstens %1$s metingen nodig.</string>
     <string name="t_bpm_1072">bpm</string>
     <string name="t_br_min_65d0">ademh./min</string>
     <string name="t_caffeine_9251">cafeïne</string>
@@ -2188,6 +2182,38 @@
     <string name="compact_relative_minutes">%1$s min geleden</string>
     <string name="compact_relative_now">nu</string>
     <string name="compact_relative_weeks">%1$s w geleden</string>
+    <string name="t_connection_error_address_381d">Dit adres werkt niet. Gebruik het adres waarmee je %1$s in de browser opent.</string>
+    <string name="t_connection_error_checkentries_1fcd">%1$s kon hiermit niet worden gekoppeld. Controleer wat je hebt ingevuld.</string>
+    <string name="t_connection_error_privateaddress_d860">%1$s staat op een privénetwerk. Wie jouw HealthLog beheert, moet dat eerst toestaan.</string>
+    <string name="t_connection_error_refused_5af9">%1$s heeft de gegevens niet geaccepteerd. Controleer of ze volledig zijn gekopieerd en nog geldig zijn.</string>
+    <string name="connection_error_toosoon">Te veel pogingen. Probeer het over een paar minuten opnieuw.</string>
+    <string name="t_connection_error_unreachable_3524">%1$s is nu niet bereikbaar. Probeer het over een paar minuten opnieuw.</string>
+    <string name="connection_field_address">Adres</string>
+    <string name="connection_field_key">Sleutel</string>
+    <string name="connection_field_key_prompt">Plak de sleutel</string>
+    <string name="connection_field_keyoptional">Sleutel (optioneel)</string>
+    <string name="connection_field_region">Garmin-dienst</string>
+    <string name="connection_field_region_china">Garmin Connect China</string>
+    <string name="connection_field_region_global">Garmin Connect (wereldwijd)</string>
+    <string name="connection_field_validity">Geldigheid van de sleutel</string>
+    <string name="connection_field_validity_unknown">Weet ik niet</string>
+    <string name="connection_form_footer">Wat je invult, wordt versleuteld bewaard en nooit meer getoond.</string>
+    <string name="connection_guide">Installatiehandleiding</string>
+    <string name="connection_home_footer">Van hieruit wordt je tijd buitenshuis gemeten.</string>
+    <string name="connection_home_place">Plaats</string>
+    <string name="connection_home_set">Gekozen</string>
+    <string name="connection_home_title">Thuis</string>
+    <string name="connection_home_unset">Niet gekozen</string>
+    <string name="t_connection_key_expired_3f6a">De sleutel is op %1$s verlopen. Maak een nieuwe en vul die hieronder in.</string>
+    <string name="t_connection_key_expiring_25c7">De sleutel verloopt op %1$s. Maak vóór die datum een nieuwe en vul die hieronder in.</string>
+    <string name="t_connection_key_validuntil_00b1">Sleutel geldig tot %1$s</string>
+    <string name="connection_keypage">Garmin Connect openen</string>
+    <string name="t_connection_ownapp_intro_39fd">Registreer bij %1$s een eigen app en vul in wat je daarvoor krijgt.</string>
+    <string name="connection_ownapp_returnaddress">Omleidingsadres dat je daar opgeeft</string>
+    <string name="connection_replace_title">Gegevens vervangen</string>
+    <string name="t_connection_signin_footer_2a47">HealthLog opent in de browser. Log daar in met hetzelfde account als hier en koppel %1$s.</string>
+    <string name="t_connection_signin_footer_account_65df">HealthLog opent in de browser. Zorg dat je daar bent ingelogd als %2$s en koppel %1$s.</string>
+    <string name="t_connection_signin_nothing_6ff1">Er is hier nog geen koppeling aangekomen. Als je %1$s in de browser hebt gekoppeld, was je daar misschien met een ander account ingelogd.</string>
     <string name="consent_documentprocessing_server">Als je document-AI gebruikt, kunnen bewaarde documenten, gescande pagina\'s en de daaruit herkende OCR-tekst naar je server en de daar ingestelde AI-aanbieder worden gestuurd.</string>
     <string name="consent_documentprocessing_userchosen">Als je document-AI gebruikt, kunnen bewaarde documenten, gescande pagina\'s en de daaruit herkende OCR-tekst rechtstreeks naar je gekozen aanbieder worden gestuurd.</string>
     <string name="consent_legal_article9">Door op Accepteren te tikken, geef je uitdrukkelijke toestemming op grond van art. 9, lid 2, onder a AVG voor de verwerking van deze bijzondere categorie (gezondheids)gegevens. Je kunt deze toestemming altijd intrekken.</string>
@@ -2244,6 +2270,8 @@
     <string name="t_custommetric_entry_target_hint_3aaf">Doelbereik: %1$s</string>
     <string name="custommetric_entry_value">Waarde</string>
     <string name="custommetric_entry_value_section">Waarde</string>
+    <string name="custommetric_link_gone">Deze meting bestaat niet meer</string>
+    <string name="custommetric_link_gone_message">Kies een andere in de instellingen van de widget.</string>
     <string name="custommetric_list_footer">Eigen metingen worden niet met Apple Health gesynchroniseerd. Ze tellen alleen mee in de verbandanalyse als je dat bij de meting aanzet.</string>
     <string name="custommetric_list_subtitle">Houd waarden bij die je zelf definieert</string>
     <string name="custommetric_list_title">Eigen metingen</string>
@@ -2527,6 +2555,7 @@
     <string name="daily_action_checkinadjust">Aanpassen</string>
     <string name="daily_action_checkinkeep">Aanhouden</string>
     <string name="daily_action_checkinletgo">Loslaten</string>
+    <string name="daily_action_discard">Verwijder</string>
     <string name="daily_action_later">Later</string>
     <string name="daily_action_learnmore">Meer</string>
     <string name="daily_action_logdose">Innemen</string>
@@ -2536,6 +2565,7 @@
     <string name="daily_action_rate">Beoordeel</string>
     <string name="daily_action_reconnect">Opnieuw verbinden</string>
     <string name="daily_action_reconnectshort">Verbinden</string>
+    <string name="daily_action_save">Opslaan</string>
     <string name="daily_action_setup">Instellen</string>
     <string name="daily_action_signin">Aanmelden</string>
     <string name="daily_action_viewappointment">Bezoek bekijken</string>
@@ -2624,13 +2654,10 @@
     <string name="demo_more_title">Demo</string>
     <string name="demo_unavailable_message">Verbind je eigen HealthLog om dit te gebruiken.</string>
     <string name="demo_unavailable_title">Niet beschikbaar in de demo</string>
-    <string name="devices_add_supported_title">Ondersteund:</string>
-    <string name="devices_dualwrite_footnote">Metingen van gekoppelde apparaten komen automatisch in je account en in Apple Health terecht. Elke andere meter bereikt HealthLog via de eigen app en Apple Health.</string>
-    <string name="devices_supported_omron">Omron-bloeddrukmeters</string>
     <string name="devices_vendorapp_brands">Bijvoorbeeld OMRON connect, Withings of Beurer HealthManager Pro. Elke app die bloeddruk naar Apple Health schrijft, werkt.</string>
     <string name="devices_vendorapp_healthlink">Toegang tot Apple Health</string>
     <string name="devices_vendorapp_row_subtitle">Omron, Withings, Beurer en andere, via Apple Health</string>
-    <string name="devices_vendorapp_row_title">Elke meter met een eigen app</string>
+    <string name="devices_vendorapp_row_title">Bloeddrukmeters</string>
     <string name="devices_vendorapp_step_measure">Meet met je meter en de bijbehorende app.</string>
     <string name="devices_vendorapp_step_pickup">HealthLog haalt de metingen op uit Apple Health.</string>
     <string name="devices_vendorapp_step_write">Sta in die app toe dat bloeddruk naar Apple Health wordt geschreven.</string>
@@ -2768,6 +2795,23 @@
     <string name="documents_read_outputlimit">Het lezen is gestopt voordat er één waarde volledig was. Probeer een document met minder pagina\'s.</string>
     <string name="documents_read_readerbusy">Het lezen van documenten is nu druk bezet. Probeer het over een minuut opnieuw.</string>
     <string name="documents_read_toolarge">Dit document is te groot of te complex om te lezen. Het bestand zelf is in orde en blijft te openen.</string>
+    <string name="documents_review_approve">Overnemen</string>
+    <string name="documents_review_confirmfailed">Je controle kon niet worden opgeslagen. Probeer het opnieuw.</string>
+    <string name="documents_review_decision">Beslissing</string>
+    <string name="documents_review_empty">Er valt niets meer te controleren</string>
+    <string name="documents_review_failgeneric">Dit kon niet worden opgeslagen. Probeer het opnieuw.</string>
+    <string name="documents_review_failunitmismatch">De eenheid past niet bij deze biomarker. Wijzig de eenheid of kies een andere biomarker.</string>
+    <string name="documents_review_failunitrequired">Een getal heeft een eenheid nodig.</string>
+    <string name="documents_review_failunknownmarker">Deze biomarker bestaat niet meer. Kies een andere.</string>
+    <string name="documents_review_hint">Er wordt niets overgenomen voordat je het hier bevestigt. Wat je openlaat, blijft staan om later te controleren.</string>
+    <string name="documents_review_later">Openlaten</string>
+    <string name="documents_review_medicationnote">Wordt toegevoegd als medicatie zo nodig, zonder herinneringen.</string>
+    <string name="documents_review_missing">Vul een naam en een uitslag in.</string>
+    <string name="documents_review_needscheck">Vergelijk dit met het document voordat je het overneemt.</string>
+    <plurals name="t_documents_review_open_9460"><item quantity="one">%1$s gelezen gegeven controleren</item><item quantity="other">%1$s gelezen gegevens controleren</item></plurals>
+    <string name="documents_review_reject">Weggooien</string>
+    <string name="t_documents_review_statedrange_e582">Bereik volgens het document: %1$s</string>
+    <string name="documents_review_title">Gegevens controleren</string>
     <string name="documents_selection_clear">Selectie wissen</string>
     <string name="documents_selection_count">%1$s geselecteerd</string>
     <string name="documents_selection_done">Gereed</string>
@@ -2873,13 +2917,14 @@
     <string name="environment_coverage_section">Weergegevens</string>
     <string name="environment_empty_subtitle">Stel in de webinstellingen een thuislocatie in, zodat weergegevens worden vastgelegd.</string>
     <string name="environment_empty_title">Nog geen omgevingsgegevens</string>
-    <plurals name="t_environment_fetchfailed_many_8bc3"><item quantity="one">De laatste %1$s weerupdates op de achtergrond zijn mislukt, het laatst %2$s.</item><item quantity="other">De laatste %1$s weerupdates op de achtergrond zijn mislukt, het laatst %2$s.</item></plurals>
+    <string name="t_environment_fetchfailed_many_8bc3">De laatste %1$s weerupdates op de achtergrond zijn mislukt, het laatst %2$s.</string>
     <string name="t_environment_fetchfailed_one_5b7a">De laatste weerupdate op de achtergrond is mislukt (%1$s).</string>
     <string name="environment_home_section">Thuislocatie</string>
     <string name="t_environment_home_since_597b">Actief sinds %1$s</string>
     <string name="environment_home_unnamed">Naamloze locatie</string>
     <string name="environment_list_title">Omgeving</string>
     <string name="environment_movement_away">Tijd buitenshuis</string>
+    <string name="environment_movement_connect">Dawarich koppelen</string>
     <string name="environment_movement_dayempty">Voor deze dag zijn er geen waarden.</string>
     <string name="environment_movement_distance_driving">Waarvan met de auto</string>
     <string name="environment_movement_distance_total">Afstand</string>
@@ -2887,7 +2932,7 @@
     <string name="environment_movement_error">De bewegingsgegevens konden niet worden geladen.</string>
     <string name="environment_movement_nextday">Volgende dag</string>
     <string name="environment_movement_nodata">Nog geen bewegingsgegevens.</string>
-    <string name="environment_movement_notconnected">Dawarich kun je op het web koppelen.</string>
+    <string name="environment_movement_notconnected">Met Dawarich zie je hier je routes en plaatsen.</string>
     <string name="environment_movement_places">Bezochte plaatsen</string>
     <string name="environment_movement_previousday">Vorige dag</string>
     <string name="environment_movement_section">Onderweg</string>
@@ -3033,8 +3078,13 @@
     <string name="glp1_sideeffect_entry_lowenergy">Weinig energie</string>
     <string name="glp1_sideeffect_entry_lowmood">Sombere stemming</string>
     <string name="glp1_sideeffect_entry_nausea">Misselijkheid</string>
+    <string name="glp1_sideeffect_entry_other">Overig</string>
+    <string name="glp1_sideeffect_entry_skinreaction">Huidreactie</string>
     <string name="glp1_sideeffect_entry_vomiting">Braken</string>
+    <string name="glp1_sideeffect_error_noterequired">Dit item heeft een korte notitie nodig.</string>
     <string name="glp1_sideeffect_kind_unknown">Niet herkend</string>
+    <string name="glp1_sideeffect_note_required">Beschrijf kort wat je hebt gemerkt</string>
+    <string name="glp1_sideeffect_note_unreadable">Notitie niet leesbaar</string>
     <string name="glp1_sideeffect_severity_mild">Licht</string>
     <string name="glp1_sideeffect_severity_moderate">Matig</string>
     <string name="glp1_sideeffect_severity_severe">Ernstig</string>
@@ -3051,6 +3101,7 @@
     <string name="glp1_site_offers_footer">Deze plekken stonden alleen op dit apparaat. Tik op een plek om hem bij de bijbehorende dosis in te vullen.</string>
     <string name="glp1_site_setonlastinjection">Bij laatste injectie invullen</string>
     <string name="glp1_titration_date_label">Datum</string>
+    <string name="t_glp1_titration_dose_header_bd4e">Dosis (%1$s)</string>
     <string name="glp1_titration_dose_placeholder">bijv. 7,5</string>
     <string name="glp1_titration_section_label">Titratie</string>
     <string name="glucose_context_random">Willekeurig</string>
@@ -3588,14 +3639,14 @@
     <string name="insights_ecg_crosslink_title">ECG-opnamen</string>
     <string name="insights_ecg_disclaimer">Dit is de uitslag die je opnameapparaat heeft gegeven. HealthLog leest of interpreteert geen ECG-opnamen.</string>
     <string name="insights_ecg_empty_body">Hier staat nog niets omdat er nog geen ecg-opname bij HealthLog is aangekomen, niet omdat er geen bestaat.</string>
-    <string name="insights_ecg_empty_cta">Naar Apple Health-import</string>
+    <string name="insights_ecg_empty_cta">Archief importeren</string>
     <string name="insights_ecg_empty_pathstep1">Exporteer in de Gezondheid-app je volledige archief (export.zip).</string>
     <string name="insights_ecg_empty_pathstep2">Upload dat archief in HealthLog via Instellingen &gt; Koppelingen &gt; Apple Health-import.</string>
     <string name="insights_ecg_empty_pathstep3">HealthLog leest de ecg-bestanden uit het archief. Wat er is binnengekomen, zie je direct bij de import.</string>
     <string name="insights_ecg_empty_pathtitle">Ecg\'s uit het Apple Health-archief</string>
     <string name="insights_ecg_empty_title">Nog geen ECG geüpload</string>
     <string name="insights_ecg_empty_uploadoff">Het overnemen van nieuwe ECG\'s uit Apple Health is uitgeschakeld.</string>
-    <string name="insights_ecg_empty_uploadoffcta">Naar Apple Health</string>
+    <string name="insights_ecg_empty_uploadoffcta">Naar de schakelaar</string>
     <string name="insights_ecg_info_about">De ECG-opnamen van je apparaat, met de uitslag die het apparaat zelf heeft gegeven. HealthLog toont opname en uitslag alleen en beoordeelt ze niet. Tik op een opname om de curve te zien.</string>
     <string name="insights_ecg_loaderror">Kan je ECG-opnamen niet laden.</string>
     <string name="insights_ecg_meta_averageheartrate">Gemiddelde hartslag</string>
@@ -3631,7 +3682,7 @@
     <string name="t_insights_intraday_a11y_withbaseline_b4ad">%1$s metingen tussen %2$s. Rustreferentie %3$s bpm.</string>
     <string name="insights_intraday_baseline">Rust</string>
     <string name="insights_intraday_caption">Je hartslag gedurende de dag, gemiddeld per 10 minuten.</string>
-    <plurals name="t_insights_intraday_coverage_many_8a60"><item quantity="one">Gebaseerd op %1$s metingen verspreid over %2$s u.</item><item quantity="other">Gebaseerd op %1$s metingen verspreid over %2$s u.</item></plurals>
+    <string name="t_insights_intraday_coverage_many_8a60">Gebaseerd op %1$s metingen verspreid over %2$s u.</string>
     <string name="t_insights_intraday_coverage_one_cc25">Gebaseerd op 1 meting verspreid over %1$s u.</string>
     <string name="insights_intraday_empty">Nog niet genoeg hartslagmetingen voor deze dag om het verloop te tonen.</string>
     <string name="insights_intraday_hourlynote">Je ziet het uurgemiddelde van deze dag. Recente dagen tonen de volledige details per 10 minuten.</string>
@@ -3651,7 +3702,7 @@
     <string name="insights_laboverlay_choose">Labuitslag tonen</string>
     <string name="t_insights_laboverlay_empty_876a">Geen waarde voor %1$s in deze periode.</string>
     <string name="insights_laboverlay_error">De labuitslag kon niet worden geladen.</string>
-    <plurals name="t_insights_laboverlay_excluded_310c"><item quantity="one">%1$s waarden in een andere eenheid zijn niet ingetekend.</item><item quantity="other">%1$s waarden in een andere eenheid zijn niet ingetekend.</item></plurals>
+    <string name="t_insights_laboverlay_excluded_310c">%1$s waarden in een andere eenheid zijn niet ingetekend.</string>
     <string name="insights_laboverlay_excluded_one">1 waarde in een andere eenheid is niet ingetekend.</string>
     <string name="insights_laboverlay_nomarkers">Nog geen labuitslagen met een getal</string>
     <string name="insights_laboverlay_none">Geen</string>
@@ -3719,7 +3770,7 @@
     <string name="insights_overview_review_month">Deze maand</string>
     <string name="insights_overview_review_title">Terugblik</string>
     <string name="insights_overview_review_week">Deze week</string>
-    <plurals name="t_insights_provenance_1b1c"><item quantity="one">Uit %1$s van de afgelopen %2$s dagen</item><item quantity="other">Uit %1$s van de afgelopen %2$s dagen</item></plurals>
+    <plurals name="t_insights_provenance_1b1c"><item quantity="one">Uit %1$s van de afgelopen dag</item><item quantity="other">Uit %1$s van de afgelopen %2$s dagen</item></plurals>
     <string name="t_insights_provenance_recovery_device_188e">overgenomen uit %1$s</string>
     <string name="insights_provenance_recovery_hrv">geschat op basis van je hartslagvariabiliteit</string>
     <string name="insights_provenance_recovery_whoop">overgenomen van je WHOOP-herstelscore</string>
@@ -3754,8 +3805,10 @@
     <string name="insights_sametimebaseline_today">Vandaag</string>
     <string name="insights_sametimebaseline_typical">Gebruikelijk</string>
     <string name="t_insights_score_laston_7033">Laatst %1$s op %2$s</string>
+    <string name="insights_score_onlylowers">Kan de score alleen verlagen</string>
+    <string name="insights_score_rest">Overige waarden</string>
     <string name="t_insights_score_valuesfrom_444e">Waarden van %1$s</string>
-    <plurals name="t_insights_scoredetail_bars_summary_c1c2"><item quantity="one">%1$s dagwaarden, de gekozen dag gemarkeerd</item><item quantity="other">%1$s dagwaarden, de gekozen dag gemarkeerd</item></plurals>
+    <string name="t_insights_scoredetail_bars_summary_c1c2">%1$s dagwaarden, de gekozen dag gemarkeerd</string>
     <string name="t_insights_scoredetail_coverage_bf03">%1$s van %2$s waarden</string>
     <string name="t_insights_scoredetail_fastingglucose_56ef">Nuchtere glucose: %1$s %2$s</string>
     <string name="insights_scoredetail_method">Berekening</string>
@@ -3905,7 +3958,7 @@
     <string name="integration_disconnect_confirm_action">Ontkoppelen</string>
     <string name="integration_disconnect_confirm_message">Toekomstige synchronisaties stoppen. Metingen die al zijn geïmporteerd, blijven in je geschiedenis staan.</string>
     <string name="t_integration_disconnect_confirm_title_8e8b">%1$s ontkoppelen?</string>
-    <string name="integration_fitbit_retired_datastays">Alles wat al is geïmporteerd, blijft bewaard. Google Health leest dezelfde Fitbit- en Pixel-apparaten en kun je op het web koppelen.</string>
+    <string name="integration_fitbit_retired_datastays">Alles wat al is geïmporteerd, blijft bewaard. Google Health leest dezelfde Fitbit- en Pixel-apparaten en kun je onder Koppelingen koppelen.</string>
     <string name="t_integration_fitbit_retired_ended_aba2">Google heeft de Fitbit-koppeling op %1$s uitgeschakeld. Deze verbinding synchroniseert niet meer.</string>
     <string name="integration_fitbit_retired_endednodate">Google heeft de Fitbit-koppeling uitgeschakeld. Deze verbinding synchroniseert niet meer.</string>
     <string name="t_integration_fitbit_retired_ending_f5ed">Google schakelt de Fitbit-koppeling op %1$s uit. Vanaf dan synchroniseert deze verbinding niet meer.</string>
@@ -3990,11 +4043,13 @@
     <string name="t_integration_overview_when_date_c69f">%1$s, %2$s</string>
     <string name="t_integration_overview_when_today_73c1">vandaag, %1$s</string>
     <string name="t_integration_overview_when_yesterday_85cf">gisteren, %1$s</string>
+    <string name="integration_sync_alreadyrunning">Je gegevens worden al opgehaald.</string>
     <string name="integration_sync_button">Nu synchroniseren</string>
     <string name="integration_sync_empty">Klaar. Er was daar niets nieuws.</string>
     <string name="integration_sync_failed">De synchronisatie is niet gelukt. Probeer het later opnieuw.</string>
     <string name="integration_sync_nothinglanded">Niets geïmporteerd. Er ging daar iets mis bij het ophalen.</string>
     <plurals name="t_integration_sync_partial_0d22"><item quantity="one">%1$s nieuwe registratie geïmporteerd. De rest is daar niet goed doorgekomen.</item><item quantity="other">%1$s nieuwe registraties geïmporteerd. De rest is daar niet goed doorgekomen.</item></plurals>
+    <string name="integration_sync_queued">Je gegevens worden zo opgehaald.</string>
     <string name="integration_sync_ratelimited">Dat heb je net al gedaan. Over ongeveer een minuut werkt het weer.</string>
     <plurals name="integration_sync_ratelimited_seconds"><item quantity="one">Dat heb je net al gedaan. Over %1$s seconde werkt het weer.</item><item quantity="other">Dat heb je net al gedaan. Over %1$s seconden werkt het weer.</item></plurals>
     <plurals name="t_integration_sync_success_2ac8"><item quantity="one">Klaar. %1$s nieuwe registratie geïmporteerd.</item><item quantity="other">Klaar. %1$s nieuwe registraties geïmporteerd.</item></plurals>
@@ -4035,6 +4090,7 @@
     <string name="intents_moduleoff_glucose">Bloedglucose staat uit in HealthLog. Je kunt het aanzetten via Instellingen, Modules.</string>
     <string name="intents_moduleoff_medications">Medicatie staat uit in HealthLog. Je kunt het aanzetten via Instellingen, Modules.</string>
     <string name="intents_moduleoff_mood">Stemming staat uit in HealthLog. Je kunt het aanzetten via Instellingen, Modules.</string>
+    <string name="intents_nextdose_earlieropen">Een eerdere dosis staat nog open. Je kunt die in HealthLog invullen.</string>
     <string name="intents_queued_ratelimited">Opgeslagen. Het wordt zo automatisch verstuurd.</string>
     <string name="intents_unit_celsius">graden Celsius</string>
     <string name="intents_unit_fahrenheit">graden Fahrenheit</string>
@@ -4155,6 +4211,7 @@
     <string name="labs_detail_source">Bron</string>
     <string name="labs_edit_action">Bewerken</string>
     <string name="labs_edit_linked_section">Gekoppelde biomarker</string>
+    <string name="labs_edit_note_loadfailed">Je eerdere notitie kon niet worden geladen. Wat je hier schrijft, vervangt die.</string>
     <string name="labs_edit_title">Waarde wijzigen</string>
     <string name="labs_empty_subtitle">Leg een uitslag vast om die te volgen ten opzichte van het referentiebereik.</string>
     <string name="labs_empty_title">Nog geen labuitslagen</string>
@@ -4364,7 +4421,7 @@
     <string name="life_auditc_saved">Antwoorden opgeslagen</string>
     <string name="life_auditc_start">Vragen beantwoorden</string>
     <string name="life_auditc_submit">Antwoorden opslaan</string>
-    <plurals name="t_life_derived_activityminutes_8290"><item quantity="one">%1$s minuten per week.</item><item quantity="other">%1$s minuten per week.</item></plurals>
+    <plurals name="t_life_derived_activityminutes_8290"><item quantity="one">%1$s minuut per week.</item><item quantity="other">%1$s minuten per week.</item></plurals>
     <string name="life_derived_belowwho">Dat is minder dan het WHO-advies van 150 minuten per week.</string>
     <string name="life_derived_freedaysdefault">Zonder antwoord gelden zaterdag en zondag als vrije dagen.</string>
     <string name="life_derived_measuredsteps">Je gemeten stappen gaan voor; dit antwoord geeft extra context.</string>
@@ -4527,16 +4584,21 @@
     <string name="t_m_62c6">m</string>
     <string name="t_m_s_cf54">m/s</string>
     <string name="t_ml_kg_min_badb">mL/kg/min</string>
+    <string name="measure_error_timetaken">Op dit tijdstip staat al een meting. Kies een andere tijd.</string>
     <string name="t_measure_lastvalue_e526">Laatst %1$s, %2$s</string>
     <string name="measure_lastvaluedeviates">Flink anders dan je vorige meting. Klopt dat?</string>
     <string name="t_measure_receipt_saved_4592">%1$s %2$s opgeslagen</string>
     <string name="measure_saveandnext">Opslaan en volgende</string>
     <string name="t_measure_saveandnext_then_1b1f">Daarna: %1$s</string>
+    <string name="measurement_background_hint">Tik dubbel voor meer over deze meting</string>
     <string name="measurement_error_notserializable">%1$s kan niet handmatig worden ingevoerd. Deze waarde wordt alleen via Apple Health vastgelegd.</string>
     <string name="measurement_form_recordedat_label">Vastgelegd op</string>
     <string name="measurement_form_recordedat_section">Tijdstip</string>
     <string name="measurement_readonly_aggregate">Een samenvatting van meerdere metingen. Deze kan hier niet worden bewerkt.</string>
     <string name="measurement_readonly_explain">Komt van een gekoppelde bron en kan hier daarom niet worden bewerkt.</string>
+    <string name="measurement_recording_active">opgenomen tijdens een activiteit</string>
+    <string name="measurement_recording_automatic">automatisch opgenomen</string>
+    <string name="measurement_recording_manual">handmatig ingevoerd</string>
     <string name="measurement_reminder_action_done">Gereed</string>
     <string name="measurement_reminder_footer">Staat dit aan, dan herinnert HealthLog je niet meer op je Apple-apparaten en plant de app ook geen eigen herinnering. E-mail, Telegram en je andere kanalen lopen door.</string>
     <string name="measurement_reminder_title">Controleherinnering</string>
@@ -4562,6 +4624,7 @@
     <string name="measurements_shorttypeaudioexposureevent">Melding hard geluid</string>
     <string name="measurements_shorttypeaudioexposureheadphone">Geluidsblootstelling (koptelefoon)</string>
     <string name="measurements_shorttypeaverageheartrate">Gem. hartslag</string>
+    <string name="measurements_shorttypebloodpressure">Bloeddruk</string>
     <string name="measurements_shorttypebodymassindex">BMI</string>
     <string name="measurements_shorttypebodytemperaturedeviation">Temp.-afwijking</string>
     <string name="measurements_shorttypebreathingdisturbanceevent">Ademstoornis</string>
@@ -4587,10 +4650,12 @@
     <string name="measurements_shorttyperunningstridelength">Paslengte bij hardlopen</string>
     <string name="measurements_shorttyperunningverticaloscillation">Verticale oscillatie</string>
     <string name="measurements_shorttypesciscore">SCI-score</string>
-    <string name="measurements_shorttypesixminutewalkdistance">Afstand 6 min wandelen</string>
+    <string name="measurements_shorttypesixminutewalkdistance">Afstand 6 min wandelen</string>
     <string name="measurements_shorttypeskintemperature">Huidtemperatuur</string>
     <string name="measurements_shorttypesleepneed">Slaapbehoefte</string>
     <string name="measurements_shorttypestairascentspeed">Snelheid trap op</string>
+    <string name="measurements_shorttypestrainscore">Belasting</string>
+    <string name="measurements_shorttypestressscore">Stress</string>
     <string name="measurements_shorttypetimeindaylight">Tijd in daglicht</string>
     <string name="measurements_shorttypetotalbodywater">Lichaamswater</string>
     <string name="measurements_shorttypewaistcircumference">Middelomtrek</string>
@@ -4618,6 +4683,8 @@
     <string name="measurements_unit_insulinunits">IE</string>
     <string name="measurements_unit_puffs">pufjes</string>
     <string name="t_measurements_weekheader_2f08">Week %1$s</string>
+    <string name="med_action_not_saved_body">Je antwoord op de herinnering kon niet worden opgeslagen. Open HealthLog en vul het daar in.</string>
+    <string name="med_action_not_saved_title">Niet opgeslagen</string>
     <string name="med_add_title">Medicijn toevoegen</string>
     <string name="med_already_taken">Al ingenomen</string>
     <string name="med_already_taken_source_apple_health">Apple Health</string>
@@ -4753,6 +4820,7 @@
     <string name="med_injection_site_thigh_right">Rechterdij</string>
     <string name="med_injection_site_unknown">Onbekende plek</string>
     <string name="med_injection_track_toggle">Injectieplaatsen bijhouden</string>
+    <string name="med_intake_error_notsaved">Deze inname is niet opgeslagen. Voer haar opnieuw in.</string>
     <string name="med_intake_error_nottracked">Inname wordt voor dit medicijn niet bijgehouden, dus de dosis is niet opgeslagen. Je kunt het bijhouden inschakelen in de instellingen van het medicijn.</string>
     <string name="med_intake_force_slot_invalid">Op die dag is er op dit tijdstip geen dosis. Leg het vast als extra dosis.</string>
     <string name="med_intake_force_slot_occupied">Voor deze dosis is al een inname vastgelegd. Bewerk of verwijder die eerst.</string>
@@ -4766,8 +4834,10 @@
     <string name="med_intake_form_extra_dose_not_for">Telt als extra dosis, niet voor de dosis van %1$s.</string>
     <string name="med_intake_form_medication">Medicijn</string>
     <string name="med_intake_form_outcome">Wat er gebeurde</string>
+    <string name="med_intake_form_skip_unknown">De innames van deze dag kunnen nu niet worden geladen, dus kun je er hier geen overslaan.</string>
     <string name="med_intake_form_skips">Slaat de dosis van %1$s over.</string>
     <string name="med_intake_form_time">Tijdstip</string>
+    <string name="med_intake_form_unresolved">Telt voor de juiste inname zodra de invoer is verzonden.</string>
     <string name="med_inventory_container_ampoule">Ampul</string>
     <string name="med_inventory_container_blister">Blister</string>
     <string name="med_inventory_container_bottle">Fles</string>
@@ -4874,6 +4944,7 @@
     <string name="t_med_plan_rhythm_monthly_a7cf">Maandelijks op dag %1$s</string>
     <string name="t_med_plan_rhythm_monthlydays_2c31">Maandelijks op dag %1$s</string>
     <plurals name="t_med_plan_rhythm_rolling_3f3a"><item quantity="one">%1$s dag na elke inname</item><item quantity="other">%1$s dagen na elke inname</item></plurals>
+    <string name="med_plan_rhythm_unreadable">Ritme niet leesbaar</string>
     <string name="t_med_plan_rhythm_until_0d86">%1$s tot en met %2$s</string>
     <plurals name="t_med_plan_rhythm_weeksoff_a1da"><item quantity="one">%1$s week pauze</item><item quantity="other">%1$s weken pauze</item></plurals>
     <plurals name="t_med_plan_rhythm_weekson_c254"><item quantity="one">%1$s week innemen</item><item quantity="other">%1$s weken innemen</item></plurals>
@@ -4964,7 +5035,7 @@
     <string name="med_wirkung_adherence_title">Therapietrouw</string>
     <string name="med_wirkung_autocorrelationcaveat">De dagwaarden hangen sterk af van de vorige dag, dus de vergelijking is minder zeker dan ze lijkt.</string>
     <string name="med_wirkung_axis_date">Datum</string>
-    <plurals name="med_wirkung_beforeafter_counts"><item quantity="one">Gebaseerd op %1$s metingen ervoor en %2$s sindsdien.</item><item quantity="other">Gebaseerd op %1$s metingen ervoor en %2$s sindsdien.</item></plurals>
+    <string name="med_wirkung_beforeafter_counts">Gebaseerd op %1$s metingen ervoor en %2$s sindsdien.</string>
     <string name="med_wirkung_beforeafter_meanafter">Ø sindsdien</string>
     <string name="med_wirkung_beforeafter_meanbefore">Ø ervoor</string>
     <string name="med_wirkung_beforeafter_needafter">Nog niet genoeg metingen sinds de start. Om te kunnen vergelijken zijn er ongeveer %1$s weken ervoor en erna nodig.</string>
@@ -5278,7 +5349,7 @@
     <string name="mood_list_showfewer">Minder tonen</string>
     <string name="mood_list_showmore">Meer tonen</string>
     <string name="t_mood_patterns_bestweekday_3015">%1$s is meestal je beste dag (%2$s tegenover %3$s op de andere dagen).</string>
-    <plurals name="t_mood_patterns_days_f5b9"><item quantity="one">%1$s en %2$s dagen</item><item quantity="other">%1$s en %2$s dagen</item></plurals>
+    <string name="t_mood_patterns_days_f5b9">%1$s en %2$s dagen</string>
     <string name="t_mood_patterns_delayedtaghigher_e646">De dag na ‘%1$s’ is je stemming meestal beter (%2$s tegenover %3$s anders).</string>
     <string name="t_mood_patterns_delayedtaglower_fad8">De dag na ‘%1$s’ is je stemming meestal minder goed (%2$s tegenover %3$s anders).</string>
     <string name="t_mood_patterns_multipleentrieshigher_a7bb">Op dagen dat je meer dan eens iets vastlegt, is je stemming meestal beter (%1$s tegenover %2$s op dagen met één registratie).</string>
@@ -5305,7 +5376,7 @@
     <string name="mood_source_notification">Melding</string>
     <string name="mood_stability_band_unknown">Niet ingedeeld</string>
     <string name="mood_stability_band_veryvariable">Zeer wisselend</string>
-    <plurals name="mood_stability_caption"><item quantity="one">%1$s over %2$s dagen</item><item quantity="other">%1$s over %2$s dagen</item></plurals>
+    <plurals name="mood_stability_caption"><item quantity="one">%1$s over %2$s dag</item><item quantity="other">%1$s over %2$s dagen</item></plurals>
     <string name="mood_tag_alcohol">alcohol</string>
     <string name="mood_tag_alone">alleen</string>
     <string name="mood_tag_angry">boos</string>
@@ -5877,6 +5948,7 @@
     <string name="profile_formats_header">Datum en tijd</string>
     <string name="profile_rejected_field_email">E-mailadres</string>
     <string name="profile_rejected_field_locale">Taal</string>
+    <string name="profile_rejected_field_other">Een gegeven</string>
     <string name="profile_rejected_field_timezone">Tijdzone</string>
     <string name="t_profile_rejected_line_d4e1">%1$s is niet opgeslagen: %2$s</string>
     <string name="profile_rejected_reason_dateofbirth">Kies een geldige datum die niet in de toekomst ligt.</string>
@@ -6071,8 +6143,10 @@
     <string name="report_leaf_medication_administrations">Elke vastgelegde dosis</string>
     <string name="report_leaf_medication_compliance">Therapietrouw</string>
     <string name="report_leaf_medication_list">Medicatielijst</string>
+    <string name="report_leaf_medication_side_effects">Bijwerkingen per medicijn</string>
     <string name="report_leaf_mood">Stemming</string>
     <string name="report_leaf_patient_identity">Naam, geboortedatum, geslacht, lengte</string>
+    <string name="report_leaf_visit_questions">Vragen voor het bezoek</string>
     <string name="report_selection_count">%1$s van %2$s geselecteerd</string>
     <string name="report_selection_loading">Selectielijst laden…</string>
     <string name="report_selection_novocabulary">Je server heeft geen keuzelijst gestuurd, dus hier valt niets te kiezen.</string>
@@ -6102,7 +6176,20 @@
     <string name="resetdata_title">Gezondheidsgegevens resetten</string>
     <string name="t_respiratory_rate_d55f">ademhalingsfrequentie</string>
     <string name="t_resting_heart_rate_149e">rusthartslag</string>
+    <string name="retiredcuff_notice_body">HealthLog maakt niet meer zelf verbinding met je bloeddrukmeter. Sta de app van je meter, zoals OMRON connect, toe bloeddruk naar Apple Health te schrijven, dan blijven nieuwe metingen hier binnenkomen.</string>
+    <string name="retiredcuff_notice_handedover">De metingen die nog wachtten, zijn opgeslagen. Nieuwe komen binnen zodra de app van je meter, zoals OMRON connect, bloeddruk naar Apple Health mag schrijven.</string>
+    <string name="retiredcuff_notice_title">Bloeddruk komt nu via Apple Health</string>
+    <string name="t_retiredcuff_question_body_2838">Je meter heeft deze metingen gestuurd, maar ze zijn niet opgeslagen: %1$s. Sla ze alleen op als ze van jou zijn.</string>
+    <string name="retiredcuff_question_title">Bloeddrukmetingen opslaan?</string>
+    <string name="retiredcuff_whose_body">Op deze iPhone staan metingen van een bloeddrukmeter die ermee gekoppeld was. Open ze alleen als ze van jou zijn.</string>
+    <string name="retiredcuff_whose_title">Was dit jouw bloeddrukmeter?</string>
     <string name="t_rising_824d">stijgend</string>
+    <string name="search_narrow">Misschien is er meer. Met een preciezer woord vind je het.</string>
+    <string name="search_other">Overige items</string>
+    <string name="search_scope">Bezoeken, documenten, ziektes, vaccinaties en meer</string>
+    <string name="search_title">Zoeken</string>
+    <string name="search_unavailable">Hier kun je niet zoeken.</string>
+    <string name="search_waiting">Het zoeken gaat zo verder</string>
     <string name="seizures_answer_no">Nee</string>
     <string name="seizures_answer_yes">Ja</string>
     <string name="seizures_certainty_confirmed">Aanval</string>
@@ -6628,6 +6715,7 @@
     <string name="t_settings_hkdiag_held_reason_module_d92a">Module uitgeschakeld op de server: %1$s</string>
     <string name="settings_hkdiag_held_reason_not_recorded">De weigering kan niet op dit apparaat worden bewaard</string>
     <string name="t_settings_hkdiag_held_reason_refused_4698">Geweigerd door de server (status %1$s)</string>
+    <string name="settings_hkdiag_held_reason_unconfirmed">Te lang zonder verbinding</string>
     <string name="settings_hkdiag_held_reason_unmappable">De server kent dit type nog niet</string>
     <string name="settings_hkdiag_held_resend">Opnieuw versturen</string>
     <string name="t_settings_hkdiag_held_resend_result_2f2d">Opnieuw in de wachtrij: %1$s</string>
@@ -6980,6 +7068,26 @@
     <string name="settings_week_start_saturday">Zaterdag</string>
     <string name="settings_week_start_sunday">Zondag</string>
     <string name="settings_week_start_title">Eerste dag van de week</string>
+    <string name="settings_widgets_action_detail">Op Apple Watch Ultra opent één druk je invoer. Kies in de instellingen van de watch HealthLog voor de actieknop.</string>
+    <string name="settings_widgets_action_title">Actieknop</string>
+    <string name="settings_widgets_choose_detail">Houd een widget ingedrukt en wijzig hem. Daar kies je de waarden die hij toont.</string>
+    <string name="settings_widgets_choose_title">Inhoud kiezen</string>
+    <string name="settings_widgets_control_detail">Druk op de zijknop, wijzig het bedieningspaneel en voeg ‘Vastleggen’ toe. Je kiest welke invoer opent, bijvoorbeeld bloeddruk.</string>
+    <string name="settings_widgets_control_title">Bedieningspaneel</string>
+    <string name="settings_widgets_doubletap_detail">Op nieuwere watches tik je duim en wijsvinger twee keer tegen elkaar om verder te gaan of de ingestelde waarde op te slaan. Bij een dosis opent alleen de keuze.</string>
+    <string name="settings_widgets_doubletap_title">Dubbel tikken</string>
+    <string name="settings_widgets_face_detail">Houd de wijzerplaat ingedrukt, wijzig hem en kies HealthLog als complicatie.</string>
+    <string name="settings_widgets_face_title">Wijzerplaat</string>
+    <string name="settings_widgets_home_detail">Houd een lege plek ingedrukt en voeg een widget van HealthLog toe.</string>
+    <string name="settings_widgets_home_title">Beginscherm</string>
+    <string name="settings_widgets_lock_detail">Houd het toegangsscherm ingedrukt, pas het aan en voeg HealthLog toe onder de tijd.</string>
+    <string name="settings_widgets_lock_title">Toegangsscherm</string>
+    <string name="settings_widgets_phone">iPhone en iPad</string>
+    <string name="settings_widgets_rings">Mijn ringen</string>
+    <string name="settings_widgets_rings_subtitle">Zo ziet de widget eruit met je waarden.</string>
+    <string name="settings_widgets_subtitle">Instellen, kiezen, sneller vastleggen</string>
+    <string name="settings_widgets_title">Widgets en watch</string>
+    <string name="settings_widgets_watch_requirement">Voor het bedieningspaneel en de actieknop is watchOS 26 nodig.</string>
     <string name="setup_areas_activity">Activiteit en trainingen</string>
     <string name="setup_areas_bloodpressure">Bloeddruk</string>
     <string name="setup_areas_body">Kies er zoveel als je wilt; ze bepalen welke modules aan staan.</string>
@@ -7099,7 +7207,7 @@
     <string name="sidebar_section_findings">Uitslagen</string>
     <string name="t_sleep_duration_3aa8">slaapduur</string>
     <string name="t_sleep_efficiency_5a1c">slaapefficiëntie</string>
-    <plurals name="t_sleep_average_caption_7282"><item quantity="one">Gemiddelde slaap over %1$s nachten</item><item quantity="other">Gemiddelde slaap over %1$s nachten</item></plurals>
+    <plurals name="t_sleep_average_caption_7282"><item quantity="one">Gemiddelde slaap over %1$s nacht</item><item quantity="other">Gemiddelde slaap over %1$s nachten</item></plurals>
     <plurals name="t_sleep_average_learning_1ff6"><item quantity="one">Je slaap wordt nog in kaart gebracht: tot nu toe %1$s nacht, nog %2$s nodig voor een betrouwbaar gemiddelde.</item><item quantity="other">Je slaap wordt nog in kaart gebracht: tot nu toe %1$s nachten, nog %2$s nodig voor een betrouwbaar gemiddelde.</item></plurals>
     <string name="sleep_average_title">Gemiddeld per nacht</string>
     <string name="sleep_chronotype_band_early">Ochtendtype</string>
@@ -7136,7 +7244,7 @@
     <string name="sleep_hypnogram_a11y_axis_time">Tijd</string>
     <string name="t_sleep_hypnogram_a11y_segment_a0d1">%1$s, %2$s tot %3$s</string>
     <string name="sleep_hypnogram_a11y_series">Slaapfasen</string>
-    <plurals name="t_sleep_hypnogram_a11y_summary_8654"><item quantity="one">%1$s slaapfasen van %2$s tot %3$s</item><item quantity="other">%1$s slaapfasen van %2$s tot %3$s</item></plurals>
+    <plurals name="t_sleep_hypnogram_a11y_summary_8654"><item quantity="one">%1$s slaapfase van %2$s tot %3$s</item><item quantity="other">%1$s slaapfasen van %2$s tot %3$s</item></plurals>
     <string name="sleep_hypnogram_empty">Geen slaapgegevens voor deze nacht.</string>
     <string name="sleep_hypnogram_entry_subtitle">Hypnogram van afgelopen nacht</string>
     <string name="sleep_hypnogram_entry_title">Slaapfasen bekijken</string>
@@ -7773,6 +7881,10 @@
     <string name="visits_procedures_empty">Nog geen ingreep vastgelegd</string>
     <string name="visits_procedures_title">Ingrepen en operaties</string>
     <string name="visits_questions_add">Vraag toevoegen</string>
+    <string name="visits_questions_deleted">Vraag verwijderd</string>
+    <string name="visits_questions_full">Bij een bezoek passen maximaal 50 vragen.</string>
+    <string name="visits_questions_gone">Deze vraag is op een ander apparaat verwijderd.</string>
+    <string name="visits_questions_locked">Dit bezoek staat niet meer gepland. De vragen blijven zoals ze zijn.</string>
     <string name="visits_questions_savefailed">Je vragen konden niet worden opgeslagen.</string>
     <string name="visits_questions_title">Vragen voor het bezoek</string>
     <string name="visits_restorefailed">Het bezoek kon niet worden teruggezet.</string>
@@ -7833,10 +7945,14 @@
     <string name="t_weak_481b">zwak</string>
     <string name="t_weight_0844">gewicht</string>
     <string name="whoop_status_credentialssaved">Inloggegevens opgeslagen.</string>
+    <string name="widget_health_score_configured">Eigen selectie</string>
     <string name="widget_latest_measurement_empty">Nog geen meting</string>
     <string name="widget_latest_measurement_header">Meting</string>
     <string name="t_widget_metric_empty_2329">Nog geen waarde voor %1$s</string>
-    <plurals name="t_widget_metric_trend_a11y_7513"><item quantity="one">Verloop over %1$s meetdagen</item><item quantity="other">Verloop over %1$s meetdagen</item></plurals>
+    <plurals name="t_widget_metric_trend_a11y_7513"><item quantity="one">Verloop over %1$s meetdag</item><item quantity="other">Verloop over %1$s meetdagen</item></plurals>
+    <string name="widget_ring_last_night">afgelopen nacht</string>
+    <string name="widget_ring_name_health">Gezondheid</string>
+    <string name="widget_ring_no_value">nog geen waarde</string>
     <string name="t_workout_hr_a11y_summary_0fed">Hartslag, %1$s meetpunten, van %2$s tot %3$s bpm.</string>
     <string name="workout_hr_a11y_unavailable">Hartslag niet beschikbaar</string>
     <string name="t_workout_hr_chart_summary_1ea4">%1$s hartslagwaarden, gem. %2$s bpm</string>

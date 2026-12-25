@@ -13,7 +13,7 @@ rm -rf core
 mkdir -p core/cut
 rsync -a --prune-empty-dirs --include='*/' --include='*.swift' --exclude='*' \
     --exclude='Resources/' "$ios/" core/ios/
-rm core/ios/Models/CoachInsight.swift core/ios/Repositories/PasskeyRepository.swift core/ios/Repositories/WithingsRepository.swift
+rm -f core/ios/Models/CoachInsight.swift core/ios/Repositories/PasskeyRepository.swift core/ios/Repositories/WithingsRepository.swift
 
 # The iOS package lists its sources one per line; the last block of the target.
 sed -n '/sources: \[/,/^            \]/p' "$1/Package.swift" | sed -n 's/^ *"\(.*\)",\{0,1\}$/ios\/\1/p' > core/sources

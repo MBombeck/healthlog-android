@@ -115,7 +115,6 @@
     <string name="t_account_7e1b">계정</string>
     <string name="t_achievement_2935">업적</string>
     <string name="t_achievements_74cf">업적</string>
-    <string name="t_activate_pairing_mode_on_the_device_3dd9">기기에서 페어링 모드를 켜 주세요.</string>
     <string name="t_active_9234">활성</string>
     <string name="t_active_energy_a30f">활동 에너지</string>
     <string name="t_active_links_19c3">활성 링크</string>
@@ -124,7 +123,6 @@
     <string name="t_activity_38da">활동</string>
     <string name="t_acute_training_load_f590">급성 훈련 부하</string>
     <string name="t_add_custom_tag_eed1">직접 태그 추가</string>
-    <string name="t_add_device_419d">기기 추가</string>
     <string name="t_add_measurement_cab0">측정값 추가</string>
     <string name="t_add_medication_50f2">약 추가</string>
     <string name="t_add_new_passkey_e40a">새 패스키 추가</string>
@@ -450,7 +448,6 @@
     <string name="t_dashboard_67b6">대시보드</string>
     <string name="t_data_devices_f571">데이터 및 기기</string>
     <string name="t_data_source_548c">데이터 소스</string>
-    <string name="t_data_sources_a22b">데이터 출처</string>
     <string name="t_date_99c4">날짜</string>
     <string name="t_date_time_2459">날짜와 시간</string>
     <string name="t_date_of_birth_eb4c">생년월일</string>
@@ -489,7 +486,6 @@
     <string name="t_device_health_notifications_a488">기기 건강 알림</string>
     <string name="t_device_permission_7254">기기 권한</string>
     <string name="t_device_unknown_reinstall_the_app_or_regi_8c4e">알 수 없는 기기예요. 그 기기에 HealthLog를 다시 설치하세요.</string>
-    <string name="t_devices_4ba5">기기</string>
     <string name="t_diagnostics_268f">진단</string>
     <string name="t_diarrhea_bc1b">설사</string>
     <string name="t_diastolic_5901">이완기</string>
@@ -519,9 +515,7 @@
     <string name="t_double_support_272b">양발 지지</string>
     <string name="t_double_tap_for_details_and_to_share_d442">이중 탭하여 상세 정보 보기 및 공유.</string>
     <string name="t_double_tap_for_the_breakdown_f11c">이중 탭하여 세부 내역 보기</string>
-    <string name="t_double_tap_to_clear_the_filter_41fb">이중 탭하여 필터 해제</string>
     <string name="t_double_tap_to_edit_ab2c">이중 탭하여 편집</string>
-    <string name="t_double_tap_to_filter_by_this_source_5adb">이중 탭하여 이 출처로 필터링</string>
     <string name="t_double_tap_to_hide_the_entries_bde6">이중 탭하여 기록 숨기기</string>
     <string name="t_double_tap_to_open_8177">이중 탭하여 열기</string>
     <string name="t_double_tap_to_open_detail_view_a4b0">이중 탭하여 상세 화면 열기</string>
@@ -968,7 +962,6 @@
     <string name="t_no_data_3b41">데이터 없음</string>
     <string name="t_no_data_yet_e2e1">아직 데이터가 없어요</string>
     <string name="t_no_delivery_yet_1266">아직 전송 기록 없음</string>
-    <string name="t_no_devices_paired_yet_8177">아직 페어링된 기기가 없어요.</string>
     <string name="t_no_dose_is_due_right_now_ce3d">지금 복용할 약이 없어요.</string>
     <string name="t_no_entries_02ee">기록 없음</string>
     <string name="t_no_entries_yet_84c6">아직 기록이 없어요</string>
@@ -1092,8 +1085,6 @@
     <string name="t_pwv_250c">PWV</string>
     <string name="t_pain_b94d">통증 (0-10)</string>
     <string name="t_pain_level_d831">통증 강도</string>
-    <string name="t_paired_devices_f72c">연결된 기기</string>
-    <string name="t_paired_devices_add_new_feaa">연결된 기기, 새 기기 추가</string>
     <string name="t_pangolin_b05d">Pangolin</string>
     <string name="t_partially_connected_type_s_missing_d1f7">일부 연결됨, %1$s개 유형 누락</string>
     <string name="t_passkey_904c">패스키</string>
@@ -1127,7 +1118,6 @@
     <string name="t_pinned_f20c">고정됨</string>
     <string name="t_plan_fa8e">계획</string>
     <string name="t_please_check_the_insurance_number_0cc7">보험 번호를 확인해 주세요.</string>
-    <string name="t_please_enter_a_display_name_8540">표시 이름을 입력해 주세요.</string>
     <string name="t_please_enter_a_number_3d1c">숫자를 입력해 주세요.</string>
     <string name="t_please_enter_a_server_address_ae4c">서버 주소를 입력해 주세요.</string>
     <string name="t_please_enter_a_whole_number_bef3">정수를 입력해 주세요.</string>
@@ -1729,6 +1719,8 @@
     <string name="aboutme_body_height">키</string>
     <string name="aboutme_body_heightvalue">%1$s cm</string>
     <string name="t_aboutme_body_heightvalue_imperial_f69c">%1$s ft %2$s in</string>
+    <plurals name="t_aboutme_body_heightvalue_imperial_f69c_1"><item quantity="other">%1$s</item></plurals>
+    <plurals name="t_aboutme_body_heightvalue_imperial_f69c_2"><item quantity="other">%2$s</item></plurals>
     <string name="aboutme_body_sex">생물학적 성별</string>
     <string name="aboutme_body_title">신체 정보</string>
     <string name="aboutme_body_weight">체중</string>
@@ -2003,16 +1995,17 @@
     <string name="bpweek_readings">개별 측정</string>
     <string name="bpweek_reason_cuffless">커프 없이 측정, 집계 제외</string>
     <string name="bpweek_reason_dayone">첫날, 집계 제외</string>
-    <string name="bpweek_reason_duplicate">중복, 집계 제외</string>
+    <string name="bpweek_reason_duplicate">여기서는 다른 출처의 측정이 집계돼요</string>
     <string name="bpweek_reason_extra">추가 측정, 집계 제외</string>
     <string name="bpweek_reason_other">집계 제외</string>
-    <string name="bpweek_reason_outsidepair">간격이 너무 김, 집계 제외</string>
+    <string name="bpweek_reason_outsidepair">맞는 두 번째 측정이 없음, 집계 제외</string>
     <string name="bpweek_reason_tooclose">간격이 너무 짧음, 집계 제외</string>
+    <string name="bpweek_reason_waiting">두 번째 측정을 기다리는 중</string>
     <string name="bpweek_reference">가정 측정 기준값</string>
     <string name="bpweek_reminders">하루 두 번 알림</string>
     <string name="bpweek_second">약 1분 후에 두 번째 측정</string>
     <string name="bpweek_slot_complete">2회 모두 측정</string>
-    <string name="bpweek_slot_missed">건너뜀</string>
+    <string name="bpweek_slot_missed">2회를 채우지 않음</string>
     <string name="bpweek_slot_one">1회 측정</string>
     <string name="bpweek_slot_open">지금 측정</string>
     <string name="bpweek_slot_upcoming">예정</string>
@@ -2021,6 +2014,7 @@
     <string name="bpweek_title">혈압 측정 주간</string>
     <string name="bpweek_tomorrow">내일</string>
     <string name="t_bpweek_toofew_255b">평균을 내려면 측정이 %1$s회 이상 필요해요.</string>
+    <string name="t_bpweek_toofew_parts_fda0">평균을 내려면 아침과 저녁에 각각 %1$s회 이상 측정해야 해요.</string>
     <string name="t_bpm_1072">bpm</string>
     <string name="t_br_min_65d0">br/min</string>
     <string name="t_caffeine_9251">카페인</string>
@@ -2188,6 +2182,38 @@
     <string name="compact_relative_minutes">%1$s분 전</string>
     <string name="compact_relative_now">방금</string>
     <string name="compact_relative_weeks">%1$s주 전</string>
+    <string name="t_connection_error_address_381d">이 주소는 사용할 수 없어요. 브라우저에서 %1$s을(를) 열 때 쓰는 주소를 입력하세요.</string>
+    <string name="t_connection_error_checkentries_1fcd">이 정보로는 %1$s을(를) 연결할 수 없었어요. 입력한 내용을 확인하세요.</string>
+    <string name="t_connection_error_privateaddress_d860">%1$s이(가) 사설 네트워크에 있어요. HealthLog 운영자가 먼저 허용해야 해요.</string>
+    <string name="t_connection_error_refused_5af9">%1$s에서 정보를 받아들이지 않았어요. 빠짐없이 복사했는지, 아직 유효한지 확인하세요.</string>
+    <string name="connection_error_toosoon">시도 횟수가 너무 많아요. 몇 분 후에 다시 시도하세요.</string>
+    <string name="t_connection_error_unreachable_3524">지금 %1$s에 연결할 수 없어요. 몇 분 후에 다시 시도하세요.</string>
+    <string name="connection_field_address">주소</string>
+    <string name="connection_field_key">키</string>
+    <string name="connection_field_key_prompt">키 붙여 넣기</string>
+    <string name="connection_field_keyoptional">키(선택 사항)</string>
+    <string name="connection_field_region">Garmin 서비스</string>
+    <string name="connection_field_region_china">Garmin Connect 중국</string>
+    <string name="connection_field_region_global">Garmin Connect (글로벌)</string>
+    <string name="connection_field_validity">키 유효 기간</string>
+    <string name="connection_field_validity_unknown">모르겠음</string>
+    <string name="connection_form_footer">입력한 내용은 암호화되어 저장되며 다시 표시되지 않아요.</string>
+    <string name="connection_guide">설정 가이드</string>
+    <string name="connection_home_footer">집 밖에 있던 시간을 이곳을 기준으로 재요.</string>
+    <string name="connection_home_place">장소</string>
+    <string name="connection_home_set">선택됨</string>
+    <string name="connection_home_title">집</string>
+    <string name="connection_home_unset">선택 안 됨</string>
+    <string name="t_connection_key_expired_3f6a">키가 %1$s에 만료되었어요. 새 키를 만들어 아래에 입력하세요.</string>
+    <string name="t_connection_key_expiring_25c7">키가 %1$s에 만료돼요. 그 전에 새 키를 만들어 아래에 입력하세요.</string>
+    <string name="t_connection_key_validuntil_00b1">키 유효 기간: %1$s까지</string>
+    <string name="connection_keypage">Garmin Connect 열기</string>
+    <string name="t_connection_ownapp_intro_39fd">%1$s에 직접 앱을 등록하고 받은 정보를 입력하세요.</string>
+    <string name="connection_ownapp_returnaddress">거기에 입력할 리디렉션 주소</string>
+    <string name="connection_replace_title">정보 바꾸기</string>
+    <string name="t_connection_signin_footer_2a47">브라우저에서 HealthLog가 열려요. 여기와 같은 계정으로 로그인한 뒤 %1$s을(를) 연결하세요.</string>
+    <string name="t_connection_signin_footer_account_65df">브라우저에서 HealthLog가 열려요. 거기에서 %2$s 계정으로 로그인되어 있는지 확인한 뒤 %1$s을(를) 연결하세요.</string>
+    <string name="t_connection_signin_nothing_6ff1">아직 여기에 연결되지 않았어요. 브라우저에서 %1$s을(를) 연결했다면 거기에서 다른 계정으로 로그인되어 있었을 수 있어요.</string>
     <string name="consent_documentprocessing_server">문서 AI를 사용하면 저장된 문서, 스캔한 페이지, 여기서 인식한 OCR 텍스트가 서버와 서버에 설정된 AI 제공자에게 전송될 수 있어요.</string>
     <string name="consent_documentprocessing_userchosen">문서 AI를 사용하면 저장된 문서, 스캔한 페이지, 여기서 인식한 OCR 텍스트가 내가 선택한 제공자에게 직접 전송될 수 있어요.</string>
     <string name="consent_legal_article9">수락을 탭하면 GDPR 제9조 제2항 (a)호에 따라 이 특수 범주(건강) 데이터의 처리에 명시적으로 동의하게 돼요. 언제든지 동의를 철회할 수 있어요.</string>
@@ -2244,6 +2270,8 @@
     <string name="t_custommetric_entry_target_hint_3aaf">목표 범위: %1$s</string>
     <string name="custommetric_entry_value">값</string>
     <string name="custommetric_entry_value_section">값</string>
+    <string name="custommetric_link_gone">이 지표는 더 이상 없습니다</string>
+    <string name="custommetric_link_gone_message">위젯 설정에서 다른 항목을 선택하세요.</string>
     <string name="custommetric_list_footer">사용자 지표는 Apple Health와 동기화되지 않아요. 지표에서 상관관계 분석을 켠 경우에만 분석에 포함돼요.</string>
     <string name="custommetric_list_subtitle">직접 정의한 값 추적</string>
     <string name="custommetric_list_title">사용자 지표</string>
@@ -2527,6 +2555,7 @@
     <string name="daily_action_checkinadjust">조정</string>
     <string name="daily_action_checkinkeep">유지</string>
     <string name="daily_action_checkinletgo">그만두기</string>
+    <string name="daily_action_discard">삭제</string>
     <string name="daily_action_later">나중에</string>
     <string name="daily_action_learnmore">더 보기</string>
     <string name="daily_action_logdose">복용</string>
@@ -2536,6 +2565,7 @@
     <string name="daily_action_rate">평가</string>
     <string name="daily_action_reconnect">다시 연결</string>
     <string name="daily_action_reconnectshort">다시 연결</string>
+    <string name="daily_action_save">저장</string>
     <string name="daily_action_setup">설정</string>
     <string name="daily_action_signin">로그인</string>
     <string name="daily_action_viewappointment">예약 보기</string>
@@ -2624,13 +2654,10 @@
     <string name="demo_more_title">데모</string>
     <string name="demo_unavailable_message">이 기능을 쓰려면 내 HealthLog를 연결하세요.</string>
     <string name="demo_unavailable_title">데모에서는 사용할 수 없어요</string>
-    <string name="devices_add_supported_title">지원 기기:</string>
-    <string name="devices_dualwrite_footnote">페어링한 기기의 측정값은 내 계정과 Apple Health에 자동으로 저장돼요. 다른 혈압계는 전용 앱과 Apple Health를 거쳐 HealthLog로 들어와요.</string>
-    <string name="devices_supported_omron">Omron 혈압계</string>
     <string name="devices_vendorapp_brands">예: OMRON connect, Withings, Beurer HealthManager Pro. Apple Health에 혈압을 기록하는 앱이라면 모두 돼요.</string>
     <string name="devices_vendorapp_healthlink">Apple Health 접근</string>
     <string name="devices_vendorapp_row_subtitle">Omron, Withings, Beurer 등, Apple Health를 통해</string>
-    <string name="devices_vendorapp_row_title">제조사 앱이 있는 모든 혈압계</string>
+    <string name="devices_vendorapp_row_title">혈압계</string>
     <string name="devices_vendorapp_step_measure">혈압계와 전용 앱으로 측정하세요.</string>
     <string name="devices_vendorapp_step_pickup">HealthLog가 Apple Health에서 측정값을 가져와요.</string>
     <string name="devices_vendorapp_step_write">그 앱에서 Apple Health에 혈압 쓰기를 허용하세요.</string>
@@ -2768,6 +2795,23 @@
     <string name="documents_read_outputlimit">값이 하나도 완성되기 전에 읽기가 중단됐어요. 페이지 수가 더 적은 문서로 시도해 보세요.</string>
     <string name="documents_read_readerbusy">지금은 문서 읽기 작업이 밀려 있어요. 1분 후 다시 시도해 주세요.</string>
     <string name="documents_read_toolarge">이 문서는 너무 크거나 복잡해서 읽을 수 없어요. 파일 자체에는 문제가 없으며 계속 열 수 있어요.</string>
+    <string name="documents_review_approve">추가</string>
+    <string name="documents_review_confirmfailed">확인한 내용을 저장하지 못했어요. 다시 시도해 주세요.</string>
+    <string name="documents_review_decision">결정</string>
+    <string name="documents_review_empty">확인할 내용이 없어요</string>
+    <string name="documents_review_failgeneric">이 항목을 저장하지 못했어요. 다시 시도해 주세요.</string>
+    <string name="documents_review_failunitmismatch">단위가 이 바이오마커와 맞지 않아요. 단위를 바꾸거나 다른 바이오마커를 선택해 주세요.</string>
+    <string name="documents_review_failunitrequired">숫자 값에는 단위가 필요해요.</string>
+    <string name="documents_review_failunknownmarker">이 바이오마커는 더 이상 없어요. 다른 항목을 선택해 주세요.</string>
+    <string name="documents_review_hint">여기에서 확인하기 전에는 아무것도 추가되지 않아요. 보류한 항목은 나중에 확인할 수 있도록 남아 있어요.</string>
+    <string name="documents_review_later">보류</string>
+    <string name="documents_review_medicationnote">알림 없이 필요 시 복용하는 약으로 추가돼요.</string>
+    <string name="documents_review_missing">이름과 결과를 입력해 주세요.</string>
+    <string name="documents_review_needscheck">추가하기 전에 문서와 비교해 주세요.</string>
+    <plurals name="t_documents_review_open_9460"><item quantity="other">읽은 내용 %1$s개 확인</item></plurals>
+    <string name="documents_review_reject">버리기</string>
+    <string name="t_documents_review_statedrange_e582">문서에 적힌 범위: %1$s</string>
+    <string name="documents_review_title">읽은 내용 확인</string>
     <string name="documents_selection_clear">선택 해제</string>
     <string name="documents_selection_count">%1$s개 선택됨</string>
     <string name="documents_selection_done">완료</string>
@@ -2873,13 +2917,14 @@
     <string name="environment_coverage_section">날씨 데이터</string>
     <string name="environment_empty_subtitle">웹 설정에서 기본 위치를 지정하면 날씨 데이터가 기록돼요.</string>
     <string name="environment_empty_title">아직 환경 데이터가 없어요</string>
-    <plurals name="t_environment_fetchfailed_many_8bc3"><item quantity="other">최근 백그라운드 날씨 업데이트 %1$s번이 실패했어요. 마지막 실패: %2$s.</item></plurals>
+    <string name="t_environment_fetchfailed_many_8bc3">최근 백그라운드 날씨 업데이트 %1$s번이 실패했어요. 마지막 실패: %2$s.</string>
     <string name="t_environment_fetchfailed_one_5b7a">마지막 백그라운드 날씨 업데이트가 실패했어요 (%1$s).</string>
     <string name="environment_home_section">기본 위치</string>
     <string name="t_environment_home_since_597b">%1$s부터 사용 중</string>
     <string name="environment_home_unnamed">이름 없는 위치</string>
     <string name="environment_list_title">환경</string>
     <string name="environment_movement_away">집 밖에 있던 시간</string>
+    <string name="environment_movement_connect">Dawarich 연결</string>
     <string name="environment_movement_dayempty">이 날에는 값이 없어요.</string>
     <string name="environment_movement_distance_driving">그중 자동차</string>
     <string name="environment_movement_distance_total">이동 거리</string>
@@ -2887,7 +2932,7 @@
     <string name="environment_movement_error">이동 데이터를 불러오지 못했어요.</string>
     <string name="environment_movement_nextday">다음 날짜</string>
     <string name="environment_movement_nodata">아직 이동 데이터가 없어요.</string>
-    <string name="environment_movement_notconnected">Dawarich는 웹에서 연결할 수 있어요.</string>
+    <string name="environment_movement_notconnected">Dawarich을 연결하면 이동 거리와 장소를 여기에서 볼 수 있어요.</string>
     <string name="environment_movement_places">방문한 장소</string>
     <string name="environment_movement_previousday">이전 날짜</string>
     <string name="environment_movement_section">이동</string>
@@ -3033,8 +3078,13 @@
     <string name="glp1_sideeffect_entry_lowenergy">활력 저하</string>
     <string name="glp1_sideeffect_entry_lowmood">기분 저하</string>
     <string name="glp1_sideeffect_entry_nausea">메스꺼움</string>
+    <string name="glp1_sideeffect_entry_other">기타</string>
+    <string name="glp1_sideeffect_entry_skinreaction">피부 반응</string>
     <string name="glp1_sideeffect_entry_vomiting">구토</string>
+    <string name="glp1_sideeffect_error_noterequired">이 항목에는 짧은 메모가 필요해요.</string>
     <string name="glp1_sideeffect_kind_unknown">확인되지 않음</string>
+    <string name="glp1_sideeffect_note_required">알아차린 점을 짧게 적어 주세요</string>
+    <string name="glp1_sideeffect_note_unreadable">메모를 읽을 수 없음</string>
     <string name="glp1_sideeffect_severity_mild">가벼움</string>
     <string name="glp1_sideeffect_severity_moderate">보통</string>
     <string name="glp1_sideeffect_severity_severe">심함</string>
@@ -3051,6 +3101,7 @@
     <string name="glp1_site_offers_footer">이 부위들은 이 기기에만 저장되어 있었습니다. 탭하면 해당 투여에 추가됩니다.</string>
     <string name="glp1_site_setonlastinjection">마지막 주사에 지정</string>
     <string name="glp1_titration_date_label">날짜</string>
+    <string name="t_glp1_titration_dose_header_bd4e">용량 (%1$s)</string>
     <string name="glp1_titration_dose_placeholder">예: 7.5</string>
     <string name="glp1_titration_section_label">용량 조절</string>
     <string name="glucose_context_random">무작위</string>
@@ -3588,14 +3639,14 @@
     <string name="insights_ecg_crosslink_title">심전도 기록</string>
     <string name="insights_ecg_disclaimer">기록한 기기가 내놓은 결과예요. HealthLog는 심전도 기록을 읽거나 해석하지 않아요.</string>
     <string name="insights_ecg_empty_body">아직 HealthLog에 도착한 심전도 기록이 없어서 비어 있어요. 기록이 없다는 뜻은 아니에요.</string>
-    <string name="insights_ecg_empty_cta">Apple Health 가져오기로 이동</string>
+    <string name="insights_ecg_empty_cta">아카이브 가져오기</string>
     <string name="insights_ecg_empty_pathstep1">건강 앱에서 전체 아카이브(export.zip)를 내보내세요.</string>
     <string name="insights_ecg_empty_pathstep2">HealthLog의 설정 &gt; 연동 &gt; Apple Health 가져오기에서 그 아카이브를 업로드하세요.</string>
     <string name="insights_ecg_empty_pathstep3">HealthLog가 아카이브에서 심전도 파일을 읽어요. 들어온 내용은 가져오기에서 바로 볼 수 있어요.</string>
     <string name="insights_ecg_empty_pathtitle">Apple Health 아카이브의 심전도</string>
     <string name="insights_ecg_empty_title">아직 업로드된 심전도가 없어요</string>
     <string name="insights_ecg_empty_uploadoff">Apple Health에서 새 심전도를 가져오는 기능이 꺼져 있어요.</string>
-    <string name="insights_ecg_empty_uploadoffcta">Apple Health로 이동</string>
+    <string name="insights_ecg_empty_uploadoffcta">스위치로 이동</string>
     <string name="insights_ecg_info_about">기기에서 기록한 심전도와 기기가 직접 내놓은 결과예요. HealthLog는 기록과 결과를 보여 주기만 하고 평가하지 않아요. 기록을 탭하면 곡선을 볼 수 있어요.</string>
     <string name="insights_ecg_loaderror">심전도 기록을 불러오지 못했어요.</string>
     <string name="insights_ecg_meta_averageheartrate">평균 심박수</string>
@@ -3631,7 +3682,7 @@
     <string name="t_insights_intraday_a11y_withbaseline_b4ad">%2$s 사이 측정값 %1$s개. 안정 시 기준 %3$s bpm.</string>
     <string name="insights_intraday_baseline">안정 시</string>
     <string name="insights_intraday_caption">하루 동안의 심박수를 10분 단위로 평균 낸 값이에요.</string>
-    <plurals name="t_insights_intraday_coverage_many_8a60"><item quantity="other">%2$s시간 동안 측정값 %1$s개 기준.</item></plurals>
+    <string name="t_insights_intraday_coverage_many_8a60">%2$s시간 동안 측정값 %1$s개 기준.</string>
     <string name="t_insights_intraday_coverage_one_cc25">%1$s시간 동안 측정값 1개 기준.</string>
     <string name="insights_intraday_empty">이날은 심박수 측정값이 부족해서 아직 흐름을 보여줄 수 없어요.</string>
     <string name="insights_intraday_hourlynote">이날의 시간별 평균을 보여주고 있어요. 최근 날짜는 10분 단위 상세 데이터를 모두 보여줘요.</string>
@@ -3651,7 +3702,7 @@
     <string name="insights_laboverlay_choose">검사 결과 표시</string>
     <string name="t_insights_laboverlay_empty_876a">이 기간에 %1$s 측정값이 없어요.</string>
     <string name="insights_laboverlay_error">검사 결과를 불러오지 못했어요.</string>
-    <plurals name="t_insights_laboverlay_excluded_310c"><item quantity="other">다른 단위로 기록된 측정값 %1$s개는 차트에 표시하지 않아요.</item></plurals>
+    <string name="t_insights_laboverlay_excluded_310c">다른 단위로 기록된 측정값 %1$s개는 차트에 표시하지 않아요.</string>
     <string name="insights_laboverlay_excluded_one">다른 단위로 기록된 측정값 1개는 차트에 표시하지 않아요.</string>
     <string name="insights_laboverlay_nomarkers">아직 숫자로 된 검사 결과 없음</string>
     <string name="insights_laboverlay_none">없음</string>
@@ -3754,8 +3805,10 @@
     <string name="insights_sametimebaseline_today">오늘</string>
     <string name="insights_sametimebaseline_typical">평소</string>
     <string name="t_insights_score_laston_7033">%2$s 마지막 값 %1$s</string>
+    <string name="insights_score_onlylowers">점수를 낮추기만 해요</string>
+    <string name="insights_score_rest">기타 값</string>
     <string name="t_insights_score_valuesfrom_444e">%1$s 값</string>
-    <plurals name="t_insights_scoredetail_bars_summary_c1c2"><item quantity="other">일별 값 %1$s개, 선택한 날 강조</item></plurals>
+    <string name="t_insights_scoredetail_bars_summary_c1c2">일별 값 %1$s개, 선택한 날 강조</string>
     <string name="t_insights_scoredetail_coverage_bf03">%2$s개 중 %1$s개 값</string>
     <string name="t_insights_scoredetail_fastingglucose_56ef">공복 혈당: %1$s%2$s</string>
     <string name="insights_scoredetail_method">계산</string>
@@ -3905,7 +3958,7 @@
     <string name="integration_disconnect_confirm_action">연결 해제</string>
     <string name="integration_disconnect_confirm_message">앞으로 동기화가 멈춰요. 이미 가져온 측정값은 기록에 그대로 남아요.</string>
     <string name="t_integration_disconnect_confirm_title_8e8b">%1$s 연결을 해제할까요?</string>
-    <string name="integration_fitbit_retired_datastays">이미 가져온 데이터는 모두 그대로 남아요. Google Health는 같은 Fitbit 및 Pixel 기기의 데이터를 읽으며, 웹에서 연결할 수 있어요.</string>
+    <string name="integration_fitbit_retired_datastays">이미 가져온 데이터는 모두 그대로 남아요. Google Health는 같은 Fitbit 및 Pixel 기기의 데이터를 읽으며, 연동에서 연결할 수 있어요.</string>
     <string name="t_integration_fitbit_retired_ended_aba2">Google이 %1$s에 Fitbit 연결을 종료했어요. 이 연결은 더 이상 동기화되지 않아요.</string>
     <string name="integration_fitbit_retired_endednodate">Google이 Fitbit 연결을 종료했어요. 이 연결은 더 이상 동기화되지 않아요.</string>
     <string name="t_integration_fitbit_retired_ending_f5ed">Google이 %1$s에 Fitbit 연결을 종료해요. 그 이후로 이 연결은 더 이상 동기화되지 않아요.</string>
@@ -3990,11 +4043,13 @@
     <string name="t_integration_overview_when_date_c69f">%1$s %2$s</string>
     <string name="t_integration_overview_when_today_73c1">오늘 %1$s</string>
     <string name="t_integration_overview_when_yesterday_85cf">어제 %1$s</string>
+    <string name="integration_sync_alreadyrunning">이미 데이터를 가져오는 중이에요.</string>
     <string name="integration_sync_button">지금 동기화</string>
     <string name="integration_sync_empty">완료했어요. 새로 가져올 항목이 없었어요.</string>
     <string name="integration_sync_failed">동기화하지 못했어요. 잠시 후 다시 시도해 주세요.</string>
     <string name="integration_sync_nothinglanded">가져온 항목이 없어요. 상대 서비스에서 데이터를 받아오는 중에 문제가 생겼어요.</string>
     <plurals name="t_integration_sync_partial_0d22"><item quantity="other">새 항목 %1$s개를 가져왔어요. 나머지는 상대 서비스에서 넘어오지 못했어요.</item></plurals>
+    <string name="integration_sync_queued">데이터를 곧 가져와요.</string>
     <string name="integration_sync_ratelimited">방금 실행했어요. 1분쯤 뒤에 다시 할 수 있어요.</string>
     <plurals name="integration_sync_ratelimited_seconds"><item quantity="other">방금 실행했어요. %1$s초 뒤에 다시 할 수 있어요.</item></plurals>
     <plurals name="t_integration_sync_success_2ac8"><item quantity="other">완료했어요. 새 항목 %1$s개를 가져왔어요.</item></plurals>
@@ -4035,6 +4090,7 @@
     <string name="intents_moduleoff_glucose">HealthLog에서 혈당 모듈이 꺼져 있어요. 설정의 모듈에서 켤 수 있어요.</string>
     <string name="intents_moduleoff_medications">HealthLog에서 약 모듈이 꺼져 있어요. 설정의 모듈에서 켤 수 있어요.</string>
     <string name="intents_moduleoff_mood">HealthLog에서 기분 모듈이 꺼져 있어요. 설정의 모듈에서 켤 수 있어요.</string>
+    <string name="intents_nextdose_earlieropen">앞서 복용할 약이 아직 남아 있어요. HealthLog에서 기록할 수 있어요.</string>
     <string name="intents_queued_ratelimited">저장했어요. 곧 자동으로 전송돼요.</string>
     <string name="intents_unit_celsius">도</string>
     <string name="intents_unit_fahrenheit">화씨</string>
@@ -4155,6 +4211,7 @@
     <string name="labs_detail_source">출처</string>
     <string name="labs_edit_action">편집</string>
     <string name="labs_edit_linked_section">연결된 바이오마커</string>
+    <string name="labs_edit_note_loadfailed">이전 메모를 불러오지 못했어요. 여기에 쓰면 이전 메모가 바뀝니다.</string>
     <string name="labs_edit_title">결과 편집</string>
     <string name="labs_empty_subtitle">결과를 기록하면 참고 범위와 비교해 추적할 수 있어요.</string>
     <string name="labs_empty_title">아직 검사 결과가 없어요</string>
@@ -4527,16 +4584,21 @@
     <string name="t_m_62c6">m</string>
     <string name="t_m_s_cf54">m/s</string>
     <string name="t_ml_kg_min_badb">mL/kg/min</string>
+    <string name="measure_error_timetaken">이 시각에는 이미 측정값이 있어요. 다른 시각을 선택하세요.</string>
     <string name="t_measure_lastvalue_e526">최근 %1$s, %2$s</string>
     <string name="measure_lastvaluedeviates">지난 측정값과 많이 다릅니다. 맞나요?</string>
     <string name="t_measure_receipt_saved_4592">%1$s %2$s 저장됨</string>
     <string name="measure_saveandnext">저장 후 다음</string>
     <string name="t_measure_saveandnext_then_1b1f">다음: %1$s</string>
+    <string name="measurement_background_hint">이중 탭하여 이 측정값에 대해 더 알아보기</string>
     <string name="measurement_error_notserializable">%1$s은(는) 직접 입력할 수 없어요. 이 항목은 Apple Health를 통해서만 기록돼요.</string>
     <string name="measurement_form_recordedat_label">기록 시각</string>
     <string name="measurement_form_recordedat_section">시간</string>
     <string name="measurement_readonly_aggregate">여러 측정값의 요약이에요. 여기서는 편집할 수 없어요.</string>
     <string name="measurement_readonly_explain">연결된 소스에서 가져온 값이라 여기서 편집할 수 없어요.</string>
+    <string name="measurement_recording_active">활동 중 기록됨</string>
+    <string name="measurement_recording_automatic">자동으로 기록됨</string>
+    <string name="measurement_recording_manual">직접 입력함</string>
     <string name="measurement_reminder_action_done">완료</string>
     <string name="measurement_reminder_footer">이 설정을 켜면 HealthLog가 Apple 기기에서 더 이상 알리지 않고, 앱이 직접 알림을 예약하지도 않아요. 이메일이나 Telegram 같은 다른 방법은 계속돼요.</string>
     <string name="measurement_reminder_title">건강검진 알림</string>
@@ -4562,6 +4624,7 @@
     <string name="measurements_shorttypeaudioexposureevent">큰 소리 청취 이벤트</string>
     <string name="measurements_shorttypeaudioexposureheadphone">소음 노출 (헤드폰)</string>
     <string name="measurements_shorttypeaverageheartrate">평균 심박수</string>
+    <string name="measurements_shorttypebloodpressure">혈압</string>
     <string name="measurements_shorttypebodymassindex">BMI</string>
     <string name="measurements_shorttypebodytemperaturedeviation">체온 편차</string>
     <string name="measurements_shorttypebreathingdisturbanceevent">호흡 장애</string>
@@ -4591,6 +4654,8 @@
     <string name="measurements_shorttypeskintemperature">피부 온도</string>
     <string name="measurements_shorttypesleepneed">필요 수면 시간</string>
     <string name="measurements_shorttypestairascentspeed">계단 오르기 속도</string>
+    <string name="measurements_shorttypestrainscore">부하</string>
+    <string name="measurements_shorttypestressscore">스트레스</string>
     <string name="measurements_shorttypetimeindaylight">햇빛 노출 시간</string>
     <string name="measurements_shorttypetotalbodywater">체수분</string>
     <string name="measurements_shorttypewaistcircumference">허리둘레</string>
@@ -4618,6 +4683,8 @@
     <string name="measurements_unit_insulinunits">IU</string>
     <string name="measurements_unit_puffs">회 흡입</string>
     <string name="t_measurements_weekheader_2f08">%1$s주차</string>
+    <string name="med_action_not_saved_body">알림에 대한 응답을 저장하지 못했어요. HealthLog를 열어 직접 기록하세요.</string>
+    <string name="med_action_not_saved_title">저장되지 않았어요</string>
     <string name="med_add_title">약 추가</string>
     <string name="med_already_taken">이미 복용함</string>
     <string name="med_already_taken_source_apple_health">Apple 건강</string>
@@ -4753,6 +4820,7 @@
     <string name="med_injection_site_thigh_right">오른쪽 허벅지</string>
     <string name="med_injection_site_unknown">알 수 없는 부위</string>
     <string name="med_injection_track_toggle">주사 부위 기록</string>
+    <string name="med_intake_error_notsaved">이 복용 기록이 저장되지 않았어요. 다시 입력해 주세요.</string>
     <string name="med_intake_error_nottracked">이 약은 복용 기록을 추적하지 않아서 복용 내역이 저장되지 않았어요. 약 설정에서 추적을 켤 수 있어요.</string>
     <string name="med_intake_force_slot_invalid">그날 이 시간에는 복용 일정이 없어요. 추가 복용으로 기록해 주세요.</string>
     <string name="med_intake_force_slot_occupied">이 복용분에는 이미 복용 기록이 있어요. 먼저 그 기록을 수정하거나 삭제해 주세요.</string>
@@ -4766,8 +4834,10 @@
     <string name="med_intake_form_extra_dose_not_for">추가 복용으로 기록되며 %1$s 복용분에는 반영되지 않아요.</string>
     <string name="med_intake_form_medication">약</string>
     <string name="med_intake_form_outcome">결과</string>
+    <string name="med_intake_form_skip_unknown">지금은 이날의 복용 일정을 불러올 수 없어 여기에서 건너뛸 수 없어요.</string>
     <string name="med_intake_form_skips">%1$s 복용분을 건너뛰어요.</string>
     <string name="med_intake_form_time">시간</string>
+    <string name="med_intake_form_unresolved">기록이 전송되면 해당 복용분으로 계산돼요.</string>
     <string name="med_inventory_container_ampoule">앰플</string>
     <string name="med_inventory_container_blister">블리스터</string>
     <string name="med_inventory_container_bottle">병</string>
@@ -4874,6 +4944,7 @@
     <string name="t_med_plan_rhythm_monthly_a7cf">매월 %1$s일</string>
     <string name="t_med_plan_rhythm_monthlydays_2c31">매월 %1$s</string>
     <plurals name="t_med_plan_rhythm_rolling_3f3a"><item quantity="other">복용할 때마다 %1$s일 뒤</item></plurals>
+    <string name="med_plan_rhythm_unreadable">주기를 읽을 수 없음</string>
     <string name="t_med_plan_rhythm_until_0d86">%1$s, %2$s까지</string>
     <plurals name="t_med_plan_rhythm_weeksoff_a1da"><item quantity="other">%1$s주 휴약</item></plurals>
     <plurals name="t_med_plan_rhythm_weekson_c254"><item quantity="other">%1$s주 복용</item></plurals>
@@ -4964,7 +5035,7 @@
     <string name="med_wirkung_adherence_title">복약 순응도</string>
     <string name="med_wirkung_autocorrelationcaveat">하루 값이 전날 값에 크게 좌우되므로, 이 비교는 보이는 것보다 불확실해요.</string>
     <string name="med_wirkung_axis_date">날짜</string>
-    <plurals name="med_wirkung_beforeafter_counts"><item quantity="other">시작 전 측정값 %1$s개와 시작 이후 %2$s개를 기준으로 해요.</item></plurals>
+    <string name="med_wirkung_beforeafter_counts">시작 전 측정값 %1$s개와 시작 이후 %2$s개를 기준으로 해요.</string>
     <string name="med_wirkung_beforeafter_meanafter">시작 이후 평균</string>
     <string name="med_wirkung_beforeafter_meanbefore">시작 전 평균</string>
     <string name="med_wirkung_beforeafter_needafter">아직 시작 이후 측정값이 부족해요. 비교하려면 시작 전후로 약 %1$s주가 필요해요.</string>
@@ -5278,7 +5349,7 @@
     <string name="mood_list_showfewer">간단히 보기</string>
     <string name="mood_list_showmore">더 보기</string>
     <string name="t_mood_patterns_bestweekday_3015">%1$s이(가) 가장 기분 좋은 요일인 경향이 있어요 (다른 요일 %3$s 대비 %2$s).</string>
-    <plurals name="t_mood_patterns_days_f5b9"><item quantity="other">%1$s일 및 %2$s일</item></plurals>
+    <string name="t_mood_patterns_days_f5b9">%1$s일 및 %2$s일</string>
     <string name="t_mood_patterns_delayedtaghigher_e646">“%1$s” 다음 날에는 기분이 더 좋은 경향이 있어요 (그 외 %3$s 대비 %2$s).</string>
     <string name="t_mood_patterns_delayedtaglower_fad8">“%1$s” 다음 날에는 기분이 더 낮은 경향이 있어요 (그 외 %3$s 대비 %2$s).</string>
     <string name="t_mood_patterns_multipleentrieshigher_a7bb">하루에 두 번 이상 기록한 날에는 기분이 더 좋은 경향이 있어요 (한 번만 기록한 날 %2$s 대비 %1$s).</string>
@@ -5877,6 +5948,7 @@
     <string name="profile_formats_header">날짜 및 시간</string>
     <string name="profile_rejected_field_email">이메일 주소</string>
     <string name="profile_rejected_field_locale">언어</string>
+    <string name="profile_rejected_field_other">항목 하나</string>
     <string name="profile_rejected_field_timezone">시간대</string>
     <string name="t_profile_rejected_line_d4e1">%1$s 저장 안 됨: %2$s</string>
     <string name="profile_rejected_reason_dateofbirth">미래가 아닌 올바른 날짜를 골라 주세요.</string>
@@ -6071,8 +6143,10 @@
     <string name="report_leaf_medication_administrations">기록된 모든 복용</string>
     <string name="report_leaf_medication_compliance">순응률</string>
     <string name="report_leaf_medication_list">약 목록</string>
+    <string name="report_leaf_medication_side_effects">약별 부작용</string>
     <string name="report_leaf_mood">기분</string>
     <string name="report_leaf_patient_identity">이름, 생년월일, 성별, 키</string>
+    <string name="report_leaf_visit_questions">진료 때 물어볼 것</string>
     <string name="report_selection_count">%2$s개 중 %1$s개 선택됨</string>
     <string name="report_selection_loading">선택 목록을 불러오는 중…</string>
     <string name="report_selection_novocabulary">서버에서 선택 목록을 보내지 않아 여기서 고를 항목이 없어요.</string>
@@ -6102,7 +6176,20 @@
     <string name="resetdata_title">건강 데이터 초기화</string>
     <string name="t_respiratory_rate_d55f">호흡수</string>
     <string name="t_resting_heart_rate_149e">안정 시 심박수</string>
+    <string name="retiredcuff_notice_body">HealthLog는 더 이상 혈압계에 직접 연결하지 않아요. OMRON connect 같은 혈압계 앱에서 Apple Health에 혈압 쓰기를 허용하면 새 측정값이 계속 여기로 들어와요.</string>
+    <string name="retiredcuff_notice_handedover">기다리던 측정값을 저장했어요. OMRON connect 같은 혈압계 앱이 Apple Health에 혈압을 쓸 수 있게 되면 새 측정값이 들어와요.</string>
+    <string name="retiredcuff_notice_title">이제 혈압은 Apple Health를 통해 들어와요</string>
+    <string name="t_retiredcuff_question_body_2838">혈압계가 보낸 이 측정값은 아직 저장되지 않았어요: %1$s. 본인의 측정값일 때만 저장하세요.</string>
+    <string name="retiredcuff_question_title">혈압 측정값을 저장할까요?</string>
+    <string name="retiredcuff_whose_body">이 iPhone에 연결했던 혈압계의 측정값이 남아 있어요. 본인의 측정값일 때만 여세요.</string>
+    <string name="retiredcuff_whose_title">본인의 혈압계였나요?</string>
     <string name="t_rising_824d">상승 중</string>
+    <string name="search_narrow">결과가 더 있을 수 있어요. 더 정확한 단어로 찾아보세요.</string>
+    <string name="search_other">기타 기록</string>
+    <string name="search_scope">진료, 문서, 아픈 날, 예방접종 등</string>
+    <string name="search_title">검색</string>
+    <string name="search_unavailable">여기서는 검색할 수 없어요.</string>
+    <string name="search_waiting">잠시 후 검색이 계속돼요</string>
     <string name="seizures_answer_no">아니요</string>
     <string name="seizures_answer_yes">예</string>
     <string name="seizures_certainty_confirmed">발작</string>
@@ -6628,6 +6715,7 @@
     <string name="t_settings_hkdiag_held_reason_module_d92a">서버에서 모듈이 꺼져 있음: %1$s</string>
     <string name="settings_hkdiag_held_reason_not_recorded">거부 내역을 이 기기에 저장하지 못함</string>
     <string name="t_settings_hkdiag_held_reason_refused_4698">서버에서 거부됨 (상태 %1$s)</string>
+    <string name="settings_hkdiag_held_reason_unconfirmed">연결 없이 너무 오래 지남</string>
     <string name="settings_hkdiag_held_reason_unmappable">서버가 아직 이 유형을 알지 못함</string>
     <string name="settings_hkdiag_held_resend">다시 보내기</string>
     <string name="t_settings_hkdiag_held_resend_result_2f2d">다시 대기열에 추가됨: %1$s개</string>
@@ -6980,6 +7068,26 @@
     <string name="settings_week_start_saturday">토요일</string>
     <string name="settings_week_start_sunday">일요일</string>
     <string name="settings_week_start_title">한 주의 시작 요일</string>
+    <string name="settings_widgets_action_detail">Apple Watch Ultra에서는 한 번 눌러 입력 화면을 엽니다. 시계 설정에서 동작 버튼에 HealthLog를 선택하세요.</string>
+    <string name="settings_widgets_action_title">동작 버튼</string>
+    <string name="settings_widgets_choose_detail">위젯을 길게 눌러 편집하세요. 표시할 값을 여기에서 선택합니다.</string>
+    <string name="settings_widgets_choose_title">표시할 내용 선택</string>
+    <string name="settings_widgets_control_detail">측면 버튼을 누르고 제어 센터를 편집해 ‘기록’을 추가하세요. 혈압처럼 어떤 입력 화면을 열지 직접 선택합니다.</string>
+    <string name="settings_widgets_control_title">제어 센터</string>
+    <string name="settings_widgets_doubletap_detail">최신 시계에서는 엄지와 검지를 두 번 맞대면 다음으로 넘어가거나 맞춘 값을 저장합니다. 복용 항목에서는 선택 화면만 열립니다.</string>
+    <string name="settings_widgets_doubletap_title">두 번 탭하기</string>
+    <string name="settings_widgets_face_detail">시계 페이스를 길게 눌러 편집한 다음 HealthLog를 컴플리케이션으로 선택하세요.</string>
+    <string name="settings_widgets_face_title">시계 페이스</string>
+    <string name="settings_widgets_home_detail">빈 곳을 길게 누른 다음 HealthLog 위젯을 추가하세요.</string>
+    <string name="settings_widgets_home_title">홈 화면</string>
+    <string name="settings_widgets_lock_detail">잠금 화면을 길게 눌러 사용자화한 다음 시간 아래에 HealthLog를 추가하세요.</string>
+    <string name="settings_widgets_lock_title">잠금 화면</string>
+    <string name="settings_widgets_phone">iPhone 및 iPad</string>
+    <string name="settings_widgets_rings">내 링</string>
+    <string name="settings_widgets_rings_subtitle">내 값으로 표시한 위젯 모습입니다.</string>
+    <string name="settings_widgets_subtitle">설정, 선택, 더 빠른 기록</string>
+    <string name="settings_widgets_title">위젯 및 시계</string>
+    <string name="settings_widgets_watch_requirement">제어 센터와 동작 버튼에는 watchOS 26이 필요합니다.</string>
     <string name="setup_areas_activity">활동과 운동</string>
     <string name="setup_areas_bloodpressure">혈압</string>
     <string name="setup_areas_body">원하는 만큼 고르세요. 고른 항목에 따라 켜지는 모듈이 정해집니다.</string>
@@ -7773,6 +7881,10 @@
     <string name="visits_procedures_empty">아직 기록한 시술이 없어요</string>
     <string name="visits_procedures_title">시술 및 수술</string>
     <string name="visits_questions_add">질문 추가</string>
+    <string name="visits_questions_deleted">질문을 삭제했어요</string>
+    <string name="visits_questions_full">진료 하나에 질문을 50개까지 적을 수 있어요.</string>
+    <string name="visits_questions_gone">다른 기기에서 삭제된 질문이에요.</string>
+    <string name="visits_questions_locked">더 이상 예정된 진료가 아니에요. 질문은 그대로 남아 있어요.</string>
     <string name="visits_questions_savefailed">질문을 저장하지 못했어요.</string>
     <string name="visits_questions_title">진료 때 물어볼 것</string>
     <string name="visits_restorefailed">진료를 복원하지 못했어요.</string>
@@ -7833,10 +7945,14 @@
     <string name="t_weak_481b">약함</string>
     <string name="t_weight_0844">체중</string>
     <string name="whoop_status_credentialssaved">자격 증명을 저장했어요.</string>
+    <string name="widget_health_score_configured">내 선택</string>
     <string name="widget_latest_measurement_empty">아직 측정값 없음</string>
     <string name="widget_latest_measurement_header">측정</string>
     <string name="t_widget_metric_empty_2329">%1$s 기록이 아직 없습니다</string>
     <plurals name="t_widget_metric_trend_a11y_7513"><item quantity="other">기록이 있는 %1$s일의 추이</item></plurals>
+    <string name="widget_ring_last_night">어젯밤</string>
+    <string name="widget_ring_name_health">건강</string>
+    <string name="widget_ring_no_value">아직 값 없음</string>
     <string name="t_workout_hr_a11y_summary_0fed">심박수, 데이터 %1$s개, %2$s~%3$s bpm.</string>
     <string name="workout_hr_a11y_unavailable">심박수 데이터 없음</string>
     <string name="t_workout_hr_chart_summary_1ea4">심박수 값 %1$s개, 평균 %2$s bpm</string>

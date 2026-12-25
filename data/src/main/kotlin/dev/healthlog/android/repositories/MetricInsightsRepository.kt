@@ -34,6 +34,8 @@ class MetricInsightsRepository(
     /** Whether text written by a model may be shown and stored. */
     private val statusTextAvailable: () -> Boolean = { true },
     private val timeZone: () -> ZoneId = { ProfileTimeZoneBox.shared.current },
+    /** A page that shows the assessment was opened. */
+    private val onPage: () -> Unit = {},
 ) {
     private enum class CachePolicy { cacheReadyText, bypass }
 
@@ -48,7 +50,10 @@ class MetricInsightsRepository(
     }
 
     /** The page of the metric. It only reads what the server wrote anyway, so it asks for no consent. */
-    suspend fun fetchAssessment(metric: MetricKind, locale: String): MetricStatusDTO? = read(metric, locale, CachePolicy.cacheReadyText)
+    suspend fun fetchAssessment(metric: MetricKind, locale: String): MetricStatusDTO? {
+        onPage()
+        return read(metric, locale, CachePolicy.cacheReadyText)
+    }
 
     /** Once more while the server still writes. Never stored. */
     suspend fun pollAssessment(metric: MetricKind, locale: String): MetricStatusDTO? = read(metric, locale, CachePolicy.bypass)

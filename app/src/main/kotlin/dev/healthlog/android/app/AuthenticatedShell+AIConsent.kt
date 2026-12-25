@@ -22,8 +22,8 @@ import kotlinx.coroutines.flow.first
 
 /**
  * Asks for the consent to an AI over whatever page is open: once by itself,
- * when the server has one and nobody has answered yet, and each time someone
- * asks for it in the settings.
+ * when the server has one, nobody has answered yet and a page that shows its
+ * text was opened, and each time someone asks for it in the settings.
  */
 @Composable
 internal fun AIConsentHost(container: AppContainer) {
@@ -41,7 +41,7 @@ internal fun AIConsentHost(container: AppContainer) {
     }
 
     LaunchedEffect(container) { if (providers.config == null) providers.load() }
-    LaunchedEffect(providers.config, container.aiCapabilityGate.standingConsent) {
+    LaunchedEffect(providers.config, container.aiCapabilityGate.standingConsent, consent.hasAIPage) {
         container.reconcileAIConsentWithServer()
         ask(honourDecline = true)
     }

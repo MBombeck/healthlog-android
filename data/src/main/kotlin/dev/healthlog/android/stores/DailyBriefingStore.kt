@@ -229,8 +229,12 @@ class DailyBriefingStore(private val repo: InsightsRepository, private val swr: 
         }
     }
 
+    /** Told when a page with the briefing appears. */
+    internal var onSurfaceAppeared: () -> Unit = {}
+
     /** A page with the briefing is there: what the server is writing is followed again. */
     fun surfaceAppeared() {
+        onSurfaceAppeared()
         visibleSurfaces += 1
         followUpIfRevalidating()
     }

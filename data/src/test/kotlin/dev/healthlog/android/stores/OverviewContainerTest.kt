@@ -9,6 +9,7 @@ import dev.healthlog.android.keychain
 import dev.healthlog.android.models.AICapabilityKey
 import dev.healthlog.android.models.AIProvider
 import dev.healthlog.android.models.DismissedHint
+import dev.healthlog.android.models.MetricKind
 import dev.healthlog.android.repositories.OutboxStore
 import dev.healthlog.android.repositories.PlainOutboxPayloads
 import dev.healthlog.android.services.NetworkPath
@@ -137,6 +138,17 @@ class OverviewContainerTest {
     private fun count(request: String): Int = server.asked.count { it == request }
 
     // MARK: - The briefing
+
+    @Test
+    fun `the page of a metric and the briefing are pages with an AI`() = onMain {
+        val container = container()
+        assertFalse(container.aiConsentStore.hasAIPage)
+        container.metricInsightsRepo.fetchAssessment(MetricKind.bloodPressure, "de")
+        assertTrue(container.aiConsentStore.hasAIPage)
+        container.aiConsentStore.resetForSessionEnd()
+        container.overview.dailyBriefingStore.surfaceAppeared()
+        assertTrue(container.aiConsentStore.hasAIPage)
+    }
 
     /** What the server reports about AI opens the texts under a chart. The briefing waits for the word of the person on this phone. */
     @Test

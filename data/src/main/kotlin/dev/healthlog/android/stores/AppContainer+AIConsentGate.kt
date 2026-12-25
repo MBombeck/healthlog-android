@@ -25,9 +25,12 @@ data class AIConsentRequest(
         get() = if (serverManaged) "__server_managed__" else provider.rawValue
 
     companion object {
-        /** Null when there is nothing to ask. [honourDecline] is false when the person asked for the sheet. */
+        /**
+         * Null when there is nothing to ask. [honourDecline] is false when the person asked for the sheet. By itself the
+         * app asks once a page with the text of a model was open. iOS 1.8.0 asks right after the sign-in.
+         */
         fun pending(config: AIProviderConfig?, consent: AIConsentStore, honourDecline: Boolean, standing: AIStandingConsent? = null): AIConsentRequest? {
-            if (config == null || (honourDecline && standing?.verdict == AIConsentStatus.notNeeded)) return null
+            if (config == null || (honourDecline && (!consent.hasAIPage || standing?.verdict == AIConsentStatus.notNeeded))) return null
             val recipients = if (standing?.verdict == AIConsentStatus.needed) standing.recipientNames else emptyList()
             return when (val target = config.aiConsentTarget) {
                 is AIConsentTarget.ProviderOpaque -> AIConsentRequest(AIProvider.unconfigured, serverManaged = true, recipients)

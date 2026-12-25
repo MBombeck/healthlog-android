@@ -12,16 +12,19 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshots.SnapshotStateList
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -39,6 +42,7 @@ import dev.healthlog.android.designsystem.HLTextRole
 import dev.healthlog.android.designsystem.HLUndoToastSlot
 import dev.healthlog.android.designsystem.LocalDismiss
 import dev.healthlog.android.designsystem.LocalScrollsToTop
+import dev.healthlog.android.designsystem.LocalTopNotice
 import dev.healthlog.android.designsystem.NavigationStack
 import dev.healthlog.android.designsystem.OnChange
 import dev.healthlog.android.designsystem.PushedPage
@@ -91,16 +95,16 @@ import dev.healthlog.android.screens.settings.sub.ServerAccessHeadersScreen
 import dev.healthlog.android.services.HealthSyncProgress
 import dev.healthlog.android.services.ServerVersionInfo
 import dev.healthlog.android.services.isAtLeast
-import dev.healthlog.android.stores.ShellQuickRequest
-import dev.healthlog.android.stores.consumeShellRequests
 import dev.healthlog.android.stores.AppContainer
 import dev.healthlog.android.stores.AppRouter
 import dev.healthlog.android.stores.AppRouter.TabIdentifier
 import dev.healthlog.android.stores.MedicationDetailRoute
 import dev.healthlog.android.stores.MedicationsStore
 import dev.healthlog.android.stores.SettingsRoute
+import dev.healthlog.android.stores.ShellQuickRequest
 import dev.healthlog.android.stores.UndoCoordinator
 import dev.healthlog.android.stores.WellbeingRoute
+import dev.healthlog.android.stores.consumeShellRequests
 import dev.healthlog.android.stores.dismissHealthConnectBanner
 import dev.healthlog.android.stores.foregroundDashboardSummary
 import dev.healthlog.android.stores.hasDeclinedHealthData
@@ -203,13 +207,18 @@ internal fun AuthenticatedShell(container: AppContainer, permissions: PhoneOnboa
     val tabs = AuthenticatedShell.tabs(medicationsTab)
     val selection = AuthenticatedShell.displayedTab(shell.router.selectedTab, medicationsTab)
     val healthProgress by healthSyncProgress(container)
+    val density = LocalDensity.current
+    var offlineHeight by remember { mutableIntStateOf(0) }
     HLGlassScope {
         Column(Modifier.fillMaxSize()) {
             Box(Modifier.weight(1f).fillMaxWidth()) {
-                Box(Modifier.fillMaxSize().hlGlassSource()) { Tabs(shell, container, permissions, tabs, selection) }
+                Box(Modifier.fillMaxSize().hlGlassSource()) {
+                    // The pages begin below the strip. iOS 1.8.0 lays it over the back button.
+                    CompositionLocalProvider(LocalTopNotice provides with(density) { offlineHeight.toDp() }) { Tabs(shell, container, permissions, tabs, selection) }
+                }
                 // Over the pages, and what they show is blurred behind it. One below the other: two may have something to say at once.
                 Column(Modifier.align(Alignment.TopCenter).statusBarsPadding(), horizontalAlignment = Alignment.CenterHorizontally) {
-                    ReachabilityBanner(container.backendAvailability.isOnline)
+                    Box(Modifier.onSizeChanged { offlineHeight = it.height }) { ReachabilityBanner(container.backendAvailability.isOnline) }
                     QueuedNotice(shell.quickIntakeQueuedAt != null)
                     AlreadyTakenNotice(container.alreadyTakenNotice.current)
                 }

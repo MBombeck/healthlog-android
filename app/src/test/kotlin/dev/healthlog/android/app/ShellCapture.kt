@@ -99,6 +99,22 @@ class ShellCapture(variant: CaptureVariant) : ScreenCapture(variant) {
         }
     }
 
+    /** The strip takes its room: the way back and the head of the page stand below it. iOS lays it over them. */
+    @Test
+    fun offlinePage() {
+        val screen = capture("shell-offline-page", before = {
+            onNodeWithTag("insights.bloodPressure").performClick()
+            waitForIdle()
+        }) {
+            AuthenticatedShell(
+                remember { container(online = false, tab = AppRouter.TabIdentifier.insights).apply { backendAvailability.start(reachability) } },
+            )
+        }
+        val offline = screen.elements.first { it.label == localized("Offline. Showing cached values.") }.frame
+        val back = screen.elements.single { it.id == "BackButton" }.frame
+        assertTrue("$offline, $back", back.y >= offline.y + offline.height - 0.5)
+    }
+
     /** Doses that waited had been taken elsewhere. Alone, over the medications, and below the line that says there is no connection. */
     @Test
     fun alreadyTaken() {

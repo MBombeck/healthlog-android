@@ -12,3 +12,4 @@ import dev.healthlog.android.designsystem.Text
 fun StoredStateLine(text: String?) {
     if (text != null) Text(text, HLTextRole.note, Modifier.fillMaxWidth().testTag("metric.storedState"))
 }
+// omitted: hlAnimation: the line comes and goes with the values under it

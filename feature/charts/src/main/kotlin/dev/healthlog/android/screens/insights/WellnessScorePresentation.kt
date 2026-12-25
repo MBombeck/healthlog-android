@@ -223,3 +223,5 @@ object WellnessScorePresentation {
 
 // omitted: Archetype, archetype, resolve, scoreWithBreakdown, scoreProvenanceOnly, fitnessGauge, deviationCount, textReframe, fitnessGaugeFraction, hrvBalanceFraction, vascularDeltaFraction: no view of iOS reads them any more, every score is a ring or a value tile
 // inlined: nightPartName: ownName
+// omitted: id: the rows are told apart by their key
+// omitted: vitalLabel: an earlier build named the vital signs here

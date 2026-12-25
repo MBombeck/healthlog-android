@@ -157,3 +157,7 @@ object InsightsHealthScoreContent {
 
 // inlined: InsightsHealthScoreExtras, showsMethod, showsWithheld, onRetry, pillars, method: the two pages above say themselves what they add
 // omitted: pageHeight, hlPageSheetHeight: a sheet as wide as its page on the iPad
+// inlined: onSelectMetric, SettingsHealthScoreScreen, MentalWellbeingScreen: InsightsDoors
+// inlined: reportError: read of the score store
+// inlined: InsightsHealthScoreExtras: the composables above
+// inlined: insights_healthscore_reason_readfailed: failureLine above, with the words of the server where it sent some

@@ -103,7 +103,6 @@ import dev.healthlog.android.stores.AppContainer
 import dev.healthlog.android.stores.AppRouter
 import dev.healthlog.android.stores.AppRouter.TabIdentifier
 import dev.healthlog.android.stores.InsightsRoute
-import dev.healthlog.android.stores.MeasurementListRoute
 import dev.healthlog.android.stores.MedicationDetailRoute
 import dev.healthlog.android.stores.MedicationsStore
 import dev.healthlog.android.stores.MoreRoute
@@ -419,8 +418,6 @@ private fun MorePage(route: Any, container: AppContainer, permissions: PhoneOnbo
         route is MedicationDetailRoute -> MedicationsDestinations(route, container, path)
         isWellbeingRoute(route) -> WellbeingPage(route, container, path)
         route == MoreRoute.timeline -> TimelinePage(container, path)
-        // On iOS the list of the values; the page of the metric has its chart and leads to them.
-        route is MeasurementListRoute -> MetricPage(route.kind, container, path, healthRecordRoutes(container), logMeasurement)
         route is InsightsPageRoute -> InsightsDestinations(route, container, path, healthRecordRoutes(container), logMeasurement)
         route == SettingsRoute.insightsCustomization -> SettingsInsightsCustomizationScreen(container, LocalDismiss.current)
         route == SettingsRoute.serverAccessHeaders -> ServerAccessHeadersScreen(container, LocalDismiss.current)

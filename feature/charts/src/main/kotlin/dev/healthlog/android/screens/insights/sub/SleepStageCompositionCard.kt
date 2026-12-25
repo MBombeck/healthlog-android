@@ -149,3 +149,4 @@ private fun percentageRows(shares: List<SleepStageComposition.Share>) = Column(v
     }
 }
 // inlined: chartDescriptor, accessibilitySummary, datedNights, hasAnyStages, color: the chart above and SleepHypnogramScreen.color
+// omitted: t_night_4e9f, t_minutes_4f84: names of the marks in Swift Charts, which nobody reads

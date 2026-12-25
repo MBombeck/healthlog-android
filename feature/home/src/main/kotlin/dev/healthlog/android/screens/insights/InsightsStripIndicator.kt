@@ -146,3 +146,4 @@ internal fun InsightsStripIndicator(model: InsightsStripIndicatorModel, entryInd
 // inlined: report, isJump, jumps, tolerance: the pager gives its place itself; InsightsStripIndicatorModel.hold and travel
 // inlined: InsightsStripScrollState, InsightsPillFrameKey: the strip measures its pills, see InsightsMetricTabStrip
 // inlined: invertedLabels, Label: the labels the strip hands over
+// inlined: selectedPage: position of the indicator model

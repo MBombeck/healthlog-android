@@ -136,3 +136,7 @@ private fun EmptyState(onAdd: () -> Unit) = HLEmptyState("pills", localizedStrin
 // inlined: headerActions, pageHeader, content, medicationCard, emptyState, correlationBlock: the parts above
 // inlined: medicationDetailDestination, medicationCorrelationPanel: the shell opens the medication and hands over the panel, see InsightsDestinations.kt in :app
 // omitted: coachLaunch, coachZoom, coachVisible, AskCoachSheet, insights.medications.coach: the coach, with its package
+// inlined: MedicationDetailScreen, CorrelationsPanel: the app opens the one and hands in the other
+// omitted: hlBeside: a wide window; the phone has one column
+// omitted: hlZoomTransition: pages are pushed as everywhere on Android
+// omitted: med_compliance_loading: the rows keep their place without a word

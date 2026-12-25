@@ -226,3 +226,5 @@ internal fun SameTimeBaselineLoad(kind: MetricKind, store: DerivedInsightsStore,
 }
 // omitted: chartDescriptor, HLChartAX: Android has no audio graph; the chart speaks its summary
 // inlined: card, okContent, percentLine, dailyTotalContent, curveChart, learningContent, scrubAnnouncement, number, loadSameTimeBaseline: the composables above
+// inlined: HLScrubCallout, hlChartScrub: HLChartFrame with its scrubber
+// omitted: t_hour_f006, t_value_8e37: names of the marks in Swift Charts, which nobody reads

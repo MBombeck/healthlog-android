@@ -91,3 +91,4 @@ fun BloodPressureWeekStartSheet(onStart: suspend (BloodPressureWeekStart, Idempo
 private fun hour(hour: Int): String = HLTimeFormat.clock(minutesAfterMidnight = hour * 60, defaults = UserDefaults.standard)
 // inlined: daySection, reminderSection, start: inside the sheet
 // inlined: hlFormSheetHeight: HLSheetSize.Form
+// omitted: hlFormSheetHeight: the sheet takes the height of its content

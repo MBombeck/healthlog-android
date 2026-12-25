@@ -5,6 +5,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.test.core.app.ApplicationProvider
@@ -26,13 +27,18 @@ import dev.healthlog.android.util.AppEnvironment
 import dev.healthlog.android.util.InMemoryUserDefaults
 import dev.healthlog.android.util.localized
 import kotlin.time.Duration.Companion.seconds
+import okhttp3.MediaType.Companion.toMediaType
+import okhttp3.OkHttpClient
+import okhttp3.Protocol
+import okhttp3.Response
+import okhttp3.ResponseBody.Companion.toResponseBody
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /** The bar, the picker behind it, and what lies over every page. */
 class ShellCapture(variant: CaptureVariant) : ScreenCapture(variant) {
-    private fun container(online: Boolean = true, tab: AppRouter.TabIdentifier = AppRouter.TabIdentifier.more): AppContainer {
+    private fun container(online: Boolean = true, tab: AppRouter.TabIdentifier = AppRouter.TabIdentifier.more, httpClient: OkHttpClient = OkHttpClient()): AppContainer {
         val context = ApplicationProvider.getApplicationContext<Context>()
         val keychain = InMemoryKeychain(mapOf(KeychainKey.serverURL to "https://health.example.org"))
         return AppContainer(
@@ -44,6 +50,7 @@ class ShellCapture(variant: CaptureVariant) : ScreenCapture(variant) {
             openOutboxStore = { OutboxStore.makeInMemory(context, PlainOutboxPayloads()) },
             openCache = { SWRCache.makeInMemory(context) },
             webAuthenticationDriver = null,
+            httpClient = httpClient,
         ).apply { appRouter.selectedTab = tab }
     }
 
@@ -74,13 +81,25 @@ class ShellCapture(variant: CaptureVariant) : ScreenCapture(variant) {
     @Test
     fun bloodPressure() {
         val screen = capture("shell-blood-pressure", before = {
-            onNodeWithTag("insights.bloodPressure").performClick()
+            val pill = hasTestTag("insights.tabStrip.pill.bloodPressure")
+            waitUntil(20_000) { onAllNodes(pill).fetchSemanticsNodes().isNotEmpty() }
+            onNode(pill).performClick()
+            waitUntil(20_000) { onAllNodes(hasTestTag("insights.page.header.title.bloodPressure"), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty() }
             waitForIdle()
-        }) { AuthenticatedShell(remember { container(tab = AppRouter.TabIdentifier.insights) }) }
+        }) { AuthenticatedShell(remember { container(tab = AppRouter.TabIdentifier.insights, httpClient = oneReading()) }) }
         // At the largest text size a menu stands there instead.
         val period = screen.elements.singleOrNull { it.id == "hl.periodBar" }?.frame ?: return
         assertEquals(CaptureVariant.HEIGHT - TabBarMetrics.safeArea.value - 8.0, period.y + period.height, 0.5)
     }
+
+    /** An account whose one kind of value is the blood pressure. */
+    private fun oneReading() = OkHttpClient.Builder().addInterceptor { chain ->
+        val isSummary = chain.request().url.encodedPath == "/api/analytics"
+        val value = """{"count":3,"latest":128,"min":120,"max":130,"mean":126,"lastSeenAt":"2026-11-30T06:30:00.000Z"}"""
+        val answer = if (isSummary) """{"data":{"summaries":{"BLOOD_PRESSURE_SYS":$value,"BLOOD_PRESSURE_DIA":$value}},"error":null}""" else """{"data":null,"error":"not found"}"""
+        Response.Builder().request(chain.request()).protocol(Protocol.HTTP_1_1).code(if (isSummary) 200 else 404).message("answer")
+            .body(answer.toResponseBody("application/json".toMediaType())).build()
+    }.build()
 
     @Test
     fun capturePicker() {

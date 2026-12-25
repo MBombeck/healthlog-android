@@ -122,3 +122,6 @@ object SleepHypnogramScreen {
         SleepStage.deep -> HLColor.sleepStageDeep
     }
 }
+
+// inlined: drawsTimeline, shownOverlays, toggleOverlay, chartSession, legendSegments, chartAccessibilityLabel: SleepHypnogramScreen.kt
+// inlined: sleep_hypnogram_a11y, t_sleep_hypnogram_a11y_awakenings_5664: SleepHypnogramAX.kt

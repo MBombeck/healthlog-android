@@ -329,3 +329,10 @@ private fun MethodGroup(title: String, rows: List<ScoreTimelineModel.MethodRow>)
 
 // inlined: dayPicker, partsColumn, ScoreTimelineSymbol: in the page
 // omitted: HLPageColumnsContent: two columns stand from 700 points on, the width of an iPad
+// inlined: ringDiameter, floor: sizes in the composables above
+// inlined: InsightsHealthScoreWithheldRow: InsightsHealthScoreSheet.kt
+// inlined: ScoreTimelineSymbol: the mark of the bar above
+// inlined: hlSheetStack: HLSheetScaffold
+// omitted: hlContainerGap: spacing of a wide window
+// inlined: HLLayout.cardGap 3 of 8: one composable for the groups
+// omitted: t_value_8e37: name of a mark in Swift Charts, which nobody reads

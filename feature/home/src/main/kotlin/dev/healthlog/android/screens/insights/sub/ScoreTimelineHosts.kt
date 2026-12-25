@@ -55,3 +55,5 @@ object ScoreTimelineHostLogic {
 
     fun answer(detail: ScoreDetail?): ScoreTimelineModel.DayAnswer = detail?.let { ScoreTimelineModel.DayAnswer.Loaded(it) } ?: ScoreTimelineModel.DayAnswer.Missing
 }
+
+// inlined: canOpenMood: the pager knows whether there is a page

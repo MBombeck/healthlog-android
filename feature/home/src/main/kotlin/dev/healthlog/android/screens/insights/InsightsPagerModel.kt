@@ -225,3 +225,4 @@ class InsightsPagerModel {
 // omitted: scrolledID, programmaticScrollTarget, programmaticScrollGeneration, clearStaleProgrammaticScroll, releaseStaleReanchor: a scroll view of iOS reports its position in between and has to be told apart from a finger; a pager here says when it rests
 // omitted: reanchorAfterWidthChange: a pager here keeps its page when its width changes
 // inlined: realizedMetrics, realizedSpecials: realized
+// inlined: easeInOut 0.25: Follow in InsightsContainerScreen.kt

@@ -4,9 +4,6 @@ import dev.healthlog.android.models.InsightsLayout
 import dev.healthlog.android.models.InsightsLayoutTile
 import dev.healthlog.android.models.InsightsLayoutTileId
 import dev.healthlog.android.models.MetricKind
-import dev.healthlog.android.models.reordering
-import dev.healthlog.android.models.stripCustomizableTiles
-import dev.healthlog.android.models.togglingVisibility
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -35,7 +32,7 @@ class InsightsStripCustomizationTests {
     @Test
     fun `the overview is always first, whatever the layout says`() {
         val stale = InsightsLayout(
-            listOf(
+            tiles = listOf(
                 InsightsLayoutTile(InsightsLayoutTileId.weight, visible = true, order = 0),
                 InsightsLayoutTile(InsightsLayoutTileId.pulse, visible = true, order = 1),
                 InsightsLayoutTile(InsightsLayoutTileId.overview, visible = true, order = 2),
@@ -66,4 +63,4 @@ class InsightsStripCustomizationTests {
 }
 
 internal fun layout(vararg slugs: String): InsightsLayout =
-    InsightsLayout((listOf(InsightsLayoutTileId.overview) + slugs).mapIndexed { index, slug -> InsightsLayoutTile(slug, visible = true, order = index) })
+    InsightsLayout(tiles = (listOf(InsightsLayoutTileId.overview) + slugs).mapIndexed { index, slug -> InsightsLayoutTile(slug, visible = true, order = index) })

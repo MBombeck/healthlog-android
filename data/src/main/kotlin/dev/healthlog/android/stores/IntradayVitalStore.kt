@@ -111,3 +111,4 @@ class IntradayVitalStore(val kind: IntradayVitalDTO.Kind, private val repo: Intr
             hasSettled && !loadFailed && !hasStepped && day?.series.isNullOrEmpty()
     }
 }
+// inlined: refresh: load, since build 365

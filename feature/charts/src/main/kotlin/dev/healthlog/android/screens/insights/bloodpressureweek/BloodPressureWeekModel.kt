@@ -112,3 +112,4 @@ class BloodPressureWeekModel {
     }
 }
 // inlined: show, code: inside load and start
+// inlined: isAlreadyActive: start and end above compare the code of the refusal

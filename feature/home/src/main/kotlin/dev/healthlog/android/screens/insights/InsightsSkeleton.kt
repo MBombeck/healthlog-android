@@ -88,3 +88,4 @@ fun InsightsScoreCardsSkeleton() {
 }
 
 // inlined: cards: InsightsSkeletonContent, one column on a phone
+// omitted: HLPageFlow, hlPageColumn: a wide window; the phone has one column

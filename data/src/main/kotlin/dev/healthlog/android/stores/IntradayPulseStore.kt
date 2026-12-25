@@ -103,3 +103,4 @@ class IntradayPulseStore(private val repo: IntradayPulseRepository) : LogoutClea
         loadFailed = false
     }
 }
+// inlined: refresh: load, since build 365

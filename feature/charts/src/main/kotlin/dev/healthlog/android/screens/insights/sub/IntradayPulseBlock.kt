@@ -115,3 +115,5 @@ object IntradayPulseBlock {
         if (isOnToday) localized("insights.intraday.today") else CalendarDate.localDay(key)?.let { HLDateFormat.dayMonth(it) } ?: key
 }
 // inlined: navigator, caption, captionText, content, card, zone, keyParser, isOnToday: the composables above, shared with IntradayVitalBlock
+// inlined: insights.metric.pulse.intraday.loading, insights.metric.pulse.intraday.coverage, insights.metric.pulse.intraday.empty: "$identifier.loading" and the like, the block of a vital sign shares them
+// inlined: HLLayout.cardInset 0 of 1, role rowSubtitle 1 of 2, role footnote 0 of 1: both blocks share the caption

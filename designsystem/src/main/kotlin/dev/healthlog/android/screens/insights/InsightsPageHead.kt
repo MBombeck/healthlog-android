@@ -124,3 +124,6 @@ private fun PinnedHead(chrome: InsightsChromeMetrics, width: HLPageWidth, head: 
 
 // inlined: insightsPageHead, InsightsPageHeadModifier, InsightsPinnedHead, InsightsStripRoom: InsightsPageHead and PinnedHead
 // inlined: InsightsChromeStrip: InsightsContainerScreen.kt, over the pager
+// inlined: context, pager, InsightsPinnedHead, InsightsStripRoom: PinnedHead and LocalInsightsChrome
+// inlined: InsightsPinnedStrip: InsightsMetricTabStrip.kt in :feature:home
+// omitted: easeInOut 0.2: the head stands still while the pages move under it

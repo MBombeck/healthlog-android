@@ -256,3 +256,4 @@ object InsightsTargetBandEditorSheet {
     }
 }
 // inlined: closeAsksFirst, form, saveRow, rowIsDirty, saveTick, focusedField, bindingFor, parsedBand, boundsHint, currentValueHint, seededDrafts: InsightsTargetBandEditorState and the composables above
+// inlined: ErrorBanner: the failure line of the sheet

@@ -107,3 +107,6 @@ fun EcgAttributionFooter() = Column {
 // inlined: recordingsList, row, pageHeader, content, emptyState: InsightsEcgPage above
 // omitted: uploadOffNote, importSteps, pathStep, showsImportSteps, requestAppleHealthImport, requestAppleHealthSettings: Apple Health sends the recordings; an Android phone has none to send, so the empty page says only that there are none
 // omitted: insights_ecg_empty_body, insights_ecg_empty_cta, insights_ecg_empty_uploadoff, insights_ecg_empty_uploadoffcta, insights_ecg_empty_pathtitle, insights_ecg_empty_pathstep1, insights_ecg_empty_pathstep2, insights_ecg_empty_pathstep3: see above
+// inlined: EcgDetailScreen: InsightsPageRoute.EcgRecording
+// inlined: hlRowLink: HLRowButton
+// omitted: HLButton, HLLayout.buttonGap 0 of 1, insights.ecg.empty.importCta: Health Connect has no recordings of the heart and no archive to import

@@ -95,3 +95,4 @@ object ScoreRingTileLabel {
 // inlined: ScoreRowTileName, ScoreRowReservedLines, card, dial, name, insetReach, nameMinimumScale, lineMinimumScale: InsightsScoreTileCard
 // omitted: allowsTightening: Compose sets a line no closer
 // omitted: title, color, reservedText, minimumScale, body: ScoreRingTileLabel as a view, which the row of the start page draws itself, see TodayScoreRow
+// inlined: ScoreRowReservedLines, ScoreRowTileName: the name of the tile above keeps two lines

@@ -13,6 +13,7 @@ import dev.healthlog.android.designsystem.HLPage
 import dev.healthlog.android.designsystem.HLSkeleton
 import dev.healthlog.android.designsystem.Sheet
 import dev.healthlog.android.designsystem.pop
+import dev.healthlog.android.designsystem.rememberPageStore
 import dev.healthlog.android.models.EcgRecordingDTO
 import dev.healthlog.android.models.MetricKind
 import dev.healthlog.android.models.ModuleKey
@@ -30,10 +31,10 @@ import dev.healthlog.android.screens.insights.InsightsMetricScreenState
 import dev.healthlog.android.screens.insights.InsightsMetricServices
 import dev.healthlog.android.screens.insights.InsightsMoodPage
 import dev.healthlog.android.screens.insights.InsightsPageRoute
+import dev.healthlog.android.screens.insights.InsightsScoreCardDetail
 import dev.healthlog.android.screens.insights.InsightsSpecialPage
 import dev.healthlog.android.screens.insights.sub.EcgDetailScreen
 import dev.healthlog.android.screens.insights.sub.InsightsEcgPage
-import dev.healthlog.android.screens.insights.sub.InsightsScoreCardDetail
 import dev.healthlog.android.screens.insights.sub.InsightsScoreDetailRoute
 import dev.healthlog.android.screens.insights.sub.InsightsSpecialPageInfo
 import dev.healthlog.android.screens.insights.sub.SleepHypnogramScreen
@@ -41,6 +42,7 @@ import dev.healthlog.android.screens.insights.sub.SleepHypnogramServices
 import dev.healthlog.android.screens.insights.sub.SleepNightSource
 import dev.healthlog.android.screens.settings.WebArea
 import dev.healthlog.android.screens.settings.open
+import dev.healthlog.android.stores.AppContainer
 import dev.healthlog.android.stores.AppRouter
 import dev.healthlog.android.stores.AuthStore
 import dev.healthlog.android.stores.EcgStore

@@ -161,3 +161,4 @@ internal suspend fun InsightsMetricScreenState.loadCoachRead(): Boolean {
         LoadFreshness.arrived(despite = failure)
     }
 }
+// inlined: HLHitTarget.minimum 0 of 1: the row of the menu is that high

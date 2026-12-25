@@ -86,3 +86,4 @@ object InsightsHealthStatusCard {
 }
 
 // inlined: DeviationRow, ShiftRow, name, subline: StatusRow
+// inlined: DeviationRow, ShiftRow, HLSpace.sm 2 of 4, HLSpace.xxs 1 of 2, role rowSubtitle 3 of 4, role rowTitle 1 of 2: both kinds share one row

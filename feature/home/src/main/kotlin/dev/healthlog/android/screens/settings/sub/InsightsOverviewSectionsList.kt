@@ -73,3 +73,5 @@ object InsightsOverviewSectionsList {
 
 // inlined: row, binding, move, write, shownSections: in the list above
 // omitted: group, InsightsOverviewColumns, windowSizeClass, settings.insights.sections.leading, settings.insights.sections.trailing: the two columns of an iPad
+// inlined: HLRowTitle: title of the row
+// omitted: settings_insights_sections_leading, settings_insights_sections_trailing: the two columns of an iPad

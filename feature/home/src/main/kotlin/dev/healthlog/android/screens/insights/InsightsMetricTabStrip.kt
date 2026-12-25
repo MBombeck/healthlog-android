@@ -198,3 +198,10 @@ private fun CustomizePill(action: () -> Unit) {
 // inlined: categoryPillTitle, indicatorLabel, isCategoryActive, stripEntries, stripPill, selectPill, keepChosenPillInView: in the strip above
 // inlined: InsightsPillTitleCap, InsightsCappedWidthLayout, InsightsCappedWidthLayout.width: widthIn, which already takes the natural width where that is less
 // omitted: slidesToSelection, isOnVisiblePage: there is one strip over all pages, so it is always the one in view
+// omitted: cap: the pills grow with the font up to the largest size of the phone
+// inlined: dynamicTypeSize, edgeInset, scrollAnchor, shownSelection: values of the composables above
+// inlined: isModuleEnabled, orderedSelections: InsightsOrdering
+// inlined: context: InsightsStripVisibility.kt
+// omitted: InsightsContextStrip: the line of a wide window
+// inlined: fadeHeight, position, easeInOut 0.25: InsightsStripVisibility.kt and the indicator
+// omitted: reload: Compose reads the kinds again by itself

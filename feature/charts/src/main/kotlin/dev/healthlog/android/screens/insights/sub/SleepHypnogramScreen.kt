@@ -247,3 +247,6 @@ private fun loadingState() = HLCard {
 }
 // inlined: hypnogramCard, summaryRow, ratingRow, activeAccount, nightNavigationHeader, displayedDayKey, emptyState, load: SleepHypnogramScreen above
 // inlined: durationText, countText, bedtimeText, napTimeRange, stageRows, summaryDistribution, hypnogramChart: the parts above and SleepHypnogramChart
+// inlined: hlPushedPageHead: HLNavigationPage
+// inlined: role rowSubtitle 3 of 4: the labels of the lanes belong to the axis
+// omitted: t_start_e4bb, t_end_f4db: names of the marks in Swift Charts, which nobody reads

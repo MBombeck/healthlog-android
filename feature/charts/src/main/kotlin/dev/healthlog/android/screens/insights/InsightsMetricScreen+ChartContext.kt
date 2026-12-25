@@ -39,3 +39,5 @@ internal suspend fun InsightsMetricScreenState.loadChartContext(): Boolean {
 
 /** The marks appear as soon as the server has said that it has them. */
 internal data class ChartContextLoadKey(val kind: MetricKind, val open: Boolean)
+
+// inlined: drawnChartContext: chartContext of the screen state

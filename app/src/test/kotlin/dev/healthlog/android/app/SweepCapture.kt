@@ -124,7 +124,7 @@ class SweepCapture(private val variant: CaptureVariant) : ScreenCapture(variant)
 
     @Test
     fun bloodPressure() {
-        sweep("04-metric-blood-pressure-top", AppRouter.TabIdentifier.insights) { tap("insights.bloodPressure") }
+        sweep("04-metric-blood-pressure-top", AppRouter.TabIdentifier.insights) { tap("insights.tabStrip.pill.bloodPressure") }
     }
 
     @Test

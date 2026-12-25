@@ -131,9 +131,8 @@ class RealServerTest {
         val at = Instant.now().minusSeconds(3600)
         ask("POST", "/api/measurements", """[{"type":"BLOOD_PRESSURE_SYS","value":128,"unit":"mmHg","measuredAt":"$at"},{"type":"BLOOD_PRESSURE_DIA","value":82,"unit":"mmHg","measuredAt":"$at"}]""")
         tap("sparkles")
-        tap("insights.bloodPressure")
+        tap("insights.tabStrip.pill.bloodPressure")
         compose.waitUntil("the reading is on the page", 60_000) { compose.onAllNodes(hasText("128/82", substring = true), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty() }
-        tap("BackButton")
     }
 
     /** Rows of the two databases, and every file of the app that names something of the account. */

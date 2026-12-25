@@ -91,9 +91,10 @@ data class Asked(val method: String, val path: String, val body: String)
  * [Mode.asks] is a server of today, [Mode.morning] one that knows the morning
  * but no asks (1.50), [Mode.older] one from before both.
  *
+ * @param more answers for further paths, asked first
  * @param isFull more hints than a page shows at once, a hint of the rules, notifications of the watch and a saved order of the tiles, and a life event this autumn
  */
-class HomeWorld(mode: Mode = Mode.asks, private val isFull: Boolean = false) {
+class HomeWorld(mode: Mode = Mode.asks, private val isFull: Boolean = false, private val more: (path: String, query: String) -> String? = { _, _ -> null }) {
     enum class Mode { asks, morning, older, quiet, empty, broken, silent }
 
     @Volatile
@@ -181,7 +182,7 @@ class HomeWorld(mode: Mode = Mode.asks, private val isFull: Boolean = false) {
         val (status, answer) = when {
             mode == Mode.broken -> 500 to """{"data":null,"error":"down"}"""
             request.method != "GET" -> if (writeStatus == 200) 200 to """{"data":${write(request.method, path, body)},"error":null}""" else writeStatus to """{"data":null,"error":"refused"}"""
-            else -> read(path)?.let { 200 to """{"data":$it,"error":null}""" } ?: (404 to """{"data":null,"error":"not found"}""")
+            else -> (more(path, request.url.encodedQuery.orEmpty()) ?: read(path))?.let { 200 to """{"data":$it,"error":null}""" } ?: (404 to """{"data":null,"error":"not found"}""")
         }
         return Response.Builder().request(request).protocol(Protocol.HTTP_1_1).code(status).message("answer")
             .body(answer.toResponseBody("application/json".toMediaType())).build()

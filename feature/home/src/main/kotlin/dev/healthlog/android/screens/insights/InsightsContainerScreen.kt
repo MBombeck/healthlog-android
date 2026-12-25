@@ -260,3 +260,9 @@ private fun identifier(page: InsightsTabSelection): String = when (page) {
 // inlined: afterFirstScreen: warmDelay
 // omitted: hlShellCaptureItem: the plus in the bar of an iPad
 // omitted: InsightsRoute: the shell holds the destinations of the stack
+// inlined: layoutStore, recoveryStore: InsightsOrdering and WarmReads read them from the container
+// omitted: workoutsStore: comes with the area of the workouts
+// inlined: InsightsChromeStrip, InsightsPinnedStrip: InsightsMetricTabStrip.kt
+// inlined: TimelineScreen: openTimeline of InsightsDoors
+// omitted: InsightsPagedScroll: each page of the pager keeps its own scroll state
+// inlined: InsightsBuiltOverviewPage, InsightsBuiltMetricPage: PagerPage

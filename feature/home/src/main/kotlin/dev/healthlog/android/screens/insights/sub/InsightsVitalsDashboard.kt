@@ -158,3 +158,6 @@ object InsightsVitalsDashboard {
 // inlined: grid, card: VitalCard
 // omitted: excludedKinds: no other section of the overview shows a vital sign
 // inlined: pinToHomeContextMenu: PinToHomeContextMenu around the tile
+// inlined: id, metrics, trendVerdicts: InsightsVitalTile
+// inlined: HLTileMetricChart: the tile draws the line of the start page
+// inlined: HLLayout.cardGap 2 of 3: one grid for both widths

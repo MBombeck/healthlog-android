@@ -147,3 +147,5 @@ fun ComplianceStatusPalette.color(`for`: ComplianceStatusPalette.Status): Color 
 // inlined: windowOption, weeks, shownDays, rateLabel, formatted, legend, cell: the section above
 // omitted: differentiateWithoutColor: Android has no such setting, so a partial and a missed day always carry their own shape
 // omitted: showsTitle, onSelectDay, Double-tap to open: nothing in build 365 shows the grid without its title or opens a day of it
+// inlined: hlHeadingLine: the head of the section above
+// omitted: t_double_tap_to_open_8177: TalkBack says so by itself

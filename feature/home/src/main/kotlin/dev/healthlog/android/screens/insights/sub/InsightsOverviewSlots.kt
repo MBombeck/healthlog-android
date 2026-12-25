@@ -267,3 +267,10 @@ fun InsightsVitalsSlot(container: AppContainer, doors: InsightsDoors) {
 // omitted: InsightsServerDerivedOverview: its two halves stand in their own sections
 // omitted: InsightsOverviewColumns, side, reordering: two columns on a wide page, a phone has one
 // omitted: onAskCoach, coachReengageAvailable, reengageCoach, InsightsCoachSlot, CoachReengageCard, CoachCadenceSuggestionsSection, coachModuleEnabled, InsightsScreen.enableCoachCoin.header: of the coach, with its pages
+// inlined: onCustomize, onSelectMetric, onSelectMood: InsightsDoors
+// inlined: hlErrorBannerOverlay: InsightsScreen.kt
+// omitted: HLPageFlow, hlPageColumn: a wide window; the phone has one column
+// inlined: InsightsRhythmEventsSlot, InsightsHealthStatusSlot, InsightsBreathingSlot: the sections above
+// omitted: t_enable_the_coach_49b9: comes with the coach
+// inlined: correlationsActionError, correlationsDismissed, correlationsPendingIDs, correlationsTested, onSetCorrelationDismissed: InsightsCorrelationsSlot.kt
+// inlined: derivedMetricsAll, showsCorrelations, showsSignals: each section asks its own store

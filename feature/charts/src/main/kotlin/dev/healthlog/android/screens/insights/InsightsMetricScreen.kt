@@ -324,3 +324,7 @@ fun rememberInsightsMetricScreenState(kind: MetricKind, container: AppContainer)
 // inlined: rangeBinding, scrollBody, serverFeatureKeys, appContainer: InsightsMetricScreen and loads() above
 // inlined: haptic: the period bar ticks with a new period and the scrub with each reading, see HLFloatingPeriodControl and HLChartScrubber; iOS says both here
 // inlined: fullScreenCover, sheet 1 of 2, ErrorBanner, hlReserveErrorBannerSpace: the cover is the Sheet above with the size Cover, the missing sheets are those of the coach and of the target editor, HlErrorBannerOverlay draws the banner
+// omitted: coachLaunch, AskCoachSheet, haptic: come with the coach
+// inlined: ErrorBanner: HlErrorBannerOverlay
+// inlined: hlPushedPageHead: HLNavigationPage
+// omitted: hlBeside: a wide window; the phone has one column

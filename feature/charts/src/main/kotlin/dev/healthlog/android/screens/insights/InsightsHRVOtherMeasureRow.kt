@@ -23,3 +23,4 @@ internal fun InsightsHRVOtherMeasureRow(shownKind: MetricKind, store: RecoveryIn
     }
 }
 // inlined: InsightsHRVOtherMeasurePage: InsightsPageRoute.OtherHRVMeasure, a page of the metric that asks for no assessment
+// inlined: InsightsHRVOtherMeasurePage, InsightsMetricScreen: InsightsPageRoute.OtherHRVMeasure, which the app turns into the page

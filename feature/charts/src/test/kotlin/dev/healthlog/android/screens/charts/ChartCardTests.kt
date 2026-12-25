@@ -131,7 +131,7 @@ class ChartCardTests {
     @Test
     fun `the status card says only what the server said`() {
         val empty = InsightsMetricStatusDescriptor.build(MetricKind.bloodPressure, digest = null)
-        assertEquals(false, empty?.hasAnyContent)
+        assertEquals(false, empty.hasAnyContent)
         val digest = hlJson.decodeFromString(
             ComprehensiveDigest.serializer(),
             """{"summaries":{"BLOOD_PRESSURE_SYS":{"avg30":121.6},"BLOOD_PRESSURE_DIA":{"avg30":78.2}},

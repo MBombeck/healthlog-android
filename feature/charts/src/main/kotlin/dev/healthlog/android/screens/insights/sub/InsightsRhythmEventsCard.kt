@@ -124,3 +124,4 @@ fun DeviceEventsDisclaimer() = Text(
     HLTextRole.note, Modifier.fillMaxWidth().testTag("insights.rhythmEvents.disclaimer"),
 )
 // inlined: footLine: DeviceEventRow, as one text that breaks where it must
+// inlined: HLSpace.xs 0 of 1: day and source are one line of text

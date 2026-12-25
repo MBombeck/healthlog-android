@@ -196,3 +196,4 @@ val IntradayPulseDTO.Bucket.scrubDate: Instant
     get() = IntradayPulseChartView.date(forMinute = startMinute)
 // omitted: chartDescriptor, HLChartAX: Android has no audio graph; the chart speaks its summary
 // inlined: envelope, baselineMark, tensionMarks, scrubAnnouncement, yPadding, unitLabel, spokenSeriesName, runs: the composable and yDomain above
+// omitted: t_pulse_f7a4, t_minute_4b78, t_low_f793, t_high_c4eb, t_baseline_cc9e: names of the marks in Swift Charts, which nobody reads

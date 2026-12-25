@@ -261,3 +261,5 @@ object InsightsCorrelationsDiscoveryBlock {
 
 // inlined: dismissedSection, card, relevanceButton, followUpLink, followUpLabel, dismissLabel, restoreLabel, dismissedToggleLabel, localizedFormat: in the block and its card
 // omitted: launchScope, scopeSource, scopeSources: the scope of a question to the coach, with it
+// omitted: onAskCoach: comes with the coach
+// inlined: HLSpace.sm 2 of 6: one column holds the parts the iPhone nests

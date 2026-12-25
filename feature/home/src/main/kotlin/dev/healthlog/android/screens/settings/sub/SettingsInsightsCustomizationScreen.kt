@@ -129,3 +129,5 @@ object SettingsInsightsCustomizationScreen {
 
 // inlined: tilesSection, overviewPinnedRow, scoreCardsSection, scoreToggleRow, scoreCardBinding, scoreCardIDs, footerSection, toggleRow, moveTiles, binding, fallbackLabel: the parts above
 // omitted: editMode, listStyle: HLReorderableRows can always be moved
+// inlined: ErrorBanner: HlErrorBannerOverlay
+// inlined: HLRowTitle: title of the row

@@ -75,3 +75,5 @@ internal fun InsightsMetricScreenState.linksColumn(routes: InsightsMetricRoutes)
     val open = routes.openMeasurements ?: return
     DrillDownRow(store.recentInRange.size, hasDataOutsideRange = store.dataState.isOutsideRange, action = open)
 }
+
+// omitted: pageWidth: a wide window; the phone has one column

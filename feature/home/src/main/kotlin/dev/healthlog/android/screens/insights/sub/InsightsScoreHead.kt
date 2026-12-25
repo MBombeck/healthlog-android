@@ -162,3 +162,6 @@ fun InsightsScoreHeadSlot(container: AppContainer, doors: InsightsDoors) {
 
 // omitted: Tile, model: the tiles are resolved in one step, and the tile knows where it leads
 // omitted: Row, row, peek, maximumTileWidth: HLScoreRingBandLayout.arrangement, which its own tests hold
+// inlined: onSelectMetric, onSelectMood: InsightsDoors
+// inlined: scrolls, shownOptionalIDs, visibility: values of the composables above
+// omitted: tileWidth, HLLayout.tileMaxWidth 0 of 1: a wide window; the phone has one column

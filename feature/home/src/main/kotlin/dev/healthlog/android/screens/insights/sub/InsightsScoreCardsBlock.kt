@@ -75,7 +75,7 @@ fun InsightsScoreCardsBlock(metrics: List<DerivedMetricDTO>, container: AppConta
     Sheet(detail, onDismiss = { detail = null }) { InsightsScoreDetailRoute(it, container, doors) }
     Sheet(showRingPicker, onDismiss = { showRingPicker = false }) {
         ScoreRingSelectionSheet(
-            layoutStore.selectedScoreRings, layoutStore.storedHeroRingOrder.orEmpty(), HeroRingsEdit.current(layoutStore, container.overview.dailyDigestStore),
+            layoutStore.selectedScoreRings, layoutStore.heroRingOrder, HeroRingsEdit.current(layoutStore, container.overview.dailyDigestStore),
         ) { chosen, order -> Task { layoutStore.setScoreRings(selected = chosen, heroOrder = order) } }
     }
 }
@@ -151,3 +151,9 @@ fun WellnessScorePresentation.factorsText(summary: WellnessScorePresentation.Dev
 // inlined: showsSignals, hasAnyContent, SignalsOfTheDayCard, orderedCardIDs, hideableID, ringPicker, bodyText, factorsText: the two sections above; the signals have a section of their own on the page
 // omitted: InsightsTileGrid, columnCount, columns: HLAdaptiveGrid knows the columns of each text size
 // omitted: Your vitals are all within their usual range today.: the section stands only when something is outside
+// inlined: healthScore: the store in the container
+// inlined: onSelectMetric, onSelectMood: InsightsDoors
+// inlined: grid: the rows above
+// inlined: SignalsOfTheDayCard: the card of the deviations above
+// omitted: hlAnchored: a sheet of the phone comes from below
+// omitted: t_your_vitals_are_all_within_their_usual_r_be8c: the section stands only when something is outside

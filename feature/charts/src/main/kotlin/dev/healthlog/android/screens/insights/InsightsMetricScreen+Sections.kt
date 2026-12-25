@@ -333,3 +333,6 @@ private fun InsightsMetricScreenState.rangeDelta(settingsUnits: UnitPreferences)
 }
 
 // inlined: HLLayout.cardGap 0 of 1: the page sets the gap under the chart
+// inlined: SleepHypnogramScreen, InsightsEcgPage: InsightsPageRoute, which the app turns into the page
+// inlined: HLSettingsActionRow: HLRow with its chevron
+// inlined: HLLayout.cardGap 0 of 1: gap of the grid of cards

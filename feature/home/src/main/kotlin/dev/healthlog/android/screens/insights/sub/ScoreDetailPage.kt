@@ -160,3 +160,8 @@ fun InsightsScoreDetailRoute(detail: InsightsScoreCardDetail, container: AppCont
 
 // inlined: navigationTitle, hlSheetStack: HLSheetScaffold of the two sheets
 // inlined: head, explanation, contributors, breakdownNote, footnotes, course, whatIs: private functions above
+// inlined: onSelectMetric, onSelectMood: InsightsDoors
+// inlined: courseHeight: height of the chart above
+// inlined: hlSheetStack: HLSheetScaffold
+// omitted: hlContainerGap: spacing of a wide window
+// inlined: HLLayout.cardGap 1 of 4: Counts holds the column of both

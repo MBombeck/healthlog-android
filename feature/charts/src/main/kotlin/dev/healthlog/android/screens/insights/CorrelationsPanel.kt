@@ -152,3 +152,4 @@ private fun CorrelationCard(card: CorrelationsPanel.Card, units: UnitPreferences
 // inlined: weightAxisTitle, titleKey, tone, chartDescriptor: CorrelationCard above
 // omitted: t_ask_the_coach_about_this_d0c7, insights.correlations.askCoach, HLLinkButton: the question to the coach, with its package
 // inlined: hlChartValueAxis, hlChartUnit: HLScatterChart draws both axes and their unit itself
+// inlined: hlChartValueAxis, hlChartUnit: the axis of HLChartFrame

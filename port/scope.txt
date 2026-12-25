@@ -216,7 +216,6 @@ later S4 31: HealthLog/Screens/Notifications/*.swift
 later S4 15: HealthLog/LiveActivity/*.swift
 later S5 9: HealthLog/Screens/PersonalSettings/*.swift
 later S5 111: HealthLog/Screens/Settings/*.swift
-later S6 114: HealthLog/Screens/Insights/*.swift
 later S7 23: HealthLog/Screens/Documents/*.swift
 later S7 6: HealthLog/Screens/Imaging/*.swift
 later S7 37: HealthLog/Screens/Labs/*.swift
@@ -883,3 +882,7 @@ HealthLog/Screens/Insights/BloodPressureWeek/BloodPressureWeekWording.swift
 HealthLog/Screens/Insights/Sub/InsightsDerivedCopy.swift
 HealthLog/Screens/Insights/Sub/InsightsTargetRangeBand.swift
 HealthLog/Screens/Insights/Sub/WellnessScorePresentation.swift
+
+# The insights: the overview, the scores, the metric pages and the pages beside them
+HealthLog/Screens/Insights/*.swift
+HealthLog/Screens/Labs/LabsChangesCard.swift

@@ -217,3 +217,7 @@ internal fun MoodDrillDownRow(count: Int, onTap: () -> Unit, hasDataOutsideRange
 // inlined: snappy 0.25: MoodHeatmapSection.kt, the part that changes with the period at once; the figures come when they are calculated, on iOS after that animation too
 // inlined: MoodHistoryScreen, hlSheetPresentation: the stack opens the history, and the sheet knows its height
 // inlined: autoSelectPeriodIfNeeded, entriesInRangeCount, relationsBlock, emptyState: in the page
+// inlined: SettingsInsightsCustomizationScreen, MoodHistoryScreen, CorrelationsPanel: the app opens the pages and hands in the panel
+// omitted: hlBeside: a wide window; the phone has one column
+// omitted: snappy 0.25: the segments move as everywhere on Android
+// inlined: hlSheetPresentation: Sheet

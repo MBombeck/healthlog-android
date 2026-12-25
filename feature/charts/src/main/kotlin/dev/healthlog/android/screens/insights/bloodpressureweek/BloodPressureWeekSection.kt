@@ -98,3 +98,6 @@ internal fun BloodPressureWeekLoad(isOpen: Boolean, model: BloodPressureWeekMode
 // inlined: BloodPressureWeekLoad.readings, Key: the count of the settled writes, which moves with every saved reading
 // inlined: isCapturing, reload: the form is the one of the shell; its write asks for the week again
 // inlined: bloodPressureWeekOpen, mayChangeBloodPressureWeek, mayLogBloodPressure, activeRecordAccess, loadBloodPressureWeek: InsightsMetricScreen+BloodPressureWeek.kt
+// inlined: mayChange, mayLog: InsightsMetricScreen+BloodPressureWeek.kt asks the gate
+// inlined: UnifiedSharingScreen: openReport of InsightsMetricRoutes
+// inlined: MeasureSheetView: logReading of InsightsMetricRoutes

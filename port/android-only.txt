@@ -127,4 +127,17 @@ feature/charts/src/main/**/screens/measurements/MeasurementsDestinations.kt: on 
 feature/home/src/main/**/dashboard/DashboardDoors.kt: the pages of other modules the start page opens; the app joins them
 feature/home/src/main/**/dashboard/Redacted.kt: .redacted(reason:)
 feature/home/src/main/**/dashboard/TapHint.kt: .accessibilityHint of a button
-feature/home/src/main/**/insights/InsightsScoreCardDetail.kt: the route of a score, declared beside a page that is not here yet
+feature/charts/src/main/**/insights/InsightsScoreCardDetail.kt: the route of a score, declared beside a page that is not here yet
+feature/charts/src/main/**/insights/InsightsMetricScreen+BloodPressureWeek.kt: the week on the page of the metric, on iOS part of InsightsMetricScreen+Sections.swift
+feature/charts/src/main/**/insights/InsightsPageRoute.kt: the pages behind a metric as routes; SwiftUI pushes the views themselves
+feature/home/src/main/**/insights/InsightsDoors.kt: where the insights lead, handed in by the app because a feature module knows no other
+feature/home/src/main/**/insights/InsightsTabSelection.kt: the selection of InsightsMetricTabStrip.swift in a file of its own
+app/src/main/**/app/InsightsDestinations.kt: the pages behind the insights, on iOS navigationDestination in each screen
+core/src/main/kotlin/dev/healthlog/android/services/ai/MDRSafetyFilter+Chinese.kt: MDRSafetyFilter+Chinese.swift of build 365, which the pinned reference does not have yet
+core/src/main/kotlin/dev/healthlog/android/services/ai/MDRSafetyFilter+Clauses.kt: MDRSafetyFilter+Clauses.swift of build 365, which the pinned reference does not have yet
+core/src/main/kotlin/dev/healthlog/android/services/ai/MDRSafetyFilter+Grammar.kt: MDRSafetyFilter+Grammar.swift of build 365, which the pinned reference does not have yet
+core/src/main/kotlin/dev/healthlog/android/services/ai/MDRSafetyFilter+NormalForm.kt: MDRSafetyFilter+NormalForm.swift of build 365, which the pinned reference does not have yet
+core/src/main/kotlin/dev/healthlog/android/services/ai/MDRSafetyFilter+Reading.kt: MDRSafetyFilter+Reading.swift of build 365, which the pinned reference does not have yet
+core/src/main/kotlin/dev/healthlog/android/services/ai/MDRSafetyFilter+Referral.kt: MDRSafetyFilter+Referral.swift of build 365, which the pinned reference does not have yet
+core/src/main/kotlin/dev/healthlog/android/services/ai/safetyvocabulary/*.kt: SafetyVocabulary of build 365, which the pinned reference does not have yet
+feature/charts/src/main/kotlin/dev/healthlog/android/screens/insights/sub/IntradayDayLoad.kt: IntradayDayLoad.swift of build 365, which the pinned reference does not have yet

@@ -105,3 +105,4 @@ internal val handOffExemption = Exemption(Exemption.Scope.ownPart, clinicianHand
 
 /** For a possibility: "this could be X, ask your doctor" is what the app wants to say. */
 internal val handOffExemptionUnguarded = Exemption(Exemption.Scope.sentence, clinicianHandOff)
+// inlined: emergencyReferralExemption, phrase: MDRSafetyFilter+Referral.kt, since build 365

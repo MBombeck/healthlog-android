@@ -107,3 +107,4 @@ fun EcgDetailScreen(recording: EcgRecordingDTO, store: EcgStore, onBack: () -> U
     }
 }
 // inlined: resultLine, waveformSlot, waveformAccessibilityDescription, metadataGrid, clinicianNote, loadDetail: the page above
+// inlined: hlPushedPageHead: HLNavigationPage

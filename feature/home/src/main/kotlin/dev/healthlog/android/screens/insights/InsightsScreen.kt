@@ -141,3 +141,6 @@ object InsightsScreen {
 // inlined: overviewHeader, scrollBody, loadOverviewNarrative: InsightsOverviewHeader, the page and loadNarrative
 // omitted: coachLaunch, coachZoom, aiSurfacesVisible, AskCoachSheet: of the coach, with its pages
 // omitted: showCustomize: the shell opens the page, see InsightsDoors
+// inlined: SettingsInsightsCustomizationScreen: openCustomization of InsightsDoors
+// omitted: hlBeside: a wide window; the phone has one column
+// omitted: hlZoomTransition, easeInOut 0.25: pages are pushed as everywhere on Android

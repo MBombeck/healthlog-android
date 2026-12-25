@@ -216,3 +216,5 @@ object InsightsMetricStatusDescriptor {
     // inlined: bmiTone, fmt: buildBMI and targetBandCaption
     // inlined: bmiTargetType: ChartDetailStore+ServerBMI.kt, which reads the row in :data
 }
+
+// inlined: t_bmi_c164: the title of MetricKind.bmi

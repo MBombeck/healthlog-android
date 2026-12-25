@@ -62,7 +62,7 @@ private fun tellFields(value: Any, path: String, told: MutableMap<String, String
 }
 
 /** Fields of build 365, which the recordings are older than. They may be empty here, never filled. */
-private val newerThanTheRecording = setOf("heroRingsVersion")
+private val newerThanTheRecording = setOf("heroRingsVersion", "label")
 
 /** What differs, one line each. */
 internal fun differences(ios: Map<String, String>, here: Map<String, String>): List<String> = (ios.keys + here.keys).sorted()

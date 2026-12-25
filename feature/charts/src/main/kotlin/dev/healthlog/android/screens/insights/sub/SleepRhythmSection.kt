@@ -103,3 +103,5 @@ private fun ChronotypeCard(chronotype: ChronotypeDTO, citesSources: Boolean) = R
 
 @Composable
 private fun detailRow(value: String) = Text(value, Modifier.padding(top = HLSpace.xxs), Font.hlFootnote.monospacedDigit(), HLText.primary)
+
+// inlined: HLSpace.xs 1 of 3, role rowSubtitle 4 of 6: RhythmCard has the title of all three

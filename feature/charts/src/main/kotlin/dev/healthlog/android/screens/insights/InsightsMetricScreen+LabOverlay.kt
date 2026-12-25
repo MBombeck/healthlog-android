@@ -24,7 +24,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
+import dev.healthlog.android.designsystem.Divider
 import dev.healthlog.android.designsystem.HLCard
+import dev.healthlog.android.designsystem.HLFormErrorText
 import dev.healthlog.android.designsystem.HLLinkButton
 import dev.healthlog.android.designsystem.HLSpace
 import dev.healthlog.android.designsystem.HLText
@@ -32,14 +34,20 @@ import dev.healthlog.android.designsystem.HLTextRole
 import dev.healthlog.android.designsystem.MenuPicker
 import dev.healthlog.android.designsystem.Text
 import dev.healthlog.android.designsystem.ViewThatFits
+import dev.healthlog.android.designsystem.foregroundStyle
 import dev.healthlog.android.designsystem.hlAnimation
+import dev.healthlog.android.designsystem.label
 import dev.healthlog.android.designsystem.localizedString
+import dev.healthlog.android.designsystem.range
 import dev.healthlog.android.models.BloodPressureTimeOfDay
 import dev.healthlog.android.models.MetricKind
 import dev.healthlog.android.repositories.BloodPressureTimeOfDayRepository
+import dev.healthlog.android.repositories.BloodPressureWeekServing
 import dev.healthlog.android.repositories.CoachReadRepository
 import dev.healthlog.android.screens.charts.BloodPressureTimeOfDaySection
 import dev.healthlog.android.screens.charts.ChartCoachReadLine
+import dev.healthlog.android.screens.insights.bloodpressureweek.BloodPressureWeekModel
+import dev.healthlog.android.screens.insights.bloodpressureweek.BloodPressureWeekOption
 import dev.healthlog.android.services.ServerVersionInfo
 import dev.healthlog.android.services.isAtLeast
 import dev.healthlog.android.stores.ChartDetailStore
@@ -51,6 +59,7 @@ import dev.healthlog.android.util.HLError
 import dev.healthlog.android.util.KnownServerVersion
 import dev.healthlog.android.util.LoadFreshness
 import dev.healthlog.android.util.observed
+import kotlin.math.min
 
 object InsightsChartExtras {
     /** The blood pressure page of a server that can narrow the chart. */
@@ -63,13 +72,20 @@ object InsightsChartExtras {
 
 /** What is rare, behind "Advanced" under the chart: the blood pressure of the mornings, middays or evenings. */
 @Composable
-fun InsightsChartExtras(kind: MetricKind, store: ChartDetailStore) {
+fun InsightsChartExtras(
+    kind: MetricKind,
+    store: ChartDetailStore,
+    /** The guided week, when this record may start or end one. */
+    week: BloodPressureWeekModel? = null,
+    weekService: BloodPressureWeekServing? = null,
+) {
     // From a week up only: one day has no daily means to narrow.
     val partAvailable = InsightsChartExtras.partOfDayAvailable(kind, KnownServerVersion.observed.value) &&
         ChartDetailStore.partOfDayApplies(kind, store.range) && !store.partOfDayChart.isUnsupported
-    if (!partAvailable) return
+    val weekShown = week != null && weekService != null
+    if (!partAvailable && !weekShown) return
     var expanded by rememberSaveable { mutableStateOf(false) }
-    LaunchedEffect(store.activePartOfDay, store.range) { store.loadPartOfDay() }
+    LaunchedEffect(store.activePartOfDay, store.range) { if (partAvailable) store.loadPartOfDay() }
     Column {
         HLLinkButton(localizedString("Advanced"), Modifier.testTag("insights.metric.advanced"), isExpanded = expanded) { expanded = !expanded }
         AnimatedVisibility(
@@ -77,7 +93,16 @@ fun InsightsChartExtras(kind: MetricKind, store: ChartDetailStore) {
             enter = fadeIn(hlAnimation(tween(250, easing = EaseInOut))) + expandVertically(hlAnimation(tween(250, easing = EaseInOut))),
             exit = fadeOut(hlAnimation(tween(250, easing = EaseInOut))) + shrinkVertically(hlAnimation(tween(250, easing = EaseInOut))),
         ) {
-            HLCard(modifier = Modifier.padding(top = HLSpace.sm)) { optionRow(localizedString("chart.partOfDay.title")) { partPicker(store) } }
+            HLCard(modifier = Modifier.padding(top = HLSpace.sm)) {
+                Column {
+                    if (partAvailable) optionRow(localizedString("chart.partOfDay.title")) { partPicker(store) }
+                    if (partAvailable && weekShown) Divider()
+                    if (week != null && weekService != null) {
+                        optionRow(localizedString("bpWeek.title")) { BloodPressureWeekOption(week, weekService) }
+                        if (week.endFailed) HLFormErrorText(localizedString("Save failed. Please try again."))
+                    }
+                }
+            }
         }
     }
 }

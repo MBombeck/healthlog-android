@@ -24,8 +24,10 @@ fun InsightsMetricLoadTask(store: ChartDetailStore, freshness: LoadFreshness) = 
 internal fun InsightsForegroundReload(reload: suspend () -> Unit) {
     val current by rememberUpdatedState(reload)
     val seen = remember { booleanArrayOf(false) }
+    // Of the pages of the pager only the one in front reads again.
+    val isShown by rememberUpdatedState(!insightsInPager || LocalInsightsPageIsActive.current)
     LifecycleResumeEffect(Unit) {
-        if (seen[0]) Task { current() }
+        if (seen[0] && isShown) Task { current() }
         seen[0] = true
         onPauseOrDispose { }
     }

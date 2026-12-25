@@ -298,7 +298,7 @@ class WellbeingFlowTest : WellbeingTest() {
     @Test
     fun `a mood page that could not load says so and tries again`() {
         world.mode = WellbeingWorld.Mode.broken
-        show { WellbeingStack(world.container, WellbeingRoute.mood) }
+        show { WellbeingStack(world.container, null) }
         compose.waitForTag("async.list.error.retry")
         assertTrue(compose.onAllNodesWithTag("insights.mood.empty").fetchSemanticsNodes().isEmpty())
         world.mode = WellbeingWorld.Mode.filled

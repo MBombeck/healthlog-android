@@ -28,7 +28,7 @@ import dev.healthlog.android.feature.wellbeing.R
 import dev.healthlog.android.medicalsources.MedicalSourceTopic
 import dev.healthlog.android.util.localized
 
-internal object CyclePhaseExplainer {
+object CyclePhaseExplainer {
     /** "Day 12, follicular phase" */
     fun badgeText(phase: CyclePhasePalette.Phase, dayOfCycle: Int?): String {
         val name = localized(nameKey(phase))

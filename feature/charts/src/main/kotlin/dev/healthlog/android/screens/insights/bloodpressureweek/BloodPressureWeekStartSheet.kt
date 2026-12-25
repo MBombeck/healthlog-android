@@ -22,6 +22,7 @@ import dev.healthlog.android.designsystem.HLSpace
 import dev.healthlog.android.designsystem.HLTimeFormat
 import dev.healthlog.android.designsystem.Section
 import dev.healthlog.android.designsystem.Text
+import dev.healthlog.android.designsystem.label
 import dev.healthlog.android.designsystem.localizedString
 import dev.healthlog.android.models.BloodPressureWeekStart
 import dev.healthlog.android.services.IdempotencyKey

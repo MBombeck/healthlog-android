@@ -25,13 +25,23 @@ enum class BloodPressureWeekStartResult {
     failed,
 }
 
-/** The way into a week of blood pressure at home. */
+/** The week of the open blood pressure page: read, started and ended. */
 class BloodPressureWeekModel {
     var week: BloodPressureWeek? by mutableStateOf(null)
         private set
     var isChanging by mutableStateOf(false)
         private set
+
+    /** The last attempt to end the week did not go through. */
+    var endFailed by mutableStateOf(false)
+        private set
+
+    /** Moves with every write, so a read that began before it cannot put the old week back. */
     private var revision = 0
+
+    /** A new week can start: none runs. */
+    val canStart: Boolean
+        get() = week?.status != BloodPressureWeek.Status.active
 
     /** True when an answer came, or one that says there is nothing to ask again. */
     suspend fun load(from: BloodPressureWeekServing): Boolean {
@@ -54,6 +64,7 @@ class BloodPressureWeekModel {
             val answer = with.start(start, idempotencyKey)
             revision += 1
             DataChangeEpoch.bump()
+            endFailed = false
             week = answer?.takeIf { it.isShown }
             load(from = with)
             return BloodPressureWeekStartResult.runs
@@ -68,6 +79,36 @@ class BloodPressureWeekModel {
             isChanging = false
         }
     }
+
+    /** Ends the running week. The readings stay; the week is read again. */
+    suspend fun end(with: BloodPressureWeekServing) {
+        val running = week
+        if (isChanging || running?.status != BloodPressureWeek.Status.active) return
+        isChanging = true
+        try {
+            with.end(id = running.id)
+            revision += 1
+            endFailed = false
+            week = null
+            load(from = with)
+        } catch (error: HLError) {
+            // Ended already, somewhere else.
+            endFailed = if ((error as? HLError.Server)?.code in setOf(BloodPressureWeekRepository.notActiveCode, BloodPressureWeekRepository.notFoundCode)) {
+                revision += 1
+                !load(from = with)
+            } else {
+                true
+            }
+        } finally {
+            isChanging = false
+        }
+    }
+
+    /** The feature went away, on another server for one: nothing shows. */
+    fun clear() {
+        revision += 1
+        week = null
+        endFailed = false
+    }
 }
-// omitted: BloodPressureWeekGate, end, endFailed, canStart, clear, BloodPressureWeekFollowUp: they serve the card of the running week on the page of the blood pressure, which is not here yet
 // inlined: show, code: inside load and start

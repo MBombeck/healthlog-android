@@ -3,6 +3,7 @@ package dev.healthlog.android.screens.insights
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -19,46 +20,72 @@ import dev.healthlog.android.designsystem.ViewThatFits
 import dev.healthlog.android.designsystem.accessibilityChartDescriptor
 import dev.healthlog.android.designsystem.localizedString
 import dev.healthlog.android.medicalsources.MedicalSourceTopic
+import dev.healthlog.android.models.BPMedicationCorrelation
 import dev.healthlog.android.models.ComprehensiveDigest
 import dev.healthlog.android.models.CorrelationStrength
 import dev.healthlog.android.models.MetricKind
 import dev.healthlog.android.models.UnitPreferences
+import dev.healthlog.android.models.custommetrics.displayValue
 import dev.healthlog.android.models.displayValue
+import dev.healthlog.android.models.labs.displayValue
 import dev.healthlog.android.models.unitLabel
+import dev.healthlog.android.repositories.series
+import dev.healthlog.android.repositories.summary
+import dev.healthlog.android.screens.mood.filter
+import dev.healthlog.android.util.localized
 
-/** Two metrics the server compares day by day. Each pair stands on the page of one of them. */
-enum class CorrelationPair {
-    /** On the page of the blood pressure. */
-    weightBp,
-    // omitted: bpMedication, moodBp, moodPulse, moodWeight, bpMedicationInterpretation: on the pages of the medications, the mood, the pulse and the weight
+/** Two metrics the server compares day by day, the most telling pair first. Each stands on the page of one of them. */
+enum class CorrelationPair(internal val title: String) {
+    bpMedication("Blood pressure × medication compliance"),
+    weightBp("Weight × blood pressure"),
+    moodBp("Mood × blood pressure"),
+    moodPulse("Mood × heart rate"),
+    moodWeight("Mood × weight"),
     // omitted: coachLaunchScope, coachSeed, onAskCoach: the coach, with its package
 }
 
 /** The comparisons a page owns. */
 data class CorrelationsPanel(val digest: ComprehensiveDigest, val unitPreferences: UnitPreferences, val pairs: Set<CorrelationPair>) {
+    /** One card. */
+    internal data class Card(val pair: CorrelationPair, val strength: CorrelationStrength?, val n: Int, val points: List<Pair<Double, Double>>, val interpretation: String? = null)
+
+    private val weight = { value: Double -> unitPreferences.displayValue(value, MetricKind.weight) }
+
     /** A cloud of fewer than five days says nothing. */
+    internal val cards: List<Card>
+        get() = CorrelationPair.entries.filter { it in pairs }.mapNotNull { pair ->
+            when (pair) {
+                CorrelationPair.bpMedication -> digest.bpMedicationCorrelation?.let { found ->
+                    Card(pair, found.strength, found.n, digest.bpMedicationScatterData.orEmpty().map { it.continuityPct to it.sysBP }, bpMedicationInterpretation(found))
+                }
+                CorrelationPair.weightBp -> digest.weightBpCorrelation?.let { found -> Card(pair, found.strength, found.n, digest.scatterData.orEmpty().map { weight(it.weight) to it.sysBP }) }
+                CorrelationPair.moodBp -> digest.moodBpCorrelation?.let { found -> Card(pair, found.strength, found.n, digest.moodBpScatterData.orEmpty().map { it.mood to it.sysBP }) }
+                CorrelationPair.moodPulse -> digest.moodPulseCorrelation?.let { found -> Card(pair, found.strength, found.n, digest.moodPulseScatterData.orEmpty().map { it.mood to it.pulse }) }
+                CorrelationPair.moodWeight -> digest.moodWeightCorrelation?.let { found -> Card(pair, found.strength, found.n, digest.moodWeightScatterData.orEmpty().map { it.mood to weight(it.weight) }) }
+            }
+        }.filter { it.points.size >= 5 }
+
     val hasAnyCard: Boolean
-        get() = CorrelationPair.weightBp in pairs && digest.weightBpCorrelation != null && digest.scatterData.orEmpty().size >= 5
+        get() = cards.isNotEmpty()
+
+    /** What was seen, no advice and no cause. */
+    private fun bpMedicationInterpretation(correlation: BPMedicationCorrelation): String = localized(
+        when (correlation.strength) {
+            CorrelationStrength.keine, null -> "Too little spread for a clear statement yet."
+            CorrelationStrength.stark -> if (correlation.r < 0) "Days with a high intake rate were followed by markedly lower blood pressure." else "correlations.bpMedication.noDifference"
+            CorrelationStrength.moderat -> if (correlation.r < 0) "Days with a high intake rate tended to be followed by lower blood pressure." else "correlations.bpMedication.noDifference"
+            CorrelationStrength.schwach -> if (correlation.r < 0) "correlations.bpMedication.lowerOnIntakeDays" else "correlations.bpMedication.noDifference"
+        },
+    )
 }
 
 /** The cards, and under them how to read them: relationships, no causes, with the method behind them. */
 @Composable
 fun CorrelationsPanel(panel: CorrelationsPanel) {
-    if (!panel.hasAnyCard) return
-    val units = panel.unitPreferences
+    val cards = panel.cards
+    if (cards.isEmpty()) return
     Column(verticalArrangement = Arrangement.spacedBy(HLSpace.md)) {
-        val correlation = panel.digest.weightBpCorrelation
-        val scatter = panel.digest.scatterData
-        if (CorrelationPair.weightBp in panel.pairs && correlation != null && scatter != null) {
-            CorrelationCard(
-                title = localizedString("Weight × blood pressure"),
-                strength = strengthLabel(correlation.strength),
-                n = correlation.n,
-                xAxisTitle = localizedString("Weight (%@)", units.unitLabel(MetricKind.weight)),
-                yAxisTitle = localizedString("Systolic (mmHg)"),
-                points = scatter.map { units.displayValue(it.weight, MetricKind.weight) to it.sysBP },
-            )
-        }
+        for (card in cards) CorrelationCard(card, panel.unitPreferences)
         ViewThatFits(
             forms = listOf<@Composable () -> Unit>(
                 {
@@ -91,28 +118,37 @@ private fun strengthLabel(strength: CorrelationStrength?): String = when (streng
 
 /** The pair in the head, its strength with the days it rests on, and the cloud. */
 @Composable
-private fun CorrelationCard(title: String, strength: String, n: Int, xAxisTitle: String, yAxisTitle: String, points: List<Pair<Double, Double>>) {
-    val status = localizedString("correlations.chip %@ %lld", strength, n)
-    val xs = points.map { it.first }
-    val ys = points.map { it.second }
+private fun CorrelationCard(card: CorrelationsPanel.Card, units: UnitPreferences) {
+    val title = localizedString(card.pair.title)
+    val weight = localizedString("Weight (%@)", units.unitLabel(MetricKind.weight))
+    val mood = localizedString("Mood (1–5)")
+    val systolic = localizedString("Systolic (mmHg)")
+    val (xAxisTitle, yAxisTitle) = when (card.pair) {
+        CorrelationPair.bpMedication -> localizedString("Intake rate (%)") to systolic
+        CorrelationPair.weightBp -> weight to systolic
+        CorrelationPair.moodBp -> mood to systolic
+        CorrelationPair.moodPulse -> mood to localizedString("Pulse (bpm)")
+        CorrelationPair.moodWeight -> mood to weight
+    }
+    val status = localizedString("correlations.chip %@ %lld", strengthLabel(card.strength), card.n)
+    val xs = card.points.map { it.first }
+    val ys = card.points.map { it.second }
     val descriptor = HLChartAX.multiSeries(
         title = title,
-        summary = "",
+        summary = card.interpretation.orEmpty(),
         xAxisTitle = xAxisTitle,
         yAxisTitle = yAxisTitle,
         xRange = xs.min()..xs.max(),
         yRange = ys.min()..ys.max(),
-        series = listOf(HLChartAX.Series(title, points, continuous = false)),
+        series = listOf(HLChartAX.Series(title, card.points, continuous = false)),
     )
     HLCard(title, trailing = { HLBadge(status) }) {
-        HLScatterChart(points, xAxisTitle, yAxisTitle, Modifier.accessibilityChartDescriptor(descriptor))
+        Column(verticalArrangement = Arrangement.spacedBy(HLSpace.sm)) {
+            if (card.interpretation != null) Text(card.interpretation, HLTextRole.factLabel)
+            HLScatterChart(card.points, xAxisTitle, yAxisTitle, Modifier.accessibilityChartDescriptor(descriptor))
+        }
     }
 }
-// omitted: titleKey, tone, interpretation, chartDescriptor: rules for five pairs; this page shows one, which has no sentence of its own
-// inlined: weightAxisTitle: the call above names the axis
-// omitted: t_blood_pressure_medication_compliance_bb1c, t_intake_rate_805b, t_mood_blood_pressure_185d, t_mood_1_5_e953: the pairs of the other pages
-// omitted: t_mood_heart_rate_2666, t_pulse_bpm_43d6, t_mood_weight_3457: the pairs of the other pages
-// omitted: t_ask_the_coach_about_this_d0c7, insights.correlations.askCoach: the coach, with its package
-// omitted: HLLinkButton: the question to the coach, with its package
+// inlined: weightAxisTitle, titleKey, tone, chartDescriptor: CorrelationCard above
+// omitted: t_ask_the_coach_about_this_d0c7, insights.correlations.askCoach, HLLinkButton: the question to the coach, with its package
 // inlined: hlChartValueAxis, hlChartUnit: HLScatterChart draws both axes and their unit itself
-// omitted: HLSpace.sm 0 of 1, role factLabel 0 of 1: above the sentence, which this pair does not have

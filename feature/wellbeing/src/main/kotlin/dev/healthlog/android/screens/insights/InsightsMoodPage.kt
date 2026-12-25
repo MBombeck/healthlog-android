@@ -28,7 +28,6 @@ import dev.healthlog.android.designsystem.HLErrorState
 import dev.healthlog.android.designsystem.HLInfoContent
 import dev.healthlog.android.designsystem.HLLayout
 import dev.healthlog.android.designsystem.HLLoadPhase
-import dev.healthlog.android.designsystem.HLNavigationPage
 import dev.healthlog.android.designsystem.HLPage
 import dev.healthlog.android.designsystem.HLRowButton
 import dev.healthlog.android.designsystem.HLSectionHeader
@@ -94,7 +93,18 @@ internal object InsightsMoodPage {
 
 /** The page of the mood: what the entries say, what goes along with them, and the way to all of them. */
 @Composable
-fun InsightsMoodPage(container: AppContainer, onBack: () -> Unit, onShowFullHistory: () -> Unit, onLogMood: () -> Unit) {
+fun InsightsMoodPage(
+    container: AppContainer,
+    /** Null in the pager of the insights. */
+    onBack: (() -> Unit)?,
+    onShowFullHistory: () -> Unit,
+    onLogMood: () -> Unit,
+    /** Which cards the insights show. */
+    onCustomize: () -> Unit,
+    /** The cloud of mood and blood pressure, null while the server has none. */
+    correlation: (@Composable () -> Unit)? = null,
+    info: HLInfoContent = InsightsMoodPage.info,
+) {
     val store = container.moodStore
     val relations = container.moodRelationsStore
     val catalogStore = container.moodTagCatalogStore
@@ -113,18 +123,24 @@ fun InsightsMoodPage(container: AppContainer, onBack: () -> Unit, onShowFullHist
         didAutoSelectPeriod = true
         period = InsightsMoodPage.defaultPeriod(forSpanDays = InsightsMoodPage.spanDays(of = store.entries))
     }
-    HLNavigationPage(onBack) {
+    val head = @Composable {
+        HLTabHeader(
+            localizedString("Mood"),
+            titleIdentifier = "insights.page.header.title.mood",
+            actions = HLTabHeaderActions(
+                HLTabHeaderAction.info(info, identifier = "insights.mood.info"),
+                HLTabHeaderAction.settings(localizedString("Customise insights"), identifier = "insights.mood.settings", action = onCustomize),
+            ),
+        )
+    }
+    InsightsPageHead(onBack, head) {
         HlPeriodBar(HLTimeRange.entries, period, { period = it }, label = localizedString("Time range"), isShown = store.entries.isNotEmpty()) {
             HlPullToRefresh({
                 store.load()
                 relations.refresh()
             }) {
                 HLPage {
-                    HLTabHeader(
-                        localizedString("Mood"),
-                        titleIdentifier = "insights.page.header.title.mood",
-                        actions = HLTabHeaderActions(HLTabHeaderAction.info(InsightsMoodPage.info, identifier = "insights.mood.info")),
-                    )
+                    if (!insightsInPager) head()
                     val phase = InsightsMoodPage.phase(store.entries.isNotEmpty(), store.didLoad, hasFailed = store.error != null) { store.load() }
                     HLStateContainer(phase, skeleton = { LoadingState() }, empty = { EmptyState(onLogMood) }) {
                         MoodAnalysisContent(
@@ -132,6 +148,10 @@ fun InsightsMoodPage(container: AppContainer, onBack: () -> Unit, onShowFullHist
                             heatmapDrivenByPeriod = true, showsRecentSection = false,
                         )
                         RelationsBlock(relations, catalogStore.catalog)
+                        if (correlation != null) {
+                            HLSectionHeader(localizedString("Relationships"), rank = HLSectionRank.area)
+                            correlation()
+                        }
                         val inPeriod = period.filter(store.entries).size
                         MoodDrillDownRow(count = inPeriod, hasDataOutsideRange = inPeriod == 0 && store.entries.isNotEmpty(), onTap = onShowFullHistory)
                         HLSyncStatusFooter(screenLoading = store.isLoading)
@@ -191,9 +211,8 @@ internal fun MoodDrillDownRow(count: Int, onTap: () -> Unit, hasDataOutsideRange
 }
 
 // omitted: AskCoachSheet, hlZoomTransition, sheet 1 of 2, coachSeedOverride, coachScopeOverride, presentCoach, coachZoom, aiSurfacesVisible, insights.mood.explainer: the coach, with its package
-// omitted: correlationBlock, moodCorrelationPanel, insightsStore: the cloud of mood and blood pressure, with the insights package
-// omitted: presentSettings, SettingsInsightsCustomizationScreen, insights.mood.settings, Customise insights: which cards the insights show, with that package
-// omitted: inPager, pageHeader, headerActions: the pager of the insights, with that package; here the page is pushed and heads itself
+// inlined: correlationBlock, moodCorrelationPanel, insightsStore, presentSettings, SettingsInsightsCustomizationScreen: the shell hands them over, see InsightsDestinations.kt in :app
+// inlined: inPager, pageHeader, headerActions: head in the page, and InsightsPageHead
 // omitted: detail, %lld entries in the period, Entries outside the period, No entries: HLDrillRow words the count
 // inlined: snappy 0.25: MoodHeatmapSection.kt, the part that changes with the period at once; the figures come when they are calculated, on iOS after that animation too
 // inlined: MoodHistoryScreen, hlSheetPresentation: the stack opens the history, and the sheet knows its height

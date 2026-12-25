@@ -34,7 +34,7 @@ class MoodScreenCapture(variant: CaptureVariant) : WellbeingCapture(variant) {
     private fun MoodSheet(world: WellbeingWorld) = with(world.container) { Sheet(true, onDismiss = {}) { MoodScreen(moodStore, moodTagCatalogStore, moodTagManagementStore) } }
 
     private fun page(name: String, world: WellbeingWorld = WellbeingWorld(), before: ComposeContentTestRule.(WellbeingWorld) -> Unit) =
-        screen(name, world, content = { WellbeingStack(it.container, WellbeingRoute.mood) }, before)
+        screen(name, world, content = { WellbeingStack(it.container, null) }, before)
 
     private fun filledPage(name: String, before: ComposeContentTestRule.(WellbeingWorld) -> Unit = {}) = page(name) { world ->
         waitForTag("insights.mood.showAll")

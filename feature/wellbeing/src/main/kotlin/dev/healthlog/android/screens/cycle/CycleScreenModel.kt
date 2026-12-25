@@ -16,7 +16,7 @@ import dev.healthlog.android.util.localized
 import dev.healthlog.android.util.rounded
 
 /** From the verdict of the server to what the page shows. It decides nothing itself. */
-internal object CycleScreenModel {
+object CycleScreenModel {
     /** Null while the server names no length or no phases. */
     fun ringModel(
         verdict: CycleVerdictDTO,

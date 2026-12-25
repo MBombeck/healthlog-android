@@ -1,5 +1,6 @@
 package dev.healthlog.android.screens.insights
 
+import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
 import dev.healthlog.android.designsystem.HLPageColumns
 import dev.healthlog.android.designsystem.HLStatGrid
@@ -58,10 +59,19 @@ internal fun InsightsMetricScreenState.statsBlock() {
     }
 }
 
-// omitted: InsightsHRVOtherMeasureRow: the way to the other measure of the variability, with the page of the variability
+/** Whether anything leads on from the page. */
+internal fun InsightsMetricScreenState.hasLinks(routes: InsightsMetricRoutes): Boolean = routes.openMeasurements != null ||
+    routes.openPage != null && (
+        kind == MetricKind.pulse && services.container?.overview?.ecgStore?.recordings.orEmpty().isNotEmpty() ||
+            services.container?.overview?.recoveryInsightsStore?.otherHRVMeasure(besides = kind) != null
+        )
+
 /** The way to all readings. An empty period with readings elsewhere says that they lie outside of it. */
 @Composable
 internal fun InsightsMetricScreenState.linksColumn(routes: InsightsMetricRoutes) {
+    ecgCrossLinkRow(routes)
+    val overview = services.container?.overview
+    if (overview != null && routes.openPage != null) InsightsHRVOtherMeasureRow(kind, overview.recoveryInsightsStore) { routes.openPage(InsightsPageRoute.OtherHRVMeasure(it)) }
     val open = routes.openMeasurements ?: return
     DrillDownRow(store.recentInRange.size, hasDataOutsideRange = store.dataState.isOutsideRange, action = open)
 }

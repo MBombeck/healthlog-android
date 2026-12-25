@@ -1,5 +1,8 @@
 package dev.healthlog.android.screens.insights
 
+import dev.healthlog.android.models.AccountAccessEntry
+import dev.healthlog.android.models.AccountAccessLevel
+import dev.healthlog.android.models.AccountAccessSection
 import dev.healthlog.android.models.BloodPressureWeek
 import dev.healthlog.android.models.MetricKind
 import dev.healthlog.android.models.ServerFeatureKey
@@ -16,6 +19,12 @@ import kotlinx.coroutines.withTimeoutOrNull
 object BloodPressureWeekGate {
     /** Blood pressure on a server that lists the feature. Without the key nothing is drawn and nothing is asked. */
     fun isOpen(kind: MetricKind, featureKeys: String?): Boolean = kind == MetricKind.bloodPressure && ServerFeatureKeys.isOpen(ServerFeatureKey.bloodPressureWeek, stored = featureKeys)
+
+    /** Starting and ending take the right to manage the record. */
+    fun mayChange(active: AccountAccessEntry?): Boolean = active == null || active.level == AccountAccessLevel.manage && mayLog(active)
+
+    /** Logging a reading takes the right to write them. */
+    fun mayLog(active: AccountAccessEntry?): Boolean = active?.allows(section = AccountAccessSection.measurements, write = true) ?: true
 }
 
 /** The second reading after a saved one, for the form that logs. */
@@ -48,5 +57,5 @@ object BloodPressureWeekFollowUp {
     }
 }
 
-// omitted: BloodPressureWeekModel, BloodPressureWeekStartResult, mayChange, mayLog: the card of the week on the page of the metric, with the insights
+// inlined: BloodPressureWeekModel, BloodPressureWeekStartResult: bloodpressureweek/BloodPressureWeekModel.kt
 // inlined: fixTime: MeasureSheetView.fixReadingTime

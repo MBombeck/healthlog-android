@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -17,11 +18,16 @@ import dev.healthlog.android.designsystem.Image
 import dev.healthlog.android.designsystem.LocalDynamicTypeSize
 import dev.healthlog.android.designsystem.Text
 import dev.healthlog.android.designsystem.font
+import dev.healthlog.android.designsystem.month
+import dev.healthlog.android.designsystem.range
+import dev.healthlog.android.designsystem.year
 import dev.healthlog.android.models.SeriesPoint
 import dev.healthlog.android.models.TrendIndicator
 import dev.healthlog.android.models.TrendSentiment
+import dev.healthlog.android.screens.charts.fill
 import dev.healthlog.android.stores.ChartDetailRange
 import dev.healthlog.android.stores.RangeChange
+import dev.healthlog.android.stores.trend
 import dev.healthlog.android.util.HLNumberFormat
 import dev.healthlog.android.util.addingTimeInterval
 import dev.healthlog.android.util.localized

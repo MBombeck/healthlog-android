@@ -5,6 +5,8 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
@@ -13,15 +15,20 @@ import androidx.compose.ui.semantics.semantics
 import dev.healthlog.android.designsystem.Font
 import dev.healthlog.android.designsystem.HLBadge
 import dev.healthlog.android.designsystem.HLCard
+import dev.healthlog.android.designsystem.HLChartStyle
 import dev.healthlog.android.designsystem.HLFactRow
 import dev.healthlog.android.designsystem.HLSourcesGuidelineCaption
 import dev.healthlog.android.designsystem.HLSpace
+import dev.healthlog.android.designsystem.HLSparkline
 import dev.healthlog.android.designsystem.HLText
 import dev.healthlog.android.designsystem.HLTextRole
 import dev.healthlog.android.designsystem.RangeBandRow
 import dev.healthlog.android.designsystem.Text
+import dev.healthlog.android.designsystem.font
+import dev.healthlog.android.designsystem.foregroundStyle
 import dev.healthlog.android.designsystem.localizedString
 import dev.healthlog.android.medicalsources.MedicalSourceTopic
+import dev.healthlog.android.models.shortTitle
 
 object InsightsMetricStatusCard {
     /** Everything the card shows. A part that is null is not drawn. */
@@ -44,10 +51,13 @@ object InsightsMetricStatusCard {
         val chipCaption: String? = null,
         /** The window of [pctInTarget]. */
         val inTargetWindowLabel: String? = null,
+        /** The course of a metric that has neither a range nor a share of days in it. */
+        val sparklineValues: List<Double>? = null,
     ) {
         val hasAnyContent: Boolean
-            get() = chipLabel != null || headlineValue != null || pctInTarget != null || targetBandCaption != null
-        // omitted: sparklineValues, showsSparkline: the line of the metrics without a target, with their pages
+            get() = chipLabel != null || headlineValue != null || pctInTarget != null || targetBandCaption != null || showsSparkline
+        val showsSparkline: Boolean
+            get() = pctInTarget == null && (sparklineValues?.size ?: 0) >= 2
     }
 
     /** The card in one sentence. The qualifier follows the category it qualifies. */
@@ -82,6 +92,10 @@ fun InsightsMetricStatusCard(descriptor: InsightsMetricStatusCard.Descriptor, mo
             }
             if (descriptor.pctInTarget != null) RangeBandRow(share = descriptor.pctInTarget, window = descriptor.inTargetWindowLabel)
             if (descriptor.targetBandCaption != null) Text(descriptor.targetBandCaption, HLTextRole.footnote)
+            if (descriptor.showsSparkline) {
+                val trend = localizedString("Trend")
+                HLSparkline(descriptor.sparklineValues.orEmpty(), Modifier.fillMaxWidth().height(HLChartStyle.heightCompact).semantics { contentDescription = trend })
+            }
         }
     }
 }
@@ -103,5 +117,3 @@ private fun headerRow(descriptor: InsightsMetricStatusCard.Descriptor) {
 }
 // omitted: chipCaptionRow: one condition each, above
 // inlined: headlineRow: one condition each, above
-// omitted: t_trend_9e21: the name of the line of the metrics without a target
-// omitted: HLSparkline: the small curve belongs to the cards of other metrics

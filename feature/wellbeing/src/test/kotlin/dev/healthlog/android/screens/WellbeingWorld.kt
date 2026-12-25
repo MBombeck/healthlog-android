@@ -3,6 +3,8 @@ package dev.healthlog.android.screens
 import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.Composable
 import androidx.test.core.app.ApplicationProvider
+import dev.healthlog.android.screens.insights.InsightsMoodPage
+import dev.healthlog.android.designsystem.LocalDismiss
 import dev.healthlog.android.cache.SWRCache
 import dev.healthlog.android.designsystem.HLUndoToastSlot
 import dev.healthlog.android.designsystem.NavigationStack
@@ -36,13 +38,19 @@ import okhttp3.Response
 import okhttp3.ResponseBody.Companion.toResponseBody
 import okio.Buffer
 
-/** One page of this module on a stack, with the undo at the foot, as the shell puts it together. */
+/** One page of this module on a stack, the page of the mood without a [route], with the undo at the foot, as the shell puts it together. */
 @Composable
-fun WellbeingStack(container: AppContainer, route: WellbeingRoute, onFillInBrowser: () -> Unit = {}) = Box {
+fun WellbeingStack(container: AppContainer, route: WellbeingRoute?, onFillInBrowser: () -> Unit = {}) = Box {
     val path = container.appRouter.insightsPath
     NavigationStack(
         path,
-        root = { WellbeingDestinations(route, container, path, onFillInBrowser) },
+        root = {
+            if (route != null) {
+                WellbeingDestinations(route, container, path, onFillInBrowser)
+            } else {
+                InsightsMoodPage(container, LocalDismiss.current, onShowFullHistory = { path += WellbeingRoute.moodHistory }, onLogMood = { container.appRouter.requestMoodQuickEntry() }, onCustomize = {})
+            }
+        },
         destination = { WellbeingDestinations(it, container, path, onFillInBrowser) },
     )
     val undo = container.undoCoordinator

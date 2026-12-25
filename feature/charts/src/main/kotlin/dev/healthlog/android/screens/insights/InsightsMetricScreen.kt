@@ -1,24 +1,26 @@
 package dev.healthlog.android.screens.insights
 
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import dev.healthlog.android.designsystem.HLNavigationPage
 import dev.healthlog.android.designsystem.HLPage
 import dev.healthlog.android.designsystem.HLPageColumnsContent
 import dev.healthlog.android.designsystem.HlErrorBannerOverlay
 import dev.healthlog.android.designsystem.HlPeriodBar
 import dev.healthlog.android.designsystem.HlPullToRefresh
 import dev.healthlog.android.designsystem.Sheet
+import dev.healthlog.android.designsystem.label
 import dev.healthlog.android.designsystem.localizedString
+import dev.healthlog.android.designsystem.range
 import dev.healthlog.android.models.ChartContext
 import dev.healthlog.android.models.CoachReadStrip
 import dev.healthlog.android.models.MetricKind
 import dev.healthlog.android.models.RelatedLink
 import dev.healthlog.android.models.ServerFeatureKeys
+import dev.healthlog.android.models.deviceEventType
 import dev.healthlog.android.repositories.BloodPressureTimeOfDayRepository
 import dev.healthlog.android.repositories.ChartContextRepository
 import dev.healthlog.android.repositories.CoachReadRepository
@@ -31,15 +33,29 @@ import dev.healthlog.android.screens.charts.BloodPressureTimeOfDaySection
 import dev.healthlog.android.screens.charts.ChartContextChoice
 import dev.healthlog.android.screens.charts.FullscreenChartCover
 import dev.healthlog.android.screens.charts.MetricChartMath
+import dev.healthlog.android.screens.charts.StoredStateLine
+import dev.healthlog.android.screens.insights.bloodpressureweek.BloodPressureWeekLoad
+import dev.healthlog.android.screens.insights.bloodpressureweek.BloodPressureWeekModel
+import dev.healthlog.android.screens.insights.bloodpressureweek.BloodPressureWeekSection
+import dev.healthlog.android.screens.insights.sub.DeviceEventsBlock
+import dev.healthlog.android.screens.insights.sub.DeviceEventsLoad
+import dev.healthlog.android.screens.insights.sub.DeviceRecoveryCard
+import dev.healthlog.android.screens.insights.sub.DeviceRecoveryPresentation
+import dev.healthlog.android.screens.insights.sub.IntradayDayLoad
+import dev.healthlog.android.screens.insights.sub.IntradayVitalBlock
+import dev.healthlog.android.screens.insights.sub.SameTimeBaselineBlock
+import dev.healthlog.android.screens.insights.sub.SameTimeBaselineLoad
 import dev.healthlog.android.stores.AppContainer
 import dev.healthlog.android.stores.ChartDetailRange
 import dev.healthlog.android.stores.ChartDetailStore
 import dev.healthlog.android.stores.InsightsStore
 import dev.healthlog.android.stores.InsightsTargetsStore
+import dev.healthlog.android.stores.IntradayVitalStore
 import dev.healthlog.android.stores.SettingsStore
 import dev.healthlog.android.stores.aiOnlineIntentPending
 import dev.healthlog.android.stores.bmiTargetType
 import dev.healthlog.android.stores.load
+import dev.healthlog.android.stores.pageAgeLine
 import dev.healthlog.android.stores.remoteAIEnabled
 import dev.healthlog.android.util.HLError
 import dev.healthlog.android.util.HlFreshTask
@@ -60,6 +76,8 @@ class InsightsMetricServices(
     val measurementsRepo: MeasurementsRepository,
     /** Whether the person chose the assistant on the server: agreed to it, or chose it and has still to agree. */
     val externalAIChosen: () -> Boolean = { false },
+    /** For the blocks a server may or may not have; null leaves them out. */
+    val container: AppContainer? = null,
 ) {
     constructor(container: AppContainer) : this(
         settingsStore = container.settingsStore,
@@ -71,6 +89,7 @@ class InsightsMetricServices(
         bloodPressureTimeOfDayRepo = container.bloodPressureTimeOfDayRepo,
         externalAIChosen = { container.remoteAIEnabled || container.aiOnlineIntentPending },
         measurementsRepo = container.measurementsRepo,
+        container = container,
     )
 }
 
@@ -94,6 +113,16 @@ class InsightsMetricScreenState(
     var chartContext: ChartContext? by mutableStateOf(null)
     var selectedDate: Instant? by mutableStateOf(null)
     var presentFullscreenChart by mutableStateOf(false)
+    var presentTargetEditor by mutableStateOf(false)
+
+    /** The device whose own sleep debt the page of the sleep shows. */
+    var sleepDebtDevice: String? by mutableStateOf(null)
+
+    /** The guided week, empty on every other page. */
+    internal val bloodPressureWeek = BloodPressureWeekModel()
+
+    /** The day on the pages of the blood oxygen and the variability, null elsewhere. */
+    internal var intradayVitalStore: IntradayVitalStore? by mutableStateOf(null)
 
     /** One more read of the targets when the one of this metric is missing from an answer that is already there. */
     internal var didRewarmTargets = false
@@ -103,6 +132,9 @@ class InsightsMetricScreenState(
 
     /** One ledger for each read of the page. */
     internal fun freshness(of: String): LoadFreshness = ledgers.getOrPut(of) { LoadFreshness() }
+
+    /** How many writes the values shown know of. */
+    internal var seenWrites: Long? = null
 
     init {
         ChartContextChoice.refresh()
@@ -116,6 +148,14 @@ class InsightsMetricRoutes(
     val openMeasurements: (() -> Unit)? = null,
     /** The page behind a mark of the chart: a medication or an illness. */
     val openRecord: (RelatedLink) -> (() -> Unit)? = { null },
+    /** The pages behind this one: a night, the recordings of the watch, the other measure. */
+    val openPage: ((InsightsPageRoute) -> Unit)? = null,
+    /** The form for a new reading. */
+    val logReading: (() -> Unit)? = null,
+    /** The report with the readings of the week. */
+    val openReport: (() -> Unit)? = null,
+    /** The coach with this metric. */
+    val askCoach: (() -> Unit)? = null,
 )
 
 /**
@@ -128,7 +168,7 @@ fun InsightsMetricScreen(state: InsightsMetricScreenState, routes: InsightsMetri
     val store = state.store
     val units = state.services.settingsStore.unitPreferences
     state.loads()
-    HLNavigationPage(onBack = routes.onBack) {
+    InsightsPageHead(routes.onBack, head = { state.metricHeader(routes) }) {
         HlPeriodBar(ChartDetailRange.entries, store.range, { store.range = it }, label = localizedString("Time range")) {
             HlErrorBannerOverlay(store.error, retry = { Task { store.load() } }) {
                 HlPullToRefresh(
@@ -136,10 +176,23 @@ fun InsightsMetricScreen(state: InsightsMetricScreenState, routes: InsightsMetri
                         store.load()
                         state.loadAssessment()
                         state.loadChartContext()
+                        state.loadBloodPressureWeek()
+                        if (DeviceEventsLoad.reads(state.kind)) state.services.container?.overview?.rhythmEventsStore?.refresh()
+                        state.loadIntradayDay()
+                        SameTimeBaselineBlock.supportedType(state.kind)?.let { state.services.container?.overview?.derivedInsightsStore?.loadSameTimeBaseline(it) }
                     },
                 ) {
-                    HLPage(scrollState = rememberScrollState()) {
-                        state.metricHeader()
+                    HLPage {
+                        if (!insightsInPager) state.metricHeader(routes)
+                        val events = state.kind.deviceEventType
+                        if (events != null) {
+                            // A notice of the watch has no size to chart: the days it came.
+                            state.services.container?.overview?.let { DeviceEventsBlock(state.kind, events, store.range, it.rhythmEventsStore) }
+                            state.linksColumn(routes)
+                            return@HLPage
+                        }
+                        StoredStateLine(store.pageAgeLine())
+                        if (state.kind == MetricKind.recoveryScore) DeviceRecoveryPresentation.reading(store.recentInRange)?.let { DeviceRecoveryCard(it) }
                         // Without a reading, a status, an assessment or statistics the pair is not there at all.
                         if (state.hasReadingColumn || state.hasStatisticsColumn) {
                             HLPageColumnsContent(
@@ -149,12 +202,22 @@ fun InsightsMetricScreen(state: InsightsMetricScreenState, routes: InsightsMetri
                             )
                         }
                         state.chartBlock(routes)
-                        InsightsChartExtras(state.kind, store)
+                        InsightsChartExtras(
+                            state.kind, store,
+                            week = state.bloodPressureWeek.takeIf { state.bloodPressureWeekOpen && state.mayChangeBloodPressureWeek },
+                            weekService = state.services.container?.overview?.bloodPressureWeekRepo,
+                        )
+                        BloodPressureWeekSection(state.bloodPressureWeek, units, routes.logReading.takeIf { state.mayLogBloodPressure }, routes.openReport)
                         BloodPressureTimeOfDaySection(state.kind, days = store.range.rawValue, units = units, model = state.timeOfDay)
+                        state.intradayPulseBlock()
+                        state.intradayVitalBlock()
+                        state.sameTimeBaselineBlock()
+                        state.sleepHypnogramRow(routes)
+                        state.sleepDerivedBlock()
                         val correlation = state.correlationPanel
-                        if (correlation != null || routes.openMeasurements != null) {
+                        if (correlation != null || state.hasLinks(routes)) {
                             HLPageColumnsContent(
-                                InsightsMetricColumns.columns(leading = correlation != null, trailing = routes.openMeasurements != null),
+                                InsightsMetricColumns.columns(leading = correlation != null, trailing = state.hasLinks(routes)),
                                 primary = { state.correlationBlock(correlation) },
                                 secondary = { state.linksColumn(routes) },
                             )
@@ -167,12 +230,25 @@ fun InsightsMetricScreen(state: InsightsMetricScreenState, routes: InsightsMetri
     Sheet(state.presentFullscreenChart, { state.presentFullscreenChart = false }) {
         FullscreenChartCover(state.kind, store, units, state.selectedDate, { state.selectedDate = it }, state.chartContext)
     }
+    state.targetEditor()
+}
+
+/** A reading logged, corrected or deleted meanwhile, also on the list that lay over the page. iOS shows it with the next pull. */
+@Composable
+private fun InsightsMetricScreenState.ReloadsAfterWrites() {
+    val written = services.container?.bodyData?.measurementsStore?.settledWrites ?: return
+    LaunchedEffect(written) {
+        val seen = seenWrites
+        seenWrites = written
+        if (seen != null && seen != written) store.load()
+    }
 }
 
 /** Every read of the page, each once per metric and period and not again because the page came back on screen. */
 @Composable
 private fun InsightsMetricScreenState.loads() {
     InsightsMetricLoadTask(store, freshness("series"))
+    ReloadsAfterWrites()
     HlFreshTask(AssessmentLoadKey(kind, services.externalAIChosen()), freshness("assessment")) {
         loadAssessment()
         // A failed read does not count as one.
@@ -218,6 +294,18 @@ private fun InsightsMetricScreenState.loads() {
         }
     }
     HlFreshTask(kind, freshness("coachRead")) { loadCoachRead() }
+    services.container?.let { container ->
+        DeviceEventsLoad(kind, container.overview.rhythmEventsStore, freshness("deviceEvents"))
+        SameTimeBaselineLoad(kind, container.overview.derivedInsightsStore, freshness("sameTime"))
+        val vital = IntradayVitalBlock.kind(kind, ServerFeatureKeys.observed.value)
+        IntradayDayLoad(kind, vital, container.settingsStore.resolvedProfileTimeZone, freshness("intraday")) { loadIntradayDay() }
+        // The newest reading of the pressure moves the week on.
+        BloodPressureWeekLoad(bloodPressureWeekOpen, bloodPressureWeek, readings = store.recentInRange.maxOfOrNull { it.recordedAt.toEpochMilli() } ?: 0L, freshness("week")) { loadBloodPressureWeek() }
+        if (kind == MetricKind.pulse) HlFreshTask(kind, freshness("ecg")) {
+            container.overview.ecgStore.load()
+            !container.overview.ecgStore.loadFailed
+        }
+    }
     HlFreshTask(ChartContextLoadKey(kind, open = drawsChartContext(kind, ServerFeatureKeys.observed.value)), freshness("context")) { loadChartContext() }
 }
 
@@ -229,12 +317,10 @@ private data class AssessmentLoadKey(val kind: MetricKind, val remoteAIEnabled: 
 fun rememberInsightsMetricScreenState(kind: MetricKind, container: AppContainer): InsightsMetricScreenState =
     remember(kind, container) { InsightsMetricScreenState(kind, container.makeChartDetailStore(kind), InsightsMetricServices(container)) }
 
-// omitted: ecgStore, router, inPager, scrollPosition, renderCounter: the pager and the tabs of the Insights package
+// inlined: ecgStore, router, rhythmEventsStore, authStore: services.container and InsightsMetricRoutes
+// omitted: inPager, scrollPosition, renderCounter: the pager keeps the scroll place of a page itself, see InsightsContainerScreen
 // omitted: presentAskCoach, coachSeedOverride, coachScopeOverride, coachZoom: the coach, with its package; the page has no button for it
-// omitted: presentTargetEditor, InsightsTargetBandEditorSheet: the editor of the target range, with the package of the readings; the page has no button for it
 // omitted: matchedNamespace, fullscreenZoomNamespace, zoomSourceID, hlZoomTransition: the cover is a window of its own and rises from below
 // inlined: rangeBinding, scrollBody, serverFeatureKeys, appContainer: InsightsMetricScreen and loads() above
 // inlined: haptic: the period bar ticks with a new period and the scrub with each reading, see HLFloatingPeriodControl and HLChartScrubber; iOS says both here
 // inlined: fullScreenCover, sheet 1 of 2, ErrorBanner, hlReserveErrorBannerSpace: the cover is the Sheet above with the size Cover, the missing sheets are those of the coach and of the target editor, HlErrorBannerOverlay draws the banner
-// omitted: sleepDebtDevice: the device whose sleep debt the page of the sleep shows, with that page
-// omitted: DeviceRecoveryCard: the card of a maker's score, with the page of that score

@@ -2,7 +2,9 @@ package dev.healthlog.android.designsystem
 
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.snapping.rememberSnapFlingBehavior
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -470,7 +472,7 @@ private fun Wheel(values: List<String>, selected: Int, width: Dp = 72.dp, name: 
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             items(values.size) { index ->
-                Box(Modifier.height(ROW), contentAlignment = Alignment.Center) {
+                Box(Modifier.fillMaxWidth().height(ROW).clickable(remember { MutableInteractionSource() }, null) { select(index) }, contentAlignment = Alignment.Center) {
                     val distance = abs(index - middle)
                     Text(values[index], font = Font.system(23.dp).monospacedDigit(), foregroundStyle = SystemColor.label.opacity(1f - 0.3f * distance.coerceAtMost(2)))
                 }

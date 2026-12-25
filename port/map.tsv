@@ -20,7 +20,7 @@ HealthLog/App/DemoWorld.swift	4a9026bc424539fe	1.8.0		deferred	app		the demonstr
 HealthLog/App/DetachedHealthSyncRunner.swift	629124f3cc113974	1.8.0		deferred	app		comes with the Health Connect package
 HealthLog/App/FeatureFlags.swift	b399dc3a59b31ead	1.8.0		deferred	app		no area of the proof reads one
 HealthLog/App/FirstFrameSignal.swift	999d94cd431f1de6	1.8.0		dropped	app		the outbox opens on its own here and needs no word from the first frame
-HealthLog/App/FirstLoginSyncBanner.swift	ea460c24419130fe	1.8.0	app/src/main/kotlin/dev/healthlog/android/app/FirstLoginSyncBanner.kt	ported	app	first-sync-banner	also shows as long as the history of Health Connect comes in, with what is left of it; waits for the first contact with the server instead of the start page
+HealthLog/App/FirstLoginSyncBanner.swift	ea460c24419130fe	1.8.0	app/src/main/kotlin/dev/healthlog/android/app/FirstLoginSyncBanner.kt	ported	app	first-sync-banner	also shows as long as the history of Health Connect comes in, with what is left of it
 HealthLog/App/FixtureRouter.swift	5228e6247322d7f0	1.8.0		dropped	app		rows of the invented world of the tests; tools/requests runs them
 HealthLog/App/FixtureSwitches.swift	131b6b1c0619cb6d	1.8.0		dropped	app		rows of the invented world of the tests; tools/requests runs them
 HealthLog/App/ForegroundCoordinator.swift	7154801c4d548ad8	1.8.0	app/src/main/kotlin/dev/healthlog/android/app/ForegroundCoordinator.kt	adapter	app		one pass at a time, without deadlines per member; iOS 1.7.2 needs no change here: the receipts of the push relay; there is no relay on Android

@@ -256,7 +256,7 @@ class HealthConnectionTest {
     }
 
     /** Health Connect and the server's page, as far as the start page needs them. */
-    private class Phone : HealthSync {
+    internal class Phone : HealthSync {
         val calls = CopyOnWriteArrayList<String>()
         var connection = HealthSync.Connection.connected
 

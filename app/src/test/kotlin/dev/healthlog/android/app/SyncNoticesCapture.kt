@@ -51,7 +51,7 @@ class SyncNoticesCapture(variant: CaptureVariant) : ScreenCapture(variant) {
         }) {
             HLGlassScope {
                 Box(Modifier.fillMaxSize().background(HLColor.background).hlGlassSource())
-                Box(Modifier.fillMaxSize(), Alignment.BottomCenter) { FirstLoginSyncBanner(container.syncStateStore, importing, remember { InMemoryUserDefaults() }) }
+                Box(Modifier.fillMaxSize(), Alignment.BottomCenter) { FirstLoginSyncBanner(container.syncStateStore, container.overview.dashboardStore, importing, remember { InMemoryUserDefaults() }) }
             }
         }
         assertTrue("twelve kinds of values are still out", screen.texts.any { "12" in it.text })

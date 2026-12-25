@@ -102,6 +102,7 @@ import dev.healthlog.android.stores.SettingsRoute
 import dev.healthlog.android.stores.UndoCoordinator
 import dev.healthlog.android.stores.WellbeingRoute
 import dev.healthlog.android.stores.dismissHealthConnectBanner
+import dev.healthlog.android.stores.foregroundDashboardSummary
 import dev.healthlog.android.stores.hasDeclinedHealthData
 import dev.healthlog.android.stores.openAboutMe
 import dev.healthlog.android.stores.openSettings
@@ -214,8 +215,12 @@ internal fun AuthenticatedShell(container: AppContainer, permissions: PhoneOnboa
                 }
             }
             // `.safeAreaInset(edge: .bottom)`: the bar gives way.
-            FirstLoginSyncBanner(container.syncStateStore, healthProgress ?: HealthSyncProgress(), container.defaults)
+            FirstLoginSyncBanner(container.syncStateStore, container.overview.dashboardStore, healthProgress ?: HealthSyncProgress(), container.defaults)
         }
+    }
+    // The start page reads its summary itself on iOS. Until it is here the shell does, or the note of the first sync has nothing to end on.
+    LaunchedEffect(container) {
+        if (container.overview.dashboardStore.summary == null) container.foregroundDashboardSummary()
     }
     // A notice counts as read only when somebody could see it.
     LifecycleResumeEffect(container) {

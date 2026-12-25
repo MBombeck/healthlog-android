@@ -9,6 +9,7 @@ import dev.healthlog.android.cache.DoseReminderStore.Armed
 import dev.healthlog.android.cache.DoseReminderStore.Rung
 import dev.healthlog.android.cache.DoseReminderStore.State
 import dev.healthlog.android.cache.ReminderLog
+import dev.healthlog.android.models.DeviceZoneHistory
 import dev.healthlog.android.models.DoseAlarm
 import dev.healthlog.android.models.DoseAlarmPlan
 import dev.healthlog.android.models.DoseSnooze
@@ -85,17 +86,19 @@ class DoseReminders(
         }
         notification.withdrawLocked()
 
-        val snoozes = before.snoozes.filter { it.until > now && !known.isSettled(it.alarm) }
+        // Kept although the dose is settled: an undo opens it again, and it still rings when the person asked for it.
+        val snoozes = before.snoozes.filter { it.until > now }
         val alreadyRang = rung.mapTo(mutableSetOf()) { it.alarm.key }
         // A clock that was set back a little must not ring for the same dose a second time.
-        val alarms = DoseAlarmPlan.plan(known.medications, now, HLClock.zone(), known.accountTimeZone, known.resolved, snoozes).filter { it.key !in alreadyRang }
+        val zones = DeviceZoneHistory.travels(to = HLClock.deviceZone(), now = now, known = before.deviceZone)
+        val alarms = DoseAlarmPlan.plan(known.medications, now, HLClock.deviceZone(), known.accountTimeZone, zones.travels, known.resolved, snoozes).filter { it.key !in alreadyRang }
         // Two doses at the same time are one alarm: a sleeping phone lets an app ring once in nine minutes only.
         val ids = before.armed.associate { it.alarm.ringsAt to it.id }
         val moments = alarms.groupBy { it.ringsAt }.map { (at, doses) -> Moment(at, ids[at] ?: UUID.randomUUID().toString(), doses) }
         val kept = moments.mapTo(mutableSetOf()) { it.id }
         // Written before anything is set: an alarm the file does not know would ring for nothing.
         val armed = moments.flatMap { moment -> moment.doses.map { Armed(it, moment.id, ReminderLog.Way.inexact) } }
-        val after = before.copy(armed = armed, rung = rung, snoozes = snoozes, shade = shade)
+        val after = before.copy(armed = armed, rung = rung, snoozes = snoozes, shade = shade, deviceZone = zones)
         store.write(after)
         locked.write(moments.map { LockedReminder(it.at, it.id) })
         before.armed.map { it.id }.distinct().filter { it !in kept }.forEach(scheduler::cancel)
@@ -150,7 +153,7 @@ class DoseReminders(
 
     /** What is known when the network says nothing: the last list, and what this phone recorded since. */
     private inner class Known(state: State) {
-        val accountTimeZone: ZoneId = state.accountTimeZone?.let { tryOrNull { ZoneId.of(it) } } ?: HLClock.zone()
+        val accountTimeZone: ZoneId = state.accountTimeZone?.let { tryOrNull { ZoneId.of(it) } } ?: HLClock.deviceZone()
         private val own = ledger.entries(recordedAfter = state.resolvedAt)
         private val reopened = ledger.reopenings().filter { it.speaks(after = state.resolvedAt) }
         val medications: List<Medication> = DoseAlarmPlan.applyingOwnTakes(state.medications, own)
@@ -161,7 +164,7 @@ class DoseReminders(
         fun medication(alarm: DoseAlarm): Medication? =
             medications.firstOrNull { it.id == alarm.medicationId && MedicationReminderDeliveryPolicy.plansLocalReminder(it) }
 
-        fun isSettled(alarm: DoseAlarm): Boolean = DoseAlarmPlan.isResolved(alarm, resolved, HLClock.zone(), accountTimeZone)
+        fun isSettled(alarm: DoseAlarm): Boolean = DoseAlarmPlan.isResolved(alarm, resolved, HLClock.deviceZone(), accountTimeZone)
 
         /** Somebody still has to answer it. */
         fun isOpen(alarm: DoseAlarm): Boolean = !isSettled(alarm) && medication(alarm) != null
@@ -172,6 +175,9 @@ class DoseReminders(
     override suspend fun update(snapshot: ReminderSnapshot) = withContext(Dispatchers.Default) {
         synchronized(lock) {
             val before = store.read().takeIf { it.ownerID == snapshot.ownerID } ?: State().also { forget() }
+            // "Later" on a page is the same as in a notification. The last word counts, wherever it was said.
+            val later = snapshot.snoozes.filter { asked -> before.snoozes.none { it.alarm.doseKey == asked.alarm.doseKey && it.until >= asked.until } }
+            later.forEach { notification.withdraw(it.alarm) }
             store.write(
                 before.copy(
                     ownerID = snapshot.ownerID,
@@ -181,6 +187,7 @@ class DoseReminders(
                     resolvedAt = if (snapshot.resolved != null) snapshot.resolvedAt ?: HLClock.now() else before.resolvedAt,
                     resolvedBeyondToday = (snapshot.resolvedBeyondToday ?: before.resolvedBeyondToday)
                         .filterNot { slot -> snapshot.takenBack.any { it.isSlot(slot) } },
+                    snoozes = before.snoozes.filter { kept -> later.none { it.alarm.doseKey == kept.alarm.doseKey } } + later,
                     lowSupply = LowSupplyAlert.reconcile(snapshot.medications, before.lowSupply, notification),
                 ),
             )
@@ -246,10 +253,11 @@ class DoseReminders(
     /** The answer lies in the outbox. Whatever becomes of this process, a job sends it. */
     fun sendSoon() = background.sendSoon()
 
-    /** The dose was refused and is as open as before. */
-    fun showAgain(alarm: DoseAlarm, reason: String? = null) {
-        val medication = synchronized(lock) { Known(store.read()).medication(alarm) } ?: return
+    /** The dose was refused and is as open as before. False when nothing reminds of it any more. */
+    fun showAgain(alarm: DoseAlarm, reason: String? = null): Boolean {
+        val medication = synchronized(lock) { Known(store.read()).medication(alarm) } ?: return false
         notification.show(alarm, medication, quietly = true, reason)
+        return true
     }
 
     /** Later, by the span the account has set. A second tap on another ring of the same dose replaces the first. */

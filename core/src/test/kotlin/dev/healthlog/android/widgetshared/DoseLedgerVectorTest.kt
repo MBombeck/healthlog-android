@@ -9,6 +9,7 @@ import dev.healthlog.android.repositories.BulkAheadSlotPolicy
 import dev.healthlog.android.repositories.DoseTakeRule
 import dev.healthlog.android.util.Calendar
 import dev.healthlog.android.util.fromRawValue
+import java.time.Instant
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import org.junit.Assert.assertEquals
@@ -147,5 +148,16 @@ class DoseLedgerVectorTest {
             "title" to look?.title?.removePrefix("med.dose.state.")?.replace('_', ' ')?.replaceFirstChar { it.uppercase() },
             "open" to look?.phase?.isOpen,
         )
+    }
+
+    /** Read back from the file, a dose noted a moment after a list still counts as newer. */
+    @Test
+    fun `a dose taken in the same second as the list was read stays taken`() {
+        val list = Instant.parse("2026-12-24T07:00:05.200Z")
+        val file = folder.root.resolve("same-second.json")
+        ResolvedDoseLedger(file).record(ResolvedDose(medicationId = "med-1", slotAt = Instant.parse("2026-12-24T07:00:00Z"), recordedAt = list.plusMillis(300)), now = list.plusMillis(300))
+        val stored = ResolvedDoseLedger(file).read().single()
+        assertEquals(true, stored.isNewer(than = list, listAsOf = null))
+        assertEquals(false, stored.isNewer(than = list.plusMillis(400), listAsOf = null))
     }
 }

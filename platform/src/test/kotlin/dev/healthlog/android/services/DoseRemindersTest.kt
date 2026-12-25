@@ -9,6 +9,8 @@ import dev.healthlog.android.cache.ReminderLog.Cause
 import dev.healthlog.android.cache.ReminderLog.Outcome
 import dev.healthlog.android.cache.ReminderLog.Way
 import dev.healthlog.android.models.Cadence
+import dev.healthlog.android.models.DoseAlarm
+import dev.healthlog.android.models.DoseSnooze
 import dev.healthlog.android.models.MedicationSchedule
 import dev.healthlog.android.models.ReminderAccess
 import dev.healthlog.android.models.TimeOfDay
@@ -288,6 +290,63 @@ class DoseRemindersTest {
         world.ledger.record(ResolvedDose("med-1", slotAt = world.at("2026-12-23T20:00"), takenAt = HLClock.now(), outcome = MedicationIntakeOutcome.taken, origin = ResolvedDose.ownWriteOrigin))
         runBlocking { world.process().replan() }
         assertFalse("2026-12-23T20:00" in world.set)
+    }
+
+    private fun later(vararg until: String) = until.map {
+        val slot = world.at("2026-12-23T08:00")
+        DoseSnooze(DoseAlarm("med-1", occurrence = slot, ringsAt = slot, closesAt = slot, slot = slot), world.at(it))
+    }
+
+    private fun hand(reminders: DoseReminders, snoozes: List<DoseSnooze>, resolved: List<ResolvedSlot> = emptyList()) = runBlocking {
+        reminders.update(ReminderSnapshot("user-1", ZoneId.of("Europe/Berlin"), listOf(world.medication()), resolved, HLClock.now(), snoozes = snoozes))
+    }
+
+    @Test
+    fun `later on a page clears the shade and rings again at that time`() {
+        world.load(world.process(), world.medication())
+        world.now("2026-12-23T08:00")
+        world.process().rearm(Cause.alarm)
+        world.now("2026-12-23T08:05")
+        hand(world.process(), later("2026-12-23T08:35"))
+        assertEquals("it no longer asks", 0, world.shown.size)
+        assertTrue("${world.set}", "2026-12-23T08:35" in world.set)
+        // The next answers bring the same row, and nothing about it is new.
+        hand(world.process(), later("2026-12-23T08:35"))
+        assertEquals(1, world.set.count { it == "2026-12-23T08:35" })
+        world.now("2026-12-23T08:35")
+        world.process().rearm(Cause.alarm)
+        assertEquals(listOf("Secretin"), world.titles)
+        hand(world.process(), emptyList())
+        assertEquals("it rang, and stands until somebody answers", 1, world.shown.size)
+    }
+
+    @Test
+    fun `later survives a dose that is taken and taken back`() {
+        world.now("2026-12-23T08:05")
+        hand(world.process(), later("2026-12-23T08:35"))
+        val dose = listOf(ResolvedSlot("med-1", world.at("2026-12-23T08:00")))
+        hand(world.process(), emptyList(), resolved = dose)
+        assertFalse("taken it is silent", "2026-12-23T08:35" in world.set)
+        hand(world.process(), emptyList())
+        assertTrue("open again it rings when it was asked to", "2026-12-23T08:35" in world.set)
+    }
+
+    @Test
+    fun `the later of two words counts, wherever it was said`() {
+        world.load(world.process(), world.medication())
+        world.now("2026-12-23T08:00")
+        world.process().rearm(Cause.alarm)
+        world.now("2026-12-23T08:05")
+        val reminders = world.process()
+        hand(reminders, later("2026-12-23T08:10"))
+        world.now("2026-12-23T08:10")
+        reminders.rearm(Cause.alarm)
+        reminders.snooze(checkNotNull(reminders.rung(world.doseKey("2026-12-23T08:00"))))
+        val set = world.set
+        hand(reminders, later("2026-12-23T08:12"))
+        assertEquals("the page is behind", set, world.set)
+        hand(reminders, later("2026-12-23T09:30"))
+        assertTrue("${world.set}", "2026-12-23T09:30" in world.set)
     }
 
     @Test

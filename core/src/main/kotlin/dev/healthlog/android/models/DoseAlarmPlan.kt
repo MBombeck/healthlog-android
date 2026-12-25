@@ -6,6 +6,7 @@ import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.ProfileTimeZoneBox
 import dev.healthlog.android.util.WireDate
 import dev.healthlog.android.util.addingTimeInterval
+import dev.healthlog.android.widgetshared.MedicationReminderClock
 import dev.healthlog.android.widgetshared.ResolvedDose
 import java.time.Instant
 import java.time.ZoneId
@@ -23,27 +24,23 @@ data class DoseAlarm(
     /** Until when a dose the phone could not ring for in time is still worth ringing. */
     val closesAt: WireDate,
     val isCritical: Boolean = false,
-    /** The time comes from the server itself and is its slot as it stands. */
-    val isServerSlot: Boolean = false,
+    /** The server's slot it rings for, what an answer names. Null in the file of an older build. */
+    val slot: WireDate? = null,
 ) {
     val isSnoozed: Boolean
         get() = ringsAt != occurrence
 
     /** One ring of one dose. */
     val key: String
-        get() = "$medicationId@${occurrence.epochSecond}@${ringsAt.epochSecond}"
+        get() = "$doseKey@${ringsAt.epochSecond}"
 
-    /** One dose, however often it rings. Names its notification. */
+    /** One dose, however often it rings and wherever the phone is. Names its notification. At home the slot is the moment it rings. */
     val doseKey: String
-        get() = "$medicationId@${occurrence.epochSecond}"
+        get() = "$medicationId@${(slot ?: occurrence).epochSecond}"
 
-    /** Which slot an answer to it names. The server's own time stands as it is, one from the plan moves into the zone of the account. */
-    fun booking(deviceTimeZone: ZoneId = HLClock.zone(), accountTimeZone: ZoneId = ProfileTimeZoneBox.shared.current): MedicationReminderSlot.Booking =
-        if (isServerSlot) {
-            MedicationReminderSlot.Booking(scheduledFor = occurrence, pin = null)
-        } else {
-            MedicationReminderSlot.booking(occurrence, deviceTimeZone, accountTimeZone)
-        }
+    /** Which slot an answer to it names: the one it was planned for, also after a flight the plan knew nothing of. */
+    fun booking(deviceTimeZone: ZoneId = HLClock.deviceZone(), accountTimeZone: ZoneId = ProfileTimeZoneBox.shared.current): MedicationReminderSlot.Booking =
+        MedicationReminderSlot.booking(occurrence, plannedSlot = slot, deviceTimeZone = deviceTimeZone, accountTimeZone = accountTimeZone)
 }
 
 /** "Remind me later" for one dose. */
@@ -74,17 +71,20 @@ object DoseAlarmPlan {
         now: Instant,
         deviceTimeZone: ZoneId,
         accountTimeZone: ZoneId,
+        /** The phone's last trips, see [DeviceZoneHistory]. */
+        travels: List<MedicationReminderClock.Travel> = emptyList(),
         resolved: List<MedicationReminderCompletion.ResolvedSlot> = emptyList(),
         snoozes: List<DoseSnooze> = emptyList(),
         isCritical: (Medication) -> Boolean = { it.criticalAlarmEnabled == true },
     ): List<DoseAlarm> {
+        val clock = MedicationReminderClock(account = accountTimeZone, device = deviceTimeZone, travels = travels)
         val planned = medications.filter { MedicationReminderDeliveryPolicy.plansLocalReminder(it) }
         val settled = { alarm: DoseAlarm -> isResolved(alarm, resolved, deviceTimeZone, accountTimeZone) }
         val doses = planned.flatMap { medication ->
             medication.schedule.entries
-                .flatMap { entry -> upcoming(entry, medication, now, deviceTimeZone, accountTimeZone, isCritical(medication), settled) }
+                .flatMap { entry -> upcoming(entry, medication, now, clock, isCritical(medication), settled) }
                 // Two entries that mean the same minute are one dose, as in today's list.
-                .distinctBy { it.occurrence.truncatedTo(ChronoUnit.MINUTES) }
+                .distinctBy { (it.slot ?: it.occurrence).truncatedTo(ChronoUnit.MINUTES) }
         }
         val again = snoozes.mapNotNull { snooze ->
             val medication = planned.firstOrNull { it.id == snooze.alarm.medicationId } ?: return@mapNotNull null
@@ -98,40 +98,30 @@ object DoseAlarmPlan {
         entry: ScheduleEntry,
         medication: Medication,
         now: Instant,
-        deviceTimeZone: ZoneId,
-        accountTimeZone: ZoneId,
+        clock: MedicationReminderClock,
         isCritical: Boolean,
         isSettled: (DoseAlarm) -> Boolean,
     ): List<DoseAlarm> {
-        val context = MedicationRecurrenceEngine.Context(medication = medication, timeZone = deviceTimeZone, now = now)
+        val context = MedicationRecurrenceEngine.Context(medication = medication, timeZone = clock.account, now = now)
         val end = now.addingTimeInterval(horizon)
         val found = mutableListOf<DoseAlarm>()
         var after = now
         repeat(stepsPerEntry) {
-            val next = MedicationRecurrenceEngine.nextOccurrence(after = after, entry = entry, context = context) ?: return found
-            if (next.at > end && found.isNotEmpty()) return found
+            val next = clock.nextDose(after = after, entry = entry, context = context, now = now) ?: return found
+            if (next.rings > end && found.isNotEmpty()) return found
             val alarm = DoseAlarm(
                 medicationId = medication.id,
-                occurrence = next.at,
-                ringsAt = next.at,
-                closesAt = next.graceUntil,
+                occurrence = next.rings,
+                ringsAt = next.rings,
+                closesAt = next.rings.plusSeconds(MedicationRecurrenceEngine.graceSeconds(entry)),
                 isCritical = isCritical,
-                // Only where the engine takes the server's time. A daily dose may happen to fall on it: 14:00 in Berlin is 08:00 in New York.
-                isServerSlot = next.at == context.serverNextDueAt && MedicationRecurrenceEngine.isSingleSlotCadence(entry.cadence, oneShot = context.oneShot),
+                slot = next.slot,
             )
             if (!isSettled(alarm)) found += alarm
-            after = if (alarm.isServerSlot) endOfItsDay(next.at, accountTimeZone, deviceTimeZone) else next.at
+            after = next.rings
         }
         return found
     }
-
-    /**
-     * The server's time and the clock of the phone name the same dose twice where
-     * the phone is west of the account: 08:00 in Berlin is 02:00 in New York, and
-     * at 08:00 there the plan has it once more. So its day is over with it.
-     */
-    private fun endOfItsDay(slot: Instant, accountTimeZone: ZoneId, deviceTimeZone: ZoneId): Instant =
-        maxOf(slot, slot.atZone(accountTimeZone).toLocalDate().plusDays(1).atStartOfDay(deviceTimeZone).toInstant().minusSeconds(1))
 
     /** Whether the dose was taken or skipped already, here or elsewhere. */
     fun isResolved(
@@ -139,7 +129,7 @@ object DoseAlarmPlan {
         resolved: List<MedicationReminderCompletion.ResolvedSlot>,
         deviceTimeZone: ZoneId,
         accountTimeZone: ZoneId,
-    ): Boolean = MedicationReminderCompletion.occurrenceIsResolved(alarm.medicationId, alarm.occurrence, resolved, deviceTimeZone, accountTimeZone)
+    ): Boolean = MedicationReminderCompletion.occurrenceIsResolved(alarm.medicationId, alarm.occurrence, resolved, deviceTimeZone, accountTimeZone, plannedSlot = alarm.slot)
 
     /**
      * The list as it is after the doses taken on this phone. A plan that counts

@@ -47,8 +47,9 @@ class DoseNotification(private val context: Context) {
 
     internal fun build(alarm: DoseAlarm, medication: Medication, quietly: Boolean = false, reason: String? = null): Notification {
         val dose = NotificationContentPrivacy.apply(named(alarm, medication), NotificationContentPrivacy.Kind.reminder)
-        // The words are the server's and could name what the person wants hidden.
-        val text = if (reason == null || NotificationContentPrivacy.isOn()) dose else dose.copy(body = listOf(dose.body, reason).filter { it.isNotEmpty() }.joinToString("\n"))
+        // The words are the server's and could name what the person wants hidden. That nothing was saved is said in any case.
+        val told = reason?.let { if (NotificationContentPrivacy.isOn()) localized("med.action_not_saved.title") else it }
+        val text = if (told == null) dose else dose.copy(body = listOf(dose.body, told).filter { it.isNotEmpty() }.joinToString("\n"))
         val channel = channel(alarm)
         val builder = builder(channel, text)
             .setWhen(alarm.occurrence.toEpochMilli())
@@ -97,7 +98,9 @@ class DoseNotification(private val context: Context) {
 
     fun withdrawLocked() = notifications.cancel(lockedTag, doseID)
 
-    fun withdraw(alarm: DoseAlarm) = notifications.cancel(alarm.doseKey, doseID)
+    fun withdraw(alarm: DoseAlarm) = withdraw(alarm.doseKey)
+
+    fun withdraw(doseKey: String) = notifications.cancel(doseKey, doseID)
 
     fun withdrawAll() = notifications.cancelAll()
 
@@ -111,6 +114,14 @@ class DoseNotification(private val context: Context) {
         )
         notifications.notify("med-already-taken-${UUID.randomUUID()}", noticeID, builder(NotificationChannels.notices, text).setContentIntent(openApp(context)).quiet().build())
     }
+
+    /** Nothing was saved and nothing will be. Names no medication and no dose, so there is nothing to hide. */
+    fun showNotSaved() = notifications.notify(
+        "med-not-saved-${UUID.randomUUID()}", noticeID,
+        builder(NotificationChannels.notices, NotificationContentPrivacy.Text(localized("med.action_not_saved.title"), localized("med.action_not_saved.body")))
+            .setContentIntent(openApp(context))
+            .build(),
+    )
 
     fun showLowSupply(medication: Medication, runwayDays: Int) {
         val body = if (LockScreenPrivacy.hideMedicationName()) {

@@ -41,7 +41,7 @@ class IntakeDaySlotsTest {
     @Test
     fun `a skip needs the dose it skips`() {
         fun attribution(slots: DaySlots) = IntakeSlotAttribution.resolve(takenAt = taken, daySlots = slots, skipped = true, countNear = true)
-        assertEquals(IntakeSlotAttribution.Unresolved, attribution(DaySlots.Unknown))
+        assertEquals(IntakeSlotAttribution.NoSlot, attribution(DaySlots.Unknown))
         assertEquals(IntakeSlotAttribution.NoSlot, attribution(DaySlots.Known(emptyList())))
         assertTrue(attribution(DaySlots.Known(listOf(open))) is IntakeSlotAttribution.Skip)
     }

@@ -140,6 +140,11 @@ sealed interface IntakeSlotAttribution {
 
         // MARK: The day's slots, as the server lists them
 
+        /** With the slots from before the medication was entered: a dose filed later for such a day belongs to its slot as well. */
+        fun openDaySlots(ledger: MedicationDoseHistoryEnvelope): List<DaySlot> =
+            (openDaySlots(ledger.rows) + ledger.earlierSlots.map { DaySlot(instant = it.at, time = it.timeOfDay?.let(::parseTime) ?: TimeOfDay(hour = 0, minute = 0)) })
+                .distinctBy { it.instant }.sortedBy { it.instant }
+
         /** Neither taken nor skipped, by `state`, or by `status` on an older server. */
         fun openDaySlots(rows: List<MedicationDoseHistoryRow>): List<DaySlot> = rows.mapNotNull { row ->
             if (row.kind != "slot") return@mapNotNull null
@@ -173,7 +178,7 @@ sealed interface IntakeSlotAttribution {
 
         fun resolve(takenAt: Instant, daySlots: DaySlots, skipped: Boolean, countNear: Boolean): IntakeSlotAttribution = when (daySlots) {
             is DaySlots.Known -> resolve(nearestSlot(takenAt, daySlots.slots), skipped = skipped, countNear = countNear)
-            is DaySlots.Loading, is DaySlots.Unknown -> Unresolved
+            is DaySlots.Loading, is DaySlots.Unknown -> if (skipped) NoSlot else Unresolved
         }
 
         /** Both ways to the nearest slot end in the same rule. */

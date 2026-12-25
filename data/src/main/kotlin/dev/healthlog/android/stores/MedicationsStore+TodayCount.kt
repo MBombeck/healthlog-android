@@ -1,10 +1,13 @@
 package dev.healthlog.android.stores
 
 import dev.healthlog.android.models.ComplianceSnapshot
+import dev.healthlog.android.models.DailyDigest
+import dev.healthlog.android.models.DailyPriorityItem
 import dev.healthlog.android.models.IntakeStatus
 import dev.healthlog.android.models.Medication
 import dev.healthlog.android.models.MedicationIntake
 import dev.healthlog.android.models.excludingUntrackedMedications
+import dev.healthlog.android.util.localized
 
 data class MedicationTodayCount(
     val scheduled: Int,
@@ -49,5 +52,37 @@ val MedicationsStore.todayState: MedicationTodayState
         }
     }
 
-// omitted: MedicationDigestFilter: the hints of the home page, with its package
-// omitted: visible, isMedicationFact, isDoseHint, factValue: members of MedicationDigestFilter
+/**
+ * What the start page may say about doses. The digest is minutes old and can
+ * still name a dose that is taken on this phone; today's confirmed rows decide.
+ */
+object MedicationDigestFilter {
+    /** A hint that asks for a dose. */
+    fun isDoseHint(item: DailyPriorityItem): Boolean = item.actions.any { it.intent == "dose.log" }
+
+    /** The medication the hint means, from the `highlight` of its link. */
+    fun medicationId(of: DailyPriorityItem): String? = of.actions.firstNotNullOfOrNull { action ->
+        action.href?.substringAfter('?', "")?.substringBefore('#')?.split('&')
+            ?.firstOrNull { it.startsWith("highlight=") }?.substringAfter('=')?.ifEmpty { null }
+    }
+
+    /** Unknown keeps the hint, unconfirmed drops it, and confirmed asks today's rows. */
+    fun visible(items: List<DailyPriorityItem>, state: MedicationTodayState): List<DailyPriorityItem> = items.filter { item ->
+        if (!isDoseHint(item)) return@filter true
+        when (state) {
+            MedicationTodayState.Unknown -> true
+            is MedicationTodayState.Unconfirmed -> false
+            is MedicationTodayState.Confirmed -> medicationId(of = item)?.let { it in state.count.openMedicationIds } ?: (state.count.open > 0)
+        }
+    }
+
+    fun isMedicationFact(fact: DailyDigest.TodayFact): Boolean = fact.kind == "medication" || fact.kind == "medications" || fact.moduleKey == "medications"
+
+    /** The value of the medication fact: the confirmed tally, before that only how many are planned. */
+    fun factValue(server: String, state: MedicationTodayState): String = when (state) {
+        MedicationTodayState.Unknown -> server
+        is MedicationTodayState.Unconfirmed -> if (state.scheduled > 0) localized("dashboard.compliance.dosesToday %lld", state.scheduled) else server
+        is MedicationTodayState.Confirmed ->
+            if (state.count.scheduled > 0) localized("med.compliance.caption.taken", state.count.taken, state.count.scheduled) else server
+    }
+}

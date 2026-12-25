@@ -68,3 +68,25 @@ class CreateAttempt<Body : Any> {
         }
     }
 }
+
+/**
+ * The save of a form that makes one record: create it, and when an earlier try
+ * turns out to have landed with other text, bring that record to what the form
+ * says now. From then on every save is a change of it.
+ */
+class RecordFiling<Body : Any, Record : Any> {
+    private val attempt = CreateAttempt<Body>()
+
+    /** The record an earlier try had filed. */
+    var landed: Record? = null
+        private set
+
+    /** Null when nothing was saved. [amend] sends the difference between the record it is given and the form. */
+    suspend fun save(wanted: Body, create: suspend (Body, CreateAttempt<Body>) -> Record?, amend: suspend (Record) -> Record?): Record? {
+        landed?.let { return amend(it) }
+        val created = create(wanted, attempt) ?: return null
+        if (attempt.filed == wanted) return created
+        landed = created
+        return amend(created)
+    }
+}

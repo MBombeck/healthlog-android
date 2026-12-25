@@ -83,4 +83,4 @@ object MetricValueFormatter {
             formatBloodPressure(systolic = measurement.value.systolic, diastolic = measurement.value.diastolic, units = units)
     }
 }
-// omitted: styled: takes the descriptor's FormatStyle, an extension beside it in designsystem
+// inlined: styled: beside the descriptor, whose FormatStyle it takes, in MetricKindDescriptor+Sugar.kt

@@ -11,6 +11,7 @@ import dev.healthlog.android.models.AccountAccessLevel
 import dev.healthlog.android.models.AccountAccessSection
 import dev.healthlog.android.models.AccountAccessSections
 import dev.healthlog.android.models.AccountRecordKind
+import dev.healthlog.android.models.DeclaredNewNames
 import dev.healthlog.android.models.EmptyPayload
 import dev.healthlog.android.models.MedicationPhaseConfigRefusal
 import dev.healthlog.android.models.ProfileWriteRefusal
@@ -429,6 +430,7 @@ class APIClient(
         applySessionHeaders(to = req)
         req.setValue("application/json", forHTTPHeaderField = "Accept")
         req.setValue(AppLanguage.current.acceptLanguageHeader, forHTTPHeaderField = "Accept-Language")
+        DeclaredNewNames.declare(on = req, method = request.method)
         request.body?.let {
             req.httpBody = it
             req.setValue("application/json", forHTTPHeaderField = "Content-Type")

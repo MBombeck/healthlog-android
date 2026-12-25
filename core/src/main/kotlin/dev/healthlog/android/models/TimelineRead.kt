@@ -128,6 +128,10 @@ data class TimelineItem(
     val isSpan: Boolean
         get() = open || (end != null && end != start)
 
+    /** [sub] of a medication, a course or a change of the dose, in the reader's language. */
+    val shownDose: String?
+        get() = sub?.let { MedicationDoseText.shown(it) }
+
     internal object Serializer : HandWrittenCodable<TimelineItem>("TimelineItem") {
         override fun init(c: KeyedDecodingContainer) = TimelineItem(
             id = c.decode<String>("id"),

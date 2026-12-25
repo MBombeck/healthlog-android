@@ -23,15 +23,12 @@ import androidx.test.core.app.ApplicationProvider
 import dev.healthlog.android.cache.SWRCache
 import dev.healthlog.android.designsystem.HLColor
 import dev.healthlog.android.designsystem.HLPage
-import dev.healthlog.android.designsystem.localizedString
 import dev.healthlog.android.models.SetupAnswer
 import dev.healthlog.android.models.SetupLedger
 import dev.healthlog.android.models.SetupState
 import dev.healthlog.android.repositories.OutboxStore
 import dev.healthlog.android.repositories.PlainOutboxPayloads
 import dev.healthlog.android.repositories.SetupTransport
-import dev.healthlog.android.screens.settings.WebArea
-import dev.healthlog.android.screens.settings.WebAreaScreen
 import dev.healthlog.android.services.InMemoryKeychain
 import dev.healthlog.android.services.KeychainKey
 import dev.healthlog.android.services.NetworkPath
@@ -367,15 +364,6 @@ class SetupCapture(variant: CaptureVariant) : ScreenCapture(variant) {
     fun card() {
         val screen = capture("setup-card") { HLPage { SetupCard(rows, onOpen = {}, onHide = {}) } }
         assertTrue(screen.elements.any { it.id == "setup.card" })
-    }
-
-    /** Where it stands until the start page is here. What the card leaves no room for has to scroll, not shrink. */
-    @Test
-    fun cardOnTheStartPage() {
-        val screen = capture("setup-card-start", before = { onNodeWithTag("webArea.open").performScrollTo() }) {
-            WebAreaScreen(localizedString("Home"), "house", WebArea.home, remember { container() }.configuredServer, cards = { SetupCard(rows, onOpen = {}, onHide = {}) })
-        }
-        assertTrue(screen.elements.single { it.id == "webArea.open" }.frame.height >= 44)
     }
 
     /** With the settled rows unfolded, and with the word that hiding it did not work. */

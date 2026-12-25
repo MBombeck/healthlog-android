@@ -223,7 +223,7 @@ object HLPageActions {
  * header. Side by side on one surface: the system puts the glass around everything that stands at one edge.
  */
 @Composable
-internal fun HLPageActions(actions: HLTabHeaderActions) {
+fun HLPageActions(actions: HLTabHeaderActions) {
     if (actions.items.isEmpty()) return
     val (group, primary) = HLPageActions.split(actions)
     Row(Modifier.hlGlassEffect(), verticalAlignment = Alignment.CenterVertically) {

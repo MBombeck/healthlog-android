@@ -50,9 +50,10 @@ class DailyDigestStore(private val repo: DailyDigestRepository, private val defa
     var profileTimeZoneProvider: () -> ZoneId = { ProfileTimeZoneBox.shared.current }
     var now: () -> Instant = { HLClock.now() }
 
-    /** A server that does not list it is never asked for a morning. */
     /** Whether the server lists the week of blood pressure. An offer without the key would open a sheet whose save must fail. */
     var bloodPressureWeekOffered: () -> Boolean = { ServerFeatureKeys.isOpen(ServerFeatureKey.bloodPressureWeek) }
+
+    /** A server that does not list it is never asked for a morning. */
     var morningOffered: () -> Boolean = { ServerFeatureKeys.isOpen(ServerFeatureKey.dailyMorning) }
     var loadedDayKey: String? = null
         private set
@@ -70,6 +71,13 @@ class DailyDigestStore(private val repo: DailyDigestRepository, private val defa
     /** "Later" on this phone: the row, and when it comes back. Kept over a restart. */
     var toDoHolds: Map<String, Instant> by mutableStateOf(readHolds(defaults))
         private set
+
+    /** Moves with every clear. A read that began before it asked for the account, or the record, that left: its answer writes nothing. */
+    private var generation = 0L
+
+    /** Whether what the start page shows was read on the current day of the profile. */
+    val isReadToday: Boolean
+        get() = loadedDayKey == dayKey()
 
     private fun dayKey(): String = MedicationDayKey.string(`for` = now(), timeZone = profileTimeZoneProvider())
 
@@ -113,9 +121,10 @@ class DailyDigestStore(private val repo: DailyDigestRepository, private val defa
     /** One read at a time. */
     suspend fun load() {
         if (isLoading) return
+        val started = generation
         loadOnce()
         // The server said meanwhile what it can do: the read above asked with the old answer.
-        while (reloadAfterFlight) {
+        while (started == generation && reloadAfterFlight) {
             reloadAfterFlight = false
             loadOnce()
         }
@@ -126,6 +135,7 @@ class DailyDigestStore(private val repo: DailyDigestRepository, private val defa
     }
 
     private suspend fun loadOnce() {
+        val started = generation
         isLoading = true
         try {
             coroutineScope {
@@ -133,7 +143,9 @@ class DailyDigestStore(private val repo: DailyDigestRepository, private val defa
                 // Only a read that starts after an answer can show what the answer changed.
                 val settled = settledAskKeys
                 try {
-                    digest = repo.fetch()
+                    val answer = repo.fetch()
+                    if (started != generation) return@coroutineScope
+                    digest = answer
                     heldAskKeys = heldAskKeys - settled
                     settledAskKeys = settledAskKeys - settled
                     error = null
@@ -142,18 +154,22 @@ class DailyDigestStore(private val repo: DailyDigestRepository, private val defa
                 } catch (cancellation: CancellationException) {
                     throw cancellation
                 } catch (failure: Exception) {
+                    if (started != generation) return@coroutineScope
                     error = failure.asHLError()
                 }
-                when (val read = morningRead.await()) {
+                val read = morningRead.await()
+                if (started != generation) return@coroutineScope
+                when (read) {
                     is MorningRead.Read -> morning = read.morning
                     MorningRead.Closed -> morning = null
                     MorningRead.Failed -> Unit
                 }
             }
             // Not when the read was called off: then nobody has said anything yet.
-            hasLoadedOnce = true
+            if (started == generation) hasLoadedOnce = true
         } finally {
-            isLoading = false
+            // After a clear these belong to the next account's own read.
+            if (started == generation) isLoading = false
         }
     }
 
@@ -193,6 +209,8 @@ class DailyDigestStore(private val repo: DailyDigestRepository, private val defa
     }
 
     override fun clearOnLogout() {
+        generation += 1
+        reloadAfterFlight = false
         setToDoHolds(emptyMap())
         digest = null
         morning = null

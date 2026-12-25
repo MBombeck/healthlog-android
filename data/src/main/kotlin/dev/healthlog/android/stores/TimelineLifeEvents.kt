@@ -8,8 +8,8 @@ import dev.healthlog.android.models.LifeEventWrite
 import dev.healthlog.android.repositories.LifeEventsRepository
 import dev.healthlog.android.screens.timeline.TimelineGap
 import dev.healthlog.android.screens.timeline.emptyLanes
+import dev.healthlog.android.services.CreateAttempt
 import dev.healthlog.android.services.HLLog
-import dev.healthlog.android.services.IdempotencyKey
 import dev.healthlog.android.util.HLError
 import dev.healthlog.android.util.localized
 import dev.healthlog.android.util.tryOrNull
@@ -50,8 +50,11 @@ class TimelineLifeEvents(private val repository: LifeEventsRepository) {
         data class Failed(val sentence: String) : Outcome
     }
 
-    suspend fun create(body: LifeEventWrite, idempotencyKey: IdempotencyKey): Outcome =
-        write(fallback = "lifeEvents.saveFailed") { it.create(body, idempotencyKey = idempotencyKey) }
+    /** [landed] hands over the event the server filed, [body] or an earlier try ([CreateAttempt]). */
+    suspend fun create(body: LifeEventWrite, attempt: CreateAttempt<LifeEventWrite>, landed: (LifeEvent) -> Unit = {}): Outcome =
+        write(fallback = "lifeEvents.saveFailed") { repository ->
+            landed(attempt.send(body) { wanted, key -> repository.create(wanted, idempotencyKey = key) })
+        }
 
     /** An empty edit is no request. */
     suspend fun update(id: String, patch: LifeEventWrite): Outcome =

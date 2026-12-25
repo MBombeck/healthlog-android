@@ -7,6 +7,7 @@ fun AppRouter.resetNavigationForSignOut() {
     medsPath.clear()
     insightsPath.clear()
     morePath.clear()
+    timeline.reset()
     pendingMedicationLanding = null
     moduleOffNotice = null
     consumeMeasurePrefillKind()

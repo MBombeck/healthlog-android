@@ -12,8 +12,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -57,6 +57,7 @@ import dev.healthlog.android.designsystem.swiftUISmooth
 import dev.healthlog.android.models.MetricKind
 import dev.healthlog.android.models.ModuleKey
 import dev.healthlog.android.models.RelatedLink
+import dev.healthlog.android.models.TimelineLaneKey
 import dev.healthlog.android.repositories.MedicationAlreadyTaken
 import dev.healthlog.android.screens.HealthRecordDestinations
 import dev.healthlog.android.screens.HealthRecordDoor
@@ -64,11 +65,17 @@ import dev.healthlog.android.screens.HealthRecordRoutes
 import dev.healthlog.android.screens.WellbeingDestinations
 import dev.healthlog.android.screens.capture.CapturePickerSheet
 import dev.healthlog.android.screens.cycle.CycleCaptureSheet
+import dev.healthlog.android.screens.dashboard.DashboardDoors
+import dev.healthlog.android.screens.dashboard.DashboardScreen
+import dev.healthlog.android.screens.dashboard.TodayAsksPresentation
 import dev.healthlog.android.screens.illness.SymptomQuickEntryPage
 import dev.healthlog.android.screens.insights.InsightsMetricRoutes
 import dev.healthlog.android.screens.insights.InsightsMetricScreen
 import dev.healthlog.android.screens.insights.InsightsMetricScreenState
 import dev.healthlog.android.screens.insights.InsightsMetricServices
+import dev.healthlog.android.screens.insights.InsightsScoreCardDetail
+import dev.healthlog.android.screens.insights.InsightsSpecialPage
+import dev.healthlog.android.screens.insights.InsightsTabSlug
 import dev.healthlog.android.screens.isHealthRecordRoute
 import dev.healthlog.android.screens.isWellbeingRoute
 import dev.healthlog.android.screens.medications.MedicationIntakeForm
@@ -88,23 +95,31 @@ import dev.healthlog.android.screens.settings.WebAreaScreen
 import dev.healthlog.android.screens.settings.open
 import dev.healthlog.android.screens.settings.sub.AppleHealthIntegrationDetailScreen
 import dev.healthlog.android.screens.settings.sub.ServerAccessHeadersScreen
+import dev.healthlog.android.screens.timeline.InsightsTimelineEntry
+import dev.healthlog.android.screens.timeline.TimelineGap
+import dev.healthlog.android.screens.timeline.TimelineScreen
+import dev.healthlog.android.screens.timeline.TimelineServices
 import dev.healthlog.android.services.HealthSyncProgress
 import dev.healthlog.android.services.ServerVersionInfo
 import dev.healthlog.android.services.isAtLeast
-import dev.healthlog.android.stores.ShellQuickRequest
-import dev.healthlog.android.stores.consumeShellRequests
 import dev.healthlog.android.stores.AppContainer
 import dev.healthlog.android.stores.AppRouter
 import dev.healthlog.android.stores.AppRouter.TabIdentifier
+import dev.healthlog.android.stores.InsightsRoute
+import dev.healthlog.android.stores.MeasurementListRoute
 import dev.healthlog.android.stores.MedicationDetailRoute
 import dev.healthlog.android.stores.MedicationsStore
+import dev.healthlog.android.stores.MoreRoute
 import dev.healthlog.android.stores.SettingsRoute
+import dev.healthlog.android.stores.ShellQuickRequest
 import dev.healthlog.android.stores.UndoCoordinator
 import dev.healthlog.android.stores.WellbeingRoute
+import dev.healthlog.android.stores.consumeShellRequests
 import dev.healthlog.android.stores.dismissHealthConnectBanner
 import dev.healthlog.android.stores.hasDeclinedHealthData
 import dev.healthlog.android.stores.openAboutMe
 import dev.healthlog.android.stores.openSettings
+import dev.healthlog.android.stores.openTimelineFromInsights
 import dev.healthlog.android.stores.showsHealthConnectBanner
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.KnownServerVersion
@@ -285,18 +300,25 @@ private fun AlreadyTakenNotice(already: MedicationAlreadyTaken?) {
 private fun TabContent(tab: TabIdentifier, container: AppContainer, permissions: PhoneOnboardingPermissions, onCapture: () -> Unit) {
     val router = container.appRouter
     val server = container.configuredServer
-    val none: @Composable (Any) -> Unit = { error("no page for $it") }
     when (tab) {
         TabIdentifier.home, TabIdentifier.measure ->
-            NavigationStack(router.homePath, root = { WebAreaScreen(localizedString("Home"), "house", WebArea.home, server, cards = { HomeNotices(container, permissions, onCapture) }) }, destination = none)
+            NavigationStack(
+                router.homePath,
+                root = { DashboardScreen(container, dashboardDoors(container, onCapture), notices = { HomeNotices(container, permissions, onCapture) }) },
+                destination = { error("no page for $it") },
+            )
         TabIdentifier.meds ->
             NavigationStack(router.medsPath, root = { MedicationsScreen(container, notice = { ReminderAccessNotice(container) }) }, destination = { MedicationsDestinations(it, container) })
         TabIdentifier.insights ->
             NavigationStack(
                 router.insightsPath,
                 root = {
+                    InsightsRequests(container)
                     // On iOS the page of a metric stands in the pager of the tab; until that is here a row leads to the one that is.
-                    WebAreaScreen(localizedString("Insights"), "sparkles", WebArea.insights, server) {
+                    WebAreaScreen(
+                        localizedString("Insights"), "sparkles", WebArea.insights, server,
+                        cards = { InsightsTimelineEntry { router.openTimelineFromInsights() } },
+                    ) {
                         HLSettingsActionRow(localizedString("Blood pressure"), HLSettingsActionRow.Presents.push, Modifier.testTag("insights.bloodPressure")) {
                             router.insightsPath += MetricKind.bloodPressure
                         }
@@ -309,7 +331,8 @@ private fun TabContent(tab: TabIdentifier, container: AppContainer, permissions:
                 },
                 destination = {
                     when {
-                        it is MetricKind -> MetricPage(it, container)
+                        it is MetricKind -> MetricPage(it, container, router.insightsPath)
+                        it == InsightsRoute.timeline -> TimelinePage(container, router.insightsPath)
                         isWellbeingRoute(it) -> WellbeingPage(it, container, router.insightsPath)
                         else -> MedicationsDestinations(it, container, router.insightsPath)
                     }
@@ -317,6 +340,91 @@ private fun TabContent(tab: TabIdentifier, container: AppContainer, permissions:
             )
         TabIdentifier.more -> NavigationStack(router.morePath, root = { MoreScreen(container) }, destination = { MorePage(it, container, permissions) })
     }
+}
+
+/** Where the start page leads. What this app does not have yet opens in the browser. */
+@Composable
+private fun dashboardDoors(container: AppContainer, onCapture: () -> Unit): DashboardDoors {
+    val openURL = LocalUriHandler.current
+    val router = container.appRouter
+    val server = container.configuredServer
+    val openWeb = { href: String -> TodayAsksPresentation.webURL(href, server.baseURL)?.let(openURL::openUri) ?: Unit }
+    val openWellbeing = { route: WellbeingRoute ->
+        router.selectedTab = TabIdentifier.more
+        router.morePath.clear()
+        router.morePath += route
+    }
+    return DashboardDoors(
+        openScore = { detail ->
+            openWeb(
+                when (detail) {
+                    InsightsScoreCardDetail.HealthScore -> "/insights/health-score"
+                    is InsightsScoreCardDetail.Derived -> when (detail.metric.metric) {
+                        "SLEEP_SCORE" -> "/insights/scores/sleep"
+                        "RECOVERY_SCORE" -> "/insights/scores/recovery"
+                        else -> "/insights/scores/readiness"
+                    }
+                },
+            )
+        },
+        openCycle = { openWellbeing(WellbeingRoute.cycle) },
+        openCheckups = { visit -> openURL.open(if (visit == null) WebArea.checkups else WebArea.visits, server) },
+        openMentalWellbeingCheckIn = { openWellbeing(WellbeingRoute.mentalWellbeing) },
+        openRhythmEvents = { openURL.open(WebArea.insights, server) },
+        openWeb = openWeb,
+        openAccount = { router.openSettings(SettingsRoute.account) },
+        openCustomization = { router.openSettings(SettingsRoute.dashboard) },
+        openHealthSync = { router.openSettings(SettingsRoute.appleHealthDetail) },
+        openCapture = onCapture,
+    )
+}
+
+/** The page of a metric somebody asked for elsewhere, a tile of the start page for one. On iOS the pager of the tab turns to it. */
+@Composable
+private fun InsightsRequests(container: AppContainer) {
+    val router = container.appRouter
+    val openURL = LocalUriHandler.current
+    LaunchedEffect(router.insightsMetricRequestCount) {
+        val slug = router.consumePendingInsightsMetric() ?: return@LaunchedEffect
+        val kind = InsightsTabSlug.metricKind(forSlug = slug)
+        when {
+            slug == InsightsSpecialPage.mood.slug -> router.insightsPath += WellbeingRoute.mood
+            kind != null -> router.insightsPath += kind
+            else -> TodayAsksPresentation.webURL("/insights/$slug", container.configuredServer.baseURL)?.let(openURL::openUri)
+        }
+    }
+}
+
+@Composable
+private fun TimelinePage(container: AppContainer, path: SnapshotStateList<Any>) {
+    val router = container.appRouter
+    val openURL = LocalUriHandler.current
+    TimelineScreen(
+        TimelineServices.of(container),
+        openGap = { target ->
+            when (target) {
+                // The page has the form itself.
+                TimelineGap.Target.AddLifeEvent -> Unit
+                TimelineGap.Target.Integrations -> router.openSettings(SettingsRoute.integrations)
+                is TimelineGap.Target.Section -> {
+                    val page = when (target.lane) {
+                        TimelineLaneKey.illness -> MoreRoute.illness
+                        TimelineLaneKey.seizures -> MoreRoute.seizures
+                        TimelineLaneKey.vaccinations -> MoreRoute.vaccinations
+                        else -> null
+                    }
+                    if (page != null) {
+                        router.selectedTab = TabIdentifier.more
+                        router.morePath.clear()
+                        router.morePath += page
+                    } else {
+                        openURL.open(if (target.lane == TimelineLaneKey.labs) WebArea.labs else WebArea.visits, container.configuredServer)
+                    }
+                }
+            }
+        },
+        onBack = { path.pop() },
+    )
 }
 
 /** The pages of the record and of a medication it names stand on the same stack as the settings. */
@@ -327,6 +435,9 @@ private fun MorePage(route: Any, container: AppContainer, permissions: PhoneOnbo
         isHealthRecordRoute(route) -> HealthRecordDestinations(route, container, healthRecordRoutes(container), onBack = { path.pop() })
         route is MedicationDetailRoute -> MedicationsDestinations(route, container, path)
         isWellbeingRoute(route) -> WellbeingPage(route, container, path)
+        route == MoreRoute.timeline -> TimelinePage(container, path)
+        // On iOS the list of the values; the page of the metric has its chart and leads to them.
+        route is MeasurementListRoute -> MetricPage(route.kind, container, path)
         route == SettingsRoute.serverAccessHeaders -> ServerAccessHeadersScreen(container, LocalDismiss.current)
         route == SettingsRoute.appleHealthDetail -> HealthConnectPage(container, permissions)
         else -> HlMoreDestinations(route, container)
@@ -359,7 +470,7 @@ private fun HealthConnectPage(container: AppContainer, permissions: PhoneOnboard
     AppleHealthIntegrationDetailScreen(sync, connection.isRequesting, hasFailed = connection.needsAnAnswer, onConnect = { permissions.reconnectHealth() }, onBack = LocalDismiss.current)
 }
 
-/** What stands above the start page of iOS and is here before it: the way to Health Connect for whoever put it off, the setup that is not done, and what keeps the health data from coming. */
+/** What stands above the day on the start page: the way to Health Connect for whoever put it off, the setup that is not done, and what keeps the health data from coming. */
 @Composable
 private fun HomeNotices(container: AppContainer, permissions: PhoneOnboardingPermissions, onCapture: () -> Unit) {
     // Hangs on this page and not on the shell: whoever comes back from a row finds it settled.
@@ -415,8 +526,7 @@ private fun healthSyncProgress(container: AppContainer): State<HealthSyncProgres
     remember(container) { container.healthSync?.progress ?: flowOf(HealthSyncProgress()) }.collectAsStateWithLifecycle(null)
 
 @Composable
-private fun MetricPage(kind: MetricKind, container: AppContainer) {
-    val path = container.appRouter.insightsPath
+private fun MetricPage(kind: MetricKind, container: AppContainer, path: SnapshotStateList<Any>) {
     val openURL = LocalUriHandler.current
     val server = container.configuredServer
     val routes = healthRecordRoutes(container)

@@ -41,7 +41,7 @@ object FullscreenChartCover {
         return { allowed -> activity.requestedOrientation = OrientationPolicy.mask(OrientationPolicy.isPad(activity.resources.configuration), allowsLandscape = allowed) }
     }
 
-    internal fun activity(context: Context): Activity? = generateSequence(context) { (it as? ContextWrapper)?.baseContext }.filterIsInstance<Activity>().firstOrNull()
+    fun activity(context: Context): Activity? = generateSequence(context) { (it as? ContextWrapper)?.baseContext }.filterIsInstance<Activity>().firstOrNull()
 }
 
 /** The chart alone on the screen, with the period under it. It shares the store of the page, so the period stays when it closes. */

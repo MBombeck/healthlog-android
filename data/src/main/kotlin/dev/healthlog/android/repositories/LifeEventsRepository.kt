@@ -20,9 +20,9 @@ import dev.healthlog.android.services.IdempotencyKey
 class LifeEventsRepository(private val api: APIClientProtocol) {
     suspend fun list(): List<LifeEvent> = api.send(APIRequest.get<LifeEventList>(path)).events
 
-    /** The key makes a repeated send land once. */
-    suspend fun create(body: LifeEventWrite, idempotencyKey: IdempotencyKey) =
-        api.sendVoid(APIRequest.post<EmptyPayload, _>(path, body, idempotencyKey = idempotencyKey))
+    /** The key makes a repeated send of the same body land once. The answer is the event as filed, which a changed form then edits. */
+    suspend fun create(body: LifeEventWrite, idempotencyKey: IdempotencyKey): LifeEvent =
+        api.send(APIRequest.post<LifeEvent, _>(path, body, idempotencyKey = idempotencyKey))
 
     suspend fun update(id: String, patch: LifeEventWrite) = api.sendVoid(APIRequest.patch<EmptyPayload, _>(path(id), patch))
 

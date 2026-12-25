@@ -24,6 +24,9 @@ class AppRouter {
     val insightsPath: SnapshotStateList<Any> = mutableStateListOf()
     val morePath: SnapshotStateList<Any> = mutableStateListOf()
 
+    /** The visit to the timeline: its period, and whether the phone is turned for it. */
+    val timeline = TimelineSession()
+
     /** A reminder's dose the list has not taken yet. */
     var pendingMedicationLanding: MedicationReminderLanding? by mutableStateOf(null)
         internal set
@@ -96,7 +99,8 @@ class AppRouter {
 
     fun selectInsightsSpecial(page: InsightsSpecialPage) = openInsights(page.slug)
 
-    private fun openInsights(slug: String) {
+    /** `.insights(metric:)` of a link: the page of a slug of the server. */
+    fun openInsights(slug: String) {
         selectedTab = TabIdentifier.insights
         insightsPath.clear()
         pendingInsightsMetricSlug = slug
@@ -162,7 +166,6 @@ data class MedicationDetailRoute(val id: String, val focus: Focus = Focus.overvi
 // omitted: apply, applyImmediate, consumePendingRoute, consumePendingInviteToken, deepLinkArrivalCount, inviteWhileSignedInNoticeCount, pendingInviteToken, pendingRoute, medicationDetailRoute: no link opens a page of this app yet
 // omitted: capturesThroughTab, captureRequestCount, requestCapture, requestRefresh, refreshRequestCount: the control centre, the shortcuts and the menu bar of iOS; here the tab opens the picker and the page has its own pull
 // omitted: focusedVisitId, isMovingPagesForLayout, kind, sectionPaths, shellLayout: a wide window; the phone has one column
-// omitted: timeline: the turned phone keeps the page of the timeline here, see MainActivity
 // omitted: isHiddenFromMedicationsList: MedicationVisibilityStore, which the reminder asks itself
 // inlined: PersonalRecordRoute, MentalWellbeingRoute: MoreRoute and WellbeingRoute
 // inlined: requestAppleHealthImport, requestAppleHealthSettings, requestIntegration, requestMentalWellbeingCheckIn, requestSettingsAssistant, requestSettingsIntegrations: openSettings and the routes of More

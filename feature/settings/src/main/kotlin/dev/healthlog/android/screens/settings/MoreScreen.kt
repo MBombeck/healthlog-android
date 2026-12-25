@@ -24,6 +24,7 @@ import dev.healthlog.android.stores.MoreRoute
 import dev.healthlog.android.stores.SettingsRoute
 import dev.healthlog.android.stores.VaccinationsAvailability
 import dev.healthlog.android.stores.WellbeingRoute
+import dev.healthlog.android.stores.openTimelineFromMore
 import dev.healthlog.android.util.KnownServerVersion
 import dev.healthlog.android.util.observed
 
@@ -37,7 +38,7 @@ fun MoreScreen(container: AppContainer) = HLNavigationPage(onBack = null) {
         Section(header = { HLSectionHeader(localizedString(MoreScreen.Layout.clinicalSectionTitle)) }) { ClinicalSectionRows(container) }
         Section(header = { HLSectionHeader(localizedString(MoreScreen.Layout.recordsSectionTitle)) }) {
             if (MoreScreen.isTimelineAvailable(serverVersion = KnownServerVersion.observed.value)) {
-                MoreRow(MoreScreen.Layout.timelineRow) { openURL.open(WebArea.timeline, server) }
+                MoreRow(MoreScreen.Layout.timelineRow) { container.appRouter.openTimelineFromMore() }
             }
             if (container.moduleGate.isEnabled(ModuleKey.achievements)) {
                 MoreRow(MoreScreen.Layout.achievementsRow) { openURL.open(WebArea.achievements, server) }

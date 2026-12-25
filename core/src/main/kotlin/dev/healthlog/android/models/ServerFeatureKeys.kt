@@ -76,6 +76,12 @@ enum class ServerFeatureKey(override val rawValue: String) : RawRepresentable {
      * the report. Without the key the pages stay as they were and nothing is asked.
      */
     bloodPressureWeek("measurements.bp-home-week"),
+
+    /** Four more parts of the readiness, and the effort of the load. Served only to a read that names the key, see [DeclaredNewNames]. */
+    readinessNightParts("insights.readiness-night-parts"),
+
+    /** The nutrients a meal brings, held back like [readinessNightParts]. */
+    nutrientMealCodes("nutrients.meal-codes"),
 }
 
 /** The keys of the last answer, as one text with a line for each. */

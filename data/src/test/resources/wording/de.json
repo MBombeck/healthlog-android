@@ -1,0 +1,146 @@
+{
+ "data": {
+  "language": "de",
+  "instruments": {
+   "PHQ9": {
+    "validated": true,
+    "source": "Made up: PHQ9 source",
+    "stems": {
+     "period": "Made up: PHQ9 stems period"
+    },
+    "items": [
+     "Made up: PHQ9 items 1",
+     "Made up: PHQ9 items 2",
+     "Made up: PHQ9 items 3",
+     "Made up: PHQ9 items 4",
+     "Made up: PHQ9 items 5",
+     "Made up: PHQ9 items 6",
+     "Made up: PHQ9 items 7",
+     "Made up: PHQ9 items 8",
+     "Made up: PHQ9 items 9"
+    ],
+    "anchors": {
+     "all": {
+      "0": "Made up: PHQ9 anchors all 0",
+      "1": "Made up: PHQ9 anchors all 1",
+      "2": "Made up: PHQ9 anchors all 2",
+      "3": "Made up: PHQ9 anchors all 3"
+     }
+    },
+    "functional": {
+     "title": "Made up: PHQ9 functional title",
+     "anchors": {
+      "0": "Made up: PHQ9 functional anchors 0",
+      "1": "Made up: PHQ9 functional anchors 1",
+      "2": "Made up: PHQ9 functional anchors 2",
+      "3": "Made up: PHQ9 functional anchors 3"
+     }
+    }
+   },
+   "GAD7": {
+    "validated": true,
+    "source": "Made up: GAD7 source",
+    "stems": {
+     "period": "Made up: GAD7 stems period"
+    },
+    "items": [
+     "Made up: GAD7 items 1",
+     "Made up: GAD7 items 2",
+     "Made up: GAD7 items 3",
+     "Made up: GAD7 items 4",
+     "Made up: GAD7 items 5",
+     "Made up: GAD7 items 6",
+     "Made up: GAD7 items 7"
+    ],
+    "anchors": {
+     "all": {
+      "0": "Made up: GAD7 anchors all 0",
+      "1": "Made up: GAD7 anchors all 1",
+      "2": "Made up: GAD7 anchors all 2",
+      "3": "Made up: GAD7 anchors all 3"
+     }
+    }
+   },
+   "WHO5": {
+    "validated": true,
+    "source": "Made up: WHO5 source",
+    "stems": {
+     "period": "Made up: WHO5 stems period"
+    },
+    "items": [
+     "Made up: WHO5 items 1",
+     "Made up: WHO5 items 2",
+     "Made up: WHO5 items 3",
+     "Made up: WHO5 items 4",
+     "Made up: WHO5 items 5"
+    ],
+    "anchors": {
+     "all": {
+      "0": "Made up: WHO5 anchors all 0",
+      "1": "Made up: WHO5 anchors all 1",
+      "2": "Made up: WHO5 anchors all 2",
+      "3": "Made up: WHO5 anchors all 3",
+      "4": "Made up: WHO5 anchors all 4",
+      "5": "Made up: WHO5 anchors all 5"
+     }
+    }
+   },
+   "SCI": {
+    "validated": false,
+    "stems": {
+     "night": "Made up: SCI stems night",
+     "impact": "Made up: SCI stems impact",
+     "finally": "Made up: SCI stems finally"
+    },
+    "items": [
+     "Made up: SCI items 1",
+     "Made up: SCI items 2",
+     "Made up: SCI items 3",
+     "Made up: SCI items 4",
+     "Made up: SCI items 5",
+     "Made up: SCI items 6",
+     "Made up: SCI items 7",
+     "Made up: SCI items 8"
+    ],
+    "anchors": {
+     "duration": {
+      "0": "Made up: SCI anchors duration 0",
+      "1": "Made up: SCI anchors duration 1",
+      "2": "Made up: SCI anchors duration 2",
+      "3": "Made up: SCI anchors duration 3",
+      "4": "Made up: SCI anchors duration 4"
+     },
+     "nights": {
+      "0": "Made up: SCI anchors nights 0",
+      "1": "Made up: SCI anchors nights 1",
+      "2": "Made up: SCI anchors nights 2",
+      "3": "Made up: SCI anchors nights 3",
+      "4": "Made up: SCI anchors nights 4"
+     },
+     "quality": {
+      "0": "Made up: SCI anchors quality 0",
+      "1": "Made up: SCI anchors quality 1",
+      "2": "Made up: SCI anchors quality 2",
+      "3": "Made up: SCI anchors quality 3",
+      "4": "Made up: SCI anchors quality 4"
+     },
+     "impact": {
+      "0": "Made up: SCI anchors impact 0",
+      "1": "Made up: SCI anchors impact 1",
+      "2": "Made up: SCI anchors impact 2",
+      "3": "Made up: SCI anchors impact 3",
+      "4": "Made up: SCI anchors impact 4"
+     },
+     "problemDuration": {
+      "0": "Made up: SCI anchors problemDuration 0",
+      "1": "Made up: SCI anchors problemDuration 1",
+      "2": "Made up: SCI anchors problemDuration 2",
+      "3": "Made up: SCI anchors problemDuration 3",
+      "4": "Made up: SCI anchors problemDuration 4"
+     }
+    }
+   }
+  }
+ },
+ "error": null
+}

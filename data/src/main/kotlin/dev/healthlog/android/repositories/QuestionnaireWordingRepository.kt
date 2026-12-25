@@ -44,6 +44,6 @@ class QuestionnaireWordingRepository(
 
     companion object {
         /** In the `features` of `GET /api/version`, from server 1.51.0 on. */
-        const val capability = "mentalHealth.wording"
+        const val capability = "mental-health.wording"
     }
 }

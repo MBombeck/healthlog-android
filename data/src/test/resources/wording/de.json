@@ -35,7 +35,8 @@
       "2": "Made up: PHQ9 functional anchors 2",
       "3": "Made up: PHQ9 functional anchors 3"
      }
-    }
+    },
+    "attribution": "Made up: PHQ9 attribution"
    },
    "GAD7": {
     "validated": true,
@@ -59,7 +60,8 @@
       "2": "Made up: GAD7 anchors all 2",
       "3": "Made up: GAD7 anchors all 3"
      }
-    }
+    },
+    "attribution": "Made up: GAD7 attribution"
    },
    "WHO5": {
     "validated": true,
@@ -83,7 +85,8 @@
       "4": "Made up: WHO5 anchors all 4",
       "5": "Made up: WHO5 anchors all 5"
      }
-    }
+    },
+    "attribution": "Made up: WHO5 attribution"
    },
    "SCI": {
     "validated": false,
@@ -138,7 +141,8 @@
       "3": "Made up: SCI anchors problemDuration 3",
       "4": "Made up: SCI anchors problemDuration 4"
      }
-    }
+    },
+    "attribution": "Made up: SCI attribution"
    }
   }
  },

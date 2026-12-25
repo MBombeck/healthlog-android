@@ -39,6 +39,7 @@ import dev.healthlog.android.screens.mood.MoodScreen
 import dev.healthlog.android.stores.MentalHealthStore
 import dev.healthlog.android.stores.WellbeingRoute
 import dev.healthlog.android.testing.capture.ScreenCapture
+import dev.healthlog.android.util.AppLanguage
 import dev.healthlog.android.util.Task
 import dev.healthlog.android.util.localized
 import java.util.Locale
@@ -197,6 +198,26 @@ class WellbeingFlowTest : WellbeingTest() {
         val card = compose.onNodeWithTag("mentalHealth.crisisCard").fetchSemanticsNode().boundsInRoot.top
         val score = compose.onNodeWithTag("mentalHealth.result.totalScore", useUnmergedTree = true).fetchSemanticsNode().boundsInRoot.top
         assertTrue(card < score)
+    }
+
+    /** The licences demand the line in their own words, whoever the questions came from. */
+    @Test
+    fun `whose words these are stands before the questions and under the result, with a translation of the server too`() {
+        Locale.setDefault(Locale.GERMANY)
+        show { WellbeingStack(world.container, WellbeingRoute.mentalWellbeing) }
+        for (instrument in MentalHealthInstrument.entries) {
+            fun shown() = compose.onAllNodes(hasText(instrument.attribution, substring = true)).fetchSemanticsNodes().isNotEmpty()
+            compose.tap("mentalHealth.choose.${instrument.keySegment}")
+            compose.waitForTag("mentalHealth.intro.continue")
+            assertTrue("a translation of the server", instrument.wording(`in` = AppLanguage.de) != null)
+            compose.waitFor { shown() }
+            compose.tap("mentalHealth.intro.continue")
+            repeat(instrument.itemCount) { compose.tap("mentalHealth.item.$it.option.1") }
+            compose.tap("mentalHealth.submit")
+            compose.waitForTag("mentalHealth.result.disclaimer")
+            compose.waitFor { shown() }
+            world.container.mentalHealthStore.backToChoose()
+        }
     }
 
     @Test

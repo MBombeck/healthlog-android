@@ -278,7 +278,7 @@ class WellbeingWorld(mode: Mode = Mode.filled, private val handsOutQuestions: Bo
             fun quoted(texts: List<String>) = texts.joinToString(",") { "\"$it\"" }
             fun anchors(values: IntRange, vararg words: String) = values.joinToString(",", "{", "}") { """"$it":"${words[it]}"""" }
             fun instrument(count: Int, validated: Boolean, stems: String, anchors: String, functional: String = "null") =
-                """{"validated":$validated,"source":"Erfunden","stems":$stems,"items":[${quoted(List(count) { "Erfundene Frage Nummer ${it + 1} mit einem Satz, der über zwei Zeilen geht" })}],"anchors":$anchors,"functional":$functional}"""
+                """{"validated":$validated,"source":"Erfunden","attribution":"Erfundene Angabe des Servers","stems":$stems,"items":[${quoted(List(count) { "Erfundene Frage Nummer ${it + 1} mit einem Satz, der über zwei Zeilen geht" })}],"anchors":$anchors,"functional":$functional}"""
             val often = anchors(0..3, "Gar nicht", "An einzelnen Tagen", "An vielen Tagen", "An fast allen Tagen")
             val scale = anchors(0..4, "Antwort eins", "Antwort zwei", "Antwort drei", "Antwort vier", "Antwort fünf")
             val period = """{"period":"Erfundener Satz, den jede Frage zu Ende führt:"}"""

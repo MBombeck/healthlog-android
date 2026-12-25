@@ -14,6 +14,7 @@ import dev.healthlog.android.models.MedicationInventoryItemDTO
 import dev.healthlog.android.models.MedicationInventoryListDTO
 import dev.healthlog.android.models.MedicationInventoryPatch
 import dev.healthlog.android.models.MedicationSupplySummary
+import dev.healthlog.android.models.PaginatedIntakeEnvelope
 import dev.healthlog.android.models.PaginatedIntakeEvent
 import dev.healthlog.android.models.PaginatedIntakeMeta
 import dev.healthlog.android.pharmacokinetics.GLP1DrugCatalog
@@ -126,11 +127,11 @@ class MedicationDetailStore(
                 }
                 val intakesPage = intakes.await()
                 show(intakesPage.events, intakesPage.meta)
-                drainRemainingIntakes()
+                this@MedicationDetailStore.doseHistory = tryOrNull { doseHistory.await() }
+                if (needsWholeHistory(medication, hasLedger = this@MedicationDetailStore.doseHistory != null)) drainRemainingIntakes()
                 hasSettledIntakeCollection = true
                 recomputeDrugLevelSection()
                 this@MedicationDetailStore.compliance = tryOrNull { compliance.await() }
-                this@MedicationDetailStore.doseHistory = tryOrNull { doseHistory.await() }
                 val inventoryList = inventory.await()
                 inventoryItems = inventoryList?.items
                 inventorySummary = inventoryList?.summary
@@ -219,7 +220,7 @@ class MedicationDetailStore(
         if (!hasMoreIntakes || isLoading) return
         isLoading = true
         try {
-            appendPage(repo.intakeHistory(medicationID = medication.id, limit = intakesPageSize, offset = intakes.size).let { it.events to it.meta })
+            appendPage(repo.intakeHistory(medicationID = medication.id, limit = intakesPageSize, offset = intakes.size), limit = intakesPageSize)
         } catch (cancellation: CancellationException) {
             throw cancellation
         } catch (failure: Exception) {
@@ -229,13 +230,16 @@ class MedicationDetailStore(
         }
     }
 
-    private fun appendPage(page: Pair<List<PaginatedIntakeEvent>, PaginatedIntakeMeta>) {
-        intakes = intakes + page.first
-        intakesMeta = page.second
-        hasMoreIntakes = page.first.size == intakesPageSize
+    private fun appendPage(page: PaginatedIntakeEnvelope, limit: Int) {
+        intakes = intakes + page.events
+        intakesMeta = page.meta
+        hasMoreIntakes = page.events.size == limit
     }
 
-    /** The history is shown whole. A failure half way leaves what came. */
+    /**
+     * All of it, for what [needsWholeHistory]. In larger pages than iOS, which
+     * asks for thirty at a time. A failure half way leaves what came.
+     */
     private suspend fun drainRemainingIntakes() {
         var pages = 0
         while (hasMoreIntakes && pages < maxDrainPages) {
@@ -244,13 +248,13 @@ class MedicationDetailStore(
             val page = if (total != null && intakes.size >= total) {
                 null
             } else {
-                tryOrNull { repo.intakeHistory(medicationID = medication.id, limit = intakesPageSize, offset = intakes.size) }
+                tryOrNull { repo.intakeHistory(medicationID = medication.id, limit = reloadPageSize, offset = intakes.size) }
             }
             if (page == null || page.events.isEmpty()) {
                 hasMoreIntakes = false
                 return
             }
-            appendPage(page.events to page.meta)
+            appendPage(page, limit = reloadPageSize)
         }
     }
 
@@ -332,8 +336,16 @@ class MedicationDetailStore(
         /** The most the server answers at once is 500. */
         private const val reloadPageSize = 200
 
-        /** 2400 doses. A wrong total must not go on for ever. */
-        private const val maxDrainPages = 80
+        /** 6000 doses. A wrong total must not go on for ever. */
+        private const val maxDrainPages = 30
+
+        /**
+         * Whether the page needs every intake on opening. With the server's ledger
+         * the history, the track and the numbers come from it. An injection still
+         * needs them: the level of the drug adds up its doses, and the body map its
+         * sites. Without a ledger (an older server) they are the history.
+         */
+        fun needsWholeHistory(of: Medication, hasLedger: Boolean): Boolean = !hasLedger || of.isInjection || of.injectionSiteCaptureEnabled
     }
 }
 

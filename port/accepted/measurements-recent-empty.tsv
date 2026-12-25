@@ -1,0 +1,64 @@
+# englishDark
+16 128 370 32	id=measurements.picker.modeSwitch role=other
+16 128 370 32	role=other label=Browse mode
+16 128 185 32	role=button label=By type actionable=True
+201 128 185 32	role=button label=Recent actionable=True selected=True
+16 160 370 16	id=measurements.chrono.strip role=other
+16 176 370 153	id=measurements.chrono.empty role=other
+115 233 173 20	role=staticText label=No measurements yet heading=True
+41 265 320 48	id=measurements.chrono.empty.log role=button label=Log a measurement actionable=True
+142 74 118 20	role=staticText label=Measurements heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+85 136 46 15	text=By type lines=1
+272 136 43 15	text=Recent lines=1
+115 233 173 20	text=No measurements yet lines=1
+136 279 156 20	text=Log a measurement lines=1
+142 74 118 20	text=Measurements lines=1
+# germanLargestFont
+16 128 370 32	id=measurements.picker.modeSwitch role=other
+16 128 370 32	role=other label=Anzeigemodus
+16 128 185 32	role=button label=Nach Typ actionable=True
+201 128 185 32	role=button label=Chronologisch actionable=True selected=True
+16 160 370 16	id=measurements.chrono.strip role=other
+16 176 370 167	id=measurements.chrono.empty role=other
+48 233 306 35	role=staticText label=Noch keine Messungen heading=True
+41 279 320 48	id=measurements.chrono.empty.log role=button label=Messwert erfassen actionable=True
+154 74 93 20	role=staticText label=Messungen heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+80 137 56 15	text=Nach Typ lines=1
+250 137 87 15	text=Chronologisch lines=1
+48 233 306 35	text=Noch keine Messungen lines=1
+76 286 250 35	text=Messwert erfassen lines=1
+154 74 93 20	text=Messungen lines=1
+# germanLight
+16 128 370 32	id=measurements.picker.modeSwitch role=other
+16 128 370 32	role=other label=Anzeigemodus
+16 128 185 32	role=button label=Nach Typ actionable=True
+201 128 185 32	role=button label=Chronologisch actionable=True selected=True
+16 160 370 16	id=measurements.chrono.strip role=other
+16 176 370 153	id=measurements.chrono.empty role=other
+108 233 186 20	role=staticText label=Noch keine Messungen heading=True
+41 265 320 48	id=measurements.chrono.empty.log role=button label=Messwert erfassen actionable=True
+154 74 93 20	role=staticText label=Messungen heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+80 136 58 15	text=Nach Typ lines=1
+249 136 90 15	text=Chronologisch lines=1
+108 233 186 20	text=Noch keine Messungen lines=1
+138 279 152 20	text=Messwert erfassen lines=1
+154 74 93 20	text=Messungen lines=1
+# koreanLight
+16 128 370 32	id=measurements.picker.modeSwitch role=other
+16 128 370 32	role=other label=탐색 방식
+16 128 185 32	role=button label=유형별 actionable=True
+201 128 185 32	role=button label=최근 actionable=True selected=True
+16 160 370 16	id=measurements.chrono.strip role=other
+16 176 370 158	id=measurements.chrono.empty role=other
+127 233 149 25	role=staticText label=아직 측정값이 없어요 heading=True
+41 270 320 48	id=measurements.chrono.empty.log role=button label=측정값 기록 actionable=True
+185 71 32 25	role=staticText label=측정 heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+91 135 36 19	text=유형별 lines=1
+282 135 24 19	text=최근 lines=1
+127 233 149 25	text=아직 측정값이 없어요 lines=1
+173 281 83 25	text=측정값 기록 lines=1
+185 71 32 25	text=측정 lines=1

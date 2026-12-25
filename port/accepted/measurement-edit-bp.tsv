@@ -1,0 +1,114 @@
+# englishDark
+16 152 370 15	role=staticText label=Value heading=True
+44 212 134 33	id=edit-measurement.systolic.field role=textField label=Systolic, mmHg value=121 actionable=True
+198 210 6 20	role=staticText label=/
+224 212 85 33	id=edit-measurement.diastolic.field role=textField label=Diastolic, mmHg value=78 actionable=True
+16 289 370 15	role=staticText label=Time heading=True
+32 325 338 34	id=edit-measurement.recordedAt.picker role=other
+32 333 85 18	role=staticText label=Recorded at
+152 325 128 34	role=button label=Nov 29, 2026 actionable=True
+284 325 86 34	role=button label=7:20 AM actionable=True
+16 396 370 15	role=staticText label=Note heading=True
+32 428 338 42	id=edit-measurement.note role=textField label=Optional value=nach dem Aufstehen actionable=True
+186 90 31 20	role=staticText label=Edit heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Cancel actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=Save actionable=True
+16 152 370 15	text=Value lines=1
+32 183 44 14	text=Systolic lines=1
+44 212 134 33	text=121 lines=1
+198 210 6 20	text=/ lines=1
+212 183 48 14	text=Diastolic lines=1
+224 212 85 33	text=78 lines=1
+313 219 45 18	text=mmHg lines=1
+16 289 370 15	text=Time lines=1
+32 333 85 18	text=Recorded at lines=1
+164 332 104 20	text=Nov 29, 2026 lines=1
+296 332 62 20	text=7:20 AM lines=1
+16 396 370 15	text=Note lines=1
+32 428 338 42	text=nach dem Aufstehen lines=1
+186 90 31 20	text=Edit lines=1
+# germanLargestFont
+16 152 370 30	role=staticText label=Wert heading=True
+44 240 314 53	id=edit-measurement.systolic.field role=textField label=Systolisch, mmHg value=121 actionable=True
+44 352 232 53	id=edit-measurement.diastolic.field role=textField label=Diastolisch, mmHg value=78 actionable=True
+16 449 370 30	role=staticText label=Zeitpunkt heading=True
+32 495 338 79	id=edit-measurement.recordedAt.picker role=other
+32 495 127 32	role=staticText label=Erfasst am
+32 531 199 43	role=button label=29. Nov. 2026 actionable=True
+235 531 95 43	role=button label=07:20 actionable=True
+16 606 370 30	role=staticText label=Notiz heading=True
+32 651 338 72	id=edit-measurement.note role=textField label=Optional value=nach dem Aufstehen actionable=True
+158 90 87 20	role=staticText label=Bearbeiten heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=Speichern actionable=True
+16 152 370 30	text=Wert lines=1
+32 198 105 29	text=Systolisch lines=1
+44 240 314 53	text=121 lines=1
+32 309 113 29	text=Diastolisch lines=1
+44 352 232 53	text=78 lines=1
+280 362 78 32	text=mmHg lines=1
+16 449 370 30	text=Zeitpunkt lines=1
+32 495 127 32	text=Erfasst am lines=1
+44 535 175 35	text=29. Nov. 2026 lines=1
+247 535 71 35	text=07:20 lines=1
+16 606 370 30	text=Notiz lines=1
+32 651 338 72	text=nach dem Aufstehen lines=1
+158 90 87 20	text=Bearbeiten lines=1
+# germanLight
+16 152 370 15	role=staticText label=Wert heading=True
+44 212 134 33	id=edit-measurement.systolic.field role=textField label=Systolisch, mmHg value=121 actionable=True
+198 210 6 20	role=staticText label=/
+224 212 85 33	id=edit-measurement.diastolic.field role=textField label=Diastolisch, mmHg value=78 actionable=True
+16 289 370 15	role=staticText label=Zeitpunkt heading=True
+32 325 338 34	id=edit-measurement.recordedAt.picker role=other
+32 333 75 18	role=staticText label=Erfasst am
+167 325 132 34	role=button label=29. Nov. 2026 actionable=True
+303 325 67 34	role=button label=07:20 actionable=True
+16 396 370 15	role=staticText label=Notiz heading=True
+32 428 338 42	id=edit-measurement.note role=textField label=Optional value=nach dem Aufstehen actionable=True
+158 90 87 20	role=staticText label=Bearbeiten heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=Speichern actionable=True
+16 152 370 15	text=Wert lines=1
+32 183 57 14	text=Systolisch lines=1
+44 212 134 33	text=121 lines=1
+198 210 6 20	text=/ lines=1
+212 183 61 14	text=Diastolisch lines=1
+224 212 85 33	text=78 lines=1
+313 219 45 18	text=mmHg lines=1
+16 289 370 15	text=Zeitpunkt lines=1
+32 333 75 18	text=Erfasst am lines=1
+179 332 108 20	text=29. Nov. 2026 lines=1
+315 332 43 20	text=07:20 lines=1
+16 396 370 15	text=Notiz lines=1
+32 428 338 42	text=nach dem Aufstehen lines=1
+158 90 87 20	text=Bearbeiten lines=1
+# koreanLight
+16 152 370 19	role=staticText label=값 heading=True
+44 219 134 33	id=edit-measurement.systolic.field role=textField label=수축기, mmHg value=121 actionable=True
+198 215 6 20	role=staticText label=/
+224 219 85 33	id=edit-measurement.diastolic.field role=textField label=이완기, mmHg value=78 actionable=True
+16 296 370 19	role=staticText label=시간 heading=True
+32 336 338 34	id=edit-measurement.recordedAt.picker role=other
+32 342 59 22	role=staticText label=기록 시각
+120 336 153 34	role=button label=2026년 11월 29일 actionable=True
+277 336 93 34	role=button label=오전 7:20 actionable=True
+16 407 370 19	role=staticText label=메모 heading=True
+32 442 338 42	id=edit-measurement.note role=textField label=선택 사항 value=nach dem Aufstehen actionable=True
+185 87 32 25	role=staticText label=편집 heading=True
+16 78 44 44	id=hl.sheet.close role=button label=취소 actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=저장 actionable=True
+16 152 370 19	text=값 lines=1
+32 187 34 18	text=수축기 lines=1
+44 219 134 33	text=121 lines=1
+198 215 6 20	text=/ lines=1
+212 187 34 18	text=이완기 lines=1
+224 219 85 33	text=78 lines=1
+313 226 45 18	text=mmHg lines=1
+16 296 370 19	text=시간 lines=1
+32 342 59 22	text=기록 시각 lines=1
+132 340 129 25	text=2026년 11월 29일 lines=1
+289 340 69 25	text=오전 7:20 lines=1
+16 407 370 19	text=메모 lines=1
+32 442 338 42	text=nach dem Aufstehen lines=1
+185 87 32 25	text=편집 lines=1

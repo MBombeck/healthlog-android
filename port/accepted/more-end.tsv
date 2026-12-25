@@ -107,7 +107,7 @@
 32 617 109 32	text=Trainings lines=1
 32 652 301 61	text=Trainings aus Health Connect lines=2
 32 779 140 32	text=Messungen lines=1
-32 813 301 61	text=Alle Messwerte, neueste zuerst lines=2
+32 813 307 61	text=Alle Messwerte, neueste zuerst lines=2
 # germanLight
 16 -163 81 41	role=staticText label=Mehr heading=True
 298 -163 44 44	id=more.toolbar.share role=button label=Mit dem Arzt teilen actionable=True

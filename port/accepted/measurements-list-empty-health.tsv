@@ -1,0 +1,52 @@
+# englishDark
+16 128 370 227	id=measurements.list.empty role=other
+115 185 173 20	role=staticText label=No measurements yet heading=True
+32 213 338 38	role=staticText label=Any monitor whose app writes to Health Connect shows up here too.
+41 263 320 48	id=measurements.list.empty.log role=button label=Log a measurement actionable=True
+110 319 183 20	id=measurements.list.empty.vendorApp role=button label=Health Connect access actionable=True
+141 74 120 20	role=staticText label=Blood pressure heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+115 185 173 20	text=No measurements yet lines=1
+32 213 338 38	text=Any monitor whose app writes to Health Connect shows up here too. lines=2
+136 277 156 20	text=Log a measurement lines=1
+110 319 183 20	text=Health Connect access lines=1
+141 74 120 20	text=Blood pressure lines=1
+# germanLargestFont
+16 128 370 360	id=measurements.list.empty role=other
+48 185 306 35	role=staticText label=Noch keine Messungen heading=True
+32 227 338 104	role=staticText label=Auch jedes Gerät, dessen App in Health Connect schreibt, erscheint hier.
+41 344 320 48	id=measurements.list.empty.log role=button label=Messwert erfassen actionable=True
+86 400 230 72	id=measurements.list.empty.vendorApp role=button label=Zugriff auf Health Connect actionable=True
+162 74 77 20	role=staticText label=Blutdruck heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+48 185 306 35	text=Noch keine Messungen lines=1
+32 227 338 104	text=Auch jedes Gerät, dessen App in Health Connect schreibt, erscheint hier. lines=3
+76 350 250 35	text=Messwert erfassen lines=1
+86 400 320 72	text=Zugriff auf Health Connect lines=2
+162 74 77 20	text=Blutdruck lines=1
+# germanLight
+16 128 370 227	id=measurements.list.empty role=other
+108 185 186 20	role=staticText label=Noch keine Messungen heading=True
+32 213 338 38	role=staticText label=Auch jedes Gerät, dessen App in Health Connect schreibt, erscheint hier.
+41 263 320 48	id=measurements.list.empty.log role=button label=Messwert erfassen actionable=True
+96 319 210 20	id=measurements.list.empty.vendorApp role=button label=Zugriff auf Health Connect actionable=True
+162 74 77 20	role=staticText label=Blutdruck heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+108 185 186 20	text=Noch keine Messungen lines=1
+32 213 338 38	text=Auch jedes Gerät, dessen App in Health Connect schreibt, erscheint hier. lines=2
+138 277 152 20	text=Messwert erfassen lines=1
+96 319 210 20	text=Zugriff auf Health Connect lines=1
+162 74 77 20	text=Blutdruck lines=1
+# koreanLight
+16 128 370 241	id=measurements.list.empty role=other
+127 185 149 25	role=staticText label=아직 측정값이 없어요 heading=True
+32 218 338 42	role=staticText label=Health Connect에 기록하는 앱이 있는 혈압계도 여기에 표시돼요.
+41 272 320 48	id=measurements.list.empty.log role=button label=측정값 기록 actionable=True
+122 328 158 25	id=measurements.list.empty.vendorApp role=button label=Health Connect 접근 actionable=True
+185 71 32 25	role=staticText label=혈압 heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+127 185 149 25	text=아직 측정값이 없어요 lines=1
+32 218 338 42	text=Health Connect에 기록하는 앱이 있는 혈압계도 여기에 표시돼요. lines=2
+173 283 83 25	text=측정값 기록 lines=1
+122 328 158 25	text=Health Connect 접근 lines=1
+185 71 32 25	text=혈압 lines=1

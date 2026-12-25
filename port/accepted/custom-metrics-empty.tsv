@@ -1,0 +1,40 @@
+# englishDark
+16 319 370 161	id=customMetrics.empty role=other
+112 378 178 20	role=staticText label=No custom metrics yet heading=True
+32 406 338 58	role=staticText label=Define your own metric to track values that have no built-in type, such as grip strength, training weight, or a personal score.
+138 74 125 20	role=staticText label=Custom metrics heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+342 62 44 44	id=customMetric.list.add role=button label=New metric actionable=True
+112 378 178 20	text=No custom metrics yet lines=1
+32 406 338 58	text=Define your own metric to track values that have no built-in type, such as grip strength, training weight, or a personal score. lines=3
+138 74 125 20	text=Custom metrics lines=1
+# germanLargestFont
+16 216 370 367	id=customMetrics.empty role=other
+32 275 338 72	role=staticText label=Noch keine eigenen Metriken heading=True
+32 355 338 212	role=staticText label=Lege eine eigene Metrik an, um Werte zu erfassen, die es als Standardtyp nicht gibt, etwa Griffkraft, Trainingsgewicht oder einen persönlichen Score.
+137 74 128 20	role=staticText label=Eigene Metriken heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+342 62 44 44	id=customMetric.list.add role=button label=Metrik anlegen actionable=True
+32 275 338 72	text=Noch keine eigenen Metriken lines=2
+32 355 338 212	text=Lege eine eigene Metrik an, um Werte zu erfassen, die es als Standardtyp nicht gibt, etwa Griffkraft, Trainingsgewicht oder einen persönlichen Score. lines=6
+137 74 128 20	text=Eigene Metriken lines=1
+# germanLight
+16 309 370 181	id=customMetrics.empty role=other
+86 368 231 20	role=staticText label=Noch keine eigenen Metriken heading=True
+32 396 338 78	role=staticText label=Lege eine eigene Metrik an, um Werte zu erfassen, die es als Standardtyp nicht gibt, etwa Griffkraft, Trainingsgewicht oder einen persönlichen Score.
+137 74 128 20	role=staticText label=Eigene Metriken heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+342 62 44 44	id=customMetric.list.add role=button label=Metrik anlegen actionable=True
+86 368 231 20	text=Noch keine eigenen Metriken lines=1
+32 396 338 78	text=Lege eine eigene Metrik an, um Werte zu erfassen, die es als Standardtyp nicht gibt, etwa Griffkraft, Trainingsgewicht oder einen persönlichen Score. lines=4
+137 74 128 20	text=Eigene Metriken lines=1
+# koreanLight
+16 325 370 150	id=customMetrics.empty role=other
+109 383 184 25	role=staticText label=아직 사용자 지표가 없어요 heading=True
+32 416 338 42	role=staticText label=악력, 운동 중량, 개인 점수처럼 기본 유형이 없는 값을 추적하려면 나만의 지표를 정의하세요.
+160 71 83 25	role=staticText label=사용자 지표 heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+342 62 44 44	id=customMetric.list.add role=button label=새 지표 actionable=True
+109 383 184 25	text=아직 사용자 지표가 없어요 lines=1
+32 416 338 42	text=악력, 운동 중량, 개인 점수처럼 기본 유형이 없는 값을 추적하려면 나만의 지표를 정의하세요. lines=2
+160 71 83 25	text=사용자 지표 lines=1

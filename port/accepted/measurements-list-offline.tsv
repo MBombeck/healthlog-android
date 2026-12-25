@@ -1,0 +1,200 @@
+# englishDark
+56 140 318 20	id=measurements.list.search role=textField label=Search measurement actionable=True
+16 180 44 32	role=button label=All actionable=True selected=True
+68 180 112 32	role=button label=Apple Health actionable=True
+188 180 85 32	role=button label=Withings actionable=True
+281 180 74 32	role=button label=Manual actionable=True
+32 228 338 44	id=measurements.list.valueRange.toggle role=button label=Value range actionable=True
+32 288 338 44	id=measurements.list.dateRange.toggle role=button label=Date range actionable=True
+16 364 370 15	role=staticText label=This week heading=True
+32 395 338 44	role=staticText label=Today, 7:30 AM, Manual, 72.4 kg actions=['Delete', 'Edit']
+32 455 338 44	id=measurement.background role=button label=Yesterday, 7:20 AM, Apple Health, 72.6 kg value=Collapsed actionable=True actions=['Delete', 'Edit']
+16 531 370 15	role=staticText label=Last week heading=True
+32 563 338 50	role=staticText label=Saturday, 7:10 AM, Manual, New York time 1:10 AM, nach dem Sport, 72.8 kg actions=['Delete', 'Edit']
+32 629 338 44	role=staticText label=Friday, 7:30 AM, Manual, 73.4 kg actions=['Delete', 'Edit']
+32 689 338 44	role=staticText label=Thursday, 7:30 AM, Withings, 73.7 kg actions=['Delete', 'Edit']
+32 749 338 44	role=staticText label=Wednesday, 7:30 AM, Manual, 74.0 kg actions=['Delete', 'Edit']
+32 809 338 44	role=staticText label=Tuesday, 7:30 AM, Manual, 74.3 kg actions=['Delete', 'Edit']
+32 869 338 44	role=staticText label=Mon, Nov 23, 7:30 AM, Manual, 72.5 kg actions=['Delete', 'Edit']
+173 74 56 20	role=staticText label=Weight heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+342 62 44 44	id=measurements.list.select role=button label=Select actionable=True
+56 140 318 20	lines=1
+56 140 318 20	text=Search measurement lines=1
+29 187 18 18	text=All lines=1
+80 187 88 18	text=Apple Health lines=1
+200 187 61 18	text=Withings lines=1
+293 187 50 18	text=Manual lines=1
+70 241 84 18	text=Value range lines=1
+70 301 78 18	text=Date range lines=1
+16 364 370 15	text=This week lines=1
+32 400 108 18	text=Today, 7:30 AM lines=1
+32 420 42 14	text=Manual lines=1
+315 408 55 18	text=72.4 kg lines=1
+32 460 136 18	text=Yesterday, 7:20 AM lines=1
+32 480 73 14	text=Apple Health lines=1
+315 468 55 18	text=72.6 kg lines=1
+16 531 370 15	text=Last week lines=1
+32 563 125 18	text=Saturday, 7:10 AM lines=1
+32 583 251 30	text=Manual, New York time 1:10 AM, nach dem Sport lines=2
+315 579 55 18	text=72.8 kg lines=1
+32 634 109 18	text=Friday, 7:30 AM lines=1
+32 654 42 14	text=Manual lines=1
+315 642 55 18	text=73.4 kg lines=1
+32 694 132 18	text=Thursday, 7:30 AM lines=1
+32 714 49 14	text=Withings lines=1
+315 702 55 18	text=73.7 kg lines=1
+32 754 148 18	text=Wednesday, 7:30 AM lines=1
+32 774 42 14	text=Manual lines=1
+315 762 55 18	text=74.0 kg lines=1
+32 814 125 18	text=Tuesday, 7:30 AM lines=1
+32 834 42 14	text=Manual lines=1
+315 822 55 18	text=74.3 kg lines=1
+32 874 155 18	text=Mon, Nov 23, 7:30 AM lines=1
+32 894 42 14	text=Manual lines=1
+315 882 55 18	text=72.5 kg lines=1
+173 74 56 20	text=Weight lines=1
+# germanLargestFont
+70 133 304 35	id=measurements.list.search role=textField label=Suche Messung actionable=True
+16 180 67 40	role=button label=Alle actionable=True selected=True
+91 180 174 40	role=button label=Apple Health actionable=True
+16 228 126 40	role=button label=Withings actionable=True
+150 228 116 40	role=button label=Manuell actionable=True
+32 285 338 65	id=measurements.list.valueRange.toggle role=button label=Wertebereich actionable=True
+32 365 338 66	id=measurements.list.dateRange.toggle role=button label=Zeitraum actionable=True
+16 463 370 30	role=staticText label=Diese Woche heading=True
+32 509 338 99	role=staticText label=Heute, 07:30, Manuell, 72,4 kg actions=['Löschen', 'Bearbeiten']
+16 640 370 30	role=staticText label=Letzte Woche heading=True
+32 686 338 99	id=measurement.background role=button label=Gestern, 07:20, Apple Health, 72,6 kg value=Eingeklappt actionable=True actions=['Löschen', 'Bearbeiten']
+32 801 338 131	role=staticText label=Samstag, 07:10, Manuell, Ortszeit New York 01:10, nach dem Sport, 72,8 kg actions=['Löschen', 'Bearbeiten']
+168 74 65 20	role=staticText label=Gewicht heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+342 62 44 44	id=measurements.list.select role=button label=Auswählen actionable=True
+70 133 304 35	lines=1
+70 133 304 35	text=Suche Messung lines=1
+28 184 43 32	text=Alle lines=1
+103 184 150 32	text=Apple Health lines=1
+28 232 102 32	text=Withings lines=1
+162 232 92 32	text=Manuell lines=1
+32 317 161 32	text=Wertebereich lines=1
+32 399 107 32	text=Zeitraum lines=1
+16 463 370 30	text=Diese Woche lines=1
+32 509 153 32	text=Heute, 07:30 lines=1
+32 543 82 29	text=Manuell lines=1
+32 576 95 32	text=72,4 kg lines=1
+16 640 370 30	text=Letzte Woche lines=1
+32 686 176 32	text=Gestern, 07:20 lines=1
+32 720 134 29	text=Apple Health lines=1
+32 753 95 32	text=72,6 kg lines=1
+32 801 182 32	text=Samstag, 07:10 lines=1
+32 836 338 61	text=Manuell, Ortszeit New York 01:10, nach dem Sport lines=2
+32 900 95 32	text=72,8 kg lines=1
+168 74 65 20	text=Gewicht lines=1
+# germanLight
+56 140 318 20	id=measurements.list.search role=textField label=Suche Messung actionable=True
+16 180 50 32	role=button label=Alle actionable=True selected=True
+74 180 112 32	role=button label=Apple Health actionable=True
+194 180 85 32	role=button label=Withings actionable=True
+287 180 78 32	role=button label=Manuell actionable=True
+32 228 338 44	id=measurements.list.valueRange.toggle role=button label=Wertebereich actionable=True
+32 288 338 44	id=measurements.list.dateRange.toggle role=button label=Zeitraum actionable=True
+16 364 370 15	role=staticText label=Diese Woche heading=True
+32 395 338 44	role=staticText label=Heute, 07:30, Manuell, 72,4 kg actions=['Löschen', 'Bearbeiten']
+16 471 370 15	role=staticText label=Letzte Woche heading=True
+32 503 338 44	id=measurement.background role=button label=Gestern, 07:20, Apple Health, 72,6 kg value=Eingeklappt actionable=True actions=['Löschen', 'Bearbeiten']
+32 563 338 50	role=staticText label=Samstag, 07:10, Manuell, Ortszeit New York 01:10, nach dem Sport, 72,8 kg actions=['Löschen', 'Bearbeiten']
+32 629 338 44	role=staticText label=Freitag, 07:30, Manuell, 73,4 kg actions=['Löschen', 'Bearbeiten']
+32 689 338 44	role=staticText label=Donnerstag, 07:30, Withings, 73,7 kg actions=['Löschen', 'Bearbeiten']
+32 749 338 44	role=staticText label=Mittwoch, 07:30, Manuell, 74,0 kg actions=['Löschen', 'Bearbeiten']
+32 809 338 44	role=staticText label=Dienstag, 07:30, Manuell, 74,3 kg actions=['Löschen', 'Bearbeiten']
+32 869 338 44	role=staticText label=Mo., 23. Nov., 07:30, Manuell, 72,5 kg actions=['Löschen', 'Bearbeiten']
+168 74 65 20	role=staticText label=Gewicht heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+342 62 44 44	id=measurements.list.select role=button label=Auswählen actionable=True
+56 140 318 20	lines=1
+56 140 318 20	text=Suche Messung lines=1
+28 187 26 18	text=Alle lines=1
+86 187 88 18	text=Apple Health lines=1
+206 187 61 18	text=Withings lines=1
+299 187 54 18	text=Manuell lines=1
+70 241 96 18	text=Wertebereich lines=1
+70 301 63 18	text=Zeitraum lines=1
+16 364 370 15	text=Diese Woche lines=1
+32 400 91 18	text=Heute, 07:30 lines=1
+32 420 44 14	text=Manuell lines=1
+315 408 55 18	text=72,4 kg lines=1
+16 471 370 15	text=Letzte Woche lines=1
+32 508 105 18	text=Gestern, 07:20 lines=1
+32 528 73 14	text=Apple Health lines=1
+315 516 55 18	text=72,6 kg lines=1
+32 563 107 18	text=Samstag, 07:10 lines=1
+32 583 251 30	text=Manuell, Ortszeit New York 01:10, nach dem Sport lines=2
+315 579 55 18	text=72,8 kg lines=1
+32 634 98 18	text=Freitag, 07:30 lines=1
+32 654 44 14	text=Manuell lines=1
+315 642 55 18	text=73,4 kg lines=1
+32 694 130 18	text=Donnerstag, 07:30 lines=1
+32 714 49 14	text=Withings lines=1
+315 702 55 18	text=73,7 kg lines=1
+32 754 114 18	text=Mittwoch, 07:30 lines=1
+32 774 44 14	text=Manuell lines=1
+315 762 55 18	text=74,0 kg lines=1
+32 814 111 18	text=Dienstag, 07:30 lines=1
+32 834 44 14	text=Manuell lines=1
+315 822 55 18	text=74,3 kg lines=1
+32 874 142 18	text=Mo., 23. Nov., 07:30 lines=1
+32 894 44 14	text=Manuell lines=1
+315 882 55 18	text=72,5 kg lines=1
+168 74 65 20	text=Gewicht lines=1
+# koreanLight
+56 138 318 25	id=measurements.list.search role=textField label=측정값 검색 actionable=True
+16 180 52 32	role=button label=전체 actionable=True selected=True
+76 180 112 32	role=button label=Apple Health actionable=True
+196 180 85 32	role=button label=Withings actionable=True
+289 180 83 32	role=button label=직접 입력 actionable=True
+32 228 338 44	id=measurements.list.valueRange.toggle role=button label=값 범위 actionable=True
+32 288 338 44	id=measurements.list.dateRange.toggle role=button label=기간 actionable=True
+16 364 370 19	role=staticText label=이번 주 heading=True
+32 399 338 44	role=staticText label=오늘, 오전 7:30, 직접 입력, 72.4 kg actions=['삭제', '편집']
+32 459 338 44	id=measurement.background role=button label=어제, 오전 7:20, Apple Health, 72.6 kg value=접힘 actionable=True actions=['삭제', '편집']
+16 535 370 19	role=staticText label=지난주 heading=True
+32 569 338 58	role=staticText label=토요일, 오전 7:10, 직접 입력, New York 현지 오전 1:10, nach dem Sport, 72.8 kg actions=['삭제', '편집']
+32 643 338 44	role=staticText label=금요일, 오전 7:30, 직접 입력, 73.4 kg actions=['삭제', '편집']
+32 703 338 44	role=staticText label=목요일, 오전 7:30, Withings, 73.7 kg actions=['삭제', '편집']
+32 763 338 44	role=staticText label=수요일, 오전 7:30, 직접 입력, 74.0 kg actions=['삭제', '편집']
+32 823 338 44	role=staticText label=화요일, 오전 7:30, 직접 입력, 74.3 kg actions=['삭제', '편집']
+185 71 32 25	role=staticText label=체중 heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+342 62 44 44	id=measurements.list.select role=button label=선택 actionable=True
+56 138 318 25	lines=1
+56 138 318 25	text=측정값 검색 lines=1
+28 185 28 22	text=전체 lines=1
+88 187 88 18	text=Apple Health lines=1
+208 187 61 18	text=Withings lines=1
+301 185 59 22	text=직접 입력 lines=1
+70 239 46 22	text=값 범위 lines=1
+70 299 28 22	text=기간 lines=1
+16 364 370 19	text=이번 주 lines=1
+32 400 99 22	text=오늘, 오전 7:30 lines=1
+32 424 48 18	text=직접 입력 lines=1
+315 412 55 18	text=72.4 kg lines=1
+32 462 99 22	text=어제, 오전 7:20 lines=1
+32 486 73 14	text=Apple Health lines=1
+315 472 55 18	text=72.6 kg lines=1
+16 535 370 19	text=지난주 lines=1
+32 569 109 22	text=토요일, 오전 7:10 lines=1
+32 593 251 34	text=직접 입력, New York 현지 오전 1:10, nach dem Sport lines=2
+315 589 55 18	text=72.8 kg lines=1
+32 644 112 22	text=금요일, 오전 7:30 lines=1
+32 668 48 18	text=직접 입력 lines=1
+315 656 55 18	text=73.4 kg lines=1
+32 706 112 22	text=목요일, 오전 7:30 lines=1
+32 730 49 14	text=Withings lines=1
+315 716 55 18	text=73.7 kg lines=1
+32 764 112 22	text=수요일, 오전 7:30 lines=1
+32 788 48 18	text=직접 입력 lines=1
+315 776 55 18	text=74.0 kg lines=1
+32 824 112 22	text=화요일, 오전 7:30 lines=1
+32 848 48 18	text=직접 입력 lines=1
+315 836 55 18	text=74.3 kg lines=1
+185 71 32 25	text=체중 lines=1

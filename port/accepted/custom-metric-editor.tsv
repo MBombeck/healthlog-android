@@ -1,0 +1,124 @@
+# englishDark
+16 152 370 15	role=staticText label=Metric heading=True
+32 195 338 20	id=customMetric.editor.name role=textField label=Name value=Griffkraft rechts actionable=True
+32 255 338 20	id=customMetric.editor.unit role=textField label=Unit value=kg actionable=True
+16 319 370 15	role=staticText label=Target range heading=True
+32 362 338 20	id=customMetric.editor.targetLow role=textField label=Lower bound value=40 actionable=True
+32 422 338 20	id=customMetric.editor.targetHigh role=textField label=Upper bound value=60 actionable=True
+16 487 370 15	role=staticText label=Display heading=True
+32 531 107 18	role=staticText label=Decimal places
+147 530 223 20	id=customMetric.editor.decimals role=textField label=Automatic value=1 actionable=True
+32 579 338 42	id=customMetric.editor.description role=textField label=Description value=Mit dem Dynamometer, drei Versuche, der beste zählt. actionable=True
+16 654 370 15	role=staticText label=Analysis heading=True
+32 693 338 28	id=customMetric.editor.correlation role=switch label=Include in correlation analysis value=1 actionable=True
+32 745 338 51	role=staticText label=When on, HealthLog puts the values next to the rest of your health data and looks for associations. When off, the metric is just logging and a chart.
+158 90 85 20	role=staticText label=Edit metric heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Cancel actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=Save actionable=True
+16 152 370 15	text=Metric lines=1
+32 195 338 20	text=Griffkraft rechts lines=1
+32 255 338 20	text=kg lines=1
+16 319 370 15	text=Target range lines=1
+32 362 338 20	text=40 lines=1
+32 422 338 20	text=60 lines=1
+16 487 370 15	text=Display lines=1
+32 531 107 18	text=Decimal places lines=1
+147 530 223 20	text=1 lines=1
+32 579 338 42	text=Mit dem Dynamometer, drei Versuche, der beste zählt. lines=2
+16 654 370 15	text=Analysis lines=1
+32 698 209 18	text=Include in correlation analysis lines=1
+32 745 338 51	text=When on, HealthLog puts the values next to the rest of your health data and looks for associations. When off, the metric is just logging and a chart. lines=3
+158 90 85 20	text=Edit metric lines=1
+# germanLargestFont
+16 152 370 30	role=staticText label=Metrik heading=True
+32 202 338 35	id=customMetric.editor.name role=textField label=Name value=Griffkraft rechts actionable=True
+32 262 338 35	id=customMetric.editor.unit role=textField label=Einheit value=kg actionable=True
+16 334 370 30	role=staticText label=Zielbereich heading=True
+32 384 338 35	id=customMetric.editor.targetLow role=textField label=Untere Grenze value=40 actionable=True
+32 444 338 35	id=customMetric.editor.targetHigh role=textField label=Obere Grenze value=60 actionable=True
+16 515 370 30	role=staticText label=Darstellung heading=True
+32 561 230 32	role=staticText label=Nachkommastellen
+32 597 338 35	id=customMetric.editor.decimals role=textField label=Automatisch value=1 actionable=True
+32 648 338 110	id=customMetric.editor.description role=textField label=Beschreibung value=Mit dem Dynamometer, drei Versuche, der beste zählt. actionable=True
+16 790 370 30	role=staticText label=Auswertung heading=True
+32 836 338 104	id=customMetric.editor.correlation role=switch label=In die Zusammenhangs-Analyse einbeziehen value=1 actionable=True
+32 956 338 203	role=staticText label=Eingeschaltet legt HealthLog die Werte neben deine übrigen Gesundheitsdaten und sucht nach Zusammenhängen. Ausgeschaltet bleibt es beim Erfassen und beim Diagramm.
+145 90 111 20	role=staticText label=Metrik ändern heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=Speichern actionable=True
+16 152 370 30	text=Metrik lines=1
+32 202 338 35	text=Griffkraft rechts lines=1
+32 262 338 35	text=kg lines=1
+16 334 370 30	text=Zielbereich lines=1
+32 384 338 35	text=40 lines=1
+32 444 338 35	text=60 lines=1
+16 515 370 30	text=Darstellung lines=1
+32 561 230 32	text=Nachkommastellen lines=1
+32 597 338 35	text=1 lines=1
+32 648 338 110	text=Mit dem Dynamometer, drei Versuche, der beste zählt. lines=3
+16 790 370 30	text=Auswertung lines=1
+32 836 269 104	text=In die Zusammenhangs-Analyse einbeziehen lines=3
+32 956 338 203	text=Eingeschaltet legt HealthLog die Werte neben deine übrigen Gesundheitsdaten und sucht nach Zusammenhängen. Ausgeschaltet bleibt es beim Erfassen und beim Diagramm. lines=6
+145 90 111 20	text=Metrik ändern lines=1
+# germanLight
+16 152 370 15	role=staticText label=Metrik heading=True
+32 195 338 20	id=customMetric.editor.name role=textField label=Name value=Griffkraft rechts actionable=True
+32 255 338 20	id=customMetric.editor.unit role=textField label=Einheit value=kg actionable=True
+16 319 370 15	role=staticText label=Zielbereich heading=True
+32 362 338 20	id=customMetric.editor.targetLow role=textField label=Untere Grenze value=40 actionable=True
+32 422 338 20	id=customMetric.editor.targetHigh role=textField label=Obere Grenze value=60 actionable=True
+16 487 370 15	role=staticText label=Darstellung heading=True
+32 531 134 18	role=staticText label=Nachkommastellen
+174 530 196 20	id=customMetric.editor.decimals role=textField label=Automatisch value=1 actionable=True
+32 579 338 42	id=customMetric.editor.description role=textField label=Beschreibung value=Mit dem Dynamometer, drei Versuche, der beste zählt. actionable=True
+16 654 370 15	role=staticText label=Auswertung heading=True
+32 688 338 38	id=customMetric.editor.correlation role=switch label=In die Zusammenhangs-Analyse einbeziehen value=1 actionable=True
+32 745 338 69	role=staticText label=Eingeschaltet legt HealthLog die Werte neben deine übrigen Gesundheitsdaten und sucht nach Zusammenhängen. Ausgeschaltet bleibt es beim Erfassen und beim Diagramm.
+145 90 111 20	role=staticText label=Metrik ändern heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=Speichern actionable=True
+16 152 370 15	text=Metrik lines=1
+32 195 338 20	text=Griffkraft rechts lines=1
+32 255 338 20	text=kg lines=1
+16 319 370 15	text=Zielbereich lines=1
+32 362 338 20	text=40 lines=1
+32 422 338 20	text=60 lines=1
+16 487 370 15	text=Darstellung lines=1
+32 531 134 18	text=Nachkommastellen lines=1
+174 530 196 20	text=1 lines=1
+32 579 338 42	text=Mit dem Dynamometer, drei Versuche, der beste zählt. lines=2
+16 654 370 15	text=Auswertung lines=1
+32 688 269 38	text=In die Zusammenhangs-Analyse einbeziehen lines=2
+32 745 338 69	text=Eingeschaltet legt HealthLog die Werte neben deine übrigen Gesundheitsdaten und sucht nach Zusammenhängen. Ausgeschaltet bleibt es beim Erfassen und beim Diagramm. lines=4
+145 90 111 20	text=Metrik ändern lines=1
+# koreanLight
+16 152 370 19	role=staticText label=지표 heading=True
+32 198 338 20	id=customMetric.editor.name role=textField label=이름 value=Griffkraft rechts actionable=True
+32 258 338 20	id=customMetric.editor.unit role=textField label=단위 value=kg actionable=True
+16 323 370 19	role=staticText label=목표 범위 heading=True
+32 369 338 20	id=customMetric.editor.targetLow role=textField label=하한값 value=40 actionable=True
+32 429 338 20	id=customMetric.editor.targetHigh role=textField label=상한값 value=60 actionable=True
+16 493 370 19	role=staticText label=표시 heading=True
+32 539 87 22	role=staticText label=소수점 자릿수
+127 540 243 20	id=customMetric.editor.decimals role=textField label=자동 value=1 actionable=True
+32 589 338 42	id=customMetric.editor.description role=textField label=설명 value=Mit dem Dynamometer, drei Versuche, der beste zählt. actionable=True
+16 664 370 19	role=staticText label=분석 heading=True
+32 707 338 28	id=customMetric.editor.correlation role=switch label=상관관계 분석에 포함 value=1 actionable=True
+32 759 338 37	role=staticText label=켜면 HealthLog가 이 값을 나머지 건강 데이터와 함께 놓고 상관관계를 찾아요. 끄면 이 지표는 기록과 차트로만 쓰여요.
+167 87 67 25	role=staticText label=지표 편집 heading=True
+16 78 44 44	id=hl.sheet.close role=button label=취소 actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=저장 actionable=True
+16 152 370 19	text=지표 lines=1
+32 198 338 20	text=Griffkraft rechts lines=1
+32 258 338 20	text=kg lines=1
+16 323 370 19	text=목표 범위 lines=1
+32 369 338 20	text=40 lines=1
+32 429 338 20	text=60 lines=1
+16 493 370 19	text=표시 lines=1
+32 539 87 22	text=소수점 자릿수 lines=1
+127 540 243 20	text=1 lines=1
+32 589 338 42	text=Mit dem Dynamometer, drei Versuche, der beste zählt. lines=2
+16 664 370 19	text=분석 lines=1
+32 710 132 22	text=상관관계 분석에 포함 lines=1
+32 759 338 37	text=켜면 HealthLog가 이 값을 나머지 건강 데이터와 함께 놓고 상관관계를 찾아요. 끄면 이 지표는 기록과 차트로만 쓰여요. lines=2
+167 87 67 25	text=지표 편집 lines=1

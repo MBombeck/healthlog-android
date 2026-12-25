@@ -53,7 +53,7 @@
 16 927 370 192	id=insights.bpTimeOfDay.failed role=other
 32 943 338 104	role=staticText label=Die Werte nach Tageszeit konnten nicht geladen werden.
 32 1055 338 48	id=insights.bpTimeOfDay.retry role=button label=Erneut versuchen actionable=True
-32 1143 338 99	role=button label=Alle Messungen anzeigen, Keine Einträge actionable=True
+32 1143 338 63	role=button label=Alle Messungen anzeigen, Keine Einträge actionable=True
 16 132 370 161	id=hl.errorBanner role=other label=Fehler value=Das hat gerade nicht geklappt. Versuch es später noch einmal. actions=['Erneut versuchen']
 147 789 107 35	role=button label=Zeitraum value=Monat actionable=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
@@ -66,8 +66,8 @@
 16 884 370 35	text=Nach Tageszeit lines=1
 32 943 338 104	text=Die Werte nach Tageszeit konnten nicht geladen werden. lines=3
 85 1062 231 35	text=Erneut versuchen lines=1
-32 1143 301 68	text=Alle Messungen anzeigen lines=2
-32 1213 149 29	text=Keine Einträge lines=1
+32 1143 305 32	text=Alle Messungen anzeigen lines=1
+32 1177 149 29	text=Keine Einträge lines=1
 72 140 302 93	text=Das hat gerade nicht geklappt. Versuch es später noch einmal. lines=3
 105 248 192 29	text=Erneut versuchen lines=1
 147 789 79 35	text=Monat lines=1

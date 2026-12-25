@@ -1,0 +1,216 @@
+# englishDark
+32 -51 338 44	role=staticText label=Tue, Sep 1, 8:30 AM, Manual, 76.0 kg actions=['Delete', 'Edit']
+16 25 370 15	role=staticText label=2026 heading=True
+32 57 338 44	role=button label=August 2026, average 75.4 kg, 31 entries, min 74.2, max 76.6 actionable=True
+32 117 338 44	role=button label=July 2026, average 76.1 kg, 31 entries, min 74.9, max 77.1 actionable=True
+32 177 338 44	role=button label=June 2026, average 76.6 kg, 30 entries, min 75.5, max 77.8 actionable=True
+32 237 338 44	role=button label=May 2026, average 77.2 kg, 31 entries, min 76.2, max 78.4 actionable=True
+32 297 338 44	role=button label=April 2026, average 77.9 kg, 30 entries, min 76.7, max 78.9 actionable=True
+32 357 338 44	role=button label=March 2026, average 78.5 kg, 31 entries, min 77.3, max 79.6 actionable=True
+32 417 338 44	role=button label=February 2026, average 79.1 kg, 28 entries, min 78.0, max 80.2 actionable=True
+32 477 338 44	role=button label=January 2026, average 79.7 kg, 31 entries, min 78.6, max 80.8 actionable=True
+16 553 370 15	role=staticText label=2025 heading=True
+32 584 338 44	role=button label=December 2025, average 80.3 kg, 31 entries, min 79.1, max 81.5 actionable=True
+32 644 338 44	role=button label=November 2025, average 80.9 kg, 30 entries, min 79.8, max 82.0 actionable=True
+32 704 338 44	role=button label=October 2025, average 81.5 kg, 25 entries, min 80.4, max 82.6 actionable=True
+16 756 370 44	id=measurements.list.loadMore role=button label=Load more actionable=True
+32 -37 338 44	role=staticText label=Wed, Sep 2, 8:30 AM, Manual, 75.7 kg actions=['Delete', 'Edit']
+173 74 56 20	role=staticText label=Weight heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+342 62 44 44	id=measurements.list.select role=button label=Select actionable=True
+32 -46 139 18	text=Tue, Sep 1, 8:30 AM lines=1
+32 -26 42 14	text=Manual lines=1
+315 -38 55 18	text=76.0 kg lines=1
+16 25 370 15	text=2026 lines=1
+32 62 91 18	text=August 2026 lines=1
+32 82 145 14	text=31 entries, 74.2 to 76.6 kg lines=1
+292 70 55 18	text=75.4 kg lines=1
+32 122 70 18	text=July 2026 lines=1
+32 142 140 14	text=31 entries, 74.9 to 77.1 kg lines=1
+292 130 55 18	text=76.1 kg lines=1
+32 182 76 18	text=June 2026 lines=1
+32 202 146 14	text=30 entries, 75.5 to 77.8 kg lines=1
+292 190 55 18	text=76.6 kg lines=1
+32 242 71 18	text=May 2026 lines=1
+32 262 146 14	text=31 entries, 76.2 to 78.4 kg lines=1
+292 250 55 18	text=77.2 kg lines=1
+32 302 74 18	text=April 2026 lines=1
+32 322 147 14	text=30 entries, 76.7 to 78.9 kg lines=1
+292 310 55 18	text=77.9 kg lines=1
+32 362 85 18	text=March 2026 lines=1
+32 382 144 14	text=31 entries, 77.3 to 79.6 kg lines=1
+292 370 55 18	text=78.5 kg lines=1
+32 422 104 18	text=February 2026 lines=1
+32 442 148 14	text=28 entries, 78.0 to 80.2 kg lines=1
+292 430 55 18	text=79.1 kg lines=1
+32 482 98 18	text=January 2026 lines=1
+32 502 146 14	text=31 entries, 78.6 to 80.8 kg lines=1
+292 490 55 18	text=79.7 kg lines=1
+16 553 370 15	text=2025 lines=1
+32 589 114 18	text=December 2025 lines=1
+32 609 140 14	text=31 entries, 79.1 to 81.5 kg lines=1
+292 597 55 18	text=80.3 kg lines=1
+32 649 114 18	text=November 2025 lines=1
+32 669 149 14	text=30 entries, 79.8 to 82.0 kg lines=1
+292 657 55 18	text=80.9 kg lines=1
+32 709 97 18	text=October 2025 lines=1
+32 729 149 14	text=25 entries, 80.4 to 82.6 kg lines=1
+292 717 55 18	text=81.5 kg lines=1
+163 769 76 18	text=Load more lines=1
+173 74 56 20	text=Weight lines=1
+# germanLargestFont
+32 -105 338 99	role=button label=April 2026, Ø 77,9 kg, 30 Einträge, Min 76,7, Max 78,9 actionable=True
+32 10 338 99	role=button label=März 2026, Ø 78,5 kg, 31 Einträge, Min 77,3, Max 79,6 actionable=True
+32 126 338 99	role=button label=Februar 2026, Ø 79,1 kg, 28 Einträge, Min 78,0, Max 80,2 actionable=True
+32 241 338 99	role=button label=Januar 2026, Ø 79,7 kg, 31 Einträge, Min 78,6, Max 80,8 actionable=True
+16 372 370 30	role=staticText label=2025 heading=True
+32 418 338 99	role=button label=Dezember 2025, Ø 80,3 kg, 31 Einträge, Min 79,1, Max 81,5 actionable=True
+32 533 338 99	role=button label=November 2025, Ø 80,9 kg, 30 Einträge, Min 79,8, Max 82,0 actionable=True
+32 649 338 99	role=button label=Oktober 2025, Ø 81,5 kg, 25 Einträge, Min 80,4, Max 82,6 actionable=True
+16 756 370 44	id=measurements.list.loadMore role=button label=Mehr laden actionable=True
+32 -45 338 99	role=button label=Mai 2026, Ø 77,2 kg, 31 Einträge, Min 76,2, Max 78,4 actionable=True
+168 74 65 20	role=staticText label=Gewicht heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+342 62 44 44	id=measurements.list.select role=button label=Auswählen actionable=True
+32 -105 125 32	text=April 2026 lines=1
+32 -71 291 29	text=30 Einträge, 76,7 bis 78,9 kg lines=1
+32 -38 95 32	text=77,9 kg lines=1
+32 10 130 32	text=März 2026 lines=1
+32 45 283 29	text=31 Einträge, 77,3 bis 79,6 kg lines=1
+32 77 95 32	text=78,5 kg lines=1
+32 126 162 32	text=Februar 2026 lines=1
+32 160 293 29	text=28 Einträge, 78,0 bis 80,2 kg lines=1
+32 193 95 32	text=79,1 kg lines=1
+32 241 152 32	text=Januar 2026 lines=1
+32 275 288 29	text=31 Einträge, 78,6 bis 80,8 kg lines=1
+32 308 95 32	text=79,7 kg lines=1
+16 372 370 30	text=2025 lines=1
+32 418 192 32	text=Dezember 2025 lines=1
+32 452 276 29	text=31 Einträge, 79,1 bis 81,5 kg lines=1
+32 485 95 32	text=80,3 kg lines=1
+32 533 194 32	text=November 2025 lines=1
+32 568 294 29	text=30 Einträge, 79,8 bis 82,0 kg lines=1
+32 600 95 32	text=80,9 kg lines=1
+32 649 167 32	text=Oktober 2025 lines=1
+32 683 295 29	text=25 Einträge, 80,4 bis 82,6 kg lines=1
+32 716 95 32	text=81,5 kg lines=1
+132 762 138 32	text=Mehr laden lines=1
+168 74 65 20	text=Gewicht lines=1
+# germanLight
+16 -8 370 15	role=staticText label=August 2026 heading=True
+32 23 338 44	role=button label=KW 36, Ø 75,2 kg, 6 Einträge, Min 74,4, Max 76,0 actionable=True
+16 99 370 15	role=staticText label=2026 heading=True
+32 131 338 44	role=button label=August 2026, Ø 75,4 kg, 31 Einträge, Min 74,2, Max 76,6 actionable=True
+32 191 338 44	role=button label=Juli 2026, Ø 76,1 kg, 31 Einträge, Min 74,9, Max 77,1 actionable=True
+32 251 338 44	role=button label=Juni 2026, Ø 76,6 kg, 30 Einträge, Min 75,5, Max 77,8 actionable=True
+32 311 338 44	role=button label=Mai 2026, Ø 77,2 kg, 31 Einträge, Min 76,2, Max 78,4 actionable=True
+32 371 338 44	role=button label=April 2026, Ø 77,9 kg, 30 Einträge, Min 76,7, Max 78,9 actionable=True
+32 431 338 44	role=button label=März 2026, Ø 78,5 kg, 31 Einträge, Min 77,3, Max 79,6 actionable=True
+32 491 338 44	role=button label=Februar 2026, Ø 79,1 kg, 28 Einträge, Min 78,0, Max 80,2 actionable=True
+32 551 338 44	role=button label=Januar 2026, Ø 79,7 kg, 31 Einträge, Min 78,6, Max 80,8 actionable=True
+16 627 370 15	role=staticText label=2025 heading=True
+32 658 338 44	role=button label=Dezember 2025, Ø 80,3 kg, 31 Einträge, Min 79,1, Max 81,5 actionable=True
+32 718 338 44	role=button label=November 2025, Ø 80,9 kg, 30 Einträge, Min 79,8, Max 82,0 actionable=True
+32 778 338 44	role=button label=Oktober 2025, Ø 81,5 kg, 25 Einträge, Min 80,4, Max 82,6 actionable=True
+16 830 370 44	id=measurements.list.loadMore role=button label=Mehr laden actionable=True
+168 74 65 20	role=staticText label=Gewicht heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+342 62 44 44	id=measurements.list.select role=button label=Auswählen actionable=True
+16 -8 370 15	text=August 2026 lines=1
+32 28 47 18	text=KW 36 lines=1
+32 48 154 14	text=6 Einträge, 74,4 bis 76,0 kg lines=1
+292 36 55 18	text=75,2 kg lines=1
+16 99 370 15	text=2026 lines=1
+32 136 91 18	text=August 2026 lines=1
+32 156 158 14	text=31 Einträge, 74,2 bis 76,6 kg lines=1
+292 144 55 18	text=75,4 kg lines=1
+32 196 66 18	text=Juli 2026 lines=1
+32 216 154 14	text=31 Einträge, 74,9 bis 77,1 kg lines=1
+292 204 55 18	text=76,1 kg lines=1
+32 256 71 18	text=Juni 2026 lines=1
+32 276 159 14	text=30 Einträge, 75,5 bis 77,8 kg lines=1
+292 264 55 18	text=76,6 kg lines=1
+32 316 67 18	text=Mai 2026 lines=1
+32 336 159 14	text=31 Einträge, 76,2 bis 78,4 kg lines=1
+292 324 55 18	text=77,2 kg lines=1
+32 376 74 18	text=April 2026 lines=1
+32 396 161 14	text=30 Einträge, 76,7 bis 78,9 kg lines=1
+292 384 55 18	text=77,9 kg lines=1
+32 436 77 18	text=März 2026 lines=1
+32 456 157 14	text=31 Einträge, 77,3 bis 79,6 kg lines=1
+292 444 55 18	text=78,5 kg lines=1
+32 496 96 18	text=Februar 2026 lines=1
+32 516 162 14	text=28 Einträge, 78,0 bis 80,2 kg lines=1
+292 504 55 18	text=79,1 kg lines=1
+32 556 89 18	text=Januar 2026 lines=1
+32 576 159 14	text=31 Einträge, 78,6 bis 80,8 kg lines=1
+292 564 55 18	text=79,7 kg lines=1
+16 627 370 15	text=2025 lines=1
+32 663 113 18	text=Dezember 2025 lines=1
+32 683 153 14	text=31 Einträge, 79,1 bis 81,5 kg lines=1
+292 671 55 18	text=80,3 kg lines=1
+32 723 114 18	text=November 2025 lines=1
+32 743 162 14	text=30 Einträge, 79,8 bis 82,0 kg lines=1
+292 731 55 18	text=80,9 kg lines=1
+32 783 97 18	text=Oktober 2025 lines=1
+32 803 163 14	text=25 Einträge, 80,4 bis 82,6 kg lines=1
+292 791 55 18	text=81,5 kg lines=1
+161 843 81 18	text=Mehr laden lines=1
+168 74 65 20	text=Gewicht lines=1
+# koreanLight
+16 19 370 19	role=staticText label=2026년 heading=True
+32 53 338 44	role=button label=2026년 8월, 평균 75.4 kg, 항목 31개, 최소 74.2, 최대 76.6 actionable=True
+32 113 338 44	role=button label=2026년 7월, 평균 76.1 kg, 항목 31개, 최소 74.9, 최대 77.1 actionable=True
+32 173 338 44	role=button label=2026년 6월, 평균 76.6 kg, 항목 30개, 최소 75.5, 최대 77.8 actionable=True
+32 233 338 44	role=button label=2026년 5월, 평균 77.2 kg, 항목 31개, 최소 76.2, 최대 78.4 actionable=True
+32 293 338 44	role=button label=2026년 4월, 평균 77.9 kg, 항목 30개, 최소 76.7, 최대 78.9 actionable=True
+32 353 338 44	role=button label=2026년 3월, 평균 78.5 kg, 항목 31개, 최소 77.3, 최대 79.6 actionable=True
+32 413 338 44	role=button label=2026년 2월, 평균 79.1 kg, 항목 28개, 최소 78.0, 최대 80.2 actionable=True
+32 473 338 44	role=button label=2026년 1월, 평균 79.7 kg, 항목 31개, 최소 78.6, 최대 80.8 actionable=True
+16 549 370 19	role=staticText label=2025년 heading=True
+32 584 338 44	role=button label=2025년 12월, 평균 80.3 kg, 항목 31개, 최소 79.1, 최대 81.5 actionable=True
+32 644 338 44	role=button label=2025년 11월, 평균 80.9 kg, 항목 30개, 최소 79.8, 최대 82.0 actionable=True
+32 704 338 44	role=button label=2025년 10월, 평균 81.5 kg, 항목 25개, 최소 80.4, 최대 82.6 actionable=True
+16 756 370 44	id=measurements.list.loadMore role=button label=더 불러오기 actionable=True
+32 -9 338 44	role=staticText label=9월 2일 (수), 오전 8:30, 직접 입력, 75.7 kg actions=['삭제', '편집']
+32 51 338 44	role=staticText label=9월 1일 (화), 오전 8:30, 직접 입력, 76.0 kg actions=['삭제', '편집']
+185 71 32 25	role=staticText label=체중 heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+342 62 44 44	id=measurements.list.select role=button label=선택 actionable=True
+16 19 370 19	text=2026년 lines=1
+32 54 78 22	text=2026년 8월 lines=1
+32 78 130 18	text=기록 31개, 74.2~76.6 kg lines=1
+292 66 55 18	text=75.4 kg lines=1
+32 114 77 22	text=2026년 7월 lines=1
+32 138 125 18	text=기록 31개, 74.9~77.1 kg lines=1
+292 126 55 18	text=76.1 kg lines=1
+32 174 78 22	text=2026년 6월 lines=1
+32 198 131 18	text=기록 30개, 75.5~77.8 kg lines=1
+292 186 55 18	text=76.6 kg lines=1
+32 234 77 22	text=2026년 5월 lines=1
+32 258 131 18	text=기록 31개, 76.2~78.4 kg lines=1
+292 246 55 18	text=77.2 kg lines=1
+32 294 78 22	text=2026년 4월 lines=1
+32 318 132 18	text=기록 30개, 76.7~78.9 kg lines=1
+292 306 55 18	text=77.9 kg lines=1
+32 354 78 22	text=2026년 3월 lines=1
+32 378 129 18	text=기록 31개, 77.3~79.6 kg lines=1
+292 366 55 18	text=78.5 kg lines=1
+32 414 78 22	text=2026년 2월 lines=1
+32 438 134 18	text=기록 28개, 78.0~80.2 kg lines=1
+292 426 55 18	text=79.1 kg lines=1
+32 474 75 22	text=2026년 1월 lines=1
+32 498 131 18	text=기록 31개, 78.6~80.8 kg lines=1
+292 486 55 18	text=79.7 kg lines=1
+16 549 370 19	text=2025년 lines=1
+32 585 83 22	text=2025년 12월 lines=1
+32 609 125 18	text=기록 31개, 79.1~81.5 kg lines=1
+292 597 55 18	text=80.3 kg lines=1
+32 645 80 22	text=2025년 11월 lines=1
+32 669 134 18	text=기록 30개, 79.8~82.0 kg lines=1
+292 657 55 18	text=80.9 kg lines=1
+32 705 84 22	text=2025년 10월 lines=1
+32 729 135 18	text=기록 25개, 80.4~82.6 kg lines=1
+292 717 55 18	text=81.5 kg lines=1
+165 767 73 22	text=더 불러오기 lines=1
+185 71 32 25	text=체중 lines=1

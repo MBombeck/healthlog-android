@@ -1,0 +1,192 @@
+# englishDark
+56 140 318 20	id=measurements.list.search role=textField label=Search measurement actionable=True
+16 180 44 32	role=button label=All actionable=True selected=True
+68 180 74 32	role=button label=Manual actionable=True
+32 228 338 44	id=measurements.list.valueRange.toggle role=button label=Value range actionable=True
+32 288 338 44	id=measurements.list.dateRange.toggle role=button label=Date range actionable=True
+16 364 370 15	role=staticText label=This week heading=True
+32 395 338 44	role=staticText label=Today, 6:45 AM, Manual, 118/76 mmHg actions=['Delete', 'Edit']
+32 455 338 44	role=staticText label=Yesterday, 6:45 AM, Manual, 119/77 mmHg actions=['Delete', 'Edit']
+16 531 370 15	role=staticText label=Last week heading=True
+32 563 338 44	role=staticText label=Saturday, 6:45 AM, Manual, 120/78 mmHg actions=['Delete', 'Edit']
+32 623 338 44	role=staticText label=Friday, 6:45 AM, Manual, 121/79 mmHg actions=['Delete', 'Edit']
+32 683 338 44	role=staticText label=Thursday, 6:45 AM, Manual, 122/80 mmHg actions=['Delete', 'Edit']
+32 743 338 44	role=staticText label=Wednesday, 6:45 AM, Manual, 123/76 mmHg actions=['Delete', 'Edit']
+32 803 338 44	role=staticText label=Tuesday, 6:45 AM, Manual, 124/77 mmHg actions=['Delete', 'Edit']
+32 863 338 44	role=staticText label=Mon, Nov 23, 6:45 AM, Manual, 118/78 mmHg actions=['Delete', 'Edit']
+141 74 120 20	role=staticText label=Blood pressure heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+342 62 44 44	id=measurements.list.select role=button label=Select actionable=True
+56 140 318 20	lines=1
+56 140 318 20	text=Search measurement lines=1
+29 187 18 18	text=All lines=1
+80 187 50 18	text=Manual lines=1
+70 241 84 18	text=Value range lines=1
+70 301 78 18	text=Date range lines=1
+16 364 370 15	text=This week lines=1
+32 400 109 18	text=Today, 6:45 AM lines=1
+32 420 42 14	text=Manual lines=1
+266 408 104 18	text=118/76 mmHg lines=1
+32 460 137 18	text=Yesterday, 6:45 AM lines=1
+32 480 42 14	text=Manual lines=1
+266 468 104 18	text=119/77 mmHg lines=1
+16 531 370 15	text=Last week lines=1
+32 568 129 18	text=Saturday, 6:45 AM lines=1
+32 588 42 14	text=Manual lines=1
+266 576 104 18	text=120/78 mmHg lines=1
+32 628 110 18	text=Friday, 6:45 AM lines=1
+32 648 42 14	text=Manual lines=1
+266 636 104 18	text=121/79 mmHg lines=1
+32 688 133 18	text=Thursday, 6:45 AM lines=1
+32 708 42 14	text=Manual lines=1
+266 696 104 18	text=122/80 mmHg lines=1
+32 748 149 18	text=Wednesday, 6:45 AM lines=1
+32 768 42 14	text=Manual lines=1
+266 756 104 18	text=123/76 mmHg lines=1
+32 808 126 18	text=Tuesday, 6:45 AM lines=1
+32 828 42 14	text=Manual lines=1
+266 816 104 18	text=124/77 mmHg lines=1
+32 868 156 18	text=Mon, Nov 23, 6:45 AM lines=1
+32 888 42 14	text=Manual lines=1
+266 876 104 18	text=118/78 mmHg lines=1
+141 74 120 20	text=Blood pressure lines=1
+# germanLargestFont
+70 133 304 35	id=measurements.list.search role=textField label=Suche Messung actionable=True
+16 180 67 40	role=button label=Alle actionable=True selected=True
+91 180 116 40	role=button label=Manuell actionable=True
+32 236 338 65	id=measurements.list.valueRange.toggle role=button label=Wertebereich actionable=True
+32 317 338 66	id=measurements.list.dateRange.toggle role=button label=Zeitraum actionable=True
+16 415 370 30	role=staticText label=Diese Woche heading=True
+32 461 338 99	role=staticText label=Heute, 06:45, Manuell, 118/76 mmHg actions=['Löschen', 'Bearbeiten']
+16 592 370 30	role=staticText label=Letzte Woche heading=True
+32 638 338 99	role=staticText label=Gestern, 06:45, Manuell, 119/77 mmHg actions=['Löschen', 'Bearbeiten']
+32 753 338 99	role=staticText label=Samstag, 06:45, Manuell, 120/78 mmHg actions=['Löschen', 'Bearbeiten']
+32 868 338 99	role=staticText label=Freitag, 06:45, Manuell, 121/79 mmHg actions=['Löschen', 'Bearbeiten']
+162 74 77 20	role=staticText label=Blutdruck heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+342 62 44 44	id=measurements.list.select role=button label=Auswählen actionable=True
+70 133 304 35	lines=1
+70 133 304 35	text=Suche Messung lines=1
+28 184 43 32	text=Alle lines=1
+103 184 92 32	text=Manuell lines=1
+32 269 161 32	text=Wertebereich lines=1
+32 351 107 32	text=Zeitraum lines=1
+16 415 370 30	text=Diese Woche lines=1
+32 461 156 32	text=Heute, 06:45 lines=1
+32 495 82 29	text=Manuell lines=1
+32 528 183 32	text=118/76 mmHg lines=1
+16 592 370 30	text=Letzte Woche lines=1
+32 638 179 32	text=Gestern, 06:45 lines=1
+32 672 82 29	text=Manuell lines=1
+32 705 183 32	text=119/77 mmHg lines=1
+32 753 190 32	text=Samstag, 06:45 lines=1
+32 787 82 29	text=Manuell lines=1
+32 820 183 32	text=120/78 mmHg lines=1
+32 868 168 32	text=Freitag, 06:45 lines=1
+32 903 82 29	text=Manuell lines=1
+32 935 183 32	text=121/79 mmHg lines=1
+162 74 77 20	text=Blutdruck lines=1
+# germanLight
+56 140 318 20	id=measurements.list.search role=textField label=Suche Messung actionable=True
+16 180 50 32	role=button label=Alle actionable=True selected=True
+74 180 78 32	role=button label=Manuell actionable=True
+32 228 338 44	id=measurements.list.valueRange.toggle role=button label=Wertebereich actionable=True
+32 288 338 44	id=measurements.list.dateRange.toggle role=button label=Zeitraum actionable=True
+16 364 370 15	role=staticText label=Diese Woche heading=True
+32 395 338 44	role=staticText label=Heute, 06:45, Manuell, 118/76 mmHg actions=['Löschen', 'Bearbeiten']
+16 471 370 15	role=staticText label=Letzte Woche heading=True
+32 503 338 44	role=staticText label=Gestern, 06:45, Manuell, 119/77 mmHg actions=['Löschen', 'Bearbeiten']
+32 563 338 44	role=staticText label=Samstag, 06:45, Manuell, 120/78 mmHg actions=['Löschen', 'Bearbeiten']
+32 623 338 44	role=staticText label=Freitag, 06:45, Manuell, 121/79 mmHg actions=['Löschen', 'Bearbeiten']
+32 683 338 44	role=staticText label=Donnerstag, 06:45, Manuell, 122/80 mmHg actions=['Löschen', 'Bearbeiten']
+32 743 338 44	role=staticText label=Mittwoch, 06:45, Manuell, 123/76 mmHg actions=['Löschen', 'Bearbeiten']
+32 803 338 44	role=staticText label=Dienstag, 06:45, Manuell, 124/77 mmHg actions=['Löschen', 'Bearbeiten']
+32 863 338 44	role=staticText label=Mo., 23. Nov., 06:45, Manuell, 118/78 mmHg actions=['Löschen', 'Bearbeiten']
+162 74 77 20	role=staticText label=Blutdruck heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+342 62 44 44	id=measurements.list.select role=button label=Auswählen actionable=True
+56 140 318 20	lines=1
+56 140 318 20	text=Suche Messung lines=1
+28 187 26 18	text=Alle lines=1
+86 187 54 18	text=Manuell lines=1
+70 241 96 18	text=Wertebereich lines=1
+70 301 63 18	text=Zeitraum lines=1
+16 364 370 15	text=Diese Woche lines=1
+32 400 92 18	text=Heute, 06:45 lines=1
+32 420 44 14	text=Manuell lines=1
+266 408 104 18	text=118/76 mmHg lines=1
+16 471 370 15	text=Letzte Woche lines=1
+32 508 106 18	text=Gestern, 06:45 lines=1
+32 528 44 14	text=Manuell lines=1
+266 516 104 18	text=119/77 mmHg lines=1
+32 568 111 18	text=Samstag, 06:45 lines=1
+32 588 44 14	text=Manuell lines=1
+266 576 104 18	text=120/78 mmHg lines=1
+32 628 99 18	text=Freitag, 06:45 lines=1
+32 648 44 14	text=Manuell lines=1
+266 636 104 18	text=121/79 mmHg lines=1
+32 688 132 18	text=Donnerstag, 06:45 lines=1
+32 708 44 14	text=Manuell lines=1
+266 696 104 18	text=122/80 mmHg lines=1
+32 748 115 18	text=Mittwoch, 06:45 lines=1
+32 768 44 14	text=Manuell lines=1
+266 756 104 18	text=123/76 mmHg lines=1
+32 808 112 18	text=Dienstag, 06:45 lines=1
+32 828 44 14	text=Manuell lines=1
+266 816 104 18	text=124/77 mmHg lines=1
+32 868 143 18	text=Mo., 23. Nov., 06:45 lines=1
+32 888 44 14	text=Manuell lines=1
+266 876 104 18	text=118/78 mmHg lines=1
+162 74 77 20	text=Blutdruck lines=1
+# koreanLight
+56 138 318 25	id=measurements.list.search role=textField label=측정값 검색 actionable=True
+16 180 52 32	role=button label=전체 actionable=True selected=True
+76 180 83 32	role=button label=직접 입력 actionable=True
+32 228 338 44	id=measurements.list.valueRange.toggle role=button label=값 범위 actionable=True
+32 288 338 44	id=measurements.list.dateRange.toggle role=button label=기간 actionable=True
+16 364 370 19	role=staticText label=이번 주 heading=True
+32 399 338 44	role=staticText label=오늘, 오전 6:45, 직접 입력, 118/76 mmHg actions=['삭제', '편집']
+32 459 338 44	role=staticText label=어제, 오전 6:45, 직접 입력, 119/77 mmHg actions=['삭제', '편집']
+16 535 370 19	role=staticText label=지난주 heading=True
+32 569 338 44	role=staticText label=토요일, 오전 6:45, 직접 입력, 120/78 mmHg actions=['삭제', '편집']
+32 629 338 44	role=staticText label=금요일, 오전 6:45, 직접 입력, 121/79 mmHg actions=['삭제', '편집']
+32 689 338 44	role=staticText label=목요일, 오전 6:45, 직접 입력, 122/80 mmHg actions=['삭제', '편집']
+32 749 338 44	role=staticText label=수요일, 오전 6:45, 직접 입력, 123/76 mmHg actions=['삭제', '편집']
+32 809 338 44	role=staticText label=화요일, 오전 6:45, 직접 입력, 124/77 mmHg actions=['삭제', '편집']
+32 869 338 44	role=staticText label=11월 23일 (월), 오전 6:45, 직접 입력, 118/78 mmHg actions=['삭제', '편집']
+185 71 32 25	role=staticText label=혈압 heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+342 62 44 44	id=measurements.list.select role=button label=선택 actionable=True
+56 138 318 25	lines=1
+56 138 318 25	text=측정값 검색 lines=1
+28 185 28 22	text=전체 lines=1
+88 185 59 22	text=직접 입력 lines=1
+70 239 46 22	text=값 범위 lines=1
+70 299 28 22	text=기간 lines=1
+16 364 370 19	text=이번 주 lines=1
+32 400 100 22	text=오늘, 오전 6:45 lines=1
+32 424 48 18	text=직접 입력 lines=1
+266 412 104 18	text=118/76 mmHg lines=1
+32 460 100 22	text=어제, 오전 6:45 lines=1
+32 484 48 18	text=직접 입력 lines=1
+266 472 104 18	text=119/77 mmHg lines=1
+16 535 370 19	text=지난주 lines=1
+32 570 114 22	text=토요일, 오전 6:45 lines=1
+32 594 48 18	text=직접 입력 lines=1
+266 582 104 18	text=120/78 mmHg lines=1
+32 630 114 22	text=금요일, 오전 6:45 lines=1
+32 654 48 18	text=직접 입력 lines=1
+266 642 104 18	text=121/79 mmHg lines=1
+32 690 114 22	text=목요일, 오전 6:45 lines=1
+32 714 48 18	text=직접 입력 lines=1
+266 702 104 18	text=122/80 mmHg lines=1
+32 750 114 22	text=수요일, 오전 6:45 lines=1
+32 774 48 18	text=직접 입력 lines=1
+266 762 104 18	text=123/76 mmHg lines=1
+32 810 114 22	text=화요일, 오전 6:45 lines=1
+32 834 48 18	text=직접 입력 lines=1
+266 822 104 18	text=124/77 mmHg lines=1
+32 870 163 22	text=11월 23일 (월), 오전 6:45 lines=1
+32 894 48 18	text=직접 입력 lines=1
+266 882 104 18	text=118/78 mmHg lines=1
+185 71 32 25	text=혈압 lines=1

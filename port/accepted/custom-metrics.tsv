@@ -1,0 +1,84 @@
+# englishDark
+32 136 338 44	id=customMetrics.row.grip role=button label=Griffkraft rechts, latest value 47.5 kg actionable=True actions=['Delete', 'Edit']
+32 196 338 44	id=customMetrics.row.ferritin role=button label=Trinkmenge, latest value 1.4 l actionable=True actions=['Delete', 'Edit']
+32 256 338 44	id=customMetrics.row.empty role=button label=Schulterbeweglichkeit, no values yet actionable=True actions=['Delete', 'Edit']
+16 316 370 46	role=staticText label=Custom metrics aren't synced with Health Connect. They're only included in the correlation analysis if you turn that on for the metric.
+138 74 125 20	role=staticText label=Custom metrics heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+342 62 44 44	id=customMetric.list.add role=button label=New metric actionable=True
+32 141 112 18	text=Griffkraft rechts lines=1
+32 161 77 14	text=Nov 29, 2026 lines=1
+315 141 55 18	text=47.5 kg lines=1
+323 161 47 14	text=In range lines=1
+32 201 84 18	text=Trinkmenge lines=1
+32 221 77 14	text=Nov 30, 2026 lines=1
+338 201 32 18	text=1.4 l lines=1
+297 221 73 14	text=Below target lines=1
+32 261 156 18	text=Schulterbeweglichkeit lines=1
+32 281 40 14	text=≥ 120 ° lines=1
+355 269 15 18	text=— lines=1
+16 316 370 46	text=Custom metrics aren't synced with Health Connect. They're only included in the correlation analysis if you turn that on for the metric. lines=3
+138 74 125 20	text=Custom metrics lines=1
+# germanLargestFont
+32 136 338 130	id=customMetrics.row.grip role=button label=Griffkraft rechts, letzter Wert 47,5 kg actionable=True actions=['Löschen', 'Bearbeiten']
+32 282 338 130	id=customMetrics.row.ferritin role=button label=Trinkmenge, letzter Wert 1,4 l actionable=True actions=['Löschen', 'Bearbeiten']
+32 428 338 99	id=customMetrics.row.empty role=button label=Schulterbeweglichkeit, noch keine Werte actionable=True actions=['Löschen', 'Bearbeiten']
+16 543 370 157	role=staticText label=Eigene Metriken werden nicht mit Health Connect synchronisiert. In die Zusammenhangs-Analyse fließen sie nur ein, wenn du das bei der Metrik einschaltest.
+137 74 128 20	role=staticText label=Eigene Metriken heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+342 62 44 44	id=customMetric.list.add role=button label=Metrik anlegen actionable=True
+32 136 188 32	text=Griffkraft rechts lines=1
+32 170 144 29	text=29. Nov. 2026 lines=1
+32 203 95 32	text=47,5 kg lines=1
+32 237 151 29	text=Im Zielbereich lines=1
+32 282 142 32	text=Trinkmenge lines=1
+32 316 146 29	text=30. Nov. 2026 lines=1
+32 349 54 32	text=1,4 l lines=1
+32 383 104 29	text=Unter Ziel lines=1
+32 428 265 32	text=Schulterbeweglichkeit lines=1
+32 462 74 29	text=≥ 120 ° lines=1
+32 495 26 32	text=— lines=1
+16 543 370 157	text=Eigene Metriken werden nicht mit Health Connect synchronisiert. In die Zusammenhangs-Analyse fließen sie nur ein, wenn du das bei der Metrik einschaltest. lines=5
+137 74 128 20	text=Eigene Metriken lines=1
+# germanLight
+32 136 338 44	id=customMetrics.row.grip role=button label=Griffkraft rechts, letzter Wert 47,5 kg actionable=True actions=['Löschen', 'Bearbeiten']
+32 196 338 44	id=customMetrics.row.ferritin role=button label=Trinkmenge, letzter Wert 1,4 l actionable=True actions=['Löschen', 'Bearbeiten']
+32 256 338 44	id=customMetrics.row.empty role=button label=Schulterbeweglichkeit, noch keine Werte actionable=True actions=['Löschen', 'Bearbeiten']
+16 316 370 46	role=staticText label=Eigene Metriken werden nicht mit Health Connect synchronisiert. In die Zusammenhangs-Analyse fließen sie nur ein, wenn du das bei der Metrik einschaltest.
+137 74 128 20	role=staticText label=Eigene Metriken heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+342 62 44 44	id=customMetric.list.add role=button label=Metrik anlegen actionable=True
+32 141 112 18	text=Griffkraft rechts lines=1
+32 161 80 14	text=29. Nov. 2026 lines=1
+315 141 55 18	text=47,5 kg lines=1
+288 161 82 14	text=Im Zielbereich lines=1
+32 201 84 18	text=Trinkmenge lines=1
+32 221 80 14	text=30. Nov. 2026 lines=1
+338 201 32 18	text=1,4 l lines=1
+314 221 56 14	text=Unter Ziel lines=1
+32 261 156 18	text=Schulterbeweglichkeit lines=1
+32 281 40 14	text=≥ 120 ° lines=1
+355 269 15 18	text=— lines=1
+16 316 370 46	text=Eigene Metriken werden nicht mit Health Connect synchronisiert. In die Zusammenhangs-Analyse fließen sie nur ein, wenn du das bei der Metrik einschaltest. lines=3
+137 74 128 20	text=Eigene Metriken lines=1
+# koreanLight
+32 136 338 44	id=customMetrics.row.grip role=button label=Griffkraft rechts, 최근 값 47.5 kg actionable=True actions=['삭제', '편집']
+32 196 338 44	id=customMetrics.row.ferritin role=button label=Trinkmenge, 최근 값 1.4 l actionable=True actions=['삭제', '편집']
+32 256 338 44	id=customMetrics.row.empty role=button label=Schulterbeweglichkeit, 아직 값 없음 actionable=True actions=['삭제', '편집']
+16 316 370 34	role=staticText label=사용자 지표는 Health Connect와 동기화되지 않아요. 지표에서 상관관계 분석을 켠 경우에만 분석에 포함돼요.
+160 71 83 25	role=staticText label=사용자 지표 heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+342 62 44 44	id=customMetric.list.add role=button label=새 지표 actionable=True
+32 139 112 18	text=Griffkraft rechts lines=1
+32 159 94 18	text=2026년 11월 29일 lines=1
+315 139 55 18	text=47.5 kg lines=1
+333 159 37 18	text=범위 내 lines=1
+32 199 84 18	text=Trinkmenge lines=1
+32 219 95 18	text=2026년 11월 30일 lines=1
+338 199 32 18	text=1.4 l lines=1
+322 219 48 18	text=목표 미만 lines=1
+32 261 156 18	text=Schulterbeweglichkeit lines=1
+32 281 40 14	text=≥ 120 ° lines=1
+355 269 15 18	text=— lines=1
+16 316 370 34	text=사용자 지표는 Health Connect와 동기화되지 않아요. 지표에서 상관관계 분석을 켠 경우에만 분석에 포함돼요. lines=2
+160 71 83 25	text=사용자 지표 lines=1

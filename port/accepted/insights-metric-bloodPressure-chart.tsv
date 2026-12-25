@@ -2,12 +2,7 @@
 16 -334 235 41	id=insights.page.header.title.bloodPressure role=staticText label=Blood pressure heading=True
 342 -334 44 44	id=insights.metric.info.bloodPressure role=button label=About Blood pressure actionable=True
 16 -266 370 20	role=staticText label=Last measurement heading=True
-32 -222 125 41	role=staticText label=120/75
-161 -204 45 18	role=staticText label=mmHg
-249 -222 121 22	role=other label=Delta to the previous period: -3.4 mmHg, a good direction for you
-32 -173 157 14	role=staticText label=Monday, Nov 30 at 7:30 AM
-32 -151 338 30	id=insights.metric.bp.derived role=staticText label=Derived: pulse pressure 45 mmHg, mean pressure 90 mmHg
-32 -111 338 14	role=other label=1 year ago: 126.4 mmHg, change -4.8 mmHg
+16 -238 370 158	id=measurement.background role=button label=120/75, mmHg, Delta to the previous period: -3.4 mmHg, a good direction for you, Monday, Nov 30 at 7:30 AM, Derived: pulse pressure 45 mmHg, mean pressure 90 mmHg, 1 year ago: 126.4 mmHg, change -4.8 mmHg value=Collapsed actionable=True
 16 -64 370 162	id=insights.metric.statusCard.bloodPressure role=other label=Blood pressure. ESH 2023. High-normal. Category from your home readings, not a diagnosis.. 122/78 mmHg
 32 -44 89 14	role=staticText label=Blood pressure
 129 -48 70 22	id=sources.bpClassification role=button label=Sources and method actionable=True
@@ -189,12 +184,7 @@
 16 -1337 184 49	id=insights.page.header.title.bloodPressure role=staticText label=Blutdruck heading=True
 322 -1279 64 64	id=insights.metric.info.bloodPressure role=button label=Info zu Blutdruck actionable=True
 16 -1191 370 35	role=staticText label=Letzte Messung heading=True
-32 -1133 151 49	role=staticText label=120/75
-187 -1119 78 32	role=staticText label=mmHg
-32 -1079 207 37	role=other label=Delta zum vorherigen Zeitraum: -3,4 mmHg, gute Richtung für dich
-32 -1035 247 29	role=staticText label=Montag, 30. Nov., 07:30
-32 -998 338 61	id=insights.metric.bp.derived role=staticText label=Abgeleitet: Pulsdruck 45 mmHg, Mitteldruck 90 mmHg
-32 -927 338 61	role=other label=Vor 1 Jahr: 126,4 mmHg, Veränderung -4,8 mmHg
+16 -1149 370 298	id=measurement.background role=button label=120/75, mmHg, Delta zum vorherigen Zeitraum: -3,4 mmHg, gute Richtung für dich, Montag, 30. Nov., 07:30, Abgeleitet: Pulsdruck 45 mmHg, Mitteldruck 90 mmHg, Vor 1 Jahr: 126,4 mmHg, Veränderung -4,8 mmHg value=Eingeklappt actionable=True
 16 -835 370 423	id=insights.metric.statusCard.bloodPressure role=other label=Blutdruck. ESH 2023. Hoch-normal. Kategorie aus deinen Heimmessungen, keine Diagnose.. 122/78 mmHg
 32 -815 106 29	role=staticText label=Blutdruck
 146 -818 132 37	id=sources.bpClassification role=button label=Quellen und Methode actionable=True
@@ -256,7 +246,7 @@
 78 1893 120 26	role=staticText label=Gewicht (kg)
 16 1947 358 29	id=insights.correlations.disclaimer role=staticText label=Zusammenhänge, keine Ursachen.
 16 1976 105 37	id=sources.correlations role=button label=Quellen und Methode actionable=True
-32 2037 338 99	role=button label=Alle Messungen anzeigen, 30 Einträge im Zeitraum actionable=True
+32 2037 338 63	role=button label=Alle Messungen anzeigen, 30 Einträge im Zeitraum actionable=True
 147 789 107 35	role=button label=Zeitraum value=Monat actionable=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 16 -1337 184 49	text=Blutdruck
@@ -352,19 +342,14 @@
 78 1893 120 26	text=Gewicht (kg) lines=1
 16 1947 358 29	text=Zusammenhänge, keine Ursachen. lines=1
 42 1980 79 29	text=Quellen lines=1
-32 2037 301 68	text=Alle Messungen anzeigen lines=2
-32 2107 249 29	text=30 Einträge im Zeitraum lines=1
+32 2037 305 32	text=Alle Messungen anzeigen lines=1
+32 2071 249 29	text=30 Einträge im Zeitraum lines=1
 147 789 79 35	text=Monat lines=1
 # germanLight
 16 -334 151 41	id=insights.page.header.title.bloodPressure role=staticText label=Blutdruck heading=True
 342 -334 44 44	id=insights.metric.info.bloodPressure role=button label=Info zu Blutdruck actionable=True
 16 -266 370 20	role=staticText label=Letzte Messung heading=True
-32 -222 125 41	role=staticText label=120/75
-161 -204 45 18	role=staticText label=mmHg
-249 -222 121 22	role=other label=Delta zum vorherigen Zeitraum: -3,4 mmHg, gute Richtung für dich
-32 -173 136 14	role=staticText label=Montag, 30. Nov., 07:30
-32 -151 307 14	id=insights.metric.bp.derived role=staticText label=Abgeleitet: Pulsdruck 45 mmHg, Mitteldruck 90 mmHg
-32 -127 338 14	role=other label=Vor 1 Jahr: 126,4 mmHg, Veränderung -4,8 mmHg
+16 -238 370 142	id=measurement.background role=button label=120/75, mmHg, Delta zum vorherigen Zeitraum: -3,4 mmHg, gute Richtung für dich, Montag, 30. Nov., 07:30, Abgeleitet: Pulsdruck 45 mmHg, Mitteldruck 90 mmHg, Vor 1 Jahr: 126,4 mmHg, Veränderung -4,8 mmHg value=Eingeklappt actionable=True
 16 -80 370 178	id=insights.metric.statusCard.bloodPressure role=other label=Blutdruck. ESH 2023. Hoch-normal. Kategorie aus deinen Heimmessungen, keine Diagnose.. 122/78 mmHg
 32 -60 57 14	role=staticText label=Blutdruck
 97 -64 70 22	id=sources.bpClassification role=button label=Quellen und Methode actionable=True
@@ -546,12 +531,7 @@
 16 -391 63 50	id=insights.page.header.title.bloodPressure role=staticText label=혈압 heading=True
 342 -391 44 44	id=insights.metric.info.bloodPressure role=button label=혈압 정보 actionable=True
 16 -317 370 25	role=staticText label=마지막 측정 heading=True
-32 -268 125 41	role=staticText label=120/75
-161 -250 45 18	role=staticText label=mmHg
-241 -268 129 26	role=other label=이전 기간 대비 변화: -3.4 mmHg, 나에게 좋은 방향
-32 -220 142 18	role=staticText label=11월 30일 월요일 오전 7:30
-32 -194 247 18	id=insights.metric.bp.derived role=staticText label=계산값: 맥압 45 mmHg, 평균 동맥압 90 mmHg
-32 -166 338 18	role=other label=1년 전: 126.4 mmHg, 변화 -4.8 mmHg
+16 -284 370 153	id=measurement.background role=button label=120/75, mmHg, 이전 기간 대비 변화: -3.4 mmHg, 나에게 좋은 방향, 11월 30일 월요일 오전 7:30, 계산값: 맥압 45 mmHg, 평균 동맥압 90 mmHg, 1년 전: 126.4 mmHg, 변화 -4.8 mmHg value=접힘 actionable=True
 16 -116 370 180	id=insights.metric.statusCard.bloodPressure role=other label=혈압. ESH 2023. 정상 상위. 가정 측정값으로 정한 분류이며, 진단이 아니에요.. 122/78 mmHg
 32 -96 23 18	role=staticText label=혈압
 63 -97 70 22	id=sources.bpClassification role=button label=출처 및 방법 actionable=True

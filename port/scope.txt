@@ -12,6 +12,19 @@ HealthLog/Screens/Insights/InsightsPageHead.swift
 HealthLog/Screens/Shared/ClockTimeText.swift
 HealthLog/Screens/Shared/RelatedRecordsSection.swift
 
+# Measurements, their form and the metrics of a person's own
+HealthLog/Screens/CustomMetrics/*.swift
+HealthLog/Screens/Measure/*.swift
+HealthLog/Screens/Measurements/*.swift
+HealthLog/Models/ReadingOrigin.swift
+HealthLog/DesignSystem/ReadingBackground.swift
+HealthLog/Screens/Shared/FormSaveGate.swift
+HealthLog/Screens/Insights/InsightsCategoryGroups.swift
+HealthLog/Screens/Insights/Sub/SleepNightDayFormatting.swift
+HealthLog/Screens/Insights/BloodPressureWeek/BloodPressureWeekModel.swift
+HealthLog/Screens/Labs/BiomarkerChart.swift
+HealthLog/Screens/Labs/LabsDateFormat.swift
+
 # The shell around them
 HealthLog/App/*.swift
 HealthLog/Screens/Capture/CapturePickerSheet.swift
@@ -201,9 +214,6 @@ later S0 101: HealthLog/App/*.swift
 later S2 55: HealthLog/Screens/Dashboard/*.swift
 later S2 21: HealthLog/Screens/Timeline/*.swift
 later S3 1: HealthLog/Screens/Capture/*.swift
-later S3 6: HealthLog/Screens/CustomMetrics/*.swift
-later S3 7: HealthLog/Screens/Measure/*.swift
-later S3 13: HealthLog/Screens/Measurements/*.swift
 later S4 31: HealthLog/Screens/Notifications/*.swift
 later S4 15: HealthLog/LiveActivity/*.swift
 later S5 9: HealthLog/Screens/PersonalSettings/*.swift

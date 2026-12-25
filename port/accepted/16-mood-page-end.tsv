@@ -8,7 +8,7 @@
 205 -627 181 53	role=other label=Entries 85 in 1 year
 16 -542 370 20	role=staticText label=Trend heading=True
 32 -498 338 220	role=other label=Mood trend
-338 -433 32 13	role=other label=Reference line value=3.5, Ø 3.5
+338 -433 32 13	role=other label=Reference line value=3.53, Ø 3.5
 36 -323 32 14	role=staticText label=Awful
 51 -404 17 14	role=staticText label=OK
 37 -485 31 14	role=staticText label=Great
@@ -494,7 +494,7 @@
 205 -1782 181 96	role=other label=Einträge 85 in 1 Jahr
 16 -1654 370 35	role=staticText label=Verlauf heading=True
 32 -1596 338 220	role=other label=Stimmungsverlauf
-314 -1550 56 26	role=other label=Referenzlinie value=3,5, Ø 3,5
+314 -1550 56 26	role=other label=Referenzlinie value=3,53, Ø 3,5
 36 -1442 68 29	role=staticText label=Lausig
 71 -1516 33 29	role=staticText label=OK
 43 -1591 62 29	role=staticText label=Super
@@ -960,7 +960,7 @@
 205 -685 181 53	role=other label=Einträge 85 in 1 Jahr
 16 -600 370 20	role=staticText label=Verlauf heading=True
 32 -556 338 220	role=other label=Stimmungsverlauf
-338 -491 32 13	role=other label=Referenzlinie value=3,5, Ø 3,5
+338 -491 32 13	role=other label=Referenzlinie value=3,53, Ø 3,5
 36 -381 37 14	role=staticText label=Lausig
 56 -462 17 14	role=staticText label=OK
 40 -543 33 14	role=staticText label=Super
@@ -1446,7 +1446,7 @@
 205 -702 181 60	role=other label=기록 85 1년 후
 16 -610 370 25	role=staticText label=추이 heading=True
 32 -561 338 220	role=other label=기분 추세
-326 -502 44 16	role=other label=기준선 value=3.5, 평균 3.5
+326 -502 44 16	role=other label=기준선 value=3.53, 평균 3.5
 36 -392 48 18	role=staticText label=아주 나쁨
 62 -471 23 18	role=staticText label=보통
 36 -551 48 18	role=staticText label=아주 좋음

@@ -132,9 +132,9 @@
 32 2287 109 32	text=Trainings lines=1
 32 2321 301 61	text=Trainings aus Health Connect lines=2
 32 2449 140 32	text=Messungen lines=1
-32 2483 301 61	text=Alle Messwerte, neueste zuerst lines=2
+32 2483 307 61	text=Alle Messwerte, neueste zuerst lines=2
 40 498 227 32	text=Messwert erfassen lines=1
-40 532 285 61	text=Gewicht, Blutdruck, Puls und mehr lines=2
+40 532 322 61	text=Gewicht, Blutdruck, Puls und mehr lines=2
 40 659 228 32	text=Einnahme erfassen lines=1
 40 694 284 29	text=Heutige Einnahme abhaken lines=1
 40 789 233 32	text=Stimmung erfassen lines=1

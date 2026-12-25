@@ -29,5 +29,6 @@ internal suspend fun MeasurementsRepository.Companion.fetchListRows(
         // The size of the page, not of what could be read: a skipped row took a place as well.
         offset += maxOf(1, page.meta?.limit ?: page.measurements.size)
     }
-    return rows
+    // A reading that came in between two pages moves the last row of one to the head of the next.
+    return rows.distinctBy { it.id }
 }

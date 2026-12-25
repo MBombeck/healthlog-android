@@ -85,6 +85,96 @@ class CustomMetricsStoreTests : StoreTest() {
         assertNull(store.lastError)
     }
 
+    // MARK: - More values than one page holds
+
+    /** The values of the server, the newest first, answered in pages. */
+    private fun paged(ids: MutableList<String>, before: (offset: Int) -> Unit = {}): CustomMetricsStore = store().also {
+        val list = server.answer
+        server.answer = { request ->
+            if (request.method != "GET" || !request.url.encodedPath.endsWith("/entries")) {
+                list(request)
+            } else {
+                val offset = request.url.queryParameter("offset")!!.toInt()
+                before(offset)
+                val rows = ids.drop(offset).take(CustomMetricsStore.entriesPageSize).joinToString(",") { id ->
+                    """{"id":"$id","customMetricId":"m","value":3,"unit":"kg","measuredAt":"${java.time.Instant.parse("2026-01-01T08:00:00Z").plusSeconds(id.drop(1).toLong() * 60)}"}"""
+                }
+                Answer.data("""{"entries":[$rows],"meta":{"total":${ids.size},"limit":500,"offset":$offset}}""")
+            }
+        }
+    }
+
+    private fun values(count: Int) = (count downTo 1).mapTo(mutableListOf()) { "v$it" }
+
+    @Test
+    fun `the next page follows the first`() = onMain {
+        val ids = values(520)
+        val store = paged(ids)
+        store.loadEntries("m")
+        store.loadMoreEntries("m")
+        assertEquals(ids, store.values)
+        assertFalse(store.hasMoreEntries("m"))
+        assertEquals("the first is not asked again", 2, server.asked.size)
+    }
+
+    @Test
+    fun `a value logged elsewhere meanwhile is shown, and none stands there twice`() = onMain {
+        val ids = values(520)
+        val store = paged(ids)
+        store.loadEntries("m")
+        ids.add(0, "v521")
+        store.loadMoreEntries("m")
+        assertEquals(ids, store.values)
+        assertEquals(521, store.entryTotalByMetric["m"])
+        assertFalse(store.hasMoreEntries("m"))
+    }
+
+    @Test
+    fun `a value deleted elsewhere meanwhile leaves no gap, also where another came for it`() = onMain {
+        val ids = values(520)
+        val store = paged(ids)
+        store.loadEntries("m")
+        ids.remove("v300")
+        store.loadMoreEntries("m")
+        assertEquals(ids, store.values)
+
+        val others = values(1200)
+        val second = paged(others)
+        second.loadEntries("m")
+        others.remove("v900")
+        others.add(0, "v1201")
+        second.loadMoreEntries("m")
+        others.add(0, "v1202")
+        second.loadMoreEntries("m")
+        assertEquals(others, second.values)
+    }
+
+    @Test
+    fun `a value that waits for the server is not counted into the page and stays`() = onMain {
+        val ids = values(520)
+        val store = paged(ids)
+        store.loadEntries("m")
+        writeStatus = 503
+        assertTrue(store.createEntry("m", CustomMetricEntryCreate(9.0, "2026-11-25T08:00:00Z", null)))
+        store.loadMoreEntries("m")
+        assertTrue(store.values.first().startsWith("optimistic-"))
+        assertEquals(ids, store.values.drop(1))
+        assertEquals(521, store.entryTotalByMetric["m"])
+    }
+
+    @Test
+    fun `a page that comes after the sign-out is dropped`() = onMain {
+        val latch = CountDownLatch(1)
+        val store = paged(values(520)) { offset -> if (offset > 0) latch.await(20, TimeUnit.SECONDS) }
+        store.loadEntries("m")
+        val more = launch { store.loadMoreEntries("m") }
+        while (server.asked.size < 2) kotlinx.coroutines.delay(5)
+        store.clearOnLogout()
+        latch.countDown()
+        more.join()
+        assertTrue(store.values.isEmpty())
+    }
+
     @Test
     fun `a refused deletion brings the value back, a name in use is told apart`() = onMain {
         val store = store()

@@ -15,6 +15,13 @@ sealed class CacheKey(
     /** Seconds a row counts as fresh. */
     val staleAfter: Double,
 ) {
+    /**
+     * After a change the row only counts as old and stays readable. Without a connection the page of the medications
+     * would otherwise say that there are none, after a dose was taken back and the app started again.
+     */
+    val outlivesChange: Boolean
+        get() = this == MedicationsList
+
     data class DashboardSummary(val day: String) : CacheKey("dashboardSummary:$day", 45.0)
     data object HealthScore : CacheKey("healthScore", 60.0)
     data object InsightsComprehensive : CacheKey("insightsComprehensive", 60.0)

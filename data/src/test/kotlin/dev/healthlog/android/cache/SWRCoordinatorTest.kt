@@ -64,6 +64,17 @@ class SWRCoordinatorTest {
         assertEquals(listOf(SWRState.Cached(listOf("a"), age = 3600.0)), read("b"))
     }
 
+    /** The medications: a list that is gone reads as "none" to somebody without a connection. */
+    @Test
+    fun `after a change the list is old but still there`() = runBlocking {
+        read("a")
+        swr.invalidate(listOf(key, CacheKey.HealthScore))
+        assertEquals(SWRState.Fresh(listOf("b")), read("b").last())
+        swr.invalidate(listOf(key))
+        connection.online = false
+        assertEquals(listOf(SWRState.Cached(listOf("b"), age = 61.0)), read("c"))
+    }
+
     @Test
     fun `a failure keeps the last answer in view`() = runBlocking {
         read("a")

@@ -47,48 +47,48 @@
  },
  "alarm": {
   "bold": {
-   "baseline": 25,
-   "height": 120.5,
+   "baseline": 23,
+   "height": 124,
    "ink": [
     9,
     8,
-    113,
-    112
+    105,
+    114
    ],
-   "width": 120.5
+   "width": 112.5
   },
   "medium": {
-   "baseline": 23.5,
-   "height": 118,
+   "baseline": 21,
+   "height": 120.5,
    "ink": [
-    9,
     8,
-    110,
-    109
+    8,
+    103,
+    111
    ],
-   "width": 118
+   "width": 111.5
   },
   "regular": {
-   "baseline": 23,
-   "height": 117,
+   "baseline": 20,
+   "height": 118.5,
    "ink": [
     9,
-    8,
-    109,
-    108
-   ],
-   "width": 117
-  },
-  "semibold": {
-   "baseline": 24,
-   "height": 119,
-   "ink": [
     9,
-    8,
-    111,
+    103,
     110
    ],
-   "width": 119
+   "width": 110.5
+  },
+  "semibold": {
+   "baseline": 21.5,
+   "height": 122,
+   "ink": [
+    9,
+    8,
+    104,
+    112
+   ],
+   "width": 112
   }
  },
  "allergens": {
@@ -415,48 +415,48 @@
  },
  "arrow.clockwise.heart": {
   "bold": {
-   "baseline": 25,
-   "height": 120.5,
+   "baseline": 22,
+   "height": 111.5,
    "ink": [
+    13,
     9,
-    8,
-    113,
-    112
+    115,
+    104
    ],
-   "width": 120.5
+   "width": 127
   },
   "medium": {
-   "baseline": 23.5,
-   "height": 118,
+   "baseline": 20.5,
+   "height": 108.5,
    "ink": [
+    13,
     9,
-    8,
-    110,
-    109
+    112,
+    101
    ],
-   "width": 118
+   "width": 124
   },
   "regular": {
-   "baseline": 23,
-   "height": 117,
+   "baseline": 19.5,
+   "height": 107,
    "ink": [
-    9,
+    13,
     8,
-    109,
-    108
+    110,
+    98
    ],
-   "width": 117
+   "width": 122
   },
   "semibold": {
-   "baseline": 24,
-   "height": 119,
+   "baseline": 21,
+   "height": 110,
    "ink": [
-    9,
+    13,
     8,
-    111,
-    110
+    113,
+    101
    ],
-   "width": 119
+   "width": 125
   }
  },
  "arrow.counterclockwise": {
@@ -599,94 +599,94 @@
  },
  "arrow.down.doc": {
   "bold": {
-   "baseline": 25,
-   "height": 120.5,
+   "baseline": 27,
+   "height": 124.5,
    "ink": [
-    9,
+    13,
     8,
-    113,
-    112
+    100,
+    116
    ],
-   "width": 120.5
+   "width": 112
   },
   "medium": {
-   "baseline": 23.5,
-   "height": 118,
+   "baseline": 26,
+   "height": 123,
    "ink": [
-    9,
+    13,
     8,
-    110,
-    109
+    97,
+    114
    ],
-   "width": 118
+   "width": 109
   },
   "regular": {
-   "baseline": 23,
-   "height": 117,
+   "baseline": 25.5,
+   "height": 122,
    "ink": [
-    9,
+    13,
     8,
-    109,
-    108
+    96,
+    113
    ],
-   "width": 117
+   "width": 107.5
   },
   "semibold": {
-   "baseline": 24,
-   "height": 119,
+   "baseline": 26.5,
+   "height": 123.5,
    "ink": [
-    9,
+    13,
     8,
-    111,
-    110
+    98,
+    115
    ],
-   "width": 119
+   "width": 110
   }
  },
  "arrow.down.heart": {
   "bold": {
-   "baseline": 25,
-   "height": 120.5,
+   "baseline": 22,
+   "height": 111.5,
    "ink": [
+    13,
     9,
-    8,
-    113,
-    112
+    115,
+    104
    ],
-   "width": 120.5
+   "width": 127
   },
   "medium": {
-   "baseline": 23.5,
-   "height": 118,
+   "baseline": 20.5,
+   "height": 108.5,
    "ink": [
+    13,
     9,
-    8,
-    110,
-    109
+    112,
+    101
    ],
-   "width": 118
+   "width": 124
   },
   "regular": {
-   "baseline": 23,
-   "height": 117,
+   "baseline": 19.5,
+   "height": 107,
    "ink": [
-    9,
+    13,
     8,
-    109,
-    108
+    110,
+    98
    ],
-   "width": 117
+   "width": 122
   },
   "semibold": {
-   "baseline": 24,
-   "height": 119,
+   "baseline": 21,
+   "height": 110,
    "ink": [
-    9,
+    13,
     8,
-    111,
-    110
+    113,
+    101
    ],
-   "width": 119
+   "width": 125
   }
  },
  "arrow.forward": {
@@ -737,48 +737,48 @@
  },
  "arrow.left.arrow.right": {
   "bold": {
-   "baseline": 25,
-   "height": 120.5,
+   "baseline": 33,
+   "height": 137,
    "ink": [
-    9,
+    13,
     8,
-    113,
-    112
+    110,
+    128
+   ],
+   "width": 123
+  },
+  "medium": {
+   "baseline": 32,
+   "height": 134,
+   "ink": [
+    12,
+    8,
+    108,
+    125
    ],
    "width": 120.5
   },
-  "medium": {
-   "baseline": 23.5,
-   "height": 118,
-   "ink": [
-    9,
-    8,
-    110,
-    109
-   ],
-   "width": 118
-  },
   "regular": {
-   "baseline": 23,
-   "height": 117,
+   "baseline": 31,
+   "height": 132.5,
    "ink": [
+    12,
     9,
-    8,
-    109,
-    108
+    107,
+    125
    ],
-   "width": 117
+   "width": 119.5
   },
   "semibold": {
-   "baseline": 24,
-   "height": 119,
+   "baseline": 32.5,
+   "height": 135.5,
    "ink": [
-    9,
+    13,
     8,
-    111,
-    110
+    109,
+    127
    ],
-   "width": 119
+   "width": 121.5
   }
  },
  "arrow.right": {
@@ -875,48 +875,48 @@
  },
  "arrow.triangle.merge": {
   "bold": {
-   "baseline": 25,
-   "height": 120.5,
+   "baseline": 25.5,
+   "height": 122,
    "ink": [
+    13,
     9,
-    8,
-    113,
-    112
+    76,
+    113
    ],
-   "width": 120.5
+   "width": 88
   },
   "medium": {
-   "baseline": 23.5,
-   "height": 118,
+   "baseline": 22.5,
+   "height": 116.5,
    "ink": [
+    13,
     9,
-    8,
-    110,
-    109
-   ],
-   "width": 118
-  },
-  "regular": {
-   "baseline": 23,
-   "height": 117,
-   "ink": [
-    9,
-    8,
-    109,
+    73,
     108
    ],
-   "width": 117
+   "width": 85
+  },
+  "regular": {
+   "baseline": 21,
+   "height": 113.5,
+   "ink": [
+    13,
+    8,
+    72,
+    105
+   ],
+   "width": 83.5
   },
   "semibold": {
-   "baseline": 24,
+   "baseline": 23.5,
    "height": 119,
    "ink": [
+    13,
     9,
-    8,
-    111,
+    75,
     110
    ],
-   "width": 119
+   "width": 86.5
   }
  },
  "arrow.up": {
@@ -967,48 +967,48 @@
  },
  "arrow.up.and.down": {
   "bold": {
-   "baseline": 25,
-   "height": 120.5,
-   "ink": [
-    9,
-    8,
-    113,
-    112
-   ],
-   "width": 120.5
-  },
-  "medium": {
-   "baseline": 23.5,
-   "height": 118,
-   "ink": [
-    9,
-    8,
-    110,
-    109
-   ],
-   "width": 118
-  },
-  "regular": {
    "baseline": 23,
-   "height": 117,
+   "height": 116.5,
    "ink": [
-    9,
+    13,
     8,
-    109,
+    77,
     108
    ],
-   "width": 117
+   "width": 89
+  },
+  "medium": {
+   "baseline": 22,
+   "height": 114.5,
+   "ink": [
+    13,
+    9,
+    75,
+    107
+   ],
+   "width": 87
+  },
+  "regular": {
+   "baseline": 21.5,
+   "height": 113.5,
+   "ink": [
+    12,
+    8,
+    73,
+    105
+   ],
+   "width": 85.5
   },
   "semibold": {
-   "baseline": 24,
-   "height": 119,
+   "baseline": 22.5,
+   "height": 115.5,
    "ink": [
+    13,
     9,
-    8,
-    111,
-    110
+    76,
+    108
    ],
-   "width": 119
+   "width": 88
   }
  },
  "arrow.up.circle": {
@@ -1059,94 +1059,94 @@
  },
  "arrow.up.doc": {
   "bold": {
-   "baseline": 25,
-   "height": 120.5,
+   "baseline": 27,
+   "height": 124.5,
    "ink": [
-    9,
+    13,
     8,
-    113,
-    112
+    100,
+    116
    ],
-   "width": 120.5
+   "width": 112
   },
   "medium": {
-   "baseline": 23.5,
-   "height": 118,
+   "baseline": 26,
+   "height": 123,
    "ink": [
-    9,
+    13,
     8,
-    110,
-    109
+    97,
+    114
    ],
-   "width": 118
+   "width": 109
   },
   "regular": {
-   "baseline": 23,
-   "height": 117,
+   "baseline": 25.5,
+   "height": 122,
    "ink": [
-    9,
+    13,
     8,
-    109,
-    108
+    96,
+    113
    ],
-   "width": 117
+   "width": 107.5
   },
   "semibold": {
-   "baseline": 24,
-   "height": 119,
+   "baseline": 26.5,
+   "height": 123.5,
    "ink": [
-    9,
+    13,
     8,
-    111,
-    110
+    98,
+    115
    ],
-   "width": 119
+   "width": 110
   }
  },
  "arrow.up.doc.fill": {
   "bold": {
-   "baseline": 25,
-   "height": 120.5,
+   "baseline": 27,
+   "height": 124.5,
    "ink": [
-    9,
+    13,
     8,
-    113,
-    112
+    100,
+    116
    ],
-   "width": 120.5
+   "width": 112
   },
   "medium": {
-   "baseline": 23.5,
-   "height": 118,
+   "baseline": 26,
+   "height": 123,
    "ink": [
-    9,
+    13,
     8,
-    110,
-    109
+    97,
+    114
    ],
-   "width": 118
+   "width": 109
   },
   "regular": {
-   "baseline": 23,
-   "height": 117,
+   "baseline": 25.5,
+   "height": 122,
    "ink": [
-    9,
+    13,
     8,
-    109,
-    108
+    96,
+    113
    ],
-   "width": 117
+   "width": 107.5
   },
   "semibold": {
-   "baseline": 24,
-   "height": 119,
+   "baseline": 26.5,
+   "height": 123.5,
    "ink": [
-    9,
+    13,
     8,
-    111,
-    110
+    98,
+    115
    ],
-   "width": 119
+   "width": 110
   }
  },
  "arrow.up.forward.app.fill": {
@@ -1243,48 +1243,48 @@
  },
  "arrow.up.heart": {
   "bold": {
-   "baseline": 25,
-   "height": 120.5,
+   "baseline": 22,
+   "height": 111.5,
    "ink": [
+    13,
     9,
-    8,
-    113,
-    112
+    115,
+    104
    ],
-   "width": 120.5
+   "width": 127
   },
   "medium": {
-   "baseline": 23.5,
-   "height": 118,
+   "baseline": 20.5,
+   "height": 108.5,
    "ink": [
+    13,
     9,
-    8,
-    110,
-    109
+    112,
+    101
    ],
-   "width": 118
+   "width": 124
   },
   "regular": {
-   "baseline": 23,
-   "height": 117,
+   "baseline": 19.5,
+   "height": 107,
    "ink": [
-    9,
+    13,
     8,
-    109,
-    108
+    110,
+    98
    ],
-   "width": 117
+   "width": 122
   },
   "semibold": {
-   "baseline": 24,
-   "height": 119,
+   "baseline": 21,
+   "height": 110,
    "ink": [
-    9,
+    13,
     8,
-    111,
-    110
+    113,
+    101
    ],
-   "width": 119
+   "width": 125
   }
  },
  "arrow.up.left.and.arrow.down.right": {
@@ -1657,48 +1657,48 @@
  },
  "bandage.fill": {
   "bold": {
-   "baseline": 25,
-   "height": 120.5,
+   "baseline": 28,
+   "height": 127,
    "ink": [
-    9,
-    8,
-    113,
-    112
+    12,
+    11,
+    116,
+    115
    ],
-   "width": 120.5
+   "width": 126.5
   },
   "medium": {
-   "baseline": 23.5,
-   "height": 118,
+   "baseline": 27,
+   "height": 124.5,
    "ink": [
-    9,
-    8,
-    110,
-    109
+    12,
+    11,
+    113,
+    113
    ],
-   "width": 118
+   "width": 124
   },
   "regular": {
-   "baseline": 23,
-   "height": 117,
+   "baseline": 26,
+   "height": 123,
    "ink": [
-    9,
-    8,
-    109,
-    108
+    12,
+    11,
+    112,
+    111
    ],
-   "width": 117
+   "width": 123
   },
   "semibold": {
-   "baseline": 24,
-   "height": 119,
+   "baseline": 27.5,
+   "height": 125.5,
    "ink": [
-    9,
-    8,
-    111,
-    110
+    12,
+    12,
+    114,
+    115
    ],
-   "width": 119
+   "width": 125
   }
  },
  "banknote": {
@@ -1887,48 +1887,48 @@
  },
  "battery.75percent": {
   "bold": {
-   "baseline": 25,
-   "height": 120.5,
+   "baseline": 9.5,
+   "height": 89.5,
    "ink": [
+    13,
     9,
-    8,
-    113,
-    112
+    169,
+    82
    ],
-   "width": 120.5
+   "width": 180.5
   },
   "medium": {
-   "baseline": 23.5,
-   "height": 118,
+   "baseline": 7.5,
+   "height": 85.5,
    "ink": [
-    9,
+    13,
     8,
-    110,
-    109
+    162,
+    77
    ],
-   "width": 118
+   "width": 173.5
   },
   "regular": {
-   "baseline": 23,
-   "height": 117,
+   "baseline": 6.5,
+   "height": 83.5,
    "ink": [
-    9,
+    13,
     8,
-    109,
-    108
+    158,
+    75
    ],
-   "width": 117
+   "width": 170
   },
   "semibold": {
-   "baseline": 24,
-   "height": 119,
+   "baseline": 8,
+   "height": 87,
    "ink": [
-    9,
+    13,
     8,
-    111,
-    110
+    165,
+    78
    ],
-   "width": 119
+   "width": 176.5
   }
  },
  "bed.double": {
@@ -2071,48 +2071,48 @@
  },
  "bell.badge": {
   "bold": {
-   "baseline": 25,
-   "height": 120.5,
+   "baseline": 25.5,
+   "height": 128,
    "ink": [
     9,
-    8,
-    113,
-    112
+    14,
+    108,
+    119
    ],
-   "width": 120.5
+   "width": 117.5
   },
   "medium": {
-   "baseline": 23.5,
-   "height": 118,
+   "baseline": 24.5,
+   "height": 126,
    "ink": [
-    9,
-    8,
-    110,
-    109
+    10,
+    15,
+    106,
+    117
    ],
-   "width": 118
+   "width": 115
   },
   "regular": {
-   "baseline": 23,
-   "height": 117,
+   "baseline": 23.5,
+   "height": 125,
    "ink": [
-    9,
-    8,
-    109,
-    108
+    11,
+    15,
+    103,
+    116
    ],
-   "width": 117
+   "width": 113
   },
   "semibold": {
-   "baseline": 24,
-   "height": 119,
+   "baseline": 25,
+   "height": 127,
    "ink": [
-    9,
-    8,
-    111,
-    110
+    10,
+    14,
+    107,
+    118
    ],
-   "width": 119
+   "width": 116
   }
  },
  "bell.badge.fill": {
@@ -2439,48 +2439,48 @@
  },
  "bolt.heart": {
   "bold": {
-   "baseline": 25,
-   "height": 120.5,
+   "baseline": 22,
+   "height": 111.5,
    "ink": [
+    13,
     9,
-    8,
-    113,
-    112
+    115,
+    104
    ],
-   "width": 120.5
+   "width": 127
   },
   "medium": {
-   "baseline": 23.5,
-   "height": 118,
+   "baseline": 20.5,
+   "height": 108.5,
    "ink": [
+    13,
     9,
-    8,
-    110,
-    109
+    112,
+    101
    ],
-   "width": 118
+   "width": 124
   },
   "regular": {
-   "baseline": 23,
-   "height": 117,
+   "baseline": 19.5,
+   "height": 107,
    "ink": [
-    9,
+    13,
     8,
-    109,
-    108
+    110,
+    98
    ],
-   "width": 117
+   "width": 122
   },
   "semibold": {
-   "baseline": 24,
-   "height": 119,
+   "baseline": 21,
+   "height": 110,
    "ink": [
-    9,
+    13,
     8,
-    111,
-    110
+    113,
+    101
    ],
-   "width": 119
+   "width": 125
   }
  },
  "bolt.heart.fill": {
@@ -2899,94 +2899,94 @@
  },
  "bubble.left.and.bubble.right": {
   "bold": {
-   "baseline": 25,
-   "height": 120.5,
+   "baseline": 31,
+   "height": 132.5,
    "ink": [
+    13,
     9,
-    8,
-    113,
-    112
+    162,
+    125
    ],
-   "width": 120.5
+   "width": 173.5
   },
   "medium": {
-   "baseline": 23.5,
-   "height": 118,
+   "baseline": 30,
+   "height": 130.5,
    "ink": [
-    9,
+    13,
     8,
-    110,
-    109
+    157,
+    122
    ],
-   "width": 118
+   "width": 168.5
   },
   "regular": {
-   "baseline": 23,
-   "height": 117,
+   "baseline": 29,
+   "height": 129,
    "ink": [
-    9,
+    13,
     8,
-    109,
-    108
+    154,
+    120
    ],
-   "width": 117
+   "width": 165.5
   },
   "semibold": {
-   "baseline": 24,
-   "height": 119,
+   "baseline": 30.5,
+   "height": 131.5,
    "ink": [
-    9,
+    12,
     8,
-    111,
-    110
+    158,
+    123
    ],
-   "width": 119
+   "width": 170.5
   }
  },
  "bubble.left.and.text.bubble.right": {
   "bold": {
-   "baseline": 25,
-   "height": 120.5,
+   "baseline": 31,
+   "height": 132.5,
    "ink": [
+    13,
     9,
-    8,
-    113,
-    112
+    162,
+    125
    ],
-   "width": 120.5
+   "width": 173.5
   },
   "medium": {
-   "baseline": 23.5,
-   "height": 118,
+   "baseline": 30,
+   "height": 130.5,
    "ink": [
-    9,
+    13,
     8,
-    110,
-    109
+    157,
+    122
    ],
-   "width": 118
+   "width": 168.5
   },
   "regular": {
-   "baseline": 23,
-   "height": 117,
+   "baseline": 29,
+   "height": 129,
    "ink": [
-    9,
+    13,
     8,
-    109,
-    108
+    154,
+    120
    ],
-   "width": 117
+   "width": 165.5
   },
   "semibold": {
-   "baseline": 24,
-   "height": 119,
+   "baseline": 30.5,
+   "height": 131.5,
    "ink": [
-    9,
+    12,
     8,
-    111,
-    110
+    158,
+    123
    ],
-   "width": 119
+   "width": 170.5
   }
  },
  "building.2": {
@@ -3221,48 +3221,48 @@
  },
  "camera.fill": {
   "bold": {
-   "baseline": 25,
-   "height": 120.5,
+   "baseline": 20,
+   "height": 113.5,
    "ink": [
-    9,
+    12,
     8,
-    113,
-    112
+    135,
+    105
    ],
-   "width": 120.5
+   "width": 147.5
   },
   "medium": {
-   "baseline": 23.5,
-   "height": 118,
+   "baseline": 19,
+   "height": 111.5,
    "ink": [
+    13,
     9,
-    8,
-    110,
-    109
+    134,
+    104
    ],
-   "width": 118
+   "width": 146
   },
   "regular": {
-   "baseline": 23,
-   "height": 117,
+   "baseline": 18.5,
+   "height": 110.5,
    "ink": [
-    9,
+    13,
     8,
-    109,
-    108
+    133,
+    102
    ],
-   "width": 117
+   "width": 145
   },
   "semibold": {
-   "baseline": 24,
-   "height": 119,
+   "baseline": 19.5,
+   "height": 112.5,
    "ink": [
-    9,
+    13,
     8,
-    111,
-    110
+    135,
+    104
    ],
-   "width": 119
+   "width": 146.5
   }
  },
  "camera.viewfinder": {
@@ -3451,94 +3451,94 @@
  },
  "chart.bar": {
   "bold": {
-   "baseline": 25,
-   "height": 120.5,
+   "baseline": 20.5,
+   "height": 111.5,
    "ink": [
+    13,
     9,
-    8,
-    113,
-    112
+    148,
+    104
    ],
-   "width": 120.5
+   "width": 160
   },
   "medium": {
-   "baseline": 23.5,
-   "height": 118,
+   "baseline": 19.5,
+   "height": 110,
    "ink": [
-    9,
+    13,
     8,
-    110,
-    109
+    141,
+    101
    ],
-   "width": 118
+   "width": 153
   },
   "regular": {
-   "baseline": 23,
-   "height": 117,
+   "baseline": 19,
+   "height": 109,
    "ink": [
-    9,
+    12,
     8,
-    109,
-    108
+    137,
+    100
    ],
-   "width": 117
+   "width": 149.5
   },
   "semibold": {
-   "baseline": 24,
-   "height": 119,
+   "baseline": 20,
+   "height": 110.5,
    "ink": [
-    9,
+    13,
     8,
-    111,
-    110
+    144,
+    102
    ],
-   "width": 119
+   "width": 156
   }
  },
  "chart.bar.fill": {
   "bold": {
-   "baseline": 25,
-   "height": 120.5,
+   "baseline": 19.5,
+   "height": 110,
    "ink": [
-    9,
+    13,
     8,
-    113,
-    112
+    147,
+    101
    ],
-   "width": 120.5
+   "width": 158.5
   },
   "medium": {
-   "baseline": 23.5,
-   "height": 118,
+   "baseline": 19,
+   "height": 109,
    "ink": [
-    9,
+    13,
     8,
-    110,
-    109
+    140,
+    100
    ],
-   "width": 118
+   "width": 151.5
   },
   "regular": {
-   "baseline": 23,
-   "height": 117,
+   "baseline": 18.5,
+   "height": 108.5,
    "ink": [
+    13,
     9,
-    8,
-    109,
-    108
+    136,
+    101
    ],
-   "width": 117
+   "width": 148
   },
   "semibold": {
-   "baseline": 24,
-   "height": 119,
+   "baseline": 19.5,
+   "height": 109.5,
    "ink": [
-    9,
+    13,
     8,
-    111,
-    110
+    143,
+    101
    ],
-   "width": 119
+   "width": 154.5
   }
  },
  "chart.bar.xaxis": {
@@ -3589,48 +3589,48 @@
  },
  "chart.line.downtrend.xyaxis": {
   "bold": {
-   "baseline": 25,
-   "height": 120.5,
+   "baseline": 21.5,
+   "height": 113.5,
    "ink": [
-    9,
+    12,
     8,
-    113,
-    112
+    123,
+    105
    ],
-   "width": 120.5
+   "width": 136
   },
   "medium": {
-   "baseline": 23.5,
-   "height": 118,
+   "baseline": 19.5,
+   "height": 109.5,
    "ink": [
-    9,
+    13,
     8,
-    110,
-    109
+    120,
+    101
    ],
-   "width": 118
+   "width": 132.5
   },
   "regular": {
-   "baseline": 23,
-   "height": 117,
+   "baseline": 18.5,
+   "height": 107.5,
    "ink": [
-    9,
+    13,
     8,
-    109,
-    108
+    118,
+    99
    ],
-   "width": 117
+   "width": 130
   },
   "semibold": {
-   "baseline": 24,
-   "height": 119,
+   "baseline": 20.5,
+   "height": 111.5,
    "ink": [
+    13,
     9,
-    8,
-    111,
-    110
+    121,
+    104
    ],
-   "width": 119
+   "width": 133.5
   }
  },
  "chart.line.flattrend.xyaxis": {
@@ -4785,48 +4785,48 @@
  },
  "circle.grid.cross": {
   "bold": {
-   "baseline": 25,
-   "height": 120.5,
+   "baseline": 31.5,
+   "height": 134,
    "ink": [
     9,
     8,
-    113,
-    112
+    124,
+    125
    ],
-   "width": 120.5
+   "width": 132
   },
   "medium": {
-   "baseline": 23.5,
-   "height": 118,
+   "baseline": 31.5,
+   "height": 133.5,
    "ink": [
     9,
-    8,
-    110,
-    109
+    9,
+    123,
+    126
    ],
-   "width": 118
+   "width": 131
   },
   "regular": {
-   "baseline": 23,
-   "height": 117,
+   "baseline": 31,
+   "height": 133,
    "ink": [
     9,
     8,
-    109,
-    108
+    123,
+    124
    ],
-   "width": 117
+   "width": 130.5
   },
   "semibold": {
-   "baseline": 24,
-   "height": 119,
+   "baseline": 31.5,
+   "height": 133.5,
    "ink": [
     9,
-    8,
-    111,
-    110
+    9,
+    124,
+    126
    ],
-   "width": 119
+   "width": 131.5
   }
  },
  "circle.hexagongrid.fill": {
@@ -5108,47 +5108,47 @@
  "clock.badge": {
   "bold": {
    "baseline": 25,
-   "height": 120.5,
+   "height": 127,
    "ink": [
     9,
-    8,
-    113,
-    112
+    15,
+    117,
+    118
    ],
-   "width": 120.5
+   "width": 123.5
   },
   "medium": {
    "baseline": 23.5,
-   "height": 118,
+   "height": 125.5,
    "ink": [
     9,
-    8,
-    110,
-    109
+    16,
+    115,
+    118
    ],
-   "width": 118
+   "width": 121.5
   },
   "regular": {
    "baseline": 23,
-   "height": 117,
+   "height": 124.5,
    "ink": [
-    9,
     8,
-    109,
-    108
+    15,
+    113,
+    116
    ],
-   "width": 117
+   "width": 120
   },
   "semibold": {
    "baseline": 24,
-   "height": 119,
+   "height": 126,
    "ink": [
-    9,
     8,
-    111,
-    110
+    15,
+    115,
+    117
    ],
-   "width": 119
+   "width": 122
   }
  },
  "clock.badge.exclamationmark": {
@@ -5613,48 +5613,48 @@
  },
  "curlybraces": {
   "bold": {
-   "baseline": 25,
-   "height": 120.5,
+   "baseline": 25.5,
+   "height": 122,
    "ink": [
-    9,
+    13,
     8,
-    113,
-    112
+    122,
+    113
    ],
-   "width": 120.5
+   "width": 134
   },
   "medium": {
+   "baseline": 24.5,
+   "height": 119.5,
+   "ink": [
+    13,
+    8,
+    111,
+    111
+   ],
+   "width": 122.5
+  },
+  "regular": {
    "baseline": 23.5,
    "height": 118,
    "ink": [
-    9,
+    13,
     8,
-    110,
+    104,
     109
    ],
-   "width": 118
-  },
-  "regular": {
-   "baseline": 23,
-   "height": 117,
-   "ink": [
-    9,
-    8,
-    109,
-    108
-   ],
-   "width": 117
+   "width": 116
   },
   "semibold": {
-   "baseline": 24,
-   "height": 119,
+   "baseline": 25,
+   "height": 120.5,
    "ink": [
-    9,
+    13,
     8,
-    111,
-    110
+    116,
+    112
    ],
-   "width": 119
+   "width": 127.5
   }
  },
  "diamond.fill": {
@@ -5705,94 +5705,94 @@
  },
  "divide": {
   "bold": {
-   "baseline": 25,
-   "height": 120.5,
+   "baseline": 12,
+   "height": 94,
    "ink": [
-    9,
+    13,
     8,
-    113,
-    112
+    97,
+    85
    ],
-   "width": 120.5
+   "width": 109
   },
   "medium": {
-   "baseline": 23.5,
-   "height": 118,
+   "baseline": 10.5,
+   "height": 91,
    "ink": [
-    9,
+    13,
     8,
-    110,
-    109
+    95,
+    82
    ],
-   "width": 118
+   "width": 107
   },
   "regular": {
-   "baseline": 23,
-   "height": 117,
+   "baseline": 9.5,
+   "height": 89,
    "ink": [
-    9,
+    13,
     8,
-    109,
-    108
+    94,
+    80
    ],
-   "width": 117
+   "width": 106
   },
   "semibold": {
-   "baseline": 24,
-   "height": 119,
+   "baseline": 11,
+   "height": 92.5,
    "ink": [
-    9,
+    13,
     8,
-    111,
-    110
+    96,
+    84
    ],
-   "width": 119
+   "width": 107.5
   }
  },
  "doc": {
   "bold": {
-   "baseline": 25,
-   "height": 120.5,
+   "baseline": 27,
+   "height": 124.5,
    "ink": [
-    9,
+    13,
     8,
-    113,
-    112
+    100,
+    116
    ],
-   "width": 120.5
+   "width": 112
   },
   "medium": {
-   "baseline": 23.5,
-   "height": 118,
+   "baseline": 26,
+   "height": 123,
    "ink": [
-    9,
+    13,
     8,
-    110,
-    109
+    97,
+    114
    ],
-   "width": 118
+   "width": 109
   },
   "regular": {
-   "baseline": 23,
-   "height": 117,
+   "baseline": 25.5,
+   "height": 122,
    "ink": [
-    9,
+    13,
     8,
-    109,
-    108
+    96,
+    113
    ],
-   "width": 117
+   "width": 107.5
   },
   "semibold": {
-   "baseline": 24,
-   "height": 119,
+   "baseline": 26.5,
+   "height": 123.5,
    "ink": [
-    9,
+    13,
     8,
-    111,
-    110
+    98,
+    115
    ],
-   "width": 119
+   "width": 110
   }
  },
  "doc.badge.plus": {
@@ -5889,48 +5889,48 @@
  },
  "doc.richtext": {
   "bold": {
-   "baseline": 25,
-   "height": 120.5,
+   "baseline": 27,
+   "height": 124.5,
    "ink": [
-    9,
+    13,
     8,
-    113,
-    112
+    100,
+    116
    ],
-   "width": 120.5
+   "width": 112
   },
   "medium": {
-   "baseline": 23.5,
-   "height": 118,
+   "baseline": 26,
+   "height": 123,
    "ink": [
-    9,
+    13,
     8,
-    110,
-    109
+    97,
+    114
    ],
-   "width": 118
+   "width": 109
   },
   "regular": {
-   "baseline": 23,
-   "height": 117,
+   "baseline": 25.5,
+   "height": 122,
    "ink": [
-    9,
+    13,
     8,
-    109,
-    108
+    96,
+    113
    ],
-   "width": 117
+   "width": 107.5
   },
   "semibold": {
-   "baseline": 24,
-   "height": 119,
+   "baseline": 26.5,
+   "height": 123.5,
    "ink": [
-    9,
+    13,
     8,
-    111,
-    110
+    98,
+    115
    ],
-   "width": 119
+   "width": 110
   }
  },
  "doc.text": {
@@ -6119,94 +6119,94 @@
  },
  "dot.radiowaves.left.and.right": {
   "bold": {
-   "baseline": 25,
-   "height": 120.5,
+   "baseline": 19,
+   "height": 108.5,
    "ink": [
     9,
-    8,
-    113,
-    112
+    10,
+    144,
+    100
    ],
-   "width": 120.5
+   "width": 152
   },
   "medium": {
-   "baseline": 23.5,
-   "height": 118,
+   "baseline": 18,
+   "height": 107,
    "ink": [
     9,
-    8,
-    110,
-    109
+    9,
+    139,
+    97
    ],
-   "width": 118
+   "width": 147
   },
   "regular": {
-   "baseline": 23,
-   "height": 117,
+   "baseline": 17.5,
+   "height": 106,
    "ink": [
     9,
     8,
-    109,
-    108
+    137,
+    97
    ],
-   "width": 117
+   "width": 144.5
   },
   "semibold": {
-   "baseline": 24,
-   "height": 119,
+   "baseline": 18.5,
+   "height": 107.5,
    "ink": [
     9,
     8,
-    111,
-    110
+    142,
+    98
    ],
-   "width": 119
+   "width": 149.5
   }
  },
  "dot.radiowaves.up.forward": {
   "bold": {
-   "baseline": 25,
-   "height": 120.5,
+   "baseline": 13,
+   "height": 97,
    "ink": [
-    9,
+    13,
     8,
-    113,
-    112
+    93,
+    88
    ],
-   "width": 120.5
+   "width": 105
   },
   "medium": {
-   "baseline": 23.5,
-   "height": 118,
+   "baseline": 11,
+   "height": 93,
    "ink": [
-    9,
+    13,
     8,
-    110,
-    109
+    89,
+    84
    ],
-   "width": 118
+   "width": 101
   },
   "regular": {
-   "baseline": 23,
-   "height": 117,
+   "baseline": 10,
+   "height": 91,
    "ink": [
-    9,
+    13,
     8,
-    109,
-    108
+    87,
+    82
    ],
-   "width": 117
+   "width": 99
   },
   "semibold": {
-   "baseline": 24,
-   "height": 119,
+   "baseline": 11.5,
+   "height": 95,
    "ink": [
-    9,
+    13,
     8,
-    111,
-    110
+    91,
+    86
    ],
-   "width": 119
+   "width": 103
   }
  },
  "drop": {
@@ -6350,14 +6350,14 @@
  "drop.halffull": {
   "bold": {
    "baseline": 25,
-   "height": 120.5,
+   "height": 121,
    "ink": [
     9,
     8,
-    113,
+    82,
     112
    ],
-   "width": 120.5
+   "width": 90
   },
   "medium": {
    "baseline": 23.5,
@@ -6365,21 +6365,21 @@
    "ink": [
     9,
     8,
-    110,
+    79,
     109
    ],
-   "width": 118
+   "width": 87
   },
   "regular": {
-   "baseline": 23,
-   "height": 117,
+   "baseline": 22.5,
+   "height": 116,
    "ink": [
     9,
     8,
-    109,
-    108
+    77,
+    107
    ],
-   "width": 117
+   "width": 85.5
   },
   "semibold": {
    "baseline": 24,
@@ -6387,10 +6387,10 @@
    "ink": [
     9,
     8,
-    111,
+    81,
     110
    ],
-   "width": 119
+   "width": 88.5
   }
  },
  "dumbbell": {
@@ -6441,48 +6441,48 @@
  },
  "ear.trianglebadge.exclamationmark": {
   "bold": {
-   "baseline": 25,
-   "height": 120.5,
+   "baseline": 36.5,
+   "height": 135.5,
    "ink": [
-    9,
+    13,
     8,
-    113,
-    112
+    108,
+    119
    ],
-   "width": 120.5
+   "width": 114.5
   },
   "medium": {
-   "baseline": 23.5,
-   "height": 118,
+   "baseline": 34,
+   "height": 132,
    "ink": [
-    9,
+    12,
     8,
-    110,
-    109
+    105,
+    116
    ],
-   "width": 118
+   "width": 112
   },
   "regular": {
-   "baseline": 23,
-   "height": 117,
+   "baseline": 33,
+   "height": 130,
    "ink": [
-    9,
+    12,
     8,
-    109,
-    108
+    104,
+    114
    ],
-   "width": 117
+   "width": 111
   },
   "semibold": {
-   "baseline": 24,
-   "height": 119,
+   "baseline": 35,
+   "height": 133.5,
    "ink": [
+    12,
     9,
-    8,
-    111,
-    110
+    106,
+    119
    ],
-   "width": 119
+   "width": 113
   }
  },
  "ellipsis": {
@@ -6533,94 +6533,94 @@
  },
  "envelope": {
   "bold": {
-   "baseline": 25,
-   "height": 120.5,
+   "baseline": 17.5,
+   "height": 105.5,
    "ink": [
+    13,
     9,
-    8,
-    113,
-    112
+    136,
+    98
    ],
-   "width": 120.5
+   "width": 148
   },
   "medium": {
-   "baseline": 23.5,
-   "height": 118,
+   "baseline": 16,
+   "height": 103,
    "ink": [
-    9,
+    13,
     8,
-    110,
-    109
+    133,
+    94
    ],
-   "width": 118
+   "width": 145
   },
   "regular": {
-   "baseline": 23,
-   "height": 117,
+   "baseline": 15.5,
+   "height": 101.5,
    "ink": [
-    9,
+    13,
     8,
-    109,
-    108
+    131,
+    93
    ],
-   "width": 117
+   "width": 143
   },
   "semibold": {
-   "baseline": 24,
-   "height": 119,
+   "baseline": 16.5,
+   "height": 104,
    "ink": [
-    9,
+    13,
     8,
-    111,
-    110
+    134,
+    95
    ],
-   "width": 119
+   "width": 146
   }
  },
  "envelope.badge": {
   "bold": {
-   "baseline": 25,
-   "height": 120.5,
+   "baseline": 17.5,
+   "height": 121,
    "ink": [
-    9,
-    8,
-    113,
+    13,
+    15,
+    147,
     112
    ],
-   "width": 120.5
+   "width": 153.5
   },
   "medium": {
-   "baseline": 23.5,
+   "baseline": 16,
    "height": 118,
    "ink": [
-    9,
-    8,
-    110,
+    13,
+    15,
+    145,
     109
    ],
-   "width": 118
+   "width": 151.5
   },
   "regular": {
-   "baseline": 23,
+   "baseline": 15.5,
    "height": 117,
    "ink": [
-    9,
-    8,
-    109,
+    13,
+    15,
+    144,
     108
    ],
-   "width": 117
+   "width": 150.5
   },
   "semibold": {
-   "baseline": 24,
-   "height": 119,
+   "baseline": 16.5,
+   "height": 119.5,
    "ink": [
-    9,
-    8,
-    111,
-    110
+    13,
+    15,
+    146,
+    111
    ],
-   "width": 119
+   "width": 152.5
   }
  },
  "envelope.badge.person.crop.fill": {
@@ -6717,48 +6717,48 @@
  },
  "equal": {
   "bold": {
-   "baseline": 25,
-   "height": 120.5,
+   "baseline": -2.5,
+   "height": 66,
    "ink": [
-    9,
+    13,
     8,
-    113,
-    112
+    86,
+    57
    ],
-   "width": 120.5
+   "width": 98
   },
   "medium": {
-   "baseline": 23.5,
-   "height": 118,
+   "baseline": -5.5,
+   "height": 60,
    "ink": [
-    9,
+    13,
     8,
-    110,
-    109
+    83,
+    51
    ],
-   "width": 118
+   "width": 95
   },
   "regular": {
-   "baseline": 23,
-   "height": 117,
+   "baseline": -7,
+   "height": 57,
    "ink": [
-    9,
+    13,
     8,
-    109,
-    108
+    81,
+    48
    ],
-   "width": 117
+   "width": 93
   },
   "semibold": {
-   "baseline": 24,
-   "height": 119,
+   "baseline": -4,
+   "height": 62.5,
    "ink": [
-    9,
+    13,
     8,
-    111,
-    110
+    85,
+    54
    ],
-   "width": 119
+   "width": 96.5
   }
  },
  "exclamationmark.arrow.triangle.2.circlepath": {
@@ -6766,45 +6766,45 @@
    "baseline": 25,
    "height": 120.5,
    "ink": [
-    9,
+    1,
     8,
-    113,
+    123,
     112
    ],
-   "width": 120.5
+   "width": 123.5
   },
   "medium": {
    "baseline": 23.5,
    "height": 118,
    "ink": [
-    9,
+    1,
     8,
-    110,
+    121,
     109
    ],
-   "width": 118
+   "width": 122
   },
   "regular": {
    "baseline": 23,
    "height": 117,
    "ink": [
-    9,
+    1,
     8,
-    109,
+    120,
     108
    ],
-   "width": 117
+   "width": 121
   },
   "semibold": {
    "baseline": 24,
    "height": 119,
    "ink": [
-    9,
+    1,
     8,
-    111,
+    122,
     110
    ],
-   "width": 119
+   "width": 122.5
   }
  },
  "exclamationmark.bubble": {
@@ -6948,47 +6948,47 @@
  "exclamationmark.icloud": {
   "bold": {
    "baseline": 13,
-   "height": 99,
+   "height": 107,
    "ink": [
+    9,
     8,
-    8,
-    131,
-    90
+    137,
+    98
    ],
-   "width": 137
+   "width": 145
   },
   "medium": {
    "baseline": 12,
-   "height": 96,
+   "height": 104,
    "ink": [
     9,
     8,
-    128,
-    87
+    134,
+    95
    ],
-   "width": 133.5
+   "width": 142
   },
   "regular": {
-   "baseline": 11.5,
-   "height": 94.5,
+   "baseline": 12,
+   "height": 102,
    "ink": [
     9,
     8,
-    126,
-    86
+    132,
+    93
    ],
-   "width": 131.5
+   "width": 140
   },
   "semibold": {
    "baseline": 12.5,
-   "height": 97.5,
+   "height": 105.5,
    "ink": [
-    8,
-    8,
-    129,
-    89
+    9,
+    9,
+    136,
+    98
    ],
-   "width": 135
+   "width": 143.5
   }
  },
  "exclamationmark.octagon.fill": {
@@ -7591,94 +7591,94 @@
  },
  "figure.badminton": {
   "bold": {
-   "baseline": 25,
-   "height": 120.5,
+   "baseline": 37.5,
+   "height": 145.5,
    "ink": [
-    9,
+    12,
     8,
-    113,
-    112
+    120,
+    136
    ],
-   "width": 120.5
+   "width": 132
   },
   "medium": {
-   "baseline": 23.5,
-   "height": 118,
+   "baseline": 36,
+   "height": 142.5,
    "ink": [
-    9,
+    12,
     8,
-    110,
-    109
+    117,
+    133
    ],
-   "width": 118
+   "width": 129
   },
   "regular": {
-   "baseline": 23,
-   "height": 117,
+   "baseline": 35,
+   "height": 141,
    "ink": [
-    9,
+    12,
     8,
-    109,
-    108
+    115,
+    131
    ],
-   "width": 117
+   "width": 127.5
   },
   "semibold": {
-   "baseline": 24,
-   "height": 119,
+   "baseline": 36.5,
+   "height": 144,
    "ink": [
-    9,
+    12,
     8,
-    111,
-    110
+    118,
+    134
    ],
-   "width": 119
+   "width": 130.5
   }
  },
  "figure.basketball": {
   "bold": {
-   "baseline": 25,
-   "height": 120.5,
+   "baseline": 32.5,
+   "height": 135.5,
    "ink": [
-    9,
+    12,
     8,
-    113,
-    112
+    121,
+    126
    ],
-   "width": 120.5
+   "width": 133.5
   },
   "medium": {
-   "baseline": 23.5,
-   "height": 118,
+   "baseline": 30.5,
+   "height": 132,
    "ink": [
-    9,
+    13,
     8,
-    110,
-    109
+    119,
+    122
    ],
-   "width": 118
+   "width": 131.5
   },
   "regular": {
-   "baseline": 23,
-   "height": 117,
+   "baseline": 29.5,
+   "height": 130,
    "ink": [
-    9,
+    13,
     8,
-    109,
-    108
+    118,
+    120
    ],
-   "width": 117
+   "width": 130
   },
   "semibold": {
-   "baseline": 24,
-   "height": 119,
+   "baseline": 31.5,
+   "height": 133.5,
    "ink": [
+    13,
     9,
-    8,
-    111,
-    110
+    120,
+    125
    ],
-   "width": 119
+   "width": 132
   }
  },
  "figure.child": {
@@ -7729,48 +7729,48 @@
  },
  "figure.cross.training": {
   "bold": {
-   "baseline": 25,
-   "height": 120.5,
+   "baseline": 33.5,
+   "height": 137.5,
    "ink": [
-    9,
+    13,
     8,
-    113,
-    112
+    90,
+    129
    ],
-   "width": 120.5
+   "width": 102.5
   },
   "medium": {
-   "baseline": 23.5,
-   "height": 118,
+   "baseline": 31.5,
+   "height": 134,
    "ink": [
-    9,
+    12,
     8,
-    110,
-    109
+    88,
+    125
    ],
-   "width": 118
+   "width": 100
   },
   "regular": {
-   "baseline": 23,
-   "height": 117,
+   "baseline": 30.5,
+   "height": 131.5,
    "ink": [
-    9,
+    12,
     8,
-    109,
-    108
+    86,
+    123
    ],
-   "width": 117
+   "width": 98.5
   },
   "semibold": {
-   "baseline": 24,
-   "height": 119,
+   "baseline": 32.5,
+   "height": 135.5,
    "ink": [
-    9,
+    13,
     8,
-    111,
-    110
+    89,
+    127
    ],
-   "width": 119
+   "width": 101
   }
  },
  "figure.dance": {
@@ -7821,278 +7821,278 @@
  },
  "figure.elliptical": {
   "bold": {
-   "baseline": 25,
-   "height": 120.5,
+   "baseline": 35.5,
+   "height": 142,
    "ink": [
-    9,
+    13,
     8,
-    113,
-    112
+    82,
+    133
    ],
-   "width": 120.5
+   "width": 95
   },
   "medium": {
-   "baseline": 23.5,
-   "height": 118,
+   "baseline": 33.5,
+   "height": 138,
    "ink": [
-    9,
+    13,
     8,
-    110,
-    109
+    81,
+    129
    ],
-   "width": 118
+   "width": 92.5
   },
   "regular": {
-   "baseline": 23,
-   "height": 117,
+   "baseline": 32.5,
+   "height": 136,
    "ink": [
-    9,
+    13,
     8,
-    109,
-    108
+    79,
+    127
    ],
-   "width": 117
+   "width": 90.5
   },
   "semibold": {
-   "baseline": 24,
-   "height": 119,
+   "baseline": 34.5,
+   "height": 139.5,
    "ink": [
+    13,
     9,
-    8,
-    111,
-    110
+    81,
+    132
    ],
-   "width": 119
+   "width": 93.5
   }
  },
  "figure.fall": {
   "bold": {
-   "baseline": 25,
-   "height": 120.5,
+   "baseline": 24.5,
+   "height": 119.5,
    "ink": [
-    9,
-    8,
-    113,
-    112
+    12,
+    11,
+    111,
+    108
    ],
-   "width": 120.5
+   "width": 123.5
   },
   "medium": {
+   "baseline": 23,
+   "height": 116.5,
+   "ink": [
+    12,
+    11,
+    108,
+    105
+   ],
+   "width": 121
+  },
+  "regular": {
+   "baseline": 22,
+   "height": 115,
+   "ink": [
+    12,
+    11,
+    107,
+    103
+   ],
+   "width": 119.5
+  },
+  "semibold": {
    "baseline": 23.5,
    "height": 118,
    "ink": [
-    9,
-    8,
+    12,
+    11,
     110,
-    109
+    106
    ],
-   "width": 118
-  },
-  "regular": {
-   "baseline": 23,
-   "height": 117,
-   "ink": [
-    9,
-    8,
-    109,
-    108
-   ],
-   "width": 117
-  },
-  "semibold": {
-   "baseline": 24,
-   "height": 119,
-   "ink": [
-    9,
-    8,
-    111,
-    110
-   ],
-   "width": 119
+   "width": 122.5
   }
  },
  "figure.golf": {
   "bold": {
-   "baseline": 25,
-   "height": 120.5,
+   "baseline": 42,
+   "height": 155,
    "ink": [
-    9,
+    13,
     8,
-    113,
-    112
+    86,
+    145
    ],
-   "width": 120.5
+   "width": 97.5
   },
   "medium": {
-   "baseline": 23.5,
-   "height": 118,
+   "baseline": 40,
+   "height": 151,
    "ink": [
-    9,
+    13,
     8,
-    110,
-    109
+    83,
+    142
    ],
-   "width": 118
+   "width": 95
   },
   "regular": {
-   "baseline": 23,
-   "height": 117,
+   "baseline": 39,
+   "height": 149,
    "ink": [
-    9,
+    13,
     8,
-    109,
-    108
+    82,
+    140
    ],
-   "width": 117
+   "width": 94.5
   },
   "semibold": {
-   "baseline": 24,
-   "height": 119,
+   "baseline": 41,
+   "height": 152.5,
    "ink": [
-    9,
+    13,
     8,
-    111,
-    110
+    84,
+    143
    ],
-   "width": 119
+   "width": 96
   }
  },
  "figure.hiking": {
   "bold": {
-   "baseline": 25,
-   "height": 120.5,
+   "baseline": 34,
+   "height": 137.5,
    "ink": [
-    9,
+    13,
     8,
-    113,
-    112
+    86,
+    125
    ],
-   "width": 120.5
+   "width": 98
   },
   "medium": {
-   "baseline": 23.5,
-   "height": 118,
+   "baseline": 32,
+   "height": 134,
    "ink": [
-    9,
+    13,
     8,
-    110,
-    109
+    84,
+    122
    ],
-   "width": 118
+   "width": 96
   },
   "regular": {
-   "baseline": 23,
-   "height": 117,
+   "baseline": 31,
+   "height": 132,
    "ink": [
-    9,
+    12,
     8,
-    109,
-    108
+    82,
+    120
    ],
-   "width": 117
+   "width": 94.5
   },
   "semibold": {
-   "baseline": 24,
-   "height": 119,
+   "baseline": 33,
+   "height": 135.5,
    "ink": [
-    9,
+    13,
     8,
-    111,
-    110
+    85,
+    123
    ],
-   "width": 119
+   "width": 97
   }
  },
  "figure.mind.and.body": {
   "bold": {
-   "baseline": 25,
-   "height": 120.5,
+   "baseline": 20.5,
+   "height": 112,
    "ink": [
-    9,
+    13,
     8,
-    113,
-    112
+    121,
+    102
    ],
-   "width": 120.5
+   "width": 133.5
   },
   "medium": {
-   "baseline": 23.5,
-   "height": 118,
+   "baseline": 19,
+   "height": 109,
    "ink": [
-    9,
+    13,
     8,
-    110,
-    109
+    118,
+    99
    ],
-   "width": 118
+   "width": 130.5
   },
   "regular": {
-   "baseline": 23,
-   "height": 117,
+   "baseline": 18.5,
+   "height": 107.5,
    "ink": [
-    9,
+    12,
     8,
-    109,
-    108
+    116,
+    98
    ],
-   "width": 117
+   "width": 129
   },
   "semibold": {
-   "baseline": 24,
-   "height": 119,
+   "baseline": 20,
+   "height": 110.5,
    "ink": [
-    9,
+    13,
     8,
-    111,
-    110
+    119,
+    101
    ],
-   "width": 119
+   "width": 131.5
   }
  },
  "figure.mixed.cardio": {
   "bold": {
-   "baseline": 25,
-   "height": 120.5,
+   "baseline": 32,
+   "height": 134.5,
    "ink": [
+    12,
     9,
-    8,
-    113,
-    112
+    106,
+    126
    ],
-   "width": 120.5
+   "width": 118.5
   },
   "medium": {
-   "baseline": 23.5,
-   "height": 118,
+   "baseline": 30,
+   "height": 131,
    "ink": [
-    9,
+    13,
     8,
-    110,
-    109
-   ],
-   "width": 118
-  },
-  "regular": {
-   "baseline": 23,
-   "height": 117,
-   "ink": [
-    9,
-    8,
-    109,
-    108
+    104,
+    122
    ],
    "width": 117
   },
-  "semibold": {
-   "baseline": 24,
-   "height": 119,
+  "regular": {
+   "baseline": 29,
+   "height": 129,
    "ink": [
-    9,
+    13,
     8,
-    111,
-    110
+    103,
+    120
    ],
-   "width": 119
+   "width": 115.5
+  },
+  "semibold": {
+   "baseline": 31,
+   "height": 132.5,
+   "ink": [
+    13,
+    9,
+    105,
+    124
+   ],
+   "width": 117
   }
  },
  "figure.outdoor.cycle": {
@@ -8143,232 +8143,232 @@
  },
  "figure.outdoor.soccer": {
   "bold": {
-   "baseline": 25,
-   "height": 120.5,
+   "baseline": 39,
+   "height": 145.5,
    "ink": [
+    13,
     9,
-    8,
-    113,
-    112
+    121,
+    137
    ],
-   "width": 120.5
+   "width": 132.5
   },
   "medium": {
-   "baseline": 23.5,
-   "height": 118,
+   "baseline": 39.5,
+   "height": 144.5,
    "ink": [
-    9,
+    12,
     8,
-    110,
-    109
+    118,
+    136
    ],
-   "width": 118
+   "width": 130.5
   },
   "regular": {
-   "baseline": 23,
-   "height": 117,
+   "baseline": 40,
+   "height": 144,
    "ink": [
-    9,
+    12,
     8,
-    109,
-    108
+    117,
+    135
    ],
-   "width": 117
+   "width": 129.5
   },
   "semibold": {
-   "baseline": 24,
-   "height": 119,
+   "baseline": 39.5,
+   "height": 145,
    "ink": [
+    12,
     9,
-    8,
-    111,
-    110
+    119,
+    136
    ],
-   "width": 119
+   "width": 131.5
   }
  },
  "figure.pilates": {
   "bold": {
-   "baseline": 25,
-   "height": 120.5,
+   "baseline": 16.5,
+   "height": 104,
    "ink": [
-    9,
+    12,
     8,
-    113,
-    112
+    152,
+    95
    ],
-   "width": 120.5
+   "width": 164
   },
   "medium": {
-   "baseline": 23.5,
-   "height": 118,
+   "baseline": 15.5,
+   "height": 101.5,
    "ink": [
-    9,
+    13,
     8,
-    110,
-    109
+    148,
+    93
    ],
-   "width": 118
+   "width": 160.5
   },
   "regular": {
-   "baseline": 23,
-   "height": 117,
+   "baseline": 15,
+   "height": 100.5,
    "ink": [
+    13,
     9,
-    8,
-    109,
-    108
+    146,
+    93
    ],
-   "width": 117
+   "width": 158.5
   },
   "semibold": {
-   "baseline": 24,
-   "height": 119,
+   "baseline": 16,
+   "height": 102.5,
    "ink": [
-    9,
+    12,
     8,
-    111,
-    110
+    150,
+    94
    ],
-   "width": 119
+   "width": 162
   }
  },
  "figure.pool.swim": {
   "bold": {
-   "baseline": 25,
-   "height": 120.5,
+   "baseline": 8.5,
+   "height": 88,
    "ink": [
+    13,
     9,
-    8,
-    113,
-    112
+    133,
+    79
    ],
-   "width": 120.5
+   "width": 145
   },
   "medium": {
-   "baseline": 23.5,
-   "height": 118,
+   "baseline": 6.5,
+   "height": 84,
    "ink": [
+    13,
     9,
-    8,
-    110,
-    109
+    131,
+    75
    ],
-   "width": 118
+   "width": 142.5
   },
   "regular": {
-   "baseline": 23,
-   "height": 117,
+   "baseline": 5.5,
+   "height": 82,
    "ink": [
+    13,
     9,
-    8,
-    109,
-    108
+    129,
+    73
    ],
-   "width": 117
+   "width": 141
   },
   "semibold": {
-   "baseline": 24,
-   "height": 119,
+   "baseline": 7.5,
+   "height": 85.5,
    "ink": [
+    13,
     9,
-    8,
-    111,
-    110
+    132,
+    77
    ],
-   "width": 119
+   "width": 143.5
   }
  },
  "figure.roll": {
   "bold": {
-   "baseline": 25,
-   "height": 120.5,
+   "baseline": 29,
+   "height": 128.5,
    "ink": [
-    9,
+    13,
     8,
-    113,
-    112
+    96,
+    120
    ],
-   "width": 120.5
+   "width": 108.5
   },
   "medium": {
-   "baseline": 23.5,
-   "height": 118,
+   "baseline": 28,
+   "height": 126,
    "ink": [
-    9,
+    13,
     8,
-    110,
-    109
+    94,
+    117
    ],
-   "width": 118
+   "width": 106
   },
   "regular": {
-   "baseline": 23,
-   "height": 117,
+   "baseline": 27,
+   "height": 124.5,
    "ink": [
-    9,
+    13,
     8,
-    109,
-    108
+    92,
+    116
    ],
-   "width": 117
+   "width": 104.5
   },
   "semibold": {
-   "baseline": 24,
-   "height": 119,
+   "baseline": 28.5,
+   "height": 127,
    "ink": [
-    9,
+    13,
     8,
-    111,
-    110
+    95,
+    118
    ],
-   "width": 119
+   "width": 107
   }
  },
  "figure.rower": {
   "bold": {
-   "baseline": 25,
-   "height": 120.5,
+   "baseline": 19.5,
+   "height": 110,
    "ink": [
-    9,
+    13,
     8,
-    113,
-    112
+    109,
+    101
    ],
-   "width": 120.5
+   "width": 121
   },
   "medium": {
-   "baseline": 23.5,
-   "height": 118,
+   "baseline": 18,
+   "height": 106.5,
    "ink": [
+    13,
     9,
-    8,
-    110,
-    109
+    106,
+    99
    ],
    "width": 118
   },
   "regular": {
-   "baseline": 23,
-   "height": 117,
+   "baseline": 17,
+   "height": 104.5,
    "ink": [
-    9,
+    13,
     8,
-    109,
-    108
+    105,
+    96
    ],
-   "width": 117
+   "width": 116.5
   },
   "semibold": {
-   "baseline": 24,
-   "height": 119,
+   "baseline": 18.5,
+   "height": 108,
    "ink": [
-    9,
+    13,
     8,
-    111,
-    110
+    108,
+    99
    ],
-   "width": 119
+   "width": 119.5
   }
  },
  "figure.run": {
@@ -8557,48 +8557,48 @@
  },
  "figure.stand.line.dotted.figure.stand": {
   "bold": {
-   "baseline": 25,
-   "height": 120.5,
+   "baseline": 22.5,
+   "height": 116,
    "ink": [
-    9,
+    13,
     8,
-    113,
-    112
+    161,
+    107
    ],
-   "width": 120.5
+   "width": 173
   },
   "medium": {
-   "baseline": 23.5,
-   "height": 118,
+   "baseline": 22.5,
+   "height": 116,
    "ink": [
-    9,
+    13,
     8,
-    110,
-    109
+    158,
+    107
    ],
-   "width": 118
+   "width": 169.5
   },
   "regular": {
-   "baseline": 23,
-   "height": 117,
+   "baseline": 22,
+   "height": 116,
    "ink": [
-    9,
+    12,
     8,
-    109,
-    108
+    155,
+    107
    ],
-   "width": 117
+   "width": 167.5
   },
   "semibold": {
-   "baseline": 24,
-   "height": 119,
+   "baseline": 22.5,
+   "height": 116,
    "ink": [
-    9,
+    13,
     8,
-    111,
-    110
+    159,
+    107
    ],
-   "width": 119
+   "width": 171
   }
  },
  "figure.strengthtraining.functional": {
@@ -8649,94 +8649,94 @@
  },
  "figure.strengthtraining.traditional": {
   "bold": {
-   "baseline": 25,
-   "height": 120.5,
+   "baseline": 35.5,
+   "height": 141.5,
    "ink": [
-    9,
+    13,
     8,
-    113,
-    112
+    135,
+    132
    ],
-   "width": 120.5
+   "width": 147
   },
   "medium": {
-   "baseline": 23.5,
-   "height": 118,
+   "baseline": 33.5,
+   "height": 138,
    "ink": [
-    9,
+    13,
     8,
-    110,
-    109
+    132,
+    129
    ],
-   "width": 118
+   "width": 143.5
   },
   "regular": {
-   "baseline": 23,
-   "height": 117,
+   "baseline": 32.5,
+   "height": 136,
    "ink": [
-    9,
+    13,
     8,
-    109,
-    108
+    130,
+    127
    ],
-   "width": 117
+   "width": 142
   },
   "semibold": {
-   "baseline": 24,
-   "height": 119,
+   "baseline": 34.5,
+   "height": 139.5,
    "ink": [
+    13,
     9,
-    8,
-    111,
-    110
+    133,
+    131
    ],
-   "width": 119
+   "width": 145
   }
  },
  "figure.tennis": {
   "bold": {
-   "baseline": 25,
-   "height": 120.5,
+   "baseline": 34.5,
+   "height": 139,
    "ink": [
+    13,
     9,
-    8,
     113,
-    112
+    129
+   ],
+   "width": 124.5
+  },
+  "medium": {
+   "baseline": 32.5,
+   "height": 136,
+   "ink": [
+    13,
+    9,
+    110,
+    126
+   ],
+   "width": 122
+  },
+  "regular": {
+   "baseline": 32,
+   "height": 134.5,
+   "ink": [
+    13,
+    10,
+    109,
+    126
    ],
    "width": 120.5
   },
-  "medium": {
-   "baseline": 23.5,
-   "height": 118,
-   "ink": [
-    9,
-    8,
-    110,
-    109
-   ],
-   "width": 118
-  },
-  "regular": {
-   "baseline": 23,
-   "height": 117,
-   "ink": [
-    9,
-    8,
-    109,
-    108
-   ],
-   "width": 117
-  },
   "semibold": {
-   "baseline": 24,
-   "height": 119,
+   "baseline": 33.5,
+   "height": 137.5,
    "ink": [
+    13,
     9,
-    8,
     111,
-    110
+    128
    ],
-   "width": 119
+   "width": 123
   }
  },
  "figure.walk": {
@@ -8925,48 +8925,48 @@
  },
  "figure.yoga": {
   "bold": {
-   "baseline": 25,
-   "height": 120.5,
+   "baseline": 30,
+   "height": 131,
    "ink": [
-    9,
+    13,
     8,
-    113,
-    112
+    118,
+    122
    ],
-   "width": 120.5
+   "width": 130.5
   },
   "medium": {
-   "baseline": 23.5,
-   "height": 118,
+   "baseline": 28.5,
+   "height": 127.5,
    "ink": [
-    9,
+    13,
     8,
-    110,
-    109
+    115,
+    119
    ],
-   "width": 118
+   "width": 127.5
   },
   "regular": {
-   "baseline": 23,
-   "height": 117,
+   "baseline": 27.5,
+   "height": 125.5,
    "ink": [
+    12,
     9,
-    8,
-    109,
-    108
+    114,
+    118
    ],
-   "width": 117
+   "width": 126
   },
   "semibold": {
-   "baseline": 24,
-   "height": 119,
+   "baseline": 29,
+   "height": 129,
    "ink": [
-    9,
+    12,
     8,
-    111,
-    110
+    117,
+    120
    ],
-   "width": 119
+   "width": 129
   }
  },
  "film": {
@@ -9063,48 +9063,48 @@
  },
  "flag.fill": {
   "bold": {
-   "baseline": 25,
-   "height": 120.5,
+   "baseline": 22.5,
+   "height": 115.5,
    "ink": [
+    15,
     9,
-    8,
-    113,
-    112
-   ],
-   "width": 120.5
-  },
-  "medium": {
-   "baseline": 23.5,
-   "height": 118,
-   "ink": [
-    9,
-    8,
-    110,
-    109
-   ],
-   "width": 118
-  },
-  "regular": {
-   "baseline": 23,
-   "height": 117,
-   "ink": [
-    9,
-    8,
-    109,
+    105,
     108
    ],
-   "width": 117
+   "width": 114
+  },
+  "medium": {
+   "baseline": 21.5,
+   "height": 114,
+   "ink": [
+    15,
+    8,
+    103,
+    105
+   ],
+   "width": 113
+  },
+  "regular": {
+   "baseline": 21,
+   "height": 113,
+   "ink": [
+    16,
+    8,
+    103,
+    104
+   ],
+   "width": 113
   },
   "semibold": {
-   "baseline": 24,
-   "height": 119,
+   "baseline": 22,
+   "height": 114.5,
    "ink": [
+    15,
     9,
-    8,
-    111,
-    110
+    104,
+    107
    ],
-   "width": 119
+   "width": 114
   }
  },
  "flame": {
@@ -9339,48 +9339,48 @@
  },
  "folder.badge.plus": {
   "bold": {
-   "baseline": 25,
-   "height": 120.5,
+   "baseline": 19.5,
+   "height": 120,
    "ink": [
-    9,
-    8,
-    113,
-    112
+    12,
+    15,
+    146,
+    111
    ],
-   "width": 120.5
+   "width": 153
   },
   "medium": {
-   "baseline": 23.5,
-   "height": 118,
+   "baseline": 18.5,
+   "height": 116.5,
    "ink": [
-    9,
-    8,
-    110,
-    109
-   ],
-   "width": 118
-  },
-  "regular": {
-   "baseline": 23,
-   "height": 117,
-   "ink": [
-    9,
-    8,
-    109,
+    13,
+    15,
+    145,
     108
    ],
-   "width": 117
+   "width": 151.5
+  },
+  "regular": {
+   "baseline": 17.5,
+   "height": 115,
+   "ink": [
+    13,
+    15,
+    144,
+    106
+   ],
+   "width": 150.5
   },
   "semibold": {
-   "baseline": 24,
-   "height": 119,
+   "baseline": 18.5,
+   "height": 118,
    "ink": [
-    9,
-    8,
-    111,
-    110
+    12,
+    15,
+    145,
+    109
    ],
-   "width": 119
+   "width": 152
   }
  },
  "fork.knife": {
@@ -9983,48 +9983,48 @@
  },
  "hand.raised.fill": {
   "bold": {
-   "baseline": 25,
-   "height": 120.5,
+   "baseline": 27.5,
+   "height": 128,
    "ink": [
-    9,
+    22,
     8,
-    113,
-    112
+    106,
+    119
    ],
-   "width": 120.5
+   "width": 122.5
   },
   "medium": {
-   "baseline": 23.5,
-   "height": 118,
+   "baseline": 25,
+   "height": 124,
    "ink": [
-    9,
+    23,
     8,
-    110,
-    109
+    104,
+    115
    ],
-   "width": 118
+   "width": 120
   },
   "regular": {
-   "baseline": 23,
-   "height": 117,
+   "baseline": 23.5,
+   "height": 121.5,
    "ink": [
-    9,
+    24,
     8,
-    109,
-    108
+    102,
+    113
    ],
-   "width": 117
+   "width": 118.5
   },
   "semibold": {
-   "baseline": 24,
-   "height": 119,
+   "baseline": 26,
+   "height": 126,
    "ink": [
-    9,
+    23,
     8,
-    111,
-    110
+    105,
+    117
    ],
-   "width": 119
+   "width": 120.5
   }
  },
  "hand.tap": {
@@ -10535,48 +10535,48 @@
  },
  "hourglass": {
   "bold": {
-   "baseline": 25,
-   "height": 120.5,
+   "baseline": 19.5,
+   "height": 110,
    "ink": [
-    9,
+    12,
     8,
-    113,
-    112
+    73,
+    101
    ],
-   "width": 120.5
+   "width": 85.5
   },
   "medium": {
-   "baseline": 23.5,
-   "height": 118,
+   "baseline": 18.5,
+   "height": 108,
    "ink": [
-    9,
+    13,
     8,
-    110,
-    109
+    72,
+    99
    ],
-   "width": 118
+   "width": 83.5
   },
   "regular": {
-   "baseline": 23,
-   "height": 117,
+   "baseline": 18,
+   "height": 107,
    "ink": [
-    9,
+    13,
     8,
-    109,
-    108
+    71,
+    98
    ],
-   "width": 117
+   "width": 82.5
   },
   "semibold": {
-   "baseline": 24,
-   "height": 119,
+   "baseline": 19,
+   "height": 109,
    "ink": [
-    9,
+    13,
     8,
-    111,
-    110
+    73,
+    100
    ],
-   "width": 119
+   "width": 84.5
   }
  },
  "house": {
@@ -10811,48 +10811,48 @@
  },
  "icloud.slash": {
   "bold": {
-   "baseline": 13,
-   "height": 99,
+   "baseline": 32.5,
+   "height": 126.5,
    "ink": [
+    9,
     8,
-    8,
-    131,
-    90
+    137,
+    110
    ],
-   "width": 137
+   "width": 145
   },
   "medium": {
-   "baseline": 12,
-   "height": 96,
+   "baseline": 32,
+   "height": 124,
    "ink": [
     9,
     8,
-    128,
-    87
+    134,
+    108
    ],
-   "width": 133.5
+   "width": 142
   },
   "regular": {
-   "baseline": 11.5,
-   "height": 94.5,
+   "baseline": 32,
+   "height": 122,
    "ink": [
     9,
     8,
-    126,
-    86
+    132,
+    106
    ],
-   "width": 131.5
+   "width": 140
   },
   "semibold": {
-   "baseline": 12.5,
-   "height": 97.5,
+   "baseline": 32,
+   "height": 125,
    "ink": [
+    9,
     8,
-    8,
-    129,
-    89
+    136,
+    109
    ],
-   "width": 135
+   "width": 143.5
   }
  },
  "info.circle": {
@@ -11731,48 +11731,48 @@
  },
  "lock": {
   "bold": {
-   "baseline": 25,
-   "height": 120.5,
-   "ink": [
-    9,
-    8,
-    113,
-    112
-   ],
-   "width": 120.5
-  },
-  "medium": {
-   "baseline": 23.5,
-   "height": 118,
-   "ink": [
-    9,
-    8,
-    110,
-    109
-   ],
-   "width": 118
-  },
-  "regular": {
-   "baseline": 23,
+   "baseline": 22,
    "height": 117,
    "ink": [
-    9,
+    14,
     8,
-    109,
+    86,
     108
    ],
-   "width": 117
+   "width": 98.5
+  },
+  "medium": {
+   "baseline": 20.5,
+   "height": 114.5,
+   "ink": [
+    14,
+    9,
+    83,
+    107
+   ],
+   "width": 95.5
+  },
+  "regular": {
+   "baseline": 20,
+   "height": 113,
+   "ink": [
+    14,
+    8,
+    81,
+    104
+   ],
+   "width": 94
   },
   "semibold": {
-   "baseline": 24,
-   "height": 119,
+   "baseline": 21,
+   "height": 115.5,
    "ink": [
+    14,
     9,
-    8,
-    111,
-    110
+    84,
+    108
    ],
-   "width": 119
+   "width": 97
   }
  },
  "lock.fill": {
@@ -12099,48 +12099,48 @@
  },
  "medal": {
   "bold": {
-   "baseline": 25,
-   "height": 120.5,
+   "baseline": 32,
+   "height": 133.5,
    "ink": [
+    12,
     9,
-    8,
-    113,
-    112
+    112,
+    126
    ],
-   "width": 120.5
+   "width": 124.5
   },
   "medium": {
-   "baseline": 23.5,
-   "height": 118,
+   "baseline": 30.5,
+   "height": 130.5,
    "ink": [
-    9,
+    12,
     8,
-    110,
-    109
+    108,
+    122
    ],
-   "width": 118
+   "width": 120
   },
   "regular": {
-   "baseline": 23,
-   "height": 117,
+   "baseline": 29.5,
+   "height": 128.5,
    "ink": [
-    9,
+    12,
     8,
-    109,
-    108
+    106,
+    120
    ],
-   "width": 117
+   "width": 117.5
   },
   "semibold": {
-   "baseline": 24,
-   "height": 119,
+   "baseline": 31,
+   "height": 131.5,
    "ink": [
-    9,
+    12,
     8,
-    111,
-    110
+    110,
+    123
    ],
-   "width": 119
+   "width": 122
   }
  },
  "megaphone": {
@@ -12191,140 +12191,140 @@
  },
  "message": {
   "bold": {
-   "baseline": 25,
-   "height": 120.5,
+   "baseline": 20,
+   "height": 118.5,
    "ink": [
     9,
-    8,
-    113,
-    112
+    9,
+    130,
+    111
    ],
-   "width": 120.5
+   "width": 137.5
   },
   "medium": {
-   "baseline": 23.5,
-   "height": 118,
+   "baseline": 18,
+   "height": 114.5,
    "ink": [
-    9,
     8,
-    110,
-    109
+    9,
+    125,
+    107
    ],
-   "width": 118
+   "width": 133.5
   },
   "regular": {
-   "baseline": 23,
-   "height": 117,
+   "baseline": 17,
+   "height": 112.5,
    "ink": [
     9,
     8,
-    109,
-    108
+    123,
+    104
    ],
-   "width": 117
+   "width": 131
   },
   "semibold": {
-   "baseline": 24,
-   "height": 119,
+   "baseline": 19,
+   "height": 116.5,
    "ink": [
     9,
     8,
-    111,
-    110
+    127,
+    108
    ],
-   "width": 119
+   "width": 135
   }
  },
  "mic.fill": {
   "bold": {
-   "baseline": 25,
-   "height": 120.5,
+   "baseline": 27,
+   "height": 129.5,
    "ink": [
-    9,
+    14,
     8,
-    113,
-    112
+    96,
+    121
    ],
-   "width": 120.5
+   "width": 110
   },
   "medium": {
-   "baseline": 23.5,
-   "height": 118,
+   "baseline": 24,
+   "height": 124,
    "ink": [
-    9,
+    15,
     8,
-    110,
-    109
+    90,
+    115
    ],
-   "width": 118
+   "width": 103.5
   },
   "regular": {
-   "baseline": 23,
-   "height": 117,
+   "baseline": 22,
+   "height": 121,
    "ink": [
-    9,
+    15,
     8,
-    109,
-    108
+    85,
+    112
    ],
-   "width": 117
+   "width": 100
   },
   "semibold": {
-   "baseline": 24,
-   "height": 119,
+   "baseline": 25,
+   "height": 126.5,
    "ink": [
-    9,
+    15,
     8,
-    111,
-    110
+    93,
+    118
    ],
-   "width": 119
+   "width": 106.5
   }
  },
  "mic.slash.fill": {
   "bold": {
-   "baseline": 25,
-   "height": 120.5,
+   "baseline": 27,
+   "height": 132.5,
    "ink": [
-    9,
-    8,
-    113,
-    112
+    13,
+    12,
+    103,
+    125
    ],
-   "width": 120.5
+   "width": 110.5
   },
   "medium": {
-   "baseline": 23.5,
-   "height": 118,
+   "baseline": 24,
+   "height": 125.5,
    "ink": [
-    9,
-    8,
-    110,
-    109
+    10,
+    10,
+    96,
+    118
    ],
-   "width": 118
+   "width": 103.5
   },
   "regular": {
-   "baseline": 23,
-   "height": 117,
+   "baseline": 22,
+   "height": 121,
    "ink": [
     9,
     8,
-    109,
-    108
+    92,
+    112
    ],
-   "width": 117
+   "width": 100
   },
   "semibold": {
-   "baseline": 24,
-   "height": 119,
+   "baseline": 25,
+   "height": 128.5,
    "ink": [
-    9,
-    8,
-    111,
-    110
+    11,
+    10,
+    99,
+    120
    ],
-   "width": 119
+   "width": 106.5
   }
  },
  "minus": {
@@ -12605,48 +12605,48 @@
  },
  "moon.stars.fill": {
   "bold": {
-   "baseline": 25,
-   "height": 120.5,
+   "baseline": 23.5,
+   "height": 128,
    "ink": [
-    9,
+    13,
     8,
-    113,
-    112
+    118,
+    119
    ],
-   "width": 120.5
+   "width": 117.5
   },
   "medium": {
-   "baseline": 23.5,
-   "height": 118,
+   "baseline": 21.5,
+   "height": 122,
    "ink": [
-    9,
+    12,
     8,
-    110,
-    109
+    113,
+    113
    ],
-   "width": 118
+   "width": 113
   },
   "regular": {
-   "baseline": 23,
-   "height": 117,
+   "baseline": 20,
+   "height": 118.5,
    "ink": [
+    13,
     9,
-    8,
-    109,
-    108
+    111,
+    111
    ],
-   "width": 117
+   "width": 110.5
   },
   "semibold": {
-   "baseline": 24,
-   "height": 119,
+   "baseline": 22.5,
+   "height": 124.5,
    "ink": [
-    9,
+    12,
     8,
-    111,
-    110
+    115,
+    116
    ],
-   "width": 119
+   "width": 115
   }
  },
  "moon.zzz": {
@@ -13111,48 +13111,48 @@
  },
  "paperplane": {
   "bold": {
-   "baseline": 25,
-   "height": 120.5,
+   "baseline": 28.5,
+   "height": 122.5,
    "ink": [
-    9,
+    7,
     8,
     113,
-    112
+    114
    ],
-   "width": 120.5
+   "width": 125.5
   },
   "medium": {
-   "baseline": 23.5,
-   "height": 118,
+   "baseline": 28,
+   "height": 120.5,
    "ink": [
-    9,
-    8,
-    110,
-    109
-   ],
-   "width": 118
-  },
-  "regular": {
-   "baseline": 23,
-   "height": 117,
-   "ink": [
-    9,
-    8,
-    109,
-    108
-   ],
-   "width": 117
-  },
-  "semibold": {
-   "baseline": 24,
-   "height": 119,
-   "ink": [
-    9,
+    7,
     8,
     111,
-    110
+    112
    ],
-   "width": 119
+   "width": 123.5
+  },
+  "regular": {
+   "baseline": 27,
+   "height": 119.5,
+   "ink": [
+    7,
+    8,
+    110,
+    111
+   ],
+   "width": 122.5
+  },
+  "semibold": {
+   "baseline": 28,
+   "height": 121.5,
+   "ink": [
+    7,
+    8,
+    112,
+    113
+   ],
+   "width": 124.5
   }
  },
  "paperplane.fill": {
@@ -13525,94 +13525,94 @@
  },
  "person.2.slash": {
   "bold": {
-   "baseline": 25,
-   "height": 120.5,
+   "baseline": 41.5,
+   "height": 145,
    "ink": [
-    9,
-    8,
-    113,
-    112
+    13,
+    16,
+    152,
+    128
    ],
-   "width": 120.5
+   "width": 163.5
   },
   "medium": {
-   "baseline": 23.5,
-   "height": 118,
+   "baseline": 40,
+   "height": 142.5,
    "ink": [
-    9,
-    8,
-    110,
-    109
+    13,
+    15,
+    150,
+    127
    ],
-   "width": 118
+   "width": 162
   },
   "regular": {
-   "baseline": 23,
-   "height": 117,
+   "baseline": 39.5,
+   "height": 141,
    "ink": [
-    9,
-    8,
-    109,
-    108
+    13,
+    15,
+    149,
+    125
    ],
-   "width": 117
+   "width": 161.5
   },
   "semibold": {
-   "baseline": 24,
-   "height": 119,
+   "baseline": 40.5,
+   "height": 143.5,
    "ink": [
-    9,
-    8,
-    111,
-    110
+    13,
+    15,
+    151,
+    127
    ],
-   "width": 119
+   "width": 162.5
   }
  },
  "person.3": {
   "bold": {
-   "baseline": 25,
-   "height": 120.5,
+   "baseline": 27.5,
+   "height": 117.5,
    "ink": [
+    12,
     9,
-    8,
-    113,
-    112
+    203,
+    102
    ],
-   "width": 120.5
+   "width": 215.5
   },
   "medium": {
-   "baseline": 23.5,
-   "height": 118,
+   "baseline": 26,
+   "height": 115.5,
    "ink": [
+    13,
     9,
-    8,
-    110,
-    109
+    201,
+    101
    ],
-   "width": 118
+   "width": 213
   },
   "regular": {
-   "baseline": 23,
-   "height": 117,
+   "baseline": 25,
+   "height": 114.5,
    "ink": [
+    13,
     9,
-    8,
-    109,
-    108
+    200,
+    100
    ],
-   "width": 117
+   "width": 212
   },
   "semibold": {
-   "baseline": 24,
-   "height": 119,
+   "baseline": 26.5,
+   "height": 116.5,
    "ink": [
-    9,
+    13,
     8,
-    111,
-    110
+    202,
+    100
    ],
-   "width": 119
+   "width": 214
   }
  },
  "person.badge.key.fill": {
@@ -13985,140 +13985,140 @@
  },
  "photo": {
   "bold": {
-   "baseline": 25,
-   "height": 120.5,
+   "baseline": 20,
+   "height": 110.5,
    "ink": [
-    9,
+    13,
     8,
-    113,
-    112
+    130,
+    102
    ],
-   "width": 120.5
+   "width": 142
   },
   "medium": {
-   "baseline": 23.5,
-   "height": 118,
+   "baseline": 19,
+   "height": 108.5,
    "ink": [
+    13,
     9,
-    8,
-    110,
-    109
+    129,
+    101
    ],
-   "width": 118
+   "width": 141
   },
   "regular": {
-   "baseline": 23,
-   "height": 117,
+   "baseline": 18,
+   "height": 107,
    "ink": [
-    9,
+    13,
     8,
-    109,
-    108
+    129,
+    98
    ],
-   "width": 117
+   "width": 140.5
   },
   "semibold": {
-   "baseline": 24,
-   "height": 119,
+   "baseline": 19.5,
+   "height": 109.5,
    "ink": [
-    9,
+    13,
     8,
-    111,
-    110
+    129,
+    101
    ],
-   "width": 119
+   "width": 141
   }
  },
  "photo.fill": {
   "bold": {
-   "baseline": 25,
-   "height": 120.5,
+   "baseline": 20,
+   "height": 110.5,
    "ink": [
-    9,
+    13,
     8,
-    113,
-    112
+    130,
+    102
    ],
-   "width": 120.5
+   "width": 142
   },
   "medium": {
-   "baseline": 23.5,
-   "height": 118,
+   "baseline": 19,
+   "height": 108.5,
    "ink": [
+    13,
     9,
-    8,
-    110,
-    109
+    129,
+    101
    ],
-   "width": 118
+   "width": 141
   },
   "regular": {
-   "baseline": 23,
-   "height": 117,
+   "baseline": 18,
+   "height": 107,
    "ink": [
-    9,
+    13,
     8,
-    109,
-    108
+    129,
+    98
    ],
-   "width": 117
+   "width": 140.5
   },
   "semibold": {
-   "baseline": 24,
-   "height": 119,
+   "baseline": 19.5,
+   "height": 109.5,
    "ink": [
-    9,
+    13,
     8,
-    111,
-    110
+    129,
+    101
    ],
-   "width": 119
+   "width": 141
   }
  },
  "photo.on.rectangle": {
   "bold": {
+   "baseline": 26,
+   "height": 123,
+   "ink": [
+    13,
+    8,
+    140,
+    114
+   ],
+   "width": 152
+  },
+  "medium": {
+   "baseline": 24,
+   "height": 118.5,
+   "ink": [
+    13,
+    9,
+    137,
+    111
+   ],
+   "width": 148.5
+  },
+  "regular": {
+   "baseline": 22.5,
+   "height": 116,
+   "ink": [
+    13,
+    8,
+    135,
+    107
+   ],
+   "width": 146.5
+  },
+  "semibold": {
    "baseline": 25,
    "height": 120.5,
    "ink": [
-    9,
+    13,
     8,
-    113,
+    138,
     112
    ],
-   "width": 120.5
-  },
-  "medium": {
-   "baseline": 23.5,
-   "height": 118,
-   "ink": [
-    9,
-    8,
-    110,
-    109
-   ],
-   "width": 118
-  },
-  "regular": {
-   "baseline": 23,
-   "height": 117,
-   "ink": [
-    9,
-    8,
-    109,
-    108
-   ],
-   "width": 117
-  },
-  "semibold": {
-   "baseline": 24,
-   "height": 119,
-   "ink": [
-    9,
-    8,
-    111,
-    110
-   ],
-   "width": 119
+   "width": 150
   }
  },
  "pill": {
@@ -14169,48 +14169,48 @@
  },
  "pill.fill": {
   "bold": {
-   "baseline": 25,
-   "height": 120.5,
+   "baseline": 27,
+   "height": 125.5,
    "ink": [
-    9,
-    8,
+    11,
+    12,
     113,
-    112
+    114
    ],
-   "width": 120.5
+   "width": 124
   },
   "medium": {
-   "baseline": 23.5,
-   "height": 118,
+   "baseline": 25,
+   "height": 121,
    "ink": [
-    9,
-    8,
-    110,
+    11,
+    11,
+    109,
     109
    ],
-   "width": 118
+   "width": 120
   },
   "regular": {
-   "baseline": 23,
-   "height": 117,
+   "baseline": 24,
+   "height": 118.5,
    "ink": [
-    9,
-    8,
-    109,
+    11,
+    12,
+    107,
     108
    ],
-   "width": 117
+   "width": 118.5
   },
   "semibold": {
-   "baseline": 24,
-   "height": 119,
+   "baseline": 26,
+   "height": 123,
    "ink": [
-    9,
-    8,
+    11,
+    11,
     111,
-    110
+    111
    ],
-   "width": 119
+   "width": 122
   }
  },
  "pills": {
@@ -14399,48 +14399,48 @@
  },
  "pin.fill": {
   "bold": {
-   "baseline": 25,
-   "height": 120.5,
+   "baseline": 34,
+   "height": 136.5,
    "ink": [
+    20,
     9,
-    8,
-    113,
-    112
+    100,
+    128
    ],
-   "width": 120.5
+   "width": 118.5
   },
   "medium": {
-   "baseline": 23.5,
-   "height": 118,
+   "baseline": 32.5,
+   "height": 133,
    "ink": [
-    9,
+    20,
     8,
-    110,
-    109
+    98,
+    124
    ],
-   "width": 118
+   "width": 116.5
   },
   "regular": {
-   "baseline": 23,
-   "height": 117,
+   "baseline": 31.5,
+   "height": 131,
    "ink": [
-    9,
+    20,
     8,
-    109,
-    108
+    96,
+    122
    ],
-   "width": 117
+   "width": 115
   },
   "semibold": {
-   "baseline": 24,
-   "height": 119,
+   "baseline": 33,
+   "height": 134.5,
    "ink": [
+    19,
     9,
-    8,
-    111,
-    110
+    98,
+    127
    ],
-   "width": 119
+   "width": 117.5
   }
  },
  "pin.slash": {
@@ -14905,48 +14905,48 @@
  },
  "qrcode.viewfinder": {
   "bold": {
-   "baseline": 25,
-   "height": 120.5,
+   "baseline": 22.5,
+   "height": 116,
    "ink": [
-    9,
+    13,
     8,
-    113,
-    112
+    112,
+    107
    ],
-   "width": 120.5
+   "width": 124
   },
   "medium": {
-   "baseline": 23.5,
-   "height": 118,
+   "baseline": 21.5,
+   "height": 114,
    "ink": [
-    9,
+    13,
     8,
     110,
-    109
+    105
    ],
-   "width": 118
+   "width": 122
   },
   "regular": {
-   "baseline": 23,
-   "height": 117,
+   "baseline": 21,
+   "height": 113,
    "ink": [
-    9,
+    13,
     8,
     109,
-    108
+    104
    ],
-   "width": 117
+   "width": 121
   },
   "semibold": {
-   "baseline": 24,
-   "height": 119,
+   "baseline": 22,
+   "height": 115,
    "ink": [
-    9,
+    13,
     8,
     111,
-    110
+    106
    ],
-   "width": 119
+   "width": 123
   }
  },
  "questionmark.circle": {
@@ -15043,186 +15043,186 @@
  },
  "questionmark.square.dashed": {
   "bold": {
-   "baseline": 25,
-   "height": 120.5,
+   "baseline": 20,
+   "height": 110.5,
    "ink": [
-    9,
+    12,
     8,
-    113,
-    112
+    106,
+    102
    ],
-   "width": 120.5
+   "width": 118.5
   },
   "medium": {
-   "baseline": 23.5,
-   "height": 118,
+   "baseline": 19,
+   "height": 108.5,
    "ink": [
+    13,
     9,
-    8,
-    110,
-    109
+    105,
+    101
    ],
-   "width": 118
+   "width": 116.5
   },
   "regular": {
-   "baseline": 23,
-   "height": 117,
+   "baseline": 18.5,
+   "height": 107,
    "ink": [
-    9,
+    13,
     8,
-    109,
-    108
+    103,
+    98
    ],
-   "width": 117
+   "width": 115
   },
   "semibold": {
-   "baseline": 24,
-   "height": 119,
+   "baseline": 19.5,
+   "height": 109.5,
    "ink": [
-    9,
+    12,
     8,
-    111,
-    110
+    105,
+    101
    ],
-   "width": 119
+   "width": 117.5
   }
  },
  "rectangle.badge.minus": {
   "bold": {
-   "baseline": 25,
-   "height": 120.5,
+   "baseline": 35.5,
+   "height": 126.5,
    "ink": [
-    9,
+    7,
     8,
-    113,
-    112
-   ],
-   "width": 120.5
-  },
-  "medium": {
-   "baseline": 23.5,
-   "height": 118,
-   "ink": [
-    9,
-    8,
-    110,
-    109
-   ],
-   "width": 118
-  },
-  "regular": {
-   "baseline": 23,
-   "height": 117,
-   "ink": [
-    9,
-    8,
-    109,
-    108
-   ],
-   "width": 117
-  },
-  "semibold": {
-   "baseline": 24,
-   "height": 119,
-   "ink": [
-    9,
-    8,
-    111,
+    144,
     110
    ],
-   "width": 119
+   "width": 156
+  },
+  "medium": {
+   "baseline": 34.5,
+   "height": 124,
+   "ink": [
+    7,
+    8,
+    143,
+    108
+   ],
+   "width": 155.5
+  },
+  "regular": {
+   "baseline": 34,
+   "height": 123,
+   "ink": [
+    7,
+    8,
+    143,
+    107
+   ],
+   "width": 155.5
+  },
+  "semibold": {
+   "baseline": 35,
+   "height": 125,
+   "ink": [
+    7,
+    8,
+    144,
+    109
+   ],
+   "width": 156
   }
  },
  "rectangle.badge.plus": {
   "bold": {
-   "baseline": 25,
-   "height": 120.5,
+   "baseline": 35.5,
+   "height": 126.5,
    "ink": [
-    9,
+    7,
     8,
-    113,
-    112
-   ],
-   "width": 120.5
-  },
-  "medium": {
-   "baseline": 23.5,
-   "height": 118,
-   "ink": [
-    9,
-    8,
-    110,
-    109
-   ],
-   "width": 118
-  },
-  "regular": {
-   "baseline": 23,
-   "height": 117,
-   "ink": [
-    9,
-    8,
-    109,
-    108
-   ],
-   "width": 117
-  },
-  "semibold": {
-   "baseline": 24,
-   "height": 119,
-   "ink": [
-    9,
-    8,
-    111,
+    144,
     110
    ],
-   "width": 119
+   "width": 156
+  },
+  "medium": {
+   "baseline": 34.5,
+   "height": 124,
+   "ink": [
+    7,
+    8,
+    143,
+    108
+   ],
+   "width": 155.5
+  },
+  "regular": {
+   "baseline": 34,
+   "height": 123,
+   "ink": [
+    7,
+    8,
+    143,
+    107
+   ],
+   "width": 155.5
+  },
+  "semibold": {
+   "baseline": 35,
+   "height": 125,
+   "ink": [
+    7,
+    8,
+    144,
+    109
+   ],
+   "width": 156
   }
  },
  "rectangle.landscape.rotate": {
   "bold": {
-   "baseline": 25,
-   "height": 120.5,
+   "baseline": 42.5,
+   "height": 156,
    "ink": [
+    13,
     9,
-    8,
-    113,
-    112
+    139,
+    146
    ],
-   "width": 120.5
+   "width": 151
   },
   "medium": {
-   "baseline": 23.5,
-   "height": 118,
+   "baseline": 38.5,
+   "height": 147.5,
    "ink": [
+    12,
     9,
-    8,
-    110,
-    109
+    133,
+    138
    ],
-   "width": 118
+   "width": 145.5
   },
   "regular": {
-   "baseline": 23,
-   "height": 117,
+   "baseline": 36,
+   "height": 142.5,
    "ink": [
+    13,
     9,
-    8,
-    109,
-    108
+    131,
+    133
    ],
-   "width": 117
+   "width": 143
   },
   "semibold": {
-   "baseline": 24,
-   "height": 119,
+   "baseline": 40,
+   "height": 151,
    "ink": [
+    13,
     9,
-    8,
-    111,
-    110
+    136,
+    141
    ],
-   "width": 119
+   "width": 148
   }
  },
  "rectangle.portrait.and.arrow.right": {
@@ -15411,48 +15411,48 @@
  },
  "ruler.fill": {
   "bold": {
-   "baseline": 25,
-   "height": 120.5,
+   "baseline": 2,
+   "height": 75,
    "ink": [
-    9,
+    13,
     8,
-    113,
-    112
+    140,
+    66
    ],
-   "width": 120.5
+   "width": 152
   },
   "medium": {
-   "baseline": 23.5,
-   "height": 118,
+   "baseline": 0.5,
+   "height": 72,
    "ink": [
-    9,
+    13,
     8,
-    110,
-    109
+    135,
+    63
    ],
-   "width": 118
+   "width": 147
   },
   "regular": {
-   "baseline": 23,
-   "height": 117,
+   "baseline": -0.5,
+   "height": 70,
    "ink": [
-    9,
+    13,
     8,
-    109,
-    108
+    133,
+    61
    ],
-   "width": 117
+   "width": 144.5
   },
   "semibold": {
-   "baseline": 24,
-   "height": 119,
+   "baseline": 1.5,
+   "height": 73.5,
    "ink": [
-    9,
+    13,
     8,
-    111,
-    110
+    137,
+    65
    ],
-   "width": 119
+   "width": 149
   }
  },
  "safari": {
@@ -15733,48 +15733,48 @@
  },
  "shield.slash": {
   "bold": {
-   "baseline": 25,
-   "height": 120.5,
+   "baseline": 30.5,
+   "height": 131.5,
    "ink": [
-    9,
     8,
-    113,
-    112
+    16,
+    107,
+    117
    ],
-   "width": 120.5
+   "width": 114.5
   },
   "medium": {
-   "baseline": 23.5,
-   "height": 118,
+   "baseline": 29.5,
+   "height": 130,
    "ink": [
-    9,
-    8,
-    110,
-    109
+    7,
+    15,
+    106,
+    115
    ],
-   "width": 118
+   "width": 113
   },
   "regular": {
-   "baseline": 23,
-   "height": 117,
+   "baseline": 29.5,
+   "height": 129,
    "ink": [
-    9,
-    8,
-    109,
-    108
+    7,
+    15,
+    105,
+    115
    ],
-   "width": 117
+   "width": 112
   },
   "semibold": {
-   "baseline": 24,
-   "height": 119,
+   "baseline": 30,
+   "height": 130.5,
    "ink": [
-    9,
-    8,
-    111,
-    110
+    7,
+    15,
+    106,
+    116
    ],
-   "width": 119
+   "width": 113.5
   }
  },
  "shippingbox": {
@@ -15825,48 +15825,48 @@
  },
  "shoeprints.fill": {
   "bold": {
-   "baseline": 25,
-   "height": 120.5,
+   "baseline": 33.5,
+   "height": 137,
    "ink": [
-    9,
+    13,
     8,
-    113,
-    112
+    108,
+    126
    ],
    "width": 120.5
   },
   "medium": {
-   "baseline": 23.5,
-   "height": 118,
+   "baseline": 31.5,
+   "height": 133,
    "ink": [
-    9,
+    13,
     8,
-    110,
-    109
+    105,
+    122
    ],
-   "width": 118
+   "width": 117.5
   },
   "regular": {
-   "baseline": 23,
-   "height": 117,
+   "baseline": 30.5,
+   "height": 131,
    "ink": [
-    9,
+    13,
     8,
-    109,
-    108
+    103,
+    120
    ],
-   "width": 117
+   "width": 115.5
   },
   "semibold": {
-   "baseline": 24,
-   "height": 119,
+   "baseline": 32,
+   "height": 135,
    "ink": [
-    9,
+    13,
     8,
-    111,
-    110
+    106,
+    124
    ],
-   "width": 119
+   "width": 118.5
   }
  },
  "slider.horizontal.3": {
@@ -16101,48 +16101,48 @@
  },
  "sparkles.rectangle.stack": {
   "bold": {
-   "baseline": 25,
-   "height": 120.5,
+   "baseline": 39,
+   "height": 140.5,
    "ink": [
-    9,
+    13,
     8,
-    113,
-    112
+    118,
+    124
    ],
-   "width": 120.5
+   "width": 130
   },
   "medium": {
-   "baseline": 23.5,
-   "height": 118,
+   "baseline": 36.5,
+   "height": 136,
    "ink": [
-    9,
+    13,
     8,
-    110,
-    109
+    117,
+    119
    ],
-   "width": 118
+   "width": 128.5
   },
   "regular": {
-   "baseline": 23,
-   "height": 117,
+   "baseline": 35,
+   "height": 133,
    "ink": [
-    9,
+    13,
     8,
-    109,
-    108
+    116,
+    116
    ],
-   "width": 117
+   "width": 127.5
   },
   "semibold": {
-   "baseline": 24,
-   "height": 119,
+   "baseline": 37.5,
+   "height": 138,
    "ink": [
-    9,
+    13,
     8,
-    111,
-    110
+    117,
+    121
    ],
-   "width": 119
+   "width": 129
   }
  },
  "speaker.wave.2.fill": {
@@ -16561,48 +16561,48 @@
  },
  "stairs": {
   "bold": {
-   "baseline": 25,
-   "height": 120.5,
+   "baseline": 22.5,
+   "height": 115.5,
    "ink": [
+    13,
     9,
-    8,
-    113,
-    112
-   ],
-   "width": 120.5
-  },
-  "medium": {
-   "baseline": 23.5,
-   "height": 118,
-   "ink": [
-    9,
-    8,
-    110,
-    109
-   ],
-   "width": 118
-  },
-  "regular": {
-   "baseline": 23,
-   "height": 117,
-   "ink": [
-    9,
-    8,
-    109,
+    112,
     108
    ],
-   "width": 117
+   "width": 123.5
+  },
+  "medium": {
+   "baseline": 21,
+   "height": 113,
+   "ink": [
+    13,
+    8,
+    109,
+    104
+   ],
+   "width": 121
+  },
+  "regular": {
+   "baseline": 20,
+   "height": 111.5,
+   "ink": [
+    13,
+    9,
+    108,
+    104
+   ],
+   "width": 119.5
   },
   "semibold": {
-   "baseline": 24,
-   "height": 119,
+   "baseline": 21.5,
+   "height": 114,
    "ink": [
-    9,
+    13,
     8,
-    111,
-    110
+    110,
+    105
    ],
-   "width": 119
+   "width": 122
   }
  },
  "star": {
@@ -16929,48 +16929,48 @@
  },
  "sum": {
   "bold": {
-   "baseline": 25,
-   "height": 120.5,
+   "baseline": 18,
+   "height": 107,
    "ink": [
-    9,
+    13,
     8,
-    113,
-    112
+    74,
+    98
    ],
-   "width": 120.5
+   "width": 86
   },
   "medium": {
-   "baseline": 23.5,
-   "height": 118,
+   "baseline": 18,
+   "height": 107,
    "ink": [
-    9,
+    13,
     8,
-    110,
-    109
+    71,
+    98
    ],
-   "width": 118
+   "width": 83
   },
   "regular": {
-   "baseline": 23,
-   "height": 117,
+   "baseline": 18,
+   "height": 107,
    "ink": [
-    9,
+    13,
     8,
-    109,
-    108
+    70,
+    98
    ],
-   "width": 117
+   "width": 81.5
   },
   "semibold": {
-   "baseline": 24,
-   "height": 119,
+   "baseline": 18,
+   "height": 107,
    "ink": [
-    9,
+    13,
     8,
-    111,
-    110
+    73,
+    98
    ],
-   "width": 119
+   "width": 84.5
   }
  },
  "sun.max": {
@@ -17343,48 +17343,48 @@
  },
  "text.alignleft": {
   "bold": {
-   "baseline": 25,
-   "height": 120.5,
+   "baseline": 17.5,
+   "height": 105.5,
    "ink": [
+    13,
     9,
-    8,
-    113,
-    112
+    118,
+    98
    ],
-   "width": 120.5
+   "width": 130
   },
   "medium": {
-   "baseline": 23.5,
-   "height": 118,
+   "baseline": 16,
+   "height": 103,
    "ink": [
-    9,
+    13,
     8,
-    110,
-    109
+    114,
+    94
    ],
-   "width": 118
+   "width": 126
   },
   "regular": {
-   "baseline": 23,
-   "height": 117,
+   "baseline": 15.5,
+   "height": 101.5,
    "ink": [
-    9,
+    13,
     8,
-    109,
-    108
+    112,
+    93
    ],
-   "width": 117
+   "width": 123.5
   },
   "semibold": {
-   "baseline": 24,
-   "height": 119,
+   "baseline": 16.5,
+   "height": 104,
    "ink": [
-    9,
+    13,
     8,
-    111,
-    110
+    116,
+    95
    ],
-   "width": 119
+   "width": 127.5
   }
  },
  "text.book.closed": {
@@ -17481,94 +17481,94 @@
  },
  "text.magnifyingglass": {
   "bold": {
-   "baseline": 25,
-   "height": 120.5,
+   "baseline": 22.5,
+   "height": 116,
    "ink": [
-    9,
+    11,
     8,
-    113,
-    112
+    110,
+    107
    ],
    "width": 120.5
   },
   "medium": {
-   "baseline": 23.5,
-   "height": 118,
+   "baseline": 22,
+   "height": 114.5,
    "ink": [
+    11,
     9,
-    8,
-    110,
-    109
+    108,
+    107
    ],
-   "width": 118
+   "width": 118.5
   },
   "regular": {
-   "baseline": 23,
-   "height": 117,
+   "baseline": 21.5,
+   "height": 113.5,
    "ink": [
-    9,
+    11,
     8,
+    107,
+    105
+   ],
+   "width": 117.5
+  },
+  "semibold": {
+   "baseline": 22.5,
+   "height": 115.5,
+   "ink": [
+    11,
+    9,
     109,
     108
    ],
-   "width": 117
-  },
-  "semibold": {
-   "baseline": 24,
-   "height": 119,
-   "ink": [
-    9,
-    8,
-    111,
-    110
-   ],
-   "width": 119
+   "width": 119.5
   }
  },
  "text.viewfinder": {
   "bold": {
-   "baseline": 25,
-   "height": 120.5,
+   "baseline": 22.5,
+   "height": 116,
    "ink": [
-    9,
+    13,
     8,
-    113,
-    112
+    112,
+    107
    ],
-   "width": 120.5
+   "width": 124
   },
   "medium": {
-   "baseline": 23.5,
-   "height": 118,
+   "baseline": 21.5,
+   "height": 114,
    "ink": [
-    9,
+    13,
     8,
     110,
-    109
+    105
    ],
-   "width": 118
+   "width": 122
   },
   "regular": {
-   "baseline": 23,
-   "height": 117,
+   "baseline": 21,
+   "height": 113,
    "ink": [
-    9,
+    13,
     8,
     109,
-    108
+    104
    ],
-   "width": 117
+   "width": 121
   },
   "semibold": {
-   "baseline": 24,
-   "height": 119,
+   "baseline": 22,
+   "height": 115,
    "ink": [
-    9,
+    13,
     8,
     111,
-    110
+    106
    ],
-   "width": 119
+   "width": 123
   }
  },
  "theatermasks": {
@@ -17711,48 +17711,48 @@
  },
  "thermometer.variable": {
   "bold": {
-   "baseline": 25,
-   "height": 120.5,
+   "baseline": 30,
+   "height": 130,
    "ink": [
-    9,
+    13,
     8,
-    113,
-    112
+    71,
+    121
    ],
-   "width": 120.5
+   "width": 82.5
   },
   "medium": {
-   "baseline": 23.5,
-   "height": 118,
+   "baseline": 28.5,
+   "height": 127,
    "ink": [
-    9,
+    12,
     8,
-    110,
-    109
+    66,
+    118
    ],
-   "width": 118
+   "width": 78.5
   },
   "regular": {
-   "baseline": 23,
-   "height": 117,
+   "baseline": 27.5,
+   "height": 125.5,
    "ink": [
+    13,
     9,
-    8,
-    109,
-    108
+    65,
+    118
    ],
-   "width": 117
+   "width": 76.5
   },
   "semibold": {
-   "baseline": 24,
-   "height": 119,
+   "baseline": 29,
+   "height": 128.5,
    "ink": [
-    9,
+    13,
     8,
-    111,
-    110
+    69,
+    120
    ],
-   "width": 119
+   "width": 80.5
   }
  },
  "timer": {
@@ -18033,48 +18033,48 @@
  },
  "tray.and.arrow.down.fill": {
   "bold": {
-   "baseline": 25,
-   "height": 120.5,
+   "baseline": 28,
+   "height": 134.5,
    "ink": [
+    13,
     9,
-    8,
-    113,
-    112
+    131,
+    127
    ],
-   "width": 120.5
+   "width": 143
   },
   "medium": {
-   "baseline": 23.5,
-   "height": 118,
+   "baseline": 26,
+   "height": 131.5,
    "ink": [
-    9,
+    13,
     8,
-    110,
-    109
+    130,
+    123
    ],
-   "width": 118
+   "width": 141.5
   },
   "regular": {
-   "baseline": 23,
-   "height": 117,
+   "baseline": 24.5,
+   "height": 129.5,
    "ink": [
-    9,
+    13,
     8,
-    109,
-    108
+    129,
+    121
    ],
-   "width": 117
+   "width": 140.5
   },
   "semibold": {
-   "baseline": 24,
-   "height": 119,
+   "baseline": 26.5,
+   "height": 132.5,
    "ink": [
+    13,
     9,
-    8,
-    111,
-    110
+    130,
+    125
    ],
-   "width": 119
+   "width": 142
   }
  },
  "tray.and.arrow.up": {
@@ -18355,48 +18355,48 @@
  },
  "wallet.pass": {
   "bold": {
-   "baseline": 25,
-   "height": 120.5,
+   "baseline": 27,
+   "height": 124.5,
    "ink": [
-    9,
+    13,
     8,
-    113,
-    112
+    100,
+    116
    ],
-   "width": 120.5
+   "width": 112
   },
   "medium": {
-   "baseline": 23.5,
-   "height": 118,
+   "baseline": 26,
+   "height": 123,
    "ink": [
-    9,
+    13,
     8,
-    110,
-    109
+    97,
+    114
    ],
-   "width": 118
+   "width": 109
   },
   "regular": {
-   "baseline": 23,
-   "height": 117,
+   "baseline": 25.5,
+   "height": 122,
    "ink": [
-    9,
+    13,
     8,
-    109,
-    108
+    96,
+    113
    ],
-   "width": 117
+   "width": 107.5
   },
   "semibold": {
-   "baseline": 24,
-   "height": 119,
+   "baseline": 26.5,
+   "height": 123.5,
    "ink": [
-    9,
+    13,
     8,
-    111,
-    110
+    98,
+    115
    ],
-   "width": 119
+   "width": 110
   }
  },
  "watch.analog": {
@@ -18493,48 +18493,48 @@
  },
  "waveform": {
   "bold": {
-   "baseline": 25,
-   "height": 120.5,
+   "baseline": 27,
+   "height": 125,
    "ink": [
-    9,
+    13,
     8,
-    113,
-    112
+    111,
+    116
    ],
-   "width": 120.5
+   "width": 122.5
   },
   "medium": {
-   "baseline": 23.5,
-   "height": 118,
+   "baseline": 25.5,
+   "height": 121.5,
    "ink": [
-    9,
+    13,
     8,
-    110,
-    109
+    106,
+    113
    ],
    "width": 118
   },
   "regular": {
-   "baseline": 23,
-   "height": 117,
+   "baseline": 24.5,
+   "height": 119.5,
    "ink": [
-    9,
+    13,
     8,
-    109,
-    108
+    103,
+    111
    ],
-   "width": 117
+   "width": 115
   },
   "semibold": {
-   "baseline": 24,
-   "height": 119,
+   "baseline": 26,
+   "height": 123,
    "ink": [
-    9,
+    13,
     8,
-    111,
-    110
+    108,
+    114
    ],
-   "width": 119
+   "width": 120
   }
  },
  "waveform.path": {

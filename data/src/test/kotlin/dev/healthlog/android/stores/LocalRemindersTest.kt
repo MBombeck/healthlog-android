@@ -151,7 +151,12 @@ class LocalRemindersTest {
         main.close()
     }
 
+    /** Taking a dose by hand does not reach the server. */
+    @Volatile
+    private var isDown = false
+
     private fun answer(request: RecordedRequest): Answer = when (request.url.encodedPath) {
+        "/api/medications/med-1/intake" -> if (isDown) Answer(503) else Answer.data("""{"events":[],"meta":{"total":0,"limit":25,"offset":0}}""")
         "/api/medications" -> Answer.data("""[{"id":"med-1","name":"Lisinopril","dose":"10 mg","active":true,"schedules":[{"windowStart":"08:00","windowEnd":"09:00","timesOfDay":["08:00"],"rrule":"FREQ=DAILY"}]}]""")
         "/api/medications/intake" -> if (request.method == "POST") {
             Answer.data("""{"id":"intake-1","medicationId":"med-1","scheduledFor":"${iso8601(eight)}","takenAt":"${iso8601(eight)}","status":"taken"}""")
@@ -204,6 +209,23 @@ class LocalRemindersTest {
         container.medicationsStore.markIntakeQuick(container.medicationsStore.derivedTodayIntakes.single().id, IntakeStatus.taken)
         container.localReminders?.settle()
         assertEquals(1, phone.last?.resolved?.size)
+    }
+
+    /** The server files it as an extra dose, so the planned one is still to come and rings. Named by the app it is that dose. */
+    @Test
+    fun `a dose without a slot that waits for a connection leaves the reminder four hours later`() = onMain {
+        for (named in listOf(null, eight)) {
+            val container = container(folder.newFolder())
+            container.refreshForReminders()
+            isDown = true
+            val store = container.medicationsStore
+            val outcome = store.logIntakeFree("med-1", takenAt = eight.minusSeconds(4 * 60 * 60), skipped = false, forceSlotInstant = named)
+            assertEquals(MedicationsStore.WriteOutcome.Queued, outcome)
+            container.refreshForReminders()
+            container.localReminders?.settle()
+            assertEquals("named $named", listOfNotNull(named), phone.last?.resolved?.map { it.scheduledAt })
+            assertEquals("named $named", if (named == null) IntakeStatus.pending else IntakeStatus.taken, store.todayIntakes.single().status)
+        }
     }
 
     @Test

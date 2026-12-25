@@ -1,148 +1,124 @@
 # englishDark
-16 12 370 269	id=settings.integrations.overview.sources role=other
+16 12 370 178	id=settings.integrations.overview.sources role=other
 32 28 338 18	role=staticText label=Data sources heading=True
-32 70 338 44	id=settings.integrations.overview.row.apple-health role=staticText label=Active
-32 130 338 44	id=settings.integrations.overview.row.withings role=button label=Error actionable=True
-32 190 338 44	id=settings.integrations.overview.row.oura role=button label=Active actionable=True
-32 250 236 14	role=staticText label=This device cannot connect Apple Health.
-16 297 370 118	id=settings.integrations.overview.channels role=other
-32 313 338 18	role=staticText label=Delivery channels heading=True
-32 355 338 44	id=settings.integrations.overview.row.telegram role=button label=Off actionable=True
-16 431 370 238	id=settings.integrations.overview.add role=other
-32 447 338 18	role=staticText label=Add heading=True
-32 489 338 44	id=settings.integrations.overview.add.polar role=button label=Polar, Needs your own app credentials actionable=True
-32 549 338 44	id=settings.integrations.overview.add.garmin role=staticText label=Garmin, Connect on the web
-32 609 338 44	id=settings.integrations.overview.add.health-connect-app role=staticText label=HealthLog Sync, Health Connect, through the Android app
+32 70 338 44	id=settings.integrations.overview.row.withings role=button label=Error actionable=True
+32 130 338 44	id=settings.integrations.overview.row.oura role=button label=Active actionable=True
+16 206 370 118	id=settings.integrations.overview.channels role=other
+32 222 338 18	role=staticText label=Delivery channels heading=True
+32 265 338 44	id=settings.integrations.overview.row.telegram role=button label=Off actionable=True
+16 341 370 238	id=settings.integrations.overview.add role=other
+32 357 338 18	role=staticText label=Add heading=True
+32 399 338 44	id=settings.integrations.overview.add.polar role=button label=Polar, Needs your own app credentials actionable=True
+32 459 338 44	id=settings.integrations.overview.add.garmin role=staticText label=Garmin, Connect on the web
+32 519 338 44	id=settings.integrations.overview.add.health-connect-app role=staticText label=HealthLog Sync, Health Connect, through the Android app
 32 28 338 18	text=Data sources lines=1
-70 75 91 18	text=Apple Health lines=1
-70 95 110 14	text=Last today, 9:10 AM lines=1
-310 85 37 14	text=Active lines=1
-70 135 62 18	text=Withings lines=1
-70 155 85 14	text=Sign-in expired lines=1
-319 145 28 14	text=Error lines=1
-70 195 34 18	text=Oura lines=1
-70 215 132 14	text=Last yesterday, 9:10 PM lines=1
-310 205 37 14	text=Active lines=1
-32 250 236 14	text=This device cannot connect Apple Health. lines=1
-32 313 338 18	text=Delivery channels lines=1
-70 360 66 18	text=Telegram lines=1
-70 380 71 14	text=Switched off lines=1
-329 370 18 14	text=Off lines=1
-32 447 338 18	text=Add lines=1
-70 494 36 18	text=Polar lines=1
-70 514 182 14	text=Needs your own app credentials lines=1
-70 554 51 18	text=Garmin lines=1
-70 574 114 14	text=Connect on the web lines=1
-70 614 111 18	text=HealthLog Sync lines=1
-70 634 232 14	text=Health Connect, through the Android app lines=1
+70 75 62 18	text=Withings lines=1
+70 95 85 14	text=Sign-in expired lines=1
+319 85 28 14	text=Error lines=1
+70 135 34 18	text=Oura lines=1
+70 155 132 14	text=Last yesterday, 9:10 PM lines=1
+310 145 37 14	text=Active lines=1
+32 222 338 18	text=Delivery channels lines=1
+70 270 66 18	text=Telegram lines=1
+70 290 71 14	text=Switched off lines=1
+329 279 18 14	text=Off lines=1
+32 357 338 18	text=Add lines=1
+70 404 36 18	text=Polar lines=1
+70 424 182 14	text=Needs your own app credentials lines=1
+70 464 51 18	text=Garmin lines=1
+70 484 114 14	text=Connect on the web lines=1
+70 524 111 18	text=HealthLog Sync lines=1
+70 544 232 14	text=Health Connect, through the Android app lines=1
 # germanLargestFont
-16 12 370 636	id=settings.integrations.overview.sources role=other
+16 12 370 397	id=settings.integrations.overview.sources role=other
 32 28 162 32	role=staticText label=Datenquellen heading=True
-32 85 338 146	id=settings.integrations.overview.row.apple-health role=staticText label=Aktiv
-32 247 338 146	id=settings.integrations.overview.row.withings role=button label=Fehler actionable=True
-32 409 338 146	id=settings.integrations.overview.row.oura role=button label=Aktiv actionable=True
-32 572 338 61	role=staticText label=Dieses Gerät kann Apple Health nicht verbinden.
-16 664 370 236	id=settings.integrations.overview.channels role=other
-32 680 164 32	role=staticText label=Zustellkanäle heading=True
-32 737 338 147	id=settings.integrations.overview.row.telegram role=button label=Aus actionable=True
-16 916 370 526	id=settings.integrations.overview.add role=other
-32 932 142 32	role=staticText label=Hinzufügen heading=True
-32 989 338 146	id=settings.integrations.overview.add.polar role=button label=Polar, Eigene App-Zugangsdaten nötig actionable=True
-32 1151 338 114	id=settings.integrations.overview.add.garmin role=staticText label=Garmin, Verbinden im Web
-32 1280 338 146	id=settings.integrations.overview.add.health-connect-app role=staticText label=HealthLog Sync, Health Connect über die Android-App
+32 85 338 146	id=settings.integrations.overview.row.withings role=button label=Fehler actionable=True
+32 247 338 146	id=settings.integrations.overview.row.oura role=button label=Aktiv actionable=True
+16 425 370 236	id=settings.integrations.overview.channels role=other
+32 441 164 32	role=staticText label=Zustellkanäle heading=True
+32 498 338 147	id=settings.integrations.overview.row.telegram role=button label=Aus actionable=True
+16 677 370 526	id=settings.integrations.overview.add role=other
+32 693 142 32	role=staticText label=Hinzufügen heading=True
+32 750 338 146	id=settings.integrations.overview.add.polar role=button label=Polar, Eigene App-Zugangsdaten nötig actionable=True
+32 912 338 114	id=settings.integrations.overview.add.garmin role=staticText label=Garmin, Verbinden im Web
+32 1041 338 146	id=settings.integrations.overview.add.health-connect-app role=staticText label=HealthLog Sync, Health Connect über die Android-App
 32 28 162 32	text=Datenquellen lines=1
-32 135 154 32	text=Apple Health lines=1
-32 170 204 29	text=Zuletzt heute, 09:10 lines=1
-62 202 54 29	text=Aktiv lines=1
-32 298 106 32	text=Withings lines=1
-32 332 240 29	text=Anmeldung abgelaufen lines=1
-63 365 67 29	text=Fehler lines=1
-32 460 58 32	text=Oura lines=1
-32 494 218 29	text=Zuletzt gestern, 21:10 lines=1
-62 527 54 29	text=Aktiv lines=1
-32 572 338 61	text=Dieses Gerät kann Apple Health nicht verbinden. lines=2
-32 680 164 32	text=Zustellkanäle lines=1
-32 788 110 32	text=Telegram lines=1
-32 822 148 29	text=Ausgeschaltet lines=1
-62 855 41 29	text=Aus lines=1
-32 932 142 32	text=Hinzufügen lines=1
-32 1040 61 32	text=Polar lines=1
-32 1074 307 61	text=Eigene App-Zugangsdaten nötig lines=2
-32 1201 87 32	text=Garmin lines=1
-32 1236 189 29	text=Verbinden im Web lines=1
-32 1331 190 32	text=HealthLog Sync lines=1
-32 1365 338 61	text=Health Connect über die Android-App lines=2
+32 135 106 32	text=Withings lines=1
+32 170 240 29	text=Anmeldung abgelaufen lines=1
+63 202 67 29	text=Fehler lines=1
+32 298 58 32	text=Oura lines=1
+32 332 218 29	text=Zuletzt gestern, 21:10 lines=1
+62 365 54 29	text=Aktiv lines=1
+32 441 164 32	text=Zustellkanäle lines=1
+32 549 110 32	text=Telegram lines=1
+32 583 148 29	text=Ausgeschaltet lines=1
+62 616 41 29	text=Aus lines=1
+32 693 142 32	text=Hinzufügen lines=1
+32 801 61 32	text=Polar lines=1
+32 835 307 61	text=Eigene App-Zugangsdaten nötig lines=2
+32 962 87 32	text=Garmin lines=1
+32 997 189 29	text=Verbinden im Web lines=1
+32 1092 190 32	text=HealthLog Sync lines=1
+32 1126 338 61	text=Health Connect über die Android-App lines=2
 # germanLight
-16 12 370 269	id=settings.integrations.overview.sources role=other
+16 12 370 178	id=settings.integrations.overview.sources role=other
 32 28 338 18	role=staticText label=Datenquellen heading=True
-32 70 338 44	id=settings.integrations.overview.row.apple-health role=staticText label=Aktiv
-32 130 338 44	id=settings.integrations.overview.row.withings role=button label=Fehler actionable=True
-32 190 338 44	id=settings.integrations.overview.row.oura role=button label=Aktiv actionable=True
-32 250 273 14	role=staticText label=Dieses Gerät kann Apple Health nicht verbinden.
-16 297 370 118	id=settings.integrations.overview.channels role=other
-32 313 338 18	role=staticText label=Zustellkanäle heading=True
-32 355 338 44	id=settings.integrations.overview.row.telegram role=button label=Aus actionable=True
-16 431 370 238	id=settings.integrations.overview.add role=other
-32 447 338 18	role=staticText label=Hinzufügen heading=True
-32 489 338 44	id=settings.integrations.overview.add.polar role=button label=Polar, Eigene App-Zugangsdaten nötig actionable=True
-32 549 338 44	id=settings.integrations.overview.add.garmin role=staticText label=Garmin, Verbinden im Web
-32 609 338 44	id=settings.integrations.overview.add.health-connect-app role=staticText label=HealthLog Sync, Health Connect über die Android-App
+32 70 338 44	id=settings.integrations.overview.row.withings role=button label=Fehler actionable=True
+32 130 338 44	id=settings.integrations.overview.row.oura role=button label=Aktiv actionable=True
+16 206 370 118	id=settings.integrations.overview.channels role=other
+32 222 338 18	role=staticText label=Zustellkanäle heading=True
+32 265 338 44	id=settings.integrations.overview.row.telegram role=button label=Aus actionable=True
+16 341 370 238	id=settings.integrations.overview.add role=other
+32 357 338 18	role=staticText label=Hinzufügen heading=True
+32 399 338 44	id=settings.integrations.overview.add.polar role=button label=Polar, Eigene App-Zugangsdaten nötig actionable=True
+32 459 338 44	id=settings.integrations.overview.add.garmin role=staticText label=Garmin, Verbinden im Web
+32 519 338 44	id=settings.integrations.overview.add.health-connect-app role=staticText label=HealthLog Sync, Health Connect über die Android-App
 32 28 338 18	text=Datenquellen lines=1
-70 75 91 18	text=Apple Health lines=1
-70 95 112 14	text=Zuletzt heute, 09:10 lines=1
-317 85 30 14	text=Aktiv lines=1
-70 135 62 18	text=Withings lines=1
-70 155 131 14	text=Anmeldung abgelaufen lines=1
-311 145 36 14	text=Fehler lines=1
-70 195 34 18	text=Oura lines=1
-70 215 120 14	text=Zuletzt gestern, 21:10 lines=1
-317 205 30 14	text=Aktiv lines=1
-32 250 273 14	text=Dieses Gerät kann Apple Health nicht verbinden. lines=1
-32 313 338 18	text=Zustellkanäle lines=1
-70 360 66 18	text=Telegram lines=1
-70 380 80 14	text=Ausgeschaltet lines=1
-324 370 23 14	text=Aus lines=1
-32 447 338 18	text=Hinzufügen lines=1
-70 494 36 18	text=Polar lines=1
-70 514 182 14	text=Eigene App-Zugangsdaten nötig lines=1
-70 554 51 18	text=Garmin lines=1
-70 574 103 14	text=Verbinden im Web lines=1
-70 614 111 18	text=HealthLog Sync lines=1
-70 634 212 14	text=Health Connect über die Android-App lines=1
+70 75 62 18	text=Withings lines=1
+70 95 131 14	text=Anmeldung abgelaufen lines=1
+311 85 36 14	text=Fehler lines=1
+70 135 34 18	text=Oura lines=1
+70 155 120 14	text=Zuletzt gestern, 21:10 lines=1
+317 145 30 14	text=Aktiv lines=1
+32 222 338 18	text=Zustellkanäle lines=1
+70 270 66 18	text=Telegram lines=1
+70 290 80 14	text=Ausgeschaltet lines=1
+324 279 23 14	text=Aus lines=1
+32 357 338 18	text=Hinzufügen lines=1
+70 404 36 18	text=Polar lines=1
+70 424 182 14	text=Eigene App-Zugangsdaten nötig lines=1
+70 464 51 18	text=Garmin lines=1
+70 484 103 14	text=Verbinden im Web lines=1
+70 524 111 18	text=HealthLog Sync lines=1
+70 544 212 14	text=Health Connect über die Android-App lines=1
 # koreanLight
-16 12 370 276	id=settings.integrations.overview.sources role=other
+16 12 370 182	id=settings.integrations.overview.sources role=other
 32 28 338 22	role=staticText label=데이터 소스 heading=True
-32 74 338 44	id=settings.integrations.overview.row.apple-health role=staticText label=사용 중
-32 134 338 44	id=settings.integrations.overview.row.withings role=button label=오류 actionable=True
-32 194 338 44	id=settings.integrations.overview.row.oura role=button label=사용 중 actionable=True
-32 254 261 18	role=staticText label=이 기기에서는 Apple Health를 연결할 수 없습니다.
-16 304 370 122	id=settings.integrations.overview.channels role=other
-32 320 338 22	role=staticText label=전송 채널 heading=True
-32 367 338 44	id=settings.integrations.overview.row.telegram role=button label=꺼짐 actionable=True
-16 443 370 242	id=settings.integrations.overview.add role=other
-32 459 338 22	role=staticText label=추가 heading=True
-32 505 338 44	id=settings.integrations.overview.add.polar role=button label=Polar, 자체 앱 자격 증명 필요 actionable=True
-32 565 338 44	id=settings.integrations.overview.add.garmin role=staticText label=Garmin, 웹에서 연결
-32 625 338 44	id=settings.integrations.overview.add.health-connect-app role=staticText label=HealthLog Sync, Android 앱을 통한 Health Connect
+32 74 338 44	id=settings.integrations.overview.row.withings role=button label=오류 actionable=True
+32 134 338 44	id=settings.integrations.overview.row.oura role=button label=사용 중 actionable=True
+16 210 370 122	id=settings.integrations.overview.channels role=other
+32 226 338 22	role=staticText label=전송 채널 heading=True
+32 273 338 44	id=settings.integrations.overview.row.telegram role=button label=꺼짐 actionable=True
+16 349 370 242	id=settings.integrations.overview.add role=other
+32 365 338 22	role=staticText label=추가 heading=True
+32 411 338 44	id=settings.integrations.overview.add.polar role=button label=Polar, 자체 앱 자격 증명 필요 actionable=True
+32 471 338 44	id=settings.integrations.overview.add.garmin role=staticText label=Garmin, 웹에서 연결
+32 531 338 44	id=settings.integrations.overview.add.health-connect-app role=staticText label=HealthLog Sync, Android 앱을 통한 Health Connect
 32 28 338 22	text=데이터 소스 lines=1
-70 77 91 18	text=Apple Health lines=1
-70 97 105 18	text=최근: 오늘 오전 9:10 lines=1
-310 87 37 18	text=사용 중 lines=1
-70 137 62 18	text=Withings lines=1
-70 157 60 18	text=로그인 만료 lines=1
-324 147 23 18	text=오류 lines=1
-70 197 34 18	text=Oura lines=1
-70 217 105 18	text=최근: 어제 오후 9:10 lines=1
-310 207 37 18	text=사용 중 lines=1
-32 254 261 18	text=이 기기에서는 Apple Health를 연결할 수 없습니다. lines=1
-32 320 338 22	text=전송 채널 lines=1
-70 370 66 18	text=Telegram lines=1
-70 390 23 18	text=꺼짐 lines=1
-324 380 23 18	text=꺼짐 lines=1
-32 459 338 22	text=추가 lines=1
-70 508 36 18	text=Polar lines=1
-70 528 115 18	text=자체 앱 자격 증명 필요 lines=1
-70 568 51 18	text=Garmin lines=1
-70 588 60 18	text=웹에서 연결 lines=1
-70 628 111 18	text=HealthLog Sync lines=1
-70 648 187 18	text=Android 앱을 통한 Health Connect lines=1
+70 77 62 18	text=Withings lines=1
+70 97 60 18	text=로그인 만료 lines=1
+324 87 23 18	text=오류 lines=1
+70 137 34 18	text=Oura lines=1
+70 157 105 18	text=최근: 어제 오후 9:10 lines=1
+310 147 37 18	text=사용 중 lines=1
+32 226 338 22	text=전송 채널 lines=1
+70 276 66 18	text=Telegram lines=1
+70 296 23 18	text=꺼짐 lines=1
+324 286 23 18	text=꺼짐 lines=1
+32 365 338 22	text=추가 lines=1
+70 414 36 18	text=Polar lines=1
+70 434 115 18	text=자체 앱 자격 증명 필요 lines=1
+70 474 51 18	text=Garmin lines=1
+70 494 60 18	text=웹에서 연결 lines=1
+70 534 111 18	text=HealthLog Sync lines=1
+70 554 187 18	text=Android 앱을 통한 Health Connect lines=1

@@ -25,7 +25,6 @@ object IntegrationOverviewPresentation {
     }
 
     private val brandNames = mapOf(
-        "apple-health" to "Apple Health",
         "health-connect-app" to "HealthLog Sync",
         "withings" to "Withings",
         "whoop" to "WHOOP",
@@ -45,7 +44,6 @@ object IntegrationOverviewPresentation {
         if (key == healthConnectAppKey && deviceConnectsAppleHealth) "heart.fill" else symbols[key] ?: "link"
 
     private val symbols = mapOf(
-        "apple-health" to "heart.fill",
         "health-connect-app" to "link.circle.fill",
         "withings" to "scalemass.fill",
         "whoop" to "bolt.heart.fill",
@@ -128,10 +126,8 @@ object IntegrationOverviewPresentation {
 
     const val appleHealthKey = "apple-health"
 
-    /** Apple Health is on the iPhone. A list that names it says so instead of leading nowhere. */
-    fun isAppleHealthWithoutDevice(item: IntegrationOverviewItem): Boolean = item.key == appleHealthKey
-
-    fun showsDeviceNote(sources: List<IntegrationOverviewItem>): Boolean = sources.any(::isAppleHealthWithoutDevice)
+    /** Apple Health is on the iPhone: nothing on this phone can connect, change or explain it, so no list names it. */
+    fun shown(items: List<IntegrationOverviewItem>): List<IntegrationOverviewItem> = items.filter { it.key != appleHealthKey }
 
     const val healthConnectAppKey = "health-connect-app"
 
@@ -146,7 +142,6 @@ object IntegrationOverviewPresentation {
         if (item.key == "apns") null else route(item, deviceConnectsAppleHealth)
 
     fun addLine(item: IntegrationOverviewItem, deviceConnectsAppleHealth: Boolean = false): String = when {
-        isAppleHealthWithoutDevice(item) -> localized("integration.overview.appleHealth.deviceCannotConnect")
         // On this phone the name says it all.
         item.key == healthConnectAppKey -> if (deviceConnectsAppleHealth) "" else localized("integration.overview.brings.${item.key}")
         addRoute(item) == null -> localized("integration.dawarich.webOnly")
@@ -156,4 +151,5 @@ object IntegrationOverviewPresentation {
     }
 }
 
+// omitted: isAppleHealthWithoutDevice, showsDeviceNote, t_apple_health_a2ea, integration_overview_applehealth_devicecannotconnect: no list names Apple Health here, see shown
 // omitted: HealthKitAvailabilityPolicy: deviceConnectsAppleHealth is whether this phone can run Health Connect

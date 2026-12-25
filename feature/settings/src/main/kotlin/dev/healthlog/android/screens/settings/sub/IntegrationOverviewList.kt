@@ -18,14 +18,13 @@ import dev.healthlog.android.screens.settings.IntegrationOverviewPresentation
 /** The connections of the account as the server groups them: where readings come from, where messages go, and what can be added. */
 @Composable
 internal fun IntegrationOverviewList(overview: IntegrationOverview, deviceConnectsAppleHealth: Boolean = false, open: (HubRow.Destination) -> Unit) {
-    val sources = overview.setUp(IntegrationOverviewItem.Group.source)
+    val sources = IntegrationOverviewPresentation.shown(overview.setUp(IntegrationOverviewItem.Group.source))
     val channels = overview.setUp(IntegrationOverviewItem.Group.channel)
-    val addable = overview.addable
+    val addable = IntegrationOverviewPresentation.shown(overview.addable)
     if (sources.isNotEmpty()) {
-        HLCard(
-            localizedString("integration.overview.sources"), Modifier.testTag("settings.integrations.overview.sources"),
-            footer = if (IntegrationOverviewPresentation.showsDeviceNote(sources)) localizedString("integration.overview.appleHealth.deviceCannotConnect") else null,
-        ) { for (item in sources) key(item.id) { SetUpRow(item, deviceConnectsAppleHealth, open) } }
+        HLCard(localizedString("integration.overview.sources"), Modifier.testTag("settings.integrations.overview.sources")) {
+            for (item in sources) key(item.id) { SetUpRow(item, deviceConnectsAppleHealth, open) }
+        }
     }
     if (channels.isNotEmpty()) {
         HLCard(localizedString("integration.overview.channels"), Modifier.testTag("settings.integrations.overview.channels")) {
@@ -67,4 +66,5 @@ private fun OverviewRow(
     }
 }
 
-// inlined: setUpRow, addRow, statusText, deviceNote: the parts above
+// inlined: setUpRow, addRow, statusText: the parts above
+// omitted: deviceNote: no list names Apple Health here

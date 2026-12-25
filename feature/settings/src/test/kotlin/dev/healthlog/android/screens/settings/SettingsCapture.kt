@@ -177,7 +177,8 @@ class SettingsCapture(private val variant: CaptureVariant) : ScreenCapture(varia
     @Test
     fun integrationOverview() {
         val overview = decodeJSON<IntegrationOverview>(OVERVIEW.encodeToByteArray())
-        capture("integrations-overview") { HLPage { IntegrationOverviewList(overview) {} } }
+        val screen = capture("integrations-overview") { HLPage { IntegrationOverviewList(overview) {} } }
+        assertTrue("Apple Health is nothing of this phone", screen.texts.none { "Apple Health" in it.text } && screen.elements.none { "apple-health" in it.id.orEmpty() })
     }
 
     @Test

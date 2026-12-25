@@ -1620,7 +1620,6 @@
     "medications.appleHealth.scheduleHint": "says what the health data of an iPhone does not name",
     "med.already_taken.source.apple_health": "names where a dose was recorded",
     "med.already_taken.source.iphone": "not shown: the server writes the same word for an iPhone and for an Android phone, so a dose taken with an app names no source",
-    "Apple Health": "names a source of data",
-    "integration.overview.appleHealth.deviceCannotConnect": "names a service of the account that this phone cannot connect"
+    "Apple Health": "names a source of data"
   }
 }

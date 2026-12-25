@@ -142,7 +142,7 @@ fun GraphicalDatePicker(
         shown.toLocalDate(), earliest?.atZone(zone)?.toLocalDate(), latest?.atZone(zone)?.toLocalDate(), HLClock.now().atZone(zone).toLocalDate(),
         LocalConfiguration.current.locales[0], Modifier.fillMaxWidth(),
     ) { date ->
-        var next = ZonedDateTime.of(date, shown.toLocalTime(), zone).toInstant()
+        var next = instant(date, shown.toLocalTime(), shown)
         if (earliest != null && next < earliest) next = earliest
         if (latest != null && next > latest) next = latest
         onChange(next)
@@ -153,6 +153,14 @@ fun GraphicalDatePicker(
         selection, onChange, displayedComponents = setOf(DatePickerComponent.hourAndMinute), earliest = earliest, latest = latest, zone = zone, spokenLabel = time,
     ) { Text(time, Modifier.semantics { hideFromAccessibility() }, Font.hlBody, SystemColor.label) }
 }
+
+/** The hour the clocks go through twice stays in the pass the shown time stands in: a correction never jumps an hour back. */
+private fun instant(date: LocalDate, time: LocalTime, shown: ZonedDateTime): Instant = ZonedDateTime.ofLocal(date.atTime(time), shown.zone, shown.offset).toInstant()
+
+/** `Picker { }.pickerStyle(.wheel)`: a few values on one wheel over the whole width. */
+@Composable
+fun WheelPicker(title: String, options: List<String>, selection: Int, onSelect: (Int) -> Unit, identifier: String? = null) =
+    Wheels(Modifier.fillMaxWidth()) { Wheel(options, selection, name = title, identifier = identifier, onSelect = onSelect) }
 
 @Composable
 private fun DateCapsules(
@@ -168,7 +176,7 @@ private fun DateCapsules(
     val locale = LocalConfiguration.current.locales[0]
     val shown = selection.atZone(zone)
     fun change(date: LocalDate, time: LocalTime) {
-        var next = ZonedDateTime.of(date, time, zone).toInstant()
+        var next = instant(date, time, shown)
         if (earliest != null && next < earliest) next = earliest
         if (latest != null && next > latest) next = latest
         onChange(next)

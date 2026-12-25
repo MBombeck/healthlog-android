@@ -2244,7 +2244,7 @@
     <string name="t_custommetric_entry_target_hint_3aaf">목표 범위: %1$s</string>
     <string name="custommetric_entry_value">값</string>
     <string name="custommetric_entry_value_section">값</string>
-    <string name="custommetric_list_footer">사용자 지표는 Apple Health와 동기화되지 않아요. 지표에서 상관관계 분석을 켠 경우에만 분석에 포함돼요.</string>
+    <string name="custommetric_list_footer">사용자 지표는 Health Connect와 동기화되지 않아요. 지표에서 상관관계 분석을 켠 경우에만 분석에 포함돼요.</string>
     <string name="custommetric_list_subtitle">직접 정의한 값 추적</string>
     <string name="custommetric_list_title">사용자 지표</string>
     <string name="t_custommetric_row_a11y_b682">%1$s, 최근 값 %2$s</string>
@@ -2628,7 +2628,7 @@
     <string name="devices_dualwrite_footnote">페어링한 기기의 측정값은 내 계정과 Apple Health에 자동으로 저장돼요. 다른 혈압계는 전용 앱과 Apple Health를 거쳐 HealthLog로 들어와요.</string>
     <string name="devices_supported_omron">Omron 혈압계</string>
     <string name="devices_vendorapp_brands">예: OMRON connect, Withings, Beurer HealthManager Pro. Apple Health에 혈압을 기록하는 앱이라면 모두 돼요.</string>
-    <string name="devices_vendorapp_healthlink">Apple Health 접근</string>
+    <string name="devices_vendorapp_healthlink">Health Connect 접근</string>
     <string name="devices_vendorapp_row_subtitle">Omron, Withings, Beurer 등, Apple Health를 통해</string>
     <string name="devices_vendorapp_row_title">제조사 앱이 있는 모든 혈압계</string>
     <string name="devices_vendorapp_step_measure">혈압계와 전용 앱으로 측정하세요.</string>
@@ -4537,6 +4537,9 @@
     <string name="measurement_form_recordedat_section">시간</string>
     <string name="measurement_readonly_aggregate">여러 측정값의 요약이에요. 여기서는 편집할 수 없어요.</string>
     <string name="measurement_readonly_explain">연결된 소스에서 가져온 값이라 여기서 편집할 수 없어요.</string>
+    <string name="measurement_recording_active">활동 중 기록됨</string>
+    <string name="measurement_recording_automatic">자동으로 기록됨</string>
+    <string name="measurement_recording_manual">직접 입력함</string>
     <string name="measurement_reminder_action_done">완료</string>
     <string name="measurement_reminder_footer">이 설정을 켜면 HealthLog가 Apple 기기에서 더 이상 알리지 않고, 앱이 직접 알림을 예약하지도 않아요. 이메일이나 Telegram 같은 다른 방법은 계속돼요.</string>
     <string name="measurement_reminder_title">건강검진 알림</string>
@@ -4547,7 +4550,7 @@
     <string name="measurement_source_unknown">알 수 없는 출처</string>
     <plurals name="t_measurements_bucket_a11y_a95b"><item quantity="other">%1$s, 평균 %2$s %3$s, 항목 %4$s개, 최소 %5$s, 최대 %6$s</item></plurals>
     <string name="measurements_bulkdelete_confirm_message">선택한 항목이 기록에서 삭제돼요.</string>
-    <string name="measurements_empty_bp_vendorhint">Apple Health에 기록하는 앱이 있는 혈압계도 여기에 표시돼요.</string>
+    <string name="measurements_empty_bp_vendorhint">Health Connect에 기록하는 앱이 있는 혈압계도 여기에 표시돼요.</string>
     <string name="measurements_list_daterange_clear">기간 지우기</string>
     <string name="measurements_list_daterange_clearbound">이 날짜 지우기</string>
     <string name="measurements_list_daterange_from">시작</string>

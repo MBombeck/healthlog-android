@@ -2244,7 +2244,7 @@
     <string name="t_custommetric_entry_target_hint_3aaf">Zielbereich: %1$s</string>
     <string name="custommetric_entry_value">Wert</string>
     <string name="custommetric_entry_value_section">Wert</string>
-    <string name="custommetric_list_footer">Eigene Metriken werden nicht mit Apple Health synchronisiert. In die Zusammenhangs-Analyse fließen sie nur ein, wenn du das bei der Metrik einschaltest.</string>
+    <string name="custommetric_list_footer">Eigene Metriken werden nicht mit Health Connect synchronisiert. In die Zusammenhangs-Analyse fließen sie nur ein, wenn du das bei der Metrik einschaltest.</string>
     <string name="custommetric_list_subtitle">Selbst definierte Werte erfassen</string>
     <string name="custommetric_list_title">Eigene Metriken</string>
     <string name="t_custommetric_row_a11y_b682">%1$s, letzter Wert %2$s</string>
@@ -2628,7 +2628,7 @@
     <string name="devices_dualwrite_footnote">Messungen gekoppelter Geräte landen automatisch in deinem Konto und in Apple Health. Jedes andere Gerät erreicht HealthLog über seine eigene App und Apple Health.</string>
     <string name="devices_supported_omron">Omron Blutdruckmessgeräte</string>
     <string name="devices_vendorapp_brands">Zum Beispiel OMRON connect, Withings oder Beurer HealthManager Pro. Jede App, die Blutdruck in Apple Health schreibt, funktioniert.</string>
-    <string name="devices_vendorapp_healthlink">Zugriff auf Apple Health</string>
+    <string name="devices_vendorapp_healthlink">Zugriff auf Health Connect</string>
     <string name="devices_vendorapp_row_subtitle">Omron, Withings, Beurer und andere, über Apple Health</string>
     <string name="devices_vendorapp_row_title">Jedes Gerät mit Hersteller-App</string>
     <string name="devices_vendorapp_step_measure">Miss mit deinem Gerät und seiner eigenen App.</string>
@@ -4537,6 +4537,9 @@
     <string name="measurement_form_recordedat_section">Zeitpunkt</string>
     <string name="measurement_readonly_aggregate">Zusammenfassung mehrerer Messungen, hier nicht bearbeitbar.</string>
     <string name="measurement_readonly_explain">Kommt aus einer verbundenen Quelle und ist hier nicht bearbeitbar.</string>
+    <string name="measurement_recording_active">während einer Aktivität aufgezeichnet</string>
+    <string name="measurement_recording_automatic">automatisch aufgezeichnet</string>
+    <string name="measurement_recording_manual">von Hand eingetragen</string>
     <string name="measurement_reminder_action_done">Erledigt</string>
     <string name="measurement_reminder_footer">Ist das an, erinnert dich HealthLog auf deinen Apple-Geräten nicht mehr, und die App plant auch keine eigene Erinnerung. E-Mail, Telegram und deine anderen Wege laufen weiter.</string>
     <string name="measurement_reminder_title">Vorsorge-Erinnerung</string>
@@ -4547,7 +4550,7 @@
     <string name="measurement_source_unknown">Unbekannte Quelle</string>
     <plurals name="t_measurements_bucket_a11y_a95b"><item quantity="one">%1$s, Ø %2$s %3$s, %4$s Eintrag, Min %5$s, Max %6$s</item><item quantity="other">%1$s, Ø %2$s %3$s, %4$s Einträge, Min %5$s, Max %6$s</item></plurals>
     <string name="measurements_bulkdelete_confirm_message">Die ausgewählten Einträge werden aus deinem Verlauf entfernt.</string>
-    <string name="measurements_empty_bp_vendorhint">Auch jedes Gerät, dessen App in Apple Health schreibt, erscheint hier.</string>
+    <string name="measurements_empty_bp_vendorhint">Auch jedes Gerät, dessen App in Health Connect schreibt, erscheint hier.</string>
     <string name="measurements_list_daterange_clear">Zeitraum zurücksetzen</string>
     <string name="measurements_list_daterange_clearbound">Dieses Datum entfernen</string>
     <string name="measurements_list_daterange_from">Von</string>

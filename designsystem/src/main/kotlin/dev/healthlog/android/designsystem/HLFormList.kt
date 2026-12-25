@@ -58,18 +58,28 @@ fun HLLazyPage(modifier: Modifier = Modifier, state: LazyListState = rememberLaz
 @Composable
 fun <Item : Any> HLFormList(items: List<Item>, key: (Item) -> Any, modifier: Modifier = Modifier, above: (@Composable () -> Unit)? = null, row: @Composable (Item) -> Unit) =
     HLLazyPage(modifier) {
-        if (above != null) item(key = "above") { Box(Modifier.widthIn(max = HLLayout.readableWidth).padding(bottom = HLLayout.cardGap)) { above() } }
-        itemsIndexed(items, key = { _, item -> key(item) }) { index, item ->
-            val top = if (index == 0) HLFormRowMetrics.sectionRadius else 0.dp
-            val bottom = if (index == items.lastIndex) HLFormRowMetrics.sectionRadius else 0.dp
-            Box(
-                Modifier
-                    .widthIn(max = HLLayout.readableWidth)
-                    .fillMaxWidth()
-                    .background(HLSurface.secondary, RoundedCornerShape(topStart = top, topEnd = top, bottomStart = bottom, bottomEnd = bottom))
-                    .heightIn(min = HLLayout.rowPitch)
-                    .padding(HLFormRowMetrics.insets),
-                Alignment.CenterStart,
-            ) { row(item) }
-        }
+        if (above != null) item(key = "above") { HLLazyBlock(Modifier.padding(bottom = HLLayout.cardGap)) { above() } }
+        hlSection(items, key = key, row = row)
     }
+
+/** One section of a lazy list: its header, and its rows on one card. The keys of [items] have to differ over the whole list. */
+fun <Item : Any> LazyListScope.hlSection(items: List<Item>, key: (Item) -> Any, headerKey: Any? = null, header: (@Composable () -> Unit)? = null, row: @Composable (Item) -> Unit) {
+    if (header != null) item(key = headerKey) { HLLazyBlock { header() } }
+    itemsIndexed(items, key = { _, item -> key(item) }) { index, item ->
+        val top = if (index == 0) HLFormRowMetrics.sectionRadius else 0.dp
+        val bottom = if (index == items.lastIndex) HLFormRowMetrics.sectionRadius else 0.dp
+        Box(
+            Modifier
+                .widthIn(max = HLLayout.readableWidth)
+                .fillMaxWidth()
+                .background(HLSurface.secondary, RoundedCornerShape(topStart = top, topEnd = top, bottomStart = bottom, bottomEnd = bottom))
+                .heightIn(min = HLLayout.rowPitch)
+                .padding(HLFormRowMetrics.insets),
+            Alignment.CenterStart,
+        ) { row(item) }
+    }
+}
+
+/** What stands in a lazy list without a row's surface, as wide as the cards. */
+@Composable
+fun HLLazyBlock(modifier: Modifier = Modifier, content: @Composable () -> Unit) = Box(modifier.widthIn(max = HLLayout.readableWidth).fillMaxWidth()) { content() }

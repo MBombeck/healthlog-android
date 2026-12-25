@@ -2244,7 +2244,7 @@
     <string name="t_custommetric_entry_target_hint_3aaf">Целевой диапазон: %1$s</string>
     <string name="custommetric_entry_value">Значение</string>
     <string name="custommetric_entry_value_section">Значение</string>
-    <string name="custommetric_list_footer">Свои показатели не синхронизируются с Apple Health. Они попадают в корреляционный анализ, только если вы включите это для показателя.</string>
+    <string name="custommetric_list_footer">Свои показатели не синхронизируются с Health Connect. Они попадают в корреляционный анализ, только если вы включите это для показателя.</string>
     <string name="custommetric_list_subtitle">Отслеживайте значения, которые задаёте сами</string>
     <string name="custommetric_list_title">Свои показатели</string>
     <string name="t_custommetric_row_a11y_b682">%1$s, последнее значение %2$s</string>
@@ -2628,7 +2628,7 @@
     <string name="devices_dualwrite_footnote">Показания с подключённых устройств автоматически попадают в ваш аккаунт и в Apple Health. Любой другой тонометр попадает в HealthLog через своё приложение и Apple Health.</string>
     <string name="devices_supported_omron">Тонометры Omron</string>
     <string name="devices_vendorapp_brands">Например, OMRON connect, Withings или Beurer HealthManager Pro. Подойдёт любое приложение, которое записывает давление в Apple Health.</string>
-    <string name="devices_vendorapp_healthlink">Доступ к Apple Health</string>
+    <string name="devices_vendorapp_healthlink">Доступ к Health Connect</string>
     <string name="devices_vendorapp_row_subtitle">Omron, Withings, Beurer и другие, через Apple Health</string>
     <string name="devices_vendorapp_row_title">Любой тонометр с приложением производителя</string>
     <string name="devices_vendorapp_step_measure">Измерьте давление тонометром и его приложением.</string>
@@ -4537,6 +4537,9 @@
     <string name="measurement_form_recordedat_section">Время</string>
     <string name="measurement_readonly_aggregate">Сводка нескольких измерений. Здесь её нельзя изменить.</string>
     <string name="measurement_readonly_explain">Поступает из подключённого источника, поэтому здесь его нельзя изменить.</string>
+    <string name="measurement_recording_active">записано во время активности</string>
+    <string name="measurement_recording_automatic">записано автоматически</string>
+    <string name="measurement_recording_manual">введено вручную</string>
     <string name="measurement_reminder_action_done">Готово</string>
     <string name="measurement_reminder_footer">Если это включено, HealthLog больше не напоминает на ваших устройствах Apple, и приложение не планирует собственных напоминаний. Почта, Telegram и другие способы продолжают работать.</string>
     <string name="measurement_reminder_title">Напоминание об обследовании</string>
@@ -4547,7 +4550,7 @@
     <string name="measurement_source_unknown">Неизвестный источник</string>
     <plurals name="t_measurements_bucket_a11y_a95b"><item quantity="one">%1$s, среднее %2$s %3$s, %4$s запись, минимум %5$s, максимум %6$s</item><item quantity="few">%1$s, среднее %2$s %3$s, %4$s записи, минимум %5$s, максимум %6$s</item><item quantity="many">%1$s, среднее %2$s %3$s, %4$s записей, минимум %5$s, максимум %6$s</item><item quantity="other">%1$s, среднее %2$s %3$s, %4$s записи, минимум %5$s, максимум %6$s</item></plurals>
     <string name="measurements_bulkdelete_confirm_message">Выбранные записи будут удалены из вашей истории.</string>
-    <string name="measurements_empty_bp_vendorhint">Здесь появятся и измерения любого тонометра, чьё приложение пишет в Apple Health.</string>
+    <string name="measurements_empty_bp_vendorhint">Здесь появятся и измерения любого тонометра, чьё приложение пишет в Health Connect.</string>
     <string name="measurements_list_daterange_clear">Сбросить диапазон дат</string>
     <string name="measurements_list_daterange_clearbound">Сбросить эту дату</string>
     <string name="measurements_list_daterange_from">С</string>

@@ -2244,7 +2244,7 @@
     <string name="t_custommetric_entry_target_hint_3aaf">Rango objetivo: %1$s</string>
     <string name="custommetric_entry_value">Valor</string>
     <string name="custommetric_entry_value_section">Valor</string>
-    <string name="custommetric_list_footer">Las mediciones personalizadas no se sincronizan con Apple Health. Solo se incluyen en el análisis de correlación si lo activas para la medición.</string>
+    <string name="custommetric_list_footer">Las mediciones personalizadas no se sincronizan con Health Connect. Solo se incluyen en el análisis de correlación si lo activas para la medición.</string>
     <string name="custommetric_list_subtitle">Sigue valores que defines tú</string>
     <string name="custommetric_list_title">Métricas personalizadas</string>
     <string name="t_custommetric_row_a11y_b682">%1$s, último valor %2$s</string>
@@ -2628,7 +2628,7 @@
     <string name="devices_dualwrite_footnote">Las mediciones de los dispositivos vinculados llegan automáticamente a tu cuenta y a Apple Health. Cualquier otro tensiómetro llega a HealthLog a través de su propia app y Apple Health.</string>
     <string name="devices_supported_omron">Tensiómetros Omron</string>
     <string name="devices_vendorapp_brands">Por ejemplo OMRON connect, Withings o Beurer HealthManager Pro. Funciona cualquier app que escriba la presión arterial en Apple Health.</string>
-    <string name="devices_vendorapp_healthlink">Acceso a Apple Health</string>
+    <string name="devices_vendorapp_healthlink">Acceso a Health Connect</string>
     <string name="devices_vendorapp_row_subtitle">Omron, Withings, Beurer y otros, a través de Apple Health</string>
     <string name="devices_vendorapp_row_title">Cualquier tensiómetro con app del fabricante</string>
     <string name="devices_vendorapp_step_measure">Mide con tu tensiómetro y su propia app.</string>
@@ -4537,6 +4537,9 @@
     <string name="measurement_form_recordedat_section">Hora</string>
     <string name="measurement_readonly_aggregate">Resumen de varias mediciones. No se puede editar aquí.</string>
     <string name="measurement_readonly_explain">Procede de una fuente conectada, así que no se puede editar aquí.</string>
+    <string name="measurement_recording_active">registrado durante una actividad</string>
+    <string name="measurement_recording_automatic">registrado automáticamente</string>
+    <string name="measurement_recording_manual">introducido a mano</string>
     <string name="measurement_reminder_action_done">Hecho</string>
     <string name="measurement_reminder_footer">Con esto activado, HealthLog deja de recordártelo en tus dispositivos Apple y la app tampoco programa un recordatorio propio. El correo, Telegram y tus otras vías siguen activos.</string>
     <string name="measurement_reminder_title">Recordatorio de revisión</string>
@@ -4547,7 +4550,7 @@
     <string name="measurement_source_unknown">Fuente desconocida</string>
     <plurals name="t_measurements_bucket_a11y_a95b"><item quantity="many">%1$s, media %2$s %3$s, %4$s registros, mín. %5$s, máx. %6$s</item><item quantity="one">%1$s, media %2$s %3$s, %4$s registro, mín. %5$s, máx. %6$s</item><item quantity="other">%1$s, media %2$s %3$s, %4$s registros, mín. %5$s, máx. %6$s</item></plurals>
     <string name="measurements_bulkdelete_confirm_message">Los registros seleccionados se eliminarán de tu historial.</string>
-    <string name="measurements_empty_bp_vendorhint">También aparece aquí cualquier tensiómetro cuya app escriba en Apple Health.</string>
+    <string name="measurements_empty_bp_vendorhint">También aparece aquí cualquier tensiómetro cuya app escriba en Health Connect.</string>
     <string name="measurements_list_daterange_clear">Borrar rango de fechas</string>
     <string name="measurements_list_daterange_clearbound">Borrar esta fecha</string>
     <string name="measurements_list_daterange_from">Desde</string>

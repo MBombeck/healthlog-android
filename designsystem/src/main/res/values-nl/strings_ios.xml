@@ -2244,7 +2244,7 @@
     <string name="t_custommetric_entry_target_hint_3aaf">Doelbereik: %1$s</string>
     <string name="custommetric_entry_value">Waarde</string>
     <string name="custommetric_entry_value_section">Waarde</string>
-    <string name="custommetric_list_footer">Eigen metingen worden niet met Apple Health gesynchroniseerd. Ze tellen alleen mee in de verbandanalyse als je dat bij de meting aanzet.</string>
+    <string name="custommetric_list_footer">Eigen metingen worden niet met Health Connect gesynchroniseerd. Ze tellen alleen mee in de verbandanalyse als je dat bij de meting aanzet.</string>
     <string name="custommetric_list_subtitle">Houd waarden bij die je zelf definieert</string>
     <string name="custommetric_list_title">Eigen metingen</string>
     <string name="t_custommetric_row_a11y_b682">%1$s, laatste waarde %2$s</string>
@@ -2628,7 +2628,7 @@
     <string name="devices_dualwrite_footnote">Metingen van gekoppelde apparaten komen automatisch in je account en in Apple Health terecht. Elke andere meter bereikt HealthLog via de eigen app en Apple Health.</string>
     <string name="devices_supported_omron">Omron-bloeddrukmeters</string>
     <string name="devices_vendorapp_brands">Bijvoorbeeld OMRON connect, Withings of Beurer HealthManager Pro. Elke app die bloeddruk naar Apple Health schrijft, werkt.</string>
-    <string name="devices_vendorapp_healthlink">Toegang tot Apple Health</string>
+    <string name="devices_vendorapp_healthlink">Toegang tot Health Connect</string>
     <string name="devices_vendorapp_row_subtitle">Omron, Withings, Beurer en andere, via Apple Health</string>
     <string name="devices_vendorapp_row_title">Elke meter met een eigen app</string>
     <string name="devices_vendorapp_step_measure">Meet met je meter en de bijbehorende app.</string>
@@ -4537,6 +4537,9 @@
     <string name="measurement_form_recordedat_section">Tijdstip</string>
     <string name="measurement_readonly_aggregate">Een samenvatting van meerdere metingen. Deze kan hier niet worden bewerkt.</string>
     <string name="measurement_readonly_explain">Komt van een gekoppelde bron en kan hier daarom niet worden bewerkt.</string>
+    <string name="measurement_recording_active">opgenomen tijdens een activiteit</string>
+    <string name="measurement_recording_automatic">automatisch opgenomen</string>
+    <string name="measurement_recording_manual">handmatig ingevoerd</string>
     <string name="measurement_reminder_action_done">Gereed</string>
     <string name="measurement_reminder_footer">Staat dit aan, dan herinnert HealthLog je niet meer op je Apple-apparaten en plant de app ook geen eigen herinnering. E-mail, Telegram en je andere kanalen lopen door.</string>
     <string name="measurement_reminder_title">Controleherinnering</string>
@@ -4547,7 +4550,7 @@
     <string name="measurement_source_unknown">Onbekende bron</string>
     <plurals name="t_measurements_bucket_a11y_a95b"><item quantity="one">%1$s, gemiddeld %2$s %3$s, %4$s registratie, min. %5$s, max. %6$s</item><item quantity="other">%1$s, gemiddeld %2$s %3$s, %4$s registraties, min. %5$s, max. %6$s</item></plurals>
     <string name="measurements_bulkdelete_confirm_message">De geselecteerde registraties worden uit je geschiedenis verwijderd.</string>
-    <string name="measurements_empty_bp_vendorhint">Ook elke meter waarvan de app naar Apple Health schrijft, verschijnt hier.</string>
+    <string name="measurements_empty_bp_vendorhint">Ook elke meter waarvan de app naar Health Connect schrijft, verschijnt hier.</string>
     <string name="measurements_list_daterange_clear">Periode wissen</string>
     <string name="measurements_list_daterange_clearbound">Deze datum wissen</string>
     <string name="measurements_list_daterange_from">Van</string>

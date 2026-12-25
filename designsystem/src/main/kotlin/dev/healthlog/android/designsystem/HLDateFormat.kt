@@ -59,8 +59,8 @@ enum class HLDateFormat(override val rawValue: String) : RawRepresentable {
     internal fun locale(style: Style): Locale =
         if (this == auto || style == Style.numeric || !AppLanguage.current.spellsDateYearFirst) formattingLocale else AppLanguage.current.formattingLocale
 
-    fun formatDateTime(date: Instant, style: Style = Style.abbreviated, timeFormat: HLTimeFormat = HLTimeFormat.auto): String =
-        LocaleFormats.current.date(date, style.skeleton + timeFormat.skeleton, dateTimeLocale(locale(style), timeFormat), HLClock.zone())
+    fun formatDateTime(date: Instant, style: Style = Style.abbreviated, timeFormat: HLTimeFormat = HLTimeFormat.auto, timeZone: ZoneId = HLClock.zone()): String =
+        LocaleFormats.current.date(date, style.skeleton + timeFormat.skeleton, dateTimeLocale(locale(style), timeFormat), timeZone)
 
     /**
      * The day and the time of [date] with the fields of [skeleton] spelled out,
@@ -91,10 +91,11 @@ enum class HLDateFormat(override val rawValue: String) : RawRepresentable {
             HLTimeFormat.twentyFourHour -> "Hm"
         }
 
-        fun date(date: Instant, style: Style = Style.abbreviated): String = current().formatDate(date, style)
+        /** [timeZone] is the account's where the moment of a reading is shown, see [ProfileDay][dev.healthlog.android.util.ProfileDay]. */
+        fun date(date: Instant, style: Style = Style.abbreviated, timeZone: ZoneId = HLClock.zone()): String = current().formatDate(date, style, timeZone)
 
-        fun dateTime(date: Instant, style: Style = Style.abbreviated): String =
-            current().formatDateTime(date, style, HLTimeFormat.current(UserDefaults.standard))
+        fun dateTime(date: Instant, style: Style = Style.abbreviated, timeZone: ZoneId = HLClock.zone()): String =
+            current().formatDateTime(date, style, HLTimeFormat.current(UserDefaults.standard), timeZone)
 
         /** The clock in the account's format. */
         internal fun time(date: Instant): String = HLTimeFormat.time(date, UserDefaults.standard)

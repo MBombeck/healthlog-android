@@ -3,6 +3,7 @@ package dev.healthlog.android.services
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.timeIntervalSince
 import java.time.Instant
+import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Deferred
@@ -10,6 +11,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.async
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.withContext
@@ -110,7 +112,25 @@ class Reachability(
         result && currentlyOnline.value
     }
 
+    /**
+     * Waits until the server answers, after the network has come back: a VPN or
+     * the router behind it needs a moment longer. Asks at growing intervals and
+     * then gives up, so a server that is down costs a handful of requests.
+     * True once it answered.
+     */
+    suspend fun awaitServer(): Boolean {
+        if (confirmedReachable()) return true
+        for (wait in serverWaits) {
+            delay(wait.seconds)
+            if (confirmedReachable()) return true
+        }
+        return false
+    }
+
     companion object {
+        /** Seconds between two questions of [awaitServer]. The first is longer than a verdict of the probe counts. */
+        internal val serverWaits = listOf(12, 30, 60, 120, 300)
+
         /**
          * The first word of the monitor only names the network the app already runs on, and often comes just after the
          * first probe of a start; the same word twice is no change either.

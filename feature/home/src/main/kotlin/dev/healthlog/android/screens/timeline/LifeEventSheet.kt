@@ -268,3 +268,4 @@ private fun LifeEventDateRows(title: String, precision: LifeEventPrecision, key:
 }
 // inlined: bind, text: LifeEventSheetState.change
 // inlined: dayRange, parts, yearPicker: LifeEventDateRows
+// inlined: hlFreeAreaListRow: the empty state stands alone on the sheet

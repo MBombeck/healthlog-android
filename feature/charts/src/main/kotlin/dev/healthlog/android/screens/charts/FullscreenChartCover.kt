@@ -80,3 +80,4 @@ fun FullscreenChartCover(
 // inlined: chart, contextContent, yDomain, snappy 0.35, hlAnimation, hlChartScrub, hlChartAxes: the card and this page draw the same MetricChart, which holds all of it
 // inlined: emptyState: the card and this page draw the same MetricChart
 // omitted: FullscreenChartDescriptor, makeChartDescriptor, updateChartDescriptor: a wrapper UIKit asks for
+// inlined: FullscreenChartFrame: this page is the frame, it comes on its own with the second chart that needs it

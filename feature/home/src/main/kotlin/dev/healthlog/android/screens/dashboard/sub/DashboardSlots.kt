@@ -179,3 +179,6 @@ private fun EmptyMetricsState(layoutStore: DashboardLayoutStore, doors: Dashboar
 }
 // inlined: Part, lead, tiles, tilesWithRefresh, metricsGrid, standing, missingKinds, layoutKinds, orderedSlots, orderedChartSlots, allValuesLink, SummingWidthMeasure: the two hosts and the width of the page
 // omitted: TodayStack, TodayStackLayout, placementOrder: from 736 points on the iPad shows the tiles before the cards; a phone never gets there, so the page is one column
+// inlined: cards, head, part: the column of DashboardScreen
+// inlined: onRequestCapture: openCapture of the doors
+// omitted: allowsMotion, matchedNamespace, zoomNamespace: a tile opens on another tab, so nothing flies between the two

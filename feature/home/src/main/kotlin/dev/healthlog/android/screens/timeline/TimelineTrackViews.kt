@@ -283,3 +283,5 @@ fun TimelineNoValueField(color: Color, modifier: Modifier = Modifier) {
 }
 // inlined: isLatest, tint, size, LinePoint, series, lines, symbol: drawn in one pass, Swift Charts has no counterpart
 // omitted: t_timeline_chart_run_, timeline_chart_run: the name of a series inside Swift Charts
+// inlined: HLSpace.xxs 2 of 3, size 0.5: the pause draws its rule itself
+// omitted: timeline_chart_day: the name of an axis inside Swift Charts

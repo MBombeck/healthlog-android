@@ -4,6 +4,11 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.testTag
@@ -14,33 +19,79 @@ import dev.healthlog.android.designsystem.HLCardLayout
 import dev.healthlog.android.designsystem.HLNavigationPage
 import dev.healthlog.android.designsystem.HLPage
 import dev.healthlog.android.designsystem.HLSettingsActionRow
+import dev.healthlog.android.designsystem.HLSettingsToggleRow
 import dev.healthlog.android.designsystem.HLSpace
 import dev.healthlog.android.designsystem.HLTextRole
 import dev.healthlog.android.designsystem.MenuPicker
+import dev.healthlog.android.designsystem.Sheet
 import dev.healthlog.android.designsystem.Text
 import dev.healthlog.android.designsystem.localizedString
+import dev.healthlog.android.models.HeroItemKind
+import dev.healthlog.android.models.HeroRingChoice
+import dev.healthlog.android.models.ServerFeatureKeys
+import dev.healthlog.android.screens.dashboard.HeroRingsEdit
+import dev.healthlog.android.screens.dashboard.ScoreRingSelectionSheet
+import dev.healthlog.android.screens.dashboard.TodayHomeD
 import dev.healthlog.android.screens.settings.WebArea
 import dev.healthlog.android.screens.settings.open
 import dev.healthlog.android.stores.AppContainer
 import dev.healthlog.android.stores.AppearanceMode
 import dev.healthlog.android.stores.ComplianceHeatmapWeeks
+import dev.healthlog.android.stores.DashboardLayoutStore
+import dev.healthlog.android.stores.SettingsRoute
 import dev.healthlog.android.stores.SettingsStore
+import dev.healthlog.android.util.Task
 
-/** How the app looks. What the start page and the insights show is set in the browser until those pages are here. */
+/** How the app looks and what its start page shows. What the insights show is set in the browser until their page is here. */
 @Composable
 fun SettingsDashboardScreen(container: AppContainer, onBack: () -> Unit) = HLNavigationPage(onBack, title = localizedString("Appearance")) {
-    val openURL = LocalUriHandler.current
-    val openLayout = { openURL.open(WebArea.settingsLayout, container.configuredServer) }
+    val layoutStore = container.overview.dashboardLayoutStore
+    LaunchedEffect(Unit) { layoutStore.load() }
     HLPage {
         SettingsPersonalizationCard(container.settingsStore)
-        HLCard(localizedString("settings.appearance.customize.title"), layout = HLCardLayout.rows) {
-            HLSettingsActionRow(
-                localizedString("settings.appearance.dashboardTiles"), HLSettingsActionRow.Presents.external, Modifier.testTag("settings.dashboard.customizeRow"), action = openLayout,
-            )
-            HLSettingsActionRow(
-                localizedString("settings.appearance.insightsTabs"), HLSettingsActionRow.Presents.external, Modifier.testTag("settings.dashboard.insightsCustomizeRow"),
-                action = openLayout,
-            )
+        CustomizeCard(container, layoutStore)
+    }
+}
+
+@Composable
+private fun CustomizeCard(container: AppContainer, layoutStore: DashboardLayoutStore) = HLCard(localizedString("settings.appearance.customize.title"), layout = HLCardLayout.rows) {
+    val openURL = LocalUriHandler.current
+    val featureKeys = ServerFeatureKeys.storedValue()
+    val homeD = TodayHomeD.isOn(featureKeys)
+    var showHeroRings by remember { mutableStateOf(false) }
+    var showHeroItems by remember { mutableStateOf(false) }
+    HLSettingsToggleRow(
+        // With the asks it hides the row of the scores only: an ask stands whenever something asks.
+        title = localizedString(if (homeD) "settings.dashboard.scoreRowVisible" else "settings.dashboard.todayCardVisible"),
+        description = null,
+        isOn = layoutStore.todayCardVisible,
+        onChange = { visible -> Task { layoutStore.setTodayCardVisible(visible) } },
+        accessibilityID = "settings.dashboard.todayCardVisibleToggle",
+    )
+    HLSettingsActionRow(localizedString("settings.appearance.dashboardTiles"), HLSettingsActionRow.Presents.push, Modifier.testTag("settings.dashboard.customizeRow")) {
+        container.appRouter.morePath += SettingsRoute.dashboardCustomization
+    }
+    HLSettingsActionRow(
+        localizedString("Score rings"), HLSettingsActionRow.Presents.sheet, Modifier.testTag("settings.dashboard.heroRingsRow"),
+        // The row of the start page in one's own order; before it up to three for the insights.
+        subtitle = localizedString(if (HeroRingChoice.isOpen(featureKeys)) "settings.dashboard.heroRings.subtitleHome" else "settings.dashboard.heroRings.subtitle"),
+    ) { showHeroRings = true }
+    HLSettingsActionRow(
+        localizedString(if (homeD) "daily.morning.toDo" else "Today highlights"), HLSettingsActionRow.Presents.sheet, Modifier.testTag("settings.dashboard.heroItemsRow"),
+        subtitle = localizedString(if (homeD) "settings.dashboard.asks.subtitle" else "settings.dashboard.heroItems.subtitle"),
+    ) { showHeroItems = true }
+    HLSettingsActionRow(
+        localizedString("settings.appearance.insightsTabs"), HLSettingsActionRow.Presents.external, Modifier.testTag("settings.dashboard.insightsCustomizeRow"),
+    ) { openURL.open(WebArea.settingsLayout, container.configuredServer) }
+
+    Sheet(showHeroRings, { showHeroRings = false }) {
+        ScoreRingSelectionSheet(layoutStore.selectedScoreRings, layoutStore.heroRingOrder, HeroRingsEdit.current(layoutStore, container.overview.dailyDigestStore, featureKeys)) { chosen, order ->
+            Task { layoutStore.setScoreRings(selected = chosen, heroOrder = order) }
+        }
+    }
+    Sheet(showHeroItems, { showHeroItems = false }) {
+        HeroItemKindSelectionSheet(layoutStore.enabledHeroItemKinds, offered = if (homeD) TodayHomeD.offeredAskKinds(featureKeys) else HeroItemKind.railKinds, asksCard = homeD) { chosen ->
+            Task { layoutStore.setEnabledHeroItemKinds(TodayHomeD.sendable(chosen, featureKeys, stored = layoutStore.layout.enabledHeroItemKinds)) }
         }
     }
 }
@@ -74,8 +125,8 @@ private fun <Value> StackedPickerRow(
     }
 }
 
-// inlined: customizeCard, bindable, Picker: the parts above and MenuPicker
-// omitted: showHeroRings, showHeroItems, ScoreRingSelectionSheet, HeroRingsEdit, HeroItemKindSelectionSheet, TodayHomeD, homeD, HeroRingChoice, HeroItemKind, layoutStore, digestStore, featureKeys, DashboardCustomizationScreen, SettingsInsightsCustomizationScreen: what the start page and the insights show, with those pages
-// omitted: sheet, hlSheetPresentation, HLSettingsToggleRow, settings_dashboard_scorerowvisible, settings_dashboard_todaycardvisible, settings.dashboard.todayCardVisibleToggle, settings.dashboard.heroRingsRow, settings.dashboard.heroItemsRow, t_score_rings_0647, daily_morning_todo, t_today_highlights_2393, settings_dashboard_herorings_subtitlehome, settings_dashboard_herorings_subtitle, settings_dashboard_asks_subtitle, settings_dashboard_heroitems_subtitle: rows of the same card, with those pages
+// inlined: heroRingsSheet, heroItemsSheet, layoutStore, digestStore, bindable, Picker, hlAnchored: the parts above and MenuPicker
+// omitted: SettingsInsightsCustomizationScreen: what the insights show, with that page
 // omitted: appIcon, AppIconPickerRow, settings_appicon_failed, settings.dashboard.appIconFailed: another icon of the app needs a second entry in the launcher, which loses its place on the home screen; see AppIconSetting.swift in the map
 // omitted: role rowSubtitle 0 of 1: says that another icon could not be set, see above
+// inlined: DashboardCustomizationScreen, hlSubpageTitle: SettingsRoute.dashboardCustomization and HLNavigationPage

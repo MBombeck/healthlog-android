@@ -8,7 +8,7 @@ import dev.healthlog.android.models.UnitDisplayTransform
 import dev.healthlog.android.models.UnitPreferences
 import dev.healthlog.android.models.transform
 import dev.healthlog.android.util.emDashPlaceholder
-import kotlin.math.roundToInt
+import dev.healthlog.android.util.rounded
 
 object InsightsTargetRangeBand {
     /** Null without a range, without enough days or without any. The share is the server's own count. */
@@ -26,7 +26,7 @@ object InsightsTargetRangeBand {
         return RangeBand(
             lowerLabel = display.bound(range.min),
             upperLabel = display.bound(range.max),
-            pctInRange = (daysInRange30d.coerceIn(0, daysLogged30d).toDouble() / daysLogged30d * 100).roundToInt(),
+            pctInRange = (daysInRange30d.coerceIn(0, daysLogged30d).toDouble() / daysLogged30d * 100).rounded().toInt(),
             unit = display.unit.ifEmpty { null },
         )
     }

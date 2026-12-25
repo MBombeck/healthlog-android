@@ -290,3 +290,7 @@ object AnstehendeEinnahmenSheet {
 // inlined: DoseStateAgeLine, subtitle, emptyState, rows, handleMarkTaken, markTaken: inside the sheet
 // inlined: tintColor: HLTrailingTint.color
 // omitted: pulseTick, changeEffect: the spray of check marks of the Pow library; the haptic and the check stay
+// inlined: subtitleKey: the line under the title
+// inlined: haptic 1 of 2: iOS answers twice for one tap, in the sheet and in the row; once is enough
+// omitted: IntakeSiteCaptureSheet: the question for the place of an injection belongs to the page of the medications, a dose is taken without it as there
+// inlined: HLHitTarget.minimum 1 of 2: the button brings its own

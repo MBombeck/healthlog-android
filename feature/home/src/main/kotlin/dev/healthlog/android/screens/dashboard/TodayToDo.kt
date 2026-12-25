@@ -173,9 +173,11 @@ fun TodayToDoRow(
 ) {
     val main = TodayMorningPresentation.main(`for` = entry, canTakeDose = canTakeDose)
     val limits = PriorityRailCard.LineLimits.resolve(LocalDynamicTypeSize.current.isAccessibilitySize)
-    val labels = @Composable {
-        HLHomeRowLabels(entry.title, entry.meta, Modifier.fillMaxWidth().semantics(mergeDescendants = true) {}, titleLineLimit = limits.title, metaLineLimit = limits.body)
+    val labels = @Composable { modifier: Modifier ->
+        HLHomeRowLabels(entry.title, entry.meta, modifier.fillMaxWidth(), titleLineLimit = limits.title, metaLineLimit = limits.body)
     }
+    // One stop for a screen reader. Inside a button they belong to the button, which has no name otherwise.
+    val alone = Modifier.semantics(mergeDescendants = true) {}
     HlSwipeActions(
         leading = HLSwipeAction(localizedString("daily.action.later"), "clock") { onCommand(TodayToDoCommand.Later(entry, TodayToDoSnooze.span(`for` = entry))) },
         trailing = main?.let { HLSwipeAction(it.title, it.systemImage, keepsRow = it.keepsRow) { onCommand(TodayToDoCommand.Main(it, entry)) } },
@@ -185,13 +187,16 @@ fun TodayToDoRow(
         val tap = TodayMorningPresentation.tap(`for` = entry)
         when {
             answers.isNotEmpty() && entry is TodayMorningPresentation.ToDoEntry.Hint -> Column(row, verticalArrangement = Arrangement.spacedBy(HLSpace.md)) {
-                labels()
+                labels(alone)
                 AnswerButtons(answers, answersPending) { onCommand(TodayToDoCommand.Answer(entry.item, it)) }
             }
-            tap != null -> SwipeAwareButton({ onCommand(TodayToDoCommand.Open(tap, entry)) }, row, style = hlPressable()) { labels() }
-            else -> Box(row) { labels() }
+            tap != null -> SwipeAwareButton({ onCommand(TodayToDoCommand.Open(tap, entry)) }, row, style = hlPressable()) { labels(Modifier) }
+            else -> Box(row) { labels(alone) }
         }
     }
 }
 // inlined: meta, title, railKind: members of ToDoEntry and TodayMorningPresentation
 // inlined: content, labels: inside TodayToDoRow
+// omitted: easeOut 0.2: under reduced motion the rows change at once, as everywhere in this app
+// inlined: HLButtonRow, HLButton: AnswerButtons
+// inlined: HLLayout.homeRowSpacing 1 of 2: half the gap belongs to each row, so nothing reaches outwards

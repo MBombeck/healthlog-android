@@ -1,5 +1,6 @@
 package dev.healthlog.android.screens.dashboard
 
+import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -15,6 +16,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.IntSize
 import dev.healthlog.android.designsystem.Button
 import dev.healthlog.android.designsystem.ButtonStyle
 import dev.healthlog.android.designsystem.HLButton
@@ -40,7 +42,9 @@ import dev.healthlog.android.designsystem.PlainButtonStyle
 import dev.healthlog.android.designsystem.Text
 import dev.healthlog.android.designsystem.font
 import dev.healthlog.android.designsystem.foregroundStyle
+import dev.healthlog.android.designsystem.hlAnimation
 import dev.healthlog.android.designsystem.hlPressable
+import dev.healthlog.android.designsystem.swiftUISmooth
 import dev.healthlog.android.models.DailyPriorityItem
 import dev.healthlog.android.models.labelKey
 import dev.healthlog.android.models.sameTimeBaseline
@@ -87,7 +91,10 @@ fun TodayHeroWorthALookSection(
 ) {
     if (!TodayHeroWorthALookSection.isShown(items)) return
     HlContainerGap(HLLayout.cardGap) {
-        Column(modifier.testTag("dashboard.todayHero.worthALook"), verticalArrangement = Arrangement.spacedBy(HLLayout.cardGap)) {
+        Column(
+            modifier.testTag("dashboard.todayHero.worthALook").animateContentSize(hlAnimation(swiftUISmooth(0.3, visibilityThreshold = IntSize(1, 1)))),
+            verticalArrangement = Arrangement.spacedBy(HLLayout.cardGap),
+        ) {
             HLSectionHeader(TodayHeroCopy.worthALook, Modifier.redactable(), rank = HLSectionRank.area)
             for ((id, item) in TodayHeroWorthALookSection.cardIDs(items).zip(items)) {
                 key(id) {
@@ -145,6 +152,8 @@ fun PriorityRailCard(
 ) {
     val dismissKey = item.itemKey.takeIf { item.isDismissible }
     val affordance = PriorityRailCardAffordance.resolve(item.boundedActions)
+    // One stop for a screen reader. Inside a button it belongs to the button, which has no name otherwise.
+    val alone = Modifier.semantics(mergeDescendants = true) {}
     HlSwipeToDismiss(isEnabled = dismissKey != null, onDismiss = { dismissKey?.let(onDismiss) }) { card ->
         when (affordance) {
             is PriorityRailCardAffordance.WholeCard -> SwipeAwareButton(
@@ -155,20 +164,20 @@ fun PriorityRailCard(
             ) { HLCard { HintRow(item) } }
             is PriorityRailCardAffordance.Buttons -> HLCard(modifier = modifier.then(card)) {
                 Column(verticalArrangement = Arrangement.spacedBy(HLSpace.md)) {
-                    HintRow(item)
+                    HintRow(item, alone)
                     AnswerButtons(affordance.actions, actionsPending, onAction)
                 }
             }
-            PriorityRailCardAffordance.None -> HLCard(modifier = modifier.then(card)) { HintRow(item) }
+            PriorityRailCardAffordance.None -> HLCard(modifier = modifier.then(card)) { HintRow(item, alone) }
         }
     }
 }
 
 @Composable
-private fun HintRow(item: DailyPriorityItem) {
+private fun HintRow(item: DailyPriorityItem, modifier: Modifier = Modifier) {
     val large = LocalDynamicTypeSize.current.isAccessibilitySize
     val limits = PriorityRailCard.LineLimits.resolve(large)
-    val glyph = @Composable { HLRowGlyph(PriorityRailCard.symbol(item.kindToken), tint = PriorityRailCard.statusTint(item.statusToken)) }
+    val glyph = @Composable { HLRowGlyph(PriorityRailCard.symbol(item.kindToken), tint = PriorityRailCard.statusTint(item.statusToken), modifier = Modifier.redactable()) }
     val labels = @Composable { modifier: Modifier ->
         Column(modifier, verticalArrangement = Arrangement.spacedBy(HLRowMetrics.labelSpacing)) {
             Text(item.title, Modifier.redactable(), font = HLRowTitle.font, foregroundStyle = HLText.primary, lineLimit = limits.title)
@@ -176,7 +185,7 @@ private fun HintRow(item: DailyPriorityItem) {
         }
     }
     Box(
-        Modifier.fillMaxWidth().heightIn(min = HLRowMetrics.minHeight).semantics(mergeDescendants = true) {},
+        modifier.fillMaxWidth().heightIn(min = HLRowMetrics.minHeight),
         contentAlignment = Alignment.CenterStart,
     ) {
         // At the accessibility sizes the symbol stands above the text, like every row.
@@ -221,3 +230,4 @@ fun SwipeAwareButton(
 // omitted: rowIndicator: no hint draws a sign at its end
 // omitted: framed: "To do today" draws its rows itself
 // inlined: card, surface, row, glyph, labels, actionsRow: inside PriorityRailCard, HintRow and AnswerButtons
+// omitted: easeOut 0.2: under reduced motion the rows change at once, as everywhere in this app

@@ -157,3 +157,5 @@ fun TodayHomeDReads(container: AppContainer) {
 }
 // inlined: perform, rateSleep, startWeek, snooze, open, featureKeys: inside the hosts
 // omitted: addEmergencyCardToWallet: Android has no such pass; the emergency information of the person opens
+// omitted: isShortWindow: the folded iPhone Duo and the windows of the iPad
+// inlined: onOpenVorsorge, sheet 2 of 3, InsightsScoreDetailRoute: openCheckups and openScore of the doors

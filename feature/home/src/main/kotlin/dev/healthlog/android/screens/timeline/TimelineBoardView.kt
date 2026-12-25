@@ -314,3 +314,5 @@ internal fun TimelineRotateHint() =
 // omitted: takesWidth, width: BoxWithConstraints knows the width before the first frame
 // omitted: contentTransition: numbers of one line among many change at once; the summary below rolls
 // inlined: showsRotateHint: TimelineRotateHint above the board, with the page
+// omitted: numericText: see contentTransition
+// inlined: HLSpace.md 5 of 7: the gaps between rows and groups are named once

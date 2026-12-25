@@ -146,3 +146,4 @@ private fun AccessibilityManager.isAssistive(): Boolean = isTouchExplorationEnab
 // omitted: TimelineKeyPresses, observe, install: a keyboard; the arrow keys and Tab move the focus here, and the controls stay with a switch device
 // omitted: TimelineWindowTouches, TimelineTouchRecognizer, AnchorView, makeUIView, updateUIView, dismantleUIView, didMoveToWindow, recognizer, gestureRecognizer, touchesBegan, touchesCancelled, reset, onTouch: recognisers of UIKit, timelineTouches sees the same fingers
 // inlined: timelineChrome, persistentSystemOverlays, toolbarVisibility: TimelineChrome, timelineTouches and `showsBar` of the sheet
+// inlined: easeInOut 0.35: the fade of TimelineFullChart

@@ -70,3 +70,4 @@ object TodayHeroSkeleton {
 }
 // inlined: hint, heroCard: inside TodayHeroSkeleton
 // inlined: local, localFormat: localized
+// omitted: isShortWindow: the folded iPhone Duo and the windows of the iPad

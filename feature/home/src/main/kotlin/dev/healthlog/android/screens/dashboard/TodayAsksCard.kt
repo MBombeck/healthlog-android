@@ -227,3 +227,4 @@ fun TodayAskRow(
 // inlined: TodayAskMetaProbe: rememberTextWidth measures the states without drawing them
 // inlined: TodayAskButtons: HLCompactActionPair is the one look of the pair
 // inlined: TodayAsksGroupName, title, meta, labels, buttons, laterSwipe: inside the card and the row
+// omitted: easeOut 0.2: under reduced motion the rows change at once, as everywhere in this app

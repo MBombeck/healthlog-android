@@ -78,3 +78,6 @@ fun DashboardSyncStatusPanel(syncState: SyncStateStore, onOpenDiagnostics: () ->
 }
 // inlined: stateLine, lastSyncLine, detailLines, closeButton, diagnosticsLink, caption, profileButton, toggleStatus: inside the two composables
 // omitted: sync.activity.healthHeld: the health sync here counts what it holds back on its own page, the last row of the panel leads there
+// inlined: showProfile, showsSyncStatus: openAccount of the doors and the state of the panel
+// omitted: SettingsHKSyncDiagnosticsScreen: the page of Health Connect says it, see openHealthSync
+// omitted: t_sync_activity_healthheld_f6b5: see sync.activity.healthHeld

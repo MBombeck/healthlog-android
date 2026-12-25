@@ -16,6 +16,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -57,6 +58,7 @@ import dev.healthlog.android.designsystem.swiftUISmooth
 import dev.healthlog.android.models.MetricKind
 import dev.healthlog.android.models.ModuleKey
 import dev.healthlog.android.models.RelatedLink
+import dev.healthlog.android.models.ServerFeatureKeys
 import dev.healthlog.android.models.TimelineLaneKey
 import dev.healthlog.android.repositories.MedicationAlreadyTaken
 import dev.healthlog.android.screens.HealthRecordDestinations
@@ -304,7 +306,12 @@ private fun TabContent(tab: TabIdentifier, container: AppContainer, permissions:
         TabIdentifier.home, TabIdentifier.measure ->
             NavigationStack(
                 router.homePath,
-                root = { DashboardScreen(container, dashboardDoors(container, onCapture), notices = { HomeNotices(container, permissions, onCapture) }) },
+                root = {
+                    // Another server, or a new version of it: the page is built anew from what it can do.
+                    key(ServerFeatureKeys.observed.value) {
+                        DashboardScreen(container, dashboardDoors(container, onCapture), notices = { HomeNotices(container, permissions, onCapture) })
+                    }
+                },
                 destination = { error("no page for $it") },
             )
         TabIdentifier.meds ->
@@ -373,7 +380,7 @@ private fun dashboardDoors(container: AppContainer, onCapture: () -> Unit): Dash
         openRhythmEvents = { openURL.open(WebArea.insights, server) },
         openWeb = openWeb,
         openAccount = { router.openSettings(SettingsRoute.account) },
-        openCustomization = { router.openSettings(SettingsRoute.dashboard) },
+        openCustomization = { router.openSettings(SettingsRoute.dashboardCustomization) },
         openHealthSync = { router.openSettings(SettingsRoute.appleHealthDetail) },
         openCapture = onCapture,
     )

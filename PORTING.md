@@ -67,7 +67,7 @@ These compile, run and are wrong. Go through the list for every file.
 | `Int` | 64 bits there, 32 here, and it wraps instead of stopping | `Long` for bytes, milliseconds, versions and server totals |
 | `Int(x)` | NaN becomes 0 and large values are cut off | transfer `Int(safeServer:)` where Swift uses it, else check first |
 | `.now`, `Date()` | `Instant.now()` cannot be replayed | `HLClock.now()`, as default of the same parameter |
-| `Calendar.current`, `.current` zone | | pass the zone the Swift code passes, `HLClock.zone()` for the device; `Calendar` from `util` keeps the lines alike |
+| `Calendar.current`, `.current` zone | | `HLClock.zone()`, the zone of the profile: everything recorded is asked for and shown in it. `HLClock.deviceZone()` only for what belongs to the phone, its alarms; `Calendar` from `util` keeps the lines alike |
 | `date(bySettingHour:)`, a time the clocks skip | `atZone` moves it an hour on | `calendar.dateBySettingTime(…)`, which ends at the gap like iOS |
 | `text.split(separator: ":")` | `split` keeps empty parts, "08::00" has three | `splitOmittingEmpty` |
 | `Int(text)` | `toInt()` also reads other digits and stops at 32 bits | `text.swiftInt()` |

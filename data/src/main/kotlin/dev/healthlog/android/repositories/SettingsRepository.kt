@@ -37,6 +37,10 @@ class SettingsRepository(internal val api: APIClientProtocol) {
 
     suspend fun setAccountTimeZone(identifier: String): String =
         api.send(APIRequest.put<AccountTimeZoneDTO, _>("/api/auth/me/timezone", AccountTimeZoneDTO(identifier))).timezone
+
+    /** For an account without a zone only: the server keeps one that is there and answers with it. */
+    suspend fun setAccountTimeZoneIfUnset(identifier: String): String =
+        api.send(APIRequest.put<AccountTimeZoneDTO, _>("/api/auth/me/timezone", AccountTimeZoneIfUnset(identifier, onlyIfUnset = true))).timezone
 }
 
 /** Request and answer of `PUT /api/auth/me/locale`. */
@@ -70,6 +74,9 @@ data class WeekStartEcho(val weekStart: String?) {
 @Serializable
 data class AccountTimeZoneDTO(val timezone: String)
 
+@Serializable
+data class AccountTimeZoneIfUnset(val timezone: String, val onlyIfUnset: Boolean)
+
 /** What `/api/auth/me` says about units, days and the picture. Every field on its own. */
 @Serializable(with = AuthMeServerPrefs.Serializer::class)
 data class AuthMeServerPrefs(
@@ -80,6 +87,8 @@ data class AuthMeServerPrefs(
     val avatarUrl: String? = null,
     val weekStart: String? = null,
     val weekStartDay: Int? = null,
+    /** False where [timezone] is only what the server falls back to. Null from one that would write over a zone that is there. */
+    val timezoneSet: Boolean? = null,
 ) {
     internal object Serializer : HandWrittenCodable<AuthMeServerPrefs>("AuthMeServerPrefs") {
         override fun init(c: KeyedDecodingContainer) = AuthMeServerPrefs(
@@ -90,6 +99,7 @@ data class AuthMeServerPrefs(
             avatarUrl = tryOrNull { c.decodeIfPresent<String>("avatarUrl") },
             weekStart = tryOrNull { c.decodeIfPresent<String>("weekStart") },
             weekStartDay = tryOrNull { c.decodeIfPresent<Int>("weekStartDay") },
+            timezoneSet = tryOrNull { c.decodeIfPresent<Boolean>("timezoneSet") },
         )
     }
 }

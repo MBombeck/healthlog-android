@@ -22,6 +22,7 @@ import dev.healthlog.android.stores.captureEntry
 import dev.healthlog.android.stores.delete
 import dev.healthlog.android.util.HLError
 import dev.healthlog.android.util.LocaleDecimalParser
+import dev.healthlog.android.util.ProfileDay
 import dev.healthlog.android.util.Task
 import dev.healthlog.android.util.localized
 import dev.healthlog.android.util.rounded
@@ -56,7 +57,7 @@ private fun MeasureSheetState.typedValueDeviates(from: Measurement): Boolean = i
 
 /** What was picked, else the usual one for the time of the reading. */
 internal val MeasureSheetState.glucoseContext: GlucoseContext
-    get() = pickedGlucoseContext ?: GlucoseContextDefault.context(at = recordedAt, history = store.recent)
+    get() = pickedGlucoseContext ?: GlucoseContextDefault.context(at = recordedAt, history = store.recent, calendar = ProfileDay.calendar(timeZone))
 
 private val MeasureSheetState.nextKind: MetricKind?
     get() = MeasureRecentEntryKinds.next(after = kind, recent = recentKinds)

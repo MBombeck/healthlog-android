@@ -9,10 +9,14 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshots.SnapshotStateList
 import androidx.compose.runtime.toMutableStateList
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.semantics.ProgressBarRangeInfo
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.ComposeTimeoutException
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.click
+import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasScrollAction
 import androidx.compose.ui.test.hasScrollToNodeAction
 import androidx.compose.ui.test.hasTestTag
@@ -23,9 +27,11 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeUp
+import dev.healthlog.android.designsystem.HLTimeRange
 import dev.healthlog.android.designsystem.NavigationStack
 import dev.healthlog.android.designsystem.Sheet
 import dev.healthlog.android.models.BloodPressureWeek
@@ -36,10 +42,13 @@ import dev.healthlog.android.models.MeasurementValue
 import dev.healthlog.android.models.MetricKind
 import dev.healthlog.android.models.UnitPreferences
 import dev.healthlog.android.models.WeightUnit
+import dev.healthlog.android.models.custommetrics.CustomMetricDTO
+import dev.healthlog.android.models.custommetrics.CustomMetricEntryDTO
 import dev.healthlog.android.repositories.recent
 import dev.healthlog.android.screens.MeasurementsWorld.State
 import dev.healthlog.android.screens.custommetrics.CustomMetricEditorSheet
 import dev.healthlog.android.screens.custommetrics.CustomMetricEntrySheet
+import dev.healthlog.android.screens.custommetrics.CustomMetricEntryState
 import dev.healthlog.android.screens.insights.InsightsMetricRoutes
 import dev.healthlog.android.screens.insights.InsightsMetricScreen
 import dev.healthlog.android.screens.insights.InsightsMetricScreenState
@@ -48,6 +57,7 @@ import dev.healthlog.android.screens.measure.MeasureSheetState
 import dev.healthlog.android.screens.measure.MeasureSheetView
 import dev.healthlog.android.screens.measure.stayForSecondReading
 import dev.healthlog.android.screens.measurements.EditMeasurementSheet
+import dev.healthlog.android.screens.measurements.EditMeasurementSheetState
 import dev.healthlog.android.screens.measurements.MeasurementListModel
 import dev.healthlog.android.screens.measurements.MeasurementListRoutes
 import dev.healthlog.android.screens.measurements.MeasurementListScreen
@@ -63,8 +73,11 @@ import dev.healthlog.android.testing.capture.CaptureVariant
 import dev.healthlog.android.testing.capture.CapturedScreen
 import dev.healthlog.android.testing.capture.ScreenCapture
 import dev.healthlog.android.util.HLClock
+import dev.healthlog.android.util.InMemoryUserDefaults
+import dev.healthlog.android.util.ProfileTimeZoneBox
 import dev.healthlog.android.util.localized
 import java.time.Instant
+import java.time.ZoneId
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -145,6 +158,15 @@ class MeasurementsCapture(private val variant: CaptureVariant) : ScreenCapture(v
 
     @Test fun pressureList() {
         page("measurements-list-bp", MeasurementListRoute(MetricKind.bloodPressure), settled = "measurements.list.search")
+    }
+
+    /** A day with a nap says the night and the nap apart, a day of naps alone says so. */
+    @Test fun sleepList() {
+        val screen = page("measurements-list-sleep", MeasurementListRoute(MetricKind.sleep), MeasurementsWorld().apply { hasNights = true }, "measurements.list.search")
+        if (variant == CaptureVariant.germanLight) {
+            val said = screen.elements.mapNotNull { it.label }
+            assertTrue("$said", said.any { "Nacht 7 Std. 10 Min., Nickerchen 40 Min." in it } && said.any { "Nur Nickerchen" in it })
+        }
     }
 
     @Test fun listSelecting() {
@@ -277,7 +299,7 @@ class MeasurementsCapture(private val variant: CaptureVariant) : ScreenCapture(v
         val state = MeasureSheetState(container.measurementsStore, units, weekService = null, container.defaults, kind)
         runBlocking { container.measurementsStore.load() }
         capture(name, before = before) {
-            remember { state.fill() }
+            remember { state.apply(fill) }
             Sheet(true, {}) { MeasureSheetView(state) }
         }
         return state
@@ -374,6 +396,20 @@ class MeasurementsCapture(private val variant: CaptureVariant) : ScreenCapture(v
         }
     }
 
+    /** The day holds one value, and one is no course: the frame says so and keeps the bar. */
+    @Test fun ownMetricFullscreenEmpty() {
+        page("custom-metric-fullscreen-empty", CustomMetricRoute("grip"), settled = "customMetric.detail.latest") {
+            onNodeWithTag("chart.card").performScrollTo().performTouchInput { click(Offset(centerX, 60f)) }
+            waitFor("chartDetail.fullscreen.dismiss")
+            fun period(of: HLTimeRange) = onAllNodes((hasContentDescription(of.rangeAccessibilityLabel) or hasText(of.rangeAccessibilityLabel)) and hasClickAction()).onLast()
+            // At the largest type the control is a menu.
+            if (variant == CaptureVariant.germanLargestFont) period(HLTimeRange.month).performClick()
+            waitForIdle()
+            period(HLTimeRange.day).performClick()
+            waitFor("chart.fullscreen.empty")
+        }
+    }
+
     @Test fun ownMetricValues() {
         page("custom-metric-values", CustomMetricRoute("grip", showsAllValues = true), settled = "customMetric.values.row.e0")
     }
@@ -396,6 +432,136 @@ class MeasurementsCapture(private val variant: CaptureVariant) : ScreenCapture(v
     @Test fun ownMetricNew() = ownSheet("custom-metric-new") { CustomMetricEditorSheet(it, existing = null) }
 
     @Test fun ownMetricEntry() = ownSheet("custom-metric-entry") { CustomMetricEntrySheet(it, it.metric("grip")!!, existing = it.entries("grip")[1]) }
+
+    /** The first value there is logged elsewhere while the list is open: the next page then begins with a row that is here already. */
+    @Test fun ownMetricValuesMoreAfterAnotherPhone() {
+        assumeTrue(variant == CaptureVariant.germanLight)
+        val values = (0L until 520L).map { "v$it" to MOMENT.minusSeconds(3600 * (it + 1)) }
+        val world = MeasurementsWorld().apply { ownValues = values }
+        val container = world.container
+        val route = CustomMetricRoute("grip", showsAllValues = true)
+        drive({ NavigationStack(path, root = { MeasurementsDestinations(route, container, path) {} }) { MeasurementsDestinations(it, container, path) {} } }) {
+            waitFor("customMetric.values.row.v0")
+            world.ownValues = listOf("new" to MOMENT) + values
+            fun list() = onAllNodes(hasScrollToNodeAction()).onLast()
+            list().performScrollToNode(hasTestTag("customMetric.values.loadMore"))
+            tap("customMetric.values.loadMore")
+            waitUntil(TIMEOUT) {
+                waitForIdle()
+                container.customMetricsStore.entries("grip").size == 521
+            }
+            waitForIdle()
+            list().performScrollToNode(hasTestTag("customMetric.values.row.v519"))
+            list().performScrollToNode(hasTestTag("customMetric.values.row.new"))
+        }
+    }
+
+    // MARK: - Whose time a form asks for
+
+    private fun <T> withAccount(zone: String, body: () -> T): T {
+        val before = ProfileTimeZoneBox.shared
+        ProfileTimeZoneBox.shared = ProfileTimeZoneBox(InMemoryUserDefaults()).apply { update(ZoneId.of(zone)) }
+        try {
+            return body()
+        } finally {
+            ProfileTimeZoneBox.shared = before
+        }
+    }
+
+    private val wheels = SemanticsMatcher("a wheel") {
+        it.config.getOrElseNullable(SemanticsProperties.ProgressBarRangeInfo) { null }?.let { range -> range != ProgressBarRangeInfo.Indeterminate } == true
+    }
+
+    /** Opens the wheels behind the time that reads [shown] and turns them. */
+    private fun ComposeContentTestRule.turn(shown: String, hour: Int? = null, minute: Int? = null) {
+        onNode(hasText(shown) and hasClickAction()).performScrollTo().performClick()
+        waitForIdle()
+        for ((index, value) in listOf(hour, minute).withIndex()) {
+            if (value != null) onAllNodes(wheels)[index].performSemanticsAction(SemanticsActions.SetProgress) { it(value.toFloat()) }
+            waitForIdle()
+        }
+    }
+
+    private class OpenForm(val content: @Composable () -> Unit, val chosen: () -> Instant, val choose: (Instant) -> Unit)
+
+    /** The three forms, each at [at]; the last two correct what is stored at that time. */
+    private fun forms(at: Instant): Map<String, () -> OpenForm> {
+        val container = MeasurementsWorld().container
+        val metric = CustomMetricDTO(id = "grip", name = "Griffkraft", unit = "kg")
+        fun own(existing: CustomMetricEntryDTO?): OpenForm {
+            val state = CustomMetricEntryState(container.customMetricsStore, metric, existing)
+            return OpenForm({ Sheet(true, {}) { CustomMetricEntrySheet(state) } }, { state.measuredAt }, { state.measuredAt = it })
+        }
+        return mapOf(
+            "log" to {
+                val state = MeasureSheetState(container.measurementsStore, UnitPreferences.standard, weekService = null, container.defaults, MetricKind.weight)
+                OpenForm({ Sheet(true, {}) { MeasureSheetView(state) } }, { state.recordedAt }, { state.recordedAt = it })
+            },
+            "own value" to { own(null) },
+            "correct" to {
+                val state = EditMeasurementSheetState(Measurement("w1", MetricKind.weight, at, MeasurementValue.Scalar(72.0)), UnitPreferences.standard)
+                OpenForm({ Sheet(true, {}) { EditMeasurementSheet(state, container.measurementsRepo, UnitPreferences.standard) {} } }, { state.recordedAt }, { state.recordedAt = it })
+            },
+            "correct own value" to { own(CustomMetricEntryDTO("e1", "grip", 7.5, "kg", at.toString())) },
+        )
+    }
+
+    private fun inEachForm(at: Instant, steps: ComposeContentTestRule.(name: String, form: OpenForm) -> Unit) {
+        assumeTrue(variant == CaptureVariant.germanLight)
+        HLClock.hold(MOMENT, ZONE)
+        var open: OpenForm? by mutableStateOf(null)
+        val forms = forms(at)
+        drive({ open?.let { key(it) { it.content() } } }) {
+            for ((name, make) in forms) {
+                val form = make().apply { choose(at) }
+                runOnIdle { open = form }
+                waitForIdle()
+                steps(name, form)
+                runOnIdle { open = null }
+                waitForIdle()
+            }
+        }
+    }
+
+    /** The zone of the profile changes while a form is open: neither the text nor what the wheels say moves with it. */
+    @Test fun openFormsKeepTheirZone() = withAccount("Europe/Berlin") {
+        inEachForm(Instant.parse("2026-11-29T08:30:00Z")) { name, form ->
+            ProfileTimeZoneBox.shared.update(ZoneId.of("America/New_York"))
+            turn("09:30", hour = 8)
+            assertEquals(name, Instant.parse("2026-11-29T07:30:00Z"), form.chosen())
+            onNode(hasText("08:30") and hasClickAction()).assertExists(name)
+            onNodeWithTag("datePicker.zone", useUnmergedTree = true).assertDoesNotExist()
+            ProfileTimeZoneBox.shared.update(ZoneId.of("Europe/Berlin"))
+        }
+    }
+
+    /** The hour the clocks go through twice: a new entry is the first pass, a correction stays with the one it had. */
+    @Test fun formsInTheDoubledHour() = withAccount("Europe/Berlin") {
+        inEachForm(Instant.parse("2026-10-25T01:30:00Z")) { name, form ->
+            turn("02:30", minute = 40)
+            assertEquals(name, Instant.parse(if ("correct" in name) "2026-10-25T01:40:00Z" else "2026-10-25T00:40:00Z"), form.chosen())
+        }
+    }
+
+    /** A phone away from the zone of the account: the form says whose time it asks for. */
+    @Test fun measureAway() = withAccount("America/New_York") {
+        measure("measure-weight-away", MetricKind.weight, fill = { scalar = "72" }) { onNodeWithTag("datePicker.zone", useUnmergedTree = true).performScrollTo() }
+        Unit
+    }
+
+    /** The row and the chart name the same day: that of the account, where it is tomorrow already. */
+    @Test fun ownMetricAway() = withAccount("Asia/Tokyo") {
+        val screen = page("custom-metric-detail-away", CustomMetricRoute("grip"), settled = "customMetric.detail.latest") {
+            onNodeWithTag("chart.card").performScrollTo().performTouchInput {
+                down(Offset(width * 0.6f, height * 0.5f))
+                moveBy(Offset(viewConfiguration.touchSlop + 20f, 0f))
+                moveBy(Offset(width.toFloat(), 0f))
+            }
+            waitForIdle()
+        }
+        // Measured on the 29th at 18:00 in Berlin.
+        if (variant == CaptureVariant.germanLight) assertTrue("${screen.texts.map { it.text }}", screen.texts.any { it.text == "30. Nov. 2026" })
+    }
 
     // MARK: - The way through the pages
 

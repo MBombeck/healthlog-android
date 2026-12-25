@@ -205,8 +205,7 @@ unseen	*-new	the rest of the screen	its steps open a sheet and fill it, which st
 unshown	*	editProfile.saveProgress	stands there for a moment only; no picture of it was looked at yet
 unshown	*	measurement.readOnly.explain	the button that opened the note reads it; MeasurementListRowsTests and ReadingBackgroundTests hold its words
 unshown	*	insights.metric.bp.derived	the card is one button with a reading behind it; its words stand in the name of measurement.background
-unshown	*	chart.fullscreen.empty	the frame opens from a chart with points; empty only when a reload in it finds none, no picture of it was looked at yet
 unshown	*	customMetric.detail.gear	an entry of the menu behind customMetric.detail.more, which opens in a window of its own
 unshown	*	measure-sheet.last-value	both lines are read as one element; its words stand in measure-weight-far
 unshown	*	measure-sheet.last-value.deviates	both lines are read as one element; its words stand in measure-weight-far
-unshown	*	SleepNightSplit+Presentation	a line of a sleep day with naps; MeasurementListScreenFilterTests holds its words, no picture of it was looked at yet
+unshown	*	SleepNightSplit+Presentation	its words come with a value; measurements-list-sleep shows them

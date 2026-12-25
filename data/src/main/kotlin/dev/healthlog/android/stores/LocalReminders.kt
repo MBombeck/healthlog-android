@@ -177,7 +177,7 @@ class LocalReminderFeed internal constructor(private val container: AppContainer
         val knowsToday = store.lastFreshTodayIntakesAt != null || store.todayIntakes.isNotEmpty()
         offered.value = ReminderSnapshot(
             ownerID = owner,
-            accountTimeZone = store.profileTimeZone,
+            accountTimeZone = container.profileTimeZoneBox.account,
             medications = if (container.moduleGate.isEnabled(ModuleKey.medications)) store.medications else emptyList(),
             resolved = if (knowsToday) MedicationReminderCompletion.resolvedSlots(store.todayIntakes) else null,
             resolvedAt = store.doseConfirmation.asOf,
@@ -204,7 +204,7 @@ class LocalReminderFeed internal constructor(private val container: AppContainer
         val store = container.medicationsStore
         val readAt = beyondTodayReadAt
         if (readAt != null && now.timeIntervalSince(readAt) < windowThrottle) return
-        val zone = store.profileTimeZone
+        val zone = container.profileTimeZoneBox.account
         val today = Calendar(zone).startOfDay(now)
         val earlier = reminders.openDoses().map { it.medicationId to it.booking(accountTimeZone = zone).scheduledFor }.filter { (_, slot) -> slot < today }
         val due = store.medications.filter { medication -> needsResolvedWindow(medication) || earlier.any { (id, _) -> id == medication.id } }

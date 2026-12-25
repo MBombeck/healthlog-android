@@ -88,7 +88,7 @@ class DoseReminders(
         val snoozes = before.snoozes.filter { it.until > now && !known.isSettled(it.alarm) }
         val alreadyRang = rung.mapTo(mutableSetOf()) { it.alarm.key }
         // A clock that was set back a little must not ring for the same dose a second time.
-        val alarms = DoseAlarmPlan.plan(known.medications, now, HLClock.zone(), known.accountTimeZone, known.resolved, snoozes).filter { it.key !in alreadyRang }
+        val alarms = DoseAlarmPlan.plan(known.medications, now, HLClock.deviceZone(), known.accountTimeZone, known.resolved, snoozes).filter { it.key !in alreadyRang }
         // Two doses at the same time are one alarm: a sleeping phone lets an app ring once in nine minutes only.
         val ids = before.armed.associate { it.alarm.ringsAt to it.id }
         val moments = alarms.groupBy { it.ringsAt }.map { (at, doses) -> Moment(at, ids[at] ?: UUID.randomUUID().toString(), doses) }
@@ -150,7 +150,7 @@ class DoseReminders(
 
     /** What is known when the network says nothing: the last list, and what this phone recorded since. */
     private inner class Known(state: State) {
-        val accountTimeZone: ZoneId = state.accountTimeZone?.let { tryOrNull { ZoneId.of(it) } } ?: HLClock.zone()
+        val accountTimeZone: ZoneId = state.accountTimeZone?.let { tryOrNull { ZoneId.of(it) } } ?: HLClock.deviceZone()
         private val own = ledger.entries(recordedAfter = state.resolvedAt)
         private val reopened = ledger.reopenings().filter { it.speaks(after = state.resolvedAt) }
         val medications: List<Medication> = DoseAlarmPlan.applyingOwnTakes(state.medications, own)
@@ -161,7 +161,7 @@ class DoseReminders(
         fun medication(alarm: DoseAlarm): Medication? =
             medications.firstOrNull { it.id == alarm.medicationId && MedicationReminderDeliveryPolicy.plansLocalReminder(it) }
 
-        fun isSettled(alarm: DoseAlarm): Boolean = DoseAlarmPlan.isResolved(alarm, resolved, HLClock.zone(), accountTimeZone)
+        fun isSettled(alarm: DoseAlarm): Boolean = DoseAlarmPlan.isResolved(alarm, resolved, HLClock.deviceZone(), accountTimeZone)
 
         /** Somebody still has to answer it. */
         fun isOpen(alarm: DoseAlarm): Boolean = !isSettled(alarm) && medication(alarm) != null

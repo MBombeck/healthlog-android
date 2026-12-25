@@ -1,0 +1,36 @@
+# englishDark
+16 24 35 18	role=staticText label=Time
+169 16 128 34	role=button label=Nov 30, 2026 actionable=True
+301 16 85 34	role=button label=3:41 AM actionable=True
+280 54 106 14	id=datePicker.zone role=staticText label=New York, 4:41 AM
+16 24 35 18	text=Time lines=1
+181 23 104 20	text=Nov 30, 2026 lines=1
+313 23 61 20	text=3:41 AM lines=1
+280 54 106 14	text=New York, 4:41 AM lines=1
+# germanLargestFont
+16 16 86 32	role=staticText label=Uhrzeit
+16 52 200 43	role=button label=30. Nov. 2026 actionable=True
+220 52 92 43	role=button label=03:41 actionable=True
+16 99 167 29	id=datePicker.zone role=staticText label=New York, 04:41
+16 16 86 32	text=Uhrzeit lines=1
+28 56 176 35	text=30. Nov. 2026 lines=1
+232 56 68 35	text=03:41 lines=1
+16 99 167 29	text=New York, 04:41 lines=1
+# germanLight
+16 24 51 18	role=staticText label=Uhrzeit
+184 16 132 34	role=button label=30. Nov. 2026 actionable=True
+320 16 66 34	role=button label=03:41 actionable=True
+293 54 93 14	id=datePicker.zone role=staticText label=New York, 04:41
+16 24 51 18	text=Uhrzeit lines=1
+196 23 108 20	text=30. Nov. 2026 lines=1
+332 23 42 20	text=03:41 lines=1
+293 54 93 14	text=New York, 04:41 lines=1
+# koreanLight
+16 22 28 22	role=staticText label=시간
+138 16 153 34	role=button label=2026년 11월 30일 actionable=True
+295 16 91 34	role=button label=오전 3:41 actionable=True
+275 54 111 18	id=datePicker.zone role=staticText label=New York, 오전 4:41
+16 22 28 22	text=시간 lines=1
+150 21 129 25	text=2026년 11월 30일 lines=1
+307 21 67 25	text=오전 3:41 lines=1
+275 54 111 18	text=New York, 오전 4:41 lines=1

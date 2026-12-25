@@ -23,7 +23,7 @@ object DeviceRegion {
             network = runCatching { telephony?.networkCountryIso }.getOrNull(),
             sim = runCatching { telephony?.simCountryIso }.getOrNull(),
             language = Resources.getSystem().configuration.locales[0]?.country,
-            clock = runCatching { TimeZone.getRegion(HLClock.zone().id) }.getOrNull(),
+            clock = runCatching { TimeZone.getRegion(HLClock.deviceZone().id) }.getOrNull(),
         )
     }
 

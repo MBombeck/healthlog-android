@@ -137,7 +137,7 @@ private fun EditMoodSheetState.Content() = HLForm {
         MoodTagPicker(catalog, tagKeys, { tagKeys = it }, Modifier.padding(vertical = HLSpace.xxs))
     }
     Section(header = { HLSectionHeader(localizedString("Time")) }) {
-        DatePicker(recordedAt, { recordedAt = it }) { HLRowTitle(localizedString("Recorded at")) }
+        DatePicker(recordedAt, { recordedAt = it }, stored = entry.recordedAt) { HLRowTitle(localizedString("Recorded at")) }
     }
     Section(header = { HLSectionHeader(localizedString("Note")) }) {
         TextField(

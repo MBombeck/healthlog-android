@@ -1,0 +1,781 @@
+{
+  "exchanges" : [
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/encounters",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "past" : [
+            {
+              "bodySite" : "Left arm",
+              "id" : "visit-1",
+              "kind" : "PROCEDURE",
+              "laterality" : "LEFT",
+              "links" : {
+                "conditions" : [
+                  {
+                    "id" : "ep-1",
+                    "label" : "Cold"
+                  }
+                ],
+                "documents" : [
+                  {
+                    "date" : "2026-12-20",
+                    "id" : "doc-1",
+                    "label" : "Letter"
+                  }
+                ],
+                "labResults" : [
+
+                ]
+              },
+              "occurredAt" : "2026-12-20T09:30:00.000Z",
+              "outcome" : "Taken off",
+              "practitioner" : {
+                "id" : "doc-a",
+                "name" : "Dr. A",
+                "practice" : "At the market",
+                "specialty" : "DERMATOLOGY"
+              },
+              "questions" : [
+                {
+                  "done" : false,
+                  "text" : "How long?"
+                },
+                {
+                  "done" : true,
+                  "text" : "Again?"
+                }
+              ],
+              "reason" : "Mole",
+              "related" : [
+                {
+                  "date" : "2026-12-18T00:00:00.000Z",
+                  "id" : "med-1",
+                  "kind" : "medication",
+                  "label" : "Naproxen"
+                }
+              ],
+              "status" : "DONE"
+            }
+          ],
+          "upcoming" : [
+            {
+              "bodySite" : null,
+              "id" : "visit-2",
+              "kind" : "LATER_KIND",
+              "laterality" : "LATER_SIDE",
+              "occurredAt" : "2027-01-05T09:30:00.000Z",
+              "outcome" : null,
+              "practitioner" : null,
+              "reason" : null,
+              "status" : "PLANNED"
+            },
+            {
+              "id" : "broken"
+            }
+          ]
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/encounters/visit-1",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "bodySite" : "Left arm",
+          "id" : "visit-1",
+          "kind" : "PROCEDURE",
+          "laterality" : "LEFT",
+          "links" : {
+            "conditions" : [
+              {
+                "id" : "ep-1",
+                "label" : "Cold"
+              }
+            ],
+            "documents" : [
+              {
+                "date" : "2026-12-20",
+                "id" : "doc-1",
+                "label" : "Letter"
+              }
+            ],
+            "labResults" : [
+
+            ]
+          },
+          "occurredAt" : "2026-12-20T09:30:00.000Z",
+          "outcome" : "Taken off",
+          "practitioner" : {
+            "id" : "doc-a",
+            "name" : "Dr. A",
+            "practice" : "At the market",
+            "specialty" : "DERMATOLOGY"
+          },
+          "questions" : [
+            {
+              "done" : false,
+              "text" : "How long?"
+            },
+            {
+              "done" : true,
+              "text" : "Again?"
+            }
+          ],
+          "reason" : "Mole",
+          "related" : [
+            {
+              "date" : "2026-12-18T00:00:00.000Z",
+              "id" : "med-1",
+              "kind" : "medication",
+              "label" : "Naproxen"
+            }
+          ],
+          "status" : "DONE"
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "bodySite" : "Left arm",
+        "documentIds" : [
+          "doc-1"
+        ],
+        "episodeIds" : [
+          "ep-1"
+        ],
+        "kind" : "PROCEDURE",
+        "laterality" : "LEFT",
+        "occurredAt" : "2026-12-23T06:00:00Z",
+        "practitionerId" : "doc-a",
+        "reason" : "Mole",
+        "status" : "DONE"
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "00000000-0000-4000-8000-000000000001",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/encounters",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "bodySite" : "Left arm",
+          "id" : "visit-1",
+          "kind" : "PROCEDURE",
+          "laterality" : "LEFT",
+          "links" : {
+            "conditions" : [
+              {
+                "id" : "ep-1",
+                "label" : "Cold"
+              }
+            ],
+            "documents" : [
+              {
+                "date" : "2026-12-20",
+                "id" : "doc-1",
+                "label" : "Letter"
+              }
+            ],
+            "labResults" : [
+
+            ]
+          },
+          "occurredAt" : "2026-12-20T09:30:00.000Z",
+          "outcome" : "Taken off",
+          "practitioner" : {
+            "id" : "doc-a",
+            "name" : "Dr. A",
+            "practice" : "At the market",
+            "specialty" : "DERMATOLOGY"
+          },
+          "questions" : [
+            {
+              "done" : false,
+              "text" : "How long?"
+            },
+            {
+              "done" : true,
+              "text" : "Again?"
+            }
+          ],
+          "reason" : "Mole",
+          "related" : [
+            {
+              "date" : "2026-12-18T00:00:00.000Z",
+              "id" : "med-1",
+              "kind" : "medication",
+              "label" : "Naproxen"
+            }
+          ],
+          "status" : "DONE"
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "occurredAt" : "2026-12-23T06:00:00Z",
+        "status" : "PLANNED"
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "00000000-0000-4000-8000-000000000001",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/encounters",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "bodySite" : "Left arm",
+          "id" : "visit-1",
+          "kind" : "PROCEDURE",
+          "laterality" : "LEFT",
+          "links" : {
+            "conditions" : [
+              {
+                "id" : "ep-1",
+                "label" : "Cold"
+              }
+            ],
+            "documents" : [
+              {
+                "date" : "2026-12-20",
+                "id" : "doc-1",
+                "label" : "Letter"
+              }
+            ],
+            "labResults" : [
+
+            ]
+          },
+          "occurredAt" : "2026-12-20T09:30:00.000Z",
+          "outcome" : "Taken off",
+          "practitioner" : {
+            "id" : "doc-a",
+            "name" : "Dr. A",
+            "practice" : "At the market",
+            "specialty" : "DERMATOLOGY"
+          },
+          "questions" : [
+            {
+              "done" : false,
+              "text" : "How long?"
+            },
+            {
+              "done" : true,
+              "text" : "Again?"
+            }
+          ],
+          "reason" : "Mole",
+          "related" : [
+            {
+              "date" : "2026-12-18T00:00:00.000Z",
+              "id" : "med-1",
+              "kind" : "medication",
+              "label" : "Naproxen"
+            }
+          ],
+          "status" : "DONE"
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "labResultIds" : [
+
+        ],
+        "laterality" : "BOTH",
+        "occurredAt" : "2026-12-23T08:00:00Z",
+        "practitionerId" : null,
+        "status" : "CANCELLED"
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "PATCH",
+      "path" : "/api/encounters/visit-1",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "bodySite" : "Left arm",
+          "id" : "visit-1",
+          "kind" : "PROCEDURE",
+          "laterality" : "LEFT",
+          "links" : {
+            "conditions" : [
+              {
+                "id" : "ep-1",
+                "label" : "Cold"
+              }
+            ],
+            "documents" : [
+              {
+                "date" : "2026-12-20",
+                "id" : "doc-1",
+                "label" : "Letter"
+              }
+            ],
+            "labResults" : [
+
+            ]
+          },
+          "occurredAt" : "2026-12-20T09:30:00.000Z",
+          "outcome" : "Taken off",
+          "practitioner" : {
+            "id" : "doc-a",
+            "name" : "Dr. A",
+            "practice" : "At the market",
+            "specialty" : "DERMATOLOGY"
+          },
+          "questions" : [
+            {
+              "done" : false,
+              "text" : "How long?"
+            },
+            {
+              "done" : true,
+              "text" : "Again?"
+            }
+          ],
+          "reason" : "Mole",
+          "related" : [
+            {
+              "date" : "2026-12-18T00:00:00.000Z",
+              "id" : "med-1",
+              "kind" : "medication",
+              "label" : "Naproxen"
+            }
+          ],
+          "status" : "DONE"
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "questions" : [
+          {
+            "done" : true,
+            "text" : "How long?"
+          },
+          {
+            "done" : false,
+            "text" : "What else?"
+          }
+        ]
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "PATCH",
+      "path" : "/api/encounters/visit-1",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "bodySite" : "Left arm",
+          "id" : "visit-1",
+          "kind" : "PROCEDURE",
+          "laterality" : "LEFT",
+          "links" : {
+            "conditions" : [
+              {
+                "id" : "ep-1",
+                "label" : "Cold"
+              }
+            ],
+            "documents" : [
+              {
+                "date" : "2026-12-20",
+                "id" : "doc-1",
+                "label" : "Letter"
+              }
+            ],
+            "labResults" : [
+
+            ]
+          },
+          "occurredAt" : "2026-12-20T09:30:00.000Z",
+          "outcome" : "Taken off",
+          "practitioner" : {
+            "id" : "doc-a",
+            "name" : "Dr. A",
+            "practice" : "At the market",
+            "specialty" : "DERMATOLOGY"
+          },
+          "questions" : [
+            {
+              "done" : false,
+              "text" : "How long?"
+            },
+            {
+              "done" : true,
+              "text" : "Again?"
+            }
+          ],
+          "reason" : "Mole",
+          "related" : [
+            {
+              "date" : "2026-12-18T00:00:00.000Z",
+              "id" : "med-1",
+              "kind" : "medication",
+              "label" : "Naproxen"
+            }
+          ],
+          "status" : "DONE"
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "targetIds" : [
+          "doc-1",
+          "doc-2"
+        ],
+        "targetKind" : "document"
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/encounters/visit-1/links",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "targetIds" : [
+          "lab-1"
+        ],
+        "targetKind" : "labResult"
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "DELETE",
+      "path" : "/api/encounters/visit-1/links",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "deleted" : true
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "DELETE",
+      "path" : "/api/encounters/visit-1",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "deleted" : true
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/encounters/visit-1/restore",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "bodySite" : "Left arm",
+          "id" : "visit-1",
+          "kind" : "PROCEDURE",
+          "laterality" : "LEFT",
+          "links" : {
+            "conditions" : [
+              {
+                "id" : "ep-1",
+                "label" : "Cold"
+              }
+            ],
+            "documents" : [
+              {
+                "date" : "2026-12-20",
+                "id" : "doc-1",
+                "label" : "Letter"
+              }
+            ],
+            "labResults" : [
+
+            ]
+          },
+          "occurredAt" : "2026-12-20T09:30:00.000Z",
+          "outcome" : "Taken off",
+          "practitioner" : {
+            "id" : "doc-a",
+            "name" : "Dr. A",
+            "practice" : "At the market",
+            "specialty" : "DERMATOLOGY"
+          },
+          "questions" : [
+            {
+              "done" : false,
+              "text" : "How long?"
+            },
+            {
+              "done" : true,
+              "text" : "Again?"
+            }
+          ],
+          "reason" : "Mole",
+          "related" : [
+            {
+              "date" : "2026-12-18T00:00:00.000Z",
+              "id" : "med-1",
+              "kind" : "medication",
+              "label" : "Naproxen"
+            }
+          ],
+          "status" : "DONE"
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/encounters/suggest",
+      "query" : [
+        [
+          "anchor",
+          "2026-12-23T06:00:00Z"
+        ]
+      ],
+      "response" : {
+        "data" : {
+          "encounters" : [
+            {
+              "id" : "visit-1",
+              "kind" : "PROCEDURE",
+              "occurredAt" : "2026-12-20T09:30:00.000Z",
+              "practitionerName" : "Dr. A"
+            },
+            {
+              "id" : "broken"
+            }
+          ],
+          "kind" : "many"
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/encounters/procedures",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "bodySites" : [
+
+          ],
+          "procedures" : [
+            {
+              "bodySite" : "Left arm",
+              "id" : "visit-1",
+              "kind" : "PROCEDURE",
+              "laterality" : "LEFT",
+              "links" : {
+                "conditions" : [
+                  {
+                    "id" : "ep-1",
+                    "label" : "Cold"
+                  }
+                ],
+                "documents" : [
+                  {
+                    "date" : "2026-12-20",
+                    "id" : "doc-1",
+                    "label" : "Letter"
+                  }
+                ],
+                "labResults" : [
+
+                ]
+              },
+              "occurredAt" : "2026-12-20T09:30:00.000Z",
+              "outcome" : "Taken off",
+              "practitioner" : {
+                "id" : "doc-a",
+                "name" : "Dr. A",
+                "practice" : "At the market",
+                "specialty" : "DERMATOLOGY"
+              },
+              "questions" : [
+                {
+                  "done" : false,
+                  "text" : "How long?"
+                },
+                {
+                  "done" : true,
+                  "text" : "Again?"
+                }
+              ],
+              "reason" : "Mole",
+              "related" : [
+                {
+                  "date" : "2026-12-18T00:00:00.000Z",
+                  "id" : "med-1",
+                  "kind" : "medication",
+                  "label" : "Naproxen"
+                }
+              ],
+              "status" : "DONE"
+            },
+            {
+              "id" : "broken"
+            }
+          ],
+          "total" : 1
+        },
+        "error" : null
+      },
+      "status" : 200
+    }
+  ],
+  "flow" : "visits.book",
+  "moment" : "2026-12-25T18:10:49Z",
+  "said" : [
+    "visit-2|2027-01-05T09:30:00Z|PLANNED|LATER_KIND|-|-|-|-|-",
+    "-1|-||-",
+    "visit-1|2026-12-20T09:30:00Z|DONE|PROCEDURE|Dr. A|Mole|Taken off|Left arm|LEFT",
+    "1|Cold|med-1|How long?:false,Again?:true",
+    "visit-1|2026-12-20T09:30:00Z|DONE|PROCEDURE|Dr. A|Mole|Taken off|Left arm|LEFT",
+    "1|Cold|med-1|How long?:false,Again?:true",
+    "visit-1|2026-12-20T09:30:00Z|DONE|PROCEDURE|Dr. A|Mole|Taken off|Left arm|LEFT",
+    "1|Cold|med-1|How long?:false,Again?:true",
+    "visit-1|-",
+    "visit-1"
+  ]
+}

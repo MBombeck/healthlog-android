@@ -21,7 +21,7 @@
           "deliveryForm" : "ORAL",
           "dose" : "10 mg",
           "id" : "mkshot-med-lisinopril",
-          "lastTakenAt" : "2026-12-24T07:05:00Z",
+          "lastTakenAt" : "2026-12-25T07:05:00Z",
           "name" : "Lisinopril",
           "notificationsEnabled" : true,
           "runwayDays" : 28,
@@ -43,7 +43,7 @@
           "deliveryForm" : "ORAL",
           "dose" : "250 mg",
           "id" : "mkshot-med-naproxen",
-          "lastTakenAt" : "2026-12-24T07:05:00Z",
+          "lastTakenAt" : "2026-12-25T07:05:00Z",
           "name" : "Naproxen",
           "notificationsEnabled" : true,
           "runwayDays" : 21,
@@ -128,23 +128,23 @@
         {
           "id" : "area-today-mkshot-med-lisinopril-8",
           "medicationId" : "mkshot-med-lisinopril",
-          "scheduledAt" : "2026-12-24T07:00:00Z",
+          "scheduledAt" : "2026-12-25T07:00:00Z",
           "snoozedUntil" : null,
           "status" : "taken",
-          "takenAt" : "2026-12-24T07:05:00Z"
+          "takenAt" : "2026-12-25T07:05:00Z"
         },
         {
           "id" : "area-today-mkshot-med-naproxen-8",
           "medicationId" : "mkshot-med-naproxen",
-          "scheduledAt" : "2026-12-24T07:00:00Z",
+          "scheduledAt" : "2026-12-25T07:00:00Z",
           "snoozedUntil" : null,
           "status" : "taken",
-          "takenAt" : "2026-12-24T07:05:00Z"
+          "takenAt" : "2026-12-25T07:05:00Z"
         },
         {
           "id" : "area-today-mkshot-med-naproxen-20",
           "medicationId" : "mkshot-med-naproxen",
-          "scheduledAt" : "2026-12-24T19:00:00Z",
+          "scheduledAt" : "2026-12-25T19:00:00Z",
           "snoozedUntil" : null,
           "status" : "pending",
           "takenAt" : null
@@ -177,23 +177,23 @@
         {
           "id" : "area-today-mkshot-med-lisinopril-8",
           "medicationId" : "mkshot-med-lisinopril",
-          "scheduledAt" : "2026-12-24T07:00:00Z",
+          "scheduledAt" : "2026-12-25T07:00:00Z",
           "snoozedUntil" : null,
           "status" : "taken",
-          "takenAt" : "2026-12-24T07:05:00Z"
+          "takenAt" : "2026-12-25T07:05:00Z"
         },
         {
           "id" : "area-today-mkshot-med-naproxen-8",
           "medicationId" : "mkshot-med-naproxen",
-          "scheduledAt" : "2026-12-24T07:00:00Z",
+          "scheduledAt" : "2026-12-25T07:00:00Z",
           "snoozedUntil" : null,
           "status" : "taken",
-          "takenAt" : "2026-12-24T07:05:00Z"
+          "takenAt" : "2026-12-25T07:05:00Z"
         },
         {
           "id" : "area-today-mkshot-med-naproxen-20",
           "medicationId" : "mkshot-med-naproxen",
-          "scheduledAt" : "2026-12-24T19:00:00Z",
+          "scheduledAt" : "2026-12-25T19:00:00Z",
           "snoozedUntil" : null,
           "status" : "pending",
           "takenAt" : null
@@ -382,15 +382,15 @@
     }
   ],
   "flow" : "medications.list",
-  "moment" : "2026-12-24T14:09:08Z",
+  "moment" : "2026-12-25T18:10:49Z",
   "said" : [
     "mkshot-med-lisinopril|Lisinopril|10 mg|true|true|1",
     "mkshot-med-naproxen|Naproxen|250 mg|true|true|1",
     "mkshot-med-trulicity|Trulicity|1.5 mg|true|true|1",
     "area-med-metformin|Metformin|500 mg|true|false|0",
-    "area-today-mkshot-med-lisinopril-8|mkshot-med-lisinopril|taken|2026-12-24T07:00:00Z|2026-12-24T07:05:00Z",
-    "area-today-mkshot-med-naproxen-8|mkshot-med-naproxen|taken|2026-12-24T07:00:00Z|2026-12-24T07:05:00Z",
-    "area-today-mkshot-med-naproxen-20|mkshot-med-naproxen|pending|2026-12-24T19:00:00Z|-",
+    "area-today-mkshot-med-lisinopril-8|mkshot-med-lisinopril|taken|2026-12-25T07:00:00Z|2026-12-25T07:05:00Z",
+    "area-today-mkshot-med-naproxen-8|mkshot-med-naproxen|taken|2026-12-25T07:00:00Z|2026-12-25T07:05:00Z",
+    "area-today-mkshot-med-naproxen-20|mkshot-med-naproxen|pending|2026-12-25T19:00:00Z|-",
     "1|mkshot-med-naproxen,mkshot-med-lisinopril|2026-12-20T08:00:00.000Z",
     "mkshot-med-lisinopril|100|100",
     "mkshot-med-naproxen|92|97",

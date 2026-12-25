@@ -1,0 +1,296 @@
+{
+  "exchanges" : [
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/medications/med-1",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "active" : true,
+          "dose" : "5 mg",
+          "id" : "med-1",
+          "name" : "Lisinopril",
+          "schedules" : [
+            {
+              "daysOfWeek" : "i2;1,3",
+              "dose" : "5 mg",
+              "label" : "Morning",
+              "reminderGraceMinutes" : 60,
+              "scheduleType" : "SCHEDULED",
+              "timesOfDay" : [
+                "08:00"
+              ],
+              "unitsPerDose" : 0.5,
+              "windowEnd" : "09:00",
+              "windowStart" : "08:00"
+            },
+            {
+              "dose" : "10 mg",
+              "rrule" : "FREQ=MONTHLY;BYMONTHDAY=1,15",
+              "scheduleType" : "SCHEDULED",
+              "timesOfDay" : [
+                "20:00"
+              ],
+              "windowEnd" : "21:00",
+              "windowStart" : "20:00"
+            }
+          ],
+          "trackIntake" : true
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "schedules" : [
+          {
+            "daysOfWeek" : [
+              1,
+              3
+            ],
+            "dose" : "5 mg",
+            "intervalWeeks" : 2,
+            "label" : "Morning",
+            "reminderGraceMinutes" : 60,
+            "scheduleType" : "SCHEDULED",
+            "timesOfDay" : [
+              "08:00"
+            ],
+            "unitsPerDose" : 0.5,
+            "windowEnd" : "09:00",
+            "windowStart" : "08:00"
+          },
+          {
+            "dose" : "10 mg",
+            "rrule" : "FREQ=MONTHLY;BYMONTHDAY=1,15",
+            "scheduleType" : "SCHEDULED",
+            "timesOfDay" : [
+              "20:00"
+            ],
+            "windowEnd" : "21:00",
+            "windowStart" : "20:00"
+          }
+        ]
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "PUT",
+      "path" : "/api/medications/med-1",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "active" : true,
+          "dose" : "5 mg",
+          "id" : "med-1",
+          "name" : "Lisinopril",
+          "schedules" : [
+            {
+              "daysOfWeek" : "i2;1,3",
+              "dose" : "5 mg",
+              "label" : "Morning",
+              "reminderGraceMinutes" : 60,
+              "scheduleType" : "SCHEDULED",
+              "timesOfDay" : [
+                "08:00"
+              ],
+              "unitsPerDose" : 0.5,
+              "windowEnd" : "09:00",
+              "windowStart" : "08:00"
+            },
+            {
+              "dose" : "10 mg",
+              "rrule" : "FREQ=MONTHLY;BYMONTHDAY=1,15",
+              "scheduleType" : "SCHEDULED",
+              "timesOfDay" : [
+                "20:00"
+              ],
+              "windowEnd" : "21:00",
+              "windowStart" : "20:00"
+            }
+          ],
+          "trackIntake" : true
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/medications/med-2",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "active" : true,
+          "dose" : "1",
+          "id" : "med-2",
+          "name" : "Vitamin D",
+          "recordedSchedules" : [
+            {
+              "rollingIntervalDays" : 3,
+              "scheduleType" : "SCHEDULED",
+              "timesOfDay" : [
+                "07:00"
+              ],
+              "windowEnd" : "08:00",
+              "windowStart" : "07:00"
+            }
+          ],
+          "schedules" : [
+
+          ],
+          "trackIntake" : false
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "schedules" : [
+          {
+            "rollingIntervalDays" : 3,
+            "scheduleType" : "SCHEDULED",
+            "timesOfDay" : [
+              "07:00"
+            ],
+            "windowEnd" : "08:00",
+            "windowStart" : "07:00"
+          }
+        ],
+        "trackIntake" : false
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "PUT",
+      "path" : "/api/medications/med-2",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "active" : true,
+          "dose" : "1",
+          "id" : "med-2",
+          "name" : "Vitamin D",
+          "recordedSchedules" : [
+            {
+              "rollingIntervalDays" : 3,
+              "scheduleType" : "SCHEDULED",
+              "timesOfDay" : [
+                "07:00"
+              ],
+              "windowEnd" : "08:00",
+              "windowStart" : "07:00"
+            }
+          ],
+          "schedules" : [
+
+          ],
+          "trackIntake" : false
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/medications/med-1/schedule-revisions",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "revisions" : [
+            {
+              "entries" : [
+                {
+                  "dose" : "5 mg",
+                  "timesOfDay" : [
+                    "08:00",
+                    "20:00"
+                  ]
+                },
+                {
+                  "dose" : null,
+                  "timesOfDay" : [
+
+                  ]
+                }
+              ],
+              "id" : "rev-2",
+              "validFrom" : "2026-10-01T06:00:00.000Z",
+              "validUntil" : "2026-12-01T06:00:00.000Z"
+            },
+            {
+              "entries" : [
+
+              ],
+              "id" : "rev-1",
+              "validFrom" : "2026-09-01T06:00:00.000Z",
+              "validUntil" : "2026-10-01T06:00:00.000Z"
+            }
+          ]
+        },
+        "error" : null
+      },
+      "status" : 200
+    }
+  ],
+  "flow" : "medication.plan",
+  "moment" : "2026-12-25T18:10:49Z",
+  "said" : [
+    "med-1|2|false|true",
+    "med-1|true",
+    "true",
+    "med-2|1|true|true",
+    "med-2|true",
+    "false",
+    "rev-2|2026-10-01T06:00:00Z|2026-12-01T06:00:00Z|08:00+20:00:5 mg,:-",
+    "rev-1|2026-09-01T06:00:00Z|2026-10-01T06:00:00Z|"
+  ]
+}

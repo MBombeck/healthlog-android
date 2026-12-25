@@ -1,0 +1,207 @@
+{
+  "exchanges" : [
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/practitioners",
+      "query" : [
+        [
+          "limit",
+          "200"
+        ]
+      ],
+      "response" : {
+        "data" : [
+          {
+            "id" : "doc-a",
+            "location" : "Market 1",
+            "name" : "Dr. A",
+            "note" : null,
+            "phone" : "0100 1",
+            "practice" : "At the market",
+            "specialty" : "DERMATOLOGY"
+          },
+          {
+            "name" : "no id"
+          },
+          {
+            "id" : "doc-b",
+            "name" : null,
+            "practice" : "North"
+          }
+        ],
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/practitioners/suggestions",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "practices" : [
+            {
+              "location" : "North 1",
+              "phone" : null,
+              "practice" : "North"
+            },
+            {
+              "location" : "x"
+            }
+          ],
+          "specialties" : [
+            "DERMATOLOGY"
+          ]
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "location" : "North 1",
+        "name" : "Dr. A",
+        "practice" : "north"
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "00000000-0000-4000-8000-000000000001",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/practitioners",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "id" : "doc-a",
+          "location" : "Market 1",
+          "name" : "Dr. A",
+          "note" : null,
+          "phone" : "0100 1",
+          "practice" : "At the market",
+          "specialty" : "DERMATOLOGY"
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "name" : "North"
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "00000000-0000-4000-8000-000000000001",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/practitioners",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "id" : "doc-a",
+          "location" : "Market 1",
+          "name" : "Dr. A",
+          "note" : null,
+          "phone" : "0100 1",
+          "practice" : "At the market",
+          "specialty" : "DERMATOLOGY"
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "note" : "Behind the house",
+        "phone" : null
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "PATCH",
+      "path" : "/api/practitioners/doc-a",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "id" : "doc-a",
+          "location" : "Market 1",
+          "name" : "Dr. A",
+          "note" : null,
+          "phone" : "0100 1",
+          "practice" : "At the market",
+          "specialty" : "DERMATOLOGY"
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "DELETE",
+      "path" : "/api/practitioners/doc-a",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "deleted" : true
+        },
+        "error" : null
+      },
+      "status" : 200
+    }
+  ],
+  "flow" : "visits.addressBook",
+  "moment" : "2026-12-25T18:10:49Z",
+  "said" : [
+    "doc-a|Dr. A|DERMATOLOGY|At the market|Market 1|0100 1",
+    "doc-b|-|-|North|-|-",
+    "1|DERMATOLOGY"
+  ]
+}

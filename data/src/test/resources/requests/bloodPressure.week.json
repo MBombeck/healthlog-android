@@ -1,0 +1,366 @@
+{
+  "exchanges" : [
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/measurements/blood-pressure/home-week",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "week" : {
+            "dayIndexToday" : 1,
+            "days" : [
+              {
+                "day" : "2026-12-23",
+                "dayIndex" : 1,
+                "evening" : {
+                  "readings" : [
+
+                  ],
+                  "state" : "upcoming"
+                },
+                "morning" : {
+                  "readings" : [
+                    {
+                      "at" : "2026-12-23T06:30:00.000Z",
+                      "counted" : false,
+                      "diastolic" : 82,
+                      "measurementId" : "sys-1",
+                      "pulse" : 61,
+                      "reason" : "day_one",
+                      "systolic" : 128
+                    }
+                  ],
+                  "state" : "one"
+                }
+              }
+            ],
+            "id" : "week-1",
+            "nextStep" : {
+              "after" : "2026-12-23T06:31:00.000Z",
+              "kind" : "second_reading",
+              "slot" : "morning",
+              "until" : "2026-12-23T09:00:00.000Z"
+            },
+            "plannedDays" : 7,
+            "progress" : {
+              "countedReadings" : 0,
+              "plannedReadings" : 24
+            },
+            "status" : "active",
+            "summary" : {
+              "evening" : {
+                "diastolic" : null,
+                "systolic" : null
+              },
+              "minReadings" : 12,
+              "morning" : {
+                "diastolic" : null,
+                "systolic" : null
+              },
+              "overall" : {
+                "diastolic" : null,
+                "systolic" : null
+              },
+              "pulse" : 61,
+              "reference" : {
+                "citationId" : "home",
+                "diastolic" : 85,
+                "systolic" : 135
+              }
+            },
+            "timeZone" : "Europe/Berlin"
+          }
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "eveningHour" : 19,
+        "morningHour" : 7,
+        "reminders" : true,
+        "startDay" : "today"
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "00000000-0000-4000-8000-000000000001",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/measurements/blood-pressure/home-week",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "week" : {
+            "dayIndexToday" : 1,
+            "days" : [
+              {
+                "day" : "2026-12-23",
+                "dayIndex" : 1,
+                "evening" : {
+                  "readings" : [
+
+                  ],
+                  "state" : "upcoming"
+                },
+                "morning" : {
+                  "readings" : [
+                    {
+                      "at" : "2026-12-23T06:30:00.000Z",
+                      "counted" : false,
+                      "diastolic" : 82,
+                      "measurementId" : "sys-1",
+                      "pulse" : 61,
+                      "reason" : "day_one",
+                      "systolic" : 128
+                    }
+                  ],
+                  "state" : "one"
+                }
+              }
+            ],
+            "id" : "week-1",
+            "nextStep" : {
+              "after" : "2026-12-23T06:31:00.000Z",
+              "kind" : "second_reading",
+              "slot" : "morning",
+              "until" : "2026-12-23T09:00:00.000Z"
+            },
+            "plannedDays" : 7,
+            "progress" : {
+              "countedReadings" : 0,
+              "plannedReadings" : 24
+            },
+            "status" : "active",
+            "summary" : {
+              "evening" : {
+                "diastolic" : null,
+                "systolic" : null
+              },
+              "minReadings" : 12,
+              "morning" : {
+                "diastolic" : null,
+                "systolic" : null
+              },
+              "overall" : {
+                "diastolic" : null,
+                "systolic" : null
+              },
+              "pulse" : 61,
+              "reference" : {
+                "citationId" : "home",
+                "diastolic" : 85,
+                "systolic" : 135
+              }
+            },
+            "timeZone" : "Europe/Berlin"
+          }
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "eveningHour" : 19,
+        "morningHour" : 6,
+        "reminders" : false,
+        "startDay" : "tomorrow"
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "00000000-0000-4000-8000-000000000001",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/measurements/blood-pressure/home-week",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "week" : {
+            "dayIndexToday" : 1,
+            "days" : [
+              {
+                "day" : "2026-12-23",
+                "dayIndex" : 1,
+                "evening" : {
+                  "readings" : [
+
+                  ],
+                  "state" : "upcoming"
+                },
+                "morning" : {
+                  "readings" : [
+                    {
+                      "at" : "2026-12-23T06:30:00.000Z",
+                      "counted" : false,
+                      "diastolic" : 82,
+                      "measurementId" : "sys-1",
+                      "pulse" : 61,
+                      "reason" : "day_one",
+                      "systolic" : 128
+                    }
+                  ],
+                  "state" : "one"
+                }
+              }
+            ],
+            "id" : "week-1",
+            "nextStep" : {
+              "after" : "2026-12-23T06:31:00.000Z",
+              "kind" : "second_reading",
+              "slot" : "morning",
+              "until" : "2026-12-23T09:00:00.000Z"
+            },
+            "plannedDays" : 7,
+            "progress" : {
+              "countedReadings" : 0,
+              "plannedReadings" : 24
+            },
+            "status" : "active",
+            "summary" : {
+              "evening" : {
+                "diastolic" : null,
+                "systolic" : null
+              },
+              "minReadings" : 12,
+              "morning" : {
+                "diastolic" : null,
+                "systolic" : null
+              },
+              "overall" : {
+                "diastolic" : null,
+                "systolic" : null
+              },
+              "pulse" : 61,
+              "reference" : {
+                "citationId" : "home",
+                "diastolic" : 85,
+                "systolic" : 135
+              }
+            },
+            "timeZone" : "Europe/Berlin"
+          }
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/measurements/blood-pressure/home-week/week-1/cancel",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "week" : {
+            "dayIndexToday" : 1,
+            "days" : [
+              {
+                "day" : "2026-12-23",
+                "dayIndex" : 1,
+                "evening" : {
+                  "readings" : [
+
+                  ],
+                  "state" : "upcoming"
+                },
+                "morning" : {
+                  "readings" : [
+                    {
+                      "at" : "2026-12-23T06:30:00.000Z",
+                      "counted" : false,
+                      "diastolic" : 82,
+                      "measurementId" : "sys-1",
+                      "pulse" : 61,
+                      "reason" : "day_one",
+                      "systolic" : 128
+                    }
+                  ],
+                  "state" : "one"
+                }
+              }
+            ],
+            "id" : "week-1",
+            "nextStep" : {
+              "after" : "2026-12-23T06:31:00.000Z",
+              "kind" : "second_reading",
+              "slot" : "morning",
+              "until" : "2026-12-23T09:00:00.000Z"
+            },
+            "plannedDays" : 7,
+            "progress" : {
+              "countedReadings" : 0,
+              "plannedReadings" : 24
+            },
+            "status" : "active",
+            "summary" : {
+              "evening" : {
+                "diastolic" : null,
+                "systolic" : null
+              },
+              "minReadings" : 12,
+              "morning" : {
+                "diastolic" : null,
+                "systolic" : null
+              },
+              "overall" : {
+                "diastolic" : null,
+                "systolic" : null
+              },
+              "pulse" : 61,
+              "reference" : {
+                "citationId" : "home",
+                "diastolic" : 85,
+                "systolic" : 135
+              }
+            },
+            "timeZone" : "Europe/Berlin"
+          }
+        },
+        "error" : null
+      },
+      "status" : 200
+    }
+  ],
+  "flow" : "bloodPressure.week",
+  "moment" : "2026-12-25T18:10:49Z",
+  "said" : [
+    "week-1|active|1|0|24|12|135",
+    "sys-1|2026-12-23T06:30:00Z|128|82|61|false|day_one",
+    "second_reading|2026-12-23T06:31:00Z|2026-12-23T09:00:00Z|true"
+  ]
+}

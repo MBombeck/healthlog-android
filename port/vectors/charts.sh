@@ -20,7 +20,7 @@ blocks="$(sed -n '/^blocks="/,/^"/p' blocks.sh | sed '1d;$d')"
 { echo 'import SwiftUI'; awk '/^struct HLSkeletonRow/ { on = 1 } on { print } on && /^}/ { exit }' "$ios/DesignSystem/HLAsyncListScreen.swift"; } > "$build/HLSkeletonRow.swift"
 set -- "$ios/Util/HLNumberFormat.swift" "$ios/Util/AppLanguage.swift" "$ios/Util/HLWeekStart.swift" "$ios/Services/Logger.swift" "$ios/Models/SleepNightRating.swift" blocks-stubs.swift "$build/HLSkeletonRow.swift" charts.swift "$build/MetricKind.swift" \
     "$ios/Screens/Charts/MetricChartContent.swift" "$ios/Screens/Charts/MetricChartReferenceLines.swift"
-for name in $blocks HLChartScrubber HLChartAxis HLChartReferenceLines HLChartDateAxis; do set -- "$@" "$ios/DesignSystem/$name.swift"; done
+for name in $blocks HLChartStyle+Marks HLChartScrubber HLChartAxis HLChartReferenceLines HLChartDateAxis; do set -- "$@" "$ios/DesignSystem/$name.swift"; done
 
 app="$build/Charts.app/Contents"
 mkdir -p "$app/MacOS" "$app/Resources"

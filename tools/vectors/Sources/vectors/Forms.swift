@@ -53,7 +53,7 @@ private func perform(_ step: Step, on form: AddMedicationForm) {
     case "delivery": form.deliveryForm = MedicationDeliveryFormOption(rawValue: text(1))!
     case "sites": form.trackInjectionSites = flag(1)
     case "site": form.setAllowed(flag(2), site: InjectionSite(rawValue: text(1))!)
-    case "category": form.category = MedicationCategoryOption(rawValue: text(1))!
+    case "category": form.category = MedicationCategoryPick(MedicationCategoryOption(rawValue: text(1))!)
     case "class": form.treatmentClass = MedicationTreatmentClassOption(rawValue: text(1))!
     case "units": form.unitsPerDose = MedicationUnitsPerDose.from(decimal: step[1] as! Double)
     case "notify": form.notificationsEnabled = flag(1)

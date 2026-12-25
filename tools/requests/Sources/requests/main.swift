@@ -93,11 +93,20 @@ let reads: (String, String) -> (Int, String)? = { _, path in
     }
 }
 
+/// With a list of its own of the doses recorded here, or a flow would know the take of the one before.
+func medicationsRepository(_ w: World) -> MedicationsRepository {
+    MedicationsRepository(api: w.api, outbox: w.outbox, ownDoseLedger: ResolvedDoseLedger(url: FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)))
+}
+
 func medicationFlows() async {
     let writes: (String, String) -> (Int, String)? = { method, path in
         switch (method, path) {
         case ("POST", "/api/medications/intake/bulk"):
             sent(#"{"entries":[{"index":0,"status":"inserted","intake":{"id":"intake-9","syncVersion":2},"slotInstant":"2026-12-23T06:00:00.000Z"}]}"#)
+        // Before a skip iOS looks whether the dose was taken meanwhile. It was not.
+        case ("GET", "/api/medications/intake"): sent(#"[{"id":"intake-1","medicationId":"med-1","scheduledAt":"2026-12-23T06:00:00.000Z","status":"pending","takenAt":null}]"#)
+        case ("GET", "/api/medications/med-1/dose-history"):
+            sent(#"{"from":"2026-12-22T06:00:00.000Z","to":"2026-12-24T06:00:00.000Z","family":"daily","hasExpectedSlots":true,"rows":[{"kind":"slot","at":"2026-12-23T06:00:00.000Z","timeOfDay":"08:00","status":"upcoming"}]}"#)
         case ("DELETE", _): sent(#"{"deleted":true}"#)
         case ("POST", "/api/medications"), ("PUT", "/api/medications/med-1"): sent(medication)
         case ("POST", _), ("PUT", _): sent(saved)
@@ -105,7 +114,7 @@ func medicationFlows() async {
         }
     }
     await flow("medications.list", answers: reads) { w in
-        let repo = MedicationsRepository(api: w.api, outbox: w.outbox)
+        let repo = medicationsRepository(w)
         for row in try await repo.list() { say(row.id, row.name, row.dose, row.active, row.tracksIntake, row.schedule.entries.count) }
         for row in try await repo.todayIntakes() { say(row.id, row.medicationId, row.status.rawValue, wire(row.scheduledAt), wire(row.takenAt)) }
         // The world answers the heatmap with today's rows, which is a refusal here as in the app.
@@ -115,7 +124,7 @@ func medicationFlows() async {
         for row in await (try? repo.complianceSummary()) ?? [] { say(row.medicationId, row.compliance7.rate, row.compliance30.rate) }
     }
     await flow("medications.detail", answers: reads) { w in
-        let repo = MedicationsRepository(api: w.api, outbox: w.outbox)
+        let repo = medicationsRepository(w)
         let id = try await repo.list()[0].id
         let glp1 = try await repo.glp1Details(medicationID: id)
         say(glp1.doseChanges[0].doseValue, glp1.doseChanges[0].doseUnit, wire(glp1.doseChanges[0].effectiveFrom), glp1.recentIntakes.count, glp1.inventory?.pensRemaining ?? 0)
@@ -132,37 +141,37 @@ func medicationFlows() async {
         _ = try? await repo.medication(id: id)
     }
     await flow("intake.take", answers: writes) { w in
-        let repo = MedicationsRepository(api: w.api, outbox: w.outbox)
+        let repo = medicationsRepository(w)
         _ = try await repo.record(intake: "intake-1", status: .taken, takenAt: slot, injectionSite: .abdomenLeftUpper, idempotencyKey: key)
     }
     await flow("intake.skip", answers: writes) { w in
-        _ = try await MedicationsRepository(api: w.api, outbox: w.outbox).record(intake: "intake-1", status: .skipped, takenAt: now, injectionSite: .abdomenLeftUpper, idempotencyKey: key)
+        _ = try await medicationsRepository(w).record(intake: "intake-1", status: .skipped, takenAt: now, injectionSite: .abdomenLeftUpper, idempotencyKey: key)
     }
     await flow("intake.snooze", answers: writes) { w in
-        _ = try await MedicationsRepository(api: w.api, outbox: w.outbox).record(intake: "intake-1", status: .snoozed, takenAt: now, idempotencyKey: key)
+        _ = try await medicationsRepository(w).record(intake: "intake-1", status: .snoozed, takenAt: now, idempotencyKey: key)
     }
     await flow("intake.takeWithoutRow", answers: writes) { w in
-        _ = try await MedicationsRepository(api: w.api, outbox: w.outbox).recordFromReminderReturningReceipt(medicationId: "med-1", scheduledFor: slot, status: .taken, takenAt: slot, operationID: operation, idempotencyKey: key)
+        _ = try await medicationsRepository(w).recordFromReminderReturningReceipt(medicationId: "med-1", scheduledFor: slot, status: .taken, takenAt: slot, operationID: operation, idempotencyKey: key)
     }
     await flow("intake.skipWithoutRow", answers: writes) { w in
-        _ = try await MedicationsRepository(api: w.api, outbox: w.outbox).recordFromReminderReturningReceipt(medicationId: "med-1", scheduledFor: slot, status: .skipped, takenAt: now, operationID: operation, idempotencyKey: key)
+        _ = try await medicationsRepository(w).recordFromReminderReturningReceipt(medicationId: "med-1", scheduledFor: slot, status: .skipped, takenAt: now, operationID: operation, idempotencyKey: key)
     }
     await flow("intake.takeEarly", answers: writes) { w in
-        let repo = MedicationsRepository(api: w.api, outbox: w.outbox)
+        let repo = medicationsRepository(w)
         _ = try await repo.recordFromReminderReturningReceipt(medicationId: "med-1", scheduledFor: now.addingTimeInterval(2 * 3600), status: .taken, takenAt: now, operationID: operation, idempotencyKey: key)
     }
     await flow("intake.takeFarAhead", answers: writes) { w in
-        let repo = MedicationsRepository(api: w.api, outbox: w.outbox)
+        let repo = medicationsRepository(w)
         _ = try await repo.recordFromReminderReturningReceipt(medicationId: "med-1", scheduledFor: now.addingTimeInterval(9 * 3600), status: .taken, takenAt: now, operationID: operation, idempotencyKey: key)
     }
     await flow("intake.logFree", answers: writes) { w in
-        let repo = MedicationsRepository(api: w.api, outbox: w.outbox)
+        let repo = medicationsRepository(w)
         _ = try await repo.logIntakeReturningSlot(medicationId: "med-1", scheduledFor: slot, takenAt: slot, skipped: false, doseTaken: " 5 mg ", operationID: operation, idempotencyKey: key)
         _ = try await repo.logIntakeReturningSlot(medicationId: "med-1", scheduledFor: nil, takenAt: now, skipped: false, extraDose: true, operationID: operation, idempotencyKey: key)
         _ = try await repo.logIntakeReturningSlot(medicationId: "med-1", scheduledFor: slot, takenAt: nil, skipped: true, operationID: operation, idempotencyKey: key)
     }
     await flow("intake.correct", answers: writes) { w in
-        let repo = MedicationsRepository(api: w.api, outbox: w.outbox)
+        let repo = medicationsRepository(w)
         _ = try await repo.updateIntake(medicationId: "med-1", eventId: "intake-1", patch: .init(status: "taken", takenAt: slot, skipped: false))
         _ = try await repo.updateIntake(medicationId: "med-1", eventId: "intake-1", patch: .init(status: "skipped", skipped: true, takenAtField: .null))
         _ = try await repo.updateIntake(medicationId: "med-1", eventId: "intake-1", patch: .init(takenAtField: .value(now)))
@@ -171,12 +180,12 @@ func medicationFlows() async {
         try await repo.deleteIntake(medicationId: "med-1", eventId: "intake-1")
     }
     await flow("medication.edit", answers: writes) { w in
-        let repo = MedicationsRepository(api: w.api, outbox: w.outbox)
+        let repo = medicationsRepository(w)
         let schedule = MedicationScheduleDTO(windowStart: "08:00", windowEnd: "09:00", label: "morning", dose: "10 mg", timesOfDay: ["08:00"])
         _ = try await repo.create(.init(name: "Lisinopril", dose: "10 mg", active: true, schedules: [schedule], startsOn: "2026-12-23"))
         _ = try await repo.update(id: "med-1", patch: .init(name: "Lisinopril", dose: "20 mg"))
         _ = try await repo.update(id: "med-1", patch: .init(active: false))
-        try await repo.delete(id: "med-1")
+        try await repo.archive(id: "med-1")
     }
 }
 

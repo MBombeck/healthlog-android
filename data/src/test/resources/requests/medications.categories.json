@@ -1,0 +1,72 @@
+{
+  "exchanges" : [
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/medications/categories",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "categories" : [
+            {
+              "isActive" : true,
+              "key" : "custom:00000000-0000-4000-8000-000000000003",
+              "label" : "Eyes"
+            },
+            {
+              "isActive" : false,
+              "key" : "custom:00000000-0000-4000-8000-000000000004",
+              "label" : "Old"
+            }
+          ]
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "label" : "Travel"
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/medications/categories",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "isActive" : true,
+          "key" : "custom:00000000-0000-4000-8000-000000000002",
+          "label" : "Travel"
+        },
+        "error" : null
+      },
+      "status" : 200
+    }
+  ],
+  "flow" : "medications.categories",
+  "moment" : "2026-12-25T18:10:49Z",
+  "said" : [
+    "custom:00000000-0000-4000-8000-000000000003|Eyes|true",
+    "custom:00000000-0000-4000-8000-000000000004|Old|false",
+    "custom:00000000-0000-4000-8000-000000000002|Travel|true"
+  ]
+}

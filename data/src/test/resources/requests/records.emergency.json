@@ -1,0 +1,76 @@
+{
+  "exchanges" : [
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/anamnesis/emergency",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "advanceDirective" : "LATER_WORD",
+          "bloodType" : "O_POS",
+          "contacts" : " Alex, 0100 ",
+          "contactsUnreadable" : false,
+          "implants" : null,
+          "implantsUnreadable" : false,
+          "note" : null,
+          "noteUnreadable" : true,
+          "organDonor" : "YES"
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "bloodType" : null,
+        "contacts" : null,
+        "implants" : "Pacemaker",
+        "organDonor" : "NO"
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "PATCH",
+      "path" : "/api/anamnesis/emergency",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "advanceDirective" : "LATER_WORD",
+          "bloodType" : "O_POS",
+          "contacts" : " Alex, 0100 ",
+          "contactsUnreadable" : false,
+          "implants" : null,
+          "implantsUnreadable" : false,
+          "note" : null,
+          "noteUnreadable" : true,
+          "organDonor" : "YES"
+        },
+        "error" : null
+      },
+      "status" : 200
+    }
+  ],
+  "flow" : "records.emergency",
+  "moment" : "2026-12-25T18:10:49Z",
+  "said" : [
+    "O_POS|YES|__UNRECOGNIZED__|Alex, 0100|true|true"
+  ]
+}

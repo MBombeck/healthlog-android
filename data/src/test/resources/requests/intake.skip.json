@@ -1,6 +1,37 @@
 {
   "exchanges" : [
     {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/medications/intake",
+      "query" : [
+        [
+          "scope",
+          "today"
+        ]
+      ],
+      "response" : {
+        "data" : [
+          {
+            "id" : "intake-1",
+            "medicationId" : "med-1",
+            "scheduledAt" : "2026-12-23T06:00:00.000Z",
+            "status" : "pending",
+            "takenAt" : null
+          }
+        ],
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
       "body" : {
         "intakeId" : "intake-1",
         "status" : "skipped",
@@ -37,7 +68,7 @@
     }
   ],
   "flow" : "intake.skip",
-  "moment" : "2026-12-24T14:09:08Z",
+  "moment" : "2026-12-25T18:10:49Z",
   "said" : [
 
   ]

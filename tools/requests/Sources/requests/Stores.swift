@@ -174,7 +174,7 @@ private func word(_ outcome: MedicationsStore.WriteOutcome) -> String {
         await sayToday(store, after: "another time")
         say(word(await store.editIntakeTakenAt(medicationId: "med-1", eventId: "intake-1", takenAt: moment.addingTimeInterval(2 * 86400), now: moment)))
         await sayToday(store, after: "a time to come")
-        say(word(await store.markIntakeRetroactively(medicationId: "med-1", eventId: "intake-1", status: .skipped, scheduledAt: at(8), now: moment)))
+        say(word(await store.markIntakeRetroactively(medicationId: "med-1", eventId: "intake-1", status: .skipped, scheduledAt: at(8), wasTaken: true, now: moment)))
         await sayToday(store, after: "skipped after all")
         say(word(await store.pinIntakeToSlot(medicationId: "med-1", eventId: "intake-1", slotInstant: at(20))))
         say(word(await store.unpinIntake(medicationId: "med-1", eventId: "intake-1")))

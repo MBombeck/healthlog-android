@@ -1,0 +1,457 @@
+{
+  "exchanges" : [
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/medications/med-1/efficacy",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "adherence" : [
+            {
+              "date" : "2026-12-01T00:00:00.000Z",
+              "rate" : 0.90000000000000002
+            }
+          ],
+          "eligible" : true,
+          "markers" : {
+            "doseChanges" : [
+              {
+                "at" : "2026-10-01T00:00:00.000Z",
+                "label" : "20 mg"
+              }
+            ],
+            "pauses" : [
+
+            ],
+            "start" : "2026-09-01T00:00:00.000Z",
+            "startSource" : "plan"
+          },
+          "medicationId" : "med-1",
+          "medicationName" : "Lisinopril",
+          "minWeeksPerSide" : 4,
+          "overrideOptions" : {
+            "labs" : [
+
+            ],
+            "metrics" : [
+
+            ]
+          },
+          "reason" : null,
+          "resolution" : {
+            "class" : "ACE",
+            "tier" : "class"
+          },
+          "startsOn" : "2026-09-01T00:00:00.000Z",
+          "targets" : [
+            {
+              "beforeAfter" : {
+                "after" : {
+                  "count" : 12,
+                  "from" : "2026-09-01T00:00:00.000Z",
+                  "mean" : 128,
+                  "to" : "2026-12-01T00:00:00.000Z"
+                },
+                "before" : {
+                  "count" : 9,
+                  "from" : "2026-06-01T00:00:00.000Z",
+                  "mean" : 141,
+                  "to" : "2026-09-01T00:00:00.000Z"
+                },
+                "delta" : {
+                  "mean" : -13,
+                  "pct" : -9.1999999999999993
+                },
+                "present" : true,
+                "reason" : null
+              },
+              "key" : "BLOOD_PRESSURE_SYS",
+              "kind" : "metric",
+              "label" : "Systolic",
+              "levelShift" : null,
+              "primary" : true,
+              "referenceBand" : {
+                "high" : 130,
+                "low" : 90
+              },
+              "result" : {
+                "direction" : "down",
+                "text" : " Lower than before. "
+              },
+              "series" : [
+                {
+                  "t" : "2026-08-20T00:00:00.000Z",
+                  "value" : 141
+                },
+                {
+                  "status" : "in",
+                  "t" : "2026-10-20T00:00:00.000Z",
+                  "value" : 128
+                }
+              ],
+              "unit" : "mmHg"
+            }
+          ],
+          "windowDays" : 180
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "measurementType" : "WEIGHT",
+        "primary" : true
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "PUT",
+      "path" : "/api/medications/med-1/efficacy/target",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "ok" : true
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "biomarkerId" : "bio-1",
+        "primary" : true
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "PUT",
+      "path" : "/api/medications/med-1/efficacy/target",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "ok" : true
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "clear" : true
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "PUT",
+      "path" : "/api/medications/med-1/efficacy/target",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "ok" : true
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/insights/glp1-plateau",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "plateau" : {
+            "doseSince" : "2026-11-01",
+            "doseUnit" : "mg",
+            "doseValue" : 5,
+            "drug" : "Mounjaro",
+            "readingsCount" : 21,
+            "weightDeltaKg" : -0.40000000000000002
+          },
+          "windowDays" : 28
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/medications/med-1/phase-config",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "greenMode" : "MINUTES",
+          "greenValue" : 60,
+          "orangeMode" : "LATER_MODE",
+          "orangeValue" : 0,
+          "redMode" : "MINUTES",
+          "redValue" : 240,
+          "yellowMode" : "PERCENT",
+          "yellowValue" : 50
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "greenMode" : "MINUTES",
+        "greenValue" : 60,
+        "orangeMode" : "PERCENT",
+        "orangeValue" : 15,
+        "redMode" : "MINUTES",
+        "redValue" : 240,
+        "yellowMode" : "PERCENT",
+        "yellowValue" : 50
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "PUT",
+      "path" : "/api/medications/med-1/phase-config",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "greenMode" : "MINUTES",
+          "greenValue" : 60,
+          "orangeMode" : "LATER_MODE",
+          "orangeValue" : 0,
+          "redMode" : "MINUTES",
+          "redValue" : 240,
+          "yellowMode" : "PERCENT",
+          "yellowValue" : 50
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "DELETE",
+      "path" : "/api/medications/med-1/phase-config",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "reset" : true
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/nutrients/catalog",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "entries" : [
+            {
+              "code" : "magnesium",
+              "inputUnits" : [
+
+              ],
+              "label" : "Magnesium",
+              "syncable" : true,
+              "unit" : "mg"
+            },
+            {
+              "code" : "x"
+            }
+          ]
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "ingredients" : [
+          {
+            "amount" : 100,
+            "nutrient" : "magnesium",
+            "unit" : "mg"
+          },
+          {
+            "amount" : 7.5,
+            "nutrient" : "zinc",
+            "unit" : "mg"
+          }
+        ],
+        "source" : "MANUAL"
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "00000000-0000-4000-8000-000000000001",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "PUT",
+      "path" : "/api/medications/med-1/ingredients",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "ingredients" : [
+            {
+              "amount" : 100,
+              "nutrient" : "magnesium",
+              "unit" : "mg"
+            },
+            {
+              "amount" : 1,
+              "nutrient" : "",
+              "unit" : "mg"
+            }
+          ],
+          "recompute" : {
+            "queued" : true
+          }
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "ingredients" : [
+
+        ],
+        "source" : "LABEL_AI"
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "00000000-0000-4000-8000-000000000001",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "PUT",
+      "path" : "/api/medications/med-1/ingredients",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "ingredients" : [
+            {
+              "amount" : 100,
+              "nutrient" : "magnesium",
+              "unit" : "mg"
+            },
+            {
+              "amount" : 1,
+              "nutrient" : "",
+              "unit" : "mg"
+            }
+          ],
+          "recompute" : {
+            "queued" : true
+          }
+        },
+        "error" : null
+      },
+      "status" : 200
+    }
+  ],
+  "flow" : "medication.effect",
+  "moment" : "2026-12-25T18:10:49Z",
+  "said" : [
+    "false|-1|-|0|-1|-",
+    "true",
+    "true",
+    "true",
+    "due|60|MINUTES|60",
+    "stillDue|50|PERCENT|45",
+    "overdue|0|MINUTES|0",
+    "missed|240|MINUTES|240",
+    "magnesium",
+    "0|true"
+  ]
+}

@@ -152,7 +152,7 @@ private func recordFlows151() async {
         new.setPrecision(.month)
         new.setEnd("2026-08-20")
         try await repo.create(new.createBody()!, idempotencyKey: key)
-        var edited = LifeEventDraft(event: events[0])
+        var edited = LifeEventDraft(events[0])
         edited.setStart("2026-04-09")
         edited.note = ""
         try await repo.update(id: "life-1", edited.patch(for: events[0])!)
@@ -267,7 +267,7 @@ private func medicationFlows151() async {
         let new = try await repo.createCategory(label: "Travel")
         say(new.key, new.label, new.isActive)
     }
-    await flow("medications.report", answers: { _, _ in (200, #"{"data":[{"medicationId":"med-1","isApplicable":true,"compliance7":{"rate":100,"taken":7,"skipped":0,"missed":0,"total":7},"compliance30":{"rate":93.3,"taken":28,"skipped":1,"missed":1,"total":30},"streak":7}],"meta":{"aggregate":{"compliance7":{"rate":100,"taken":7,"skipped":0,"missed":0,"total":7},"compliance30":{"rate":93.3,"taken":28,"skipped":1,"missed":1,"total":30}}},"error":null}"#) }) { w in
+    await flow("medications.report", answers: { _, _ in (200, #"{"data":[{"medicationId":"med-1","isApplicable":true,"compliance7":{"rate":100,"taken":7,"skipped":0,"missed":0,"totalExpected":7,"streak":7},"compliance30":{"rate":93,"taken":28,"skipped":1,"missed":1,"totalExpected":30,"streak":7},"streak":7}],"meta":{"aggregate":{"compliance7":{"rate":100,"taken":7,"skipped":0,"missed":0,"totalExpected":7,"streak":7},"compliance30":{"rate":93,"taken":28,"skipped":1,"missed":1,"totalExpected":30,"streak":7}}},"error":null}"#) }) { w in
         let repo = MedicationsRepository(api: w.api, outbox: w.outbox)
         for days in [nil, 90, 365, 12] as [Int?] {
             let report = try await repo.complianceReport(days: days)

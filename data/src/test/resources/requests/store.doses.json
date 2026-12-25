@@ -159,21 +159,21 @@
           {
             "id" : "intake-1",
             "medicationId" : "med-1",
-            "scheduledAt" : "2026-12-24T07:00:00.000Z",
+            "scheduledAt" : "2026-12-25T07:00:00.000Z",
             "status" : "taken",
-            "takenAt" : "2026-12-24T07:00:00.000Z"
+            "takenAt" : "2026-12-25T07:00:00.000Z"
           },
           {
             "id" : "intake-2",
             "medicationId" : "med-1",
-            "scheduledAt" : "2026-12-24T19:00:00.000Z",
+            "scheduledAt" : "2026-12-25T19:00:00.000Z",
             "status" : "pending",
             "takenAt" : null
           },
           {
             "id" : "intake-3",
             "medicationId" : "med-2",
-            "scheduledAt" : "2026-12-24T11:00:00.000Z",
+            "scheduledAt" : "2026-12-25T11:00:00.000Z",
             "status" : "pending",
             "takenAt" : null
           }
@@ -204,21 +204,21 @@
           {
             "id" : "intake-1",
             "medicationId" : "med-1",
-            "scheduledAt" : "2026-12-24T07:00:00.000Z",
+            "scheduledAt" : "2026-12-25T07:00:00.000Z",
             "status" : "taken",
-            "takenAt" : "2026-12-24T07:00:00.000Z"
+            "takenAt" : "2026-12-25T07:00:00.000Z"
           },
           {
             "id" : "intake-2",
             "medicationId" : "med-1",
-            "scheduledAt" : "2026-12-24T19:00:00.000Z",
+            "scheduledAt" : "2026-12-25T19:00:00.000Z",
             "status" : "pending",
             "takenAt" : null
           },
           {
             "id" : "intake-3",
             "medicationId" : "med-2",
-            "scheduledAt" : "2026-12-24T11:00:00.000Z",
+            "scheduledAt" : "2026-12-25T11:00:00.000Z",
             "status" : "pending",
             "takenAt" : null
           }
@@ -372,7 +372,7 @@
       "body" : {
         "intakeId" : "intake-3",
         "status" : "taken",
-        "takenAt" : "2026-12-24T11:00:00Z"
+        "takenAt" : "2026-12-25T11:00:00Z"
       },
       "headers" : {
         "Accept" : "application/json",
@@ -392,10 +392,10 @@
         "data" : {
           "id" : "intake-3",
           "medicationId" : "med-2",
-          "scheduledFor" : "2026-12-24T11:00:00.000Z",
+          "scheduledFor" : "2026-12-25T11:00:00.000Z",
           "skipped" : false,
           "syncVersion" : 4,
-          "takenAt" : "2026-12-24T11:00:00.000Z"
+          "takenAt" : "2026-12-25T11:00:00.000Z"
         },
         "error" : null
       },
@@ -511,55 +511,6 @@
         "X-Device-Id" : "device-1"
       },
       "method" : "GET",
-      "path" : "/api/medications/intake",
-      "query" : [
-        [
-          "scope",
-          "compliance"
-        ],
-        [
-          "days",
-          "182"
-        ]
-      ],
-      "response" : {
-        "data" : [
-          {
-            "id" : "intake-1",
-            "medicationId" : "med-1",
-            "scheduledAt" : "2026-12-24T07:00:00.000Z",
-            "status" : "taken",
-            "takenAt" : "2026-12-24T07:00:00.000Z"
-          },
-          {
-            "id" : "intake-2",
-            "medicationId" : "med-1",
-            "scheduledAt" : "2026-12-24T19:00:00.000Z",
-            "status" : "pending",
-            "takenAt" : null
-          },
-          {
-            "id" : "intake-3",
-            "medicationId" : "med-2",
-            "scheduledAt" : "2026-12-24T11:00:00.000Z",
-            "status" : "pending",
-            "takenAt" : null
-          }
-        ],
-        "error" : null
-      },
-      "status" : 200
-    },
-    {
-      "body" : null,
-      "headers" : {
-        "Accept" : "application/json",
-        "Accept-Language" : "en",
-        "Authorization" : "Bearer bearer-1",
-        "X-Client-Type" : "native",
-        "X-Device-Id" : "device-1"
-      },
-      "method" : "GET",
       "path" : "/api/medications",
       "query" : [
 
@@ -652,6 +603,55 @@
       "query" : [
         [
           "scope",
+          "compliance"
+        ],
+        [
+          "days",
+          "182"
+        ]
+      ],
+      "response" : {
+        "data" : [
+          {
+            "id" : "intake-1",
+            "medicationId" : "med-1",
+            "scheduledAt" : "2026-12-25T07:00:00.000Z",
+            "status" : "taken",
+            "takenAt" : "2026-12-25T07:00:00.000Z"
+          },
+          {
+            "id" : "intake-2",
+            "medicationId" : "med-1",
+            "scheduledAt" : "2026-12-25T19:00:00.000Z",
+            "status" : "pending",
+            "takenAt" : null
+          },
+          {
+            "id" : "intake-3",
+            "medicationId" : "med-2",
+            "scheduledAt" : "2026-12-25T11:00:00.000Z",
+            "status" : "pending",
+            "takenAt" : null
+          }
+        ],
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/medications/intake",
+      "query" : [
+        [
+          "scope",
           "today"
         ]
       ],
@@ -660,21 +660,66 @@
           {
             "id" : "intake-1",
             "medicationId" : "med-1",
-            "scheduledAt" : "2026-12-24T07:00:00.000Z",
+            "scheduledAt" : "2026-12-25T07:00:00.000Z",
             "status" : "taken",
-            "takenAt" : "2026-12-24T07:00:00.000Z"
+            "takenAt" : "2026-12-25T07:00:00.000Z"
           },
           {
             "id" : "intake-2",
             "medicationId" : "med-1",
-            "scheduledAt" : "2026-12-24T19:00:00.000Z",
+            "scheduledAt" : "2026-12-25T19:00:00.000Z",
             "status" : "pending",
             "takenAt" : null
           },
           {
             "id" : "intake-3",
             "medicationId" : "med-2",
-            "scheduledAt" : "2026-12-24T11:00:00.000Z",
+            "scheduledAt" : "2026-12-25T11:00:00.000Z",
+            "status" : "pending",
+            "takenAt" : null
+          }
+        ],
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/medications/intake",
+      "query" : [
+        [
+          "scope",
+          "today"
+        ]
+      ],
+      "response" : {
+        "data" : [
+          {
+            "id" : "intake-1",
+            "medicationId" : "med-1",
+            "scheduledAt" : "2026-12-25T07:00:00.000Z",
+            "status" : "taken",
+            "takenAt" : "2026-12-25T07:00:00.000Z"
+          },
+          {
+            "id" : "intake-2",
+            "medicationId" : "med-1",
+            "scheduledAt" : "2026-12-25T19:00:00.000Z",
+            "status" : "pending",
+            "takenAt" : null
+          },
+          {
+            "id" : "intake-3",
+            "medicationId" : "med-2",
+            "scheduledAt" : "2026-12-25T11:00:00.000Z",
             "status" : "pending",
             "takenAt" : null
           }
@@ -687,7 +732,7 @@
       "body" : {
         "intakeId" : "intake-3",
         "status" : "skipped",
-        "takenAt" : "2026-12-24T14:09:08Z"
+        "takenAt" : "2026-12-25T18:10:49Z"
       },
       "headers" : {
         "Accept" : "application/json",
@@ -707,10 +752,10 @@
         "data" : {
           "id" : "intake-3",
           "medicationId" : "med-2",
-          "scheduledFor" : "2026-12-24T11:00:00.000Z",
+          "scheduledFor" : "2026-12-25T11:00:00.000Z",
           "skipped" : false,
           "syncVersion" : 4,
-          "takenAt" : "2026-12-24T11:00:00.000Z"
+          "takenAt" : "2026-12-25T11:00:00.000Z"
         },
         "error" : null
       },
@@ -759,12 +804,11 @@
       "body" : {
         "entries" : [
           {
-            "forceSlotInstant" : "2026-12-24T17:00:00Z",
-            "idempotencyKey" : "302dfbff-bdbb-4e26-bdc9-7d25993ea110",
+            "idempotencyKey" : "d5f9c980-ab2c-4ecf-83a6-9864c1a47c4f",
             "medicationId" : "med-3",
-            "scheduledFor" : "2026-12-24T17:00:00Z",
+            "scheduledFor" : "2026-12-25T17:00:00Z",
             "skipped" : false,
-            "takenAt" : "2026-12-24T14:09:08Z"
+            "takenAt" : "2026-12-25T17:00:00Z"
           }
         ]
       },
@@ -791,7 +835,7 @@
                 "id" : "intake-9",
                 "syncVersion" : 2
               },
-              "slotInstant" : "2026-12-24T17:00:00.000Z",
+              "slotInstant" : "2026-12-25T17:00:00.000Z",
               "status" : "inserted"
             }
           ]
@@ -1014,21 +1058,21 @@
           {
             "id" : "intake-1",
             "medicationId" : "med-1",
-            "scheduledAt" : "2026-12-24T07:00:00.000Z",
+            "scheduledAt" : "2026-12-25T07:00:00.000Z",
             "status" : "taken",
-            "takenAt" : "2026-12-24T07:00:00.000Z"
+            "takenAt" : "2026-12-25T07:00:00.000Z"
           },
           {
             "id" : "intake-2",
             "medicationId" : "med-1",
-            "scheduledAt" : "2026-12-24T19:00:00.000Z",
+            "scheduledAt" : "2026-12-25T19:00:00.000Z",
             "status" : "pending",
             "takenAt" : null
           },
           {
             "id" : "intake-3",
             "medicationId" : "med-2",
-            "scheduledAt" : "2026-12-24T11:00:00.000Z",
+            "scheduledAt" : "2026-12-25T11:00:00.000Z",
             "status" : "pending",
             "takenAt" : null
           }
@@ -1059,21 +1103,21 @@
           {
             "id" : "intake-1",
             "medicationId" : "med-1",
-            "scheduledAt" : "2026-12-24T07:00:00.000Z",
+            "scheduledAt" : "2026-12-25T07:00:00.000Z",
             "status" : "taken",
-            "takenAt" : "2026-12-24T07:00:00.000Z"
+            "takenAt" : "2026-12-25T07:00:00.000Z"
           },
           {
             "id" : "intake-2",
             "medicationId" : "med-1",
-            "scheduledAt" : "2026-12-24T19:00:00.000Z",
+            "scheduledAt" : "2026-12-25T19:00:00.000Z",
             "status" : "pending",
             "takenAt" : null
           },
           {
             "id" : "intake-3",
             "medicationId" : "med-2",
-            "scheduledAt" : "2026-12-24T11:00:00.000Z",
+            "scheduledAt" : "2026-12-25T11:00:00.000Z",
             "status" : "pending",
             "takenAt" : null
           }
@@ -1108,21 +1152,21 @@
           {
             "id" : "intake-1",
             "medicationId" : "med-1",
-            "scheduledAt" : "2026-12-24T07:00:00.000Z",
+            "scheduledAt" : "2026-12-25T07:00:00.000Z",
             "status" : "taken",
-            "takenAt" : "2026-12-24T07:00:00.000Z"
+            "takenAt" : "2026-12-25T07:00:00.000Z"
           },
           {
             "id" : "intake-2",
             "medicationId" : "med-1",
-            "scheduledAt" : "2026-12-24T19:00:00.000Z",
+            "scheduledAt" : "2026-12-25T19:00:00.000Z",
             "status" : "pending",
             "takenAt" : null
           },
           {
             "id" : "intake-3",
             "medicationId" : "med-2",
-            "scheduledAt" : "2026-12-24T11:00:00.000Z",
+            "scheduledAt" : "2026-12-25T11:00:00.000Z",
             "status" : "pending",
             "takenAt" : null
           }
@@ -1241,21 +1285,21 @@
           {
             "id" : "intake-1",
             "medicationId" : "med-1",
-            "scheduledAt" : "2026-12-24T07:00:00.000Z",
+            "scheduledAt" : "2026-12-25T07:00:00.000Z",
             "status" : "taken",
-            "takenAt" : "2026-12-24T07:00:00.000Z"
+            "takenAt" : "2026-12-25T07:00:00.000Z"
           },
           {
             "id" : "intake-2",
             "medicationId" : "med-1",
-            "scheduledAt" : "2026-12-24T19:00:00.000Z",
+            "scheduledAt" : "2026-12-25T19:00:00.000Z",
             "status" : "pending",
             "takenAt" : null
           },
           {
             "id" : "intake-3",
             "medicationId" : "med-2",
-            "scheduledAt" : "2026-12-24T11:00:00.000Z",
+            "scheduledAt" : "2026-12-25T11:00:00.000Z",
             "status" : "pending",
             "takenAt" : null
           }
@@ -1266,55 +1310,55 @@
     }
   ],
   "flow" : "store.doses",
-  "moment" : "2026-12-24T14:09:08Z",
+  "moment" : "2026-12-25T18:10:49Z",
   "said" : [
     "after|load|-",
     "  active|Naproxen 250 mg, Lisinopril 10 mg, Vitamin D 1000 IU, Insulin 8 IU",
     "  archived|Ibuprofen",
     "after|load|-",
-    "  dose|intake-1|med-1|taken|2026-12-24T07:00:00Z|2026-12-24T07:00:00Z",
-    "  dose|intake-3|med-2|pending|2026-12-24T11:00:00Z|-",
-    "  dose|synth:med-3|2026-12-24T17:00:00Z|med-3|pending|2026-12-24T17:00:00Z|-",
-    "  dose|intake-2|med-1|pending|2026-12-24T19:00:00Z|-",
+    "  dose|intake-1|med-1|taken|2026-12-25T07:00:00Z|2026-12-25T07:00:00Z",
+    "  dose|intake-3|med-2|pending|2026-12-25T11:00:00Z|-",
+    "  dose|synth:med-3|2026-12-25T17:00:00Z|med-3|pending|2026-12-25T17:00:00Z|-",
+    "  dose|intake-2|med-1|pending|2026-12-25T19:00:00Z|-",
     "  today|4|1|3|med-1,med-2,med-3",
     "success",
     "after|taken|-",
-    "  dose|intake-1|med-1|taken|2026-12-24T07:00:00Z|2026-12-24T07:00:00Z",
-    "  dose|intake-3|med-2|taken|2026-12-24T11:00:00Z|2026-12-24T11:00:00Z",
-    "  dose|synth:med-3|2026-12-24T17:00:00Z|med-3|pending|2026-12-24T17:00:00Z|-",
-    "  dose|intake-2|med-1|pending|2026-12-24T19:00:00Z|-",
+    "  dose|intake-1|med-1|taken|2026-12-25T07:00:00Z|2026-12-25T07:00:00Z",
+    "  dose|intake-3|med-2|taken|2026-12-25T11:00:00Z|2026-12-25T11:00:00Z",
+    "  dose|synth:med-3|2026-12-25T17:00:00Z|med-3|pending|2026-12-25T17:00:00Z|-",
+    "  dose|intake-2|med-1|pending|2026-12-25T19:00:00Z|-",
     "  today|4|2|2|med-1,med-3",
     "after|undone|-",
-    "  dose|intake-1|med-1|taken|2026-12-24T07:00:00Z|2026-12-24T07:00:00Z",
-    "  dose|intake-3|med-2|pending|2026-12-24T11:00:00Z|-",
-    "  dose|synth:med-3|2026-12-24T17:00:00Z|med-3|pending|2026-12-24T17:00:00Z|-",
-    "  dose|intake-2|med-1|pending|2026-12-24T19:00:00Z|-",
+    "  dose|intake-1|med-1|taken|2026-12-25T07:00:00Z|2026-12-25T07:00:00Z",
+    "  dose|intake-3|med-2|pending|2026-12-25T11:00:00Z|-",
+    "  dose|synth:med-3|2026-12-25T17:00:00Z|med-3|pending|2026-12-25T17:00:00Z|-",
+    "  dose|intake-2|med-1|pending|2026-12-25T19:00:00Z|-",
     "  today|4|1|3|med-1,med-2,med-3",
     "success",
     "after|skipped|-",
-    "  dose|intake-1|med-1|taken|2026-12-24T07:00:00Z|2026-12-24T07:00:00Z",
-    "  dose|intake-3|med-2|taken|2026-12-24T11:00:00Z|2026-12-24T11:00:00Z",
-    "  dose|synth:med-3|2026-12-24T17:00:00Z|med-3|pending|2026-12-24T17:00:00Z|-",
-    "  dose|intake-2|med-1|pending|2026-12-24T19:00:00Z|-",
+    "  dose|intake-1|med-1|taken|2026-12-25T07:00:00Z|2026-12-25T07:00:00Z",
+    "  dose|intake-3|med-2|taken|2026-12-25T11:00:00Z|2026-12-25T11:00:00Z",
+    "  dose|synth:med-3|2026-12-25T17:00:00Z|med-3|pending|2026-12-25T17:00:00Z|-",
+    "  dose|intake-2|med-1|pending|2026-12-25T19:00:00Z|-",
     "  today|4|2|2|med-1,med-3",
     "success",
     "after|taken without a row|-",
-    "  dose|intake-1|med-1|taken|2026-12-24T07:00:00Z|2026-12-24T07:00:00Z",
-    "  dose|intake-3|med-2|taken|2026-12-24T11:00:00Z|2026-12-24T11:00:00Z",
-    "  dose|synth:med-3|2026-12-24T17:00:00Z|med-3|taken|2026-12-24T17:00:00Z|2026-12-24T14:09:08Z",
-    "  dose|intake-2|med-1|pending|2026-12-24T19:00:00Z|-",
+    "  dose|intake-1|med-1|taken|2026-12-25T07:00:00Z|2026-12-25T07:00:00Z",
+    "  dose|intake-3|med-2|taken|2026-12-25T11:00:00Z|2026-12-25T11:00:00Z",
+    "  dose|synth:med-3|2026-12-25T17:00:00Z|med-3|taken|2026-12-25T17:00:00Z|2026-12-25T17:00:00Z",
+    "  dose|intake-2|med-1|pending|2026-12-25T19:00:00Z|-",
     "  today|4|3|1|med-1",
     "after|undone without a row|-",
-    "  dose|intake-1|med-1|taken|2026-12-24T07:00:00Z|2026-12-24T07:00:00Z",
-    "  dose|intake-3|med-2|skipped|2026-12-24T11:00:00Z|-",
-    "  dose|synth:med-3|2026-12-24T17:00:00Z|med-3|pending|2026-12-24T17:00:00Z|-",
-    "  dose|intake-2|med-1|pending|2026-12-24T19:00:00Z|-",
+    "  dose|intake-1|med-1|taken|2026-12-25T07:00:00Z|2026-12-25T07:00:00Z",
+    "  dose|intake-3|med-2|skipped|2026-12-25T11:00:00Z|-",
+    "  dose|synth:med-3|2026-12-25T17:00:00Z|med-3|pending|2026-12-25T17:00:00Z|-",
+    "  dose|intake-2|med-1|pending|2026-12-25T19:00:00Z|-",
     "  today|4|1|2|med-1,med-3",
     "after|read again|-",
-    "  dose|intake-1|med-1|taken|2026-12-24T07:00:00Z|2026-12-24T07:00:00Z",
-    "  dose|intake-3|med-2|skipped|2026-12-24T11:00:00Z|-",
-    "  dose|synth:med-3|2026-12-24T17:00:00Z|med-3|pending|2026-12-24T17:00:00Z|-",
-    "  dose|intake-2|med-1|pending|2026-12-24T19:00:00Z|-",
+    "  dose|intake-1|med-1|taken|2026-12-25T07:00:00Z|2026-12-25T07:00:00Z",
+    "  dose|intake-3|med-2|skipped|2026-12-25T11:00:00Z|-",
+    "  dose|synth:med-3|2026-12-25T17:00:00Z|med-3|pending|2026-12-25T17:00:00Z|-",
+    "  dose|intake-2|med-1|pending|2026-12-25T19:00:00Z|-",
     "  today|4|1|2|med-1,med-3"
   ]
 }

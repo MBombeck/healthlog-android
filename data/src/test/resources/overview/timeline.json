@@ -326,7 +326,7 @@
     }
   ],
   "flow" : "timeline",
-  "moment" : "2026-12-24T02:22:52Z",
+  "moment" : "2026-12-24T23:25:59Z",
   "said" : [
 
   ],
@@ -374,6 +374,7 @@
         "lanes[0].items[0].kind" : "episode",
         "lanes[0].items[0].label" : "Flu",
         "lanes[0].items[0].open" : "false",
+        "lanes[0].items[0].precision" : "DAY",
         "lanes[0].items[0].start" : "2026-11-20",
         "lanes[0].items[0].startKnown" : "true",
         "lanes[0].items[0].sub" : "nil",
@@ -383,6 +384,7 @@
         "lanes[0].items[1].kind" : "other",
         "lanes[0].items[1].label" : "",
         "lanes[0].items[1].open" : "false",
+        "lanes[0].items[1].precision" : "DAY",
         "lanes[0].items[1].start" : "2026-11-20",
         "lanes[0].items[1].startKnown" : "true",
         "lanes[0].items[1].sub" : "nil",
@@ -393,6 +395,7 @@
         "lanes[1].items[0].kind" : "medication",
         "lanes[1].items[0].label" : "Lisinopril",
         "lanes[1].items[0].open" : "false",
+        "lanes[1].items[0].precision" : "DAY",
         "lanes[1].items[0].start" : "2026-01-01",
         "lanes[1].items[0].startKnown" : "true",
         "lanes[1].items[0].sub" : "nil",

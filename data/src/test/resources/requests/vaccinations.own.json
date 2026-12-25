@@ -1,0 +1,427 @@
+{
+  "exchanges" : [
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/vaccinations",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "renewals" : [
+
+          ],
+          "vaccinations" : [
+            {
+              "antigenSlug" : null,
+              "customVaccine" : {
+                "boosterIntervalMonths" : 36,
+                "components" : [
+                  "typhoid"
+                ],
+                "id" : "vaccine-1",
+                "name" : "Travel",
+                "typicalSeriesDoses" : 2
+              },
+              "customVaccineId" : "vaccine-1",
+              "documents" : [
+
+              ],
+              "doseNumber" : 1,
+              "id" : "dose-1",
+              "lotExpiry" : "2027-06-30",
+              "lotNumber" : "L-1",
+              "note" : null,
+              "occurredAt" : "2026-12-01",
+              "practitioner" : null,
+              "series" : [
+                {
+                  "antigen" : "typhoid",
+                  "position" : 1,
+                  "total" : 2
+                }
+              ],
+              "seriesDoses" : 2,
+              "site" : "LEFT_ARM",
+              "vaccineName" : "Travel"
+            }
+          ]
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/vaccinations/custom",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : [
+          {
+            "boosterIntervalMonths" : 36,
+            "components" : [
+              "typhoid"
+            ],
+            "id" : "vaccine-1",
+            "name" : "Travel",
+            "typicalSeriesDoses" : 2
+          }
+        ],
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "boosterIntervalMonths" : null,
+        "components" : [
+          "hepatitis-a",
+          "typhoid"
+        ],
+        "name" : "Travel",
+        "typicalSeriesDoses" : 2
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "00000000-0000-4000-8000-000000000001",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/vaccinations/custom",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "boosterIntervalMonths" : 36,
+          "components" : [
+            "typhoid"
+          ],
+          "id" : "vaccine-1",
+          "name" : "Travel",
+          "typicalSeriesDoses" : 2
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "boosterIntervalMonths" : null,
+        "components" : [
+          "hepatitis-a",
+          "typhoid"
+        ],
+        "name" : "Travel",
+        "typicalSeriesDoses" : 2
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "PATCH",
+      "path" : "/api/vaccinations/custom/vaccine-1",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "boosterIntervalMonths" : 36,
+          "components" : [
+            "typhoid"
+          ],
+          "id" : "vaccine-1",
+          "name" : "Travel",
+          "typicalSeriesDoses" : 2
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "DELETE",
+      "path" : "/api/vaccinations/custom/vaccine-1",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "deleted" : true
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "customVaccineId" : "vaccine-1",
+        "lotExpiry" : "2027-06-30",
+        "lotNumber" : "L-1",
+        "occurredAt" : "2026-12-01",
+        "practitionerId" : "doc-a",
+        "site" : "LEFT_ARM"
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "00000000-0000-4000-8000-000000000001",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/vaccinations",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "antigenSlug" : null,
+          "customVaccine" : {
+            "boosterIntervalMonths" : 36,
+            "components" : [
+              "typhoid"
+            ],
+            "id" : "vaccine-1",
+            "name" : "Travel",
+            "typicalSeriesDoses" : 2
+          },
+          "customVaccineId" : "vaccine-1",
+          "documents" : [
+
+          ],
+          "doseNumber" : 1,
+          "id" : "dose-1",
+          "lotExpiry" : "2027-06-30",
+          "lotNumber" : "L-1",
+          "note" : null,
+          "occurredAt" : "2026-12-01",
+          "practitioner" : null,
+          "series" : [
+            {
+              "antigen" : "typhoid",
+              "position" : 1,
+              "total" : 2
+            }
+          ],
+          "seriesDoses" : 2,
+          "site" : "LEFT_ARM",
+          "vaccineName" : "Travel"
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "antigenSlug" : null,
+        "customVaccineId" : "vaccine-1",
+        "note" : "Sore arm"
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "PATCH",
+      "path" : "/api/vaccinations/dose-1",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "antigenSlug" : null,
+          "customVaccine" : {
+            "boosterIntervalMonths" : 36,
+            "components" : [
+              "typhoid"
+            ],
+            "id" : "vaccine-1",
+            "name" : "Travel",
+            "typicalSeriesDoses" : 2
+          },
+          "customVaccineId" : "vaccine-1",
+          "documents" : [
+
+          ],
+          "doseNumber" : 1,
+          "id" : "dose-1",
+          "lotExpiry" : "2027-06-30",
+          "lotNumber" : "L-1",
+          "note" : null,
+          "occurredAt" : "2026-12-01",
+          "practitioner" : null,
+          "series" : [
+            {
+              "antigen" : "typhoid",
+              "position" : 1,
+              "total" : 2
+            }
+          ],
+          "seriesDoses" : 2,
+          "site" : "LEFT_ARM",
+          "vaccineName" : "Travel"
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "DELETE",
+      "path" : "/api/vaccinations/dose-1",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "deleted" : true
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/vaccinations/dose-1/restore",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "antigenSlug" : null,
+          "customVaccine" : {
+            "boosterIntervalMonths" : 36,
+            "components" : [
+              "typhoid"
+            ],
+            "id" : "vaccine-1",
+            "name" : "Travel",
+            "typicalSeriesDoses" : 2
+          },
+          "customVaccineId" : "vaccine-1",
+          "documents" : [
+
+          ],
+          "doseNumber" : 1,
+          "id" : "dose-1",
+          "lotExpiry" : "2027-06-30",
+          "lotNumber" : "L-1",
+          "note" : null,
+          "occurredAt" : "2026-12-01",
+          "practitioner" : null,
+          "series" : [
+            {
+              "antigen" : "typhoid",
+              "position" : 1,
+              "total" : 2
+            }
+          ],
+          "seriesDoses" : 2,
+          "site" : "LEFT_ARM",
+          "vaccineName" : "Travel"
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "intervalMonths" : 600,
+        "label" : "Typhoid"
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/vaccinations/dose-1/booster",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "minted" : true,
+          "reminder" : {
+            "id" : "rem-1"
+          }
+        },
+        "error" : null
+      },
+      "status" : 200
+    }
+  ],
+  "flow" : "vaccinations.own",
+  "moment" : "2026-12-25T18:10:49Z",
+  "said" : [
+    "dose-1|2026-12-01|Travel|typhoid|-|1",
+    "vaccine-1|Travel|2|36",
+    "vaccine-1",
+    "vaccine-1",
+    "dose-1"
+  ]
+}

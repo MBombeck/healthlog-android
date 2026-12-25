@@ -30,7 +30,7 @@ awk '/func seedSkippedRows/ { match($0, /^ */); end = substr($0, 1, RLENGTH) "}"
 # The stores are not part of HealthLogCore. What they need of the container is in Stubs.swift.
 mkdir "$build/Sources/requests/stores"
 for file in Stores/MedicationsStore*.swift Stores/MedicationDetailStore*.swift Stores/ChartDetailStore*.swift \
-    Stores/MedicationVisibilityStore.swift Stores/MedicationSlotMaterializationGate.swift Stores/UndoCoordinator.swift \
+    MedicalSources/MedicalSource.swift Stores/MedicationVisibilityStore.swift Stores/MedicationSlotMaterializationGate.swift Stores/UndoCoordinator.swift \
     Services/AuthenticatedSessionLease.swift Services/MedicationReminderCompletion.swift Services/MedicationTakeInstant.swift DesignSystem/HLTimeFormat.swift DesignSystem/HLDateFormat.swift \
     Screens/Charts/MetricChartMath.swift Screens/Medications/MedicationQuickIntakeValues.swift \
     WidgetShared/ExternalTakeLog.swift WidgetShared/MedicationDoseVocabulary.swift \

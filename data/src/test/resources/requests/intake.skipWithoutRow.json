@@ -1,6 +1,46 @@
 {
   "exchanges" : [
     {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/medications/med-1/dose-history",
+      "query" : [
+        [
+          "from",
+          "2026-12-22T06:00:00Z"
+        ],
+        [
+          "to",
+          "2026-12-24T06:00:00Z"
+        ]
+      ],
+      "response" : {
+        "data" : {
+          "family" : "daily",
+          "from" : "2026-12-22T06:00:00.000Z",
+          "hasExpectedSlots" : true,
+          "rows" : [
+            {
+              "at" : "2026-12-23T06:00:00.000Z",
+              "kind" : "slot",
+              "status" : "upcoming",
+              "timeOfDay" : "08:00"
+            }
+          ],
+          "to" : "2026-12-24T06:00:00.000Z"
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
       "body" : {
         "entries" : [
           {
@@ -45,7 +85,7 @@
     }
   ],
   "flow" : "intake.skipWithoutRow",
-  "moment" : "2026-12-24T14:09:08Z",
+  "moment" : "2026-12-25T18:10:49Z",
   "said" : [
 
   ]

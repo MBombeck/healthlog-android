@@ -1,0 +1,181 @@
+{
+  "exchanges" : [
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/life-events",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "events" : [
+            {
+              "category" : "WORK",
+              "endDate" : null,
+              "id" : "life-1",
+              "note" : "Far away",
+              "precision" : "MONTH",
+              "startDate" : "2026-05-01",
+              "title" : "New job"
+            },
+            {
+              "id" : "broken"
+            }
+          ]
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "category" : "WORK",
+        "endDate" : "2026-08-01",
+        "precision" : "MONTH",
+        "startDate" : "2026-05-01",
+        "title" : "New job"
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "00000000-0000-4000-8000-000000000001",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "POST",
+      "path" : "/api/life-events",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "category" : "WORK",
+          "endDate" : null,
+          "id" : "life-1",
+          "note" : "Far away",
+          "precision" : "MONTH",
+          "startDate" : "2026-05-01",
+          "title" : "New job"
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : {
+        "endDate" : null,
+        "note" : null,
+        "precision" : "MONTH",
+        "startDate" : "2026-04-01"
+      },
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "Content-Type" : "application/json",
+        "Idempotency-Key" : "*",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "PATCH",
+      "path" : "/api/life-events/life-1",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "category" : "WORK",
+          "endDate" : null,
+          "id" : "life-1",
+          "note" : "Far away",
+          "precision" : "MONTH",
+          "startDate" : "2026-05-01",
+          "title" : "New job"
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "DELETE",
+      "path" : "/api/life-events/life-1",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "deleted" : true
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/timeline/readiness",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "lanes" : [
+            {
+              "gaps" : [
+                {
+                  "key" : "noMedication"
+                },
+                {
+                  "other" : 1
+                }
+              ],
+              "key" : "medication",
+              "status" : "empty"
+            },
+            {
+              "gaps" : [
+
+              ],
+              "key" : "visits",
+              "status" : "ready"
+            }
+          ]
+        },
+        "error" : null
+      },
+      "status" : 200
+    }
+  ],
+  "flow" : "life.events",
+  "moment" : "2026-12-25T18:10:49Z",
+  "said" : [
+    "life-1|WORK|2026-05-01|-|MONTH|New job|Far away",
+    "medication|empty|noMedication",
+    "visits|ready|"
+  ]
+}

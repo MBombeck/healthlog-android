@@ -56,6 +56,8 @@ cut_block() { # <file> <first line, as a pattern> <indentation>
     echo 'import SwiftUI'
     # Named by the code below, reached by no input.
     echo 'struct MedicationDraft { let name: String, doseStrength: String? }'
+    echo 'enum HLRowDetail { static func joined(_: [String?]) -> String? { nil } }'
+    echo 'enum MedicationRhythmText { static func line(_: ScheduleEntry) -> String? { nil } }'
     echo 'enum MedicationPlanText { static func line(_: MedicationSchedule) -> String? { nil } }'
     cut_block Screens/Medications/AddMedicationSheet.swift 'enum MedicationFormLogic'
     cut_block Screens/Medications/MedicationScheduleRows.swift 'enum MedicationScheduleRows'
@@ -111,6 +113,16 @@ form=Screens/Medications/AddMedicationSheet.swift
     cut_block Screens/Medications/MedicationDeliveryFormOption.swift 'enum MedicationDeliveryFormOption'
     cut_block $form 'struct ScheduleTimeRow'
     cut_block $form 'enum MedicationCategoryOption'
+    # The row of the category without its words and its list. A new one is made by the server, which no input reaches.
+    cut_block Screens/Medications/MedicationCategoryPick.swift 'struct MedicationCategoryPick' \
+        | awk '/^    init.*EditMedicationFormState/ || /^    var displayName/ || /^    static func options/ { skip = 1 } !skip { print } /^    }/ { skip = 0 }'
+    echo 'struct FormContainer { let medicationsRepo: MedicationsRepository }'
+    echo 'final class MedicationCategoriesModel {'
+    echo '    var newName = ""'
+    echo '    func resolve(_ pick: MedicationCategoryPick, repo _: MedicationsRepository?) throws -> MedicationCategoryPick { pick }'
+    cut_block Screens/Medications/MedicationCategoryPick.swift 'func isValid' '    '
+    cut_block Screens/Medications/MedicationCategoryPick.swift 'nonisolated static func shown' '    '
+    echo '}'
     echo 'enum CadenceWeekdayChips {'
     cut_block Screens/Medications/CadencePicker.swift 'static func toggled' '    '
     echo '}'
@@ -125,7 +137,7 @@ form=Screens/Medications/AddMedicationSheet.swift
     echo '        var medications: [Medication] = [], bodies: [MedicationsRepository.MedicationCreate] = []'
     echo '        func create(_ body: MedicationsRepository.MedicationCreate) -> WriteOutcome { bodies.append(body); return .success }'
     echo '    }'
-    echo '    let store = Store()'
+    echo '    let store = Store(), container: FormContainer? = nil'
     echo '    let onSaved: () -> Void = {}'
     sed -n 's/^    @State private var/    var/p' "$ios/$form"
     for part in 'private var isOneShot' 'private var formFingerprint' 'private var isDirty' 'private func enforceTimeConstraints' \

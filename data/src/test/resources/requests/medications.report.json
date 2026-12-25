@@ -1,0 +1,266 @@
+{
+  "exchanges" : [
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/medications/compliance",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : [
+          {
+            "compliance7" : {
+              "missed" : 0,
+              "rate" : 100,
+              "skipped" : 0,
+              "streak" : 7,
+              "taken" : 7,
+              "totalExpected" : 7
+            },
+            "compliance30" : {
+              "missed" : 1,
+              "rate" : 93,
+              "skipped" : 1,
+              "streak" : 7,
+              "taken" : 28,
+              "totalExpected" : 30
+            },
+            "isApplicable" : true,
+            "medicationId" : "med-1",
+            "streak" : 7
+          }
+        ],
+        "error" : null,
+        "meta" : {
+          "aggregate" : {
+            "compliance7" : {
+              "missed" : 0,
+              "rate" : 100,
+              "skipped" : 0,
+              "streak" : 7,
+              "taken" : 7,
+              "totalExpected" : 7
+            },
+            "compliance30" : {
+              "missed" : 1,
+              "rate" : 93,
+              "skipped" : 1,
+              "streak" : 7,
+              "taken" : 28,
+              "totalExpected" : 30
+            }
+          }
+        }
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/medications/compliance",
+      "query" : [
+        [
+          "days",
+          "90"
+        ]
+      ],
+      "response" : {
+        "data" : [
+          {
+            "compliance7" : {
+              "missed" : 0,
+              "rate" : 100,
+              "skipped" : 0,
+              "streak" : 7,
+              "taken" : 7,
+              "totalExpected" : 7
+            },
+            "compliance30" : {
+              "missed" : 1,
+              "rate" : 93,
+              "skipped" : 1,
+              "streak" : 7,
+              "taken" : 28,
+              "totalExpected" : 30
+            },
+            "isApplicable" : true,
+            "medicationId" : "med-1",
+            "streak" : 7
+          }
+        ],
+        "error" : null,
+        "meta" : {
+          "aggregate" : {
+            "compliance7" : {
+              "missed" : 0,
+              "rate" : 100,
+              "skipped" : 0,
+              "streak" : 7,
+              "taken" : 7,
+              "totalExpected" : 7
+            },
+            "compliance30" : {
+              "missed" : 1,
+              "rate" : 93,
+              "skipped" : 1,
+              "streak" : 7,
+              "taken" : 28,
+              "totalExpected" : 30
+            }
+          }
+        }
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/medications/compliance",
+      "query" : [
+        [
+          "days",
+          "365"
+        ]
+      ],
+      "response" : {
+        "data" : [
+          {
+            "compliance7" : {
+              "missed" : 0,
+              "rate" : 100,
+              "skipped" : 0,
+              "streak" : 7,
+              "taken" : 7,
+              "totalExpected" : 7
+            },
+            "compliance30" : {
+              "missed" : 1,
+              "rate" : 93,
+              "skipped" : 1,
+              "streak" : 7,
+              "taken" : 28,
+              "totalExpected" : 30
+            },
+            "isApplicable" : true,
+            "medicationId" : "med-1",
+            "streak" : 7
+          }
+        ],
+        "error" : null,
+        "meta" : {
+          "aggregate" : {
+            "compliance7" : {
+              "missed" : 0,
+              "rate" : 100,
+              "skipped" : 0,
+              "streak" : 7,
+              "taken" : 7,
+              "totalExpected" : 7
+            },
+            "compliance30" : {
+              "missed" : 1,
+              "rate" : 93,
+              "skipped" : 1,
+              "streak" : 7,
+              "taken" : 28,
+              "totalExpected" : 30
+            }
+          }
+        }
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/medications/compliance",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : [
+          {
+            "compliance7" : {
+              "missed" : 0,
+              "rate" : 100,
+              "skipped" : 0,
+              "streak" : 7,
+              "taken" : 7,
+              "totalExpected" : 7
+            },
+            "compliance30" : {
+              "missed" : 1,
+              "rate" : 93,
+              "skipped" : 1,
+              "streak" : 7,
+              "taken" : 28,
+              "totalExpected" : 30
+            },
+            "isApplicable" : true,
+            "medicationId" : "med-1",
+            "streak" : 7
+          }
+        ],
+        "error" : null,
+        "meta" : {
+          "aggregate" : {
+            "compliance7" : {
+              "missed" : 0,
+              "rate" : 100,
+              "skipped" : 0,
+              "streak" : 7,
+              "taken" : 7,
+              "totalExpected" : 7
+            },
+            "compliance30" : {
+              "missed" : 1,
+              "rate" : 93,
+              "skipped" : 1,
+              "streak" : 7,
+              "taken" : 28,
+              "totalExpected" : 30
+            }
+          }
+        }
+      },
+      "status" : 200
+    }
+  ],
+  "flow" : "medications.report",
+  "moment" : "2026-12-25T18:10:49Z",
+  "said" : [
+    "med-1|93|true",
+    "med-1|93|true",
+    "med-1|93|true",
+    "med-1|93|true"
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "exchanges" : [
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/day/2026-12-22",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "date" : "2026-12-22",
+          "movement" : null,
+          "weather" : {
+            "flags" : {
+              "highPollen" : [
+                "grass",
+                "cedar"
+              ],
+              "hotNight" : false,
+              "veryPoorAir" : true
+            },
+            "precipitation" : {
+              "total" : 1.2,
+              "unit" : "mm"
+            },
+            "pressureSwingHpa" : 3.6000000000000001,
+            "temperature" : {
+              "max" : 6.9000000000000004,
+              "min" : -0.5,
+              "unit" : "celsius"
+            }
+          }
+        },
+        "error" : null
+      },
+      "status" : 200
+    },
+    {
+      "body" : null,
+      "headers" : {
+        "Accept" : "application/json",
+        "Accept-Language" : "en",
+        "Authorization" : "Bearer bearer-1",
+        "X-Client-Type" : "native",
+        "X-Device-Id" : "device-1"
+      },
+      "method" : "GET",
+      "path" : "/api/day/2026-12-22",
+      "query" : [
+
+      ],
+      "response" : {
+        "data" : {
+          "date" : "2026-12-22",
+          "movement" : null,
+          "weather" : {
+            "flags" : {
+              "highPollen" : [
+                "grass",
+                "cedar"
+              ],
+              "hotNight" : false,
+              "veryPoorAir" : true
+            },
+            "precipitation" : {
+              "total" : 1.2,
+              "unit" : "mm"
+            },
+            "pressureSwingHpa" : 3.6000000000000001,
+            "temperature" : {
+              "max" : 6.9000000000000004,
+              "min" : -0.5,
+              "unit" : "celsius"
+            }
+          }
+        },
+        "error" : null
+      },
+      "status" : 200
+    }
+  ],
+  "flow" : "environment.weather",
+  "moment" : "2026-12-25T18:10:49Z",
+  "said" : [
+    "true|-0.5|6.9|1.2|mm|3.6",
+    "false|true|grass,cedar"
+  ]
+}

@@ -4,10 +4,12 @@ import android.content.Intent
 import dev.healthlog.android.cache.ReminderLog
 import dev.healthlog.android.models.Cadence
 import dev.healthlog.android.models.DoseAlarm
+import dev.healthlog.android.models.IntakeSlotAttribution
 import dev.healthlog.android.models.Medication
 import dev.healthlog.android.models.MedicationReminderDeliveryPolicy
 import dev.healthlog.android.models.ModuleKey
 import dev.healthlog.android.models.ReminderAccess
+import dev.healthlog.android.models.ScheduleEntry
 import dev.healthlog.android.repositories.MedicationAlreadyTaken
 import dev.healthlog.android.repositories.OutboxReplayService
 import dev.healthlog.android.repositories.OwnDoseWrite
@@ -253,15 +255,22 @@ class LocalReminderFeed internal constructor(private val container: AppContainer
         /** Seconds, nine days: what lies ahead of now has to fit in as well. */
         private const val windowSpan = 9.0 * 24 * 60 * 60
 
-        /** A daily dose lands in today's list, every other one may count for another day. */
+        /**
+         * A daily dose lands in today's list, every other one may count for another day. So does a daily one of the
+         * early morning: it can be taken the evening before, and today's list never names it.
+         */
         fun needsResolvedWindow(medication: Medication): Boolean =
             MedicationReminderDeliveryPolicy.plansLocalReminder(medication) && medication.schedule.entries.any { entry ->
                 when (val cadence = entry.cadence) {
-                    is Cadence.Daily, is Cadence.AsNeeded -> false
-                    is Cadence.Legacy -> cadence.intervalWeeks > 1 || !cadence.days.isNullOrEmpty()
+                    is Cadence.AsNeeded -> false
+                    is Cadence.Daily -> canBeTakenTheEveningBefore(entry)
+                    is Cadence.Legacy -> cadence.intervalWeeks > 1 || !cadence.days.isNullOrEmpty() || canBeTakenTheEveningBefore(entry)
                     else -> true
                 }
             }
+
+        private fun canBeTakenTheEveningBefore(entry: ScheduleEntry): Boolean =
+            entry.effectiveTimes.any { it.hour * 60 + it.minute < IntakeSlotAttribution.nearSlotCeilingMinutes }
     }
 }
 

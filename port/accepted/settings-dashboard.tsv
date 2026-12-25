@@ -7,8 +7,11 @@
 32 246 207 18	role=staticText label=Compliance heatmap
 271 244 87 20	role=button label=Compliance heatmap value=12 weeks actionable=True
 32 319 338 18	role=staticText label=Customize heading=True
-32 357 338 44	id=settings.dashboard.customizeRow role=button label=Dashboard tiles actionable=True
-32 417 338 44	id=settings.dashboard.insightsCustomizeRow role=button label=Insights sections actionable=True
+32 357 338 44	id=settings.dashboard.todayCardVisibleToggle role=switch label=Show the top card value=1 actionable=True
+32 417 338 44	id=settings.dashboard.customizeRow role=button label=Dashboard tiles actionable=True
+32 477 338 44	id=settings.dashboard.heroRingsRow role=button label=Score rings, Up to three for Insights actionable=True
+32 537 338 44	id=settings.dashboard.heroItemsRow role=button label=Today highlights, What appears under Worth a look actionable=True
+32 597 338 44	id=settings.dashboard.insightsCustomizeRow role=button label=Insights sections actionable=True
 152 74 97 20	role=staticText label=Appearance heading=True
 16 62 44 44	id=BackButton role=button label=Back actionable=True
 32 144 338 18	text=Personalization lines=1
@@ -17,8 +20,13 @@
 32 246 207 18	text=Compliance heatmap lines=1
 271 244 70 20	text=12 weeks lines=1
 32 319 338 18	text=Customize lines=1
-32 370 110 18	text=Dashboard tiles lines=1
-32 430 118 18	text=Insights sections lines=1
+32 370 128 18	text=Show the top card lines=1
+32 430 110 18	text=Dashboard tiles lines=1
+32 482 80 18	text=Score rings lines=1
+32 502 129 14	text=Up to three for Insights lines=1
+32 542 115 18	text=Today highlights lines=1
+32 562 190 14	text=What appears under Worth a look lines=1
+32 610 118 18	text=Insights sections lines=1
 152 74 97 20	text=Appearance lines=1
 # germanLargestFont
 32 144 204 32	role=staticText label=Personalisierung heading=True
@@ -29,8 +37,11 @@
 32 302 288 32	role=staticText label=Therapietreue-Heatmap
 44 345 165 35	role=button label=Therapietreue-Heatmap value=12 Wochen actionable=True
 32 435 122 32	role=staticText label=Anpassen heading=True
-32 487 338 44	id=settings.dashboard.customizeRow role=button label=Dashboard-Kacheln actionable=True
-32 547 338 44	id=settings.dashboard.insightsCustomizeRow role=button label=Insights-Bereiche actionable=True
+32 487 338 44	id=settings.dashboard.todayCardVisibleToggle role=switch label=Obere Karte anzeigen value=1 actionable=True
+32 547 338 44	id=settings.dashboard.customizeRow role=button label=Dashboard-Kacheln actionable=True
+32 607 338 63	id=settings.dashboard.heroRingsRow role=button label=Ringe, Bis zu drei für die Insights actionable=True
+32 686 338 95	id=settings.dashboard.heroItemsRow role=button label=Highlights für heute, Was unter „Einen Blick wert“ erscheint actionable=True
+32 797 338 44	id=settings.dashboard.insightsCustomizeRow role=button label=Insights-Bereiche actionable=True
 161 74 80 20	role=staticText label=Aussehen heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 32 144 204 32	text=Personalisierung lines=1
@@ -39,8 +50,13 @@
 32 302 288 32	text=Therapietreue-Heatmap lines=1
 44 345 137 35	text=12 Wochen lines=1
 32 435 122 32	text=Anpassen lines=1
-32 493 239 32	text=Dashboard-Kacheln lines=1
-32 553 211 32	text=Insights-Bereiche lines=1
+32 493 259 32	text=Obere Karte anzeigen lines=1
+32 553 239 32	text=Dashboard-Kacheln lines=1
+32 607 68 32	text=Ringe lines=1
+32 642 264 29	text=Bis zu drei für die Insights lines=1
+32 686 235 32	text=Highlights für heute lines=1
+32 721 307 61	text=Was unter „Einen Blick wert“ erscheint lines=2
+32 803 211 32	text=Insights-Bereiche lines=1
 161 74 80 20	text=Aussehen lines=1
 # germanLight
 32 144 338 18	role=staticText label=Personalisierung heading=True
@@ -51,8 +67,11 @@
 32 246 194 18	role=staticText label=Therapietreue-Heatmap
 258 244 100 20	role=button label=Therapietreue-Heatmap value=12 Wochen actionable=True
 32 319 338 18	role=staticText label=Anpassen heading=True
-32 357 338 44	id=settings.dashboard.customizeRow role=button label=Dashboard-Kacheln actionable=True
-32 417 338 44	id=settings.dashboard.insightsCustomizeRow role=button label=Insights-Bereiche actionable=True
+32 357 338 44	id=settings.dashboard.todayCardVisibleToggle role=switch label=Obere Karte anzeigen value=1 actionable=True
+32 417 338 44	id=settings.dashboard.customizeRow role=button label=Dashboard-Kacheln actionable=True
+32 477 338 44	id=settings.dashboard.heroRingsRow role=button label=Ringe, Bis zu drei für die Insights actionable=True
+32 537 338 44	id=settings.dashboard.heroItemsRow role=button label=Highlights für heute, Was unter „Einen Blick wert“ erscheint actionable=True
+32 597 338 44	id=settings.dashboard.insightsCustomizeRow role=button label=Insights-Bereiche actionable=True
 161 74 80 20	role=staticText label=Aussehen heading=True
 16 62 44 44	id=BackButton role=button label=Zurück actionable=True
 32 144 338 18	text=Personalisierung lines=1
@@ -61,8 +80,13 @@
 32 246 194 18	text=Therapietreue-Heatmap lines=1
 258 244 84 20	text=12 Wochen lines=1
 32 319 338 18	text=Anpassen lines=1
-32 370 140 18	text=Dashboard-Kacheln lines=1
-32 430 124 18	text=Insights-Bereiche lines=1
+32 370 154 18	text=Obere Karte anzeigen lines=1
+32 430 140 18	text=Dashboard-Kacheln lines=1
+32 482 40 18	text=Ringe lines=1
+32 502 146 14	text=Bis zu drei für die Insights lines=1
+32 542 139 18	text=Highlights für heute lines=1
+32 562 216 14	text=Was unter „Einen Blick wert“ erscheint lines=1
+32 610 124 18	text=Insights-Bereiche lines=1
 161 74 80 20	text=Aussehen lines=1
 # koreanLight
 32 144 338 22	role=staticText label=개인 맞춤 heading=True
@@ -73,8 +97,11 @@
 32 255 245 22	role=staticText label=복약 순응도 히트맵
 309 252 49 25	role=button label=복약 순응도 히트맵 value=12주 actionable=True
 32 332 338 22	role=staticText label=사용자화 heading=True
-32 375 338 44	id=settings.dashboard.customizeRow role=button label=대시보드 타일 actionable=True
-32 435 338 44	id=settings.dashboard.insightsCustomizeRow role=button label=Insights 섹션 actionable=True
+32 375 338 44	id=settings.dashboard.todayCardVisibleToggle role=switch label=상단 카드 표시 value=1 actionable=True
+32 435 338 44	id=settings.dashboard.customizeRow role=button label=대시보드 타일 actionable=True
+32 495 338 44	id=settings.dashboard.heroRingsRow role=button label=점수 링, 인사이트에 최대 3개 actionable=True
+32 555 338 44	id=settings.dashboard.heroItemsRow role=button label=오늘의 하이라이트, '살펴볼 만한 항목'에 표시할 항목 actionable=True
+32 615 338 44	id=settings.dashboard.insightsCustomizeRow role=button label=Insights 섹션 actionable=True
 167 71 67 25	role=staticText label=화면 구성 heading=True
 16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
 32 144 338 22	text=개인 맞춤 lines=1
@@ -83,6 +110,11 @@
 32 255 245 22	text=복약 순응도 히트맵 lines=1
 309 252 32 25	text=12주 lines=1
 32 332 338 22	text=사용자화 lines=1
-32 386 87 22	text=대시보드 타일 lines=1
-32 446 87 22	text=Insights 섹션 lines=1
+32 386 91 22	text=상단 카드 표시 lines=1
+32 446 87 22	text=대시보드 타일 lines=1
+32 496 46 22	text=점수 링 lines=1
+32 520 104 18	text=인사이트에 최대 3개 lines=1
+32 556 114 22	text=오늘의 하이라이트 lines=1
+32 580 166 18	text='살펴볼 만한 항목'에 표시할 항목 lines=1
+32 626 87 22	text=Insights 섹션 lines=1
 167 71 67 25	text=화면 구성 lines=1

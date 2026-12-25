@@ -113,7 +113,13 @@ class SettingsWorld(private val answers: Map<String, String> = account, silent: 
 
         private const val LADDERS = """{"metricPriority":{"steps":["APPLE_HEALTH","WITHINGS","MANUAL"],"weight":["WITHINGS","APPLE_HEALTH","MANUAL"],"sleep":["WHOOP","APPLE_HEALTH"]}}"""
 
+        private val WIDGETS = listOf("bp" to true, "weight" to true, "medications" to true, "recentWorkouts" to true, "sleep" to true, "steps" to true, "pulse" to false, "bodyFat" to false).withIndex().joinToString(
+            ",", """{"version":1,"updatedAt":"2026-11-20T08:00:00.000Z","selectedScoreRings":["SLEEP_SCORE","READINESS"],"heroRingOrder":["HEALTH_SCORE","SLEEP_SCORE","READINESS"],"widgets":[""", "]}",
+        ) { (order, widget) -> """{"id":"${widget.first}","order":$order,"visible":true,"tileVisible":${widget.second}}""" }
+
         val account: Map<String, String> = mapOf(
+            "GET /api/dashboard/widgets" to WIDGETS,
+            "PUT /api/dashboard/widgets" to WIDGETS,
             "GET /api/version" to """{"version":"1.51.0","buildSha":"d06ce36","builtAt":"2026-12-19T09:00:00Z","features":[]}""",
             "GET /api/user/profile" to """{"username":"robin","displayName":"Robin Example","email":"robin@example.org","dateOfBirth":"1984-05-17","gender":"OTHER","heightCm":178,"locale":"en","timezone":"Europe/Berlin","timeFormat":"AUTO","dateFormat":"AUTO","fullName":"Robin Example","insurerName":"Example Health","insuranceNumber":"A123456780","insurerIkNumber":"101575519"}""",
             "GET /api/auth/me" to """{"unitPreference":"metric","glucoseUnit":"mg/dL","timezone":"Europe/Berlin","modules":{"mood":true,"labs":true,"nutrients":false,"mcp":true,"timeline":true},"moduleAccess":{"imaging":"unavailable"},"coachReasoning":{"level":"low","preference":"low","maxLevel":"medium","available":true,"offIsReal":true},"ai":{"capabilities":{"coach":{"available":true,"onDeviceAllowed":false}},"usage":{"level":"standard","preference":"standard","source":"user","options":[{"level":"frugal","allowed":true,"estimatedTokensPerDay":4000},{"level":"standard","allowed":true,"estimatedTokensPerDay":21000},{"level":"full","allowed":false}],"measuredTokensPerDay":18200,"measuredDays":7}}}""",

@@ -1,0 +1,120 @@
+# englishDark
+0 62 402 812	id=bpWeek.startSheet role=other
+16 152 370 15	role=staticText label=First day heading=True
+32 189 338 32	id=bpWeek.firstDay role=other
+32 189 338 32	role=other label=First day
+32 189 169 32	role=button label=Today actionable=True selected=True
+201 189 169 32	role=button label=Tomorrow actionable=True
+32 243 338 33	role=staticText label=Measure twice each morning and twice each evening for seven days. Sit quietly for five minutes first.
+32 301 338 44	id=bpWeek.reminders role=switch label=Remind me twice a day value=1 actionable=True
+32 374 59 18	role=staticText label=Morning
+291 373 79 20	role=button label=Morning value=7:00 AM actionable=True
+32 434 56 18	role=staticText label=Evening
+292 433 78 20	role=button label=Evening value=7:00 PM actionable=True
+32 481 268 15	role=staticText label=In the morning, measure before your tablets.
+32 532 248 20	role=other label=Error: Save failed. Please try again.
+118 90 166 20	role=staticText label=Blood pressure week heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Cancel actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=Start actionable=True
+16 152 370 15	text=First day lines=1
+98 198 38 15	text=Today lines=1
+255 198 61 15	text=Tomorrow lines=1
+32 243 338 33	text=Measure twice each morning and twice each evening for seven days. Sit quietly for five minutes first. lines=2
+32 314 163 18	text=Remind me twice a day lines=1
+32 374 59 18	text=Morning lines=1
+291 373 63 20	text=7:00 AM lines=1
+32 434 56 18	text=Evening lines=1
+292 433 62 20	text=7:00 PM lines=1
+32 481 268 15	text=In the morning, measure before your tablets. lines=1
+61 532 219 20	text=Save failed. Please try again. lines=1
+118 90 166 20	text=Blood pressure week lines=1
+# germanLargestFont
+0 62 402 812	id=bpWeek.startSheet role=other
+16 152 370 30	role=staticText label=Erster Tag heading=True
+32 204 338 32	id=bpWeek.firstDay role=other
+32 204 338 32	role=other label=Erster Tag
+32 204 169 32	role=button label=Heute actionable=True selected=True
+201 204 169 32	role=button label=Morgen actionable=True
+32 258 338 134	role=staticText label=Miss sieben Tage lang morgens und abends je zweimal. Setz dich vorher fünf Minuten ruhig hin.
+32 415 338 68	id=bpWeek.reminders role=switch label=Zweimal am Tag erinnern value=1 actionable=True
+32 500 106 32	role=staticText label=Morgens
+32 536 99 32	role=button label=Morgens value=07:00 actionable=True
+32 584 92 32	role=staticText label=Abends
+32 621 96 32	role=button label=Abends value=19:00 actionable=True
+32 669 338 64	role=staticText label=Miss morgens vor deinen Tabletten.
+32 757 338 110	role=other label=Fehler: Speichern fehlgeschlagen. Bitte erneut versuchen.
+132 90 138 20	role=staticText label=Blutdruck-Woche heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=Starten actionable=True
+16 152 370 30	text=Erster Tag lines=1
+99 212 36 15	text=Heute lines=1
+263 212 46 15	text=Morgen lines=1
+32 258 338 134	text=Miss sieben Tage lang morgens und abends je zweimal. Setz dich vorher fünf Minuten ruhig hin. lines=4
+32 415 265 68	text=Zweimal am Tag erinnern lines=2
+32 500 106 32	text=Morgens lines=1
+32 536 71 32	text=07:00 lines=1
+32 584 92 32	text=Abends lines=1
+32 621 68 32	text=19:00 lines=1
+32 669 338 64	text=Miss morgens vor deinen Tabletten. lines=2
+76 757 294 110	text=Speichern fehlgeschlagen. Bitte erneut versuchen. lines=3
+132 90 138 20	text=Blutdruck-Woche lines=1
+# germanLight
+0 62 402 812	id=bpWeek.startSheet role=other
+16 152 370 15	role=staticText label=Erster Tag heading=True
+32 189 338 32	id=bpWeek.firstDay role=other
+32 189 338 32	role=other label=Erster Tag
+32 189 169 32	role=button label=Heute actionable=True selected=True
+201 189 169 32	role=button label=Morgen actionable=True
+32 243 338 33	role=staticText label=Miss sieben Tage lang morgens und abends je zweimal. Setz dich vorher fünf Minuten ruhig hin.
+32 301 338 44	id=bpWeek.reminders role=switch label=Zweimal am Tag erinnern value=1 actionable=True
+32 374 62 18	role=staticText label=Morgens
+310 373 60 20	role=button label=Morgens value=07:00 actionable=True
+32 434 54 18	role=staticText label=Abends
+312 433 58 20	role=button label=Abends value=19:00 actionable=True
+32 481 215 15	role=staticText label=Miss morgens vor deinen Tabletten.
+32 521 338 42	role=other label=Fehler: Speichern fehlgeschlagen. Bitte erneut versuchen.
+132 90 138 20	role=staticText label=Blutdruck-Woche heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=Starten actionable=True
+16 152 370 15	text=Erster Tag lines=1
+98 198 37 15	text=Heute lines=1
+262 198 47 15	text=Morgen lines=1
+32 243 338 33	text=Miss sieben Tage lang morgens und abends je zweimal. Setz dich vorher fünf Minuten ruhig hin. lines=2
+32 314 178 18	text=Zweimal am Tag erinnern lines=1
+32 374 62 18	text=Morgens lines=1
+310 373 44 20	text=07:00 lines=1
+32 434 54 18	text=Abends lines=1
+312 433 42 20	text=19:00 lines=1
+32 481 215 15	text=Miss morgens vor deinen Tabletten. lines=1
+61 521 309 42	text=Speichern fehlgeschlagen. Bitte erneut versuchen. lines=2
+132 90 138 20	text=Blutdruck-Woche lines=1
+# koreanLight
+0 62 402 812	id=bpWeek.startSheet role=other
+16 152 370 19	role=staticText label=첫날 heading=True
+32 193 338 32	id=bpWeek.firstDay role=other
+32 193 338 32	role=other label=첫날
+32 193 169 32	role=button label=오늘 actionable=True selected=True
+201 193 169 32	role=button label=내일 actionable=True
+32 247 338 37	role=staticText label=7일 동안 아침과 저녁에 각각 두 번씩 측정하세요. 측정 전에는 5분간 편안히 앉아 있으세요.
+32 308 338 44	id=bpWeek.reminders role=switch label=하루 두 번 알림 value=1 actionable=True
+32 379 28 22	role=staticText label=아침
+284 377 86 25	role=button label=아침 value=오전 7:00 actionable=True
+32 439 28 22	role=staticText label=저녁
+284 437 86 25	role=button label=저녁 value=오후 7:00 actionable=True
+32 488 201 19	role=staticText label=아침에는 약을 먹기 전에 측정하세요.
+32 540 303 25	role=other label=오류: 저장에 실패했어요. 다시 시도해 주세요.
+150 87 102 25	role=staticText label=혈압 측정 주간 heading=True
+16 78 44 44	id=hl.sheet.close role=button label=취소 actionable=True
+342 78 44 44	id=hl.sheet.confirm role=button label=시작 actionable=True
+16 152 370 19	text=첫날 lines=1
+105 199 24 19	text=오늘 lines=1
+274 199 24 19	text=내일 lines=1
+32 247 338 37	text=7일 동안 아침과 저녁에 각각 두 번씩 측정하세요. 측정 전에는 5분간 편안히 앉아 있으세요. lines=2
+32 319 95 22	text=하루 두 번 알림 lines=1
+32 379 28 22	text=아침 lines=1
+284 377 69 25	text=오전 7:00 lines=1
+32 439 28 22	text=저녁 lines=1
+284 437 69 25	text=오후 7:00 lines=1
+32 488 201 19	text=아침에는 약을 먹기 전에 측정하세요. lines=1
+61 540 275 25	text=저장에 실패했어요. 다시 시도해 주세요. lines=1
+150 87 102 25	text=혈압 측정 주간 lines=1

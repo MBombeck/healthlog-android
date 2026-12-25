@@ -1,0 +1,48 @@
+# englishDark
+0 0 402 874	id=timeline.screen role=other
+16 128 135 41	role=staticText label=Timeline heading=True
+114 247 174 20	role=staticText label=Switch on the timeline heading=True
+32 275 338 58	role=staticText label=See conditions, medications with their dose changes and your values over the years on one time axis.
+41 345 320 48	id=timeline.moduleOff.action role=button label=Switch on actionable=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+16 128 135 41	text=Timeline
+16 128 135 41	text=Timeline lines=1
+114 247 174 20	text=Switch on the timeline lines=1
+32 275 338 58	text=See conditions, medications with their dose changes and your values over the years on one time axis. lines=3
+162 359 78 20	text=Switch on lines=1
+# germanLargestFont
+0 0 402 874	id=timeline.screen role=other
+16 128 177 49	role=staticText label=Zeitleiste heading=True
+61 252 279 35	role=staticText label=Zeitleiste einschalten heading=True
+32 295 338 176	role=staticText label=Sieh Erkrankungen, Medikamente mit ihren Dosiswechseln und deine Werte über die Jahre auf einer Zeitachse.
+41 483 320 48	id=timeline.moduleOff.action role=button label=Einschalten actionable=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+16 128 177 49	text=Zeitleiste
+16 128 177 49	text=Zeitleiste lines=1
+61 252 279 35	text=Zeitleiste einschalten lines=1
+32 295 338 176	text=Sieh Erkrankungen, Medikamente mit ihren Dosiswechseln und deine Werte über die Jahre auf einer Zeitachse. lines=5
+125 490 153 35	text=Einschalten lines=1
+# germanLight
+0 0 402 874	id=timeline.screen role=other
+16 128 147 41	role=staticText label=Zeitleiste heading=True
+117 247 168 20	role=staticText label=Zeitleiste einschalten heading=True
+32 275 338 58	role=staticText label=Sieh Erkrankungen, Medikamente mit ihren Dosiswechseln und deine Werte über die Jahre auf einer Zeitachse.
+41 345 320 48	id=timeline.moduleOff.action role=button label=Einschalten actionable=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+16 128 147 41	text=Zeitleiste
+16 128 147 41	text=Zeitleiste lines=1
+117 247 168 20	text=Zeitleiste einschalten lines=1
+32 275 338 58	text=Sieh Erkrankungen, Medikamente mit ihren Dosiswechseln und deine Werte über die Jahre auf einer Zeitachse. lines=3
+155 359 92 20	text=Einschalten lines=1
+# koreanLight
+0 0 402 874	id=timeline.screen role=other
+16 128 126 50	role=staticText label=타임라인 heading=True
+152 252 98 25	role=staticText label=타임라인 켜기 heading=True
+32 285 338 42	role=staticText label=질환, 용량 변경을 포함한 약, 그리고 수년간의 수치를 하나의 시간 축에서 확인하세요.
+41 339 320 48	id=timeline.moduleOff.action role=button label=켜기 actionable=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+16 128 126 50	text=타임라인
+16 128 126 50	text=타임라인 lines=1
+152 252 98 25	text=타임라인 켜기 lines=1
+32 285 338 42	text=질환, 용량 변경을 포함한 약, 그리고 수년간의 수치를 하나의 시간 축에서 확인하세요. lines=2
+185 351 32 25	text=켜기 lines=1

@@ -52,6 +52,7 @@ class OverviewLogoutTest {
         "DailyBriefingStore.revalidationDelays" to "how long it waits, holds nothing of an account",
         "DashboardLayoutStore.writeGeneration" to "counts the saves; the sign-out counts as well, so a save on its way lands nowhere",
         "CoachConversationStore.turn" to "counts the turns; the sign-out counts as well, so an answer on its way lands nowhere",
+        "DailyDigestStore.generation" to "counts the accounts; an answer on its way to the one before lands nowhere",
         "TimelineStore.values" to "the lines are a choice of this phone, as on iOS",
         "TimelineStore.hiddenLanes" to "the same",
     )
@@ -141,6 +142,7 @@ class OverviewLogoutTest {
         type == Boolean::class.java -> !(value as Boolean)
         type == Int::class.java -> (value as Int) + 1
         type == Int::class.javaObjectType -> 1
+        type == Long::class.java -> (value as Long) + 1
         type == String::class.java -> "somebody"
         type == Instant::class.java -> Instant.EPOCH
         type == File::class.java -> File("somebody")

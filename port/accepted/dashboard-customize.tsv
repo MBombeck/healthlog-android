@@ -1,0 +1,256 @@
+# englishDark
+0 0 402 874	id=dashboard.customize.list role=other
+16 136 370 15	role=staticText label=Pinned heading=True
+32 167 282 44	id=dashboard.customize.bp role=staticText label=Blood pressure
+253 175 61 28	role=switch label=Blood pressure value=1 actionable=True
+32 227 282 44	id=dashboard.customize.weight role=staticText label=Weight
+253 235 61 28	role=switch label=Weight value=1 actionable=True
+32 287 282 44	id=dashboard.customize.medications role=staticText label=Medications, Intake and adherence
+253 295 61 28	role=switch label=Medications value=1 actionable=True
+32 347 282 44	id=dashboard.customize.sleep role=staticText label=Sleep
+253 355 61 28	role=switch label=Sleep value=1 actionable=True
+32 407 282 44	id=dashboard.customize.steps role=staticText label=Steps
+253 415 61 28	role=switch label=Steps value=1 actionable=True
+16 483 370 15	role=staticText label=Hidden heading=True
+32 515 338 44	id=dashboard.customize.pulse role=staticText label=Pulse
+309 523 61 28	role=switch label=Pulse value=0 actionable=True
+32 575 338 44	id=dashboard.customize.bodyFat role=staticText label=Body fat
+309 583 61 28	role=switch label=Body fat value=0 actionable=True
+32 651 338 44	id=dashboard.customize.reset role=button label=Reset to default actionable=True
+182 74 39 20	role=staticText label=Tiles heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+16 136 370 15	text=Pinned lines=1
+70 180 106 18	text=Blood pressure lines=1
+70 240 50 18	text=Weight lines=1
+70 292 86 18	text=Medications lines=1
+70 312 122 14	text=Intake and adherence lines=1
+70 360 40 18	text=Sleep lines=1
+70 420 40 18	text=Steps lines=1
+16 483 370 15	text=Hidden lines=1
+70 528 39 18	text=Pulse lines=1
+70 588 59 18	text=Body fat lines=1
+32 664 111 18	text=Reset to default lines=1
+182 74 39 20	text=Tiles lines=1
+# germanLargestFont
+0 0 402 874	id=dashboard.customize.list role=other
+16 136 370 30	role=staticText label=Festgepinnt heading=True
+32 182 282 101	id=dashboard.customize.bp role=staticText label=Blutdruck
+32 255 61 28	role=switch label=Blutdruck value=1 actionable=True
+32 299 282 102	id=dashboard.customize.weight role=staticText label=Gewicht
+32 373 61 28	role=switch label=Gewicht value=1 actionable=True
+32 417 282 164	id=dashboard.customize.medications role=staticText label=Medikamente, Einnahme und Therapietreue
+32 553 61 28	role=switch label=Medikamente value=1 actionable=True
+32 597 282 104	id=dashboard.customize.sleep role=staticText label=Schlaf
+32 673 61 28	role=switch label=Schlaf value=1 actionable=True
+32 717 282 105	id=dashboard.customize.steps role=staticText label=Schritte
+32 794 61 28	role=switch label=Schritte value=1 actionable=True
+16 854 370 30	role=staticText label=Ausgeblendet heading=True
+32 900 338 98	id=dashboard.customize.pulse role=staticText label=Puls
+32 970 61 28	role=switch label=Puls value=0 actionable=True
+32 1014 338 103	id=dashboard.customize.bodyFat role=staticText label=Körperfett
+32 1089 61 28	role=switch label=Körperfett value=0 actionable=True
+32 1149 338 44	id=dashboard.customize.reset role=button label=Auf Standard zurücksetzen actionable=True
+168 74 65 20	role=staticText label=Kacheln heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+16 136 370 30	text=Festgepinnt lines=1
+32 219 116 32	text=Blutdruck lines=1
+32 337 99 32	text=Gewicht lines=1
+32 454 163 32	text=Medikamente lines=1
+32 488 282 61	text=Einnahme und Therapietreue lines=2
+32 637 76 32	text=Schlaf lines=1
+32 758 93 32	text=Schritte lines=1
+16 854 370 30	text=Ausgeblendet lines=1
+32 934 51 32	text=Puls lines=1
+32 1053 121 32	text=Körperfett lines=1
+32 1155 325 32	text=Auf Standard zurücksetzen lines=1
+168 74 65 20	text=Kacheln lines=1
+# germanLight
+0 0 402 874	id=dashboard.customize.list role=other
+16 136 370 15	role=staticText label=Festgepinnt heading=True
+32 167 282 44	id=dashboard.customize.weight role=staticText label=Gewicht
+253 175 61 28	role=switch label=Gewicht value=1 actionable=True
+32 227 282 44	id=dashboard.customize.bp role=staticText label=Blutdruck
+253 235 61 28	role=switch label=Blutdruck value=1 actionable=True
+32 287 282 44	id=dashboard.customize.pulse role=staticText label=Puls
+253 295 61 28	role=switch label=Puls value=1 actionable=True
+32 347 282 44	id=dashboard.customize.bodyFat role=staticText label=Körperfett
+253 355 61 28	role=switch label=Körperfett value=1 actionable=True
+32 407 282 44	id=dashboard.customize.mood role=staticText label=Stimmung
+253 415 61 28	role=switch label=Stimmung value=1 actionable=True
+32 467 282 44	id=dashboard.customize.medications role=staticText label=Medikamente, Einnahme und Therapietreue
+253 475 61 28	role=switch label=Medikamente value=1 actionable=True
+32 527 282 44	id=dashboard.customize.sleep role=staticText label=Schlaf
+253 535 61 28	role=switch label=Schlaf value=1 actionable=True
+32 587 282 44	id=dashboard.customize.steps role=staticText label=Schritte
+253 595 61 28	role=switch label=Schritte value=1 actionable=True
+32 647 282 44	id=dashboard.customize.glucose role=staticText label=Blutzucker
+253 655 61 28	role=switch label=Blutzucker value=1 actionable=True
+32 707 282 44	id=dashboard.customize.totalBodyWater role=staticText label=Gesamtkörperwasser
+253 715 61 28	role=switch label=Gesamtkörperwasser value=1 actionable=True
+32 767 282 44	id=dashboard.customize.boneMass role=staticText label=Knochenmasse
+253 775 61 28	role=switch label=Knochenmasse value=1 actionable=True
+32 827 282 44	id=dashboard.customize.oxygenSaturation role=staticText label=Sauerstoffsättigung
+253 835 61 28	role=switch label=Sauerstoffsättigung value=1 actionable=True
+32 887 282 44	id=dashboard.customize.vo2Max role=staticText label=VO₂max, Cardio-Fitness-Trend
+253 895 61 28	role=switch label=VO₂max value=1 actionable=True
+32 947 282 44	id=dashboard.customize.restingHeartRate role=staticText label=Ruhepuls
+253 955 61 28	role=switch label=Ruhepuls value=1 actionable=True
+32 1007 282 44	id=dashboard.customize.hrv role=staticText label=Herzfrequenzvariabilität (SDNN)
+253 1015 61 28	role=switch label=Herzfrequenzvariabilität (SDNN) value=1 actionable=True
+32 1067 282 44	id=dashboard.customize.bodyTemperature role=staticText label=Körpertemperatur
+253 1075 61 28	role=switch label=Körpertemperatur value=1 actionable=True
+32 1127 282 44	id=dashboard.customize.walkingSpeed role=staticText label=Gehgeschwindigkeit
+253 1135 61 28	role=switch label=Gehgeschwindigkeit value=1 actionable=True
+32 1187 282 44	id=dashboard.customize.walkingAsymmetry role=staticText label=Gang-Asymmetrie
+253 1195 61 28	role=switch label=Gang-Asymmetrie value=1 actionable=True
+32 1247 282 44	id=dashboard.customize.walkingStepLength role=staticText label=Schrittlänge
+253 1255 61 28	role=switch label=Schrittlänge value=1 actionable=True
+32 1307 282 44	id=dashboard.customize.bmi role=staticText label=Body-Mass-Index
+253 1315 61 28	role=switch label=Body-Mass-Index value=1 actionable=True
+32 1367 282 44	id=dashboard.customize.walkingDoubleSupport role=staticText label=Gang-Doppelstand
+253 1375 61 28	role=switch label=Gang-Doppelstand value=1 actionable=True
+32 1427 282 44	id=dashboard.customize.respiratoryRate role=staticText label=Atemfrequenz
+253 1435 61 28	role=switch label=Atemfrequenz value=1 actionable=True
+32 1487 282 44	id=dashboard.customize.audioExposureEnvironment role=staticText label=Lärmbelastung (Umgebung)
+253 1495 61 28	role=switch label=Lärmbelastung (Umgebung) value=1 actionable=True
+32 1547 282 44	id=dashboard.customize.audioExposureHeadphone role=staticText label=Lärmbelastung (Kopfhörer)
+253 1555 61 28	role=switch label=Lärmbelastung (Kopfhörer) value=1 actionable=True
+32 1607 282 44	id=dashboard.customize.painNRS role=staticText label=Schmerz (0-10)
+253 1615 61 28	role=switch label=Schmerz (0-10) value=1 actionable=True
+32 1667 282 44	id=dashboard.customize.gripStrength role=staticText label=Griffstärke
+253 1675 61 28	role=switch label=Griffstärke value=1 actionable=True
+32 1727 282 44	id=dashboard.customize.waistCircumference role=staticText label=Taillenumfang
+253 1735 61 28	role=switch label=Taillenumfang value=1 actionable=True
+32 1787 282 44	id=dashboard.customize.waistToHeight role=staticText label=Taille-Größe-Verhältnis
+253 1795 61 28	role=switch label=Taille-Größe-Verhältnis value=1 actionable=True
+32 1863 338 44	id=dashboard.customize.reset role=button label=Auf Standard zurücksetzen actionable=True
+168 74 65 20	role=staticText label=Kacheln heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+16 136 370 15	text=Festgepinnt lines=1
+70 180 58 18	text=Gewicht lines=1
+70 240 68 18	text=Blutdruck lines=1
+70 300 30 18	text=Puls lines=1
+70 360 72 18	text=Körperfett lines=1
+70 420 71 18	text=Stimmung lines=1
+70 472 96 18	text=Medikamente lines=1
+70 492 163 14	text=Einnahme und Therapietreue lines=1
+70 540 45 18	text=Schlaf lines=1
+70 600 55 18	text=Schritte lines=1
+70 660 75 18	text=Blutzucker lines=1
+70 720 151 18	text=Gesamtkörperwasser lines=1
+70 780 108 18	text=Knochenmasse lines=1
+70 840 139 18	text=Sauerstoffsättigung lines=1
+70 892 57 18	text=VO₂max lines=1
+70 912 120 14	text=Cardio-Fitness-Trend lines=1
+70 960 65 18	text=Ruhepuls lines=1
+70 1020 171 18	text=Herzfrequenzvariabilität (SDNN) lines=1
+70 1080 126 18	text=Körpertemperatur lines=1
+70 1140 143 18	text=Gehgeschwindigkeit lines=1
+70 1200 129 18	text=Gang-Asymmetrie lines=1
+70 1260 85 18	text=Schrittlänge lines=1
+70 1320 125 18	text=Body-Mass-Index lines=1
+70 1380 133 18	text=Gang-Doppelstand lines=1
+70 1440 100 18	text=Atemfrequenz lines=1
+70 1500 171 18	text=Lärmbelastung (Umgebung) lines=1
+70 1560 171 18	text=Lärmbelastung (Kopfhörer) lines=1
+70 1620 109 18	text=Schmerz (0-10) lines=1
+70 1680 75 18	text=Griffstärke lines=1
+70 1740 99 18	text=Taillenumfang lines=1
+70 1800 163 18	text=Taille-Größe-Verhältnis lines=1
+32 1876 192 18	text=Auf Standard zurücksetzen lines=1
+168 74 65 20	text=Kacheln lines=1
+# koreanLight
+0 0 402 874	id=dashboard.customize.list role=other
+16 136 370 19	role=staticText label=고정됨 heading=True
+32 171 282 44	id=dashboard.customize.weight role=staticText label=체중
+253 179 61 28	role=switch label=체중 value=1 actionable=True
+32 231 282 44	id=dashboard.customize.bp role=staticText label=혈압
+253 239 61 28	role=switch label=혈압 value=1 actionable=True
+32 291 282 44	id=dashboard.customize.pulse role=staticText label=맥박
+253 299 61 28	role=switch label=맥박 value=1 actionable=True
+32 351 282 44	id=dashboard.customize.bodyFat role=staticText label=체지방
+253 359 61 28	role=switch label=체지방 value=1 actionable=True
+32 411 282 44	id=dashboard.customize.mood role=staticText label=기분
+253 419 61 28	role=switch label=기분 value=1 actionable=True
+32 471 282 44	id=dashboard.customize.medications role=staticText label=복약, 오늘의 복약 순응도
+253 479 61 28	role=switch label=복약 value=1 actionable=True
+32 531 282 44	id=dashboard.customize.sleep role=staticText label=수면
+253 539 61 28	role=switch label=수면 value=1 actionable=True
+32 591 282 44	id=dashboard.customize.steps role=staticText label=걸음 수
+253 599 61 28	role=switch label=걸음 수 value=1 actionable=True
+32 651 282 44	id=dashboard.customize.glucose role=staticText label=혈당
+253 659 61 28	role=switch label=혈당 value=1 actionable=True
+32 711 282 44	id=dashboard.customize.totalBodyWater role=staticText label=체수분
+253 719 61 28	role=switch label=체수분 value=1 actionable=True
+32 771 282 44	id=dashboard.customize.boneMass role=staticText label=골량
+253 779 61 28	role=switch label=골량 value=1 actionable=True
+32 831 282 44	id=dashboard.customize.oxygenSaturation role=staticText label=산소포화도
+253 839 61 28	role=switch label=산소포화도 value=1 actionable=True
+32 891 282 44	id=dashboard.customize.vo2Max role=staticText label=VO₂ max, 심폐 체력 추이
+253 899 61 28	role=switch label=VO₂ max value=1 actionable=True
+32 951 282 44	id=dashboard.customize.restingHeartRate role=staticText label=안정 시 심박수
+253 959 61 28	role=switch label=안정 시 심박수 value=1 actionable=True
+32 1011 282 44	id=dashboard.customize.hrv role=staticText label=심박변이도 (SDNN)
+253 1019 61 28	role=switch label=심박변이도 (SDNN) value=1 actionable=True
+32 1071 282 44	id=dashboard.customize.bodyTemperature role=staticText label=체온
+253 1079 61 28	role=switch label=체온 value=1 actionable=True
+32 1131 282 44	id=dashboard.customize.walkingSpeed role=staticText label=보행 속도
+253 1139 61 28	role=switch label=보행 속도 value=1 actionable=True
+32 1191 282 44	id=dashboard.customize.walkingAsymmetry role=staticText label=보행 비대칭
+253 1199 61 28	role=switch label=보행 비대칭 value=1 actionable=True
+32 1251 282 44	id=dashboard.customize.walkingStepLength role=staticText label=보폭
+253 1259 61 28	role=switch label=보폭 value=1 actionable=True
+32 1311 282 44	id=dashboard.customize.bmi role=staticText label=체질량지수
+253 1319 61 28	role=switch label=체질량지수 value=1 actionable=True
+32 1371 282 44	id=dashboard.customize.walkingDoubleSupport role=staticText label=보행 이중 지지
+253 1379 61 28	role=switch label=보행 이중 지지 value=1 actionable=True
+32 1431 282 44	id=dashboard.customize.respiratoryRate role=staticText label=호흡수
+253 1439 61 28	role=switch label=호흡수 value=1 actionable=True
+32 1491 282 44	id=dashboard.customize.audioExposureEnvironment role=staticText label=소음 노출 (주변)
+253 1499 61 28	role=switch label=소음 노출 (주변) value=1 actionable=True
+32 1551 282 44	id=dashboard.customize.audioExposureHeadphone role=staticText label=소음 노출 (헤드폰)
+253 1559 61 28	role=switch label=소음 노출 (헤드폰) value=1 actionable=True
+32 1611 282 44	id=dashboard.customize.painNRS role=staticText label=통증 (0-10)
+253 1619 61 28	role=switch label=통증 (0-10) value=1 actionable=True
+32 1671 282 44	id=dashboard.customize.gripStrength role=staticText label=악력
+253 1679 61 28	role=switch label=악력 value=1 actionable=True
+32 1731 282 44	id=dashboard.customize.waistCircumference role=staticText label=허리둘레
+253 1739 61 28	role=switch label=허리둘레 value=1 actionable=True
+32 1791 282 44	id=dashboard.customize.waistToHeight role=staticText label=허리-키 비율
+253 1799 61 28	role=switch label=허리-키 비율 value=1 actionable=True
+32 1867 338 44	id=dashboard.customize.reset role=button label=기본값으로 되돌리기 actionable=True
+185 71 32 25	role=staticText label=타일 heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+16 136 370 19	text=고정됨 lines=1
+70 182 28 22	text=체중 lines=1
+70 242 28 22	text=혈압 lines=1
+70 302 28 22	text=맥박 lines=1
+70 362 42 22	text=체지방 lines=1
+70 422 28 22	text=기분 lines=1
+70 472 28 22	text=복약 lines=1
+70 496 97 18	text=오늘의 복약 순응도 lines=1
+70 542 28 22	text=수면 lines=1
+70 602 46 22	text=걸음 수 lines=1
+70 662 28 22	text=혈당 lines=1
+70 722 42 22	text=체수분 lines=1
+70 782 28 22	text=골량 lines=1
+70 842 69 22	text=산소포화도 lines=1
+70 894 61 18	text=VO₂ max lines=1
+70 914 74 18	text=심폐 체력 추이 lines=1
+70 962 91 22	text=안정 시 심박수 lines=1
+70 1022 126 22	text=심박변이도 (SDNN) lines=1
+70 1082 28 22	text=체온 lines=1
+70 1142 59 22	text=보행 속도 lines=1
+70 1202 73 22	text=보행 비대칭 lines=1
+70 1262 28 22	text=보폭 lines=1
+70 1322 69 22	text=체질량지수 lines=1
+70 1382 91 22	text=보행 이중 지지 lines=1
+70 1442 42 22	text=호흡수 lines=1
+70 1502 102 22	text=소음 노출 (주변) lines=1
+70 1562 115 22	text=소음 노출 (헤드폰) lines=1
+70 1622 74 22	text=통증 (0-10) lines=1
+70 1682 28 22	text=악력 lines=1
+70 1742 55 22	text=허리둘레 lines=1
+70 1802 79 22	text=허리-키 비율 lines=1
+32 1878 128 22	text=기본값으로 되돌리기 lines=1
+185 71 32 25	text=타일 lines=1

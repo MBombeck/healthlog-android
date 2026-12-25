@@ -1,0 +1,92 @@
+# englishDark
+40 356 322 44	id=settings.heroItems.coach_checkin role=button label=Coach check-ins actionable=True
+40 416 322 44	id=settings.heroItems.dose_window role=button label=Medication doses actionable=True
+40 476 322 44	id=settings.heroItems.preventive_care role=button label=Care actionable=True
+40 536 322 44	id=settings.heroItems.sync_issue role=button label=Connection problems actionable=True
+40 596 322 44	id=settings.heroItems.milestone role=button label=Milestones actionable=True
+40 656 322 44	id=settings.heroItems.ecg_new_recording role=button label=New ECG recordings actionable=True
+40 716 322 44	id=settings.heroItems.tension_window role=button label=Tension windows actionable=True
+40 776 322 44	id=settings.heroItems.same_time_baseline role=button label=Same-time activity actionable=True
+24 852 311 14	id=settings.heroItems.emptyNote role=staticText label=With nothing selected, Home shows no highlights at all.
+135 293 131 20	role=staticText label=Today highlights heading=True
+24 282 44 44	id=hl.sheet.close role=button label=Cancel actionable=True
+334 282 44 44	id=hl.sheet.confirm role=button label=Save actionable=True
+76 369 118 18	text=Coach check-ins lines=1
+76 429 125 18	text=Medication doses lines=1
+76 489 34 18	text=Care lines=1
+76 549 150 18	text=Connection problems lines=1
+76 609 77 18	text=Milestones lines=1
+76 669 146 18	text=New ECG recordings lines=1
+76 729 121 18	text=Tension windows lines=1
+76 789 133 18	text=Same-time activity lines=1
+24 852 311 14	text=With nothing selected, Home shows no highlights at all. lines=1
+135 293 131 20	text=Today highlights lines=1
+# germanLargestFont
+40 261 322 44	id=settings.heroItems.coach_checkin role=button label=Coach-Check-ins actionable=True
+40 321 322 44	id=settings.heroItems.dose_window role=button label=Medikamentendosen actionable=True
+40 381 322 44	id=settings.heroItems.preventive_care role=button label=Vorsorge actionable=True
+40 441 322 44	id=settings.heroItems.sync_issue role=button label=Verbindungsprobleme actionable=True
+40 501 322 44	id=settings.heroItems.milestone role=button label=Meilensteine actionable=True
+40 561 322 68	id=settings.heroItems.ecg_new_recording role=button label=Neue EKG-Aufzeichnungen actionable=True
+40 645 322 44	id=settings.heroItems.tension_window role=button label=Anspannungsphasen actionable=True
+40 705 322 68	id=settings.heroItems.same_time_baseline role=button label=Aktivität zur gleichen Tageszeit actionable=True
+24 805 354 61	id=settings.heroItems.emptyNote role=staticText label=Ohne Auswahl zeigt das Dashboard gar keine Highlights.
+161 198 81 20	role=staticText label=Highlights heading=True
+24 187 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
+334 187 44 44	id=hl.sheet.confirm role=button label=Speichern actionable=True
+92 267 213 32	text=Coach-Check-ins lines=1
+92 327 252 32	text=Medikamentendosen lines=1
+92 387 108 32	text=Vorsorge lines=1
+92 447 264 32	text=Verbindungsprobleme lines=1
+92 507 152 32	text=Meilensteine lines=1
+92 561 270 68	text=Neue EKG-Aufzeichnungen lines=2
+92 651 253 32	text=Anspannungsphasen lines=1
+92 705 270 68	text=Aktivität zur gleichen Tageszeit lines=2
+24 805 354 61	text=Ohne Auswahl zeigt das Dashboard gar keine Highlights. lines=2
+161 198 81 20	text=Highlights lines=1
+# germanLight
+40 356 322 44	id=settings.heroItems.coach_checkin role=button label=Coach-Check-ins actionable=True
+40 416 322 44	id=settings.heroItems.dose_window role=button label=Medikamentendosen actionable=True
+40 476 322 44	id=settings.heroItems.preventive_care role=button label=Vorsorge actionable=True
+40 536 322 44	id=settings.heroItems.sync_issue role=button label=Verbindungsprobleme actionable=True
+40 596 322 44	id=settings.heroItems.milestone role=button label=Meilensteine actionable=True
+40 656 322 44	id=settings.heroItems.ecg_new_recording role=button label=Neue EKG-Aufzeichnungen actionable=True
+40 716 322 44	id=settings.heroItems.tension_window role=button label=Anspannungsphasen actionable=True
+40 776 322 44	id=settings.heroItems.same_time_baseline role=button label=Aktivität zur gleichen Tageszeit actionable=True
+24 852 319 14	id=settings.heroItems.emptyNote role=staticText label=Ohne Auswahl zeigt das Dashboard gar keine Highlights.
+161 293 81 20	role=staticText label=Highlights heading=True
+24 282 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
+334 282 44 44	id=hl.sheet.confirm role=button label=Speichern actionable=True
+76 369 123 18	text=Coach-Check-ins lines=1
+76 429 148 18	text=Medikamentendosen lines=1
+76 489 64 18	text=Vorsorge lines=1
+76 549 156 18	text=Verbindungsprobleme lines=1
+76 609 90 18	text=Meilensteine lines=1
+76 669 192 18	text=Neue EKG-Aufzeichnungen lines=1
+76 729 148 18	text=Anspannungsphasen lines=1
+76 789 221 18	text=Aktivität zur gleichen Tageszeit lines=1
+24 852 319 14	text=Ohne Auswahl zeigt das Dashboard gar keine Highlights. lines=1
+161 293 81 20	text=Highlights lines=1
+# koreanLight
+40 352 322 44	id=settings.heroItems.coach_checkin role=button label=코치 체크인 actionable=True
+40 412 322 44	id=settings.heroItems.dose_window role=button label=약 복용 actionable=True
+40 472 322 44	id=settings.heroItems.preventive_care role=button label=건강검진 actionable=True
+40 532 322 44	id=settings.heroItems.sync_issue role=button label=연결 문제 actionable=True
+40 592 322 44	id=settings.heroItems.milestone role=button label=마일스톤 actionable=True
+40 652 322 44	id=settings.heroItems.ecg_new_recording role=button label=새 ECG 기록 actionable=True
+40 712 322 44	id=settings.heroItems.tension_window role=button label=긴장 구간 actionable=True
+40 772 322 44	id=settings.heroItems.same_time_baseline role=button label=같은 시간대 활동 actionable=True
+24 848 341 18	id=settings.heroItems.emptyNote role=staticText label=아무것도 선택하지 않으면 홈 화면에 하이라이트가 표시되지 않아요.
+136 287 130 25	role=staticText label=오늘의 하이라이트 heading=True
+24 278 44 44	id=hl.sheet.close role=button label=취소 actionable=True
+334 278 44 44	id=hl.sheet.confirm role=button label=저장 actionable=True
+76 363 73 22	text=코치 체크인 lines=1
+76 423 46 22	text=약 복용 lines=1
+76 483 55 22	text=건강검진 lines=1
+76 543 59 22	text=연결 문제 lines=1
+76 603 55 22	text=마일스톤 lines=1
+76 663 80 22	text=새 ECG 기록 lines=1
+76 723 59 22	text=긴장 구간 lines=1
+76 783 105 22	text=같은 시간대 활동 lines=1
+24 848 341 18	text=아무것도 선택하지 않으면 홈 화면에 하이라이트가 표시되지 않아요. lines=1
+136 287 130 25	text=오늘의 하이라이트 lines=1

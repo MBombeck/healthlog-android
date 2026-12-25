@@ -1,0 +1,36 @@
+# englishDark
+24 519 354 144	id=dashboard.intakesSheet.empty role=other
+92 581 219 20	role=staticText label=No intakes scheduled today heading=True
+40 609 322 38	role=staticText label=Add an entry in the Medications tab to see reminders here.
+130 465 142 20	role=staticText label=Upcoming intakes heading=True
+24 453 44 44	id=hl.sheet.close role=button label=Close actionable=True
+92 581 219 20	text=No intakes scheduled today lines=1
+40 609 322 38	text=Add an entry in the Medications tab to see reminders here. lines=2
+130 465 142 20	text=Upcoming intakes lines=1
+# germanLargestFont
+24 519 354 298	id=dashboard.intakesSheet.empty role=other
+40 581 322 72	role=staticText label=Heute keine Einnahmen geplant heading=True
+40 661 322 140	role=staticText label=Lege im Medikamente-Tab einen Eintrag an, um Erinnerungen hier zu sehen.
+122 465 158 20	role=staticText label=Nächste Einnahmen heading=True
+24 453 44 44	id=hl.sheet.close role=button label=Schließen actionable=True
+40 581 322 72	text=Heute keine Einnahmen geplant lines=2
+40 661 322 140	text=Lege im Medikamente-Tab einen Eintrag an, um Erinnerungen hier zu sehen. lines=4
+122 465 158 20	text=Nächste Einnahmen lines=1
+# germanLight
+24 519 354 144	id=dashboard.intakesSheet.empty role=other
+77 581 249 20	role=staticText label=Heute keine Einnahmen geplant heading=True
+40 609 322 38	role=staticText label=Lege im Medikamente-Tab einen Eintrag an, um Erinnerungen hier zu sehen.
+122 465 158 20	role=staticText label=Nächste Einnahmen heading=True
+24 453 44 44	id=hl.sheet.close role=button label=Schließen actionable=True
+77 581 249 20	text=Heute keine Einnahmen geplant lines=1
+40 609 322 38	text=Lege im Medikamente-Tab einen Eintrag an, um Erinnerungen hier zu sehen. lines=2
+122 465 158 20	text=Nächste Einnahmen lines=1
+# koreanLight
+24 519 354 133	id=dashboard.intakesSheet.empty role=other
+125 581 153 25	role=staticText label=오늘 예정된 복용 없음 heading=True
+44 614 315 22	role=staticText label=약 탭에서 항목을 추가하면 여기에 알림이 표시돼요.
+160 462 83 25	role=staticText label=예정된 복용 heading=True
+24 453 44 44	id=hl.sheet.close role=button label=닫기 actionable=True
+125 581 153 25	text=오늘 예정된 복용 없음 lines=1
+44 614 315 22	text=약 탭에서 항목을 추가하면 여기에 알림이 표시돼요. lines=1
+160 462 83 25	text=예정된 복용 lines=1

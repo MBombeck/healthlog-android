@@ -1,0 +1,196 @@
+# englishDark
+32 144 338 18	role=staticText label=Personalization heading=True
+32 186 338 34	id=settings.dashboard.appearancePicker role=other
+32 195 241 18	role=staticText label=Light or dark
+305 193 53 20	role=button label=Light or dark value=Dark actionable=True
+32 237 338 34	id=settings.dashboard.complianceHeatmapWeeksPicker role=other
+32 246 207 18	role=staticText label=Compliance heatmap
+271 244 87 20	role=button label=Compliance heatmap value=12 weeks actionable=True
+32 319 338 18	role=staticText label=Customize heading=True
+32 357 338 44	id=settings.dashboard.todayCardVisibleToggle role=switch label=Show the scores value=1 actionable=True
+32 417 338 44	id=settings.dashboard.customizeRow role=button label=Dashboard tiles actionable=True
+32 477 338 44	id=settings.dashboard.heroRingsRow role=button label=Score rings, On Home, in your order actionable=True
+32 537 338 44	id=settings.dashboard.heroItemsRow role=button label=To do today, Choose which item types can appear in “To do today”. actionable=True
+32 597 338 44	id=settings.dashboard.insightsCustomizeRow role=button label=Insights sections actionable=True
+152 74 97 20	role=staticText label=Appearance heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+8 437 386 429	id=settings.dashboard.heroRings.list role=other
+24 527 354 15	role=staticText label=On Home heading=True
+40 558 266 44	id=settings.dashboard.heroRings.HEALTH_SCORE role=switch label=Health score value=1 actionable=True
+40 618 266 44	id=settings.dashboard.heroRings.SLEEP_SCORE role=switch label=Sleep score value=1 actionable=True
+40 678 266 44	id=settings.dashboard.heroRings.READINESS role=switch label=Readiness value=1 actionable=True
+24 754 354 15	role=staticText label=Hidden heading=True
+40 786 322 44	id=settings.dashboard.heroRings.RECOVERY_SCORE role=switch label=Recovery value=0 actionable=True
+40 846 322 44	id=settings.dashboard.heroRings.MED_COMPLIANCE role=switch label=Medication value=0 actionable=True
+155 465 91 20	role=staticText label=Score rings heading=True
+24 453 44 44	id=hl.sheet.close role=button label=Cancel actionable=True
+334 453 44 44	id=hl.sheet.confirm role=button label=Save actionable=True
+32 144 338 18	text=Personalization lines=1
+32 195 241 18	text=Light or dark lines=1
+305 193 37 20	text=Dark lines=1
+32 246 207 18	text=Compliance heatmap lines=1
+271 244 70 20	text=12 weeks lines=1
+32 319 338 18	text=Customize lines=1
+32 370 117 18	text=Show the scores lines=1
+32 430 110 18	text=Dashboard tiles lines=1
+32 482 80 18	text=Score rings lines=1
+32 502 133 14	text=On Home, in your order lines=1
+32 542 83 18	text=To do today lines=1
+32 562 306 14	text=Choose which item types can appear in “To do today”. lines=1
+32 610 118 18	text=Insights sections lines=1
+152 74 97 20	text=Appearance lines=1
+24 527 354 15	text=On Home lines=1
+40 571 89 18	text=Health score lines=1
+40 631 83 18	text=Sleep score lines=1
+40 691 73 18	text=Readiness lines=1
+24 754 354 15	text=Hidden lines=1
+40 799 66 18	text=Recovery lines=1
+40 859 79 18	text=Medication lines=1
+155 465 91 20	text=Score rings lines=1
+# germanLargestFont
+32 144 204 32	role=staticText label=Personalisierung heading=True
+32 201 338 85	id=settings.dashboard.appearancePicker role=other
+32 201 193 32	role=staticText label=Hell oder dunkel
+44 244 115 35	role=button label=Hell oder dunkel value=Dunkel actionable=True
+32 302 338 85	id=settings.dashboard.complianceHeatmapWeeksPicker role=other
+32 302 288 32	role=staticText label=Therapietreue-Heatmap
+44 345 165 35	role=button label=Therapietreue-Heatmap value=12 Wochen actionable=True
+32 435 122 32	role=staticText label=Anpassen heading=True
+32 487 338 44	id=settings.dashboard.todayCardVisibleToggle role=switch label=Scores anzeigen value=1 actionable=True
+32 547 338 44	id=settings.dashboard.customizeRow role=button label=Dashboard-Kacheln actionable=True
+32 607 338 95	id=settings.dashboard.heroRingsRow role=button label=Ringe, Auf der Startseite, in deiner Reihenfolge actionable=True
+32 718 338 127	id=settings.dashboard.heroItemsRow role=button label=Heute zu tun, Wähle aus, welche Eintragstypen unter „Heute zu tun“ erscheinen. actionable=True
+32 861 338 44	id=settings.dashboard.insightsCustomizeRow role=button label=Insights-Bereiche actionable=True
+161 74 80 20	role=staticText label=Aussehen heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+8 437 386 429	id=settings.dashboard.heroRings.list role=other
+24 527 354 30	role=staticText label=Auf der Startseite heading=True
+40 573 266 68	id=settings.dashboard.heroRings.HEALTH_SCORE role=switch label=Gesundheitsscore value=1 actionable=True
+40 657 266 44	id=settings.dashboard.heroRings.SLEEP_SCORE role=switch label=Schlafscore value=1 actionable=True
+40 717 266 44	id=settings.dashboard.heroRings.READINESS role=switch label=Bereitschaft value=1 actionable=True
+24 793 354 30	role=staticText label=Ausgeblendet heading=True
+40 839 322 44	id=settings.dashboard.heroRings.RECOVERY_SCORE role=switch label=Erholung value=0 actionable=True
+40 899 322 44	id=settings.dashboard.heroRings.MED_COMPLIANCE role=switch label=Medikament value=0 actionable=True
+178 465 45 20	role=staticText label=Ringe heading=True
+24 453 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
+334 453 44 44	id=hl.sheet.confirm role=button label=Speichern actionable=True
+32 144 204 32	text=Personalisierung lines=1
+32 201 193 32	text=Hell oder dunkel lines=1
+44 244 87 35	text=Dunkel lines=1
+32 302 288 32	text=Therapietreue-Heatmap lines=1
+44 345 137 35	text=12 Wochen lines=1
+32 435 122 32	text=Anpassen lines=1
+32 493 198 32	text=Scores anzeigen lines=1
+32 553 239 32	text=Dashboard-Kacheln lines=1
+32 607 68 32	text=Ringe lines=1
+32 642 307 61	text=Auf der Startseite, in deiner Reihenfolge lines=2
+32 718 153 32	text=Heute zu tun lines=1
+32 753 307 93	text=Wähle aus, welche Eintragstypen unter „Heute zu tun“ erscheinen. lines=3
+32 867 211 32	text=Insights-Bereiche lines=1
+161 74 80 20	text=Aussehen lines=1
+24 527 354 30	text=Auf der Startseite lines=1
+40 573 193 68	text=Gesundheitsscore lines=2
+40 663 142 32	text=Schlafscore lines=1
+40 723 144 32	text=Bereitschaft lines=1
+24 793 354 30	text=Ausgeblendet lines=1
+40 845 107 32	text=Erholung lines=1
+40 905 149 32	text=Medikament lines=1
+178 465 45 20	text=Ringe lines=1
+# germanLight
+32 144 338 18	role=staticText label=Personalisierung heading=True
+32 186 338 34	id=settings.dashboard.appearancePicker role=other
+32 195 225 18	role=staticText label=Hell oder dunkel
+289 193 69 20	role=button label=Hell oder dunkel value=Dunkel actionable=True
+32 237 338 34	id=settings.dashboard.complianceHeatmapWeeksPicker role=other
+32 246 194 18	role=staticText label=Therapietreue-Heatmap
+258 244 100 20	role=button label=Therapietreue-Heatmap value=12 Wochen actionable=True
+32 319 338 18	role=staticText label=Anpassen heading=True
+32 357 338 44	id=settings.dashboard.todayCardVisibleToggle role=switch label=Scores anzeigen value=1 actionable=True
+32 417 338 44	id=settings.dashboard.customizeRow role=button label=Dashboard-Kacheln actionable=True
+32 477 338 44	id=settings.dashboard.heroRingsRow role=button label=Ringe, Auf der Startseite, in deiner Reihenfolge actionable=True
+32 537 338 50	id=settings.dashboard.heroItemsRow role=button label=Heute zu tun, Wähle aus, welche Eintragstypen unter „Heute zu tun“ erscheinen. actionable=True
+32 604 338 44	id=settings.dashboard.insightsCustomizeRow role=button label=Insights-Bereiche actionable=True
+161 74 80 20	role=staticText label=Aussehen heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+8 437 386 429	id=settings.dashboard.heroRings.list role=other
+24 527 354 15	role=staticText label=Auf der Startseite heading=True
+40 558 266 44	id=settings.dashboard.heroRings.HEALTH_SCORE role=switch label=Gesundheitsscore value=1 actionable=True
+40 618 266 44	id=settings.dashboard.heroRings.SLEEP_SCORE role=switch label=Schlafscore value=1 actionable=True
+40 678 266 44	id=settings.dashboard.heroRings.READINESS role=switch label=Bereitschaft value=1 actionable=True
+24 754 354 15	role=staticText label=Ausgeblendet heading=True
+40 786 322 44	id=settings.dashboard.heroRings.RECOVERY_SCORE role=switch label=Erholung value=0 actionable=True
+40 846 322 44	id=settings.dashboard.heroRings.MED_COMPLIANCE role=switch label=Medikament value=0 actionable=True
+178 465 45 20	role=staticText label=Ringe heading=True
+24 453 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
+334 453 44 44	id=hl.sheet.confirm role=button label=Speichern actionable=True
+32 144 338 18	text=Personalisierung lines=1
+32 195 225 18	text=Hell oder dunkel lines=1
+289 193 53 20	text=Dunkel lines=1
+32 246 194 18	text=Therapietreue-Heatmap lines=1
+258 244 84 20	text=12 Wochen lines=1
+32 319 338 18	text=Anpassen lines=1
+32 370 117 18	text=Scores anzeigen lines=1
+32 430 140 18	text=Dashboard-Kacheln lines=1
+32 482 40 18	text=Ringe lines=1
+32 502 224 14	text=Auf der Startseite, in deiner Reihenfolge lines=1
+32 537 90 18	text=Heute zu tun lines=1
+32 557 315 30	text=Wähle aus, welche Eintragstypen unter „Heute zu tun“ erscheinen. lines=2
+32 617 124 18	text=Insights-Bereiche lines=1
+161 74 80 20	text=Aussehen lines=1
+24 527 354 15	text=Auf der Startseite lines=1
+40 571 127 18	text=Gesundheitsscore lines=1
+40 631 84 18	text=Schlafscore lines=1
+40 691 85 18	text=Bereitschaft lines=1
+24 754 354 15	text=Ausgeblendet lines=1
+40 799 63 18	text=Erholung lines=1
+40 859 87 18	text=Medikament lines=1
+178 465 45 20	text=Ringe lines=1
+# koreanLight
+32 144 338 22	role=staticText label=개인 맞춤 heading=True
+32 190 338 39	id=settings.dashboard.appearancePicker role=other
+32 200 246 22	role=staticText label=라이트 또는 다크
+310 197 48 25	role=button label=라이트 또는 다크 value=다크 actionable=True
+32 245 338 39	id=settings.dashboard.complianceHeatmapWeeksPicker role=other
+32 255 245 22	role=staticText label=복약 순응도 히트맵
+309 252 49 25	role=button label=복약 순응도 히트맵 value=12주 actionable=True
+32 332 338 22	role=staticText label=사용자화 heading=True
+32 375 338 44	id=settings.dashboard.todayCardVisibleToggle role=switch label=점수 표시 value=1 actionable=True
+32 435 338 44	id=settings.dashboard.customizeRow role=button label=대시보드 타일 actionable=True
+32 495 338 44	id=settings.dashboard.heroRingsRow role=button label=점수 링, 홈에 원하는 순서로 actionable=True
+32 555 338 44	id=settings.dashboard.heroItemsRow role=button label=오늘 할 일, 오늘 할 일에 표시할 항목 유형을 선택하세요. actionable=True
+32 615 338 44	id=settings.dashboard.insightsCustomizeRow role=button label=Insights 섹션 actionable=True
+167 71 67 25	role=staticText label=화면 구성 heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+8 437 386 429	id=settings.dashboard.heroRings.list role=other
+24 527 354 19	role=staticText label=홈에 표시 heading=True
+40 562 266 44	id=settings.dashboard.heroRings.HEALTH_SCORE role=switch label=건강 점수 value=1 actionable=True
+40 622 266 44	id=settings.dashboard.heroRings.SLEEP_SCORE role=switch label=수면 점수 value=1 actionable=True
+40 682 266 44	id=settings.dashboard.heroRings.READINESS role=switch label=준비도 value=1 actionable=True
+24 758 354 19	role=staticText label=숨김 heading=True
+40 792 322 44	id=settings.dashboard.heroRings.RECOVERY_SCORE role=switch label=회복 value=0 actionable=True
+40 852 322 44	id=settings.dashboard.heroRings.MED_COMPLIANCE role=switch label=약 value=0 actionable=True
+175 462 51 25	role=staticText label=점수 링 heading=True
+24 453 44 44	id=hl.sheet.close role=button label=취소 actionable=True
+334 453 44 44	id=hl.sheet.confirm role=button label=저장 actionable=True
+32 144 338 22	text=개인 맞춤 lines=1
+32 200 246 22	text=라이트 또는 다크 lines=1
+310 197 32 25	text=다크 lines=1
+32 255 245 22	text=복약 순응도 히트맵 lines=1
+309 252 32 25	text=12주 lines=1
+32 332 338 22	text=사용자화 lines=1
+32 386 59 22	text=점수 표시 lines=1
+32 446 87 22	text=대시보드 타일 lines=1
+32 496 46 22	text=점수 링 lines=1
+32 520 97 18	text=홈에 원하는 순서로 lines=1
+32 556 63 22	text=오늘 할 일 lines=1
+32 580 226 18	text=오늘 할 일에 표시할 항목 유형을 선택하세요. lines=1
+32 626 87 22	text=Insights 섹션 lines=1
+167 71 67 25	text=화면 구성 lines=1
+24 527 354 19	text=홈에 표시 lines=1
+40 573 59 22	text=건강 점수 lines=1
+40 633 59 22	text=수면 점수 lines=1
+40 693 42 22	text=준비도 lines=1
+24 758 354 19	text=숨김 lines=1
+40 803 28 22	text=회복 lines=1
+40 863 14 22	text=약 lines=1
+175 462 51 25	text=점수 링 lines=1

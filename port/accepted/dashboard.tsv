@@ -1,0 +1,524 @@
+# englishDark
+0 0 402 874	id=dashboard.page role=other
+16 74 80 41	id=dashboard.greeting role=staticText label=Hallo heading=True
+16 117 112 18	role=staticText label=Monday, Nov 30
+342 74 44 44	id=dashboard.profile.avatar role=button label=Open account actionable=True
+16 151 370 409	id=dashboard.asks role=other label=To do today
+32 167 338 82	id=dashboard.asks.row.dose_window role=other actions=['Later']
+32 167 159 18	role=staticText label=Naproxen ist überfällig heading=True
+32 187 152 14	id=dashboard.asks.meta role=staticText label=250 mg, geplant für 08:00.
+210 205 76 44	id=hl.compactAction.secondary role=button label=Later, Naproxen ist überfällig actionable=True
+294 205 76 44	id=hl.compactAction.primary role=button label=Take, Naproxen ist überfällig actionable=True
+32 265 338 82	id=dashboard.asks.row.sleep_rating role=other actions=['Later']
+32 265 173 18	role=staticText label=Wie hast du geschlafen? heading=True
+32 285 146 14	id=dashboard.asks.meta role=staticText label=6 Std. 5 Min. letzte Nacht.
+210 303 76 44	id=hl.compactAction.secondary role=button label=Later, Wie hast du geschlafen? actionable=True
+294 303 76 44	id=hl.compactAction.primary role=button label=Answer, Wie hast du geschlafen? actionable=True
+32 363 338 82	id=dashboard.asks.row.preventive_care role=other actions=['Later']
+32 363 107 18	role=staticText label=Check-up fällig heading=True
+32 383 259 14	id=dashboard.asks.meta role=staticText label=Dein Bauchumfang ist seit zwei Wochen dran.
+210 402 76 44	id=hl.compactAction.secondary role=button label=Later, Check-up fällig actionable=True
+294 402 76 44	id=hl.compactAction.primary role=button label=Open, Check-up fällig actionable=True
+32 462 338 82	id=dashboard.asks.row.sync_issue role=other actions=['Later']
+32 462 167 18	role=staticText label=Withings neu verbinden heading=True
+32 482 200 14	id=dashboard.asks.meta role=staticText label=Seit gestern kommt nichts mehr an.
+210 500 76 44	id=hl.compactAction.secondary role=button label=Later, Withings neu verbinden actionable=True
+294 500 76 44	id=hl.compactAction.primary role=button label=Connect, Withings neu verbinden actionable=True
+16 576 370 142	id=dashboard.scores role=other
+32 592 107 110	id=dashboard.scores.health role=button label=Health score 78 of 100, good actionable=True
+147 592 107 110	id=dashboard.scores.sleep role=button label=Sleep score 64 of 100, fair actionable=True
+263 592 107 110	id=dashboard.scores.readiness role=button label=Readiness 81 of 100, good actionable=True
+16 734 370 651	id=dashboard.tiles role=other
+16 734 179 153	id=dashboard.tile.bloodPressure role=button label=Blood pressure: 128/82 mmHg. Trend stable. actionable=True
+207 734 179 153	id=dashboard.tile.weight role=button label=Weight: 78.4 kg. Trend falling, a good direction for you. actionable=True
+16 899 179 154	id=dashboard.tile.pulse role=button label=Pulse: 64 bpm. Trend stable. actionable=True
+207 899 179 154	id=dashboard.tile.sleep role=button label=Sleep: 6h 6m Trend falling actionable=True
+16 1065 179 154	id=dashboard.tile.steps role=button label=Steps: 4,210 Steps. Trend rising. actionable=True
+207 1065 179 154	id=dashboard.tile.mood role=button label=Mood: 4.0 . Trend rising. actionable=True
+16 1231 179 153	id=dashboard.tile.bodyMassIndex role=button label=Body mass index: 24.2 kg/m². Trend stable. actionable=True
+207 1231 179 153	id=dashboard.tile.bodyFat role=button label=Body fat: 19.4 %. Trend stable. actionable=True
+16 1401 370 1370	id=dashboard.charts role=other
+16 1401 370 157	id=dashboard.tile.bloodPressure role=button label=Blood pressure: 128/82 mmHg. Trend stable. actionable=True
+16 1573 370 157	id=dashboard.tile.weight role=button label=Weight: 78.4 kg. Trend falling, a good direction for you. actionable=True
+16 1747 370 158	id=dashboard.tile.bodyMassIndex role=button label=Body mass index: 24.2 kg/m². Trend stable. actionable=True
+16 1920 370 155	id=dashboard.tile.pulse role=button label=Pulse: 64 bpm. Trend stable. actionable=True
+16 2091 370 158	id=dashboard.tile.sleep role=button label=Sleep: 6h 6m Trend falling actionable=True
+16 2266 370 159	id=dashboard.tile.steps role=button label=Steps: 4,210 Steps. Trend rising. actionable=True
+16 2440 370 156	id=dashboard.tile.mood role=button label=Mood: 4.0 . Trend rising. actionable=True
+16 2613 370 158	id=dashboard.tile.bodyFat role=button label=Body fat: 19.4 %. Trend stable. actionable=True
+32 2794 338 44	id=dashboard.quickAction.customize role=button label=Customize dashboard actionable=True
+16 74 80 41	text=Hallo lines=1
+16 117 112 18	text=Monday, Nov 30 lines=1
+359 85 11 22	text=? lines=1
+32 167 159 18	text=Naproxen ist überfällig lines=1
+32 187 152 14	text=250 mg, geplant für 08:00. lines=1
+234 220 29 14	text=Later lines=1
+318 220 28 14	text=Take lines=1
+32 265 173 18	text=Wie hast du geschlafen? lines=1
+32 285 146 14	text=6 Std. 5 Min. letzte Nacht. lines=1
+234 318 29 14	text=Later lines=1
+310 318 45 14	text=Answer lines=1
+32 363 107 18	text=Check-up fällig lines=1
+32 383 259 14	text=Dein Bauchumfang ist seit zwei Wochen dran. lines=1
+234 417 29 14	text=Later lines=1
+316 417 32 14	text=Open lines=1
+32 462 167 18	text=Withings neu verbinden lines=1
+32 482 200 14	text=Seit gestern kommt nichts mehr an. lines=1
+234 515 29 14	text=Later lines=1
+307 515 50 14	text=Connect lines=1
+73 623 25 22	text=78 lines=1
+40 684 91 18	text=Health score lines=1
+189 623 25 22	text=64 lines=1
+178 684 46 18	text=Schlaf lines=1
+304 623 25 22	text=81 lines=1
+295 684 42 18	text=Bereit lines=1
+53 751 118 14	text=Blood pressure lines=1
+32 775 103 33	text=128/82 lines=1
+32 808 45 18	text=mmHg lines=1
+245 752 102 14	text=Weight lines=1
+223 776 63 33	text=78.4 lines=1
+223 809 17 18	text=kg lines=1
+54 916 117 14	text=Pulse lines=1
+32 938 37 33	text=64 lines=1
+32 972 31 18	text=bpm lines=1
+243 917 103 14	text=Sleep lines=1
+223 942 45 33	text=6.1 lines=1
+223 975 9 18	text=h lines=1
+50 1083 106 14	text=Steps lines=1
+32 1108 82 33	text=4,210 lines=1
+32 1141 39 18	text=Steps lines=1
+244 1082 103 14	text=Mood lines=1
+223 1106 45 33	text=4.0 lines=1
+223 1139 0 18	lines=1
+49 1249 122 14	text=Body mass index lines=1
+32 1273 63 33	text=24.2 lines=1
+32 1307 41 18	text=kg/m² lines=1
+237 1249 125 14	text=Body fat lines=1
+223 1273 63 33	text=19.4 lines=1
+223 1307 15 18	text=% lines=1
+53 1418 309 14	text=Blood pressure lines=1
+32 1442 103 33	text=128/82 lines=1
+139 1454 45 18	text=mmHg lines=1
+32 1527 4 14	text=  lines=1
+54 1591 293 14	text=Weight lines=1
+32 1615 63 33	text=78.4 lines=1
+99 1627 17 18	text=kg lines=1
+32 1700 4 14	text=  lines=1
+49 1765 313 14	text=Body mass index lines=1
+32 1789 63 33	text=24.2 lines=1
+99 1801 41 18	text=kg/m² lines=1
+32 1874 4 14	text=  lines=1
+54 1937 308 14	text=Pulse lines=1
+32 1960 37 33	text=64 lines=1
+73 1972 31 18	text=bpm lines=1
+32 2045 4 14	text=  lines=1
+52 2110 294 14	text=Sleep lines=1
+32 2134 45 33	text=6.1 lines=1
+81 2146 9 18	text=h lines=1
+32 2219 4 14	text=  lines=1
+50 2284 297 14	text=Steps lines=1
+32 2309 82 33	text=4,210 lines=1
+118 2321 39 18	text=Steps lines=1
+32 2394 4 14	text=  lines=1
+53 2458 294 14	text=Mood lines=1
+32 2481 45 33	text=4.0 lines=1
+81 2493 0 18	lines=1
+32 2566 4 14	text=  lines=1
+46 2631 316 14	text=Body fat lines=1
+32 2655 63 33	text=19.4 lines=1
+99 2667 15 18	text=% lines=1
+32 2740 4 14	text=  lines=1
+70 2807 153 18	text=Customize dashboard lines=1
+# germanLargestFont
+0 0 402 874	id=dashboard.page role=other
+16 74 97 50	id=dashboard.greeting role=staticText label=Hallo heading=True
+16 126 197 32	role=staticText label=Montag, 30. Nov.
+320 166 66 66	id=dashboard.profile.avatar role=button label=Konto öffnen actionable=True
+16 248 370 659	id=dashboard.asks role=other label=Heute zu tun
+32 264 338 129	id=dashboard.asks.row.dose_window role=other actions=['Später']
+32 264 268 32	role=staticText label=Naproxen ist überfällig heading=True
+32 298 276 29	id=dashboard.asks.meta role=staticText label=250 mg, geplant für 08:00.
+32 335 165 58	id=hl.compactAction.secondary role=button label=Später, Naproxen ist überfällig actionable=True
+205 335 165 58	id=hl.compactAction.primary role=button label=Einnehmen, Naproxen ist überfällig actionable=True
+32 409 338 129	id=dashboard.asks.row.sleep_rating role=other actions=['Später']
+32 409 294 32	role=staticText label=Wie hast du geschlafen? heading=True
+32 443 265 29	id=dashboard.asks.meta role=staticText label=6 Std. 5 Min. letzte Nacht.
+32 480 165 58	id=hl.compactAction.secondary role=button label=Später, Wie hast du geschlafen? actionable=True
+205 480 165 58	id=hl.compactAction.primary role=button label=Antworten, Wie hast du geschlafen? actionable=True
+32 553 338 161	id=dashboard.asks.row.preventive_care role=other actions=['Später']
+32 553 182 32	role=staticText label=Check-up fällig heading=True
+32 588 338 61	id=dashboard.asks.meta role=staticText label=Dein Bauchumfang ist seit zwei Wochen dran.
+32 656 165 58	id=hl.compactAction.secondary role=button label=Später, Check-up fällig actionable=True
+205 656 165 58	id=hl.compactAction.primary role=button label=Öffnen, Check-up fällig actionable=True
+32 730 338 161	id=dashboard.asks.row.sync_issue role=other actions=['Später']
+32 730 283 32	role=staticText label=Withings neu verbinden heading=True
+32 764 338 61	id=dashboard.asks.meta role=staticText label=Seit gestern kommt nichts mehr an.
+32 833 165 58	id=hl.compactAction.secondary role=button label=Später, Withings neu verbinden actionable=True
+205 833 165 58	id=hl.compactAction.primary role=button label=Verbinden, Withings neu verbinden actionable=True
+16 923 370 280	id=dashboard.scores role=other
+32 939 338 72	id=dashboard.scores.health role=button label=Gesundheitsscore 78 von 100, gut actionable=True
+32 1027 338 72	id=dashboard.scores.sleep role=button label=Schlafscore 64 von 100, mittel actionable=True
+32 1115 338 72	id=dashboard.scores.readiness role=button label=Bereitschaft 81 von 100, gut actionable=True
+16 1219 370 891	id=dashboard.tiles role=other
+16 1219 179 190	id=dashboard.tile.bloodPressure role=button label=Blutdruck: 128/82 mmHg. Trend stabil. actionable=True
+207 1219 179 190	id=dashboard.tile.weight role=button label=Gewicht: 78,4 kg. Trend fallend, gute Richtung für dich. actionable=True
+16 1420 179 190	id=dashboard.tile.pulse role=button label=Puls: 64 bpm. Trend stabil. actionable=True
+207 1420 179 190	id=dashboard.tile.sleep role=button label=Schlaf: 6 Std. 6 Min. Trend fallend actionable=True
+16 1622 179 222	id=dashboard.tile.steps role=button label=Schritte: 4.210 Schritte. Trend steigend. actionable=True
+207 1622 179 222	id=dashboard.tile.mood role=button label=Stimmung: 4,0 . Trend steigend. actionable=True
+16 1856 179 254	id=dashboard.tile.bodyMassIndex role=button label=Body-Mass-Index: 24,2 kg/m². Trend stabil. actionable=True
+207 1856 179 254	id=dashboard.tile.bodyFat role=button label=Körperfett: 19,4 %. Trend stabil. actionable=True
+16 2125 370 1659	id=dashboard.charts role=other
+16 2125 370 193	id=dashboard.tile.bloodPressure role=button label=Blutdruck: 128/82 mmHg. Trend stabil. actionable=True
+16 2335 370 193	id=dashboard.tile.weight role=button label=Gewicht: 78,4 kg. Trend fallend, gute Richtung für dich. actionable=True
+16 2544 370 193	id=dashboard.tile.bodyMassIndex role=button label=Body-Mass-Index: 24,2 kg/m². Trend stabil. actionable=True
+16 2753 370 193	id=dashboard.tile.pulse role=button label=Puls: 64 bpm. Trend stabil. actionable=True
+16 2963 370 193	id=dashboard.tile.sleep role=button label=Schlaf: 6 Std. 6 Min. Trend fallend actionable=True
+16 3172 370 193	id=dashboard.tile.steps role=button label=Schritte: 4.210 Schritte. Trend steigend. actionable=True
+16 3381 370 193	id=dashboard.tile.mood role=button label=Stimmung: 4,0 . Trend steigend. actionable=True
+16 3591 370 193	id=dashboard.tile.bodyFat role=button label=Körperfett: 19,4 %. Trend stabil. actionable=True
+32 3808 338 65	id=dashboard.quickAction.customize role=button label=Dashboard anpassen actionable=True
+16 74 97 50	text=Hallo lines=1
+16 126 197 32	text=Montag, 30. Nov. lines=1
+345 183 15 33	text=? lines=1
+32 264 268 32	text=Naproxen ist überfällig lines=1
+32 298 276 29	text=250 mg, geplant für 08:00. lines=1
+80 350 68 29	text=Später lines=1
+226 350 123 29	text=Einnehmen lines=1
+32 409 294 32	text=Wie hast du geschlafen? lines=1
+32 443 265 29	text=6 Std. 5 Min. letzte Nacht. lines=1
+80 494 68 29	text=Später lines=1
+230 494 115 29	text=Antworten lines=1
+32 553 182 32	text=Check-up fällig lines=1
+32 588 338 61	text=Dein Bauchumfang ist seit zwei Wochen dran. lines=2
+80 671 68 29	text=Später lines=1
+250 671 75 29	text=Öffnen lines=1
+32 730 283 32	text=Withings neu verbinden lines=1
+32 764 338 61	text=Seit gestern kommt nichts mehr an. lines=2
+80 848 68 29	text=Später lines=1
+232 848 112 29	text=Verbinden lines=1
+49 957 39 35	text=78 lines=1
+120 959 217 32	text=Gesundheitsscore lines=1
+49 1045 39 35	text=64 lines=1
+120 1047 76 32	text=Schlaf lines=1
+49 1133 39 35	text=81 lines=1
+120 1135 70 32	text=Bereit lines=1
+60 1235 111 28	text=Blutdruck lines=1
+32 1271 137 44	text=128/82 lines=1
+32 1315 78 32	text=mmHg lines=1
+252 1235 95 28	text=Gewicht lines=1
+223 1271 84 44	text=78,4 lines=1
+223 1315 29 32	text=kg lines=1
+61 1436 110 28	text=Puls lines=1
+32 1473 49 44	text=64 lines=1
+32 1517 52 32	text=bpm lines=1
+250 1436 96 28	text=Schlaf lines=1
+223 1473 60 44	text=6,1 lines=1
+223 1517 15 32	text=h lines=1
+55 1638 100 28	text=Schritte lines=1
+32 1674 108 44	text=4.210 lines=1
+32 1719 90 32	text=Schritte lines=1
+251 1638 96 24	text=Stimmung lines=1
+223 1670 60 44	text=4,0 lines=1
+223 1715 0 32	lines=1
+55 1872 116 92	text=Body-Mass-Index lines=3
+32 1971 84 44	text=24,2 lines=1
+32 2016 70 32	text=kg/m² lines=1
+242 1872 120 28	text=Körperfett lines=1
+223 1908 84 44	text=19,4 lines=1
+223 1952 23 32	text=% lines=1
+60 2141 302 28	text=Blutdruck lines=1
+32 2178 137 44	text=128/82 lines=1
+173 2187 78 32	text=mmHg lines=1
+32 2274 6 29	text=  lines=1
+61 2351 286 28	text=Gewicht lines=1
+32 2387 84 44	text=78,4 lines=1
+120 2397 29 32	text=kg lines=1
+32 2483 6 29	text=  lines=1
+55 2560 307 28	text=Body-Mass-Index lines=1
+32 2596 84 44	text=24,2 lines=1
+120 2606 70 32	text=kg/m² lines=1
+32 2693 6 29	text=  lines=1
+61 2769 301 28	text=Puls lines=1
+32 2806 49 44	text=64 lines=1
+85 2815 52 32	text=bpm lines=1
+32 2902 6 29	text=  lines=1
+59 2979 287 28	text=Schlaf lines=1
+32 3015 60 44	text=6,1 lines=1
+96 3025 15 32	text=h lines=1
+32 3111 6 29	text=  lines=1
+55 3188 291 28	text=Schritte lines=1
+32 3224 108 44	text=4.210 lines=1
+144 3234 90 32	text=Schritte lines=1
+32 3321 6 29	text=  lines=1
+60 3397 287 28	text=Stimmung lines=1
+32 3434 60 44	text=4,0 lines=1
+96 3443 0 32	lines=1
+32 3530 6 29	text=  lines=1
+51 3607 311 28	text=Körperfett lines=1
+32 3643 84 44	text=19,4 lines=1
+120 3653 23 32	text=% lines=1
+32 3739 6 29	text=  lines=1
+32 3840 252 32	text=Dashboard anpassen lines=1
+# germanLight
+0 0 402 874	id=dashboard.page role=other
+16 74 80 41	id=dashboard.greeting role=staticText label=Hallo heading=True
+16 117 117 18	role=staticText label=Montag, 30. Nov.
+342 74 44 44	id=dashboard.profile.avatar role=button label=Konto öffnen actionable=True
+16 151 370 409	id=dashboard.asks role=other label=Heute zu tun
+32 167 338 82	id=dashboard.asks.row.dose_window role=other actions=['Später']
+32 167 159 18	role=staticText label=Naproxen ist überfällig heading=True
+32 187 152 14	id=dashboard.asks.meta role=staticText label=250 mg, geplant für 08:00.
+210 205 76 44	id=hl.compactAction.secondary role=button label=Später, Naproxen ist überfällig actionable=True
+294 205 76 44	id=hl.compactAction.primary role=button label=Einnehmen, Naproxen ist überfällig actionable=True
+32 265 338 82	id=dashboard.asks.row.sleep_rating role=other actions=['Später']
+32 265 173 18	role=staticText label=Wie hast du geschlafen? heading=True
+32 285 146 14	id=dashboard.asks.meta role=staticText label=6 Std. 5 Min. letzte Nacht.
+210 303 76 44	id=hl.compactAction.secondary role=button label=Später, Wie hast du geschlafen? actionable=True
+294 303 76 44	id=hl.compactAction.primary role=button label=Antworten, Wie hast du geschlafen? actionable=True
+32 363 338 82	id=dashboard.asks.row.preventive_care role=other actions=['Später']
+32 363 107 18	role=staticText label=Check-up fällig heading=True
+32 383 259 14	id=dashboard.asks.meta role=staticText label=Dein Bauchumfang ist seit zwei Wochen dran.
+210 402 76 44	id=hl.compactAction.secondary role=button label=Später, Check-up fällig actionable=True
+294 402 76 44	id=hl.compactAction.primary role=button label=Öffnen, Check-up fällig actionable=True
+32 462 338 82	id=dashboard.asks.row.sync_issue role=other actions=['Später']
+32 462 167 18	role=staticText label=Withings neu verbinden heading=True
+32 482 200 14	id=dashboard.asks.meta role=staticText label=Seit gestern kommt nichts mehr an.
+210 500 76 44	id=hl.compactAction.secondary role=button label=Später, Withings neu verbinden actionable=True
+294 500 76 44	id=hl.compactAction.primary role=button label=Verbinden, Withings neu verbinden actionable=True
+16 576 370 142	id=dashboard.scores role=other
+32 592 107 107	id=dashboard.scores.health role=button label=Gesundheitsscore 78 von 100, gut actionable=True
+147 592 107 110	id=dashboard.scores.sleep role=button label=Schlafscore 64 von 100, mittel actionable=True
+263 592 107 110	id=dashboard.scores.readiness role=button label=Bereitschaft 81 von 100, gut actionable=True
+16 734 370 651	id=dashboard.tiles role=other
+16 734 179 153	id=dashboard.tile.bloodPressure role=button label=Blutdruck: 128/82 mmHg. Trend stabil. actionable=True
+207 734 179 153	id=dashboard.tile.weight role=button label=Gewicht: 78,4 kg. Trend fallend, gute Richtung für dich. actionable=True
+16 899 179 154	id=dashboard.tile.pulse role=button label=Puls: 64 bpm. Trend stabil. actionable=True
+207 899 179 154	id=dashboard.tile.sleep role=button label=Schlaf: 6 Std. 6 Min. Trend fallend actionable=True
+16 1065 179 154	id=dashboard.tile.steps role=button label=Schritte: 4.210 Schritte. Trend steigend. actionable=True
+207 1065 179 154	id=dashboard.tile.mood role=button label=Stimmung: 4,0 . Trend steigend. actionable=True
+16 1231 179 153	id=dashboard.tile.bodyMassIndex role=button label=Body-Mass-Index: 24,2 kg/m². Trend stabil. actionable=True
+207 1231 179 153	id=dashboard.tile.bodyFat role=button label=Körperfett: 19,4 %. Trend stabil. actionable=True
+16 1401 370 1370	id=dashboard.charts role=other
+16 1401 370 157	id=dashboard.tile.bloodPressure role=button label=Blutdruck: 128/82 mmHg. Trend stabil. actionable=True
+16 1573 370 157	id=dashboard.tile.weight role=button label=Gewicht: 78,4 kg. Trend fallend, gute Richtung für dich. actionable=True
+16 1747 370 158	id=dashboard.tile.bodyMassIndex role=button label=Body-Mass-Index: 24,2 kg/m². Trend stabil. actionable=True
+16 1920 370 155	id=dashboard.tile.pulse role=button label=Puls: 64 bpm. Trend stabil. actionable=True
+16 2091 370 158	id=dashboard.tile.sleep role=button label=Schlaf: 6 Std. 6 Min. Trend fallend actionable=True
+16 2266 370 159	id=dashboard.tile.steps role=button label=Schritte: 4.210 Schritte. Trend steigend. actionable=True
+16 2440 370 156	id=dashboard.tile.mood role=button label=Stimmung: 4,0 . Trend steigend. actionable=True
+16 2613 370 158	id=dashboard.tile.bodyFat role=button label=Körperfett: 19,4 %. Trend stabil. actionable=True
+32 2794 338 44	id=dashboard.quickAction.customize role=button label=Dashboard anpassen actionable=True
+16 74 80 41	text=Hallo lines=1
+16 117 117 18	text=Montag, 30. Nov. lines=1
+359 85 11 22	text=? lines=1
+32 167 159 18	text=Naproxen ist überfällig lines=1
+32 187 152 14	text=250 mg, geplant für 08:00. lines=1
+230 220 37 14	text=Später lines=1
+300 220 65 14	text=Einnehmen lines=1
+32 265 173 18	text=Wie hast du geschlafen? lines=1
+32 285 146 14	text=6 Std. 5 Min. letzte Nacht. lines=1
+230 318 37 14	text=Später lines=1
+301 318 62 14	text=Antworten lines=1
+32 363 107 18	text=Check-up fällig lines=1
+32 383 259 14	text=Dein Bauchumfang ist seit zwei Wochen dran. lines=1
+230 417 37 14	text=Später lines=1
+312 417 41 14	text=Öffnen lines=1
+32 462 167 18	text=Withings neu verbinden lines=1
+32 482 200 14	text=Seit gestern kommt nichts mehr an. lines=1
+230 515 37 14	text=Später lines=1
+302 515 61 14	text=Verbinden lines=1
+73 623 25 22	text=78 lines=1
+33 684 105 15	text=Gesundheitsscore lines=1
+189 623 25 22	text=64 lines=1
+178 684 46 18	text=Schlaf lines=1
+304 623 25 22	text=81 lines=1
+295 684 42 18	text=Bereit lines=1
+53 751 118 14	text=Blutdruck lines=1
+32 775 103 33	text=128/82 lines=1
+32 808 45 18	text=mmHg lines=1
+245 752 102 14	text=Gewicht lines=1
+223 776 63 33	text=78,4 lines=1
+223 809 17 18	text=kg lines=1
+54 916 117 14	text=Puls lines=1
+32 938 37 33	text=64 lines=1
+32 972 31 18	text=bpm lines=1
+243 917 103 14	text=Schlaf lines=1
+223 942 45 33	text=6,1 lines=1
+223 975 9 18	text=h lines=1
+50 1083 106 14	text=Schritte lines=1
+32 1108 82 33	text=4.210 lines=1
+32 1141 53 18	text=Schritte lines=1
+244 1082 103 14	text=Stimmung lines=1
+223 1106 45 33	text=4,0 lines=1
+223 1139 0 18	lines=1
+49 1249 122 14	text=Body-Mass-Index lines=1
+32 1273 63 33	text=24,2 lines=1
+32 1307 41 18	text=kg/m² lines=1
+237 1249 125 14	text=Körperfett lines=1
+223 1273 63 33	text=19,4 lines=1
+223 1307 15 18	text=% lines=1
+53 1418 309 14	text=Blutdruck lines=1
+32 1442 103 33	text=128/82 lines=1
+139 1454 45 18	text=mmHg lines=1
+32 1527 4 14	text=  lines=1
+54 1591 293 14	text=Gewicht lines=1
+32 1615 63 33	text=78,4 lines=1
+99 1627 17 18	text=kg lines=1
+32 1700 4 14	text=  lines=1
+49 1765 313 14	text=Body-Mass-Index lines=1
+32 1789 63 33	text=24,2 lines=1
+99 1801 41 18	text=kg/m² lines=1
+32 1874 4 14	text=  lines=1
+54 1937 308 14	text=Puls lines=1
+32 1960 37 33	text=64 lines=1
+73 1972 31 18	text=bpm lines=1
+32 2045 4 14	text=  lines=1
+52 2110 294 14	text=Schlaf lines=1
+32 2134 45 33	text=6,1 lines=1
+81 2146 9 18	text=h lines=1
+32 2219 4 14	text=  lines=1
+50 2284 297 14	text=Schritte lines=1
+32 2309 82 33	text=4.210 lines=1
+118 2321 53 18	text=Schritte lines=1
+32 2394 4 14	text=  lines=1
+53 2458 294 14	text=Stimmung lines=1
+32 2481 45 33	text=4,0 lines=1
+81 2493 0 18	lines=1
+32 2566 4 14	text=  lines=1
+46 2631 316 14	text=Körperfett lines=1
+32 2655 63 33	text=19,4 lines=1
+99 2667 15 18	text=% lines=1
+32 2740 4 14	text=  lines=1
+70 2807 148 18	text=Dashboard anpassen lines=1
+# koreanLight
+0 0 402 874	id=dashboard.page role=other
+16 74 80 41	id=dashboard.greeting role=staticText label=Hallo heading=True
+16 117 106 22	role=staticText label=11월 30일 월요일
+342 74 44 44	id=dashboard.profile.avatar role=button label=계정 열기 actionable=True
+16 155 370 409	id=dashboard.asks role=other label=오늘 할 일
+32 171 338 82	id=dashboard.asks.row.dose_window role=other actions=['나중에']
+32 171 159 18	role=staticText label=Naproxen ist überfällig heading=True
+32 191 152 14	id=dashboard.asks.meta role=staticText label=250 mg, geplant für 08:00.
+210 209 76 44	id=hl.compactAction.secondary role=button label=나중에, Naproxen ist überfällig actionable=True
+294 209 76 44	id=hl.compactAction.primary role=button label=복용, Naproxen ist überfällig actionable=True
+32 269 338 82	id=dashboard.asks.row.sleep_rating role=other actions=['나중에']
+32 269 173 18	role=staticText label=Wie hast du geschlafen? heading=True
+32 289 146 14	id=dashboard.asks.meta role=staticText label=6 Std. 5 Min. letzte Nacht.
+210 307 76 44	id=hl.compactAction.secondary role=button label=나중에, Wie hast du geschlafen? actionable=True
+294 307 76 44	id=hl.compactAction.primary role=button label=답하기, Wie hast du geschlafen? actionable=True
+32 367 338 82	id=dashboard.asks.row.preventive_care role=other actions=['나중에']
+32 367 107 18	role=staticText label=Check-up fällig heading=True
+32 387 259 14	id=dashboard.asks.meta role=staticText label=Dein Bauchumfang ist seit zwei Wochen dran.
+210 406 76 44	id=hl.compactAction.secondary role=button label=나중에, Check-up fällig actionable=True
+294 406 76 44	id=hl.compactAction.primary role=button label=열기, Check-up fällig actionable=True
+32 466 338 82	id=dashboard.asks.row.sync_issue role=other actions=['나중에']
+32 466 167 18	role=staticText label=Withings neu verbinden heading=True
+32 486 200 14	id=dashboard.asks.meta role=staticText label=Seit gestern kommt nichts mehr an.
+210 504 76 44	id=hl.compactAction.secondary role=button label=나중에, Withings neu verbinden actionable=True
+294 504 76 44	id=hl.compactAction.primary role=button label=다시 연결, Withings neu verbinden actionable=True
+16 580 370 146	id=dashboard.scores role=other
+32 596 107 114	id=dashboard.scores.health role=button label=건강 점수 78 / 100, 좋음 actionable=True
+147 596 107 110	id=dashboard.scores.sleep role=button label=수면 점수 64 / 100, 보통 actionable=True
+263 596 107 110	id=dashboard.scores.readiness role=button label=준비도 81 / 100, 좋음 actionable=True
+16 742 370 655	id=dashboard.tiles role=other
+16 742 179 153	id=dashboard.tile.bloodPressure role=button label=혈압: 128/82 mmHg. 추이 유지. actionable=True
+207 742 179 153	id=dashboard.tile.weight role=button label=체중: 78.4 kg. 추이 하락, 나에게 좋은 방향. actionable=True
+16 907 179 154	id=dashboard.tile.pulse role=button label=맥박: 64 bpm. 추이 유지. actionable=True
+207 907 179 154	id=dashboard.tile.sleep role=button label=수면: 6시간 6분 추이 하락 actionable=True
+16 1073 179 158	id=dashboard.tile.steps role=button label=걸음 수: 4,210 걸음 수. 추이 상승. actionable=True
+207 1073 179 158	id=dashboard.tile.mood role=button label=기분: 4.0 . 추이 상승. actionable=True
+16 1244 179 153	id=dashboard.tile.bodyMassIndex role=button label=체질량지수: 24.2 kg/m². 추이 유지. actionable=True
+207 1244 179 153	id=dashboard.tile.bodyFat role=button label=체지방: 19.4 %. 추이 유지. actionable=True
+16 1413 370 1373	id=dashboard.charts role=other
+16 1413 370 157	id=dashboard.tile.bloodPressure role=button label=혈압: 128/82 mmHg. 추이 유지. actionable=True
+16 1586 370 157	id=dashboard.tile.weight role=button label=체중: 78.4 kg. 추이 하락, 나에게 좋은 방향. actionable=True
+16 1759 370 158	id=dashboard.tile.bodyMassIndex role=button label=체질량지수: 24.2 kg/m². 추이 유지. actionable=True
+16 1933 370 157	id=dashboard.tile.pulse role=button label=맥박: 64 bpm. 추이 유지. actionable=True
+16 2106 370 158	id=dashboard.tile.sleep role=button label=수면: 6시간 6분 추이 하락 actionable=True
+16 2280 370 159	id=dashboard.tile.steps role=button label=걸음 수: 4,210 걸음 수. 추이 상승. actionable=True
+16 2455 370 157	id=dashboard.tile.mood role=button label=기분: 4.0 . 추이 상승. actionable=True
+16 2628 370 158	id=dashboard.tile.bodyFat role=button label=체지방: 19.4 %. 추이 유지. actionable=True
+32 2810 338 44	id=dashboard.quickAction.customize role=button label=대시보드 맞춤 설정 actionable=True
+16 74 80 41	text=Hallo lines=1
+16 117 106 22	text=11월 30일 월요일 lines=1
+359 85 11 22	text=? lines=1
+32 171 159 18	text=Naproxen ist überfällig lines=1
+32 191 152 14	text=250 mg, geplant für 08:00. lines=1
+231 222 34 18	text=나중에 lines=1
+321 222 23 18	text=복용 lines=1
+32 269 173 18	text=Wie hast du geschlafen? lines=1
+32 289 146 14	text=6 Std. 5 Min. letzte Nacht. lines=1
+231 320 34 18	text=나중에 lines=1
+315 320 34 18	text=답하기 lines=1
+32 367 107 18	text=Check-up fällig lines=1
+32 387 259 14	text=Dein Bauchumfang ist seit zwei Wochen dran. lines=1
+231 419 34 18	text=나중에 lines=1
+321 419 23 18	text=열기 lines=1
+32 466 167 18	text=Withings neu verbinden lines=1
+32 486 200 14	text=Seit gestern kommt nichts mehr an. lines=1
+231 517 34 18	text=나중에 lines=1
+308 517 49 18	text=다시 연결 lines=1
+73 627 25 22	text=78 lines=1
+56 688 60 22	text=건강 점수 lines=1
+189 627 25 22	text=64 lines=1
+178 688 46 18	text=Schlaf lines=1
+304 627 25 22	text=81 lines=1
+295 688 42 18	text=Bereit lines=1
+53 758 118 17	text=혈압 lines=1
+32 783 103 33	text=128/82 lines=1
+32 817 45 18	text=mmHg lines=1
+245 758 102 17	text=체중 lines=1
+223 784 63 33	text=78.4 lines=1
+223 817 17 18	text=kg lines=1
+54 923 117 17	text=맥박 lines=1
+32 949 37 33	text=64 lines=1
+32 982 31 18	text=bpm lines=1
+243 924 103 17	text=수면 lines=1
+223 950 45 33	text=6.1 lines=1
+223 983 9 18	text=h lines=1
+50 1090 106 17	text=걸음 수 lines=1
+32 1116 82 33	text=4,210 lines=1
+32 1150 45 22	text=걸음 수 lines=1
+244 1089 103 17	text=기분 lines=1
+223 1115 45 33	text=4.0 lines=1
+223 1148 0 18	lines=1
+49 1260 122 17	text=체질량지수 lines=1
+32 1286 63 33	text=24.2 lines=1
+32 1319 41 18	text=kg/m² lines=1
+237 1260 125 17	text=체지방 lines=1
+223 1286 63 33	text=19.4 lines=1
+223 1319 15 18	text=% lines=1
+53 1429 309 17	text=혈압 lines=1
+32 1454 103 33	text=128/82 lines=1
+139 1467 45 18	text=mmHg lines=1
+32 1540 4 14	text=  lines=1
+54 1602 293 17	text=체중 lines=1
+32 1628 63 33	text=78.4 lines=1
+99 1640 17 18	text=kg lines=1
+32 1713 4 14	text=  lines=1
+49 1776 313 17	text=체질량지수 lines=1
+32 1801 63 33	text=24.2 lines=1
+99 1814 41 18	text=kg/m² lines=1
+32 1887 4 14	text=  lines=1
+54 1949 308 17	text=맥박 lines=1
+32 1974 37 33	text=64 lines=1
+73 1987 31 18	text=bpm lines=1
+32 2060 4 14	text=  lines=1
+52 2123 294 17	text=수면 lines=1
+32 2149 45 33	text=6.1 lines=1
+81 2161 9 18	text=h lines=1
+32 2234 4 14	text=  lines=1
+50 2297 297 17	text=걸음 수 lines=1
+32 2323 82 33	text=4,210 lines=1
+118 2333 45 22	text=걸음 수 lines=1
+32 2409 4 14	text=  lines=1
+53 2471 294 17	text=기분 lines=1
+32 2496 45 33	text=4.0 lines=1
+81 2509 0 18	lines=1
+32 2582 4 14	text=  lines=1
+46 2644 316 17	text=체지방 lines=1
+32 2670 63 33	text=19.4 lines=1
+99 2682 15 18	text=% lines=1
+32 2755 4 14	text=  lines=1
+70 2821 118 22	text=대시보드 맞춤 설정 lines=1

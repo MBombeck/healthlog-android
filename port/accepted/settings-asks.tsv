@@ -1,0 +1,192 @@
+# englishDark
+32 144 338 18	role=staticText label=Personalization heading=True
+32 186 338 34	id=settings.dashboard.appearancePicker role=other
+32 195 241 18	role=staticText label=Light or dark
+305 193 53 20	role=button label=Light or dark value=Dark actionable=True
+32 237 338 34	id=settings.dashboard.complianceHeatmapWeeksPicker role=other
+32 246 207 18	role=staticText label=Compliance heatmap
+271 244 87 20	role=button label=Compliance heatmap value=12 weeks actionable=True
+32 319 338 18	role=staticText label=Customize heading=True
+32 357 338 44	id=settings.dashboard.todayCardVisibleToggle role=switch label=Show the scores value=1 actionable=True
+32 417 338 44	id=settings.dashboard.customizeRow role=button label=Dashboard tiles actionable=True
+32 477 338 44	id=settings.dashboard.heroRingsRow role=button label=Score rings, Up to three for Insights actionable=True
+32 537 338 44	id=settings.dashboard.heroItemsRow role=button label=To do today, Choose which item types can appear in “To do today”. actionable=True
+32 597 338 44	id=settings.dashboard.insightsCustomizeRow role=button label=Insights sections actionable=True
+152 74 97 20	role=staticText label=Appearance heading=True
+16 62 44 44	id=BackButton role=button label=Back actionable=True
+40 527 322 44	id=settings.heroItems.dose_window role=button label=Medication doses actionable=True selected=True
+40 587 322 44	id=settings.heroItems.preventive_care role=button label=Care actionable=True selected=True
+40 647 322 44	id=settings.heroItems.upcoming_visit role=button label=Visits actionable=True selected=True
+40 707 322 44	id=settings.heroItems.coach_checkin role=button label=Coach check-ins actionable=True selected=True
+40 767 322 44	id=settings.heroItems.sync_issue role=button label=Connection problems actionable=True selected=True
+40 827 322 44	id=settings.heroItems.feature_offer role=button label=Features actionable=True selected=True
+24 903 343 14	id=settings.heroItems.alwaysShownNote role=staticText label=Overdue doses and questions about the server always show.
+155 465 93 20	role=staticText label=To do today heading=True
+24 453 44 44	id=hl.sheet.close role=button label=Cancel actionable=True
+334 453 44 44	id=hl.sheet.confirm role=button label=Save actionable=True
+32 144 338 18	text=Personalization lines=1
+32 195 241 18	text=Light or dark lines=1
+305 193 37 20	text=Dark lines=1
+32 246 207 18	text=Compliance heatmap lines=1
+271 244 70 20	text=12 weeks lines=1
+32 319 338 18	text=Customize lines=1
+32 370 117 18	text=Show the scores lines=1
+32 430 110 18	text=Dashboard tiles lines=1
+32 482 80 18	text=Score rings lines=1
+32 502 129 14	text=Up to three for Insights lines=1
+32 542 83 18	text=To do today lines=1
+32 562 306 14	text=Choose which item types can appear in “To do today”. lines=1
+32 610 118 18	text=Insights sections lines=1
+152 74 97 20	text=Appearance lines=1
+76 540 125 18	text=Medication doses lines=1
+76 600 34 18	text=Care lines=1
+76 660 39 18	text=Visits lines=1
+76 720 118 18	text=Coach check-ins lines=1
+76 780 150 18	text=Connection problems lines=1
+76 840 62 18	text=Features lines=1
+24 903 343 14	text=Overdue doses and questions about the server always show. lines=1
+155 465 93 20	text=To do today lines=1
+# germanLargestFont
+32 144 204 32	role=staticText label=Personalisierung heading=True
+32 201 338 85	id=settings.dashboard.appearancePicker role=other
+32 201 193 32	role=staticText label=Hell oder dunkel
+44 244 115 35	role=button label=Hell oder dunkel value=Dunkel actionable=True
+32 302 338 85	id=settings.dashboard.complianceHeatmapWeeksPicker role=other
+32 302 288 32	role=staticText label=Therapietreue-Heatmap
+44 345 165 35	role=button label=Therapietreue-Heatmap value=12 Wochen actionable=True
+32 435 122 32	role=staticText label=Anpassen heading=True
+32 487 338 44	id=settings.dashboard.todayCardVisibleToggle role=switch label=Scores anzeigen value=1 actionable=True
+32 547 338 44	id=settings.dashboard.customizeRow role=button label=Dashboard-Kacheln actionable=True
+32 607 338 63	id=settings.dashboard.heroRingsRow role=button label=Ringe, Bis zu drei für die Insights actionable=True
+32 686 338 127	id=settings.dashboard.heroItemsRow role=button label=Heute zu tun, Wähle aus, welche Eintragstypen unter „Heute zu tun“ erscheinen. actionable=True
+32 829 338 44	id=settings.dashboard.insightsCustomizeRow role=button label=Insights-Bereiche actionable=True
+161 74 80 20	role=staticText label=Aussehen heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+40 527 322 44	id=settings.heroItems.dose_window role=button label=Medikamentendosen actionable=True selected=True
+40 587 322 44	id=settings.heroItems.preventive_care role=button label=Vorsorge actionable=True selected=True
+40 647 322 44	id=settings.heroItems.upcoming_visit role=button label=Termine actionable=True selected=True
+40 707 322 44	id=settings.heroItems.coach_checkin role=button label=Coach-Check-ins actionable=True selected=True
+40 767 322 44	id=settings.heroItems.sync_issue role=button label=Verbindungsprobleme actionable=True selected=True
+40 827 322 44	id=settings.heroItems.feature_offer role=button label=Funktionen actionable=True selected=True
+24 903 354 61	id=settings.heroItems.alwaysShownNote role=staticText label=Überfällige Dosen und Fragen zum Server erscheinen immer.
+151 465 100 20	role=staticText label=Heute zu tun heading=True
+24 453 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
+334 453 44 44	id=hl.sheet.confirm role=button label=Speichern actionable=True
+32 144 204 32	text=Personalisierung lines=1
+32 201 193 32	text=Hell oder dunkel lines=1
+44 244 87 35	text=Dunkel lines=1
+32 302 288 32	text=Therapietreue-Heatmap lines=1
+44 345 137 35	text=12 Wochen lines=1
+32 435 122 32	text=Anpassen lines=1
+32 493 198 32	text=Scores anzeigen lines=1
+32 553 239 32	text=Dashboard-Kacheln lines=1
+32 607 68 32	text=Ringe lines=1
+32 642 264 29	text=Bis zu drei für die Insights lines=1
+32 686 153 32	text=Heute zu tun lines=1
+32 721 307 93	text=Wähle aus, welche Eintragstypen unter „Heute zu tun“ erscheinen. lines=3
+32 835 211 32	text=Insights-Bereiche lines=1
+161 74 80 20	text=Aussehen lines=1
+92 533 252 32	text=Medikamentendosen lines=1
+92 593 108 32	text=Vorsorge lines=1
+92 653 96 32	text=Termine lines=1
+92 713 213 32	text=Coach-Check-ins lines=1
+92 773 264 32	text=Verbindungsprobleme lines=1
+92 833 134 32	text=Funktionen lines=1
+24 903 354 61	text=Überfällige Dosen und Fragen zum Server erscheinen immer. lines=2
+151 465 100 20	text=Heute zu tun lines=1
+# germanLight
+32 144 338 18	role=staticText label=Personalisierung heading=True
+32 186 338 34	id=settings.dashboard.appearancePicker role=other
+32 195 225 18	role=staticText label=Hell oder dunkel
+289 193 69 20	role=button label=Hell oder dunkel value=Dunkel actionable=True
+32 237 338 34	id=settings.dashboard.complianceHeatmapWeeksPicker role=other
+32 246 194 18	role=staticText label=Therapietreue-Heatmap
+258 244 100 20	role=button label=Therapietreue-Heatmap value=12 Wochen actionable=True
+32 319 338 18	role=staticText label=Anpassen heading=True
+32 357 338 44	id=settings.dashboard.todayCardVisibleToggle role=switch label=Scores anzeigen value=1 actionable=True
+32 417 338 44	id=settings.dashboard.customizeRow role=button label=Dashboard-Kacheln actionable=True
+32 477 338 44	id=settings.dashboard.heroRingsRow role=button label=Ringe, Bis zu drei für die Insights actionable=True
+32 537 338 50	id=settings.dashboard.heroItemsRow role=button label=Heute zu tun, Wähle aus, welche Eintragstypen unter „Heute zu tun“ erscheinen. actionable=True
+32 604 338 44	id=settings.dashboard.insightsCustomizeRow role=button label=Insights-Bereiche actionable=True
+161 74 80 20	role=staticText label=Aussehen heading=True
+16 62 44 44	id=BackButton role=button label=Zurück actionable=True
+40 527 322 44	id=settings.heroItems.dose_window role=button label=Medikamentendosen actionable=True selected=True
+40 587 322 44	id=settings.heroItems.preventive_care role=button label=Vorsorge actionable=True selected=True
+40 647 322 44	id=settings.heroItems.upcoming_visit role=button label=Termine actionable=True selected=True
+40 707 322 44	id=settings.heroItems.coach_checkin role=button label=Coach-Check-ins actionable=True selected=True
+40 767 322 44	id=settings.heroItems.sync_issue role=button label=Verbindungsprobleme actionable=True selected=True
+40 827 322 44	id=settings.heroItems.feature_offer role=button label=Funktionen actionable=True selected=True
+24 903 344 14	id=settings.heroItems.alwaysShownNote role=staticText label=Überfällige Dosen und Fragen zum Server erscheinen immer.
+151 465 100 20	role=staticText label=Heute zu tun heading=True
+24 453 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
+334 453 44 44	id=hl.sheet.confirm role=button label=Speichern actionable=True
+32 144 338 18	text=Personalisierung lines=1
+32 195 225 18	text=Hell oder dunkel lines=1
+289 193 53 20	text=Dunkel lines=1
+32 246 194 18	text=Therapietreue-Heatmap lines=1
+258 244 84 20	text=12 Wochen lines=1
+32 319 338 18	text=Anpassen lines=1
+32 370 117 18	text=Scores anzeigen lines=1
+32 430 140 18	text=Dashboard-Kacheln lines=1
+32 482 40 18	text=Ringe lines=1
+32 502 146 14	text=Bis zu drei für die Insights lines=1
+32 537 90 18	text=Heute zu tun lines=1
+32 557 315 30	text=Wähle aus, welche Eintragstypen unter „Heute zu tun“ erscheinen. lines=2
+32 617 124 18	text=Insights-Bereiche lines=1
+161 74 80 20	text=Aussehen lines=1
+76 540 148 18	text=Medikamentendosen lines=1
+76 600 64 18	text=Vorsorge lines=1
+76 660 58 18	text=Termine lines=1
+76 720 123 18	text=Coach-Check-ins lines=1
+76 780 156 18	text=Verbindungsprobleme lines=1
+76 840 78 18	text=Funktionen lines=1
+24 903 344 14	text=Überfällige Dosen und Fragen zum Server erscheinen immer. lines=1
+151 465 100 20	text=Heute zu tun lines=1
+# koreanLight
+32 144 338 22	role=staticText label=개인 맞춤 heading=True
+32 190 338 39	id=settings.dashboard.appearancePicker role=other
+32 200 246 22	role=staticText label=라이트 또는 다크
+310 197 48 25	role=button label=라이트 또는 다크 value=다크 actionable=True
+32 245 338 39	id=settings.dashboard.complianceHeatmapWeeksPicker role=other
+32 255 245 22	role=staticText label=복약 순응도 히트맵
+309 252 49 25	role=button label=복약 순응도 히트맵 value=12주 actionable=True
+32 332 338 22	role=staticText label=사용자화 heading=True
+32 375 338 44	id=settings.dashboard.todayCardVisibleToggle role=switch label=점수 표시 value=1 actionable=True
+32 435 338 44	id=settings.dashboard.customizeRow role=button label=대시보드 타일 actionable=True
+32 495 338 44	id=settings.dashboard.heroRingsRow role=button label=점수 링, 인사이트에 최대 3개 actionable=True
+32 555 338 44	id=settings.dashboard.heroItemsRow role=button label=오늘 할 일, 오늘 할 일에 표시할 항목 유형을 선택하세요. actionable=True
+32 615 338 44	id=settings.dashboard.insightsCustomizeRow role=button label=Insights 섹션 actionable=True
+167 71 67 25	role=staticText label=화면 구성 heading=True
+16 62 44 44	id=BackButton role=button label=뒤로 actionable=True
+40 527 322 44	id=settings.heroItems.dose_window role=button label=약 복용 actionable=True selected=True
+40 587 322 44	id=settings.heroItems.preventive_care role=button label=건강검진 actionable=True selected=True
+40 647 322 44	id=settings.heroItems.upcoming_visit role=button label=진료 actionable=True selected=True
+40 707 322 44	id=settings.heroItems.coach_checkin role=button label=코치 체크인 actionable=True selected=True
+40 767 322 44	id=settings.heroItems.sync_issue role=button label=연결 문제 actionable=True selected=True
+40 827 322 44	id=settings.heroItems.feature_offer role=button label=기능 actionable=True selected=True
+24 903 248 18	id=settings.heroItems.alwaysShownNote role=staticText label=지난 복용과 서버에 관한 질문은 항상 표시됩니다.
+165 462 71 25	role=staticText label=오늘 할 일 heading=True
+24 453 44 44	id=hl.sheet.close role=button label=취소 actionable=True
+334 453 44 44	id=hl.sheet.confirm role=button label=저장 actionable=True
+32 144 338 22	text=개인 맞춤 lines=1
+32 200 246 22	text=라이트 또는 다크 lines=1
+310 197 32 25	text=다크 lines=1
+32 255 245 22	text=복약 순응도 히트맵 lines=1
+309 252 32 25	text=12주 lines=1
+32 332 338 22	text=사용자화 lines=1
+32 386 59 22	text=점수 표시 lines=1
+32 446 87 22	text=대시보드 타일 lines=1
+32 496 46 22	text=점수 링 lines=1
+32 520 104 18	text=인사이트에 최대 3개 lines=1
+32 556 63 22	text=오늘 할 일 lines=1
+32 580 226 18	text=오늘 할 일에 표시할 항목 유형을 선택하세요. lines=1
+32 626 87 22	text=Insights 섹션 lines=1
+167 71 67 25	text=화면 구성 lines=1
+76 538 46 22	text=약 복용 lines=1
+76 598 55 22	text=건강검진 lines=1
+76 658 28 22	text=진료 lines=1
+76 718 73 22	text=코치 체크인 lines=1
+76 778 59 22	text=연결 문제 lines=1
+76 838 28 22	text=기능 lines=1
+24 903 248 18	text=지난 복용과 서버에 관한 질문은 항상 표시됩니다. lines=1
+165 462 71 25	text=오늘 할 일 lines=1

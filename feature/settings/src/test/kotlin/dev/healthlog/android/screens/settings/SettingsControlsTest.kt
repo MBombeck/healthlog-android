@@ -36,7 +36,7 @@ import org.robolectric.Shadows.shadowOf
  */
 class SettingsControlsTest(private val variant: CaptureVariant) : ScreenCapture(variant) {
     @Test
-    fun account() = everyControlActs(SettingsRoute.root, SettingsRoute.account, SettingsRoute.dashboard, SettingsRoute.modules, SettingsRoute.healthScore, SettingsRoute.advanced)
+    fun account() = everyControlActs(SettingsRoute.root, SettingsRoute.account, SettingsRoute.dashboard, SettingsRoute.dashboardCustomization, SettingsRoute.modules, SettingsRoute.healthScore, SettingsRoute.advanced)
 
     @Test
     fun security() = everyControlActs(SettingsRoute.security, SettingsRoute.passkeys, SettingsRoute.twoFactor, SettingsRoute.sessions)

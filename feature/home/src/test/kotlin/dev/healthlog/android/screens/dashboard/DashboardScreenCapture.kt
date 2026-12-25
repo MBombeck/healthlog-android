@@ -1,0 +1,149 @@
+package dev.healthlog.android.screens.dashboard
+
+import androidx.compose.ui.test.junit4.ComposeContentTestRule
+import androidx.compose.ui.test.onAllNodesWithContentDescription
+import androidx.compose.ui.test.onAllNodesWithTag
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import dev.healthlog.android.designsystem.HLSyncActivityGlyph
+import dev.healthlog.android.designsystem.Sheet
+import dev.healthlog.android.models.SleepRatingLevel
+import dev.healthlog.android.screens.HomeCapture
+import dev.healthlog.android.screens.HomeStack
+import dev.healthlog.android.screens.HomeWorld
+import dev.healthlog.android.screens.insights.bloodpressureweek.BloodPressureWeekStartResult
+import dev.healthlog.android.screens.insights.bloodpressureweek.BloodPressureWeekStartSheet
+import dev.healthlog.android.screens.tap
+import dev.healthlog.android.screens.waitFor
+import dev.healthlog.android.screens.waitForTag
+import dev.healthlog.android.stores.SyncAttention
+import dev.healthlog.android.stores.SyncSlotGlyph
+import dev.healthlog.android.testing.capture.CaptureVariant
+import dev.healthlog.android.testing.capture.settle
+import dev.healthlog.android.util.localized
+import kotlinx.coroutines.runBlocking
+import org.junit.Test
+
+/** The start page in its states. The time is Monday, 30 November 2026, 10:41. */
+class DashboardScreenCapture(variant: CaptureVariant) : HomeCapture(variant) {
+    private fun page(name: String, world: HomeWorld = HomeWorld(), before: ComposeContentTestRule.(HomeWorld) -> Unit = {}) =
+        screen(name, world, content = { HomeStack(it.container) }) { shown ->
+            if (shown.mode != HomeWorld.Mode.silent) {
+                val overview = shown.container.overview
+                waitFor { overview.dashboardStore.let { !it.isLoading && (it.summary != null || it.error != null) } }
+                settle()
+            }
+            before(shown)
+        }
+
+    /** What is asked, the scores, the tiles. */
+    @Test
+    fun home() = page("dashboard") { waitForTag("dashboard.scores") }
+
+    @Test
+    fun tiles() = page("dashboard-tiles") {
+        waitForTag("dashboard.scores")
+        onNodeWithTag("dashboard.quickAction.customize").performScrollTo()
+    }
+
+    /** A server with the morning and without the asks. */
+    @Test
+    fun morning() = page("dashboard-morning", HomeWorld(HomeWorld.Mode.morning)) { waitForTag("dashboard.morning.toDo") }
+
+    /** A server from before the morning. */
+    @Test
+    fun older() = page("dashboard-older", HomeWorld(HomeWorld.Mode.older)) { waitForTag("today.hero.facts") }
+
+    @Test
+    fun empty() = page("dashboard-empty", HomeWorld(HomeWorld.Mode.empty))
+
+    @Test
+    fun loading() = page("dashboard-loading", HomeWorld(HomeWorld.Mode.silent)) { waitForTag("dashboard.skeleton") }
+
+    @Test
+    fun error() = page("dashboard-error", HomeWorld(HomeWorld.Mode.broken))
+
+    /** The connection went after the first answer: what was read stands. */
+    @Test
+    fun offline() = page("dashboard-offline") { world ->
+        waitForTag("dashboard.scores")
+        world.goOffline()
+        runBlocking { world.container.overview.dashboardStore.refresh(force = true) }
+        settle()
+    }
+
+    /** More to do than the card shows at once. */
+    @Test
+    fun toDo() = page("dashboard-to-do", HomeWorld(HomeWorld.Mode.morning, isFull = true)) { tap("dashboard.morning.toDo.more") }
+
+    /** The closed row in the saved order, with the way to all values. */
+    @Test
+    fun tileRow() = page("dashboard-tile-row", HomeWorld(HomeWorld.Mode.morning, isFull = true).apply { layout = layout.replace("\"tilesExpanded\":true", "\"tilesExpanded\":false") }) {
+        waitForTag("dashboard.tiles.allValues")
+        onNodeWithTag("dashboard.tiles.allValues").performScrollTo()
+    }
+
+    /** Without the card at the top: the notifications of the watch, the hint of the rules, the ring of the doses. */
+    @Test
+    fun cards() = page("dashboard-cards", HomeWorld(HomeWorld.Mode.older, isFull = true).apply { layout = layout.replace("\"todayCardVisible\":true", "\"todayCardVisible\":false").replace("\"widgets\":[", "\"widgets\":[$DOSES_TILE,") }) {
+        waitForTag("dashboard.rhythmEvents.tile")
+        waitForTag("dashboard.complianceRing.tap")
+        tap("dashboard.highlight.toggle")
+    }
+
+    /** Entries that were given up, and what the sync says about them. */
+    @Test
+    fun sync() = page("dashboard-sync") { world ->
+        waitForTag("dashboard.scores")
+        world.container.syncStateStore.noteDeadLettered(2)
+        settle()
+        tap(HLSyncActivityGlyph.identifier(SyncSlotGlyph.Attention(SyncAttention.FailedWrites(2))))
+        waitForTag("sync.panel")
+        settle()
+    }
+
+    /** An answer about the night the server refused. */
+    @Test
+    fun sleepRating() = page("dashboard-sleep-rating") { world ->
+        waitForTag("dashboard.scores")
+        settle()
+        onAllNodesWithText(localized("daily.action.answer"))[0].performScrollTo().performClick()
+        waitForTag("sleep.rating.askSheet")
+        world.writeStatus = 422
+        onNodeWithTag("sleep.rating.face.${SleepRatingLevel.poor.rawValue}").performClick()
+        waitForTag("sleep.rating.error")
+        settle()
+    }
+
+    /** Nothing planned today. */
+    @Test
+    fun intakesEmpty() = screen("dashboard-intakes-empty", HomeWorld(HomeWorld.Mode.empty), content = { world ->
+        Sheet(true, {}) { AnstehendeEinnahmenSheet(world.container.medicationsStore) }
+    }) { waitForTag("dashboard.intakesSheet.empty") }
+
+    /** The start of a week of blood pressure, which the server refused. */
+    @Test
+    fun bloodPressureWeek() = screen("dashboard-blood-pressure-week", content = {
+        Sheet(true, {}) { BloodPressureWeekStartSheet { _, _ -> BloodPressureWeekStartResult.refused } }
+    }) {
+        waitForTag("bpWeek.startSheet")
+        onNodeWithTag("hl.sheet.confirm").performClick()
+        waitFor { onAllNodesWithContentDescription(localized("Error: %@", localized("Save failed. Please try again."))).fetchSemanticsNodes().isNotEmpty() }
+        settle()
+    }
+
+    private companion object {
+        const val DOSES_TILE = """{"id":"medications","order":-1,"visible":true,"tileVisible":true}"""
+    }
+
+    /** The doses of today, from the ask. */
+    @Test
+    fun intakes() = page("dashboard-intakes", HomeWorld(HomeWorld.Mode.morning)) {
+        waitForTag("dashboard.morning.toDo.row")
+        settle()
+        onAllNodesWithTag("dashboard.morning.toDo.row")[0].performScrollTo().performClick()
+        waitForIdle()
+    }
+}

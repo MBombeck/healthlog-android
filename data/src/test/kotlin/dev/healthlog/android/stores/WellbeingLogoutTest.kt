@@ -75,9 +75,11 @@ class WellbeingLogoutTest {
     @Test
     fun moodStore() {
         var down = false
+        var away = false
         server.answer = {
             when {
                 down -> Answer.refusal(422, "mood")
+                away -> Answer(503)
                 it.url.encodedPath == "/api/mood/analytics" -> Answer.data("""{"entries":[{"date":"2026-12-22","score":3.5,"samples":2}],"summary":{}}""")
                 it.method == "GET" -> Answer.data("""{"entries":[$MOOD],"meta":{"total":1}}""")
                 else -> Answer.data(MOOD)
@@ -89,7 +91,11 @@ class WellbeingLogoutTest {
                 onMain {
                     it.load()
                     it.loadDailySeries()
-                    it.update(it.entries.first(), score = 4, tags = emptyList(), recordedAt = it.entries.first().recordedAt)
+                    val known = it.entries.first()
+                    away = true
+                    it.log(score = 3, tags = emptyList(), note = null)
+                    away = false
+                    it.update(known, score = 4, tags = emptyList(), recordedAt = known.recordedAt)
                     down = true
                     it.load()
                 }

@@ -102,6 +102,19 @@ class WellbeingFlowTest : WellbeingTest() {
         compose.waitForTag("mood.annotate.done")
     }
 
+    /** iOS says only "Offline" in red, and nobody knows whether the entry is kept. */
+    @Test
+    fun `an entry that waits says that it is kept, and nothing is red`() {
+        with(world.container) { show { Sheet(true, onDismiss = {}) { MoodScreen(moodStore, moodTagCatalogStore, moodTagManagementStore) } } }
+        compose.waitForTag("mood.face.4")
+        compose.waitFor { !world.container.moodStore.isLoading }
+        world.mode = WellbeingWorld.Mode.broken
+        compose.tap("mood.face.4")
+        compose.waitForTag("mood.annotate.done")
+        compose.onNode(hasText(localized("medication.quick_mark.queued"))).assertExists()
+        compose.onNodeWithTag("hl.errorBanner").assertDoesNotExist()
+    }
+
     /** iOS 1.7 logs a second entry, the server answers 409, and the wrong face stays. */
     @Test
     fun `another face corrects the entry that is open`() {

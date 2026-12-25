@@ -115,7 +115,8 @@ class DoseRemindersTest {
         val shown = world.shown.single()
         assertEquals("Secretin", shown.extras.getString(Notification.EXTRA_TITLE))
         assertEquals("10 mg", shown.extras.getString(Notification.EXTRA_TEXT))
-        assertEquals(3, shown.actions.size)
+        // The short "Later" of the alarm: the three share the width of the notification, and a longer one is cut off.
+        assertEquals(listOf("med.dose.action.take", "alarm.action.snooze", "med.dose.action.skip"), shown.actions.map { it.title.toString() })
         assertEquals(Notification.VISIBILITY_PRIVATE, shown.visibility)
         assertEquals("nothing of it on a phone that hides what is private", "Medication reminder", shown.publicVersion.extras.getString(Notification.EXTRA_TITLE))
         assertNotNull(shown.contentIntent)

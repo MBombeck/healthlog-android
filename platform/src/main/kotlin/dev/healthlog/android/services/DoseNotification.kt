@@ -13,7 +13,6 @@ import dev.healthlog.android.models.DoseAlarm
 import dev.healthlog.android.models.Medication
 import dev.healthlog.android.platform.R
 import dev.healthlog.android.repositories.MedicationAlreadyTaken
-import dev.healthlog.android.repositories.MedicationSnooze
 import dev.healthlog.android.util.localized
 import java.time.Instant
 import java.util.UUID
@@ -63,7 +62,8 @@ class DoseNotification(private val context: Context) {
         val answerID = UUID.randomUUID().toString()
         for ((button, title) in listOf(
             Button.take to localized("med.dose.action.take"),
-            Button.snooze to MedicationSnooze.actionTitle(),
+            // "Remind me later (30 min)" is cut off here: the three buttons share one line, where iOS lists them. So it is the word of the iOS alarm.
+            Button.snooze to localized("alarm.action.snooze"),
             Button.skip to localized("med.dose.action.skip"),
         )) builder.addAction(Notification.Action.Builder(null as Icon?, title, answer(button, alarm, answerID)).build())
         if (quietly) builder.quiet()

@@ -12,7 +12,10 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.UriHandler
+import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasStateDescription
+import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
@@ -31,6 +34,7 @@ import dev.healthlog.android.models.mentalhealth.MentalHealthInstrument
 import dev.healthlog.android.screens.cycle.CycleCalendarGrid
 import dev.healthlog.android.screens.mentalhealth.answer
 import dev.healthlog.android.screens.mood.EditMoodSheet
+import dev.healthlog.android.screens.mood.MoodCopy
 import dev.healthlog.android.screens.mood.MoodScreen
 import dev.healthlog.android.stores.MentalHealthStore
 import dev.healthlog.android.stores.WellbeingRoute
@@ -100,6 +104,17 @@ class WellbeingFlowTest : WellbeingTest() {
         compose.waitFor { !world.container.moodStore.isLoading }
         compose.tap("mood.face.4")
         compose.waitForTag("mood.annotate.done")
+    }
+
+    /** Who works by ear or by voice calls a button by the word that stands on it. iOS 1.8.0 said "Very good" for "Great". */
+    @Test
+    fun `a face is read out by the word under it, and where on the scale it is`() {
+        with(world.container) { show { Sheet(true, onDismiss = {}) { MoodScreen(moodStore, moodTagCatalogStore, moodTagManagementStore) } } }
+        compose.waitForTag("mood.face.4")
+        for (score in 1..5) {
+            compose.onNode(hasTestTag("mood.face.$score").and(hasContentDescription(MoodCopy.scoreLabel(score))))
+                .assert(hasStateDescription(localized("%lld of 5", score)))
+        }
     }
 
     /** iOS says only "Offline" in red, and nobody knows whether the entry is kept. */

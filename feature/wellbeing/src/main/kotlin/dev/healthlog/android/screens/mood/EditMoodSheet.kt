@@ -169,7 +169,7 @@ private fun EditMoodSheetState.MoodPickerButton(value: Int, stacked: Boolean, mo
     Button(
         { score = value },
         modifier.semantics {
-            contentDescription = MoodCopy.accessibilityLabel(value)
+            contentDescription = MoodCopy.scoreLabel(value)
             stateDescription = spokenValue
             selected = isChosen
         },

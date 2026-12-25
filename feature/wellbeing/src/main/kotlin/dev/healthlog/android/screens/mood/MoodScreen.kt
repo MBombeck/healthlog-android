@@ -298,7 +298,7 @@ private fun MoodScreenState.MoodIconButton(value: Int, stacked: Boolean, modifie
     Button(
         { Task { record(score = value) } },
         modifier.testTag("mood.face.$value").semantics {
-            contentDescription = MoodCopy.accessibilityLabel(value)
+            contentDescription = MoodCopy.scoreLabel(value)
             stateDescription = spokenValue
         },
         style = HLPressableButtonStyle.hlRow,

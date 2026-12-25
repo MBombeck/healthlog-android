@@ -29,6 +29,7 @@ import dev.healthlog.android.designsystem.ScrollViewProxy
 import dev.healthlog.android.designsystem.Sheet
 import dev.healthlog.android.designsystem.localizedString
 import dev.healthlog.android.designsystem.pop
+import dev.healthlog.android.models.IntakeSlotAttribution
 import dev.healthlog.android.models.IntakeStatus
 import dev.healthlog.android.models.Medication
 import dev.healthlog.android.models.MedicationIntake
@@ -229,16 +230,22 @@ private fun dispatchQuickMark(store: MedicationsStore, intakeId: String, status:
     Task { store.markIntakeQuickUndoable(intakeId, status) }
 }
 
-/** Without an open row the tap books today's slot as the server counts it, else now. The card had no dose to name: one that is not due yet is asked about. */
+/**
+ * Without a dose the card could name, the tap books the slot that the server
+ * counts as due. One that is not due yet is asked about, and so is a planned
+ * medication without any: a dose "for now" stands on no slot. Taken as needed it is for now.
+ */
 private fun markAdHoc(store: MedicationsStore, medication: Medication, status: IntakeStatus, ask: (Medication, IntakeStatus) -> Unit) {
     Task {
+        val now = HLClock.now()
         val scheduledFor = ActiveMedicationsSection.resolveAdHocScheduledFor(
             medication,
-            now = HLClock.now(),
+            now = now,
             timeZone = store.profileTimeZone,
             daySlots = store.adHocDaySlots(medication),
         )
-        if (scheduledFor.timeIntervalSince(HLClock.now()) > DoseTakeRule.dueLead) return@Task ask(medication, status)
+        val standsOnNoSlot = scheduledFor == now && IntakeSlotAttribution.hasPlan(medication)
+        if (standsOnNoSlot || scheduledFor.timeIntervalSince(now) > DoseTakeRule.dueLead) return@Task ask(medication, status)
         dispatchQuickMark(store, MedicationIntake.synthesizedPlaceholderID(medication.id, scheduledFor), status)
     }
 }

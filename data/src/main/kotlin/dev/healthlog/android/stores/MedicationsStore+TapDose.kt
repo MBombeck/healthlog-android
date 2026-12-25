@@ -3,6 +3,7 @@ package dev.healthlog.android.stores
 import dev.healthlog.android.cache.CacheKey
 import dev.healthlog.android.cache.MedicationDayKey
 import dev.healthlog.android.cache.SWRCoordinator
+import dev.healthlog.android.models.IntakeSlotAttribution
 import dev.healthlog.android.models.IntakeStatus
 import dev.healthlog.android.models.Medication
 import dev.healthlog.android.models.MedicationIntake
@@ -103,7 +104,22 @@ fun MedicationsStore.tapDose(
         MedicationIntake(id = "", medicationId = medication.id, scheduledAt = at, status = IntakeStatus.pending).asOpen()
     }
     val rows = (earlier + reopened).filter { dose -> today.none { it.isDose(of = dose.medicationId, at = dose.slotAt) } } + today
-    return MedicationTapDose.resolve(medication.id, rows, now)
+    return when (val meant = MedicationTapDose.resolve(medication.id, rows, now)) {
+        MedicationTapDose.None -> MedicationTapDose.resolve(medication.id, listOfNotNull(nextDoseOnceTodayIsDone(medication, now)), now)
+        else -> meant
+    }
+}
+
+/**
+ * With every dose of today taken or skipped the next one is of another day, and
+ * the same rule holds for it. Booked for "now" it would be asked for again.
+ */
+private fun MedicationsStore.nextDoseOnceTodayIsDone(medication: Medication, now: Instant): MedicationIntake? {
+    val isDone = hasListOfToday && todayIntakes.none { it.medicationId == medication.id && !it.isSettled }
+    if (!isDone || !IntakeSlotAttribution.hasPlan(medication)) return null
+    val next = settlingNextDose(listOf(medication), now = now).single().nextDueAt?.takeIf { it > now } ?: return null
+    return MedicationIntake(id = "", medicationId = medication.id, scheduledAt = next, status = IntakeStatus.pending).asOpen()
+        .takeIf { dose -> resolvedDoseLedger.read().none { dose.isOn(it) } }
 }
 
 // MARK: - Keeping the day before

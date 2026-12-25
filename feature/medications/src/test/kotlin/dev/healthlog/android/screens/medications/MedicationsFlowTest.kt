@@ -10,6 +10,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
@@ -139,6 +140,16 @@ class MedicationsFlowTest {
         compose.waitFor { writes().isNotEmpty() }
         assertEquals("/api/medications/intake/bulk", writes().single().path)
         assertTrue(writes().single().body, "\"scheduledFor\":\"2026-11-30T09:41:00Z\"" in writes().single().body)
+    }
+
+    /** Lisinopril is taken at 08:05, and its next dose is tomorrow at 08:00. A dose "for now" would stand on no slot. */
+    @Test
+    fun `with today done and the next dose far ahead the button opens the form and books nothing`() {
+        open()
+        val tomorrow = MedicationTapDose.words(Instant.parse("2026-12-01T07:00:00Z"), HLClock.now())
+        onCard("lis", localized("med.dose.action.take")).performScrollTo().assert(hasContentDescription(tomorrow, substring = true)).performClick()
+        compose.waitForTag("med.intake_form.save")
+        assertTrue(writes().isEmpty())
     }
 
     @Test

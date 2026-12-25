@@ -158,7 +158,7 @@ fun MedicationDetailScreen(
 
     Sheet(state.asksFor, { state.asksFor = null }) { target ->
         MedicationIntakeForm(
-            state.medicationsStore, preselectedMedicationID = target.medicationID, startsWithSkip = target.isSkip, onDone = { Task { state.reloadHistory() } },
+            state.medicationsStore, preselectedMedicationID = target.medicationID, startsWithSkip = target.isSkip, cameFor = target.slot, onDone = { Task { state.reloadHistory() } },
         )
     }
     val question = MedicationEndQuestion(store.medication)
@@ -191,8 +191,8 @@ private fun Sections(state: MedicationDetailScreenState, isHistoryExpanded: Bool
         currentDose = display?.currentDose,
         // omitted: onSetUpSchedule, setUpSchedule: the way to the plan comes with the editor
     )
-    MedicationDetailDoseActions(store.medication, state.medicationsStore, display, onTap = state::dismissRefusal, onAsk = {
-        state.asksFor = MedicationCardActions.DeviatingDose(store.medication.id, HLClock.now(), isSkip = it == IntakeStatus.skipped)
+    MedicationDetailDoseActions(store.medication, state.medicationsStore, display, onTap = state::dismissRefusal, onAsk = { status, slot ->
+        state.asksFor = MedicationCardActions.DeviatingDose(store.medication.id, HLClock.now(), isSkip = status == IntakeStatus.skipped, slot = slot)
     })
     MedicationReminderSettingsSection(store.medication, display?.currentDose, state.medicationsStore.profileTimeZone)
     ComplianceKPISection(store.complianceKPIState(), verlaufAnchor, isHistoryExpanded, onToggleHistory)

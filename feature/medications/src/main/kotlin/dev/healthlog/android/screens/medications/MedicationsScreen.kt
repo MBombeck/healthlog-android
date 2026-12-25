@@ -51,6 +51,7 @@ import dev.healthlog.android.stores.visibleActiveMedications
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.timeIntervalSince
 import dev.healthlog.android.util.Task
+import java.time.Instant
 
 
 /** A page of the stack: the medication as the list had it, and where its page opens. */
@@ -106,8 +107,8 @@ fun MedicationsScreen(
     val scroll = remember(scrollState) { ScrollViewProxy(scrollState) }
 
     /** A dose hours ahead is not booked by a tap. */
-    fun ask(medication: Medication, status: IntakeStatus) {
-        deviatingDose = MedicationCardActions.DeviatingDose(medication.id, HLClock.now(), isSkip = status == IntakeStatus.skipped)
+    fun ask(medication: Medication, status: IntakeStatus, slot: Instant?) {
+        deviatingDose = MedicationCardActions.DeviatingDose(medication.id, HLClock.now(), isSkip = status == IntakeStatus.skipped, slot = slot)
     }
 
     LaunchedEffect(Unit) {
@@ -182,7 +183,8 @@ fun MedicationsScreen(
     Sheet(isPresentingCustomize, { isPresentingCustomize = false }) { MedicationsLayoutCustomizeSheet(store, visibility) }
     Sheet(deviatingDose, { deviatingDose = null }) { target ->
         MedicationIntakeForm(
-            store, preselectedMedicationID = target.medicationID, presentation = MedicationIntakeForm.Presentation.sheet, startsWithSkip = target.isSkip, onDone = {},
+            store, preselectedMedicationID = target.medicationID, presentation = MedicationIntakeForm.Presentation.sheet, startsWithSkip = target.isSkip,
+            cameFor = target.slot, onDone = {},
         )
     }
     HlConfirmDestructive(
@@ -235,7 +237,7 @@ private fun dispatchQuickMark(store: MedicationsStore, intakeId: String, status:
  * counts as due. One that is not due yet is asked about, and so is a planned
  * medication without any: a dose "for now" stands on no slot. Taken as needed it is for now.
  */
-private fun markAdHoc(store: MedicationsStore, medication: Medication, status: IntakeStatus, ask: (Medication, IntakeStatus) -> Unit) {
+private fun markAdHoc(store: MedicationsStore, medication: Medication, status: IntakeStatus, ask: (Medication, IntakeStatus, Instant?) -> Unit) {
     Task {
         val now = HLClock.now()
         val scheduledFor = ActiveMedicationsSection.resolveAdHocScheduledFor(
@@ -245,7 +247,7 @@ private fun markAdHoc(store: MedicationsStore, medication: Medication, status: I
             daySlots = store.adHocDaySlots(medication),
         )
         val standsOnNoSlot = scheduledFor == now && IntakeSlotAttribution.hasPlan(medication)
-        if (standsOnNoSlot || scheduledFor.timeIntervalSince(now) > DoseTakeRule.dueLead) return@Task ask(medication, status)
+        if (standsOnNoSlot || scheduledFor.timeIntervalSince(now) > DoseTakeRule.dueLead) return@Task ask(medication, status, scheduledFor.takeUnless { standsOnNoSlot })
         dispatchQuickMark(store, MedicationIntake.synthesizedPlaceholderID(medication.id, scheduledFor), status)
     }
 }

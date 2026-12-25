@@ -36,6 +36,7 @@ import dev.healthlog.android.models.IntakeStatus
 import dev.healthlog.android.models.Medication
 import dev.healthlog.android.models.MedicationIntake
 import dev.healthlog.android.models.MedicationTapDose
+import dev.healthlog.android.models.slotAt
 import dev.healthlog.android.repositories.MedicationSnooze
 import dev.healthlog.android.stores.MedicationsStore
 import dev.healthlog.android.stores.derivedTodayIntakes
@@ -69,7 +70,7 @@ fun MedicationDetailDoseActions(
     /** The page takes away what the last tap was refused for. */
     onTap: () -> Unit = {},
     /** Only a dose hours ahead is open: the page opens the form. */
-    onAsk: (IntakeStatus) -> Unit = {},
+    onAsk: (status: IntakeStatus, slot: Instant) -> Unit = { _, _ -> },
 ) {
     if (!MedicationDetailDoseActions.offersActions(medication)) return
     var takePulse by remember { mutableIntStateOf(0) }
@@ -91,7 +92,7 @@ fun MedicationDetailDoseActions(
 
     fun run(dose: MedicationIntake, status: IntakeStatus) {
         if (isWorking) return
-        if (tap is MedicationTapDose.Ask) return onAsk(status)
+        if (tap is MedicationTapDose.Ask) return onAsk(status, tap.intake.slotAt)
         isWorking = true
         onTap()
         Task {

@@ -57,9 +57,16 @@ suspend fun MedicationsStore.logIntakeFree(
 
 /** The open slots of a day and of the hours beside it. Null when the server could not be asked: that says nothing about the day. */
 suspend fun MedicationsStore.daySlots(medicationId: String, day: Instant): List<IntakeSlotAttribution.DaySlot>? {
-    val (from, to) = IntakeSlotAttribution.window(day, Calendar(profileTimeZone))
+    val calendar = Calendar(profileTimeZone)
+    val (from, to) = IntakeSlotAttribution.window(day, calendar)
     val ledger = tryOrNull { repo.doseHistory(medicationID = medicationId, from = from, to = to) } ?: return null
-    return IntakeSlotAttribution.openDaySlots(ledger.rows)
+    val medication = medications.firstOrNull { it.id == medicationId } ?: return IntakeSlotAttribution.openDaySlots(ledger.rows)
+    val (start, now) = calendar.startOfDay(day) to HLClock.now()
+    return IntakeSlotAttribution.openDaySlots(ledger.rows) { row ->
+        if (row.at >= start) return@openDaySlots null
+        val known = (dayBefore?.rows.orEmpty() + todayIntakes).firstOrNull { it.isDose(of = medicationId, at = row.at) }
+        IntakeSlotAttribution.eveningYieldsAfter(row, medication, profileTimeZone, now, missedAfter = known?.doseState?.missedAfter)
+    }
 }
 
 /** The same for the form, which has to tell "none" from "not known". Nobody waits for it longer than two seconds. */

@@ -7,6 +7,7 @@ import dev.healthlog.android.util.swiftInt
 import dev.healthlog.android.util.timeIntervalSince
 import dev.healthlog.android.util.trimmingWhitespacesAndNewlines
 import java.time.Instant
+import java.time.ZoneId
 import kotlin.math.abs
 
 /**
@@ -56,7 +57,15 @@ sealed interface IntakeSlotAttribution {
      * A slot the server accepts on that day: a row of the dose history without
      * a dose and without a skip. A day off has none.
      */
-    data class DaySlot(val instant: Instant, val time: TimeOfDay)
+    data class DaySlot(
+        val instant: Instant,
+        val time: TimeOfDay,
+        /**
+         * After this moment the slot stands behind the others: a dose taken later is for it only when no
+         * other one is due or at most six hours ahead. For last evening's it is the end of the time it can be taken.
+         */
+        val yieldsAfter: Instant? = null,
+    )
 
     /** What is known of the open doses of a day. An empty list is an answer, the other two are none. */
     sealed interface DaySlots {
@@ -145,8 +154,11 @@ sealed interface IntakeSlotAttribution {
 
         // MARK: The day's slots, as the server lists them
 
-        /** Neither taken nor skipped, by `state`, or by `status` on an older server. */
-        fun openDaySlots(rows: List<MedicationDoseHistoryRow>): List<DaySlot> = rows.mapNotNull { row ->
+        /** Neither taken nor skipped, by `state`, or by `status` on an older server. [yieldsAfter] says it of each slot, see [DaySlot]. */
+        fun openDaySlots(
+            rows: List<MedicationDoseHistoryRow>,
+            yieldsAfter: (MedicationDoseHistoryRow) -> Instant? = { null },
+        ): List<DaySlot> = rows.mapNotNull { row ->
             if (row.kind != "slot") return@mapNotNull null
             val state = row.stateRaw?.lowercase()
             if (state != null) {
@@ -159,8 +171,27 @@ sealed interface IntakeSlotAttribution {
                     MedicationDoseHistoryStatus.missed, MedicationDoseHistoryStatus.upcoming, null -> Unit
                 }
             }
-            DaySlot(instant = row.at, time = row.timeOfDay?.let { parseTime(it) } ?: TimeOfDay(hour = 0, minute = 0))
+            DaySlot(instant = row.at, time = row.timeOfDay?.let { parseTime(it) } ?: TimeOfDay(hour = 0, minute = 0), yieldsAfter(row))
         }.sortedBy { it.instant }
+
+        /**
+         * Until when last evening's dose goes before those of today, in the form as on the card: while it can still
+         * be taken. The row's own `missedAfter` says it, for any time that is entered. A server that does not name it
+         * there gives only the ledger's state, which is the one of [now] and not of the time that was entered. Due or
+         * overdue now it could be taken at any time before; missed now it may have been open then, so the time
+         * decides, by the [missedAfter] of today's list where the app has it. A dose that comes every few days can be
+         * taken for longer than a form looks back: null.
+         */
+        fun eveningYieldsAfter(
+            row: MedicationDoseHistoryRow, medication: Medication, timeZone: ZoneId, now: Instant, missedAfter: Instant? = null,
+        ): Instant? {
+            row.missedAfter?.let { return it }
+            if (medication.schedule.entries.all { MedicationTapDose.isSparse(it.cadence) }) return null
+            val open = MedicationIntake(id = "", medicationId = medication.id, scheduledAt = row.at, status = IntakeStatus.pending)
+            val end = missedAfter ?: MedicationTapDose.takeableUntil(open, medication, timeZone, now)
+            val isOpenNow = row.stateRaw?.lowercase() in setOf("due", "overdue")
+            return if (isOpenNow) maxOf(end, now) else end
+        }
 
         /** `H:mm` or `HH:mm`; seconds after it do not matter. */
         internal fun parseTime(text: String): TimeOfDay? {
@@ -184,25 +215,35 @@ sealed interface IntakeSlotAttribution {
             calendar.isDate(it.instant, inSameDayAs = takenAt) || abs(it.instant.timeIntervalSince(takenAt)) <= nearSlotCeilingMinutes * 60
         }
 
+        private fun slot(of: DaySlot, takenAt: Instant) =
+            Slot(time = of.time, instant = of.instant, gapMinutes = abs(of.instant.timeIntervalSince(takenAt)) / 60)
+
         /**
          * The slot a dose at [takenAt] is for, taken or skipped, among those [inReach]. The function a tap asks.
          * To a dose taken after the medication was entered at [createdAt], a slot from before that is no
-         * forgotten one: it is meant only where the dose would be an extra one otherwise.
+         * forgotten one: it is meant only where the dose would be an extra one otherwise. The same goes for one
+         * of last evening whose time is over, see [DaySlot.yieldsAfter].
          */
         fun meantSlot(takenAt: Instant, daySlots: List<DaySlot>, createdAt: Instant? = null): Slot? {
             fun among(slots: List<DaySlot>) = MedicationTapDose.meant(slots, takenAt) { it.instant }
-                ?.let { Slot(time = it.time, instant = it.instant, gapMinutes = abs(it.instant.timeIntervalSince(takenAt)) / 60) }
-            val (earlier, planned) = daySlots.partition { createdAt != null && createdAt <= takenAt && it.instant < createdAt }
+                ?.let { slot(it, takenAt) }
+            val (earlier, planned) = daySlots.partition { slot ->
+                (createdAt != null && createdAt <= takenAt && slot.instant < createdAt) || slot.yieldsAfter?.let { it < takenAt } == true
+            }
             val meant = among(planned)
             return if (classify(meant, takenAt) == TakeClass.extra) among(earlier) ?: meant else meant
         }
 
-        /** [createdAt]: when the medication was entered, see [meantSlot]. */
-        fun resolve(takenAt: Instant, daySlots: DaySlots, skipped: Boolean, countNear: Boolean, createdAt: Instant? = null): IntakeSlotAttribution = when (daySlots) {
-            is DaySlots.Known -> {
+        /**
+         * [createdAt]: when the medication was entered, see [meantSlot]. A skip reaches as far ahead as a take does.
+         * Only [cameFor], the dose the person came to skip, may lie further ahead.
+         */
+        fun resolve(takenAt: Instant, daySlots: DaySlots, skipped: Boolean, countNear: Boolean, createdAt: Instant? = null, cameFor: DaySlot? = null): IntakeSlotAttribution = when {
+            skipped && cameFor != null -> Skip(slot(cameFor, takenAt))
+            daySlots is DaySlots.Known -> {
                 val meant = meantSlot(takenAt, daySlots.slots, createdAt)
                 when {
-                    skipped -> meant?.let { Skip(it) } ?: NoSlot
+                    skipped -> if (meant == null || classify(meant, takenAt) == TakeClass.extra) NoSlot else Skip(meant)
                     meant == null -> Extra(near = null)
                     else -> when (classify(meant, takenAt)) {
                         TakeClass.exact -> Counted(meant)
@@ -211,7 +252,7 @@ sealed interface IntakeSlotAttribution {
                     }
                 }
             }
-            is DaySlots.Loading, is DaySlots.Unknown -> Unresolved
+            else -> Unresolved
         }
 
         /** The dose of the row it counts for, when that names one of its own; else the medication's. */

@@ -104,6 +104,8 @@ data class MedicationCardActions(
         val takenAt: Instant,
         /** The form opens on "Skipped": the skip of a dose hours ahead. */
         val isSkip: Boolean = false,
+        /** The dose the button named, when the form opens because of it. */
+        val slot: Instant? = null,
     )
 
     companion object {

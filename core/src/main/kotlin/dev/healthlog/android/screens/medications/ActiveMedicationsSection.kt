@@ -117,7 +117,7 @@ object ActiveMedicationsSection {
             // Last evening's only while it can be taken.
             val slots = daySlots.filter { slot ->
                 val row = MedicationIntake(id = "", medicationId = medication.id, scheduledAt = slot.instant, status = IntakeStatus.pending)
-                slot.instant >= today || now <= MedicationTapDose.takeableUntil(row, medication, timeZone, now)
+                slot.instant >= today || now <= (slot.yieldsAfter ?: MedicationTapDose.takeableUntil(row, medication, timeZone, now))
             }
             return IntakeSlotAttribution.meantSlot(now, slots, medication.createdAt)?.instant ?: now
         }

@@ -56,6 +56,7 @@ import java.time.Instant
 import java.util.Locale
 import java.util.TimeZone
 import java.util.concurrent.CountDownLatch
+import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -150,6 +151,35 @@ class MedicationsFlowTest {
         onCard("lis", localized("med.dose.action.take")).performScrollTo().assert(hasContentDescription(tomorrow, substring = true)).performClick()
         compose.waitForTag("med.intake_form.save")
         assertTrue(writes().isEmpty())
+    }
+
+    /** Free, a skip reaches six hours ahead. The button names tomorrow's dose, so that is the one the form skips. */
+    @Test
+    fun `skipped on a card skips the dose it names, however far ahead`() {
+        open()
+        onCard("lis", localized("med.dose.action.skip")).performScrollTo().performClick()
+        compose.waitForTag("med.intake_form.save")
+        compose.waitFor { compose.onAllNodes(hasTestTag("med.intake_form.save").and(isEnabled())).fetchSemanticsNodes().isNotEmpty() }
+        compose.onNodeWithTag("med.intake_form.save").performClick()
+        compose.waitFor { writes().isNotEmpty() }
+        val write = writes().single()
+        assertTrue(write.body, "\"scheduledFor\":\"2026-12-01T07:00:00Z\"" in write.body && "\"skipped\":true" in write.body)
+    }
+
+    @Test
+    fun `with another time the dose the form was opened for is no more than any other`() {
+        open()
+        val tomorrow = Instant.parse("2026-12-01T07:00:00Z")
+        fun form(cameFor: Instant?) = IntakeFormState(store, "lis", startsWithSkip = true, cameFor = cameFor).also { state ->
+            state.seedSelection()
+            runBlocking { state.loadDaySlots() }
+        }
+        val opened = form(cameFor = tomorrow)
+        assertEquals(tomorrow, opened.attribution.scheduledFor)
+        assertTrue(opened.canSave)
+        opened.takenAt = opened.takenAt.minusSeconds(3_600)
+        assertFalse(opened.canSkip || opened.attribution is IntakeSlotAttribution.Skip)
+        assertFalse("opened freely", form(cameFor = null).canSkip)
     }
 
     @Test

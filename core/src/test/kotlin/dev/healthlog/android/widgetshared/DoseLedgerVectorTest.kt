@@ -42,6 +42,11 @@ class DoseLedgerVectorTest {
         val calendar = Calendar(row.zone())
         val nearest = row.list("times").mapNotNull { TimeOfDay.parse(it.jsonPrimitive.content) }
             .map { IntakeSlotAttribution.slotInstant(on = takenAt, at = it, calendar = calendar) }.minByOrNull { abs(it.timeIntervalSince(takenAt)) }
+        // A skip reaches no further ahead than a take. iOS 1.8.0 skipped the next dose of the day however far off.
+        if (found is IntakeSlotAttribution.NoSlot && row.instantOrNull("scheduledFor") != null) {
+            assertTrue(row.instant("scheduledFor").timeIntervalSince(takenAt) > IntakeSlotAttribution.nearSlotCeilingMinutes * 60)
+            return@compare listOf("counted", "near", "gap", "scheduledFor", "forceSlotInstant", "extraDose").associateWith { row[it] }
+        }
         val meant = when (found) {
             is IntakeSlotAttribution.Skip -> found.slot
             else -> found.countedSlot ?: found.nearSlot

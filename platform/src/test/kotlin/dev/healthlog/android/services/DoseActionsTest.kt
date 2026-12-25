@@ -374,6 +374,22 @@ class DoseActionsTest {
         assertTrue(sent.single(), """"forceSlotInstant":"2026-12-24T07:00:00Z"""" in sent.single())
     }
 
+    /** The clock of the phone was put back after the reminder came: the dose lies three hours ahead of the tap. */
+    @Test
+    fun `answered well before its time the dose is pinned`() = runBlocking {
+        world.now("2026-12-23T05:00")
+        actions().perform(DoseNotification.Button.take, doseKey, UUID.randomUUID().toString())
+        assertTrue(sent.single(), """"forceSlotInstant":"2026-12-23T07:00:00Z"""" in sent.single())
+    }
+
+    @Test
+    fun `answered well before its time without a connection it waits pinned`() = runBlocking {
+        world.now("2026-12-23T05:00")
+        isOnline = false
+        performCutOff(UUID.randomUUID().toString()) { pages == 1 }
+        assertTrue(""""forceSlotInstant":"2026-12-23T07:00:00Z"""" in waiting().single().payload.utf8())
+    }
+
     @Test
     fun `a notification of an account that is gone does nothing`() = runBlocking {
         reminders.clear()

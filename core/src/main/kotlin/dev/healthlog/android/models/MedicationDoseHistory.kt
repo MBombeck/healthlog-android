@@ -1,9 +1,11 @@
 package dev.healthlog.android.models
 
 import dev.healthlog.android.util.RawRepresentable
+import dev.healthlog.android.util.TolerantWireDateSerializer
 import dev.healthlog.android.util.WireDate
 import dev.healthlog.android.util.fromRawValue
 import dev.healthlog.android.util.swiftDescription
+import java.time.Instant
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
@@ -37,6 +39,8 @@ data class MedicationDoseHistoryRow(
     val intake: Intake? = null,
     @SerialName("state") val stateRaw: String? = null,
     val takenLate: Boolean? = null,
+    /** The last moment the dose counts. Null on a server that does not say it for the history; one that cannot be read is none. */
+    @Serializable(with = TolerantWireDateSerializer::class) val missedAfter: Instant? = null,
 ) {
     /** The intake's id when there is one, otherwise the slot. Two rows must never share it. */
     val id: String

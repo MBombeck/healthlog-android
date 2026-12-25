@@ -66,8 +66,8 @@ sealed interface MedicationTapDose {
          * The last moment a take of this dose counts. The server's own word when
          * the row carries it, else its default: four hours, four days for a dose
          * that comes weekly or less often, and never into the time of the next
-         * one. A grace the person set is kept when it is longer, and a snooze
-         * gives the dose its grace again.
+         * one. How long the person wants to be reminded says nothing about it. A
+         * snooze gives the dose its grace again.
          */
         fun takeableUntil(row: MedicationIntake, medication: Medication, timeZone: ZoneId, now: Instant): Instant {
             val at = row.slotAt
@@ -86,8 +86,7 @@ sealed interface MedicationTapDose {
                     if (isSparse) maxOf(it.addingTimeInterval(-24 * hour), minOf(beforeNext, at.addingTimeInterval(4 * hour))) else maxOf(beforeNext, onTimeEnd)
                 }
                 val usual = if (isSparse) at.addingTimeInterval(4 * 24 * hour) else onTimeEnd.addingTimeInterval(3 * hour)
-                val chosen = entry.reminderGraceMinutes?.let { at.addingTimeInterval(it * 60.0) }
-                listOfNotNull(row.doseState?.missedAfter ?: usual.notAfter(limit), chosen?.notAfter(limit)).max()
+                row.doseState?.missedAfter ?: usual.notAfter(limit)
             }.maxOrNull()
             val end = planned ?: row.doseState?.missedAfter ?: at.addingTimeInterval(DoseTakeRule.pinReach)
             val snoozedUntil = row.snoozedUntil?.takeIf { row.status == IntakeStatus.snoozed } ?: return end
@@ -99,7 +98,7 @@ sealed interface MedicationTapDose {
         private fun Instant.notAfter(limit: Instant?): Instant = if (limit == null) this else minOf(this, limit)
 
         /** Whether the server grants a dose of this cadence days instead of hours. */
-        private fun isSparse(cadence: Cadence): Boolean = when (cadence) {
+        internal fun isSparse(cadence: Cadence): Boolean = when (cadence) {
             is Cadence.Weekdays, is Cadence.EveryNWeeks, is Cadence.Monthly, is Cadence.EveryNMonths, is Cadence.Yearly -> true
             is Cadence.Rolling -> cadence.intervalDays >= 2
             is Cadence.Daily, is Cadence.Legacy, is Cadence.Cyclic, is Cadence.OneShot, is Cadence.AsNeeded -> false

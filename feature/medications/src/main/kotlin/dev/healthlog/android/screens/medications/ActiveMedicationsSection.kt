@@ -44,6 +44,7 @@ import dev.healthlog.android.stores.settledDoses
 import dev.healthlog.android.stores.settlingNextDose
 import dev.healthlog.android.stores.tapDose
 import dev.healthlog.android.util.HLClock
+import java.time.Instant
 
 /** One card per active medication, with what the store knows about each handed to it. */
 @Composable
@@ -58,7 +59,7 @@ fun ActiveMedicationsSection(
     /** The same without a row: taken as needed, or on a day the plan leaves out. */
     onMarkAdHoc: (medication: Medication, status: IntakeStatus) -> Unit,
     /** Only a dose hours ahead is open: the page opens the form. */
-    onAsk: (medication: Medication, status: IntakeStatus) -> Unit,
+    onAsk: (medication: Medication, status: IntakeStatus, slot: Instant?) -> Unit,
     onHistory: (Medication) -> Unit,
     onComplianceTap: (Medication) -> Unit,
     onDeviatingDose: (MedicationCardActions.DeviatingDose) -> Unit,
@@ -91,7 +92,7 @@ fun ActiveMedicationsSection(
                 val tap = store.tapDose(medication, now, earlier)
                 fun mark(status: IntakeStatus) = when (tap) {
                     is MedicationTapDose.Dose -> onMark(tap.intake.id, status, medication)
-                    is MedicationTapDose.Ask -> onAsk(medication, status)
+                    is MedicationTapDose.Ask -> onAsk(medication, status, tap.intake.slotAt)
                     MedicationTapDose.None -> onMarkAdHoc(medication, status)
                 }
                 MedicationCard(

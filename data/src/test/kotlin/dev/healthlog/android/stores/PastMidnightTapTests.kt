@@ -7,14 +7,17 @@ import dev.healthlog.android.cache.SWRCache
 import dev.healthlog.android.cache.SWRCoordinator
 import dev.healthlog.android.context
 import dev.healthlog.android.designsystem.IcuFormats
+import dev.healthlog.android.models.IntakeSlotAttribution
 import dev.healthlog.android.models.IntakeStatus
 import dev.healthlog.android.models.Medication
 import dev.healthlog.android.models.MedicationIntake
 import dev.healthlog.android.models.MedicationTapDose
 import dev.healthlog.android.repositories.MedicationsRepository
+import dev.healthlog.android.screens.medications.ActiveMedicationsSection
 import dev.healthlog.android.services.ReachabilityProviding
 import dev.healthlog.android.stores.MedicationsStore.WriteOutcome
 import dev.healthlog.android.testing.server.DoseServer
+import dev.healthlog.android.util.Calendar
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.InMemoryUserDefaults
 import dev.healthlog.android.util.LocaleFormats
@@ -68,6 +71,7 @@ class PastMidnightTapTests {
     private var times = listOf("23:30")
     private var isDown = false
     private var namesNextDose = false
+    private var grace = ""
 
     private object Online : ReachabilityProviding {
         override val isOnlineStream = MutableStateFlow(true)
@@ -108,7 +112,7 @@ class PastMidnightTapTests {
         return when {
             reply != null -> Answer(reply.status, reply.body)
             url.encodedPath == "/api/medications" -> Answer.data(
-                """[{"id":"med-1","name":"Lisinopril","dose":"10 mg","active":true,"createdAt":"2026-01-01T00:00:00Z",${nextDue()}"schedules":[{"windowStart":"${times.first()}","timesOfDay":[${times.joinToString { "\"$it\"" }}]}]}]""",
+                """[{"id":"med-1","name":"Lisinopril","dose":"10 mg","active":true,"createdAt":"2026-01-01T00:00:00Z",${nextDue()}"schedules":[{"windowStart":"${times.first()}",$grace"timesOfDay":[${times.joinToString { "\"$it\"" }}]}]}]""",
             )
             else -> Answer.data("[]")
         }
@@ -233,6 +237,45 @@ class PastMidnightTapTests {
         now = late.plusSeconds(6 * 3600 + 60)
         store.load(force = true)
         assertAsksAboutTonight(store)
+    }
+
+    @Test
+    fun `the form means the dose the card means, early in the morning too`() = onMain {
+        val evening = Instant.parse("2026-12-23T22:00:00Z")
+        val morning = evening.plusSeconds(8 * 3600)
+        val tonight = evening.plusSeconds(86_400)
+        val twice = listOf("07:00", "23:00")
+        val cases = listOf(
+            Triple(twice, 2 * 3600L, evening), Triple(twice, 6 * 3600L, morning), Triple(listOf("23:00"), 5 * 3600L + 1_800, evening),
+        )
+        for ((plan, after, expected) in cases) {
+            times = plan
+            now = evening.plusSeconds(after)
+            doses = DoseServer(slots = listOfNotNull(evening, morning.takeIf { plan.size == 2 }, tonight), now = { now })
+            val store = store(ResolvedDoseLedger(folder.root.resolve("form-$after.json"))).also { it.load(force = true) }
+            val known = store.formDaySlots(store.lisinopril, day = now) as IntakeSlotAttribution.DaySlots.Known
+            val reach = IntakeSlotAttribution.inReach(known.slots, takenAt = now, Calendar(berlin))
+            val form = IntakeSlotAttribution.resolve(now, IntakeSlotAttribution.DaySlots.Known(reach), skipped = false, countNear = true)
+            assertEquals("$plan at $now", expected, form.scheduledFor ?: form.forceSlotInstant)
+            val card = ActiveMedicationsSection.resolveAdHocScheduledFor(store.lisinopril, now, berlin, store.adHocDaySlots(store.lisinopril))
+            if (plan.size == 2) assertEquals("$plan at $now", expected, card)
+            store.clearOnLogout()
+        }
+    }
+
+    /** The double says six hours, as the server's own word on the evening's row; a row without that word goes by four. */
+    @Test
+    fun `eight hours of reminding do not keep last evening's dose on the button`() = onMain {
+        val evening = Instant.parse("2026-12-23T22:00:00Z")
+        val morning = evening.plusSeconds(8 * 3600)
+        grace = """"reminderGraceMinutes":480,"""
+        times = listOf("07:00", "23:00")
+        doses = DoseServer(slots = listOf(evening, morning, evening.plusSeconds(86_400)), now = { now })
+        now = evening.plusSeconds(6 * 3600)
+        val store = store().also { it.load(force = true) }
+        assertEquals(morning, store.tapDose(store.lisinopril).named?.scheduledAt)
+        val known = store.formDaySlots(store.lisinopril, day = now) as IntakeSlotAttribution.DaySlots.Known
+        assertEquals(morning, IntakeSlotAttribution.meantSlot(now, known.slots)?.instant)
     }
 
     @Test

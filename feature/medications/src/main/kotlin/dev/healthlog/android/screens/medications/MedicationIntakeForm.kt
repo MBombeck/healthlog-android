@@ -41,6 +41,7 @@ import dev.healthlog.android.designsystem.localizedString
 import dev.healthlog.android.models.IntakeFormWrite
 import dev.healthlog.android.models.IntakeSlotAttribution
 import dev.healthlog.android.models.Medication
+import dev.healthlog.android.models.TimeOfDay
 import dev.healthlog.android.models.countsAsActive
 import dev.healthlog.android.models.offersIntakeActions
 import dev.healthlog.android.stores.MedicationsStore
@@ -94,11 +95,12 @@ object MedicationIntakeForm {
 }
 
 /** The `@State` of the form. */
-private class IntakeFormState(val store: MedicationsStore, val preselectedMedicationID: String?, startsWithSkip: Boolean) {
+internal class IntakeFormState(val store: MedicationsStore, val preselectedMedicationID: String?, startsWithSkip: Boolean, private val cameFor: Instant?) {
     private val firstOutcome = if (startsWithSkip) MedicationIntakeForm.Outcome.skipped else MedicationIntakeForm.Outcome.taken
     var selectedMedicationID by mutableStateOf("")
     var outcome by mutableStateOf(firstOutcome)
-    var takenAt: Instant by mutableStateOf(HLClock.now())
+    private val openedAt = HLClock.now()
+    var takenAt: Instant by mutableStateOf(openedAt)
 
     /** What was typed. Null while the field shows the planned dose. */
     var doseOverride: String? by mutableStateOf(null)
@@ -128,13 +130,36 @@ private class IntakeFormState(val store: MedicationsStore, val preselectedMedica
     val candidates: List<Medication> get() = store.medications.filter { it.countsAsActive && it.offersIntakeActions }
     val medication: Medication? get() = candidates.firstOrNull { it.id == selectedMedicationID }
 
-    /** A day without an open dose has none to skip. */
-    val canSkip: Boolean get() = (daySlots as? IntakeSlotAttribution.DaySlots.Known)?.slots?.isNotEmpty() == true
+    /**
+     * The dose the button named that led here. Another time is another question, and one that the server's
+     * answer covers and does not list as open was answered meanwhile.
+     */
+    private val cameForSlot: IntakeSlotAttribution.DaySlot?
+        get() {
+            val at = cameFor?.takeIf { takenAt == openedAt && selectedMedicationID == preselectedMedicationID } ?: return null
+            val calendar = MedicationDueRule.calendar(store.profileTimeZone)
+            val local = at.atZone(store.profileTimeZone)
+            val slot = IntakeSlotAttribution.DaySlot(at, TimeOfDay(local.hour, local.minute))
+            return when (val known = answered?.takeIf { it.first == selectedMedicationID to day }?.second) {
+                null, IntakeSlotAttribution.DaySlots.Loading -> null
+                IntakeSlotAttribution.DaySlots.Unknown -> slot
+                is IntakeSlotAttribution.DaySlots.Known -> {
+                    val (from, to) = IntakeSlotAttribution.window(takenAt, calendar)
+                    known.slots.firstOrNull { it.instant == at } ?: slot.takeIf { at !in from..to }
+                }
+            }
+        }
+
+    /** A time without an open dose in reach has none to skip. */
+    val canSkip: Boolean get() = attribution(skipped = true) is IntakeSlotAttribution.Skip
 
     /** The person's word, also while the doses of the day are not known. iOS 1.7 then takes it for a dose taken. */
     val isSkipped: Boolean get() = outcome == MedicationIntakeForm.Outcome.skipped
-    val attribution: IntakeSlotAttribution
-        get() = IntakeSlotAttribution.resolve(takenAt = takenAt, daySlots = daySlots, skipped = isSkipped, countNear = countNear, createdAt = medication?.createdAt)
+    val attribution: IntakeSlotAttribution get() = attribution(skipped = isSkipped)
+
+    private fun attribution(skipped: Boolean) = IntakeSlotAttribution.resolve(
+        takenAt = takenAt, daySlots = daySlots, skipped = skipped, countNear = countNear, createdAt = medication?.createdAt, cameFor = cameForSlot,
+    )
 
     /** Not before the doses of the day are read or given up on, and a skip only with the dose it skips. */
     val canSave: Boolean
@@ -157,7 +182,7 @@ private class IntakeFormState(val store: MedicationsStore, val preselectedMedica
         val medication = medication ?: return
         val asked: Any = selectedMedicationID to day
         answered = asked to store.formDaySlots(medication, day = takenAt)
-        if (daySlots == IntakeSlotAttribution.DaySlots.Known(emptyList())) outcome = MedicationIntakeForm.Outcome.taken
+        if (daySlots == IntakeSlotAttribution.DaySlots.Known(emptyList()) && !canSkip) outcome = MedicationIntakeForm.Outcome.taken
     }
 
     /** True when a sheet of its own may close. */
@@ -204,10 +229,12 @@ fun MedicationIntakeForm(
     presentation: MedicationIntakeForm.Presentation = MedicationIntakeForm.Presentation.sheet,
     /** Opened by a "Skipped" that asks first. */
     startsWithSkip: Boolean = false,
+    /** The dose the person comes from. It may be skipped however far ahead it is, as long as the time stays. */
+    cameFor: Instant? = null,
     /** Not after a refusal: then the form stays with the reason. */
     onDone: (MedicationsStore.WriteOutcome) -> Unit,
 ) {
-    val state = remember { IntakeFormState(store, preselectedMedicationID, startsWithSkip) }
+    val state = remember { IntakeFormState(store, preselectedMedicationID, startsWithSkip, cameFor) }
     val word = localizedString(if (state.isSkipped) "med.dose.action.skip" else "med.dose.action.take")
     val action = if (state.emptyState != null) {
         HLSheetAction.none

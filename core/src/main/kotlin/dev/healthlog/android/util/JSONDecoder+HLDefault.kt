@@ -6,14 +6,19 @@ import java.time.LocalDate
 import java.time.OffsetDateTime
 import java.time.ZoneOffset
 import java.time.temporal.ChronoUnit
+import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.SerializationException
 import kotlinx.serialization.descriptors.PrimitiveKind
 import kotlinx.serialization.descriptors.PrimitiveSerialDescriptor
+import kotlinx.serialization.descriptors.nullable
 import kotlinx.serialization.encoding.Decoder
 import kotlinx.serialization.encoding.Encoder
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonDecoder
+import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.contentOrNull
 
 /**
  * `JSONDecoder.hlDefault` and `JSONEncoder.hlDefault` in one: unknown keys are
@@ -40,6 +45,17 @@ object WireDateSerializer : KSerializer<Instant> {
     }
 
     override fun serialize(encoder: Encoder, value: Instant) = encoder.encodeString(iso8601(value))
+}
+
+/** A moment the row can do without: anything but a readable one is null, and the row stays. */
+@OptIn(ExperimentalSerializationApi::class)
+object TolerantWireDateSerializer : KSerializer<Instant?> {
+    override val descriptor = PrimitiveSerialDescriptor("dev.healthlog.TolerantDate", PrimitiveKind.STRING).nullable
+
+    override fun deserialize(decoder: Decoder): Instant? =
+        ((decoder as? JsonDecoder)?.decodeJsonElement() as? JsonPrimitive)?.contentOrNull?.let(::iso8601WithFractional)
+
+    override fun serialize(encoder: Encoder, value: Instant?) = if (value == null) encoder.encodeNull() else encoder.encodeString(iso8601(value))
 }
 
 /** `ISO8601DateFormatter.plain.string(from:)`. `Instant.toString()` would add the fraction. */

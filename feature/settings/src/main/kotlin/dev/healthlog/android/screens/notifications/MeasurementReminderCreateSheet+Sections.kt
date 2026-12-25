@@ -142,3 +142,4 @@ internal fun MeasurementReminderCreateState.EnabledSection() = Section {
 }
 
 // inlined: rrulePresetPicker, presetSelection, advancedRuleToggle, intervalValue: CadenceSection
+// inlined: easeInOut 0.25: the form moves its rows itself, and not at all where motion is reduced

@@ -210,3 +210,5 @@ private fun UnitPicker(model: MedicationCompositionEditorModel, row: MedicationC
 }
 
 // inlined: removeButton, nutrientPicker, unitPicker, name, entry, proposalSection, rowsSection: composables of the file
+// inlined: HLRowTitle, hlConfirmBar: the menus and HLNavigationPage of the design system
+// omitted: medications_composition_edit_unit: iOS hides this label and speaks the longer one, which is here

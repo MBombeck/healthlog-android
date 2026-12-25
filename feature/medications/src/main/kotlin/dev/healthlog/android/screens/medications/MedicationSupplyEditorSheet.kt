@@ -292,3 +292,4 @@ private fun LifecycleCard(state: SupplyEditorState, onUpdate: suspend (Medicatio
 }
 
 // inlined: unitString: HLNumberField writes the number, and InventorySanity.validUnits seeds it
+// inlined: font hlSubhead 0 of 1: DatePicker of the design system has the style of its row

@@ -98,3 +98,4 @@ fun Glp1RowActions(markUsedUp: (() -> Unit)? = null, edit: (() -> Unit)? = null,
 
 // inlined: GLP1RowActions, glp1RowActions, runDelete: Glp1RowActions
 // inlined: addCard, addSheetContent: GLP1DetailStack
+// inlined: id: the sheet is told by its case

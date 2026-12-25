@@ -112,7 +112,7 @@ class HealthRecordWorld(
 
     val routes = HealthRecordRoutes(
         editProfile = HealthRecordDoor(leavesApp = true) { opened += "profile" },
-        injectionSites = HealthRecordDoor(leavesApp = true) { opened += "injectionSites" },
+        injectionSites = HealthRecordDoor(leavesApp = false) { opened += "injectionSites" },
         labs = HealthRecordDoor(leavesApp = true) { opened += "labs" },
         documents = HealthRecordDoor(leavesApp = true) { opened += "documents" },
     )

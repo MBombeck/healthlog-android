@@ -158,3 +158,6 @@ private fun notableObservation(observation: DayNotableWindow.Observation): Strin
 // omitted: LoadKey, focus: no notification names a visit yet
 // inlined: resolvedModel: the page keeps the model
 // inlined: monthYear: notableObservation
+// omitted: onChanged, sheet, VisitSheet: the form of a visit comes with the visits
+// inlined: pageContent, HLLayout.cardGap 1 of 2: the page draws what follows, with its own gap
+// inlined: t_visit_notable_dosechanged_4128, t_visit_notable_vaccination_c151, t_visit_notable_procedure_dfa2, t_visit_notable_labresult_375d: named adds the name to the key

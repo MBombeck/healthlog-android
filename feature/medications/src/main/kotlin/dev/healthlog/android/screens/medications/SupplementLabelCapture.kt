@@ -89,3 +89,4 @@ fun SupplementLabelCapture(model: MedicationCompositionEditorModel) {
 }
 
 // omitted: SupplementLabelCameraPage: the camera app of the phone takes the picture and gives it back
+// inlined: HLRowLayout, HLSettingsIconChip: HLSettingsActionRow draws the same row

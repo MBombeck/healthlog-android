@@ -210,3 +210,7 @@ private fun Sessions(series: TreatmentSeriesDTO) {
 
 // omitted: Sheet, sheetContent, newSession, session, series.addSession: a session is a visit, and its form comes with the visits
 // inlined: repository, content, summaryCard, sessions: in the page
+// inlined: refresh, hlRefresh: SettingsRefresh
+// omitted: HLLinkButton, HLRowButton, series.detail.addSession, series_addsession: a session is added and opened in the form of a visit, which comes with the visits
+// inlined: hlDeleteConfirmation: rememberDeleteMenuEntry asks
+// inlined: t_edit_464c: HLControlWord.edit

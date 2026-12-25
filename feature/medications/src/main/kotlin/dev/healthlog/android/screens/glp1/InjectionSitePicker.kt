@@ -14,6 +14,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.semantics.semantics
 import dev.healthlog.android.designsystem.HLButton
 import dev.healthlog.android.designsystem.HLButtonPair
 import dev.healthlog.android.designsystem.HLCard
@@ -132,10 +134,11 @@ private fun SiteActions(store: InjectionSiteStore, staged: InjectionSite?, onDon
 private fun OffersCard(store: InjectionSiteStore) {
     val offers = store.offers
     if (offers.isEmpty()) return
+    val hint = localizedString("glp1.site.offer.hint")
     Column(Modifier.fillMaxWidth(), Arrangement.spacedBy(HLSpace.sm)) {
         HLCard(layout = HLCardLayout.rows) {
             for (offer in offers) key(offer.id) {
-                HLRowButton({ Task { store.apply(offer) } }) {
+                HLRowButton({ Task { store.apply(offer) } }, Modifier.semantics { onClick(hint, null) }) {
                     HLRow(
                         offer.site.localizedLabel, detail = localizedString("glp1.site.offer.detail", moment(offer.takenAt)),
                         accessory = HLRowAccessory.Symbol("plus.circle"),
@@ -165,3 +168,4 @@ private fun HistoryCard(store: InjectionSiteStore) {
 private fun moment(date: Instant): String = "${HLDateFormat.dayMonth(date)}, ${HLTimeFormat.time(date, UserDefaults.standard)}"
 
 // inlined: OfferRow, HistoryRow, bodyMapCard, actions, deleteAction: composables of the file
+// inlined: role footnote 2 of 3: LastInjectionLine says both sentences in one text

@@ -73,3 +73,4 @@ private fun TitrationCatalogRow(step: TitrationCatalogTimeline.Step, isLast: Boo
 }
 
 // inlined: rail, node, accessibilityLabel: TitrationCatalogRow
+// inlined: size 7: the inner circle is drawn with a diameter of 7 dp

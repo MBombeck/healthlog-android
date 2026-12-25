@@ -19,7 +19,7 @@ import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.launch
 
 /** ntfy, Telegram and the webhook, each with its own state: one that fails says nothing about the others. */
-class NotificationServicesStore(private val repo: NotificationServicesRepository) {
+class NotificationServicesStore(private val repo: NotificationServicesRepository) : LogoutClearable {
     /** What one card shows beside its form. */
     class Channel<Config : Any> {
         var config: Config? by mutableStateOf(null)
@@ -32,6 +32,14 @@ class NotificationServicesStore(private val repo: NotificationServicesRepository
             internal set
         var testFailure: NotificationChannelTestFailure? by mutableStateOf(null)
             internal set
+
+        internal fun clear() {
+            config = null
+            isWorking = false
+            error = null
+            testSucceeded = false
+            testFailure = null
+        }
     }
 
     val ntfy = Channel<NtfyConfig>()
@@ -101,6 +109,12 @@ class NotificationServicesStore(private val repo: NotificationServicesRepository
 
     suspend fun testWebhook() = webhook.test { repo.testWebhook() }
 
+    /** Addresses and topics of the account. */
+    override fun clearOnLogout() {
+        globals = GlobalServicesFlags.allEnabled
+        for (channel in listOf(ntfy, telegram, webhook)) channel.clear()
+    }
+
     private suspend fun <Config : Any> Channel<Config>.reload(read: suspend () -> Config) {
         error = null
         reporting({ error = it }) { config = read() }
@@ -136,5 +150,4 @@ object TelegramErrorWording {
 }
 
 // inlined: ntfyWorking, telegramWorking, webhookWorking, ntfyError, telegramError, webhookError, ntfyTestSucceeded, telegramTestSucceeded, webhookTestSucceeded, ntfyTestFailure, webhookTestFailure: Channel
-// omitted: clearOnLogout: the store belongs to the page and goes with it
 // omitted: DemoNotice, intercept: the public demo refuses a test itself

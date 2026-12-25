@@ -203,3 +203,4 @@ object VorsorgeCard {
 // inlined: displayOnlyKind: detailArm
 // inlined: cadenceKeyAndArg: cadenceText
 // inlined: unknownWireValue: ledgerEntry
+// inlined: value: HistoryLineChart.Point

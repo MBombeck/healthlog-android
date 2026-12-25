@@ -100,3 +100,5 @@ fun TreatmentSeriesProgress(series: TreatmentSeriesDTO, modifier: Modifier = Mod
 
 // inlined: TreatmentSeriesRoute: PushedPage
 // inlined: resolvedModel, repository, createSheet, content: TreatmentSeriesSection
+// inlined: pageContent, HLLayout.cardGap 1 of 2: the page draws what follows, with its own gap
+// inlined: HLCard: HLObjectCard

@@ -88,3 +88,6 @@ fun WebhookChannelCard(store: NotificationServicesStore) {
 // inlined: saveButton, testOkRow, testTick, test: ServiceChannelCard
 // inlined: headerValuePlaceholder, validationMessage, hydratedFromConfig, headerValueDraft, formatPicker: WebhookChannelForm and the fields
 // inlined: hlSecretEntry, SecureField, TextField: PlateField
+// inlined: notifications.webhook.card, notifications.webhook.testButton, notifications.webhook.testOk, notifications.webhook.error, notifications.webhook.saveButton: ServiceChannelCard names them after the channel
+// inlined: hlIcon, HLIconSize.sm 0 of 1, role rowStatus 2 of 3: the lines of ServiceChannelCard, one for every channel
+// inlined: HLSpace.xs 0 of 5, font hlCaption 0 of 3: PlateField draws the field with its name above it

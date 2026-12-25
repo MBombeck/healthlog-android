@@ -120,4 +120,4 @@ class MedicationPhaseConfigModel(val medicationID: String, private val repositor
     }
 }
 
-// omitted: med.phases.saved: the announcement after a save; TalkBack speaks the page the sheet uncovers, and Android advises against announcing over it
+// omitted: med_phases_saved: the announcement after a save; TalkBack speaks the page the sheet uncovers, and Android advises against announcing over it

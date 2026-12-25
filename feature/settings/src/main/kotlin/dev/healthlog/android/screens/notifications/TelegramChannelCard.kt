@@ -73,3 +73,6 @@ fun TelegramChannelCard(store: NotificationServicesStore) {
 // inlined: tokenPlaceholder, validationMessage, hydratedFromConfig, botTokenDraft: TelegramChannelForm and the prompt of the field
 // inlined: hlSecretEntry, SecureField, TextField: PlateField
 // omitted: DemoNotice, intercept: the public demo refuses the write itself
+// inlined: notifications.telegram.card, notifications.telegram.testButton, notifications.telegram.testOk, notifications.telegram.error, notifications.telegram.saveButton: ServiceChannelCard names them after the channel
+// inlined: hlIcon, HLIconSize.sm 0 of 1, role rowStatus 2 of 3: the lines of ServiceChannelCard, one for every channel
+// inlined: HLSpace.xs 0 of 3, font hlCaption 0 of 2: PlateField draws the field with its name above it

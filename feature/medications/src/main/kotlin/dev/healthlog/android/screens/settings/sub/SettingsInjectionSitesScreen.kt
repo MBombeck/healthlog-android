@@ -46,3 +46,4 @@ fun SettingsInjectionSites(store: InjectionSitePrefsStore) {
         localizedString("Could not update injection-site preferences. Please try again."), isPresented = store.error != null, onDismiss = store::clearError,
     )
 }
+// inlined: HLSpace.md 0 of 1: Toggle lays out its row

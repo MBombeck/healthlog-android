@@ -180,3 +180,4 @@ data class FormSnapshot(
 // inlined: onCreate, onUpdate, filed, outcome: the form asks the store itself, `refused`
 // inlined: prefillIfNeeded, prefilled: the state begins with the row
 // omitted: labelFocused, focusDelay: a field that takes the keyboard by itself covers half the form on Android
+// inlined: dynamicTypeSize, reduceMotion: the rows of the form wrap and move by themselves

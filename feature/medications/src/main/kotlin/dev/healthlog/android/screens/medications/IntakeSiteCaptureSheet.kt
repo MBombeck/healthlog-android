@@ -94,3 +94,5 @@ internal fun RotationSuggestion(site: InjectionSite) = Row(horizontalArrangement
 
 // omitted: onCancel: the sheet closes itself
 // inlined: summaryCard, bodyMapCard, effectiveAllowedSites, suggestedSite, lastUsedSite: in the sheet
+// inlined: SettingsInjectionSitesScreen: SettingsInjectionSites is its content, pushed inside the sheet
+// omitted: t_double_tap_to_select_36b0: TalkBack says itself how a row is chosen

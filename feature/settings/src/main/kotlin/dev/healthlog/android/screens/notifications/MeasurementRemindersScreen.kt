@@ -261,3 +261,6 @@ object MeasurementReminderType {
 // inlined: ledgerStatePills, metaPill, typeBadgeText, hasStateBadges, originBadge, cadenceChip: MetaRow
 // inlined: mentalHealthScreeningWire: VorsorgeCard.mentalHealthInstrument names the same four
 // inlined: hlAnchored: a phone shows the detail as a sheet
+// inlined: refresh, hlRefresh: SettingsRefresh
+// inlined: TreatmentSeriesDetailScreen: TreatmentSeriesSection pushes it
+// inlined: HLSpace.md 1 of 3: HLPage and HLCard have the gaps of the column

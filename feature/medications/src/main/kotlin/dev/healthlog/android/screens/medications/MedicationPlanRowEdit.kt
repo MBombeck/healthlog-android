@@ -173,3 +173,4 @@ fun MedicationPlanRows.canRemove(index: Int): Boolean = index in rows.indices &&
 private fun MedicationPlanRows.rowsWithout(index: Int): List<MedicationScheduleDTO> = rows.filterIndexed { place, _ -> place != index }
 
 // inlined: infer, weekdays: MedicationCadenceLogic.kt in :core
+// inlined: Refusal: MedicationPlanRefusal, an exception in Kotlin

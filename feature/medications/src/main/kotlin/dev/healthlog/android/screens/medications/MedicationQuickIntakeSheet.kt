@@ -311,3 +311,6 @@ fun MedicationQuickIntakeConfirm(
 
 // omitted: size, sheetSize, formHeight, chooserHeight: the sheet keeps one height; a page pushed in it never makes it jump
 // inlined: content, chooserList, chooserRow, laterSection, asNeededRow, recordAsNeeded, autoAdvanceIfSingle, confirmAll, handleOutcome, summaryCard, commit: in the composables
+// inlined: haptic 2 of 3: a button of the design system answers the tap itself
+// inlined: alert, meds_quick_takeall_result_ok: HlAcknowledgeAlert with its own OK
+// omitted: hlSheetContentHeight: the sheet keeps one height, see size

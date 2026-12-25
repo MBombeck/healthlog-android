@@ -79,3 +79,4 @@ fun EmailChannelCard(store: EmailChannelStore) {
 
 // inlined: saveButton, testTick, test, hydrated: ServiceChannelCard and EmailChannelForm
 // inlined: trimmed: trimmingWhitespacesAndNewlines
+// inlined: notifications.email.card, notifications.email.testButton, notifications.email.testOk, notifications.email.error, notifications.email.saveButton: ServiceChannelCard names them after the channel

@@ -121,3 +121,5 @@ platform/src/main/**/services/HealthConnectSync.kt: Health Connect behind Health
 platform/src/main/**/services/HealthPrivacyActivity.kt: Health Connect asks for a page about privacy
 platform/src/main/**/services/HealthSyncNotification.kt: what the sync says outside of the app
 core/src/main/**/util/LocalizedStandardCompare.kt: String.localizedStandardCompare
+designsystem/src/main/**/designsystem/Slider.kt: SwiftUI's Slider with its steps and its value for TalkBack
+feature/settings/src/main/**/notifications/ServiceChannelCard.kt: the switch, test, save and error every channel card on iOS repeats

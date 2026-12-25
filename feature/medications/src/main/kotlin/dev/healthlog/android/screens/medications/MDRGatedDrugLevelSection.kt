@@ -48,9 +48,9 @@ import dev.healthlog.android.pharmacokinetics.Glp1PK
 import dev.healthlog.android.stores.MedicationDetailStore
 import dev.healthlog.android.util.addingTimeInterval
 import dev.healthlog.android.util.localized
+import dev.healthlog.android.util.rounded
 import java.time.Instant
 import kotlin.math.abs
-import kotlin.math.roundToInt
 
 /**
  * How much of a GLP-1 medication is in the body, as a curve without figures: an
@@ -112,7 +112,7 @@ private fun DrugLevelChart(drug: GLP1DrugCatalog.DrugRecord, curve: MedicationDe
 /** The word stands beside the line, on the side where it has room. */
 internal fun Modifier.beside(proxy: HLChartProxy, date: Instant) = layout { measurable, constraints ->
     val text = measurable.measure(constraints.copy(minWidth = 0, minHeight = 0))
-    val x = proxy.x(date).roundToInt()
+    val x = proxy.x(date).toDouble().rounded().toInt()
     val left = if (x + text.width <= constraints.maxWidth) x else x - text.width
     layout(constraints.maxWidth, constraints.maxHeight) { text.place(left.coerceAtLeast(0), 0) }
 }
@@ -120,7 +120,7 @@ internal fun Modifier.beside(proxy: HLChartProxy, date: Instant) = layout { meas
 private fun Modifier.centered(proxy: HLChartProxy, date: Instant) = layout { measurable, constraints ->
     val sign = measurable.measure(constraints.copy(minWidth = 0, minHeight = 0))
     layout(constraints.maxWidth, constraints.maxHeight) {
-        sign.place((proxy.x(date) - sign.width / 2).roundToInt().coerceIn(0, maxOf(0, constraints.maxWidth - sign.width)), constraints.maxHeight - sign.height)
+        sign.place((proxy.x(date) - sign.width / 2).toDouble().rounded().toInt().coerceIn(0, maxOf(0, constraints.maxWidth - sign.width)), constraints.maxHeight - sign.height)
     }
 }
 
@@ -151,3 +151,5 @@ internal fun drugLevelDescriptor(drug: GLP1DrugCatalog.DrugRecord, curve: Medica
 }
 
 // inlined: DrugLevelChartView, DrugLevelLoadingPlaceholder, DisclaimerCaption, buildDescriptor, phaseLabel: composables and functions of the file
+// inlined: t_loading_dc38: HLInlineProgress says it
+// omitted: medication_druglevel_chart_level: the name of the axis in Apple's audio graph; the chart describes itself in one sentence

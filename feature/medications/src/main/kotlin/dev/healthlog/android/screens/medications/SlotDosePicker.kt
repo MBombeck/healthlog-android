@@ -80,3 +80,4 @@ object SlotDosePicker {
         return (listOf(SlotDoseSelection.Inherit) + listed + current).distinct()
     }
 }
+// inlined: HLRowTitle: the picker of the design system draws the title of its row

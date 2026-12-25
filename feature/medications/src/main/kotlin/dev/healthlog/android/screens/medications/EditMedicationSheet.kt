@@ -2,6 +2,7 @@ package dev.healthlog.android.screens.medications
 
 import androidx.compose.animation.core.snap
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
@@ -23,6 +24,7 @@ import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
+import androidx.compose.ui.text.style.TextAlign
 import dev.healthlog.android.designsystem.Font
 import dev.healthlog.android.designsystem.HLClosingAction
 import dev.healthlog.android.designsystem.HLColor
@@ -39,6 +41,7 @@ import dev.healthlog.android.designsystem.HLSheetAction
 import dev.healthlog.android.designsystem.HLSheetScaffold
 import dev.healthlog.android.designsystem.HLText
 import dev.healthlog.android.designsystem.LabeledContent
+import dev.healthlog.android.designsystem.LocalDynamicTypeSize
 import dev.healthlog.android.designsystem.OnChange
 import dev.healthlog.android.designsystem.ScrollViewProxy
 import dev.healthlog.android.designsystem.Section
@@ -62,6 +65,7 @@ import dev.healthlog.android.stores.MedicationsStore
 import dev.healthlog.android.stores.readTodayAfterDelete
 import dev.healthlog.android.stores.update
 import dev.healthlog.android.util.HLError
+import java.time.Instant
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.delay
 
@@ -376,10 +380,17 @@ private fun EditMedicationSheetState.cadenceSection(modifier: Modifier) =
         // What the server counted. It is shown and never sent.
         medication.nextDueAt?.let { nextDue ->
             LabeledContent({ HLRowTitle(localizedString("med.schedule.nextDose.label")) }) {
-                Text(HLDateFormat.relativeTime(nextDue), foregroundStyle = HLText.secondary)
+                RelativeDate(nextDue)
             }
         }
     }
+
+/** `Text(_:style: .relative)` as the value of its row: at the end of the line, below its label at the largest sizes. */
+@Composable
+internal fun RelativeDate(date: Instant) = Text(
+    HLDateFormat.relativeTime(date), Modifier.fillMaxWidth(), foregroundStyle = HLText.secondary,
+    multilineTextAlignment = if (LocalDynamicTypeSize.current.isAccessibilitySize) TextAlign.Start else TextAlign.End,
+)
 
 @Composable
 private fun EditMedicationSheetState.timesSection(modifier: Modifier) =
@@ -450,3 +461,4 @@ private fun EditMedicationSheetState.deliverySection() {
 // omitted: requestAlarmAuthorizationIfNeeded, isRequestingAlarmAuth, criticalAlarmDenied: the list asks for the right as soon as a reminder needs it, and its notice names what stands in the way
 // inlined: prefillOnce, hasPrefilled, prefill: the state is made from the medication when the sheet opens
 // inlined: bindingForTime, slotDoseRow, enforceTimeConstraints, resolvedSlotDoses: ScheduleTimeRow, timesSection, onCadenceKind and draft
+// omitted: med_edit_live_activity, med_edit_live_activity_footer: Android has no Live Activity

@@ -11,7 +11,7 @@ import dev.healthlog.android.util.HLError
 import kotlinx.coroutines.CancellationException
 
 /** The card "E-mail" of the notifications. */
-class EmailChannelStore(private val repo: EmailChannelRepository) {
+class EmailChannelStore(private val repo: EmailChannelRepository) : LogoutClearable {
     var config: EmailChannelConfig? by mutableStateOf(null)
         private set
     var isWorking by mutableStateOf(false)
@@ -44,6 +44,15 @@ class EmailChannelStore(private val repo: EmailChannelRepository) {
     }
 
     suspend fun sendTest() = run { testSucceeded = repo.test().sent }
+
+    /** Holds an address. The page is gone by then, an answer still on its way may not be. */
+    override fun clearOnLogout() {
+        config = null
+        isWorking = false
+        error = null
+        testSucceeded = false
+        testFailure = null
+    }
 
     private suspend fun run(action: suspend () -> Unit) {
         isWorking = true

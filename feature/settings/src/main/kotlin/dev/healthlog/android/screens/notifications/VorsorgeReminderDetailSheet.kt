@@ -226,3 +226,4 @@ private fun EntryList(entries: List<VorsorgeCard.LedgerEntry>) = Column {
 // inlined: detailRow, metricBody, screeningBody, screeningReferenceRow, freeTextBody, loadingState, bandByID, chartValueText: DetailBody and HistoryChart
 // inlined: entryRow, loadMoreButton, retryButton, note, content: VorsorgeReminderLedgerSection
 // inlined: onAppear: remember and LaunchedEffect
+// inlined: HLLayout.cardGap 0 of 1, HLLayout.cardInset 0 of 1: HLPage has both

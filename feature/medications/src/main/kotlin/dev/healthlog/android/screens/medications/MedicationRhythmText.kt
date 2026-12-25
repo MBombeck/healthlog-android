@@ -23,7 +23,6 @@ import dev.healthlog.android.util.tryOrNull
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneOffset
-import java.time.format.DateTimeFormatter
 import java.util.Date
 import java.util.Locale
 
@@ -104,9 +103,12 @@ object MedicationRhythmText {
         return if (days.isEmpty()) weeks else "$weeks ${MedicationPlanText.weekdayLabel(days)}"
     }
 
+    private val utcMoment = Regex("(\\d{4})(\\d{2})(\\d{2})T(\\d{2})(\\d{2})(\\d{2})Z")
+
     /** The day of an `UNTIL=20261231T215959Z`, in the person's zone. */
     private fun lastDay(until: String): String? {
-        val date = tryOrNull { Instant.from(DateTimeFormatter.ofPattern("yyyyMMdd'T'HHmmssX", Locale.ROOT).parse(until)) } ?: return null
+        val parts = utcMoment.matchEntire(until)?.groupValues?.drop(1) ?: return null
+        val date = tryOrNull { Instant.parse("${parts[0]}-${parts[1]}-${parts[2]}T${parts[3]}:${parts[4]}:${parts[5]}Z") } ?: return null
         return HLDateFormat.date(date, HLDateFormat.Style.abbreviated)
     }
 

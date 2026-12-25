@@ -258,3 +258,4 @@ private fun RetargetControl(options: MedicationEfficacyDTO.OverrideOptions, isOv
 }
 
 // inlined: EfficacyTargetCard, EfficacyTargetChart, EfficacyBeforeAfterCard, EfficacyAdherenceReadout, EfficacyRetargetControl: composables of the file
+// inlined: HLSpace.xxs 2 of 3: the mark of the start stands above the plot without a gap of its own

@@ -141,3 +141,4 @@ fun TitrationStepEditSheet(entry: TitrationLadderEntry?, onSave: suspend (Instan
 
 // inlined: TitrationRow, timeline, Mode, titleKey: stand in the composables
 // inlined: showsAddRowOnly: GLP1DetailStack lays the rows of the empty journals out itself
+// inlined: mode: a step that is there, or null for a new one

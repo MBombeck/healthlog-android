@@ -22,13 +22,13 @@ fun HLDateFormat.Companion.relative(date: Instant, now: Instant = HLClock.now(),
     ).format(amount.toDouble(), unit)
 }
 
-/** `.relative(presentation: .named)`: "3 hours ago" within a day, beyond it the day by its distance. */
+/** `.relative(presentation: .named)`: "3 hours ago" within a day, "in 21 hours" ahead, beyond it the day by its distance. */
 fun HLDateFormat.Companion.relativeTime(date: Instant, now: Instant = HLClock.now(), locale: Locale = Locale.getDefault()): String {
     val seconds = date.timeIntervalSince(now)
     val (amount, unit) = when {
-        seconds > -60 -> seconds to RelativeDateTimeFormatter.RelativeDateTimeUnit.SECOND
-        seconds > -3600 -> seconds / 60 to RelativeDateTimeFormatter.RelativeDateTimeUnit.MINUTE
-        seconds > -86400 -> seconds / 3600 to RelativeDateTimeFormatter.RelativeDateTimeUnit.HOUR
+        abs(seconds) < 60 -> seconds to RelativeDateTimeFormatter.RelativeDateTimeUnit.SECOND
+        abs(seconds) < 3600 -> seconds / 60 to RelativeDateTimeFormatter.RelativeDateTimeUnit.MINUTE
+        abs(seconds) < 86400 -> seconds / 3600 to RelativeDateTimeFormatter.RelativeDateTimeUnit.HOUR
         else -> return relative(date, now, locale)
     }
     return RelativeDateTimeFormatter.getInstance(

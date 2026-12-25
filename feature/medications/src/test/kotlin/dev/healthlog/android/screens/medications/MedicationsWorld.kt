@@ -53,7 +53,7 @@ data class Asked(val method: String, val path: String, val body: String)
  * the wire is cut.
  */
 class MedicationsWorld(mode: Mode = Mode.filled) {
-    enum class Mode { filled, empty, broken, silent, olderServer, courses }
+    enum class Mode { filled, empty, broken, silent, olderServer, courses, journals }
 
     @Volatile
     var mode = mode
@@ -119,7 +119,9 @@ class MedicationsWorld(mode: Mode = Mode.filled) {
         asked += Asked(request.method, path + (request.url.encodedQuery?.let { "?$it" } ?: ""), body)
         if (mode == Mode.silent) never.await()
         if (path.endsWith("/dose-history")) historyGate?.await()
+        val journal = if (mode == Mode.journals && request.method == "GET") MedicationJournals.answer(path) else null
         val (status, answer) = when {
+            journal != null -> 200 to """{"data":$journal,"error":null}"""
             mode == Mode.broken || (historyIsDown && path.endsWith("/dose-history")) -> 500 to """{"data":null,"error":"down"}"""
             request.method != "GET" -> {
                 writeGate?.await()
@@ -168,6 +170,10 @@ class MedicationsWorld(mode: Mode = Mode.filled) {
             path.endsWith("/dose-history") -> if (mode == Mode.olderServer) return 404 to """{"data":null,"error":"not found"}""" else history
             path.endsWith("/inventory") -> inventory
             path.endsWith("/courses") -> courses
+            path == "/api/auth/me/injection-site-prefs" -> """{"globalExcludedInjectionSites":["ARM_RIGHT"]}"""
+            path.endsWith("/side-effects") -> """{"items":[],"meta":{"total":0}}"""
+            path.endsWith("/phase-config") -> """{"greenValue":60,"greenMode":"MINUTES","yellowValue":30,"yellowMode":"MINUTES","orangeValue":0,"orangeMode":"MINUTES","redValue":240,"redMode":"MINUTES"}"""
+            path.endsWith("/efficacy") -> return 404 to """{"data":null,"error":"not found"}"""
             path.endsWith("/glp1") -> """{"doseChanges":[],"recentIntakes":[],"inventory":null}"""
             path == "/api/medications/lis" -> lisinopril.dropLast(1) + ""","related":[{"kind":"medication","id":"nap","label":"Naproxen","date":"2026-05-11T00:00:00Z"},{"kind":"encounter","id":"v1","label":"Hausarzt","date":"2026-11-03T09:00:00Z"}]}"""
             path.startsWith("/api/medications/") -> naproxen

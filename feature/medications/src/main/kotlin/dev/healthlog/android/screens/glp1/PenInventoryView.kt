@@ -13,6 +13,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.semantics.semantics
 import dev.healthlog.android.designsystem.DatePicker
 import dev.healthlog.android.designsystem.DatePickerComponent
 import dev.healthlog.android.designsystem.Font
@@ -111,9 +113,10 @@ private fun ActivePenCard(pen: PenInventoryEntrySnapshot, onMarkFinished: () -> 
                 if (pen.doseStrength.isNotEmpty()) Text(pen.doseStrength, HLTextRole.factLabel)
             }
         }
+        val hint = localizedString("Marks the active pen as used up.")
         pen.firstUsedAt?.let { Text(localizedString("Started on %@", HLDateFormat.date(it)), HLTextRole.footnote) }
         HLLinkButton(
-            localizedString("Mark as used up"), Modifier.testTag("glp1.pen.markUsedUp"), "checkmark.circle", HLLinkButton.Alignment.leading, action = onMarkFinished,
+            localizedString("Mark as used up"), Modifier.testTag("glp1.pen.markUsedUp").semantics { onClick(hint, null) }, "checkmark.circle", HLLinkButton.Alignment.leading, action = onMarkFinished,
         )
     }
 }

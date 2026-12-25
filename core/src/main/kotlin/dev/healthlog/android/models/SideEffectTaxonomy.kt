@@ -39,3 +39,4 @@ data class SideEffectTaxonomy(val groups: List<Group>, val noteMaxLength: Int = 
 }
 
 // omitted: entriesBeforeTaxonomy: the queue has no gate by feature yet, that is the package of the queue; such an entry can only be picked where the server listed it
+// inlined: id: the name of an entry and the key of a group, where a list needs one

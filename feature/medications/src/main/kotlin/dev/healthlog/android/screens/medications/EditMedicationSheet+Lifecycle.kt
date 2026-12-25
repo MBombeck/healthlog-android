@@ -5,12 +5,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import dev.healthlog.android.designsystem.Disabled
 import dev.healthlog.android.designsystem.Font
-import dev.healthlog.android.designsystem.HLDateFormat
 import dev.healthlog.android.designsystem.HLFormErrorText
 import dev.healthlog.android.designsystem.HLRowTitle
 import dev.healthlog.android.designsystem.HLSectionHeader
 import dev.healthlog.android.designsystem.HLSettingsActionRow
-import dev.healthlog.android.designsystem.HLText
 import dev.healthlog.android.designsystem.HLTextRole
 import dev.healthlog.android.designsystem.HlClosingAction
 import dev.healthlog.android.designsystem.HlConfirmDestructive
@@ -43,7 +41,7 @@ internal fun EditMedicationSheetState.lifecycleSection() {
         ) {
             if (!medication.active && !medication.courseHasEnded && pausedAt != null) {
                 LabeledContent({ HLRowTitle(localizedString("med.lifecycle.paused.label")) }) {
-                    Text(HLDateFormat.relativeTime(pausedAt), foregroundStyle = HLText.secondary)
+                    RelativeDate(pausedAt)
                 }
             }
             for (action in actions) {
@@ -95,3 +93,4 @@ internal fun EditMedicationSheetState.runLifecycle(action: MedicationLifecycleAc
         }
     }
 }
+// inlined: font hlCaption 0 of 1: the footer of a section has its own style

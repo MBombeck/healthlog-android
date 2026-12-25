@@ -81,3 +81,6 @@ fun NtfyChannelCard(store: NotificationServicesStore) {
 // inlined: saveButton, testOkRow, testTick, test: ServiceChannelCard
 // inlined: tokenPlaceholder, validationMessage, hydratedFromConfig, authTokenDraft: NtfyChannelForm and the prompt of the field
 // inlined: hlSecretEntry, SecureField, TextField: PlateField
+// inlined: notifications.ntfy.card, notifications.ntfy.testButton, notifications.ntfy.testOk, notifications.ntfy.error, notifications.ntfy.saveButton: ServiceChannelCard names them after the channel
+// inlined: hlIcon, HLIconSize.sm 0 of 1, role rowStatus 2 of 3: the lines of ServiceChannelCard, one for every channel
+// inlined: HLSpace.xs 0 of 4, font hlCaption 0 of 3: PlateField draws the field with its name above it

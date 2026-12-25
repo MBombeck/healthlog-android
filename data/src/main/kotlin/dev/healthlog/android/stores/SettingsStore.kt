@@ -27,6 +27,7 @@ import dev.healthlog.android.util.AppLanguage
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.HLError
 import dev.healthlog.android.util.HLWeekStart
+import dev.healthlog.android.util.ProfileTimeZoneBox
 import dev.healthlog.android.util.RawRepresentable
 import dev.healthlog.android.util.StoreEffectDiagnostics
 import dev.healthlog.android.util.UserDefaults
@@ -36,8 +37,10 @@ import dev.healthlog.android.util.tryOrNull
 import java.time.ZoneId
 import kotlin.properties.ReadWriteProperty
 import kotlin.reflect.KProperty
+import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.takeWhile
+import kotlinx.coroutines.withTimeoutOrNull
 
 /** Profile, units and time zone of the account, and what this device keeps for itself: light or dark, the lock, the span of the heatmap. */
 class SettingsStore(
@@ -281,7 +284,19 @@ class SettingsStore(
         if (prefs.glucoseUnitPresent) adoptGlucoseUnit(GlucoseUnit.resolvedServerValue(prefs.glucoseUnit))
         HLWeekStart.record(weekStart = prefs.weekStart, weekStartDay = prefs.weekStartDay, defaults = defaults)
         // An account without a zone takes the one of this phone, before the first entry is made in it.
-        val named = if (prefs.timezoneSet == false) tryOrNull { repo.setAccountTimeZoneIfUnset(HLClock.deviceZone().id) } ?: prefs.timezone else prefs.timezone
+        if (prefs.timezoneSet != false) return adoptAccountTimeZone(prefs.timezone, sessionLease)
+        val isBeingNamed = ProfileTimeZoneBox.shared.isBeingNamed
+        isBeingNamed.value = true
+        try {
+            // Forms wait for this, so it ends soon. Without an answer the zone the server goes by counts, and the next load tries again.
+            val named = withTimeoutOrNull(5.seconds) { tryOrNull { repo.setAccountTimeZoneIfUnset(HLClock.deviceZone().id) } }
+            adoptAccountTimeZone(named ?: prefs.timezone, sessionLease)
+        } finally {
+            isBeingNamed.value = false
+        }
+    }
+
+    private suspend fun adoptAccountTimeZone(named: String?, sessionLease: AuthenticatedSessionLease) {
         if (!sessionLease.isCurrent()) return
         if (zone(named) != null && named != accountTimeZoneIdentifier) {
             accountTimeZoneIdentifier = named

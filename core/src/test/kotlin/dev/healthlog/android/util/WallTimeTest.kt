@@ -71,6 +71,24 @@ class WallTimeTest {
     }
 
     @Test
+    fun `an open form keeps its zone, the next one takes the new one, and the reminders do not wait`() {
+        val box = ProfileTimeZoneBox(InMemoryUserDefaults()).also { ProfileTimeZoneBox.shared = it }
+        val seoul = ZoneId.of("Asia/Seoul")
+        box.update(berlin)
+        val form = box.hold()
+        box.update(seoul)
+        val picker = box.hold()
+        assertEquals(berlin to seoul, HLClock.zone() to box.account)
+        form()
+        form()
+        assertEquals("the picker in it is still there", berlin, HLClock.zone())
+        picker()
+        assertEquals(seoul, HLClock.zone())
+        box.hold()()
+        assertEquals(seoul, HLClock.zone())
+    }
+
+    @Test
     fun `a zone is called by its place, one without by its distance`() {
         val names = listOf("America/New_York", "America/Argentina/Ushuaia", "Etc/GMT+4", "Etc/GMT-5", "Etc/UTC", "UTC", "+05:30").associateWith { ReadingTimeZone.placeName(ZoneId.of(it)) }
         assertEquals(listOf("New York", "Ushuaia", "UTC-04:00", "UTC+05:00", "UTC", "UTC", "UTC+05:30"), names.values.toList())

@@ -11,12 +11,15 @@ import dev.healthlog.android.services.AuthenticatedSessionLeaseRegistry
 import dev.healthlog.android.services.ReachabilityProviding
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.InMemoryUserDefaults
+import dev.healthlog.android.util.ProfileTimeZoneBox
 import java.time.Instant
 import java.time.ZoneId
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -34,12 +37,17 @@ class AccountZoneOnceTest {
     fun release() = HLClock.release()
 
     /** The writes that went out, and the zone the app then goes by. */
-    private fun load(prefs: String, answer: Answer): Pair<List<String>, String?> = runBlocking {
+    private fun load(prefs: String, answer: Answer) = load(prefs) { answer }
+
+    @Volatile
+    private var duringAttempt = false
+
+    private fun load(prefs: String, answer: () -> Answer): Pair<List<String>, String?> = runBlocking {
         HLClock.hold(Instant.parse("2026-12-24T12:00:00Z"), ZoneId.of("Asia/Tokyo"))
         server.requests.clear()
         server.answer = {
             when {
-                it.method == "PUT" -> answer
+                it.method == "PUT" -> answer()
                 it.url.encodedPath == "/api/user/profile" -> Answer.data("""{"username":"hermetic","timezone":"Europe/Berlin","locale":"en"}""")
                 else -> Answer.data(prefs)
             }
@@ -65,6 +73,22 @@ class AccountZoneOnceTest {
         assertEquals(written to "Asia/Tokyo", load(unset, Answer.data("""{"timezone":"Asia/Tokyo"}""")))
         assertEquals("another device was first", written to "Asia/Seoul", load(unset, Answer.data("""{"timezone":"Asia/Seoul"}""")))
         assertEquals("refused, the server's own word stands", written to "Europe/Berlin", load(unset, Answer.refusal(422, "auth.timezone")))
+    }
+
+    /** Forms wait for the attempt, so it has an end, and after it the word of the server counts. */
+    @Test
+    fun `without an answer the attempt ends after five seconds`() {
+        val began = System.nanoTime()
+        val slow = load("""{"timezone":"Europe/Berlin","timezoneSet":false}""") {
+            duringAttempt = ProfileTimeZoneBox.shared.isBeingNamed.value
+            Thread.sleep(9_000)
+            Answer.data("""{"timezone":"Asia/Tokyo"}""")
+        }
+        val seconds = (System.nanoTime() - began) / 1e9
+        assertEquals("Europe/Berlin", slow.second)
+        assertTrue("$seconds", seconds in 4.5..8.5)
+        assertTrue("forms wait meanwhile", duringAttempt)
+        assertFalse(ProfileTimeZoneBox.shared.isBeingNamed.value)
     }
 
     @Test

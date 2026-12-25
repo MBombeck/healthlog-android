@@ -44,7 +44,7 @@ object MedicationReminderSlot {
         deliveredAt: Instant,
         plannedSlot: Instant? = null,
         deviceTimeZone: ZoneId = HLClock.deviceZone(),
-        accountTimeZone: ZoneId = ProfileTimeZoneBox.shared.current,
+        accountTimeZone: ZoneId = ProfileTimeZoneBox.shared.account,
     ): Booking {
         if (plannedSlot != null) {
             val isAway = MedicationReminderClock(account = accountTimeZone, device = deviceTimeZone).differs(at = deliveredAt) ||

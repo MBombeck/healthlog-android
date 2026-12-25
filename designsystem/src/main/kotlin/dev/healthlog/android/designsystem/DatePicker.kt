@@ -21,6 +21,7 @@ import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.PagerState
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.derivedStateOf
@@ -72,6 +73,7 @@ import dev.healthlog.android.models.ReadingTimeZone
 import dev.healthlog.android.util.DeviceLocale
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.LocaleFormats
+import dev.healthlog.android.util.ProfileTimeZoneBox
 import dev.healthlog.android.util.WallTime
 import java.time.DayOfWeek
 import java.time.Instant
@@ -117,6 +119,7 @@ fun DatePicker(
     spokenLabel: String? = null,
     label: (@Composable () -> Unit)? = null,
 ) {
+    KeepsProfileTimeZone()
     val stacked = label != null && LocalDynamicTypeSize.current.isAccessibilitySize
     val zoneNote = if (DatePickerComponent.hourAndMinute in displayedComponents) ReadingTimeZone.note(at = selection, zone = zone) else null
     val capsules = @Composable { DateCapsules(selection, onChange, displayedComponents, earliest, latest, zone, stored, enabled, spokenLabel) }
@@ -141,6 +144,13 @@ fun DatePicker(
             note()
         }
     }
+}
+
+/** The zone of the profile stays the one of this moment while this is on the screen, see [ProfileTimeZoneBox.hold]. */
+@Composable
+internal fun KeepsProfileTimeZone() = DisposableEffect(Unit) {
+    val letGo = ProfileTimeZoneBox.shared.hold()
+    onDispose { letGo() }
 }
 
 /** `.datePickerStyle(.graphical)`: the month stands open over the whole width, and under it a row with the time on a capsule. */

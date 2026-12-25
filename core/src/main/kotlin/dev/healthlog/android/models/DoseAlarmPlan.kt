@@ -39,7 +39,7 @@ data class DoseAlarm(
         get() = "$medicationId@${(slot ?: occurrence).epochSecond}"
 
     /** Which slot an answer to it names: the one it was planned for, also after a flight the plan knew nothing of. */
-    fun booking(deviceTimeZone: ZoneId = HLClock.deviceZone(), accountTimeZone: ZoneId = ProfileTimeZoneBox.shared.current): MedicationReminderSlot.Booking =
+    fun booking(deviceTimeZone: ZoneId = HLClock.deviceZone(), accountTimeZone: ZoneId = ProfileTimeZoneBox.shared.account): MedicationReminderSlot.Booking =
         MedicationReminderSlot.booking(occurrence, plannedSlot = slot, deviceTimeZone = deviceTimeZone, accountTimeZone = accountTimeZone)
 }
 

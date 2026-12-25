@@ -9,11 +9,10 @@ import dev.healthlog.android.models.ExternalIDBatch
 import dev.healthlog.android.models.GlucoseContext
 import dev.healthlog.android.models.Measurement
 import dev.healthlog.android.models.MeasurementPatch
-import dev.healthlog.android.models.MeasurementSource
-import dev.healthlog.android.models.MeasurementValue
 import dev.healthlog.android.models.MeasurementWireDTO
 import dev.healthlog.android.models.MetricKind
 import dev.healthlog.android.models.isSyntheticServerRowID
+import dev.healthlog.android.models.pairedBloodPressure
 import dev.healthlog.android.models.toCreateDTOs
 import dev.healthlog.android.models.toDomain
 import dev.healthlog.android.services.APIRequest
@@ -150,16 +149,7 @@ private suspend fun MeasurementsRepository.patchRequest(
         val sysWire = put(id, sysPatch, idempotencyKey)
         val diaWire = put(diastolicId, diaPatch, idempotencyKey)
         invalidateAfterWrite(MetricKind.bloodPressure)
-        return Measurement(
-            id = sysWire.id,
-            kind = MetricKind.bloodPressure,
-            recordedAt = sysWire.measuredAt,
-            value = MeasurementValue.BloodPressure(systolic = sysWire.value, diastolic = diaWire.value),
-            note = sysWire.notes ?: diaWire.notes,
-            source = sysWire.source?.toDomain() ?: MeasurementSource.manual,
-            externalUUID = sysWire.externalId,
-            bloodPressureDiastolicId = diaWire.id,
-        )
+        return MeasurementWireDTO.pairedBloodPressure(systolic = sysWire, diastolic = diaWire)
     }
     val saved = put(id, patch, idempotencyKey).toDomain()
     invalidateAfterWrite(saved.kind)

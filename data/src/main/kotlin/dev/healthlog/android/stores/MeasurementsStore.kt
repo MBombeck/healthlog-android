@@ -13,6 +13,7 @@ import dev.healthlog.android.models.MeasurementPatch
 import dev.healthlog.android.models.MeasurementValue
 import dev.healthlog.android.models.MetricKind
 import dev.healthlog.android.repositories.MeasurementsRepository
+import dev.healthlog.android.repositories.completed
 import dev.healthlog.android.repositories.fetchRecentDirect
 import dev.healthlog.android.repositories.recent
 import dev.healthlog.android.repositories.update
@@ -55,7 +56,7 @@ interface MeasurementMirror {
 class MeasurementsStore(
     internal val repo: MeasurementsRepository,
     internal val healthKit: MeasurementMirror? = null,
-    internal val undoCoordinator: UndoCoordinator? = null,
+    val undoCoordinator: UndoCoordinator? = null,
     /** Without it every load asks the server. */
     private val swr: SWRCoordinator? = null,
     /** Where the version of the server is remembered. */
@@ -215,17 +216,8 @@ class MeasurementsStore(
         val lease = captureAuthenticatedSessionLease() ?: return false
         val snapshot = recent
         val context = if (measurement.kind == MetricKind.glucose) glucoseContext ?: measurement.glucoseContext else null
-        val optimistic = Measurement(
-            id = measurement.id,
-            kind = measurement.kind,
-            recordedAt = recordedAt,
-            value = value,
-            note = note,
-            source = measurement.source,
-            externalUUID = measurement.externalUUID,
-            bloodPressureDiastolicId = measurement.bloodPressureDiastolicId,
-            glucoseContext = context,
-        )
+        // A changed copy: a reading made anew would lose its zone, its origin and whatever the server adds next.
+        val optimistic = measurement.copy(recordedAt = recordedAt, value = value, note = note, glucoseContext = context)
         bumpMutationGeneration()
         recent = snapshot.map { if (it.id == measurement.id) optimistic else it }
         val patch = MeasurementPatch.edit(
@@ -238,11 +230,7 @@ class MeasurementsStore(
             lease.requireCurrent()
             replaceOwnHealthKitCopy(of = measurement, with = saved)
             noteWriteSettled()
-            // An answer that does not name the other half must not part the two.
-            val merged = saved.copy(
-                bloodPressureDiastolicId = saved.bloodPressureDiastolicId ?: measurement.bloodPressureDiastolicId,
-                glucoseContext = if (measurement.kind == MetricKind.glucose) context else saved.glucoseContext,
-            )
+            val merged = saved.completed(after = measurement, glucoseContext = context)
             recent = recent.map { if (it.id == measurement.id) merged else it }
             return true
         } catch (cancellation: CancellationException) {

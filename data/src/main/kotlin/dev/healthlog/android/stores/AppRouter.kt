@@ -142,8 +142,19 @@ class AppRouter {
     }
 }
 
-/** The values of one metric, on the stack of More. */
+/** Every reading of one metric. */
 data class MeasurementListRoute(val kind: MetricKind)
+
+enum class MeasurementsRoute {
+    /** Which metrics have readings, and the latest of all of them. */
+    picker,
+
+    /** The metrics of the person's own. */
+    customMetrics,
+}
+
+/** One metric of the person's own: its page, or every value of it. */
+data class CustomMetricRoute(val id: String, val showsAllValues: Boolean = false)
 
 /** One medication, and where its page opens. */
 data class MedicationDetailRoute(val id: String, val focus: Focus = Focus.overview) {

@@ -10,6 +10,7 @@ import dev.healthlog.android.services.HLLog
 import dev.healthlog.android.stores.MedicationsStore.WriteOutcome
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.HLError
+import dev.healthlog.android.util.localized
 import java.time.Instant
 import java.util.UUID
 import kotlinx.coroutines.CancellationException
@@ -31,14 +32,51 @@ suspend fun MeasurementsStore.captureReturningOutcome(
     recordedAt: Instant = HLClock.now(),
 ): WriteOutcome = commit(kind, value, note, glucoseContext, recordedAt).first
 
-/** The row that is kept, so the receipt can take exactly that one back: of the server, or the one that waits. Null when nothing is. */
-suspend fun MeasurementsStore.captureReturningSaved(
+/** What became of one captured reading. */
+sealed interface CapturedReading {
+    /** The server's row. */
+    data class Saved(val measurement: Measurement) : CapturedReading
+
+    /** The row that stands in the list until the outbox has sent it. Its delete withdraws the waiting create. */
+    data class Queued(val measurement: Measurement) : CapturedReading
+    data class Failed(val error: HLError) : CapturedReading
+
+    val outcome: WriteOutcome
+        get() = when (this) {
+            is Saved -> WriteOutcome.Success
+            is Queued -> WriteOutcome.Queued
+            is Failed -> WriteOutcome.Failed(error)
+        }
+
+    /** The row the list shows, null when nothing was kept. */
+    val row: Measurement?
+        get() = when (this) {
+            is Saved -> measurement
+            is Queued -> measurement
+            is Failed -> null
+        }
+}
+
+/**
+ * For the form. A reading that waits for a connection is captured as much as
+ * one the server has: read as a failure it kept the form open, and every
+ * further tap added the reading once more.
+ */
+suspend fun MeasurementsStore.captureEntry(
     kind: MetricKind,
     value: MeasurementValue,
     note: String?,
     glucoseContext: GlucoseContext? = null,
     recordedAt: Instant = HLClock.now(),
-): Measurement? = commit(kind, value, note, glucoseContext, recordedAt).second
+): CapturedReading {
+    val (outcome, row) = commit(kind, value, note, glucoseContext, recordedAt)
+    return when {
+        outcome is WriteOutcome.Failed -> CapturedReading.Failed(outcome.error)
+        row == null -> CapturedReading.Failed(HLError.Unknown(localized("Save failed. Please try again.")))
+        outcome is WriteOutcome.Queued -> CapturedReading.Queued(row)
+        else -> CapturedReading.Saved(row)
+    }
+}
 
 /** The one way in: shown at once, sent, written into the health store of the phone, and taken back when the server refuses. */
 private suspend fun MeasurementsStore.commit(

@@ -41,6 +41,7 @@ import dev.healthlog.android.stores.archive
 import dev.healthlog.android.stores.archivedMedications
 import dev.healthlog.android.stores.derivedTodayIntakes
 import dev.healthlog.android.stores.hiddenActiveMedications
+import dev.healthlog.android.stores.injectionSitePrefsStore
 import dev.healthlog.android.stores.markIntakeQuickUndoable
 import dev.healthlog.android.stores.refreshDoseStateIfStale
 import dev.healthlog.android.stores.synthesizedPlaceholderID
@@ -48,7 +49,6 @@ import dev.healthlog.android.stores.unarchive
 import dev.healthlog.android.stores.visibleActiveMedications
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.Task
-
 
 /** A page of the stack: the medication as the list had it, and where its page opens. */
 private data class MedicationPage(val medication: Medication, val focus: MedicationDetailRoute.Focus)
@@ -94,10 +94,12 @@ fun MedicationsScreen(
     val path = container.appRouter.medsPath
     var isPresentingAdd by rememberSaveable { mutableStateOf(false) }
     var isPresentingCustomize by rememberSaveable { mutableStateOf(false) }
+    var editing: Medication? by remember { mutableStateOf(null) }
     var archiveConfirmTarget by remember { mutableStateOf<Medication?>(null) }
     var showArchived by rememberSaveable { mutableStateOf(false) }
     var showHidden by rememberSaveable { mutableStateOf(false) }
-    var deviatingDose by remember { mutableStateOf<MedicationCardActions.DeviatingDose?>(null) }
+    var interstitial by remember { mutableStateOf<MedicationQuickInterstitial?>(null) }
+    val askSite: (QuickSiteCapture) -> Unit = { interstitial = MedicationQuickInterstitial.InjectionSite(it) }
     var landing by remember { mutableStateOf<MedicationReminderLanding?>(null) }
     val scrollState = rememberScrollState()
     val scroll = remember(scrollState) { ScrollViewProxy(scrollState) }
@@ -142,12 +144,13 @@ fun MedicationsScreen(
                             todayIntakes = store.derivedTodayIntakes,
                             onOpen = { path += MedicationPage(it, MedicationDetailRoute.Focus.overview) },
                             onArchive = { archiveConfirmTarget = it },
-                            onMark = { intakeId, status, _ -> dispatchQuickMark(store, intakeId, status) },
-                            onMarkAdHoc = { medication, status -> markAdHoc(store, medication, status) },
+                            onEdit = { editing = it },
+                            onMark = { intakeId, status, medication -> dispatchQuickMark(store, intakeId, status, medication, askSite) },
+                            onMarkAdHoc = { medication, status -> markAdHoc(store, medication, status, askSite) },
                             onHistory = { path += MedicationPage(it, MedicationDetailRoute.Focus.history) },
                             // Opens at the top with the history unfolded, it does not scroll.
                             onComplianceTap = { path += MedicationPage(it, MedicationDetailRoute.Focus.compliance) },
-                            onDeviatingDose = { deviatingDose = it },
+                            onDeviatingDose = { interstitial = MedicationQuickInterstitial.DeviatingDose(it) },
                             scroll = scroll,
                             onHide = { visibility.hide(it, undo = container.undoCoordinator) },
                             hiddenCount = hidden.size,
@@ -170,9 +173,17 @@ fun MedicationsScreen(
     }
 
     Sheet(isPresentingAdd, { isPresentingAdd = false }) { AddMedicationSheet({ isPresentingAdd = false }, store) }
+    Sheet(editing, { editing = null }) { EditMedicationSheet(container, it, onSaved = { editing = null }) }
     Sheet(isPresentingCustomize, { isPresentingCustomize = false }) { MedicationsLayoutCustomizeSheet(store, visibility) }
-    Sheet(deviatingDose, { deviatingDose = null }) { target ->
-        MedicationIntakeForm(store, preselectedMedicationID = target.medicationID, presentation = MedicationIntakeForm.Presentation.sheet, onDone = {})
+    Sheet(interstitial, { interstitial = null }) { target ->
+        when (target) {
+            is MedicationQuickInterstitial.InjectionSite -> IntakeSiteCaptureSheet(store, container.injectionSitePrefsStore, target.capture.medication) { site ->
+                interstitial = null
+                Task { store.markIntakeQuickUndoable(target.capture.intakeId, IntakeStatus.taken, injectionSite = site) }
+            }
+            is MedicationQuickInterstitial.DeviatingDose ->
+                MedicationIntakeForm(store, preselectedMedicationID = target.dose.medicationID, presentation = MedicationIntakeForm.Presentation.sheet, onDone = {})
+        }
     }
     HlConfirmDestructive(
         localizedString("Archive medication?"),
@@ -210,17 +221,23 @@ private fun loadPhase(store: MedicationsStore): HLLoadPhase {
     }
 }
 
-/**
- * Every tap on Taken and Skipped of this page. iOS asks for the site first when
- * the dose is an injection whose sites are tracked; that sheet is not here yet,
- * and the dose is written as after its "Skip": without a site.
- */
-private fun dispatchQuickMark(store: MedicationsStore, intakeId: String, status: IntakeStatus) {
+/** What asks before a dose of this page is written, one at a time. */
+sealed interface MedicationQuickInterstitial {
+    data class InjectionSite(val capture: QuickSiteCapture) : MedicationQuickInterstitial
+    data class DeviatingDose(val dose: MedicationCardActions.DeviatingDose) : MedicationQuickInterstitial
+}
+
+/** The dose that waits for its site. */
+data class QuickSiteCapture(val intakeId: String, val medication: Medication)
+
+/** Every tap on Taken and Skipped of this page. A dose of an injection whose sites are tracked asks for the site first. */
+private fun dispatchQuickMark(store: MedicationsStore, intakeId: String, status: IntakeStatus, medication: Medication, askSite: (QuickSiteCapture) -> Unit) {
+    if (status == IntakeStatus.taken && medication.injectionSiteCaptureEnabled) return askSite(QuickSiteCapture(intakeId, medication))
     Task { store.markIntakeQuickUndoable(intakeId, status) }
 }
 
 /** Without an open row the tap books today's slot as the server counts it, else now. */
-private fun markAdHoc(store: MedicationsStore, medication: Medication, status: IntakeStatus) {
+private fun markAdHoc(store: MedicationsStore, medication: Medication, status: IntakeStatus, askSite: (QuickSiteCapture) -> Unit) {
     Task {
         val scheduledFor = ActiveMedicationsSection.resolveAdHocScheduledFor(
             medication,
@@ -228,13 +245,10 @@ private fun markAdHoc(store: MedicationsStore, medication: Medication, status: I
             timeZone = store.profileTimeZone,
             daySlots = store.adHocDaySlots(medication),
         )
-        dispatchQuickMark(store, MedicationIntake.synthesizedPlaceholderID(medication.id, scheduledFor), status)
+        dispatchQuickMark(store, MedicationIntake.synthesizedPlaceholderID(medication.id, scheduledFor), status, medication, askSite)
     }
 }
 
-// omitted: MedicationQuickInterstitial, QuickSiteCapture, injectionSite, IntakeSiteCaptureSheet: the choice of the injection site comes with its sheet
-// omitted: EditMedicationSheet: a plan is changed in the browser until the form can be opened with one
 // omitted: CriticalAlarmFailureBanner: says that an alarm could not be set; on Android one obstacle stands before every alarm, and `notice` names it
 // omitted: PushRelayDegradedLine: there is no relay on Android
-// omitted: sheet 3 of 4: the two that are missing are those of the editor and of the injection site; the third one here is the dose that differs
 // omitted: font hlTitle2 0 of 3: the page without a container, which there always is

@@ -52,12 +52,12 @@ class HLTileActionItem(val title: String, val icon: String? = null, val identifi
  * shows a single one. iOS 1.7 speaks the title alone.
  */
 @Composable
-fun HLTileActions(items: List<HLTileActionItem>, subject: String?, modifier: Modifier = Modifier, spacing: Dp = HLSpace.sm) = HLTileActionRow(
+fun HLTileActions(items: List<HLTileActionItem>, subject: String?, modifier: Modifier = Modifier, spacing: Dp = HLSpace.sm, enabled: Boolean = true) = HLTileActionRow(
     modifier, spacing, HLLayout.actionWidthLimit(LocalHlPageContentWidth.current, LocalDynamicTypeSize.current),
 ) {
     for (item in items) {
         val tagged = if (item.identifier != null) Modifier.testTag(item.identifier) else Modifier
-        key(item.id) { HLTileActionButton(item.title, tagged, item.icon, spoken = HLTileAction.spoken(item.title, subject), action = item.action) }
+        key(item.id) { HLTileActionButton(item.title, tagged, item.icon, enabled, spoken = HLTileAction.spoken(item.title, subject), action = item.action) }
     }
 }
 

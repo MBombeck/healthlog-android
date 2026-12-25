@@ -98,7 +98,6 @@ fun MedicationCard(
     onMarkSkipped: () -> Unit,
     onArchive: () -> Unit,
     modifier: Modifier = Modifier,
-    /** Null leaves "Edit" out of the menu: the form that edits is not here yet. */
     onEdit: (() -> Unit)? = null,
     onHide: () -> Unit = {},
     /** The long press on the buttons. */

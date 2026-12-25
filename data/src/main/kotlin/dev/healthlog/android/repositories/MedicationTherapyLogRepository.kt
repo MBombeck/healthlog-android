@@ -1,5 +1,7 @@
 package dev.healthlog.android.repositories
 
+import dev.healthlog.android.cache.CacheKey
+import dev.healthlog.android.cache.SWRCoordinator
 import dev.healthlog.android.models.MedicationInventoryCreate
 import dev.healthlog.android.models.MedicationInventoryItemDTO
 import dev.healthlog.android.models.MedicationInventoryListDTO
@@ -8,9 +10,11 @@ import dev.healthlog.android.models.MedicationMutationAck
 import dev.healthlog.android.models.MedicationSideEffectCreate
 import dev.healthlog.android.models.MedicationSideEffectDTO
 import dev.healthlog.android.models.MedicationSideEffectListDTO
+import dev.healthlog.android.models.SideEffectTaxonomy
 import dev.healthlog.android.services.APIClientProtocol
 import dev.healthlog.android.services.APIRequest
 import dev.healthlog.android.services.IdempotencyKey
+import dev.healthlog.android.util.AppLanguage
 import dev.healthlog.android.util.Calendar
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.iso8601
@@ -19,22 +23,40 @@ import dev.healthlog.android.util.tryOrNull
 import java.time.Instant
 import kotlin.math.abs
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.serializer
 import okio.ByteString
 
 /** The logbook of side effects, and what is left of a medication. An actor in Swift, without state here. */
-class MedicationTherapyLogRepository(private val api: APIClientProtocol, private val outbox: OutboxQueue) {
+class MedicationTherapyLogRepository(
+    private val api: APIClientProtocol,
+    private val outbox: OutboxQueue,
+    /** Remembers what the server offers to log, for use without a connection. */
+    private val swr: SWRCoordinator? = null,
+) {
     // MARK: - Side-effects
 
     /** The newest first. */
-    suspend fun sideEffects(medicationID: String, sinceDays: Int? = null, limit: Int = 50): List<MedicationSideEffectDTO> {
+    suspend fun sideEffects(medicationID: String, sinceDays: Int? = null, limit: Int = 50): List<MedicationSideEffectDTO> =
+        sideEffectList(medicationID, sinceDays, limit).items
+
+    /** The same read, with what the server offers to log for this medication. */
+    suspend fun sideEffectList(medicationID: String, sinceDays: Int? = null, limit: Int = 50): MedicationSideEffectListDTO {
         val query = buildList {
             add("limit" to "$limit")
             sinceDays?.let { add("from" to iso8601(Calendar(HLClock.zone()).dateByAddingDays(-it, to = HLClock.now()))) }
         }
-        return CappedListReader.readUpToCeiling<MedicationSideEffectListDTO>(
+        val list = CappedListReader.readUpToCeiling<MedicationSideEffectListDTO>(
             api = api, path = sideEffectsPath(medicationID), query = query, limit = limit, ceiling = CappedListReader.sideEffectsCeiling,
-        ).items
+        )
+        list.taxonomy?.let { swr?.writeThrough(taxonomyKey(medicationID), SideEffectTaxonomy.serializer(), it) }
+        return list
     }
+
+    /** What was last offered for this medication, in the language it is shown in. */
+    suspend fun rememberedTaxonomy(medicationID: String): SideEffectTaxonomy? =
+        swr?.peek(taxonomyKey(medicationID), SideEffectTaxonomy.serializer())?.value
+
+    private fun taxonomyKey(medicationID: String) = CacheKey.SideEffectTaxonomy(medicationID, language = AppLanguage.current.rawValue)
 
     suspend fun createSideEffect(medicationID: String, body: MedicationSideEffectCreate): MedicationSideEffectDTO {
         val key = IdempotencyKey()
@@ -131,6 +153,17 @@ class MedicationTherapyLogRepository(private val api: APIClientProtocol, private
         api.send(APIRequest.delete<MedicationMutationAck>("${inventoryPath(medicationID)}/$itemID", idempotencyKey = idempotencyKey))
     }
 
+    /** Takes back a container that still waits to be sent. False when none waits, or when it is going out or may have arrived. */
+    suspend fun withdrawInventoryItem(medicationID: String, isWanted: (MedicationInventoryCreate) -> Boolean): Boolean =
+        outbox.withdrawPending(acceptingMaybeLanded = false) { op ->
+            val queued = if (op.kind != OutboxKind.createMedicationInventory) {
+                null
+            } else {
+                tryOrNull { OutboxQueue.Payloads.decode<TherapyLogOutboxPayloads.CreateMedicationInventory>(op.payload) }
+            }
+            queued != null && queued.medicationId == medicationID && isWanted(queued.body)
+        } is PendingWithdrawal.Withdrawn
+
     // MARK: - Outbox helper
 
     private suspend fun <Result> writeAhead(kind: OutboxKind, payload: ByteString, key: IdempotencyKey, send: suspend () -> Result): Result =
@@ -158,4 +191,6 @@ object TherapyLogOutboxPayloads {
     data class DeleteMedicationInventory(val medicationId: String, val itemId: String)
 }
 
+// inlined: queuedCreate: stands in `withdrawInventoryItem`
+// omitted: waitingInventoryCreates, inventoryItemsWithWaitingChanges: PenInventoryStore matches a waiting pen by what it is
 // omitted: encoder: hlJson writes every body

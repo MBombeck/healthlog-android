@@ -2,6 +2,9 @@ package dev.healthlog.android.designsystem
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 
 object HLDiscardGuard {
     /** A link from outside closes a form that holds nothing yet; one with unsaved input stays. */
@@ -31,4 +34,35 @@ fun <Item : Any> HlDiscardQuestion(presenting: Item?, onDismiss: () -> Unit, onD
     action = onDiscard,
 )
 
+/**
+ * An action inside a form that closes the form ("Pause", "Used up"). The host
+ * closes the sheet once the action is through, past the guard above, and what
+ * was typed would go with it. With unsaved input the action waits for the same
+ * question a close asks; without, it runs at once.
+ */
+class HLClosingAction {
+    var isAsking by mutableStateOf(false)
+    private var held: (() -> Unit)? = null
+
+    fun run(isDirty: Boolean, action: () -> Unit) {
+        if (!isDirty) return action()
+        held = action
+        isAsking = true
+    }
+
+    /** The person gives up the input: the action runs. */
+    fun proceed() {
+        val action = held
+        held = null
+        action?.invoke()
+    }
+}
+
+/** `.hlClosingAction(_:)`: asks before a held [HLClosingAction] runs. */
+@Composable
+fun HlClosingAction(closing: HLClosingAction) =
+    HlDiscardQuestion(if (closing.isAsking) Unit else null, { closing.isAsking = false }) { closing.proceed() }
+
+// inlined: HLPushedInput, hlPushedInput, isHeld, holders, holds: HLSheetStack.holdsInput, the pages are in the stack
+// omitted: closesForLinks: a link that opens a page of the app takes its stack along
 // omitted: HLUnsavedChangesKey, defaultValue, reduce: tells a list beside the page on an iPad to ask first

@@ -40,7 +40,7 @@ private fun hasControls(cadence: Cadence): Boolean = when (cadence) {
 }
 
 /** True when [RRULE.parseCadence] keeps everything the rule says, so writing the cadence back gives the same rule. */
-internal fun RRULE.isWhole(rrule: String): Boolean {
+fun RRULE.isWhole(rrule: String): Boolean {
     val written = parseCadence(rrule)?.let(::encode) ?: return false
     return parts(rrule) == parts(written)
 }

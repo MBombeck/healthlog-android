@@ -5,6 +5,7 @@ import dev.healthlog.android.designsystem.HLRowDetail
 import dev.healthlog.android.models.MedicationSchedule
 import dev.healthlog.android.models.Weekday
 import dev.healthlog.android.screens.shared.ClockTimeText
+import dev.healthlog.android.util.HLWeekStart
 import dev.healthlog.android.util.localized
 import java.util.Locale
 
@@ -12,6 +13,14 @@ import java.util.Locale
 object MedicationPlanText {
     /** Null without times and without days: no plan is said rather than "Daily" about nothing. */
     fun line(schedule: MedicationSchedule): String? {
+        val entries = schedule.entries
+        val first = entries.firstOrNull()
+        // Rows with their own rhythm each keep their own line: together they
+        // read as if every time came on every day.
+        if (first != null && entries.any { it.cadence != first.cadence || it.unreadRule != first.unreadRule }) {
+            return entries.mapNotNull(MedicationRhythmText::line).joinToString("\n").ifEmpty { null }
+        }
+        first?.let(MedicationRhythmText::own)?.let { return "$it, ${ClockTimeText.list(schedule.times)}" }
         val days = schedule.weekdays.orEmpty()
         if (schedule.times.isEmpty() && days.isEmpty()) return null
         val cadence = when {
@@ -37,11 +46,12 @@ object MedicationPlanText {
             },
     )
 
-    /** One day by its full name, several by the short ones, so the line still fits. */
-    private fun weekdayLabel(days: Set<Weekday>): String {
+    /** One day by its full name, several by the short ones, so the line still fits. In the order of the person's week: "Sat, Sun" where it starts on Monday. */
+    fun weekdayLabel(days: Set<Weekday>, firstWeekday: Int = HLWeekStart.displayFirstWeekday(HLWeekStart.stored() ?: HLWeekStart.auto) ?: 2): String {
         val width = if (days.size == 1) DateFormatSymbols.WIDE else DateFormatSymbols.ABBREVIATED
         // Sunday is 1 there and 0 on the server.
         val symbols = DateFormatSymbols.getInstance(Locale.getDefault()).getWeekdays(DateFormatSymbols.STANDALONE, width)
-        return days.sortedBy { it.rawValue }.joinToString(", ") { symbols[it.rawValue + 1] }
+        val first = firstWeekday - 1
+        return days.sortedBy { (it.rawValue - first + 7) % 7 }.joinToString(", ") { symbols[it.rawValue + 1] }
     }
 }

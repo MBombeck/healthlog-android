@@ -23,6 +23,7 @@ import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.SerializationException
+import kotlinx.serialization.Transient
 import okio.ByteString.Companion.toByteString
 
 /**
@@ -246,7 +247,15 @@ data class SideEffectEntrySnapshot(
     val createdAt: WireDate,
     /** The same as [id] for one that only the server has. */
     val serverID: String? = null,
+    /** The server's name for it, in memory only. */
+    @Transient val entryLabel: String? = null,
+    /** The server holds a note it cannot read. */
+    @Transient val noteUnreadable: Boolean = false,
 ) {
+    /** What goes to the server: the word of the taxonomy, also for an entry this app cannot name. */
+    val serverEntry: String?
+        get() = kind.let { if (it == null) kindRaw else it.serverEntry }
+
     /** The same entry, now known to the server as [serverID]. */
     fun mirrored(`as`: String): SideEffectEntrySnapshot = copy(serverID = `as`)
 

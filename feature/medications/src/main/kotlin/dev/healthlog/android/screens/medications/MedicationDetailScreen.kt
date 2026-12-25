@@ -39,21 +39,36 @@ import dev.healthlog.android.designsystem.LocalNavigationPath
 import dev.healthlog.android.designsystem.LocalSafeAreaInsets
 import dev.healthlog.android.designsystem.OnChange
 import dev.healthlog.android.designsystem.ScrollViewProxy
+import dev.healthlog.android.designsystem.Sheet
 import dev.healthlog.android.designsystem.hlAnimation
 import dev.healthlog.android.designsystem.rememberPageStore
 import dev.healthlog.android.designsystem.scrollAnchor
 import dev.healthlog.android.designsystem.swiftUISmooth
 import dev.healthlog.android.models.Glp1DetailsDTO
+import dev.healthlog.android.models.Glp1Plateau
 import dev.healthlog.android.models.IntakeStatus
 import dev.healthlog.android.models.Medication
 import dev.healthlog.android.models.RelatedLink
+import dev.healthlog.android.models.canManageMedications
+import dev.healthlog.android.repositories.glp1Plateau
+import dev.healthlog.android.repositories.setEfficacyTarget
+import dev.healthlog.android.screens.glp1.GLP1DetailStack
+import dev.healthlog.android.screens.glp1.InjectionSitePicker
+import dev.healthlog.android.screens.glp1.InjectionSiteStore
+import dev.healthlog.android.screens.glp1.PenInventoryPrefill
+import dev.healthlog.android.screens.glp1.PenInventoryStore
+import dev.healthlog.android.screens.glp1.SideEffectsLogbookStore
+import dev.healthlog.android.screens.glp1.TitrationLadderStore
 import dev.healthlog.android.screens.shared.RelatedRecordsLoadedSection
 import dev.healthlog.android.screens.shared.RelatedRecordsModel
 import dev.healthlog.android.stores.AppContainer
+import dev.healthlog.android.stores.LowStockRunwayPrefStore
 import dev.healthlog.android.stores.MedicationDetailRoute
 import dev.healthlog.android.stores.MedicationDetailStore
 import dev.healthlog.android.stores.MedicationsStore
 import dev.healthlog.android.stores.complianceKPIState
+import dev.healthlog.android.stores.glp1LocalRepo
+import dev.healthlog.android.stores.injectionSitePrefsStore
 import dev.healthlog.android.stores.verlaufGlyphs
 import dev.healthlog.android.util.HLError
 import dev.healthlog.android.util.Task
@@ -68,7 +83,18 @@ class MedicationDetailScreenState(medication: Medication, internal val container
         profileTimeZoneProvider = { container.medicationsStore.profileTimeZone },
     )
     internal val medicationsStore: MedicationsStore get() = container.medicationsStore
+    private val journals = container.bodyData.glp1LocalRepo
+    internal val titration = TitrationLadderStore(medicationID = medication.id, catalogDrug = store.drug, repo = journals)
+    internal val sideEffects = SideEffectsLogbookStore(medicationID = medication.id, repo = journals, serverRepo = container.medicationTherapyLogRepo)
+    internal val pens = PenInventoryStore(medicationID = medication.id, repo = journals, serverRepo = container.medicationTherapyLogRepo)
+    internal val injectionSites = InjectionSiteStore(medicationID = medication.id, repo = journals)
+    internal var glp1Weight: Glp1Plateau.Answer? by mutableStateOf(null)
+        private set
     internal val related = RelatedRecordsModel()
+    internal val composition = MedicationCompositionModel()
+    /** What the editor is open with; "Change dose" opens it at the packaging. */
+    internal var editing: MedicationEditRequest? by mutableStateOf(null)
+    internal var supplyEditor: MedicationSupplyEditorSheet.Target? by mutableStateOf(null)
     internal var showEndConfirm by mutableStateOf(false)
     internal var lifecycleError: HLError? by mutableStateOf(null)
     internal var isRunningLifecycle by mutableStateOf(false)
@@ -84,6 +110,30 @@ class MedicationDetailScreenState(medication: Medication, internal val container
      */
     internal val refusal: HLError?
         get() = medicationsStore.error?.takeIf { it !== readError && !it.shouldPersistToOutbox }
+
+    /** What a journal on this page could not read or save. */
+    internal val journalError: HLError?
+        get() = if (store.isGLP1Recognised) {
+            titration.error ?: sideEffects.error ?: pens.error ?: injectionSites.error
+        } else {
+            sideEffects.error ?: if (store.medication.injectionSiteCaptureEnabled) injectionSites.error else null
+        }
+
+    /** After the page itself: the steps and the sites are read beside what it brought. */
+    internal suspend fun loadJournals() {
+        titration.load(serverChanges = store.details?.doseChanges.orEmpty())
+        injectionSites.load(serverIntakes = store.intakes)
+        sideEffects.load()
+        if (store.isGLP1Recognised) pens.load()
+        if (store.medication.treatmentClass == "GLP1") glp1Weight = container.medicationsRepo.glp1Plateau()
+    }
+
+    /** One supply write. The editor closes unless the server refused it. */
+    internal suspend fun closeSupplyEditor(after: suspend () -> Unit): HLError? {
+        val error = MedicationSupplyEditorSheet.writeOutcome(after)
+        if (error == null) supplyEditor = null
+        return error
+    }
 
     /** The next tap, or the person's own reload: what stands there has been read. */
     internal fun dismissRefusal() {
@@ -114,24 +164,31 @@ fun MedicationDetailScreen(
     val scroll = remember(scrollState) { ScrollViewProxy(scrollState) }
     val retry: () -> Unit = {
         state.dismissRefusal()
-        Task { store.load() }
+        Task {
+            store.load()
+            state.loadJournals()
+        }
     }
 
-    LaunchedEffect(Unit) { store.load() }
+    LaunchedEffect(Unit) {
+        store.load()
+        state.loadJournals()
+    }
+    OnChange(store.isGLP1Recognised) { _, recognised -> if (recognised) Task { state.loadJournals() } }
     LaunchedEffect(store.medication.id) { state.loadRelated() }
     // A dose that waited was refused: the page still shows it as done.
     OnChange(state.medicationsStore.refusedFromQueue) { _, _ -> Task { state.reloadHistory() } }
-    // omitted: loadGLP1Journals, GLP1DetailStack, InjectionSitePicker, MDRGatedDrugLevelSection: the journals, the body map and the drug level of a GLP-1 medication have their own package
     // inlined: reconcileLowSupplyAlert: the reminders do it with every change of the list
 
     HLNavigationPage(onBack, title = store.medication.name, actions = state.lifecycleMenu()) {
-        val bannerError = state.lifecycleError ?: state.refusal ?: store.error
+        val bannerError = state.lifecycleError ?: state.refusal ?: store.error ?: state.journalError
         HlErrorBannerOverlay(bannerError, retry = retry) {
             // The delete in the menu of an entry asks here.
             HlDeleteConfirmation {
                 HlPullToRefresh({
                     state.dismissRefusal()
                     store.load()
+                    state.loadJournals()
                     state.related.reload()
                 }) {
                     HLPage(scrollState = scrollState) {
@@ -159,6 +216,28 @@ fun MedicationDetailScreen(
         cancel = question.cancel,
         action = { state.runLifecycle(MedicationLifecycleAction.end) },
     )
+    Sheet(state.editing, { state.editing = null }) { request ->
+        EditMedicationSheet(
+            container,
+            request.medication,
+            onSaved = {
+                state.editing = null
+                Task { state.reloadAfterWrite() }
+            },
+            landing = request.landing,
+            onPlanChanged = { Task { state.reloadAfterWrite() } },
+        )
+    }
+    Sheet(state.supplyEditor, { state.supplyEditor = null }) { target ->
+        val itemID = target.item?.id.orEmpty()
+        MedicationSupplyEditorSheet(
+            state.store.medication,
+            target.item,
+            onRegister = { body -> state.closeSupplyEditor { store.registerContainer(body) } },
+            onUpdate = { patch -> state.closeSupplyEditor { store.updateContainer(itemID, patch) } },
+            onDelete = { state.closeSupplyEditor { store.deleteContainer(itemID) } },
+        )
+    }
 }
 
 /** In the order of every page with a value: the thing itself, how it goes, the history, then supply, notes and links. */
@@ -170,17 +249,39 @@ private fun Sections(state: MedicationDetailScreenState, isHistoryExpanded: Bool
     val display = store.compliance?.complianceDisplay
     MedicationHeroSection(
         store.medication,
+        drug = store.drug,
         profileTimeZone = state.medicationsStore.profileTimeZone,
         latestHistoryTake = MedicationHeroSection.latestTake(store.doseHistory?.rows, store.intakes),
         currentDose = display?.currentDose,
-        // omitted: onSetUpSchedule, setUpSchedule: the way to the plan comes with the editor
+        onSetUpSchedule = { state.editing = MedicationEditRequest.setUpSchedule(store.medication) },
     )
     MedicationDetailDoseActions(store.medication, state.medicationsStore, display, onTap = state::dismissRefusal)
-    MedicationReminderSettingsSection(store.medication, display?.currentDose, state.medicationsStore.profileTimeZone)
+    MedicationReminderSettingsSection(
+        store.medication,
+        display?.currentDose,
+        state.medicationsStore.profileTimeZone,
+        repository = state.container.medicationPhaseConfigRepo,
+        canAdjust = state.container.accountAccess?.canManageMedications ?: true,
+    )
     ComplianceKPISection(store.complianceKPIState(), verlaufAnchor, isHistoryExpanded, onToggleHistory)
     // Reached by a tap on the number, so it does not show before.
     UnfoldingHistory(isHistoryExpanded) { VerlaufGlyphTrack(store.verlaufGlyphs(days = 90), store.medication.schedule.isWeeklyCadence) }
-    // omitted: MedicationEfficacySection: the effect of a medication has its own package
+    store.efficacy?.takeIf { it.eligible }?.let { efficacy ->
+        MedicationEfficacySection(efficacy) { selection -> Task { store.setEfficacyTarget(selection) } }
+    }
+    val drug = store.drug?.takeIf { store.isGLP1Recognised }
+    if (drug != null) MDRGatedDrugLevelSection(store, drug)
+    Glp1WeightSection(store.medication, state.glp1Weight, state.medicationsStore.medications, state.container.settingsStore.unitPreferences)
+    val sites = state.container.injectionSitePrefsStore
+    if (drug != null) {
+        GLP1DetailStack(
+            state.titration, state.sideEffects, state.pens, state.injectionSites, sites, store.medication,
+            PenInventoryPrefill(manufacturer = drug.brands.firstOrNull(), doseStrength = store.medication.dose),
+        )
+    } else {
+        MedicationSideEffectsBlock(state.sideEffects, store.medication)
+        if (store.medication.injectionSiteCaptureEnabled) InjectionSitePicker(state.injectionSites, sites, store.medication)
+    }
 
     val ledger = store.doseHistory
     // Nothing logged and nothing due yet is no card.
@@ -220,18 +321,20 @@ private fun Sections(state: MedicationDetailScreenState, isHistoryExpanded: Bool
             store.medication,
             items,
             store.inventorySummary,
-            // The person's own threshold is mirrored with the alert that uses it. Without it only a server that sends its trigger shows the days.
             runwayDays = MedicationInventorySection.runwayWithinThreshold(
                 store.medication.runwayDays,
-                threshold = MedicationLowStockTrigger.triggerDays(store.medication, floor = null, accountLeadDays = null),
+                threshold = MedicationLowStockTrigger.triggerDays(
+                    store.medication, floor = LowStockRunwayPrefStore.days(), accountLeadDays = LowStockRunwayPrefStore.leadDays(),
+                ),
             ),
+            onEdit = { state.supplyEditor = MedicationSupplyEditorSheet.Target(it) },
+            onRegister = { state.supplyEditor = MedicationSupplyEditorSheet.Target() },
         )
     }
     store.details?.inventory?.let { InventorySection(it) }
     doseChangeNote(store.details)?.let { NotesSection(it) }
-    // omitted: changeDose: "Change dose" comes with the editor it opens
-    MedicationCoursesSection(store.medication, state.container)
-    // omitted: MedicationCompositionSection: what a supplement contains is edited and shown in its own package
+    MedicationCoursesSection(store.medication, state.container, onChangeDose = { state.editing = MedicationEditRequest.changeDose(store.medication) })
+    MedicationCompositionSection(state.composition, store.medication, state.container) { state.loadRelated() }
     RelatedRecordsLoadedSection(state.related) { link ->
         // Of the kinds with a page only the medication is here.
         if (link.kind == RelatedLink.Kind.medication) {
@@ -278,9 +381,6 @@ private fun DeepLinkFocus(focus: MedicationDetailRoute.Focus, didApply: Boolean,
 /** The note of the last change of the dose that has one. */
 private fun doseChangeNote(details: Glp1DetailsDTO?): String? = details?.doseChanges?.asReversed()?.firstNotNullOfOrNull { it.note?.ifEmpty { null } }
 
-// omitted: EditMedicationSheet, MedicationSupplyEditorSheet: opened in the browser until their packages come
-// omitted: SupplyEditorTarget, editing: the editors of the supply and of the medication have their own packages
-// omitted: composition: what a supplement contains, with its own package
-// omitted: sheet: the two sheets of the page are those editors
+// inlined: SupplyEditorTarget: MedicationSupplyEditorSheet.Target
 // omitted: ErrorBanner: HlErrorBannerOverlay draws it and keeps its room free
 // inlined: hlRefresh: HlPullToRefresh around the page

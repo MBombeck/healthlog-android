@@ -51,7 +51,7 @@ import kotlinx.coroutines.supervisorScope
 
 /** The medications, today's doses and how regularly they are taken. Stored answers first, then the server's. */
 class MedicationsStore(
-    internal val repo: MedicationsRepository,
+    val repo: MedicationsRepository,
     internal val swr: SWRCoordinator? = null,
     /** Null: nothing can be undone. */
     internal val undoCoordinator: UndoCoordinator? = null,

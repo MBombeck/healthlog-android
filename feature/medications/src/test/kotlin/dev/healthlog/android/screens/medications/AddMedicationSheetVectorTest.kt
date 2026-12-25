@@ -92,7 +92,7 @@ class AddMedicationSheetVectorTest {
             "removeTime" -> if (times.size > 1 && int(1) < times.size) times = times - times[int(1)]
             "time" -> if (int(1) < times.size) {
                 val row = times[int(1)].id
-                setTimeFor(row, timeFor(row).atZone(HLClock.zone()).withHour(int(2)).withMinute(int(3)).toInstant())
+                times = ScheduleTimeRow.setting(times, row, ScheduleTimeRow.date(times, row).atZone(HLClock.zone()).withHour(int(2)).withMinute(int(3)).toInstant())
             }
             "grace" -> graceEnabled = flag(1)
             "graceMinutes" -> graceMinutes = int(1)
@@ -100,7 +100,7 @@ class AddMedicationSheetVectorTest {
             "sites" -> trackInjectionSites = flag(1)
             "site" -> allowedInjectionSites =
                 InjectionSiteTrackingSection.allowed(allowedInjectionSites, checkNotNull(InjectionSite.entries.fromRawValue(text(1))), isOn = flag(2))
-            "category" -> category = checkNotNull(MedicationCategoryOption.entries.fromRawValue(text(1)))
+            "category" -> category = MedicationCategoryPick(checkNotNull(MedicationCategoryOption.entries.fromRawValue(text(1))))
             "class" -> treatmentClass = checkNotNull(MedicationTreatmentClassOption.entries.fromRawValue(text(1)))
             "units" -> unitsPerDose = MedicationUnitsPerDose.from(decimal = step[1].jsonPrimitive.double)
             "notify" -> notificationsEnabled = flag(1)

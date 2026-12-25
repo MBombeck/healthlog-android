@@ -74,6 +74,9 @@ class MedicationEndQuestion(val medication: Medication) {
     val title: String get() = localized("med.lifecycle.end.confirm.title")
     val message: String
         get() = localized(if (medication.serverEndsCourseNow) "med.lifecycle.end.confirm.message.now" else "med.lifecycle.end.confirm.message")
+
+    /** In the editor the end closes the form with it, so unsaved input is named in the same question. */
+    fun message(discardingInput: Boolean): String = if (discardingInput) "$message\n\n${localized("form.discard.confirm.message")}" else message
     val confirm: String get() = localized("med.lifecycle.end.confirm.cta")
     val cancel: String get() = localized("med.lifecycle.end.confirm.cancel")
 }

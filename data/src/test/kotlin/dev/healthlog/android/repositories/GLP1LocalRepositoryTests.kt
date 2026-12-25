@@ -61,8 +61,8 @@ class GLP1LocalRepositoryTests {
 
     @Test
     fun `a side effect is kept, found within its window and deleted`() = test {
-        val old = repo.addSideEffect(id, loggedAt = now.minusSeconds(100L * 86_400), kind = SideEffectKind.nausea, severity = 9, note = "after dinner")
-        val recent = repo.addSideEffect(id, loggedAt = now.minusSeconds(5L * 86_400), kind = SideEffectKind.lowEnergy, severity = 1, note = null)
+        val old = repo.addSideEffect(id, loggedAt = now.minusSeconds(100L * 86_400), entry = SideEffectKind.nausea.rawValue, severity = 9, note = "after dinner")
+        val recent = repo.addSideEffect(id, loggedAt = now.minusSeconds(5L * 86_400), entry = SideEffectKind.lowEnergy.rawValue, severity = 1, note = null)
         assertEquals(5, old.severity)
         assertEquals(listOf(recent), repo.sideEffects(id, sinceDays = 30))
         assertEquals("the newest first", listOf(recent, old), repo.sideEffects(id, sinceDays = 365))
@@ -117,7 +117,7 @@ class GLP1LocalRepositoryTests {
 
     private suspend fun fill(medication: String) {
         repo.addTitrationStep(medication, effectiveFrom = now, doseMg = 5.0, note = null)
-        repo.addSideEffect(medication, loggedAt = now, kind = SideEffectKind.nausea, severity = 1, note = null)
+        repo.addSideEffect(medication, loggedAt = now, entry = SideEffectKind.nausea.rawValue, severity = 1, note = null)
         repo.addPen(medication, manufacturer = "X", doseStrength = "1 mg", dispensedAt = now, firstUsedAt = null, notes = null)
         repo.addSite(medication, injectedAt = now, site = InjectionSite.armLeft, note = null)
     }

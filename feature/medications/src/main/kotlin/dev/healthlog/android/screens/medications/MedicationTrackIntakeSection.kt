@@ -25,4 +25,9 @@ fun MedicationTrackIntakeSection(isOn: Boolean, onChange: (Boolean) -> Unit) =
         )
     }
 
-// omitted: MedicationTrackIntakeFormValue, tracked, server: what the editor of an existing medication remembers, comes with it
+/**
+ * What the editor knows of the tracking: the switch as shown, and the server's
+ * own `trackIntake`. Null there means the server does not know the field; then
+ * the switch is not offered and the field is never sent.
+ */
+data class MedicationTrackIntakeFormValue(val tracked: Boolean = true, val server: Boolean? = null)

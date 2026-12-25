@@ -100,7 +100,7 @@ internal suspend fun MedicationsStore.finishIntakeTakenBack(
     if (landed) readTodayAfterDelete()
 }
 
-internal fun MedicationsStore.readTodayAfterDelete(): Job = Task { load(force = true) }
+fun MedicationsStore.readTodayAfterDelete(): Job = Task { load(force = true) }
 
 /** What waited was refused. Today is read again, and a page that shows the write as done reads its history again too. */
 internal fun MedicationsStore.readAfterQueueRefusal(): Job {

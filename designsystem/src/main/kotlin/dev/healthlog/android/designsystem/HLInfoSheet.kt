@@ -108,7 +108,10 @@ data class HLInfoContent(
  * sheet on top of the sheet.
  */
 class HLSheetStack {
-    internal class Page(val title: String, val content: @Composable () -> Unit)
+    internal class Page(val title: String, val content: @Composable () -> Unit) {
+        /** What the page put into its bar with [HlConfirmBar]. */
+        var bar: HLSheetPageBar? by mutableStateOf(null)
+    }
 
     internal val pages = mutableStateListOf<Page>()
 
@@ -125,7 +128,22 @@ class HLSheetStack {
     fun pop() {
         pages.removeLastOrNull()
     }
+
+    /** `HLPushedInput.isHeld`: a page holds input, or saves it, right now. The sheet below must not go with it. */
+    val holdsInput: Boolean get() = pages.any { it.bar?.holdsBack == true }
+
+    /** The way back of the system. It cannot ask, so while there is something to lose the page does. */
+    internal fun back() {
+        val bar = pages.lastOrNull()?.bar
+        if (bar?.holdsBack == true) bar.onBack() else pop()
+    }
 }
+
+/** The bar of a page pushed inside a sheet: its confirm, and whether going back would lose input. */
+internal class HLSheetPageBar(val holdsBack: Boolean, val onBack: () -> Unit, val leading: @Composable () -> Unit, val trailing: @Composable () -> Unit)
+
+/** The page of an [HLSheetStack] this is read in. */
+internal val LocalHLSheetPage = compositionLocalOf<HLSheetStack.Page?> { null }
 
 /** Null outside a sheet. */
 val LocalHlSheetStack = compositionLocalOf<HLSheetStack?> { null }

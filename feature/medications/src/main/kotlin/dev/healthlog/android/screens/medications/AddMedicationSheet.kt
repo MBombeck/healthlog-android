@@ -5,9 +5,7 @@ import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
@@ -19,7 +17,6 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusManager
 import androidx.compose.ui.focus.FocusRequester
@@ -32,11 +29,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
-import dev.healthlog.android.designsystem.DatePicker
-import dev.healthlog.android.designsystem.DatePickerComponent
 import dev.healthlog.android.designsystem.Font
-import dev.healthlog.android.designsystem.HLDeleteAction
-import dev.healthlog.android.designsystem.HLDeleteButton
 import dev.healthlog.android.designsystem.HLForm
 import dev.healthlog.android.designsystem.HLFormErrorText
 import dev.healthlog.android.designsystem.HLFormField
@@ -45,18 +38,15 @@ import dev.healthlog.android.designsystem.HLLayout
 import dev.healthlog.android.designsystem.HLLinkButton
 import dev.healthlog.android.designsystem.HLRowTitle
 import dev.healthlog.android.designsystem.HLSectionHeader
-import dev.healthlog.android.designsystem.HLSettingsActionRow
 import dev.healthlog.android.designsystem.HLSheet
 import dev.healthlog.android.designsystem.HLSheetAction
 import dev.healthlog.android.designsystem.HLSheetScaffold
-import dev.healthlog.android.designsystem.HLSpace
 import dev.healthlog.android.designsystem.OnChange
 import dev.healthlog.android.designsystem.R
 import dev.healthlog.android.designsystem.Section
 import dev.healthlog.android.designsystem.TextField
 import dev.healthlog.android.designsystem.Toggle
 import dev.healthlog.android.designsystem.hlAnimation
-import dev.healthlog.android.designsystem.localizedString
 import dev.healthlog.android.designsystem.scrollDismissesKeyboard
 import dev.healthlog.android.designsystem.simultaneousTap
 import dev.healthlog.android.designsystem.swiftUISmooth
@@ -76,6 +66,7 @@ import dev.healthlog.android.util.localized
 import dev.healthlog.android.util.trimmingWhitespacesAndNewlines
 import java.time.Instant
 import java.util.UUID
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.delay
 
 /** The `@State` of [AddMedicationSheet], its rules and its save. The private subviews are the extensions below. */
@@ -98,7 +89,8 @@ class AddMedicationSheetState {
 
     // Optional / progressive
     var showAdvanced by mutableStateOf(false)
-    var category by mutableStateOf(MedicationCategoryOption.other)
+    var category by mutableStateOf(MedicationCategoryPick.other)
+    val categories = MedicationCategoriesModel()
     var treatmentClass by mutableStateOf(MedicationTreatmentClassOption.generic)
     var dosesPerUnitText by mutableStateOf("")
     var unitsPerDose: MedicationUnitsPerDose by mutableStateOf(MedicationUnitsPerDose.Whole(1))
@@ -133,7 +125,7 @@ class AddMedicationSheetState {
     /** Everything the person can change. */
     private val formFingerprint: List<Any?>
         get() = listOf(
-            name, dose, ScheduleTimeRow.times(times), cadenceKind, cadenceSub, startsOn, endsOn, category, treatmentClass, dosesPerUnitText,
+            name, dose, ScheduleTimeRow.times(times), cadenceKind, cadenceSub, startsOn, endsOn, category, categories.newName, treatmentClass, dosesPerUnitText,
             unitsPerDose, notificationsEnabled, deliveryForm, graceEnabled, graceMinutes, trackInjectionSites, allowedInjectionSites, trackIntake,
         )
 
@@ -186,6 +178,7 @@ class AddMedicationSheetState {
     val isValid: Boolean
         get() {
             if (!MedicationFormLogic.isValidCore(name = name, dose = dose) || !MedicationFormLogic.isDosesPerUnitTextValid(dosesPerUnitText)) return false
+            if (!categories.isValid(category)) return false
             val value = MedicationCadenceLogic.encode(cadenceKind, cadenceSub)
             return MedicationCadenceLogic.isCadenceValid(
                 value = value,
@@ -204,6 +197,15 @@ class AddMedicationSheetState {
         isSaving = true
         try {
             saveError = null
+            try {
+                category = categories.resolve(category, repo = store.repo)
+            } catch (cancellation: CancellationException) {
+                throw cancellation
+            } catch (error: Exception) {
+                saveError = MedicationCategoriesModel.shown(error)
+                saveErrorTick += 1
+                return false
+            }
             val value = MedicationCadenceLogic.encode(cadenceKind, cadenceSub)
             val effectiveTimes = if (cadenceKind == CadenceKind.asNeeded) emptyList() else ScheduleTimeRow.times(times)
             // The rows and the flag are one decision, the server refuses either half without the other.
@@ -215,7 +217,7 @@ class AddMedicationSheetState {
                 treatmentClass = treatmentClass.wireValue,
                 dosesPerUnit = parsedDosesPerUnit,
                 unitsPerDose = unitsPerDose.decimalValue,
-                category = category.wireValue,
+                category = category.wire,
                 active = true,
                 notificationsEnabled = notificationsEnabled,
                 schedules = write.schedules,
@@ -249,20 +251,6 @@ class AddMedicationSheetState {
 
     private val parsedDosesPerUnit: Int?
         get() = MedicationFormLogic.parseDosesPerUnit(dosesPerUnitText)
-
-    // MARK: Times
-
-    /** The time of a row as the picker wants it, today on the clock of the device. By the row's id: a removal shifts the places, never the picker. */
-    internal fun timeFor(rowID: UUID): Instant {
-        val time = times.firstOrNull { it.id == rowID }?.time ?: TimeOfDay(hour = 12, minute = 0)
-        val now = HLClock.now()
-        return Calendar.current.dateBySettingTime(hour = time.hour, minute = time.minute, of = now)
-    }
-
-    internal fun setTimeFor(rowID: UUID, newDate: Instant) {
-        val clock = newDate.atZone(HLClock.zone())
-        times = times.map { if (it.id == rowID) it.copy(time = TimeOfDay(hour = clock.hour, minute = clock.minute)) else it }
-    }
 }
 
 /**
@@ -292,7 +280,7 @@ fun AddMedicationSheet(
             cadenceSection(scheduleEngagement)
             if (cadenceKind != CadenceKind.asNeeded) scheduleSection(scheduleEngagement)
             courseWindowSection()
-            advancedSection()
+            advancedSection(store.repo)
             saveError?.let { Section { HLFormErrorText(it.userFacingDescription, font = Font.hlSubhead) } }
         }
         OnChange(saveTick) { _, _ -> haptics.performHapticFeedback(HapticFeedbackType.Confirm) }
@@ -336,33 +324,7 @@ private fun AddMedicationSheetState.cadenceSection(scheduleEngagement: Modifier)
 
 @Composable
 private fun AddMedicationSheetState.scheduleSection(scheduleEngagement: Modifier) =
-    Section(scheduleEngagement, header = { HLSectionHeader(stringResource(R.string.med_schedule_times_header)) }) {
-        for ((idx, row) in times.withIndex()) {
-            key(row.id) {
-                Row(horizontalArrangement = Arrangement.spacedBy(HLSpace.sm), verticalAlignment = Alignment.CenterVertically) {
-                    // The red minus stands first, as in the system's edit mode.
-                    if (times.size > 1) {
-                        HLDeleteButton(
-                            HLDeleteButton.Form.remove,
-                            HLDeleteAction.undoable { times = times.filter { it.id != row.id } },
-                            title = stringResource(R.string.t_remove_time_ac0b),
-                        )
-                    }
-                    DatePicker(
-                        timeFor(row.id),
-                        { setTimeFor(row.id, it) },
-                        displayedComponents = setOf(DatePickerComponent.hourAndMinute),
-                        spokenLabel = localizedString("med.form.time.label %lld", idx + 1),
-                    )
-                }
-            }
-        }
-        if (times.size < MedicationCadenceLogic.maxTimes(cadenceKind)) {
-            HLSettingsActionRow(stringResource(R.string.med_schedule_times_add), HLSettingsActionRow.Presents.create) {
-                times = times + ScheduleTimeRow(time = TimeOfDay(hour = 12, minute = 0))
-            }
-        }
-    }
+    MedicationTimesSection(times, { times = it }, MedicationCadenceLogic.maxTimes(cadenceKind), scheduleEngagement)
 
 @Composable
 private fun AddMedicationSheetState.courseWindowSection() = Section(header = { HLSectionHeader(stringResource(R.string.med_schedule_course_section)) }) {
@@ -371,19 +333,19 @@ private fun AddMedicationSheetState.courseWindowSection() = Section(header = { H
 
 /** The optional rows wait behind the centred "Advanced" and fold out in a card of their own beneath it. */
 @Composable
-private fun AddMedicationSheetState.advancedSection() = Column {
+private fun AddMedicationSheetState.advancedSection(repo: MedicationsRepository) = Column {
     HLLinkButton(stringResource(R.string.t_advanced_9f08), Modifier.testTag("med.add.advanced"), isExpanded = showAdvanced) { showAdvanced = !showAdvanced }
     AnimatedVisibility(
         showAdvanced,
         enter = fadeIn(hlAnimation(swiftUISmooth(0.2))) + expandVertically(hlAnimation(swiftUISmooth(0.2))),
         exit = fadeOut(hlAnimation(swiftUISmooth(0.2))) + shrinkVertically(hlAnimation(swiftUISmooth(0.2))),
-    ) { Section(Modifier.padding(top = HLLayout.cardGap)) { advancedRows() } }
+    ) { Section(Modifier.padding(top = HLLayout.cardGap)) { advancedRows(repo) } }
     // A Live Activity and a critical alarm belong to a medication that exists, so they are set in its editor.
 }
 
 @Composable
-private fun AddMedicationSheetState.advancedRows() {
-    HLFormPicker(stringResource(R.string.t_category_292c), category, { category = it }, MedicationCategoryOption.entries) { it.displayName }
+private fun AddMedicationSheetState.advancedRows(repo: MedicationsRepository) {
+    MedicationCategoryPicker(category, { category = it }, categories, repo)
     HLFormPicker(stringResource(R.string.t_class_4f3a), treatmentClass, { treatmentClass = it }, MedicationTreatmentClassOption.entries) { it.displayName }
     HLFormPicker(
         stringResource(R.string.med_schedule_advanced_deliveryform_label), deliveryForm, { deliveryForm = it }, MedicationDeliveryFormOption.entries,
@@ -411,6 +373,18 @@ data class ScheduleTimeRow(val id: UUID = UUID.randomUUID(), val time: TimeOfDay
         fun rows(times: List<TimeOfDay>): List<ScheduleTimeRow> = times.map { ScheduleTimeRow(time = it) }
 
         fun times(rows: List<ScheduleTimeRow>): List<TimeOfDay> = rows.map { it.time }
+
+        /** The time of a row as the picker wants it, today on the clock of the device. By the row's id: a removal shifts the places, never the picker. */
+        internal fun date(rows: List<ScheduleTimeRow>, id: UUID): Instant {
+            val now = HLClock.now()
+            val time = rows.firstOrNull { it.id == id }?.time ?: return now
+            return Calendar.current.dateBySettingTime(hour = time.hour, minute = time.minute, of = now)
+        }
+
+        internal fun setting(rows: List<ScheduleTimeRow>, id: UUID, date: Instant): List<ScheduleTimeRow> {
+            val clock = date.atZone(HLClock.zone())
+            return rows.map { if (it.id == id) it.copy(time = TimeOfDay(hour = clock.hour, minute = clock.minute)) else it }
+        }
     }
 }
 

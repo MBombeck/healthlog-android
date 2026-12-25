@@ -9,6 +9,8 @@ import dev.healthlog.android.designsystem.HLCard
 import dev.healthlog.android.designsystem.HLCardLayout
 import dev.healthlog.android.designsystem.HLDateFormat
 import dev.healthlog.android.designsystem.HLEmptyNote
+import dev.healthlog.android.designsystem.HLLinkButton
+import dev.healthlog.android.designsystem.HLRowButton
 import dev.healthlog.android.designsystem.HLRowGlyph
 import dev.healthlog.android.designsystem.HLRowLayout
 import dev.healthlog.android.designsystem.HLSectionHeader
@@ -30,9 +32,21 @@ fun MedicationInventorySection(
     summary: MedicationSupplySummary? = null,
     /** Already held against the threshold: null shows no days, 0 means used up. */
     runwayDays: Int? = null,
+    /** A tap on a container. Null for a record this account may only read. */
+    onEdit: ((MedicationInventoryItemDTO) -> Unit)? = null,
+    onRegister: (() -> Unit)? = null,
 ) {
-    // omitted: onEdit, onRegister, med_inventory_register_cta, medications.detail.inventory.register: the link in the header and the tap on a container open the supply editor, which has its own package
-    HLSectionHeader(localizedString("med.inventory.section.header"), rank = HLSectionRank.area)
+    HLSectionHeader(
+        localizedString("med.inventory.section.header"),
+        rank = HLSectionRank.area,
+        trailing = onRegister?.let { register ->
+            {
+                HLLinkButton(
+                    localizedString("med.inventory.register.cta"), Modifier.testTag("medications.detail.inventory.register"), systemImage = "plus", action = register,
+                )
+            }
+        },
+    )
     if (MedicationInventorySection.isEmpty(medication.stockDosesRemaining, summary, items.size)) {
         HLCard(modifier = Modifier.testTag("medications.detail.inventory")) { HLEmptyNote(localizedString("med.inventory.summary.none")) }
         return
@@ -46,7 +60,12 @@ fun MedicationInventorySection(
             is MedicationInventorySection.SummaryLine.RemainingOfTotal ->
                 SummaryRow(localizedString("med.inventory.summary", line.doses, line.total), summary, runwayDays)
         }
-        for (item in items) key(item.id) { ItemRow(item, medication.effectiveUnitsPerDose) }
+        for (item in items) {
+            key(item.id) {
+                val row = @Composable { ItemRow(item, medication.effectiveUnitsPerDose) }
+                if (onEdit == null) row() else HLRowButton({ onEdit(item) }, Modifier.testTag("medications.detail.inventory.item.${item.id}"), label = row)
+            }
+        }
     }
 }
 
@@ -89,4 +108,3 @@ private fun ItemRow(item: MedicationInventoryItemDTO, unitsPerDose: Double) = HL
         )
     },
 )
-// omitted: HLLinkButton, HLRowButton: they open the editor of the supply, which comes with its package

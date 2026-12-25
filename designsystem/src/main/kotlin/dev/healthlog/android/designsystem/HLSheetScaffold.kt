@@ -1,5 +1,6 @@
 package dev.healthlog.android.designsystem
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.Animatable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -8,6 +9,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateListOf
@@ -219,10 +221,10 @@ fun HLSheetScaffold(
     val host = LocalHLSheetHost.current
     val currentClose by rememberUpdatedState(close)
     DisposableEffect(host) {
-        host?.requestClose = { if (stack.pages.isEmpty()) currentClose() else stack.pop() }
+        host?.requestClose = { if (stack.pages.isEmpty()) currentClose() else stack.back() }
         onDispose { host?.requestClose = null }
     }
-    HlDiscardGuard(isDirty, asksBeforeDiscard, { asksBeforeDiscard = false }, isSaving = isWorking, onDiscard = leave)
+    HlDiscardGuard(isDirty || stack.holdsInput, asksBeforeDiscard, { asksBeforeDiscard = false }, isSaving = isWorking, onDiscard = leave)
 
     val topInset = host?.topInset ?: 0.dp
     // A cover is a page: its bar begins right under the status bar.
@@ -272,8 +274,16 @@ private fun SheetPages(stack: HLSheetStack, topInset: Dp, rowTop: Dp, barHeight:
             }
             HLGlassScope {
                 Box(Modifier.fillMaxSize().graphicsLayer { translationX = size.width * place.value }) {
-                    HLGlassContent { SafeArea(top = topInset + barHeight, content = page.content) }
-                    NavigationBar(title = page.title, rowTop = rowTop, topInset = topInset, leading = { BackButton(stack::pop) })
+                    HLGlassContent {
+                        CompositionLocalProvider(LocalHLSheetPage provides page) { SafeArea(top = topInset + barHeight, content = page.content) }
+                    }
+                    NavigationBar(
+                        title = page.title,
+                        rowTop = rowTop,
+                        topInset = topInset,
+                        leading = page.bar?.leading ?: { BackButton(stack::pop) },
+                        trailing = page.bar?.trailing,
+                    )
                 }
             }
         }
@@ -309,6 +319,84 @@ fun HlConfirmBar(action: HLSheetAction, identifier: String = HLSheetBar.confirmI
     ConfirmItem(spoken, identifier, action.isEnabled, runner.isRunning) {
         Task { if (runner.run(action)) dismiss() }
     }
+}
+
+/**
+ * `.hlConfirmBar(_:identifier:backIdentifier:isDirty:isBusy:)` on a page pushed
+ * into the stack of a sheet: the confirm stands in the bar of the page, and the
+ * page goes back when the action returns `true`. Back cannot ask, so while
+ * [isDirty] the cross takes its place and asks first; [isBusy] is work the page
+ * started itself. [isDirty] has no default on purpose.
+ */
+@Composable
+fun HlConfirmBar(
+    action: HLSheetAction,
+    identifier: String,
+    isDirty: Boolean,
+    backIdentifier: String = HLSheetBar.closeIdentifier,
+    isBusy: Boolean = false,
+) {
+    val stack = LocalHlSheetStack.current ?: return
+    val page = LocalHLSheetPage.current ?: return
+    val runner = remember { HLSheetActionRunner() }
+    var asksBeforeDiscard by remember { mutableStateOf(false) }
+    val isWorking = isBusy || runner.isRunning
+    val step = HLSheetBar.closeStep(isDirty, isWorking)
+    val currentAction by rememberUpdatedState(action)
+    val label = HLSheetBar.closeLabel(action.kind, null)
+    val spoken = action.confirmLabel
+    val onBack: () -> Unit = { if (step == HLSheetBar.CloseStep.asksFirst) asksBeforeDiscard = true }
+    val bar = HLSheetPageBar(
+        holdsBack = step != HLSheetBar.CloseStep.leaves,
+        onBack = onBack,
+        leading = {
+            if (step == HLSheetBar.CloseStep.leaves) {
+                BackButton(stack::pop)
+            } else {
+                BarButton("xmark", label, identifier = backIdentifier, enabled = !isWorking, action = onBack)
+            }
+        },
+        trailing = {
+            if (spoken != null) {
+                ConfirmItem(spoken, identifier, currentAction.isEnabled && !isBusy, runner.isRunning) {
+                    Task { if (runner.run(currentAction)) stack.pop() }
+                }
+            }
+        },
+    )
+    SideEffect { page.bar = bar }
+    HlDiscardQuestion(if (asksBeforeDiscard) Unit else null, { asksBeforeDiscard = false }) { stack.pop() }
+}
+
+/**
+ * A page with a form of its own, pushed on the stack of a screen: the confirm in
+ * its bar, and back asks first while [isDirty], also the gesture of the system.
+ * `.hlConfirmBar(_:identifier:isDirty:isBusy:)` on such a page.
+ */
+@Composable
+fun HLConfirmPage(
+    title: String,
+    action: HLSheetAction,
+    identifier: String,
+    isDirty: Boolean,
+    modifier: Modifier = Modifier,
+    isBusy: Boolean = false,
+    content: @Composable () -> Unit,
+) {
+    val dismiss = LocalDismiss.current
+    var asksBeforeDiscard by remember { mutableStateOf(false) }
+    val holdsBack = isDirty || isBusy
+    val leave = { if (isDirty && !isBusy) asksBeforeDiscard = true }
+    BackHandler(enabled = holdsBack, onBack = leave)
+    HlDiscardQuestion(if (asksBeforeDiscard) Unit else null, { asksBeforeDiscard = false }) { dismiss() }
+    HLNavigationPage(
+        onBack = dismiss,
+        modifier = modifier,
+        title = title,
+        close = if (holdsBack) HLPageClose(HLControlWord.cancel.text, HLSheetBar.closeIdentifier, isEnabled = !isBusy, action = leave) else null,
+        trailing = { HlConfirmBar(action, identifier = identifier) },
+        content = content,
+    )
 }
 
 // omitted: titleText: the title is a parameter here, no view asks for it

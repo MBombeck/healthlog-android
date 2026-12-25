@@ -27,7 +27,7 @@ class TitrationLadderStoreTests : StoreTest() {
 
     private fun step(id: String, from: Instant, dose: Double) = Glp1DoseChangeDTO(id = id, effectiveFrom = from, doseValue = dose, doseUnit = "mg")
 
-    private fun TitrationLadderStore.line() = mergedTimeline.map { it.doseMg to it.source }
+    private fun TitrationLadderStore.line() = mergedTimeline.map { it.dose to it.source }
 
     @Test
     fun `nothing recorded, nothing shown`() = onMain {
@@ -44,7 +44,7 @@ class TitrationLadderStoreTests : StoreTest() {
         val store = store()
         store.load(listOf(step("srv2", late, 7.5), step("srv1", early, 5.0)))
         assertEquals(listOf(5.0 to Source.server, 7.5 to Source.server), store.line())
-        assertEquals(7.5, store.currentStep?.doseMg)
+        assertEquals(7.5, store.currentStep?.dose)
     }
 
     @Test
@@ -71,7 +71,7 @@ class TitrationLadderStoreTests : StoreTest() {
         server.answer = { Answer.data("""{"doseChange":{"id":"srv1","effectiveFrom":"2027-01-15T08:00:00.000Z","doseValue":12,"doseUnit":"IE"}}""") }
         val store = TitrationLadderStore("med-1", catalogDrug = null, repo = GLP1LocalRepository(GLP1LocalStore(file = null, cipher = null), Glp1DoseChangeRepository(world.api)))
         store.load(listOf(Glp1DoseChangeDTO(id = "srv1", effectiveFrom = late, doseValue = 10.0, doseUnit = "IE")))
-        assertNull(store.update(id = "srv1", effectiveFrom = late, doseMg = 12.0, note = null))
+        assertNull(store.update(id = "srv1", effectiveFrom = late, dose = 12.0, note = null))
         val sent = server.requests.last { it.method == "PATCH" }.body?.utf8().orEmpty()
         assertTrue(sent, "\"doseUnit\":\"IE\"" in sent)
     }
@@ -100,9 +100,9 @@ class TitrationLadderStoreTests : StoreTest() {
         val store = store()
         store.add(effectiveFrom = early, doseMg = 5.0, note = "initial")
         val id = store.mergedTimeline.single().id
-        assertNull(store.update(id = id, effectiveFrom = late, doseMg = 7.5, note = "moved"))
+        assertNull(store.update(id = id, effectiveFrom = late, dose = 7.5, note = "moved"))
         val moved = store.mergedTimeline.single()
-        assertEquals(listOf(7.5, "moved", late), listOf(moved.doseMg, moved.note, moved.effectiveFrom))
+        assertEquals(listOf(7.5, "moved", late), listOf(moved.dose, moved.note, moved.effectiveFrom))
         assertTrue(store.delete(id = id))
         assertTrue(store.mergedTimeline.isEmpty())
     }

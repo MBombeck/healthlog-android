@@ -18,7 +18,7 @@ import androidx.compose.ui.unit.Dp
  * side by side by their sum.
  */
 @Composable
-internal fun HLTileActionRow(
+fun HLTileActionRow(
     modifier: Modifier = Modifier,
     spacing: Dp = HLSpace.sm,
     /** The widest one action grows; null shares the whole width. */

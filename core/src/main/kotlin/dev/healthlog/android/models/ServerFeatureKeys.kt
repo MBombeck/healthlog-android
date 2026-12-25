@@ -23,6 +23,9 @@ enum class ServerFeatureKey(override val rawValue: String) : RawRepresentable {
     /** Several series of one window in one request. */
     seriesKinds("measurements.series-kinds"),
     sideEffectHeadache("medication.side-effect-headache"),
+
+    /** What can be logged as a side effect comes from the server, with its names. */
+    sideEffectTaxonomy("medication.side-effect-taxonomy"),
     lowStockTrigger("medication.low-stock-trigger"),
     emergencyCardAppleWallet("profile.emergency-card-apple-wallet"),
     emergencyCardAppleWalletState("profile.emergency-card-apple-wallet-state"),

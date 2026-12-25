@@ -138,6 +138,30 @@ class SettingsStatesCapture(private val variant: CaptureVariant) : ScreenCapture
         }
     }
 
+    /** The (i) of the page says why they wait, and is there only while something does. */
+    @Test
+    fun heldWritesInfo() {
+        val world = world()
+        runBlocking {
+            world.container.outbox.enqueue(OutboxQueue.Operation(kind = OutboxKind.createMeasurement, payload = "{}".encodeUtf8(), ownerUserID = "user-1", lastError = "parked:refused"))
+        }
+        page("settings-server-held-info", SettingsRoute.serverSync, world) {
+            waitForTag("settings.server.commitRow")
+            waitForTag("settings.hkdiag.info")
+            onNodeWithTag("settings.hkdiag.info").performClick()
+            waitForTag("settings.hkdiag.info.sheet")
+        }
+    }
+
+    @Test
+    fun `without held entries the page of the server explains nothing`() {
+        val world = world()
+        drive({ world.Stack(SettingsRoute.serverSync) }) {
+            waitForTag("settings.server.commitRow")
+            assertEquals(0, onAllNodes(hasTestTag("settings.hkdiag.info")).fetchSemanticsNodes().size)
+        }
+    }
+
     @Test
     fun `held entries go out once when the person says so`() {
         val world = world()

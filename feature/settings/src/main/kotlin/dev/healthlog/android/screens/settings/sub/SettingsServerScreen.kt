@@ -29,6 +29,7 @@ import dev.healthlog.android.designsystem.HLCard
 import dev.healthlog.android.designsystem.HLColor
 import dev.healthlog.android.designsystem.HLControlWord
 import dev.healthlog.android.designsystem.HLIdentifierText
+import dev.healthlog.android.designsystem.HLInfoContent
 import dev.healthlog.android.designsystem.HLLinkButton
 import dev.healthlog.android.designsystem.HLNavigationPage
 import dev.healthlog.android.designsystem.HLPage
@@ -40,6 +41,8 @@ import dev.healthlog.android.designsystem.HLSettingsStatRow
 import dev.healthlog.android.designsystem.HLSheetScaffold
 import dev.healthlog.android.designsystem.HLSkeleton
 import dev.healthlog.android.designsystem.HLSpace
+import dev.healthlog.android.designsystem.HLTabHeaderAction
+import dev.healthlog.android.designsystem.HLTabHeaderActions
 import dev.healthlog.android.designsystem.HLText
 import dev.healthlog.android.designsystem.HLTextRole
 import dev.healthlog.android.designsystem.HlFocusOnSettle
@@ -95,11 +98,14 @@ fun SettingsServerScreen(container: AppContainer, onBack: () -> Unit) {
     }
 
     LaunchedEffect(currentBaseURL) { loadVersion() }
-    HLNavigationPage(onBack, title = localizedString("Server")) {
+    var holdsWrites by remember { mutableStateOf(false) }
+    val info = HLInfoContent(localizedString("settings.hkdiag.held_title"), identifier = "settings.hkdiag.info.sheet", about = localizedString("settings.hkdiag.held_subtitle"))
+    val actions = if (holdsWrites) HLTabHeaderActions(HLTabHeaderAction.info(info, identifier = "settings.hkdiag.info")) else HLTabHeaderActions.none
+    HLNavigationPage(onBack, title = localizedString("Server"), actions = actions) {
         SettingsRefresh({ loadVersion() }) {
             HLPage {
                 CurrentServerCard(container) { if (draft.changeServerAddress == null) draft.changeServerAddress = currentBaseURL?.absoluteString.orEmpty() }
-                HeldWritesCard(container)
+                HeldWritesCard(container) { holdsWrites = it }
                 HLCard(localizedString("Server version")) { VersionCardContent(versionState) { Task { loadVersion() } } }
             }
         }

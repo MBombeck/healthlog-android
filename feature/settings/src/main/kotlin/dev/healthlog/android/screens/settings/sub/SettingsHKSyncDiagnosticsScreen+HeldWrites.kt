@@ -31,9 +31,10 @@ import dev.healthlog.android.util.tryOrNull
  * sends them all again. "Waiting for a connection" counts only what goes out by
  * itself, so a held entry shows nowhere else. The page of iOS this card stands
  * on counts what HealthKit hands over; here it stands on the page of the server.
+ * Why these rows wait is in the (i) of that page, which is there while the card is.
  */
 @Composable
-internal fun HeldWritesCard(container: AppContainer) {
+internal fun HeldWritesCard(container: AppContainer, onShown: (Boolean) -> Unit) {
     var heldGroups by remember { mutableStateOf(emptyList<OutboxHeldGroup>()) }
     var rearmedCount by remember { mutableStateOf<Int?>(null) }
     var isRearming by remember { mutableStateOf(false) }
@@ -58,8 +59,10 @@ internal fun HeldWritesCard(container: AppContainer) {
             isRearming = false
         }
     }
-    if (heldGroups.isEmpty() && rearmedCount == null) return
-    HLCard(localizedString("settings.hkdiag.held_title"), Modifier.testTag("settings.hkdiag.heldWrites"), subtitle = localizedString("settings.hkdiag.held_subtitle")) {
+    val isShown = heldGroups.isNotEmpty() || rearmedCount != null
+    LaunchedEffect(isShown) { onShown(isShown) }
+    if (!isShown) return
+    HLCard(localizedString("settings.hkdiag.held_title"), Modifier.testTag("settings.hkdiag.heldWrites")) {
         Column(verticalArrangement = Arrangement.spacedBy(HLSpace.md)) {
             for (group in heldGroups) HLSettingsStatRow(heldReasonText(group.reason), "${group.count}", wrapsLabel = true)
             if (heldGroups.isNotEmpty()) {

@@ -1863,6 +1863,9 @@
     <string name="android_health_running">Gezondheidsgegevens worden overgezet</string>
     <string name="android_health_syncapp_text">Als Android het vraagt, open de link met HealthLog. Verwijder daarna HealthLog Sync, zodat niets dubbel wordt verstuurd.</string>
     <string name="android_health_syncapp_title">Neemt het over van HealthLog Sync</string>
+    <string name="android_probe_certificate">deze telefoon vertrouwt het certificaat van de server niet</string>
+    <string name="android_probe_noanswer">de server antwoordt niet</string>
+    <string name="android_probe_unknownhost">er is geen server op dit adres</string>
     <string name="android_reminders_channel_critical">Kritiek medicatiealarm</string>
     <string name="android_reminders_channel_notices">Mededelingen</string>
     <string name="android_reminders_channels_web">Telegram, ntfy, webhook, e-mail</string>
@@ -3224,7 +3227,7 @@
     <string name="hrvbalance_short_high">Hoog</string>
     <string name="hrvbalance_short_low">Laag</string>
     <string name="t_https_is_added_automatically_a0a9">https:// wordt automatisch toegevoegd.</string>
-    <string name="t_https_is_added_automatically_self_signed_75bd">https:// wordt automatisch toegevoegd. Zelfondertekende certificaten worden momenteel niet ondersteund.</string>
+    <string name="t_https_is_added_automatically_self_signed_75bd">https:// wordt automatisch toegevoegd. Installeer een eigen certificaatautoriteit eerst in de Android-instellingen.</string>
     <string name="t_ios_asks_for_this_permission_only_once_p_1543">iOS vraagt per installatie maar één keer om deze toestemming.</string>
     <string name="t_ios_hasn_t_delivered_anything_yet_c841">iOS heeft nog niets geleverd.</string>
     <string name="t_ios_is_not_showing_banners_right_now_re_2477">Android toont nu niets van HealthLog.</string>

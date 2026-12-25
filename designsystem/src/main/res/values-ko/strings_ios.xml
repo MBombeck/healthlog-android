@@ -1863,6 +1863,9 @@
     <string name="android_health_running">건강 데이터를 전송하고 있어요</string>
     <string name="android_health_syncapp_text">Android가 물으면 HealthLog로 링크를 열어 주세요. 그런 다음 중복 전송을 막기 위해 HealthLog Sync를 삭제해 주세요.</string>
     <string name="android_health_syncapp_title">HealthLog Sync를 대신해요</string>
+    <string name="android_probe_certificate">이 휴대폰은 서버의 인증서를 신뢰하지 않습니다</string>
+    <string name="android_probe_noanswer">서버가 응답하지 않습니다</string>
+    <string name="android_probe_unknownhost">이 주소에는 서버가 없습니다</string>
     <string name="android_reminders_channel_critical">중요 복용 알람</string>
     <string name="android_reminders_channel_notices">안내</string>
     <string name="android_reminders_channels_web">Telegram, ntfy, 웹훅, 이메일</string>
@@ -3224,7 +3227,7 @@
     <string name="hrvbalance_short_high">높음</string>
     <string name="hrvbalance_short_low">낮음</string>
     <string name="t_https_is_added_automatically_a0a9">https://는 자동으로 붙어요.</string>
-    <string name="t_https_is_added_automatically_self_signed_75bd">https://는 자동으로 붙어요. 자체 서명 인증서는 현재 지원하지 않아요.</string>
+    <string name="t_https_is_added_automatically_self_signed_75bd">https://는 자동으로 붙어요. 자체 인증 기관을 쓴다면 먼저 Android 설정에서 설치하세요.</string>
     <string name="t_ios_asks_for_this_permission_only_once_p_1543">iOS는 이 권한을 설치할 때마다 한 번만 물어봐요.</string>
     <string name="t_ios_hasn_t_delivered_anything_yet_c841">iOS가 아직 아무것도 전달하지 않았어요.</string>
     <string name="t_ios_is_not_showing_banners_right_now_re_2477">지금은 Android가 HealthLog 알림을 표시하지 않아요.</string>

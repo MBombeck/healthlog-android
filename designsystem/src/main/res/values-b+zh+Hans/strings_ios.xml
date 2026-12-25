@@ -1863,6 +1863,9 @@
     <string name="android_health_running">健康数据正在传输</string>
     <string name="android_health_syncapp_text">如果 Android 询问，请用 HealthLog 打开链接。然后卸载 HealthLog Sync，以免重复发送。</string>
     <string name="android_health_syncapp_title">接替 HealthLog Sync</string>
+    <string name="android_probe_certificate">此手机不信任服务器的证书</string>
+    <string name="android_probe_noanswer">服务器没有响应</string>
+    <string name="android_probe_unknownhost">此地址没有服务器</string>
     <string name="android_reminders_channel_critical">关键药物闹钟</string>
     <string name="android_reminders_channel_notices">提示</string>
     <string name="android_reminders_channels_web">Telegram、ntfy、Webhook、电子邮件</string>
@@ -3224,7 +3227,7 @@
     <string name="hrvbalance_short_high">高</string>
     <string name="hrvbalance_short_low">低</string>
     <string name="t_https_is_added_automatically_a0a9">会自动补上 https://</string>
-    <string name="t_https_is_added_automatically_self_signed_75bd">会自动补上 https://。目前不支持自签名证书。</string>
+    <string name="t_https_is_added_automatically_self_signed_75bd">会自动补上 https://。如使用自己的证书颁发机构，请先在 Android 设置中安装。</string>
     <string name="t_ios_asks_for_this_permission_only_once_p_1543">iOS 每次安装只会询问一次该权限。</string>
     <string name="t_ios_hasn_t_delivered_anything_yet_c841">iOS 尚未投递任何内容。</string>
     <string name="t_ios_is_not_showing_banners_right_now_re_2477">目前 Android 不会显示 HealthLog 的任何通知。</string>

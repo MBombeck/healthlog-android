@@ -5,8 +5,8 @@ import dev.healthlog.android.util.ServerAccessHeader
 import dev.healthlog.android.util.ServerAccessHeaders
 import dev.healthlog.android.util.URL
 import dev.healthlog.android.util.URLRequest
-import dev.healthlog.android.util.absoluteString
 import dev.healthlog.android.util.hostName
+import dev.healthlog.android.util.localized
 import dev.healthlog.android.util.url
 import okhttp3.OkHttpClient
 
@@ -29,6 +29,7 @@ class ServerReachabilityProbe(
 
         /** Another host answered, which is what a proxy does with a request that lacks its headers. */
         data class RedirectedToOtherHost(val host: String) : Outcome
+        /** [message] is written for the person: the network stack of Android only speaks English. */
         data class TransportFailure(val message: String) : Outcome
     }
 
@@ -44,11 +45,17 @@ class ServerReachabilityProbe(
             val (_, http) = healthLogProbeSession(pinner, httpClient).data(request)
             classify(http.statusCode, requestedURL = probeURL, answeredURL = http.url)
         } catch (error: URLError) {
-            Outcome.TransportFailure(error.message ?: probeURL.absoluteString)
+            Outcome.TransportFailure(sentence(error.code))
         }
     }
 
     companion object {
+        private fun sentence(code: URLError.Code): String = when (code) {
+            URLError.Code.cannotFindHost -> localized("android.probe.unknownHost")
+            URLError.Code.secureConnectionFailed -> localized("android.probe.certificate")
+            else -> localized("android.probe.noAnswer")
+        }
+
         internal fun classify(statusCode: Int, requestedURL: URL, answeredURL: URL?): Outcome = when {
             answeredURL != null && !ServerAccessHeaders.isSameHost(requestedURL, answeredURL) ->
                 Outcome.RedirectedToOtherHost(answeredURL.hostName.orEmpty())

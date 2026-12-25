@@ -1863,6 +1863,9 @@
     <string name="android_health_running">Health data is on its way</string>
     <string name="android_health_syncapp_text">If Android asks, open the link with HealthLog. Then remove HealthLog Sync, so nothing is sent twice.</string>
     <string name="android_health_syncapp_title">Takes over from HealthLog Sync</string>
+    <string name="android_probe_certificate">this phone does not trust the certificate of the server</string>
+    <string name="android_probe_noanswer">the server does not answer</string>
+    <string name="android_probe_unknownhost">there is no server at this address</string>
     <string name="android_reminders_channel_critical">Critical medication alarm</string>
     <string name="android_reminders_channel_notices">Notices</string>
     <string name="android_reminders_channels_web">Telegram, ntfy, webhook, e-mail</string>
@@ -3224,7 +3227,7 @@
     <string name="hrvbalance_short_high">High</string>
     <string name="hrvbalance_short_low">Low</string>
     <string name="t_https_is_added_automatically_a0a9">https:// is added automatically.</string>
-    <string name="t_https_is_added_automatically_self_signed_75bd">https:// is added automatically. Self-signed certificates are currently not supported.</string>
+    <string name="t_https_is_added_automatically_self_signed_75bd">https:// is added automatically. Install your own certificate authority in the Android settings first.</string>
     <string name="t_ios_asks_for_this_permission_only_once_p_1543">iOS asks for this permission only once per install.</string>
     <string name="t_ios_hasn_t_delivered_anything_yet_c841">iOS hasn\'t delivered anything yet.</string>
     <string name="t_ios_is_not_showing_banners_right_now_re_2477">Android shows nothing from HealthLog right now.</string>

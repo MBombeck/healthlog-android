@@ -1863,6 +1863,9 @@
     <string name="android_health_running">Данные о здоровье загружаются</string>
     <string name="android_health_syncapp_text">Если Android спросит, откройте ссылку в HealthLog. Затем удалите HealthLog Sync, чтобы ничего не отправлялось дважды.</string>
     <string name="android_health_syncapp_title">Заменяет HealthLog Sync</string>
+    <string name="android_probe_certificate">телефон не доверяет сертификату сервера</string>
+    <string name="android_probe_noanswer">сервер не отвечает</string>
+    <string name="android_probe_unknownhost">по этому адресу нет сервера</string>
     <string name="android_reminders_channel_critical">Будильник для критически важных лекарств</string>
     <string name="android_reminders_channel_notices">Сообщения</string>
     <string name="android_reminders_channels_web">Telegram, ntfy, вебхук, e-mail</string>
@@ -3224,7 +3227,7 @@
     <string name="hrvbalance_short_high">Высокая</string>
     <string name="hrvbalance_short_low">Низкая</string>
     <string name="t_https_is_added_automatically_a0a9">https:// добавляется автоматически.</string>
-    <string name="t_https_is_added_automatically_self_signed_75bd">https:// добавляется автоматически. Самоподписанные сертификаты пока не поддерживаются.</string>
+    <string name="t_https_is_added_automatically_self_signed_75bd">https:// добавляется автоматически. Собственный центр сертификации сначала установите в настройках Android.</string>
     <string name="t_ios_asks_for_this_permission_only_once_p_1543">iOS запрашивает это разрешение только один раз при установке.</string>
     <string name="t_ios_hasn_t_delivered_anything_yet_c841">iOS пока ничего не прислал.</string>
     <string name="t_ios_is_not_showing_banners_right_now_re_2477">Сейчас Android ничего не показывает от HealthLog.</string>

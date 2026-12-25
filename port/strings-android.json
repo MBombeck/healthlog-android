@@ -370,6 +370,16 @@
       "nl": "Leestoegang tot vitale waarden",
       "ru": "Чтение показателей здоровья",
       "zh-Hans": "读取生命体征"
+    },
+    "https:// is added automatically. Self-signed certificates are currently not supported.": {
+      "ios": "https:// is added automatically. Self-signed certificates are currently not supported.",
+      "en": "https:// is added automatically. Install your own certificate authority in the Android settings first.",
+      "de": "https:// wird automatisch ergänzt. Installiere eine eigene Zertifizierungsstelle vorher in den Android-Einstellungen.",
+      "es": "https:// se añade automáticamente. Si usas tu propia autoridad de certificación, instálala antes en los ajustes de Android.",
+      "ko": "https://는 자동으로 붙어요. 자체 인증 기관을 쓴다면 먼저 Android 설정에서 설치하세요.",
+      "nl": "https:// wordt automatisch toegevoegd. Installeer een eigen certificaatautoriteit eerst in de Android-instellingen.",
+      "ru": "https:// добавляется автоматически. Собственный центр сертификации сначала установите в настройках Android.",
+      "zh-Hans": "会自动补上 https://。如使用自己的证书颁发机构，请先在 Android 设置中安装。"
     }
   },
   "corrected": {
@@ -1538,6 +1548,33 @@
       "nl": "Health Connect deelt alleen de laatste 30 dagen met HealthLog. Oudere waarden in HealthLog blijven behouden.",
       "ru": "Health Connect передаёт HealthLog только последние 30 дней. Более старые значения в HealthLog сохраняются.",
       "zh-Hans": "Health Connect 只向 HealthLog 提供最近 30 天的数据。HealthLog 中更早的数值会保留。"
+    },
+    "android.probe.unknownHost": {
+      "en": "there is no server at this address",
+      "de": "unter dieser Adresse gibt es keinen Server",
+      "es": "no hay ningún servidor en esta dirección",
+      "ko": "이 주소에는 서버가 없습니다",
+      "nl": "er is geen server op dit adres",
+      "ru": "по этому адресу нет сервера",
+      "zh-Hans": "此地址没有服务器"
+    },
+    "android.probe.certificate": {
+      "en": "this phone does not trust the certificate of the server",
+      "de": "dieses Telefon vertraut dem Zertifikat des Servers nicht",
+      "es": "este teléfono no confía en el certificado del servidor",
+      "ko": "이 휴대폰은 서버의 인증서를 신뢰하지 않습니다",
+      "nl": "deze telefoon vertrouwt het certificaat van de server niet",
+      "ru": "телефон не доверяет сертификату сервера",
+      "zh-Hans": "此手机不信任服务器的证书"
+    },
+    "android.probe.noAnswer": {
+      "en": "the server does not answer",
+      "de": "der Server antwortet nicht",
+      "es": "el servidor no responde",
+      "ko": "서버가 응답하지 않습니다",
+      "nl": "de server antwoordt niet",
+      "ru": "сервер не отвечает",
+      "zh-Hans": "服务器没有响应"
     }
   },
   "leaving": {

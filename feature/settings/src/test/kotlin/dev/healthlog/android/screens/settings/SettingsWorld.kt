@@ -106,7 +106,7 @@ class SettingsWorld(private val answers: Map<String, String> = account, silent: 
 
     companion object {
         /** Pages of other areas, which the shell draws. */
-        private val ofTheShell = setOf<Any>(SettingsRoute.serverAccessHeaders, SettingsRoute.appleHealthDetail)
+        private val ofTheShell = setOf<Any>(SettingsRoute.serverAccessHeaders, SettingsRoute.appleHealthDetail, SettingsRoute.insightsCustomization)
 
         /** What the app says about its own build, as a phone would show it. */
         val shippedBuild = Bundle("dev.healthlog.app", mapOf("CFBundleShortVersionString" to "1.0.0", "CFBundleVersion" to "100"))

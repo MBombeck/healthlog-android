@@ -15,6 +15,7 @@ import dev.healthlog.android.stores.AppContainer
 import dev.healthlog.android.stores.DashboardStore
 import dev.healthlog.android.stores.makeAppContainer
 import dev.healthlog.android.util.Bundle
+import dev.healthlog.android.services.ai.MDRSafetyFilter
 import dev.healthlog.android.util.LocaleFormats
 import dev.healthlog.android.util.Localized
 
@@ -35,6 +36,7 @@ class HealthLogApplication : Application(), HealthLogHost {
     override fun onCreate() {
         super.onCreate()
         LocaleFormats.current = IcuFormats
+        MDRSafetyFilter.simplified = IcuFormats::simplified
         Localized.catalogue = ResourceCatalogue { resources }
         NotificationChannels.create(this)
         // Before WorkManager starts a run of the health data, which can start the process.

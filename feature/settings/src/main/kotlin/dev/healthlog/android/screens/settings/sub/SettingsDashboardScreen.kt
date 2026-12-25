@@ -24,9 +24,10 @@ import dev.healthlog.android.screens.settings.open
 import dev.healthlog.android.stores.AppContainer
 import dev.healthlog.android.stores.AppearanceMode
 import dev.healthlog.android.stores.ComplianceHeatmapWeeks
+import dev.healthlog.android.stores.SettingsRoute
 import dev.healthlog.android.stores.SettingsStore
 
-/** How the app looks. What the start page and the insights show is set in the browser until those pages are here. */
+/** How the app looks. What the start page shows is set in the browser until that page is here. */
 @Composable
 fun SettingsDashboardScreen(container: AppContainer, onBack: () -> Unit) = HLNavigationPage(onBack, title = localizedString("Appearance")) {
     val openURL = LocalUriHandler.current
@@ -38,9 +39,8 @@ fun SettingsDashboardScreen(container: AppContainer, onBack: () -> Unit) = HLNav
                 localizedString("settings.appearance.dashboardTiles"), HLSettingsActionRow.Presents.external, Modifier.testTag("settings.dashboard.customizeRow"), action = openLayout,
             )
             HLSettingsActionRow(
-                localizedString("settings.appearance.insightsTabs"), HLSettingsActionRow.Presents.external, Modifier.testTag("settings.dashboard.insightsCustomizeRow"),
-                action = openLayout,
-            )
+                localizedString("settings.appearance.insightsTabs"), HLSettingsActionRow.Presents.push, Modifier.testTag("settings.dashboard.insightsCustomizeRow"),
+            ) { container.appRouter.morePath += SettingsRoute.insightsCustomization }
         }
     }
 }

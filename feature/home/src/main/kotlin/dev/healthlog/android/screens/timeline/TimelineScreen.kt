@@ -76,7 +76,7 @@ import dev.healthlog.android.models.ModuleKey
 import dev.healthlog.android.models.TimelineDay
 import dev.healthlog.android.models.TimelineRead
 import dev.healthlog.android.models.UnitPreferences
-import dev.healthlog.android.screens.charts.FullscreenChartCover
+import dev.healthlog.android.screens.charts.FullscreenChartOrientation
 import dev.healthlog.android.stores.AppContainer
 import dev.healthlog.android.stores.AuthStore
 import dev.healthlog.android.stores.TimelineLifeEvents
@@ -400,8 +400,8 @@ object TimelineAcrossCover {
 
     /** How the page turns the phone. Either way across; the lock of the system does not hold it upright, because the person asked for this page. */
     fun sceneTurns(context: Context): TimelineTurns {
-        val activity = FullscreenChartCover.activity(context) ?: return TimelineTurns.inert
-        val allow = FullscreenChartCover.applyOrientationPolicy(activity)
+        val activity = FullscreenChartOrientation.activity(context) ?: return TimelineTurns.inert
+        val allow = FullscreenChartOrientation.policy(activity)
         return TimelineTurns(
             allow = allow,
             requestAcross = { activity.turn(ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE) },

@@ -1,0 +1,186 @@
+package dev.healthlog.android.app
+
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshots.SnapshotStateList
+import androidx.compose.ui.platform.LocalUriHandler
+import dev.healthlog.android.designsystem.HLNavigationPage
+import dev.healthlog.android.designsystem.HLPage
+import dev.healthlog.android.designsystem.HLSkeleton
+import dev.healthlog.android.designsystem.Sheet
+import dev.healthlog.android.designsystem.pop
+import dev.healthlog.android.models.EcgRecordingDTO
+import dev.healthlog.android.models.MetricKind
+import dev.healthlog.android.models.ModuleKey
+import dev.healthlog.android.models.RelatedLink
+import dev.healthlog.android.screens.HealthRecordRoutes
+import dev.healthlog.android.screens.WellbeingDestinations
+import dev.healthlog.android.screens.insights.CorrelationPair
+import dev.healthlog.android.screens.insights.CorrelationsPanel
+import dev.healthlog.android.screens.insights.InsightsContainerScreen
+import dev.healthlog.android.screens.insights.InsightsDoors
+import dev.healthlog.android.screens.insights.InsightsMedicationsPage
+import dev.healthlog.android.screens.insights.InsightsMetricRoutes
+import dev.healthlog.android.screens.insights.InsightsMetricScreen
+import dev.healthlog.android.screens.insights.InsightsMetricScreenState
+import dev.healthlog.android.screens.insights.InsightsMetricServices
+import dev.healthlog.android.screens.insights.InsightsMoodPage
+import dev.healthlog.android.screens.insights.InsightsPageRoute
+import dev.healthlog.android.screens.insights.InsightsSpecialPage
+import dev.healthlog.android.screens.insights.sub.EcgDetailScreen
+import dev.healthlog.android.screens.insights.sub.InsightsEcgPage
+import dev.healthlog.android.screens.insights.sub.InsightsScoreCardDetail
+import dev.healthlog.android.screens.insights.sub.InsightsScoreDetailRoute
+import dev.healthlog.android.screens.insights.sub.InsightsSpecialPageInfo
+import dev.healthlog.android.screens.insights.sub.SleepHypnogramScreen
+import dev.healthlog.android.screens.insights.sub.SleepHypnogramServices
+import dev.healthlog.android.screens.insights.sub.SleepNightSource
+import dev.healthlog.android.screens.settings.WebArea
+import dev.healthlog.android.screens.settings.open
+import dev.healthlog.android.stores.AppRouter
+import dev.healthlog.android.stores.AuthStore
+import dev.healthlog.android.stores.EcgStore
+import dev.healthlog.android.stores.InsightsRoute
+import dev.healthlog.android.stores.MeasurementListRoute
+import dev.healthlog.android.stores.MedicationDetailRoute
+import dev.healthlog.android.stores.SettingsRoute
+import dev.healthlog.android.stores.WellbeingRoute
+import dev.healthlog.android.stores.load
+import dev.healthlog.android.stores.openSettings
+
+/** The insights with what they show from other modules. iOS takes these ways from the environment. */
+@Composable
+internal fun InsightsTab(container: AppContainer, record: HealthRecordRoutes, logMeasurement: (MetricKind?) -> Unit) {
+    val router = container.appRouter
+    val path = router.insightsPath
+    InsightsContainerScreen(
+        container,
+        insightsDoors(container),
+        routes = { kind -> metricRoutes(kind, container, path, record, logMeasurement) },
+        specialPage = { page ->
+            when (page) {
+                InsightsSpecialPage.mood -> {
+                    val panel = correlation(container, CorrelationPair.moodBp)
+                    InsightsMoodPage(
+                        container, onBack = null, onShowFullHistory = { path += WellbeingRoute.moodHistory }, onLogMood = { router.requestMoodQuickEntry() },
+                        onCustomize = { path += SettingsRoute.insightsCustomization },
+                        correlation = panel?.let { { CorrelationsPanel(it) } }, info = InsightsSpecialPageInfo.mood(showsCorrelation = panel != null),
+                    )
+                }
+                InsightsSpecialPage.medications -> {
+                    val panel = correlation(container, CorrelationPair.bpMedication)
+                    InsightsMedicationsPage(
+                        container, onOpen = { path += MedicationDetailRoute(it.id) }, onAdd = { router.selectedTab = AppRouter.TabIdentifier.meds },
+                        info = InsightsSpecialPageInfo.medications(showsCorrelation = panel != null), correlation = panel?.let { { CorrelationsPanel(it) } },
+                    )
+                }
+                InsightsSpecialPage.ecg -> InsightsEcgPage(container.overview.ecgStore, open = { path += InsightsPageRoute.EcgRecording(it.id) })
+                InsightsSpecialPage.workouts -> error("the workouts are no page of this app yet")
+            }
+        },
+    )
+}
+
+/** The pages behind the insights, on whichever stack one of them was opened. */
+@Composable
+internal fun InsightsDestinations(route: InsightsPageRoute, container: AppContainer, path: SnapshotStateList<Any>, record: HealthRecordRoutes, logMeasurement: (MetricKind?) -> Unit) {
+    val back: () -> Unit = { path.pop() }
+    val ecg = container.overview.ecgStore
+    when (route) {
+        InsightsPageRoute.Ecg -> InsightsEcgPage(ecg, open = { path += InsightsPageRoute.EcgRecording(it.id) }, onBack = back)
+        is InsightsPageRoute.EcgRecording -> EcgRecordingPage(route.id, ecg, back)
+        is InsightsPageRoute.OtherHRVMeasure -> MetricPage(route.kind, container, path, record, logMeasurement, readsAssessment = false)
+        is InsightsPageRoute.SleepNight -> {
+            val nights = container.overview.sleepNightRepo
+            SleepHypnogramScreen(
+                route.dateKey,
+                remember(nights) { SleepHypnogramServices(SleepNightSource(nights), nights::rate, activeRecord = { (container.authStore.phase as? AuthStore.Phase.Authenticated)?.user?.accountAccess?.active }) },
+                container.settingsStore.unitPreferences, back,
+            )
+        }
+    }
+}
+
+/** The stack keeps the id; after a restart the list has to come first. */
+@Composable
+private fun EcgRecordingPage(id: String, store: EcgStore, onBack: () -> Unit) {
+    // Once open the page stays, whatever happens to the list behind it.
+    var found: EcgRecordingDTO? by remember(id) { mutableStateOf(null) }
+    if (found == null) found = store.recordings.firstOrNull { it.id == id }
+    val recording = found
+    if (recording != null) return EcgDetailScreen(recording, store, onBack)
+    LaunchedEffect(id) {
+        store.load()
+        // The recording is gone.
+        if (store.list != null && store.recordings.none { it.id == id }) onBack()
+    }
+    HLNavigationPage(onBack) { HLPage { HLSkeleton() } }
+}
+
+/** A metric on a stack: from the settings, a medication or a list of values. In the insights it stands in the pager. */
+@Composable
+internal fun MetricPage(
+    kind: MetricKind, container: AppContainer, path: SnapshotStateList<Any>, record: HealthRecordRoutes, logMeasurement: (MetricKind?) -> Unit, readsAssessment: Boolean = true,
+) {
+    val state = rememberPageStore("metric") { InsightsMetricScreenState(kind, container.makeChartDetailStore(kind), InsightsMetricServices(container), readsAssessment) }
+    InsightsMetricScreen(state, metricRoutes(kind, container, path, record, logMeasurement, onBack = { path.pop() }))
+}
+
+@Composable
+private fun metricRoutes(
+    kind: MetricKind, container: AppContainer, path: SnapshotStateList<Any>, record: HealthRecordRoutes, logMeasurement: (MetricKind?) -> Unit, onBack: (() -> Unit)? = null,
+): InsightsMetricRoutes {
+    val openURL = LocalUriHandler.current
+    return InsightsMetricRoutes(
+        onBack = onBack,
+        openMeasurements = { path += MeasurementListRoute(kind) },
+        openRecord = { link ->
+            when (link.kind) {
+                RelatedLink.Kind.medication -> { { path += MedicationDetailRoute(link.recordID) } }
+                RelatedLink.Kind.conditionEpisode -> record.openRelated(link, container, path)
+                // The chart marks nothing else.
+                else -> null
+            }
+        },
+        openPage = { path += it },
+        logReading = { logMeasurement(kind) },
+        // Sharing with a doctor is still a page of the browser.
+        openReport = { openURL.open(WebArea.shareWithDoctor, container.configuredServer) }.takeIf { container.moduleGate.isEnabled(ModuleKey.doctorReport) },
+    )
+}
+
+/** Null without enough days for a cloud. */
+private fun correlation(container: AppContainer, pair: CorrelationPair): CorrelationsPanel? =
+    container.insightsStore.digest?.let { CorrelationsPanel(it, container.settingsStore.unitPreferences, setOf(pair)) }?.takeIf { it.hasAnyCard }
+
+@Composable
+internal fun insightsDoors(container: AppContainer): InsightsDoors {
+    val openURL = LocalUriHandler.current
+    val router = container.appRouter
+    // From the page of a score on the start page too: the pages behind it stand on the stack of the insights.
+    val push = { route: Any ->
+        router.selectedTab = AppRouter.TabIdentifier.insights
+        router.insightsPath += route
+    }
+    return InsightsDoors(
+        openMetric = { router.selectInsightsMetric(it) },
+        openMood = { router.selectInsightsSpecial(InsightsSpecialPage.mood) },
+        openCycle = { push(WellbeingRoute.cycle) },
+        openTimeline = { push(InsightsRoute.timeline) },
+        openMentalWellbeing = { push(WellbeingRoute.mentalWellbeing) },
+        openHealthScoreSettings = { router.openSettings(SettingsRoute.healthScore) },
+        openCustomization = { push(SettingsRoute.insightsCustomization) },
+        openLabs = { openURL.open(WebArea.labs, container.configuredServer) },
+    )
+}
+
+/** The page of a score over the start page, as on iOS a sheet. */
+@Composable
+internal fun ScoreSheet(detail: InsightsScoreCardDetail?, container: AppContainer, onDismiss: () -> Unit) {
+    val doors = insightsDoors(container)
+    Sheet(detail, onDismiss = onDismiss) { InsightsScoreDetailRoute(it, container, doors) }
+}

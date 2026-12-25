@@ -113,13 +113,6 @@ class MoreCapture(private val variant: CaptureVariant) : ScreenCapture(variant) 
     }
 
     @Test
-    fun areaInTheBrowser() {
-        capture("area-in-browser") {
-            WebAreaScreen(localizedString("Insights"), "sparkles", WebArea.insights, remember { container() }.configuredServer)
-        }
-    }
-
-    @Test
     fun `every row of the list leads somewhere`() {
         assumeTrue(variant == CaptureVariant.englishDark)
         val container = container().apply { moduleGate.apply(mapOf("cycle" to true)) }

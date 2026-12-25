@@ -15,6 +15,8 @@ dependencies {
     implementation(project(":designsystem"))
     // A tile draws the chart of its metric.
     implementation(project(":feature:charts"))
+    // The overview of the insights has the ring of the cycle, the pager the page of the mood.
+    implementation(project(":feature:wellbeing"))
     implementation(libs.activity.compose)
     implementation(libs.lifecycle.runtime.compose)
 

@@ -112,7 +112,6 @@ unseen	25a-med-detail-refused	the rest of the screen	the dose its steps take is 
 unseen	16-mental-*	the rest of the screen	its steps give answers that are given the second time; WellbeingFlowTest walks through the questions
 unseen	16w-sci-form	the rest of the screen	its steps give answers that are given the second time; WellbeingFlowTest walks through the questions
 unseen	16-mood-*	the rest of the screen	its steps wait for a state that is gone the second time; 16-mood-page and 16-mood-tags touch the same controls
-restless	*	screens.settings.WebAreaScreen*	stands in for an area that is not here yet and measures what its cards leave; it goes with the last of them
 restless	seizures-timer-nowhere	designsystem.SheetWindow*	the sheet takes the height of its words, which come in while it opens
 unshown	*	aiSourceChoice.\(mode.rawValue).recover	a state the invented answers of the captures do not lead to; no picture of it was looked at yet
 unshown	*	cycle.home.verdictUnavailable	a state the invented answers of the captures do not lead to; no picture of it was looked at yet

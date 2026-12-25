@@ -63,6 +63,7 @@ private fun SettingsRouteDestination(route: SettingsRoute, container: AppContain
     SettingsRoute.sessions -> SessionsScreen(container, onBack)
     SettingsRoute.serverAccessHeaders -> error("the shell opens it: its editor belongs to the sign-in")
     SettingsRoute.appleHealthDetail -> error("the shell opens it: only a page of the app can put the questions to the phone")
+    SettingsRoute.insightsCustomization -> error("the shell opens it: its page belongs to the insights")
     SettingsRoute.sourcePriorityEditor -> SourcePriorityEditorScreen(container, onBack)
     SettingsRoute.importData -> ImportDataScreen(container, onBack)
     SettingsRoute.licenses -> SettingsLicensesScreen(onBack)

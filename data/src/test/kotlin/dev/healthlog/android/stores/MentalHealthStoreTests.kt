@@ -101,6 +101,51 @@ class MentalHealthStoreTests {
         assertEquals(listOf("lifeline988"), result.crisis?.resources?.map { it.id })
     }
 
+    /** Any answer to the ninth question but "not at all", however low the sum and whatever the server makes of it. */
+    @Test
+    fun `the numbers are there although the server names no flag`() = onMain {
+        for (answer in 1..3) {
+            answerWith(saved(answer, "minimal", flagged = false))
+            val store = bench().store
+            store.answer(List(8) { 0 } + answer)
+            assertTrue("$answer", store.result?.item9Flagged == true)
+            assertTrue("$answer", store.result?.crisis?.resources.orEmpty().any { it.id == "telefonSeelsorge" })
+        }
+    }
+
+    /** The server finds the numbers by the region. `zh-CN` is none to it, that is what the web stores for every reader of Chinese. */
+    @Test
+    fun `a check-in names the language with the region of the phone`() = onMain {
+        for ((device, language, sent) in listOf(
+            Triple("de-AT", AppLanguage.de, "de-AT"), Triple("zh-Hans-CN", AppLanguage.zhHans, "zh-Hans-CN"),
+            Triple("ko-KR", AppLanguage.ko, "ko-KR"), Triple("pt-BR", AppLanguage.en, "en-BR"),
+        )) {
+            Locale.setDefault(Locale.forLanguageTag(device))
+            answerWith(saved(0, "minimal", flagged = false))
+            bench(language).store.answer(List(9) { 0 })
+            val body = checkNotNull(server.requests.last { it.method == "POST" }.body).utf8()
+            assertTrue(body, """"locale":"$sent"""" in body)
+        }
+    }
+
+    /** Android hands the app `[zh-Hans, zh-Hans-CN]` then, and the first of them names no country. */
+    @Test
+    fun `a language chosen for the app alone keeps the country of the phone`() = onMain {
+        val phone = AppLanguage.deviceLocales
+        try {
+            Locale.setDefault(Locale.forLanguageTag("zh-Hans"))
+            AppLanguage.deviceLocales = { listOf("zh-Hans", "zh-Hans-CN").map(Locale::forLanguageTag) }
+            answerWith(saved(1, "minimal", flagged = true))
+            val store = bench(AppLanguage.zhHans).store
+            store.answer(List(8) { 0 } + 1)
+            val body = checkNotNull(server.requests.last { it.method == "POST" }.body).utf8()
+            assertTrue(body, """"locale":"zh-Hans-CN"""" in body)
+            assertEquals("120", store.result?.crisis?.emergencyNumber)
+        } finally {
+            AppLanguage.deviceLocales = phone
+        }
+    }
+
     @Test
     fun crisisFromFallbackOnDeploySkew() = onMain {
         answerWith(saved(1, "minimal", flagged = true))

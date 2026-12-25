@@ -30,6 +30,7 @@ import dev.healthlog.android.designsystem.HLEnvironment
 import dev.healthlog.android.designsystem.HLLayout
 import dev.healthlog.android.designsystem.HLSheetBar
 import dev.healthlog.android.designsystem.Sheet
+import dev.healthlog.android.models.mentalhealth.MentalHealthAttribution
 import dev.healthlog.android.models.mentalhealth.MentalHealthInstrument
 import dev.healthlog.android.screens.cycle.CycleCalendarGrid
 import dev.healthlog.android.screens.mentalhealth.answer
@@ -205,8 +206,10 @@ class WellbeingFlowTest : WellbeingTest() {
     fun `whose words these are stands before the questions and under the result, with a translation of the server too`() {
         Locale.setDefault(Locale.GERMANY)
         show { WellbeingStack(world.container, WellbeingRoute.mentalWellbeing) }
+        // The WHO-5 stands for a server that does not send the line yet.
+        fun line(instrument: MentalHealthInstrument) = if (instrument == MentalHealthInstrument.who5) MentalHealthAttribution.who5 else "Erfundene Angabe des Servers"
         for (instrument in MentalHealthInstrument.entries) {
-            fun shown() = compose.onAllNodes(hasText(instrument.attribution, substring = true)).fetchSemanticsNodes().isNotEmpty()
+            fun shown() = compose.onAllNodes(hasText(line(instrument), substring = true)).fetchSemanticsNodes().isNotEmpty()
             compose.tap("mentalHealth.choose.${instrument.keySegment}")
             compose.waitForTag("mentalHealth.intro.continue")
             assertTrue("a translation of the server", instrument.wording(`in` = AppLanguage.de) != null)
@@ -216,6 +219,27 @@ class WellbeingFlowTest : WellbeingTest() {
             compose.tap("mentalHealth.submit")
             compose.waitForTag("mentalHealth.result.disclaimer")
             compose.waitFor { shown() }
+            world.container.mentalHealthStore.backToChoose()
+        }
+    }
+
+    /** What is sent is the value of the answer, never its place on the page: the sum would be upside down. */
+    @Test
+    fun `the best answer of the WHO-5 and the SCI stands first and sends its own value`() {
+        show { WellbeingStack(world.container, WellbeingRoute.mentalWellbeing) }
+        for ((instrument, best) in listOf(MentalHealthInstrument.who5 to 5, MentalHealthInstrument.sci to 4)) {
+            compose.tap("mentalHealth.choose.${instrument.keySegment}")
+            compose.tap("mentalHealth.intro.continue")
+            repeat(instrument.itemCount) { item ->
+                compose.waitForTag("mentalHealth.item.$item.option.$best")
+                val tops = (best downTo 0).map { compose.onNodeWithTag("mentalHealth.item.$item.option.$it").fetchSemanticsNode().positionInRoot.y }
+                assertEquals("${instrument.rawValue} $item", tops.sorted(), tops)
+                compose.tap("mentalHealth.item.$item.option.$best")
+            }
+            compose.tap("mentalHealth.submit")
+            compose.waitForTag("mentalHealth.result.disclaimer")
+            val body = writes().last().body
+            assertTrue(body, """"items":[${List(instrument.itemCount) { best }.joinToString(",")}]""" in body)
             world.container.mentalHealthStore.backToChoose()
         }
     }

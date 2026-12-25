@@ -31,8 +31,9 @@ internal val MentalHealthStore.presentedWording: AssessmentWording
 
 internal fun MentalHealthStore.presentedWording(`for`: MentalHealthInstrument): AssessmentWording {
     if (language == AppLanguage.en) return AssessmentWording.validated
-    val isOwnTranslation = `for`.wording(`in` = language)?.validated == false
-    return if (!isOwnTranslation) AssessmentWording.validated else if (showsEnglishOriginal) AssessmentWording.originalEn else AssessmentWording.unvalidatedTranslation
+    // Without a text of the language the English one was shown, as in Chinese.
+    val own = `for`.wording(`in` = language) ?: return AssessmentWording.originalEn
+    return if (own.validated) AssessmentWording.validated else if (showsEnglishOriginal) AssessmentWording.originalEn else AssessmentWording.unvalidatedTranslation
 }
 
 /** Null keeps it out of the request: an older server does not know the field. */

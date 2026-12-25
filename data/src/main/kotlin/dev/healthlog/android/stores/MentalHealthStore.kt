@@ -242,7 +242,7 @@ class MentalHealthStore(
         try {
             try {
                 val response = repository.submit(body)
-                applyServerResult(response, shownWording)
+                applyServerResult(response, shownWording, localFlag)
                 dropAnswers()
                 phase = Phase.result
             } catch (failure: Exception) {
@@ -269,16 +269,17 @@ class MentalHealthStore(
 
     // MARK: - Result builders
 
-    private fun applyServerResult(response: CreateAssessmentResponse, shownWording: AssessmentWording) {
+    private fun applyServerResult(response: CreateAssessmentResponse, shownWording: AssessmentWording, localFlag: Boolean) {
         val assessment = response.assessment
+        val isFlagged = assessment.item9Flagged || localFlag
         result = Result(
             instrument = assessment.instrument,
             totalScore = assessment.totalScore,
             severityBand = assessment.severityBand,
             actionThreshold = response.actionThreshold,
-            item9Flagged = assessment.item9Flagged,
-            // The server sends them with the flag. Should it ever forget, the app does not.
-            crisis = response.crisis ?: if (assessment.item9Flagged) CrisisResourceFallback.forLocale(presentedLocale) else null,
+            item9Flagged = isFlagged,
+            // The server sends them with the flag. Should it ever forget either, the app does not.
+            crisis = response.crisis ?: if (isFlagged) CrisisResourceFallback.forLocale(presentedLocale) else null,
             serverDerived = true,
             wording = assessment.wording ?: shownWording,
             assessmentID = assessment.id.ifEmpty { null },

@@ -121,7 +121,11 @@ enum class MentalHealthInstrument(override val rawValue: String) : RawRepresenta
 
     fun hasValidatedItems(locale: String): Boolean = (locale.lowercase().split('-', '_').firstOrNull { it.isNotEmpty() } ?: locale.lowercase()) in validatedItemLocales
 
+    /** Whose words these are, as the server has it. Without its word the line this app knows; the licences demand one. */
     val attribution: String
+        get() = AppLanguage.entries.firstNotNullOfOrNull { language -> wording(`in` = language)?.attribution?.takeIf { it.isNotBlank() } } ?: ownAttribution
+
+    internal val ownAttribution: String
         get() = when (this) {
             phq9, gad7 -> MentalHealthAttribution.text
             who5 -> MentalHealthAttribution.who5

@@ -95,6 +95,7 @@ class QuestionnaireWordingRepositoryTest : WellbeingStoreTest() {
             for (instrument in MentalHealthInstrument.entries) {
                 val wording = checkNotNull(instrument.wording(`in` = language)) { "$name ${instrument.rawValue}" }
                 assertEquals(instrument.itemCount, wording.items.size)
+                assertFalse("$name ${instrument.rawValue}: whose it is", wording.attribution.isNullOrEmpty())
                 assertEquals("$name ${instrument.rawValue}: a source for a validated text only", wording.validated, wording.source != null)
                 assertEquals(instrument.showsFunctionalFollowUp, wording.functional != null)
                 for (index in 0 until instrument.itemCount) {

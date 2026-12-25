@@ -277,15 +277,15 @@ class WellbeingWorld(mode: Mode = Mode.filled, private val handsOutQuestions: Bo
         get() {
             fun quoted(texts: List<String>) = texts.joinToString(",") { "\"$it\"" }
             fun anchors(values: IntRange, vararg words: String) = values.joinToString(",", "{", "}") { """"$it":"${words[it]}"""" }
-            fun instrument(count: Int, validated: Boolean, stems: String, anchors: String, functional: String = "null") =
-                """{"validated":$validated,"source":"Erfunden","attribution":"Erfundene Angabe des Servers","stems":$stems,"items":[${quoted(List(count) { "Erfundene Frage Nummer ${it + 1} mit einem Satz, der über zwei Zeilen geht" })}],"anchors":$anchors,"functional":$functional}"""
+            fun instrument(count: Int, validated: Boolean, stems: String, anchors: String, functional: String = "null", attribution: String = """"attribution":"Erfundene Angabe des Servers",""") =
+                """{"validated":$validated,"source":"Erfunden",$attribution"stems":$stems,"items":[${quoted(List(count) { "Erfundene Frage Nummer ${it + 1} mit einem Satz, der über zwei Zeilen geht" })}],"anchors":$anchors,"functional":$functional}"""
             val often = anchors(0..3, "Gar nicht", "An einzelnen Tagen", "An vielen Tagen", "An fast allen Tagen")
             val scale = anchors(0..4, "Antwort eins", "Antwort zwei", "Antwort drei", "Antwort vier", "Antwort fünf")
             val period = """{"period":"Erfundener Satz, den jede Frage zu Ende führt:"}"""
             return """{"language":"${language()}","instruments":{
                 "PHQ9":${instrument(9, validated = true, period, """{"all":$often}""", """{"title":"Erfundene Zusatzfrage nach dem Alltag","anchors":${anchors(0..3, "Leicht", "Etwas schwer", "Schwer", "Sehr schwer")}}""")},
                 "GAD7":${instrument(7, validated = true, period, """{"all":$often}""")},
-                "WHO5":${instrument(5, validated = true, period, """{"all":${anchors(0..5, "Nie", "Selten", "Manchmal", "Oft", "Meistens", "Immer")}}""")},
+                "WHO5":${instrument(5, validated = true, period, """{"all":${anchors(0..5, "Nie", "Selten", "Manchmal", "Oft", "Meistens", "Immer")}}""", attribution = "")},
                 "SCI":${instrument(8, validated = false, """{"night":"Erfundener Satz über die Nacht:","impact":"Erfundener Satz über den Tag:","finally":"Erfundener Satz zum Schluss:"}""",
                 """{"duration":$scale,"nights":$scale,"quality":$scale,"impact":$scale,"problemDuration":$scale}""")}}}"""
         }

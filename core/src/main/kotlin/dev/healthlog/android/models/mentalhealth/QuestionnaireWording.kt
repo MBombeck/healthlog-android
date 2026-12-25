@@ -12,6 +12,8 @@ data class QuestionnaireWording(
     /** A published translation, or the original. Otherwise it is HealthLog's own. */
     val validated: Boolean,
     val source: String? = null,
+    /** Whose the questionnaire is, always in English. Null from a server that does not say it yet. */
+    val attribution: String? = null,
     /** By the ids of [MentalHealthInstrument.stemIDs]. */
     val stems: Map<String, String>,
     val items: List<String>,

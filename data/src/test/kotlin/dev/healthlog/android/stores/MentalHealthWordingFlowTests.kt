@@ -79,6 +79,7 @@ class MentalHealthWordingFlowTests : WellbeingStoreTest() {
         assertEquals("en one", store.activeWording?.item(0))
         assertEquals(AppLanguage.en, store.activeWordingLanguage)
         assertFalse("nothing to switch from", store.translationIsUnvalidated)
+        assertEquals("as the server keeps it", AssessmentWording.originalEn, store.presentedWording)
     }
 
     @Test

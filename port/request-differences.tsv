@@ -16,3 +16,4 @@ DELETE /api/medications/{id}/intake/{eventId}	an entry of the history	iOS names 
 GET /api/measurement-reminders	the page of the self-checks	the reminders of the preventive care	"next due" on the card of a questionnaire; nothing else there reads it
 GET /api/mental-health/wording	the page of the self-checks, only here	stays	iOS brings the questions along; this app may not, so it asks the server that offers them
 DELETE /api/medications/{id}	archiving a medication	iOS sends a change as well	the server erases the medication with every recorded dose; the archive is PUT with active false, and ReplayTest turns the recorded request into it
+GET /api/medications/intake, GET /api/medications/{id}/dose-history	before a skip	never	iOS looks whether the dose was taken meanwhile; here the server refuses a skip over a take by itself, an older one is looked at first, and a skip by the row reads the history of the row

@@ -35,7 +35,7 @@ class TokensVectorTest {
     @Test
     fun `measures are the numbers of iOS`() {
         val rows = rows("measures")
-        assertEquals(69, rows.size)
+        assertEquals(86, rows.size)
         assertEquals(
             rows.mapValues { it.value.jsonPrimitive.double.toFloat() },
             rows.mapValues { (path, _) -> (token(path) as Number).toFloat() },

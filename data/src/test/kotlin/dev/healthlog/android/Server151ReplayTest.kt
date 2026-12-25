@@ -48,11 +48,14 @@ import dev.healthlog.android.repositories.replacePlan
 import dev.healthlog.android.repositories.setEfficacyTarget
 import dev.healthlog.android.services.IdempotencyKey
 import java.time.Instant
-import org.junit.Ignore
 import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
 
 /** The requests that came with iOS 1.8.0: `tools/requests/Sources/requests/Server151.swift`. */
-@Ignore("Its recordings are missing: tools/requests/generate.sh writes them on a Mac, from the iOS checkout of port/ios-ref")
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [36])
 class Server151ReplayTest : ReplayTest() {
     private val slot = Instant.parse("2026-12-23T06:00:00Z")
     private val now = Instant.parse("2026-12-23T08:00:00Z")

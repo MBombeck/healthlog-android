@@ -76,8 +76,6 @@ unasked	*	/api/auth/me/disable-coach	AICoachSettingsStoreTests sends it; a flow 
 unasked	*	/api/notifications/preferences	NotificationsStoreTest sends it; a flow beside iOS is still to be recorded
 unasked	*	/api/auth/me/notification-prefs	NotificationsStoreTest sends it; a flow beside iOS is still to be recorded
 unasked	*	/api/notifications/status	NotificationsStoreTest sends it; a flow beside iOS is still to be recorded
-unasked	*	/api/vaccinations	VaccinationsTests sends it; iOS has the requests only since 1.7.3, a flow beside it is still to be recorded
-unasked	*	/api/vaccinations/custom	iOS has the requests only since 1.7.3; its method, query and body are still to be compared
 unasked	*	/api/user/avatar	transferred without a recorded flow; its method, query and body are still to be compared
 unasked	*	/api/integrations/status	transferred without a recorded flow; its method, query and body are still to be compared
 unasked	*	/api/integrations/fitbit-removal-notice/dismiss	transferred without a recorded flow; its method, query and body are still to be compared

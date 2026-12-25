@@ -95,7 +95,7 @@ abstract class ReplayTest {
     ) = runBlocking {
         val text = checkNotNull(javaClass.getResource("/$folder/$name.json")).readText()
         val recording = Json.parseToJsonElement(text).jsonObject
-        val exchanges = recording.getValue("exchanges").jsonArray.map { archived(it.jsonObject) }.let { if (bySlot) bySlot(it) else it }
+        val exchanges = recording.getValue("exchanges").jsonArray.map { archived(it.jsonObject) }.let(::withoutLooks).let { if (bySlot) bySlot(it) else it }
         moment = Instant.parse(recording.getValue("moment").jsonPrimitive.content)
         HLClock.hold(moment, zone)
         val left = exchanges.toMutableList()
@@ -121,6 +121,24 @@ abstract class ReplayTest {
         assertEquals(told, this@ReplayTest.said.joinToString("\n"))
         assertEquals(wanted.map(::expected).sorted().joinToString("\n"), server.requests.filterNot(::looks).map(::sent).sorted().joinToString("\n"))
         assertEquals("it looked", looksAt != null, server.requests.any(::looks))
+    }
+
+    /**
+     * Since 1.8.0 iOS reads before every skip whether the dose was taken
+     * meanwhile. Here the server refuses such a skip, or the history of the row
+     * is read, see [looksAt] and port/request-differences.tsv.
+     */
+    private fun withoutLooks(exchanges: List<JsonObject>): List<JsonObject> = exchanges.filterIndexed { index, exchange ->
+        val path = exchange.getValue("path").jsonPrimitive.content
+        val query = exchange.getValue("query").jsonArray.map { it.jsonArray.joinToString("=") { part -> part.jsonPrimitive.content } }
+        val isLook = path.endsWith("/dose-history") || (path == "/api/medications/intake" && query == listOf("scope=today"))
+        !(isLook && exchanges.getOrNull(index + 1)?.let(::isSkip) == true)
+    }
+
+    private fun isSkip(exchange: JsonObject): Boolean {
+        val body = exchange["body"] as? JsonObject ?: return false
+        val entry = (body["entries"] as? JsonArray)?.firstOrNull() as? JsonObject ?: body
+        return (entry["skipped"] as? JsonPrimitive)?.content == "true" || (entry["status"] as? JsonPrimitive)?.content == "skipped"
     }
 
     /**

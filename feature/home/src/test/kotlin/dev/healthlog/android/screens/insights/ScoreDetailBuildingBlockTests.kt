@@ -30,7 +30,7 @@ class ScoreDetailBuildingBlockTests : RuleTest() {
         assertEquals(listOf(assessment.text), page.explanation)
         assertEquals("What counts here", page.contributorsHeading)
         assertEquals(listOf("sufficiency", "efficiency", "consistency"), page.rows.map { it.id })
-        assertEquals("Weight · 30%", page.rows[0].detail)
+        assertEquals("Weighting: 30%", page.rows[0].detail)
         assertEquals("72", page.rows[0].valueText)
         assertNull(page.rows[2].valueText)
         assertEquals(localized("sleep.score.gap.noMainSleep"), page.rows[2].detail)
@@ -72,7 +72,7 @@ class ScoreDetailBuildingBlockTests : RuleTest() {
         val named = """"components":[{"key":"hrv","value":82,"weight":0.5},{"key":"spo2","value":40,"weight":0},{"key":"something_new","value":60,"weight":0.5}]"""
         val rows = page("READINESS", named).rows
         assertEquals("Other values", rows.last().label)
-        assertEquals("Weight · 50%", rows.last().detail)
+        assertEquals("Weighting: 50%", rows.last().detail)
         assertNull(rows.last().valueText)
         assertFalse("a part this app cannot name shows no word of the server", rows.any { "something" in it.label })
         assertEquals("Can only lower the score", rows.first { it.id == "spo2" }.detail)

@@ -6,6 +6,9 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.layout
+import androidx.compose.ui.unit.offset
+import dev.healthlog.android.designsystem.HLLayout
 import dev.healthlog.android.designsystem.HLReorderableRows
 import dev.healthlog.android.designsystem.HLRowMetrics
 import dev.healthlog.android.designsystem.HLSectionHeader
@@ -36,11 +39,19 @@ fun InsightsOverviewSectionsList(store: InsightsLayoutStore, scroll: ScrollableS
 @Composable
 internal fun ReorderableToggles(
     ids: List<String>, scroll: ScrollableState, label: (String) -> String, identifier: (String) -> String, isOn: (String) -> Boolean, onToggle: (String) -> Unit, onMove: (List<String>) -> Unit,
-) = HLReorderableRows(ids, key = { it }, onMove = onMove, scroll = scroll) { _, id, handle ->
+) = HLReorderableRows(ids, key = { it }, onMove = onMove, scroll = scroll, modifier = Modifier.fillingTheSection()) { _, id, handle ->
     Row(horizontalArrangement = Arrangement.spacedBy(HLRowMetrics.gap), verticalAlignment = Alignment.CenterVertically) {
         HLSettingsToggleRow(title = label(id), description = null, isOn = isOn(id), onChange = { onToggle(id) }, modifier = Modifier.weight(1f), accessibilityID = identifier(id))
         handle()
     }
+}
+
+/** The rows bring the insets of a section with them, so they reach to the edges of the one around them. */
+private fun Modifier.fillingTheSection() = layout { measurable, constraints ->
+    val side = HLLayout.cardInset.roundToPx()
+    val above = (HLLayout.rowSpacing / 2).roundToPx()
+    val rows = measurable.measure(constraints.offset(horizontal = side * 2))
+    layout(rows.width - side * 2, rows.height - above * 2) { rows.place(-side, -above) }
 }
 
 object InsightsOverviewSectionsList {

@@ -37,7 +37,7 @@ class InsightsCorrelationPresentationTests : RuleTest() {
         val next = InsightsCorrelationsDiscoveryBlock.headline(found("SLEEP_DURATION", null, lag = 1, r = -0.41))
         assertTrue(next, next.startsWith("More ") && "tends to go with less" in next && next.endsWith("the next day"))
         val line = InsightsCorrelationsDiscoveryBlock.statLine(found("SLEEP_DURATION", null))
-        assertEquals("Based on 41 days · r = 0.41 (moderate)", line)
+        assertEquals("Based on 41 days, r = 0.41 (moderate)", line)
         assertFalse("(" in InsightsCorrelationsDiscoveryBlock.statLine(found("SLEEP_DURATION", null, tier = "null")))
     }
 }

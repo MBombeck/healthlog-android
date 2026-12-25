@@ -99,13 +99,14 @@ class InsightsMetricScreenCapture(private val variant: CaptureVariant) : ScreenC
     /**
      * What the iOS code asks for the same page, recorded by tools/requests. The mornings alone are asked for once
      * somebody chooses them, and the assessment only by what loads ahead: since iOS 1.8.0 no page of a metric shows it.
+     * The notices of a device under the chart (`DeviceEventsBlock`) are younger than the recording.
      */
     private fun recorded(): List<String> {
         val recording = Json.parseToJsonElement(File("../../data/src/test/resources/requests/bloodPressure.chart.json").readText()).jsonObject
         return recording.getValue("exchanges").jsonArray.map { it.jsonObject }.map { exchange ->
             val query = exchange.getValue("query").jsonArray.joinToString("&") { pair -> pair.jsonArray.joinToString("=") { it.jsonPrimitive.content } }
             sortedQuery(exchange.getValue("path").jsonPrimitive.content + "?" + query)
-        }.filter { "partOfDay" !in it && "blood-pressure-status" !in it }.sorted()
+        }.filter { "partOfDay" !in it && "blood-pressure-status" !in it }.plus("/api/insights/rhythm-events").sorted()
     }
 
     @Test fun chart() {

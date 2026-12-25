@@ -83,4 +83,4 @@ object InsightsCategoryGroups {
 }
 
 // inlined: slugForKind: InsightsTabSlug.slug
-// omitted: recoveryKinds, InsightsStripAnchor, InsightsStripEntry, InsightsPagerPage, InsightsPagerPageID, strip, pages, page, scrollIdentity, overview, flat, special, group, metric, selection, category: the strip and the pager of the insights, with that area; the readings need the groups alone
+// inlined: recoveryKinds, InsightsStripAnchor, InsightsStripEntry, InsightsPagerPage, InsightsPagerPageID, strip, pages, page, scrollIdentity, overview, flat, special, group, metric, selection, category: InsightsTabSelection.kt and InsightsPagerModel.kt in :feature:home

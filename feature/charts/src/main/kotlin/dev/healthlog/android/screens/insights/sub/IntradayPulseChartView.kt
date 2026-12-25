@@ -61,7 +61,6 @@ import dev.healthlog.android.util.timeIntervalSince
 import java.time.Instant
 import java.time.ZoneOffset
 import kotlin.math.PI
-import kotlin.math.roundToInt
 import kotlin.math.sqrt
 
 /**
@@ -105,7 +104,7 @@ fun IntradayPulseChartView(
                     restingLabel,
                     Modifier.layout { measurable, constraints ->
                         val label = measurable.measure(constraints.copy(minWidth = 0, minHeight = 0))
-                        layout(constraints.maxWidth, label.height) { label.place(0, (proxy.y(baseline) - label.height - HLSpace.xxs.toPx()).roundToInt()) }
+                        layout(constraints.maxWidth, label.height) { label.place(0, (proxy.y(baseline) - label.height - HLSpace.xxs.toPx()).toDouble().rounded().toInt()) }
                     },
                     font = Font.hlCaption2,
                     foregroundStyle = HLText.secondary,

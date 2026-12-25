@@ -1,5 +1,6 @@
 package dev.healthlog.android.screens.medications
 
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
@@ -13,6 +14,8 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTouchInput
+import dev.healthlog.android.designsystem.HLInfoContent
+import dev.healthlog.android.screens.insights.InsightsMedicationsPage
 import dev.healthlog.android.stores.MedicationDetailRoute
 import dev.healthlog.android.testing.capture.CaptureVariant
 import dev.healthlog.android.testing.capture.ScreenCapture
@@ -34,6 +37,28 @@ class MedicationsScreenCapture(variant: CaptureVariant) : ScreenCapture(variant)
         world.container.medicationVisibilityStore.hide("hid")
         capture(name, before = { before(world) }) { MedicationsTab(world.container) }
     }
+
+    /** The page of the insights: how the medications are taken, over the same store. */
+    private fun insights(name: String, mode: MedicationsWorld.Mode, before: ComposeContentTestRule.(MedicationsWorld) -> Unit) {
+        val world = MedicationsWorld(mode).also { world = it }
+        capture(name, before = { before(world) }) {
+            // The pager reads the medications before it shows this page.
+            LaunchedEffect(Unit) { world.container.medicationsStore.load() }
+            InsightsMedicationsPage(world.container, onOpen = {}, onAdd = {}, info = HLInfoContent(title = localized("Medications"), identifier = "info", about = localized("Medications")), onBack = {})
+        }
+    }
+
+    @Test
+    fun insights() = insights("insights-medications", MedicationsWorld.Mode.filled) { world ->
+        waitForTag("insights.medications.card.lis")
+        waitFor { !world.container.medicationsStore.isLoading }
+    }
+
+    @Test
+    fun insightsEmpty() = insights("insights-medications-empty", MedicationsWorld.Mode.empty) { world -> waitFor { world.container.medicationsStore.hasLoadedMedications } }
+
+    @Test
+    fun insightsFailed() = insights("insights-medications-failed", MedicationsWorld.Mode.broken) { world -> waitFor { world.container.medicationsStore.error != null } }
 
     private fun list(name: String, before: ComposeContentTestRule.(MedicationsWorld) -> Unit = {}) = screen(name, MedicationsWorld.Mode.filled) { world ->
         waitForTag("medications.card.compliance.lis")

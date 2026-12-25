@@ -4,6 +4,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.test.hasScrollToNodeAction
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.ComposeTimeoutException
+import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.junit4.ComposeContentTestRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
@@ -40,7 +43,12 @@ internal fun ComposeContentTestRule.waitFor(condition: () -> Boolean) = waitUnti
     condition()
 }
 
-internal fun ComposeContentTestRule.waitForTag(tag: String) = waitFor { onAllNodesWithTag(tag).fetchSemanticsNodes().isNotEmpty() }
+internal fun ComposeContentTestRule.waitForTag(tag: String) = try {
+    waitFor { onAllNodesWithTag(tag).fetchSemanticsNodes().isNotEmpty() }
+} catch (late: ComposeTimeoutException) {
+    val here = onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsProperties.TestTag)).fetchSemanticsNodes().map { it.config[SemanticsProperties.TestTag] }
+    throw AssertionError("no $tag, but $here", late)
+}
 
 internal fun ComposeContentTestRule.waitForText(text: String) = waitFor { onAllNodes(hasText(text)).fetchSemanticsNodes().isNotEmpty() }
 

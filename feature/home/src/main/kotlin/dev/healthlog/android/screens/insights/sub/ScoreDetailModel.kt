@@ -24,7 +24,7 @@ import dev.healthlog.android.screens.timeline.text
 import dev.healthlog.android.stores.HealthScoreStore
 import dev.healthlog.android.util.HLNumberFormat
 import dev.healthlog.android.util.localized
-import kotlin.math.roundToInt
+import dev.healthlog.android.util.rounded
 
 /** What the page of a score shows, the same shape for every score. */
 data class ScoreDetailModel(
@@ -122,7 +122,7 @@ data class ScoreDetailModel(
             )
         }
 
-        private fun weightLine(weight: Double): String = localized("Weight · %@", HLNumberFormat.percent((weight * 100).roundToInt()))
+        private fun weightLine(weight: Double): String = localized("Weight · %@", HLNumberFormat.percent((weight * 100).rounded().toInt()))
 
         fun row(`for`: WellnessScorePresentation.Contributor, canOpenMood: Boolean) = Row(
             id = `for`.key,

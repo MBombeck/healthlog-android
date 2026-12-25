@@ -31,7 +31,14 @@ import okhttp3.ResponseBody.Companion.toResponseBody
  * reading each morning, answered below the client, so the page runs through
  * the same repositories and stores as in the app.
  */
-class BloodPressureWorld(private val readings: Readings = Readings.many, private val now: Instant = ScreenCapture.MOMENT) {
+class BloodPressureWorld(
+    private val readings: Readings = Readings.many,
+    private val now: Instant = ScreenCapture.MOMENT,
+    /** What else the server says it can do. */
+    private val features: List<ServerFeatureKey> = emptyList(),
+    /** Answers of further paths, asked first. */
+    private val more: (path: String, query: (String) -> String?) -> String? = { _, _ -> null },
+) {
     enum class Readings { many, one, none, unreachable }
 
     /** The answers of a path that differ from the usual ones. */
@@ -42,7 +49,7 @@ class BloodPressureWorld(private val readings: Readings = Readings.many, private
 
     fun container(): AppContainer {
         UserDefaults.standard.set("1.51.0", forKey = KnownServerVersion.defaultsKey)
-        UserDefaults.standard.set(ServerFeatureKey.chartContext.rawValue, forKey = ServerFeatureKeys.defaultsKey)
+        UserDefaults.standard.set((features + ServerFeatureKey.chartContext).joinToString("\n") { it.rawValue }, forKey = ServerFeatureKeys.defaultsKey)
         val context = ApplicationProvider.getApplicationContext<Context>()
         val server = "https://server.example"
         val rows = OutboxStore.makeInMemory(context, PlainOutboxPayloads())
@@ -65,8 +72,10 @@ class BloodPressureWorld(private val readings: Readings = Readings.many, private
         val url = chain.request().url
         synchronized(requests) { requests += url.encodedPath + (url.encodedQuery?.let { "?$it" } ?: "") }
         val path = url.encodedPath.removePrefix("/api/")
+        val extra = more(path, url::queryParameter)
         val body = when {
             readings == Readings.unreachable -> null
+            extra != null -> extra
             path == "measurements/series" -> series(url.queryParameter("days")?.toInt() ?: 30)
             path == "measurements" && url.queryParameter("aggregate") != null -> partOfDay(url.queryParameter("type") == "BLOOD_PRESSURE_SYS")
             path == "measurements" -> list(systolic = url.queryParameter("type") == "BLOOD_PRESSURE_SYS")

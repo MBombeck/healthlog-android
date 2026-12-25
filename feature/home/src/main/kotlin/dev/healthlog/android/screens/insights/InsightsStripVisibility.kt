@@ -26,7 +26,6 @@ import dev.healthlog.android.designsystem.HLSpace
 import dev.healthlog.android.designsystem.HLSurface
 import dev.healthlog.android.designsystem.hlAnimation
 import dev.healthlog.android.designsystem.opacity
-import kotlin.math.roundToInt
 
 object InsightsStripLayout {
     /** The widest the strip runs: the column of the page under it and a margin on each side. */
@@ -40,7 +39,7 @@ fun InsightsPinnedStrip(chrome: InsightsChromeMetrics, modifier: Modifier = Modi
     // A page with a taller head moves the strip, it does not make it jump.
     val top by animateDpAsState(chrome.headHeight, hlAnimation(tween(200)), label = "strip")
     val surface = HLSurface.primary
-    Column(modifier.fillMaxWidth().offset { IntOffset(0, top.toPx().roundToInt()) }) {
+    Column(modifier.fillMaxWidth().offset { IntOffset(0, top.roundToPx()) }) {
         Box(Modifier.fillMaxWidth().background(surface).onSizeChanged { chrome.reportStrip(with(density) { it.height.toDp() }) }, Alignment.TopCenter) {
             Box(Modifier.widthIn(max = InsightsStripLayout.maximumWidth(chrome.pageWidth)).fillMaxWidth().animateContentSize(hlAnimation(tween(200))).clipToBounds()) { strip() }
         }

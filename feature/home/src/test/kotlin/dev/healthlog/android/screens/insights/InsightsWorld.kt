@@ -58,7 +58,7 @@ object InsightsAnswers {
         "/api/insights/derived/batch" -> """{"metrics":{}}"""
         "/api/insights/comprehensive" -> """{"summaries":{},"hasProvider":false}"""
         "/api/insights/targets" -> """{"targets":[],"pageSummary":{"onTrack":0,"needsAttention":0,"noData":0}}"""
-        "/api/insights/correlations" -> """{"discovered":[],"pairsTested":0}"""
+        "/api/insights/correlations" -> """{"discovered":[],"pairsTested":0,"fdrQ":0.05,"minPairs":14}"""
         else -> null
     }
 
@@ -113,7 +113,7 @@ object InsightsAnswers {
         """"$it":{"count":40,"latest":64,"avg7":63,"avg30":64,"min":50,"max":90,"mean":64,"latestAt":"2026-11-30T06:30:00.000Z","lastSeenAt":"2026-11-30T06:30:00.000Z"}"""
     }
 
-    private const val COMPREHENSIVE = """{"hasProvider":false,"dataSpanDays":92,"bmi":24.2,"bmiClassification":"normal","bpClassification":"high_normal","bpPctInTarget":71,
+    private const val COMPREHENSIVE = """{"hasProvider":false,"totalMeasurements":640,"dataSpanDays":92,"bmi":24.2,"bmiClassification":"normal","bpClassification":"high_normal","bpPctInTarget":71,
         "bpTargets":{"diaHigh":79,"diaLow":70,"sysHigh":129,"sysLow":120},"summaries":{"BLOOD_PRESSURE_SYS":{"count":92,"latest":128,"avg30":129},"BLOOD_PRESSURE_DIA":{"count":92,"latest":82,"avg30":82}},
         "scatterData":[],"alerts":[]}"""
 
@@ -121,7 +121,7 @@ object InsightsAnswers {
             "classification":{"category":"Im Zielbereich","color":"var(--success)"},"source":"x","daysInRange7d":7,"daysLogged7d":7,"daysInRange30d":27,"daysLogged30d":30,"lastMetGoalAt":null,"streakDays":9,"insufficientData":false,"consistency7d":[]}],
         "pageSummary":{"onTrack":1,"needsAttention":0,"noData":0}}"""
 
-    private const val CORRELATIONS = """{"pairsTested":42,"discovered":[
+    private const val CORRELATIONS = """{"pairsTested":42,"fdrQ":0.05,"minPairs":14,"discovered":[
         {"behaviour":"ACTIVITY_STEPS","outcome":"SLEEP_DURATION","n":60,"r":0.34,"pValue":0.004,"qValue":0.03,"interpretation":"","lagDays":1,"tier":"moderate","patternId":"p1","canonicalKey":"a","dismissed":false},
         {"behaviour":"ALCOHOL","outcome":"HEART_RATE_VARIABILITY","n":31,"r":-0.52,"pValue":0.001,"qValue":0.01,"interpretation":"","lagDays":0,"tier":"high","patternId":"p2","canonicalKey":"b","dismissed":false}]}"""
 

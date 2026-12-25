@@ -38,7 +38,7 @@ import dev.healthlog.android.util.HLNumberFormat
 import dev.healthlog.android.util.Task
 import dev.healthlog.android.util.localized
 import dev.healthlog.android.util.observed
-import kotlin.math.roundToInt
+import dev.healthlog.android.util.rounded
 
 /** The page of the health score, in the sheet its tile opens. */
 @Composable
@@ -108,7 +108,7 @@ object InsightsHealthScoreContent {
     fun namesColourSetter(pillar: HealthScorePillar, `in`: HealthScore): Boolean = pillar == `in`.bandSetter && `in`.bandSetterLine == null
 
     fun pillarDetail(pillar: HealthScorePillar, `in`: HealthScore, report: HealthScorePillarReport?): String? {
-        val weight = report?.pillars?.firstOrNull { it.id == pillar }?.weight?.let { localized("Weight · %@", HLNumberFormat.percent((it * 100).roundToInt())) }
+        val weight = report?.pillars?.firstOrNull { it.id == pillar }?.weight?.let { localized("Weight · %@", HLNumberFormat.percent((it * 100).rounded().toInt())) }
         val setter = localized("insights.healthScore.setsColour").takeIf { namesColourSetter(pillar, `in`) }
         return listOfNotNull(weight, setter).joinToString(", ").ifEmpty { null }
     }
@@ -133,7 +133,7 @@ object InsightsHealthScoreContent {
     fun pillarBands(report: HealthScorePillarReport?): Map<String, String> =
         report?.pillars.orEmpty().filter { it.score != null }.mapNotNull { pillar -> pillar.band?.let { pillar.id.rawValue to it } }.toMap()
 
-    fun pillarValue(pillar: HealthScorePillar, `in`: HealthScorePillarReport?): String? = `in`?.pillars?.firstOrNull { it.id == pillar }?.score?.roundToInt()?.toString()
+    fun pillarValue(pillar: HealthScorePillar, `in`: HealthScorePillarReport?): String? = `in`?.pillars?.firstOrNull { it.id == pillar }?.score?.rounded()?.toInt()?.toString()
 
     /** The parts the server could not read, else the read that failed. */
     fun failure(report: HealthScorePillarReport?, error: HLError?): HLError? =

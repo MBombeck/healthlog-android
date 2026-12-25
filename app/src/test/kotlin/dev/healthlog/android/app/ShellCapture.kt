@@ -27,6 +27,7 @@ import dev.healthlog.android.util.AppEnvironment
 import dev.healthlog.android.util.InMemoryUserDefaults
 import dev.healthlog.android.util.localized
 import kotlin.time.Duration.Companion.seconds
+import kotlinx.coroutines.runBlocking
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
 import okhttp3.Protocol
@@ -38,9 +39,9 @@ import org.junit.Test
 
 /** The bar, the picker behind it, and what lies over every page. */
 class ShellCapture(variant: CaptureVariant) : ScreenCapture(variant) {
-    private fun container(online: Boolean = true, tab: AppRouter.TabIdentifier = AppRouter.TabIdentifier.more, httpClient: OkHttpClient = OkHttpClient()): AppContainer {
+    private fun container(online: Boolean = true, tab: AppRouter.TabIdentifier = AppRouter.TabIdentifier.more, httpClient: OkHttpClient = OkHttpClient(), session: Map<String, String> = emptyMap()): AppContainer {
         val context = ApplicationProvider.getApplicationContext<Context>()
-        val keychain = InMemoryKeychain(mapOf(KeychainKey.serverURL to "https://health.example.org"))
+        val keychain = InMemoryKeychain(mapOf(KeychainKey.serverURL to "https://health.example.org") + session)
         return AppContainer(
             environment = AppEnvironment.resolve(keychain),
             keychain = keychain,
@@ -86,11 +87,14 @@ class ShellCapture(variant: CaptureVariant) : ScreenCapture(variant) {
             onNode(pill).performClick()
             waitUntil(20_000) { onAllNodes(hasTestTag("insights.page.header.title.bloodPressure"), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty() }
             waitForIdle()
-        }) { AuthenticatedShell(remember { container(tab = AppRouter.TabIdentifier.insights, httpClient = oneReading()) }) }
+        }) { AuthenticatedShell(remember { container(tab = AppRouter.TabIdentifier.insights, httpClient = oneReading(), session = signedIn).also { runBlocking { it.authStore.bootstrap() } } }) }
         // At the largest text size a menu stands there instead.
         val period = screen.elements.singleOrNull { it.id == "hl.periodBar" }?.frame ?: return
         assertEquals(CaptureVariant.HEIGHT - TabBarMetrics.safeArea.value - 8.0, period.y + period.height, 0.5)
     }
+
+    /** Without a session the stores ask for nothing. */
+    private val signedIn = mapOf(KeychainKey.deviceID to "device-1", KeychainKey.authToken to "bearer-1", KeychainKey.refreshToken to "refresh-1", KeychainKey.userID to "user-1")
 
     /** An account whose one kind of value is the blood pressure. */
     private fun oneReading() = OkHttpClient.Builder().addInterceptor { chain ->

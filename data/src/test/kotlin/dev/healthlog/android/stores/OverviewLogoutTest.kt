@@ -53,6 +53,8 @@ class OverviewLogoutTest {
         "DashboardLayoutStore.writeGeneration" to "counts the saves; the sign-out counts as well, so a save on its way lands nowhere",
         "CoachConversationStore.turn" to "counts the turns; the sign-out counts as well, so an answer on its way lands nowhere",
         "DailyDigestStore.generation" to "counts the accounts; an answer on its way to the one before lands nowhere",
+        "IntradayPulseStore.generation" to "the same",
+        "IntradayVitalStore.generation" to "the same",
         "TimelineStore.values" to "the lines are a choice of this phone, as on iOS",
         "TimelineStore.hiddenLanes" to "the same",
     )

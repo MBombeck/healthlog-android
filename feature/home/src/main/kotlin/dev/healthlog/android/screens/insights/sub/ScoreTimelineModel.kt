@@ -31,9 +31,9 @@ import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.HLNumberFormat
 import dev.healthlog.android.util.localized
 import dev.healthlog.android.util.observed
+import dev.healthlog.android.util.rounded
 import java.time.Instant
 import java.util.Locale
-import kotlin.math.roundToInt
 
 /** What the page "History" of a score shows: its days as bars, the picked day with its parts, and how the number is made. */
 data class ScoreTimelineModel(
@@ -128,7 +128,7 @@ data class ScoreTimelineModel(
 
     fun ringStatement(now: Instant = HLClock.now()): String = listOfNotNull(title, dayLabel(now), scoreText).joinToString(", ")
 
-    val scoreText: String? get() = score?.roundToInt()?.toString()
+    val scoreText: String? get() = score?.rounded()?.toInt()?.toString()
     val fraction: Double get() = score?.let { (it / 100).coerceIn(0.0, 1.0) } ?: 0.0
 
     /** Where the answer for the picked day stands. */
@@ -209,7 +209,7 @@ data class ScoreTimelineModel(
                 id = part.key,
                 label = name,
                 meta = readingLine(metric, part.key, part.observed, part.usual),
-                valueText = part.value?.roundToInt()?.toString(),
+                valueText = part.value?.rounded()?.toInt()?.toString(),
                 symbol = if (pillar != null) ScoreFactorSymbol.symbol(forPillar = pillar) else ScoreFactorSymbol.symbol(forKey = part.key),
                 target = if (pillar != null) ScoreFactorSymbol.metric(forPillar = pillar)?.let(ScoreDetailModel.Target::Metric)
                 else target(part.key, part.valuesRoute, fallback = contributor(part.key).deepNavKind, canOpenMood),
@@ -272,9 +272,9 @@ data class ScoreTimelineModel(
         fun value(value: Double, unit: String): String = when (unit) {
             "min" -> HLTimeFormat.duration(value * 60)
             "min/week" -> localized("insights.scoreDetail.perWeek %@", HLTimeFormat.duration(value * 60))
-            "clock" -> HLTimeFormat.clock(Math.floorMod(value.roundToInt(), 1440), Locale.getDefault())
+            "clock" -> HLTimeFormat.clock(Math.floorMod(value.rounded().toInt(), 1440), Locale.getDefault())
             "sd-min" -> localized("insights.scoreDetail.spreadMinutes %@", number(value))
-            "%" -> HLNumberFormat.percent(value.roundToInt())
+            "%" -> HLNumberFormat.percent(value.rounded().toInt())
             "breaths/min" -> HLValueFormat.number(value, fractionDigits = 1..1) + "/min"
             "score" -> number(value)
             "" -> HLValueFormat.number(value, fractionDigits = 0..1)
@@ -325,7 +325,7 @@ data class ScoreTimelineModel(
             }
         }
 
-        fun shareText(weight: Double): String = HLNumberFormat.percent((weight * 100).roundToInt())
+        fun shareText(weight: Double): String = HLNumberFormat.percent((weight * 100).rounded().toInt())
 
         fun originLabel(origin: String?): String? = when (origin) {
             "computed" -> localized("insights.scoreDetail.method.computed")

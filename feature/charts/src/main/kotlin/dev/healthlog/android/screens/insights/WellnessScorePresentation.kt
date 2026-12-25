@@ -22,7 +22,7 @@ import dev.healthlog.android.util.AppLanguage
 import dev.healthlog.android.util.Calendar
 import dev.healthlog.android.util.HLNumberFormat
 import dev.healthlog.android.util.localized
-import kotlin.math.roundToInt
+import dev.healthlog.android.util.rounded
 
 /** Whose number a score is. It labels the tile and the page, it never changes the ring. */
 enum class ScoreOrigin {
@@ -83,7 +83,7 @@ object WellnessScorePresentation {
     /** "Last 81 on 24.11." under the ring of a stale score. */
     fun lastOnText(dto: DerivedMetricDTO, calendar: Calendar = Calendar.current, language: AppLanguage = AppLanguage.current): String? {
         val day = staleDay(dto, calendar, language) ?: return null
-        return localized("insights.score.lastOn %@ %@", dto.value?.score?.roundToInt()?.toString() ?: return null, day)
+        return localized("insights.score.lastOn %@ %@", dto.value?.score?.rounded()?.toInt()?.toString() ?: return null, day)
     }
 
     /** "Values from 24.11." over the parts of a stale score. */
@@ -95,7 +95,7 @@ object WellnessScorePresentation {
         TimelineRepository.date(fromDayKey = dayKey, calendar = calendar)?.let { HLDateFormat.shortDayMonth(it, language = language, calendar = calendar) }
 
     /** The number of today, or nothing. */
-    fun scoreValueText(dto: DerivedMetricDTO): String? = if (isStale(dto)) null else dto.value?.score?.roundToInt()?.toString()
+    fun scoreValueText(dto: DerivedMetricDTO): String? = if (isStale(dto)) null else dto.value?.score?.rounded()?.toInt()?.toString()
 
     /** The parts, those with a value first, the heaviest on top. A part without a name or without a reason for its gap has no row. */
     fun rankedContributors(dto: DerivedMetricDTO): List<Contributor> = dto.value?.contributors.orEmpty().mapNotNull { row ->
@@ -123,7 +123,7 @@ object WellnessScorePresentation {
     ) {
         val fraction: Double? get() = value?.let { (it / 100).coerceIn(0.0, 1.0) }
         val label: String get() = name(key, label = serverLabel).orEmpty()
-        val valueText: String get() = value?.roundToInt()?.toString().orEmpty()
+        val valueText: String get() = value?.rounded()?.toInt()?.toString().orEmpty()
 
         /** The page of the values behind it. */
         val deepNavKind: MetricKind?
@@ -208,7 +208,7 @@ object WellnessScorePresentation {
     /** "Daily load of your device: 12.4 of 21". */
     fun deviceStrainCaption(dto: DerivedMetricDTO): String? {
         val device = dto.value?.device?.takeIf { dto.metric == "STRAIN_SCORE" } ?: return null
-        return localized("insights.strain.deviceCaption %@ %lld", HLNumberFormat.decimal(device.value, fractionDigits = 1), device.scaleMax.roundToInt())
+        return localized("insights.strain.deviceCaption %@ %lld", HLNumberFormat.decimal(device.value, fractionDigits = 1), device.scaleMax.rounded().toInt())
     }
 
     /** "Stress (estimate)". */

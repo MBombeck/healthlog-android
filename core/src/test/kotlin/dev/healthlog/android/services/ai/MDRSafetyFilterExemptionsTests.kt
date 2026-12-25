@@ -199,5 +199,5 @@ class MDRSafetyFilterExemptionsTests {
 
     /** 25 German and English, 19 Dutch, 24 Korean, 23 Spanish and 23 Russian, as on iOS. */
     @Test
-    fun `the matrix neither grew nor shrank`() = assertEquals(114, MDRSafetyFilter.patternCount)
+    fun `the matrix neither grew nor shrank`() = assertEquals(137, MDRSafetyFilter.patternCount)
 }

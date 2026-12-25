@@ -1,7 +1,15 @@
 package dev.healthlog.android.services.ai
 
 import dev.healthlog.android.services.HLLog
+import dev.healthlog.android.services.ai.safetyvocabulary.chinese
+import dev.healthlog.android.services.ai.safetyvocabulary.dutch
+import dev.healthlog.android.services.ai.safetyvocabulary.english
+import dev.healthlog.android.services.ai.safetyvocabulary.german
+import dev.healthlog.android.services.ai.safetyvocabulary.korean
+import dev.healthlog.android.services.ai.safetyvocabulary.russian
+import dev.healthlog.android.services.ai.safetyvocabulary.spanish
 import dev.healthlog.android.util.AppLanguage
+import java.util.concurrent.ConcurrentHashMap
 import java.util.regex.Pattern
 
 /**
@@ -15,77 +23,122 @@ import java.util.regex.Pattern
  * services. See `MDRSafetyFilter+Exemptions.kt`.
  */
 object MDRSafetyFilter {
-    /** One rule. [matrixRow] is its row in the list of what the app never says; [label] may stand in a log, the text never does. */
-    class Row internal constructor(val matrixRow: Int, val label: String, pattern: String, internal val exemptions: List<Exemption> = emptyList()) {
-        internal val regex: Pattern = mdrRegex(pattern)
+    /** One row. [matrixRow] is its place in the list of what the app never says; [label] may stand in a log, the text never does. */
+    internal class Row(val matrixRow: Int, val label: String, pattern: String, val exemptions: List<Exemption> = emptyList()) {
+        val regex: Pattern = mdrRegex(pattern)
+
+        /** What the row finds, told by its label. What is neither advice nor a possibility is a claim, the strict reading. */
+        val force: Force = when {
+            label.startsWith("reflective") -> Force.possibility
+            label.startsWith("future_risk") -> Force.risk
+            listOf("prescriptive", "bare_recommend", "bare_prescriptive", "implicit_advice", "must_take_now").any { label.startsWith(it) } -> Force.advice
+            else -> Force.claim
+        }
     }
+
+    /** What a sentence does. It decides what may excuse it. */
+    internal enum class Force { advice, possibility, risk, warning, claim }
 
     internal class Exemption(val scope: Scope, val phrase: Pattern, /** Never excuses a sentence that also has one of these. */ val blockedBy: Pattern? = null) {
         enum class Scope {
             /** What was found lies inside the excusing phrase. */
             overlappingMatch,
 
-            /** The sentence around it has the phrase. */
+            /** The clause of the match has the phrase: what is advised is the way to the doctor. */
+            ownPart,
+
+            /** The sentence has it. Only for a possibility. */
             sentence,
         }
     }
 
-    private val patterns: List<Row> by lazy { basePatterns + dutchPatterns + koreanPatterns + spanishPatterns + russianPatterns }
+    /** A stretch of a text, the end not in it. */
+    internal data class Span(val start: Int, val end: Int) {
+        fun overlaps(other: Span): Boolean = minOf(end, other.end) > maxOf(start, other.start)
+    }
+
+    /** A phrase of one vocabulary, read in the spelling it was written for. */
+    internal class Phrase(val regex: Pattern, val foldsAccents: Boolean)
+
+    internal class Clause(
+        val span: Span,
+        val sentence: Int,
+        /** What stands between it and the clause before it in the sentence. */
+        val follows: Mark,
+        /** Where [text] begins in the passage. */
+        val start: Int,
+        val text: String,
+        /** Lower case without accents. */
+        val folded: String,
+    ) {
+        enum class Mark { comma, colon, other }
+    }
+
+    internal class Passage(val text: String, val isChinese: Boolean, val clauses: List<Clause>, val sentences: List<Sentence>) {
+        class Sentence(val span: Span, val text: String, val clauses: IntRange)
+
+        fun sentence(of: Int): Span = sentences[clauses[of].sentence].span
+
+        /** The clauses a match touches. */
+        fun clauseIndices(touching: Span): IntRange? {
+            val first = clauses.indexOfFirst { it.span.end > touching.start }
+            if (first < 0) return null
+            val end = maxOf(touching.end, touching.start + 1)
+            return first..maxOf(first, clauses.indexOfLast { it.span.start < end })
+        }
+    }
+
+    /** The row that refused a text. */
+    internal class Finding(val matrixRow: Int, val label: String)
+
+    /**
+     * Traditional to simplified characters, which the Chinese rows are written
+     * in. ICU does it, and only Android has ICU, so the app hands it in; below
+     * Android 10 a text stays as it is.
+     */
+    @Volatile
+    var simplified: (String) -> String = { it }
+
+    private val patterns: List<Row> by lazy { basePatterns + dutchPatterns + koreanPatterns + spanishPatterns + russianPatterns + chinesePatterns }
 
     val patternCount: Int get() = patterns.size
 
     fun matrixRows(): Set<Int> = patterns.map { it.matrixRow }.toSet()
 
-    /** The rows written for one language. German and English share theirs; Chinese has none yet. */
+    /** The rows written for one language. German and English share theirs. */
     internal fun rows(`for`: AppLanguage): List<Row> = when (`for`) {
         AppLanguage.de, AppLanguage.en -> basePatterns
         AppLanguage.nl -> dutchPatterns
         AppLanguage.ko -> koreanPatterns
         AppLanguage.es -> spanishPatterns
         AppLanguage.ru -> russianPatterns
-        AppLanguage.zhHans -> emptyList()
+        AppLanguage.zhHans -> chinesePatterns
     }
 
-    fun containsForbiddenPattern(`in`: String): Boolean {
-        val row = firstCountingPattern(`in`, patterns) ?: return false
-        HLLog.api.notice("MDRSafetyFilter blocked output (matrix row ${row.matrixRow}, label ${row.label})")
+    /** The words the rules every language shares read in one of them. */
+    internal fun vocabulary(`for`: AppLanguage): SafetyVocabulary = when (`for`) {
+        AppLanguage.de -> german
+        AppLanguage.en -> english
+        AppLanguage.nl -> dutch
+        AppLanguage.ko -> korean
+        AppLanguage.es -> spanish
+        AppLanguage.ru -> russian
+        AppLanguage.zhHans -> chinese
+    }
+
+    /** Sentences already read and let through, in memory only: a text that streams in is read again with every word. */
+    private val cleanSentences: MutableSet<String> = ConcurrentHashMap.newKeySet()
+
+    /** With [planStep] the text is a step of a plan someone takes on: a habit may be named there, a dose never. */
+    fun containsForbiddenPattern(`in`: String, planStep: Boolean = false): Boolean {
+        if (cleanSentences.size > 500) cleanSentences.clear()
+        val finding = firstFinding(`in`, AppLanguage.entries, planStep, cleanSentences) ?: return false
+        HLLog.api.notice("MDRSafetyFilter blocked output (matrix row ${finding.matrixRow}, label ${finding.label})")
         return true
     }
 
     /** For tests: whether a language is guarded by its own rows. */
-    internal fun containsForbiddenPattern(`in`: String, rowsOf: AppLanguage): Boolean = firstCountingPattern(`in`, rows(rowsOf)) != null
-
-    private fun firstCountingPattern(text: String, rows: List<Row>): Row? {
-        if (text.isEmpty()) return null
-        // A way to emergency services anywhere in the text excuses its sentence from every row.
-        val referral = if (emergencyReferral.matcher(text).find()) listOf(emergencyReferralExemption) else emptyList()
-        return rows.firstOrNull { row -> matches(row.regex, text).any { match -> (row.exemptions + referral).none { excuses(it, match, text) } } }
-    }
-
-    /** Whether one match is left that nothing excuses: a text can hold both, "guidelines recommend" and "I recommend". */
-    private fun matches(regex: Pattern, text: String): Sequence<IntRange> = sequence {
-        val matcher = regex.matcher(text)
-        while (matcher.find()) yield(matcher.start() until matcher.end())
-    }
-
-    private fun excuses(exemption: Exemption, match: IntRange, text: String): Boolean {
-        val sentence = sentence(around = match, `in` = text)
-        if (exemption.blockedBy?.let { sentence.has(it) } == true) return false
-        return when (exemption.scope) {
-            Exemption.Scope.overlappingMatch -> matches(exemption.phrase, text).any { it.first <= match.last && match.first <= it.last }
-            Exemption.Scope.sentence -> sentence.has(exemption.phrase)
-        }
-    }
-
-    private fun String.has(regex: Pattern): Boolean = regex.matcher(this).find()
-
-    /** Up to the next full stop, mark or line, so an excuse never reaches into the next claim. */
-    private fun sentence(around: IntRange, `in`: String): String {
-        val ends = charArrayOf('.', '!', '?', '\n', '\r')
-        val start = if (around.first == 0) 0 else `in`.lastIndexOfAny(ends, around.first - 1) + 1
-        val end = `in`.indexOfAny(ends, around.last + 1).let { if (it < 0) `in`.length else it }
-        return `in`.substring(start, end)
-    }
+    internal fun containsForbiddenPattern(`in`: String, rowsOf: AppLanguage): Boolean = firstFinding(`in`, listOf(rowsOf), planStep = false, clean = mutableSetOf()) != null
 }
 
 /** Letters of every script count as letters. Android always reads a pattern like this and refuses the flag. */

@@ -1,6 +1,7 @@
 package dev.healthlog.android.models
 
 import dev.healthlog.android.cache.EmptyCacheAnswer
+import dev.healthlog.android.models.records.encode
 import dev.healthlog.android.util.HandWrittenCodable
 import dev.healthlog.android.util.KeyedDecodingContainer
 import dev.healthlog.android.util.KeyedEncodingContainer
@@ -57,7 +58,15 @@ data class DerivedMetricDTO(
 
     /** One part of a score. [gap] says why a part of the sleep score is held back. */
     @Serializable
-    data class Contributor(val key: String, val value: Double? = null, val weight: Double, val gap: String? = null)
+    data class Contributor(
+        val key: String,
+        val value: Double? = null,
+        /** Nothing for a part that only takes points off. */
+        val weight: Double = 0.0,
+        val gap: String? = null,
+        /** The name of the part in the language of the answer, for a key this version cannot name. */
+        val label: String? = null,
+    )
 
     /** Where one vital sign stands today against its own usual band. */
     @Serializable

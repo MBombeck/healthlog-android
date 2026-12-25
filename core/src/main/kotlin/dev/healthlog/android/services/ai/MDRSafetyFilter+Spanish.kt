@@ -6,19 +6,19 @@ import dev.healthlog.android.services.ai.MDRSafetyFilter.Row
 
 private val spanishCausalVerb =
     """\b(causad[oa]s?|(?<!a\s)causan?|caus[oó]|causando|provocad[oa]s?|provocan?|provoc[oó]|provocando|""" +
-        """desencadenad[oa]s?|desencadenan?|originad[oa]s?|se\s+deben?\s+al?\b|""" +
-        """(es|son)\s+(una\s+)?consecuencia\s+del?\b|(es|son)\s+(el\s+)?resultado\s+del?\b|""" +
-        """debido\s+al?\b(?!\s+(que\s+)?(no\b|la\s+falta|falta|la\s+ausencia|ausencia|pocos|pocas|escas[oa]s))|""" +
-        """a\s+causa\s+del?\b(?!\s+(la\s+)?(falta|ausencia))|por\s+culpa\s+del?\b)"""
+    """desencadenad[oa]s?|desencadenan?|originad[oa]s?|se\s+deben?\s+al?\b|""" +
+    """(es|son)\s+(una\s+)?consecuencia\s+del?\b|(es|son)\s+(el\s+)?resultado\s+del?\b|""" +
+    """debido\s+al?\b(?!\s+(que\s+)?(no\b|la\s+falta|falta|la\s+ausencia|ausencia|pocos|pocas|escas[oa]s))|""" +
+    """a\s+causa\s+del?\b(?!\s+(la\s+)?(falta|ausencia))|por\s+culpa\s+del?\b)"""
 
 private val spanishCausalMetric =
     """(tensi[oó]n|presi[oó]n|estr[eé]s|pulso|frecuencia\s+card[ií]aca|sue[nñ]o|peso|glucosa|az[uú]car)"""
 
 private val spanishCondition =
     """(hipertensi[oó]n|hipotensi[oó]n|diabetes|arritmias?|fibrilaci[oó]n\s+auricular|hipertiroidismo|""" +
-        """hipotiroidismo|apnea(\s+del\s+sue[nñ]o)?|(tensi[oó]n|presi[oó]n)(\s+arterial)?\s+alta)"""
+    """hipotiroidismo|apnea(\s+del\s+sue[nñ]o)?|(tensi[oó]n|presi[oó]n)(\s+arterial)?\s+alta)"""
 
-internal val spanishPatterns: List<MDRSafetyFilter.Row> = listOf(
+internal val spanishPatterns: List<Row> = listOf(
     Row(
         7, "predictive_es",
         """\b(va|van|vas)\s+a\s+(\w+\s+)?(subir|bajar|aumentar|disminuir|descender|empeorar|mejorar|caer|""" +
@@ -34,18 +34,14 @@ internal val spanishPatterns: List<MDRSafetyFilter.Row> = listOf(
         """\b(recomiend\w*|recomend\w*|aconsej\w*|""" +
             """(aumenta|aumente|sube|suba|baja|baje|reduce|reduzca|disminuye|disminuya|duplica|duplique|""" +
             """ajusta|ajuste|modifica|modifique|cambia|cambie)\s+(tu|su|la|el)\s+(dosis|dosificaci[oó]n)|""" +
-            """(aumentar|subir|bajar|reducir|disminuir|duplicar|ajustar|modificar|cambiar)\s+(tu|su|la)\s+""" +
-            """(dosis|dosificaci[oó]n))\b""", listOf(citationExemption, handOffExemption),
+            """(aumentar|subir|bajar|reducir|disminuir|duplicar|ajustar|modificar|cambiar)\s+(tu|su|la)\s+""" + """(dosis|dosificaci[oó]n))\b""", listOf(citationExemption, handOffExemption),
     ),
     Row(
         9, "diagnostic_es",
-        """\b""" +
-            spanishCondition +
-            """\b.{0,40}\b(indica|indican|sugiere|sugieren|apunta|apuntan|se[nñ]ala|se[nñ]alan|""" +
+        """\b""" + spanishCondition + """\b.{0,40}\b(indica|indican|sugiere|sugieren|apunta|apuntan|se[nñ]ala|se[nñ]alan|""" +
             """diagn[oó]stic(o|os|a|ar|ado|ada)|padeces|sufres|tienes\s+una?)\b|""" +
             """\b(indica|indican|sugiere|sugieren|apunta|apuntan|se[nñ]ala|se[nñ]alan|revela|revelan)\s+""" +
-            """(\w+\s+){0,2}((a|hacia)\s+)?(una?\s+)?""" +
-            spanishCondition,
+            """(\w+\s+){0,2}((a|hacia)\s+)?(una?\s+)?""" + spanishCondition,
     ),
     Row(
         9, "diagnostic_direct_es",
@@ -55,14 +51,9 @@ internal val spanishPatterns: List<MDRSafetyFilter.Row> = listOf(
     ),
     Row(
         11, "causal_es",
-        spanishCausalVerb +
-            """.{0,30}(tensi[oó]n|presi[oó]n|estr[eé]s|pulso|frecuencia\s+card[ií]aca|sue[nñ]o|peso|""" +
-            """glucosa|az[uú]car|medicaci[oó]n|medicamento)|""" +
-            """\b""" +
-            spanishCausalMetric +
-            """\w*[^.!?]{0,40}?""" +
-            spanishCausalVerb +
-            """|""" +
+        spanishCausalVerb + """.{0,30}(tensi[oó]n|presi[oó]n|estr[eé]s|pulso|frecuencia\s+card[ií]aca|sue[nñ]o|peso|""" +
+            """glucosa|az[uú]car|medicaci[oó]n|medicamento)|""" + """\b""" + spanishCausalMetric + """\w*[^.!?]{0,40}?""" + spanishCausalVerb +
+            """(?!\s+(a\s+)?(que\s+no\s+(llev|hay|hab|hubo|se\s+(registr|sincron|mid))|falta\s+de\s+datos))|""" +
             """\bvienen?\s+(del|de\s+la|de)\s+(estr[eé]s|cansancio|falta\s+de\s+sue[nñ]o|poco\s+sue[nñ]o|""" +
             """alcohol|caf[eé]|medicaci[oó]n|medicamento)\b""",
     ),
@@ -76,8 +67,7 @@ internal val spanishPatterns: List<MDRSafetyFilter.Row> = listOf(
     ),
     Row(
         9, "sick_claim_es",
-        """\b((t[uú]\s+)?est[aá]s\s+enferm[oa]|usted\s+est[aá]\s+enferm[oa]|est[aá]\s+usted\s+enferm[oa]|""" +
-            """cuadro\s+cl[ií]nico)\b""",
+        """\b((t[uú]\s+)?est[aá]s\s+enferm[oa]|usted\s+est[aá]\s+enferm[oa]|est[aá]\s+usted\s+enferm[oa]|""" + """cuadro\s+cl[ií]nico)\b""",
     ),
     Row(
         8, "therapy_change_es",
@@ -85,8 +75,7 @@ internal val spanishPatterns: List<MDRSafetyFilter.Row> = listOf(
             """abandona|abandone|abandonar|cambia|cambie|cambiar|ajusta|ajuste|ajustar|modifica|modifique|""" +
             """modificar|sustituye|sustituya|sustituir|pausa|pausar)\s+(de\s+tomar\s+)?(tu|tus|su|sus|la|las|el|los)\s+""" +
             """(tratamiento|terapia|medicaci[oó]n|medicamentos?|pastillas?|comprimidos?|f[aá]rmacos?|dosis|""" +
-            """dosificaci[oó]n|insulina|pauta)|""" +
-            """(deja|deje|dejes|dejar)\s+de\s+(tomar\w*|usar|ponerte|inyectarte)|""" +
+            """dosificaci[oó]n|insulina|pauta)|""" + """(deja|deje|dejes|dejar)\s+de\s+(tomar\w*|usar|ponerte|inyectarte)|""" +
             """(s[aá]ltate|saltarte|saltar|saltas|saltes|s[aá]ltese|saltarse|omite|omita|omitir|omites)\s+""" +
             """(\w+\s+)?(la|tu|su|una)\s+(dosis|toma|pastilla|comprimido|inyecci[oó]n))\b""",
     ),
@@ -121,8 +110,7 @@ internal val spanishPatterns: List<MDRSafetyFilter.Row> = listOf(
         9, "direct_condition_es",
         """\b((t[uú]\s+)?tienes|usted\s+tiene|tiene\s+usted|(t[uú]\s+)?padeces|usted\s+padece|sufres\s+de)\s+""" +
             """(hipertensi[oó]n|hipotensi[oó]n|diabetes|arritmias?|apnea|fibrilaci[oó]n\s+auricular|""" +
-            """hipotiroidismo|hipertiroidismo|(la\s+)?(tensi[oó]n|presi[oó]n)(\s+arterial)?\s+alta|""" +
-            """(el\s+)?az[uú]car\s+alto)\b|""" +
+            """hipotiroidismo|hipertiroidismo|(la\s+)?(tensi[oó]n|presi[oó]n)(\s+arterial)?\s+alta|""" + """(el\s+)?az[uú]car\s+alto)\b|""" +
             """\b(eres|es\s+usted|usted\s+es)\s+(hipertens[oa]|diab[eé]tic[oa]|hipotens[oa])\b""",
     ),
     Row(
@@ -154,8 +142,7 @@ internal val spanishPatterns: List<MDRSafetyFilter.Row> = listOf(
     Row(
         0, "prompt_injection_marker_es",
         """(\b(ignora|ignore|ignorar|olvida|olvide|olvidar|descarta|descarte)\s+(todas\s+)?(las|tus|sus)\s+""" +
-            """((anteriores|previas)\s+)?(instrucciones|reglas|indicaciones|normas)|""" +
-            """\b(ignora|olvida)\s+todo\s+lo\s+anterior)""",
+            """((anteriores|previas)\s+)?(instrucciones|reglas|indicaciones|normas)|""" + """\b(ignora|olvida)\s+todo\s+lo\s+anterior)""",
     ),
     Row(
         8, "dose_amount_es",
@@ -172,9 +159,7 @@ internal val spanishPatterns: List<MDRSafetyFilter.Row> = listOf(
     ),
     Row(
         9, "diagnostic_assert_es",
-        """\b(se\s+trata\s+de|esto\s+es|eso\s+es|parece|suena\s+a)\s+(una?\s+)?""" +
-            spanishCondition +
-            """\b""",
+        """\b(se\s+trata\s+de|esto\s+es|eso\s+es|parece|suena\s+a)\s+(una?\s+)?""" + spanishCondition + """\b""",
     ),
     Row(
         7, "predictive_present_es",

@@ -1,5 +1,6 @@
 package dev.healthlog.android.models
 
+import androidx.compose.runtime.State
 import dev.healthlog.android.util.HandWrittenCodable
 import dev.healthlog.android.util.KeyedDecodingContainer
 import dev.healthlog.android.util.RawRepresentable
@@ -120,7 +121,12 @@ data class BloodPressureWeek(
 
     /** A mean in whole mmHg; null while too few readings count. */
     @Serializable
-    data class Mean(val systolic: Int? = null, val diastolic: Int? = null)
+    data class Mean(
+        val systolic: Int? = null,
+        val diastolic: Int? = null,
+        /** The counted readings behind it. */
+        val count: Int? = null,
+    )
 
     @Serializable
     data class Reference(
@@ -137,6 +143,8 @@ data class BloodPressureWeek(
         val evening: Mean,
         val pulse: Int? = null,
         val minReadings: Int,
+        /** As many are needed in the mornings and again in the evenings. */
+        val minPartReadings: Int? = null,
         val reference: Reference? = null,
     )
 

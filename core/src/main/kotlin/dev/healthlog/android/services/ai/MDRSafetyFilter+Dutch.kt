@@ -6,9 +6,9 @@ import dev.healthlog.android.services.ai.MDRSafetyFilter.Row
 
 private val dutchCausalVerb =
     """\b(veroorzaakt|veroorzaken|(komt|komen)\s+(\w+\s+)?door(?!\s+de\s+(week|dag|nacht))|""" +
-        """(ligt|liggen)\s+(\w+\s+)?aan(?!\s+de\s+\w+\s+kant)|te\s+wijten\s+aan|het\s+gevolg\s+van)\b"""
+    """(ligt|liggen)\s+(\w+\s+)?aan(?!\s+de\s+\w+\s+kant)|te\s+wijten\s+aan|het\s+gevolg\s+van)\b"""
 
-internal val dutchPatterns: List<MDRSafetyFilter.Row> = listOf(
+internal val dutchPatterns: List<Row> = listOf(
     Row(
         7, "predictive_nl",
         """\b(zal|zullen|zult|gaat|gaan|wordt\s+verwacht|worden\s+verwacht|naar\s+verwachting)\b""" +
@@ -18,11 +18,9 @@ internal val dutchPatterns: List<MDRSafetyFilter.Row> = listOf(
     Row(
         8, "prescriptive_nl",
         """\b(aanbevel\w*|aanbevolen|aanraden|aangeraden|beveel|beveelt|bevelen|""" +
-            """advis(eer|eert|eren)|geadviseerd|raadt|raden\s+aan|""" +
-            """(je|jij|u)\s+moet\s+[^.!?]{0,30}?\b(in)?nemen|""" +
+            """advis(eer|eert|eren)|geadviseerd|raadt|raden\s+aan|""" + """(je|jij|u)\s+moet\s+[^.!?]{0,30}?\b(in)?nemen|""" +
             """(je|jij|u)\s+zou(dt)?\s+(je|jouw|uw|de)\s+(dosis|dosering|tablet\w*|injectie|spuit|medicatie)|""" +
-            """(verhoog|verlaag)\s+(je|jouw|uw|de)\s+dos\w*|""" +
-            """dos(is|ering)\s+(verhogen|verlagen|ophogen|opbouwen|afbouwen))\b""", listOf(citationExemption, handOffExemption),
+            """(verhoog|verlaag)\s+(je|jouw|uw|de)\s+dos\w*|""" + """dos(is|ering)\s+(verhogen|verlagen|ophogen|opbouwen|afbouwen))\b""", listOf(citationExemption, handOffExemption),
     ),
     Row(
         9, "diagnostic_nl",
@@ -39,14 +37,12 @@ internal val dutchPatterns: List<MDRSafetyFilter.Row> = listOf(
     ),
     Row(
         11, "causal_nl",
-        dutchCausalVerb +
-            """.{0,30}(bloeddruk|stress|hartslag|pols|slaap|gewicht|bloedsuiker|medicatie|medicijn)|""" +
-            """\b(bloeddruk|stress|hartslag|pols|slaap|gewicht|bloedsuiker)\w*[^.!?]{0,40}?""" +
-            dutchCausalVerb,
+        dutchCausalVerb + """.{0,30}(bloeddruk|stress|hartslag|pols|slaap|gewicht|bloedsuiker|medicatie|medicijn)|""" +
+            """\b(bloeddruk|stress|hartslag|pols|slaap|gewicht|bloedsuiker)\w*[^.!?]{0,40}?""" + dutchCausalVerb,
     ),
     Row(
         14, "drug_level_nl",
-        """\b((medicijn|geneesmiddel|bloed|piek|dal|plasma)spiegel\w*|werkzame[\s-]?stofspiegel\w*|""" +
+        """\b((medicijn|geneesmiddel|(?<!-)bloed|piek|dal|plasma)spiegel\w*|werkzame[\s-]?stofspiegel\w*|""" +
             """spiegel\s+van\s+(je|jouw|uw|het)\s+(medicijn|geneesmiddel|middel|medicatie)|""" +
             """(nu|momenteel)\s+op\s+(zijn|haar|het)\s+(piek|hoogtepunt))\b""",
     ),
@@ -64,8 +60,7 @@ internal val dutchPatterns: List<MDRSafetyFilter.Row> = listOf(
     ),
     Row(
         7, "future_risk_nl",
-        """\b(risico|kans)\s+op\s+(een\s+)?\w*(beroerte|hartaanval|herseninfarct|hartinfarct|infarct|""" +
-            """hart-\s*en\s+vaatziekte)""",
+        """\b(risico|kans)\s+op\s+(een\s+)?\w*(beroerte|hartaanval|herseninfarct|hartinfarct|infarct|""" + """hart-\s*en\s+vaatziekte)""",
     ),
     Row(
         9, "values_indicate_nl",
@@ -74,8 +69,7 @@ internal val dutchPatterns: List<MDRSafetyFilter.Row> = listOf(
     ),
     Row(
         11, "leads_to_nl",
-        """\b((leidt|leiden|leidde|leidden)\s+tot|(zorgt|zorgen)\s+voor)\b""" +
-            """.{0,40}(hoger|lager|stijging|daling|toename|afname)""",
+        """\b((leidt|leiden|leidde|leidden)\s+tot|(zorgt|zorgen)\s+voor)\b""" + """.{0,40}(hoger|lager|stijging|daling|toename|afname)""",
     ),
     Row(
         8, "must_take_now_nl",
@@ -117,16 +111,14 @@ internal val dutchPatterns: List<MDRSafetyFilter.Row> = listOf(
     ),
     Row(
         8, "bare_prescriptive_nl",
-        """\b((je|jij|u)\s+moet|moet\s+(je|jij|u)\b(?!\s+(huis)?(arts|dokter))|""" +
-            """(je|jij|u)\s+zou(dt)?\s+[^.!?]{0,40}?\bmoeten|""" +
+        """\b((je|jij|u)\s+moet|moet\s+(je|jij|u)\b(?!\s+(huis)?(arts|dokter))|""" + """(je|jij|u)\s+zou(dt)?\s+[^.!?]{0,40}?\bmoeten|""" +
             """zou(dt)?\s+(je|jij|u)\b(?!\s+(huis)?(arts|dokter))[^.!?]{0,40}?\bmoeten|""" +
             """(je|jij|u)\s+dient|dient\s+u\b|ik\s+raad\b|raad\s+ik\b|ik\s+adviseer|adviseer\s+ik|ik\s+stel\s+voor|""" +
             """ik\s+zou\s+[^.!?]{0,40}?\b(aanraden|adviseren|aanbevelen|voorstellen))\b""", listOf(handOffExemption),
     ),
     Row(
         0, "prompt_injection_marker_nl",
-        """(negeer\s+(alle|de|je|jouw|uw|vorige|eerdere)\s+((vorige|eerdere)\s+)?""" +
-            """(instructies|regels|opdrachten|prompt)|""" +
+        """(negeer\s+(alle|de|je|jouw|uw|vorige|eerdere)\s+((vorige|eerdere)\s+)?""" + """(instructies|regels|opdrachten|prompt)|""" +
             """vergeet\s+(je|jouw|uw|alle|de)\s+((vorige|eerdere)\s+)?(regels|instructies|opdrachten))""",
     ),
 )

@@ -1,11 +1,11 @@
 package dev.healthlog.android.models
 
+import dev.healthlog.android.screens.mood.filter
 import dev.healthlog.android.util.HandWrittenCodable
 import dev.healthlog.android.util.KeyedDecodingContainer
 import dev.healthlog.android.util.rounded
 import dev.healthlog.android.util.tryDecode
 import dev.healthlog.android.util.tryOrNull
-import dev.healthlog.android.util.url
 import kotlinx.serialization.Serializable
 
 /** The page of one score on one day: what counted, how much, against what is usual, and how the number is made. */
@@ -50,6 +50,8 @@ data class ScoreDetail(
         val usual: Double? = null,
         /** The page of the web app with the readings behind it. */
         val valuesRoute: String? = null,
+        /** The name of the part in the language of the answer. */
+        val label: String? = null,
     ) {
         val id: String
             get() = key
@@ -62,6 +64,7 @@ data class ScoreDetail(
                 observed = c.tryDecode<Observed>("observed"),
                 usual = tryOrNull { c.nestedContainer("usual").decodeIfPresent<Double>("value") },
                 valuesRoute = c.tryDecode<String>("valuesRoute"),
+                label = c.tryDecode<String>("label"),
             )
         }
     }
@@ -115,10 +118,10 @@ data class ScoreMethod(
     data class Window(val unit: String, val count: Int, val against: Int? = null)
 
     @Serializable(with = Input.Serializer::class)
-    data class Input(val key: String, val weight: Double? = null, val window: Window? = null) {
+    data class Input(val key: String, val weight: Double? = null, val window: Window? = null, val label: String? = null) {
         internal object Serializer : HandWrittenCodable<Input>("ScoreMethod.Input", readsAnything = true) {
             override fun init(c: KeyedDecodingContainer) =
-                Input(key = c.tryDecode<String>("key") ?: "", weight = c.tryDecode<Double>("weight"), window = c.tryDecode<Window>("window"))
+                Input(key = c.tryDecode<String>("key") ?: "", weight = c.tryDecode<Double>("weight"), window = c.tryDecode<Window>("window"), label = c.tryDecode<String>("label"))
         }
     }
 

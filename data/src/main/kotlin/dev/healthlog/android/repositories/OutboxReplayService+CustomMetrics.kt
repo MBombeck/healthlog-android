@@ -21,11 +21,7 @@ internal suspend fun OutboxReplayService.dispatchCustomMetrics(op: OutboxQueue.O
         }
         OutboxKind.createCustomMetricEntry -> {
             val p = decode<CustomMetricOutboxPayloads.CreateCustomMetricEntry>(op)
-            val created = customMetricsRepo.replayCreateEntry(metricID = resolveEntityId(p.metricID, op), p.body, idempotencyKey = key)
-            p.entryID?.let {
-                idRemap[it] = created
-                outbox.applyEntityRemap(from = it, to = created)
-            }
+            return customMetricsRepo.replayCreateEntry(metricID = resolveEntityId(p.metricID, op), p.body, idempotencyKey = key)
         }
         OutboxKind.updateCustomMetricEntry -> {
             val p = decode<CustomMetricOutboxPayloads.UpdateCustomMetricEntry>(op)

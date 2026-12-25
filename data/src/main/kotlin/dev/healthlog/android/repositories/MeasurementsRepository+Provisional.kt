@@ -73,9 +73,11 @@ private fun diastolicKey(localID: String): String = "$localID/diastolic"
  * learns both ids: iOS 1.7 hands on the one of the upper value alone, and the
  * corrected lower one is never written.
  */
-internal suspend fun OutboxQueue.diastolicLanded(localID: String, serverID: String?) = withContext(isolation) {
+internal suspend fun OutboxQueue.diastolicLanded(localID: String, upperID: String, serverID: String?) = withContext(isolation) {
     if (serverID == null) return@withContext
     landedEntityIDs[diastolicKey(localID)] = serverID
+    // A correction in the same pass names the reading as the server does already.
+    landedEntityIDs[diastolicKey(upperID)] = serverID
     for (op in snapshot().filter { it.kind == OutboxKind.updateMeasurement && !it.delivered }) {
         val change = tryOrNull { OutboxQueue.Payloads.decode<MeasurementOutboxPayloads.UpdateMeasurement>(op.payload) } ?: continue
         if (change.id == localID && change.diastolicId == null) {

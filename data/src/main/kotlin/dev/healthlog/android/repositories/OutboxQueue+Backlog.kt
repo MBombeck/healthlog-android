@@ -10,6 +10,9 @@ sealed interface OutboxHoldReason {
     /** Every attempt is used up. */
     data object RetryBudgetExhausted : OutboxHoldReason
 
+    /** Its first send is without an answer for longer than the server knows its key. Only the person can say that it should go out. */
+    data object UnconfirmedTooLong : OutboxHoldReason
+
     companion object {
         internal const val parkedPrefix = "parked:"
 
@@ -57,20 +60,27 @@ internal fun OutboxQueue.waitingCount(ops: List<OutboxQueue.Operation>, maxAttem
 }
 
 /** The held rows of the account by reason, the largest group first. */
-internal suspend fun OutboxQueue.heldGroups(maxAttempts: Int = OutboxReplayService.defaultMaxAttempts): List<OutboxHeldGroup> {
+suspend fun OutboxQueue.heldGroups(maxAttempts: Int = OutboxReplayService.defaultMaxAttempts): List<OutboxHeldGroup> {
     val user = currentOwnerProvider()
-    return snapshot().filter { it.belongs(to = user) }.mapNotNull { it.holdReason(maxAttempts) }
+    val reasons = snapshot().filter { it.belongs(to = user) }.mapNotNull { it.holdReason(maxAttempts) } +
+        unconfirmedSetAside(user).map { OutboxHoldReason.UnconfirmedTooLong }
+    return reasons
         .groupingBy { it }.eachCount().map { OutboxHeldGroup(it.key, it.value) }
         .sortedWith(compareByDescending<OutboxHeldGroup> { it.count }.thenBy { it.reason.toString() })
 }
 
-/** "Send again": what the server still refuses is held again with its reason. */
-internal suspend fun OutboxQueue.rearmHeld(maxAttempts: Int = OutboxReplayService.defaultMaxAttempts): Int {
+/** Rows set aside with their first send unconfirmed. They go out only on the person's word: the server takes a deleted reading back when it comes again. */
+internal suspend fun OutboxQueue.unconfirmedSetAside(user: String?): List<OutboxQueue.Operation> =
+    deadLetteredOperations().filter { it.belongs(to = user) && OutboxReplayService.unconfirmedSince(it.lastError) != null }
+
+/** "Send again": what the server still refuses is held again with its reason. What was written on a record set aside comes along with it. */
+suspend fun OutboxQueue.rearmHeld(maxAttempts: Int = OutboxReplayService.defaultMaxAttempts): Int {
     val user = currentOwnerProvider()
     val held = snapshot().filter { it.belongs(to = user) && it.holdReason(maxAttempts) != null }
-    if (held.isEmpty()) return 0
+    val setAside = unconfirmedSetAside(user)
+    if (held.isEmpty() && setAside.isEmpty()) return 0
     return kotlinx.coroutines.withContext(isolation) {
-        held.count { resolvedStore().rearm(it.id) }.also { broadcast() }
+        (held.count { resolvedStore().rearm(it.id) } + setAside.count { resolvedStore().resubmit(it.id) }).also { broadcast() }
     }
 }
 

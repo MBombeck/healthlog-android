@@ -99,6 +99,7 @@ fun SettingsServerScreen(container: AppContainer, onBack: () -> Unit) {
         SettingsRefresh({ loadVersion() }) {
             HLPage {
                 CurrentServerCard(container) { if (draft.changeServerAddress == null) draft.changeServerAddress = currentBaseURL?.absoluteString.orEmpty() }
+                HeldWritesCard(container)
                 HLCard(localizedString("Server version")) { VersionCardContent(versionState) { Task { loadVersion() } } }
             }
         }

@@ -14,9 +14,9 @@ import dev.healthlog.android.models.MoodEntry
 import dev.healthlog.android.models.MoodEntryPatch
 import dev.healthlog.android.services.APIClient
 import dev.healthlog.android.services.APIRequest
-import dev.healthlog.android.util.APIRetryClock
 import dev.healthlog.android.services.EmptyResponse
 import dev.healthlog.android.services.KeychainKey
+import dev.healthlog.android.util.APIRetryClock
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.HLError
 import java.time.Instant
@@ -129,7 +129,7 @@ class NoConnectionWriteTests {
             val payloads = OutboxQueue.Payloads
             val (entry, change) = if (mood) OutboxKind.logMood to (if (deletes) OutboxKind.deleteMood else OutboxKind.updateMood) else
                 OutboxKind.createMeasurement to (if (deletes) OutboxKind.deleteMeasurement else OutboxKind.updateMeasurement)
-            queue(entry, if (mood) payloads.encode(MoodEntry(id = "local-1", recordedAt = start, score = 2)) else payloads.encode(reading), "k-create", lastError = marker)
+            queue(entry, if (mood) payloads.encode(MoodEntry(id = "local-1", recordedAt = start, score = 2)) else payloads.encode(reading), "k-create")
             val changed = when {
                 mood && deletes -> payloads.encode(OutboxQueue.Payloads.DeleteMood("local-1"))
                 mood -> payloads.encode(OutboxQueue.Payloads.UpdateMood("local-1", MoodEntryPatch(note = "better")))
@@ -158,7 +158,7 @@ class NoConnectionWriteTests {
 
     @Test
     fun `a reading that waited for days goes out once, and one the server has is not asked about again`() = runBlocking {
-        queue(OutboxKind.createMeasurement, OutboxQueue.Payloads.encode(reading), "k-create", lastError = marker)
+        queue(OutboxKind.createMeasurement, OutboxQueue.Payloads.encode(reading), "k-create")
         server.answer = { Answer.refusal(409, "measurement.duplicate_timestamp") }
         clock = start.plusSeconds(48 * 3600)
         val service = replay()
@@ -190,6 +190,8 @@ class NoConnectionWriteTests {
     fun `a blood pressure corrected offline arrives with both corrected values, also after a restart in between`() {
         for (later in listOf(false, true)) runBlocking {
             for (op in world.outbox.snapshot()) world.outbox.remove(op.id)
+            // The service of the round before would answer the call.
+            world.outbox.onTurnWaiting = null
             clock = start
             val pressure = reading.copy(kind = MetricKind.bloodPressure, value = MeasurementValue.BloodPressure(systolic = 140.0, diastolic = 90.0))
             queue(OutboxKind.createMeasurement, OutboxQueue.Payloads.encode(pressure), "k-create", lastError = marker)

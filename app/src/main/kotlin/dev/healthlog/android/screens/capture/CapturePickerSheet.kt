@@ -70,14 +70,13 @@ object CapturePickerSheet {
         }
 }
 
-/** The sheet behind the tab "Log": as high as its rows. [leavesApp] says which of them open in the browser. */
+/** The sheet behind the tab "Log": as high as its rows. */
 @Composable
 fun CapturePickerSheet(
     showsCycleRow: Boolean,
     showsSymptomRow: Boolean,
     showsMedicationRow: Boolean,
     showsMoodRow: Boolean,
-    leavesApp: (CapturePickerSheet.CaptureAction) -> Boolean,
     onSelect: (CapturePickerSheet.CaptureAction) -> Unit,
 ) {
     val actions = CapturePickerSheet.visibleActions(showsCycleRow, showsSymptomRow, showsMedicationRow, showsMoodRow)
@@ -92,7 +91,7 @@ fun CapturePickerSheet(
         ScrollView {
             Column(Modifier.fillMaxWidth().onSizeChanged { measuredContentHeight = with(density) { it.height.toDp() } }.padding(HLLayout.pageInsets)) {
                 HLCard(layout = HLCardLayout.rows) {
-                    for (action in actions) CapturePickerRow(action, leavesApp(action)) { onSelect(action) }
+                    for (action in actions) CapturePickerRow(action) { onSelect(action) }
                 }
             }
         }
@@ -101,14 +100,14 @@ fun CapturePickerSheet(
 
 /** A tap is felt, and the row hops. */
 @Composable
-private fun CapturePickerRow(action: CapturePickerSheet.CaptureAction, leavesApp: Boolean, onTap: () -> Unit) {
+private fun CapturePickerRow(action: CapturePickerSheet.CaptureAction, onTap: () -> Unit) {
     val reduceMotion = LocalAccessibilityReduceMotion.current
     val haptics = LocalHapticFeedback.current
     val scope = rememberCoroutineScope()
     val hop = remember { Animatable(0f) }
     HLSettingsActionRow(
         localizedString(action.titleKey),
-        if (leavesApp) HLSettingsActionRow.Presents.external else HLSettingsActionRow.Presents.create,
+        HLSettingsActionRow.Presents.create,
         Modifier.graphicsLayer { translationY = -hop.value * 6.dp.toPx() }.testTag(action.accessibilityIdentifier),
         icon = action.systemImage,
         subtitle = localizedString(action.subtitleKey),

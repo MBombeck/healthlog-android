@@ -20,6 +20,7 @@ import dev.healthlog.android.services.InMemoryKeychain
 import dev.healthlog.android.services.KeychainKey
 import dev.healthlog.android.services.NetworkPath
 import dev.healthlog.android.stores.AppContainer
+import dev.healthlog.android.stores.MeasurementsRoute
 import dev.healthlog.android.stores.MoreRoute
 import dev.healthlog.android.stores.SettingsRoute
 import dev.healthlog.android.stores.WellbeingRoute
@@ -66,6 +67,7 @@ class MoreCapture(private val variant: CaptureVariant) : ScreenCapture(variant) 
         MoreScreen.Layout.aboutMeRow.id to MoreRoute.aboutMe, MoreScreen.Layout.illnessRow.id to MoreRoute.illness,
         MoreScreen.Layout.vaccinationsRow.id to MoreRoute.vaccinations, MoreScreen.Layout.environmentRow.id to MoreRoute.environment,
         MoreScreen.Layout.cycleRow.id to WellbeingRoute.cycle, MoreScreen.Layout.mentalWellbeingRow.id to WellbeingRoute.mentalWellbeing,
+        MoreScreen.Layout.measurementsRow.id to MeasurementsRoute.picker,
     )
     private val elsewhere: Set<Any> = pushes.values.toSet()
 

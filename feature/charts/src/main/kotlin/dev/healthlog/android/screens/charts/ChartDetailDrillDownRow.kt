@@ -13,17 +13,16 @@ import dev.healthlog.android.designsystem.localizedString
 /**
  * "Show all measurements" at the end of a metric page. The row says where the
  * entries are when the period has none. [action] opens the list; iOS pushes it
- * from here, by the kind. While that list is a page of the server the row
- * carries the sign of a link that leaves the app.
+ * from here, by the kind.
  */
 @Composable
-fun DrillDownRow(count: Int, modifier: Modifier = Modifier, hasDataOutsideRange: Boolean = false, leavesApp: Boolean = false, action: () -> Unit) {
+fun DrillDownRow(count: Int, modifier: Modifier = Modifier, hasDataOutsideRange: Boolean = false, action: () -> Unit) {
     val hint = localizedString("Opens a list of all measurements of this type")
     HLCard(modifier = modifier, layout = HLCardLayout.rows) {
         HlRowLink(action, Modifier.semantics { onClick(hint) { action(); true } }) {
-            HLDrillRow(localizedString("Show all measurements"), count, hasEntriesOutsidePeriod = hasDataOutsideRange, leavesApp = leavesApp)
+            HLDrillRow(localizedString("Show all measurements"), count, hasEntriesOutsidePeriod = hasDataOutsideRange)
         }
     }
 }
 // omitted: kind: the caller knows which list it opens
-// omitted: MeasurementListScreen: the list of the readings opens in the browser until its package comes
+// inlined: MeasurementListScreen: MeasurementsDestinations, over openMeasurements

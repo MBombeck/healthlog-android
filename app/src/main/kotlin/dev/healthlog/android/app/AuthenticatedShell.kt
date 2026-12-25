@@ -71,6 +71,10 @@ import dev.healthlog.android.screens.insights.InsightsMetricScreenState
 import dev.healthlog.android.screens.insights.InsightsMetricServices
 import dev.healthlog.android.screens.isHealthRecordRoute
 import dev.healthlog.android.screens.isWellbeingRoute
+import dev.healthlog.android.screens.measure.MeasureSheetState
+import dev.healthlog.android.screens.measure.MeasureSheetView
+import dev.healthlog.android.screens.measurements.MeasurementsDestinations
+import dev.healthlog.android.screens.measurements.isMeasurementsRoute
 import dev.healthlog.android.screens.medications.MedicationIntakeForm
 import dev.healthlog.android.screens.medications.MedicationsDestinations
 import dev.healthlog.android.screens.medications.MedicationsScreen
@@ -96,6 +100,7 @@ import dev.healthlog.android.stores.consumeShellRequests
 import dev.healthlog.android.stores.AppContainer
 import dev.healthlog.android.stores.AppRouter
 import dev.healthlog.android.stores.AppRouter.TabIdentifier
+import dev.healthlog.android.stores.MeasurementListRoute
 import dev.healthlog.android.stores.MedicationDetailRoute
 import dev.healthlog.android.stores.MedicationsStore
 import dev.healthlog.android.stores.SettingsRoute
@@ -103,6 +108,8 @@ import dev.healthlog.android.stores.UndoCoordinator
 import dev.healthlog.android.stores.WellbeingRoute
 import dev.healthlog.android.stores.dismissHealthConnectBanner
 import dev.healthlog.android.stores.hasDeclinedHealthData
+import dev.healthlog.android.stores.load
+import dev.healthlog.android.stores.measurementsStore
 import dev.healthlog.android.stores.openAboutMe
 import dev.healthlog.android.stores.openSettings
 import dev.healthlog.android.stores.showsHealthConnectBanner
@@ -145,12 +152,32 @@ private class AuthenticatedShellState(private val container: AppContainer) {
     val router: AppRouter get() = container.appRouter
     var showCapturePicker by mutableStateOf(false)
     var showIntakeForm by mutableStateOf(false)
+
+    /** The form of a reading, and the metric it opens with. */
+    var showMeasureSheet by mutableStateOf(false)
+        private set
+    private var measureKind: MetricKind? = null
     var showMoodQuickEntrySheet by mutableStateOf(false)
     var showCycleCaptureSheet by mutableStateOf(false)
 
     /** A dose from the capture sheet waits for the network. */
     var quickIntakeQueuedAt: Instant? by mutableStateOf(null)
     private var quickIntakeQueuedTask: Job? = null
+
+    /** Null leaves the metric to the form: the one that was logged last. */
+    fun openMeasureSheet(kind: MetricKind? = null) {
+        measureKind = kind
+        showMeasureSheet = true
+    }
+
+    fun closeMeasureSheet() {
+        showMeasureSheet = false
+    }
+
+    fun makeMeasureSheetState() = MeasureSheetState(container, measureKind)
+
+    /** From a page: the form of its metric, or the picker where it has none. */
+    val logMeasurement: (MetricKind?) -> Unit = { kind -> if (kind == null) showCapturePicker = true else openMeasureSheet(kind) }
 
     fun surfaceQuickIntakeQueuedBanner() {
         quickIntakeQueuedAt = HLClock.now()
@@ -224,7 +251,7 @@ internal fun AuthenticatedShell(container: AppContainer, permissions: PhoneOnboa
     }
     CapturePicker(shell, container)
     // Not over the picker or a form: whoever is entering something is not asked in the middle of it.
-    val isEntering = shell.showCapturePicker || shell.showIntakeForm || shell.showMoodQuickEntrySheet || shell.showCycleCaptureSheet
+    val isEntering = shell.showCapturePicker || shell.showMeasureSheet || shell.showIntakeForm || shell.showMoodQuickEntrySheet || shell.showCycleCaptureSheet
     if (!isEntering) ReminderPermissionFlow(container)
     AIConsentHost(container)
 }
@@ -246,7 +273,7 @@ private fun Tabs(
     onSelect = { shell.select(it, displayed = selection) },
 ) {
     CompositionLocalProvider(LocalScrollsToTop provides shell.scrollsToTop) {
-        TabPages(TabIdentifier.entries, selection) { tab -> TabContent(tab, container, permissions, onCapture = { shell.showCapturePicker = true }) }
+        TabPages(TabIdentifier.entries, selection) { tab -> TabContent(tab, container, permissions, shell.logMeasurement) }
     }
     UndoSlot(container.undoCoordinator)
 }
@@ -282,13 +309,13 @@ private fun AlreadyTakenNotice(already: MedicationAlreadyTaken?) {
 }
 
 @Composable
-private fun TabContent(tab: TabIdentifier, container: AppContainer, permissions: PhoneOnboardingPermissions, onCapture: () -> Unit) {
+private fun TabContent(tab: TabIdentifier, container: AppContainer, permissions: PhoneOnboardingPermissions, logMeasurement: (MetricKind?) -> Unit) {
     val router = container.appRouter
     val server = container.configuredServer
     val none: @Composable (Any) -> Unit = { error("no page for $it") }
     when (tab) {
         TabIdentifier.home, TabIdentifier.measure ->
-            NavigationStack(router.homePath, root = { WebAreaScreen(localizedString("Home"), "house", WebArea.home, server, cards = { HomeNotices(container, permissions, onCapture) }) }, destination = none)
+            NavigationStack(router.homePath, root = { WebAreaScreen(localizedString("Home"), "house", WebArea.home, server, cards = { HomeNotices(container, permissions, onCapture = { logMeasurement(null) }) }) }, destination = none)
         TabIdentifier.meds ->
             NavigationStack(router.medsPath, root = { MedicationsScreen(container, notice = { ReminderAccessNotice(container) }) }, destination = { MedicationsDestinations(it, container) })
         TabIdentifier.insights ->
@@ -310,21 +337,23 @@ private fun TabContent(tab: TabIdentifier, container: AppContainer, permissions:
                 destination = {
                     when {
                         it is MetricKind -> MetricPage(it, container)
+                        isMeasurementsRoute(it) -> MeasurementsDestinations(it, container, router.insightsPath, logMeasurement)
                         isWellbeingRoute(it) -> WellbeingPage(it, container, router.insightsPath)
                         else -> MedicationsDestinations(it, container, router.insightsPath)
                     }
                 },
             )
-        TabIdentifier.more -> NavigationStack(router.morePath, root = { MoreScreen(container) }, destination = { MorePage(it, container, permissions) })
+        TabIdentifier.more -> NavigationStack(router.morePath, root = { MoreScreen(container) }, destination = { MorePage(it, container, permissions, logMeasurement) })
     }
 }
 
 /** The pages of the record and of a medication it names stand on the same stack as the settings. */
 @Composable
-private fun MorePage(route: Any, container: AppContainer, permissions: PhoneOnboardingPermissions) {
+private fun MorePage(route: Any, container: AppContainer, permissions: PhoneOnboardingPermissions, logMeasurement: (MetricKind?) -> Unit) {
     val path = container.appRouter.morePath
     when {
         isHealthRecordRoute(route) -> HealthRecordDestinations(route, container, healthRecordRoutes(container), onBack = { path.pop() })
+        isMeasurementsRoute(route) -> MeasurementsDestinations(route, container, path, logMeasurement)
         route is MedicationDetailRoute -> MedicationsDestinations(route, container, path)
         isWellbeingRoute(route) -> WellbeingPage(route, container, path)
         route == SettingsRoute.serverAccessHeaders -> ServerAccessHeadersScreen(container, LocalDismiss.current)
@@ -417,15 +446,14 @@ private fun healthSyncProgress(container: AppContainer): State<HealthSyncProgres
 @Composable
 private fun MetricPage(kind: MetricKind, container: AppContainer) {
     val path = container.appRouter.insightsPath
-    val openURL = LocalUriHandler.current
-    val server = container.configuredServer
     val routes = healthRecordRoutes(container)
     val state = rememberPageStore("metric") { InsightsMetricScreenState(kind, container.makeChartDetailStore(kind), InsightsMetricServices(container)) }
+    ReloadsAfterWrites(state, container)
     InsightsMetricScreen(
         state,
         InsightsMetricRoutes(
             onBack = { path.pop() },
-            openMeasurements = { openURL.open(WebArea.measurements, server) },
+            openMeasurements = { path += MeasurementListRoute(kind) },
             openRecord = { link ->
                 when (link.kind) {
                     RelatedLink.Kind.medication -> { { path += MedicationDetailRoute(link.recordID) } }
@@ -434,9 +462,20 @@ private fun MetricPage(kind: MetricKind, container: AppContainer) {
                     else -> null
                 }
             },
-            measurementsOpenOutside = true,
         ),
     )
+}
+
+/** A reading logged, corrected or deleted meanwhile, also on the list that lay over the page. iOS shows it with the next pull. */
+@Composable
+private fun ReloadsAfterWrites(state: InsightsMetricScreenState, container: AppContainer) {
+    val written = container.measurementsStore.settledWrites
+    val seen = rememberPageStore("writes") { longArrayOf(written) }
+    LaunchedEffect(written) {
+        if (seen[0] == written) return@LaunchedEffect
+        seen[0] = written
+        state.store.load()
+    }
 }
 
 /** Over the pages and under the sheets, above the bar. */
@@ -449,10 +488,9 @@ private fun UndoSlot(undo: UndoCoordinator) = HLUndoToastSlot(
     onDismiss = { undo.dismiss(UndoCoordinator.DismissReason.userDismissed) },
 )
 
-/** From `AuthenticatedShell+Capture.swift`. What this app cannot take in yet opens in the browser. */
+/** From `AuthenticatedShell+Capture.swift`. */
 @Composable
 private fun CapturePicker(shell: AuthenticatedShellState, container: AppContainer) {
-    val openURL = LocalUriHandler.current
     val gate = container.moduleGate
     OnChange(shell.showCapturePicker) { wasShown, isShown ->
         if (!wasShown || isShown) return@OnChange
@@ -463,7 +501,7 @@ private fun CapturePicker(shell: AuthenticatedShellState, container: AppContaine
             CapturePickerSheet.CaptureAction.mood -> shell.showMoodQuickEntrySheet = true
             CapturePickerSheet.CaptureAction.cycle -> shell.showCycleCaptureSheet = true
             CapturePickerSheet.CaptureAction.symptom -> shell.openSymptomQuickEntry()
-            CapturePickerSheet.CaptureAction.measurement -> webArea(action)?.let { openURL.open(it, container.configuredServer) }
+            CapturePickerSheet.CaptureAction.measurement -> shell.openMeasureSheet()
         }
     }
     // Picked up when they are made and when the shell comes back: behind the lock it is off the screen and would miss them.
@@ -473,8 +511,7 @@ private fun CapturePicker(shell: AuthenticatedShellState, container: AppContaine
             when (request) {
                 ShellQuickRequest.Mood -> shell.showMoodQuickEntrySheet = true
                 ShellQuickRequest.MedicationQuickIntake -> shell.showIntakeForm = true
-                // The form of a reading comes with its page; until then the browser has it.
-                is ShellQuickRequest.MeasurePrefill -> webArea(CapturePickerSheet.CaptureAction.measurement)?.let { openURL.open(it, container.configuredServer) }
+                is ShellQuickRequest.MeasurePrefill -> shell.openMeasureSheet(request.kind)
             }
         }
     }
@@ -484,13 +521,13 @@ private fun CapturePicker(shell: AuthenticatedShellState, container: AppContaine
             showsSymptomRow = gate.isEnabled(ModuleKey.illness) && takesSymptoms(KnownServerVersion.observed.value),
             showsMedicationRow = gate.isEnabled(ModuleKey.medications),
             showsMoodRow = gate.isEnabled(ModuleKey.mood),
-            leavesApp = { webArea(it) != null },
             onSelect = {
                 shell.pendingCaptureAction = it
                 shell.showCapturePicker = false
             },
         )
     }
+    Sheet(shell.showMeasureSheet, onDismiss = shell::closeMeasureSheet) { MeasureSheetView(remember { shell.makeMeasureSheetState() }) }
     // iOS first lists the doses that are due and has this form behind it. They stand on the first page of the medications too.
     Sheet(shell.showIntakeForm, onDismiss = { shell.showIntakeForm = false }) {
         MedicationIntakeForm(container.medicationsStore, onDone = { outcome ->
@@ -502,14 +539,6 @@ private fun CapturePicker(shell: AuthenticatedShellState, container: AppContaine
         MoodScreen(container.moodStore, container.moodTagCatalogStore, container.moodTagManagementStore)
     }
     Sheet(shell.showCycleCaptureSheet, onDismiss = { shell.showCycleCaptureSheet = false }) { CycleCaptureSheet(container.cycleStore, container.settingsStore.unitPreferences) }
-}
-
-/** Null: the app does it itself. */
-private fun webArea(of: CapturePickerSheet.CaptureAction): WebArea? = when (of) {
-    CapturePickerSheet.CaptureAction.measurement -> WebArea.measurements
-    CapturePickerSheet.CaptureAction.medication, CapturePickerSheet.CaptureAction.mood, CapturePickerSheet.CaptureAction.cycle,
-    CapturePickerSheet.CaptureAction.symptom,
-    -> null
 }
 
 /** From `SymptomEventsRepository.swift`. */

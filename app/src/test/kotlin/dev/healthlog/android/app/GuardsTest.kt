@@ -62,6 +62,7 @@ class GuardsTest {
         "dev.healthlog.android.models.BloodPressureWeekStart.FirstDay" to "only ever sent",
         "dev.healthlog.android.repositories.MedicationIngredientsRepository.Source" to "only ever sent",
         "dev.healthlog.android.models.AnamnesisFactKind" to "AnamnesisFactsPayload leaves out a fact of a kind it does not know",
+        "dev.healthlog.android.models.HealthKitRecordingMethod" to "read alone only from a reading this app stored; the word of the server goes through ReadingOrigin.of",
     ) + lifeAnswers
 
     @Test

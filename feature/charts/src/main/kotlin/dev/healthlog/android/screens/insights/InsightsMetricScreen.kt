@@ -116,8 +116,6 @@ class InsightsMetricRoutes(
     val openMeasurements: (() -> Unit)? = null,
     /** The page behind a mark of the chart: a medication or an illness. */
     val openRecord: (RelatedLink) -> (() -> Unit)? = { null },
-    /** The readings are still a page of the server; the row says so with its sign. */
-    val measurementsOpenOutside: Boolean = false,
 )
 
 /**

@@ -1,7 +1,5 @@
 package dev.healthlog.android.repositories
 
-import dev.healthlog.android.models.EncounterDTO
-import dev.healthlog.android.models.SeriesPractitioner
 import dev.healthlog.android.models.TreatmentSeriesCapability
 import dev.healthlog.android.models.TreatmentSeriesDTO
 import dev.healthlog.android.models.TreatmentSeriesList
@@ -11,12 +9,7 @@ import dev.healthlog.android.services.APIClientProtocol
 import dev.healthlog.android.services.APIRequest
 import dev.healthlog.android.services.IdempotencyKey
 import dev.healthlog.android.util.UserDefaults
-import dev.healthlog.android.util.hlJson
-import dev.healthlog.android.util.tryOrNull
 import kotlinx.coroutines.CancellationException
-import kotlinx.serialization.json.JsonArray
-import kotlinx.serialization.json.JsonElement
-import kotlinx.serialization.json.decodeFromJsonElement
 
 /** The series of treatments and their visits. Nothing waits in the queue: whoever writes one sees the answer in the open sheet. */
 class TreatmentSeriesRepository(private val api: APIClientProtocol, private val defaults: UserDefaults = UserDefaults.standard) {
@@ -37,8 +30,8 @@ class TreatmentSeriesRepository(private val api: APIClientProtocol, private val 
     /** With its visits. */
     suspend fun series(id: String): TreatmentSeriesDTO = api.send(APIRequest.get<TreatmentSeriesDTO>("/api/treatment-series/$id"))
 
-    suspend fun create(body: TreatmentSeriesWrite): TreatmentSeriesDTO =
-        api.send(APIRequest.post<TreatmentSeriesDTO, _>("/api/treatment-series", body))
+    suspend fun create(body: TreatmentSeriesWrite, idempotencyKey: IdempotencyKey = IdempotencyKey()): TreatmentSeriesDTO =
+        api.send(APIRequest.post<TreatmentSeriesDTO, _>("/api/treatment-series", body, idempotencyKey = idempotencyKey))
 
     suspend fun update(id: String, body: TreatmentSeriesWrite): TreatmentSeriesDTO =
         api.send(APIRequest.patch<TreatmentSeriesDTO, _>("/api/treatment-series/$id", body))

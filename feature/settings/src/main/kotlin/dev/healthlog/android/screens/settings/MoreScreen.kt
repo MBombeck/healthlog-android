@@ -95,7 +95,7 @@ private fun ClinicalSectionRows(container: AppContainer) {
     if (gate.isEnabled(ModuleKey.nutrients)) MoreRow(MoreScreen.Layout.nutritionRow) { openURL.open(WebArea.nutrients, server) }
     if (gate.isEnabled(ModuleKey.environment)) MoreRow(MoreScreen.Layout.environmentRow, HLSettingsActionRow.Presents.push) { container.appRouter.morePath += MoreRoute.environment }
     if (gate.isEnabled(ModuleKey.mentalHealth)) MoreRow(MoreScreen.Layout.mentalWellbeingRow, HLSettingsActionRow.Presents.push) { container.appRouter.morePath += WellbeingRoute.mentalWellbeing }
-    MoreRow(MoreScreen.Layout.vorsorgeRow) { openURL.open(WebArea.checkups, server) }
+    MoreRow(MoreScreen.Layout.vorsorgeRow, HLSettingsActionRow.Presents.push) { container.appRouter.morePath += SettingsRoute.checkups }
     MoreRow(MoreScreen.Layout.medicalSourcesRow, HLSettingsActionRow.Presents.push) { container.appRouter.morePath += MoreRoute.medicalSources }
 }
 

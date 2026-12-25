@@ -10,20 +10,40 @@ import dev.healthlog.android.designsystem.AlertButton
 import dev.healthlog.android.designsystem.HLNavigationPage
 import dev.healthlog.android.designsystem.HLPage
 import dev.healthlog.android.designsystem.HLSyncStatusFooter
+import dev.healthlog.android.designsystem.HLTabHeaderAction
+import dev.healthlog.android.designsystem.HLTabHeaderActions
 import dev.healthlog.android.designsystem.HlPullToRefresh
 import dev.healthlog.android.designsystem.localizedString
 import dev.healthlog.android.designsystem.rememberPageStore
 import dev.healthlog.android.models.medicationLowStockRunwayDefault
+import dev.healthlog.android.repositories.EmailChannelRepository
+import dev.healthlog.android.repositories.NotificationServicesRepository
 import dev.healthlog.android.repositories.NotificationsRepository
 import dev.healthlog.android.services.LockScreenPrivacy
 import dev.healthlog.android.services.NotificationContentPrivacy
 import dev.healthlog.android.stores.AppContainer
+import dev.healthlog.android.stores.EmailChannelStore
 import dev.healthlog.android.stores.LocalReminders
+import dev.healthlog.android.stores.NotificationServicesStore
 import dev.healthlog.android.stores.NotificationsStore
 import dev.healthlog.android.util.localized
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.launch
 
 /** The `@State` of `NotificationsScreen`. Its cards are the extensions in the files beside it. */
-class NotificationsScreenState(val store: NotificationsStore, val reminders: LocalReminders?) {
+class NotificationsScreenState(
+    val store: NotificationsStore,
+    val servicesStore: NotificationServicesStore,
+    val emailStore: EmailChannelStore,
+    val reminders: LocalReminders?,
+) {
+    suspend fun load() = coroutineScope {
+        launch { store.load() }
+        launch { servicesStore.load() }
+        launch { emailStore.load() }
+        Unit
+    }
+
     /** While a write runs a second one would overtake it. */
     var lowStockInFlight by mutableStateOf(false)
 
@@ -40,18 +60,27 @@ class NotificationsScreenState(val store: NotificationsStore, val reminders: Loc
 @Composable
 fun NotificationsScreen(container: AppContainer, routes: NotificationsRoutes) {
     val state = rememberPageStore("notifications") {
-        NotificationsScreenState(NotificationsStore(NotificationsRepository(container.api), container.swr, container.defaults), container.localReminders?.reminders)
+        NotificationsScreenState(
+            NotificationsStore(NotificationsRepository(container.api), container.swr, container.defaults),
+            NotificationServicesStore(NotificationServicesRepository(container.api)),
+            EmailChannelStore(EmailChannelRepository(container.api)),
+            container.localReminders?.reminders,
+        )
     }
     val store = state.store
-    LaunchedEffect(state) { store.load() }
-    HLNavigationPage(routes.onBack, title = localizedString("Notifications")) {
-        HlPullToRefresh({ store.load() }) {
+    LaunchedEffect(state) { state.load() }
+    HLNavigationPage(
+        routes.onBack, title = localizedString("Notifications"),
+        actions = HLTabHeaderActions(HLTabHeaderAction.info(NotificationsScreen.info, identifier = "notifications.info")),
+    ) {
+        HlPullToRefresh({ state.load() }) {
             HLPage {
                 state.SystemPermissionCard()
                 state.ChannelsCard()
-                MoreChannelsCard(routes)
+                state.ServiceChannelCards()
                 state.SnoozeCard()
                 state.LowStockCard()
+                MeasurementReminderCard(routes)
                 state.PreferencesCards()
                 state.LockScreenPrivacyCard()
                 state.NotificationContentCard()
@@ -69,7 +98,7 @@ fun NotificationsScreen(container: AppContainer, routes: NotificationsRoutes) {
 }
 
 /** Where the rows lead. */
-class NotificationsRoutes(val onBack: () -> Unit, val openLog: () -> Unit, val openWeb: () -> Unit)
+class NotificationsRoutes(val onBack: () -> Unit, val openLog: () -> Unit, val openReminders: () -> Unit)
 
 /** What the phone allows, as the card on top says it. */
 enum class NotificationsSystemStatus {
@@ -193,8 +222,7 @@ object NotificationEventPriority {
 // inlined: lastTestSentAt, haptic: TestPushCard
 // omitted: provisional, unknown, needsCallout, tint, t_provisionally_active_11e2, t_status_unknown_e412, t_silent_delivery_to_notification_center_27ba, t_ios_hasn_t_delivered_anything_yet_c841: Android knows on and off, and says it at once
 // omitted: systemAuthorizationStatus: SystemPermissionCard reads it from the phone
-// omitted: servicesStore, emailStore: the forms of those channels are in the browser
-// omitted: moodReminderInFlight, moodReminderHourSelection, measurementReminderInFlight, outOfRangeNudgeEnabled: their cards come with their areas
+// omitted: moodReminderInFlight, moodReminderHourSelection, outOfRangeNudgeEnabled: their cards come with their areas
+// omitted: measurementReminderInFlight: its switch silences the push of the iPhone; this app gets none
 // omitted: PushRelaySettingsCard: there is no relay on Android
-// omitted: hlPageActions: the page explains the Focus filter of iOS and the webhook, and has neither
 // inlined: hlAcknowledgeAlert: Alert with one button

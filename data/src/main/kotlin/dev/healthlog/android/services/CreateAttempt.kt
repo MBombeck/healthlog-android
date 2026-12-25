@@ -68,3 +68,25 @@ class CreateAttempt<Body : Any> {
         }
     }
 }
+
+/**
+ * The new record of one form. Once it is filed, saving again changes it
+ * instead of filing a second one; and when only an earlier body landed, what
+ * was typed since goes after it as a change.
+ */
+class RecordFiling<Body : Any, Record : Any> {
+    private val attempt = CreateAttempt<Body>()
+
+    /** Filed, and not yet as the form has it. */
+    var landed: Record? = null
+        private set
+
+    /** Null when it did not go through. The two closures say why themselves. */
+    suspend fun save(wanted: Body, create: suspend (Body, CreateAttempt<Body>) -> Record?, amend: suspend (Record) -> Record?): Record? {
+        landed?.let { return amend(it) }
+        val created = create(wanted, attempt) ?: return null
+        if (attempt.filed == wanted) return created
+        landed = created
+        return amend(created)
+    }
+}

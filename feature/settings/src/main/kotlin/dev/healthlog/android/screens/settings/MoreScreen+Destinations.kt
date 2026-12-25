@@ -2,6 +2,7 @@ package dev.healthlog.android.screens.settings
 
 import androidx.compose.runtime.Composable
 import dev.healthlog.android.designsystem.LocalDismiss
+import dev.healthlog.android.screens.notifications.MeasurementRemindersScreen
 import dev.healthlog.android.screens.notifications.ReminderLogScreen
 import dev.healthlog.android.screens.settings.sub.ImportDataScreen
 import dev.healthlog.android.screens.settings.sub.IntegrationRouteDestination
@@ -56,6 +57,7 @@ private fun SettingsRouteDestination(route: SettingsRoute, container: AppContain
     SettingsRoute.advanced -> SettingsAdvancedScreen(container, onBack)
     SettingsRoute.about -> SettingsAboutScreen(container, onBack)
     SettingsRoute.notifications -> SettingsNotificationsScreen(container, onBack)
+    SettingsRoute.checkups -> MeasurementRemindersScreen(container, onBack)
     SettingsRoute.reminderLog -> ReminderLogScreen(container, onBack)
     SettingsRoute.security -> SettingsSecurityScreen(container, onBack)
     SettingsRoute.passkeys -> PasskeyManagementScreen(container, onBack)

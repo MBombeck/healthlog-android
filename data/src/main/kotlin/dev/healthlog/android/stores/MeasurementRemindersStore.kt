@@ -86,8 +86,11 @@ class MeasurementRemindersStore(private val repo: MeasurementReminderRepository,
 
     // MARK: - Mutations
 
-    suspend fun create(body: MeasurementReminderCreate, attempt: CreateAttempt<MeasurementReminderCreate>): Boolean =
-        changeAndReload { attempt.send(body) { sent, key -> repo.create(sent, idempotencyKey = key) } }
+    /** The row the server filed, null when it did not take it. */
+    suspend fun create(body: MeasurementReminderCreate, attempt: CreateAttempt<MeasurementReminderCreate>): MeasurementReminderRow? {
+        var filed: MeasurementReminderRow? = null
+        return if (changeAndReload { filed = attempt.send(body) { sent, key -> repo.create(sent, idempotencyKey = key) } }) filed else null
+    }
 
     /** An edit that changed nothing sends nothing: an older server would move an overdue check-up on. */
     suspend fun update(id: String, patch: MeasurementReminderUpdate): Boolean {

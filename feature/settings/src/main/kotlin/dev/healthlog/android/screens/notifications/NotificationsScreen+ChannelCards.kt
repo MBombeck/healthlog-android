@@ -86,12 +86,21 @@ private fun NotificationsScreenState.ChannelRow(channel: NotificationChannel) {
     }
 }
 
-/** ntfy, Telegram, webhook and e-mail are set up in the browser until their forms are here. */
+/** The ways one sets up oneself. Mail only where the operator of the server can send it. */
 @Composable
-internal fun MoreChannelsCard(routes: NotificationsRoutes) = HLCard(layout = HLCardLayout.rows) {
+internal fun NotificationsScreenState.ServiceChannelCards() {
+    if (servicesStore.showNtfyCard) NtfyChannelCard(servicesStore)
+    if (servicesStore.showTelegramCard) TelegramChannelCard(servicesStore)
+    WebhookChannelCard(servicesStore)
+    if (emailStore.showsCard) EmailChannelCard(emailStore)
+}
+
+/** The way to preventive care, whose reminders come from here too. */
+@Composable
+internal fun MeasurementReminderCard(routes: NotificationsRoutes) = HLCard(localizedString("measurement.reminder.title"), layout = HLCardLayout.rows) {
     HLSettingsActionRow(
-        localizedString("android.reminders.channels.web"), HLSettingsActionRow.Presents.external, Modifier.testTag("notifications.channels.web"),
-        icon = "link.circle.fill", action = routes.openWeb,
+        localizedString("reminders.manage.entry"), HLSettingsActionRow.Presents.push, Modifier.testTag("NotificationsScreen.manageReminders"),
+        icon = "list.bullet.clipboard", action = routes.openReminders,
     )
 }
 
@@ -222,7 +231,6 @@ internal fun NotificationsScreenState.resolveChannelState(channel: NotificationC
     }
 }
 
-// omitted: serviceChannelCards, servicesStore, emailStore, NtfyChannelCard, TelegramChannelCard, WebhookChannelCard, EmailChannelCard: their forms are in the browser, see MoreChannelsCard
 // omitted: TestPushVariant, standard, moodReminder: there is one test, on the channel a dose uses
 // omitted: NotificationDiagnosticsScreen: the log of the reminders stands in its place, see ReminderLogScreen
 // omitted: menu, menuTitle, HLSettingsRow, t_pick_a_test_variant_the_banner_appears_w_5609: one test needs no menu

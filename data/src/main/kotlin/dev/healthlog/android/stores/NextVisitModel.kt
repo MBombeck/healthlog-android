@@ -109,4 +109,7 @@ class NotableWording(
     val change: (DayNotableWindow.Change) -> String,
     /** Null leaves the row out. */
     val observation: (DayNotableWindow.Observation) -> String?,
-)
+) {
+    /** The words of the app are `app`, beside the card that shows them. */
+    companion object
+}

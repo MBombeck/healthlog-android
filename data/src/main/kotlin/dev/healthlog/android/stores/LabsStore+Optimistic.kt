@@ -7,16 +7,16 @@ import dev.healthlog.android.models.labs.LabResultCreate
 import dev.healthlog.android.models.labs.LabResultDTO
 import dev.healthlog.android.models.labs.LabResultPatch
 import dev.healthlog.android.models.records.over
+import dev.healthlog.android.repositories.OutboxQueue
+import dev.healthlog.android.repositories.makeProvisionalEntityID
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.iso8601
-import java.util.Locale
-import java.util.UUID
 
 // Rows for what waits in the outbox. Their id is the app's, and nothing judges
 // the value: only the server does. The next load puts the real ones in their place.
 
 /** Made before the write and sent along with the waiting row: that is how a later change of the record finds the real one. */
-internal fun optimisticID(): String = "optimistic-${UUID.randomUUID().toString().uppercase(Locale.ROOT)}"
+internal fun optimisticID(): String = OutboxQueue.makeProvisionalEntityID()
 
 internal fun LabsStore.optimisticLab(from: LabResultCreate, id: String): LabResultDTO {
     val now = iso8601(HLClock.now())

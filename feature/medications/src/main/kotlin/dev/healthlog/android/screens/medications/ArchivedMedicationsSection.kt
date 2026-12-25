@@ -6,6 +6,7 @@ import dev.healthlog.android.designsystem.SyncActivityCopy
 import dev.healthlog.android.designsystem.localizedString
 import dev.healthlog.android.models.Medication
 import dev.healthlog.android.models.courseHasEnded
+import dev.healthlog.android.models.shownDose
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.localized
 import java.time.Instant
@@ -43,7 +44,7 @@ fun ArchivedMedicationsSection(
             if (ArchivedMedicationsSection.endedCourseOnly(medication)) {
                 MedicationCourseBadge.Ended.title
             } else {
-                medication.archivedAt?.let { ArchivedMedicationsSection.relativeArchiveLabel(it, relativeTo = HLClock.now()) } ?: medication.dose
+                medication.archivedAt?.let { ArchivedMedicationsSection.relativeArchiveLabel(it, relativeTo = HLClock.now()) } ?: medication.shownDose
             }
         },
         action = { medication ->

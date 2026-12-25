@@ -119,6 +119,16 @@ class MedicationsScreenCapture(variant: CaptureVariant) : ScreenCapture(variant)
         waitForTag("med.intake_form.outcome")
     }
 
+    /** The doses of the day could not be read: the form says that it does not know, and does not call it an extra dose. */
+    @Test
+    fun intakeFormUnresolved() = list("med-intake-form-unresolved") { world ->
+        world.historyIsDown = true
+        onNode(hasContentDescription(localized("med.dose.action.take"), substring = true).and(hasClickAction()).and(hasAnyAncestor(hasTestTag("medications.card.nap"))))
+            .performScrollTo().performTouchInput { longClick() }
+        onNode(hasText(localized("med.card.action.deviating_dose"))).performClick()
+        waitFor { onAllNodes(hasText(localized("med.intake_form.unresolved"))).fetchSemanticsNodes().isNotEmpty() }
+    }
+
     @Test
     fun detail() = page("25a-med-detail-top")
 

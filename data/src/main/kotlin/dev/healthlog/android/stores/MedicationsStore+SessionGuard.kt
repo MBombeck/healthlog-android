@@ -91,8 +91,9 @@ internal suspend fun MedicationsStore.finishIntakeTakenBack(
     }
     onIntakesDidChange?.invoke()
     swr?.let {
-        // Written and not cleared: a cleared list flashes empty.
-        if (gone.isNotEmpty()) writeTodayThrough(it)
+        // Written and not cleared: a cleared list flashes empty. And always written: the stored list has the dose as
+        // taken, a read shows it first, and the next tap would find nothing to do.
+        writeTodayThrough(it)
         if (!authenticatedEffectIsCurrent(sessionLease)) return
         it.invalidate(intakeSiblingKeys)
         if (!authenticatedEffectIsCurrent(sessionLease)) return
@@ -102,10 +103,17 @@ internal suspend fun MedicationsStore.finishIntakeTakenBack(
 
 internal fun MedicationsStore.readTodayAfterDelete(): Job = Task { load(force = true) }
 
-/** What waited was refused. Today is read again, and a page that shows the write as done reads its history again too. */
-internal fun MedicationsStore.readAfterQueueRefusal(): Job {
-    refusedFromQueue += 1
-    return readTodayAfterDelete()
+/**
+ * The outbox settled a dose, however it ended. A tap during the read makes its
+ * answer an older one, so it is read once more, three times at most.
+ */
+internal suspend fun MedicationsStore.readTodayAfterOutbox() {
+    dosesSettledByOutbox += 1
+    repeat(3) {
+        val generation = mutationGeneration
+        load(force = true)
+        if (generation == mutationGeneration) return
+    }
 }
 
 /** A refused mark. Where somebody took the dose before, the row shows that one and not an open dose. A dose on another slot says nothing about this one. */

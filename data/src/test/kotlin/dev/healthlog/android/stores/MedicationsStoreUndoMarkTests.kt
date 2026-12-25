@@ -7,6 +7,7 @@ import dev.healthlog.android.designsystem.IcuFormats
 import dev.healthlog.android.models.IntakeStatus
 import dev.healthlog.android.models.MedicationIntake
 import dev.healthlog.android.repositories.MedicationsRepository
+import dev.healthlog.android.repositories.OutboxKind
 import dev.healthlog.android.services.MedicationTakeInstant
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.InMemoryUserDefaults
@@ -25,7 +26,6 @@ import kotlinx.coroutines.test.setMain
 import kotlinx.coroutines.withContext
 import org.junit.After
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
@@ -104,8 +104,8 @@ class MedicationsStoreUndoMarkTests {
         assertEquals(MedicationsStore.WriteOutcome.Success, outcome)
         val token = checkNotNull(undo)
         assertEquals(IntakeStatus.pending, (token.kind as MedicationsStore.IntakeMarkUndo.Kind.RealIntake).snapshot.status)
-        assertEquals("intake-1", token.serverRowID)
-        assertNotNull(token.idempotencyKey)
+        assertEquals("intake-1", token.mark.rowId)
+        assertTrue(token.mark.writeKey.isNotEmpty())
 
         store.undoIntakeMark(token)
         assertEquals(listOf(IntakeStatus.pending), store.states())
@@ -117,7 +117,7 @@ class MedicationsStoreUndoMarkTests {
     }
 
     @Test
-    fun `the undo of a dose that still waits takes it out of the queue`() = onMain {
+    fun `the undo of a dose that got no answer takes it out of the queue, and asks the server for it later`() = onMain {
         val store = store()
         reachable = false
         val (outcome, undo) = store.markIntakeQuickReturningUndo("intake-1", IntakeStatus.taken, now)
@@ -125,7 +125,7 @@ class MedicationsStoreUndoMarkTests {
         assertEquals(1, world.outbox.snapshot().size)
         store.undoIntakeMark(checkNotNull(undo))
         assertEquals(listOf(IntakeStatus.pending), store.states())
-        assertEquals("it must never be sent again", 0, world.outbox.snapshot().size)
+        assertEquals("it must never be sent again", listOf(OutboxKind.undoUnansweredIntake), world.outbox.snapshot().map { it.kind })
         assertEquals(0, sent("DELETE").size)
     }
 

@@ -67,8 +67,8 @@ object MedicationIntakeForm {
 
     fun countNearTitle(slot: IntakeSlotAttribution.Slot): String = localized("med.intake_form.count_near", clock(slot))
 
-    /** For which dose it counts, in words. Null where there is nothing to say. */
-    fun line(`for`: IntakeSlotAttribution): String? = when (`for`) {
+    /** For which dose it counts, in words. */
+    fun line(`for`: IntakeSlotAttribution): String = when (`for`) {
         is IntakeSlotAttribution.Counted -> localized("med.intake_form.counts_for", clock(`for`.slot))
         is IntakeSlotAttribution.Late -> localized("med.intake_form.counts_for_late", clock(`for`.slot))
         is IntakeSlotAttribution.Skip -> localized("med.intake_form.skips", clock(`for`.slot))
@@ -76,8 +76,9 @@ object MedicationIntakeForm {
             val near = `for`.near
             if (near == null) localized("med.intake_form.extra_dose") else localized("med.intake_form.extra_dose_not_for", clock(near))
         }
+        IntakeSlotAttribution.NoSlot -> localized("med.intake_form.skip_unknown")
         // Not known is not said to be an extra dose.
-        IntakeSlotAttribution.NoSlot, IntakeSlotAttribution.Unresolved -> null
+        IntakeSlotAttribution.Unresolved -> localized("med.intake_form.unresolved")
     }
 
     internal fun capped(dose: String): String {
@@ -118,6 +119,9 @@ private class IntakeFormState(val store: MedicationsStore, val preselectedMedica
     /** A day without an open dose has none to skip. */
     val canSkip: Boolean get() = (daySlots as? IntakeSlotAttribution.DaySlots.Known)?.slots?.isNotEmpty() == true
 
+    /** Nothing is said about a day that is still being read. */
+    val isLoading: Boolean get() = daySlots == IntakeSlotAttribution.DaySlots.Loading
+
     /** The person's word, also while the doses of the day are not known. iOS 1.7 then takes it for a dose taken. */
     val isSkipped: Boolean get() = outcome == MedicationIntakeForm.Outcome.skipped
     val attribution: IntakeSlotAttribution
@@ -125,7 +129,7 @@ private class IntakeFormState(val store: MedicationsStore, val preselectedMedica
 
     /** Not before the doses of the day are read or given up on, and a skip only with the dose it skips. */
     val canSave: Boolean
-        get() = medication != null && !isSaving && daySlots != IntakeSlotAttribution.DaySlots.Loading &&
+        get() = medication != null && !isSaving && !isLoading &&
             (!isSkipped || attribution is IntakeSlotAttribution.Skip)
     val configuredDose: String get() = medication?.let { IntakeSlotAttribution.configuredDose(it, attribution) }.orEmpty()
     val isDirty: Boolean get() = outcome != MedicationIntakeForm.Outcome.taken || doseOverride != null || !countNear
@@ -276,7 +280,7 @@ private fun IntakeFormState.OutcomeSection() = Section {
 @Composable
 private fun IntakeFormState.TimeSection() {
     val now = HLClock.now()
-    val line = if (isSkipped) MedicationIntakeForm.line(attribution) else null
+    val line = if (isSkipped && !isLoading) MedicationIntakeForm.line(attribution) else null
     Section(footer = attributionFooter(line)) {
         // Not older than the server takes, and not ahead: a dose is not logged before it is taken.
         DatePicker(
@@ -294,7 +298,7 @@ private fun IntakeFormState.TimeSection() {
 private fun IntakeFormState.DoseSection() = Section(footer = {
     Column(verticalArrangement = Arrangement.spacedBy(HLSpace.xs)) {
         Text(localizedString("med.intake_form.dose_hint"), HLTextRole.note)
-        if (attribution.nearSlot == null) MedicationIntakeForm.line(attribution)?.let { AttributionLine(it) }
+        if (attribution.nearSlot == null && !isLoading) AttributionLine(MedicationIntakeForm.line(attribution))
     }
 }) {
     HLFormField(localizedString("med.intake_form.dose")) {

@@ -8,13 +8,15 @@ import dev.healthlog.android.repositories.IntakeAnsweredSlot
 import dev.healthlog.android.repositories.IntakeWriteRefusal
 import dev.healthlog.android.repositories.MedicationAlreadyTaken
 import dev.healthlog.android.repositories.ReminderIntakeReceipt
-import dev.healthlog.android.repositories.SeenIntake
+import dev.healthlog.android.repositories.TakeBack
+import dev.healthlog.android.repositories.UnansweredIntake
 import dev.healthlog.android.repositories.recordFromReminderReturningReceipt
-import dev.healthlog.android.repositories.takeBackOwnDose
+import dev.healthlog.android.repositories.serverChecksEdits
+import dev.healthlog.android.repositories.undo
+import dev.healthlog.android.repositories.waitingMark
 import dev.healthlog.android.services.AuthenticatedSessionLease
 import dev.healthlog.android.services.IdempotencyKey
 import dev.healthlog.android.services.MedicationTakeInstant
-import dev.healthlog.android.stores.MedicationsStore.IntakeMarkUndo
 import dev.healthlog.android.stores.MedicationsStore.WriteOutcome
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.HLError
@@ -31,19 +33,13 @@ import kotlinx.coroutines.CancellationException
 // the slot, as a dose without a row always did, and a dose somebody took
 // meanwhile stays and is told.
 
-// inlined: markUndoRePosts: undoMarkOnOpenRow, where only a skip is written again
-// inlined: withdrawQueuedTake: takeBackOwnDose in MedicationsRepository+SeenIntakes
+// inlined: markUndoRePosts: saysMoreThanOpen
 
-/** What a mark left: the key it went out under, and the row the server answered with. */
+/** What a mark left. */
 internal data class RealIntakeMarkReceipt(
     val outcome: WriteOutcome,
-    /** Null when nothing was written, for a second tap or a row that is gone. */
-    val writeKey: String? = null,
-    val saved: ReminderIntakeReceipt? = null,
-    /** False when the dose certainly never left this device. */
-    val mayHaveLanded: Boolean = true,
-    /** What the dose said when it went out. */
-    val sent: SeenIntake? = null,
+    /** What its undo has to prove. Null when nothing was written, for a second tap, a row that is gone and "later". */
+    val mark: UnansweredIntake? = null,
 )
 
 internal suspend fun MedicationsStore.markRealIntake(
@@ -105,7 +101,10 @@ private suspend fun MedicationsStore.answer(
     val marked = if (leavesSlotOpen) original else MedicationsStore.optimisticMarkRow(original, status, takenAt)
     showInToday(marked)
     val writeKey = IdempotencyKey()
-    val sent = SeenIntake(scheduledFor = slot, takenAt = takenAt.takeIf { status == IntakeStatus.taken }, skipped = status == IntakeStatus.skipped)
+    val mark = MedicationsStore.ownMark(original.medicationId, status, slot, takenAt, writeKey.raw)
+    // What the row said is written back only where the server refuses that once the row has changed, and only to a row this mark was on.
+    val before = UnansweredIntake.Before(original, clearsSite = status == IntakeStatus.taken && injectionSite != null)
+        .takeIf { original.saysMoreThanOpen && repo.serverChecksEdits && !leavesSlotOpen }
     return try {
         val receipt = repo.recordFromReminderReturningReceipt(
             medicationId = original.medicationId,
@@ -130,7 +129,7 @@ private suspend fun MedicationsStore.answer(
         onIntakesDidChange?.invoke()
         if (!isAnswered) readTodayAfterDelete()
         scheduleComplianceRefresh(original.medicationId, sessionLease)
-        RealIntakeMarkReceipt(WriteOutcome.Success, writeKey.raw, receipt, sent = sent)
+        RealIntakeMarkReceipt(WriteOutcome.Success, mark.copy(before = before.takeIf { isAnswered }).answered(receipt?.rowID, receipt?.syncVersion))
     } catch (cancellation: CancellationException) {
         throw cancellation
     } catch (failure: Exception) {
@@ -139,7 +138,7 @@ private suspend fun MedicationsStore.answer(
         val err = already?.notice ?: IntakeWriteRefusal.explained(failure.asHLError())
         error = err
         if (err.shouldPersistToOutbox) {
-            return RealIntakeMarkReceipt(WriteOutcome.Queued, writeKey.raw, mayHaveLanded = !err.neverLeftTheDevice, sent = sent)
+            return RealIntakeMarkReceipt(WriteOutcome.Queued, mark.copy(before = before))
         }
         settleRefusedMark(original.id, original, already)
         RealIntakeMarkReceipt(WriteOutcome.Failed(err))
@@ -163,14 +162,14 @@ private suspend fun MedicationsStore.snooze(original: MedicationIntake, now: Ins
         }
         onIntakesDidChange?.invoke()
         scheduleComplianceRefresh(original.medicationId, sessionLease)
-        RealIntakeMarkReceipt(WriteOutcome.Success, writeKey.raw)
+        RealIntakeMarkReceipt(WriteOutcome.Success)
     } catch (cancellation: CancellationException) {
         throw cancellation
     } catch (failure: Exception) {
         if (!authenticatedEffectIsCurrent(sessionLease)) return RealIntakeMarkReceipt(WriteOutcome.Failed(HLError.Canceled))
         val err = failure.asHLError()
         error = err
-        if (err.shouldPersistToOutbox) return RealIntakeMarkReceipt(WriteOutcome.Queued, writeKey.raw)
+        if (err.shouldPersistToOutbox) return RealIntakeMarkReceipt(WriteOutcome.Queued)
         settleRefusedMark(original.id, original, already = null)
         RealIntakeMarkReceipt(WriteOutcome.Failed(err))
     }
@@ -231,39 +230,52 @@ internal fun MedicationsStore.Companion.optimisticMarkRow(original: MedicationIn
 internal fun MedicationsStore.takeInstant(slot: Instant, now: Instant): Instant =
     MedicationTakeInstant.takenAt(slot = slot, now = now, defaults = contract.capabilityDefaults)
 
-/** One at a time: the figure after the last mark is the one that counts. */
+/** One after the other. Cancelling the one before lost the figure of another medication, and of the same one too while it was being asked. */
 internal fun MedicationsStore.scheduleComplianceRefresh(`for`: String, sessionLease: AuthenticatedSessionLease) {
-    complianceRefreshTask?.cancel()
-    complianceRefreshTask = Task { refreshCardComplianceSnapshot(`for`, sessionLease) }
+    val prior = complianceRefreshTask
+    complianceRefreshTask = Task {
+        prior?.join()
+        refreshCardComplianceSnapshot(`for`, sessionLease)
+    }
 }
 
-/** Without a connection nothing left. After a timeout or a failure of a proxy the server may have it all the same. */
-internal val HLError.neverLeftTheDevice: Boolean
-    get() = this == HLError.Offline || this == HLError.Network(HLError.Underlying.DnsFailure)
+/** What an undo has to prove of a mark. */
+internal fun MedicationsStore.Companion.ownMark(medicationId: String, status: IntakeStatus, slotAt: Instant, takenAt: Instant, writeKey: String): UnansweredIntake =
+    UnansweredIntake(
+        medicationId = medicationId, writeKey = writeKey, slotAt = slotAt,
+        takenAt = takenAt.takeIf { status == IntakeStatus.taken }, skipped = status == IntakeStatus.skipped,
+    )
+
+/** An open or missed dose is open again once the mark is gone. These three say something the server has to be told. */
+private val MedicationIntake.saysMoreThanOpen: Boolean
+    get() = status == IntakeStatus.taken || status == IntakeStatus.skipped || status == IntakeStatus.snoozed
 
 // MARK: - Undo
 
 /**
- * The mark of a row is taken back like any other dose of this device: out of
- * the outbox, or the row it wrote is deleted. The server cannot be told "open
- * again", which 1.7.0 tried and was refused, with the dose standing on the
- * server and open on the page. A dose that was skipped before is skipped again.
- * When the server refuses, because somebody changed it since, the dose stands.
+ * **The undo of a take or skip on a row of the list.** The row shows [snapshot]
+ * at once, exactly as it was, a "later" that still runs with its old end. The
+ * server goes back only where the row is what this tap wrote: to an open dose
+ * by a delete, to anything it said before by an edit that names the version.
+ * A server that does not check the version is not told by the row what to say
+ * again, so there the dose is opened and a skip recorded once more by its slot.
  */
-internal suspend fun MedicationsStore.undoMarkOnOpenRow(snapshot: MedicationIntake, token: IntakeMarkUndo, sessionLease: AuthenticatedSessionLease) {
-    val rowID = token.serverRowID ?: snapshot.id
+internal suspend fun MedicationsStore.undoOwnMark(mark: UnansweredIntake, snapshot: MedicationIntake, sessionLease: AuthenticatedSessionLease) {
+    val restores = mark.before != null
+    // The mark and its undo both moved the version of the row on.
+    val shown = if (snapshot.saysMoreThanOpen) snapshot.copy(syncVersion = null) else snapshot
+    // One write for each dose at a time, like a mark.
+    if (restores && claimMark(shown.id, shown.status) is MarkClaim.Settled) return
+    var undone: TakeBack? = null
+    var outcome: WriteOutcome = WriteOutcome.Queued
+    val rowID = mark.rowId ?: shown.id
     val marked = todayIntakes.firstOrNull { it.id == rowID }
-    // Taking the dose ended its snooze on the server. Taken back it is open and nothing more.
-    val open = if (snapshot.status == IntakeStatus.snoozed) snapshot.copy(status = IntakeStatus.pending, snoozedUntil = null) else snapshot
-    showTakenBack(rowID, open)
-    val outcome = try {
-        val reachedTheServer = repo.takeBackOwnDose(
-            snapshot.medicationId, token.serverRowID, token.syncVersion, writeKey = token.idempotencyKey, sent = token.sent,
-            mayHaveLanded = token.mayHaveLanded,
-        )
+    try {
+        showTakenBack(rowID, shown)
+        undone = repo.undo(mark)
         sessionLease.requireCurrent()
+        if (undone == TakeBack.done) outcome = WriteOutcome.Success
         error = null
-        if (reachedTheServer) WriteOutcome.Success else WriteOutcome.Queued
     } catch (cancellation: CancellationException) {
         throw cancellation
     } catch (failure: Exception) {
@@ -271,33 +283,62 @@ internal suspend fun MedicationsStore.undoMarkOnOpenRow(snapshot: MedicationInta
         val err = failure.asHLError()
         error = err
         if (!err.shouldPersistToOutbox) {
-            if (marked != null) todayIntakes = todayIntakes.map { if (it.id == open.id) marked else it }
+            outcome = WriteOutcome.Failed(err)
+            if (marked != null) todayIntakes = todayIntakes.map { if (it.id == shown.id) marked else it }
             onIntakesDidChange?.invoke()
             explainIfChangedSinceSeen(err)
-            return refreshCardComplianceSnapshot(snapshot.medicationId, sessionLease)
+            return refreshCardComplianceSnapshot(shown.medicationId, sessionLease)
         }
-        // The delete waits in the outbox. The dose is open meanwhile.
-        WriteOutcome.Queued
+        // The undo waits in the outbox. The page shows the dose as before meanwhile.
+    } finally {
+        if (restores) endMark(shown.id, outcome = outcome)
     }
-    if (open.status == IntakeStatus.skipped) {
-        skipAgain(open, writeKey = token.idempotencyKey, sessionLease = sessionLease)
-    } else {
-        finishReopenedRow(open, outcome, writeKey = token.idempotencyKey, sessionLease = sessionLease)
+    if (shown.saysMoreThanOpen) {
+        forgetOwnWrite(mark.writeKey)
+        showAgain(shown, sessionLease)
+        if (!authenticatedEffectIsCurrent(sessionLease)) return
+        // Before anything reads: the stored list still has the mark.
+        swr?.let { writeTodayThrough(it) }
+        if (!authenticatedEffectIsCurrent(sessionLease)) return
     }
-    refreshCardComplianceSnapshot(snapshot.medicationId, sessionLease)
+    when {
+        !restores && shown.status == IntakeStatus.skipped && undone != TakeBack.neverSent -> skipAgain(shown, sessionLease)
+        // Its new version, and its new id where the server moved it back.
+        restores && shown.status != IntakeStatus.snoozed && outcome == WriteOutcome.Success -> readTodayAfterDelete()
+        else -> finishReopenedRow(shown, outcome, writeKey = mark.writeKey, sessionLease = sessionLease)
+    }
+    refreshCardComplianceSnapshot(shown.medicationId, sessionLease)
 }
 
-/** The row that said so went with the dose. By the slot, so a dose taken elsewhere meanwhile stays. */
-private suspend fun MedicationsStore.skipAgain(row: MedicationIntake, writeKey: String?, sessionLease: AuthenticatedSessionLease) {
-    forgetOwnWrite(writeKey)
+/**
+ * A row as it was. Its own write is noted once more while that still waits: the
+ * mark that is taken back had taken the place of the note.
+ */
+internal suspend fun MedicationsStore.showAgain(before: MedicationIntake, sessionLease: AuthenticatedSessionLease) {
+    val waiting = repo.waitingMark(before.medicationId, before.slot)
+    if (!authenticatedEffectIsCurrent(sessionLease)) return
+    if (todayIntakes.any { it.id == before.id }) {
+        showInToday(before)
+    } else {
+        bumpMutationGeneration()
+        todayIntakes = todayIntakes + before
+        onIntakesDidChange?.invoke()
+    }
+    if (waiting == null || before.status == IntakeStatus.snoozed) return
+    noteOwnMark(before, before.status, before.takenAt ?: before.scheduledAt, writeKey = waiting.writeKey, awaitsUpload = true)
+}
+
+/** The row that said so went with the dose. By the slot, so a dose taken elsewhere meanwhile stays, and behind an undo that still waits. */
+private suspend fun MedicationsStore.skipAgain(row: MedicationIntake, sessionLease: AuthenticatedSessionLease) {
     try {
         repo.recordFromReminderReturningReceipt(medicationId = row.medicationId, scheduledFor = row.slot, status = IntakeStatus.skipped)
     } catch (cancellation: CancellationException) {
         throw cancellation
     } catch (failure: Exception) {
         if (!authenticatedEffectIsCurrent(sessionLease)) return
-        error = (failure as? MedicationAlreadyTaken)?.notice ?: failure.asHLError()
-        readTodayAfterRefusal()
+        val err = (failure as? MedicationAlreadyTaken)?.notice ?: failure.asHLError()
+        error = err
+        if (!err.shouldPersistToOutbox) readTodayAfterRefusal()
         return
     }
     swr?.invalidate(listOf(todayIntakesKey) + intakeSiblingKeys)
@@ -317,4 +358,6 @@ private fun MedicationsStore.showTakenBack(rowID: String, open: MedicationIntake
 }
 
 // omitted: OverTake, always, asShown, never: a take stands until the person marks that row, and the server is asked first
-// omitted: keyIsOnRow: the undo of a skip on the server names the row itself
+// omitted: endSnooze: "later" records nothing and offers no undo; ringing earlier is one tap on the row
+// inlined: replaceTodayRow: showInToday, showTakenBack
+// inlined: sendUndo: undoOwnMark

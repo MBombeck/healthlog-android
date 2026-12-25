@@ -29,6 +29,8 @@ import kotlinx.serialization.json.jsonPrimitive
  *   day (`attribute-intake.ts` with the archived plans);
  * - a delete checks the version and the key it is given, also of a row that is
  *   deleted already (`delete-intake-event.ts`), and it is not idempotent;
+ * - an edit writes unchecked, unless the server has `medication.edit-precondition`
+ *   and is told the version the person saw; the word `status` in it means nothing;
  * - before 1.49 (read at v1.48.5) every slot is written over, the bulk route
  *   files a dose that was taken by its time alone and never by the slot it names
  *   (`entry-attribution.ts`), and "extra" is not known (`record-intake/attribution.ts`).
@@ -58,6 +60,7 @@ class DoseServer(
         val key: String? = null,
         val version: Int = 0,
         val deleted: Boolean = false,
+        val snoozedUntil: Instant? = null,
     ) {
         /** `holds-take.ts`: one the server recorded by itself gives way to the person. */
         val holdsTake: Boolean get() = takenAt != null && !skipped && !autoRecorded
@@ -99,6 +102,12 @@ class DoseServer(
     @Synchronized
     fun skippedElsewhere(slot: Instant) {
         onto(slot, Write(takenAt = null, skipped = true, key = null, via = "WEB"))
+    }
+
+    /** "Later", on an open dose. */
+    @Synchronized
+    fun snoozedElsewhere(slot: Instant, until: Instant) {
+        change(checkNotNull(at(slot)).id) { it.copy(snoozedUntil = until) }
     }
 
     /** One more dose, on no slot. */
@@ -172,6 +181,8 @@ class DoseServer(
     private fun Row.written(write: Write) = copy(
         takenAt = write.takenAt, skipped = write.skipped, autoRecorded = false, key = write.key ?: key,
         takenVia = if (write.takenAt != null) write.via else takenVia,
+        // A recorded dose quiets the snooze of its medication.
+        snoozedUntil = snoozedUntil.takeIf { write.takenAt == null },
     )
 
     private fun insert(at: Instant, write: Write): Row = Row(newId(), at).written(write).also { rows += it }
@@ -256,7 +267,11 @@ class DoseServer(
         return when (json.text("status")) {
             "taken" -> data(bare(change(row.id) { it.copy(takenAt = json.instant("takenAt") ?: now(), skipped = false, takenVia = "APP") }))
             "skipped" -> data(bare(change(row.id) { it.copy(takenAt = null, skipped = true) }))
-            "snoozed" -> data(bare(row)).also { snoozes += json.instant("snoozedUntil") }
+            "snoozed" -> {
+                val until = json.instant("snoozedUntil")
+                snoozes += until
+                data(bare(change(row.id) { it.copy(snoozedUntil = until ?: (now() + Duration.ofMinutes(30))) }))
+            }
             else -> refusal(422, "validation")
         }
     }
@@ -264,6 +279,13 @@ class DoseServer(
     /** `PUT …/intake/{eventId}`: a correction, by the row as well. */
     private fun edit(id: String, json: JsonObject): Reply {
         val row = live.firstOrNull { it.id == id } ?: return refusal(404, "medications.notFound")
+        val expected = json.text("expectedSyncVersion")?.toInt()
+        if (EDIT_CHECK in features && expected != null && expected != row.version) return refusal(409, "medications.intake.changedSinceSeen")
+        json.instant("scheduledFor")?.takeIf { it != row.scheduledFor }?.let { slot ->
+            val takenAt = if ("takenAt" in json) json.instant("takenAt") else row.takenAt
+            change(id) { it.copy(deleted = true) }
+            return data(bare(checkNotNull(onto(slot, Write(takenAt, json.flag("skipped"), null, row.takenVia ?: "APP")).row)))
+        }
         json.instant("forceSlotInstant")?.let { pin ->
             val slot = slotNear(pin) ?: return refusal(422, "medications.intake.force_slot.invalid")
             if (live.any { it.id != id && it.scheduledFor == slot && it.holdsAnswer }) return refusal(422, "medications.intake.force_slot.occupied")
@@ -325,15 +347,16 @@ class DoseServer(
     }
 
     private fun today(row: Row): String {
-        val status = if (row.skipped) "skipped" else if (row.takenAt != null) "taken" else "pending"
+        val snoozedUntil = row.snoozedUntil?.takeIf { it > now() && row.takenAt == null && !row.skipped }
+        val status = if (row.skipped) "skipped" else if (row.takenAt != null) "taken" else if (snoozedUntil != null) "snoozed" else "pending"
         val slot = row.scheduledFor.takeIf { it in slots }
         val state = when {
-            status != "pending" -> status
+            status == "taken" || status == "skipped" -> status
             now() < row.scheduledFor - opens -> "upcoming"
             else -> "due"
         }
         val window = if (slot == null) "" else ""","dueAt":"${slot - opens}","overdueSince":"${slot + Duration.ofHours(1)}","missedAfter":"${slot + Duration.ofHours(6)}""""
-        return """{"id":"${row.id}","medicationId":"$medicationId","scheduledAt":"${row.scheduledFor}","takenAt":${row.takenAt.json},"status":"$status",""" +
+        return """{"id":"${row.id}","medicationId":"$medicationId","scheduledAt":"${row.scheduledFor}","takenAt":${row.takenAt.json},"status":"$status","snoozedUntil":${snoozedUntil.json},""" +
             """"syncVersion":${row.version},"takenVia":${row.takenVia.takeIf { row.takenAt != null }.json},"state":"$state","slotInstant":${slot.json}$window}"""
     }
 
@@ -347,6 +370,12 @@ class DoseServer(
 
     companion object {
         val ALL = setOf("medication.already-taken", "medication.bulk-already-taken", "medication.undo-precondition", "medication.dose-state")
+
+        /** Said by no server yet that lacks the check. */
+        const val EDIT_CHECK = "medication.edit-precondition"
+
+        /** The server to come. */
+        val NEXT = ALL + setOf(EDIT_CHECK, "medication.status-already-taken")
 
         private val Any?.json: String get() = if (this == null) "null" else "\"$this\""
         private fun JsonObject.text(name: String): String? = get(name)?.takeUnless { it is JsonNull }?.jsonPrimitive?.contentOrNull

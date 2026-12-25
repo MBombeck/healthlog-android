@@ -1,9 +1,9 @@
 package dev.healthlog.android.stores
 
+import dev.healthlog.android.designsystem.HLTimeFormat
 import dev.healthlog.android.models.InjectionSite
 import dev.healthlog.android.models.IntakeStatus
 import dev.healthlog.android.models.MedicationIntake
-import dev.healthlog.android.designsystem.HLTimeFormat
 import dev.healthlog.android.repositories.IntakeUndoPrecondition
 import dev.healthlog.android.repositories.MedicationAlreadyTaken
 import dev.healthlog.android.services.AuthenticatedSessionLease
@@ -22,7 +22,7 @@ import dev.healthlog.android.widgetshared.MedicationDoseWords
 import java.time.Instant
 import kotlin.math.abs
 
-// inlined: ownWriteKey: idempotencyKey of IntakeMarkUndo, which a mark of a row carries as well
+// inlined: ownWriteKey: the mark of IntakeMarkUndo
 
 /** Marks a dose and offers to take it back. */
 suspend fun MedicationsStore.markIntakeQuickUndoable(
@@ -147,6 +147,7 @@ internal suspend fun MedicationsStore.reportChangedSinceSeen(): WriteOutcome {
     val notice = IntakeUndoPrecondition.changedSinceSeenNotice
     error = notice
     swr?.invalidate(listOf(todayIntakesKey) + intakeSiblingKeys)
+    readTodayAfterRefusal()
     return WriteOutcome.Failed(notice)
 }
 
@@ -167,13 +168,23 @@ private suspend fun MedicationsStore.intakeIsGoneFromToday(
     takenBack: IntakeTakenBack,
     sessionLease: AuthenticatedSessionLease,
 ): Boolean {
+    val generation = mutationGeneration
     if (todayIntakes.none { it.id == eventId }) return false
     val fresh = tryOrNull { repo.todayIntakes() } ?: return false
     if (!authenticatedEffectIsCurrent(sessionLease) || fresh.any { it.id == eventId }) return false
+    val isLatest = generation == mutationGeneration
     bumpMutationGeneration()
     forgetTake(takenBack, slotAt = takenBack.slotAt)
-    todayIntakes = fresh
-    contract.todayListDay = accountDayKey
+    if (isLatest) {
+        // Own writes that still wait stay on the page.
+        todayIntakes = MedicationsStore.foldingResolvedDoses(
+            resolvedDoseLedger.read(), into = fresh, asOf = MedicationsStore.ledgerCutoff(HLClock.now()), listAsOf = null, reopenings = resolvedDoseLedger.reopenings(),
+        )
+        contract.todayListDay = accountDayKey
+    } else {
+        // Another dose was marked during the read. This answer does not know it, so it speaks for the one row only.
+        todayIntakes = todayIntakes.filter { it.id != eventId }
+    }
     onIntakesDidChange?.invoke()
     swr?.let {
         writeTodayThrough(it)

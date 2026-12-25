@@ -261,7 +261,7 @@ class LogoutClearTest {
                 store.lastComplianceFanoutAt = now
                 store.lastFreshTodayIntakesAt = now
                 store.recordForegroundLoad(at = now)
-                store.refusedFromQueue = 1
+                store.dosesSettledByOutbox = 1
             },
             clear = { store -> onMain { store.clearOnLogout() } },
             kept = mapOf(

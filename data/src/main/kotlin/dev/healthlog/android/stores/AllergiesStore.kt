@@ -10,12 +10,13 @@ import dev.healthlog.android.models.records.AllergyPatch
 import dev.healthlog.android.models.records.AllergyStatus
 import dev.healthlog.android.models.records.AllergyType
 import dev.healthlog.android.repositories.AllergiesRepository
+import dev.healthlog.android.repositories.OutboxQueue
+import dev.healthlog.android.repositories.makeProvisionalEntityID
 import dev.healthlog.android.services.HLLog
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.HLError
 import dev.healthlog.android.util.Task
 import dev.healthlog.android.util.iso8601
-import java.util.UUID
 import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
@@ -59,7 +60,7 @@ class AllergiesStore(private val repository: AllergiesRepository, private val un
     suspend fun create(body: AllergyCreate): AllergyDTO? {
         lastError = null
         // The id is made up here and goes with the waiting row: a later change of the record finds the real one by it.
-        val clientEntityId = "optimistic-${UUID.randomUUID().toString().uppercase()}"
+        val clientEntityId = OutboxQueue.makeProvisionalEntityID()
         return try {
             val created = repository.create(body, clientEntityId = clientEntityId)
             load()

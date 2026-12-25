@@ -61,8 +61,8 @@ suspend fun MedicationsStore.daySlots(medicationId: String, day: Instant): List<
     val calendar = Calendar(profileTimeZone)
     val start = calendar.startOfDay(day)
     val end = calendar.dateByAddingDays(1, to = start)
-    val ledger = tryOrNull { repo.doseHistory(medicationID = medicationId, from = start, to = end.addingTimeInterval(-1.0)) } ?: return null
-    return IntakeSlotAttribution.openDaySlots(ledger.rows)
+    val ledger = tryOrNull { repo.doseHistory(medicationID = medicationId, from = start, to = end.addingTimeInterval(-1.0), withEarlierSlots = true) } ?: return null
+    return IntakeSlotAttribution.openDaySlots(ledger)
 }
 
 /** The same for the form, which has to tell "none" from "not known". Nobody waits for it longer than two seconds. */

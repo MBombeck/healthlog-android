@@ -14,7 +14,6 @@ import dev.healthlog.android.models.serverEndsCourseNow
 import dev.healthlog.android.repositories.IntakeWriteRefusal
 import dev.healthlog.android.repositories.MedicationAlreadyTaken
 import dev.healthlog.android.repositories.MedicationsRepository
-import dev.healthlog.android.repositories.SeenIntake
 import dev.healthlog.android.repositories.endCourse
 import dev.healthlog.android.repositories.listLayout
 import dev.healthlog.android.repositories.recordFromReminderReturningReceipt
@@ -102,7 +101,8 @@ suspend fun MedicationsStore.archive(id: String, now: Instant = HLClock.now()): 
     val sessionLease = captureAuthenticatedSessionLease() ?: return canceled
     val original = medications.firstOrNull { it.id == id } ?: return WriteOutcome.Failed(HLError.Unknown("Medication not found"))
     bumpMutationGeneration()
-    medications = medications.map { if (it.id == id) archiving(original, at = now) else it }
+    val archived = archiving(original, at = now)
+    medications = medications.map { if (it.id == id) archived else it }
     swr?.let {
         it.writeThrough(CacheKey.MedicationsList, medications)
         if (!authenticatedEffectIsCurrent(sessionLease)) return canceled
@@ -112,12 +112,14 @@ suspend fun MedicationsStore.archive(id: String, now: Instant = HLClock.now()): 
     reconcileSpeziSchedulerIfAvailable()
     undoCoordinator?.enqueue(message = localized("undo.medication.archived")) {
         if (!sessionLease.isCurrent()) return@enqueue
-        // One that still waits on the phone is taken back there, and the row stands as it was; one the server has is reversed.
-        if (repo.withdrawQueuedArchive(id)) {
-            if (sessionLease.isCurrent()) putBack(original, sessionLease)
-        } else {
-            unarchive(id)
-        }
+        val neverSent = repo.withdrawQueuedArchive(id)
+        if (!sessionLease.isCurrent()) return@enqueue
+        // The row stands as it was at once. One the server has, or may have, is switched on again, which waits without a connection.
+        putBack(original, sessionLease)
+        // One that was off before stays off: the archiving changed nothing.
+        if (neverSent || !original.active || !sessionLease.isCurrent()) return@enqueue
+        // Refused: the server still has it in the archive.
+        if (unarchive(id) is WriteOutcome.Failed && sessionLease.isCurrent()) putBack(archived, sessionLease)
     }
     return try {
         repo.archive(id)
@@ -248,7 +250,7 @@ internal suspend fun MedicationsStore.markSynthesizedPlaceholderWithOutcome(
     injectionSite: InjectionSite? = null,
 ): WriteOutcome = markSynthesizedPlaceholderReturningReceipt(intakeId, status, now, injectionSite).outcome
 
-/** With the id of the row the server made, or of the write that waits. */
+/** With what its undo has to prove. */
 internal suspend fun MedicationsStore.markSynthesizedPlaceholderReturningReceipt(
     intakeId: String,
     status: IntakeStatus,
@@ -293,7 +295,8 @@ private suspend fun MedicationsStore.writeSynthesizedPlaceholder(
     )
     val operationID = UUID.randomUUID()
     val idempotencyKey = IdempotencyKey()
-    val sent = SeenIntake(scheduledFor = parsed.scheduledAt, takenAt = resolvedTakenAt, skipped = status == IntakeStatus.skipped)
+    val mark = MedicationsStore.ownMark(parsed.medicationId, status, parsed.scheduledAt, resolvedTakenAt ?: now, idempotencyKey.raw)
+        .takeIf { status == IntakeStatus.taken || status == IntakeStatus.skipped }
     try {
         if (!leavesSlotOpen) appendOrReplaceOptimisticSynth(optimistic)
         val written = repo.recordFromReminderReturningReceipt(
@@ -315,13 +318,7 @@ private suspend fun MedicationsStore.writeSynthesizedPlaceholder(
             readTodayAfterDelete()
         }
         scheduleComplianceRefresh(parsed.medicationId, sessionLease)
-        return SynthesizedMarkReceipt(
-            outcome = WriteOutcome.Success,
-            serverEventID = written?.rowID,
-            idempotencyKey = idempotencyKey.raw,
-            syncVersion = written?.syncVersion,
-            sent = sent,
-        )
+        return SynthesizedMarkReceipt(WriteOutcome.Success, mark?.answered(written?.rowID, written?.syncVersion))
     } catch (already: MedicationAlreadyTaken) {
         // Taken elsewhere. Nothing was written, so there is nothing to undo, and the slot shows that dose. iOS shows it open until the next load.
         if (!authenticatedEffectIsCurrent(sessionLease)) return SynthesizedMarkReceipt(canceled)
@@ -343,10 +340,7 @@ private suspend fun MedicationsStore.writeSynthesizedPlaceholder(
         error = err
         if (err.shouldPersistToOutbox) {
             // The outbox sends it. The row it makes carries this key.
-            return SynthesizedMarkReceipt(
-                WriteOutcome.Queued, queuedOperationID = operationID, idempotencyKey = idempotencyKey.raw, mayHaveLanded = !err.neverLeftTheDevice,
-                sent = sent,
-            )
+            return SynthesizedMarkReceipt(WriteOutcome.Queued, mark)
         }
         removeOptimisticSynth(intakeId)
         return SynthesizedMarkReceipt(WriteOutcome.Failed(err))

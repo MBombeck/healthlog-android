@@ -1844,7 +1844,6 @@
     <string name="anamnesis_value_smoking_status_former">曾经吸烟</string>
     <string name="anamnesis_value_smoking_status_never">从不吸烟</string>
     <string name="anamnesis_value_unknown">未知值</string>
-    <string name="android_area_web_title">Android 应用暂未提供</string>
     <string name="android_health_browser_text">将打开你的服务器。在那里轻点“连接 Android 设备”，然后轻点指向应用的链接。</string>
     <string name="android_health_browser_title">在浏览器中完成一步</string>
     <string name="android_health_group_body">体征与身体</string>
@@ -2003,16 +2002,17 @@
     <string name="bpweek_readings">逐次测量</string>
     <string name="bpweek_reason_cuffless">未使用袖带，不计入</string>
     <string name="bpweek_reason_dayone">第一天，不计入</string>
-    <string name="bpweek_reason_duplicate">重复记录，不计入</string>
+    <string name="bpweek_reason_duplicate">此处计入的是其他来源</string>
     <string name="bpweek_reason_extra">额外测量，不计入</string>
     <string name="bpweek_reason_other">不计入</string>
-    <string name="bpweek_reason_outsidepair">间隔太长，不计入</string>
+    <string name="bpweek_reason_outsidepair">没有对应的第二次测量，不计入</string>
     <string name="bpweek_reason_tooclose">间隔太短，不计入</string>
+    <string name="bpweek_reason_waiting">等待第二次测量</string>
     <string name="bpweek_reference">家庭测量参考值</string>
     <string name="bpweek_reminders">每天提醒两次</string>
     <string name="bpweek_second">约一分钟后进行第二次测量</string>
     <string name="bpweek_slot_complete">两次测量</string>
-    <string name="bpweek_slot_missed">已跳过</string>
+    <string name="bpweek_slot_missed">未完成两次测量</string>
     <string name="bpweek_slot_one">一次测量</string>
     <string name="bpweek_slot_open">现在测量</string>
     <string name="bpweek_slot_upcoming">尚未到时间</string>
@@ -2021,6 +2021,7 @@
     <string name="bpweek_title">血压测量周</string>
     <string name="bpweek_tomorrow">明天</string>
     <string name="t_bpweek_toofew_255b">至少需要 %1$s 次测量才能得出平均值。</string>
+    <string name="t_bpweek_toofew_parts_fda0">早晚各至少需要 %1$s 次测量才能得出平均值。</string>
     <string name="t_bpm_1072">bpm</string>
     <string name="t_br_min_65d0">次/分</string>
     <string name="t_caffeine_9251">咖啡因</string>
@@ -3754,6 +3755,8 @@
     <string name="insights_sametimebaseline_today">今天</string>
     <string name="insights_sametimebaseline_typical">平常</string>
     <string name="t_insights_score_laston_7033">上次 %1$s 于 %2$s</string>
+    <string name="insights_score_onlylowers">只会降低评分</string>
+    <string name="insights_score_rest">其他数值</string>
     <string name="t_insights_score_valuesfrom_444e">数值来自 %1$s</string>
     <plurals name="t_insights_scoredetail_bars_summary_c1c2"><item quantity="other">%1$s 个每日数值，选中日高亮</item></plurals>
     <string name="t_insights_scoredetail_coverage_bf03">%1$s / %2$s 个数值</string>

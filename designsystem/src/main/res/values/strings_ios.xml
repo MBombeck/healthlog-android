@@ -1844,7 +1844,6 @@
     <string name="anamnesis_value_smoking_status_former">Used to smoke</string>
     <string name="anamnesis_value_smoking_status_never">Never smoked</string>
     <string name="anamnesis_value_unknown">Unknown value</string>
-    <string name="android_area_web_title">Not in the Android app yet</string>
     <string name="android_health_browser_text">Your server opens. Tap “Connect Android device” there, then the link to the app.</string>
     <string name="android_health_browser_title">One step in the browser</string>
     <string name="android_health_group_body">Vitals and body</string>
@@ -2003,16 +2002,17 @@
     <string name="bpweek_readings">Single readings</string>
     <string name="bpweek_reason_cuffless">Without a cuff, not counted</string>
     <string name="bpweek_reason_dayone">First day, not counted</string>
-    <string name="bpweek_reason_duplicate">Duplicate, not counted</string>
+    <string name="bpweek_reason_duplicate">Another source counts here</string>
     <string name="bpweek_reason_extra">Extra reading, not counted</string>
     <string name="bpweek_reason_other">Not counted</string>
-    <string name="bpweek_reason_outsidepair">Too far apart, not counted</string>
+    <string name="bpweek_reason_outsidepair">No matching second reading, not counted</string>
     <string name="bpweek_reason_tooclose">Too soon after the last, not counted</string>
+    <string name="bpweek_reason_waiting">Waiting for the second reading</string>
     <string name="bpweek_reference">Reference at home</string>
     <string name="bpweek_reminders">Remind me twice a day</string>
     <string name="bpweek_second">Second reading in about a minute</string>
     <string name="bpweek_slot_complete">both readings</string>
-    <string name="bpweek_slot_missed">skipped</string>
+    <string name="bpweek_slot_missed">not both readings</string>
     <string name="bpweek_slot_one">one reading</string>
     <string name="bpweek_slot_open">due now</string>
     <string name="bpweek_slot_upcoming">still to come</string>
@@ -2021,6 +2021,7 @@
     <string name="bpweek_title">Blood pressure week</string>
     <string name="bpweek_tomorrow">Tomorrow</string>
     <string name="t_bpweek_toofew_255b">An average needs at least %1$s readings.</string>
+    <string name="t_bpweek_toofew_parts_fda0">An average needs at least %1$s readings in the mornings and as many in the evenings.</string>
     <string name="t_bpm_1072">bpm</string>
     <string name="t_br_min_65d0">br/min</string>
     <string name="t_caffeine_9251">caffeine</string>
@@ -3754,6 +3755,8 @@
     <string name="insights_sametimebaseline_today">Today</string>
     <string name="insights_sametimebaseline_typical">Typical</string>
     <string name="t_insights_score_laston_7033">Last %1$s on %2$s</string>
+    <string name="insights_score_onlylowers">Can only lower the score</string>
+    <string name="insights_score_rest">Other values</string>
     <string name="t_insights_score_valuesfrom_444e">Values from %1$s</string>
     <plurals name="t_insights_scoredetail_bars_summary_c1c2"><item quantity="one">%1$s daily values, the picked day highlighted</item><item quantity="other">%1$s daily values, the picked day highlighted</item></plurals>
     <string name="t_insights_scoredetail_coverage_bf03">%1$s of %2$s values</string>

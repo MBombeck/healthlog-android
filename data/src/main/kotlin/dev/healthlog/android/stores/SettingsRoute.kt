@@ -30,6 +30,8 @@ enum class SettingsRoute {
     reminderLog,
 
     // The pages behind them.
+    /** What the insights show. The shell opens it: the page needs those of the insights. */
+    insightsCustomization,
     security,
     passkeys,
     twoFactor,

@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -168,7 +167,7 @@ val LocalSafeAreaInsets = compositionLocalOf { PaddingValues(0.dp) }
  * follow it. The stack is not lazy: all cards of a page exist.
  */
 @Composable
-fun HLPage(modifier: Modifier = Modifier, width: HLPageWidth = HLPageWidth.readable, scrollState: ScrollState = rememberScrollState(), content: @Composable ColumnScope.() -> Unit) {
+fun HLPage(modifier: Modifier = Modifier, width: HLPageWidth = HLPageWidth.readable, scrollState: ScrollState = rememberPageScrollState(), content: @Composable ColumnScope.() -> Unit) {
     val safeArea = LocalSafeAreaInsets.current
     val density = LocalDensity.current
     // The content width worked out from it never changes it.
@@ -199,7 +198,7 @@ fun HLPage(modifier: Modifier = Modifier, width: HLPageWidth = HLPageWidth.reada
 
 /** The older spelling: `readable = false` is [HLPageWidth.surface]. */
 @Composable
-fun HLPage(readable: Boolean, modifier: Modifier = Modifier, scrollState: ScrollState = rememberScrollState(), content: @Composable ColumnScope.() -> Unit) =
+fun HLPage(readable: Boolean, modifier: Modifier = Modifier, scrollState: ScrollState = rememberPageScrollState(), content: @Composable ColumnScope.() -> Unit) =
     HLPage(modifier, HLPageWidth(readable), scrollState, content)
 
 /**
@@ -212,7 +211,7 @@ fun HLPage(
     columns: HLPageColumns,
     modifier: Modifier = Modifier,
     width: HLPageWidth = HLPageWidth.readable,
-    scrollState: ScrollState = rememberScrollState(),
+    scrollState: ScrollState = rememberPageScrollState(),
     primary: @Composable ColumnScope.() -> Unit,
     secondary: @Composable ColumnScope.() -> Unit,
 ) = HLPage(modifier, width, scrollState) { HLPageColumnsContent(columns, primary = primary, secondary = secondary) }

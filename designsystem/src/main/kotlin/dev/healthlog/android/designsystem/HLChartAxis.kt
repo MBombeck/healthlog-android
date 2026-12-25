@@ -122,6 +122,8 @@ fun HLChart(
     timeZone: ZoneId? = null,
     /** The axis over the hours of a day or a night ([HLChartAxis.hours]): the time of day in the reader's own form. */
     showsHours: Boolean = false,
+    /** False for lanes: their labels name a height, and nothing is to be read off a line there. */
+    showsValueLines: Boolean = true,
     /** What the plot shows while it glides to [dates] and [domain]. The labels are those of the end. */
     shownDates: ClosedRange<Instant> = dates,
     shownDomain: ClosedFloatingPointRange<Double> = domain,
@@ -152,7 +154,7 @@ fun HLChart(
                 Modifier.drawBehind {
                     val proxy = proxy(size)
                     val line = HLChartGrid.lineWidth.toPx()
-                    for (value in ticks) {
+                    if (showsValueLines) for (value in ticks) {
                         val y = proxy.y(value)
                         drawLine(grid, Offset(0f, y), Offset(size.width, y), line)
                         drawLine(tick, Offset(-tickLength.toPx(), y), Offset(0f, y), line)

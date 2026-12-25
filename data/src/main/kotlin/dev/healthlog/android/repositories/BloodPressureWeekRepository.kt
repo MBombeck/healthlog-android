@@ -37,5 +37,9 @@ class BloodPressureWeekRepository(private val api: APIClientProtocol) : BloodPre
 
         /** 409 on a start while a week still runs. */
         const val alreadyActiveCode = "bpHomeWeek.alreadyActive"
+
+        /** 409 and 404 on ending a week that no longer runs. */
+        const val notActiveCode = "bpHomeWeek.notActive"
+        const val notFoundCode = "bpHomeWeek.notFound"
     }
 }

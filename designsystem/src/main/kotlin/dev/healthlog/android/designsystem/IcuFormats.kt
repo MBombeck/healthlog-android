@@ -8,6 +8,7 @@ import android.icu.text.ListFormatter
 import android.icu.text.MeasureFormat
 import android.icu.text.NumberFormat
 import android.icu.text.TimeZoneFormat
+import android.icu.text.Transliterator
 import android.icu.util.Measure
 import android.icu.util.MeasureUnit
 import android.icu.util.TimeZone
@@ -23,6 +24,9 @@ import java.util.Locale
 
 /** The app's formats: Android's own ICU, on the phone and under Robolectric alike. */
 object IcuFormats : LocaleFormats {
+    /** Traditional characters as simplified ones (`Hant-Hans`). The transliterator came with Android 10; before, the text stays as it is. */
+    fun simplified(text: String): String = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) Transliterator.getInstance("Hant-Hans").transliterate(text) else text
+
     /**
      * `NumberFormatter` is the ICU interface iOS formats with. It knows that
      * Spanish, Italian and Polish leave four digits together: "1234", but

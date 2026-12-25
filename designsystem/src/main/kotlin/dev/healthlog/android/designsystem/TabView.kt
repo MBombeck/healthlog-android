@@ -2,6 +2,8 @@ package dev.healthlog.android.designsystem
 
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.ScrollState
+import androidx.compose.runtime.key
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
@@ -157,6 +159,13 @@ private fun <Value> TabBar(tabs: List<Tab<Value>>, selection: Value, onSelect: (
 
 /** Asks the page in front to go back to its top: iOS does so on a tap on the tab that is already chosen. */
 val LocalScrollsToTop = compositionLocalOf<Flow<Unit>> { emptyFlow() }
+
+/** Counts how often the page around was left. A page starts at its top again when it is shown anew. */
+val LocalPageVisit = compositionLocalOf { 0 }
+
+/** The place a page has scrolled to, forgotten once the page was left ([LocalPageVisit]). */
+@Composable
+fun rememberPageScrollState(): ScrollState = key(LocalPageVisit.current) { rememberScrollState() }
 
 /** For a page that scrolls. [HLPage] and [HLForm] have it. */
 @Composable

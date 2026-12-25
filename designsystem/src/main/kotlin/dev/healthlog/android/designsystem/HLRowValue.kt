@@ -39,6 +39,7 @@ fun HLRowValue(
     modifier: Modifier = Modifier,
     emphasis: HLRowValue.Emphasis = HLRowValue.Emphasis.reading,
     status: HLRowStatus? = null,
+    tint: Color = emphasis.tint,
 ) {
     val leading = LocalDynamicTypeSize.current.isAccessibilitySize
     Column(
@@ -50,7 +51,7 @@ fun HLRowValue(
             Text(
                 value,
                 font = emphasis.font.monospacedDigit(),
-                foregroundStyle = emphasis.tint,
+                foregroundStyle = tint,
                 lineLimit = if (leading) null else 1,
                 multilineTextAlignment = if (leading) TextAlign.Start else TextAlign.End,
             )

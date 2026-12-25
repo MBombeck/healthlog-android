@@ -1844,7 +1844,6 @@
     <string name="anamnesis_value_smoking_status_former">Курил(а) раньше</string>
     <string name="anamnesis_value_smoking_status_never">Никогда не курил</string>
     <string name="anamnesis_value_unknown">Неизвестное значение</string>
-    <string name="android_area_web_title">В приложении для Android пока нет</string>
     <string name="android_health_browser_text">Откроется ваш сервер. Нажмите там «Подключить устройство Android», затем ссылку на приложение.</string>
     <string name="android_health_browser_title">Один шаг в браузере</string>
     <string name="android_health_group_body">Показатели и тело</string>
@@ -2003,16 +2002,17 @@
     <string name="bpweek_readings">Отдельные измерения</string>
     <string name="bpweek_reason_cuffless">Без манжеты, не учитывается</string>
     <string name="bpweek_reason_dayone">Первый день, не учитывается</string>
-    <string name="bpweek_reason_duplicate">Повтор, не учитывается</string>
+    <string name="bpweek_reason_duplicate">Здесь учитывается другой источник</string>
     <string name="bpweek_reason_extra">Лишнее измерение, не учитывается</string>
     <string name="bpweek_reason_other">Не учитывается</string>
-    <string name="bpweek_reason_outsidepair">Слишком большой перерыв, не учитывается</string>
+    <string name="bpweek_reason_outsidepair">Нет подходящего второго измерения, не учитывается</string>
     <string name="bpweek_reason_tooclose">Слишком быстро, не учитывается</string>
+    <string name="bpweek_reason_waiting">Ждёт второго измерения</string>
     <string name="bpweek_reference">Ориентир для дома</string>
     <string name="bpweek_reminders">Напоминать дважды в день</string>
     <string name="bpweek_second">Второе измерение примерно через минуту</string>
     <string name="bpweek_slot_complete">оба измерения</string>
-    <string name="bpweek_slot_missed">пропущено</string>
+    <string name="bpweek_slot_missed">нет обоих измерений</string>
     <string name="bpweek_slot_one">одно измерение</string>
     <string name="bpweek_slot_open">пора измерить</string>
     <string name="bpweek_slot_upcoming">ещё впереди</string>
@@ -2021,6 +2021,7 @@
     <string name="bpweek_title">Неделя измерения давления</string>
     <string name="bpweek_tomorrow">Завтра</string>
     <string name="t_bpweek_toofew_255b">Для среднего нужно измерений не меньше %1$s.</string>
+    <string name="t_bpweek_toofew_parts_fda0">Для среднего нужны измерения и утром, и вечером, каждый раз не меньше %1$s.</string>
     <string name="t_bpm_1072">уд/мин</string>
     <string name="t_br_min_65d0">вдох/мин</string>
     <string name="t_caffeine_9251">кофеин</string>
@@ -3754,6 +3755,8 @@
     <string name="insights_sametimebaseline_today">Сегодня</string>
     <string name="insights_sametimebaseline_typical">Обычно</string>
     <string name="t_insights_score_laston_7033">Последний %1$s: %2$s</string>
+    <string name="insights_score_onlylowers">Может только снизить оценку</string>
+    <string name="insights_score_rest">Другие значения</string>
     <string name="t_insights_score_valuesfrom_444e">Значения за %1$s</string>
     <plurals name="t_insights_scoredetail_bars_summary_c1c2"><item quantity="one">%1$s значение по дням, выбранный день выделен</item><item quantity="few">%1$s значения по дням, выбранный день выделен</item><item quantity="many">%1$s значений по дням, выбранный день выделен</item><item quantity="other">%1$s значения по дням, выбранный день выделен</item></plurals>
     <string name="t_insights_scoredetail_coverage_bf03">%1$s из %2$s значений</string>

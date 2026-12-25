@@ -2,6 +2,7 @@ package dev.healthlog.android.designsystem
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 
@@ -73,6 +74,8 @@ fun HLRow(
     accessory: HLRowAccessory = HLRowAccessory.None,
     /** A drill row's count is a fact, not a reading. */
     valueEmphasis: HLRowValue.Emphasis = HLRowValue.Emphasis.reading,
+    /** `.hlScoreBand(_:)` on the value: the ink of a band. Null keeps the ink of a value. */
+    valueTint: Color? = null,
     /** A task or a question is read to its end, a name in a list may be cut. iOS cuts both. */
     wraps: Boolean = false,
     leading: (@Composable () -> Unit)? = null,
@@ -93,7 +96,7 @@ fun HLRow(
             { Toggle(accessory.isOn, accessory.onChange, Modifier.semantics { contentDescription = title }) }
         }
         value != null || status != null -> {
-            { HLRowValue(value, emphasis = valueEmphasis, status = status) }
+            { HLRowValue(value, emphasis = valueEmphasis, status = status, tint = valueTint ?: valueEmphasis.tint) }
         }
         else -> null
     },

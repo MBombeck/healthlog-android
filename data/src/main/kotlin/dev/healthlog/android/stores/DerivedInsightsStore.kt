@@ -7,10 +7,17 @@ import dev.healthlog.android.models.DerivedMetricDTO
 import dev.healthlog.android.models.SameTimeBaselineType
 import dev.healthlog.android.models.ScoreDayPoint
 import dev.healthlog.android.models.ScoreDetail
-import dev.healthlog.android.models.sameTimeBaseline
+import dev.healthlog.android.models.of
 import dev.healthlog.android.repositories.DerivedMetricsRepository
+import dev.healthlog.android.screens.insights.IntradayDays
+import dev.healthlog.android.screens.mood.filter
+import dev.healthlog.android.util.HLClock
+import dev.healthlog.android.util.LoadFreshness
 import dev.healthlog.android.util.Task
 import dev.healthlog.android.util.tryOrNull
+import java.time.Instant
+import java.time.ZoneId
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.delay
@@ -29,11 +36,9 @@ class DerivedInsightsStore(
         private set
     var launchRevalidation: Job? = null
         private set
-    var sameTimeBaseline: DerivedMetricDTO? by mutableStateOf(null)
-        private set
-    var sameTimeBaselineType: SameTimeBaselineType by mutableStateOf(SameTimeBaselineType.default)
-        private set
-    var sameTimeBaselineSettled by mutableStateOf(false)
+
+    /** The latest answer for each type, out of [metrics]: the pager builds the neighbours of the page on screen, and with one place the steps would show the figures beside them. */
+    var sameTimeBaselines: Map<SameTimeBaselineType, DerivedMetricDTO> by mutableStateOf(emptyMap())
         private set
     var isLoading by mutableStateOf(false)
         private set
@@ -91,14 +96,21 @@ class DerivedInsightsStore(
 
     suspend fun refresh() = load(force = true)
 
-    suspend fun loadSameTimeBaseline(type: SameTimeBaselineType = SameTimeBaselineType.default, force: Boolean = false) {
-        if (sameTimeBaselineSettled && sameTimeBaselineType == type && !force) return
-        sameTimeBaselineType = type
-        try {
-            sameTimeBaseline = tryOrNull { repo.fetchSameTimeBaseline(type) }
-        } finally {
-            sameTimeBaselineSettled = true
-        }
+    /**
+     * Asks every time; how often a page that comes back does is its own matter.
+     * A route the server does not have clears the place. A read without an
+     * answer keeps what is there while it is of today. True when the server answered.
+     */
+    suspend fun loadSameTimeBaseline(type: SameTimeBaselineType = SameTimeBaselineType.default): Boolean = try {
+        val answer = repo.fetchSameTimeBaseline(type)
+        sameTimeBaselines = if (answer == null) sameTimeBaselines - type else sameTimeBaselines + (type to answer)
+        true
+    } catch (cancellation: CancellationException) {
+        throw cancellation
+    } catch (error: Exception) {
+        val arrived = LoadFreshness.arrived(despite = error)
+        if (arrived || sameTimeBaselines[type]?.let { isOfToday(it) } == false) sameTimeBaselines = sameTimeBaselines - type
+        arrived
     }
 
     suspend fun fetchSingle(metric: String): DerivedMetricDTO? = tryOrNull { repo.fetch(metric = metric) }
@@ -117,12 +129,17 @@ class DerivedInsightsStore(
         metrics = emptyList()
         hasLoaded = false
         isLoading = false
-        sameTimeBaseline = null
-        sameTimeBaselineType = SameTimeBaselineType.default
-        sameTimeBaselineSettled = false
+        sameTimeBaselines = emptyMap()
     }
 
     companion object {
+        /** Whether an answer may stand through a read without one: its figures are of the running day in its own zone. A gate names no figure of a day. */
+        internal fun isOfToday(held: DerivedMetricDTO, now: Instant = HLClock.now()): Boolean {
+            val value = held.value ?: return true
+            val zone = value.timezone?.let { tryOrNull { ZoneId.of(it) } } ?: return false
+            return value.dateKey == IntradayDays.dayKey(zone, now)
+        }
+
         /** In the order of the page. The day of several signs is a count and no score. */
         val surfacedMetrics: List<String> = listOf(
             "READINESS", "SLEEP_SCORE", "RECOVERY_SCORE", "STRESS_SCORE", "STRAIN_SCORE", "FITNESS_AGE", "COINCIDENT_DEVIATION",

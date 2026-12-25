@@ -1844,7 +1844,6 @@
     <string name="anamnesis_value_smoking_status_former">Fumaba antes</string>
     <string name="anamnesis_value_smoking_status_never">Nunca ha fumado</string>
     <string name="anamnesis_value_unknown">Valor desconocido</string>
-    <string name="android_area_web_title">Aún no está en la app de Android</string>
     <string name="android_health_browser_text">Se abre tu servidor. Toca allí «Conectar dispositivo Android» y después el enlace a la app.</string>
     <string name="android_health_browser_title">Un paso en el navegador</string>
     <string name="android_health_group_body">Constantes vitales y cuerpo</string>
@@ -2003,16 +2002,17 @@
     <string name="bpweek_readings">Mediciones una a una</string>
     <string name="bpweek_reason_cuffless">Sin brazalete, no cuenta</string>
     <string name="bpweek_reason_dayone">Primer día, no cuenta</string>
-    <string name="bpweek_reason_duplicate">Duplicada, no cuenta</string>
+    <string name="bpweek_reason_duplicate">Aquí cuenta otra fuente</string>
     <string name="bpweek_reason_extra">Medición adicional, no cuenta</string>
     <string name="bpweek_reason_other">No cuenta</string>
-    <string name="bpweek_reason_outsidepair">Demasiado separada, no cuenta</string>
+    <string name="bpweek_reason_outsidepair">Sin segunda medición correspondiente, no cuenta</string>
     <string name="bpweek_reason_tooclose">Demasiado seguida, no cuenta</string>
+    <string name="bpweek_reason_waiting">A la espera de la segunda medición</string>
     <string name="bpweek_reference">Referencia en casa</string>
     <string name="bpweek_reminders">Recordar dos veces al día</string>
     <string name="bpweek_second">Segunda medición en un minuto aproximadamente</string>
     <string name="bpweek_slot_complete">las dos mediciones</string>
-    <string name="bpweek_slot_missed">sin medir</string>
+    <string name="bpweek_slot_missed">sin las dos mediciones</string>
     <string name="bpweek_slot_one">una medición</string>
     <string name="bpweek_slot_open">toca ahora</string>
     <string name="bpweek_slot_upcoming">pendiente</string>
@@ -2021,6 +2021,7 @@
     <string name="bpweek_title">Semana de medición</string>
     <string name="bpweek_tomorrow">Mañana</string>
     <string name="t_bpweek_toofew_255b">Para un promedio se necesitan al menos %1$s mediciones.</string>
+    <string name="t_bpweek_toofew_parts_fda0">Para un promedio se necesitan al menos %1$s mediciones por la mañana y otras tantas por la noche.</string>
     <string name="t_bpm_1072">bpm</string>
     <string name="t_br_min_65d0">resp/min</string>
     <string name="t_caffeine_9251">cafeína</string>
@@ -3754,6 +3755,8 @@
     <string name="insights_sametimebaseline_today">Hoy</string>
     <string name="insights_sametimebaseline_typical">Habitual</string>
     <string name="t_insights_score_laston_7033">Último: %1$s el %2$s</string>
+    <string name="insights_score_onlylowers">Solo puede bajar la puntuación</string>
+    <string name="insights_score_rest">Otros valores</string>
     <string name="t_insights_score_valuesfrom_444e">Valores del %1$s</string>
     <plurals name="t_insights_scoredetail_bars_summary_c1c2"><item quantity="one">%1$s valores diarios, el día elegido resaltado</item><item quantity="many">%1$s valores diarios, el día elegido resaltado</item><item quantity="other">%1$s valores diarios, el día elegido resaltado</item></plurals>
     <string name="t_insights_scoredetail_coverage_bf03">%1$s de %2$s valores</string>

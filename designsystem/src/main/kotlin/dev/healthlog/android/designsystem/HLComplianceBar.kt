@@ -2,7 +2,9 @@ package dev.healthlog.android.designsystem
 
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -27,7 +29,8 @@ object HLComplianceBar {
  * it. Two ticks at 40 and 70 % show the bands without their colour.
  */
 @Composable
-fun HLComplianceBar(label: String, rate: Int, modifier: Modifier = Modifier) {
+fun HLComplianceBar(label: String, rate: Int?, modifier: Modifier = Modifier) {
+    if (rate == null) return Loading(modifier)
     val spoken = localizedString("med.card.compliance.a11y", label, rate)
     val filled by animateFloatAsState(rate.coerceIn(0, 100) / 100f, hlAnimation(swiftUISmooth(0.4)), label = "rate")
     val fillColor = ComplianceBand.band(forPercent = rate).color
@@ -57,3 +60,13 @@ fun HLComplianceBar(label: String, rate: Int, modifier: Modifier = Modifier) {
 }
 
 // inlined: HLSpace.sm 0 of 1: the gap of HLLabelAndValue
+
+/** The outline of the bar while the server is being asked. */
+@Composable
+private fun Loading(modifier: Modifier) {
+    val spoken = localizedString("med.compliance.loading")
+    Column(modifier.fillMaxWidth().clearAndSetSemantics { contentDescription = spoken }, verticalArrangement = Arrangement.spacedBy(HLSpace.sm)) {
+        HLSkeleton(HLSkeleton.Shape.capsule, width = 140.dp, height = 14.dp)
+        Box(Modifier.fillMaxWidth().height(6.dp).background(HLSurface.tertiary, Capsule))
+    }
+}

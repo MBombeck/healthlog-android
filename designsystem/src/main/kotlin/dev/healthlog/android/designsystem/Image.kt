@@ -1,7 +1,9 @@
 package dev.healthlog.android.designsystem
 
 import android.content.res.Resources
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.Row
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -57,6 +59,14 @@ fun Image(
         modifier = modifier.drawBehind { draw(symbol, size, foregroundStyle) },
         measurePolicy = measurePolicy,
     )
+}
+
+/** `Image(systemName:).resizable().scaledToFit()`: the drawing as large as the room it gets, not as a text. */
+@Composable
+fun ResizableImage(systemName: String, modifier: Modifier = Modifier, foregroundStyle: Color = dev.healthlog.android.designsystem.foregroundStyle) {
+    val resources = LocalResources.current
+    val symbol = remember(systemName) { HLSymbols.find(resources, systemName, Font.Weight.regular) } ?: return
+    Spacer(modifier.drawBehind { draw(symbol, min(size.width / symbol.width, size.height / symbol.height).toDp(), foregroundStyle) })
 }
 
 private class SymbolMeasurePolicy(private val symbol: HLSymbol, private val size: Dp) : MeasurePolicy {

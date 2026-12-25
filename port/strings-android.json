@@ -1188,18 +1188,102 @@
         "ios": "Тренд за %lld дней с измерениями",
         "text": "Тренд за %lld {день|дня|дней} с измерениями"
       }
+    },
+    "bpWeek.slot.missed": {
+      "why": "the wording of build 365, whose week this page is",
+      "en": {
+        "ios": "skipped",
+        "text": "not both readings"
+      },
+      "de": {
+        "ios": "ohne Messung",
+        "text": "nicht beide Messungen"
+      },
+      "es": {
+        "ios": "sin medir",
+        "text": "sin las dos mediciones"
+      },
+      "ko": {
+        "ios": "건너뜀",
+        "text": "2회를 채우지 않음"
+      },
+      "nl": {
+        "ios": "overgeslagen",
+        "text": "niet beide metingen"
+      },
+      "ru": {
+        "ios": "пропущено",
+        "text": "нет обоих измерений"
+      },
+      "zh-Hans": {
+        "ios": "已跳过",
+        "text": "未完成两次测量"
+      }
+    },
+    "bpWeek.reason.outsidePair": {
+      "why": "the wording of build 365, whose week this page is",
+      "en": {
+        "ios": "Too far apart, not counted",
+        "text": "No matching second reading, not counted"
+      },
+      "de": {
+        "ios": "Zu großer Abstand, zählt nicht",
+        "text": "Ohne passende zweite Messung, zählt nicht"
+      },
+      "es": {
+        "ios": "Demasiado separada, no cuenta",
+        "text": "Sin segunda medición correspondiente, no cuenta"
+      },
+      "ko": {
+        "ios": "간격이 너무 김, 집계 제외",
+        "text": "맞는 두 번째 측정이 없음, 집계 제외"
+      },
+      "nl": {
+        "ios": "Te ver uit elkaar, telt niet mee",
+        "text": "Zonder passende tweede meting, telt niet mee"
+      },
+      "ru": {
+        "ios": "Слишком большой перерыв, не учитывается",
+        "text": "Нет подходящего второго измерения, не учитывается"
+      },
+      "zh-Hans": {
+        "ios": "间隔太长，不计入",
+        "text": "没有对应的第二次测量，不计入"
+      }
+    },
+    "bpWeek.reason.duplicate": {
+      "why": "the wording of build 365, whose week this page is",
+      "en": {
+        "ios": "Duplicate, not counted",
+        "text": "Another source counts here"
+      },
+      "de": {
+        "ios": "Doppelt vorhanden, zählt nicht",
+        "text": "Hier zählt eine andere Quelle"
+      },
+      "es": {
+        "ios": "Duplicada, no cuenta",
+        "text": "Aquí cuenta otra fuente"
+      },
+      "ko": {
+        "ios": "중복, 집계 제외",
+        "text": "여기서는 다른 출처의 측정이 집계돼요"
+      },
+      "nl": {
+        "ios": "Dubbel aanwezig, telt niet mee",
+        "text": "Hier telt een andere bron"
+      },
+      "ru": {
+        "ios": "Повтор, не учитывается",
+        "text": "Здесь учитывается другой источник"
+      },
+      "zh-Hans": {
+        "ios": "重复记录，不计入",
+        "text": "此处计入的是其他来源"
+      }
     }
   },
   "added": {
-    "android.area.web.title": {
-      "en": "Not in the Android app yet",
-      "de": "In der Android-App noch nicht dabei",
-      "es": "Aún no está en la app de Android",
-      "ko": "Android 앱에는 아직 없습니다",
-      "nl": "Nog niet in de Android-app",
-      "ru": "В приложении для Android пока нет",
-      "zh-Hans": "Android 应用暂未提供"
-    },
     "android.reminders.channel.critical": {
       "en": "Critical medication alarm",
       "de": "Kritischer Medikamentenalarm",
@@ -1595,6 +1679,42 @@
       "nl": "handmatig ingevoerd",
       "ru": "введено вручную",
       "zh-Hans": "手动输入"
+    },
+    "bpWeek.reason.waiting": {
+      "en": "Waiting for the second reading",
+      "de": "Wartet auf die zweite Messung",
+      "es": "A la espera de la segunda medición",
+      "ko": "두 번째 측정을 기다리는 중",
+      "nl": "Wacht op de tweede meting",
+      "ru": "Ждёт второго измерения",
+      "zh-Hans": "等待第二次测量"
+    },
+    "bpWeek.tooFew.parts %lld": {
+      "en": "An average needs at least %lld readings in the mornings and as many in the evenings.",
+      "de": "Für einen Durchschnitt sind morgens und abends jeweils mindestens %lld Messungen nötig.",
+      "es": "Para un promedio se necesitan al menos %lld mediciones por la mañana y otras tantas por la noche.",
+      "ko": "평균을 내려면 아침과 저녁에 각각 %lld회 이상 측정해야 해요.",
+      "nl": "Voor een gemiddelde zijn 's ochtends en 's avonds elk minstens %lld metingen nodig.",
+      "ru": "Для среднего нужны измерения и утром, и вечером, каждый раз не меньше %lld.",
+      "zh-Hans": "早晚各至少需要 %lld 次测量才能得出平均值。"
+    },
+    "insights.score.onlyLowers": {
+      "en": "Can only lower the score",
+      "de": "Kann den Wert nur senken",
+      "es": "Solo puede bajar la puntuación",
+      "ko": "점수를 낮추기만 해요",
+      "nl": "Kan de score alleen verlagen",
+      "ru": "Может только снизить оценку",
+      "zh-Hans": "只会降低评分"
+    },
+    "insights.score.rest": {
+      "en": "Other values",
+      "de": "Weitere Werte",
+      "es": "Otros valores",
+      "ko": "기타 값",
+      "nl": "Overige waarden",
+      "ru": "Другие значения",
+      "zh-Hans": "其他数值"
     }
   },
   "leaving": {

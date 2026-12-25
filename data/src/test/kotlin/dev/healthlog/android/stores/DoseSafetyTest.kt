@@ -43,6 +43,7 @@ import java.time.Instant
 import java.time.ZoneId
 import java.util.UUID
 import java.util.concurrent.CountDownLatch
+import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.Executors
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -118,6 +119,7 @@ class DoseSafetyTest {
     /** Every request arrives, and no answer comes back. */
     private var losesAnswers = false
     private var whenAsked: (RecordedRequest) -> Unit = {}
+    private val answered = ConcurrentHashMap<List<String>, DoseServer.Reply>()
 
     /** The history cannot be read, everything else can. */
     private var hidesHistory = false
@@ -149,6 +151,7 @@ class DoseSafetyTest {
         hidesHistory = false
         times = emptyList()
         whenAsked = {}
+        answered.clear()
         server.requests.clear()
     }
 
@@ -158,7 +161,11 @@ class DoseSafetyTest {
         val url = request.url
         if (hidesHistory && request.method == "GET" && url.encodedPath == "/api/medications/med-1/intake") return Answer(500)
         val query = url.queryParameterNames.associateWith { url.queryParameter(it) }
-        val reply = doses.answer(request.method, url.encodedPath, query, request.body?.utf8().orEmpty())
+        // `idempotency.ts`: the same request once more gets the same answer, also when that was a refusal.
+        val body = request.body?.utf8().orEmpty()
+        val cell = request.headers["Idempotency-Key"]?.let { listOf(it, request.method, url.encodedPath, body) }
+        val reply = cell?.let(answered::get) ?: doses.answer(request.method, url.encodedPath, query, body)
+        if (cell != null && reply != null) answered[cell] = reply
         return when {
             losesAnswers && request.method != "GET" -> Answer(503)
             reply != null -> Answer(reply.status, reply.body)
@@ -1080,15 +1087,115 @@ class DoseSafetyTest {
         assertEquals("pending", phone.shows(evening))
     }
 
+    /** Three hours ahead both routes pin the dose to its slot. A server before 1.51 refuses that on a slot that is skipped or missed. */
+    private val pinned = takes.filterKeys { it != "the history" }
+
+    /** Skipped by the person, and booked as missed by the server. */
+    private val skipping = mapOf<String, () -> Unit>("skipped" to { doses.skippedElsewhere(evening) }, "missed" to { doses.missed(evening) })
+
     @Test
-    fun `a slot somebody skipped is not called taken`() = onMain {
-        val phone = Phone().open()
-        now = evening.minus(Duration.ofHours(3))
-        doses.changedElsewhere(checkNotNull(doses.at(evening)).id, takenAt = null, skipped = true)
-        val outcome = phone.store.markIntakeQuick(phone.row(evening).id, IntakeStatus.taken, now) as WriteOutcome.Failed
-        assertEquals(IntakeWriteRefusal.forceSlotOccupiedCode, (outcome.error as HLError.Server).code)
-        assertEquals(outcome.error, phone.store.error)
-        assertTrue(doses.at(evening)?.skipped == true)
+    fun `skipped first and taken after all it is taken`() = onMain {
+        for (replaces in listOf(false, true)) for ((kind, skip) in skipping) for ((name, way) in pinned) {
+            val what = "$name, $kind, replaced by the server $replaces"
+            begin()
+            doses.replacesSkips = replaces
+            val phone = Phone().open()
+            now = evening.minus(Duration.ofHours(3))
+            skip()
+            assertNull(what, phone.way(evening))
+            assertEquals(what, now, doses.at(evening)?.takenAt)
+            assertEquals(what, 1, doses.live.count { it.takenAt != null })
+            assertEquals(what, emptyList<OutboxKind>(), phone.waiting())
+            // A card shows it by itself. After the form, and for a dose without a row, the page reads the list again.
+            if (name != "a card" && name != "a mark without an undo") phone.store.load(force = true)
+            assertEquals(what, "taken $now", phone.shows(evening))
+        }
+    }
+
+    @Test
+    fun `a dose that waited is not lost to a slot that was missed meanwhile`() = onMain {
+        for ((kind, skip) in skipping) for ((name, way) in pinned) {
+            begin()
+            val phone = Phone().open()
+            now = evening.minus(Duration.ofHours(3))
+            val taken = now
+            isDown = true
+            phone.way(evening)
+            skip()
+            isDown = false
+            phone.sendWhatWaits()
+            assertEquals("$name, $kind", taken, doses.at(evening)?.takenAt)
+            assertEquals("$name, $kind", emptyList<OutboxKind>(), phone.waiting())
+            assertTrue("$name, $kind: nobody was first", phone.told.isEmpty() && phone.givenUp.isEmpty())
+        }
+    }
+
+    /** The app ended between the two: the skip is gone, and the dose has not gone out again. */
+    @Test
+    fun `after the delete the dose still goes out, also after a restart`() = onMain {
+        for ((name, way) in pinned) {
+            begin()
+            val phone = Phone().open()
+            now = evening.minus(Duration.ofHours(3))
+            val taken = now
+            doses.skippedElsewhere(evening)
+            whenAsked = { if (it.method == "DELETE") isDown = false else if (doses.at(evening)?.skipped != true && it.method == "POST") isDown = true }
+            phone.way(evening)
+            assertNull(name, doses.at(evening)?.takenAt)
+            assertFalse(name, doses.at(evening)?.skipped == true)
+            assertEquals("$name: it waits", 1, phone.waiting().size)
+
+            whenAsked = {}
+            isDown = false
+            val restarted = OutboxReplayService(
+                outbox = phone.world.outbox, medicationsRepo = phone.repository(phone.ledger), currentUserProvider = { "hermetic-user" }, clock = { now }, pause = {},
+            )
+            now = now.plusSeconds(120)
+            restarted.runOnce()
+            assertEquals(name, taken, doses.at(evening)?.takenAt)
+            assertEquals(name, 1, doses.live.count { it.takenAt != null })
+            assertEquals(name, emptyList<OutboxKind>(), phone.waiting())
+        }
+    }
+
+    @Test
+    fun `a skip that cannot be deleted keeps the dose waiting`() = onMain {
+        for ((name, way) in pinned) {
+            begin()
+            val phone = Phone().open()
+            now = evening.minus(Duration.ofHours(3))
+            val taken = now
+            doses.skippedElsewhere(evening)
+            whenAsked = { if (it.method == "DELETE") isDown = true }
+            phone.way(evening)
+            assertTrue(name, doses.at(evening)?.skipped == true)
+            assertEquals("$name: it waits", 1, phone.waiting().size)
+            whenAsked = {}
+            isDown = false
+            phone.sendWhatWaits()
+            assertEquals(name, taken, doses.at(evening)?.takenAt)
+        }
+    }
+
+    /** Between the reading and the delete somebody takes the dose: that one stands, and it is said. */
+    @Test
+    fun `a dose taken elsewhere just before the delete stands`() = onMain {
+        for ((name, way) in pinned) {
+            begin()
+            val phone = Phone().open()
+            now = evening.minus(Duration.ofHours(3))
+            val earlier = now.minusSeconds(600)
+            doses.skippedElsewhere(evening)
+            whenAsked = { if (it.method == "DELETE") doses.at(evening)?.takeIf { row -> row.skipped }?.let { row -> doses.changedElsewhere(row.id, takenAt = earlier) } }
+            phone.way(evening)
+            assertEquals(name, earlier, doses.at(evening)?.takenAt)
+            assertEquals("$name: it waits", 1, phone.waiting().size)
+            whenAsked = {}
+            phone.sendWhatWaits()
+            assertEquals(name, earlier, doses.at(evening)?.takenAt)
+            assertEquals(name, 1, doses.live.count { it.takenAt != null })
+            assertEquals(name, listOf(earlier), phone.told.map { it.takenAt })
+        }
     }
 
     // MARK: - 5: what waits is not open

@@ -366,18 +366,29 @@ private suspend fun MedicationsRepository.postBulkIntakeInternal(
     idempotencyKey: IdempotencyKey,
 ): ReminderIntakeReceipt? {
     val entry = entries.first()
+    return sendingOverSkip(entry.medicationId, entry.forceSlotInstant ?: entry.scheduledFor, idempotencyKey) {
+        sendBulkIntake(entries, writeKey = idempotencyKey, requestKey = it)
+    }
+}
+
+private suspend fun MedicationsRepository.sendBulkIntake(
+    entries: List<MedicationsRepository.BulkIntakeEntry>,
+    writeKey: IdempotencyKey,
+    requestKey: IdempotencyKey,
+): ReminderIntakeReceipt? {
+    val entry = entries.first()
     val pin = lookBeforeWriting(
-        entry.medicationId, entry.forceSlotInstant ?: entry.scheduledFor, entry.takenAt, entry.skipped, writeKey = idempotencyKey.raw,
+        entry.medicationId, entry.forceSlotInstant ?: entry.scheduledFor, entry.takenAt, entry.skipped, writeKey = writeKey.raw,
     )
     val body = BulkIntakeBody(if (pin == null) entries else listOf(entry.copy(forceSlotInstant = pin)) + entries.drop(1))
     val response = api.send(
-        APIRequest.post<BulkIntakeResponse, _>("/api/medications/intake/bulk", body, idempotencyKey = idempotencyKey),
+        APIRequest.post<BulkIntakeResponse, _>("/api/medications/intake/bulk", body, idempotencyKey = requestKey),
     )
     val first = response.entries.firstOrNull() ?: return null
     alreadyTaken(first)?.let { throw it.about(entry.scheduledFor, entry.skipped) }
     if (first.status == "skipped") {
         if (first.reason == MedicationAlreadyTaken.pinOccupiedReason) {
-            // Without a time it is a skip that holds the slot. iOS calls that taken as well; here it is said as what it is.
+            // Without a time it is a skip that holds the slot, see [sendingOverSkip].
             val takenAt = first.takenAt?.let { IntakeAnsweredSlot.parse(it) }
                 ?: throw HLError.Server(422, IntakeWriteRefusal.forceSlotOccupiedCode, MedicationAlreadyTaken.pinOccupiedReason)
             throw MedicationAlreadyTaken(takenAt = takenAt, source = first.takenVia, slot = first.slot)
@@ -387,7 +398,7 @@ private suspend fun MedicationsRepository.postBulkIntakeInternal(
         throw HLError.Server(422, if (notTracked) HLError.medicationIntakeNotTrackedCode else null, first.reason ?: "intake_rejected")
     }
     val receipt = ReminderIntakeReceipt(rowID = first.rowID, syncVersion = first.rowSyncVersion, slot = first.slot)
-    if (entry.skipped) refuseStraySkip(entry.medicationId, named = entry.scheduledFor, receipt, writeKey = idempotencyKey.raw)
+    if (entry.skipped) refuseStraySkip(entry.medicationId, named = entry.scheduledFor, receipt, writeKey = writeKey.raw)
     return receipt
 }
 

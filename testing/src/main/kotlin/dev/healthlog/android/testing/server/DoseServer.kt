@@ -64,6 +64,9 @@ class DoseServer(
         val holdsAnswer: Boolean get() = holdsTake || (skipped && !autoRecorded)
     }
 
+    /** `pin-conflict.ts`: also a slot the server booked as missed by itself. Since 1.51 a dose that was taken replaces a skip. */
+    private val Row.holdsPin: Boolean get() = if (replacesSkips) holdsTake else skipped || takenAt != null
+
     data class Reply(val status: Int, val body: String)
 
     /** Every row there ever was. */
@@ -73,6 +76,8 @@ class DoseServer(
 
     /** What `GET /api/version` would list. Without them a client sees a server before 1.49, which also behaves like one. */
     var features: Set<String> = ALL
+    /** False: a server before 1.51 refuses a pin on a slot that was skipped or missed. */
+    var replacesSkips = false
     val isBefore149: Boolean get() = "medication.bulk-already-taken" !in features
 
     /** How often "later" was written, and until when. */
@@ -100,6 +105,10 @@ class DoseServer(
     fun skippedElsewhere(slot: Instant) {
         onto(slot, Write(takenAt = null, skipped = true, key = null, via = "WEB"))
     }
+
+    /** The hourly pass books a dose nobody answered as missed. */
+    @Synchronized
+    fun missed(slot: Instant) = change(checkNotNull(at(slot)).id) { it.copy(takenAt = null, skipped = true, autoRecorded = true) }
 
     /** One more dose, on no slot. */
     @Synchronized
@@ -204,7 +213,7 @@ class DoseServer(
         val write = Write(takenAt, skipped, key, via)
         entry.instant("forceSlotInstant")?.takeIf { !skipped }?.let { pin ->
             val slot = slotNear(pin) ?: return Outcome("skipped", null, null, reason = "force_slot_invalid")
-            live.firstOrNull { it.scheduledFor == slot && it.holdsAnswer && it.key != key }?.let { return Outcome("skipped", it, slot, reason = "force_slot_occupied") }
+            live.firstOrNull { it.scheduledFor == slot && it.holdsPin && it.key != key }?.let { return Outcome("skipped", it, slot, reason = "force_slot_occupied") }
             return onto(slot, write)
         }
         val named = entry.instant("scheduledFor")
@@ -267,7 +276,7 @@ class DoseServer(
         val row = live.firstOrNull { it.id == id } ?: return refusal(404, "medications.notFound")
         json.instant("forceSlotInstant")?.let { pin ->
             val slot = slotNear(pin) ?: return refusal(422, "medications.intake.force_slot.invalid")
-            if (live.any { it.id != id && it.scheduledFor == slot && it.holdsAnswer }) return refusal(422, "medications.intake.force_slot.occupied")
+            if (live.any { it.id != id && it.scheduledFor == slot && it.holdsPin }) return refusal(422, "medications.intake.force_slot.occupied")
             change(id) { it.copy(deleted = true) }
             return data(bare(checkNotNull(onto(slot, Write(row.takenAt, row.skipped, null, row.takenVia ?: "APP")).row)))
         }

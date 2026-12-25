@@ -24,6 +24,7 @@ platform/src/main/**/services/AccessibilityReadingTime.kt: what the system recom
 platform/src/main/**/util/SharedPreferencesUserDefaults.kt: UserDefaults on the phone
 data/src/main/**/stores/AlreadyTakenNoticeStore.kt: says in the app what iOS says with a notification, one after the other and only while somebody can see it, where the phone shows no notification
 data/src/main/**/repositories/MedicationsRepository+SeenIntakes.kt: a late correction or delete goes out only while the row is what the page showed; iOS sends it either way
+data/src/main/**/repositories/MedicationsRepository+SkippedSlot.kt: a dose taken onto a slot that is skipped, on a server before 1.51
 data/src/main/**/services/CreateAttempt.kt: from iOS 1.8; its line in map.tsv comes when port/ios-ref moves there
 data/src/main/**/repositories/OutboxQueue+Turns.kt: two changes of one record keep their order; in iOS 1.7 a waiting older one writes over a newer one
 designsystem/src/main/**/Alert.kt: .alert

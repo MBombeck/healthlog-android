@@ -137,18 +137,25 @@ private suspend fun MedicationsRepository.postIdIntake(
     medicationId: String,
     body: MedicationsRepository.MedicationIdIntakeBody,
     idempotencyKey: IdempotencyKey,
+): LoggedIntake = sendingOverSkip(medicationId, body.namedSlot, idempotencyKey) { sendIdIntake(medicationId, body, writeKey = idempotencyKey, requestKey = it) }
+
+private suspend fun MedicationsRepository.sendIdIntake(
+    medicationId: String,
+    body: MedicationsRepository.MedicationIdIntakeBody,
+    writeKey: IdempotencyKey,
+    requestKey: IdempotencyKey,
 ): LoggedIntake {
-    val pin = lookBeforeWriting(medicationId, body.namedSlot, body.takenAt, body.skipped, writeKey = idempotencyKey.raw)
+    val pin = lookBeforeWriting(medicationId, body.namedSlot, body.takenAt, body.skipped, writeKey = writeKey.raw)
     val placed = if (pin == null) body else body.copy(forceSlotInstant = pin)
     val wire = api.send(
-        APIRequest.post<MedicationIntakeWireDTO, _>("/api/medications/$medicationId/intake", placed, idempotencyKey = idempotencyKey),
+        APIRequest.post<MedicationIntakeWireDTO, _>("/api/medications/$medicationId/intake", placed, idempotencyKey = requestKey),
     )
     // The slot held a dose already. Nothing was written.
     wire.alreadyTakenError?.let { throw it.about(body.namedSlot, body.skipped) }
     val written = LoggedIntake(intake = wire.toDomain(), slot = wire.slot)
     if (body.skipped) {
         val receipt = ReminderIntakeReceipt(rowID = written.intake.id, syncVersion = written.intake.syncVersion, slot = written.slot)
-        refuseStraySkip(medicationId, named = body.namedSlot, receipt, writeKey = idempotencyKey.raw)
+        refuseStraySkip(medicationId, named = body.namedSlot, receipt, writeKey = writeKey.raw)
     }
     return written
 }

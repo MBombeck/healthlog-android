@@ -119,11 +119,11 @@ fun MedicationHeroSection(
             MedicationPlanText.line(medication.displaySchedule)?.let { HLFactRow(localizedString("Plan"), it) }
             MedicationPlanText.doseWindows(medication.displaySchedule)?.let { HLFactRow(localizedString("med.hero.doseWindows.label"), it) }
             val last = MedicationHeroSection.lastTaken(medication.lastTakenAt, latestHistoryTake)
-            HLFactRow(localizedString("med.card.schedule.daily.last.label"), last?.let { MedicationCard.relativeDateTime(it, now) } ?: unset)
+            HLFactRow(localizedString("med.card.schedule.daily.last.label"), last?.let { MedicationCard.relativeDateTime(it, now, profileTimeZone) } ?: unset)
             if (medication.tracksIntake) {
                 val next = MedicationNextDose.next(medication, currentDose, settledDoses, profileTimeZone, now)
                 val line = next?.let {
-                    MedicationHeroSection.nextLine(it, MedicationHeroSection.nextWording(it, medication, currentDose, now), now)
+                    MedicationHeroSection.nextLine(it, MedicationHeroSection.nextWording(it, medication, currentDose, now), now, Calendar(profileTimeZone))
                 }
                 HLFactRow(localizedString("med.card.schedule.daily.next.label"), line ?: unset)
             }
@@ -168,9 +168,9 @@ fun MedicationHeroSection.nextLine(
 ): String {
     val isPlain = wording == MedicationHeroSection.NextWording.plain
     val `when` = if (!isPlain && calendar.isDate(slot, inSameDayAs = now)) {
-        HLTimeFormat.time(slot, UserDefaults.standard)
+        HLTimeFormat.time(slot, UserDefaults.standard, calendar.timeZone)
     } else {
-        MedicationCard.relativeDateTime(slot, now)
+        MedicationCard.relativeDateTime(slot, now, calendar.timeZone)
     }
     return when (wording) {
         MedicationHeroSection.NextWording.plain -> `when`

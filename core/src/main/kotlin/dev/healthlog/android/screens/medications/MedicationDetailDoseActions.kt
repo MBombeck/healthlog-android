@@ -10,6 +10,7 @@ import dev.healthlog.android.models.allowsManualDoseLogging
 import dev.healthlog.android.models.countsAsActive
 import dev.healthlog.android.models.tracksIntake
 import dev.healthlog.android.services.MedicationServerResolvedSlots
+import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.UserDefaults
 import dev.healthlog.android.util.localized
 import dev.healthlog.android.util.timeIntervalSince
@@ -19,6 +20,7 @@ import dev.healthlog.android.widgetshared.MedicationDoseLook
 import dev.healthlog.android.widgetshared.MedicationDosePhase
 import dev.healthlog.android.widgetshared.MedicationDoseWords
 import java.time.Instant
+import java.time.ZoneId
 import kotlin.math.abs
 
 /** The rules of the Today card on a medication's page. What it draws stands in the feature module, under the same name. */
@@ -35,10 +37,10 @@ object MedicationDetailDoseActions {
     fun slot(of: MedicationIntake): Instant = of.doseState?.slotInstant ?: of.scheduledAt
 
     /** The word beside the time. A taken dose adds when it was taken. */
-    fun stateText(`for`: MedicationIntake, look: MedicationDoseLook): String {
+    fun stateText(`for`: MedicationIntake, look: MedicationDoseLook, zone: ZoneId = HLClock.zone()): String {
         val takenAt = `for`.takenAt
         val isTaken = look.phase == MedicationDosePhase.taken || look.phase == MedicationDosePhase.takenLate
-        return if (isTaken && takenAt != null) "${look.title} ${HLTimeFormat.time(takenAt, UserDefaults.standard)}" else look.title
+        return if (isTaken && takenAt != null) "${look.title} ${HLTimeFormat.time(takenAt, UserDefaults.standard, zone)}" else look.title
     }
 
     /** What the card says while no dose waits: nothing planned today, or nothing left open. Null while a row still speaks for itself. */
@@ -58,11 +60,11 @@ object MedicationDetailDoseActions {
         todayIntakes: List<MedicationIntake>,
         complianceDisplay: ComplianceDisplay?,
         now: Instant,
-        /** What the card records. Past midnight the block may already speak of tonight. */
+        /** What the card records or asks about. Past midnight the block may already speak of tonight. */
         tap: MedicationTapDose? = null,
         serverNamesDose: Boolean = MedicationCapabilities.isOpen(MedicationCapability.currentDoseOpenSlot, UserDefaults.standard),
     ): MedicationIntake? {
-        tap?.recorded?.let { return it }
+        tap?.named?.let { return it }
         if (!serverNamesDose || complianceDisplay == null) return openDose(medicationId, todayIntakes, now)
         val target = complianceDisplay.currentDose?.targetAt ?: return null
         val named = todayIntakes.filter { it.medicationId == medicationId && abs(slot(it).timeIntervalSince(target)) < 60 }
@@ -93,10 +95,10 @@ object MedicationDetailDoseActions {
     }
 
     /** The line under the rows: the snooze, or that a missed dose still counts. */
-    fun note(`for`: MedicationIntake, look: MedicationDoseLook, now: Instant): String? {
+    fun note(`for`: MedicationIntake, look: MedicationDoseLook, now: Instant, zone: ZoneId = HLClock.zone()): String? {
         val until = `for`.snoozedUntil
         if (`for`.status == IntakeStatus.snoozed && until != null && until > now) {
-            return MedicationDoseWords.snoozedUntil(HLTimeFormat.time(until, UserDefaults.standard))
+            return MedicationDoseWords.snoozedUntil(HLTimeFormat.time(until, UserDefaults.standard, zone))
         }
         return if (look.phase == MedicationDosePhase.missed) MedicationDoseWords.missedStillCounts else null
     }

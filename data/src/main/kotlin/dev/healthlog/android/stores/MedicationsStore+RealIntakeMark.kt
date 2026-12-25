@@ -75,8 +75,8 @@ private suspend fun MedicationsStore.writeRealIntake(
     injectionSite: InjectionSite?,
     sessionLease: AuthenticatedSessionLease,
 ): RealIntakeMarkReceipt {
-    // A reload took the row away meanwhile: nothing to do.
-    val original = todayIntakes.firstOrNull { it.id == intakeId } ?: return RealIntakeMarkReceipt(WriteOutcome.Success)
+    // A reload took the row away meanwhile: nothing is recorded, and nothing may say so.
+    val original = todayIntakes.firstOrNull { it.id == intakeId } ?: return RealIntakeMarkReceipt(WriteOutcome.Failed(HLError.Canceled))
     // A row that shows the dose as taken is changed by somebody who sees it. One that is only behind is not.
     if ((status == IntakeStatus.skipped || status == IntakeStatus.snoozed) && original.status != IntakeStatus.taken) {
         refusedLateMark(original, status)?.let { return RealIntakeMarkReceipt(WriteOutcome.Failed(it.notice)) }
@@ -251,6 +251,16 @@ internal val HLError.neverLeftTheDevice: Boolean
  * When the server refuses, because somebody changed it since, the dose stands.
  */
 internal suspend fun MedicationsStore.undoMarkOnOpenRow(snapshot: MedicationIntake, token: IntakeMarkUndo, sessionLease: AuthenticatedSessionLease) {
+    val undoing = setOfNotNull(token.idempotencyKey)
+    contract.undoingWriteKeys += undoing
+    try {
+        takeBackMark(snapshot, token, sessionLease)
+    } finally {
+        contract.undoingWriteKeys -= undoing
+    }
+}
+
+private suspend fun MedicationsStore.takeBackMark(snapshot: MedicationIntake, token: IntakeMarkUndo, sessionLease: AuthenticatedSessionLease) {
     val rowID = token.serverRowID ?: snapshot.id
     val marked = todayIntakes.firstOrNull { it.id == rowID }
     // Taking the dose ended its snooze on the server. Taken back it is open and nothing more.

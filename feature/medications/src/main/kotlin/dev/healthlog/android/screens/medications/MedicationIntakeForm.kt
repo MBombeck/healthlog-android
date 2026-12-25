@@ -56,6 +56,7 @@ import dev.healthlog.android.util.addingTimeInterval
 import dev.healthlog.android.util.localized
 import java.text.BreakIterator
 import java.time.Instant
+import java.time.ZoneId
 
 object MedicationIntakeForm {
     /** Where the form stands: on the stack of the capture sheet, or as a sheet of its own. */
@@ -66,22 +67,24 @@ object MedicationIntakeForm {
     /** The server takes no more for a dose. */
     const val doseMaxLength = 50
 
-    /** Its time, with the date when it is of another day than the dose. */
-    fun clock(slot: IntakeSlotAttribution.Slot, takenAt: Instant): String {
-        val time = HLTimeFormat.clock(slot.minutesAfterMidnight, UserDefaults.standard)
-        return if (Calendar.current.isDate(slot.instant, inSameDayAs = takenAt)) time else "$time (${HLDateFormat.dayMonth(slot.instant, takenAt)})"
+    /** Its time, with the date when it is of another day than the dose. [zone] is the one of the account, as on the card. */
+    fun clock(slot: IntakeSlotAttribution.Slot, takenAt: Instant, zone: ZoneId = HLClock.zone()): String {
+        val time = HLTimeFormat.time(slot.instant, UserDefaults.standard, zone)
+        val calendar = Calendar(zone)
+        return if (calendar.isDate(slot.instant, inSameDayAs = takenAt)) time else "$time (${HLDateFormat.dayMonth(slot.instant, takenAt, calendar = calendar)})"
     }
 
-    fun countNearTitle(slot: IntakeSlotAttribution.Slot, takenAt: Instant): String = localized("med.intake_form.count_near", clock(slot, takenAt))
+    fun countNearTitle(slot: IntakeSlotAttribution.Slot, takenAt: Instant, zone: ZoneId = HLClock.zone()): String =
+        localized("med.intake_form.count_near", clock(slot, takenAt, zone))
 
     /** For which dose it counts, in words. Null where there is nothing to say. */
-    fun line(`for`: IntakeSlotAttribution, takenAt: Instant): String? = when (`for`) {
-        is IntakeSlotAttribution.Counted -> localized("med.intake_form.counts_for", clock(`for`.slot, takenAt))
-        is IntakeSlotAttribution.Late -> localized("med.intake_form.counts_for_late", clock(`for`.slot, takenAt))
-        is IntakeSlotAttribution.Skip -> localized("med.intake_form.skips", clock(`for`.slot, takenAt))
+    fun line(`for`: IntakeSlotAttribution, takenAt: Instant, zone: ZoneId = HLClock.zone()): String? = when (`for`) {
+        is IntakeSlotAttribution.Counted -> localized("med.intake_form.counts_for", clock(`for`.slot, takenAt, zone))
+        is IntakeSlotAttribution.Late -> localized("med.intake_form.counts_for_late", clock(`for`.slot, takenAt, zone))
+        is IntakeSlotAttribution.Skip -> localized("med.intake_form.skips", clock(`for`.slot, takenAt, zone))
         is IntakeSlotAttribution.Extra -> {
             val near = `for`.near
-            if (near == null) localized("med.intake_form.extra_dose") else localized("med.intake_form.extra_dose_not_for", clock(near, takenAt))
+            if (near == null) localized("med.intake_form.extra_dose") else localized("med.intake_form.extra_dose_not_for", clock(near, takenAt, zone))
         }
         // Not known is not said to be an extra dose.
         IntakeSlotAttribution.NoSlot, IntakeSlotAttribution.Unresolved -> null
@@ -156,6 +159,7 @@ internal class IntakeFormState(val store: MedicationsStore, val preselectedMedic
     /** The person's word, also while the doses of the day are not known. iOS 1.7 then takes it for a dose taken. */
     val isSkipped: Boolean get() = outcome == MedicationIntakeForm.Outcome.skipped
     val attribution: IntakeSlotAttribution get() = attribution(skipped = isSkipped)
+    val attributionLine: String? get() = MedicationIntakeForm.line(attribution, takenAt, store.profileTimeZone)
 
     private fun attribution(skipped: Boolean) = IntakeSlotAttribution.resolve(
         takenAt = takenAt, daySlots = daySlots, skipped = skipped, countNear = countNear, createdAt = medication?.createdAt, cameFor = cameForSlot,
@@ -182,7 +186,6 @@ internal class IntakeFormState(val store: MedicationsStore, val preselectedMedic
         val medication = medication ?: return
         val asked: Any = selectedMedicationID to day
         answered = asked to store.formDaySlots(medication, day = takenAt)
-        if (daySlots == IntakeSlotAttribution.DaySlots.Known(emptyList()) && !canSkip) outcome = MedicationIntakeForm.Outcome.taken
     }
 
     /** True when a sheet of its own may close. */
@@ -317,7 +320,7 @@ private fun IntakeFormState.OutcomeSection() = Section {
 @Composable
 private fun IntakeFormState.TimeSection() {
     val now = HLClock.now()
-    val line = if (isSkipped) MedicationIntakeForm.line(attribution, takenAt) else null
+    val line = if (isSkipped) attributionLine else null
     Section(footer = attributionFooter(line)) {
         // Not older than the server takes, and not ahead: a dose is not logged before it is taken.
         DatePicker(
@@ -335,7 +338,7 @@ private fun IntakeFormState.TimeSection() {
 private fun IntakeFormState.DoseSection() = Section(footer = {
     Column(verticalArrangement = Arrangement.spacedBy(HLSpace.xs)) {
         Text(localizedString("med.intake_form.dose_hint"), HLTextRole.note)
-        if (attribution.nearSlot == null) MedicationIntakeForm.line(attribution, takenAt)?.let { AttributionLine(it) }
+        if (attribution.nearSlot == null) attributionLine?.let { AttributionLine(it) }
     }
 }) {
     HLFormField(localizedString("med.intake_form.dose")) {
@@ -351,8 +354,8 @@ private fun IntakeFormState.DoseSection() = Section(footer = {
 
 @Composable
 private fun IntakeFormState.CountNearSection(near: IntakeSlotAttribution.Slot) =
-    Section(footer = attributionFooter(MedicationIntakeForm.line(attribution, takenAt))) {
-        HLSettingsToggleRow(MedicationIntakeForm.countNearTitle(near, takenAt), null, countNear, { countNear = it }, accessibilityID = "med.intake_form.count_near")
+    Section(footer = attributionFooter(attributionLine)) {
+        HLSettingsToggleRow(MedicationIntakeForm.countNearTitle(near, takenAt, store.profileTimeZone), null, countNear, { countNear = it }, accessibilityID = "med.intake_form.count_near")
     }
 
 @Composable

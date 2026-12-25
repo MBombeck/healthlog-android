@@ -72,6 +72,7 @@ class PastMidnightTapTests {
     private var isDown = false
     private var namesNextDose = false
     private var grace = ""
+    private var createdAt = "2026-01-01T00:00:00Z"
 
     private object Online : ReachabilityProviding {
         override val isOnlineStream = MutableStateFlow(true)
@@ -112,7 +113,7 @@ class PastMidnightTapTests {
         return when {
             reply != null -> Answer(reply.status, reply.body)
             url.encodedPath == "/api/medications" -> Answer.data(
-                """[{"id":"med-1","name":"Lisinopril","dose":"10 mg","active":true,"createdAt":"2026-01-01T00:00:00Z",${nextDue()}"schedules":[{"windowStart":"${times.first()}",$grace"timesOfDay":[${times.joinToString { "\"$it\"" }}]}]}]""",
+                """[{"id":"med-1","name":"Lisinopril","dose":"10 mg","active":true,"createdAt":"$createdAt",${nextDue()}"schedules":[{"windowStart":"${times.first()}",$grace"timesOfDay":[${times.joinToString { "\"$it\"" }}]}]}]""",
             )
             else -> Answer.data("[]")
         }
@@ -332,6 +333,197 @@ class PastMidnightTapTests {
             }
             store.clearOnLogout()
         }
+    }
+
+    /** The noon dose lies eleven hours back, the one of midnight ten minutes ahead. */
+    @Test
+    fun `shortly before midnight the button books the dose of the new day, as the form does`() = onMain {
+        val midnight = Instant.parse("2026-12-24T23:00:00Z")
+        val cases = listOf(
+            Triple(listOf("00:00", "12:00"), listOf(-86_400L, -43_200L, 0L, 43_200L), midnight.minusSeconds(600)),
+            Triple(listOf("00:25"), listOf(-84_900L, 1_500L), midnight.minusSeconds(540)),
+        )
+        for ((plan, offsets, at) in cases) {
+            times = plan
+            now = at
+            val slots = offsets.map { midnight.plusSeconds(it) }
+            val expected = slots.first { it >= midnight }
+            doses = DoseServer(slots = slots, now = { now })
+            if (plan.size == 2) doses.takenElsewhere(slots.first(), at = slots.first())
+            val store = store(ResolvedDoseLedger(folder.root.resolve("before-${plan.size}.json"))).also { it.load(force = true) }
+            val known = store.formDaySlots(store.lisinopril, day = now) as IntakeSlotAttribution.DaySlots.Known
+            assertEquals("the form, $plan", expected, IntakeSlotAttribution.meantSlot(now, known.slots)?.instant)
+            assertEquals("without a list, $plan", expected, ActiveMedicationsSection.resolveAdHocScheduledFor(store.lisinopril, now, berlin))
+            val dose = checkNotNull(store.tapDose(store.lisinopril).recorded)
+            assertEquals("the button, $plan", expected, dose.scheduledAt)
+            assertEquals(WriteOutcome.Success, store.markIntakeQuick(dose.id, IntakeStatus.taken))
+            assertEquals(now, doses.at(expected)?.takenAt)
+            assertEquals("no row beside the slots", slots.size, doses.live.size)
+            val before = slots.last { it < midnight }
+            assertEquals("then the one of today", before, store.tapDose(store.lisinopril).named?.scheduledAt)
+            now = now.plusSeconds(60)
+            store.load(force = true)
+            assertEquals("and after the next look", before, store.tapDose(store.lisinopril).named?.scheduledAt)
+            assertTrue("it is not named as the next one", store.dueMedications.single { it.id == "med-1" }.nextDueAt != expected)
+            store.clearOnLogout()
+        }
+    }
+
+    /** A second tap out of doubt whether the first one counted. */
+    @Test
+    fun `within a quarter of an hour of a take the button asks before it books a dose more than an hour ahead`() = onMain {
+        val morning = Instant.parse("2026-12-24T07:00:00Z")
+        val noon = morning.plusSeconds(4 * 3600)
+        times = listOf("08:00", "12:00")
+        // How long after the take, whether the tap books, and when the take was entered.
+        for ((after, books) in listOf(120L to false, 900L to false, 901L to true, 960L to true)) {
+            now = morning.plusSeconds(after)
+            doses = DoseServer(slots = listOf(morning, noon), now = { now })
+            doses.takenElsewhere(morning, at = morning)
+            val store = store(ResolvedDoseLedger(folder.root.resolve("again-$after.json"))).also { it.load(force = true) }
+            val tap = store.tapDose(store.lisinopril)
+            assertEquals("$after s after", noon, tap.named?.scheduledAt)
+            assertEquals("$after s after", books, tap.recorded != null)
+            store.clearOnLogout()
+        }
+
+        // Open before now, or an hour ahead at most: nothing to ask.
+        now = morning.plusSeconds(600)
+        for (next in listOf(morning.minusSeconds(1_800), now.plusSeconds(3_600))) {
+            times = listOf(morning, next).sorted().map { it.atZone(berlin).toLocalTime().toString() }
+            doses = DoseServer(slots = listOf(morning, next).sorted(), now = { now })
+            doses.takenElsewhere(morning, at = morning)
+            val store = store(ResolvedDoseLedger(folder.root.resolve("near-$next.json"))).also { it.load(force = true) }
+            assertEquals("$next", next, store.tapDose(store.lisinopril).recorded?.scheduledAt)
+            store.clearOnLogout()
+        }
+    }
+
+    @Test
+    fun `the quarter of an hour counts over the night too`() = onMain {
+        namesNextDose = true
+        val evening = Instant.parse("2026-12-23T21:00:00Z")
+        val night = evening.plusSeconds(6 * 3600)
+        val before = evening.minusSeconds(18 * 3600)
+        times = listOf("04:00", "22:00")
+        doses = DoseServer(slots = listOf(before, evening, night), now = { now })
+        now = evening
+        doses.takenElsewhere(before, at = before)
+        val store = store().also { it.load(force = true) }
+        assertEquals(WriteOutcome.Success, store.markIntakeQuick(checkNotNull(store.tapDose(store.lisinopril).recorded).id, IntakeStatus.taken))
+        now = evening.plusSeconds(60)
+        for (read in listOf(false, true)) {
+            if (read) store.load(force = true)
+            val tap = store.tapDose(store.lisinopril)
+            assertTrue("$tap", tap is MedicationTapDose.Ask)
+            assertEquals(night, tap.named?.scheduledAt)
+        }
+        now = evening.plusSeconds(960)
+        assertEquals(night, store.tapDose(store.lisinopril).recorded?.scheduledAt)
+    }
+
+    @Test
+    fun `a take that was taken back does not count for the quarter of an hour, without a connection either`() = onMain {
+        val morning = Instant.parse("2026-12-24T07:00:00Z")
+        times = listOf("08:00", "12:00")
+        for (offline in listOf(false, true)) {
+            now = morning
+            isDown = false
+            doses = DoseServer(slots = listOf(morning, morning.plusSeconds(4 * 3600)), now = { now })
+            val store = store(ResolvedDoseLedger(folder.root.resolve("back-$offline.json"))).also { it.load(force = true) }
+            isDown = offline
+            val (_, undo) = store.markIntakeQuickReturningUndo(checkNotNull(store.tapDose(store.lisinopril).recorded).id, IntakeStatus.taken)
+            now = morning.plusSeconds(60)
+            assertTrue("offline $offline", store.tapDose(store.lisinopril) is MedicationTapDose.Ask)
+            store.undoIntakeMark(checkNotNull(undo))
+            now = morning.plusSeconds(120)
+            assertEquals("offline $offline", morning, store.tapDose(store.lisinopril).recorded?.scheduledAt)
+            store.clearOnLogout()
+        }
+    }
+
+    /** On no slot, so nothing but the entry itself says that it was taken. */
+    @Test
+    fun `an extra dose counts for the quarter of an hour, without a connection too`() = onMain {
+        val noon = Instant.parse("2026-12-24T11:00:00Z")
+        times = listOf("12:00")
+        for (offline in listOf(false, true)) {
+            now = noon.minusSeconds(3 * 3600)
+            isDown = false
+            doses = DoseServer(slots = listOf(noon), now = { now })
+            val store = store(ResolvedDoseLedger(folder.root.resolve("extra-$offline.json"))).also { it.load(force = true) }
+            assertEquals(noon, store.tapDose(store.lisinopril).recorded?.scheduledAt)
+            isDown = offline
+            val outcome = store.logIntakeFree("med-1", takenAt = now, skipped = false, scheduledFor = null, extraDose = true)
+            assertEquals(if (offline) WriteOutcome.Queued else WriteOutcome.Success, outcome)
+            now = now.plusSeconds(60)
+            store.load(force = true)
+            assertTrue("offline $offline", store.tapDose(store.lisinopril) is MedicationTapDose.Ask)
+            now = now.plusSeconds(900)
+            assertEquals("offline $offline", noon, store.tapDose(store.lisinopril).recorded?.scheduledAt)
+            store.clearOnLogout()
+        }
+    }
+
+    /** The stored list still had the dose as taken, and the next look showed that one first. */
+    @Test
+    fun `after an undo the stored list has the dose as open too`() = onMain {
+        val store = store().also { it.load(force = true) }
+        val (_, undo) = store.markIntakeQuickReturningUndo(store.todayIntakes.single { it.scheduledAt == late }.id, IntakeStatus.taken)
+        swr.drainPendingWrites()
+        isDown = true
+        store.undoIntakeMark(checkNotNull(undo))
+        swr.drainPendingWrites()
+        val restarted = store().also { it.load(force = true) }
+        assertEquals(IntakeStatus.pending, restarted.todayIntakes.single { it.scheduledAt == late }.status)
+        assertEquals("the medications are still there", listOf("med-1"), restarted.medications.map { it.id })
+    }
+
+    /** The app lays its notes over the list with every change of it, also while the undo waits for a connection. */
+    @Test
+    fun `a dose that is taken back without a connection does not come back as taken`() = onMain {
+        for (takenOffline in listOf(true, false)) {
+            isDown = false
+            doses = DoseServer(slots = listOf(late, tonight), now = { now })
+            val store = store(ResolvedDoseLedger(folder.root.resolve("undo-$takenOffline.json"))).also { it.load(force = true) }
+            isDown = takenOffline
+            val (_, undo) = store.markIntakeQuickReturningUndo(store.todayIntakes.single { it.scheduledAt == late }.id, IntakeStatus.taken)
+            isDown = true
+            store.onIntakesDidChange = { store.foldResolvedDoseLedger() }
+            store.undoIntakeMark(checkNotNull(undo))
+            store.onIntakesDidChange = null
+            assertEquals("offline $takenOffline", late, store.tapDose(store.lisinopril).recorded?.scheduledAt)
+            assertTrue("offline $takenOffline", store.settledDoses().isEmpty())
+            swr.drainPendingWrites()
+            swr.invalidateAll()
+        }
+    }
+
+    @Test
+    fun `a dose whose row is gone is not said to be booked`() = onMain {
+        val store = store().also { it.load(force = true) }
+        val id = store.todayIntakes.single { it.scheduledAt == late }.id
+        store.todayIntakes = emptyList()
+        val outcome = store.markIntakeQuick(id, IntakeStatus.taken)
+        assertTrue("$outcome", outcome is WriteOutcome.Failed)
+        assertNull(doses.at(late)?.takenAt)
+    }
+
+    /** An older server lists the whole day, also what lay before the medication was entered. */
+    @Test
+    fun `entered at 13 00 the button means the dose of 18 00, as the form does`() = onMain {
+        val morning = Instant.parse("2026-12-24T07:00:00Z")
+        val evening = morning.plusSeconds(10 * 3600)
+        createdAt = "2026-12-24T12:00:00Z"
+        times = listOf("08:00", "18:00")
+        now = Instant.parse("2026-12-24T12:05:00Z")
+        doses = DoseServer(slots = listOf(morning, evening), now = { now })
+        val store = store().also { it.load(force = true) }
+        val known = store.formDaySlots(store.lisinopril, day = now) as IntakeSlotAttribution.DaySlots.Known
+        assertEquals("the form", evening, IntakeSlotAttribution.meantSlot(now, known.slots, store.lisinopril.createdAt)?.instant)
+        assertEquals("the button", evening, store.tapDose(store.lisinopril).recorded?.scheduledAt)
+        val alone = ActiveMedicationsSection.resolveAdHocScheduledFor(store.lisinopril, now, berlin)
+        assertEquals("without a list", evening, alone)
     }
 
     /** What the server calls missed is still open to it. The day is not done, and tomorrow's dose does not stand in for it. */

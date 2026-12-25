@@ -224,15 +224,10 @@ sealed interface IntakeSlotAttribution {
          * forgotten one: it is meant only where the dose would be an extra one otherwise. The same goes for one
          * of last evening whose time is over, see [DaySlot.yieldsAfter].
          */
-        fun meantSlot(takenAt: Instant, daySlots: List<DaySlot>, createdAt: Instant? = null): Slot? {
-            fun among(slots: List<DaySlot>) = MedicationTapDose.meant(slots, takenAt) { it.instant }
-                ?.let { slot(it, takenAt) }
-            val (earlier, planned) = daySlots.partition { slot ->
-                (createdAt != null && createdAt <= takenAt && slot.instant < createdAt) || slot.yieldsAfter?.let { it < takenAt } == true
-            }
-            val meant = among(planned)
-            return if (classify(meant, takenAt) == TakeClass.extra) among(earlier) ?: meant else meant
-        }
+        fun meantSlot(takenAt: Instant, daySlots: List<DaySlot>, createdAt: Instant? = null): Slot? = MedicationTapDose.meant(
+            daySlots, takenAt,
+            standsBehind = { MedicationTapDose.isFromBefore(createdAt, it.instant, takenAt) || it.yieldsAfter?.let { end -> end < takenAt } == true },
+        ) { it.instant }?.let { slot(it, takenAt) }
 
         /**
          * [createdAt]: when the medication was entered, see [meantSlot]. A skip reaches as far ahead as a take does.

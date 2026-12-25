@@ -53,6 +53,7 @@ import dev.healthlog.android.util.Localized
 import dev.healthlog.android.util.UserDefaults
 import dev.healthlog.android.util.localized
 import java.time.Instant
+import java.time.ZoneId
 import java.util.Locale
 import java.util.TimeZone
 import java.util.concurrent.CountDownLatch
@@ -119,6 +120,18 @@ class MedicationsFlowTest {
     private fun onCard(id: String, label: String) =
         compose.onNode(hasContentDescription(label, substring = true).and(hasClickAction()).and(hasAnyAncestor(hasTestTag("medications.card.$id"))))
 
+    /** "No active medications" is a statement about somebody's treatment, and nobody knows. */
+    @Test
+    fun `a list that could not be read is not one without medications`() {
+        world.mode = MedicationsWorld.Mode.broken
+        compose.setContent { HLEnvironment { MedicationsTab(world.container) } }
+        compose.waitForTag("async.list.error.retry")
+        assertTrue(compose.onAllNodes(hasText(localized("medications.section.active.empty.title"))).fetchSemanticsNodes().isEmpty())
+        world.mode = MedicationsWorld.Mode.filled
+        compose.onNodeWithTag("async.list.error.retry").performClick()
+        compose.waitForTag("medications.card.compliance.lis")
+    }
+
     @Test
     fun `taken books the overdue dose, not the one of the evening, and undo gives it back`() {
         open()
@@ -148,7 +161,9 @@ class MedicationsFlowTest {
     fun `with today done and the next dose far ahead the button opens the form and books nothing`() {
         open()
         val tomorrow = MedicationTapDose.words(Instant.parse("2026-12-01T07:00:00Z"), HLClock.now())
-        onCard("lis", localized("med.dose.action.take")).performScrollTo().assert(hasContentDescription(tomorrow, substring = true)).performClick()
+        // It books none, so it names none as its own. The strip above says when the next one is.
+        compose.onNode(hasTestTag("medications.action.dose").and(hasAnyAncestor(hasTestTag("medications.card.lis"))), useUnmergedTree = true).assertDoesNotExist()
+        onCard("lis", localized("med.dose.action.take")).performScrollTo().assert(hasContentDescription(tomorrow, substring = true).not()).performClick()
         compose.waitForTag("med.intake_form.save")
         assertTrue(writes().isEmpty())
     }
@@ -164,6 +179,47 @@ class MedicationsFlowTest {
         compose.waitFor { writes().isNotEmpty() }
         val write = writes().single()
         assertTrue(write.body, "\"scheduledFor\":\"2026-12-01T07:00:00Z\"" in write.body && "\"skipped\":true" in write.body)
+    }
+
+    /** Nothing is left of the day and nothing in reach: there is nothing to skip, and that is no reason to record a take. */
+    @Test
+    fun `a form opened to skip never turns into one that takes`() {
+        open()
+        val form = IntakeFormState(store, "lis", startsWithSkip = true, cameFor = null)
+        form.seedSelection()
+        runBlocking { form.loadDaySlots() }
+        assertTrue(form.isSkipped)
+        assertFalse(form.canSave)
+        assertFalse("nobody changed a thing", form.isDirty)
+    }
+
+    /** The page offers what the card offers: the way into the form, and no dose named as booked. */
+    @Test
+    fun `on the page too the buttons open the form when today is done`() {
+        openPage("lis")
+        compose.onNodeWithTag("MedicationDetail.dose.named", useUnmergedTree = true).assertDoesNotExist()
+        compose.onNodeWithTag("MedicationDetail.dose.skip").performScrollTo().performClick()
+        compose.waitForTag("med.intake_form.save")
+        assertTrue(writes().isEmpty())
+    }
+
+    /** The phone is in Berlin, the account in Tokyo. The server plans in Tokyo, and so the card and the form speak. */
+    @Test
+    fun `card and form name a dose in the zone of the account`() {
+        val tokyo = ZoneId.of("Asia/Tokyo")
+        val slot = Instant.parse("2026-11-29T22:00:00Z")
+        val medication = Medication(id = "mag", name = "Magnesium", dose = "400 mg", schedule = MedicationSchedule(listOf(TimeOfDay(7, 0))), active = true)
+        compose.setContent {
+            HLEnvironment {
+                MedicationCard(
+                    medication, ActiveMedicationDisplayState.aktiv, scheduleSummary = "Daily", compliance = null, lastTakenAt = null, onOpen = {}, onHistory = {},
+                    onComplianceTap = {}, onMarkTaken = {}, onMarkSkipped = {}, onArchive = {}, tapSlot = slot, profileTimeZone = tokyo,
+                )
+            }
+        }
+        val seven = HLTimeFormat.clock(7 * 60, UserDefaults.standard)
+        compose.onNode(hasTestTag("medications.action.dose").and(hasText(localized("med.ledger.for_dose", seven))), useUnmergedTree = true).assertExists()
+        assertEquals(seven, MedicationIntakeForm.clock(IntakeSlotAttribution.Slot(TimeOfDay(7, 0), slot, gapMinutes = 640.0), HLClock.now(), tokyo))
     }
 
     @Test

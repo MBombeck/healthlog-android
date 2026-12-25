@@ -2,6 +2,7 @@ package dev.healthlog.android.widgetshared
 
 import dev.healthlog.android.CoreVectors
 import dev.healthlog.android.CoreVectors.compare
+import dev.healthlog.android.VectorRow
 import dev.healthlog.android.models.IntakeFormWrite
 import dev.healthlog.android.models.IntakeSlotAttribution
 import dev.healthlog.android.models.TimeOfDay
@@ -9,12 +10,11 @@ import dev.healthlog.android.repositories.BulkAheadSlotPolicy
 import dev.healthlog.android.repositories.DoseTakeRule
 import dev.healthlog.android.util.Calendar
 import dev.healthlog.android.util.fromRawValue
-import dev.healthlog.android.util.timeIntervalSince
-import kotlin.math.abs
+import java.time.Duration
+import java.time.Instant
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TemporaryFolder
@@ -37,31 +37,55 @@ class DoseLedgerVectorTest {
         val write = IntakeFormWrite(
             attribution = found, takenAt = takenAt, skipped = row.flag("skipped"), dose = " 2 mg", configuredDose = "2 mg ",
         )
-        // iOS 1.8.0 took the nearest dose, up to four hours off. Since then an open one of the past goes first, however late,
-        // and six hours are the limit ahead, see MedicationTapDoseTests.
-        val calendar = Calendar(row.zone())
-        val nearest = row.list("times").mapNotNull { TimeOfDay.parse(it.jsonPrimitive.content) }
-            .map { IntakeSlotAttribution.slotInstant(on = takenAt, at = it, calendar = calendar) }.minByOrNull { abs(it.timeIntervalSince(takenAt)) }
-        // A skip reaches no further ahead than a take. iOS 1.8.0 skipped the next dose of the day however far off.
-        if (found is IntakeSlotAttribution.NoSlot && row.instantOrNull("scheduledFor") != null) {
-            assertTrue(row.instant("scheduledFor").timeIntervalSince(takenAt) > IntakeSlotAttribution.nearSlotCeilingMinutes * 60)
-            return@compare listOf("counted", "near", "gap", "scheduledFor", "forceSlotInstant", "extraDose").associateWith { row[it] }
-        }
-        val meant = when (found) {
-            is IntakeSlotAttribution.Skip -> found.slot
-            else -> found.countedSlot ?: found.nearSlot
-        }
-        if (meant != null && (meant.instant != nearest || (!row.flag("skipped") && meant.gapMinutes > 240))) {
-            assertTrue(meant.instant <= takenAt || meant.gapMinutes <= IntakeSlotAttribution.nearSlotCeilingMinutes)
-            return@compare listOf("counted", "near", "gap", "scheduledFor", "forceSlotInstant", "extraDose").associateWith { row[it] }
-        }
-        mapOf(
+        val answer = mapOf(
             "counted" to found.countedSlot?.instant,
             "near" to found.nearSlot?.instant,
             "gap" to (found.countedSlot ?: found.nearSlot)?.gapMinutes,
             "scheduledFor" to found.scheduledFor,
             "forceSlotInstant" to found.forceSlotInstant,
             "extraDose" to write.extraDose,
+        )
+        val meant = slotByTheRule(row, takenAt)
+        assertEquals(row.toString(), answerByTheRule(row, takenAt, meant), answer)
+        // iOS 1.8.0 took the nearest dose, up to four hours off, and skipped the next one of the day however far ahead.
+        // Where that is another dose than the rule means, its answer says nothing about this one.
+        val iosSlot = row.instantOrNull("counted") ?: row.instantOrNull("near") ?: row.instantOrNull("scheduledFor")
+        if (meant == iosSlot) answer else answer.keys.associateWith { row[it] }
+    }
+
+    /**
+     * The rule written out again, apart from the code: the latest dose of the day that has come, unless one at most an
+     * hour ahead is nearer. With none behind, the next one, at most six hours ahead.
+     */
+    private fun slotByTheRule(row: VectorRow, takenAt: Instant): Instant? {
+        val day = takenAt.atZone(row.zone()).toLocalDate()
+        val slots = row.list("times").mapNotNull { TimeOfDay.parse(it.jsonPrimitive.content) }
+            // A time the clocks skip is the end of the gap.
+            .map { day.atTime(it.hour, it.minute) }
+            .map { time -> row.zone().rules.getTransition(time)?.takeIf { it.isGap }?.instant ?: time.atZone(row.zone()).toInstant() }.sorted()
+        val behind = slots.lastOrNull { it <= takenAt }
+        val ahead = slots.firstOrNull { it > takenAt }
+        val wait = ahead?.let { Duration.between(takenAt, it) }
+        return when {
+            behind == null -> ahead?.takeIf { checkNotNull(wait) <= Duration.ofHours(6) }
+            wait != null && wait <= Duration.ofHours(1) && wait < Duration.between(behind, takenAt) -> ahead
+            else -> behind
+        }
+    }
+
+    private fun answerByTheRule(row: VectorRow, takenAt: Instant, slot: Instant?): Map<String, Any?> {
+        val gap = slot?.let { Duration.between(takenAt, it).abs().toMillis() / 60_000.0 }
+        val isSkip = row.flag("skipped")
+        val isOnTime = gap != null && gap <= 60
+        val isLate = gap != null && !isOnTime
+        val counts = !isSkip && (isOnTime || (isLate && row.flag("countNear")))
+        return mapOf(
+            "counted" to slot.takeIf { counts },
+            "near" to slot.takeIf { !isSkip && isLate },
+            "gap" to gap.takeIf { !isSkip },
+            "scheduledFor" to slot.takeIf { isSkip || isOnTime },
+            "forceSlotInstant" to slot.takeIf { counts && isLate },
+            "extraDose" to (!isSkip && !counts),
         )
     }
 

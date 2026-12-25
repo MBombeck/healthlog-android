@@ -270,7 +270,7 @@ class MedicationsStore(
                 contract.todayListAsOf = listAsOf
                 contract.todayListDay = day
                 todayIntakes = foldingResolvedDoses(
-                    resolvedDoseLedger.read(), into = fetchedToday, asOf = ledgerCutoff(freshAt),
+                    knownDoses(), into = fetchedToday, asOf = ledgerCutoff(freshAt),
                     listAsOf = listAsOf, reopenings = resolvedDoseLedger.reopenings(),
                 )
                 freshTodayIntakesDeliveries += 1

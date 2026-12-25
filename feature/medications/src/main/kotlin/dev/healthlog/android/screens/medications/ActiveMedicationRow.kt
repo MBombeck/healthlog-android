@@ -119,12 +119,13 @@ fun MedicationCard(
     settledDoses: List<MedicationSettledDose> = emptyList(),
     /** The dose the buttons are about, see [MedicationTapDose]. Null when none is known. */
     tapSlot: Instant? = null,
-    /** False: the buttons open the form, and nothing on the card says that a dose was logged. */
+    /** False: the buttons open the form. Then they name no dose as theirs, and nothing on the card says that one was logged. */
     tapRecords: Boolean = true,
     profileTimeZone: ZoneId = HLClock.zone(),
     now: Instant = HLClock.now(),
 ) {
     val state = remember { MedicationCardState() }
+    val named = tapSlot?.takeIf { tapRecords }
     // Once per pass: both ask the recurrence engine.
     val status = when {
         doseStateUnconfirmed || doseStateAsOfLabel != null -> null
@@ -168,17 +169,17 @@ fun MedicationCard(
                 Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(HLSpace.md)) {
                     Marks(medication)
                     MedicationCategoryStatusRow(categoryLabel, status, doseStateAsOfLabel)
-                    ScheduleBlock(MedicationCardSchedule.resolve(medication, lastTakenAt, scheduleSummary, status, nextDose, now), status, snoozedUntil, now)
+                    ScheduleBlock(MedicationCardSchedule.resolve(medication, lastTakenAt, scheduleSummary, status, nextDose, now, profileTimeZone), status, snoozedUntil, now, profileTimeZone)
                     ComplianceSlot(medication, compliance, onComplianceTap)
                     if (isActionable) {
                         // Where the strip above does not say it already.
-                        if (tapSlot != null && (tapSlot != nextDose || status == MedicationWindowStatus.inWindow)) {
-                            Text(MedicationTapDose.words(tapSlot, now), HLTextRole.note, Modifier.testTag("medications.action.dose"))
+                        if (named != null && (named != nextDose || status == MedicationWindowStatus.inWindow)) {
+                            Text(MedicationTapDose.words(named, now, profileTimeZone), HLTextRole.note, Modifier.testTag("medications.action.dose"))
                         }
                         ActionButtons(
                             state,
                             medication,
-                            subject = listOfNotNull(MedicationCard.titleLine(medication), tapSlot?.let { MedicationTapDose.words(it, now) }).joinToString(", "),
+                            subject = listOfNotNull(MedicationCard.titleLine(medication), named?.let { MedicationTapDose.words(it, now, profileTimeZone) }).joinToString(", "),
                             records = tapRecords,
                             isResting = isMarking || doseStateUnconfirmed,
                             deviatingDose = cardActions.deviatingDose,
@@ -253,12 +254,12 @@ internal fun MedicationCard.titleLine(medication: Medication): String {
 
 /** What the strip says is resolved by [MedicationCardSchedule]; this only draws it. */
 @Composable
-private fun ScheduleBlock(strip: MedicationCardSchedule, windowStatus: MedicationWindowStatus?, snoozedUntil: Instant?, now: Instant) = HLFactGroup {
+private fun ScheduleBlock(strip: MedicationCardSchedule, windowStatus: MedicationWindowStatus?, snoozedUntil: Instant?, now: Instant, zone: ZoneId) = HLFactGroup {
     ScheduleLine(strip.last)
     if (strip.next != null) ScheduleLine(strip.next, MedicationCard.nextValueTint(windowStatus))
     if (snoozedUntil != null && snoozedUntil > now) {
         Text(
-            MedicationDoseWords.snoozedUntil(HLTimeFormat.time(snoozedUntil, UserDefaults.standard)),
+            MedicationDoseWords.snoozedUntil(HLTimeFormat.time(snoozedUntil, UserDefaults.standard, zone)),
             HLTextRole.note,
             Modifier.testTag("MedicationCard.snoozedUntil"),
         )
@@ -390,28 +391,28 @@ private fun MedicationCard.accessibilityCardLabel(
 
 // MARK: - Static helpers
 
-/** "For the 23:30 dose", with the day when it is not one of today. */
-fun MedicationTapDose.Companion.words(`for`: Instant, now: Instant = HLClock.now()): String {
-    val calendar = Calendar.current
-    val time = HLTimeFormat.time(`for`, UserDefaults.standard)
+/** "For the 23:30 dose", with the day when it is not one of today. [zone] is the one of the account, whose plan it is. */
+fun MedicationTapDose.Companion.words(`for`: Instant, now: Instant = HLClock.now(), zone: ZoneId = HLClock.zone()): String {
+    val calendar = Calendar(zone)
+    val time = HLTimeFormat.time(`for`, UserDefaults.standard, zone)
     return if (calendar.isDate(`for`, inSameDayAs = now)) {
         localized("med.ledger.for_dose", time)
     } else {
-        localized("glp1.site.offer.detail", "${HLDateFormat.dayMonth(`for`, now)}, $time")
+        localized("glp1.site.offer.detail", "${HLDateFormat.dayMonth(`for`, now, calendar = calendar)}, $time")
     }
 }
 
 /** "today, 08:00", "yesterday, 08:00", "Wed 24 May, 08:00". */
-fun MedicationCard.relativeDateTime(date: Instant, now: Instant = HLClock.now()): String {
-    val calendar = Calendar.current
+fun MedicationCard.relativeDateTime(date: Instant, now: Instant = HLClock.now(), zone: ZoneId = HLClock.zone()): String {
+    val calendar = Calendar(zone)
     val day = calendar.day(date)
     val today = calendar.day(now)
-    val time = HLTimeFormat.time(date, UserDefaults.standard)
+    val time = HLTimeFormat.time(date, UserDefaults.standard, zone)
     val label = when (day) {
         today -> localized("medications.today")
         today.minusDays(1) -> localized("medications.yesterday")
         today.plusDays(1) -> localized("medications.tomorrow")
-        else -> HLDateFormat.appendingYearIfNeeded(date, base = "EEEMMMd")
+        else -> HLDateFormat.appendingYearIfNeeded(date, base = "EEEMMMd", calendar = calendar)
     }
     return "$label, $time"
 }
@@ -505,28 +506,35 @@ data class MedicationCardSchedule(
             windowStatus: MedicationWindowStatus?,
             nextDose: Instant?,
             now: Instant,
+            zone: ZoneId = HLClock.zone(),
         ): MedicationCardSchedule {
             val isAsNeeded = medication.asNeeded
             return MedicationCardSchedule(
-                last = Line(localized("med.card.schedule.daily.last.label"), lastValue(lastTakenAt, isAsNeeded, now)),
+                last = Line(localized("med.card.schedule.daily.last.label"), lastValue(lastTakenAt, isAsNeeded, now, zone)),
                 next = if (isAsNeeded || !medication.tracksIntake) {
                     null
                 } else {
-                    Line(localized("med.card.schedule.daily.next.label"), nextValue(windowStatus, nextDose, scheduleSummary, now))
+                    Line(localized("med.card.schedule.daily.next.label"), nextValue(windowStatus, nextDose, scheduleSummary, now, zone))
                 },
             )
         }
 
         /** With a plan the dash reads "not yet"; without one the missing dose is all there is to say, so it is said. */
-        private fun lastValue(lastTakenAt: Instant?, isAsNeeded: Boolean, now: Instant): String = when {
-            lastTakenAt != null -> MedicationCard.relativeDateTime(lastTakenAt, now)
+        private fun lastValue(lastTakenAt: Instant?, isAsNeeded: Boolean, now: Instant, zone: ZoneId): String = when {
+            lastTakenAt != null -> MedicationCard.relativeDateTime(lastTakenAt, now, zone)
             isAsNeeded -> localized("med.card.schedule.last.none")
             else -> localized("med.card.schedule.value.unset")
         }
 
-        private fun nextValue(windowStatus: MedicationWindowStatus?, nextDose: Instant?, scheduleSummary: String, now: Instant): String = when {
+        private fun nextValue(
+            windowStatus: MedicationWindowStatus?,
+            nextDose: Instant?,
+            scheduleSummary: String,
+            now: Instant,
+            zone: ZoneId,
+        ): String = when {
             windowStatus == MedicationWindowStatus.inWindow -> MedicationDosePhase.due.title
-            nextDose != null -> MedicationCard.relativeDateTime(nextDose, now)
+            nextDose != null -> MedicationCard.relativeDateTime(nextDose, now, zone)
             else -> scheduleSummary.ifEmpty { localized("med.card.schedule.value.unset") }
         }
     }

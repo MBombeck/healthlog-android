@@ -7,16 +7,20 @@ import dev.healthlog.android.models.IntakeStatus
 import dev.healthlog.android.models.Medication
 import dev.healthlog.android.models.MedicationDosePhaseTiming
 import dev.healthlog.android.models.MedicationIntake
+import dev.healthlog.android.models.MedicationNextDose
 import dev.healthlog.android.models.MedicationRecurrenceEngine
 import dev.healthlog.android.models.MedicationSchedule
+import dev.healthlog.android.models.MedicationSettledDose
 import dev.healthlog.android.models.MedicationTapDose
 import dev.healthlog.android.models.MedicationWindowStatus
 import dev.healthlog.android.models.ScheduleEntry
+import dev.healthlog.android.repositories.DoseTakeRule
 import dev.healthlog.android.screens.shared.ClockTimeText
 import dev.healthlog.android.services.MedicationServerResolvedSlots
 import dev.healthlog.android.util.Calendar
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.UserDefaults
+import dev.healthlog.android.util.addingTimeInterval
 import java.time.Instant
 import java.time.ZoneId
 import java.util.Locale
@@ -102,37 +106,43 @@ object ActiveMedicationsSection {
      *
      * [daySlots] are the open slots of today as the server counts them. Only
      * when that read failed does the device decide, and only for today.
+     * [settled] are the doses this device knows to be done: the server may not
+     * have heard of one that waits to be sent, and the plan alone knows of none.
      */
     fun resolveAdHocScheduledFor(
         medication: Medication,
         now: Instant,
         timeZone: ZoneId = HLClock.zone(),
         daySlots: List<IntakeSlotAttribution.DaySlot>? = null,
+        settled: List<MedicationSettledDose> = emptyList(),
     ): Instant {
         // As needed: taking it is the slot.
         val entries = medication.schedule.entries
         if (entries.none { it.cadence != Cadence.AsNeeded }) return now
+        fun isSettled(slot: Instant) = MedicationNextDose.isSettled(slot, medication, settled, timeZone, now)
         if (daySlots != null) {
             val today = Calendar(timeZone).startOfDay(now)
             // Last evening's only while it can be taken.
             val slots = daySlots.filter { slot ->
                 val row = MedicationIntake(id = "", medicationId = medication.id, scheduledAt = slot.instant, status = IntakeStatus.pending)
-                slot.instant >= today || now <= (slot.yieldsAfter ?: MedicationTapDose.takeableUntil(row, medication, timeZone, now))
+                !isSettled(slot.instant) && (slot.instant >= today || now <= (slot.yieldsAfter ?: MedicationTapDose.takeableUntil(row, medication, timeZone, now)))
             }
             return IntakeSlotAttribution.meantSlot(now, slots, medication.createdAt)?.instant ?: now
         }
         val context = MedicationRecurrenceEngine.Context(medication, timeZone, now)
-        return todaySlot(entries, context, now, timeZone) ?: now
+        return MedicationTapDose.meant(
+            plannedSlots(entries, context, now, timeZone).filterNot(::isSettled), now,
+            standsBehind = { MedicationTapDose.isFromBefore(medication.createdAt, it, now) },
+        ) { it } ?: now
     }
 
-    /** Today's slot for such a tap. Null when there is none today. */
-    fun todaySlot(entries: List<ScheduleEntry>, context: MedicationRecurrenceEngine.Context, now: Instant, timeZone: ZoneId): Instant? {
+    /** The plan's slots of today, and shortly before midnight those of the next hour too. */
+    private fun plannedSlots(entries: List<ScheduleEntry>, context: MedicationRecurrenceEngine.Context, now: Instant, timeZone: ZoneId): List<Instant> {
         val calendar = Calendar(timeZone)
         val startOfToday = calendar.startOfDay(now)
-        val startOfTomorrow = calendar.dateByAddingDays(1, to = startOfToday)
-        val today = entries.filter { it.cadence != Cadence.AsNeeded }.flatMap { entry ->
-            MedicationRecurrenceEngine.occurrences(startOfToday..startOfTomorrow.minusSeconds(1), entry, context).map { it.at }
+        val end = maxOf(calendar.dateByAddingDays(1, to = startOfToday).minusSeconds(1), now.addingTimeInterval(DoseTakeRule.dueLead))
+        return entries.filter { it.cadence != Cadence.AsNeeded }.flatMap { entry ->
+            MedicationRecurrenceEngine.occurrences(startOfToday..end, entry, context).map { it.at }
         }
-        return MedicationTapDose.meant(today, now) { it }
     }
 }

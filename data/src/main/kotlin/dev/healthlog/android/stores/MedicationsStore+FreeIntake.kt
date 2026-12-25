@@ -51,7 +51,9 @@ suspend fun MedicationsStore.logIntakeFree(
         error = IntakeWriteRefusal.explained(err)
         // The lists still show the slot as open.
         if (already != null) readTodayAfterRefusal()
-        if (err.shouldPersistToOutbox) WriteOutcome.Queued else WriteOutcome.Failed(err)
+        if (!err.shouldPersistToOutbox) return WriteOutcome.Failed(err)
+        if (extraDose && !skipped) contract.waitingExtraTakes += medicationId to takenAt
+        WriteOutcome.Queued
     }
 }
 

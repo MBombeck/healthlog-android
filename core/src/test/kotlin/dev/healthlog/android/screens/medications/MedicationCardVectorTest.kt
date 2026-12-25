@@ -8,30 +8,44 @@ import dev.healthlog.android.models.IntakeStatus
 import dev.healthlog.android.models.MedicationIntake
 import dev.healthlog.android.models.MedicationNextDose
 import dev.healthlog.android.models.MedicationSupplySummary
+import dev.healthlog.android.models.MedicationTapDose
 import dev.healthlog.android.models.TimeOfDay
 import dev.healthlog.android.util.hlJson
 import java.time.Instant
+import java.time.LocalTime
 import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonPrimitive
 import kotlinx.serialization.json.long
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Test
 
 /** The rules of the cards and the page of a medication against the answers of the Swift code. */
 class MedicationCardVectorTest {
     @Test
-    // "card" is the second rule iOS 1.8.0 had for the cards; there is one now, see MedicationNextDose.
-    fun `the next dose and how it is called`() = CoreVectors.compare("cards", "next", "name", "card") { row ->
+    fun `the next dose and how it is called`() = CoreVectors.compare("cards", "next", "name") { row ->
         val medication = row.medication()
         val now = row.instant("now")
         val dose = row.textOrNull("currentDose")?.let { hlJson.decodeFromString<ComplianceCurrentDose>(it) }
         val slot = MedicationNextDose.next(medication, dose, timeZone = row.zone(), now = now, serverNamesDose = row.flag("names"))
-        if (slot == null && row.text("name") == "rolling, inside its window, none") {
-            // iOS 1.8.0 went on naming a date of the server that had passed. The common rule lets go of it when the plan
-            // names a dose since, and without a day of creation this plan begins today.
-            return@compare listOf("window", "slot", "wording", "phase").associateWith { row[it] }
+        // iOS 1.8.0 had a second rule for the cards, which looked at the medication alone.
+        val alone = MedicationNextDose.next(medication, timeZone = row.zone(), now = now, serverNamesDose = false)
+        // iOS 1.8.0 went on naming a date of the server that had passed. The common rule lets go of it when the plan
+        // names a dose since, and without a day of creation this plan begins today, at 08:00.
+        val first = now.atZone(row.zone()).with(LocalTime.of(8, 0)).toInstant()
+        val letsGo = row.flag("names") && row.text("name") == "rolling, inside its window, none" && row.instant("slot") < first && first <= now
+        if (letsGo) {
+            assertNull(row.toString(), slot)
+            return@compare mapOf(
+                "window" to MedicationCard.resolveWindowStatus(medication, row.zone(), now)?.name,
+                "card" to alone,
+                "slot" to row["slot"],
+                "wording" to row["wording"],
+                "phase" to null,
+            )
         }
         mapOf(
+            "card" to alone,
             "window" to MedicationCard.resolveWindowStatus(medication, row.zone(), now)?.name,
             "slot" to slot,
             "wording" to slot?.let { MedicationHeroSection.nextWording(it, medication, dose, now).name },
@@ -72,8 +86,8 @@ class MedicationCardVectorTest {
         // iOS 1.8.0 named none once the dose of the block was settled; since the common rule it is the next open one.
         if (isSettled) assertEquals(open, current)
         mapOf(
-            // Which dose a tap means is the rule of [MedicationTapDose] since 1.8.0, see MedicationTapDoseTests.
-            "dispatch" to row["dispatch"],
+            // iOS 1.8.0 left a snoozed dose out for the button of the card; since then it is an open one like any other.
+            "dispatch" to MedicationTapDose.resolve("m1", intakes.filter { it.status != IntakeStatus.snoozed }, now).named?.id,
             "lastTaken" to ActiveMedicationsSection.lastTakenAt(row.medication(), intakes),
             "snoozedUntil" to ActiveMedicationsSection.snoozedUntil("m1", intakes),
             "timed" to (server != null),

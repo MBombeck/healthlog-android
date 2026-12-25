@@ -3,18 +3,23 @@ package dev.healthlog.android.stores
 import dev.healthlog.android.cache.CacheKey
 import dev.healthlog.android.cache.MedicationDayKey
 import dev.healthlog.android.cache.SWRCoordinator
+import dev.healthlog.android.models.Cadence
 import dev.healthlog.android.models.IntakeSlotAttribution
 import dev.healthlog.android.models.IntakeStatus
 import dev.healthlog.android.models.Medication
 import dev.healthlog.android.models.MedicationIntake
 import dev.healthlog.android.models.MedicationRecurrenceEngine
+import dev.healthlog.android.models.MedicationSettledDose
 import dev.healthlog.android.models.MedicationTapDose
+import dev.healthlog.android.models.ScheduleEntry
 import dev.healthlog.android.models.ServerDoseState
 import dev.healthlog.android.models.countsAsActive
 import dev.healthlog.android.models.offersIntakeActions
 import dev.healthlog.android.models.slotAt
+import dev.healthlog.android.repositories.DoseTakeRule
 import dev.healthlog.android.util.Calendar
 import dev.healthlog.android.util.HLClock
+import dev.healthlog.android.util.addingTimeInterval
 import dev.healthlog.android.util.timeIntervalSince
 import dev.healthlog.android.util.tryOrNull
 import dev.healthlog.android.widgetshared.ResolvedDose
@@ -66,7 +71,7 @@ fun MedicationsStore.openDosesOverMidnight(now: Instant = HLClock.now()): List<M
     val held = dayBefore?.takeIf { it.day == span.key }
     val rows = if (isListOnHand) todayIntakes.filter { it.slotAt in span } else held?.rows.orEmpty()
     val reopened = resolvedDoseLedger.reopenings()
-    val settled = resolvedDoseLedger.read()
+    val settled = knownDoses()
     val active = medications.filter { it.countsAsActive && it.offersIntakeActions }
     val planned = if ((isListOnHand || held?.isList == true) && !derivedIntakeSynthesisEnabledProvider()) {
         emptyList()
@@ -83,9 +88,14 @@ fun MedicationsStore.openDosesOverMidnight(now: Instant = HLClock.now()): List<M
     }.map { it.asOpen() }.distinctBy { it.id }.sortedBy { it.scheduledAt }
 }
 
-private fun MedicationsStore.plannedDoses(medication: Medication, span: DaySpan, now: Instant): List<MedicationIntake> {
+private fun MedicationsStore.plannedDoses(
+    medication: Medication,
+    span: DaySpan,
+    now: Instant,
+    entries: List<ScheduleEntry> = medication.schedule.entries,
+): List<MedicationIntake> {
     val context = MedicationRecurrenceEngine.Context(medication, profileTimeZone, now)
-    return medication.schedule.entries
+    return entries
         .flatMap { MedicationRecurrenceEngine.occurrences(span.start..span.end.minusSeconds(1), it, context) }
         .map { it.at }.distinct()
         // Its time had passed when the medication was added.
@@ -103,11 +113,27 @@ fun MedicationsStore.tapDose(
     val reopened = reopenedSlots(medication, now).map { at ->
         MedicationIntake(id = "", medicationId = medication.id, scheduledAt = at, status = IntakeStatus.pending).asOpen()
     }
-    val rows = (earlier + reopened).filter { dose -> today.none { it.isDose(of = dose.medicationId, at = dose.slotAt) } } + today
-    return when (val meant = MedicationTapDose.resolve(medication.id, rows, now)) {
-        MedicationTapDose.None -> MedicationTapDose.resolve(medication.id, listOfNotNull(nextDoseOnceTodayIsDone(medication, now)), now)
+    val rows = (earlier + reopened + dosesPastMidnight(medication, now)).filter { dose -> today.none { it.isDose(of = dose.medicationId, at = dose.slotAt) } } + today
+    val takes = (settledDoses() + dayBefore?.rows.orEmpty().mapNotNull { MedicationSettledDose.of(it) })
+        .filter { it.medicationId == medication.id && it.wasTaken }.mapNotNull { it.takenAt } +
+        contract.waitingExtraTakes.filter { it.first == medication.id }.map { it.second }
+    fun resolve(rows: List<MedicationIntake>) = MedicationTapDose.resolve(medication.id, rows, now, medication.createdAt, takes)
+    return when (val meant = resolve(rows)) {
+        MedicationTapDose.None -> resolve(listOfNotNull(nextDoseOnceTodayIsDone(medication, now)))
         else -> meant
     }
+}
+
+/** Shortly before midnight the next dose is of tomorrow, and nearer than one of today that was forgotten. */
+private fun MedicationsStore.dosesPastMidnight(medication: Medication, now: Instant): List<MedicationIntake> {
+    val calendar = Calendar(profileTimeZone)
+    val tomorrow = calendar.dateByAddingDays(1, to = calendar.startOfDay(now))
+    val reach = now.addingTimeInterval(DoseTakeRule.dueLead)
+    if (reach < tomorrow) return emptyList()
+    // A rolling plan counts from the dose of today, so with that one open there is none of tomorrow.
+    val entries = medication.schedule.entries.filter { it.cadence !is Cadence.Rolling }
+    return plannedDoses(medication, DaySpan(MedicationDayKey.string(tomorrow, profileTimeZone), tomorrow, reach.plusSeconds(1)), now, entries)
+        .filter { dose -> knownDoses().none { dose.isOn(it) } }
 }
 
 /**
@@ -119,7 +145,7 @@ private fun MedicationsStore.nextDoseOnceTodayIsDone(medication: Medication, now
     if (!isDone || !IntakeSlotAttribution.hasPlan(medication)) return null
     val next = settlingNextDose(listOf(medication), now = now).single().nextDueAt?.takeIf { it > now } ?: return null
     return MedicationIntake(id = "", medicationId = medication.id, scheduledAt = next, status = IntakeStatus.pending).asOpen()
-        .takeIf { dose -> resolvedDoseLedger.read().none { dose.isOn(it) } }
+        .takeIf { dose -> knownDoses().none { dose.isOn(it) } }
 }
 
 // MARK: - Keeping the day before
@@ -133,7 +159,7 @@ internal fun MedicationsStore.keepDayBefore(now: Instant = HLClock.now()) {
     val span = dayBeforeSpan(now)
     val isListOnHand = contract.todayListDay == span.key
     val held = dayBefore?.takeIf { it.day == span.key }
-    val (waiting, known) = resolvedDoseLedger.read().filter { it.slotAt in span }.partition { it.isAwaitingUpload }
+    val (waiting, known) = knownDoses().filter { it.slotAt in span }.partition { it.isAwaitingUpload }
     val seen = todayIntakes.filter { it.slotAt in span && (isListOnHand || it.isSettled) }
         .map { row -> if (row.isSettled && waiting.any { row.isOn(it) }) row.asOpen() else row } +
         known.map {

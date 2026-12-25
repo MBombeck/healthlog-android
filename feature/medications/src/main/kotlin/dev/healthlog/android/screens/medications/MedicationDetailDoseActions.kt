@@ -54,6 +54,7 @@ import dev.healthlog.android.util.UserDefaults
 import dev.healthlog.android.widgetshared.MedicationDoseTone
 import dev.healthlog.android.widgetshared.MedicationDoseWords
 import java.time.Instant
+import java.time.ZoneId
 
 /**
  * The Today card of the page: every dose of today with its state, then Taken
@@ -79,6 +80,7 @@ fun MedicationDetailDoseActions(
     OnChange(takePulse) { _, _ -> haptics.performHapticFeedback(HapticFeedbackType.Confirm) }
 
     val now = HLClock.now()
+    val zone = store.profileTimeZone
     val earlier = store.openDosesOverMidnight(now)
     val tap = store.tapDose(medication, now, earlier)
     // Last evening's dose stands here while it can be taken.
@@ -103,13 +105,18 @@ fun MedicationDetailDoseActions(
 
     HLCard(localizedString("med.detail.today.title"), Modifier.testTag("MedicationDetail.today")) {
         Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(HLSpace.md)) {
-            if (rows.isNotEmpty()) HLFactGroup { for (row in rows) key(row.id) { DoseRow(row, unconfirmed, asOf) } }
+            if (rows.isNotEmpty()) HLFactGroup { for (row in rows) key(row.id) { DoseRow(row, unconfirmed, asOf, zone) } }
+            if ((dose == null || tap is MedicationTapDose.Ask) && !unconfirmed) {
+                MedicationDetailDoseActions.restingSentence(rows, now)?.let {
+                    Text(it, HLTextRole.note, Modifier.testTag("MedicationDetail.today.sentence"))
+                }
+            }
             if (dose != null) {
                 val look = MedicationDetailDoseActions.look(dose, now)
-                val note = if (unconfirmed || asOf != null) null else MedicationDetailDoseActions.note(dose, look, now)
-                // What the two buttons below are about.
-                val named = MedicationTapDose.words(MedicationDetailDoseActions.slot(dose), now)
-                Text(named, HLTextRole.note, Modifier.testTag("MedicationDetail.dose.named"))
+                val note = if (unconfirmed || asOf != null) null else MedicationDetailDoseActions.note(dose, look, now, zone)
+                // What the two buttons below are about. Those that open the form book no dose, so they name none.
+                val named = if (tap is MedicationTapDose.Ask) null else MedicationTapDose.words(MedicationDetailDoseActions.slot(dose), now, zone)
+                if (named != null) Text(named, HLTextRole.note, Modifier.testTag("MedicationDetail.dose.named"))
                 if (note != null) Text(note, HLTextRole.note)
                 Disabled(isWorking || unconfirmed) {
                     HLTileActions(
@@ -132,31 +139,27 @@ fun MedicationDetailDoseActions(
                         }
                     }
                 }
-            } else if (!unconfirmed) {
-                MedicationDetailDoseActions.restingSentence(rows, now)?.let {
-                    Text(it, HLTextRole.note, Modifier.testTag("MedicationDetail.today.sentence"))
-                }
             }
         }
     }
 }
 
 @Composable
-private fun DoseRow(dose: MedicationIntake, unconfirmed: Boolean, asOf: String?) {
+private fun DoseRow(dose: MedicationIntake, unconfirmed: Boolean, asOf: String?, zone: ZoneId) {
     val look = MedicationDetailDoseActions.look(dose, HLClock.now())
     val aged = asOf.takeIf { look.phase.isOpen }
     HLFactRow(
-        MedicationDetailDoseActions.slotLabel(dose, HLClock.now()),
-        if (unconfirmed) "" else aged ?: MedicationDetailDoseActions.stateText(dose, look),
+        MedicationDetailDoseActions.slotLabel(dose, HLClock.now(), zone),
+        if (unconfirmed) "" else aged ?: MedicationDetailDoseActions.stateText(dose, look, zone),
         Modifier.testTag("MedicationDetail.dose.state"),
         valueTint = if (aged != null) HLText.secondary else MedicationDetailDoseActions.color(look.tone),
     )
 }
 
 /** The time of a dose, with the day for one of last evening. */
-fun MedicationDetailDoseActions.slotLabel(dose: MedicationIntake, now: Instant): String {
+fun MedicationDetailDoseActions.slotLabel(dose: MedicationIntake, now: Instant, zone: ZoneId = HLClock.zone()): String {
     val slot = slot(dose)
-    return if (Calendar.current.isDate(slot, inSameDayAs = now)) HLTimeFormat.time(slot, UserDefaults.standard) else MedicationCard.relativeDateTime(slot, now)
+    return if (Calendar(zone).isDate(slot, inSameDayAs = now)) HLTimeFormat.time(slot, UserDefaults.standard, zone) else MedicationCard.relativeDateTime(slot, now, zone)
 }
 
 /** Only a row of the server can hold a snooze. */

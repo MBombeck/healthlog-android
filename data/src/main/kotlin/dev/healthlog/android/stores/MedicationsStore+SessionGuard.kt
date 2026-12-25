@@ -91,8 +91,9 @@ internal suspend fun MedicationsStore.finishIntakeTakenBack(
     }
     onIntakesDidChange?.invoke()
     swr?.let {
-        // Written and not cleared: a cleared list flashes empty.
-        if (gone.isNotEmpty()) writeTodayThrough(it)
+        // Written and not cleared: a cleared list flashes empty. And always written: the stored list has the dose as
+        // taken, a read shows it first, and the button would name the next one.
+        writeTodayThrough(it)
         if (!authenticatedEffectIsCurrent(sessionLease)) return
         it.invalidate(intakeSiblingKeys)
         if (!authenticatedEffectIsCurrent(sessionLease)) return

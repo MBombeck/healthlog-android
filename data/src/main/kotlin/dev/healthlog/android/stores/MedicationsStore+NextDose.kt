@@ -1,5 +1,6 @@
 package dev.healthlog.android.stores
 
+import dev.healthlog.android.cache.MedicationDayKey
 import dev.healthlog.android.models.IntakeStatus
 import dev.healthlog.android.models.Medication
 import dev.healthlog.android.models.MedicationNextDose
@@ -15,13 +16,30 @@ import java.time.Instant
 // here and never from the list itself. The reminders hold the slots that are
 // settled themselves, see `LocalReminderFeed`.
 
+/**
+ * What this device knows to be settled, without a dose that is being taken back. Its note stands until the server or the
+ * queue has the undo, five seconds without a connection, and laid over the list it showed the dose as taken again.
+ */
+internal fun MedicationsStore.knownDoses(): List<ResolvedDose> = resolvedDoseLedger.read().filterNot(::isBeingTakenBack)
+
+private fun MedicationsStore.isBeingTakenBack(dose: ResolvedDose): Boolean = dose.writeKey != null && dose.writeKey in contract.undoingWriteKeys
+
 /** Settled entries of the ledger no settled row of today carries. What the last answer supersedes is left out; what still waits counts. */
 internal val MedicationsStore.ledgerOnlyResolvedDoses: List<ResolvedDose>
-    get() = resolvedDoseLedger.entries(recordedAfter = doseConfirmation.asOf, listAsOf = contract.todayListAsOf).filter { dose ->
-        !dose.isReopened && todayIntakes.none { row ->
+    get() = resolvedDoseLedger.entries(
+        recordedAfter = doseConfirmation.asOf, listAsOf = contract.todayListAsOf, listEnds = listEnds(HLClock.now()),
+    ).filter { dose ->
+        !dose.isReopened && !isBeingTakenBack(dose) && todayIntakes.none { row ->
             MedicationSettledDose.of(row)?.let { !it.isExtra && (row.id == dose.intakeId || dose.isSameSlot(it.medicationId, it.slotAt)) } == true
         }
     }
+
+/** The end of today, when the list on hand is of today. One of another day supersedes as before. */
+internal fun MedicationsStore.listEnds(now: Instant): Instant? {
+    if (contract.todayListDay != MedicationDayKey.string(now, profileTimeZone)) return null
+    val calendar = Calendar(profileTimeZone)
+    return calendar.dateByAddingDays(1, to = calendar.startOfDay(now))
+}
 
 /** Every dose known to be taken or skipped: the rows of the list, and what only the ledger holds. */
 fun MedicationsStore.settledDoses(): List<MedicationSettledDose> =

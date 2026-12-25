@@ -45,6 +45,7 @@ import dev.healthlog.android.stores.derivedTodayIntakes
 import dev.healthlog.android.stores.hiddenActiveMedications
 import dev.healthlog.android.stores.markIntakeQuickUndoable
 import dev.healthlog.android.stores.refreshDoseStateIfStale
+import dev.healthlog.android.stores.settledDoses
 import dev.healthlog.android.stores.synthesizedPlaceholderID
 import dev.healthlog.android.stores.unarchive
 import dev.healthlog.android.stores.visibleActiveMedications
@@ -121,7 +122,9 @@ fun MedicationsScreen(
     MedicationLandingConsumer(container.appRouter, store, landing) { landing = it }
 
     HLNavigationPage(onBack = null) {
-        HlErrorBannerOverlay(store.error, retry = { Task { store.load() } }) {
+        val phase = loadPhase(store)
+        // The page says it itself where there is nothing else to show.
+        HlErrorBannerOverlay(store.error.takeUnless { phase is HLLoadPhase.Error }, retry = { Task { store.load() } }) {
             // The one refresh a person asks for, so it says so and is forced.
             HlPullToRefresh({ store.load(force = true, intent = RefreshIntent.userInitiated) }) {
                 HLPage(scrollState = scrollState) {
@@ -135,7 +138,7 @@ fun MedicationsScreen(
                         ),
                     )
                     HLStateContainer(
-                        loadPhase(store),
+                        phase,
                         skeleton = { MedicationsSkeletonContent() },
                         empty = {
                             // The plus in the header is the one way to add, so there is no second one here.
@@ -215,9 +218,12 @@ private class Away {
 
 /** The outline only for the very first load; later ones keep what is there, and a failure with content shows the banner. */
 private fun loadPhase(store: MedicationsStore): HLLoadPhase {
-    val hasNothing = store.medications.isEmpty() && store.todayIntakes.isEmpty()
+    // Never read is not the same as none.
+    val isUnknown = store.medications.isEmpty() && !store.hasLoadedMedications
+    val hasNothing = store.medications.isEmpty() && (store.todayIntakes.isEmpty() || isUnknown)
     return when {
         store.isLoading && hasNothing -> HLLoadPhase.Loading
+        isUnknown && store.error != null -> HLLoadPhase.Error { store.load() }
         !store.isLoading && hasNothing && store.error == null -> HLLoadPhase.Empty
         else -> HLLoadPhase.Loaded
     }
@@ -245,6 +251,7 @@ private fun markAdHoc(store: MedicationsStore, medication: Medication, status: I
             now = now,
             timeZone = store.profileTimeZone,
             daySlots = store.adHocDaySlots(medication),
+            settled = store.settledDoses(),
         )
         val standsOnNoSlot = scheduledFor == now && IntakeSlotAttribution.hasPlan(medication)
         if (standsOnNoSlot || scheduledFor.timeIntervalSince(now) > DoseTakeRule.dueLead) return@Task ask(medication, status, scheduledFor.takeUnless { standsOnNoSlot })

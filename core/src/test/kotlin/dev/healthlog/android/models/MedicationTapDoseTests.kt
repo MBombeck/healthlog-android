@@ -267,6 +267,16 @@ class MedicationTapDoseTests {
         assertEquals("a tap", evening, ActiveMedicationsSection.resolveAdHocScheduledFor(medication, at("2026-12-25T16:05"), berlin, slots))
     }
 
+    /** 08:00 was taken a minute late, and nobody can be asked at noon. */
+    @Test
+    fun `without the server a dose that is settled is not booked again`() {
+        val now = at("2026-12-25T12:00")
+        val done = MedicationSettledDose("m1", slotAt = at("2026-12-25T08:00"), takenAt = at("2026-12-25T08:01"))
+        fun booked(vararg times: String) = ActiveMedicationsSection.resolveAdHocScheduledFor(medication(*times), now, berlin, settled = listOf(done))
+        assertEquals("none is left, so the form is asked", now, booked("08:00"))
+        assertEquals(at("2026-12-25T14:00"), booked("08:00", "14:00"))
+    }
+
     @Test
     fun `a dose taken, skipped or missed is not meant, a snoozed one is`() {
         val slot = at("2026-12-25T08:00")

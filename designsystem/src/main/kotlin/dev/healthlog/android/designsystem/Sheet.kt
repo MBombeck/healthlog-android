@@ -142,7 +142,7 @@ private fun SheetWindow(isClosing: Boolean, onClosed: () -> Unit, content: @Comp
     }
     val isCover = host.size == HLSheetSize.Cover
     val canBePulled = !isCover && !isClosing && !travel.isLeaving
-    SideEffect { host.topInset = if (isCover) statusBar else 0.dp }
+    SideEffect { host.topInset = if (isCover) statusBar + NavigationBarMetrics.air(under = statusBar) else 0.dp }
     SteadyDialog(
         onDismissRequest = { host.requestClose?.invoke() ?: if (host.interactiveDismissDisabled) Unit else host.dismiss() },
         properties = DialogProperties(dismissOnClickOutside = false, usePlatformDefaultWidth = false, decorFitsSystemWindows = false),

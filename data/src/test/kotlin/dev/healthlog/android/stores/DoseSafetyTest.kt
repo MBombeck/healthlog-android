@@ -7,6 +7,8 @@ import dev.healthlog.android.cache.SWRCache
 import dev.healthlog.android.cache.SWRCoordinator
 import dev.healthlog.android.context
 import dev.healthlog.android.designsystem.IcuFormats
+import dev.healthlog.android.models.IntakeFormWrite
+import dev.healthlog.android.models.IntakeSlotAttribution
 import dev.healthlog.android.models.IntakeStatus
 import dev.healthlog.android.models.MedicationIntake
 import dev.healthlog.android.repositories.IntakeUndoPrecondition
@@ -26,11 +28,13 @@ import dev.healthlog.android.repositories.recordFromReminderReturningReceipt
 import dev.healthlog.android.repositories.runOnce
 import dev.healthlog.android.repositories.setAlreadyTakenNotifier
 import dev.healthlog.android.repositories.setDosesSettledNotifier
+import dev.healthlog.android.screens.medications.ActiveMedicationsSection
 import dev.healthlog.android.services.IdempotencyKey
 import dev.healthlog.android.services.ReachabilityProviding
 import dev.healthlog.android.services.ServerVersionInfo
 import dev.healthlog.android.stores.MedicationsStore.WriteOutcome
 import dev.healthlog.android.testing.server.DoseServer
+import dev.healthlog.android.util.Calendar
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.HLError
 import dev.healthlog.android.util.InMemoryUserDefaults
@@ -1393,6 +1397,36 @@ class DoseSafetyTest {
         assertFalse(checkNotNull(doses.at(morning)).holdsAnswer)
         assertEquals("told, five times", 5, phone.givenUp.size)
         assertEquals(emptyList<OutboxKind>(), phone.waiting())
+    }
+
+    // MARK: - Over midnight
+
+    /** Entered at 00:10: the form and a tap without a row offer last evening's dose, and it is the one that is written. */
+    @Test
+    fun `a dose of last evening entered after midnight closes its slot`() = onMain {
+        val late = Instant.parse("2026-12-23T22:30:00Z")
+        val next = Instant.parse("2026-12-24T07:00:00Z")
+        begin(slots = listOf(late, next))
+        times = listOf("08:00", "23:30")
+        now = Instant.parse("2026-12-23T23:10:00Z")
+        val phone = Phone().open()
+        val medication = phone.store.medications.single()
+        suspend fun meantByATap() = ActiveMedicationsSection.resolveAdHocScheduledFor(medication, now, berlin, phone.store.adHocDaySlots(medication, now))
+        assertEquals(late, meantByATap())
+
+        val known = phone.store.formDaySlots(medication, day = now) as IntakeSlotAttribution.DaySlots.Known
+        assertEquals(listOf(late, next), known.slots.map { it.instant })
+        val reach = IntakeSlotAttribution.inReach(known.slots, now, Calendar(berlin))
+        val attribution = IntakeSlotAttribution.resolve(now, IntakeSlotAttribution.DaySlots.Known(reach), skipped = false, countNear = true)
+        val write = IntakeFormWrite(attribution, now, skipped = false, dose = "", configuredDose = "")
+        val outcome = phone.store.logIntakeFree(
+            "med-1", write.takenAt, write.skipped, scheduledFor = write.scheduledFor, forceSlotInstant = write.forceSlotInstant, extraDose = write.extraDose,
+        )
+        assertEquals(WriteOutcome.Success, outcome)
+        assertEquals(now, doses.at(late)?.takenAt)
+        assertNull(doses.at(next)?.takenAt)
+        assertEquals("no row beside the plan", 2, doses.live.size)
+        assertEquals("taken, it is not meant again", next, meantByATap())
     }
 
     /** The rules hold for whoever goes through the repository. A page, a receiver or a widget that writes by itself is found here. */

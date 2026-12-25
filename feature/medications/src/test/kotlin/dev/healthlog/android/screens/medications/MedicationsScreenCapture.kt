@@ -1,5 +1,6 @@
 package dev.healthlog.android.screens.medications
 
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
@@ -13,10 +14,12 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTouchInput
+import dev.healthlog.android.designsystem.Sheet
 import dev.healthlog.android.stores.MedicationDetailRoute
 import dev.healthlog.android.testing.capture.CaptureVariant
 import dev.healthlog.android.testing.capture.ScreenCapture
 import dev.healthlog.android.util.localized
+import java.time.Instant
 import org.junit.After
 import org.junit.Test
 
@@ -127,6 +130,27 @@ class MedicationsScreenCapture(variant: CaptureVariant) : ScreenCapture(variant)
             .performScrollTo().performTouchInput { longClick() }
         onNode(hasText(localized("med.card.action.deviating_dose"))).performClick()
         waitFor { onAllNodes(hasText(localized("med.intake_form.unresolved"))).fetchSemanticsNodes().isNotEmpty() }
+    }
+
+    /** Ten past midnight: the open dose is the one of last evening, and its day stands with it. */
+    @Test
+    fun intakeFormOverMidnight() {
+        val world = MedicationsWorld().also { world = it }
+        world.historyRows = """{"from":"2026-11-29T17:00:00Z","to":"2026-12-01T04:59:59Z","hasExpectedSlots":true,"rows":[
+            {"kind":"slot","at":"2026-11-29T21:00:00Z","timeOfDay":"22:00","status":"missed","intake":null},
+            {"kind":"slot","at":"2026-11-30T07:00:00Z","timeOfDay":"08:00","status":"upcoming","intake":null}
+        ]}"""
+        capture(
+            "med-intake-form-midnight", moment = Instant.parse("2026-11-29T23:10:00Z"),
+            before = {
+                waitForTag("med.intake_form.count_near")
+                waitForTag("med.intake_form.outcome")
+            },
+        ) {
+            val store = world.container.medicationsStore
+            LaunchedEffect(Unit) { store.load() }
+            Sheet(store.hasLoadedMedications, {}) { MedicationIntakeForm(store, preselectedMedicationID = "nap") {} }
+        }
     }
 
     @Test

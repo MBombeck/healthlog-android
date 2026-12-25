@@ -67,12 +67,18 @@ suspend fun <Result> OutboxQueue.deliver(
     send: suspend () -> Result,
 ): WriteDelivery<Result> = withContext(isolation) {
     val targets = op.targetKeys
-    val isBehindLive = beginTurn(op, targets)
+    // A take does not stand in the way of another. It only goes behind a change of its dose, see `changeWaits`.
+    val doses = op.doseOrderKeys
+    val isTake = op.kind in takeKinds
+    val turns = if (isTake) targets else targets + doses
+    val isBehindLive = beginTurn(op, targets, turns) || (isTake && doses.any { it in liveTargets })
+    var isBehindChange = false
     try {
-        val waitsItsTurn = isBehindLive || op.isAboutUnsentRecord || isBehindWaiting(op, targets)
+        isBehindChange = isTake && (isBehindLive || changeWaits(doses))
+        val waitsItsTurn = isBehindLive || isBehindChange || op.isAboutUnsentRecord || isBehindWaiting(op, targets)
         liveSendIDs.add(op.id)
-        val heldToWindow = !waitsItsTurn && op.kind !in resendSafeAtAnyAge
-        val row = if (heldToWindow) op.copy(lastError = OutboxReplayService.unconfirmedMarker(op, now)) else op
+        val notesSend = !waitsItsTurn && (op.kind !in resendSafeAtAnyAge || notesSendForUndo(op.kind))
+        val row = if (notesSend) op.copy(lastError = OutboxReplayService.unconfirmedMarker(op, now)) else op
         val seenAtStart = broadcastGeneration
         val persisted = try {
             // Cancelled in the middle, a row could stay behind that nobody takes away again.
@@ -88,7 +94,7 @@ suspend fun <Result> OutboxQueue.deliver(
         try {
             if (persisted) onPersisted()
             hold()
-            if (waitsItsTurn) return@withContext WriteDelivery.Queued(queueUp(op, targets, persisted))
+            if (waitsItsTurn) return@withContext WriteDelivery.Queued(queueUp(op, turns + doses, persisted))
             val result = send()
             withContext(NonCancellable) {
                 if (persisted) settleLanded(op.id, seenAtStart)
@@ -96,7 +102,7 @@ suspend fun <Result> OutboxQueue.deliver(
             }
             WriteDelivery.Landed(result)
         } catch (error: Exception) {
-            withContext(NonCancellable) { settleFailed(op, error, persisted, heldToWindow, seenAtStart) }
+            withContext(NonCancellable) { settleFailed(op, error, persisted, notesSend, seenAtStart) }
             currentCoroutineContext().ensureActive()
             if (error is HLError && error.shouldPersistToOutbox) {
                 if (!persisted) throw HLError.NotPersisted(error.toString())
@@ -109,7 +115,9 @@ suspend fun <Result> OutboxQueue.deliver(
         }
     } finally {
         liveSendIDs.remove(op.id)
-        endTurn(targets)
+        endTurn(turns)
+        // The change it waits for may lie in the queue already, or have ended a moment ago.
+        if (isBehindChange) requestReplay()
     }
 }
 
@@ -117,13 +125,13 @@ private suspend fun OutboxQueue.settleFailed(
     op: OutboxQueue.Operation,
     error: Exception,
     persisted: Boolean,
-    heldToWindow: Boolean,
+    notesSend: Boolean,
     seenAtStart: Long,
 ) {
     if (!persisted) return
     if (error is HLError && error.shouldPersistToOutbox) {
         // It never left the device: an ordinary waiting row.
-        if (heldToWindow && !mayHaveLeftTheDevice(error, op.kind)) tryOrNull { resolvedStore().clearLastError(op.id) }
+        if (notesSend && !mayHaveLeftTheDevice(error, op.kind)) setLastError(null, op.id)
         broadcast()
         return
     }
@@ -145,7 +153,17 @@ internal fun keepsRow(cancelledBy: Throwable): Boolean =
     cancelledBy is CancellationException || cancelledBy == HLError.Canceled || cancelledBy is HLError.Decoding
 
 private fun mayHaveLeftTheDevice(error: HLError, kind: OutboxKind): Boolean =
-    error == HLError.Network(HLError.Underlying.WriteCancelled) || OutboxReplayService.mayHaveLanded(error, kind)
+    // 504: the proxy handed the request on and got no answer in time.
+    (error is HLError.Server && error.status == 504 && notesSendForUndo(kind)) ||
+        error == HLError.Network(HLError.Underlying.WriteCancelled) || OutboxReplayService.mayHaveLanded(error, kind)
+
+/**
+ * Kinds that go out again at any age and still note a first send without an
+ * answer: whoever takes such a write back asks whether the server may have it.
+ * Without the note a change that timed out counted as never sent, and its undo
+ * told the server nothing.
+ */
+private fun notesSendForUndo(kind: OutboxKind): Boolean = kind in resendSafeAtAnyAge && kind !in OutboxReplayService.externalIdDedupedKinds
 
 /** The server has it. A row that cannot be removed is at least marked, so it is never sent again. */
 private suspend fun OutboxQueue.settleLanded(id: UUID, seenAtStart: Long) {

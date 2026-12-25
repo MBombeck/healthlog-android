@@ -21,29 +21,19 @@ internal val OutboxReplayService.Companion.externalIdDedupedKinds: Set<OutboxKin
         OutboxKind.uploadAppleHealthSymptoms, OutboxKind.deleteAppleHealthRecords,
     )
 
-/**
- * The server knows these by their moment: a second reading or mood of the same
- * minute, kind and source is refused, never filed twice. The window does not
- * hold them back. Before, every entry made without a connection carried the
- * note "unconfirmed" although it had never left the phone, and one older than a
- * day was set aside unsent.
- */
-internal val OutboxReplayService.Companion.instantKeyedKinds: Set<OutboxKind>
-    get() = setOf(OutboxKind.createMeasurement, OutboxKind.logMood)
+/** Kinds whose undo has to know whether the server may have the write. The row says so before every send, so the end of the process cannot lose it. */
+internal val OutboxReplayService.Companion.sendNotedKinds: Set<OutboxKind>
+    get() = takeKinds + setOf(OutboxKind.updateMedication, OutboxKind.deleteMedication)
 
 /** Changes that can be queued on a reading or a mood before it lands. */
 internal val OutboxReplayService.Companion.instantKeyedDependentKinds: Set<OutboxKind>
     get() = setOf(OutboxKind.updateMeasurement, OutboxKind.deleteMeasurement, OutboxKind.updateMood, OutboxKind.deleteMood)
 
-/** Such a row while its entry has not landed. Whatever it met so far, it was not the entry, so "unconfirmed" says nothing about it. */
-internal fun OutboxReplayService.Companion.precedesItsEntry(op: OutboxQueue.Operation): Boolean =
-    op.kind in instantKeyedDependentKinds && remapKey(of = op) != null
-
 /** A refusal of these loses nothing. */
 internal val OutboxReplayService.Companion.deleteKinds: Set<OutboxKind>
     get() = setOf(
         OutboxKind.deleteMeasurement, OutboxKind.bulkDeleteMeasurements, OutboxKind.deleteMood, OutboxKind.deleteMedication,
-        OutboxKind.deleteIntake, OutboxKind.deleteMedicationSideEffect, OutboxKind.deleteMedicationInventory,
+        OutboxKind.deleteIntake, OutboxKind.undoUnansweredIntake, OutboxKind.deleteMedicationSideEffect, OutboxKind.deleteMedicationInventory,
         OutboxKind.deleteCycleDayLog, OutboxKind.deleteLab, OutboxKind.deleteBiomarker, OutboxKind.deleteIllnessEpisode,
         OutboxKind.deleteAllergy, OutboxKind.deleteFamilyHistory, OutboxKind.deleteCustomMetric,
         OutboxKind.deleteCustomMetricEntry, OutboxKind.deleteHealthKitSamples, OutboxKind.deleteAppleHealthRecords,
@@ -69,8 +59,8 @@ internal fun OutboxReplayService.Companion.unconfirmedSince(lastError: String?):
 
 /** The server may have it and has forgotten its key. */
 private fun isPastResendWindow(op: OutboxQueue.Operation, now: Instant): Boolean {
-    if (op.kind in OutboxReplayService.externalIdDedupedKinds || op.kind in OutboxReplayService.instantKeyedKinds) return false
-    if (OutboxReplayService.precedesItsEntry(op)) return false
+    // What the server folds and what changes an existing record is never held to it: a dose that timed out for a day would stand as not taken.
+    if (op.kind in resendSafeAtAnyAge) return false
     val since = OutboxReplayService.unconfirmedSince(op.lastError) ?: return false
     return now.timeIntervalSince(since) >= OutboxReplayService.unconfirmedResendWindow
 }
@@ -108,16 +98,27 @@ internal suspend fun OutboxReplayService.onUnconfirmed(op: OutboxQueue.Operation
 internal fun OutboxReplayService.Companion.unconfirmedMarker(op: OutboxQueue.Operation, now: Instant): String =
     "$unconfirmedPrefix${(unconfirmedSince(op.lastError) ?: now).epochSecond}"
 
+/** Before the send of a row of [sendNotedKinds]. A send that surely never left the device writes its own reason over it. */
+internal suspend fun OutboxReplayService.noteSend(op: OutboxQueue.Operation, now: Instant) {
+    if (op.kind !in OutboxReplayService.sendNotedKinds || OutboxReplayService.unconfirmedSince(op.lastError) != null) return
+    outbox.setLastError(OutboxReplayService.unconfirmedMarker(op, now), op.id)
+}
+
 /** The request went out and no answer came. Without any connection it cannot have arrived. */
-internal fun OutboxReplayService.Companion.mayHaveLanded(error: HLError, kind: OutboxKind): Boolean =
-    kind !in externalIdDedupedKinds &&
-        (error == HLError.Network(HLError.Underlying.Timeout) || error == HLError.Network(HLError.Underlying.ConnectionLost))
+internal fun OutboxReplayService.Companion.mayHaveLanded(error: HLError, kind: OutboxKind): Boolean {
+    if (kind in externalIdDedupedKinds) return false
+    // The server commits an intake or a changed medication first and does the rest of its work after; a 502 comes from the proxy in between.
+    if (kind in sendNotedKinds && error is HLError.Server && error.status in 500..599) return true
+    return error == HLError.Network(HLError.Underlying.Timeout) || error == HLError.Network(HLError.Underlying.ConnectionLost)
+}
 
 /** The mark stays, or a later timeout would open the window anew. */
 internal fun OutboxReplayService.Companion.lastErrorKeepingUnconfirmed(op: OutboxQueue.Operation, sanitized: String): String =
     if (unconfirmedSince(op.lastError) != null) op.lastError ?: sanitized else sanitized
 
-internal fun OutboxReplayService.Companion.refusalLosesNothing(op: OutboxQueue.Operation): Boolean = op.kind in deleteKinds
+internal fun OutboxReplayService.Companion.refusalLosesNothing(op: OutboxQueue.Operation, error: Throwable): Boolean =
+    // The dose says something newer, and no repeat of this key changes that.
+    op.kind in deleteKinds || (op.kind in doseKinds && IntakeUndoPrecondition.isChangedSinceSeen(error))
 
 /** Out of the queue and never sent again, but kept and counted. */
 internal suspend fun OutboxReplayService.retainAsDeadLetter(

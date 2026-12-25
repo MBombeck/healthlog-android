@@ -211,7 +211,7 @@ private fun SeizureEventSheetState.WhenSection() = Section(
         localizedString("seizures.sheet.type"), draft.typeProfileId, { draft = draft.copy(typeProfileId = it) }, listOf<String?>(null) + types.map { it.id },
         Modifier.testTag("seizures.sheet.type"),
     ) { id -> types.firstOrNull { it.id == id }?.displayName ?: localizedString("seizures.untyped") }
-    DatePicker(draft.onset, { draft = draft.copy(onset = it) }, latest = HLClock.now().addingTimeInterval(300.0)) { HLRowTitle(localizedString("seizures.sheet.onset")) }
+    DatePicker(draft.onset, { draft = draft.copy(onset = it) }, latest = HLClock.now().addingTimeInterval(300.0), stored = editing?.onsetDate) { HLRowTitle(localizedString("seizures.sheet.onset")) }
     WordPicker(localizedString("seizures.sheet.onsetPrecision"), draft.onsetPrecision, { draft = draft.copy(onsetPrecision = it) }, SeizureOnsetPrecision.choices)
 }
 

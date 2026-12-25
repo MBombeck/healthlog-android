@@ -18,7 +18,7 @@ internal suspend fun OutboxReplayService.dispatchMeasurements(op: OutboxQueue.Op
             val saved = measurementsRepo.replay(measurement, idempotencyKey = key)
             if (!OutboxQueue.isProvisionalEntityID(measurement.id)) return null
             idRemap[measurement.id] = saved.id
-            outbox.diastolicLanded(measurement.id, serverID = saved.bloodPressureDiastolicId)
+            outbox.diastolicLanded(measurement.id, upperID = saved.id, serverID = saved.bloodPressureDiastolicId)
             return saved.id
         }
         OutboxKind.updateMeasurement -> {

@@ -130,7 +130,7 @@ class AuthService(
         email: String,
         username: String,
         password: String,
-        timezone: String = HLClock.zone().id,
+        timezone: String = HLClock.deviceZone().id,
         inviteToken: String? = null,
         setupToken: String? = null,
     ): AuthSession {

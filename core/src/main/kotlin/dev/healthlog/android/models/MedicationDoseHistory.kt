@@ -15,7 +15,12 @@ data class MedicationDoseHistoryEnvelope(
     val family: String? = null,
     val hasExpectedSlots: Boolean? = null,
     val rows: List<MedicationDoseHistoryRow>,
-)
+    /** Slots from before the medication was entered that no dose answers. Never missed doses, so no row has them. */
+    val earlierSlots: List<EarlierSlot> = emptyList(),
+) {
+    @Serializable
+    data class EarlierSlot(val at: WireDate, val timeOfDay: String? = null)
+}
 
 enum class MedicationDoseHistoryStatus(override val rawValue: String) : RawRepresentable {
     takenOnTime("taken_on_time"),

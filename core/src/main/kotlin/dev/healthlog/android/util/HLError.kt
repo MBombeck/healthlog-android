@@ -131,6 +131,7 @@ sealed class HLError : Exception(null, null, false, false) {
             is Server -> when {
                 isServerKeyMismatch -> localized("error.server.keyMismatch")
                 isMedicationIntakeNotTracked -> localized("med.intake.error.notTracked")
+                status == 422 && code == intakeKeyReusedCode -> localized("med.intake.error.notSaved")
                 // The server words a 4xx for the person.
                 status in 400..499 -> message
                 else -> localized("Server error. We're looking into it.")
@@ -180,6 +181,10 @@ sealed class HLError : Exception(null, null, false, false) {
         /** A dose of a medication kept as a record only. Sending it again gets the same answer. */
         const val medicationIntakeNotTrackedCode = "medication.intake.notTracked"
         const val medicationIntakeNotTrackedReason = "intake_not_tracked"
+
+        /** Server 1.51: the key of this write names a dose of another medication already. Nothing was written, and the same key gets the same answer. */
+        const val intakeKeyReusedCode = "medications.intake.idempotencyKey.reused"
+        const val intakeKeyReusedReason = "idempotency_key_reused"
 
         const val deletedInHealthLogReason = "deleted_in_healthlog"
         const val excludedFromSyncReason = "excluded"

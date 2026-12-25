@@ -18,7 +18,7 @@ internal fun OutboxReplayService.isDelivered(op: OutboxQueue.Operation): Boolean
 /** First what waits for this record learns its new id, then the row is marked, then it goes. */
 internal suspend fun OutboxReplayService.onReplaySuccess(op: OutboxQueue.Operation, createdServerId: String?, generation: Long) {
     if (!isCurrentRun(generation)) return onSupersededDelivery(op, createdServerId)
-    val optimisticId = OutboxReplayService.remapKey(of = op)
+    val optimisticId = op.ownProvisionalID
     if (createdServerId != null && optimisticId != null) {
         idRemap[optimisticId] = createdServerId
         // The write landed, but the queue does not know it yet. Tried again.
@@ -31,12 +31,9 @@ internal suspend fun OutboxReplayService.onReplaySuccess(op: OutboxQueue.Operati
     completeDelivery(op)
 }
 
-internal fun OutboxReplayService.Companion.remapKey(of: OutboxQueue.Operation): String? =
-    of.clientEntityId?.takeIf { OutboxQueue.isProvisionalEntityID(it) }
-
 /** The pass that replaced this one owns the ids. Here the row only goes when nobody waits for one. */
 internal suspend fun OutboxReplayService.onSupersededDelivery(op: OutboxQueue.Operation, createdServerId: String?) {
-    if (createdServerId != null && OutboxReplayService.remapKey(of = op) != null) return onSuperseded(op)
+    if (createdServerId != null && op.ownProvisionalID != null) return onSuperseded(op)
     deliveredIDs.add(op.id)
     tryOrNull { outbox.markDelivered(op.id) }
     HLLog.outbox.notice("Op ${op.kind.rawValue} delivered to a superseded pass: removed, no remap")
@@ -63,18 +60,21 @@ internal suspend fun OutboxReplayService.onRetriableFailure(op: OutboxQueue.Oper
     if (err is HLError.RateLimited) return onRateLimited(op, err.retryAfter)
     if (err.isServerKeyMismatch) return onServerKeyMismatch(op)
     rerun.failedThisPass = true
-    val sanitized = OutboxReplayService.lastErrorKeepingUnconfirmed(op, LogSanitizer.redact(err.localizedDescription))
+    // It may have arrived before the answer was lost.
+    val unconfirmed = OutboxReplayService.mayHaveLanded(err, op.kind)
+    val note = if (unconfirmed) {
+        OutboxReplayService.unconfirmedMarker(op, now)
+    } else {
+        OutboxReplayService.lastErrorKeepingUnconfirmed(op, LogSanitizer.redact(err.localizedDescription))
+    }
     if (err.isTransientConnectivity) {
-        // It may have arrived before the answer was lost.
-        val unconfirmed = OutboxReplayService.mayHaveLanded(err, op.kind)
-        val note = if (unconfirmed) OutboxReplayService.unconfirmedMarker(op, now) else sanitized
         tryOrNull { outbox.touchAttempt(op.id, lastError = note) }
         HLLog.outbox.warning("Op ${op.kind.rawValue} retriable (connectivity, unconfirmed $unconfirmed, attempt not counted)")
     } else if (degraded && err.is5xxOrRateLimited) {
-        tryOrNull { outbox.touchAttempt(op.id, lastError = sanitized) }
+        tryOrNull { outbox.touchAttempt(op.id, lastError = note) }
         HLLog.outbox.warning("Op ${op.kind.rawValue} retriable (server degraded, attempt not counted)")
     } else {
-        tryOrNull { outbox.incrementAttempts(op.id, lastError = sanitized) }
+        tryOrNull { outbox.incrementAttempts(op.id, lastError = note) }
         HLLog.outbox.warning("Op ${op.kind.rawValue} retriable")
     }
 }
@@ -89,6 +89,7 @@ internal suspend fun OutboxReplayService.onNonRetriable(op: OutboxQueue.Operatio
     if ((error as? HLError)?.isFinalSyncRefusal == true) {
         HLLog.outbox.info("Op ${op.kind.rawValue} deleted in HealthLog, row dropped")
         tryOrNull { outbox.remove(op.id) }
+        settleOwnDose(op, landed = false)
         return false
     }
     if (OutboxReplayService.isSessionTransition(error)) {
@@ -100,7 +101,7 @@ internal suspend fun OutboxReplayService.onNonRetriable(op: OutboxQueue.Operatio
         return true
     }
     val reason = OutboxReplayService.discardReason(error)
-    if (!OutboxReplayService.refusalLosesNothing(op)) {
+    if (!OutboxReplayService.refusalLosesNothing(op, error)) {
         retainAsDeadLetter(op, reason, lastError = LogSanitizer.redact(error.toString()), now = now)
         return false
     }
@@ -152,3 +153,4 @@ internal suspend fun OutboxReplayService.dispatchCycle(op: OutboxQueue.Operation
 
 // omitted: dispatchWorkoutBatch, dispatchCoachAboutMe: each comes with its page
 // omitted: dispatchTherapyLog: stands in OutboxReplayService+Measurements.kt
+// inlined: remapKey: ownProvisionalID

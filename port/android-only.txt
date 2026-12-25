@@ -123,3 +123,5 @@ platform/src/main/**/services/HealthSyncNotification.kt: what the sync says outs
 core/src/main/**/util/LocalizedStandardCompare.kt: String.localizedStandardCompare
 designsystem/src/main/**/designsystem/Slider.kt: SwiftUI's Slider with its steps and its value for TalkBack
 feature/settings/src/main/**/notifications/ServiceChannelCard.kt: the switch, test, save and error every channel card on iOS repeats
+core/src/main/kotlin/dev/healthlog/android/util/WallTime.kt: the times of a day the clocks change, as agreed between server, web and apps; the picker of iOS does it itself
+core/src/main/**/models/MedicationTapDose.kt: MedicationTapDose.swift, which iOS has since its commit 567827c1b and 1.8.0 does not

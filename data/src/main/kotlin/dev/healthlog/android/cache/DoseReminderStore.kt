@@ -1,5 +1,6 @@
 package dev.healthlog.android.cache
 
+import dev.healthlog.android.models.DeviceZoneHistory
 import dev.healthlog.android.models.DoseAlarm
 import dev.healthlog.android.models.DoseSnooze
 import dev.healthlog.android.models.Medication
@@ -38,6 +39,8 @@ class DoseReminderStore(private val url: File) : LogoutClearable {
         val lowSupply: Map<String, Int> = emptyMap(),
         /** The shade [rung] was compared with. Another one is empty. */
         val shade: String? = null,
+        /** The zone the alarms were last planned in, and the trips before it. */
+        val deviceZone: DeviceZoneHistory.Stored? = null,
     )
 
     @Serializable

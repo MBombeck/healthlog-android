@@ -293,6 +293,7 @@ private fun IntakeRows(source: IntakeHistorySource, dose: String, mode: LedgerHi
                 if (timeEditTarget == event.id) {
                     TimeEditor(
                         draftTime,
+                        event.takenAt,
                         { draftTime = it },
                         onSave = {
                             timeEditTarget = null
@@ -324,14 +325,14 @@ private fun IntakeRows(source: IntakeHistorySource, dose: String, mode: LedgerHi
 
 /** Nothing in the future and nothing older than the five years the server takes, so what cannot be saved cannot be chosen. */
 @Composable
-private fun TimeEditor(time: Instant, onChange: (Instant) -> Unit, onSave: () -> Unit, onCancel: () -> Unit) {
+private fun TimeEditor(time: Instant, stored: Instant?, onChange: (Instant) -> Unit, onSave: () -> Unit, onCancel: () -> Unit) {
     val spoken = localizedString("med.history.edit_time.action")
     val now = HLClock.now()
     Column(
         Modifier.fillMaxWidth().padding(vertical = HLSpace.sm).semantics { contentDescription = spoken },
         verticalArrangement = Arrangement.spacedBy(HLSpace.sm),
     ) {
-        DatePicker(time, onChange, earliest = now.addingTimeInterval(-MedicationsStore.takenAtMaxAge), latest = now) {
+        DatePicker(time, onChange, earliest = now.addingTimeInterval(-MedicationsStore.takenAtMaxAge), latest = now, stored = stored) {
             HLRowTitle(localizedString("med.history.edit_time.label"))
         }
         HLButtonPair(

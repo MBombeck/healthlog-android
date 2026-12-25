@@ -1,6 +1,7 @@
 package dev.healthlog.android.models
 
 import dev.healthlog.android.util.Calendar
+import dev.healthlog.android.util.addingTimeInterval
 import dev.healthlog.android.util.splitOmittingEmpty
 import dev.healthlog.android.util.swiftInt
 import dev.healthlog.android.util.timeIntervalSince
@@ -11,9 +12,11 @@ import kotlin.math.abs
 /**
  * Which dose of the plan an intake counts for, said before it is saved.
  *
- * Within an hour of a dose time it counts for that dose. Up to four hours off
- * it counts as late, unless the person switches that off. Anything else is an
- * extra dose. A skip always names the nearest dose of the day.
+ * Within an hour of a dose time it counts for that dose. After an open dose of
+ * the same day it counts for that one however late, and up to six hours before
+ * a dose for that, unless the person switches it off. Anything else is an
+ * extra dose. A skip always names a dose, by the same rule as a tap at that
+ * moment, see [MedicationTapDose].
  */
 sealed interface IntakeSlotAttribution {
     data class Counted(val slot: IntakeSlotAttribution.Slot) : IntakeSlotAttribution
@@ -94,8 +97,12 @@ sealed interface IntakeSlotAttribution {
         /** An hour before and after, the window by default. */
         const val onTimeMinutes = 60.0
 
-        /** Beyond this it is a dose of its own. */
-        const val nearSlotCeilingMinutes = 240.0
+        /**
+         * Further ahead than this, or back into the evening before, it is a dose of its own. The server's
+         * `NEAR_SLOT_CEILING_MINUTES`, and the one place the app keeps it: the form,
+         * a tap without a time ([MedicationTapDose]) and a write ([dev.healthlog.android.repositories.DoseTakeRule]) read it here.
+         */
+        const val nearSlotCeilingMinutes = 360.0
 
         // MARK: Dose times
 
@@ -115,19 +122,14 @@ sealed interface IntakeSlotAttribution {
         fun slotInstant(on: Instant, at: TimeOfDay, calendar: Calendar): Instant =
             calendar.dateBySettingTime(hour = at.hour, minute = at.minute, of = on)
 
-        /** The nearest dose time of the same day. */
-        fun nearestSlot(takenAt: Instant, times: List<TimeOfDay>, calendar: Calendar): Slot? = times
-            .map { time ->
-                val instant = slotInstant(on = takenAt, at = time, calendar = calendar)
-                Slot(time = time, instant = instant, gapMinutes = abs(instant.timeIntervalSince(takenAt)) / 60)
-            }
-            .minByOrNull { it.gapMinutes }
-
-        fun classify(nearest: Slot?): TakeClass {
-            if (nearest == null) return TakeClass.extra
-            if (nearest.gapMinutes <= onTimeMinutes) return TakeClass.exact
-            if (nearest.gapMinutes <= nearSlotCeilingMinutes) return TakeClass.near
-            return TakeClass.extra
+        /**
+         * How a dose sits against the slot it is for. One of the past is taken late,
+         * however late: how far back it may lie is for [inReach] to say.
+         */
+        fun classify(slot: Slot?, takenAt: Instant): TakeClass {
+            if (slot == null) return TakeClass.extra
+            if (slot.gapMinutes <= onTimeMinutes) return TakeClass.exact
+            return if (slot.instant <= takenAt || slot.gapMinutes <= nearSlotCeilingMinutes) TakeClass.near else TakeClass.extra
         }
 
         fun resolve(
@@ -136,9 +138,17 @@ sealed interface IntakeSlotAttribution {
             skipped: Boolean,
             countNear: Boolean,
             calendar: Calendar,
-        ): IntakeSlotAttribution = resolve(nearestSlot(takenAt, times, calendar), skipped = skipped, countNear = countNear)
+        ): IntakeSlotAttribution {
+            val slots = times.map { DaySlot(instant = slotInstant(on = takenAt, at = it, calendar = calendar), time = it) }
+            return resolve(takenAt, DaySlots.Known(slots), skipped = skipped, countNear = countNear)
+        }
 
         // MARK: The day's slots, as the server lists them
+
+        /** With the slots from before the medication was entered: a dose filed later for such a day belongs to its slot as well. */
+        fun openDaySlots(ledger: MedicationDoseHistoryEnvelope): List<DaySlot> =
+            (openDaySlots(ledger.rows) + ledger.earlierSlots.map { DaySlot(instant = it.at, time = it.timeOfDay?.let(::parseTime) ?: TimeOfDay(hour = 0, minute = 0)) })
+                .distinctBy { it.instant }.sortedBy { it.instant }
 
         /** Neither taken nor skipped, by `state`, or by `status` on an older server. */
         fun openDaySlots(rows: List<MedicationDoseHistoryRow>): List<DaySlot> = rows.mapNotNull { row ->
@@ -167,24 +177,46 @@ sealed interface IntakeSlotAttribution {
             return TimeOfDay(hour = hour, minute = minute)
         }
 
-        fun nearestSlot(takenAt: Instant, daySlots: List<DaySlot>): Slot? = daySlots
-            .map { Slot(time = it.time, instant = it.instant, gapMinutes = abs(it.instant.timeIntervalSince(takenAt)) / 60) }
-            .minByOrNull { it.gapMinutes }
-
-        fun resolve(takenAt: Instant, daySlots: DaySlots, skipped: Boolean, countNear: Boolean): IntakeSlotAttribution = when (daySlots) {
-            is DaySlots.Known -> resolve(nearestSlot(takenAt, daySlots.slots), skipped = skipped, countNear = countNear)
-            is DaySlots.Loading, is DaySlots.Unknown -> Unresolved
+        /** From when to when to read the doses of [day]: the day itself, and the hours beside it that [inReach] may name. */
+        fun window(day: Instant, calendar: Calendar): Pair<Instant, Instant> {
+            val start = calendar.startOfDay(day)
+            val reach = nearSlotCeilingMinutes * 60
+            return start.addingTimeInterval(-reach) to calendar.dateByAddingDays(1, to = start).addingTimeInterval(reach - 1)
         }
 
-        /** Both ways to the nearest slot end in the same rule. */
-        private fun resolve(nearest: Slot?, skipped: Boolean, countNear: Boolean): IntakeSlotAttribution {
-            if (nearest == null) return if (skipped) NoSlot else Extra(near = null)
-            if (skipped) return Skip(nearest)
-            return when (classify(nearest)) {
-                TakeClass.exact -> Counted(nearest)
-                TakeClass.near -> if (countNear) Late(nearest) else Extra(near = nearest)
-                TakeClass.extra -> Extra(near = null)
+        /** Those a dose at [takenAt] may be for: of its day, and of the evening before or the morning after when near enough. */
+        fun inReach(slots: List<DaySlot>, takenAt: Instant, calendar: Calendar): List<DaySlot> = slots.filter {
+            calendar.isDate(it.instant, inSameDayAs = takenAt) || abs(it.instant.timeIntervalSince(takenAt)) <= nearSlotCeilingMinutes * 60
+        }
+
+        /**
+         * The slot a dose at [takenAt] is for, taken or skipped, among those [inReach]. The function a tap asks.
+         * To a dose taken after the medication was entered at [createdAt], a slot from before that is no
+         * forgotten one: it is meant only where the dose would be an extra one otherwise.
+         */
+        fun meantSlot(takenAt: Instant, daySlots: List<DaySlot>, createdAt: Instant? = null): Slot? {
+            fun among(slots: List<DaySlot>) = MedicationTapDose.meant(slots, takenAt) { it.instant }
+                ?.let { Slot(time = it.time, instant = it.instant, gapMinutes = abs(it.instant.timeIntervalSince(takenAt)) / 60) }
+            val (earlier, planned) = daySlots.partition { createdAt != null && createdAt <= takenAt && it.instant < createdAt }
+            val meant = among(planned)
+            return if (classify(meant, takenAt) == TakeClass.extra) among(earlier) ?: meant else meant
+        }
+
+        /** [createdAt]: when the medication was entered, see [meantSlot]. */
+        fun resolve(takenAt: Instant, daySlots: DaySlots, skipped: Boolean, countNear: Boolean, createdAt: Instant? = null): IntakeSlotAttribution = when (daySlots) {
+            is DaySlots.Known -> {
+                val meant = meantSlot(takenAt, daySlots.slots, createdAt)
+                when {
+                    skipped -> meant?.let { Skip(it) } ?: NoSlot
+                    meant == null -> Extra(near = null)
+                    else -> when (classify(meant, takenAt)) {
+                        TakeClass.exact -> Counted(meant)
+                        TakeClass.near -> if (countNear) Late(meant) else Extra(near = meant)
+                        TakeClass.extra -> Extra(near = null)
+                    }
+                }
             }
+            is DaySlots.Loading, is DaySlots.Unknown -> if (skipped) NoSlot else Unresolved
         }
 
         /** The dose of the row it counts for, when that names one of its own; else the medication's. */
@@ -230,3 +262,6 @@ data class IntakeFormWrite(
     }
 }
 // omitted: slot: the case is called Counted, because Slot is the type beside it
+// omitted: nearestSlot: an open dose of the past goes before a nearer one to come, see meantSlot
+// inlined: DayRead: DaySlots, which had the three cases before iOS did
+// inlined: canSave: canSave of MedicationIntakeForm.kt

@@ -97,7 +97,6 @@ class OutboxQueue(
         @Serializable
         data class DeleteIntake(
             val medicationId: String,
-            /** Empty: the row is looked for by [expectedIdempotencyKey]. */
             val eventId: String,
             val expectedSyncVersion: Int? = null,
             val expectedIdempotencyKey: String? = null,
@@ -261,6 +260,14 @@ class OutboxQueue(
     suspend fun touchAttempt(id: UUID, lastError: String? = null) = withContext(isolation) {
         resolvedStore().touchAttempt(id, lastError)
         broadcast()
+    }
+
+    /** The note alone, null takes it off. */
+    internal suspend fun setLastError(note: String?, id: UUID) = withContext(isolation) { tryOrNull { resolvedStore().setLastError(note, id) } }
+
+    /** Something waits only for its turn, not for time. */
+    internal fun requestReplay() {
+        onTurnWaiting?.invoke()
     }
 
     suspend fun applyEntityRemap(from: String, to: String): Int = withContext(isolation) {

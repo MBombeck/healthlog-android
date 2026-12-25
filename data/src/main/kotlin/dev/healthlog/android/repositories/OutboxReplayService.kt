@@ -69,6 +69,11 @@ class OutboxReplayService(
     @Volatile
     internal var alreadyTakenNotifier: (suspend (MedicationAlreadyTaken) -> Unit)? = null
 
+    /** Told once after a pass in which a write that changes a dose has left the queue, however it ended. */
+    @Volatile
+    internal var dosesSettledNotifier: (suspend () -> Unit)? = null
+    internal var hasSettledDoses = false
+
     /** What the server took in this process, should the mark in the store have failed. */
     internal val deliveredIDs = mutableSetOf<UUID>()
     internal val rateLimit = OutboxRateLimitState()
@@ -105,7 +110,7 @@ class OutboxReplayService(
         when (op.kind) {
             OutboxKind.takeMedication -> dispatchCreatePath(op)
             OutboxKind.createMedication, OutboxKind.updateMedication, OutboxKind.deleteMedication, OutboxKind.updateIntake,
-            OutboxKind.deleteIntake, OutboxKind.logMedicationIntake,
+            OutboxKind.deleteIntake, OutboxKind.logMedicationIntake, OutboxKind.undoUnansweredIntake,
             -> dispatchMedications(op)
             OutboxKind.createMeasurement, OutboxKind.updateMeasurement, OutboxKind.deleteMeasurement, OutboxKind.bulkDeleteMeasurements,
             -> return dispatchMeasurements(op)
@@ -206,6 +211,8 @@ class OutboxReplayService(
                 val p = decode<OutboxQueue.Payloads.LogMedicationIntake>(op)
                 medicationsRepo.replayLogIntake(p.medicationId, p.body, idempotencyKey = op.idempotencyKey)
             }
+            OutboxKind.undoUnansweredIntake ->
+                medicationsRepo.replayTakeBack(decode<UnansweredIntake>(op), queuedAt = op.createdAt, idempotencyKey = op.idempotencyKey, now = clock())
             else -> throw HLError.Unknown("dispatchMedications received unexpected kind ${op.kind.rawValue}")
         }
     }

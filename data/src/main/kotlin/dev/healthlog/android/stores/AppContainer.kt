@@ -41,7 +41,6 @@ import dev.healthlog.android.repositories.MoodTagCatalogRepository
 import dev.healthlog.android.repositories.NightscoutRepository
 import dev.healthlog.android.repositories.OAuthIntegrationRepository
 import dev.healthlog.android.repositories.OnboardingTourRepository
-import dev.healthlog.android.repositories.OutboxKind
 import dev.healthlog.android.repositories.OutboxPayloadCiphering
 import dev.healthlog.android.repositories.OutboxQueue
 import dev.healthlog.android.repositories.OutboxReplayService
@@ -65,6 +64,7 @@ import dev.healthlog.android.repositories.attachDiscardSink
 import dev.healthlog.android.repositories.reconcileOwnDoseNotes
 import dev.healthlog.android.repositories.runOnce
 import dev.healthlog.android.repositories.setAlreadyTakenNotifier
+import dev.healthlog.android.repositories.setDosesSettledNotifier
 import dev.healthlog.android.services.AIConsentStore
 import dev.healthlog.android.services.APIClient
 import dev.healthlog.android.services.AuthService
@@ -409,25 +409,17 @@ class AppContainer(
         replayLoopTask = background.launch {
             // The sinks before anything can be sent: a write that is given up is never gone without a word.
             outboxReplay.attachDeadLetterSink { count ->
-                withContext(Dispatchers.Main) {
-                    syncStateStore.noteDeadLettered(count)
-                    medicationsStore.readAfterQueueRefusal()
-                }
+                withContext(Dispatchers.Main) { syncStateStore.noteDeadLettered(count) }
             }
-            // What was given up still shows as done. The doses are read again, or a dose nobody recorded would pass for taken.
+            // Whatever became of a dose that waited, a page must not go on showing what was asked for.
+            outboxReplay.setDosesSettledNotifier { withContext(Dispatchers.Main) { medicationsStore.readTodayAfterOutbox() } }
             outboxReplay.attachDiscardSink { notices ->
-                withContext(Dispatchers.Main) {
-                    syncStateStore.noteDiscarded(notices)
-                    if (notices.any { it.kind in doseKinds }) medicationsStore.readAfterQueueRefusal()
-                }
+                withContext(Dispatchers.Main) { syncStateStore.noteDiscarded(notices) }
             }
             // As on iOS a quiet notification, which waits until it is read. The shell says it where the phone shows none.
             outboxReplay.setAlreadyTakenNotifier { already ->
                 val isSaid = localReminders?.sayAlreadyTaken(already) == true
-                withContext(Dispatchers.Main) {
-                    if (!isSaid) alreadyTakenNotice.show(already)
-                    medicationsStore.readAfterQueueRefusal()
-                }
+                if (!isSaid) withContext(Dispatchers.Main) { alreadyTakenNotice.show(already) }
             }
             bodyData.documentUploads.onGivenUp = { noteGivenUpUploads(isInFront = false) }
             cycleStore.followBoundaryReplays()
@@ -448,11 +440,6 @@ class AppContainer(
             }
         }
     }
-
-    /** The writes a page of the medications shows as done before they are. */
-    private val doseKinds = setOf(
-        OutboxKind.takeMedication, OutboxKind.logMedicationIntake, OutboxKind.updateIntake, OutboxKind.deleteIntake,
-    ).map { it.rawValue }
 
     /** One at a time, however many requests met the dead token. */
     private suspend fun attemptRefresh(): RefreshOutcome = refreshCoordinator.attemptRefresh()

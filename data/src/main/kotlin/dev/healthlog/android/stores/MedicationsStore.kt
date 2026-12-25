@@ -19,7 +19,7 @@ import dev.healthlog.android.models.MedicationComplianceSummaryEntry
 import dev.healthlog.android.models.MedicationIntake
 import dev.healthlog.android.models.MedicationListLayout
 import dev.healthlog.android.repositories.MedicationsRepository
-import dev.healthlog.android.repositories.SeenIntake
+import dev.healthlog.android.repositories.UnansweredIntake
 import dev.healthlog.android.repositories.compliance
 import dev.healthlog.android.repositories.complianceSummary
 import dev.healthlog.android.repositories.todayListAsOf
@@ -39,7 +39,6 @@ import dev.healthlog.android.widgetshared.ExternalTakeLog
 import dev.healthlog.android.widgetshared.ResolvedDoseLedger
 import java.time.Instant
 import java.time.ZoneId
-import java.util.UUID
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.async
@@ -86,8 +85,8 @@ class MedicationsStore(
     var error: HLError? by mutableStateOf<HLError?>(null, referentialEqualityPolicy())
         internal set
 
-    /** Counts the refusals of writes that waited. An open page of a medication watches it. */
-    var refusedFromQueue by mutableIntStateOf(0)
+    /** Counts the passes of the outbox that settled a dose. An open page of a medication reads its history again. */
+    var dosesSettledByOutbox by mutableIntStateOf(0)
         internal set
     var isShowingStaleCache by mutableStateOf(false)
         private set
@@ -445,7 +444,7 @@ class MedicationsStore(
         complianceCardSnapshots = emptyMap()
         failedComplianceFetchIDs = emptySet()
         error = null
-        refusedFromQueue = 0
+        dosesSettledByOutbox = 0
         isLoading = false
         isShowingStaleCache = false
         runningMarks.keys.toList().forEach { endMark(it) }
@@ -554,25 +553,21 @@ class MedicationsStore(
     /** How a mark is taken back. From `MedicationsStore+IntakeUndoTypes.swift`. */
     data class IntakeMarkUndo(
         val kind: Kind,
-        val medicationId: String,
-        /** The undo names the dose by it and removes no other one. */
-        val idempotencyKey: String? = null,
-        val syncVersion: Int? = null,
-        /** The row a mark of a row was answered with. A dose the server put on another slot has another one. */
-        val serverRowID: String? = null,
-        /** For a dose that waits: false when it certainly never left this device. */
-        val mayHaveLanded: Boolean = true,
-        /** What the mark said. The undo takes back that and nothing somebody has put in its place. */
-        val sent: SeenIntake,
+        /** What the mark wrote. The undo proves by it that the row is still that dose, and removes no other one. */
+        val mark: UnansweredIntake,
     ) {
+        val medicationId: String
+            get() = mark.medicationId
+
         sealed interface Kind {
+            /** The row as it was before. */
             data class RealIntake(val snapshot: MedicationIntake) : Kind
+
             data class Synthesized(
-                val medicationId: String,
                 val scheduledAt: Instant,
                 val intakeId: String,
-                val serverEventID: String?,
-                val queuedOperationID: UUID?,
+                /** What the page showed there before, when it showed anything. */
+                val prior: MedicationIntake?,
             ) : Kind
         }
     }
@@ -580,13 +575,8 @@ class MedicationsStore(
     /** What an undo of a dose without a row needs. From the same file. */
     internal data class SynthesizedMarkReceipt(
         val outcome: WriteOutcome,
-        val serverEventID: String? = null,
-        val queuedOperationID: UUID? = null,
-        val idempotencyKey: String? = null,
-        val syncVersion: Int? = null,
-        val mayHaveLanded: Boolean = true,
-        /** What went out. Null when nothing did. */
-        val sent: SeenIntake? = null,
+        /** Null when nothing was written. */
+        val mark: UnansweredIntake? = null,
     )
 
     companion object {

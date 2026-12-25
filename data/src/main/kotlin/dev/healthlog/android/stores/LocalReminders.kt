@@ -4,7 +4,10 @@ import android.content.Intent
 import dev.healthlog.android.cache.ReminderLog
 import dev.healthlog.android.models.Cadence
 import dev.healthlog.android.models.DoseAlarm
+import dev.healthlog.android.models.DoseSnooze
+import dev.healthlog.android.models.IntakeStatus
 import dev.healthlog.android.models.Medication
+import dev.healthlog.android.models.MedicationIntake
 import dev.healthlog.android.models.MedicationReminderDeliveryPolicy
 import dev.healthlog.android.models.ModuleKey
 import dev.healthlog.android.models.ReminderAccess
@@ -51,6 +54,8 @@ data class ReminderSnapshot(
     val resolvedBeyondToday: List<ResolvedSlot>? = null,
     /** Taken back on this phone since then: open again, whatever [resolvedBeyondToday] or the last process says. */
     val takenBack: List<ResolvedSlot> = emptyList(),
+    /** "Remind me later" of today's list, also when somebody asked for it on another device. */
+    val snoozes: List<DoseSnooze> = emptyList(),
 )
 
 /** What rings on this phone. `:platform` has the alarms and the notifications. */
@@ -146,9 +151,12 @@ class LocalReminderFeed internal constructor(private val container: AppContainer
             // The dose may count for another day, so the window is read anew with the next answer.
             beyondTodayReadAt = null
         }
-        OwnDoseWrite.onGivenUp = { dose ->
-            withContext(Dispatchers.Main) { store.reopenGivenUp(dose) }
+        OwnDoseWrite.onGivenUp = { dose, replacedTake ->
+            withContext(Dispatchers.Main) { store.reopenGivenUp(dose, replacedTake) }
             order.withLock { reminders.replan() }
+        }
+        OwnDoseWrite.onEdited = { eventId, updated, slotBefore ->
+            withContext(Dispatchers.Main) { store.settleReplayedEdit(eventId, updated, slotBefore) }
         }
         val zoneChanged = container.settingsStore.onProfileTimeZoneChange
         container.settingsStore.onProfileTimeZoneChange = {
@@ -177,13 +185,21 @@ class LocalReminderFeed internal constructor(private val container: AppContainer
         val knowsToday = store.lastFreshTodayIntakesAt != null || store.todayIntakes.isNotEmpty()
         offered.value = ReminderSnapshot(
             ownerID = owner,
-            accountTimeZone = store.profileTimeZone,
+            accountTimeZone = container.profileTimeZoneBox.account,
             medications = if (container.moduleGate.isEnabled(ModuleKey.medications)) store.medications else emptyList(),
             resolved = if (knowsToday) MedicationReminderCompletion.resolvedSlots(store.todayIntakes) else null,
             resolvedAt = store.doseConfirmation.asOf,
             resolvedBeyondToday = beyondToday,
             takenBack = takenBack,
+            snoozes = snoozes(store.todayIntakes),
         )
+    }
+
+    /** A dose without a planned time has nothing to ring for. */
+    private fun snoozes(rows: List<MedicationIntake>, now: Instant = HLClock.now()): List<DoseSnooze> = rows.mapNotNull { row ->
+        val until = row.snoozedUntil?.takeIf { row.status == IntakeStatus.snoozed && it > now } ?: return@mapNotNull null
+        val closes = maxOf(row.doseState?.missedAfter ?: until, until)
+        DoseSnooze(DoseAlarm(medicationId = row.medicationId, occurrence = row.slot, ringsAt = row.slot, closesAt = closes, slot = row.slot), until)
     }
 
     /** The change of the list that follows hands it on. */
@@ -204,7 +220,7 @@ class LocalReminderFeed internal constructor(private val container: AppContainer
         val store = container.medicationsStore
         val readAt = beyondTodayReadAt
         if (readAt != null && now.timeIntervalSince(readAt) < windowThrottle) return
-        val zone = store.profileTimeZone
+        val zone = container.profileTimeZoneBox.account
         val today = Calendar(zone).startOfDay(now)
         val earlier = reminders.openDoses().map { it.medicationId to it.booking(accountTimeZone = zone).scheduledFor }.filter { (_, slot) -> slot < today }
         val due = store.medications.filter { medication -> needsResolvedWindow(medication) || earlier.any { (id, _) -> id == medication.id } }

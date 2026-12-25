@@ -25,6 +25,8 @@ class EditEpisodeSheetState(private val episode: IllnessEpisodeDTO) : EpisodeFor
     parentConditionId = episode.parentConditionId,
     note = episode.note ?: "",
 ) {
+    override val isStored get() = true
+
     /** A stored course this app does not know stays a choice as it is; unchanged, it is not sent. */
     val lifecycles: List<IllnessLifecycle> =
         IllnessLifecycle.allCases + listOfNotNull(episode.lifecycle.takeIf { it == IllnessLifecycle.unknown })

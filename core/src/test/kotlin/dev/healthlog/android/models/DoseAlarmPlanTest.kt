@@ -45,14 +45,14 @@ class DoseAlarmPlanTest {
         assertEquals(setOf("a"), alarms.filter { it.isCritical }.map { it.medicationId }.toSet())
     }
 
-    /** West of the account the server's time comes first, and the clock of the phone has the same dose once more hours later. */
+    /** West of the account the server's moment comes first, at two in the night. The dose is one of eight o'clock, wherever the phone is. */
     @Test
     fun `a dose the server names rings once, also west of the account`() {
         val rolling = medication("a", Cadence.Rolling(intervalDays = 2), morning) {
             it.copy(lastTakenAt = at("2026-12-22T08:00"), nextDueAt = at("2026-12-24T08:00"))
         }
         val alarms = DoseAlarmPlan.plan(listOf(rolling), now = at("2026-12-23T08:00"), deviceTimeZone = ZoneId.of("America/New_York"), accountTimeZone = berlin)
-        assertEquals(listOf("2026-12-24T08:00"), alarms.map { clock(it.occurrence) })
+        assertEquals("eight in New York", listOf("2026-12-24T14:00"), alarms.map { clock(it.occurrence) })
     }
 
     @Test
@@ -121,9 +121,10 @@ class DoseAlarmPlanTest {
         val rolling = medication("a", Cadence.Rolling(intervalDays = 7), morning) { it.copy(nextDueAt = next) }
         val newYork = ZoneId.of("America/New_York")
         val alarm = DoseAlarmPlan.plan(listOf(rolling), Instant.parse("2026-12-23T07:00:00Z"), newYork, berlin).first()
-        assertTrue(alarm.isServerSlot)
+        assertEquals("it rings at eight there", "2026-12-24T14:00", clock(alarm.occurrence))
         assertEquals(next, alarm.booking(newYork, berlin).scheduledFor)
-        assertEquals(null, alarm.booking(newYork, berlin).pin)
+        assertEquals("rung hours after its moment, the server is told which one is meant", next, alarm.booking(newYork, berlin).pin)
+        assertEquals("at home it finds it by itself", null, plan(listOf(rolling), Instant.parse("2026-12-23T07:00:00Z")).first().booking(berlin, berlin).pin)
     }
 
     /** 14:00 in Berlin is 08:00 in New York. The server's next dose is the afternoon, and the morning still has to be booked. */
@@ -134,7 +135,6 @@ class DoseAlarmPlanTest {
         val now = at("2026-12-23T12:30")
         val first = DoseAlarmPlan.plan(listOf(daily), now, newYork, berlin).first()
         assertEquals("2026-12-23T14:00", clock(first.occurrence))
-        assertFalse(first.isServerSlot)
         assertEquals("the slot of the morning", at("2026-12-23T08:00"), first.booking(newYork, berlin).pin)
         val afterwards = DoseAlarmPlan.plan(listOf(daily), now, newYork, berlin, resolved = listOf(ResolvedSlot("a", first.booking(newYork, berlin).scheduledFor)))
         assertEquals("the afternoon still rings, at 14:00 there", "2026-12-23T20:00", clock(afterwards.first().occurrence))

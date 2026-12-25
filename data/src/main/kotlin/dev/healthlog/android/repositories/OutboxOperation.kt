@@ -48,6 +48,10 @@ internal interface OutboxOperationDao {
     @Query("UPDATE outbox_operations SET payload = :payload WHERE id = :id AND deadLettered = 0 AND delivered = 0")
     suspend fun replacePayload(id: String, payload: ByteArray): Int
 
+    /** The same record under its new name: the row may be given up and is still the same write. */
+    @Query("UPDATE outbox_operations SET payload = :payload WHERE id = :id")
+    suspend fun rewritePayload(id: String, payload: ByteArray)
+
     @Query("DELETE FROM outbox_operations WHERE id = :id")
     suspend fun delete(id: String)
 
@@ -88,8 +92,8 @@ internal interface OutboxOperationDao {
     @Query("SELECT COUNT(*) FROM outbox_operations WHERE id = :id")
     suspend fun count(id: String): Int
 
-    @Query("UPDATE outbox_operations SET lastError = NULL WHERE id = :id")
-    suspend fun clearLastError(id: String)
+    @Query("UPDATE outbox_operations SET lastError = :note WHERE id = :id")
+    suspend fun setLastError(id: String, note: String?)
 
     @Query("UPDATE outbox_operations SET attempts = 0, lastAttemptAt = NULL WHERE id = :id AND deadLettered = 0")
     suspend fun resetAttempts(id: String): Int

@@ -4,9 +4,9 @@ import dev.healthlog.android.models.IntakeStatus
 import dev.healthlog.android.models.MedicationIntake
 import dev.healthlog.android.util.WireDate
 import dev.healthlog.android.util.timeIntervalSince
+import dev.healthlog.android.widgetshared.MedicationReminderClock
 import java.time.Instant
 import java.time.ZoneId
-import java.time.temporal.ChronoUnit
 import kotlin.math.abs
 import kotlinx.serialization.Serializable
 
@@ -24,7 +24,13 @@ object MedicationReminderCompletion {
     }
 
     /** An open reminder, as far as it matters here. */
-    data class ReminderEvent(val index: Int, val medicationId: String, val start: Instant)
+    data class ReminderEvent(
+        val index: Int,
+        val medicationId: String,
+        val start: Instant,
+        /** The slot the plan gave the reminder; null for one of an older build. */
+        val plannedSlot: Instant? = null,
+    )
 
     /** Seconds. Small on purpose: two doses of one medication can lie half an hour apart. */
     const val driftTolerance = 5.0 * 60
@@ -35,10 +41,14 @@ object MedicationReminderCompletion {
         .map { ResolvedSlot(medicationId = it.medicationId, scheduledAt = it.doseState?.slotInstant ?: it.scheduledAt) }
 
     /**
-     * Per slot at most one reminder of the same medication. Reminders ring in
-     * the zone of the phone and slots lie in the one of the account, so after a
-     * flight the same dose is "08:00" in both and hours apart. The same time on
-     * the clock wins over the same moment.
+     * Per slot at most one reminder of the same medication, the one that stands
+     * for it, within [driftTolerance]. The slot the plan gave a reminder counts
+     * first, so one planned before a flight is still found; one without stands
+     * for the slot the account's clock shows when it rings.
+     *
+     * Away from home the slot's own instant is no reminder of it: with doses at
+     * 08:00 and 14:00 and a phone six hours ahead, Berlin's 08:00 is the moment
+     * the 14:00 reminder rings, and matching it silenced that one.
      */
     fun eventsToComplete(
         events: List<ReminderEvent>,
@@ -46,34 +56,30 @@ object MedicationReminderCompletion {
         deviceTimeZone: ZoneId,
         accountTimeZone: ZoneId,
     ): List<Int> {
+        val clock = MedicationReminderClock(account = accountTimeZone, device = deviceTimeZone)
         val taken = mutableSetOf<Int>()
         for (slot in slots) {
-            val candidates = events.filter { it.medicationId == slot.medicationId && it.index !in taken }
-            val byWallClock = candidates.firstOrNull { sameWallClock(it.start, deviceTimeZone, slot.scheduledAt, accountTimeZone) }
-            val byInstant = candidates
-                .filter { abs(it.start.timeIntervalSince(slot.scheduledAt)) <= driftTolerance }
-                .minByOrNull { abs(it.start.timeIntervalSince(slot.scheduledAt)) }
-            (byWallClock ?: byInstant)?.let { taken += it.index }
+            events.filter { it.medicationId == slot.medicationId && it.index !in taken }
+                .map { it.index to abs((it.plannedSlot ?: clock.slot(ringing = it.start)).timeIntervalSince(slot.scheduledAt)) }
+                .filter { (_, gap) -> gap <= driftTolerance }
+                .minByOrNull { (_, gap) -> gap }
+                ?.let { (index, _) -> taken += index }
         }
         return taken.sorted()
     }
 
-    /** Whether the dose at [start] is one of the settled [slots], by the same rule. */
+    /** Whether the dose that rings at [start] is one of the settled [slots], by the same rule. */
     fun occurrenceIsResolved(
         medicationId: String,
         start: Instant,
         slots: List<ResolvedSlot>,
         deviceTimeZone: ZoneId,
         accountTimeZone: ZoneId,
-    ): Boolean = slots.any { slot ->
-        slot.medicationId == medicationId && (
-            sameWallClock(start, deviceTimeZone, slot.scheduledAt, accountTimeZone) ||
-                abs(start.timeIntervalSince(slot.scheduledAt)) <= driftTolerance
-            )
+        plannedSlot: Instant? = null,
+    ): Boolean {
+        val named = plannedSlot ?: MedicationReminderClock(account = accountTimeZone, device = deviceTimeZone).slot(ringing = start)
+        return slots.any { it.isSlot(ResolvedSlot(medicationId, named)) }
     }
-
-    private fun sameWallClock(lhs: Instant, lhsZone: ZoneId, rhs: Instant, rhsZone: ZoneId): Boolean =
-        lhs.atZone(lhsZone).toLocalDateTime().truncatedTo(ChronoUnit.MINUTES) == rhs.atZone(rhsZone).toLocalDateTime().truncatedTo(ChronoUnit.MINUTES)
 }
 
 // omitted: completeReminders: silences the requests of Spezi; here the plan is made again without the settled doses, see DoseAlarmPlan

@@ -1,0 +1,116 @@
+# englishDark
+32 165 79 18	role=staticText label=Medication
+119 167 251 14	role=staticText label=Naproxen
+32 234 338 32	id=med.intake_form.outcome role=other
+32 234 169 32	role=button label=Taken actionable=True selected=True
+201 234 169 32	role=button label=Skipped actionable=True
+32 309 338 34	id=med.intake_form.time role=other
+32 317 35 18	role=staticText label=Time
+147 309 128 34	role=button label=Nov 30, 2026 actionable=True
+279 309 91 34	role=button label=12:10 AM actionable=True
+32 400 338 20	id=med.intake_form.dose role=textField label=250 mg value=250 mg actionable=True
+32 440 338 33	role=staticText label=Pre-filled with the planned dose. Change it only if you took a different amount.
+32 497 338 44	id=med.intake_form.count_near role=switch label=Count it for the 10:00 PM (Nov 29) dose value=1 actionable=True
+32 557 286 15	id=med.intake_form.counts_for role=staticText label=Counts for the 10:00 PM (Nov 29) dose, as late.
+160 90 82 20	role=staticText label=Log intake heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Cancel actionable=True
+342 78 44 44	id=med.intake_form.save role=button label=Take actionable=True
+32 165 79 18	text=Medication lines=1
+119 167 251 14	text=Naproxen lines=1
+98 242 37 15	text=Taken lines=1
+261 242 50 15	text=Skipped lines=1
+32 317 35 18	text=Time lines=1
+159 316 104 20	text=Nov 30, 2026 lines=1
+291 316 67 20	text=12:10 AM lines=1
+32 400 338 20	text=250 mg lines=1
+32 440 338 33	text=Pre-filled with the planned dose. Change it only if you took a different amount. lines=2
+32 500 265 38	text=Count it for the 10:00 PM (Nov 29) dose lines=2
+32 557 286 15	text=Counts for the 10:00 PM (Nov 29) dose, as late. lines=1
+160 90 82 20	text=Log intake lines=1
+# germanLargestFont
+32 152 149 32	role=staticText label=Medikament
+32 188 338 29	role=staticText label=Naproxen
+32 255 338 32	id=med.intake_form.outcome role=other
+32 255 169 32	role=button label=Genommen actionable=True selected=True
+201 255 169 32	role=button label=Übersprungen actionable=True
+32 325 338 79	id=med.intake_form.time role=other
+32 325 115 32	role=staticText label=Zeitpunkt
+32 361 200 43	role=button label=30. Nov. 2026 actionable=True
+236 361 93 43	role=button label=00:10 actionable=True
+32 467 338 35	id=med.intake_form.dose role=textField label=250 mg value=250 mg actionable=True
+32 517 338 134	role=staticText label=Vorbelegt mit der geplanten Dosis. Ändere sie nur, wenn du eine andere Menge genommen hast.
+32 675 338 104	id=med.intake_form.count_near role=switch label=Für die Dosis um 22:00 (29. Nov.) zählen value=1 actionable=True
+32 795 338 64	id=med.intake_form.counts_for role=staticText label=Zählt für die Dosis um 22:00 (29. Nov.), als verspätet.
+125 90 152 20	role=staticText label=Einnahme erfassen heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
+342 78 44 44	id=med.intake_form.save role=button label=Einnehmen actionable=True
+32 152 149 32	text=Medikament lines=1
+32 188 338 29	text=Naproxen lines=1
+82 264 68 15	text=Genommen lines=1
+243 264 85 15	text=Übersprungen lines=1
+32 325 115 32	text=Zeitpunkt lines=1
+44 365 176 35	text=30. Nov. 2026 lines=1
+248 365 69 35	text=00:10 lines=1
+32 467 338 35	text=250 mg lines=1
+32 517 338 134	text=Vorbelegt mit der geplanten Dosis. Ändere sie nur, wenn du eine andere Menge genommen hast. lines=4
+32 675 265 104	text=Für die Dosis um 22:00 (29. Nov.) zählen lines=3
+32 795 338 64	text=Zählt für die Dosis um 22:00 (29. Nov.), als verspätet. lines=2
+125 90 152 20	text=Einnahme erfassen lines=1
+# germanLight
+32 165 87 18	role=staticText label=Medikament
+127 167 243 14	role=staticText label=Naproxen
+32 234 338 32	id=med.intake_form.outcome role=other
+32 234 169 32	role=button label=Genommen actionable=True selected=True
+201 234 169 32	role=button label=Übersprungen actionable=True
+32 309 338 34	id=med.intake_form.time role=other
+32 317 67 18	role=staticText label=Zeitpunkt
+168 309 132 34	role=button label=30. Nov. 2026 actionable=True
+304 309 66 34	role=button label=00:10 actionable=True
+32 400 338 20	id=med.intake_form.dose role=textField label=250 mg value=250 mg actionable=True
+32 440 338 33	role=staticText label=Vorbelegt mit der geplanten Dosis. Ändere sie nur, wenn du eine andere Menge genommen hast.
+32 497 338 44	id=med.intake_form.count_near role=switch label=Für die Dosis um 22:00 (29. Nov.) zählen value=1 actionable=True
+32 557 323 15	id=med.intake_form.counts_for role=staticText label=Zählt für die Dosis um 22:00 (29. Nov.), als verspätet.
+125 90 152 20	role=staticText label=Einnahme erfassen heading=True
+16 78 44 44	id=hl.sheet.close role=button label=Abbrechen actionable=True
+342 78 44 44	id=med.intake_form.save role=button label=Einnehmen actionable=True
+32 165 87 18	text=Medikament lines=1
+127 167 243 14	text=Naproxen lines=1
+81 242 71 15	text=Genommen lines=1
+242 242 87 15	text=Übersprungen lines=1
+32 317 67 18	text=Zeitpunkt lines=1
+180 316 108 20	text=30. Nov. 2026 lines=1
+316 316 42 20	text=00:10 lines=1
+32 400 338 20	text=250 mg lines=1
+32 440 338 33	text=Vorbelegt mit der geplanten Dosis. Ändere sie nur, wenn du eine andere Menge genommen hast. lines=2
+32 500 265 38	text=Für die Dosis um 22:00 (29. Nov.) zählen lines=2
+32 557 323 15	text=Zählt für die Dosis um 22:00 (29. Nov.), als verspätet. lines=1
+125 90 152 20	text=Einnahme erfassen lines=1
+# koreanLight
+32 163 14 22	role=staticText label=약
+54 167 316 14	role=staticText label=Naproxen
+32 234 338 32	id=med.intake_form.outcome role=other
+32 234 169 32	role=button label=복용함 actionable=True selected=True
+201 234 169 32	role=button label=건너뜀 actionable=True
+32 309 338 34	id=med.intake_form.time role=other
+32 315 28 22	role=staticText label=시간
+116 309 153 34	role=button label=2026년 11월 30일 actionable=True
+273 309 97 34	role=button label=오전 12:10 actionable=True
+32 402 338 20	id=med.intake_form.dose role=textField label=250 mg value=250 mg actionable=True
+32 440 338 37	role=staticText label=계획된 용량이 채워져 있어요. 다른 양을 복용했을 때만 바꾸세요.
+32 501 338 44	id=med.intake_form.count_near role=switch label=오후 10:00 (11월 29일) 복용분으로 기록 value=1 actionable=True
+32 561 338 37	id=med.intake_form.counts_for role=staticText label=오후 10:00 (11월 29일) 복용분으로, 늦게 복용한 것으로 기록돼요.
+167 87 67 25	role=staticText label=복용 기록 heading=True
+16 78 44 44	id=hl.sheet.close role=button label=취소 actionable=True
+342 78 44 44	id=med.intake_form.save role=button label=복용 actionable=True
+32 163 14 22	text=약 lines=1
+54 167 316 14	text=Naproxen lines=1
+99 241 36 19	text=복용함 lines=1
+268 241 36 19	text=건너뜀 lines=1
+32 315 28 22	text=시간 lines=1
+128 314 129 25	text=2026년 11월 30일 lines=1
+285 314 73 25	text=오전 12:10 lines=1
+32 402 338 20	text=250 mg lines=1
+32 440 338 37	text=계획된 용량이 채워져 있어요. 다른 양을 복용했을 때만 바꾸세요. lines=2
+32 512 251 22	text=오후 10:00 (11월 29일) 복용분으로 기록 lines=1
+32 561 338 37	text=오후 10:00 (11월 29일) 복용분으로, 늦게 복용한 것으로 기록돼요. lines=2
+167 87 67 25	text=복용 기록 lines=1

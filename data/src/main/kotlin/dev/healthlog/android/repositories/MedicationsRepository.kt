@@ -24,11 +24,14 @@ import dev.healthlog.android.util.HLError
 import dev.healthlog.android.util.HandWrittenCodable
 import dev.healthlog.android.util.KeyedDecodingContainer
 import dev.healthlog.android.util.KeyedEncodingContainer
+import dev.healthlog.android.util.SlotDateSerializer
 import dev.healthlog.android.util.UserDefaults
 import dev.healthlog.android.util.WireDate
 import dev.healthlog.android.util.addingTimeInterval
 import dev.healthlog.android.util.iso8601
 import dev.healthlog.android.util.tryOrNull
+import dev.healthlog.android.widgetshared.MedicationCapabilities
+import dev.healthlog.android.widgetshared.MedicationCapability
 import dev.healthlog.android.widgetshared.ResolvedDoseLedger
 import java.time.Instant
 import java.time.ZoneId
@@ -104,13 +107,16 @@ class MedicationsRepository(
         from: Instant? = null,
         to: Instant? = null,
         now: Instant = HLClock.now(),
+        /** Asked for only where the server knows of it. */
+        withEarlierSlots: Boolean = false,
     ): MedicationDoseHistoryEnvelope {
         val resolvedTo = to ?: now
         val resolvedFrom = from ?: resolvedTo.addingTimeInterval(-doseHistoryMaxWindowDays.toDouble() * 24 * 60 * 60)
+        val asksEarlier = withEarlierSlots && MedicationCapabilities.isOpen(MedicationCapability.doseHistoryEarlierSlots, capabilityDefaults)
         return api.send(
             APIRequest.get<MedicationDoseHistoryEnvelope>(
                 "/api/medications/$medicationID/dose-history",
-                query = listOf("from" to iso8601(resolvedFrom), "to" to iso8601(resolvedTo)),
+                query = listOf("from" to iso8601(resolvedFrom), "to" to iso8601(resolvedTo)) + listOf("earlierSlots" to "true").filter { asksEarlier },
             ),
         ).also { ledger -> ledger.rows.forEach { remember(it) } }
     }
@@ -147,7 +153,7 @@ class MedicationsRepository(
     suspend fun replay(body: IntakeUpdate, idempotencyKey: String): MedicationIntake =
         postIntake(body, IdempotencyKey(idempotencyKey)).also { invalidateAfterIntakeReplay() }
 
-    private suspend fun postIntake(body: IntakeUpdate, idempotencyKey: IdempotencyKey): MedicationIntake {
+    internal suspend fun postIntake(body: IntakeUpdate, idempotencyKey: IdempotencyKey): MedicationIntake {
         val wire = api.send(
             APIRequest.post<MedicationIntakeWireDTO, _>("/api/medications/intake", body, idempotencyKey = idempotencyKey),
         )
@@ -219,14 +225,15 @@ class MedicationsRepository(
         val seen = standing(eventId, shown)
         suspend fun send(): MedicationIntake {
             // A skip takes a dose out of the record, so for it no reading is recent enough.
+            if (patch.skipped == true && serverChecksEdits) return skipSeenTake(patch, medicationId, eventId, seen, idempotencyKey)
             val looksFirst = patch.skipped == true || !seen.isRecent()
             if (looksFirst && !stillNeeds(patch, medicationId, eventId, seen)) {
                 return seen.applying(patch).asIntake(eventId, medicationId)
             }
             return putIntake(medicationId, eventId, patch, idempotencyKey)
         }
-        // A skip by the id of a row takes a dose out of the record. The person says so now or not at all: it never waits.
-        if (patch.skipped == true) {
+        // A skip by the id of a row takes a dose out of the record. Where the server cannot check which one, the person says so now or not at all: it never waits.
+        if (patch.skipped == true && !serverChecksEdits) {
             return try {
                 send()
             } catch (error: HLError) {
@@ -251,17 +258,28 @@ class MedicationsRepository(
         seen: SeenIntake? = null,
         idempotencyKey: String,
     ): MedicationIntake {
-        if (patch.skipped == true) throw IntakeWriteRefusal.byRowID
+        if (patch.skipped == true && (seen == null || !serverChecksEdits)) throw IntakeWriteRefusal.byRowID
         // Queued without what the page showed, nobody can say whether the row is still that one.
         if (seen == null && (patch.skipped != null || patch.takenAt !is PatchField.Absent)) {
             throw HLError.WriteConflictUnresolved(IntakeUndoPrecondition.changedSinceSeenCode)
         }
-        val intake = if (seen != null && !stillNeeds(patch, medicationId, eventId, seen)) {
+        val intake = if (seen != null && patch.skipped == true) {
+            try {
+                skipSeenTake(patch, medicationId, eventId, seen, IdempotencyKey(idempotencyKey))
+            } catch (already: MedicationAlreadyTaken) {
+                noteTakenElsewhere(medicationId, seen.scheduledFor, already, writeKey = idempotencyKey)
+                OwnDoseWrite.announce(OwnDoseWrite.dose(medicationId, sent = seen.scheduledFor, pin = null, answered = already.slot, skipped = false))
+                invalidateAfterIntakeReplay()
+                throw already
+            }
+        } else if (seen != null && !stillNeeds(patch, medicationId, eventId, seen)) {
             seen.applying(patch).asIntake(eventId, medicationId)
         } else {
             putIntake(medicationId, eventId, patch, IdempotencyKey(idempotencyKey))
         }
         invalidateAfterIntakeReplay()
+        // An edit that marks nothing can have moved the take to another dose.
+        if (patch.skipped == null) OwnDoseWrite.onEdited?.invoke(eventId, intake, seen?.scheduledFor)
         return intake
     }
 
@@ -281,7 +299,7 @@ class MedicationsRepository(
         outbox.writeAhead(op) { deleteAsSeen(medicationId, eventId, condition, seen, late = !seen.isRecent(), idempotencyKey) }
     }
 
-    /** Without the id of a row it is the undo of a dose whose answer was lost, see [takeBackOwnDose]. */
+    /** A delete that waited. The row is read first, unless the server checks which one it is. */
     suspend fun replayDeleteIntake(
         medicationId: String,
         eventId: String,
@@ -291,12 +309,7 @@ class MedicationsRepository(
     ) {
         // Queued without what it deletes, nobody can say whether the row is still that one.
         if (seen == null) throw IntakeUndoPrecondition.changedSinceSeenNotice
-        val writeKey = expected?.idempotencyKey
-        if (eventId.isEmpty() && writeKey != null) {
-            deleteByKey(medicationId, writeKey, seen, IdempotencyKey(idempotencyKey))
-        } else {
-            deleteAsSeen(medicationId, eventId, expected, seen, late = true, IdempotencyKey(idempotencyKey))
-        }
+        deleteAsSeen(medicationId, eventId, expected, seen, late = true, IdempotencyKey(idempotencyKey))
         invalidateAfterIntakeReplay()
     }
 
@@ -308,7 +321,7 @@ class MedicationsRepository(
     private suspend fun putMedication(id: String, patch: MedicationPatch, idempotencyKey: IdempotencyKey): Medication =
         api.send(APIRequest.put<MedicationWireDTO, _>("/api/medications/$id", patch, idempotencyKey = idempotencyKey)).toDomain()
 
-    private suspend fun putIntake(medicationId: String, eventId: String, patch: IntakePatch, idempotencyKey: IdempotencyKey): MedicationIntake =
+    internal suspend fun putIntake(medicationId: String, eventId: String, patch: IntakePatch, idempotencyKey: IdempotencyKey): MedicationIntake =
         api.send(
             APIRequest.put<MedicationIntakeWireDTO, _>("/api/medications/$medicationId/intake/$eventId", patch, idempotencyKey = idempotencyKey),
         ).also { remember(it, insteadOf = eventId) }.toDomain()
@@ -497,6 +510,10 @@ class MedicationsRepository(
         /** A value pins the dose to this slot, null takes the pin away. */
         val forceSlotInstant: PatchField<Instant> = PatchField.Absent,
         val injectionSite: PatchField<String> = PatchField.Absent,
+        /** The slot the row stood on, named only by an undo that puts a row back. The server then keeps the row there. */
+        val scheduledFor: Instant? = null,
+        /** The version of the row this edit is about. Sent only where the server checks it, see [serverChecksEdits]. */
+        val expectedSyncVersion: Int? = null,
     ) {
         /** `init(takenAt:)` with a time or none. */
         constructor(status: String? = null, takenAt: Instant?, skipped: Boolean? = null) :
@@ -509,12 +526,21 @@ class MedicationsRepository(
                 skipped = c.decodeIfPresent<Boolean>("skipped"),
                 forceSlotInstant = decodeField(c, "forceSlotInstant") { c.decodeDate(it) },
                 injectionSite = decodeField(c, "injectionSite") { c.decode<String>(it) },
+                scheduledFor = c.decodeDateIfPresent("scheduledFor"),
+                expectedSyncVersion = c.decodeIfPresent<Int>("expectedSyncVersion"),
             )
 
             override fun encode(value: IntakePatch, c: KeyedEncodingContainer) {
                 c.encodeIfPresent(value.status, "status")
                 c.encodeIfPresent(value.skipped, "skipped")
-                encodeField(value.takenAt, c, "takenAt") { c.encodeDate(it, "takenAt") }
+                c.encodeIfPresent(value.expectedSyncVersion, "expectedSyncVersion")
+                if (value.scheduledFor != null) {
+                    // To the millisecond, or the row would count as moved.
+                    c.encode(SlotDateSerializer.text(value.scheduledFor), "scheduledFor")
+                    encodeField(value.takenAt, c, "takenAt") { c.encode(SlotDateSerializer.text(it), "takenAt") }
+                } else {
+                    encodeField(value.takenAt, c, "takenAt") { c.encodeDate(it, "takenAt") }
+                }
                 encodeField(value.forceSlotInstant, c, "forceSlotInstant") { c.encodeDate(it, "forceSlotInstant") }
                 encodeField(value.injectionSite, c, "injectionSite") { c.encode(it, "injectionSite") }
             }

@@ -177,7 +177,7 @@ fun MedicationDetailScreen(
     OnChange(store.isGLP1Recognised) { _, recognised -> if (recognised) Task { state.loadJournals() } }
     LaunchedEffect(store.medication.id) { state.loadRelated() }
     // A dose that waited was refused: the page still shows it as done.
-    OnChange(state.medicationsStore.refusedFromQueue) { _, _ -> Task { state.reloadHistory() } }
+    OnChange(state.medicationsStore.dosesSettledByOutbox) { _, _ -> Task { state.reloadHistory() } }
     // inlined: reconcileLowSupplyAlert: the reminders do it with every change of the list
 
     HLNavigationPage(onBack, title = store.medication.name, actions = state.lifecycleMenu()) {

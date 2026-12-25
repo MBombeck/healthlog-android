@@ -1,11 +1,12 @@
 package dev.healthlog.android.services
 
-import dev.healthlog.android.util.Calendar
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.ProfileTimeZoneBox
 import dev.healthlog.android.util.timeIntervalSince
+import dev.healthlog.android.widgetshared.MedicationReminderClock
 import java.time.Instant
 import java.time.ZoneId
+import java.time.temporal.ChronoUnit
 import kotlin.math.abs
 
 /**
@@ -17,32 +18,6 @@ import kotlin.math.abs
  * at that moment would miss the slot and leave it open.
  */
 object MedicationReminderSlot {
-    /** Seconds. Farther back it is no longer obviously the same dose. */
-    const val maxLookback = 12.0 * 60 * 60
-
-    /**
-     * The moment in the account's zone with the same time on the clock, on the
-     * latest day where it does not lie ahead. The server puts no dose onto a
-     * slot to come, so after a flight to the east the moment itself stays.
-     */
-    fun accountSlot(
-        deliveredAt: Instant,
-        deviceTimeZone: ZoneId = HLClock.zone(),
-        accountTimeZone: ZoneId = ProfileTimeZoneBox.shared.current,
-    ): Instant {
-        if (sameOffset(deliveredAt, deviceTimeZone, accountTimeZone)) return deliveredAt
-        val clock = deliveredAt.atZone(deviceTimeZone)
-        val account = Calendar(accountTimeZone)
-        val accountDay = account.startOfDay(deliveredAt)
-        for (dayOffset in listOf(0, -1)) {
-            val candidate = account.dateBySettingTime(clock.hour, clock.minute, of = account.dateByAddingDays(dayOffset, to = accountDay))
-            val slot = candidate.plusSeconds(clock.second.toLong()).plusNanos(clock.nano.toLong())
-            val lead = deliveredAt.timeIntervalSince(slot)
-            if (lead >= 0 && lead <= maxLookback) return slot
-        }
-        return deliveredAt
-    }
-
     // MARK: - One zone for the booking
 
     /** What a dose from a reminder sends: the slot it names and, away from the account's zone, the pin onto that slot. */
@@ -57,30 +32,37 @@ object MedicationReminderSlot {
 
     /**
      * The reminders stay on the clock of the phone, because the dose is taken
-     * when it rings. The booking is what moves: onto the slot of the account
-     * with the same time on the clock, the one nearest to it. The server checks
-     * that it is a slot and refuses one that another dose holds.
+     * when it rings. The booking is what moves: away from home it pins the dose
+     * onto the account slot with the same day and time on the clock. The server
+     * checks that it is a slot and refuses one that another dose holds.
+     *
+     * [plannedSlot] is the slot the plan gave this reminder. It is booked as it
+     * is, also after a flight the plan knew nothing of; only one an older build
+     * set comes without it.
      */
     fun booking(
         deliveredAt: Instant,
-        deviceTimeZone: ZoneId = HLClock.zone(),
-        accountTimeZone: ZoneId = ProfileTimeZoneBox.shared.current,
+        plannedSlot: Instant? = null,
+        deviceTimeZone: ZoneId = HLClock.deviceZone(),
+        accountTimeZone: ZoneId = ProfileTimeZoneBox.shared.account,
     ): Booking {
+        if (plannedSlot != null) {
+            val isAway = MedicationReminderClock(account = accountTimeZone, device = deviceTimeZone).differs(at = deliveredAt) ||
+                abs(plannedSlot.timeIntervalSince(deliveredAt)) > MedicationReminderCompletion.driftTolerance
+            return Booking(scheduledFor = plannedSlot, pin = plannedSlot.takeIf { isAway })
+        }
         val pin = foreignZonePin(deliveredAt, deviceTimeZone, accountTimeZone) ?: return Booking(scheduledFor = deliveredAt, pin = null)
         return Booking(scheduledFor = pin, pin = pin)
     }
 
-    /** Null when both zones agree or nothing lies near enough. */
+    /**
+     * The account slot of a reminder without one, delivered away from home: the
+     * day and time the phone shows, on the account's clock, without the seconds
+     * a delivery may lag. Null when both clocks agree.
+     */
     fun foreignZonePin(deliveredAt: Instant, deviceTimeZone: ZoneId, accountTimeZone: ZoneId): Instant? {
-        if (sameOffset(deliveredAt, deviceTimeZone, accountTimeZone)) return null
-        val clock = Calendar(deviceTimeZone)
-        val account = Calendar(accountTimeZone)
-        val accountDay = account.startOfDay(deliveredAt)
-        val nearest = listOf(-1, 0, 1)
-            .map { account.dateBySettingTime(clock.hour(deliveredAt), clock.minute(deliveredAt), of = account.dateByAddingDays(it, to = accountDay)) }
-            .minBy { abs(it.timeIntervalSince(deliveredAt)) }
-        return nearest.takeIf { abs(it.timeIntervalSince(deliveredAt)) <= maxLookback }
+        val clock = MedicationReminderClock(account = accountTimeZone, device = deviceTimeZone)
+        if (!clock.differs(at = deliveredAt)) return null
+        return clock.slot(ringing = deliveredAt).truncatedTo(ChronoUnit.MINUTES)
     }
-
-    private fun sameOffset(at: Instant, one: ZoneId, other: ZoneId): Boolean = one.rules.getOffset(at) == other.rules.getOffset(at)
 }

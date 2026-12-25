@@ -46,7 +46,7 @@ object QuestionnaireWordingCatalog {
 
     /** Leaves out an answer in another language than the one that was asked for. */
     fun adopt(file: QuestionnaireWordingFile, language: AppLanguage) {
-        if (file.language == language.rawValue) files = files + (language to file)
+        if (file.language == language.serverCode) files = files + (language to file)
     }
 
     /** Another server may keep other words. */

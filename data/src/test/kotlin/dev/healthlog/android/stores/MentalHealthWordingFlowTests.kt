@@ -49,7 +49,7 @@ class MentalHealthWordingFlowTests : WellbeingStoreTest() {
     private fun store(tag: String = "de-DE", serverVersion: String? = "1.46.6"): MentalHealthStore {
         Locale.setDefault(Locale.forLanguageTag(tag))
         val defaults = InMemoryUserDefaults().apply { if (serverVersion != null) set(serverVersion, forKey = KnownServerVersion.defaultsKey) }
-        val language = AppLanguage.entries.first { it.rawValue == tag.substringBefore('-') }
+        val language = AppLanguage.entries.first { it.rawValue == tag.substringBefore('-') || it.serverCode == tag }
         return MentalHealthStore(MentalHealthRepository(world.api, world.outbox), QuestionnaireWordingRepository(world.api, serverDefaults = defaults), { language }, defaults)
     }
 
@@ -71,6 +71,15 @@ class MentalHealthWordingFlowTests : WellbeingStoreTest() {
     }
 
     private fun sent(): String = checkNotNull(server.requests.single { it.method == "POST" }.body).utf8()
+
+    /** The server has no Chinese text and answers with the English one. That is shown, and read out by an English voice. */
+    @Test
+    fun `where the server has no text of the language the English one is shown and spoken`() = onMain {
+        val store = store("zh-CN")
+        assertEquals("en one", store.activeWording?.item(0))
+        assertEquals(AppLanguage.en, store.activeWordingLanguage)
+        assertFalse("nothing to switch from", store.translationIsUnvalidated)
+    }
 
     @Test
     fun sciGermanTranslationAndSwitch() {

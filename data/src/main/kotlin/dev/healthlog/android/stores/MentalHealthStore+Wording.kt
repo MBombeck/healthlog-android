@@ -13,8 +13,9 @@ internal const val englishOriginalMinimumServerVersion = "1.46.0"
 val MentalHealthStore.activeWording: QuestionnaireWording?
     get() = activeInstrument.wording(`in` = activeWordingLanguage) ?: activeInstrument.wording(`in` = AppLanguage.en)
 
+/** The language of [activeWording], also for the voice that reads it: English where the server has no other text. */
 val MentalHealthStore.activeWordingLanguage: AppLanguage
-    get() = if (showsEnglishOriginal && translationIsUnvalidated) AppLanguage.en else language
+    get() = if (showsEnglishOriginal && translationIsUnvalidated || activeInstrument.wording(`in` = language) == null) AppLanguage.en else language
 
 /** HealthLog translated it itself, and the page says so. */
 val MentalHealthStore.translationIsUnvalidated: Boolean

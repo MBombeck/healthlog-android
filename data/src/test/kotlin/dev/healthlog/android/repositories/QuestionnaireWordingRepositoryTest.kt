@@ -68,6 +68,21 @@ class QuestionnaireWordingRepositoryTest : WellbeingStoreTest() {
         assertEquals("item en", item(AppLanguage.en))
     }
 
+    /** The server knows the language as `zh-CN`, and has only the English text for it so far. */
+    @Test
+    fun `for Chinese the English text is shown until the server has its own`() = onMain {
+        server.answer = { file("en") }
+        val repo = QuestionnaireWordingRepository(world.api, serverDefaults = offering)
+        assertTrue(repo.load(AppLanguage.zhHans))
+        assertEquals(listOf("locale=zh-CN", "locale=en"), server.requests.map { it.url.query })
+        assertNull(item(AppLanguage.zhHans))
+        assertEquals("item en", item(AppLanguage.en))
+
+        server.answer = { file(checkNotNull(it.url.queryParameter("locale"))) }
+        assertTrue(repo.load(AppLanguage.zhHans))
+        assertEquals("item zh-CN", item(AppLanguage.zhHans))
+    }
+
     /** What was read before is there without a connection too. */
     @Test
     fun `the cache holds them for the next start`() = onMain {

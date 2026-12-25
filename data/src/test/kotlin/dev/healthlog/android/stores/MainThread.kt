@@ -1,5 +1,7 @@
 package dev.healthlog.android.stores
 
+import dev.healthlog.android.util.InMemoryUserDefaults
+import dev.healthlog.android.util.ProfileTimeZoneBox
 import dev.healthlog.android.util.Task
 import java.util.Collections
 import java.util.concurrent.Executors
@@ -27,6 +29,8 @@ fun letGoOfMain() {
     runBlocking { withTimeoutOrNull(1.seconds) { running.joinAll() } }
     lost += running.filterNot { it.isCompleted }
     Dispatchers.resetMain()
+    // Every page asks the clock for this zone.
+    ProfileTimeZoneBox.shared = ProfileTimeZoneBox(InMemoryUserDefaults())
 }
 
 /** Jobs whose thread is gone. They never end, and no later test waits for them again. */

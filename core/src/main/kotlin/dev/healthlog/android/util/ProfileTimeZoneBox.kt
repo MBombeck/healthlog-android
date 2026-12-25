@@ -11,10 +11,11 @@ class ProfileTimeZoneBox(private val defaults: UserDefaults, private val sharedP
     @Volatile
     private var stored: ZoneId? = null
 
-    private fun seed(): ZoneId = sharedPrefs?.timeZone() ?: seedZone(identifier = defaults.string(forKey = defaultsKey))
+    private fun seed(): ZoneId? = sharedPrefs?.timeZone() ?: zone(defaults.string(forKey = defaultsKey))
 
+    /** The zone of the phone until the account has named one. That one is not kept: the phone may travel meanwhile. */
     val current: ZoneId
-        get() = stored ?: synchronized(this) { stored ?: seed().also { stored = it } }
+        get() = stored ?: synchronized(this) { stored ?: seed()?.also { stored = it } } ?: HLClock.deviceZone()
 
     fun update(timeZone: ZoneId) {
         synchronized(this) { stored = timeZone }
@@ -34,7 +35,7 @@ class ProfileTimeZoneBox(private val defaults: UserDefaults, private val sharedP
         @Volatile
         var shared: ProfileTimeZoneBox = ProfileTimeZoneBox(InMemoryUserDefaults())
 
-        fun seedZone(identifier: String?): ZoneId = zone(identifier) ?: HLClock.zone()
+        fun seedZone(identifier: String?): ZoneId = zone(identifier) ?: HLClock.deviceZone()
 
         private fun zone(identifier: String?): ZoneId? = try {
             identifier?.let(ZoneId::of)

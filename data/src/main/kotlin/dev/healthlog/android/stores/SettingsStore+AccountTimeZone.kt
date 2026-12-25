@@ -10,11 +10,11 @@ import java.time.ZoneId
 val SettingsStore.knownAccountTimeZone: ZoneId?
     get() = listOf(accountTimeZoneIdentifier, profile?.timezone).firstNotNullOfOrNull { ReadingTimeZone.zone(it) }
 
-fun SettingsStore.asksToFollowDeviceTimeZone(device: ZoneId = HLClock.zone(), now: Instant = HLClock.now()): Boolean =
+fun SettingsStore.asksToFollowDeviceTimeZone(device: ZoneId = HLClock.deviceZone(), now: Instant = HLClock.now()): Boolean =
     AccountTimeZonePrompt.shouldAsk(knownAccountTimeZone, device, AccountTimeZonePrompt.declined(`in` = defaults), now)
 
 /** Not asked again for this place. */
-fun SettingsStore.declineDeviceTimeZone(device: ZoneId = HLClock.zone()) = AccountTimeZonePrompt.recordDeclined(device.id, `in` = defaults)
+fun SettingsStore.declineDeviceTimeZone(device: ZoneId = HLClock.deviceZone()) = AccountTimeZonePrompt.recordDeclined(device.id, `in` = defaults)
 
 /** From `SettingsStore+ServerPrefs.swift`: the days of the whole account move with it. */
 suspend fun SettingsStore.setAccountTimeZone(identifier: String): Boolean {

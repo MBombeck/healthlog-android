@@ -56,7 +56,7 @@ internal fun SetupUnitsStep(needs: SetupLedger.Needs, displayName: String, isWor
     var unitPreference by rememberSaveable { mutableStateOf(SetupUnitsStep.unitPreference(answered = needs.units.unitPreference, locale = DeviceLocale.current)) }
     var glucoseUnit by rememberSaveable { mutableStateOf(if (needs.units.glucoseUnit == GlucoseUnit.mmolL.serverValue) GlucoseUnit.mmolL else GlucoseUnit.mgdL) }
     val asksGlucose = SetupUnitsStep.asksGlucose(areas = needs.areas)
-    val timezone = HLClock.zone().id
+    val timezone = HLClock.deviceZone().id
     SetupStepScaffold(
         symbol = "globe",
         title = localizedString("setup.units.title"),

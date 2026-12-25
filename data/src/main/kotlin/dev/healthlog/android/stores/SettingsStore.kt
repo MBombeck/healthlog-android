@@ -125,7 +125,7 @@ class SettingsStore(
 
     /** The zone the server cuts the days in. */
     val resolvedProfileTimeZone: ZoneId
-        get() = listOf(accountTimeZoneIdentifier, profile?.timezone).firstNotNullOfOrNull(::zone) ?: HLClock.zone()
+        get() = listOf(accountTimeZoneIdentifier, profile?.timezone).firstNotNullOfOrNull(::zone) ?: HLClock.deviceZone()
 
     internal fun zone(identifier: String?): ZoneId? = identifier?.let { tryOrNull { ZoneId.of(it) } }
 
@@ -280,8 +280,11 @@ class SettingsStore(
         HLUnitPreference.entries.fromRawValue(prefs.unitPreference)?.let(::adoptUnitPreference)
         if (prefs.glucoseUnitPresent) adoptGlucoseUnit(GlucoseUnit.resolvedServerValue(prefs.glucoseUnit))
         HLWeekStart.record(weekStart = prefs.weekStart, weekStartDay = prefs.weekStartDay, defaults = defaults)
-        if (zone(prefs.timezone) != null && prefs.timezone != accountTimeZoneIdentifier) {
-            accountTimeZoneIdentifier = prefs.timezone
+        // An account without a zone takes the one of this phone, before the first entry is made in it.
+        val named = if (prefs.timezoneSet == false) tryOrNull { repo.setAccountTimeZoneIfUnset(HLClock.deviceZone().id) } ?: prefs.timezone else prefs.timezone
+        if (!sessionLease.isCurrent()) return
+        if (zone(named) != null && named != accountTimeZoneIdentifier) {
+            accountTimeZoneIdentifier = named
             onProfileTimeZoneChange?.invoke(resolvedProfileTimeZone)
         }
     }

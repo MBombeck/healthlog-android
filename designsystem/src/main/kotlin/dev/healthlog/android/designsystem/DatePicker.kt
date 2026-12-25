@@ -45,6 +45,7 @@ import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.ProgressBarRangeInfo
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -67,16 +68,17 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Popup
 import androidx.compose.ui.window.PopupPositionProvider
 import androidx.compose.ui.window.PopupProperties
+import dev.healthlog.android.models.ReadingTimeZone
 import dev.healthlog.android.util.DeviceLocale
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.LocaleFormats
+import dev.healthlog.android.util.WallTime
 import java.time.DayOfWeek
 import java.time.Instant
 import java.time.LocalDate
 import java.time.LocalTime
 import java.time.YearMonth
 import java.time.ZoneId
-import java.time.ZonedDateTime
 import java.time.temporal.ChronoUnit
 import java.time.temporal.WeekFields
 import java.util.Locale
@@ -96,6 +98,9 @@ enum class DatePickerComponent { date, hourAndMinute }
  * label, and the date and the time each on a capsule that opens a calendar or
  * the wheels. From the accessibility sizes on the capsules stand under the
  * label (`HLAdaptiveDatePickerStyle`). Without a [label] only the capsules.
+ *
+ * Chosen in the zone of the profile. Where the phone shows another time, a time
+ * says whose it is. [stored] is the moment that is being changed, see [WallTime].
  */
 @Composable
 fun DatePicker(
@@ -106,23 +111,34 @@ fun DatePicker(
     earliest: Instant? = null,
     latest: Instant? = null,
     zone: ZoneId = HLClock.zone(),
+    stored: Instant? = null,
     enabled: Boolean = true,
     /** What the capsules are called, where there is no label beside them. */
     spokenLabel: String? = null,
     label: (@Composable () -> Unit)? = null,
 ) {
-    val capsules = @Composable { DateCapsules(selection, onChange, displayedComponents, earliest, latest, zone, enabled, spokenLabel) }
+    val stacked = label != null && LocalDynamicTypeSize.current.isAccessibilitySize
+    val zoneNote = if (DatePickerComponent.hourAndMinute in displayedComponents) ReadingTimeZone.note(at = selection, zone = zone) else null
+    val capsules = @Composable { DateCapsules(selection, onChange, displayedComponents, earliest, latest, zone, stored, enabled, spokenLabel) }
+    val note = @Composable { if (zoneNote != null) Text(zoneNote, HLTextRole.footnote, Modifier.testTag("datePicker.zone")) }
     if (label == null) {
-        Box(modifier) { capsules() }
-    } else if (LocalDynamicTypeSize.current.isAccessibilitySize) {
+        Column(modifier, verticalArrangement = Arrangement.spacedBy(HLSpace.xs)) {
+            capsules()
+            note()
+        }
+    } else if (stacked) {
         Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(HLSpace.xs)) {
             label()
             capsules()
+            note()
         }
     } else {
-        Row(modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(HLSpace.sm), verticalAlignment = Alignment.CenterVertically) {
-            Box(Modifier.weight(1f)) { label() }
-            capsules()
+        Column(modifier.fillMaxWidth(), Arrangement.spacedBy(HLSpace.xs), Alignment.End) {
+            Row(horizontalArrangement = Arrangement.spacedBy(HLSpace.sm), verticalAlignment = Alignment.CenterVertically) {
+                Box(Modifier.weight(1f)) { label() }
+                capsules()
+            }
+            note()
         }
     }
 }
@@ -136,13 +152,14 @@ fun GraphicalDatePicker(
     earliest: Instant? = null,
     latest: Instant? = null,
     zone: ZoneId = HLClock.zone(),
+    stored: Instant? = null,
 ) = Column(modifier.fillMaxWidth(), Arrangement.spacedBy(HLSpace.sm)) {
     val shown = selection.atZone(zone)
     CalendarMonth(
         shown.toLocalDate(), earliest?.atZone(zone)?.toLocalDate(), latest?.atZone(zone)?.toLocalDate(), HLClock.now().atZone(zone).toLocalDate(),
         LocalConfiguration.current.locales[0], Modifier.fillMaxWidth(),
     ) { date ->
-        var next = ZonedDateTime.of(date, shown.toLocalTime(), zone).toInstant()
+        var next = WallTime.instant(date, shown.toLocalTime(), zone, stored)
         if (earliest != null && next < earliest) next = earliest
         if (latest != null && next > latest) next = latest
         onChange(next)
@@ -150,7 +167,7 @@ fun GraphicalDatePicker(
     // The word the system puts there on iOS.
     val time = localizedString("sleep.hypnogram.a11y.axis.time")
     DatePicker(
-        selection, onChange, displayedComponents = setOf(DatePickerComponent.hourAndMinute), earliest = earliest, latest = latest, zone = zone, spokenLabel = time,
+        selection, onChange, displayedComponents = setOf(DatePickerComponent.hourAndMinute), earliest = earliest, latest = latest, zone = zone, stored = stored, spokenLabel = time,
     ) { Text(time, Modifier.semantics { hideFromAccessibility() }, Font.hlBody, SystemColor.label) }
 }
 
@@ -162,13 +179,14 @@ private fun DateCapsules(
     earliest: Instant?,
     latest: Instant?,
     zone: ZoneId,
+    stored: Instant?,
     enabled: Boolean,
     spokenLabel: String?,
 ) {
     val locale = LocalConfiguration.current.locales[0]
     val shown = selection.atZone(zone)
     fun change(date: LocalDate, time: LocalTime) {
-        var next = ZonedDateTime.of(date, time, zone).toInstant()
+        var next = WallTime.instant(date, time, zone, stored)
         if (earliest != null && next < earliest) next = earliest
         if (latest != null && next > latest) next = latest
         onChange(next)

@@ -46,7 +46,7 @@ fun AccountTimeZoneSection(settings: SettingsStore) {
             title, HLSettingsActionRow.Presents.push, Modifier.testTag("editProfile.timeZoneRow"),
             trailing = { HLSettingsRowValueText(ReadingTimeZone.placeName(settings.resolvedProfileTimeZone)) },
         ) { push(title) { AccountTimeZonePicker(settings) } }
-        if (!answered && settings.asksToFollowDeviceTimeZone()) FollowPrompt(settings, HLClock.zone()) { answered = true }
+        if (!answered && settings.asksToFollowDeviceTimeZone()) FollowPrompt(settings, HLClock.deviceZone()) { answered = true }
     }
 }
 

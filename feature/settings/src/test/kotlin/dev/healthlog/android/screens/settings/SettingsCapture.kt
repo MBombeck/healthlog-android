@@ -5,6 +5,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.junit4.ComposeContentTestRule
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
@@ -171,7 +172,13 @@ class SettingsCapture(private val variant: CaptureVariant) : ScreenCapture(varia
 
     @Test
     fun dashboardTiles() {
-        page("dashboard-customize", SettingsRoute.dashboardCustomization, "dashboard.customize.medications")
+        page("dashboard-customize", SettingsRoute.dashboardCustomization, "dashboard.customize.medications") {
+            // The saved choice hides some; the one from before the answer does not.
+            waitUntil(10_000L) {
+                waitForIdle()
+                onAllNodesWithText(localized("Hidden")).fetchSemanticsNodes().isNotEmpty()
+            }
+        }
     }
 
     @Test

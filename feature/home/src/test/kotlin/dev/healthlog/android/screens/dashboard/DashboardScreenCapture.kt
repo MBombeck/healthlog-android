@@ -33,6 +33,7 @@ class DashboardScreenCapture(variant: CaptureVariant) : HomeCapture(variant) {
             if (shown.mode != HomeWorld.Mode.silent) {
                 val overview = shown.container.overview
                 waitFor { overview.dashboardStore.let { !it.isLoading && (it.summary != null || it.error != null) } }
+                waitFor { overview.dailyDigestStore.let { it.hasLoadedOnce && !it.isLoading } }
                 settle()
             }
             before(shown)

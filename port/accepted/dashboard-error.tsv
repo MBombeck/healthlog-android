@@ -3,11 +3,15 @@
 16 136 33 41	id=dashboard.greeting role=staticText label=Hi heading=True
 16 179 112 18	role=staticText label=Monday, Nov 30
 342 136 44 44	id=dashboard.profile.avatar role=button label=Open account actionable=True
-16 213 370 116	id=dashboard.scores.skeleton role=other
+16 213 370 106	id=dashboard.todayHero.error role=other
+32 229 221 18	role=staticText label=Couldn't load today's overview.
+32 255 338 48	role=button label=Try again actionable=True
 16 78 370 38	id=hl.errorBanner role=other label=Error value=That didn't work just now. Try again later. actions=['Try again']
 16 136 33 41	text=Hi lines=1
 16 179 112 18	text=Monday, Nov 30 lines=1
 359 148 11 22	text=? lines=1
+32 229 221 18	text=Couldn't load today's overview. lines=1
+164 269 74 20	text=Try again lines=1
 57 86 233 14	text=That didn't work just now. Try again later. lines=1
 311 90 55 14	text=Try again lines=1
 # germanLargestFont
@@ -47,10 +51,14 @@
 16 148 159 50	id=dashboard.greeting role=staticText label=안녕하세요 heading=True
 16 200 106 22	role=staticText label=11월 30일 월요일
 342 148 44 44	id=dashboard.profile.avatar role=button label=계정 열기 actionable=True
-16 238 370 116	id=dashboard.scores.skeleton role=other
+16 238 370 110	id=dashboard.todayHero.error role=other
+32 254 209 22	role=staticText label=오늘의 개요를 불러오지 못했어요.
+32 284 338 48	role=button label=다시 시도 actionable=True
 16 78 370 50	id=hl.errorBanner role=other label=오류 value=지금은 되지 않았어요. 나중에 다시 시도해 주세요. actions=['다시 시도']
 16 148 159 50	text=안녕하세요 lines=1
 16 200 106 22	text=11월 30일 월요일 lines=1
 359 159 11 22	text=? lines=1
+32 254 209 22	text=오늘의 개요를 불러오지 못했어요. lines=1
+168 296 67 25	text=다시 시도 lines=1
 57 86 245 34	text=지금은 되지 않았어요. 나중에 다시 시도해 주세요. lines=2
 317 90 49 18	text=다시 시도 lines=1

@@ -252,6 +252,7 @@ class LogoutClearTest {
                 store.complianceCardSnapshots = mapOf("med-1" to MedicationsStore.ComplianceCardSnapshot(rate7 = 90, rate30 = 80))
                 store.error = HLError.Offline
                 store.doseConfirmation = DoseStateConfirmation(asOf = now, isStale = true)
+                store.dayBefore = DayBefore("2026-12-22")
                 store.medicationsFanoutTask = Job()
                 store.complianceRefreshTask = Job()
                 store.foregroundRevalidationTask = Job()

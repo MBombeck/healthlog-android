@@ -27,6 +27,9 @@ internal class MedicationContractState(val capabilityDefaults: UserDefaults) {
     /** The last tap on "Taken" or "Skipped" that was carried out, see `repeatedTap`. */
     var lastQuickMark: QuickMark? = null
 
+    /** Slots whose take was taken back on this device, see [reopenedSlots]. */
+    var reopenedSlots: List<ReopenedSlot> = emptyList()
+
     /** Why a dose was refused, while the list is read again because of it. A load that lands takes every other error away. */
     var refusal: HLError? = null
 }
@@ -82,4 +85,5 @@ internal suspend fun MedicationsStore.reconcileFreshness(serverStamp: Medication
 }
 
 // `checkMedicationFreshness`, `startMedicationFreshnessCheck` and `revalidateDoseStateOnOpen` of `AppContainer` stand beside it.
-// omitted: dayBefore, doseDays, adoptedDoseDays: the dose of yesterday evening, see MedicationsStore+TodayList.kt
+// inlined: dayBefore: in the store itself, the cards watch it
+// omitted: doseDays, adoptedDoseDays: see MedicationsStore+TodayList.kt

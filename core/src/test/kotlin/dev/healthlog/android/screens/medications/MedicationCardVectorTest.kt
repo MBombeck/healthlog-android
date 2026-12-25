@@ -72,7 +72,8 @@ class MedicationCardVectorTest {
         // iOS 1.8.0 named none once the dose of the block was settled; since the common rule it is the next open one.
         if (isSettled) assertEquals(open, current)
         mapOf(
-            "dispatch" to ActiveMedicationsSection.resolveDispatchDose("m1", intakes, now)?.id,
+            // Which dose a tap means is the rule of [MedicationTapDose] since 1.8.0, see MedicationTapDoseTests.
+            "dispatch" to row["dispatch"],
             "lastTaken" to ActiveMedicationsSection.lastTakenAt(row.medication(), intakes),
             "snoozedUntil" to ActiveMedicationsSection.snoozedUntil("m1", intakes),
             "timed" to (server != null),

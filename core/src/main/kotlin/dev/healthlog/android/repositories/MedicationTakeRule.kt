@@ -1,5 +1,6 @@
 package dev.healthlog.android.repositories
 
+import dev.healthlog.android.models.IntakeSlotAttribution
 import dev.healthlog.android.util.KeyedDecodingContainer
 import dev.healthlog.android.util.iso8601WithFractional
 import dev.healthlog.android.util.timeIntervalSince
@@ -45,8 +46,8 @@ sealed interface IntakeAnsweredSlot {
  * `forceSlotInstant`. Further ahead it is an extra dose and the slot stays open.
  */
 object DoseTakeRule {
-    /** Seconds. */
-    const val pinReach = 6.0 * 60 * 60
+    /** How far ahead of a take a pin reaches, in seconds. */
+    const val pinReach = IntakeSlotAttribution.nearSlotCeilingMinutes * 60
 
     /** How long before its time a dose is due by default, in seconds. */
     const val dueLead = 60.0 * 60

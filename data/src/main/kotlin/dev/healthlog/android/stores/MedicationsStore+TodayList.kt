@@ -112,5 +112,6 @@ internal fun MedicationIntake.isDose(of: String, at: Instant): Boolean =
 
 // inlined: slotAt: `slot` in MedicationsStore+DeleteTruth.kt
 // inlined: isMarking: in the store itself, the pages ask it
-// omitted: DoseListOfDay, DoseDayLedger, EarlierDose, keepDayBefore, keepDoseDays, adoptDoseDays, rowsToKeep, foldDayBefore, reopenDayBefore, foldedDayBefore, dayBefore, dosesOfDayBefore, openDosesOfDayBefore, resolvedDosesOfOtherDays, recheckDayBefore, SlotAnswer, slotAnswers: the dose of yesterday evening for the watch and the widgets of iOS; here a notification stands until its dose is answered, see DoseReminders
+// inlined: DoseListOfDay, EarlierDose, keepDayBefore, foldDayBefore, reopenDayBefore, foldedDayBefore, dayBefore, dosesOfDayBefore, openDosesOfDayBefore, recheckDayBefore, SlotAnswer, slotAnswers: the dose of last evening stands in MedicationsStore+TapDose.kt
+// omitted: DoseDayLedger, keepDoseDays, adoptDoseDays, rowsToKeep, resolvedDosesOfOtherDays: for the watch and the widgets of iOS; the stored list of the day before is read instead
 // omitted: Days, asOf, before, checked, clear, day, defaults, defaultsKey, intake, read, rows, today, waiting, write: parts of DoseDayLedger, for the watch and the widgets

@@ -5,6 +5,7 @@ import dev.healthlog.android.models.ComplianceDisplay
 import dev.healthlog.android.models.IntakeStatus
 import dev.healthlog.android.models.Medication
 import dev.healthlog.android.models.MedicationIntake
+import dev.healthlog.android.models.MedicationTapDose
 import dev.healthlog.android.models.allowsManualDoseLogging
 import dev.healthlog.android.models.countsAsActive
 import dev.healthlog.android.models.tracksIntake
@@ -57,8 +58,11 @@ object MedicationDetailDoseActions {
         todayIntakes: List<MedicationIntake>,
         complianceDisplay: ComplianceDisplay?,
         now: Instant,
+        /** What the card records. Past midnight the block may already speak of tonight. */
+        tap: MedicationTapDose? = null,
         serverNamesDose: Boolean = MedicationCapabilities.isOpen(MedicationCapability.currentDoseOpenSlot, UserDefaults.standard),
     ): MedicationIntake? {
+        tap?.recorded?.let { return it }
         if (!serverNamesDose || complianceDisplay == null) return openDose(medicationId, todayIntakes, now)
         val target = complianceDisplay.currentDose?.targetAt ?: return null
         val named = todayIntakes.filter { it.medicationId == medicationId && abs(slot(it).timeIntervalSince(target)) < 60 }
@@ -67,14 +71,9 @@ object MedicationDetailDoseActions {
         return named.firstOrNull { it.status == IntakeStatus.pending || it.status == IntakeStatus.snoozed }
     }
 
-    /** The latest open dose of today that is due already, else the next one. A snoozed one is open: only its reminder moved. */
-    fun openDose(medicationId: String, todayIntakes: List<MedicationIntake>, now: Instant): MedicationIntake? {
-        val open = todayIntakes.filter { dose ->
-            dose.medicationId == medicationId && (dose.status == IntakeStatus.pending || dose.status == IntakeStatus.snoozed) &&
-                (dose.doseState?.let { MedicationDosePhase.of(it.state) }?.isOpen ?: true)
-        }
-        return open.filter { it.scheduledAt <= now }.maxByOrNull { it.scheduledAt } ?: open.minByOrNull { it.scheduledAt }
-    }
+    /** The dose the actions act on without a word of the server, see [MedicationTapDose]. A snoozed one is open: only its reminder moved. */
+    fun openDose(medicationId: String, todayIntakes: List<MedicationIntake>, now: Instant): MedicationIntake? =
+        MedicationTapDose.resolve(medicationId, todayIntakes, now).named
 
     /** The state the server resolved, else pending before the time and due after it. */
     fun look(`for`: MedicationIntake, now: Instant, serverState: Boolean = MedicationServerResolvedSlots.isAvailable()): MedicationDoseLook {

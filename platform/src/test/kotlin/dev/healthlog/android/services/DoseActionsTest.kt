@@ -7,6 +7,7 @@ import androidx.test.core.app.ApplicationProvider
 import dev.healthlog.android.cache.ReminderLog.Cause
 import dev.healthlog.android.cache.SWRCache
 import dev.healthlog.android.models.DoseAlarm
+import dev.healthlog.android.models.TimeOfDay
 import dev.healthlog.android.repositories.OutboxKind
 import dev.healthlog.android.repositories.OutboxQueue
 import dev.healthlog.android.repositories.OutboxStore
@@ -287,6 +288,20 @@ class DoseActionsTest {
         world.restart()
         ReminderRestoreReceiver().onReceive(world.context, Intent(Intent.ACTION_BOOT_COMPLETED))
         until("both again") { world.shown.size == 2 && world.set.isNotEmpty() }
+    }
+
+    /** The notification names its slot, so midnight changes nothing about it. */
+    @Test
+    fun `the reminder of last evening is answered for last evening after midnight`() = runBlocking {
+        world.load(reminders, world.medication { it.copy(schedule = world.daily(TimeOfDay(23, 30))) })
+        world.now("2026-12-23T23:30")
+        reminders.rearm(Cause.alarm)
+        world.now("2026-12-24T00:10")
+        val evening = "med-1@${world.at("2026-12-23T23:30").epochSecond}"
+        actions().perform(DoseNotification.Button.take, evening, UUID.randomUUID().toString())
+        assertTrue(sent.single(), "\"scheduledFor\":\"2026-12-23T22:30:00Z\",\"takenAt\":\"2026-12-23T23:10:00Z\"" in sent.single())
+        assertTrue(world.ledger.contains("med-1", world.at("2026-12-23T23:30")))
+        assertTrue("tonight still rings", !world.ledger.contains("med-1", world.at("2026-12-24T23:30")) && "2026-12-24T23:30" in world.set)
     }
 
     @Test

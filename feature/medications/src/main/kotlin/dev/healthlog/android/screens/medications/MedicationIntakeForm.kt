@@ -18,6 +18,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.style.TextAlign
 import dev.healthlog.android.designsystem.DatePicker
+import dev.healthlog.android.designsystem.HLDateFormat
 import dev.healthlog.android.designsystem.HLForm
 import dev.healthlog.android.designsystem.HLFormErrorText
 import dev.healthlog.android.designsystem.HLFormField
@@ -46,6 +47,7 @@ import dev.healthlog.android.stores.MedicationsStore
 import dev.healthlog.android.stores.formDaySlots
 import dev.healthlog.android.stores.logIntakeFree
 import dev.healthlog.android.stores.takenAtMaxAge
+import dev.healthlog.android.util.Calendar
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.HLError
 import dev.healthlog.android.util.UserDefaults
@@ -63,18 +65,22 @@ object MedicationIntakeForm {
     /** The server takes no more for a dose. */
     const val doseMaxLength = 50
 
-    fun clock(slot: IntakeSlotAttribution.Slot): String = HLTimeFormat.clock(slot.minutesAfterMidnight, UserDefaults.standard)
+    /** Its time, with the date when it is of another day than the dose. */
+    fun clock(slot: IntakeSlotAttribution.Slot, takenAt: Instant): String {
+        val time = HLTimeFormat.clock(slot.minutesAfterMidnight, UserDefaults.standard)
+        return if (Calendar.current.isDate(slot.instant, inSameDayAs = takenAt)) time else "$time (${HLDateFormat.dayMonth(slot.instant, takenAt)})"
+    }
 
-    fun countNearTitle(slot: IntakeSlotAttribution.Slot): String = localized("med.intake_form.count_near", clock(slot))
+    fun countNearTitle(slot: IntakeSlotAttribution.Slot, takenAt: Instant): String = localized("med.intake_form.count_near", clock(slot, takenAt))
 
     /** For which dose it counts, in words. Null where there is nothing to say. */
-    fun line(`for`: IntakeSlotAttribution): String? = when (`for`) {
-        is IntakeSlotAttribution.Counted -> localized("med.intake_form.counts_for", clock(`for`.slot))
-        is IntakeSlotAttribution.Late -> localized("med.intake_form.counts_for_late", clock(`for`.slot))
-        is IntakeSlotAttribution.Skip -> localized("med.intake_form.skips", clock(`for`.slot))
+    fun line(`for`: IntakeSlotAttribution, takenAt: Instant): String? = when (`for`) {
+        is IntakeSlotAttribution.Counted -> localized("med.intake_form.counts_for", clock(`for`.slot, takenAt))
+        is IntakeSlotAttribution.Late -> localized("med.intake_form.counts_for_late", clock(`for`.slot, takenAt))
+        is IntakeSlotAttribution.Skip -> localized("med.intake_form.skips", clock(`for`.slot, takenAt))
         is IntakeSlotAttribution.Extra -> {
             val near = `for`.near
-            if (near == null) localized("med.intake_form.extra_dose") else localized("med.intake_form.extra_dose_not_for", clock(near))
+            if (near == null) localized("med.intake_form.extra_dose") else localized("med.intake_form.extra_dose_not_for", clock(near, takenAt))
         }
         // Not known is not said to be an extra dose.
         IntakeSlotAttribution.NoSlot, IntakeSlotAttribution.Unresolved -> null
@@ -88,9 +94,10 @@ object MedicationIntakeForm {
 }
 
 /** The `@State` of the form. */
-private class IntakeFormState(val store: MedicationsStore, val preselectedMedicationID: String?) {
+private class IntakeFormState(val store: MedicationsStore, val preselectedMedicationID: String?, startsWithSkip: Boolean) {
+    private val firstOutcome = if (startsWithSkip) MedicationIntakeForm.Outcome.skipped else MedicationIntakeForm.Outcome.taken
     var selectedMedicationID by mutableStateOf("")
-    var outcome by mutableStateOf(MedicationIntakeForm.Outcome.taken)
+    var outcome by mutableStateOf(firstOutcome)
     var takenAt: Instant by mutableStateOf(HLClock.now())
 
     /** What was typed. Null while the field shows the planned dose. */
@@ -107,9 +114,15 @@ private class IntakeFormState(val store: MedicationsStore, val preselectedMedica
     private var answered: Pair<Any, IntakeSlotAttribution.DaySlots>? by mutableStateOf(null)
     val day: Instant get() = MedicationDueRule.calendar(store.profileTimeZone).startOfDay(takenAt)
 
-    /** Those of the chosen day. What was read for another one says nothing about it. */
+    /** Those a dose at the chosen time may be for. What was read for another day says nothing about it. */
     val daySlots: IntakeSlotAttribution.DaySlots
-        get() = answered?.takeIf { it.first == selectedMedicationID to day }?.second ?: IntakeSlotAttribution.DaySlots.Loading
+        get() {
+            val known = answered?.takeIf { it.first == selectedMedicationID to day }?.second ?: return IntakeSlotAttribution.DaySlots.Loading
+            if (known !is IntakeSlotAttribution.DaySlots.Known) return known
+            return IntakeSlotAttribution.DaySlots.Known(
+                IntakeSlotAttribution.inReach(known.slots, takenAt, MedicationDueRule.calendar(store.profileTimeZone)),
+            )
+        }
 
     /** Not a record, and not one the server offers no intake for today. */
     val candidates: List<Medication> get() = store.medications.filter { it.countsAsActive && it.offersIntakeActions }
@@ -121,14 +134,14 @@ private class IntakeFormState(val store: MedicationsStore, val preselectedMedica
     /** The person's word, also while the doses of the day are not known. iOS 1.7 then takes it for a dose taken. */
     val isSkipped: Boolean get() = outcome == MedicationIntakeForm.Outcome.skipped
     val attribution: IntakeSlotAttribution
-        get() = IntakeSlotAttribution.resolve(takenAt = takenAt, daySlots = daySlots, skipped = isSkipped, countNear = countNear)
+        get() = IntakeSlotAttribution.resolve(takenAt = takenAt, daySlots = daySlots, skipped = isSkipped, countNear = countNear, createdAt = medication?.createdAt)
 
     /** Not before the doses of the day are read or given up on, and a skip only with the dose it skips. */
     val canSave: Boolean
         get() = medication != null && !isSaving && daySlots != IntakeSlotAttribution.DaySlots.Loading &&
             (!isSkipped || attribution is IntakeSlotAttribution.Skip)
     val configuredDose: String get() = medication?.let { IntakeSlotAttribution.configuredDose(it, attribution) }.orEmpty()
-    val isDirty: Boolean get() = outcome != MedicationIntakeForm.Outcome.taken || doseOverride != null || !countNear
+    val isDirty: Boolean get() = outcome != firstOutcome || doseOverride != null || !countNear
     val emptyState: MedicationLoggingEmptyState?
         get() = if (candidates.isNotEmpty()) null else MedicationLoggingEmptyState.resolve(store.hasLoadedMedications, hasActiveMedications = false)
 
@@ -143,9 +156,8 @@ private class IntakeFormState(val store: MedicationsStore, val preselectedMedica
     suspend fun loadDaySlots() {
         val medication = medication ?: return
         val asked: Any = selectedMedicationID to day
-        val slots = store.formDaySlots(medication, day = takenAt)
-        answered = asked to slots
-        if (slots == IntakeSlotAttribution.DaySlots.Known(emptyList())) outcome = MedicationIntakeForm.Outcome.taken
+        answered = asked to store.formDaySlots(medication, day = takenAt)
+        if (daySlots == IntakeSlotAttribution.DaySlots.Known(emptyList())) outcome = MedicationIntakeForm.Outcome.taken
     }
 
     /** True when a sheet of its own may close. */
@@ -181,7 +193,7 @@ private class IntakeFormState(val store: MedicationsStore, val preselectedMedica
 
 /**
  * The one form that logs a dose: which medication, taken or skipped, when, how
- * much, and in words for which dose it counts. One to four hours off a dose a
+ * much, and in words for which dose it counts. More than an hour off its dose a
  * switch decides whether it counts for it.
  */
 @Composable
@@ -190,10 +202,12 @@ fun MedicationIntakeForm(
     /** Null: the person chooses. */
     preselectedMedicationID: String? = null,
     presentation: MedicationIntakeForm.Presentation = MedicationIntakeForm.Presentation.sheet,
+    /** Opened by a "Skipped" that asks first. */
+    startsWithSkip: Boolean = false,
     /** Not after a refusal: then the form stays with the reason. */
     onDone: (MedicationsStore.WriteOutcome) -> Unit,
 ) {
-    val state = remember { IntakeFormState(store, preselectedMedicationID) }
+    val state = remember { IntakeFormState(store, preselectedMedicationID, startsWithSkip) }
     val word = localizedString(if (state.isSkipped) "med.dose.action.skip" else "med.dose.action.take")
     val action = if (state.emptyState != null) {
         HLSheetAction.none
@@ -276,7 +290,7 @@ private fun IntakeFormState.OutcomeSection() = Section {
 @Composable
 private fun IntakeFormState.TimeSection() {
     val now = HLClock.now()
-    val line = if (isSkipped) MedicationIntakeForm.line(attribution) else null
+    val line = if (isSkipped) MedicationIntakeForm.line(attribution, takenAt) else null
     Section(footer = attributionFooter(line)) {
         // Not older than the server takes, and not ahead: a dose is not logged before it is taken.
         DatePicker(
@@ -294,7 +308,7 @@ private fun IntakeFormState.TimeSection() {
 private fun IntakeFormState.DoseSection() = Section(footer = {
     Column(verticalArrangement = Arrangement.spacedBy(HLSpace.xs)) {
         Text(localizedString("med.intake_form.dose_hint"), HLTextRole.note)
-        if (attribution.nearSlot == null) MedicationIntakeForm.line(attribution)?.let { AttributionLine(it) }
+        if (attribution.nearSlot == null) MedicationIntakeForm.line(attribution, takenAt)?.let { AttributionLine(it) }
     }
 }) {
     HLFormField(localizedString("med.intake_form.dose")) {
@@ -310,8 +324,8 @@ private fun IntakeFormState.DoseSection() = Section(footer = {
 
 @Composable
 private fun IntakeFormState.CountNearSection(near: IntakeSlotAttribution.Slot) =
-    Section(footer = attributionFooter(MedicationIntakeForm.line(attribution))) {
-        HLSettingsToggleRow(MedicationIntakeForm.countNearTitle(near), null, countNear, { countNear = it }, accessibilityID = "med.intake_form.count_near")
+    Section(footer = attributionFooter(MedicationIntakeForm.line(attribution, takenAt))) {
+        HLSettingsToggleRow(MedicationIntakeForm.countNearTitle(near, takenAt), null, countNear, { countNear = it }, accessibilityID = "med.intake_form.count_near")
     }
 
 @Composable

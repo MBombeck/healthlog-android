@@ -14,7 +14,9 @@ class NextDoseGuardTests {
     private val mayAskThePlan = setOf("MedicationNextDose.kt", "MedicationRecurrenceEngine.kt", "MedicationReminderClock+Plan.kt", "DoseAlarmPlan.kt")
 
     /** The rule and what grades by the date. The last two get the medication after [MedicationNextDose.settling]. */
-    private val mayReadTheDate = setOf("MedicationNextDose.kt", "MedicationRecurrenceEngine.kt", "MedicationWindowStatus.kt", "MedicationHeroNextDose.kt")
+    private val mayReadTheDate = setOf(
+        "MedicationNextDose.kt", "MedicationsStore+NextDose.kt", "MedicationRecurrenceEngine.kt", "MedicationWindowStatus.kt", "MedicationHeroNextDose.kt",
+    )
 
     private val sources: List<Pair<String, String>> by lazy {
         val root = generateSequence(File("").absoluteFile) { it.parentFile }.first { it.resolve("settings.gradle.kts").exists() }
@@ -37,6 +39,15 @@ class NextDoseGuardTests {
     @Test
     fun `the date of a medication is read by the rule and by what gets the settled one`() =
         assertEquals(emptyList<String>(), offenders("""\b(medication|med|it)\.nextDueAt\b""", mayReadTheDate))
+
+    /** A tap at 00:10 took tonight's dose for as long as a page picked it among the rows of today. */
+    @Test
+    fun `a button without a time asks the one rule which dose it means`() {
+        assertEquals(emptyList<String>(), offenders("""openDose\(\s*medication""", setOf("MedicationDetailDoseActions.kt")))
+        for (name in listOf("ActiveMedicationsSection.kt", "MedicationDetailDoseActions.kt")) {
+            assertTrue(name, sources.any { (file, code) -> file == name && "store.tapDose(" in code })
+        }
+    }
 
     @Test
     fun `card and page get the settled medication`() {

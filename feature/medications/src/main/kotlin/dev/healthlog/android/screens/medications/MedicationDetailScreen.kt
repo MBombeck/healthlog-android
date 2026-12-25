@@ -39,6 +39,7 @@ import dev.healthlog.android.designsystem.LocalNavigationPath
 import dev.healthlog.android.designsystem.LocalSafeAreaInsets
 import dev.healthlog.android.designsystem.OnChange
 import dev.healthlog.android.designsystem.ScrollViewProxy
+import dev.healthlog.android.designsystem.Sheet
 import dev.healthlog.android.designsystem.hlAnimation
 import dev.healthlog.android.designsystem.rememberPageStore
 import dev.healthlog.android.designsystem.scrollAnchor
@@ -57,6 +58,7 @@ import dev.healthlog.android.stores.complianceKPIState
 import dev.healthlog.android.stores.settledDoses
 import dev.healthlog.android.stores.settlingNextDose
 import dev.healthlog.android.stores.verlaufGlyphs
+import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.HLError
 import dev.healthlog.android.util.Task
 import java.time.Instant
@@ -72,6 +74,9 @@ class MedicationDetailScreenState(medication: Medication, internal val container
     internal val medicationsStore: MedicationsStore get() = container.medicationsStore
     internal val related = RelatedRecordsModel()
     internal var showEndConfirm by mutableStateOf(false)
+
+    /** The form for a dose hours ahead, which no tap books by itself. */
+    internal var asksFor: MedicationCardActions.DeviatingDose? by mutableStateOf(null)
     internal var lifecycleError: HLError? by mutableStateOf(null)
     internal var isRunningLifecycle by mutableStateOf(false)
     internal var queuedBannerShownAt: Instant? by mutableStateOf(null)
@@ -151,6 +156,11 @@ fun MedicationDetailScreen(
         DeepLinkFocus(focus, didApplyFocus, scroll) { didApplyFocus = true }
     }
 
+    Sheet(state.asksFor, { state.asksFor = null }) { target ->
+        MedicationIntakeForm(
+            state.medicationsStore, preselectedMedicationID = target.medicationID, startsWithSkip = target.isSkip, onDone = { Task { state.reloadHistory() } },
+        )
+    }
     val question = MedicationEndQuestion(store.medication)
     HlConfirmDestructive(
         question.title,
@@ -181,7 +191,9 @@ private fun Sections(state: MedicationDetailScreenState, isHistoryExpanded: Bool
         currentDose = display?.currentDose,
         // omitted: onSetUpSchedule, setUpSchedule: the way to the plan comes with the editor
     )
-    MedicationDetailDoseActions(store.medication, state.medicationsStore, display, onTap = state::dismissRefusal)
+    MedicationDetailDoseActions(store.medication, state.medicationsStore, display, onTap = state::dismissRefusal, onAsk = {
+        state.asksFor = MedicationCardActions.DeviatingDose(store.medication.id, HLClock.now(), isSkip = it == IntakeStatus.skipped)
+    })
     MedicationReminderSettingsSection(store.medication, display?.currentDose, state.medicationsStore.profileTimeZone)
     ComplianceKPISection(store.complianceKPIState(), verlaufAnchor, isHistoryExpanded, onToggleHistory)
     // Reached by a tap on the number, so it does not show before.

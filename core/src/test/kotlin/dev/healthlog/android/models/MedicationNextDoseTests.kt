@@ -53,6 +53,13 @@ class MedicationNextDoseTests {
     }
 
     @Test
+    fun `a dose the list of today and the ledger both hold counts once`() {
+        val now = at(25, 19, 20)
+        val twice = settling(medication(nextDueAt = at(25, 20), todayEventCount = 0), now, listOf(dose(at(25, 20), taken = now), dose(at(25, 20))))
+        assertEquals(1, twice.todayEventCount)
+    }
+
+    @Test
     fun `a skip counts, a dose of another medication does not`() {
         val now = at(25, 19, 20)
         val list = medication(nextDueAt = at(25, 20))

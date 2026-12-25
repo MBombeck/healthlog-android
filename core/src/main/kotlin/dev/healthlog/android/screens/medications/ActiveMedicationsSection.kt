@@ -9,6 +9,7 @@ import dev.healthlog.android.models.MedicationDosePhaseTiming
 import dev.healthlog.android.models.MedicationIntake
 import dev.healthlog.android.models.MedicationRecurrenceEngine
 import dev.healthlog.android.models.MedicationSchedule
+import dev.healthlog.android.models.MedicationTapDose
 import dev.healthlog.android.models.MedicationWindowStatus
 import dev.healthlog.android.models.ScheduleEntry
 import dev.healthlog.android.screens.shared.ClockTimeText
@@ -86,17 +87,6 @@ object ActiveMedicationsSection {
         )
     }
 
-    /**
-     * The open dose of today a tap on Taken or Skipped records: the latest that
-     * is due already, else the next one. Never simply the earliest, or a tap in
-     * the evening would record the morning.
-     */
-    fun resolveDispatchDose(medicationId: String, todayIntakes: List<MedicationIntake>, now: Instant): MedicationIntake? {
-        val pending = todayIntakes.filter { it.medicationId == medicationId && it.status == IntakeStatus.pending }
-        return pending.filter { it.scheduledAt <= now }.maxByOrNull { it.scheduledAt }
-            ?: pending.minByOrNull { it.scheduledAt }
-    }
-
     fun scheduleSummary(
         schedule: MedicationSchedule,
         locale: Locale = HLTimeFormat.current(UserDefaults.standard).formattingLocale,
@@ -106,8 +96,9 @@ object ActiveMedicationsSection {
 
     /**
      * What a tap on Taken or Skipped books when no open row of today is there:
-     * today's slot, the latest due already or else the next one today. A day
-     * without a slot books [now], and the server binds the dose by its time.
+     * today's slot by the rules of [MedicationTapDose]. One that is not due yet
+     * the caller asks about. A day without a slot books [now], and the server
+     * binds the dose by its time.
      *
      * [daySlots] are the open slots of today as the server counts them. Only
      * when that read failed does the device decide, and only for today.
@@ -122,14 +113,19 @@ object ActiveMedicationsSection {
         val entries = medication.schedule.entries
         if (entries.none { it.cadence != Cadence.AsNeeded }) return now
         if (daySlots != null) {
-            val instants = daySlots.map { it.instant }
-            return instants.filter { it <= now }.maxOrNull() ?: instants.filter { it > now }.minOrNull() ?: now
+            val today = Calendar(timeZone).startOfDay(now)
+            // Last evening's only while it can be taken.
+            val slots = daySlots.filter { slot ->
+                val row = MedicationIntake(id = "", medicationId = medication.id, scheduledAt = slot.instant, status = IntakeStatus.pending)
+                slot.instant >= today || now <= MedicationTapDose.takeableUntil(row, medication, timeZone, now)
+            }
+            return IntakeSlotAttribution.meantSlot(now, slots, medication.createdAt)?.instant ?: now
         }
         val context = MedicationRecurrenceEngine.Context(medication, timeZone, now)
         return todaySlot(entries, context, now, timeZone) ?: now
     }
 
-    /** The latest slot of today at or before [now], else the first after it. Null when there is none today. */
+    /** Today's slot for such a tap. Null when there is none today. */
     fun todaySlot(entries: List<ScheduleEntry>, context: MedicationRecurrenceEngine.Context, now: Instant, timeZone: ZoneId): Instant? {
         val calendar = Calendar(timeZone)
         val startOfToday = calendar.startOfDay(now)
@@ -137,6 +133,6 @@ object ActiveMedicationsSection {
         val today = entries.filter { it.cadence != Cadence.AsNeeded }.flatMap { entry ->
             MedicationRecurrenceEngine.occurrences(startOfToday..startOfTomorrow.minusSeconds(1), entry, context).map { it.at }
         }
-        return today.filter { it <= now }.maxOrNull() ?: today.filter { it > now }.minOrNull()
+        return MedicationTapDose.meant(today, now) { it }
     }
 }

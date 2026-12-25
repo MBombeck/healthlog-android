@@ -99,7 +99,12 @@ data class MedicationCardActions(
     enum class ContextMenuItem { history, edit, hide, archive }
 
     /** Opens the intake form on this medication. */
-    data class DeviatingDose(val medicationID: String, val takenAt: Instant)
+    data class DeviatingDose(
+        val medicationID: String,
+        val takenAt: Instant,
+        /** The form opens on "Skipped": the skip of a dose hours ahead. */
+        val isSkip: Boolean = false,
+    )
 
     companion object {
         fun resolve(medication: Medication, now: Instant): MedicationCardActions {

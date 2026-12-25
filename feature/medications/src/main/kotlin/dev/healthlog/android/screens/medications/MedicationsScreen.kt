@@ -32,6 +32,7 @@ import dev.healthlog.android.designsystem.pop
 import dev.healthlog.android.models.IntakeStatus
 import dev.healthlog.android.models.Medication
 import dev.healthlog.android.models.MedicationIntake
+import dev.healthlog.android.repositories.DoseTakeRule
 import dev.healthlog.android.stores.AppContainer
 import dev.healthlog.android.stores.MedicationDetailRoute
 import dev.healthlog.android.stores.MedicationReminderLanding
@@ -47,6 +48,7 @@ import dev.healthlog.android.stores.synthesizedPlaceholderID
 import dev.healthlog.android.stores.unarchive
 import dev.healthlog.android.stores.visibleActiveMedications
 import dev.healthlog.android.util.HLClock
+import dev.healthlog.android.util.timeIntervalSince
 import dev.healthlog.android.util.Task
 
 
@@ -102,6 +104,11 @@ fun MedicationsScreen(
     val scrollState = rememberScrollState()
     val scroll = remember(scrollState) { ScrollViewProxy(scrollState) }
 
+    /** A dose hours ahead is not booked by a tap. */
+    fun ask(medication: Medication, status: IntakeStatus) {
+        deviatingDose = MedicationCardActions.DeviatingDose(medication.id, HLClock.now(), isSkip = status == IntakeStatus.skipped)
+    }
+
     LaunchedEffect(Unit) {
         // A dose state older than two minutes shows neutrally until the answer.
         store.refreshDoseStateIfStale()
@@ -143,7 +150,8 @@ fun MedicationsScreen(
                             onOpen = { path += MedicationPage(it, MedicationDetailRoute.Focus.overview) },
                             onArchive = { archiveConfirmTarget = it },
                             onMark = { intakeId, status, _ -> dispatchQuickMark(store, intakeId, status) },
-                            onMarkAdHoc = { medication, status -> markAdHoc(store, medication, status) },
+                            onMarkAdHoc = { medication, status -> markAdHoc(store, medication, status, ask = ::ask) },
+                            onAsk = ::ask,
                             onHistory = { path += MedicationPage(it, MedicationDetailRoute.Focus.history) },
                             // Opens at the top with the history unfolded, it does not scroll.
                             onComplianceTap = { path += MedicationPage(it, MedicationDetailRoute.Focus.compliance) },
@@ -172,7 +180,9 @@ fun MedicationsScreen(
     Sheet(isPresentingAdd, { isPresentingAdd = false }) { AddMedicationSheet({ isPresentingAdd = false }, store) }
     Sheet(isPresentingCustomize, { isPresentingCustomize = false }) { MedicationsLayoutCustomizeSheet(store, visibility) }
     Sheet(deviatingDose, { deviatingDose = null }) { target ->
-        MedicationIntakeForm(store, preselectedMedicationID = target.medicationID, presentation = MedicationIntakeForm.Presentation.sheet, onDone = {})
+        MedicationIntakeForm(
+            store, preselectedMedicationID = target.medicationID, presentation = MedicationIntakeForm.Presentation.sheet, startsWithSkip = target.isSkip, onDone = {},
+        )
     }
     HlConfirmDestructive(
         localizedString("Archive medication?"),
@@ -219,8 +229,8 @@ private fun dispatchQuickMark(store: MedicationsStore, intakeId: String, status:
     Task { store.markIntakeQuickUndoable(intakeId, status) }
 }
 
-/** Without an open row the tap books today's slot as the server counts it, else now. */
-private fun markAdHoc(store: MedicationsStore, medication: Medication, status: IntakeStatus) {
+/** Without an open row the tap books today's slot as the server counts it, else now. The card had no dose to name: one that is not due yet is asked about. */
+private fun markAdHoc(store: MedicationsStore, medication: Medication, status: IntakeStatus, ask: (Medication, IntakeStatus) -> Unit) {
     Task {
         val scheduledFor = ActiveMedicationsSection.resolveAdHocScheduledFor(
             medication,
@@ -228,6 +238,7 @@ private fun markAdHoc(store: MedicationsStore, medication: Medication, status: I
             timeZone = store.profileTimeZone,
             daySlots = store.adHocDaySlots(medication),
         )
+        if (scheduledFor.timeIntervalSince(HLClock.now()) > DoseTakeRule.dueLead) return@Task ask(medication, status)
         dispatchQuickMark(store, MedicationIntake.synthesizedPlaceholderID(medication.id, scheduledFor), status)
     }
 }

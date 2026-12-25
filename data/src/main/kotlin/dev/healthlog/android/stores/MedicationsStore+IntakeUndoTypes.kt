@@ -172,6 +172,7 @@ private suspend fun MedicationsStore.intakeIsGoneFromToday(
     if (!authenticatedEffectIsCurrent(sessionLease) || fresh.any { it.id == eventId }) return false
     bumpMutationGeneration()
     forgetTake(takenBack, slotAt = takenBack.slotAt)
+    keepDayBefore()
     todayIntakes = fresh
     contract.todayListDay = accountDayKey
     onIntakesDidChange?.invoke()

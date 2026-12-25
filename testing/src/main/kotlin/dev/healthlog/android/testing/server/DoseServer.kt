@@ -139,7 +139,7 @@ class DoseServer(
         val base = "/api/medications/$medicationId"
         return when {
             method == "GET" && path == "/api/medications/intake" && query["scope"] == "today" ->
-                data(live.sortedBy { it.scheduledFor }.joinToString(",", "[", "]") { today(it) })
+                data(live.filter { day(it.scheduledFor) == day(now()) }.sortedBy { it.scheduledFor }.joinToString(",", "[", "]") { today(it) })
             method == "GET" && path == "$base/intake" -> history(query)
             method == "GET" && path == "$base/dose-history" -> ledger(query)
             method == "POST" && path == "/api/medications/intake/bulk" -> bulk(json)
@@ -176,11 +176,12 @@ class DoseServer(
 
     private fun insert(at: Instant, write: Write): Row = Row(newId(), at).written(write).also { rows += it }
 
+    private fun day(instant: Instant) = instant.atZone(zone).toLocalDate()
+
     private fun slotNear(instant: Instant): Instant? = slots.firstOrNull { Duration.between(it, instant).abs() <= Duration.ofMinutes(1) }
 
     /** `resolveCanonicalSlotInstant`: at most two hours away, and never more than half the way to the next dose of the day. */
     private fun nearestPlanned(named: Instant): Instant? {
-        fun day(instant: Instant) = instant.atZone(zone).toLocalDate()
         val times = plan.map { it.atZone(zone).toLocalTime().toSecondOfDay().toLong() }.distinct().sorted()
         val gaps = if (times.size > 1) times.zipWithNext { a, b -> b - a } + (times.first() + 86_400 - times.last()) else emptyList()
         val reach = Duration.ofSeconds(minOf(7_200L, gaps.minOrNull()?.div(2) ?: 7_200L).coerceAtLeast(60))

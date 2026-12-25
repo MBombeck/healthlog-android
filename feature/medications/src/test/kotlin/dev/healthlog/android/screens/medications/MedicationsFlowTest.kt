@@ -25,18 +25,23 @@ import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipe
 import androidx.test.core.app.ApplicationProvider
+import dev.healthlog.android.designsystem.HLDateFormat
 import dev.healthlog.android.designsystem.HLEnvironment
+import dev.healthlog.android.designsystem.HLTimeFormat
 import dev.healthlog.android.designsystem.IcuFormats
 import dev.healthlog.android.designsystem.ResourceCatalogue
+import dev.healthlog.android.models.IntakeSlotAttribution
 import dev.healthlog.android.models.IntakeStatus
 import dev.healthlog.android.models.Medication
 import dev.healthlog.android.models.MedicationSchedule
 import dev.healthlog.android.models.MedicationSettledDose
+import dev.healthlog.android.models.MedicationTapDose
 import dev.healthlog.android.models.TimeOfDay
 import dev.healthlog.android.stores.MedicationDetailRoute
 import dev.healthlog.android.stores.openMedicationsList
@@ -44,6 +49,7 @@ import dev.healthlog.android.testing.capture.ScreenCapture
 import dev.healthlog.android.util.HLClock
 import dev.healthlog.android.util.LocaleFormats
 import dev.healthlog.android.util.Localized
+import dev.healthlog.android.util.UserDefaults
 import dev.healthlog.android.util.localized
 import java.time.Instant
 import java.util.Locale
@@ -148,6 +154,8 @@ class MedicationsFlowTest {
         assertEquals(0, compose.onAllNodesWithText(localized("medications.row.action.archive")).fetchSemanticsNodes().size)
         compose.onAllNodesWithText(localized("med.card.action.deviating_dose")).onFirst().performClick()
         compose.waitForTag("med.intake_form.outcome")
+        // 10:41, and 08:00 is what "Take" on the card is about.
+        compose.onNodeWithText(localized("med.intake_form.count_near", HLTimeFormat.clock(8 * 60, UserDefaults.standard))).assertExists()
         assertTrue(writes().isEmpty())
     }
 
@@ -225,13 +233,54 @@ class MedicationsFlowTest {
         compose.onNode(hasText(MedicationCard.relativeDateTime(noon.plusSeconds(86_400), HLClock.now()), substring = true), useUnmergedTree = true).assertExists()
     }
 
+    /** Past midnight "Take" may mean last evening's dose. Who taps has to know before. */
+    @Test
+    fun `the buttons say which dose they are about, with the day when it is another one`() {
+        val now = HLClock.now()
+        val medication = Medication(id = "mag", name = "Magnesium", dose = "400 mg", schedule = MedicationSchedule(listOf(TimeOfDay(23, 30))), active = true)
+        var slot by mutableStateOf(now.minusSeconds(86_400))
+        compose.setContent {
+            HLEnvironment {
+                MedicationCard(
+                    medication, ActiveMedicationDisplayState.aktiv, scheduleSummary = "Daily", compliance = null, lastTakenAt = null, onOpen = {}, onHistory = {},
+                    onComplianceTap = {}, onMarkTaken = {}, onMarkSkipped = {}, onArchive = {}, tapSlot = slot,
+                )
+            }
+        }
+        val yesterday = MedicationTapDose.words(slot, now)
+        assertTrue(yesterday, HLDateFormat.dayMonth(slot, now) in yesterday)
+        compose.onNode(hasTestTag("medications.action.dose").and(hasText(yesterday)), useUnmergedTree = true).assertExists()
+        for (word in listOf("med.dose.action.take", "med.dose.action.skip")) {
+            compose.onNode(hasContentDescription("${localized(word)}, Magnesium 400 mg, $yesterday")).assertExists()
+        }
+        compose.runOnIdle { slot = now }
+        compose.waitForIdle()
+        val today = MedicationTapDose.words(now, now)
+        assertFalse(today, HLDateFormat.dayMonth(now, now) in today)
+        compose.onNode(hasTestTag("medications.action.dose").and(hasText(today)), useUnmergedTree = true).assertExists()
+    }
+
+    /** 23:30 of yesterday and 23:30 of today are the same words without the day. */
+    @Test
+    fun `the form names the day of a dose that is not of the chosen one`() {
+        val taken = Instant.parse("2026-11-30T23:10:00Z")
+        val yesterday = Instant.parse("2026-11-30T22:30:00Z")
+        fun slot(at: Instant) = IntakeSlotAttribution.Slot(TimeOfDay(23, 30), at, gapMinutes = 40.0)
+        fun lines(at: Instant) = listOf(IntakeSlotAttribution.Counted(slot(at)), IntakeSlotAttribution.Late(slot(at)), IntakeSlotAttribution.Skip(slot(at)))
+            .map { MedicationIntakeForm.line(it, taken).orEmpty() } + MedicationIntakeForm.countNearTitle(slot(at), taken)
+        val day = HLDateFormat.dayMonth(yesterday, taken)
+        for (line in lines(yesterday)) assertTrue(line, day in line)
+        val tonight = yesterday.plusSeconds(86_400)
+        for (line in lines(tonight)) assertFalse(line, HLDateFormat.dayMonth(tonight, taken) in line)
+    }
+
     /** Six cards with "Take" on each are six different buttons for somebody who hears them. */
     @Test
     fun `a button says which medication it is for`() {
         open()
         val take = localized("med.dose.action.take")
         for ((id, name) in listOf("nap" to "Naproxen 250 mg", "tru" to "Trulicity 1,5 mg")) {
-            compose.onNode(hasContentDescription("$take, $name").and(hasAnyAncestor(hasTestTag("medications.card.$id")))).assertExists()
+            compose.onNode(hasContentDescription("$take, $name", substring = true).and(hasAnyAncestor(hasTestTag("medications.card.$id")))).assertExists()
         }
     }
 

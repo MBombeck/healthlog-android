@@ -58,6 +58,7 @@ import dev.healthlog.android.models.ComplianceNotApplicableReason
 import dev.healthlog.android.models.Medication
 import dev.healthlog.android.models.MedicationNextDose
 import dev.healthlog.android.models.MedicationSettledDose
+import dev.healthlog.android.models.MedicationTapDose
 import dev.healthlog.android.models.MedicationWindowStatus
 import dev.healthlog.android.models.allowsManualDoseLogging
 import dev.healthlog.android.models.countsAsActive
@@ -116,6 +117,10 @@ fun MedicationCard(
     doseStateAsOfLabel: String? = null,
     /** What is known to be taken or skipped, see [MedicationNextDose]. */
     settledDoses: List<MedicationSettledDose> = emptyList(),
+    /** The dose the buttons are about, see [MedicationTapDose]. Null when none is known. */
+    tapSlot: Instant? = null,
+    /** False: the buttons open the form, and nothing on the card says that a dose was logged. */
+    tapRecords: Boolean = true,
     profileTimeZone: ZoneId = HLClock.zone(),
     now: Instant = HLClock.now(),
 ) {
@@ -166,9 +171,15 @@ fun MedicationCard(
                     ScheduleBlock(MedicationCardSchedule.resolve(medication, lastTakenAt, scheduleSummary, status, nextDose, now), status, snoozedUntil, now)
                     ComplianceSlot(medication, compliance, onComplianceTap)
                     if (isActionable) {
+                        // Where the strip above does not say it already.
+                        if (tapSlot != null && (tapSlot != nextDose || status == MedicationWindowStatus.inWindow)) {
+                            Text(MedicationTapDose.words(tapSlot, now), HLTextRole.note, Modifier.testTag("medications.action.dose"))
+                        }
                         ActionButtons(
                             state,
                             medication,
+                            subject = listOfNotNull(MedicationCard.titleLine(medication), tapSlot?.let { MedicationTapDose.words(it, now) }).joinToString(", "),
+                            records = tapRecords,
                             isResting = isMarking || doseStateUnconfirmed,
                             deviatingDose = cardActions.deviatingDose,
                             onDeviatingDose = onDeviatingDose,
@@ -322,6 +333,9 @@ private fun ComplianceSkeleton(medicationId: String) {
 private fun ActionButtons(
     state: MedicationCardState,
     medication: Medication,
+    /** Which medication and which dose the buttons are about, for somebody who hears them. */
+    subject: String,
+    records: Boolean,
     isResting: Boolean,
     deviatingDose: MedicationCardActions.DeviatingDose?,
     onDeviatingDose: ((MedicationCardActions.DeviatingDose) -> Unit)?,
@@ -333,17 +347,21 @@ private fun ActionButtons(
     // iOS plays a light impact and the selection tick at once; Android has one motor and plays the tick.
     OnChange(state.skippedPulse) { _, _ -> haptics.performHapticFeedback(HapticFeedbackType.SegmentTick) }
     val take = HLTileActionItem(localizedString("med.dose.action.take"), icon = "checkmark") {
-        state.takenPulse += 1
-        state.beamTrigger += 1
+        if (records) {
+            state.takenPulse += 1
+            state.beamTrigger += 1
+        }
         onMarkTaken()
     }
     val skip = HLTileActionItem(localizedString("med.dose.action.skip"), icon = "forward.end") {
-        state.skippedPulse += 1
-        state.skipBeamTrigger += 1
+        if (records) {
+            state.skippedPulse += 1
+            state.skipBeamTrigger += 1
+        }
         onMarkSkipped()
     }
     DeviatingDoseAffordance(deviatingDose.takeUnless { isResting }, onDeviatingDose, Modifier.padding(top = HLSpace.xs).alpha(if (isResting) 0.5f else 1f)) {
-        Disabled(isResting) { HLTileActions(if (MedicationCard.offersSkip(medication)) listOf(take, skip) else listOf(take), subject = MedicationCard.titleLine(medication), spacing = HLSpace.sm) }
+        Disabled(isResting) { HLTileActions(if (MedicationCard.offersSkip(medication)) listOf(take, skip) else listOf(take), subject = subject, spacing = HLSpace.sm) }
     }
 }
 
@@ -371,6 +389,17 @@ private fun MedicationCard.accessibilityCardLabel(
 }.filter { it.isNotEmpty() }.joinToString(". ")
 
 // MARK: - Static helpers
+
+/** "For the 23:30 dose", with the day when it is not one of today. */
+fun MedicationTapDose.Companion.words(`for`: Instant, now: Instant = HLClock.now()): String {
+    val calendar = Calendar.current
+    val time = HLTimeFormat.time(`for`, UserDefaults.standard)
+    return if (calendar.isDate(`for`, inSameDayAs = now)) {
+        localized("med.ledger.for_dose", time)
+    } else {
+        localized("glp1.site.offer.detail", "${HLDateFormat.dayMonth(`for`, now)}, $time")
+    }
+}
 
 /** "today, 08:00", "yesterday, 08:00", "Wed 24 May, 08:00". */
 fun MedicationCard.relativeDateTime(date: Instant, now: Instant = HLClock.now()): String {

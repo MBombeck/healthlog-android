@@ -96,6 +96,9 @@ class MedicationsStore(
     var doseConfirmation by mutableStateOf(DoseStateConfirmation())
         internal set
 
+    /** Last evening's doses, for the hours in which they can still be taken, see [openDosesOverMidnight]. */
+    internal var dayBefore: DayBefore? by mutableStateOf(null)
+
     /** Every local change moves it on. An answer that was under way then is older and dropped. */
     internal var mutationGeneration = 0L
 
@@ -210,6 +213,7 @@ class MedicationsStore(
         val loadGeneration = mutationGeneration
         val day = accountDayKey
         beginDoseHoldIfUnknown()
+        adoptDayBefore(swr)
         coroutineScope {
             launch {
                 consumeMeds(
@@ -237,6 +241,7 @@ class MedicationsStore(
         }
         refreshAllCardComplianceSnapshotsThrottled(sessionLease = sessionLease)
         settleToday()
+        recheckDayBefore()
     }
 
     /** Without a cache, in tests. */
@@ -254,12 +259,14 @@ class MedicationsStore(
                 val fetched = meds.await()
                 sessionLease.requireCurrent()
                 medications = preservingLocalArchivedAt(fetched)
+                dropAnsweredReopenings()
                 hasLoadedMedications = true
                 val fetchedToday = today.await()
                 sessionLease.requireCurrent()
                 val freshAt = HLClock.now()
                 val listAsOf = repo.todayListAsOf(matching = fetchedToday)
                 sessionLease.requireCurrent()
+                keepDayBefore(freshAt)
                 contract.todayListAsOf = listAsOf
                 contract.todayListDay = day
                 todayIntakes = foldingResolvedDoses(
@@ -277,6 +284,7 @@ class MedicationsStore(
             sessionLease.requireCurrent()
             reconcileSpeziSchedulerIfAvailable()
             refreshAllCardComplianceSnapshots(sessionLease)
+            recheckDayBefore()
         } catch (cancellation: CancellationException) {
             throw cancellation
         } catch (failure: Exception) {
@@ -328,6 +336,7 @@ class MedicationsStore(
 
     private fun show(rows: List<Medication>, isStale: Boolean) {
         medications = preservingLocalArchivedAt(rows)
+        dropAnsweredReopenings()
         hasLoadedMedications = true
         isShowingStaleCache = isStale
     }

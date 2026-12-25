@@ -125,6 +125,8 @@ class MedicationsWorld(mode: Mode = Mode.filled) {
                 writeGate?.await()
                 write(request.method, path, body)
             }
+            path == "/api/medications/nap/dose-history" && mode != Mode.olderServer && request.url.queryParameter("from").orEmpty() >= "2026-11-29" ->
+                200 to """{"data":$napToday,"error":null}"""
             else -> read(path, request.url.queryParameter("scope"))
         }
         return Response.Builder().request(request).protocol(Protocol.HTTP_1_1).code(status).message("answer")
@@ -248,6 +250,12 @@ class MedicationsWorld(mode: Mode = Mode.filled) {
 
     private fun slot(day: String, id: String, status: String, taken: String?, extra: String = "") =
         """{"kind":"slot","at":"${day}T07:00:00Z","timeOfDay":"08:00","status":"$status","intake":{"id":"$id","scheduledFor":"${day}T07:00:00Z","takenAt":${taken?.let { "\"$it\"" }},"skipped":${status == "skipped"},"source":"WEB"}$extra}"""
+
+    /** What the form reads: the day of Naproxen, with nothing taken yet. */
+    private val napToday = """{"from":"2026-11-29T17:00:00Z","to":"2026-12-01T04:59:59Z","family":"daily","hasExpectedSlots":true,"rows":[
+        {"kind":"slot","at":"2026-11-30T07:00:00Z","timeOfDay":"08:00","status":"missed","state":"overdue","intake":null},
+        {"kind":"slot","at":"2026-11-30T19:00:00Z","timeOfDay":"20:00","status":"upcoming","state":"upcoming","intake":null}
+    ]}"""
 
     private val history = """{"from":"2025-11-29T00:00:00Z","to":"2026-11-30T23:59:59Z","family":"daily","hasExpectedSlots":true,"rows":[
         ${slot("2026-11-30", "h1", "taken_on_time", "2026-11-30T07:05:00Z")},

@@ -31,14 +31,18 @@ import dev.healthlog.android.designsystem.swiftUISmooth
 import dev.healthlog.android.models.IntakeStatus
 import dev.healthlog.android.models.Medication
 import dev.healthlog.android.models.MedicationIntake
+import dev.healthlog.android.models.MedicationTapDose
 import dev.healthlog.android.models.displaySchedule
+import dev.healthlog.android.models.slotAt
 import dev.healthlog.android.stores.MedicationReminderLanding
 import dev.healthlog.android.stores.MedicationsStore
 import dev.healthlog.android.stores.cardComplianceSnapshot
 import dev.healthlog.android.stores.doseStateAsOfLabel
 import dev.healthlog.android.stores.isDoseStateUnconfirmed
+import dev.healthlog.android.stores.openDosesOverMidnight
 import dev.healthlog.android.stores.settledDoses
 import dev.healthlog.android.stores.settlingNextDose
+import dev.healthlog.android.stores.tapDose
 import dev.healthlog.android.util.HLClock
 
 /** One card per active medication, with what the store knows about each handed to it. */
@@ -53,6 +57,8 @@ fun ActiveMedicationsSection(
     onMark: (intakeId: String, status: IntakeStatus, medication: Medication) -> Unit,
     /** The same without a row: taken as needed, or on a day the plan leaves out. */
     onMarkAdHoc: (medication: Medication, status: IntakeStatus) -> Unit,
+    /** Only a dose hours ahead is open: the page opens the form. */
+    onAsk: (medication: Medication, status: IntakeStatus) -> Unit,
     onHistory: (Medication) -> Unit,
     onComplianceTap: (Medication) -> Unit,
     onDeviatingDose: (MedicationCardActions.DeviatingDose) -> Unit,
@@ -79,7 +85,15 @@ fun ActiveMedicationsSection(
                 MedicationReminderLanding.markedIDs(landing.medicationId, landing.slot, todayIntakes, medications.map { it.id }, now)
             }
             val settled = remember(todayIntakes, store.doseConfirmation) { store.settledDoses() }
+            val earlier = store.openDosesOverMidnight(now)
             CardStack(store.settlingNextDose(medications, settled, now)) { medication ->
+                // What the buttons name is what they record.
+                val tap = store.tapDose(medication, now, earlier)
+                fun mark(status: IntakeStatus) = when (tap) {
+                    is MedicationTapDose.Dose -> onMark(tap.intake.id, status, medication)
+                    is MedicationTapDose.Ask -> onAsk(medication, status)
+                    MedicationTapDose.None -> onMarkAdHoc(medication, status)
+                }
                 MedicationCard(
                     medication = medication,
                     displayState = ActiveMedicationDisplayState.from(medication),
@@ -89,20 +103,22 @@ fun ActiveMedicationsSection(
                     onOpen = { onOpen(medication) },
                     onHistory = { onHistory(medication) },
                     onComplianceTap = { onComplianceTap(medication) },
-                    onMarkTaken = { dispatchMark(medication, IntakeStatus.taken, todayIntakes, onMark, onMarkAdHoc) },
-                    onMarkSkipped = { dispatchMark(medication, IntakeStatus.skipped, todayIntakes, onMark, onMarkAdHoc) },
+                    onMarkTaken = { mark(IntakeStatus.taken) },
+                    onMarkSkipped = { mark(IntakeStatus.skipped) },
                     onArchive = { onArchive(medication) },
                     modifier = Modifier.scrollAnchor(scroll, medication.id).hlCardMark(medication.id in marked),
                     onEdit = onEdit?.let { edit -> { edit(medication) } },
                     onHide = { onHide(medication) },
                     onDeviatingDose = onDeviatingDose,
-                    isMarking = isMarking(store, medication, todayIntakes),
+                    isMarking = isMarking(store, medication, todayIntakes + earlier),
                     takenToday = MedicationDueRule.allDosesSettled(medication.id, todayIntakes),
                     snoozedUntil = ActiveMedicationsSection.snoozedUntil(medication.id, todayIntakes),
                     serverWindowStatus = ActiveMedicationsSection.serverWindowStatus(medication.id, todayIntakes, now),
                     doseStateUnconfirmed = store.isDoseStateUnconfirmed,
                     doseStateAsOfLabel = store.doseStateAsOfLabel,
                     settledDoses = settled,
+                    tapSlot = tap.named?.slotAt,
+                    tapRecords = tap !is MedicationTapDose.Ask,
                     profileTimeZone = store.profileTimeZone,
                     now = now,
                 )
@@ -119,17 +135,6 @@ fun ActiveMedicationsSection(
  */
 private fun isMarking(store: MedicationsStore, medication: Medication, todayIntakes: List<MedicationIntake>): Boolean =
     todayIntakes.any { it.medicationId == medication.id && store.isMarking(it.id) }
-
-private fun dispatchMark(
-    medication: Medication,
-    status: IntakeStatus,
-    todayIntakes: List<MedicationIntake>,
-    onMark: (String, IntakeStatus, Medication) -> Unit,
-    onMarkAdHoc: (Medication, IntakeStatus) -> Unit,
-) {
-    val pending = ActiveMedicationsSection.resolveDispatchDose(medication.id, todayIntakes, HLClock.now())
-    if (pending != null) onMark(pending.id, status, medication) else onMarkAdHoc(medication, status)
-}
 
 /** One medication in the stack, also while it leaves it. */
 private class CardSlot(var medication: Medication, isShown: Boolean) {

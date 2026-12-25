@@ -106,7 +106,7 @@ object MedicationNextDose {
         val calendar = Calendar(timeZone)
         val result = medication.copy(
             lastTakenAt = listOfNotNull(take, medication.lastTakenAt).maxOrNull(),
-            todayEventCount = medication.todayEventCount?.let { counted -> maxOf(counted, own.count { calendar.isDate(it.slotAt, inSameDayAs = now) }) },
+            todayEventCount = medication.todayEventCount?.let { counted -> maxOf(counted, slotCount(own.filter { calendar.isDate(it.slotAt, inSameDayAs = now) })) },
         )
         val due = medication.nextDueAt ?: return result
         val done = settling(due, medication, own, timeZone, now)
@@ -118,7 +118,18 @@ object MedicationNextDose {
         return if (due > now && open != null && !isSettled(open, medication, own, timeZone, now)) result.copy(nextDueAt = open) else result
     }
 
-    private fun isSettled(slot: Instant, medication: Medication, doses: List<MedicationSettledDose>, timeZone: ZoneId, now: Instant): Boolean =
+    /** One slot counts once: today's list and the ledger may both hold it. */
+    private fun slotCount(doses: List<MedicationSettledDose>): Int = doses.map { it.slotAt }.sorted()
+        .fold(emptyList<Instant>()) { slots, slot -> if (slots.isEmpty() || slot.timeIntervalSince(slots.last()) >= sameSlot) slots + slot else slots }.size
+
+    /** Whether the plan has a dose at [slot], to the minute. */
+    fun isPlanned(slot: Instant, medication: Medication, timeZone: ZoneId, now: Instant): Boolean {
+        val context = Context(medication, timeZone, now).copy(serverNextDueAt = null)
+        val minute = slot.addingTimeInterval(1 - sameSlot)..slot.addingTimeInterval(sameSlot - 1)
+        return medication.schedule.entries.any { MedicationRecurrenceEngine.occurrences(minute, it, context).isNotEmpty() }
+    }
+
+    fun isSettled(slot: Instant, medication: Medication, doses: List<MedicationSettledDose>, timeZone: ZoneId, now: Instant): Boolean =
         settling(slot, medication, doses, timeZone, now) != null
 
     /**

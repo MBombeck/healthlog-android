@@ -146,6 +146,7 @@ internal fun MedicationsStore.applyTodayIntakes(
     day: String = accountDayKey,
 ): Boolean {
     if (mutationGeneration != loadGeneration) return false
+    keepDayBefore()
     contract.todayListDay = day
     contract.droppedTodayAnswer = false
     contract.todayListAsOf = listAsOf
@@ -162,6 +163,8 @@ internal fun MedicationsStore.resetDoseConfirmation() {
     contract.todayListAsOf = null
     contract.todayListDay = null
     contract.droppedTodayAnswer = false
+    dayBefore = null
+    contract.reopenedSlots = emptyList()
     doseConfirmation = DoseStateConfirmation()
     forgetTodayRead()
 }
